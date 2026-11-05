@@ -9,7 +9,6 @@
 	import type { BirthFormValue } from '$lib/form/types';
 	import ResultPanel from '$lib/result/ResultPanel.svelte';
 	import WheelSparks from '$lib/wheel/WheelSparks.svelte';
-	import { tilt } from '$lib/wheel/tilt';
 	import { decodeShare, type ShareState } from '$lib/share/link';
 	import { parseShort, type ShortPlace } from '$lib/share/short';
 	import { loadPlaces } from '$lib/places/search';
@@ -245,7 +244,7 @@
 
 <section class="hero">
 	<div class="stage" bind:this={stage} style:align-self={pins && 'start'} style:margin-top={pins && `${pins.stage}px`}>
-		<div class="wheel-box" use:tilt>
+		<div class="wheel-box">
 			<Wheel {chart} {t} onskip={finish} />
 			<WheelSparks quiet={!!chart && t !== Infinity} />
 		</div>
