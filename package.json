@@ -37,6 +37,7 @@
     "@js-joda/timezone": "3.2.1",
     "@vercel/analytics": "2.0.1",
     "astronomy-engine": "2.1.19",
+    "simple-icons": "^16.36.0",
     "swisseph-wasm": "0.1.0"
   }
 }

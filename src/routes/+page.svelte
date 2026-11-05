@@ -149,6 +149,7 @@
 		cancelAnimationFrame(tableRaf);
 		chart = null;
 		showResult = false;
+		pins = null;
 		mismatch = false;
 		tableSeen = false;
 		tableT = 0;
@@ -167,6 +168,8 @@
 			offsetSet: form.offsetOverrideMinutes !== undefined, tz: p.tz,
 			placeId: p.id, placeLabel: p.label, lat: p.lat, lon: p.lon, settings
 		};
+		// The result shows at once, while the wheel is still drawing, so sharing never waits on the animation.
+		showResult = true;
 		const castId = ++casts;
 		track('cast', { zodiac: settings.zodiac, houseSystem: settings.houseSystem });
 
@@ -188,7 +191,6 @@
 		const start = performance.now();
 		const step = (now: number) => {
 			t = now - start;
-			if (t >= total - 250) showResult = true;
 			if (t < total) raf = requestAnimationFrame(step);
 			else finish();
 		};
@@ -202,7 +204,30 @@
 		showResult = true;
 	}
 
+	// On wide screens the wheel and the panel are centred in one row. A drawer opening in the panel
+	// would grow that row and re-centre both, so the panel's top would rise and the wheel would slide.
+	// While a drawer is open both are pinned where they are, and the row can only grow downwards.
+	let panelEl = $state<HTMLElement | null>(null);
+	let pins = $state<{ stage: number; panel: number } | null>(null);
+	function topOffset(el: HTMLElement) {
+		const before = el.getBoundingClientRect().top;
+		el.style.alignSelf = 'start';
+		el.style.marginTop = '0px';
+		const offset = before - el.getBoundingClientRect().top;
+		el.style.alignSelf = '';
+		el.style.marginTop = '';
+		return offset;
+	}
+	function pinPanel(open: boolean) {
+		if (!open || !panelEl || !stage) {
+			pins = null;
+			return;
+		}
+		if (!pins) pins = { stage: topOffset(stage), panel: topOffset(panelEl) };
+	}
+
 	function edit() {
+		pins = null;
 		showResult = false;
 	}
 </script>
@@ -217,14 +242,14 @@
 </header>
 
 <section class="hero">
-	<div class="stage" bind:this={stage}>
+	<div class="stage" bind:this={stage} style:align-self={pins && 'start'} style:margin-top={pins && `${pins.stage}px`}>
 		<Wheel {chart} {t} onskip={finish} />
 		{#if chart}<CastStrip {chart} {t} />{/if}
 	</div>
-	<div class="panel">
+	<div class="panel" bind:this={panelEl} style:align-self={pins && 'start'} style:margin-top={pins && `${pins.panel}px`}>
 		{#if engineError}<p class="err">{engineError}</p>{/if}
 		{#if showResult && chart && meta && share}
-			<ResultPanel {chart} {meta} {share} {mismatch} onedit={edit} />
+			<ResultPanel {chart} {meta} {share} {mismatch} onedit={edit} onexpand={pinPanel} />
 		{:else}
 			<h1>The sky,<br /><i>the moment</i> you arrived.</h1>
 			<p class="lede">Your exact chart, ready to read here or to hand to your own AI.</p>
