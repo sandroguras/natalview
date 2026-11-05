@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { drawPlanet } from './drawPlanet';
-	import { createStars, flybyFrame, mulberry32, PLANETS, project, stepStars, type Flyby, type Star } from './starfield';
+	import { createStars, easeToward, flybyFrame, mulberry32, parallaxShift, PLANETS, project, stepStars, wrapY, type Flyby, type Star } from './starfield';
 
 	let { mode }: { mode: 'astrolabe' | 'stars' } = $props();
 	let canvas: HTMLCanvasElement;
@@ -21,6 +21,7 @@
 		let raf = 0;
 		let last = 0;
 		let clock = 0;
+		let scroll = 0; // eased page scroll, so the sky glides after the content instead of jumping
 		let flyby: Flyby | null = null;
 		let planetIndex = Math.floor(rand() * PLANETS.length);
 		let side: 1 | -1 = rand() < 0.5 ? 1 : -1;
@@ -60,8 +61,12 @@
 			for (const s of stars) {
 				const p = project(s, w, h);
 				if (p.x < -4 || p.y < -4 || p.x > w + 4 || p.y > h + 4) continue;
+				// Scroll parallax: the sky trails the page, near stars more than far ones. Stars pushed
+				// past the top come back at the bottom; ones leaving the field fade instead of popping.
+				const edge = Math.min(1, (Math.min(p.y, h - p.y) + 4) / 40);
+				p.y = wrapY(p.y - parallaxShift(scroll, s.z), h);
 				const twinkle = 0.75 + 0.25 * Math.sin(clock * 1.3 + s.tw);
-				ctx!.globalAlpha = p.a * twinkle * (light ? 0.5 : 0.85);
+				ctx!.globalAlpha = p.a * twinkle * edge * (light ? 0.5 : 0.85);
 				if (mode === 'astrolabe' && p.r > 1.55) {
 					// Bright stars as engraved four-point crosses.
 					const k = p.r * 2.4;
@@ -82,7 +87,7 @@
 				if (f) {
 					// Far away and out of focus: dimmer than the chart and slightly blurred.
 					ctx!.filter = 'blur(0.8px)';
-					drawPlanet(ctx!, flyby.planet, f.x, f.y, f.r, colors.metal, colors.bg, f.a * (light ? 0.38 : 0.42));
+					drawPlanet(ctx!, flyby.planet, f.x, f.y - parallaxShift(scroll, 0.85), f.r, colors.metal, colors.bg, f.a * (light ? 0.38 : 0.42));
 					ctx!.filter = 'none';
 				}
 			}
@@ -93,6 +98,7 @@
 			const dt = last ? Math.min(0.1, (ts - last) / 1000) : 0;
 			last = ts;
 			clock += dt;
+			scroll = easeToward(scroll, window.scrollY, dt);
 			stepStars(stars, dt, SPEED, rand);
 			if (mode === 'astrolabe' && (!flyby || clock > flyby.start + flyby.duration)) {
 				flyby = nextFlyby(flyby ? clock + FLYBY_GAP : clock + 3);

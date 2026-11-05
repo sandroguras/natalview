@@ -78,3 +78,22 @@ export function flybyFrame(f: Flyby, t: number, w: number, h: number): { x: numb
 		a: Math.min(1, p * 6) * Math.min(1, (1 - p) * 5)
 	};
 }
+
+/**
+ * How far up a star at depth z moves when the page has scrolled `scrollY` px: a fraction of the
+ * scroll, so the sky trails the content, and more for near stars than far ones, which gives depth.
+ */
+export function parallaxShift(scrollY: number, z: number): number {
+	return scrollY * (0.04 + 0.14 * (1 - z));
+}
+
+/** Wraps a y position into the view (with a small margin) so stars pushed off the top come back at the bottom. */
+export function wrapY(y: number, h: number, margin = 4): number {
+	const period = h + 2 * margin;
+	return ((((y + margin) % period) + period) % period) - margin;
+}
+
+/** Moves `current` toward `target` with a soft exponential glide; `rate` is per second. */
+export function easeToward(current: number, target: number, dt: number, rate = 7): number {
+	return current + (target - current) * (1 - Math.exp(-rate * dt));
+}
