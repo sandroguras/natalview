@@ -155,10 +155,10 @@ export function readThemeColors(): ThemeColors {
 }
 
 /**
- * Rasterises the SVG at `scale`× for sharp text and returns a JPEG blob. JPEG at 90% is about a quarter of the PNG
- * size (≈760 KB vs ≈3.2 MB) and opens everywhere; the background is opaque, so nothing is lost.
+ * Rasterises the SVG and returns a JPEG blob. 1.25× (1500 px wide, wider than any phone screen) at 80% quality keeps
+ * text crisp at about 290 KB; 2× at 90% was about 760 KB and PNG about 3.2 MB for the same chart.
  */
-export async function svgToJpeg(svg: string, width: number, height: number, scale = 2, quality = 0.9): Promise<Blob> {
+export async function svgToJpeg(svg: string, width: number, height: number, scale = 1.25, quality = 0.8): Promise<Blob> {
 	const url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml;charset=utf-8' }));
 	try {
 		const img = new Image();
