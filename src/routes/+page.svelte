@@ -248,7 +248,6 @@
 
 {#if chart && !tableSeen}
 	<button class="to-table" onclick={goToTable} aria-label="Scroll to the chart data table">
-		<span class="ring" aria-hidden="true"></span>
 		<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
 		<span class="label">Chart data</span>
 	</button>
@@ -287,11 +286,13 @@
 	.hint { font-size: 0.75rem; color: var(--faint); margin: 0.75rem 0 0; }
 	.to-table { position: fixed; left: 50%; bottom: 1.375rem; z-index: 30; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 0.375rem; background: none; border: 0; padding: 0; color: var(--metal); animation: arrive 0.6s ease both; }
 	.to-table:hover { transform: translateX(-50%) translateY(-2px); }
-	.to-table svg { position: relative; width: 3rem; height: 3rem; padding: 0.75rem; border-radius: 50%; border: 1px solid var(--metal); background: color-mix(in srgb, var(--bg) 88%, transparent); animation: bob 1.6s ease-in-out infinite; }
-	.to-table .ring { position: absolute; top: 0; width: 3rem; height: 3rem; border-radius: 50%; border: 1px solid var(--metal); animation: pulse 1.6s ease-out infinite; }
+	/* The circle itself pulses: a soft glow that breathes with it, so nothing drifts apart. */
+	.to-table svg { width: 3rem; height: 3rem; padding: 0.75rem; border-radius: 50%; border: 1px solid var(--metal); background: color-mix(in srgb, var(--bg) 88%, transparent); animation: pulse 1.8s ease-in-out infinite; }
 	.to-table .label { font: 500 0.6875rem 'IBM Plex Mono', monospace; letter-spacing: 0.08em; text-transform: uppercase; color: var(--dim); }
-	@keyframes pulse { from { transform: scale(1); opacity: 0.7; } to { transform: scale(1.9); opacity: 0; } }
-	@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(0.25rem); } }
+	@keyframes pulse {
+		0%, 100% { transform: translateY(0) scale(1); box-shadow: 0 0 0 0 color-mix(in srgb, var(--metal) 0%, transparent); }
+		50% { transform: translateY(0.1875rem) scale(1.06); box-shadow: 0 0 1.125rem 0.125rem color-mix(in srgb, var(--metal) 45%, transparent); }
+	}
 	@keyframes arrive { from { opacity: 0; } to { opacity: 1; } }
 	@media (max-width: 53.75em) {
 		.hero { grid-template-columns: 1fr; padding: 0.375rem 1rem 0.875rem; gap: 0.75rem; min-height: 0; flex: none; }
