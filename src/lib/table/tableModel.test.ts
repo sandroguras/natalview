@@ -54,6 +54,6 @@ describe('buildTableModel', () => {
 
 describe('rowPhase', () => {
 	it('waits before the row starts', () => expect(rowPhase(0, false, 0)).toBe('waiting'));
-	it('is live while its planet travels', () => expect(rowPhase(0, false, 1600)).toBe('live'));
+	it('is live while its planet travels', () => expect(rowPhase(0, false, 2400)).toBe('live'));
 	it('is done at the end', () => expect(rowPhase(0, false, Infinity)).toBe('done'));
 });

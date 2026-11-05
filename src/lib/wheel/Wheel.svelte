@@ -6,7 +6,7 @@
 	import type { Chart } from '$lib/astro/types';
 	import { polar, spreadLabels } from './geometry';
 	import {
-		TIMELINE, aspectWindow, easeInOut, easeOut, easeOutBack, pointWindow, progress
+		TIMELINE, afterglow, aspectWindow, easeInOutSine, easeOutQuint, pointWindow, progress
 	} from './timeline';
 
 	let { chart, t, onskip }: { chart: Chart | null; t: number; onskip?: () => void } = $props();
@@ -36,7 +36,8 @@
 	$effect.pre(() => {
 		if (chart && !hadChart) {
 			const m = (a: number) => ((a % 360) + 360) % 360;
-			from = { z: m(idle.z) - 720, t: m(idle.t) + 540, i: m(idle.i) - 360, o: m(idle.o) + 180 };
+			// A gentle last turn into place: under one revolution, no overshoot.
+			from = { z: m(idle.z) - 360, t: m(idle.t) + 240, i: m(idle.i) - 180, o: m(idle.o) + 90 };
 			cancelAnimationFrame(raf);
 		}
 		if (!chart && hadChart && !reduced) raf = requestAnimationFrame(spin);
@@ -109,22 +110,26 @@
 
 	// Frame values: a pure function of t once a chart is shown.
 	const T = $derived(chart ? t : 0);
-	const ringZ = $derived(chart ? from.z * (1 - easeOutBack(progress(T, { start: 0, dur: TIMELINE.RINGS }))) : idle.z);
-	const ringI = $derived(chart ? from.i * (1 - easeOutBack(progress(T, { start: 120, dur: TIMELINE.RINGS - 200 }))) : idle.i);
-	const ringT = $derived(chart ? from.t * (1 - easeOutBack(progress(T, { start: 120, dur: TIMELINE.RINGS - 200 }))) : idle.t);
-	const ringO = $derived(chart ? from.o * (1 - easeOut(progress(T, { start: 0, dur: TIMELINE.RINGS + 300 }))) : idle.o);
+	const ringZ = $derived(chart ? from.z * (1 - easeInOutSine(progress(T, { start: 0, dur: TIMELINE.RINGS }))) : idle.z);
+	const ringI = $derived(chart ? from.i * (1 - easeInOutSine(progress(T, { start: 150, dur: TIMELINE.RINGS - 150 }))) : idle.i);
+	const ringT = $derived(chart ? from.t * (1 - easeInOutSine(progress(T, { start: 150, dur: TIMELINE.RINGS - 150 }))) : idle.t);
+	const ringO = $derived(chart ? from.o * (1 - easeOutQuint(progress(T, { start: 0, dur: TIMELINE.RINGS + 400 }))) : idle.o);
 	const firstAspect = $derived(chart ? aspectWindow(0, lines.length, chart.points.length).start : Infinity);
 	const roseOpacity = $derived(chart ? 0.55 * (1 - progress(T, { start: firstAspect - 300, dur: 500 })) : 0.55);
-	const houseNumOpacity = $derived(progress(T, { start: TIMELINE.CUSPS_START + 300, dur: 500 }));
-	const axesOpacity = $derived(progress(T, { start: TIMELINE.CUSPS_START + 650, dur: 400 }));
-	const cuspOffset = (k: number) =>
-		1 - easeInOut(progress(T, { start: TIMELINE.CUSPS_START + (k % 3 ? 170 : 0) + k * 18, dur: TIMELINE.CUSPS_DUR }));
+	const houseNumOpacity = $derived(easeInOutSine(progress(T, { start: TIMELINE.CUSPS_START + 500, dur: 900 })));
+	const axesOpacity = $derived(easeInOutSine(progress(T, { start: TIMELINE.CUSPS_START + 900, dur: 700 })));
+	const cuspWindow = (k: number) => ({ start: TIMELINE.CUSPS_START + (k % 3 ? 260 : 0) + k * 40, dur: TIMELINE.CUSPS_DUR });
 	const pointFrame = (index: number) => {
 		const w = pointWindow(index, false);
-		const pe = easeOut(progress(T, w));
-		return { opacity: progress(T, { start: w.start, dur: 240 }), spin: (1 - pe) * -150 };
+		const pe = easeInOutSine(progress(T, w));
+		return { opacity: easeInOutSine(progress(T, { start: w.start, dur: 500 })), spin: (1 - pe) * -120 };
 	};
-	const lineOffset = (k: number) => 1 - easeOut(progress(T, aspectWindow(k, lines.length, chart?.points.length ?? 0)));
+	const lineWindow = (k: number) => aspectWindow(k, lines.length, chart?.points.length ?? 0);
+	/** A line being traced: how much is drawn, where the laser tip is, and the glow it leaves behind. */
+	const trace = (a: number[], b: number[], w: { start: number; dur: number }) => {
+		const p = easeInOutSine(progress(T, w));
+		return { p, tip: [a[0] + (b[0] - a[0]) * p, a[1] + (b[1] - a[1]) * p], glow: afterglow(T, w), active: p > 0 && p < 1 };
+	};
 </script>
 
 <svg
@@ -147,6 +152,10 @@
 			<stop offset="0.91" style="stop-color: var(--bg); stop-opacity: 1" />
 			<stop offset="1" style="stop-color: var(--bg); stop-opacity: 0" />
 		</radialGradient>
+		<filter id="laser-glow" x="-50%" y="-50%" width="200%" height="200%">
+			<feGaussianBlur stdDeviation="3.5" result="blur" />
+			<feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+		</filter>
 		<radialGradient id="wheel-glow">
 			<stop offset="0" style="stop-color: var(--glow); stop-opacity: 1" />
 			<stop offset="1" style="stop-color: var(--glow); stop-opacity: 0" />
@@ -191,11 +200,21 @@
 		</g>
 		<g>
 			{#each cusps as c}
+				{@const tr = trace(c.a, c.b, cuspWindow(c.k))}
 				<line
-					pathLength="1" stroke-dasharray="1" stroke-dashoffset={cuspOffset(c.k).toFixed(3)}
+					pathLength="1" stroke-dasharray="1" stroke-dashoffset={(1 - tr.p).toFixed(3)}
 					x1={f(c.a[0])} y1={f(c.a[1])} x2={f(c.b[0])} y2={f(c.b[1])}
 					stroke={c.angle ? 'var(--ink)' : 'var(--metal)'} stroke-width={c.angle ? 3 : 1} opacity={c.angle ? 1 : 0.55}
 				/>
+				{#if tr.glow > 0}
+					<line x1={f(c.a[0])} y1={f(c.a[1])} x2={f(c.b[0])} y2={f(c.b[1])} stroke="var(--laser)" stroke-width={c.angle ? 3.5 : 2} opacity={(tr.glow * 0.85).toFixed(2)} filter="url(#laser-glow)" />
+				{/if}
+				{#if tr.active}
+					<g filter="url(#laser-glow)">
+						<circle cx={f(tr.tip[0])} cy={f(tr.tip[1])} r="7" fill="var(--laser)" opacity=".55" />
+						<circle cx={f(tr.tip[0])} cy={f(tr.tip[1])} r="2.6" fill="var(--laser-core)" />
+					</g>
+				{/if}
 			{/each}
 		</g>
 		<g fill="var(--ink)" font-family="Instrument Sans, sans-serif" font-weight="600" font-size="17" text-anchor="middle" dominant-baseline="central" opacity={axesOpacity}>
@@ -203,11 +222,21 @@
 		</g>
 		<g>
 			{#each lines as l, k}
+				{@const tr = trace(l.a, l.b, lineWindow(k))}
 				<line
-					pathLength="1" stroke-dasharray="1" stroke-dashoffset={lineOffset(k).toFixed(3)}
+					pathLength="1" stroke-dasharray="1" stroke-dashoffset={(1 - tr.p).toFixed(3)}
 					x1={f(l.a[0])} y1={f(l.a[1])} x2={f(l.b[0])} y2={f(l.b[1])}
 					stroke="var(--{l.tone})" stroke-width={l.width} opacity=".85"
 				/>
+				{#if tr.glow > 0}
+					<line x1={f(l.a[0])} y1={f(l.a[1])} x2={f(l.b[0])} y2={f(l.b[1])} stroke="var(--{l.tone})" stroke-width={l.width + 1.6} opacity={(tr.glow * 0.9).toFixed(2)} filter="url(#laser-glow)" />
+				{/if}
+				{#if tr.active}
+					<g filter="url(#laser-glow)">
+						<circle cx={f(tr.tip[0])} cy={f(tr.tip[1])} r="6" fill="var(--{l.tone})" opacity=".6" />
+						<circle cx={f(tr.tip[0])} cy={f(tr.tip[1])} r="2.2" fill="var(--laser-core)" />
+					</g>
+				{/if}
 			{/each}
 		</g>
 		<g>

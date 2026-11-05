@@ -43,7 +43,7 @@
 				{@const phase = rowPhase(i, isAngle(r.id), t)}
 				{@const lon = phase === 'done' ? chart.points[i].lon : liveLon(i)}
 				{@const text = placementText(r.id, r.sign)}
-				<tr class={phase} class:first={i === 0}>
+				<tr class={phase} class:lit={phase !== 'waiting'} class:first={i === 0}>
 					<td class="g" class:sym={!BODY_GLYPHS[r.id].isText} class:txt={BODY_GLYPHS[r.id].isText}>{BODY_GLYPHS[r.id].glyph}</td>
 					<td class="n">
 						{#if text && phase === 'done'}
@@ -94,8 +94,24 @@
 	.h { width: 34px; min-width: 34px; text-align: center; border: 1px solid var(--line); border-top-width: 0; font: 400 12px 'IBM Plex Mono', monospace; color: var(--dim); }
 	tr.first .g, tr.first .n, tr.first .s, tr.first .d, tr.first .h, tr.first .a { border-top-width: 1px; border-top-style: solid; border-top-color: var(--line); }
 	.spacer { width: 10px; min-width: 10px; }
-	tr.waiting > .g, tr.waiting > .n, tr.waiting > .s, tr.waiting > .d, tr.waiting > .h { opacity: 0.28; }
-	tr > td { transition: opacity 0.35s; }
+	/* Rows materialise one by one, top to bottom: out of a soft blur, with a brief flare of laser light. */
+	tr.waiting > td { opacity: 0; }
+	tr.lit > td { animation: row-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; }
+	tr.lit > td.g, tr.lit > td.n, tr.lit > td.s, tr.lit > td.d, tr.lit > td.h {
+		animation: row-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both, flare 1.3s ease-out;
+	}
+	tr.lit > td:nth-child(2) { animation-delay: 40ms; }
+	tr.lit > td:nth-child(3) { animation-delay: 80ms; }
+	tr.lit > td:nth-child(4) { animation-delay: 120ms; }
+	tr.lit > td:nth-child(5) { animation-delay: 160ms; }
+	@keyframes row-in {
+		from { opacity: 0; filter: blur(4px); transform: translateY(-6px); }
+		to { opacity: 1; filter: none; transform: none; }
+	}
+	@keyframes flare {
+		0% { background-color: color-mix(in srgb, var(--laser) 38%, transparent); box-shadow: inset 0 0 16px color-mix(in srgb, var(--laser) 55%, transparent); text-shadow: 0 0 10px var(--laser); }
+		100% { box-shadow: inset 0 0 0 transparent; text-shadow: none; }
+	}
 	tr.live .d { color: var(--metal); }
 	.a { width: 39px; min-width: 39px; position: relative; border: 1px solid var(--line); border-left-width: 0; border-top-width: 0; }
 	.a.first-col { border-left-width: 1px; }
@@ -103,6 +119,11 @@
 	.diag { text-align: center; font-size: 19px; background: var(--panel); color: var(--metal); }
 	.mark { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr auto; align-items: center; padding: 0 4px; opacity: 0; transform: scale(0.55); transition: opacity 0.28s, transform 0.38s cubic-bezier(0.3, 1.6, 0.5, 1); }
 	.a.on .mark { opacity: 1; transform: none; }
+	.a.on:not(.empty):not(.diag) { animation: spark 0.9s ease-out; }
+	@keyframes spark {
+		0% { background-color: color-mix(in srgb, currentColor 45%, transparent); box-shadow: 0 0 14px color-mix(in srgb, currentColor 60%, transparent); }
+		100% { box-shadow: 0 0 0 transparent; }
+	}
 	.a.wide.on .mark { opacity: 0.6; }
 	.ag { font-size: 17px; text-align: center; }
 	.orb { font: 500 9px/1.05 'IBM Plex Mono', monospace; color: var(--dim); text-align: right; }

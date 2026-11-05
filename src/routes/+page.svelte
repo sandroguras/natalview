@@ -15,7 +15,7 @@
 	import { resolveBirthTime } from '$lib/time/resolve';
 	import Footer from '$lib/ui/Footer.svelte';
 	import ThemeToggle from '$lib/ui/ThemeToggle.svelte';
-	import { totalDuration } from '$lib/wheel/timeline';
+	import { tableClock, totalDuration } from '$lib/wheel/timeline';
 	import Wheel from '$lib/wheel/Wheel.svelte';
 
 	let form = $state<BirthFormValue>({ date: '', time: '12:00', place: null, settings: { ...DEFAULT_SETTINGS } });
@@ -30,6 +30,46 @@
 	let casts = 0;
 	let reduced = false;
 	let stage: HTMLElement;
+	// The table runs on its own clock, started when it scrolls into view, so its build is never missed.
+	let dataEl = $state<HTMLElement | null>(null);
+	let tableT = $state(0);
+	let tableSeen = $state(false);
+	let tableRaf = 0;
+
+	$effect(() => {
+		if (!dataEl || !chart || tableSeen) return;
+		const io = new IntersectionObserver(
+			(entries) => {
+				if (entries.some((e) => e.isIntersecting)) {
+					tableSeen = true;
+					startTable();
+				}
+			},
+			{ rootMargin: '0px 0px -25% 0px' }
+		);
+		io.observe(dataEl);
+		return () => io.disconnect();
+	});
+
+	function startTable() {
+		cancelAnimationFrame(tableRaf);
+		if (!chart || reduced) {
+			tableT = Infinity;
+			return;
+		}
+		const total = totalDuration(chart.points.length, chart.aspects.length);
+		const start = performance.now();
+		const step = (now: number) => {
+			tableT = tableClock(now - start);
+			if (tableT < total) tableRaf = requestAnimationFrame(step);
+			else tableT = Infinity;
+		};
+		tableRaf = requestAnimationFrame(step);
+	}
+
+	function goToTable() {
+		dataEl?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+	}
 
 	onMount(() => {
 		reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -38,6 +78,7 @@
 		window.addEventListener('hashchange', openShared);
 		return () => {
 			cancelAnimationFrame(raf);
+			cancelAnimationFrame(tableRaf);
 			window.removeEventListener('hashchange', openShared);
 		};
 	});
@@ -76,9 +117,12 @@
 			return;
 		}
 		cancelAnimationFrame(raf);
+		cancelAnimationFrame(tableRaf);
 		chart = null;
 		showResult = false;
 		mismatch = false;
+		tableSeen = false;
+		tableT = 0;
 		await tick();
 
 		const settings = { ...form.settings };
@@ -161,17 +205,25 @@
 </section>
 
 {#if chart}
-	<section class="data">
+	<section class="data" bind:this={dataEl}>
 		<div class="sec">
 			<h2>Chart data</h2>
-			<span>{t === Infinity ? `${chart.points.length} points · ${chart.aspects.length} aspects` : 'calculating…'}</span>
+			<span>{tableT === Infinity ? `${chart.points.length} points · ${chart.aspects.length} aspects` : 'calculating…'}</span>
 		</div>
-		<ChartTable {chart} {t} />
+		<ChartTable {chart} t={tableT} />
 		<p class="hint">Tap a planet's name for a short meaning.</p>
 	</section>
 {/if}
 
 <Footer />
+
+{#if chart && !tableSeen}
+	<button class="to-table" onclick={goToTable} aria-label="Scroll to the chart data table">
+		<span class="ring" aria-hidden="true"></span>
+		<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+		<span class="label">Chart data</span>
+	</button>
+{/if}
 
 <style>
 	.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; max-width: 1240px; margin: 0 auto; padding: 22px 28px 0; }
@@ -202,6 +254,14 @@
 	.sec h2 { font: 400 26px/1 'Cormorant Garamond', serif; margin: 0; }
 	.sec span { font: 400 12px 'IBM Plex Mono', monospace; color: var(--dim); }
 	.hint { font-size: 12px; color: var(--faint); margin: 12px 0 0; }
+	.to-table { position: fixed; left: 50%; bottom: 22px; z-index: 30; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 6px; background: none; border: 0; padding: 0; color: var(--metal); animation: arrive 0.6s ease both; }
+	.to-table:hover { transform: translateX(-50%) translateY(-2px); }
+	.to-table svg { position: relative; width: 48px; height: 48px; padding: 12px; border-radius: 50%; border: 1px solid var(--metal); background: color-mix(in srgb, var(--bg) 88%, transparent); animation: bob 1.6s ease-in-out infinite; }
+	.to-table .ring { position: absolute; top: 0; width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--metal); animation: pulse 1.6s ease-out infinite; }
+	.to-table .label { font: 500 11px 'IBM Plex Mono', monospace; letter-spacing: 0.08em; text-transform: uppercase; color: var(--dim); }
+	@keyframes pulse { from { transform: scale(1); opacity: 0.7; } to { transform: scale(1.9); opacity: 0; } }
+	@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
+	@keyframes arrive { from { opacity: 0; } to { opacity: 1; } }
 	@media (max-width: 860px) {
 		.hero { grid-template-columns: 1fr; padding: 6px 16px 14px; gap: 12px; }
 		.top { padding: 16px 16px 0; }

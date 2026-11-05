@@ -1,15 +1,17 @@
-/** Animation timings in milliseconds, taken from mockups/natal-chart.html. */
+/** Animation timings in milliseconds: an unhurried build, lines traced by a laser, about 7 s in all. */
 export const TIMELINE = {
-	RINGS: 2000,
-	CUSPS_START: 950,
-	CUSPS_DUR: 800,
-	PLANETS_START: 1550,
-	PLANET_GAP: 118,
-	PLANET_DUR: 950,
-	ANGLE_DUR: 260,
-	ASPECTS_GAP_MAX: 46,
-	ASPECTS_SPREAD: 900,
-	ASPECTS_DUR: 520,
+	RINGS: 3000,
+	CUSPS_START: 1300,
+	CUSPS_DUR: 1100,
+	PLANETS_START: 2300,
+	PLANET_GAP: 150,
+	PLANET_DUR: 1300,
+	ANGLE_DUR: 500,
+	ASPECTS_GAP_MAX: 70,
+	ASPECTS_SPREAD: 1400,
+	ASPECTS_DUR: 700,
+	/** How long a freshly traced line keeps glowing after the laser leaves it. */
+	AFTERGLOW: 900,
 	END_PAD: 300
 } as const;
 
@@ -39,3 +41,22 @@ export const progress = (t: number, w: { start: number; dur: number }) => (t ===
 export const easeOut = (x: number) => 1 - Math.pow(1 - x, 3.2);
 export const easeInOut = (x: number) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
 export const easeOutBack = (x: number) => 1 + 2.05 * Math.pow(x - 1, 3) + 1.05 * Math.pow(x - 1, 2);
+export const easeInOutSine = (x: number) => 0.5 - Math.cos(Math.PI * x) / 2;
+export const easeOutQuint = (x: number) => 1 - Math.pow(1 - x, 5);
+
+/** Glow left on a line by the laser: 1 the moment it is finished, fading to 0 over AFTERGLOW ms. */
+export function afterglow(t: number, w: { start: number; dur: number }): number {
+	if (t === Infinity) return 0;
+	const since = t - (w.start + w.dur);
+	if (since < 0 || since >= TIMELINE.AFTERGLOW) return 0;
+	return 1 - since / TIMELINE.AFTERGLOW;
+}
+
+/**
+ * The table builds on its own clock, started when it scrolls into view, so it is never missed.
+ * Maps "ms since the table became visible" onto the shared timeline so the first row appears after ~0.3 s.
+ */
+export function tableClock(msSinceSeen: number): number {
+	if (msSinceSeen === Infinity) return Infinity;
+	return msSinceSeen + TIMELINE.PLANETS_START - 300;
+}
