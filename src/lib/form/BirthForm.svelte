@@ -142,8 +142,8 @@
 		<div class="field">
 			<label for="node">Lunar node</label>
 			<select id="node" bind:value={value.settings.node}>
-				<option value="true">True node</option>
 				<option value="mean">Mean node</option>
+				<option value="true">True node</option>
 			</select>
 		</div>
 	</details>

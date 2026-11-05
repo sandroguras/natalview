@@ -17,7 +17,8 @@ export interface ChartSettings {
 	node: NodeType;
 }
 
-export const DEFAULT_SETTINGS: ChartSettings = { zodiac: 'tropical', houseSystem: 'placidus', node: 'true' };
+/** Mean node by default, as on Astro-Seek, so the figures people compare match (owner's choice, 2026-11-06). */
+export const DEFAULT_SETTINGS: ChartSettings = { zodiac: 'tropical', houseSystem: 'placidus', node: 'mean' };
 
 export interface ChartInput {
 	jdUT: number;

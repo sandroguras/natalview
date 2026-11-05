@@ -2,10 +2,12 @@ import { describe, expect, it } from 'vitest';
 import { DEFAULT_SETTINGS } from '$lib/astro/types';
 import { encodeShort, parseShort, placeSlug, type ShortLink } from './short';
 
+/** What a link without setting tokens means: tropical, Placidus, true node (fixed when links began). */
+const BASE = { zodiac: 'tropical', houseSystem: 'placidus', node: 'true' } as const;
 const lisbon: ShortLink = {
 	date: '1992-06-03', time: '07:40',
 	place: { kind: 'id', id: 2267057, slug: 'lisbon' },
-	settings: DEFAULT_SETTINGS
+	settings: { ...BASE }
 };
 
 describe('encodeShort', () => {
@@ -17,6 +19,10 @@ describe('encodeShort', () => {
 	it('adds only the settings that differ from the defaults', () => {
 		expect(encodeShort({ ...lisbon, settings: { zodiac: 'sidereal-lahiri', houseSystem: 'koch', node: 'mean' } })).toBe('1992-06-03_0740_lisbon-2267057_sidereal_koch_mean-node');
 	});
+	it('marks the mean node, which is the default for new charts', () => {
+		expect(DEFAULT_SETTINGS.node).toBe('mean');
+		expect(encodeShort({ ...lisbon, settings: DEFAULT_SETTINGS })).toBe('1992-06-03_0740_lisbon-2267057_mean-node');
+	});
 	it('adds a hand-set UTC offset', () => {
 		expect(encodeShort({ ...lisbon, offsetMinutes: 240 })).toBe('1992-06-03_0740_lisbon-2267057_utc+0400');
 		expect(encodeShort({ ...lisbon, offsetMinutes: -330 })).toBe('1992-06-03_0740_lisbon-2267057_utc-0530');
@@ -24,6 +30,9 @@ describe('encodeShort', () => {
 });
 
 describe('parseShort', () => {
+	it('reads a link without setting tokens as the true node, as it meant when it was shared', () => {
+		expect(parseShort('1992-06-03_0740_lisbon-2267057')?.settings).toEqual(BASE);
+	});
 	const round = (l: ShortLink) => expect(parseShort(encodeShort(l))).toEqual(l);
 	it('round-trips a city link', () => round(lisbon));
 	it('round-trips an unknown time', () => round({ ...lisbon, time: null }));
