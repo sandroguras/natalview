@@ -167,6 +167,8 @@
 			offsetSet: form.offsetOverrideMinutes !== undefined, tz: p.tz,
 			placeId: p.id, placeLabel: p.label, lat: p.lat, lon: p.lon, settings
 		};
+		// The result shows at once, while the wheel is still drawing, so sharing never waits on the animation.
+		showResult = true;
 		const castId = ++casts;
 		track('cast', { zodiac: settings.zodiac, houseSystem: settings.houseSystem });
 
@@ -188,7 +190,6 @@
 		const start = performance.now();
 		const step = (now: number) => {
 			t = now - start;
-			if (t >= total - 250) showResult = true;
 			if (t < total) raf = requestAnimationFrame(step);
 			else finish();
 		};
