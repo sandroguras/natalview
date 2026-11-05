@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<script>try{var t=localStorage.getItem("theme");}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");</script>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Natal chart mockup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root[data-theme="dark"]{
+  --bg:#0c0a12;--bg2:#15111d;--panel:#191422;--line:#3a3145;--ink:#efe6d4;--dim:#a2967f;--faint:#6d6456;
+  --metal:#cda85f;--metal2:#8d7238;--glow:rgba(205,168,95,.13);
+  --fire:#e5714c;--earth:#9db368;--air:#e4cf8a;--water:#67b7c2;
+  --soft:#6fb4c4;--hard:#e5714c;--btn-ink:#17110a;
+  --sky:radial-gradient(1px 1px at 12% 22%,#efe6d4aa 50%,transparent 51%),radial-gradient(1px 1px at 72% 12%,#efe6d488 50%,transparent 51%),radial-gradient(1.5px 1.5px at 88% 46%,#cda85f99 50%,transparent 51%),radial-gradient(1px 1px at 34% 8%,#efe6d466 50%,transparent 51%),radial-gradient(1px 1px at 55% 30%,#efe6d455 50%,transparent 51%),radial-gradient(1px 1px at 6% 64%,#efe6d466 50%,transparent 51%),radial-gradient(1.5px 1.5px at 40% 52%,#efe6d433 50%,transparent 51%),radial-gradient(1px 1px at 94% 80%,#efe6d466 50%,transparent 51%);
+}
+:root[data-theme="light"]{
+  --bg:#efe6d3;--bg2:#e7dcc5;--panel:#f6eedd;--line:#c9b99a;--ink:#221a12;--dim:#6b5d49;--faint:#9a8b72;
+  --metal:#7c2d1a;--metal2:#a78a5e;--glow:rgba(124,45,26,.05);
+  --fire:#b5381d;--earth:#56702a;--air:#a07a12;--water:#1d6a78;
+  --soft:#1d6a78;--hard:#b5381d;--btn-ink:#f6eedd;
+  --sky:none;
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;background:var(--sky),var(--bg);background-size:520px 520px,auto;color:var(--ink);font:15px/1.5 "Instrument Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;transition:background-color .4s,color .4s}
+.sym{font-family:"Apple Symbols","Segoe UI Symbol","Noto Sans Symbols 2",serif;font-variant-emoji:text}
+.top{display:flex;align-items:baseline;justify-content:space-between;gap:16px;max-width:1240px;margin:0 auto;padding:22px 28px 0}
+.word{font:italic 400 25px/1 "Cormorant Garamond",serif;letter-spacing:.01em}
+.word b{font-style:normal;font-weight:500;color:var(--metal)}
+.tag{font-size:12px;color:var(--dim);letter-spacing:.02em}
+.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr);gap:28px;align-items:center;max-width:1240px;margin:0 auto;padding:8px 28px 18px}
+.stage{position:relative;display:flex;justify-content:center}
+.stage:before{content:"";position:absolute;inset:6%;border-radius:50%;background:radial-gradient(circle,var(--glow),transparent 68%);pointer-events:none}
+#chart{position:relative;display:block;width:100%;max-width:min(76vh,720px);height:auto;overflow:visible}
+h1{font:400 clamp(38px,4.6vw,58px)/1.02 "Cormorant Garamond",serif;margin:0 0 14px;letter-spacing:-.01em}
+h1 i{color:var(--metal)}
+.lede{color:var(--dim);margin:0 0 22px;max-width:36ch}
+label{display:block;font-size:11px;font-weight:600;letter-spacing:.11em;text-transform:uppercase;color:var(--dim);margin:0 0 6px}
+.field{margin-bottom:14px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+input{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);color:var(--ink);font:500 15px "IBM Plex Mono",monospace;padding:7px 0;outline:0;border-radius:0}
+input:focus{border-color:var(--metal)}
+button{cursor:pointer;font:600 14px "Instrument Sans",sans-serif;border-radius:3px;transition:transform .15s,background .2s,color .2s,border-color .2s}
+button:hover{transform:translateY(-1px)}
+.cast{width:100%;margin-top:8px;padding:15px;background:var(--metal);border:1px solid var(--metal);color:var(--btn-ink);letter-spacing:.03em}
+.fine{font-size:12px;color:var(--faint);margin:12px 0 0}
+#result{display:none;opacity:0;transform:translateY(10px);transition:opacity .7s,transform .7s}
+#result.on{opacity:1;transform:none}
+.big3{list-style:none;padding:0;margin:0 0 14px}
+.big3 li{display:flex;align-items:baseline;gap:12px;font:400 clamp(27px,2.8vw,36px)/1.22 "Cormorant Garamond",serif}
+.big3 small{font:600 10px "Instrument Sans",sans-serif;letter-spacing:.13em;text-transform:uppercase;color:var(--dim);width:48px;flex:none}
+.blurb{color:var(--dim);margin:0 0 18px;max-width:38ch;font-size:14px}
+.primary{width:100%;padding:15px;background:var(--metal);border:1px solid var(--metal);color:var(--btn-ink);display:flex;flex-direction:column;gap:2px;align-items:center}
+.primary span{font-weight:400;font-size:11px;opacity:.8}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.ghost{padding:12px 10px;background:transparent;border:1px solid var(--line);color:var(--ink)}
+.ghost:hover{border-color:var(--metal)}
+.deep{width:100%;margin-top:8px;padding:12px;background:transparent;border:1px solid var(--metal);color:var(--metal);display:flex;justify-content:space-between;align-items:center}
+.deep em{font:500 13px "IBM Plex Mono",monospace;font-style:normal}
+.tip{display:block;margin-top:12px;font-size:12px;color:var(--faint);text-align:center;text-decoration:none}
+#data{display:none;max-width:1240px;margin:0 auto;padding:6px 28px 90px}
+#data.on{display:block;animation:rise .6s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.sec{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding-top:12px;margin-bottom:14px;gap:12px;flex-wrap:wrap}
+.sec h2{font:400 26px/1 "Cormorant Garamond",serif;margin:0}
+.sec span{font:400 12px "IBM Plex Mono",monospace;color:var(--dim)}
+.tablewrap{position:relative;overflow-x:auto;-webkit-overflow-scrolling:touch}
+table.grid{border-collapse:separate;border-spacing:0;font-size:13px}
+table.grid td{height:37px;padding:0;background:transparent}
+.g{width:36px;min-width:36px;text-align:center;font-size:19px;border:1px solid var(--line);position:sticky;left:0;background:var(--bg)!important;z-index:2}
+.n{width:96px;min-width:96px;padding-left:9px!important;border:1px solid var(--line);border-left:0;font-weight:500;white-space:nowrap}
+.n sup{color:var(--hard);font:500 9px "IBM Plex Mono",monospace;margin-left:2px}
+.s{width:30px;min-width:30px;text-align:center;font-size:17px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.d{width:66px;min-width:66px;font:500 13px "IBM Plex Mono",monospace;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums;white-space:nowrap}
+.h{width:34px;min-width:34px;text-align:center;border:1px solid var(--line);font:400 12px "IBM Plex Mono",monospace;color:var(--dim)}
+.spacer{width:10px;min-width:10px;border:0!important}
+tr .g,tr .n,tr .s,tr .d,tr .h{opacity:.28;transition:opacity .35s}
+tr.done .g,tr.done .n,tr.done .s,tr.done .d,tr.done .h,tr.live .g,tr.live .n,tr.live .d{opacity:1}
+tr.live .d{color:var(--metal)}
+tr .g,tr .n,tr .h,tr .s,tr .d{border-top-width:0}
+tr:first-child .g,tr:first-child .n,tr:first-child .h,tr:first-child .s,tr:first-child .d{border-top-width:1px}
+.a{width:39px;min-width:39px;position:relative;border:1px solid var(--line);border-left-width:0;border-top-width:0}
+.a.first{border-left-width:1px}
+tr:first-child .a{border-top-width:1px}
+.a.empty{border-color:color-mix(in srgb,var(--line) 45%,transparent)}
+.diag{text-align:center;font-size:19px;background:var(--panel)!important;color:var(--metal)}
+.mark{position:absolute;inset:0;display:grid;grid-template-columns:1fr auto;align-items:center;padding:0 4px;opacity:0;transform:scale(.55);transition:opacity .28s,transform .38s cubic-bezier(.3,1.6,.5,1)}
+.a.on .mark{opacity:1;transform:none}
+.mark .ag{font-size:17px;text-align:center}
+.mark .orb{font:500 9px/1.05 "IBM Plex Mono",monospace;color:var(--dim);text-align:right}
+.a.tight{outline:2px solid currentColor;outline-offset:-2px}
+.a.wide .mark{opacity:0}.a.wide.on .mark{opacity:.72}
+.soft{color:var(--soft)}.hard{color:var(--hard)}.neut{color:var(--metal)}
+.fire{color:var(--fire)}.earth{color:var(--earth)}.air{color:var(--air)}.water{color:var(--water)}
+#el{position:absolute;top:0;right:0;border-collapse:collapse;font-size:12px;z-index:1}
+#el th{font:500 11px "IBM Plex Mono",monospace;color:var(--dim);padding:5px 8px;text-align:center;white-space:nowrap}
+#el th b{color:var(--metal);font-weight:500;margin-left:5px}
+#el td{border:1px solid var(--line);width:88px;height:44px;text-align:center;font-size:17px;letter-spacing:2px;padding:3px}
+.gl{display:inline-block;animation:pop .4s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes pop{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
+.right{display:flex;align-items:center;gap:16px}
+.mode{display:inline-flex;align-items:center;gap:8px;background:transparent;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:6px 12px 6px 8px;font:500 12px "Instrument Sans",sans-serif}
+.mode:hover{border-color:var(--metal)}
+.mode svg{width:16px;height:16px;color:var(--metal)}
+.mode .sun{display:none}:root[data-theme="dark"] .mode .sun{display:block}:root[data-theme="dark"] .mode .moon{display:none}
+.dev{position:fixed;right:14px;bottom:14px;display:flex;gap:6px;align-items:center;z-index:9;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:7px 9px;font-size:12px;color:var(--dim);box-shadow:0 8px 28px #0004}
+.dev button{background:transparent;border:1px solid var(--line);color:var(--ink);padding:5px 9px;font-weight:500;font-size:12px}
+.dev button.act{border-color:var(--metal);color:var(--metal)}
+@media(max-width:1120px){#el{position:static;margin-top:22px}}
+@media(max-width:860px){
+  .hero{grid-template-columns:1fr;padding:6px 16px 14px;gap:12px}
+  .top{padding:16px 16px 0}.tag{display:none}
+  #data{padding:6px 16px 90px}
+  #el{width:100%}#el td{width:auto}
+  .dev{left:8px;right:8px;bottom:8px;justify-content:center}
+  .lede{margin-bottom:16px}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="word"><b>Natal</b>. working name</div><div class="right"><div class="tag">Free. No signup. Open source.</div><button class="mode" id="mode" aria-label="Switch light or dark mode"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.2 8.2 0 1 0 10.2 10.2z"/></svg><span id="modeLabel">Light</span></button></div></header>
+
+<section class="hero">
+  <div class="stage"><svg id="chart" viewBox="0 0 1000 1000" role="img" aria-label="Natal chart wheel"></svg></div>
+  <div id="panel">
+    <div id="form">
+      <h1>The sky,<br><i>the moment</i> you arrived.</h1>
+      <p class="lede">Your exact chart, ready to read here or to hand to your own AI.</p>
+      <div class="pair">
+        <div class="field"><label for="f1">Date of birth</label><input id="f1" value="1992-06-03"></div>
+        <div class="field"><label for="f2">Time</label><input id="f2" value="07:40"></div>
+      </div>
+      <div class="field"><label for="f3">Place</label><input id="f3" value="Lisbon, Portugal" style="font-family:'Instrument Sans',sans-serif"></div>
+      <button class="cast" id="cast">Cast my chart</button>
+      <p class="fine">Calculated in your browser. Nothing is stored on a server.</p>
+    </div>
+    <div id="result">
+      <ul class="big3">
+        <li><small>Sun</small><span><span class="sym air">♊&#xFE0E;</span> Gemini</span></li>
+        <li><small>Moon</small><span><span class="sym air">♒&#xFE0E;</span> Aquarius</span></li>
+        <li><small>Rising</small><span><span class="sym air">♎&#xFE0E;</span> Libra</span></li>
+      </ul>
+      <p class="blurb">A short plain-English summary of these three placements goes here.</p>
+      <button class="primary">Copy for ChatGPT<span>chart + ready-made prompt</span></button>
+      <div class="row2"><button class="ghost">Download</button><button class="ghost">Share link</button></div>
+      <button class="deep"><span>Deep reading, year ahead, compatibility</span><em>$3</em></button>
+      <a class="tip" href="#" onclick="return false">♥ Tip the project</a>
+    </div>
+  </div>
+</section>
+
+<section id="data">
+  <div class="sec"><h2>Chart data</h2><span id="status">calculating…</span></div>
+  <div class="tablewrap"><table class="grid" id="grid"></table><table id="el"></table></div>
+</section>
+
+<div class="dev"><span>Макет, данные выдуманы.</span><button id="re">Повторить</button></div>
+
+<script>
+(function(){
+const V='︎',CX=500;
+const SG=['♈','♉','♊','♋','♌','♍','♎','♏','♐','♑','♒','♓'];
+const SN=['Aries','Taurus','Gemini','Cancer','Leo','Virgo','Libra','Scorpio','Sagittarius','Capricorn','Aquarius','Pisces'];
+const EL=['fire','earth','air','water'];
+const ASC=183.1,MC=95.4;
+const CUSPS=[183.1,211,241,275.4,309,341,3.1,31,61,95.4,129,161];
+const B=[
+ {g:'☉',n:'Sun',l:72.4,v:.96},{g:'☽',n:'Moon',l:313.7,v:13.2},{g:'☿',n:'Mercury',l:88.2,v:1.4},{g:'♀',n:'Venus',l:40.1,v:1.2},
+ {g:'♂',n:'Mars',l:205.3,v:.55},{g:'♃',n:'Jupiter',l:141.9,v:.12},{g:'♄',n:'Saturn',l:268.6,v:-.03,r:1},{g:'♅',n:'Uranus',l:251.2,v:-.04,r:1},
+ {g:'♆',n:'Neptune',l:279.5,v:.01},{g:'♇',n:'Pluto',l:216.7,v:-.02,r:1},{g:'☊',n:'Node',l:35.2,v:-.05,r:1},{g:'⚸',n:'Lilith',l:160.4,v:.11},
+ {g:'⚷',n:'Chiron',l:102.8,v:.05},{g:'⊗',n:'Fortune',l:64.4,v:0},{g:'Vx',n:'Vertex',l:341.5,v:0,t:1},
+ {g:'AC',n:'ASC',l:ASC,v:0,t:1,ang:1},{g:'MC',n:'MC',l:MC,v:0,t:1,ang:1}
+];
+const AS=[[0,'☌','neut'],[60,'⚹','soft'],[90,'□','hard'],[120,'△','soft'],[180,'☍','hard']];
+const ang=l=>(180+(l-ASC))*Math.PI/180;
+const P=(l,r)=>[CX+r*Math.cos(ang(l)),CX-r*Math.sin(ang(l))];
+const f=n=>n.toFixed(1);
+const sign=l=>Math.floor(((l%360)+360)%360/30);
+const fmt=l=>{l=((l%360)+360)%360;const d=l%30;let g=Math.floor(d),m=Math.round((d-g)*60);if(m===60){g++;m=0}return [g,('0'+m).slice(-2)]};
+const house=l=>{for(let i=0;i<12;i++){const a=CUSPS[i],b=CUSPS[(i+1)%12];if((l-a+360)%360<(b-a+360)%360)return i+1}return 1};
+function aspect(x,y){let d=Math.abs(x.l-y.l)%360;if(d>180)d=360-d;for(const a of AS){const o=Math.abs(d-a[0]);if(o<=8){
+  const l2=(x.l+x.v*.1-y.l-y.v*.1);let d2=Math.abs(l2)%360;if(d2>180)d2=360-d2;return {a,o,ap:Math.abs(d2-a[0])<o}}}return null}
+
+/* ---------- wheel ---------- */
+const placed=B.filter(b=>!b.ang).slice().sort((a,b)=>a.l-b.l).map(b=>({b,show:b.l}));
+for(let k=0;k<40;k++){for(let i=0;i<placed.length;i++){const a=placed[i],c=placed[(i+1)%placed.length];let gap=(c.show-a.show+360)%360;if(gap<12.5){const m=(12.5-gap)/2;a.show-=m;c.show+=m}}}
+let h='<defs><filter id="gl" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.2"/></filter></defs>';
+h+='<g id="rO" fill="none" stroke="var(--metal)"><circle cx="500" cy="500" r="493" stroke-width="1"/><circle cx="500" cy="500" r="486" stroke-width=".5" opacity=".6"/>';
+for(let i=0;i<72;i++){const a=i*5*Math.PI/180;h+=`<circle cx="${f(500+489.5*Math.cos(a))}" cy="${f(500+489.5*Math.sin(a))}" r="${i%6?0.8:1.8}" fill="var(--metal)" stroke="none"/>`}
+h+='</g><g id="rZ">';
+h+='<circle cx="500" cy="500" r="480" fill="none" stroke="var(--metal)" stroke-width="1.4"/><circle cx="500" cy="500" r="418" fill="none" stroke="var(--metal)" stroke-width="1"/>';
+for(let i=0;i<12;i++){const p=P(i*30,418),q=P(i*30,480),c=P(i*30+15,449);
+  h+=`<line x1="${f(p[0])}" y1="${f(p[1])}" x2="${f(q[0])}" y2="${f(q[1])}" stroke="var(--metal)" stroke-width="1"/>`;
+  h+=`<text class="sym" x="${f(c[0])}" y="${f(c[1])}" font-size="40" text-anchor="middle" dominant-baseline="central" fill="var(--${EL[i%4]})">${SG[i]+V}</text>`;
+  [7.5,22.5].forEach(o=>{const d=P(i*30+o,449);h+=`<circle cx="${f(d[0])}" cy="${f(d[1])}" r="1.6" fill="var(--metal)" opacity=".55"/>`});}
+h+='</g><g id="rT" stroke="var(--metal)">';
+for(let i=0;i<360;i++){const L=i%10===0?20:i%5===0?13:7,p=P(i,418),q=P(i,418-L);h+=`<line x1="${f(p[0])}" y1="${f(p[1])}" x2="${f(q[0])}" y2="${f(q[1])}" stroke-width="${i%5?0.6:1.1}" opacity="${i%5?0.55:0.95}"/>`}
+h+='</g><g id="rI" fill="none" stroke="var(--metal)"><circle cx="500" cy="500" r="246" stroke-width="1.2"/><circle cx="500" cy="500" r="206" stroke-width="1"/></g>';
+h+='<g id="rose" stroke="var(--metal)" stroke-width=".6" opacity=".55">';
+for(let i=0;i<12;i++){const p=P(i*30,206),q=P(i*30+150,206);h+=`<line x1="${f(p[0])}" y1="${f(p[1])}" x2="${f(q[0])}" y2="${f(q[1])}"/>`}
+h+='</g><g id="hn" fill="var(--dim)" font-family="IBM Plex Mono" font-size="15" text-anchor="middle" dominant-baseline="central">';
+CUSPS.forEach((c,k)=>{const m=P(c+((CUSPS[(k+1)%12]-c+360)%360)/2,226);h+=`<text x="${f(m[0])}" y="${f(m[1])}">${k+1}</text>`});
+h+='</g><g id="cu">';
+CUSPS.forEach((c,k)=>{const an=k%3===0,p=P(c,246),q=P(c,an?486:398);h+=`<line class="cus" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" x1="${f(p[0])}" y1="${f(p[1])}" x2="${f(q[0])}" y2="${f(q[1])}" stroke="${an?'var(--ink)':'var(--metal)'}" stroke-width="${an?3:1}" opacity="${an?1:.55}"/>`});
+h+='</g><g id="axl" fill="var(--ink)" font-family="Instrument Sans" font-weight="600" font-size="17" text-anchor="middle" dominant-baseline="central" opacity="0">';
+[['ASC',ASC],['MC',MC],['DSC',ASC+180],['IC',MC+180]].forEach(x=>{const p=P(x[1]+(x[0]==='MC'||x[0]==='IC'?-4.2:4.2),262);h+=`<text x="${f(p[0])}" y="${f(p[1])}">${x[0]}</text>`});
+h+='</g><g id="asp">';
+const lines=[];
+const real=B.slice(0,13);
+for(let i=0;i<real.length;i++)for(let j=i+1;j<real.length;j++){const r=aspect(real[i],real[j]);if(r&&r.o<=6&&r.a[0]!==0){const p=P(real[i].l,203),q=P(real[j].l,203);lines.push(`<line class="al" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" x1="${f(p[0])}" y1="${f(p[1])}" x2="${f(q[0])}" y2="${f(q[1])}" stroke="var(--${r.a[2]})" stroke-width="${r.o<1.5?3:r.o<3.5?1.6:.9}" opacity=".85"/>`)}}
+h+=lines.join('')+'</g><g id="pl">';
+placed.forEach(o=>{const b=o.b,s=sign(b.l),[dg,mn]=fmt(b.l),t=P(b.l,398),l0=P(b.l,380),g=P(o.show,357),a=P(o.show,322),c=P(o.show,296),e=P(o.show,271);
+  h+=`<g class="pp" data-n="${b.n}" opacity="0"><line x1="${f(t[0])}" y1="${f(t[1])}" x2="${f(g[0]+(l0[0]-g[0])*.55)}" y2="${f(g[1]+(l0[1]-g[1])*.55)}" stroke="var(--metal)" stroke-width=".9"/><circle cx="${f(t[0])}" cy="${f(t[1])}" r="3" fill="var(--metal)"/>`;
+  h+=`<text class="${b.t?'':'sym'}" x="${f(g[0])}" y="${f(g[1])}" font-size="${b.t?24:36}" text-anchor="middle" dominant-baseline="central" fill="var(--ink)" ${b.t?'font-family="Instrument Sans" font-weight="600"':''}>${b.g}${b.t?'':V}</text>`;
+  h+=`<text x="${f(a[0])}" y="${f(a[1])}" font-size="19" font-family="IBM Plex Mono" font-weight="500" text-anchor="middle" dominant-baseline="central" fill="var(--ink)">${dg}°</text>`;
+  h+=`<text class="sym" x="${f(c[0])}" y="${f(c[1])}" font-size="24" text-anchor="middle" dominant-baseline="central" fill="var(--${EL[s%4]})">${SG[s]+V}</text>`;
+  h+=`<text x="${f(e[0])}" y="${f(e[1])}" font-size="14" font-family="IBM Plex Mono" text-anchor="middle" dominant-baseline="central" fill="var(--dim)">${mn}'</text></g>`;});
+h+='</g>';
+const svg=document.getElementById('chart');svg.innerHTML=h;
+const $=id=>document.getElementById(id);
+const rO=$('rO'),rZ=$('rZ'),rT=$('rT'),rI=$('rI'),rose=$('rose'),hn=$('hn'),axl=$('axl');
+const cus=[...svg.querySelectorAll('.cus')],als=[...svg.querySelectorAll('.al')],pps=[...svg.querySelectorAll('.pp')];
+
+/* ---------- combined positions + aspect staircase, as on the reference ---------- */
+let t='<tbody>';
+B.forEach((b,i)=>{t+=`<tr data-i="${i}"><td class="g ${b.t?'':'sym'}" style="${b.t?'font:600 13px Instrument Sans':''}">${b.g}${b.t?'':V}</td><td class="n">${b.n}${b.r?'<sup>R</sup>':''}</td><td class="s sym"></td><td class="d">—</td><td class="h"></td><td class="spacer"></td>`;
+  for(let j=0;j<i;j++){const r=aspect(b,B[j]);
+    if(r){const cl=r.o<1?' tight':r.o>6?' wide':'';t+=`<td class="a ${j===0?'first ':''}${r.a[2]}${cl}"><div class="mark"><span class="ag sym">${r.a[1]+V}</span><span class="orb">${Math.round(r.o)}<br>${r.ap?'a':'s'}</span></div></td>`}
+    else t+=`<td class="a empty ${j===0?'first':''}"></td>`}
+  t+=`<td class="a diag ${i===0?'first ':''}${b.t?'':'sym'}" style="${b.t?'font:600 12px Instrument Sans':''}">${b.g}${b.t?'':V}</td></tr>`});
+$('grid').innerHTML=t+'</tbody>';
+const rows=[...$('grid').querySelectorAll('tr')];
+const modes=['CAR','FIX','MUT'],elsO=[0,2,1,3],elN=['FIR','EAR','AIR','WAT'];
+let e='<tr><th></th>'+modes.map((m,i)=>`<th>${m}<b id="m${i}">0</b></th>`).join('')+'</tr>';
+elsO.forEach(x=>{e+=`<tr><th>${elN[x]}<b id="e${x}">0</b></th>`+[0,1,2].map(m=>`<td class="sym ${EL[x]}" id="c${x}${m}"></td>`).join('')+'</tr>'});
+$('el').innerHTML=e;
+
+/* ---------- timeline ---------- */
+const clamp=(x)=>x<0?0:x>1?1:x;
+const seg=(t,s,d)=>clamp((t-s)/d);
+const eOut=x=>1-Math.pow(1-x,3.2);
+const eBack=x=>{const c=1.05;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const eIO=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const RINGS=2000,CU_S=950,CU_D=800,PL_S=1550,PL_G=118,PL_D=950,TAIL=PL_S+15*PL_G;
+const AS_S=TAIL+100,AS_D=520,AS_G=lines.length?Math.min(46,900/lines.length):0;
+const CELLS=[...$('grid').querySelectorAll('.a:not(.empty):not(.diag)')];
+const END=AS_S+1300,ACT=END-250;
+let raf=0,start=0,mode='idle',cur={o:0,z:0,t:0,i:0},from={};
+const seated=new Set();
+function setRot(el,a){el.setAttribute('transform',`rotate(${a.toFixed(2)} 500 500)`)}
+function idle(ts){if(mode!=='idle')return;const s=ts/1000;cur={o:s*-2.2,z:s*4.5,t:s*-7,i:s*2.5};setRot(rO,cur.o);setRot(rZ,cur.z);setRot(rT,cur.t);setRot(rI,cur.i);setRot(rose,cur.i*-3);requestAnimationFrame(idle)}
+function reset(){seated.clear();
+  cus.forEach(c=>c.setAttribute('stroke-dashoffset','1'));als.forEach(c=>c.setAttribute('stroke-dashoffset','1'));
+  pps.forEach(p=>{p.setAttribute('opacity','0')});hn.setAttribute('opacity','0');axl.setAttribute('opacity','0');
+  rows.forEach(r=>{r.className='';r.querySelector('.s').innerHTML='';r.querySelector('.s').className='s sym';r.querySelector('.d').textContent='—';r.querySelector('.h').textContent=''});
+  CELLS.forEach(c=>c.classList.remove('on'));
+  [0,1,2,3].forEach(x=>{$('e'+x).textContent='0';[0,1,2].forEach(m=>{$('c'+x+m).innerHTML=''})});[0,1,2].forEach(m=>$('m'+m).textContent='0');
+  $('status').textContent='calculating…';}
+function seat(b,i){if(seated.has(i))return;seated.add(i);const s=sign(b.l),x=s%4,m=s%3;
+  const c=$('c'+x+m),sp=document.createElement('span');sp.className='gl '+(b.t?'':'sym');sp.textContent=b.t?b.g:b.g+V;if(b.t)sp.style.cssText='font:600 10px Instrument Sans';c.appendChild(sp);c.append(' ');
+  $('e'+x).textContent=+$('e'+x).textContent+1;$('m'+m).textContent=+$('m'+m).textContent+1;}
+function frame(ts){const t=ts-start;
+  const rp=eBack(seg(t,0,RINGS)),ip=eBack(seg(t,120,RINGS-200)),op=eOut(seg(t,0,RINGS+300));
+  setRot(rZ,from.z*(1-rp));setRot(rT,from.t*(1-ip));setRot(rI,from.i*(1-ip));setRot(rO,from.o*(1-op));setRot(rose,from.i*(1-ip));
+  cus.forEach((c,k)=>{const p=eIO(seg(t,CU_S+(k%3?170:0)+k*18,CU_D));c.setAttribute('stroke-dashoffset',(1-p).toFixed(3))});
+  hn.setAttribute('opacity',seg(t,CU_S+300,500).toFixed(2));axl.setAttribute('opacity',seg(t,CU_S+650,400).toFixed(2));
+  rose.setAttribute('opacity',(.55*(1-seg(t,AS_S-300,500))).toFixed(2));
+  B.forEach((b,i)=>{const row=rows[i],s0=b.ang?PL_S+15*PL_G:PL_S+i*PL_G,dur=b.ang?260:PL_D,x=seg(t,s0,dur);
+    if(x<=0)return;
+    const pe=eOut(x);
+    if(!b.ang){const el=pps[placed.findIndex(o=>o.b===b)];el.setAttribute('opacity',seg(t,s0,240).toFixed(2));el.setAttribute('transform',`rotate(${((1-pe)*-150).toFixed(2)} 500 500)`)}
+    if(x<1){row.className='live';const l=b.l-(1-pe)*150;const [dg,mn]=fmt(l);row.querySelector('.d').textContent=`${('0'+dg).slice(-2)}°${mn}'`;const si=sign(l),sc=row.querySelector('.s');sc.textContent=SG[si]+V;sc.className='s sym '+EL[si%4];}
+    else if(row.className!=='done'){row.className='done';const [dg,mn]=fmt(b.l),si=sign(b.l),sc=row.querySelector('.s');row.querySelector('.d').textContent=`${('0'+dg).slice(-2)}°${mn}'`;sc.textContent=SG[si]+V;sc.className='s sym '+EL[si%4];row.querySelector('.h').textContent=b.n==='ASC'?1:b.n==='MC'?10:house(b.l);seat(b,i)}
+  });
+  als.forEach((a,k)=>{const p=eOut(seg(t,AS_S+k*AS_G,AS_D));a.setAttribute('stroke-dashoffset',(1-p).toFixed(3))});
+  CELLS.forEach((c,k)=>{if(t>AS_S+k*(1000/CELLS.length))c.classList.add('on')});
+  if(t>ACT&&mode==='run'){mode='end';showResult();$('status').textContent=`${B.length} points · ${CELLS.length} aspects`}
+  if(t<END+100)raf=requestAnimationFrame(frame);
+}
+function showResult(){$('form').style.display='none';const r=$('result');r.style.display='block';requestAnimationFrame(()=>r.classList.add('on'))}
+function run(){cancelAnimationFrame(raf);reset();$('data').classList.add('on');
+  const norm=(a,turn)=>{const m=((a%360)+360)%360;return m+turn};
+  from={z:norm(cur.z,-720),t:norm(cur.t,540),i:norm(cur.i,-360),o:norm(cur.o,180)};
+  mode='run';start=performance.now();
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){start=-99999}
+  if(innerWidth<=860)document.querySelector('.stage').scrollIntoView({behavior:'smooth',block:'start'});
+  raf=requestAnimationFrame(frame)}
+$('cast').onclick=run;
+$('re').onclick=()=>{$('result').classList.remove('on');$('result').style.display='none';$('form').style.display='none';cur={o:0,z:0,t:0,i:0};run()};
+const label=()=>{$('modeLabel').textContent=document.documentElement.dataset.theme==='dark'?'Light':'Dark'};
+$('mode').onclick=()=>{const n=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=n;try{localStorage.setItem('theme',n)}catch(e){}label()};label();
+requestAnimationFrame(idle);
+})();
+</script>
+</body>
+</html>
