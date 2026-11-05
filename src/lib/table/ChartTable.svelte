@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { formatDegMin } from '$lib/astro/format';
-	import { ASPECT_GLYPHS, ASPECT_TONE, BODY_GLYPHS, SIGN_GLYPHS, elementOf } from '$lib/astro/glyphs';
+	import { ASPECT_GLYPHS, ASPECT_TONE, BODY_GLYPHS, SIGN_GLYPHS, SIGN_NAMES, elementOf } from '$lib/astro/glyphs';
 	import type { Chart } from '$lib/astro/types';
 	import { placementText } from '$lib/content/placements';
 	import { aspectWindow, easeOut, pointWindow, progress } from '$lib/wheel/timeline';
@@ -11,7 +11,25 @@
 
 	const rows = $derived(buildTableModel(chart));
 	const isAngle = (id: string) => id === 'asc' || id === 'mc';
-	let open = $state<string | null>(null);
+	// A speech-bubble tooltip next to the planet's name, instead of a row that splits the table.
+	let tip = $state<{ id: string; title: string; text: string; x: number; y: number; above: boolean } | null>(null);
+	let bubble = $state<HTMLElement | null>(null);
+
+	function showTip(e: MouseEvent, id: string, title: string, text: string) {
+		if (tip?.id === id) {
+			tip = null;
+			return;
+		}
+		const r = (e.currentTarget as HTMLElement).getBoundingClientRect();
+		const above = r.bottom + 180 > window.innerHeight;
+		tip = { id, title, text, x: r.left, y: above ? r.top - 10 : r.bottom + 10, above };
+	}
+	function closeTip(e?: Event) {
+		if (!tip) return;
+		if (e && e.type === 'click' && bubble?.contains(e.target as Node)) return;
+		if (e && e.type === 'click' && (e.target as HTMLElement).closest?.('button.name')) return;
+		tip = null;
+	}
 
 	// Aspect cells pop in one after another, starting with the first aspect line on the wheel.
 	const cellOrder = $derived.by(() => {
@@ -36,6 +54,8 @@
 	const signOf = (lon: number) => Math.floor((((lon % 360) + 360) % 360) / 30);
 </script>
 
+<svelte:window onclick={closeTip} onscroll={() => closeTip()} onresize={() => closeTip()} onkeydown={(e) => e.key === 'Escape' && closeTip()} />
+
 <div class="wrap">
 	<table class="grid">
 		<tbody>
@@ -47,7 +67,12 @@
 					<td class="g" class:sym={!BODY_GLYPHS[r.id].isText} class:txt={BODY_GLYPHS[r.id].isText}>{BODY_GLYPHS[r.id].glyph}</td>
 					<td class="n">
 						{#if text && phase === 'done'}
-							<button class="name" aria-expanded={open === r.id} onclick={() => (open = open === r.id ? null : r.id)}>{r.name}</button>
+							<button
+								class="name"
+								aria-expanded={tip?.id === r.id}
+								aria-describedby={tip?.id === r.id ? 'placement-tip' : undefined}
+								onclick={(e) => showTip(e, r.id, `${r.name} in ${SIGN_NAMES[r.sign]}`, text)}
+							>{r.name}</button>
 						{:else}
 							<span class="name">{r.name}</span>
 						{/if}
@@ -69,13 +94,16 @@
 						{/if}
 					{/each}
 				</tr>
-				{#if open === r.id && text}
-					<tr class="detail"><td colspan="5">{text}</td></tr>
-				{/if}
 			{/each}
 		</tbody>
 	</table>
 	<ElementsGrid {chart} {t} />
+	{#if tip}
+		<div class="tip" class:above={tip.above} id="placement-tip" role="tooltip" bind:this={bubble} style="left: {tip.x}px; top: {tip.y}px">
+			<b>{tip.title}</b>
+			<p>{tip.text}</p>
+		</div>
+	{/if}
 </div>
 
 <style>
@@ -128,5 +156,13 @@
 	.ag { font-size: 1.0625rem; text-align: center; }
 	.orb { font: 500 0.5625rem/1.05 'IBM Plex Mono', monospace; color: var(--dim); text-align: right; }
 	.a.tight.on { outline: 2px solid currentColor; outline-offset: -2px; }
-	.detail td { padding: 0.5rem 0.625rem 0.75rem 2.875rem; color: var(--dim); font-size: 0.8125rem; max-width: 16.375rem; border-left: 1px solid var(--line); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--panel); }
+	.tip { position: fixed; z-index: 40; width: min(18rem, calc(100vw - 2rem)); padding: 0.75rem 0.875rem 0.8125rem; background: var(--panel); color: var(--ink); border: 1px solid color-mix(in srgb, var(--metal) 55%, var(--line)); border-radius: 0.75rem; box-shadow: 0 1rem 2.5rem color-mix(in srgb, var(--bg) 85%, transparent), 0 0 1.25rem color-mix(in srgb, var(--metal) 14%, transparent); animation: tip-in 0.18s cubic-bezier(0.22, 1, 0.36, 1) both; }
+	.tip.above { transform: translateY(-100%); animation-name: tip-in-above; }
+	.tip::before { content: ''; position: absolute; left: 1.25rem; width: 0.75rem; height: 0.75rem; background: var(--panel); border: 1px solid color-mix(in srgb, var(--metal) 55%, var(--line)); transform: rotate(45deg); }
+	.tip:not(.above)::before { top: -0.4375rem; border-right: 0; border-bottom: 0; }
+	.tip.above::before { bottom: -0.4375rem; border-left: 0; border-top: 0; }
+	.tip b { display: block; font: 400 1.125rem/1.2 'Cormorant Garamond', serif; color: var(--metal); margin-bottom: 0.25rem; }
+	.tip p { margin: 0; font-size: 0.8125rem; line-height: 1.45; color: var(--dim); }
+	@keyframes tip-in { from { opacity: 0; transform: translateY(-0.25rem) scale(0.97); } to { opacity: 1; transform: none; } }
+	@keyframes tip-in-above { from { opacity: 0; transform: translateY(calc(-100% + 0.25rem)) scale(0.97); } to { opacity: 1; transform: translateY(-100%); } }
 </style>

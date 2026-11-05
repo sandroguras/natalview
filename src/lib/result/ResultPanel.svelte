@@ -46,9 +46,9 @@
 		imageBusy = true;
 		try {
 			// Loaded on demand so the image code never weighs on the first page load.
-			const { buildChartSvg, readThemeColors, svgToPng, pngFilename } = await import('$lib/export/chartImage');
+			const { buildChartSvg, readThemeColors, svgToJpeg, imageFilename } = await import('$lib/export/chartImage');
 			const { svg, width, height } = buildChartSvg(chart, meta, wheel.outerHTML, readThemeColors());
-			downloadBlob(pngFilename(meta), await svgToPng(svg, width, height));
+			downloadBlob(imageFilename(meta), await svgToJpeg(svg, width, height));
 			track('download_png');
 		} catch {
 			imageError = "Couldn't create the image. Try the text file instead.";
@@ -107,7 +107,7 @@
 			{#if menuOpen}
 				<!-- svelte-ignore a11y_no_static_element_interactions -->
 				<div class="menu" role="menu" tabindex="-1" onkeydown={(e) => e.key === 'Escape' && (menuOpen = false)}>
-					<button role="menuitem" onclick={downloadImage}><b>Image</b><span>PNG · wheel and table</span></button>
+					<button role="menuitem" onclick={downloadImage}><b>Image</b><span>JPG · wheel and table</span></button>
 					<button role="menuitem" onclick={download}><b>Text for AI</b><span>.txt · chart and prompt</span></button>
 				</div>
 			{/if}

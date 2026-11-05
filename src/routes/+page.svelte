@@ -211,7 +211,7 @@
 			<span>{tableT === Infinity ? `${chart.points.length} points · ${chart.aspects.length} aspects` : 'calculating…'}</span>
 		</div>
 		<ChartTable {chart} t={tableT} />
-		<p class="hint">Tap a planet's name for a short meaning.</p>
+		<p class="hint">Tap a planet’s name for a short meaning.</p>
 	</section>
 {/if}
 

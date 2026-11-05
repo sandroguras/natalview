@@ -1,6 +1,6 @@
 /**
  * Builds a shareable chart image (like the classic Astro-Seek sheet: wheel on top, table below) as one standalone
- * SVG, then rasterises it to PNG in the browser. No server and no libraries; loaded only when someone downloads.
+ * SVG, then rasterises it to JPEG in the browser. No server and no libraries; loaded only when someone downloads.
  */
 import { ASPECT_GLYPHS, ASPECT_TONE, BODY_GLYPHS, SIGN_GLYPHS, SIGN_NAMES, elementOf, modeOf } from '$lib/astro/glyphs';
 import type { Chart, Element, Mode } from '$lib/astro/types';
@@ -145,7 +145,7 @@ export function buildChartSvg(
 	return { svg, width: W, height: H };
 }
 
-export const pngFilename = (meta: ExportMeta) => `natal-chart-${meta.date}.png`;
+export const imageFilename = (meta: ExportMeta) => `natal-chart-${meta.date}.jpg`;
 
 /** Theme colours from the page's CSS custom properties. */
 export function readThemeColors(): ThemeColors {
@@ -154,8 +154,11 @@ export function readThemeColors(): ThemeColors {
 	return Object.fromEntries(names.map((n) => [n, css.getPropertyValue(`--${n}`).trim()]));
 }
 
-/** Rasterises the SVG at `scale`× for sharp text, and returns a PNG blob. */
-export async function svgToPng(svg: string, width: number, height: number, scale = 2): Promise<Blob> {
+/**
+ * Rasterises the SVG at `scale`× for sharp text and returns a JPEG blob. JPEG at 90% is about a quarter of the PNG
+ * size (≈760 KB vs ≈3.2 MB) and opens everywhere; the background is opaque, so nothing is lost.
+ */
+export async function svgToJpeg(svg: string, width: number, height: number, scale = 2, quality = 0.9): Promise<Blob> {
 	const url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml;charset=utf-8' }));
 	try {
 		const img = new Image();
@@ -173,7 +176,7 @@ export async function svgToPng(svg: string, width: number, height: number, scale
 		ctx.scale(scale, scale);
 		ctx.drawImage(img, 0, 0, width, height);
 		return await new Promise<Blob>((resolve, reject) =>
-			canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('chart image: PNG encoding failed'))), 'image/png')
+			canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('chart image: JPEG encoding failed'))), 'image/jpeg', quality)
 		);
 	} finally {
 		URL.revokeObjectURL(url);

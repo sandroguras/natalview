@@ -4,7 +4,7 @@ import { initEphemeris } from '$lib/astro/ephemeris';
 import { julianDayUT } from '$lib/astro/julian';
 import { DEFAULT_SETTINGS, type Chart } from '$lib/astro/types';
 import type { ExportMeta } from './aiText';
-import { buildChartSvg, IMAGE_WIDTH, pngFilename, resolveCssVars } from './chartImage';
+import { buildChartSvg, IMAGE_WIDTH, imageFilename, resolveCssVars } from './chartImage';
 
 const colors = { bg: '#0c0a12', bg2: '#15111d', panel: '#191422', line: '#3a3145', ink: '#efe6d4', dim: '#a2967f', faint: '#6d6456', metal: '#cda85f', fire: '#e5714c', earth: '#9db368', air: '#e4cf8a', water: '#67b7c2', soft: '#6fb4c4', hard: '#e5714c', glow: 'rgba(205,168,95,.13)' };
 const meta: ExportMeta = { date: '1992-06-03', time: '07:40', offsetSeconds: 3600, tz: 'Europe/Lisbon', placeLabel: 'Lisbon, Portugal', lat: 38.7167, lon: -9.1333 };
@@ -55,6 +55,6 @@ describe('buildChartSvg', () => {
 	});
 });
 
-describe('pngFilename', () => {
-	it('uses the birth date', () => expect(pngFilename(meta)).toBe('natal-chart-1992-06-03.png'));
+describe('imageFilename', () => {
+	it('uses the birth date and a .jpg extension', () => expect(imageFilename(meta)).toBe('natal-chart-1992-06-03.jpg'));
 });
