@@ -371,6 +371,6 @@ Behaviour, following the mockup and spec sections 5, 7, 9, 11:
   1. Run `vercel whoami`; if not logged in, stop and ask the owner to run `vercel login` themselves.
   2. Ask the owner which Vercel plan the account is on. If it is Pro, keep `@vercel/analytics` custom events and ask the owner to enable Web Analytics for the project. Otherwise, swap `analytics.ts` to Umami Cloud's free tier (cookieless) after the owner creates the site, and keep the same `track` signature.
   3. `vercel.json`: `{ "framework": null, "buildCommand": "npm run build", "outputDirectory": "build" }`.
-  4. Run `vercel link` (project name agreed with the owner) and `vercel deploy --prod`.
+  4. The Vercel project already exists: `project-webway` in team `sandroguras`, production URL https://project-webway.vercel.app (it currently serves the mockup). Run `vercel link --yes --project project-webway --scope sandroguras` in the repo root, then `vercel deploy --prod --scope sandroguras`; this replaces the mockup with the real site. Do not connect the Git integration unless the owner asks.
 - [ ] **Step 4: Live check.** Open the production URL; repeat the Task 12 browser check list on it; confirm a `cast` event appears in analytics.
 - [ ] **Step 5: Commit, then merge on the owner's go-ahead.** Commit `chore: add reference chart harness and deploy config`, push `first-launch`, and with the owner's go-ahead merge into `main`.
