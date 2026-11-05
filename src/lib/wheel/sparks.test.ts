@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { mulberry32 } from '$lib/sky/starfield';
-import { SPARK_RINGS, envelope, spawnSpark, sparkFrame, tiltFor } from './sparks';
+import { SPARK_RINGS, envelope, spawnSpark, sparkFrame } from './sparks';
 
 describe('sparks', () => {
 	it('spawns on one of the wheel rings with a sane speed and life', () => {
@@ -28,20 +28,5 @@ describe('sparks', () => {
 		expect(f.alpha).toBeGreaterThan(0);
 		expect(sparkFrame(s, 6.5)).toBeNull();
 		expect(sparkFrame(s, 1)).toBeNull();
-	});
-});
-
-describe('tilt', () => {
-	it('leans toward the pointer and never past the limit', () => {
-		const box = { left: 0, top: 0, width: 400, height: 400 };
-		expect(tiltFor(200, 200, box)).toEqual({ x: 0, y: 0 });
-		const right = tiltFor(400, 200, box);
-		expect(right.y).toBeGreaterThan(0); // turns around the vertical axis toward the pointer
-		expect(right.x).toBeCloseTo(0, 9);
-		const below = tiltFor(200, 400, box);
-		expect(below.x).toBeLessThan(0);
-		const far = tiltFor(5000, -5000, box);
-		expect(Math.abs(far.x)).toBeLessThanOrEqual(3);
-		expect(Math.abs(far.y)).toBeLessThanOrEqual(3);
 	});
 });

@@ -110,6 +110,17 @@
 
 	/** The planet under the mouse: its aspect lines light up and the others step back. */
 	let hovered = $state<string | null>(null);
+	// Leaving waits a moment: crossing the small gap between a label's parts, or moving to a neighbour,
+	// shouldn't make the lines blink off and on.
+	let leaveTimer: ReturnType<typeof setTimeout> | undefined;
+	function enter(id: string) {
+		clearTimeout(leaveTimer);
+		hovered = id;
+	}
+	function leave(id: string) {
+		clearTimeout(leaveTimer);
+		leaveTimer = setTimeout(() => hovered === id && (hovered = null), 160);
+	}
 	const lineOpacity = (ids: string[]) => (hovered === null ? 0.85 : ids.includes(hovered) ? 1 : 0.16);
 
 	// Frame values: a pure function of t once a chart is shown.
@@ -249,7 +260,9 @@
 			{#each labels as L (L.p.id)}
 				{@const fr = pointFrame(L.index)}
 				<!-- svelte-ignore a11y_no_static_element_interactions -->
-				<g class="body" opacity={fr.opacity.toFixed(2)} transform={rot(fr.spin)} onmouseenter={() => (hovered = L.p.id)} onmouseleave={() => hovered === L.p.id && (hovered = null)}>
+				<g class="body" opacity={fr.opacity.toFixed(2)} transform={rot(fr.spin)} onmouseenter={() => enter(L.p.id)} onmouseleave={() => leave(L.p.id)}>
+						<!-- An invisible band over the whole label column, so the hover holds between its parts. -->
+						<polyline class="hit" points="{f(L.tip[0])},{f(L.tip[1])} {f(L.g[0])},{f(L.g[1])} {f(L.min[0])},{f(L.min[1])}" fill="none" stroke="transparent" stroke-width="50" stroke-linecap="round" stroke-linejoin="round" pointer-events="stroke" />
 					<line x1={f(L.tip[0])} y1={f(L.tip[1])} x2={f(L.lead[0])} y2={f(L.lead[1])} stroke="var(--metal)" stroke-width=".9" />
 					<circle cx={f(L.tip[0])} cy={f(L.tip[1])} r="3" fill="var(--metal)" />
 					{#if L.glyph.isText}
@@ -294,7 +307,7 @@
 	@media (prefers-reduced-motion: reduce) {
 		.flare:hover .pulse { animation: none; filter: drop-shadow(0 0 0.375rem var(--metal)); }
 	}
-	.aline { transition: opacity 0.3s ease; }
+	.aline { transition: opacity 0.45s ease; }
 	/* No box after a mouse click; keyboard users get a thin round ring instead. */
 	svg:focus { outline: none; }
 	svg:focus-visible { outline: 1.5px solid var(--metal); outline-offset: 0.375rem; }
