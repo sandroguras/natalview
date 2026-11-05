@@ -56,10 +56,11 @@ describe('buildChart', () => {
 		expect(sum(c.modes)).toBe(c.points.length);
 	});
 
-	it('uses the mean node when asked', () => {
+	it('uses the node type it is asked for (mean by default)', () => {
 		const t = london(12);
-		const m = buildChart({ ...t.input, settings: { ...DEFAULT_SETTINGS, node: 'mean' } });
-		expect(lonOf(t, 'node')).not.toBeCloseTo(lonOf(m, 'node'), 3);
+		expect(DEFAULT_SETTINGS.node).toBe('mean');
+		const tr = buildChart({ ...t.input, settings: { ...DEFAULT_SETTINGS, node: 'true' } });
+		expect(lonOf(t, 'node')).not.toBeCloseTo(lonOf(tr, 'node'), 3);
 	});
 });
 

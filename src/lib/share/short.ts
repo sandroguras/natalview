@@ -3,10 +3,10 @@
  *   1992-06-03_0740_lisbon-2267057                  date, time, city slug + GeoNames id
  *   1992-06-03_x_lisbon-2267057                     unknown time
  *   1992-06-03_0740_38.7167,-9.1333,Europe/Lisbon   coordinates and zone instead of a city
- *   …_sidereal_koch_mean-node_utc+0400              settings that differ from the defaults, hand-set offset
+ *   …_sidereal_koch_mean-node_utc+0400              settings that differ from LINK_BASE, hand-set offset
  * The slug tells the site which small place shard to load to find the id.
  */
-import { DEFAULT_SETTINGS, type ChartSettings, type HouseSystem } from '$lib/astro/types';
+import type { ChartSettings, HouseSystem } from '$lib/astro/types';
 import { normalize } from '$lib/places/normalize';
 import { validZone } from './link';
 
@@ -24,6 +24,12 @@ export interface ShortLink {
 const HOUSES: HouseSystem[] = ['placidus', 'whole-sign', 'koch', 'equal', 'porphyry', 'regiomontanus', 'campanus'];
 const pad = (n: number) => String(n).padStart(2, '0');
 
+/**
+ * What a link with no setting tokens means. Fixed when links began (true node then), so links already
+ * shared keep showing the same chart after the site's default moved to the mean node.
+ */
+const LINK_BASE: ChartSettings = { zodiac: 'tropical', houseSystem: 'placidus', node: 'true' };
+
 /** "São Paulo, São Paulo, Brazil" → "sao-paulo". */
 export function placeSlug(label: string): string {
 	const s = normalize(label.split(',')[0]).replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-+|-+$/g, '');
@@ -34,9 +40,9 @@ export function encodeShort(l: ShortLink): string {
 	const time = l.time ? l.time.replace(':', '') : 'x';
 	const place = l.place.kind === 'id' ? `${l.place.slug}-${l.place.id}` : `${l.place.lat},${l.place.lon},${l.place.tz}`;
 	const parts = [l.date, time, place];
-	if (l.settings.zodiac !== DEFAULT_SETTINGS.zodiac) parts.push('sidereal');
-	if (l.settings.houseSystem !== DEFAULT_SETTINGS.houseSystem) parts.push(l.settings.houseSystem);
-	if (l.settings.node !== DEFAULT_SETTINGS.node) parts.push('mean-node');
+	if (l.settings.zodiac !== LINK_BASE.zodiac) parts.push('sidereal');
+	if (l.settings.houseSystem !== LINK_BASE.houseSystem) parts.push(l.settings.houseSystem);
+	if (l.settings.node !== LINK_BASE.node) parts.push('mean-node');
 	if (l.offsetMinutes !== undefined) {
 		const m = Math.abs(l.offsetMinutes);
 		parts.push(`utc${l.offsetMinutes < 0 ? '-' : '+'}${pad(Math.floor(m / 60))}${pad(m % 60)}`);
@@ -85,7 +91,7 @@ export function parseShort(fragment: string): ShortLink | null {
 	}
 	const place = parsePlace(m[3]);
 	if (!place) return null;
-	const settings: ChartSettings = { ...DEFAULT_SETTINGS };
+	const settings: ChartSettings = { ...LINK_BASE };
 	const link: ShortLink = { date: m[1], time, place, settings };
 	for (const t of m[4].split('_').filter(Boolean)) {
 		if (t === 'sidereal') settings.zodiac = 'sidereal-lahiri';
