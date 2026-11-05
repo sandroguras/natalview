@@ -73,3 +73,15 @@ describe('shardKey', () => {
 	});
 	it('ignores leading punctuation', () => expect(shardKey("'s-Hertogenbosch")).toBe('0073'));
 });
+
+describe('sameText', () => {
+	it('treats a stray space as the same place', async () => {
+		const { sameText } = await import('./normalize');
+		expect(sameText('Kyiv, Kyiv City, Ukraine ', 'Kyiv, Kyiv City, Ukraine')).toBe(true);
+		expect(sameText('kyiv kyiv city ukraine', 'Kyiv, Kyiv City, Ukraine')).toBe(true);
+	});
+	it('notices a real edit', async () => {
+		const { sameText } = await import('./normalize');
+		expect(sameText('Kyi', 'Kyiv, Kyiv City, Ukraine')).toBe(false);
+	});
+});

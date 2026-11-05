@@ -1,0 +1,21 @@
+import { describe, expect, it } from 'vitest';
+import { DEFAULT_SETTINGS } from '$lib/astro/types';
+import { castBlocker } from './blocker';
+import type { BirthFormValue } from './types';
+
+const place = { id: 703448, label: 'Kyiv, Kyiv City, Ukraine', lat: 50.45, lon: 30.52, tz: 'Europe/Kyiv' };
+const ready: BirthFormValue = { date: '1990-03-10', time: '09:15', place, settings: DEFAULT_SETTINGS };
+
+describe('castBlocker', () => {
+	it('says nothing when the form is ready', () => expect(castBlocker(ready)).toBeNull());
+	it('asks for a place picked from the list', () => expect(castBlocker({ ...ready, place: null })).toBe('Choose your place of birth from the suggestions.'));
+	it('asks for a date', () => expect(castBlocker({ ...ready, date: '' })).toBe('Enter your date of birth.'));
+	it('asks for a time unless it is unknown', () => {
+		expect(castBlocker({ ...ready, time: '' })).toBe('Enter your birth time, or tick “I don’t know the birth time”.');
+		expect(castBlocker({ ...ready, time: null })).toBeNull();
+	});
+	it('leaves other problems to their own messages', () => {
+		expect(castBlocker(ready)).toBeNull();
+		expect(castBlocker(ready)).toBeNull();
+	});
+});

@@ -25,3 +25,30 @@ describe('isAllowedBirthDate', () => {
 		expect(isAllowedBirthDate('2026-11-06', '2026-11-05')).toBe(false);
 	});
 });
+
+describe('composeDate', () => {
+	it('builds an ISO date from day, month and year', async () => {
+		const { composeDate } = await import('./dates');
+		expect(composeDate('23', '8', '1979')).toBe('1979-08-23');
+		expect(composeDate('3', '11', '2001')).toBe('2001-11-03');
+	});
+	it('rejects incomplete or impossible dates', async () => {
+		const { composeDate } = await import('./dates');
+		expect(composeDate('', '8', '1979')).toBeNull();
+		expect(composeDate('23', '', '1979')).toBeNull();
+		expect(composeDate('23', '8', '79')).toBeNull();
+		expect(composeDate('31', '2', '1990')).toBeNull();
+		expect(composeDate('29', '2', '1900')).toBeNull();
+		expect(composeDate('29', '2', '2000')).toBe('2000-02-29');
+		expect(composeDate('0', '8', '1979')).toBeNull();
+		expect(composeDate('1x', '8', '1979')).toBeNull();
+	});
+});
+
+describe('splitDate', () => {
+	it('splits an ISO date into day, month and year fields', async () => {
+		const { splitDate } = await import('./dates');
+		expect(splitDate('1979-08-07')).toEqual({ day: '07', month: '8', year: '1979' });
+		expect(splitDate('')).toBeNull();
+	});
+});

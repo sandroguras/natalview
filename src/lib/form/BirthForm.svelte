@@ -3,6 +3,8 @@
 	import type { HouseSystem } from '$lib/astro/types';
 	import { isFutureDate, MIN_BIRTH_DATE, todayIso } from '$lib/time/dates';
 	import { formatOffset, formatOffsetSeconds, resolveBirthTime, type BirthTimeResult } from '$lib/time/resolve';
+	import { castBlocker } from './blocker';
+	import DateFields from './DateFields.svelte';
 	import PlaceSearch from './PlaceSearch.svelte';
 	import type { BirthFormValue } from './types';
 
@@ -16,6 +18,8 @@
 	onMount(() => (today = todayIso()));
 	const future = $derived(/^\d{4}-\d{2}-\d{2}$/.test(value.date) && isFutureDate(value.date, today));
 	const tooEarly = $derived(/^\d{4}-\d{2}-\d{2}$/.test(value.date) && value.date < MIN_BIRTH_DATE);
+	/** Why "Cast my chart" is disabled, shown under it (future/too-early dates have their own message). */
+	const blocker = $derived(future || tooEarly ? null : castBlocker(value));
 	let offsetText = $state('');
 	let offsetError = $state('');
 
@@ -54,11 +58,10 @@
 </script>
 
 <form onsubmit={submit} novalidate>
-	<div class="pair">
-		<div class="field">
-			<label for="date">Date of birth</label>
-			<input id="date" type="date" min={MIN_BIRTH_DATE} max={today} required bind:value={value.date} oninput={() => { value.overlap = undefined; value.offsetOverrideMinutes = undefined; }} />
-		</div>
+	<DateFields bind:value={value.date} onchange={() => { value.overlap = undefined; value.offsetOverrideMinutes = undefined; }} />
+	{#if future}<p class="note err" role="alert">That date is in the future. Enter a birth date up to today.</p>{/if}
+	{#if tooEarly}<p class="note err" role="alert">We calculate charts for births from 1900 onwards.</p>{/if}
+	<div class="pair time-row">
 		<div class="field">
 			<label for="time">Time</label>
 			<input
@@ -69,22 +72,20 @@
 				oninput={(e) => { value.time = e.currentTarget.value; value.overlap = undefined; }}
 			/>
 		</div>
+		<label class="check">
+			<input
+				type="checkbox"
+				checked={value.time === null}
+				onchange={(e) => {
+					if (e.currentTarget.checked) {
+						remembered = value.time ?? remembered;
+						value.time = null;
+					} else value.time = remembered;
+				}}
+			/>
+			I don't know the birth time
+		</label>
 	</div>
-	{#if future}<p class="note err" role="alert">That date is in the future. Enter a birth date up to today.</p>{/if}
-	{#if tooEarly}<p class="note err" role="alert">We calculate charts for births from 1900 onwards.</p>{/if}
-	<label class="check">
-		<input
-			type="checkbox"
-			checked={value.time === null}
-			onchange={(e) => {
-				if (e.currentTarget.checked) {
-					remembered = value.time ?? remembered;
-					value.time = null;
-				} else value.time = remembered;
-			}}
-		/>
-		I don't know the birth time
-	</label>
 
 	<PlaceSearch bind:place={value.place} />
 
@@ -146,7 +147,8 @@
 		</div>
 	</details>
 
-	<button class="cast" type="submit" disabled={resolved?.status !== 'ok'}>Cast my chart</button>
+	<button class="cast" type="submit" disabled={resolved?.status !== 'ok'} aria-describedby={blocker ? 'cast-blocker' : undefined}>Cast my chart</button>
+	{#if blocker}<p class="fine blocker" id="cast-blocker">{blocker}</p>{/if}
 	<p class="fine">Calculated in your browser. Nothing is stored on a server.</p>
 </form>
 
@@ -158,7 +160,9 @@
 	select { background-color: var(--bg); font-family: 'Instrument Sans', sans-serif; }
 	input:focus, select:focus { border-color: var(--metal); }
 	input:disabled { opacity: 0.4; }
-	.check { display: flex; align-items: center; gap: 0.5rem; text-transform: none; letter-spacing: 0; font: 400 0.8125rem 'Instrument Sans', sans-serif; color: var(--dim); margin: -0.25rem 0 1rem; }
+	.check { display: flex; align-items: center; gap: 0.5rem; text-transform: none; letter-spacing: 0; font: 400 0.8125rem 'Instrument Sans', sans-serif; color: var(--dim); margin: 0; }
+	.time-row { align-items: end; margin-bottom: 0.25rem; }
+	.time-row .check { padding-bottom: 1.375rem; }
 	.check input { width: auto; }
 	.offset { display: flex; flex-wrap: wrap; align-items: center; gap: 0.375rem; font-size: 0.8125rem; color: var(--dim); margin: -0.25rem 0 0.5rem; }
 	.offset .mono { color: var(--ink); }
@@ -174,4 +178,5 @@
 	.cast { width: 100%; margin-top: 0.25rem; padding: 0.9375rem; background: var(--metal); border: 1px solid var(--metal); color: var(--btn-ink); letter-spacing: 0.03em; }
 	.cast:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
 	.fine { font-size: 0.75rem; color: var(--faint); margin: 0.75rem 0 0; }
+	.blocker { color: var(--metal); }
 </style>
