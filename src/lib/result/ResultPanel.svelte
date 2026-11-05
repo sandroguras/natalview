@@ -92,25 +92,25 @@
 
 <style>
 	.result { animation: rise 0.7s ease both; }
-	@keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-	.big3 { list-style: none; padding: 0; margin: 0 0 14px; }
-	.big3 li { display: flex; align-items: baseline; gap: 12px; font: 400 clamp(27px, 2.8vw, 36px)/1.22 'Cormorant Garamond', serif; }
-	.big3 small { font: 600 10px 'Instrument Sans', sans-serif; letter-spacing: 0.13em; text-transform: uppercase; color: var(--dim); width: 52px; flex: none; }
-	.blurb { color: var(--dim); margin: 0 0 14px; max-width: 42ch; font-size: 14px; }
-	.warn { color: var(--hard); font-size: 13px; margin: 0 0 10px; }
-	.note { color: var(--metal); font-size: 12px; margin: 0 0 10px; }
-	.topic { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 12px; color: var(--dim); margin-bottom: 8px; }
-	.topic select { background-color: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 3px; padding: 6px 10px; font: 500 13px 'Instrument Sans', sans-serif; }
-	.primary { width: 100%; padding: 15px; background: var(--metal); border: 1px solid var(--metal); color: var(--btn-ink); display: flex; flex-direction: column; gap: 2px; align-items: center; }
-	.primary span { font-weight: 400; font-size: 11px; opacity: 0.8; }
-	.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
-	.ghost { padding: 12px 10px; background: transparent; border: 1px solid var(--line); color: var(--ink); }
+	@keyframes rise { from { opacity: 0; transform: translateY(0.625rem); } to { opacity: 1; transform: none; } }
+	.big3 { list-style: none; padding: 0; margin: 0 0 0.875rem; }
+	.big3 li { display: flex; align-items: baseline; gap: 0.75rem; font: 400 clamp(1.6875rem, 2.8vw, 2.25rem)/1.22 'Cormorant Garamond', serif; }
+	.big3 small { font: 600 0.625rem 'Instrument Sans', sans-serif; letter-spacing: 0.13em; text-transform: uppercase; color: var(--dim); width: 3.25rem; flex: none; }
+	.blurb { color: var(--dim); margin: 0 0 0.875rem; max-width: 42ch; font-size: 0.875rem; }
+	.warn { color: var(--hard); font-size: 0.8125rem; margin: 0 0 0.625rem; }
+	.note { color: var(--metal); font-size: 0.75rem; margin: 0 0 0.625rem; }
+	.topic { display: flex; align-items: center; justify-content: space-between; gap: 0.625rem; font-size: 0.75rem; color: var(--dim); margin-bottom: 0.5rem; }
+	.topic select { background-color: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 0.1875rem; padding: 0.375rem 0.625rem; font: 500 0.8125rem 'Instrument Sans', sans-serif; }
+	.primary { width: 100%; padding: 0.9375rem; background: var(--metal); border: 1px solid var(--metal); color: var(--btn-ink); display: flex; flex-direction: column; gap: 2px; align-items: center; }
+	.primary span { font-weight: 400; font-size: 0.6875rem; opacity: 0.8; }
+	.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-top: 0.5rem; }
+	.ghost { padding: 0.75rem 0.625rem; background: transparent; border: 1px solid var(--line); color: var(--ink); }
 	.ghost:hover { border-color: var(--metal); }
 	.ghost.strong { border-color: var(--metal); color: var(--metal); }
-	.confirm { margin-top: 8px; padding: 12px; border: 1px solid var(--line); border-radius: 4px; background: var(--panel); font-size: 13px; }
+	.confirm { margin-top: 0.5rem; padding: 0.75rem; border: 1px solid var(--line); border-radius: 0.25rem; background: var(--panel); font-size: 0.8125rem; }
 	.confirm p { margin: 0; }
-	.deep { width: 100%; margin-top: 8px; padding: 12px; background: transparent; border: 1px solid var(--metal); color: var(--metal); display: flex; justify-content: space-between; align-items: center; gap: 10px; text-align: left; }
-	.deep em { font: 500 13px 'IBM Plex Mono', monospace; font-style: normal; }
-	.edit { display: block; margin: 14px auto 0; background: none; border: 0; color: var(--dim); font: 400 12px 'Instrument Sans', sans-serif; text-decoration: underline; text-underline-offset: 3px; }
+	.deep { width: 100%; margin-top: 0.5rem; padding: 0.75rem; background: transparent; border: 1px solid var(--metal); color: var(--metal); display: flex; justify-content: space-between; align-items: center; gap: 0.625rem; text-align: left; }
+	.deep em { font: 500 0.8125rem 'IBM Plex Mono', monospace; font-style: normal; }
+	.edit { display: block; margin: 0.875rem auto 0; background: none; border: 0; color: var(--dim); font: 400 0.75rem 'Instrument Sans', sans-serif; text-decoration: underline; text-underline-offset: 0.1875rem; }
 	.edit:hover { color: var(--metal); transform: none; }
 </style>

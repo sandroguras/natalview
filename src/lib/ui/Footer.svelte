@@ -6,8 +6,8 @@
 </footer>
 
 <style>
-	footer { max-width: 1240px; margin: 0 auto; padding: 28px 28px 48px; display: flex; flex-wrap: wrap; gap: 8px 22px; border-top: 1px solid var(--line); font-size: 12px; color: var(--faint); }
+	footer { width: 100%; max-width: 100rem; margin: auto auto 0; padding: 1.5rem 1.75rem 1.75rem; display: flex; flex-wrap: wrap; gap: 0.5rem 1.375rem; border-top: 1px solid var(--line); font-size: 0.75rem; color: var(--faint); }
 	a { color: var(--dim); text-decoration: none; }
 	a:hover { color: var(--metal); }
-	@media (max-width: 860px) { footer { padding: 22px 16px 40px; } }
+	@media (max-width: 53.75em) { footer { padding: 1.375rem 1rem 2rem; } }
 </style>

@@ -26,7 +26,7 @@
 </button>
 
 <style>
-	.mode { display: inline-flex; align-items: center; gap: 8px; background: transparent; border: 1px solid var(--line); color: var(--ink); border-radius: 999px; padding: 6px 12px 6px 8px; font: 500 12px 'Instrument Sans', sans-serif; }
+	.mode { display: inline-flex; align-items: center; gap: 0.5rem; background: transparent; border: 1px solid var(--line); color: var(--ink); border-radius: 62.4375rem; padding: 0.375rem 0.75rem 0.375rem 0.5rem; font: 500 0.75rem 'Instrument Sans', sans-serif; }
 	.mode:hover { border-color: var(--metal); }
-	svg { width: 16px; height: 16px; color: var(--metal); }
+	svg { width: 1rem; height: 1rem; color: var(--metal); }
 </style>

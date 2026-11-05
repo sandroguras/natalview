@@ -151,27 +151,27 @@
 </form>
 
 <style>
-	label { display: block; font-size: 11px; font-weight: 600; letter-spacing: 0.11em; text-transform: uppercase; color: var(--dim); margin: 0 0 6px; }
-	.field { margin-bottom: 14px; }
-	.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-	input, select { width: 100%; background: transparent; border: 0; border-bottom: 1px solid var(--line); color: var(--ink); font: 500 15px 'IBM Plex Mono', monospace; padding: 7px 0; outline: 0; border-radius: 0; color-scheme: light dark; }
+	label { display: block; font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.11em; text-transform: uppercase; color: var(--dim); margin: 0 0 0.375rem; }
+	.field { margin-bottom: 0.875rem; }
+	.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+	input, select { width: 100%; background: transparent; border: 0; border-bottom: 1px solid var(--line); color: var(--ink); font: 500 0.9375rem 'IBM Plex Mono', monospace; padding: 0.4375rem 0; outline: 0; border-radius: 0; color-scheme: light dark; }
 	select { background-color: var(--bg); font-family: 'Instrument Sans', sans-serif; }
 	input:focus, select:focus { border-color: var(--metal); }
 	input:disabled { opacity: 0.4; }
-	.check { display: flex; align-items: center; gap: 8px; text-transform: none; letter-spacing: 0; font: 400 13px 'Instrument Sans', sans-serif; color: var(--dim); margin: -4px 0 16px; }
+	.check { display: flex; align-items: center; gap: 0.5rem; text-transform: none; letter-spacing: 0; font: 400 0.8125rem 'Instrument Sans', sans-serif; color: var(--dim); margin: -0.25rem 0 1rem; }
 	.check input { width: auto; }
-	.offset { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 13px; color: var(--dim); margin: -4px 0 8px; }
+	.offset { display: flex; flex-wrap: wrap; align-items: center; gap: 0.375rem; font-size: 0.8125rem; color: var(--dim); margin: -0.25rem 0 0.5rem; }
 	.offset .mono { color: var(--ink); }
-	.offset input { width: 90px; font-size: 13px; padding: 2px 0; }
-	.note { font-size: 12px; color: var(--metal); margin: 0 0 8px; }
-	.err { color: var(--hard); font-size: 12px; }
-	.choices { display: flex; gap: 8px; margin-bottom: 10px; }
-	.ghost { flex: 1; padding: 10px; background: transparent; border: 1px solid var(--line); color: var(--ink); }
-	.link { background: none; border: 0; padding: 0; color: var(--metal); font: 400 12px 'Instrument Sans', sans-serif; text-decoration: underline; text-underline-offset: 3px; }
+	.offset input { width: 5.625rem; font-size: 0.8125rem; padding: 2px 0; }
+	.note { font-size: 0.75rem; color: var(--metal); margin: 0 0 0.5rem; }
+	.err { color: var(--hard); font-size: 0.75rem; }
+	.choices { display: flex; gap: 0.5rem; margin-bottom: 0.625rem; }
+	.ghost { flex: 1; padding: 0.625rem; background: transparent; border: 1px solid var(--line); color: var(--ink); }
+	.link { background: none; border: 0; padding: 0; color: var(--metal); font: 400 0.75rem 'Instrument Sans', sans-serif; text-decoration: underline; text-underline-offset: 0.1875rem; }
 	.link:hover { transform: none; }
-	.settings { margin: 4px 0 14px; font-size: 13px; color: var(--dim); }
-	.settings summary { cursor: pointer; margin-bottom: 10px; }
-	.cast { width: 100%; margin-top: 4px; padding: 15px; background: var(--metal); border: 1px solid var(--metal); color: var(--btn-ink); letter-spacing: 0.03em; }
+	.settings { margin: 0.25rem 0 0.875rem; font-size: 0.8125rem; color: var(--dim); }
+	.settings summary { cursor: pointer; margin-bottom: 0.625rem; }
+	.cast { width: 100%; margin-top: 0.25rem; padding: 0.9375rem; background: var(--metal); border: 1px solid var(--metal); color: var(--btn-ink); letter-spacing: 0.03em; }
 	.cast:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
-	.fine { font-size: 12px; color: var(--faint); margin: 12px 0 0; }
+	.fine { font-size: 0.75rem; color: var(--faint); margin: 0.75rem 0 0; }
 </style>

@@ -226,47 +226,49 @@
 {/if}
 
 <style>
-	.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; max-width: 1240px; margin: 0 auto; padding: 22px 28px 0; }
-	.word { font: italic 400 26px/1 'Cormorant Garamond', serif; }
+	.top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%; max-width: 100rem; margin: 0 auto; padding: 1.375rem 1.75rem 0; }
+	.word { font: italic 400 1.625rem/1 'Cormorant Garamond', serif; }
 	.word b { font-style: normal; font-weight: 500; color: var(--metal); }
-	.right { display: flex; align-items: center; gap: 16px; }
-	.tag { font-size: 12px; color: var(--dim); letter-spacing: 0.02em; }
-	.hero { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(300px, 1fr); gap: 28px; align-items: center; max-width: 1240px; margin: 0 auto; padding: 8px 28px 18px; }
-	.stage { position: relative; display: flex; flex-direction: column; align-items: center; scroll-margin-top: 8px; }
-	.stage :global(svg) { position: relative; max-width: min(76vh, 720px); }
-	h1 { font: 400 clamp(38px, 4.6vw, 58px)/1.02 'Cormorant Garamond', serif; margin: 0 0 14px; letter-spacing: -0.01em; }
+	.right { display: flex; align-items: center; gap: 1rem; }
+	.tag { font-size: 0.75rem; color: var(--dim); letter-spacing: 0.02em; }
+	/* The first screen fills the window: wheel and panel centred, the footer (or the table) below. */
+	.hero { flex: 1 0 auto; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(20rem, 1fr); gap: clamp(1.75rem, 3vw, 3.5rem); align-items: center; width: 100%; max-width: 100rem; min-height: calc(100svh - 4rem); margin: 0 auto; padding: 0.5rem 1.75rem 1.125rem; }
+	:global(body:not(:has(.data))) .hero { min-height: 0; }
+	.stage { position: relative; display: flex; flex-direction: column; align-items: center; scroll-margin-top: 0.5rem; }
+	.stage :global(svg) { position: relative; max-width: min(80svh, 56.25rem); }
+	h1 { font: 400 clamp(2.375rem, 4.6vw, 3.625rem)/1.02 'Cormorant Garamond', serif; margin: 0 0 0.875rem; letter-spacing: -0.01em; }
 	h1 i { color: var(--metal); }
-	.lede { color: var(--dim); margin: 0 0 22px; max-width: 36ch; }
-	.err { color: var(--hard); font-size: 13px; }
+	.lede { color: var(--dim); margin: 0 0 1.375rem; max-width: 36ch; }
+	.err { color: var(--hard); font-size: 0.8125rem; }
 	/* Plates keep the foreground in front of the moving sky: planets pass behind them. */
 	.panel, .data {
 		position: relative;
 		/* No backdrop-filter: in Chrome it let the fixed sky canvas show through the plate. */
 		background: linear-gradient(160deg, color-mix(in srgb, var(--bg) 96%, transparent), color-mix(in srgb, var(--bg2) 94%, transparent));
 		border: 1px solid color-mix(in srgb, var(--line) 55%, transparent);
-		border-radius: 18px;
-		box-shadow: 0 30px 90px -30px color-mix(in srgb, var(--bg) 95%, transparent);
+		border-radius: 1.125rem;
+		box-shadow: 0 1.875rem 5.625rem -1.875rem color-mix(in srgb, var(--bg) 95%, transparent);
 	}
-	.panel { padding: 30px 30px 26px; }
-	.data { max-width: 1184px; margin: 8px auto 48px; padding: 18px 28px 28px; animation: rise 0.6s ease both; }
-	@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-	.sec { display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid var(--line); padding-top: 12px; margin-bottom: 14px; gap: 12px; flex-wrap: wrap; }
-	.sec h2 { font: 400 26px/1 'Cormorant Garamond', serif; margin: 0; }
-	.sec span { font: 400 12px 'IBM Plex Mono', monospace; color: var(--dim); }
-	.hint { font-size: 12px; color: var(--faint); margin: 12px 0 0; }
-	.to-table { position: fixed; left: 50%; bottom: 22px; z-index: 30; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 6px; background: none; border: 0; padding: 0; color: var(--metal); animation: arrive 0.6s ease both; }
+	.panel { padding: 1.875rem 1.875rem 1.625rem; }
+	.data { width: 100%; max-width: 96.5rem; margin: 0.5rem auto 3rem; padding: 1.125rem 1.75rem 1.75rem; animation: rise 0.6s ease both; }
+	@keyframes rise { from { opacity: 0; transform: translateY(0.875rem); } to { opacity: 1; transform: none; } }
+	.sec { display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid var(--line); padding-top: 0.75rem; margin-bottom: 0.875rem; gap: 0.75rem; flex-wrap: wrap; }
+	.sec h2 { font: 400 1.625rem/1 'Cormorant Garamond', serif; margin: 0; }
+	.sec span { font: 400 0.75rem 'IBM Plex Mono', monospace; color: var(--dim); }
+	.hint { font-size: 0.75rem; color: var(--faint); margin: 0.75rem 0 0; }
+	.to-table { position: fixed; left: 50%; bottom: 1.375rem; z-index: 30; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 0.375rem; background: none; border: 0; padding: 0; color: var(--metal); animation: arrive 0.6s ease both; }
 	.to-table:hover { transform: translateX(-50%) translateY(-2px); }
-	.to-table svg { position: relative; width: 48px; height: 48px; padding: 12px; border-radius: 50%; border: 1px solid var(--metal); background: color-mix(in srgb, var(--bg) 88%, transparent); animation: bob 1.6s ease-in-out infinite; }
-	.to-table .ring { position: absolute; top: 0; width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--metal); animation: pulse 1.6s ease-out infinite; }
-	.to-table .label { font: 500 11px 'IBM Plex Mono', monospace; letter-spacing: 0.08em; text-transform: uppercase; color: var(--dim); }
+	.to-table svg { position: relative; width: 3rem; height: 3rem; padding: 0.75rem; border-radius: 50%; border: 1px solid var(--metal); background: color-mix(in srgb, var(--bg) 88%, transparent); animation: bob 1.6s ease-in-out infinite; }
+	.to-table .ring { position: absolute; top: 0; width: 3rem; height: 3rem; border-radius: 50%; border: 1px solid var(--metal); animation: pulse 1.6s ease-out infinite; }
+	.to-table .label { font: 500 0.6875rem 'IBM Plex Mono', monospace; letter-spacing: 0.08em; text-transform: uppercase; color: var(--dim); }
 	@keyframes pulse { from { transform: scale(1); opacity: 0.7; } to { transform: scale(1.9); opacity: 0; } }
-	@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
+	@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(0.25rem); } }
 	@keyframes arrive { from { opacity: 0; } to { opacity: 1; } }
-	@media (max-width: 860px) {
-		.hero { grid-template-columns: 1fr; padding: 6px 16px 14px; gap: 12px; }
-		.top { padding: 16px 16px 0; }
+	@media (max-width: 53.75em) {
+		.hero { grid-template-columns: 1fr; padding: 0.375rem 1rem 0.875rem; gap: 0.75rem; min-height: 0; flex: none; }
+		.top { padding: 1rem 1rem 0; }
 		.tag { display: none; }
-		.panel { padding: 22px 18px 20px; }
-		.data { margin: 4px 8px 36px; padding: 14px 12px 20px; }
+		.panel { padding: 1.375rem 1.125rem 1.25rem; }
+		.data { width: auto; margin: 0.25rem 0.5rem 2.25rem; padding: 0.875rem 0.75rem 1.25rem; }
 	}
 </style>
