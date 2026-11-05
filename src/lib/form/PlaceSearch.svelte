@@ -1,0 +1,152 @@
+<script lang="ts">
+	import { onMount } from 'svelte';
+	import { loadPlaces, searchPlaces, type PlaceHit } from '$lib/places/search';
+	import type { Place } from './types';
+
+	let { place = $bindable() }: { place: Place | null } = $props();
+
+	let query = $state(place?.label ?? '');
+	let hits = $state<PlaceHit[]>([]);
+	let active = $state(0);
+	let open = $state(false);
+	let error = $state('');
+	let manual = $state(false);
+	let zones = $state<string[]>([]);
+	let mLat = $state('');
+	let mLon = $state('');
+	let mTz = $state('UTC');
+	let seq = 0;
+
+	onMount(() => {
+		try {
+			zones = Intl.supportedValuesOf('timeZone');
+		} catch {
+			zones = ['UTC'];
+		}
+		mTz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
+	});
+
+	$effect(() => {
+		if (place && place.label !== query && !open) query = place.label;
+	});
+
+	async function onInput() {
+		place = null;
+		error = '';
+		const q = query;
+		const my = ++seq;
+		if (!q.trim()) {
+			hits = [];
+			return;
+		}
+		try {
+			const idx = await loadPlaces(q);
+			if (my !== seq) return;
+			hits = searchPlaces(idx, q);
+			active = 0;
+			open = true;
+		} catch {
+			if (my === seq) error = "Couldn't load places. Check your connection, or enter coordinates.";
+		}
+	}
+
+	const labelOf = (h: PlaceHit) => [h.name, h.admin1, h.country].filter((x, i, a) => x && a.indexOf(x) === i).join(', ');
+
+	function choose(h: PlaceHit) {
+		place = { id: h.id, label: labelOf(h), lat: h.lat, lon: h.lon, tz: h.tz };
+		query = place.label;
+		open = false;
+	}
+
+	function onKey(e: KeyboardEvent) {
+		if (!open || !hits.length) return;
+		if (e.key === 'ArrowDown') { active = (active + 1) % hits.length; e.preventDefault(); }
+		else if (e.key === 'ArrowUp') { active = (active - 1 + hits.length) % hits.length; e.preventDefault(); }
+		else if (e.key === 'Enter') { choose(hits[active]); e.preventDefault(); }
+		else if (e.key === 'Escape') open = false;
+	}
+
+	function applyManual() {
+		const lat = Number(mLat);
+		const lon = Number(mLon);
+		if (!Number.isFinite(lat) || lat < -90 || lat > 90 || !Number.isFinite(lon) || lon < -180 || lon > 180) {
+			error = 'Latitude must be between −90 and 90, longitude between −180 and 180.';
+			return;
+		}
+		error = '';
+		place = { id: null, label: `${lat.toFixed(4)}, ${lon.toFixed(4)}`, lat, lon, tz: mTz };
+		query = place.label;
+	}
+</script>
+
+<div class="field">
+	<label for="place">Place of birth</label>
+	{#if !manual}
+		<div class="combo">
+			<input
+				id="place"
+				type="text"
+				autocomplete="off"
+				spellcheck="false"
+				placeholder="City, e.g. Lisbon or Leningrad"
+				role="combobox"
+				aria-expanded={open}
+				aria-controls="place-list"
+				aria-autocomplete="list"
+				bind:value={query}
+				oninput={onInput}
+				onkeydown={onKey}
+				onblur={() => setTimeout(() => (open = false), 150)}
+			/>
+			{#if open && query.trim()}
+				<ul id="place-list" role="listbox">
+					{#each hits as h, i (h.id)}
+						<li role="option" aria-selected={i === active}>
+							<button type="button" class:active={i === active} onmousedown={(e) => e.preventDefault()} onclick={() => choose(h)}>
+								<span class="nm">{h.name}</span>
+								<span class="rg">{[h.admin1, h.country].filter(Boolean).join(', ')}</span>
+								{#if h.formerly}<span class="fm">formerly {h.formerly}</span>{:else if h.alsoKnownAs}<span class="fm">also {h.alsoKnownAs}</span>{/if}
+							</button>
+						</li>
+					{:else}
+						<li class="none">No match. Try another spelling, or enter coordinates.</li>
+					{/each}
+				</ul>
+			{/if}
+		</div>
+		<button type="button" class="link" onclick={() => (manual = true)}>Enter coordinates instead</button>
+	{:else}
+		<div class="manual">
+			<input aria-label="Latitude" placeholder="Latitude, e.g. 38.72" inputmode="decimal" bind:value={mLat} />
+			<input aria-label="Longitude" placeholder="Longitude, e.g. -9.14" inputmode="decimal" bind:value={mLon} />
+			<select aria-label="Time zone" bind:value={mTz}>
+				{#each zones as z}<option value={z}>{z}</option>{/each}
+			</select>
+			<button type="button" class="ghost" onclick={applyManual}>Use these</button>
+		</div>
+		<button type="button" class="link" onclick={() => (manual = false)}>Search by city instead</button>
+	{/if}
+	{#if error}<p class="err">{error}</p>{/if}
+</div>
+
+<style>
+	.field { margin-bottom: 14px; }
+	label { display: block; font-size: 11px; font-weight: 600; letter-spacing: 0.11em; text-transform: uppercase; color: var(--dim); margin: 0 0 6px; }
+	.combo { position: relative; }
+	input, select { width: 100%; background: transparent; border: 0; border-bottom: 1px solid var(--line); color: var(--ink); font: 500 15px 'Instrument Sans', sans-serif; padding: 7px 0; outline: 0; border-radius: 0; }
+	select { background-color: var(--bg); }
+	input:focus, select:focus { border-color: var(--metal); }
+	ul { position: absolute; left: 0; right: 0; top: 100%; z-index: 20; margin: 4px 0 0; padding: 4px; list-style: none; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; box-shadow: 0 12px 32px #0006; max-height: 320px; overflow: auto; }
+	li button { display: grid; grid-template-columns: auto 1fr; gap: 0 10px; width: 100%; text-align: left; background: none; border: 0; color: var(--ink); padding: 8px; font: 400 14px 'Instrument Sans', sans-serif; border-radius: 4px; }
+	li button:hover, li button.active { background: color-mix(in srgb, var(--metal) 14%, transparent); transform: none; }
+	.nm { font-weight: 600; }
+	.rg { color: var(--dim); font-size: 13px; }
+	.fm { grid-column: 1 / -1; color: var(--metal); font-size: 12px; }
+	.none { padding: 10px; color: var(--dim); font-size: 13px; }
+	.link { background: none; border: 0; padding: 6px 0 0; color: var(--dim); font: 400 12px 'Instrument Sans', sans-serif; text-decoration: underline; text-underline-offset: 3px; }
+	.link:hover { color: var(--metal); transform: none; }
+	.manual { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+	.manual select { grid-column: 1 / -1; }
+	.ghost { grid-column: 1 / -1; padding: 10px; background: transparent; border: 1px solid var(--line); color: var(--ink); }
+	.err { color: var(--hard); font-size: 12px; margin: 6px 0 0; }
+</style>

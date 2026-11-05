@@ -1,0 +1,42 @@
+{
+  "name": "project-webway",
+  "version": "0.1.0",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "vite dev",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+    "build:places": "node scripts/build-places.mjs",
+    "check:places": "node scripts/check-places-size.mjs",
+    "predev": "node scripts/copy-sweph.mjs",
+    "prebuild": "node scripts/copy-sweph.mjs"
+  },
+  "devDependencies": {
+    "@sveltejs/adapter-static": "3.0.11",
+    "@sveltejs/kit": "2.70.4",
+    "@sveltejs/vite-plugin-svelte": "7.3.1",
+    "@types/node": "24.19.2",
+    "svelte": "5.57.3",
+    "svelte-check": "4.7.8",
+    "typescript": "6.0.3",
+    "vite": "8.3.6",
+    "vitest": "5.1.0"
+  },
+  "dependencies": {
+    "@fontsource/cormorant-garamond": "5.3.0",
+    "@fontsource/ibm-plex-mono": "5.3.0",
+    "@fontsource/instrument-sans": "5.3.0",
+    "@js-joda/core": "6.3.2",
+    "@js-joda/timezone": "3.2.1",
+    "@vercel/analytics": "2.0.1",
+    "astronomy-engine": "2.1.19",
+    "swisseph-wasm": "0.1.0"
+  }
+}

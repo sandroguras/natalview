@@ -1,0 +1,59 @@
+import { beforeAll, describe, expect, it } from 'vitest';
+import { buildChart } from '$lib/astro/chart';
+import { initEphemeris } from '$lib/astro/ephemeris';
+import { julianDayUT } from '$lib/astro/julian';
+import { DEFAULT_SETTINGS, type Chart, type Point } from '$lib/astro/types';
+import { buildTableModel, rowPhase } from './tableModel';
+
+const pt = (id: Point['id'], lon: number): Point => ({ id, lon, speed: 0, retrograde: false, sign: Math.floor(lon / 30), house: null });
+const synthetic = (points: Point[], aspects: Chart['aspects']): Chart => ({
+	input: { jdUT: 0, lat: 0, lon: 0, timeKnown: false, settings: DEFAULT_SETTINGS },
+	points, cusps: null, houseSystemUsed: null, aspects,
+	elements: { fire: [], earth: [], air: [], water: [] }, modes: { cardinal: [], fixed: [], mutable: [] }, moonUncertain: true
+});
+
+beforeAll(async () => {
+	await initEphemeris();
+});
+
+describe('buildTableModel', () => {
+	const real = (timeKnown: boolean) =>
+		buildChart({ jdUT: julianDayUT(2000, 1, 1, 12), lat: 51.5074, lon: -0.1278, timeKnown, settings: DEFAULT_SETTINGS });
+
+	it('has 17 rows for a full chart', () => expect(buildTableModel(real(true))).toHaveLength(17));
+	it('has 13 rows when the time is unknown', () => expect(buildTableModel(real(false))).toHaveLength(13));
+
+	it('builds a staircase: row i has i + 1 cells ending in the diagonal', () => {
+		const rows = buildTableModel(real(true));
+		rows.forEach((r, i) => {
+			expect(r.cells).toHaveLength(i + 1);
+			expect(r.cells[i]).toEqual({ kind: 'diagonal' });
+		});
+	});
+
+	it('formats the position', () => {
+		const [sun] = buildTableModel(real(true));
+		expect(sun).toMatchObject({ id: 'sun', name: 'Sun', sign: 9, degMin: "10°22'", house: 10 });
+	});
+
+	it('marks a tight aspect', () => {
+		const rows = buildTableModel(synthetic([pt('sun', 0), pt('moon', 120.4)], [{ a: 'sun', b: 'moon', type: 'trine', orb: 0.4, applying: true }]));
+		expect(rows[1].cells[0]).toEqual({ kind: 'aspect', type: 'trine', orb: 0.4, applying: true, tight: true, wide: false });
+	});
+
+	it('marks a wide aspect', () => {
+		const rows = buildTableModel(synthetic([pt('sun', 0), pt('moon', 97)], [{ a: 'sun', b: 'moon', type: 'square', orb: 7, applying: false }]));
+		expect(rows[1].cells[0]).toMatchObject({ kind: 'aspect', tight: false, wide: true });
+	});
+
+	it('leaves pairs without an aspect empty', () => {
+		const rows = buildTableModel(synthetic([pt('sun', 0), pt('moon', 45)], []));
+		expect(rows[1].cells[0]).toEqual({ kind: 'empty' });
+	});
+});
+
+describe('rowPhase', () => {
+	it('waits before the row starts', () => expect(rowPhase(0, false, 0)).toBe('waiting'));
+	it('is live while its planet travels', () => expect(rowPhase(0, false, 1600)).toBe('live'));
+	it('is done at the end', () => expect(rowPhase(0, false, Infinity)).toBe('done'));
+});

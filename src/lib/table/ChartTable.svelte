@@ -1,0 +1,111 @@
+<script lang="ts">
+	import { formatDegMin } from '$lib/astro/format';
+	import { ASPECT_GLYPHS, ASPECT_TONE, BODY_GLYPHS, SIGN_GLYPHS, elementOf } from '$lib/astro/glyphs';
+	import type { Chart } from '$lib/astro/types';
+	import { placementText } from '$lib/content/placements';
+	import { aspectWindow, easeOut, pointWindow, progress } from '$lib/wheel/timeline';
+	import ElementsGrid from './ElementsGrid.svelte';
+	import { buildTableModel, rowPhase } from './tableModel';
+
+	let { chart, t }: { chart: Chart; t: number } = $props();
+
+	const rows = $derived(buildTableModel(chart));
+	const isAngle = (id: string) => id === 'asc' || id === 'mc';
+	let open = $state<string | null>(null);
+
+	// Aspect cells pop in one after another, starting with the first aspect line on the wheel.
+	const cellOrder = $derived.by(() => {
+		const order = new Map<string, number>();
+		let k = 0;
+		rows.forEach((r, i) => r.cells.forEach((c, j) => c.kind === 'aspect' && order.set(`${i}-${j}`, k++)));
+		return { order, count: k };
+	});
+	const cellsStart = $derived(aspectWindow(0, chart.aspects.length, chart.points.length).start);
+	const cellOn = (i: number, j: number) => {
+		if (t === Infinity) return true;
+		const k = cellOrder.order.get(`${i}-${j}`) ?? 0;
+		return t > cellsStart + k * (1000 / Math.max(1, cellOrder.count));
+	};
+
+	function liveLon(i: number): number {
+		const p = chart.points[i];
+		if (t === Infinity) return p.lon;
+		const pe = easeOut(progress(t, pointWindow(i, isAngle(p.id))));
+		return p.lon - (1 - pe) * 150;
+	}
+	const signOf = (lon: number) => Math.floor((((lon % 360) + 360) % 360) / 30);
+</script>
+
+<div class="wrap">
+	<table class="grid">
+		<tbody>
+			{#each rows as r, i (r.id)}
+				{@const phase = rowPhase(i, isAngle(r.id), t)}
+				{@const lon = phase === 'done' ? chart.points[i].lon : liveLon(i)}
+				{@const text = placementText(r.id, r.sign)}
+				<tr class={phase} class:first={i === 0}>
+					<td class="g" class:sym={!BODY_GLYPHS[r.id].isText} class:txt={BODY_GLYPHS[r.id].isText}>{BODY_GLYPHS[r.id].glyph}</td>
+					<td class="n">
+						{#if text && phase === 'done'}
+							<button class="name" aria-expanded={open === r.id} onclick={() => (open = open === r.id ? null : r.id)}>{r.name}</button>
+						{:else}
+							<span class="name">{r.name}</span>
+						{/if}
+						{#if r.retrograde}<sup>R</sup>{/if}
+					</td>
+					<td class="s sym {elementOf(signOf(lon))}">{phase === 'waiting' ? '' : SIGN_GLYPHS[signOf(lon)]}</td>
+					<td class="d">{phase === 'waiting' ? '—' : formatDegMin(lon)}</td>
+					<td class="h">{phase === 'done' ? (r.house ?? '') : ''}</td>
+					<td class="spacer"></td>
+					{#each r.cells as c, j}
+						{#if c.kind === 'diagonal'}
+							<td class="a diag" class:first-col={j === 0} class:sym={!BODY_GLYPHS[r.id].isText} class:txt={BODY_GLYPHS[r.id].isText}>{BODY_GLYPHS[r.id].glyph}</td>
+						{:else if c.kind === 'aspect'}
+							<td class="a {ASPECT_TONE[c.type]}" class:first-col={j === 0} class:tight={c.tight} class:wide={c.wide} class:on={cellOn(i, j)} title="{c.type}, orb {c.orb.toFixed(1)}°, {c.applying ? 'applying' : 'separating'}">
+								<span class="mark"><span class="ag sym">{ASPECT_GLYPHS[c.type]}</span><span class="orb">{Math.round(c.orb)}<br />{c.applying ? 'a' : 's'}</span></span>
+							</td>
+						{:else}
+							<td class="a empty" class:first-col={j === 0}></td>
+						{/if}
+					{/each}
+				</tr>
+				{#if open === r.id && text}
+					<tr class="detail"><td colspan="5">{text}</td></tr>
+				{/if}
+			{/each}
+		</tbody>
+	</table>
+	<ElementsGrid {chart} {t} />
+</div>
+
+<style>
+	.wrap { position: relative; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+	.grid { border-collapse: separate; border-spacing: 0; font-size: 13px; }
+	td { height: 37px; padding: 0; }
+	.g { width: 36px; min-width: 36px; text-align: center; font-size: 19px; border: 1px solid var(--line); border-top-width: 0; position: sticky; left: 0; background: var(--bg); z-index: 2; }
+	.g.txt, .diag.txt { font: 600 13px 'Instrument Sans', sans-serif; }
+	.n { width: 96px; min-width: 96px; padding-left: 9px; border: 1px solid var(--line); border-left: 0; border-top-width: 0; font-weight: 500; white-space: nowrap; }
+	.name { font: inherit; color: inherit; background: none; border: 0; padding: 0; }
+	button.name { cursor: pointer; text-decoration: underline dotted var(--faint); text-underline-offset: 4px; }
+	button.name:hover { color: var(--metal); }
+	sup { color: var(--hard); font: 500 9px 'IBM Plex Mono', monospace; margin-left: 2px; }
+	.s { width: 30px; min-width: 30px; text-align: center; font-size: 17px; border-bottom: 1px solid var(--line); }
+	.d { width: 66px; min-width: 66px; font: 500 13px 'IBM Plex Mono', monospace; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; white-space: nowrap; }
+	.h { width: 34px; min-width: 34px; text-align: center; border: 1px solid var(--line); border-top-width: 0; font: 400 12px 'IBM Plex Mono', monospace; color: var(--dim); }
+	tr.first .g, tr.first .n, tr.first .s, tr.first .d, tr.first .h, tr.first .a { border-top-width: 1px; border-top-style: solid; border-top-color: var(--line); }
+	.spacer { width: 10px; min-width: 10px; }
+	tr.waiting > .g, tr.waiting > .n, tr.waiting > .s, tr.waiting > .d, tr.waiting > .h { opacity: 0.28; }
+	tr > td { transition: opacity 0.35s; }
+	tr.live .d { color: var(--metal); }
+	.a { width: 39px; min-width: 39px; position: relative; border: 1px solid var(--line); border-left-width: 0; border-top-width: 0; }
+	.a.first-col { border-left-width: 1px; }
+	.a.empty { border-color: color-mix(in srgb, var(--line) 45%, transparent); }
+	.diag { text-align: center; font-size: 19px; background: var(--panel); color: var(--metal); }
+	.mark { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr auto; align-items: center; padding: 0 4px; opacity: 0; transform: scale(0.55); transition: opacity 0.28s, transform 0.38s cubic-bezier(0.3, 1.6, 0.5, 1); }
+	.a.on .mark { opacity: 1; transform: none; }
+	.a.wide.on .mark { opacity: 0.6; }
+	.ag { font-size: 17px; text-align: center; }
+	.orb { font: 500 9px/1.05 'IBM Plex Mono', monospace; color: var(--dim); text-align: right; }
+	.a.tight.on { outline: 2px solid currentColor; outline-offset: -2px; }
+	.detail td { padding: 8px 10px 12px 46px; color: var(--dim); font-size: 13px; max-width: 262px; border-left: 1px solid var(--line); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--panel); }
+</style>

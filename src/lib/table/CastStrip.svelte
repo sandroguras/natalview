@@ -1,0 +1,27 @@
+<script lang="ts">
+	// Compact progress line under the wheel on narrow screens, where the table is below the fold.
+	import { formatDegMin } from '$lib/astro/format';
+	import { BODY_NAMES, SIGN_GLYPHS } from '$lib/astro/glyphs';
+	import type { Chart } from '$lib/astro/types';
+	import { totalDuration } from '$lib/wheel/timeline';
+	import { rowPhase } from './tableModel';
+
+	let { chart, t }: { chart: Chart; t: number } = $props();
+	const running = $derived(t !== Infinity && t < totalDuration(chart.points.length, chart.aspects.length));
+	const last = $derived(
+		[...chart.points].reverse().find((p) => rowPhase(chart.points.indexOf(p), p.id === 'asc' || p.id === 'mc', t) !== 'waiting')
+	);
+</script>
+
+{#if running}
+	<p class="strip" aria-live="polite">
+		{#if last}<span>{BODY_NAMES[last.id]} {formatDegMin(last.lon)} <span class="sym">{SIGN_GLYPHS[last.sign]}</span></span>{/if}
+		<span class="dim">calculating…</span>
+	</p>
+{/if}
+
+<style>
+	.strip { display: none; margin: 4px 0 0; justify-content: center; gap: 10px; font: 500 13px 'IBM Plex Mono', monospace; color: var(--metal); }
+	.dim { color: var(--dim); }
+	@media (max-width: 860px) { .strip { display: flex; } }
+</style>

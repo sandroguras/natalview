@@ -1,0 +1,10 @@
+{
+	"_comment": "Former names missing from GeoNames' historic flags, merged in by build-places.mjs. Keys are GeoNames ids.",
+	"709930": ["Dnepropetrovsk", "Днепропетровск"],
+	"618426": ["Kishinev", "Кишинёв"],
+	"1528675": ["Frunze", "Фрунзе"],
+	"1221874": ["Stalinabad", "Сталинабад"],
+	"709717": ["Stalino"],
+	"554234": ["Königsberg"],
+	"1816670": ["Peking"]
+}

@@ -1,0 +1,36 @@
+import { track as vercelTrack } from '@vercel/analytics';
+
+export type AnalyticsEvent =
+	| 'cast'
+	| 'copy_ai'
+	| 'download_txt'
+	| 'download_png'
+	| 'share_link'
+	| 'open_shared'
+	| 'click_deep_reading'
+	| 'click_tip'
+	| 'theme_toggle'
+	| 'calc_mismatch';
+
+const LOOKS_LIKE_BIRTH_DATA = /\d{4}-\d{2}-\d{2}|\d{1,2}:\d{2}/;
+
+/** Sends an analytics event. Props may only carry settings, never birth data. */
+export function track(event: AnalyticsEvent, props?: Record<string, string>): void {
+	if (props && Object.values(props).some((v) => LOOKS_LIKE_BIRTH_DATA.test(v))) {
+		if (import.meta.env.DEV) throw new Error(`analytics: props for "${event}" look like birth data`);
+		return;
+	}
+	if (typeof window === 'undefined' && !import.meta.env.VITEST) return;
+	vercelTrack(event, props);
+}
+
+/** Removes the part after `#`: share links keep birth data there, and it must never reach analytics. */
+export function scrubUrl(url: string): string {
+	const i = url.indexOf('#');
+	return i < 0 ? url : url.slice(0, i);
+}
+
+/** Passed to Vercel Analytics so every page view and event goes out without the fragment. */
+export function beforeSend<T extends { url: string }>(event: T): T {
+	return { ...event, url: scrubUrl(event.url) };
+}

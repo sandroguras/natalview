@@ -1,0 +1,177 @@
+<script lang="ts">
+	import { onMount } from 'svelte';
+	import type { HouseSystem } from '$lib/astro/types';
+	import { isFutureDate, MIN_BIRTH_DATE, todayIso } from '$lib/time/dates';
+	import { formatOffset, formatOffsetSeconds, resolveBirthTime, type BirthTimeResult } from '$lib/time/resolve';
+	import PlaceSearch from './PlaceSearch.svelte';
+	import type { BirthFormValue } from './types';
+
+	let { value = $bindable(), oncast }: { value: BirthFormValue; oncast: () => void } = $props();
+
+	// The time field reads value.time directly so a form filled from a share link shows the right time.
+	let remembered = $state('12:00');
+	let editingOffset = $state(false);
+	// Set on the client: the page is prerendered, so the build date must not become the limit.
+	let today = $state('2399-12-31');
+	onMount(() => (today = todayIso()));
+	const future = $derived(/^\d{4}-\d{2}-\d{2}$/.test(value.date) && isFutureDate(value.date, today));
+	const tooEarly = $derived(/^\d{4}-\d{2}-\d{2}$/.test(value.date) && value.date < MIN_BIRTH_DATE);
+	let offsetText = $state('');
+	let offsetError = $state('');
+
+	const HOUSES: [HouseSystem, string][] = [
+		['placidus', 'Placidus'], ['whole-sign', 'Whole Sign'], ['koch', 'Koch'], ['equal', 'Equal'],
+		['porphyry', 'Porphyry'], ['regiomontanus', 'Regiomontanus'], ['campanus', 'Campanus']
+	];
+
+	const resolved = $derived.by<BirthTimeResult | null>(() => {
+		if (future || tooEarly || !value.place || !/^\d{4}-\d{2}-\d{2}$/.test(value.date) || !(value.time === null || /^\d{2}:\d{2}$/.test(value.time))) return null;
+		try {
+			return resolveBirthTime({
+				date: value.date, time: value.time, tz: value.place.tz, lon: value.place.lon,
+				offsetOverrideMinutes: value.offsetOverrideMinutes, overlap: value.overlap
+			});
+		} catch {
+			return null;
+		}
+	});
+
+	function saveOffset() {
+		const m = offsetText.trim().replace('−', '-').match(/^(?:UTC)?\s*([+-])\s*(\d{1,2})(?::?(\d{2}))?$/i);
+		if (!m || Number(m[2]) > 14 || Number(m[3] ?? 0) > 59) {
+			offsetError = 'Use a format like +04:00 or -05:30.';
+			return;
+		}
+		value.offsetOverrideMinutes = (m[1] === '-' ? -1 : 1) * (Number(m[2]) * 60 + Number(m[3] ?? 0));
+		offsetError = '';
+		editingOffset = false;
+	}
+
+	function submit(e: SubmitEvent) {
+		e.preventDefault();
+		if (resolved?.status === 'ok') oncast();
+	}
+</script>
+
+<form onsubmit={submit} novalidate>
+	<div class="pair">
+		<div class="field">
+			<label for="date">Date of birth</label>
+			<input id="date" type="date" min={MIN_BIRTH_DATE} max={today} required bind:value={value.date} oninput={() => { value.overlap = undefined; value.offsetOverrideMinutes = undefined; }} />
+		</div>
+		<div class="field">
+			<label for="time">Time</label>
+			<input
+				id="time"
+				type="time"
+				disabled={value.time === null}
+				value={value.time ?? remembered}
+				oninput={(e) => { value.time = e.currentTarget.value; value.overlap = undefined; }}
+			/>
+		</div>
+	</div>
+	{#if future}<p class="note err" role="alert">That date is in the future. Enter a birth date up to today.</p>{/if}
+	{#if tooEarly}<p class="note err" role="alert">We calculate charts for births from 1900 onwards.</p>{/if}
+	<label class="check">
+		<input
+			type="checkbox"
+			checked={value.time === null}
+			onchange={(e) => {
+				if (e.currentTarget.checked) {
+					remembered = value.time ?? remembered;
+					value.time = null;
+				} else value.time = remembered;
+			}}
+		/>
+		I don't know the birth time
+	</label>
+
+	<PlaceSearch bind:place={value.place} />
+
+	{#if resolved?.status === 'ok'}
+		<div class="offset">
+			{#if editingOffset}
+				<input aria-label="UTC offset" bind:value={offsetText} onkeydown={(e) => e.key === 'Enter' && (e.preventDefault(), saveOffset())} />
+				<button type="button" class="link" onclick={saveOffset}>save</button>
+				{#if offsetError}<span class="err">{offsetError}</span>{/if}
+			{:else}
+				<span class="mono">{formatOffsetSeconds(resolved.offsetSeconds)}</span>
+				<span>· {value.offsetOverrideMinutes !== undefined ? 'set by you' : resolved.lmt ? 'local mean time' : value.place?.tz}</span>
+				{#if resolved.dst}<span>· DST</span>{/if}
+				<button type="button" class="link" onclick={() => { offsetText = formatOffset(resolved.offsetMinutes).replace('UTC', '').replace('−', '-'); editingOffset = true; }}>edit</button>
+				{#if value.offsetOverrideMinutes !== undefined}<button type="button" class="link" onclick={() => (value.offsetOverrideMinutes = undefined)}>reset</button>{/if}
+			{/if}
+		</div>
+		{#if resolved.pre1970}<p class="note">Check the UTC offset for births before 1970</p>{/if}
+		{#if resolved.lmt}<p class="note">Before standard time zones, clocks followed the sun. We use local mean time for this place.</p>{/if}
+		{#if resolved.yearNote === 'limited-testing'}<p class="note">This year has had limited testing. Positions should still be accurate.</p>{/if}
+	{:else if resolved?.status === 'overlap'}
+		<p class="note">This time happened twice in {value.place?.tz} because the clocks went back. Which one?</p>
+		<div class="choices">
+			<button type="button" class="ghost" onclick={() => (value.overlap = 'earlier')}>First ({formatOffset(resolved.earlierOffsetMinutes)})</button>
+			<button type="button" class="ghost" onclick={() => (value.overlap = 'later')}>Second ({formatOffset(resolved.laterOffsetMinutes)})</button>
+		</div>
+	{:else if resolved?.status === 'gap'}
+		<p class="note">
+			Clocks jumped forward here, so this time didn't exist.
+			<button type="button" class="link" onclick={() => (value.time = resolved.suggestedTime)}>Use {resolved.suggestedTime}</button>
+		</p>
+	{:else if resolved?.status === 'out-of-range'}
+		<p class="note err">We can calculate births between 1800 and 2399.</p>
+	{/if}
+
+	<details class="settings">
+		<summary>Settings</summary>
+		<div class="pair">
+			<div class="field">
+				<label for="zodiac">Zodiac</label>
+				<select id="zodiac" bind:value={value.settings.zodiac}>
+					<option value="tropical">Tropical</option>
+					<option value="sidereal-lahiri">Sidereal (Lahiri)</option>
+				</select>
+			</div>
+			<div class="field">
+				<label for="houses">Houses</label>
+				<select id="houses" bind:value={value.settings.houseSystem}>
+					{#each HOUSES as [v, l]}<option value={v}>{l}</option>{/each}
+				</select>
+			</div>
+		</div>
+		<div class="field">
+			<label for="node">Lunar node</label>
+			<select id="node" bind:value={value.settings.node}>
+				<option value="true">True node</option>
+				<option value="mean">Mean node</option>
+			</select>
+		</div>
+	</details>
+
+	<button class="cast" type="submit" disabled={resolved?.status !== 'ok'}>Cast my chart</button>
+	<p class="fine">Calculated in your browser. Nothing is stored on a server.</p>
+</form>
+
+<style>
+	label { display: block; font-size: 11px; font-weight: 600; letter-spacing: 0.11em; text-transform: uppercase; color: var(--dim); margin: 0 0 6px; }
+	.field { margin-bottom: 14px; }
+	.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+	input, select { width: 100%; background: transparent; border: 0; border-bottom: 1px solid var(--line); color: var(--ink); font: 500 15px 'IBM Plex Mono', monospace; padding: 7px 0; outline: 0; border-radius: 0; color-scheme: light dark; }
+	select { background-color: var(--bg); font-family: 'Instrument Sans', sans-serif; }
+	input:focus, select:focus { border-color: var(--metal); }
+	input:disabled { opacity: 0.4; }
+	.check { display: flex; align-items: center; gap: 8px; text-transform: none; letter-spacing: 0; font: 400 13px 'Instrument Sans', sans-serif; color: var(--dim); margin: -4px 0 16px; }
+	.check input { width: auto; }
+	.offset { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 13px; color: var(--dim); margin: -4px 0 8px; }
+	.offset .mono { color: var(--ink); }
+	.offset input { width: 90px; font-size: 13px; padding: 2px 0; }
+	.note { font-size: 12px; color: var(--metal); margin: 0 0 8px; }
+	.err { color: var(--hard); font-size: 12px; }
+	.choices { display: flex; gap: 8px; margin-bottom: 10px; }
+	.ghost { flex: 1; padding: 10px; background: transparent; border: 1px solid var(--line); color: var(--ink); }
+	.link { background: none; border: 0; padding: 0; color: var(--metal); font: 400 12px 'Instrument Sans', sans-serif; text-decoration: underline; text-underline-offset: 3px; }
+	.link:hover { transform: none; }
+	.settings { margin: 4px 0 14px; font-size: 13px; color: var(--dim); }
+	.settings summary { cursor: pointer; margin-bottom: 10px; }
+	.cast { width: 100%; margin-top: 4px; padding: 15px; background: var(--metal); border: 1px solid var(--metal); color: var(--btn-ink); letter-spacing: 0.03em; }
+	.cast:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+	.fine { font-size: 12px; color: var(--faint); margin: 12px 0 0; }
+</style>

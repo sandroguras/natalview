@@ -1,0 +1,150 @@
+import { normalize } from './normalize';
+
+/** Row layout of static/data/places.json. */
+export type PlaceTuple = [
+	id: number,
+	name: string,
+	country: string,
+	admin1: string,
+	lat: number,
+	lon: number,
+	tz: string,
+	pop: number,
+	alt: string[],
+	historic: string[]
+];
+
+export interface PlaceFile {
+	v: 1;
+	countries: Record<string, string>;
+	rows: PlaceTuple[];
+}
+
+export interface PlaceRow {
+	id: number;
+	name: string;
+	country: string;
+	admin1: string;
+	lat: number;
+	lon: number;
+	tz: string;
+	pop: number;
+	historic: string[];
+	alt: string[];
+	nName: string;
+	nAlt: string[];
+	nHistoric: string[];
+}
+
+export interface PlaceIndex {
+	rows: PlaceRow[];
+	countries: Record<string, string>;
+}
+
+export interface PlaceHit {
+	id: number;
+	name: string;
+	country: string;
+	admin1: string;
+	lat: number;
+	lon: number;
+	tz: string;
+	/** Historic name the query matched, e.g. "Bombay". */
+	formerly: string | null;
+	/** Other spelling the query matched when it is not a historic name, e.g. "Kishinëv". */
+	alsoKnownAs: string | null;
+}
+
+export function indexPlaces(file: PlaceFile): PlaceIndex {
+	const rows = file.rows.map(([id, name, country, admin1, lat, lon, tz, pop, alt, historic]) => ({
+		id, name, country, admin1, lat, lon, tz, pop, historic, alt,
+		nName: normalize(name),
+		nAlt: alt.map(normalize),
+		nHistoric: historic.map(normalize)
+	}));
+	rows.sort((a, b) => b.pop - a.pop);
+	return { rows, countries: file.countries };
+}
+
+/** Shard file name for a name or query: hex code point of its first folded character (matches the build script). */
+export function shardKey(s: string): string {
+	const first = normalize(s).codePointAt(0) ?? 0;
+	return first.toString(16).padStart(4, '0');
+}
+
+const shards = new Map<string, Promise<PlaceIndex>>();
+let countries: Promise<Record<string, string>> | null = null;
+
+async function getJson<T>(fetchFn: typeof fetch, url: string): Promise<T> {
+	const r = await fetchFn(url);
+	if (!r.ok) throw new Error(`places: HTTP ${r.status} for ${url}`);
+	return r.json() as Promise<T>;
+}
+
+/** Loads (once) the shard that can answer `query`: every place with a name starting with the query's first letter. */
+export function loadPlaces(query: string, fetchFn: typeof fetch = fetch): Promise<PlaceIndex> {
+	const key = shardKey(query);
+	let hit = shards.get(key);
+	if (!hit) {
+		countries ??= getJson<Record<string, string>>(fetchFn, '/data/places/countries.json');
+		hit = Promise.all([getJson<PlaceFile>(fetchFn, `/data/places/${key}.json`), countries])
+			.then(([file, names]) => indexPlaces({ ...file, countries: names }))
+			.catch((e) => {
+				shards.delete(key);
+				if (String(e).includes('HTTP 404')) return { rows: [], countries: {} };
+				throw e;
+			});
+		shards.set(key, hit);
+	}
+	return hit;
+}
+
+/**
+ * Match tiers, best first: exact current name; exact former or other name; a prefix of any name
+ * (ranked by population, so "lenin" finds Saint Petersburg before Leningradskaya); substring of the name.
+ * Within a tier, larger population first.
+ */
+export function searchPlaces(index: PlaceIndex, query: string, limit = 8): PlaceHit[] {
+	const q = normalize(query);
+	if (!q) return [];
+	const scored: { row: PlaceRow; tier: number; formerly: string | null; alsoKnownAs: string | null }[] = [];
+	for (const row of index.rows) {
+		let tier = -1;
+		let formerly: string | null = null;
+		let alsoKnownAs: string | null = null;
+		const h = bestPrefix(row.nHistoric, q);
+		const a = h < 0 ? bestPrefix(row.nAlt, q) : -1;
+		if (row.nName === q) tier = 0;
+		else if ((h >= 0 && row.nHistoric[h] === q) || (a >= 0 && row.nAlt[a] === q)) tier = 1;
+		else if (row.nName.startsWith(q) || h >= 0 || a >= 0) tier = 2;
+		else if (row.nName.includes(q)) tier = 3;
+		if (tier < 0) continue;
+		if (tier > 0 && !row.nName.startsWith(q)) {
+			if (h >= 0) formerly = row.historic[h];
+			else if (a >= 0) alsoKnownAs = row.alt[a];
+		}
+		scored.push({ row, tier, formerly, alsoKnownAs });
+	}
+	scored.sort((x, y) => x.tier - y.tier || y.row.pop - x.row.pop);
+	return scored.slice(0, limit).map(({ row, formerly, alsoKnownAs }) => ({
+		id: row.id,
+		name: row.name,
+		country: index.countries[row.country] ?? row.country,
+		admin1: row.admin1,
+		lat: row.lat,
+		lon: row.lon,
+		tz: row.tz,
+		formerly,
+		alsoKnownAs
+	}));
+}
+
+/** Index of the name that best matches a prefix: an exact match, else the shortest name starting with it. */
+function bestPrefix(names: string[], q: string): number {
+	let best = -1;
+	for (let i = 0; i < names.length; i++) {
+		if (names[i] === q) return i;
+		if (names[i].startsWith(q) && (best < 0 || names[i].length < names[best].length)) best = i;
+	}
+	return best;
+}

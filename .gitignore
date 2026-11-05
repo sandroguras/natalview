@@ -3,3 +3,11 @@
 node_modules/
 .env
 .env.*
+.svelte-kit/
+build/
+.vercel/
+.cache/
+.claude/
+static/sweph/
+.vercel
+.env*

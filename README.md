@@ -2,7 +2,7 @@
 
 A free natal chart site: enter a birth date, time and place, get an accurate chart in seconds, then read it on the site or hand it to your own AI.
 
-> Status: early design. Nothing is built yet. This repository holds the agreed direction and a clickable mockup.
+> Status: first launch built. Live at https://project-webway.vercel.app.
 
 ## The idea
 
@@ -10,7 +10,7 @@ A free natal chart site: enter a birth date, time and place, get an accurate cha
 - **Made for AI.** One click copies the chart plus a ready-made prompt for ChatGPT, Claude or any other chat. People already paste their charts into AI chats; we make that step instant.
 - **Read it here, for $3.** For people who don't want to use their own AI: a deep reading made on the site, with the year ahead and compatibility. One-time payment, no subscription.
 - **Tip jar.** For people who just want to support the project.
-- **Share a link.** A friend opens your chart and can compare it with their own.
+- **Share a link.** A friend opens your chart. Comparing two charts comes in the next round.
 
 ## Decisions so far
 
@@ -29,6 +29,30 @@ A free natal chart site: enter a birth date, time and place, get an accurate cha
 [`mockups/natal-chart.html`](mockups/natal-chart.html) is a single self-contained HTML file. Open it in a browser and press **Cast my chart** to see the animation: the rings spin into place, the houses and planets appear, aspect lines are drawn, and the table below fills in as each planet lands.
 
 All chart data in the mockup is made up. It contains no real calculation.
+
+## Develop
+
+Requires Node 24 (see `.tool-versions`).
+
+```bash
+npm install
+npm run dev        # http://localhost:5173
+npm test           # unit tests, including checks against NASA JPL Horizons and Astronomy Engine
+npm run check      # type check
+npm run build      # static site in build/
+```
+
+- `npm run build:places` rebuilds the city data in `static/data/places/` from GeoNames (downloads about 220 MB into `.cache/`). The result is committed.
+- `scripts/fetch-horizons.mjs` refreshes the JPL Horizons test fixtures.
+- Reference charts from Astro.com go in `tests/reference/charts.json`; see `docs/reference-charts-to-collect.md`.
+
+## Deploy
+
+The site is a static build on Vercel (project `project-webway`, team `sandroguras`):
+
+```bash
+vercel deploy --prod --scope sandroguras
+```
 
 ## License
 

@@ -1,0 +1,80 @@
+import { beforeAll, describe, expect, it } from 'vitest';
+import { buildChart } from './chart';
+import { initEphemeris } from './ephemeris';
+import { julianDayUT } from './julian';
+import { DEFAULT_SETTINGS, ROW_ORDER, type Chart } from './types';
+
+const london = (hour: number, timeKnown = true) =>
+	buildChart({ jdUT: julianDayUT(2000, 1, 1, hour), lat: 51.5074, lon: -0.1278, timeKnown, settings: DEFAULT_SETTINGS });
+const lonOf = (c: Chart, id: string) => c.points.find((x) => x.id === id)!.lon;
+const norm = (x: number) => ((x % 360) + 360) % 360;
+
+beforeAll(async () => {
+	await initEphemeris();
+});
+
+describe('buildChart', () => {
+	it('returns all 17 points in row order with 12 cusps', () => {
+		const c = london(12);
+		expect(c.points.map((x) => x.id)).toEqual(ROW_ORDER);
+		expect(c.cusps).toHaveLength(12);
+		expect(c.points[0].sign).toBe(9); // Sun in Capricorn
+		expect(c.points.find((x) => x.id === 'asc')!.house).toBe(1);
+		expect(c.points.find((x) => x.id === 'mc')!.house).toBe(10);
+	});
+
+	it('drops time-dependent points when the birth time is unknown', () => {
+		const c = london(12, false);
+		expect(c.points).toHaveLength(13);
+		expect(c.points.map((x) => x.id)).not.toContain('asc');
+		expect(c.cusps).toBeNull();
+		expect(c.houseSystemUsed).toBeNull();
+		expect(c.moonUncertain).toBe(true);
+		expect(c.points.every((x) => x.house === null)).toBe(true);
+	});
+
+	it('uses the day formula for Fortune at noon', () => {
+		const c = london(12);
+		expect(lonOf(c, 'fortune')).toBeCloseTo(norm(lonOf(c, 'asc') + lonOf(c, 'moon') - lonOf(c, 'sun')), 9);
+	});
+
+	it('uses the night formula for Fortune at midnight', () => {
+		const c = london(0);
+		expect(c.points[0].house).toBeLessThanOrEqual(6);
+		expect(lonOf(c, 'fortune')).toBeCloseTo(norm(lonOf(c, 'asc') + lonOf(c, 'sun') - lonOf(c, 'moon')), 9);
+	});
+
+	it('falls back to Porphyry in Tromsø', () => {
+		const c = buildChart({ jdUT: julianDayUT(2000, 1, 1, 12), lat: 69.6492, lon: 18.9553, timeKnown: true, settings: DEFAULT_SETTINGS });
+		expect(c.houseSystemUsed).toBe('porphyry');
+	});
+
+	it('tallies every point into one element and one mode', () => {
+		const c = london(12);
+		const sum = (r: Record<string, string[]>) => Object.values(r).reduce((n, v) => n + v.length, 0);
+		expect(sum(c.elements)).toBe(c.points.length);
+		expect(sum(c.modes)).toBe(c.points.length);
+	});
+
+	it('uses the mean node when asked', () => {
+		const t = london(12);
+		const m = buildChart({ ...t.input, settings: { ...DEFAULT_SETTINGS, node: 'mean' } });
+		expect(lonOf(t, 'node')).not.toBeCloseTo(lonOf(m, 'node'), 3);
+	});
+});
+
+describe('house systems where cusp 10 is not the MC', () => {
+	const ws = (hour: number) =>
+		buildChart({ jdUT: julianDayUT(2000, 6, 1, hour), lat: 51.5, lon: -0.13, timeKnown: true, settings: { ...DEFAULT_SETTINGS, houseSystem: 'whole-sign' } });
+
+	it('puts the MC in the whole-sign house it falls in', () => {
+		const c = ws(0);
+		expect(c.points.find((p) => p.id === 'mc')!.house).toBe(11);
+	});
+
+	it('decides day or night for Fortune from the horizon, not the house number', () => {
+		const c = ws(4); // Sun just above the ASC, so above the horizon, but in whole-sign house 1
+		expect(c.points[0].house).toBe(1);
+		expect(lonOf(c, 'fortune')).toBeCloseTo(norm(lonOf(c, 'asc') + lonOf(c, 'moon') - lonOf(c, 'sun')), 9);
+	});
+});

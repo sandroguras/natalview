@@ -1,0 +1,32 @@
+<script lang="ts">
+	import { onMount } from 'svelte';
+	import { applyTheme, nextTheme, type Theme } from './theme';
+	import { track } from '$lib/analytics';
+
+	let theme = $state<Theme>('dark');
+	onMount(() => {
+		theme = document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
+	});
+
+	function toggle() {
+		theme = nextTheme(theme);
+		applyTheme(theme);
+		track('theme_toggle', { theme });
+	}
+</script>
+
+<button class="mode" onclick={toggle} aria-label="Switch light or dark mode">
+	{#if theme === 'dark'}
+		<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2" /><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" /></svg>
+		<span>Light</span>
+	{:else}
+		<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.2 8.2 0 1 0 10.2 10.2z" /></svg>
+		<span>Dark</span>
+	{/if}
+</button>
+
+<style>
+	.mode { display: inline-flex; align-items: center; gap: 8px; background: transparent; border: 1px solid var(--line); color: var(--ink); border-radius: 999px; padding: 6px 12px 6px 8px; font: 500 12px 'Instrument Sans', sans-serif; }
+	.mode:hover { border-color: var(--metal); }
+	svg { width: 16px; height: 16px; color: var(--metal); }
+</style>
