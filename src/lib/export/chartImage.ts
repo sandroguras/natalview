@@ -1,0 +1,184 @@
+/**
+ * Builds a shareable chart image (like the classic Astro-Seek sheet: wheel on top, table below) as one standalone
+ * SVG, then rasterises it to JPEG in the browser. No server and no libraries; loaded only when someone downloads.
+ */
+import { ASPECT_GLYPHS, ASPECT_TONE, BODY_GLYPHS, SIGN_GLYPHS, SIGN_NAMES, elementOf, modeOf } from '$lib/astro/glyphs';
+import type { Chart, Element, Mode } from '$lib/astro/types';
+import { buildTableModel } from '$lib/table/tableModel';
+import { formatOffsetSeconds } from '$lib/time/resolve';
+import type { ExportMeta } from './aiText';
+
+export const IMAGE_WIDTH = 1200;
+
+export type ThemeColors = Record<string, string>;
+
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const SERIF = "'Cormorant Garamond', Georgia, 'Times New Roman', serif";
+const SANS = "'Instrument Sans', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif";
+const MONO = "'IBM Plex Mono', Menlo, Consolas, monospace";
+const SYM = "'Apple Symbols', 'Segoe UI Symbol', 'Noto Sans Symbols 2', 'DejaVu Sans', serif";
+
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+/** Replaces var(--name) with the theme's colour; an image has no stylesheet to resolve them. */
+export function resolveCssVars(markup: string, colors: ThemeColors): string {
+	return markup.replace(/var\(--([\w-]+)\)/g, (_, name: string) => colors[name] ?? 'currentColor');
+}
+
+function humanDate(meta: ExportMeta): string {
+	const [y, m, d] = meta.date.split('-').map(Number);
+	const date = `${d} ${MONTHS[m - 1]} ${y}`;
+	return meta.time ? `${date}, ${meta.time} (${formatOffsetSeconds(meta.offsetSeconds)})` : `${date}, time unknown`;
+}
+
+function text(x: number, y: number, body: string, attrs: string): string {
+	return `<text x="${x}" y="${y}" ${attrs}>${body}</text>`;
+}
+
+export function buildChartSvg(
+	chart: Chart,
+	meta: ExportMeta,
+	wheelMarkup: string,
+	colors: ThemeColors
+): { svg: string; width: number; height: number } {
+	const W = IMAGE_WIDTH;
+	const pad = 56;
+	const c = (k: string) => colors[k] ?? '#888';
+	const parts: string[] = [];
+
+	// Header
+	const big3 = chart.points
+		.filter((p) => p.id === 'sun' || p.id === 'moon' || p.id === 'asc')
+		.map((p) => `${p.id === 'asc' ? 'Rising' : p.id === 'sun' ? 'Sun' : 'Moon'} ${SIGN_NAMES[p.sign]}`)
+		.join('  ·  ');
+	parts.push(text(pad, 92, 'Natal chart', `font-family="${SERIF}" font-size="52" fill="${c('ink')}"`));
+	parts.push(text(pad, 132, esc(`${humanDate(meta)}  ·  ${meta.placeLabel}`), `font-family="${SANS}" font-size="20" fill="${c('dim')}"`));
+	parts.push(text(pad, 166, esc(big3), `font-family="${SERIF}" font-size="26" fill="${c('metal')}"`));
+
+	// Wheel (the live SVG from the page, final frame)
+	const wheelTop = 196;
+	const wheelSize = W - pad * 2;
+	const wheel = resolveCssVars(wheelMarkup, colors)
+		.replace(/<svg\b[^>]*>/, `<svg x="${pad}" y="${wheelTop}" width="${wheelSize}" height="${wheelSize}" viewBox="0 0 1000 1000" overflow="visible">`);
+	parts.push(wheel);
+
+	// Table: positions on the left, aspect staircase continuing each row, elements grid in the empty corner
+	const rows = buildTableModel(chart);
+	const top = wheelTop + wheelSize + 60;
+	const rowH = 30;
+	const cols = { g: 34, n: 96, s: 30, d: 70, h: 34 };
+	const cell = 30;
+	const xs = { g: pad, n: pad + cols.g, s: pad + cols.g + cols.n, d: pad + cols.g + cols.n + cols.s, h: pad + cols.g + cols.n + cols.s + cols.d };
+	const gridX = xs.h + cols.h + 12;
+	const line = c('line');
+
+	parts.push(text(pad, top - 18, 'Chart data', `font-family="${SERIF}" font-size="30" fill="${c('ink')}"`));
+	rows.forEach((r, i) => {
+		const y = top + i * rowH;
+		const mid = y + rowH / 2;
+		const glyph = BODY_GLYPHS[r.id];
+		parts.push(`<rect x="${pad}" y="${y}" width="${gridX - 12 - pad}" height="${rowH}" fill="none" stroke="${line}" stroke-width="1"/>`);
+		for (const x of [xs.n, xs.s, xs.h]) parts.push(`<line x1="${x}" y1="${y}" x2="${x}" y2="${y + rowH}" stroke="${line}" stroke-width="1"/>`);
+		parts.push(text(xs.g + cols.g / 2, mid, esc(glyph.glyph), `font-family="${glyph.isText ? SANS : SYM}" font-size="${glyph.isText ? 12 : 17}" font-weight="${glyph.isText ? 600 : 400}" text-anchor="middle" dominant-baseline="central" fill="${c('ink')}"`));
+		parts.push(text(xs.n + 8, mid, esc(r.name), `font-family="${SANS}" font-size="14" font-weight="500" dominant-baseline="central" fill="${c('ink')}"`));
+		if (r.retrograde) parts.push(text(xs.n + 8 + r.name.length * 8.4, mid - 6, 'R', `font-family="${MONO}" font-size="9" fill="${c('hard')}"`));
+		parts.push(text(xs.s + cols.s / 2, mid, SIGN_GLYPHS[r.sign], `font-family="${SYM}" font-size="16" text-anchor="middle" dominant-baseline="central" fill="${c(elementOf(r.sign))}"`));
+		parts.push(text(xs.d + 4, mid, esc(r.degMin), `font-family="${MONO}" font-size="14" dominant-baseline="central" fill="${c('ink')}"`));
+		parts.push(text(xs.h + cols.h / 2, mid, r.house === null ? '' : String(r.house), `font-family="${MONO}" font-size="12" text-anchor="middle" dominant-baseline="central" fill="${c('dim')}"`));
+
+		r.cells.forEach((a, j) => {
+			const x = gridX + j * cell;
+			if (a.kind === 'diagonal') {
+				parts.push(`<rect x="${x}" y="${y}" width="${cell}" height="${rowH}" fill="${c('panel')}" stroke="${line}" stroke-width="1"/>`);
+				parts.push(text(x + cell / 2, mid, esc(glyph.glyph), `font-family="${glyph.isText ? SANS : SYM}" font-size="${glyph.isText ? 10 : 15}" font-weight="${glyph.isText ? 600 : 400}" text-anchor="middle" dominant-baseline="central" fill="${c('metal')}"`));
+				return;
+			}
+			parts.push(`<rect x="${x}" y="${y}" width="${cell}" height="${rowH}" fill="none" stroke="${line}" stroke-width="1" stroke-opacity="${a.kind === 'empty' ? 0.45 : 1}"/>`);
+			if (a.kind !== 'aspect') return;
+			const tone = c(ASPECT_TONE[a.type]);
+			if (a.tight) parts.push(`<rect x="${x + 1.5}" y="${y + 1.5}" width="${cell - 3}" height="${rowH - 3}" fill="none" stroke="${tone}" stroke-width="2"/>`);
+			const op = a.wide ? 0.6 : 1;
+			parts.push(text(x + 11, mid, ASPECT_GLYPHS[a.type], `font-family="${SYM}" font-size="14" text-anchor="middle" dominant-baseline="central" fill="${tone}" opacity="${op}"`));
+			parts.push(text(x + 25, mid - 5, String(Math.round(a.orb)), `font-family="${MONO}" font-size="8" text-anchor="end" dominant-baseline="central" fill="${c('dim')}" opacity="${op}"`));
+			parts.push(text(x + 25, mid + 6, a.applying ? 'a' : 's', `font-family="${MONO}" font-size="8" text-anchor="end" dominant-baseline="central" fill="${c('dim')}" opacity="${op}"`));
+		});
+	});
+
+	// Elements and modes grid, top right of the staircase
+	const ROWS: [Element, string][] = [['fire', 'FIR'], ['air', 'AIR'], ['earth', 'EAR'], ['water', 'WAT']];
+	const COLS: [Mode, string][] = [['cardinal', 'CAR'], ['fixed', 'FIX'], ['mutable', 'MUT']];
+	const ew = 92;
+	const eh = 40;
+	const ex = W - pad - ew * 3;
+	const ey = top + 26;
+	COLS.forEach(([m, label], k) => {
+		const n = chart.points.filter((p) => modeOf(p.sign) === m).length;
+		parts.push(text(ex + k * ew + ew / 2, ey - 10, `${label} ${n}`, `font-family="${MONO}" font-size="11" text-anchor="middle" fill="${c('dim')}"`));
+	});
+	ROWS.forEach(([e, label], r) => {
+		const y = ey + r * eh;
+		const n = chart.points.filter((p) => elementOf(p.sign) === e).length;
+		parts.push(text(ex - 10, y + eh / 2, `${label} ${n}`, `font-family="${MONO}" font-size="11" text-anchor="end" dominant-baseline="central" fill="${c('dim')}"`));
+		COLS.forEach(([m], k) => {
+			const x = ex + k * ew;
+			parts.push(`<rect x="${x}" y="${y}" width="${ew}" height="${eh}" fill="none" stroke="${line}" stroke-width="1"/>`);
+			const glyphs = chart.points
+				.filter((p) => elementOf(p.sign) === e && modeOf(p.sign) === m)
+				.map((p) => esc(BODY_GLYPHS[p.id].glyph))
+				.join(' ');
+			parts.push(text(x + ew / 2, y + eh / 2, glyphs, `font-family="${SYM}" font-size="14" text-anchor="middle" dominant-baseline="central" fill="${c(e)}"`));
+		});
+	});
+
+	// Footer
+	const tableBottom = top + rows.length * rowH;
+	const H = tableBottom + 70;
+	parts.push(`<line x1="${pad}" y1="${tableBottom + 30}" x2="${W - pad}" y2="${tableBottom + 30}" stroke="${line}" stroke-width="1"/>`);
+	parts.push(text(pad, tableBottom + 52, 'Calculated with Swiss Ephemeris  ·  project-webway.vercel.app', `font-family="${SANS}" font-size="13" fill="${c('faint')}"`));
+
+	const svg =
+		`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">` +
+		`<style>.sym{font-family:${SYM};font-variant-emoji:text}</style>` +
+		`<rect width="${W}" height="${H}" fill="${c('bg')}"/>` +
+		parts.join('') +
+		`</svg>`;
+	return { svg, width: W, height: H };
+}
+
+export const imageFilename = (meta: ExportMeta) => `natal-chart-${meta.date}.jpg`;
+
+/** Theme colours from the page's CSS custom properties. */
+export function readThemeColors(): ThemeColors {
+	const css = getComputedStyle(document.documentElement);
+	const names = ['bg', 'bg2', 'panel', 'line', 'ink', 'dim', 'faint', 'metal', 'metal2', 'glow', 'fire', 'earth', 'air', 'water', 'soft', 'hard', 'laser', 'laser-core'];
+	return Object.fromEntries(names.map((n) => [n, css.getPropertyValue(`--${n}`).trim()]));
+}
+
+/**
+ * Rasterises the SVG and returns a JPEG blob. 1.25× (1500 px wide, wider than any phone screen) at 80% quality keeps
+ * text crisp at about 290 KB; 2× at 90% was about 760 KB and PNG about 3.2 MB for the same chart.
+ */
+export async function svgToJpeg(svg: string, width: number, height: number, scale = 1.25, quality = 0.8): Promise<Blob> {
+	const url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml;charset=utf-8' }));
+	try {
+		const img = new Image();
+		img.decoding = 'async';
+		await new Promise<void>((resolve, reject) => {
+			img.onload = () => resolve();
+			img.onerror = () => reject(new Error('chart image: the SVG could not be rendered'));
+			img.src = url;
+		});
+		const canvas = document.createElement('canvas');
+		canvas.width = width * scale;
+		canvas.height = height * scale;
+		const ctx = canvas.getContext('2d');
+		if (!ctx) throw new Error('chart image: no 2D canvas');
+		ctx.scale(scale, scale);
+		ctx.drawImage(img, 0, 0, width, height);
+		return await new Promise<Blob>((resolve, reject) =>
+			canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('chart image: JPEG encoding failed'))), 'image/jpeg', quality)
+		);
+	} finally {
+		URL.revokeObjectURL(url);
+	}
+}

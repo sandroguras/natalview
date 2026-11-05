@@ -9,6 +9,9 @@
 	import type { BirthFormValue } from '$lib/form/types';
 	import ResultPanel from '$lib/result/ResultPanel.svelte';
 	import { decodeShare, type ShareState } from '$lib/share/link';
+	import { parseShort, type ShortPlace } from '$lib/share/short';
+	import { loadPlaces } from '$lib/places/search';
+	import type { Place } from '$lib/form/types';
 	import CastStrip from '$lib/table/CastStrip.svelte';
 	import ChartTable from '$lib/table/ChartTable.svelte';
 	import { isAllowedBirthDate, todayIso } from '$lib/time/dates';
@@ -83,7 +86,20 @@
 		};
 	});
 
-	function openShared() {
+	async function openShared() {
+		const short = parseShort(location.hash);
+		if (short) {
+			const place = await resolveSharedPlace(short.place);
+			if (!place) {
+				engineError = "We couldn't find the place from this link. Enter the details below.";
+				return;
+			}
+			form = { date: short.date, time: short.time, settings: short.settings, offsetOverrideMinutes: short.offsetMinutes, place };
+			track('open_shared');
+			cast();
+			return;
+		}
+		// Older long links (base64 JSON) keep working.
 		const shared = decodeShare(location.hash);
 		if (!shared) return;
 		form = {
@@ -93,6 +109,19 @@
 		};
 		track('open_shared');
 		cast();
+	}
+
+	async function resolveSharedPlace(p: ShortPlace): Promise<Place | null> {
+		if (p.kind === 'coords') return { id: null, label: `${p.lat.toFixed(4)}, ${p.lon.toFixed(4)}`, lat: p.lat, lon: p.lon, tz: p.tz };
+		try {
+			const index = await loadPlaces(p.slug);
+			const row = index.rows.find((r) => r.id === p.id);
+			if (!row) return null;
+			const label = [row.name, row.admin1, index.countries[row.country] ?? row.country].filter((x, i, a) => x && a.indexOf(x) === i).join(', ');
+			return { id: row.id, label, lat: row.lat, lon: row.lon, tz: row.tz };
+		} catch {
+			return null;
+		}
 	}
 
 	async function cast() {
@@ -211,7 +240,7 @@
 			<span>{tableT === Infinity ? `${chart.points.length} points · ${chart.aspects.length} aspects` : 'calculating…'}</span>
 		</div>
 		<ChartTable {chart} t={tableT} />
-		<p class="hint">Tap a planet's name for a short meaning.</p>
+		<p class="hint">Tap a planet’s name for a short meaning.</p>
 	</section>
 {/if}
 
@@ -219,7 +248,6 @@
 
 {#if chart && !tableSeen}
 	<button class="to-table" onclick={goToTable} aria-label="Scroll to the chart data table">
-		<span class="ring" aria-hidden="true"></span>
 		<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
 		<span class="label">Chart data</span>
 	</button>
@@ -258,11 +286,13 @@
 	.hint { font-size: 0.75rem; color: var(--faint); margin: 0.75rem 0 0; }
 	.to-table { position: fixed; left: 50%; bottom: 1.375rem; z-index: 30; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 0.375rem; background: none; border: 0; padding: 0; color: var(--metal); animation: arrive 0.6s ease both; }
 	.to-table:hover { transform: translateX(-50%) translateY(-2px); }
-	.to-table svg { position: relative; width: 3rem; height: 3rem; padding: 0.75rem; border-radius: 50%; border: 1px solid var(--metal); background: color-mix(in srgb, var(--bg) 88%, transparent); animation: bob 1.6s ease-in-out infinite; }
-	.to-table .ring { position: absolute; top: 0; width: 3rem; height: 3rem; border-radius: 50%; border: 1px solid var(--metal); animation: pulse 1.6s ease-out infinite; }
+	/* The circle itself pulses: a soft glow that breathes with it, so nothing drifts apart. */
+	.to-table svg { width: 3rem; height: 3rem; padding: 0.75rem; border-radius: 50%; border: 1px solid var(--metal); background: color-mix(in srgb, var(--bg) 88%, transparent); animation: pulse 1.8s ease-in-out infinite; }
 	.to-table .label { font: 500 0.6875rem 'IBM Plex Mono', monospace; letter-spacing: 0.08em; text-transform: uppercase; color: var(--dim); }
-	@keyframes pulse { from { transform: scale(1); opacity: 0.7; } to { transform: scale(1.9); opacity: 0; } }
-	@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(0.25rem); } }
+	@keyframes pulse {
+		0%, 100% { transform: translateY(0) scale(1); box-shadow: 0 0 0 0 color-mix(in srgb, var(--metal) 0%, transparent); }
+		50% { transform: translateY(0.1875rem) scale(1.06); box-shadow: 0 0 1.125rem 0.125rem color-mix(in srgb, var(--metal) 45%, transparent); }
+	}
 	@keyframes arrive { from { opacity: 0; } to { opacity: 1; } }
 	@media (max-width: 53.75em) {
 		.hero { grid-template-columns: 1fr; padding: 0.375rem 1rem 0.875rem; gap: 0.75rem; min-height: 0; flex: none; }
