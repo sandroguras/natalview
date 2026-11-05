@@ -149,7 +149,7 @@
 		cancelAnimationFrame(tableRaf);
 		chart = null;
 		showResult = false;
-		panelTop = null;
+		pins = null;
 		mismatch = false;
 		tableSeen = false;
 		tableT = 0;
@@ -204,27 +204,30 @@
 		showResult = true;
 	}
 
-	// On wide screens the panel is centred beside the wheel, so a drawer opening inside it would push
-	// its top up as well as its bottom down. While a drawer is open the top is pinned where it was.
+	// On wide screens the wheel and the panel are centred in one row. A drawer opening in the panel
+	// would grow that row and re-centre both, so the panel's top would rise and the wheel would slide.
+	// While a drawer is open both are pinned where they are, and the row can only grow downwards.
 	let panelEl = $state<HTMLElement | null>(null);
-	let panelTop = $state<number | null>(null);
+	let pins = $state<{ stage: number; panel: number } | null>(null);
+	function topOffset(el: HTMLElement) {
+		const before = el.getBoundingClientRect().top;
+		el.style.alignSelf = 'start';
+		el.style.marginTop = '0px';
+		const offset = before - el.getBoundingClientRect().top;
+		el.style.alignSelf = '';
+		el.style.marginTop = '';
+		return offset;
+	}
 	function pinPanel(open: boolean) {
-		if (!open || !panelEl) {
-			panelTop = null;
+		if (!open || !panelEl || !stage) {
+			pins = null;
 			return;
 		}
-		if (panelTop !== null) return;
-		const before = panelEl.getBoundingClientRect().top;
-		panelEl.style.alignSelf = 'start';
-		panelEl.style.marginTop = '0px';
-		const offset = before - panelEl.getBoundingClientRect().top;
-		panelEl.style.alignSelf = '';
-		panelEl.style.marginTop = '';
-		panelTop = offset;
+		if (!pins) pins = { stage: topOffset(stage), panel: topOffset(panelEl) };
 	}
 
 	function edit() {
-		panelTop = null;
+		pins = null;
 		showResult = false;
 	}
 </script>
@@ -239,11 +242,11 @@
 </header>
 
 <section class="hero">
-	<div class="stage" bind:this={stage}>
+	<div class="stage" bind:this={stage} style:align-self={pins && 'start'} style:margin-top={pins && `${pins.stage}px`}>
 		<Wheel {chart} {t} onskip={finish} />
 		{#if chart}<CastStrip {chart} {t} />{/if}
 	</div>
-	<div class="panel" bind:this={panelEl} style:align-self={panelTop === null ? null : 'start'} style:margin-top={panelTop === null ? null : `${panelTop}px`}>
+	<div class="panel" bind:this={panelEl} style:align-self={pins && 'start'} style:margin-top={pins && `${pins.panel}px`}>
 		{#if engineError}<p class="err">{engineError}</p>{/if}
 		{#if showResult && chart && meta && share}
 			<ResultPanel {chart} {meta} {share} {mismatch} onedit={edit} onexpand={pinPanel} />

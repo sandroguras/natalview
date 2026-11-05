@@ -55,6 +55,9 @@
 		x: siX.path, threads: siThreads.path, facebook: siFacebook.path,
 		reddit: siReddit.path, whatsapp: siWhatsapp.path, telegram: siTelegram.path
 	};
+	// Line icons, drawn with a stroke (geometry after Feather Icons, MIT).
+	const LINK_ICON = 'M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71';
+	const MORE_ICON = 'M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M16 6l-4-4-4 4M12 2v13';
 	const canNativeShare = typeof navigator !== 'undefined' && typeof navigator.share === 'function';
 	const text = $derived.by(() => {
 		const name = (id: 'sun' | 'moon' | 'asc') => SIGN_NAMES[chart.points.find((p) => p.id === id)!.sign];
@@ -164,21 +167,24 @@
 		</div>
 	{/if}
 	{#if openMenu === 'share'}
+		<!-- One compact row, so opening it barely changes the card's height. -->
 		<div class="drawer" id="drawer-share" transition:slide={drop} onoutroend={closed}>
-			<button class="wide" onclick={copyLink}>
-				<b>{copied === 'link' ? 'Link copied' : 'Copy link'}</b><span>Short link that opens this chart</span>
-			</button>
-			<div class="nets">
+			<div class="strip">
+				<button class="copy" onclick={copyLink}>
+					<svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d={LINK_ICON} /></svg>{copied === 'link' ? 'Copied' : 'Copy link'}
+				</button>
 				{#each NETWORKS as n}
-					<a href={networkUrl(n.id, shareUrl, text)} target="_blank" rel="noopener noreferrer" onclick={() => shareTo(n.id)}>
-						<svg viewBox="0 0 24 24" aria-hidden="true"><path d={ICONS[n.id]} /></svg>{n.name}
+					<a href={networkUrl(n.id, shareUrl, text)} target="_blank" rel="noopener noreferrer" title={n.name} aria-label="Share on {n.name}" onclick={() => shareTo(n.id)}>
+						<svg viewBox="0 0 24 24" aria-hidden="true"><path d={ICONS[n.id]} /></svg>
 					</a>
 				{/each}
+				{#if canNativeShare}
+					<button class="icon" title="More apps" aria-label="More apps" onclick={nativeShare}>
+						<svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d={MORE_ICON} /></svg>
+					</button>
+				{/if}
 			</div>
-			{#if canNativeShare}
-				<button class="wide" onclick={nativeShare}><b>More apps…</b><span>Your device's share options</span></button>
-			{/if}
-			<p class="privacy">The link shows this birth date, time and place to anyone who opens it.</p>
+			<p class="privacy">Anyone with the link sees this birth data.</p>
 		</div>
 	{/if}
 	{#if imageError}<p class="warn">{imageError}</p>{/if}
@@ -214,16 +220,25 @@
 	.menu-btn.on .caret { transform: translateY(0.125rem) rotate(225deg); }
 	.drawer { margin-top: 0.5rem; padding: 0.3125rem; border: 1px solid var(--line); border-radius: 0.25rem; background: color-mix(in srgb, var(--bg) 45%, transparent); }
 	.choices { display: grid; grid-template-columns: 1fr 1fr; gap: 0.25rem; }
-	.drawer button, .nets a { display: grid; text-align: left; gap: 0.125rem; padding: 0.625rem 0.75rem; background: none; border: 0; border-radius: 0.1875rem; color: var(--ink); font: 400 0.875rem 'Instrument Sans', sans-serif; }
-	.drawer button:hover, .drawer button:focus-visible, .nets a:hover, .nets a:focus-visible { background: color-mix(in srgb, var(--metal) 14%, transparent); transform: none; }
-	.drawer .wide { width: 100%; }
+	.drawer button, .strip a { display: grid; text-align: left; gap: 0.125rem; padding: 0.625rem 0.75rem; background: none; border: 0; border-radius: 0.1875rem; color: var(--ink); font: 400 0.875rem 'Instrument Sans', sans-serif; }
+	.drawer button:hover, .drawer button:focus-visible { background: color-mix(in srgb, var(--metal) 14%, transparent); transform: none; }
 	.drawer b { font-weight: 600; }
 	.drawer span { font-size: 0.75rem; color: var(--dim); }
-	.nets { display: grid; grid-template-columns: repeat(auto-fit, minmax(4.5rem, 1fr)); gap: 0.125rem; padding: 0.3125rem 0; margin: 0.125rem 0.375rem; border-block: 1px solid var(--line); }
-	.nets a { justify-items: center; gap: 0.375rem; padding: 0.625rem 0.25rem; font-size: 0.75rem; color: var(--dim); text-decoration: none; text-align: center; outline: 0; }
-	.nets a:hover, .nets a:focus-visible { color: var(--ink); }
-	.nets svg { width: 1.25rem; height: 1.25rem; fill: currentColor; }
-	.privacy { margin: 0.375rem 0.75rem 0.5rem; font-size: 0.6875rem; line-height: 1.4; color: var(--faint); }
+	.strip { display: flex; flex-wrap: wrap; align-items: center; gap: 0.125rem; }
+	.strip .copy { display: flex; align-items: center; gap: 0.5rem; margin-right: auto; padding: 0.5rem 0.75rem; font-weight: 600; }
+	.strip a, .strip .icon { display: grid; place-items: center; width: 2.375rem; height: 2.375rem; padding: 0; color: var(--dim); }
+	.strip a:hover, .strip a:focus-visible, .strip .icon:hover, .strip .icon:focus-visible { color: var(--ink); background: color-mix(in srgb, var(--metal) 14%, transparent); outline: 0; }
+	.strip svg { width: 1.125rem; height: 1.125rem; fill: currentColor; }
+	.strip .copy svg { width: 1rem; height: 1rem; }
+	/* In a narrow card "Copy link" takes its own line and the icons spread evenly below it. */
+	#drawer-share { container-type: inline-size; }
+	@container (max-width: 25rem) {
+		.strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(2.375rem, 1fr)); }
+		.strip .copy { grid-column: 1 / -1; margin-right: 0; }
+		.strip a, .strip .icon { width: auto; }
+	}
+	.strip svg.line { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+	.privacy { margin: 0.125rem 0.75rem 0.375rem; font-size: 0.6875rem; line-height: 1.4; color: var(--faint); }
 	.ghost { padding: 0.75rem 0.625rem; background: transparent; border: 1px solid var(--line); color: var(--ink); }
 	.ghost:hover { border-color: var(--metal); }
 	.deep { width: 100%; margin-top: 0.5rem; padding: 0.75rem; background: transparent; border: 1px solid var(--metal); color: var(--metal); display: flex; justify-content: space-between; align-items: center; gap: 0.625rem; text-align: left; }
