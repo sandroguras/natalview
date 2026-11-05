@@ -178,7 +178,6 @@
 		<circle cx="500" cy="500" r="418" fill="none" stroke="var(--metal)" stroke-width="1" />
 		{#each signs as s}
 			<line x1={f(s.a[0])} y1={f(s.a[1])} x2={f(s.b[0])} y2={f(s.b[1])} stroke="var(--metal)" stroke-width="1" />
-			<text class="sym" x={f(s.c[0])} y={f(s.c[1])} transform={upright(ringZ, s.c)} font-size="40" text-anchor="middle" dominant-baseline="central" fill="var(--{s.el})">{s.glyph}</text>
 			{#each s.dots as d}<circle cx={f(d[0])} cy={f(d[1])} r="1.6" fill="var(--metal)" opacity=".55" />{/each}
 		{/each}
 	</g>
@@ -207,7 +206,7 @@
 				<line
 					pathLength="1" stroke-dasharray="1" stroke-dashoffset={(1 - tr.p).toFixed(3)}
 					x1={f(c.a[0])} y1={f(c.a[1])} x2={f(c.b[0])} y2={f(c.b[1])}
-					stroke={c.angle ? 'var(--ink)' : 'var(--metal)'} stroke-width={c.angle ? 3 : 1} opacity={c.angle ? 1 : 0.55}
+					stroke={c.angle ? 'var(--ink)' : 'var(--metal)'} stroke-width={c.angle ? 2 : 1} opacity={c.angle ? 0.42 : 0.55}
 				/>
 				{#if tr.glow > 0}
 					<line x1={f(c.a[0])} y1={f(c.a[1])} x2={f(c.b[0])} y2={f(c.b[1])} stroke="var(--laser)" stroke-width={c.angle ? 3.5 : 2} opacity={(tr.glow * 0.85).toFixed(2)} filter="url(#laser-glow)" />
@@ -220,7 +219,7 @@
 				{/if}
 			{/each}
 		</g>
-		<g fill="var(--ink)" font-family="Instrument Sans, sans-serif" font-weight="600" font-size="17" text-anchor="middle" dominant-baseline="central" opacity={axesOpacity}>
+		<g fill="var(--ink)" font-family="Instrument Sans, sans-serif" font-weight="600" font-size="17" text-anchor="middle" dominant-baseline="central" opacity={axesOpacity} paint-order="stroke" stroke="var(--bg)" stroke-width="6" stroke-linejoin="round">
 			{#each axes as a}<text x={f(a.at[0])} y={f(a.at[1])}>{a.label}</text>{/each}
 		</g>
 		<g>
@@ -249,17 +248,25 @@
 					<line x1={f(L.tip[0])} y1={f(L.tip[1])} x2={f(L.lead[0])} y2={f(L.lead[1])} stroke="var(--metal)" stroke-width=".9" />
 					<circle cx={f(L.tip[0])} cy={f(L.tip[1])} r="3" fill="var(--metal)" />
 					{#if L.glyph.isText}
-						<text x={f(L.g[0])} y={f(L.g[1])} transform={upright(fr.spin, L.g)} font-size="24" font-family="Instrument Sans, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central" fill="var(--ink)">{L.glyph.glyph}</text>
+						<text x={f(L.g[0])} y={f(L.g[1])} transform={upright(fr.spin, L.g)} font-size="24" font-family="Instrument Sans, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central" fill="var(--ink)" paint-order="stroke" stroke="var(--bg)" stroke-width="6" stroke-linejoin="round">{L.glyph.glyph}</text>
 					{:else}
-						<text class="sym" x={f(L.g[0])} y={f(L.g[1])} transform={upright(fr.spin, L.g)} font-size="36" text-anchor="middle" dominant-baseline="central" fill="var(--ink)">{L.glyph.glyph}</text>
+						<text class="sym" x={f(L.g[0])} y={f(L.g[1])} transform={upright(fr.spin, L.g)} font-size="36" text-anchor="middle" dominant-baseline="central" fill="var(--ink)" paint-order="stroke" stroke="var(--bg)" stroke-width="6" stroke-linejoin="round">{L.glyph.glyph}</text>
 					{/if}
-					<text x={f(L.deg[0])} y={f(L.deg[1])} transform={upright(fr.spin, L.deg)} font-size="19" font-family="IBM Plex Mono, monospace" font-weight="500" text-anchor="middle" dominant-baseline="central" fill="var(--ink)">{L.pos.deg}°</text>
-					<text class="sym" x={f(L.sign[0])} y={f(L.sign[1])} transform={upright(fr.spin, L.sign)} font-size="24" text-anchor="middle" dominant-baseline="central" fill="var(--{L.el})">{SIGN_GLYPHS[L.pos.sign]}</text>
-					<text x={f(L.min[0])} y={f(L.min[1])} transform={upright(fr.spin, L.min)} font-size="14" font-family="IBM Plex Mono, monospace" text-anchor="middle" dominant-baseline="central" fill="var(--dim)">{String(L.pos.min).padStart(2, '0')}'</text>
+					<text x={f(L.deg[0])} y={f(L.deg[1])} transform={upright(fr.spin, L.deg)} font-size="19" font-family="IBM Plex Mono, monospace" font-weight="500" text-anchor="middle" dominant-baseline="central" fill="var(--ink)" paint-order="stroke" stroke="var(--bg)" stroke-width="6" stroke-linejoin="round">{L.pos.deg}°</text>
+					<text class="sym" x={f(L.sign[0])} y={f(L.sign[1])} transform={upright(fr.spin, L.sign)} font-size="24" text-anchor="middle" dominant-baseline="central" fill="var(--{L.el})" paint-order="stroke" stroke="var(--bg)" stroke-width="6" stroke-linejoin="round">{SIGN_GLYPHS[L.pos.sign]}</text>
+					<text x={f(L.min[0])} y={f(L.min[1])} transform={upright(fr.spin, L.min)} font-size="14" font-family="IBM Plex Mono, monospace" text-anchor="middle" dominant-baseline="central" fill="var(--dim)" paint-order="stroke" stroke="var(--bg)" stroke-width="6" stroke-linejoin="round">{String(L.pos.min).padStart(2, '0')}'</text>
 				</g>
 			{/each}
 		</g>
 	{/if}
+
+	<!-- Sign glyphs sit above every line; a thin halo in the background colour makes lines pass under them. -->
+	<g transform={rot(ringZ)}>
+		{#each signs as s}
+			<circle cx={f(s.c[0])} cy={f(s.c[1])} r="19" fill="var(--bg)" />
+			<text class="sym" x={f(s.c[0])} y={f(s.c[1])} transform={upright(ringZ, s.c)} font-size="40" text-anchor="middle" dominant-baseline="central" fill="var(--{s.el})" paint-order="stroke" stroke="var(--bg)" stroke-width="7" stroke-linejoin="round">{s.glyph}</text>
+		{/each}
+	</g>
 </svg>
 
 <style>
