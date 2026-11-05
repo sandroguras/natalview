@@ -3,6 +3,7 @@
 	import type { HouseSystem } from '$lib/astro/types';
 	import { isFutureDate, MIN_BIRTH_DATE, todayIso } from '$lib/time/dates';
 	import { formatOffset, formatOffsetSeconds, resolveBirthTime, type BirthTimeResult } from '$lib/time/resolve';
+	import { castBlocker } from './blocker';
 	import PlaceSearch from './PlaceSearch.svelte';
 	import type { BirthFormValue } from './types';
 
@@ -16,6 +17,8 @@
 	onMount(() => (today = todayIso()));
 	const future = $derived(/^\d{4}-\d{2}-\d{2}$/.test(value.date) && isFutureDate(value.date, today));
 	const tooEarly = $derived(/^\d{4}-\d{2}-\d{2}$/.test(value.date) && value.date < MIN_BIRTH_DATE);
+	/** Why "Cast my chart" is disabled, shown under it (future/too-early dates have their own message). */
+	const blocker = $derived(future || tooEarly ? null : castBlocker(value));
 	let offsetText = $state('');
 	let offsetError = $state('');
 
@@ -146,7 +149,8 @@
 		</div>
 	</details>
 
-	<button class="cast" type="submit" disabled={resolved?.status !== 'ok'}>Cast my chart</button>
+	<button class="cast" type="submit" disabled={resolved?.status !== 'ok'} aria-describedby={blocker ? 'cast-blocker' : undefined}>Cast my chart</button>
+	{#if blocker}<p class="fine blocker" id="cast-blocker">{blocker}</p>{/if}
 	<p class="fine">Calculated in your browser. Nothing is stored on a server.</p>
 </form>
 
@@ -174,4 +178,5 @@
 	.cast { width: 100%; margin-top: 0.25rem; padding: 0.9375rem; background: var(--metal); border: 1px solid var(--metal); color: var(--btn-ink); letter-spacing: 0.03em; }
 	.cast:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
 	.fine { font-size: 0.75rem; color: var(--faint); margin: 0.75rem 0 0; }
+	.blocker { color: var(--metal); }
 </style>

@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import { sameText } from '$lib/places/normalize';
 	import { loadPlaces, searchPlaces, type PlaceHit } from '$lib/places/search';
 	import type { Place } from './types';
 
@@ -31,6 +32,8 @@
 	});
 
 	async function onInput() {
+		// A stray space or a case change must not silently drop the chosen city (that left "Cast" disabled).
+		if (place && sameText(query, place.label)) return;
 		place = null;
 		error = '';
 		const q = query;

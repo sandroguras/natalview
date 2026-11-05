@@ -9,3 +9,8 @@ export function normalize(s: string): string {
 		.replace(/\s+/g, ' ')
 		.trim();
 }
+
+/** True when two texts differ only in case, diacritics, punctuation or spacing. */
+export function sameText(a: string, b: string): boolean {
+	return normalize(a) === normalize(b);
+}
