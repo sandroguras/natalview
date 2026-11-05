@@ -149,6 +149,7 @@
 		cancelAnimationFrame(tableRaf);
 		chart = null;
 		showResult = false;
+		panelTop = null;
 		mismatch = false;
 		tableSeen = false;
 		tableT = 0;
@@ -203,7 +204,27 @@
 		showResult = true;
 	}
 
+	// On wide screens the panel is centred beside the wheel, so a drawer opening inside it would push
+	// its top up as well as its bottom down. While a drawer is open the top is pinned where it was.
+	let panelEl = $state<HTMLElement | null>(null);
+	let panelTop = $state<number | null>(null);
+	function pinPanel(open: boolean) {
+		if (!open || !panelEl) {
+			panelTop = null;
+			return;
+		}
+		if (panelTop !== null) return;
+		const before = panelEl.getBoundingClientRect().top;
+		panelEl.style.alignSelf = 'start';
+		panelEl.style.marginTop = '0px';
+		const offset = before - panelEl.getBoundingClientRect().top;
+		panelEl.style.alignSelf = '';
+		panelEl.style.marginTop = '';
+		panelTop = offset;
+	}
+
 	function edit() {
+		panelTop = null;
 		showResult = false;
 	}
 </script>
@@ -222,10 +243,10 @@
 		<Wheel {chart} {t} onskip={finish} />
 		{#if chart}<CastStrip {chart} {t} />{/if}
 	</div>
-	<div class="panel">
+	<div class="panel" bind:this={panelEl} style:align-self={panelTop === null ? null : 'start'} style:margin-top={panelTop === null ? null : `${panelTop}px`}>
 		{#if engineError}<p class="err">{engineError}</p>{/if}
 		{#if showResult && chart && meta && share}
-			<ResultPanel {chart} {meta} {share} {mismatch} onedit={edit} />
+			<ResultPanel {chart} {meta} {share} {mismatch} onedit={edit} onexpand={pinPanel} />
 		{:else}
 			<h1>The sky,<br /><i>the moment</i> you arrived.</h1>
 			<p class="lede">Your exact chart, ready to read here or to hand to your own AI.</p>

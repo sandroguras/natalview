@@ -15,8 +15,12 @@
 	import DeepReadingModal from './DeepReadingModal.svelte';
 
 	let {
-		chart, meta, share, mismatch, onedit
-	}: { chart: Chart; meta: ExportMeta; share: ShareState; mismatch: boolean; onedit: () => void } = $props();
+		chart, meta, share, mismatch, onedit, onexpand
+	}: {
+		chart: Chart; meta: ExportMeta; share: ShareState; mismatch: boolean; onedit: () => void;
+		/** true just before a drawer opens, false once the last one has finished closing. */
+		onexpand?: (open: boolean) => void;
+	} = $props();
 
 	let topic = $state<Topic>('personality');
 	let copied = $state('');
@@ -40,7 +44,11 @@
 	let openMenu = $state<'download' | 'share' | null>(null);
 	let imageBusy = $state(false);
 	let imageError = $state('');
-	const toggle = (m: 'download' | 'share') => (openMenu = openMenu === m ? null : m);
+	const toggle = (m: 'download' | 'share') => {
+		if (openMenu === null) onexpand?.(true);
+		openMenu = openMenu === m ? null : m;
+	};
+	const closed = () => openMenu === null && onexpand?.(false);
 	const drop = { duration: 260, easing: cubicOut };
 
 	const ICONS: Record<NetworkId, string> = {
@@ -148,7 +156,7 @@
 	</div>
 	<!-- The options open inside the card and push the rest down, rather than floating over it. -->
 	{#if openMenu === 'download'}
-		<div class="drawer" id="drawer-download" transition:slide={drop}>
+		<div class="drawer" id="drawer-download" transition:slide={drop} onoutroend={closed}>
 			<div class="choices">
 				<button onclick={downloadImage}><b>Image</b><span>JPG · wheel and table</span></button>
 				<button onclick={download}><b>Text for AI</b><span>.txt · chart and prompt</span></button>
@@ -156,7 +164,7 @@
 		</div>
 	{/if}
 	{#if openMenu === 'share'}
-		<div class="drawer" id="drawer-share" transition:slide={drop}>
+		<div class="drawer" id="drawer-share" transition:slide={drop} onoutroend={closed}>
 			<button class="wide" onclick={copyLink}>
 				<b>{copied === 'link' ? 'Link copied' : 'Copy link'}</b><span>Short link that opens this chart</span>
 			</button>
