@@ -38,7 +38,6 @@
 		track('copy_ai', { topic });
 	}
 	let openMenu = $state<'download' | 'share' | null>(null);
-	let menusRow = $state<HTMLElement | null>(null);
 	let imageBusy = $state(false);
 	let imageError = $state('');
 	const toggle = (m: 'download' | 'share') => (openMenu = openMenu === m ? null : m);
@@ -113,10 +112,7 @@
 	}
 </script>
 
-<svelte:window
-	onclick={(e) => openMenu && menusRow && !menusRow.contains(e.target as Node) && (openMenu = null)}
-	onkeydown={(e) => e.key === 'Escape' && (openMenu = null)}
-/>
+<svelte:window onkeydown={(e) => e.key === 'Escape' && (openMenu = null)} />
 
 <div class="result">
 	<ul class="big3">
@@ -142,42 +138,41 @@
 	<button class="primary" onclick={copyAi}>
 		{copied === 'ai' ? 'Copied. Paste it into your AI chat' : 'Copy for ChatGPT'}<span>chart + ready-made prompt</span>
 	</button>
-	<div class="row2" bind:this={menusRow}>
-		<div class="menu-wrap">
-			<button class="ghost menu-btn" class:on={openMenu === 'download'} aria-haspopup="menu" aria-expanded={openMenu === 'download'} onclick={() => toggle('download')} disabled={imageBusy}>
-				{imageBusy ? 'Preparing image…' : 'Download'}<span class="caret" aria-hidden="true"></span>
-			</button>
-			{#if openMenu === 'download'}
-				<div class="menu" role="menu" transition:slide={drop}>
-					<button role="menuitem" onclick={downloadImage}><b>Image</b><span>JPG · wheel and table</span></button>
-					<button role="menuitem" onclick={download}><b>Text for AI</b><span>.txt · chart and prompt</span></button>
-				</div>
-			{/if}
-		</div>
-		<div class="menu-wrap">
-			<button class="ghost menu-btn" class:on={openMenu === 'share'} aria-haspopup="menu" aria-expanded={openMenu === 'share'} onclick={() => toggle('share')}>
-				Share<span class="caret" aria-hidden="true"></span>
-			</button>
-			{#if openMenu === 'share'}
-				<div class="menu share" role="menu" transition:slide={drop}>
-					<button role="menuitem" onclick={copyLink}>
-						<b>{copied === 'link' ? 'Link copied' : 'Copy link'}</b><span>Short link that opens this chart</span>
-					</button>
-					<div class="nets">
-						{#each NETWORKS as n}
-							<a role="menuitem" href={networkUrl(n.id, shareUrl, text)} target="_blank" rel="noopener noreferrer" onclick={() => shareTo(n.id)}>
-								<svg viewBox="0 0 24 24" aria-hidden="true"><path d={ICONS[n.id]} /></svg>{n.name}
-							</a>
-						{/each}
-					</div>
-					{#if canNativeShare}
-						<button role="menuitem" onclick={nativeShare}><b>More apps…</b><span>Your device's share options</span></button>
-					{/if}
-					<p class="privacy">The link shows this birth date, time and place to anyone who opens it.</p>
-				</div>
-			{/if}
-		</div>
+	<div class="row2">
+		<button class="ghost menu-btn" class:on={openMenu === 'download'} aria-expanded={openMenu === 'download'} aria-controls="drawer-download" onclick={() => toggle('download')} disabled={imageBusy}>
+			{imageBusy ? 'Preparing image…' : 'Download'}<span class="caret" aria-hidden="true"></span>
+		</button>
+		<button class="ghost menu-btn" class:on={openMenu === 'share'} aria-expanded={openMenu === 'share'} aria-controls="drawer-share" onclick={() => toggle('share')}>
+			Share<span class="caret" aria-hidden="true"></span>
+		</button>
 	</div>
+	<!-- The options open inside the card and push the rest down, rather than floating over it. -->
+	{#if openMenu === 'download'}
+		<div class="drawer" id="drawer-download" transition:slide={drop}>
+			<div class="choices">
+				<button onclick={downloadImage}><b>Image</b><span>JPG · wheel and table</span></button>
+				<button onclick={download}><b>Text for AI</b><span>.txt · chart and prompt</span></button>
+			</div>
+		</div>
+	{/if}
+	{#if openMenu === 'share'}
+		<div class="drawer" id="drawer-share" transition:slide={drop}>
+			<button class="wide" onclick={copyLink}>
+				<b>{copied === 'link' ? 'Link copied' : 'Copy link'}</b><span>Short link that opens this chart</span>
+			</button>
+			<div class="nets">
+				{#each NETWORKS as n}
+					<a href={networkUrl(n.id, shareUrl, text)} target="_blank" rel="noopener noreferrer" onclick={() => shareTo(n.id)}>
+						<svg viewBox="0 0 24 24" aria-hidden="true"><path d={ICONS[n.id]} /></svg>{n.name}
+					</a>
+				{/each}
+			</div>
+			{#if canNativeShare}
+				<button class="wide" onclick={nativeShare}><b>More apps…</b><span>Your device's share options</span></button>
+			{/if}
+			<p class="privacy">The link shows this birth date, time and place to anyone who opens it.</p>
+		</div>
+	{/if}
 	{#if imageError}<p class="warn">{imageError}</p>{/if}
 	<button class="deep" onclick={() => { deepOpen = true; track('click_deep_reading'); }}>
 		<span>Deep reading, year ahead, compatibility</span><em>$3</em>
@@ -188,7 +183,11 @@
 <DeepReadingModal bind:open={deepOpen} />
 
 <style>
-	.result { animation: rise 0.7s ease both; }
+	/* A slow fade-in that never blocks: the buttons work from the first frame. */
+	.result { animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }
+	.big3 li { animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }
+	.big3 li:nth-child(2) { animation-delay: 0.12s; }
+	.big3 li:nth-child(3) { animation-delay: 0.24s; }
 	@keyframes rise { from { opacity: 0; transform: translateY(0.625rem); } to { opacity: 1; transform: none; } }
 	.big3 { list-style: none; padding: 0; margin: 0 0 0.875rem; }
 	.big3 li { display: flex; align-items: baseline; gap: 0.75rem; font: 400 clamp(1.6875rem, 2.8vw, 2.25rem)/1.22 'Cormorant Garamond', serif; }
@@ -201,19 +200,18 @@
 	.primary { width: 100%; padding: 0.9375rem; background: var(--metal); border: 1px solid var(--metal); color: var(--btn-ink); display: flex; flex-direction: column; gap: 2px; align-items: center; }
 	.primary span { font-weight: 400; font-size: 0.6875rem; opacity: 0.8; }
 	.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-top: 0.5rem; }
-	.menu-wrap { position: relative; display: grid; }
 	.menu-btn { display: flex; align-items: center; justify-content: center; gap: 0.5rem; }
 	.caret { width: 0.4375rem; height: 0.4375rem; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-0.125rem) rotate(45deg); transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1); }
 	.menu-btn.on { border-color: var(--metal); }
 	.menu-btn.on .caret { transform: translateY(0.125rem) rotate(225deg); }
-	.menu { position: absolute; left: 0; right: 0; top: calc(100% + 0.375rem); z-index: 20; display: grid; padding: 0.3125rem; background: var(--panel); border: 1px solid var(--line); border-radius: 0.5rem; box-shadow: 0 1rem 2.5rem color-mix(in srgb, var(--bg) 80%, transparent); }
-	/* The share menu is wider than its button and opens towards the left. */
-	.menu.share { left: auto; width: max(100%, 17.5rem); }
-	.menu button, .nets a { display: grid; text-align: left; gap: 0.125rem; padding: 0.625rem 0.75rem; background: none; border: 0; border-radius: 0.3125rem; color: var(--ink); font: 400 0.875rem 'Instrument Sans', sans-serif; }
-	.menu button:hover, .menu button:focus-visible, .nets a:hover, .nets a:focus-visible { background: color-mix(in srgb, var(--metal) 14%, transparent); transform: none; }
-	.menu b { font-weight: 600; }
-	.menu span { font-size: 0.75rem; color: var(--dim); }
-	.nets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.125rem; padding: 0.3125rem 0; margin: 0.125rem 0.375rem; border-block: 1px solid var(--line); }
+	.drawer { margin-top: 0.5rem; padding: 0.3125rem; border: 1px solid var(--line); border-radius: 0.25rem; background: color-mix(in srgb, var(--bg) 45%, transparent); }
+	.choices { display: grid; grid-template-columns: 1fr 1fr; gap: 0.25rem; }
+	.drawer button, .nets a { display: grid; text-align: left; gap: 0.125rem; padding: 0.625rem 0.75rem; background: none; border: 0; border-radius: 0.1875rem; color: var(--ink); font: 400 0.875rem 'Instrument Sans', sans-serif; }
+	.drawer button:hover, .drawer button:focus-visible, .nets a:hover, .nets a:focus-visible { background: color-mix(in srgb, var(--metal) 14%, transparent); transform: none; }
+	.drawer .wide { width: 100%; }
+	.drawer b { font-weight: 600; }
+	.drawer span { font-size: 0.75rem; color: var(--dim); }
+	.nets { display: grid; grid-template-columns: repeat(auto-fit, minmax(4.5rem, 1fr)); gap: 0.125rem; padding: 0.3125rem 0; margin: 0.125rem 0.375rem; border-block: 1px solid var(--line); }
 	.nets a { justify-items: center; gap: 0.375rem; padding: 0.625rem 0.25rem; font-size: 0.75rem; color: var(--dim); text-decoration: none; text-align: center; outline: 0; }
 	.nets a:hover, .nets a:focus-visible { color: var(--ink); }
 	.nets svg { width: 1.25rem; height: 1.25rem; fill: currentColor; }
