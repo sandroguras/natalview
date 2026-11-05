@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createStars, flybyFrame, mulberry32, project, stepStars, type Flyby } from './starfield';
+import { createStars, easeToward, flybyFrame, mulberry32, parallaxShift, project, stepStars, wrapY, type Flyby } from './starfield';
 
 describe('mulberry32', () => {
 	it('is deterministic for a seed', () => {
@@ -69,5 +69,29 @@ describe('flybyFrame', () => {
 	});
 	it('fades in at the start', () => {
 		expect(flybyFrame(f, 0.2, 800, 600)!.a).toBeLessThan(flybyFrame(f, 4, 800, 600)!.a);
+	});
+});
+
+describe('scroll parallax', () => {
+	it('moves the sky slower than the page, and near stars more than far ones', () => {
+		const far = parallaxShift(1000, 1);
+		const near = parallaxShift(1000, 0.1);
+		expect(far).toBeGreaterThan(0);
+		expect(near).toBeGreaterThan(far);
+		expect(near).toBeLessThan(250); // well under the 1000 px the page moved
+		expect(parallaxShift(0, 0.5)).toBe(0);
+	});
+	it('wraps a shifted star back in from the bottom so the sky never runs out', () => {
+		expect(wrapY(-10, 600)).toBeCloseTo(598, 9);
+		expect(wrapY(300, 600)).toBe(300);
+		expect(wrapY(-610, 600)).toBeCloseTo(-2, 9);
+		expect(wrapY(605, 600)).toBe(605 - 608);
+	});
+	it('glides toward the scroll position instead of jumping', () => {
+		const step = easeToward(0, 100, 1 / 60);
+		expect(step).toBeGreaterThan(0);
+		expect(step).toBeLessThan(100);
+		expect(easeToward(0, 100, 5)).toBeCloseTo(100, 3);
+		expect(easeToward(40, 40, 1 / 60)).toBe(40);
 	});
 });
