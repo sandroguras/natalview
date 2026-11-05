@@ -24,6 +24,15 @@
 		const above = r.bottom + 180 > window.innerHeight;
 		tip = { id, title, text, x: r.left, y: above ? r.top - 10 : r.bottom + 10, above };
 	}
+	/**
+	 * Moves the tooltip to <body>. Inside the table it would be positioned against any ancestor with a transform
+	 * (the section's entrance animation leaves one), which pushed it far below the clicked name.
+	 */
+	function portal(node: HTMLElement) {
+		document.body.appendChild(node);
+		return { destroy: () => node.remove() };
+	}
+
 	function closeTip(e?: Event) {
 		if (!tip) return;
 		if (e && e.type === 'click' && bubble?.contains(e.target as Node)) return;
@@ -99,7 +108,7 @@
 	</table>
 	<ElementsGrid {chart} {t} />
 	{#if tip}
-		<div class="tip" class:above={tip.above} id="placement-tip" role="tooltip" bind:this={bubble} style="left: {tip.x}px; top: {tip.y}px">
+		<div class="tip" class:above={tip.above} id="placement-tip" role="tooltip" use:portal bind:this={bubble} style="left: {tip.x}px; top: {tip.y}px">
 			<b>{tip.title}</b>
 			<p>{tip.text}</p>
 		</div>
