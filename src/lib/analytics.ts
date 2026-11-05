@@ -6,6 +6,8 @@ export type AnalyticsEvent =
 	| 'download_txt'
 	| 'download_png'
 	| 'share_link'
+	| 'share_social'
+	| 'share_native'
 	| 'open_shared'
 	| 'click_deep_reading'
 	| 'click_tip'
