@@ -6,7 +6,7 @@
 	import { buildAiText, txtFilename, TOPIC_LABELS, type ExportMeta, type Topic } from '$lib/export/aiText';
 	import { encodeShare, type ShareState } from '$lib/share/link';
 	import { copyText } from '$lib/ui/clipboard';
-	import { downloadText } from '$lib/ui/download';
+	import { downloadBlob, downloadText } from '$lib/ui/download';
 	import DeepReadingModal from './DeepReadingModal.svelte';
 
 	let {
@@ -33,7 +33,32 @@
 		if (await copyText(buildAiText(chart, meta, topic))) flash('ai');
 		track('copy_ai', { topic });
 	}
+	let menuOpen = $state(false);
+	let menuWrap = $state<HTMLElement | null>(null);
+	let imageBusy = $state(false);
+	let imageError = $state('');
+
+	async function downloadImage() {
+		menuOpen = false;
+		imageError = '';
+		const wheel = document.querySelector('.stage svg');
+		if (!wheel) return;
+		imageBusy = true;
+		try {
+			// Loaded on demand so the image code never weighs on the first page load.
+			const { buildChartSvg, readThemeColors, svgToPng, pngFilename } = await import('$lib/export/chartImage');
+			const { svg, width, height } = buildChartSvg(chart, meta, wheel.outerHTML, readThemeColors());
+			downloadBlob(pngFilename(meta), await svgToPng(svg, width, height));
+			track('download_png');
+		} catch {
+			imageError = "Couldn't create the image. Try the text file instead.";
+		} finally {
+			imageBusy = false;
+		}
+	}
+
 	function download() {
+		menuOpen = false;
 		downloadText(txtFilename(meta), buildAiText(chart, meta, topic));
 		track('download_txt');
 	}
@@ -44,6 +69,11 @@
 		track('share_link');
 	}
 </script>
+
+<svelte:window
+	onclick={(e) => menuOpen && menuWrap && !menuWrap.contains(e.target as Node) && (menuOpen = false)}
+	onkeydown={(e) => e.key === 'Escape' && (menuOpen = false)}
+/>
 
 <div class="result">
 	<ul class="big3">
@@ -70,9 +100,21 @@
 		{copied === 'ai' ? 'Copied. Paste it into your AI chat' : 'Copy for ChatGPT'}<span>chart + ready-made prompt</span>
 	</button>
 	<div class="row2">
-		<button class="ghost" onclick={download}>Download</button>
+		<div class="menu-wrap" bind:this={menuWrap}>
+			<button class="ghost menu-btn" aria-haspopup="menu" aria-expanded={menuOpen} onclick={() => (menuOpen = !menuOpen)} disabled={imageBusy}>
+				{imageBusy ? 'Preparing image…' : 'Download'}<span class="caret" aria-hidden="true"></span>
+			</button>
+			{#if menuOpen}
+				<!-- svelte-ignore a11y_no_static_element_interactions -->
+				<div class="menu" role="menu" tabindex="-1" onkeydown={(e) => e.key === 'Escape' && (menuOpen = false)}>
+					<button role="menuitem" onclick={downloadImage}><b>Image</b><span>PNG · wheel and table</span></button>
+					<button role="menuitem" onclick={download}><b>Text for AI</b><span>.txt · chart and prompt</span></button>
+				</div>
+			{/if}
+		</div>
 		<button class="ghost" onclick={() => (confirmShare = true)}>{copied === 'link' ? 'Link copied' : 'Share link'}</button>
 	</div>
+	{#if imageError}<p class="warn">{imageError}</p>{/if}
 	{#if confirmShare}
 		<div class="confirm" role="alertdialog" aria-label="Share link">
 			<p>Anyone with this link will see this birth data</p>
@@ -104,6 +146,15 @@
 	.primary { width: 100%; padding: 0.9375rem; background: var(--metal); border: 1px solid var(--metal); color: var(--btn-ink); display: flex; flex-direction: column; gap: 2px; align-items: center; }
 	.primary span { font-weight: 400; font-size: 0.6875rem; opacity: 0.8; }
 	.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-top: 0.5rem; }
+	.menu-wrap { position: relative; display: grid; }
+	.menu-btn { display: flex; align-items: center; justify-content: center; gap: 0.5rem; }
+	.caret { width: 0.4375rem; height: 0.4375rem; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-0.125rem) rotate(45deg); }
+	.menu { position: absolute; left: 0; right: 0; top: calc(100% + 0.375rem); z-index: 20; display: grid; padding: 0.3125rem; background: var(--panel); border: 1px solid var(--line); border-radius: 0.5rem; box-shadow: 0 1rem 2.5rem color-mix(in srgb, var(--bg) 80%, transparent); animation: menu-in 0.18s ease-out both; }
+	.menu button { display: grid; text-align: left; gap: 0.125rem; padding: 0.625rem 0.75rem; background: none; border: 0; border-radius: 0.3125rem; color: var(--ink); font: 400 0.875rem 'Instrument Sans', sans-serif; }
+	.menu button:hover, .menu button:focus-visible { background: color-mix(in srgb, var(--metal) 14%, transparent); transform: none; }
+	.menu b { font-weight: 600; }
+	.menu span { font-size: 0.75rem; color: var(--dim); }
+	@keyframes menu-in { from { opacity: 0; transform: translateY(-0.25rem); } to { opacity: 1; transform: none; } }
 	.ghost { padding: 0.75rem 0.625rem; background: transparent; border: 1px solid var(--line); color: var(--ink); }
 	.ghost:hover { border-color: var(--metal); }
 	.ghost.strong { border-color: var(--metal); color: var(--metal); }

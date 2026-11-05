@@ -1,0 +1,60 @@
+import { beforeAll, describe, expect, it } from 'vitest';
+import { buildChart } from '$lib/astro/chart';
+import { initEphemeris } from '$lib/astro/ephemeris';
+import { julianDayUT } from '$lib/astro/julian';
+import { DEFAULT_SETTINGS, type Chart } from '$lib/astro/types';
+import type { ExportMeta } from './aiText';
+import { buildChartSvg, IMAGE_WIDTH, pngFilename, resolveCssVars } from './chartImage';
+
+const colors = { bg: '#0c0a12', bg2: '#15111d', panel: '#191422', line: '#3a3145', ink: '#efe6d4', dim: '#a2967f', faint: '#6d6456', metal: '#cda85f', fire: '#e5714c', earth: '#9db368', air: '#e4cf8a', water: '#67b7c2', soft: '#6fb4c4', hard: '#e5714c', glow: 'rgba(205,168,95,.13)' };
+const meta: ExportMeta = { date: '1992-06-03', time: '07:40', offsetSeconds: 3600, tz: 'Europe/Lisbon', placeLabel: 'Lisbon, Portugal', lat: 38.7167, lon: -9.1333 };
+const wheel = '<svg viewBox="0 0 1000 1000"><circle r="10" fill="var(--metal)" stroke="var(--line)"/><text class="sym" fill="var(--fire)">♈</text></svg>';
+let chart: Chart;
+
+beforeAll(async () => {
+	await initEphemeris();
+	chart = buildChart({ jdUT: julianDayUT(1992, 6, 3, 6 + 40 / 60), lat: 38.7167, lon: -9.1333, timeKnown: true, settings: DEFAULT_SETTINGS });
+});
+
+describe('resolveCssVars', () => {
+	it('replaces theme variables with their colours', () => {
+		expect(resolveCssVars('fill="var(--metal)" stroke="var(--line)"', colors)).toBe('fill="#cda85f" stroke="#3a3145"');
+	});
+	it('leaves unknown variables visible as currentColor rather than breaking the image', () => {
+		expect(resolveCssVars('fill="var(--nope)"', colors)).toBe('fill="currentColor"');
+	});
+});
+
+describe('buildChartSvg', () => {
+	it('returns a standalone SVG with a fixed width and the page background', () => {
+		const { svg, width, height } = buildChartSvg(chart, meta, wheel, colors);
+		expect(width).toBe(IMAGE_WIDTH);
+		expect(height).toBeGreaterThan(1500);
+		expect(svg.startsWith('<svg xmlns="http://www.w3.org/2000/svg"')).toBe(true);
+		expect(svg).toContain(`fill="${colors.bg}"`);
+		expect(svg).not.toContain('var(--');
+	});
+	it('includes the wheel, the birth details and every table row', () => {
+		const { svg } = buildChartSvg(chart, meta, wheel, colors);
+		expect(svg).toContain('viewBox="0 0 1000 1000"');
+		expect(svg).toContain('3 June 1992, 07:40');
+		expect(svg).toContain('Lisbon, Portugal');
+		for (const name of ['Sun', 'Moon', 'Pluto', 'Vertex', 'ASC', 'MC']) expect(svg).toContain(`>${name}<`);
+		expect(svg).toContain('FIR');
+		expect(svg).toContain('MUT');
+	});
+	it('escapes text so a place name cannot break the markup', () => {
+		const { svg } = buildChartSvg(chart, { ...meta, placeLabel: 'A & B <C>' }, wheel, colors);
+		expect(svg).toContain('A &amp; B &lt;C&gt;');
+	});
+	it('is shorter when the birth time is unknown', () => {
+		const noTime = buildChart({ ...chart.input, timeKnown: false });
+		const a = buildChartSvg(chart, meta, wheel, colors).height;
+		const b = buildChartSvg(noTime, { ...meta, time: null }, wheel, colors).height;
+		expect(b).toBeLessThan(a);
+	});
+});
+
+describe('pngFilename', () => {
+	it('uses the birth date', () => expect(pngFilename(meta)).toBe('natal-chart-1992-06-03.png'));
+});
