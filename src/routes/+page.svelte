@@ -9,6 +9,9 @@
 	import type { BirthFormValue } from '$lib/form/types';
 	import ResultPanel from '$lib/result/ResultPanel.svelte';
 	import { decodeShare, type ShareState } from '$lib/share/link';
+	import { parseShort, type ShortPlace } from '$lib/share/short';
+	import { loadPlaces } from '$lib/places/search';
+	import type { Place } from '$lib/form/types';
 	import CastStrip from '$lib/table/CastStrip.svelte';
 	import ChartTable from '$lib/table/ChartTable.svelte';
 	import { isAllowedBirthDate, todayIso } from '$lib/time/dates';
@@ -83,7 +86,20 @@
 		};
 	});
 
-	function openShared() {
+	async function openShared() {
+		const short = parseShort(location.hash);
+		if (short) {
+			const place = await resolveSharedPlace(short.place);
+			if (!place) {
+				engineError = "We couldn't find the place from this link. Enter the details below.";
+				return;
+			}
+			form = { date: short.date, time: short.time, settings: short.settings, offsetOverrideMinutes: short.offsetMinutes, place };
+			track('open_shared');
+			cast();
+			return;
+		}
+		// Older long links (base64 JSON) keep working.
 		const shared = decodeShare(location.hash);
 		if (!shared) return;
 		form = {
@@ -93,6 +109,19 @@
 		};
 		track('open_shared');
 		cast();
+	}
+
+	async function resolveSharedPlace(p: ShortPlace): Promise<Place | null> {
+		if (p.kind === 'coords') return { id: null, label: `${p.lat.toFixed(4)}, ${p.lon.toFixed(4)}`, lat: p.lat, lon: p.lon, tz: p.tz };
+		try {
+			const index = await loadPlaces(p.slug);
+			const row = index.rows.find((r) => r.id === p.id);
+			if (!row) return null;
+			const label = [row.name, row.admin1, index.countries[row.country] ?? row.country].filter((x, i, a) => x && a.indexOf(x) === i).join(', ');
+			return { id: row.id, label, lat: row.lat, lon: row.lon, tz: row.tz };
+		} catch {
+			return null;
+		}
 	}
 
 	async function cast() {

@@ -45,7 +45,7 @@ const validDate = (d: unknown) => {
 	return dt.getUTCFullYear() === y && dt.getUTCMonth() === m - 1 && dt.getUTCDate() === day;
 };
 const num = (x: unknown, lo: number, hi: number) => typeof x === 'number' && Number.isFinite(x) && x >= lo && x <= hi;
-const validZone = (tz: unknown) => {
+export const validZone = (tz: unknown): tz is string => {
 	if (typeof tz !== 'string' || tz.length > 64) return false;
 	try {
 		ZoneId.of(tz);

@@ -4,7 +4,8 @@
 	import { track } from '$lib/analytics';
 	import { chartSummary } from '$lib/content/placements';
 	import { buildAiText, txtFilename, TOPIC_LABELS, type ExportMeta, type Topic } from '$lib/export/aiText';
-	import { encodeShare, type ShareState } from '$lib/share/link';
+	import type { ShareState } from '$lib/share/link';
+	import { encodeShort, placeSlug } from '$lib/share/short';
 	import { copyText } from '$lib/ui/clipboard';
 	import { downloadBlob, downloadText } from '$lib/ui/download';
 	import DeepReadingModal from './DeepReadingModal.svelte';
@@ -64,7 +65,17 @@
 	}
 	async function shareLink() {
 		confirmShare = false;
-		const url = `${location.origin}${location.pathname}#${encodeShare(share)}`;
+		const fragment = encodeShort({
+			date: share.date,
+			time: share.time,
+			settings: share.settings,
+			offsetMinutes: share.offsetSet ? share.offsetMinutes : undefined,
+			place:
+				share.placeId !== null
+					? { kind: 'id', id: share.placeId, slug: placeSlug(share.placeLabel) }
+					: { kind: 'coords', lat: share.lat, lon: share.lon, tz: share.tz }
+		});
+		const url = `${location.origin}${location.pathname}#${fragment}`;
 		if (await copyText(url)) flash('link');
 		track('share_link');
 	}
