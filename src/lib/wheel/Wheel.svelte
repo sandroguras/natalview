@@ -103,10 +103,14 @@
 					.filter((a) => a.type !== 'conjunction' && WHEEL_ASPECT_BODIES.includes(a.a) && WHEEL_ASPECT_BODIES.includes(a.b))
 					.map((a) => {
 						const lon = (id: string) => chart!.points.find((p) => p.id === id)!.lon;
-						return { a: P(lon(a.a), 203), b: P(lon(a.b), 203), tone: ASPECT_TONE[a.type], width: a.orb < 1.5 ? 3 : a.orb < 3.5 ? 1.6 : 0.9 };
+						return { ids: [a.a, a.b] as string[], a: P(lon(a.a), 203), b: P(lon(a.b), 203), tone: ASPECT_TONE[a.type], width: a.orb < 1.5 ? 3 : a.orb < 3.5 ? 1.6 : 0.9 };
 					})
 			: []
 	);
+
+	/** The planet under the mouse: its aspect lines light up and the others step back. */
+	let hovered = $state<string | null>(null);
+	const lineOpacity = (ids: string[]) => (hovered === null ? 0.85 : ids.includes(hovered) ? 1 : 0.16);
 
 	// Frame values: a pure function of t once a chart is shown.
 	const T = $derived(chart ? t : 0);
@@ -228,7 +232,7 @@
 				<line
 					pathLength="1" stroke-dasharray="1" stroke-dashoffset={(1 - tr.p).toFixed(3)}
 					x1={f(l.a[0])} y1={f(l.a[1])} x2={f(l.b[0])} y2={f(l.b[1])}
-					stroke="var(--{l.tone})" stroke-width={l.width} opacity=".85"
+					class="aline" stroke="var(--{l.tone})" stroke-width={l.width} opacity={lineOpacity(l.ids)}
 				/>
 				{#if tr.glow > 0}
 					<line x1={f(l.a[0])} y1={f(l.a[1])} x2={f(l.b[0])} y2={f(l.b[1])} stroke="var(--{l.tone})" stroke-width={l.width + 1.6} opacity={(tr.glow * 0.9).toFixed(2)} filter="url(#laser-glow)" />
@@ -244,7 +248,8 @@
 		<g>
 			{#each labels as L (L.p.id)}
 				{@const fr = pointFrame(L.index)}
-				<g opacity={fr.opacity.toFixed(2)} transform={rot(fr.spin)}>
+				<!-- svelte-ignore a11y_no_static_element_interactions -->
+				<g class="body" opacity={fr.opacity.toFixed(2)} transform={rot(fr.spin)} onmouseenter={() => (hovered = L.p.id)} onmouseleave={() => hovered === L.p.id && (hovered = null)}>
 					<line x1={f(L.tip[0])} y1={f(L.tip[1])} x2={f(L.lead[0])} y2={f(L.lead[1])} stroke="var(--metal)" stroke-width=".9" />
 					<circle cx={f(L.tip[0])} cy={f(L.tip[1])} r="3" fill="var(--metal)" />
 					{#if L.glyph.isText}
@@ -263,8 +268,10 @@
 	<!-- Sign glyphs sit above every line; a thin halo in the background colour makes lines pass under them. -->
 	<g transform={rot(ringZ)}>
 		{#each signs as s}
+			<g class="flare">
 			<circle cx={f(s.c[0])} cy={f(s.c[1])} r="19" fill="var(--bg)" />
 			<text class="sym" x={f(s.c[0])} y={f(s.c[1])} transform={upright(ringZ, s.c)} font-size="40" text-anchor="middle" dominant-baseline="central" fill="var(--{s.el})" paint-order="stroke" stroke="var(--bg)" stroke-width="7" stroke-linejoin="round">{s.glyph}</text>
+			</g>
 		{/each}
 	</g>
 </svg>
@@ -272,6 +279,10 @@
 <style>
 	svg { display: block; width: 100%; height: auto; overflow: visible; border-radius: 50%; }
 	.clickable { cursor: pointer; }
+	/* Signs and planets flare softly under the mouse. */
+	.flare, .body { transition: filter 0.35s ease; }
+	.flare:hover, .body:hover { filter: drop-shadow(0 0 0.375rem var(--laser)) brightness(1.2); }
+	.aline { transition: opacity 0.3s ease; }
 	/* No box after a mouse click; keyboard users get a thin round ring instead. */
 	svg:focus { outline: none; }
 	svg:focus-visible { outline: 1.5px solid var(--metal); outline-offset: 0.375rem; }

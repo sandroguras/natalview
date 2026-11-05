@@ -8,6 +8,8 @@
 	import BirthForm from '$lib/form/BirthForm.svelte';
 	import type { BirthFormValue } from '$lib/form/types';
 	import ResultPanel from '$lib/result/ResultPanel.svelte';
+	import WheelSparks from '$lib/wheel/WheelSparks.svelte';
+	import { tilt } from '$lib/wheel/tilt';
 	import { decodeShare, type ShareState } from '$lib/share/link';
 	import { parseShort, type ShortPlace } from '$lib/share/short';
 	import { loadPlaces } from '$lib/places/search';
@@ -243,7 +245,10 @@
 
 <section class="hero">
 	<div class="stage" bind:this={stage} style:align-self={pins && 'start'} style:margin-top={pins && `${pins.stage}px`}>
-		<Wheel {chart} {t} onskip={finish} />
+		<div class="wheel-box" use:tilt>
+			<Wheel {chart} {t} onskip={finish} />
+			<WheelSparks quiet={!!chart && t !== Infinity} />
+		</div>
 		{#if chart}<CastStrip {chart} {t} />{/if}
 	</div>
 	<div class="panel" bind:this={panelEl} style:align-self={pins && 'start'} style:margin-top={pins && `${pins.panel}px`}>
@@ -289,6 +294,7 @@
 	:global(body:not(:has(.data))) .hero { min-height: 0; }
 	.stage { position: relative; display: flex; flex-direction: column; align-items: center; scroll-margin-top: 0.5rem; }
 	.stage :global(svg) { position: relative; max-width: min(80svh, 56.25rem); }
+	.wheel-box { position: relative; width: 100%; max-width: min(80svh, 56.25rem); }
 	h1 { font: 400 clamp(2.375rem, 4.6vw, 3.625rem)/1.02 'Cormorant Garamond', serif; margin: 0 0 0.875rem; letter-spacing: -0.01em; }
 	h1 i { color: var(--metal); }
 	.lede { color: var(--dim); margin: 0 0 1.375rem; max-width: 36ch; }
