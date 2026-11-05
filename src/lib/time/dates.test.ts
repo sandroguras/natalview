@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isFutureDate, todayIso } from './dates';
+import { formatDateText, isFutureDate, maskDateInput, parseDateText, todayIso } from './dates';
 
 describe('todayIso', () => {
 	it('uses the local calendar date', () => expect(todayIso(new Date(2026, 10, 5, 23, 30))).toBe('2026-11-05'));
@@ -45,10 +45,54 @@ describe('composeDate', () => {
 	});
 });
 
-describe('splitDate', () => {
-	it('splits an ISO date into day, month and year fields', async () => {
-		const { splitDate } = await import('./dates');
-		expect(splitDate('1979-08-07')).toEqual({ day: '07', month: '8', year: '1979' });
-		expect(splitDate('')).toBeNull();
+describe('maskDateInput', () => {
+	it('adds the dots as digits are typed', () => {
+		expect(maskDateInput('1')).toBe('1');
+		expect(maskDateInput('23')).toBe('23.');
+		expect(maskDateInput('2308')).toBe('23.08.');
+		expect(maskDateInput('23081979')).toBe('23.08.1979');
+		expect(maskDateInput('230819791')).toBe('23.08.1979');
+	});
+	it('pads a one-digit day or month when a separator is typed', () => {
+		expect(maskDateInput('1.')).toBe('01.');
+		expect(maskDateInput('1.8.79')).toBe('01.08.79');
+		expect(maskDateInput('7/8/1979')).toBe('07.08.1979');
+		expect(maskDateInput('23 08 79')).toBe('23.08.79');
+	});
+	it('ignores a dot typed right after an automatic one', () => {
+		expect(maskDateInput('23..')).toBe('23.');
+		expect(maskDateInput('23.08..79')).toBe('23.08.79');
+	});
+	it('lets a trailing dot be deleted', () => {
+		expect(maskDateInput('23', true)).toBe('23');
+		expect(maskDateInput('23.08', true)).toBe('23.08');
+	});
+});
+
+describe('parseDateText', () => {
+	const today = '2026-11-06';
+	it('reads day.month.year', () => {
+		expect(parseDateText('23.08.1979', today)).toBe('1979-08-23');
+		expect(parseDateText('01.08.79', today)).toBe('1979-08-01');
+	});
+	it('turns a two-digit year into the most recent year that is not in the future', () => {
+		expect(parseDateText('23.08.26', today)).toBe('2026-08-23');
+		expect(parseDateText('23.08.27', today)).toBe('1927-08-23');
+		expect(parseDateText('23.08.00', today)).toBe('2000-08-23');
+	});
+	it('is null while incomplete', () => {
+		for (const t of ['', '23', '23.', '23.08.', '23.08.197']) expect(parseDateText(t, today)).toBeNull();
+	});
+	it('reports a date that does not exist', () => {
+		expect(parseDateText('31.02.1990', today)).toBe('invalid');
+		expect(parseDateText('00.05.1990', today)).toBe('invalid');
+		expect(parseDateText('17.13.1990', today)).toBe('invalid');
+	});
+});
+
+describe('formatDateText', () => {
+	it('shows an ISO date as DD.MM.YYYY', () => {
+		expect(formatDateText('1979-08-23')).toBe('23.08.1979');
+		expect(formatDateText('')).toBe('');
 	});
 });
