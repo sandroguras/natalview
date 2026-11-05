@@ -15,9 +15,14 @@
 	import DeepReadingModal from './DeepReadingModal.svelte';
 
 	let {
-		chart, meta, share, mismatch, onedit, onexpand
+		chart, meta, share, mismatch, onedit, onexpand, onnew, still = false, shared = false
 	}: {
 		chart: Chart; meta: ExportMeta; share: ShareState; mismatch: boolean; onedit: () => void;
+		/** Opened from a share link: appear as is, without the fade-in. */
+		still?: boolean;
+		/** Someone else's chart from a share link: say so, and offer a way to cast your own. */
+		shared?: boolean;
+		onnew?: () => void;
 		/** true just before a drawer opens, false once the last one has finished closing. */
 		onexpand?: (open: boolean) => void;
 	} = $props();
@@ -32,6 +37,12 @@
 			return { label: id === 'asc' ? 'Rising' : id === 'sun' ? 'Sun' : 'Moon', sign: p.sign };
 		})
 	);
+	const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+	/** "10 March 1990, 09:15 · Kyiv, Kyiv City, Ukraine" for the shared-chart caption. */
+	const sharedLine = $derived.by(() => {
+		const [y, m, d] = meta.date.split('-').map(Number);
+		return `${d} ${MONTH_NAMES[m - 1]} ${y}${meta.time ? `, ${meta.time}` : ''} · ${meta.placeLabel}`;
+	});
 	const flash = (what: string) => {
 		copied = what;
 		setTimeout(() => (copied = ''), 2200);
@@ -125,7 +136,8 @@
 
 <svelte:window onkeydown={(e) => e.key === 'Escape' && (openMenu = null)} />
 
-<div class="result">
+<div class="result" class:still>
+	{#if shared}<p class="shared"><span>Shared chart</span>{sharedLine}</p>{/if}
 	<ul class="big3">
 		{#each big3 as b}
 			<li><small>{b.label}</small><span><span class="sym {elementOf(b.sign)}">{SIGN_GLYPHS[b.sign]}</span> {SIGN_NAMES[b.sign]}</span></li>
@@ -191,6 +203,9 @@
 	<button class="deep" onclick={() => { deepOpen = true; track('click_deep_reading'); }}>
 		<span>Deep reading, year ahead, compatibility</span><em>$3</em>
 	</button>
+	{#if shared && onnew}
+		<button class="own" onclick={onnew}>Make your own chart</button>
+	{/if}
 	<button class="edit" onclick={onedit}>Edit details</button>
 </div>
 
@@ -203,6 +218,7 @@
 	.big3 li:nth-child(2) { animation-delay: 0.12s; }
 	.big3 li:nth-child(3) { animation-delay: 0.24s; }
 	@keyframes rise { from { opacity: 0; transform: translateY(0.625rem); } to { opacity: 1; transform: none; } }
+	.still, .still .big3 li { animation: none; }
 	.big3 { list-style: none; padding: 0; margin: 0 0 0.875rem; }
 	.big3 li { display: flex; align-items: baseline; gap: 0.75rem; font: 400 clamp(1.6875rem, 2.8vw, 2.25rem)/1.22 'Cormorant Garamond', serif; }
 	.big3 small { font: 600 0.625rem 'Instrument Sans', sans-serif; letter-spacing: 0.13em; text-transform: uppercase; color: var(--dim); width: 3.25rem; flex: none; }
@@ -243,6 +259,10 @@
 	.ghost:hover { border-color: var(--metal); }
 	.deep { width: 100%; margin-top: 0.5rem; padding: 0.75rem; background: transparent; border: 1px solid var(--metal); color: var(--metal); display: flex; justify-content: space-between; align-items: center; gap: 0.625rem; text-align: left; }
 	.deep em { font: 500 0.8125rem 'IBM Plex Mono', monospace; font-style: normal; }
+	.shared { margin: 0 0 0.875rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--line); font-size: 0.8125rem; color: var(--dim); }
+	.shared span { display: block; margin-bottom: 0.25rem; font: 600 0.625rem 'Instrument Sans', sans-serif; letter-spacing: 0.13em; text-transform: uppercase; color: var(--metal); }
+	.own { width: 100%; margin-top: 0.5rem; padding: 0.75rem; background: transparent; border: 1px solid var(--line); color: var(--ink); }
+	.own:hover { border-color: var(--metal); }
 	.edit { display: block; margin: 0.875rem auto 0; background: none; border: 0; color: var(--dim); font: 400 0.75rem 'Instrument Sans', sans-serif; text-decoration: underline; text-underline-offset: 0.1875rem; }
 	.edit:hover { color: var(--metal); transform: none; }
 </style>

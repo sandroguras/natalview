@@ -9,6 +9,7 @@ export type AnalyticsEvent =
 	| 'share_social'
 	| 'share_native'
 	| 'open_shared'
+	| 'start_own'
 	| 'click_deep_reading'
 	| 'click_tip'
 	| 'theme_toggle'

@@ -39,6 +39,8 @@
 	let tableT = $state(0);
 	let tableSeen = $state(false);
 	let tableRaf = 0;
+	/** A chart opened from a share link is shown complete at once: no build animation for the wheel or table. */
+	let instant = $state(false);
 
 	$effect(() => {
 		if (!dataEl || !chart || tableSeen) return;
@@ -57,7 +59,7 @@
 
 	function startTable() {
 		cancelAnimationFrame(tableRaf);
-		if (!chart || reduced) {
+		if (!chart || reduced || instant) {
 			tableT = Infinity;
 			return;
 		}
@@ -97,7 +99,7 @@
 			}
 			form = { date: short.date, time: short.time, settings: short.settings, offsetOverrideMinutes: short.offsetMinutes, place };
 			track('open_shared');
-			cast();
+			cast({ instant: true });
 			return;
 		}
 		// Older long links (base64 JSON) keep working.
@@ -109,7 +111,7 @@
 			place: { id: shared.placeId, label: shared.placeLabel, lat: shared.lat, lon: shared.lon, tz: shared.tz }
 		};
 		track('open_shared');
-		cast();
+		cast({ instant: true });
 	}
 
 	async function resolveSharedPlace(p: ShortPlace): Promise<Place | null> {
@@ -125,7 +127,7 @@
 		}
 	}
 
-	async function cast() {
+	async function cast(opts: { instant?: boolean } = {}) {
 		const p = form.place;
 		if (!p || !isAllowedBirthDate(form.date, todayIso())) return;
 		let r: ReturnType<typeof resolveBirthTime>;
@@ -153,7 +155,11 @@
 		pins = null;
 		mismatch = false;
 		tableSeen = false;
-		tableT = 0;
+		instant = !!opts.instant;
+		// A chart cast from the form is the visitor's own: the address must stop pointing at a shared one,
+		// or a reload would bring that back.
+		if (!instant && location.hash) history.replaceState(null, '', location.pathname + location.search);
+		tableT = instant ? Infinity : 0;
 		await tick();
 
 		const settings = { ...form.settings };
@@ -183,9 +189,9 @@
 			})
 			.catch(() => {});
 
-		if (window.innerWidth <= 860) stage?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+		if (window.innerWidth <= 860 && !instant) stage?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
 		const total = totalDuration(chart.points.length, chart.aspects.length);
-		if (reduced) {
+		if (reduced || instant) {
 			finish();
 			return;
 		}
@@ -231,6 +237,22 @@
 		pins = null;
 		showResult = false;
 	}
+
+	/** From a shared chart to a blank form for the visitor's own. */
+	function startOwn() {
+		cancelAnimationFrame(raf);
+		cancelAnimationFrame(tableRaf);
+		if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+		form = { date: '', time: '12:00', place: null, settings: { ...DEFAULT_SETTINGS } };
+		chart = null;
+		meta = null;
+		share = null;
+		instant = false;
+		pins = null;
+		showResult = false;
+		track('start_own');
+		window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+	}
 </script>
 
 <svelte:head>
@@ -253,7 +275,7 @@
 	<div class="panel" bind:this={panelEl} style:align-self={pins && 'start'} style:margin-top={pins && `${pins.panel}px`}>
 		{#if engineError}<p class="err">{engineError}</p>{/if}
 		{#if showResult && chart && meta && share}
-			<ResultPanel {chart} {meta} {share} {mismatch} onedit={edit} onexpand={pinPanel} />
+			<ResultPanel {chart} {meta} {share} {mismatch} still={instant} shared={instant} onedit={edit} onnew={startOwn} onexpand={pinPanel} />
 		{:else}
 			<h1>The sky,<br /><i>the moment</i> you arrived.</h1>
 			<p class="lede">Your exact chart, ready to read here or to hand to your own AI.</p>

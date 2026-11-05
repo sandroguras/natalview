@@ -27,11 +27,19 @@
 		mTz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
 	});
 
+	// A place set from outside (a share link, "Edit details") shows its name. Only a change of place does
+	// this, never typing: syncing on every keystroke put the old name back and made the field uneditable.
+	let shownPlace = place;
 	$effect(() => {
-		if (place && place.label !== query && !open) query = place.label;
+		const p = place;
+		if (p === shownPlace) return;
+		shownPlace = p;
+		if (p) query = p.label;
 	});
 
-	async function onInput() {
+	async function onInput(e: Event & { currentTarget: HTMLInputElement }) {
+		// Read the field itself: the input handler can run before the bound value updates.
+		query = e.currentTarget.value;
 		// A stray space or a case change must not silently drop the chosen city (that left "Cast" disabled).
 		if (place && sameText(query, place.label)) return;
 		place = null;
@@ -57,6 +65,7 @@
 
 	function choose(h: PlaceHit) {
 		place = { id: h.id, label: labelOf(h), lat: h.lat, lon: h.lon, tz: h.tz };
+		shownPlace = place;
 		query = place.label;
 		open = false;
 	}
@@ -78,6 +87,7 @@
 		}
 		error = '';
 		place = { id: null, label: `${lat.toFixed(4)}, ${lon.toFixed(4)}`, lat, lon, tz: mTz };
+		shownPlace = place;
 		query = place.label;
 	}
 </script>
@@ -96,7 +106,7 @@
 				aria-expanded={open}
 				aria-controls="place-list"
 				aria-autocomplete="list"
-				bind:value={query}
+				value={query}
 				oninput={onInput}
 				onkeydown={onKey}
 				onblur={() => setTimeout(() => (open = false), 150)}
