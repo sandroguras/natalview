@@ -270,7 +270,9 @@
 		{#each signs as s}
 			<g class="flare">
 			<circle cx={f(s.c[0])} cy={f(s.c[1])} r="19" fill="var(--bg)" />
-			<text class="sym" x={f(s.c[0])} y={f(s.c[1])} transform={upright(ringZ, s.c)} font-size="40" text-anchor="middle" dominant-baseline="central" fill="var(--{s.el})" paint-order="stroke" stroke="var(--bg)" stroke-width="7" stroke-linejoin="round">{s.glyph}</text>
+			<g class="pulse">
+				<text class="sym" x={f(s.c[0])} y={f(s.c[1])} transform={upright(ringZ, s.c)} font-size="40" text-anchor="middle" dominant-baseline="central" fill="var(--{s.el})" paint-order="stroke" stroke="var(--bg)" stroke-width="7" stroke-linejoin="round">{s.glyph}</text>
+			</g>
 			</g>
 		{/each}
 	</g>
@@ -279,9 +281,19 @@
 <style>
 	svg { display: block; width: 100%; height: auto; overflow: visible; border-radius: 50%; }
 	.clickable { cursor: pointer; }
-	/* Signs and planets flare softly under the mouse. */
-	.flare, .body { transition: filter 0.35s ease; }
-	.flare:hover, .body:hover { filter: drop-shadow(0 0 0.375rem var(--laser)) brightness(1.2); }
+	/* Planets flare softly under the mouse. */
+	.body { transition: filter 0.35s ease; }
+	.body:hover { filter: drop-shadow(0 0 0.375rem var(--laser)) brightness(1.2); }
+	/* A sign under the mouse breathes like the "Chart data" button: it swells a little and glows. */
+	.pulse { transform-box: fill-box; transform-origin: center; }
+	.flare:hover .pulse { animation: sign-pulse 1.8s ease-in-out infinite; }
+	@keyframes sign-pulse {
+		0%, 100% { transform: scale(1); filter: drop-shadow(0 0 0 transparent); }
+		50% { transform: scale(1.08); filter: drop-shadow(0 0 0.5rem color-mix(in srgb, var(--metal) 70%, transparent)); }
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.flare:hover .pulse { animation: none; filter: drop-shadow(0 0 0.375rem var(--metal)); }
+	}
 	.aline { transition: opacity 0.3s ease; }
 	/* No box after a mouse click; keyboard users get a thin round ring instead. */
 	svg:focus { outline: none; }
