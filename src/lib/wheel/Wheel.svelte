@@ -141,6 +141,20 @@
 	}}
 	class:clickable={!!chart}
 >
+	<defs>
+		<radialGradient id="wheel-backdrop">
+			<stop offset="0" style="stop-color: var(--bg); stop-opacity: 1" />
+			<stop offset="0.91" style="stop-color: var(--bg); stop-opacity: 1" />
+			<stop offset="1" style="stop-color: var(--bg); stop-opacity: 0" />
+		</radialGradient>
+		<radialGradient id="wheel-glow">
+			<stop offset="0" style="stop-color: var(--glow); stop-opacity: 1" />
+			<stop offset="1" style="stop-color: var(--glow); stop-opacity: 0" />
+		</radialGradient>
+	</defs>
+	<!-- An opaque disc with a soft rim: planets in the background pass behind the chart, not over it. -->
+	<circle cx="500" cy="500" r="550" fill="url(#wheel-backdrop)" />
+	<circle cx="500" cy="500" r="470" fill="url(#wheel-glow)" />
 	<g transform={rot(ringO)} fill="none" stroke="var(--metal)">
 		<circle cx="500" cy="500" r="493" stroke-width="1" />
 		<circle cx="500" cy="500" r="486" stroke-width=".5" opacity=".6" />

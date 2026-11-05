@@ -181,13 +181,22 @@
 	.tag { font-size: 12px; color: var(--dim); letter-spacing: 0.02em; }
 	.hero { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(300px, 1fr); gap: 28px; align-items: center; max-width: 1240px; margin: 0 auto; padding: 8px 28px 18px; }
 	.stage { position: relative; display: flex; flex-direction: column; align-items: center; scroll-margin-top: 8px; }
-	.stage::before { content: ''; position: absolute; inset: 6%; border-radius: 50%; background: radial-gradient(circle, var(--glow), transparent 68%); pointer-events: none; }
 	.stage :global(svg) { position: relative; max-width: min(76vh, 720px); }
 	h1 { font: 400 clamp(38px, 4.6vw, 58px)/1.02 'Cormorant Garamond', serif; margin: 0 0 14px; letter-spacing: -0.01em; }
 	h1 i { color: var(--metal); }
 	.lede { color: var(--dim); margin: 0 0 22px; max-width: 36ch; }
 	.err { color: var(--hard); font-size: 13px; }
-	.data { max-width: 1240px; margin: 0 auto; padding: 6px 28px 60px; animation: rise 0.6s ease both; }
+	/* Plates keep the foreground in front of the moving sky: planets pass behind them. */
+	.panel, .data {
+		position: relative;
+		/* No backdrop-filter: in Chrome it let the fixed sky canvas show through the plate. */
+		background: linear-gradient(160deg, color-mix(in srgb, var(--bg) 96%, transparent), color-mix(in srgb, var(--bg2) 94%, transparent));
+		border: 1px solid color-mix(in srgb, var(--line) 55%, transparent);
+		border-radius: 18px;
+		box-shadow: 0 30px 90px -30px color-mix(in srgb, var(--bg) 95%, transparent);
+	}
+	.panel { padding: 30px 30px 26px; }
+	.data { max-width: 1184px; margin: 8px auto 48px; padding: 18px 28px 28px; animation: rise 0.6s ease both; }
 	@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 	.sec { display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid var(--line); padding-top: 12px; margin-bottom: 14px; gap: 12px; flex-wrap: wrap; }
 	.sec h2 { font: 400 26px/1 'Cormorant Garamond', serif; margin: 0; }
@@ -197,6 +206,7 @@
 		.hero { grid-template-columns: 1fr; padding: 6px 16px 14px; gap: 12px; }
 		.top { padding: 16px 16px 0; }
 		.tag { display: none; }
-		.data { padding: 6px 16px 48px; }
+		.panel { padding: 22px 18px 20px; }
+		.data { margin: 4px 8px 36px; padding: 14px 12px 20px; }
 	}
 </style>

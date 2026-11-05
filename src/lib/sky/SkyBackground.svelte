@@ -79,7 +79,12 @@
 			}
 			if (mode === 'astrolabe' && flyby) {
 				const f = flybyFrame(flyby, clock, w, h);
-				if (f) drawPlanet(ctx!, flyby.planet, f.x, f.y, f.r, colors.metal, colors.bg, f.a * (light ? 0.7 : 0.8));
+				if (f) {
+					// Far away and out of focus: dimmer than the chart and slightly blurred.
+					ctx!.filter = 'blur(0.8px)';
+					drawPlanet(ctx!, flyby.planet, f.x, f.y, f.r, colors.metal, colors.bg, f.a * (light ? 0.38 : 0.42));
+					ctx!.filter = 'none';
+				}
 			}
 			ctx!.globalAlpha = 1;
 		}
