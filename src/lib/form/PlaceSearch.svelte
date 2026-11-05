@@ -130,23 +130,23 @@
 </div>
 
 <style>
-	.field { margin-bottom: 14px; }
-	label { display: block; font-size: 11px; font-weight: 600; letter-spacing: 0.11em; text-transform: uppercase; color: var(--dim); margin: 0 0 6px; }
+	.field { margin-bottom: 0.875rem; }
+	label { display: block; font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.11em; text-transform: uppercase; color: var(--dim); margin: 0 0 0.375rem; }
 	.combo { position: relative; }
-	input, select { width: 100%; background: transparent; border: 0; border-bottom: 1px solid var(--line); color: var(--ink); font: 500 15px 'Instrument Sans', sans-serif; padding: 7px 0; outline: 0; border-radius: 0; }
+	input, select { width: 100%; background: transparent; border: 0; border-bottom: 1px solid var(--line); color: var(--ink); font: 500 0.9375rem 'Instrument Sans', sans-serif; padding: 0.4375rem 0; outline: 0; border-radius: 0; }
 	select { background-color: var(--bg); }
 	input:focus, select:focus { border-color: var(--metal); }
-	ul { position: absolute; left: 0; right: 0; top: 100%; z-index: 20; margin: 4px 0 0; padding: 4px; list-style: none; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; box-shadow: 0 12px 32px #0006; max-height: 320px; overflow: auto; }
-	li button { display: grid; grid-template-columns: auto 1fr; gap: 0 10px; width: 100%; text-align: left; background: none; border: 0; color: var(--ink); padding: 8px; font: 400 14px 'Instrument Sans', sans-serif; border-radius: 4px; }
+	ul { position: absolute; left: 0; right: 0; top: 100%; z-index: 20; margin: 0.25rem 0 0; padding: 0.25rem; list-style: none; background: var(--panel); border: 1px solid var(--line); border-radius: 0.375rem; box-shadow: 0 0.75rem 2rem #0006; max-height: 20rem; overflow: auto; }
+	li button { display: grid; grid-template-columns: auto 1fr; gap: 0 0.625rem; width: 100%; text-align: left; background: none; border: 0; color: var(--ink); padding: 0.5rem; font: 400 0.875rem 'Instrument Sans', sans-serif; border-radius: 0.25rem; }
 	li button:hover, li button.active { background: color-mix(in srgb, var(--metal) 14%, transparent); transform: none; }
 	.nm { font-weight: 600; }
-	.rg { color: var(--dim); font-size: 13px; }
-	.fm { grid-column: 1 / -1; color: var(--metal); font-size: 12px; }
-	.none { padding: 10px; color: var(--dim); font-size: 13px; }
-	.link { background: none; border: 0; padding: 6px 0 0; color: var(--dim); font: 400 12px 'Instrument Sans', sans-serif; text-decoration: underline; text-underline-offset: 3px; }
+	.rg { color: var(--dim); font-size: 0.8125rem; }
+	.fm { grid-column: 1 / -1; color: var(--metal); font-size: 0.75rem; }
+	.none { padding: 0.625rem; color: var(--dim); font-size: 0.8125rem; }
+	.link { background: none; border: 0; padding: 0.375rem 0 0; color: var(--dim); font: 400 0.75rem 'Instrument Sans', sans-serif; text-decoration: underline; text-underline-offset: 0.1875rem; }
 	.link:hover { color: var(--metal); transform: none; }
-	.manual { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+	.manual { display: grid; grid-template-columns: 1fr 1fr; gap: 0.625rem; }
 	.manual select { grid-column: 1 / -1; }
-	.ghost { grid-column: 1 / -1; padding: 10px; background: transparent; border: 1px solid var(--line); color: var(--ink); }
-	.err { color: var(--hard); font-size: 12px; margin: 6px 0 0; }
+	.ghost { grid-column: 1 / -1; padding: 0.625rem; background: transparent; border: 1px solid var(--line); color: var(--ink); }
+	.err { color: var(--hard); font-size: 0.75rem; margin: 0.375rem 0 0; }
 </style>

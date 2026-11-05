@@ -80,20 +80,20 @@
 
 <style>
 	.wrap { position: relative; overflow-x: auto; -webkit-overflow-scrolling: touch; }
-	.grid { border-collapse: separate; border-spacing: 0; font-size: 13px; }
-	td { height: 37px; padding: 0; }
-	.g { width: 36px; min-width: 36px; text-align: center; font-size: 19px; border: 1px solid var(--line); border-top-width: 0; position: sticky; left: 0; background: var(--bg); z-index: 2; }
-	.g.txt, .diag.txt { font: 600 13px 'Instrument Sans', sans-serif; }
-	.n { width: 96px; min-width: 96px; padding-left: 9px; border: 1px solid var(--line); border-left: 0; border-top-width: 0; font-weight: 500; white-space: nowrap; }
+	.grid { border-collapse: separate; border-spacing: 0; font-size: 0.8125rem; }
+	td { height: 2.3125rem; padding: 0; }
+	.g { width: 2.25rem; min-width: 2.25rem; text-align: center; font-size: 1.1875rem; border: 1px solid var(--line); border-top-width: 0; position: sticky; left: 0; background: var(--bg); z-index: 2; }
+	.g.txt, .diag.txt { font: 600 0.8125rem 'Instrument Sans', sans-serif; }
+	.n { width: 6rem; min-width: 6rem; padding-left: 0.5625rem; border: 1px solid var(--line); border-left: 0; border-top-width: 0; font-weight: 500; white-space: nowrap; }
 	.name { font: inherit; color: inherit; background: none; border: 0; padding: 0; }
-	button.name { cursor: pointer; text-decoration: underline dotted var(--faint); text-underline-offset: 4px; }
+	button.name { cursor: pointer; text-decoration: underline dotted var(--faint); text-underline-offset: 0.25rem; }
 	button.name:hover { color: var(--metal); }
-	sup { color: var(--hard); font: 500 9px 'IBM Plex Mono', monospace; margin-left: 2px; }
-	.s { width: 30px; min-width: 30px; text-align: center; font-size: 17px; border-bottom: 1px solid var(--line); }
-	.d { width: 66px; min-width: 66px; font: 500 13px 'IBM Plex Mono', monospace; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; white-space: nowrap; }
-	.h { width: 34px; min-width: 34px; text-align: center; border: 1px solid var(--line); border-top-width: 0; font: 400 12px 'IBM Plex Mono', monospace; color: var(--dim); }
+	sup { color: var(--hard); font: 500 0.5625rem 'IBM Plex Mono', monospace; margin-left: 2px; }
+	.s { width: 1.875rem; min-width: 1.875rem; text-align: center; font-size: 1.0625rem; border-bottom: 1px solid var(--line); }
+	.d { width: 4.125rem; min-width: 4.125rem; font: 500 0.8125rem 'IBM Plex Mono', monospace; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; white-space: nowrap; }
+	.h { width: 2.125rem; min-width: 2.125rem; text-align: center; border: 1px solid var(--line); border-top-width: 0; font: 400 0.75rem 'IBM Plex Mono', monospace; color: var(--dim); }
 	tr.first .g, tr.first .n, tr.first .s, tr.first .d, tr.first .h, tr.first .a { border-top-width: 1px; border-top-style: solid; border-top-color: var(--line); }
-	.spacer { width: 10px; min-width: 10px; }
+	.spacer { width: 0.625rem; min-width: 0.625rem; }
 	/* Rows materialise one by one, top to bottom: out of a soft blur, with a brief flare of laser light. */
 	tr.waiting > td { opacity: 0; }
 	tr.lit > td { animation: row-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; }
@@ -105,28 +105,28 @@
 	tr.lit > td:nth-child(4) { animation-delay: 120ms; }
 	tr.lit > td:nth-child(5) { animation-delay: 160ms; }
 	@keyframes row-in {
-		from { opacity: 0; filter: blur(4px); transform: translateY(-6px); }
+		from { opacity: 0; filter: blur(0.25rem); transform: translateY(-0.375rem); }
 		to { opacity: 1; filter: none; transform: none; }
 	}
 	@keyframes flare {
-		0% { background-color: color-mix(in srgb, var(--laser) 38%, transparent); box-shadow: inset 0 0 16px color-mix(in srgb, var(--laser) 55%, transparent); text-shadow: 0 0 10px var(--laser); }
+		0% { background-color: color-mix(in srgb, var(--laser) 38%, transparent); box-shadow: inset 0 0 1rem color-mix(in srgb, var(--laser) 55%, transparent); text-shadow: 0 0 0.625rem var(--laser); }
 		100% { box-shadow: inset 0 0 0 transparent; text-shadow: none; }
 	}
 	tr.live .d { color: var(--metal); }
-	.a { width: 39px; min-width: 39px; position: relative; border: 1px solid var(--line); border-left-width: 0; border-top-width: 0; }
+	.a { width: 2.4375rem; min-width: 2.4375rem; position: relative; border: 1px solid var(--line); border-left-width: 0; border-top-width: 0; }
 	.a.first-col { border-left-width: 1px; }
 	.a.empty { border-color: color-mix(in srgb, var(--line) 45%, transparent); }
-	.diag { text-align: center; font-size: 19px; background: var(--panel); color: var(--metal); }
-	.mark { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr auto; align-items: center; padding: 0 4px; opacity: 0; transform: scale(0.55); transition: opacity 0.28s, transform 0.38s cubic-bezier(0.3, 1.6, 0.5, 1); }
+	.diag { text-align: center; font-size: 1.1875rem; background: var(--panel); color: var(--metal); }
+	.mark { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr auto; align-items: center; padding: 0 0.25rem; opacity: 0; transform: scale(0.55); transition: opacity 0.28s, transform 0.38s cubic-bezier(0.3, 1.6, 0.5, 1); }
 	.a.on .mark { opacity: 1; transform: none; }
 	.a.on:not(.empty):not(.diag) { animation: spark 0.9s ease-out; }
 	@keyframes spark {
-		0% { background-color: color-mix(in srgb, currentColor 45%, transparent); box-shadow: 0 0 14px color-mix(in srgb, currentColor 60%, transparent); }
+		0% { background-color: color-mix(in srgb, currentColor 45%, transparent); box-shadow: 0 0 0.875rem color-mix(in srgb, currentColor 60%, transparent); }
 		100% { box-shadow: 0 0 0 transparent; }
 	}
 	.a.wide.on .mark { opacity: 0.6; }
-	.ag { font-size: 17px; text-align: center; }
-	.orb { font: 500 9px/1.05 'IBM Plex Mono', monospace; color: var(--dim); text-align: right; }
+	.ag { font-size: 1.0625rem; text-align: center; }
+	.orb { font: 500 0.5625rem/1.05 'IBM Plex Mono', monospace; color: var(--dim); text-align: right; }
 	.a.tight.on { outline: 2px solid currentColor; outline-offset: -2px; }
-	.detail td { padding: 8px 10px 12px 46px; color: var(--dim); font-size: 13px; max-width: 262px; border-left: 1px solid var(--line); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--panel); }
+	.detail td { padding: 0.5rem 0.625rem 0.75rem 2.875rem; color: var(--dim); font-size: 0.8125rem; max-width: 16.375rem; border-left: 1px solid var(--line); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--panel); }
 </style>

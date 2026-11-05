@@ -267,5 +267,5 @@
 	.clickable { cursor: pointer; }
 	/* No box after a mouse click; keyboard users get a thin round ring instead. */
 	svg:focus { outline: none; }
-	svg:focus-visible { outline: 1.5px solid var(--metal); outline-offset: 6px; }
+	svg:focus-visible { outline: 1.5px solid var(--metal); outline-offset: 0.375rem; }
 </style>
