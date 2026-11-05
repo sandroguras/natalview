@@ -110,6 +110,8 @@
 
 	// Frame values: a pure function of t once a chart is shown.
 	const T = $derived(chart ? t : 0);
+	/** Only while the build animation runs is there anything to skip. */
+	const skippable = $derived(!!chart && t !== Infinity);
 	const ringZ = $derived(chart ? from.z * (1 - easeInOutSine(progress(T, { start: 0, dur: TIMELINE.RINGS }))) : idle.z);
 	const ringI = $derived(chart ? from.i * (1 - easeInOutSine(progress(T, { start: 150, dur: TIMELINE.RINGS - 150 }))) : idle.i);
 	const ringT = $derived(chart ? from.t * (1 - easeInOutSine(progress(T, { start: 150, dur: TIMELINE.RINGS - 150 }))) : idle.t);
@@ -132,19 +134,20 @@
 	};
 </script>
 
+<!-- svelte-ignore a11y_no_noninteractive_tabindex (tabindex is 0 only while role is "button") -->
 <svg
 	viewBox="0 0 1000 1000"
-	role="button"
-	tabindex={chart ? 0 : -1}
-	aria-label={chart ? 'Natal chart wheel. Press to skip the animation.' : 'Natal chart wheel'}
-	onclick={() => chart && onskip?.()}
+	role={skippable ? 'button' : 'img'}
+	tabindex={skippable ? 0 : -1}
+	aria-label={skippable ? 'Natal chart wheel. Press to skip the animation.' : 'Natal chart wheel'}
+	onclick={() => skippable && onskip?.()}
 	onkeydown={(e) => {
-		if (chart && (e.key === 'Enter' || e.key === ' ')) {
+		if (skippable && (e.key === 'Enter' || e.key === ' ')) {
 			e.preventDefault();
 			onskip?.();
 		}
 	}}
-	class:clickable={!!chart}
+	class:clickable={skippable}
 >
 	<defs>
 		<radialGradient id="wheel-backdrop">
@@ -260,6 +263,9 @@
 </svg>
 
 <style>
-	svg { display: block; width: 100%; height: auto; overflow: visible; }
+	svg { display: block; width: 100%; height: auto; overflow: visible; border-radius: 50%; }
 	.clickable { cursor: pointer; }
+	/* No box after a mouse click; keyboard users get a thin round ring instead. */
+	svg:focus { outline: none; }
+	svg:focus-visible { outline: 1.5px solid var(--metal); outline-offset: 6px; }
 </style>
