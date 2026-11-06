@@ -75,11 +75,11 @@
 		}) ?? []
 	);
 	// Each angle: its name beside the axis line, inside the house ring, and its exact degree out in the
-	// zodiac band beside the same line (as on Astro-Seek): degree outside, minutes under it, like the planets.
+	// zodiac band, hugging the same line and laid along it, read left to right (as on Astro-Seek).
 	const axes = $derived.by(() => {
 		if (!chart?.cusps) return [];
 		const mc = chart.points.find((p) => p.id === 'mc')!.lon;
-		return axisLabels(asc, mc).map((a) => ({ label: a.name, at: P(a.nameAt, 262), deg: a.deg, min: a.min, degAt: P(a.degreeAt, 463), minAt: P(a.degreeAt, 433) }));
+		return axisLabels(asc, mc).map((a) => ({ label: a.name, at: P(a.nameAt, 262), deg: a.deg, min: a.min, degAt: P(a.degreeAt, 449), rotate: a.rotate }));
 	});
 
 	const wheelPoints = $derived(chart ? chart.points.filter((p) => p.id !== 'asc' && p.id !== 'mc') : []);
@@ -295,8 +295,7 @@
 	{#if chart}
 		<g font-family="IBM Plex Mono, monospace" text-anchor="middle" dominant-baseline="central" opacity={axesOpacity} paint-order="stroke" stroke="var(--bg)" stroke-width="6" stroke-linejoin="round">
 			{#each axes as a}
-				<text x={f(a.degAt[0])} y={f(a.degAt[1])} font-size="16" font-weight="500" fill="var(--ink)">{a.deg}</text>
-				<text x={f(a.minAt[0])} y={f(a.minAt[1])} font-size="12" fill="var(--dim)">{a.min}</text>
+				<text x={f(a.degAt[0])} y={f(a.degAt[1])} transform="rotate({a.rotate.toFixed(2)} {f(a.degAt[0])} {f(a.degAt[1])})" font-size="15"><tspan font-weight="500" fill="var(--ink)">{a.deg}</tspan><tspan fill="var(--dim)">{a.min}</tspan></text>
 			{/each}
 		</g>
 	{/if}

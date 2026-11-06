@@ -51,16 +51,29 @@ describe('axisLabels', () => {
 		const out = axisLabels(296.17, 217.6);
 		expect(out.map((a) => [a.deg, a.min])).toEqual([["26°", "10'"], ["26°", "10'"], ["7°", "36'"], ["7°", "36'"]]);
 	});
-	it.each([4.0, 14.9, 15.0, 15.2, 26.17, 29.99, 0.0])(
-		'puts the degree in the zodiac band beside the axis (at %s° of a sign), clear of the sign glyph',
+	it('turns the degree along its axis line, never upside down', () => {
+		// ASC on the left, DSC on the right: horizontal; MC and IC near the vertical: turned to follow the line.
+		const [ascL, dscL, mcL, icL] = axisLabels(100, 10);
+		expect(ascL.rotate).toBeCloseTo(0, 6);
+		expect(dscL.rotate).toBeCloseTo(0, 6);
+		for (const a of axisLabels(37.3, 301.9)) {
+			expect(a.rotate).toBeGreaterThan(-90);
+			expect(a.rotate).toBeLessThanOrEqual(90);
+		}
+		// MC 90° from the ASC is straight up: the line is vertical, so is the text.
+		expect(Math.abs(mcL.rotate)).toBeCloseTo(90, 6);
+		expect(Math.abs(icL.rotate)).toBeCloseTo(90, 6);
+	});
+	it.each([4.0, 12.0, 14.9, 15.0, 15.2, 18.0, 26.17, 29.99, 0.0])(
+		'puts the degree in the zodiac band hugging the axis (at %s° of a sign), clear of the sign glyph',
 		(d) => {
 			for (const sign of [0, 3, 9]) {
 				const lon = sign * 30 + d;
 				for (const a of axisLabels(lon, lon + 90)) {
 					const axis = a.name === 'ASC' ? lon : a.name === 'DSC' ? lon + 180 : a.name === 'MC' ? lon + 90 : lon + 270;
-					expect(gapOf(a.degreeAt, axis)).toBeGreaterThanOrEqual(4 - 1e-9);
-					expect(gapOf(a.degreeAt, axis)).toBeLessThanOrEqual(10);
-					expect(toGlyph(a.degreeAt)).toBeGreaterThanOrEqual(6.5 - 1e-9);
+					expect(gapOf(a.degreeAt, axis)).toBeGreaterThanOrEqual(2 - 1e-9);
+					expect(gapOf(a.degreeAt, axis)).toBeLessThanOrEqual(7);
+					expect(toGlyph(a.degreeAt)).toBeGreaterThanOrEqual(4.5 - 1e-9);
 				}
 			}
 		}

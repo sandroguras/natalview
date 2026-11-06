@@ -53,15 +53,17 @@ export interface AxisLabel {
 	name: 'ASC' | 'DSC' | 'MC' | 'IC';
 	/** Longitude where the name sits, just beside the axis line (inside the house ring). */
 	nameAt: number;
-	/** Longitude of the degree, beside the axis in the zodiac band (as on Astro-Seek), clear of the sign glyph. */
+	/** Longitude of the degree, hugging the axis in the zodiac band (as on Astro-Seek), clear of the sign glyph. */
 	degreeAt: number;
+	/** SVG rotation (degrees) that lays the degree along its axis line, never upside down. */
+	rotate: number;
 	/** Degree and minute within the sign, e.g. 4° and 00'; both ends of an axis read the same. */
 	deg: string;
 	min: string;
 }
 
 /** Sign glyphs sit at 15° of each sign; the degree label keeps at least this far from their centre. */
-const GLYPH_CLEARANCE = 6.5;
+const GLYPH_CLEARANCE = 4.5;
 const toGlyph = (lon: number) => Math.abs(norm(lon) % 30 - 15);
 
 /**
@@ -69,13 +71,22 @@ const toGlyph = (lon: number) => Math.abs(norm(lon) % 30 - 15);
  * on whichever side clears the nearest sign glyph soonest.
  */
 function besideAxis(lon: number, min: number): number {
-	for (let off = min; off <= 10; off += 0.25) {
+	for (let off = min; off <= 7; off += 0.25) {
 		for (const side of [-1, 1]) {
 			const at = lon + side * off;
 			if (toGlyph(at) >= GLYPH_CLEARANCE) return norm(at);
 		}
 	}
 	return norm(lon - min);
+}
+
+/** Direction of the line from the centre at `lon`, as an SVG rotation turned so text on it reads upright. */
+function alongLine(lon: number, asc: number): number {
+	let a = -(180 + lon - asc);
+	a = ((a % 360) + 540) % 360 - 180; // (-180, 180]
+	if (a > 90) a -= 180;
+	else if (a <= -90) a += 180;
+	return a === -0 ? 0 : a;
 }
 
 /** Labels for the four angles: the name beside each axis line, its exact degree out in the zodiac band. */
@@ -85,6 +96,6 @@ export function axisLabels(asc: number, mc: number, offset = 4.2): AxisLabel[] {
 	];
 	return ends.map(([name, lon, side]) => {
 		const { deg, min } = formatLon(lon);
-		return { name, nameAt: norm(lon + side * offset), degreeAt: besideAxis(lon, 4), deg: `${deg}°`, min: `${String(min).padStart(2, '0')}'` };
+		return { name, nameAt: norm(lon + side * offset), degreeAt: besideAxis(lon, 2), rotate: alongLine(lon, asc), deg: `${deg}°`, min: `${String(min).padStart(2, '0')}'` };
 	});
 }
