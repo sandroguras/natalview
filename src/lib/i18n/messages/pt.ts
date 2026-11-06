@@ -78,7 +78,7 @@ const pt: Messages = {
 	},
 	place: {
 		label: 'Local de nascimento',
-		placeholder: 'Cidade, ex.: São Paulo ou Leningrado',
+		placeholder: 'Cidade, ex.: São Paulo ou Lisboa',
 		formerly: (name: string) => `antiga ${name}`,
 		also: (name: string) => `também ${name}`,
 		noMatch: 'Nada encontrado. Tente outra grafia ou informe as coordenadas.',

@@ -73,7 +73,7 @@ const it: Messages = {
 	},
 	place: {
 		label: 'Luogo di nascita',
-		placeholder: 'Città, es. Napoli o Leningrado',
+		placeholder: 'Città, es. Napoli o Milano',
 		formerly: (name: string) => `già ${name}`,
 		also: (name: string) => `anche ${name}`,
 		noMatch: 'Nessun risultato. Prova un’altra grafia o inserisci le coordinate.',

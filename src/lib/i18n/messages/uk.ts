@@ -94,7 +94,7 @@ const uk: Messages = {
 	},
 	place: {
 		label: 'Місце народження',
-		placeholder: 'Місто, наприклад Львів або Дніпропетровськ',
+		placeholder: 'Місто, наприклад Київ або Львів',
 		formerly: (name: string) => `раніше ${name}`,
 		also: (name: string) => `також ${name}`,
 		noMatch: 'Нічого не знайдено. Спробуй інше написання або введи координати.',

@@ -78,7 +78,7 @@ const es: Messages = {
 	},
 	place: {
 		label: 'Lugar de nacimiento',
-		placeholder: 'Ciudad, p. ej. Sevilla o Leningrado',
+		placeholder: 'Ciudad, p. ej. Sevilla o Buenos Aires',
 		formerly: (name: string) => `antes ${name}`,
 		also: (name: string) => `también ${name}`,
 		noMatch: 'Sin resultados. Prueba otra forma de escribirlo o introduce coordenadas.',

@@ -65,7 +65,7 @@ const en = {
 	},
 	place: {
 		label: 'Place of birth',
-		placeholder: 'City, e.g. Lisbon or Leningrad',
+		placeholder: 'City, e.g. London or New York',
 		formerly: (name: string) => `formerly ${name}`,
 		also: (name: string) => `also ${name}`,
 		noMatch: 'No match. Try another spelling, or enter coordinates.',
