@@ -3,8 +3,10 @@ export const LOCALES = ['en', 'ru', 'uk', 'pl', 'ro', 'it', 'es', 'pt', 'fr', 'd
 export type Locale = (typeof LOCALES)[number];
 
 export interface LocaleInfo {
-	/** The language's name in itself, for the switcher. */
+	/** The language's name in itself, for the switcher's list. */
 	native: string;
+	/** Short label shown in the closed switcher. Ukrainian is UA: "UK" would read as the United Kingdom. */
+	short: string;
 	/** Order of the date field: day.month.year or year.month.day. */
 	dateOrder: 'dmy' | 'ymd';
 	/** Tag for Intl APIs (dates, country names). */
@@ -13,19 +15,19 @@ export interface LocaleInfo {
 
 export const LOCALE_INFO: Record<Locale, LocaleInfo> = {
 	// en-GB: "10 March 1990", day first like the date field, rather than the US "March 10, 1990".
-	en: { native: 'English', dateOrder: 'dmy', intl: 'en-GB' },
-	ru: { native: 'Русский', dateOrder: 'dmy', intl: 'ru' },
-	uk: { native: 'Українська', dateOrder: 'dmy', intl: 'uk' },
-	pl: { native: 'Polski', dateOrder: 'dmy', intl: 'pl' },
-	ro: { native: 'Română', dateOrder: 'dmy', intl: 'ro' },
-	it: { native: 'Italiano', dateOrder: 'dmy', intl: 'it' },
-	es: { native: 'Español', dateOrder: 'dmy', intl: 'es' },
-	pt: { native: 'Português (Brasil)', dateOrder: 'dmy', intl: 'pt-BR' },
-	fr: { native: 'Français', dateOrder: 'dmy', intl: 'fr' },
-	de: { native: 'Deutsch', dateOrder: 'dmy', intl: 'de' },
-	tr: { native: 'Türkçe', dateOrder: 'dmy', intl: 'tr' },
-	zh: { native: '简体中文', dateOrder: 'ymd', intl: 'zh-CN' },
-	ja: { native: '日本語', dateOrder: 'ymd', intl: 'ja' }
+	en: { native: 'English', short: 'EN', dateOrder: 'dmy', intl: 'en-GB' },
+	ru: { native: 'Русский', short: 'RU', dateOrder: 'dmy', intl: 'ru' },
+	uk: { native: 'Українська', short: 'UA', dateOrder: 'dmy', intl: 'uk' },
+	pl: { native: 'Polski', short: 'PL', dateOrder: 'dmy', intl: 'pl' },
+	ro: { native: 'Română', short: 'RO', dateOrder: 'dmy', intl: 'ro' },
+	it: { native: 'Italiano', short: 'IT', dateOrder: 'dmy', intl: 'it' },
+	es: { native: 'Español', short: 'ES', dateOrder: 'dmy', intl: 'es' },
+	pt: { native: 'Português (Brasil)', short: 'PT', dateOrder: 'dmy', intl: 'pt-BR' },
+	fr: { native: 'Français', short: 'FR', dateOrder: 'dmy', intl: 'fr' },
+	de: { native: 'Deutsch', short: 'DE', dateOrder: 'dmy', intl: 'de' },
+	tr: { native: 'Türkçe', short: 'TR', dateOrder: 'dmy', intl: 'tr' },
+	zh: { native: '简体中文', short: '中文', dateOrder: 'ymd', intl: 'zh-CN' },
+	ja: { native: '日本語', short: '日本語', dateOrder: 'ymd', intl: 'ja' }
 };
 
 /** Where a visitor's own language choice is remembered in the browser. */

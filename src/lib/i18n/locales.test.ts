@@ -41,4 +41,7 @@ describe('LOCALE_INFO', () => {
 		expect(LOCALE_INFO.pt.intl).toBe('pt-BR');
 		expect(LOCALE_INFO.zh.intl).toBe('zh-CN');
 	});
+	it('has a short label for the compact switcher; Ukrainian is UA, not UK (United Kingdom)', () => {
+		expect(LOCALES.map((l) => LOCALE_INFO[l].short)).toEqual(['EN', 'RU', 'UA', 'PL', 'RO', 'IT', 'ES', 'PT', 'FR', 'DE', 'TR', '中文', '日本語']);
+	});
 });

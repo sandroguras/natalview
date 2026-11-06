@@ -14,20 +14,26 @@
 	}
 </script>
 
+<!-- Closed, it shows a short code (EN, RU, 日本語); the list itself names every language in full. The real
+     select lies invisibly over the whole pill, so a tap anywhere on it opens the native picker. -->
 <label class="lang">
 	<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9S9.4 5.7 12 3z" /></svg>
+	<span class="code" aria-hidden="true">{LOCALE_INFO[i18n.locale].short}</span>
+	<span class="caret" aria-hidden="true"></span>
 	<select aria-label={i18n.m.header.language} value={i18n.locale} onchange={choose}>
 		{#each LOCALES as l}<option value={l} lang={l}>{LOCALE_INFO[l].native}</option>{/each}
 	</select>
 </label>
 
 <style>
-	.lang { position: relative; display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 62.4375rem; color: var(--ink); }
+	.lang { position: relative; display: inline-flex; align-items: center; gap: 0.375rem; border: 1px solid var(--line); border-radius: 62.4375rem; color: var(--ink); padding: 0.375rem 0.625rem 0.375rem 0.5rem; font: 500 0.75rem var(--sans); cursor: pointer; }
 	.lang:hover, .lang:focus-within { border-color: var(--metal); }
-	svg { position: absolute; left: 0.5rem; width: 1rem; height: 1rem; color: var(--metal); pointer-events: none; }
-	select { appearance: none; background: transparent; border: 0; color: inherit; font: 500 0.75rem var(--sans); padding: 0.375rem 0.75rem 0.375rem 1.875rem; border-radius: 62.4375rem; cursor: pointer; outline: 0; max-width: 11rem; }
+	svg { width: 1rem; height: 1rem; color: var(--metal); flex: none; }
+	.code { letter-spacing: 0.04em; white-space: nowrap; }
+	.caret { width: 0.375rem; height: 0.375rem; margin: -0.125rem 0 0 0.0625rem; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); opacity: 0.7; }
+	select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 1rem; border: 0; }
 	select option { color: var(--ink); background: var(--bg); }
 	@media (pointer: coarse) {
-		select { min-height: 2.75rem; padding: 0 0.875rem 0 2rem; }
+		.lang { min-height: 2.75rem; padding: 0 0.75rem 0 0.625rem; }
 	}
 </style>
