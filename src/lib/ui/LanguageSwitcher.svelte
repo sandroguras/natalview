@@ -48,6 +48,7 @@
 		const href = switchHref(target, hash, location.search);
 		fadeOutThen(() => location.assign(href), {
 			reduced: matchMedia('(prefers-reduced-motion: reduce)').matches,
+			crossDocument: 'onpageswap' in window,
 			root: document.documentElement,
 			storage: sessionStorage
 		});

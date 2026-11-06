@@ -165,7 +165,8 @@
 	.check { display: flex; align-items: center; gap: 0.5rem; text-transform: none; letter-spacing: 0; font: 400 0.8125rem var(--sans); color: var(--dim); margin: 0; }
 	.when { align-items: start; }
 	.when .field { margin-bottom: 0.25rem; }
-	.unknown { margin: 0 0 1rem; }
+	/* Air between the date (and its spelled-out echo) and the checkbox, and below it before the place. */
+	.unknown { margin: 0.875rem 0 1.375rem; }
 	.check input { width: auto; }
 	.offset { display: flex; flex-wrap: wrap; align-items: center; gap: 0.375rem; font-size: 0.8125rem; color: var(--dim); margin: -0.25rem 0 0.5rem; }
 	.offset .mono { color: var(--ink); }
@@ -188,7 +189,7 @@
 		#time { height: 2.75rem; }
 		.check { min-height: 2.75rem; font-size: 0.875rem; gap: 0.625rem; }
 		.check input { width: 1.25rem; height: 1.25rem; min-height: 0; margin: 0; }
-		.unknown { margin-bottom: 0.75rem; }
+		.unknown { margin: 0.5rem 0 1rem; }
 		/* Padding rather than flex, so the disclosure triangle stays. */
 		.settings summary { padding: 0.75rem 0; margin-bottom: 0.25rem; }
 		.link { display: inline-flex; align-items: center; min-height: 2.75rem; }

@@ -19,7 +19,7 @@ describe('fadeOutThen', () => {
 		vi.useFakeTimers();
 		const e = env();
 		const go = vi.fn();
-		fadeOutThen(go, { reduced: false, root: e.root, storage: e.storage });
+		fadeOutThen(go, { reduced: false, crossDocument: false, root: e.root, storage: e.storage });
 		expect(e.classes.has('fade-out')).toBe(true);
 		expect(e.store.get(FADE_FLAG)).toBe('1');
 		expect(go).not.toHaveBeenCalled();
@@ -27,10 +27,19 @@ describe('fadeOutThen', () => {
 		expect(go).toHaveBeenCalledTimes(1);
 	});
 
+	it('with the browser’s own page transition: marks the next page and goes at once, no fade-out', () => {
+		const e = env();
+		const go = vi.fn();
+		fadeOutThen(go, { reduced: false, crossDocument: true, root: e.root, storage: e.storage });
+		expect(go).toHaveBeenCalledTimes(1);
+		expect(e.store.get(FADE_FLAG)).toBe('1');
+		expect(e.classes.size).toBe(0);
+	});
+
 	it('goes at once, without any fade, when reduced motion is on', () => {
 		const e = env();
 		const go = vi.fn();
-		fadeOutThen(go, { reduced: true, root: e.root, storage: e.storage });
+		fadeOutThen(go, { reduced: true, crossDocument: true, root: e.root, storage: e.storage });
 		expect(go).toHaveBeenCalledTimes(1);
 		expect(e.classes.size).toBe(0);
 		expect(e.store.size).toBe(0);
@@ -40,7 +49,7 @@ describe('fadeOutThen', () => {
 		vi.useFakeTimers();
 		const e = env();
 		const go = vi.fn();
-		fadeOutThen(go, { reduced: false, root: e.root, storage: { setItem: () => { throw new Error('blocked'); } } });
+		fadeOutThen(go, { reduced: false, crossDocument: false, root: e.root, storage: { setItem: () => { throw new Error('blocked'); } } });
 		vi.advanceTimersByTime(FADE_OUT_MS);
 		expect(go).toHaveBeenCalledTimes(1);
 	});
