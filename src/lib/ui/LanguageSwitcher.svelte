@@ -9,6 +9,7 @@
 	import { carryHash, switchHref } from '$lib/i18n/switch';
 	import { saveDraft } from '$lib/form/draft';
 	import { onScreen } from '$lib/share/current.svelte';
+	import { fadeOutThen } from './pageFade';
 
 	let open = $state(false);
 	let wrap = $state<HTMLElement | null>(null);
@@ -44,7 +45,12 @@
 			if (onScreen.form) saveDraft($state.snapshot(onScreen.form), sessionStorage);
 			hash = '';
 		}
-		location.assign(switchHref(target, hash, location.search));
+		const href = switchHref(target, hash, location.search);
+		fadeOutThen(() => location.assign(href), {
+			reduced: matchMedia('(prefers-reduced-motion: reduce)').matches,
+			root: document.documentElement,
+			storage: sessionStorage
+		});
 	}
 
 	function onListKey(e: KeyboardEvent) {
@@ -65,7 +71,11 @@
 <svelte:window
 	onclick={(e) => open && wrap && !wrap.contains(e.target as Node) && close()}
 	onkeydown={(e) => open && e.key === 'Escape' && close(true)}
-	onpageshow={() => (open = false)}
+	onpageshow={() => {
+		// Back to a page kept by the browser: it may still be faded out from the switch.
+		open = false;
+		document.documentElement.classList.remove('fade-out', 'fade-in');
+	}}
 />
 
 <div class="lang" bind:this={wrap}>
