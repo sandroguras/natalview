@@ -1,5 +1,4 @@
 import { formatDegMin } from '$lib/astro/format';
-import { BODY_NAMES } from '$lib/astro/glyphs';
 import type { AspectType, BodyId, Chart } from '$lib/astro/types';
 import { pointWindow } from '$lib/wheel/timeline';
 
@@ -19,12 +18,13 @@ export interface TableRow {
 	cells: AspectCell[];
 }
 
-export function buildTableModel(chart: Chart): TableRow[] {
+/** `names`: body names in the visitor's language (messages.bodies). */
+export function buildTableModel(chart: Chart, names: Record<BodyId, string>): TableRow[] {
 	const key = (a: BodyId, b: BodyId) => `${a}|${b}`;
 	const aspects = new Map(chart.aspects.flatMap((a) => [[key(a.a, a.b), a], [key(a.b, a.a), a]] as const));
 	return chart.points.map((p, i) => ({
 		id: p.id,
-		name: BODY_NAMES[p.id],
+		name: names[p.id],
 		retrograde: p.retrograde,
 		sign: p.sign,
 		degMin: formatDegMin(p.lon),

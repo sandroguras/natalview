@@ -3,8 +3,10 @@
 	import { sameText } from '$lib/places/normalize';
 	import { loadPlaces, searchPlaces, type PlaceHit } from '$lib/places/search';
 	import type { Place } from './types';
+	import { i18n } from '$lib/i18n/locale.svelte';
 
 	let { place = $bindable() }: { place: Place | null } = $props();
+	const msg = $derived(i18n.m);
 
 	let query = $state(place?.label ?? '');
 	let hits = $state<PlaceHit[]>([]);
@@ -57,7 +59,7 @@
 			active = 0;
 			open = true;
 		} catch {
-			if (my === seq) error = "Couldn't load places. Check your connection, or enter coordinates.";
+			if (my === seq) error = msg.place.loadError;
 		}
 	}
 
@@ -82,7 +84,7 @@
 		const lat = Number(mLat);
 		const lon = Number(mLon);
 		if (!Number.isFinite(lat) || lat < -90 || lat > 90 || !Number.isFinite(lon) || lon < -180 || lon > 180) {
-			error = 'Latitude must be between −90 and 90, longitude between −180 and 180.';
+			error = msg.place.rangeError;
 			return;
 		}
 		error = '';
@@ -93,7 +95,7 @@
 </script>
 
 <div class="field">
-	<label for="place">Place of birth</label>
+	<label for="place">{msg.place.label}</label>
 	{#if !manual}
 		<div class="combo">
 			<input
@@ -101,7 +103,7 @@
 				type="text"
 				autocomplete="off"
 				spellcheck="false"
-				placeholder="City, e.g. Lisbon or Leningrad"
+				placeholder={msg.place.placeholder}
 				role="combobox"
 				aria-expanded={open}
 				aria-controls="place-list"
@@ -118,26 +120,26 @@
 							<button type="button" class:active={i === active} onmousedown={(e) => e.preventDefault()} onclick={() => choose(h)}>
 								<span class="nm">{h.name}</span>
 								<span class="rg">{[h.admin1, h.country].filter(Boolean).join(', ')}</span>
-								{#if h.formerly}<span class="fm">formerly {h.formerly}</span>{:else if h.alsoKnownAs}<span class="fm">also {h.alsoKnownAs}</span>{/if}
+								{#if h.formerly}<span class="fm">{msg.place.formerly(h.formerly)}</span>{:else if h.alsoKnownAs}<span class="fm">{msg.place.also(h.alsoKnownAs)}</span>{/if}
 							</button>
 						</li>
 					{:else}
-						<li class="none">No match. Try another spelling, or enter coordinates.</li>
+						<li class="none">{msg.place.noMatch}</li>
 					{/each}
 				</ul>
 			{/if}
 		</div>
-		<button type="button" class="link" onclick={() => (manual = true)}>Enter coordinates instead</button>
+		<button type="button" class="link" onclick={() => (manual = true)}>{msg.place.useCoordinates}</button>
 	{:else}
 		<div class="manual">
-			<input aria-label="Latitude" placeholder="Latitude, e.g. 38.72" inputmode="decimal" bind:value={mLat} />
-			<input aria-label="Longitude" placeholder="Longitude, e.g. -9.14" inputmode="decimal" bind:value={mLon} />
-			<select aria-label="Time zone" bind:value={mTz}>
+			<input aria-label={msg.place.latitude} placeholder={msg.place.latitudePlaceholder} inputmode="decimal" bind:value={mLat} />
+			<input aria-label={msg.place.longitude} placeholder={msg.place.longitudePlaceholder} inputmode="decimal" bind:value={mLon} />
+			<select aria-label={msg.place.timeZone} bind:value={mTz}>
 				{#each zones as z}<option value={z}>{z}</option>{/each}
 			</select>
-			<button type="button" class="ghost" onclick={applyManual}>Use these</button>
+			<button type="button" class="ghost" onclick={applyManual}>{msg.place.useThese}</button>
 		</div>
-		<button type="button" class="link" onclick={() => (manual = false)}>Search by city instead</button>
+		<button type="button" class="link" onclick={() => (manual = false)}>{msg.place.useCity}</button>
 	{/if}
 	{#if error}<p class="err">{error}</p>{/if}
 </div>

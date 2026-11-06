@@ -1,17 +1,19 @@
 <script lang="ts">
+	import { i18n } from '$lib/i18n/locale.svelte';
 	let { open = $bindable() }: { open: boolean } = $props();
 	let dialog: HTMLDialogElement;
 	$effect(() => {
 		if (open && !dialog.open) dialog.showModal();
 		if (!open && dialog.open) dialog.close();
 	});
+	const m = $derived(i18n.m);
 </script>
 
 <dialog bind:this={dialog} onclose={() => (open = false)} aria-labelledby="deep-title">
-	<h2 id="deep-title">Deep reading</h2>
-	<p>Coming soon. We're checking if people want this. Nothing was charged.</p>
-	<p class="dim">Meanwhile, “Copy for ChatGPT” gives your own AI everything it needs for a full reading.</p>
-	<button onclick={() => (open = false)}>Got it</button>
+	<h2 id="deep-title">{m.deep.title}</h2>
+	<p>{m.deep.body}</p>
+	<p class="dim">{m.deep.hint}</p>
+	<button onclick={() => (open = false)}>{m.buttons.gotIt}</button>
 </dialog>
 
 <style>

@@ -1,12 +1,14 @@
 <script lang="ts">
+	import { i18n } from '$lib/i18n/locale.svelte';
 	import { BODY_GLYPHS, elementOf, modeOf } from '$lib/astro/glyphs';
 	import type { Chart, Element, Mode } from '$lib/astro/types';
 	import { rowPhase } from './tableModel';
 
 	let { chart, t }: { chart: Chart; t: number } = $props();
 
-	const ROWS: [Element, string][] = [['fire', 'FIR'], ['air', 'AIR'], ['earth', 'EAR'], ['water', 'WAT']];
-	const COLS: [Mode, string][] = [['cardinal', 'CAR'], ['fixed', 'FIX'], ['mutable', 'MUT']];
+	const m = $derived(i18n.m);
+	const ROWS = $derived((['fire', 'air', 'earth', 'water'] as Element[]).map((e) => [e, m.table.elements[e]] as const));
+	const COLS = $derived((['cardinal', 'fixed', 'mutable'] as Mode[]).map((k) => [k, m.table.modes[k]] as const));
 
 	const landed = $derived(chart.points.filter((p, i) => rowPhase(i, p.id === 'asc' || p.id === 'mc', t) === 'done'));
 	const cell = (e: Element, m: Mode) => landed.filter((p) => elementOf(p.sign) === e && modeOf(p.sign) === m);
@@ -14,7 +16,7 @@
 	const countM = (m: Mode) => landed.filter((p) => modeOf(p.sign) === m).length;
 </script>
 
-<table class="el" aria-label="Elements and modes">
+<table class="el" aria-label={m.table.elementsLabel}>
 	<thead>
 		<tr><th></th>{#each COLS as [m, label]}<th>{label}<b>{countM(m)}</b></th>{/each}</tr>
 	</thead>

@@ -1,8 +1,13 @@
+<script lang="ts">
+	import { i18n } from '$lib/i18n/locale.svelte';
+	const m = $derived(i18n.m);
+</script>
+
 <footer>
-	<a href="https://github.com/sandroguras/project-webway" rel="noopener">Open source (AGPL-3.0)</a>
-	<span>Calculated with Swiss Ephemeris</span>
-	<a href="https://www.geonames.org/" rel="noopener">Places: GeoNames (CC BY 4.0)</a>
-	<span>For entertainment and self-reflection</span>
+	<a href="https://github.com/sandroguras/project-webway" rel="noopener">{m.footer.source}</a>
+	<span>{m.footer.engine}</span>
+	<a href="https://www.geonames.org/" rel="noopener">{m.footer.places}</a>
+	<span>{m.footer.purpose}</span>
 </footer>
 
 <style>

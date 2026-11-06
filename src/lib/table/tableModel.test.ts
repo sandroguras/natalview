@@ -1,9 +1,12 @@
 import { beforeAll, describe, expect, it } from 'vitest';
+import en from '$lib/i18n/messages/en';
 import { buildChart } from '$lib/astro/chart';
 import { initEphemeris } from '$lib/astro/ephemeris';
 import { julianDayUT } from '$lib/astro/julian';
 import { DEFAULT_SETTINGS, type Chart, type Point } from '$lib/astro/types';
-import { buildTableModel, rowPhase } from './tableModel';
+import { buildTableModel as buildWithNames, rowPhase } from './tableModel';
+
+const buildTableModel = (c: Chart) => buildWithNames(c, en.bodies);
 
 const pt = (id: Point['id'], lon: number): Point => ({ id, lon, speed: 0, retrograde: false, sign: Math.floor(lon / 30), house: null });
 const synthetic = (points: Point[], aspects: Chart['aspects']): Chart => ({

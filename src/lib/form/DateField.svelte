@@ -2,10 +2,11 @@
 	// One text field typed as DD.MM.YYYY: fast from the keyboard, dots appear on their own, and the date
 	// is echoed in words underneath ("23 August 1979") so day and month can never be swapped unnoticed.
 	import { formatDateText, maskDateInput, parseDateText, todayIso } from '$lib/time/dates';
+	import { i18n } from '$lib/i18n/locale.svelte';
 
 	let { value = $bindable(), onchange }: { value: string; onchange?: () => void } = $props();
 
-	const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+	const msg = $derived(i18n.m);
 
 	let text = $state(formatDateText(value));
 	let lastEmitted = value;
@@ -22,7 +23,7 @@
 	const words = $derived.by(() => {
 		if (!parsed || parsed === 'invalid') return '';
 		const [y, m, d] = parsed.split('-').map(Number);
-		return `${d} ${MONTHS[m - 1]} ${y}`;
+		return `${d} ${msg.months[m - 1]} ${y}`;
 	});
 
 	function emit() {
@@ -61,26 +62,26 @@
 </script>
 
 <div class="field">
-	<label for="date">Date <span class="fmt">DD.MM.YYYY</span></label>
+	<label for="date">{msg.form.date} <span class="fmt">{msg.form.dateFormatHint}</span></label>
 	<div class="box">
 		<input
 			id="date"
 			inputmode="numeric"
 			autocomplete="off"
-			placeholder="DD.MM.YYYY"
+			placeholder={msg.form.datePlaceholder}
 			maxlength="10"
 			value={text}
 			oninput={input}
 			aria-describedby="date-echo"
 			aria-invalid={parsed === 'invalid'}
 		/>
-		<button type="button" class="cal" aria-label="Choose the date from a calendar" title="Choose from a calendar" onclick={openPicker}>
+		<button type="button" class="cal" aria-label={msg.form.calendar} title={msg.form.calendarTitle} onclick={openPicker}>
 			<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5" /><path d="M3.5 10h17M8 3v4M16 3v4" /></svg>
 		</button>
 		<input bind:this={picker} class="native" type="date" min="1900-01-01" max={today} tabindex="-1" aria-hidden="true" onchange={picked} />
 	</div>
 	<p id="date-echo" class="echo" class:err={parsed === 'invalid'} aria-live="polite">
-		{#if parsed === 'invalid'}No such date{:else if words}{words}{:else}&nbsp;{/if}
+		{#if parsed === 'invalid'}{msg.form.noSuchDate}{:else if words}{words}{:else}&nbsp;{/if}
 	</p>
 </div>
 

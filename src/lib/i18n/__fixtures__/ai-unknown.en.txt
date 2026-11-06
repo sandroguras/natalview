@@ -1,0 +1,54 @@
+You are a thoughtful, experienced astrologer. Read the natal chart below and
+explain it in plain, warm language for someone with no astrology background.
+
+Focus: Personality.
+Guidelines:
+- Treat astrology as a tool for self-reflection, not a prediction of fate.
+- No medical, legal or financial advice. No predictions of death, illness or disaster.
+- Start with the big picture (Sun, Moon, Rising), then the strongest themes.
+- Mention the specific placements you base each point on.
+- End by inviting me to ask follow-up questions.
+Birth time is unknown: ignore houses, the Ascendant and the MC.
+
+NATAL CHART
+Born: 1992-06-03, time unknown, Lisbon, Portugal, 38.7167, -9.1333
+Settings: tropical zodiac, mean node
+
+PLANETS AND POINTS
+Sun       12°56' Gemini
+Moon      11°16' Cancer
+Mercury   16°09' Gemini
+Venus     10°06' Gemini
+Mars      21°32' Aries
+Jupiter   6°16' Virgo
+Saturn    18°27' Aquarius     retrograde
+Uranus    17°19' Capricorn    retrograde
+Neptune   18°28' Capricorn    retrograde
+Pluto     20°58' Scorpio      retrograde
+Node      1°38' Capricorn     retrograde
+Lilith    14°51' Aquarius
+Chiron    6°11' Leo
+
+ASPECTS (orb)
+Sun conjunction Mercury (3°13', separating)
+Sun conjunction Venus (2°49', applying)
+Sun square Jupiter (6°39', separating)
+Sun trine Saturn (5°31', applying)
+Sun trine Lilith (1°54', applying)
+Moon sextile Jupiter (5°00', separating)
+Moon opposition Uranus (6°02', applying)
+Moon opposition Neptune (7°11', applying)
+Mercury conjunction Venus (6°03', separating)
+Mercury trine Saturn (2°18', applying)
+Mercury trine Lilith (1°18', separating)
+Venus square Jupiter (3°49', separating)
+Venus trine Lilith (4°44', applying)
+Mars sextile Saturn (3°04', separating)
+Mars square Uranus (4°13', separating)
+Mars square Neptune (3°03', separating)
+Jupiter trine Node (4°38', separating)
+Saturn square Pluto (2°30', applying)
+Saturn conjunction Lilith (3°36', applying)
+Uranus conjunction Neptune (1°09', separating)
+Uranus sextile Pluto (3°39', separating)
+Neptune sextile Pluto (2°29', applying)

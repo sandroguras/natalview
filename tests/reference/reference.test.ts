@@ -3,7 +3,7 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { buildChart } from '$lib/astro/chart';
 import { initEphemeris } from '$lib/astro/ephemeris';
-import { SIGN_NAMES } from '$lib/astro/glyphs';
+import { SIGN_NAMES_EN } from '$lib/astro/glyphs';
 import { DEFAULT_SETTINGS, type BodyId, type HouseSystem } from '$lib/astro/types';
 import charts from './charts.json';
 
@@ -20,7 +20,7 @@ interface ReferenceChart {
 const parse = (s: string) => {
 	const m = s.match(/^(\d{1,2})°(\d{2})' (\w+)$/);
 	if (!m) throw new Error(`Bad reference value "${s}": use the form 12°24' Gemini`);
-	const sign = SIGN_NAMES.indexOf(m[3]);
+	const sign = SIGN_NAMES_EN.indexOf(m[3]);
 	if (sign < 0) throw new Error(`Unknown sign in "${s}"`);
 	return sign * 30 + Number(m[1]) + Number(m[2]) / 60;
 };

@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { formatDegMin } from '$lib/astro/format';
-	import { ASPECT_GLYPHS, ASPECT_TONE, BODY_GLYPHS, SIGN_GLYPHS, SIGN_NAMES, elementOf } from '$lib/astro/glyphs';
+	import { ASPECT_GLYPHS, ASPECT_TONE, BODY_GLYPHS, SIGN_GLYPHS, elementOf } from '$lib/astro/glyphs';
+	import { i18n } from '$lib/i18n/locale.svelte';
 	import type { Chart } from '$lib/astro/types';
 	import { placementText } from '$lib/content/placements';
 	import { aspectWindow, easeOut, pointWindow, progress } from '$lib/wheel/timeline';
@@ -9,7 +10,8 @@
 
 	let { chart, t }: { chart: Chart; t: number } = $props();
 
-	const rows = $derived(buildTableModel(chart));
+	const m = $derived(i18n.m);
+	const rows = $derived(buildTableModel(chart, m.bodies));
 	const isAngle = (id: string) => id === 'asc' || id === 'mc';
 	// A speech-bubble tooltip next to the planet's name, instead of a row that splits the table.
 	let tip = $state<{ id: string; title: string; text: string; x: number; y: number; above: boolean } | null>(null);
@@ -71,7 +73,7 @@
 			{#each rows as r, i (r.id)}
 				{@const phase = rowPhase(i, isAngle(r.id), t)}
 				{@const lon = phase === 'done' ? chart.points[i].lon : liveLon(i)}
-				{@const text = placementText(r.id, r.sign)}
+				{@const text = placementText(i18n.texts, r.id, r.sign)}
 				<tr class={phase} class:lit={phase !== 'waiting'} class:first={i === 0}>
 					<td class="g" class:sym={!BODY_GLYPHS[r.id].isText} class:txt={BODY_GLYPHS[r.id].isText}>{BODY_GLYPHS[r.id].glyph}</td>
 					<td class="n">
@@ -80,7 +82,7 @@
 								class="name"
 								aria-expanded={tip?.id === r.id}
 								aria-describedby={tip?.id === r.id ? 'placement-tip' : undefined}
-								onclick={(e) => showTip(e, r.id, `${r.name} in ${SIGN_NAMES[r.sign]}`, text)}
+								onclick={(e) => showTip(e, r.id, m.table.inSign(r.name, m.signs[r.sign]), text)}
 							>{r.name}</button>
 						{:else}
 							<span class="name">{r.name}</span>
@@ -95,8 +97,8 @@
 						{#if c.kind === 'diagonal'}
 							<td class="a diag" class:first-col={j === 0} class:sym={!BODY_GLYPHS[r.id].isText} class:txt={BODY_GLYPHS[r.id].isText}>{BODY_GLYPHS[r.id].glyph}</td>
 						{:else if c.kind === 'aspect'}
-							<td class="a {ASPECT_TONE[c.type]}" class:first-col={j === 0} class:tight={c.tight} class:wide={c.wide} class:on={cellOn(i, j)} title="{c.type}, orb {c.orb.toFixed(1)}°, {c.applying ? 'applying' : 'separating'}">
-								<span class="mark"><span class="ag sym">{ASPECT_GLYPHS[c.type]}</span><span class="orb">{Math.round(c.orb)}<br />{c.applying ? 'a' : 's'}</span></span>
+							<td class="a {ASPECT_TONE[c.type]}" class:first-col={j === 0} class:tight={c.tight} class:wide={c.wide} class:on={cellOn(i, j)} title={m.table.aspectTitle(m.aspects[c.type], c.orb.toFixed(1), c.applying)}>
+								<span class="mark"><span class="ag sym">{ASPECT_GLYPHS[c.type]}</span><span class="orb">{Math.round(c.orb)}<br />{c.applying ? m.table.applyingShort : m.table.separatingShort}</span></span>
 							</td>
 						{:else}
 							<td class="a empty" class:first-col={j === 0}></td>

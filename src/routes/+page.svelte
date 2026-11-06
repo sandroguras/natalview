@@ -21,6 +21,9 @@
 	import ThemeToggle from '$lib/ui/ThemeToggle.svelte';
 	import { tableClock, totalDuration } from '$lib/wheel/timeline';
 	import Wheel from '$lib/wheel/Wheel.svelte';
+	import { i18n } from '$lib/i18n/locale.svelte';
+
+	const msg = $derived(i18n.m);
 
 	let form = $state<BirthFormValue>({ date: '', time: '12:00', place: null, settings: { ...DEFAULT_SETTINGS } });
 	let chart = $state<Chart | null>(null);
@@ -79,7 +82,7 @@
 
 	onMount(() => {
 		reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-		initEphemeris().catch(() => (engineError = "The calculation engine didn't load. Please reload the page."));
+		initEphemeris().catch(() => (engineError = msg.errors.engine));
 		openShared();
 		window.addEventListener('hashchange', openShared);
 		return () => {
@@ -94,7 +97,7 @@
 		if (short) {
 			const place = await resolveSharedPlace(short.place);
 			if (!place) {
-				engineError = "We couldn't find the place from this link. Enter the details below.";
+				engineError = msg.errors.linkPlace;
 				return;
 			}
 			form = { date: short.date, time: short.time, settings: short.settings, offsetOverrideMinutes: short.offsetMinutes, place };
@@ -137,7 +140,7 @@
 				offsetOverrideMinutes: form.offsetOverrideMinutes, overlap: form.overlap
 			});
 		} catch {
-			engineError = "We couldn't work out the time zone for this place. Try entering the UTC offset by hand.";
+			engineError = msg.errors.timeZone;
 			return;
 		}
 		if (r.status !== 'ok') return;
@@ -145,7 +148,7 @@
 		try {
 			await initEphemeris();
 		} catch {
-			engineError = "The calculation engine didn't load. Please reload the page.";
+			engineError = msg.errors.engine;
 			return;
 		}
 		cancelAnimationFrame(raf);
@@ -166,7 +169,7 @@
 		try {
 			chart = buildChart({ jdUT: r.jdUT, lat: p.lat, lon: p.lon, timeKnown: r.timeKnown, settings });
 		} catch {
-			engineError = 'Something went wrong while calculating this chart. Please try again.';
+			engineError = msg.errors.calculation;
 			return;
 		}
 		meta = { date: form.date, time: r.timeKnown ? form.time : null, offsetSeconds: r.offsetSeconds, tz: p.tz, placeLabel: p.label, lat: p.lat, lon: p.lon };
@@ -256,12 +259,12 @@
 </script>
 
 <svelte:head>
-	<title>Natal: your exact birth chart, free and made for AI</title>
+	<title>{msg.head.title}</title>
 </svelte:head>
 
 <header class="top">
 	<div class="word"><b>Natal</b><span>.</span></div>
-	<div class="right"><span class="tag">Free. No signup. Open source.</span><ThemeToggle /></div>
+	<div class="right"><span class="tag">{msg.header.tagline}</span><ThemeToggle /></div>
 </header>
 
 <section class="hero">
@@ -277,8 +280,8 @@
 		{#if showResult && chart && meta && share}
 			<ResultPanel {chart} {meta} {share} {mismatch} still={instant} shared={instant} onedit={edit} onnew={startOwn} onexpand={pinPanel} />
 		{:else}
-			<h1>The sky,<br /><i>the moment</i> you arrived.</h1>
-			<p class="lede">Your exact chart, ready to read here or to hand to your own AI.</p>
+			<h1>{msg.hero.titleBefore}<br /><i>{msg.hero.titleAccent}</i> {msg.hero.titleAfter}</h1>
+			<p class="lede">{msg.hero.lede}</p>
 			<BirthForm bind:value={form} oncast={cast} />
 		{/if}
 	</div>
@@ -287,20 +290,20 @@
 {#if chart}
 	<section class="data" bind:this={dataEl}>
 		<div class="sec">
-			<h2>Chart data</h2>
-			<span>{tableT === Infinity ? `${chart.points.length} points · ${chart.aspects.length} aspects` : 'calculating…'}</span>
+			<h2>{msg.headings.chartData}</h2>
+			<span>{tableT === Infinity ? msg.table.counts(chart.points.length, chart.aspects.length) : msg.table.calculating}</span>
 		</div>
 		<ChartTable {chart} t={tableT} />
-		<p class="hint">Tap a planet’s name for a short meaning.</p>
+		<p class="hint">{msg.table.hint}</p>
 	</section>
 {/if}
 
 <Footer />
 
 {#if chart && !tableSeen}
-	<button class="to-table" onclick={goToTable} aria-label="Scroll to the chart data table">
+	<button class="to-table" onclick={goToTable} aria-label={msg.headings.toTable}>
 		<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
-		<span class="label">Chart data</span>
+		<span class="label">{msg.headings.chartData}</span>
 	</button>
 {/if}
 

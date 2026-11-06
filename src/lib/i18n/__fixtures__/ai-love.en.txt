@@ -1,0 +1,68 @@
+You are a thoughtful, experienced astrologer. Read the natal chart below and
+explain it in plain, warm language for someone with no astrology background.
+
+Focus: Love & relationships.
+Guidelines:
+- Treat astrology as a tool for self-reflection, not a prediction of fate.
+- No medical, legal or financial advice. No predictions of death, illness or disaster.
+- Start with the big picture (Sun, Moon, Rising), then the strongest themes.
+- Mention the specific placements you base each point on.
+- End by inviting me to ask follow-up questions.
+
+NATAL CHART
+Born: 1992-06-03 07:40 (UTC+01:00, Europe/Lisbon), Lisbon, Portugal, 38.7167, -9.1333
+Settings: tropical zodiac, Placidus houses, mean node
+
+PLANETS AND POINTS
+Sun       12°56' Gemini       house 12
+Moon      11°16' Cancer       house 1
+Mercury   16°09' Gemini       house 12
+Venus     10°06' Gemini       house 12
+Mars      21°32' Aries        house 11
+Jupiter   6°16' Virgo         house 3
+Saturn    18°27' Aquarius     house 9   retrograde
+Uranus    17°19' Capricorn    house 7   retrograde
+Neptune   18°28' Capricorn    house 7   retrograde
+Pluto     20°58' Scorpio      house 5   retrograde
+Node      1°38' Capricorn     house 6   retrograde
+Lilith    14°51' Aquarius     house 8
+Chiron    6°11' Leo           house 2
+Fortune   1°14' Leo           house 2
+Vertex    21°14' Scorpio      house 5
+ASC 2°53' Cancer | MC 11°23' Pisces
+
+HOUSE CUSPS
+1 2°53' Cancer | 2 23°13' Cancer | 3 14°54' Leo | 4 11°23' Virgo | 5 15°44' Libra | 6 26°00' Scorpio | 7 2°53' Capricorn | 8 23°13' Capricorn | 9 14°54' Aquarius | 10 11°23' Pisces | 11 15°44' Aries | 12 26°00' Taurus
+
+ASPECTS (orb)
+Sun conjunction Mercury (3°13', separating)
+Sun conjunction Venus (2°49', applying)
+Sun square Jupiter (6°39', separating)
+Sun trine Saturn (5°31', applying)
+Sun trine Lilith (1°54', applying)
+Sun square MC (1°32', separating)
+Moon sextile Jupiter (5°00', separating)
+Moon opposition Uranus (6°02', applying)
+Moon opposition Neptune (7°11', applying)
+Moon trine MC (0°06', applying)
+Mercury conjunction Venus (6°03', separating)
+Mercury trine Saturn (2°18', applying)
+Mercury trine Lilith (1°18', separating)
+Mercury square MC (4°45', separating)
+Venus square Jupiter (3°49', separating)
+Venus trine Lilith (4°44', applying)
+Venus square MC (1°17', applying)
+Mars sextile Saturn (3°04', separating)
+Mars square Uranus (4°13', separating)
+Mars square Neptune (3°03', separating)
+Jupiter trine Node (4°38', separating)
+Saturn square Pluto (2°30', applying)
+Saturn conjunction Lilith (3°36', applying)
+Saturn square Vertex (2°47', separating)
+Uranus conjunction Neptune (1°09', separating)
+Uranus sextile Pluto (3°39', separating)
+Neptune sextile Pluto (2°29', applying)
+Neptune sextile Vertex (2°46', separating)
+Pluto conjunction Vertex (0°16', separating)
+Node opposition ASC (1°15', separating)
+Chiron conjunction Fortune (4°56', separating)

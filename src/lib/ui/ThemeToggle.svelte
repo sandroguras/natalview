@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { i18n } from '$lib/i18n/locale.svelte';
 	import { onMount } from 'svelte';
 	import { applyTheme, nextTheme, type Theme } from './theme';
 	import { track } from '$lib/analytics';
@@ -13,15 +14,16 @@
 		applyTheme(theme);
 		track('theme_toggle', { theme });
 	}
+	const m = $derived(i18n.m);
 </script>
 
-<button class="mode" onclick={toggle} aria-label="Switch light or dark mode">
+<button class="mode" onclick={toggle} aria-label={m.header.themeToggle}>
 	{#if theme === 'dark'}
 		<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2" /><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" /></svg>
-		<span>Light</span>
+		<span>{m.header.light}</span>
 	{:else}
 		<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.2 8.2 0 1 0 10.2 10.2z" /></svg>
-		<span>Dark</span>
+		<span>{m.header.dark}</span>
 	{/if}
 </button>
 

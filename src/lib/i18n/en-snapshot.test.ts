@@ -1,0 +1,49 @@
+// The English site must read exactly as it did before texts moved into messages/en.ts.
+// The fixtures were recorded from the code before that move.
+import { readFileSync } from 'node:fs';
+import { beforeAll, describe, expect, it } from 'vitest';
+import { buildChart } from '$lib/astro/chart';
+import { initEphemeris } from '$lib/astro/ephemeris';
+import { julianDayUT } from '$lib/astro/julian';
+import { DEFAULT_SETTINGS, type Chart } from '$lib/astro/types';
+import { chartSummary } from '$lib/content/placements';
+import textsEn from '$lib/content/texts/en.json';
+import { buildAiText } from '$lib/export/aiText';
+import { buildChartSvg } from '$lib/export/chartImage';
+import { castBlocker } from '$lib/form/blocker';
+import { shareText } from '$lib/share/social';
+import en from './messages/en';
+import { FIX_COLORS, FIX_DATE, FIX_META, FIX_WHEEL } from './__fixtures__/inputs';
+
+const fixture = (name: string) => readFileSync(`src/lib/i18n/__fixtures__/${name}`, 'utf8');
+const misc = JSON.parse(fixture('misc.en.json'));
+let known: Chart;
+let unknown: Chart;
+
+beforeAll(async () => {
+	await initEphemeris();
+	known = buildChart({ jdUT: julianDayUT(...FIX_DATE), lat: FIX_META.lat, lon: FIX_META.lon, timeKnown: true, settings: DEFAULT_SETTINGS });
+	unknown = buildChart({ jdUT: julianDayUT(...FIX_DATE), lat: FIX_META.lat, lon: FIX_META.lon, timeKnown: false, settings: DEFAULT_SETTINGS });
+});
+
+describe('English output is unchanged', () => {
+	it('AI text for every topic', () => {
+		for (const topic of ['personality', 'love', 'work', 'year'] as const) {
+			expect(buildAiText(known, FIX_META, topic, en)).toBe(fixture(`ai-${topic}.en.txt`));
+		}
+		expect(buildAiText(unknown, { ...FIX_META, time: null }, 'personality', en)).toBe(fixture('ai-unknown.en.txt'));
+	});
+	it('chart image', () => {
+		expect(buildChartSvg(known, FIX_META, FIX_WHEEL, FIX_COLORS, en, 'en').svg).toBe(fixture('image.en.svg'));
+		expect(buildChartSvg(unknown, { ...FIX_META, time: null }, FIX_WHEEL, FIX_COLORS, en, 'en').svg).toBe(fixture('image-unknown.en.svg'));
+	});
+	it('summary, post text and hints', () => {
+		expect(chartSummary(textsEn, known)).toBe(misc.summary);
+		expect(chartSummary(textsEn, unknown)).toBe(misc.summaryUnknown);
+		expect(shareText({ sun: 'Gemini', moon: 'Taurus', rising: 'Leo' }, en)).toBe(misc.share);
+		expect(shareText({ sun: 'Aries', moon: 'Pisces' }, en)).toBe(misc.shareNoRising);
+		expect(castBlocker({ date: '', time: '12:00', place: null, settings: DEFAULT_SETTINGS }, en)).toBe(misc.blockDate);
+		expect(castBlocker({ date: '1990-03-10', time: '', place: null, settings: DEFAULT_SETTINGS }, en)).toBe(misc.blockTime);
+		expect(castBlocker({ date: '1990-03-10', time: '12:00', place: null, settings: DEFAULT_SETTINGS }, en)).toBe(misc.blockPlace);
+	});
+});

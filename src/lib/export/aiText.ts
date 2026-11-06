@@ -1,16 +1,11 @@
 import { formatDegMin, formatOrb } from '$lib/astro/format';
-import { BODY_NAMES, SIGN_NAMES } from '$lib/astro/glyphs';
+import { BODY_NAMES_EN as BODY_NAMES, SIGN_NAMES_EN as SIGN_NAMES } from '$lib/astro/glyphs';
+import type { Messages } from '$lib/i18n';
 import type { Chart, HouseSystem, Point } from '$lib/astro/types';
 import { formatOffsetSeconds } from '$lib/time/resolve';
 
 export type Topic = 'personality' | 'love' | 'work' | 'year';
-
-export const TOPIC_LABELS: Record<Topic, string> = {
-	personality: 'Personality',
-	love: 'Love & relationships',
-	work: 'Work & purpose',
-	year: 'The year ahead'
-};
+export const TOPICS: Topic[] = ['personality', 'love', 'work', 'year'];
 
 export interface ExportMeta {
 	date: string;
@@ -29,20 +24,11 @@ const HOUSE_LABELS: Record<HouseSystem, string> = {
 
 const where = (lon: number) => `${formatDegMin(lon)} ${SIGN_NAMES[Math.floor((((lon % 360) + 360) % 360) / 30)]}`;
 
-function prompt(topic: Topic, timeKnown: boolean): string {
-	const lines = [
-		'You are a thoughtful, experienced astrologer. Read the natal chart below and',
-		'explain it in plain, warm language for someone with no astrology background.',
-		'',
-		`Focus: ${TOPIC_LABELS[topic]}.`,
-		'Guidelines:',
-		'- Treat astrology as a tool for self-reflection, not a prediction of fate.',
-		'- No medical, legal or financial advice. No predictions of death, illness or disaster.',
-		'- Start with the big picture (Sun, Moon, Rising), then the strongest themes.',
-		'- Mention the specific placements you base each point on.',
-		'- End by inviting me to ask follow-up questions.'
-	];
-	if (!timeKnown) lines.push('Birth time is unknown: ignore houses, the Ascendant and the MC.');
+/** The instructions, in the visitor's language. Other languages also ask the AI to answer in that language. */
+function prompt(topic: Topic, timeKnown: boolean, m: Messages): string {
+	const lines = [...m.ai.intro, '', m.ai.focus(m.topics[topic]), m.ai.guidelinesTitle, ...m.ai.guidelines];
+	if (!timeKnown) lines.push(m.ai.unknownTime);
+	if (m.ai.answerIn) lines.push(m.ai.answerIn);
 	return lines.join('\n');
 }
 
@@ -53,8 +39,11 @@ function pointLine(p: Point): string {
 	return parts.join(' ').trimEnd();
 }
 
-/** The text copied for an AI chat: prompt first, then the chart. Never includes a person's name. */
-export function buildAiText(chart: Chart, meta: ExportMeta, topic: Topic): string {
+/**
+ * The text copied for an AI chat: prompt first (visitor's language), then the chart (always English, which AIs
+ * read unambiguously). Never includes a person's name.
+ */
+export function buildAiText(chart: Chart, meta: ExportMeta, topic: Topic, m: Messages): string {
 	const timeKnown = meta.time !== null && chart.input.timeKnown;
 	const s = chart.input.settings;
 	const settings = [
@@ -67,7 +56,7 @@ export function buildAiText(chart: Chart, meta: ExportMeta, topic: Topic): strin
 		: `${meta.date}, time unknown`;
 
 	const out = [
-		prompt(topic, timeKnown),
+		prompt(topic, timeKnown, m),
 		'',
 		'NATAL CHART',
 		`Born: ${born}, ${meta.placeLabel}, ${meta.lat}, ${meta.lon}`,

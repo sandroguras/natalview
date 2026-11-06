@@ -1,14 +1,15 @@
 import { describe, expect, it } from 'vitest';
+import en from '$lib/i18n/messages/en';
 import { NETWORKS, networkUrl, shareText } from './social';
 
 const URL_ = 'https://example.test/#1990-03-10_0915_kyiv-703448';
 
 describe('shareText', () => {
 	it('names Sun, Moon and Rising', () => {
-		expect(shareText({ sun: 'Gemini', moon: 'Taurus', rising: 'Leo' })).toBe('My natal chart: Sun in Gemini, Moon in Taurus, Leo rising.');
+		expect(shareText({ sun: 'Gemini', moon: 'Taurus', rising: 'Leo' }, en)).toBe('My natal chart: Sun in Gemini, Moon in Taurus, Leo rising.');
 	});
 	it('leaves Rising out when the birth time is unknown', () => {
-		expect(shareText({ sun: 'Aries', moon: 'Pisces' })).toBe('My natal chart: Sun in Aries, Moon in Pisces.');
+		expect(shareText({ sun: 'Aries', moon: 'Pisces' }, en)).toBe('My natal chart: Sun in Aries, Moon in Pisces.');
 	});
 });
 

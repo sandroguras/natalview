@@ -2,7 +2,8 @@
  * Builds a shareable chart image (like the classic Astro-Seek sheet: wheel on top, table below) as one standalone
  * SVG, then rasterises it to JPEG in the browser. No server and no libraries; loaded only when someone downloads.
  */
-import { ASPECT_GLYPHS, ASPECT_TONE, BODY_GLYPHS, SIGN_GLYPHS, SIGN_NAMES, elementOf, modeOf } from '$lib/astro/glyphs';
+import { ASPECT_GLYPHS, ASPECT_TONE, BODY_GLYPHS, SIGN_GLYPHS, elementOf, modeOf } from '$lib/astro/glyphs';
+import type { Locale, Messages } from '$lib/i18n';
 import type { Chart, Element, Mode } from '$lib/astro/types';
 import { buildTableModel } from '$lib/table/tableModel';
 import { formatOffsetSeconds } from '$lib/time/resolve';
@@ -12,7 +13,6 @@ export const IMAGE_WIDTH = 1200;
 
 export type ThemeColors = Record<string, string>;
 
-const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const SERIF = "'Cormorant Garamond', Georgia, 'Times New Roman', serif";
 const SANS = "'Instrument Sans', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif";
 const MONO = "'IBM Plex Mono', Menlo, Consolas, monospace";
@@ -25,10 +25,10 @@ export function resolveCssVars(markup: string, colors: ThemeColors): string {
 	return markup.replace(/var\(--([\w-]+)\)/g, (_, name: string) => colors[name] ?? 'currentColor');
 }
 
-function humanDate(meta: ExportMeta): string {
+function humanDate(meta: ExportMeta, msg: Messages): string {
 	const [y, m, d] = meta.date.split('-').map(Number);
-	const date = `${d} ${MONTHS[m - 1]} ${y}`;
-	return meta.time ? `${date}, ${meta.time} (${formatOffsetSeconds(meta.offsetSeconds)})` : `${date}, time unknown`;
+	const date = `${d} ${msg.months[m - 1]} ${y}`;
+	return meta.time ? `${date}, ${meta.time} (${formatOffsetSeconds(meta.offsetSeconds)})` : `${date}, ${msg.image.timeUnknown}`;
 }
 
 function text(x: number, y: number, body: string, attrs: string): string {
@@ -39,8 +39,12 @@ export function buildChartSvg(
 	chart: Chart,
 	meta: ExportMeta,
 	wheelMarkup: string,
-	colors: ThemeColors
+	colors: ThemeColors,
+	m: Messages,
+	// The language decides fonts once Chinese and Japanese text needs them (see the languages plan, task 7).
+	locale: Locale
 ): { svg: string; width: number; height: number } {
+	void locale;
 	const W = IMAGE_WIDTH;
 	const pad = 56;
 	const c = (k: string) => colors[k] ?? '#888';
@@ -49,10 +53,10 @@ export function buildChartSvg(
 	// Header
 	const big3 = chart.points
 		.filter((p) => p.id === 'sun' || p.id === 'moon' || p.id === 'asc')
-		.map((p) => `${p.id === 'asc' ? 'Rising' : p.id === 'sun' ? 'Sun' : 'Moon'} ${SIGN_NAMES[p.sign]}`)
+		.map((p) => `${p.id === 'asc' ? m.result.rising : p.id === 'sun' ? m.result.sun : m.result.moon} ${m.signs[p.sign]}`)
 		.join('  ·  ');
-	parts.push(text(pad, 92, 'Natal chart', `font-family="${SERIF}" font-size="52" fill="${c('ink')}"`));
-	parts.push(text(pad, 132, esc(`${humanDate(meta)}  ·  ${meta.placeLabel}`), `font-family="${SANS}" font-size="20" fill="${c('dim')}"`));
+	parts.push(text(pad, 92, esc(m.image.title), `font-family="${SERIF}" font-size="52" fill="${c('ink')}"`));
+	parts.push(text(pad, 132, esc(`${humanDate(meta, m)}  ·  ${meta.placeLabel}`), `font-family="${SANS}" font-size="20" fill="${c('dim')}"`));
 	parts.push(text(pad, 166, esc(big3), `font-family="${SERIF}" font-size="26" fill="${c('metal')}"`));
 
 	// Wheel (the live SVG from the page, final frame)
@@ -63,7 +67,7 @@ export function buildChartSvg(
 	parts.push(wheel);
 
 	// Table: positions on the left, aspect staircase continuing each row, elements grid in the empty corner
-	const rows = buildTableModel(chart);
+	const rows = buildTableModel(chart, m.bodies);
 	const top = wheelTop + wheelSize + 60;
 	const rowH = 30;
 	const cols = { g: 34, n: 96, s: 30, d: 70, h: 34 };
@@ -72,7 +76,7 @@ export function buildChartSvg(
 	const gridX = xs.h + cols.h + 12;
 	const line = c('line');
 
-	parts.push(text(pad, top - 18, 'Chart data', `font-family="${SERIF}" font-size="30" fill="${c('ink')}"`));
+	parts.push(text(pad, top - 18, esc(m.image.chartData), `font-family="${SERIF}" font-size="30" fill="${c('ink')}"`));
 	rows.forEach((r, i) => {
 		const y = top + i * rowH;
 		const mid = y + rowH / 2;
@@ -100,13 +104,13 @@ export function buildChartSvg(
 			const op = a.wide ? 0.6 : 1;
 			parts.push(text(x + 11, mid, ASPECT_GLYPHS[a.type], `font-family="${SYM}" font-size="14" text-anchor="middle" dominant-baseline="central" fill="${tone}" opacity="${op}"`));
 			parts.push(text(x + 25, mid - 5, String(Math.round(a.orb)), `font-family="${MONO}" font-size="8" text-anchor="end" dominant-baseline="central" fill="${c('dim')}" opacity="${op}"`));
-			parts.push(text(x + 25, mid + 6, a.applying ? 'a' : 's', `font-family="${MONO}" font-size="8" text-anchor="end" dominant-baseline="central" fill="${c('dim')}" opacity="${op}"`));
+			parts.push(text(x + 25, mid + 6, a.applying ? m.table.applyingShort : m.table.separatingShort, `font-family="${MONO}" font-size="8" text-anchor="end" dominant-baseline="central" fill="${c('dim')}" opacity="${op}"`));
 		});
 	});
 
 	// Elements and modes grid, top right of the staircase
-	const ROWS: [Element, string][] = [['fire', 'FIR'], ['air', 'AIR'], ['earth', 'EAR'], ['water', 'WAT']];
-	const COLS: [Mode, string][] = [['cardinal', 'CAR'], ['fixed', 'FIX'], ['mutable', 'MUT']];
+	const ROWS: [Element, string][] = (['fire', 'air', 'earth', 'water'] as Element[]).map((e) => [e, m.table.elements[e]]);
+	const COLS: [Mode, string][] = (['cardinal', 'fixed', 'mutable'] as Mode[]).map((k) => [k, m.table.modes[k]]);
 	const ew = 92;
 	const eh = 40;
 	const ex = W - pad - ew * 3;
@@ -134,7 +138,7 @@ export function buildChartSvg(
 	const tableBottom = top + rows.length * rowH;
 	const H = tableBottom + 70;
 	parts.push(`<line x1="${pad}" y1="${tableBottom + 30}" x2="${W - pad}" y2="${tableBottom + 30}" stroke="${line}" stroke-width="1"/>`);
-	parts.push(text(pad, tableBottom + 52, 'Calculated with Swiss Ephemeris  ·  project-webway.vercel.app', `font-family="${SANS}" font-size="13" fill="${c('faint')}"`));
+	parts.push(text(pad, tableBottom + 52, esc(m.image.footer), `font-family="${SANS}" font-size="13" fill="${c('faint')}"`));
 
 	const svg =
 		`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">` +

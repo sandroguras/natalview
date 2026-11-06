@@ -1,9 +1,10 @@
 <script lang="ts">
-	import { SIGN_GLYPHS, SIGN_NAMES, elementOf } from '$lib/astro/glyphs';
+	import { SIGN_GLYPHS, elementOf } from '$lib/astro/glyphs';
+	import { i18n } from '$lib/i18n/locale.svelte';
 	import type { Chart } from '$lib/astro/types';
 	import { track } from '$lib/analytics';
 	import { chartSummary } from '$lib/content/placements';
-	import { buildAiText, txtFilename, TOPIC_LABELS, type ExportMeta, type Topic } from '$lib/export/aiText';
+	import { buildAiText, txtFilename, TOPICS, type ExportMeta, type Topic } from '$lib/export/aiText';
 	import type { ShareState } from '$lib/share/link';
 	import { encodeShort, placeSlug } from '$lib/share/short';
 	import { NETWORKS, networkUrl, shareText, type NetworkId } from '$lib/share/social';
@@ -27,6 +28,7 @@
 		onexpand?: (open: boolean) => void;
 	} = $props();
 
+	const msg = $derived(i18n.m);
 	let topic = $state<Topic>('personality');
 	let copied = $state('');
 	let deepOpen = $state(false);
@@ -34,14 +36,13 @@
 	const big3 = $derived(
 		(chart.input.timeKnown ? (['sun', 'moon', 'asc'] as const) : (['sun', 'moon'] as const)).map((id) => {
 			const p = chart.points.find((x) => x.id === id)!;
-			return { label: id === 'asc' ? 'Rising' : id === 'sun' ? 'Sun' : 'Moon', sign: p.sign };
+			return { label: id === 'asc' ? msg.result.rising : id === 'sun' ? msg.result.sun : msg.result.moon, sign: p.sign };
 		})
 	);
-	const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 	/** "10 March 1990, 09:15 · Kyiv, Kyiv City, Ukraine" for the shared-chart caption. */
 	const sharedLine = $derived.by(() => {
 		const [y, m, d] = meta.date.split('-').map(Number);
-		return `${d} ${MONTH_NAMES[m - 1]} ${y}${meta.time ? `, ${meta.time}` : ''} · ${meta.placeLabel}`;
+		return `${d} ${msg.months[m - 1]} ${y}${meta.time ? `, ${meta.time}` : ''} · ${meta.placeLabel}`;
 	});
 	const flash = (what: string) => {
 		copied = what;
@@ -49,7 +50,7 @@
 	};
 
 	async function copyAi() {
-		if (await copyText(buildAiText(chart, meta, topic))) flash('ai');
+		if (await copyText(buildAiText(chart, meta, topic, msg))) flash('ai');
 		track('copy_ai', { topic });
 	}
 	let openMenu = $state<'download' | 'share' | null>(null);
@@ -71,8 +72,8 @@
 	const MORE_ICON = 'M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M16 6l-4-4-4 4M12 2v13';
 	const canNativeShare = typeof navigator !== 'undefined' && typeof navigator.share === 'function';
 	const text = $derived.by(() => {
-		const name = (id: 'sun' | 'moon' | 'asc') => SIGN_NAMES[chart.points.find((p) => p.id === id)!.sign];
-		return shareText({ sun: name('sun'), moon: name('moon'), rising: chart.input.timeKnown ? name('asc') : undefined });
+		const name = (id: 'sun' | 'moon' | 'asc') => msg.signs[chart.points.find((p) => p.id === id)!.sign];
+		return shareText({ sun: name('sun'), moon: name('moon'), rising: chart.input.timeKnown ? name('asc') : undefined }, msg);
 	});
 	// Built only while the share menu is open: it reads `location`, and the links need it in their href.
 	const shareUrl = $derived(openMenu === 'share' ? buildShareUrl() : '');
@@ -86,11 +87,11 @@
 		try {
 			// Loaded on demand so the image code never weighs on the first page load.
 			const { buildChartSvg, readThemeColors, svgToJpeg, imageFilename } = await import('$lib/export/chartImage');
-			const { svg, width, height } = buildChartSvg(chart, meta, wheel.outerHTML, readThemeColors());
+			const { svg, width, height } = buildChartSvg(chart, meta, wheel.outerHTML, readThemeColors(), msg, i18n.locale);
 			downloadBlob(imageFilename(meta), await svgToJpeg(svg, width, height));
 			track('download_png');
 		} catch {
-			imageError = "Couldn't create the image. Try the text file instead.";
+			imageError = msg.result.imageError;
 		} finally {
 			imageBusy = false;
 		}
@@ -98,7 +99,7 @@
 
 	function download() {
 		openMenu = null;
-		downloadText(txtFilename(meta), buildAiText(chart, meta, topic));
+		downloadText(txtFilename(meta), buildAiText(chart, meta, topic, msg));
 		track('download_txt');
 	}
 	function buildShareUrl() {
@@ -127,7 +128,7 @@
 		openMenu = null;
 		track('share_native');
 		try {
-			await navigator.share({ title: 'My natal chart', text, url });
+			await navigator.share({ title: msg.share.nativeTitle, text, url });
 		} catch {
 			// Closed by the visitor, or not allowed here: nothing to do.
 		}
@@ -137,44 +138,44 @@
 <svelte:window onkeydown={(e) => e.key === 'Escape' && (openMenu = null)} />
 
 <div class="result" class:still>
-	{#if shared}<p class="shared"><span>Shared chart</span>{sharedLine}</p>{/if}
+	{#if shared}<p class="shared"><span>{msg.result.sharedChart}</span>{sharedLine}</p>{/if}
 	<ul class="big3">
 		{#each big3 as b}
-			<li><small>{b.label}</small><span><span class="sym {elementOf(b.sign)}">{SIGN_GLYPHS[b.sign]}</span> {SIGN_NAMES[b.sign]}</span></li>
+			<li><small>{b.label}</small><span><span class="sym {elementOf(b.sign)}">{SIGN_GLYPHS[b.sign]}</span> {msg.signs[b.sign]}</span></li>
 		{/each}
 	</ul>
-	<p class="blurb">{chartSummary(chart)}</p>
+	<p class="blurb">{chartSummary(i18n.texts, chart)}</p>
 
-	{#if mismatch}<p class="warn">Something looks off with this calculation</p>{/if}
+	{#if mismatch}<p class="warn">{msg.result.mismatch}</p>{/if}
 	{#if chart.houseSystemUsed && chart.houseSystemUsed !== chart.input.settings.houseSystem}
-		<p class="note">Placidus isn't defined this far from the equator, so Porphyry houses are shown.</p>
+		<p class="note">{msg.result.polarHouses}</p>
 	{/if}
 	{#if chart.moonUncertain}
-		<p class="note">Birth time unknown: the Moon may be off by up to 7°, and houses and the Ascendant are hidden.</p>
+		<p class="note">{msg.result.unknownTime}</p>
 	{/if}
 
-	<label class="topic">Reading focus
+	<label class="topic">{msg.result.readingFocus}
 		<select bind:value={topic}>
-			{#each Object.entries(TOPIC_LABELS) as [v, l]}<option value={v}>{l}</option>{/each}
+			{#each TOPICS as v}<option value={v}>{msg.topics[v]}</option>{/each}
 		</select>
 	</label>
 	<button class="primary" onclick={copyAi}>
-		{copied === 'ai' ? 'Copied. Paste it into your AI chat' : 'Copy for ChatGPT'}<span>chart + ready-made prompt</span>
+		{copied === 'ai' ? msg.buttons.copiedAi : msg.buttons.copyAi}<span>{msg.buttons.copyAiSub}</span>
 	</button>
 	<div class="row2">
 		<button class="ghost menu-btn" class:on={openMenu === 'download'} aria-expanded={openMenu === 'download'} aria-controls="drawer-download" onclick={() => toggle('download')} disabled={imageBusy}>
-			{imageBusy ? 'Preparing image…' : 'Download'}<span class="caret" aria-hidden="true"></span>
+			{imageBusy ? msg.buttons.preparingImage : msg.buttons.download}<span class="caret" aria-hidden="true"></span>
 		</button>
 		<button class="ghost menu-btn" class:on={openMenu === 'share'} aria-expanded={openMenu === 'share'} aria-controls="drawer-share" onclick={() => toggle('share')}>
-			Share<span class="caret" aria-hidden="true"></span>
+			{msg.buttons.share}<span class="caret" aria-hidden="true"></span>
 		</button>
 	</div>
 	<!-- The options open inside the card and push the rest down, rather than floating over it. -->
 	{#if openMenu === 'download'}
 		<div class="drawer" id="drawer-download" transition:slide={drop} onoutroend={closed}>
 			<div class="choices">
-				<button onclick={downloadImage}><b>Image</b><span>JPG · wheel and table</span></button>
-				<button onclick={download}><b>Text for AI</b><span>.txt · chart and prompt</span></button>
+				<button onclick={downloadImage}><b>{msg.download.image}</b><span>{msg.download.imageSub}</span></button>
+				<button onclick={download}><b>{msg.download.text}</b><span>{msg.download.textSub}</span></button>
 			</div>
 		</div>
 	{/if}
@@ -183,30 +184,30 @@
 		<div class="drawer" id="drawer-share" transition:slide={drop} onoutroend={closed}>
 			<div class="strip">
 				<button class="copy" onclick={copyLink}>
-					<svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d={LINK_ICON} /></svg>{copied === 'link' ? 'Copied' : 'Copy link'}
+					<svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d={LINK_ICON} /></svg>{copied === 'link' ? msg.buttons.copied : msg.buttons.copyLink}
 				</button>
 				{#each NETWORKS as n}
-					<a href={networkUrl(n.id, shareUrl, text)} target="_blank" rel="noopener noreferrer" title={n.name} aria-label="Share on {n.name}" onclick={() => shareTo(n.id)}>
+					<a href={networkUrl(n.id, shareUrl, text)} target="_blank" rel="noopener noreferrer" title={n.name} aria-label={msg.share.on(n.name)} onclick={() => shareTo(n.id)}>
 						<svg viewBox="0 0 24 24" aria-hidden="true"><path d={ICONS[n.id]} /></svg>
 					</a>
 				{/each}
 				{#if canNativeShare}
-					<button class="icon" title="More apps" aria-label="More apps" onclick={nativeShare}>
+					<button class="icon" title={msg.share.moreApps} aria-label={msg.share.moreApps} onclick={nativeShare}>
 						<svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d={MORE_ICON} /></svg>
 					</button>
 				{/if}
 			</div>
-			<p class="privacy">Anyone with the link sees this birth data.</p>
+			<p class="privacy">{msg.share.privacy}</p>
 		</div>
 	{/if}
 	{#if imageError}<p class="warn">{imageError}</p>{/if}
 	<button class="deep" onclick={() => { deepOpen = true; track('click_deep_reading'); }}>
-		<span>Deep reading, year ahead, compatibility</span><em>$3</em>
+		<span>{msg.buttons.deep}</span><em>$3</em>
 	</button>
 	{#if shared && onnew}
-		<button class="own" onclick={onnew}>Make your own chart</button>
+		<button class="own" onclick={onnew}>{msg.buttons.makeOwn}</button>
 	{/if}
-	<button class="edit" onclick={onedit}>Edit details</button>
+	<button class="edit" onclick={onedit}>{msg.buttons.editDetails}</button>
 </div>
 
 <DeepReadingModal bind:open={deepOpen} />
