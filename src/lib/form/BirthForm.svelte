@@ -161,6 +161,8 @@
 	select { background-color: var(--bg); font-family: 'Instrument Sans', sans-serif; }
 	input:focus, select:focus { border-color: var(--metal); }
 	input:disabled { opacity: 0.4; }
+	/* The native time field is taller than a text field (clock icon); pin it to the date field's height. */
+	#time { box-sizing: border-box; height: 2.375rem; }
 	.check { display: flex; align-items: center; gap: 0.5rem; text-transform: none; letter-spacing: 0; font: 400 0.8125rem 'Instrument Sans', sans-serif; color: var(--dim); margin: 0; }
 	.when { align-items: start; }
 	.when .field { margin-bottom: 0.25rem; }
