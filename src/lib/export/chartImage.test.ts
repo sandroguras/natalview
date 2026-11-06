@@ -69,6 +69,30 @@ describe('fontStacks', () => {
 		expect(ja.indexOf("'Hiragino Sans'")).toBeGreaterThan(-1);
 		expect(ja.indexOf("'Hiragino Sans'")).toBeLessThan(ja.indexOf("'PingFang SC'") === -1 ? Infinity : ja.indexOf("'PingFang SC'"));
 	});
+	// Inside a rasterised SVG the web fonts are missing, so the next family draws the text. A CJK font there draws
+	// Cyrillic as full-width cells ("С о л н ц е") and lacks і/ї/є/ґ, so Latin and Cyrillic locales reach the system fonts first.
+	const CJK = ['PingFang SC', 'Hiragino Sans GB', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans CJK', 'Microsoft YaHei', 'Yu Gothic', 'Meiryo', 'Songti SC', 'Noto Serif CJK', 'SimSun', 'Hiragino Mincho', 'Yu Mincho'];
+	const firstCjk = (stack: string) => Math.min(...CJK.map((f) => stack.indexOf(f)).filter((i) => i >= 0));
+	it.each(['en', 'ru', 'uk', 'de'] as const)('puts no CJK font before the system fonts for %s', async (locale) => {
+		const { fontStacks } = await import('./chartImage');
+		const { SANS, MONO, SERIF } = fontStacks(locale);
+		expect(SANS.indexOf('Helvetica')).toBeGreaterThan(-1);
+		expect(SANS.indexOf('Helvetica')).toBeLessThan(firstCjk(SANS));
+		expect(MONO.indexOf('Menlo')).toBeGreaterThan(-1);
+		expect(MONO.indexOf('Menlo')).toBeLessThan(firstCjk(MONO));
+		expect(SERIF.indexOf('Georgia')).toBeLessThan(firstCjk(SERIF));
+	});
+	it('keeps Chinese and Japanese leading with their CJK fonts', async () => {
+		const { fontStacks } = await import('./chartImage');
+		for (const locale of ['zh', 'ja'] as const) {
+			const { SANS, MONO, SERIF } = fontStacks(locale);
+			expect(firstCjk(SANS)).toBeLessThan(SANS.indexOf('Helvetica'));
+			expect(firstCjk(MONO)).toBeLessThan(MONO.indexOf('Menlo'));
+			expect(firstCjk(SERIF)).toBeLessThan(SERIF.indexOf('Georgia'));
+		}
+		expect(fontStacks('zh').SANS.indexOf("'PingFang SC'")).toBeLessThan(fontStacks('zh').SANS.indexOf('Helvetica'));
+		expect(fontStacks('ja').SANS.indexOf("'Hiragino Sans'")).toBeLessThan(fontStacks('ja').SANS.indexOf('Helvetica'));
+	});
 });
 
 describe('light picture', () => {

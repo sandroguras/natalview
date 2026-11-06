@@ -46,10 +46,22 @@ const CJK_SANS_JA = "'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans CJ
 const CJK_SERIF = "'Songti SC', 'Noto Serif CJK SC', 'SimSun'";
 const CJK_SERIF_JA = "'Hiragino Mincho ProN', 'Noto Serif CJK JP', 'Yu Mincho'";
 
-/** The same font stacks as the page (app.css): Golos Text for Cyrillic, system fonts for Chinese and Japanese. */
+/**
+ * The same font stacks as the page (app.css): Golos Text for Cyrillic, system fonts for Chinese and Japanese.
+ * A rasterised SVG cannot load the page's web fonts, so the first installed fallback draws everything. For every
+ * locale but Chinese and Japanese the Latin/Cyrillic system fonts come before the CJK ones: Hiragino Sans GB draws
+ * Cyrillic as full-width cells and PingFang SC has none, which spread Russian and Ukrainian text apart.
+ */
 export function fontStacks(locale: Locale) {
 	const cjkSans = locale === 'ja' ? CJK_SANS_JA : CJK_SANS;
 	const cjkSerif = locale === 'ja' ? CJK_SERIF_JA : CJK_SERIF;
+	if (locale !== 'zh' && locale !== 'ja') {
+		return {
+			SERIF: `'Cormorant Garamond', Georgia, 'Times New Roman', ${cjkSerif}, serif`,
+			SANS: `'Instrument Sans', 'Golos Text', system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, ${cjkSans}, sans-serif`,
+			MONO: `'IBM Plex Mono', Menlo, Consolas, ${cjkSans}, monospace`
+		};
+	}
 	return {
 		SERIF: `'Cormorant Garamond', ${cjkSerif}, Georgia, 'Times New Roman', serif`,
 		SANS: `'Instrument Sans', 'Golos Text', ${cjkSans}, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif`,
