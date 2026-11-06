@@ -6,6 +6,7 @@ import { julianDayUT } from '$lib/astro/julian';
 import { DEFAULT_SETTINGS, type Chart } from '$lib/astro/types';
 import type { ExportMeta } from './aiText';
 import { buildChartSvg, buildInstagramSvg, IMAGE_WIDTH, imageFilename, LIGHT_COLORS, resolveCssVars } from './chartImage';
+import { ASPECT_LINE_OPACITY } from '$lib/wheel/timeline';
 
 const colors = { bg: '#0c0a12', bg2: '#15111d', panel: '#191422', line: '#3a3145', ink: '#efe6d4', dim: '#a2967f', faint: '#6d6456', metal: '#cda85f', fire: '#e5714c', earth: '#9db368', air: '#e4cf8a', water: '#67b7c2', soft: '#6fb4c4', hard: '#e5714c', glow: 'rgba(205,168,95,.13)' };
 const meta: ExportMeta = { date: '1992-06-03', time: '07:40', offsetSeconds: 3600, tz: 'Europe/Lisbon', placeLabel: 'Lisbon, Portugal', lat: 38.7167, lon: -9.1333 };
@@ -53,6 +54,28 @@ describe('buildChartSvg', () => {
 		const a = buildChartSvg(chart, meta, wheel, colors, en, 'en').height;
 		const b = buildChartSvg(noTime, { ...meta, time: null }, wheel, colors, en, 'en').height;
 		expect(b).toBeLessThan(a);
+	});
+});
+
+describe('hover on the wheel', () => {
+	// A planet under the mouse (or tapped) lights its aspect lines and dims the rest; the picture shows the wheel at rest.
+	const hovered =
+		'<svg viewBox="0 0 1000 1000"><g>' +
+		'<line pathLength="1" x1="1" class="aline" stroke="var(--soft)" stroke-width="1.6" opacity="0.16"></line>' +
+		// Svelte adds its scoping class next to "aline" on the page.
+		'<line opacity="1" class="aline svelte-1x2y3z" x1="2" stroke="var(--hard)"></line>' +
+		'<line class="aline" x1="3" stroke="var(--hard)" stroke-width="0.9" opacity="0.16"/>' +
+		'</g><circle r="1.6" opacity=".55"></circle><line x1="4" opacity="0.55"></line></svg>';
+	const alineOpacities = (svg: string) => [...svg.matchAll(/<line\b[^>]*class="[^"]*\baline\b[^"]*"[^>]*>/g)].map((t) => t[0].match(/\sopacity="([^"]*)"/)?.[1]);
+	it('leaves no dimmed or highlighted aspect line in the tall picture', () => {
+		const { svg } = buildChartSvg(chart, meta, hovered, LIGHT_COLORS, en, 'en');
+		expect(alineOpacities(svg)).toEqual([String(ASPECT_LINE_OPACITY.rest), String(ASPECT_LINE_OPACITY.rest), String(ASPECT_LINE_OPACITY.rest)]);
+		expect(svg).toContain('<circle r="1.6" opacity=".55">');
+		expect(svg).toContain('<line x1="4" opacity="0.55">');
+	});
+	it('leaves no dimmed or highlighted aspect line in the Instagram picture', () => {
+		const { svg } = buildInstagramSvg(chart, meta, hovered, LIGHT_COLORS, en, 'en');
+		expect(alineOpacities(svg)).toEqual([String(ASPECT_LINE_OPACITY.rest), String(ASPECT_LINE_OPACITY.rest), String(ASPECT_LINE_OPACITY.rest)]);
 	});
 });
 

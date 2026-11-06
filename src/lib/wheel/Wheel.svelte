@@ -7,7 +7,7 @@
 	import type { Chart } from '$lib/astro/types';
 	import { axisLabels, degreeArc, polar, spreadLabels } from './geometry';
 	import {
-		TIMELINE, afterglow, aspectWindow, easeInOutSine, easeOutQuint, pointWindow, progress
+		ASPECT_LINE_OPACITY, TIMELINE, afterglow, aspectWindow, easeInOutSine, easeOutQuint, pointWindow, progress
 	} from './timeline';
 
 	let { chart, t, onskip }: { chart: Chart | null; t: number; onskip?: () => void } = $props();
@@ -127,7 +127,8 @@
 		clearTimeout(leaveTimer);
 		leaveTimer = setTimeout(() => hovered === id && (hovered = null), 160);
 	}
-	const lineOpacity = (ids: string[]) => (hovered === null ? 0.85 : ids.includes(hovered) ? 1 : 0.16);
+	const lineOpacity = (ids: string[]) =>
+		hovered === null ? ASPECT_LINE_OPACITY.rest : ids.includes(hovered) ? ASPECT_LINE_OPACITY.lit : ASPECT_LINE_OPACITY.dimmed;
 
 	// Frame values: a pure function of t once a chart is shown.
 	const T = $derived(chart ? t : 0);

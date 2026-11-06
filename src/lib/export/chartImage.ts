@@ -8,6 +8,7 @@ import { dateEcho } from '$lib/time/dates';
 import type { Chart, Element, Mode } from '$lib/astro/types';
 import { buildTableModel } from '$lib/table/tableModel';
 import { formatOffsetSeconds } from '$lib/time/resolve';
+import { ASPECT_LINE_OPACITY } from '$lib/wheel/timeline';
 import type { ExportMeta } from './aiText';
 
 export const IMAGE_WIDTH = 1200;
@@ -77,6 +78,17 @@ export function resolveCssVars(markup: string, colors: ThemeColors): string {
 	return markup.replace(/var\(--([\w-]+)\)/g, (_, name: string) => colors[name] ?? 'currentColor');
 }
 
+/**
+ * The wheel as the picture shows it: theme colours resolved, set into place, and at rest. A planet under the mouse
+ * (or tapped) at capture time would leave its aspect lines lit and the others dimmed; every aspect line gets the rest
+ * opacity back here, so the picture never depends on hover state or its timers.
+ */
+function placeWheel(markup: string, colors: ThemeColors, x: number, y: number, size: number): string {
+	return resolveCssVars(markup, colors)
+		.replace(/<line\b[^>]*\bclass="[^"]*\baline\b[^"]*"[^>]*>/g, (tag) => tag.replace(/(\s)opacity="[^"]*"/, `$1opacity="${ASPECT_LINE_OPACITY.rest}"`))
+		.replace(/<svg\b[^>]*>/, `<svg x="${x}" y="${y}" width="${size}" height="${size}" viewBox="0 0 1000 1000" overflow="visible">`);
+}
+
 function humanDate(meta: ExportMeta, msg: Messages, locale: Locale): string {
 	const date = dateEcho(meta.date, LOCALE_INFO[locale].intl);
 	return meta.time ? `${date}, ${meta.time} (${formatOffsetSeconds(meta.offsetSeconds)})` : `${date}, ${msg.image.timeUnknown}`;
@@ -113,9 +125,7 @@ export function buildChartSvg(
 	// Wheel (the live SVG from the page, final frame)
 	const wheelTop = 196;
 	const wheelSize = W - pad * 2;
-	const wheel = resolveCssVars(wheelMarkup, colors)
-		.replace(/<svg\b[^>]*>/, `<svg x="${pad}" y="${wheelTop}" width="${wheelSize}" height="${wheelSize}" viewBox="0 0 1000 1000" overflow="visible">`);
-	parts.push(wheel);
+	parts.push(placeWheel(wheelMarkup, colors, pad, wheelTop, wheelSize));
 
 	// Table: positions on the left, aspect staircase continuing each row, elements grid in the empty corner
 	const rows = buildTableModel(chart, m.bodies);
@@ -223,12 +233,7 @@ export function buildInstagramSvg(
 
 	const wheelSize = 940;
 	const wheelTop = 124;
-	parts.push(
-		resolveCssVars(wheelMarkup, colors).replace(
-			/<svg\b[^>]*>/,
-			`<svg x="${(W - wheelSize) / 2}" y="${wheelTop}" width="${wheelSize}" height="${wheelSize}" viewBox="0 0 1000 1000" overflow="visible">`
-		)
-	);
+	parts.push(placeWheel(wheelMarkup, colors, (W - wheelSize) / 2, wheelTop, wheelSize));
 
 	const big3 = chart.points
 		.filter((p) => p.id === 'sun' || p.id === 'moon' || p.id === 'asc')
