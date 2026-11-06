@@ -113,6 +113,13 @@ describe('year-first dates (Japanese, Chinese)', () => {
 	});
 });
 
+describe('full-width digits (Japanese and Chinese input methods)', () => {
+	it('reads them like ordinary digits', () => {
+		expect(maskDateInput('１９９００３１０', 'ymd')).toBe('1990.03.10');
+		expect(maskDateInput('１０．０３．１９９０', 'dmy')).toBe('10.03.1990');
+	});
+});
+
 describe('dateEcho', () => {
 	it('writes the date in words in the visitor\'s language', () => {
 		expect(dateEcho('1990-03-10', 'en-GB')).toBe('10 March 1990');

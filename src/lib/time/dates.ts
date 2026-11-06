@@ -41,12 +41,14 @@ export function formatDateText(iso: string, order: DateOrder): string {
  * Formats what is typed into the date field: dots appear after the first two parts, a separator after one
  * digit pads it ("1." → "01."), and a dot typed right after an automatic one is ignored. With `deleting`,
  * a trailing dot is dropped so Backspace can remove it. Year-first order fills four year digits first.
+ * Full-width digits (Japanese/Chinese input methods) count as ordinary ones.
  */
 export function maskDateInput(raw: string, order: DateOrder, deleting = false): string {
 	const size = order === 'ymd' ? [4, 2, 2] : [2, 2, 4];
 	const parts = ['', '', ''];
 	let i = 0;
-	for (const ch of raw) {
+	// NFKC turns full-width digits and dots from Japanese/Chinese input methods (１９９０．３) into 1990.3.
+	for (const ch of raw.normalize('NFKC')) {
 		if (/\d/.test(ch)) {
 			if (i === 2) {
 				if (parts[2].length < size[2]) parts[2] += ch;
