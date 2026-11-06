@@ -343,7 +343,8 @@
 				{/each}
 			</div>
 			<p class="status" role="status">{picturesFailed ? msg.result.imageError : waiting ? msg.buttons.preparingImage : note}</p>
-			{#if choice.text}<p class="privacy">{msg.share.privacy}</p>{/if}
+			<!-- Always: "Copy link" is in the strip too, and the link always carries the birth data. -->
+			<p class="privacy">{msg.share.privacy}</p>
 		</div>
 	{/if}
 	{#if imageError}<p class="warn">{imageError}</p>{/if}
@@ -404,7 +405,7 @@
 	}
 	.strip svg.line { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 	.strip .icon:disabled, .strip .icon[aria-disabled='true'] { opacity: 0.4; cursor: default; }
-	.strip .icon:disabled:hover, .strip .icon[aria-disabled='true']:hover { color: var(--dim); background: none; }
+	.strip .icon:disabled:hover, .strip .icon[aria-disabled='true']:hover { color: var(--dim); background: none; transform: none; }
 	/* What to share, as the form's "I don't know the birth time" checkbox. */
 	.ticks { display: flex; flex-wrap: wrap; gap: 0.375rem 1.25rem; padding: 0.375rem 0.75rem 0.25rem; }
 	.check { display: flex; align-items: center; gap: 0.5rem; font: 400 0.8125rem var(--sans); color: var(--dim); margin: 0; cursor: pointer; }
