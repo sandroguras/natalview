@@ -2,7 +2,9 @@
 	// A native select: keyboard, screen readers and phone pickers all work out of the box.
 	import { LOCALES, LOCALE_INFO, STORAGE_KEY, type Locale } from '$lib/i18n/locales';
 	import { i18n } from '$lib/i18n/locale.svelte';
-	import { switchHref } from '$lib/i18n/switch';
+	import { carryHash, switchHref } from '$lib/i18n/switch';
+	import { saveDraft } from '$lib/form/draft';
+	import { onScreen } from '$lib/share/current.svelte';
 
 	function choose(e: Event & { currentTarget: HTMLSelectElement }) {
 		const target = e.currentTarget.value as Locale;
@@ -10,7 +12,14 @@
 		try {
 			localStorage.setItem(STORAGE_KEY, target);
 		} catch {}
-		location.assign(switchHref(target, location.hash, location.search));
+		// Take along what is on screen: a chart (its "#…", also for one cast from the form), or the form being
+		// filled in (handed over through sessionStorage; an old "#…" would otherwise reopen the shared chart).
+		let hash = carryHash(location.hash, onScreen.fragment);
+		if (onScreen.mode === 'form') {
+			if (onScreen.form) saveDraft($state.snapshot(onScreen.form), sessionStorage);
+			hash = '';
+		}
+		location.assign(switchHref(target, hash, location.search));
 	}
 </script>
 

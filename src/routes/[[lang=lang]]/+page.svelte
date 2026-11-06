@@ -25,6 +25,9 @@
 	import { i18n } from '$lib/i18n/locale.svelte';
 	import { LOCALE_INFO } from '$lib/i18n/locales';
 	import { countryName } from '$lib/places/countryName';
+	import { onScreen } from '$lib/share/current.svelte';
+	import { shareFragment } from '$lib/share/short';
+	import { takeDraft } from '$lib/form/draft';
 
 	const msg = $derived(i18n.m);
 
@@ -86,7 +89,14 @@
 	onMount(() => {
 		reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 		initEphemeris().catch(() => (engineError = msg.errors.engine));
-		openShared();
+		if (location.hash) openShared();
+		else {
+			// The form typed before switching language comes back here.
+			try {
+				const draft = takeDraft(sessionStorage);
+				if (draft) form = draft;
+			} catch {}
+		}
 		window.addEventListener('hashchange', openShared);
 		return () => {
 			cancelAnimationFrame(raf);
@@ -210,6 +220,13 @@
 		t = 0;
 		raf = requestAnimationFrame(step);
 	}
+
+	// Tell the language switcher what to take along: the chart on screen, or the form being filled in.
+	$effect(() => {
+		onScreen.mode = showResult && chart ? 'chart' : 'form';
+		onScreen.fragment = showResult && share ? shareFragment(share) : null;
+		onScreen.form = form;
+	});
 
 	function finish() {
 		cancelAnimationFrame(raf);
