@@ -19,6 +19,7 @@
 	import { resolveBirthTime } from '$lib/time/resolve';
 	import Footer from '$lib/ui/Footer.svelte';
 	import ThemeToggle from '$lib/ui/ThemeToggle.svelte';
+	import LanguageSwitcher from '$lib/ui/LanguageSwitcher.svelte';
 	import { tableClock, totalDuration } from '$lib/wheel/timeline';
 	import Wheel from '$lib/wheel/Wheel.svelte';
 	import { i18n } from '$lib/i18n/locale.svelte';
@@ -260,7 +261,7 @@
 
 <header class="top">
 	<div class="word"><b>Natal</b><span>.</span></div>
-	<div class="right"><span class="tag">{msg.header.tagline}</span><ThemeToggle /></div>
+	<div class="right"><span class="tag">{msg.header.tagline}</span><LanguageSwitcher /><ThemeToggle /></div>
 </header>
 
 <section class="hero">

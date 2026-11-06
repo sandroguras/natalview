@@ -6,7 +6,7 @@
 	import { chartSummary } from '$lib/content/placements';
 	import { buildAiText, txtFilename, TOPICS, type ExportMeta, type Topic } from '$lib/export/aiText';
 	import type { ShareState } from '$lib/share/link';
-	import { encodeShort, placeSlug } from '$lib/share/short';
+	import { chartUrl, encodeShort, placeSlug } from '$lib/share/short';
 	import { NETWORKS, networkUrl, shareText, type NetworkId } from '$lib/share/social';
 	import { copyText } from '$lib/ui/clipboard';
 	import { siFacebook, siReddit, siTelegram, siThreads, siWhatsapp, siX } from 'simple-icons';
@@ -113,7 +113,7 @@
 					? { kind: 'id', id: share.placeId, slug: placeSlug(share.placeLabel) }
 					: { kind: 'coords', lat: share.lat, lon: share.lon, tz: share.tz }
 		});
-		return `${location.origin}${location.pathname}#${fragment}`;
+		return chartUrl(location.origin, fragment);
 	}
 	async function copyLink() {
 		if (await copyText(buildShareUrl())) flash('link');

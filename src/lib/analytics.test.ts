@@ -3,15 +3,22 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 const vercelTrack = vi.fn();
 vi.mock('@vercel/analytics', () => ({ track: vercelTrack }));
 
-const { track } = await import('./analytics');
+const { track, setAnalyticsLang } = await import('./analytics');
 
 describe('track', () => {
 	beforeEach(() => vercelTrack.mockClear());
 
-	it('forwards the event name and props', () => {
+	it('forwards the event name and props, with the site language', () => {
 		track('cast', { zodiac: 'tropical' });
 		expect(vercelTrack).toHaveBeenCalledTimes(1);
-		expect(vercelTrack).toHaveBeenCalledWith('cast', { zodiac: 'tropical' });
+		expect(vercelTrack).toHaveBeenCalledWith('cast', { zodiac: 'tropical', lang: 'en' });
+	});
+
+	it('tags events with the language the page is in', () => {
+		setAnalyticsLang('ru');
+		track('copy_ai');
+		expect(vercelTrack).toHaveBeenCalledWith('copy_ai', { lang: 'ru' });
+		setAnalyticsLang('en');
 	});
 
 	it('refuses props that look like a birth date', () => {

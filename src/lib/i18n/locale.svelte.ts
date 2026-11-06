@@ -1,3 +1,4 @@
+import { setAnalyticsLang } from '$lib/analytics';
 import textsEn from '$lib/content/texts/en.json';
 import type { PlacementTexts } from '$lib/content/placements';
 import en from './messages/en';
@@ -14,4 +15,5 @@ export function setLocale(locale: Locale, messages: Messages, texts: PlacementTe
 	i18n.locale = locale;
 	i18n.m = messages;
 	i18n.texts = texts;
+	setAnalyticsLang(locale);
 }

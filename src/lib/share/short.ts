@@ -105,3 +105,6 @@ export function parseShort(fragment: string): ShortLink | null {
 	}
 	return link;
 }
+
+/** The full link to a chart. Always the root, never /ru/ or /ja/: whoever opens it sees their own language. */
+export const chartUrl = (origin: string, fragment: string) => `${origin}/#${fragment}`;
