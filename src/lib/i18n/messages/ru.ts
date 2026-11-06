@@ -1,0 +1,221 @@
+import type { Messages } from '../index';
+
+/** Key paths that are rightly identical to English in this language (e.g. a planet name). */
+export const sameAsEnglish: string[] = [];
+
+const plural = new Intl.PluralRules('ru');
+
+/** Picks the word form for a number: 1 точка, 2 точки, 5 точек. */
+const forms = (n: number, f: { one: string; few: string; many: string; other: string }) => {
+	const k = plural.select(n);
+	return k === 'one' || k === 'few' || k === 'many' ? f[k] : f.other;
+};
+
+/** "в" + sign in the prepositional case, from the nominative name in `signs`. */
+const IN_SIGN: Record<string, string> = {
+	Овен: 'в Овне', Телец: 'в Тельце', Близнецы: 'в Близнецах', Рак: 'в Раке', Лев: 'во Льве', Дева: 'в Деве',
+	Весы: 'в Весах', Скорпион: 'в Скорпионе', Стрелец: 'в Стрельце', Козерог: 'в Козероге', Водолей: 'в Водолее', Рыбы: 'в Рыбах'
+};
+
+/** "Солнце в Близнецах"; a dash form when the sign is not one we know the case of. */
+const inSign = (body: string, sign: string) => (IN_SIGN[sign] ? `${body} ${IN_SIGN[sign]}` : `${body} — ${sign}`);
+
+const ru: Messages = {
+	head: {
+		title: 'Natal: точная натальная карта онлайн, бесплатно и для ИИ',
+		description: 'Твоя точная натальная карта бесплатно и без регистрации. Читай её здесь или передай своему ИИ.'
+	},
+	hero: {
+		titleBefore: 'Небо',
+		titleAccent: 'в миг',
+		titleAfter: 'твоего рождения.',
+		lede: 'Твоя точная карта: читай её здесь или передай своему ИИ.'
+	},
+	header: {
+		tagline: 'Бесплатно. Без регистрации. Открытый код.',
+		themeToggle: 'Переключить светлую или тёмную тему',
+		light: 'Светлая',
+		dark: 'Тёмная',
+		language: 'Язык'
+	},
+	form: {
+		date: 'Дата',
+		dateFormatHint: 'ДД.ММ.ГГГГ',
+		datePlaceholder: 'ДД.ММ.ГГГГ',
+		noSuchDate: 'Такой даты нет',
+		calendar: 'Выбрать дату в календаре',
+		calendarTitle: 'Выбор в календаре',
+		time: 'Время',
+		unknownTime: 'Я не знаю время рождения',
+		future: 'Эта дата ещё не наступила. Введи дату рождения не позже сегодняшней.',
+		tooEarly: 'Мы строим карты для тех, кто родился в 1900 году или позже.',
+		offsetLabel: 'Смещение от UTC',
+		offsetSave: 'сохранить',
+		offsetEdit: 'изменить',
+		offsetReset: 'сбросить',
+		offsetFormatError: 'Используй формат вроде +04:00 или -05:30.',
+		offsetSetByYou: 'задано тобой',
+		offsetLmt: 'местное среднее время',
+		offsetDst: 'летнее время',
+		pre1970: 'Для рождений до 1970 года проверь смещение от UTC',
+		lmtNote: 'До появления часовых поясов часы шли по солнцу. Для этого места мы используем местное среднее время.',
+		limitedTesting: 'Этот год проверен не так подробно. Но положения должны быть точными.',
+		overlap: (tz: string) => `В часовом поясе ${tz} это время наступало дважды, потому что часы переводили назад. Какое из двух?`,
+		overlapFirst: (offset: string) => `Первое (${offset})`,
+		overlapSecond: (offset: string) => `Второе (${offset})`,
+		gap: 'Здесь часы перевели вперёд, поэтому такого времени не было.',
+		gapUse: (time: string) => `Указать ${time}`,
+		outOfRange: 'Мы можем рассчитать карты для рождений с 1800 по 2399 год.',
+		settings: 'Настройки',
+		zodiac: 'Зодиак',
+		tropical: 'Тропический',
+		sidereal: 'Сидерический (Лахири)',
+		houses: 'Дома',
+		houseSystems: {
+			placidus: 'Плацидус', 'whole-sign': 'Целые знаки', koch: 'Кох', equal: 'Равные',
+			porphyry: 'Порфирий', regiomontanus: 'Региомонтан', campanus: 'Кампанус'
+		},
+		node: 'Лунный узел',
+		meanNode: 'Средний узел',
+		trueNode: 'Истинный узел',
+		cast: 'Построить карту',
+		privacy: 'Расчёт идёт в твоём браузере. На сервере ничего не хранится.'
+	},
+	place: {
+		label: 'Место рождения',
+		placeholder: 'Город, например Казань или Ленинград',
+		formerly: (name: string) => `ранее ${name}`,
+		also: (name: string) => `также ${name}`,
+		noMatch: 'Ничего не найдено. Попробуй другое написание или введи координаты.',
+		useCoordinates: 'Ввести координаты',
+		useCity: 'Искать по городу',
+		latitude: 'Широта',
+		latitudePlaceholder: 'Широта, например 38.72',
+		longitude: 'Долгота',
+		longitudePlaceholder: 'Долгота, например -9.14',
+		timeZone: 'Часовой пояс',
+		useThese: 'Применить',
+		loadError: 'Не удалось загрузить список мест. Проверь подключение или введи координаты.',
+		rangeError: 'Широта должна быть от −90 до 90, долгота — от −180 до 180.'
+	},
+	blocker: {
+		date: 'Введи дату рождения.',
+		time: 'Введи время рождения или отметь «Я не знаю время рождения».',
+		place: 'Выбери место рождения из подсказок.'
+	},
+	errors: {
+		engine: 'Модуль расчёта не загрузился. Перезагрузи страницу.',
+		linkPlace: 'Не удалось найти место из этой ссылки. Введи данные ниже.',
+		timeZone: 'Не удалось определить часовой пояс для этого места. Попробуй ввести смещение от UTC вручную.',
+		calculation: 'При расчёте карты что-то пошло не так. Попробуй ещё раз.'
+	},
+	result: {
+		sun: 'Солнце',
+		moon: 'Луна',
+		rising: 'Асцендент',
+		sharedChart: 'Карта по ссылке',
+		mismatch: 'Похоже, с этим расчётом что-то не так',
+		polarHouses: 'Так далеко от экватора система Плацидуса не работает, поэтому показаны дома по Порфирию.',
+		unknownTime: 'Время рождения неизвестно: Луна может быть смещена до 7°, а дома и Асцендент скрыты.',
+		readingFocus: 'Тема разбора',
+		imageError: 'Не удалось создать картинку. Попробуй текстовый файл.'
+	},
+	buttons: {
+		copyAi: 'Копировать для ChatGPT',
+		copyAiSub: 'карта + готовый запрос',
+		copiedAi: 'Скопировано. Вставь в чат с ИИ',
+		download: 'Скачать',
+		preparingImage: 'Готовим картинку…',
+		share: 'Поделиться',
+		copyLink: 'Копировать ссылку',
+		copied: 'Скопировано',
+		deep: 'Глубокий разбор, прогноз на год, совместимость',
+		makeOwn: 'Построить свою карту',
+		editDetails: 'Изменить данные',
+		gotIt: 'Понятно'
+	},
+	download: {
+		image: 'Картинка',
+		imageSub: 'JPG · круг и таблица',
+		text: 'Текст для ИИ',
+		textSub: '.txt · карта и запрос'
+	},
+	share: {
+		on: (network: string) => `Поделиться в ${network}`,
+		moreApps: 'Другие приложения',
+		privacy: 'Любой, у кого есть ссылка, увидит эти данные рождения.',
+		nativeTitle: 'Моя натальная карта',
+		post: (sun: string, moon: string, rising?: string) =>
+			`Моя натальная карта: ${inSign('Солнце', sun)}, ${inSign('Луна', moon)}${rising ? `, ${inSign('асцендент', rising)}` : ''}.`
+	},
+	deep: {
+		title: 'Глубокий разбор',
+		body: 'Скоро. Мы проверяем, нужно ли это людям. Деньги не списаны.',
+		hint: 'А пока кнопка «Копировать для ChatGPT» даст твоему ИИ всё нужное для полного разбора.'
+	},
+	headings: {
+		chartData: 'Данные карты',
+		toTable: 'Перейти к таблице данных карты'
+	},
+	table: {
+		calculating: 'считаем…',
+		counts: (points: number, aspects: number) =>
+			`${points} ${forms(points, { one: 'точка', few: 'точки', many: 'точек', other: 'точки' })} · ${aspects} ${forms(aspects, { one: 'аспект', few: 'аспекта', many: 'аспектов', other: 'аспекта' })}`,
+		hint: 'Нажми на название планеты, чтобы прочитать короткое пояснение.',
+		inSign,
+		aspectTitle: (aspect: string, orb: string, applying: boolean) => `${aspect}, орбис ${orb}°, ${applying ? 'сходится' : 'расходится'}`,
+		applyingShort: 'с',
+		separatingShort: 'р',
+		elementsLabel: 'Стихии и кресты',
+		elements: { fire: 'ОГН', air: 'ВОЗ', earth: 'ЗЕМ', water: 'ВОД' },
+		modes: { cardinal: 'КАРД', fixed: 'ФИКС', mutable: 'МУТ' }
+	},
+	wheel: {
+		label: 'Круг натальной карты',
+		skipLabel: 'Круг натальной карты. Нажми, чтобы пропустить анимацию.'
+	},
+	image: {
+		title: 'Натальная карта',
+		chartData: 'Данные карты',
+		timeUnknown: 'время неизвестно',
+		footer: 'Рассчитано с помощью Swiss Ephemeris  ·  project-webway.vercel.app'
+	},
+	footer: {
+		source: 'Открытый код (AGPL-3.0)',
+		engine: 'Рассчитано с помощью Swiss Ephemeris',
+		places: 'Места: GeoNames (CC BY 4.0)',
+		purpose: 'Для развлечения и самопознания'
+	},
+	ai: {
+		intro: [
+			'Ты вдумчивый и опытный астролог. Прочитай натальную карту ниже и',
+			'объясни её простым, тёплым языком для человека, который не знаком с астрологией.'
+		],
+		focus: (topic: string) => `Тема разбора: ${topic}.`,
+		guidelinesTitle: 'Правила:',
+		guidelines: [
+			'- Относись к астрологии как к инструменту самопознания, а не как к предсказанию судьбы.',
+			'- Никаких медицинских, юридических или финансовых советов. Никаких предсказаний смерти, болезней или катастроф.',
+			'- Начни с общей картины (Солнце, Луна, Асцендент), затем перейди к самым сильным темам.',
+			'- Указывай конкретные положения, на которых основан каждый вывод.',
+			'- В конце предложи мне задать уточняющие вопросы.'
+		],
+		unknownTime: 'Время рождения неизвестно: не учитывай дома, Асцендент и MC.',
+		answerIn: 'Отвечай на русском языке.'
+	},
+	topics: {
+		personality: 'Личность',
+		love: 'Любовь и отношения',
+		work: 'Работа и призвание',
+		year: 'Ближайший год'
+	},
+	signs: ['Овен', 'Телец', 'Близнецы', 'Рак', 'Лев', 'Дева', 'Весы', 'Скорпион', 'Стрелец', 'Козерог', 'Водолей', 'Рыбы'],
+	bodies: {
+		sun: 'Солнце', moon: 'Луна', mercury: 'Меркурий', venus: 'Венера', mars: 'Марс', jupiter: 'Юпитер', saturn: 'Сатурн',
+		uranus: 'Уран', neptune: 'Нептун', pluto: 'Плутон', node: 'Узел', lilith: 'Лилит', chiron: 'Хирон',
+		fortune: 'Фортуна', vertex: 'Вертекс', asc: 'ASC', mc: 'MC'
+	},
+	aspects: { conjunction: 'соединение', sextile: 'секстиль', square: 'квадрат', trine: 'трин', opposition: 'оппозиция' }
+};
+
+export default ru;

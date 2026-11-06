@@ -1,0 +1,203 @@
+import type { Messages } from '../index';
+
+/** Key paths that are rightly identical to English in this language (e.g. a planet name). */
+export const sameAsEnglish: string[] = [];
+
+const ja: Messages = {
+	head: {
+		title: 'Natal：無料で正確なホロスコープ（ネイタルチャート）、AIにそのまま渡せる',
+		description: '登録不要・無料で、あなたの正確なホロスコープ（ネイタルチャート）を作成。ここで読むことも、あなたのAIに渡すこともできます。'
+	},
+	hero: {
+		titleBefore: '空、',
+		titleAccent: 'その瞬間',
+		titleAfter: 'あなたは生まれた。',
+		lede: 'あなたの正確なチャート。ここで読むことも、あなたのAIに渡すこともできます。'
+	},
+	header: {
+		tagline: '無料。登録不要。オープンソース。',
+		themeToggle: 'ライトモードとダークモードを切り替える',
+		light: 'ライト',
+		dark: 'ダーク',
+		language: '言語'
+	},
+	form: {
+		date: '日付',
+		dateFormatHint: 'YYYY.MM.DD',
+		datePlaceholder: 'YYYY.MM.DD',
+		noSuchDate: 'その日付は存在しません',
+		calendar: 'カレンダーから日付を選ぶ',
+		calendarTitle: 'カレンダーから選ぶ',
+		time: '時刻',
+		unknownTime: '出生時刻がわからない',
+		future: '未来の日付です。今日までの生年月日を入力してください。',
+		tooEarly: '1900年以降に生まれた方のチャートを計算できます。',
+		offsetLabel: 'UTCとの時差',
+		offsetSave: '保存',
+		offsetEdit: '編集',
+		offsetReset: 'リセット',
+		offsetFormatError: '+04:00 や -05:30 のような形式で入力してください。',
+		offsetSetByYou: '手動で設定',
+		offsetLmt: '地方平均時',
+		offsetDst: '夏時間',
+		pre1970: '1970年より前に生まれた場合は、UTCとの時差を確認してください',
+		lmtNote: '標準時が定められる前、時計は太陽に合わせていました。この場所では地方平均時を使います。',
+		limitedTesting: 'この年は十分にテストされていませんが、天体の位置は正確なはずです。',
+		overlap: (tz: string) => `${tz}では時計が戻されたため、この時刻は2回ありました。どちらですか？`,
+		overlapFirst: (offset: string) => `1回目（${offset}）`,
+		overlapSecond: (offset: string) => `2回目（${offset}）`,
+		gap: 'この地域では時計が進められたため、この時刻は存在しませんでした。',
+		gapUse: (time: string) => `${time}を使う`,
+		outOfRange: '計算できるのは1800年から2399年までの出生です。',
+		settings: '設定',
+		zodiac: '黄道帯',
+		tropical: 'トロピカル',
+		sidereal: 'サイデリアル（ラヒリ）',
+		houses: 'ハウス',
+		houseSystems: {
+			placidus: 'プラシーダス', 'whole-sign': 'ホールサイン', koch: 'コッホ', equal: 'イコール',
+			porphyry: 'ポルフィリー', regiomontanus: 'レギオモンタナス', campanus: 'キャンパナス'
+		},
+		node: '月のノード',
+		meanNode: 'ミーンノード',
+		trueNode: 'トゥルーノード',
+		cast: 'チャートを作成',
+		privacy: 'ブラウザ内で計算され、サーバーには何も保存されません。'
+	},
+	place: {
+		label: '出生地',
+		placeholder: '都市名（例：東京、大阪）',
+		formerly: (name: string) => `旧称：${name}`,
+		also: (name: string) => `別名：${name}`,
+		noMatch: '見つかりませんでした。別の表記を試すか、座標を入力してください。',
+		useCoordinates: '座標で入力する',
+		useCity: '都市名で検索する',
+		latitude: '緯度',
+		latitudePlaceholder: '緯度（例：35.68）',
+		longitude: '経度',
+		longitudePlaceholder: '経度（例：139.69）',
+		timeZone: 'タイムゾーン',
+		useThese: 'この座標を使う',
+		loadError: '地名を読み込めませんでした。接続を確認するか、座標を入力してください。',
+		rangeError: '緯度は −90 から 90、経度は −180 から 180 の範囲で入力してください。'
+	},
+	blocker: {
+		date: '生年月日を入力してください。',
+		time: '出生時刻を入力するか、「出生時刻がわからない」にチェックを入れてください。',
+		place: '候補の中から出生地を選んでください。'
+	},
+	errors: {
+		engine: '計算エンジンを読み込めませんでした。ページを再読み込みしてください。',
+		linkPlace: 'このリンクから場所を見つけられませんでした。下に詳細を入力してください。',
+		timeZone: 'この場所のタイムゾーンを特定できませんでした。UTCとの時差を手動で入力してみてください。',
+		calculation: 'チャートの計算中に問題が発生しました。もう一度お試しください。'
+	},
+	result: {
+		sun: '太陽',
+		moon: '月',
+		rising: 'アセンダント',
+		sharedChart: '共有されたチャート',
+		mismatch: 'この計算結果には問題があるようです',
+		polarHouses: '赤道からこれほど離れた場所ではプラシーダスが定義できないため、ポルフィリーのハウスを表示しています。',
+		unknownTime: '出生時刻が不明です。月の位置は最大7°ずれる可能性があり、ハウスとアセンダントは表示されません。',
+		readingFocus: 'リーディングのテーマ',
+		imageError: '画像を作成できませんでした。テキストファイルをお試しください。'
+	},
+	buttons: {
+		copyAi: 'ChatGPT用にコピー',
+		copyAiSub: 'チャート＋プロンプト付き',
+		copiedAi: 'コピーしました。AIチャットに貼り付けてください',
+		download: 'ダウンロード',
+		preparingImage: '画像を準備中…',
+		share: '共有',
+		copyLink: 'リンクをコピー',
+		copied: 'コピーしました',
+		deep: '詳しいリーディング、年運、相性',
+		makeOwn: '自分のチャートを作る',
+		editDetails: '入力内容を編集',
+		gotIt: 'OK'
+	},
+	download: {
+		image: '画像',
+		imageSub: 'JPG · ホイールと表',
+		text: 'AI用テキスト',
+		textSub: '.txt · チャートとプロンプト'
+	},
+	share: {
+		on: (network: string) => `${network}で共有`,
+		moreApps: 'その他のアプリ',
+		privacy: 'リンクを知っている人は誰でも、この出生データを見ることができます。',
+		nativeTitle: '私のホロスコープ',
+		post: (sun: string, moon: string, rising?: string) =>
+			`私のホロスコープ：太陽は${sun}、月は${moon}${rising ? `、アセンダントは${rising}` : ''}。`
+	},
+	deep: {
+		title: '詳しいリーディング',
+		body: '近日公開予定です。ニーズがあるかどうかを確かめているところです。料金は一切発生していません。',
+		hint: 'それまでは、「ChatGPT用にコピー」で、あなたのAIが本格的なリーディングに必要な情報をすべて受け取れます。'
+	},
+	headings: {
+		chartData: 'チャートデータ',
+		toTable: 'チャートデータの表へ移動'
+	},
+	table: {
+		calculating: '計算中…',
+		counts: (points: number, aspects: number) => `ポイント ${points} · アスペクト ${aspects}`,
+		hint: '天体名をタップすると、短い解説が表示されます。',
+		inSign: (body: string, sign: string) => `${sign}の${body}`,
+		aspectTitle: (aspect: string, orb: string, applying: boolean) => `${aspect}、オーブ ${orb}°、${applying ? 'アプライ（接近中）' : 'セパレート（分離中）'}`,
+		applyingShort: '近',
+		separatingShort: '離',
+		elementsLabel: 'エレメントとクオリティ',
+		elements: { fire: '火', air: '風', earth: '地', water: '水' },
+		modes: { cardinal: '活動', fixed: '不動', mutable: '柔軟' }
+	},
+	wheel: {
+		label: 'ホロスコープのホイール',
+		skipLabel: 'ホロスコープのホイール。押すとアニメーションをスキップします。'
+	},
+	image: {
+		title: 'ホロスコープ',
+		chartData: 'チャートデータ',
+		timeUnknown: '時刻不明',
+		footer: 'Swiss Ephemeris で計算  ·  project-webway.vercel.app'
+	},
+	footer: {
+		source: 'オープンソース（AGPL-3.0）',
+		engine: 'Swiss Ephemeris で計算',
+		places: '地名データ：GeoNames（CC BY 4.0）',
+		purpose: '娯楽と自分を見つめるためのものです'
+	},
+	ai: {
+		intro: [
+			'あなたは思慮深く経験豊かな占星術師です。以下のネイタルチャートを読み解き、',
+			'占星術の知識がまったくない人にも分かるよう、平易で温かい言葉で説明してください。'
+		],
+		focus: (topic: string) => `テーマ：${topic}。`,
+		guidelinesTitle: 'ガイドライン：',
+		guidelines: [
+			'- 占星術は運命の予言ではなく、自分を見つめるための道具として扱ってください。',
+			'- 医療・法律・金銭に関する助言はしないでください。死や病気、災害の予言もしないでください。',
+			'- まず全体像（太陽、月、アセンダント）から始め、次に最も強く表れているテーマを取り上げてください。',
+			'- それぞれの指摘について、根拠となる具体的な配置を挙げてください。',
+			'- 最後に、追加の質問をするよう私に促してください。'
+		],
+		unknownTime: '出生時刻は不明です。ハウス、アセンダント、MCは無視してください。',
+		answerIn: '日本語で回答してください。'
+	},
+	topics: {
+		personality: '性格',
+		love: '恋愛と人間関係',
+		work: '仕事と使命',
+		year: 'これからの1年'
+	},
+	signs: ['牡羊座', '牡牛座', '双子座', '蟹座', '獅子座', '乙女座', '天秤座', '蠍座', '射手座', '山羊座', '水瓶座', '魚座'],
+	bodies: {
+		sun: '太陽', moon: '月', mercury: '水星', venus: '金星', mars: '火星', jupiter: '木星', saturn: '土星',
+		uranus: '天王星', neptune: '海王星', pluto: '冥王星', node: 'ノード', lilith: 'リリス', chiron: 'キロン',
+		fortune: 'フォーチュン', vertex: 'バーテックス', asc: 'ASC', mc: 'MC'
+	},
+	aspects: { conjunction: 'コンジャンクション', sextile: 'セクスタイル', square: 'スクエア', trine: 'トライン', opposition: 'オポジション' }
+};
+
+export default ja;

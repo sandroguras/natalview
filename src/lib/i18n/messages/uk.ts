@@ -1,0 +1,229 @@
+import type { Messages } from '../index';
+
+/** Key paths that are rightly identical to English in this language (e.g. a planet name). */
+export const sameAsEnglish: string[] = [];
+
+const plural = new Intl.PluralRules('uk');
+
+/** Picks the word form for a number: 1 точка, 2 точки, 5 точок. */
+const forms = (n: number, f: { one: string; few: string; many: string; other: string }) => {
+	const k = plural.select(n);
+	return k === 'one' || k === 'few' || k === 'many' ? f[k] : f.other;
+};
+
+/** Sign in the locative case, from the nominative name in `signs`. */
+const LOCATIVE: Record<string, string> = {
+	Овен: 'Овні', Телець: 'Тельці', Близнюки: 'Близнюках', Рак: 'Раку', Лев: 'Леві', Діва: 'Діві',
+	Терези: 'Терезах', Скорпіон: 'Скорпіоні', Стрілець: 'Стрільці', Козеріг: 'Козерозі', Водолій: 'Водолії', Риби: 'Рибах'
+};
+
+/** «в» or «у» by the sounds around it (Сонце в Близнюках, Місяць у Тельці, у Водолії). */
+const prep = (before: string, word: string) => {
+	if (/^[аеєиіїоуюяaeiou]/i.test(word)) return 'в';
+	if (/^[вфу]/i.test(word)) return 'у';
+	return /[аеєиіїоуюяaeiou]$/i.test(before) ? 'в' : 'у';
+};
+
+/** "Сонце в Близнюках"; a dash form when the sign is not one we know the case of. */
+const inSign = (body: string, sign: string) =>
+	LOCATIVE[sign] ? `${body} ${prep(body, LOCATIVE[sign])} ${LOCATIVE[sign]}` : `${body} — ${sign}`;
+
+const uk: Messages = {
+	head: {
+		title: 'Natal: точна натальна карта онлайн, безкоштовно й для ШІ',
+		description: 'Твоя точна натальна карта безкоштовно й без реєстрації. Читай її тут або передай своєму ШІ.'
+	},
+	hero: {
+		titleBefore: 'Небо',
+		titleAccent: 'в мить',
+		titleAfter: 'твого народження.',
+		lede: 'Твоя точна карта: читай її тут або передай своєму ШІ.'
+	},
+	header: {
+		tagline: 'Безкоштовно. Без реєстрації. Відкритий код.',
+		themeToggle: 'Перемкнути світлу або темну тему',
+		light: 'Світла',
+		dark: 'Темна',
+		language: 'Мова'
+	},
+	form: {
+		date: 'Дата',
+		dateFormatHint: 'ДД.ММ.РРРР',
+		datePlaceholder: 'ДД.ММ.РРРР',
+		noSuchDate: 'Такої дати немає',
+		calendar: 'Вибрати дату в календарі',
+		calendarTitle: 'Вибір у календарі',
+		time: 'Час',
+		unknownTime: 'Я не знаю часу народження',
+		future: 'Ця дата ще не настала. Введи дату народження не пізніше за сьогодні.',
+		tooEarly: 'Ми будуємо карти для тих, хто народився в 1900 році або пізніше.',
+		offsetLabel: 'Зсув від UTC',
+		offsetSave: 'зберегти',
+		offsetEdit: 'змінити',
+		offsetReset: 'скинути',
+		offsetFormatError: 'Використовуй формат на кшталт +04:00 або -05:30.',
+		offsetSetByYou: 'задано тобою',
+		offsetLmt: 'місцевий середній час',
+		offsetDst: 'літній час',
+		pre1970: 'Для народжень до 1970 року перевір зсув від UTC',
+		lmtNote: 'До появи часових поясів годинники йшли за сонцем. Для цього місця ми використовуємо місцевий середній час.',
+		limitedTesting: 'Цей рік перевірено не так ретельно. Проте положення мають бути точними.',
+		overlap: (tz: string) => `У часовому поясі ${tz} цей час наставав двічі, бо годинники переводили назад. Який із двох?`,
+		overlapFirst: (offset: string) => `Перший (${offset})`,
+		overlapSecond: (offset: string) => `Другий (${offset})`,
+		gap: 'Тут годинники перевели вперед, тож такого часу не було.',
+		gapUse: (time: string) => `Вказати ${time}`,
+		outOfRange: 'Ми можемо розрахувати карти для народжень з 1800 до 2399 року.',
+		settings: 'Налаштування',
+		zodiac: 'Зодіак',
+		tropical: 'Тропічний',
+		sidereal: 'Сидеричний (Лахірі)',
+		houses: 'Доми',
+		houseSystems: {
+			placidus: 'Плацидус', 'whole-sign': 'Цілі знаки', koch: 'Кох', equal: 'Рівні',
+			porphyry: 'Порфирій', regiomontanus: 'Регіомонтан', campanus: 'Кампанус'
+		},
+		node: 'Місячний вузол',
+		meanNode: 'Середній вузол',
+		trueNode: 'Істинний вузол',
+		cast: 'Побудувати карту',
+		privacy: 'Розрахунок відбувається у твоєму браузері. На сервері нічого не зберігається.'
+	},
+	place: {
+		label: 'Місце народження',
+		placeholder: 'Місто, наприклад Львів або Дніпропетровськ',
+		formerly: (name: string) => `раніше ${name}`,
+		also: (name: string) => `також ${name}`,
+		noMatch: 'Нічого не знайдено. Спробуй інше написання або введи координати.',
+		useCoordinates: 'Ввести координати',
+		useCity: 'Шукати за містом',
+		latitude: 'Широта',
+		latitudePlaceholder: 'Широта, наприклад 38.72',
+		longitude: 'Довгота',
+		longitudePlaceholder: 'Довгота, наприклад -9.14',
+		timeZone: 'Часовий пояс',
+		useThese: 'Застосувати',
+		loadError: 'Не вдалося завантажити список місць. Перевір з’єднання або введи координати.',
+		rangeError: 'Широта має бути від −90 до 90, довгота — від −180 до 180.'
+	},
+	blocker: {
+		date: 'Введи дату народження.',
+		time: 'Введи час народження або познач «Я не знаю часу народження».',
+		place: 'Вибери місце народження з підказок.'
+	},
+	errors: {
+		engine: 'Модуль розрахунку не завантажився. Перезавантаж сторінку.',
+		linkPlace: 'Не вдалося знайти місце з цього посилання. Введи дані нижче.',
+		timeZone: 'Не вдалося визначити часовий пояс для цього місця. Спробуй ввести зсув від UTC вручну.',
+		calculation: 'Під час розрахунку карти щось пішло не так. Спробуй ще раз.'
+	},
+	result: {
+		sun: 'Сонце',
+		moon: 'Місяць',
+		rising: 'Асцендент',
+		sharedChart: 'Карта за посиланням',
+		mismatch: 'Схоже, з цим розрахунком щось не так',
+		polarHouses: 'Так далеко від екватора система Плацидуса не працює, тому показано доми за Порфирієм.',
+		unknownTime: 'Час народження невідомий: Місяць може бути зміщений до 7°, а доми й Асцендент приховано.',
+		readingFocus: 'Тема розбору',
+		imageError: 'Не вдалося створити зображення. Спробуй текстовий файл.'
+	},
+	buttons: {
+		copyAi: 'Копіювати для ChatGPT',
+		copyAiSub: 'карта + готовий запит',
+		copiedAi: 'Скопійовано. Встав у чат зі ШІ',
+		download: 'Завантажити',
+		preparingImage: 'Готуємо зображення…',
+		share: 'Поділитися',
+		copyLink: 'Копіювати посилання',
+		copied: 'Скопійовано',
+		deep: 'Глибокий розбір, прогноз на рік, сумісність',
+		makeOwn: 'Побудувати свою карту',
+		editDetails: 'Змінити дані',
+		gotIt: 'Зрозуміло'
+	},
+	download: {
+		image: 'Зображення',
+		imageSub: 'JPG · коло й таблиця',
+		text: 'Текст для ШІ',
+		textSub: '.txt · карта й запит'
+	},
+	share: {
+		on: (network: string) => `Поділитися в ${network}`,
+		moreApps: 'Інші застосунки',
+		privacy: 'Будь-хто з посиланням побачить ці дані народження.',
+		nativeTitle: 'Моя натальна карта',
+		post: (sun: string, moon: string, rising?: string) =>
+			`Моя натальна карта: ${inSign('Сонце', sun)}, ${inSign('Місяць', moon)}${rising ? `, ${inSign('асцендент', rising)}` : ''}.`
+	},
+	deep: {
+		title: 'Глибокий розбір',
+		body: 'Незабаром. Ми перевіряємо, чи це потрібно людям. Гроші не списано.',
+		hint: 'А поки що кнопка «Копіювати для ChatGPT» дасть твоєму ШІ все потрібне для повного розбору.'
+	},
+	headings: {
+		chartData: 'Дані карти',
+		toTable: 'Перейти до таблиці даних карти'
+	},
+	table: {
+		calculating: 'рахуємо…',
+		counts: (points: number, aspects: number) =>
+			`${points} ${forms(points, { one: 'точка', few: 'точки', many: 'точок', other: 'точки' })} · ${aspects} ${forms(aspects, { one: 'аспект', few: 'аспекти', many: 'аспектів', other: 'аспекту' })}`,
+		hint: 'Торкнися назви планети, щоб прочитати коротке пояснення.',
+		inSign,
+		aspectTitle: (aspect: string, orb: string, applying: boolean) => `${aspect}, орбіс ${orb}°, ${applying ? 'сходиться' : 'розходиться'}`,
+		applyingShort: 'с',
+		separatingShort: 'р',
+		elementsLabel: 'Стихії та хрести',
+		elements: { fire: 'ВОГ', air: 'ПОВ', earth: 'ЗЕМ', water: 'ВОД' },
+		modes: { cardinal: 'КАРД', fixed: 'ФІКС', mutable: 'МУТ' }
+	},
+	wheel: {
+		label: 'Коло натальної карти',
+		skipLabel: 'Коло натальної карти. Натисни, щоб пропустити анімацію.'
+	},
+	image: {
+		title: 'Натальна карта',
+		chartData: 'Дані карти',
+		timeUnknown: 'час невідомий',
+		footer: 'Розраховано за допомогою Swiss Ephemeris  ·  project-webway.vercel.app'
+	},
+	footer: {
+		source: 'Відкритий код (AGPL-3.0)',
+		engine: 'Розраховано за допомогою Swiss Ephemeris',
+		places: 'Місця: GeoNames (CC BY 4.0)',
+		purpose: 'Для розваги та самопізнання'
+	},
+	ai: {
+		intro: [
+			'Ти уважний і досвідчений астролог. Прочитай натальну карту нижче й',
+			'поясни її простою, теплою мовою для людини, яка не знається на астрології.'
+		],
+		focus: (topic: string) => `Тема розбору: ${topic}.`,
+		guidelinesTitle: 'Правила:',
+		guidelines: [
+			'- Сприймай астрологію як інструмент самопізнання, а не як передбачення долі.',
+			'- Жодних медичних, юридичних чи фінансових порад. Жодних передбачень смерті, хвороб чи катастроф.',
+			'- Почни із загальної картини (Сонце, Місяць, Асцендент), потім перейди до найсильніших тем.',
+			'- Вказуй конкретні положення, на яких ґрунтується кожен висновок.',
+			'- Наприкінці запропонуй мені поставити уточнювальні запитання.'
+		],
+		unknownTime: 'Час народження невідомий: не враховуй доми, Асцендент і MC.',
+		answerIn: 'Відповідай українською мовою.'
+	},
+	topics: {
+		personality: 'Особистість',
+		love: 'Кохання та стосунки',
+		work: 'Робота та покликання',
+		year: 'Найближчий рік'
+	},
+	signs: ['Овен', 'Телець', 'Близнюки', 'Рак', 'Лев', 'Діва', 'Терези', 'Скорпіон', 'Стрілець', 'Козеріг', 'Водолій', 'Риби'],
+	bodies: {
+		sun: 'Сонце', moon: 'Місяць', mercury: 'Меркурій', venus: 'Венера', mars: 'Марс', jupiter: 'Юпітер', saturn: 'Сатурн',
+		uranus: 'Уран', neptune: 'Нептун', pluto: 'Плутон', node: 'Вузол', lilith: 'Ліліт', chiron: 'Хірон',
+		fortune: 'Фортуна', vertex: 'Вертекс', asc: 'ASC', mc: 'MC'
+	},
+	aspects: { conjunction: 'з’єднання', sextile: 'секстиль', square: 'квадрат', trine: 'тригон', opposition: 'опозиція' }
+};
+
+export default uk;

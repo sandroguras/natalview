@@ -1,0 +1,203 @@
+import type { Messages } from '../index';
+
+/** Key paths that are rightly identical to English in this language (e.g. a planet name). */
+export const sameAsEnglish: string[] = [];
+
+const zh: Messages = {
+	head: {
+		title: 'Natal：免费精准的本命星盘，专为 AI 打造',
+		description: '免费、无需注册，精准排出你的本命星盘。可以在这里直接解读，也可以交给你自己的 AI。'
+	},
+	hero: {
+		titleBefore: '天空，',
+		titleAccent: '那一刻',
+		titleAfter: '你来到世上。',
+		lede: '你的精准星盘，可以在这里解读，也可以交给你自己的 AI。'
+	},
+	header: {
+		tagline: '免费。无需注册。开源。',
+		themeToggle: '切换浅色或深色模式',
+		light: '浅色',
+		dark: '深色',
+		language: '语言'
+	},
+	form: {
+		date: '日期',
+		dateFormatHint: 'YYYY.MM.DD',
+		datePlaceholder: 'YYYY.MM.DD',
+		noSuchDate: '没有这个日期',
+		calendar: '从日历中选择日期',
+		calendarTitle: '从日历中选择',
+		time: '时间',
+		unknownTime: '我不知道出生时间',
+		future: '这个日期还没到。请输入今天或更早的出生日期。',
+		tooEarly: '我们只计算 1900 年及以后出生的星盘。',
+		offsetLabel: 'UTC 时差',
+		offsetSave: '保存',
+		offsetEdit: '修改',
+		offsetReset: '重置',
+		offsetFormatError: '请使用 +04:00 或 -05:30 这样的格式。',
+		offsetSetByYou: '你手动设置',
+		offsetLmt: '地方平时',
+		offsetDst: '夏令时',
+		pre1970: '1970 年以前出生，请核对 UTC 时差',
+		lmtNote: '在标准时区出现之前，时钟跟随太阳。对这个地点，我们使用地方平时。',
+		limitedTesting: '这一年份的测试还比较有限，但位置应该仍然准确。',
+		overlap: (tz: string) => `由于时钟回拨，这个时间在 ${tz} 出现了两次。是哪一次？`,
+		overlapFirst: (offset: string) => `第一次（${offset}）`,
+		overlapSecond: (offset: string) => `第二次（${offset}）`,
+		gap: '这里的时钟向前拨快了，所以这个时间并不存在。',
+		gapUse: (time: string) => `改用 ${time}`,
+		outOfRange: '我们可以计算 1800 年至 2399 年之间的出生。',
+		settings: '设置',
+		zodiac: '黄道',
+		tropical: '回归黄道',
+		sidereal: '恒星黄道（Lahiri）',
+		houses: '宫位',
+		houseSystems: {
+			placidus: '普拉西度制', 'whole-sign': '整宫制', koch: '科赫制', equal: '等宫制',
+			porphyry: '波菲利制', regiomontanus: '雷格蒙塔努斯制', campanus: '坎帕努斯制'
+		},
+		node: '月交点',
+		meanNode: '平均交点',
+		trueNode: '真实交点',
+		cast: '排出我的星盘',
+		privacy: '在你的浏览器中计算，服务器不保存任何数据。'
+	},
+	place: {
+		label: '出生地',
+		placeholder: '城市，例如 北京 或 上海',
+		formerly: (name: string) => `旧称 ${name}`,
+		also: (name: string) => `又称 ${name}`,
+		noMatch: '没有找到。换一种写法试试，或者输入经纬度。',
+		useCoordinates: '改为输入经纬度',
+		useCity: '改为按城市搜索',
+		latitude: '纬度',
+		latitudePlaceholder: '纬度，例如 39.90',
+		longitude: '经度',
+		longitudePlaceholder: '经度，例如 116.40',
+		timeZone: '时区',
+		useThese: '使用这些',
+		loadError: '无法加载地点。请检查网络连接，或者输入经纬度。',
+		rangeError: '纬度必须在 −90 到 90 之间，经度必须在 −180 到 180 之间。'
+	},
+	blocker: {
+		date: '请输入你的出生日期。',
+		time: '请输入你的出生时间，或勾选“我不知道出生时间”。',
+		place: '请从建议列表中选择你的出生地。'
+	},
+	errors: {
+		engine: '计算引擎没有加载成功。请刷新页面。',
+		linkPlace: '无法从这个链接中找到地点。请在下方填写信息。',
+		timeZone: '无法确定这个地点的时区。请尝试手动输入 UTC 时差。',
+		calculation: '计算这张星盘时出了点问题。请再试一次。'
+	},
+	result: {
+		sun: '太阳',
+		moon: '月亮',
+		rising: '上升',
+		sharedChart: '分享的星盘',
+		mismatch: '这次计算的结果似乎有些不对',
+		polarHouses: '在离赤道这么远的地方，普拉西度制无法定义，因此显示的是波菲利制宫位。',
+		unknownTime: '出生时间未知：月亮位置可能偏差多达 7°，宫位和上升点已隐藏。',
+		readingFocus: '解读重点',
+		imageError: '无法生成图片。请改用文本文件。'
+	},
+	buttons: {
+		copyAi: '复制给 ChatGPT',
+		copyAiSub: '星盘 + 现成的提示词',
+		copiedAi: '已复制，粘贴到你的 AI 对话中',
+		download: '下载',
+		preparingImage: '正在生成图片…',
+		share: '分享',
+		copyLink: '复制链接',
+		copied: '已复制',
+		deep: '深度解读、年度运势、合盘',
+		makeOwn: '排出你自己的星盘',
+		editDetails: '修改信息',
+		gotIt: '知道了'
+	},
+	download: {
+		image: '图片',
+		imageSub: 'JPG · 星盘图和表格',
+		text: '给 AI 的文本',
+		textSub: '.txt · 星盘和提示词'
+	},
+	share: {
+		on: (network: string) => `分享到 ${network}`,
+		moreApps: '更多应用',
+		privacy: '任何拿到链接的人都能看到这些出生信息。',
+		nativeTitle: '我的本命星盘',
+		post: (sun: string, moon: string, rising?: string) =>
+			`我的本命星盘：太阳${sun}，月亮${moon}${rising ? `，上升${rising}` : ''}。`
+	},
+	deep: {
+		title: '深度解读',
+		body: '即将推出。我们正在了解大家是否需要这项服务。你没有被收取任何费用。',
+		hint: '在此之前，“复制给 ChatGPT”能为你自己的 AI 提供完整解读所需的一切。'
+	},
+	headings: {
+		chartData: '星盘数据',
+		toTable: '滚动到星盘数据表'
+	},
+	table: {
+		calculating: '计算中…',
+		counts: (points: number, aspects: number) => `${points} 个点 · ${aspects} 个相位`,
+		hint: '点击行星名称，查看简短释义。',
+		inSign: (body: string, sign: string) => `${body}落在${sign}`,
+		aspectTitle: (aspect: string, orb: string, applying: boolean) => `${aspect}，容许度 ${orb}°，${applying ? '入相位' : '离相位'}`,
+		applyingShort: '入',
+		separatingShort: '离',
+		elementsLabel: '元素与模式',
+		elements: { fire: '火', air: '风', earth: '土', water: '水' },
+		modes: { cardinal: '基本', fixed: '固定', mutable: '变动' }
+	},
+	wheel: {
+		label: '本命星盘图',
+		skipLabel: '本命星盘图。点击可跳过动画。'
+	},
+	image: {
+		title: '本命星盘',
+		chartData: '星盘数据',
+		timeUnknown: '时间未知',
+		footer: '由 Swiss Ephemeris 计算  ·  project-webway.vercel.app'
+	},
+	footer: {
+		source: '开源（AGPL-3.0）',
+		engine: '由 Swiss Ephemeris 计算',
+		places: '地点数据：GeoNames（CC BY 4.0）',
+		purpose: '仅供娱乐与自我探索'
+	},
+	ai: {
+		intro: [
+			'你是一位体贴、经验丰富的占星师。请解读下面的本命星盘，',
+			'用平实、温暖的语言，讲给一位完全没有占星基础的人听。'
+		],
+		focus: (topic: string) => `重点：${topic}。`,
+		guidelinesTitle: '要求：',
+		guidelines: [
+			'- 把占星当作自我反思的工具，而不是对命运的预言。',
+			'- 不提供医疗、法律或财务建议。不预言死亡、疾病或灾难。',
+			'- 先讲整体（太阳、月亮、上升），再讲最突出的主题。',
+			'- 每一点都注明你所依据的具体星体落点。',
+			'- 最后邀请我继续提问。'
+		],
+		unknownTime: '出生时间未知：请忽略宫位、上升点和天顶（MC）。',
+		answerIn: '请用简体中文回答。'
+	},
+	topics: {
+		personality: '性格',
+		love: '爱情与关系',
+		work: '事业与使命',
+		year: '未来一年'
+	},
+	signs: ['白羊座', '金牛座', '双子座', '巨蟹座', '狮子座', '处女座', '天秤座', '天蝎座', '射手座', '摩羯座', '水瓶座', '双鱼座'],
+	bodies: {
+		sun: '太阳', moon: '月亮', mercury: '水星', venus: '金星', mars: '火星', jupiter: '木星', saturn: '土星',
+		uranus: '天王星', neptune: '海王星', pluto: '冥王星', node: '北交点', lilith: '莉莉丝', chiron: '凯龙星',
+		fortune: '福点', vertex: '宿命点', asc: 'ASC', mc: 'MC'
+	},
+	aspects: { conjunction: '合相', sextile: '六分相', square: '四分相', trine: '三分相', opposition: '对分相' }
+};
+
+export default zh;

@@ -1,0 +1,215 @@
+import type { Messages } from '../index';
+
+/** Key paths that are rightly identical to English in this language (e.g. a planet name). */
+export const sameAsEnglish: string[] = [
+	'form.tropical',
+	'place.latitude',
+	'place.longitude',
+	'table.applyingShort',
+	'table.separatingShort',
+	'table.modes.mutable',
+	'signs[6]',
+	'bodies.lilith'
+];
+
+/** Portuguese counts: 1 is singular, everything else (including 0) plural. */
+const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
+
+const pt: Messages = {
+	head: {
+		title: 'Natal: seu mapa astral exato, grátis e feito para IA',
+		description: 'Seu mapa astral exato, grátis e sem cadastro. Leia aqui ou leve para a sua própria IA.'
+	},
+	hero: {
+		titleBefore: 'O céu,',
+		titleAccent: 'no instante',
+		titleAfter: 'em que você chegou.',
+		lede: 'Seu mapa exato, pronto para ler aqui ou levar para a sua própria IA.'
+	},
+	header: {
+		tagline: 'Grátis. Sem cadastro. Código aberto.',
+		themeToggle: 'Alternar entre modo claro e escuro',
+		light: 'Claro',
+		dark: 'Escuro',
+		language: 'Idioma'
+	},
+	form: {
+		date: 'Data',
+		dateFormatHint: 'DD.MM.AAAA',
+		datePlaceholder: 'DD.MM.AAAA',
+		noSuchDate: 'Essa data não existe',
+		calendar: 'Escolher a data no calendário',
+		calendarTitle: 'Escolher no calendário',
+		time: 'Hora',
+		unknownTime: 'Não sei a hora de nascimento',
+		future: 'Essa data está no futuro. Informe uma data de nascimento até hoje.',
+		tooEarly: 'Calculamos mapas para nascimentos a partir de 1900.',
+		offsetLabel: 'Fuso UTC',
+		offsetSave: 'salvar',
+		offsetEdit: 'editar',
+		offsetReset: 'redefinir',
+		offsetFormatError: 'Use um formato como +04:00 ou -05:30.',
+		offsetSetByYou: 'definido por você',
+		offsetLmt: 'hora média local',
+		offsetDst: 'horário de verão',
+		pre1970: 'Confira o fuso UTC para nascimentos antes de 1970',
+		lmtNote: 'Antes dos fusos horários padronizados, os relógios seguiam o sol. Usamos a hora média local deste lugar.',
+		limitedTesting: 'Este ano foi pouco testado. Ainda assim, as posições devem estar corretas.',
+		overlap: (tz: string) => `Este horário aconteceu duas vezes no fuso ${tz}, porque os relógios foram atrasados. Qual deles?`,
+		overlapFirst: (offset: string) => `Primeiro (${offset})`,
+		overlapSecond: (offset: string) => `Segundo (${offset})`,
+		gap: 'Aqui os relógios foram adiantados, então este horário não existiu.',
+		gapUse: (time: string) => `Usar ${time}`,
+		outOfRange: 'Podemos calcular nascimentos entre 1800 e 2399.',
+		settings: 'Configurações',
+		zodiac: 'Zodíaco',
+		tropical: 'Tropical',
+		sidereal: 'Sideral (Lahiri)',
+		houses: 'Casas',
+		houseSystems: {
+			placidus: 'Placidus', 'whole-sign': 'Signos inteiros', koch: 'Koch', equal: 'Casas iguais',
+			porphyry: 'Porfírio', regiomontanus: 'Regiomontanus', campanus: 'Campanus'
+		},
+		node: 'Nodo lunar',
+		meanNode: 'Nodo médio',
+		trueNode: 'Nodo verdadeiro',
+		cast: 'Calcular meu mapa',
+		privacy: 'Calculado no seu navegador. Nada fica salvo em servidor.'
+	},
+	place: {
+		label: 'Local de nascimento',
+		placeholder: 'Cidade, ex.: São Paulo ou Leningrado',
+		formerly: (name: string) => `antiga ${name}`,
+		also: (name: string) => `também ${name}`,
+		noMatch: 'Nada encontrado. Tente outra grafia ou informe as coordenadas.',
+		useCoordinates: 'Informar coordenadas',
+		useCity: 'Buscar por cidade',
+		latitude: 'Latitude',
+		latitudePlaceholder: 'Latitude, ex.: 38.72',
+		longitude: 'Longitude',
+		longitudePlaceholder: 'Longitude, ex.: -9.14',
+		timeZone: 'Fuso horário',
+		useThese: 'Usar estas',
+		loadError: 'Não foi possível carregar os locais. Verifique sua conexão ou informe as coordenadas.',
+		rangeError: 'A latitude deve estar entre −90 e 90, e a longitude entre −180 e 180.'
+	},
+	blocker: {
+		date: 'Informe sua data de nascimento.',
+		time: 'Informe a hora de nascimento ou marque “Não sei a hora de nascimento”.',
+		place: 'Escolha seu local de nascimento entre as sugestões.'
+	},
+	errors: {
+		engine: 'O motor de cálculo não carregou. Recarregue a página.',
+		linkPlace: 'Não encontramos o local deste link. Preencha os dados abaixo.',
+		timeZone: 'Não conseguimos determinar o fuso horário deste local. Tente informar o fuso UTC manualmente.',
+		calculation: 'Algo deu errado ao calcular este mapa. Tente novamente.'
+	},
+	result: {
+		sun: 'Sol',
+		moon: 'Lua',
+		rising: 'Ascendente',
+		sharedChart: 'Mapa compartilhado',
+		mismatch: 'Algo parece estranho neste cálculo',
+		polarHouses: 'O sistema Placidus não é definido tão longe do equador, então mostramos as casas Porfírio.',
+		unknownTime: 'Hora de nascimento desconhecida: a Lua pode variar até 7°, e as casas e o Ascendente ficam ocultos.',
+		readingFocus: 'Foco da leitura',
+		imageError: 'Não foi possível criar a imagem. Tente o arquivo de texto.'
+	},
+	buttons: {
+		copyAi: 'Copiar para o ChatGPT',
+		copyAiSub: 'mapa + prompt pronto',
+		copiedAi: 'Copiado. Cole no chat da sua IA',
+		download: 'Baixar',
+		preparingImage: 'Preparando imagem…',
+		share: 'Compartilhar',
+		copyLink: 'Copiar link',
+		copied: 'Copiado',
+		deep: 'Leitura profunda, próximo ano, compatibilidade',
+		makeOwn: 'Faça o seu mapa',
+		editDetails: 'Editar dados',
+		gotIt: 'Entendi'
+	},
+	download: {
+		image: 'Imagem',
+		imageSub: 'JPG · mandala e tabela',
+		text: 'Texto para IA',
+		textSub: '.txt · mapa e prompt'
+	},
+	share: {
+		on: (network: string) => `Compartilhar via ${network}`,
+		moreApps: 'Mais apps',
+		privacy: 'Quem tiver o link verá estes dados de nascimento.',
+		nativeTitle: 'Meu mapa astral',
+		post: (sun: string, moon: string, rising?: string) =>
+			`Meu mapa astral: Sol em ${sun}, Lua em ${moon}${rising ? `, Ascendente em ${rising}` : ''}.`
+	},
+	deep: {
+		title: 'Leitura profunda',
+		body: 'Em breve. Estamos vendo se as pessoas querem isso. Nada foi cobrado.',
+		hint: 'Enquanto isso, “Copiar para o ChatGPT” dá à sua IA tudo o que ela precisa para uma leitura completa.'
+	},
+	headings: {
+		chartData: 'Dados do mapa',
+		toTable: 'Ir para a tabela de dados do mapa'
+	},
+	table: {
+		calculating: 'calculando…',
+		counts: (points: number, aspects: number) => `${count(points, 'ponto', 'pontos')} · ${count(aspects, 'aspecto', 'aspectos')}`,
+		hint: 'Toque no nome de um planeta para ver um breve significado.',
+		inSign: (body: string, sign: string) => `${body} em ${sign}`,
+		aspectTitle: (aspect: string, orb: string, applying: boolean) => `${aspect}, orbe ${orb}°, ${applying ? 'em aplicação' : 'em separação'}`,
+		applyingShort: 'a',
+		separatingShort: 's',
+		elementsLabel: 'Elementos e modalidades',
+		elements: { fire: 'FOGO', air: 'AR', earth: 'TERR', water: 'ÁGUA' },
+		modes: { cardinal: 'CARD', fixed: 'FIXO', mutable: 'MUT' }
+	},
+	wheel: {
+		label: 'Mandala do mapa astral',
+		skipLabel: 'Mandala do mapa astral. Toque para pular a animação.'
+	},
+	image: {
+		title: 'Mapa astral',
+		chartData: 'Dados do mapa',
+		timeUnknown: 'hora desconhecida',
+		footer: 'Calculado com Swiss Ephemeris  ·  project-webway.vercel.app'
+	},
+	footer: {
+		source: 'Código aberto (AGPL-3.0)',
+		engine: 'Calculado com Swiss Ephemeris',
+		places: 'Locais: GeoNames (CC BY 4.0)',
+		purpose: 'Para entretenimento e autoconhecimento'
+	},
+	ai: {
+		intro: [
+			'Você é um astrólogo atencioso e experiente. Leia o mapa natal abaixo e',
+			'explique-o em linguagem simples e calorosa para alguém sem conhecimento de astrologia.'
+		],
+		focus: (topic: string) => `Foco: ${topic}.`,
+		guidelinesTitle: 'Diretrizes:',
+		guidelines: [
+			'- Trate a astrologia como uma ferramenta de autoconhecimento, não como uma previsão do destino.',
+			'- Nada de conselhos médicos, jurídicos ou financeiros. Nada de previsões de morte, doença ou desastre.',
+			'- Comece pelo panorama geral (Sol, Lua, Ascendente) e depois passe aos temas mais fortes.',
+			'- Cite as posições específicas em que cada ponto se baseia.',
+			'- Termine me convidando a fazer mais perguntas.'
+		],
+		unknownTime: 'A hora de nascimento é desconhecida: ignore as casas, o Ascendente e o MC.',
+		answerIn: 'Responda em português do Brasil.'
+	},
+	topics: {
+		personality: 'Personalidade',
+		love: 'Amor e relacionamentos',
+		work: 'Trabalho e propósito',
+		year: 'O ano que vem'
+	},
+	signs: ['Áries', 'Touro', 'Gêmeos', 'Câncer', 'Leão', 'Virgem', 'Libra', 'Escorpião', 'Sagitário', 'Capricórnio', 'Aquário', 'Peixes'],
+	bodies: {
+		sun: 'Sol', moon: 'Lua', mercury: 'Mercúrio', venus: 'Vênus', mars: 'Marte', jupiter: 'Júpiter', saturn: 'Saturno',
+		uranus: 'Urano', neptune: 'Netuno', pluto: 'Plutão', node: 'Nodo', lilith: 'Lilith', chiron: 'Quíron',
+		fortune: 'Fortuna', vertex: 'Vértice', asc: 'ASC', mc: 'MC'
+	},
+	aspects: { conjunction: 'conjunção', sextile: 'sêxtil', square: 'quadratura', trine: 'trígono', opposition: 'oposição' }
+};
+
+export default pt;
