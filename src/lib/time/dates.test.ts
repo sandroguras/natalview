@@ -120,6 +120,12 @@ describe('dateEcho', () => {
 		expect(dateEcho('1990-03-10', 'ja')).toContain('1990年3月10日');
 		expect(dateEcho('1990-03-10', 'de')).toContain('März');
 	});
+	it('drops the year abbreviation Russian and Ukrainian add after the year', () => {
+		expect(dateEcho('1990-03-10', 'ru')).toBe('10 марта 1990');
+		expect(dateEcho('1990-03-10', 'uk')).toBe('10 березня 1990');
+		expect(dateEcho('1990-03-10', 'ja')).toBe('1990年3月10日');
+		expect(dateEcho('1990-03-10', 'zh-CN')).toBe('1990年3月10日');
+	});
 	it('does not shift the day in time zones west of UTC', () => {
 		expect(dateEcho('1990-01-01', 'en-GB')).toBe('1 January 1990');
 	});

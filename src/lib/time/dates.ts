@@ -86,8 +86,14 @@ export function parseDateText(text: string, today: string, order: DateOrder): st
 	return composeDate(m[1], m[2], year) ?? 'invalid';
 }
 
-/** The date in words in the visitor's language ("10 March 1990", "10 марта 1990 г.", "1990年3月10日"). */
+/**
+ * The date in words in the visitor's language ("10 March 1990", "10 марта 1990", "1990年3月10日"). When the year
+ * comes last, whatever follows it is dropped: Russian "г." and Ukrainian "р." add width and nothing else.
+ */
 export function dateEcho(iso: string, intlLocale: string): string {
 	const [y, m, d] = iso.split('-').map(Number);
-	return new Intl.DateTimeFormat(intlLocale, { dateStyle: 'long', timeZone: 'UTC' }).format(Date.UTC(y, m - 1, d));
+	const parts = new Intl.DateTimeFormat(intlLocale, { dateStyle: 'long', timeZone: 'UTC' }).formatToParts(Date.UTC(y, m - 1, d));
+	const last = parts.findLastIndex((p) => p.type !== 'literal');
+	const kept = parts[last]?.type === 'year' ? parts.slice(0, last + 1) : parts;
+	return kept.map((p) => p.value).join('');
 }
