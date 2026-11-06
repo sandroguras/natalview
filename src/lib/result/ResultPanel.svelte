@@ -265,4 +265,13 @@
 	.own:hover { border-color: var(--metal); }
 	.edit { display: block; margin: 0.875rem auto 0; background: none; border: 0; color: var(--dim); font: 400 0.75rem 'Instrument Sans', sans-serif; text-decoration: underline; text-underline-offset: 0.1875rem; }
 	.edit:hover { color: var(--metal); transform: none; }
+	/* Touch: 44px targets and 16px text in the select. */
+	@media (pointer: coarse) {
+		.topic select { min-height: 2.75rem; font-size: 1rem; }
+		.ghost, .own { min-height: 2.75rem; }
+		.strip a, .strip .icon { width: auto; min-width: 2.75rem; height: 2.75rem; }
+		.strip .copy { min-height: 2.75rem; }
+		.choices button { min-height: 2.75rem; }
+		.edit { display: flex; align-items: center; min-height: 2.75rem; padding: 0 1rem; margin-top: 0.5rem; }
+	}
 </style>

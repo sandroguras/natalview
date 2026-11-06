@@ -10,4 +10,8 @@
 	a { color: var(--dim); text-decoration: none; }
 	a:hover { color: var(--metal); }
 	@media (max-width: 53.75em) { footer { padding: 1.375rem 1rem 2rem; } }
+	@media (pointer: coarse) {
+		footer { gap: 0 1.375rem; }
+		a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+	}
 </style>

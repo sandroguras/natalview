@@ -162,4 +162,11 @@
 	.manual select { grid-column: 1 / -1; }
 	.ghost { grid-column: 1 / -1; padding: 0.625rem; background: transparent; border: 1px solid var(--line); color: var(--ink); }
 	.err { color: var(--hard); font-size: 0.75rem; margin: 0.375rem 0 0; }
+	/* Touch: 44px targets, 16px text (iOS zooms into smaller inputs), and air between the field and its link. */
+	@media (pointer: coarse) {
+		input, select { font-size: 1rem; min-height: 2.75rem; }
+		.link { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0; margin-top: 0.5rem; font-size: 0.8125rem; }
+		li button { min-height: 2.75rem; align-content: center; padding: 0.625rem 0.5rem; }
+		.ghost { min-height: 2.75rem; }
+	}
 </style>
