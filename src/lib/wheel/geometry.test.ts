@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { polar, spreadLabels } from './geometry';
+import { axisLabels, polar, spreadLabels } from './geometry';
 
 const gap = (a: number, b: number) => (((b - a) % 360) + 360) % 360;
 
@@ -33,5 +33,22 @@ describe('spreadLabels', () => {
 		const out = spreadLabels([200, 10, 11]);
 		expect(out[0]).toBe(200);
 		expect(gap(out[1], out[2])).toBeGreaterThanOrEqual(12.49);
+	});
+});
+
+describe('axisLabels', () => {
+	const gapOf = (a: number, b: number) => Math.abs(((((a - b) % 360) + 540) % 360) - 180);
+	it('names each axis beside its line and puts its degree on the line itself (drawn where the line ends)', () => {
+		const out = axisLabels(274.0, 235.95);
+		expect(out.map((a) => a.name)).toEqual(['ASC', 'DSC', 'MC', 'IC']);
+		const axis = [274.0, 94.0, 235.95, 55.95];
+		out.forEach((a, k) => {
+			expect(gapOf(a.nameAt, axis[k])).toBeCloseTo(4.2, 6);
+			expect(gapOf(a.degreeAt, axis[k])).toBeCloseTo(0, 6);
+		});
+	});
+	it('reads the degree and minute within the sign, the same for both ends of an axis', () => {
+		const out = axisLabels(274.0, 235.95);
+		expect(out.map((a) => a.degree)).toEqual(["4°00'", "4°00'", "25°57'", "25°57'"]);
 	});
 });

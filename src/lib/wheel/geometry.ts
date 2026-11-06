@@ -1,3 +1,5 @@
+import { formatDegMin } from '$lib/astro/format';
+
 /** Point on the wheel (1000×1000 viewBox, centre 500,500): ASC on the left, longitude counter-clockwise. */
 export function polar(lon: number, r: number, asc: number): [number, number] {
 	const t = ((180 + (lon - asc)) * Math.PI) / 180;
@@ -45,4 +47,24 @@ export function spreadLabels(lons: number[], minGap = 12.5): number[] {
 		out[o.i] = unchanged ? lons[o.i] : norm(pos[k]);
 	});
 	return out;
+}
+
+export interface AxisLabel {
+	name: 'ASC' | 'DSC' | 'MC' | 'IC';
+	/** Longitude where the name sits, just beside the axis line. */
+	nameAt: number;
+	/** Longitude of the degree: on the axis itself, drawn inside the house ring where the line ends. */
+	degreeAt: number;
+	/** Degree and minute within the sign, e.g. 4°00'; both ends of an axis read the same. */
+	degree: string;
+}
+
+/** Labels for the four angles: the name beside each axis line, its exact degree where the line ends. */
+export function axisLabels(asc: number, mc: number, offset = 4.2): AxisLabel[] {
+	const ends: [AxisLabel['name'], number, number][] = [
+		['ASC', asc, 1], ['DSC', asc + 180, 1], ['MC', mc, -1], ['IC', mc + 180, -1]
+	];
+	return ends.map(([name, lon, side]) => ({
+		name, nameAt: norm(lon + side * offset), degreeAt: norm(lon), degree: formatDegMin(lon)
+	}));
 }

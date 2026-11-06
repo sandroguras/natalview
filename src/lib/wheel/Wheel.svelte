@@ -5,7 +5,7 @@
 	import { BODY_GLYPHS, SIGN_GLYPHS, ASPECT_TONE, elementOf } from '$lib/astro/glyphs';
 	import { formatLon } from '$lib/astro/format';
 	import type { Chart } from '$lib/astro/types';
-	import { polar, spreadLabels } from './geometry';
+	import { axisLabels, polar, spreadLabels } from './geometry';
 	import {
 		TIMELINE, afterglow, aspectWindow, easeInOutSine, easeOutQuint, pointWindow, progress
 	} from './timeline';
@@ -74,12 +74,12 @@
 			return { a: P(c, 246), b: P(c, angle ? 486 : 398), angle, num: P(c + (((next - c) % 360) + 360) % 360 / 2, 226), k };
 		}) ?? []
 	);
+	// Each angle: its name beside the axis line, and its exact degree where the line ends, in the band
+	// inside the house ring (free of planet labels; Astro-Seek writes it at the outer end).
 	const axes = $derived.by(() => {
 		if (!chart?.cusps) return [];
 		const mc = chart.points.find((p) => p.id === 'mc')!.lon;
-		return [
-			['ASC', asc + 4.2], ['DSC', asc + 184.2], ['MC', mc - 4.2], ['IC', mc + 175.8]
-		].map(([label, lon]) => ({ label: label as string, at: P(lon as number, 262) }));
+		return axisLabels(asc, mc).map((a) => ({ label: a.name, at: P(a.nameAt, 262), degree: a.degree, degreeAt: P(a.degreeAt, 226) }));
 	});
 
 	const wheelPoints = $derived(chart ? chart.points.filter((p) => p.id !== 'asc' && p.id !== 'mc') : []);
@@ -237,6 +237,9 @@
 		</g>
 		<g fill="var(--ink)" font-family="Instrument Sans, sans-serif" font-weight="600" font-size="17" text-anchor="middle" dominant-baseline="central" opacity={axesOpacity} paint-order="stroke" stroke="var(--bg)" stroke-width="6" stroke-linejoin="round">
 			{#each axes as a}<text x={f(a.at[0])} y={f(a.at[1])}>{a.label}</text>{/each}
+		</g>
+		<g fill="var(--dim)" font-family="IBM Plex Mono, monospace" font-size="14" text-anchor="middle" dominant-baseline="central" opacity={axesOpacity} paint-order="stroke" stroke="var(--bg)" stroke-width="6" stroke-linejoin="round">
+			{#each axes as a}<text x={f(a.degreeAt[0])} y={f(a.degreeAt[1])}>{a.degree}</text>{/each}
 		</g>
 		<g>
 			{#each lines as l, k}
