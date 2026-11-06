@@ -59,3 +59,14 @@ describe('buildChartSvg', () => {
 describe('imageFilename', () => {
 	it('uses the birth date and a .jpg extension', () => expect(imageFilename(meta)).toBe('natal-chart-1992-06-03.jpg'));
 });
+
+describe('fontStacks', () => {
+	it('falls back to Golos Text for Cyrillic and to system fonts for Chinese and Japanese', async () => {
+		const { fontStacks } = await import('./chartImage');
+		expect(fontStacks('ru').SANS).toContain("'Golos Text'");
+		expect(fontStacks('zh').SANS).toContain("'PingFang SC'");
+		const ja = fontStacks('ja').SANS;
+		expect(ja.indexOf("'Hiragino Sans'")).toBeGreaterThan(-1);
+		expect(ja.indexOf("'Hiragino Sans'")).toBeLessThan(ja.indexOf("'PingFang SC'") === -1 ? Infinity : ja.indexOf("'PingFang SC'"));
+	});
+});

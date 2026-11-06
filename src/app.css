@@ -6,6 +6,23 @@
 @import '@fontsource/instrument-sans/600.css';
 @import '@fontsource/ibm-plex-mono/400.css';
 @import '@fontsource/ibm-plex-mono/500.css';
+/* Instrument Sans has no Cyrillic: Golos Text fills in, loaded only for Cyrillic letters (its CSS sets unicode-range). */
+@import '@fontsource/golos-text/cyrillic-400.css';
+@import '@fontsource/golos-text/cyrillic-500.css';
+@import '@fontsource/golos-text/cyrillic-600.css';
+
+/* Font stacks. Chinese and Japanese use the system's own fonts (too heavy to ship), Japanese ones first on /ja/. */
+:root{
+  --cjk-sans:'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei','Source Han Sans SC';
+  --cjk-serif:'Songti SC','Noto Serif CJK SC','SimSun','Source Han Serif SC';
+  --sans:'Instrument Sans','Golos Text',var(--cjk-sans),-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;
+  --serif:'Cormorant Garamond',var(--cjk-serif),Georgia,'Times New Roman',serif;
+  --mono:'IBM Plex Mono',var(--cjk-sans),Menlo,Consolas,monospace;
+}
+:root:lang(ja){
+  --cjk-sans:'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans CJK JP','Yu Gothic','Meiryo';
+  --cjk-serif:'Hiragino Mincho ProN','Noto Serif CJK JP','Yu Mincho';
+}
 
 :root[data-theme="dark"]{
   --laser:#ffe7b0;--laser-core:#ffffff;
@@ -27,7 +44,7 @@
 /* Fluid type scale: 16px up to a 1440px-wide window, rising to 19px at 2560px. Everything else is in rem/em,
    so the whole layout scales with it and with the reader's own browser font size. */
 html{background:var(--bg);font-size:clamp(1rem, 0.759rem + 0.268vw, 1.1875rem)}
-body{margin:0;min-height:100svh;display:flex;flex-direction:column;background:transparent;color:var(--ink);font:0.9375rem/1.5 "Instrument Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;transition:background-color .4s,color .4s}
+body{margin:0;min-height:100svh;display:flex;flex-direction:column;background:transparent;color:var(--ink);font:0.9375rem/1.5 var(--sans);-webkit-font-smoothing:antialiased;transition:background-color .4s,color .4s}
 .sym{font-family:"Apple Symbols","Segoe UI Symbol","Noto Sans Symbols 2",serif;font-variant-emoji:text}
 .mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
 .serif{font-family:"Cormorant Garamond",Georgia,serif}

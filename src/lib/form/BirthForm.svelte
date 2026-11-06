@@ -156,13 +156,13 @@
 	label { display: block; font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.11em; text-transform: uppercase; color: var(--dim); margin: 0 0 0.375rem; }
 	.field { margin-bottom: 0.875rem; }
 	.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
-	input, select { width: 100%; background: transparent; border: 0; border-bottom: 1px solid var(--line); color: var(--ink); font: 500 0.9375rem 'IBM Plex Mono', monospace; padding: 0.4375rem 0; outline: 0; border-radius: 0; color-scheme: light dark; }
-	select { background-color: var(--bg); font-family: 'Instrument Sans', sans-serif; }
+	input, select { width: 100%; background: transparent; border: 0; border-bottom: 1px solid var(--line); color: var(--ink); font: 500 0.9375rem var(--mono); padding: 0.4375rem 0; outline: 0; border-radius: 0; color-scheme: light dark; }
+	select { background-color: var(--bg); font-family: var(--sans); }
 	input:focus, select:focus { border-color: var(--metal); }
 	input:disabled { opacity: 0.4; }
 	/* The native time field is taller than a text field (clock icon); pin it to the date field's height. */
 	#time { box-sizing: border-box; height: 2.375rem; }
-	.check { display: flex; align-items: center; gap: 0.5rem; text-transform: none; letter-spacing: 0; font: 400 0.8125rem 'Instrument Sans', sans-serif; color: var(--dim); margin: 0; }
+	.check { display: flex; align-items: center; gap: 0.5rem; text-transform: none; letter-spacing: 0; font: 400 0.8125rem var(--sans); color: var(--dim); margin: 0; }
 	.when { align-items: start; }
 	.when .field { margin-bottom: 0.25rem; }
 	.unknown { margin: 0 0 1rem; }
@@ -174,7 +174,7 @@
 	.err { color: var(--hard); font-size: 0.75rem; }
 	.choices { display: flex; gap: 0.5rem; margin-bottom: 0.625rem; }
 	.ghost { flex: 1; padding: 0.625rem; background: transparent; border: 1px solid var(--line); color: var(--ink); }
-	.link { background: none; border: 0; padding: 0; color: var(--metal); font: 400 0.75rem 'Instrument Sans', sans-serif; text-decoration: underline; text-underline-offset: 0.1875rem; }
+	.link { background: none; border: 0; padding: 0; color: var(--metal); font: 400 0.75rem var(--sans); text-decoration: underline; text-underline-offset: 0.1875rem; }
 	.link:hover { transform: none; }
 	.settings { margin: 0.25rem 0 0.875rem; font-size: 0.8125rem; color: var(--dim); }
 	.settings summary { cursor: pointer; margin-bottom: 0.625rem; }

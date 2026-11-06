@@ -14,9 +14,21 @@ export const IMAGE_WIDTH = 1200;
 
 export type ThemeColors = Record<string, string>;
 
-const SERIF = "'Cormorant Garamond', Georgia, 'Times New Roman', serif";
-const SANS = "'Instrument Sans', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif";
-const MONO = "'IBM Plex Mono', Menlo, Consolas, monospace";
+const CJK_SANS = "'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei'";
+const CJK_SANS_JA = "'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans CJK JP', 'Yu Gothic', 'Meiryo'";
+const CJK_SERIF = "'Songti SC', 'Noto Serif CJK SC', 'SimSun'";
+const CJK_SERIF_JA = "'Hiragino Mincho ProN', 'Noto Serif CJK JP', 'Yu Mincho'";
+
+/** The same font stacks as the page (app.css): Golos Text for Cyrillic, system fonts for Chinese and Japanese. */
+export function fontStacks(locale: Locale) {
+	const cjkSans = locale === 'ja' ? CJK_SANS_JA : CJK_SANS;
+	const cjkSerif = locale === 'ja' ? CJK_SERIF_JA : CJK_SERIF;
+	return {
+		SERIF: `'Cormorant Garamond', ${cjkSerif}, Georgia, 'Times New Roman', serif`,
+		SANS: `'Instrument Sans', 'Golos Text', ${cjkSans}, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif`,
+		MONO: `'IBM Plex Mono', ${cjkSans}, Menlo, Consolas, monospace`
+	};
+}
 const SYM = "'Apple Symbols', 'Segoe UI Symbol', 'Noto Sans Symbols 2', 'DejaVu Sans', serif";
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -43,6 +55,7 @@ export function buildChartSvg(
 	m: Messages,
 	locale: Locale
 ): { svg: string; width: number; height: number } {
+	const { SERIF, SANS, MONO } = fontStacks(locale);
 	const W = IMAGE_WIDTH;
 	const pad = 56;
 	const c = (k: string) => colors[k] ?? '#888';

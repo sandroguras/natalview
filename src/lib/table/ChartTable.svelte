@@ -122,15 +122,15 @@
 	.grid { border-collapse: separate; border-spacing: 0; font-size: 0.8125rem; }
 	td { height: 2.3125rem; padding: 0; }
 	.g { width: 2.25rem; min-width: 2.25rem; text-align: center; font-size: 1.1875rem; border: 1px solid var(--line); border-top-width: 0; position: sticky; left: 0; background: var(--bg); z-index: 2; }
-	.g.txt, .diag.txt { font: 600 0.8125rem 'Instrument Sans', sans-serif; }
+	.g.txt, .diag.txt { font: 600 0.8125rem var(--sans); }
 	.n { width: 6rem; min-width: 6rem; padding-left: 0.5625rem; border: 1px solid var(--line); border-left: 0; border-top-width: 0; font-weight: 500; white-space: nowrap; }
 	.name { font: inherit; color: inherit; background: none; border: 0; padding: 0; }
 	button.name { cursor: pointer; text-decoration: underline dotted var(--faint); text-underline-offset: 0.25rem; }
 	button.name:hover { color: var(--metal); }
-	sup { color: var(--hard); font: 500 0.5625rem 'IBM Plex Mono', monospace; margin-left: 2px; }
+	sup { color: var(--hard); font: 500 0.5625rem var(--mono); margin-left: 2px; }
 	.s { width: 1.875rem; min-width: 1.875rem; text-align: center; font-size: 1.0625rem; border-bottom: 1px solid var(--line); }
-	.d { width: 4.125rem; min-width: 4.125rem; font: 500 0.8125rem 'IBM Plex Mono', monospace; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; white-space: nowrap; }
-	.h { width: 2.125rem; min-width: 2.125rem; text-align: center; border: 1px solid var(--line); border-top-width: 0; font: 400 0.75rem 'IBM Plex Mono', monospace; color: var(--dim); }
+	.d { width: 4.125rem; min-width: 4.125rem; font: 500 0.8125rem var(--mono); border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; white-space: nowrap; }
+	.h { width: 2.125rem; min-width: 2.125rem; text-align: center; border: 1px solid var(--line); border-top-width: 0; font: 400 0.75rem var(--mono); color: var(--dim); }
 	tr.first .g, tr.first .n, tr.first .s, tr.first .d, tr.first .h, tr.first .a { border-top-width: 1px; border-top-style: solid; border-top-color: var(--line); }
 	.spacer { width: 0.625rem; min-width: 0.625rem; }
 	/* Rows materialise one by one, top to bottom: out of a soft blur, with a brief flare of laser light. */
@@ -165,14 +165,14 @@
 	}
 	.a.wide.on .mark { opacity: 0.6; }
 	.ag { font-size: 1.0625rem; text-align: center; }
-	.orb { font: 500 0.5625rem/1.05 'IBM Plex Mono', monospace; color: var(--dim); text-align: right; }
+	.orb { font: 500 0.5625rem/1.05 var(--mono); color: var(--dim); text-align: right; }
 	.a.tight.on { outline: 2px solid currentColor; outline-offset: -2px; }
 	.tip { position: fixed; z-index: 40; width: min(18rem, calc(100vw - 2rem)); padding: 0.75rem 0.875rem 0.8125rem; background: var(--panel); color: var(--ink); border: 1px solid color-mix(in srgb, var(--metal) 55%, var(--line)); border-radius: 0.75rem; box-shadow: 0 1rem 2.5rem color-mix(in srgb, var(--bg) 85%, transparent), 0 0 1.25rem color-mix(in srgb, var(--metal) 14%, transparent); animation: tip-in 0.18s cubic-bezier(0.22, 1, 0.36, 1) both; }
 	.tip.above { transform: translateY(-100%); animation-name: tip-in-above; }
 	.tip::before { content: ''; position: absolute; left: 1.25rem; width: 0.75rem; height: 0.75rem; background: var(--panel); border: 1px solid color-mix(in srgb, var(--metal) 55%, var(--line)); transform: rotate(45deg); }
 	.tip:not(.above)::before { top: -0.4375rem; border-right: 0; border-bottom: 0; }
 	.tip.above::before { bottom: -0.4375rem; border-left: 0; border-top: 0; }
-	.tip b { display: block; font: 400 1.125rem/1.2 'Cormorant Garamond', serif; color: var(--metal); margin-bottom: 0.25rem; }
+	.tip b { display: block; font: 400 1.125rem/1.2 var(--serif); color: var(--metal); margin-bottom: 0.25rem; }
 	.tip p { margin: 0; font-size: 0.8125rem; line-height: 1.45; color: var(--dim); }
 	@keyframes tip-in { from { opacity: 0; transform: translateY(-0.25rem) scale(0.97); } to { opacity: 1; transform: none; } }
 	@keyframes tip-in-above { from { opacity: 0; transform: translateY(calc(-100% + 0.25rem)) scale(0.97); } to { opacity: 1; transform: translateY(-100%); } }

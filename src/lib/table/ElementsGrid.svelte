@@ -38,11 +38,11 @@
 
 <style>
 	.el { position: absolute; top: 0; right: 0; border-collapse: collapse; font-size: 0.75rem; z-index: 1; }
-	th { font: 500 0.6875rem 'IBM Plex Mono', monospace; color: var(--dim); padding: 0.3125rem 0.5rem; text-align: center; white-space: nowrap; }
+	th { font: 500 0.6875rem var(--mono); color: var(--dim); padding: 0.3125rem 0.5rem; text-align: center; white-space: nowrap; }
 	th b { color: var(--metal); font-weight: 500; margin-left: 0.3125rem; }
 	td { border: 1px solid var(--line); width: 5.5rem; height: 2.75rem; text-align: center; font-size: 1.0625rem; padding: 0.1875rem; }
 	.gl { display: inline-block; margin: 0 2px; animation: pop 0.4s cubic-bezier(0.3, 1.6, 0.5, 1) both; }
-	.gl.txt { font: 600 0.625rem 'Instrument Sans', sans-serif; }
+	.gl.txt { font: 600 0.625rem var(--sans); }
 	@keyframes pop { from { opacity: 0; transform: scale(0.3); } to { opacity: 1; transform: none; } }
 	@media (max-width: 70em) { .el { position: static; margin-top: 1.375rem; } }
 	@media (max-width: 53.75em) { .el { width: 100%; } td { width: auto; } }

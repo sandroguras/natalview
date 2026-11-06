@@ -25,7 +25,7 @@
 	.lang { position: relative; display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 62.4375rem; color: var(--ink); }
 	.lang:hover, .lang:focus-within { border-color: var(--metal); }
 	svg { position: absolute; left: 0.5rem; width: 1rem; height: 1rem; color: var(--metal); pointer-events: none; }
-	select { appearance: none; background: transparent; border: 0; color: inherit; font: 500 0.75rem 'Instrument Sans', sans-serif; padding: 0.375rem 0.75rem 0.375rem 1.875rem; border-radius: 62.4375rem; cursor: pointer; outline: 0; max-width: 11rem; }
+	select { appearance: none; background: transparent; border: 0; color: inherit; font: 500 0.75rem var(--sans); padding: 0.375rem 0.75rem 0.375rem 1.875rem; border-radius: 62.4375rem; cursor: pointer; outline: 0; max-width: 11rem; }
 	select option { color: var(--ink); background: var(--bg); }
 	@media (pointer: coarse) {
 		select { min-height: 2.75rem; padding: 0 0.875rem 0 2rem; }

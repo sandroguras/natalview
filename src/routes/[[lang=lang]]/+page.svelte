@@ -306,7 +306,7 @@
 
 <style>
 	.top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%; max-width: 100rem; margin: 0 auto; padding: 1.375rem 1.75rem 0; }
-	.word { font: italic 400 1.625rem/1 'Cormorant Garamond', serif; }
+	.word { font: italic 400 1.625rem/1 var(--serif); }
 	.word b { font-style: normal; font-weight: 500; color: var(--metal); }
 	.right { display: flex; align-items: center; gap: 1rem; }
 	.tag { font-size: 0.75rem; color: var(--dim); letter-spacing: 0.02em; }
@@ -316,7 +316,7 @@
 	.stage { position: relative; display: flex; flex-direction: column; align-items: center; scroll-margin-top: 0.5rem; }
 	.stage :global(svg) { position: relative; max-width: min(80svh, 56.25rem); }
 	.wheel-box { position: relative; width: 100%; max-width: min(80svh, 56.25rem); }
-	h1 { font: 400 clamp(2.375rem, 4.6vw, 3.625rem)/1.02 'Cormorant Garamond', serif; margin: 0 0 0.875rem; letter-spacing: -0.01em; }
+	h1 { font: 400 clamp(2.375rem, 4.6vw, 3.625rem)/1.02 var(--serif); margin: 0 0 0.875rem; letter-spacing: -0.01em; }
 	h1 i { color: var(--metal); }
 	.lede { color: var(--dim); margin: 0 0 1.375rem; max-width: 36ch; }
 	.err { color: var(--hard); font-size: 0.8125rem; }
@@ -333,14 +333,14 @@
 	.data { width: 100%; max-width: 96.5rem; margin: 0.5rem auto 3rem; padding: 1.125rem 1.75rem 1.75rem; animation: rise 0.6s ease both; }
 	@keyframes rise { from { opacity: 0; transform: translateY(0.875rem); } to { opacity: 1; transform: none; } }
 	.sec { display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid var(--line); padding-top: 0.75rem; margin-bottom: 0.875rem; gap: 0.75rem; flex-wrap: wrap; }
-	.sec h2 { font: 400 1.625rem/1 'Cormorant Garamond', serif; margin: 0; }
-	.sec span { font: 400 0.75rem 'IBM Plex Mono', monospace; color: var(--dim); }
+	.sec h2 { font: 400 1.625rem/1 var(--serif); margin: 0; }
+	.sec span { font: 400 0.75rem var(--mono); color: var(--dim); }
 	.hint { font-size: 0.75rem; color: var(--faint); margin: 0.75rem 0 0; }
 	.to-table { position: fixed; left: 50%; bottom: 1.375rem; z-index: 30; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 0.375rem; background: none; border: 0; padding: 0; color: var(--metal); animation: arrive 0.6s ease both; }
 	.to-table:hover { transform: translateX(-50%) translateY(-2px); }
 	/* The circle itself pulses: a soft glow that breathes with it, so nothing drifts apart. */
 	.to-table svg { width: 3rem; height: 3rem; padding: 0.75rem; border-radius: 50%; border: 1px solid var(--metal); background: color-mix(in srgb, var(--bg) 88%, transparent); animation: pulse 1.8s ease-in-out infinite; }
-	.to-table .label { font: 500 0.6875rem 'IBM Plex Mono', monospace; letter-spacing: 0.08em; text-transform: uppercase; color: var(--dim); }
+	.to-table .label { font: 500 0.6875rem var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--dim); }
 	@keyframes pulse {
 		0%, 100% { transform: translateY(0) scale(1); box-shadow: 0 0 0 0 color-mix(in srgb, var(--metal) 0%, transparent); }
 		50% { transform: translateY(0.1875rem) scale(1.06); box-shadow: 0 0 1.125rem 0.125rem color-mix(in srgb, var(--metal) 45%, transparent); }

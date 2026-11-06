@@ -92,7 +92,7 @@
 	.field { min-width: 0; }
 	label { display: block; font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.11em; text-transform: uppercase; color: var(--dim); margin: 0 0 0.375rem; }
 	.fmt { margin-left: 0.25rem; font-weight: 400; letter-spacing: 0.04em; color: var(--faint); }
-	input { width: 100%; background: transparent; border: 0; border-bottom: 1px solid var(--line); color: var(--ink); font: 500 0.9375rem 'IBM Plex Mono', monospace; padding: 0.4375rem 0; outline: 0; border-radius: 0; }
+	input { width: 100%; background: transparent; border: 0; border-bottom: 1px solid var(--line); color: var(--ink); font: 500 0.9375rem var(--mono); padding: 0.4375rem 0; outline: 0; border-radius: 0; }
 	input::placeholder { color: var(--faint); }
 	/* Same fixed height as the time field next to it, whose native controls make it taller. */
 	input { box-sizing: border-box; height: 2.375rem; padding-right: 2rem; }

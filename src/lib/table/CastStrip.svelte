@@ -23,7 +23,7 @@
 {/if}
 
 <style>
-	.strip { display: none; margin: 0.25rem 0 0; justify-content: center; gap: 0.625rem; font: 500 0.8125rem 'IBM Plex Mono', monospace; color: var(--metal); }
+	.strip { display: none; margin: 0.25rem 0 0; justify-content: center; gap: 0.625rem; font: 500 0.8125rem var(--mono); color: var(--metal); }
 	.dim { color: var(--dim); }
 	@media (max-width: 53.75em) { .strip { display: flex; } }
 </style>
