@@ -40,6 +40,8 @@ const de: Messages = {
 		dateFormatHint: 'TT.MM.JJJJ',
 		datePlaceholder: 'TT.MM.JJJJ',
 		noSuchDate: 'Dieses Datum gibt es nicht',
+		badDay: 'Tag: 01 bis 31',
+		badMonth: 'Monat: 01 bis 12',
 		calendar: 'Datum im Kalender wählen',
 		calendarTitle: 'Im Kalender wählen',
 		time: 'Uhrzeit',

@@ -43,6 +43,8 @@ const ru: Messages = {
 		dateFormatHint: 'ДД.ММ.ГГГГ',
 		datePlaceholder: 'ДД.ММ.ГГГГ',
 		noSuchDate: 'Такой даты нет',
+		badDay: 'День: от 01 до 31',
+		badMonth: 'Месяц: от 01 до 12',
 		calendar: 'Выбрать дату в календаре',
 		calendarTitle: 'Выбор в календаре',
 		time: 'Время',

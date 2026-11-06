@@ -52,6 +52,8 @@ const fr: Messages = {
 		dateFormatHint: 'JJ.MM.AAAA',
 		datePlaceholder: 'JJ.MM.AAAA',
 		noSuchDate: 'Cette date n’existe pas',
+		badDay: 'Jour : de 01 à 31',
+		badMonth: 'Mois : de 01 à 12',
 		calendar: 'Choisir la date dans un calendrier',
 		calendarTitle: 'Choisir dans un calendrier',
 		time: 'Heure',

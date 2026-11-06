@@ -38,6 +38,8 @@ const pt: Messages = {
 		dateFormatHint: 'DD.MM.AAAA',
 		datePlaceholder: 'DD.MM.AAAA',
 		noSuchDate: 'Essa data não existe',
+		badDay: 'Dia: de 01 a 31',
+		badMonth: 'Mês: de 01 a 12',
 		calendar: 'Escolher a data no calendário',
 		calendarTitle: 'Escolher no calendário',
 		time: 'Hora',

@@ -35,6 +35,8 @@ const ro: Messages = {
 		dateFormatHint: 'ZZ.LL.AAAA',
 		datePlaceholder: 'ZZ.LL.AAAA',
 		noSuchDate: 'Data nu există',
+		badDay: 'Ziua: de la 01 la 31',
+		badMonth: 'Luna: de la 01 la 12',
 		calendar: 'Alege data din calendar',
 		calendarTitle: 'Alege din calendar',
 		time: 'Ora',

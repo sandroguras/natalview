@@ -25,6 +25,9 @@ const en = {
 		dateFormatHint: 'DD.MM.YYYY',
 		datePlaceholder: 'DD.MM.YYYY',
 		noSuchDate: 'No such date',
+		/** Under the date field when a digit no real day or month could have was not taken. */
+		badDay: 'Day: 01 to 31',
+		badMonth: 'Month: 01 to 12',
 		calendar: 'Choose the date from a calendar',
 		calendarTitle: 'Choose from a calendar',
 		time: 'Time',

@@ -54,6 +54,8 @@ const uk: Messages = {
 		dateFormatHint: 'ДД.ММ.РРРР',
 		datePlaceholder: 'ДД.ММ.РРРР',
 		noSuchDate: 'Такої дати немає',
+		badDay: 'День: від 01 до 31',
+		badMonth: 'Місяць: від 01 до 12',
 		calendar: 'Вибрати дату в календарі',
 		calendarTitle: 'Вибір у календарі',
 		time: 'Час',

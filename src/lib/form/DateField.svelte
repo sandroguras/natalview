@@ -1,8 +1,9 @@
 <script lang="ts">
 	// One text field typed as DD.MM.YYYY (YYYY.MM.DD in Japanese and Chinese): fast from the keyboard, dots
 	// appear on their own, and the date is echoed in words underneath ("23 August 1979", "1979年8月23日")
-	// so day and month can never be swapped unnoticed.
-	import { dateEcho, formatDateText, maskDateInput, parseDateText, todayIso } from '$lib/time/dates';
+	// so day and month can never be swapped unnoticed. A digit no real day or month could have (month 15,
+	// day 35) is not taken, and the line underneath says why.
+	import { dateEcho, formatDateText, maskDate, parseDateText, todayIso } from '$lib/time/dates';
 	import { LOCALE_INFO } from '$lib/i18n/locales';
 	import { i18n } from '$lib/i18n/locale.svelte';
 
@@ -14,6 +15,8 @@
 	// svelte-ignore state_referenced_locally
 	let text = $state(formatDateText(value, LOCALE_INFO[i18n.locale].dateOrder));
 	let lastEmitted = value;
+	/** The part that just refused a digit, until the next keystroke. */
+	let rejected = $state<'day' | 'month' | null>(null);
 
 	// A date set from outside (a share link, "Edit details") refills the field.
 	$effect(() => {
@@ -21,6 +24,7 @@
 		if (v === lastEmitted) return;
 		lastEmitted = v;
 		text = formatDateText(v, order);
+		rejected = null;
 	});
 
 	const parsed = $derived(parseDateText(text, todayIso(), order));
@@ -39,7 +43,9 @@
 
 	function input(e: Event & { currentTarget: HTMLInputElement }) {
 		const deleting = e instanceof InputEvent && e.inputType.startsWith('delete');
-		text = maskDateInput(e.currentTarget.value, order, deleting);
+		const masked = maskDate(e.currentTarget.value, order, deleting);
+		text = masked.text;
+		rejected = masked.rejected;
 		e.currentTarget.value = text;
 		emit();
 	}
@@ -60,6 +66,7 @@
 	function picked() {
 		if (!picker.value) return;
 		text = formatDateText(picker.value, order);
+		rejected = null;
 		emit();
 	}
 </script>
@@ -83,8 +90,8 @@
 		</button>
 		<input bind:this={picker} class="native" type="date" min="1900-01-01" max={today} tabindex="-1" aria-hidden="true" onchange={picked} />
 	</div>
-	<p id="date-echo" class="echo" class:err={parsed === 'invalid'} aria-live="polite">
-		{#if parsed === 'invalid'}{msg.form.noSuchDate}{:else if words}{words}{:else}&nbsp;{/if}
+	<p id="date-echo" class="echo" class:err={parsed === 'invalid' || rejected} aria-live="polite">
+		{#if rejected === 'month'}{msg.form.badMonth}{:else if rejected === 'day'}{msg.form.badDay}{:else if parsed === 'invalid'}{msg.form.noSuchDate}{:else if words}{words}{:else}&nbsp;{/if}
 	</p>
 </div>
 
