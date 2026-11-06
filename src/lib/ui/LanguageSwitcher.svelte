@@ -1,13 +1,38 @@
 <script lang="ts">
-	// A native select: keyboard, screen readers and phone pickers all work out of the box.
-	import { LOCALES, LOCALE_INFO, STORAGE_KEY, type Locale } from '$lib/i18n/locales';
+	// The site's own dropdown: a panel that opens below the button, in the page's style. Every language is a
+	// real link to its page, so nothing depends on a hidden <select> keeping its state (which went stale after
+	// the browser's Back button and stopped the same language from being chosen again).
+	import { fly } from 'svelte/transition';
+	import { cubicOut } from 'svelte/easing';
+	import { LOCALES, LOCALE_INFO, STORAGE_KEY, localePath, type Locale } from '$lib/i18n/locales';
 	import { i18n } from '$lib/i18n/locale.svelte';
 	import { carryHash, switchHref } from '$lib/i18n/switch';
 	import { saveDraft } from '$lib/form/draft';
 	import { onScreen } from '$lib/share/current.svelte';
 
-	function choose(e: Event & { currentTarget: HTMLSelectElement }) {
-		const target = e.currentTarget.value as Locale;
+	let open = $state(false);
+	let wrap = $state<HTMLElement | null>(null);
+	let trigger = $state<HTMLButtonElement | null>(null);
+	let list = $state<HTMLElement | null>(null);
+
+	const items = () => [...(list?.querySelectorAll<HTMLAnchorElement>('a') ?? [])];
+
+	function toggle(fromKeyboard = false) {
+		open = !open;
+		// Opened from the keyboard: start on the current language, so arrows move from there.
+		if (open && fromKeyboard) requestAnimationFrame(() => items().find((a) => a.lang === i18n.locale)?.focus());
+	}
+	function close(refocus = false) {
+		open = false;
+		if (refocus) trigger?.focus();
+	}
+
+	function go(e: MouseEvent, target: Locale) {
+		// A modified click (new tab, new window) just follows the plain link.
+		if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+		e.preventDefault();
+		open = false;
+		if (target === i18n.locale) return;
 		// Remembered, so the root sends the visitor here next time; a blocked storage just means no memory.
 		try {
 			localStorage.setItem(STORAGE_KEY, target);
@@ -21,28 +46,74 @@
 		}
 		location.assign(switchHref(target, hash, location.search));
 	}
+
+	function onListKey(e: KeyboardEvent) {
+		const all = items();
+		const i = all.indexOf(document.activeElement as HTMLAnchorElement);
+		const move = (n: number) => all[(n + all.length) % all.length]?.focus();
+		if (e.key === 'ArrowDown') move(i + 1);
+		else if (e.key === 'ArrowUp') move(i - 1);
+		else if (e.key === 'Home') move(0);
+		else if (e.key === 'End') move(all.length - 1);
+		else if (e.key === 'Escape') close(true);
+		else if (e.key === 'Tab') close();
+		else return;
+		e.preventDefault();
+	}
 </script>
 
-<!-- Closed, it shows a short code (EN, RU, 日本語); the list itself names every language in full. The real
-     select lies invisibly over the whole pill, so a tap anywhere on it opens the native picker. -->
-<label class="lang">
-	<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9S9.4 5.7 12 3z" /></svg>
-	<span class="code" aria-hidden="true">{LOCALE_INFO[i18n.locale].short}</span>
-	<span class="caret" aria-hidden="true"></span>
-	<select aria-label={i18n.m.header.language} value={i18n.locale} onchange={choose}>
-		{#each LOCALES as l}<option value={l} lang={l}>{LOCALE_INFO[l].native}</option>{/each}
-	</select>
-</label>
+<svelte:window
+	onclick={(e) => open && wrap && !wrap.contains(e.target as Node) && close()}
+	onkeydown={(e) => open && e.key === 'Escape' && close(true)}
+	onpageshow={() => (open = false)}
+/>
+
+<div class="lang" bind:this={wrap}>
+	<button
+		class="trigger"
+		class:on={open}
+		bind:this={trigger}
+		aria-haspopup="menu"
+		aria-expanded={open}
+		aria-label={i18n.m.header.language}
+		onclick={(e) => toggle(e.detail === 0)}
+		onkeydown={(e) => e.key === 'ArrowDown' && !open && (e.preventDefault(), toggle(true))}
+	>
+		<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9S9.4 5.7 12 3z" /></svg>
+		<span class="code">{LOCALE_INFO[i18n.locale].short}</span>
+		<span class="caret" aria-hidden="true"></span>
+	</button>
+	{#if open}
+		<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
+		<ul class="menu" role="menu" bind:this={list} onkeydown={onListKey} transition:fly={{ y: -6, duration: 180, easing: cubicOut }}>
+			{#each LOCALES as l (l)}
+				<li role="none">
+					<a role="menuitem" href={localePath(l)} lang={l} hreflang={l} aria-current={l === i18n.locale ? 'true' : undefined} class:current={l === i18n.locale} onclick={(e) => go(e, l)}>
+						<span>{LOCALE_INFO[l].native}</span>
+						{#if l === i18n.locale}<svg class="check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>{/if}
+					</a>
+				</li>
+			{/each}
+		</ul>
+	{/if}
+</div>
 
 <style>
-	.lang { position: relative; display: inline-flex; align-items: center; gap: 0.375rem; border: 1px solid var(--line); border-radius: 62.4375rem; color: var(--ink); padding: 0.375rem 0.625rem 0.375rem 0.5rem; font: 500 0.75rem var(--sans); cursor: pointer; }
-	.lang:hover, .lang:focus-within { border-color: var(--metal); }
-	svg { width: 1rem; height: 1rem; color: var(--metal); flex: none; }
+	.lang { position: relative; }
+	.trigger { display: inline-flex; align-items: center; gap: 0.375rem; background: transparent; border: 1px solid var(--line); border-radius: 62.4375rem; color: var(--ink); padding: 0.375rem 0.625rem 0.375rem 0.5rem; font: 500 0.75rem var(--sans); }
+	.trigger:hover, .trigger.on { border-color: var(--metal); transform: none; }
+	.trigger svg { width: 1rem; height: 1rem; color: var(--metal); flex: none; }
 	.code { letter-spacing: 0.04em; white-space: nowrap; }
-	.caret { width: 0.375rem; height: 0.375rem; margin: -0.125rem 0 0 0.0625rem; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); opacity: 0.7; }
-	select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 1rem; border: 0; }
-	select option { color: var(--ink); background: var(--bg); }
+	.caret { width: 0.375rem; height: 0.375rem; margin: -0.125rem 0 0 0.0625rem; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); opacity: 0.7; transition: transform 0.2s ease; }
+	.trigger.on .caret { transform: translateY(0.1875rem) rotate(225deg); }
+	/* Opens below the button, right-aligned with it, over the page (not over the browser). */
+	.menu { position: absolute; right: 0; top: calc(100% + 0.5rem); z-index: 60; min-width: 13rem; max-height: calc(100svh - 5rem); overflow-y: auto; margin: 0; padding: 0.375rem; list-style: none; background: var(--panel); border: 1px solid var(--line); border-radius: 0.875rem; box-shadow: 0 1.25rem 3rem -0.75rem color-mix(in srgb, var(--bg) 85%, transparent); }
+	.menu a { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.625rem 0.875rem; border-radius: 0.5rem; color: var(--ink); text-decoration: none; font: 400 0.9375rem var(--sans); outline: 0; }
+	.menu a:hover, .menu a:focus-visible { background: color-mix(in srgb, var(--metal) 14%, transparent); }
+	.menu a.current { color: var(--metal); font-weight: 600; }
+	.check { width: 1rem; height: 1rem; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 	@media (pointer: coarse) {
-		.lang { min-height: 2.75rem; padding: 0 0.75rem 0 0.625rem; }
+		.trigger { min-height: 2.75rem; padding: 0 0.75rem 0 0.625rem; }
+		.menu a { min-height: 2.75rem; }
 	}
 </style>
