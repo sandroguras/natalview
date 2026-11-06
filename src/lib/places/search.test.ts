@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import fixture from './fixture.json';
 import { normalize } from './normalize';
-import { indexPlaces, searchPlaces, shardKey, type PlaceFile } from './search';
+import { cjkShardKey, hasCjk, indexPlaces, loadPlaces, searchPlaces, shardKey, type PlaceFile } from './search';
 
 const idx = indexPlaces(fixture as unknown as PlaceFile);
 const first = (q: string) => searchPlaces(idx, q)[0];
@@ -83,5 +83,50 @@ describe('sameText', () => {
 	it('notices a real edit', async () => {
 		const { sameText } = await import('./normalize');
 		expect(sameText('Kyi', 'Kyiv, Kyiv City, Ukraine')).toBe(false);
+	});
+});
+
+describe('Turkish letters', () => {
+	it('folds dotless ı and dotted İ to plain i', () => {
+		expect(normalize('Diyarbakır')).toBe('diyarbakir');
+		expect(normalize('İzmir')).toBe('izmir');
+	});
+	it('finds Diyarbakır typed either way', () => {
+		expect(searchPlaces(idx, 'diyarbakir')[0].name).toBe('Diyarbakır');
+		expect(searchPlaces(idx, 'Diyarbakır')[0].name).toBe('Diyarbakır');
+	});
+});
+
+describe('Chinese and Japanese names', () => {
+	const first = (q: string) => searchPlaces(idx, q)[0];
+	it('finds Tokyo by its Japanese and its Simplified Chinese name', () => {
+		expect(first('東京').name).toBe('Tokyo');
+		expect(first('东京').name).toBe('Tokyo');
+		expect(first('とうきょう').name).toBe('Tokyo');
+	});
+	it('finds Beijing as 北京', () => expect(first('北京').name).toBe('Beijing'));
+	it('ignores Latin words typed after the characters', () => expect(first('東京 Japan').name).toBe('Tokyo'));
+	it('tells Han and kana from other scripts', () => {
+		expect(hasCjk('東京')).toBe(true);
+		expect(hasCjk('とうきょう')).toBe(true);
+		expect(hasCjk('トウキョウ')).toBe(true);
+		expect(hasCjk('Tokyo')).toBe(false);
+		expect(hasCjk('Київ')).toBe(false);
+	});
+	it('keys the Chinese/Japanese pack by the first character', () => {
+		expect(cjkShardKey('東京')).toBe('c' + ('東'.codePointAt(0)! % 64).toString(16).padStart(2, '0'));
+		expect(cjkShardKey('Tokyo 東京')).toBe(cjkShardKey('東京'));
+	});
+	it('downloads the pack only for Chinese or Japanese input', async () => {
+		const urls: string[] = [];
+		const fake = ((url: string) => {
+			urls.push(url);
+			return Promise.resolve(new Response(JSON.stringify(url.endsWith('countries.json') ? {} : { v: 1, countries: {}, rows: [] })));
+		}) as unknown as typeof fetch;
+		await loadPlaces('東京', fake);
+		expect(urls).toContain(`/data/places-cjk/${cjkShardKey('東京')}.json`);
+		urls.length = 0;
+		await loadPlaces('Tokyo', fake);
+		expect(urls.some((u) => u.includes('places-cjk'))).toBe(false);
 	});
 });
