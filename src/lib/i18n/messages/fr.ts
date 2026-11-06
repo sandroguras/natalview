@@ -162,7 +162,7 @@ const fr: Messages = {
 		saved: 'Image enregistrée',
 		savedCopied: 'Image enregistrée, texte copié. Ajoutez l’image à votre publication',
 		instagramDesktop: 'Image enregistrée. Publiez-la depuis l’application Instagram de votre téléphone',
-		instagramNeedsImage: 'Cochez « Image » pour partager sur Instagram',
+		instagramNeedsImage: 'Cochez « Image » pour partager sur Instagram',
 		nativeTitle: 'Mon thème astral',
 		post: (sun: string, moon: string, rising?: string) =>
 			`Mon thème astral : Soleil en ${sun}, Lune en ${moon}${rising ? `, ascendant ${rising}` : ''}.`
