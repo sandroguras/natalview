@@ -53,31 +53,44 @@ export interface AxisLabel {
 	name: 'ASC' | 'DSC' | 'MC' | 'IC';
 	/** Longitude where the name sits, just beside the axis line (inside the house ring). */
 	nameAt: number;
-	/** Longitude of the degree: on the axis itself, out in the zodiac band (as on Astro-Seek); a sign glyph there may sit under it. */
-	degreeAt: number;
-	/** SVG rotation (degrees) that lays the degree along its axis line, never upside down. */
-	rotate: number;
 	/** Degree and minute within the sign, e.g. 4° and 00'; both ends of an axis read the same. */
 	deg: string;
 	min: string;
 }
 
-/** Direction of the line from the centre at `lon`, as an SVG rotation turned so text on it reads upright. */
-function alongLine(lon: number, asc: number): number {
-	let a = -(180 + lon - asc);
-	a = ((a % 360) + 540) % 360 - 180; // (-180, 180]
-	if (a > 90) a -= 180;
-	else if (a <= -90) a += 180;
-	return a === -0 ? 0 : a;
-}
-
-/** Labels for the four angles: the name beside each axis line, its exact degree out in the zodiac band. */
+/** Labels for the four angles: the name beside each axis line, and its exact degree (drawn with degreeArc). */
 export function axisLabels(asc: number, mc: number, offset = 4.2): AxisLabel[] {
 	const ends: [AxisLabel['name'], number, number][] = [
 		['ASC', asc, 1], ['DSC', asc + 180, 1], ['MC', mc, -1], ['IC', mc + 180, -1]
 	];
 	return ends.map(([name, lon, side]) => {
 		const { deg, min } = formatLon(lon);
-		return { name, nameAt: norm(lon + side * offset), degreeAt: norm(lon), rotate: alongLine(lon, asc), deg: `${deg}°`, min: `${String(min).padStart(2, '0')}'` };
+		return { name, nameAt: norm(lon + side * offset), deg: `${deg}°`, min: `${String(min).padStart(2, '0')}'` };
 	});
+}
+
+export interface DegreeArc {
+	/** SVG path for <textPath>: an arc around the wheel centred on the axis, always running left to right. */
+	d: string;
+	/** Radius of the arc the text sits on. */
+	r: number;
+	/** Upper half: the text stands on the arc and grows outward. Lower half: it hangs from a slightly wider arc. */
+	top: boolean;
+}
+
+/**
+ * The arc for an axis degree written around the outside of the wheel, centred where the axis meets it.
+ * Text on it reads left to right on both halves: on the lower half the arc runs the other way and sits
+ * `lift` further out, so the letters, hanging inward from it, keep the same distance from the wheel.
+ */
+export function degreeArc(lon: number, asc: number, r: number, half: number, lift = 11): DegreeArc {
+	const phi = -(180 + lon - asc); // screen angle, y pointing down
+	const top = Math.sin((phi * Math.PI) / 180) <= 1e-9;
+	const radius = top ? r : r + lift;
+	const at = (deg: number) => [500 + radius * Math.cos((deg * Math.PI) / 180), 500 + radius * Math.sin((deg * Math.PI) / 180)];
+	const [from, to] = top ? [phi - half, phi + half] : [phi + half, phi - half];
+	const [x0, y0] = at(from);
+	const [x1, y1] = at(to);
+	const n = (v: number) => v.toFixed(2);
+	return { d: `M ${n(x0)} ${n(y0)} A ${n(radius)} ${n(radius)} 0 0 ${top ? 1 : 0} ${n(x1)} ${n(y1)}`, r: radius, top };
 }

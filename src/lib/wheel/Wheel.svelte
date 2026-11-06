@@ -5,7 +5,7 @@
 	import { BODY_GLYPHS, SIGN_GLYPHS, ASPECT_TONE, elementOf } from '$lib/astro/glyphs';
 	import { formatLon } from '$lib/astro/format';
 	import type { Chart } from '$lib/astro/types';
-	import { axisLabels, polar, spreadLabels } from './geometry';
+	import { axisLabels, degreeArc, polar, spreadLabels } from './geometry';
 	import {
 		TIMELINE, afterglow, aspectWindow, easeInOutSine, easeOutQuint, pointWindow, progress
 	} from './timeline';
@@ -74,12 +74,17 @@
 			return { a: P(c, 246), b: P(c, angle ? 486 : 398), angle, num: P(c + (((next - c) % 360) + 360) % 360 / 2, 226), k };
 		}) ?? []
 	);
-	// Each angle: its name beside the axis line, inside the house ring, and its exact degree out in the
-	// zodiac band, sitting on the same line and laid along it, read left to right (as on Astro-Seek).
+	// Each angle: its name beside the axis line, inside the house ring, and its exact degree written around
+	// the outside of the wheel, centred where the axis meets the outer circle, always read left to right.
+	const uid = Math.random().toString(36).slice(2, 8);
 	const axes = $derived.by(() => {
 		if (!chart?.cusps) return [];
 		const mc = chart.points.find((p) => p.id === 'mc')!.lon;
-		return axisLabels(asc, mc).map((a) => ({ label: a.name, at: P(a.nameAt, 262), deg: a.deg, min: a.min, degAt: P(a.degreeAt, 449), rotate: a.rotate }));
+		const lons = { ASC: asc, DSC: asc + 180, MC: mc, IC: mc + 180 };
+		return axisLabels(asc, mc).map((a) => ({
+			label: a.name, at: P(a.nameAt, 262), deg: a.deg, min: a.min,
+			arc: degreeArc(lons[a.name], asc, 501, 14), id: `axis-deg-${uid}-${a.name}`
+		}));
 	});
 
 	const wheelPoints = $derived(chart ? chart.points.filter((p) => p.id !== 'asc' && p.id !== 'mc') : []);
@@ -293,10 +298,10 @@
 	</g>
 
 	{#if chart}
-		<g font-family="IBM Plex Mono, monospace" text-anchor="middle" dominant-baseline="central" opacity={axesOpacity} paint-order="stroke" stroke="var(--bg)" stroke-width="6" stroke-linejoin="round">
+		<g font-family="IBM Plex Mono, monospace" text-anchor="middle" opacity={axesOpacity} paint-order="stroke" stroke="var(--bg)" stroke-width="6" stroke-linejoin="round">
 			{#each axes as a}
-				<!-- Rotated about the point on the line, then lifted 11 units so the text sits on the line like on a ruler. -->
-				<text x={f(a.degAt[0])} y={f(a.degAt[1] - 11)} transform="rotate({a.rotate.toFixed(2)} {f(a.degAt[0])} {f(a.degAt[1])})" font-size="15"><tspan font-weight="500" fill="var(--ink)">{a.deg}</tspan><tspan fill="var(--dim)">{a.min}</tspan></text>
+				<path id={a.id} d={a.arc.d} fill="none" stroke="none" />
+				<text font-size="15"><textPath href="#{a.id}" startOffset="50%"><tspan font-weight="500" fill="var(--ink)">{a.deg}</tspan><tspan fill="var(--dim)">{a.min}</tspan></textPath></text>
 			{/each}
 		</g>
 	{/if}

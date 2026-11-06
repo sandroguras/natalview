@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { axisLabels, polar, spreadLabels } from './geometry';
+import { axisLabels, degreeArc, polar, spreadLabels } from './geometry';
 
 const gap = (a: number, b: number) => (((b - a) % 360) + 360) % 360;
 
@@ -49,22 +49,34 @@ describe('axisLabels', () => {
 		const out = axisLabels(296.17, 217.6);
 		expect(out.map((a) => [a.deg, a.min])).toEqual([["26°", "10'"], ["26°", "10'"], ["7°", "36'"], ["7°", "36'"]]);
 	});
-	it.each([4.0, 14.9, 15.0, 26.17, 0.0])('puts the degree on the axis line itself (at %s° of a sign), whatever sign glyph is there', (d) => {
-		const lon = 90 + d;
-		const axis = { ASC: lon, DSC: lon + 180, MC: lon + 90, IC: lon + 270 };
-		for (const a of axisLabels(lon, lon + 90)) expect(gapOf(a.degreeAt, axis[a.name])).toBeCloseTo(0, 9);
-	});
-	it('turns the degree along its axis line, never upside down', () => {
-		// ASC on the left, DSC on the right: horizontal; MC and IC near the vertical: turned to follow the line.
-		const [ascL, dscL, mcL, icL] = axisLabels(100, 10);
-		expect(ascL.rotate).toBeCloseTo(0, 6);
-		expect(dscL.rotate).toBeCloseTo(0, 6);
-		for (const a of axisLabels(37.3, 301.9)) {
-			expect(a.rotate).toBeGreaterThan(-90);
-			expect(a.rotate).toBeLessThanOrEqual(90);
+});
+
+describe('degreeArc', () => {
+	const ends = (d: string) => {
+		const n = d.match(/-?\d+(\.\d+)?/g)!.map(Number);
+		return { start: [n[0], n[1]], end: [n[n.length - 2], n[n.length - 1]] };
+	};
+	const angleOf = (p: number[]) => Math.atan2(p[1] - 500, p[0] - 500);
+
+	it.each([[100, 190], [100, 10], [37.3, 301.9], [37.3, 121.9]])(
+		'centres on the axis point outside the wheel (axis %s°, ASC %s°) and reads left to right',
+		(lon, asc) => {
+			const arc = degreeArc(lon, asc, 505, 12);
+			const { start, end } = ends(arc.d);
+			expect(start[0]).toBeLessThan(end[0]);
+			const axis = polar(lon, 505, asc);
+			const mid = (angleOf(start) + angleOf(end)) / 2;
+			// The arc's middle points at the axis (allowing for wrap-around at ±180°).
+			const diff = Math.abs(((mid - angleOf(axis) + 3 * Math.PI) % (2 * Math.PI)) - Math.PI);
+			expect(Math.min(diff, Math.abs(diff - Math.PI))).toBeLessThan(1e-4);
+			for (const p of [start, end]) expect(Math.hypot(p[0] - 500, p[1] - 500)).toBeCloseTo(arc.r, 1);
 		}
-		// MC 90° from the ASC is straight up: the line is vertical, so is the text.
-		expect(Math.abs(mcL.rotate)).toBeCloseTo(90, 6);
-		expect(Math.abs(icL.rotate)).toBeCloseTo(90, 6);
+	);
+	it('on the upper half the text grows outward from the arc; on the lower half it hangs from a wider arc', () => {
+		const up = degreeArc(280, 10, 505, 12); // 90° before the ASC: straight up
+		const down = degreeArc(100, 10, 505, 12); // 90° after the ASC: straight down
+		expect(up.top).toBe(true);
+		expect(down.top).toBe(false);
+		expect(down.r).toBeGreaterThan(up.r);
 	});
 });
