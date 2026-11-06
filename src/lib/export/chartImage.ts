@@ -14,6 +14,33 @@ export const IMAGE_WIDTH = 1200;
 
 export type ThemeColors = Record<string, string>;
 
+/** The picture is always light, whatever theme the page is in: a white sheet reads well on Reddit, Instagram and paper. */
+export const LIGHT_COLORS: ThemeColors = {
+	bg: '#ffffff',
+	bg2: '#f3f1ec',
+	panel: '#f6f4ef',
+	line: '#c8c2b6',
+	ink: '#1c1814',
+	dim: '#5e5548',
+	faint: '#8d8473',
+	metal: '#7c2d1a',
+	metal2: '#a78a5e',
+	glow: 'rgba(124,45,26,0)',
+	fire: '#b5381d',
+	earth: '#56702a',
+	air: '#a07a12',
+	water: '#1d6a78',
+	soft: '#1d6a78',
+	hard: '#b5381d',
+	laser: '#d4471c',
+	'laser-core': '#ffffff'
+};
+
+export interface ImageOptions {
+	/** Leave out the date, time and place; the chart itself stays. */
+	hideBirthData?: boolean;
+}
+
 const CJK_SANS = "'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei'";
 const CJK_SANS_JA = "'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans CJK JP', 'Yu Gothic', 'Meiryo'";
 const CJK_SERIF = "'Songti SC', 'Noto Serif CJK SC', 'SimSun'";
@@ -53,7 +80,8 @@ export function buildChartSvg(
 	wheelMarkup: string,
 	colors: ThemeColors,
 	m: Messages,
-	locale: Locale
+	locale: Locale,
+	opts: ImageOptions = {}
 ): { svg: string; width: number; height: number } {
 	const { SERIF, SANS, MONO } = fontStacks(locale);
 	const W = IMAGE_WIDTH;
@@ -67,7 +95,7 @@ export function buildChartSvg(
 		.map((p) => `${p.id === 'asc' ? m.result.rising : p.id === 'sun' ? m.result.sun : m.result.moon} ${m.signs[p.sign]}`)
 		.join('  ·  ');
 	parts.push(text(pad, 92, esc(m.image.title), `font-family="${SERIF}" font-size="52" fill="${c('ink')}"`));
-	parts.push(text(pad, 132, esc(`${humanDate(meta, m, locale)}  ·  ${meta.placeLabel}`), `font-family="${SANS}" font-size="20" fill="${c('dim')}"`));
+	parts.push(text(pad, 132, esc(opts.hideBirthData ? m.image.hidden : `${humanDate(meta, m, locale)}  ·  ${meta.placeLabel}`), `font-family="${SANS}" font-size="20" fill="${c('dim')}"`));
 	parts.push(text(pad, 166, esc(big3), `font-family="${SERIF}" font-size="26" fill="${c('metal')}"`));
 
 	// Wheel (the live SVG from the page, final frame)
@@ -160,7 +188,8 @@ export function buildChartSvg(
 	return { svg, width: W, height: H };
 }
 
-export const imageFilename = (meta: ExportMeta) => `natal-chart-${meta.date}.jpg`;
+export const imageFilename = (meta: ExportMeta, opts: { hidden?: boolean; variant?: 'tall' | 'instagram' } = {}) =>
+	`natal-chart${opts.hidden ? '' : `-${meta.date}`}${opts.variant === 'instagram' ? '-instagram' : ''}.jpg`;
 
 /** Theme colours from the page's CSS custom properties. */
 export function readThemeColors(): ThemeColors {

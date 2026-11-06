@@ -5,7 +5,7 @@ import { initEphemeris } from '$lib/astro/ephemeris';
 import { julianDayUT } from '$lib/astro/julian';
 import { DEFAULT_SETTINGS, type Chart } from '$lib/astro/types';
 import type { ExportMeta } from './aiText';
-import { buildChartSvg, IMAGE_WIDTH, imageFilename, resolveCssVars } from './chartImage';
+import { buildChartSvg, IMAGE_WIDTH, imageFilename, LIGHT_COLORS, resolveCssVars } from './chartImage';
 
 const colors = { bg: '#0c0a12', bg2: '#15111d', panel: '#191422', line: '#3a3145', ink: '#efe6d4', dim: '#a2967f', faint: '#6d6456', metal: '#cda85f', fire: '#e5714c', earth: '#9db368', air: '#e4cf8a', water: '#67b7c2', soft: '#6fb4c4', hard: '#e5714c', glow: 'rgba(205,168,95,.13)' };
 const meta: ExportMeta = { date: '1992-06-03', time: '07:40', offsetSeconds: 3600, tz: 'Europe/Lisbon', placeLabel: 'Lisbon, Portugal', lat: 38.7167, lon: -9.1333 };
@@ -68,5 +68,29 @@ describe('fontStacks', () => {
 		const ja = fontStacks('ja').SANS;
 		expect(ja.indexOf("'Hiragino Sans'")).toBeGreaterThan(-1);
 		expect(ja.indexOf("'Hiragino Sans'")).toBeLessThan(ja.indexOf("'PingFang SC'") === -1 ? Infinity : ja.indexOf("'PingFang SC'"));
+	});
+});
+
+describe('light picture', () => {
+	it('hides date, time and place when asked, keeping the chart', () => {
+		const { svg } = buildChartSvg(chart, meta, wheel, LIGHT_COLORS, en, 'en', { hideBirthData: true });
+		expect(svg).toContain(en.image.hidden);
+		expect(svg).not.toContain('Lisbon');
+		expect(svg).not.toContain('1992');
+		expect(svg).not.toContain('07:40');
+		expect(svg).toContain('viewBox="0 0 1000 1000"');
+	});
+	it('paints the wheel with the light palette', () => {
+		const dark = '<svg viewBox="0 0 1000 1000"><circle fill="var(--bg)" stroke="var(--ink)"/><stop style="stop-color: var(--bg)"/></svg>';
+		const { svg } = buildChartSvg(chart, meta, dark, LIGHT_COLORS, en, 'en');
+		expect(svg).toContain('<rect width="1200"');
+		expect(svg).toContain('fill="#ffffff"');
+		expect(svg).not.toMatch(/#0c0a12|#efe6d4/);
+	});
+	it('names files without the date when the birth data is hidden', () => {
+		expect(imageFilename(meta)).toBe('natal-chart-1992-06-03.jpg');
+		expect(imageFilename(meta, { variant: 'instagram' })).toBe('natal-chart-1992-06-03-instagram.jpg');
+		expect(imageFilename(meta, { hidden: true })).toBe('natal-chart.jpg');
+		expect(imageFilename(meta, { hidden: true, variant: 'instagram' })).toBe('natal-chart-instagram.jpg');
 	});
 });
