@@ -4,6 +4,8 @@
 	import { loadPlaces, searchPlaces, type PlaceHit } from '$lib/places/search';
 	import type { Place } from './types';
 	import { i18n } from '$lib/i18n/locale.svelte';
+	import { LOCALE_INFO } from '$lib/i18n/locales';
+	import { countryName } from '$lib/places/countryName';
 
 	let { place = $bindable() }: { place: Place | null } = $props();
 	const msg = $derived(i18n.m);
@@ -63,7 +65,9 @@
 		}
 	}
 
-	const labelOf = (h: PlaceHit) => [h.name, h.admin1, h.country].filter((x, i, a) => x && a.indexOf(x) === i).join(', ');
+	/** The country in the visitor's language. */
+	const country = (h: PlaceHit) => countryName(h.countryCode, LOCALE_INFO[i18n.locale].intl, h.country);
+	const labelOf = (h: PlaceHit) => [h.name, h.admin1, country(h)].filter((x, i, a) => x && a.indexOf(x) === i).join(', ');
 
 	function choose(h: PlaceHit) {
 		place = { id: h.id, label: labelOf(h), lat: h.lat, lon: h.lon, tz: h.tz };
@@ -119,7 +123,7 @@
 						<li role="option" aria-selected={i === active}>
 							<button type="button" class:active={i === active} onmousedown={(e) => e.preventDefault()} onclick={() => choose(h)}>
 								<span class="nm">{h.name}</span>
-								<span class="rg">{[h.admin1, h.country].filter(Boolean).join(', ')}</span>
+								<span class="rg">{[h.admin1, country(h)].filter(Boolean).join(', ')}</span>
 								{#if h.formerly}<span class="fm">{msg.place.formerly(h.formerly)}</span>{:else if h.alsoKnownAs}<span class="fm">{msg.place.also(h.alsoKnownAs)}</span>{/if}
 							</button>
 						</li>

@@ -23,6 +23,8 @@
 	import { tableClock, totalDuration } from '$lib/wheel/timeline';
 	import Wheel from '$lib/wheel/Wheel.svelte';
 	import { i18n } from '$lib/i18n/locale.svelte';
+	import { LOCALE_INFO } from '$lib/i18n/locales';
+	import { countryName } from '$lib/places/countryName';
 
 	const msg = $derived(i18n.m);
 
@@ -124,7 +126,7 @@
 			const index = await loadPlaces(p.slug);
 			const row = index.rows.find((r) => r.id === p.id);
 			if (!row) return null;
-			const label = [row.name, row.admin1, index.countries[row.country] ?? row.country].filter((x, i, a) => x && a.indexOf(x) === i).join(', ');
+			const label = [row.name, row.admin1, countryName(row.country, LOCALE_INFO[i18n.locale].intl, index.countries[row.country] ?? row.country)].filter((x, i, a) => x && a.indexOf(x) === i).join(', ');
 			return { id: row.id, label, lat: row.lat, lon: row.lon, tz: row.tz };
 		} catch {
 			return null;

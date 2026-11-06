@@ -44,7 +44,10 @@ export interface PlaceIndex {
 export interface PlaceHit {
 	id: number;
 	name: string;
+	/** English country name. */
 	country: string;
+	/** ISO code, for the country's name in the visitor's language. */
+	countryCode: string;
 	admin1: string;
 	lat: number;
 	lon: number;
@@ -152,6 +155,7 @@ export function searchPlaces(index: PlaceIndex, query: string, limit = 8): Place
 		id: row.id,
 		name: row.name,
 		country: index.countries[row.country] ?? row.country,
+		countryCode: row.country,
 		admin1: row.admin1,
 		lat: row.lat,
 		lon: row.lon,
