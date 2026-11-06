@@ -67,3 +67,10 @@ select {
 :root[data-theme='dark'] select:hover, :root[data-theme='dark'] select:focus { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23cda85f' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important; }
 :root[data-theme='light'] select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%236b5d49' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important; }
 :root[data-theme='light'] select:hover, :root[data-theme='light'] select:focus { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%237c2d1a' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important; }
+
+/* Language switch: the page fades out (pageFade.ts, 180 ms) and the next one fades in. The html background
+   stays in the theme colour, so there is no white flash in between. */
+html.fade-out body{opacity:0;transition:opacity .18s ease}
+html.fade-in body{animation:page-in .32s ease both}
+@keyframes page-in{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){html.fade-out body{transition:none}html.fade-in body{animation:none}}

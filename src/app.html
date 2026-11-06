@@ -8,6 +8,15 @@
 			try { var t = localStorage.getItem('theme'); } catch (e) {}
 			document.documentElement.dataset.theme =
 				t === 'light' || t === 'dark' ? t : matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+			// Arriving from a language switch: fade in (src/lib/ui/pageFade.ts sets the flag, app.css animates).
+			try {
+				if (sessionStorage.getItem('natal-fade')) {
+					sessionStorage.removeItem('natal-fade');
+					document.documentElement.classList.add('fade-in');
+					// Safety net: never leave the page invisible if the animation is held back (e.g. a background tab).
+					setTimeout(function () { document.documentElement.classList.remove('fade-in'); }, 700);
+				}
+			} catch (e) {}
 		</script>
 		%sveltekit.head%
 	</head>
