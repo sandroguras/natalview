@@ -1,0 +1,66 @@
+// Every language must have every text, none left in English, in the same shape as English.
+import { describe, expect, it } from 'vitest';
+import { loadTexts } from '$lib/content/placements';
+import en from './messages/en';
+import { loadMessages, type Locale } from './index';
+
+/** Languages whose files exist. Each translation adds itself here. */
+const READY: Locale[] = ['en'];
+
+/** Key paths that may stay the same as English in every language (proper names, symbols, abbreviations). */
+const SAME_EVERYWHERE = new Set([
+	'form.houseSystems.placidus', 'form.houseSystems.koch', 'form.houseSystems.porphyry',
+	'form.houseSystems.regiomontanus', 'form.houseSystems.campanus',
+	'bodies.asc', 'bodies.mc', 'form.offsetDst', 'ai.answerIn'
+]);
+
+type Leaf = { path: string; value: string };
+
+/** Every text in a messages object, by key path; functions are called with sample arguments. */
+function leaves(obj: unknown, path = ''): Leaf[] {
+	if (typeof obj === 'string') return [{ path, value: obj }];
+	if (typeof obj === 'function') {
+		const f = obj as (...args: unknown[]) => string;
+		return [{ path: path + '()', value: f(...Array.from({ length: f.length }, (_, i) => (i === 2 ? true : `X${i}`))) }];
+	}
+	if (Array.isArray(obj)) return obj.flatMap((v, i) => leaves(v, `${path}[${i}]`));
+	return Object.entries(obj as Record<string, unknown>).flatMap(([k, v]) => leaves(v, path ? `${path}.${k}` : k));
+}
+
+const enLeaves = leaves(en);
+
+describe.each(READY)('%s', (locale) => {
+	it('has every text English has, and nothing else', async () => {
+		const m = await loadMessages(locale);
+		expect(leaves(m).map((l) => l.path)).toEqual(enLeaves.map((l) => l.path));
+	});
+
+	it('has no empty text', async () => {
+		const m = await loadMessages(locale);
+		for (const l of leaves(m)) if (l.path !== 'ai.answerIn' || locale !== 'en') expect(l.value.trim(), l.path).not.toBe('');
+	});
+
+	it.skipIf(locale === 'en')('leaves nothing in English', async () => {
+		const m = await loadMessages(locale);
+		const file = (await import(`./messages/${locale}.ts`)) as { sameAsEnglish?: string[] };
+		const allowed = new Set([...SAME_EVERYWHERE, ...(file.sameAsEnglish ?? [])]);
+		const english = new Map(enLeaves.map((l) => [l.path, l.value]));
+		const left = leaves(m).filter((l) => !allowed.has(l.path.replace(/\(\)$/, '')) && l.value === english.get(l.path));
+		expect(left.map((l) => l.path)).toEqual([]);
+	});
+
+	it('has a placement text for every body in every sign', async () => {
+		const texts = await loadTexts(locale);
+		const enTexts = await loadTexts('en');
+		expect(Object.keys(texts.signs).sort()).toEqual(Object.keys(enTexts.signs).sort());
+		for (const [body, list] of Object.entries(texts.signs)) {
+			expect(list, body).toHaveLength(12);
+			for (const t of list!) expect(t.trim(), body).not.toBe('');
+		}
+	});
+
+	it.skipIf(locale !== 'ro')('writes ș and ț with a comma, not a cedilla', async () => {
+		const all = JSON.stringify([leaves(await loadMessages(locale)), await loadTexts(locale)]);
+		expect(all).not.toMatch(/[ŞşŢţ]/);
+	});
+});
