@@ -25,31 +25,60 @@
 		return `${d} ${MONTHS[m - 1]} ${y}`;
 	});
 
-	function input(e: Event & { currentTarget: HTMLInputElement }) {
-		const deleting = e instanceof InputEvent && e.inputType.startsWith('delete');
-		text = maskDateInput(e.currentTarget.value, deleting);
-		e.currentTarget.value = text;
+	function emit() {
 		const next = parsed && parsed !== 'invalid' ? parsed : '';
 		if (next === value) return;
 		lastEmitted = next;
 		value = next;
 		onchange?.();
 	}
+
+	function input(e: Event & { currentTarget: HTMLInputElement }) {
+		const deleting = e instanceof InputEvent && e.inputType.startsWith('delete');
+		text = maskDateInput(e.currentTarget.value, deleting);
+		e.currentTarget.value = text;
+		emit();
+	}
+
+	// The calendar button opens the browser's own date picker on a hidden date input; what is picked is
+	// written into the text field as DD.MM.YYYY, so typing and picking end up in the same place.
+	let picker: HTMLInputElement;
+	const today = todayIso();
+	function openPicker() {
+		picker.value = parsed && parsed !== 'invalid' ? parsed : '';
+		try {
+			picker.showPicker();
+		} catch {
+			picker.focus();
+			picker.click();
+		}
+	}
+	function picked() {
+		if (!picker.value) return;
+		text = formatDateText(picker.value);
+		emit();
+	}
 </script>
 
 <div class="field">
 	<label for="date">Date <span class="fmt">DD.MM.YYYY</span></label>
-	<input
-		id="date"
-		inputmode="numeric"
-		autocomplete="off"
-		placeholder="DD.MM.YYYY"
-		maxlength="10"
-		value={text}
-		oninput={input}
-		aria-describedby="date-echo"
-		aria-invalid={parsed === 'invalid'}
-	/>
+	<div class="box">
+		<input
+			id="date"
+			inputmode="numeric"
+			autocomplete="off"
+			placeholder="DD.MM.YYYY"
+			maxlength="10"
+			value={text}
+			oninput={input}
+			aria-describedby="date-echo"
+			aria-invalid={parsed === 'invalid'}
+		/>
+		<button type="button" class="cal" aria-label="Choose the date from a calendar" title="Choose from a calendar" onclick={openPicker}>
+			<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5" /><path d="M3.5 10h17M8 3v4M16 3v4" /></svg>
+		</button>
+		<input bind:this={picker} class="native" type="date" min="1900-01-01" max={today} tabindex="-1" aria-hidden="true" onchange={picked} />
+	</div>
 	<p id="date-echo" class="echo" class:err={parsed === 'invalid'} aria-live="polite">
 		{#if parsed === 'invalid'}No such date{:else if words}{words}{:else}&nbsp;{/if}
 	</p>
@@ -61,7 +90,16 @@
 	.fmt { margin-left: 0.25rem; font-weight: 400; letter-spacing: 0.04em; color: var(--faint); }
 	input { width: 100%; background: transparent; border: 0; border-bottom: 1px solid var(--line); color: var(--ink); font: 500 0.9375rem 'IBM Plex Mono', monospace; padding: 0.4375rem 0; outline: 0; border-radius: 0; }
 	input::placeholder { color: var(--faint); }
+	/* Same fixed height as the time field next to it, whose native controls make it taller. */
+	input { box-sizing: border-box; height: 2.375rem; padding-right: 2rem; }
 	input:focus { border-color: var(--metal); }
+	.box { position: relative; }
+	/* Sits where the clock icon sits in the time field next to it. */
+	.cal { position: absolute; right: 0; top: 50%; transform: translateY(-50%); display: grid; place-items: center; width: 1.75rem; height: 1.75rem; padding: 0; background: none; border: 0; border-radius: 0.25rem; color: var(--ink); cursor: pointer; }
+	.cal:hover { color: var(--metal); transform: translateY(-50%); }
+	.cal svg { width: 1.125rem; height: 1.125rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+	/* The real date input only hosts the browser's picker: invisible, under the button, never focused by Tab. */
+	.native { position: absolute; right: 0; bottom: 0; width: 1.75rem; height: 0; padding: 0; border: 0; opacity: 0; pointer-events: none; }
 	.echo { margin: 0.3125rem 0 0; min-height: 1.1em; font-size: 0.75rem; color: var(--dim); }
 	.echo.err { color: var(--hard); }
 </style>
