@@ -38,8 +38,6 @@ describe('spreadLabels', () => {
 
 describe('axisLabels', () => {
 	const gapOf = (a: number, b: number) => Math.abs(((((a - b) % 360) + 540) % 360) - 180);
-	/** Distance from a longitude to the nearest sign glyph (drawn at 15° of each sign). */
-	const toGlyph = (lon: number) => Math.abs((((lon % 30) + 30) % 30) - 15);
 
 	it('names each axis beside its line, inside the house ring', () => {
 		const out = axisLabels(274.0, 235.95);
@@ -50,6 +48,11 @@ describe('axisLabels', () => {
 	it('gives degree and minute within the sign, the same at both ends of an axis', () => {
 		const out = axisLabels(296.17, 217.6);
 		expect(out.map((a) => [a.deg, a.min])).toEqual([["26°", "10'"], ["26°", "10'"], ["7°", "36'"], ["7°", "36'"]]);
+	});
+	it.each([4.0, 14.9, 15.0, 26.17, 0.0])('puts the degree on the axis line itself (at %s° of a sign), whatever sign glyph is there', (d) => {
+		const lon = 90 + d;
+		const axis = { ASC: lon, DSC: lon + 180, MC: lon + 90, IC: lon + 270 };
+		for (const a of axisLabels(lon, lon + 90)) expect(gapOf(a.degreeAt, axis[a.name])).toBeCloseTo(0, 9);
 	});
 	it('turns the degree along its axis line, never upside down', () => {
 		// ASC on the left, DSC on the right: horizontal; MC and IC near the vertical: turned to follow the line.
@@ -64,18 +67,4 @@ describe('axisLabels', () => {
 		expect(Math.abs(mcL.rotate)).toBeCloseTo(90, 6);
 		expect(Math.abs(icL.rotate)).toBeCloseTo(90, 6);
 	});
-	it.each([4.0, 12.0, 14.9, 15.0, 15.2, 18.0, 26.17, 29.99, 0.0])(
-		'puts the degree in the zodiac band hugging the axis (at %s° of a sign), clear of the sign glyph',
-		(d) => {
-			for (const sign of [0, 3, 9]) {
-				const lon = sign * 30 + d;
-				for (const a of axisLabels(lon, lon + 90)) {
-					const axis = a.name === 'ASC' ? lon : a.name === 'DSC' ? lon + 180 : a.name === 'MC' ? lon + 90 : lon + 270;
-					expect(gapOf(a.degreeAt, axis)).toBeGreaterThanOrEqual(2 - 1e-9);
-					expect(gapOf(a.degreeAt, axis)).toBeLessThanOrEqual(7);
-					expect(toGlyph(a.degreeAt)).toBeGreaterThanOrEqual(4.5 - 1e-9);
-				}
-			}
-		}
-	);
 });

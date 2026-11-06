@@ -75,7 +75,7 @@
 		}) ?? []
 	);
 	// Each angle: its name beside the axis line, inside the house ring, and its exact degree out in the
-	// zodiac band, hugging the same line and laid along it, read left to right (as on Astro-Seek).
+	// zodiac band, sitting on the same line and laid along it, read left to right (as on Astro-Seek).
 	const axes = $derived.by(() => {
 		if (!chart?.cusps) return [];
 		const mc = chart.points.find((p) => p.id === 'mc')!.lon;
@@ -295,7 +295,8 @@
 	{#if chart}
 		<g font-family="IBM Plex Mono, monospace" text-anchor="middle" dominant-baseline="central" opacity={axesOpacity} paint-order="stroke" stroke="var(--bg)" stroke-width="6" stroke-linejoin="round">
 			{#each axes as a}
-				<text x={f(a.degAt[0])} y={f(a.degAt[1])} transform="rotate({a.rotate.toFixed(2)} {f(a.degAt[0])} {f(a.degAt[1])})" font-size="15"><tspan font-weight="500" fill="var(--ink)">{a.deg}</tspan><tspan fill="var(--dim)">{a.min}</tspan></text>
+				<!-- Rotated about the point on the line, then lifted 11 units so the text sits on the line like on a ruler. -->
+				<text x={f(a.degAt[0])} y={f(a.degAt[1] - 11)} transform="rotate({a.rotate.toFixed(2)} {f(a.degAt[0])} {f(a.degAt[1])})" font-size="15"><tspan font-weight="500" fill="var(--ink)">{a.deg}</tspan><tspan fill="var(--dim)">{a.min}</tspan></text>
 			{/each}
 		</g>
 	{/if}
