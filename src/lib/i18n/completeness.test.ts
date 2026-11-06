@@ -2,10 +2,15 @@
 import { describe, expect, it } from 'vitest';
 import { loadTexts } from '$lib/content/placements';
 import en from './messages/en';
-import { loadMessages, type Locale } from './index';
+import { LOCALES, loadMessages } from './index';
 
-/** Languages whose files exist. Each translation adds itself here. */
-const READY: Locale[] = ['en'];
+/** Languages whose files exist: a translation is checked as soon as its messages file is added. */
+const messageFiles = import.meta.glob('./messages/*.ts');
+const READY = LOCALES.filter((l) => `./messages/${l}.ts` in messageFiles);
+
+it('has every language of the site (once all translations are in)', () => {
+	expect(READY.length, `missing: ${LOCALES.filter((l) => !READY.includes(l)).join(', ')}`).toBe(LOCALES.length);
+});
 
 /** Key paths that may stay the same as English in every language (proper names, symbols, abbreviations). */
 const SAME_EVERYWHERE = new Set([
