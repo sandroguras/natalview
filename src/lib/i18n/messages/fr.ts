@@ -92,7 +92,7 @@ const fr: Messages = {
 	},
 	place: {
 		label: 'Lieu de naissance',
-		placeholder: 'Ville, par ex. Lyon ou Leningrad',
+		placeholder: 'Ville, par ex. Lyon ou Montréal',
 		formerly: (name: string) => `anciennement ${name}`,
 		also: (name: string) => `aussi ${name}`,
 		noMatch: 'Aucun résultat. Essayez une autre orthographe ou saisissez des coordonnées.',

@@ -83,7 +83,7 @@ const ru: Messages = {
 	},
 	place: {
 		label: 'Место рождения',
-		placeholder: 'Город, например Казань или Ленинград',
+		placeholder: 'Город, например Москва или Казань',
 		formerly: (name: string) => `ранее ${name}`,
 		also: (name: string) => `также ${name}`,
 		noMatch: 'Ничего не найдено. Попробуй другое написание или введи координаты.',

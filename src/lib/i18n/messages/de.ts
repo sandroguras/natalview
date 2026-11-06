@@ -80,7 +80,7 @@ const de: Messages = {
 	},
 	place: {
 		label: 'Geburtsort',
-		placeholder: 'Stadt, z. B. Hamburg oder Karl-Marx-Stadt',
+		placeholder: 'Stadt, z. B. Hamburg oder Wien',
 		formerly: (name: string) => `früher ${name}`,
 		also: (name: string) => `auch ${name}`,
 		noMatch: 'Kein Treffer. Versuch eine andere Schreibweise oder gib Koordinaten ein.',

@@ -77,7 +77,7 @@ const pl: Messages = {
 	},
 	place: {
 		label: 'Miejsce urodzenia',
-		placeholder: 'Miasto, np. Kraków lub Lwów',
+		placeholder: 'Miasto, np. Kraków lub Gdańsk',
 		formerly: (name: string) => `dawniej ${name}`,
 		also: (name: string) => `inaczej ${name}`,
 		noMatch: 'Brak wyników. Spróbuj innej pisowni albo podaj współrzędne.',
