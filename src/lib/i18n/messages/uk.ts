@@ -157,6 +157,13 @@ const uk: Messages = {
 		on: (network: string) => `Поділитися в ${network}`,
 		moreApps: 'Інші застосунки',
 		privacy: 'Будь-хто з посиланням побачить ці дані народження.',
+		image: 'Зображення',
+		text: 'Текст',
+		hide: 'Сховати дату й місце народження',
+		saved: 'Зображення збережено',
+		savedCopied: 'Зображення збережено, текст скопійовано. Додай зображення до свого допису',
+		instagramDesktop: 'Зображення збережено. Опублікуй його із застосунку Instagram на телефоні',
+		instagramNeedsImage: 'Познач «Зображення», щоб поділитися в Instagram',
 		nativeTitle: 'Моя натальна карта',
 		post: (sun: string, moon: string, rising?: string) =>
 			`Моя натальна карта: ${inSign('Сонце', sun)}, ${inSign('Місяць', moon)}${rising ? `, ${inSign('асцендент', rising)}` : ''}.`
@@ -191,6 +198,7 @@ const uk: Messages = {
 		title: 'Натальна карта',
 		chartData: 'Дані карти',
 		timeUnknown: 'час невідомий',
+		hidden: 'Дані народження приховано',
 		footer: 'Розраховано за допомогою Swiss Ephemeris  ·  project-webway.vercel.app'
 	},
 	footer: {

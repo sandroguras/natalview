@@ -2,6 +2,7 @@ import type { Messages } from '../index';
 
 /** Key paths that are rightly identical to English in this language (e.g. a planet name). */
 export const sameAsEnglish: string[] = [
+	'share.text',
 	'bodies.venus', 'bodies.jupiter', 'bodies.saturn', 'bodies.uranus', 'bodies.pluto',
 	'bodies.lilith', 'bodies.chiron', 'bodies.vertex', 'signs[9]',
 	'form.zodiac', 'form.tropical', 'table.modes.fixed', 'table.modes.mutable', 'table.separatingShort'
@@ -138,6 +139,13 @@ const ro: Messages = {
 		on: (network: string) => `Distribuie pe ${network}`,
 		moreApps: 'Alte aplicații',
 		privacy: 'Oricine are linkul vede aceste date de naștere.',
+		image: 'Imagine',
+		text: 'Text',
+		hide: 'Ascunde data și locul nașterii',
+		saved: 'Imagine salvată',
+		savedCopied: 'Imagine salvată, text copiat. Pune imaginea în postarea ta',
+		instagramDesktop: 'Imagine salvată. Posteaz-o din aplicația Instagram de pe telefon',
+		instagramNeedsImage: 'Bifează „Imagine” ca să distribui pe Instagram',
 		nativeTitle: 'Harta mea natală',
 		post: (sun: string, moon: string, rising?: string) =>
 			`Harta mea natală: Soarele în ${sun}, Luna în ${moon}${rising ? `, Ascendentul în ${rising}` : ''}.`
@@ -173,6 +181,7 @@ const ro: Messages = {
 		title: 'Hartă natală',
 		chartData: 'Datele hărții',
 		timeUnknown: 'oră necunoscută',
+		hidden: 'Datele nașterii sunt ascunse',
 		footer: 'Calculat cu Swiss Ephemeris  ·  project-webway.vercel.app'
 	},
 	footer: {

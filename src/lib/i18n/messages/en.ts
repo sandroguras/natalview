@@ -129,6 +129,13 @@ const en = {
 		on: (network: string) => `Share on ${network}`,
 		moreApps: 'More apps',
 		privacy: 'Anyone with the link sees this birth data.',
+		image: 'Image',
+		text: 'Text',
+		hide: 'Hide date and place of birth',
+		saved: 'Image saved',
+		savedCopied: 'Image saved, text copied. Drop the image into your post',
+		instagramDesktop: 'Image saved. Post it from the Instagram app on your phone',
+		instagramNeedsImage: 'Tick “Image” to share to Instagram',
 		nativeTitle: 'My natal chart',
 		/** The post text: Sun, Moon and (when known) Rising, already translated sign names. */
 		post: (sun: string, moon: string, rising?: string) =>
@@ -164,6 +171,7 @@ const en = {
 		title: 'Natal chart',
 		chartData: 'Chart data',
 		timeUnknown: 'time unknown',
+		hidden: 'Birth data hidden',
 		footer: 'Calculated with Swiss Ephemeris  ·  project-webway.vercel.app'
 	},
 	footer: {

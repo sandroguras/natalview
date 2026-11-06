@@ -136,6 +136,13 @@ const it: Messages = {
 		on: (network: string) => `Condividi su ${network}`,
 		moreApps: 'Altre app',
 		privacy: 'Chiunque abbia il link vede questi dati di nascita.',
+		image: 'Immagine',
+		text: 'Testo',
+		hide: 'Nascondi data e luogo di nascita',
+		saved: 'Immagine salvata',
+		savedCopied: 'Immagine salvata, testo copiato. Inserisci l’immagine nel tuo post',
+		instagramDesktop: 'Immagine salvata. Pubblicala dall’app di Instagram sul telefono',
+		instagramNeedsImage: 'Spunta “Immagine” per condividere su Instagram',
 		nativeTitle: 'Il mio tema natale',
 		post: (sun: string, moon: string, rising?: string) =>
 			`Il mio tema natale: Sole in ${sun}, Luna in ${moon}${rising ? `, Ascendente ${rising}` : ''}.`
@@ -171,6 +178,7 @@ const it: Messages = {
 		title: 'Tema natale',
 		chartData: 'Dati del tema',
 		timeUnknown: 'ora sconosciuta',
+		hidden: 'Dati di nascita nascosti',
 		footer: 'Calcolato con Swiss Ephemeris  ·  project-webway.vercel.app'
 	},
 	footer: {
