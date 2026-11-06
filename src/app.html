@@ -8,15 +8,29 @@
 			try { var t = localStorage.getItem('theme'); } catch (e) {}
 			document.documentElement.dataset.theme =
 				t === 'light' || t === 'dark' ? t : matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-			// Arriving from a language switch: fade in (src/lib/ui/pageFade.ts sets the flag, app.css animates).
-			try {
-				if (sessionStorage.getItem('natal-fade')) {
+			// Arriving from a language switch (src/lib/ui/pageFade.ts sets the flag, app.css animates). Browsers
+			// with cross-document view transitions melt the old page into this one; any other arrival skips
+			// that transition. Browsers without it get a soft fade-in instead.
+			(function () {
+				var switched = false;
+				try {
+					switched = !!sessionStorage.getItem('natal-fade');
 					sessionStorage.removeItem('natal-fade');
+				} catch (e) {}
+				var fadeIn = function () {
 					document.documentElement.classList.add('fade-in');
-					// Safety net: never leave the page invisible if the animation is held back (e.g. a background tab).
-					setTimeout(function () { document.documentElement.classList.remove('fade-in'); }, 700);
+					// Safety net: never leave the page dimmed if the animation is held back (e.g. a background tab).
+					setTimeout(function () { document.documentElement.classList.remove('fade-in'); }, 800);
+				};
+				if (!('onpagereveal' in window)) {
+					if (switched) fadeIn();
+					return;
 				}
-			} catch (e) {}
+				addEventListener('pagereveal', function (e) {
+					if (e.viewTransition && !switched) e.viewTransition.skipTransition();
+					else if (!e.viewTransition && switched) fadeIn();
+				}, { once: true });
+			})();
 		</script>
 		%sveltekit.head%
 	</head>
