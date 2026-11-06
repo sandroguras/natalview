@@ -245,13 +245,6 @@ export function buildInstagramSvg(
 export const imageFilename = (meta: ExportMeta, opts: { hidden?: boolean; variant?: 'tall' | 'instagram' } = {}) =>
 	`natal-chart${opts.hidden ? '' : `-${meta.date}`}${opts.variant === 'instagram' ? '-instagram' : ''}.jpg`;
 
-/** Theme colours from the page's CSS custom properties. */
-export function readThemeColors(): ThemeColors {
-	const css = getComputedStyle(document.documentElement);
-	const names = ['bg', 'bg2', 'panel', 'line', 'ink', 'dim', 'faint', 'metal', 'metal2', 'glow', 'fire', 'earth', 'air', 'water', 'soft', 'hard', 'laser', 'laser-core'];
-	return Object.fromEntries(names.map((n) => [n, css.getPropertyValue(`--${n}`).trim()]));
-}
-
 /**
  * Rasterises the SVG and returns a JPEG blob. 1.25× (1500 px wide, wider than any phone screen) at 80% quality keeps
  * text crisp at about 290 KB; 2× at 90% was about 760 KB and PNG about 3.2 MB for the same chart.

@@ -8,6 +8,7 @@ export type AnalyticsEvent =
 	| 'share_link'
 	| 'share_social'
 	| 'share_native'
+	| 'share_image'
 	| 'open_shared'
 	| 'start_own'
 	| 'click_deep_reading'
