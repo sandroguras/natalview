@@ -1,0 +1,50 @@
+/** The site's languages. English is the default and lives at "/"; the others at "/<code>/". */
+export const LOCALES = ['en', 'ru', 'uk', 'pl', 'ro', 'it', 'es', 'pt', 'fr', 'de', 'tr', 'zh', 'ja'] as const;
+export type Locale = (typeof LOCALES)[number];
+
+export interface LocaleInfo {
+	/** The language's name in itself, for the switcher. */
+	native: string;
+	/** Order of the date field: day.month.year or year.month.day. */
+	dateOrder: 'dmy' | 'ymd';
+	/** Tag for Intl APIs (dates, country names). */
+	intl: string;
+}
+
+export const LOCALE_INFO: Record<Locale, LocaleInfo> = {
+	en: { native: 'English', dateOrder: 'dmy', intl: 'en' },
+	ru: { native: 'Русский', dateOrder: 'dmy', intl: 'ru' },
+	uk: { native: 'Українська', dateOrder: 'dmy', intl: 'uk' },
+	pl: { native: 'Polski', dateOrder: 'dmy', intl: 'pl' },
+	ro: { native: 'Română', dateOrder: 'dmy', intl: 'ro' },
+	it: { native: 'Italiano', dateOrder: 'dmy', intl: 'it' },
+	es: { native: 'Español', dateOrder: 'dmy', intl: 'es' },
+	pt: { native: 'Português (Brasil)', dateOrder: 'dmy', intl: 'pt-BR' },
+	fr: { native: 'Français', dateOrder: 'dmy', intl: 'fr' },
+	de: { native: 'Deutsch', dateOrder: 'dmy', intl: 'de' },
+	tr: { native: 'Türkçe', dateOrder: 'dmy', intl: 'tr' },
+	zh: { native: '简体中文', dateOrder: 'ymd', intl: 'zh-CN' },
+	ja: { native: '日本語', dateOrder: 'ymd', intl: 'ja' }
+};
+
+export const isLocale = (s: string | null | undefined): s is Locale => !!s && (LOCALES as readonly string[]).includes(s);
+
+/** Traditional Chinese (Taiwan, Hong Kong, Macau): we only have Simplified, which would be the wrong script. */
+const TRADITIONAL_CHINESE = /^zh-(hant|tw|hk|mo)\b/i;
+
+/**
+ * The language to show: the visitor's own earlier choice, else the first browser language we support
+ * (a regional variant maps to its main language: de-AT → de, pt-PT → pt), else English.
+ */
+export function pickLocale(browser: readonly string[], stored: string | null): Locale {
+	if (isLocale(stored)) return stored;
+	// Taiwanese browsers often send "zh-TW, zh": once Traditional is asked for, a later bare "zh" is it too.
+	let traditional = false;
+	for (const tag of browser) {
+		if (TRADITIONAL_CHINESE.test(tag)) traditional = true;
+		const main = tag.toLowerCase().split('-')[0];
+		if (main === 'zh' && (traditional || TRADITIONAL_CHINESE.test(tag))) continue;
+		if (isLocale(main)) return main;
+	}
+	return 'en';
+}
