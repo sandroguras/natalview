@@ -9,7 +9,7 @@ import { DEFAULT_SETTINGS, type Chart } from '$lib/astro/types';
 import { chartSummary } from '$lib/content/placements';
 import textsEn from '$lib/content/texts/en.json';
 import { buildAiText } from '$lib/export/aiText';
-import { buildChartSvg } from '$lib/export/chartImage';
+import { buildChartSvg, buildInstagramSvg, LIGHT_COLORS } from '$lib/export/chartImage';
 import { castBlocker } from '$lib/form/blocker';
 import { shareText } from '$lib/share/social';
 import en from './messages/en';
@@ -36,6 +36,12 @@ describe('English output is unchanged', () => {
 	it('chart image', () => {
 		expect(buildChartSvg(known, FIX_META, FIX_WHEEL, FIX_COLORS, en, 'en').svg).toBe(fixture('image.en.svg'));
 		expect(buildChartSvg(unknown, { ...FIX_META, time: null }, FIX_WHEEL, FIX_COLORS, en, 'en').svg).toBe(fixture('image-unknown.en.svg'));
+	});
+	// The picture people actually download and share: the light palette, tall sheet and 4:5 Instagram square.
+	// Recorded on purpose; re-record only when the shipped picture is meant to change.
+	it('shipped light pictures', () => {
+		expect(buildChartSvg(known, FIX_META, FIX_WHEEL, LIGHT_COLORS, en, 'en').svg).toBe(fixture('image-light.en.svg'));
+		expect(buildInstagramSvg(known, FIX_META, FIX_WHEEL, LIGHT_COLORS, en, 'en').svg).toBe(fixture('image-instagram.en.svg'));
 	});
 	it('summary, post text and hints', () => {
 		expect(chartSummary(textsEn, known)).toBe(misc.summary);
