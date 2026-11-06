@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { dateEcho, formatDateText, isFutureDate, maskDateInput, parseDateText, todayIso } from './dates';
+import { dateEcho, formatDateText, isFutureDate, maskDate, maskDateInput, parseDateText, todayIso } from './dates';
 
 describe('todayIso', () => {
 	it('uses the local calendar date', () => expect(todayIso(new Date(2026, 10, 5, 23, 30))).toBe('2026-11-05'));
@@ -135,5 +135,41 @@ describe('dateEcho', () => {
 	});
 	it('does not shift the day in time zones west of UTC', () => {
 		expect(dateEcho('1990-01-01', 'en-GB')).toBe('1 January 1990');
+	});
+});
+
+describe('maskDate: impossible day or month cannot be typed', () => {
+	it('a month digit that cannot follow is not accepted, and says which part it was', () => {
+		expect(maskDate('2315', 'dmy')).toEqual({ text: '23.1', rejected: 'month' });
+		expect(maskDate('2300', 'dmy')).toEqual({ text: '23.0', rejected: 'month' });
+		expect(maskDate('2312', 'dmy')).toEqual({ text: '23.12.', rejected: null });
+		expect(maskDate('2310', 'dmy')).toEqual({ text: '23.10.', rejected: null });
+	});
+	it('a month starting with 2–9 is padded and moves on to the year', () => {
+		expect(maskDate('235', 'dmy')).toEqual({ text: '23.05.', rejected: null });
+		expect(maskDate('2351979', 'dmy')).toEqual({ text: '23.05.1979', rejected: null });
+	});
+	it('a day starting with 4–9 is padded; after 3 only 0 or 1; no day 00', () => {
+		expect(maskDate('7', 'dmy')).toEqual({ text: '07.', rejected: null });
+		expect(maskDate('35', 'dmy')).toEqual({ text: '3', rejected: 'day' });
+		expect(maskDate('31', 'dmy')).toEqual({ text: '31.', rejected: null });
+		expect(maskDate('00', 'dmy')).toEqual({ text: '0', rejected: 'day' });
+		expect(maskDate('29', 'dmy')).toEqual({ text: '29.', rejected: null });
+	});
+	it('stops at a rejected digit rather than guessing what follows (a pasted 15.17.1979 is not turned into January)', () => {
+		expect(maskDate('15.17.1979', 'dmy')).toEqual({ text: '15.1', rejected: 'month' });
+	});
+	it('year first: month and day follow the same rules', () => {
+		expect(maskDate('19795', 'ymd')).toEqual({ text: '1979.05.', rejected: null });
+		expect(maskDate('1979054', 'ymd')).toEqual({ text: '1979.05.04', rejected: null });
+		expect(maskDate('197913', 'ymd')).toEqual({ text: '1979.1', rejected: 'month' });
+		expect(maskDate('1979.02.35', 'ymd')).toEqual({ text: '1979.02.3', rejected: 'day' });
+	});
+	it('a day that does not exist in that month (31.04) is still left to the "no such date" check', () => {
+		expect(maskDate('31041979', 'dmy')).toEqual({ text: '31.04.1979', rejected: null });
+		expect(parseDateText('31.04.1979', '2026-11-06', 'dmy')).toBe('invalid');
+	});
+	it('maskDateInput gives the same text', () => {
+		expect(maskDateInput('2315', 'dmy')).toBe('23.1');
 	});
 });

@@ -26,6 +26,8 @@ const ja: Messages = {
 		dateFormatHint: 'YYYY.MM.DD',
 		datePlaceholder: 'YYYY.MM.DD',
 		noSuchDate: 'その日付は存在しません',
+		badDay: '日は 01〜31',
+		badMonth: '月は 01〜12',
 		calendar: 'カレンダーから日付を選ぶ',
 		calendarTitle: 'カレンダーから選ぶ',
 		time: '時刻',

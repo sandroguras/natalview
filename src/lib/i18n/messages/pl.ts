@@ -37,6 +37,8 @@ const pl: Messages = {
 		dateFormatHint: 'DD.MM.RRRR',
 		datePlaceholder: 'DD.MM.RRRR',
 		noSuchDate: 'Nie ma takiej daty',
+		badDay: 'Dzień: od 01 do 31',
+		badMonth: 'Miesiąc: od 01 do 12',
 		calendar: 'Wybierz datę z kalendarza',
 		calendarTitle: 'Wybierz z kalendarza',
 		time: 'Godzina',

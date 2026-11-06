@@ -26,6 +26,8 @@ const zh: Messages = {
 		dateFormatHint: 'YYYY.MM.DD',
 		datePlaceholder: 'YYYY.MM.DD',
 		noSuchDate: '没有这个日期',
+		badDay: '日期：01 至 31',
+		badMonth: '月份：01 至 12',
 		calendar: '从日历中选择日期',
 		calendarTitle: '从日历中选择',
 		time: '时间',

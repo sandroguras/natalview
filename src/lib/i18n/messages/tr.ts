@@ -29,6 +29,8 @@ const tr: Messages = {
 		dateFormatHint: 'GG.AA.YYYY',
 		datePlaceholder: 'GG.AA.YYYY',
 		noSuchDate: 'Böyle bir tarih yok',
+		badDay: 'Gün: 01 ile 31 arası',
+		badMonth: 'Ay: 01 ile 12 arası',
 		calendar: 'Tarihi takvimden seç',
 		calendarTitle: 'Takvimden seç',
 		time: 'Saat',
