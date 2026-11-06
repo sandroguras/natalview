@@ -38,17 +38,31 @@ describe('spreadLabels', () => {
 
 describe('axisLabels', () => {
 	const gapOf = (a: number, b: number) => Math.abs(((((a - b) % 360) + 540) % 360) - 180);
-	it('names each axis beside its line and puts its degree on the line itself (drawn where the line ends)', () => {
+	/** Distance from a longitude to the nearest sign glyph (drawn at 15° of each sign). */
+	const toGlyph = (lon: number) => Math.abs((((lon % 30) + 30) % 30) - 15);
+
+	it('names each axis beside its line, inside the house ring', () => {
 		const out = axisLabels(274.0, 235.95);
 		expect(out.map((a) => a.name)).toEqual(['ASC', 'DSC', 'MC', 'IC']);
 		const axis = [274.0, 94.0, 235.95, 55.95];
-		out.forEach((a, k) => {
-			expect(gapOf(a.nameAt, axis[k])).toBeCloseTo(4.2, 6);
-			expect(gapOf(a.degreeAt, axis[k])).toBeCloseTo(0, 6);
-		});
+		out.forEach((a, k) => expect(gapOf(a.nameAt, axis[k])).toBeCloseTo(4.2, 6));
 	});
-	it('reads the degree and minute within the sign, the same for both ends of an axis', () => {
-		const out = axisLabels(274.0, 235.95);
-		expect(out.map((a) => a.degree)).toEqual(["4°00'", "4°00'", "25°57'", "25°57'"]);
+	it('gives degree and minute within the sign, the same at both ends of an axis', () => {
+		const out = axisLabels(296.17, 217.6);
+		expect(out.map((a) => [a.deg, a.min])).toEqual([["26°", "10'"], ["26°", "10'"], ["7°", "36'"], ["7°", "36'"]]);
 	});
+	it.each([4.0, 14.9, 15.0, 15.2, 26.17, 29.99, 0.0])(
+		'puts the degree in the zodiac band beside the axis (at %s° of a sign), clear of the sign glyph',
+		(d) => {
+			for (const sign of [0, 3, 9]) {
+				const lon = sign * 30 + d;
+				for (const a of axisLabels(lon, lon + 90)) {
+					const axis = a.name === 'ASC' ? lon : a.name === 'DSC' ? lon + 180 : a.name === 'MC' ? lon + 90 : lon + 270;
+					expect(gapOf(a.degreeAt, axis)).toBeGreaterThanOrEqual(4 - 1e-9);
+					expect(gapOf(a.degreeAt, axis)).toBeLessThanOrEqual(10);
+					expect(toGlyph(a.degreeAt)).toBeGreaterThanOrEqual(6.5 - 1e-9);
+				}
+			}
+		}
+	);
 });

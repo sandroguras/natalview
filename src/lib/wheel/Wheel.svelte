@@ -74,12 +74,12 @@
 			return { a: P(c, 246), b: P(c, angle ? 486 : 398), angle, num: P(c + (((next - c) % 360) + 360) % 360 / 2, 226), k };
 		}) ?? []
 	);
-	// Each angle: its name beside the axis line, and its exact degree where the line ends, in the band
-	// inside the house ring (free of planet labels; Astro-Seek writes it at the outer end).
+	// Each angle: its name beside the axis line, inside the house ring, and its exact degree out in the
+	// zodiac band beside the same line (as on Astro-Seek): degree outside, minutes under it, like the planets.
 	const axes = $derived.by(() => {
 		if (!chart?.cusps) return [];
 		const mc = chart.points.find((p) => p.id === 'mc')!.lon;
-		return axisLabels(asc, mc).map((a) => ({ label: a.name, at: P(a.nameAt, 262), degree: a.degree, degreeAt: P(a.degreeAt, 226) }));
+		return axisLabels(asc, mc).map((a) => ({ label: a.name, at: P(a.nameAt, 262), deg: a.deg, min: a.min, degAt: P(a.degreeAt, 463), minAt: P(a.degreeAt, 433) }));
 	});
 
 	const wheelPoints = $derived(chart ? chart.points.filter((p) => p.id !== 'asc' && p.id !== 'mc') : []);
@@ -238,9 +238,7 @@
 		<g fill="var(--ink)" font-family="Instrument Sans, sans-serif" font-weight="600" font-size="17" text-anchor="middle" dominant-baseline="central" opacity={axesOpacity} paint-order="stroke" stroke="var(--bg)" stroke-width="6" stroke-linejoin="round">
 			{#each axes as a}<text x={f(a.at[0])} y={f(a.at[1])}>{a.label}</text>{/each}
 		</g>
-		<g fill="var(--dim)" font-family="IBM Plex Mono, monospace" font-size="14" text-anchor="middle" dominant-baseline="central" opacity={axesOpacity} paint-order="stroke" stroke="var(--bg)" stroke-width="6" stroke-linejoin="round">
-			{#each axes as a}<text x={f(a.degreeAt[0])} y={f(a.degreeAt[1])}>{a.degree}</text>{/each}
-		</g>
+
 		<g>
 			{#each lines as l, k}
 				{@const tr = trace(l.a, l.b, lineWindow(k))}
@@ -293,6 +291,15 @@
 			</g>
 		{/each}
 	</g>
+
+	{#if chart}
+		<g font-family="IBM Plex Mono, monospace" text-anchor="middle" dominant-baseline="central" opacity={axesOpacity} paint-order="stroke" stroke="var(--bg)" stroke-width="6" stroke-linejoin="round">
+			{#each axes as a}
+				<text x={f(a.degAt[0])} y={f(a.degAt[1])} font-size="16" font-weight="500" fill="var(--ink)">{a.deg}</text>
+				<text x={f(a.minAt[0])} y={f(a.minAt[1])} font-size="12" fill="var(--dim)">{a.min}</text>
+			{/each}
+		</g>
+	{/if}
 </svg>
 
 <style>

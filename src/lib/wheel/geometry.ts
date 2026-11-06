@@ -1,4 +1,4 @@
-import { formatDegMin } from '$lib/astro/format';
+import { formatLon } from '$lib/astro/format';
 
 /** Point on the wheel (1000×1000 viewBox, centre 500,500): ASC on the left, longitude counter-clockwise. */
 export function polar(lon: number, r: number, asc: number): [number, number] {
@@ -51,20 +51,40 @@ export function spreadLabels(lons: number[], minGap = 12.5): number[] {
 
 export interface AxisLabel {
 	name: 'ASC' | 'DSC' | 'MC' | 'IC';
-	/** Longitude where the name sits, just beside the axis line. */
+	/** Longitude where the name sits, just beside the axis line (inside the house ring). */
 	nameAt: number;
-	/** Longitude of the degree: on the axis itself, drawn inside the house ring where the line ends. */
+	/** Longitude of the degree, beside the axis in the zodiac band (as on Astro-Seek), clear of the sign glyph. */
 	degreeAt: number;
-	/** Degree and minute within the sign, e.g. 4°00'; both ends of an axis read the same. */
-	degree: string;
+	/** Degree and minute within the sign, e.g. 4° and 00'; both ends of an axis read the same. */
+	deg: string;
+	min: string;
 }
 
-/** Labels for the four angles: the name beside each axis line, its exact degree where the line ends. */
+/** Sign glyphs sit at 15° of each sign; the degree label keeps at least this far from their centre. */
+const GLYPH_CLEARANCE = 6.5;
+const toGlyph = (lon: number) => Math.abs(norm(lon) % 30 - 15);
+
+/**
+ * The side of the axis (and how far from it) for the degree label: at least `min` degrees off the line,
+ * on whichever side clears the nearest sign glyph soonest.
+ */
+function besideAxis(lon: number, min: number): number {
+	for (let off = min; off <= 10; off += 0.25) {
+		for (const side of [-1, 1]) {
+			const at = lon + side * off;
+			if (toGlyph(at) >= GLYPH_CLEARANCE) return norm(at);
+		}
+	}
+	return norm(lon - min);
+}
+
+/** Labels for the four angles: the name beside each axis line, its exact degree out in the zodiac band. */
 export function axisLabels(asc: number, mc: number, offset = 4.2): AxisLabel[] {
 	const ends: [AxisLabel['name'], number, number][] = [
 		['ASC', asc, 1], ['DSC', asc + 180, 1], ['MC', mc, -1], ['IC', mc + 180, -1]
 	];
-	return ends.map(([name, lon, side]) => ({
-		name, nameAt: norm(lon + side * offset), degreeAt: norm(lon), degree: formatDegMin(lon)
-	}));
+	return ends.map(([name, lon, side]) => {
+		const { deg, min } = formatLon(lon);
+		return { name, nameAt: norm(lon + side * offset), degreeAt: besideAxis(lon, 4), deg: `${deg}°`, min: `${String(min).padStart(2, '0')}'` };
+	});
 }
