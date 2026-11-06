@@ -1,14 +1,18 @@
 <script lang="ts">
-	// One text field typed as DD.MM.YYYY: fast from the keyboard, dots appear on their own, and the date
-	// is echoed in words underneath ("23 August 1979") so day and month can never be swapped unnoticed.
-	import { formatDateText, maskDateInput, parseDateText, todayIso } from '$lib/time/dates';
+	// One text field typed as DD.MM.YYYY (YYYY.MM.DD in Japanese and Chinese): fast from the keyboard, dots
+	// appear on their own, and the date is echoed in words underneath ("23 August 1979", "1979年8月23日")
+	// so day and month can never be swapped unnoticed.
+	import { dateEcho, formatDateText, maskDateInput, parseDateText, todayIso } from '$lib/time/dates';
+	import { LOCALE_INFO } from '$lib/i18n/locales';
 	import { i18n } from '$lib/i18n/locale.svelte';
 
 	let { value = $bindable(), onchange }: { value: string; onchange?: () => void } = $props();
 
 	const msg = $derived(i18n.m);
+	const order = $derived(LOCALE_INFO[i18n.locale].dateOrder);
 
-	let text = $state(formatDateText(value));
+	// svelte-ignore state_referenced_locally
+	let text = $state(formatDateText(value, LOCALE_INFO[i18n.locale].dateOrder));
 	let lastEmitted = value;
 
 	// A date set from outside (a share link, "Edit details") refills the field.
@@ -16,14 +20,13 @@
 		const v = value;
 		if (v === lastEmitted) return;
 		lastEmitted = v;
-		text = formatDateText(v);
+		text = formatDateText(v, order);
 	});
 
-	const parsed = $derived(parseDateText(text, todayIso()));
+	const parsed = $derived(parseDateText(text, todayIso(), order));
 	const words = $derived.by(() => {
 		if (!parsed || parsed === 'invalid') return '';
-		const [y, m, d] = parsed.split('-').map(Number);
-		return `${d} ${msg.months[m - 1]} ${y}`;
+		return dateEcho(parsed, LOCALE_INFO[i18n.locale].intl);
 	});
 
 	function emit() {
@@ -36,13 +39,13 @@
 
 	function input(e: Event & { currentTarget: HTMLInputElement }) {
 		const deleting = e instanceof InputEvent && e.inputType.startsWith('delete');
-		text = maskDateInput(e.currentTarget.value, deleting);
+		text = maskDateInput(e.currentTarget.value, order, deleting);
 		e.currentTarget.value = text;
 		emit();
 	}
 
 	// The calendar button opens the browser's own date picker on a hidden date input; what is picked is
-	// written into the text field as DD.MM.YYYY, so typing and picking end up in the same place.
+	// written into the text field in the language's order, so typing and picking end up in the same place.
 	let picker: HTMLInputElement;
 	const today = todayIso();
 	function openPicker() {
@@ -56,7 +59,7 @@
 	}
 	function picked() {
 		if (!picker.value) return;
-		text = formatDateText(picker.value);
+		text = formatDateText(picker.value, order);
 		emit();
 	}
 </script>

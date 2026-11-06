@@ -1,6 +1,8 @@
 <script lang="ts">
 	import { SIGN_GLYPHS, elementOf } from '$lib/astro/glyphs';
 	import { i18n } from '$lib/i18n/locale.svelte';
+	import { LOCALE_INFO } from '$lib/i18n/locales';
+	import { dateEcho } from '$lib/time/dates';
 	import type { Chart } from '$lib/astro/types';
 	import { track } from '$lib/analytics';
 	import { chartSummary } from '$lib/content/placements';
@@ -41,8 +43,7 @@
 	);
 	/** "10 March 1990, 09:15 · Kyiv, Kyiv City, Ukraine" for the shared-chart caption. */
 	const sharedLine = $derived.by(() => {
-		const [y, m, d] = meta.date.split('-').map(Number);
-		return `${d} ${msg.months[m - 1]} ${y}${meta.time ? `, ${meta.time}` : ''} · ${meta.placeLabel}`;
+		return `${dateEcho(meta.date, LOCALE_INFO[i18n.locale].intl)}${meta.time ? `, ${meta.time}` : ''} · ${meta.placeLabel}`;
 	});
 	const flash = (what: string) => {
 		copied = what;

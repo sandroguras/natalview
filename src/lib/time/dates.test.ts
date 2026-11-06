@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { formatDateText, isFutureDate, maskDateInput, parseDateText, todayIso } from './dates';
+import { dateEcho, formatDateText, isFutureDate, maskDateInput, parseDateText, todayIso } from './dates';
 
 describe('todayIso', () => {
 	it('uses the local calendar date', () => expect(todayIso(new Date(2026, 10, 5, 23, 30))).toBe('2026-11-05'));
@@ -47,52 +47,80 @@ describe('composeDate', () => {
 
 describe('maskDateInput', () => {
 	it('adds the dots as digits are typed', () => {
-		expect(maskDateInput('1')).toBe('1');
-		expect(maskDateInput('23')).toBe('23.');
-		expect(maskDateInput('2308')).toBe('23.08.');
-		expect(maskDateInput('23081979')).toBe('23.08.1979');
-		expect(maskDateInput('230819791')).toBe('23.08.1979');
+		expect(maskDateInput('1', 'dmy')).toBe('1');
+		expect(maskDateInput('23', 'dmy')).toBe('23.');
+		expect(maskDateInput('2308', 'dmy')).toBe('23.08.');
+		expect(maskDateInput('23081979', 'dmy')).toBe('23.08.1979');
+		expect(maskDateInput('230819791', 'dmy')).toBe('23.08.1979');
 	});
 	it('pads a one-digit day or month when a separator is typed', () => {
-		expect(maskDateInput('1.')).toBe('01.');
-		expect(maskDateInput('1.8.79')).toBe('01.08.79');
-		expect(maskDateInput('7/8/1979')).toBe('07.08.1979');
-		expect(maskDateInput('23 08 79')).toBe('23.08.79');
+		expect(maskDateInput('1.', 'dmy')).toBe('01.');
+		expect(maskDateInput('1.8.79', 'dmy')).toBe('01.08.79');
+		expect(maskDateInput('7/8/1979', 'dmy')).toBe('07.08.1979');
+		expect(maskDateInput('23 08 79', 'dmy')).toBe('23.08.79');
 	});
 	it('ignores a dot typed right after an automatic one', () => {
-		expect(maskDateInput('23..')).toBe('23.');
-		expect(maskDateInput('23.08..79')).toBe('23.08.79');
+		expect(maskDateInput('23..', 'dmy')).toBe('23.');
+		expect(maskDateInput('23.08..79', 'dmy')).toBe('23.08.79');
 	});
 	it('lets a trailing dot be deleted', () => {
-		expect(maskDateInput('23', true)).toBe('23');
-		expect(maskDateInput('23.08', true)).toBe('23.08');
+		expect(maskDateInput('23', 'dmy', true)).toBe('23');
+		expect(maskDateInput('23.08', 'dmy', true)).toBe('23.08');
 	});
 });
 
 describe('parseDateText', () => {
 	const today = '2026-11-06';
 	it('reads day.month.year', () => {
-		expect(parseDateText('23.08.1979', today)).toBe('1979-08-23');
-		expect(parseDateText('01.08.79', today)).toBe('1979-08-01');
+		expect(parseDateText('23.08.1979', today, 'dmy')).toBe('1979-08-23');
+		expect(parseDateText('01.08.79', today, 'dmy')).toBe('1979-08-01');
 	});
 	it('turns a two-digit year into the most recent year that is not in the future', () => {
-		expect(parseDateText('23.08.26', today)).toBe('2026-08-23');
-		expect(parseDateText('23.08.27', today)).toBe('1927-08-23');
-		expect(parseDateText('23.08.00', today)).toBe('2000-08-23');
+		expect(parseDateText('23.08.26', today, 'dmy')).toBe('2026-08-23');
+		expect(parseDateText('23.08.27', today, 'dmy')).toBe('1927-08-23');
+		expect(parseDateText('23.08.00', today, 'dmy')).toBe('2000-08-23');
 	});
 	it('is null while incomplete', () => {
-		for (const t of ['', '23', '23.', '23.08.', '23.08.197']) expect(parseDateText(t, today)).toBeNull();
+		for (const t of ['', '23', '23.', '23.08.', '23.08.197']) expect(parseDateText(t, today, 'dmy')).toBeNull();
 	});
 	it('reports a date that does not exist', () => {
-		expect(parseDateText('31.02.1990', today)).toBe('invalid');
-		expect(parseDateText('00.05.1990', today)).toBe('invalid');
-		expect(parseDateText('17.13.1990', today)).toBe('invalid');
+		expect(parseDateText('31.02.1990', today, 'dmy')).toBe('invalid');
+		expect(parseDateText('00.05.1990', today, 'dmy')).toBe('invalid');
+		expect(parseDateText('17.13.1990', today, 'dmy')).toBe('invalid');
 	});
 });
 
 describe('formatDateText', () => {
 	it('shows an ISO date as DD.MM.YYYY', () => {
-		expect(formatDateText('1979-08-23')).toBe('23.08.1979');
-		expect(formatDateText('')).toBe('');
+		expect(formatDateText('1979-08-23', 'dmy')).toBe('23.08.1979');
+		expect(formatDateText('', 'dmy')).toBe('');
+	});
+});
+
+describe('year-first dates (Japanese, Chinese)', () => {
+	const today = '2026-11-06';
+	it('adds the dots after the year and the month', () => {
+		expect(maskDateInput('1990', 'ymd')).toBe('1990.');
+		expect(maskDateInput('19900310', 'ymd')).toBe('1990.03.10');
+		expect(maskDateInput('1990.3.10', 'ymd')).toBe('1990.03.10');
+		expect(maskDateInput('1990.03', 'ymd', true)).toBe('1990.03');
+	});
+	it('reads year.month.day and writes it back the same way', () => {
+		expect(parseDateText('1990.3.10', today, 'ymd')).toBe('1990-03-10');
+		expect(parseDateText('1990.02.31', today, 'ymd')).toBe('invalid');
+		expect(parseDateText('90.03.10', today, 'ymd')).toBeNull();
+		expect(formatDateText('1990-03-10', 'ymd')).toBe('1990.03.10');
+	});
+});
+
+describe('dateEcho', () => {
+	it('writes the date in words in the visitor\'s language', () => {
+		expect(dateEcho('1990-03-10', 'en-GB')).toBe('10 March 1990');
+		expect(dateEcho('1990-03-10', 'ru')).toContain('марта');
+		expect(dateEcho('1990-03-10', 'ja')).toContain('1990年3月10日');
+		expect(dateEcho('1990-03-10', 'de')).toContain('März');
+	});
+	it('does not shift the day in time zones west of UTC', () => {
+		expect(dateEcho('1990-01-01', 'en-GB')).toBe('1 January 1990');
 	});
 });

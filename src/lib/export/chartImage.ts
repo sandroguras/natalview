@@ -3,7 +3,8 @@
  * SVG, then rasterises it to JPEG in the browser. No server and no libraries; loaded only when someone downloads.
  */
 import { ASPECT_GLYPHS, ASPECT_TONE, BODY_GLYPHS, SIGN_GLYPHS, elementOf, modeOf } from '$lib/astro/glyphs';
-import type { Locale, Messages } from '$lib/i18n';
+import { LOCALE_INFO, type Locale, type Messages } from '$lib/i18n';
+import { dateEcho } from '$lib/time/dates';
 import type { Chart, Element, Mode } from '$lib/astro/types';
 import { buildTableModel } from '$lib/table/tableModel';
 import { formatOffsetSeconds } from '$lib/time/resolve';
@@ -25,9 +26,8 @@ export function resolveCssVars(markup: string, colors: ThemeColors): string {
 	return markup.replace(/var\(--([\w-]+)\)/g, (_, name: string) => colors[name] ?? 'currentColor');
 }
 
-function humanDate(meta: ExportMeta, msg: Messages): string {
-	const [y, m, d] = meta.date.split('-').map(Number);
-	const date = `${d} ${msg.months[m - 1]} ${y}`;
+function humanDate(meta: ExportMeta, msg: Messages, locale: Locale): string {
+	const date = dateEcho(meta.date, LOCALE_INFO[locale].intl);
 	return meta.time ? `${date}, ${meta.time} (${formatOffsetSeconds(meta.offsetSeconds)})` : `${date}, ${msg.image.timeUnknown}`;
 }
 
@@ -41,10 +41,8 @@ export function buildChartSvg(
 	wheelMarkup: string,
 	colors: ThemeColors,
 	m: Messages,
-	// The language decides fonts once Chinese and Japanese text needs them (see the languages plan, task 7).
 	locale: Locale
 ): { svg: string; width: number; height: number } {
-	void locale;
 	const W = IMAGE_WIDTH;
 	const pad = 56;
 	const c = (k: string) => colors[k] ?? '#888';
@@ -56,7 +54,7 @@ export function buildChartSvg(
 		.map((p) => `${p.id === 'asc' ? m.result.rising : p.id === 'sun' ? m.result.sun : m.result.moon} ${m.signs[p.sign]}`)
 		.join('  ·  ');
 	parts.push(text(pad, 92, esc(m.image.title), `font-family="${SERIF}" font-size="52" fill="${c('ink')}"`));
-	parts.push(text(pad, 132, esc(`${humanDate(meta, m)}  ·  ${meta.placeLabel}`), `font-family="${SANS}" font-size="20" fill="${c('dim')}"`));
+	parts.push(text(pad, 132, esc(`${humanDate(meta, m, locale)}  ·  ${meta.placeLabel}`), `font-family="${SANS}" font-size="20" fill="${c('dim')}"`));
 	parts.push(text(pad, 166, esc(big3), `font-family="${SERIF}" font-size="26" fill="${c('metal')}"`));
 
 	// Wheel (the live SVG from the page, final frame)

@@ -12,7 +12,8 @@ export interface LocaleInfo {
 }
 
 export const LOCALE_INFO: Record<Locale, LocaleInfo> = {
-	en: { native: 'English', dateOrder: 'dmy', intl: 'en' },
+	// en-GB: "10 March 1990", day first like the date field, rather than the US "March 10, 1990".
+	en: { native: 'English', dateOrder: 'dmy', intl: 'en-GB' },
 	ru: { native: 'Русский', dateOrder: 'dmy', intl: 'ru' },
 	uk: { native: 'Українська', dateOrder: 'dmy', intl: 'uk' },
 	pl: { native: 'Polski', dateOrder: 'dmy', intl: 'pl' },
