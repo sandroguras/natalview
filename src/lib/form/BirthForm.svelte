@@ -183,4 +183,15 @@
 	.cast:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
 	.fine { font-size: 0.75rem; color: var(--faint); margin: 0.75rem 0 0; }
 	.blocker { color: var(--metal); }
+	/* Touch: 44px targets and 16px text in fields (iOS zooms into smaller ones). */
+	@media (pointer: coarse) {
+		input, select { font-size: 1rem; min-height: 2.75rem; }
+		#time { height: 2.75rem; }
+		.check { min-height: 2.75rem; font-size: 0.875rem; gap: 0.625rem; }
+		.check input { width: 1.25rem; height: 1.25rem; min-height: 0; margin: 0; }
+		.unknown { margin-bottom: 0.75rem; }
+		/* Padding rather than flex, so the disclosure triangle stays. */
+		.settings summary { padding: 0.75rem 0; margin-bottom: 0.25rem; }
+		.link { display: inline-flex; align-items: center; min-height: 2.75rem; }
+	}
 </style>

@@ -102,4 +102,10 @@
 	.native { position: absolute; right: 0; bottom: 0; width: 1.75rem; height: 0; padding: 0; border: 0; opacity: 0; pointer-events: none; }
 	.echo { margin: 0.3125rem 0 0; min-height: 1.1em; font-size: 0.75rem; color: var(--dim); }
 	.echo.err { color: var(--hard); }
+	/* Touch: same height as the time field, 16px text, and a 44px calendar button. */
+	@media (pointer: coarse) {
+		input { font-size: 1rem; height: 2.75rem; padding-right: 2.75rem; }
+		.cal { width: 2.75rem; height: 2.75rem; right: -0.5rem; }
+		.native { right: -0.5rem; width: 2.75rem; }
+	}
 </style>
