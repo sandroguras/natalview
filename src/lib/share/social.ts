@@ -1,3 +1,5 @@
+import type { Messages } from '$lib/i18n';
+
 /**
  * Sharing to social networks through their public "compose" pages. Nothing is sent from the site:
  * the visitor's browser opens the network with the text and link already filled in.
@@ -13,11 +15,9 @@ export const NETWORKS: { id: NetworkId; name: string }[] = [
 	{ id: 'telegram', name: 'Telegram' }
 ];
 
-/** "My natal chart: Sun in Gemini, Moon in Taurus, Leo rising." Rising only when the birth time is known. */
-export function shareText(signs: { sun: string; moon: string; rising?: string }): string {
-	const parts = [`Sun in ${signs.sun}`, `Moon in ${signs.moon}`];
-	if (signs.rising) parts.push(`${signs.rising} rising`);
-	return `My natal chart: ${parts.join(', ')}.`;
+/** "My natal chart: Sun in Gemini, Moon in Taurus, Leo rising." in the sender's language; Rising only when known. */
+export function shareText(signs: { sun: string; moon: string; rising?: string }, m: Messages): string {
+	return m.share.post(signs.sun, signs.moon, signs.rising);
 }
 
 const withQuery = (base: string, params: Record<string, string>) => `${base}?${new URLSearchParams(params)}`;

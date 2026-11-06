@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import en from '$lib/i18n/messages/en';
 import { DEFAULT_SETTINGS, type Chart, type Point } from '$lib/astro/types';
 import { buildAiText, txtFilename, type ExportMeta } from './aiText';
 
@@ -27,7 +28,7 @@ const unknownTime: Chart = {
 };
 
 describe('buildAiText', () => {
-	const text = buildAiText(full, meta, 'love');
+	const text = buildAiText(full, meta, 'love', en);
 
 	it('starts with the prompt', () => expect(text.startsWith('You are a thoughtful, experienced astrologer.')).toBe(true));
 	it('states the chosen topic', () => expect(text).toContain('Focus: Love & relationships.'));
@@ -40,11 +41,11 @@ describe('buildAiText', () => {
 	it('gives the birth moment with the UTC offset', () => expect(text).toContain('Born: 1992-06-03 07:40 (UTC+01:00, Europe/Lisbon), Lisbon, Portugal, 38.7167, -9.1333'));
 	it('does not mention the unknown-time rule', () => expect(text).not.toContain('Birth time is unknown'));
 	it('keeps the seconds of a historic offset', () => {
-		expect(buildAiText(full, { ...meta, offsetSeconds: 561 }, 'love')).toContain('(UTC+00:09:21, Europe/Lisbon)');
+		expect(buildAiText(full, { ...meta, offsetSeconds: 561 }, 'love', en)).toContain('(UTC+00:09:21, Europe/Lisbon)');
 	});
 
 	it('tells the AI to ignore houses when the time is unknown', () => {
-		const t = buildAiText(unknownTime, { ...meta, time: null }, 'personality');
+		const t = buildAiText(unknownTime, { ...meta, time: null }, 'personality', en);
 		expect(t).toContain('Birth time is unknown: ignore houses, the Ascendant and the MC.');
 		expect(t).toContain('Focus: Personality.');
 		expect(t).not.toContain('HOUSE CUSPS');

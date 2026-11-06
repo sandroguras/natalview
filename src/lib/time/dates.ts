@@ -28,30 +28,36 @@ export function composeDate(day: string, month: string, year: string): string | 
 	return `${year}-${pad(m)}-${pad(d)}`;
 }
 
-/** An ISO date as the form shows it: DD.MM.YYYY. */
-export function formatDateText(iso: string): string {
+export type DateOrder = 'dmy' | 'ymd';
+
+/** An ISO date as the form shows it: DD.MM.YYYY, or YYYY.MM.DD for year-first languages. */
+export function formatDateText(iso: string, order: DateOrder): string {
 	const m = iso.match(/^(\d{4})-(\d{2})-(\d{2})$/);
-	return m ? `${m[3]}.${m[2]}.${m[1]}` : '';
+	if (!m) return '';
+	return order === 'ymd' ? `${m[1]}.${m[2]}.${m[3]}` : `${m[3]}.${m[2]}.${m[1]}`;
 }
 
 /**
- * Formats what is typed into the date field as DD.MM.YYYY: dots appear after the day and the month,
- * a separator after one digit pads it ("1." → "01."), and a dot typed right after an automatic one is
- * ignored. With `deleting`, a trailing dot is dropped so Backspace can remove it.
+ * Formats what is typed into the date field: dots appear after the first two parts, a separator after one
+ * digit pads it ("1." → "01."), and a dot typed right after an automatic one is ignored. With `deleting`,
+ * a trailing dot is dropped so Backspace can remove it. Year-first order fills four year digits first.
+ * Full-width digits (Japanese/Chinese input methods) count as ordinary ones.
  */
-export function maskDateInput(raw: string, deleting = false): string {
+export function maskDateInput(raw: string, order: DateOrder, deleting = false): string {
+	const size = order === 'ymd' ? [4, 2, 2] : [2, 2, 4];
 	const parts = ['', '', ''];
 	let i = 0;
-	for (const ch of raw) {
+	// NFKC turns full-width digits and dots from Japanese/Chinese input methods (１９９０．３) into 1990.3.
+	for (const ch of raw.normalize('NFKC')) {
 		if (/\d/.test(ch)) {
 			if (i === 2) {
-				if (parts[2].length < 4) parts[2] += ch;
+				if (parts[2].length < size[2]) parts[2] += ch;
 				continue;
 			}
 			parts[i] += ch;
-			if (parts[i].length === 2) i++;
-		} else if (/[./\-\s,]/.test(ch) && i < 2 && parts[i].length === 1) {
-			parts[i] = '0' + parts[i];
+			if (parts[i].length === size[i]) i++;
+		} else if (/[./\-\s,]/.test(ch) && i < 2 && parts[i].length > 0 && parts[i].length < size[i] && size[i] === 2) {
+			parts[i] = parts[i].padStart(2, '0');
 			i++;
 		}
 	}
@@ -62,10 +68,15 @@ export function maskDateInput(raw: string, deleting = false): string {
 }
 
 /**
- * Reads DD.MM.YYYY (or DD.MM.YY) as an ISO date. A two-digit year is the most recent such year that is
- * not in the future. Null while incomplete; 'invalid' for a date that does not exist (31.02).
+ * Reads the typed date as ISO. Day-first: DD.MM.YYYY or DD.MM.YY, where a two-digit year is the most recent
+ * such year that is not in the future. Year-first: YYYY.MM.DD. Null while incomplete; 'invalid' for a date
+ * that does not exist (31.02).
  */
-export function parseDateText(text: string, today: string): string | 'invalid' | null {
+export function parseDateText(text: string, today: string, order: DateOrder): string | 'invalid' | null {
+	if (order === 'ymd') {
+		const m = text.match(/^(\d{4})\.(\d{1,2})\.(\d{1,2})$/);
+		return m ? (composeDate(m[3], m[2], m[1]) ?? 'invalid') : null;
+	}
 	const m = text.match(/^(\d{1,2})\.(\d{1,2})\.(\d{2}|\d{4})$/);
 	if (!m) return null;
 	let year = m[3];
@@ -75,4 +86,16 @@ export function parseDateText(text: string, today: string): string | 'invalid' |
 		year = String((yy <= Number(today.slice(2, 4)) ? century : century - 1) * 100 + yy);
 	}
 	return composeDate(m[1], m[2], year) ?? 'invalid';
+}
+
+/**
+ * The date in words in the visitor's language ("10 March 1990", "10 марта 1990", "1990年3月10日"). When the year
+ * comes last, whatever follows it is dropped: Russian "г." and Ukrainian "р." add width and nothing else.
+ */
+export function dateEcho(iso: string, intlLocale: string): string {
+	const [y, m, d] = iso.split('-').map(Number);
+	const parts = new Intl.DateTimeFormat(intlLocale, { dateStyle: 'long', timeZone: 'UTC' }).formatToParts(Date.UTC(y, m - 1, d));
+	const last = parts.findLastIndex((p) => p.type !== 'literal');
+	const kept = parts[last]?.type === 'year' ? parts.slice(0, last + 1) : parts;
+	return kept.map((p) => p.value).join('');
 }

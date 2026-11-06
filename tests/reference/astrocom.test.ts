@@ -8,7 +8,7 @@ import { readFileSync } from 'node:fs';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { buildChart } from '$lib/astro/chart';
 import { initEphemeris } from '$lib/astro/ephemeris';
-import { SIGN_NAMES } from '$lib/astro/glyphs';
+import { SIGN_NAMES_EN } from '$lib/astro/glyphs';
 import { DEFAULT_SETTINGS } from '$lib/astro/types';
 import { loadPlaces, searchPlaces } from '$lib/places/search';
 import { resolveBirthTime } from '$lib/time/resolve';
@@ -35,7 +35,7 @@ const fsFetch = ((url: string) => Promise.resolve(new Response(readFileSync(`sta
 const parse = (s: string) => {
 	const m = s.match(/^(\d{1,2})°(\d{2})'? (\w+)$/);
 	if (!m) throw new Error(`Bad value "${s}"`);
-	return SIGN_NAMES.indexOf(m[3]) * 30 + Number(m[1]) + Number(m[2]) / 60;
+	return SIGN_NAMES_EN.indexOf(m[3]) * 30 + Number(m[1]) + Number(m[2]) / 60;
 };
 const diffArcmin = (a: number, b: number) => Math.abs(((a - b + 540) % 360) - 180) * 60;
 

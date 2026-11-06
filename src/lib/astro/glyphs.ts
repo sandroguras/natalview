@@ -2,10 +2,11 @@ import type { AspectType, BodyId, Element, Mode } from './types';
 
 const VS = '︎';
 
-export const SIGN_NAMES = ['Aries', 'Taurus', 'Gemini', 'Cancer', 'Leo', 'Virgo', 'Libra', 'Scorpio', 'Sagittarius', 'Capricorn', 'Aquarius', 'Pisces'];
+/** English names, used where text must stay English (the chart data block for an AI). The interface uses messages. */
+export const SIGN_NAMES_EN = ['Aries', 'Taurus', 'Gemini', 'Cancer', 'Leo', 'Virgo', 'Libra', 'Scorpio', 'Sagittarius', 'Capricorn', 'Aquarius', 'Pisces'];
 export const SIGN_GLYPHS = ['♈', '♉', '♊', '♋', '♌', '♍', '♎', '♏', '♐', '♑', '♒', '♓'].map((g) => g + VS);
 
-export const BODY_NAMES: Record<BodyId, string> = {
+export const BODY_NAMES_EN: Record<BodyId, string> = {
 	sun: 'Sun', moon: 'Moon', mercury: 'Mercury', venus: 'Venus', mars: 'Mars', jupiter: 'Jupiter', saturn: 'Saturn',
 	uranus: 'Uranus', neptune: 'Neptune', pluto: 'Pluto', node: 'Node', lilith: 'Lilith', chiron: 'Chiron',
 	fortune: 'Fortune', vertex: 'Vertex', asc: 'ASC', mc: 'MC'

@@ -1,0 +1,206 @@
+// English source texts. Every other language has a file of exactly this shape (see Messages in ../index.ts).
+// Functions are for texts with numbers or names inside; they let each language order words its own way.
+
+const en = {
+	head: {
+		title: 'Natal: your exact birth chart, free and made for AI',
+		description: 'Your exact natal chart, free and without signup. Read it here or hand it to your own AI.'
+	},
+	hero: {
+		/** The heading is three parts: before, the highlighted phrase, after. */
+		titleBefore: 'The sky,',
+		titleAccent: 'the moment',
+		titleAfter: 'you arrived.',
+		lede: 'Your exact chart, ready to read here or to hand to your own AI.'
+	},
+	header: {
+		tagline: 'Free. No signup. Open source.',
+		themeToggle: 'Switch light or dark mode',
+		light: 'Light',
+		dark: 'Dark',
+		language: 'Language'
+	},
+	form: {
+		date: 'Date',
+		dateFormatHint: 'DD.MM.YYYY',
+		datePlaceholder: 'DD.MM.YYYY',
+		noSuchDate: 'No such date',
+		calendar: 'Choose the date from a calendar',
+		calendarTitle: 'Choose from a calendar',
+		time: 'Time',
+		unknownTime: "I don't know the birth time",
+		future: 'That date is in the future. Enter a birth date up to today.',
+		tooEarly: 'We calculate charts for births from 1900 onwards.',
+		offsetLabel: 'UTC offset',
+		offsetSave: 'save',
+		offsetEdit: 'edit',
+		offsetReset: 'reset',
+		offsetFormatError: 'Use a format like +04:00 or -05:30.',
+		offsetSetByYou: 'set by you',
+		offsetLmt: 'local mean time',
+		offsetDst: 'DST',
+		pre1970: 'Check the UTC offset for births before 1970',
+		lmtNote: 'Before standard time zones, clocks followed the sun. We use local mean time for this place.',
+		limitedTesting: 'This year has had limited testing. Positions should still be accurate.',
+		overlap: (tz: string) => `This time happened twice in ${tz} because the clocks went back. Which one?`,
+		overlapFirst: (offset: string) => `First (${offset})`,
+		overlapSecond: (offset: string) => `Second (${offset})`,
+		gap: "Clocks jumped forward here, so this time didn't exist.",
+		gapUse: (time: string) => `Use ${time}`,
+		outOfRange: 'We can calculate births between 1800 and 2399.',
+		settings: 'Settings',
+		zodiac: 'Zodiac',
+		tropical: 'Tropical',
+		sidereal: 'Sidereal (Lahiri)',
+		houses: 'Houses',
+		houseSystems: {
+			placidus: 'Placidus', 'whole-sign': 'Whole Sign', koch: 'Koch', equal: 'Equal',
+			porphyry: 'Porphyry', regiomontanus: 'Regiomontanus', campanus: 'Campanus'
+		},
+		node: 'Lunar node',
+		meanNode: 'Mean node',
+		trueNode: 'True node',
+		cast: 'Cast my chart',
+		privacy: 'Calculated in your browser. Nothing is stored on a server.'
+	},
+	place: {
+		label: 'Place of birth',
+		placeholder: 'City, e.g. Lisbon or Leningrad',
+		formerly: (name: string) => `formerly ${name}`,
+		also: (name: string) => `also ${name}`,
+		noMatch: 'No match. Try another spelling, or enter coordinates.',
+		useCoordinates: 'Enter coordinates instead',
+		useCity: 'Search by city instead',
+		latitude: 'Latitude',
+		latitudePlaceholder: 'Latitude, e.g. 38.72',
+		longitude: 'Longitude',
+		longitudePlaceholder: 'Longitude, e.g. -9.14',
+		timeZone: 'Time zone',
+		useThese: 'Use these',
+		loadError: "Couldn't load places. Check your connection, or enter coordinates.",
+		rangeError: 'Latitude must be between −90 and 90, longitude between −180 and 180.'
+	},
+	blocker: {
+		date: 'Enter your date of birth.',
+		time: 'Enter your birth time, or tick “I don’t know the birth time”.',
+		place: 'Choose your place of birth from the suggestions.'
+	},
+	errors: {
+		engine: "The calculation engine didn't load. Please reload the page.",
+		linkPlace: "We couldn't find the place from this link. Enter the details below.",
+		timeZone: "We couldn't work out the time zone for this place. Try entering the UTC offset by hand.",
+		calculation: 'Something went wrong while calculating this chart. Please try again.'
+	},
+	result: {
+		sun: 'Sun',
+		moon: 'Moon',
+		rising: 'Rising',
+		sharedChart: 'Shared chart',
+		mismatch: 'Something looks off with this calculation',
+		polarHouses: "Placidus isn't defined this far from the equator, so Porphyry houses are shown.",
+		unknownTime: 'Birth time unknown: the Moon may be off by up to 7°, and houses and the Ascendant are hidden.',
+		readingFocus: 'Reading focus',
+		imageError: "Couldn't create the image. Try the text file instead."
+	},
+	buttons: {
+		copyAi: 'Copy for ChatGPT',
+		copyAiSub: 'chart + ready-made prompt',
+		copiedAi: 'Copied. Paste it into your AI chat',
+		download: 'Download',
+		preparingImage: 'Preparing image…',
+		share: 'Share',
+		copyLink: 'Copy link',
+		copied: 'Copied',
+		deep: 'Deep reading, year ahead, compatibility',
+		makeOwn: 'Make your own chart',
+		editDetails: 'Edit details',
+		gotIt: 'Got it'
+	},
+	download: {
+		image: 'Image',
+		imageSub: 'JPG · wheel and table',
+		text: 'Text for AI',
+		textSub: '.txt · chart and prompt'
+	},
+	share: {
+		on: (network: string) => `Share on ${network}`,
+		moreApps: 'More apps',
+		privacy: 'Anyone with the link sees this birth data.',
+		nativeTitle: 'My natal chart',
+		/** The post text: Sun, Moon and (when known) Rising, already translated sign names. */
+		post: (sun: string, moon: string, rising?: string) =>
+			`My natal chart: Sun in ${sun}, Moon in ${moon}${rising ? `, ${rising} rising` : ''}.`
+	},
+	deep: {
+		title: 'Deep reading',
+		body: "Coming soon. We're checking if people want this. Nothing was charged.",
+		hint: 'Meanwhile, “Copy for ChatGPT” gives your own AI everything it needs for a full reading.'
+	},
+	headings: {
+		chartData: 'Chart data',
+		toTable: 'Scroll to the chart data table'
+	},
+	table: {
+		calculating: 'calculating…',
+		counts: (points: number, aspects: number) =>
+			`${points} ${points === 1 ? 'point' : 'points'} · ${aspects} ${aspects === 1 ? 'aspect' : 'aspects'}`,
+		hint: 'Tap a planet’s name for a short meaning.',
+		inSign: (body: string, sign: string) => `${body} in ${sign}`,
+		aspectTitle: (aspect: string, orb: string, applying: boolean) => `${aspect}, orb ${orb}°, ${applying ? 'applying' : 'separating'}`,
+		applyingShort: 'a',
+		separatingShort: 's',
+		elementsLabel: 'Elements and modes',
+		elements: { fire: 'FIR', air: 'AIR', earth: 'EAR', water: 'WAT' },
+		modes: { cardinal: 'CAR', fixed: 'FIX', mutable: 'MUT' }
+	},
+	wheel: {
+		label: 'Natal chart wheel',
+		skipLabel: 'Natal chart wheel. Press to skip the animation.'
+	},
+	image: {
+		title: 'Natal chart',
+		chartData: 'Chart data',
+		timeUnknown: 'time unknown',
+		footer: 'Calculated with Swiss Ephemeris  ·  project-webway.vercel.app'
+	},
+	footer: {
+		source: 'Open source (AGPL-3.0)',
+		engine: 'Calculated with Swiss Ephemeris',
+		places: 'Places: GeoNames (CC BY 4.0)',
+		purpose: 'For entertainment and self-reflection'
+	},
+	/** The instructions part of the AI text. The chart data under it always stays in English. */
+	ai: {
+		intro: [
+			'You are a thoughtful, experienced astrologer. Read the natal chart below and',
+			'explain it in plain, warm language for someone with no astrology background.'
+		],
+		focus: (topic: string) => `Focus: ${topic}.`,
+		guidelinesTitle: 'Guidelines:',
+		guidelines: [
+			'- Treat astrology as a tool for self-reflection, not a prediction of fate.',
+			'- No medical, legal or financial advice. No predictions of death, illness or disaster.',
+			'- Start with the big picture (Sun, Moon, Rising), then the strongest themes.',
+			'- Mention the specific placements you base each point on.',
+			'- End by inviting me to ask follow-up questions.'
+		],
+		unknownTime: 'Birth time is unknown: ignore houses, the Ascendant and the MC.',
+		/** Empty in English: the prompt already is in English. Other languages ask for an answer in their language. */
+		answerIn: ''
+	},
+	topics: {
+		personality: 'Personality',
+		love: 'Love & relationships',
+		work: 'Work & purpose',
+		year: 'The year ahead'
+	},
+	signs: ['Aries', 'Taurus', 'Gemini', 'Cancer', 'Leo', 'Virgo', 'Libra', 'Scorpio', 'Sagittarius', 'Capricorn', 'Aquarius', 'Pisces'],
+	bodies: {
+		sun: 'Sun', moon: 'Moon', mercury: 'Mercury', venus: 'Venus', mars: 'Mars', jupiter: 'Jupiter', saturn: 'Saturn',
+		uranus: 'Uranus', neptune: 'Neptune', pluto: 'Pluto', node: 'Node', lilith: 'Lilith', chiron: 'Chiron',
+		fortune: 'Fortune', vertex: 'Vertex', asc: 'ASC', mc: 'MC'
+	},
+	aspects: { conjunction: 'conjunction', sextile: 'sextile', square: 'square', trine: 'trine', opposition: 'opposition' }
+};
+
+export default en;

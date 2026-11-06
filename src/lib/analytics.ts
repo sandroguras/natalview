@@ -15,6 +15,12 @@ export type AnalyticsEvent =
 	| 'theme_toggle'
 	| 'calc_mismatch';
 
+let lang = 'en';
+/** The page's language, added to every event (it is not personal data and never travels with birth data). */
+export function setAnalyticsLang(locale: string): void {
+	lang = locale;
+}
+
 const LOOKS_LIKE_BIRTH_DATA = /\d{4}-\d{2}-\d{2}|\d{1,2}:\d{2}/;
 
 /** Sends an analytics event. Props may only carry settings, never birth data. */
@@ -24,7 +30,7 @@ export function track(event: AnalyticsEvent, props?: Record<string, string>): vo
 		return;
 	}
 	if (typeof window === 'undefined' && !import.meta.env.VITEST) return;
-	vercelTrack(event, props);
+	vercelTrack(event, { ...props, lang });
 }
 
 /** Removes the part after `#`: share links keep birth data there, and it must never reach analytics. */

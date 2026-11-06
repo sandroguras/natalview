@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { Chart, Point } from '$lib/astro/types';
 import { DEFAULT_SETTINGS } from '$lib/astro/types';
-import texts from './texts.json';
+import texts from './texts/en.json';
 import { chartSummary, placementText } from './placements';
 
 const BODIES = ['sun', 'moon', 'mercury', 'venus', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune', 'pluto', 'node', 'lilith', 'chiron', 'asc'] as const;
@@ -35,19 +35,19 @@ const chart = (points: Point[], timeKnown: boolean): Chart => ({
 const firstSentence = (t: string) => t.split(/(?<=[.!?])\s/)[0];
 
 describe('placementText', () => {
-	it('returns the Sun in Gemini text', () => expect(placementText('sun', 2)).toBe(signs.sun[2]));
-	it('has nothing for Fortune', () => expect(placementText('fortune', 0)).toBeNull());
-	it('has nothing for MC', () => expect(placementText('mc', 0)).toBeNull());
+	it('returns the Sun in Gemini text', () => expect(placementText(texts, 'sun', 2)).toBe(signs.sun[2]));
+	it('has nothing for Fortune', () => expect(placementText(texts, 'fortune', 0)).toBeNull());
+	it('has nothing for MC', () => expect(placementText(texts, 'mc', 0)).toBeNull());
 });
 
 describe('chartSummary', () => {
 	it('joins the first sentences of Sun, Moon and Rising', () => {
-		const s = chartSummary(chart([pt('sun', 2), pt('moon', 10), pt('asc', 6)], true));
+		const s = chartSummary(texts, chart([pt('sun', 2), pt('moon', 10), pt('asc', 6)], true));
 		expect(s).toBe([signs.sun[2], signs.moon[10], signs.asc[6]].map(firstSentence).join(' '));
 	});
 
 	it('leaves out Rising when the birth time is unknown', () => {
-		const s = chartSummary(chart([pt('sun', 2), pt('moon', 10)], false));
+		const s = chartSummary(texts, chart([pt('sun', 2), pt('moon', 10)], false));
 		expect(s).toBe([signs.sun[2], signs.moon[10]].map(firstSentence).join(' '));
 	});
 });

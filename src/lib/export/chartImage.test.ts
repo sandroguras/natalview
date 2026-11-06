@@ -1,4 +1,5 @@
 import { beforeAll, describe, expect, it } from 'vitest';
+import en from '$lib/i18n/messages/en';
 import { buildChart } from '$lib/astro/chart';
 import { initEphemeris } from '$lib/astro/ephemeris';
 import { julianDayUT } from '$lib/astro/julian';
@@ -27,7 +28,7 @@ describe('resolveCssVars', () => {
 
 describe('buildChartSvg', () => {
 	it('returns a standalone SVG with a fixed width and the page background', () => {
-		const { svg, width, height } = buildChartSvg(chart, meta, wheel, colors);
+		const { svg, width, height } = buildChartSvg(chart, meta, wheel, colors, en, 'en');
 		expect(width).toBe(IMAGE_WIDTH);
 		expect(height).toBeGreaterThan(1500);
 		expect(svg.startsWith('<svg xmlns="http://www.w3.org/2000/svg"')).toBe(true);
@@ -35,7 +36,7 @@ describe('buildChartSvg', () => {
 		expect(svg).not.toContain('var(--');
 	});
 	it('includes the wheel, the birth details and every table row', () => {
-		const { svg } = buildChartSvg(chart, meta, wheel, colors);
+		const { svg } = buildChartSvg(chart, meta, wheel, colors, en, 'en');
 		expect(svg).toContain('viewBox="0 0 1000 1000"');
 		expect(svg).toContain('3 June 1992, 07:40');
 		expect(svg).toContain('Lisbon, Portugal');
@@ -44,17 +45,28 @@ describe('buildChartSvg', () => {
 		expect(svg).toContain('MUT');
 	});
 	it('escapes text so a place name cannot break the markup', () => {
-		const { svg } = buildChartSvg(chart, { ...meta, placeLabel: 'A & B <C>' }, wheel, colors);
+		const { svg } = buildChartSvg(chart, { ...meta, placeLabel: 'A & B <C>' }, wheel, colors, en, 'en');
 		expect(svg).toContain('A &amp; B &lt;C&gt;');
 	});
 	it('is shorter when the birth time is unknown', () => {
 		const noTime = buildChart({ ...chart.input, timeKnown: false });
-		const a = buildChartSvg(chart, meta, wheel, colors).height;
-		const b = buildChartSvg(noTime, { ...meta, time: null }, wheel, colors).height;
+		const a = buildChartSvg(chart, meta, wheel, colors, en, 'en').height;
+		const b = buildChartSvg(noTime, { ...meta, time: null }, wheel, colors, en, 'en').height;
 		expect(b).toBeLessThan(a);
 	});
 });
 
 describe('imageFilename', () => {
 	it('uses the birth date and a .jpg extension', () => expect(imageFilename(meta)).toBe('natal-chart-1992-06-03.jpg'));
+});
+
+describe('fontStacks', () => {
+	it('falls back to Golos Text for Cyrillic and to system fonts for Chinese and Japanese', async () => {
+		const { fontStacks } = await import('./chartImage');
+		expect(fontStacks('ru').SANS).toContain("'Golos Text'");
+		expect(fontStacks('zh').SANS).toContain("'PingFang SC'");
+		const ja = fontStacks('ja').SANS;
+		expect(ja.indexOf("'Hiragino Sans'")).toBeGreaterThan(-1);
+		expect(ja.indexOf("'Hiragino Sans'")).toBeLessThan(ja.indexOf("'PingFang SC'") === -1 ? Infinity : ja.indexOf("'PingFang SC'"));
+	});
 });

@@ -1,0 +1,212 @@
+import type { Messages } from '../index';
+
+/** Key paths that are rightly identical to English in this language (e.g. a planet name). */
+export const sameAsEnglish: string[] = [
+	'bodies.lilith',
+	'table.inSign',
+	'table.applyingShort',
+	'table.separatingShort',
+	'table.modes.cardinal',
+	'footer.source'
+];
+
+const it: Messages = {
+	head: {
+		title: 'Natal: il tuo tema natale esatto, gratis e pensato per l’IA',
+		description: 'Il tuo tema natale esatto, gratis e senza registrazione. Leggilo qui o affidalo alla tua IA.'
+	},
+	hero: {
+		titleBefore: 'Il cielo',
+		titleAccent: 'nell’istante',
+		titleAfter: 'del tuo arrivo.',
+		lede: 'Il tuo tema esatto, da leggere qui o da affidare alla tua IA.'
+	},
+	header: {
+		tagline: 'Gratis. Senza registrazione. Open source.',
+		themeToggle: 'Passa alla modalità chiara o scura',
+		light: 'Chiaro',
+		dark: 'Scuro',
+		language: 'Lingua'
+	},
+	form: {
+		date: 'Data',
+		dateFormatHint: 'GG.MM.AAAA',
+		datePlaceholder: 'GG.MM.AAAA',
+		noSuchDate: 'Questa data non esiste',
+		calendar: 'Scegli la data dal calendario',
+		calendarTitle: 'Scegli dal calendario',
+		time: 'Ora',
+		unknownTime: 'Non conosco l’ora di nascita',
+		future: 'Questa data è nel futuro. Inserisci una data di nascita fino a oggi.',
+		tooEarly: 'Calcoliamo temi per le nascite dal 1900 in poi.',
+		offsetLabel: 'Scarto da UTC',
+		offsetSave: 'salva',
+		offsetEdit: 'modifica',
+		offsetReset: 'ripristina',
+		offsetFormatError: 'Usa un formato come +04:00 o -05:30.',
+		offsetSetByYou: 'impostato da te',
+		offsetLmt: 'tempo medio locale',
+		offsetDst: 'ora legale',
+		pre1970: 'Controlla lo scarto da UTC per le nascite prima del 1970',
+		lmtNote: 'Prima dei fusi orari, gli orologi seguivano il sole. Per questo luogo usiamo il tempo medio locale.',
+		limitedTesting: 'Quest’anno è stato testato poco. Le posizioni dovrebbero comunque essere precise.',
+		overlap: (tz: string) => `Quest’ora si è ripetuta due volte in ${tz}, perché gli orologi sono stati spostati indietro. Quale delle due?`,
+		overlapFirst: (offset: string) => `La prima (${offset})`,
+		overlapSecond: (offset: string) => `La seconda (${offset})`,
+		gap: 'Qui gli orologi sono stati spostati avanti, quindi quest’ora non è mai esistita.',
+		gapUse: (time: string) => `Usa ${time}`,
+		outOfRange: 'Possiamo calcolare nascite tra il 1800 e il 2399.',
+		settings: 'Impostazioni',
+		zodiac: 'Zodiaco',
+		tropical: 'Tropicale',
+		sidereal: 'Siderale (Lahiri)',
+		houses: 'Case',
+		houseSystems: {
+			placidus: 'Placidus', 'whole-sign': 'Segni interi', koch: 'Koch', equal: 'Uguali',
+			porphyry: 'Porphyry', regiomontanus: 'Regiomontanus', campanus: 'Campanus'
+		},
+		node: 'Nodo lunare',
+		meanNode: 'Nodo medio',
+		trueNode: 'Nodo vero',
+		cast: 'Calcola il mio tema',
+		privacy: 'Calcolato nel tuo browser. Nulla viene salvato su un server.'
+	},
+	place: {
+		label: 'Luogo di nascita',
+		placeholder: 'Città, es. Napoli o Leningrado',
+		formerly: (name: string) => `già ${name}`,
+		also: (name: string) => `anche ${name}`,
+		noMatch: 'Nessun risultato. Prova un’altra grafia o inserisci le coordinate.',
+		useCoordinates: 'Inserisci invece le coordinate',
+		useCity: 'Cerca invece per città',
+		latitude: 'Latitudine',
+		latitudePlaceholder: 'Latitudine, es. 38.72',
+		longitude: 'Longitudine',
+		longitudePlaceholder: 'Longitudine, es. -9.14',
+		timeZone: 'Fuso orario',
+		useThese: 'Usa queste',
+		loadError: 'Impossibile caricare i luoghi. Controlla la connessione o inserisci le coordinate.',
+		rangeError: 'La latitudine deve essere tra −90 e 90, la longitudine tra −180 e 180.'
+	},
+	blocker: {
+		date: 'Inserisci la tua data di nascita.',
+		time: 'Inserisci l’ora di nascita oppure spunta “Non conosco l’ora di nascita”.',
+		place: 'Scegli il tuo luogo di nascita tra i suggerimenti.'
+	},
+	errors: {
+		engine: 'Il motore di calcolo non si è caricato. Ricarica la pagina.',
+		linkPlace: 'Non siamo riusciti a trovare il luogo da questo link. Inserisci i dati qui sotto.',
+		timeZone: 'Non siamo riusciti a determinare il fuso orario di questo luogo. Prova a inserire a mano lo scarto da UTC.',
+		calculation: 'Qualcosa è andato storto nel calcolo di questo tema. Riprova.'
+	},
+	result: {
+		sun: 'Sole',
+		moon: 'Luna',
+		rising: 'Ascendente',
+		sharedChart: 'Tema condiviso',
+		mismatch: 'Qualcosa non torna in questo calcolo',
+		polarHouses: 'Il sistema Placidus non è definito così lontano dall’equatore, quindi mostriamo le case Porphyry.',
+		unknownTime: 'Ora di nascita sconosciuta: la Luna può discostarsi fino a 7°, e le case e l’Ascendente sono nascosti.',
+		readingFocus: 'Tema della lettura',
+		imageError: 'Impossibile creare l’immagine. Prova invece il file di testo.'
+	},
+	buttons: {
+		copyAi: 'Copia per ChatGPT',
+		copyAiSub: 'tema + prompt pronto',
+		copiedAi: 'Copiato. Incollalo nella chat della tua IA',
+		download: 'Scarica',
+		preparingImage: 'Preparo l’immagine…',
+		share: 'Condividi',
+		copyLink: 'Copia link',
+		copied: 'Copiato',
+		deep: 'Lettura profonda, anno a venire, affinità',
+		makeOwn: 'Crea il tuo tema',
+		editDetails: 'Modifica dati',
+		gotIt: 'Ho capito'
+	},
+	download: {
+		image: 'Immagine',
+		imageSub: 'JPG · ruota e tabella',
+		text: 'Testo per l’IA',
+		textSub: '.txt · tema e prompt'
+	},
+	share: {
+		on: (network: string) => `Condividi su ${network}`,
+		moreApps: 'Altre app',
+		privacy: 'Chiunque abbia il link vede questi dati di nascita.',
+		nativeTitle: 'Il mio tema natale',
+		post: (sun: string, moon: string, rising?: string) =>
+			`Il mio tema natale: Sole in ${sun}, Luna in ${moon}${rising ? `, Ascendente ${rising}` : ''}.`
+	},
+	deep: {
+		title: 'Lettura profonda',
+		body: 'In arrivo. Stiamo verificando se interessa. Non ti è stato addebitato nulla.',
+		hint: 'Nel frattempo, “Copia per ChatGPT” dà alla tua IA tutto ciò che serve per una lettura completa.'
+	},
+	headings: {
+		chartData: 'Dati del tema',
+		toTable: 'Vai alla tabella dei dati del tema'
+	},
+	table: {
+		calculating: 'calcolo in corso…',
+		counts: (points: number, aspects: number) =>
+			`${points} ${points === 1 ? 'punto' : 'punti'} · ${aspects} ${aspects === 1 ? 'aspetto' : 'aspetti'}`,
+		hint: 'Tocca il nome di un pianeta per un breve significato.',
+		inSign: (body: string, sign: string) => `${body} in ${sign}`,
+		aspectTitle: (aspect: string, orb: string, applying: boolean) =>
+			`${aspect}, orbita ${orb}°, ${applying ? 'in applicazione' : 'in separazione'}`,
+		applyingShort: 'a',
+		separatingShort: 's',
+		elementsLabel: 'Elementi e modalità',
+		elements: { fire: 'FUO', air: 'ARIA', earth: 'TER', water: 'ACQ' },
+		modes: { cardinal: 'CAR', fixed: 'FIS', mutable: 'MOB' }
+	},
+	wheel: {
+		label: 'Ruota del tema natale',
+		skipLabel: 'Ruota del tema natale. Premi per saltare l’animazione.'
+	},
+	image: {
+		title: 'Tema natale',
+		chartData: 'Dati del tema',
+		timeUnknown: 'ora sconosciuta',
+		footer: 'Calcolato con Swiss Ephemeris  ·  project-webway.vercel.app'
+	},
+	footer: {
+		source: 'Open source (AGPL-3.0)',
+		engine: 'Calcolato con Swiss Ephemeris',
+		places: 'Luoghi: GeoNames (CC BY 4.0)',
+		purpose: 'Per svago e riflessione personale'
+	},
+	ai: {
+		intro: [
+			'Sei un astrologo attento ed esperto. Leggi il tema natale qui sotto e',
+			'spiegalo con un linguaggio semplice e caloroso a chi non sa nulla di astrologia.'
+		],
+		focus: (topic: string) => `Tema principale: ${topic}.`,
+		guidelinesTitle: 'Linee guida:',
+		guidelines: [
+			'- Tratta l’astrologia come uno strumento di riflessione su di sé, non come una previsione del destino.',
+			'- Nessun consiglio medico, legale o finanziario. Nessuna previsione di morte, malattia o disgrazia.',
+			'- Parti dal quadro generale (Sole, Luna, Ascendente), poi passa ai temi più forti.',
+			'- Indica le posizioni precise su cui basi ogni punto.',
+			'- Concludi invitandomi a farti altre domande.'
+		],
+		unknownTime: 'L’ora di nascita è sconosciuta: ignora le case, l’Ascendente e il MC.',
+		answerIn: 'Rispondi in italiano.'
+	},
+	topics: {
+		personality: 'Personalità',
+		love: 'Amore e relazioni',
+		work: 'Lavoro e vocazione',
+		year: 'L’anno a venire'
+	},
+	signs: ['Ariete', 'Toro', 'Gemelli', 'Cancro', 'Leone', 'Vergine', 'Bilancia', 'Scorpione', 'Sagittario', 'Capricorno', 'Acquario', 'Pesci'],
+	bodies: {
+		sun: 'Sole', moon: 'Luna', mercury: 'Mercurio', venus: 'Venere', mars: 'Marte', jupiter: 'Giove', saturn: 'Saturno',
+		uranus: 'Urano', neptune: 'Nettuno', pluto: 'Plutone', node: 'Nodo', lilith: 'Lilith', chiron: 'Chirone',
+		fortune: 'Fortuna', vertex: 'Vertice', asc: 'ASC', mc: 'MC'
+	},
+	aspects: { conjunction: 'congiunzione', sextile: 'sestile', square: 'quadratura', trine: 'trigono', opposition: 'opposizione' }
+};
+
+export default it;

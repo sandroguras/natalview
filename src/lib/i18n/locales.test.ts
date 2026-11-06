@@ -1,0 +1,47 @@
+import { describe, expect, it } from 'vitest';
+import { LOCALES, LOCALE_INFO, pickLocale } from './locales';
+
+describe('pickLocale', () => {
+	it('takes the first supported browser language', () => {
+		expect(pickLocale(['ru-RU', 'en'], null)).toBe('ru');
+		expect(pickLocale(['ko', 'sv', 'uk-UA'], null)).toBe('uk');
+	});
+	it('maps a regional variant to its main language', () => {
+		expect(pickLocale(['de-AT'], null)).toBe('de');
+		expect(pickLocale(['es-MX'], null)).toBe('es');
+	});
+	it('gives Portugal the Brazilian Portuguese we have', () => {
+		expect(pickLocale(['pt-PT'], null)).toBe('pt');
+	});
+	it('does not show Simplified Chinese to Traditional Chinese browsers', () => {
+		expect(pickLocale(['zh-TW', 'zh'], null)).toBe('en');
+		expect(pickLocale(['zh-Hant-HK'], null)).toBe('en');
+		expect(pickLocale(['zh-MO'], null)).toBe('en');
+		expect(pickLocale(['zh-CN'], null)).toBe('zh');
+		expect(pickLocale(['zh-Hans'], null)).toBe('zh');
+		expect(pickLocale(['zh'], null)).toBe('zh');
+	});
+	it('falls back to English', () => {
+		expect(pickLocale(['ko', 'sv'], null)).toBe('en');
+		expect(pickLocale([], null)).toBe('en');
+	});
+	it('prefers the visitor’s own choice and ignores a stored value it does not know', () => {
+		expect(pickLocale(['ru'], 'fr')).toBe('fr');
+		expect(pickLocale(['ru'], 'xx')).toBe('ru');
+	});
+});
+
+describe('LOCALE_INFO', () => {
+	it('describes every locale', () => {
+		expect(LOCALES).toEqual(['en', 'ru', 'uk', 'pl', 'ro', 'it', 'es', 'pt', 'fr', 'de', 'tr', 'zh', 'ja']);
+		for (const l of LOCALES) expect(LOCALE_INFO[l].native.length).toBeGreaterThan(0);
+		expect(LOCALE_INFO.ja.dateOrder).toBe('ymd');
+		expect(LOCALE_INFO.zh.dateOrder).toBe('ymd');
+		expect(LOCALE_INFO.ru.dateOrder).toBe('dmy');
+		expect(LOCALE_INFO.pt.intl).toBe('pt-BR');
+		expect(LOCALE_INFO.zh.intl).toBe('zh-CN');
+	});
+	it('has a short label for the compact switcher; Ukrainian is UA, not UK (United Kingdom)', () => {
+		expect(LOCALES.map((l) => LOCALE_INFO[l].short)).toEqual(['EN', 'RU', 'UA', 'PL', 'RO', 'IT', 'ES', 'PT', 'FR', 'DE', 'TR', '中文', '日本語']);
+	});
+});

@@ -44,7 +44,10 @@ export interface PlaceIndex {
 export interface PlaceHit {
 	id: number;
 	name: string;
+	/** English country name. */
 	country: string;
+	/** ISO code, for the country's name in the visitor's language. */
+	countryCode: string;
 	admin1: string;
 	lat: number;
 	lon: number;
@@ -66,6 +69,21 @@ export function indexPlaces(file: PlaceFile): PlaceIndex {
 	return { rows, countries: file.countries };
 }
 
+const CJK_CHAR = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u;
+const NOT_CJK = /[^\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}ー]/gu;
+
+/** True when the text has Chinese characters or Japanese kana. */
+export const hasCjk = (s: string) => CJK_CHAR.test(s);
+
+/** Only the Chinese/Japanese characters of a normalized text ("東京 japan" → "東京"). */
+const cjkOnly = (s: string) => s.replace(NOT_CJK, '');
+
+/** Pack file for Chinese/Japanese names: first such character's code point mod 64 (matches the build script). */
+export function cjkShardKey(s: string): string {
+	const cp = cjkOnly(normalize(s)).codePointAt(0) ?? 0;
+	return 'c' + (cp % 64).toString(16).padStart(2, '0');
+}
+
 /** Shard file name for a name or query: hex code point of its first folded character (matches the build script). */
 export function shardKey(s: string): string {
 	const first = normalize(s).codePointAt(0) ?? 0;
@@ -81,13 +99,18 @@ async function getJson<T>(fetchFn: typeof fetch, url: string): Promise<T> {
 	return r.json() as Promise<T>;
 }
 
-/** Loads (once) the shard that can answer `query`: every place with a name starting with the query's first letter. */
+/**
+ * Loads (once) the shard that can answer `query`: every place with a name starting with the query's first
+ * letter, or for Chinese/Japanese input the pack of names starting with that character.
+ */
 export function loadPlaces(query: string, fetchFn: typeof fetch = fetch): Promise<PlaceIndex> {
-	const key = shardKey(query);
+	// Chinese and Japanese names live in their own packs, downloaded only when such characters are typed.
+	const cjk = hasCjk(query);
+	const key = cjk ? cjkShardKey(query) : shardKey(query);
 	let hit = shards.get(key);
 	if (!hit) {
 		countries ??= getJson<Record<string, string>>(fetchFn, '/data/places/countries.json');
-		hit = Promise.all([getJson<PlaceFile>(fetchFn, `/data/places/${key}.json`), countries])
+		hit = Promise.all([getJson<PlaceFile>(fetchFn, cjk ? `/data/places-cjk/${key}.json` : `/data/places/${key}.json`), countries])
 			.then(([file, names]) => indexPlaces({ ...file, countries: names }))
 			.catch((e) => {
 				shards.delete(key);
@@ -105,7 +128,9 @@ export function loadPlaces(query: string, fetchFn: typeof fetch = fetch): Promis
  * Within a tier, larger population first.
  */
 export function searchPlaces(index: PlaceIndex, query: string, limit = 8): PlaceHit[] {
-	const q = normalize(query);
+	// With Chinese/Japanese characters, only they count: "東京 Japan" searches for 東京.
+	const n = normalize(query);
+	const q = hasCjk(n) ? cjkOnly(n) : n;
 	if (!q) return [];
 	const scored: { row: PlaceRow; tier: number; formerly: string | null; alsoKnownAs: string | null }[] = [];
 	for (const row of index.rows) {
@@ -130,6 +155,7 @@ export function searchPlaces(index: PlaceIndex, query: string, limit = 8): Place
 		id: row.id,
 		name: row.name,
 		country: index.countries[row.country] ?? row.country,
+		countryCode: row.country,
 		admin1: row.admin1,
 		lat: row.lat,
 		lon: row.lon,

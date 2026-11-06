@@ -1,0 +1,229 @@
+import type { Messages } from '../index';
+
+/** Key paths that are rightly identical to English in this language (e.g. a planet name). */
+export const sameAsEnglish: string[] = [
+	'form.date',
+	'form.tropical',
+	'place.latitude',
+	'place.longitude',
+	'download.image',
+	'table.applyingShort',
+	'table.separatingShort',
+	'table.elements.air',
+	'table.modes.mutable',
+	'signs[3]',
+	'bodies.mars',
+	'bodies.jupiter',
+	'bodies.uranus',
+	'bodies.neptune',
+	'bodies.lilith',
+	'bodies.chiron',
+	'bodies.fortune',
+	'bodies.vertex',
+	'aspects.sextile',
+	'aspects.opposition',
+	'table.counts'
+];
+
+/** French counts: 0 and 1 are singular, 2 and more plural. */
+const count = (n: number, one: string, many: string) => `${n} ${n < 2 ? one : many}`;
+
+// French typography: no-break space ( ) before a colon and inside « », narrow no-break space ( ) before ? ! ;
+const fr: Messages = {
+	head: {
+		title: 'Natal : votre thème astral exact, gratuit et pensé pour l’IA',
+		description: 'Votre thème astral exact, gratuit et sans inscription. Lisez-le ici ou confiez-le à votre propre IA.'
+	},
+	hero: {
+		titleBefore: 'Le ciel,',
+		titleAccent: 'à l’instant',
+		titleAfter: 'de votre arrivée.',
+		lede: 'Votre thème exact, prêt à lire ici ou à confier à votre propre IA.'
+	},
+	header: {
+		tagline: 'Gratuit. Sans inscription. Logiciel libre.',
+		themeToggle: 'Basculer entre mode clair et mode sombre',
+		light: 'Clair',
+		dark: 'Sombre',
+		language: 'Langue'
+	},
+	form: {
+		date: 'Date',
+		dateFormatHint: 'JJ.MM.AAAA',
+		datePlaceholder: 'JJ.MM.AAAA',
+		noSuchDate: 'Cette date n’existe pas',
+		calendar: 'Choisir la date dans un calendrier',
+		calendarTitle: 'Choisir dans un calendrier',
+		time: 'Heure',
+		unknownTime: 'Je ne connais pas l’heure de naissance',
+		future: 'Cette date est dans le futur. Saisissez une date de naissance jusqu’à aujourd’hui.',
+		tooEarly: 'Nous calculons les thèmes des personnes nées à partir de 1900.',
+		offsetLabel: 'Décalage UTC',
+		offsetSave: 'enregistrer',
+		offsetEdit: 'modifier',
+		offsetReset: 'réinitialiser',
+		offsetFormatError: 'Utilisez un format comme +04:00 ou -05:30.',
+		offsetSetByYou: 'défini par vous',
+		offsetLmt: 'temps moyen local',
+		offsetDst: 'heure d’été',
+		pre1970: 'Vérifiez le décalage UTC pour les naissances avant 1970',
+		lmtNote: 'Avant les fuseaux horaires standard, les horloges suivaient le soleil. Nous utilisons le temps moyen local de ce lieu.',
+		limitedTesting: 'Cette année a été peu testée. Les positions devraient malgré tout être exactes.',
+		overlap: (tz: string) => `Cette heure a existé deux fois dans le fuseau ${tz}, car on a reculé les horloges. Laquelle ?`,
+		overlapFirst: (offset: string) => `Première (${offset})`,
+		overlapSecond: (offset: string) => `Deuxième (${offset})`,
+		gap: 'Ici, les horloges ont avancé, donc cette heure n’a pas existé.',
+		gapUse: (time: string) => `Utiliser ${time}`,
+		outOfRange: 'Nous pouvons calculer les naissances entre 1800 et 2399.',
+		settings: 'Réglages',
+		zodiac: 'Zodiaque',
+		tropical: 'Tropical',
+		sidereal: 'Sidéral (Lahiri)',
+		houses: 'Maisons',
+		houseSystems: {
+			placidus: 'Placidus', 'whole-sign': 'Signes entiers', koch: 'Koch', equal: 'Maisons égales',
+			porphyry: 'Porphyre', regiomontanus: 'Regiomontanus', campanus: 'Campanus'
+		},
+		node: 'Nœud lunaire',
+		meanNode: 'Nœud moyen',
+		trueNode: 'Nœud vrai',
+		cast: 'Calculer mon thème',
+		privacy: 'Calculé dans votre navigateur. Rien n’est stocké sur un serveur.'
+	},
+	place: {
+		label: 'Lieu de naissance',
+		placeholder: 'Ville, par ex. Lyon ou Leningrad',
+		formerly: (name: string) => `anciennement ${name}`,
+		also: (name: string) => `aussi ${name}`,
+		noMatch: 'Aucun résultat. Essayez une autre orthographe ou saisissez des coordonnées.',
+		useCoordinates: 'Saisir des coordonnées',
+		useCity: 'Rechercher par ville',
+		latitude: 'Latitude',
+		latitudePlaceholder: 'Latitude, par ex. 38.72',
+		longitude: 'Longitude',
+		longitudePlaceholder: 'Longitude, par ex. -9.14',
+		timeZone: 'Fuseau horaire',
+		useThese: 'Utiliser',
+		loadError: 'Impossible de charger les lieux. Vérifiez votre connexion ou saisissez des coordonnées.',
+		rangeError: 'La latitude doit être comprise entre −90 et 90, la longitude entre −180 et 180.'
+	},
+	blocker: {
+		date: 'Saisissez votre date de naissance.',
+		time: 'Saisissez votre heure de naissance ou cochez « Je ne connais pas l’heure de naissance ».',
+		place: 'Choisissez votre lieu de naissance parmi les suggestions.'
+	},
+	errors: {
+		engine: 'Le moteur de calcul ne s’est pas chargé. Veuillez recharger la page.',
+		linkPlace: 'Nous n’avons pas trouvé le lieu indiqué dans ce lien. Saisissez les informations ci-dessous.',
+		timeZone: 'Nous n’avons pas pu déterminer le fuseau horaire de ce lieu. Essayez de saisir le décalage UTC à la main.',
+		calculation: 'Une erreur s’est produite lors du calcul de ce thème. Veuillez réessayer.'
+	},
+	result: {
+		sun: 'Soleil',
+		moon: 'Lune',
+		rising: 'Ascendant',
+		sharedChart: 'Thème partagé',
+		mismatch: 'Ce calcul semble présenter une anomalie',
+		polarHouses: 'Le système Placidus n’est pas défini aussi loin de l’équateur, les maisons Porphyre sont donc affichées.',
+		unknownTime: 'Heure de naissance inconnue : la Lune peut être décalée jusqu’à 7°, et les maisons et l’Ascendant sont masqués.',
+		readingFocus: 'Axe de lecture',
+		imageError: 'Impossible de créer l’image. Essayez plutôt le fichier texte.'
+	},
+	buttons: {
+		copyAi: 'Copier pour ChatGPT',
+		copyAiSub: 'thème + prompt prêt à l’emploi',
+		copiedAi: 'Copié. Collez-le dans le chat de votre IA',
+		download: 'Télécharger',
+		preparingImage: 'Préparation de l’image…',
+		share: 'Partager',
+		copyLink: 'Copier le lien',
+		copied: 'Copié',
+		deep: 'Lecture approfondie, année à venir, compatibilité',
+		makeOwn: 'Créez votre thème',
+		editDetails: 'Modifier les données',
+		gotIt: 'Compris'
+	},
+	download: {
+		image: 'Image',
+		imageSub: 'JPG · roue et tableau',
+		text: 'Texte pour l’IA',
+		textSub: '.txt · thème et prompt'
+	},
+	share: {
+		on: (network: string) => `Partager sur ${network}`,
+		moreApps: 'Autres applis',
+		privacy: 'Toute personne disposant du lien voit ces données de naissance.',
+		nativeTitle: 'Mon thème astral',
+		post: (sun: string, moon: string, rising?: string) =>
+			`Mon thème astral : Soleil en ${sun}, Lune en ${moon}${rising ? `, ascendant ${rising}` : ''}.`
+	},
+	deep: {
+		title: 'Lecture approfondie',
+		body: 'Bientôt disponible. Nous vérifions d’abord si cela intéresse. Rien n’a été débité.',
+		hint: 'En attendant, « Copier pour ChatGPT » donne à votre IA tout ce qu’il lui faut pour une lecture complète.'
+	},
+	headings: {
+		chartData: 'Données du thème',
+		toTable: 'Aller au tableau des données du thème'
+	},
+	table: {
+		calculating: 'calcul en cours…',
+		counts: (points: number, aspects: number) => `${count(points, 'point', 'points')} · ${count(aspects, 'aspect', 'aspects')}`,
+		hint: 'Touchez le nom d’une planète pour lire sa signification en bref.',
+		inSign: (body: string, sign: string) => `${body} en ${sign}`,
+		aspectTitle: (aspect: string, orb: string, applying: boolean) => `${aspect}, orbe ${orb}°, aspect ${applying ? 'appliquant' : 'séparant'}`,
+		applyingShort: 'a',
+		separatingShort: 's',
+		elementsLabel: 'Éléments et modes',
+		elements: { fire: 'FEU', air: 'AIR', earth: 'TER', water: 'EAU' },
+		modes: { cardinal: 'CARD', fixed: 'FIXE', mutable: 'MUT' }
+	},
+	wheel: {
+		label: 'Roue du thème astral',
+		skipLabel: 'Roue du thème astral. Appuyez pour passer l’animation.'
+	},
+	image: {
+		title: 'Thème astral',
+		chartData: 'Données du thème',
+		timeUnknown: 'heure inconnue',
+		footer: 'Calculé avec Swiss Ephemeris  ·  project-webway.vercel.app'
+	},
+	footer: {
+		source: 'Logiciel libre (AGPL-3.0)',
+		engine: 'Calculé avec Swiss Ephemeris',
+		places: 'Lieux : GeoNames (CC BY 4.0)',
+		purpose: 'Pour le divertissement et l’introspection'
+	},
+	ai: {
+		intro: [
+			'Vous êtes un astrologue attentif et expérimenté. Lisez le thème natal ci-dessous et',
+			'expliquez-le dans un langage simple et chaleureux, pour une personne qui ne connaît pas l’astrologie.'
+		],
+		focus: (topic: string) => `Axe de lecture : ${topic}.`,
+		guidelinesTitle: 'Consignes :',
+		guidelines: [
+			'- Abordez l’astrologie comme un outil d’introspection, pas comme une prédiction du destin.',
+			'- Aucun conseil médical, juridique ou financier. Aucune prédiction de mort, de maladie ou de catastrophe.',
+			'- Commencez par la vue d’ensemble (Soleil, Lune, Ascendant), puis les thèmes les plus marquants.',
+			'- Citez les positions précises sur lesquelles repose chaque point.',
+			'- Terminez en m’invitant à poser d’autres questions.'
+		],
+		unknownTime: 'L’heure de naissance est inconnue : ignorez les maisons, l’Ascendant et le MC.',
+		answerIn: 'Répondez en français.'
+	},
+	topics: {
+		personality: 'Personnalité',
+		love: 'Amour et relations',
+		work: 'Travail et vocation',
+		year: 'L’année à venir'
+	},
+	signs: ['Bélier', 'Taureau', 'Gémeaux', 'Cancer', 'Lion', 'Vierge', 'Balance', 'Scorpion', 'Sagittaire', 'Capricorne', 'Verseau', 'Poissons'],
+	bodies: {
+		sun: 'Soleil', moon: 'Lune', mercury: 'Mercure', venus: 'Vénus', mars: 'Mars', jupiter: 'Jupiter', saturn: 'Saturne',
+		uranus: 'Uranus', neptune: 'Neptune', pluto: 'Pluton', node: 'Nœud', lilith: 'Lilith', chiron: 'Chiron',
+		fortune: 'Fortune', vertex: 'Vertex', asc: 'ASC', mc: 'MC'
+	},
+	aspects: { conjunction: 'conjonction', sextile: 'sextile', square: 'carré', trine: 'trigone', opposition: 'opposition' }
+};
+
+export default fr;

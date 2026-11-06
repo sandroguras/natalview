@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { i18n } from '$lib/i18n/locale.svelte';
 	import { onMount } from 'svelte';
 	import { WHEEL_ASPECT_BODIES } from '$lib/astro/aspects';
 	import { BODY_GLYPHS, SIGN_GLYPHS, ASPECT_TONE, elementOf } from '$lib/astro/glyphs';
@@ -154,7 +155,7 @@
 	viewBox="0 0 1000 1000"
 	role={skippable ? 'button' : 'img'}
 	tabindex={skippable ? 0 : -1}
-	aria-label={skippable ? 'Natal chart wheel. Press to skip the animation.' : 'Natal chart wheel'}
+	aria-label={skippable ? i18n.m.wheel.skipLabel : i18n.m.wheel.label}
 	onclick={() => skippable && onskip?.()}
 	onkeydown={(e) => {
 		if (skippable && (e.key === 'Enter' || e.key === ' ')) {

@@ -19,8 +19,17 @@
 	import { resolveBirthTime } from '$lib/time/resolve';
 	import Footer from '$lib/ui/Footer.svelte';
 	import ThemeToggle from '$lib/ui/ThemeToggle.svelte';
+	import LanguageSwitcher from '$lib/ui/LanguageSwitcher.svelte';
 	import { tableClock, totalDuration } from '$lib/wheel/timeline';
 	import Wheel from '$lib/wheel/Wheel.svelte';
+	import { i18n } from '$lib/i18n/locale.svelte';
+	import { LOCALE_INFO } from '$lib/i18n/locales';
+	import { countryName } from '$lib/places/countryName';
+	import { onScreen } from '$lib/share/current.svelte';
+	import { shareFragment } from '$lib/share/short';
+	import { takeDraft } from '$lib/form/draft';
+
+	const msg = $derived(i18n.m);
 
 	let form = $state<BirthFormValue>({ date: '', time: '12:00', place: null, settings: { ...DEFAULT_SETTINGS } });
 	let chart = $state<Chart | null>(null);
@@ -79,8 +88,15 @@
 
 	onMount(() => {
 		reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-		initEphemeris().catch(() => (engineError = "The calculation engine didn't load. Please reload the page."));
-		openShared();
+		initEphemeris().catch(() => (engineError = msg.errors.engine));
+		if (location.hash) openShared();
+		else {
+			// The form typed before switching language comes back here.
+			try {
+				const draft = takeDraft(sessionStorage);
+				if (draft) form = draft;
+			} catch {}
+		}
 		window.addEventListener('hashchange', openShared);
 		return () => {
 			cancelAnimationFrame(raf);
@@ -94,7 +110,7 @@
 		if (short) {
 			const place = await resolveSharedPlace(short.place);
 			if (!place) {
-				engineError = "We couldn't find the place from this link. Enter the details below.";
+				engineError = msg.errors.linkPlace;
 				return;
 			}
 			form = { date: short.date, time: short.time, settings: short.settings, offsetOverrideMinutes: short.offsetMinutes, place };
@@ -120,7 +136,7 @@
 			const index = await loadPlaces(p.slug);
 			const row = index.rows.find((r) => r.id === p.id);
 			if (!row) return null;
-			const label = [row.name, row.admin1, index.countries[row.country] ?? row.country].filter((x, i, a) => x && a.indexOf(x) === i).join(', ');
+			const label = [row.name, row.admin1, countryName(row.country, LOCALE_INFO[i18n.locale].intl, index.countries[row.country] ?? row.country)].filter((x, i, a) => x && a.indexOf(x) === i).join(', ');
 			return { id: row.id, label, lat: row.lat, lon: row.lon, tz: row.tz };
 		} catch {
 			return null;
@@ -137,7 +153,7 @@
 				offsetOverrideMinutes: form.offsetOverrideMinutes, overlap: form.overlap
 			});
 		} catch {
-			engineError = "We couldn't work out the time zone for this place. Try entering the UTC offset by hand.";
+			engineError = msg.errors.timeZone;
 			return;
 		}
 		if (r.status !== 'ok') return;
@@ -145,7 +161,7 @@
 		try {
 			await initEphemeris();
 		} catch {
-			engineError = "The calculation engine didn't load. Please reload the page.";
+			engineError = msg.errors.engine;
 			return;
 		}
 		cancelAnimationFrame(raf);
@@ -166,7 +182,7 @@
 		try {
 			chart = buildChart({ jdUT: r.jdUT, lat: p.lat, lon: p.lon, timeKnown: r.timeKnown, settings });
 		} catch {
-			engineError = 'Something went wrong while calculating this chart. Please try again.';
+			engineError = msg.errors.calculation;
 			return;
 		}
 		meta = { date: form.date, time: r.timeKnown ? form.time : null, offsetSeconds: r.offsetSeconds, tz: p.tz, placeLabel: p.label, lat: p.lat, lon: p.lon };
@@ -204,6 +220,13 @@
 		t = 0;
 		raf = requestAnimationFrame(step);
 	}
+
+	// Tell the language switcher what to take along: the chart on screen, or the form being filled in.
+	$effect(() => {
+		onScreen.mode = showResult && chart ? 'chart' : 'form';
+		onScreen.fragment = showResult && share ? shareFragment(share) : null;
+		onScreen.form = form;
+	});
 
 	function finish() {
 		cancelAnimationFrame(raf);
@@ -255,13 +278,9 @@
 	}
 </script>
 
-<svelte:head>
-	<title>Natal: your exact birth chart, free and made for AI</title>
-</svelte:head>
-
 <header class="top">
 	<div class="word"><b>Natal</b><span>.</span></div>
-	<div class="right"><span class="tag">Free. No signup. Open source.</span><ThemeToggle /></div>
+	<div class="right"><span class="tag">{msg.header.tagline}</span><LanguageSwitcher /><ThemeToggle /></div>
 </header>
 
 <section class="hero">
@@ -277,8 +296,9 @@
 		{#if showResult && chart && meta && share}
 			<ResultPanel {chart} {meta} {share} {mismatch} still={instant} shared={instant} onedit={edit} onnew={startOwn} onexpand={pinPanel} />
 		{:else}
-			<h1>The sky,<br /><i>the moment</i> you arrived.</h1>
-			<p class="lede">Your exact chart, ready to read here or to hand to your own AI.</p>
+			<!-- Chinese and Japanese put no space between words. -->
+			<h1>{msg.hero.titleBefore}<br /><i>{msg.hero.titleAccent}</i>{i18n.locale === 'zh' || i18n.locale === 'ja' ? '' : ' '}{msg.hero.titleAfter}</h1>
+			<p class="lede">{msg.hero.lede}</p>
 			<BirthForm bind:value={form} oncast={cast} />
 		{/if}
 	</div>
@@ -287,26 +307,26 @@
 {#if chart}
 	<section class="data" bind:this={dataEl}>
 		<div class="sec">
-			<h2>Chart data</h2>
-			<span>{tableT === Infinity ? `${chart.points.length} points · ${chart.aspects.length} aspects` : 'calculating…'}</span>
+			<h2>{msg.headings.chartData}</h2>
+			<span>{tableT === Infinity ? msg.table.counts(chart.points.length, chart.aspects.length) : msg.table.calculating}</span>
 		</div>
 		<ChartTable {chart} t={tableT} />
-		<p class="hint">Tap a planet’s name for a short meaning.</p>
+		<p class="hint">{msg.table.hint}</p>
 	</section>
 {/if}
 
 <Footer />
 
 {#if chart && !tableSeen}
-	<button class="to-table" onclick={goToTable} aria-label="Scroll to the chart data table">
+	<button class="to-table" onclick={goToTable} aria-label={msg.headings.toTable}>
 		<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
-		<span class="label">Chart data</span>
+		<span class="label">{msg.headings.chartData}</span>
 	</button>
 {/if}
 
 <style>
 	.top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%; max-width: 100rem; margin: 0 auto; padding: 1.375rem 1.75rem 0; }
-	.word { font: italic 400 1.625rem/1 'Cormorant Garamond', serif; }
+	.word { font: italic 400 1.625rem/1 var(--serif); }
 	.word b { font-style: normal; font-weight: 500; color: var(--metal); }
 	.right { display: flex; align-items: center; gap: 1rem; }
 	.tag { font-size: 0.75rem; color: var(--dim); letter-spacing: 0.02em; }
@@ -316,7 +336,7 @@
 	.stage { position: relative; display: flex; flex-direction: column; align-items: center; scroll-margin-top: 0.5rem; }
 	.stage :global(svg) { position: relative; max-width: min(80svh, 56.25rem); }
 	.wheel-box { position: relative; width: 100%; max-width: min(80svh, 56.25rem); }
-	h1 { font: 400 clamp(2.375rem, 4.6vw, 3.625rem)/1.02 'Cormorant Garamond', serif; margin: 0 0 0.875rem; letter-spacing: -0.01em; }
+	h1 { font: 400 clamp(2.375rem, 4.6vw, 3.625rem)/1.02 var(--serif); margin: 0 0 0.875rem; letter-spacing: -0.01em; }
 	h1 i { color: var(--metal); }
 	.lede { color: var(--dim); margin: 0 0 1.375rem; max-width: 36ch; }
 	.err { color: var(--hard); font-size: 0.8125rem; }
@@ -333,14 +353,14 @@
 	.data { width: 100%; max-width: 96.5rem; margin: 0.5rem auto 3rem; padding: 1.125rem 1.75rem 1.75rem; animation: rise 0.6s ease both; }
 	@keyframes rise { from { opacity: 0; transform: translateY(0.875rem); } to { opacity: 1; transform: none; } }
 	.sec { display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid var(--line); padding-top: 0.75rem; margin-bottom: 0.875rem; gap: 0.75rem; flex-wrap: wrap; }
-	.sec h2 { font: 400 1.625rem/1 'Cormorant Garamond', serif; margin: 0; }
-	.sec span { font: 400 0.75rem 'IBM Plex Mono', monospace; color: var(--dim); }
+	.sec h2 { font: 400 1.625rem/1 var(--serif); margin: 0; }
+	.sec span { font: 400 0.75rem var(--mono); color: var(--dim); }
 	.hint { font-size: 0.75rem; color: var(--faint); margin: 0.75rem 0 0; }
 	.to-table { position: fixed; left: 50%; bottom: 1.375rem; z-index: 30; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 0.375rem; background: none; border: 0; padding: 0; color: var(--metal); animation: arrive 0.6s ease both; }
 	.to-table:hover { transform: translateX(-50%) translateY(-2px); }
 	/* The circle itself pulses: a soft glow that breathes with it, so nothing drifts apart. */
 	.to-table svg { width: 3rem; height: 3rem; padding: 0.75rem; border-radius: 50%; border: 1px solid var(--metal); background: color-mix(in srgb, var(--bg) 88%, transparent); animation: pulse 1.8s ease-in-out infinite; }
-	.to-table .label { font: 500 0.6875rem 'IBM Plex Mono', monospace; letter-spacing: 0.08em; text-transform: uppercase; color: var(--dim); }
+	.to-table .label { font: 500 0.6875rem var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--dim); }
 	@keyframes pulse {
 		0%, 100% { transform: translateY(0) scale(1); box-shadow: 0 0 0 0 color-mix(in srgb, var(--metal) 0%, transparent); }
 		50% { transform: translateY(0.1875rem) scale(1.06); box-shadow: 0 0 1.125rem 0.125rem color-mix(in srgb, var(--metal) 45%, transparent); }

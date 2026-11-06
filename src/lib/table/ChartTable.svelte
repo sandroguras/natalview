@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { formatDegMin } from '$lib/astro/format';
-	import { ASPECT_GLYPHS, ASPECT_TONE, BODY_GLYPHS, SIGN_GLYPHS, SIGN_NAMES, elementOf } from '$lib/astro/glyphs';
+	import { ASPECT_GLYPHS, ASPECT_TONE, BODY_GLYPHS, SIGN_GLYPHS, elementOf } from '$lib/astro/glyphs';
+	import { i18n } from '$lib/i18n/locale.svelte';
 	import type { Chart } from '$lib/astro/types';
 	import { placementText } from '$lib/content/placements';
 	import { aspectWindow, easeOut, pointWindow, progress } from '$lib/wheel/timeline';
@@ -9,7 +10,8 @@
 
 	let { chart, t }: { chart: Chart; t: number } = $props();
 
-	const rows = $derived(buildTableModel(chart));
+	const m = $derived(i18n.m);
+	const rows = $derived(buildTableModel(chart, m.bodies));
 	const isAngle = (id: string) => id === 'asc' || id === 'mc';
 	// A speech-bubble tooltip next to the planet's name, instead of a row that splits the table.
 	let tip = $state<{ id: string; title: string; text: string; x: number; y: number; above: boolean } | null>(null);
@@ -71,7 +73,7 @@
 			{#each rows as r, i (r.id)}
 				{@const phase = rowPhase(i, isAngle(r.id), t)}
 				{@const lon = phase === 'done' ? chart.points[i].lon : liveLon(i)}
-				{@const text = placementText(r.id, r.sign)}
+				{@const text = placementText(i18n.texts, r.id, r.sign)}
 				<tr class={phase} class:lit={phase !== 'waiting'} class:first={i === 0}>
 					<td class="g" class:sym={!BODY_GLYPHS[r.id].isText} class:txt={BODY_GLYPHS[r.id].isText}>{BODY_GLYPHS[r.id].glyph}</td>
 					<td class="n">
@@ -80,7 +82,7 @@
 								class="name"
 								aria-expanded={tip?.id === r.id}
 								aria-describedby={tip?.id === r.id ? 'placement-tip' : undefined}
-								onclick={(e) => showTip(e, r.id, `${r.name} in ${SIGN_NAMES[r.sign]}`, text)}
+								onclick={(e) => showTip(e, r.id, m.table.inSign(r.name, m.signs[r.sign]), text)}
 							>{r.name}</button>
 						{:else}
 							<span class="name">{r.name}</span>
@@ -95,8 +97,8 @@
 						{#if c.kind === 'diagonal'}
 							<td class="a diag" class:first-col={j === 0} class:sym={!BODY_GLYPHS[r.id].isText} class:txt={BODY_GLYPHS[r.id].isText}>{BODY_GLYPHS[r.id].glyph}</td>
 						{:else if c.kind === 'aspect'}
-							<td class="a {ASPECT_TONE[c.type]}" class:first-col={j === 0} class:tight={c.tight} class:wide={c.wide} class:on={cellOn(i, j)} title="{c.type}, orb {c.orb.toFixed(1)}°, {c.applying ? 'applying' : 'separating'}">
-								<span class="mark"><span class="ag sym">{ASPECT_GLYPHS[c.type]}</span><span class="orb">{Math.round(c.orb)}<br />{c.applying ? 'a' : 's'}</span></span>
+							<td class="a {ASPECT_TONE[c.type]}" class:first-col={j === 0} class:tight={c.tight} class:wide={c.wide} class:on={cellOn(i, j)} title={m.table.aspectTitle(m.aspects[c.type], c.orb.toFixed(1), c.applying)}>
+								<span class="mark"><span class="ag sym">{ASPECT_GLYPHS[c.type]}</span><span class="orb">{Math.round(c.orb)}<br />{c.applying ? m.table.applyingShort : m.table.separatingShort}</span></span>
 							</td>
 						{:else}
 							<td class="a empty" class:first-col={j === 0}></td>
@@ -120,15 +122,15 @@
 	.grid { border-collapse: separate; border-spacing: 0; font-size: 0.8125rem; }
 	td { height: 2.3125rem; padding: 0; }
 	.g { width: 2.25rem; min-width: 2.25rem; text-align: center; font-size: 1.1875rem; border: 1px solid var(--line); border-top-width: 0; position: sticky; left: 0; background: var(--bg); z-index: 2; }
-	.g.txt, .diag.txt { font: 600 0.8125rem 'Instrument Sans', sans-serif; }
+	.g.txt, .diag.txt { font: 600 0.8125rem var(--sans); }
 	.n { width: 6rem; min-width: 6rem; padding-left: 0.5625rem; border: 1px solid var(--line); border-left: 0; border-top-width: 0; font-weight: 500; white-space: nowrap; }
 	.name { font: inherit; color: inherit; background: none; border: 0; padding: 0; }
 	button.name { cursor: pointer; text-decoration: underline dotted var(--faint); text-underline-offset: 0.25rem; }
 	button.name:hover { color: var(--metal); }
-	sup { color: var(--hard); font: 500 0.5625rem 'IBM Plex Mono', monospace; margin-left: 2px; }
+	sup { color: var(--hard); font: 500 0.5625rem var(--mono); margin-left: 2px; }
 	.s { width: 1.875rem; min-width: 1.875rem; text-align: center; font-size: 1.0625rem; border-bottom: 1px solid var(--line); }
-	.d { width: 4.125rem; min-width: 4.125rem; font: 500 0.8125rem 'IBM Plex Mono', monospace; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; white-space: nowrap; }
-	.h { width: 2.125rem; min-width: 2.125rem; text-align: center; border: 1px solid var(--line); border-top-width: 0; font: 400 0.75rem 'IBM Plex Mono', monospace; color: var(--dim); }
+	.d { width: 4.125rem; min-width: 4.125rem; font: 500 0.8125rem var(--mono); border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; white-space: nowrap; }
+	.h { width: 2.125rem; min-width: 2.125rem; text-align: center; border: 1px solid var(--line); border-top-width: 0; font: 400 0.75rem var(--mono); color: var(--dim); }
 	tr.first .g, tr.first .n, tr.first .s, tr.first .d, tr.first .h, tr.first .a { border-top-width: 1px; border-top-style: solid; border-top-color: var(--line); }
 	.spacer { width: 0.625rem; min-width: 0.625rem; }
 	/* Rows materialise one by one, top to bottom: out of a soft blur, with a brief flare of laser light. */
@@ -163,14 +165,14 @@
 	}
 	.a.wide.on .mark { opacity: 0.6; }
 	.ag { font-size: 1.0625rem; text-align: center; }
-	.orb { font: 500 0.5625rem/1.05 'IBM Plex Mono', monospace; color: var(--dim); text-align: right; }
+	.orb { font: 500 0.5625rem/1.05 var(--mono); color: var(--dim); text-align: right; }
 	.a.tight.on { outline: 2px solid currentColor; outline-offset: -2px; }
 	.tip { position: fixed; z-index: 40; width: min(18rem, calc(100vw - 2rem)); padding: 0.75rem 0.875rem 0.8125rem; background: var(--panel); color: var(--ink); border: 1px solid color-mix(in srgb, var(--metal) 55%, var(--line)); border-radius: 0.75rem; box-shadow: 0 1rem 2.5rem color-mix(in srgb, var(--bg) 85%, transparent), 0 0 1.25rem color-mix(in srgb, var(--metal) 14%, transparent); animation: tip-in 0.18s cubic-bezier(0.22, 1, 0.36, 1) both; }
 	.tip.above { transform: translateY(-100%); animation-name: tip-in-above; }
 	.tip::before { content: ''; position: absolute; left: 1.25rem; width: 0.75rem; height: 0.75rem; background: var(--panel); border: 1px solid color-mix(in srgb, var(--metal) 55%, var(--line)); transform: rotate(45deg); }
 	.tip:not(.above)::before { top: -0.4375rem; border-right: 0; border-bottom: 0; }
 	.tip.above::before { bottom: -0.4375rem; border-left: 0; border-top: 0; }
-	.tip b { display: block; font: 400 1.125rem/1.2 'Cormorant Garamond', serif; color: var(--metal); margin-bottom: 0.25rem; }
+	.tip b { display: block; font: 400 1.125rem/1.2 var(--serif); color: var(--metal); margin-bottom: 0.25rem; }
 	.tip p { margin: 0; font-size: 0.8125rem; line-height: 1.45; color: var(--dim); }
 	@keyframes tip-in { from { opacity: 0; transform: translateY(-0.25rem) scale(0.97); } to { opacity: 1; transform: none; } }
 	@keyframes tip-in-above { from { opacity: 0; transform: translateY(calc(-100% + 0.25rem)) scale(0.97); } to { opacity: 1; transform: translateY(-100%); } }
