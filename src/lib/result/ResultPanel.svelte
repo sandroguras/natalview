@@ -221,9 +221,11 @@
 	.big3 li:nth-child(3) { animation-delay: 0.24s; }
 	@keyframes rise { from { opacity: 0; transform: translateY(0.625rem); } to { opacity: 1; transform: none; } }
 	.still, .still .big3 li { animation: none; }
-	.big3 { list-style: none; padding: 0; margin: 0 0 0.875rem; }
-	.big3 li { display: flex; align-items: baseline; gap: 0.75rem; font: 400 clamp(1.6875rem, 2.8vw, 2.25rem)/1.22 var(--serif); }
-	.big3 small { font: 600 0.625rem var(--sans); letter-spacing: 0.13em; text-transform: uppercase; color: var(--dim); width: 3.25rem; flex: none; }
+	/* The label column is as wide as the longest label in this language (ASCENDANT, ASZENDENT, 上升…), shared
+	   by all three rows through subgrid, so a sign never runs into its label. */
+	.big3 { list-style: none; padding: 0; margin: 0 0 0.875rem; display: grid; grid-template-columns: max-content minmax(0, 1fr); column-gap: 0.875rem; }
+	.big3 li { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: baseline; font: 400 clamp(1.6875rem, 2.8vw, 2.25rem)/1.22 var(--serif); }
+	.big3 small { font: 600 0.625rem var(--sans); letter-spacing: 0.13em; text-transform: uppercase; color: var(--dim); min-width: 3.25rem; }
 	.blurb { color: var(--dim); margin: 0 0 0.875rem; max-width: 42ch; font-size: 0.875rem; }
 	.warn { color: var(--hard); font-size: 0.8125rem; margin: 0 0 0.625rem; }
 	.note { color: var(--metal); font-size: 0.75rem; margin: 0 0 0.625rem; }
