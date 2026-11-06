@@ -5,6 +5,7 @@ import { writeFile } from 'node:fs/promises';
 import { createInterface } from 'node:readline';
 import { Readable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
+import * as OpenCC from 'opencc-js';
 
 const BASE = 'https://download.geonames.org/export/dump/';
 const CACHE = new URL('../.cache/geonames/', import.meta.url).pathname;
@@ -30,7 +31,11 @@ function lines(path, member) {
 // Must match src/lib/places/normalize.ts.
 const fold = (s) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/ß/g, 'ss').replace(/ı/g, 'i').replace(/[-'’‘`.,()]/g, ' ').replace(/\s+/g, ' ').trim();
 // Chinese and Japanese names go to separate packs (static/data/places-cjk), loaded only for such input.
-const CJK_LANGS = new Set(['zh', 'zh-CN', 'zh-Hans', 'zh-SG', 'ja']);
+const CJK_LANGS = new Set(['zh', 'zh-CN', 'zh-Hans', 'zh-SG', 'zh-TW', 'zh-HK', 'zh-Hant', 'ja']);
+// GeoNames often has Chinese names only in Traditional characters (紐約, 基輔): add the Simplified form too,
+// so a visitor typing 纽约 finds New York. Build-time only (OpenCC dictionaries); nothing ships to the browser.
+const toSimplifiedTw = OpenCC.Converter({ from: 'tw', to: 'cn' });
+const toSimplifiedHk = OpenCC.Converter({ from: 'hk', to: 'cn' });
 const CJK_CHAR = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u;
 const NOT_CJK = /[^\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}ー]/gu;
 // Must match cjkShardKey in src/lib/places/search.ts.
@@ -74,6 +79,8 @@ for await (const l of lines(alternates, 'alternateNamesV2.txt')) {
 	if (SKIP_LANGS.has(lang) || !name || name.length > 60) continue;
 	if (CJK_LANGS.has(lang) && !historic && CJK_CHAR.test(name)) {
 		row.cjk.add(name);
+		row.cjk.add(toSimplifiedTw(name));
+		row.cjk.add(toSimplifiedHk(name));
 		continue;
 	}
 	const key = fold(name);
