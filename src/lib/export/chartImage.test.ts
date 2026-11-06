@@ -5,7 +5,7 @@ import { initEphemeris } from '$lib/astro/ephemeris';
 import { julianDayUT } from '$lib/astro/julian';
 import { DEFAULT_SETTINGS, type Chart } from '$lib/astro/types';
 import type { ExportMeta } from './aiText';
-import { buildChartSvg, IMAGE_WIDTH, imageFilename, LIGHT_COLORS, resolveCssVars } from './chartImage';
+import { buildChartSvg, buildInstagramSvg, IMAGE_WIDTH, imageFilename, LIGHT_COLORS, resolveCssVars } from './chartImage';
 
 const colors = { bg: '#0c0a12', bg2: '#15111d', panel: '#191422', line: '#3a3145', ink: '#efe6d4', dim: '#a2967f', faint: '#6d6456', metal: '#cda85f', fire: '#e5714c', earth: '#9db368', air: '#e4cf8a', water: '#67b7c2', soft: '#6fb4c4', hard: '#e5714c', glow: 'rgba(205,168,95,.13)' };
 const meta: ExportMeta = { date: '1992-06-03', time: '07:40', offsetSeconds: 3600, tz: 'Europe/Lisbon', placeLabel: 'Lisbon, Portugal', lat: 38.7167, lon: -9.1333 };
@@ -92,5 +92,32 @@ describe('light picture', () => {
 		expect(imageFilename(meta, { variant: 'instagram' })).toBe('natal-chart-1992-06-03-instagram.jpg');
 		expect(imageFilename(meta, { hidden: true })).toBe('natal-chart.jpg');
 		expect(imageFilename(meta, { hidden: true, variant: 'instagram' })).toBe('natal-chart-instagram.jpg');
+	});
+});
+
+describe('buildInstagramSvg', () => {
+	it('is 4:5 with the wheel, the big three and the footer', () => {
+		const { svg, width, height } = buildInstagramSvg(chart, meta, wheel, LIGHT_COLORS, en, 'en');
+		expect([width, height]).toEqual([1080, 1350]);
+		expect(svg).toContain('viewBox="0 0 1000 1000"');
+		expect(svg).toContain(en.result.sun);
+		expect(svg).toContain(en.result.rising);
+		expect(svg).toContain(en.image.footer);
+		expect(svg).not.toContain('var(--');
+	});
+	it('drops Rising when the time is unknown', async () => {
+		const noTime = buildChart({ jdUT: julianDayUT(1992, 6, 3, 12), lat: 38.7167, lon: -9.1333, timeKnown: false, settings: DEFAULT_SETTINGS });
+		const { svg } = buildInstagramSvg(noTime, { ...meta, time: null }, wheel, LIGHT_COLORS, en, 'en');
+		expect(svg).not.toContain(en.result.rising);
+	});
+	it('hides the birth data when asked', () => {
+		const { svg } = buildInstagramSvg(chart, meta, wheel, LIGHT_COLORS, en, 'en', { hideBirthData: true });
+		expect(svg).toContain(en.image.hidden);
+		expect(svg).not.toContain('Lisbon');
+	});
+	it("uses the locale's font stacks", async () => {
+		const ja = (await import('$lib/i18n/messages/ja')).default;
+		const { svg } = buildInstagramSvg(chart, meta, wheel, LIGHT_COLORS, ja, 'ja');
+		expect(svg).toContain('Hiragino Sans');
 	});
 });

@@ -188,6 +188,60 @@ export function buildChartSvg(
 	return { svg, width: W, height: H };
 }
 
+export const INSTAGRAM_SIZE = { width: 1080, height: 1350 };
+
+/** Instagram's feed crops anything taller than 4:5, so it gets its own picture: a big wheel, the big three, the site name. */
+export function buildInstagramSvg(
+	chart: Chart,
+	meta: ExportMeta,
+	wheelMarkup: string,
+	colors: ThemeColors,
+	m: Messages,
+	locale: Locale,
+	opts: ImageOptions = {}
+): { svg: string; width: number; height: number } {
+	const { SERIF, SANS } = fontStacks(locale);
+	const { width: W, height: H } = INSTAGRAM_SIZE;
+	const c = (k: string) => colors[k] ?? '#888';
+	const parts: string[] = [];
+	const mid = W / 2;
+
+	parts.push(text(mid, 66, esc(m.image.title), `font-family="${SERIF}" font-size="46" text-anchor="middle" fill="${c('ink')}"`));
+	parts.push(text(mid, 102, esc(opts.hideBirthData ? m.image.hidden : `${humanDate(meta, m, locale)}  ·  ${meta.placeLabel}`), `font-family="${SANS}" font-size="20" text-anchor="middle" fill="${c('dim')}"`));
+
+	const wheelSize = 940;
+	const wheelTop = 124;
+	parts.push(
+		resolveCssVars(wheelMarkup, colors).replace(
+			/<svg\b[^>]*>/,
+			`<svg x="${(W - wheelSize) / 2}" y="${wheelTop}" width="${wheelSize}" height="${wheelSize}" viewBox="0 0 1000 1000" overflow="visible">`
+		)
+	);
+
+	const big3 = chart.points
+		.filter((p) => p.id === 'sun' || p.id === 'moon' || p.id === 'asc')
+		.map((p) => ({ label: p.id === 'asc' ? m.result.rising : p.id === 'sun' ? m.result.sun : m.result.moon, sign: p.sign, order: p.id === 'sun' ? 0 : p.id === 'moon' ? 1 : 2 }))
+		.sort((a, b) => a.order - b.order);
+	const colW = W / big3.length;
+	big3.forEach((b, i) => {
+		const x = colW * i + colW / 2;
+		parts.push(text(x, 1138, esc(b.label), `font-family="${SANS}" font-size="20" letter-spacing="2" text-anchor="middle" fill="${c('dim')}"`));
+		parts.push(
+			text(x, 1192, `<tspan font-family="${SYM}" fill="${c(elementOf(b.sign))}">${SIGN_GLYPHS[b.sign]}</tspan> ${esc(m.signs[b.sign])}`, `font-family="${SERIF}" font-size="46" text-anchor="middle" fill="${c('ink')}"`)
+		);
+	});
+
+	parts.push(text(mid, 1314, esc(m.image.footer), `font-family="${SANS}" font-size="18" text-anchor="middle" fill="${c('faint')}"`));
+
+	const svg =
+		`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">` +
+		`<style>.sym{font-family:${SYM};font-variant-emoji:text}</style>` +
+		`<rect width="${W}" height="${H}" fill="${c('bg')}"/>` +
+		parts.join('') +
+		`</svg>`;
+	return { svg, width: W, height: H };
+}
+
 export const imageFilename = (meta: ExportMeta, opts: { hidden?: boolean; variant?: 'tall' | 'instagram' } = {}) =>
 	`natal-chart${opts.hidden ? '' : `-${meta.date}`}${opts.variant === 'instagram' ? '-instagram' : ''}.jpg`;
 
