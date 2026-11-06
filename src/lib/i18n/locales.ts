@@ -27,6 +27,17 @@ export const LOCALE_INFO: Record<Locale, LocaleInfo> = {
 	ja: { native: '日本語', dateOrder: 'ymd', intl: 'ja' }
 };
 
+/** Where a visitor's own language choice is remembered in the browser. */
+export const STORAGE_KEY = 'natal-lang';
+
+/** Language tag for hreflang: Brazilian Portuguese and Simplified Chinese are named explicitly. */
+export const HREFLANG: Record<Locale, string> = {
+	en: 'en', ru: 'ru', uk: 'uk', pl: 'pl', ro: 'ro', it: 'it', es: 'es', pt: 'pt-BR', fr: 'fr', de: 'de', tr: 'tr', zh: 'zh-Hans', ja: 'ja'
+};
+
+/** Path of a language's page: English at the root. */
+export const localePath = (l: Locale) => (l === 'en' ? '/' : `/${l}/`);
+
 export const isLocale = (s: string | null | undefined): s is Locale => !!s && (LOCALES as readonly string[]).includes(s);
 
 /** Traditional Chinese (Taiwan, Hong Kong, Macau): we only have Simplified, which would be the wrong script. */

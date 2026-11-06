@@ -5,9 +5,15 @@
 	import { dev } from '$app/environment';
 	import { beforeSend } from '$lib/analytics';
 	import SkyBackground from '$lib/sky/SkyBackground.svelte';
-	import { i18n } from '$lib/i18n/locale.svelte';
+	import { headFor } from '$lib/i18n/head';
+	import { i18n, setLocale } from '$lib/i18n/locale.svelte';
 
-	let { children } = $props();
+	let { data, children } = $props();
+	// Before anything renders (also while prerendering), so the whole page is in one language.
+	// svelte-ignore state_referenced_locally
+	setLocale(data.locale, data.messages, data.texts);
+	$effect.pre(() => setLocale(data.locale, data.messages, data.texts));
+	const head = $derived(headFor(data.locale, data.messages));
 	// Background under test: ?bg=stars (stars only), ?bg=off (none); default is the astrolabe sky with planets.
 	let sky = $state<'astrolabe' | 'stars' | 'off' | null>(null);
 
@@ -18,7 +24,12 @@
 	});
 </script>
 
-<svelte:head><title>{i18n.m.head.title}</title></svelte:head>
+<svelte:head>
+	<title>{i18n.m.head.title}</title>
+	<meta name="description" content={head.description} />
+	<link rel="canonical" href={head.canonical} />
+	{#each head.alternates as a (a.hreflang)}<link rel="alternate" hreflang={a.hreflang} href={a.href} />{/each}
+</svelte:head>
 
 {#if sky && sky !== 'off'}<SkyBackground mode={sky} />{/if}
 

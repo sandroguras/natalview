@@ -258,10 +258,6 @@
 	}
 </script>
 
-<svelte:head>
-	<title>{msg.head.title}</title>
-</svelte:head>
-
 <header class="top">
 	<div class="word"><b>Natal</b><span>.</span></div>
 	<div class="right"><span class="tag">{msg.header.tagline}</span><ThemeToggle /></div>
