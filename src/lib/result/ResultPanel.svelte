@@ -17,14 +17,14 @@
 	} from '$lib/share/sharePlan';
 	import { copyText } from '$lib/ui/clipboard';
 	import { siFacebook, siInstagram, siReddit, siTelegram, siThreads, siWhatsapp, siX } from 'simple-icons';
-	import { untrack } from 'svelte';
+	import { tick, untrack } from 'svelte';
 	import { slide } from 'svelte/transition';
 	import { cubicOut } from 'svelte/easing';
 	import { downloadBlob, downloadText } from '$lib/ui/download';
 	import DeepReadingModal from './DeepReadingModal.svelte';
 
 	let {
-		chart, meta, share, mismatch, onedit, onexpand, onnew, still = false, shared = false
+		chart, meta, share, mismatch, onedit, onexpand, onnew, onsettle, still = false, shared = false
 	}: {
 		chart: Chart; meta: ExportMeta; share: ShareState; mismatch: boolean; onedit: () => void;
 		/** Opened from a share link: appear as is, without the fade-in. */
@@ -34,6 +34,8 @@
 		onnew?: () => void;
 		/** true just before a drawer opens, false once the last one has finished closing. */
 		onexpand?: (open: boolean) => void;
+		/** Ends the wheel's build animation, so a picture taken from it shows the finished chart. */
+		onsettle?: () => void;
 	} = $props();
 
 	const msg = $derived(i18n.m);
@@ -65,6 +67,8 @@
 	let imageError = $state('');
 	const toggle = (m: 'download' | 'share') => {
 		if (openMenu === null) onexpand?.(true);
+		// Both menus make a picture of the wheel: it must not be caught halfway through drawing.
+		if (openMenu !== m) onsettle?.();
 		if (m === 'share' && openMenu !== 'share') openShare();
 		openMenu = openMenu === m ? null : m;
 	};
@@ -135,6 +139,8 @@
 
 	/** Both pictures for one "hide" flag, as files ready to hand to the share sheet or the download. */
 	async function buildPictures(hidden: boolean): Promise<Pictures> {
+		// Opening the menu has just ended the wheel's animation; let the page draw that last frame before reading it.
+		await tick();
 		const wheel = document.querySelector('.stage svg')?.outerHTML;
 		const [c, mt, m, locale] = [chart, meta, msg, i18n.locale];
 		if (!wheel) throw new Error('share: the wheel is not on the page');
@@ -153,7 +159,7 @@
 		};
 	}
 
-	function tick(key: 'image' | 'text', box: HTMLInputElement) {
+	function tickBox(key: 'image' | 'text', box: HTMLInputElement) {
 		choice = toggleChoice(choice, key);
 		// Unticking the last one is refused: put the tick back.
 		box.checked = choice[key];
@@ -205,10 +211,12 @@
 	async function downloadImage() {
 		openMenu = null;
 		imageError = '';
-		const wheel = document.querySelector('.stage svg');
-		if (!wheel) return;
 		imageBusy = true;
 		try {
+			// The finished wheel, not a frame of its animation (opening this menu ended it).
+			await tick();
+			const wheel = document.querySelector('.stage svg');
+			if (!wheel) return;
 			// Loaded on demand so the image code never weighs on the first page load.
 			const { buildChartSvg, LIGHT_COLORS, svgToJpeg, imageFilename } = await import('$lib/export/chartImage');
 			const { svg, width, height } = buildChartSvg(chart, meta, wheel.outerHTML, LIGHT_COLORS, msg, i18n.locale);
@@ -300,8 +308,8 @@
 	{#if openMenu === 'share'}
 		<div class="drawer" id="drawer-share" transition:slide={drop} onoutroend={closed}>
 			<div class="ticks">
-				<label class="check"><input type="checkbox" checked={choice.image} onchange={(e) => tick('image', e.currentTarget)} />{msg.share.image}</label>
-				<label class="check"><input type="checkbox" checked={choice.text} onchange={(e) => tick('text', e.currentTarget)} />{msg.share.text}</label>
+				<label class="check"><input type="checkbox" checked={choice.image} onchange={(e) => tickBox('image', e.currentTarget)} />{msg.share.image}</label>
+				<label class="check"><input type="checkbox" checked={choice.text} onchange={(e) => tickBox('text', e.currentTarget)} />{msg.share.text}</label>
 				{#if choice.image}
 					<label class="check hide"><input type="checkbox" bind:checked={choice.hide} onchange={() => (note = '')} />{msg.share.hide}</label>
 				{/if}
