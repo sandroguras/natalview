@@ -1,6 +1,9 @@
 import type { Messages } from '../index';
 
 /** Key paths that are rightly identical to English in this language (e.g. a planet name). */
+/** Long texts checked on a 375 px phone screen (fit on one line). */
+export const checkedOnPhone: string[] = ['buttons.copyLink'];
+
 export const sameAsEnglish: string[] = [];
 
 const plural = new Intl.PluralRules('uk');

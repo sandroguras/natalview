@@ -142,7 +142,8 @@ const en = {
 	},
 	table: {
 		calculating: 'calculating…',
-		counts: (points: number, aspects: number) => `${points} points · ${aspects} aspects`,
+		counts: (points: number, aspects: number) =>
+			`${points} ${points === 1 ? 'point' : 'points'} · ${aspects} ${aspects === 1 ? 'aspect' : 'aspects'}`,
 		hint: 'Tap a planet’s name for a short meaning.',
 		inSign: (body: string, sign: string) => `${body} in ${sign}`,
 		aspectTitle: (aspect: string, orb: string, applying: boolean) => `${aspect}, orb ${orb}°, ${applying ? 'applying' : 'separating'}`,

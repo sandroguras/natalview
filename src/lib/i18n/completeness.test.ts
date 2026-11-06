@@ -64,6 +64,20 @@ describe.each(READY)('%s', (locale) => {
 		}
 	});
 
+	it('keeps buttons and headings short enough for a phone, or has them checked on one', async () => {
+		const m = await loadMessages(locale);
+		const file = (await import(`./messages/${locale}.ts`)) as { checkedOnPhone?: string[] };
+		const checked = new Set(file.checkedOnPhone ?? []);
+		const long: string[] = [];
+		for (const group of ['buttons', 'headings'] as const) {
+			for (const [key, value] of Object.entries(m[group])) {
+				const english = (en[group] as Record<string, string>)[key];
+				if (value.length > Math.max(english.length * 1.6, english.length + 8) && !checked.has(`${group}.${key}`)) long.push(`${group}.${key}: ${value}`);
+			}
+		}
+		expect(long).toEqual([]);
+	});
+
 	it.skipIf(locale !== 'ro')('writes ș and ț with a comma, not a cedilla', async () => {
 		const all = JSON.stringify([leaves(await loadMessages(locale)), await loadTexts(locale)]);
 		expect(all).not.toMatch(/[ŞşŢţ]/);

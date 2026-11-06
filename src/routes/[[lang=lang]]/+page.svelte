@@ -279,7 +279,8 @@
 		{#if showResult && chart && meta && share}
 			<ResultPanel {chart} {meta} {share} {mismatch} still={instant} shared={instant} onedit={edit} onnew={startOwn} onexpand={pinPanel} />
 		{:else}
-			<h1>{msg.hero.titleBefore}<br /><i>{msg.hero.titleAccent}</i> {msg.hero.titleAfter}</h1>
+			<!-- Chinese and Japanese put no space between words. -->
+			<h1>{msg.hero.titleBefore}<br /><i>{msg.hero.titleAccent}</i>{i18n.locale === 'zh' || i18n.locale === 'ja' ? '' : ' '}{msg.hero.titleAfter}</h1>
 			<p class="lede">{msg.hero.lede}</p>
 			<BirthForm bind:value={form} oncast={cast} />
 		{/if}
