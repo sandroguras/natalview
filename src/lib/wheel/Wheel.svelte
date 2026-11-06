@@ -5,7 +5,7 @@
 	import { BODY_GLYPHS, SIGN_GLYPHS, ASPECT_TONE, elementOf } from '$lib/astro/glyphs';
 	import { formatLon } from '$lib/astro/format';
 	import type { Chart } from '$lib/astro/types';
-	import { polar, spreadLabels } from './geometry';
+	import { axisLabels, degreeArc, polar, spreadLabels } from './geometry';
 	import {
 		TIMELINE, afterglow, aspectWindow, easeInOutSine, easeOutQuint, pointWindow, progress
 	} from './timeline';
@@ -74,12 +74,17 @@
 			return { a: P(c, 246), b: P(c, angle ? 486 : 398), angle, num: P(c + (((next - c) % 360) + 360) % 360 / 2, 226), k };
 		}) ?? []
 	);
+	// Each angle: its name beside the axis line, inside the house ring, and its exact degree written around
+	// the outside of the wheel, centred where the axis meets the outer circle, always read left to right.
+	const uid = Math.random().toString(36).slice(2, 8);
 	const axes = $derived.by(() => {
 		if (!chart?.cusps) return [];
 		const mc = chart.points.find((p) => p.id === 'mc')!.lon;
-		return [
-			['ASC', asc + 4.2], ['DSC', asc + 184.2], ['MC', mc - 4.2], ['IC', mc + 175.8]
-		].map(([label, lon]) => ({ label: label as string, at: P(lon as number, 262) }));
+		const lons = { ASC: asc, DSC: asc + 180, MC: mc, IC: mc + 180 };
+		return axisLabels(asc, mc).map((a) => ({
+			label: a.name, at: P(a.nameAt, 262), deg: a.deg, min: a.min,
+			arc: degreeArc(lons[a.name], asc, 501, 14), id: `axis-deg-${uid}-${a.name}`
+		}));
 	});
 
 	const wheelPoints = $derived(chart ? chart.points.filter((p) => p.id !== 'asc' && p.id !== 'mc') : []);
@@ -238,6 +243,7 @@
 		<g fill="var(--ink)" font-family="Instrument Sans, sans-serif" font-weight="600" font-size="17" text-anchor="middle" dominant-baseline="central" opacity={axesOpacity} paint-order="stroke" stroke="var(--bg)" stroke-width="6" stroke-linejoin="round">
 			{#each axes as a}<text x={f(a.at[0])} y={f(a.at[1])}>{a.label}</text>{/each}
 		</g>
+
 		<g>
 			{#each lines as l, k}
 				{@const tr = trace(l.a, l.b, lineWindow(k))}
@@ -290,6 +296,15 @@
 			</g>
 		{/each}
 	</g>
+
+	{#if chart}
+		<g font-family="IBM Plex Mono, monospace" text-anchor="middle" opacity={axesOpacity} paint-order="stroke" stroke="var(--bg)" stroke-width="6" stroke-linejoin="round">
+			{#each axes as a}
+				<path id={a.id} d={a.arc.d} fill="none" stroke="none" />
+				<text font-size="15"><textPath href="#{a.id}" startOffset="50%"><tspan font-weight="500" fill="var(--ink)">{a.deg}</tspan><tspan fill="var(--dim)">{a.min}</tspan></textPath></text>
+			{/each}
+		</g>
+	{/if}
 </svg>
 
 <style>
