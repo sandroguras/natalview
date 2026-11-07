@@ -92,9 +92,25 @@
 	{#if resolved?.status === 'ok'}
 		<div class="offset">
 			{#if editingOffset}
-				<input aria-label={msg.form.offsetLabel} bind:value={offsetText} onkeydown={(e) => e.key === 'Enter' && (e.preventDefault(), saveOffset())} />
-				<button type="button" class="link" onclick={saveOffset}>{msg.form.offsetSave}</button>
-				{#if offsetError}<span class="err">{offsetError}</span>{/if}
+				<!-- Labelled like the other fields; a real Save button the height of the field, and a way out. -->
+				<div class="offset-edit">
+					<label for="offset">{msg.form.offsetLabel}</label>
+					<div class="offset-row">
+						<input
+							id="offset"
+							placeholder="+04:00"
+							autocomplete="off"
+							bind:value={offsetText}
+							onkeydown={(e) => {
+								if (e.key === 'Enter') (e.preventDefault(), saveOffset());
+								else if (e.key === 'Escape') (editingOffset = false), (offsetError = '');
+							}}
+						/>
+						<button type="button" class="save" onclick={saveOffset}>{msg.form.offsetSave}</button>
+						<button type="button" class="link" onclick={() => ((editingOffset = false), (offsetError = ''))}>{msg.form.offsetCancel}</button>
+					</div>
+					{#if offsetError}<p class="err" role="alert">{offsetError}</p>{/if}
+				</div>
 			{:else}
 				<span class="mono">{formatOffsetSeconds(resolved.offsetSeconds)}</span>
 				<span>· {value.offsetOverrideMinutes !== undefined ? msg.form.offsetSetByYou : resolved.lmt ? msg.form.offsetLmt : value.place?.tz}</span>
@@ -172,7 +188,12 @@
 	.check input { width: auto; margin: 0; }
 	.offset { display: flex; flex-wrap: wrap; align-items: center; gap: 0.375rem; font-size: 0.8125rem; color: var(--dim); margin: -0.25rem 0 0.5rem; }
 	.offset .mono { color: var(--ink); }
-	.offset input { width: 5.625rem; font-size: 0.8125rem; padding: 2px 0; }
+	.offset-edit { width: 100%; }
+	.offset-row { display: flex; align-items: center; gap: 0.75rem; }
+	.offset-row input { width: 7rem; flex: none; box-sizing: border-box; height: 2.375rem; }
+	.save { flex: none; height: 2.375rem; padding: 0 1rem; background: transparent; border: 1px solid var(--metal); color: var(--metal); font: 600 0.8125rem var(--sans); text-transform: capitalize; }
+	.save:hover { background: color-mix(in srgb, var(--metal) 14%, transparent); }
+	.offset-edit .err { margin: 0.375rem 0 0; }
 	.note { font-size: 0.75rem; color: var(--metal); margin: 0 0 0.5rem; }
 	.err { color: var(--hard); font-size: 0.75rem; }
 	.choices { display: flex; gap: 0.5rem; margin-bottom: 0.625rem; }
@@ -190,6 +211,8 @@
 	@media (pointer: coarse) {
 		input, select { font-size: 1rem; min-height: 2.75rem; }
 		#time { height: 2.75rem; }
+		.offset-row input, .save { height: 2.75rem; }
+		.save { padding: 0 1.25rem; font-size: 0.875rem; }
 		.check { min-height: 2.75rem; font-size: 0.875rem; gap: 0.625rem; }
 		.check input { width: 1.25rem; height: 1.25rem; min-height: 0; margin: 0; }
 		.unknown { margin: 0.5rem 0 1rem; }

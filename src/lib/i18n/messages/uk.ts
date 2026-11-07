@@ -64,6 +64,7 @@ const uk: Messages = {
 		tooEarly: 'Ми будуємо карти для тих, хто народився в 1900 році або пізніше.',
 		offsetLabel: 'Зсув від UTC',
 		offsetSave: 'зберегти',
+		offsetCancel: 'скасувати',
 		offsetEdit: 'змінити',
 		offsetReset: 'скинути',
 		offsetFormatError: 'Використовуй формат на кшталт +04:00 або -05:30.',

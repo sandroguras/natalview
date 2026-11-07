@@ -63,6 +63,7 @@ const fr: Messages = {
 		tooEarly: 'Nous calculons les thèmes des personnes nées à partir de 1900.',
 		offsetLabel: 'Décalage UTC',
 		offsetSave: 'enregistrer',
+		offsetCancel: 'annuler',
 		offsetEdit: 'modifier',
 		offsetReset: 'réinitialiser',
 		offsetFormatError: 'Utilisez un format comme +04:00 ou -05:30.',

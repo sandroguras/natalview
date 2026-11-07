@@ -48,6 +48,7 @@ const pt: Messages = {
 		tooEarly: 'Calculamos mapas para nascimentos a partir de 1900.',
 		offsetLabel: 'Fuso UTC',
 		offsetSave: 'salvar',
+		offsetCancel: 'cancelar',
 		offsetEdit: 'editar',
 		offsetReset: 'redefinir',
 		offsetFormatError: 'Use um formato como +04:00 ou -05:30.',
