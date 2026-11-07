@@ -179,10 +179,9 @@
 	.ghost { flex: 1; padding: 0.625rem; background: transparent; border: 1px solid var(--line); color: var(--ink); }
 	.link { background: none; border: 0; padding: 0; color: var(--metal); font: 400 0.75rem var(--sans); text-decoration: underline; text-underline-offset: 0.1875rem; }
 	.link:hover { transform: none; }
-	/* A titled group under a hairline, so it reads as part of the form and not as a footnote. */
-	.settings { min-width: 0; margin: 1rem 0 1rem; padding: 1rem 0 0; border: 0; border-top: 1px solid var(--line); }
-	.settings legend { float: left; width: 100%; padding: 0; margin: 0 0 0.875rem; font: 500 0.875rem var(--sans); color: var(--dim); }
-	.settings legend + * { clear: left; }
+	/* Just more fields of the form: no line, no visible title (the legend stays for screen readers). */
+	.settings { min-width: 0; margin: 1rem 0 0.25rem; padding: 0; border: 0; }
+	.settings legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 	.cast { width: 100%; margin-top: 0.25rem; padding: 0.9375rem; background: var(--metal); border: 1px solid var(--metal); color: var(--btn-ink); letter-spacing: 0.03em; }
 	.cast:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
 	.fine { font-size: 0.75rem; color: var(--faint); margin: 0.75rem 0 0; }
