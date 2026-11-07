@@ -75,7 +75,7 @@
 			return { a: P(c, 246), b: P(c, angle ? 486 : 398), angle, num: P(c + (((next - c) % 360) + 360) % 360 / 2, 226), k };
 		}) ?? []
 	);
-	// Each angle: its name on the axis line just outside the house ring, written across the line (along the
+	// Each angle: its name on the axis line, centred on the house ring's outer circle, written across the line (along the
 	// circle) and cutting it, and its exact degree written around
 	// the outside of the wheel, centred where the axis meets the outer circle, always read left to right.
 	const uid = Math.random().toString(36).slice(2, 8);
@@ -84,7 +84,7 @@
 		const mc = chart.points.find((p) => p.id === 'mc')!.lon;
 		const lons = { ASC: asc, DSC: asc + 180, MC: mc, IC: mc + 180 };
 		return axisLabels(asc, mc, 0).map((a) => ({
-			label: a.name, at: P(a.nameAt, 258), turn: axisNameTurn(lons[a.name], asc), deg: a.deg, min: a.min,
+			label: a.name, at: P(a.nameAt, 246), turn: axisNameTurn(lons[a.name], asc), deg: a.deg, min: a.min,
 			arc: degreeArc(lons[a.name], asc, 501, 14), id: `axis-deg-${uid}-${a.name}`
 		}));
 	});
