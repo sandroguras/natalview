@@ -1,0 +1,26 @@
+import type { ChartSettings } from '$lib/astro/types';
+
+/**
+ * What the panel shows: one chart, the second person's form over it, or the pair. Pure, so the page's few
+ * transitions are written (and tested) in one place.
+ */
+export type View = 'single' | 'second' | 'pair';
+export type ViewEvent = 'add' | 'cancel' | 'cancel-change' | 'cast-b' | 'back' | 'edit-a' | 'new-single' | 'make-own';
+
+/**
+ * "add" opens the second form (also "Change second person" from the pair, the form still filled in); "cast-b"
+ * shows the pair (also straight from a pair link), and so does "cancel-change" (Cancel on a form opened by
+ * "Change second person": the pair comes back unchanged); everything else goes back to one chart and drops
+ * the second.
+ */
+export function nextView(_view: View, event: ViewEvent): View {
+	if (event === 'add') return 'second';
+	if (event === 'cast-b' || event === 'cancel-change') return 'pair';
+	return 'single';
+}
+
+/** Analytics props for the second form opening: which copy of the button. */
+export const pairStartProps = (place: 'top' | 'bottom') => ({ place });
+
+/** Analytics props for a cast pair: the shared settings only, never anything about the two people. */
+export const pairCastProps = (s: ChartSettings) => ({ zodiac: s.zodiac, houseSystem: s.houseSystem });

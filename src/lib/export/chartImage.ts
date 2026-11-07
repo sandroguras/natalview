@@ -67,7 +67,7 @@ export function fontStacks(locale: Locale) {
 }
 const SYM = "'Apple Symbols', 'Segoe UI Symbol', 'Noto Sans Symbols 2', 'DejaVu Sans', serif";
 
-const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+export const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 /** Replaces var(--name) with the theme's colour; an image has no stylesheet to resolve them. */
 export function resolveCssVars(markup: string, colors: ThemeColors): string {
@@ -79,7 +79,7 @@ export function resolveCssVars(markup: string, colors: ThemeColors): string {
  * (or tapped) at capture time would leave its aspect lines lit and the others dimmed; every aspect line and glyph gets the rest
  * opacity back here, so the picture never depends on hover state or its timers.
  */
-function placeWheel(markup: string, colors: ThemeColors, x: number, y: number, size: number): string {
+export function placeWheel(markup: string, colors: ThemeColors, x: number, y: number, size: number): string {
 	return resolveCssVars(markup, colors)
 		.replace(/<(?:line|g)\b[^>]*\bclass="[^"]*\ba(?:line|glyph)\b[^"]*"[^>]*>/g, (tag) => tag.replace(/(\s)opacity="[^"]*"/, `$1opacity="${ASPECT_LINE_OPACITY.rest}"`))
 		.replace(/<svg\b[^>]*>/, `<svg x="${x}" y="${y}" width="${size}" height="${size}" viewBox="0 0 1000 1000" overflow="visible">`);
@@ -111,7 +111,7 @@ export function fitText(t: string, max: number, size: number, serif = false): st
 	return `${cut.trimEnd()}…`;
 }
 
-function text(x: number, y: number, body: string, attrs: string): string {
+export function text(x: number, y: number, body: string, attrs: string): string {
 	return `<text x="${x}" y="${y}" ${attrs}>${body}</text>`;
 }
 

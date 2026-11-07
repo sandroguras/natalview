@@ -7,7 +7,7 @@
 	import { LOCALE_INFO } from '$lib/i18n/locales';
 	import { countryName } from '$lib/places/countryName';
 
-	let { place = $bindable() }: { place: Place | null } = $props();
+	let { place = $bindable(), idSuffix = '' }: { place: Place | null; idSuffix?: string } = $props();
 	const msg = $derived(i18n.m);
 
 	let query = $state(place?.label ?? '');
@@ -99,18 +99,18 @@
 </script>
 
 <div class="field">
-	<label for="place">{msg.place.label}</label>
+	<label for={`place${idSuffix}`}>{msg.place.label}</label>
 	{#if !manual}
 		<div class="combo">
 			<input
-				id="place"
+				id={`place${idSuffix}`}
 				type="text"
 				autocomplete="off"
 				spellcheck="false"
 				placeholder={msg.place.placeholder}
 				role="combobox"
 				aria-expanded={open}
-				aria-controls="place-list"
+				aria-controls={`place-list${idSuffix}`}
 				aria-autocomplete="list"
 				value={query}
 				oninput={onInput}
@@ -118,7 +118,7 @@
 				onblur={() => setTimeout(() => (open = false), 150)}
 			/>
 			{#if open && query.trim()}
-				<ul id="place-list" role="listbox">
+				<ul id={`place-list${idSuffix}`} role="listbox">
 					{#each hits as h, i (h.id)}
 						<li role="option" aria-selected={i === active}>
 							<button type="button" class:active={i === active} onmousedown={(e) => e.preventDefault()} onclick={() => choose(h)}>

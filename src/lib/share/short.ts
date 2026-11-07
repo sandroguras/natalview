@@ -80,6 +80,7 @@ export function parseShort(fragment: string): ShortLink | null {
 	} catch {
 		return null;
 	}
+	if (raw.includes('~')) return null; // a pair link, read by parsePair
 	const m = raw.match(SHAPE);
 	if (!m || !validDate(m[1])) return null;
 	let time: string | null = null;
@@ -110,8 +111,8 @@ export function parseShort(fragment: string): ShortLink | null {
 export const chartUrl = (origin: string, fragment: string) => `${origin}/#${fragment}`;
 
 /** The short "#…" for the chart in a share state (city by GeoNames id, else coordinates and zone). */
-export function shareFragment(share: ShareState): string {
-	return encodeShort({
+function shareLink(share: ShareState): ShortLink {
+	return {
 		date: share.date,
 		time: share.time,
 		settings: share.settings,
@@ -120,5 +121,44 @@ export function shareFragment(share: ShareState): string {
 			share.placeId !== null
 				? { kind: 'id', id: share.placeId, slug: placeSlug(share.placeLabel) }
 				: { kind: 'coords', lat: share.lat, lon: share.lon, tz: share.tz }
-	});
+	};
+}
+
+export const shareFragment = (share: ShareState): string => encodeShort(shareLink(share));
+
+/**
+ * Two charts in one link: two short fragments joined by a single '~', A first.
+ * Setting tokens ride only in A's part and apply to both; B's part may carry only its own utc±hhmm.
+ */
+export interface PairLink {
+	a: ShortLink;
+	b: ShortLink;
+}
+
+export function encodePair(p: PairLink): string {
+	return `${encodeShort(p.a)}~${encodeShort({ ...p.b, settings: { ...LINK_BASE } })}`;
+}
+
+/** Returns null unless the fragment is exactly two valid short links around one '~', B without setting tokens. */
+export function parsePair(fragment: string): PairLink | null {
+	let raw = fragment.replace(/^#/, '');
+	try {
+		raw = decodeURIComponent(raw);
+	} catch {
+		return null;
+	}
+	const sides = raw.split('~');
+	if (sides.length !== 2) return null;
+	const a = parseShort(sides[0]);
+	const b = parseShort(sides[1]);
+	if (!a || !b) return null;
+	if (b.settings.zodiac !== LINK_BASE.zodiac || b.settings.houseSystem !== LINK_BASE.houseSystem || b.settings.node !== LINK_BASE.node) {
+		return null;
+	}
+	return { a, b: { ...b, settings: { ...a.settings } } };
+}
+
+/** The short "#…" for a pair of share states; A's settings govern both charts. */
+export function pairFragment(a: ShareState, b: ShareState): string {
+	return encodePair({ a: shareLink(a), b: shareLink(b) });
 }

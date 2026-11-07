@@ -1,13 +1,19 @@
 import { ROW_ORDER, type Aspect, type AspectType, type BodyId, type Point } from './types';
 
-const ANGLES: [AspectType, number][] = [
+export const ASPECT_ANGLES: [AspectType, number][] = [
 	['conjunction', 0], ['sextile', 60], ['square', 90], ['trine', 120], ['opposition', 180]
 ];
 const POINTS = new Set<BodyId>(['node', 'lilith', 'chiron', 'fortune', 'vertex', 'asc', 'mc']);
 const LUMINARIES = new Set<BodyId>(['sun', 'moon']);
 /** Columns: luminary, planet, point. Point wins over luminary. */
-const ORBS: Record<AspectType, [number, number, number]> = {
+export type OrbTable = Record<AspectType, [number, number, number]>;
+const ORBS: OrbTable = {
 	conjunction: [10, 8, 5], opposition: [10, 8, 5], trine: [8, 7, 5], square: [8, 7, 5], sextile: [6, 5, 3]
+};
+
+/** Tighter orbs for contacts between two people. */
+export const SYNASTRY_ORBS: OrbTable = {
+	conjunction: [6, 5, 3], opposition: [6, 5, 3], trine: [5, 4, 3], square: [5, 4, 3], sextile: [4, 3, 2]
 };
 
 /** Bodies whose aspects are drawn as lines on the wheel. */
@@ -15,12 +21,12 @@ export const WHEEL_ASPECT_BODIES: BodyId[] = [
 	'sun', 'moon', 'mercury', 'venus', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune', 'pluto', 'node', 'lilith', 'chiron'
 ];
 
-export function orbLimit(a: BodyId, b: BodyId, type: AspectType): number {
+export function orbLimit(a: BodyId, b: BodyId, type: AspectType, table: OrbTable = ORBS): number {
 	const column = POINTS.has(a) || POINTS.has(b) ? 2 : LUMINARIES.has(a) || LUMINARIES.has(b) ? 0 : 1;
-	return ORBS[type][column];
+	return table[type][column];
 }
 
-const separation = (x: number, y: number) => {
+export const separation = (x: number, y: number) => {
 	const d = Math.abs(x - y) % 360;
 	return d > 180 ? 360 - d : d;
 };
@@ -33,7 +39,7 @@ export function findAspects(points: Point[]): Aspect[] {
 			const p = ordered[i];
 			const q = ordered[j];
 			const sep = separation(p.lon, q.lon);
-			for (const [type, angle] of ANGLES) {
+			for (const [type, angle] of ASPECT_ANGLES) {
 				const orb = Math.abs(sep - angle);
 				if (orb > orbLimit(p.id, q.id, type)) continue;
 				const later = Math.abs(separation(p.lon + p.speed * 0.01, q.lon + q.speed * 0.01) - angle);

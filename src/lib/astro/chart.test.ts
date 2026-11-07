@@ -1,5 +1,5 @@
 import { beforeAll, describe, expect, it } from 'vitest';
-import { buildChart } from './chart';
+import { buildChart, houseOf } from './chart';
 import { initEphemeris } from './ephemeris';
 import { julianDayUT } from './julian';
 import { DEFAULT_SETTINGS, ROW_ORDER, type Chart } from './types';
@@ -77,5 +77,18 @@ describe('house systems where cusp 10 is not the MC', () => {
 		const c = ws(4); // Sun just above the ASC, so above the horizon, but in whole-sign house 1
 		expect(c.points[0].house).toBe(1);
 		expect(lonOf(c, 'fortune')).toBeCloseTo(norm(lonOf(c, 'asc') + lonOf(c, 'moon') - lonOf(c, 'sun')), 9);
+	});
+});
+
+describe('houseOf', () => {
+	const cusps = Array.from({ length: 12 }, (_, i) => (100 + i * 30) % 360);
+	it('finds the house between two cusps', () => {
+		expect(houseOf(100, cusps)).toBe(1);
+		expect(houseOf(129.9, cusps)).toBe(1);
+		expect(houseOf(130, cusps)).toBe(2);
+	});
+	it('wraps around 360', () => {
+		expect(houseOf(5, cusps)).toBe(9);
+		expect(houseOf(99, cusps)).toBe(12);
 	});
 });

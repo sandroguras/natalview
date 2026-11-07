@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import type { HouseSystem } from '$lib/astro/types';
+	import type { ChartSettings, HouseSystem } from '$lib/astro/types';
 	import { i18n } from '$lib/i18n/locale.svelte';
 	import { isFutureDate, MIN_BIRTH_DATE, todayIso } from '$lib/time/dates';
 	import { formatOffset, formatOffsetSeconds, resolveBirthTime, type BirthTimeResult } from '$lib/time/resolve';
@@ -9,7 +9,13 @@
 	import PlaceSearch from './PlaceSearch.svelte';
 	import type { BirthFormValue } from './types';
 
-	let { value = $bindable(), oncast }: { value: BirthFormValue; oncast: () => void } = $props();
+	let { value = $bindable(), oncast, second }: {
+		value: BirthFormValue;
+		oncast: () => void;
+		/** Second-person mode: no settings block, the first chart's settings are used. */
+		second?: { settings: ChartSettings; oncancel: () => void };
+	} = $props();
+	const sx = $derived(second ? '-b' : '');
 	const msg = $derived(i18n.m);
 
 	// The time field reads value.time directly so a form filled from a share link shows the right time.
@@ -21,7 +27,7 @@
 	const future = $derived(/^\d{4}-\d{2}-\d{2}$/.test(value.date) && isFutureDate(value.date, today));
 	const tooEarly = $derived(/^\d{4}-\d{2}-\d{2}$/.test(value.date) && value.date < MIN_BIRTH_DATE);
 	/** Why "Cast my chart" is disabled, shown under it (future/too-early dates have their own message). */
-	const blocker = $derived(future || tooEarly ? null : castBlocker(value, msg));
+	const blocker = $derived(future || tooEarly ? null : castBlocker(value, msg, second ? 'other' : 'own'));
 	let offsetText = $state('');
 	let offsetError = $state('');
 
@@ -38,6 +44,15 @@
 			return null;
 		}
 	});
+
+	/** Zodiac, houses and node of the first chart, named as the settings fields name them. */
+	function settingNames(s: ChartSettings): string {
+		return [
+			s.zodiac === 'tropical' ? msg.form.tropical : msg.form.sidereal,
+			msg.form.houseSystems[s.houseSystem],
+			s.node === 'mean' ? msg.form.meanNode : msg.form.trueNode
+		].join(', ');
+	}
 
 	function saveOffset() {
 		const m = offsetText.trim().replace('−', '-').match(/^(?:UTC)?\s*([+-])\s*(\d{1,2})(?::?(\d{2}))?$/i);
@@ -57,13 +72,18 @@
 </script>
 
 <form onsubmit={submit} novalidate>
+	{#if second}
+		<h2 class="second-title">{msg.pair.secondTitle}</h2>
+		<p class="fine second-local">{msg.pair.secondLocal}</p>
+	{/if}
 	<!-- Date and time share one row; "unknown time" sits under it. -->
 	<div class="pair when">
-		<DateField bind:value={value.date} onchange={() => { value.overlap = undefined; value.offsetOverrideMinutes = undefined; }} />
+		<DateField idSuffix={sx} bind:value={value.date} onchange={() => { value.overlap = undefined; value.offsetOverrideMinutes = undefined; }} />
 		<div class="field">
-			<label for="time">{msg.form.time}</label>
+			<label for="time{sx}">{msg.form.time}</label>
 			<input
-				id="time"
+				id="time{sx}"
+				class="time-input"
 				type="time"
 				disabled={value.time === null}
 				value={value.time ?? remembered}
@@ -87,17 +107,17 @@
 		{msg.form.unknownTime}
 	</label>
 
-	<PlaceSearch bind:place={value.place} />
+	<PlaceSearch idSuffix={sx} bind:place={value.place} />
 
 	{#if resolved?.status === 'ok'}
 		<div class="offset">
 			{#if editingOffset}
 				<!-- Labelled like the other fields; a real Save button the height of the field, and a way out. -->
 				<div class="offset-edit">
-					<label for="offset">{msg.form.offsetLabel}</label>
+					<label for="offset{sx}">{msg.form.offsetLabel}</label>
 					<div class="offset-row">
 						<input
-							id="offset"
+							id="offset{sx}"
 							placeholder="+04:00"
 							autocomplete="off"
 							bind:value={offsetText}
@@ -138,6 +158,9 @@
 	{/if}
 
 	<!-- Always open: tucked in a dropdown, people missed that the zodiac and houses can be changed. -->
+	{#if second}
+		<p class="fine same">{msg.pair.sameSettings(settingNames(second.settings))}</p>
+	{:else}
 	<fieldset class="settings">
 		<legend>{msg.form.settings}</legend>
 		<div class="pair">
@@ -163,10 +186,15 @@
 			</select>
 		</div>
 	</fieldset>
+	{/if}
 
-	<button class="cast" type="submit" disabled={resolved?.status !== 'ok'} aria-describedby={blocker ? 'cast-blocker' : undefined}>{msg.form.cast}</button>
-	{#if blocker}<p class="fine blocker" id="cast-blocker">{blocker}</p>{/if}
-	<p class="fine">{msg.form.privacy}</p>
+	<button class="cast" type="submit" disabled={resolved?.status !== 'ok'} aria-describedby={blocker ? `cast-blocker${sx}` : undefined}>{second ? msg.pair.show : msg.form.cast}</button>
+	{#if blocker}<p class="fine blocker" id="cast-blocker{sx}">{blocker}</p>{/if}
+	{#if second}
+		<button type="button" class="link cancel" onclick={second.oncancel}>{msg.pair.cancel}</button>
+	{:else}
+		<p class="fine">{msg.form.privacy}</p>
+	{/if}
 </form>
 
 <style>
@@ -178,7 +206,7 @@
 	input:focus, select:focus { border-color: var(--metal); }
 	input:disabled { opacity: 0.4; }
 	/* The native time field is taller than a text field (clock icon); pin it to the date field's height. */
-	#time { box-sizing: border-box; height: 2.375rem; }
+	.time-input { box-sizing: border-box; height: 2.375rem; }
 	.check { display: flex; align-items: center; gap: 0.5rem; text-transform: none; letter-spacing: 0; font: 400 0.8125rem var(--sans); color: var(--dim); margin: 0; }
 	.when { align-items: start; }
 	.when .field { margin-bottom: 0.25rem; }
@@ -207,24 +235,29 @@
 	.cast:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
 	.fine { font-size: 0.75rem; color: var(--faint); margin: 0.75rem 0 0; }
 	.blocker { color: var(--metal); }
+	.second-title { font: 600 1.125rem var(--sans); color: var(--ink); margin: 0 0 0.5rem; }
+	.second-local { margin: 0 0 1.5rem; }
+	.same { margin: 1rem 0 0.25rem; }
+	.cancel { display: block; margin: 1.25rem auto 0; }
 	/* Touch: 44px targets and 16px text in fields (iOS zooms into smaller ones). */
 	@media (pointer: coarse) {
 		input, select { font-size: 1rem; min-height: 2.75rem; }
-		#time { height: 2.75rem; }
+		.time-input { height: 2.75rem; }
 		.offset-row input, .save { height: 2.75rem; }
 		.save { padding: 0 1.25rem; font-size: 0.875rem; }
 		.check { min-height: 2.75rem; font-size: 0.875rem; gap: 0.625rem; }
 		.check input { width: 1.25rem; height: 1.25rem; min-height: 0; margin: 0; }
 		.unknown { margin: 0.5rem 0 1rem; }
 		.link { display: inline-flex; align-items: center; min-height: 2.75rem; }
+		.cancel { display: flex; justify-content: center; }
 	}
 	/* iOS Safari draws the time field as a centred button that ignores the height above, so its line sat
 	   lower than the date's. A plain field instead: text on the left, centred in the same height. */
 	@supports (-webkit-touch-callout: none) {
-		#time { -webkit-appearance: none; appearance: none; display: block; text-align: left; padding: 0; line-height: calc(2.375rem - 1px); }
-		#time::-webkit-date-and-time-value { text-align: left; margin: 0; }
+		.time-input { -webkit-appearance: none; appearance: none; display: block; text-align: left; padding: 0; line-height: calc(2.375rem - 1px); }
+		.time-input::-webkit-date-and-time-value { text-align: left; margin: 0; }
 		@media (pointer: coarse) {
-			#time { line-height: calc(2.75rem - 1px); }
+			.time-input { line-height: calc(2.75rem - 1px); }
 		}
 	}
 </style>

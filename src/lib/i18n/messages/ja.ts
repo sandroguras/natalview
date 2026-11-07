@@ -1,7 +1,7 @@
 import type { Messages } from '../index';
 
 /** Key paths that are rightly identical to English in this language (e.g. a planet name). */
-export const sameAsEnglish: string[] = [];
+export const sameAsEnglish: string[] = ['pair.numbered'];
 
 const ja: Messages = {
 	head: {
@@ -118,7 +118,7 @@ const ja: Messages = {
 		share: '共有',
 		copyLink: 'リンクをコピー',
 		copied: 'コピーしました',
-		deep: '詳しいリーディング、年運、相性',
+		deep: '詳しいリーディング、年運',
 		makeOwn: '自分のチャートを作る',
 		editDetails: '入力内容を編集',
 		gotIt: 'OK'
@@ -210,7 +210,68 @@ const ja: Messages = {
 		uranus: '天王星', neptune: '海王星', pluto: '冥王星', node: 'ノード', lilith: 'リリス', chiron: 'キロン',
 		fortune: 'フォーチュン', vertex: 'バーテックス', asc: 'ASC', mc: 'MC'
 	},
-	aspects: { conjunction: 'コンジャンクション', sextile: 'セクスタイル', square: 'スクエア', trine: 'トライン', opposition: 'オポジション' }
+	aspects: { conjunction: 'コンジャンクション', sextile: 'セクスタイル', square: 'スクエア', trine: 'トライン', opposition: 'オポジション' },
+	pair: {
+		add: '相性：2人目を追加',
+		secondTitle: '2人目',
+		secondLocal: '相手のチャートはあなたのブラウザ内で計算されます。何も保存・送信されません。',
+		sameSettings: (s: string) => `1つ目のチャートと同じ設定：${s}`,
+		show: '相性を見る',
+		cancel: 'キャンセル',
+		blocker: {
+			date: '相手の生年月日を入力してください。',
+			time: '相手の出生時刻を入力するか、「出生時刻がわからない」にチェックを入れてください。',
+			place: '候補の中から相手の出生地を選んでください。'
+		},
+		and: (a: string, b: string) => `${a}と${b}`,
+		numbered: (sign: string, n: number) => `${sign} ${n}`,
+		shared: '共有された相性',
+		counts: (total: number, harmonious: number, tense: number, conjunctions: number) =>
+			`2つのチャートの間に ${total} 個のアスペクト：調和 ${harmonious}、緊張 ${tense}、コンジャンクション ${conjunctions}。`,
+		closest: (list: string) => `最も正確なもの：${list}。`,
+		contact: (aLabel: string, aBody: string, aspect: string, bLabel: string, bBody: string, orb: string) =>
+			`${aLabel}の${aBody}と${bLabel}の${bBody}の${aspect}（${orb}）`,
+		noContacts: 'この2つのチャートの間には、オーブ内のアスペクトがありません。',
+		unknownTime: (label: string) =>
+			`${label}：出生時刻が不明のため、月は概算で、アセンダントとハウスは省略しています。`,
+		timeUnknownCell: '時刻不明',
+		askAi: 'ChatGPTに2人の相性を聞く',
+		askAiSub: (topic: string) => `2つのチャート＋プロンプト：${topic}`,
+		change: '2人目を変更',
+		back: '1つのチャートに戻る',
+		privacy: 'このリンクには2人分の出生データが含まれています。',
+		crossTitle: 'チャート間のアスペクト',
+		crossCount: (n: number) => `${n} 個のアスペクト`,
+		aspect: 'アスペクト',
+		orb: 'オーブ',
+		chartDataOf: (label: string) => `チャートデータ · ${label}`,
+		linkPartial: 'このリンクから2つ目のチャートを開けませんでした。',
+		imageTitle: '相性',
+		nativeTitle: '私たちの相性'
+	},
+	pairTopics: {
+		love: '恋愛・ロマンス',
+		friendship: '友情',
+		work: '一緒に働く'
+	},
+	aiPair: {
+		intro: [
+			'あなたは思慮深く経験豊かな占星術師です。',
+			'以下に、2つのネイタルチャート（Person A と Person B）と、その間のアスペクトがあります。この2人がどのように調和するのかを、平易で温かい言葉で説明してください。'
+		],
+		focus: (topic: string) => `テーマ：${topic}。`,
+		guidelinesTitle: 'ガイドライン：',
+		guidelines: [
+			'- 占星術は運命ではなく、振り返りのための道具として扱ってください。関係が破滅する、あるいは運命づけられていると決して言わないでください。',
+			'- 医療・法律・金銭に関する助言はしないでください。',
+			'- まず2人それぞれの全体像（太陽、月、アセンダント）から始め、次にチャート間で最も強いアスペクトを取り上げてください。',
+			'- それぞれの指摘について、根拠となる具体的なアスペクトを挙げてください。',
+			'- 強みと摩擦の両方を挙げ、摩擦とどう付き合うかも示してください。',
+			'- 最後に、追加の質問を促してください。'
+		],
+		unknownTime: (who: string) =>
+			`${who} の出生時刻は不明です。${who} のハウス、アセンダント、MCは無視し、${who} の月は概算として扱ってください。`
+	}
 };
 
 export default ja;

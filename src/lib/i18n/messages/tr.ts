@@ -4,7 +4,7 @@ import type { Messages } from '../index';
 /** Long texts checked on a 375 px phone screen (fit on one line). */
 export const checkedOnPhone: string[] = ['buttons.copyLink'];
 
-export const sameAsEnglish: string[] = ['bodies.mars', 'bodies.lilith', 'bodies.vertex'];
+export const sameAsEnglish: string[] = ['pair.numbered', 'pair.orb', 'bodies.mars', 'bodies.lilith', 'bodies.vertex'];
 
 const tr: Messages = {
 	head: {
@@ -121,7 +121,7 @@ const tr: Messages = {
 		share: 'Paylaş',
 		copyLink: 'Bağlantıyı kopyala',
 		copied: 'Kopyalandı',
-		deep: 'Derin yorum, gelecek yıl, uyum',
+		deep: 'Derin yorum, gelecek yıl',
 		makeOwn: 'Kendi haritanı çıkar',
 		editDetails: 'Bilgileri düzenle',
 		gotIt: 'Anladım'
@@ -213,7 +213,68 @@ const tr: Messages = {
 		uranus: 'Uranüs', neptune: 'Neptün', pluto: 'Plüton', node: 'Ay Düğümü', lilith: 'Lilith', chiron: 'Kiron',
 		fortune: 'Şans Noktası', vertex: 'Vertex', asc: 'ASC', mc: 'MC'
 	},
-	aspects: { conjunction: 'kavuşum', sextile: 'sekstil', square: 'kare', trine: 'üçgen', opposition: 'karşıt' }
+	aspects: { conjunction: 'kavuşum', sextile: 'sekstil', square: 'kare', trine: 'üçgen', opposition: 'karşıt' },
+	pair: {
+		add: 'Uyum: ikinci bir kişi ekle',
+		secondTitle: 'İkinci kişi',
+		secondLocal: 'Onun haritası tarayıcında hesaplanır. Hiçbir şey saklanmaz ya da gönderilmez.',
+		sameSettings: (s: string) => `İlk haritayla aynı ayarlar: ${s}`,
+		show: 'Uyumu göster',
+		cancel: 'Vazgeç',
+		blocker: {
+			date: 'İkinci kişinin doğum tarihini gir.',
+			time: 'İkinci kişinin doğum saatini gir ya da “Doğum saatimi bilmiyorum” kutusunu işaretle.',
+			place: 'İkinci kişinin doğum yerini önerilerden seç.'
+		},
+		and: (a: string, b: string) => `${a} ve ${b}`,
+		numbered: (sign: string, n: number) => `${sign} ${n}`,
+		shared: 'Paylaşılan uyum',
+		counts: (total: number, harmonious: number, tense: number, conjunctions: number) =>
+			`Haritalarınız arasında ${total} açı var: ${harmonious} uyumlu, ${tense} gerilimli, ${conjunctions} kavuşum.`,
+		closest: (list: string) => `En yakın olanlar: ${list}.`,
+		contact: (aLabel: string, aBody: string, aspect: string, bLabel: string, bBody: string, orb: string) =>
+			`${aBody} (${aLabel}) – ${aspect} – ${bBody} (${bLabel}), orb ${orb}`,
+		noContacts: 'Bu haritalar arasında orb sınırları içinde açı yok.',
+		unknownTime: (label: string) =>
+			`${label}: doğum saati bilinmiyor, bu yüzden Ay yaklaşık, Yükselen ve evler dışarıda bırakıldı.`,
+		timeUnknownCell: 'saat bilinmiyor',
+		askAi: 'ChatGPT’ye uyumumuzu sor',
+		askAiSub: (topic: string) => `iki harita + hazır istem: ${topic}`,
+		change: 'İkinci kişiyi değiştir',
+		back: 'Tek haritaya dön',
+		privacy: 'Bu bağlantı iki kişinin doğum bilgilerini taşır.',
+		crossTitle: 'Haritalar arasındaki açılar',
+		crossCount: (n: number) => `${n} açı`,
+		aspect: 'Açı',
+		orb: 'Orb',
+		chartDataOf: (label: string) => `Harita verileri · ${label}`,
+		linkPartial: 'İkinci harita bu bağlantıdan açılamadı.',
+		imageTitle: 'Uyum',
+		nativeTitle: 'Bizim uyumumuz'
+	},
+	pairTopics: {
+		love: 'Aşk ve romantizm',
+		friendship: 'Arkadaşlık',
+		work: 'Birlikte çalışma'
+	},
+	aiPair: {
+		intro: [
+			'Düşünceli ve deneyimli bir astrologsun.',
+			'Aşağıda iki doğum haritası, Person A ve Person B, ile aralarındaki açılar var. Bu iki kişinin birbirine nasıl uyduğunu sade ve sıcak bir dille açıkla.'
+		],
+		focus: (topic: string) => `Odak: ${topic}.`,
+		guidelinesTitle: 'Yönergeler:',
+		guidelines: [
+			'- Astrolojiyi kader olarak değil, kendini ve ilişkiyi düşünmenin bir aracı olarak ele al. Bir ilişkinin mahkûm ya da yazgılı olduğunu asla söyleme.',
+			'- Tıbbi, hukuki ya da finansal tavsiye verme.',
+			'- İkisinin de genel tablosuyla başla (Güneş, Ay, Yükselen), sonra haritalar arasındaki en güçlü açılara geç.',
+			'- Her yorumun dayandığı somut temasları belirt.',
+			'- Hem güçlü yanları hem sürtüşmeleri anlat, sürtüşmelerle nasıl başa çıkılacağını da söyle.',
+			'- Sonunda yeni sorular sormaya davet et.'
+		],
+		unknownTime: (who: string) =>
+			`${who} kişisinin doğum saati bilinmiyor: ${who} için evleri, yükseleni ve MC’yi dikkate alma, ${who} kişisinin Ay’ını yaklaşık say.`
+	}
 };
 
 export default tr;

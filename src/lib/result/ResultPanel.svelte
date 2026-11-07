@@ -10,9 +10,10 @@
 	import type { ShareState } from '$lib/share/link';
 	import DeepReadingModal from './DeepReadingModal.svelte';
 	import ResultActions from './ResultActions.svelte';
+	import AddPairButton from './AddPairButton.svelte';
 
 	let {
-		chart, meta, share, mismatch, onedit, onexpand, onnew, onsettle, still = false, shared = false, topic = $bindable()
+		chart, meta, share, mismatch, onedit, onexpand, onnew, onsettle, onpair, still = false, shared = false, topic = $bindable()
 	}: {
 		chart: Chart; meta: ExportMeta; share: ShareState; mismatch: boolean; onedit: () => void;
 		/** The reading focus, shared with the action block under the chart data. */
@@ -26,6 +27,8 @@
 		onexpand?: (open: boolean) => void;
 		/** Ends the wheel's build animation, so a picture taken from it shows the finished chart. */
 		onsettle?: () => void;
+		/** "Compatibility: add a second person": opens the second form. */
+		onpair?: () => void;
 	} = $props();
 
 	const msg = $derived(i18n.m);
@@ -61,6 +64,7 @@
 	{/if}
 
 	<ResultActions {chart} {meta} {share} bind:topic place="top" {onexpand} {onsettle} />
+	{#if onpair}<AddPairButton onclick={onpair} />{/if}
 	<button class="deep" onclick={() => { deepOpen = true; track('click_deep_reading'); }}>
 		<span>{msg.buttons.deep}</span><em>$3</em>
 	</button>

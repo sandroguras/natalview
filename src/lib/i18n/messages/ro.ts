@@ -2,6 +2,7 @@ import type { Messages } from '../index';
 
 /** Key paths that are rightly identical to English in this language (e.g. a planet name). */
 export const sameAsEnglish: string[] = [
+	'pair.numbered', 'pair.aspect', 'pair.orb',
 	'bodies.venus', 'bodies.jupiter', 'bodies.saturn', 'bodies.uranus', 'bodies.pluto',
 	'bodies.lilith', 'bodies.chiron', 'bodies.vertex', 'signs[9]',
 	'form.zodiac', 'form.tropical', 'table.modes.fixed', 'table.modes.mutable', 'table.separatingShort'
@@ -11,6 +12,9 @@ export const sameAsEnglish: string[] = [
 const plural = new Intl.PluralRules('ro');
 const POINTS: Record<string, string> = { one: 'punct', few: 'puncte', other: 'de puncte' };
 const ASPECTS: Record<string, string> = { one: 'aspect', few: 'aspecte', other: 'de aspecte' };
+const HARMONIOUS: Record<string, string> = { one: 'armonios', few: 'armonioase', other: 'de armonioase' };
+const TENSE: Record<string, string> = { one: 'tensionat', few: 'tensionate', other: 'de tensionate' };
+const CONJUNCTIONS: Record<string, string> = { one: 'conjuncție', few: 'conjuncții', other: 'de conjuncții' };
 
 const ro: Messages = {
 	head: {
@@ -127,7 +131,7 @@ const ro: Messages = {
 		share: 'Distribuie',
 		copyLink: 'Copiază linkul',
 		copied: 'Copiat',
-		deep: 'Interpretare amplă, anul care vine, compatibilitate',
+		deep: 'Interpretare amplă, anul care vine',
 		makeOwn: 'Fă-ți propria hartă',
 		editDetails: 'Modifică datele',
 		gotIt: 'Am înțeles'
@@ -221,7 +225,68 @@ const ro: Messages = {
 		uranus: 'Uranus', neptune: 'Neptun', pluto: 'Pluto', node: 'Nod', lilith: 'Lilith', chiron: 'Chiron',
 		fortune: 'Fortuna', vertex: 'Vertex', asc: 'ASC', mc: 'MC'
 	},
-	aspects: { conjunction: 'conjuncție', sextile: 'sextil', square: 'careu', trine: 'trigon', opposition: 'opoziție' }
+	aspects: { conjunction: 'conjuncție', sextile: 'sextil', square: 'careu', trine: 'trigon', opposition: 'opoziție' },
+	pair: {
+		add: 'Compatibilitate: adaugă a doua persoană',
+		secondTitle: 'A doua persoană',
+		secondLocal: 'Harta ei se calculează în browserul tău. Nimic nu este salvat sau trimis.',
+		sameSettings: (s: string) => `Aceleași setări ca la prima hartă: ${s}`,
+		show: 'Arată compatibilitatea',
+		cancel: 'Anulează',
+		blocker: {
+			date: 'Introdu data nașterii celei de-a doua persoane.',
+			time: 'Introdu ora nașterii celei de-a doua persoane sau bifează „Nu știu ora nașterii”.',
+			place: 'Alege locul nașterii celei de-a doua persoane din sugestii.'
+		},
+		and: (a: string, b: string) => `${a} și ${b}`,
+		numbered: (sign: string, n: number) => `${sign} ${n}`,
+		shared: 'Compatibilitate din link',
+		counts: (total: number, harmonious: number, tense: number, conjunctions: number) =>
+			`${total} ${ASPECTS[plural.select(total)] ?? ASPECTS.other} între hărțile voastre: ${harmonious} ${HARMONIOUS[plural.select(harmonious)] ?? HARMONIOUS.other}, ${tense} ${TENSE[plural.select(tense)] ?? TENSE.other}, ${conjunctions} ${CONJUNCTIONS[plural.select(conjunctions)] ?? CONJUNCTIONS.other}.`,
+		closest: (list: string) => `Cele mai exacte: ${list}.`,
+		contact: (aLabel: string, aBody: string, aspect: string, bLabel: string, bBody: string, orb: string) =>
+			`${aBody} (${aLabel}) — ${aspect} — ${bBody} (${bLabel}), orb ${orb}`,
+		noContacts: 'Între aceste hărți nu există aspecte în limitele orbelor.',
+		unknownTime: (label: string) =>
+			`${label}: ora nașterii nu este cunoscută, așa că Luna este aproximativă, iar Ascendentul și casele sunt omise.`,
+		timeUnknownCell: 'ora necunoscută',
+		askAi: 'Întreabă ChatGPT despre compatibilitatea noastră',
+		askAiSub: (topic: string) => `ambele hărți + prompt gata făcut: ${topic}`,
+		change: 'Schimbă a doua persoană',
+		back: 'Înapoi la o singură hartă',
+		privacy: 'Acest link conține datele de naștere ale a două persoane.',
+		crossTitle: 'Aspecte între hărți',
+		crossCount: (n: number) => `${n} ${ASPECTS[plural.select(n)] ?? ASPECTS.other}`,
+		aspect: 'Aspect',
+		orb: 'Orb',
+		chartDataOf: (label: string) => `Datele hărții · ${label}`,
+		linkPartial: 'Nu am putut deschide a doua hartă din acest link.',
+		imageTitle: 'Compatibilitate',
+		nativeTitle: 'Compatibilitatea noastră'
+	},
+	pairTopics: {
+		love: 'Dragoste și romantism',
+		friendship: 'Prietenie',
+		work: 'Lucrul împreună'
+	},
+	aiPair: {
+		intro: [
+			'Ești un astrolog atent și cu experiență.',
+			'Mai jos sunt două hărți natale, Person A și Person B, și aspectele dintre ele. Explică într-un limbaj simplu și cald cât de bine se potrivesc cele două persoane.'
+		],
+		focus: (topic: string) => `Tema: ${topic}.`,
+		guidelinesTitle: 'Indicații:',
+		guidelines: [
+			'- Tratează astrologia ca pe un instrument de reflecție, nu ca pe o soartă. Nu spune niciodată că o relație este condamnată sau predestinată.',
+			'- Fără sfaturi medicale, juridice sau financiare.',
+			'- Începe cu imaginea de ansamblu a ambilor (Soare, Lună, Ascendent), apoi treci la cele mai puternice aspecte dintre hărți.',
+			'- Menționează contactele concrete pe care se bazează fiecare idee.',
+			'- Arată atât punctele forte, cât și fricțiunile, și cum se poate lucra cu ele.',
+			'- La final, invită la întrebări suplimentare.'
+		],
+		unknownTime: (who: string) =>
+			`Ora nașterii pentru ${who} nu este cunoscută: ignoră casele, Ascendentul și MC-ul lui ${who}, iar Luna lui ${who} consider-o aproximativă.`
+	}
 };
 
 export default ro;

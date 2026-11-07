@@ -2,6 +2,7 @@ import type { Messages } from '../index';
 
 /** Key paths that are rightly identical to English in this language (e.g. a planet name). */
 export const sameAsEnglish: string[] = [
+	'pair.numbered',
 	'signs[0]',
 	'signs[4]',
 	'signs[5]',
@@ -130,7 +131,7 @@ const es: Messages = {
 		share: 'Compartir',
 		copyLink: 'Copiar enlace',
 		copied: 'Copiado',
-		deep: 'Lectura profunda, año próximo, compatibilidad',
+		deep: 'Lectura profunda, año próximo',
 		makeOwn: 'Haz tu propia carta',
 		editDetails: 'Editar datos',
 		gotIt: 'Entendido'
@@ -224,7 +225,68 @@ const es: Messages = {
 		uranus: 'Urano', neptune: 'Neptuno', pluto: 'Plutón', node: 'Nodo', lilith: 'Lilith', chiron: 'Quirón',
 		fortune: 'Fortuna', vertex: 'Vértice', asc: 'ASC', mc: 'MC'
 	},
-	aspects: { conjunction: 'conjunción', sextile: 'sextil', square: 'cuadratura', trine: 'trígono', opposition: 'oposición' }
+	aspects: { conjunction: 'conjunción', sextile: 'sextil', square: 'cuadratura', trine: 'trígono', opposition: 'oposición' },
+	pair: {
+		add: 'Compatibilidad: añadir a una segunda persona',
+		secondTitle: 'Segunda persona',
+		secondLocal: 'Su carta se calcula en tu navegador. No se guarda ni se envía nada.',
+		sameSettings: (s: string) => `Los mismos ajustes que la primera carta: ${s}`,
+		show: 'Ver la compatibilidad',
+		cancel: 'Cancelar',
+		blocker: {
+			date: 'Introduce su fecha de nacimiento.',
+			time: 'Introduce su hora de nacimiento o marca “No sé la hora de nacimiento”.',
+			place: 'Elige su lugar de nacimiento entre las sugerencias.'
+		},
+		and: (a: string, b: string) => `${a} y ${b}`,
+		numbered: (sign: string, n: number) => `${sign} ${n}`,
+		shared: 'Compatibilidad compartida',
+		counts: (total: number, harmonious: number, tense: number, conjunctions: number) =>
+			`${total} ${total === 1 ? 'aspecto' : 'aspectos'} entre las dos cartas: ${harmonious} ${harmonious === 1 ? 'armónico' : 'armónicos'}, ${tense} ${tense === 1 ? 'tenso' : 'tensos'}, ${conjunctions} ${conjunctions === 1 ? 'conjunción' : 'conjunciones'}.`,
+		closest: (list: string) => `Los más exactos: ${list}.`,
+		contact: (aLabel: string, aBody: string, aspect: string, bLabel: string, bBody: string, orb: string) =>
+			`${aBody} de ${aLabel} en ${aspect} con ${bBody} de ${bLabel} (${orb})`,
+		noContacts: 'No hay aspectos entre estas cartas dentro de los orbes.',
+		unknownTime: (label: string) =>
+			`${label}: la hora de nacimiento es desconocida, así que la Luna es aproximada y se omiten el Ascendente y las casas.`,
+		timeUnknownCell: 'hora desconocida',
+		askAi: 'Preguntar a ChatGPT por nuestra compatibilidad',
+		askAiSub: (topic: string) => `las dos cartas + prompt listo: ${topic}`,
+		change: 'Cambiar la segunda persona',
+		back: 'Volver a una sola carta',
+		privacy: 'Este enlace contiene los datos de nacimiento de dos personas.',
+		crossTitle: 'Aspectos entre las cartas',
+		crossCount: (n: number) => `${n} ${n === 1 ? 'aspecto' : 'aspectos'}`,
+		aspect: 'Aspecto',
+		orb: 'Orbe',
+		chartDataOf: (label: string) => `Datos de la carta · ${label}`,
+		linkPartial: 'No hemos podido abrir la segunda carta desde este enlace.',
+		imageTitle: 'Compatibilidad',
+		nativeTitle: 'Nuestra compatibilidad'
+	},
+	pairTopics: {
+		love: 'Amor y romance',
+		friendship: 'Amistad',
+		work: 'Trabajar juntos'
+	},
+	aiPair: {
+		intro: [
+			'Eres un astrólogo reflexivo y con experiencia.',
+			'A continuación hay dos cartas natales, Person A y Person B, y los aspectos entre ellas. Explica con un lenguaje sencillo y cálido cómo encajan estas dos personas.'
+		],
+		focus: (topic: string) => `Enfoque: ${topic}.`,
+		guidelinesTitle: 'Pautas:',
+		guidelines: [
+			'- Trata la astrología como una herramienta de reflexión, no como el destino. Nunca digas que una relación está condenada o predestinada.',
+			'- Nada de consejos médicos, legales ni financieros.',
+			'- Empieza por el panorama general de ambos (Sol, Luna, Ascendente) y luego pasa a los aspectos más fuertes entre las cartas.',
+			'- Menciona los contactos concretos en los que basas cada punto.',
+			'- Señala tanto las fortalezas como las fricciones, y cómo trabajar con las fricciones.',
+			'- Termina invitando a hacer más preguntas.'
+		],
+		unknownTime: (who: string) =>
+			`La hora de nacimiento de ${who} es desconocida: ignora las casas, el Ascendente y el MC de ${who}, y trata la Luna de ${who} como aproximada.`
+	}
 };
 
 export default es;

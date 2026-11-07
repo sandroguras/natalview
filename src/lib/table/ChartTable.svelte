@@ -8,7 +8,8 @@
 	import ElementsGrid from './ElementsGrid.svelte';
 	import { buildTableModel, rowPhase } from './tableModel';
 
-	let { chart, t }: { chart: Chart; t: number } = $props();
+	/** `still`: shown complete with no entrance animations (a table seen before, shown again). */
+	let { chart, t, still = false }: { chart: Chart; t: number; still?: boolean } = $props();
 
 	const m = $derived(i18n.m);
 	const rows = $derived(buildTableModel(chart, m.bodies));
@@ -67,7 +68,10 @@
 
 <svelte:window onclick={closeTip} onscroll={() => closeTip()} onresize={() => closeTip()} onkeydown={(e) => e.key === 'Escape' && closeTip()} />
 
-<div class="wrap">
+<div class="wrap" class:still>
+	<!-- Only the positions and aspects scroll sideways, so the scroll bar runs right under them; the elements
+	     grid sits below, outside the scroller. -->
+	<div class="scroll">
 	<table class="grid">
 		<tbody>
 			{#each rows as r, i (r.id)}
@@ -108,6 +112,7 @@
 			{/each}
 		</tbody>
 	</table>
+	</div>
 	<ElementsGrid {chart} {t} />
 	{#if tip}
 		<div class="tip" class:above={tip.above} id="placement-tip" role="tooltip" use:portal bind:this={bubble} style="left: {tip.x}px; top: {tip.y}px">
@@ -118,7 +123,11 @@
 </div>
 
 <style>
-	.wrap { position: relative; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+	.wrap { position: relative; }
+	.scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+	/* Where the table scrolls sideways, room under its last row for the scroll bar (phones draw it over the
+	   content otherwise). */
+	@media (max-width: 70em) { .scroll { padding-bottom: 0.875rem; } }
 	.grid { border-collapse: separate; border-spacing: 0; font-size: 0.8125rem; }
 	td { height: 2.3125rem; padding: 0; }
 	.g { width: 2.25rem; min-width: 2.25rem; text-align: center; font-size: 1.1875rem; border: 1px solid var(--line); border-top-width: 0; position: sticky; left: 0; background: var(--bg); z-index: 2; }
@@ -159,6 +168,8 @@
 	.mark { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr auto; align-items: center; padding: 0 0.25rem; opacity: 0; transform: scale(0.55); transition: opacity 0.28s, transform 0.38s cubic-bezier(0.3, 1.6, 0.5, 1); }
 	.a.on .mark { opacity: 1; transform: none; }
 	.a.on:not(.empty):not(.diag) { animation: spark 0.9s ease-out; }
+	.still tr.lit > td, .still .a.on:not(.empty):not(.diag), .still :global(.gl) { animation: none; }
+	.still .mark { transition: none; }
 	@keyframes spark {
 		0% { background-color: color-mix(in srgb, currentColor 45%, transparent); box-shadow: 0 0 0.875rem color-mix(in srgb, currentColor 60%, transparent); }
 		100% { box-shadow: 0 0 0 transparent; }

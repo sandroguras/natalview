@@ -1,7 +1,7 @@
 import type { Messages } from '../index';
 
 /** Key paths that are rightly identical to English in this language (e.g. a planet name). */
-export const sameAsEnglish: string[] = [];
+export const sameAsEnglish: string[] = ['pair.numbered'];
 
 const plural = new Intl.PluralRules('ru');
 
@@ -135,7 +135,7 @@ const ru: Messages = {
 		share: 'Поделиться',
 		copyLink: 'Копировать ссылку',
 		copied: 'Скопировано',
-		deep: 'Глубокий разбор, прогноз на год, совместимость',
+		deep: 'Глубокий разбор, прогноз на год',
 		makeOwn: 'Построить свою карту',
 		editDetails: 'Изменить данные',
 		gotIt: 'Понятно'
@@ -228,7 +228,68 @@ const ru: Messages = {
 		uranus: 'Уран', neptune: 'Нептун', pluto: 'Плутон', node: 'Узел', lilith: 'Лилит', chiron: 'Хирон',
 		fortune: 'Фортуна', vertex: 'Вертекс', asc: 'ASC', mc: 'MC'
 	},
-	aspects: { conjunction: 'соединение', sextile: 'секстиль', square: 'квадрат', trine: 'трин', opposition: 'оппозиция' }
+	aspects: { conjunction: 'соединение', sextile: 'секстиль', square: 'квадрат', trine: 'трин', opposition: 'оппозиция' },
+	pair: {
+		add: 'Совместимость: добавить второго человека',
+		secondTitle: 'Второй человек',
+		secondLocal: 'Карта второго человека рассчитывается в твоём браузере. Ничего не сохраняется и не отправляется.',
+		sameSettings: (s: string) => `Те же настройки, что и у первой карты: ${s}`,
+		show: 'Показать совместимость',
+		cancel: 'Отмена',
+		blocker: {
+			date: 'Введи дату рождения второго человека.',
+			time: 'Введи время рождения второго человека или отметь «Я не знаю время рождения».',
+			place: 'Выбери место рождения второго человека из подсказок.'
+		},
+		and: (a: string, b: string) => `${a} и ${b}`,
+		numbered: (sign: string, n: number) => `${sign} ${n}`,
+		shared: 'Совместимость по ссылке',
+		counts: (total: number, harmonious: number, tense: number, conjunctions: number) =>
+			`${total} ${forms(total, { one: 'аспект', few: 'аспекта', many: 'аспектов', other: 'аспекта' })} между вашими картами: ${harmonious} ${forms(harmonious, { one: 'гармоничный', few: 'гармоничных', many: 'гармоничных', other: 'гармоничных' })}, ${tense} ${forms(tense, { one: 'напряжённый', few: 'напряжённых', many: 'напряжённых', other: 'напряжённых' })}, ${conjunctions} ${forms(conjunctions, { one: 'соединение', few: 'соединения', many: 'соединений', other: 'соединения' })}.`,
+		closest: (list: string) => `Самые точные: ${list}.`,
+		contact: (aLabel: string, aBody: string, aspect: string, bLabel: string, bBody: string, orb: string) =>
+			`${aBody} (${aLabel}) — ${aspect} — ${bBody} (${bLabel}), орбис ${orb}`,
+		noContacts: 'Между этими картами нет аспектов в пределах орбисов.',
+		unknownTime: (label: string) =>
+			`${label}: время рождения неизвестно, поэтому положение Луны приблизительное, а Асцендент и дома не показаны.`,
+		timeUnknownCell: 'время неизвестно',
+		askAi: 'Спросить ChatGPT о нашей совместимости',
+		askAiSub: (topic: string) => `обе карты + готовый запрос: ${topic}`,
+		change: 'Сменить второго человека',
+		back: 'Вернуться к одной карте',
+		privacy: 'Эта ссылка содержит данные рождения двух людей.',
+		crossTitle: 'Аспекты между картами',
+		crossCount: (n: number) => `${n} ${forms(n, { one: 'аспект', few: 'аспекта', many: 'аспектов', other: 'аспекта' })}`,
+		aspect: 'Аспект',
+		orb: 'Орбис',
+		chartDataOf: (label: string) => `Данные карты · ${label}`,
+		linkPartial: 'Не удалось открыть вторую карту по этой ссылке.',
+		imageTitle: 'Совместимость',
+		nativeTitle: 'Наша совместимость'
+	},
+	pairTopics: {
+		love: 'Любовь и романтика',
+		friendship: 'Дружба',
+		work: 'Совместная работа'
+	},
+	aiPair: {
+		intro: [
+			'Ты внимательный и опытный астролог.',
+			'Ниже две натальные карты, Person A и Person B, и аспекты между ними. Объясни простым, тёплым языком, как эти двое подходят друг другу.'
+		],
+		focus: (topic: string) => `Тема разбора: ${topic}.`,
+		guidelinesTitle: 'Правила:',
+		guidelines: [
+			'- Относись к астрологии как к инструменту самопознания, а не как к судьбе. Никогда не говори, что отношения обречены или предначертаны.',
+			'- Никаких медицинских, юридических или финансовых советов.',
+			'- Начни с общей картины обоих (Солнце, Луна, Асцендент), затем перейди к самым сильным аспектам между картами.',
+			'- Указывай конкретные контакты, на которых основан каждый вывод.',
+			'- Покажи и сильные стороны, и трения, и как работать с трениями.',
+			'- В конце предложи задать уточняющие вопросы.'
+		],
+		unknownTime: (who: string) =>
+			`У ${who} время рождения неизвестно: не учитывай дома, Асцендент и MC у ${who}, а Луну ${who} считай приблизительной.`
+	}
 };
 
 export default ru;

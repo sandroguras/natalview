@@ -2,6 +2,7 @@ import type { Messages } from '../index';
 
 /** Key paths that are rightly identical to English in this language (e.g. a planet name). */
 export const sameAsEnglish: string[] = [
+	'pair.numbered',
 	'share.formatTall',
 	'bodies.lilith',
 	'table.inSign',
@@ -126,7 +127,7 @@ const it: Messages = {
 		share: 'Condividi',
 		copyLink: 'Copia link',
 		copied: 'Copiato',
-		deep: 'Lettura profonda, anno a venire, affinità',
+		deep: 'Lettura profonda, anno a venire',
 		makeOwn: 'Crea il tuo tema',
 		editDetails: 'Modifica dati',
 		gotIt: 'Ho capito'
@@ -220,7 +221,68 @@ const it: Messages = {
 		uranus: 'Urano', neptune: 'Nettuno', pluto: 'Plutone', node: 'Nodo', lilith: 'Lilith', chiron: 'Chirone',
 		fortune: 'Fortuna', vertex: 'Vertice', asc: 'ASC', mc: 'MC'
 	},
-	aspects: { conjunction: 'congiunzione', sextile: 'sestile', square: 'quadratura', trine: 'trigono', opposition: 'opposizione' }
+	aspects: { conjunction: 'congiunzione', sextile: 'sestile', square: 'quadratura', trine: 'trigono', opposition: 'opposizione' },
+	pair: {
+		add: 'Compatibilità: aggiungi una seconda persona',
+		secondTitle: 'Seconda persona',
+		secondLocal: 'Il suo tema viene calcolato nel tuo browser. Non viene salvato né inviato nulla.',
+		sameSettings: (s: string) => `Stesse impostazioni del primo tema: ${s}`,
+		show: 'Mostra la compatibilità',
+		cancel: 'Annulla',
+		blocker: {
+			date: 'Inserisci la data di nascita della seconda persona.',
+			time: 'Inserisci l’ora di nascita della seconda persona oppure spunta “Non conosco l’ora di nascita”.',
+			place: 'Scegli il luogo di nascita della seconda persona tra i suggerimenti.'
+		},
+		and: (a: string, b: string) => `${a} e ${b}`,
+		numbered: (sign: string, n: number) => `${sign} ${n}`,
+		shared: 'Compatibilità condivisa',
+		counts: (total: number, harmonious: number, tense: number, conjunctions: number) =>
+			`${total} ${total === 1 ? 'aspetto' : 'aspetti'} tra i vostri temi: ${harmonious} ${harmonious === 1 ? 'armonico' : 'armonici'}, ${tense} ${tense === 1 ? 'teso' : 'tesi'}, ${conjunctions} ${conjunctions === 1 ? 'congiunzione' : 'congiunzioni'}.`,
+		closest: (list: string) => `I più precisi: ${list}.`,
+		contact: (aLabel: string, aBody: string, aspect: string, bLabel: string, bBody: string, orb: string) =>
+			`${aBody} di ${aLabel} in ${aspect} con ${bBody} di ${bLabel} (${orb})`,
+		noContacts: 'Nessun aspetto tra questi temi entro gli orbi.',
+		unknownTime: (label: string) =>
+			`${label}: l’ora di nascita è sconosciuta, quindi la Luna è approssimativa e l’Ascendente e le case sono omessi.`,
+		timeUnknownCell: 'ora sconosciuta',
+		askAi: 'Chiedi a ChatGPT della nostra compatibilità',
+		askAiSub: (topic: string) => `entrambi i temi + prompt pronto: ${topic}`,
+		change: 'Cambia la seconda persona',
+		back: 'Torna a un solo tema',
+		privacy: 'Questo link contiene i dati di nascita di due persone.',
+		crossTitle: 'Aspetti tra i temi',
+		crossCount: (n: number) => `${n} ${n === 1 ? 'aspetto' : 'aspetti'}`,
+		aspect: 'Aspetto',
+		orb: 'Orbe',
+		chartDataOf: (label: string) => `Dati del tema · ${label}`,
+		linkPartial: 'Non siamo riusciti ad aprire il secondo tema da questo link.',
+		imageTitle: 'Compatibilità',
+		nativeTitle: 'La nostra compatibilità'
+	},
+	pairTopics: {
+		love: 'Amore e romanticismo',
+		friendship: 'Amicizia',
+		work: 'Lavorare insieme'
+	},
+	aiPair: {
+		intro: [
+			'Sei un astrologo attento ed esperto.',
+			'Qui sotto ci sono due temi natali, Person A e Person B, e gli aspetti tra di essi. Spiega con un linguaggio semplice e caloroso come queste due persone si incastrano.'
+		],
+		focus: (topic: string) => `Tema principale: ${topic}.`,
+		guidelinesTitle: 'Linee guida:',
+		guidelines: [
+			'- Tratta l’astrologia come uno strumento di riflessione, non come un destino. Non dire mai che una relazione è condannata o predestinata.',
+			'- Nessun consiglio medico, legale o finanziario.',
+			'- Parti dal quadro generale di entrambi (Sole, Luna, Ascendente), poi passa agli aspetti più forti tra i due temi.',
+			'- Indica i contatti precisi su cui basi ogni punto.',
+			'- Descrivi sia i punti di forza sia gli attriti, e come lavorare sugli attriti.',
+			'- Concludi invitando a fare altre domande.'
+		],
+		unknownTime: (who: string) =>
+			`L’ora di nascita di ${who} è sconosciuta: ignora le case, l’Ascendente e il MC di ${who} e considera la Luna di ${who} approssimativa.`
+	}
 };
 
 export default it;
