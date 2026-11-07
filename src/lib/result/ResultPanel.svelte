@@ -79,7 +79,7 @@
 	/* Sun, Moon, Rising flare up one after another, top to bottom: each row out of a soft blur, its sign's
 	   glyph in a brief burst of its element's colour that fades to rest. */
 	.big3 li { animation: sign-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: var(--d); }
-	.big3 li .sym { display: inline-block; animation: sign-flare 1.5s ease-out both; animation-delay: var(--d); }
+	.big3 li .sym { display: inline-block; animation: sign-flare 1.8s ease-out both; animation-delay: var(--d); }
 	.big3 li:nth-child(1) { --d: 0.25s; }
 	.big3 li:nth-child(2) { --d: 0.65s; }
 	.big3 li:nth-child(3) { --d: 1.05s; }
@@ -88,8 +88,9 @@
 		to { opacity: 1; filter: none; transform: none; }
 	}
 	@keyframes sign-flare {
-		0% { opacity: 0; transform: scale(1.5); text-shadow: 0 0 1.25rem currentColor, 0 0 0.5rem currentColor; }
-		30% { opacity: 1; transform: scale(1); text-shadow: 0 0 1rem currentColor, 0 0 0.375rem currentColor; }
+		0% { opacity: 0; transform: scale(1.9); text-shadow: 0 0 2.25rem currentColor, 0 0 1rem currentColor, 0 0 0.375rem currentColor; }
+		30% { opacity: 1; transform: scale(1.12); text-shadow: 0 0 2rem currentColor, 0 0 0.875rem currentColor, 0 0 0.25rem currentColor; }
+		55% { transform: scale(1); text-shadow: 0 0 1.25rem currentColor, 0 0 0.5rem currentColor; }
 		100% { text-shadow: 0 0 0 transparent; }
 	}
 	.still, .still .big3 li, .still .big3 li .sym { animation: none; }
