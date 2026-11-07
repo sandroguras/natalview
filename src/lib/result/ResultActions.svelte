@@ -12,7 +12,7 @@
 		DEFAULT_CHOICE, SHARE_TARGETS, planShare, shareEnv, shareMode, toggleChoice,
 		type Format, type ShareChoice, type ShareEnv, type ShareTarget
 	} from '$lib/share/sharePlan';
-	import { copyText } from '$lib/ui/clipboard';
+	import { copyImage, copyText, toPng } from '$lib/ui/clipboard';
 	import { siFacebook, siInstagram, siReddit, siTelegram, siThreads, siWhatsapp, siX } from 'simple-icons';
 	import { tick, untrack } from 'svelte';
 	import { slide } from 'svelte/transition';
@@ -181,8 +181,11 @@
 	 * awaited before those calls.
 	 */
 
+	/** What to press to paste, in the note after a picture is copied. */
+	const pasteKeys = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent) ? '⌘V' : 'Ctrl+V';
+
 	/** One network icon: see planShare for what it does on this device with these ticks. */
-	function shareTo(target: ShareTarget) {
+	async function shareTo(target: ShareTarget) {
 		const action = planShare(target, choice, mode, shareUrl, text);
 		if (action.kind === 'disabled') return showNote(msg.share.instagramNeedsImage);
 		if (action.kind === 'compose') {
@@ -190,15 +193,24 @@
 			window.open(action.url, '_blank', 'noopener');
 			return;
 		}
+		// Synchronous up to here on purpose: the phone's share sheet opens only right in the tap.
 		if (action.kind === 'sheet') return openSheet(action.picture, action.withText, target);
 		const file = pictures?.[action.picture];
 		if (!file) return;
 		track('share_image', shareProps(target));
-		// Copy before opening the tab: the clipboard is refused once the page has lost focus.
-		if (action.copyText) copyText(`${text} ${shareUrl}`).then((ok) => ok || showNote(msg.share.savedDrop));
+		// The clipboard first, the new tab after: a tab opened at once takes the focus, and the browser then
+		// silently refuses to copy. The tap still counts for opening the tab a moment later.
+		if (action.kind === 'paste') {
+			const copied = await copyImage(toPng(file));
+			if (!copied) downloadBlob(file.name, file);
+			window.open(action.open, '_blank', 'noopener');
+			showNote(copied ? msg.share.pasteNote(pasteKeys) : msg.share.savedDrop);
+			return;
+		}
+		const textCopied = action.copyText && (await copyText(`${text} ${shareUrl}`));
 		downloadBlob(file.name, file);
 		window.open(action.open, '_blank', 'noopener');
-		showNote(msg.share[action.note]);
+		showNote(textCopied ? msg.share.savedCopied : msg.share.savedDrop);
 	}
 	/** The system share sheet with the picture and, when ticked, the text and link. */
 	function openSheet(picture: Format | null, withText: boolean, target: ShareTarget) {

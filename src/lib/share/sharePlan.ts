@@ -31,8 +31,11 @@ export type ShareAction =
 	| { kind: 'sheet'; picture: Format | null; withText: boolean }
 	/** The network's own share page or app, text and link filled in (Text only). */
 	| { kind: 'compose'; url: string }
-	/** A computer: download the picture, copy the text if it can't travel in the link, open the network. */
-	| { kind: 'download'; picture: Format; copyText: boolean; open: string; note: 'savedDrop' | 'savedCopied' }
+	/** A computer: the picture goes to the clipboard to paste into the post (⌘V), the network opens (with the text
+	 *  in its link where it takes one). Nothing is downloaded, unless the browser can't copy a picture. */
+	| { kind: 'paste'; picture: Format; open: string }
+	/** Instagram on a computer takes no pasted picture: download the 4:5 one, copy the text, open Instagram. */
+	| { kind: 'download'; picture: Format; copyText: boolean; open: string }
 	| { kind: 'disabled'; reason: 'instagramNeedsImage' };
 
 /** Reddit's own new-post page: the visitor picks any community there (it lists theirs first). */
@@ -64,7 +67,8 @@ export const shareMode = (env: ShareEnv): ShareMode => (env.fileSheet && env.tou
 /**
  * What one icon does. On a phone a picture can only reach an app through the system sheet, so every network
  * opens it (the menu says so); Instagram always gets the 4:5 picture. With Text only the networks open their
- * own app or page directly. On a computer the picture is downloaded and the network opened to drop it in.
+ * own app or page directly. On a computer the picture goes to the clipboard and the network opens, its text
+ * already in the post where the network takes text from a link (the clipboard holds only one thing).
  * The chart link travels only when Text is ticked.
  */
 export function planShare(target: ShareTarget, choice: ShareChoice, mode: ShareMode, url: string, text: string): ShareAction {
@@ -75,10 +79,16 @@ export function planShare(target: ShareTarget, choice: ShareChoice, mode: ShareM
 	}
 	const picture: Format = target === 'instagram' ? 'instagram' : choice.format;
 	if (mode === 'sheet' || target === 'other') return { kind: 'sheet', picture, withText: choice.text };
-	const inLink = choice.text && (target === 'x' || target === 'threads');
-	const open = inLink ? networkUrl(target as NetworkId, url, text) : DESKTOP_PAGES[target];
-	const copyText = choice.text && !inLink;
-	return { kind: 'download', picture, copyText, open, note: copyText ? 'savedCopied' : 'savedDrop' };
+	if (target === 'instagram') return { kind: 'download', picture, copyText: choice.text, open: DESKTOP_PAGES.instagram };
+	return { kind: 'paste', picture, open: choice.text ? withText(target, url, text) : DESKTOP_PAGES[target] };
+}
+
+/** The network's post page with the text and link in it; Facebook takes none, so its plain page. */
+function withText(target: NetworkId, url: string, text: string): string {
+	if (target === 'facebook') return DESKTOP_PAGES.facebook;
+	// An image post with the text as its title (Reddit's link-post page would drop the picture).
+	if (target === 'reddit') return `${REDDIT_SUBMIT}&${new URLSearchParams({ title: `${text} ${url}` })}`;
+	return networkUrl(target, url, text);
 }
 
 /** Browser only; safe to import during prerender, returns "no" answers there. */
