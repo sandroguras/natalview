@@ -46,3 +46,34 @@ describe('scrubUrl', () => {
 		expect(beforeSend({ type: 'event', url: 'https://x.app/#secret' })).toEqual({ type: 'event', url: 'https://x.app/' });
 	});
 });
+
+describe('pair events', () => {
+	beforeEach(() => vercelTrack.mockClear());
+
+	it('exist', async () => {
+		const { ANALYTICS_EVENTS } = await import('./analytics');
+		for (const e of ['pair_start', 'pair_cast', 'open_shared_pair', 'share_pair']) expect(ANALYTICS_EVENTS).toContain(e);
+	});
+
+	it('never carry a date, a time or a sign name', async () => {
+		const { pairFixture } = await import('$lib/astro/__fixtures__/pair');
+		const { pairCastProps, pairStartProps } = await import('$lib/share/pairState');
+		const { pairA } = await pairFixture();
+		const BIRTH_DATA = /\d{4}-\d{2}|\d{2}:\d{2}|Aries|Taurus|Gemini|Cancer|Leo|Virgo|Libra|Scorpio|Sagittarius|Capricorn|Aquarius|Pisces/;
+		// What the page sends for the test pair: B is cast with A's settings.
+		const sent: [Parameters<typeof track>[0], Record<string, string>][] = [
+			['pair_start', pairStartProps('top')],
+			['pair_start', pairStartProps('bottom')],
+			['pair_cast', pairCastProps(pairA.input.settings)],
+			// The Share drawer's props for a pair picture: network, format, place.
+			['share_pair', { network: 'telegram', format: 'tall', place: 'top' }],
+			['share_pair', { network: 'download', format: 'instagram', place: 'bottom' }]
+		];
+		for (const [event, props] of sent) {
+			expect(JSON.stringify(props)).not.toMatch(BIRTH_DATA);
+			track(event, props);
+		}
+		track('open_shared_pair');
+		expect(vercelTrack).toHaveBeenCalledTimes(sent.length + 1);
+	});
+});

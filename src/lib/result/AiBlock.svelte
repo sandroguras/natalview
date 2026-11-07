@@ -9,9 +9,12 @@
 	 * and a plain copy. The chart (or the pair) is already in `text`; the topics are the caller's own.
 	 */
 	let {
-		text, topics, topic = $bindable(), topicName, label, sub, place, mode
+		text, linkText, topics, topic = $bindable(), topicName, label, sub, place, mode
 	}: {
+		/** The full text: copied, and pasted into Gemini. */
 		text: string;
+		/** The text in ChatGPT's and Perplexity's `?q=` links when the full one may be too long for a link. */
+		linkText?: string;
 		topics: readonly T[];
 		topic: T;
 		topicName: (t: T) => string;
@@ -54,12 +57,12 @@
 		{#each topics as v}<option value={v}>{topicName(v)}</option>{/each}
 	</select>
 </label>
-<a class="primary" href={aiUrl('chatgpt', text)} target="_blank" rel="noopener noreferrer" onclick={() => askAi('chatgpt')}>
+<a class="primary" href={aiUrl('chatgpt', linkText ?? text)} target="_blank" rel="noopener noreferrer" onclick={() => askAi('chatgpt')}>
 	{label}<span>{sub(topicName(topic))}</span>
 </a>
 <p class="other-ai">
 	<span>{msg.buttons.aiOr}</span>
-	<a href={aiUrl('perplexity', text)} target="_blank" rel="noopener noreferrer" onclick={() => askAi('perplexity')}>Perplexity</a>
+	<a href={aiUrl('perplexity', linkText ?? text)} target="_blank" rel="noopener noreferrer" onclick={() => askAi('perplexity')}>Perplexity</a>
 	<a href={aiUrl('gemini', text)} target="_blank" rel="noopener noreferrer" onclick={() => askAi('gemini')}>Gemini</a>
 	<button type="button" onclick={copyAi}>{msg.buttons.copyText}</button>
 </p>

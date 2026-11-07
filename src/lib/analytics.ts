@@ -1,22 +1,28 @@
 import { track as vercelTrack } from '@vercel/analytics';
 
-export type AnalyticsEvent =
-	| 'cast'
-	| 'copy_ai'
-	| 'ask_ai'
-	| 'download_txt'
-	| 'download_png'
-	| 'share_link'
-	| 'share_social'
-	| 'share_native'
-	| 'share_image'
-	| 'share_pair'
-	| 'open_shared'
-	| 'start_own'
-	| 'click_deep_reading'
-	| 'click_tip'
-	| 'theme_toggle'
-	| 'calc_mismatch';
+/** Every event the site sends. Listed at run time too, so tests can check what exists. */
+export const ANALYTICS_EVENTS = [
+	'cast',
+	'copy_ai',
+	'ask_ai',
+	'download_txt',
+	'download_png',
+	'share_link',
+	'share_social',
+	'share_native',
+	'share_image',
+	'share_pair',
+	'open_shared',
+	'start_own',
+	'click_deep_reading',
+	'click_tip',
+	'theme_toggle',
+	'calc_mismatch',
+	'pair_start',
+	'pair_cast',
+	'open_shared_pair'
+] as const;
+export type AnalyticsEvent = (typeof ANALYTICS_EVENTS)[number];
 
 let lang = 'en';
 /** The page's language, added to every event (it is not personal data and never travels with birth data). */
