@@ -12,7 +12,7 @@
 	import type { Topic } from '$lib/export/aiText';
 	import WheelSparks from '$lib/wheel/WheelSparks.svelte';
 	import { decodeShare, type ShareState } from '$lib/share/link';
-	import { parseShort, type ShortPlace } from '$lib/share/short';
+	import { pairFragment, parsePair, parseShort, shareFragment, type PairLink, type ShortLink, type ShortPlace } from '$lib/share/short';
 	import { loadPlaces } from '$lib/places/search';
 	import type { Place } from '$lib/form/types';
 	import CastStrip from '$lib/table/CastStrip.svelte';
@@ -28,8 +28,16 @@
 	import { LOCALE_INFO } from '$lib/i18n/locales';
 	import { countryName } from '$lib/places/countryName';
 	import { onScreen } from '$lib/share/current.svelte';
-	import { shareFragment } from '$lib/share/short';
 	import { takeDraft } from '$lib/form/draft';
+	import { castForm } from '$lib/form/castForm';
+	import { findCrossAspects, type CrossAspect } from '$lib/astro/synastry';
+	import { pairLabels, type PairTopic } from '$lib/content/pair';
+	import { nextView, pairCastProps, pairStartProps, type View, type ViewEvent } from '$lib/share/pairState';
+	import AddPairButton from '$lib/result/AddPairButton.svelte';
+	import PairActions from '$lib/result/PairActions.svelte';
+	import PairPanel from '$lib/result/PairPanel.svelte';
+	import CrossTable from '$lib/table/CrossTable.svelte';
+	import PairSwitch from '$lib/wheel/PairSwitch.svelte';
 
 	const msg = $derived(i18n.m);
 
@@ -52,6 +60,23 @@
 	let tableRaf = 0;
 	/** A chart opened from a share link is shown complete at once: no build animation for the wheel or table. */
 	let instant = $state(false);
+
+	// Compatibility: the second person's form, then the pair. The first chart stays `chart`, `meta`, `share`.
+	const blankForm = (settings = DEFAULT_SETTINGS): BirthFormValue => ({ date: '', time: '12:00', place: null, settings: { ...settings } });
+	let view = $state<View>('single');
+	let formB = $state<BirthFormValue>(blankForm());
+	/** The second person and the aspects between the two charts; only in memory, gone when the pair is left. */
+	let pair = $state.raw<{ chart: Chart; meta: ExportMeta; share: ShareState; cross: CrossAspect[]; shared: boolean } | null>(null);
+	/** Whose chart the wheel and the chart data table show in pair view. */
+	let show = $state<'a' | 'b'>('a');
+	let pairTopic = $state<PairTopic>('love');
+	/** A pair link whose second place could not be found: the first chart opens with this note. */
+	let linkNote = $state('');
+	const paired = $derived(view === 'pair' && chart && pair ? { a: chart, b: pair.chart, labels: pairLabels(chart, pair.chart, msg) } : null);
+	const shown = $derived(paired && show === 'b' ? paired.b : chart);
+	/** The pair view always shows finished wheels: switching redraws at once. */
+	const wheelT = $derived(paired ? Infinity : t);
+	const sunOf = (c: Chart) => c.points.find((p) => p.id === 'sun')!.sign;
 
 	$effect(() => {
 		if (!dataEl || !chart || tableSeen) return;
@@ -108,6 +133,8 @@
 	});
 
 	async function openShared() {
+		const both = parsePair(location.hash);
+		if (both) return openSharedPair(both);
 		const short = parseShort(location.hash);
 		if (short) {
 			const place = await resolveSharedPlace(short.place);
@@ -131,6 +158,29 @@
 		track('open_shared');
 		cast({ instant: true });
 	}
+
+	/** A pair link: both charts at once; if only the second place can't be found, the first chart with a note. */
+	async function openSharedPair(link: PairLink) {
+		const [a, b] = await Promise.all([resolveSharedPlace(link.a.place), resolveSharedPlace(link.b.place)]);
+		if (!a) {
+			engineError = msg.errors.linkPlace;
+			return;
+		}
+		form = formFromLink(link.a, a);
+		await cast({ instant: true });
+		if (!chart) return;
+		if (!b) {
+			linkNote = msg.pair.linkPartial;
+			track('open_shared');
+			return;
+		}
+		formB = formFromLink(link.b, b);
+		castB({ instant: true });
+		track('open_shared_pair');
+	}
+	const formFromLink = (l: ShortLink, place: Place): BirthFormValue => ({
+		date: l.date, time: l.time, settings: l.settings, offsetOverrideMinutes: l.offsetMinutes, place
+	});
 
 	async function resolveSharedPlace(p: ShortPlace): Promise<Place | null> {
 		if (p.kind === 'coords') return { id: null, label: `${p.lat.toFixed(4)}, ${p.lon.toFixed(4)}`, lat: p.lat, lon: p.lon, tz: p.tz };
@@ -168,6 +218,8 @@
 		}
 		cancelAnimationFrame(raf);
 		cancelAnimationFrame(tableRaf);
+		leavePair('new-single');
+		linkNote = '';
 		chart = null;
 		showResult = false;
 		pins = null;
@@ -228,7 +280,9 @@
 	// Tell the language switcher what to take along: the chart on screen, or the form being filled in.
 	$effect(() => {
 		onScreen.mode = showResult && chart ? 'chart' : 'form';
-		onScreen.fragment = showResult && share ? shareFragment(share) : null;
+		// The pair's own link while it is on screen; with the second form open, the first chart's (the half-filled
+		// form is not carried).
+		onScreen.fragment = showResult && share ? (paired && pair ? pairFragment(share, pair.share) : shareFragment(share)) : null;
 		onScreen.form = form;
 	});
 
@@ -268,8 +322,77 @@
 	}
 
 	function edit() {
+		leavePair('edit-a');
 		pins = null;
 		showResult = false;
+	}
+
+	/** "Compatibility: add a second person" (top or bottom copy), or "Change second person" with the form filled in. */
+	function startPair(place: 'top' | 'bottom') {
+		if (!chart) return;
+		if (view !== 'pair') formB = blankForm(chart.input.settings);
+		// The wheel stops drawing: the second form takes the panel, and a pair shows finished wheels.
+		finish();
+		pins = null;
+		view = nextView(view, 'add');
+		setAddress();
+		track('pair_start', pairStartProps(place));
+		void tick().then(() => scrollToPanel(place));
+	}
+
+	/** On phones the form opens at its top, under the header's room (the notch would cut a flush top). */
+	function scrollToPanel(place: 'top' | 'bottom') {
+		if (!panelEl) return;
+		const behavior = reduced ? 'auto' : 'smooth';
+		if (window.innerWidth <= 860) window.scrollTo({ top: panelEl.getBoundingClientRect().top + window.scrollY - 48, behavior });
+		else if (place === 'bottom') window.scrollTo({ top: 0, behavior });
+	}
+
+	/** "Show compatibility": the second chart with the first one's settings, and the aspects between them. */
+	function castB(opts: { instant?: boolean } = {}) {
+		if (!chart) return;
+		const settings = chart.input.settings;
+		const r = castForm(formB, settings);
+		if (r.kind === 'incomplete') return;
+		if (r.kind !== 'ok') {
+			engineError = msg.errors[r.kind];
+			return;
+		}
+		engineError = '';
+		finish();
+		pins = null;
+		pair = { chart: r.chart, meta: r.meta, share: r.share, cross: findCrossAspects(chart, r.chart), shared: !!opts.instant };
+		show = 'a';
+		view = nextView(view, 'cast-b');
+		setAddress();
+		track('pair_cast', pairCastProps(settings));
+		// Phones: back to the very top, as after "Cast my chart".
+		if (window.innerWidth <= 860 && !opts.instant) window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+	}
+
+	/** Back to one chart: the second person is dropped. */
+	function leavePair(event: ViewEvent) {
+		if (view === 'single' && !pair) return;
+		view = nextView(view, event);
+		pair = null;
+		show = 'a';
+		formB = blankForm();
+		pins = null;
+	}
+	function backToOne(event: 'back' | 'cancel') {
+		leavePair(event);
+		setAddress();
+	}
+
+	/**
+	 * The address holds the pair while it is on screen, so a reload or a language switch brings it back.
+	 * Otherwise the first chart's link if it came from one, else nothing (the visitor's own chart).
+	 */
+	function setAddress() {
+		if (!share) return;
+		const fragment = paired && pair ? pairFragment(share, pair.share) : instant ? shareFragment(share) : '';
+		const url = location.pathname + location.search + (fragment ? `#${fragment}` : '');
+		if (url !== location.pathname + location.search + location.hash) history.replaceState(null, '', url);
 	}
 
 	/** From a shared chart to a blank form for the visitor's own. */
@@ -277,6 +400,8 @@
 		cancelAnimationFrame(raf);
 		cancelAnimationFrame(tableRaf);
 		if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+		leavePair('make-own');
+		linkNote = '';
 		form = { date: '', time: '12:00', place: null, settings: { ...DEFAULT_SETTINGS } };
 		chart = null;
 		meta = null;
@@ -296,16 +421,28 @@
 
 <section class="hero">
 	<div class="stage" bind:this={stage} style:align-self={pins && 'start'} style:margin-top={pins && `${pins.stage}px`}>
+		{#if paired}<PairSwitch labels={paired.labels} signA={sunOf(paired.a)} signB={sunOf(paired.b)} bind:show />{/if}
 		<div class="wheel-box">
-			<Wheel {chart} {t} onskip={finish} />
+			<Wheel chart={shown} t={wheelT} onskip={finish} />
 			<WheelSparks quiet={!!chart && t !== Infinity} />
 		</div>
-		{#if chart}<CastStrip {chart} {t} />{/if}
+		{#if shown}<CastStrip chart={shown} t={wheelT} />{/if}
 	</div>
 	<div class="panel" bind:this={panelEl} style:align-self={pins && 'start'} style:margin-top={pins && `${pins.panel}px`}>
 		{#if engineError}<p class="err">{engineError}</p>{/if}
+		{#if linkNote}<p class="link-note">{linkNote}</p>{/if}
 		{#if showResult && chart && meta && share}
-			<ResultPanel {chart} {meta} {share} {mismatch} bind:topic still={instant} shared={instant} onedit={edit} onnew={startOwn} onexpand={pinPanel} onsettle={finish} />
+			{#if view === 'second'}
+				<BirthForm bind:value={formB} oncast={() => castB()} second={{ settings: chart.input.settings, oncancel: () => backToOne('cancel') }} />
+			{:else if paired && pair}
+				<PairPanel
+					chartA={paired.a} chartB={paired.b} metaA={meta} metaB={pair.meta} shareA={share} shareB={pair.share}
+					cross={pair.cross} labels={paired.labels} bind:topic={pairTopic} shared={pair.shared}
+					onchange={() => startPair('top')} onback={() => backToOne('back')} onnew={startOwn} onexpand={pinPanel}
+				/>
+			{:else}
+				<ResultPanel {chart} {meta} {share} {mismatch} bind:topic still={instant} shared={instant} onedit={edit} onnew={startOwn} onexpand={pinPanel} onsettle={finish} onpair={() => startPair('top')} />
+			{/if}
 		{:else}
 			<!-- Chinese and Japanese put no space between words. -->
 			<h1>{msg.hero.titleBefore}<br /><i>{msg.hero.titleAccent}</i>{i18n.locale === 'zh' || i18n.locale === 'ja' ? '' : ' '}{msg.hero.titleAfter}</h1>
@@ -317,18 +454,44 @@
 
 {#if chart}
 	<section class="data" bind:this={dataEl}>
-		<div class="sec">
-			<h2>{msg.headings.chartData}</h2>
-			<span>{tableT === Infinity ? msg.table.counts(chart.points.length, chart.aspects.length) : msg.table.calculating}</span>
-		</div>
-		<ChartTable {chart} t={tableT} />
-		<p class="hint">{msg.table.hint}</p>
-		{#if showResult && meta && share}
-			<!-- The same actions again, so someone who has read down to here can ask, download or share without
-			     scrolling back up. -->
-			<div class="next">
-				<div class="next-in"><ResultActions {chart} {meta} {share} bind:topic place="bottom" onsettle={finish} /></div>
+		{#if paired && pair && shown && meta && share}
+			<!-- Pair view: the aspects between the charts first, then the chart data of whoever the switch shows. -->
+			<div class="sec">
+				<h2>{msg.pair.crossTitle}</h2>
+				<span>{msg.pair.crossCount(pair.cross.length)}</span>
 			</div>
+			<CrossTable cross={pair.cross} labels={paired.labels} signA={sunOf(paired.a)} signB={sunOf(paired.b)} />
+			<div class="sec second">
+				<h2>{msg.pair.chartDataOf(show === 'a' ? paired.labels.a : paired.labels.b)}</h2>
+				<span>{msg.table.counts(shown.points.length, shown.aspects.length)}</span>
+			</div>
+			<ChartTable chart={shown} t={Infinity} />
+			<p class="hint">{msg.table.hint}</p>
+			<div class="next">
+				<div class="next-in">
+					<PairActions
+						chartA={paired.a} chartB={paired.b} metaA={meta} metaB={pair.meta} shareA={share} shareB={pair.share}
+						cross={pair.cross} labels={paired.labels} bind:topic={pairTopic} place="bottom"
+					/>
+				</div>
+			</div>
+		{:else}
+			<div class="sec">
+				<h2>{msg.headings.chartData}</h2>
+				<span>{tableT === Infinity ? msg.table.counts(chart.points.length, chart.aspects.length) : msg.table.calculating}</span>
+			</div>
+			<ChartTable {chart} t={tableT} />
+			<p class="hint">{msg.table.hint}</p>
+			{#if showResult && meta && share}
+				<!-- The same actions again, so someone who has read down to here can ask, download or share without
+				     scrolling back up. -->
+				<div class="next">
+					<div class="next-in">
+						<ResultActions {chart} {meta} {share} bind:topic place="bottom" onsettle={finish} />
+						{#if view === 'single'}<AddPairButton onclick={() => startPair('bottom')} />{/if}
+					</div>
+				</div>
+			{/if}
 		{/if}
 	</section>
 {/if}
@@ -358,6 +521,7 @@
 	h1 i { color: var(--metal); }
 	.lede { color: var(--dim); margin: 0 0 1.375rem; max-width: 36ch; }
 	.err { color: var(--hard); font-size: 0.8125rem; }
+	.link-note { color: var(--metal); font-size: 0.8125rem; margin: 0 0 1rem; }
 	/* Plates keep the foreground in front of the moving sky: planets pass behind them. */
 	.panel, .data {
 		position: relative;
@@ -376,6 +540,7 @@
 	.sec { display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid var(--line); padding-top: 0.75rem; margin-bottom: 0.875rem; gap: 0.75rem; flex-wrap: wrap; }
 	.sec h2 { font: 400 1.625rem/1 var(--serif); margin: 0; }
 	.sec span { font: 400 0.75rem var(--mono); color: var(--dim); }
+	.sec.second { margin-top: 2.25rem; }
 	.hint { font-size: 0.75rem; color: var(--faint); margin: 0.75rem 0 0; }
 	.to-table { position: fixed; left: 50%; bottom: 1.375rem; z-index: 30; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 0.375rem; background: none; border: 0; padding: 0; color: var(--metal); animation: arrive 0.6s ease both; }
 	.to-table:hover { transform: translateX(-50%) translateY(-2px); }
