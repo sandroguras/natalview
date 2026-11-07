@@ -44,6 +44,8 @@
 	.gl { display: inline-block; margin: 0 2px; animation: pop 0.4s cubic-bezier(0.3, 1.6, 0.5, 1) both; }
 	.gl.txt { font: 600 0.625rem var(--sans); }
 	@keyframes pop { from { opacity: 0; transform: scale(0.3); } to { opacity: 1; transform: none; } }
-	@media (max-width: 70em) { .el { position: static; margin-top: 1.375rem; } }
+	/* Under the positions table, inside the same sideways scroller: sticky, so it stays in view while the
+	   aspects are scrolled to the right, instead of sliding away and leaving an empty block below them. */
+	@media (max-width: 70em) { .el { position: sticky; left: 0; margin-top: 1.375rem; } }
 	@media (max-width: 53.75em) { .el { width: 100%; } td { width: auto; } }
 </style>
