@@ -17,6 +17,7 @@
 	@media (max-width: 53.75em) { footer { padding: 1.375rem 1rem 2rem; } }
 	@media (pointer: coarse) {
 		footer { gap: 0 1.375rem; }
-		a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+		/* Links get 44px tap targets; the plain lines get the same height, so each row lines up. */
+		a, span { display: inline-flex; align-items: center; min-height: 2.75rem; }
 	}
 </style>
