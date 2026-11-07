@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { axisLabels, degreeArc, polar, spreadLabels } from './geometry';
+import { axisLabels, axisNameTurn, degreeArc, polar, spreadLabels } from './geometry';
 
 const gap = (a: number, b: number) => (((b - a) % 360) + 360) % 360;
 
@@ -78,5 +78,17 @@ describe('degreeArc', () => {
 		expect(up.top).toBe(true);
 		expect(down.top).toBe(false);
 		expect(down.r).toBeGreaterThan(up.r);
+	});
+});
+
+describe('axisNameTurn', () => {
+	// The name sits on its axis and runs across it, along the circle; never upside down.
+	const asc = 123;
+	it('turns the ASC (on the left) to read from bottom to top', () => expect(axisNameTurn(asc, asc)).toBeCloseTo(-90, 6));
+	it('turns the DSC (on the right) to read from top to bottom', () => expect(axisNameTurn(asc + 180, asc)).toBeCloseTo(90, 6));
+	it('leaves an MC straight above the centre level', () => expect(Math.abs(axisNameTurn(asc - 90, asc))).toBeCloseTo(0, 6));
+	it('leaves an IC straight below the centre level, not upside down', () => expect(Math.abs(axisNameTurn(asc + 90, asc))).toBeCloseTo(0, 6));
+	it('keeps a tilted MC readable: the turn stays within a quarter circle', () => {
+		for (const lon of [asc - 60, asc - 120, asc + 60, asc + 120]) expect(Math.abs(axisNameTurn(lon, asc))).toBeLessThanOrEqual(90);
 	});
 });

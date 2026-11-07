@@ -6,7 +6,7 @@
 	import { ASPECT_GLYPHS, BODY_GLYPHS, SIGN_GLYPHS, ASPECT_TONE, elementOf } from '$lib/astro/glyphs';
 	import { formatLon } from '$lib/astro/format';
 	import type { Chart } from '$lib/astro/types';
-	import { axisLabels, degreeArc, polar, spreadLabels } from './geometry';
+	import { axisLabels, axisNameTurn, degreeArc, polar, spreadLabels } from './geometry';
 	import {
 		ASPECT_LINE_OPACITY, TIMELINE, afterglow, aspectWindow, easeInOutSine, easeOutQuint, pointWindow, progress
 	} from './timeline';
@@ -75,15 +75,16 @@
 			return { a: P(c, 246), b: P(c, angle ? 486 : 398), angle, num: P(c + (((next - c) % 360) + 360) % 360 / 2, 226), k };
 		}) ?? []
 	);
-	// Each angle: its name beside the axis line, inside the house ring, and its exact degree written around
+	// Each angle: its name on the axis line just outside the house ring, written across the line (along the
+	// circle) and cutting it, and its exact degree written around
 	// the outside of the wheel, centred where the axis meets the outer circle, always read left to right.
 	const uid = Math.random().toString(36).slice(2, 8);
 	const axes = $derived.by(() => {
 		if (!chart?.cusps) return [];
 		const mc = chart.points.find((p) => p.id === 'mc')!.lon;
 		const lons = { ASC: asc, DSC: asc + 180, MC: mc, IC: mc + 180 };
-		return axisLabels(asc, mc).map((a) => ({
-			label: a.name, at: P(a.nameAt, 262), deg: a.deg, min: a.min,
+		return axisLabels(asc, mc, 0).map((a) => ({
+			label: a.name, at: P(a.nameAt, 258), turn: axisNameTurn(lons[a.name], asc), deg: a.deg, min: a.min,
 			arc: degreeArc(lons[a.name], asc, 501, 14), id: `axis-deg-${uid}-${a.name}`
 		}));
 	});
@@ -246,7 +247,7 @@
 			{/each}
 		</g>
 		<g fill="var(--ink)" font-family="Instrument Sans, sans-serif" font-weight="600" font-size="17" text-anchor="middle" dominant-baseline="central" opacity={axesOpacity} paint-order="stroke" stroke="var(--bg)" stroke-width="6" stroke-linejoin="round">
-			{#each axes as a}<text x={f(a.at[0])} y={f(a.at[1])}>{a.label}</text>{/each}
+			{#each axes as a}<text x={f(a.at[0])} y={f(a.at[1])} transform="rotate({a.turn.toFixed(2)} {f(a.at[0])} {f(a.at[1])})">{a.label}</text>{/each}
 		</g>
 
 		<g>

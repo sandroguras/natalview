@@ -69,6 +69,19 @@ export function axisLabels(asc: number, mc: number, offset = 4.2): AxisLabel[] {
 	});
 }
 
+/**
+ * The turn (degrees, SVG rotate) for an axis name written on its axis, across the line and along the circle.
+ * The tops of the letters face out of the wheel where that reads well (ASC from bottom to top, DSC from top to
+ * bottom); near the bottom they face in instead, so no name is ever upside down.
+ */
+export function axisNameTurn(lon: number, asc: number): number {
+	const screen = 180 - (lon - asc); // where polar() puts this longitude, y pointing down
+	let turn = ((((screen + 90 + 180) % 360) + 360) % 360) - 180;
+	if (turn > 90) turn -= 180;
+	else if (turn < -90) turn += 180;
+	return turn;
+}
+
 export interface DegreeArc {
 	/** SVG path for <textPath>: an arc around the wheel centred on the axis, always running left to right. */
 	d: string;
