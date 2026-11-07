@@ -373,4 +373,9 @@
 		.panel { padding: 1.375rem 1.125rem 1.25rem; }
 		.data { width: auto; margin: 0.25rem 0.5rem 2.25rem; padding: 0.875rem 0.75rem 1.25rem; }
 	}
+	/* Phones: iOS Safari draws the page up under the status bar, so the language and theme buttons sat
+	   under the Dynamic Island. A little more room on top keeps them clear of it. */
+	@media (max-width: 53.75em) and (pointer: coarse) {
+		.top { padding-top: 2.5rem; }
+	}
 </style>
