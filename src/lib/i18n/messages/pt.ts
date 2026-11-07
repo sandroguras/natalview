@@ -130,7 +130,7 @@ const pt: Messages = {
 		share: 'Compartilhar',
 		copyLink: 'Copiar link',
 		copied: 'Copiado',
-		deep: 'Leitura profunda, próximo ano, compatibilidade',
+		deep: 'Leitura profunda, próximo ano',
 		makeOwn: 'Faça o seu mapa',
 		editDetails: 'Editar dados',
 		gotIt: 'Entendi'

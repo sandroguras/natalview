@@ -127,7 +127,7 @@ const ro: Messages = {
 		share: 'Distribuie',
 		copyLink: 'Copiază linkul',
 		copied: 'Copiat',
-		deep: 'Interpretare amplă, anul care vine, compatibilitate',
+		deep: 'Interpretare amplă, anul care vine',
 		makeOwn: 'Fă-ți propria hartă',
 		editDetails: 'Modifică datele',
 		gotIt: 'Am înțeles'

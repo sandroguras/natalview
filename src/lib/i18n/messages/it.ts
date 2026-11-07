@@ -126,7 +126,7 @@ const it: Messages = {
 		share: 'Condividi',
 		copyLink: 'Copia link',
 		copied: 'Copiato',
-		deep: 'Lettura profonda, anno a venire, affinità',
+		deep: 'Lettura profonda, anno a venire',
 		makeOwn: 'Crea il tuo tema',
 		editDetails: 'Modifica dati',
 		gotIt: 'Ho capito'

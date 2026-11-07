@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { LOCALES, LOCALE_INFO, pickLocale } from './locales';
+import { loadMessages } from './index';
 
 describe('pickLocale', () => {
 	it('takes the first supported browser language', () => {
@@ -43,5 +44,16 @@ describe('LOCALE_INFO', () => {
 	});
 	it('has a short label for the compact switcher; Ukrainian is UA, not UK (United Kingdom)', () => {
 		expect(LOCALES.map((l) => LOCALE_INFO[l].short)).toEqual(['EN', 'RU', 'UA', 'PL', 'RO', 'IT', 'ES', 'PT', 'FR', 'DE', 'TR', '中文', '日本語']);
+	});
+});
+
+describe('the paid button', () => {
+	it('no longer promises compatibility (owner, 2026-11-07)', async () => {
+		const words = /compatib|kompatib|kompatyb|zgodno|dopasow|совмест|сумісн|uyum|相性|合盘|配对|Partnerschaft|affinit/i;
+		for (const l of LOCALES) {
+			const m = await loadMessages(l);
+			expect(m.buttons.deep, l).not.toMatch(words);
+			expect(JSON.stringify(m.deep), l).not.toMatch(words);
+		}
 	});
 });

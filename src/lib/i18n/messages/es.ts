@@ -130,7 +130,7 @@ const es: Messages = {
 		share: 'Compartir',
 		copyLink: 'Copiar enlace',
 		copied: 'Copiado',
-		deep: 'Lectura profunda, año próximo, compatibilidad',
+		deep: 'Lectura profunda, año próximo',
 		makeOwn: 'Haz tu propia carta',
 		editDetails: 'Editar datos',
 		gotIt: 'Entendido'

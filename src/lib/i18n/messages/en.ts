@@ -119,7 +119,7 @@ const en = {
 		share: 'Share',
 		copyLink: 'Copy link',
 		copied: 'Copied',
-		deep: 'Deep reading, year ahead, compatibility',
+		deep: 'Deep reading, year ahead',
 		makeOwn: 'Make your own chart',
 		editDetails: 'Edit details',
 		gotIt: 'Got it'

@@ -145,7 +145,7 @@ const fr: Messages = {
 		share: 'Partager',
 		copyLink: 'Copier le lien',
 		copied: 'Copié',
-		deep: 'Lecture approfondie, année à venir, compatibilité',
+		deep: 'Lecture approfondie, année à venir',
 		makeOwn: 'Créez votre thème',
 		editDetails: 'Modifier les données',
 		gotIt: 'Compris'

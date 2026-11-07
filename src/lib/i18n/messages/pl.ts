@@ -129,7 +129,7 @@ const pl: Messages = {
 		share: 'Udostępnij',
 		copyLink: 'Kopiuj link',
 		copied: 'Skopiowano',
-		deep: 'Pełny odczyt, prognoza na rok, zgodność',
+		deep: 'Pełny odczyt, prognoza na rok',
 		makeOwn: 'Zrób własny horoskop',
 		editDetails: 'Edytuj dane',
 		gotIt: 'Rozumiem'

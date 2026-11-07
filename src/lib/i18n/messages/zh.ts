@@ -118,7 +118,7 @@ const zh: Messages = {
 		share: '分享',
 		copyLink: '复制链接',
 		copied: '已复制',
-		deep: '深度解读、年度运势、合盘',
+		deep: '深度解读、年度运势',
 		makeOwn: '排出你自己的星盘',
 		editDetails: '修改信息',
 		gotIt: '知道了'

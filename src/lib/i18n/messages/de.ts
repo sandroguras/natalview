@@ -133,7 +133,7 @@ const de: Messages = {
 		share: 'Teilen',
 		copyLink: 'Link kopieren',
 		copied: 'Kopiert',
-		deep: 'Tiefe Deutung, Jahresausblick, Partnerschaft',
+		deep: 'Tiefe Deutung, Jahresausblick',
 		makeOwn: 'Eigenes Horoskop erstellen',
 		editDetails: 'Daten ändern',
 		gotIt: 'Verstanden'

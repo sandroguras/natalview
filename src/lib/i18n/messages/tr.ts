@@ -121,7 +121,7 @@ const tr: Messages = {
 		share: 'Paylaş',
 		copyLink: 'Bağlantıyı kopyala',
 		copied: 'Kopyalandı',
-		deep: 'Derin yorum, gelecek yıl, uyum',
+		deep: 'Derin yorum, gelecek yıl',
 		makeOwn: 'Kendi haritanı çıkar',
 		editDetails: 'Bilgileri düzenle',
 		gotIt: 'Anladım'

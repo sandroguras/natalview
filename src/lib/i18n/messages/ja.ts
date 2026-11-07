@@ -118,7 +118,7 @@ const ja: Messages = {
 		share: '共有',
 		copyLink: 'リンクをコピー',
 		copied: 'コピーしました',
-		deep: '詳しいリーディング、年運、相性',
+		deep: '詳しいリーディング、年運',
 		makeOwn: '自分のチャートを作る',
 		editDetails: '入力内容を編集',
 		gotIt: 'OK'
