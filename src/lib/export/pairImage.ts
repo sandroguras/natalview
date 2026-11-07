@@ -185,5 +185,6 @@ export function buildPairInstagramSvg(
 	return { svg: wrap(W, H, c('bg'), SYM, parts), width: W, height: H };
 }
 
-export const pairImageFilename = (metaA: ExportMeta, metaB: ExportMeta, variant?: 'tall' | 'instagram') =>
-	`natal-pair-${metaA.date}-${metaB.date}${variant === 'instagram' ? '-instagram' : ''}.png`;
+/** No dates in the name: the file travels with the shared picture, and the picture carries no birth data. */
+export const pairImageFilename = (variant?: 'tall' | 'instagram') =>
+	`natal-pair${variant === 'instagram' ? '-instagram' : ''}.png`;

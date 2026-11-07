@@ -178,6 +178,12 @@
 		}
 		formB = formFromLink(link.b, b);
 		castB({ instant: true });
+		// B's birth time can fall into a DST gap or overlap; then only A shows, with the note.
+		if (view !== 'pair') {
+			linkNote = msg.pair.linkPartial;
+			track('open_shared');
+			return;
+		}
 		track('open_shared_pair');
 	}
 	const formFromLink = (l: ShortLink, place: Place): BirthFormValue => ({
@@ -325,6 +331,7 @@
 
 	function edit() {
 		leavePair('edit-a');
+		setAddress();
 		pins = null;
 		showResult = false;
 	}
@@ -341,7 +348,7 @@
 		pins = null;
 		view = nextView(view, 'add');
 		setAddress();
-		track('pair_start', pairStartProps(place));
+		if (!changing) track('pair_start', pairStartProps(place));
 		void tick().then(() => scrollToPanel(place));
 	}
 
@@ -380,6 +387,7 @@
 	/** Back to one chart: the second person is dropped. */
 	function leavePair(event: ViewEvent) {
 		changing = null;
+		engineError = '';
 		if (view === 'single' && !pair) return;
 		view = nextView(view, event);
 		pair = null;
@@ -396,6 +404,7 @@
 		if (!changing || !pair) return backToOne('cancel');
 		formB = changing;
 		changing = null;
+		engineError = '';
 		view = nextView(view, 'cancel-change');
 		setAddress();
 	}

@@ -273,7 +273,7 @@ const tr: Messages = {
 			'- Sonunda yeni sorular sormaya davet et.'
 		],
 		unknownTime: (who: string) =>
-			`${who} kişisinin doğum saati bilinmiyor: ${who} için evleri, yükseleni ve MC’yi dikkate alma, ${who} Ay’ını yaklaşık say.`
+			`${who} kişisinin doğum saati bilinmiyor: ${who} için evleri, yükseleni ve MC’yi dikkate alma, ${who} kişisinin Ay’ını yaklaşık say.`
 	}
 };
 

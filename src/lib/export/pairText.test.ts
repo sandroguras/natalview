@@ -1,6 +1,9 @@
 import { readFileSync } from 'node:fs';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { findCrossAspects, type CrossAspect } from '$lib/astro/synastry';
+import { buildChart } from '$lib/astro/chart';
+import { julianDayUT } from '$lib/astro/julian';
+import { DEFAULT_SETTINGS } from '$lib/astro/types';
 import { pairFixture, type PairFixture } from '$lib/astro/__fixtures__/pair';
 import en from '$lib/i18n/messages/en';
 import ru from '$lib/i18n/messages/ru';
@@ -67,6 +70,12 @@ describe('buildPairAiText', () => {
 		expect(t).toContain("Person B's birth time is unknown:");
 		expect(t).not.toContain("in B's house");
 		expect(t).toMatch(/^Sun .*, in A's house \d+$/m);
+	});
+	it('names the house system from B when only A has no time', () => {
+		const aNoTime = buildChart({ jdUT: julianDayUT(1979, 8, 23, 9), lat: 50.4547, lon: 30.5238, timeKnown: false, settings: DEFAULT_SETTINGS });
+		const t = buildPairAiText(aNoTime, { ...f.metaA, time: null }, f.pairB, f.metaB, findCrossAspects(aNoTime, f.pairB), 'love', en);
+		expect(t).toContain("in B's house");
+		expect(t).toMatch(/Settings \(both\): .*, \w[\w ]* houses, /);
 	});
 	it('matches the recorded English texts', () => {
 		expect(full()).toBe(fixture('ai-pair-love.en.txt'));

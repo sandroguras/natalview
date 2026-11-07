@@ -110,7 +110,7 @@ describe('buildPairInstagramSvg', () => {
 
 describe('pairImageFilename', () => {
 	it('names the file by both dates', () => {
-		expect(pairImageFilename(fx.metaA, fx.metaB)).toBe('natal-pair-1979-08-23-1992-06-03.png');
-		expect(pairImageFilename(fx.metaA, fx.metaB, 'instagram')).toBe('natal-pair-1979-08-23-1992-06-03-instagram.png');
+		expect(pairImageFilename()).toBe('natal-pair.png');
+		expect(pairImageFilename('instagram')).toBe('natal-pair-instagram.png');
 	});
 });

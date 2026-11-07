@@ -76,8 +76,8 @@
 				svgToPng(insta.svg, insta.width, insta.height)
 			]);
 			return {
-				tall: new File([tallPng], pairImageFilename(ma, mb), { type: 'image/png' }),
-				instagram: new File([instaPng], pairImageFilename(ma, mb, 'instagram'), { type: 'image/png' })
+				tall: new File([tallPng], pairImageFilename(), { type: 'image/png' }),
+				instagram: new File([instaPng], pairImageFilename('instagram'), { type: 'image/png' })
 			};
 		};
 	});
@@ -94,7 +94,7 @@
 				import('$lib/export/pairImage')
 			]);
 			const { svg, width, height } = buildPairSvg(chartA, chartB, wa, wb, cross, labels, LIGHT_COLORS, msg, i18n.locale);
-			downloadBlob(pairImageFilename(metaA, metaB), await svgToPng(svg, width, height));
+			downloadBlob(pairImageFilename(), await svgToPng(svg, width, height));
 			track('download_png', { place, mode: 'pair' });
 		} catch {
 			openMenu = null;

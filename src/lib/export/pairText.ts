@@ -67,7 +67,7 @@ function build(
 	const s = a.input.settings;
 	const settings = [
 		s.zodiac === 'tropical' ? 'tropical zodiac' : 'sidereal zodiac (Lahiri)',
-		...(a.houseSystemUsed ? [`${HOUSE_LABELS[a.houseSystemUsed]} houses`] : []),
+		...((a.houseSystemUsed ?? b.houseSystemUsed) ? [`${HOUSE_LABELS[(a.houseSystemUsed ?? b.houseSystemUsed)!]} houses`] : []),
 		`${s.node} node`
 	].join(', ');
 	const out = [

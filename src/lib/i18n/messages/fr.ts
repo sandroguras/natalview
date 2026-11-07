@@ -263,7 +263,7 @@ const fr: Messages = {
 		unknownTime: (label: string) =>
 			`${label} : l’heure de naissance est inconnue, la Lune est donc approximative et l’Ascendant et les maisons sont omis.`,
 		timeUnknownCell: 'heure inconnue',
-		askAi: 'Demander à ChatGPT notre compatibilité',
+		askAi: 'Interroger ChatGPT sur notre compatibilité',
 		askAiSub: (topic: string) => `les deux thèmes + prompt prêt à l’emploi : ${topic}`,
 		change: 'Changer de deuxième personne',
 		back: 'Revenir à un seul thème',
