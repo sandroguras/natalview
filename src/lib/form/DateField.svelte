@@ -7,7 +7,7 @@
 	import { LOCALE_INFO } from '$lib/i18n/locales';
 	import { i18n } from '$lib/i18n/locale.svelte';
 
-	let { value = $bindable(), onchange }: { value: string; onchange?: () => void } = $props();
+	let { value = $bindable(), onchange, idSuffix = '' }: { value: string; onchange?: () => void; idSuffix?: string } = $props();
 
 	const msg = $derived(i18n.m);
 	const order = $derived(LOCALE_INFO[i18n.locale].dateOrder);
@@ -81,17 +81,17 @@
 </script>
 
 <div class="field">
-	<label for="date">{msg.form.date} <span class="fmt">{msg.form.dateFormatHint}</span></label>
+	<label for={`date${idSuffix}`}>{msg.form.date} <span class="fmt">{msg.form.dateFormatHint}</span></label>
 	<div class="box">
 		<input
-			id="date"
+			id={`date${idSuffix}`}
 			inputmode="numeric"
 			autocomplete="off"
 			placeholder={msg.form.datePlaceholder}
 			maxlength="10"
 			value={text}
 			oninput={input}
-			aria-describedby="date-echo"
+			aria-describedby={`date-echo${idSuffix}`}
 			aria-invalid={parsed === 'invalid'}
 		/>
 		<button type="button" class="cal" aria-label={msg.form.calendar} title={msg.form.calendarTitle} onclick={openPicker}>
@@ -99,7 +99,7 @@
 		</button>
 		<input bind:this={picker} class="native" type="date" min="1900-01-01" max={today} tabindex="-1" aria-hidden="true" onpointerdown={prefill} onclick={showPicker} onchange={picked} />
 	</div>
-	<p id="date-echo" class="echo" class:err={parsed === 'invalid' || rejected} aria-live="polite">
+	<p id={`date-echo${idSuffix}`} class="echo" class:err={parsed === 'invalid' || rejected} aria-live="polite">
 		{#if rejected === 'month'}{msg.form.badMonth}{:else if rejected === 'day'}{msg.form.badDay}{:else if parsed === 'invalid'}{msg.form.noSuchDate}{:else if words}{words}{:else}&nbsp;{/if}
 	</p>
 </div>

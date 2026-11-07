@@ -19,4 +19,11 @@ describe('castBlocker', () => {
 		expect(castBlocker(ready, en)).toBeNull();
 		expect(castBlocker(ready, en)).toBeNull();
 	});
+	it('speaks about their data for the second person', () => {
+		expect(castBlocker({ ...ready, date: '' }, en, 'other')).toBe(en.pair.blocker.date);
+		expect(castBlocker({ ...ready, time: '' }, en, 'other')).toBe(en.pair.blocker.time);
+		expect(castBlocker({ ...ready, place: null }, en, 'other')).toBe(en.pair.blocker.place);
+		expect(castBlocker(ready, en, 'other')).toBeNull();
+		expect(castBlocker({ ...ready, date: '' }, en, 'own')).toBe(en.blocker.date);
+	});
 });
