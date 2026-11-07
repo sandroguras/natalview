@@ -118,7 +118,7 @@ const pl: Messages = {
 	},
 	buttons: {
 		askAi: 'Zapytaj ChatGPT',
-		askAiSub: 'otworzy się z twoim horoskopem i gotowym promptem',
+		askAiSub: (topic: string) => `horoskop + gotowy prompt: ${topic}`,
 		copiedAi: 'Skopiowano. Wklej do czatu z AI',
 		aiOr: 'lub',
 		copyText: 'Kopiuj tekst',

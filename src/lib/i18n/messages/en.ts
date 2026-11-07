@@ -107,7 +107,8 @@ const en = {
 	},
 	buttons: {
 		askAi: 'Ask ChatGPT',
-		askAiSub: 'opens with your chart and a ready-made prompt',
+		/** Under the Ask button: what goes with the chart, naming the reading focus picked above it. */
+		askAiSub: (topic: string) => `chart + ready-made prompt: ${topic}`,
 		copiedAi: 'Copied. Paste it into your AI chat',
 		aiOr: 'or',
 		copyText: 'Copy text',

@@ -119,7 +119,7 @@ const es: Messages = {
 	},
 	buttons: {
 		askAi: 'Preguntar a ChatGPT',
-		askAiSub: 'se abre con tu carta y un prompt listo',
+		askAiSub: (topic: string) => `carta + prompt listo: ${topic}`,
 		copiedAi: 'Copiado. Pégalo en el chat de tu IA',
 		aiOr: 'o',
 		copyText: 'Copiar texto',

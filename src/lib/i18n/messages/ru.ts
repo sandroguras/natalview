@@ -124,7 +124,7 @@ const ru: Messages = {
 	},
 	buttons: {
 		askAi: 'Спросить ChatGPT',
-		askAiSub: 'откроется с твоей картой и готовым запросом',
+		askAiSub: (topic: string) => `карта + готовый запрос: ${topic}`,
 		copiedAi: 'Скопировано. Вставь в чат с ИИ',
 		aiOr: 'или',
 		copyText: 'Копировать текст',

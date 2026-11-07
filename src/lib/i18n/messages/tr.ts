@@ -110,7 +110,7 @@ const tr: Messages = {
 	},
 	buttons: {
 		askAi: 'ChatGPT’ye sor',
-		askAiSub: 'haritan ve hazır istemle açılır',
+		askAiSub: (topic: string) => `harita + hazır istem: ${topic}`,
 		copiedAi: 'Kopyalandı. Yapay zekâ sohbetine yapıştır',
 		aiOr: 'ya da',
 		copyText: 'Metni kopyala',

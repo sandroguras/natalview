@@ -122,7 +122,7 @@ const de: Messages = {
 	},
 	buttons: {
 		askAi: 'ChatGPT fragen',
-		askAiSub: 'öffnet sich mit deinem Horoskop und fertigem Prompt',
+		askAiSub: (topic: string) => `Horoskop + fertiger Prompt: ${topic}`,
 		copiedAi: 'Kopiert. Füg es in deinen KI-Chat ein',
 		aiOr: 'oder',
 		copyText: 'Text kopieren',

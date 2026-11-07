@@ -117,7 +117,7 @@ const ro: Messages = {
 	},
 	buttons: {
 		askAi: 'Întreabă ChatGPT',
-		askAiSub: 'se deschide cu harta ta și un prompt gata făcut',
+		askAiSub: (topic: string) => `hartă + prompt gata făcut: ${topic}`,
 		copiedAi: 'Copiat. Lipește-l în chatul cu AI',
 		aiOr: 'sau',
 		copyText: 'Copiază textul',

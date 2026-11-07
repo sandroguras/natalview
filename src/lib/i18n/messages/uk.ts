@@ -135,7 +135,7 @@ const uk: Messages = {
 	},
 	buttons: {
 		askAi: 'Запитати ChatGPT',
-		askAiSub: 'відкриється з твоєю картою і готовим запитом',
+		askAiSub: (topic: string) => `карта + готовий запит: ${topic}`,
 		copiedAi: 'Скопійовано. Встав у чат зі ШІ',
 		aiOr: 'або',
 		copyText: 'Копіювати текст',

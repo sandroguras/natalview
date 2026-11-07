@@ -107,7 +107,7 @@ const ja: Messages = {
 	},
 	buttons: {
 		askAi: 'ChatGPTに聞く',
-		askAiSub: 'チャートとプロンプト付きで開きます',
+		askAiSub: (topic: string) => `チャート＋プロンプト：${topic}`,
 		copiedAi: 'コピーしました。AIチャットに貼り付けてください',
 		aiOr: 'または',
 		copyText: 'テキストをコピー',

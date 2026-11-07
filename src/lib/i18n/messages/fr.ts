@@ -134,7 +134,7 @@ const fr: Messages = {
 	},
 	buttons: {
 		askAi: 'Demander à ChatGPT',
-		askAiSub: 's’ouvre avec votre thème et un prompt prêt à l’emploi',
+		askAiSub: (topic: string) => `thème + prompt prêt à l’emploi : ${topic}`,
 		copiedAi: 'Copié. Collez-le dans le chat de votre IA',
 		aiOr: 'ou',
 		copyText: 'Copier le texte',

@@ -107,7 +107,7 @@ const zh: Messages = {
 	},
 	buttons: {
 		askAi: '问 ChatGPT',
-		askAiSub: '打开即带上你的星盘和现成的提示词',
+		askAiSub: (topic: string) => `星盘 + 现成的提示词：${topic}`,
 		copiedAi: '已复制，粘贴到你的 AI 对话中',
 		aiOr: '或',
 		copyText: '复制文本',

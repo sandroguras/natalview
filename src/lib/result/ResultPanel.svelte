@@ -299,7 +299,7 @@
 		</select>
 	</label>
 	<a class="primary" href={aiUrl('chatgpt', aiText)} target="_blank" rel="noopener noreferrer" onclick={() => askAi('chatgpt')}>
-		{msg.buttons.askAi}<span>{msg.buttons.askAiSub}</span>
+		{msg.buttons.askAi}<span>{msg.buttons.askAiSub(msg.topics[topic])}</span>
 	</a>
 	<p class="other-ai">
 		<span>{msg.buttons.aiOr}</span>
