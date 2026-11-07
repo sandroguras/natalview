@@ -24,7 +24,7 @@
 </div>
 
 <style>
-	.switch { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; width: min(100%, 22rem); margin: 0 auto 0.75rem; }
+	.switch { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; width: min(100%, 22rem); margin: 0 auto 2rem; }
 	.seg { position: relative; display: flex; align-items: center; justify-content: center; gap: 0.4375rem; min-width: 0; min-height: 2.5rem; padding: 0 0.75rem; border: 1px solid var(--line); border-radius: 999px; font: 500 0.875rem var(--sans); color: var(--dim); cursor: pointer; transition: background-color 0.2s, border-color 0.2s, color 0.2s; }
 	/* Both sides keep their person's colour; the one shown is filled, with the gold edge. */
 	.seg.a { background: color-mix(in srgb, var(--chip-a) 35%, transparent); }
@@ -38,6 +38,7 @@
 	.sym { font-size: 1.0625rem; line-height: 1; }
 	.name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 	@media (pointer: coarse) {
+		.switch { margin-bottom: 1.5rem; }
 		.seg { min-height: 2.75rem; font-size: 0.9375rem; }
 	}
 </style>

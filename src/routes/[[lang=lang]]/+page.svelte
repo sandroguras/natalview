@@ -1,5 +1,7 @@
 <script lang="ts">
 	import { onMount, tick } from 'svelte';
+	import { fade } from 'svelte/transition';
+	import { cubicInOut } from 'svelte/easing';
 	import { buildChart } from '$lib/astro/chart';
 	import { initEphemeris } from '$lib/astro/ephemeris';
 	import { DEFAULT_SETTINGS, type Chart } from '$lib/astro/types';
@@ -52,6 +54,8 @@
 	let raf = 0;
 	let casts = 0;
 	let reduced = false;
+	/** The cross-fade between the two people's wheels; none with reduced motion. */
+	let swap = $state({ duration: 320, easing: cubicInOut });
 	let stage: HTMLElement;
 	// The table runs on its own clock, started when it scrolls into view, so its build is never missed.
 	let dataEl = $state<HTMLElement | null>(null);
@@ -117,6 +121,7 @@
 
 	onMount(() => {
 		reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+		if (reduced) swap = { duration: 0, easing: cubicInOut };
 		initEphemeris().catch(() => (engineError = msg.errors.engine));
 		if (location.hash) openShared();
 		else {
@@ -448,7 +453,13 @@
 	<div class="stage" bind:this={stage} style:align-self={pins && 'start'} style:margin-top={pins && `${pins.stage}px`}>
 		{#if paired}<PairSwitch labels={paired.labels} signA={sunOf(paired.a)} signB={sunOf(paired.b)} bind:show />{/if}
 		<div class="wheel-box">
-			<Wheel chart={shown} t={wheelT} onskip={finish} />
+			<!-- Switching between the two people cross-fades the wheels instead of swapping them in one frame.
+			     A single chart keeps one layer (key 'a'), so casting is unchanged. -->
+			{#key paired ? show : 'a'}
+				<div class="wheel-layer" in:fade={swap} out:fade={swap}>
+					<Wheel chart={shown} t={wheelT} onskip={finish} />
+				</div>
+			{/key}
 			<WheelSparks quiet={!!chart && t !== Infinity} />
 		</div>
 		{#if shown}<CastStrip chart={shown} t={wheelT} />{/if}
@@ -541,7 +552,9 @@
 	:global(body:not(:has(.data))) .hero { min-height: 0; }
 	.stage { position: relative; display: flex; flex-direction: column; align-items: center; }
 	.stage :global(svg) { position: relative; max-width: min(80svh, 56.25rem); }
-	.wheel-box { position: relative; width: 100%; max-width: min(80svh, 56.25rem); }
+	.wheel-box { position: relative; display: grid; width: 100%; max-width: min(80svh, 56.25rem); }
+	/* Both wheels share one cell while they cross-fade, so the page does not jump. */
+	.wheel-layer { grid-area: 1 / 1; min-width: 0; }
 	h1 { font: 400 clamp(2.375rem, 4.6vw, 3.625rem)/1.02 var(--serif); margin: 0 0 0.875rem; letter-spacing: -0.01em; }
 	h1 i { color: var(--metal); }
 	.lede { color: var(--dim); margin: 0 0 1.375rem; max-width: 36ch; }
