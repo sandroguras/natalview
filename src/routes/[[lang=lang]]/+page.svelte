@@ -8,6 +8,8 @@
 	import BirthForm from '$lib/form/BirthForm.svelte';
 	import type { BirthFormValue } from '$lib/form/types';
 	import ResultPanel from '$lib/result/ResultPanel.svelte';
+	import ResultActions from '$lib/result/ResultActions.svelte';
+	import type { Topic } from '$lib/export/aiText';
 	import WheelSparks from '$lib/wheel/WheelSparks.svelte';
 	import { decodeShare, type ShareState } from '$lib/share/link';
 	import { parseShort, type ShortPlace } from '$lib/share/short';
@@ -237,6 +239,8 @@
 	// On wide screens the wheel and the panel are centred in one row. A drawer opening in the panel
 	// would grow that row and re-centre both, so the panel's top would rise and the wheel would slide.
 	// While a drawer is open both are pinned where they are, and the row can only grow downwards.
+	/** The reading focus, shared by the actions in the panel and the copy under the chart data. */
+	let topic = $state<Topic>('personality');
 	let panelEl = $state<HTMLElement | null>(null);
 	let pins = $state<{ stage: number; panel: number } | null>(null);
 	function topOffset(el: HTMLElement) {
@@ -294,7 +298,7 @@
 	<div class="panel" bind:this={panelEl} style:align-self={pins && 'start'} style:margin-top={pins && `${pins.panel}px`}>
 		{#if engineError}<p class="err">{engineError}</p>{/if}
 		{#if showResult && chart && meta && share}
-			<ResultPanel {chart} {meta} {share} {mismatch} still={instant} shared={instant} onedit={edit} onnew={startOwn} onexpand={pinPanel} onsettle={finish} />
+			<ResultPanel {chart} {meta} {share} {mismatch} bind:topic still={instant} shared={instant} onedit={edit} onnew={startOwn} onexpand={pinPanel} onsettle={finish} />
 		{:else}
 			<!-- Chinese and Japanese put no space between words. -->
 			<h1>{msg.hero.titleBefore}<br /><i>{msg.hero.titleAccent}</i>{i18n.locale === 'zh' || i18n.locale === 'ja' ? '' : ' '}{msg.hero.titleAfter}</h1>
@@ -312,6 +316,13 @@
 		</div>
 		<ChartTable {chart} t={tableT} />
 		<p class="hint">{msg.table.hint}</p>
+		{#if showResult && meta && share}
+			<!-- The same actions again, so someone who has read down to here can ask, download or share without
+			     scrolling back up. -->
+			<div class="next">
+				<div class="next-in"><ResultActions {chart} {meta} {share} bind:topic place="bottom" onsettle={finish} /></div>
+			</div>
+		{/if}
 	</section>
 {/if}
 
@@ -351,6 +362,9 @@
 	}
 	.panel { padding: 1.875rem 1.875rem 1.625rem; }
 	.data { width: 100%; max-width: 96.5rem; margin: 0.5rem auto 3rem; padding: 1.125rem 1.75rem 1.75rem; animation: rise 0.6s ease both; }
+	/* Under the chart data: a hairline, then the actions in the panel's width. */
+	.next { margin-top: 1.75rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+	.next-in { max-width: 26rem; }
 	@keyframes rise { from { opacity: 0; transform: translateY(0.875rem); } to { opacity: 1; transform: none; } }
 	.sec { display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid var(--line); padding-top: 0.75rem; margin-bottom: 0.875rem; gap: 0.75rem; flex-wrap: wrap; }
 	.sec h2 { font: 400 1.625rem/1 var(--serif); margin: 0; }
