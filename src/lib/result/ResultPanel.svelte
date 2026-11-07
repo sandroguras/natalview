@@ -75,11 +75,26 @@
 <style>
 	/* A slow fade-in that never blocks: the buttons work from the first frame. */
 	.result { animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }
-	.big3 li { animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }
-	.big3 li:nth-child(2) { animation-delay: 0.12s; }
-	.big3 li:nth-child(3) { animation-delay: 0.24s; }
 	@keyframes rise { from { opacity: 0; transform: translateY(0.625rem); } to { opacity: 1; transform: none; } }
-	.still, .still .big3 li { animation: none; }
+	/* Sun, Moon, Rising flare up one after another, top to bottom: each row out of a soft blur, its sign's
+	   glyph in a brief burst of its element's colour that fades to rest. */
+	.big3 li { animation: sign-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: var(--d); }
+	.big3 li .sym { display: inline-block; animation: sign-flare 1.8s ease-out both; animation-delay: var(--d); }
+	.big3 li:nth-child(1) { --d: 0.25s; }
+	.big3 li:nth-child(2) { --d: 0.65s; }
+	.big3 li:nth-child(3) { --d: 1.05s; }
+	@keyframes sign-in {
+		from { opacity: 0; filter: blur(0.375rem); transform: translateY(0.375rem); }
+		to { opacity: 1; filter: none; transform: none; }
+	}
+	@keyframes sign-flare {
+		/* Tuned by the owner on the live page: starts at 5x, a glow 4rem wide. */
+		0% { opacity: 0; transform: scale(5); text-shadow: 0 0 4rem currentColor, 0 0 1.75rem currentColor, 0 0 0.675rem currentColor; }
+		30% { opacity: 1; transform: scale(1.52); text-shadow: 0 0 3.5rem currentColor, 0 0 1.55rem currentColor, 0 0 0.45rem currentColor; }
+		55% { transform: scale(1); text-shadow: 0 0 2.25rem currentColor, 0 0 0.875rem currentColor; }
+		100% { text-shadow: 0 0 0 transparent; }
+	}
+	.still, .still .big3 li, .still .big3 li .sym { animation: none; }
 	/* The label column is as wide as the longest label in this language (ASCENDANT, ASZENDENT, 上升…), shared
 	   by all three rows through subgrid, so a sign never runs into its label. */
 	.big3 { list-style: none; padding: 0; margin: 0 0 0.875rem; display: grid; grid-template-columns: max-content minmax(0, 1fr); column-gap: 0.875rem; }
