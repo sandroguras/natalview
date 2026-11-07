@@ -136,14 +136,9 @@ const tr: Messages = {
 		on: (network: string) => `${network} üzerinden paylaş`,
 		moreApps: 'Diğer uygulamalar',
 		privacy: 'Bağlantıya sahip olan herkes bu doğum bilgilerini görür.',
-		image: 'Görsel',
-		text: 'Metin',
-		hide: 'Doğum tarihini ve yerini gizle',
 		saved: 'Görsel kaydedildi',
-		savedCopied: 'Görsel kaydedildi, metin kopyalandı. Görseli gönderine ekle',
 		savedDrop: 'Görsel kaydedildi. Gönderine sürükle',
 		pasteNote: (keys: string) => `Görsel kopyalandı. Gönderide ${keys} tuşlarına bas`,
-		instagramNeedsImage: 'Instagram’da paylaşmak için “Görsel” seçeneğini işaretle',
 		sheetHint: 'Telefonun paylaşım menüsü açılır: uygulamayı orada seç',
 		desktopHint: (keys: string) => `Görsel kopyalanır: gönderide ${keys} tuşlarına bas`,
 		formatLabel: 'Görsel biçimi',
@@ -151,8 +146,6 @@ const tr: Messages = {
 		formatInstagram: 'Instagram için 4:5',
 		downloadImage: 'Görseli indir',
 		nativeTitle: 'Doğum haritam',
-		post: (sun: string, moon: string, rising?: string) =>
-			`Doğum haritam: Güneş ${sun} burcunda, Ay ${moon} burcunda${rising ? `, yükselen ${rising}` : ''}.`
 	},
 	deep: {
 		title: 'Derin yorum',
@@ -183,7 +176,6 @@ const tr: Messages = {
 		title: 'Doğum haritası',
 		chartData: 'Harita verileri',
 		timeUnknown: 'saat bilinmiyor',
-		hidden: 'Doğum bilgileri gizlendi',
 		footer: 'Swiss Ephemeris ile hesaplandı  ·  project-webway.vercel.app'
 	},
 	footer: {

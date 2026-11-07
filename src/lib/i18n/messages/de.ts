@@ -3,7 +3,6 @@ import type { Messages } from '../index';
 /** Key paths that are rightly identical to English in this language (e.g. a planet name). */
 export const sameAsEnglish: string[] = [
 	'share.formatTall',
-	'share.text',
 	'bodies.venus', 'bodies.mars', 'bodies.jupiter', 'bodies.saturn', 'bodies.uranus', 'bodies.pluto',
 	'bodies.lilith', 'bodies.chiron', 'bodies.vertex',
 	'table.applyingShort', 'table.separatingShort', 'table.modes.fixed',
@@ -149,14 +148,9 @@ const de: Messages = {
 		on: (network: string) => `Auf ${network} teilen`,
 		moreApps: 'Weitere Apps',
 		privacy: 'Alle mit dem Link sehen diese Geburtsdaten.',
-		image: 'Bild',
-		text: 'Text',
-		hide: 'Geburtsdatum und -ort ausblenden',
 		saved: 'Bild gespeichert',
-		savedCopied: 'Bild gespeichert, Text kopiert. Füge das Bild in deinen Beitrag ein',
 		savedDrop: 'Bild gespeichert. Zieh es in deinen Beitrag',
 		pasteNote: (keys: string) => `Bild kopiert. Drück ${keys} im Beitrag`,
-		instagramNeedsImage: 'Hake „Bild“ an, um auf Instagram zu teilen',
 		sheetHint: 'Das Teilen-Menü des Handys öffnet sich: Wähl dort die App',
 		desktopHint: (keys: string) => `Das Bild wird kopiert: Drück im Beitrag ${keys}`,
 		formatLabel: 'Bildformat',
@@ -164,8 +158,6 @@ const de: Messages = {
 		formatInstagram: '4:5 für Instagram',
 		downloadImage: 'Bild herunterladen',
 		nativeTitle: 'Mein Geburtshoroskop',
-		post: (sun: string, moon: string, rising?: string) =>
-			`Mein Geburtshoroskop: Sonne ${inSign(sun)}, Mond ${inSign(moon)}${rising ? `, Aszendent ${rising}` : ''}.`
 	},
 	deep: {
 		title: 'Tiefe Deutung',
@@ -197,7 +189,6 @@ const de: Messages = {
 		title: 'Geburtshoroskop',
 		chartData: 'Horoskopdaten',
 		timeUnknown: 'Uhrzeit unbekannt',
-		hidden: 'Geburtsdaten ausgeblendet',
 		footer: 'Berechnet mit Swiss Ephemeris  ·  project-webway.vercel.app'
 	},
 	footer: {

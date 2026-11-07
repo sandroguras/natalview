@@ -133,14 +133,9 @@ const ja: Messages = {
 		on: (network: string) => `${network}で共有`,
 		moreApps: 'その他のアプリ',
 		privacy: 'リンクを知っている人は誰でも、この出生データを見ることができます。',
-		image: '画像',
-		text: 'テキスト',
-		hide: '生年月日と出生地を隠す',
 		saved: '画像を保存しました',
-		savedCopied: '画像を保存し、テキストをコピーしました。画像を投稿に添えてください',
 		savedDrop: '画像を保存しました。投稿にドラッグしてください',
 		pasteNote: (keys: string) => `画像をコピーしました。投稿画面で ${keys} を押してください`,
-		instagramNeedsImage: 'Instagram で共有するには「画像」にチェックを入れてください',
 		sheetHint: 'スマホの共有メニューが開きます。そこでアプリを選んでください',
 		desktopHint: (keys: string) => `画像がコピーされます。投稿画面で ${keys} を押してください`,
 		formatLabel: '画像の形式',
@@ -148,8 +143,6 @@ const ja: Messages = {
 		formatInstagram: 'Instagram用 4:5',
 		downloadImage: '画像をダウンロード',
 		nativeTitle: '私のホロスコープ',
-		post: (sun: string, moon: string, rising?: string) =>
-			`私のホロスコープ：太陽は${sun}、月は${moon}${rising ? `、アセンダントは${rising}` : ''}。`
 	},
 	deep: {
 		title: '詳しいリーディング',
@@ -180,7 +173,6 @@ const ja: Messages = {
 		title: 'ホロスコープ',
 		chartData: 'チャートデータ',
 		timeUnknown: '時刻不明',
-		hidden: '出生データは非表示',
 		footer: 'Swiss Ephemeris で計算  ·  project-webway.vercel.app'
 	},
 	footer: {

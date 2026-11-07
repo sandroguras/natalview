@@ -145,14 +145,9 @@ const pt: Messages = {
 		on: (network: string) => `Compartilhar via ${network}`,
 		moreApps: 'Mais apps',
 		privacy: 'Quem tiver o link verá estes dados de nascimento.',
-		image: 'Imagem',
-		text: 'Texto',
-		hide: 'Ocultar data e local de nascimento',
 		saved: 'Imagem salva',
-		savedCopied: 'Imagem salva e texto copiado. Adicione a imagem à sua publicação',
 		savedDrop: 'Imagem salva. Arraste-a para a sua publicação',
 		pasteNote: (keys: string) => `Imagem copiada. Pressione ${keys} na publicação`,
-		instagramNeedsImage: 'Marque “Imagem” para compartilhar no Instagram',
 		sheetHint: 'Abre o menu do celular: escolha o app lá',
 		desktopHint: (keys: string) => `A imagem é copiada: na publicação pressione ${keys}`,
 		formatLabel: 'Formato da imagem',
@@ -160,8 +155,6 @@ const pt: Messages = {
 		formatInstagram: '4:5 para o Instagram',
 		downloadImage: 'Baixar imagem',
 		nativeTitle: 'Meu mapa astral',
-		post: (sun: string, moon: string, rising?: string) =>
-			`Meu mapa astral: Sol em ${sun}, Lua em ${moon}${rising ? `, Ascendente em ${rising}` : ''}.`
 	},
 	deep: {
 		title: 'Leitura profunda',
@@ -192,7 +185,6 @@ const pt: Messages = {
 		title: 'Mapa astral',
 		chartData: 'Dados do mapa',
 		timeUnknown: 'hora desconhecida',
-		hidden: 'Dados de nascimento ocultos',
 		footer: 'Calculado com Swiss Ephemeris  ·  project-webway.vercel.app'
 	},
 	footer: {

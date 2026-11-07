@@ -133,14 +133,9 @@ const zh: Messages = {
 		on: (network: string) => `分享到 ${network}`,
 		moreApps: '更多应用',
 		privacy: '任何拿到链接的人都能看到这些出生信息。',
-		image: '图片',
-		text: '文字',
-		hide: '隐藏出生日期和地点',
 		saved: '图片已保存',
-		savedCopied: '图片已保存，文字已复制。把图片加到你的帖子里',
 		savedDrop: '图片已保存，把它拖进帖子里',
 		pasteNote: (keys: string) => `图片已复制，在帖子里按 ${keys} 粘贴`,
-		instagramNeedsImage: '勾选“图片”才能分享到 Instagram',
 		sheetHint: '将打开手机的分享菜单：在那里选择应用',
 		desktopHint: (keys: string) => `图片会被复制：在帖子里按 ${keys} 粘贴`,
 		formatLabel: '图片格式',
@@ -148,8 +143,6 @@ const zh: Messages = {
 		formatInstagram: 'Instagram 4:5',
 		downloadImage: '下载图片',
 		nativeTitle: '我的本命星盘',
-		post: (sun: string, moon: string, rising?: string) =>
-			`我的本命星盘：太阳${sun}，月亮${moon}${rising ? `，上升${rising}` : ''}。`
 	},
 	deep: {
 		title: '深度解读',
@@ -180,7 +173,6 @@ const zh: Messages = {
 		title: '本命星盘',
 		chartData: '星盘数据',
 		timeUnknown: '时间未知',
-		hidden: '出生信息已隐藏',
 		footer: '由 Swiss Ephemeris 计算  ·  project-webway.vercel.app'
 	},
 	footer: {

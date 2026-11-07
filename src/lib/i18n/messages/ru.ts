@@ -150,14 +150,9 @@ const ru: Messages = {
 		on: (network: string) => `Поделиться в ${network}`,
 		moreApps: 'Другие приложения',
 		privacy: 'Любой, у кого есть ссылка, увидит эти данные рождения.',
-		image: 'Картинка',
-		text: 'Текст',
-		hide: 'Скрыть дату и место рождения',
 		saved: 'Картинка сохранена',
-		savedCopied: 'Картинка сохранена, текст скопирован. Вставь картинку в свой пост',
 		savedDrop: 'Картинка сохранена. Перетащи её в пост',
 		pasteNote: (keys: string) => `Картинка скопирована. Нажми ${keys} в окне поста`,
-		instagramNeedsImage: 'Отметь «Картинка», чтобы поделиться в Instagram',
 		sheetHint: 'Откроется меню телефона: выбери там нужное приложение',
 		desktopHint: (keys: string) => `Картинка скопируется: в окне поста нажми ${keys}`,
 		formatLabel: 'Формат картинки',
@@ -165,8 +160,6 @@ const ru: Messages = {
 		formatInstagram: '4:5 для Instagram',
 		downloadImage: 'Скачать картинку',
 		nativeTitle: 'Моя натальная карта',
-		post: (sun: string, moon: string, rising?: string) =>
-			`Моя натальная карта: ${inSign('Солнце', sun)}, ${inSign('Луна', moon)}${rising ? `, ${inSign('асцендент', rising)}` : ''}.`
 	},
 	deep: {
 		title: 'Глубокий разбор',
@@ -198,7 +191,6 @@ const ru: Messages = {
 		title: 'Натальная карта',
 		chartData: 'Данные карты',
 		timeUnknown: 'время неизвестно',
-		hidden: 'Данные рождения скрыты',
 		footer: 'Рассчитано с помощью Swiss Ephemeris  ·  project-webway.vercel.app'
 	},
 	footer: {

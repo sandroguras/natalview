@@ -122,13 +122,11 @@ describe('fontStacks', () => {
 });
 
 describe('light picture', () => {
-	it('hides date, time and place when asked, keeping the chart', () => {
-		const { svg } = buildChartSvg(chart, meta, wheel, LIGHT_COLORS, en, 'en', { hideBirthData: true });
-		expect(svg).toContain(en.image.hidden);
-		expect(svg).not.toContain('Lisbon');
-		expect(svg).not.toContain('1992');
-		expect(svg).not.toContain('07:40');
-		expect(svg).toContain('viewBox="0 0 1000 1000"');
+	it('always prints the date, time and place: the chart gives them away anyway', () => {
+		const { svg } = buildChartSvg(chart, meta, wheel, LIGHT_COLORS, en, 'en');
+		expect(svg).toContain('Lisbon');
+		expect(svg).toContain('1992');
+		expect(svg).toContain('07:40');
 	});
 	it('paints the wheel with the light palette', () => {
 		const dark = '<svg viewBox="0 0 1000 1000"><circle fill="var(--bg)" stroke="var(--ink)"/><stop style="stop-color: var(--bg)"/></svg>';
@@ -137,11 +135,9 @@ describe('light picture', () => {
 		expect(svg).toContain('fill="#ffffff"');
 		expect(svg).not.toMatch(/#0c0a12|#efe6d4/);
 	});
-	it('names files without the date when the birth data is hidden', () => {
+	it('names files by the birth date', () => {
 		expect(imageFilename(meta)).toBe('natal-chart-1992-06-03.png');
 		expect(imageFilename(meta, { variant: 'instagram' })).toBe('natal-chart-1992-06-03-instagram.png');
-		expect(imageFilename(meta, { hidden: true })).toBe('natal-chart.png');
-		expect(imageFilename(meta, { hidden: true, variant: 'instagram' })).toBe('natal-chart-instagram.png');
 	});
 });
 
@@ -160,10 +156,10 @@ describe('buildInstagramSvg', () => {
 		const { svg } = buildInstagramSvg(noTime, { ...meta, time: null }, wheel, LIGHT_COLORS, en, 'en');
 		expect(svg).not.toContain(en.result.rising);
 	});
-	it('hides the birth data when asked', () => {
-		const { svg } = buildInstagramSvg(chart, meta, wheel, LIGHT_COLORS, en, 'en', { hideBirthData: true });
-		expect(svg).toContain(en.image.hidden);
-		expect(svg).not.toContain('Lisbon');
+	it('always prints the date and place', () => {
+		const { svg } = buildInstagramSvg(chart, meta, wheel, LIGHT_COLORS, en, 'en');
+		expect(svg).toContain('Lisbon');
+		expect(svg).toContain('1992');
 	});
 	it("uses the locale's font stacks", async () => {
 		const ja = (await import('$lib/i18n/messages/ja')).default;

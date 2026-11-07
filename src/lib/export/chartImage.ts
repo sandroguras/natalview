@@ -38,11 +38,6 @@ export const LIGHT_COLORS: ThemeColors = {
 	'laser-core': '#ffffff'
 };
 
-export interface ImageOptions {
-	/** Leave out the date, time and place; the chart itself stays. */
-	hideBirthData?: boolean;
-}
-
 const CJK_SANS = "'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei'";
 const CJK_SANS_JA = "'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans CJK JP', 'Yu Gothic', 'Meiryo'";
 const CJK_SERIF = "'Songti SC', 'Noto Serif CJK SC', 'SimSun'";
@@ -126,8 +121,7 @@ export function buildChartSvg(
 	wheelMarkup: string,
 	colors: ThemeColors,
 	m: Messages,
-	locale: Locale,
-	opts: ImageOptions = {}
+	locale: Locale
 ): { svg: string; width: number; height: number } {
 	const { SERIF, SANS, MONO } = fontStacks(locale);
 	const W = IMAGE_WIDTH;
@@ -162,11 +156,8 @@ export function buildChartSvg(
 		parts.push(text(end ? W - pad : pad, y, esc(fitText(body, max, s, serif)), `${attrs} font-size="${s}"${end ? ' text-anchor="end"' : ''}`));
 	};
 	line1(m.image.title, 50, 34, `font-family="${SERIF}" fill="${c('ink')}"`, true);
-	if (opts.hideBirthData) line1(m.image.hidden, 80, 16, `font-family="${SANS}" fill="${c('dim')}"`);
-	else {
-		line1(humanDate(meta, m, locale), 80, 16, `font-family="${SANS}" fill="${c('dim')}"`);
-		line1(meta.placeLabel, 102, 15, `font-family="${SANS}" fill="${c('dim')}"`);
-	}
+	line1(humanDate(meta, m, locale), 80, 16, `font-family="${SANS}" fill="${c('dim')}"`);
+	line1(meta.placeLabel, 102, 15, `font-family="${SANS}" fill="${c('dim')}"`);
 	settingsParts(chart, m).forEach((t, i) => line1(t, 130 + i * 20, 14, `font-family="${SANS}" fill="${c('faint')}"`));
 
 	parts.push(placeWheel(wheelMarkup, colors, wheelX, wheelTop, wheelSize));
@@ -266,8 +257,7 @@ export function buildInstagramSvg(
 	wheelMarkup: string,
 	colors: ThemeColors,
 	m: Messages,
-	locale: Locale,
-	opts: ImageOptions = {}
+	locale: Locale
 ): { svg: string; width: number; height: number } {
 	const { SERIF, SANS } = fontStacks(locale);
 	const { width: W, height: H } = INSTAGRAM_SIZE;
@@ -276,7 +266,7 @@ export function buildInstagramSvg(
 	const mid = W / 2;
 
 	parts.push(text(mid, 66, esc(m.image.title), `font-family="${SERIF}" font-size="46" text-anchor="middle" fill="${c('ink')}"`));
-	parts.push(text(mid, 102, esc(opts.hideBirthData ? m.image.hidden : `${humanDate(meta, m, locale)}  ·  ${meta.placeLabel}`), `font-family="${SANS}" font-size="20" text-anchor="middle" fill="${c('dim')}"`));
+	parts.push(text(mid, 102, esc(`${humanDate(meta, m, locale)}  ·  ${meta.placeLabel}`), `font-family="${SANS}" font-size="20" text-anchor="middle" fill="${c('dim')}"`));
 
 	const wheelSize = 940;
 	const wheelTop = 124;
@@ -306,8 +296,8 @@ export function buildInstagramSvg(
 	return { svg, width: W, height: H };
 }
 
-export const imageFilename = (meta: ExportMeta, opts: { hidden?: boolean; variant?: 'tall' | 'instagram' } = {}) =>
-	`natal-chart${opts.hidden ? '' : `-${meta.date}`}${opts.variant === 'instagram' ? '-instagram' : ''}.png`;
+export const imageFilename = (meta: ExportMeta, opts: { variant?: 'tall' | 'instagram' } = {}) =>
+	`natal-chart-${meta.date}${opts.variant === 'instagram' ? '-instagram' : ''}.png`;
 
 /** Draws the SVG onto a canvas `scale` times its size (the page's fonts and colours are inlined already). */
 async function drawSvg(svg: string, width: number, height: number, scale: number): Promise<HTMLCanvasElement> {

@@ -1,8 +1,6 @@
-import type { Messages } from '$lib/i18n';
-
 /**
  * Sharing to social networks through their public "compose" pages. Nothing is sent from the site:
- * the visitor's browser opens the network with the text and link already filled in.
+ * the visitor's browser opens the network with the chart link already filled in.
  */
 export type NetworkId = 'x' | 'threads' | 'facebook' | 'reddit' | 'whatsapp' | 'telegram';
 
@@ -15,27 +13,22 @@ export const NETWORKS: { id: NetworkId; name: string }[] = [
 	{ id: 'telegram', name: 'Telegram' }
 ];
 
-/** "My natal chart: Sun in Gemini, Moon in Taurus, Leo rising." in the sender's language; Rising only when known. */
-export function shareText(signs: { sun: string; moon: string; rising?: string }, m: Messages): string {
-	return m.share.post(signs.sun, signs.moon, signs.rising);
-}
-
 const withQuery = (base: string, params: Record<string, string>) => `${base}?${new URLSearchParams(params)}`;
 
-/** The network's compose page with the text and link filled in. */
-export function networkUrl(network: NetworkId, url: string, text: string): string {
+/** The network's compose page with the link filled in. */
+export function networkUrl(network: NetworkId, url: string): string {
 	switch (network) {
 		case 'x':
-			return withQuery('https://x.com/intent/post', { text, url });
+			return withQuery('https://x.com/intent/post', { url });
 		case 'threads':
-			return withQuery('https://www.threads.com/intent/post', { text: `${text} ${url}` });
+			return withQuery('https://www.threads.com/intent/post', { text: url });
 		case 'facebook':
 			return withQuery('https://www.facebook.com/sharer/sharer.php', { u: url });
 		case 'reddit':
-			return withQuery('https://www.reddit.com/submit', { url, title: text });
+			return withQuery('https://www.reddit.com/submit', { url });
 		case 'whatsapp':
-			return withQuery('https://wa.me/', { text: `${text} ${url}` });
+			return withQuery('https://wa.me/', { text: url });
 		case 'telegram':
-			return withQuery('https://t.me/share/url', { url, text });
+			return withQuery('https://t.me/share/url', { url });
 	}
 }
