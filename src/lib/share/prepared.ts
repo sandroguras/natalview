@@ -1,4 +1,4 @@
-import type { Picture } from './sharePlan';
+import type { Format as Picture } from './sharePlan';
 
 export type Pictures = Record<Picture, File>;
 type Build = (hidden: boolean) => Promise<Pictures>;

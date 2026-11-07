@@ -138,8 +138,10 @@ const ja: Messages = {
 		hide: '生年月日と出生地を隠す',
 		saved: '画像を保存しました',
 		savedCopied: '画像を保存し、テキストをコピーしました。画像を投稿に添えてください',
-		instagramDesktop: '画像を保存しました。スマホの Instagram アプリから投稿してください',
-		instagramNeedsImage: 'Instagram で共有するには「画像」にチェックを入れてください',
+		formatLabel: '画像の形式',
+		formatTall: '標準',
+		formatInstagram: 'Instagram用 4:5',
+		downloadImage: '画像をダウンロード',
 		nativeTitle: '私のホロスコープ',
 		post: (sun: string, moon: string, rising?: string) =>
 			`私のホロスコープ：太陽は${sun}、月は${moon}${rising ? `、アセンダントは${rising}` : ''}。`

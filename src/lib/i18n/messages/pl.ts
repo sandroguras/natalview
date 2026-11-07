@@ -149,8 +149,10 @@ const pl: Messages = {
 		hide: 'Ukryj datę i miejsce urodzenia',
 		saved: 'Obraz zapisany',
 		savedCopied: 'Obraz zapisany, tekst skopiowany. Wstaw obraz do swojego posta',
-		instagramDesktop: 'Obraz zapisany. Opublikuj go w aplikacji Instagram na telefonie',
-		instagramNeedsImage: 'Zaznacz „Obraz”, aby udostępnić na Instagramie',
+		formatLabel: 'Format obrazu',
+		formatTall: 'Zwykły',
+		formatInstagram: '4:5 na Instagram',
+		downloadImage: 'Pobierz obraz',
 		nativeTitle: 'Mój horoskop urodzeniowy',
 		post: (sun: string, moon: string, rising?: string) =>
 			`Mój horoskop urodzeniowy: Słońce ${inSign(sun)}, Księżyc ${inSign(moon)}${rising ? `, ascendent ${inSign(rising)}` : ''}.`

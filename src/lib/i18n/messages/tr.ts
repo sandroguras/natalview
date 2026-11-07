@@ -141,8 +141,10 @@ const tr: Messages = {
 		hide: 'Doğum tarihini ve yerini gizle',
 		saved: 'Görsel kaydedildi',
 		savedCopied: 'Görsel kaydedildi, metin kopyalandı. Görseli gönderine ekle',
-		instagramDesktop: 'Görsel kaydedildi. Telefonundaki Instagram uygulamasından paylaş',
-		instagramNeedsImage: 'Instagram’da paylaşmak için “Görsel” seçeneğini işaretle',
+		formatLabel: 'Görsel biçimi',
+		formatTall: 'Standart',
+		formatInstagram: 'Instagram için 4:5',
+		downloadImage: 'Görseli indir',
 		nativeTitle: 'Doğum haritam',
 		post: (sun: string, moon: string, rising?: string) =>
 			`Doğum haritam: Güneş ${sun} burcunda, Ay ${moon} burcunda${rising ? `, yükselen ${rising}` : ''}.`

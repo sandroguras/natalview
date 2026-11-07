@@ -166,8 +166,10 @@ const uk: Messages = {
 		hide: 'Сховати дату й місце народження',
 		saved: 'Зображення збережено',
 		savedCopied: 'Зображення збережено, текст скопійовано. Додай зображення до свого допису',
-		instagramDesktop: 'Зображення збережено. Опублікуй його із застосунку Instagram на телефоні',
-		instagramNeedsImage: 'Познач «Зображення», щоб поділитися в Instagram',
+		formatLabel: 'Формат зображення',
+		formatTall: 'Звичайне',
+		formatInstagram: '4:5 для Instagram',
+		downloadImage: 'Завантажити зображення',
 		nativeTitle: 'Моя натальна карта',
 		post: (sun: string, moon: string, rising?: string) =>
 			`Моя натальна карта: ${inSign('Сонце', sun)}, ${inSign('Місяць', moon)}${rising ? `, ${inSign('асцендент', rising)}` : ''}.`

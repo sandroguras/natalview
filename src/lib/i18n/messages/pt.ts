@@ -150,8 +150,10 @@ const pt: Messages = {
 		hide: 'Ocultar data e local de nascimento',
 		saved: 'Imagem salva',
 		savedCopied: 'Imagem salva e texto copiado. Adicione a imagem à sua publicação',
-		instagramDesktop: 'Imagem salva. Publique-a pelo app do Instagram no celular',
-		instagramNeedsImage: 'Marque “Imagem” para compartilhar no Instagram',
+		formatLabel: 'Formato da imagem',
+		formatTall: 'Padrão',
+		formatInstagram: '4:5 para o Instagram',
+		downloadImage: 'Baixar imagem',
 		nativeTitle: 'Meu mapa astral',
 		post: (sun: string, moon: string, rising?: string) =>
 			`Meu mapa astral: Sol em ${sun}, Lua em ${moon}${rising ? `, Ascendente em ${rising}` : ''}.`

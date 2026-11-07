@@ -155,8 +155,10 @@ const ru: Messages = {
 		hide: 'Скрыть дату и место рождения',
 		saved: 'Картинка сохранена',
 		savedCopied: 'Картинка сохранена, текст скопирован. Вставь картинку в свой пост',
-		instagramDesktop: 'Картинка сохранена. Опубликуй её из приложения Instagram на телефоне',
-		instagramNeedsImage: 'Отметь «Картинка», чтобы поделиться в Instagram',
+		formatLabel: 'Формат картинки',
+		formatTall: 'Обычная',
+		formatInstagram: '4:5 для Instagram',
+		downloadImage: 'Скачать картинку',
 		nativeTitle: 'Моя натальная карта',
 		post: (sun: string, moon: string, rising?: string) =>
 			`Моя натальная карта: ${inSign('Солнце', sun)}, ${inSign('Луна', moon)}${rising ? `, ${inSign('асцендент', rising)}` : ''}.`

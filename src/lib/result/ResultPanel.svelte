@@ -10,14 +10,14 @@
 	import { aiUrl, type AiTarget } from '$lib/export/aiLinks';
 	import type { ShareState } from '$lib/share/link';
 	import { chartUrl, shareFragment } from '$lib/share/short';
-	import { NETWORKS, shareText } from '$lib/share/social';
+	import { shareText } from '$lib/share/social';
 	import { PreparedPictures, type Pictures } from '$lib/share/prepared';
 	import {
-		DEFAULT_CHOICE, SHARE_TARGETS, planShare, shareEnv, toggleChoice,
-		type ShareAction, type ShareChoice, type ShareEnv, type ShareTarget
+		DEFAULT_CHOICE, planDesktop, planSheet, shareEnv, shareMode, toggleChoice,
+		type DesktopTarget, type Format, type ShareChoice, type ShareEnv
 	} from '$lib/share/sharePlan';
 	import { copyText } from '$lib/ui/clipboard';
-	import { siFacebook, siInstagram, siReddit, siTelegram, siThreads, siWhatsapp, siX } from 'simple-icons';
+	import { siReddit, siX } from 'simple-icons';
 	import { tick, untrack } from 'svelte';
 	import { slide } from 'svelte/transition';
 	import { cubicOut } from 'svelte/easing';
@@ -88,15 +88,16 @@
 	const closed = () => openMenu === null && onexpand?.(false);
 	const drop = { duration: 260, easing: cubicOut };
 
-	type Network = Exclude<ShareTarget, 'other'>;
-	const ICONS: Record<Network, string> = {
-		x: siX.path, threads: siThreads.path, facebook: siFacebook.path, reddit: siReddit.path,
-		whatsapp: siWhatsapp.path, telegram: siTelegram.path, instagram: siInstagram.path
-	};
-	const NAMES = { ...Object.fromEntries(NETWORKS.map((n) => [n.id, n.name])), instagram: 'Instagram' } as Record<Network, string>;
+	/** On a computer only the networks whose new-post page is worth opening; on a phone the system sheet has them all. */
+	const DESKTOP: { id: DesktopTarget; name: string; icon: string }[] = [
+		{ id: 'reddit', name: 'Reddit', icon: siReddit.path },
+		{ id: 'x', name: 'X', icon: siX.path }
+	];
+	const FORMATS: Format[] = ['tall', 'instagram'];
 	// Line icons, drawn with a stroke (geometry after Feather Icons, MIT).
 	const LINK_ICON = 'M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71';
 	const MORE_ICON = 'M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M16 6l-4-4-4 4M12 2v13';
+	const DOWNLOAD_ICON = 'M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3';
 	const canNativeShare = typeof navigator !== 'undefined' && typeof navigator.share === 'function';
 	const text = $derived.by(() => {
 		const name = (id: 'sun' | 'moon' | 'asc') => msg.signs[chart.points.find((p) => p.id === id)!.sign];
@@ -140,15 +141,11 @@
 		void picturesSettled;
 		return wantHidden !== null && prepared.failed(wantHidden);
 	});
-	const plans = $derived(
-		openMenu !== 'share'
-			? []
-			: SHARE_TARGETS.map((target) => ({ target, action: planShare(target, choice, env, shareUrl, text) })).filter(
-					({ target, action }) => target !== 'other' || (action.kind !== 'disabled' && canNativeShare)
-				)
-	);
-	const needsPicture = (a: ShareAction) => a.kind === 'download' || (a.kind === 'sheet' && a.picture !== null);
-	const waiting = $derived(plans.some((p) => needsPicture(p.action)) && !pictures && !picturesFailed);
+	const mode = $derived(shareMode(env));
+	/** The picture is still being made: buttons that hand it over wait for it. */
+	const waiting = $derived(openMenu === 'share' && choice.image && !pictures && !picturesFailed);
+	/** "More apps" on a computer: where its share sheet takes the picture, or just text when there is none. */
+	const moreApps = $derived(env.fileSheet || (!choice.image && canNativeShare));
 
 	/** Both pictures for one "hide" flag, as files ready to hand to the share sheet or the download. */
 	async function buildPictures(hidden: boolean): Promise<Pictures> {
@@ -184,41 +181,56 @@
 		noteTimer = setTimeout(() => (note = ''), 4000);
 	}
 
-	/**
-	 * A share button that is not a plain link. Synchronous on purpose, with the pictures prepared beforehand: browsers
-	 * (iPhone Safari above all) allow the share sheet, a new tab and the clipboard only right after the tap, so nothing
-	 * may be awaited before those calls.
+	const shareProps = (network: string) => ({ network, format: choice.format, text: String(choice.text), hidden: String(choice.hide) });
+
+	/*
+	 * The share buttons are synchronous on purpose, with the pictures prepared beforehand: browsers (iPhone Safari
+	 * above all) allow the share sheet, a new tab and the clipboard only right after the tap, so nothing may be
+	 * awaited before those calls.
 	 */
-	function sharePicture(target: ShareTarget, action: ShareAction) {
-		if (action.kind === 'compose') return;
-		if (action.kind === 'disabled') {
-			if (action.reason === 'instagramNeedsImage') showNote(msg.share.instagramNeedsImage);
-			return;
+
+	/** The system share sheet with the picked picture and, when ticked, the text and link. */
+	function shareSheet() {
+		const plan = planSheet(choice);
+		const data: ShareData = { title: msg.share.nativeTitle };
+		if (plan.picture) {
+			const ready = pictures;
+			if (!ready) return;
+			data.files = [ready[plan.picture]];
 		}
-		const picture = action.picture;
-		if (picture === null) return nativeShare();
-		const ready = pictures;
-		if (!ready) return;
-		const file = ready[picture];
-		track('share_image', { network: target, text: String(choice.text), hidden: String(choice.hide) });
-		if (action.kind === 'sheet') {
-			const data: ShareData = { files: [file], title: msg.share.nativeTitle };
-			if (action.withText) Object.assign(data, { text, url: shareUrl });
-			try {
-				navigator.share(data).then(
-					() => (openMenu = null),
-					() => {} // Closed by the visitor, or not allowed here: the menu stays for another try.
-				);
-			} catch {
-				// Refused at once (unsupported data): nothing to do.
-			}
-			return;
+		if (plan.withText) Object.assign(data, { text, url: shareUrl });
+		track('share_image', shareProps('sheet'));
+		try {
+			navigator.share(data).then(
+				() => (openMenu = null),
+				() => {} // Closed by the visitor, or not allowed here: the menu stays for another try.
+			);
+		} catch {
+			// Refused at once (unsupported data): nothing to do.
 		}
+	}
+	/** Computer: download the picture, then open the network's new-post page. */
+	function shareDesktop(target: DesktopTarget) {
+		const plan = planDesktop(target, choice, shareUrl, text);
+		const file = plan.picture ? pictures?.[plan.picture] : null;
+		if (plan.picture && !file) return;
+		track('share_image', shareProps(target));
 		// Copy before opening the tab: the clipboard is refused once the page has lost focus.
-		if (action.copyText) copyText(`${text} ${shareUrl}`).then((ok) => ok || showNote(msg.share.saved));
+		if (plan.copyText) copyText(`${text} ${shareUrl}`).then((ok) => ok || showNote(msg.share.saved));
+		if (file) downloadBlob(file.name, file);
+		window.open(plan.open, '_blank', 'noopener');
+		if (plan.note) showNote(msg.share[plan.note]);
+	}
+	function downloadPicture() {
+		const file = pictures?.[choice.format];
+		if (!file) return;
 		downloadBlob(file.name, file);
-		if (action.open) window.open(action.open, '_blank', 'noopener');
-		showNote(msg.share[action.note]);
+		showNote(msg.share.saved);
+		track('share_image', shareProps('download'));
+	}
+	async function copyShareText() {
+		if (await copyText(`${text} ${shareUrl}`)) flash('text');
+		track('share_social', { network: 'copy_text' });
 	}
 
 	async function downloadImage() {
@@ -253,24 +265,6 @@
 	async function copyLink() {
 		if (await copyText(buildShareUrl())) flash('link');
 		track('share_link');
-	}
-	/** A network's compose page, text and link only; the link itself opens it. */
-	function shareTo(id: ShareTarget) {
-		track('share_social', { network: id });
-		openMenu = null;
-	}
-	/** "Other apps" with text and link only. */
-	function nativeShare() {
-		const url = buildShareUrl();
-		openMenu = null;
-		track('share_native');
-		try {
-			navigator.share({ title: msg.share.nativeTitle, text, url }).catch(() => {
-				// Closed by the visitor, or not allowed here: nothing to do.
-			});
-		} catch {
-			// Refused at once: nothing to do.
-		}
 	}
 </script>
 
@@ -336,36 +330,51 @@
 					<label class="check hide"><input type="checkbox" bind:checked={choice.hide} onchange={() => (note = '')} />{msg.share.hide}</label>
 				{/if}
 			</div>
-			<!-- One compact row, so opening it barely changes the card's height. -->
-			<div class="strip">
+			{#if choice.image}
+				<!-- The tall picture, or the 4:5 one that Instagram's feed shows without cropping. -->
+				<div class="format" role="radiogroup" aria-label={msg.share.formatLabel}>
+					{#each FORMATS as f (f)}
+						<label class="seg" class:on={choice.format === f}>
+							<input type="radio" name="format" value={f} bind:group={choice.format} onchange={() => (note = '')} />
+							{f === 'tall' ? msg.share.formatTall : msg.share.formatInstagram}
+						</label>
+					{/each}
+				</div>
+			{/if}
+			{#if mode === 'sheet'}
+				<!-- A phone: one button, the system sheet lists every app (Telegram, Instagram, Reddit, AirDrop…). -->
+				<button class="share-main" disabled={waiting} onclick={shareSheet}>
+					<svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d={MORE_ICON} /></svg>{waiting ? msg.buttons.preparingImage : `${msg.buttons.share}…`}
+				</button>
+			{:else}
+				<div class="actions">
+					{#if choice.image}
+						<button class="act wide" disabled={waiting} onclick={downloadPicture}>
+							<svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d={DOWNLOAD_ICON} /></svg>{msg.share.downloadImage}
+						</button>
+					{/if}
+					{#each DESKTOP as d (d.id)}
+						<button class="act" disabled={waiting} aria-label={msg.share.on(d.name)} onclick={() => shareDesktop(d.id)}>
+							<svg viewBox="0 0 24 24" aria-hidden="true"><path d={d.icon} /></svg>{d.name}
+						</button>
+					{/each}
+					{#if moreApps}
+						<button class="act" disabled={waiting} onclick={shareSheet}>
+							<svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d={MORE_ICON} /></svg>{msg.share.moreApps}
+						</button>
+					{/if}
+				</div>
+			{/if}
+			<div class="links">
 				<button class="copy" onclick={copyLink}>
 					<svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d={LINK_ICON} /></svg>{copied === 'link' ? msg.buttons.copied : msg.buttons.copyLink}
 				</button>
-				{#each plans as { target, action } (target)}
-					{@const name = target === 'other' ? msg.share.moreApps : NAMES[target]}
-					{@const label = target === 'other' ? name : msg.share.on(name)}
-					{#if action.kind === 'compose'}
-						<a href={action.url} target="_blank" rel="noopener noreferrer" title={name} aria-label={label} onclick={() => shareTo(target)}>
-							<svg viewBox="0 0 24 24" aria-hidden="true"><path d={target === 'other' ? MORE_ICON : ICONS[target]} /></svg>
-						</a>
-					{:else}
-						{@const busy = needsPicture(action) && !pictures}
-						{@const off = action.kind === 'disabled'}
-						<button
-							class="icon"
-							title={off ? msg.share.instagramNeedsImage : busy ? msg.buttons.preparingImage : name}
-							aria-label={label}
-							aria-disabled={off || undefined}
-							disabled={busy}
-							onclick={() => sharePicture(target, action)}
-						>
-							<svg class:line={target === 'other'} viewBox="0 0 24 24" aria-hidden="true"><path d={target === 'other' ? MORE_ICON : ICONS[target]} /></svg>
-						</button>
-					{/if}
-				{/each}
+				{#if mode === 'desktop' && choice.text}
+					<button class="copy" onclick={copyShareText}>{copied === 'text' ? msg.buttons.copied : msg.buttons.copyText}</button>
+				{/if}
 			</div>
 			<p class="status" role="status">{picturesFailed ? msg.result.imageError : waiting ? msg.buttons.preparingImage : note}</p>
-			<!-- Always: "Copy link" is in the strip too, and the link always carries the birth data. -->
+			<!-- Always: "Copy link" is here too, and the link always carries the birth data. -->
 			<p class="privacy">{msg.share.privacy}</p>
 		</div>
 	{/if}
@@ -416,26 +425,28 @@
 	.menu-btn.on .caret { transform: translateY(0.125rem) rotate(225deg); }
 	.drawer { margin-top: 0.5rem; padding: 0.3125rem; border: 1px solid var(--line); border-radius: 0.25rem; background: color-mix(in srgb, var(--bg) 45%, transparent); }
 	.choices { display: grid; grid-template-columns: 1fr 1fr; gap: 0.25rem; }
-	.drawer button, .strip a { display: grid; text-align: left; gap: 0.125rem; padding: 0.625rem 0.75rem; background: none; border: 0; border-radius: 0.1875rem; color: var(--ink); font: 400 0.875rem var(--sans); }
+	.drawer button { display: grid; text-align: left; gap: 0.125rem; padding: 0.625rem 0.75rem; background: none; border: 0; border-radius: 0.1875rem; color: var(--ink); font: 400 0.875rem var(--sans); }
 	.drawer button:hover, .drawer button:focus-visible { background: color-mix(in srgb, var(--metal) 14%, transparent); transform: none; }
 	.drawer b { font-weight: 600; }
 	.drawer span { font-size: 0.75rem; color: var(--dim); }
-	.strip { display: flex; flex-wrap: wrap; align-items: center; gap: 0.125rem; }
-	.strip .copy { display: flex; align-items: center; gap: 0.5rem; margin-right: auto; padding: 0.5rem 0.75rem; font-weight: 600; }
-	.strip a, .strip .icon { display: grid; place-items: center; width: 2.375rem; height: 2.375rem; padding: 0; color: var(--dim); }
-	.strip a:hover, .strip a:focus-visible, .strip .icon:hover, .strip .icon:focus-visible { color: var(--ink); background: color-mix(in srgb, var(--metal) 14%, transparent); outline: 0; }
-	.strip svg { width: 1.125rem; height: 1.125rem; fill: currentColor; }
-	.strip .copy svg { width: 1rem; height: 1rem; }
-	/* In a narrow card "Copy link" takes its own line and the icons spread evenly below it. */
-	#drawer-share { container-type: inline-size; }
-	@container (max-width: 25rem) {
-		.strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(2.375rem, 1fr)); }
-		.strip .copy { grid-column: 1 / -1; margin-right: 0; }
-		.strip a, .strip .icon { width: auto; }
-	}
-	.strip svg.line { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-	.strip .icon:disabled, .strip .icon[aria-disabled='true'] { opacity: 0.4; cursor: default; }
-	.strip .icon:disabled:hover, .strip .icon[aria-disabled='true']:hover { color: var(--dim); background: none; transform: none; }
+	/* Share menu: format, then the actions, then the links; 8px steps, more room between the groups. */
+	.format { display: flex; gap: 0.5rem; padding: 0.375rem 0.375rem 0.25rem; }
+	.seg { position: relative; flex: 1; display: flex; align-items: center; justify-content: center; min-height: 2.5rem; padding: 0 0.75rem; border: 1px solid var(--line); border-radius: 0.1875rem; font: 500 0.8125rem var(--sans); color: var(--dim); text-align: center; cursor: pointer; }
+	.seg input { position: absolute; opacity: 0; pointer-events: none; }
+	.seg.on { border-color: var(--metal); color: var(--ink); background: color-mix(in srgb, var(--metal) 12%, transparent); }
+	.seg:has(input:focus-visible) { outline: 2px solid var(--metal); outline-offset: 2px; }
+	.drawer .share-main { display: flex; align-items: center; justify-content: center; gap: 0.625rem; width: calc(100% - 0.75rem); min-height: 3rem; margin: 0.625rem 0.375rem 0.25rem; border: 1px solid var(--metal); color: var(--metal); font: 600 0.9375rem var(--sans); }
+	/* Download across the row; the networks side by side under it. */
+	.actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(6rem, 1fr)); gap: 0.5rem; padding: 0.625rem 0.375rem 0.25rem; }
+	.actions .wide { grid-column: 1 / -1; }
+	.drawer .act { display: flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 2.5rem; padding: 0 0.75rem; border: 1px solid var(--line); font: 500 0.8125rem var(--sans); }
+	.drawer .act:hover { border-color: var(--metal); }
+	.drawer .act:disabled, .drawer .share-main:disabled { opacity: 0.5; cursor: default; }
+	.links { display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0.375rem 0.375rem 0; }
+	.drawer .copy { display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 0.75rem; font-weight: 600; }
+	.drawer svg { width: 1.125rem; height: 1.125rem; fill: currentColor; flex: none; }
+	.drawer .copy svg { width: 1rem; height: 1rem; }
+	.drawer svg.line { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 	/* What to share, as the form's "I don't know the birth time" checkbox. */
 	.ticks { display: flex; flex-wrap: wrap; gap: 0.375rem 1.25rem; padding: 0.375rem 0.75rem 0.25rem; }
 	.check { display: flex; align-items: center; gap: 0.5rem; font: 400 0.8125rem var(--sans); color: var(--dim); margin: 0; cursor: pointer; }
@@ -458,8 +469,8 @@
 	@media (pointer: coarse) {
 		.topic select { min-height: 2.75rem; font-size: 1rem; }
 		.ghost, .own { min-height: 2.75rem; }
-		.strip a, .strip .icon { width: auto; min-width: 2.75rem; height: 2.75rem; }
-		.strip .copy { min-height: 2.75rem; }
+		.seg, .drawer .act, .drawer .copy { min-height: 2.75rem; }
+		.seg { font-size: 0.875rem; }
 		.choices button { min-height: 2.75rem; }
 		.check { min-height: 2.75rem; font-size: 0.875rem; gap: 0.625rem; }
 		.check input { width: 1.25rem; height: 1.25rem; min-height: 0; margin: 0; }

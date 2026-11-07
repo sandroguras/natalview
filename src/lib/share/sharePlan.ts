@@ -1,11 +1,19 @@
-import { networkUrl, type NetworkId } from './social';
+import { networkUrl } from './social';
 
-/** What a Share-menu button does, decided from the ticks and the device. Pure; the menu carries it out. */
-export type ShareTarget = NetworkId | 'instagram' | 'other';
+/**
+ * What the Share menu does, decided from the ticks and the device. Pure; the menu carries it out.
+ *
+ * On a phone every network sits in the system share sheet, so the menu has one Share button that opens it.
+ * On a computer no browser passes a picture to a network, so the menu downloads it and opens the network's
+ * new-post page, for the two networks where that page is useful: Reddit and X.
+ */
+export type Format = 'tall' | 'instagram';
 export interface ShareChoice {
 	image: boolean;
 	text: boolean;
 	hide: boolean;
+	/** The tall picture (wheel and table) or the 4:5 one Instagram's feed shows uncropped. */
+	format: Format;
 }
 export interface ShareEnv {
 	/** The browser can hand image files to the system share sheet. */
@@ -13,19 +21,26 @@ export interface ShareEnv {
 	/** Touch device (phone or tablet). */
 	touch: boolean;
 }
-export type Picture = 'tall' | 'instagram';
-export type ShareAction =
-	| { kind: 'compose'; url: string }
-	| { kind: 'sheet'; picture: Picture | null; withText: boolean }
-	| { kind: 'download'; picture: Picture; copyText: boolean; open: string | null; note: 'saved' | 'savedCopied' | 'instagramDesktop' }
-	| { kind: 'disabled'; reason: 'instagramNeedsImage' | 'noSheet' };
+export type ShareMode = 'sheet' | 'desktop';
+export type DesktopTarget = 'reddit' | 'x';
+export interface SheetPlan {
+	picture: Format | null;
+	withText: boolean;
+}
+export interface DesktopPlan {
+	/** The picture to download first, if any. */
+	picture: Format | null;
+	/** Copy the text and link too (Reddit's new-post page takes no text from a link). */
+	copyText: boolean;
+	open: string;
+	note: 'saved' | 'savedCopied' | null;
+}
 
-export const REDDIT_IMAGE_POST = 'https://www.reddit.com/r/AstrologyCharts/submit?type=IMAGE';
-const X_EMPTY_POST = 'https://x.com/intent/post';
+/** Reddit's own new-post page: the visitor picks any community there (it lists theirs first). */
+export const REDDIT_SUBMIT = 'https://www.reddit.com/submit?type=IMAGE';
+export const X_EMPTY_POST = 'https://x.com/intent/post';
 
-export const DEFAULT_CHOICE: ShareChoice = { image: true, text: false, hide: false };
-
-export const SHARE_TARGETS: ShareTarget[] = ['reddit', 'instagram', 'telegram', 'whatsapp', 'x', 'threads', 'facebook', 'other'];
+export const DEFAULT_CHOICE: ShareChoice = { image: true, text: false, hide: false, format: 'tall' };
 
 /** Flip one tick; at least one of Image / Text stays on, and "hide" only makes sense with an image. */
 export function toggleChoice(c: ShareChoice, key: 'image' | 'text'): ShareChoice {
@@ -35,23 +50,21 @@ export function toggleChoice(c: ShareChoice, key: 'image' | 'text'): ShareChoice
 	return next;
 }
 
-export function planShare(target: ShareTarget, choice: ShareChoice, env: ShareEnv, url: string, text: string): ShareAction {
-	if (!choice.image) {
-		if (target === 'instagram') return { kind: 'disabled', reason: 'instagramNeedsImage' };
-		if (target === 'other') return { kind: 'sheet', picture: null, withText: true };
-		return { kind: 'compose', url: networkUrl(target, url, text) };
+/** Desktop Safari and Chrome on Windows can share files too, but their sheets have no Reddit or Instagram. */
+export const shareMode = (env: ShareEnv): ShareMode => (env.fileSheet && env.touch ? 'sheet' : 'desktop');
+
+export function planSheet(choice: ShareChoice): SheetPlan {
+	return { picture: choice.image ? choice.format : null, withText: choice.text };
+}
+
+/** The chart link travels only when Text is ticked. */
+export function planDesktop(target: DesktopTarget, choice: ShareChoice, url: string, text: string): DesktopPlan {
+	const picture = choice.image ? choice.format : null;
+	if (target === 'x') {
+		return { picture, copyText: false, open: choice.text ? networkUrl('x', url, text) : X_EMPTY_POST, note: picture ? 'saved' : null };
 	}
-	const picture: Picture = target === 'instagram' ? 'instagram' : 'tall';
-	if (env.fileSheet && env.touch) return { kind: 'sheet', picture, withText: choice.text };
-	if (target === 'other') {
-		return env.fileSheet ? { kind: 'sheet', picture, withText: choice.text } : { kind: 'disabled', reason: 'noSheet' };
-	}
-	const note = target === 'instagram' ? 'instagramDesktop' : choice.text ? 'savedCopied' : 'saved';
-	let open: string | null = null;
-	if (target === 'reddit') open = REDDIT_IMAGE_POST;
-	else if (target === 'x') open = choice.text ? networkUrl('x', url, text) : X_EMPTY_POST;
-	else if (target !== 'instagram' && choice.text) open = networkUrl(target, url, text);
-	return { kind: 'download', picture, copyText: choice.text, open, note };
+	if (!picture) return { picture: null, copyText: false, open: networkUrl('reddit', url, text), note: null };
+	return { picture, copyText: choice.text, open: REDDIT_SUBMIT, note: choice.text ? 'savedCopied' : 'saved' };
 }
 
 /** Browser only; safe to import during prerender, returns "no" answers there. */

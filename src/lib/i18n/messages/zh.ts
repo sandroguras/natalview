@@ -138,8 +138,10 @@ const zh: Messages = {
 		hide: '隐藏出生日期和地点',
 		saved: '图片已保存',
 		savedCopied: '图片已保存，文字已复制。把图片加到你的帖子里',
-		instagramDesktop: '图片已保存。请用手机上的 Instagram 应用发布',
-		instagramNeedsImage: '勾选“图片”才能分享到 Instagram',
+		formatLabel: '图片格式',
+		formatTall: '标准',
+		formatInstagram: 'Instagram 4:5',
+		downloadImage: '下载图片',
 		nativeTitle: '我的本命星盘',
 		post: (sun: string, moon: string, rising?: string) =>
 			`我的本命星盘：太阳${sun}，月亮${moon}${rising ? `，上升${rising}` : ''}。`
