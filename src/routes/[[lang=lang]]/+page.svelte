@@ -243,11 +243,16 @@
 	let topic = $state<Topic>('personality');
 	let panelEl = $state<HTMLElement | null>(null);
 	let pins = $state<{ stage: number; panel: number } | null>(null);
+	// Measured against the row itself, not the window: moving an element to the top for the measurement
+	// lets the browser's scroll anchoring shift the page under it, and a window-relative measure then read
+	// 0 whenever the page was scrolled a little, so the wheel jumped up when Share opened.
 	function topOffset(el: HTMLElement) {
-		const before = el.getBoundingClientRect().top;
+		const row = el.parentElement!;
+		const top = () => el.getBoundingClientRect().top - row.getBoundingClientRect().top;
+		const before = top();
 		el.style.alignSelf = 'start';
 		el.style.marginTop = '0px';
-		const offset = before - el.getBoundingClientRect().top;
+		const offset = before - top();
 		el.style.alignSelf = '';
 		el.style.marginTop = '';
 		return offset;
