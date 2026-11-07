@@ -135,7 +135,7 @@ const ro: Messages = {
 	},
 	download: {
 		image: 'Imagine',
-		imageSub: 'JPG · roata și tabelul',
+		imageSub: 'PNG · roata și tabelul',
 		text: 'Text pentru AI',
 		textSub: '.txt · hartă și prompt'
 	},

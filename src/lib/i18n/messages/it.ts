@@ -133,7 +133,7 @@ const it: Messages = {
 	},
 	download: {
 		image: 'Immagine',
-		imageSub: 'JPG · ruota e tabella',
+		imageSub: 'PNG · ruota e tabella',
 		text: 'Testo per l’IA',
 		textSub: '.txt · tema e prompt'
 	},

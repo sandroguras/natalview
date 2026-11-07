@@ -137,7 +137,7 @@ const pt: Messages = {
 	},
 	download: {
 		image: 'Imagem',
-		imageSub: 'JPG · mandala e tabela',
+		imageSub: 'PNG · mandala e tabela',
 		text: 'Texto para IA',
 		textSub: '.txt · mapa e prompt'
 	},

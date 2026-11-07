@@ -153,7 +153,7 @@ const uk: Messages = {
 	},
 	download: {
 		image: 'Зображення',
-		imageSub: 'JPG · коло й таблиця',
+		imageSub: 'PNG · коло й таблиця',
 		text: 'Текст для ШІ',
 		textSub: '.txt · карта й запит'
 	},
