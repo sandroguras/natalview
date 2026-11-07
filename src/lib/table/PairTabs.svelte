@@ -4,6 +4,8 @@
 	import type { Chart } from '$lib/astro/types';
 	import type { PairLabels } from '$lib/content/pair';
 	import { i18n } from '$lib/i18n/locale.svelte';
+	import { tableClock, totalDuration } from '$lib/wheel/timeline';
+	import { untrack } from 'svelte';
 	import ChartTable from './ChartTable.svelte';
 	import CrossHalves from './CrossHalves.svelte';
 
@@ -24,6 +26,35 @@
 		{ key: 'a' as const, sign: signA, label: labels.a },
 		{ key: 'b' as const, sign: signB, label: labels.b }
 	]);
+
+	/**
+	 * A person's table builds row by row on the same clock as the single chart's table, each time it is shown,
+	 * instead of every row playing its entrance at once. Shown complete with reduced motion.
+	 */
+	let t = $state(Infinity);
+	let raf = 0;
+	function play(c: Chart) {
+		cancelAnimationFrame(raf);
+		if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+			t = Infinity;
+			return;
+		}
+		const total = totalDuration(c.points.length, c.aspects.length);
+		const start = performance.now();
+		t = 0;
+		const step = (now: number) => {
+			t = tableClock(now - start);
+			if (t < total) raf = requestAnimationFrame(step);
+			else t = Infinity;
+		};
+		raf = requestAnimationFrame(step);
+	}
+	$effect(() => {
+		if (current === 'cross') return;
+		const c = current === 'a' ? a : b;
+		untrack(() => play(c));
+		return () => cancelAnimationFrame(raf);
+	});
 
 	function pick(key: 'cross' | 'a' | 'b') {
 		if (key === 'cross') view = 'cross';
@@ -66,7 +97,7 @@
 	{:else}
 		{@const c = current === 'a' ? a : b}
 		<p class="meta">{m.pair.chartDataOf(current === 'a' ? labels.a : labels.b)} · {m.table.counts(c.points.length, c.aspects.length)}</p>
-		<ChartTable chart={c} t={Infinity} />
+		<ChartTable chart={c} {t} />
 	{/if}
 </div>
 
