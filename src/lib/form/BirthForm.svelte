@@ -62,17 +62,13 @@
 		<DateField bind:value={value.date} onchange={() => { value.overlap = undefined; value.offsetOverrideMinutes = undefined; }} />
 		<div class="field">
 			<label for="time">{msg.form.time}</label>
-			<div class="clock-box">
-				<input
-					id="time"
-					type="time"
-					disabled={value.time === null}
-					value={value.time ?? remembered}
-					oninput={(e) => { value.time = e.currentTarget.value; value.overlap = undefined; }}
-				/>
-				<!-- Our own clock, drawn like the date field's calendar: iOS shows none, Chrome's own is hidden under it. -->
-				<svg class="clock" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></svg>
-			</div>
+			<input
+				id="time"
+				type="time"
+				disabled={value.time === null}
+				value={value.time ?? remembered}
+				oninput={(e) => { value.time = e.currentTarget.value; value.overlap = undefined; }}
+			/>
 		</div>
 	</div>
 	{#if future}<p class="note err" role="alert">{msg.form.future}</p>{/if}
@@ -165,12 +161,7 @@
 	input:focus, select:focus { border-color: var(--metal); }
 	input:disabled { opacity: 0.4; }
 	/* The native time field is taller than a text field (clock icon); pin it to the date field's height. */
-	#time { box-sizing: border-box; height: 2.375rem; padding-right: 2rem; }
-	/* The clock sits where the calendar sits in the date field; Chrome's own picker button stays clickable over it. */
-	.clock-box { position: relative; }
-	.clock { position: absolute; right: 0.3125rem; top: 50%; transform: translateY(-50%); width: 1.125rem; height: 1.125rem; fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
-	.clock-box:has(input:disabled) .clock { opacity: 0.4; }
-	#time::-webkit-calendar-picker-indicator { position: absolute; right: 0; top: 0; width: 1.75rem; height: 100%; margin: 0; padding: 0; opacity: 0; cursor: pointer; }
+	#time { box-sizing: border-box; height: 2.375rem; }
 	.check { display: flex; align-items: center; gap: 0.5rem; text-transform: none; letter-spacing: 0; font: 400 0.8125rem var(--sans); color: var(--dim); margin: 0; }
 	.when { align-items: start; }
 	.when .field { margin-bottom: 0.25rem; }
@@ -196,8 +187,7 @@
 	/* Touch: 44px targets and 16px text in fields (iOS zooms into smaller ones). */
 	@media (pointer: coarse) {
 		input, select { font-size: 1rem; min-height: 2.75rem; }
-		#time { height: 2.75rem; padding-right: 2.75rem; }
-		#time::-webkit-calendar-picker-indicator { width: 2.75rem; }
+		#time { height: 2.75rem; }
 		.check { min-height: 2.75rem; font-size: 0.875rem; gap: 0.625rem; }
 		.check input { width: 1.25rem; height: 1.25rem; min-height: 0; margin: 0; }
 		.unknown { margin: 0.5rem 0 1rem; }
@@ -208,10 +198,10 @@
 	/* iOS Safari draws the time field as a centred button that ignores the height above, so its line sat
 	   lower than the date's. A plain field instead: text on the left, centred in the same height. */
 	@supports (-webkit-touch-callout: none) {
-		#time { -webkit-appearance: none; appearance: none; display: block; text-align: left; padding: 0 2rem 0 0; line-height: calc(2.375rem - 1px); }
+		#time { -webkit-appearance: none; appearance: none; display: block; text-align: left; padding: 0; line-height: calc(2.375rem - 1px); }
 		#time::-webkit-date-and-time-value { text-align: left; margin: 0; }
 		@media (pointer: coarse) {
-			#time { line-height: calc(2.75rem - 1px); padding-right: 2.75rem; }
+			#time { line-height: calc(2.75rem - 1px); }
 		}
 	}
 </style>
