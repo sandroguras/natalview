@@ -113,9 +113,12 @@ const it: Messages = {
 		imageError: 'Impossibile creare l’immagine. Prova invece il file di testo.'
 	},
 	buttons: {
-		copyAi: 'Copia per ChatGPT',
-		copyAiSub: 'tema + prompt pronto',
+		askAi: 'Chiedi a ChatGPT',
+		askAiSub: 'si apre con il tuo tema e un prompt pronto',
 		copiedAi: 'Copiato. Incollalo nella chat della tua IA',
+		aiOr: 'oppure',
+		copyText: 'Copia il testo',
+		aiPaste: 'Testo copiato: se la chat è vuota, incollalo',
 		download: 'Scarica',
 		preparingImage: 'Preparo l’immagine…',
 		share: 'Condividi',
@@ -150,7 +153,7 @@ const it: Messages = {
 	deep: {
 		title: 'Lettura profonda',
 		body: 'In arrivo. Stiamo verificando se interessa. Non ti è stato addebitato nulla.',
-		hint: 'Nel frattempo, “Copia per ChatGPT” dà alla tua IA tutto ciò che serve per una lettura completa.'
+		hint: 'Nel frattempo, “Chiedi a ChatGPT” dà alla tua IA tutto ciò che serve per una lettura completa.'
 	},
 	headings: {
 		chartData: 'Dati del tema',

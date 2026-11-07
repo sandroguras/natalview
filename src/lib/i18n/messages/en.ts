@@ -106,9 +106,12 @@ const en = {
 		imageError: "Couldn't create the image. Try the text file instead."
 	},
 	buttons: {
-		copyAi: 'Copy for ChatGPT',
-		copyAiSub: 'chart + ready-made prompt',
+		askAi: 'Ask ChatGPT',
+		askAiSub: 'opens with your chart and a ready-made prompt',
 		copiedAi: 'Copied. Paste it into your AI chat',
+		aiOr: 'or',
+		copyText: 'Copy text',
+		aiPaste: 'Text copied too: if the chat is empty, paste it there',
 		download: 'Download',
 		preparingImage: 'Preparing image…',
 		share: 'Share',
@@ -144,7 +147,7 @@ const en = {
 	deep: {
 		title: 'Deep reading',
 		body: "Coming soon. We're checking if people want this. Nothing was charged.",
-		hint: 'Meanwhile, “Copy for ChatGPT” gives your own AI everything it needs for a full reading.'
+		hint: 'Meanwhile, “Ask ChatGPT” gives your own AI everything it needs for a full reading.'
 	},
 	headings: {
 		chartData: 'Chart data',

@@ -109,9 +109,12 @@ const tr: Messages = {
 		imageError: 'Görsel oluşturulamadı. Bunun yerine metin dosyasını dene.'
 	},
 	buttons: {
-		copyAi: 'ChatGPT için kopyala',
-		copyAiSub: 'harita + hazır istem',
+		askAi: 'ChatGPT’ye sor',
+		askAiSub: 'haritan ve hazır istemle açılır',
 		copiedAi: 'Kopyalandı. Yapay zekâ sohbetine yapıştır',
+		aiOr: 'ya da',
+		copyText: 'Metni kopyala',
+		aiPaste: 'Metin kopyalandı: sohbet boşsa oraya yapıştır',
 		download: 'İndir',
 		preparingImage: 'Görsel hazırlanıyor…',
 		share: 'Paylaş',
@@ -146,7 +149,7 @@ const tr: Messages = {
 	deep: {
 		title: 'Derin yorum',
 		body: 'Çok yakında. İnsanların bunu isteyip istemediğine bakıyoruz. Senden hiçbir ücret alınmadı.',
-		hint: 'Bu arada “ChatGPT için kopyala”, kendi yapay zekâna eksiksiz bir yorum için gereken her şeyi verir.'
+		hint: 'Bu arada “ChatGPT’ye sor”, kendi yapay zekâna eksiksiz bir yorum için gereken her şeyi verir.'
 	},
 	headings: {
 		chartData: 'Harita verileri',
