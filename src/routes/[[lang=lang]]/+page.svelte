@@ -207,7 +207,9 @@
 			})
 			.catch(() => {});
 
-		if (window.innerWidth <= 860 && !instant) stage?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+		// Phones: back to the very top, not to the wheel's edge. On an iPhone the page runs under the status bar,
+		// so a wheel scrolled flush to the top was clipped by the notch; the header above it keeps that room.
+		if (window.innerWidth <= 860 && !instant) window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
 		const total = totalDuration(chart.points.length, chart.aspects.length);
 		if (reduced || instant) {
 			finish();
@@ -349,7 +351,7 @@
 	/* The first screen fills the window: wheel and panel centred, the footer (or the table) below. */
 	.hero { flex: 1 0 auto; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(20rem, 1fr); gap: clamp(1.75rem, 3vw, 3.5rem); align-items: center; width: 100%; max-width: 100rem; min-height: calc(100svh - 4rem); margin: 0 auto; padding: 0.5rem 1.75rem 1.125rem; }
 	:global(body:not(:has(.data))) .hero { min-height: 0; }
-	.stage { position: relative; display: flex; flex-direction: column; align-items: center; scroll-margin-top: 0.5rem; }
+	.stage { position: relative; display: flex; flex-direction: column; align-items: center; }
 	.stage :global(svg) { position: relative; max-width: min(80svh, 56.25rem); }
 	.wheel-box { position: relative; width: 100%; max-width: min(80svh, 56.25rem); }
 	h1 { font: 400 clamp(2.375rem, 4.6vw, 3.625rem)/1.02 var(--serif); margin: 0 0 0.875rem; letter-spacing: -0.01em; }
