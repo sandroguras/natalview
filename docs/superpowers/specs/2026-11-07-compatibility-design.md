@@ -1,6 +1,6 @@
 # Compatibility of two charts (synastry), first version
 
-Status: design, 2026-11-07. The scope (what is in, what is not) was agreed with the owner before launch; the decisions inside it are marked "my call" with the reason, and the few the owner has to answer are at the end.
+Status: design, 2026-11-07, revised the same day with the owner's answers (see "Owner's decisions" at the end; they override anything above them). Decisions not taken by the owner are marked "my call" with the reason.
 
 ## Why
 
@@ -19,14 +19,12 @@ It is also the best free growth channel we have. A chart is personal; a pair is 
 
 ## Non-goals (now)
 
-- A bi-wheel (two charts on one wheel).
-- A pair image for social networks (no picture in the pair's Share, no Download image in pair view).
+- A bi-wheel (two charts on one wheel). The pair picture shows two wheels side by side, not one on top of the other.
 - A paid deep reading of the pair.
 - Composite and Davison charts.
 - Written interpretations of each cross-aspect (a text library in 13 languages is a content project of its own; the AI hand-off does this job for now).
-- A compatibility score or percentage (my call, see "The summary"; the owner may overrule, see open questions).
 - House overlays shown on the page (whose planet falls in whose house). They go into the AI text only.
-- Names of the two people. They are "A" and "B" on the page and "Person A" / "Person B" in the AI text, as the first spec already decided for the AI text.
+- Names of the two people. They are named by their Sun signs (see "Owner's decisions").
 - More than two people; minor aspects; saving pairs or any history.
 
 ## How it behaves
@@ -101,7 +99,7 @@ No server, no LLM, and no aspect texts: so the summary is what we can say honest
   - Friendship: Sun, Moon, Mercury, Venus, Jupiter.
   - Work: Sun, Mercury, Mars, Jupiter, Saturn, MC.
   A contact counts if either side is a key body. If fewer than three qualify, the closest overall fill the rest.
-- **No score, no "92% compatible"** (my call: a number pretends to a precision astrology does not have, contradicts the prompt's "a tool for self-reflection, not fate", and a low score sent to a partner hurts; the owner may overrule).
+- The percentage: see "Owner's decisions", 1.
 - No per-person placement blurbs in pair view: each chart's own summary is one switch away on the single chart.
 
 In every language this is two message functions (counts; the closest list) plus the existing sign, body and aspect names. New module `src/lib/content/pair.ts`, `pairSummary(...)`, tested like `chartSummary`.
@@ -164,6 +162,8 @@ A Moon conjunction B ASC (1°55', approximate)
 - A pair opened from a link appears complete at once, without the build animation, as a shared chart does today. The address keeps the pair fragment while pair view is on screen, so a reload brings it back; the language switcher carries it (`onScreen.fragment` holds the pair fragment).
 - In `src/lib/share/short.ts`: `encodePair`, `parsePair`, `pairFragment(shareA, shareB)`; `chartUrl` as today. No pair form of the old base64 links.
 
+**The Share drawer in pair view:** replaced by "Owner's decisions", 3 (the single chart's drawer with the pair picture). The original text-only design is kept below for the record.
+
 **The Share drawer in pair view** (my call: text and link only, sent to a person, not a feed):
 - **Telegram, WhatsApp, More apps** (the system share sheet) and **Copy link**. No Instagram (no pair image), and **no X, Threads, Facebook or Reddit**: the link carries a second person's birth data, and posting it to a public feed needs their consent, which we cannot check. The owner may want the feeds back for growth; see open questions.
 - The post text in the sender's language: "Our charts side by side: Sun in <sign> and Sun in <sign>. Open both:" plus the link (new `pair.post`).
@@ -195,9 +195,49 @@ A Moon conjunction B ASC (1°55', approximate)
 - Whether the A | B switch sits above the wheel or under the cast strip.
 - Checking that `~` survives link detection in Telegram, WhatsApp, iMessage and Gmail. If any of them cuts the link at `~`, pick another separator before release (nothing is shipped yet, so it is free to change).
 
-## Open questions for the owner
+## Owner's decisions (2026-11-07)
 
-1. **A score.** No percentage or "compatibility score" in v1 (my default, reasons above). Do you want one anyway, for sharing?
-2. **Names.** The two people are "A" and "B". Do you want an optional first name or initial for each? It would show on the page and travel in the link (never in the AI text).
-3. **Public feeds.** The pair Share offers only Telegram, WhatsApp, the system sheet and Copy link, because of the second person's data. Keep it that way, or add X, Threads, Facebook, Reddit?
-4. **The $3 button's label** says "Deep reading, year ahead, compatibility". With compatibility now free, drop "compatibility" from it in all 13 languages? (It changes the fake-door test's wording.)
+These replace what the sections above say on the same points.
+
+### 1. A compatibility percentage, as a test
+
+The pair view and the pair picture show one number, "Compatibility 78%" (my call: one overall number, not one per topic, so the picture people send does not depend on a select they may not have touched). It is a test: if it hurts more than it helps, it goes.
+
+New module `src/lib/astro/score.ts`, `compatibilityScore(cross: CrossAspect[]): number`, pure and tested. My call on the formula, tunable in one place:
+
+- **Value of a contact:** trine or sextile +1; square or opposition -1; conjunction +0.5, or -0.5 when either body is Mars, Saturn or Pluto.
+- **Weight of a body:** Sun, Moon, Venus, Mars, ASC 2; Mercury, Jupiter, Saturn, MC 1; Uranus, Neptune, Pluto, Node 0.5. A contact weighs the mean of its two bodies, halved when it is `approx`.
+- **Tightness:** `0.25 + 0.75 × (1 - orb / limit)`, so an exact contact counts four times a contact at the edge of its orb.
+- **Harmony** `h = (Σ value·weight·tightness / Σ weight·tightness + 1) / 2` (0 to 1; 0.5 with no contacts). **Intensity** `i = min(1, Σ weight·tightness / 10)`.
+- **Score** `round(40 + 45·h + 13·i)`: from 40 to 98. No pair scores below 40 (my call: a "12%" sent to a partner hurts and says nothing astrology can stand behind) and none reaches 100.
+- Tests pin: a pair of only tight trines between personal bodies scores in the 90s; only tight squares scores in the 40s; no contacts scores 63 (`40 + 22.5`, rounded half up); `approx` contacts weigh half; the result is always an integer from 40 to 98.
+
+The summary's first sentence becomes "Compatibility 78%: 23 aspects between your charts, 9 harmonious, 8 tense, 6 conjunctions."; the closest-contacts sentence stays as specified.
+
+### 2. People are named by their Sun signs
+
+No names and no bare "A" / "B" on screen: each person is shown by their Sun sign, the pair as "Gemini and Virgo" ("Близнецы и Дева"). The switch above the wheel, the Big Three column heads, the cross table's column heads and the picture use the sign glyph and name. If both Suns share a sign, the labels become "Gemini 1" and "Gemini 2" (my call). Internally, in the link and in the AI text the two stay A and B; the AI text adds the sign: "Person A (Sun in Gemini)".
+
+The A and B chips keep their two quiet colours, now around the sign name.
+
+### 3. The pair picture: two wheels and both Big Threes
+
+The pair view gets the single chart's Download and Share, with a pair picture, built like the single one (`buildPairSvg` and `buildPairInstagramSvg` in `src/lib/export/pairImage.ts`, light colours, PNG at most 700 KB):
+
+- **Standard:** the title "Compatibility" and the pair ("Gemini and Virgo") in the top-left corner, the percentage large beside it; the two wheels side by side, each with its sign label; the Big Three of both as a two-column grid; the three closest contacts; the settings line and the footer with the site address.
+- **4:5 for Instagram:** title, pair and percentage; the two wheels; the Big Three grid. No contacts list.
+- **No dates, times or places on the pair picture** (my call: it would print a second person's birth data on a picture meant for feeds; the wheels show the charts anyway).
+
+**Share in pair view** is the single chart's drawer: the format (Standard or 4:5), every network, Copy link and Download image; each share hands over the picture and the pair link where the network takes one, exactly as `planShare` does for one chart. My call, as the owner did not choose: the same networks as a single chart, including public feeds, because the picture carries no birth data; the link does, so the drawer's note stays in the warning colour: "This link carries the birth data of two people." This replaces the text-only drawer and the `pair.post` text described above.
+
+### 4. The paid button loses "compatibility"
+
+The fake-door button now reads "Deep reading, year ahead" in all 13 languages (its `deep` texts and any title or analytics label that names compatibility). The owner will revisit its wording later, possibly for readings by real astrologers.
+
+### 5. A serious test before release
+
+Besides the unit tests listed under Constraints:
+- The cross-aspects of the test pair (23 Aug 1979 14:30 Kyiv and 3 Jun 1992 07:40 Lisbon) are checked by an independent computation in the test (plain angular differences of the two charts' longitudes), so the module can not agree with itself by construction.
+- English pair fixtures: the pair summary, the pair AI text and both pair pictures, recorded once and pinned like the single-chart ones.
+- A browser run at 375 px and on desktop, in both themes: the second form, the pair view, the switch, the cross table, Share and Download.
+- A Vercel preview for the owner's iPhone before "Merge and deploy".
