@@ -230,7 +230,7 @@ const pl: Messages = {
 	pair: {
 		add: 'Zgodność: dodaj drugą osobę',
 		secondTitle: 'Druga osoba',
-		secondLocal: 'Jej horoskop liczy się w twojej przeglądarce. Nic nie jest zapisywane ani wysyłane.',
+		secondLocal: 'Horoskop drugiej osoby jest obliczany w twojej przeglądarce. Nic nie jest zapisywane ani wysyłane.',
 		sameSettings: (s: string) => `Te same ustawienia co w pierwszym horoskopie: ${s}`,
 		show: 'Pokaż zgodność',
 		cancel: 'Anuluj',

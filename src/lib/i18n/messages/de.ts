@@ -231,7 +231,7 @@ const de: Messages = {
 	pair: {
 		add: 'Kompatibilität: zweite Person hinzufügen',
 		secondTitle: 'Zweite Person',
-		secondLocal: 'Ihr Horoskop wird in deinem Browser berechnet. Nichts wird gespeichert oder gesendet.',
+		secondLocal: 'Das Horoskop der zweiten Person wird in deinem Browser berechnet. Nichts wird gespeichert oder gesendet.',
 		sameSettings: (s: string) => `Dieselben Einstellungen wie beim ersten Horoskop: ${s}`,
 		show: 'Kompatibilität anzeigen',
 		cancel: 'Abbrechen',
