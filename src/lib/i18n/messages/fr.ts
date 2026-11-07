@@ -133,9 +133,12 @@ const fr: Messages = {
 		imageError: 'Impossible de créer l’image. Essayez plutôt le fichier texte.'
 	},
 	buttons: {
-		copyAi: 'Copier pour ChatGPT',
-		copyAiSub: 'thème + prompt prêt à l’emploi',
+		askAi: 'Demander à ChatGPT',
+		askAiSub: (topic: string) => `thème + prompt prêt à l’emploi : ${topic}`,
 		copiedAi: 'Copié. Collez-le dans le chat de votre IA',
+		aiOr: 'ou',
+		copyText: 'Copier le texte',
+		aiPaste: 'Texte copié : si le chat est vide, collez-le',
 		download: 'Télécharger',
 		preparingImage: 'Préparation de l’image…',
 		share: 'Partager',
@@ -170,7 +173,7 @@ const fr: Messages = {
 	deep: {
 		title: 'Lecture approfondie',
 		body: 'Bientôt disponible. Nous vérifions d’abord si cela intéresse. Rien n’a été débité.',
-		hint: 'En attendant, « Copier pour ChatGPT » donne à votre IA tout ce qu’il lui faut pour une lecture complète.'
+		hint: 'En attendant, « Demander à ChatGPT » donne à votre IA tout ce qu’il lui faut pour une lecture complète.'
 	},
 	headings: {
 		chartData: 'Données du thème',

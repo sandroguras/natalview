@@ -3,6 +3,7 @@ import { track as vercelTrack } from '@vercel/analytics';
 export type AnalyticsEvent =
 	| 'cast'
 	| 'copy_ai'
+	| 'ask_ai'
 	| 'download_txt'
 	| 'download_png'
 	| 'share_link'

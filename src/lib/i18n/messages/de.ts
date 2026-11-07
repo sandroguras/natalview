@@ -121,9 +121,12 @@ const de: Messages = {
 		imageError: 'Das Bild konnte nicht erstellt werden. Versuch es stattdessen mit der Textdatei.'
 	},
 	buttons: {
-		copyAi: 'Für ChatGPT kopieren',
-		copyAiSub: 'Horoskop + fertiger Prompt',
+		askAi: 'ChatGPT fragen',
+		askAiSub: (topic: string) => `Horoskop + fertiger Prompt: ${topic}`,
 		copiedAi: 'Kopiert. Füg es in deinen KI-Chat ein',
+		aiOr: 'oder',
+		copyText: 'Text kopieren',
+		aiPaste: 'Text kopiert: Ist der Chat leer, füg ihn dort ein',
 		download: 'Herunterladen',
 		preparingImage: 'Bild wird erstellt…',
 		share: 'Teilen',
@@ -158,7 +161,7 @@ const de: Messages = {
 	deep: {
 		title: 'Tiefe Deutung',
 		body: 'Kommt bald. Wir prüfen gerade, ob sich Menschen das wünschen. Es wurde nichts abgebucht.',
-		hint: 'Bis dahin gibt „Für ChatGPT kopieren“ deiner eigenen KI alles, was sie für eine vollständige Deutung braucht.'
+		hint: 'Bis dahin gibt „ChatGPT fragen“ deiner eigenen KI alles, was sie für eine vollständige Deutung braucht.'
 	},
 	headings: {
 		chartData: 'Horoskopdaten',

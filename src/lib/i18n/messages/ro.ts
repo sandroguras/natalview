@@ -116,9 +116,12 @@ const ro: Messages = {
 		imageError: 'Nu am putut crea imaginea. Încearcă fișierul text.'
 	},
 	buttons: {
-		copyAi: 'Copiază pentru ChatGPT',
-		copyAiSub: 'hartă + prompt gata făcut',
+		askAi: 'Întreabă ChatGPT',
+		askAiSub: (topic: string) => `hartă + prompt gata făcut: ${topic}`,
 		copiedAi: 'Copiat. Lipește-l în chatul cu AI',
+		aiOr: 'sau',
+		copyText: 'Copiază textul',
+		aiPaste: 'Textul e și copiat: dacă chatul e gol, lipește-l',
 		download: 'Descarcă',
 		preparingImage: 'Pregătesc imaginea…',
 		share: 'Distribuie',
@@ -153,7 +156,7 @@ const ro: Messages = {
 	deep: {
 		title: 'Interpretare amplă',
 		body: 'În curând. Verificăm dacă oamenii își doresc asta. Nu ți s-a perceput nicio plată.',
-		hint: 'Până atunci, „Copiază pentru ChatGPT” îi dă asistentului tău AI tot ce îi trebuie pentru o interpretare completă.'
+		hint: 'Până atunci, „Întreabă ChatGPT” îi dă asistentului tău AI tot ce îi trebuie pentru o interpretare completă.'
 	},
 	headings: {
 		chartData: 'Datele hărții',
