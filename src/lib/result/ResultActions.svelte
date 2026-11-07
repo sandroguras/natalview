@@ -12,7 +12,7 @@
 		DEFAULT_CHOICE, SHARE_TARGETS, planShare, shareEnv, shareMode, toggleChoice,
 		type Format, type ShareChoice, type ShareEnv, type ShareTarget
 	} from '$lib/share/sharePlan';
-	import { copyText } from '$lib/ui/clipboard';
+	import { copyImage, copyText, toPng } from '$lib/ui/clipboard';
 	import { siFacebook, siInstagram, siReddit, siTelegram, siThreads, siWhatsapp, siX } from 'simple-icons';
 	import { tick, untrack } from 'svelte';
 	import { slide } from 'svelte/transition';
@@ -181,8 +181,11 @@
 	 * awaited before those calls.
 	 */
 
+	/** What to press to paste, in the note after a picture is copied. */
+	const pasteKeys = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent) ? '⌘V' : 'Ctrl+V';
+
 	/** One network icon: see planShare for what it does on this device with these ticks. */
-	function shareTo(target: ShareTarget) {
+	async function shareTo(target: ShareTarget) {
 		const action = planShare(target, choice, mode, shareUrl, text);
 		if (action.kind === 'disabled') return showNote(msg.share.instagramNeedsImage);
 		if (action.kind === 'compose') {
@@ -190,15 +193,24 @@
 			window.open(action.url, '_blank', 'noopener');
 			return;
 		}
+		// Synchronous up to here on purpose: the phone's share sheet opens only right in the tap.
 		if (action.kind === 'sheet') return openSheet(action.picture, action.withText, target);
 		const file = pictures?.[action.picture];
 		if (!file) return;
 		track('share_image', shareProps(target));
-		// Copy before opening the tab: the clipboard is refused once the page has lost focus.
-		if (action.copyText) copyText(`${text} ${shareUrl}`).then((ok) => ok || showNote(msg.share.savedDrop));
+		// The clipboard first, the new tab after: a tab opened at once takes the focus, and the browser then
+		// silently refuses to copy. The tap still counts for opening the tab a moment later.
+		if (action.kind === 'paste') {
+			const copied = await copyImage(toPng(file));
+			if (!copied) downloadBlob(file.name, file);
+			window.open(action.open, '_blank', 'noopener');
+			showNote(copied ? msg.share.pasteNote(pasteKeys) : msg.share.savedDrop);
+			return;
+		}
+		const textCopied = action.copyText && (await copyText(`${text} ${shareUrl}`));
 		downloadBlob(file.name, file);
 		window.open(action.open, '_blank', 'noopener');
-		showNote(msg.share[action.note]);
+		showNote(textCopied ? msg.share.savedCopied : msg.share.savedDrop);
 	}
 	/** The system share sheet with the picture and, when ticked, the text and link. */
 	function openSheet(picture: Format | null, withText: boolean, target: ShareTarget) {
@@ -211,10 +223,10 @@
 		if (withText) Object.assign(data, { text, url: shareUrl });
 		track('share_image', shareProps(target));
 		try {
-			navigator.share(data).then(
-				() => (openMenu = null),
-				() => {} // Closed by the visitor, or not allowed here: the menu stays for another try.
-			);
+			// The menu stays open after a share: people send the chart to several chats one after another.
+			navigator.share(data).catch(() => {
+				// Closed by the visitor, or not allowed here: nothing to do.
+			});
 		} catch {
 			// Refused at once (unsupported data): nothing to do.
 		}
@@ -342,7 +354,15 @@
 		</div>
 		{#if choice.image}
 			<!-- Always one line, so the drawer keeps its height: what will happen, or that the picture is coming. -->
-			<p class="hint">{waiting ? msg.buttons.preparingImage : mode === 'sheet' ? msg.share.sheetHint : msg.share.desktopHint}</p>
+			{#if waiting}
+				<p class="hint">{msg.buttons.preparingImage}</p>
+			{:else if mode === 'sheet'}
+				<p class="hint">{msg.share.sheetHint}</p>
+			{:else}
+				<!-- Says what to do after the tap: paste. The keys drawn as a key, so they read as keys. -->
+				{@const [before, after = ''] = msg.share.desktopHint(pasteKeys).split(pasteKeys)}
+				<p class="hint">{before}<kbd>{pasteKeys}</kbd>{after}</p>
+			{/if}
 		{/if}
 		<div class="links">
 			<button class="copy" onclick={copyLink}>
@@ -406,6 +426,7 @@
 	.drawer .net:disabled, .drawer .net[aria-disabled='true'] { opacity: 0.4; cursor: default; }
 	.drawer .net:disabled:hover, .drawer .net[aria-disabled='true']:hover { border-color: var(--line); background: none; }
 	.hint { margin: 0.375rem 0.75rem 0; font-size: 0.75rem; line-height: 1.4; color: var(--dim); }
+	.hint kbd { display: inline-block; padding: 0 0.3125rem; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 0.25rem; font: 600 0.6875rem/1.45 var(--sans); color: var(--ink); }
 	.drawer .copy:disabled { opacity: 0.5; cursor: default; }
 	.links { display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0.375rem 0.375rem 0; }
 	.drawer .copy { display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 0.75rem; font-weight: 600; }

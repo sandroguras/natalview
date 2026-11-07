@@ -16,3 +16,27 @@ export async function copyText(text: string): Promise<boolean> {
 		return ok;
 	}
 }
+
+/** A picture as PNG: the one image type every browser's clipboard takes. */
+export async function toPng(blob: Blob): Promise<Blob> {
+	const bitmap = await createImageBitmap(blob);
+	const canvas = document.createElement('canvas');
+	canvas.width = bitmap.width;
+	canvas.height = bitmap.height;
+	canvas.getContext('2d')!.drawImage(bitmap, 0, 0);
+	return new Promise((resolve, reject) => canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('PNG encoding failed'))), 'image/png'));
+}
+
+/**
+ * Puts a picture on the clipboard, to paste into a post. Call it right in the tap, before anything else
+ * (Safari wants the call there; the PNG may still be on its way). False where a browser can't.
+ */
+export async function copyImage(png: Promise<Blob>): Promise<boolean> {
+	try {
+		if (typeof ClipboardItem === 'undefined' || !navigator.clipboard?.write) return false;
+		await navigator.clipboard.write([new ClipboardItem({ 'image/png': png })]);
+		return true;
+	} catch {
+		return false;
+	}
+}

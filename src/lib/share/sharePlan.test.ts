@@ -56,17 +56,25 @@ describe('planShare on a phone', () => {
 });
 
 describe('planShare on a computer', () => {
-	it('downloads the picture and opens a page where it can be dropped into a post', () => {
-		expect(planShare('reddit', img, 'desktop', URL_, TEXT)).toEqual({ kind: 'download', picture: 'tall', copyText: false, open: REDDIT_SUBMIT, note: 'savedDrop' });
+	it('copies the picture to paste into the post and opens the network, without downloading', () => {
+		expect(planShare('reddit', img, 'desktop', URL_, TEXT)).toEqual({ kind: 'paste', picture: 'tall', open: REDDIT_SUBMIT });
 		expect(REDDIT_SUBMIT).toBe('https://www.reddit.com/submit?type=IMAGE');
-		for (const t of ['telegram', 'whatsapp', 'facebook', 'instagram', 'x', 'threads'] as const)
-			expect(planShare(t, img, 'desktop', URL_, TEXT)).toMatchObject({ kind: 'download', open: DESKTOP_PAGES[t], note: 'savedDrop' });
-		expect(planShare('instagram', img, 'desktop', URL_, TEXT)).toMatchObject({ picture: 'instagram' });
+		for (const t of ['telegram', 'whatsapp', 'facebook', 'x', 'threads'] as const)
+			expect(planShare(t, img, 'desktop', URL_, TEXT)).toEqual({ kind: 'paste', picture: 'tall', open: DESKTOP_PAGES[t] });
+		expect(planShare('x', { ...img, format: 'instagram' }, 'desktop', URL_, TEXT)).toMatchObject({ picture: 'instagram' });
 	});
-	it('with the text ticked, X and Threads carry it in their link; the others get it copied', () => {
-		expect(planShare('x', both, 'desktop', URL_, TEXT)).toMatchObject({ open: networkUrl('x', URL_, TEXT), copyText: false, note: 'savedDrop' });
-		expect(planShare('threads', both, 'desktop', URL_, TEXT)).toMatchObject({ open: networkUrl('threads', URL_, TEXT), copyText: false });
-		expect(planShare('telegram', both, 'desktop', URL_, TEXT)).toMatchObject({ open: DESKTOP_PAGES.telegram, copyText: true, note: 'savedCopied' });
+	it('with the text ticked, the text travels in the network link while the picture is in the clipboard', () => {
+		for (const t of ['telegram', 'whatsapp', 'x', 'threads'] as const)
+			expect(planShare(t, both, 'desktop', URL_, TEXT)).toEqual({ kind: 'paste', picture: 'tall', open: networkUrl(t, URL_, TEXT) });
+		const reddit = new URL((planShare('reddit', both, 'desktop', URL_, TEXT) as { open: string }).open);
+		expect(reddit.searchParams.get('type')).toBe('IMAGE');
+		expect(reddit.searchParams.get('title')).toBe(`${TEXT} ${URL_}`);
+		// Facebook takes no text from a link: the picture is pasted, the text has its own Copy button.
+		expect(planShare('facebook', both, 'desktop', URL_, TEXT)).toEqual({ kind: 'paste', picture: 'tall', open: DESKTOP_PAGES.facebook });
+	});
+	it('Instagram on a computer takes no pasted picture: the 4:5 one is downloaded, the text copied', () => {
+		expect(planShare('instagram', img, 'desktop', URL_, TEXT)).toEqual({ kind: 'download', picture: 'instagram', copyText: false, open: DESKTOP_PAGES.instagram });
+		expect(planShare('instagram', both, 'desktop', URL_, TEXT)).toMatchObject({ kind: 'download', copyText: true });
 	});
 	it('with text only, opens the network’s share page filled in', () => {
 		expect(planShare('whatsapp', txt, 'desktop', URL_, TEXT)).toEqual({ kind: 'compose', url: networkUrl('whatsapp', URL_, TEXT) });
