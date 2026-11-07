@@ -223,10 +223,10 @@
 		if (withText) Object.assign(data, { text, url: shareUrl });
 		track('share_image', shareProps(target));
 		try {
-			navigator.share(data).then(
-				() => (openMenu = null),
-				() => {} // Closed by the visitor, or not allowed here: the menu stays for another try.
-			);
+			// The menu stays open after a share: people send the chart to several chats one after another.
+			navigator.share(data).catch(() => {
+				// Closed by the visitor, or not allowed here: nothing to do.
+			});
 		} catch {
 			// Refused at once (unsupported data): nothing to do.
 		}
