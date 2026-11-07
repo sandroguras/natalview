@@ -159,7 +159,7 @@ const ru: Messages = {
 		pasteNote: (keys: string) => `Картинка скопирована. Нажми ${keys} в окне поста`,
 		instagramNeedsImage: 'Отметь «Картинка», чтобы поделиться в Instagram',
 		sheetHint: 'Откроется меню телефона: выбери там нужное приложение',
-		desktopHint: 'Картинка скопируется, а сайт соцсети откроется в новой вкладке',
+		desktopHint: (keys: string) => `Картинка скопируется: в окне поста нажми ${keys}`,
 		formatLabel: 'Формат картинки',
 		formatTall: 'Обычная',
 		formatInstagram: '4:5 для Instagram',

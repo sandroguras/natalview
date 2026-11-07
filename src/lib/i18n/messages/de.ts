@@ -158,7 +158,7 @@ const de: Messages = {
 		pasteNote: (keys: string) => `Bild kopiert. Drück ${keys} im Beitrag`,
 		instagramNeedsImage: 'Hake „Bild“ an, um auf Instagram zu teilen',
 		sheetHint: 'Das Teilen-Menü des Handys öffnet sich: Wähl dort die App',
-		desktopHint: 'Das Bild wird kopiert und das Netzwerk öffnet sich in einem neuen Tab',
+		desktopHint: (keys: string) => `Das Bild wird kopiert: Drück im Beitrag ${keys}`,
 		formatLabel: 'Bildformat',
 		formatTall: 'Standard',
 		formatInstagram: '4:5 für Instagram',

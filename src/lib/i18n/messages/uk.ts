@@ -170,7 +170,7 @@ const uk: Messages = {
 		pasteNote: (keys: string) => `Зображення скопійовано. Натисни ${keys} у вікні допису`,
 		instagramNeedsImage: 'Познач «Зображення», щоб поділитися в Instagram',
 		sheetHint: 'Відкриється меню телефона: вибери там потрібний застосунок',
-		desktopHint: 'Зображення скопіюється, а сайт соцмережі відкриється в новій вкладці',
+		desktopHint: (keys: string) => `Зображення скопіюється: у вікні допису натисни ${keys}`,
 		formatLabel: 'Формат зображення',
 		formatTall: 'Звичайне',
 		formatInstagram: '4:5 для Instagram',

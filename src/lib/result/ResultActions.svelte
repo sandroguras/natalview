@@ -354,7 +354,15 @@
 		</div>
 		{#if choice.image}
 			<!-- Always one line, so the drawer keeps its height: what will happen, or that the picture is coming. -->
-			<p class="hint">{waiting ? msg.buttons.preparingImage : mode === 'sheet' ? msg.share.sheetHint : msg.share.desktopHint}</p>
+			{#if waiting}
+				<p class="hint">{msg.buttons.preparingImage}</p>
+			{:else if mode === 'sheet'}
+				<p class="hint">{msg.share.sheetHint}</p>
+			{:else}
+				<!-- Says what to do after the tap: paste. The keys drawn as a key, so they read as keys. -->
+				{@const [before, after = ''] = msg.share.desktopHint(pasteKeys).split(pasteKeys)}
+				<p class="hint">{before}<kbd>{pasteKeys}</kbd>{after}</p>
+			{/if}
 		{/if}
 		<div class="links">
 			<button class="copy" onclick={copyLink}>
@@ -418,6 +426,7 @@
 	.drawer .net:disabled, .drawer .net[aria-disabled='true'] { opacity: 0.4; cursor: default; }
 	.drawer .net:disabled:hover, .drawer .net[aria-disabled='true']:hover { border-color: var(--line); background: none; }
 	.hint { margin: 0.375rem 0.75rem 0; font-size: 0.75rem; line-height: 1.4; color: var(--dim); }
+	.hint kbd { display: inline-block; padding: 0 0.3125rem; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 0.25rem; font: 600 0.6875rem/1.45 var(--sans); color: var(--ink); }
 	.drawer .copy:disabled { opacity: 0.5; cursor: default; }
 	.links { display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0.375rem 0.375rem 0; }
 	.drawer .copy { display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 0.75rem; font-weight: 600; }

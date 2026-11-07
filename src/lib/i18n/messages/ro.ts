@@ -152,7 +152,7 @@ const ro: Messages = {
 		pasteNote: (keys: string) => `Imagine copiată. Apasă ${keys} în fereastra postării`,
 		instagramNeedsImage: 'Bifează „Imagine” ca să distribui pe Instagram',
 		sheetHint: 'Se deschide meniul telefonului: alege acolo aplicația',
-		desktopHint: 'Imaginea se copiază, iar rețeaua se deschide într-o filă nouă',
+		desktopHint: (keys: string) => `Imaginea se copiază: în fereastra postării apasă ${keys}`,
 		formatLabel: 'Formatul imaginii',
 		formatTall: 'Obișnuită',
 		formatInstagram: '4:5 pentru Instagram',

@@ -170,7 +170,7 @@ const fr: Messages = {
 		pasteNote: (keys: string) => `Image copiée. Appuyez sur ${keys} dans la publication`,
 		instagramNeedsImage: 'Cochez « Image » pour partager sur Instagram',
 		sheetHint: 'Le menu du téléphone s’ouvre : choisissez-y l’app',
-		desktopHint: 'L’image est copiée et le réseau s’ouvre dans un nouvel onglet',
+		desktopHint: (keys: string) => `L’image est copiée : dans la publication, appuyez sur ${keys}`,
 		formatLabel: 'Format de l’image',
 		formatTall: 'Standard',
 		formatInstagram: '4:5 pour Instagram',

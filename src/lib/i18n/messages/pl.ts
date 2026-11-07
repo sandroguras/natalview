@@ -153,7 +153,7 @@ const pl: Messages = {
 		pasteNote: (keys: string) => `Obraz skopiowany. Naciśnij ${keys} w oknie posta`,
 		instagramNeedsImage: 'Zaznacz „Obraz”, aby udostępnić na Instagramie',
 		sheetHint: 'Otworzy się menu telefonu: wybierz tam aplikację',
-		desktopHint: 'Obraz zostanie skopiowany, a serwis otworzy się w nowej karcie',
+		desktopHint: (keys: string) => `Obraz zostanie skopiowany: w oknie posta naciśnij ${keys}`,
 		formatLabel: 'Format obrazu',
 		formatTall: 'Zwykły',
 		formatInstagram: '4:5 na Instagram',

@@ -143,7 +143,7 @@ const en = {
 		pasteNote: (keys: string) => `Image copied. Press ${keys} in the post`,
 		instagramNeedsImage: 'Tick “Image” to share to Instagram',
 		sheetHint: 'Your phone’s share menu opens: pick the app there',
-		desktopHint: 'The image is copied and the site opens in a new tab',
+		desktopHint: (keys: string) => `The image is copied: press ${keys} in the post`,
 		formatLabel: 'Image format',
 		formatTall: 'Standard',
 		formatInstagram: '4:5 for Instagram',

@@ -142,7 +142,7 @@ const ja: Messages = {
 		pasteNote: (keys: string) => `画像をコピーしました。投稿画面で ${keys} を押してください`,
 		instagramNeedsImage: 'Instagram で共有するには「画像」にチェックを入れてください',
 		sheetHint: 'スマホの共有メニューが開きます。そこでアプリを選んでください',
-		desktopHint: '画像がコピーされ、SNSが新しいタブで開きます',
+		desktopHint: (keys: string) => `画像がコピーされます。投稿画面で ${keys} を押してください`,
 		formatLabel: '画像の形式',
 		formatTall: '標準',
 		formatInstagram: 'Instagram用 4:5',

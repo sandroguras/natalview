@@ -145,7 +145,7 @@ const tr: Messages = {
 		pasteNote: (keys: string) => `Görsel kopyalandı. Gönderide ${keys} tuşlarına bas`,
 		instagramNeedsImage: 'Instagram’da paylaşmak için “Görsel” seçeneğini işaretle',
 		sheetHint: 'Telefonun paylaşım menüsü açılır: uygulamayı orada seç',
-		desktopHint: 'Görsel kopyalanır, sosyal ağ yeni sekmede açılır',
+		desktopHint: (keys: string) => `Görsel kopyalanır: gönderide ${keys} tuşlarına bas`,
 		formatLabel: 'Görsel biçimi',
 		formatTall: 'Standart',
 		formatInstagram: 'Instagram için 4:5',

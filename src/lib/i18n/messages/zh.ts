@@ -142,7 +142,7 @@ const zh: Messages = {
 		pasteNote: (keys: string) => `图片已复制，在帖子里按 ${keys} 粘贴`,
 		instagramNeedsImage: '勾选“图片”才能分享到 Instagram',
 		sheetHint: '将打开手机的分享菜单：在那里选择应用',
-		desktopHint: '图片会被复制，社交网站会在新标签页中打开',
+		desktopHint: (keys: string) => `图片会被复制：在帖子里按 ${keys} 粘贴`,
 		formatLabel: '图片格式',
 		formatTall: '标准',
 		formatInstagram: 'Instagram 4:5',
