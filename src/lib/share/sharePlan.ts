@@ -1,11 +1,11 @@
-import { networkUrl } from './social';
+import { networkUrl, type NetworkId } from './social';
 
 /**
  * What the Share menu does, decided from the ticks and the device. Pure; the menu carries it out.
  *
- * On a phone every network sits in the system share sheet, so the menu has one Share button that opens it.
- * On a computer no browser passes a picture to a network, so the menu downloads it and opens the network's
- * new-post page, for the two networks where that page is useful: Reddit and X.
+ * The menu shows every network people look for (they recognise their network, not a generic button). On a
+ * phone a picture reaches an app only through the system share sheet; on a computer no browser passes a
+ * picture to a network, so it is downloaded and the network opened to drop it in. See planShare.
  */
 export type Format = 'tall' | 'instagram';
 export interface ShareChoice {
@@ -22,23 +22,31 @@ export interface ShareEnv {
 	touch: boolean;
 }
 export type ShareMode = 'sheet' | 'desktop';
-export type DesktopTarget = 'reddit' | 'x';
-export interface SheetPlan {
-	picture: Format | null;
-	withText: boolean;
-}
-export interface DesktopPlan {
-	/** The picture to download first, if any. */
-	picture: Format | null;
-	/** Copy the text and link too (Reddit's new-post page takes no text from a link). */
-	copyText: boolean;
-	open: string;
-	note: 'saved' | 'savedCopied' | null;
-}
+/** The icons in the Share menu: every network people look for, then the system's own list. */
+export type ShareTarget = 'instagram' | NetworkId | 'other';
+export const SHARE_TARGETS: ShareTarget[] = ['instagram', 'telegram', 'whatsapp', 'reddit', 'x', 'facebook', 'threads', 'other'];
+
+export type ShareAction =
+	/** The system share sheet (on a phone it lists every app): the picture and, when ticked, the text. */
+	| { kind: 'sheet'; picture: Format | null; withText: boolean }
+	/** The network's own share page or app, text and link filled in (Text only). */
+	| { kind: 'compose'; url: string }
+	/** A computer: download the picture, copy the text if it can't travel in the link, open the network. */
+	| { kind: 'download'; picture: Format; copyText: boolean; open: string; note: 'savedDrop' | 'savedCopied' }
+	| { kind: 'disabled'; reason: 'instagramNeedsImage' };
 
 /** Reddit's own new-post page: the visitor picks any community there (it lists theirs first). */
 export const REDDIT_SUBMIT = 'https://www.reddit.com/submit?type=IMAGE';
-export const X_EMPTY_POST = 'https://x.com/intent/post';
+/** On a computer, where each network's picture goes: a page with a box to drop it into. */
+export const DESKTOP_PAGES: Record<Exclude<ShareTarget, 'other'>, string> = {
+	instagram: 'https://www.instagram.com/',
+	telegram: 'https://web.telegram.org/',
+	whatsapp: 'https://web.whatsapp.com/',
+	reddit: REDDIT_SUBMIT,
+	x: 'https://x.com/intent/post',
+	facebook: 'https://www.facebook.com/',
+	threads: 'https://www.threads.com/intent/post'
+};
 
 export const DEFAULT_CHOICE: ShareChoice = { image: true, text: false, hide: false, format: 'tall' };
 
@@ -53,18 +61,24 @@ export function toggleChoice(c: ShareChoice, key: 'image' | 'text'): ShareChoice
 /** Desktop Safari and Chrome on Windows can share files too, but their sheets have no Reddit or Instagram. */
 export const shareMode = (env: ShareEnv): ShareMode => (env.fileSheet && env.touch ? 'sheet' : 'desktop');
 
-export function planSheet(choice: ShareChoice): SheetPlan {
-	return { picture: choice.image ? choice.format : null, withText: choice.text };
-}
-
-/** The chart link travels only when Text is ticked. */
-export function planDesktop(target: DesktopTarget, choice: ShareChoice, url: string, text: string): DesktopPlan {
-	const picture = choice.image ? choice.format : null;
-	if (target === 'x') {
-		return { picture, copyText: false, open: choice.text ? networkUrl('x', url, text) : X_EMPTY_POST, note: picture ? 'saved' : null };
+/**
+ * What one icon does. On a phone a picture can only reach an app through the system sheet, so every network
+ * opens it (the menu says so); Instagram always gets the 4:5 picture. With Text only the networks open their
+ * own app or page directly. On a computer the picture is downloaded and the network opened to drop it in.
+ * The chart link travels only when Text is ticked.
+ */
+export function planShare(target: ShareTarget, choice: ShareChoice, mode: ShareMode, url: string, text: string): ShareAction {
+	if (!choice.image) {
+		if (target === 'instagram') return { kind: 'disabled', reason: 'instagramNeedsImage' };
+		if (target === 'other') return { kind: 'sheet', picture: null, withText: true };
+		return { kind: 'compose', url: networkUrl(target, url, text) };
 	}
-	if (!picture) return { picture: null, copyText: false, open: networkUrl('reddit', url, text), note: null };
-	return { picture, copyText: choice.text, open: REDDIT_SUBMIT, note: choice.text ? 'savedCopied' : 'saved' };
+	const picture: Format = target === 'instagram' ? 'instagram' : choice.format;
+	if (mode === 'sheet' || target === 'other') return { kind: 'sheet', picture, withText: choice.text };
+	const inLink = choice.text && (target === 'x' || target === 'threads');
+	const open = inLink ? networkUrl(target as NetworkId, url, text) : DESKTOP_PAGES[target];
+	const copyText = choice.text && !inLink;
+	return { kind: 'download', picture, copyText, open, note: copyText ? 'savedCopied' : 'savedDrop' };
 }
 
 /** Browser only; safe to import during prerender, returns "no" answers there. */
