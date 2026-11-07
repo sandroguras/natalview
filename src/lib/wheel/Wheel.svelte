@@ -1,8 +1,9 @@
 <script lang="ts">
 	import { i18n } from '$lib/i18n/locale.svelte';
 	import { onMount } from 'svelte';
-	import { WHEEL_ASPECT_BODIES } from '$lib/astro/aspects';
-	import { BODY_GLYPHS, SIGN_GLYPHS, ASPECT_TONE, elementOf } from '$lib/astro/glyphs';
+	import { WHEEL_ASPECT_BODIES, orbLimit } from '$lib/astro/aspects';
+	import { aspectStroke, glyphSpots } from './aspectLines';
+	import { ASPECT_GLYPHS, BODY_GLYPHS, SIGN_GLYPHS, ASPECT_TONE, elementOf } from '$lib/astro/glyphs';
 	import { formatLon } from '$lib/astro/format';
 	import type { Chart } from '$lib/astro/types';
 	import { axisLabels, degreeArc, polar, spreadLabels } from './geometry';
@@ -103,16 +104,19 @@
 			};
 		});
 	});
-	const lines = $derived(
-		chart
-			? chart.aspects
-					.filter((a) => a.type !== 'conjunction' && WHEEL_ASPECT_BODIES.includes(a.a) && WHEEL_ASPECT_BODIES.includes(a.b))
-					.map((a) => {
-						const lon = (id: string) => chart!.points.find((p) => p.id === id)!.lon;
-						return { ids: [a.a, a.b] as string[], a: P(lon(a.a), 203), b: P(lon(a.b), 203), tone: ASPECT_TONE[a.type], width: a.orb < 1.5 ? 3 : a.orb < 3.5 ? 1.6 : 0.9 };
-					})
-			: []
-	);
+	const lines = $derived.by(() => {
+		if (!chart) return [];
+		const drawn = chart.aspects
+			.filter((a) => a.type !== 'conjunction' && WHEEL_ASPECT_BODIES.includes(a.a) && WHEEL_ASPECT_BODIES.includes(a.b))
+			.map((a) => {
+				const lon = (id: string) => chart!.points.find((p) => p.id === id)!.lon;
+				// Thick when nearly exact, dotted when barely in orb (see aspectLines.ts).
+				const stroke = aspectStroke(a.orb, orbLimit(a.a, a.b, a.type));
+				return { ids: [a.a, a.b] as string[], a: P(lon(a.a), 203), b: P(lon(a.b), 203), tone: ASPECT_TONE[a.type], glyph: ASPECT_GLYPHS[a.type], ...stroke };
+			});
+		const spots = glyphSpots(drawn);
+		return drawn.map((l, k) => ({ ...l, mid: spots[k] }));
+	});
 
 	/** The planet under the mouse: its aspect lines light up and the others step back. */
 	let hovered = $state<string | null>(null);
@@ -248,8 +252,13 @@
 		<g>
 			{#each lines as l, k}
 				{@const tr = trace(l.a, l.b, lineWindow(k))}
+				{@const done = tr.p >= 1}
+				<!-- Drawn in as one dash; once drawn, a weak aspect turns dotted (round dots, in wheel units). -->
 				<line
-					pathLength="1" stroke-dasharray="1" stroke-dashoffset={(1 - tr.p).toFixed(3)}
+					pathLength={done ? undefined : 1}
+					stroke-dasharray={done ? (l.dotted ? '0.1 9' : undefined) : '1'}
+					stroke-dashoffset={done ? undefined : (1 - tr.p).toFixed(3)}
+					stroke-linecap={l.dotted ? 'round' : undefined}
 					x1={f(l.a[0])} y1={f(l.a[1])} x2={f(l.b[0])} y2={f(l.b[1])}
 					class="aline" stroke="var(--{l.tone})" stroke-width={l.width} opacity={lineOpacity(l.ids)}
 				/>
@@ -260,6 +269,15 @@
 					<g filter="url(#laser-glow)">
 						<circle cx={f(tr.tip[0])} cy={f(tr.tip[1])} r="6" fill="var(--{l.tone})" opacity=".6" />
 						<circle cx={f(tr.tip[0])} cy={f(tr.tip[1])} r="2.2" fill="var(--laser-core)" />
+					</g>
+				{/if}
+			{/each}
+			<!-- The aspect's glyph on its line, on a small disc of the background so it reads over crossings. -->
+			{#each lines as l, k}
+				{#if progress(T, lineWindow(k)) >= 1}
+					<g class="aglyph" opacity={lineOpacity(l.ids)}>
+						<circle cx={l.mid[0]} cy={l.mid[1]} r="17" fill="var(--bg)" />
+						<text class="sym" x={l.mid[0]} y={l.mid[1]} font-size="28" text-anchor="middle" dominant-baseline="central" fill="var(--{l.tone})">{l.glyph}</text>
 					</g>
 				{/if}
 			{/each}
@@ -324,7 +342,9 @@
 	@media (prefers-reduced-motion: reduce) {
 		.flare:hover .pulse { animation: none; filter: drop-shadow(0 0 0.375rem var(--metal)); }
 	}
-	.aline { transition: opacity 0.45s ease; }
+	.aline, .aglyph { transition: opacity 0.45s ease; }
+	.aglyph { animation: glyph-in 0.4s ease-out both; pointer-events: none; }
+	@keyframes glyph-in { from { opacity: 0; } }
 	/* No box after a mouse click; keyboard users get a thin round ring instead. */
 	svg:focus { outline: none; }
 	svg:focus-visible { outline: 1.5px solid var(--metal); outline-offset: 0.375rem; }

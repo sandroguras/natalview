@@ -65,6 +65,8 @@ describe('hover on the wheel', () => {
 		// Svelte adds its scoping class next to "aline" on the page.
 		'<line opacity="1" class="aline svelte-1x2y3z" x1="2" stroke="var(--hard)"></line>' +
 		'<line class="aline" x1="3" stroke="var(--hard)" stroke-width="0.9" opacity="0.16"/>' +
+		// The aspect glyphs on the lines dim with them.
+		'<g class="aglyph svelte-1x2y3z" opacity="0.16"><text>△</text></g>' +
 		'</g><circle r="1.6" opacity=".55"></circle><line x1="4" opacity="0.55"></line></svg>';
 	const alineOpacities = (svg: string) => [...svg.matchAll(/<line\b[^>]*class="[^"]*\baline\b[^"]*"[^>]*>/g)].map((t) => t[0].match(/\sopacity="([^"]*)"/)?.[1]);
 	it('leaves no dimmed or highlighted aspect line in the tall picture', () => {
@@ -72,6 +74,7 @@ describe('hover on the wheel', () => {
 		expect(alineOpacities(svg)).toEqual([String(ASPECT_LINE_OPACITY.rest), String(ASPECT_LINE_OPACITY.rest), String(ASPECT_LINE_OPACITY.rest)]);
 		expect(svg).toContain('<circle r="1.6" opacity=".55">');
 		expect(svg).toContain('<line x1="4" opacity="0.55">');
+		expect(svg).toContain(`<g class="aglyph svelte-1x2y3z" opacity="${ASPECT_LINE_OPACITY.rest}">`);
 	});
 	it('leaves no dimmed or highlighted aspect line in the Instagram picture', () => {
 		const { svg } = buildInstagramSvg(chart, meta, hovered, LIGHT_COLORS, en, 'en');
