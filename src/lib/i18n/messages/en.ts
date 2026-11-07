@@ -214,7 +214,68 @@ const en = {
 		uranus: 'Uranus', neptune: 'Neptune', pluto: 'Pluto', node: 'Node', lilith: 'Lilith', chiron: 'Chiron',
 		fortune: 'Fortune', vertex: 'Vertex', asc: 'ASC', mc: 'MC'
 	},
-	aspects: { conjunction: 'conjunction', sextile: 'sextile', square: 'square', trine: 'trine', opposition: 'opposition' }
+	aspects: { conjunction: 'conjunction', sextile: 'sextile', square: 'square', trine: 'trine', opposition: 'opposition' },
+	pair: {
+		add: 'Compatibility: add a second person',
+		secondTitle: 'Second person',
+		secondLocal: 'Their chart is calculated in your browser. Nothing is stored or sent.',
+		sameSettings: (s: string) => `Same settings as the first chart: ${s}`,
+		show: 'Show compatibility',
+		cancel: 'Cancel',
+		blocker: {
+			date: 'Enter their date of birth.',
+			time: 'Enter their birth time, or tick “I don’t know the birth time”.',
+			place: 'Choose their place of birth from the suggestions.'
+		},
+		and: (a: string, b: string) => `${a} and ${b}`,
+		numbered: (sign: string, n: number) => `${sign} ${n}`,
+		shared: 'Shared compatibility',
+		counts: (total: number, harmonious: number, tense: number, conjunctions: number) =>
+			`${total} aspects between your charts: ${harmonious} harmonious, ${tense} tense, ${conjunctions} conjunctions.`,
+		closest: (list: string) => `The closest: ${list}.`,
+		contact: (aLabel: string, aBody: string, aspect: string, bLabel: string, bBody: string, orb: string) =>
+			`${aLabel}’s ${aBody} ${aspect} ${bLabel}’s ${bBody} (${orb})`,
+		noContacts: 'No aspects between these charts within the orbs.',
+		unknownTime: (label: string) =>
+			`${label}: the birth time is unknown, so the Moon is approximate and the Rising and houses are left out.`,
+		timeUnknownCell: 'time unknown',
+		askAi: 'Ask ChatGPT about our compatibility',
+		askAiSub: (topic: string) => `both charts + ready-made prompt: ${topic}`,
+		change: 'Change second person',
+		back: 'Back to one chart',
+		privacy: 'This link carries the birth data of two people.',
+		crossTitle: 'Aspects between the charts',
+		crossCount: (n: number) => `${n} aspects`,
+		aspect: 'Aspect',
+		orb: 'Orb',
+		chartDataOf: (label: string) => `Chart data · ${label}`,
+		linkPartial: 'We couldn’t open the second chart from this link.',
+		imageTitle: 'Compatibility',
+		nativeTitle: 'Our compatibility'
+	},
+	pairTopics: {
+		love: 'Love & romance',
+		friendship: 'Friendship',
+		work: 'Working together'
+	},
+	aiPair: {
+		intro: [
+			'You are a thoughtful, experienced astrologer.',
+			'Below are two natal charts, Person A and Person B, and the aspects between them. Explain in plain, warm language how these two people fit together.'
+		],
+		focus: (topic: string) => `Focus: ${topic}.`,
+		guidelinesTitle: 'Guidelines:',
+		guidelines: [
+			'- Treat astrology as a tool for reflection, not fate. Never say a relationship is doomed or destined.',
+			'- No medical, legal or financial advice.',
+			'- Start with the big picture of both (Sun, Moon, Rising), then the strongest aspects between the charts.',
+			'- Name the specific contacts behind each point.',
+			'- Give strengths and frictions both, and how to work with the frictions.',
+			'- End by inviting follow-up questions.'
+		],
+		unknownTime: (who: string) =>
+			`${who}'s birth time is unknown: ignore ${who}'s houses, Ascendant and MC, and treat ${who}'s Moon as approximate.`
+	}
 };
 
 export default en;

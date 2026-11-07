@@ -2,6 +2,7 @@ import type { Messages } from '../index';
 
 /** Key paths that are rightly identical to English in this language (e.g. a planet name). */
 export const sameAsEnglish: string[] = [
+	'pair.numbered',
 	'form.tropical',
 	'place.latitude',
 	'place.longitude',
@@ -222,7 +223,68 @@ const pt: Messages = {
 		uranus: 'Urano', neptune: 'Netuno', pluto: 'Plutão', node: 'Nodo', lilith: 'Lilith', chiron: 'Quíron',
 		fortune: 'Fortuna', vertex: 'Vértice', asc: 'ASC', mc: 'MC'
 	},
-	aspects: { conjunction: 'conjunção', sextile: 'sêxtil', square: 'quadratura', trine: 'trígono', opposition: 'oposição' }
+	aspects: { conjunction: 'conjunção', sextile: 'sêxtil', square: 'quadratura', trine: 'trígono', opposition: 'oposição' },
+	pair: {
+		add: 'Compatibilidade: adicionar uma segunda pessoa',
+		secondTitle: 'Segunda pessoa',
+		secondLocal: 'O mapa dela é calculado no seu navegador. Nada é armazenado ou enviado.',
+		sameSettings: (s: string) => `Mesmas configurações do primeiro mapa: ${s}`,
+		show: 'Ver a compatibilidade',
+		cancel: 'Cancelar',
+		blocker: {
+			date: 'Informe a data de nascimento da segunda pessoa.',
+			time: 'Informe a hora de nascimento da segunda pessoa ou marque “Não sei a hora de nascimento”.',
+			place: 'Escolha o local de nascimento da segunda pessoa entre as sugestões.'
+		},
+		and: (a: string, b: string) => `${a} e ${b}`,
+		numbered: (sign: string, n: number) => `${sign} ${n}`,
+		shared: 'Compatibilidade compartilhada',
+		counts: (total: number, harmonious: number, tense: number, conjunctions: number) =>
+			`${count(total, 'aspecto', 'aspectos')} entre os dois mapas: ${count(harmonious, 'harmonioso', 'harmoniosos')}, ${count(tense, 'tenso', 'tensos')}, ${count(conjunctions, 'conjunção', 'conjunções')}.`,
+		closest: (list: string) => `Os mais exatos: ${list}.`,
+		contact: (aLabel: string, aBody: string, aspect: string, bLabel: string, bBody: string, orb: string) =>
+			`${aBody} de ${aLabel} em ${aspect} com ${bBody} de ${bLabel} (${orb})`,
+		noContacts: 'Nenhum aspecto entre estes mapas dentro dos orbes.',
+		unknownTime: (label: string) =>
+			`${label}: a hora de nascimento é desconhecida, então a Lua é aproximada e o Ascendente e as casas ficam de fora.`,
+		timeUnknownCell: 'hora desconhecida',
+		askAi: 'Pergunte ao ChatGPT sobre a nossa compatibilidade',
+		askAiSub: (topic: string) => `os dois mapas + prompt pronto: ${topic}`,
+		change: 'Trocar a segunda pessoa',
+		back: 'Voltar a um só mapa',
+		privacy: 'Este link contém os dados de nascimento de duas pessoas.',
+		crossTitle: 'Aspectos entre os mapas',
+		crossCount: (n: number) => count(n, 'aspecto', 'aspectos'),
+		aspect: 'Aspecto',
+		orb: 'Orbe',
+		chartDataOf: (label: string) => `Dados do mapa · ${label}`,
+		linkPartial: 'Não foi possível abrir o segundo mapa a partir deste link.',
+		imageTitle: 'Compatibilidade',
+		nativeTitle: 'Nossa compatibilidade'
+	},
+	pairTopics: {
+		love: 'Amor e romance',
+		friendship: 'Amizade',
+		work: 'Trabalhar juntos'
+	},
+	aiPair: {
+		intro: [
+			'Você é um astrólogo atencioso e experiente.',
+			'Abaixo estão dois mapas natais, Person A e Person B, e os aspectos entre eles. Explique em linguagem simples e calorosa como essas duas pessoas se encaixam.'
+		],
+		focus: (topic: string) => `Foco: ${topic}.`,
+		guidelinesTitle: 'Diretrizes:',
+		guidelines: [
+			'- Trate a astrologia como uma ferramenta de reflexão, não como destino. Nunca diga que uma relação está condenada ou predestinada.',
+			'- Nada de conselhos médicos, jurídicos ou financeiros.',
+			'- Comece pelo panorama geral de ambos (Sol, Lua, Ascendente) e depois passe aos aspectos mais fortes entre os mapas.',
+			'- Cite os contatos específicos em que cada ponto se baseia.',
+			'- Aponte tanto os pontos fortes quanto os atritos, e como lidar com os atritos.',
+			'- Termine convidando a fazer mais perguntas.'
+		],
+		unknownTime: (who: string) =>
+			`A hora de nascimento de ${who} é desconhecida: ignore as casas, o Ascendente e o MC de ${who}, e trate a Lua de ${who} como aproximada.`
+	}
 };
 
 export default pt;

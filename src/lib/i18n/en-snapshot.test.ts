@@ -7,6 +7,9 @@ import { initEphemeris } from '$lib/astro/ephemeris';
 import { julianDayUT } from '$lib/astro/julian';
 import { DEFAULT_SETTINGS, type Chart } from '$lib/astro/types';
 import { chartSummary } from '$lib/content/placements';
+import { pairLabels, pairSummary, PAIR_TOPICS } from '$lib/content/pair';
+import { findCrossAspects } from '$lib/astro/synastry';
+import { pairFixture } from '$lib/astro/__fixtures__/pair';
 import textsEn from '$lib/content/texts/en.json';
 import { buildAiText } from '$lib/export/aiText';
 import { buildChartSvg, buildInstagramSvg, LIGHT_COLORS } from '$lib/export/chartImage';
@@ -48,5 +51,12 @@ describe('English output is unchanged', () => {
 		expect(castBlocker({ date: '', time: '12:00', place: null, settings: DEFAULT_SETTINGS }, en)).toBe(misc.blockDate);
 		expect(castBlocker({ date: '1990-03-10', time: '', place: null, settings: DEFAULT_SETTINGS }, en)).toBe(misc.blockTime);
 		expect(castBlocker({ date: '1990-03-10', time: '12:00', place: null, settings: DEFAULT_SETTINGS }, en)).toBe(misc.blockPlace);
+	});
+	it('pair summary', async () => {
+		const { pairA, pairB } = await pairFixture();
+		const recorded = JSON.parse(fixture('pair.en.json'));
+		const cross = findCrossAspects(pairA, pairB);
+		const labels = pairLabels(pairA, pairB, en);
+		for (const topic of PAIR_TOPICS) expect(pairSummary(cross, topic, labels, en)).toBe(recorded[topic]);
 	});
 });

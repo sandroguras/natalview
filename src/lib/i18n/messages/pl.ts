@@ -1,11 +1,14 @@
 import type { Messages } from '../index';
 
 /** Key paths that are rightly identical to English in this language (e.g. a planet name). */
-export const sameAsEnglish: string[] = ['bodies.mars', 'bodies.saturn', 'bodies.lilith', 'bodies.chiron', 'bodies.vertex'];
+export const sameAsEnglish: string[] = ['pair.numbered', 'pair.orb', 'bodies.mars', 'bodies.saturn', 'bodies.lilith', 'bodies.chiron', 'bodies.vertex'];
 
 const plural = new Intl.PluralRules('pl');
 const POINTS: Record<string, string> = { one: 'punkt', few: 'punkty', many: 'punktów', other: 'punktu' };
 const ASPECTS: Record<string, string> = { one: 'aspekt', few: 'aspekty', many: 'aspektów', other: 'aspektu' };
+const HARMONIOUS: Record<string, string> = { one: 'harmonijny', few: 'harmonijne', many: 'harmonijnych', other: 'harmonijnych' };
+const TENSE: Record<string, string> = { one: 'napięty', few: 'napięte', many: 'napiętych', other: 'napiętych' };
+const CONJUNCTIONS: Record<string, string> = { one: 'koniunkcja', few: 'koniunkcje', many: 'koniunkcji', other: 'koniunkcji' };
 
 /** "w Bliźniętach": a sign after the preposition w, in the locative case. */
 const IN_SIGN: Record<string, string> = {
@@ -223,7 +226,68 @@ const pl: Messages = {
 		uranus: 'Uran', neptune: 'Neptun', pluto: 'Pluton', node: 'Węzeł', lilith: 'Lilith', chiron: 'Chiron',
 		fortune: 'Fortuna', vertex: 'Vertex', asc: 'ASC', mc: 'MC'
 	},
-	aspects: { conjunction: 'koniunkcja', sextile: 'sekstyl', square: 'kwadratura', trine: 'trygon', opposition: 'opozycja' }
+	aspects: { conjunction: 'koniunkcja', sextile: 'sekstyl', square: 'kwadratura', trine: 'trygon', opposition: 'opozycja' },
+	pair: {
+		add: 'Zgodność: dodaj drugą osobę',
+		secondTitle: 'Druga osoba',
+		secondLocal: 'Jej horoskop liczy się w twojej przeglądarce. Nic nie jest zapisywane ani wysyłane.',
+		sameSettings: (s: string) => `Te same ustawienia co w pierwszym horoskopie: ${s}`,
+		show: 'Pokaż zgodność',
+		cancel: 'Anuluj',
+		blocker: {
+			date: 'Podaj datę urodzenia drugiej osoby.',
+			time: 'Podaj godzinę urodzenia drugiej osoby albo zaznacz „Nie znam godziny urodzenia”.',
+			place: 'Wybierz miejsce urodzenia drugiej osoby z podpowiedzi.'
+		},
+		and: (a: string, b: string) => `${a} i ${b}`,
+		numbered: (sign: string, n: number) => `${sign} ${n}`,
+		shared: 'Zgodność z linku',
+		counts: (total: number, harmonious: number, tense: number, conjunctions: number) =>
+			`${total} ${ASPECTS[plural.select(total)] ?? ASPECTS.other} między waszymi horoskopami: ${harmonious} ${HARMONIOUS[plural.select(harmonious)] ?? HARMONIOUS.other}, ${tense} ${TENSE[plural.select(tense)] ?? TENSE.other}, ${conjunctions} ${CONJUNCTIONS[plural.select(conjunctions)] ?? CONJUNCTIONS.other}.`,
+		closest: (list: string) => `Najdokładniejsze: ${list}.`,
+		contact: (aLabel: string, aBody: string, aspect: string, bLabel: string, bBody: string, orb: string) =>
+			`${aBody} (${aLabel}) — ${aspect} — ${bBody} (${bLabel}), orb ${orb}`,
+		noContacts: 'Między tymi horoskopami nie ma aspektów w granicach orbów.',
+		unknownTime: (label: string) =>
+			`${label}: godzina urodzenia jest nieznana, więc Księżyc jest przybliżony, a ascendent i domy pominięto.`,
+		timeUnknownCell: 'godzina nieznana',
+		askAi: 'Zapytaj ChatGPT o naszą zgodność',
+		askAiSub: (topic: string) => `oba horoskopy + gotowy prompt: ${topic}`,
+		change: 'Zmień drugą osobę',
+		back: 'Wróć do jednego horoskopu',
+		privacy: 'Ten link zawiera dane urodzenia dwóch osób.',
+		crossTitle: 'Aspekty między horoskopami',
+		crossCount: (n: number) => `${n} ${ASPECTS[plural.select(n)] ?? ASPECTS.other}`,
+		aspect: 'Aspekt',
+		orb: 'Orb',
+		chartDataOf: (label: string) => `Dane horoskopu · ${label}`,
+		linkPartial: 'Nie udało się otworzyć drugiego horoskopu z tego linku.',
+		imageTitle: 'Zgodność',
+		nativeTitle: 'Nasza zgodność'
+	},
+	pairTopics: {
+		love: 'Miłość i romans',
+		friendship: 'Przyjaźń',
+		work: 'Wspólna praca'
+	},
+	aiPair: {
+		intro: [
+			'Jesteś uważnym, doświadczonym astrologiem.',
+			'Poniżej dwa horoskopy urodzeniowe, Person A i Person B, oraz aspekty między nimi. Wyjaśnij prostym, ciepłym językiem, jak te dwie osoby do siebie pasują.'
+		],
+		focus: (topic: string) => `Temat: ${topic}.`,
+		guidelinesTitle: 'Wskazówki:',
+		guidelines: [
+			'- Traktuj astrologię jako narzędzie autorefleksji, a nie przeznaczenie. Nigdy nie mów, że związek jest skazany na porażkę ani zapisany w gwiazdach.',
+			'- Bez porad medycznych, prawnych ani finansowych.',
+			'- Zacznij od ogólnego obrazu obu osób (Słońce, Księżyc, ascendent), potem przejdź do najsilniejszych aspektów między horoskopami.',
+			'- Przy każdej myśli wskaż konkretne kontakty, na których się opierasz.',
+			'- Pokaż zarówno mocne strony, jak i tarcia oraz jak sobie z nimi radzić.',
+			'- Na koniec zaproś do zadawania kolejnych pytań.'
+		],
+		unknownTime: (who: string) =>
+			`Godzina urodzenia ${who} jest nieznana: pomiń domy, ascendent i MC ${who}, a Księżyc ${who} traktuj jako przybliżony.`
+	}
 };
 
 export default pl;

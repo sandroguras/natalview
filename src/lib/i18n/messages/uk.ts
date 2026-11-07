@@ -4,7 +4,7 @@ import type { Messages } from '../index';
 /** Long texts checked on a 375 px phone screen (fit on one line). */
 export const checkedOnPhone: string[] = ['buttons.copyLink'];
 
-export const sameAsEnglish: string[] = [];
+export const sameAsEnglish: string[] = ['pair.numbered'];
 
 const plural = new Intl.PluralRules('uk');
 
@@ -239,7 +239,68 @@ const uk: Messages = {
 		uranus: 'Уран', neptune: 'Нептун', pluto: 'Плутон', node: 'Вузол', lilith: 'Ліліт', chiron: 'Хірон',
 		fortune: 'Фортуна', vertex: 'Вертекс', asc: 'ASC', mc: 'MC'
 	},
-	aspects: { conjunction: 'з’єднання', sextile: 'секстиль', square: 'квадрат', trine: 'тригон', opposition: 'опозиція' }
+	aspects: { conjunction: 'з’єднання', sextile: 'секстиль', square: 'квадрат', trine: 'тригон', opposition: 'опозиція' },
+	pair: {
+		add: 'Сумісність: додати другу людину',
+		secondTitle: 'Друга людина',
+		secondLocal: 'Карта другої людини рахується у твоєму браузері. Нічого не зберігається й не надсилається.',
+		sameSettings: (s: string) => `Ті самі налаштування, що й у першої карти: ${s}`,
+		show: 'Показати сумісність',
+		cancel: 'Скасувати',
+		blocker: {
+			date: 'Введи дату народження другої людини.',
+			time: 'Введи час народження другої людини або познач «Я не знаю часу народження».',
+			place: 'Вибери місце народження другої людини з підказок.'
+		},
+		and: (a: string, b: string) => `${a} і ${b}`,
+		numbered: (sign: string, n: number) => `${sign} ${n}`,
+		shared: 'Сумісність за посиланням',
+		counts: (total: number, harmonious: number, tense: number, conjunctions: number) =>
+			`${total} ${forms(total, { one: 'аспект', few: 'аспекти', many: 'аспектів', other: 'аспекту' })} між вашими картами: ${harmonious} ${forms(harmonious, { one: 'гармонійний', few: 'гармонійних', many: 'гармонійних', other: 'гармонійних' })}, ${tense} ${forms(tense, { one: 'напружений', few: 'напружених', many: 'напружених', other: 'напружених' })}, ${conjunctions} ${forms(conjunctions, { one: 'з’єднання', few: 'з’єднання', many: 'з’єднань', other: 'з’єднання' })}.`,
+		closest: (list: string) => `Найточніші: ${list}.`,
+		contact: (aLabel: string, aBody: string, aspect: string, bLabel: string, bBody: string, orb: string) =>
+			`${aBody} (${aLabel}) — ${aspect} — ${bBody} (${bLabel}), орбіс ${orb}`,
+		noContacts: 'Між цими картами немає аспектів у межах орбісів.',
+		unknownTime: (label: string) =>
+			`${label}: час народження невідомий, тому Місяць приблизний, а Асцендент і доми не показано.`,
+		timeUnknownCell: 'час невідомий',
+		askAi: 'Запитати ChatGPT про нашу сумісність',
+		askAiSub: (topic: string) => `обидві карти + готовий запит: ${topic}`,
+		change: 'Змінити другу людину',
+		back: 'Повернутися до однієї карти',
+		privacy: 'У цьому посиланні дані народження двох людей.',
+		crossTitle: 'Аспекти між картами',
+		crossCount: (n: number) => `${n} ${forms(n, { one: 'аспект', few: 'аспекти', many: 'аспектів', other: 'аспекту' })}`,
+		aspect: 'Аспект',
+		orb: 'Орбіс',
+		chartDataOf: (label: string) => `Дані карти · ${label}`,
+		linkPartial: 'Не вдалося відкрити другу карту за цим посиланням.',
+		imageTitle: 'Сумісність',
+		nativeTitle: 'Наша сумісність'
+	},
+	pairTopics: {
+		love: 'Кохання і романтика',
+		friendship: 'Дружба',
+		work: 'Спільна робота'
+	},
+	aiPair: {
+		intro: [
+			'Ти уважний і досвідчений астролог.',
+			'Нижче дві натальні карти, Person A і Person B, та аспекти між ними. Поясни простою, теплою мовою, як ці двоє пасують одне одному.'
+		],
+		focus: (topic: string) => `Тема розбору: ${topic}.`,
+		guidelinesTitle: 'Правила:',
+		guidelines: [
+			'- Сприймай астрологію як інструмент самопізнання, а не як долю. Ніколи не кажи, що стосунки приречені чи наперед визначені.',
+			'- Жодних медичних, юридичних чи фінансових порад.',
+			'- Почни із загальної картини обох (Сонце, Місяць, Асцендент), потім перейди до найсильніших аспектів між картами.',
+			'- Вказуй конкретні контакти, на яких ґрунтується кожен висновок.',
+			'- Покажи і сильні сторони, і тертя, і як із ними працювати.',
+			'- Наприкінці запропонуй поставити уточнювальні запитання.'
+		],
+		unknownTime: (who: string) =>
+			`У ${who} час народження невідомий: не враховуй доми, Асцендент і MC у ${who}, а Місяць ${who} вважай приблизним.`
+	}
 };
 
 export default uk;

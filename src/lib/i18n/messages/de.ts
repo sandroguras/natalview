@@ -2,6 +2,7 @@ import type { Messages } from '../index';
 
 /** Key paths that are rightly identical to English in this language (e.g. a planet name). */
 export const sameAsEnglish: string[] = [
+	'pair.numbered',
 	'share.formatTall',
 	'bodies.venus', 'bodies.mars', 'bodies.jupiter', 'bodies.saturn', 'bodies.uranus', 'bodies.pluto',
 	'bodies.lilith', 'bodies.chiron', 'bodies.vertex',
@@ -226,7 +227,68 @@ const de: Messages = {
 		uranus: 'Uranus', neptune: 'Neptun', pluto: 'Pluto', node: 'Mondknoten', lilith: 'Lilith', chiron: 'Chiron',
 		fortune: 'Glückspunkt', vertex: 'Vertex', asc: 'ASC', mc: 'MC'
 	},
-	aspects: { conjunction: 'Konjunktion', sextile: 'Sextil', square: 'Quadrat', trine: 'Trigon', opposition: 'Opposition' }
+	aspects: { conjunction: 'Konjunktion', sextile: 'Sextil', square: 'Quadrat', trine: 'Trigon', opposition: 'Opposition' },
+	pair: {
+		add: 'Kompatibilität: zweite Person hinzufügen',
+		secondTitle: 'Zweite Person',
+		secondLocal: 'Ihr Horoskop wird in deinem Browser berechnet. Nichts wird gespeichert oder gesendet.',
+		sameSettings: (s: string) => `Dieselben Einstellungen wie beim ersten Horoskop: ${s}`,
+		show: 'Kompatibilität anzeigen',
+		cancel: 'Abbrechen',
+		blocker: {
+			date: 'Gib das Geburtsdatum der zweiten Person ein.',
+			time: 'Gib die Geburtszeit der zweiten Person ein oder setze den Haken bei „Ich kenne meine Geburtszeit nicht“.',
+			place: 'Wähle den Geburtsort der zweiten Person aus den Vorschlägen.'
+		},
+		and: (a: string, b: string) => `${a} und ${b}`,
+		numbered: (sign: string, n: number) => `${sign} ${n}`,
+		shared: 'Geteilte Kompatibilität',
+		counts: (total: number, harmonious: number, tense: number, conjunctions: number) =>
+			`${total} ${total === 1 ? 'Aspekt' : 'Aspekte'} zwischen euren Horoskopen: ${harmonious} harmonisch, ${tense} spannungsreich, ${conjunctions} ${conjunctions === 1 ? 'Konjunktion' : 'Konjunktionen'}.`,
+		closest: (list: string) => `Die genauesten: ${list}.`,
+		contact: (aLabel: string, aBody: string, aspect: string, bLabel: string, bBody: string, orb: string) =>
+			`${aBody} (${aLabel}) – ${aspect} – ${bBody} (${bLabel}), Orbis ${orb}`,
+		noContacts: 'Keine Aspekte zwischen diesen Horoskopen innerhalb der Orben.',
+		unknownTime: (label: string) =>
+			`${label}: Die Geburtszeit ist unbekannt, daher ist der Mond ungefähr, und Aszendent und Häuser fehlen.`,
+		timeUnknownCell: 'Zeit unbekannt',
+		askAi: 'ChatGPT nach unserer Kompatibilität fragen',
+		askAiSub: (topic: string) => `beide Horoskope + fertiger Prompt: ${topic}`,
+		change: 'Zweite Person ändern',
+		back: 'Zurück zu einem Horoskop',
+		privacy: 'Dieser Link enthält die Geburtsdaten von zwei Personen.',
+		crossTitle: 'Aspekte zwischen den Horoskopen',
+		crossCount: (n: number) => `${n} ${n === 1 ? 'Aspekt' : 'Aspekte'}`,
+		aspect: 'Aspekt',
+		orb: 'Orbis',
+		chartDataOf: (label: string) => `Horoskopdaten · ${label}`,
+		linkPartial: 'Das zweite Horoskop konnte aus diesem Link nicht geöffnet werden.',
+		imageTitle: 'Kompatibilität',
+		nativeTitle: 'Unsere Kompatibilität'
+	},
+	pairTopics: {
+		love: 'Liebe & Romantik',
+		friendship: 'Freundschaft',
+		work: 'Zusammenarbeit'
+	},
+	aiPair: {
+		intro: [
+			'Du bist ein einfühlsamer, erfahrener Astrologe.',
+			'Unten stehen zwei Geburtshoroskope, Person A und Person B, und die Aspekte zwischen ihnen. Erkläre in klarer, warmer Sprache, wie diese beiden Menschen zusammenpassen.'
+		],
+		focus: (topic: string) => `Schwerpunkt: ${topic}.`,
+		guidelinesTitle: 'Richtlinien:',
+		guidelines: [
+			'- Behandle Astrologie als Werkzeug zur Reflexion, nicht als Schicksal. Sage nie, eine Beziehung sei zum Scheitern verurteilt oder vorherbestimmt.',
+			'- Keine medizinischen, rechtlichen oder finanziellen Ratschläge.',
+			'- Beginne mit dem Gesamtbild beider (Sonne, Mond, Aszendent), dann die stärksten Aspekte zwischen den Horoskopen.',
+			'- Nenne bei jedem Punkt die konkreten Kontakte, auf die du dich stützt.',
+			'- Nenne sowohl Stärken als auch Reibungspunkte und wie man mit den Reibungspunkten umgehen kann.',
+			'- Lade am Ende zu weiteren Fragen ein.'
+		],
+		unknownTime: (who: string) =>
+			`Die Geburtszeit von ${who} ist unbekannt: Lass Häuser, Aszendent und MC von ${who} außer Acht und behandle den Mond von ${who} als ungefähr.`
+	}
 };
 
 export default de;

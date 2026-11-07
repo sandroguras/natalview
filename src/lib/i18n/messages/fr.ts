@@ -2,6 +2,7 @@ import type { Messages } from '../index';
 
 /** Key paths that are rightly identical to English in this language (e.g. a planet name). */
 export const sameAsEnglish: string[] = [
+	'pair.numbered', 'pair.crossCount', 'pair.aspect',
 	'share.formatTall',
 	'form.date',
 	'form.tropical',
@@ -237,7 +238,68 @@ const fr: Messages = {
 		uranus: 'Uranus', neptune: 'Neptune', pluto: 'Pluton', node: 'Nœud', lilith: 'Lilith', chiron: 'Chiron',
 		fortune: 'Fortune', vertex: 'Vertex', asc: 'ASC', mc: 'MC'
 	},
-	aspects: { conjunction: 'conjonction', sextile: 'sextile', square: 'carré', trine: 'trigone', opposition: 'opposition' }
+	aspects: { conjunction: 'conjonction', sextile: 'sextile', square: 'carré', trine: 'trigone', opposition: 'opposition' },
+	pair: {
+		add: 'Compatibilité : ajouter une deuxième personne',
+		secondTitle: 'Deuxième personne',
+		secondLocal: 'Son thème est calculé dans votre navigateur. Rien n’est enregistré ni envoyé.',
+		sameSettings: (s: string) => `Mêmes réglages que le premier thème : ${s}`,
+		show: 'Afficher la compatibilité',
+		cancel: 'Annuler',
+		blocker: {
+			date: 'Saisissez sa date de naissance.',
+			time: 'Saisissez son heure de naissance ou cochez « Je ne connais pas l’heure de naissance ».',
+			place: 'Choisissez son lieu de naissance parmi les suggestions.'
+		},
+		and: (a: string, b: string) => `${a} et ${b}`,
+		numbered: (sign: string, n: number) => `${sign} ${n}`,
+		shared: 'Compatibilité partagée',
+		counts: (total: number, harmonious: number, tense: number, conjunctions: number) =>
+			`${count(total, 'aspect', 'aspects')} entre vos deux thèmes : ${count(harmonious, 'harmonieux', 'harmonieux')}, ${count(tense, 'tendu', 'tendus')}, ${count(conjunctions, 'conjonction', 'conjonctions')}.`,
+		closest: (list: string) => `Les plus précis : ${list}.`,
+		contact: (aLabel: string, aBody: string, aspect: string, bLabel: string, bBody: string, orb: string) =>
+			`${aBody} (${aLabel}) en ${aspect} avec ${bBody} (${bLabel}), orbe ${orb}`,
+		noContacts: 'Aucun aspect entre ces thèmes dans les orbes.',
+		unknownTime: (label: string) =>
+			`${label} : l’heure de naissance est inconnue, la Lune est donc approximative et l’Ascendant et les maisons sont omis.`,
+		timeUnknownCell: 'heure inconnue',
+		askAi: 'Demander à ChatGPT notre compatibilité',
+		askAiSub: (topic: string) => `les deux thèmes + prompt prêt à l’emploi : ${topic}`,
+		change: 'Changer de deuxième personne',
+		back: 'Revenir à un seul thème',
+		privacy: 'Ce lien contient les données de naissance de deux personnes.',
+		crossTitle: 'Aspects entre les thèmes',
+		crossCount: (n: number) => count(n, 'aspect', 'aspects'),
+		aspect: 'Aspect',
+		orb: 'Orbe',
+		chartDataOf: (label: string) => `Données du thème · ${label}`,
+		linkPartial: 'Impossible d’ouvrir le deuxième thème à partir de ce lien.',
+		imageTitle: 'Compatibilité',
+		nativeTitle: 'Notre compatibilité'
+	},
+	pairTopics: {
+		love: 'Amour et romance',
+		friendship: 'Amitié',
+		work: 'Travailler ensemble'
+	},
+	aiPair: {
+		intro: [
+			'Vous êtes un astrologue attentif et expérimenté.',
+			'Ci-dessous figurent deux thèmes natals, Person A et Person B, ainsi que les aspects entre eux. Expliquez dans un langage simple et chaleureux comment ces deux personnes s’accordent.'
+		],
+		focus: (topic: string) => `Axe de lecture : ${topic}.`,
+		guidelinesTitle: 'Consignes :',
+		guidelines: [
+			'- Abordez l’astrologie comme un outil de réflexion, pas comme un destin. Ne dites jamais qu’une relation est condamnée ou prédestinée.',
+			'- Aucun conseil médical, juridique ou financier.',
+			'- Commencez par la vue d’ensemble des deux personnes (Soleil, Lune, Ascendant), puis les aspects les plus marquants entre les thèmes.',
+			'- Citez les contacts précis sur lesquels repose chaque point.',
+			'- Donnez à la fois les forces et les frictions, et la manière de travailler avec les frictions.',
+			'- Terminez en invitant à poser d’autres questions.'
+		],
+		unknownTime: (who: string) =>
+			`L’heure de naissance de ${who} est inconnue : ignorez les maisons, l’Ascendant et le MC de ${who}, et considérez la Lune de ${who} comme approximative.`
+	}
 };
 
 export default fr;

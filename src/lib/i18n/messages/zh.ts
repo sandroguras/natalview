@@ -1,7 +1,7 @@
 import type { Messages } from '../index';
 
 /** Key paths that are rightly identical to English in this language (e.g. a planet name). */
-export const sameAsEnglish: string[] = [];
+export const sameAsEnglish: string[] = ['pair.numbered'];
 
 const zh: Messages = {
 	head: {
@@ -210,7 +210,68 @@ const zh: Messages = {
 		uranus: '天王星', neptune: '海王星', pluto: '冥王星', node: '北交点', lilith: '莉莉丝', chiron: '凯龙星',
 		fortune: '福点', vertex: '宿命点', asc: 'ASC', mc: 'MC'
 	},
-	aspects: { conjunction: '合相', sextile: '六分相', square: '四分相', trine: '三分相', opposition: '对分相' }
+	aspects: { conjunction: '合相', sextile: '六分相', square: '四分相', trine: '三分相', opposition: '对分相' },
+	pair: {
+		add: '合盘：添加第二个人',
+		secondTitle: '第二个人',
+		secondLocal: '对方的星盘在你的浏览器里计算。不会保存或发送任何内容。',
+		sameSettings: (s: string) => `与第一张星盘设置相同：${s}`,
+		show: '查看合盘',
+		cancel: '取消',
+		blocker: {
+			date: '请输入对方的出生日期。',
+			time: '请输入对方的出生时间，或勾选“我不知道出生时间”。',
+			place: '请从建议列表中选择对方的出生地。'
+		},
+		and: (a: string, b: string) => `${a}和${b}`,
+		numbered: (sign: string, n: number) => `${sign} ${n}`,
+		shared: '分享的合盘',
+		counts: (total: number, harmonious: number, tense: number, conjunctions: number) =>
+			`两张星盘之间共有 ${total} 个相位：${harmonious} 个和谐，${tense} 个紧张，${conjunctions} 个合相。`,
+		closest: (list: string) => `最精确的有：${list}。`,
+		contact: (aLabel: string, aBody: string, aspect: string, bLabel: string, bBody: string, orb: string) =>
+			`${aLabel}的${aBody}与${bLabel}的${bBody}${aspect}（${orb}）`,
+		noContacts: '这两张星盘之间在容许度内没有相位。',
+		unknownTime: (label: string) =>
+			`${label}：出生时间未知，所以月亮位置是近似的，上升点和宫位已省略。`,
+		timeUnknownCell: '时间未知',
+		askAi: '向 ChatGPT 询问我们的合盘',
+		askAiSub: (topic: string) => `两张星盘 + 现成的提示词：${topic}`,
+		change: '更换第二个人',
+		back: '返回单张星盘',
+		privacy: '这个链接包含两个人的出生信息。',
+		crossTitle: '星盘之间的相位',
+		crossCount: (n: number) => `${n} 个相位`,
+		aspect: '相位',
+		orb: '容许度',
+		chartDataOf: (label: string) => `星盘数据 · ${label}`,
+		linkPartial: '无法通过这个链接打开第二张星盘。',
+		imageTitle: '合盘',
+		nativeTitle: '我们的合盘'
+	},
+	pairTopics: {
+		love: '爱情与浪漫',
+		friendship: '友谊',
+		work: '合作共事'
+	},
+	aiPair: {
+		intro: [
+			'你是一位体贴、经验丰富的占星师。',
+			'下面是两张本命星盘（Person A 和 Person B）以及它们之间的相位。请用平实、温暖的语言，说明这两个人如何相配。'
+		],
+		focus: (topic: string) => `重点：${topic}。`,
+		guidelinesTitle: '要求：',
+		guidelines: [
+			'- 把占星当作反思的工具，而不是命运。不要说一段关系注定失败或命中注定。',
+			'- 不提供医疗、法律或财务建议。',
+			'- 先讲两个人各自的整体（太阳、月亮、上升），再讲两张星盘之间最突出的相位。',
+			'- 每一点都注明你所依据的具体相位。',
+			'- 既讲优势也讲摩擦，并说明如何应对摩擦。',
+			'- 最后邀请我继续提问。'
+		],
+		unknownTime: (who: string) =>
+			`${who} 的出生时间未知：请忽略 ${who} 的宫位、上升点和天顶（MC），并把 ${who} 的月亮视为近似值。`
+	}
 };
 
 export default zh;
