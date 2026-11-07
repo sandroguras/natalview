@@ -80,12 +80,12 @@ export function resolveCssVars(markup: string, colors: ThemeColors): string {
 
 /**
  * The wheel as the picture shows it: theme colours resolved, set into place, and at rest. A planet under the mouse
- * (or tapped) at capture time would leave its aspect lines lit and the others dimmed; every aspect line gets the rest
+ * (or tapped) at capture time would leave its aspect lines lit and the others dimmed; every aspect line and glyph gets the rest
  * opacity back here, so the picture never depends on hover state or its timers.
  */
 function placeWheel(markup: string, colors: ThemeColors, x: number, y: number, size: number): string {
 	return resolveCssVars(markup, colors)
-		.replace(/<line\b[^>]*\bclass="[^"]*\baline\b[^"]*"[^>]*>/g, (tag) => tag.replace(/(\s)opacity="[^"]*"/, `$1opacity="${ASPECT_LINE_OPACITY.rest}"`))
+		.replace(/<(?:line|g)\b[^>]*\bclass="[^"]*\ba(?:line|glyph)\b[^"]*"[^>]*>/g, (tag) => tag.replace(/(\s)opacity="[^"]*"/, `$1opacity="${ASPECT_LINE_OPACITY.rest}"`))
 		.replace(/<svg\b[^>]*>/, `<svg x="${x}" y="${y}" width="${size}" height="${size}" viewBox="0 0 1000 1000" overflow="visible">`);
 }
 
