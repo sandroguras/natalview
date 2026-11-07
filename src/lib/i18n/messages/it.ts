@@ -141,14 +141,9 @@ const it: Messages = {
 		on: (network: string) => `Condividi su ${network}`,
 		moreApps: 'Altre app',
 		privacy: 'Chiunque abbia il link vede questi dati di nascita.',
-		image: 'Immagine',
-		text: 'Testo',
-		hide: 'Nascondi data e luogo di nascita',
 		saved: 'Immagine salvata',
-		savedCopied: 'Immagine salvata, testo copiato. Inserisci l’immagine nel tuo post',
 		savedDrop: 'Immagine salvata. Trascinala nel post',
 		pasteNote: (keys: string) => `Immagine copiata. Premi ${keys} nel post`,
-		instagramNeedsImage: 'Spunta “Immagine” per condividere su Instagram',
 		sheetHint: 'Si apre il menu del telefono: scegli lì l’app',
 		desktopHint: (keys: string) => `L’immagine viene copiata: nel post premi ${keys}`,
 		formatLabel: 'Formato immagine',
@@ -156,8 +151,6 @@ const it: Messages = {
 		formatInstagram: '4:5 per Instagram',
 		downloadImage: 'Scarica l’immagine',
 		nativeTitle: 'Il mio tema natale',
-		post: (sun: string, moon: string, rising?: string) =>
-			`Il mio tema natale: Sole in ${sun}, Luna in ${moon}${rising ? `, Ascendente ${rising}` : ''}.`
 	},
 	deep: {
 		title: 'Lettura profonda',
@@ -190,7 +183,6 @@ const it: Messages = {
 		title: 'Tema natale',
 		chartData: 'Dati del tema',
 		timeUnknown: 'ora sconosciuta',
-		hidden: 'Dati di nascita nascosti',
 		footer: 'Calcolato con Swiss Ephemeris  ·  project-webway.vercel.app'
 	},
 	footer: {

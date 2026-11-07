@@ -11,7 +11,6 @@ import textsEn from '$lib/content/texts/en.json';
 import { buildAiText } from '$lib/export/aiText';
 import { buildChartSvg, buildInstagramSvg, LIGHT_COLORS } from '$lib/export/chartImage';
 import { castBlocker } from '$lib/form/blocker';
-import { shareText } from '$lib/share/social';
 import en from './messages/en';
 import { FIX_COLORS, FIX_DATE, FIX_META, FIX_WHEEL } from './__fixtures__/inputs';
 
@@ -43,11 +42,9 @@ describe('English output is unchanged', () => {
 		expect(buildChartSvg(known, FIX_META, FIX_WHEEL, LIGHT_COLORS, en, 'en').svg).toBe(fixture('image-light.en.svg'));
 		expect(buildInstagramSvg(known, FIX_META, FIX_WHEEL, LIGHT_COLORS, en, 'en').svg).toBe(fixture('image-instagram.en.svg'));
 	});
-	it('summary, post text and hints', () => {
+	it('summary and hints', () => {
 		expect(chartSummary(textsEn, known)).toBe(misc.summary);
 		expect(chartSummary(textsEn, unknown)).toBe(misc.summaryUnknown);
-		expect(shareText({ sun: 'Gemini', moon: 'Taurus', rising: 'Leo' }, en)).toBe(misc.share);
-		expect(shareText({ sun: 'Aries', moon: 'Pisces' }, en)).toBe(misc.shareNoRising);
 		expect(castBlocker({ date: '', time: '12:00', place: null, settings: DEFAULT_SETTINGS }, en)).toBe(misc.blockDate);
 		expect(castBlocker({ date: '1990-03-10', time: '', place: null, settings: DEFAULT_SETTINGS }, en)).toBe(misc.blockTime);
 		expect(castBlocker({ date: '1990-03-10', time: '12:00', place: null, settings: DEFAULT_SETTINGS }, en)).toBe(misc.blockPlace);

@@ -145,14 +145,9 @@ const es: Messages = {
 		on: (network: string) => `Compartir en ${network}`,
 		moreApps: 'Más apps',
 		privacy: 'Cualquiera con el enlace ve estos datos de nacimiento.',
-		image: 'Imagen',
-		text: 'Texto',
-		hide: 'Ocultar fecha y lugar de nacimiento',
 		saved: 'Imagen guardada',
-		savedCopied: 'Imagen guardada y texto copiado. Añade la imagen a tu publicación',
 		savedDrop: 'Imagen guardada. Arrástrala a tu publicación',
 		pasteNote: (keys: string) => `Imagen copiada. Pulsa ${keys} en la publicación`,
-		instagramNeedsImage: 'Marca «Imagen» para compartir en Instagram',
 		sheetHint: 'Se abre el menú del teléfono: elige ahí la app',
 		desktopHint: (keys: string) => `La imagen se copia: en la publicación pulsa ${keys}`,
 		formatLabel: 'Formato de imagen',
@@ -160,8 +155,6 @@ const es: Messages = {
 		formatInstagram: '4:5 para Instagram',
 		downloadImage: 'Descargar imagen',
 		nativeTitle: 'Mi carta natal',
-		post: (sun: string, moon: string, rising?: string) =>
-			`Mi carta natal: Sol en ${sun}, Luna en ${moon}${rising ? `, ascendente ${rising}` : ''}.`
 	},
 	deep: {
 		title: 'Lectura profunda',
@@ -194,7 +187,6 @@ const es: Messages = {
 		title: 'Carta natal',
 		chartData: 'Datos de la carta',
 		timeUnknown: 'hora desconocida',
-		hidden: 'Datos de nacimiento ocultos',
 		footer: 'Calculado con Swiss Ephemeris  ·  project-webway.vercel.app'
 	},
 	footer: {
