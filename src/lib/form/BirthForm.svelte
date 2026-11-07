@@ -167,7 +167,8 @@
 	.when .field { margin-bottom: 0.25rem; }
 	/* Air between the date (and its spelled-out echo) and the checkbox, and below it before the place. */
 	.unknown { margin: 0.875rem 0 1.375rem; }
-	.check input { width: auto; }
+	/* No browser margin: the box lines up with the fields' left edge. */
+	.check input { width: auto; margin: 0; }
 	.offset { display: flex; flex-wrap: wrap; align-items: center; gap: 0.375rem; font-size: 0.8125rem; color: var(--dim); margin: -0.25rem 0 0.5rem; }
 	.offset .mono { color: var(--ink); }
 	.offset input { width: 5.625rem; font-size: 0.8125rem; padding: 2px 0; }
