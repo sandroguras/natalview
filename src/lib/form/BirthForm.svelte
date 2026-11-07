@@ -121,8 +121,9 @@
 		<p class="note err">{msg.form.outOfRange}</p>
 	{/if}
 
-	<details class="settings">
-		<summary>{msg.form.settings}</summary>
+	<!-- Always open: tucked in a dropdown, people missed that the zodiac and houses can be changed. -->
+	<fieldset class="settings">
+		<legend>{msg.form.settings}</legend>
 		<div class="pair">
 			<div class="field">
 				<label for="zodiac">{msg.form.zodiac}</label>
@@ -145,7 +146,7 @@
 				<option value="true">{msg.form.trueNode}</option>
 			</select>
 		</div>
-	</details>
+	</fieldset>
 
 	<button class="cast" type="submit" disabled={resolved?.status !== 'ok'} aria-describedby={blocker ? 'cast-blocker' : undefined}>{msg.form.cast}</button>
 	{#if blocker}<p class="fine blocker" id="cast-blocker">{blocker}</p>{/if}
@@ -178,8 +179,10 @@
 	.ghost { flex: 1; padding: 0.625rem; background: transparent; border: 1px solid var(--line); color: var(--ink); }
 	.link { background: none; border: 0; padding: 0; color: var(--metal); font: 400 0.75rem var(--sans); text-decoration: underline; text-underline-offset: 0.1875rem; }
 	.link:hover { transform: none; }
-	.settings { margin: 0.25rem 0 0.875rem; font-size: 0.8125rem; color: var(--dim); }
-	.settings summary { cursor: pointer; margin-bottom: 0.625rem; }
+	/* A titled group under a hairline, so it reads as part of the form and not as a footnote. */
+	.settings { min-width: 0; margin: 1rem 0 1rem; padding: 1rem 0 0; border: 0; border-top: 1px solid var(--line); }
+	.settings legend { float: left; width: 100%; padding: 0; margin: 0 0 0.875rem; font: 500 0.875rem var(--sans); color: var(--dim); }
+	.settings legend + * { clear: left; }
 	.cast { width: 100%; margin-top: 0.25rem; padding: 0.9375rem; background: var(--metal); border: 1px solid var(--metal); color: var(--btn-ink); letter-spacing: 0.03em; }
 	.cast:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
 	.fine { font-size: 0.75rem; color: var(--faint); margin: 0.75rem 0 0; }
@@ -191,8 +194,6 @@
 		.check { min-height: 2.75rem; font-size: 0.875rem; gap: 0.625rem; }
 		.check input { width: 1.25rem; height: 1.25rem; min-height: 0; margin: 0; }
 		.unknown { margin: 0.5rem 0 1rem; }
-		/* Padding rather than flex, so the disclosure triangle stays. */
-		.settings summary { padding: 0.75rem 0; margin-bottom: 0.25rem; }
 		.link { display: inline-flex; align-items: center; min-height: 2.75rem; }
 	}
 	/* iOS Safari draws the time field as a centred button that ignores the height above, so its line sat
