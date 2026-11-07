@@ -4,7 +4,7 @@ import { buildChart } from '$lib/astro/chart';
 import { initEphemeris } from '$lib/astro/ephemeris';
 import { julianDayUT } from '$lib/astro/julian';
 import { DEFAULT_SETTINGS, type Chart, type Point } from '$lib/astro/types';
-import { buildTableModel as buildWithNames, rowPhase } from './tableModel';
+import { buildTableModel as buildWithNames, pairTableMs, PAIR_TABLE_MS, quickCellAt, quickRowWindow, rowPhase } from './tableModel';
 
 const buildTableModel = (c: Chart) => buildWithNames(c, en.bodies);
 
@@ -59,4 +59,41 @@ describe('rowPhase', () => {
 	it('waits before the row starts', () => expect(rowPhase(0, false, 0)).toBe('waiting'));
 	it('is live while its planet travels', () => expect(rowPhase(0, false, 2400)).toBe('live'));
 	it('is done at the end', () => expect(rowPhase(0, false, Infinity)).toBe('done'));
+});
+
+describe('quick pace', () => {
+	const pace = { rows: 17, ms: 1000 };
+	it('lands the first row at once and the last one exactly at the end', () => {
+		expect(quickRowWindow(0, pace).start).toBe(0);
+		const last = quickRowWindow(16, pace);
+		expect(last.start + last.dur).toBeCloseTo(1000);
+	});
+	it('starts the rows evenly, top to bottom', () => {
+		const starts = Array.from({ length: 17 }, (_, i) => quickRowWindow(i, pace).start);
+		for (let i = 1; i < starts.length; i++) expect(starts[i] - starts[i - 1]).toBeCloseTo(starts[1]);
+	});
+	it("pops a row's cells while that row is landing, not after all rows", () => {
+		for (let i = 0; i < 17; i++) {
+			const w = quickRowWindow(i, pace);
+			expect(quickCellAt(i, pace)).toBeGreaterThan(w.start);
+			expect(quickCellAt(i, pace)).toBeLessThan(w.start + w.dur);
+		}
+	});
+	it('drives rowPhase when given, angles included', () => {
+		expect(rowPhase(16, true, 999, pace)).toBe('live');
+		expect(rowPhase(16, true, 1001, pace)).toBe('done');
+		expect(rowPhase(0, false, 0, pace)).toBe('live');
+	});
+	it('handles a single row', () => expect(quickRowWindow(0, { rows: 1, ms: 1000 }).start).toBe(0));
+});
+
+describe('pairTableMs', () => {
+	it('defaults to a second', () => {
+		expect(PAIR_TABLE_MS).toBe(1000);
+		expect(pairTableMs('')).toBe(1000);
+	});
+	it('takes ?anim from the link', () => expect(pairTableMs('?anim=600')).toBe(600));
+	it('ignores nonsense and extremes', () => {
+		for (const q of ['?anim=fast', '?anim=0', '?anim=50', '?anim=20000', '?anim=']) expect(pairTableMs(q)).toBe(1000);
+	});
 });
