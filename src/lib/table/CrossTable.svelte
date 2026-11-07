@@ -8,7 +8,9 @@
 	import PairChip from '$lib/result/PairChip.svelte';
 
 	/** The aspects between two charts, closest first: whose planet, the aspect, whose planet, the orb. */
-	let { cross, labels, signA, signB }: { cross: CrossAspect[]; labels: PairLabels; signA: number; signB: number } = $props();
+	let {
+		cross, labels, signA, signB, compact = false
+	}: { cross: CrossAspect[]; labels: PairLabels; signA: number; signB: number; /** Shorter rows, to sit in a column. */ compact?: boolean } = $props();
 
 	const m = $derived(i18n.m);
 </script>
@@ -18,7 +20,7 @@
 	<span class="g sym" aria-hidden="true">{BODY_GLYPHS[id].isText ? '' : BODY_GLYPHS[id].glyph}</span>{m.bodies[id]}
 {/snippet}
 
-<table class="cross">
+<table class="cross" class:compact>
 	<caption class="sr">{m.pair.crossTitle}</caption>
 	<thead>
 		<tr>
@@ -70,7 +72,16 @@
 		td.asp { text-align: center; }
 		.mark { padding: 0.125rem; }
 	}
+	.compact { max-width: none; font-size: 0.8125rem; }
+	.compact td { height: 2rem; padding-top: 0.125rem; padding-bottom: 0.125rem; }
+	.compact .g, .compact .asp .ag { font-size: 1rem; }
+	/* A compact list in a tight column: the aspect by its glyph alone, as on phones. */
+	@container (max-width: 26rem) {
+		.compact .aname { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+		.compact td.asp { text-align: center; }
+		.compact .mark { padding: 0.125rem; }
+	}
 	@media (pointer: coarse) {
-		td { height: 2.75rem; }
+		td, .compact td { height: 2.75rem; }
 	}
 </style>
