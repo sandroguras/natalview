@@ -272,12 +272,12 @@
 					</g>
 				{/if}
 			{/each}
-			<!-- The aspect's glyph on its line, on a small disc of the background so it reads over crossings. -->
+			<!-- The aspect's glyph on its line. A thin outline in the background colour cuts the line under it (the glyph
+			     is the line's own colour, so without it the two would merge); no disc, which hid too much of the lines. -->
 			{#each lines as l, k}
 				{#if progress(T, lineWindow(k)) >= 1}
 					<g class="aglyph" opacity={lineOpacity(l.ids)}>
-						<circle cx={l.mid[0]} cy={l.mid[1]} r="17" fill="var(--bg)" />
-						<text class="sym" x={l.mid[0]} y={l.mid[1]} font-size="28" text-anchor="middle" dominant-baseline="central" fill="var(--{l.tone})">{l.glyph}</text>
+						<text class="sym" x={l.mid[0]} y={l.mid[1]} font-size="22" text-anchor="middle" dominant-baseline="central" fill="var(--{l.tone})" paint-order="stroke" stroke="var(--bg)" stroke-width="5" stroke-linejoin="round">{l.glyph}</text>
 					</g>
 				{/if}
 			{/each}
