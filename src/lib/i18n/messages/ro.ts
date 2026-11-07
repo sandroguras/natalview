@@ -244,8 +244,8 @@ const ro: Messages = {
 		counts: (total: number, harmonious: number, tense: number, conjunctions: number) =>
 			`${total} ${ASPECTS[plural.select(total)] ?? ASPECTS.other} între hărțile voastre: ${harmonious} ${HARMONIOUS[plural.select(harmonious)] ?? HARMONIOUS.other}, ${tense} ${TENSE[plural.select(tense)] ?? TENSE.other}, ${conjunctions} ${CONJUNCTIONS[plural.select(conjunctions)] ?? CONJUNCTIONS.other}.`,
 		closest: (list: string) => `Cele mai exacte: ${list}.`,
-		contact: (aLabel: string, aBody: string, aspect: string, bLabel: string, bBody: string, orb: string) =>
-			`${aBody} (${aLabel}) — ${aspect} — ${bBody} (${bLabel}), orb ${orb}`,
+		contact: (aLabel: string, aBody: string, aspect: string, bLabel: string, bBody: string) =>
+			`${aBody} (${aLabel}) — ${aspect} — ${bBody} (${bLabel})`,
 		noContacts: 'Între aceste hărți nu există aspecte în limitele orbelor.',
 		unknownTime: (label: string) =>
 			`${label}: ora nașterii nu este cunoscută, așa că Luna este aproximativă, iar Ascendentul și casele sunt omise.`,

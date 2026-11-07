@@ -257,8 +257,8 @@ const fr: Messages = {
 		counts: (total: number, harmonious: number, tense: number, conjunctions: number) =>
 			`${count(total, 'aspect', 'aspects')} entre vos deux thèmes : ${count(harmonious, 'harmonieux', 'harmonieux')}, ${count(tense, 'tendu', 'tendus')}, ${count(conjunctions, 'conjonction', 'conjonctions')}.`,
 		closest: (list: string) => `Les plus précis : ${list}.`,
-		contact: (aLabel: string, aBody: string, aspect: string, bLabel: string, bBody: string, orb: string) =>
-			`${aBody} (${aLabel}) en ${aspect} avec ${bBody} (${bLabel}), orbe ${orb}`,
+		contact: (aLabel: string, aBody: string, aspect: string, bLabel: string, bBody: string) =>
+			`${aBody} (${aLabel}) en ${aspect} avec ${bBody} (${bLabel})`,
 		noContacts: 'Aucun aspect entre ces thèmes dans les orbes.',
 		unknownTime: (label: string) =>
 			`${label} : l’heure de naissance est inconnue, la Lune est donc approximative et l’Ascendant et les maisons sont omis.`,

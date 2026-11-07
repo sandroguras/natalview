@@ -1,4 +1,3 @@
-import { formatOrb } from '$lib/astro/format';
 import type { CrossAspect } from '$lib/astro/synastry';
 import type { BodyId, Chart } from '$lib/astro/types';
 import type { Messages } from '$lib/i18n';
@@ -41,10 +40,9 @@ export function closestContacts(cross: CrossAspect[], topic: PairTopic, n = 3): 
 	return picked.sort((x, y) => x.orb - y.orb);
 }
 
-/** One contact as a phrase; an approximate orb (unknown birth time and the Moon) is marked with ≈. */
+/** One contact as a phrase — bodies, signs and the aspect; no orb, which reads as noise in prose. */
 export function contactText(c: CrossAspect, labels: PairLabels, m: Messages): string {
-	const orb = (c.approx ? '≈ ' : '') + formatOrb(c.orb);
-	return m.pair.contact(labels.a, m.bodies[c.a], m.aspects[c.type], labels.b, m.bodies[c.b], orb);
+	return m.pair.contact(labels.a, m.bodies[c.a], m.aspects[c.type], labels.b, m.bodies[c.b]);
 }
 
 /** Counts of harmonious, tense and conjunction contacts, then the closest ones for the topic. */

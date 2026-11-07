@@ -121,6 +121,8 @@
 		{@const c = current === 'a' ? a : b}
 		<p class="meta">{m.pair.chartDataOf(current === 'a' ? labels.a : labels.b)} · {m.table.counts(c.points.length, c.aspects.length)}</p>
 		<ChartTable chart={c} t={fresh ? t : Infinity} still={!fresh} />
+		<!-- Only a person's table opens planet notes; the aspects between the charts don't. -->
+		<p class="hint">{m.table.hint}</p>
 	{/if}
 </div>
 
@@ -142,6 +144,7 @@
 	.sym { font-size: 1.0625rem; line-height: 1; }
 	.panel { margin-top: 1.5rem; }
 	.meta { margin: 0 0 0.75rem; font: 400 0.75rem var(--mono); color: var(--dim); }
+	.hint { font-size: 0.75rem; color: var(--faint); margin: 0.75rem 0 0; }
 	/* Phones: the aspects tab on its own row, the two people side by side under it. */
 	@media (max-width: 40em) {
 		/* No rule above the tabs on phones: the pills are their own edge. */

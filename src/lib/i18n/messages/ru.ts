@@ -247,8 +247,8 @@ const ru: Messages = {
 		counts: (total: number, harmonious: number, tense: number, conjunctions: number) =>
 			`${total} ${forms(total, { one: 'аспект', few: 'аспекта', many: 'аспектов', other: 'аспекта' })} между вашими картами: ${harmonious} ${forms(harmonious, { one: 'гармоничный', few: 'гармоничных', many: 'гармоничных', other: 'гармоничных' })}, ${tense} ${forms(tense, { one: 'напряжённый', few: 'напряжённых', many: 'напряжённых', other: 'напряжённых' })}, ${conjunctions} ${forms(conjunctions, { one: 'соединение', few: 'соединения', many: 'соединений', other: 'соединения' })}.`,
 		closest: (list: string) => `Самые точные: ${list}.`,
-		contact: (aLabel: string, aBody: string, aspect: string, bLabel: string, bBody: string, orb: string) =>
-			`${aBody} (${aLabel}) — ${aspect} — ${bBody} (${bLabel}), орбис ${orb}`,
+		contact: (aLabel: string, aBody: string, aspect: string, bLabel: string, bBody: string) =>
+			`${aBody} (${aLabel}) — ${aspect} — ${bBody} (${bLabel})`,
 		noContacts: 'Между этими картами нет аспектов в пределах орбисов.',
 		unknownTime: (label: string) =>
 			`${label}: время рождения неизвестно, поэтому положение Луны приблизительное, а Асцендент и дома не показаны.`,

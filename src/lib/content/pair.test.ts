@@ -1,5 +1,4 @@
 import { beforeAll, describe, expect, it } from 'vitest';
-import { formatOrb } from '$lib/astro/format';
 import { findCrossAspects, type CrossAspect } from '$lib/astro/synastry';
 import { pairFixture, type PairFixture } from '$lib/astro/__fixtures__/pair';
 import en from '$lib/i18n/messages/en';
@@ -67,13 +66,9 @@ describe('pairSummary', () => {
 		const two = [c('saturn', 'node', 'trine', 0.1), c('sun', 'moon', 'trine', 1), c('jupiter', 'node', 'sextile', 3), c('venus', 'saturn', 'square', 4)];
 		expect(closestContacts(two, 'love').map((x) => x.orb)).toEqual([0.1, 1, 4].sort((x, y) => x - y));
 	});
-	it('prints orbs with formatOrb and ≈ before an approximate one', () => {
-		expect(contactText(c('sun', 'moon', 'trine', 1.3), L, en)).toBe(
-			`Virgo’s Sun trine Gemini’s Moon (${formatOrb(1.3)})`
-		);
-		expect(contactText(c('moon', 'moon', 'trine', 1.3, true), L, en)).toBe(
-			`Virgo’s Moon trine Gemini’s Moon (≈ ${formatOrb(1.3)})`
-		);
+	it('names the bodies and the aspect, with no orb', () => {
+		expect(contactText(c('sun', 'moon', 'trine', 1.3), L, en)).toBe('Virgo’s Sun trine Gemini’s Moon');
+		expect(contactText(c('moon', 'moon', 'trine', 1.3, true), L, en)).toBe('Virgo’s Moon trine Gemini’s Moon');
 	});
 	it('works on the real test pair', () => {
 		const s = pairSummary(findCrossAspects(fx.pairA, fx.pairB), 'love', pairLabels(fx.pairA, fx.pairB, en), en);

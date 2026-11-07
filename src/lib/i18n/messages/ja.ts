@@ -229,8 +229,8 @@ const ja: Messages = {
 		counts: (total: number, harmonious: number, tense: number, conjunctions: number) =>
 			`2つのチャートの間に ${total} 個のアスペクト：調和 ${harmonious}、緊張 ${tense}、コンジャンクション ${conjunctions}。`,
 		closest: (list: string) => `最も正確なもの：${list}。`,
-		contact: (aLabel: string, aBody: string, aspect: string, bLabel: string, bBody: string, orb: string) =>
-			`${aLabel}の${aBody}と${bLabel}の${bBody}の${aspect}（${orb}）`,
+		contact: (aLabel: string, aBody: string, aspect: string, bLabel: string, bBody: string) =>
+			`${aLabel}の${aBody}と${bLabel}の${bBody}の${aspect}`,
 		noContacts: 'この2つのチャートの間には、オーブ内のアスペクトがありません。',
 		unknownTime: (label: string) =>
 			`${label}：出生時刻が不明のため、月は概算で、アセンダントとハウスは省略しています。`,

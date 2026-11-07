@@ -229,8 +229,8 @@ const zh: Messages = {
 		counts: (total: number, harmonious: number, tense: number, conjunctions: number) =>
 			`两张星盘之间共有 ${total} 个相位：${harmonious} 个和谐，${tense} 个紧张，${conjunctions} 个合相。`,
 		closest: (list: string) => `最精确的有：${list}。`,
-		contact: (aLabel: string, aBody: string, aspect: string, bLabel: string, bBody: string, orb: string) =>
-			`${aLabel}的${aBody}与${bLabel}的${bBody}${aspect}（${orb}）`,
+		contact: (aLabel: string, aBody: string, aspect: string, bLabel: string, bBody: string) =>
+			`${aLabel}的${aBody}与${bLabel}的${bBody}${aspect}`,
 		noContacts: '这两张星盘之间在容许度内没有相位。',
 		unknownTime: (label: string) =>
 			`${label}：出生时间未知，所以月亮位置是近似的，上升点和宫位已省略。`,

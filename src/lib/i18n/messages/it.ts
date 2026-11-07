@@ -240,8 +240,8 @@ const it: Messages = {
 		counts: (total: number, harmonious: number, tense: number, conjunctions: number) =>
 			`${total} ${total === 1 ? 'aspetto' : 'aspetti'} tra i vostri temi: ${harmonious} ${harmonious === 1 ? 'armonico' : 'armonici'}, ${tense} ${tense === 1 ? 'teso' : 'tesi'}, ${conjunctions} ${conjunctions === 1 ? 'congiunzione' : 'congiunzioni'}.`,
 		closest: (list: string) => `I più precisi: ${list}.`,
-		contact: (aLabel: string, aBody: string, aspect: string, bLabel: string, bBody: string, orb: string) =>
-			`${aBody} di ${aLabel} in ${aspect} con ${bBody} di ${bLabel} (${orb})`,
+		contact: (aLabel: string, aBody: string, aspect: string, bLabel: string, bBody: string) =>
+			`${aBody} di ${aLabel} in ${aspect} con ${bBody} di ${bLabel}`,
 		noContacts: 'Nessun aspetto tra questi temi entro gli orbi.',
 		unknownTime: (label: string) =>
 			`${label}: l’ora di nascita è sconosciuta, quindi la Luna è approssimativa e l’Ascendente e le case sono omessi.`,
