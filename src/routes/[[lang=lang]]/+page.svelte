@@ -294,7 +294,7 @@
 	<div class="panel" bind:this={panelEl} style:align-self={pins && 'start'} style:margin-top={pins && `${pins.panel}px`}>
 		{#if engineError}<p class="err">{engineError}</p>{/if}
 		{#if showResult && chart && meta && share}
-			<ResultPanel {chart} {meta} {share} {mismatch} still={instant} shared={instant} onedit={edit} onnew={startOwn} onexpand={pinPanel} />
+			<ResultPanel {chart} {meta} {share} {mismatch} still={instant} shared={instant} onedit={edit} onnew={startOwn} onexpand={pinPanel} onsettle={finish} />
 		{:else}
 			<!-- Chinese and Japanese put no space between words. -->
 			<h1>{msg.hero.titleBefore}<br /><i>{msg.hero.titleAccent}</i>{i18n.locale === 'zh' || i18n.locale === 'ja' ? '' : ' '}{msg.hero.titleAfter}</h1>

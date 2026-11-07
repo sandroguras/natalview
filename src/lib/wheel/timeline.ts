@@ -60,3 +60,9 @@ export function tableClock(msSinceSeen: number): number {
 	if (msSinceSeen === Infinity) return Infinity;
 	return msSinceSeen + TIMELINE.PLANETS_START - 300;
 }
+
+/**
+ * Aspect-line opacity on the wheel: at rest, and while a planet is hovered (its lines lit, the others dimmed).
+ * The exported picture always shows the rest value, whatever is hovered when it is captured.
+ */
+export const ASPECT_LINE_OPACITY = { rest: 0.85, lit: 1, dimmed: 0.16 } as const;

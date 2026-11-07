@@ -8,21 +8,61 @@ import { dateEcho } from '$lib/time/dates';
 import type { Chart, Element, Mode } from '$lib/astro/types';
 import { buildTableModel } from '$lib/table/tableModel';
 import { formatOffsetSeconds } from '$lib/time/resolve';
+import { ASPECT_LINE_OPACITY } from '$lib/wheel/timeline';
 import type { ExportMeta } from './aiText';
 
 export const IMAGE_WIDTH = 1200;
 
 export type ThemeColors = Record<string, string>;
 
+/** The picture is always light, whatever theme the page is in: a white sheet reads well on Reddit, Instagram and paper. */
+export const LIGHT_COLORS: ThemeColors = {
+	bg: '#ffffff',
+	bg2: '#f3f1ec',
+	panel: '#f6f4ef',
+	line: '#c8c2b6',
+	ink: '#1c1814',
+	dim: '#5e5548',
+	faint: '#8d8473',
+	metal: '#7c2d1a',
+	metal2: '#a78a5e',
+	glow: 'rgba(124,45,26,0)',
+	fire: '#b5381d',
+	earth: '#56702a',
+	air: '#a07a12',
+	water: '#1d6a78',
+	soft: '#1d6a78',
+	hard: '#b5381d',
+	laser: '#d4471c',
+	'laser-core': '#ffffff'
+};
+
+export interface ImageOptions {
+	/** Leave out the date, time and place; the chart itself stays. */
+	hideBirthData?: boolean;
+}
+
 const CJK_SANS = "'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei'";
 const CJK_SANS_JA = "'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans CJK JP', 'Yu Gothic', 'Meiryo'";
 const CJK_SERIF = "'Songti SC', 'Noto Serif CJK SC', 'SimSun'";
 const CJK_SERIF_JA = "'Hiragino Mincho ProN', 'Noto Serif CJK JP', 'Yu Mincho'";
 
-/** The same font stacks as the page (app.css): Golos Text for Cyrillic, system fonts for Chinese and Japanese. */
+/**
+ * The same font stacks as the page (app.css): Golos Text for Cyrillic, system fonts for Chinese and Japanese.
+ * A rasterised SVG cannot load the page's web fonts, so the first installed fallback draws everything. For every
+ * locale but Chinese and Japanese the Latin/Cyrillic system fonts come before the CJK ones: Hiragino Sans GB draws
+ * Cyrillic as full-width cells and PingFang SC has none, which spread Russian and Ukrainian text apart.
+ */
 export function fontStacks(locale: Locale) {
 	const cjkSans = locale === 'ja' ? CJK_SANS_JA : CJK_SANS;
 	const cjkSerif = locale === 'ja' ? CJK_SERIF_JA : CJK_SERIF;
+	if (locale !== 'zh' && locale !== 'ja') {
+		return {
+			SERIF: `'Cormorant Garamond', Georgia, 'Times New Roman', ${cjkSerif}, serif`,
+			SANS: `'Instrument Sans', 'Golos Text', system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, ${cjkSans}, sans-serif`,
+			MONO: `'IBM Plex Mono', Menlo, Consolas, ${cjkSans}, monospace`
+		};
+	}
 	return {
 		SERIF: `'Cormorant Garamond', ${cjkSerif}, Georgia, 'Times New Roman', serif`,
 		SANS: `'Instrument Sans', 'Golos Text', ${cjkSans}, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif`,
@@ -36,6 +76,17 @@ const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 /** Replaces var(--name) with the theme's colour; an image has no stylesheet to resolve them. */
 export function resolveCssVars(markup: string, colors: ThemeColors): string {
 	return markup.replace(/var\(--([\w-]+)\)/g, (_, name: string) => colors[name] ?? 'currentColor');
+}
+
+/**
+ * The wheel as the picture shows it: theme colours resolved, set into place, and at rest. A planet under the mouse
+ * (or tapped) at capture time would leave its aspect lines lit and the others dimmed; every aspect line gets the rest
+ * opacity back here, so the picture never depends on hover state or its timers.
+ */
+function placeWheel(markup: string, colors: ThemeColors, x: number, y: number, size: number): string {
+	return resolveCssVars(markup, colors)
+		.replace(/<line\b[^>]*\bclass="[^"]*\baline\b[^"]*"[^>]*>/g, (tag) => tag.replace(/(\s)opacity="[^"]*"/, `$1opacity="${ASPECT_LINE_OPACITY.rest}"`))
+		.replace(/<svg\b[^>]*>/, `<svg x="${x}" y="${y}" width="${size}" height="${size}" viewBox="0 0 1000 1000" overflow="visible">`);
 }
 
 function humanDate(meta: ExportMeta, msg: Messages, locale: Locale): string {
@@ -53,7 +104,8 @@ export function buildChartSvg(
 	wheelMarkup: string,
 	colors: ThemeColors,
 	m: Messages,
-	locale: Locale
+	locale: Locale,
+	opts: ImageOptions = {}
 ): { svg: string; width: number; height: number } {
 	const { SERIF, SANS, MONO } = fontStacks(locale);
 	const W = IMAGE_WIDTH;
@@ -67,15 +119,13 @@ export function buildChartSvg(
 		.map((p) => `${p.id === 'asc' ? m.result.rising : p.id === 'sun' ? m.result.sun : m.result.moon} ${m.signs[p.sign]}`)
 		.join('  ·  ');
 	parts.push(text(pad, 92, esc(m.image.title), `font-family="${SERIF}" font-size="52" fill="${c('ink')}"`));
-	parts.push(text(pad, 132, esc(`${humanDate(meta, m, locale)}  ·  ${meta.placeLabel}`), `font-family="${SANS}" font-size="20" fill="${c('dim')}"`));
+	parts.push(text(pad, 132, esc(opts.hideBirthData ? m.image.hidden : `${humanDate(meta, m, locale)}  ·  ${meta.placeLabel}`), `font-family="${SANS}" font-size="20" fill="${c('dim')}"`));
 	parts.push(text(pad, 166, esc(big3), `font-family="${SERIF}" font-size="26" fill="${c('metal')}"`));
 
 	// Wheel (the live SVG from the page, final frame)
 	const wheelTop = 196;
 	const wheelSize = W - pad * 2;
-	const wheel = resolveCssVars(wheelMarkup, colors)
-		.replace(/<svg\b[^>]*>/, `<svg x="${pad}" y="${wheelTop}" width="${wheelSize}" height="${wheelSize}" viewBox="0 0 1000 1000" overflow="visible">`);
-	parts.push(wheel);
+	parts.push(placeWheel(wheelMarkup, colors, pad, wheelTop, wheelSize));
 
 	// Table: positions on the left, aspect staircase continuing each row, elements grid in the empty corner
 	const rows = buildTableModel(chart, m.bodies);
@@ -160,14 +210,57 @@ export function buildChartSvg(
 	return { svg, width: W, height: H };
 }
 
-export const imageFilename = (meta: ExportMeta) => `natal-chart-${meta.date}.jpg`;
+export const INSTAGRAM_SIZE = { width: 1080, height: 1350 };
 
-/** Theme colours from the page's CSS custom properties. */
-export function readThemeColors(): ThemeColors {
-	const css = getComputedStyle(document.documentElement);
-	const names = ['bg', 'bg2', 'panel', 'line', 'ink', 'dim', 'faint', 'metal', 'metal2', 'glow', 'fire', 'earth', 'air', 'water', 'soft', 'hard', 'laser', 'laser-core'];
-	return Object.fromEntries(names.map((n) => [n, css.getPropertyValue(`--${n}`).trim()]));
+/** Instagram's feed crops anything taller than 4:5, so it gets its own picture: a big wheel, the big three, the site name. */
+export function buildInstagramSvg(
+	chart: Chart,
+	meta: ExportMeta,
+	wheelMarkup: string,
+	colors: ThemeColors,
+	m: Messages,
+	locale: Locale,
+	opts: ImageOptions = {}
+): { svg: string; width: number; height: number } {
+	const { SERIF, SANS } = fontStacks(locale);
+	const { width: W, height: H } = INSTAGRAM_SIZE;
+	const c = (k: string) => colors[k] ?? '#888';
+	const parts: string[] = [];
+	const mid = W / 2;
+
+	parts.push(text(mid, 66, esc(m.image.title), `font-family="${SERIF}" font-size="46" text-anchor="middle" fill="${c('ink')}"`));
+	parts.push(text(mid, 102, esc(opts.hideBirthData ? m.image.hidden : `${humanDate(meta, m, locale)}  ·  ${meta.placeLabel}`), `font-family="${SANS}" font-size="20" text-anchor="middle" fill="${c('dim')}"`));
+
+	const wheelSize = 940;
+	const wheelTop = 124;
+	parts.push(placeWheel(wheelMarkup, colors, (W - wheelSize) / 2, wheelTop, wheelSize));
+
+	const big3 = chart.points
+		.filter((p) => p.id === 'sun' || p.id === 'moon' || p.id === 'asc')
+		.map((p) => ({ label: p.id === 'asc' ? m.result.rising : p.id === 'sun' ? m.result.sun : m.result.moon, sign: p.sign, order: p.id === 'sun' ? 0 : p.id === 'moon' ? 1 : 2 }))
+		.sort((a, b) => a.order - b.order);
+	const colW = W / big3.length;
+	big3.forEach((b, i) => {
+		const x = colW * i + colW / 2;
+		parts.push(text(x, 1138, esc(b.label), `font-family="${SANS}" font-size="20" letter-spacing="2" text-anchor="middle" fill="${c('dim')}"`));
+		parts.push(
+			text(x, 1192, `<tspan font-family="${SYM}" fill="${c(elementOf(b.sign))}">${SIGN_GLYPHS[b.sign]}</tspan> ${esc(m.signs[b.sign])}`, `font-family="${SERIF}" font-size="46" text-anchor="middle" fill="${c('ink')}"`)
+		);
+	});
+
+	parts.push(text(mid, 1314, esc(m.image.footer), `font-family="${SANS}" font-size="18" text-anchor="middle" fill="${c('faint')}"`));
+
+	const svg =
+		`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">` +
+		`<style>.sym{font-family:${SYM};font-variant-emoji:text}</style>` +
+		`<rect width="${W}" height="${H}" fill="${c('bg')}"/>` +
+		parts.join('') +
+		`</svg>`;
+	return { svg, width: W, height: H };
 }
+
+export const imageFilename = (meta: ExportMeta, opts: { hidden?: boolean; variant?: 'tall' | 'instagram' } = {}) =>
+	`natal-chart${opts.hidden ? '' : `-${meta.date}`}${opts.variant === 'instagram' ? '-instagram' : ''}.jpg`;
 
 /**
  * Rasterises the SVG and returns a JPEG blob. 1.25× (1500 px wide, wider than any phone screen) at 80% quality keeps

@@ -2,6 +2,7 @@ import type { Messages } from '../index';
 
 /** Key paths that are rightly identical to English in this language (e.g. a planet name). */
 export const sameAsEnglish: string[] = [
+	'share.text',
 	'bodies.venus', 'bodies.mars', 'bodies.jupiter', 'bodies.saturn', 'bodies.uranus', 'bodies.pluto',
 	'bodies.lilith', 'bodies.chiron', 'bodies.vertex',
 	'table.applyingShort', 'table.separatingShort', 'table.modes.fixed',
@@ -143,6 +144,13 @@ const de: Messages = {
 		on: (network: string) => `Auf ${network} teilen`,
 		moreApps: 'Weitere Apps',
 		privacy: 'Alle mit dem Link sehen diese Geburtsdaten.',
+		image: 'Bild',
+		text: 'Text',
+		hide: 'Geburtsdatum und -ort ausblenden',
+		saved: 'Bild gespeichert',
+		savedCopied: 'Bild gespeichert, Text kopiert. Füge das Bild in deinen Beitrag ein',
+		instagramDesktop: 'Bild gespeichert. Poste es über die Instagram-App auf deinem Handy',
+		instagramNeedsImage: 'Hake „Bild“ an, um auf Instagram zu teilen',
 		nativeTitle: 'Mein Geburtshoroskop',
 		post: (sun: string, moon: string, rising?: string) =>
 			`Mein Geburtshoroskop: Sonne ${inSign(sun)}, Mond ${inSign(moon)}${rising ? `, Aszendent ${rising}` : ''}.`
@@ -177,6 +185,7 @@ const de: Messages = {
 		title: 'Geburtshoroskop',
 		chartData: 'Horoskopdaten',
 		timeUnknown: 'Uhrzeit unbekannt',
+		hidden: 'Geburtsdaten ausgeblendet',
 		footer: 'Berechnet mit Swiss Ephemeris  ·  project-webway.vercel.app'
 	},
 	footer: {

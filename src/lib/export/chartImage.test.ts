@@ -5,7 +5,8 @@ import { initEphemeris } from '$lib/astro/ephemeris';
 import { julianDayUT } from '$lib/astro/julian';
 import { DEFAULT_SETTINGS, type Chart } from '$lib/astro/types';
 import type { ExportMeta } from './aiText';
-import { buildChartSvg, IMAGE_WIDTH, imageFilename, resolveCssVars } from './chartImage';
+import { buildChartSvg, buildInstagramSvg, IMAGE_WIDTH, imageFilename, LIGHT_COLORS, resolveCssVars } from './chartImage';
+import { ASPECT_LINE_OPACITY } from '$lib/wheel/timeline';
 
 const colors = { bg: '#0c0a12', bg2: '#15111d', panel: '#191422', line: '#3a3145', ink: '#efe6d4', dim: '#a2967f', faint: '#6d6456', metal: '#cda85f', fire: '#e5714c', earth: '#9db368', air: '#e4cf8a', water: '#67b7c2', soft: '#6fb4c4', hard: '#e5714c', glow: 'rgba(205,168,95,.13)' };
 const meta: ExportMeta = { date: '1992-06-03', time: '07:40', offsetSeconds: 3600, tz: 'Europe/Lisbon', placeLabel: 'Lisbon, Portugal', lat: 38.7167, lon: -9.1333 };
@@ -56,6 +57,28 @@ describe('buildChartSvg', () => {
 	});
 });
 
+describe('hover on the wheel', () => {
+	// A planet under the mouse (or tapped) lights its aspect lines and dims the rest; the picture shows the wheel at rest.
+	const hovered =
+		'<svg viewBox="0 0 1000 1000"><g>' +
+		'<line pathLength="1" x1="1" class="aline" stroke="var(--soft)" stroke-width="1.6" opacity="0.16"></line>' +
+		// Svelte adds its scoping class next to "aline" on the page.
+		'<line opacity="1" class="aline svelte-1x2y3z" x1="2" stroke="var(--hard)"></line>' +
+		'<line class="aline" x1="3" stroke="var(--hard)" stroke-width="0.9" opacity="0.16"/>' +
+		'</g><circle r="1.6" opacity=".55"></circle><line x1="4" opacity="0.55"></line></svg>';
+	const alineOpacities = (svg: string) => [...svg.matchAll(/<line\b[^>]*class="[^"]*\baline\b[^"]*"[^>]*>/g)].map((t) => t[0].match(/\sopacity="([^"]*)"/)?.[1]);
+	it('leaves no dimmed or highlighted aspect line in the tall picture', () => {
+		const { svg } = buildChartSvg(chart, meta, hovered, LIGHT_COLORS, en, 'en');
+		expect(alineOpacities(svg)).toEqual([String(ASPECT_LINE_OPACITY.rest), String(ASPECT_LINE_OPACITY.rest), String(ASPECT_LINE_OPACITY.rest)]);
+		expect(svg).toContain('<circle r="1.6" opacity=".55">');
+		expect(svg).toContain('<line x1="4" opacity="0.55">');
+	});
+	it('leaves no dimmed or highlighted aspect line in the Instagram picture', () => {
+		const { svg } = buildInstagramSvg(chart, meta, hovered, LIGHT_COLORS, en, 'en');
+		expect(alineOpacities(svg)).toEqual([String(ASPECT_LINE_OPACITY.rest), String(ASPECT_LINE_OPACITY.rest), String(ASPECT_LINE_OPACITY.rest)]);
+	});
+});
+
 describe('imageFilename', () => {
 	it('uses the birth date and a .jpg extension', () => expect(imageFilename(meta)).toBe('natal-chart-1992-06-03.jpg'));
 });
@@ -68,5 +91,80 @@ describe('fontStacks', () => {
 		const ja = fontStacks('ja').SANS;
 		expect(ja.indexOf("'Hiragino Sans'")).toBeGreaterThan(-1);
 		expect(ja.indexOf("'Hiragino Sans'")).toBeLessThan(ja.indexOf("'PingFang SC'") === -1 ? Infinity : ja.indexOf("'PingFang SC'"));
+	});
+	// Inside a rasterised SVG the web fonts are missing, so the next family draws the text. A CJK font there draws
+	// Cyrillic as full-width cells ("С о л н ц е") and lacks і/ї/є/ґ, so Latin and Cyrillic locales reach the system fonts first.
+	const CJK = ['PingFang SC', 'Hiragino Sans GB', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans CJK', 'Microsoft YaHei', 'Yu Gothic', 'Meiryo', 'Songti SC', 'Noto Serif CJK', 'SimSun', 'Hiragino Mincho', 'Yu Mincho'];
+	const firstCjk = (stack: string) => Math.min(...CJK.map((f) => stack.indexOf(f)).filter((i) => i >= 0));
+	it.each(['en', 'ru', 'uk', 'de'] as const)('puts no CJK font before the system fonts for %s', async (locale) => {
+		const { fontStacks } = await import('./chartImage');
+		const { SANS, MONO, SERIF } = fontStacks(locale);
+		expect(SANS.indexOf('Helvetica')).toBeGreaterThan(-1);
+		expect(SANS.indexOf('Helvetica')).toBeLessThan(firstCjk(SANS));
+		expect(MONO.indexOf('Menlo')).toBeGreaterThan(-1);
+		expect(MONO.indexOf('Menlo')).toBeLessThan(firstCjk(MONO));
+		expect(SERIF.indexOf('Georgia')).toBeLessThan(firstCjk(SERIF));
+	});
+	it('keeps Chinese and Japanese leading with their CJK fonts', async () => {
+		const { fontStacks } = await import('./chartImage');
+		for (const locale of ['zh', 'ja'] as const) {
+			const { SANS, MONO, SERIF } = fontStacks(locale);
+			expect(firstCjk(SANS)).toBeLessThan(SANS.indexOf('Helvetica'));
+			expect(firstCjk(MONO)).toBeLessThan(MONO.indexOf('Menlo'));
+			expect(firstCjk(SERIF)).toBeLessThan(SERIF.indexOf('Georgia'));
+		}
+		expect(fontStacks('zh').SANS.indexOf("'PingFang SC'")).toBeLessThan(fontStacks('zh').SANS.indexOf('Helvetica'));
+		expect(fontStacks('ja').SANS.indexOf("'Hiragino Sans'")).toBeLessThan(fontStacks('ja').SANS.indexOf('Helvetica'));
+	});
+});
+
+describe('light picture', () => {
+	it('hides date, time and place when asked, keeping the chart', () => {
+		const { svg } = buildChartSvg(chart, meta, wheel, LIGHT_COLORS, en, 'en', { hideBirthData: true });
+		expect(svg).toContain(en.image.hidden);
+		expect(svg).not.toContain('Lisbon');
+		expect(svg).not.toContain('1992');
+		expect(svg).not.toContain('07:40');
+		expect(svg).toContain('viewBox="0 0 1000 1000"');
+	});
+	it('paints the wheel with the light palette', () => {
+		const dark = '<svg viewBox="0 0 1000 1000"><circle fill="var(--bg)" stroke="var(--ink)"/><stop style="stop-color: var(--bg)"/></svg>';
+		const { svg } = buildChartSvg(chart, meta, dark, LIGHT_COLORS, en, 'en');
+		expect(svg).toContain('<rect width="1200"');
+		expect(svg).toContain('fill="#ffffff"');
+		expect(svg).not.toMatch(/#0c0a12|#efe6d4/);
+	});
+	it('names files without the date when the birth data is hidden', () => {
+		expect(imageFilename(meta)).toBe('natal-chart-1992-06-03.jpg');
+		expect(imageFilename(meta, { variant: 'instagram' })).toBe('natal-chart-1992-06-03-instagram.jpg');
+		expect(imageFilename(meta, { hidden: true })).toBe('natal-chart.jpg');
+		expect(imageFilename(meta, { hidden: true, variant: 'instagram' })).toBe('natal-chart-instagram.jpg');
+	});
+});
+
+describe('buildInstagramSvg', () => {
+	it('is 4:5 with the wheel, the big three and the footer', () => {
+		const { svg, width, height } = buildInstagramSvg(chart, meta, wheel, LIGHT_COLORS, en, 'en');
+		expect([width, height]).toEqual([1080, 1350]);
+		expect(svg).toContain('viewBox="0 0 1000 1000"');
+		expect(svg).toContain(en.result.sun);
+		expect(svg).toContain(en.result.rising);
+		expect(svg).toContain(en.image.footer);
+		expect(svg).not.toContain('var(--');
+	});
+	it('drops Rising when the time is unknown', async () => {
+		const noTime = buildChart({ jdUT: julianDayUT(1992, 6, 3, 12), lat: 38.7167, lon: -9.1333, timeKnown: false, settings: DEFAULT_SETTINGS });
+		const { svg } = buildInstagramSvg(noTime, { ...meta, time: null }, wheel, LIGHT_COLORS, en, 'en');
+		expect(svg).not.toContain(en.result.rising);
+	});
+	it('hides the birth data when asked', () => {
+		const { svg } = buildInstagramSvg(chart, meta, wheel, LIGHT_COLORS, en, 'en', { hideBirthData: true });
+		expect(svg).toContain(en.image.hidden);
+		expect(svg).not.toContain('Lisbon');
+	});
+	it("uses the locale's font stacks", async () => {
+		const ja = (await import('$lib/i18n/messages/ja')).default;
+		const { svg } = buildInstagramSvg(chart, meta, wheel, LIGHT_COLORS, ja, 'ja');
+		expect(svg).toContain('Hiragino Sans');
 	});
 });

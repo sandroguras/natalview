@@ -2,6 +2,7 @@ import type { Messages } from '../index';
 
 /** Key paths that are rightly identical to English in this language (e.g. a planet name). */
 export const sameAsEnglish: string[] = [
+	'share.image',
 	'form.date',
 	'form.tropical',
 	'place.latitude',
@@ -155,6 +156,13 @@ const fr: Messages = {
 		on: (network: string) => `Partager sur ${network}`,
 		moreApps: 'Autres applis',
 		privacy: 'Toute personne disposant du lien voit ces données de naissance.',
+		image: 'Image',
+		text: 'Texte',
+		hide: 'Masquer la date et le lieu de naissance',
+		saved: 'Image enregistrée',
+		savedCopied: 'Image enregistrée, texte copié. Ajoutez l’image à votre publication',
+		instagramDesktop: 'Image enregistrée. Publiez-la depuis l’application Instagram de votre téléphone',
+		instagramNeedsImage: 'Cochez « Image » pour partager sur Instagram',
 		nativeTitle: 'Mon thème astral',
 		post: (sun: string, moon: string, rising?: string) =>
 			`Mon thème astral : Soleil en ${sun}, Lune en ${moon}${rising ? `, ascendant ${rising}` : ''}.`
@@ -188,6 +196,7 @@ const fr: Messages = {
 		title: 'Thème astral',
 		chartData: 'Données du thème',
 		timeUnknown: 'heure inconnue',
+		hidden: 'Données de naissance masquées',
 		footer: 'Calculé avec Swiss Ephemeris  ·  project-webway.vercel.app'
 	},
 	footer: {

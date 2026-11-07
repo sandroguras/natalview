@@ -146,6 +146,13 @@ const ru: Messages = {
 		on: (network: string) => `Поделиться в ${network}`,
 		moreApps: 'Другие приложения',
 		privacy: 'Любой, у кого есть ссылка, увидит эти данные рождения.',
+		image: 'Картинка',
+		text: 'Текст',
+		hide: 'Скрыть дату и место рождения',
+		saved: 'Картинка сохранена',
+		savedCopied: 'Картинка сохранена, текст скопирован. Вставь картинку в свой пост',
+		instagramDesktop: 'Картинка сохранена. Опубликуй её из приложения Instagram на телефоне',
+		instagramNeedsImage: 'Отметь «Картинка», чтобы поделиться в Instagram',
 		nativeTitle: 'Моя натальная карта',
 		post: (sun: string, moon: string, rising?: string) =>
 			`Моя натальная карта: ${inSign('Солнце', sun)}, ${inSign('Луна', moon)}${rising ? `, ${inSign('асцендент', rising)}` : ''}.`
@@ -180,6 +187,7 @@ const ru: Messages = {
 		title: 'Натальная карта',
 		chartData: 'Данные карты',
 		timeUnknown: 'время неизвестно',
+		hidden: 'Данные рождения скрыты',
 		footer: 'Рассчитано с помощью Swiss Ephemeris  ·  project-webway.vercel.app'
 	},
 	footer: {

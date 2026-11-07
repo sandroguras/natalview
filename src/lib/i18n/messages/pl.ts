@@ -140,6 +140,13 @@ const pl: Messages = {
 		on: (network: string) => `Udostępnij przez ${network}`,
 		moreApps: 'Inne aplikacje',
 		privacy: 'Każdy, kto ma link, zobaczy te dane urodzenia.',
+		image: 'Obraz',
+		text: 'Tekst',
+		hide: 'Ukryj datę i miejsce urodzenia',
+		saved: 'Obraz zapisany',
+		savedCopied: 'Obraz zapisany, tekst skopiowany. Wstaw obraz do swojego posta',
+		instagramDesktop: 'Obraz zapisany. Opublikuj go w aplikacji Instagram na telefonie',
+		instagramNeedsImage: 'Zaznacz „Obraz”, aby udostępnić na Instagramie',
 		nativeTitle: 'Mój horoskop urodzeniowy',
 		post: (sun: string, moon: string, rising?: string) =>
 			`Mój horoskop urodzeniowy: Słońce ${inSign(sun)}, Księżyc ${inSign(moon)}${rising ? `, ascendent ${inSign(rising)}` : ''}.`
@@ -175,6 +182,7 @@ const pl: Messages = {
 		title: 'Horoskop urodzeniowy',
 		chartData: 'Dane horoskopu',
 		timeUnknown: 'godzina nieznana',
+		hidden: 'Dane urodzenia ukryte',
 		footer: 'Obliczono za pomocą Swiss Ephemeris  ·  project-webway.vercel.app'
 	},
 	footer: {
