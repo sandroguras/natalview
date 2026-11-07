@@ -119,6 +119,9 @@
 
 <style>
 	.wrap { position: relative; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+	/* Where the table scrolls sideways, room under its last row for the scroll bar (phones draw it over the
+	   content otherwise, across the bottom row of the elements grid). */
+	@media (max-width: 70em) { .wrap { padding-bottom: 0.875rem; } }
 	.grid { border-collapse: separate; border-spacing: 0; font-size: 0.8125rem; }
 	td { height: 2.3125rem; padding: 0; }
 	.g { width: 2.25rem; min-width: 2.25rem; text-align: center; font-size: 1.1875rem; border: 1px solid var(--line); border-top-width: 0; position: sticky; left: 0; background: var(--bg); z-index: 2; }
