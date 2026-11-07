@@ -126,7 +126,7 @@ const en = {
 	},
 	download: {
 		image: 'Image',
-		imageSub: 'JPG · wheel and table',
+		imageSub: 'PNG · wheel and table',
 		text: 'Text for AI',
 		textSub: '.txt · chart and prompt'
 	},

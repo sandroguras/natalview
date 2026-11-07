@@ -125,7 +125,7 @@ const ja: Messages = {
 	},
 	download: {
 		image: '画像',
-		imageSub: 'JPG · ホイールと表',
+		imageSub: 'PNG · ホイールと表',
 		text: 'AI用テキスト',
 		textSub: '.txt · チャートとプロンプト'
 	},

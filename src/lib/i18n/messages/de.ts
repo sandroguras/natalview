@@ -141,7 +141,7 @@ const de: Messages = {
 	},
 	download: {
 		image: 'Bild',
-		imageSub: 'JPG · Rad und Tabelle',
+		imageSub: 'PNG · Rad und Tabelle',
 		text: 'Text für KI',
 		textSub: '.txt · Horoskop und Prompt'
 	},

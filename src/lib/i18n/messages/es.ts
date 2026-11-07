@@ -137,7 +137,7 @@ const es: Messages = {
 	},
 	download: {
 		image: 'Imagen',
-		imageSub: 'JPG · rueda y tabla',
+		imageSub: 'PNG · rueda y tabla',
 		text: 'Texto para la IA',
 		textSub: '.txt · carta y prompt'
 	},

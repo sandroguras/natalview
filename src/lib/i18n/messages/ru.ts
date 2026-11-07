@@ -142,7 +142,7 @@ const ru: Messages = {
 	},
 	download: {
 		image: 'Картинка',
-		imageSub: 'JPG · круг и таблица',
+		imageSub: 'PNG · круг и таблица',
 		text: 'Текст для ИИ',
 		textSub: '.txt · карта и запрос'
 	},

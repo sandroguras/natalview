@@ -125,7 +125,7 @@ const zh: Messages = {
 	},
 	download: {
 		image: '图片',
-		imageSub: 'JPG · 星盘图和表格',
+		imageSub: 'PNG · 星盘图和表格',
 		text: '给 AI 的文本',
 		textSub: '.txt · 星盘和提示词'
 	},

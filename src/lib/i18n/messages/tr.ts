@@ -128,7 +128,7 @@ const tr: Messages = {
 	},
 	download: {
 		image: 'Görsel',
-		imageSub: 'JPG · çark ve tablo',
+		imageSub: 'PNG · çark ve tablo',
 		text: 'Yapay zekâ için metin',
 		textSub: '.txt · harita ve istem'
 	},

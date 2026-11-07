@@ -136,7 +136,7 @@ const pl: Messages = {
 	},
 	download: {
 		image: 'Obraz',
-		imageSub: 'JPG · koło i tabela',
+		imageSub: 'PNG · koło i tabela',
 		text: 'Tekst dla AI',
 		textSub: '.txt · horoskop i prompt'
 	},
