@@ -83,15 +83,5 @@ export const quickCssScale = (ms: number) => Math.min(1, ms / 2000);
 /** When a quick build is fully at rest: the last row's flare (1.3 s at scale 1) has faded too. */
 export const quickSettleMs = (ms: number) => ms + 1300 * quickCssScale(ms);
 
-/** How long a person's table in the pair view takes to build, in ms. */
-export const PAIR_TABLE_MS = 1000;
-
-/**
- * The pair tables' build time. For trying speeds on a phone, `?anim=<ms>` in the link overrides it
- * (100 to 10000 ms; anything else is ignored).
- */
-export function pairTableMs(search: string = typeof location === 'undefined' ? '' : location.search): number {
-	const raw = new URLSearchParams(search).get('anim');
-	const ms = raw === null ? NaN : Number(raw);
-	return Number.isFinite(ms) && ms >= 100 && ms <= 10000 ? ms : PAIR_TABLE_MS;
-}
+/** How long a person's table in the pair view takes to build, in ms (the owner picked 600 on the phone). */
+export const PAIR_TABLE_MS = 600;

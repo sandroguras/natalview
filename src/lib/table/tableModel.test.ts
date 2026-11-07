@@ -4,7 +4,7 @@ import { buildChart } from '$lib/astro/chart';
 import { initEphemeris } from '$lib/astro/ephemeris';
 import { julianDayUT } from '$lib/astro/julian';
 import { DEFAULT_SETTINGS, type Chart, type Point } from '$lib/astro/types';
-import { buildTableModel as buildWithNames, pairTableMs, PAIR_TABLE_MS, quickCellAt, quickRowWindow, rowPhase } from './tableModel';
+import { buildTableModel as buildWithNames, quickCellAt, quickRowWindow, rowPhase } from './tableModel';
 
 const buildTableModel = (c: Chart) => buildWithNames(c, en.bodies);
 
@@ -85,15 +85,4 @@ describe('quick pace', () => {
 		expect(rowPhase(0, false, 0, pace)).toBe('live');
 	});
 	it('handles a single row', () => expect(quickRowWindow(0, { rows: 1, ms: 1000 }).start).toBe(0));
-});
-
-describe('pairTableMs', () => {
-	it('defaults to a second', () => {
-		expect(PAIR_TABLE_MS).toBe(1000);
-		expect(pairTableMs('')).toBe(1000);
-	});
-	it('takes ?anim from the link', () => expect(pairTableMs('?anim=600')).toBe(600));
-	it('ignores nonsense and extremes', () => {
-		for (const q of ['?anim=fast', '?anim=0', '?anim=50', '?anim=20000', '?anim=']) expect(pairTableMs(q)).toBe(1000);
-	});
 });
