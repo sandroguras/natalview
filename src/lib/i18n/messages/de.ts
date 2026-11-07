@@ -246,8 +246,8 @@ const de: Messages = {
 		counts: (total: number, harmonious: number, tense: number, conjunctions: number) =>
 			`${total} ${total === 1 ? 'Aspekt' : 'Aspekte'} zwischen euren Horoskopen: ${harmonious} harmonische, ${tense} spannungsreiche, ${conjunctions} ${conjunctions === 1 ? 'Konjunktion' : 'Konjunktionen'}.`,
 		closest: (list: string) => `Die genauesten: ${list}.`,
-		contact: (aLabel: string, aBody: string, aspect: string, bLabel: string, bBody: string, orb: string) =>
-			`${aBody} (${aLabel}) – ${aspect} – ${bBody} (${bLabel}), Orbis ${orb}`,
+		contact: (aLabel: string, aBody: string, aspect: string, bLabel: string, bBody: string) =>
+			`${aBody} (${aLabel}) – ${aspect} – ${bBody} (${bLabel})`,
 		noContacts: 'Keine Aspekte zwischen diesen Horoskopen innerhalb der Orben.',
 		unknownTime: (label: string) =>
 			`${label}: Die Geburtszeit ist unbekannt, daher ist der Mond ungefähr, und Aszendent und Häuser fehlen.`,

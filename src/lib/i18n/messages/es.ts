@@ -244,8 +244,8 @@ const es: Messages = {
 		counts: (total: number, harmonious: number, tense: number, conjunctions: number) =>
 			`${total} ${total === 1 ? 'aspecto' : 'aspectos'} entre las dos cartas: ${harmonious} ${harmonious === 1 ? 'armónico' : 'armónicos'}, ${tense} ${tense === 1 ? 'tenso' : 'tensos'}, ${conjunctions} ${conjunctions === 1 ? 'conjunción' : 'conjunciones'}.`,
 		closest: (list: string) => `Los más exactos: ${list}.`,
-		contact: (aLabel: string, aBody: string, aspect: string, bLabel: string, bBody: string, orb: string) =>
-			`${aBody} de ${aLabel} en ${aspect} con ${bBody} de ${bLabel} (${orb})`,
+		contact: (aLabel: string, aBody: string, aspect: string, bLabel: string, bBody: string) =>
+			`${aBody} de ${aLabel} en ${aspect} con ${bBody} de ${bLabel}`,
 		noContacts: 'No hay aspectos entre estas cartas dentro de los orbes.',
 		unknownTime: (label: string) =>
 			`${label}: la hora de nacimiento es desconocida, así que la Luna es aproximada y se omiten el Ascendente y las casas.`,

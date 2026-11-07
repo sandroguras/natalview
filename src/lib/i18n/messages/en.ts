@@ -233,8 +233,8 @@ const en = {
 		counts: (total: number, harmonious: number, tense: number, conjunctions: number) =>
 			`${total} aspects between your charts: ${harmonious} harmonious, ${tense} tense, ${conjunctions} conjunctions.`,
 		closest: (list: string) => `The closest: ${list}.`,
-		contact: (aLabel: string, aBody: string, aspect: string, bLabel: string, bBody: string, orb: string) =>
-			`${aLabel}’s ${aBody} ${aspect} ${bLabel}’s ${bBody} (${orb})`,
+		contact: (aLabel: string, aBody: string, aspect: string, bLabel: string, bBody: string) =>
+			`${aLabel}’s ${aBody} ${aspect} ${bLabel}’s ${bBody}`,
 		noContacts: 'No aspects between these charts within the orbs.',
 		unknownTime: (label: string) =>
 			`${label}: the birth time is unknown, so the Moon is approximate and the Rising and houses are left out.`,

@@ -242,8 +242,8 @@ const pt: Messages = {
 		counts: (total: number, harmonious: number, tense: number, conjunctions: number) =>
 			`${count(total, 'aspecto', 'aspectos')} entre os dois mapas: ${count(harmonious, 'harmonioso', 'harmoniosos')}, ${count(tense, 'tenso', 'tensos')}, ${count(conjunctions, 'conjunção', 'conjunções')}.`,
 		closest: (list: string) => `Os mais exatos: ${list}.`,
-		contact: (aLabel: string, aBody: string, aspect: string, bLabel: string, bBody: string, orb: string) =>
-			`${aBody} de ${aLabel} em ${aspect} com ${bBody} de ${bLabel} (${orb})`,
+		contact: (aLabel: string, aBody: string, aspect: string, bLabel: string, bBody: string) =>
+			`${aBody} de ${aLabel} em ${aspect} com ${bBody} de ${bLabel}`,
 		noContacts: 'Nenhum aspecto entre estes mapas dentro dos orbes.',
 		unknownTime: (label: string) =>
 			`${label}: a hora de nascimento é desconhecida, então a Lua é aproximada e o Ascendente e as casas ficam de fora.`,

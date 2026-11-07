@@ -258,8 +258,8 @@ const uk: Messages = {
 		counts: (total: number, harmonious: number, tense: number, conjunctions: number) =>
 			`${total} ${forms(total, { one: 'аспект', few: 'аспекти', many: 'аспектів', other: 'аспекту' })} між вашими картами: ${harmonious} ${forms(harmonious, { one: 'гармонійний', few: 'гармонійних', many: 'гармонійних', other: 'гармонійних' })}, ${tense} ${forms(tense, { one: 'напружений', few: 'напружених', many: 'напружених', other: 'напружених' })}, ${conjunctions} ${forms(conjunctions, { one: 'з’єднання', few: 'з’єднання', many: 'з’єднань', other: 'з’єднання' })}.`,
 		closest: (list: string) => `Найточніші: ${list}.`,
-		contact: (aLabel: string, aBody: string, aspect: string, bLabel: string, bBody: string, orb: string) =>
-			`${aBody} (${aLabel}) — ${aspect} — ${bBody} (${bLabel}), орбіс ${orb}`,
+		contact: (aLabel: string, aBody: string, aspect: string, bLabel: string, bBody: string) =>
+			`${aBody} (${aLabel}) — ${aspect} — ${bBody} (${bLabel})`,
 		noContacts: 'Між цими картами немає аспектів у межах орбісів.',
 		unknownTime: (label: string) =>
 			`${label}: час народження невідомий, тому Місяць приблизний, а Асцендент і доми не показано.`,

@@ -494,7 +494,6 @@
 			<!-- Pair view: one segmented control over the tables — the aspects between the charts, or either person's
 			     chart data. A person tab is the wheel's switch, so both follow each other. -->
 			<PairTabs a={paired.a} b={paired.b} labels={paired.labels} cross={pair.cross} signA={sunOf(paired.a)} signB={sunOf(paired.b)} bind:show />
-			<p class="hint">{msg.table.hint}</p>
 			<div class="next">
 				<div class="next-in">
 					<PairActions
