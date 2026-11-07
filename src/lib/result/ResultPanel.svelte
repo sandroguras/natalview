@@ -7,6 +7,7 @@
 	import { track } from '$lib/analytics';
 	import { chartSummary } from '$lib/content/placements';
 	import { buildAiText, txtFilename, TOPICS, type ExportMeta, type Topic } from '$lib/export/aiText';
+	import { aiUrl, type AiTarget } from '$lib/export/aiLinks';
 	import type { ShareState } from '$lib/share/link';
 	import { chartUrl, shareFragment } from '$lib/share/short';
 	import { NETWORKS, shareText } from '$lib/share/social';
@@ -53,14 +54,26 @@
 	const sharedLine = $derived.by(() => {
 		return `${dateEcho(meta.date, LOCALE_INFO[i18n.locale].intl)}${meta.time ? `, ${meta.time}` : ''} · ${meta.placeLabel}`;
 	});
-	const flash = (what: string) => {
+	let flashTimer: ReturnType<typeof setTimeout> | undefined;
+	const flash = (what: string, ms = 2200) => {
 		copied = what;
-		setTimeout(() => (copied = ''), 2200);
+		clearTimeout(flashTimer);
+		flashTimer = setTimeout(() => (copied = ''), ms);
 	};
 
+	// The chart and prompt for an AI; ChatGPT and Perplexity get it in their link and answer at once.
+	const aiText = $derived(buildAiText(chart, meta, topic, msg));
 	async function copyAi() {
-		if (await copyText(buildAiText(chart, meta, topic, msg))) flash('ai');
+		if (await copyText(aiText)) flash('ai');
 		track('copy_ai', { topic });
+	}
+	/**
+	 * The text is also copied on the same tap: Gemini takes nothing from a link, and ChatGPT does not always
+	 * send it either (for visitors who are not signed in it sometimes opens an empty chat). A note says to paste.
+	 */
+	function askAi(target: AiTarget) {
+		void copyText(aiText).then((ok) => ok && flash('paste', 10000));
+		track('ask_ai', { topic, target });
 	}
 	let openMenu = $state<'download' | 'share' | null>(null);
 	let imageBusy = $state(false);
@@ -285,9 +298,18 @@
 			{#each TOPICS as v}<option value={v}>{msg.topics[v]}</option>{/each}
 		</select>
 	</label>
-	<button class="primary" onclick={copyAi}>
-		{copied === 'ai' ? msg.buttons.copiedAi : msg.buttons.copyAi}<span>{msg.buttons.copyAiSub}</span>
-	</button>
+	<a class="primary" href={aiUrl('chatgpt', aiText)} target="_blank" rel="noopener noreferrer" onclick={() => askAi('chatgpt')}>
+		{msg.buttons.askAi}<span>{msg.buttons.askAiSub(msg.topics[topic])}</span>
+	</a>
+	<p class="other-ai">
+		<span>{msg.buttons.aiOr}</span>
+		<a href={aiUrl('perplexity', aiText)} target="_blank" rel="noopener noreferrer" onclick={() => askAi('perplexity')}>Perplexity</a>
+		<a href={aiUrl('gemini', aiText)} target="_blank" rel="noopener noreferrer" onclick={() => askAi('gemini')}>Gemini</a>
+		<button type="button" onclick={copyAi}>{msg.buttons.copyText}</button>
+	</p>
+	{#if copied === 'ai' || copied === 'paste'}
+		<p class="note ai-note" role="status">{copied === 'paste' ? msg.buttons.aiPaste : msg.buttons.copiedAi}</p>
+	{/if}
 	<div class="row2">
 		<button class="ghost menu-btn" class:on={openMenu === 'download'} aria-expanded={openMenu === 'download'} aria-controls="drawer-download" onclick={() => toggle('download')} disabled={imageBusy}>
 			{imageBusy ? msg.buttons.preparingImage : msg.buttons.download}<span class="caret" aria-hidden="true"></span>
@@ -375,11 +397,19 @@
 	.blurb { color: var(--dim); margin: 0 0 0.875rem; max-width: 42ch; font-size: 0.875rem; }
 	.warn { color: var(--hard); font-size: 0.8125rem; margin: 0 0 0.625rem; }
 	.note { color: var(--metal); font-size: 0.75rem; margin: 0 0 0.625rem; }
-	.topic { display: flex; align-items: center; justify-content: space-between; gap: 0.625rem; font-size: 0.75rem; color: var(--dim); margin-bottom: 0.5rem; }
+	.topic { display: flex; align-items: center; justify-content: space-between; gap: 0.625rem; font-size: 0.75rem; color: var(--dim); margin-bottom: 0.75rem; }
 	.topic select { background-color: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 0.1875rem; padding: 0.375rem 0.625rem; font: 500 0.8125rem var(--sans); }
 	.primary { width: 100%; padding: 0.9375rem; background: var(--metal); border: 1px solid var(--metal); color: var(--btn-ink); display: flex; flex-direction: column; gap: 2px; align-items: center; }
 	.primary span { font-weight: 400; font-size: 0.6875rem; opacity: 0.8; }
-	.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-top: 0.5rem; }
+	a.primary { box-sizing: border-box; border-radius: 0.1875rem; font: 600 0.875rem var(--sans); text-decoration: none; text-align: center; transition: transform 0.15s; }
+	a.primary:hover { transform: translateY(-1px); }
+	/* The other AIs: one quiet line under the main button. */
+	/* Spacing: more air between groups (AI · download/share · paid reading · edit) than inside one. */
+	.other-ai { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.25rem 0.5rem; margin: 0.5rem 0 1rem; font-size: 0.75rem; color: var(--faint); }
+	.other-ai a, .other-ai button { padding: 0.5rem 0.625rem; background: none; border: 0; color: var(--dim); font: 500 0.75rem var(--sans); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 0.1875rem; }
+	.other-ai a:hover, .other-ai button:hover { color: var(--metal); transform: none; }
+	.ai-note { text-align: center; margin: -0.5rem 0 1rem; }
+	.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
 	.menu-btn { display: flex; align-items: center; justify-content: center; gap: 0.5rem; }
 	.caret { width: 0.4375rem; height: 0.4375rem; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-0.125rem) rotate(45deg); transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1); }
 	.menu-btn.on { border-color: var(--metal); }
@@ -416,13 +446,13 @@
 	.privacy { margin: 0.125rem 0.75rem 0.375rem; font-size: 0.6875rem; line-height: 1.4; color: var(--faint); }
 	.ghost { padding: 0.75rem 0.625rem; background: transparent; border: 1px solid var(--line); color: var(--ink); }
 	.ghost:hover { border-color: var(--metal); }
-	.deep { width: 100%; margin-top: 0.5rem; padding: 0.75rem; background: transparent; border: 1px solid var(--metal); color: var(--metal); display: flex; justify-content: space-between; align-items: center; gap: 0.625rem; text-align: left; }
+	.deep { width: 100%; margin-top: 1.25rem; padding: 0.75rem; background: transparent; border: 1px solid var(--metal); color: var(--metal); display: flex; justify-content: space-between; align-items: center; gap: 0.625rem; text-align: left; }
 	.deep em { font: 500 0.8125rem var(--mono); font-style: normal; }
 	.shared { margin: 0 0 0.875rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--line); font-size: 0.8125rem; color: var(--dim); }
 	.shared span { display: block; margin-bottom: 0.25rem; font: 600 0.625rem var(--sans); letter-spacing: 0.13em; text-transform: uppercase; color: var(--metal); }
 	.own { width: 100%; margin-top: 0.5rem; padding: 0.75rem; background: transparent; border: 1px solid var(--line); color: var(--ink); }
 	.own:hover { border-color: var(--metal); }
-	.edit { display: block; margin: 0.875rem auto 0; background: none; border: 0; color: var(--dim); font: 400 0.75rem var(--sans); text-decoration: underline; text-underline-offset: 0.1875rem; }
+	.edit { display: block; margin: 1.25rem auto 0; background: none; border: 0; color: var(--dim); font: 400 0.75rem var(--sans); text-decoration: underline; text-underline-offset: 0.1875rem; }
 	.edit:hover { color: var(--metal); transform: none; }
 	/* Touch: 44px targets and 16px text in the select. */
 	@media (pointer: coarse) {
@@ -434,6 +464,10 @@
 		.check { min-height: 2.75rem; font-size: 0.875rem; gap: 0.625rem; }
 		.check input { width: 1.25rem; height: 1.25rem; min-height: 0; margin: 0; }
 		.ticks { row-gap: 0; }
-		.edit { display: flex; align-items: center; min-height: 2.75rem; padding: 0 1rem; margin-top: 0.5rem; }
+		.edit { display: flex; align-items: center; min-height: 2.75rem; padding: 0 1rem; margin-top: 0.75rem; }
+		/* Each AI link a full 44px target, with a gap so a thumb does not hit the neighbour. */
+		.other-ai { gap: 0.25rem 0.75rem; margin: 0.375rem 0 0.875rem; font-size: 0.875rem; }
+		.other-ai a, .other-ai button { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 0.5rem; font-size: 0.875rem; }
+		.row2 .ghost, .deep { min-height: 3rem; }
 	}
 </style>

@@ -106,9 +106,12 @@ const zh: Messages = {
 		imageError: '无法生成图片。请改用文本文件。'
 	},
 	buttons: {
-		copyAi: '复制给 ChatGPT',
-		copyAiSub: '星盘 + 现成的提示词',
+		askAi: '问 ChatGPT',
+		askAiSub: (topic: string) => `星盘 + 现成的提示词：${topic}`,
 		copiedAi: '已复制，粘贴到你的 AI 对话中',
+		aiOr: '或',
+		copyText: '复制文本',
+		aiPaste: '文本已复制：如果对话框是空的，粘贴进去即可',
 		download: '下载',
 		preparingImage: '正在生成图片…',
 		share: '分享',
@@ -143,7 +146,7 @@ const zh: Messages = {
 	deep: {
 		title: '深度解读',
 		body: '即将推出。我们正在了解大家是否需要这项服务。你没有被收取任何费用。',
-		hint: '在此之前，“复制给 ChatGPT”能为你自己的 AI 提供完整解读所需的一切。'
+		hint: '在此之前，“问 ChatGPT”能为你自己的 AI 提供完整解读所需的一切。'
 	},
 	headings: {
 		chartData: '星盘数据',

@@ -117,9 +117,12 @@ const pl: Messages = {
 		imageError: 'Nie udało się utworzyć obrazu. Spróbuj pliku tekstowego.'
 	},
 	buttons: {
-		copyAi: 'Kopiuj do ChatGPT',
-		copyAiSub: 'horoskop + gotowy prompt',
+		askAi: 'Zapytaj ChatGPT',
+		askAiSub: (topic: string) => `horoskop + gotowy prompt: ${topic}`,
 		copiedAi: 'Skopiowano. Wklej do czatu z AI',
+		aiOr: 'lub',
+		copyText: 'Kopiuj tekst',
+		aiPaste: 'Tekst też skopiowany: jeśli czat jest pusty, wklej go',
 		download: 'Pobierz',
 		preparingImage: 'Przygotowuję obraz…',
 		share: 'Udostępnij',
@@ -154,7 +157,7 @@ const pl: Messages = {
 	deep: {
 		title: 'Pełny odczyt',
 		body: 'Już wkrótce. Sprawdzamy, czy ludzie tego chcą. Nie pobraliśmy żadnej opłaty.',
-		hint: 'Tymczasem „Kopiuj do ChatGPT” daje twojej AI wszystko, czego potrzebuje do pełnego odczytu.'
+		hint: 'Tymczasem „Zapytaj ChatGPT” daje twojej AI wszystko, czego potrzebuje do pełnego odczytu.'
 	},
 	headings: {
 		chartData: 'Dane horoskopu',

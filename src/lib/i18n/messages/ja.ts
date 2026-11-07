@@ -106,9 +106,12 @@ const ja: Messages = {
 		imageError: '画像を作成できませんでした。テキストファイルをお試しください。'
 	},
 	buttons: {
-		copyAi: 'ChatGPT用にコピー',
-		copyAiSub: 'チャート＋プロンプト付き',
+		askAi: 'ChatGPTに聞く',
+		askAiSub: (topic: string) => `チャート＋プロンプト：${topic}`,
 		copiedAi: 'コピーしました。AIチャットに貼り付けてください',
+		aiOr: 'または',
+		copyText: 'テキストをコピー',
+		aiPaste: 'テキストもコピーしました。チャットが空なら貼り付けてください',
 		download: 'ダウンロード',
 		preparingImage: '画像を準備中…',
 		share: '共有',
@@ -143,7 +146,7 @@ const ja: Messages = {
 	deep: {
 		title: '詳しいリーディング',
 		body: '近日公開予定です。ニーズがあるかどうかを確かめているところです。料金は一切発生していません。',
-		hint: 'それまでは、「ChatGPT用にコピー」で、あなたのAIが本格的なリーディングに必要な情報をすべて受け取れます。'
+		hint: 'それまでは、「ChatGPTに聞く」で、あなたのAIが本格的なリーディングに必要な情報をすべて受け取れます。'
 	},
 	headings: {
 		chartData: 'チャートデータ',
