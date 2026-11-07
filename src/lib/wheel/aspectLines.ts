@@ -28,7 +28,7 @@ type Pt = [number, number];
  * Where each line's glyph sits: the middle of the line, or a little along it when another glyph is already
  * there (oppositions all cross near the centre).
  */
-export function glyphSpots(lines: { a: Pt; b: Pt }[], gap = 30): Pt[] {
+export function glyphSpots(lines: { a: Pt; b: Pt }[], gap = 34): Pt[] {
 	const placed: Pt[] = [];
 	const along = [0.5, 0.4, 0.6, 0.32, 0.68, 0.25, 0.75];
 	for (const { a, b } of lines) {
