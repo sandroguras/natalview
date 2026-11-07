@@ -28,32 +28,55 @@
 	]);
 
 	/**
-	 * A person's table builds row by row on the same clock as the single chart's table, each time it is shown,
-	 * instead of every row playing its entrance at once. Shown complete with reduced motion.
+	 * A person's table builds row by row on the single chart's table clock the first time it is shown, once per
+	 * person: switching back (even before the build ended) shows it complete and still, with nothing replayed.
+	 * Complete at once with reduced motion.
 	 */
+	const seen = new Set<'a' | 'b'>();
+	let animating = $state<'a' | 'b' | null>(null);
+	let seenVersion = $state(0);
+	const fresh = $derived.by(() => {
+		void seenVersion;
+		return current !== 'cross' && (current === animating || !seen.has(current));
+	});
 	let t = $state(Infinity);
 	let raf = 0;
-	function play(c: Chart) {
+	function play(c: Chart, who: 'a' | 'b') {
 		cancelAnimationFrame(raf);
+		seen.add(who);
+		seenVersion++;
 		if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
 			t = Infinity;
 			return;
 		}
 		const total = totalDuration(c.points.length, c.aspects.length);
 		const start = performance.now();
+		animating = who;
 		t = 0;
 		const step = (now: number) => {
 			t = tableClock(now - start);
 			if (t < total) raf = requestAnimationFrame(step);
-			else t = Infinity;
+			else {
+				t = Infinity;
+				animating = null;
+			}
 		};
 		raf = requestAnimationFrame(step);
 	}
-	$effect(() => {
-		if (current === 'cross') return;
-		const c = current === 'a' ? a : b;
-		untrack(() => play(c));
-		return () => cancelAnimationFrame(raf);
+	// Before the DOM updates, so a first-time table never shows complete for a frame before it starts building.
+	// Depends on `current` (and the charts) only: `seen` is a plain set, read without tracking.
+	$effect.pre(() => {
+		if (current === 'cross' || seen.has(current)) return;
+		const who = current;
+		const c = who === 'a' ? a : b;
+		untrack(() => play(c, who));
+		return () => {
+			cancelAnimationFrame(raf);
+			if (animating === who) {
+				animating = null;
+				t = Infinity;
+			}
+		};
 	});
 
 	function pick(key: 'cross' | 'a' | 'b') {
@@ -97,7 +120,7 @@
 	{:else}
 		{@const c = current === 'a' ? a : b}
 		<p class="meta">{m.pair.chartDataOf(current === 'a' ? labels.a : labels.b)} · {m.table.counts(c.points.length, c.aspects.length)}</p>
-		<ChartTable chart={c} {t} />
+		<ChartTable chart={c} t={fresh ? t : Infinity} still={!fresh} />
 	{/if}
 </div>
 
