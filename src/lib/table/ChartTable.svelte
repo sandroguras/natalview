@@ -4,12 +4,19 @@
 	import { i18n } from '$lib/i18n/locale.svelte';
 	import type { Chart } from '$lib/astro/types';
 	import { placementText } from '$lib/content/placements';
-	import { aspectWindow, easeOut, pointWindow, progress } from '$lib/wheel/timeline';
+	import { aspectWindow, easeOut, progress } from '$lib/wheel/timeline';
 	import ElementsGrid from './ElementsGrid.svelte';
-	import { buildTableModel, rowPhase } from './tableModel';
+	import { buildTableModel, quickCellAt, quickCssScale, rowPhase, rowWindow, type QuickPace } from './tableModel';
 
-	/** `still`: shown complete with no entrance animations (a table seen before, shown again). */
-	let { chart, t, still = false }: { chart: Chart; t: number; still?: boolean } = $props();
+	/**
+	 * `still`: shown complete with no entrance animations (a table seen before, shown again).
+	 * `buildMs`: build the whole table in this many ms as one wave (the pair's person tables; `t` then counts from
+	 * 0); without it the table follows the single chart's timeline, in step with the wheel.
+	 */
+	let { chart, t, still = false, buildMs }: { chart: Chart; t: number; still?: boolean; buildMs?: number } = $props();
+	const pace = $derived<QuickPace | undefined>(buildMs ? { rows: chart.points.length, ms: buildMs } : undefined);
+	// The CSS entrance effects (row flare, cell spark, glyph pop) shorten with a quick build so none outlasts it.
+	const k = $derived(buildMs ? quickCssScale(buildMs) : 1);
 
 	const m = $derived(i18n.m);
 	const rows = $derived(buildTableModel(chart, m.bodies));
@@ -53,6 +60,7 @@
 	const cellsStart = $derived(aspectWindow(0, chart.aspects.length, chart.points.length).start);
 	const cellOn = (i: number, j: number) => {
 		if (t === Infinity) return true;
+		if (pace) return t > quickCellAt(i, pace);
 		const k = cellOrder.order.get(`${i}-${j}`) ?? 0;
 		return t > cellsStart + k * (1000 / Math.max(1, cellOrder.count));
 	};
@@ -60,7 +68,7 @@
 	function liveLon(i: number): number {
 		const p = chart.points[i];
 		if (t === Infinity) return p.lon;
-		const pe = easeOut(progress(t, pointWindow(i, isAngle(p.id))));
+		const pe = easeOut(progress(t, rowWindow(i, isAngle(p.id), pace)));
 		return p.lon - (1 - pe) * 150;
 	}
 	const signOf = (lon: number) => Math.floor((((lon % 360) + 360) % 360) / 30);
@@ -68,14 +76,14 @@
 
 <svelte:window onclick={closeTip} onscroll={() => closeTip()} onresize={() => closeTip()} onkeydown={(e) => e.key === 'Escape' && closeTip()} />
 
-<div class="wrap" class:still>
+<div class="wrap" class:still style="--k: {k}">
 	<!-- Only the positions and aspects scroll sideways, so the scroll bar runs right under them; the elements
 	     grid sits below, outside the scroller. -->
 	<div class="scroll">
 	<table class="grid">
 		<tbody>
 			{#each rows as r, i (r.id)}
-				{@const phase = rowPhase(i, isAngle(r.id), t)}
+				{@const phase = rowPhase(i, isAngle(r.id), t, pace)}
 				{@const lon = phase === 'done' ? chart.points[i].lon : liveLon(i)}
 				{@const text = placementText(i18n.texts, r.id, r.sign)}
 				<tr class={phase} class:lit={phase !== 'waiting'} class:first={i === 0}>
@@ -113,7 +121,7 @@
 		</tbody>
 	</table>
 	</div>
-	<ElementsGrid {chart} {t} />
+	<ElementsGrid {chart} {t} {pace} />
 	{#if tip}
 		<div class="tip" class:above={tip.above} id="placement-tip" role="tooltip" use:portal bind:this={bubble} style="left: {tip.x}px; top: {tip.y}px">
 			<b>{tip.title}</b>
@@ -144,14 +152,15 @@
 	.spacer { width: 0.625rem; min-width: 0.625rem; }
 	/* Rows materialise one by one, top to bottom: out of a soft blur, with a brief flare of laser light. */
 	tr.waiting > td { opacity: 0; }
-	tr.lit > td { animation: row-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; }
+	/* --k shortens every effect for a quick build (1 on the single chart). */
+	tr.lit > td { animation: row-in calc(0.7s * var(--k)) cubic-bezier(0.22, 1, 0.36, 1) both; }
 	tr.lit > td.g, tr.lit > td.n, tr.lit > td.s, tr.lit > td.d, tr.lit > td.h {
-		animation: row-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both, flare 1.3s ease-out;
+		animation: row-in calc(0.7s * var(--k)) cubic-bezier(0.22, 1, 0.36, 1) both, flare calc(1.3s * var(--k)) ease-out;
 	}
-	tr.lit > td:nth-child(2) { animation-delay: 40ms; }
-	tr.lit > td:nth-child(3) { animation-delay: 80ms; }
-	tr.lit > td:nth-child(4) { animation-delay: 120ms; }
-	tr.lit > td:nth-child(5) { animation-delay: 160ms; }
+	tr.lit > td:nth-child(2) { animation-delay: calc(40ms * var(--k)); }
+	tr.lit > td:nth-child(3) { animation-delay: calc(80ms * var(--k)); }
+	tr.lit > td:nth-child(4) { animation-delay: calc(120ms * var(--k)); }
+	tr.lit > td:nth-child(5) { animation-delay: calc(160ms * var(--k)); }
 	@keyframes row-in {
 		from { opacity: 0; filter: blur(0.25rem); transform: translateY(-0.375rem); }
 		to { opacity: 1; filter: none; transform: none; }
@@ -165,9 +174,9 @@
 	.a.first-col { border-left-width: 1px; }
 	.a.empty { border-color: color-mix(in srgb, var(--line) 45%, transparent); }
 	.diag { text-align: center; font-size: 1.1875rem; background: var(--panel); color: var(--metal); }
-	.mark { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr auto; align-items: center; padding: 0 0.25rem; opacity: 0; transform: scale(0.55); transition: opacity 0.28s, transform 0.38s cubic-bezier(0.3, 1.6, 0.5, 1); }
+	.mark { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr auto; align-items: center; padding: 0 0.25rem; opacity: 0; transform: scale(0.55); transition: opacity calc(0.28s * var(--k)), transform calc(0.38s * var(--k)) cubic-bezier(0.3, 1.6, 0.5, 1); }
 	.a.on .mark { opacity: 1; transform: none; }
-	.a.on:not(.empty):not(.diag) { animation: spark 0.9s ease-out; }
+	.a.on:not(.empty):not(.diag) { animation: spark calc(0.9s * var(--k)) ease-out; }
 	.still tr.lit > td, .still .a.on:not(.empty):not(.diag), .still :global(.gl) { animation: none; }
 	.still .mark { transition: none; }
 	@keyframes spark {

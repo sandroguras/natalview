@@ -4,10 +4,10 @@
 	import type { Chart } from '$lib/astro/types';
 	import type { PairLabels } from '$lib/content/pair';
 	import { i18n } from '$lib/i18n/locale.svelte';
-	import { tableClock, totalDuration } from '$lib/wheel/timeline';
 	import { untrack } from 'svelte';
 	import ChartTable from './ChartTable.svelte';
 	import CrossHalves from './CrossHalves.svelte';
+	import { PAIR_TABLE_MS, quickSettleMs } from './tableModel';
 
 	/**
 	 * Layout A: one view at a time behind a segmented control — the aspects between the charts, or one person's
@@ -28,10 +28,13 @@
 	]);
 
 	/**
-	 * A person's table builds row by row on the single chart's table clock the first time it is shown, once per
-	 * person: switching back (even before the build ended) shows it complete and still, with nothing replayed.
-	 * Complete at once with reduced motion.
+	 * A person's table builds the first time it is shown, once per person, as one quick wave of `buildMs` (rows,
+	 * their aspect cells and the elements together): switching back (even before the build ended) shows it complete
+	 * and still, with nothing replayed. Complete at once with reduced motion.
 	 */
+	const buildMs = PAIR_TABLE_MS;
+	// Kept running until the last row's glow has faded, so switching to still never cuts it off.
+	const settleMs = quickSettleMs(buildMs);
 	const seen = new Set<'a' | 'b'>();
 	let animating = $state<'a' | 'b' | null>(null);
 	let seenVersion = $state(0);
@@ -41,7 +44,7 @@
 	});
 	let t = $state(Infinity);
 	let raf = 0;
-	function play(c: Chart, who: 'a' | 'b') {
+	function play(who: 'a' | 'b') {
 		cancelAnimationFrame(raf);
 		seen.add(who);
 		seenVersion++;
@@ -49,13 +52,12 @@
 			t = Infinity;
 			return;
 		}
-		const total = totalDuration(c.points.length, c.aspects.length);
 		const start = performance.now();
 		animating = who;
 		t = 0;
 		const step = (now: number) => {
-			t = tableClock(now - start);
-			if (t < total) raf = requestAnimationFrame(step);
+			t = now - start;
+			if (t < settleMs) raf = requestAnimationFrame(step);
 			else {
 				t = Infinity;
 				animating = null;
@@ -68,8 +70,7 @@
 	$effect.pre(() => {
 		if (current === 'cross' || seen.has(current)) return;
 		const who = current;
-		const c = who === 'a' ? a : b;
-		untrack(() => play(c, who));
+		untrack(() => play(who));
 		return () => {
 			cancelAnimationFrame(raf);
 			if (animating === who) {
@@ -120,7 +121,7 @@
 	{:else}
 		{@const c = current === 'a' ? a : b}
 		<p class="meta">{m.pair.chartDataOf(current === 'a' ? labels.a : labels.b)} · {m.table.counts(c.points.length, c.aspects.length)}</p>
-		<ChartTable chart={c} t={fresh ? t : Infinity} still={!fresh} />
+		<ChartTable chart={c} t={fresh ? t : Infinity} still={!fresh} {buildMs} />
 		<!-- Only a person's table opens planet notes; the aspects between the charts don't. -->
 		<p class="hint">{m.table.hint}</p>
 	{/if}

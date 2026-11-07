@@ -41,8 +41,47 @@ export function buildTableModel(chart: Chart, names: Record<BodyId, string>): Ta
 	}));
 }
 
-export function rowPhase(index: number, isAngle: boolean, t: number): 'waiting' | 'live' | 'done' {
+/**
+ * A quick build of `rows` rows in `ms`, used by the pair's person tables: the rows land top to bottom, each row's
+ * aspect cells pop with it and the elements grid fills as they land, so the table moves as one wave instead of
+ * rows first, then the elements, then the aspects. Its clock starts at 0 when the table is shown.
+ */
+export interface QuickPace {
+	rows: number;
+	ms: number;
+}
+
+/** Share of the whole build that one row takes to land (its degree spinning into place). */
+const QUICK_ROW_SHARE = 0.35;
+
+export function quickRowWindow(index: number, pace: QuickPace): { start: number; dur: number } {
+	const dur = pace.ms * QUICK_ROW_SHARE;
+	const gap = pace.rows > 1 ? (pace.ms - dur) / (pace.rows - 1) : 0;
+	return { start: index * gap, dur };
+}
+
+/** When the aspect cells of row `row` pop under a quick pace: a third of the way into that row's landing. */
+export function quickCellAt(row: number, pace: QuickPace): number {
+	const w = quickRowWindow(row, pace);
+	return w.start + w.dur / 3;
+}
+
+/** A row's landing window: the single chart's timeline (in step with the wheel), or the quick pace. */
+export function rowWindow(index: number, isAngle: boolean, pace?: QuickPace): { start: number; dur: number } {
+	return pace ? quickRowWindow(index, pace) : pointWindow(index, isAngle);
+}
+
+export function rowPhase(index: number, isAngle: boolean, t: number, pace?: QuickPace): 'waiting' | 'live' | 'done' {
 	if (t === Infinity) return 'done';
-	const w = pointWindow(index, isAngle);
+	const w = rowWindow(index, isAngle, pace);
 	return t < w.start ? 'waiting' : t < w.start + w.dur ? 'live' : 'done';
 }
+
+/** How much the table's CSS entrance effects (row flare, cell spark, glyph pop) shorten for a quick build. */
+export const quickCssScale = (ms: number) => Math.min(1, ms / 2000);
+
+/** When a quick build is fully at rest: the last row's flare (1.3 s at scale 1) has faded too. */
+export const quickSettleMs = (ms: number) => ms + 1300 * quickCssScale(ms);
+
+/** How long a person's table in the pair view takes to build, in ms (the owner picked 600 on the phone). */
+export const PAIR_TABLE_MS = 600;
