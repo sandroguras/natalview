@@ -51,7 +51,6 @@ interface Grid {
 	top: number;
 	width: number;
 	labelW: number;
-	headH: number;
 	rowH: number;
 	size: number;
 	chipSize: number;
@@ -64,18 +63,20 @@ function bigThreeGrid(a: Chart, b: Chart, labels: PairLabels, g: Grid, fonts: Re
 	const bx = ax + colW;
 	const line = c('line');
 	const out: string[] = [];
-	out.push(chip(ax, g.top, g.headH, labels.a, SIGN_GLYPHS[sunSign(a)], PAIR_CHIP_A, g.chipSize, colW - 16, fonts, c));
-	out.push(chip(bx, g.top, g.headH, labels.b, SIGN_GLYPHS[sunSign(b)], PAIR_CHIP_B, g.chipSize, colW - 16, fonts, c));
+	// Each column is tinted in its person's chip colour behind its three rows: the colour ties column to wheel.
+	const tint = (cx: number, fill: string) =>
+		`<rect x="${cx - colW / 2 + 6}" y="${g.top}" width="${colW - 12}" height="${ROWS.length * g.rowH}" rx="16" fill="${fill}" fill-opacity="0.5"/>`;
+	out.push(tint(ax, PAIR_CHIP_A), tint(bx, PAIR_CHIP_B));
 	const names = { sun: m.result.sun, moon: m.result.moon, asc: m.result.rising };
 	ROWS.forEach((who, i) => {
-		const y = g.top + g.headH + 10 + i * g.rowH;
+		const y = g.top + i * g.rowH;
 		const mid = y + g.rowH / 2;
 		out.push(`<line x1="${g.x}" y1="${y}" x2="${g.x + g.width}" y2="${y}" stroke="${line}" stroke-width="1"/>`);
-		out.push(text(g.x, mid, esc(fitText(names[who], g.labelW - 12, Math.round(g.size * 0.5))), `font-family="${fonts.SANS}" font-size="${Math.round(g.size * 0.5)}" letter-spacing="1" dominant-baseline="central" fill="${c('dim')}"`));
+		out.push(text(g.x, mid, esc(fitText(names[who], g.labelW - 12, Math.round(g.size * 0.7))), `font-family="${fonts.SANS}" font-size="${Math.round(g.size * 0.7)}" dominant-baseline="central" fill="${c('dim')}"`));
 		out.push(cell(a, who, ax, mid, g.size, colW - 16, fonts, c, m));
 		out.push(cell(b, who, bx, mid, g.size, colW - 16, fonts, c, m));
 	});
-	const bottom = g.top + g.headH + 10 + ROWS.length * g.rowH;
+	const bottom = g.top + ROWS.length * g.rowH;
 	out.push(`<line x1="${g.x}" y1="${bottom}" x2="${g.x + g.width}" y2="${bottom}" stroke="${line}" stroke-width="1"/>`);
 	return { markup: out.join(''), bottom };
 }
@@ -117,11 +118,11 @@ export function buildPairSvg(
 	parts.push(placeWheel(wheelA, colors, xA, wheelTop, wheel));
 	parts.push(placeWheel(wheelB, colors, xB, wheelTop, wheel));
 
-	const chipY = wheelTop + wheel + 16;
+	const chipY = wheelTop + wheel + 24;
 	parts.push(chip(xA + wheel / 2, chipY, 44, labels.a, SIGN_GLYPHS[sunSign(a)], PAIR_CHIP_A, 26, wheel, fonts, c));
 	parts.push(chip(xB + wheel / 2, chipY, 44, labels.b, SIGN_GLYPHS[sunSign(b)], PAIR_CHIP_B, 26, wheel, fonts, c));
 
-	const grid = bigThreeGrid(a, b, labels, { x: pad, top: chipY + 44 + 44, width: W - pad * 2, labelW: 180, headH: 44, rowH: 64, size: 32, chipSize: 26 }, fonts, c, m);
+	const grid = bigThreeGrid(a, b, labels, { x: pad, top: chipY + 44 + 36, width: W - pad * 2, labelW: 200, rowH: 80, size: 34, chipSize: 26 }, fonts, c, m);
 	parts.push(grid.markup);
 
 	// The closest three contacts for love, one per line, each shrunk to fit.
@@ -140,7 +141,7 @@ export function buildPairSvg(
 	const H = footTop + 76;
 	parts.push(text(pad, footTop, esc(fitText(settings, W - pad * 2, 14)), `font-family="${SANS}" font-size="14" fill="${c('faint')}"`));
 	parts.push(`<line x1="${pad}" y1="${footTop + 24}" x2="${W - pad}" y2="${footTop + 24}" stroke="${c('line')}" stroke-width="1"/>`);
-	parts.push(text(pad, footTop + 52, esc(m.image.footer), `font-family="${SANS}" font-size="15" fill="${c('faint')}"`));
+	parts.push(text(pad, footTop + 52, esc(fitText(m.image.footer, W - pad * 2, 15)), `font-family="${SANS}" font-size="15" fill="${c('faint')}"`));
 
 	return { svg: wrap(W, H, c('bg'), SYM, parts), width: W, height: H };
 }
@@ -177,10 +178,10 @@ export function buildPairInstagramSvg(
 	parts.push(chip(xA + wheel / 2, chipY, 52, labels.a, SIGN_GLYPHS[sunSign(a)], PAIR_CHIP_A, 30, wheel, fonts, c));
 	parts.push(chip(xB + wheel / 2, chipY, 52, labels.b, SIGN_GLYPHS[sunSign(b)], PAIR_CHIP_B, 30, wheel, fonts, c));
 
-	const grid = bigThreeGrid(a, b, labels, { x: 40, top: chipY + 52 + 56, width: W - 80, labelW: 170, headH: 52, rowH: 112, size: 40, chipSize: 30 }, fonts, c, m);
+	const grid = bigThreeGrid(a, b, labels, { x: 40, top: chipY + 52 + 60, width: W - 80, labelW: 190, rowH: 150, size: 44, chipSize: 30 }, fonts, c, m);
 	parts.push(grid.markup);
 
-	parts.push(text(mid, H - 36, esc(m.image.footer), `font-family="${SANS}" font-size="18" text-anchor="middle" fill="${c('faint')}"`));
+	parts.push(text(mid, H - 36, esc(fitText(m.image.footer, W - 80, 18)), `font-family="${SANS}" font-size="18" text-anchor="middle" fill="${c('faint')}"`));
 	return { svg: wrap(W, H, c('bg'), SYM, parts), width: W, height: H };
 }
 

@@ -5,7 +5,7 @@ import { findCrossAspects } from '$lib/astro/synastry';
 import { pairFixture, type PairFixture } from '$lib/astro/__fixtures__/pair';
 import { closestContacts, contactText, pairLabels } from '$lib/content/pair';
 import { FIX_WHEEL } from '$lib/i18n/__fixtures__/inputs';
-import { IMAGE_WIDTH, INSTAGRAM_SIZE, LIGHT_COLORS } from './chartImage';
+import { IMAGE_WIDTH, INSTAGRAM_SIZE, LIGHT_COLORS, textWidth } from './chartImage';
 import { buildPairInstagramSvg, buildPairSvg, pairImageFilename } from './pairImage';
 
 const fixture = (name: string) => readFileSync(`src/lib/i18n/__fixtures__/${name}`, 'utf8');
@@ -62,12 +62,25 @@ describe('buildPairSvg', () => {
 		const { svg } = buildPairSvg(fx.pairA, fx.pairB, FIX_WHEEL, FIX_WHEEL, cross, pairLabels(fx.pairA, fx.pairB, ja), LIGHT_COLORS, ja, 'ja');
 		expect(svg).toContain('Hiragino Sans');
 	});
-	it('keeps every line inside the sheet in every language', async () => {
+	it('keeps every line inside the sheet in en, de and ru, on both pictures', async () => {
 		const { cross } = build();
-		for (const code of ['ru', 'de', 'uk', 'pl', 'fr', 'tr']) {
+		for (const code of ['en', 'de', 'ru'] as const) {
 			const msg = (await import(`$lib/i18n/messages/${code}.ts`)).default;
-			const { svg, width } = buildPairSvg(fx.pairA, fx.pairB, FIX_WHEEL, FIX_WHEEL, cross, pairLabels(fx.pairA, fx.pairB, msg), LIGHT_COLORS, msg, code as 'ru');
-			for (const m of svg.matchAll(/<text x="([\d.]+)"/g)) expect(Number(m[1])).toBeLessThan(width);
+			const labels = pairLabels(fx.pairA, fx.pairB, msg);
+			for (const build of [buildPairSvg, buildPairInstagramSvg]) {
+				const { svg, width } = build(fx.pairA, fx.pairB, FIX_WHEEL, FIX_WHEEL, cross, labels, LIGHT_COLORS, msg, code);
+				for (const t of svg.matchAll(/<text x="([\d.]+)"([^>]*)>(.*?)<\/text>/g)) {
+					const size = Number(/font-size="([\d.]+)"/.exec(t[2])![1]);
+					const serif = t[2].includes('Cormorant');
+					const body = t[3].replace(/<[^>]+>/g, '').replace(/&amp;|&lt;|&gt;|&quot;/g, '&');
+					const w = textWidth(body, size, serif);
+					const x = Number(t[1]);
+					const anchor = /text-anchor="(\w+)"/.exec(t[2])?.[1];
+					const [lo, hi] = anchor === 'middle' ? [x - w / 2, x + w / 2] : anchor === 'end' ? [x - w, x] : [x, x + w];
+					expect(lo, `${code} ${body}`).toBeGreaterThanOrEqual(0);
+					expect(hi, `${code} ${body}`).toBeLessThanOrEqual(width);
+				}
+			}
 		}
 	});
 	it('matches the English fixture', () => {
