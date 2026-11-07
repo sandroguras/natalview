@@ -5,15 +5,17 @@ import type { ChartSettings } from '$lib/astro/types';
  * transitions are written (and tested) in one place.
  */
 export type View = 'single' | 'second' | 'pair';
-export type ViewEvent = 'add' | 'cancel' | 'cast-b' | 'back' | 'edit-a' | 'new-single' | 'make-own';
+export type ViewEvent = 'add' | 'cancel' | 'cancel-change' | 'cast-b' | 'back' | 'edit-a' | 'new-single' | 'make-own';
 
 /**
  * "add" opens the second form (also "Change second person" from the pair, the form still filled in); "cast-b"
- * shows the pair (also straight from a pair link); everything else goes back to one chart and drops the second.
+ * shows the pair (also straight from a pair link), and so does "cancel-change" (Cancel on a form opened by
+ * "Change second person": the pair comes back unchanged); everything else goes back to one chart and drops
+ * the second.
  */
 export function nextView(_view: View, event: ViewEvent): View {
 	if (event === 'add') return 'second';
-	if (event === 'cast-b') return 'pair';
+	if (event === 'cast-b' || event === 'cancel-change') return 'pair';
 	return 'single';
 }
 

@@ -12,6 +12,10 @@ describe('nextView', () => {
 		expect(nextView('second', 'cancel')).toBe('single');
 	});
 
+	it('Cancel on "Change second person" goes back to the pair', () => {
+		expect(nextView('second', 'cancel-change')).toBe('pair');
+	});
+
 	it('casting the second person shows the pair', () => {
 		expect(nextView('second', 'cast-b')).toBe('pair');
 		// A pair link opens straight into the pair, from the single view the page starts in.

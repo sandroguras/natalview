@@ -72,6 +72,8 @@
 	let pairTopic = $state<PairTopic>('love');
 	/** A pair link whose second place could not be found: the first chart opens with this note. */
 	let linkNote = $state('');
+	/** The second form was opened by "Change second person": B's form as it was, for Cancel to bring the pair back. */
+	let changing = $state<BirthFormValue | null>(null);
 	const paired = $derived(view === 'pair' && chart && pair ? { a: chart, b: pair.chart, labels: pairLabels(chart, pair.chart, msg) } : null);
 	const shown = $derived(paired && show === 'b' ? paired.b : chart);
 	/** The pair view always shows finished wheels: switching redraws at once. */
@@ -330,7 +332,10 @@
 	/** "Compatibility: add a second person" (top or bottom copy), or "Change second person" with the form filled in. */
 	function startPair(place: 'top' | 'bottom') {
 		if (!chart) return;
+		changing = view === 'pair' ? $state.snapshot(formB) : null;
 		if (view !== 'pair') formB = blankForm(chart.input.settings);
+		// The partial-link note was about the link; now the visitor is adding someone themselves.
+		linkNote = '';
 		// The wheel stops drawing: the second form takes the panel, and a pair shows finished wheels.
 		finish();
 		pins = null;
@@ -359,6 +364,8 @@
 			return;
 		}
 		engineError = '';
+		linkNote = '';
+		changing = null;
 		finish();
 		pins = null;
 		pair = { chart: r.chart, meta: r.meta, share: r.share, cross: findCrossAspects(chart, r.chart), shared: !!opts.instant };
@@ -372,6 +379,7 @@
 
 	/** Back to one chart: the second person is dropped. */
 	function leavePair(event: ViewEvent) {
+		changing = null;
 		if (view === 'single' && !pair) return;
 		view = nextView(view, event);
 		pair = null;
@@ -381,6 +389,14 @@
 	}
 	function backToOne(event: 'back' | 'cancel') {
 		leavePair(event);
+		setAddress();
+	}
+	/** Cancel on the second form: back to the pair, unchanged, after "Change second person"; else to one chart. */
+	function cancelSecond() {
+		if (!changing || !pair) return backToOne('cancel');
+		formB = changing;
+		changing = null;
+		view = nextView(view, 'cancel-change');
 		setAddress();
 	}
 
@@ -433,7 +449,7 @@
 		{#if linkNote}<p class="link-note">{linkNote}</p>{/if}
 		{#if showResult && chart && meta && share}
 			{#if view === 'second'}
-				<BirthForm bind:value={formB} oncast={() => castB()} second={{ settings: chart.input.settings, oncancel: () => backToOne('cancel') }} />
+				<BirthForm bind:value={formB} oncast={() => castB()} second={{ settings: chart.input.settings, oncancel: cancelSecond }} />
 			{:else if paired && pair}
 				<PairPanel
 					chartA={paired.a} chartB={paired.b} metaA={meta} metaB={pair.meta} shareA={share} shareB={pair.share}
