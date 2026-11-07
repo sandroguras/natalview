@@ -5,7 +5,7 @@ import { initEphemeris } from '$lib/astro/ephemeris';
 import { julianDayUT } from '$lib/astro/julian';
 import { DEFAULT_SETTINGS, type Chart } from '$lib/astro/types';
 import type { ExportMeta } from './aiText';
-import { buildChartSvg, buildInstagramSvg, IMAGE_WIDTH, imageFilename, LIGHT_COLORS, resolveCssVars } from './chartImage';
+import { buildChartSvg, buildInstagramSvg, fitText, IMAGE_WIDTH, imageFilename, LIGHT_COLORS, resolveCssVars, settingsParts, textWidth } from './chartImage';
 import { ASPECT_LINE_OPACITY } from '$lib/wheel/timeline';
 
 const colors = { bg: '#0c0a12', bg2: '#15111d', panel: '#191422', line: '#3a3145', ink: '#efe6d4', dim: '#a2967f', faint: '#6d6456', metal: '#cda85f', fire: '#e5714c', earth: '#9db368', air: '#e4cf8a', water: '#67b7c2', soft: '#6fb4c4', hard: '#e5714c', glow: 'rgba(205,168,95,.13)' };
@@ -169,5 +169,26 @@ describe('buildInstagramSvg', () => {
 		const ja = (await import('$lib/i18n/messages/ja')).default;
 		const { svg } = buildInstagramSvg(chart, meta, wheel, LIGHT_COLORS, ja, 'ja');
 		expect(svg).toContain('Hiragino Sans');
+	});
+});
+
+describe('header', () => {
+	const chartWith = (houseSystemUsed: Chart['houseSystemUsed'], settings = DEFAULT_SETTINGS) =>
+		({ houseSystemUsed, input: { settings } }) as unknown as Chart;
+	it('says how the chart was calculated: zodiac, houses, node', () => {
+		expect(settingsParts(chartWith('placidus'), en)).toEqual(['Zodiac: Tropical', 'Houses: Placidus', 'Mean node']);
+		expect(settingsParts(chartWith('whole-sign', { ...DEFAULT_SETTINGS, zodiac: 'sidereal-lahiri', node: 'true' }), en)).toEqual([
+			'Zodiac: Sidereal (Lahiri)', 'Houses: Whole Sign', 'True node'
+		]);
+	});
+	it('leaves the houses out without a birth time', () => {
+		expect(settingsParts(chartWith(null), en)).toEqual(['Zodiac: Tropical', 'Mean node']);
+	});
+	it('keeps a line that fits and cuts a long one with an ellipsis within the room', () => {
+		expect(fitText('Kyiv, Ukraine', 300, 15)).toBe('Kyiv, Ukraine');
+		const long = 'Santa Cruz de la Sierra, Departamento de Santa Cruz, Bolivia';
+		const cut = fitText(long, 200, 15);
+		expect(cut.endsWith('…')).toBe(true);
+		expect(textWidth(cut, 15)).toBeLessThanOrEqual(200);
 	});
 });

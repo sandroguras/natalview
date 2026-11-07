@@ -1,6 +1,7 @@
 /**
  * Builds a shareable chart image (like the classic Astro-Seek sheet: wheel on top, table below) as one standalone
- * SVG, then rasterises it to JPEG in the browser. No server and no libraries; loaded only when someone downloads.
+ * SVG, then rasterises it to PNG in the browser (UPNG.js for the palette when it must shrink). No server; loaded
+ * only when someone downloads or shares.
  */
 import { ASPECT_GLYPHS, ASPECT_TONE, BODY_GLYPHS, SIGN_GLYPHS, elementOf, modeOf } from '$lib/astro/glyphs';
 import { LOCALE_INFO, type Locale, type Messages } from '$lib/i18n';
@@ -94,6 +95,27 @@ function humanDate(meta: ExportMeta, msg: Messages, locale: Locale): string {
 	return meta.time ? `${date}, ${meta.time} (${formatOffsetSeconds(meta.offsetSeconds)})` : `${date}, ${msg.image.timeUnknown}`;
 }
 
+/** How the chart was calculated: zodiac, house system (none without a birth time), lunar node. */
+export function settingsParts(chart: Chart, m: Messages): string[] {
+	const s = chart.input.settings;
+	const parts = [`${m.form.zodiac}: ${s.zodiac === 'tropical' ? m.form.tropical : m.form.sidereal}`];
+	if (chart.houseSystemUsed) parts.push(`${m.form.houses}: ${m.form.houseSystems[chart.houseSystemUsed]}`);
+	parts.push(s.node === 'mean' ? m.form.meanNode : m.form.trueNode);
+	return parts;
+}
+
+/** Roughly how wide a line of text is, on the generous side: sans near 0.62em a letter, the serif 0.66em, CJK a full em. */
+export const textWidth = (t: string, size: number, serif = false) =>
+	[...t].reduce((w, ch) => w + (/[\u2E80-\uFFEF]/.test(ch) ? 1 : serif ? 0.66 : 0.62) * size, 0);
+
+/** The text, cut with an ellipsis where it would run wider than `max`. */
+export function fitText(t: string, max: number, size: number, serif = false): string {
+	if (textWidth(t, size, serif) <= max) return t;
+	let cut = t;
+	while (cut.length > 1 && textWidth(`${cut}…`, size, serif) > max) cut = cut.slice(0, -1);
+	return `${cut.trimEnd()}…`;
+}
+
 function text(x: number, y: number, body: string, attrs: string): string {
 	return `<text x="${x}" y="${y}" ${attrs}>${body}</text>`;
 }
@@ -109,53 +131,78 @@ export function buildChartSvg(
 ): { svg: string; width: number; height: number } {
 	const { SERIF, SANS, MONO } = fontStacks(locale);
 	const W = IMAGE_WIDTH;
-	const pad = 56;
+	// Narrow margins: the wheel and the table run almost to the edges, no white strips at the sides.
+	const pad = 20;
 	const c = (k: string) => colors[k] ?? '#888';
 	const parts: string[] = [];
 
-	// Header
-	const big3 = chart.points
-		.filter((p) => p.id === 'sun' || p.id === 'moon' || p.id === 'asc')
-		.map((p) => `${p.id === 'asc' ? m.result.rising : p.id === 'sun' ? m.result.sun : m.result.moon} ${m.signs[p.sign]}`)
-		.join('  ·  ');
-	parts.push(text(pad, 92, esc(m.image.title), `font-family="${SERIF}" font-size="52" fill="${c('ink')}"`));
-	parts.push(text(pad, 132, esc(opts.hideBirthData ? m.image.hidden : `${humanDate(meta, m, locale)}  ·  ${meta.placeLabel}`), `font-family="${SANS}" font-size="20" fill="${c('dim')}"`));
-	parts.push(text(pad, 166, esc(big3), `font-family="${SERIF}" font-size="26" fill="${c('metal')}"`));
+	// Wheel (the live SVG from the page, final frame), as wide as the sheet allows: only its axis degrees, written
+	// just outside the circle (to about 51.6% of its size from the centre), need room, 8px from the edges.
+	const wheelSize = Math.round((W - 16) / 1.035);
+	// Low enough that the header fits in the corners above it; the wheel is as wide as before.
+	const wheelTop = 90;
+	const wheelX = (W - wheelSize) / 2;
 
-	// Wheel (the live SVG from the page, final frame)
-	const wheelTop = 196;
-	const wheelSize = W - pad * 2;
-	parts.push(placeWheel(wheelMarkup, colors, pad, wheelTop, wheelSize));
+	// The header lives in the empty top-left corner of the wheel's square, outside the circle: title, date and
+	// place, then how the chart was calculated. Each line is fitted to the room left before the wheel.
+	// Not the circle itself but the axis degrees written just outside it (up to ~52.5% of the size from the centre).
+	const R = wheelSize * 0.525;
+	const cx = W / 2;
+	const ringTop = wheelTop + wheelSize / 2 - R;
+	/** Room for a line whose bottom is at `y`, from the margin to the wheel's outermost labels. */
+	const room = (y: number) => {
+		const d = Math.max(0, y - ringTop);
+		return cx - Math.sqrt(Math.max(0, 2 * R * d - d * d)) - pad - 12;
+	};
+	/** One header line: shrunk down to 13px if it doesn't fit, cut with an ellipsis only after that. */
+	const line1 = (body: string, y: number, size: number, attrs: string, serif = false, end = false) => {
+		const max = room(y + size * 0.3);
+		let s = size;
+		while (s > 13 && textWidth(body, s, serif) > max) s--;
+		parts.push(text(end ? W - pad : pad, y, esc(fitText(body, max, s, serif)), `${attrs} font-size="${s}"${end ? ' text-anchor="end"' : ''}`));
+	};
+	line1(m.image.title, 50, 34, `font-family="${SERIF}" fill="${c('ink')}"`, true);
+	if (opts.hideBirthData) line1(m.image.hidden, 80, 16, `font-family="${SANS}" fill="${c('dim')}"`);
+	else {
+		line1(humanDate(meta, m, locale), 80, 16, `font-family="${SANS}" fill="${c('dim')}"`);
+		line1(meta.placeLabel, 102, 15, `font-family="${SANS}" fill="${c('dim')}"`);
+	}
+	settingsParts(chart, m).forEach((t, i) => line1(t, 130 + i * 20, 14, `font-family="${SANS}" fill="${c('faint')}"`));
 
-	// Table: positions on the left, aspect staircase continuing each row, elements grid in the empty corner
+	parts.push(placeWheel(wheelMarkup, colors, wheelX, wheelTop, wheelSize));
+
+	// Table: positions on the left, aspect staircase continuing each row, elements grid in the empty corner. All
+	// of it scaled by k so the positions and the staircase together fill the width between the margins.
 	const rows = buildTableModel(chart, m.bodies);
-	const top = wheelTop + wheelSize + 60;
-	const rowH = 30;
-	const cols = { g: 34, n: 96, s: 30, d: 70, h: 34 };
-	const cell = 30;
+	const k = (W - pad * 2) / (34 + 96 + 30 + 70 + 34 + 12 + rows.length * 30);
+	const f = (n: number) => Math.round(n * k * 10) / 10;
+	const top = wheelTop + wheelSize + 76;
+	const rowH = f(30);
+	const cols = { g: f(34), n: f(96), s: f(30), d: f(70), h: f(34) };
+	const cell = f(30);
 	const xs = { g: pad, n: pad + cols.g, s: pad + cols.g + cols.n, d: pad + cols.g + cols.n + cols.s, h: pad + cols.g + cols.n + cols.s + cols.d };
-	const gridX = xs.h + cols.h + 12;
+	const gridX = xs.h + cols.h + f(12);
 	const line = c('line');
 
-	parts.push(text(pad, top - 18, esc(m.image.chartData), `font-family="${SERIF}" font-size="30" fill="${c('ink')}"`));
+	parts.push(text(pad, top - 20, esc(m.image.chartData), `font-family="${SERIF}" font-size="34" fill="${c('ink')}"`));
 	rows.forEach((r, i) => {
 		const y = top + i * rowH;
 		const mid = y + rowH / 2;
 		const glyph = BODY_GLYPHS[r.id];
-		parts.push(`<rect x="${pad}" y="${y}" width="${gridX - 12 - pad}" height="${rowH}" fill="none" stroke="${line}" stroke-width="1"/>`);
+		parts.push(`<rect x="${pad}" y="${y}" width="${gridX - f(12) - pad}" height="${rowH}" fill="none" stroke="${line}" stroke-width="1"/>`);
 		for (const x of [xs.n, xs.s, xs.h]) parts.push(`<line x1="${x}" y1="${y}" x2="${x}" y2="${y + rowH}" stroke="${line}" stroke-width="1"/>`);
-		parts.push(text(xs.g + cols.g / 2, mid, esc(glyph.glyph), `font-family="${glyph.isText ? SANS : SYM}" font-size="${glyph.isText ? 12 : 17}" font-weight="${glyph.isText ? 600 : 400}" text-anchor="middle" dominant-baseline="central" fill="${c('ink')}"`));
-		parts.push(text(xs.n + 8, mid, esc(r.name), `font-family="${SANS}" font-size="14" font-weight="500" dominant-baseline="central" fill="${c('ink')}"`));
-		if (r.retrograde) parts.push(text(xs.n + 8 + r.name.length * 8.4, mid - 6, 'R', `font-family="${MONO}" font-size="9" fill="${c('hard')}"`));
-		parts.push(text(xs.s + cols.s / 2, mid, SIGN_GLYPHS[r.sign], `font-family="${SYM}" font-size="16" text-anchor="middle" dominant-baseline="central" fill="${c(elementOf(r.sign))}"`));
-		parts.push(text(xs.d + 4, mid, esc(r.degMin), `font-family="${MONO}" font-size="14" dominant-baseline="central" fill="${c('ink')}"`));
-		parts.push(text(xs.h + cols.h / 2, mid, r.house === null ? '' : String(r.house), `font-family="${MONO}" font-size="12" text-anchor="middle" dominant-baseline="central" fill="${c('dim')}"`));
+		parts.push(text(xs.g + cols.g / 2, mid, esc(glyph.glyph), `font-family="${glyph.isText ? SANS : SYM}" font-size="${glyph.isText ? f(12) : f(17)}" font-weight="${glyph.isText ? 600 : 400}" text-anchor="middle" dominant-baseline="central" fill="${c('ink')}"`));
+		parts.push(text(xs.n + f(8), mid, esc(r.name), `font-family="${SANS}" font-size="${f(14)}" font-weight="500" dominant-baseline="central" fill="${c('ink')}"`));
+		if (r.retrograde) parts.push(text(xs.n + f(8) + r.name.length * f(8.4), mid - f(6), 'R', `font-family="${MONO}" font-size="${f(9)}" fill="${c('hard')}"`));
+		parts.push(text(xs.s + cols.s / 2, mid, SIGN_GLYPHS[r.sign], `font-family="${SYM}" font-size="${f(16)}" text-anchor="middle" dominant-baseline="central" fill="${c(elementOf(r.sign))}"`));
+		parts.push(text(xs.d + f(4), mid, esc(r.degMin), `font-family="${MONO}" font-size="${f(14)}" dominant-baseline="central" fill="${c('ink')}"`));
+		parts.push(text(xs.h + cols.h / 2, mid, r.house === null ? '' : String(r.house), `font-family="${MONO}" font-size="${f(12)}" text-anchor="middle" dominant-baseline="central" fill="${c('dim')}"`));
 
 		r.cells.forEach((a, j) => {
 			const x = gridX + j * cell;
 			if (a.kind === 'diagonal') {
 				parts.push(`<rect x="${x}" y="${y}" width="${cell}" height="${rowH}" fill="${c('panel')}" stroke="${line}" stroke-width="1"/>`);
-				parts.push(text(x + cell / 2, mid, esc(glyph.glyph), `font-family="${glyph.isText ? SANS : SYM}" font-size="${glyph.isText ? 10 : 15}" font-weight="${glyph.isText ? 600 : 400}" text-anchor="middle" dominant-baseline="central" fill="${c('metal')}"`));
+				parts.push(text(x + cell / 2, mid, esc(glyph.glyph), `font-family="${glyph.isText ? SANS : SYM}" font-size="${glyph.isText ? f(10) : f(15)}" font-weight="${glyph.isText ? 600 : 400}" text-anchor="middle" dominant-baseline="central" fill="${c('metal')}"`));
 				return;
 			}
 			parts.push(`<rect x="${x}" y="${y}" width="${cell}" height="${rowH}" fill="none" stroke="${line}" stroke-width="1" stroke-opacity="${a.kind === 'empty' ? 0.45 : 1}"/>`);
@@ -163,27 +210,27 @@ export function buildChartSvg(
 			const tone = c(ASPECT_TONE[a.type]);
 			if (a.tight) parts.push(`<rect x="${x + 1.5}" y="${y + 1.5}" width="${cell - 3}" height="${rowH - 3}" fill="none" stroke="${tone}" stroke-width="2"/>`);
 			const op = a.wide ? 0.6 : 1;
-			parts.push(text(x + 11, mid, ASPECT_GLYPHS[a.type], `font-family="${SYM}" font-size="14" text-anchor="middle" dominant-baseline="central" fill="${tone}" opacity="${op}"`));
-			parts.push(text(x + 25, mid - 5, String(Math.round(a.orb)), `font-family="${MONO}" font-size="8" text-anchor="end" dominant-baseline="central" fill="${c('dim')}" opacity="${op}"`));
-			parts.push(text(x + 25, mid + 6, a.applying ? m.table.applyingShort : m.table.separatingShort, `font-family="${MONO}" font-size="8" text-anchor="end" dominant-baseline="central" fill="${c('dim')}" opacity="${op}"`));
+			parts.push(text(x + f(11), mid, ASPECT_GLYPHS[a.type], `font-family="${SYM}" font-size="${f(14)}" text-anchor="middle" dominant-baseline="central" fill="${tone}" opacity="${op}"`));
+			parts.push(text(x + f(25), mid - f(5), String(Math.round(a.orb)), `font-family="${MONO}" font-size="${f(8)}" text-anchor="end" dominant-baseline="central" fill="${c('dim')}" opacity="${op}"`));
+			parts.push(text(x + f(25), mid + f(6), a.applying ? m.table.applyingShort : m.table.separatingShort, `font-family="${MONO}" font-size="${f(8)}" text-anchor="end" dominant-baseline="central" fill="${c('dim')}" opacity="${op}"`));
 		});
 	});
 
-	// Elements and modes grid, top right of the staircase
+	// Elements and modes grid, top right of the staircase, grown with the table but kept clear of it.
 	const ROWS: [Element, string][] = (['fire', 'air', 'earth', 'water'] as Element[]).map((e) => [e, m.table.elements[e]]);
 	const COLS: [Mode, string][] = (['cardinal', 'fixed', 'mutable'] as Mode[]).map((k) => [k, m.table.modes[k]]);
-	const ew = 92;
-	const eh = 40;
+	const ew = f(76);
+	const eh = f(36);
 	const ex = W - pad - ew * 3;
-	const ey = top + 26;
+	const ey = top + f(26);
 	COLS.forEach(([m, label], k) => {
 		const n = chart.points.filter((p) => modeOf(p.sign) === m).length;
-		parts.push(text(ex + k * ew + ew / 2, ey - 10, `${label} ${n}`, `font-family="${MONO}" font-size="11" text-anchor="middle" fill="${c('dim')}"`));
+		parts.push(text(ex + k * ew + ew / 2, ey - f(10), `${label} ${n}`, `font-family="${MONO}" font-size="${f(11)}" text-anchor="middle" fill="${c('dim')}"`));
 	});
 	ROWS.forEach(([e, label], r) => {
 		const y = ey + r * eh;
 		const n = chart.points.filter((p) => elementOf(p.sign) === e).length;
-		parts.push(text(ex - 10, y + eh / 2, `${label} ${n}`, `font-family="${MONO}" font-size="11" text-anchor="end" dominant-baseline="central" fill="${c('dim')}"`));
+		parts.push(text(ex - f(10), y + eh / 2, `${label} ${n}`, `font-family="${MONO}" font-size="${f(11)}" text-anchor="end" dominant-baseline="central" fill="${c('dim')}"`));
 		COLS.forEach(([m], k) => {
 			const x = ex + k * ew;
 			parts.push(`<rect x="${x}" y="${y}" width="${ew}" height="${eh}" fill="none" stroke="${line}" stroke-width="1"/>`);
@@ -191,15 +238,15 @@ export function buildChartSvg(
 				.filter((p) => elementOf(p.sign) === e && modeOf(p.sign) === m)
 				.map((p) => esc(BODY_GLYPHS[p.id].glyph))
 				.join(' ');
-			parts.push(text(x + ew / 2, y + eh / 2, glyphs, `font-family="${SYM}" font-size="14" text-anchor="middle" dominant-baseline="central" fill="${c(e)}"`));
+			parts.push(text(x + ew / 2, y + eh / 2, glyphs, `font-family="${SYM}" font-size="${f(14)}" text-anchor="middle" dominant-baseline="central" fill="${c(e)}"`));
 		});
 	});
 
 	// Footer
 	const tableBottom = top + rows.length * rowH;
-	const H = tableBottom + 70;
-	parts.push(`<line x1="${pad}" y1="${tableBottom + 30}" x2="${W - pad}" y2="${tableBottom + 30}" stroke="${line}" stroke-width="1"/>`);
-	parts.push(text(pad, tableBottom + 52, esc(m.image.footer), `font-family="${SANS}" font-size="13" fill="${c('faint')}"`));
+	const H = tableBottom + 76;
+	parts.push(`<line x1="${pad}" y1="${tableBottom + 32}" x2="${W - pad}" y2="${tableBottom + 32}" stroke="${line}" stroke-width="1"/>`);
+	parts.push(text(pad, tableBottom + 56, esc(m.image.footer), `font-family="${SANS}" font-size="15" fill="${c('faint')}"`));
 
 	const svg =
 		`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">` +
