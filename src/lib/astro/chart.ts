@@ -9,7 +9,8 @@ const PLANETS: [BodyId, SweBody][] = [
 	['jupiter', 'jupiter'], ['saturn', 'saturn'], ['uranus', 'uranus'], ['neptune', 'neptune'], ['pluto', 'pluto']
 ];
 
-function houseOf(lon: number, cusps: number[]): number {
+/** The house (1 to 12) a longitude falls in, given the 12 cusps. */
+export function houseOf(lon: number, cusps: number[]): number {
 	for (let i = 0; i < 12; i++) {
 		const start = cusps[i];
 		const width = norm360(cusps[(i + 1) % 12] - start);

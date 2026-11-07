@@ -1,0 +1,79 @@
+You are a thoughtful, experienced astrologer.
+Below are two natal charts, Person A and Person B, and the aspects between them. Explain in plain, warm language how these two people fit together.
+
+Focus: Love & romance.
+Guidelines:
+- Treat astrology as a tool for reflection, not fate. Never say a relationship is doomed or destined.
+- No medical, legal or financial advice.
+- Start with the big picture of both (Sun, Moon, Rising), then the strongest aspects between the charts.
+- Name the specific contacts behind each point.
+- Give strengths and frictions both, and how to work with the frictions.
+- End by inviting follow-up questions.
+Person B's birth time is unknown: ignore Person B's houses, Ascendant and MC, and treat Person B's Moon as approximate.
+
+PERSON A (Sun in Leo)
+Born: 1979-08-23 14:30 (UTC+03:00, Europe/Kyiv), Kyiv, Kyiv City, Ukraine, 50.4547, 30.5238
+Sun 29°44' Leo, house 9
+Moon 8°00' Virgo, house 9
+Mercury 12°04' Leo, house 8
+Venus 29°11' Leo, house 9
+Mars 9°47' Cancer, house 8
+Jupiter 22°14' Leo, house 9
+Saturn 14°59' Virgo, house 9
+Uranus 17°15' Scorpio, house 12
+Neptune 17°44' Sagittarius, house 1, retrograde
+Pluto 17°18' Libra, house 10
+Node 8°48' Virgo, house 9, retrograde
+Lilith 4°58' Virgo, house 9
+Chiron 13°55' Taurus, house 6, retrograde
+Fortune 8°14' Sagittarius, house 1
+Vertex 13°19' Cancer, house 8
+ASC 29°59' Scorpio | MC 23°40' Virgo
+
+PERSON B (Sun in Gemini)
+Born: 1992-06-03, time unknown, Lisbon, Lisbon, Portugal, 38.7167, -9.1333
+Sun 13°06' Gemini, in A's house 7
+Moon 13°54' Cancer, in A's house 8
+Mercury 16°33' Gemini, in A's house 7
+Venus 10°19' Gemini, in A's house 7
+Mars 21°40' Aries, in A's house 4
+Jupiter 6°17' Virgo, in A's house 9
+Saturn 18°27' Aquarius, retrograde, in A's house 3
+Uranus 17°18' Capricorn, retrograde, in A's house 2
+Neptune 18°28' Capricorn, retrograde, in A's house 2
+Pluto 20°57' Scorpio, retrograde, in A's house 12
+Node 1°37' Capricorn, retrograde, in A's house 1
+Lilith 14°52' Aquarius, in A's house 3
+Chiron 6°12' Leo, in A's house 8
+
+Settings (both): tropical zodiac, Placidus houses, mean node
+
+ASPECTS BETWEEN THE CHARTS (Person A's body first, orb)
+A Jupiter trine B Mars (0°34')
+A Neptune sextile B Saturn (0°43')
+A Pluto trine B Mercury (0°45')
+A Mercury sextile B Sun (1°01')
+A Saturn sextile B Moon (1°05', approximate)
+A Pluto trine B Saturn (1°09')
+A Neptune opposition B Mercury (1°10')
+A Uranus square B Saturn (1°12')
+A Jupiter square B Pluto (1°16')
+A Node square B Venus (1°31')
+A Saturn square B Mercury (1°33')
+A Moon conjunction B Jupiter (1°43')
+A Mercury sextile B Venus (1°45')
+A Sun trine B Node (1°52')
+A Saturn square B Sun (1°53')
+A Saturn trine B Uranus (2°18')
+A Moon square B Venus (2°19')
+A Venus trine B Node (2°26')
+A Node conjunction B Jupiter (2°31')
+A Uranus trine B Moon (3°21', approximate)
+A Pluto square B Moon (3°24', approximate)
+A Saturn trine B Neptune (3°28')
+A Jupiter opposition B Saturn (3°47')
+A Neptune trine B Mars (3°56')
+A Mars conjunction B Moon (4°07', approximate)
+A Pluto trine B Sun (4°11')
+A Pluto opposition B Mars (4°21')
+A Neptune opposition B Sun (4°37')
