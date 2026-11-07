@@ -345,6 +345,8 @@
 	}
 	.aline, .aglyph { transition: opacity 0.45s ease; }
 	.aglyph { animation: glyph-in 0.4s ease-out both; pointer-events: none; }
+	/* Phones show the wheel at about 370px: bigger aspect glyphs there (22 → 28 units, outline in step). */
+	@media (max-width: 53.75em) { .aglyph text { font-size: 28px; stroke-width: 6px; } }
 	@keyframes glyph-in { from { opacity: 0; } }
 	/* No box after a mouse click; keyboard users get a thin round ring instead. */
 	svg:focus { outline: none; }
