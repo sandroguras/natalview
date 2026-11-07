@@ -2,9 +2,9 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Under a cast chart, "Compatibility: add a second person" opens a second birth form and shows the pair: a test percentage, both Big Threes, the aspects between the charts, a pair prompt for the visitor's AI, and a pair picture (two wheels) shared like a single chart.
+**Goal:** Under a cast chart, "Compatibility: add a second person" opens a second birth form and shows the pair: both Big Threes, the aspects between the charts, a pair prompt for the visitor's AI, and a pair picture (two wheels) shared like a single chart.
 
-**Architecture:** Pure modules first (cross-aspects, score, labels and summary, pair link, pair AI text, pair picture), each unit-tested with the test pair. Then the Share drawer is lifted out of `ResultActions` so a new `PairActions` can reuse it, the birth form gains a "second person" mode, and the page gains a pair state (`PairPanel`, `CrossTable`, an A | B switch). Nothing in how a single chart is computed or drawn changes.
+**Architecture:** Pure modules first (cross-aspects, labels and summary, pair link, pair AI text, pair picture), each unit-tested with the test pair. Then the Share drawer is lifted out of `ResultActions` so a new `PairActions` can reuse it, the birth form gains a "second person" mode, and the page gains a pair state (`PairPanel`, `CrossTable`, an A | B switch). Nothing in how a single chart is computed or drawn changes.
 
 **Tech Stack:** SvelteKit (adapter-static), Svelte 5 runes, TypeScript, Vitest, swisseph-wasm, UPNG.js.
 
@@ -14,7 +14,7 @@
 
 - Work on branch `feat/compatibility`, cut from `main`, with `docs/compatibility-spec` merged into it first (`git merge --no-ff docs/compatibility-spec`). Commit as `Guras <sandro.guras@pm.me>`: `git -c user.name=Guras -c user.email=sandro.guras@pm.me commit …`. End every commit message with `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`.
 - Test data only: A = 23 Aug 1979 14:30 Kyiv (GeoNames 703448, 50.4547, 30.5238, Europe/Kyiv, UTC+3 that day, so `julianDayUT(1979, 8, 23, 11.5)`); B = 3 Jun 1992 07:40 Lisbon (2267057, 38.7167, -9.1333, Europe/Lisbon, UTC+1, `julianDayUT(1992, 6, 3, 6 + 40 / 60)`, as `FIX_DATE`). The no-time variant of B is the same day with `timeKnown: false` (noon). Never any real person's birth data.
-- No birth data, signs, counts or scores in analytics events.
+- No birth data, signs or counts in analytics events.
 - All 13 languages (en, ru, uk, pl, ro, it, es, pt, fr, de, tr, zh, ja) get every new string in the same commit that adds it; `src/lib/i18n/completeness.test.ts` must stay green. Russian, Ukrainian and Polish plurals use `Intl.PluralRules` as `table.counts` does.
 - The single-chart English fixtures in `src/lib/i18n/__fixtures__/` must not change. Pair fixtures are new files.
 - Phones: every interactive target at least 44 px (2.75rem under `pointer: coarse`); 8 px steps inside a group, clearly more between groups; no horizontal scroll at 375 px.
@@ -25,11 +25,11 @@
 
 ## Review Focus
 
-1. Both people with the same Sun sign: labels must read "Gemini 1" / "Gemini 2" everywhere (switch, Big Three heads, table heads, picture, summary). Pinned in Task 4.
-2. A pair link where only B's place can't be found: A's chart opens with the note `pair.linkPartial`, not an error page. Pinned in Task 10.
-3. B with unknown time and A with known time (and the reverse): no ASC/MC contacts for the unknown side, `approx` Moon contacts, Rising cell "time unknown", the AI text's unknown-time line names the right person. Pinned in Tasks 2, 4 and 6.
-4. Switching language while the pair is on screen keeps the pair (fragment carried by `onScreen.fragment`); a half-filled second form is dropped. Pinned in Task 10.
-5. Old single links (short and base64) open exactly as before. Pinned in Task 5 by leaving `short.test.ts` and `link.test.ts` untouched and adding a guard case.
+1. Both people with the same Sun sign: labels must read "Gemini 1" / "Gemini 2" everywhere (switch, Big Three heads, table heads, picture, summary). Pinned in Task 3.
+2. A pair link where only B's place can't be found: A's chart opens with the note `pair.linkPartial`, not an error page. Pinned in Task 9.
+3. B with unknown time and A with known time (and the reverse): no ASC/MC contacts for the unknown side, `approx` Moon contacts, Rising cell "time unknown", the AI text's unknown-time line names the right person. Pinned in Tasks 2, 3 and 5.
+4. Switching language while the pair is on screen keeps the pair (fragment carried by `onScreen.fragment`); a half-filled second form is dropped. Pinned in Task 9.
+5. Old single links (short and base64) open exactly as before. Pinned in Task 4 by leaving `short.test.ts` and `link.test.ts` untouched and adding a guard case.
 
 ---
 
@@ -80,29 +80,7 @@ it('the paid button no longer promises compatibility (owner, 2026-11-07)', async
 - [ ] **Step 4:** `npm test` → PASS (natal aspect tests unchanged).
 - [ ] **Step 5: Commit** `feat(astro): aspects between two charts`.
 
-### Task 3: The compatibility percentage
-
-**Files:**
-- Create: `src/lib/astro/score.ts`, `src/lib/astro/score.test.ts`
-
-**Interfaces:**
-- Consumes: `CrossAspect`, `SYNASTRY_ORBS`, `orbLimit` (Task 2).
-- Produces: `export function compatibilityScore(cross: CrossAspect[]): number` (integer 40–98).
-
-- [ ] **Step 1: Write the failing tests:**
-  - `compatibilityScore([]) === 63`.
-  - Five exact trines between personal bodies (sun–moon, venus–mars, moon–venus, sun–asc, mars–moon, orb 0) → `≥ 90`.
-  - The same five as exact squares → `≤ 50`.
-  - A conjunction counts +0.5, or −0.5 when either body is mars, saturn or pluto: `[conj venus–moon, orb 0]` scores higher than `[conj saturn–moon, orb 0]`.
-  - Tightness: one trine sun–moon at orb 0 scores higher than the same at orb 4.9.
-  - `approx` halves the weight: `[trine sun–moon approx]` scores between `[]` and `[trine sun–moon]`.
-  - For `findCrossAspects(pairA, pairB)` the result is an integer in [40, 98] (and record its value in the test as a pin once seen).
-- [ ] **Step 2:** run → FAIL.
-- [ ] **Step 3:** Implement exactly the spec's formula ("Owner's decisions", 1): values, body weights (sun, moon, venus, mars, asc 2; mercury, jupiter, saturn, mc 1; uranus, neptune, pluto, node 0.5; a contact weighs the mean of its two bodies, halved when `approx`), tightness `0.25 + 0.75·(1 − orb/limit)` with `limit = orbLimit(a, b, type, SYNASTRY_ORBS)`, `h`, `i = min(1, Σw·t / 10)`, `round(40 + 45·h + 13·i)`. All constants at the top of the file, named.
-- [ ] **Step 4:** run → PASS.
-- [ ] **Step 5: Commit** `feat(astro): a compatibility percentage (test)`.
-
-### Task 4: Pair texts, labels and summary
+### Task 3: Pair texts, labels and summary
 
 **Files:**
 - Modify: `src/lib/i18n/messages/*.ts` (all 13): new blocks `pair`, `pairTopics`, `aiPair`
@@ -111,7 +89,7 @@ it('the paid button no longer promises compatibility (owner, 2026-11-07)', async
 
 **Interfaces:**
 - Consumes: `CrossAspect` (Task 2).
-- Produces: `export type PairTopic = 'love' | 'friendship' | 'work'`, `export const PAIR_TOPICS: PairTopic[] = ['love', 'friendship', 'work']` (in `pair.ts`); `export interface PairLabels { a: string; b: string; pair: string }`; `pairLabels(a: Chart, b: Chart, m: Messages): PairLabels`; `pairSummary(cross: CrossAspect[], score: number, topic: PairTopic, labels: PairLabels, m: Messages): string`; `TOPIC_BODIES: Record<PairTopic, BodyId[]>`.
+- Produces: `export type PairTopic = 'love' | 'friendship' | 'work'`, `export const PAIR_TOPICS: PairTopic[] = ['love', 'friendship', 'work']` (in `pair.ts`); `export interface PairLabels { a: string; b: string; pair: string }`; `pairLabels(a: Chart, b: Chart, m: Messages): PairLabels`; `pairSummary(cross: CrossAspect[], topic: PairTopic, labels: PairLabels, m: Messages): string`; `TOPIC_BODIES: Record<PairTopic, BodyId[]>`.
 - Produces (messages, English copy fixed here; other languages translate it):
 
 | Key | English |
@@ -126,8 +104,7 @@ it('the paid button no longer promises compatibility (owner, 2026-11-07)', async
 | `pair.and(a, b)` | `` `${a} and ${b}` `` |
 | `pair.numbered(sign, n)` | `` `${sign} ${n}` `` |
 | `pair.shared` | `Shared compatibility` |
-| `pair.score(n)` | `` `Compatibility ${n}%` `` |
-| `pair.counts(score, total, harmonious, tense, conjunctions)` | `` `Compatibility ${score}%: ${total} aspects between your charts, ${harmonious} harmonious, ${tense} tense, ${conjunctions} conjunctions.` `` (plural forms per language) |
+| `pair.counts(total, harmonious, tense, conjunctions)` | `` `${total} aspects between your charts: ${harmonious} harmonious, ${tense} tense, ${conjunctions} conjunctions.` `` (plural forms per language) |
 | `pair.closest(list)` | `` `The closest: ${list}.` `` |
 | `pair.contact(aLabel, aBody, aspect, bLabel, bBody, orb)` | `` `${aLabel}’s ${aBody} ${aspect} ${bLabel}’s ${bBody} (${orb})` `` |
 | `pair.noContacts` | `No aspects between these charts within the orbs.` |
@@ -151,7 +128,7 @@ it('the paid button no longer promises compatibility (owner, 2026-11-07)', async
 - [ ] **Step 1: Write the failing tests** in `pair.test.ts` (English messages):
   - `pairLabels(pairA, pairB, en)` → `{ a: <A's Sun sign>, b: <B's Sun sign>, pair: '<a> and <b>' }` (Virgo and Gemini for the test pair: assert the actual signs from the charts).
   - Same Sun sign (`pairLabels(pairB, pairB, en)`) → `{ a: 'Gemini 1', b: 'Gemini 2', pair: 'Gemini 1 and Gemini 2' }`.
-  - `pairSummary` with `[]` → `'Compatibility 63%: 0 aspects between your charts, 0 harmonious, 0 tense, 0 conjunctions. No aspects between these charts within the orbs.'`.
+  - `pairSummary([], 'love', labels, en)` → `en.pair.noContacts`; with contacts it is `pair.counts(...)` followed by `pair.closest(...)`.
   - Counting: trines + sextiles harmonious, squares + oppositions tense, conjunctions alone.
   - The closest three are chosen among `TOPIC_BODIES[topic]` (a contact counts if either side is a key body), filled from the closest overall when fewer than three: build a cross list where the closest overall is uranus–neptune-free but non-key (e.g. saturn–node) and check `love` skips it while it fills when only two key contacts exist.
   - `TOPIC_BODIES` = love: sun, moon, venus, mars, asc; friendship: sun, moon, mercury, venus, jupiter; work: sun, mercury, mars, jupiter, saturn, mc.
@@ -161,7 +138,7 @@ it('the paid button no longer promises compatibility (owner, 2026-11-07)', async
 - [ ] **Step 4:** `npm test` → PASS, including `completeness.test.ts`.
 - [ ] **Step 5: Commit** `feat(pair): texts in 13 languages, Sun-sign labels and the summary`.
 
-### Task 5: The pair link
+### Task 4: The pair link
 
 **Files:**
 - Modify: `src/lib/share/short.ts`
@@ -181,13 +158,13 @@ it('the paid button no longer promises compatibility (owner, 2026-11-07)', async
 - [ ] **Step 4:** `npm test` → PASS (all existing link tests unchanged).
 - [ ] **Step 5: Commit** `feat(share): a link for two charts`.
 
-### Task 6: The pair text for an AI
+### Task 5: The pair text for an AI
 
 **Files:**
 - Create: `src/lib/export/pairText.ts`, `src/lib/export/pairText.test.ts`, fixtures `src/lib/i18n/__fixtures__/ai-pair-love.en.txt`, `ai-pair-unknown.en.txt`
 
 **Interfaces:**
-- Consumes: `CrossAspect`, `findCrossAspects` (2); `PairTopic` (4); `aiUrl` (`src/lib/export/aiLinks.ts`).
+- Consumes: `CrossAspect`, `findCrossAspects` (2); `PairTopic` (3); `aiUrl` (`src/lib/export/aiLinks.ts`).
 - Produces: `buildPairAiText(a: Chart, metaA: ExportMeta, b: Chart, metaB: ExportMeta, cross: CrossAspect[], topic: PairTopic, m: Messages): string`; `pairLinkText(full: string, cross: CrossAspect[], …same args)`: the text for a `?q=` link, cut to fit; `PAIR_LINK_MAX = 8192`; `pairTxtFilename(metaA, metaB)` → `natal-pair-<dateA>-<dateB>.txt`.
 
 - [ ] **Step 1: Write the failing tests:**
@@ -202,30 +179,30 @@ it('the paid button no longer promises compatibility (owner, 2026-11-07)', async
 - [ ] **Step 4:** `npm test` → PASS.
 - [ ] **Step 5: Commit** `feat(pair): the text for an AI`.
 
-### Task 7: The pair picture
+### Task 6: The pair picture
 
 **Files:**
 - Create: `src/lib/export/pairImage.ts`, `src/lib/export/pairImage.test.ts`, fixtures `src/lib/i18n/__fixtures__/pair-image.en.svg`, `pair-image-instagram.en.svg`
 - Modify: `src/lib/export/chartImage.ts` only to export helpers it already has (`placeWheel`, `text`, `esc`, `fitText`, `textWidth`, `settingsParts`, `fontStacks`), no change in output
 
 **Interfaces:**
-- Consumes: `PairLabels`, `pairSummary` pieces (4), `compatibilityScore` (3), `CrossAspect` (2).
-- Produces: `buildPairSvg(a: Chart, b: Chart, wheelA: string, wheelB: string, cross: CrossAspect[], score: number, labels: PairLabels, colors: ThemeColors, m: Messages, locale: Locale): { svg: string; width: number; height: number }`; `buildPairInstagramSvg(…same…)` (1080×1350); `pairImageFilename(metaA, metaB, variant?: 'tall' | 'instagram')` → `natal-pair-<dateA>-<dateB>[-instagram].png`.
+- Consumes: `PairLabels`, `pairSummary` pieces (3), `CrossAspect` (2).
+- Produces: `buildPairSvg(a: Chart, b: Chart, wheelA: string, wheelB: string, cross: CrossAspect[], labels: PairLabels, colors: ThemeColors, m: Messages, locale: Locale): { svg: string; width: number; height: number }`; `buildPairInstagramSvg(…same…)` (1080×1350); `pairImageFilename(metaA, metaB, variant?: 'tall' | 'instagram')` → `natal-pair-<dateA>-<dateB>[-instagram].png`.
 
 - [ ] **Step 1: Write the failing tests:**
-  - Standard: width `IMAGE_WIDTH` (1200); contains `m.pair.imageTitle`, `labels.pair`, `Compatibility 78%`-style `m.pair.score(score)`, both wheels (two `viewBox="0 0 1000 1000"`), both Big Three grids' sign names, the three closest contacts, the settings line, `m.image.footer`; no `var(--`.
-  - Instagram: 1080×1350; title, pair, score, two wheels, Big Three; no contacts list.
+  - Standard: width `IMAGE_WIDTH` (1200); contains `m.pair.imageTitle`, `labels.pair`, no `%`, both wheels (two `viewBox="0 0 1000 1000"`), both Big Three grids' sign names, the three closest contacts, the settings line, `m.image.footer`; no `var(--`.
+  - Instagram: 1080×1350; title, pair, two wheels, Big Three; no contacts list.
   - Neither contains the test dates or places: not `1979`, `1992`, `14:30`, `07:40`, `Kyiv`, `Lisbon`.
   - Unknown time for B: B's Rising cell is `m.pair.timeUnknownCell`.
   - Same-sign pair shows `Gemini 1` and `Gemini 2`.
   - Japanese uses the Japanese font stack (as the single picture's test does).
   - English fixtures equal the files.
 - [ ] **Step 2:** run → FAIL.
-- [ ] **Step 3:** Implement in the single picture's style (light colours, header in the top-left, the percentage large at the right of the header, the two wheels side by side at equal size, then the Big Three grid with the A and B chip colours, then the closest three, settings, footer). Measure every line with `fitText` so nothing overflows at 1200 px in any language.
+- [ ] **Step 3:** Implement in the single picture's style (light colours, header in the top-left, the two wheels side by side at equal size, then the Big Three grid with the A and B chip colours, then the closest three, settings, footer). Measure every line with `fitText` so nothing overflows at 1200 px in any language.
 - [ ] **Step 4:** `npm test` → PASS; the single-chart fixtures unchanged.
 - [ ] **Step 5: Commit** `feat(pair): the pair picture`.
 
-### Task 8: Lift the Share drawer and the AI block out of ResultActions
+### Task 7: Lift the Share drawer and the AI block out of ResultActions
 
 **Files:**
 - Create: `src/lib/share/ShareDrawer.svelte`, `src/lib/result/AiBlock.svelte`
@@ -240,13 +217,13 @@ it('the paid button no longer promises compatibility (owner, 2026-11-07)', async
 - [ ] **Step 3:** `npm test`, `npm run check` → clean. Browser (`preview_start` "web"), test chart B: desktop and 375 px, the Share drawer looks and behaves as before (format, 7 icons, hint, Copy link, Download image; Telegram opens `t.me/share/url?url=<chart link>`), Ask ChatGPT link and the topic select unchanged.
 - [ ] **Step 4: Commit** `refactor(result): the Share drawer and the AI block as components`.
 
-### Task 9: The second birth form
+### Task 8: The second birth form
 
 **Files:**
 - Modify: `src/lib/form/BirthForm.svelte`, `src/lib/form/blocker.ts`, `src/lib/form/blocker.test.ts`
 
 **Interfaces:**
-- Consumes: `pair.*` messages (4).
+- Consumes: `pair.*` messages (3).
 - Produces: `BirthForm` props add `second?: { settings: ChartSettings; oncancel: () => void }`; with it the form shows `pair.secondTitle` and `pair.secondLocal` on top, hides the settings fieldset and shows `pair.sameSettings(<names of zodiac, houses, node>)`, the submit reads `pair.show`, and a `pair.cancel` link calls `oncancel`. `castBlocker(value, m, who: 'own' | 'other' = 'own')`.
 
 - [ ] **Step 1: Write the failing test** in `blocker.test.ts`: `castBlocker({date:'',…}, en, 'other') === en.pair.blocker.date`, same for time and place; `'own'` unchanged.
@@ -255,7 +232,7 @@ it('the paid button no longer promises compatibility (owner, 2026-11-07)', async
 - [ ] **Step 4:** `npm test` → PASS.
 - [ ] **Step 5: Commit** `feat(form): a second-person mode`.
 
-### Task 10: Pair view on the page
+### Task 9: Pair view on the page
 
 **Files:**
 - Create: `src/lib/result/PairPanel.svelte`, `src/lib/result/PairActions.svelte`, `src/lib/table/CrossTable.svelte`, `src/lib/wheel/PairSwitch.svelte`, `src/lib/share/pairState.ts` (+ `pairState.test.ts`)
@@ -266,11 +243,11 @@ it('the paid button no longer promises compatibility (owner, 2026-11-07)', async
 - Produces (`pairState.ts`, pure): `export type View = 'single' | 'second' | 'pair'`; `nextView(view: View, event: 'add' | 'cancel' | 'cast-b' | 'back' | 'edit-a' | 'new-single' | 'make-own'): View` (add → second; cancel → single; cast-b → pair; back, edit-a, new-single, make-own → single).
 - `analytics.ts`: new events `pair_start`, `pair_cast`, `open_shared_pair`, `share_pair`.
 
-- [ ] **Step 1: Write the failing tests:** `pairState.test.ts` covers every transition above. `analytics.test.ts`: the new events exist, and a guard that `track` props for `pair_start` (`{ place }`), `pair_cast` (`{ zodiac, houseSystem }`), `share_pair` (`{ network, format, place }`) never contain a date, a time, a sign name or a number other than none (assert by building the props the page will send for the test pair and matching against `/\d{4}-\d{2}|\d{2}:\d{2}|Aries|…|Pisces/`).
+- [ ] **Step 1: Write the failing tests:** `pairState.test.ts` covers every transition above. `analytics.test.ts`: the new events exist, and a guard that `track` props for `pair_start` (`{ place }`), `pair_cast` (`{ zodiac, houseSystem }`), `share_pair` (`{ network, format, place }`) never contain a date, a time or a sign name (assert by building the props the page will send for the test pair and matching against `/\d{4}-\d{2}|\d{2}:\d{2}|Aries|…|Pisces/`).
 - [ ] **Step 2:** run → FAIL.
 - [ ] **Step 3:** Build the view:
   - `ResultPanel` gets `onpair?: () => void` and shows the full-width `pair.add` button after `ResultActions`, before the Deep reading button; the bottom actions under the chart data show it too (it scrolls to the panel and opens the form there).
-  - Page state: `chartB`, `metaB`, `shareB`, `cross`, `score`, `view`, `show: 'a' | 'b'`. `castB()` mirrors `cast()` with B's form and A's settings, computes `cross = findCrossAspects(chart, chartB)`, `score`, sets `view = 'pair'`, `history.replaceState` to the pair fragment, `track('pair_cast', …)`. On phones `castB` scrolls to the very top as `cast` does.
+  - Page state: `chartB`, `metaB`, `shareB`, `cross`, `view`, `show: 'a' | 'b'`. `castB()` mirrors `cast()` with B's form and A's settings, computes `cross = findCrossAspects(chart, chartB)`, sets `view = 'pair'`, `history.replaceState` to the pair fragment, `track('pair_cast', …)`. On phones `castB` scrolls to the very top as `cast` does.
   - `PairSwitch` above the wheel: two segments with the chip colours, sign glyph and label (`labels.a`, `labels.b`), 44 px on touch; switching redraws the wheel at once (`t = Infinity`) and the cast strip follows.
   - `PairPanel`, top to bottom as the spec's "pair view" with the owner's decisions: shared caption (from a link: both dates and places, one line each with its label), Big Three grid (heads = labels with chips; Rising cell `pair.timeUnknownCell` when unknown; the same flare-in animation row by row), `pairSummary`, unknown-time notes, `PairActions`, quiet links `pair.change`, `pair.back`, and `buttons.makeOwn` on a shared pair. No Deep reading button.
   - `PairActions`: `AiBlock` with `PAIR_TOPICS` (default `love`), `pair.askAi`/`pair.askAiSub`, `aiUrl` of `pairLinkText` for ChatGPT and Perplexity, the full text for Copy text and Gemini, `mode: 'pair'`; a Download menu (pair picture, pair text) and `ShareDrawer` with `buildPictures` building both pair pictures from two hidden `Wheel` components rendered at `t = Infinity` inside `PairActions` while a menu is open, `link = chartUrl(origin, pairFragment(shareA, shareB))`, `privacy = pair.privacy`, `warn: true`, `event: 'share_pair'`, `nativeTitle = pair.nativeTitle`.
@@ -282,10 +259,10 @@ it('the paid button no longer promises compatibility (owner, 2026-11-07)', async
 - [ ] **Step 5:** Browser check at 375×812 and desktop, dark and light: add B (test data), see the pair; switch A | B; same-sign pair (B twice) shows "1"/"2"; B with unknown time; the cross table has no horizontal scroll; Share drawer works with the pair picture (Telegram gets the pair link); reload keeps the pair; the language switcher keeps the pair; a pair link with a broken B place opens A with the note; an old single link opens as before.
 - [ ] **Step 6: Commit** `feat(pair): compatibility on the page`.
 
-### Task 11: The serious test and the preview
+### Task 10: The serious test and the preview
 
 **Files:** none new unless the run finds a bug (then a failing test first, in the owning task's test file).
 
 - [ ] **Step 1:** `npm test`, `npm run check`, `npm run build` → clean.
-- [ ] **Step 2:** Browser run of every item in Review Focus and Task 10 Step 5 once more on the built site (`preview_start` "preview"), plus: reduced motion (no flare, no build animation), Russian and Japanese layouts of the pair view and picture (no overflow), the picture under 700 KB.
+- [ ] **Step 2:** Browser run of every item in Review Focus and Task 9 Step 5 once more on the built site (`preview_start` "preview"), plus: reduced motion (no flare, no build animation), Russian and Japanese layouts of the pair view and picture (no overflow), the picture under 700 KB.
 - [ ] **Step 3:** Push the branch, open the PR, and deploy a Vercel preview: `vercel deploy --scope sandroguras --yes`. The owner checks it on an iPhone before "Merge and deploy".

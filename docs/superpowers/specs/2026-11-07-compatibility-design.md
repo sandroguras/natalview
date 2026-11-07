@@ -99,7 +99,7 @@ No server, no LLM, and no aspect texts: so the summary is what we can say honest
   - Friendship: Sun, Moon, Mercury, Venus, Jupiter.
   - Work: Sun, Mercury, Mars, Jupiter, Saturn, MC.
   A contact counts if either side is a key body. If fewer than three qualify, the closest overall fill the rest.
-- The percentage: see "Owner's decisions", 1.
+- No score, no percentage ("Owner's decisions", 1).
 - No per-person placement blurbs in pair view: each chart's own summary is one switch away on the single chart.
 
 In every language this is two message functions (counts; the closest list) plus the existing sign, body and aspect names. New module `src/lib/content/pair.ts`, `pairSummary(...)`, tested like `chartSummary`.
@@ -199,20 +199,9 @@ A Moon conjunction B ASC (1°55', approximate)
 
 These replace what the sections above say on the same points.
 
-### 1. A compatibility percentage, as a test
+### 1. No percentage in this version
 
-The pair view and the pair picture show one number, "Compatibility 78%" (my call: one overall number, not one per topic, so the picture people send does not depend on a select they may not have touched). It is a test: if it hurts more than it helps, it goes.
-
-New module `src/lib/astro/score.ts`, `compatibilityScore(cross: CrossAspect[]): number`, pure and tested. My call on the formula, tunable in one place:
-
-- **Value of a contact:** trine or sextile +1; square or opposition -1; conjunction +0.5, or -0.5 when either body is Mars, Saturn or Pluto.
-- **Weight of a body:** Sun, Moon, Venus, Mars, ASC 2; Mercury, Jupiter, Saturn, MC 1; Uranus, Neptune, Pluto, Node 0.5. A contact weighs the mean of its two bodies, halved when it is `approx`.
-- **Tightness:** `0.25 + 0.75 × (1 - orb / limit)`, so an exact contact counts four times a contact at the edge of its orb.
-- **Harmony** `h = (Σ value·weight·tightness / Σ weight·tightness + 1) / 2` (0 to 1; 0.5 with no contacts). **Intensity** `i = min(1, Σ weight·tightness / 10)`.
-- **Score** `round(40 + 45·h + 13·i)`: from 40 to 98. No pair scores below 40 (my call: a "12%" sent to a partner hurts and says nothing astrology can stand behind) and none reaches 100.
-- Tests pin: a pair of only tight trines between personal bodies scores in the 90s; only tight squares scores in the 40s; no contacts scores 63 (`40 + 22.5`, rounded half up); `approx` contacts weigh half; the result is always an integer from 40 to 98.
-
-The summary's first sentence becomes "Compatibility 78%: 23 aspects between your charts, 9 harmonious, 8 tense, 6 conjunctions."; the closest-contacts sentence stays as specified.
+The pair view and the pair picture show no score or percentage: standard astrological matching only (both charts, the aspects between them, the summary of counts and closest contacts, and the AI hand-off). The owner keeps a percentage as a possible later feature, decided apart from this open-source version. The summary stays as specified under "The summary".
 
 ### 2. People are named by their Sun signs
 
@@ -224,8 +213,8 @@ The A and B chips keep their two quiet colours, now around the sign name.
 
 The pair view gets the single chart's Download and Share, with a pair picture, built like the single one (`buildPairSvg` and `buildPairInstagramSvg` in `src/lib/export/pairImage.ts`, light colours, PNG at most 700 KB):
 
-- **Standard:** the title "Compatibility" and the pair ("Gemini and Virgo") in the top-left corner, the percentage large beside it; the two wheels side by side, each with its sign label; the Big Three of both as a two-column grid; the three closest contacts; the settings line and the footer with the site address.
-- **4:5 for Instagram:** title, pair and percentage; the two wheels; the Big Three grid. No contacts list.
+- **Standard:** the title "Compatibility" and the pair ("Gemini and Virgo") in the top-left corner; the two wheels side by side, each with its sign label; the Big Three of both as a two-column grid; the three closest contacts; the settings line and the footer with the site address.
+- **4:5 for Instagram:** title and pair; the two wheels; the Big Three grid. No contacts list.
 - **No dates, times or places on the pair picture** (my call: it would print a second person's birth data on a picture meant for feeds; the wheels show the charts anyway).
 
 **Share in pair view** is the single chart's drawer: the format (Standard or 4:5), every network, Copy link and Download image; each share hands over the picture and the pair link where the network takes one, exactly as `planShare` does for one chart. My call, as the owner did not choose: the same networks as a single chart, including public feeds, because the picture carries no birth data; the link does, so the drawer's note stays in the warning colour: "This link carries the birth data of two people." This replaces the text-only drawer and the `pair.post` text described above.
