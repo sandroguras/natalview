@@ -2,6 +2,7 @@ import type { Messages } from '../index';
 
 /** Key paths that are rightly identical to English in this language (e.g. a planet name). */
 export const sameAsEnglish: string[] = [
+	'share.formatTall',
 	'bodies.lilith',
 	'table.inSign',
 	'table.applyingShort',
@@ -145,8 +146,10 @@ const it: Messages = {
 		hide: 'Nascondi data e luogo di nascita',
 		saved: 'Immagine salvata',
 		savedCopied: 'Immagine salvata, testo copiato. Inserisci l’immagine nel tuo post',
-		instagramDesktop: 'Immagine salvata. Pubblicala dall’app di Instagram sul telefono',
-		instagramNeedsImage: 'Spunta “Immagine” per condividere su Instagram',
+		formatLabel: 'Formato immagine',
+		formatTall: 'Standard',
+		formatInstagram: '4:5 per Instagram',
+		downloadImage: 'Scarica l’immagine',
 		nativeTitle: 'Il mio tema natale',
 		post: (sun: string, moon: string, rising?: string) =>
 			`Il mio tema natale: Sole in ${sun}, Luna in ${moon}${rising ? `, Ascendente ${rising}` : ''}.`

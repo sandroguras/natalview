@@ -139,8 +139,10 @@ const en = {
 		hide: 'Hide date and place of birth',
 		saved: 'Image saved',
 		savedCopied: 'Image saved, text copied. Drop the image into your post',
-		instagramDesktop: 'Image saved. Post it from the Instagram app on your phone',
-		instagramNeedsImage: 'Tick “Image” to share to Instagram',
+		formatLabel: 'Image format',
+		formatTall: 'Standard',
+		formatInstagram: '4:5 for Instagram',
+		downloadImage: 'Download image',
 		nativeTitle: 'My natal chart',
 		/** The post text: Sun, Moon and (when known) Rising, already translated sign names. */
 		post: (sun: string, moon: string, rising?: string) =>

@@ -148,8 +148,10 @@ const ro: Messages = {
 		hide: 'Ascunde data și locul nașterii',
 		saved: 'Imagine salvată',
 		savedCopied: 'Imagine salvată, text copiat. Pune imaginea în postarea ta',
-		instagramDesktop: 'Imagine salvată. Posteaz-o din aplicația Instagram de pe telefon',
-		instagramNeedsImage: 'Bifează „Imagine” ca să distribui pe Instagram',
+		formatLabel: 'Formatul imaginii',
+		formatTall: 'Obișnuită',
+		formatInstagram: '4:5 pentru Instagram',
+		downloadImage: 'Descarcă imaginea',
 		nativeTitle: 'Harta mea natală',
 		post: (sun: string, moon: string, rising?: string) =>
 			`Harta mea natală: Soarele în ${sun}, Luna în ${moon}${rising ? `, Ascendentul în ${rising}` : ''}.`

@@ -2,68 +2,70 @@ import { describe, expect, it } from 'vitest';
 import { networkUrl } from './social';
 import {
 	DEFAULT_CHOICE,
-	REDDIT_IMAGE_POST,
-	SHARE_TARGETS,
-	planShare,
+	REDDIT_SUBMIT,
+	X_EMPTY_POST,
+	planDesktop,
+	planSheet,
+	shareMode,
 	toggleChoice,
-	type ShareEnv
+	type ShareChoice
 } from './sharePlan';
 
 const URL_ = 'https://example.com/#secret-birth-data';
 const TEXT = 'My natal chart';
-const phone: ShareEnv = { fileSheet: true, touch: true };
-const computer: ShareEnv = { fileSheet: false, touch: false };
-const computerSheet: ShareEnv = { fileSheet: true, touch: false };
-const img = { image: true, text: false, hide: false };
-const both = { image: true, text: true, hide: false };
-const txt = { image: false, text: true, hide: false };
+const img: ShareChoice = { image: true, text: false, hide: false, format: 'tall' };
+const both: ShareChoice = { ...img, text: true };
+const txt: ShareChoice = { ...img, image: false, text: true };
+const insta: ShareChoice = { ...img, format: 'instagram' };
 
 describe('choice', () => {
-	it('defaults to image only', () => {
-		expect(DEFAULT_CHOICE).toEqual({ image: true, text: false, hide: false });
+	it('defaults to the image only, standard format', () => {
+		expect(DEFAULT_CHOICE).toEqual({ image: true, text: false, hide: false, format: 'tall' });
 	});
-	it('toggleChoice never leaves both off and unticking image clears hide', () => {
+	it('never leaves both ticks off, and unticking the image clears hide', () => {
 		expect(toggleChoice(img, 'image')).toEqual(img);
 		expect(toggleChoice(txt, 'text')).toEqual(txt);
 		expect(toggleChoice(img, 'text')).toEqual(both);
-		expect(toggleChoice({ image: true, text: true, hide: true }, 'image')).toEqual({ image: false, text: true, hide: false });
-	});
-	it('menu order', () => {
-		expect(SHARE_TARGETS).toEqual(['reddit', 'instagram', 'telegram', 'whatsapp', 'x', 'threads', 'facebook', 'other']);
+		expect(toggleChoice({ ...both, hide: true }, 'image')).toEqual({ ...txt, hide: false });
 	});
 });
 
-describe('planShare', () => {
-	it('text only', () => {
-		expect(planShare('reddit', txt, computer, URL_, TEXT)).toEqual({ kind: 'compose', url: networkUrl('reddit', URL_, TEXT) });
-		expect(planShare('instagram', txt, phone, URL_, TEXT)).toEqual({ kind: 'disabled', reason: 'instagramNeedsImage' });
-		expect(planShare('other', txt, computer, URL_, TEXT)).toEqual({ kind: 'sheet', picture: null, withText: true });
+describe('shareMode', () => {
+	it('phones get the system share sheet, everything else the computer buttons', () => {
+		expect(shareMode({ fileSheet: true, touch: true })).toBe('sheet');
+		expect(shareMode({ fileSheet: true, touch: false })).toBe('desktop');
+		expect(shareMode({ fileSheet: false, touch: true })).toBe('desktop');
 	});
-	it('phone image goes to the sheet', () => {
-		expect(planShare('instagram', img, phone, URL_, TEXT)).toEqual({ kind: 'sheet', picture: 'instagram', withText: false });
-		expect(planShare('reddit', img, phone, URL_, TEXT)).toEqual({ kind: 'sheet', picture: 'tall', withText: false });
-		expect(planShare('reddit', both, phone, URL_, TEXT)).toEqual({ kind: 'sheet', picture: 'tall', withText: true });
+});
+
+describe('planSheet', () => {
+	it('hands the picked picture and, only when ticked, the text', () => {
+		expect(planSheet(img)).toEqual({ picture: 'tall', withText: false });
+		expect(planSheet(insta)).toEqual({ picture: 'instagram', withText: false });
+		expect(planSheet(both)).toEqual({ picture: 'tall', withText: true });
+		expect(planSheet(txt)).toEqual({ picture: null, withText: true });
 	});
-	it('computer downloads', () => {
-		expect(planShare('reddit', img, computer, URL_, TEXT)).toEqual({
-			kind: 'download', picture: 'tall', copyText: false, open: REDDIT_IMAGE_POST, note: 'saved'
-		});
-		expect(planShare('telegram', img, computer, URL_, TEXT)).toMatchObject({ open: null, note: 'saved' });
-		expect(planShare('x', both, computer, URL_, TEXT)).toMatchObject({
-			open: networkUrl('x', URL_, TEXT), copyText: true, note: 'savedCopied'
-		});
-		expect(planShare('x', img, computer, URL_, TEXT)).toMatchObject({ open: 'https://x.com/intent/post' });
-		expect(planShare('instagram', both, computer, URL_, TEXT)).toMatchObject({
-			picture: 'instagram', open: null, note: 'instagramDesktop'
-		});
+});
+
+describe('planDesktop', () => {
+	it('Reddit opens the general new-post page, where any community can be picked', () => {
+		expect(REDDIT_SUBMIT).toBe('https://www.reddit.com/submit?type=IMAGE');
+		expect(planDesktop('reddit', img, URL_, TEXT)).toEqual({ picture: 'tall', copyText: false, open: REDDIT_SUBMIT, note: 'saved' });
+		expect(planDesktop('reddit', both, URL_, TEXT)).toEqual({ picture: 'tall', copyText: true, open: REDDIT_SUBMIT, note: 'savedCopied' });
+		expect(planDesktop('reddit', insta, URL_, TEXT)).toMatchObject({ picture: 'instagram' });
 	});
-	it('other on computer', () => {
-		expect(planShare('other', img, computerSheet, URL_, TEXT)).toEqual({ kind: 'sheet', picture: 'tall', withText: false });
-		expect(planShare('other', img, computer, URL_, TEXT)).toEqual({ kind: 'disabled', reason: 'noSheet' });
+	it('Reddit with text only opens a link post filled in', () => {
+		expect(planDesktop('reddit', txt, URL_, TEXT)).toEqual({ picture: null, copyText: false, open: networkUrl('reddit', URL_, TEXT), note: null });
 	});
-	it('never leaks the chart url when text is off', () => {
-		for (const target of SHARE_TARGETS)
-			for (const env of [phone, computer, computerSheet])
-				expect(JSON.stringify(planShare(target, img, env, URL_, TEXT))).not.toContain('secret-birth-data');
+	it('X carries the text in its own link, or opens an empty post', () => {
+		expect(planDesktop('x', both, URL_, TEXT)).toEqual({ picture: 'tall', copyText: false, open: networkUrl('x', URL_, TEXT), note: 'saved' });
+		expect(planDesktop('x', img, URL_, TEXT)).toEqual({ picture: 'tall', copyText: false, open: X_EMPTY_POST, note: 'saved' });
+		expect(planDesktop('x', txt, URL_, TEXT)).toEqual({ picture: null, copyText: false, open: networkUrl('x', URL_, TEXT), note: null });
+	});
+	it('never leaks the chart link when Text is off', () => {
+		for (const target of ['reddit', 'x'] as const)
+			for (const c of [img, insta, { ...img, hide: true }])
+				expect(JSON.stringify(planDesktop(target, c, URL_, TEXT))).not.toContain('secret-birth-data');
+		expect(planSheet(img).withText).toBe(false);
 	});
 });

@@ -2,6 +2,7 @@ import type { Messages } from '../index';
 
 /** Key paths that are rightly identical to English in this language (e.g. a planet name). */
 export const sameAsEnglish: string[] = [
+	'share.formatTall',
 	'share.text',
 	'bodies.venus', 'bodies.mars', 'bodies.jupiter', 'bodies.saturn', 'bodies.uranus', 'bodies.pluto',
 	'bodies.lilith', 'bodies.chiron', 'bodies.vertex',
@@ -153,8 +154,10 @@ const de: Messages = {
 		hide: 'Geburtsdatum und -ort ausblenden',
 		saved: 'Bild gespeichert',
 		savedCopied: 'Bild gespeichert, Text kopiert. Füge das Bild in deinen Beitrag ein',
-		instagramDesktop: 'Bild gespeichert. Poste es über die Instagram-App auf deinem Handy',
-		instagramNeedsImage: 'Hake „Bild“ an, um auf Instagram zu teilen',
+		formatLabel: 'Bildformat',
+		formatTall: 'Standard',
+		formatInstagram: '4:5 für Instagram',
+		downloadImage: 'Bild herunterladen',
 		nativeTitle: 'Mein Geburtshoroskop',
 		post: (sun: string, moon: string, rising?: string) =>
 			`Mein Geburtshoroskop: Sonne ${inSign(sun)}, Mond ${inSign(moon)}${rising ? `, Aszendent ${rising}` : ''}.`

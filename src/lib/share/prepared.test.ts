@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { PreparedPictures } from './prepared';
-import type { Picture } from './sharePlan';
+import type { Format as Picture } from './sharePlan';
 
 type Set = Record<Picture, File>;
 const set = (tag: string): Set => ({

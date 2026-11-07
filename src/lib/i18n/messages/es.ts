@@ -150,8 +150,10 @@ const es: Messages = {
 		hide: 'Ocultar fecha y lugar de nacimiento',
 		saved: 'Imagen guardada',
 		savedCopied: 'Imagen guardada y texto copiado. Añade la imagen a tu publicación',
-		instagramDesktop: 'Imagen guardada. Publícala desde la app de Instagram en tu móvil',
-		instagramNeedsImage: 'Marca «Imagen» para compartir en Instagram',
+		formatLabel: 'Formato de imagen',
+		formatTall: 'Estándar',
+		formatInstagram: '4:5 para Instagram',
+		downloadImage: 'Descargar imagen',
 		nativeTitle: 'Mi carta natal',
 		post: (sun: string, moon: string, rising?: string) =>
 			`Mi carta natal: Sol en ${sun}, Luna en ${moon}${rising ? `, ascendente ${rising}` : ''}.`

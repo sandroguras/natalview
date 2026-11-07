@@ -2,6 +2,7 @@ import type { Messages } from '../index';
 
 /** Key paths that are rightly identical to English in this language (e.g. a planet name). */
 export const sameAsEnglish: string[] = [
+	'share.formatTall',
 	'share.image',
 	'form.date',
 	'form.tropical',
@@ -165,8 +166,10 @@ const fr: Messages = {
 		hide: 'Masquer la date et le lieu de naissance',
 		saved: 'Image enregistrée',
 		savedCopied: 'Image enregistrée, texte copié. Ajoutez l’image à votre publication',
-		instagramDesktop: 'Image enregistrée. Publiez-la depuis l’application Instagram de votre téléphone',
-		instagramNeedsImage: 'Cochez « Image » pour partager sur Instagram',
+		formatLabel: 'Format de l’image',
+		formatTall: 'Standard',
+		formatInstagram: '4:5 pour Instagram',
+		downloadImage: 'Télécharger l’image',
 		nativeTitle: 'Mon thème astral',
 		post: (sun: string, moon: string, rising?: string) =>
 			`Mon thème astral : Soleil en ${sun}, Lune en ${moon}${rising ? `, ascendant ${rising}` : ''}.`
