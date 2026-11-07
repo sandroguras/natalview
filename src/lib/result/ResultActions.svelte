@@ -16,7 +16,7 @@
 	import { siReddit, siX } from 'simple-icons';
 	import { tick, untrack } from 'svelte';
 	import { slide } from 'svelte/transition';
-	import { cubicOut } from 'svelte/easing';
+	import { cubicInOut } from 'svelte/easing';
 	import { downloadBlob, downloadText } from '$lib/ui/download';
 
 	/**
@@ -71,7 +71,8 @@
 		openMenu = openMenu === m ? null : m;
 	};
 	const closed = () => openMenu === null && onexpand?.(false);
-	const drop = { duration: 260, easing: cubicOut };
+	// Out and back at an even pace: an ease-out (fast start, long soft stop) read as a little spring.
+	const drop = { duration: 240, easing: cubicInOut };
 
 	/** On a computer only the networks whose new-post page is worth opening; on a phone the system sheet has them all. */
 	const DESKTOP: { id: DesktopTarget; name: string; icon: string }[] = [
@@ -341,7 +342,9 @@
 				<button class="copy" onclick={copyShareText}>{copied === 'text' ? msg.buttons.copied : msg.buttons.copyText}</button>
 			{/if}
 		</div>
-		<p class="status" role="status">{picturesFailed ? msg.result.imageError : waiting ? msg.buttons.preparingImage : note}</p>
+		<!-- No "preparing" line here: it showed for the first moments and then went, so the open drawer grew
+		     and shrank by a line. The buttons wait (disabled, and the phone's button says so) instead. -->
+		<p class="status" role="status">{picturesFailed ? msg.result.imageError : note}</p>
 		<!-- Always: "Copy link" is here too, and the link always carries the birth data. -->
 		<p class="privacy">{msg.share.privacy}</p>
 	</div>
@@ -365,7 +368,7 @@
 	.ai-note { text-align: center; margin: -0.5rem 0 1rem; }
 	.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
 	.menu-btn { display: flex; align-items: center; justify-content: center; gap: 0.5rem; }
-	.caret { width: 0.4375rem; height: 0.4375rem; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-0.125rem) rotate(45deg); transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1); }
+	.caret { width: 0.4375rem; height: 0.4375rem; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-0.125rem) rotate(45deg); transition: transform 0.24s ease-in-out; }
 	.menu-btn.on { border-color: var(--metal); }
 	.menu-btn.on .caret { transform: translateY(0.125rem) rotate(225deg); }
 	.drawer { margin-top: 0.5rem; padding: 0.3125rem; border: 1px solid var(--line); border-radius: 0.25rem; background: color-mix(in srgb, var(--bg) 45%, transparent); }
