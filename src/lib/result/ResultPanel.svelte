@@ -88,9 +88,10 @@
 		to { opacity: 1; filter: none; transform: none; }
 	}
 	@keyframes sign-flare {
-		0% { opacity: 0; transform: scale(1.9); text-shadow: 0 0 2.25rem currentColor, 0 0 1rem currentColor, 0 0 0.375rem currentColor; }
-		30% { opacity: 1; transform: scale(1.12); text-shadow: 0 0 2rem currentColor, 0 0 0.875rem currentColor, 0 0 0.25rem currentColor; }
-		55% { transform: scale(1); text-shadow: 0 0 1.25rem currentColor, 0 0 0.5rem currentColor; }
+		/* Tuned by the owner on the live page: starts at 5x, a glow 4rem wide. */
+		0% { opacity: 0; transform: scale(5); text-shadow: 0 0 4rem currentColor, 0 0 1.75rem currentColor, 0 0 0.675rem currentColor; }
+		30% { opacity: 1; transform: scale(1.52); text-shadow: 0 0 3.5rem currentColor, 0 0 1.55rem currentColor, 0 0 0.45rem currentColor; }
+		55% { transform: scale(1); text-shadow: 0 0 2.25rem currentColor, 0 0 0.875rem currentColor; }
 		100% { text-shadow: 0 0 0 transparent; }
 	}
 	.still, .still .big3 li, .still .big3 li .sym { animation: none; }
