@@ -50,18 +50,27 @@
 		emit();
 	}
 
-	// The calendar button opens the browser's own date picker on a hidden date input; what is picked is
-	// written into the text field in the language's order, so typing and picking end up in the same place.
+	// The calendar opens the browser's own date picker on an invisible date input that lies over the button:
+	// a tap lands on the input itself, which is the only thing iOS Safari opens its picker for (showPicker()
+	// on a hidden input does nothing there). Elsewhere the click also calls showPicker(), and the button
+	// under it stays for the keyboard. What is picked is written into the text field in the language's
+	// order, so typing and picking end up in the same place.
 	let picker: HTMLInputElement;
 	const today = todayIso();
-	function openPicker() {
+	/** The picker starts on the date already typed, if any. */
+	function prefill() {
 		picker.value = parsed && parsed !== 'invalid' ? parsed : '';
+	}
+	function showPicker() {
 		try {
 			picker.showPicker();
 		} catch {
-			picker.focus();
-			picker.click();
+			// No showPicker() (older browsers): iOS and Android open the picker for the tap anyway.
 		}
+	}
+	function openPicker() {
+		prefill();
+		showPicker();
 	}
 	function picked() {
 		if (!picker.value) return;
@@ -88,7 +97,7 @@
 		<button type="button" class="cal" aria-label={msg.form.calendar} title={msg.form.calendarTitle} onclick={openPicker}>
 			<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5" /><path d="M3.5 10h17M8 3v4M16 3v4" /></svg>
 		</button>
-		<input bind:this={picker} class="native" type="date" min="1900-01-01" max={today} tabindex="-1" aria-hidden="true" onchange={picked} />
+		<input bind:this={picker} class="native" type="date" min="1900-01-01" max={today} tabindex="-1" aria-hidden="true" onpointerdown={prefill} onclick={showPicker} onchange={picked} />
 	</div>
 	<p id="date-echo" class="echo" class:err={parsed === 'invalid' || rejected} aria-live="polite">
 		{#if rejected === 'month'}{msg.form.badMonth}{:else if rejected === 'day'}{msg.form.badDay}{:else if parsed === 'invalid'}{msg.form.noSuchDate}{:else if words}{words}{:else}&nbsp;{/if}
@@ -107,16 +116,16 @@
 	.box { position: relative; }
 	/* Sits where the clock icon sits in the time field next to it. */
 	.cal { position: absolute; right: 0; top: 50%; transform: translateY(-50%); display: grid; place-items: center; width: 1.75rem; height: 1.75rem; padding: 0; background: none; border: 0; border-radius: 0.25rem; color: var(--ink); cursor: pointer; }
-	.cal:hover { color: var(--metal); transform: translateY(-50%); }
+	.cal:hover, .box:has(.native:hover) .cal { color: var(--metal); transform: translateY(-50%); }
 	.cal svg { width: 1.125rem; height: 1.125rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-	/* The real date input only hosts the browser's picker: invisible, under the button, never focused by Tab. */
-	.native { position: absolute; right: 0; bottom: 0; width: 1.75rem; height: 0; padding: 0; border: 0; opacity: 0; pointer-events: none; }
+	/* The real date input: invisible, exactly over the button so it receives the tap, never focused by Tab. */
+	.native { position: absolute; right: 0; top: 50%; transform: translateY(-50%); width: 1.75rem; height: 1.75rem; min-height: 0; padding: 0; border: 0; opacity: 0; -webkit-appearance: none; appearance: none; cursor: pointer; }
 	.echo { margin: 0.3125rem 0 0; min-height: 1.1em; font-size: 0.75rem; color: var(--dim); }
 	.echo.err { color: var(--hard); }
 	/* Touch: same height as the time field, 16px text, and a 44px calendar button. */
 	@media (pointer: coarse) {
 		input { font-size: 1rem; height: 2.75rem; padding-right: 2.75rem; }
 		.cal { width: 2.75rem; height: 2.75rem; right: -0.5rem; }
-		.native { right: -0.5rem; width: 2.75rem; }
+		.native { right: -0.5rem; width: 2.75rem; height: 2.75rem; }
 	}
 </style>

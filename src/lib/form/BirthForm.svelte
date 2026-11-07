@@ -195,4 +195,13 @@
 		.settings summary { padding: 0.75rem 0; margin-bottom: 0.25rem; }
 		.link { display: inline-flex; align-items: center; min-height: 2.75rem; }
 	}
+	/* iOS Safari draws the time field as a centred button that ignores the height above, so its line sat
+	   lower than the date's. A plain field instead: text on the left, centred in the same height. */
+	@supports (-webkit-touch-callout: none) {
+		#time { -webkit-appearance: none; appearance: none; display: block; text-align: left; padding: 0; line-height: calc(2.375rem - 1px); }
+		#time::-webkit-date-and-time-value { text-align: left; margin: 0; }
+		@media (pointer: coarse) {
+			#time { line-height: calc(2.75rem - 1px); }
+		}
+	}
 </style>
