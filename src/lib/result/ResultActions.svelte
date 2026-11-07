@@ -12,7 +12,7 @@
 		DEFAULT_CHOICE, SHARE_TARGETS, planShare, shareEnv, shareMode, toggleChoice,
 		type Format, type ShareChoice, type ShareEnv, type ShareTarget
 	} from '$lib/share/sharePlan';
-	import { copyImage, copyText, toPng } from '$lib/ui/clipboard';
+	import { copyImage, copyText } from '$lib/ui/clipboard';
 	import { siFacebook, siInstagram, siReddit, siTelegram, siThreads, siWhatsapp, siX } from 'simple-icons';
 	import { tick, untrack } from 'svelte';
 	import { slide } from 'svelte/transition';
@@ -147,17 +147,17 @@
 		const [c, mt, m, locale] = [chart, meta, msg, i18n.locale];
 		if (!wheel) throw new Error('share: the wheel is not on the page');
 		// Loaded when the menu opens, never on page load.
-		const { buildChartSvg, buildInstagramSvg, imageFilename, LIGHT_COLORS, svgToJpeg } = await import('$lib/export/chartImage');
+		const { buildChartSvg, buildInstagramSvg, imageFilename, LIGHT_COLORS, svgToPng } = await import('$lib/export/chartImage');
 		const opts = { hideBirthData: hidden };
 		const tall = buildChartSvg(c, mt, wheel, LIGHT_COLORS, m, locale, opts);
 		const insta = buildInstagramSvg(c, mt, wheel, LIGHT_COLORS, m, locale, opts);
-		const [tallJpeg, instaJpeg] = await Promise.all([
-			svgToJpeg(tall.svg, tall.width, tall.height),
-			svgToJpeg(insta.svg, insta.width, insta.height)
+		const [tallPng, instaPng] = await Promise.all([
+			svgToPng(tall.svg, tall.width, tall.height),
+			svgToPng(insta.svg, insta.width, insta.height)
 		]);
 		return {
-			tall: new File([tallJpeg], imageFilename(mt, { hidden }), { type: 'image/jpeg' }),
-			instagram: new File([instaJpeg], imageFilename(mt, { hidden, variant: 'instagram' }), { type: 'image/jpeg' })
+			tall: new File([tallPng], imageFilename(mt, { hidden }), { type: 'image/png' }),
+			instagram: new File([instaPng], imageFilename(mt, { hidden, variant: 'instagram' }), { type: 'image/png' })
 		};
 	}
 
@@ -201,7 +201,7 @@
 		// The clipboard first, the new tab after: a tab opened at once takes the focus, and the browser then
 		// silently refuses to copy. The tap still counts for opening the tab a moment later.
 		if (action.kind === 'paste') {
-			const copied = await copyImage(toPng(file));
+			const copied = await copyImage(Promise.resolve(file));
 			if (!copied) downloadBlob(file.name, file);
 			window.open(action.open, '_blank', 'noopener');
 			showNote(copied ? msg.share.pasteNote(pasteKeys) : msg.share.savedDrop);
@@ -253,9 +253,9 @@
 			const wheel = document.querySelector('.stage svg');
 			if (!wheel) return;
 			// Loaded on demand so the image code never weighs on the first page load.
-			const { buildChartSvg, LIGHT_COLORS, svgToJpeg, imageFilename } = await import('$lib/export/chartImage');
+			const { buildChartSvg, LIGHT_COLORS, svgToPng, imageFilename } = await import('$lib/export/chartImage');
 			const { svg, width, height } = buildChartSvg(chart, meta, wheel.outerHTML, LIGHT_COLORS, msg, i18n.locale);
-			downloadBlob(imageFilename(meta), await svgToJpeg(svg, width, height));
+			downloadBlob(imageFilename(meta), await svgToPng(svg, width, height));
 			track('download_png', { place });
 		} catch {
 			imageError = msg.result.imageError;

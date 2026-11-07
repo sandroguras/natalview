@@ -260,13 +260,10 @@ export function buildInstagramSvg(
 }
 
 export const imageFilename = (meta: ExportMeta, opts: { hidden?: boolean; variant?: 'tall' | 'instagram' } = {}) =>
-	`natal-chart${opts.hidden ? '' : `-${meta.date}`}${opts.variant === 'instagram' ? '-instagram' : ''}.jpg`;
+	`natal-chart${opts.hidden ? '' : `-${meta.date}`}${opts.variant === 'instagram' ? '-instagram' : ''}.png`;
 
-/**
- * Rasterises the SVG and returns a JPEG blob. 1.25× (1500 px wide, wider than any phone screen) at 80% quality keeps
- * text crisp at about 290 KB; 2× at 90% was about 760 KB and PNG about 3.2 MB for the same chart.
- */
-export async function svgToJpeg(svg: string, width: number, height: number, scale = 1.25, quality = 0.8): Promise<Blob> {
+/** Draws the SVG onto a canvas `scale` times its size (the page's fonts and colours are inlined already). */
+async function drawSvg(svg: string, width: number, height: number, scale: number): Promise<HTMLCanvasElement> {
 	const url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml;charset=utf-8' }));
 	try {
 		const img = new Image();
@@ -277,16 +274,41 @@ export async function svgToJpeg(svg: string, width: number, height: number, scal
 			img.src = url;
 		});
 		const canvas = document.createElement('canvas');
-		canvas.width = width * scale;
-		canvas.height = height * scale;
+		canvas.width = Math.round(width * scale);
+		canvas.height = Math.round(height * scale);
 		const ctx = canvas.getContext('2d');
 		if (!ctx) throw new Error('chart image: no 2D canvas');
+		ctx.fillStyle = '#ffffff';
+		ctx.fillRect(0, 0, canvas.width, canvas.height);
 		ctx.scale(scale, scale);
 		ctx.drawImage(img, 0, 0, width, height);
-		return await new Promise<Blob>((resolve, reject) =>
-			canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('chart image: JPEG encoding failed'))), 'image/jpeg', quality)
-		);
+		return canvas;
 	} finally {
 		URL.revokeObjectURL(url);
 	}
+}
+
+/** The largest picture file we hand out: chats and Reddit take it at once, and it downloads fast on a phone. */
+export const MAX_IMAGE_BYTES = 700_000;
+
+/**
+ * The picture as a PNG of at most `maxBytes`: sharp text and lines, without JPEG's smudge. At each size from
+ * 1.25x down: first the plain PNG; if too big, the same pixels with a 256-colour palette (the light picture
+ * has few colours, so the eye sees no difference); if still too big, a little smaller.
+ */
+export async function svgToPng(svg: string, width: number, height: number, maxBytes = MAX_IMAGE_BYTES): Promise<Blob> {
+	// The palette encoder is loaded only here, with the rest of the picture code.
+	const { default: UPNG } = await import('upng-js');
+	let smallest: Blob | null = null;
+	for (const scale of [1.25, 1.1, 1, 0.9, 0.8]) {
+		const canvas = await drawSvg(svg, width, height, scale);
+		const png = await new Promise<Blob>((resolve, reject) =>
+			canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('chart image: PNG encoding failed'))), 'image/png')
+		);
+		if (png.size <= maxBytes) return png;
+		const { data } = canvas.getContext('2d')!.getImageData(0, 0, canvas.width, canvas.height);
+		smallest = new Blob([UPNG.encode([data.buffer], canvas.width, canvas.height, 256)], { type: 'image/png' });
+		if (smallest.size <= maxBytes) return smallest;
+	}
+	return smallest!;
 }

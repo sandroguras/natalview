@@ -83,7 +83,7 @@ describe('hover on the wheel', () => {
 });
 
 describe('imageFilename', () => {
-	it('uses the birth date and a .jpg extension', () => expect(imageFilename(meta)).toBe('natal-chart-1992-06-03.jpg'));
+	it('uses the birth date and a .png extension', () => expect(imageFilename(meta)).toBe('natal-chart-1992-06-03.png'));
 });
 
 describe('fontStacks', () => {
@@ -138,10 +138,10 @@ describe('light picture', () => {
 		expect(svg).not.toMatch(/#0c0a12|#efe6d4/);
 	});
 	it('names files without the date when the birth data is hidden', () => {
-		expect(imageFilename(meta)).toBe('natal-chart-1992-06-03.jpg');
-		expect(imageFilename(meta, { variant: 'instagram' })).toBe('natal-chart-1992-06-03-instagram.jpg');
-		expect(imageFilename(meta, { hidden: true })).toBe('natal-chart.jpg');
-		expect(imageFilename(meta, { hidden: true, variant: 'instagram' })).toBe('natal-chart-instagram.jpg');
+		expect(imageFilename(meta)).toBe('natal-chart-1992-06-03.png');
+		expect(imageFilename(meta, { variant: 'instagram' })).toBe('natal-chart-1992-06-03-instagram.png');
+		expect(imageFilename(meta, { hidden: true })).toBe('natal-chart.png');
+		expect(imageFilename(meta, { hidden: true, variant: 'instagram' })).toBe('natal-chart-instagram.png');
 	});
 });
 

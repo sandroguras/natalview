@@ -96,7 +96,7 @@ export function shareEnv(): ShareEnv {
 	if (typeof navigator === 'undefined' || typeof window === 'undefined') return { fileSheet: false, touch: false };
 	let fileSheet = false;
 	try {
-		fileSheet = navigator.canShare?.({ files: [new File([''], 'x.jpg', { type: 'image/jpeg' })] }) === true;
+		fileSheet = navigator.canShare?.({ files: [new File([''], 'x.png', { type: 'image/png' })] }) === true;
 	} catch {
 		fileSheet = false;
 	}
