@@ -36,6 +36,7 @@ const zh: Messages = {
 		tooEarly: '我们只计算 1900 年及以后出生的星盘。',
 		offsetLabel: 'UTC 时差',
 		offsetSave: '保存',
+		offsetCancel: '取消',
 		offsetEdit: '修改',
 		offsetReset: '重置',
 		offsetFormatError: '请使用 +04:00 或 -05:30 这样的格式。',

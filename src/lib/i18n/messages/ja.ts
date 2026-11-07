@@ -36,6 +36,7 @@ const ja: Messages = {
 		tooEarly: '1900年以降に生まれた方のチャートを計算できます。',
 		offsetLabel: 'UTCとの時差',
 		offsetSave: '保存',
+		offsetCancel: 'キャンセル',
 		offsetEdit: '編集',
 		offsetReset: 'リセット',
 		offsetFormatError: '+04:00 や -05:30 のような形式で入力してください。',

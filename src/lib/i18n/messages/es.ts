@@ -48,6 +48,7 @@ const es: Messages = {
 		tooEarly: 'Calculamos cartas para nacimientos desde 1900 en adelante.',
 		offsetLabel: 'Diferencia con UTC',
 		offsetSave: 'guardar',
+		offsetCancel: 'cancelar',
 		offsetEdit: 'editar',
 		offsetReset: 'restablecer',
 		offsetFormatError: 'Usa un formato como +04:00 o -05:30.',

@@ -47,6 +47,7 @@ const pl: Messages = {
 		tooEarly: 'Obliczamy horoskopy dla osób urodzonych od 1900 roku.',
 		offsetLabel: 'Przesunięcie UTC',
 		offsetSave: 'zapisz',
+		offsetCancel: 'anuluj',
 		offsetEdit: 'zmień',
 		offsetReset: 'przywróć',
 		offsetFormatError: 'Użyj formatu takiego jak +04:00 albo -05:30.',

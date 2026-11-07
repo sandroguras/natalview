@@ -51,6 +51,7 @@ const de: Messages = {
 		tooEarly: 'Wir berechnen Horoskope für Geburten ab 1900.',
 		offsetLabel: 'UTC-Abweichung',
 		offsetSave: 'speichern',
+		offsetCancel: 'abbrechen',
 		offsetEdit: 'ändern',
 		offsetReset: 'zurücksetzen',
 		offsetFormatError: 'Nutze ein Format wie +04:00 oder -05:30.',

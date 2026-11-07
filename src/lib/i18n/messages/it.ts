@@ -43,6 +43,7 @@ const it: Messages = {
 		tooEarly: 'Calcoliamo temi per le nascite dal 1900 in poi.',
 		offsetLabel: 'Scarto da UTC',
 		offsetSave: 'salva',
+		offsetCancel: 'annulla',
 		offsetEdit: 'modifica',
 		offsetReset: 'ripristina',
 		offsetFormatError: 'Usa un formato come +04:00 o -05:30.',

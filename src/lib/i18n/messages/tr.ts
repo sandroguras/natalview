@@ -39,6 +39,7 @@ const tr: Messages = {
 		tooEarly: '1900 ve sonrasındaki doğumlar için harita hesaplıyoruz.',
 		offsetLabel: 'UTC farkı',
 		offsetSave: 'kaydet',
+		offsetCancel: 'vazgeç',
 		offsetEdit: 'düzenle',
 		offsetReset: 'sıfırla',
 		offsetFormatError: '+04:00 ya da -05:30 gibi bir biçim kullan.',

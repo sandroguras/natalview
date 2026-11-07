@@ -46,6 +46,7 @@ const ro: Messages = {
 		tooEarly: 'Calculăm hărți pentru nașteri începând cu 1900.',
 		offsetLabel: 'Decalaj față de UTC',
 		offsetSave: 'salvează',
+		offsetCancel: 'anulează',
 		offsetEdit: 'modifică',
 		offsetReset: 'resetează',
 		offsetFormatError: 'Folosește un format ca +04:00 sau -05:30.',

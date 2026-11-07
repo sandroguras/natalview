@@ -53,6 +53,7 @@ const ru: Messages = {
 		tooEarly: 'Мы строим карты для тех, кто родился в 1900 году или позже.',
 		offsetLabel: 'Смещение от UTC',
 		offsetSave: 'сохранить',
+		offsetCancel: 'отмена',
 		offsetEdit: 'изменить',
 		offsetReset: 'сбросить',
 		offsetFormatError: 'Используй формат вроде +04:00 или -05:30.',

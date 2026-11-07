@@ -36,6 +36,7 @@ const en = {
 		tooEarly: 'We calculate charts for births from 1900 onwards.',
 		offsetLabel: 'UTC offset',
 		offsetSave: 'save',
+		offsetCancel: 'cancel',
 		offsetEdit: 'edit',
 		offsetReset: 'reset',
 		offsetFormatError: 'Use a format like +04:00 or -05:30.',
