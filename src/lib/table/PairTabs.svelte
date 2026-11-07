@@ -90,7 +90,8 @@
 	.meta { margin: 0 0 0.75rem; font: 400 0.75rem var(--mono); color: var(--dim); }
 	/* Phones: the aspects tab on its own row, the two people side by side under it. */
 	@media (max-width: 40em) {
-		.tabs { display: grid; grid-template-columns: 1fr 1fr; }
+		/* No rule above the tabs on phones: the pills are their own edge. */
+		.tabs { display: grid; grid-template-columns: 1fr 1fr; padding-top: 0; border-top: 0; }
 		.tab.cross { grid-column: 1 / -1; }
 		.panel { margin-top: 1.25rem; }
 	}

@@ -8,13 +8,7 @@
 	import ElementsGrid from './ElementsGrid.svelte';
 	import { buildTableModel, rowPhase } from './tableModel';
 
-	/**
-	 * `part`: the whole table (default); the positions (glyph, name, sign, degree, house) with the elements grid
-	 * beside them; or only the natal aspect triangle.
-	 */
-	let { chart, t, part = 'all' }: { chart: Chart; t: number; part?: 'all' | 'points' | 'aspects' } = $props();
-	const points = $derived(part !== 'aspects');
-	const grids = $derived(part !== 'points');
+	let { chart, t }: { chart: Chart; t: number } = $props();
 
 	const m = $derived(i18n.m);
 	const rows = $derived(buildTableModel(chart, m.bodies));
@@ -73,7 +67,7 @@
 
 <svelte:window onclick={closeTip} onscroll={() => closeTip()} onresize={() => closeTip()} onkeydown={(e) => e.key === 'Escape' && closeTip()} />
 
-<div class="wrap" class:beside={part === 'points'}>
+<div class="wrap">
 	<table class="grid">
 		<tbody>
 			{#each rows as r, i (r.id)}
@@ -81,8 +75,6 @@
 				{@const lon = phase === 'done' ? chart.points[i].lon : liveLon(i)}
 				{@const text = placementText(i18n.texts, r.id, r.sign)}
 				<tr class={phase} class:lit={phase !== 'waiting'} class:first={i === 0}>
-					<!-- The triangle alone: the diagonal glyphs label the rows, as in a classic aspectarian. -->
-					{#if points}
 					<td class="g" class:sym={!BODY_GLYPHS[r.id].isText} class:txt={BODY_GLYPHS[r.id].isText}>{BODY_GLYPHS[r.id].glyph}</td>
 					<td class="n">
 						{#if text && phase === 'done'}
@@ -100,9 +92,7 @@
 					<td class="s sym {elementOf(signOf(lon))}">{phase === 'waiting' ? '' : SIGN_GLYPHS[signOf(lon)]}</td>
 					<td class="d">{phase === 'waiting' ? '—' : formatDegMin(lon)}</td>
 					<td class="h">{phase === 'done' ? (r.house ?? '') : ''}</td>
-					{/if}
-					{#if grids}
-					{#if points}<td class="spacer"></td>{/if}
+					<td class="spacer"></td>
 					{#each r.cells as c, j}
 						{#if c.kind === 'diagonal'}
 							<td class="a diag" class:first-col={j === 0} class:sym={!BODY_GLYPHS[r.id].isText} class:txt={BODY_GLYPHS[r.id].isText}>{BODY_GLYPHS[r.id].glyph}</td>
@@ -114,12 +104,11 @@
 							<td class="a empty" class:first-col={j === 0}></td>
 						{/if}
 					{/each}
-					{/if}
 				</tr>
 			{/each}
 		</tbody>
 	</table>
-	{#if part !== 'aspects'}<ElementsGrid {chart} {t} />{/if}
+	<ElementsGrid {chart} {t} />
 	{#if tip}
 		<div class="tip" class:above={tip.above} id="placement-tip" role="tooltip" use:portal bind:this={bubble} style="left: {tip.x}px; top: {tip.y}px">
 			<b>{tip.title}</b>
@@ -130,9 +119,6 @@
 
 <style>
 	.wrap { position: relative; overflow-x: auto; -webkit-overflow-scrolling: touch; }
-	/* The positions with the elements grid beside them, not over the (absent) triangle. */
-	.wrap.beside { display: flex; align-items: flex-start; gap: 2rem; }
-	.wrap.beside :global(.el) { position: static; margin: 0; width: auto; flex: none; }
 	.grid { border-collapse: separate; border-spacing: 0; font-size: 0.8125rem; }
 	td { height: 2.3125rem; padding: 0; }
 	.g { width: 2.25rem; min-width: 2.25rem; text-align: center; font-size: 1.1875rem; border: 1px solid var(--line); border-top-width: 0; position: sticky; left: 0; background: var(--bg); z-index: 2; }

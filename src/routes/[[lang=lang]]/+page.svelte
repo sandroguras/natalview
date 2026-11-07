@@ -38,9 +38,6 @@
 	import AddPairButton from '$lib/result/AddPairButton.svelte';
 	import PairActions from '$lib/result/PairActions.svelte';
 	import PairPanel from '$lib/result/PairPanel.svelte';
-	import CrossTable from '$lib/table/CrossTable.svelte';
-	import PairColumns from '$lib/table/PairColumns.svelte';
-	import PairGrid from '$lib/table/PairGrid.svelte';
 	import PairTabs from '$lib/table/PairTabs.svelte';
 	import PairSwitch from '$lib/wheel/PairSwitch.svelte';
 
@@ -77,8 +74,6 @@
 	/** Whose chart the wheel and the chart data table show in pair view. */
 	let show = $state<'a' | 'b'>('a');
 	let pairTopic = $state<PairTopic>('love');
-	/** Spike: ?layout=a|b|c picks one of three layouts for the pair data; anything else keeps the current one. */
-	let pairLayout = $state<'a' | 'b' | 'c' | null>(null);
 	/** A pair link whose second place could not be found: the first chart opens with this note. */
 	let linkNote = $state('');
 	/** The second form was opened by "Change second person": B's form as it was, for Cancel to bring the pair back. */
@@ -126,8 +121,6 @@
 
 	onMount(() => {
 		reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-		const layoutParam = new URLSearchParams(location.search).get('layout');
-		if (layoutParam === 'a' || layoutParam === 'b' || layoutParam === 'c') pairLayout = layoutParam;
 		if (reduced) swap = { duration: 0, easing: cubicInOut };
 		initEphemeris().catch(() => (engineError = msg.errors.engine));
 		if (location.hash) openShared();
@@ -498,25 +491,9 @@
 {#if chart}
 	<section class="data" bind:this={dataEl}>
 		{#if paired && pair && shown && meta && share}
-			{#if pairLayout === 'a'}
-				<PairTabs a={paired.a} b={paired.b} labels={paired.labels} cross={pair.cross} signA={sunOf(paired.a)} signB={sunOf(paired.b)} bind:show />
-			{:else if pairLayout === 'b'}
-				<PairColumns a={paired.a} b={paired.b} labels={paired.labels} cross={pair.cross} signA={sunOf(paired.a)} signB={sunOf(paired.b)} bind:show />
-			{:else if pairLayout === 'c'}
-				<PairGrid a={paired.a} b={paired.b} labels={paired.labels} cross={pair.cross} signA={sunOf(paired.a)} signB={sunOf(paired.b)} bind:show />
-			{:else}
-				<!-- Pair view: the aspects between the charts first, then the chart data of whoever the switch shows. -->
-				<div class="sec">
-					<h2>{msg.pair.crossTitle}</h2>
-					<span>{msg.pair.crossCount(pair.cross.length)}</span>
-				</div>
-				<CrossTable cross={pair.cross} labels={paired.labels} signA={sunOf(paired.a)} signB={sunOf(paired.b)} />
-				<div class="sec second">
-					<h2>{msg.pair.chartDataOf(show === 'a' ? paired.labels.a : paired.labels.b)}</h2>
-					<span>{msg.table.counts(shown.points.length, shown.aspects.length)}</span>
-				</div>
-				<ChartTable chart={shown} t={Infinity} />
-			{/if}
+			<!-- Pair view: one segmented control over the tables — the aspects between the charts, or either person's
+			     chart data. A person tab is the wheel's switch, so both follow each other. -->
+			<PairTabs a={paired.a} b={paired.b} labels={paired.labels} cross={pair.cross} signA={sunOf(paired.a)} signB={sunOf(paired.b)} bind:show />
 			<p class="hint">{msg.table.hint}</p>
 			<div class="next">
 				<div class="next-in">
@@ -593,7 +570,6 @@
 	.sec { display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid var(--line); padding-top: 0.75rem; margin-bottom: 0.875rem; gap: 0.75rem; flex-wrap: wrap; }
 	.sec h2 { font: 400 1.625rem/1 var(--serif); margin: 0; }
 	.sec span { font: 400 0.75rem var(--mono); color: var(--dim); }
-	.sec.second { margin-top: 2.25rem; }
 	.hint { font-size: 0.75rem; color: var(--faint); margin: 0.75rem 0 0; }
 	.to-table { position: fixed; left: 50%; bottom: 1.375rem; z-index: 30; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 0.375rem; background: none; border: 0; padding: 0; color: var(--metal); animation: arrive 0.6s ease both; }
 	.to-table:hover { transform: translateX(-50%) translateY(-2px); }

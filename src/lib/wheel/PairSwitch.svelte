@@ -38,7 +38,8 @@
 	.sym { font-size: 1.0625rem; line-height: 1; }
 	.name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 	@media (pointer: coarse) {
-		.switch { margin-bottom: 1.5rem; }
+		/* Phones: clear of the header above, and of the wheel's degree labels below. */
+		.switch { margin: 1.25rem auto 1.5rem; }
 		.seg { min-height: 2.75rem; font-size: 0.9375rem; }
 	}
 </style>
