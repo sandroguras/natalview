@@ -83,6 +83,7 @@
 			<label for="time{sx}">{msg.form.time}</label>
 			<input
 				id="time{sx}"
+				class="time-input"
 				type="time"
 				disabled={value.time === null}
 				value={value.time ?? remembered}
@@ -205,7 +206,7 @@
 	input:focus, select:focus { border-color: var(--metal); }
 	input:disabled { opacity: 0.4; }
 	/* The native time field is taller than a text field (clock icon); pin it to the date field's height. */
-	#time { box-sizing: border-box; height: 2.375rem; }
+	.time-input { box-sizing: border-box; height: 2.375rem; }
 	.check { display: flex; align-items: center; gap: 0.5rem; text-transform: none; letter-spacing: 0; font: 400 0.8125rem var(--sans); color: var(--dim); margin: 0; }
 	.when { align-items: start; }
 	.when .field { margin-bottom: 0.25rem; }
@@ -241,7 +242,7 @@
 	/* Touch: 44px targets and 16px text in fields (iOS zooms into smaller ones). */
 	@media (pointer: coarse) {
 		input, select { font-size: 1rem; min-height: 2.75rem; }
-		#time { height: 2.75rem; }
+		.time-input { height: 2.75rem; }
 		.offset-row input, .save { height: 2.75rem; }
 		.save { padding: 0 1.25rem; font-size: 0.875rem; }
 		.check { min-height: 2.75rem; font-size: 0.875rem; gap: 0.625rem; }
@@ -253,10 +254,10 @@
 	/* iOS Safari draws the time field as a centred button that ignores the height above, so its line sat
 	   lower than the date's. A plain field instead: text on the left, centred in the same height. */
 	@supports (-webkit-touch-callout: none) {
-		#time { -webkit-appearance: none; appearance: none; display: block; text-align: left; padding: 0; line-height: calc(2.375rem - 1px); }
-		#time::-webkit-date-and-time-value { text-align: left; margin: 0; }
+		.time-input { -webkit-appearance: none; appearance: none; display: block; text-align: left; padding: 0; line-height: calc(2.375rem - 1px); }
+		.time-input::-webkit-date-and-time-value { text-align: left; margin: 0; }
 		@media (pointer: coarse) {
-			#time { line-height: calc(2.75rem - 1px); }
+			.time-input { line-height: calc(2.75rem - 1px); }
 		}
 	}
 </style>
