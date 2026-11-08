@@ -2,7 +2,6 @@
 	import { onMount, tick } from 'svelte';
 	import { fade } from 'svelte/transition';
 	import { cubicInOut } from 'svelte/easing';
-	import { buildChart } from '$lib/astro/chart';
 	import { initEphemeris } from '$lib/astro/ephemeris';
 	import { DEFAULT_SETTINGS, type Chart } from '$lib/astro/types';
 	import { track } from '$lib/analytics';
@@ -19,8 +18,6 @@
 	import type { Place } from '$lib/form/types';
 	import CastStrip from '$lib/table/CastStrip.svelte';
 	import ChartTable from '$lib/table/ChartTable.svelte';
-	import { isAllowedBirthDate, todayIso } from '$lib/time/dates';
-	import { resolveBirthTime } from '$lib/time/resolve';
 	import Footer from '$lib/ui/Footer.svelte';
 	import ThemeToggle from '$lib/ui/ThemeToggle.svelte';
 	import LanguageSwitcher from '$lib/ui/LanguageSwitcher.svelte';
@@ -225,26 +222,20 @@
 	}
 
 	async function cast(opts: { instant?: boolean } = {}) {
-		const p = form.place;
-		if (!p || !isAllowedBirthDate(form.date, todayIso())) return;
-		let r: ReturnType<typeof resolveBirthTime>;
-		try {
-			r = resolveBirthTime({
-				date: form.date, time: form.time, tz: p.tz, lon: p.lon,
-				offsetOverrideMinutes: form.offsetOverrideMinutes, overlap: form.overlap
-			});
-		} catch {
-			engineError = msg.errors.timeZone;
-			return;
-		}
-		if (r.status !== 'ok') return;
-		engineError = '';
+		// castForm builds the chart synchronously, so the ephemeris loads first.
 		try {
 			await initEphemeris();
 		} catch {
 			engineError = msg.errors.engine;
 			return;
 		}
+		const r = castForm(form, form.settings);
+		if (r.kind === 'incomplete') return;
+		if (r.kind === 'timeZone') {
+			engineError = msg.errors.timeZone;
+			return;
+		}
+		engineError = '';
 		cancelAnimationFrame(raf);
 		cancelAnimationFrame(tableRaf);
 		leavePair('new-single');
@@ -262,19 +253,15 @@
 		tableT = TABLE_UNSEEN;
 		await tick();
 
-		const settings = { ...form.settings };
-		try {
-			chart = buildChart({ jdUT: r.jdUT, lat: p.lat, lon: p.lon, timeKnown: r.timeKnown, settings });
-		} catch {
+		// A failed calculation still clears the previous chart, as before: the form comes back with the message.
+		if (r.kind === 'calculation') {
 			engineError = msg.errors.calculation;
 			return;
 		}
-		meta = { date: form.date, time: r.timeKnown ? form.time : null, offsetSeconds: r.offsetSeconds, tz: p.tz, placeLabel: p.label, lat: p.lat, lon: p.lon };
-		share = {
-			v: 1, date: form.date, time: r.timeKnown ? form.time : null, offsetMinutes: r.offsetMinutes,
-			offsetSet: form.offsetOverrideMinutes !== undefined, tz: p.tz,
-			placeId: p.id, placeLabel: p.label, lat: p.lat, lon: p.lon, settings
-		};
+		chart = r.chart;
+		meta = r.meta;
+		share = r.share;
+		const { jdUT, settings } = r.chart.input;
 		// The result shows at once, while the wheel is still drawing, so sharing never waits on the animation.
 		showResult = true;
 		const castId = ++casts;
@@ -282,7 +269,7 @@
 
 		import('$lib/astro/crosscheck')
 			.then(({ crossCheck }) => {
-				if (castId === casts && !crossCheck(r.jdUT).ok) {
+				if (castId === casts && !crossCheck(jdUT).ok) {
 					mismatch = true;
 					track('calc_mismatch');
 				}
