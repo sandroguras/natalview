@@ -25,5 +25,5 @@
 <style>
 	.strip { display: none; margin: 0.25rem 0 0; justify-content: center; gap: 0.625rem; font: 500 0.8125rem var(--mono); color: var(--metal); }
 	.dim { color: var(--dim); }
-	@media (max-width: 53.75em) { .strip { display: flex; } }
+	@media (max-width: 53.75em), (pointer: coarse) and (max-height: 32em) { .strip { display: flex; } }
 </style>
