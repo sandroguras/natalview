@@ -7,7 +7,7 @@
 	import { untrack } from 'svelte';
 	import ChartTable from './ChartTable.svelte';
 	import CrossHalves from './CrossHalves.svelte';
-	import { PAIR_TABLE_MS, quickSettleMs } from './tableModel';
+	import { quickSettleMs, TABLE_BUILD_MS } from './tableModel';
 
 	/**
 	 * Layout A: one view at a time behind a segmented control — the aspects between the charts, or one person's
@@ -32,7 +32,7 @@
 	 * their aspect cells and the elements together): switching back (even before the build ended) shows it complete
 	 * and still, with nothing replayed. Complete at once with reduced motion.
 	 */
-	const buildMs = PAIR_TABLE_MS;
+	const buildMs = TABLE_BUILD_MS;
 	// Kept running until the last row's glow has faded, so switching to still never cuts it off.
 	const settleMs = quickSettleMs(buildMs);
 	const seen = new Set<'a' | 'b'>();

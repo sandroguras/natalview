@@ -38,15 +38,3 @@ describe('easeInOutSine', () => {
 	});
 });
 
-describe('tableClock', () => {
-	it('shows the first row shortly after the table comes into view', async () => {
-		const { tableClock } = await import('./timeline');
-		const first = pointWindow(0, false).start;
-		expect(tableClock(0)).toBeLessThan(first);
-		expect(tableClock(400)).toBeGreaterThanOrEqual(first);
-	});
-	it('stays finished once the animation was skipped', async () => {
-		const { tableClock } = await import('./timeline');
-		expect(tableClock(Infinity)).toBe(Infinity);
-	});
-});

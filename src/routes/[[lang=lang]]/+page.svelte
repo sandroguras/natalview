@@ -24,7 +24,8 @@
 	import Footer from '$lib/ui/Footer.svelte';
 	import ThemeToggle from '$lib/ui/ThemeToggle.svelte';
 	import LanguageSwitcher from '$lib/ui/LanguageSwitcher.svelte';
-	import { tableClock, totalDuration } from '$lib/wheel/timeline';
+	import { totalDuration } from '$lib/wheel/timeline';
+	import { quickSettleMs, TABLE_BUILD_MS } from '$lib/table/tableModel';
 	import Wheel from '$lib/wheel/Wheel.svelte';
 	import { i18n } from '$lib/i18n/locale.svelte';
 	import { LOCALE_INFO } from '$lib/i18n/locales';
@@ -59,7 +60,9 @@
 	let stage: HTMLElement;
 	// The table runs on its own clock, started when it scrolls into view, so its build is never missed.
 	let dataEl = $state<HTMLElement | null>(null);
-	let tableT = $state(0);
+	// Before the table scrolls into view its clock sits below 0, so even the first row waits unseen.
+	const TABLE_UNSEEN = -1;
+	let tableT = $state(TABLE_UNSEEN);
 	let tableSeen = $state(false);
 	let tableRaf = 0;
 	/**
@@ -108,11 +111,12 @@
 			tableT = Infinity;
 			return;
 		}
-		const total = totalDuration(chart.points.length, chart.aspects.length);
+		// The same quick wave as the pair's person tables, kept running until the last row's glow has faded.
+		const settle = quickSettleMs(TABLE_BUILD_MS);
 		const start = performance.now();
 		const step = (now: number) => {
-			tableT = tableClock(now - start);
-			if (tableT < total) tableRaf = requestAnimationFrame(step);
+			tableT = now - start;
+			if (tableT < settle) tableRaf = requestAnimationFrame(step);
 			else tableT = Infinity;
 		};
 		tableRaf = requestAnimationFrame(step);
@@ -246,7 +250,7 @@
 		// or a reload would bring that back.
 		if (!instant && location.hash) history.replaceState(null, '', location.pathname + location.search);
 		// Rows wait unseen until the table scrolls into view, for a linked chart too.
-		tableT = 0;
+		tableT = TABLE_UNSEEN;
 		await tick();
 
 		const settings = { ...form.settings };
@@ -511,7 +515,7 @@
 				<h2>{msg.headings.chartData}</h2>
 				<span>{tableT === Infinity ? msg.table.counts(chart.points.length, chart.aspects.length) : msg.table.calculating}</span>
 			</div>
-			<ChartTable {chart} t={tableT} />
+			<ChartTable {chart} t={tableT} buildMs={TABLE_BUILD_MS} />
 			<p class="hint">{msg.table.hint}</p>
 			{#if showResult && meta && share}
 				<!-- The same actions again, so someone who has read down to here can ask, download or share without

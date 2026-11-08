@@ -53,15 +53,6 @@ export function afterglow(t: number, w: { start: number; dur: number }): number 
 }
 
 /**
- * The table builds on its own clock, started when it scrolls into view, so it is never missed.
- * Maps "ms since the table became visible" onto the shared timeline so the first row appears after ~0.3 s.
- */
-export function tableClock(msSinceSeen: number): number {
-	if (msSinceSeen === Infinity) return Infinity;
-	return msSinceSeen + TIMELINE.PLANETS_START - 300;
-}
-
-/**
  * Aspect-line opacity on the wheel: at rest, and while a planet is hovered (its lines lit, the others dimmed).
  * The exported picture always shows the rest value, whatever is hovered when it is captured.
  */
