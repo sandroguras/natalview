@@ -7,7 +7,7 @@ import { closestContacts, contactText, pairLabels } from '$lib/content/pair';
 import { FIX_WHEEL } from '$lib/i18n/__fixtures__/inputs';
 import { formatDegMin, formatOrb } from '$lib/astro/format';
 import { IMAGE_WIDTH, INSTAGRAM_SIZE, LIGHT_COLORS, esc, textWidth } from './chartImage';
-import { buildPairInstagramSvg, buildPairSvg, pairImageFilename } from './pairImage';
+import { buildPairInstagramSvg, buildPairPages, buildPairSvg, pairImageFilename } from './pairImage';
 
 const fixture = (name: string) => readFileSync(`src/lib/i18n/__fixtures__/${name}`, 'utf8');
 let fx: PairFixture;
@@ -106,6 +106,70 @@ describe('buildPairSvg', () => {
 	it('matches the English fixture', () => {
 		const { cross, labels } = build();
 		expect(buildPairSvg(fx.pairA, fx.pairB, { a: fx.metaA, b: fx.metaB }, FIX_WHEEL, FIX_WHEEL, cross, labels, LIGHT_COLORS, en, 'en').svg).toBe(fixture('pair-image.en.svg'));
+	});
+});
+
+describe('buildPairPages', () => {
+	const pages = (b: 'pairB' | 'pairBNoTime' = 'pairB', msg = en, code: 'en' | 'de' | 'ru' = 'en') => {
+		const cross = findCrossAspects(fx.pairA, fx[b]);
+		const labels = pairLabels(fx.pairA, fx[b], msg);
+		const metaB = b === 'pairB' ? fx.metaB : fx.metaBNoTime;
+		return { cross, labels, list: buildPairPages(fx.pairA, fx[b], { a: fx.metaA, b: metaB }, FIX_WHEEL, FIX_WHEEL, cross, labels, LIGHT_COLORS, msg, code) };
+	};
+	it('cuts the pair into four numbered pages, none taller than 4:5, so a messenger keeps them readable', () => {
+		const { list } = pages();
+		expect(list).toHaveLength(4);
+		list.forEach((p, i) => {
+			expect(p.width).toBe(IMAGE_WIDTH);
+			expect(Number.isInteger(p.height)).toBe(true);
+			expect(p.height).toBeLessThanOrEqual((p.width * 5) / 4);
+			expect(p.svg).toContain(`>${i + 1} / 4</text>`);
+			expect(p.svg).toContain(en.image.footer);
+			expect(p.svg).not.toContain('var(--');
+		});
+	});
+	it('puts the wheels and Big Three first, then the aspects between the charts, then each person', () => {
+		const { cross, labels, list } = pages();
+		const [head, between, tableA, tableB] = list.map((p) => p.svg);
+		expect(head.match(/viewBox="0 0 1000 1000"/g)).toHaveLength(2);
+		expect(head).toContain(en.pair.imageTitle);
+		expect(head).toContain(en.result.rising);
+		expect(between).toContain(en.pair.crossTitle);
+		for (const c of cross) expect(between).toContain(`>${c.approx ? '≈ ' : ''}${formatOrb(c.orb)}</text>`);
+		expect(tableA).toContain(esc(en.pair.chartDataOf(labels.a)));
+		for (const p of fx.pairA.points) expect(tableA).toContain(formatDegMin(p.lon));
+		expect(tableB).toContain(esc(en.pair.chartDataOf(labels.b)));
+		for (const p of fx.pairB.points) expect(tableB).toContain(formatDegMin(p.lon));
+		for (const svg of [between, tableA, tableB]) expect(svg).not.toContain('viewBox="0 0 1000 1000"');
+	});
+	it('holds the same tables as the tall sheet', () => {
+		const { cross, labels, list } = pages();
+		const tall = buildPairSvg(fx.pairA, fx.pairB, { a: fx.metaA, b: fx.metaB }, FIX_WHEEL, FIX_WHEEL, cross, labels, LIGHT_COLORS, en, 'en').svg;
+		const rows = (svg: string) => [...svg.matchAll(/>([^<>]+)<\/text>/g)].map((m) => m[1]).filter((t) => /\d°\d\d'/.test(t));
+		expect(list.flatMap((p) => rows(p.svg)).sort()).toEqual(rows(tall).sort());
+	});
+	it('works without a birth time and with no aspects at all', () => {
+		expect(pages('pairBNoTime').list).toHaveLength(4);
+		const labels = pairLabels(fx.pairA, fx.pairB, en);
+		const empty = buildPairPages(fx.pairA, fx.pairB, { a: fx.metaA, b: fx.metaB }, FIX_WHEEL, FIX_WHEEL, [], labels, LIGHT_COLORS, en, 'en');
+		expect(empty[1].svg).toContain(en.pair.noContacts);
+	});
+	it('keeps every line inside each page in en, de and ru', async () => {
+		for (const code of ['en', 'de', 'ru'] as const) {
+			const msg = (await import(`$lib/i18n/messages/${code}.ts`)).default;
+			for (const { svg, width } of pages('pairB', msg, code).list) {
+				for (const t of svg.matchAll(/<text x="([\d.]+)"([^>]*)>(.*?)<\/text>/g)) {
+					const size = Number(/font-size="([\d.]+)"/.exec(t[2])![1]);
+					const body = t[3].replace(/<[^>]+>/g, '').replace(/&amp;|&lt;|&gt;|&quot;/g, '&');
+					const w = textWidth(body, size, t[2].includes('Cormorant'));
+					const x = Number(t[1]);
+					const anchor = /text-anchor="(\w+)"/.exec(t[2])?.[1];
+					const [lo, hi] = anchor === 'middle' ? [x - w / 2, x + w / 2] : anchor === 'end' ? [x - w, x] : [x, x + w];
+					expect(lo, `${code} ${body}`).toBeGreaterThanOrEqual(0);
+					expect(hi, `${code} ${body}`).toBeLessThanOrEqual(width);
+				}
+			}
+		}
 	});
 });
 

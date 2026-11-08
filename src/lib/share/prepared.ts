@@ -1,6 +1,10 @@
 import type { Format as Picture } from './sharePlan';
 
-export type Pictures = Record<Picture, File>;
+/**
+ * The share pictures by format. A pair also brings `pages`: its tall picture cut into 4:5 pages, for the
+ * messengers that shrink a shared photo (see pagesFor).
+ */
+export type Pictures = Record<Picture, File> & { pages?: File[] };
 type Build = () => Promise<Pictures>;
 
 /**

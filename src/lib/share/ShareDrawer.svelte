@@ -3,7 +3,7 @@
 	import { track } from '$lib/analytics';
 	import { PreparedPictures, type Pictures } from '$lib/share/prepared';
 	import {
-		SHARE_TARGETS, planShare, shareEnv, shareMode,
+		SHARE_TARGETS, pagesFor, planShare, shareEnv, shareMode,
 		type Format, type ShareTarget
 	} from '$lib/share/sharePlan';
 	import { copyImage, copyText } from '$lib/ui/clipboard';
@@ -132,7 +132,9 @@
 	function openSheet(picture: Format, link: string | null, target: ShareTarget) {
 		const ready = pictures;
 		if (!ready) return;
-		const data: ShareData = { title: nativeTitle, files: [ready[picture]] };
+		// Telegram and WhatsApp get a tall picture as its pages, where there are pages (pagesFor).
+		const files = pagesFor(target, picture) && ready.pages?.length ? ready.pages : [ready[picture]];
+		const data: ShareData = { title: nativeTitle, files };
 		if (link) data.text = link;
 		track(event, shareProps(target));
 		try {

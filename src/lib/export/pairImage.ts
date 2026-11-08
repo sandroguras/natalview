@@ -167,6 +167,126 @@ const wrap = (W: number, H: number, bg: string, SYMBOLS: string, parts: string[]
 	parts.join('') +
 	`</svg>`;
 
+interface PairSheet {
+	a: Chart;
+	b: Chart;
+	metas: { a: ExportMeta; b: ExportMeta };
+	wheelA: string;
+	wheelB: string;
+	cross: CrossAspect[];
+	labels: PairLabels;
+	colors: ThemeColors;
+	m: Messages;
+	locale: Locale;
+}
+
+/**
+ * The pair picture's sections, each drawn into `parts` from a given top and returning where it ends: the head
+ * (both wheels with their corner lines, the chips and the Big Three), the aspects between the charts, one
+ * person's chart data, and the footer. The tall sheet stacks them all; the shared pages put them on pages.
+ */
+function pairSections(p: PairSheet) {
+	const { a, b, metas, cross, labels, colors, m, locale } = p;
+	const fonts = fontStacks(locale);
+	const { SERIF, SANS } = fonts;
+	const W = IMAGE_WIDTH;
+	const pad = 20;
+	const c = (k: string) => colors[k] ?? '#888';
+
+	/** Both wheels with each person's lines in its top-left corner, the chips and the Big Three. */
+	function head(parts: string[]): number {
+		// Two wheels at equal size: 556 px leaves the axis degrees (about 1.75% of the size beyond the box) 40 px
+		// apart. Low enough that each top corner holds its person's lines, as in the single picture.
+		const wheel = 556;
+		const wheelTop = 140;
+		const xA = 24;
+		const xB = W - 24 - wheel;
+
+		// The header in each wheel's empty top-left corner. Not the circles themselves but the axis degrees
+		// written just outside them (to about 52.5% of the size from the centre) limit each line; above the
+		// circles a line may run to the wheel's middle, and the top-right corner stays free for the site's label.
+		// A line shrinks down to 13 px before it is cut with an ellipsis.
+		const R = wheel * 0.525;
+		const ringTop = wheelTop + wheel / 2 - R;
+		const half = (y: number) => {
+			const d = Math.max(0, y - ringTop);
+			return Math.sqrt(Math.max(0, 2 * R * d - d * d));
+		};
+		/** Where each wheel's corner starts: the sheet's margin for the left wheel, the right wheel's own box for it. */
+		const start = { a: pad, b: xB };
+		const room = (y: number, who: 'a' | 'b') => {
+			const x0 = start[who];
+			const centre = (who === 'a' ? xA : xB) + wheel / 2;
+			if (y <= ringTop) return who === 'a' ? W / 2 - pad - 20 : centre + 60 - x0;
+			return centre - half(y) - 12 - x0;
+		};
+		const corner = (body: string, y: number, size: number, attrs: string, who: 'a' | 'b', serif = false) => {
+			const max = room(y + size * 0.3, who);
+			let s = size;
+			while (s > 13 && textWidth(body, s, serif) > max) s--;
+			parts.push(text(start[who], y, esc(fitText(body, max, s, serif)), `${attrs} font-size="${s}"`));
+		};
+		corner(m.pair.imageTitle, 50, 34, `font-family="${SERIF}" fill="${c('ink')}"`, 'a', true);
+		corner(humanDate(metas.a, m, locale), 80, 16, `font-family="${SANS}" fill="${c('dim')}"`, 'a');
+		corner(metas.a.placeLabel, 102, 15, `font-family="${SANS}" fill="${c('dim')}"`, 'a');
+		settingsParts(a, m).forEach((t, i) => corner(t, 130 + i * 20, 14, `font-family="${SANS}" fill="${c('faint')}"`, 'a'));
+		corner(humanDate(metas.b, m, locale), 80, 16, `font-family="${SANS}" fill="${c('dim')}"`, 'b');
+		corner(metas.b.placeLabel, 102, 15, `font-family="${SANS}" fill="${c('dim')}"`, 'b');
+		parts.push(placeWheel(p.wheelA, colors, xA, wheelTop, wheel));
+		parts.push(placeWheel(p.wheelB, colors, xB, wheelTop, wheel));
+
+		// The people and their Big Three, compact: the tables carry the detail.
+		const chipY = wheelTop + wheel + 20;
+		parts.push(chip(xA + wheel / 2, chipY, 36, labels.a, SIGN_GLYPHS[sunSign(a)], PAIR_CHIP_A, 22, wheel, fonts, c));
+		parts.push(chip(xB + wheel / 2, chipY, 36, labels.b, SIGN_GLYPHS[sunSign(b)], PAIR_CHIP_B, 22, wheel, fonts, c));
+
+		const grid = bigThreeGrid(a, b, labels, { x: pad, top: chipY + 36 + 28, width: W - pad * 2, labelW: 200, rowH: 56, size: 26, chipSize: 22 }, fonts, c, m);
+		parts.push(grid.markup);
+		return grid.bottom;
+	}
+
+	/** The aspects between the charts, all of them, closest first, under their title (24 px above `top`). */
+	function between(parts: string[], top: number): number {
+		parts.push(text(pad, top - 24, esc(fitText(m.pair.crossTitle, W - pad * 2, 34, true)), `font-family="${SERIF}" font-size="34" fill="${c('ink')}"`));
+		const t = cross.length
+			? crossTable(cross, labels, { a: sunSign(a), b: sunSign(b) }, { x: pad, top, width: W - pad * 2, gap: 40 }, fonts, c, m)
+			: { markup: text(pad, top + 22, esc(fitText(m.pair.noContacts, W - pad * 2, 18)), `font-family="${SANS}" font-size="18" fill="${c('dim')}"`), bottom: top + 40 };
+		parts.push(t.markup);
+		return t.bottom;
+	}
+
+	/** One person's chart data, the same table as the single picture's (its title 20 px above `top`). */
+	function table(parts: string[], who: 'a' | 'b', top: number): number {
+		const t = chartTable(who === 'a' ? a : b, { top, title: m.pair.chartDataOf(who === 'a' ? labels.a : labels.b), W, pad }, colors, m, locale);
+		parts.push(t.markup);
+		return t.bottom;
+	}
+
+	/**
+	 * A rule and the site under it, starting at `top`; with `settings`, the settings line above them (the tall
+	 * sheet's end), with `page` the page number on the right. Returns the sheet's height, in whole pixels: the
+	 * tables are scaled to the width, so their rows end on fractions.
+	 */
+	function footer(parts: string[], top: number, opts: { settings?: boolean; page?: string } = {}): number {
+		let y = top;
+		if (opts.settings) {
+			parts.push(text(pad, y, esc(fitText(settingsParts(a, m).join('  ·  '), W - pad * 2, 14)), `font-family="${SANS}" font-size="14" fill="${c('faint')}"`));
+			y += 24;
+		}
+		parts.push(`<line x1="${pad}" y1="${y}" x2="${W - pad}" y2="${y}" stroke="${c('line')}" stroke-width="1"/>`);
+		parts.push(text(pad, y + 28, esc(fitText(m.image.footer, W - pad * 2 - 80, 15)), `font-family="${SANS}" font-size="15" fill="${c('faint')}"`));
+		if (opts.page) parts.push(text(W - pad, y + 28, opts.page, `font-family="${fonts.MONO}" font-size="15" text-anchor="end" fill="${c('faint')}"`));
+		return Math.ceil(y + 52);
+	}
+
+	const sheet = (parts: string[], H: number) => ({ svg: wrap(W, H, c('bg'), SYM, parts), width: W, height: H });
+	return { head, between, table, footer, sheet };
+}
+
+/**
+ * The tall pair picture: everything on one sheet, for downloading (a file is never recompressed, so it can hold
+ * it all at full size). Sharing to messengers uses buildPairPages instead.
+ */
 export function buildPairSvg(
 	a: Chart,
 	b: Chart,
@@ -179,85 +299,46 @@ export function buildPairSvg(
 	m: Messages,
 	locale: Locale
 ): { svg: string; width: number; height: number } {
-	const fonts = fontStacks(locale);
-	const { SERIF, SANS } = fonts;
-	const W = IMAGE_WIDTH;
-	const pad = 20;
-	const c = (k: string) => colors[k] ?? '#888';
+	const s = pairSections({ a, b, metas, wheelA, wheelB, cross, labels, colors, m, locale });
 	const parts: string[] = [];
+	const headBottom = s.head(parts);
+	// The aspects between the charts right after the wheels: what the pair is about. Then each person's table.
+	const crossBottom = s.between(parts, headBottom + 96);
+	const aBottom = s.table(parts, 'a', crossBottom + 110);
+	const bBottom = s.table(parts, 'b', aBottom + 110);
+	return s.sheet(parts, s.footer(parts, bBottom + 52, { settings: true }));
+}
 
-	// Two wheels at equal size: 556 px leaves the axis degrees (about 1.75% of the size beyond the box) 40 px apart.
-	// Low enough that each top corner holds its person's lines, as in the single picture.
-	const wheel = 556;
-	const wheelTop = 140;
-	const xA = 24;
-	const xB = W - 24 - wheel;
-
-	// The header in each wheel's empty top-left corner. Not the circles themselves but the axis degrees written
-	// just outside them (to about 52.5% of the size from the centre) limit each line; above the circles a line may
-	// run to the wheel's middle, and the top-right corner stays free for the site's label. A line shrinks down to
-	// 13 px before it is cut with an ellipsis.
-	const R = wheel * 0.525;
-	const ringTop = wheelTop + wheel / 2 - R;
-	const half = (y: number) => {
-		const d = Math.max(0, y - ringTop);
-		return Math.sqrt(Math.max(0, 2 * R * d - d * d));
-	};
-	/** Where each wheel's corner starts: the sheet's margin for the left wheel, the right wheel's own box for it. */
-	const start = { a: pad, b: xB };
-	const room = (y: number, who: 'a' | 'b') => {
-		const x0 = start[who];
-		const centre = (who === 'a' ? xA : xB) + wheel / 2;
-		if (y <= ringTop) return who === 'a' ? W / 2 - pad - 20 : centre + 60 - x0;
-		return centre - half(y) - 12 - x0;
-	};
-	const corner = (body: string, y: number, size: number, attrs: string, who: 'a' | 'b', serif = false) => {
-		const max = room(y + size * 0.3, who);
-		let s = size;
-		while (s > 13 && textWidth(body, s, serif) > max) s--;
-		parts.push(text(start[who], y, esc(fitText(body, max, s, serif)), `${attrs} font-size="${s}"`));
-	};
-	corner(m.pair.imageTitle, 50, 34, `font-family="${SERIF}" fill="${c('ink')}"`, 'a', true);
-	corner(humanDate(metas.a, m, locale), 80, 16, `font-family="${SANS}" fill="${c('dim')}"`, 'a');
-	corner(metas.a.placeLabel, 102, 15, `font-family="${SANS}" fill="${c('dim')}"`, 'a');
-	settingsParts(a, m).forEach((t, i) => corner(t, 130 + i * 20, 14, `font-family="${SANS}" fill="${c('faint')}"`, 'a'));
-	corner(humanDate(metas.b, m, locale), 80, 16, `font-family="${SANS}" fill="${c('dim')}"`, 'b');
-	corner(metas.b.placeLabel, 102, 15, `font-family="${SANS}" fill="${c('dim')}"`, 'b');
-	parts.push(placeWheel(wheelA, colors, xA, wheelTop, wheel));
-	parts.push(placeWheel(wheelB, colors, xB, wheelTop, wheel));
-
-	// The people and their Big Three, compact: the tables below carry the detail.
-	const chipY = wheelTop + wheel + 20;
-	parts.push(chip(xA + wheel / 2, chipY, 36, labels.a, SIGN_GLYPHS[sunSign(a)], PAIR_CHIP_A, 22, wheel, fonts, c));
-	parts.push(chip(xB + wheel / 2, chipY, 36, labels.b, SIGN_GLYPHS[sunSign(b)], PAIR_CHIP_B, 22, wheel, fonts, c));
-
-	const grid = bigThreeGrid(a, b, labels, { x: pad, top: chipY + 36 + 28, width: W - pad * 2, labelW: 200, rowH: 56, size: 26, chipSize: 22 }, fonts, c, m);
-	parts.push(grid.markup);
-
-	// The aspects between the charts, all of them, closest first: what the pair is about, right after the wheels.
-	const crossTop = grid.bottom + 96;
-	parts.push(text(pad, crossTop - 24, esc(fitText(m.pair.crossTitle, W - pad * 2, 34, true)), `font-family="${SERIF}" font-size="34" fill="${c('ink')}"`));
-	const between = cross.length
-		? crossTable(cross, labels, { a: sunSign(a), b: sunSign(b) }, { x: pad, top: crossTop, width: W - pad * 2, gap: 40 }, fonts, c, m)
-		: { markup: text(pad, crossTop + 22, esc(fitText(m.pair.noContacts, W - pad * 2, 18)), `font-family="${SANS}" font-size="18" fill="${c('dim')}"`), bottom: crossTop + 40 };
-	parts.push(between.markup);
-
-	// Each person's chart data, the same table as the single picture's.
-	const tableA = chartTable(a, { top: between.bottom + 110, title: m.pair.chartDataOf(labels.a), W, pad }, colors, m, locale);
-	parts.push(tableA.markup);
-	const tableB = chartTable(b, { top: tableA.bottom + 110, title: m.pair.chartDataOf(labels.b), W, pad }, colors, m, locale);
-	parts.push(tableB.markup);
-
-	// Settings (both charts share them) and footer.
-	const settings = settingsParts(a, m).join('  ·  ');
-	const footTop = tableB.bottom + 52;
-	// Whole pixels: the tables are scaled to the width, so their rows end on fractions.
-	const H = Math.ceil(footTop + 76);
-	parts.push(text(pad, footTop, esc(fitText(settings, W - pad * 2, 14)), `font-family="${SANS}" font-size="14" fill="${c('faint')}"`));
-	parts.push(`<line x1="${pad}" y1="${footTop + 24}" x2="${W - pad}" y2="${footTop + 24}" stroke="${c('line')}" stroke-width="1"/>`);
-	parts.push(text(pad, footTop + 52, esc(fitText(m.image.footer, W - pad * 2, 15)), `font-family="${SANS}" font-size="15" fill="${c('faint')}"`));
-
-	return { svg: wrap(W, H, c('bg'), SYM, parts), width: W, height: H };
+/**
+ * The same pair picture cut into pages for sharing: messengers shrink a shared photo to about 1280 px on its long
+ * side (Telegram, WhatsApp), which left the tall sheet some 440 px wide and its tables unreadable. Each page is
+ * no taller than 4:5, so it keeps about 1000 px of width there: the head, the aspects between the charts, then
+ * each person's chart data. Numbered "1 / 4"… so they read in order as an album.
+ */
+export function buildPairPages(
+	a: Chart,
+	b: Chart,
+	metas: { a: ExportMeta; b: ExportMeta },
+	wheelA: string,
+	wheelB: string,
+	cross: CrossAspect[],
+	labels: PairLabels,
+	colors: ThemeColors,
+	m: Messages,
+	locale: Locale
+): { svg: string; width: number; height: number }[] {
+	const s = pairSections({ a, b, metas, wheelA, wheelB, cross, labels, colors, m, locale });
+	const draws: ((parts: string[]) => number)[] = [
+		(parts) => s.head(parts),
+		(parts) => s.between(parts, 84),
+		(parts) => s.table(parts, 'a', 80),
+		(parts) => s.table(parts, 'b', 80)
+	];
+	return draws.map((draw, i) => {
+		const parts: string[] = [];
+		const bottom = draw(parts);
+		return s.sheet(parts, s.footer(parts, bottom + 44, { page: `${i + 1} / ${draws.length}` }));
+	});
 }
 
 /** Instagram's 4:5: title and pair, two wheels, the Big Three grid, the site name. No contacts list. */
@@ -302,3 +383,6 @@ export function buildPairInstagramSvg(
 /** No dates in the name: the file travels with the shared picture, and the picture carries no birth data. */
 export const pairImageFilename = (variant?: 'tall' | 'instagram') =>
 	`natal-pair${variant === 'instagram' ? '-instagram' : ''}.png`;
+
+/** A shared page's file name, numbered so the album keeps its order: natal-pair-1.png… */
+export const pairPageFilename = (n: number) => `natal-pair-${n}.png`;
