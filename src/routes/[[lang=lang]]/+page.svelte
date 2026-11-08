@@ -64,6 +64,8 @@
 	const TABLE_UNSEEN = -1;
 	let tableT = $state(TABLE_UNSEEN);
 	let tableSeen = $state(false);
+	/** The pair's tables have their own "seen", reset with every new pair, so the chevron to them shows again. */
+	let pairTableSeen = $state(false);
 	let tableRaf = 0;
 	/**
 	 * A chart opened from a share link (or carried over a language switch) shows its wheel complete at once. Its
@@ -90,11 +92,17 @@
 	const wheelT = $derived(paired ? Infinity : t);
 	const sunOf = (c: Chart) => c.points.find((p) => p.id === 'sun')!.sign;
 
+	/** The tables on screen (one chart's, or the pair's) have not scrolled into view yet: the chevron shows. */
+	const tableWaiting = $derived(!!chart && (paired ? !pairTableSeen : !tableSeen));
+
 	$effect(() => {
-		if (!dataEl || !chart || tableSeen) return;
+		if (!dataEl || !tableWaiting) return;
+		const forPair = !!paired;
 		const io = new IntersectionObserver(
 			(entries) => {
-				if (entries.some((e) => e.isIntersecting)) {
+				if (!entries.some((e) => e.isIntersecting)) return;
+				if (forPair) pairTableSeen = true;
+				else {
 					tableSeen = true;
 					startTable();
 				}
@@ -389,6 +397,7 @@
 		finish();
 		pins = null;
 		pair = { chart: r.chart, meta: r.meta, share: r.share, cross: findCrossAspects(chart, r.chart), shared: !!opts.instant };
+		pairTableSeen = false;
 		show = 'a';
 		view = nextView(view, 'cast-b');
 		setAddress();
@@ -533,10 +542,10 @@
 
 <Footer />
 
-{#if chart && !tableSeen}
+{#if tableWaiting}
+	<!-- Just the chevron: a caption under it got lost over the text and the background. -->
 	<button class="to-table" onclick={goToTable} aria-label={msg.headings.toTable}>
 		<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
-		<span class="label">{msg.headings.chartData}</span>
 	</button>
 {/if}
 
@@ -578,11 +587,10 @@
 	.sec h2 { font: 400 1.625rem/1 var(--serif); margin: 0; }
 	.sec span { font: 400 0.75rem var(--mono); color: var(--dim); }
 	.hint { font-size: 0.75rem; color: var(--faint); margin: 0.75rem 0 0; }
-	.to-table { position: fixed; left: 50%; bottom: 1.375rem; z-index: 30; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 0.375rem; background: none; border: 0; padding: 0; color: var(--metal); animation: arrive 0.6s ease both; }
+	.to-table { position: fixed; left: 50%; bottom: 1.375rem; z-index: 30; transform: translateX(-50%); display: flex; background: none; border: 0; padding: 0; color: var(--metal); animation: arrive 0.6s ease both; }
 	.to-table:hover { transform: translateX(-50%) translateY(-2px); }
 	/* The circle itself pulses: a soft glow that breathes with it, so nothing drifts apart. */
 	.to-table svg { width: 3rem; height: 3rem; padding: 0.75rem; border-radius: 50%; border: 1px solid var(--metal); background: color-mix(in srgb, var(--bg) 88%, transparent); animation: pulse 1.8s ease-in-out infinite; }
-	.to-table .label { font: 500 0.6875rem var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--dim); }
 	@keyframes pulse {
 		0%, 100% { transform: translateY(0) scale(1); box-shadow: 0 0 0 0 color-mix(in srgb, var(--metal) 0%, transparent); }
 		50% { transform: translateY(0.1875rem) scale(1.06); box-shadow: 0 0 1.125rem 0.125rem color-mix(in srgb, var(--metal) 45%, transparent); }
