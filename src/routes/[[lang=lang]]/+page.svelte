@@ -25,6 +25,7 @@
 	import ThemeToggle from '$lib/ui/ThemeToggle.svelte';
 	import LanguageSwitcher from '$lib/ui/LanguageSwitcher.svelte';
 	import { totalDuration } from '$lib/wheel/timeline';
+	import { isPhoneLayout } from '$lib/ui/layout';
 	import { quickSettleMs, TABLE_BUILD_MS } from '$lib/table/tableModel';
 	import Wheel from '$lib/wheel/Wheel.svelte';
 	import { i18n } from '$lib/i18n/locale.svelte';
@@ -290,7 +291,7 @@
 
 		// Phones: back to the very top, not to the wheel's edge. On an iPhone the page runs under the status bar,
 		// so a wheel scrolled flush to the top was clipped by the notch; the header above it keeps that room.
-		if (window.innerWidth <= 860 && !instant) window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+		if (isPhoneLayout() && !instant) window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
 		const total = totalDuration(chart.points.length, chart.aspects.length);
 		if (reduced || instant) {
 			finish();
@@ -377,7 +378,7 @@
 	function scrollToPanel(place: 'top' | 'bottom') {
 		if (!panelEl) return;
 		const behavior = reduced ? 'auto' : 'smooth';
-		if (window.innerWidth <= 860) window.scrollTo({ top: panelEl.getBoundingClientRect().top + window.scrollY - 48, behavior });
+		if (isPhoneLayout()) window.scrollTo({ top: panelEl.getBoundingClientRect().top + window.scrollY - 48, behavior });
 		else if (place === 'bottom') window.scrollTo({ top: 0, behavior });
 	}
 
@@ -403,7 +404,7 @@
 		setAddress();
 		track('pair_cast', pairCastProps(settings));
 		// Phones: back to the very top, as after "Cast my chart".
-		if (window.innerWidth <= 860 && !opts.instant) window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+		if (isPhoneLayout() && !opts.instant) window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
 	}
 
 	/** Back to one chart: the second person is dropped. */
@@ -596,7 +597,7 @@
 		50% { transform: translateY(0.1875rem) scale(1.06); box-shadow: 0 0 1.125rem 0.125rem color-mix(in srgb, var(--metal) 45%, transparent); }
 	}
 	@keyframes arrive { from { opacity: 0; } to { opacity: 1; } }
-	@media (max-width: 53.75em) {
+	@media (max-width: 53.75em), (pointer: coarse) and (max-height: 32em) {
 		.hero { grid-template-columns: 1fr; padding: 0.375rem 1rem 0.875rem; gap: 0.75rem; min-height: 0; flex: none; }
 		.top { padding: 1rem 1rem 0; }
 		.tag { display: none; }
@@ -607,7 +608,7 @@
 	   Island, and only then. The safe-area inset is that status bar's height (0 when the page starts below it;
 	   needs viewport-fit=cover in app.html), so the room on top follows what the phone really does instead of a
 	   fixed 2.5rem that doubled up with the status bar. */
-	@media (max-width: 53.75em) {
+	@media (max-width: 53.75em), (pointer: coarse) and (max-height: 32em) {
 		.top { padding-top: max(1rem, calc(env(safe-area-inset-top, 0px) + 0.75rem)); }
 	}
 </style>

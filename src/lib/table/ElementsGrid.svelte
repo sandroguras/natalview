@@ -46,5 +46,5 @@
 	@keyframes pop { from { opacity: 0; transform: scale(0.3); } to { opacity: 1; transform: none; } }
 	/* Under the positions table, outside its sideways scroller, so it never slides away with the aspects. */
 	@media (max-width: 70em) { .el { position: static; margin-top: 1.375rem; } }
-	@media (max-width: 53.75em) { .el { width: 100%; } td { width: auto; } }
+	@media (max-width: 53.75em), (pointer: coarse) and (max-height: 32em) { .el { width: 100%; } td { width: auto; } }
 </style>

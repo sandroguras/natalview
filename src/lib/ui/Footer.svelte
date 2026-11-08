@@ -14,7 +14,7 @@
 	footer { width: 100%; max-width: 100rem; margin: auto auto 0; padding: 1.5rem 1.75rem 1.75rem; display: flex; flex-wrap: wrap; gap: 0.5rem 1.375rem; border-top: 1px solid var(--line); font-size: 0.75rem; color: var(--faint); }
 	a { color: var(--dim); text-decoration: none; }
 	a:hover { color: var(--metal); }
-	@media (max-width: 53.75em) { footer { padding: 1.375rem 1rem 2rem; } }
+	@media (max-width: 53.75em), (pointer: coarse) and (max-height: 32em) { footer { padding: 1.375rem 1rem 2rem; } }
 	@media (pointer: coarse) {
 		footer { gap: 0 1.375rem; }
 		/* Links get 44px tap targets; the plain lines get the same height, so each row lines up. */
