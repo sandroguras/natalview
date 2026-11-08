@@ -9,9 +9,8 @@
 	import { copyImage, copyText } from '$lib/ui/clipboard';
 	import { downloadBlob } from '$lib/ui/download';
 	import { siFacebook, siInstagram, siReddit, siTelegram, siThreads, siWhatsapp, siX } from 'simple-icons';
+	import Drawer from '$lib/ui/Drawer.svelte';
 	import { untrack } from 'svelte';
-	import { slide } from 'svelte/transition';
-	import { cubicInOut } from 'svelte/easing';
 
 	/**
 	 * The Share drawer: the picture format, a logo for every network, Copy link and Download image. It exists only
@@ -38,8 +37,6 @@
 	} = $props();
 
 	const msg = $derived(i18n.m);
-	// Out and back at an even pace: an ease-out (fast start, long soft stop) read as a little spring.
-	const drop = { duration: 240, easing: cubicInOut };
 
 	/** Every network people look for, by its own logo: they recognise their network, not a generic button. */
 	const NETS: Record<Exclude<ShareTarget, 'other'>, { name: string; icon: string }> = {
@@ -164,7 +161,7 @@
 	}
 </script>
 
-<div class="drawer" {id} transition:slide={drop} onoutroend={onclosed}>
+<Drawer {id} {onclosed}>
 	<!-- The tall picture, or the 4:5 one that Instagram's feed shows without cropping. -->
 	<div class="format" role="radiogroup" aria-label={msg.share.formatLabel}>
 		{#each FORMATS as f (f)}
@@ -215,12 +212,9 @@
 	<p class="status" role="status">{picturesFailed ? msg.result.imageError : note}</p>
 	<!-- Always: the shared link and "Copy link" carry the birth data. -->
 	<p class="privacy" class:warn>{privacy}</p>
-</div>
+</Drawer>
 
 <style>
-	.drawer { margin-top: 0.5rem; padding: 0.3125rem; border: 1px solid var(--line); border-radius: 0.25rem; background: color-mix(in srgb, var(--bg) 45%, transparent); }
-	.drawer button { display: grid; text-align: left; gap: 0.125rem; padding: 0.625rem 0.75rem; background: none; border: 0; border-radius: 0.1875rem; color: var(--ink); font: 400 0.875rem var(--sans); }
-	.drawer button:hover, .drawer button:focus-visible { background: color-mix(in srgb, var(--metal) 14%, transparent); transform: none; }
 	/* Share menu: format, then the actions, then the links; 8px steps, more room between the groups. */
 	.format { display: flex; gap: 0.5rem; padding: 0.375rem 0.375rem 0.25rem; }
 	.seg { position: relative; flex: 1; display: flex; align-items: center; justify-content: center; min-height: 2.5rem; padding: 0 0.75rem; border: 1px solid var(--line); border-radius: 0.1875rem; font: 500 0.8125rem var(--sans); color: var(--dim); text-align: center; cursor: pointer; }
@@ -229,27 +223,27 @@
 	.seg:has(input:focus-visible) { outline: 2px solid var(--metal); outline-offset: 2px; }
 	/* The network logos: one row on a computer; on a phone two rows of four, so each is a full 44px target. */
 	.nets { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 0.375rem; padding: 0.625rem 0.375rem 0.125rem; }
-	.drawer .net { display: grid; place-items: center; height: 2.5rem; padding: 0; border: 1px solid var(--line); color: var(--ink); }
-	.drawer .net:hover { border-color: var(--metal); }
-	.drawer .net svg { width: 1.25rem; height: 1.25rem; }
-	.drawer .net:disabled { opacity: 0.4; cursor: default; }
-	.drawer .net:disabled:hover { border-color: var(--line); background: none; }
+	.nets .net { display: grid; place-items: center; height: 2.5rem; padding: 0; border: 1px solid var(--line); color: var(--ink); }
+	.nets .net:hover { border-color: var(--metal); }
+	.nets .net svg { width: 1.25rem; height: 1.25rem; }
+	.nets .net:disabled { opacity: 0.4; cursor: default; }
+	.nets .net:disabled:hover { border-color: var(--line); background: none; }
 	.hint { margin: 0.375rem 0.75rem 0; font-size: 0.75rem; line-height: 1.4; color: var(--dim); }
 	.hint kbd { display: inline-block; padding: 0 0.3125rem; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 0.25rem; font: 600 0.6875rem/1.45 var(--sans); color: var(--ink); }
-	.drawer .copy:disabled { opacity: 0.5; cursor: default; }
+	.links .copy:disabled { opacity: 0.5; cursor: default; }
 	.links { display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0.375rem 0.375rem 0; }
-	.drawer .copy { display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 0.75rem; font-weight: 600; }
-	.drawer svg { width: 1.125rem; height: 1.125rem; fill: currentColor; flex: none; }
-	.drawer .copy svg { width: 1rem; height: 1rem; }
-	.drawer svg.line { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+	.links .copy { display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 0.75rem; font-weight: 600; }
+	.nets svg, .links svg { width: 1.125rem; height: 1.125rem; fill: currentColor; flex: none; }
+	.links .copy svg { width: 1rem; height: 1rem; }
+	.nets svg.line, .links svg.line { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 	.status { margin: 0.125rem 0.75rem 0.25rem; font-size: 0.75rem; line-height: 1.4; color: var(--metal); }
 	.status:empty { margin: 0; }
 	.privacy { margin: 0.125rem 0.75rem 0.375rem; font-size: 0.6875rem; line-height: 1.4; color: var(--faint); }
 	.privacy.warn { color: var(--hard); }
 	/* Touch: 44px targets. */
 	@media (pointer: coarse) {
-		.seg, .drawer .copy { min-height: 2.75rem; }
-		.drawer .net { height: 2.75rem; }
+		.seg, .links .copy { min-height: 2.75rem; }
+		.nets .net { height: 2.75rem; }
 		.nets { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem; }
 		.seg { font-size: 0.875rem; }
 	}
