@@ -35,7 +35,9 @@
 	.seg:hover { border-color: var(--metal); }
 	.seg input { position: absolute; opacity: 0; pointer-events: none; }
 	.seg:has(input:focus-visible) { outline: 2px solid var(--metal); outline-offset: 2px; }
-	.sym { font-size: 1.0625rem; line-height: 1; }
+	/* Sign glyphs draw high in the symbol fonts (Apple Symbols: about 0.07em above the letters' middle, measured
+	   across all twelve signs), so each is nudged down to sit level with the label. */
+	.sym { font-size: 1.0625rem; line-height: 1; position: relative; top: 0.08em; }
 	.name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 	@media (pointer: coarse) {
 		/* Phones: clear of the header above, and of the wheel's degree labels below. */

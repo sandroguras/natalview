@@ -142,7 +142,9 @@
 	.tab.on { border-color: var(--metal); color: var(--ink); }
 	.t { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 	.n { font: 500 0.75rem var(--mono); color: var(--metal); }
-	.sym { font-size: 1.0625rem; line-height: 1; }
+	/* Sign glyphs draw high in the symbol fonts (Apple Symbols: about 0.07em above the letters' middle, measured
+	   across all twelve signs), so each is nudged down to sit level with the label. */
+	.sym { font-size: 1.0625rem; line-height: 1; position: relative; top: 0.08em; }
 	.panel { margin-top: 1.5rem; }
 	.meta { margin: 0 0 0.75rem; font: 400 0.75rem var(--mono); color: var(--dim); }
 	.hint { font-size: 0.75rem; color: var(--faint); margin: 0.75rem 0 0; }
