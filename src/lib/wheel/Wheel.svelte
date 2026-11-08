@@ -100,7 +100,9 @@
 			const g = P(s, 357);
 			return {
 				p, index: chart!.points.indexOf(p), glyph, pos, el: elementOf(pos.sign),
-				tip: P(p.lon, 398), lead: [g[0] + (l0[0] - g[0]) * 0.55, g[1] + (l0[1] - g[1]) * 0.55],
+				// The dot sits on the degree ring's line itself (r 418, where the ticks start), so it reads as the
+				// exact degree on the dial; the leader runs from there in toward the glyph.
+				tip: P(p.lon, 418), lead: [g[0] + (l0[0] - g[0]) * 0.55, g[1] + (l0[1] - g[1]) * 0.55],
 				g, deg: P(s, 322), sign: P(s, 296), min: P(s, 271)
 			};
 		});
