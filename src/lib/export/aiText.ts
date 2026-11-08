@@ -1,7 +1,7 @@
 import { formatDegMin, formatOrb } from '$lib/astro/format';
 import { BODY_NAMES_EN as BODY_NAMES, SIGN_NAMES_EN as SIGN_NAMES } from '$lib/astro/glyphs';
 import type { Messages } from '$lib/i18n';
-import type { Chart, HouseSystem, Point } from '$lib/astro/types';
+import type { Chart, ChartSettings, HouseSystem, Point } from '$lib/astro/types';
 import { formatOffsetSeconds } from '$lib/time/resolve';
 
 export type Topic = 'personality' | 'love' | 'work' | 'year';
@@ -22,7 +22,26 @@ const HOUSE_LABELS: Record<HouseSystem, string> = {
 	regiomontanus: 'Regiomontanus', campanus: 'Campanus'
 };
 
-const where = (lon: number) => `${formatDegMin(lon)} ${SIGN_NAMES[Math.floor((((lon % 360) + 360) % 360) / 30)]}`;
+/** "12°34' Aries": a longitude as degree and sign. Shared with the pair text. */
+export const where = (lon: number) => `${formatDegMin(lon)} ${SIGN_NAMES[Math.floor((((lon % 360) + 360) % 360) / 30)]}`;
+
+/** Whether the birth time counts: given in the form and used by the chart. */
+export const timeKnownOf = (c: Chart, meta: ExportMeta) => meta.time !== null && c.input.timeKnown;
+
+/** The "Born:" value without the place: date, time and offset, or the date with "time unknown". */
+export const bornText = (meta: ExportMeta, timeKnown: boolean) =>
+	timeKnown
+		? `${meta.date} ${meta.time} (${formatOffsetSeconds(meta.offsetSeconds)}, ${meta.tz})`
+		: `${meta.date}, time unknown`;
+
+/** The "Settings:" value: zodiac, house system (when houses were drawn) and node. */
+export function settingsText(s: ChartSettings, houseSystem: HouseSystem | null): string {
+	return [
+		s.zodiac === 'tropical' ? 'tropical zodiac' : 'sidereal zodiac (Lahiri)',
+		...(houseSystem ? [`${HOUSE_LABELS[houseSystem]} houses`] : []),
+		`${s.node} node`
+	].join(', ');
+}
 
 /** The instructions, in the visitor's language. Other languages also ask the AI to answer in that language. */
 function prompt(topic: Topic, timeKnown: boolean, m: Messages): string {
@@ -44,23 +63,13 @@ function pointLine(p: Point): string {
  * read unambiguously). Never includes a person's name.
  */
 export function buildAiText(chart: Chart, meta: ExportMeta, topic: Topic, m: Messages): string {
-	const timeKnown = meta.time !== null && chart.input.timeKnown;
-	const s = chart.input.settings;
-	const settings = [
-		s.zodiac === 'tropical' ? 'tropical zodiac' : 'sidereal zodiac (Lahiri)',
-		...(chart.houseSystemUsed ? [`${HOUSE_LABELS[chart.houseSystemUsed]} houses`] : []),
-		`${s.node} node`
-	].join(', ');
-	const born = timeKnown
-		? `${meta.date} ${meta.time} (${formatOffsetSeconds(meta.offsetSeconds)}, ${meta.tz})`
-		: `${meta.date}, time unknown`;
-
+	const timeKnown = timeKnownOf(chart, meta);
 	const out = [
 		prompt(topic, timeKnown, m),
 		'',
 		'NATAL CHART',
-		`Born: ${born}, ${meta.placeLabel}, ${meta.lat}, ${meta.lon}`,
-		`Settings: ${settings}`,
+		`Born: ${bornText(meta, timeKnown)}, ${meta.placeLabel}, ${meta.lat}, ${meta.lon}`,
+		`Settings: ${settingsText(chart.input.settings, chart.houseSystemUsed)}`,
 		'',
 		'PLANETS AND POINTS',
 		...chart.points.filter((p) => p.id !== 'asc' && p.id !== 'mc').map(pointLine)

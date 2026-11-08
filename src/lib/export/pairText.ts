@@ -1,24 +1,15 @@
-import { formatDegMin, formatOrb } from '$lib/astro/format';
+import { formatOrb } from '$lib/astro/format';
 import { houseOf } from '$lib/astro/chart';
 import { BODY_NAMES_EN as BODY_NAMES, SIGN_NAMES_EN as SIGN_NAMES } from '$lib/astro/glyphs';
 import type { CrossAspect } from '$lib/astro/synastry';
-import type { Chart, HouseSystem, Point } from '$lib/astro/types';
+import type { Chart, Point } from '$lib/astro/types';
 import type { PairTopic } from '$lib/content/pair';
 import type { Messages } from '$lib/i18n';
-import { formatOffsetSeconds } from '$lib/time/resolve';
 import { aiUrl } from './aiLinks';
-import type { ExportMeta } from './aiText';
+import { bornText, settingsText, timeKnownOf, where, type ExportMeta } from './aiText';
 
 /** The longest ChatGPT link (encoded) we build: a little over what single-chart texts are known to manage. */
 export const PAIR_LINK_MAX = 8192;
-
-const HOUSE_LABELS: Record<HouseSystem, string> = {
-	placidus: 'Placidus', 'whole-sign': 'Whole Sign', koch: 'Koch', equal: 'Equal', porphyry: 'Porphyry',
-	regiomontanus: 'Regiomontanus', campanus: 'Campanus'
-};
-
-const where = (lon: number) => `${formatDegMin(lon)} ${SIGN_NAMES[Math.floor((((lon % 360) + 360) % 360) / 30)]}`;
-const timeKnownOf = (c: Chart, meta: ExportMeta) => meta.time !== null && c.input.timeKnown;
 
 function prompt(topic: PairTopic, aKnown: boolean, bKnown: boolean, m: Messages): string {
 	const lines = [...m.aiPair.intro, '', m.aiPair.focus(m.pairTopics[topic]), m.aiPair.guidelinesTitle, ...m.aiPair.guidelines];
@@ -39,13 +30,10 @@ function pointLine(p: Point, other: Chart, otherKnown: boolean, otherName: strin
 function person(name: 'A' | 'B', c: Chart, meta: ExportMeta, other: Chart, otherKnown: boolean): string[] {
 	const known = timeKnownOf(c, meta);
 	const sun = c.points.find((p) => p.id === 'sun');
-	const born = known
-		? `${meta.date} ${meta.time} (${formatOffsetSeconds(meta.offsetSeconds)}, ${meta.tz})`
-		: `${meta.date}, time unknown`;
 	const otherName = name === 'A' ? 'B' : 'A';
 	const out = [
 		`PERSON ${name}${sun ? ` (Sun in ${SIGN_NAMES[sun.sign]})` : ''}`,
-		`Born: ${born}, ${meta.placeLabel}, ${meta.lat}, ${meta.lon}`,
+		`Born: ${bornText(meta, known)}, ${meta.placeLabel}, ${meta.lat}, ${meta.lon}`,
 		...c.points.filter((p) => p.id !== 'asc' && p.id !== 'mc').map((p) => pointLine(p, other, otherKnown, otherName))
 	];
 	const asc = c.points.find((p) => p.id === 'asc');
@@ -64,12 +52,6 @@ function build(
 ): string {
 	const aKnown = timeKnownOf(a, metaA);
 	const bKnown = timeKnownOf(b, metaB);
-	const s = a.input.settings;
-	const settings = [
-		s.zodiac === 'tropical' ? 'tropical zodiac' : 'sidereal zodiac (Lahiri)',
-		...((a.houseSystemUsed ?? b.houseSystemUsed) ? [`${HOUSE_LABELS[(a.houseSystemUsed ?? b.houseSystemUsed)!]} houses`] : []),
-		`${s.node} node`
-	].join(', ');
 	const out = [
 		prompt(topic, aKnown, bKnown, m),
 		'',
@@ -77,7 +59,7 @@ function build(
 		'',
 		...person('B', b, metaB, a, aKnown),
 		'',
-		`Settings (both): ${settings}`,
+		`Settings (both): ${settingsText(a.input.settings, a.houseSystemUsed ?? b.houseSystemUsed)}`,
 		'',
 		"ASPECTS BETWEEN THE CHARTS (Person A's body first, orb)",
 		...cross.map(aspectLine)
