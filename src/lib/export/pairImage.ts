@@ -1,15 +1,18 @@
 /**
- * The pair picture: two wheels side by side and both people's Big Three, in the single picture's light style.
+ * The pair picture: two wheels side by side, both people's Big Three, then everything the page's tables hold: the
+ * aspects between the charts, and each person's chart data (positions, aspect staircase, elements), in the single
+ * picture's light style. A tall sheet: it opens in full where it is shared, and an AI gets it all on one page.
  * No dates, times or places and no score: the picture goes to feeds, and a second person's birth data is theirs.
  * Built as SVG strings like chartImage.ts, which also rasterises them.
  */
-import { SIGN_GLYPHS, elementOf } from '$lib/astro/glyphs';
+import { formatOrb } from '$lib/astro/format';
+import { ASPECT_GLYPHS, ASPECT_TONE, BODY_GLYPHS, SIGN_GLYPHS, elementOf } from '$lib/astro/glyphs';
 import type { CrossAspect } from '$lib/astro/synastry';
 import type { Chart } from '$lib/astro/types';
 import type { Locale, Messages } from '$lib/i18n';
-import { closestContacts, contactText, type PairLabels } from '$lib/content/pair';
+import type { PairLabels } from '$lib/content/pair';
 import type { ExportMeta } from './aiText';
-import { INSTAGRAM_SIZE, IMAGE_WIDTH, esc, fitText, fontStacks, placeWheel, settingsParts, text, textWidth, type ThemeColors } from './chartImage';
+import { INSTAGRAM_SIZE, IMAGE_WIDTH, chartTable, esc, fitText, fontStacks, placeWheel, settingsParts, text, textWidth, type ThemeColors } from './chartImage';
 
 /** The two people's quiet chip colours in the light picture; the ink (#1c1814) on either is far above 4.5:1. */
 export const PAIR_CHIP_A = '#f1dccb';
@@ -81,6 +84,79 @@ function bigThreeGrid(a: Chart, b: Chart, labels: PairLabels, g: Grid, fonts: Re
 	return { markup: out.join(''), bottom };
 }
 
+/**
+ * The aspects between the charts as on the page, closest first, in two columns (down the left, then down the
+ * right): each person's planet, the aspect in its tone (framed under 1°), the other person's planet, the orb.
+ * A header row names the people with their chips. Returns markup and its bottom.
+ */
+function crossTable(
+	cross: CrossAspect[],
+	labels: PairLabels,
+	signs: { a: number; b: number },
+	g: { x: number; top: number; width: number; gap: number },
+	fonts: ReturnType<typeof fontStacks>,
+	c: (k: string) => string,
+	m: Messages
+): { markup: string; bottom: number } {
+	const out: string[] = [];
+	const line = c('line');
+	const colW = (g.width - g.gap) / 2;
+	const whoW = Math.round(colW * 0.32);
+	const aspW = Math.round(colW * 0.25);
+	const orbW = colW - 2 * whoW - aspW;
+	const headH = 44;
+	const rowH = 38;
+	const half = Math.ceil(cross.length / 2);
+	const columns = [cross.slice(0, half), cross.slice(half)];
+	/** A small chip, its left edge at x: the people in the header, in their colours. */
+	const tag = (x: number, mid: number, label: string, sign: number, fill: string) => {
+		const size = 16;
+		const body = fitText(label, whoW - size * 2.4, size, true);
+		const w = Math.round(textWidth(body, size, true) + size * 2.2);
+		return (
+			`<rect x="${x}" y="${mid - 14}" width="${w}" height="28" rx="14" fill="${fill}"/>` +
+			text(x + w / 2, mid, `<tspan font-family="${SYM}" fill="${c('ink')}">${SIGN_GLYPHS[sign]}</tspan> ${esc(body)}`, `font-family="${fonts.SERIF}" font-size="${size}" dominant-baseline="central" text-anchor="middle" fill="${c('ink')}"`)
+		);
+	};
+	const head = (t: string, x: number, mid: number, end = false) =>
+		text(x, mid, esc(t.toUpperCase()), `font-family="${fonts.SANS}" font-size="11" font-weight="600" letter-spacing="1.4" dominant-baseline="central"${end ? ' text-anchor="end"' : ''} fill="${c('dim')}"`);
+	/** A planet: its glyph in the metal colour, then its name; the angles are letters already, so their name alone. */
+	const who = (id: CrossAspect['a'], x: number, mid: number) => {
+		const glyph = BODY_GLYPHS[id];
+		const name = esc(fitText(m.bodies[id], whoW - 34, 16));
+		return (
+			(glyph.isText ? '' : text(x + 11, mid, esc(glyph.glyph), `font-family="${SYM}" font-size="19" text-anchor="middle" dominant-baseline="central" fill="${c('metal')}"`)) +
+			text(x + 28, mid, name, `font-family="${fonts.SANS}" font-size="16" font-weight="500" dominant-baseline="central" fill="${c('ink')}"`)
+		);
+	};
+	columns.forEach((rows, k) => {
+		if (!rows.length) return;
+		const x = g.x + k * (colW + g.gap);
+		const xs = { a: x, asp: x + whoW, b: x + whoW + aspW, orb: x + colW };
+		const hm = g.top + headH / 2;
+		out.push(tag(xs.a, hm, labels.a, signs.a, PAIR_CHIP_A), head(m.pair.aspect, xs.asp + 6, hm), tag(xs.b, hm, labels.b, signs.b, PAIR_CHIP_B), head(m.pair.orb, xs.orb, hm, true));
+		rows.forEach((r, i) => {
+			const y = g.top + headH + i * rowH;
+			const mid = y + rowH / 2;
+			const tone = c(ASPECT_TONE[r.type]);
+			out.push(`<line x1="${x}" y1="${y}" x2="${x + colW}" y2="${y}" stroke="${line}" stroke-width="1"/>`);
+			out.push(who(r.a, xs.a, mid));
+			const aname = esc(fitText(m.aspects[r.type], aspW - 38, 15));
+			if (r.orb < 1) {
+				const w = Math.round(32 + textWidth(m.aspects[r.type], 15) + 8);
+				out.push(`<rect x="${xs.asp + 2}" y="${mid - 13}" width="${Math.min(w, aspW - 4)}" height="26" rx="4" fill="none" stroke="${tone}" stroke-width="2"/>`);
+			}
+			out.push(text(xs.asp + 16, mid, ASPECT_GLYPHS[r.type], `font-family="${SYM}" font-size="19" text-anchor="middle" dominant-baseline="central" fill="${tone}"`));
+			out.push(text(xs.asp + 32, mid, aname, `font-family="${fonts.SANS}" font-size="15" dominant-baseline="central" fill="${c('ink')}"`));
+			out.push(who(r.b, xs.b, mid));
+			out.push(text(xs.orb, mid, esc(`${r.approx ? '≈ ' : ''}${formatOrb(r.orb)}`), `font-family="${fonts.MONO}" font-size="15" text-anchor="end" dominant-baseline="central" fill="${c('dim')}"`));
+		});
+		const bottom = g.top + headH + rows.length * rowH;
+		out.push(`<line x1="${x}" y1="${bottom}" x2="${x + colW}" y2="${bottom}" stroke="${line}" stroke-width="1"/>`);
+	});
+	return { markup: out.join(''), bottom: g.top + headH + half * rowH };
+}
+
 const wrap = (W: number, H: number, bg: string, SYMBOLS: string, parts: string[]) =>
 	`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">` +
 	`<style>.sym{font-family:${SYMBOLS};font-variant-emoji:text}</style>` +
@@ -118,27 +194,33 @@ export function buildPairSvg(
 	parts.push(placeWheel(wheelA, colors, xA, wheelTop, wheel));
 	parts.push(placeWheel(wheelB, colors, xB, wheelTop, wheel));
 
-	const chipY = wheelTop + wheel + 24;
-	parts.push(chip(xA + wheel / 2, chipY, 44, labels.a, SIGN_GLYPHS[sunSign(a)], PAIR_CHIP_A, 26, wheel, fonts, c));
-	parts.push(chip(xB + wheel / 2, chipY, 44, labels.b, SIGN_GLYPHS[sunSign(b)], PAIR_CHIP_B, 26, wheel, fonts, c));
+	// The people and their Big Three, compact: the tables below carry the detail.
+	const chipY = wheelTop + wheel + 20;
+	parts.push(chip(xA + wheel / 2, chipY, 36, labels.a, SIGN_GLYPHS[sunSign(a)], PAIR_CHIP_A, 22, wheel, fonts, c));
+	parts.push(chip(xB + wheel / 2, chipY, 36, labels.b, SIGN_GLYPHS[sunSign(b)], PAIR_CHIP_B, 22, wheel, fonts, c));
 
-	const grid = bigThreeGrid(a, b, labels, { x: pad, top: chipY + 44 + 36, width: W - pad * 2, labelW: 200, rowH: 80, size: 34, chipSize: 26 }, fonts, c, m);
+	const grid = bigThreeGrid(a, b, labels, { x: pad, top: chipY + 36 + 28, width: W - pad * 2, labelW: 200, rowH: 56, size: 26, chipSize: 22 }, fonts, c, m);
 	parts.push(grid.markup);
 
-	// The closest three contacts for love, one per line, each shrunk to fit.
-	let y = grid.bottom + 56;
-	for (const contact of closestContacts(cross, 'love')) {
-		const body = contactText(contact, labels, m);
-		let s = 22;
-		while (s > 14 && textWidth(body, s) > W - pad * 2) s--;
-		parts.push(text(pad, y, esc(fitText(body, W - pad * 2, s)), `font-family="${SANS}" font-size="${s}" fill="${c('ink')}"`));
-		y += 38;
-	}
+	// The aspects between the charts, all of them, closest first: what the pair is about, right after the wheels.
+	const crossTop = grid.bottom + 96;
+	parts.push(text(pad, crossTop - 24, esc(fitText(m.pair.crossTitle, W - pad * 2, 34, true)), `font-family="${SERIF}" font-size="34" fill="${c('ink')}"`));
+	const between = cross.length
+		? crossTable(cross, labels, { a: sunSign(a), b: sunSign(b) }, { x: pad, top: crossTop, width: W - pad * 2, gap: 40 }, fonts, c, m)
+		: { markup: text(pad, crossTop + 22, esc(fitText(m.pair.noContacts, W - pad * 2, 18)), `font-family="${SANS}" font-size="18" fill="${c('dim')}"`), bottom: crossTop + 40 };
+	parts.push(between.markup);
+
+	// Each person's chart data, the same table as the single picture's.
+	const tableA = chartTable(a, { top: between.bottom + 110, title: m.pair.chartDataOf(labels.a), W, pad }, colors, m, locale);
+	parts.push(tableA.markup);
+	const tableB = chartTable(b, { top: tableA.bottom + 110, title: m.pair.chartDataOf(labels.b), W, pad }, colors, m, locale);
+	parts.push(tableB.markup);
 
 	// Settings and footer.
 	const settings = settingsParts(a, m).join('  ·  ');
-	const footTop = y + 14;
-	const H = footTop + 76;
+	const footTop = tableB.bottom + 52;
+	// Whole pixels: the tables are scaled to the width, so their rows end on fractions.
+	const H = Math.ceil(footTop + 76);
 	parts.push(text(pad, footTop, esc(fitText(settings, W - pad * 2, 14)), `font-family="${SANS}" font-size="14" fill="${c('faint')}"`));
 	parts.push(`<line x1="${pad}" y1="${footTop + 24}" x2="${W - pad}" y2="${footTop + 24}" stroke="${c('line')}" stroke-width="1"/>`);
 	parts.push(text(pad, footTop + 52, esc(fitText(m.image.footer, W - pad * 2, 15)), `font-family="${SANS}" font-size="15" fill="${c('faint')}"`));

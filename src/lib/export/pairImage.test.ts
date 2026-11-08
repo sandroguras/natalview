@@ -5,7 +5,8 @@ import { findCrossAspects } from '$lib/astro/synastry';
 import { pairFixture, type PairFixture } from '$lib/astro/__fixtures__/pair';
 import { closestContacts, contactText, pairLabels } from '$lib/content/pair';
 import { FIX_WHEEL } from '$lib/i18n/__fixtures__/inputs';
-import { IMAGE_WIDTH, INSTAGRAM_SIZE, LIGHT_COLORS, textWidth } from './chartImage';
+import { formatDegMin, formatOrb } from '$lib/astro/format';
+import { IMAGE_WIDTH, INSTAGRAM_SIZE, LIGHT_COLORS, esc, textWidth } from './chartImage';
 import { buildPairInstagramSvg, buildPairSvg, pairImageFilename } from './pairImage';
 
 const fixture = (name: string) => readFileSync(`src/lib/i18n/__fixtures__/${name}`, 'utf8');
@@ -21,14 +22,21 @@ beforeAll(async () => {
 });
 
 describe('buildPairSvg', () => {
-	it('is 1200 wide and holds the title, the pair, both wheels, both Big Threes, the closest three, settings and footer', () => {
+	it('is 1200 wide and holds the title, the pair, both wheels, both Big Threes, all the tables, settings and footer', () => {
 		const { cross, labels } = build();
-		const { svg, width } = buildPairSvg(fx.pairA, fx.pairB, FIX_WHEEL, FIX_WHEEL, cross, labels, LIGHT_COLORS, en, 'en');
+		const { svg, width, height } = buildPairSvg(fx.pairA, fx.pairB, FIX_WHEEL, FIX_WHEEL, cross, labels, LIGHT_COLORS, en, 'en');
 		expect(width).toBe(IMAGE_WIDTH);
+		expect(Number.isInteger(height)).toBe(true);
 		expect(svg).toContain(en.pair.imageTitle);
 		expect(svg).toContain(labels.pair);
 		expect(svg.match(/viewBox="0 0 1000 1000"/g)).toHaveLength(2);
-		for (const c of closestContacts(cross, 'love')) expect(svg).toContain(contactText(c, labels, en));
+		// The aspects between the charts, every one with its orb, under their title.
+		expect(svg).toContain(en.pair.crossTitle);
+		for (const c of cross) expect(svg).toContain(`>${c.approx ? '≈ ' : ''}${formatOrb(c.orb)}</text>`);
+		// Each person's chart data, positions included.
+		expect(svg).toContain(esc(en.pair.chartDataOf(labels.a)));
+		expect(svg).toContain(esc(en.pair.chartDataOf(labels.b)));
+		for (const p of [...fx.pairA.points, ...fx.pairB.points]) expect(svg).toContain(formatDegMin(p.lon));
 		expect(svg).toContain('Zodiac: Tropical');
 		expect(svg).toContain(en.image.footer);
 		expect(svg).not.toContain('%');
@@ -49,6 +57,11 @@ describe('buildPairSvg', () => {
 		expect(svg).toContain(en.pair.timeUnknownCell);
 		const known = buildPairSvg(fx.pairA, fx.pairB, FIX_WHEEL, FIX_WHEEL, build().cross, build().labels, LIGHT_COLORS, en, 'en').svg;
 		expect(known).not.toContain(en.pair.timeUnknownCell);
+	});
+	it('says so when the charts make no aspects', () => {
+		const labels = pairLabels(fx.pairA, fx.pairB, en);
+		const { svg } = buildPairSvg(fx.pairA, fx.pairB, FIX_WHEEL, FIX_WHEEL, [], labels, LIGHT_COLORS, en, 'en');
+		expect(svg).toContain(en.pair.noContacts);
 	});
 	it('numbers two people with the same Sun sign', () => {
 		const labels = pairLabels(fx.pairA, fx.pairA, en);

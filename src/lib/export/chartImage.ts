@@ -99,9 +99,13 @@ export function settingsParts(chart: Chart, m: Messages): string[] {
 	return parts;
 }
 
-/** Roughly how wide a line of text is, on the generous side: sans near 0.62em a letter, the serif 0.66em, CJK a full em. */
+/**
+ * Roughly how wide a line of text is, on the generous side: sans near 0.62em a letter, the serif 0.66em, CJK a
+ * full em. Variation selectors (the U+FE0E after every astro glyph) and zero-width joiners take no room; they
+ * sit inside the CJK range and were counted as a full em each.
+ */
 export const textWidth = (t: string, size: number, serif = false) =>
-	[...t].reduce((w, ch) => w + (/[\u2E80-\uFFEF]/.test(ch) ? 1 : serif ? 0.66 : 0.62) * size, 0);
+	[...t].reduce((w, ch) => w + (/[\uFE00-\uFE0F\u200B-\u200D]/.test(ch) ? 0 : /[\u2E80-\uFFEF]/.test(ch) ? 1 : serif ? 0.66 : 0.62) * size, 0);
 
 /** The text, cut with an ellipsis where it would run wider than `max`. */
 export function fitText(t: string, max: number, size: number, serif = false): string {
@@ -115,59 +119,25 @@ export function text(x: number, y: number, body: string, attrs: string): string 
 	return `<text x="${x}" y="${y}" ${attrs}>${body}</text>`;
 }
 
-export function buildChartSvg(
+/**
+ * A chart's table as on the page, for a picture: positions on the left, the aspect staircase continuing each
+ * row, the elements and modes grid in the empty corner top right, under a title. Everything is scaled so the
+ * positions and the staircase together fill the width between the margins. Used by the single picture and,
+ * once per person, by the pair picture. `top` is the first row's top; the title sits 20 px above it.
+ */
+export function chartTable(
 	chart: Chart,
-	meta: ExportMeta,
-	wheelMarkup: string,
+	{ top, title, W, pad }: { top: number; title: string; W: number; pad: number },
 	colors: ThemeColors,
 	m: Messages,
 	locale: Locale
-): { svg: string; width: number; height: number } {
+): { markup: string; bottom: number } {
 	const { SERIF, SANS, MONO } = fontStacks(locale);
-	const W = IMAGE_WIDTH;
-	// Narrow margins: the wheel and the table run almost to the edges, no white strips at the sides.
-	const pad = 20;
 	const c = (k: string) => colors[k] ?? '#888';
 	const parts: string[] = [];
-
-	// Wheel (the live SVG from the page, final frame), as wide as the sheet allows: only its axis degrees, written
-	// just outside the circle (to about 51.6% of its size from the centre), need room, 8px from the edges.
-	const wheelSize = Math.round((W - 16) / 1.035);
-	// Low enough that the header fits in the corners above it; the wheel is as wide as before.
-	const wheelTop = 90;
-	const wheelX = (W - wheelSize) / 2;
-
-	// The header lives in the empty top-left corner of the wheel's square, outside the circle: title, date and
-	// place, then how the chart was calculated. Each line is fitted to the room left before the wheel.
-	// Not the circle itself but the axis degrees written just outside it (up to ~52.5% of the size from the centre).
-	const R = wheelSize * 0.525;
-	const cx = W / 2;
-	const ringTop = wheelTop + wheelSize / 2 - R;
-	/** Room for a line whose bottom is at `y`, from the margin to the wheel's outermost labels. */
-	const room = (y: number) => {
-		const d = Math.max(0, y - ringTop);
-		return cx - Math.sqrt(Math.max(0, 2 * R * d - d * d)) - pad - 12;
-	};
-	/** One header line: shrunk down to 13px if it doesn't fit, cut with an ellipsis only after that. */
-	const line1 = (body: string, y: number, size: number, attrs: string, serif = false, end = false) => {
-		const max = room(y + size * 0.3);
-		let s = size;
-		while (s > 13 && textWidth(body, s, serif) > max) s--;
-		parts.push(text(end ? W - pad : pad, y, esc(fitText(body, max, s, serif)), `${attrs} font-size="${s}"${end ? ' text-anchor="end"' : ''}`));
-	};
-	line1(m.image.title, 50, 34, `font-family="${SERIF}" fill="${c('ink')}"`, true);
-	line1(humanDate(meta, m, locale), 80, 16, `font-family="${SANS}" fill="${c('dim')}"`);
-	line1(meta.placeLabel, 102, 15, `font-family="${SANS}" fill="${c('dim')}"`);
-	settingsParts(chart, m).forEach((t, i) => line1(t, 130 + i * 20, 14, `font-family="${SANS}" fill="${c('faint')}"`));
-
-	parts.push(placeWheel(wheelMarkup, colors, wheelX, wheelTop, wheelSize));
-
-	// Table: positions on the left, aspect staircase continuing each row, elements grid in the empty corner. All
-	// of it scaled by k so the positions and the staircase together fill the width between the margins.
 	const rows = buildTableModel(chart, m.bodies);
 	const k = (W - pad * 2) / (34 + 96 + 30 + 70 + 34 + 12 + rows.length * 30);
 	const f = (n: number) => Math.round(n * k * 10) / 10;
-	const top = wheelTop + wheelSize + 76;
 	const rowH = f(30);
 	const cols = { g: f(34), n: f(96), s: f(30), d: f(70), h: f(34) };
 	const cell = f(30);
@@ -175,7 +145,7 @@ export function buildChartSvg(
 	const gridX = xs.h + cols.h + f(12);
 	const line = c('line');
 
-	parts.push(text(pad, top - 20, esc(m.image.chartData), `font-family="${SERIF}" font-size="34" fill="${c('ink')}"`));
+	parts.push(text(pad, top - 20, esc(title), `font-family="${SERIF}" font-size="34" fill="${c('ink')}"`));
 	rows.forEach((r, i) => {
 		const y = top + i * rowH;
 		const mid = y + rowH / 2;
@@ -229,12 +199,70 @@ export function buildChartSvg(
 				.filter((p) => elementOf(p.sign) === e && modeOf(p.sign) === m)
 				.map((p) => esc(BODY_GLYPHS[p.id].glyph))
 				.join(' ');
-			parts.push(text(x + ew / 2, y + eh / 2, glyphs, `font-family="${SYM}" font-size="${f(14)}" text-anchor="middle" dominant-baseline="central" fill="${c(e)}"`));
+			// A crowded cell (five or more bodies) shrinks its glyphs to stay inside the cell and the sheet.
+			const fit = textWidth(glyphs, f(14));
+			const size = fit > ew - 8 ? Math.floor(f(14) * ((ew - 8) / fit) * 10) / 10 : f(14);
+			parts.push(text(x + ew / 2, y + eh / 2, glyphs, `font-family="${SYM}" font-size="${size}" text-anchor="middle" dominant-baseline="central" fill="${c(e)}"`));
 		});
 	});
 
+	return { markup: parts.join(''), bottom: top + rows.length * rowH };
+}
+
+export function buildChartSvg(
+	chart: Chart,
+	meta: ExportMeta,
+	wheelMarkup: string,
+	colors: ThemeColors,
+	m: Messages,
+	locale: Locale
+): { svg: string; width: number; height: number } {
+	const { SERIF, SANS } = fontStacks(locale);
+	const W = IMAGE_WIDTH;
+	// Narrow margins: the wheel and the table run almost to the edges, no white strips at the sides.
+	const pad = 20;
+	const c = (k: string) => colors[k] ?? '#888';
+	const parts: string[] = [];
+
+	// Wheel (the live SVG from the page, final frame), as wide as the sheet allows: only its axis degrees, written
+	// just outside the circle (to about 51.6% of its size from the centre), need room, 8px from the edges.
+	const wheelSize = Math.round((W - 16) / 1.035);
+	// Low enough that the header fits in the corners above it; the wheel is as wide as before.
+	const wheelTop = 90;
+	const wheelX = (W - wheelSize) / 2;
+
+	// The header lives in the empty top-left corner of the wheel's square, outside the circle: title, date and
+	// place, then how the chart was calculated. Each line is fitted to the room left before the wheel.
+	// Not the circle itself but the axis degrees written just outside it (up to ~52.5% of the size from the centre).
+	const R = wheelSize * 0.525;
+	const cx = W / 2;
+	const ringTop = wheelTop + wheelSize / 2 - R;
+	/** Room for a line whose bottom is at `y`, from the margin to the wheel's outermost labels. */
+	const room = (y: number) => {
+		const d = Math.max(0, y - ringTop);
+		return cx - Math.sqrt(Math.max(0, 2 * R * d - d * d)) - pad - 12;
+	};
+	/** One header line: shrunk down to 13px if it doesn't fit, cut with an ellipsis only after that. */
+	const line1 = (body: string, y: number, size: number, attrs: string, serif = false, end = false) => {
+		const max = room(y + size * 0.3);
+		let s = size;
+		while (s > 13 && textWidth(body, s, serif) > max) s--;
+		parts.push(text(end ? W - pad : pad, y, esc(fitText(body, max, s, serif)), `${attrs} font-size="${s}"${end ? ' text-anchor="end"' : ''}`));
+	};
+	line1(m.image.title, 50, 34, `font-family="${SERIF}" fill="${c('ink')}"`, true);
+	line1(humanDate(meta, m, locale), 80, 16, `font-family="${SANS}" fill="${c('dim')}"`);
+	line1(meta.placeLabel, 102, 15, `font-family="${SANS}" fill="${c('dim')}"`);
+	settingsParts(chart, m).forEach((t, i) => line1(t, 130 + i * 20, 14, `font-family="${SANS}" fill="${c('faint')}"`));
+
+	parts.push(placeWheel(wheelMarkup, colors, wheelX, wheelTop, wheelSize));
+
+	// Table: positions, the aspect staircase and the elements grid (shared with the pair picture).
+	const table = chartTable(chart, { top: wheelTop + wheelSize + 76, title: m.image.chartData, W, pad }, colors, m, locale);
+	parts.push(table.markup);
+	const line = c('line');
+
 	// Footer
-	const tableBottom = top + rows.length * rowH;
+	const tableBottom = table.bottom;
 	const H = tableBottom + 76;
 	parts.push(`<line x1="${pad}" y1="${tableBottom + 32}" x2="${W - pad}" y2="${tableBottom + 32}" stroke="${line}" stroke-width="1"/>`);
 	parts.push(text(pad, tableBottom + 56, esc(m.image.footer), `font-family="${SANS}" font-size="15" fill="${c('faint')}"`));
