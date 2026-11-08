@@ -47,9 +47,11 @@ describe('buildPairSvg', () => {
 		const { cross, labels } = build();
 		const tall = buildPairSvg(fx.pairA, fx.pairB, { a: fx.metaA, b: fx.metaB }, FIX_WHEEL, FIX_WHEEL, cross, labels, LIGHT_COLORS, en, 'en').svg;
 		for (const s of ['1979', '1992', '14:30', '07:40', esc(fx.metaA.placeLabel), esc(fx.metaB.placeLabel), 'UTC+03:00', 'UTC+01:00']) expect(tall).toContain(s);
-		// The first person's lines on the left, the second person's on the right (anchored to the end).
+		// The first person's lines over the left wheel, the second person's over the right wheel's top-left corner,
+		// in the middle of the sheet: the top-right corner stays free for the site's label.
 		expect(tall).toMatch(/<text x="20" y="80"[^>]*>[^<]*1979/);
-		expect(tall).toMatch(/<text x="1180" y="80"[^>]*text-anchor="end"[^>]*>[^<]*1992/);
+		expect(tall).toMatch(/<text x="620" y="80"[^>]*>[^<]*1992/);
+		expect(tall).not.toMatch(/text-anchor="end"[^>]*>[^<]*1992/);
 		const insta = buildPairInstagramSvg(fx.pairA, fx.pairB, FIX_WHEEL, FIX_WHEEL, cross, labels, LIGHT_COLORS, en, 'en').svg;
 		for (const s of ['1979', '1992', '14:30', '07:40', 'Kyiv', 'Lisbon']) expect(insta).not.toContain(s);
 	});

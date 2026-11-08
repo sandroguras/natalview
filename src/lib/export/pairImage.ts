@@ -2,8 +2,9 @@
  * The pair picture: two wheels side by side, both people's Big Three, then everything the page's tables hold: the
  * aspects between the charts, and each person's chart data (positions, aspect staircase, elements), in the single
  * picture's light style. A tall sheet: it opens in full where it is shared, and an AI gets it all on one page.
- * Like the single picture, its header sits in the wheels' empty top corners: the title, the first person's date,
- * time and place and the settings over the left wheel, the second person's date, time and place over the right.
+ * Like the single picture, its header sits in the wheels' empty top-left corners: the title, the first person's
+ * date, time and place and the settings over the left wheel, the second person's date, time and place over the
+ * right wheel, in the middle of the sheet. The top-right corner stays free for the site's label.
  * (The owner chose to show both on 2026-11-08; the Instagram picture still carries no birth data.) No score.
  * Built as SVG strings like chartImage.ts, which also rasterises them.
  */
@@ -192,32 +193,36 @@ export function buildPairSvg(
 	const xA = 24;
 	const xB = W - 24 - wheel;
 
-	// The header in the wheels' empty top corners. Not the circles themselves but the axis degrees written just
-	// outside them (to about 52.5% of the size from the centre) limit each line; above the circles each side
-	// has half the sheet. A line shrinks down to 13 px before it is cut with an ellipsis.
+	// The header in each wheel's empty top-left corner. Not the circles themselves but the axis degrees written
+	// just outside them (to about 52.5% of the size from the centre) limit each line; above the circles a line may
+	// run to the wheel's middle, and the top-right corner stays free for the site's label. A line shrinks down to
+	// 13 px before it is cut with an ellipsis.
 	const R = wheel * 0.525;
 	const ringTop = wheelTop + wheel / 2 - R;
 	const half = (y: number) => {
 		const d = Math.max(0, y - ringTop);
 		return Math.sqrt(Math.max(0, 2 * R * d - d * d));
 	};
-	const room = (y: number, side: 'left' | 'right') => {
-		if (y <= ringTop) return W / 2 - pad - 20;
-		return side === 'left' ? xA + wheel / 2 - half(y) - pad - 12 : W - pad - (xB + wheel / 2 + half(y)) - 12;
+	/** Where each wheel's corner starts: the sheet's margin for the left wheel, the right wheel's own box for it. */
+	const start = { a: pad, b: xB };
+	const room = (y: number, who: 'a' | 'b') => {
+		const x0 = start[who];
+		const centre = (who === 'a' ? xA : xB) + wheel / 2;
+		if (y <= ringTop) return who === 'a' ? W / 2 - pad - 20 : centre + 60 - x0;
+		return centre - half(y) - 12 - x0;
 	};
-	const corner = (body: string, y: number, size: number, attrs: string, side: 'left' | 'right', serif = false) => {
-		const max = room(y + size * 0.3, side);
+	const corner = (body: string, y: number, size: number, attrs: string, who: 'a' | 'b', serif = false) => {
+		const max = room(y + size * 0.3, who);
 		let s = size;
 		while (s > 13 && textWidth(body, s, serif) > max) s--;
-		const x = side === 'left' ? pad : W - pad;
-		parts.push(text(x, y, esc(fitText(body, max, s, serif)), `${attrs} font-size="${s}"${side === 'right' ? ' text-anchor="end"' : ''}`));
+		parts.push(text(start[who], y, esc(fitText(body, max, s, serif)), `${attrs} font-size="${s}"`));
 	};
-	corner(m.pair.imageTitle, 50, 34, `font-family="${SERIF}" fill="${c('ink')}"`, 'left', true);
-	corner(humanDate(metas.a, m, locale), 80, 16, `font-family="${SANS}" fill="${c('dim')}"`, 'left');
-	corner(metas.a.placeLabel, 102, 15, `font-family="${SANS}" fill="${c('dim')}"`, 'left');
-	settingsParts(a, m).forEach((t, i) => corner(t, 130 + i * 20, 14, `font-family="${SANS}" fill="${c('faint')}"`, 'left'));
-	corner(humanDate(metas.b, m, locale), 80, 16, `font-family="${SANS}" fill="${c('dim')}"`, 'right');
-	corner(metas.b.placeLabel, 102, 15, `font-family="${SANS}" fill="${c('dim')}"`, 'right');
+	corner(m.pair.imageTitle, 50, 34, `font-family="${SERIF}" fill="${c('ink')}"`, 'a', true);
+	corner(humanDate(metas.a, m, locale), 80, 16, `font-family="${SANS}" fill="${c('dim')}"`, 'a');
+	corner(metas.a.placeLabel, 102, 15, `font-family="${SANS}" fill="${c('dim')}"`, 'a');
+	settingsParts(a, m).forEach((t, i) => corner(t, 130 + i * 20, 14, `font-family="${SANS}" fill="${c('faint')}"`, 'a'));
+	corner(humanDate(metas.b, m, locale), 80, 16, `font-family="${SANS}" fill="${c('dim')}"`, 'b');
+	corner(metas.b.placeLabel, 102, 15, `font-family="${SANS}" fill="${c('dim')}"`, 'b');
 	parts.push(placeWheel(wheelA, colors, xA, wheelTop, wheel));
 	parts.push(placeWheel(wheelB, colors, xB, wheelTop, wheel));
 
