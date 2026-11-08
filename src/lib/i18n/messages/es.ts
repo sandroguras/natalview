@@ -156,6 +156,11 @@ const es: Messages = {
 		formatInstagram: '4:5 para Instagram',
 		downloadImage: 'Descargar imagen',
 		nativeTitle: 'Mi carta natal',
+		/** The tick that shares and downloads pictures without the link and the birth data. */
+		incognito: 'Incógnito',
+		incognitoHint: 'Sin enlace, fecha, hora ni lugar de nacimiento',
+		/** Over "Copy link" while incognito is on. */
+		incognitoOn: 'Modo incógnito activado'
 	},
 	deep: {
 		title: 'Lectura profunda',

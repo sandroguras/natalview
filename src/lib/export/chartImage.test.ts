@@ -84,6 +84,32 @@ describe('hover on the wheel', () => {
 
 describe('imageFilename', () => {
 	it('uses the birth date and a .png extension', () => expect(imageFilename(meta)).toBe('natal-chart-1992-06-03.png'));
+	it('drops the date in incognito', () => {
+		expect(imageFilename(meta, { hidden: true })).toBe('natal-chart.png');
+		expect(imageFilename(meta, { hidden: true, variant: 'instagram' })).toBe('natal-chart-instagram.png');
+	});
+});
+
+describe('incognito pictures', () => {
+	/** What the picture says: its text, without the SVG's numbers (a coordinate can read like a year). */
+	const words = (svg: string) => [...svg.matchAll(/>([^<>]*)</g)].map((m) => m[1]).join(' ');
+	const birthBits = ['1992', '07:40', 'UTC+01:00', 'Lisbon', 'Portugal'];
+	it('the tall picture shows no date, time or place, and no note in their place', () => {
+		const { svg } = buildChartSvg(chart, meta, wheel, LIGHT_COLORS, en, 'en', { hidden: true });
+		expect(words(svg)).not.toMatch(/hidden/i);
+		for (const b of birthBits) expect(words(svg)).not.toContain(b);
+		// The chart itself stays: the table and the settings.
+		expect(svg).toContain(en.image.chartData);
+		expect(svg).toContain('Zodiac: Tropical');
+	});
+	it('so does the 4:5 picture', () => {
+		const { svg } = buildInstagramSvg(chart, meta, wheel, LIGHT_COLORS, en, 'en', { hidden: true });
+		expect(words(svg)).not.toMatch(/hidden/i);
+		for (const b of birthBits) expect(words(svg)).not.toContain(b);
+	});
+	it('a normal picture is unchanged by the option being off', () => {
+		expect(buildChartSvg(chart, meta, wheel, LIGHT_COLORS, en, 'en', { hidden: false }).svg).toBe(buildChartSvg(chart, meta, wheel, LIGHT_COLORS, en, 'en').svg);
+	});
 });
 
 describe('fontStacks', () => {

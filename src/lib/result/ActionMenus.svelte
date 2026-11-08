@@ -3,6 +3,7 @@
 	import type { Pictures } from '$lib/share/prepared';
 	import ShareDrawer from '$lib/share/ShareDrawer.svelte';
 	import Drawer from '$lib/ui/Drawer.svelte';
+	import IncognitoTick from '$lib/share/IncognitoTick.svelte';
 
 	/**
 	 * The Download and Share buttons and the menus they open, for a chart (ResultActions) and for a pair
@@ -83,6 +84,7 @@
 </div>
 {#if open === 'download'}
 	<Drawer id="{ids}-download-{place}" onclosed={closed}>
+		<IncognitoTick />
 		<div class="choices">
 			<button onclick={downloadImage}><b>{msg.download.image}</b><span>{imageSub}</span></button>
 			<button onclick={download}><b>{msg.download.text}</b><span>{textSub}</span></button>

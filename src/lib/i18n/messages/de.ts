@@ -159,6 +159,11 @@ const de: Messages = {
 		formatInstagram: '4:5 für Instagram',
 		downloadImage: 'Bild herunterladen',
 		nativeTitle: 'Mein Geburtshoroskop',
+		/** The tick that shares and downloads pictures without the link and the birth data. */
+		incognito: 'Inkognito',
+		incognitoHint: 'Ohne Link, Geburtsdatum, -zeit und -ort',
+		/** Over "Copy link" while incognito is on. */
+		incognitoOn: 'Inkognito-Modus ist an'
 	},
 	deep: {
 		title: 'Tiefe Deutung',

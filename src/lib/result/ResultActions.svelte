@@ -6,6 +6,7 @@
 	import type { ShareState } from '$lib/share/link';
 	import { chartUrl, shareFragment } from '$lib/share/short';
 	import type { Pictures } from '$lib/share/prepared';
+	import { incognito } from '$lib/share/incognito.svelte';
 	import ActionMenus from './ActionMenus.svelte';
 	import AiBlock from './AiBlock.svelte';
 	import { tick } from 'svelte';
@@ -34,7 +35,8 @@
 
 	/** Both pictures, as files ready to hand to the share sheet or the download. New when the chart or language changes. */
 	const buildPictures = $derived.by(() => {
-		const [c, mt, m, locale] = [chart, meta, msg, i18n.locale];
+		// New pictures when incognito changes too: they hide the birth data then.
+		const [c, mt, m, locale, hidden] = [chart, meta, msg, i18n.locale, incognito.on];
 		return async (): Promise<Pictures> => {
 			// Opening the menu has just ended the wheel's animation; let the page draw that last frame before reading it.
 			await tick();
@@ -42,15 +44,15 @@
 			if (!wheel) throw new Error('share: the wheel is not on the page');
 			// Loaded when the menu opens, never on page load.
 			const { buildChartSvg, buildInstagramSvg, imageFilename, LIGHT_COLORS, svgToPng } = await import('$lib/export/chartImage');
-			const tall = buildChartSvg(c, mt, wheel, LIGHT_COLORS, m, locale);
-			const insta = buildInstagramSvg(c, mt, wheel, LIGHT_COLORS, m, locale);
+			const tall = buildChartSvg(c, mt, wheel, LIGHT_COLORS, m, locale, { hidden });
+			const insta = buildInstagramSvg(c, mt, wheel, LIGHT_COLORS, m, locale, { hidden });
 			const [tallPng, instaPng] = await Promise.all([
 				svgToPng(tall.svg, tall.width, tall.height),
 				svgToPng(insta.svg, insta.width, insta.height)
 			]);
 			return {
-				tall: new File([tallPng], imageFilename(mt), { type: 'image/png' }),
-				instagram: new File([instaPng], imageFilename(mt, { variant: 'instagram' }), { type: 'image/png' })
+				tall: new File([tallPng], imageFilename(mt, { hidden }), { type: 'image/png' }),
+				instagram: new File([instaPng], imageFilename(mt, { variant: 'instagram', hidden }), { type: 'image/png' })
 			};
 		};
 	});
@@ -63,9 +65,10 @@
 		if (!wheel) return;
 		// Loaded on demand so the image code never weighs on the first page load.
 		const { buildChartSvg, LIGHT_COLORS, svgToPng, imageFilename } = await import('$lib/export/chartImage');
-		const { svg, width, height } = buildChartSvg(chart, meta, wheel.outerHTML, LIGHT_COLORS, msg, i18n.locale);
-		downloadBlob(imageFilename(meta), await svgToPng(svg, width, height));
-		track('download_png', { place });
+		const hidden = incognito.on;
+		const { svg, width, height } = buildChartSvg(chart, meta, wheel.outerHTML, LIGHT_COLORS, msg, i18n.locale, { hidden });
+		downloadBlob(imageFilename(meta, { hidden }), await svgToPng(svg, width, height));
+		track('download_png', { place, incognito: hidden ? 'yes' : 'no' });
 	}
 
 	function download() {

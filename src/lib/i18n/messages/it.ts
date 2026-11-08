@@ -152,6 +152,11 @@ const it: Messages = {
 		formatInstagram: '4:5 per Instagram',
 		downloadImage: 'Scarica l’immagine',
 		nativeTitle: 'Il mio tema natale',
+		/** The tick that shares and downloads pictures without the link and the birth data. */
+		incognito: 'In incognito',
+		incognitoHint: 'Senza link, data, ora e luogo di nascita',
+		/** Over "Copy link" while incognito is on. */
+		incognitoOn: 'Modalità in incognito attiva'
 	},
 	deep: {
 		title: 'Lettura profonda',

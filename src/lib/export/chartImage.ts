@@ -210,13 +210,22 @@ export function chartTable(
 	return { markup: parts.join(''), bottom: top + rows.length * rowH };
 }
 
+/**
+ * Options every picture builder takes. `hidden` (incognito): the header leaves out the birth date, time and place,
+ * with nothing in their place; the wheel and the tables stay.
+ */
+export interface PictureOptions {
+	hidden?: boolean;
+}
+
 export function buildChartSvg(
 	chart: Chart,
 	meta: ExportMeta,
 	wheelMarkup: string,
 	colors: ThemeColors,
 	m: Messages,
-	locale: Locale
+	locale: Locale,
+	opts: PictureOptions = {}
 ): { svg: string; width: number; height: number } {
 	const { SERIF, SANS } = fontStacks(locale);
 	const W = IMAGE_WIDTH;
@@ -251,9 +260,13 @@ export function buildChartSvg(
 		parts.push(text(end ? W - pad : pad, y, esc(fitText(body, max, s, serif)), `${attrs} font-size="${s}"${end ? ' text-anchor="end"' : ''}`));
 	};
 	line1(m.image.title, 50, 34, `font-family="${SERIF}" fill="${c('ink')}"`, true);
-	line1(humanDate(meta, m, locale), 80, 16, `font-family="${SANS}" fill="${c('dim')}"`);
-	line1(meta.placeLabel, 102, 15, `font-family="${SANS}" fill="${c('dim')}"`);
-	settingsParts(chart, m).forEach((t, i) => line1(t, 130 + i * 20, 14, `font-family="${SANS}" fill="${c('faint')}"`));
+	if (!opts.hidden) {
+		line1(humanDate(meta, m, locale), 80, 16, `font-family="${SANS}" fill="${c('dim')}"`);
+		line1(meta.placeLabel, 102, 15, `font-family="${SANS}" fill="${c('dim')}"`);
+	}
+	// In incognito the settings move up under the title, where the birth lines were.
+	const settingsTop = opts.hidden ? 80 : 130;
+	settingsParts(chart, m).forEach((t, i) => line1(t, settingsTop + i * 20, 14, `font-family="${SANS}" fill="${c('faint')}"`));
 
 	parts.push(placeWheel(wheelMarkup, colors, wheelX, wheelTop, wheelSize));
 
@@ -286,7 +299,8 @@ export function buildInstagramSvg(
 	wheelMarkup: string,
 	colors: ThemeColors,
 	m: Messages,
-	locale: Locale
+	locale: Locale,
+	opts: PictureOptions = {}
 ): { svg: string; width: number; height: number } {
 	const { SERIF, SANS } = fontStacks(locale);
 	const { width: W, height: H } = INSTAGRAM_SIZE;
@@ -295,7 +309,10 @@ export function buildInstagramSvg(
 	const mid = W / 2;
 
 	parts.push(text(mid, 66, esc(m.image.title), `font-family="${SERIF}" font-size="46" text-anchor="middle" fill="${c('ink')}"`));
-	parts.push(text(mid, 102, esc(`${humanDate(meta, m, locale)}  ·  ${meta.placeLabel}`), `font-family="${SANS}" font-size="20" text-anchor="middle" fill="${c('dim')}"`));
+	if (!opts.hidden) {
+		const birth = `${humanDate(meta, m, locale)}  ·  ${meta.placeLabel}`;
+		parts.push(text(mid, 102, esc(birth), `font-family="${SANS}" font-size="20" text-anchor="middle" fill="${c('dim')}"`));
+	}
 
 	const wheelSize = 940;
 	const wheelTop = 124;
@@ -325,8 +342,9 @@ export function buildInstagramSvg(
 	return { svg, width: W, height: H };
 }
 
-export const imageFilename = (meta: ExportMeta, opts: { variant?: 'tall' | 'instagram' } = {}) =>
-	`natal-chart-${meta.date}${opts.variant === 'instagram' ? '-instagram' : ''}.png`;
+/** The picture's file name: with the birth date, unless hidden (the name travels with the shared file). */
+export const imageFilename = (meta: ExportMeta, opts: { variant?: 'tall' | 'instagram'; hidden?: boolean } = {}) =>
+	`natal-chart${opts.hidden ? '' : `-${meta.date}`}${opts.variant === 'instagram' ? '-instagram' : ''}.png`;
 
 /** Draws the SVG onto a canvas `scale` times its size (the page's fonts and colours are inlined already). */
 async function drawSvg(svg: string, width: number, height: number, scale: number): Promise<HTMLCanvasElement> {

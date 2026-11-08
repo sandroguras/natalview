@@ -160,6 +160,11 @@ const ru: Messages = {
 		formatInstagram: '4:5 для Instagram',
 		downloadImage: 'Скачать картинку',
 		nativeTitle: 'Моя натальная карта',
+		/** The tick that shares and downloads pictures without the link and the birth data. */
+		incognito: 'Инкогнито',
+		incognitoHint: 'Без ссылки, даты, времени и места рождения',
+		/** Over "Copy link" while incognito is on. */
+		incognitoOn: 'Включён режим инкогнито'
 	},
 	deep: {
 		title: 'Глубокий разбор',

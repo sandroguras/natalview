@@ -146,6 +146,11 @@ const tr: Messages = {
 		formatInstagram: 'Instagram için 4:5',
 		downloadImage: 'Görseli indir',
 		nativeTitle: 'Doğum haritam',
+		/** The tick that shares and downloads pictures without the link and the birth data. */
+		incognito: 'Gizli',
+		incognitoHint: 'Bağlantı, doğum tarihi, saati ve yeri olmadan',
+		/** Over "Copy link" while incognito is on. */
+		incognitoOn: 'Gizli mod açık'
 	},
 	deep: {
 		title: 'Derin yorum',

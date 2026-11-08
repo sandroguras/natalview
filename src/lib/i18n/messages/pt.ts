@@ -156,6 +156,11 @@ const pt: Messages = {
 		formatInstagram: '4:5 para o Instagram',
 		downloadImage: 'Baixar imagem',
 		nativeTitle: 'Meu mapa astral',
+		/** The tick that shares and downloads pictures without the link and the birth data. */
+		incognito: 'Anônimo',
+		incognitoHint: 'Sem link, data, hora e local de nascimento',
+		/** Over "Copy link" while incognito is on. */
+		incognitoOn: 'Modo anônimo ativado'
 	},
 	deep: {
 		title: 'Leitura profunda',

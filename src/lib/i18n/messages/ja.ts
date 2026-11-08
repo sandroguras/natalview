@@ -143,6 +143,11 @@ const ja: Messages = {
 		formatInstagram: 'Instagram用 4:5',
 		downloadImage: '画像をダウンロード',
 		nativeTitle: '私のホロスコープ',
+		/** The tick that shares and downloads pictures without the link and the birth data. */
+		incognito: 'シークレット',
+		incognitoHint: 'リンク、出生日時、出生地なし',
+		/** Over "Copy link" while incognito is on. */
+		incognitoOn: 'シークレットモードがオンです'
 	},
 	deep: {
 		title: '詳しいリーディング',

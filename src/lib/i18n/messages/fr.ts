@@ -3,7 +3,7 @@ import type { Messages } from '../index';
 /** Key paths that are rightly identical to English in this language (e.g. a planet name). */
 export const sameAsEnglish: string[] = [
 	'pair.numbered', 'pair.crossCount', 'pair.aspect',
-	'share.formatTall',
+	'share.formatTall', 'share.incognito',
 	'form.date',
 	'form.tropical',
 	'place.latitude',
@@ -171,6 +171,11 @@ const fr: Messages = {
 		formatInstagram: '4:5 pour Instagram',
 		downloadImage: 'Télécharger l’image',
 		nativeTitle: 'Mon thème astral',
+		/** The tick that shares and downloads pictures without the link and the birth data. */
+		incognito: 'Incognito',
+		incognitoHint: 'Sans lien, ni date, heure ou lieu de naissance',
+		/** Over "Copy link" while incognito is on. */
+		incognitoOn: 'Mode incognito activé'
 	},
 	deep: {
 		title: 'Lecture approfondie',

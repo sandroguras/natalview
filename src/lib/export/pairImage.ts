@@ -15,7 +15,7 @@ import type { Chart } from '$lib/astro/types';
 import type { Locale, Messages } from '$lib/i18n';
 import type { PairLabels } from '$lib/content/pair';
 import type { ExportMeta } from './aiText';
-import { INSTAGRAM_SIZE, IMAGE_WIDTH, chartTable, esc, fitText, fontStacks, humanDate, placeWheel, settingsParts, text, textWidth, type ThemeColors } from './chartImage';
+import { INSTAGRAM_SIZE, IMAGE_WIDTH, chartTable, esc, fitText, fontStacks, humanDate, placeWheel, settingsParts, text, textWidth, type PictureOptions, type ThemeColors } from './chartImage';
 
 /** The two people's quiet chip colours in the light picture; the ink (#1c1814) on either is far above 4.5:1. */
 export const PAIR_CHIP_A = '#f1dccb';
@@ -178,6 +178,8 @@ interface PairSheet {
 	colors: ThemeColors;
 	m: Messages;
 	locale: Locale;
+	/** Incognito: no date, time or place in the wheels' corners. */
+	hidden: boolean;
 }
 
 /**
@@ -227,11 +229,16 @@ function pairSections(p: PairSheet) {
 			parts.push(text(start[who], y, esc(fitText(body, max, s, serif)), `${attrs} font-size="${s}"`));
 		};
 		corner(m.pair.imageTitle, 50, 34, `font-family="${SERIF}" fill="${c('ink')}"`, 'a', true);
-		corner(humanDate(metas.a, m, locale), 80, 16, `font-family="${SANS}" fill="${c('dim')}"`, 'a');
-		corner(metas.a.placeLabel, 102, 15, `font-family="${SANS}" fill="${c('dim')}"`, 'a');
-		settingsParts(a, m).forEach((t, i) => corner(t, 130 + i * 20, 14, `font-family="${SANS}" fill="${c('faint')}"`, 'a'));
-		corner(humanDate(metas.b, m, locale), 80, 16, `font-family="${SANS}" fill="${c('dim')}"`, 'b');
-		corner(metas.b.placeLabel, 102, 15, `font-family="${SANS}" fill="${c('dim')}"`, 'b');
+		/** A person's birth lines in their wheel's corner; none in incognito. */
+		const birth = (who: 'a' | 'b') => {
+			if (p.hidden) return;
+			corner(humanDate(metas[who], m, locale), 80, 16, `font-family="${SANS}" fill="${c('dim')}"`, who);
+			corner(metas[who].placeLabel, 102, 15, `font-family="${SANS}" fill="${c('dim')}"`, who);
+		};
+		birth('a');
+		const settingsTop = p.hidden ? 80 : 130;
+		settingsParts(a, m).forEach((t, i) => corner(t, settingsTop + i * 20, 14, `font-family="${SANS}" fill="${c('faint')}"`, 'a'));
+		birth('b');
 		parts.push(placeWheel(p.wheelA, colors, xA, wheelTop, wheel));
 		parts.push(placeWheel(p.wheelB, colors, xB, wheelTop, wheel));
 
@@ -297,9 +304,10 @@ export function buildPairSvg(
 	labels: PairLabels,
 	colors: ThemeColors,
 	m: Messages,
-	locale: Locale
+	locale: Locale,
+	opts: PictureOptions = {}
 ): { svg: string; width: number; height: number } {
-	const s = pairSections({ a, b, metas, wheelA, wheelB, cross, labels, colors, m, locale });
+	const s = pairSections({ a, b, metas, wheelA, wheelB, cross, labels, colors, m, locale, hidden: !!opts.hidden });
 	const parts: string[] = [];
 	const headBottom = s.head(parts);
 	// The aspects between the charts right after the wheels: what the pair is about. Then each person's table.
@@ -325,9 +333,10 @@ export function buildPairPages(
 	labels: PairLabels,
 	colors: ThemeColors,
 	m: Messages,
-	locale: Locale
+	locale: Locale,
+	opts: PictureOptions = {}
 ): { svg: string; width: number; height: number }[] {
-	const s = pairSections({ a, b, metas, wheelA, wheelB, cross, labels, colors, m, locale });
+	const s = pairSections({ a, b, metas, wheelA, wheelB, cross, labels, colors, m, locale, hidden: !!opts.hidden });
 	const draws: ((parts: string[]) => number)[] = [
 		(parts) => s.head(parts),
 		(parts) => s.between(parts, 84),

@@ -171,6 +171,11 @@ const uk: Messages = {
 		formatInstagram: '4:5 для Instagram',
 		downloadImage: 'Завантажити зображення',
 		nativeTitle: 'Моя натальна карта',
+		/** The tick that shares and downloads pictures without the link and the birth data. */
+		incognito: 'Інкогніто',
+		incognitoHint: 'Без посилання, дати, часу й місця народження',
+		/** Over "Copy link" while incognito is on. */
+		incognitoOn: 'Увімкнено режим інкогніто'
 	},
 	deep: {
 		title: 'Глибокий розбір',
