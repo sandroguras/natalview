@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { drawPlanet } from './drawPlanet';
+	import { BODY_GLYPHS } from '$lib/astro/glyphs';
+	import { drawPlanet, drawPlanetGlyph } from './drawPlanet';
 	import { createStars, easeToward, flybyFrame, mulberry32, parallaxShift, PLANETS, project, stepStars, wrapY, type Flyby, type Star } from './starfield';
 
 	let { mode }: { mode: 'astrolabe' | 'stars' } = $props();
@@ -86,9 +87,13 @@
 				const f = flybyFrame(flyby, clock, w, h);
 				if (f) {
 					// Far away and out of focus: dimmer than the chart and slightly blurred.
+					const y = f.y - parallaxShift(scroll, 0.85);
+					const alpha = f.a * (light ? 0.38 : 0.42);
 					ctx!.filter = 'blur(0.8px)';
-					drawPlanet(ctx!, flyby.planet, f.x, f.y - parallaxShift(scroll, 0.85), f.r, colors.metal, colors.bg, f.a * (light ? 0.38 : 0.42));
+					drawPlanet(ctx!, flyby.planet, f.x, y, f.r, colors.metal, colors.bg, alpha);
 					ctx!.filter = 'none';
+					// Its glyph in focus on top, so you can tell which planet is passing.
+					drawPlanetGlyph(ctx!, BODY_GLYPHS[flyby.planet].glyph, f.x, y, f.r, colors.metal, colors.bg, alpha * 1.6);
 				}
 			}
 			ctx!.globalAlpha = 1;

@@ -125,3 +125,50 @@ export function drawPlanet(
 	}
 	ctx.restore();
 }
+
+/** `color` at zero alpha. The canvas normalises any CSS colour to `#rrggbb` (or `rgba(…)` if not opaque). */
+function clearOf(ctx: CanvasRenderingContext2D, color: string): string {
+	ctx.fillStyle = color;
+	const c = String(ctx.fillStyle);
+	const hex = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(c);
+	if (hex) return `rgba(${parseInt(hex[1], 16)}, ${parseInt(hex[2], 16)}, ${parseInt(hex[3], 16)}, 0)`;
+	return c.replace(/rgba\(([^,]+),([^,]+),([^,]+),[^)]+\)/, 'rgba($1,$2,$3, 0)');
+}
+
+const SYMBOL_FONT = "'Apple Symbols', 'Segoe UI Symbol', 'Noto Sans Symbols 2', 'DejaVu Sans', serif";
+
+/**
+ * The planet's astrological glyph in the middle of its disc, so a passing planet reads as that planet and not as
+ * a plain circle. A soft patch of `paper` under it clears the bands and hatching. Skipped while the planet is too
+ * small for the glyph to read.
+ */
+export function drawPlanetGlyph(
+	ctx: CanvasRenderingContext2D,
+	glyph: string,
+	x: number,
+	y: number,
+	r: number,
+	ink: string,
+	paper: string,
+	alpha: number
+): void {
+	if (r < 7) return;
+	ctx.save();
+	const patch = ctx.createRadialGradient(x, y, 0, x, y, r * 0.72);
+	patch.addColorStop(0, paper);
+	patch.addColorStop(0.7, paper);
+	// Fade to the paper colour itself at zero alpha: plain 'transparent' is transparent black and leaves a grey rim.
+	patch.addColorStop(1, clearOf(ctx, paper));
+	ctx.globalAlpha = Math.min(1, alpha * 2.2);
+	ctx.fillStyle = patch;
+	ctx.beginPath();
+	ctx.arc(x, y, r * 0.72, 0, Math.PI * 2);
+	ctx.fill();
+	ctx.globalAlpha = alpha;
+	ctx.fillStyle = ink;
+	ctx.font = `${Math.round(r * 0.95)}px ${SYMBOL_FONT}`;
+	ctx.textAlign = 'center';
+	ctx.textBaseline = 'middle';
+	ctx.fillText(glyph, x, y + r * 0.04);
+	ctx.restore();
+}
