@@ -156,6 +156,11 @@ const es: Messages = {
 		formatInstagram: '4:5 para Instagram',
 		downloadImage: 'Descargar imagen',
 		nativeTitle: 'Mi carta natal',
+		/** The tick that shares and downloads pictures without the link and the birth data. */
+		incognito: 'Incógnito',
+		incognitoHint: 'Sin enlace, fecha, hora ni lugar de nacimiento',
+		/** Over "Copy link" while incognito is on. */
+		incognitoOn: 'Modo incógnito activado'
 	},
 	deep: {
 		title: 'Lectura profunda',
@@ -188,7 +193,9 @@ const es: Messages = {
 		title: 'Carta natal',
 		chartData: 'Datos de la carta',
 		timeUnknown: 'hora desconocida',
-		footer: 'Calculado con Swiss Ephemeris  ·  project-webway.vercel.app'
+		footer: 'Calculado con Swiss Ephemeris  ·  project-webway.vercel.app',
+		/** The picture's header in incognito, instead of the birth date, time and place. */
+		hidden: 'Datos de nacimiento ocultos'
 	},
 	footer: {
 		source: 'Código abierto (AGPL-3.0)',

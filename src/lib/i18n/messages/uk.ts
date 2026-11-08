@@ -171,6 +171,11 @@ const uk: Messages = {
 		formatInstagram: '4:5 для Instagram',
 		downloadImage: 'Завантажити зображення',
 		nativeTitle: 'Моя натальна карта',
+		/** The tick that shares and downloads pictures without the link and the birth data. */
+		incognito: 'Інкогніто',
+		incognitoHint: 'Без посилання, дати, часу й місця народження',
+		/** Over "Copy link" while incognito is on. */
+		incognitoOn: 'Увімкнено режим інкогніто'
 	},
 	deep: {
 		title: 'Глибокий розбір',
@@ -202,7 +207,9 @@ const uk: Messages = {
 		title: 'Натальна карта',
 		chartData: 'Дані карти',
 		timeUnknown: 'час невідомий',
-		footer: 'Розраховано за допомогою Swiss Ephemeris  ·  project-webway.vercel.app'
+		footer: 'Розраховано за допомогою Swiss Ephemeris  ·  project-webway.vercel.app',
+		/** The picture's header in incognito, instead of the birth date, time and place. */
+		hidden: 'Дані народження приховано'
 	},
 	footer: {
 		source: 'Відкритий код (AGPL-3.0)',

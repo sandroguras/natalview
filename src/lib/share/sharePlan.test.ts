@@ -52,6 +52,20 @@ describe('planShare on a computer', () => {
 	});
 });
 
+describe('planShare in incognito', () => {
+	it('hands no network the link on a phone: the picture alone', () => {
+		for (const t of SHARE_TARGETS) expect(planShare(t, 'tall', 'sheet', URL_, true)).toMatchObject({ kind: 'sheet', link: null });
+	});
+	it('opens each network on a computer without the link in the post', () => {
+		for (const t of ['telegram', 'whatsapp', 'x', 'facebook', 'threads', 'reddit'] as const) {
+			const a = planShare(t, 'tall', 'desktop', URL_, true);
+			expect(a).toEqual({ kind: 'paste', picture: 'tall', open: DESKTOP_PAGES[t] });
+			expect(JSON.stringify(a)).not.toContain(encodeURIComponent(URL_));
+		}
+		expect(planShare('instagram', 'tall', 'desktop', URL_, true)).toEqual({ kind: 'download', picture: 'instagram', open: DESKTOP_PAGES.instagram });
+	});
+});
+
 describe('pagesFor', () => {
 	it('sends the tall picture to Telegram and WhatsApp as pages, which they shrink less', () => {
 		expect(pagesFor('telegram', 'tall')).toBe(true);

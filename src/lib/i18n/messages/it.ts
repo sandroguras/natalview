@@ -152,6 +152,11 @@ const it: Messages = {
 		formatInstagram: '4:5 per Instagram',
 		downloadImage: 'Scarica l’immagine',
 		nativeTitle: 'Il mio tema natale',
+		/** The tick that shares and downloads pictures without the link and the birth data. */
+		incognito: 'In incognito',
+		incognitoHint: 'Senza link, data, ora e luogo di nascita',
+		/** Over "Copy link" while incognito is on. */
+		incognitoOn: 'Modalità in incognito attiva'
 	},
 	deep: {
 		title: 'Lettura profonda',
@@ -184,7 +189,9 @@ const it: Messages = {
 		title: 'Tema natale',
 		chartData: 'Dati del tema',
 		timeUnknown: 'ora sconosciuta',
-		footer: 'Calcolato con Swiss Ephemeris  ·  project-webway.vercel.app'
+		footer: 'Calcolato con Swiss Ephemeris  ·  project-webway.vercel.app',
+		/** The picture's header in incognito, instead of the birth date, time and place. */
+		hidden: 'Dati di nascita nascosti'
 	},
 	footer: {
 		source: 'Open source (AGPL-3.0)',

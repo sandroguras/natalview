@@ -5,7 +5,7 @@ export const sameAsEnglish: string[] = [
 	'pair.numbered', 'pair.aspect', 'pair.orb',
 	'bodies.venus', 'bodies.jupiter', 'bodies.saturn', 'bodies.uranus', 'bodies.pluto',
 	'bodies.lilith', 'bodies.chiron', 'bodies.vertex', 'signs[9]',
-	'form.zodiac', 'form.tropical', 'table.modes.fixed', 'table.modes.mutable', 'table.separatingShort'
+	'form.zodiac', 'form.tropical', 'table.modes.fixed', 'table.modes.mutable', 'table.separatingShort', 'share.incognito'
 ];
 
 /** Romanian counts: 1 punct, 2–19 puncte, 20 de puncte (Intl: one, few, other). */
@@ -156,6 +156,11 @@ const ro: Messages = {
 		formatInstagram: '4:5 pentru Instagram',
 		downloadImage: 'Descarcă imaginea',
 		nativeTitle: 'Harta mea natală',
+		/** The tick that shares and downloads pictures without the link and the birth data. */
+		incognito: 'Incognito',
+		incognitoHint: 'Fără link, dată, oră și loc al nașterii',
+		/** Over "Copy link" while incognito is on. */
+		incognitoOn: 'Modul incognito este activ'
 	},
 	deep: {
 		title: 'Interpretare amplă',
@@ -188,7 +193,9 @@ const ro: Messages = {
 		title: 'Hartă natală',
 		chartData: 'Datele hărții',
 		timeUnknown: 'oră necunoscută',
-		footer: 'Calculat cu Swiss Ephemeris  ·  project-webway.vercel.app'
+		footer: 'Calculat cu Swiss Ephemeris  ·  project-webway.vercel.app',
+		/** The picture's header in incognito, instead of the birth date, time and place. */
+		hidden: 'Datele nașterii sunt ascunse'
 	},
 	footer: {
 		source: 'Cod deschis (AGPL-3.0)',

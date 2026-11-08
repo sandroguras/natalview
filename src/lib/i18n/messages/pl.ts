@@ -1,7 +1,7 @@
 import type { Messages } from '../index';
 
 /** Key paths that are rightly identical to English in this language (e.g. a planet name). */
-export const sameAsEnglish: string[] = ['pair.numbered', 'pair.orb', 'bodies.mars', 'bodies.saturn', 'bodies.lilith', 'bodies.chiron', 'bodies.vertex'];
+export const sameAsEnglish: string[] = ['pair.numbered', 'pair.orb', 'bodies.mars', 'bodies.saturn', 'bodies.lilith', 'bodies.chiron', 'bodies.vertex', 'share.incognito'];
 
 const plural = new Intl.PluralRules('pl');
 const POINTS: Record<string, string> = { one: 'punkt', few: 'punkty', many: 'punktów', other: 'punktu' };
@@ -157,6 +157,11 @@ const pl: Messages = {
 		formatInstagram: '4:5 na Instagram',
 		downloadImage: 'Pobierz obraz',
 		nativeTitle: 'Mój horoskop urodzeniowy',
+		/** The tick that shares and downloads pictures without the link and the birth data. */
+		incognito: 'Incognito',
+		incognitoHint: 'Bez linku, daty, godziny i miejsca urodzenia',
+		/** Over "Copy link" while incognito is on. */
+		incognitoOn: 'Tryb incognito jest włączony'
 	},
 	deep: {
 		title: 'Pełny odczyt',
@@ -189,7 +194,9 @@ const pl: Messages = {
 		title: 'Horoskop urodzeniowy',
 		chartData: 'Dane horoskopu',
 		timeUnknown: 'godzina nieznana',
-		footer: 'Obliczono za pomocą Swiss Ephemeris  ·  project-webway.vercel.app'
+		footer: 'Obliczono za pomocą Swiss Ephemeris  ·  project-webway.vercel.app',
+		/** The picture's header in incognito, instead of the birth date, time and place. */
+		hidden: 'Dane urodzenia ukryte'
 	},
 	footer: {
 		source: 'Otwarty kod (AGPL-3.0)',

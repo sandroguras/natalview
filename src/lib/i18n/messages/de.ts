@@ -159,6 +159,11 @@ const de: Messages = {
 		formatInstagram: '4:5 für Instagram',
 		downloadImage: 'Bild herunterladen',
 		nativeTitle: 'Mein Geburtshoroskop',
+		/** The tick that shares and downloads pictures without the link and the birth data. */
+		incognito: 'Inkognito',
+		incognitoHint: 'Ohne Link, Geburtsdatum, -zeit und -ort',
+		/** Over "Copy link" while incognito is on. */
+		incognitoOn: 'Inkognito-Modus ist an'
 	},
 	deep: {
 		title: 'Tiefe Deutung',
@@ -190,7 +195,9 @@ const de: Messages = {
 		title: 'Geburtshoroskop',
 		chartData: 'Horoskopdaten',
 		timeUnknown: 'Uhrzeit unbekannt',
-		footer: 'Berechnet mit Swiss Ephemeris  ·  project-webway.vercel.app'
+		footer: 'Berechnet mit Swiss Ephemeris  ·  project-webway.vercel.app',
+		/** The picture's header in incognito, instead of the birth date, time and place. */
+		hidden: 'Geburtsdaten ausgeblendet'
 	},
 	footer: {
 		source: 'Open Source (AGPL-3.0)',

@@ -143,6 +143,11 @@ const zh: Messages = {
 		formatInstagram: 'Instagram 4:5',
 		downloadImage: '下载图片',
 		nativeTitle: '我的本命星盘',
+		/** The tick that shares and downloads pictures without the link and the birth data. */
+		incognito: '无痕',
+		incognitoHint: '不含链接、出生日期、时间和地点',
+		/** Over "Copy link" while incognito is on. */
+		incognitoOn: '无痕模式已开启'
 	},
 	deep: {
 		title: '深度解读',
@@ -173,7 +178,9 @@ const zh: Messages = {
 		title: '本命星盘',
 		chartData: '星盘数据',
 		timeUnknown: '时间未知',
-		footer: '由 Swiss Ephemeris 计算  ·  project-webway.vercel.app'
+		footer: '由 Swiss Ephemeris 计算  ·  project-webway.vercel.app',
+		/** The picture's header in incognito, instead of the birth date, time and place. */
+		hidden: '出生信息已隐藏'
 	},
 	footer: {
 		source: '开源（AGPL-3.0）',

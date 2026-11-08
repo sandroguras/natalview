@@ -52,14 +52,15 @@ export const shareMode = (env: ShareEnv): ShareMode => (env.fileSheet && env.tou
  * link: posts there take no links, and given one it may share the link instead of the picture. Reddit gets the
  * picture alone too: given text with it, its iOS app makes a text post of the file's path and the link and drops
  * the picture. On a computer the picture goes to the clipboard and the network opens with the link already in
- * the post.
+ * the post. In incognito no network gets the link (it carries the birth data): the picture alone on a phone, and
+ * the network's empty post page on a computer.
  */
-export function planShare(target: ShareTarget, format: Format, mode: ShareMode, url: string): ShareAction {
+export function planShare(target: ShareTarget, format: Format, mode: ShareMode, url: string, incognito = false): ShareAction {
 	const picture: Format = target === 'instagram' ? 'instagram' : format;
-	const pictureOnly = target === 'instagram' || target === 'reddit';
+	const pictureOnly = incognito || target === 'instagram' || target === 'reddit';
 	if (mode === 'sheet' || target === 'other') return { kind: 'sheet', picture, link: pictureOnly ? null : url };
 	if (target === 'instagram') return { kind: 'download', picture, open: DESKTOP_PAGES.instagram };
-	return { kind: 'paste', picture, open: postPage(target, url) };
+	return { kind: 'paste', picture, open: incognito ? DESKTOP_PAGES[target] : postPage(target, url) };
 }
 
 /**

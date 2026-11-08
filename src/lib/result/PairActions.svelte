@@ -9,6 +9,7 @@
 	import type { ShareState } from '$lib/share/link';
 	import { chartUrl, pairFragment } from '$lib/share/short';
 	import type { Pictures } from '$lib/share/prepared';
+	import { incognito } from '$lib/share/incognito.svelte';
 	import Wheel from '$lib/wheel/Wheel.svelte';
 	import ActionMenus from './ActionMenus.svelte';
 	import AiBlock from './AiBlock.svelte';
@@ -54,7 +55,8 @@
 	 * or the download. New when the pair or the language changes.
 	 */
 	const buildPictures = $derived.by(() => {
-		const [a, b, ma, mb, cr, lb, m, locale] = [chartA, chartB, metaA, metaB, cross, labels, msg, i18n.locale];
+		// New pictures when incognito changes too: they hide both people's birth data then.
+		const [a, b, ma, mb, cr, lb, m, locale, hidden] = [chartA, chartB, metaA, metaB, cross, labels, msg, i18n.locale, incognito.on];
 		return async (): Promise<Pictures> => {
 			const [wa, wb] = await wheels();
 			// Loaded when the menu opens, never on page load.
@@ -62,9 +64,9 @@
 				import('$lib/export/chartImage'),
 				import('$lib/export/pairImage')
 			]);
-			const tall = buildPairSvg(a, b, { a: ma, b: mb }, wa, wb, cr, lb, LIGHT_COLORS, m, locale);
+			const tall = buildPairSvg(a, b, { a: ma, b: mb }, wa, wb, cr, lb, LIGHT_COLORS, m, locale, { hidden });
 			const insta = buildPairInstagramSvg(a, b, wa, wb, cr, lb, LIGHT_COLORS, m, locale);
-			const pages = buildPairPages(a, b, { a: ma, b: mb }, wa, wb, cr, lb, LIGHT_COLORS, m, locale);
+			const pages = buildPairPages(a, b, { a: ma, b: mb }, wa, wb, cr, lb, LIGHT_COLORS, m, locale, { hidden });
 			const [tallPng, instaPng, ...pagePngs] = await Promise.all([
 				svgToPng(tall.svg, tall.width, tall.height),
 				svgToPng(insta.svg, insta.width, insta.height),
@@ -87,9 +89,10 @@
 				import('$lib/export/chartImage'),
 				import('$lib/export/pairImage')
 			]);
-			const { svg, width, height } = buildPairSvg(chartA, chartB, { a: metaA, b: metaB }, wa, wb, cross, labels, LIGHT_COLORS, msg, i18n.locale);
+			const hidden = incognito.on;
+			const { svg, width, height } = buildPairSvg(chartA, chartB, { a: metaA, b: metaB }, wa, wb, cross, labels, LIGHT_COLORS, msg, i18n.locale, { hidden });
 			downloadBlob(pairImageFilename(), await svgToPng(svg, width, height));
-			track('download_png', { place, mode: 'pair' });
+			track('download_png', { place, mode: 'pair', incognito: hidden ? 'yes' : 'no' });
 		} catch (e) {
 			close();
 			throw e;

@@ -10,6 +10,8 @@
 	import { downloadBlob } from '$lib/ui/download';
 	import { siFacebook, siInstagram, siReddit, siTelegram, siThreads, siWhatsapp, siX } from 'simple-icons';
 	import Drawer from '$lib/ui/Drawer.svelte';
+	import IncognitoTick from './IncognitoTick.svelte';
+	import { incognito } from './incognito.svelte';
 	import { untrack } from 'svelte';
 
 	/**
@@ -93,7 +95,7 @@
 		noteTimer = setTimeout(() => (note = ''), 4000);
 	}
 
-	const shareProps = (network: string) => ({ network, format, place });
+	const shareProps = (network: string) => ({ network, format, place, incognito: incognito.on ? 'yes' : 'no' });
 
 	/*
 	 * The share buttons are synchronous on purpose, with the pictures prepared beforehand: browsers (iPhone Safari
@@ -106,7 +108,7 @@
 
 	/** One network icon: see planShare for what it does on this device. */
 	async function shareTo(target: ShareTarget) {
-		const action = planShare(target, format, mode, shareUrl);
+		const action = planShare(target, format, mode, shareUrl, incognito.on);
 		// Synchronous up to here on purpose: the phone's share sheet opens only right in the tap.
 		if (action.kind === 'sheet') return openSheet(action.picture, action.link, target);
 		const file = pictures?.[action.picture];
@@ -154,6 +156,8 @@
 		track(event, shareProps('download'));
 	}
 	async function copyLink() {
+		// Incognito: the link carries the birth data, so there is none to copy (the button says why on hover).
+		if (incognito.on) return;
 		if (await copyText(link())) {
 			copiedLink = true;
 			clearTimeout(linkTimer);
@@ -164,6 +168,7 @@
 </script>
 
 <Drawer {id} {onclosed}>
+	<IncognitoTick />
 	<!-- The tall picture, or the 4:5 one that Instagram's feed shows without cropping. -->
 	<div class="format" role="radiogroup" aria-label={msg.share.formatLabel}>
 		{#each FORMATS as f (f)}
@@ -200,7 +205,10 @@
 		<p class="hint">{before}<kbd>{pasteKeys}</kbd>{after}</p>
 	{/if}
 	<div class="links">
-		<button class="copy" onclick={copyLink}>
+		<button
+			class="copy" class:off={incognito.on} onclick={copyLink}
+			aria-disabled={incognito.on} title={incognito.on ? msg.share.incognitoOn : undefined}
+		>
 			<svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d={LINK_ICON} /></svg>{copiedLink ? msg.buttons.copied : msg.buttons.copyLink}
 		</button>
 		{#if mode === 'desktop'}
@@ -212,8 +220,8 @@
 	<!-- No "preparing" line here: it showed for the first moments and then went, so the open drawer grew
 	     and shrank by a line. The buttons wait (disabled, and the phone's button says so) instead. -->
 	<p class="status" role="status">{picturesFailed ? msg.result.imageError : note}</p>
-	<!-- Always: the shared link and "Copy link" carry the birth data. -->
-	<p class="privacy" class:warn>{privacy}</p>
+	<!-- The shared link and "Copy link" carry the birth data; in incognito neither goes out, and the tick says so. -->
+	{#if !incognito.on}<p class="privacy" class:warn>{privacy}</p>{/if}
 </Drawer>
 
 <style>
@@ -233,6 +241,9 @@
 	.hint { margin: 0.375rem 0.75rem 0; font-size: 0.75rem; line-height: 1.4; color: var(--dim); }
 	.hint kbd { display: inline-block; padding: 0 0.3125rem; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 0.25rem; font: 600 0.6875rem/1.45 var(--sans); color: var(--ink); }
 	.links .copy:disabled { opacity: 0.5; cursor: default; }
+	/* Incognito: "Copy link" stays in place but inactive; its title says why. */
+	.links .copy.off { opacity: 0.4; cursor: not-allowed; }
+	.links .copy.off:hover { background: none; }
 	.links { display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0.375rem 0.375rem 0; }
 	.links .copy { display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 0.75rem; font-weight: 600; }
 	.nets svg, .links svg { width: 1.125rem; height: 1.125rem; fill: currentColor; flex: none; }

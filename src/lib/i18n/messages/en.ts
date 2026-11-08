@@ -144,6 +144,11 @@ const en = {
 		formatInstagram: '4:5 for Instagram',
 		downloadImage: 'Download image',
 		nativeTitle: 'My natal chart',
+		/** The tick that shares and downloads pictures without the link and the birth data. */
+		incognito: 'Incognito',
+		incognitoHint: 'No link, no birth date, time or place',
+		/** Over "Copy link" while incognito is on. */
+		incognitoOn: 'Incognito is on'
 	},
 	deep: {
 		title: 'Deep reading',
@@ -175,7 +180,9 @@ const en = {
 		title: 'Natal chart',
 		chartData: 'Chart data',
 		timeUnknown: 'time unknown',
-		footer: 'Calculated with Swiss Ephemeris  ·  project-webway.vercel.app'
+		footer: 'Calculated with Swiss Ephemeris  ·  project-webway.vercel.app',
+		/** The picture's header in incognito, instead of the birth date, time and place. */
+		hidden: 'Birth data hidden'
 	},
 	footer: {
 		source: 'Open source (AGPL-3.0)',

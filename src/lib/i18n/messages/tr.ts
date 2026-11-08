@@ -146,6 +146,11 @@ const tr: Messages = {
 		formatInstagram: 'Instagram için 4:5',
 		downloadImage: 'Görseli indir',
 		nativeTitle: 'Doğum haritam',
+		/** The tick that shares and downloads pictures without the link and the birth data. */
+		incognito: 'Gizli',
+		incognitoHint: 'Bağlantı, doğum tarihi, saati ve yeri olmadan',
+		/** Over "Copy link" while incognito is on. */
+		incognitoOn: 'Gizli mod açık'
 	},
 	deep: {
 		title: 'Derin yorum',
@@ -176,7 +181,9 @@ const tr: Messages = {
 		title: 'Doğum haritası',
 		chartData: 'Harita verileri',
 		timeUnknown: 'saat bilinmiyor',
-		footer: 'Swiss Ephemeris ile hesaplandı  ·  project-webway.vercel.app'
+		footer: 'Swiss Ephemeris ile hesaplandı  ·  project-webway.vercel.app',
+		/** The picture's header in incognito, instead of the birth date, time and place. */
+		hidden: 'Doğum bilgileri gizlendi'
 	},
 	footer: {
 		source: 'Açık kaynak (AGPL-3.0)',
