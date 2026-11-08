@@ -69,7 +69,7 @@
 				import('$lib/export/chartImage'),
 				import('$lib/export/pairImage')
 			]);
-			const tall = buildPairSvg(a, b, wa, wb, cr, lb, LIGHT_COLORS, m, locale);
+			const tall = buildPairSvg(a, b, { a: ma, b: mb }, wa, wb, cr, lb, LIGHT_COLORS, m, locale);
 			const insta = buildPairInstagramSvg(a, b, wa, wb, cr, lb, LIGHT_COLORS, m, locale);
 			const [tallPng, instaPng] = await Promise.all([
 				svgToPng(tall.svg, tall.width, tall.height),
@@ -93,7 +93,7 @@
 				import('$lib/export/chartImage'),
 				import('$lib/export/pairImage')
 			]);
-			const { svg, width, height } = buildPairSvg(chartA, chartB, wa, wb, cross, labels, LIGHT_COLORS, msg, i18n.locale);
+			const { svg, width, height } = buildPairSvg(chartA, chartB, { a: metaA, b: metaB }, wa, wb, cross, labels, LIGHT_COLORS, msg, i18n.locale);
 			downloadBlob(pairImageFilename(), await svgToPng(svg, width, height));
 			track('download_png', { place, mode: 'pair' });
 		} catch {
