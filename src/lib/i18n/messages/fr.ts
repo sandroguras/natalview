@@ -54,13 +54,13 @@ const fr: Messages = {
 		dateFormatHint: 'JJ.MM.AAAA',
 		datePlaceholder: 'JJ.MM.AAAA',
 		noSuchDate: 'Cette date n’existe pas',
-		badDay: 'Jour : de 01 à 31',
-		badMonth: 'Mois : de 01 à 12',
+		badDay: 'Jour : de 01 à 31',
+		badMonth: 'Mois : de 01 à 12',
 		calendar: 'Choisir la date dans un calendrier',
 		calendarTitle: 'Choisir dans un calendrier',
 		time: 'Heure',
 		unknownTime: 'Je ne connais pas l’heure de naissance',
-		future: 'Cette date est dans le futur. Saisissez une date de naissance jusqu’à aujourd’hui.',
+		future: 'Cette date est dans le futur. Saisissez une date passée ou celle d’aujourd’hui.',
 		tooEarly: 'Nous calculons les thèmes des personnes nées à partir de 1900.',
 		offsetLabel: 'Décalage UTC',
 		offsetSave: 'enregistrer',
@@ -72,7 +72,7 @@ const fr: Messages = {
 		offsetLmt: 'temps moyen local',
 		offsetDst: 'heure d’été',
 		pre1970: 'Vérifiez le décalage UTC pour les naissances avant 1970',
-		lmtNote: 'Avant les fuseaux horaires standard, les horloges suivaient le soleil. Nous utilisons le temps moyen local de ce lieu.',
+		lmtNote: 'Avant l’adoption des fuseaux horaires, les horloges suivaient le soleil. Nous utilisons le temps moyen local de ce lieu.',
 		limitedTesting: 'Cette année a été peu testée. Les positions devraient malgré tout être exactes.',
 		overlap: (tz: string) => `Cette heure a existé deux fois dans le fuseau ${tz}, car on a reculé les horloges. Laquelle ?`,
 		overlapFirst: (offset: string) => `Première (${offset})`,
@@ -128,8 +128,8 @@ const fr: Messages = {
 		moon: 'Lune',
 		rising: 'Ascendant',
 		sharedChart: 'Thème partagé',
-		mismatch: 'Ce calcul semble présenter une anomalie',
-		polarHouses: 'Le système Placidus n’est pas défini aussi loin de l’équateur, les maisons Porphyre sont donc affichées.',
+		mismatch: 'Quelque chose semble clocher dans ce calcul',
+		polarHouses: 'Le système Placidus n’est pas défini aussi loin de l’équateur : les maisons sont donc affichées en Porphyre.',
 		unknownTime: 'Heure de naissance inconnue : la Lune peut être décalée jusqu’à 7°, et les maisons et l’Ascendant sont masqués.',
 		readingFocus: 'Axe de lecture',
 		imageError: 'Impossible de créer l’image. Essayez plutôt le fichier texte.'
@@ -140,14 +140,14 @@ const fr: Messages = {
 		copiedAi: 'Copié. Collez-le dans le chat de votre IA',
 		aiOr: 'ou',
 		copyText: 'Copier le texte',
-		aiPaste: 'Texte copié : si le chat est vide, collez-le',
+		aiPaste: 'Texte aussi copié : si le chat est vide, collez-le',
 		download: 'Télécharger',
 		preparingImage: 'Préparation de l’image…',
 		share: 'Partager',
 		copyLink: 'Copier le lien',
 		copied: 'Copié',
 		deep: 'Lecture approfondie, année à venir',
-		makeOwn: 'Créez votre thème',
+		makeOwn: 'Créer mon thème',
 		editDetails: 'Modifier les données',
 		gotIt: 'Compris'
 	},
@@ -164,7 +164,7 @@ const fr: Messages = {
 		saved: 'Image enregistrée',
 		savedDrop: 'Image enregistrée. Glissez-la dans votre publication',
 		pasteNote: (keys: string) => `Image copiée. Appuyez sur ${keys} dans la publication`,
-		sheetHint: 'Le menu du téléphone s’ouvre : choisissez-y l’app',
+		sheetHint: 'Le menu de partage du téléphone s’ouvre : choisissez l’appli',
 		desktopHint: (keys: string) => `L’image est copiée : dans la publication, appuyez sur ${keys}`,
 		formatLabel: 'Format de l’image',
 		formatTall: 'Standard',
@@ -173,13 +173,13 @@ const fr: Messages = {
 		nativeTitle: 'Mon thème astral',
 		/** The tick that shares and downloads pictures without the link and the birth data. */
 		incognito: 'Incognito',
-		incognitoHint: 'Sans lien, ni date, heure ou lieu de naissance',
+		incognitoHint: 'Sans lien ni date, heure ou lieu de naissance',
 		/** Over "Copy link" while incognito is on. */
 		incognitoOn: 'Mode incognito activé'
 	},
 	deep: {
 		title: 'Lecture approfondie',
-		body: 'Bientôt disponible. Nous vérifions d’abord si cela intéresse. Rien n’a été débité.',
+		body: 'Bientôt disponible. Nous évaluons d’abord l’intérêt pour cette fonction. Rien n’a été débité.',
 		hint: 'En attendant, « Demander à ChatGPT » donne à votre IA tout ce qu’il lui faut pour une lecture complète.'
 	},
 	headings: {
@@ -189,7 +189,7 @@ const fr: Messages = {
 	table: {
 		calculating: 'calcul en cours…',
 		counts: (points: number, aspects: number) => `${count(points, 'point', 'points')} · ${count(aspects, 'aspect', 'aspects')}`,
-		hint: 'Touchez le nom d’une planète pour lire sa signification en bref.',
+		hint: 'Touchez le nom d’une planète pour voir sa signification en quelques mots.',
 		inSign: (body: string, sign: string) => `${body} en ${sign}`,
 		aspectTitle: (aspect: string, orb: string, applying: boolean) => `${aspect}, orbe ${orb}°, aspect ${applying ? 'appliquant' : 'séparant'}`,
 		applyingShort: 'a',
@@ -212,7 +212,7 @@ const fr: Messages = {
 		source: 'Logiciel libre (AGPL-3.0)',
 		engine: 'Calculé avec Swiss Ephemeris',
 		places: 'Lieux : GeoNames (CC BY 4.0)',
-		purpose: 'Pour le divertissement et l’introspection'
+		purpose: 'À des fins de divertissement et d’introspection'
 	},
 	ai: {
 		intro: [
@@ -224,7 +224,7 @@ const fr: Messages = {
 		guidelines: [
 			'- Abordez l’astrologie comme un outil d’introspection, pas comme une prédiction du destin.',
 			'- Aucun conseil médical, juridique ou financier. Aucune prédiction de mort, de maladie ou de catastrophe.',
-			'- Commencez par la vue d’ensemble (Soleil, Lune, Ascendant), puis les thèmes les plus marquants.',
+			'- Commencez par la vue d’ensemble (Soleil, Lune, Ascendant), puis les tendances les plus marquantes.',
 			'- Citez les positions précises sur lesquelles repose chaque point.',
 			'- Terminez en m’invitant à poser d’autres questions.'
 		],
@@ -253,7 +253,7 @@ const fr: Messages = {
 		cancel: 'Annuler',
 		blocker: {
 			date: 'Saisissez sa date de naissance.',
-			time: 'Saisissez son heure de naissance ou cochez « Je ne connais pas l’heure de naissance ».',
+			time: 'Saisissez son heure de naissance ou cochez « Je ne connais pas l’heure de naissance ».',
 			place: 'Choisissez son lieu de naissance parmi les suggestions.'
 		},
 		and: (a: string, b: string) => `${a} et ${b}`,
@@ -261,12 +261,12 @@ const fr: Messages = {
 		shared: 'Compatibilité partagée',
 		counts: (total: number, harmonious: number, tense: number, conjunctions: number) =>
 			`${count(total, 'aspect', 'aspects')} entre vos deux thèmes : ${count(harmonious, 'harmonieux', 'harmonieux')}, ${count(tense, 'tendu', 'tendus')}, ${count(conjunctions, 'conjonction', 'conjonctions')}.`,
-		closest: (list: string) => `Les plus précis : ${list}.`,
+		closest: (list: string) => `Les plus serrés : ${list}.`,
 		contact: (aLabel: string, aBody: string, aspect: string, bLabel: string, bBody: string) =>
 			`${aBody} (${aLabel}) en ${aspect} avec ${bBody} (${bLabel})`,
-		noContacts: 'Aucun aspect entre ces thèmes dans les orbes.',
+		noContacts: 'Aucun aspect entre ces thèmes dans les orbes retenus.',
 		unknownTime: (label: string) =>
-			`${label} : l’heure de naissance est inconnue, la Lune est donc approximative et l’Ascendant et les maisons sont omis.`,
+			`${label} : l’heure de naissance est inconnue, donc la Lune est approximative ; l’Ascendant et les maisons sont omis.`,
 		timeUnknownCell: 'heure inconnue',
 		askAi: 'Interroger ChatGPT sur notre compatibilité',
 		askAiSub: (topic: string) => `les deux thèmes + prompt prêt à l’emploi : ${topic}`,
@@ -299,7 +299,7 @@ const fr: Messages = {
 			'- Aucun conseil médical, juridique ou financier.',
 			'- Commencez par la vue d’ensemble des deux personnes (Soleil, Lune, Ascendant), puis les aspects les plus marquants entre les thèmes.',
 			'- Citez les contacts précis sur lesquels repose chaque point.',
-			'- Donnez à la fois les forces et les frictions, et la manière de travailler avec les frictions.',
+			'- Présentez à la fois les points forts et les points de friction, et la façon de composer avec ces frictions.',
 			'- Terminez en invitant à poser d’autres questions.'
 		],
 		unknownTime: (who: string) =>
