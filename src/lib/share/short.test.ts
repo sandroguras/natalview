@@ -41,7 +41,7 @@ describe('parseShort', () => {
 	it('accepts a leading #', () => expect(parseShort('#1992-06-03_0740_lisbon-2267057')).toEqual(lisbon));
 	it('accepts a multi-word slug', () => expect(parseShort('1992-06-03_0740_sao-paulo-3448439')?.place).toEqual({ kind: 'id', id: 3448439, slug: 'sao-paulo' }));
 
-	for (const bad of ['', 'eyJ2IjoxLCJkYXRlIjoiMTk5Mi0wNi0wMyIs', '1990-13-40_0740_lisbon-1', '1992-06-03_2575_lisbon-1', '1992-06-03_0740', '1992-06-03_0740_lisbon', '1992-06-03_0740_95,10,UTC', '1992-06-03_0740_10,10,Mars/Olympus', '1992-06-03_0740_lisbon-2267057_wat', '1992-06-03_0740_lisbon-2267057_utc+9999']) {
+	for (const bad of ['', 'eyJ2IjoxLCJkYXRlIjoiMTk5Mi0wNi0wMyIs', '1990-13-40_0740_lisbon-1', '1992-06-03_2575_lisbon-1', '1992-06-03_0740', '1992-06-03_0740_lisbon', '1992-06-03_0740_95,10,UTC', '1992-06-03_0740_10,10,Mars/Olympus', '1992-06-03_0740_lisbon-2267057_wat', '1992-06-03_0740_lisbon-2267057_utc+9999', '##1992-06-03_0740_lisbon-2267057', '%231992-06-03_0740_lisbon-2267057', '1992-06-03_0740_lisbon-2267057#']) {
 		it(`rejects ${JSON.stringify(bad)}`, () => expect(parseShort(bad)).toBeNull());
 	}
 });

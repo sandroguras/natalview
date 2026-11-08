@@ -72,14 +72,25 @@ function parsePlace(s: string): ShortPlace | null {
 	return { kind: 'id', id: Number(city[2]), slug: city[1] };
 }
 
-/** Returns null for anything that is not a complete, valid short link (old long links included). */
-export function parseShort(fragment: string): ShortLink | null {
-	let raw = fragment.replace(/^#/, '');
+/** The fragment without its one optional leading '#', percent-decoded once; null if it does not decode or holds another '#'. */
+function decodeFragment(fragment: string): string | null {
+	let raw: string;
 	try {
-		raw = decodeURIComponent(raw);
+		raw = decodeURIComponent(fragment.replace(/^#/, ''));
 	} catch {
 		return null;
 	}
+	return raw.includes('#') ? null : raw;
+}
+
+/** Returns null for anything that is not a complete, valid short link (old long links included). */
+export function parseShort(fragment: string): ShortLink | null {
+	const raw = decodeFragment(fragment);
+	return raw === null ? null : readShort(raw);
+}
+
+/** Reads one decoded short link. */
+function readShort(raw: string): ShortLink | null {
 	if (raw.includes('~')) return null; // a pair link, read by parsePair
 	const m = raw.match(SHAPE);
 	if (!m || !validDate(m[1])) return null;
@@ -141,16 +152,12 @@ export function encodePair(p: PairLink): string {
 
 /** Returns null unless the fragment is exactly two valid short links around one '~', B without setting tokens. */
 export function parsePair(fragment: string): PairLink | null {
-	let raw = fragment.replace(/^#/, '');
-	try {
-		raw = decodeURIComponent(raw);
-	} catch {
-		return null;
-	}
+	const raw = decodeFragment(fragment);
+	if (raw === null) return null;
 	const sides = raw.split('~');
 	if (sides.length !== 2) return null;
-	const a = parseShort(sides[0]);
-	const b = parseShort(sides[1]);
+	const a = readShort(sides[0]);
+	const b = readShort(sides[1]);
 	if (!a || !b) return null;
 	if (b.settings.zodiac !== LINK_BASE.zodiac || b.settings.houseSystem !== LINK_BASE.houseSystem || b.settings.node !== LINK_BASE.node) {
 		return null;
