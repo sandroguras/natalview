@@ -22,13 +22,14 @@ beforeAll(async () => {
 });
 
 describe('buildPairSvg', () => {
-	it('is 1200 wide and holds the title, the pair, both wheels, both Big Threes, all the tables, settings and footer', () => {
+	it('is 1200 wide and holds the title, both wheels, both people\'s chips and Big Threes, all the tables, settings and footer', () => {
 		const { cross, labels } = build();
-		const { svg, width, height } = buildPairSvg(fx.pairA, fx.pairB, FIX_WHEEL, FIX_WHEEL, cross, labels, LIGHT_COLORS, en, 'en');
+		const { svg, width, height } = buildPairSvg(fx.pairA, fx.pairB, { a: fx.metaA, b: fx.metaB }, FIX_WHEEL, FIX_WHEEL, cross, labels, LIGHT_COLORS, en, 'en');
 		expect(width).toBe(IMAGE_WIDTH);
 		expect(Number.isInteger(height)).toBe(true);
 		expect(svg).toContain(en.pair.imageTitle);
-		expect(svg).toContain(labels.pair);
+		expect(svg).toContain(esc(labels.a));
+		expect(svg).toContain(esc(labels.b));
 		expect(svg.match(/viewBox="0 0 1000 1000"/g)).toHaveLength(2);
 		// The aspects between the charts, every one with its orb, under their title.
 		expect(svg).toContain(en.pair.crossTitle);
@@ -42,37 +43,38 @@ describe('buildPairSvg', () => {
 		expect(svg).not.toContain('%');
 		expect(svg).not.toContain('var(--');
 	});
-	it('prints no birth dates, times or places', () => {
+	it('prints each person\'s date, time and place in the tall picture only, never on Instagram', () => {
 		const { cross, labels } = build();
-		for (const svg of [
-			buildPairSvg(fx.pairA, fx.pairB, FIX_WHEEL, FIX_WHEEL, cross, labels, LIGHT_COLORS, en, 'en').svg,
-			buildPairInstagramSvg(fx.pairA, fx.pairB, FIX_WHEEL, FIX_WHEEL, cross, labels, LIGHT_COLORS, en, 'en').svg
-		]) {
-			for (const s of ['1979', '1992', '14:30', '07:40', 'Kyiv', 'Lisbon']) expect(svg).not.toContain(s);
-		}
+		const tall = buildPairSvg(fx.pairA, fx.pairB, { a: fx.metaA, b: fx.metaB }, FIX_WHEEL, FIX_WHEEL, cross, labels, LIGHT_COLORS, en, 'en').svg;
+		for (const s of ['1979', '1992', '14:30', '07:40', esc(fx.metaA.placeLabel), esc(fx.metaB.placeLabel), 'UTC+03:00', 'UTC+01:00']) expect(tall).toContain(s);
+		// The first person's lines on the left, the second person's on the right (anchored to the end).
+		expect(tall).toMatch(/<text x="20" y="80"[^>]*>[^<]*1979/);
+		expect(tall).toMatch(/<text x="1180" y="80"[^>]*text-anchor="end"[^>]*>[^<]*1992/);
+		const insta = buildPairInstagramSvg(fx.pairA, fx.pairB, FIX_WHEEL, FIX_WHEEL, cross, labels, LIGHT_COLORS, en, 'en').svg;
+		for (const s of ['1979', '1992', '14:30', '07:40', 'Kyiv', 'Lisbon']) expect(insta).not.toContain(s);
 	});
 	it("says 'time unknown' in the Rising cell of a person without a birth time", () => {
 		const { cross, labels } = build('pairBNoTime');
-		const { svg } = buildPairSvg(fx.pairA, fx.pairBNoTime, FIX_WHEEL, FIX_WHEEL, cross, labels, LIGHT_COLORS, en, 'en');
+		const { svg } = buildPairSvg(fx.pairA, fx.pairBNoTime, { a: fx.metaA, b: fx.metaBNoTime }, FIX_WHEEL, FIX_WHEEL, cross, labels, LIGHT_COLORS, en, 'en');
 		expect(svg).toContain(en.pair.timeUnknownCell);
-		const known = buildPairSvg(fx.pairA, fx.pairB, FIX_WHEEL, FIX_WHEEL, build().cross, build().labels, LIGHT_COLORS, en, 'en').svg;
+		const known = buildPairSvg(fx.pairA, fx.pairB, { a: fx.metaA, b: fx.metaB }, FIX_WHEEL, FIX_WHEEL, build().cross, build().labels, LIGHT_COLORS, en, 'en').svg;
 		expect(known).not.toContain(en.pair.timeUnknownCell);
 	});
 	it('says so when the charts make no aspects', () => {
 		const labels = pairLabels(fx.pairA, fx.pairB, en);
-		const { svg } = buildPairSvg(fx.pairA, fx.pairB, FIX_WHEEL, FIX_WHEEL, [], labels, LIGHT_COLORS, en, 'en');
+		const { svg } = buildPairSvg(fx.pairA, fx.pairB, { a: fx.metaA, b: fx.metaB }, FIX_WHEEL, FIX_WHEEL, [], labels, LIGHT_COLORS, en, 'en');
 		expect(svg).toContain(en.pair.noContacts);
 	});
 	it('numbers two people with the same Sun sign', () => {
 		const labels = pairLabels(fx.pairA, fx.pairA, en);
-		const { svg } = buildPairSvg(fx.pairA, fx.pairA, FIX_WHEEL, FIX_WHEEL, [], labels, LIGHT_COLORS, en, 'en');
+		const { svg } = buildPairSvg(fx.pairA, fx.pairA, { a: fx.metaA, b: fx.metaA }, FIX_WHEEL, FIX_WHEEL, [], labels, LIGHT_COLORS, en, 'en');
 		expect(svg).toContain('Leo 1');
 		expect(svg).toContain('Leo 2');
 	});
 	it('uses the Japanese font stack for Japanese', async () => {
 		const ja = (await import('$lib/i18n/messages/ja')).default;
 		const { cross } = build();
-		const { svg } = buildPairSvg(fx.pairA, fx.pairB, FIX_WHEEL, FIX_WHEEL, cross, pairLabels(fx.pairA, fx.pairB, ja), LIGHT_COLORS, ja, 'ja');
+		const { svg } = buildPairSvg(fx.pairA, fx.pairB, { a: fx.metaA, b: fx.metaB }, FIX_WHEEL, FIX_WHEEL, cross, pairLabels(fx.pairA, fx.pairB, ja), LIGHT_COLORS, ja, 'ja');
 		expect(svg).toContain('Hiragino Sans');
 	});
 	it('keeps every line inside the sheet in en, de and ru, on both pictures', async () => {
@@ -80,8 +82,11 @@ describe('buildPairSvg', () => {
 		for (const code of ['en', 'de', 'ru'] as const) {
 			const msg = (await import(`$lib/i18n/messages/${code}.ts`)).default;
 			const labels = pairLabels(fx.pairA, fx.pairB, msg);
-			for (const build of [buildPairSvg, buildPairInstagramSvg]) {
-				const { svg, width } = build(fx.pairA, fx.pairB, FIX_WHEEL, FIX_WHEEL, cross, labels, LIGHT_COLORS, msg, code);
+			const pictures = [
+				buildPairSvg(fx.pairA, fx.pairB, { a: fx.metaA, b: fx.metaB }, FIX_WHEEL, FIX_WHEEL, cross, labels, LIGHT_COLORS, msg, code),
+				buildPairInstagramSvg(fx.pairA, fx.pairB, FIX_WHEEL, FIX_WHEEL, cross, labels, LIGHT_COLORS, msg, code)
+			];
+			for (const { svg, width } of pictures) {
 				for (const t of svg.matchAll(/<text x="([\d.]+)"([^>]*)>(.*?)<\/text>/g)) {
 					const size = Number(/font-size="([\d.]+)"/.exec(t[2])![1]);
 					const serif = t[2].includes('Cormorant');
@@ -98,7 +103,7 @@ describe('buildPairSvg', () => {
 	});
 	it('matches the English fixture', () => {
 		const { cross, labels } = build();
-		expect(buildPairSvg(fx.pairA, fx.pairB, FIX_WHEEL, FIX_WHEEL, cross, labels, LIGHT_COLORS, en, 'en').svg).toBe(fixture('pair-image.en.svg'));
+		expect(buildPairSvg(fx.pairA, fx.pairB, { a: fx.metaA, b: fx.metaB }, FIX_WHEEL, FIX_WHEEL, cross, labels, LIGHT_COLORS, en, 'en').svg).toBe(fixture('pair-image.en.svg'));
 	});
 });
 

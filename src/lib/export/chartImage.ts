@@ -85,7 +85,8 @@ export function placeWheel(markup: string, colors: ThemeColors, x: number, y: nu
 		.replace(/<svg\b[^>]*>/, `<svg x="${x}" y="${y}" width="${size}" height="${size}" viewBox="0 0 1000 1000" overflow="visible">`);
 }
 
-function humanDate(meta: ExportMeta, msg: Messages, locale: Locale): string {
+/** The birth date in words, the time with its UTC offset, or "time unknown". */
+export function humanDate(meta: ExportMeta, msg: Messages, locale: Locale): string {
 	const date = dateEcho(meta.date, LOCALE_INFO[locale].intl);
 	return meta.time ? `${date}, ${meta.time} (${formatOffsetSeconds(meta.offsetSeconds)})` : `${date}, ${msg.image.timeUnknown}`;
 }

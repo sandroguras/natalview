@@ -2,7 +2,9 @@
  * The pair picture: two wheels side by side, both people's Big Three, then everything the page's tables hold: the
  * aspects between the charts, and each person's chart data (positions, aspect staircase, elements), in the single
  * picture's light style. A tall sheet: it opens in full where it is shared, and an AI gets it all on one page.
- * No dates, times or places and no score: the picture goes to feeds, and a second person's birth data is theirs.
+ * Like the single picture, its header sits in the wheels' empty top corners: the title, the first person's date,
+ * time and place and the settings over the left wheel, the second person's date, time and place over the right.
+ * (The owner chose to show both on 2026-11-08; the Instagram picture still carries no birth data.) No score.
  * Built as SVG strings like chartImage.ts, which also rasterises them.
  */
 import { formatOrb } from '$lib/astro/format';
@@ -12,7 +14,7 @@ import type { Chart } from '$lib/astro/types';
 import type { Locale, Messages } from '$lib/i18n';
 import type { PairLabels } from '$lib/content/pair';
 import type { ExportMeta } from './aiText';
-import { INSTAGRAM_SIZE, IMAGE_WIDTH, chartTable, esc, fitText, fontStacks, placeWheel, settingsParts, text, textWidth, type ThemeColors } from './chartImage';
+import { INSTAGRAM_SIZE, IMAGE_WIDTH, chartTable, esc, fitText, fontStacks, humanDate, placeWheel, settingsParts, text, textWidth, type ThemeColors } from './chartImage';
 
 /** The two people's quiet chip colours in the light picture; the ink (#1c1814) on either is far above 4.5:1. */
 export const PAIR_CHIP_A = '#f1dccb';
@@ -167,6 +169,7 @@ const wrap = (W: number, H: number, bg: string, SYMBOLS: string, parts: string[]
 export function buildPairSvg(
 	a: Chart,
 	b: Chart,
+	metas: { a: ExportMeta; b: ExportMeta },
 	wheelA: string,
 	wheelB: string,
 	cross: CrossAspect[],
@@ -182,15 +185,39 @@ export function buildPairSvg(
 	const c = (k: string) => colors[k] ?? '#888';
 	const parts: string[] = [];
 
-	// Header, top-left like the single picture: title, then the pair by Sun signs.
-	parts.push(text(pad, 50, esc(fitText(m.pair.imageTitle, W - pad * 2, 34, true)), `font-family="${SERIF}" font-size="34" fill="${c('ink')}"`));
-	parts.push(text(pad, 90, esc(fitText(labels.pair, W - pad * 2, 28, true)), `font-family="${SERIF}" font-size="28" fill="${c('dim')}"`));
-
 	// Two wheels at equal size: 556 px leaves the axis degrees (about 1.75% of the size beyond the box) 40 px apart.
+	// Low enough that each top corner holds its person's lines, as in the single picture.
 	const wheel = 556;
-	const wheelTop = 120;
+	const wheelTop = 140;
 	const xA = 24;
 	const xB = W - 24 - wheel;
+
+	// The header in the wheels' empty top corners. Not the circles themselves but the axis degrees written just
+	// outside them (to about 52.5% of the size from the centre) limit each line; above the circles each side
+	// has half the sheet. A line shrinks down to 13 px before it is cut with an ellipsis.
+	const R = wheel * 0.525;
+	const ringTop = wheelTop + wheel / 2 - R;
+	const half = (y: number) => {
+		const d = Math.max(0, y - ringTop);
+		return Math.sqrt(Math.max(0, 2 * R * d - d * d));
+	};
+	const room = (y: number, side: 'left' | 'right') => {
+		if (y <= ringTop) return W / 2 - pad - 20;
+		return side === 'left' ? xA + wheel / 2 - half(y) - pad - 12 : W - pad - (xB + wheel / 2 + half(y)) - 12;
+	};
+	const corner = (body: string, y: number, size: number, attrs: string, side: 'left' | 'right', serif = false) => {
+		const max = room(y + size * 0.3, side);
+		let s = size;
+		while (s > 13 && textWidth(body, s, serif) > max) s--;
+		const x = side === 'left' ? pad : W - pad;
+		parts.push(text(x, y, esc(fitText(body, max, s, serif)), `${attrs} font-size="${s}"${side === 'right' ? ' text-anchor="end"' : ''}`));
+	};
+	corner(m.pair.imageTitle, 50, 34, `font-family="${SERIF}" fill="${c('ink')}"`, 'left', true);
+	corner(humanDate(metas.a, m, locale), 80, 16, `font-family="${SANS}" fill="${c('dim')}"`, 'left');
+	corner(metas.a.placeLabel, 102, 15, `font-family="${SANS}" fill="${c('dim')}"`, 'left');
+	settingsParts(a, m).forEach((t, i) => corner(t, 130 + i * 20, 14, `font-family="${SANS}" fill="${c('faint')}"`, 'left'));
+	corner(humanDate(metas.b, m, locale), 80, 16, `font-family="${SANS}" fill="${c('dim')}"`, 'right');
+	corner(metas.b.placeLabel, 102, 15, `font-family="${SANS}" fill="${c('dim')}"`, 'right');
 	parts.push(placeWheel(wheelA, colors, xA, wheelTop, wheel));
 	parts.push(placeWheel(wheelB, colors, xB, wheelTop, wheel));
 
@@ -216,7 +243,7 @@ export function buildPairSvg(
 	const tableB = chartTable(b, { top: tableA.bottom + 110, title: m.pair.chartDataOf(labels.b), W, pad }, colors, m, locale);
 	parts.push(tableB.markup);
 
-	// Settings and footer.
+	// Settings (both charts share them) and footer.
 	const settings = settingsParts(a, m).join('  ·  ');
 	const footTop = tableB.bottom + 52;
 	// Whole pixels: the tables are scaled to the width, so their rows end on fractions.
