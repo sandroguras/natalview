@@ -42,7 +42,7 @@ export function buildTableModel(chart: Chart, names: Record<BodyId, string>): Ta
 }
 
 /**
- * A quick build of `rows` rows in `ms`, used by the pair's person tables: the rows land top to bottom, each row's
+ * A quick build of `rows` rows in `ms`, used by every chart table (the single chart's and the pair's): the rows land top to bottom, each row's
  * aspect cells pop with it and the elements grid fills as they land, so the table moves as one wave instead of
  * rows first, then the elements, then the aspects. Its clock starts at 0 when the table is shown.
  */
@@ -83,5 +83,5 @@ export const quickCssScale = (ms: number) => Math.min(1, ms / 2000);
 /** When a quick build is fully at rest: the last row's flare (1.3 s at scale 1) has faded too. */
 export const quickSettleMs = (ms: number) => ms + 1300 * quickCssScale(ms);
 
-/** How long a person's table in the pair view takes to build, in ms (the owner picked 600 on the phone). */
-export const PAIR_TABLE_MS = 600;
+/** How long a chart table takes to build once it scrolls into view, in ms (the owner picked 600 on the phone). */
+export const TABLE_BUILD_MS = 600;

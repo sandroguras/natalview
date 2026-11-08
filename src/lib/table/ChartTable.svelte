@@ -4,19 +4,19 @@
 	import { i18n } from '$lib/i18n/locale.svelte';
 	import type { Chart } from '$lib/astro/types';
 	import { placementText } from '$lib/content/placements';
-	import { aspectWindow, easeOut, progress } from '$lib/wheel/timeline';
+	import { easeOut, progress } from '$lib/wheel/timeline';
 	import ElementsGrid from './ElementsGrid.svelte';
 	import { buildTableModel, quickCellAt, quickCssScale, rowPhase, rowWindow, type QuickPace } from './tableModel';
 
 	/**
+	 * `t`: ms since the table scrolled into view (Infinity: complete). The whole table builds in `buildMs` as one
+	 * wave: rows top to bottom, each row's aspect cells with it, the elements as rows land.
 	 * `still`: shown complete with no entrance animations (a table seen before, shown again).
-	 * `buildMs`: build the whole table in this many ms as one wave (the pair's person tables; `t` then counts from
-	 * 0); without it the table follows the single chart's timeline, in step with the wheel.
 	 */
-	let { chart, t, still = false, buildMs }: { chart: Chart; t: number; still?: boolean; buildMs?: number } = $props();
-	const pace = $derived<QuickPace | undefined>(buildMs ? { rows: chart.points.length, ms: buildMs } : undefined);
-	// The CSS entrance effects (row flare, cell spark, glyph pop) shorten with a quick build so none outlasts it.
-	const k = $derived(buildMs ? quickCssScale(buildMs) : 1);
+	let { chart, t, still = false, buildMs }: { chart: Chart; t: number; still?: boolean; buildMs: number } = $props();
+	const pace = $derived<QuickPace>({ rows: chart.points.length, ms: buildMs });
+	// The CSS entrance effects (row flare, cell spark, glyph pop) shorten with the build so none outlasts it.
+	const k = $derived(quickCssScale(buildMs));
 
 	const m = $derived(i18n.m);
 	const rows = $derived(buildTableModel(chart, m.bodies));
@@ -50,20 +50,8 @@
 		tip = null;
 	}
 
-	// Aspect cells pop in one after another, starting with the first aspect line on the wheel.
-	const cellOrder = $derived.by(() => {
-		const order = new Map<string, number>();
-		let k = 0;
-		rows.forEach((r, i) => r.cells.forEach((c, j) => c.kind === 'aspect' && order.set(`${i}-${j}`, k++)));
-		return { order, count: k };
-	});
-	const cellsStart = $derived(aspectWindow(0, chart.aspects.length, chart.points.length).start);
-	const cellOn = (i: number, j: number) => {
-		if (t === Infinity) return true;
-		if (pace) return t > quickCellAt(i, pace);
-		const k = cellOrder.order.get(`${i}-${j}`) ?? 0;
-		return t > cellsStart + k * (1000 / Math.max(1, cellOrder.count));
-	};
+	// A row's aspect cells pop while that row lands.
+	const cellOn = (i: number) => t === Infinity || t > quickCellAt(i, pace);
 
 	function liveLon(i: number): number {
 		const p = chart.points[i];
@@ -109,7 +97,7 @@
 						{#if c.kind === 'diagonal'}
 							<td class="a diag" class:first-col={j === 0} class:sym={!BODY_GLYPHS[r.id].isText} class:txt={BODY_GLYPHS[r.id].isText}>{BODY_GLYPHS[r.id].glyph}</td>
 						{:else if c.kind === 'aspect'}
-							<td class="a {ASPECT_TONE[c.type]}" class:first-col={j === 0} class:tight={c.tight} class:wide={c.wide} class:on={cellOn(i, j)} title={m.table.aspectTitle(m.aspects[c.type], c.orb.toFixed(1), c.applying)}>
+							<td class="a {ASPECT_TONE[c.type]}" class:first-col={j === 0} class:tight={c.tight} class:wide={c.wide} class:on={cellOn(i)} title={m.table.aspectTitle(m.aspects[c.type], c.orb.toFixed(1), c.applying)}>
 								<span class="mark"><span class="ag sym">{ASPECT_GLYPHS[c.type]}</span><span class="orb">{Math.round(c.orb)}<br />{c.applying ? m.table.applyingShort : m.table.separatingShort}</span></span>
 							</td>
 						{:else}
