@@ -20,6 +20,23 @@
 
 	// The time field reads value.time directly so a form filled from a share link shows the right time.
 	let remembered = $state('12:00');
+
+	/**
+	 * The time field's clock is drawn by us, like the date field's calendar: Chrome draws its own icon there,
+	 * Safari and Firefox none, so the two fields looked different by browser. The clock lets taps through to the
+	 * field (iOS opens its time wheel only for a tap on the input itself); a click on it elsewhere opens the
+	 * browser's time picker where there is one.
+	 */
+	const CLOCK_HIT = 28; // px from the right edge: the clock's area
+	function clockClick(e: MouseEvent & { currentTarget: HTMLInputElement }) {
+		const r = e.currentTarget.getBoundingClientRect();
+		if (r.right - e.clientX > CLOCK_HIT) return;
+		try {
+			e.currentTarget.showPicker();
+		} catch {
+			// No picker for time fields here (desktop Safari, older browsers): the click just focuses the field.
+		}
+	}
 	let editingOffset = $state(false);
 	// Set on the client: the page is prerendered, so the build date must not become the limit.
 	let today = $state('2399-12-31');
@@ -81,14 +98,18 @@
 		<DateField idSuffix={sx} bind:value={value.date} onchange={() => { value.overlap = undefined; value.offsetOverrideMinutes = undefined; }} />
 		<div class="field">
 			<label for="time{sx}">{msg.form.time}</label>
-			<input
-				id="time{sx}"
-				class="time-input"
-				type="time"
-				disabled={value.time === null}
-				value={value.time ?? remembered}
-				oninput={(e) => { value.time = e.currentTarget.value; value.overlap = undefined; }}
-			/>
+			<div class="time-box">
+				<input
+					id="time{sx}"
+					class="time-input"
+					type="time"
+					disabled={value.time === null}
+					value={value.time ?? remembered}
+					oninput={(e) => { value.time = e.currentTarget.value; value.overlap = undefined; }}
+					onclick={clockClick}
+				/>
+				<svg class="clock" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></svg>
+			</div>
 		</div>
 	</div>
 	{#if future}<p class="note err" role="alert">{msg.form.future}</p>{/if}
@@ -206,7 +227,12 @@
 	input:focus, select:focus { border-color: var(--metal); }
 	input:disabled { opacity: 0.4; }
 	/* The native time field is taller than a text field (clock icon); pin it to the date field's height. */
-	.time-input { box-sizing: border-box; height: 2.375rem; }
+	.time-input { box-sizing: border-box; height: 2.375rem; padding-right: 2rem; cursor: text; }
+	/* Our own clock instead of the browser's (Chrome only draws one): same size and place as the date's calendar. */
+	.time-input::-webkit-calendar-picker-indicator { display: none; }
+	.time-box { position: relative; }
+	.clock { position: absolute; right: 0.3125rem; top: 50%; transform: translateY(-50%); width: 1.125rem; height: 1.125rem; fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+	.time-input:disabled + .clock { opacity: 0.4; }
 	.check { display: flex; align-items: center; gap: 0.5rem; text-transform: none; letter-spacing: 0; font: 400 0.8125rem var(--sans); color: var(--dim); margin: 0; }
 	.when { align-items: start; }
 	.when .field { margin-bottom: 0.25rem; }
@@ -242,7 +268,7 @@
 	/* Touch: 44px targets and 16px text in fields (iOS zooms into smaller ones). */
 	@media (pointer: coarse) {
 		input, select { font-size: 1rem; min-height: 2.75rem; }
-		.time-input { height: 2.75rem; }
+		.time-input { height: 2.75rem; padding-right: 2.75rem; }
 		.offset-row input, .save { height: 2.75rem; }
 		.save { padding: 0 1.25rem; font-size: 0.875rem; }
 		.check { min-height: 2.75rem; font-size: 0.875rem; gap: 0.625rem; }
