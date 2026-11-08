@@ -1,34 +1,50 @@
-# project-webway
+# Natal
 
-A free natal chart site: enter a birth date, time and place, get an accurate chart in seconds, then read it on the site or hand it to your own AI.
+A free natal chart site: enter a birth date, time and place, get an accurate chart in seconds, then read it on the site, hand it to your own AI, or compare it with someone else's.
 
-> Status: first launch built. Live at https://project-webway.vercel.app.
+Live at https://project-webway.vercel.app, in 13 languages.
 
-## The idea
+## Principles
 
-- **Free, no signup.** The chart is calculated in the browser. Birth data is not sent to or stored on a server.
-- **Made for AI.** One click copies the chart plus a ready-made prompt for ChatGPT, Claude or any other chat. People already paste their charts into AI chats; we make that step instant.
-- **Read it here, for $3.** For people who don't want to use their own AI: a deep reading made on the site, with the year ahead and compatibility. One-time payment, no subscription.
-- **Tip jar.** For people who just want to support the project.
-- **Share a link.** A friend opens your chart. Comparing two charts comes in the next round.
+- **Free, no signup.** Everything is calculated in the browser. Birth data is never sent to or stored on a server.
+- **Made for AI.** One click copies the chart plus a ready-made prompt for ChatGPT, Claude or any other chat.
+- **Accurate.** Swiss Ephemeris, checked in the tests against NASA JPL Horizons, Astronomy Engine and Astro.com charts.
+- **Open source.** AGPL-3.0, as Swiss Ephemeris requires.
 
-## Decisions so far
+## What the site does
 
-| Topic | Decision |
-|---|---|
-| Calculation engine | [Swiss Ephemeris](https://www.astro.com/swisseph/) (WebAssembly build in the browser) |
-| License | AGPL-3.0, required by Swiss Ephemeris; the whole site is open source |
-| First launch | No real payments yet: the $3 button only measures interest |
-| Language | English first; the first audience comes from Reddit |
-| Look | Astrolabe-style wheel with a light and a dark theme, chosen by the visitor |
-| Chart data | Full chart as on Astro-Seek: positions, houses, retrograde marks, Node, Lilith, Chiron, Fortune, Vertex, ASC/MC, aspect grid with orbs and applying/separating, elements and modes |
-| Privacy | No real birth data in this repository, including tests and fixtures |
+**The chart**
+- Astrolabe-style wheel that builds itself in a short animation, light and dark theme.
+- Full data table: planets, Node, Lilith, Chiron, Fortune, Vertex, ASC and MC, houses, retrograde marks, aspects with orbs (applying or separating), elements and modes. Tap a planet for a short meaning.
+- Settings: tropical or sidereal (Lahiri) zodiac, seven house systems, mean or true node.
+- Unknown birth time: the chart is still cast, without houses and Ascendant.
+- Births from 1800 to 2399, with historical time zones, daylight-saving gaps and overlaps.
+- Places from GeoNames (towns of 1,000+ people, with former names), or coordinates by hand.
 
-## Mockup
+**For AI**
+- "Ask ChatGPT" copies the chart and a prompt with a chosen focus: personality, love, work or the year ahead.
+- The same text can be copied or downloaded as a `.txt` file. The prompt follows the page's language; the chart data stays in English.
 
-[`mockups/natal-chart.html`](mockups/natal-chart.html) is a single self-contained HTML file. Open it in a browser and press **Cast my chart** to see the animation: the rings spin into place, the houses and planets appear, aspect lines are drawn, and the table below fills in as each planet lands.
+**Compatibility**
+- Add a second person to see both wheels, the aspects between the two charts, a short summary and both people's tables.
 
-All chart data in the mockup is made up. It contains no real calculation.
+**Sharing**
+- A link opens the same chart or pair. Birth data sits after the `#`, so it never reaches the server or analytics.
+- Pictures: a tall PNG with the wheel and the table, a 4:5 picture for Instagram, and a tall sheet for a pair. Telegram and WhatsApp get a pair as four pages, since they shrink tall pictures.
+- On phones the system share menu opens; on a computer the picture is copied and the network's post page opens.
+
+**Languages**
+
+English, Russian, Ukrainian, Polish, Romanian, German, French, Italian, Spanish, Portuguese, Turkish, Chinese and Japanese. Each has its own address (`/ru/`, `/ja/` and so on). The translations have not yet been checked by native speakers.
+
+**Not yet**
+- The "Deep reading, year ahead" button ($3) only measures interest: nothing is charged.
+- No tip jar and no custom domain yet.
+
+## Privacy rules for this repository
+
+- No real birth data anywhere in the repository, including tests and fixtures.
+- Analytics (Vercel Web Analytics) gets event names, settings and the page language only. `src/lib/analytics.ts` drops anything that looks like a date or time and cuts the `#` part off every URL.
 
 ## Develop
 
@@ -37,22 +53,41 @@ Requires Node 24 (see `.tool-versions`).
 ```bash
 npm install
 npm run dev        # http://localhost:5173
-npm test           # unit tests, including checks against NASA JPL Horizons and Astronomy Engine
+npm test           # unit tests, including checks against JPL Horizons, Astronomy Engine and Astro.com
 npm run check      # type check
 npm run build      # static site in build/
 ```
 
-- `npm run build:places` rebuilds the city data in `static/data/places/` from GeoNames (downloads about 220 MB into `.cache/`). The result is committed.
-- `scripts/fetch-horizons.mjs` refreshes the JPL Horizons test fixtures.
-- Reference charts from Astro.com go in `tests/reference/charts.json`; see `docs/reference-charts-to-collect.md`.
+- `npm run build:places` rebuilds the city data in `static/data/places/` from GeoNames (downloads about 220 MB into `.cache/`). The result is committed. `npm run check:places` checks its size.
+- `scripts/fetch-horizons.mjs` refreshes the JPL Horizons test fixtures in `tests/fixtures/`.
+- Reference charts from Astro.com are in `tests/reference/`.
 
-## Deploy
+Where things live in `src/lib/`:
 
-The site is a static build on Vercel (project `project-webway`, team `sandroguras`):
+| Folder | What |
+|---|---|
+| `astro/` | Chart calculation on top of Swiss Ephemeris |
+| `time/`, `places/` | Time zones and the city search |
+| `form/` | Birth data form and settings |
+| `wheel/`, `sky/` | The wheel and the background sky |
+| `table/` | Chart and pair data tables |
+| `result/` | The result page: actions, AI block, pair view |
+| `export/`, `share/` | Pictures, text for AI, links and sharing |
+| `content/` | Short meanings of placements and the pair summary |
+| `i18n/` | Languages: `messages/<lang>.ts` and `content/texts/<lang>.json` |
 
-```bash
-vercel deploy --prod --scope sandroguras
-```
+## Workflow and deploy
+
+- Every change goes on its own branch with a pull request into `main`.
+- A test version of a branch: `vercel deploy --scope sandroguras` (preview link, not production).
+- A push to `main` runs the tests and deploys production through GitHub Actions (`.github/workflows/deploy.yml`). Don't run `vercel deploy --prod` by hand.
+
+## Docs
+
+- `docs/superpowers/specs/`: designs of each feature (first launch, languages, share pictures, compatibility).
+- `docs/superpowers/plans/`: the implementation plans that went with them.
+- `docs/backlog.md`: noted and postponed items (in Russian).
+- `docs/known-timezone-differences.md`: where our time zones differ from Astro.com and why.
 
 ## License
 
