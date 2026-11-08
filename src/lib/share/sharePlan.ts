@@ -49,12 +49,15 @@ export const shareMode = (env: ShareEnv): ShareMode => (env.fileSheet && env.tou
 /**
  * What one icon does with this picture format on this device. On a phone every network opens the system sheet
  * (the menu says so) with the picture and the chart link. Instagram always gets the 4:5 picture and never the
- * link: posts there take no links, and given one it may share the link instead of the picture. On a computer the
- * picture goes to the clipboard and the network opens with the link already in the post.
+ * link: posts there take no links, and given one it may share the link instead of the picture. Reddit gets the
+ * picture alone too: given text with it, its iOS app makes a text post of the file's path and the link and drops
+ * the picture. On a computer the picture goes to the clipboard and the network opens with the link already in
+ * the post.
  */
 export function planShare(target: ShareTarget, format: Format, mode: ShareMode, url: string): ShareAction {
 	const picture: Format = target === 'instagram' ? 'instagram' : format;
-	if (mode === 'sheet' || target === 'other') return { kind: 'sheet', picture, link: target === 'instagram' ? null : url };
+	const pictureOnly = target === 'instagram' || target === 'reddit';
+	if (mode === 'sheet' || target === 'other') return { kind: 'sheet', picture, link: pictureOnly ? null : url };
 	if (target === 'instagram') return { kind: 'download', picture, open: DESKTOP_PAGES.instagram };
 	return { kind: 'paste', picture, open: postPage(target, url) };
 }

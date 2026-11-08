@@ -19,13 +19,17 @@ describe('shareMode', () => {
 });
 
 describe('planShare on a phone', () => {
-	it('every network gets the picture and the chart link through the system sheet', () => {
-		for (const t of ['telegram', 'whatsapp', 'reddit', 'x', 'facebook', 'threads', 'other'] as const)
+	it('every network but Reddit gets the picture and the chart link through the system sheet', () => {
+		for (const t of ['telegram', 'whatsapp', 'x', 'facebook', 'threads', 'other'] as const)
 			expect(planShare(t, 'tall', 'sheet', URL_)).toEqual({ kind: 'sheet', picture: 'tall', link: URL_ });
 		expect(planShare('telegram', 'instagram', 'sheet', URL_)).toMatchObject({ picture: 'instagram' });
 	});
 	it('Instagram always gets the 4:5 picture and no link (it would drop it, or post the link instead)', () => {
 		expect(planShare('instagram', 'tall', 'sheet', URL_)).toEqual({ kind: 'sheet', picture: 'instagram', link: null });
+	});
+	it("Reddit gets the picture alone: given text too, its iOS app posts the file's path and the link instead of the picture", () => {
+		expect(planShare('reddit', 'tall', 'sheet', URL_)).toEqual({ kind: 'sheet', picture: 'tall', link: null });
+		expect(planShare('reddit', 'instagram', 'sheet', URL_)).toEqual({ kind: 'sheet', picture: 'instagram', link: null });
 	});
 });
 
