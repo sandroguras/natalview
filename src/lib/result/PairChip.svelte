@@ -11,5 +11,7 @@
 	.chip { display: inline-flex; align-items: center; gap: 0.3125rem; max-width: 100%; padding: 0.125rem 0.625rem; border-radius: 999px; font: 500 0.8125rem/1.35 var(--sans); color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 	.chip.a { background: var(--chip-a); border: 1px solid color-mix(in srgb, var(--chip-a) 65%, var(--ink)); }
 	.chip.b { background: var(--chip-b); border: 1px solid color-mix(in srgb, var(--chip-b) 65%, var(--ink)); }
-	.sym { font-size: 0.9375rem; line-height: 1; }
+	/* Sign glyphs draw high in the symbol fonts (Apple Symbols: about 0.07em above the letters' middle, measured
+	   across all twelve signs), so each is nudged down to sit level with the label. */
+	.sym { font-size: 0.9375rem; line-height: 1; position: relative; top: 0.08em; }
 </style>
