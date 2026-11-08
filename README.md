@@ -38,9 +38,12 @@ Live at https://project-webway.vercel.app, in 13 languages.
 
 English, Russian, Ukrainian, Polish, Romanian, German, French, Italian, Spanish, Portuguese, Turkish, Chinese and Japanese. Each has its own address (`/ru/`, `/ja/` and so on). The translations have not yet been checked by native speakers.
 
+**Support**
+- A "Buy me a coffee" link in the footer and the Deep reading dialog: [buymeacoffee.com/sandroguras](https://buymeacoffee.com/sandroguras).
+
 **Not yet**
 - The "Deep reading, year ahead" button ($3) only measures interest: nothing is charged.
-- No tip jar and no custom domain yet.
+- No custom domain yet.
 
 ## Privacy rules for this repository
 
