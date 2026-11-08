@@ -16,7 +16,8 @@ export type CastResult =
 
 /**
  * A filled-in birth form as a chart, with what the exports and the share link need. Synchronous: the ephemeris
- * must already be loaded. Used for the second person, cast with the first chart's settings (`settings`).
+ * must already be loaded. Used for both people: the first with its own form's settings, the second with the first
+ * chart's (`settings`).
  */
 export function castForm(form: BirthFormValue, settings: ChartSettings): CastResult {
 	const p = form.place;
