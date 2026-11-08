@@ -62,7 +62,10 @@
 	let tableT = $state(0);
 	let tableSeen = $state(false);
 	let tableRaf = 0;
-	/** A chart opened from a share link is shown complete at once: no build animation for the wheel or table. */
+	/**
+	 * A chart opened from a share link (or carried over a language switch) shows its wheel complete at once. Its
+	 * table still builds when it scrolls into view, as the pair's person tables do.
+	 */
 	let instant = $state(false);
 
 	// Compatibility: the second person's form, then the pair. The first chart stays `chart`, `meta`, `share`.
@@ -101,7 +104,7 @@
 
 	function startTable() {
 		cancelAnimationFrame(tableRaf);
-		if (!chart || reduced || instant) {
+		if (!chart || reduced) {
 			tableT = Infinity;
 			return;
 		}
@@ -242,7 +245,8 @@
 		// A chart cast from the form is the visitor's own: the address must stop pointing at a shared one,
 		// or a reload would bring that back.
 		if (!instant && location.hash) history.replaceState(null, '', location.pathname + location.search);
-		tableT = instant ? Infinity : 0;
+		// Rows wait unseen until the table scrolls into view, for a linked chart too.
+		tableT = 0;
 		await tick();
 
 		const settings = { ...form.settings };
