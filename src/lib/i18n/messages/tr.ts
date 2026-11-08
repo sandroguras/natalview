@@ -1,9 +1,9 @@
 import type { Messages } from '../index';
 
-/** Key paths that are rightly identical to English in this language (e.g. a planet name). */
 /** Long texts checked on a 375 px phone screen (fit on one line). */
 export const checkedOnPhone: string[] = ['buttons.copyLink'];
 
+/** Key paths that are rightly identical to English in this language (e.g. a planet name). */
 export const sameAsEnglish: string[] = ['pair.numbered', 'pair.orb', 'bodies.mars', 'bodies.lilith', 'bodies.vertex'];
 
 const tr: Messages = {
@@ -48,7 +48,7 @@ const tr: Messages = {
 		offsetDst: 'yaz saati',
 		pre1970: '1970 öncesi doğumlarda UTC farkını kontrol et',
 		lmtNote: 'Standart saat dilimlerinden önce saatler güneşe göre ayarlanırdı. Bu yer için yerel ortalama saati kullanıyoruz.',
-		limitedTesting: 'Bu yıl sınırlı olarak test edildi. Konumlar yine de doğru olmalı.',
+		limitedTesting: 'Bu yıl için az sayıda test yapıldı. Konumlar yine de doğru olmalı.',
 		overlap: (tz: string) => `Saatler geri alındığı için bu saat ${tz} saat diliminde iki kez yaşandı. Hangisi?`,
 		overlapFirst: (offset: string) => `Birincisi (${offset})`,
 		overlapSecond: (offset: string) => `İkincisi (${offset})`,
@@ -64,7 +64,7 @@ const tr: Messages = {
 			placidus: 'Placidus', 'whole-sign': 'Tam Burç', koch: 'Koch', equal: 'Eşit',
 			porphyry: 'Porphyry', regiomontanus: 'Regiomontanus', campanus: 'Campanus'
 		},
-		node: 'Ay düğümü',
+		node: 'Ay Düğümü',
 		meanNode: 'Ortalama düğüm',
 		trueNode: 'Gerçek düğüm',
 		cast: 'Haritamı çıkar',
@@ -105,8 +105,8 @@ const tr: Messages = {
 		sharedChart: 'Paylaşılan harita',
 		mismatch: 'Bu hesaplamada bir tuhaflık var gibi görünüyor',
 		polarHouses: 'Ekvatordan bu kadar uzakta Placidus tanımlı değil, bu yüzden Porphyry evleri gösteriliyor.',
-		unknownTime: 'Doğum saati bilinmiyor: Ay 7°’ye kadar sapabilir; evler ve yükselen gizlendi.',
-		readingFocus: 'Yorumun odağı',
+		unknownTime: 'Doğum saati bilinmiyor: Ay 7°’ye kadar sapabilir; evler ve Yükselen gizlendi.',
+		readingFocus: 'Yorum odağı',
 		imageError: 'Görsel oluşturulamadı. Bunun yerine metin dosyasını dene.'
 	},
 	buttons: {
@@ -121,7 +121,7 @@ const tr: Messages = {
 		share: 'Paylaş',
 		copyLink: 'Bağlantıyı kopyala',
 		copied: 'Kopyalandı',
-		deep: 'Derin yorum, gelecek yıl',
+		deep: 'Detaylı yorum, önümüzdeki yıl',
 		makeOwn: 'Kendi haritanı çıkar',
 		editDetails: 'Bilgileri düzenle',
 		gotIt: 'Anladım'
@@ -137,7 +137,7 @@ const tr: Messages = {
 		moreApps: 'Diğer uygulamalar',
 		privacy: 'Bağlantıya sahip olan herkes bu doğum bilgilerini görür.',
 		saved: 'Görsel kaydedildi',
-		savedDrop: 'Görsel kaydedildi. Gönderine sürükle',
+		savedDrop: 'Görsel kaydedildi. Gönderine ekle',
 		pasteNote: (keys: string) => `Görsel kopyalandı. Gönderide ${keys} tuşlarına bas`,
 		sheetHint: 'Telefonun paylaşım menüsü açılır: uygulamayı orada seç',
 		desktopHint: (keys: string) => `Görsel kopyalanır: gönderide ${keys} tuşlarına bas`,
@@ -147,15 +147,15 @@ const tr: Messages = {
 		downloadImage: 'Görseli indir',
 		nativeTitle: 'Doğum haritam',
 		/** The tick that shares and downloads pictures without the link and the birth data. */
-		incognito: 'Gizli',
+		incognito: 'Gizli mod',
 		incognitoHint: 'Bağlantı, doğum tarihi, saati ve yeri olmadan',
 		/** Over "Copy link" while incognito is on. */
 		incognitoOn: 'Gizli mod açık'
 	},
 	deep: {
-		title: 'Derin yorum',
+		title: 'Detaylı yorum',
 		body: 'Çok yakında. İnsanların bunu isteyip istemediğine bakıyoruz. Senden hiçbir ücret alınmadı.',
-		hint: 'Bu arada “ChatGPT’ye sor”, kendi yapay zekâna eksiksiz bir yorum için gereken her şeyi verir.'
+		hint: 'O zamana kadar “ChatGPT’ye sor”, kendi yapay zekâna eksiksiz bir yorum için gereken her şeyi verir.'
 	},
 	headings: {
 		chartData: 'Harita verileri',
@@ -164,13 +164,13 @@ const tr: Messages = {
 	table: {
 		calculating: 'hesaplanıyor…',
 		counts: (points: number, aspects: number) => `${points} nokta · ${aspects} açı`,
-		hint: 'Kısa bir anlam için bir gezegenin adına dokun.',
+		hint: 'Kısa anlamını görmek için bir gezegenin adına dokun.',
 		inSign: (body: string, sign: string) => `${body} ${sign} burcunda`,
 		aspectTitle: (aspect: string, orb: string, applying: boolean) => `${aspect}, orb ${orb}°, ${applying ? 'yaklaşan' : 'ayrılan'}`,
 		applyingShort: 'y',
 		separatingShort: 'a',
 		elementsLabel: 'Elementler ve nitelikler',
-		elements: { fire: 'ATEŞ', air: 'HAVA', earth: 'TOPR', water: 'SU' },
+		elements: { fire: 'ATEŞ', air: 'HAVA', earth: 'TOPRAK', water: 'SU' },
 		modes: { cardinal: 'ÖNC', fixed: 'SAB', mutable: 'DEĞ' }
 	},
 	wheel: {
@@ -203,13 +203,13 @@ const tr: Messages = {
 			'- Her yorumun dayandığı yerleşimleri açıkça belirt.',
 			'- Sonunda beni yeni sorular sormaya davet et.'
 		],
-		unknownTime: 'Doğum saati bilinmiyor: evleri, yükseleni ve MC’yi dikkate alma.',
+		unknownTime: 'Doğum saati bilinmiyor: evleri, Yükselen’i ve MC’yi dikkate alma.',
 		answerIn: 'Türkçe cevap ver.'
 	},
 	topics: {
 		personality: 'Kişilik',
 		love: 'Aşk ve ilişkiler',
-		work: 'İş ve amaç',
+		work: 'İş ve hayat amacı',
 		year: 'Önümüzdeki yıl'
 	},
 	signs: ['Koç', 'Boğa', 'İkizler', 'Yengeç', 'Aslan', 'Başak', 'Terazi', 'Akrep', 'Yay', 'Oğlak', 'Kova', 'Balık'],
@@ -218,7 +218,7 @@ const tr: Messages = {
 		uranus: 'Uranüs', neptune: 'Neptün', pluto: 'Plüton', node: 'Ay Düğümü', lilith: 'Lilith', chiron: 'Kiron',
 		fortune: 'Şans Noktası', vertex: 'Vertex', asc: 'ASC', mc: 'MC'
 	},
-	aspects: { conjunction: 'kavuşum', sextile: 'sekstil', square: 'kare', trine: 'üçgen', opposition: 'karşıt' },
+	aspects: { conjunction: 'kavuşum', sextile: 'altmışlık', square: 'kare', trine: 'üçgen', opposition: 'karşıt' },
 	pair: {
 		add: 'Uyum: ikinci bir kişi ekle',
 		secondTitle: 'İkinci kişi',
@@ -241,7 +241,7 @@ const tr: Messages = {
 			`${aBody} (${aLabel}) – ${aspect} – ${bBody} (${bLabel})`,
 		noContacts: 'Bu haritalar arasında orb sınırları içinde açı yok.',
 		unknownTime: (label: string) =>
-			`${label}: doğum saati bilinmiyor, bu yüzden Ay yaklaşık, Yükselen ve evler dışarıda bırakıldı.`,
+			`${label}: doğum saati bilinmiyor, bu yüzden Ay’ın konumu yaklaşık; Yükselen ve evler hesaba katılmadı.`,
 		timeUnknownCell: 'saat bilinmiyor',
 		askAi: 'ChatGPT’ye uyumumuzu sor',
 		askAiSub: (topic: string) => `iki harita + hazır istem: ${topic}`,
@@ -255,7 +255,7 @@ const tr: Messages = {
 		chartDataOf: (label: string) => `Harita verileri · ${label}`,
 		linkPartial: 'İkinci harita bu bağlantıdan açılamadı.',
 		imageTitle: 'Uyum',
-		nativeTitle: 'Bizim uyumumuz'
+		nativeTitle: 'Uyumumuz'
 	},
 	pairTopics: {
 		love: 'Aşk ve romantizm',
@@ -265,12 +265,12 @@ const tr: Messages = {
 	aiPair: {
 		intro: [
 			'Düşünceli ve deneyimli bir astrologsun.',
-			'Aşağıda iki doğum haritası, Person A ve Person B, ile aralarındaki açılar var. Bu iki kişinin birbirine nasıl uyduğunu sade ve sıcak bir dille açıkla.'
+			'Aşağıda iki doğum haritası (Person A ve Person B) ve bu haritalar arasındaki açılar yer alıyor. Bu iki kişinin birbirine nasıl uyduğunu sade ve sıcak bir dille açıkla.'
 		],
 		focus: (topic: string) => `Odak: ${topic}.`,
 		guidelinesTitle: 'Yönergeler:',
 		guidelines: [
-			'- Astrolojiyi kader olarak değil, kendini ve ilişkiyi düşünmenin bir aracı olarak ele al. Bir ilişkinin mahkûm ya da yazgılı olduğunu asla söyleme.',
+			'- Astrolojiyi kader olarak değil, kendini ve ilişkiyi düşünmenin bir aracı olarak ele al. Bir ilişkinin bitmeye mahkûm ya da kaderde yazılı olduğunu asla söyleme.',
 			'- Tıbbi, hukuki ya da finansal tavsiye verme.',
 			'- İkisinin de genel tablosuyla başla (Güneş, Ay, Yükselen), sonra haritalar arasındaki en güçlü açılara geç.',
 			'- Her yorumun dayandığı somut temasları belirt.',
@@ -278,7 +278,7 @@ const tr: Messages = {
 			'- Sonunda yeni sorular sormaya davet et.'
 		],
 		unknownTime: (who: string) =>
-			`${who} kişisinin doğum saati bilinmiyor: ${who} için evleri, yükseleni ve MC’yi dikkate alma, ${who} kişisinin Ay’ını yaklaşık say.`
+			`${who} için doğum saati bilinmiyor: ${who} haritasındaki evleri, Yükselen’i ve MC’yi dikkate alma; ${who} haritasındaki Ay’ı yaklaşık kabul et.`
 	}
 };
 

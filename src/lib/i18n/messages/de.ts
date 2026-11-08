@@ -21,14 +21,14 @@ const inSign = (sign: string) => IN_SIGN[sign] ?? `in ${sign}`;
 
 const de: Messages = {
 	head: {
-		title: 'Natal: dein genaues Geburtshoroskop, kostenlos und gemacht für KI',
+		title: 'Natal: dein genaues Geburtshoroskop, kostenlos und für KI gemacht',
 		description: 'Dein genaues Geburtshoroskop, kostenlos und ohne Anmeldung. Lies es hier oder gib es deiner eigenen KI.'
 	},
 	hero: {
 		titleBefore: 'Der Himmel',
 		titleAccent: 'in dem Moment,',
 		titleAfter: 'als du zur Welt kamst.',
-		lede: 'Dein genaues Horoskop, bereit zum Lesen hier oder für deine eigene KI.'
+		lede: 'Dein genaues Horoskop: direkt hier lesen oder an deine eigene KI geben.'
 	},
 	header: {
 		tagline: 'Kostenlos. Ohne Anmeldung. Open Source.',
@@ -47,7 +47,7 @@ const de: Messages = {
 		calendar: 'Datum im Kalender wählen',
 		calendarTitle: 'Im Kalender wählen',
 		time: 'Uhrzeit',
-		unknownTime: 'Ich kenne meine Geburtszeit nicht',
+		unknownTime: 'Ich kenne die Geburtszeit nicht',
 		future: 'Dieses Datum liegt in der Zukunft. Gib ein Geburtsdatum bis heute ein.',
 		tooEarly: 'Wir berechnen Horoskope für Geburten ab 1900.',
 		offsetLabel: 'UTC-Abweichung',
@@ -81,7 +81,7 @@ const de: Messages = {
 		meanNode: 'Mittlerer Knoten',
 		trueNode: 'Wahrer Knoten',
 		cast: 'Horoskop berechnen',
-		privacy: 'Berechnet in deinem Browser. Nichts wird auf einem Server gespeichert.'
+		privacy: 'Wird in deinem Browser berechnet. Nichts wird auf einem Server gespeichert.'
 	},
 	place: {
 		label: 'Geburtsort',
@@ -102,11 +102,11 @@ const de: Messages = {
 	},
 	blocker: {
 		date: 'Gib dein Geburtsdatum ein.',
-		time: 'Gib deine Geburtszeit ein oder setze den Haken bei „Ich kenne meine Geburtszeit nicht“.',
+		time: 'Gib deine Geburtszeit ein oder setze den Haken bei „Ich kenne die Geburtszeit nicht“.',
 		place: 'Wähle deinen Geburtsort aus den Vorschlägen.'
 	},
 	errors: {
-		engine: 'Die Berechnung konnte nicht geladen werden. Bitte lade die Seite neu.',
+		engine: 'Das Rechenmodul konnte nicht geladen werden. Bitte lade die Seite neu.',
 		linkPlace: 'Den Ort aus diesem Link konnten wir nicht finden. Gib die Daten unten ein.',
 		timeZone: 'Die Zeitzone für diesen Ort konnten wir nicht ermitteln. Gib die UTC-Abweichung von Hand ein.',
 		calculation: 'Beim Berechnen dieses Horoskops ist etwas schiefgelaufen. Bitte versuch es noch einmal.'
@@ -128,13 +128,13 @@ const de: Messages = {
 		copiedAi: 'Kopiert. Füg es in deinen KI-Chat ein',
 		aiOr: 'oder',
 		copyText: 'Text kopieren',
-		aiPaste: 'Text kopiert: Ist der Chat leer, füg ihn dort ein',
+		aiPaste: 'Text auch kopiert: Ist der Chat leer, füg ihn dort ein',
 		download: 'Herunterladen',
 		preparingImage: 'Bild wird erstellt…',
 		share: 'Teilen',
 		copyLink: 'Link kopieren',
 		copied: 'Kopiert',
-		deep: 'Tiefe Deutung, Jahresausblick',
+		deep: 'Ausführliche Deutung, Jahresausblick',
 		makeOwn: 'Eigenes Horoskop erstellen',
 		editDetails: 'Daten ändern',
 		gotIt: 'Verstanden'
@@ -148,12 +148,12 @@ const de: Messages = {
 	share: {
 		on: (network: string) => `Auf ${network} teilen`,
 		moreApps: 'Weitere Apps',
-		privacy: 'Alle mit dem Link sehen diese Geburtsdaten.',
+		privacy: 'Jeder mit dem Link sieht diese Geburtsdaten.',
 		saved: 'Bild gespeichert',
 		savedDrop: 'Bild gespeichert. Zieh es in deinen Beitrag',
 		pasteNote: (keys: string) => `Bild kopiert. Drück ${keys} im Beitrag`,
-		sheetHint: 'Das Teilen-Menü des Handys öffnet sich: Wähl dort die App',
-		desktopHint: (keys: string) => `Das Bild wird kopiert: Drück im Beitrag ${keys}`,
+		sheetHint: 'Das Teilen-Menü deines Handys öffnet sich: Wähl dort die App',
+		desktopHint: (keys: string) => `Das Bild ist kopiert: Drück im Beitrag ${keys}`,
 		formatLabel: 'Bildformat',
 		formatTall: 'Standard',
 		formatInstagram: '4:5 für Instagram',
@@ -166,8 +166,8 @@ const de: Messages = {
 		incognitoOn: 'Inkognito-Modus ist an'
 	},
 	deep: {
-		title: 'Tiefe Deutung',
-		body: 'Kommt bald. Wir prüfen gerade, ob sich Menschen das wünschen. Es wurde nichts abgebucht.',
+		title: 'Ausführliche Deutung',
+		body: 'Kommt bald. Wir prüfen gerade, ob Interesse daran besteht. Es wurde nichts abgebucht.',
 		hint: 'Bis dahin gibt „ChatGPT fragen“ deiner eigenen KI alles, was sie für eine vollständige Deutung braucht.'
 	},
 	headings: {
@@ -178,7 +178,7 @@ const de: Messages = {
 		calculating: 'wird berechnet…',
 		counts: (points: number, aspects: number) =>
 			`${points} ${points === 1 ? 'Punkt' : 'Punkte'} · ${aspects} ${aspects === 1 ? 'Aspekt' : 'Aspekte'}`,
-		hint: 'Tippe auf den Namen eines Planeten für eine kurze Bedeutung.',
+		hint: 'Tippe auf den Namen eines Planeten, um eine kurze Deutung zu sehen.',
 		inSign: (body: string, sign: string) => `${body} ${inSign(sign)}`,
 		aspectTitle: (aspect: string, orb: string, applying: boolean) => `${aspect}, Orbis ${orb}°, ${applying ? 'applikativ' : 'separativ'}`,
 		applyingShort: 'a',
@@ -206,14 +206,14 @@ const de: Messages = {
 	ai: {
 		intro: [
 			'Du bist ein einfühlsamer, erfahrener Astrologe. Lies das Geburtshoroskop unten und',
-			'erkläre es in klarer, warmer Sprache für jemanden ohne Vorwissen in Astrologie.'
+			'erkläre es in einfacher, warmer Sprache für jemanden ohne astrologisches Vorwissen.'
 		],
 		focus: (topic: string) => `Schwerpunkt: ${topic}.`,
 		guidelinesTitle: 'Richtlinien:',
 		guidelines: [
 			'- Behandle Astrologie als Werkzeug zur Selbstreflexion, nicht als Vorhersage des Schicksals.',
 			'- Keine medizinischen, rechtlichen oder finanziellen Ratschläge. Keine Vorhersagen von Tod, Krankheit oder Unglück.',
-			'- Beginne mit dem Gesamtbild (Sonne, Mond, Aszendent), dann die stärksten Themen.',
+			'- Beginne mit dem Gesamtbild (Sonne, Mond, Aszendent) und geh dann auf die stärksten Themen ein.',
 			'- Nenne bei jedem Punkt die konkreten Stellungen, auf die du dich stützt.',
 			'- Lade mich am Ende ein, weitere Fragen zu stellen.'
 		],
@@ -242,7 +242,7 @@ const de: Messages = {
 		cancel: 'Abbrechen',
 		blocker: {
 			date: 'Gib das Geburtsdatum der zweiten Person ein.',
-			time: 'Gib die Geburtszeit der zweiten Person ein oder setze den Haken bei „Ich kenne meine Geburtszeit nicht“.',
+			time: 'Gib die Geburtszeit der zweiten Person ein oder setze den Haken bei „Ich kenne die Geburtszeit nicht“.',
 			place: 'Wähle den Geburtsort der zweiten Person aus den Vorschlägen.'
 		},
 		and: (a: string, b: string) => `${a} und ${b}`,
@@ -250,17 +250,17 @@ const de: Messages = {
 		shared: 'Geteilte Kompatibilität',
 		counts: (total: number, harmonious: number, tense: number, conjunctions: number) =>
 			`${total} ${total === 1 ? 'Aspekt' : 'Aspekte'} zwischen euren Horoskopen: ${harmonious} harmonische, ${tense} spannungsreiche, ${conjunctions} ${conjunctions === 1 ? 'Konjunktion' : 'Konjunktionen'}.`,
-		closest: (list: string) => `Die genauesten: ${list}.`,
+		closest: (list: string) => `Die engsten: ${list}.`,
 		contact: (aLabel: string, aBody: string, aspect: string, bLabel: string, bBody: string) =>
 			`${aBody} (${aLabel}) – ${aspect} – ${bBody} (${bLabel})`,
 		noContacts: 'Keine Aspekte zwischen diesen Horoskopen innerhalb der Orben.',
 		unknownTime: (label: string) =>
-			`${label}: Die Geburtszeit ist unbekannt, daher ist der Mond ungefähr, und Aszendent und Häuser fehlen.`,
+			`${label}: Die Geburtszeit ist unbekannt, daher ist der Mond nur ungefähr bestimmt, Aszendent und Häuser fehlen.`,
 		timeUnknownCell: 'Zeit unbekannt',
 		askAi: 'ChatGPT nach unserer Kompatibilität fragen',
 		askAiSub: (topic: string) => `beide Horoskope + fertiger Prompt: ${topic}`,
 		change: 'Zweite Person ändern',
-		back: 'Zurück zu einem Horoskop',
+		back: 'Zurück zum Einzelhoroskop',
 		privacy: 'Dieser Link enthält die Geburtsdaten von zwei Personen.',
 		crossTitle: 'Aspekte zwischen den Horoskopen',
 		crossCount: (n: number) => `${n} ${n === 1 ? 'Aspekt' : 'Aspekte'}`,
@@ -279,20 +279,20 @@ const de: Messages = {
 	aiPair: {
 		intro: [
 			'Du bist ein einfühlsamer, erfahrener Astrologe.',
-			'Unten stehen zwei Geburtshoroskope, Person A und Person B, und die Aspekte zwischen ihnen. Erkläre in klarer, warmer Sprache, wie diese beiden Menschen zusammenpassen.'
+			'Unten stehen zwei Geburtshoroskope, Person A und Person B, und die Aspekte zwischen ihnen. Erkläre in einfacher, warmer Sprache, wie diese beiden Menschen zusammenpassen.'
 		],
 		focus: (topic: string) => `Schwerpunkt: ${topic}.`,
 		guidelinesTitle: 'Richtlinien:',
 		guidelines: [
 			'- Behandle Astrologie als Werkzeug zur Reflexion, nicht als Schicksal. Sage nie, eine Beziehung sei zum Scheitern verurteilt oder vorherbestimmt.',
 			'- Keine medizinischen, rechtlichen oder finanziellen Ratschläge.',
-			'- Beginne mit dem Gesamtbild beider (Sonne, Mond, Aszendent), dann die stärksten Aspekte zwischen den Horoskopen.',
+			'- Beginne mit dem Gesamtbild beider (Sonne, Mond, Aszendent) und geh dann auf die stärksten Aspekte zwischen den Horoskopen ein.',
 			'- Nenne bei jedem Punkt die konkreten Kontakte, auf die du dich stützt.',
 			'- Nenne sowohl Stärken als auch Reibungspunkte und wie man mit den Reibungspunkten umgehen kann.',
 			'- Lade am Ende zu weiteren Fragen ein.'
 		],
 		unknownTime: (who: string) =>
-			`Die Geburtszeit von ${who} ist unbekannt: Lass Häuser, Aszendent und MC von ${who} außer Acht und behandle den Mond von ${who} als ungefähr.`
+			`Die Geburtszeit von ${who} ist unbekannt: Lass Häuser, Aszendent und MC von ${who} außer Acht und betrachte die Mondposition von ${who} nur als ungefähr.`
 	}
 };
 
