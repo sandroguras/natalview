@@ -31,10 +31,13 @@
 	function clockClick(e: MouseEvent & { currentTarget: HTMLInputElement }) {
 		const r = e.currentTarget.getBoundingClientRect();
 		if (r.right - e.clientX > CLOCK_HIT) return;
+		// Mac Safari has no time picker, and a click on the field's empty right edge does not enter it: focus
+		// puts the caret on the hours, ready for digits or the arrow keys. Then the picker, where there is one.
+		e.currentTarget.focus();
 		try {
 			e.currentTarget.showPicker();
 		} catch {
-			// No picker for time fields here (desktop Safari, older browsers): the click just focuses the field.
+			// No picker for time fields here (Mac Safari, older browsers): the focus above is what the click does.
 		}
 	}
 	let editingOffset = $state(false);
