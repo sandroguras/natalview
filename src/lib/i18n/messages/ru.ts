@@ -196,9 +196,7 @@ const ru: Messages = {
 		title: 'Натальная карта',
 		chartData: 'Данные карты',
 		timeUnknown: 'время неизвестно',
-		footer: 'Рассчитано с помощью Swiss Ephemeris  ·  project-webway.vercel.app',
-		/** The picture's header in incognito, instead of the birth date, time and place. */
-		hidden: 'Данные рождения скрыты'
+		footer: 'Рассчитано с помощью Swiss Ephemeris  ·  project-webway.vercel.app'
 	},
 	footer: {
 		source: 'Открытый код (AGPL-3.0)',

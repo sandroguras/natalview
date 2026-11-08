@@ -180,9 +180,7 @@ const en = {
 		title: 'Natal chart',
 		chartData: 'Chart data',
 		timeUnknown: 'time unknown',
-		footer: 'Calculated with Swiss Ephemeris  ·  project-webway.vercel.app',
-		/** The picture's header in incognito, instead of the birth date, time and place. */
-		hidden: 'Birth data hidden'
+		footer: 'Calculated with Swiss Ephemeris  ·  project-webway.vercel.app'
 	},
 	footer: {
 		source: 'Open source (AGPL-3.0)',

@@ -207,9 +207,7 @@ const uk: Messages = {
 		title: 'Натальна карта',
 		chartData: 'Дані карти',
 		timeUnknown: 'час невідомий',
-		footer: 'Розраховано за допомогою Swiss Ephemeris  ·  project-webway.vercel.app',
-		/** The picture's header in incognito, instead of the birth date, time and place. */
-		hidden: 'Дані народження приховано'
+		footer: 'Розраховано за допомогою Swiss Ephemeris  ·  project-webway.vercel.app'
 	},
 	footer: {
 		source: 'Відкритий код (AGPL-3.0)',

@@ -177,17 +177,17 @@ describe('incognito pair pictures', () => {
 	/** What the picture says: its text, without the SVG's numbers (a coordinate can read like a year). */
 	const words = (svg: string) => [...svg.matchAll(/>([^<>]*)</g)].map((m) => m[1]).join(' ');
 	const birthBits = ['1979', '1992', '14:30', '07:40', 'UTC+03:00', 'UTC+01:00', 'Kyiv', 'Lisbon'];
-	it('the tall picture hides both people\'s birth data, one note in each wheel\'s corner', () => {
+	it('the tall picture leaves out both people\'s birth data, with no note in its place', () => {
 		const { cross, labels } = build();
 		const { svg } = buildPairSvg(fx.pairA, fx.pairB, { a: fx.metaA, b: fx.metaB }, FIX_WHEEL, FIX_WHEEL, cross, labels, LIGHT_COLORS, en, 'en', { hidden: true });
-		expect(svg.split(`>${en.image.hidden}</text>`)).toHaveLength(3);
+		expect(words(svg)).not.toMatch(/hidden/i);
 		for (const b of birthBits) expect(words(svg)).not.toContain(b);
 		expect(svg).toContain(en.pair.crossTitle);
 	});
 	it('so do the shared pages', () => {
 		const { cross, labels } = build();
 		const pages = buildPairPages(fx.pairA, fx.pairB, { a: fx.metaA, b: fx.metaB }, FIX_WHEEL, FIX_WHEEL, cross, labels, LIGHT_COLORS, en, 'en', { hidden: true });
-		expect(pages[0].svg).toContain(en.image.hidden);
+		expect(words(pages[0].svg)).not.toMatch(/hidden/i);
 		for (const p of pages) for (const b of birthBits) expect(words(p.svg)).not.toContain(b);
 	});
 });

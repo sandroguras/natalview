@@ -181,9 +181,7 @@ const tr: Messages = {
 		title: 'Doğum haritası',
 		chartData: 'Harita verileri',
 		timeUnknown: 'saat bilinmiyor',
-		footer: 'Swiss Ephemeris ile hesaplandı  ·  project-webway.vercel.app',
-		/** The picture's header in incognito, instead of the birth date, time and place. */
-		hidden: 'Doğum bilgileri gizlendi'
+		footer: 'Swiss Ephemeris ile hesaplandı  ·  project-webway.vercel.app'
 	},
 	footer: {
 		source: 'Açık kaynak (AGPL-3.0)',

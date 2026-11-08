@@ -189,9 +189,7 @@ const it: Messages = {
 		title: 'Tema natale',
 		chartData: 'Dati del tema',
 		timeUnknown: 'ora sconosciuta',
-		footer: 'Calcolato con Swiss Ephemeris  ·  project-webway.vercel.app',
-		/** The picture's header in incognito, instead of the birth date, time and place. */
-		hidden: 'Dati di nascita nascosti'
+		footer: 'Calcolato con Swiss Ephemeris  ·  project-webway.vercel.app'
 	},
 	footer: {
 		source: 'Open source (AGPL-3.0)',

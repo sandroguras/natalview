@@ -193,9 +193,7 @@ const ro: Messages = {
 		title: 'Hartă natală',
 		chartData: 'Datele hărții',
 		timeUnknown: 'oră necunoscută',
-		footer: 'Calculat cu Swiss Ephemeris  ·  project-webway.vercel.app',
-		/** The picture's header in incognito, instead of the birth date, time and place. */
-		hidden: 'Datele nașterii sunt ascunse'
+		footer: 'Calculat cu Swiss Ephemeris  ·  project-webway.vercel.app'
 	},
 	footer: {
 		source: 'Cod deschis (AGPL-3.0)',

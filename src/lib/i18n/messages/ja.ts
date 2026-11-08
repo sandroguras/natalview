@@ -178,9 +178,7 @@ const ja: Messages = {
 		title: 'ホロスコープ',
 		chartData: 'チャートデータ',
 		timeUnknown: '時刻不明',
-		footer: 'Swiss Ephemeris で計算  ·  project-webway.vercel.app',
-		/** The picture's header in incognito, instead of the birth date, time and place. */
-		hidden: '出生データは非表示'
+		footer: 'Swiss Ephemeris で計算  ·  project-webway.vercel.app'
 	},
 	footer: {
 		source: 'オープンソース（AGPL-3.0）',

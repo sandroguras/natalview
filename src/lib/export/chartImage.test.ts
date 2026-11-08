@@ -94,9 +94,9 @@ describe('incognito pictures', () => {
 	/** What the picture says: its text, without the SVG's numbers (a coordinate can read like a year). */
 	const words = (svg: string) => [...svg.matchAll(/>([^<>]*)</g)].map((m) => m[1]).join(' ');
 	const birthBits = ['1992', '07:40', 'UTC+01:00', 'Lisbon', 'Portugal'];
-	it('the tall picture says the birth data is hidden and shows no date, time or place', () => {
+	it('the tall picture shows no date, time or place, and no note in their place', () => {
 		const { svg } = buildChartSvg(chart, meta, wheel, LIGHT_COLORS, en, 'en', { hidden: true });
-		expect(svg).toContain(en.image.hidden);
+		expect(words(svg)).not.toMatch(/hidden/i);
 		for (const b of birthBits) expect(words(svg)).not.toContain(b);
 		// The chart itself stays: the table and the settings.
 		expect(svg).toContain(en.image.chartData);
@@ -104,7 +104,7 @@ describe('incognito pictures', () => {
 	});
 	it('so does the 4:5 picture', () => {
 		const { svg } = buildInstagramSvg(chart, meta, wheel, LIGHT_COLORS, en, 'en', { hidden: true });
-		expect(svg).toContain(en.image.hidden);
+		expect(words(svg)).not.toMatch(/hidden/i);
 		for (const b of birthBits) expect(words(svg)).not.toContain(b);
 	});
 	it('a normal picture is unchanged by the option being off', () => {

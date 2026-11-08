@@ -178,7 +178,7 @@ interface PairSheet {
 	colors: ThemeColors;
 	m: Messages;
 	locale: Locale;
-	/** Incognito: "Birth data hidden" in each wheel's corner instead of that person's date, time and place. */
+	/** Incognito: no date, time or place in the wheels' corners. */
 	hidden: boolean;
 }
 
@@ -229,14 +229,15 @@ function pairSections(p: PairSheet) {
 			parts.push(text(start[who], y, esc(fitText(body, max, s, serif)), `${attrs} font-size="${s}"`));
 		};
 		corner(m.pair.imageTitle, 50, 34, `font-family="${SERIF}" fill="${c('ink')}"`, 'a', true);
-		/** A person's birth lines in their wheel's corner, or "Birth data hidden" in incognito. */
+		/** A person's birth lines in their wheel's corner; none in incognito. */
 		const birth = (who: 'a' | 'b') => {
-			if (p.hidden) return corner(m.image.hidden, 80, 16, `font-family="${SANS}" fill="${c('dim')}"`, who);
+			if (p.hidden) return;
 			corner(humanDate(metas[who], m, locale), 80, 16, `font-family="${SANS}" fill="${c('dim')}"`, who);
 			corner(metas[who].placeLabel, 102, 15, `font-family="${SANS}" fill="${c('dim')}"`, who);
 		};
 		birth('a');
-		settingsParts(a, m).forEach((t, i) => corner(t, 130 + i * 20, 14, `font-family="${SANS}" fill="${c('faint')}"`, 'a'));
+		const settingsTop = p.hidden ? 80 : 130;
+		settingsParts(a, m).forEach((t, i) => corner(t, settingsTop + i * 20, 14, `font-family="${SANS}" fill="${c('faint')}"`, 'a'));
 		birth('b');
 		parts.push(placeWheel(p.wheelA, colors, xA, wheelTop, wheel));
 		parts.push(placeWheel(p.wheelB, colors, xB, wheelTop, wheel));

@@ -206,9 +206,7 @@ const fr: Messages = {
 		title: 'Thème astral',
 		chartData: 'Données du thème',
 		timeUnknown: 'heure inconnue',
-		footer: 'Calculé avec Swiss Ephemeris  ·  project-webway.vercel.app',
-		/** The picture's header in incognito, instead of the birth date, time and place. */
-		hidden: 'Données de naissance masquées'
+		footer: 'Calculé avec Swiss Ephemeris  ·  project-webway.vercel.app'
 	},
 	footer: {
 		source: 'Logiciel libre (AGPL-3.0)',

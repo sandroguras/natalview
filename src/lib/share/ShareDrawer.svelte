@@ -155,9 +155,17 @@
 		showNote(msg.share.saved);
 		track(event, shareProps('download'));
 	}
+	/** Incognito: "Copy link" shows why it is inactive on hover and focus, and for a moment after a tap (phones have no hover). */
+	let tipShown = $state(false);
+	let tipTimer: ReturnType<typeof setTimeout> | undefined;
 	async function copyLink() {
-		// Incognito: the link carries the birth data, so there is none to copy (the button says why on hover).
-		if (incognito.on) return;
+		// Incognito: the link carries the birth data, so there is none to copy; the tooltip says why.
+		if (incognito.on) {
+			tipShown = true;
+			clearTimeout(tipTimer);
+			tipTimer = setTimeout(() => (tipShown = false), 2200);
+			return;
+		}
 		if (await copyText(link())) {
 			copiedLink = true;
 			clearTimeout(linkTimer);
@@ -205,12 +213,17 @@
 		<p class="hint">{before}<kbd>{pasteKeys}</kbd>{after}</p>
 	{/if}
 	<div class="links">
-		<button
-			class="copy" class:off={incognito.on} onclick={copyLink}
-			aria-disabled={incognito.on} title={incognito.on ? msg.share.incognitoOn : undefined}
-		>
-			<svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d={LINK_ICON} /></svg>{copiedLink ? msg.buttons.copied : msg.buttons.copyLink}
-		</button>
+		<span class="tipwrap">
+			<button
+				class="copy" class:off={incognito.on} onclick={copyLink}
+				aria-disabled={incognito.on} aria-describedby={incognito.on ? `${id}-incognito-tip` : undefined}
+			>
+				<svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d={LINK_ICON} /></svg>{copiedLink ? msg.buttons.copied : msg.buttons.copyLink}
+			</button>
+			{#if incognito.on}
+				<span class="tip" class:shown={tipShown} id="{id}-incognito-tip" role="tooltip">{msg.share.incognitoOn}</span>
+			{/if}
+		</span>
 		{#if mode === 'desktop'}
 			<button class="copy" disabled={waiting} onclick={downloadPicture}>
 				<svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d={DOWNLOAD_ICON} /></svg>{msg.share.downloadImage}
@@ -241,9 +254,14 @@
 	.hint { margin: 0.375rem 0.75rem 0; font-size: 0.75rem; line-height: 1.4; color: var(--dim); }
 	.hint kbd { display: inline-block; padding: 0 0.3125rem; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 0.25rem; font: 600 0.6875rem/1.45 var(--sans); color: var(--ink); }
 	.links .copy:disabled { opacity: 0.5; cursor: default; }
-	/* Incognito: "Copy link" stays in place but inactive; its title says why. */
+	/* Incognito: "Copy link" stays in place but inactive; a tooltip above it says why, at once on hover. */
 	.links .copy.off { opacity: 0.4; cursor: not-allowed; }
 	.links .copy.off:hover { background: none; }
+	.tipwrap { position: relative; display: flex; }
+	.tip { position: absolute; left: 0.5rem; bottom: calc(100% + 0.375rem); z-index: 2; padding: 0.375rem 0.625rem; border-radius: 0.25rem; background: var(--ink); color: var(--bg); font: 500 0.75rem/1.3 var(--sans); white-space: nowrap; pointer-events: none; opacity: 0; transform: translateY(0.125rem); transition: opacity 0.12s, transform 0.12s; }
+	.tip::after { content: ''; position: absolute; top: 100%; left: 1rem; border: 0.3125rem solid transparent; border-top-color: var(--ink); }
+	.tipwrap:hover .tip, .copy:focus-visible + .tip, .tip.shown { opacity: 1; transform: none; }
+	@media (prefers-reduced-motion: reduce) { .tip { transition: none; } }
 	.links { display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0.375rem 0.375rem 0; }
 	.links .copy { display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 0.75rem; font-weight: 600; }
 	.nets svg, .links svg { width: 1.125rem; height: 1.125rem; fill: currentColor; flex: none; }

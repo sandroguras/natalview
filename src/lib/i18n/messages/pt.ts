@@ -191,9 +191,7 @@ const pt: Messages = {
 		title: 'Mapa astral',
 		chartData: 'Dados do mapa',
 		timeUnknown: 'hora desconhecida',
-		footer: 'Calculado com Swiss Ephemeris  ·  project-webway.vercel.app',
-		/** The picture's header in incognito, instead of the birth date, time and place. */
-		hidden: 'Dados de nascimento ocultos'
+		footer: 'Calculado com Swiss Ephemeris  ·  project-webway.vercel.app'
 	},
 	footer: {
 		source: 'Código aberto (AGPL-3.0)',

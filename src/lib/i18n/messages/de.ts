@@ -195,9 +195,7 @@ const de: Messages = {
 		title: 'Geburtshoroskop',
 		chartData: 'Horoskopdaten',
 		timeUnknown: 'Uhrzeit unbekannt',
-		footer: 'Berechnet mit Swiss Ephemeris  ·  project-webway.vercel.app',
-		/** The picture's header in incognito, instead of the birth date, time and place. */
-		hidden: 'Geburtsdaten ausgeblendet'
+		footer: 'Berechnet mit Swiss Ephemeris  ·  project-webway.vercel.app'
 	},
 	footer: {
 		source: 'Open Source (AGPL-3.0)',

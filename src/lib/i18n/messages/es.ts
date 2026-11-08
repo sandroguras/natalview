@@ -193,9 +193,7 @@ const es: Messages = {
 		title: 'Carta natal',
 		chartData: 'Datos de la carta',
 		timeUnknown: 'hora desconocida',
-		footer: 'Calculado con Swiss Ephemeris  ·  project-webway.vercel.app',
-		/** The picture's header in incognito, instead of the birth date, time and place. */
-		hidden: 'Datos de nacimiento ocultos'
+		footer: 'Calculado con Swiss Ephemeris  ·  project-webway.vercel.app'
 	},
 	footer: {
 		source: 'Código abierto (AGPL-3.0)',

@@ -211,8 +211,8 @@ export function chartTable(
 }
 
 /**
- * Options every picture builder takes. `hidden` (incognito): the header says "Birth data hidden" instead of the
- * birth date, time and place; the wheel and the tables stay.
+ * Options every picture builder takes. `hidden` (incognito): the header leaves out the birth date, time and place,
+ * with nothing in their place; the wheel and the tables stay.
  */
 export interface PictureOptions {
 	hidden?: boolean;
@@ -260,12 +260,13 @@ export function buildChartSvg(
 		parts.push(text(end ? W - pad : pad, y, esc(fitText(body, max, s, serif)), `${attrs} font-size="${s}"${end ? ' text-anchor="end"' : ''}`));
 	};
 	line1(m.image.title, 50, 34, `font-family="${SERIF}" fill="${c('ink')}"`, true);
-	if (opts.hidden) line1(m.image.hidden, 80, 16, `font-family="${SANS}" fill="${c('dim')}"`);
-	else {
+	if (!opts.hidden) {
 		line1(humanDate(meta, m, locale), 80, 16, `font-family="${SANS}" fill="${c('dim')}"`);
 		line1(meta.placeLabel, 102, 15, `font-family="${SANS}" fill="${c('dim')}"`);
 	}
-	settingsParts(chart, m).forEach((t, i) => line1(t, 130 + i * 20, 14, `font-family="${SANS}" fill="${c('faint')}"`));
+	// In incognito the settings move up under the title, where the birth lines were.
+	const settingsTop = opts.hidden ? 80 : 130;
+	settingsParts(chart, m).forEach((t, i) => line1(t, settingsTop + i * 20, 14, `font-family="${SANS}" fill="${c('faint')}"`));
 
 	parts.push(placeWheel(wheelMarkup, colors, wheelX, wheelTop, wheelSize));
 
@@ -308,8 +309,10 @@ export function buildInstagramSvg(
 	const mid = W / 2;
 
 	parts.push(text(mid, 66, esc(m.image.title), `font-family="${SERIF}" font-size="46" text-anchor="middle" fill="${c('ink')}"`));
-	const birth = opts.hidden ? m.image.hidden : `${humanDate(meta, m, locale)}  ·  ${meta.placeLabel}`;
-	parts.push(text(mid, 102, esc(birth), `font-family="${SANS}" font-size="20" text-anchor="middle" fill="${c('dim')}"`));
+	if (!opts.hidden) {
+		const birth = `${humanDate(meta, m, locale)}  ·  ${meta.placeLabel}`;
+		parts.push(text(mid, 102, esc(birth), `font-family="${SANS}" font-size="20" text-anchor="middle" fill="${c('dim')}"`));
+	}
 
 	const wheelSize = 940;
 	const wheelTop = 124;
