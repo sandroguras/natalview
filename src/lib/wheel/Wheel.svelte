@@ -12,6 +12,12 @@
 	} from './timeline';
 
 	let { chart, t, onskip }: { chart: Chart | null; t: number; onskip?: () => void } = $props();
+	// Ids inside this <svg> carry the instance's id: a pair page has up to three wheels at once, and the pair picture
+	// inlines two of them into one SVG, so plain ids would collide.
+	const uid = $props.id();
+	const backdropId = `wheel-backdrop-${uid}`;
+	const glowId = `wheel-glow-${uid}`;
+	const laserId = `laser-glow-${uid}`;
 
 	const f = (n: number) => n.toFixed(1);
 	const rot = (a: number) => `rotate(${a.toFixed(2)} 500 500)`;
@@ -78,7 +84,6 @@
 	// Each angle: its name on the axis line, centred on the house ring's outer circle, written across the line (along the
 	// circle) and cutting it, and its exact degree written around
 	// the outside of the wheel, centred where the axis meets the outer circle, always read left to right.
-	const uid = Math.random().toString(36).slice(2, 8);
 	const axes = $derived.by(() => {
 		if (!chart?.cusps) return [];
 		const mc = chart.points.find((p) => p.id === 'mc')!.lon;
@@ -179,23 +184,23 @@
 	class:clickable={skippable}
 >
 	<defs>
-		<radialGradient id="wheel-backdrop">
+		<radialGradient id={backdropId}>
 			<stop offset="0" style="stop-color: var(--bg); stop-opacity: 1" />
 			<stop offset="0.91" style="stop-color: var(--bg); stop-opacity: 1" />
 			<stop offset="1" style="stop-color: var(--bg); stop-opacity: 0" />
 		</radialGradient>
-		<filter id="laser-glow" x="-50%" y="-50%" width="200%" height="200%">
+		<filter id={laserId} x="-50%" y="-50%" width="200%" height="200%">
 			<feGaussianBlur stdDeviation="3.5" result="blur" />
 			<feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
 		</filter>
-		<radialGradient id="wheel-glow">
+		<radialGradient id={glowId}>
 			<stop offset="0" style="stop-color: var(--glow); stop-opacity: 1" />
 			<stop offset="1" style="stop-color: var(--glow); stop-opacity: 0" />
 		</radialGradient>
 	</defs>
 	<!-- An opaque disc with a soft rim: planets in the background pass behind the chart, not over it. -->
-	<circle cx="500" cy="500" r="550" fill="url(#wheel-backdrop)" />
-	<circle cx="500" cy="500" r="470" fill="url(#wheel-glow)" />
+	<circle cx="500" cy="500" r="550" fill="url(#{backdropId})" />
+	<circle cx="500" cy="500" r="470" fill="url(#{glowId})" />
 	<g transform={rot(ringO)} fill="none" stroke="var(--metal)">
 		<circle cx="500" cy="500" r="493" stroke-width="1" />
 		<circle cx="500" cy="500" r="486" stroke-width=".5" opacity=".6" />
@@ -238,10 +243,10 @@
 					stroke={c.angle ? 'var(--ink)' : 'var(--metal)'} stroke-width={c.angle ? 2 : 1} opacity={c.angle ? 0.42 : 0.55}
 				/>
 				{#if tr.glow > 0}
-					<line x1={f(c.a[0])} y1={f(c.a[1])} x2={f(c.b[0])} y2={f(c.b[1])} stroke="var(--laser)" stroke-width={c.angle ? 3.5 : 2} opacity={(tr.glow * 0.85).toFixed(2)} filter="url(#laser-glow)" />
+					<line x1={f(c.a[0])} y1={f(c.a[1])} x2={f(c.b[0])} y2={f(c.b[1])} stroke="var(--laser)" stroke-width={c.angle ? 3.5 : 2} opacity={(tr.glow * 0.85).toFixed(2)} filter="url(#{laserId})" />
 				{/if}
 				{#if tr.active}
-					<g filter="url(#laser-glow)">
+					<g filter="url(#{laserId})">
 						<circle cx={f(tr.tip[0])} cy={f(tr.tip[1])} r="7" fill="var(--laser)" opacity=".55" />
 						<circle cx={f(tr.tip[0])} cy={f(tr.tip[1])} r="2.6" fill="var(--laser-core)" />
 					</g>
@@ -266,10 +271,10 @@
 					class="aline" stroke="var(--{l.tone})" stroke-width={l.width} opacity={lineOpacity(l.ids)}
 				/>
 				{#if tr.glow > 0}
-					<line x1={f(l.a[0])} y1={f(l.a[1])} x2={f(l.b[0])} y2={f(l.b[1])} stroke="var(--{l.tone})" stroke-width={l.width + 1.6} opacity={(tr.glow * 0.9).toFixed(2)} filter="url(#laser-glow)" />
+					<line x1={f(l.a[0])} y1={f(l.a[1])} x2={f(l.b[0])} y2={f(l.b[1])} stroke="var(--{l.tone})" stroke-width={l.width + 1.6} opacity={(tr.glow * 0.9).toFixed(2)} filter="url(#{laserId})" />
 				{/if}
 				{#if tr.active}
-					<g filter="url(#laser-glow)">
+					<g filter="url(#{laserId})">
 						<circle cx={f(tr.tip[0])} cy={f(tr.tip[1])} r="6" fill="var(--{l.tone})" opacity=".6" />
 						<circle cx={f(tr.tip[0])} cy={f(tr.tip[1])} r="2.2" fill="var(--laser-core)" />
 					</g>

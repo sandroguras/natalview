@@ -69,7 +69,12 @@ describe('parsePair rejects', () => {
 		['an empty A', '~1992-06-03_0740_lisbon-2267057'],
 		['a broken A', 'nonsense~1992-06-03_0740_lisbon-2267057'],
 		['a broken B', '1979-08-23_1430_kyiv-703448~nonsense'],
-		['an encoded ~ twice', `${BASE_FRAGMENT}%7E1992-06-03_0740_lisbon-2267057`]
+		['an encoded ~ twice', `${BASE_FRAGMENT}%7E1992-06-03_0740_lisbon-2267057`],
+		['a # before B', '1979-08-23_1430_kyiv-703448~#1992-06-03_0740_lisbon-2267057'],
+		['a # after A', '1979-08-23_1430_kyiv-703448#~1992-06-03_0740_lisbon-2267057'],
+		['two leading #', `##${BASE_FRAGMENT}`],
+		['an encoded # before B', '1979-08-23_1430_kyiv-703448~%231992-06-03_0740_lisbon-2267057'],
+		['an encoded leading #', `%23${BASE_FRAGMENT}`]
 	])('%s', (_n, f) => expect(parsePair(f)).toBeNull());
 });
 
