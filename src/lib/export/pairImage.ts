@@ -383,3 +383,6 @@ export function buildPairInstagramSvg(
 /** No dates in the name: the file travels with the shared picture, and the picture carries no birth data. */
 export const pairImageFilename = (variant?: 'tall' | 'instagram') =>
 	`natal-pair${variant === 'instagram' ? '-instagram' : ''}.png`;
+
+/** A shared page's file name, numbered so the album keeps its order: natal-pair-1.png… */
+export const pairPageFilename = (n: number) => `natal-pair-${n}.png`;

@@ -80,3 +80,12 @@ export function shareEnv(): ShareEnv {
 	const touch = window.matchMedia?.('(pointer: coarse)').matches ?? false;
 	return { fileSheet, touch };
 }
+
+/**
+ * Telegram and WhatsApp shrink a shared photo to about 1280 px on its long side, which leaves a tall picture too
+ * narrow to read; given several pictures they send an album. They get the tall picture as its pages where the
+ * pictures have pages (the pair's); everything else, and the single chart, gets the one picture.
+ */
+export function pagesFor(target: ShareTarget, picture: Format): boolean {
+	return picture === 'tall' && (target === 'telegram' || target === 'whatsapp');
+}

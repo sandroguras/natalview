@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { networkUrl } from './social';
-import { DESKTOP_PAGES, REDDIT_SUBMIT, SHARE_TARGETS, planShare, shareMode } from './sharePlan';
+import { DESKTOP_PAGES, REDDIT_SUBMIT, SHARE_TARGETS, pagesFor, planShare, shareMode } from './sharePlan';
 
 const URL_ = 'https://example.com/#chart-link';
 
@@ -45,5 +45,16 @@ describe('planShare on a computer', () => {
 	});
 	it('More apps uses the browser’s own sheet, with the link', () => {
 		expect(planShare('other', 'tall', 'desktop', URL_)).toEqual({ kind: 'sheet', picture: 'tall', link: URL_ });
+	});
+});
+
+describe('pagesFor', () => {
+	it('sends the tall picture to Telegram and WhatsApp as pages, which they shrink less', () => {
+		expect(pagesFor('telegram', 'tall')).toBe(true);
+		expect(pagesFor('whatsapp', 'tall')).toBe(true);
+	});
+	it('keeps one picture everywhere else, and for the 4:5 picture', () => {
+		for (const t of ['instagram', 'reddit', 'x', 'facebook', 'threads', 'other'] as const) expect(pagesFor(t, 'tall')).toBe(false);
+		expect(pagesFor('telegram', 'instagram')).toBe(false);
 	});
 });

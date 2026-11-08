@@ -59,25 +59,31 @@
 		return [svgs[0].outerHTML, svgs[1].outerHTML];
 	}
 
-	/** Both pair pictures, as files for the share sheet or the download. New when the pair or the language changes. */
+	/**
+	 * Both pair pictures, and the tall one cut into pages for Telegram and WhatsApp, as files for the share sheet
+	 * or the download. New when the pair or the language changes.
+	 */
 	const buildPictures = $derived.by(() => {
 		const [a, b, ma, mb, cr, lb, m, locale] = [chartA, chartB, metaA, metaB, cross, labels, msg, i18n.locale];
 		return async (): Promise<Pictures> => {
 			const [wa, wb] = await wheels();
 			// Loaded when the menu opens, never on page load.
-			const [{ LIGHT_COLORS, svgToPng }, { buildPairSvg, buildPairInstagramSvg, pairImageFilename }] = await Promise.all([
+			const [{ LIGHT_COLORS, svgToPng }, { buildPairSvg, buildPairInstagramSvg, buildPairPages, pairImageFilename, pairPageFilename }] = await Promise.all([
 				import('$lib/export/chartImage'),
 				import('$lib/export/pairImage')
 			]);
 			const tall = buildPairSvg(a, b, { a: ma, b: mb }, wa, wb, cr, lb, LIGHT_COLORS, m, locale);
 			const insta = buildPairInstagramSvg(a, b, wa, wb, cr, lb, LIGHT_COLORS, m, locale);
-			const [tallPng, instaPng] = await Promise.all([
+			const pages = buildPairPages(a, b, { a: ma, b: mb }, wa, wb, cr, lb, LIGHT_COLORS, m, locale);
+			const [tallPng, instaPng, ...pagePngs] = await Promise.all([
 				svgToPng(tall.svg, tall.width, tall.height),
-				svgToPng(insta.svg, insta.width, insta.height)
+				svgToPng(insta.svg, insta.width, insta.height),
+				...pages.map((p) => svgToPng(p.svg, p.width, p.height))
 			]);
 			return {
 				tall: new File([tallPng], pairImageFilename(), { type: 'image/png' }),
-				instagram: new File([instaPng], pairImageFilename('instagram'), { type: 'image/png' })
+				instagram: new File([instaPng], pairImageFilename('instagram'), { type: 'image/png' }),
+				pages: pagePngs.map((png, i) => new File([png], pairPageFilename(i + 1), { type: 'image/png' }))
 			};
 		};
 	});
