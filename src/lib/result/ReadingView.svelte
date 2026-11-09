@@ -5,7 +5,7 @@
 	import { i18n } from '$lib/i18n/locale.svelte';
 	import { readingFilename, readingText } from '$lib/reading/plainText';
 	import type { AnyTopic } from '$lib/reading/session.svelte';
-	import { closeReadingView, getReadingSession, takeOpener } from '$lib/reading/view';
+	import { closeReadingView, getReadingSession, REOPEN_EVENT, takeOpener } from '$lib/reading/view';
 	import { copyText } from '$lib/ui/clipboard';
 	import { downloadText } from '$lib/ui/download';
 	import ReadingBlock from './ReadingBlock.svelte';
@@ -59,14 +59,34 @@
 		void tick().then(() => scroller?.scrollTo({ top: 0 }));
 	});
 
+	/**
+	 * ×, Escape and the dimmed area close the dialog themselves; onClose then drops the history entry. Closing
+	 * never waits on the browser's Back handling, which some browsers deliver late or not at all.
+	 */
+	function requestClose() {
+		if (dialog?.open) dialog.close();
+		// Tidy up now too, not only when the close event arrives (some browsers deliver it late); both are idempotent.
+		onClose();
+	}
 	function onCancel(e: Event) {
-		// Escape: close through history, like Back.
 		e.preventDefault();
-		closeReadingView();
+		requestClose();
 	}
 	function onBackdrop(e: MouseEvent) {
-		if (e.target === dialog) closeReadingView();
+		if (e.target === dialog) requestClose();
 	}
+
+	// The button asks again while the history entry is still there (its Back never arrived): show the dialog anyway.
+	$effect(() => {
+		const reopen = () => {
+			if (open && dialog && !dialog.open) {
+				dialog.showModal();
+				document.documentElement.style.overflow = 'hidden';
+			}
+		};
+		window.addEventListener(REOPEN_EVENT, reopen);
+		return () => window.removeEventListener(REOPEN_EVENT, reopen);
+	});
 
 	const plain = () => (entry && ctx && entry.summary !== null ? readingText({ sections: entry.sections, summary: entry.summary }, ctx, title, msg) : '');
 	async function copy() {
@@ -108,7 +128,7 @@
 					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 19.5h14" /></svg>
 					<span>{msg.reading.saveShort}</span>
 				</button>
-				<button type="button" class="x" aria-label={msg.reading.close} onclick={closeReadingView}>×</button>
+				<button type="button" class="x" aria-label={msg.reading.close} onclick={requestClose}>×</button>
 			</div>
 		</header>
 		<div class="body" bind:this={scroller}>
