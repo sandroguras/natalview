@@ -117,13 +117,6 @@ const en = {
 		imageError: "Couldn't create the image. Try the text file instead."
 	},
 	buttons: {
-		askAi: 'Ask ChatGPT',
-		/** Under the Ask button: what goes with the chart, naming the reading focus picked above it. */
-		askAiSub: (topic: string) => `chart + ready-made prompt: ${topic}`,
-		copiedAi: 'Copied. Paste it into your AI chat',
-		aiOr: 'or',
-		copyText: 'Copy text',
-		aiPaste: 'Text copied too: if the chat is empty, paste it there',
 		download: 'Download',
 		preparingImage: 'Preparing image…',
 		share: 'Share',
@@ -287,8 +280,6 @@ const en = {
 		unknownTime: (label: string) =>
 			`${label}: the birth time is unknown, so the Moon is approximate and the Rising and houses are left out.`,
 		timeUnknownCell: 'time unknown',
-		askAi: 'Ask ChatGPT about our compatibility',
-		askAiSub: (topic: string) => `both charts + ready-made prompt: ${topic}`,
 		change: 'Change second person',
 		back: 'Back to one chart',
 		privacy: 'This link carries the birth data of two people.',

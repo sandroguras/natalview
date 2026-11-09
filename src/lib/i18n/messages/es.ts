@@ -128,12 +128,6 @@ const es: Messages = {
 		imageError: 'No se pudo crear la imagen. Prueba con el archivo de texto.'
 	},
 	buttons: {
-		askAi: 'Preguntar a ChatGPT',
-		askAiSub: (topic: string) => `carta + prompt listo: ${topic}`,
-		copiedAi: 'Copiado. Pégalo en el chat de tu IA',
-		aiOr: 'o',
-		copyText: 'Copiar texto',
-		aiPaste: 'Texto copiado: si el chat está vacío, pégalo',
 		download: 'Descargar',
 		preparingImage: 'Preparando imagen…',
 		share: 'Compartir',
@@ -296,8 +290,6 @@ const es: Messages = {
 		unknownTime: (label: string) =>
 			`${label}: la hora de nacimiento es desconocida, así que la Luna es aproximada y se omiten el Ascendente y las casas.`,
 		timeUnknownCell: 'hora desconocida',
-		askAi: 'Preguntar a ChatGPT por nuestra compatibilidad',
-		askAiSub: (topic: string) => `las dos cartas + prompt listo: ${topic}`,
 		change: 'Cambiar la segunda persona',
 		back: 'Volver a una sola carta',
 		privacy: 'Este enlace contiene los datos de nacimiento de dos personas.',

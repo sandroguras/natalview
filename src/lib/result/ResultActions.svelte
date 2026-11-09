@@ -2,24 +2,25 @@
 	import { i18n } from '$lib/i18n/locale.svelte';
 	import type { Chart } from '$lib/astro/types';
 	import { track } from '$lib/analytics';
-	import { buildAiText, txtFilename, TOPICS, type ExportMeta, type Topic } from '$lib/export/aiText';
+	import { buildAiText, txtFilename, type ExportMeta } from '$lib/export/aiText';
+	import { READING_TOPICS, type ReadingTopic } from '$lib/reading/types';
 	import type { ShareState } from '$lib/share/link';
 	import { chartUrl, shareFragment } from '$lib/share/short';
 	import type { Pictures } from '$lib/share/prepared';
 	import { incognito } from '$lib/share/incognito.svelte';
 	import ActionMenus from './ActionMenus.svelte';
-	import AiBlock from './AiBlock.svelte';
+	import ReadingButton from './ReadingButton.svelte';
 	import { tick } from 'svelte';
 	import { downloadBlob, downloadText } from '$lib/ui/download';
 	/**
-	 * What a visitor can do with a chart: the reading focus, Ask ChatGPT and the other AIs, Download and Share.
+	 * What a visitor can do with a chart: the reading focus and the on-site reading, Download and Share.
 	 * Shown twice on the page: in the result panel and again under the chart data, so nobody has to scroll back
 	 * up. The reading focus is shared between the two (bound from the page).
 	 */
 	let {
 		chart, meta, share, topic = $bindable(), place, onexpand, onsettle
 	}: {
-		chart: Chart; meta: ExportMeta; share: ShareState; topic: Topic;
+		chart: Chart; meta: ExportMeta; share: ShareState; topic: ReadingTopic;
 		/** Which copy this is: ids stay unique on the page, and analytics tell the two apart. */
 		place: 'top' | 'bottom';
 		/** true just before a drawer opens, false once the last one has finished closing. */
@@ -30,8 +31,6 @@
 
 	const msg = $derived(i18n.m);
 
-	// The chart and prompt for an AI; ChatGPT and Perplexity get it in their link and answer at once.
-	const aiText = $derived(buildAiText(chart, meta, topic, msg));
 
 	/** Both pictures, as files ready to hand to the share sheet or the download. New when the chart or language changes. */
 	const buildPictures = $derived.by(() => {
@@ -78,10 +77,7 @@
 	const buildShareUrl = () => chartUrl(location.origin, shareFragment(share));
 </script>
 
-<AiBlock
-	text={aiText} topics={TOPICS} bind:topic topicName={(t) => msg.topics[t]}
-	label={msg.buttons.askAi} sub={msg.buttons.askAiSub} {place}
-/>
+<ReadingButton mode="single" topics={READING_TOPICS} bind:topic topicName={(t) => msg.topics[t]} {place} />
 <ActionMenus
 	ids="drawer" {place} imageSub={msg.download.imageSub} textSub={msg.download.textSub}
 	onimage={downloadImage} ontext={download}

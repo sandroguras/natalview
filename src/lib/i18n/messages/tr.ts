@@ -118,12 +118,6 @@ const tr: Messages = {
 		imageError: 'Görsel oluşturulamadı. Bunun yerine metin dosyasını dene.'
 	},
 	buttons: {
-		askAi: 'ChatGPT’ye sor',
-		askAiSub: (topic: string) => `harita + hazır istem: ${topic}`,
-		copiedAi: 'Kopyalandı. Yapay zekâ sohbetine yapıştır',
-		aiOr: 'ya da',
-		copyText: 'Metni kopyala',
-		aiPaste: 'Metin kopyalandı: sohbet boşsa oraya yapıştır',
 		download: 'İndir',
 		preparingImage: 'Görsel hazırlanıyor…',
 		share: 'Paylaş',
@@ -284,8 +278,6 @@ const tr: Messages = {
 		unknownTime: (label: string) =>
 			`${label}: doğum saati bilinmiyor, bu yüzden Ay’ın konumu yaklaşık; Yükselen ve evler hesaba katılmadı.`,
 		timeUnknownCell: 'saat bilinmiyor',
-		askAi: 'ChatGPT’ye uyumumuzu sor',
-		askAiSub: (topic: string) => `iki harita + hazır istem: ${topic}`,
 		change: 'İkinci kişiyi değiştir',
 		back: 'Tek haritaya dön',
 		privacy: 'Bu bağlantı iki kişinin doğum bilgilerini taşır.',

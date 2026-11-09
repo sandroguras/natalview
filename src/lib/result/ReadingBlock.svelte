@@ -1,0 +1,77 @@
+<script lang="ts">
+	import { formatDegMin, formatOrb } from '$lib/astro/format';
+	import { ASPECT_GLYPHS, ASPECT_TONE, BODY_GLYPHS, SIGN_GLYPHS, elementOf } from '$lib/astro/glyphs';
+	import type { BodyId } from '$lib/astro/types';
+	import { i18n } from '$lib/i18n/locale.svelte';
+	import { resolveBasis, type BasisContext } from '$lib/reading/basis';
+	import { basisWords } from '$lib/reading/plainText';
+	import type { ReadingSection } from '$lib/reading/types';
+
+	/** One section of a reading: heading, what it rests on (from the chart itself), text and the optional lists. */
+	let { section, ctx }: { section: ReadingSection; ctx: BasisContext } = $props();
+
+	const msg = $derived(i18n.m);
+	const basis = $derived(section.basis.map((r) => resolveBasis(r, ctx)).filter((b) => b !== null));
+	const spoken = $derived(basis.map((b) => basisWords(b, msg)).join(' · '));
+</script>
+
+{#snippet body(id: BodyId)}
+	<span class:sym={!BODY_GLYPHS[id].isText} class:txt={BODY_GLYPHS[id].isText}>{BODY_GLYPHS[id].glyph}</span>
+{/snippet}
+{#snippet chip(who: 'A' | 'B' | null)}
+	{#if who}<span class="chip {who === 'A' ? 'a' : 'b'}">{who}</span>{/if}
+{/snippet}
+
+<section class="block">
+	<h3>{section.heading}</h3>
+	{#if basis.length}
+		<p class="basis" aria-label={spoken}>
+			{#each basis as b, i}
+				<span class="item" aria-hidden="true">
+					{#if b.kind === 'placement'}
+						{@render chip(b.owner)}{@render body(b.point.id)}
+						<span class="sym {elementOf(b.point.sign)}">{SIGN_GLYPHS[b.point.sign]}</span>
+						<span class="num">{formatDegMin(b.point.lon)}</span>
+						{#if b.point.house !== null}<span class="house">{msg.reading.house(b.point.house)}</span>{/if}
+					{:else}
+						{@render chip(b.aOwner)}{@render body(b.a)}
+						<span class="sym {ASPECT_TONE[b.type]}">{ASPECT_GLYPHS[b.type]}</span>
+						{@render chip(b.bOwner)}{@render body(b.b)}
+						<span class="num">{msg.reading.orb(formatOrb(b.orb))}</span>
+					{/if}
+				</span>{#if i < basis.length - 1}<span class="dot" aria-hidden="true">·</span>{/if}
+			{/each}
+		</p>
+	{/if}
+	{#each section.paragraphs as p}<p class="para">{p}</p>{/each}
+	{#if section.strengths.length || section.watchOut.length}
+		<div class="lists">
+			{#if section.strengths.length}
+				<div><h4>{msg.reading.strengths}</h4><ul>{#each section.strengths as s}<li>{s}</li>{/each}</ul></div>
+			{/if}
+			{#if section.watchOut.length}
+				<div><h4>{msg.reading.watchOut}</h4><ul>{#each section.watchOut as s}<li>{s}</li>{/each}</ul></div>
+			{/if}
+		</div>
+	{/if}
+</section>
+
+<style>
+	.block + :global(.block) { margin-top: 2.25rem; }
+	h3 { margin: 0 0 0.375rem; font: 500 1.5rem/1.15 var(--serif); color: var(--ink); }
+	.basis { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.5rem; margin: 0 0 0.875rem; color: var(--metal); font-size: 0.8125rem; }
+	.item { display: inline-flex; align-items: baseline; gap: 0.25rem; white-space: nowrap; }
+	.sym { font-size: 1rem; }
+	.txt { font: 600 0.6875rem var(--sans); letter-spacing: 0.04em; }
+	.num { font: 400 0.75rem var(--mono); font-variant-numeric: tabular-nums; }
+	.house { color: var(--dim); font-size: 0.75rem; }
+	.dot { color: var(--faint); }
+	.chip { display: inline-block; min-width: 1.125rem; padding: 0 0.25rem; border-radius: 0.1875rem; color: var(--ink); font: 600 0.625rem/1.125rem var(--sans); text-align: center; }
+	.chip.a { background: var(--chip-a); }
+	.chip.b { background: var(--chip-b); }
+	.para { margin: 0 0 0.75rem; font-size: 1rem; line-height: 1.65; color: var(--ink); }
+	.lists { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 1rem 1.5rem; margin: 1rem 0 0; padding: 0.875rem 1rem; border: 1px solid var(--line); border-radius: 0.375rem; background: color-mix(in srgb, var(--bg) 40%, transparent); }
+	h4 { margin: 0 0 0.375rem; color: var(--dim); font: 600 0.6875rem var(--sans); letter-spacing: 0.08em; text-transform: uppercase; }
+	ul { margin: 0; padding-left: 1.125rem; font-size: 0.9375rem; line-height: 1.55; }
+	li + li { margin-top: 0.25rem; }
+</style>

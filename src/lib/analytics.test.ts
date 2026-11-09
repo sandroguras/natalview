@@ -16,8 +16,8 @@ describe('track', () => {
 
 	it('tags events with the language the page is in', () => {
 		setAnalyticsLang('ru');
-		track('copy_ai');
-		expect(vercelTrack).toHaveBeenCalledWith('copy_ai', { lang: 'ru' });
+		track('reading_save');
+		expect(vercelTrack).toHaveBeenCalledWith('reading_save', { lang: 'ru' });
 		setAnalyticsLang('en');
 	});
 
@@ -27,7 +27,7 @@ describe('track', () => {
 	});
 
 	it('refuses props that look like a time of day', () => {
-		expect(() => track('copy_ai', { note: '7:40' })).toThrow();
+		expect(() => track('reading_save', { note: '7:40' })).toThrow();
 		expect(vercelTrack).not.toHaveBeenCalled();
 	});
 });

@@ -124,12 +124,6 @@ const it: Messages = {
 		imageError: 'Impossibile creare l’immagine. Prova invece il file di testo.'
 	},
 	buttons: {
-		askAi: 'Chiedi a ChatGPT',
-		askAiSub: (topic: string) => `tema + prompt pronto: ${topic}`,
-		copiedAi: 'Copiato. Incollalo nella chat della tua IA',
-		aiOr: 'oppure',
-		copyText: 'Copia il testo',
-		aiPaste: 'Testo copiato: se la chat è vuota, incollalo',
 		download: 'Scarica',
 		preparingImage: 'Preparo l’immagine…',
 		share: 'Condividi',
@@ -292,8 +286,6 @@ const it: Messages = {
 		unknownTime: (label: string) =>
 			`${label}: l’ora di nascita è sconosciuta, quindi la Luna è approssimativa e l’Ascendente e le case sono omessi.`,
 		timeUnknownCell: 'ora sconosciuta',
-		askAi: 'Chiedi a ChatGPT della nostra compatibilità',
-		askAiSub: (topic: string) => `entrambi i temi + prompt pronto: ${topic}`,
 		change: 'Cambia la seconda persona',
 		back: 'Torna a un solo tema',
 		privacy: 'Questo link contiene i dati di nascita di due persone.',

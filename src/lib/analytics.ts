@@ -3,8 +3,6 @@ import { track as vercelTrack } from '@vercel/analytics';
 /** Every event the site sends. Listed at run time too, so tests can check what exists. */
 export const ANALYTICS_EVENTS = [
 	'cast',
-	'copy_ai',
-	'ask_ai',
 	'download_txt',
 	'download_png',
 	'share_link',

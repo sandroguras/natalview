@@ -131,12 +131,6 @@ const de: Messages = {
 		imageError: 'Das Bild konnte nicht erstellt werden. Versuch es stattdessen mit der Textdatei.'
 	},
 	buttons: {
-		askAi: 'ChatGPT fragen',
-		askAiSub: (topic: string) => `Horoskop + fertiger Prompt: ${topic}`,
-		copiedAi: 'Kopiert. Füg es in deinen KI-Chat ein',
-		aiOr: 'oder',
-		copyText: 'Text kopieren',
-		aiPaste: 'Text auch kopiert: Ist der Chat leer, füg ihn dort ein',
 		download: 'Herunterladen',
 		preparingImage: 'Bild wird erstellt…',
 		share: 'Teilen',
@@ -298,8 +292,6 @@ const de: Messages = {
 		unknownTime: (label: string) =>
 			`${label}: Die Geburtszeit ist unbekannt, daher ist der Mond nur ungefähr bestimmt, Aszendent und Häuser fehlen.`,
 		timeUnknownCell: 'Zeit unbekannt',
-		askAi: 'ChatGPT nach unserer Kompatibilität fragen',
-		askAiSub: (topic: string) => `beide Horoskope + fertiger Prompt: ${topic}`,
 		change: 'Zweite Person ändern',
 		back: 'Zurück zum Einzelhoroskop',
 		privacy: 'Dieser Link enthält die Geburtsdaten von zwei Personen.',

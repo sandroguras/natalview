@@ -115,12 +115,6 @@ const zh: Messages = {
 		imageError: '无法生成图片。请改用文本文件。'
 	},
 	buttons: {
-		askAi: '问 ChatGPT',
-		askAiSub: (topic: string) => `星盘 + 现成的提示词：${topic}`,
-		copiedAi: '已复制，粘贴到你的 AI 对话中',
-		aiOr: '或',
-		copyText: '复制文本',
-		aiPaste: '文本已复制：如果对话框是空的，粘贴进去即可',
 		download: '下载',
 		preparingImage: '正在生成图片…',
 		share: '分享',
@@ -281,8 +275,6 @@ const zh: Messages = {
 		unknownTime: (label: string) =>
 			`${label}：出生时间未知，所以月亮位置是近似的，上升点和宫位已省略。`,
 		timeUnknownCell: '时间未知',
-		askAi: '向 ChatGPT 询问我们的合盘',
-		askAiSub: (topic: string) => `两张星盘 + 现成的提示词：${topic}`,
 		change: '更换第二个人',
 		back: '返回单张星盘',
 		privacy: '这个链接包含两个人的出生信息。',

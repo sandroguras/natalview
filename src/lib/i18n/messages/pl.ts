@@ -129,12 +129,6 @@ const pl: Messages = {
 		imageError: 'Nie udało się utworzyć obrazu. Spróbuj pliku tekstowego.'
 	},
 	buttons: {
-		askAi: 'Zapytaj ChatGPT',
-		askAiSub: (topic: string) => `horoskop + gotowy prompt: ${topic}`,
-		copiedAi: 'Skopiowano. Wklej do czatu z AI',
-		aiOr: 'lub',
-		copyText: 'Kopiuj tekst',
-		aiPaste: 'Tekst też skopiowany: jeśli czat jest pusty, wklej go',
 		download: 'Pobierz',
 		preparingImage: 'Przygotowuję obraz…',
 		share: 'Udostępnij',
@@ -297,8 +291,6 @@ const pl: Messages = {
 		unknownTime: (label: string) =>
 			`${label}: godzina urodzenia jest nieznana, więc Księżyc jest przybliżony, a ascendent i domy pominięto.`,
 		timeUnknownCell: 'godzina nieznana',
-		askAi: 'Zapytaj ChatGPT o naszą zgodność',
-		askAiSub: (topic: string) => `oba horoskopy + gotowy prompt: ${topic}`,
 		change: 'Zmień drugą osobę',
 		back: 'Wróć do jednego horoskopu',
 		privacy: 'Ten link zawiera dane urodzenia dwóch osób.',

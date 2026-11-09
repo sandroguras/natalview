@@ -115,12 +115,6 @@ const ja: Messages = {
 		imageError: '画像を作成できませんでした。テキストファイルをお試しください。'
 	},
 	buttons: {
-		askAi: 'ChatGPTに聞く',
-		askAiSub: (topic: string) => `チャート＋プロンプト：${topic}`,
-		copiedAi: 'コピーしました。AIチャットに貼り付けてください',
-		aiOr: 'または',
-		copyText: 'テキストをコピー',
-		aiPaste: 'テキストもコピーしました。チャットが空なら貼り付けてください',
 		download: 'ダウンロード',
 		preparingImage: '画像を準備中…',
 		share: '共有',
@@ -281,8 +275,6 @@ const ja: Messages = {
 		unknownTime: (label: string) =>
 			`${label}：出生時刻が不明のため、月は概算で、アセンダントとハウスは省略しています。`,
 		timeUnknownCell: '時刻不明',
-		askAi: 'ChatGPTに2人の相性を聞く',
-		askAiSub: (topic: string) => `2つのチャート＋プロンプト：${topic}`,
 		change: '2人目を変更',
 		back: '1つのチャートに戻る',
 		privacy: 'このリンクには2人分の出生データが含まれています。',

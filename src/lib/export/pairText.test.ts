@@ -7,8 +7,7 @@ import { DEFAULT_SETTINGS } from '$lib/astro/types';
 import { pairFixture, type PairFixture } from '$lib/astro/__fixtures__/pair';
 import en from '$lib/i18n/messages/en';
 import ru from '$lib/i18n/messages/ru';
-import { aiUrl } from './aiLinks';
-import { buildPairAiText, PAIR_LINK_MAX, pairLinkText, pairTxtFilename } from './pairText';
+import { buildPairAiText, pairTxtFilename } from './pairText';
 
 const fixture = (name: string) => readFileSync(`src/lib/i18n/__fixtures__/${name}`, 'utf8');
 
@@ -81,28 +80,6 @@ describe('buildPairAiText', () => {
 		expect(full()).toBe(fixture('ai-pair-love.en.txt'));
 		const t = buildPairAiText(f.pairA, f.metaA, f.pairBNoTime, f.metaBNoTime, crossNoTime, 'love', en);
 		expect(t).toBe(fixture('ai-pair-unknown.en.txt'));
-	});
-});
-
-describe('pairLinkText', () => {
-	it('is the full text when it fits', () => {
-		const t = pairLinkText(f.pairA, f.metaA, f.pairB, f.metaB, cross, 'love', en);
-		expect(t).toBe(full());
-	});
-	it('fits the Russian ChatGPT link for the test pair', () => {
-		const t = pairLinkText(f.pairA, f.metaA, f.pairB, f.metaB, cross, 'love', ru);
-		expect(aiUrl('chatgpt', t).length).toBeLessThanOrEqual(PAIR_LINK_MAX);
-	});
-	it('drops the widest aspects and says so when too long', () => {
-		const many = Array.from({ length: 400 }, (_, i) => ({ ...cross[i % cross.length], orb: 0.01 + i * 0.01 }));
-		const t = pairLinkText(f.pairA, f.metaA, f.pairB, f.metaB, many, 'love', ru);
-		expect(aiUrl('chatgpt', t).length).toBeLessThanOrEqual(PAIR_LINK_MAX);
-		const m = t.trimEnd().match(/\n\((\d+) wider aspects left out; copy the full text for all\)$/);
-		expect(m).not.toBeNull();
-		const kept = t.split('\n').filter((l) => /^A \w+ \w+ B \w+ \(/.test(l)).length;
-		expect(kept + +m![1]).toBe(400);
-		const full400 = buildPairAiText(f.pairA, f.metaA, f.pairB, f.metaB, many, 'love', ru);
-		expect(full400).not.toContain('left out');
 	});
 });
 

@@ -4,7 +4,7 @@
 	import type { CrossAspect } from '$lib/astro/synastry';
 	import { track } from '$lib/analytics';
 	import type { ExportMeta } from '$lib/export/aiText';
-	import { buildPairAiText, pairLinkText, pairTxtFilename } from '$lib/export/pairText';
+	import { buildPairAiText, pairTxtFilename } from '$lib/export/pairText';
 	import { PAIR_TOPICS, type PairLabels, type PairTopic } from '$lib/content/pair';
 	import type { ShareState } from '$lib/share/link';
 	import { chartUrl, pairFragment } from '$lib/share/short';
@@ -12,12 +12,12 @@
 	import { incognito } from '$lib/share/incognito.svelte';
 	import Wheel from '$lib/wheel/Wheel.svelte';
 	import ActionMenus from './ActionMenus.svelte';
-	import AiBlock from './AiBlock.svelte';
+	import ReadingButton from './ReadingButton.svelte';
 	import { tick } from 'svelte';
 	import { downloadBlob, downloadText } from '$lib/ui/download';
 
 	/**
-	 * What a visitor can do with a pair: the topic, Ask ChatGPT about the pair and the other AIs, Download and
+	 * What a visitor can do with a pair: the topic and the on-site compatibility reading, Download and
 	 * Share. Shown twice, like ResultActions: in the pair panel and under the chart data (the topic is shared).
 	 */
 	let {
@@ -32,9 +32,6 @@
 
 	const msg = $derived(i18n.m);
 
-	// The full text is copied and goes to Gemini; ChatGPT and Perplexity get it in their link, cut to fit.
-	const aiText = $derived(buildPairAiText(chartA, metaA, chartB, metaB, cross, topic, msg));
-	const aiLinkText = $derived(pairLinkText(chartA, metaA, chartB, metaB, cross, topic, msg));
 
 	let openMenu = $state<'download' | 'share' | null>(null);
 
@@ -100,16 +97,13 @@
 	}
 
 	function download() {
-		downloadText(pairTxtFilename(metaA, metaB), aiText);
+		downloadText(pairTxtFilename(metaA, metaB), buildPairAiText(chartA, metaA, chartB, metaB, cross, topic, msg));
 		track('download_txt', { place, mode: 'pair' });
 	}
 	const buildShareUrl = () => chartUrl(location.origin, pairFragment(shareA, shareB));
 </script>
 
-<AiBlock
-	text={aiText} linkText={aiLinkText} topics={PAIR_TOPICS} bind:topic topicName={(t) => msg.pairTopics[t]}
-	label={msg.pair.askAi} sub={msg.pair.askAiSub} {place} mode="pair"
-/>
+<ReadingButton mode="pair" topics={PAIR_TOPICS} bind:topic topicName={(t) => msg.pairTopics[t]} {place} />
 <ActionMenus
 	ids="pair" {place} bind:open={openMenu} imageSub="PNG · {labels.pair}" textSub=".txt · {labels.pair}"
 	onimage={downloadImage} ontext={download}

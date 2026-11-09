@@ -128,12 +128,6 @@ const ro: Messages = {
 		imageError: 'Nu am putut crea imaginea. Încearcă fișierul text.'
 	},
 	buttons: {
-		askAi: 'Întreabă ChatGPT',
-		askAiSub: (topic: string) => `hartă + prompt gata făcut: ${topic}`,
-		copiedAi: 'Copiat. Lipește-l în chatul cu AI',
-		aiOr: 'sau',
-		copyText: 'Copiază textul',
-		aiPaste: 'Textul e și copiat: dacă chatul e gol, lipește-l',
 		download: 'Descarcă',
 		preparingImage: 'Pregătesc imaginea…',
 		share: 'Distribuie',
@@ -296,8 +290,6 @@ const ro: Messages = {
 		unknownTime: (label: string) =>
 			`${label}: ora nașterii nu este cunoscută, așa că Luna este aproximativă, iar Ascendentul și casele sunt omise.`,
 		timeUnknownCell: 'ora necunoscută',
-		askAi: 'Întreabă ChatGPT despre compatibilitatea noastră',
-		askAiSub: (topic: string) => `ambele hărți + prompt gata făcut: ${topic}`,
 		change: 'Schimbă a doua persoană',
 		back: 'Înapoi la o singură hartă',
 		privacy: 'Acest link conține datele de naștere ale a două persoane.',
