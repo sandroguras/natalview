@@ -18,15 +18,20 @@
 </script>
 
 <div class="line">
-	<PersonChip {chip} />
-	<span class="what">{summary}</span>
-	<button type="button" class="edit" onclick={onedit}>{m.pair.edit}</button>
+	<div class="head">
+		<PersonChip {chip} />
+		<button type="button" class="edit" onclick={onedit}>{m.pair.edit}</button>
+	</div>
+	<p class="what">{summary}</p>
 </div>
 
 <style>
-	.line { display: flex; align-items: center; gap: 0.75rem; min-width: 0; margin: 0 0 1.75rem; padding: 0.625rem 0.75rem; border: 1px solid var(--line); border-radius: 0.75rem; }
-	.line :global(.chip) { flex: none; max-width: 45%; }
-	.what { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 400 0.8125rem var(--mono); color: var(--dim); }
+	/* The chip with Edit beside it, then the date, time and place in full on their own line (a phone has no room
+	   for all three next to the chip). */
+	.line { margin: 0 0 1.75rem; padding: 0.75rem 0.875rem 0.875rem; border: 1px solid var(--line); border-radius: 0.75rem; }
+	.head { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; min-width: 0; }
+	.head :global(.chip) { min-width: 0; }
+	.what { margin: 0.625rem 0 0; font: 400 0.8125rem/1.45 var(--mono); color: var(--dim); overflow-wrap: anywhere; }
 	.edit { flex: none; background: none; border: 0; padding: 0; color: var(--metal); font: 400 0.8125rem var(--sans); text-decoration: underline; text-underline-offset: 0.1875rem; }
 	.edit:hover { transform: none; }
 	@media (pointer: coarse) { .edit { min-height: 2.75rem; padding: 0 0.25rem; } }

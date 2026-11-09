@@ -52,7 +52,7 @@ describe('pair events', () => {
 
 	it('exist', async () => {
 		const { ANALYTICS_EVENTS } = await import('./analytics');
-		for (const e of ['pair_start', 'pair_cast', 'open_shared_pair', 'share_pair']) expect(ANALYTICS_EVENTS).toContain(e);
+		for (const e of ['pair_start', 'pair_cast', 'open_shared_pair', 'share_pair', 'tab_switch']) expect(ANALYTICS_EVENTS).toContain(e);
 	});
 
 	it('never carry a date, a time or a sign name', async () => {
