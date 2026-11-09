@@ -193,12 +193,18 @@
 		<p class="note err">{msg.form.outOfRange}</p>
 	{/if}
 
-	<!-- Always open: tucked in a dropdown, people missed that the zodiac and houses can be changed. -->
+	<!-- Closed by default (as before eb7ef18): friends testing the site were baffled by zodiac, houses and node, and
+	     most people keep the defaults. The closed row says what is set, so nobody has to open it to know. -->
 	{#if second}
 		<p class="fine same">{msg.pair.sameSettings(settingNames(second.settings))}</p>
 	{:else}
-	<fieldset class="settings">
-		<legend>{msg.form.settings}</legend>
+	<details class="settings">
+		<summary>
+			<span class="s-title">{msg.form.settings}</span>
+			<span class="s-now">{settingNames(value.settings)}</span>
+			<svg class="s-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+		</summary>
+		<div class="s-body">
 		<div class="pair">
 			<div class="field">
 				<label for="zodiac">{msg.form.zodiac}</label>
@@ -221,7 +227,8 @@
 				<option value="true">{msg.form.trueNode}</option>
 			</select>
 		</div>
-	</fieldset>
+		</div>
+	</details>
 	{/if}
 
 	<button class="cast" type="submit" disabled={resolved?.status !== 'ok'} aria-describedby={blocker ? `cast-blocker${sx}` : undefined}>{submitLabel ?? (second ? msg.pair.show : msg.form.cast)}</button>
@@ -270,8 +277,18 @@
 	.link { background: none; border: 0; padding: 0; color: var(--metal); font: 400 0.75rem var(--sans); text-decoration: underline; text-underline-offset: 0.1875rem; }
 	.link:hover { transform: none; }
 	/* Just more fields of the form: no line, no visible title (the legend stays for screen readers). */
-	.settings { min-width: 0; margin: 1rem 0 0.25rem; padding: 0; border: 0; }
-	.settings legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+	/* One quiet row like the fields above (label left, hairline under it); opens into the three selects. */
+	.settings { min-width: 0; margin: 0.75rem 0 1.25rem; }
+	.settings summary { display: flex; align-items: center; gap: 0.75rem; min-height: 2.5rem; list-style: none; cursor: pointer; border-bottom: 1px solid var(--line); }
+	.settings summary::-webkit-details-marker { display: none; }
+	.settings summary:focus-visible { outline: 2px solid var(--metal); outline-offset: 2px; }
+	.s-title { flex: none; font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.11em; text-transform: uppercase; color: var(--dim); }
+	/* width 0 + flex-grow: the summary takes what is left and never widens the card (one-line text otherwise sets
+	   the card's minimum width, and on phones the page scrolled sideways). */
+	.s-now { flex: 1 1 0; width: 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: right; font-size: 0.8125rem; color: var(--faint); }
+	.s-chev { flex: none; width: 1rem; height: 1rem; fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.2s; }
+	.settings[open] .s-chev { transform: rotate(180deg); }
+	.s-body { padding-top: 1rem; }
 	.cast { width: 100%; margin-top: 0.25rem; padding: 0.9375rem; background: var(--metal); border: 1px solid var(--metal); color: var(--btn-ink); letter-spacing: 0.03em; }
 	.cast:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
 	.fine { font-size: 0.75rem; color: var(--faint); margin: 0.75rem 0 0; }
@@ -288,6 +305,7 @@
 		.offset-row input, .save { height: 2.75rem; }
 		.save { padding: 0 1.25rem; font-size: 0.875rem; }
 		.check { min-height: 2.75rem; font-size: 0.875rem; gap: 0.625rem; }
+		.settings summary { min-height: 2.75rem; }
 		.check input { width: 1.25rem; height: 1.25rem; min-height: 0; margin: 0; }
 		.unknown { margin: 0.5rem 0 1rem; }
 		.link { display: inline-flex; align-items: center; min-height: 2.75rem; }
