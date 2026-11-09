@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { initEphemeris } from '$lib/astro/ephemeris';
 import { DEFAULT_SETTINGS } from '$lib/astro/types';
@@ -5,7 +6,7 @@ import en from '$lib/i18n/messages/en';
 import { decodeShare } from '$lib/share/link';
 import { parsePair, parseShort, shareFragment } from '$lib/share/short';
 import { castForm } from './castForm';
-import { chipLabels, firstPersonReady, formSunSign, isTabHash, pairStepFor, precheckPair } from './homeTabs';
+import { chipLabels, firstPersonReady, formSunSign, isTabHash, pairStepFor, precheckPair, TAB_HASH } from './homeTabs';
 import type { BirthFormValue } from './types';
 
 const lisbon = { id: 2267057, label: 'Lisbon, Lisbon, Portugal', lat: 38.7167, lon: -9.1333, tz: 'Europe/Lisbon' };
@@ -32,6 +33,13 @@ describe('the Compatibility tab address', () => {
 		const r = castForm(form(), DEFAULT_SETTINGS);
 		if (r.kind !== 'ok') throw new Error(r.kind);
 		for (const h of ['', '#', '#compat', '#compatibility2', `#${shareFragment(r.share)}`]) expect(isTabHash(h)).toBe(false);
+	});
+
+	it('is spotted before the page is drawn, so the Natal chart tab never flashes first', () => {
+		// app.html cannot import TAB_HASH: its early script must name the same hash.
+		const html = readFileSync('src/app.html', 'utf8');
+		expect(html).toContain(`location.hash === '#${TAB_HASH}'`);
+		expect(html).toContain('data-tab-pending');
 	});
 
 	it('never opens as a chart or a pair', () => {

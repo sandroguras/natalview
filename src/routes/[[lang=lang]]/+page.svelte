@@ -337,12 +337,14 @@
 		onScreen.home = { tab: homeTab, step: pairStep, b: $state.snapshot(tabB) };
 	});
 
-	/** `/#compatibility`: straight to the Compatibility tab. */
+	/** `/#compatibility`: straight to the Compatibility tab, then the form card shows (app.html held it back). */
 	function openTabFromLink() {
 		homeTab = 'pair';
 		pairStep = 1;
 		track('tab_switch', tabSwitchProps('pair', 'link'));
+		void tick().then(showPanel);
 	}
+	const showPanel = () => document.documentElement.removeAttribute('data-tab-pending');
 	function pickTab(tab: HomeTab) {
 		engineError = '';
 		// The first person may have been changed on the Natal chart tab: step 2 only while they can still be cast.
@@ -663,6 +665,8 @@
 		box-shadow: 0 1.875rem 5.625rem -1.875rem color-mix(in srgb, var(--bg) 95%, transparent);
 	}
 	.panel { padding: 1.875rem 1.875rem 1.625rem; }
+	/* A link to the Compatibility tab: blank card (not the Natal chart tab) until the app has switched tabs. */
+	:global(html[data-tab-pending]) .panel > * { visibility: hidden; }
 	.data { width: 100%; max-width: 96.5rem; margin: 0.5rem auto 3rem; padding: 1.125rem 1.75rem 1.75rem; animation: rise 0.6s ease both; }
 	/* Under the chart data: a hairline, then the actions in the panel's width. */
 	.next { margin-top: 1.75rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }

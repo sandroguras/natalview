@@ -8,6 +8,12 @@
 			try { var t = localStorage.getItem('theme'); } catch (e) {}
 			document.documentElement.dataset.theme =
 				t === 'light' || t === 'dark' ? t : matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+			// A link to the Compatibility tab: the page is built with the Natal chart tab open, so the form card stays
+			// blank until the app has switched tabs (the page removes the mark; the timer is a safety net).
+			if (location.hash === '#compatibility') {
+				document.documentElement.setAttribute('data-tab-pending', '');
+				setTimeout(function () { document.documentElement.removeAttribute('data-tab-pending'); }, 3000);
+			}
 			// Arriving from a language switch (src/lib/ui/pageFade.ts sets the flag, app.css animates). Browsers
 			// with cross-document view transitions melt the old page into this one; any other arrival skips
 			// that transition. Browsers without it get a soft fade-in instead.
