@@ -29,11 +29,14 @@
 	import { LOCALE_INFO } from '$lib/i18n/locales';
 	import { countryName } from '$lib/places/countryName';
 	import { onScreen } from '$lib/share/current.svelte';
-	import { takeDraft } from '$lib/form/draft';
+	import { takeDraft, takeHomeDraft } from '$lib/form/draft';
+	import HomeTabs from '$lib/form/HomeTabs.svelte';
+	import PersonLine from '$lib/form/PersonLine.svelte';
+	import { chipLabels, formSunSign, isTabHash, pairStepFor, precheckPair, TAB_HASH, type HomeTab, type PairStep } from '$lib/form/homeTabs';
 	import { castForm } from '$lib/form/castForm';
 	import { findCrossAspects, type CrossAspect } from '$lib/astro/synastry';
 	import { pairLabels, type PairTopic } from '$lib/content/pair';
-	import { nextView, pairCastProps, pairStartProps, type View, type ViewEvent } from '$lib/share/pairState';
+	import { nextView, pairCastProps, pairStartProps, tabSwitchProps, type View, type ViewEvent } from '$lib/share/pairState';
 	import AddPairButton from '$lib/result/AddPairButton.svelte';
 	import PairActions from '$lib/result/PairActions.svelte';
 	import PairPanel from '$lib/result/PairPanel.svelte';
@@ -84,6 +87,17 @@
 	let linkNote = $state('');
 	/** The second form was opened by "Change second person": B's form as it was, for Cancel to bring the pair back. */
 	let changing = $state<BirthFormValue | null>(null);
+
+	// The home screen's two tabs. Natal chart and Compatibility's first person are the same `form`; the tab's second
+	// person is its own value, untouched by the "add a second person" route's resets, and lives until reload.
+	let homeTab = $state<HomeTab>('single');
+	let pairStep = $state<PairStep>(1);
+	let tabB = $state<BirthFormValue>(blankForm());
+	/** The chips need the ephemeris; until it loads they read "First person" / "Second person". */
+	let engineReady = $state(false);
+	const signA = $derived(engineReady ? formSunSign(form, form.settings.zodiac) : null);
+	const signB = $derived(engineReady ? formSunSign(tabB, form.settings.zodiac) : null);
+	const chips = $derived(chipLabels(signA, signB, msg));
 	const paired = $derived(view === 'pair' && chart && pair ? { a: chart, b: pair.chart, labels: pairLabels(chart, pair.chart, msg) } : null);
 	const shown = $derived(paired && show === 'b' ? paired.b : chart);
 	/** The pair view always shows finished wheels: switching redraws at once. */
@@ -135,13 +149,21 @@
 	onMount(() => {
 		reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 		if (reduced) swap = { duration: 0, easing: cubicInOut };
-		initEphemeris().catch(() => (engineError = msg.errors.engine));
-		if (location.hash) openShared();
+		initEphemeris().then(() => (engineReady = true), () => (engineError = msg.errors.engine));
+		if (isTabHash(location.hash)) openTabFromLink();
+		else if (location.hash) openShared();
 		else {
-			// The form typed before switching language comes back here.
+			// The form typed before switching language comes back here, with the tab, the step and the second person.
 			try {
 				const draft = takeDraft(sessionStorage);
 				if (draft) form = draft;
+				const home = takeHomeDraft(sessionStorage);
+				if (home) {
+					homeTab = home.tab;
+					if (home.b) tabB = home.b;
+					pairStep = pairStepFor(home.step, form);
+					setHomeAddress();
+				}
 			} catch {}
 		}
 		window.addEventListener('hashchange', openShared);
@@ -153,6 +175,7 @@
 	});
 
 	async function openShared() {
+		if (isTabHash(location.hash)) return openTabFromLink();
 		const both = parsePair(location.hash);
 		if (both) return openSharedPair(both);
 		const short = parseShort(location.hash);
@@ -221,7 +244,12 @@
 		}
 	}
 
-	async function cast(opts: { instant?: boolean } = {}) {
+	/**
+	 * `instant`: a chart from a link (complete wheel, marked as shared). `pairWith`: the first person of a pair cast
+	 * from the Compatibility tab, the second right after in the same update (so the single result never shows in
+	 * between); no `cast` event (that counts people who cast their own chart).
+	 */
+	async function cast(opts: { instant?: boolean; pairWith?: BirthFormValue } = {}) {
 		// castForm builds the chart synchronously, so the ephemeris loads first.
 		try {
 			await initEphemeris();
@@ -264,8 +292,13 @@
 		const { jdUT, settings } = r.chart.input;
 		// The result shows at once, while the wheel is still drawing, so sharing never waits on the animation.
 		showResult = true;
+		// After any result the Compatibility tab opens on its first step again, both people as they were typed.
+		pairStep = 1;
 		const castId = ++casts;
-		track('cast', { zodiac: settings.zodiac, houseSystem: settings.houseSystem });
+		if (opts.pairWith) {
+			formB = opts.pairWith;
+			castB();
+		} else track('cast', { zodiac: settings.zodiac, houseSystem: settings.houseSystem });
 
 		import('$lib/astro/crosscheck')
 			.then(({ crossCheck }) => {
@@ -278,9 +311,9 @@
 
 		// Phones: back to the very top, not to the wheel's edge. On an iPhone the page runs under the status bar,
 		// so a wheel scrolled flush to the top was clipped by the notch; the header above it keeps that room.
-		if (isPhoneLayout() && !instant) window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+		if (isPhoneLayout() && !instant && !opts.pairWith) window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
 		const total = totalDuration(chart.points.length, chart.aspects.length);
-		if (reduced || instant) {
+		if (reduced || instant || opts.pairWith) {
 			finish();
 			return;
 		}
@@ -301,7 +334,55 @@
 		// form is not carried).
 		onScreen.fragment = showResult && share ? (paired && pair ? pairFragment(share, pair.share) : shareFragment(share)) : null;
 		onScreen.form = form;
+		onScreen.home = { tab: homeTab, step: pairStep, b: $state.snapshot(tabB) };
 	});
+
+	/** `/#compatibility`: straight to the Compatibility tab, then the form card shows (app.html held it back). */
+	function openTabFromLink() {
+		homeTab = 'pair';
+		pairStep = 1;
+		track('tab_switch', tabSwitchProps('pair', 'link'));
+		void tick().then(showPanel);
+	}
+	const showPanel = () => document.documentElement.removeAttribute('data-tab-pending');
+	function pickTab(tab: HomeTab) {
+		engineError = '';
+		// The first person may have been changed on the Natal chart tab: step 2 only while they can still be cast.
+		if (tab === 'pair') pairStep = pairStepFor(pairStep, form);
+		track('tab_switch', tabSwitchProps(tab, 'click'));
+		setHomeAddress();
+	}
+	/** While the home form is on screen the address names the open tab (no history entry, as everywhere here). */
+	function setHomeAddress() {
+		if (showResult) return;
+		const url = location.pathname + location.search + (homeTab === 'pair' ? `#${TAB_HASH}` : '');
+		if (url !== location.pathname + location.search + location.hash) history.replaceState(null, '', url);
+	}
+	function toStep2() {
+		pairStep = 2;
+		track('pair_start', pairStartProps('tab'));
+		void tick().then(() => scrollToPanel('top'));
+	}
+	/** "Show compatibility" in the tab: both people checked first, then the first cast quietly and the pair shown. */
+	async function castPairFromTab() {
+		try {
+			await initEphemeris();
+		} catch {
+			engineError = msg.errors.engine;
+			return;
+		}
+		const kind = precheckPair(form, tabB);
+		if (kind === 'incomplete') {
+			// The second form's button is off until it is complete, so this is the first person: back to their form.
+			pairStep = pairStepFor(pairStep, form);
+			return;
+		}
+		if (kind !== 'ok') {
+			engineError = msg.errors[kind];
+			return;
+		}
+		await cast({ pairWith: $state.snapshot(tabB) });
+	}
 
 	function finish() {
 		cancelAnimationFrame(raf);
@@ -339,6 +420,7 @@
 	}
 
 	function edit() {
+		homeTab = 'single';
 		leavePair('edit-a');
 		setAddress();
 		pins = null;
@@ -444,6 +526,7 @@
 		instant = false;
 		pins = null;
 		showResult = false;
+		homeTab = 'single';
 		track('start_own');
 		window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
 	}
@@ -485,10 +568,27 @@
 				<ResultPanel {chart} {meta} {share} {mismatch} bind:topic still={instant} shared={instant} onedit={edit} onnew={startOwn} onexpand={pinPanel} onsettle={finish} onpair={() => startPair('top')} />
 			{/if}
 		{:else}
-			<!-- Chinese and Japanese put no space between words. -->
-			<h1>{msg.hero.titleBefore}<br /><i>{msg.hero.titleAccent}</i>{i18n.locale === 'zh' || i18n.locale === 'ja' ? '' : ' '}{msg.hero.titleAfter}</h1>
-			<p class="lede">{msg.hero.lede}</p>
-			<BirthForm bind:value={form} oncast={cast} />
+			<HomeTabs bind:tab={homeTab} onpick={pickTab} />
+			{#if homeTab === 'single'}
+				<!-- Chinese and Japanese put no space between words. -->
+				<h1>{msg.hero.titleBefore}<br /><i>{msg.hero.titleAccent}</i>{i18n.locale === 'zh' || i18n.locale === 'ja' ? '' : ' '}{msg.hero.titleAfter}</h1>
+				<p class="lede">{msg.hero.lede}</p>
+			{:else}
+				<h1>{msg.hero.pairTitleBefore}<br /><i>{msg.hero.pairTitleAccent}</i></h1>
+				<p class="lede">{msg.hero.pairLede}</p>
+			{/if}
+			<!-- One form for Natal chart and Compatibility's first person, so switching tabs keeps every field as typed. -->
+			{#if homeTab === 'single' || pairStep === 1}
+				<BirthForm
+					bind:value={form}
+					oncast={homeTab === 'single' ? cast : toStep2}
+					chip={homeTab === 'pair' ? { label: chips.a, tone: 'a', sign: signA } : undefined}
+					submitLabel={homeTab === 'pair' ? msg.pair.next : undefined}
+				/>
+			{:else}
+				<PersonLine chip={{ label: chips.a, tone: 'a', sign: signA }} {form} onedit={() => (pairStep = 1)} />
+				<BirthForm bind:value={tabB} oncast={castPairFromTab} second={{ settings: form.settings }} chip={{ label: chips.b, tone: 'b', sign: signB }} />
+			{/if}
 		{/if}
 	</div>
 </section>
@@ -565,6 +665,8 @@
 		box-shadow: 0 1.875rem 5.625rem -1.875rem color-mix(in srgb, var(--bg) 95%, transparent);
 	}
 	.panel { padding: 1.875rem 1.875rem 1.625rem; }
+	/* A link to the Compatibility tab: blank card (not the Natal chart tab) until the app has switched tabs. */
+	:global(html[data-tab-pending]) .panel > * { visibility: hidden; }
 	.data { width: 100%; max-width: 96.5rem; margin: 0.5rem auto 3rem; padding: 1.125rem 1.75rem 1.75rem; animation: rise 0.6s ease both; }
 	/* Under the chart data: a hairline, then the actions in the panel's width. */
 	.next { margin-top: 1.75rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }

@@ -7,7 +7,7 @@
 	import { LOCALES, LOCALE_INFO, STORAGE_KEY, localePath, type Locale } from '$lib/i18n/locales';
 	import { i18n } from '$lib/i18n/locale.svelte';
 	import { carryHash, switchHref } from '$lib/i18n/switch';
-	import { saveDraft } from '$lib/form/draft';
+	import { saveDraft, saveHomeDraft } from '$lib/form/draft';
 	import { onScreen } from '$lib/share/current.svelte';
 	import { fadeOutThen } from './pageFade';
 
@@ -43,6 +43,7 @@
 		let hash = carryHash(location.hash, onScreen.fragment);
 		if (onScreen.mode === 'form') {
 			if (onScreen.form) saveDraft($state.snapshot(onScreen.form), sessionStorage);
+			if (onScreen.home) saveHomeDraft($state.snapshot(onScreen.home), sessionStorage);
 			hash = '';
 		}
 		const href = switchHref(target, hash, location.search);

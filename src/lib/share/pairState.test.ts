@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { nextView, type View, type ViewEvent } from './pairState';
+import { nextView, pairStartProps, tabSwitchProps, type View, type ViewEvent } from './pairState';
 
 const VIEWS: View[] = ['single', 'second', 'pair'];
 
@@ -24,5 +24,14 @@ describe('nextView', () => {
 
 	it.each<ViewEvent>(['back', 'edit-a', 'new-single', 'make-own'])('"%s" leaves the pair for one chart', (e) => {
 		for (const v of VIEWS) expect(nextView(v, e)).toBe('single');
+	});
+});
+
+describe('analytics props for the home tabs', () => {
+	it('names where the second form opened, the tab included', () => {
+		expect(pairStartProps('tab')).toEqual({ place: 'tab' });
+	});
+	it('names the tab and how it was opened, nothing else', () => {
+		expect(tabSwitchProps('pair', 'link')).toEqual({ tab: 'pair', via: 'link' });
 	});
 });

@@ -28,7 +28,15 @@ const de: Messages = {
 		titleBefore: 'Der Himmel',
 		titleAccent: 'in dem Moment,',
 		titleAfter: 'als du zur Welt kamst.',
-		lede: 'Dein genaues Horoskop: direkt hier lesen oder an deine eigene KI geben.'
+		lede: 'Dein genaues Horoskop: direkt hier lesen oder an deine eigene KI geben.',
+		pairTitleBefore: 'Zwei Himmel,',
+		pairTitleAccent: 'Seite an Seite.',
+		pairLede: 'Du und jemand, der dir wichtig ist: Schau, wo sich eure Horoskope berühren.'
+	},
+	home: {
+		tabsLabel: 'Geburtshoroskop oder Kompatibilität',
+		single: 'Geburtshoroskop',
+		pair: 'Kompatibilität'
 	},
 	header: {
 		tagline: 'Kostenlos. Ohne Anmeldung. Open Source.',
@@ -235,7 +243,10 @@ const de: Messages = {
 	aspects: { conjunction: 'Konjunktion', sextile: 'Sextil', square: 'Quadrat', trine: 'Trigon', opposition: 'Opposition' },
 	pair: {
 		add: 'Kompatibilität: zweite Person hinzufügen',
+		firstPerson: 'Erste Person',
 		secondTitle: 'Zweite Person',
+		next: 'Weiter: zweite Person',
+		edit: 'Ändern',
 		secondLocal: 'Das Horoskop der zweiten Person wird in deinem Browser berechnet. Nichts wird gespeichert oder gesendet.',
 		sameSettings: (s: string) => `Dieselben Einstellungen wie beim ersten Horoskop: ${s}`,
 		show: 'Kompatibilität anzeigen',

@@ -20,7 +20,8 @@ export const ANALYTICS_EVENTS = [
 	'calc_mismatch',
 	'pair_start',
 	'pair_cast',
-	'open_shared_pair'
+	'open_shared_pair',
+	'tab_switch'
 ] as const;
 export type AnalyticsEvent = (typeof ANALYTICS_EVENTS)[number];
 

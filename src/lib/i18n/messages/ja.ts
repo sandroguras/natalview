@@ -12,7 +12,15 @@ const ja: Messages = {
 		titleBefore: '空、',
 		titleAccent: 'その瞬間',
 		titleAfter: 'あなたは生まれた。',
-		lede: 'あなたの正確なチャート。ここで読むことも、あなたのAIに渡すこともできます。'
+		lede: 'あなたの正確なチャート。ここで読むことも、あなたのAIに渡すこともできます。',
+		pairTitleBefore: 'ふたつの空、',
+		pairTitleAccent: '寄り添って。',
+		pairLede: 'あなたと、大切な人。ふたりのチャートが重なり合うところを見てみましょう。'
+	},
+	home: {
+		tabsLabel: 'ホロスコープまたは相性',
+		single: 'ホロスコープ',
+		pair: '相性'
 	},
 	header: {
 		tagline: '無料。登録不要。オープンソース。',
@@ -218,7 +226,10 @@ const ja: Messages = {
 	aspects: { conjunction: 'コンジャンクション', sextile: 'セクスタイル', square: 'スクエア', trine: 'トライン', opposition: 'オポジション' },
 	pair: {
 		add: '相性：2人目を追加',
+		firstPerson: '1人目',
 		secondTitle: '2人目',
+		next: '次へ：2人目',
+		edit: '編集',
 		secondLocal: '相手のチャートはあなたのブラウザ内で計算されます。何も保存・送信されません。',
 		sameSettings: (s: string) => `1つ目のチャートと同じ設定：${s}`,
 		show: '相性を見る',

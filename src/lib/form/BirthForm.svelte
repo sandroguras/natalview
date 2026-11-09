@@ -8,12 +8,17 @@
 	import DateField from './DateField.svelte';
 	import PlaceSearch from './PlaceSearch.svelte';
 	import type { BirthFormValue } from './types';
+	import PersonChip, { type Chip } from './PersonChip.svelte';
 
-	let { value = $bindable(), oncast, second }: {
+	let { value = $bindable(), oncast, second, chip, submitLabel }: {
 		value: BirthFormValue;
 		oncast: () => void;
-		/** Second-person mode: no settings block, the first chart's settings are used. */
-		second?: { settings: ChartSettings; oncancel: () => void };
+		/** Second-person mode: no settings block, the first chart's settings are used; Cancel only with `oncancel`. */
+		second?: { settings: ChartSettings; oncancel?: () => void };
+		/** The Compatibility tab's person chip over the fields (it replaces the second form's own heading). */
+		chip?: Chip;
+		/** The button's text, when it is not "Cast my chart" or "Show compatibility". */
+		submitLabel?: string;
 	} = $props();
 	const sx = $derived(second ? '-b' : '');
 	const msg = $derived(i18n.m);
@@ -92,7 +97,9 @@
 </script>
 
 <form onsubmit={submit} novalidate>
-	{#if second}
+	{#if chip}
+		<div class="chip"><PersonChip {chip} /></div>
+	{:else if second}
 		<h2 class="second-title">{msg.pair.secondTitle}</h2>
 		<p class="fine second-local">{msg.pair.secondLocal}</p>
 	{/if}
@@ -212,10 +219,10 @@
 	</fieldset>
 	{/if}
 
-	<button class="cast" type="submit" disabled={resolved?.status !== 'ok'} aria-describedby={blocker ? `cast-blocker${sx}` : undefined}>{second ? msg.pair.show : msg.form.cast}</button>
+	<button class="cast" type="submit" disabled={resolved?.status !== 'ok'} aria-describedby={blocker ? `cast-blocker${sx}` : undefined}>{submitLabel ?? (second ? msg.pair.show : msg.form.cast)}</button>
 	{#if blocker}<p class="fine blocker" id="cast-blocker{sx}">{blocker}</p>{/if}
 	{#if second}
-		<button type="button" class="link cancel" onclick={second.oncancel}>{msg.pair.cancel}</button>
+		{#if second.oncancel}<button type="button" class="link cancel" onclick={second.oncancel}>{msg.pair.cancel}</button>{/if}
 	{:else}
 		<p class="fine">{msg.form.privacy}</p>
 	{/if}
@@ -264,6 +271,7 @@
 	.cast:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
 	.fine { font-size: 0.75rem; color: var(--faint); margin: 0.75rem 0 0; }
 	.blocker { color: var(--metal); }
+	.chip { margin: 0 0 1.125rem; }
 	.second-title { font: 600 1.125rem var(--sans); color: var(--ink); margin: 0 0 0.5rem; }
 	.second-local { margin: 0 0 1.5rem; }
 	.same { margin: 1rem 0 0.25rem; }
