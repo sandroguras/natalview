@@ -6,7 +6,8 @@
 	import type { Chart } from '$lib/astro/types';
 	import { track } from '$lib/analytics';
 	import { chartSummary } from '$lib/content/placements';
-	import type { ExportMeta, Topic } from '$lib/export/aiText';
+	import type { ExportMeta } from '$lib/export/aiText';
+	import type { ReadingTopic } from '$lib/reading/types';
 	import type { ShareState } from '$lib/share/link';
 	import DeepReadingModal from './DeepReadingModal.svelte';
 	import ResultActions from './ResultActions.svelte';
@@ -17,7 +18,7 @@
 	}: {
 		chart: Chart; meta: ExportMeta; share: ShareState; mismatch: boolean; onedit: () => void;
 		/** The reading focus, shared with the action block under the chart data. */
-		topic: Topic;
+		topic: ReadingTopic;
 		/** Opened from a share link: appear as is, without the fade-in. */
 		still?: boolean;
 		/** Someone else's chart from a share link: say so, and offer a way to cast your own. */

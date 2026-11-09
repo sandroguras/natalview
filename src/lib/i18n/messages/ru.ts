@@ -18,18 +18,18 @@ const IN_SIGN: Record<string, string> = {
 };
 
 /** "Солнце в Близнецах"; a dash form when the sign is not one we know the case of. */
-const inSign = (body: string, sign: string) => (IN_SIGN[sign] ? `${body} ${IN_SIGN[sign]}` : `${body} — ${sign}`);
+const inSign = (body: string, sign: string) => (IN_SIGN[sign] ? `${body} ${IN_SIGN[sign]}` : `${body}, ${sign}`);
 
 const ru: Messages = {
 	head: {
 		title: 'Natal: точная натальная карта онлайн, бесплатно и для ИИ',
-		description: 'Твоя точная натальная карта бесплатно и без регистрации. Читай её здесь или передай своему ИИ.'
+		description: 'Твоя точная натальная карта бесплатно и без регистрации. Получи бесплатный разбор прямо здесь или скачай карту для своего ИИ.'
 	},
 	hero: {
 		titleBefore: 'Небо',
 		titleAccent: 'в миг',
 		titleAfter: 'твоего рождения.',
-		lede: 'Твоя точная карта: читай её здесь или передай своему ИИ.',
+		lede: 'Твоя точная карта и бесплатный разбор прямо здесь. Или скачай её для своего ИИ.',
 		pairTitleBefore: 'Небо',
 		pairTitleAccent: 'на двоих.',
 		pairLede: 'Ты и тот, кто тебе дорог: посмотри, где сходятся ваши карты.'
@@ -107,7 +107,7 @@ const ru: Messages = {
 		timeZone: 'Часовой пояс',
 		useThese: 'Применить',
 		loadError: 'Не удалось загрузить список мест. Проверь подключение или введи координаты.',
-		rangeError: 'Широта должна быть от −90 до 90, долгота — от −180 до 180.'
+		rangeError: 'Широта должна быть от −90 до 90, а долгота от −180 до 180.'
 	},
 	blocker: {
 		date: 'Введи дату рождения.',
@@ -132,12 +132,6 @@ const ru: Messages = {
 		imageError: 'Не удалось создать картинку. Попробуй текстовый файл.'
 	},
 	buttons: {
-		askAi: 'Спросить ChatGPT',
-		askAiSub: (topic: string) => `карта + готовый запрос: ${topic}`,
-		copiedAi: 'Скопировано. Вставь в чат с ИИ',
-		aiOr: 'или',
-		copyText: 'Копировать текст',
-		aiPaste: 'Текст тоже скопирован: если чат пустой, вставь его',
 		download: 'Скачать',
 		preparingImage: 'Готовим картинку…',
 		share: 'Поделиться',
@@ -177,7 +171,44 @@ const ru: Messages = {
 	deep: {
 		title: 'Глубокий разбор',
 		body: 'Скоро. Мы проверяем, нужно ли это людям. Деньги не списаны.',
-		hint: 'А пока кнопка «Спросить ChatGPT» даст твоему ИИ всё нужное для полного разбора.'
+		hint: 'А пока кнопка «Получить мой разбор» бесплатно напишет разбор прямо здесь.'
+	},
+	/** The on-site reading: the button, the reading view and its messages. */
+	reading: {
+		get: 'Получить мой разбор',
+		open: 'Открыть мой разбор',
+		getPair: 'Получить разбор совместимости',
+		openPair: 'Открыть наш разбор',
+		sub: (topic: string) => `пишется здесь, только для тебя: ${topic}`,
+		privacy: 'Твоя карта (положения планет, но не твоё имя) отправляется в Claude от Anthropic, чтобы написать разбор. Она не используется для обучения, и мы не храним ни карту, ни разбор.',
+		title: (topic: string) => `Твой разбор · ${topic}`,
+		titlePair: (topic: string) => `Ваша совместимость · ${topic}`,
+		close: 'Закрыть',
+		notice: 'Мы не храним твой разбор. Если уйти со страницы или обновить её, он пропадёт, поэтому сохрани его, прежде чем уходить.',
+		writing: 'Пишем твой разбор…',
+		/** Shown one after another under the turning wheel while the reading is being written. */
+		steps: ['Смотрим на Солнце, Луну и планеты…', 'Читаем аспекты между планетами…', 'Следим, как планеты поддерживают друг друга…', 'Замечаем, где они тянут в разные стороны…', 'Ищем главные темы…'],
+		strengths: 'Сильные стороны',
+		watchOut: 'На что обратить внимание',
+		summary: 'Если коротко',
+		disclaimer: 'Натальная карта говорит языком символов. Это повод задуматься, а не приговор судьбы.',
+		keep: 'Этот разбор нигде не сохраняется. Сохрани его:',
+		copy: 'Копировать текст',
+		copied: 'Скопировано',
+		save: 'Сохранить в .txt',
+		/** Short labels for the reading view's top bar (the full ones are their accessible names). */
+		copyShort: 'Копировать',
+		saveShort: 'Сохранить',
+		more: 'Прочитать о другой стороне своей карты',
+		morePair: 'Другая сторона вашей пары',
+		/** Above the Buy me a coffee button at the end of a finished reading. */
+		tipLead: 'Разборы здесь бесплатные. Если этот оказался полезным:',
+		busy: 'На сейчас разборов уже достаточно. Загляни чуть позже.',
+		unavailable: 'Разборы сейчас отдыхают. Попробуй позже.',
+		stopped: 'Разбор оборвался раньше времени.',
+		retry: 'Попробовать снова',
+		orb: (orb: string) => `орб ${orb}`,
+		house: (n: number) => `${n} дом`
 	},
 	headings: {
 		chartData: 'Данные карты',
@@ -264,13 +295,11 @@ const ru: Messages = {
 			`${total} ${forms(total, { one: 'аспект', few: 'аспекта', many: 'аспектов', other: 'аспекта' })} между вашими картами: ${harmonious} ${forms(harmonious, { one: 'гармоничный', few: 'гармоничных', many: 'гармоничных', other: 'гармоничных' })}, ${tense} ${forms(tense, { one: 'напряжённый', few: 'напряжённых', many: 'напряжённых', other: 'напряжённых' })}, ${conjunctions} ${forms(conjunctions, { one: 'соединение', few: 'соединения', many: 'соединений', other: 'соединения' })}.`,
 		closest: (list: string) => `Самые точные: ${list}.`,
 		contact: (aLabel: string, aBody: string, aspect: string, bLabel: string, bBody: string) =>
-			`${aBody} (${aLabel}) — ${aspect} — ${bBody} (${bLabel})`,
+			`${aBody} (${aLabel}) и ${bBody} (${bLabel}): ${aspect}`,
 		noContacts: 'Между этими картами нет аспектов в пределах орбисов.',
 		unknownTime: (label: string) =>
 			`${label}: время рождения неизвестно, поэтому положение Луны приблизительное, а Асцендент и дома не показаны.`,
 		timeUnknownCell: 'время неизвестно',
-		askAi: 'Спросить ChatGPT о нашей совместимости',
-		askAiSub: (topic: string) => `обе карты + готовый запрос: ${topic}`,
 		change: 'Сменить второго человека',
 		back: 'Вернуться к одной карте',
 		privacy: 'Эта ссылка содержит данные рождения двух людей.',

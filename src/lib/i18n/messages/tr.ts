@@ -4,18 +4,18 @@ import type { Messages } from '../index';
 export const checkedOnPhone: string[] = ['buttons.copyLink'];
 
 /** Key paths that are rightly identical to English in this language (e.g. a planet name). */
-export const sameAsEnglish: string[] = ['pair.numbered', 'pair.orb', 'bodies.mars', 'bodies.lilith', 'bodies.vertex'];
+export const sameAsEnglish: string[] = ['pair.numbered', 'pair.orb', 'reading.orb', 'bodies.mars', 'bodies.lilith', 'bodies.vertex'];
 
 const tr: Messages = {
 	head: {
 		title: 'Natal: kesin doğum haritan, ücretsiz ve yapay zekâ için hazır',
-		description: 'Kesin doğum haritan, ücretsiz ve üyelik gerektirmeden. Burada oku ya da kendi yapay zekâna ver.'
+		description: 'Kesin doğum haritan, ücretsiz ve üyelik gerektirmeden. Ücretsiz yorumunu burada al ya da kendi yapay zekân için indir.'
 	},
 	hero: {
 		titleBefore: 'Gökyüzü,',
 		titleAccent: 'dünyaya geldiğin',
 		titleAfter: 'o an.',
-		lede: 'Kesin doğum haritan: burada okumaya ya da kendi yapay zekâna vermeye hazır.',
+		lede: 'Kesin doğum haritan ve ücretsiz yorumun burada. Ya da kendi yapay zekân için indir.',
 		pairTitleBefore: 'İki gökyüzü,',
 		pairTitleAccent: 'yan yana.',
 		pairLede: 'Sen ve değer verdiğin biri: haritalarınızın nerede buluştuğunu gör.'
@@ -118,12 +118,6 @@ const tr: Messages = {
 		imageError: 'Görsel oluşturulamadı. Bunun yerine metin dosyasını dene.'
 	},
 	buttons: {
-		askAi: 'ChatGPT’ye sor',
-		askAiSub: (topic: string) => `harita + hazır istem: ${topic}`,
-		copiedAi: 'Kopyalandı. Yapay zekâ sohbetine yapıştır',
-		aiOr: 'ya da',
-		copyText: 'Metni kopyala',
-		aiPaste: 'Metin kopyalandı: sohbet boşsa oraya yapıştır',
 		download: 'İndir',
 		preparingImage: 'Görsel hazırlanıyor…',
 		share: 'Paylaş',
@@ -163,7 +157,44 @@ const tr: Messages = {
 	deep: {
 		title: 'Detaylı yorum',
 		body: 'Çok yakında. İnsanların bunu isteyip istemediğine bakıyoruz. Senden hiçbir ücret alınmadı.',
-		hint: 'O zamana kadar “ChatGPT’ye sor”, kendi yapay zekâna eksiksiz bir yorum için gereken her şeyi verir.'
+		hint: 'O zamana kadar “Yorumunu al” sana burada ücretsiz bir yorum yazar.'
+	},
+	/** The on-site reading: the button, the reading view and its messages. */
+	reading: {
+		get: 'Yorumunu al',
+		open: 'Yorumunu aç',
+		getPair: 'Uyum yorumunu al',
+		openPair: 'Uyum yorumunu aç',
+		sub: (topic: string) => `burada, sadece senin için yazılır: ${topic}`,
+		privacy: 'Haritan (gezegen konumları, asla adın değil) yorumu yazması için Anthropic’in Claude’una gönderilir. Eğitim için kullanılmaz; haritanı da yorumunu da saklamayız.',
+		title: (topic: string) => `Yorumun · ${topic}`,
+		titlePair: (topic: string) => `Uyumunuz · ${topic}`,
+		close: 'Kapat',
+		notice: 'Yorumunu saklamıyoruz. Bu sayfadan çıkarsan ya da sayfayı yenilersen kaybolur; gitmeden önce kaydet.',
+		writing: 'Yorumun yazılıyor…',
+		/** Shown one after another under the turning wheel while the reading is being written. */
+		steps: ['Güneş, Ay ve gezegenler inceleniyor…', 'Gezegenler arasındaki açılar okunuyor…', 'Gezegenlerin birbirini nasıl desteklediğine bakılıyor…', 'Birbirine karşı çektikleri yerler fark ediliyor…', 'En güçlü temalar aranıyor…'],
+		strengths: 'Güçlü yanlar',
+		watchOut: 'Dikkat edilecekler',
+		summary: 'Tek paragrafta',
+		disclaimer: 'Doğum haritası kaderin hükmü değil, düşünmek için sembolik bir dildir.',
+		keep: 'Bu yorum hiçbir yerde saklanmaz. Kendine sakla:',
+		copy: 'Metni kopyala',
+		copied: 'Kopyalandı',
+		save: '.txt olarak kaydet',
+		/** Short labels for the reading view's top bar (the full ones are their accessible names). */
+		copyShort: 'Kopyala',
+		saveShort: 'Kaydet',
+		more: 'Haritanın başka bir yönünü oku',
+		morePair: 'İkinizin başka bir yönü',
+		/** Above the Buy me a coffee button at the end of a finished reading. */
+		tipLead: 'Buradaki yorumlar ücretsiz. Bu yorum işine yaradıysa:',
+		busy: 'Şimdilik epey yorum oldu. Biraz sonra tekrar gel.',
+		unavailable: 'Yorumlar şu an dinleniyor. Daha sonra tekrar dene.',
+		stopped: 'Yorum erken kesildi.',
+		retry: 'Tekrar dene',
+		orb: (orb: string) => `orb ${orb}`,
+		house: (n: number) => `${n}. ev`
 	},
 	headings: {
 		chartData: 'Harita verileri',
@@ -249,13 +280,11 @@ const tr: Messages = {
 			`Haritalarınız arasında ${total} açı var: ${harmonious} uyumlu, ${tense} gerilimli, ${conjunctions} kavuşum.`,
 		closest: (list: string) => `En yakın olanlar: ${list}.`,
 		contact: (aLabel: string, aBody: string, aspect: string, bLabel: string, bBody: string) =>
-			`${aBody} (${aLabel}) – ${aspect} – ${bBody} (${bLabel})`,
+			`${aBody} (${aLabel}) ve ${bBody} (${bLabel}): ${aspect}`,
 		noContacts: 'Bu haritalar arasında orb sınırları içinde açı yok.',
 		unknownTime: (label: string) =>
 			`${label}: doğum saati bilinmiyor, bu yüzden Ay’ın konumu yaklaşık; Yükselen ve evler hesaba katılmadı.`,
 		timeUnknownCell: 'saat bilinmiyor',
-		askAi: 'ChatGPT’ye uyumumuzu sor',
-		askAiSub: (topic: string) => `iki harita + hazır istem: ${topic}`,
 		change: 'İkinci kişiyi değiştir',
 		back: 'Tek haritaya dön',
 		privacy: 'Bu bağlantı iki kişinin doğum bilgilerini taşır.',

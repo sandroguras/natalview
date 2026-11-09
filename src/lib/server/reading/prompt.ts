@@ -1,0 +1,148 @@
+// The instructions and the chart data for a reading. English for the model; the reading itself comes back in the
+// visitor's language. Server only: the prompt is never needed in the page.
+import { formatOrb } from '$lib/astro/format';
+import { BODY_NAMES_EN as BODY, SIGN_NAMES_EN as SIGN } from '$lib/astro/glyphs';
+import type { CrossAspect } from '$lib/astro/synastry';
+import type { PairTopic } from '$lib/content/pair';
+import { settingsText, where } from '$lib/export/aiText';
+import type { Locale } from '$lib/i18n/locales';
+import type { ChartPayload, ReadingRequest, ReadingTopic } from '$lib/reading/types';
+
+export interface Prompt {
+	system: string;
+	user: string;
+}
+
+export const LANGUAGE_NAMES: Record<Locale, string> = {
+	en: 'English', ru: 'Russian', uk: 'Ukrainian', pl: 'Polish', ro: 'Romanian', it: 'Italian', es: 'Spanish',
+	pt: 'Portuguese (Brazil)', fr: 'French', de: 'German', tr: 'Turkish', zh: 'Simplified Chinese', ja: 'Japanese'
+};
+
+/** How the site itself speaks to the visitor in each language, so the reading sounds like the rest of the page. */
+export const ADDRESS: Record<Locale, string> = {
+	en: '"you", warm and direct',
+	ru: 'the informal "ты"',
+	uk: 'the informal "ти"',
+	pl: 'the informal "ty"',
+	ro: 'the informal "tu"',
+	it: 'the informal "tu"',
+	es: 'the informal "tú"',
+	pt: '"você", as in Brazil',
+	fr: 'the polite "vous"',
+	de: 'the informal "du"',
+	tr: 'the informal "sen"',
+	zh: '"你"',
+	ja: 'the polite です/ます style, leaving out "あなた" where Japanese allows'
+};
+
+/** Languages whose grammar marks gender: how to stay neutral about the reader and any partner. */
+export const GENDER_NOTES: Partial<Record<Locale, string>> = {
+	ru: 'In Russian, avoid gendered past tense, short adjectives and participles about the reader: write «тебе важно», «для тебя», «ты умеешь», never «ты сильный/сильная» or «ты сделал/сделала»; for a partner write «близкий человек» or «человек рядом».',
+	uk: 'In Ukrainian, avoid gendered past tense and adjectives about the reader: write «тобі важливо», «для тебе», «ти вмієш», never «ти сильний/сильна»; for a partner write «близька людина».',
+	pl: 'In Polish, avoid gendered past tense and adjectives about the reader: write «jest dla ciebie ważne», «potrafisz», never «jesteś silny/silna» or «zrobiłeś/zrobiłaś»; for a partner write «bliska osoba».',
+	ro: 'In Romanian, avoid adjectives that agree with the reader\'s gender: write «pentru tine contează», «știi să», never «ești puternic/puternică»; for a partner write «persoana iubită».',
+	it: 'In Italian, avoid adjectives and participles that agree with the reader\'s gender: write «per te conta», «sai», never «sei forte e deciso/decisa»; for a partner write «la persona amata» or «chi ti sta accanto».',
+	es: 'In Spanish, avoid adjectives and participles that agree with the reader\'s gender: write «para ti es importante», «sabes», never «eres fuerte y decidido/decidida»; for a partner write «la persona que amas».',
+	pt: 'In Portuguese, avoid adjectives and participles that agree with the reader\'s gender: write «para você é importante», «você sabe», never «você é forte e decidido/decidida»; for a partner write «a pessoa amada» or «quem está ao seu lado».',
+	fr: 'In French, avoid adjectives and participles that agree with the reader\'s gender: write «pour vous, il est important de», «vous savez», never «vous êtes fort/forte» or «déterminé/déterminée»; for a partner write «la personne qui partage votre vie».',
+	de: 'In German, avoid gendered role nouns for the reader or a partner: write «der Mensch an deiner Seite» or «die Person, die du liebst», never «Partner/Partnerin».'
+};
+
+const SINGLE_FOCUS: Record<ReadingTopic, string> = {
+	personality: 'personality: character, inner needs, strengths and inner tensions',
+	love: 'love and relationships: how the reader loves, what they need from a partner, patterns in closeness',
+	work: 'work and purpose: talents, working style, ambition and direction'
+};
+
+const PAIR_FOCUS: Record<PairTopic, string> = {
+	love: 'love and romance',
+	friendship: 'friendship',
+	work: 'working together'
+};
+
+function rules(req: ReadingRequest): string[] {
+	const pair = req.mode === 'pair';
+	return [
+		pair
+			? 'You are a thoughtful, experienced astrologer writing a compatibility reading for two people, Person A and Person B, for a website. They have no astrology background.'
+			: 'You are a thoughtful, experienced astrologer writing a personal reading for a website. The reader has no astrology background.',
+		'',
+		`Write the whole reading in ${LANGUAGE_NAMES[req.locale]}. Address the reader with ${ADDRESS[req.locale]}.` +
+			(GENDER_NOTES[req.locale] ? ` ${GENDER_NOTES[req.locale]}` : ''),
+		'',
+		'Rules:',
+		'- Astrology is a tool for self-reflection here, not a prediction of fate. Never claim certainty about events.',
+		'- No medical, legal or financial advice. No predictions of death, illness or disaster.',
+		"- Never assume the reader's gender or the gender of any partner. Speak of \"a partner\", \"someone\", \"the person you love\".",
+		'- Base every point on the chart data below. In each section\'s "basis", list the placements or aspects it rests on, using only bodies and aspects that appear in the data. Never write degrees, minutes or orbs in the text: the page shows them.',
+		pair
+			? '- In "basis", a placement\'s owner is "A" or "B" and its "aspect" and "other" are "none"; for an aspect between the charts, "body" is A\'s body, "other" is B\'s, and "owner" is "none".'
+			: '- In "basis", "owner" is always "none"; a placement has "aspect" and "other" set to "none".',
+		'- 5 or 6 sections and a closing summary, about 800 to 1,000 words in all. In languages that need more words or characters, aim for the same reading time.',
+		'- Each section: a short plain-language heading (not just a planet\'s name) and 2 to 4 short paragraphs. In at most two sections, add "strengths" and "watchOut" lists of 2 to 4 short items; leave both empty elsewhere.',
+		pair
+			? '- Start with the big picture of both (Sun, Moon, Rising), then the strongest contacts between the charts.'
+			: '- Start with the big picture (Sun, Moon, Rising), then the strongest themes for the focus.',
+		...(pair
+			? [
+					'- Address them together ("you two") and name them only as A and B.',
+					'- Give strengths and frictions both, and how to work with the frictions. Never call a relationship doomed or destined.'
+				]
+			: []),
+		'- The summary is one paragraph that ties the reading together.',
+		'- The reading is complete on its own: do not invite questions.',
+		'- Warm, concrete, plain language; explain any astrology term in a few words.',
+		'- Never use long dashes (— or –) in any language: write a comma, a colon or a new sentence instead. They read as machine-written.'
+	];
+}
+
+function unknownTime(req: ReadingRequest): string[] {
+	if (req.mode === 'single') {
+		return req.chart.timeKnown ? [] : ["The birth time is unknown: do not use houses, the Ascendant or the MC, and treat the Moon's sign as approximate."];
+	}
+	return (['A', 'B'] as const)
+		.filter((who) => !(who === 'A' ? req.a : req.b).timeKnown)
+		.map((who) => `Person ${who}'s birth time is unknown: do not use ${who}'s houses, Ascendant or MC, and treat ${who}'s Moon as approximate.`);
+}
+
+/** The positions of one chart, in the same line formats as the .txt export, without any birth data. */
+function chartLines(c: ChartPayload): string[] {
+	const out = c.points
+		.filter((p) => p.id !== 'asc' && p.id !== 'mc')
+		.map((p) => [`${BODY[p.id]} ${where(p.lon)}`, p.house !== null ? `house ${p.house}` : '', p.retrograde ? 'retrograde' : ''].filter(Boolean).join(', '));
+	const asc = c.points.find((p) => p.id === 'asc');
+	const mc = c.points.find((p) => p.id === 'mc');
+	if (asc && mc) out.push(`ASC ${where(asc.lon)} | MC ${where(mc.lon)}`);
+	return out;
+}
+
+const signOf = (c: ChartPayload) => {
+	const sun = c.points.find((p) => p.id === 'sun');
+	return sun ? ` (Sun in ${SIGN[Math.floor(sun.lon / 30)]})` : '';
+};
+
+const crossLine = (x: CrossAspect) => `A ${BODY[x.a]} ${x.type} B ${BODY[x.b]} (${formatOrb(x.orb)}${x.approx ? ', approximate' : ''})`;
+
+function data(req: ReadingRequest): string {
+	if (req.mode === 'single') {
+		const c = req.chart;
+		const out = ['NATAL CHART', `Settings: ${settingsText(c.settings, c.houseSystemUsed)}`, `Birth time: ${c.timeKnown ? 'known' : 'unknown'}`, '', 'PLANETS AND POINTS', ...chartLines(c)];
+		if (c.cusps) out.push('', 'HOUSE CUSPS', c.cusps.map((x, i) => `${i + 1} ${where(x)}`).join(' | '));
+		if (c.aspects.length) {
+			out.push('', 'ASPECTS (orb)', ...c.aspects.map((a) => `${BODY[a.a]} ${a.type} ${BODY[a.b]} (${formatOrb(a.orb)}, ${a.applying ? 'applying' : 'separating'})`));
+		}
+		return out.join('\n');
+	}
+	return [
+		`PERSON A${signOf(req.a)}`, ...chartLines(req.a), '',
+		`PERSON B${signOf(req.b)}`, ...chartLines(req.b), '',
+		`Settings (both): ${settingsText(req.a.settings, req.a.houseSystemUsed ?? req.b.houseSystemUsed)}`, '',
+		"ASPECTS BETWEEN THE CHARTS (A's body first, orb)", ...req.cross.map(crossLine)
+	].join('\n');
+}
+
+export function buildPrompt(req: ReadingRequest): Prompt {
+	const focus = req.mode === 'single' ? SINGLE_FOCUS[req.topic] : PAIR_FOCUS[req.topic];
+	const system = [...rules(req), '', `Focus: ${focus}.`, ...unknownTime(req)].join('\n');
+	return { system, user: data(req) };
+}

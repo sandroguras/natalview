@@ -1,7 +1,7 @@
 import type { Messages } from '../index';
 
 /** Key paths that are rightly identical to English in this language (e.g. a planet name). */
-export const sameAsEnglish: string[] = ['pair.numbered', 'pair.orb', 'bodies.mars', 'bodies.saturn', 'bodies.lilith', 'bodies.chiron', 'bodies.vertex', 'share.incognito'];
+export const sameAsEnglish: string[] = ['pair.numbered', 'pair.orb', 'reading.orb', 'bodies.mars', 'bodies.saturn', 'bodies.lilith', 'bodies.chiron', 'bodies.vertex', 'share.incognito'];
 
 const plural = new Intl.PluralRules('pl');
 const POINTS: Record<string, string> = { one: 'punkt', few: 'punkty', many: 'punktów', other: 'punktu' };
@@ -20,13 +20,13 @@ const inSign = (sign: string) => IN_SIGN[sign] ?? `w znaku ${sign}`;
 const pl: Messages = {
 	head: {
 		title: 'Natal: dokładny horoskop urodzeniowy, za darmo i gotowy dla AI',
-		description: 'Twój dokładny horoskop urodzeniowy, za darmo i bez rejestracji. Przeczytaj go tutaj albo przekaż własnej AI.'
+		description: 'Twój dokładny horoskop urodzeniowy, za darmo i bez rejestracji. Otrzymaj darmowy odczyt tutaj albo pobierz go dla własnej AI.'
 	},
 	hero: {
 		titleBefore: 'Niebo',
 		titleAccent: 'w chwili',
 		titleAfter: 'twoich narodzin.',
-		lede: 'Twój dokładny horoskop, gotowy do czytania tutaj albo do przekazania własnej AI.',
+		lede: 'Twój dokładny horoskop z darmowym odczytem tutaj. Albo pobierz go dla własnej AI.',
 		pairTitleBefore: 'Dwa nieba,',
 		pairTitleAccent: 'jedno spotkanie.',
 		pairLede: 'Ty i ktoś, na kim ci zależy: zobacz, gdzie spotykają się wasze horoskopy.'
@@ -129,12 +129,6 @@ const pl: Messages = {
 		imageError: 'Nie udało się utworzyć obrazu. Spróbuj pliku tekstowego.'
 	},
 	buttons: {
-		askAi: 'Zapytaj ChatGPT',
-		askAiSub: (topic: string) => `horoskop + gotowy prompt: ${topic}`,
-		copiedAi: 'Skopiowano. Wklej do czatu z AI',
-		aiOr: 'lub',
-		copyText: 'Kopiuj tekst',
-		aiPaste: 'Tekst też skopiowany: jeśli czat jest pusty, wklej go',
 		download: 'Pobierz',
 		preparingImage: 'Przygotowuję obraz…',
 		share: 'Udostępnij',
@@ -174,7 +168,44 @@ const pl: Messages = {
 	deep: {
 		title: 'Pełny odczyt',
 		body: 'Już wkrótce. Sprawdzamy, czy ludzie tego chcą. Nie pobraliśmy żadnej opłaty.',
-		hint: 'Tymczasem „Zapytaj ChatGPT” daje twojej AI wszystko, czego potrzebuje do pełnego odczytu.'
+		hint: 'Tymczasem „Otrzymaj swój odczyt” bezpłatnie napisze odczyt tutaj, na miejscu.'
+	},
+	/** The on-site reading: the button, the reading view and its messages. */
+	reading: {
+		get: 'Otrzymaj swój odczyt',
+		open: 'Otwórz swój odczyt',
+		getPair: 'Otrzymaj odczyt zgodności',
+		openPair: 'Otwórz odczyt zgodności',
+		sub: (topic: string) => `pisany tutaj, tylko dla ciebie: ${topic}`,
+		privacy: 'Twój horoskop (położenia planet, nigdy twoje imię) trafia do Claude od Anthropic, który pisze odczyt. Nie służy do trenowania, a my nie przechowujemy ani horoskopu, ani odczytu.',
+		title: (topic: string) => `Twój odczyt · ${topic}`,
+		titlePair: (topic: string) => `Wasza zgodność · ${topic}`,
+		close: 'Zamknij',
+		notice: 'Nie przechowujemy twojego odczytu. Jeśli opuścisz lub odświeżysz tę stronę, zniknie, więc zapisz go przed wyjściem.',
+		writing: 'Piszemy twój odczyt…',
+		/** Shown one after another under the turning wheel while the reading is being written. */
+		steps: ['Patrzymy na Słońce, Księżyc i planety…', 'Czytamy aspekty między planetami…', 'Sprawdzamy, jak planety się wspierają…', 'Zauważamy, gdzie się ze sobą ścierają…', 'Szukamy najważniejszych tematów…'],
+		strengths: 'Mocne strony',
+		watchOut: 'Na co uważać',
+		summary: 'W jednym akapicie',
+		disclaimer: 'Horoskop to symboliczny język do refleksji, a nie wyrok losu.',
+		keep: 'Ten odczyt nie jest nigdzie zapisywany. Zachowaj go:',
+		copy: 'Kopiuj tekst',
+		copied: 'Skopiowano',
+		save: 'Zapisz jako .txt',
+		/** Short labels for the reading view's top bar (the full ones are their accessible names). */
+		copyShort: 'Kopiuj',
+		saveShort: 'Zapisz',
+		more: 'Przeczytaj o innej stronie swojego horoskopu',
+		morePair: 'Inna strona waszej relacji',
+		/** Above the Buy me a coffee button at the end of a finished reading. */
+		tipLead: 'Odczyty są tu darmowe. Jeśli ten się przydał:',
+		busy: 'Na razie było już sporo odczytów. Wróć trochę później.',
+		unavailable: 'Odczyty teraz odpoczywają. Spróbuj ponownie później.',
+		stopped: 'Odczyt urwał się za wcześnie.',
+		retry: 'Spróbuj ponownie',
+		orb: (orb: string) => `orb ${orb}`,
+		house: (n: number) => `dom ${n}`
 	},
 	headings: {
 		chartData: 'Dane horoskopu',
@@ -262,13 +293,11 @@ const pl: Messages = {
 			`${total} ${ASPECTS[plural.select(total)] ?? ASPECTS.other} między waszymi horoskopami: ${harmonious} ${HARMONIOUS[plural.select(harmonious)] ?? HARMONIOUS.other}, ${tense} ${TENSE[plural.select(tense)] ?? TENSE.other}, ${conjunctions} ${CONJUNCTIONS[plural.select(conjunctions)] ?? CONJUNCTIONS.other}.`,
 		closest: (list: string) => `Najdokładniejsze: ${list}.`,
 		contact: (aLabel: string, aBody: string, aspect: string, bLabel: string, bBody: string) =>
-			`${aBody} (${aLabel}) — ${aspect} — ${bBody} (${bLabel})`,
+			`${aBody} (${aLabel}) i ${bBody} (${bLabel}): ${aspect}`,
 		noContacts: 'Między tymi horoskopami nie ma aspektów w granicach orbów.',
 		unknownTime: (label: string) =>
 			`${label}: godzina urodzenia jest nieznana, więc Księżyc jest przybliżony, a ascendent i domy pominięto.`,
 		timeUnknownCell: 'godzina nieznana',
-		askAi: 'Zapytaj ChatGPT o naszą zgodność',
-		askAiSub: (topic: string) => `oba horoskopy + gotowy prompt: ${topic}`,
 		change: 'Zmień drugą osobę',
 		back: 'Wróć do jednego horoskopu',
 		privacy: 'Ten link zawiera dane urodzenia dwóch osób.',

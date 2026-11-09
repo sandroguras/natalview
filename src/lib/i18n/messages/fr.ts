@@ -34,13 +34,13 @@ const count = (n: number, one: string, many: string) => `${n} ${n < 2 ? one : ma
 const fr: Messages = {
 	head: {
 		title: 'Natal : votre thème astral exact, gratuit et pensé pour l’IA',
-		description: 'Votre thème astral exact, gratuit et sans inscription. Lisez-le ici ou confiez-le à votre propre IA.'
+		description: 'Votre thème astral exact, gratuit et sans inscription. Recevez une lecture gratuite ici même, ou téléchargez-le pour votre propre IA.'
 	},
 	hero: {
 		titleBefore: 'Le ciel,',
 		titleAccent: 'à l’instant',
 		titleAfter: 'de votre arrivée.',
-		lede: 'Votre thème exact, prêt à lire ici ou à confier à votre propre IA.',
+		lede: 'Votre thème exact, avec une lecture gratuite ici même. Ou téléchargez-le pour votre propre IA.',
 		pairTitleBefore: 'Deux ciels,',
 		pairTitleAccent: 'côte à côte.',
 		pairLede: 'Vous et une personne qui vous est chère : découvrez où vos thèmes se rejoignent.'
@@ -143,12 +143,6 @@ const fr: Messages = {
 		imageError: 'Impossible de créer l’image. Essayez plutôt le fichier texte.'
 	},
 	buttons: {
-		askAi: 'Demander à ChatGPT',
-		askAiSub: (topic: string) => `thème + prompt prêt à l’emploi : ${topic}`,
-		copiedAi: 'Copié. Collez-le dans le chat de votre IA',
-		aiOr: 'ou',
-		copyText: 'Copier le texte',
-		aiPaste: 'Texte aussi copié : si le chat est vide, collez-le',
 		download: 'Télécharger',
 		preparingImage: 'Préparation de l’image…',
 		share: 'Partager',
@@ -188,7 +182,44 @@ const fr: Messages = {
 	deep: {
 		title: 'Lecture approfondie',
 		body: 'Bientôt disponible. Nous évaluons d’abord l’intérêt pour cette fonction. Rien n’a été débité.',
-		hint: 'En attendant, « Demander à ChatGPT » donne à votre IA tout ce qu’il lui faut pour une lecture complète.'
+		hint: 'En attendant, « Obtenir ma lecture » vous écrit gratuitement une lecture, ici même.'
+	},
+	/** The on-site reading: the button, the reading view and its messages. */
+	reading: {
+		get: 'Obtenir ma lecture',
+		open: 'Ouvrir ma lecture',
+		getPair: 'Obtenir la lecture de compatibilité',
+		openPair: 'Ouvrir la lecture de compatibilité',
+		sub: (topic: string) => `écrite ici, rien que pour vous : ${topic}`,
+		privacy: 'Votre thème (les positions des planètes, jamais votre nom) est envoyé à Claude d’Anthropic pour écrire la lecture. Il ne sert pas à l’entraînement, et nous ne gardons ni votre thème ni votre lecture.',
+		title: (topic: string) => `Votre lecture · ${topic}`,
+		titlePair: (topic: string) => `Votre compatibilité · ${topic}`,
+		close: 'Fermer',
+		notice: 'Nous ne gardons pas votre lecture. Si vous quittez ou rechargez cette page, elle disparaît : enregistrez-la avant de partir.',
+		writing: 'Rédaction de votre lecture…',
+		/** Shown one after another under the turning wheel while the reading is being written. */
+		steps: ['Nous regardons le Soleil, la Lune et les planètes…', 'Nous lisons les aspects entre les planètes…', 'Nous voyons comment les planètes se soutiennent…', 'Nous repérons où elles tirent en sens contraire…', 'Nous cherchons les thèmes les plus forts…'],
+		strengths: 'Points forts',
+		watchOut: 'Points de vigilance',
+		summary: 'En un paragraphe',
+		disclaimer: 'Un thème natal est un langage symbolique pour réfléchir, pas un destin tout tracé.',
+		keep: 'Cette lecture n’est enregistrée nulle part. Gardez-la :',
+		copy: 'Copier le texte',
+		copied: 'Copié',
+		save: 'Enregistrer en .txt',
+		/** Short labels for the reading view's top bar (the full ones are their accessible names). */
+		copyShort: 'Copier',
+		saveShort: 'Enregistrer',
+		more: 'Lire une autre facette de votre thème',
+		morePair: 'Une autre facette de votre duo',
+		/** Above the Buy me a coffee button at the end of a finished reading. */
+		tipLead: 'Les lectures sont gratuites ici. Si celle-ci vous a été utile :',
+		busy: 'Beaucoup de lectures pour le moment. Revenez un peu plus tard.',
+		unavailable: 'Les lectures se reposent en ce moment. Réessayez plus tard.',
+		stopped: 'La lecture s’est arrêtée trop tôt.',
+		retry: 'Réessayer',
+		orb: (orb: string) => `orbe ${orb}`,
+		house: (n: number) => `maison ${n}`
 	},
 	headings: {
 		chartData: 'Données du thème',
@@ -279,8 +310,6 @@ const fr: Messages = {
 		unknownTime: (label: string) =>
 			`${label} : l’heure de naissance est inconnue, donc la Lune est approximative ; l’Ascendant et les maisons sont omis.`,
 		timeUnknownCell: 'heure inconnue',
-		askAi: 'Interroger ChatGPT sur notre compatibilité',
-		askAiSub: (topic: string) => `les deux thèmes + prompt prêt à l’emploi : ${topic}`,
 		change: 'Changer de deuxième personne',
 		back: 'Revenir à un seul thème',
 		privacy: 'Ce lien contient les données de naissance de deux personnes.',

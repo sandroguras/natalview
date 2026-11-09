@@ -6,13 +6,13 @@ export const sameAsEnglish: string[] = ['pair.numbered'];
 const ja: Messages = {
 	head: {
 		title: 'Natal：無料で正確なホロスコープ（ネイタルチャート）、AIにそのまま渡せる',
-		description: '登録不要・無料で、あなたの正確なホロスコープ（ネイタルチャート）を作成。ここで読むことも、あなたのAIに渡すこともできます。'
+		description: '登録不要・無料で、あなたの正確なホロスコープ（ネイタルチャート）を作成。ここで無料のリーディングを受け取ることも、ダウンロードしてあなたのAIに渡すこともできます。'
 	},
 	hero: {
 		titleBefore: '空、',
 		titleAccent: 'その瞬間',
 		titleAfter: 'あなたは生まれた。',
-		lede: 'あなたの正確なチャート。ここで読むことも、あなたのAIに渡すこともできます。',
+		lede: 'あなたの正確なチャート。ここで無料のリーディングを受け取ることも、ダウンロードしてあなたのAIに渡すこともできます。',
 		pairTitleBefore: 'ふたつの空、',
 		pairTitleAccent: '寄り添って。',
 		pairLede: 'あなたと、大切な人。ふたりのチャートが重なり合うところを見てみましょう。'
@@ -115,12 +115,6 @@ const ja: Messages = {
 		imageError: '画像を作成できませんでした。テキストファイルをお試しください。'
 	},
 	buttons: {
-		askAi: 'ChatGPTに聞く',
-		askAiSub: (topic: string) => `チャート＋プロンプト：${topic}`,
-		copiedAi: 'コピーしました。AIチャットに貼り付けてください',
-		aiOr: 'または',
-		copyText: 'テキストをコピー',
-		aiPaste: 'テキストもコピーしました。チャットが空なら貼り付けてください',
 		download: 'ダウンロード',
 		preparingImage: '画像を準備中…',
 		share: '共有',
@@ -160,7 +154,44 @@ const ja: Messages = {
 	deep: {
 		title: '詳しいリーディング',
 		body: '近日公開予定です。ニーズがあるかどうかを確かめているところです。料金は一切発生していません。',
-		hint: 'それまでは、「ChatGPTに聞く」で、あなたのAIが本格的なリーディングに必要な情報をすべて受け取れます。'
+		hint: 'それまでは「リーディングを受け取る」で、ここで無料のリーディングをお届けします。'
+	},
+	/** The on-site reading: the button, the reading view and its messages. */
+	reading: {
+		get: 'リーディングを受け取る',
+		open: 'リーディングを開く',
+		getPair: '相性リーディングを受け取る',
+		openPair: '相性リーディングを開く',
+		sub: (topic: string) => `ここで書き下ろします：${topic}`,
+		privacy: 'ホロスコープ（惑星の位置のみ。お名前は含みません）は、リーディング作成のために Anthropic の Claude に送信されます。学習には使われず、ホロスコープもリーディングも当サイトでは保存しません。',
+		title: (topic: string) => `リーディング · ${topic}`,
+		titlePair: (topic: string) => `相性 · ${topic}`,
+		close: '閉じる',
+		notice: 'リーディングは保存されません。ページを離れたり再読み込みしたりすると消えてしまうので、その前に保存してください。',
+		writing: 'リーディングを作成中…',
+		/** Shown one after another under the turning wheel while the reading is being written. */
+		steps: ['太陽、月、惑星を見ています…', '惑星どうしのアスペクトを読んでいます…', '惑星どうしがどう支え合っているかを見ています…', 'ぶつかり合っているところを見つけています…', 'いちばん強いテーマを探しています…'],
+		strengths: '強み',
+		watchOut: '気をつけたいこと',
+		summary: 'ひとことでまとめると',
+		disclaimer: 'ホロスコープは運命を決めるものではなく、自分を見つめるための象徴の言葉です。',
+		keep: 'このリーディングはどこにも保存されません。お手元に残すには：',
+		copy: 'テキストをコピー',
+		copied: 'コピーしました',
+		save: '.txt で保存',
+		/** Short labels for the reading view's top bar (the full ones are their accessible names). */
+		copyShort: 'コピー',
+		saveShort: '保存',
+		more: 'ホロスコープの別の面を読む',
+		morePair: 'おふたりの別の面',
+		/** Above the Buy me a coffee button at the end of a finished reading. */
+		tipLead: 'ここでのリーディングは無料です。お役に立てたなら：',
+		busy: '現在リーディングが混み合っています。少し時間をおいてお試しください。',
+		unavailable: 'ただいまリーディングはお休み中です。後ほどお試しください。',
+		stopped: 'リーディングが途中で止まりました。',
+		retry: 'もう一度試す',
+		orb: (orb: string) => `オーブ ${orb}`,
+		house: (n: number) => `第${n}ハウス`
 	},
 	headings: {
 		chartData: 'チャートデータ',
@@ -251,8 +282,6 @@ const ja: Messages = {
 		unknownTime: (label: string) =>
 			`${label}：出生時刻が不明のため、月は概算で、アセンダントとハウスは省略しています。`,
 		timeUnknownCell: '時刻不明',
-		askAi: 'ChatGPTに2人の相性を聞く',
-		askAiSub: (topic: string) => `2つのチャート＋プロンプト：${topic}`,
 		change: '2人目を変更',
 		back: '1つのチャートに戻る',
 		privacy: 'このリンクには2人分の出生データが含まれています。',

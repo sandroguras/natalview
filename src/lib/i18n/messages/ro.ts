@@ -2,7 +2,7 @@ import type { Messages } from '../index';
 
 /** Key paths that are rightly identical to English in this language (e.g. a planet name). */
 export const sameAsEnglish: string[] = [
-	'pair.numbered', 'pair.aspect', 'pair.orb',
+	'pair.numbered', 'pair.aspect', 'pair.orb', 'reading.orb',
 	'bodies.venus', 'bodies.jupiter', 'bodies.saturn', 'bodies.uranus', 'bodies.pluto',
 	'bodies.lilith', 'bodies.chiron', 'bodies.vertex', 'signs[9]',
 	'form.zodiac', 'form.tropical', 'table.modes.fixed', 'table.modes.mutable', 'table.separatingShort', 'share.incognito'
@@ -19,13 +19,13 @@ const CONJUNCTIONS: Record<string, string> = { one: 'conjuncție', few: 'conjunc
 const ro: Messages = {
 	head: {
 		title: 'Natal: harta ta natală exactă, gratuită și gata pentru AI',
-		description: 'Harta ta natală exactă, gratuit și fără cont. Citește-o aici sau dă-o asistentului tău AI.'
+		description: 'Harta ta natală exactă, gratuit și fără cont. Primește o interpretare gratuită chiar aici sau descarc-o pentru asistentul tău AI.'
 	},
 	hero: {
 		titleBefore: 'Cerul',
 		titleAccent: 'în clipa',
 		titleAfter: 'în care ai venit pe lume.',
-		lede: 'Harta ta exactă, gata de citit aici sau de dat asistentului tău AI.',
+		lede: 'Harta ta exactă, cu o interpretare gratuită chiar aici. Sau descarc-o pentru asistentul tău AI.',
 		pairTitleBefore: 'Două ceruri,',
 		pairTitleAccent: 'alături.',
 		pairLede: 'Tu și cineva la care ții: vezi unde se întâlnesc hărțile voastre.'
@@ -128,12 +128,6 @@ const ro: Messages = {
 		imageError: 'Nu am putut crea imaginea. Încearcă fișierul text.'
 	},
 	buttons: {
-		askAi: 'Întreabă ChatGPT',
-		askAiSub: (topic: string) => `hartă + prompt gata făcut: ${topic}`,
-		copiedAi: 'Copiat. Lipește-l în chatul cu AI',
-		aiOr: 'sau',
-		copyText: 'Copiază textul',
-		aiPaste: 'Textul e și copiat: dacă chatul e gol, lipește-l',
 		download: 'Descarcă',
 		preparingImage: 'Pregătesc imaginea…',
 		share: 'Distribuie',
@@ -173,7 +167,44 @@ const ro: Messages = {
 	deep: {
 		title: 'Interpretare amplă',
 		body: 'În curând. Verificăm dacă oamenii își doresc asta. Nu ți s-a perceput nicio plată.',
-		hint: 'Până atunci, „Întreabă ChatGPT” îi dă asistentului tău AI tot ce îi trebuie pentru o interpretare completă.'
+		hint: 'Până atunci, „Obține interpretarea” îți scrie gratuit o interpretare chiar aici.'
+	},
+	/** The on-site reading: the button, the reading view and its messages. */
+	reading: {
+		get: 'Obține interpretarea',
+		open: 'Deschide interpretarea',
+		getPair: 'Obține interpretarea compatibilității',
+		openPair: 'Deschide interpretarea compatibilității',
+		sub: (topic: string) => `scrisă aici, doar pentru tine: ${topic}`,
+		privacy: 'Harta ta (pozițiile planetelor, niciodată numele tău) este trimisă către Claude de la Anthropic, care scrie interpretarea. Nu este folosită pentru antrenare, iar noi nu păstrăm nici harta, nici interpretarea.',
+		title: (topic: string) => `Interpretarea ta · ${topic}`,
+		titlePair: (topic: string) => `Compatibilitatea voastră · ${topic}`,
+		close: 'Închide',
+		notice: 'Nu păstrăm interpretarea ta. Dacă părăsești sau reîncarci pagina, dispare, așa că salveaz-o înainte să pleci.',
+		writing: 'Îți scriem interpretarea…',
+		/** Shown one after another under the turning wheel while the reading is being written. */
+		steps: ['Privim Soarele, Luna și planetele…', 'Citim aspectele dintre planete…', 'Vedem cum se sprijină planetele între ele…', 'Observăm unde trag în direcții diferite…', 'Căutăm temele cele mai puternice…'],
+		strengths: 'Puncte forte',
+		watchOut: 'Puncte de atenție',
+		summary: 'Pe scurt',
+		disclaimer: 'O hartă natală este un limbaj simbolic pentru reflecție, nu o sentință a destinului.',
+		keep: 'Interpretarea aceasta nu este salvată nicăieri. Păstreaz-o:',
+		copy: 'Copiază textul',
+		copied: 'Copiat',
+		save: 'Salvează ca .txt',
+		/** Short labels for the reading view's top bar (the full ones are their accessible names). */
+		copyShort: 'Copiază',
+		saveShort: 'Salvează',
+		more: 'Citește despre altă latură a hărții tale',
+		morePair: 'O altă latură a relației voastre',
+		/** Above the Buy me a coffee button at the end of a finished reading. */
+		tipLead: 'Interpretările de aici sunt gratuite. Dacă aceasta ți-a folosit:',
+		busy: 'Ai primit destule interpretări deocamdată. Revino puțin mai târziu.',
+		unavailable: 'Interpretările se odihnesc acum. Încearcă din nou mai târziu.',
+		stopped: 'Interpretarea s-a oprit prea devreme.',
+		retry: 'Încearcă din nou',
+		orb: (orb: string) => `orb ${orb}`,
+		house: (n: number) => `casa ${n}`
 	},
 	headings: {
 		chartData: 'Datele hărții',
@@ -261,13 +292,11 @@ const ro: Messages = {
 			`${total} ${ASPECTS[plural.select(total)] ?? ASPECTS.other} între hărțile voastre: ${harmonious} ${HARMONIOUS[plural.select(harmonious)] ?? HARMONIOUS.other}, ${tense} ${TENSE[plural.select(tense)] ?? TENSE.other}, ${conjunctions} ${CONJUNCTIONS[plural.select(conjunctions)] ?? CONJUNCTIONS.other}.`,
 		closest: (list: string) => `Cele mai exacte: ${list}.`,
 		contact: (aLabel: string, aBody: string, aspect: string, bLabel: string, bBody: string) =>
-			`${aBody} (${aLabel}) — ${aspect} — ${bBody} (${bLabel})`,
+			`${aBody} (${aLabel}) și ${bBody} (${bLabel}): ${aspect}`,
 		noContacts: 'Între aceste hărți nu există aspecte în limitele orbelor.',
 		unknownTime: (label: string) =>
 			`${label}: ora nașterii nu este cunoscută, așa că Luna este aproximativă, iar Ascendentul și casele sunt omise.`,
 		timeUnknownCell: 'ora necunoscută',
-		askAi: 'Întreabă ChatGPT despre compatibilitatea noastră',
-		askAiSub: (topic: string) => `ambele hărți + prompt gata făcut: ${topic}`,
 		change: 'Schimbă a doua persoană',
 		back: 'Înapoi la o singură hartă',
 		privacy: 'Acest link conține datele de naștere ale a două persoane.',

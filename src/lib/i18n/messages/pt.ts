@@ -19,13 +19,13 @@ const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : 
 const pt: Messages = {
 	head: {
 		title: 'Natal: seu mapa astral exato, grátis e feito para IA',
-		description: 'Seu mapa astral exato, grátis e sem cadastro. Leia aqui ou leve para a sua própria IA.'
+		description: 'Seu mapa astral exato, grátis e sem cadastro. Receba uma leitura grátis aqui mesmo ou baixe para a sua própria IA.'
 	},
 	hero: {
 		titleBefore: 'O céu,',
 		titleAccent: 'no instante',
 		titleAfter: 'em que você chegou.',
-		lede: 'Seu mapa exato, pronto para ler aqui ou levar para a sua própria IA.',
+		lede: 'Seu mapa exato, com uma leitura grátis aqui mesmo. Ou baixe para a sua própria IA.',
 		pairTitleBefore: 'Dois céus,',
 		pairTitleAccent: 'lado a lado.',
 		pairLede: 'Você e alguém de quem gosta: veja onde os dois mapas se encontram.'
@@ -128,12 +128,6 @@ const pt: Messages = {
 		imageError: 'Não foi possível criar a imagem. Tente o arquivo de texto.'
 	},
 	buttons: {
-		askAi: 'Pergunte ao ChatGPT',
-		askAiSub: (topic: string) => `mapa + prompt pronto: ${topic}`,
-		copiedAi: 'Copiado. Cole no chat da sua IA',
-		aiOr: 'ou',
-		copyText: 'Copiar texto',
-		aiPaste: 'Texto copiado: se o chat estiver vazio, cole-o',
 		download: 'Baixar',
 		preparingImage: 'Preparando imagem…',
 		share: 'Compartilhar',
@@ -173,7 +167,44 @@ const pt: Messages = {
 	deep: {
 		title: 'Leitura profunda',
 		body: 'Em breve. Estamos vendo se as pessoas querem isso. Nada foi cobrado.',
-		hint: 'Enquanto isso, “Pergunte ao ChatGPT” dá à sua IA tudo o que ela precisa para uma leitura completa.'
+		hint: 'Enquanto isso, “Receber minha leitura” escreve uma leitura grátis para você aqui mesmo.'
+	},
+	/** The on-site reading: the button, the reading view and its messages. */
+	reading: {
+		get: 'Receber minha leitura',
+		open: 'Abrir minha leitura',
+		getPair: 'Receber a leitura de compatibilidade',
+		openPair: 'Abrir a leitura de compatibilidade',
+		sub: (topic: string) => `escrita aqui, só para você: ${topic}`,
+		privacy: 'Seu mapa (as posições dos planetas, nunca o seu nome) é enviado ao Claude, da Anthropic, para escrever a leitura. Ele não é usado para treinamento, e não guardamos nem o mapa nem a leitura.',
+		title: (topic: string) => `Sua leitura · ${topic}`,
+		titlePair: (topic: string) => `Compatibilidade · ${topic}`,
+		close: 'Fechar',
+		notice: 'Não guardamos sua leitura. Se você sair ou recarregar esta página, ela some, então salve antes de ir.',
+		writing: 'Escrevendo sua leitura…',
+		/** Shown one after another under the turning wheel while the reading is being written. */
+		steps: ['Olhando o Sol, a Lua e os planetas…', 'Lendo os aspectos entre os planetas…', 'Vendo como os planetas se apoiam…', 'Notando onde eles puxam para lados opostos…', 'Buscando os temas mais fortes…'],
+		strengths: 'Pontos fortes',
+		watchOut: 'Pontos de atenção',
+		summary: 'Em um parágrafo',
+		disclaimer: 'Um mapa natal é uma linguagem simbólica para reflexão, não um destino traçado.',
+		keep: 'Esta leitura não fica salva em lugar nenhum. Guarde-a:',
+		copy: 'Copiar texto',
+		copied: 'Copiado',
+		save: 'Salvar como .txt',
+		/** Short labels for the reading view's top bar (the full ones are their accessible names). */
+		copyShort: 'Copiar',
+		saveShort: 'Salvar',
+		more: 'Leia outro lado do seu mapa',
+		morePair: 'Outro lado desta relação',
+		/** Above the Buy me a coffee button at the end of a finished reading. */
+		tipLead: 'As leituras aqui são grátis. Se esta foi útil para você:',
+		busy: 'Por enquanto já foram muitas leituras. Volte um pouco mais tarde.',
+		unavailable: 'As leituras estão descansando agora. Tente de novo mais tarde.',
+		stopped: 'A leitura parou antes da hora.',
+		retry: 'Tentar de novo',
+		orb: (orb: string) => `orbe ${orb}`,
+		house: (n: number) => `casa ${n}`
 	},
 	headings: {
 		chartData: 'Dados do mapa',
@@ -264,8 +295,6 @@ const pt: Messages = {
 		unknownTime: (label: string) =>
 			`${label}: a hora de nascimento é desconhecida, então a Lua é aproximada e o Ascendente e as casas ficam de fora.`,
 		timeUnknownCell: 'hora desconhecida',
-		askAi: 'Pergunte ao ChatGPT sobre a nossa compatibilidade',
-		askAiSub: (topic: string) => `os dois mapas + prompt pronto: ${topic}`,
 		change: 'Trocar a segunda pessoa',
 		back: 'Voltar a um só mapa',
 		privacy: 'Este link contém os dados de nascimento de duas pessoas.',

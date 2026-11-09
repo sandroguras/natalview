@@ -4,14 +4,14 @@
 const en = {
 	head: {
 		title: 'Natal: your exact birth chart, free and made for AI',
-		description: 'Your exact natal chart, free and without signup. Read it here or hand it to your own AI.'
+		description: 'Your exact natal chart, free and without signup. Get a free reading right here, or download it for your own AI.'
 	},
 	hero: {
 		/** The heading is three parts: before, the highlighted phrase, after. */
 		titleBefore: 'The sky,',
 		titleAccent: 'the moment',
 		titleAfter: 'you arrived.',
-		lede: 'Your exact chart, ready to read here or to hand to your own AI.',
+		lede: 'Your exact chart, with a free reading right here, or download it for your own AI.',
 		/** The Compatibility tab's heading: the first line, then the highlighted phrase under it. */
 		pairTitleBefore: 'Two skies,',
 		pairTitleAccent: 'side by side.',
@@ -117,13 +117,6 @@ const en = {
 		imageError: "Couldn't create the image. Try the text file instead."
 	},
 	buttons: {
-		askAi: 'Ask ChatGPT',
-		/** Under the Ask button: what goes with the chart, naming the reading focus picked above it. */
-		askAiSub: (topic: string) => `chart + ready-made prompt: ${topic}`,
-		copiedAi: 'Copied. Paste it into your AI chat',
-		aiOr: 'or',
-		copyText: 'Copy text',
-		aiPaste: 'Text copied too: if the chat is empty, paste it there',
 		download: 'Download',
 		preparingImage: 'Preparing image…',
 		share: 'Share',
@@ -163,7 +156,44 @@ const en = {
 	deep: {
 		title: 'Deep reading',
 		body: "Coming soon. We're checking if people want this. Nothing was charged.",
-		hint: 'Meanwhile, “Ask ChatGPT” gives your own AI everything it needs for a full reading.'
+		hint: 'Meanwhile, “Get my reading” writes a free reading for you right here.'
+	},
+	/** The on-site reading: the button, the reading view and its messages. */
+	reading: {
+		get: 'Get my reading',
+		open: 'Open my reading',
+		getPair: 'Get our compatibility reading',
+		openPair: 'Open our reading',
+		sub: (topic: string) => `written here, just for you: ${topic}`,
+		privacy: 'Your chart (planet positions, never your name) is sent to Anthropic’s Claude to write the reading. It isn’t used for training, and we don’t keep your chart or your reading.',
+		title: (topic: string) => `Your reading · ${topic}`,
+		titlePair: (topic: string) => `Your compatibility · ${topic}`,
+		close: 'Close',
+		notice: 'We don’t keep your reading. If you leave or refresh this page, it’s gone, so save it before you go.',
+		writing: 'Writing your reading…',
+		/** Shown one after another under the turning wheel while the reading is being written. */
+		steps: ['Looking at the Sun, the Moon and the planets…', 'Reading the aspects between the planets…', 'Seeing how the planets support each other…', 'Noticing where they pull against each other…', 'Finding the strongest themes…'],
+		strengths: 'Strengths',
+		watchOut: 'Watch out for',
+		summary: 'In one paragraph',
+		disclaimer: 'A chart is a symbolic language for reflection, not fate.',
+		keep: 'This reading isn’t saved anywhere. Keep it:',
+		copy: 'Copy text',
+		copied: 'Copied',
+		save: 'Save as .txt',
+		/** Short labels for the reading view's top bar (the full ones are their accessible names). */
+		copyShort: 'Copy',
+		saveShort: 'Save',
+		more: 'Read another side of your chart',
+		morePair: 'Another side of the two of you',
+		/** Above the Buy me a coffee button at the end of a finished reading. */
+		tipLead: 'Readings here are free. If this one was useful to you:',
+		busy: 'You’ve had a lot of readings for now. Please come back later.',
+		unavailable: 'Readings are resting right now. Please try again later.',
+		stopped: 'The reading stopped early.',
+		retry: 'Try again',
+		orb: (orb: string) => `orb ${orb}`,
+		house: (n: number) => `house ${n}`
 	},
 	headings: {
 		chartData: 'Chart data',
@@ -257,8 +287,6 @@ const en = {
 		unknownTime: (label: string) =>
 			`${label}: the birth time is unknown, so the Moon is approximate and the Rising and houses are left out.`,
 		timeUnknownCell: 'time unknown',
-		askAi: 'Ask ChatGPT about our compatibility',
-		askAiSub: (topic: string) => `both charts + ready-made prompt: ${topic}`,
 		change: 'Change second person',
 		back: 'Back to one chart',
 		privacy: 'This link carries the birth data of two people.',

@@ -1,0 +1,25 @@
+import type { CrossAspect } from '$lib/astro/synastry';
+import type { Chart } from '$lib/astro/types';
+import type { PairTopic } from '$lib/content/pair';
+import type { Locale } from '$lib/i18n/locales';
+import type { ChartPayload, ReadingRequest, ReadingTopic } from './types';
+
+/** The computed chart only: no birth moment, coordinates or name ever leave the browser. */
+export function chartPayload(c: Chart): ChartPayload {
+	return {
+		points: c.points.map(({ id, lon, house, retrograde }) => ({ id, lon, house, retrograde })),
+		cusps: c.cusps,
+		aspects: c.aspects,
+		settings: c.input.settings,
+		houseSystemUsed: c.houseSystemUsed,
+		timeKnown: c.input.timeKnown
+	};
+}
+
+export const singleRequest = (c: Chart, topic: ReadingTopic, locale: Locale): ReadingRequest => ({
+	mode: 'single', topic, locale, chart: chartPayload(c)
+});
+
+export const pairRequest = (a: Chart, b: Chart, cross: CrossAspect[], topic: PairTopic, locale: Locale): ReadingRequest => ({
+	mode: 'pair', topic, locale, a: chartPayload(a), b: chartPayload(b), cross
+});

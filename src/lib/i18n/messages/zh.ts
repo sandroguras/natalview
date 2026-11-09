@@ -6,13 +6,13 @@ export const sameAsEnglish: string[] = ['pair.numbered'];
 const zh: Messages = {
 	head: {
 		title: 'Natal：免费精准的本命星盘，专为 AI 打造',
-		description: '免费、无需注册，精准排出你的本命星盘。可以在这里直接解读，也可以交给你自己的 AI。'
+		description: '免费、无需注册，精准排出你的本命星盘。在这里免费获取解读，也可以下载给你自己的 AI。'
 	},
 	hero: {
 		titleBefore: '天空，',
 		titleAccent: '那一刻',
 		titleAfter: '你来到世上。',
-		lede: '你的精准星盘，可以在这里解读，也可以交给你自己的 AI。',
+		lede: '你的精准星盘，在这里免费解读，也可以下载给你自己的 AI。',
 		pairTitleBefore: '两片星空，',
 		pairTitleAccent: '交相辉映。',
 		pairLede: '你和你在乎的人：看看你们的星盘在哪里交汇。'
@@ -115,12 +115,6 @@ const zh: Messages = {
 		imageError: '无法生成图片。请改用文本文件。'
 	},
 	buttons: {
-		askAi: '问 ChatGPT',
-		askAiSub: (topic: string) => `星盘 + 现成的提示词：${topic}`,
-		copiedAi: '已复制，粘贴到你的 AI 对话中',
-		aiOr: '或',
-		copyText: '复制文本',
-		aiPaste: '文本已复制：如果对话框是空的，粘贴进去即可',
 		download: '下载',
 		preparingImage: '正在生成图片…',
 		share: '分享',
@@ -160,7 +154,44 @@ const zh: Messages = {
 	deep: {
 		title: '深度解读',
 		body: '即将推出。我们正在了解大家是否需要这项服务。你没有被收取任何费用。',
-		hint: '在此之前，“问 ChatGPT”能为你自己的 AI 提供完整解读所需的一切。'
+		hint: '在此之前，“获取我的解读”会在这里免费为你写一份解读。'
+	},
+	/** The on-site reading: the button, the reading view and its messages. */
+	reading: {
+		get: '获取我的解读',
+		open: '打开我的解读',
+		getPair: '获取合盘解读',
+		openPair: '打开合盘解读',
+		sub: (topic: string) => `在这里专门为你撰写：${topic}`,
+		privacy: '你的星盘（行星位置，绝不包括你的名字）会发送给 Anthropic 的 Claude 来撰写解读。它不会被用于训练，我们也不会保存你的星盘或解读。',
+		title: (topic: string) => `你的解读 · ${topic}`,
+		titlePair: (topic: string) => `你们的合盘 · ${topic}`,
+		close: '关闭',
+		notice: '我们不会保存你的解读。离开或刷新此页面后它就会消失，请在离开前保存。',
+		writing: '正在撰写你的解读…',
+		/** Shown one after another under the turning wheel while the reading is being written. */
+		steps: ['正在查看太阳、月亮和行星…', '正在解读行星之间的相位…', '正在看行星之间如何相互支持…', '正在留意它们彼此拉扯的地方…', '正在寻找最突出的主题…'],
+		strengths: '优势',
+		watchOut: '需要留意',
+		summary: '一段话总结',
+		disclaimer: '星盘是一种用于自我反思的象征语言，而非命运的定论。',
+		keep: '这份解读不会保存在任何地方。请保存：',
+		copy: '复制文本',
+		copied: '已复制',
+		save: '保存为 .txt',
+		/** Short labels for the reading view's top bar (the full ones are their accessible names). */
+		copyShort: '复制',
+		saveShort: '保存',
+		more: '阅读你星盘的另一面',
+		morePair: '你们关系的另一面',
+		/** Above the Buy me a coffee button at the end of a finished reading. */
+		tipLead: '这里的解读是免费的。如果这份解读对你有帮助：',
+		busy: '目前解读次数已经较多，请稍后再来。',
+		unavailable: '解读暂时休息中，请稍后再试。',
+		stopped: '解读提前中断了。',
+		retry: '重试',
+		orb: (orb: string) => `容许度 ${orb}`,
+		house: (n: number) => `第${n}宫`
 	},
 	headings: {
 		chartData: '星盘数据',
@@ -251,8 +282,6 @@ const zh: Messages = {
 		unknownTime: (label: string) =>
 			`${label}：出生时间未知，所以月亮位置是近似的，上升点和宫位已省略。`,
 		timeUnknownCell: '时间未知',
-		askAi: '向 ChatGPT 询问我们的合盘',
-		askAiSub: (topic: string) => `两张星盘 + 现成的提示词：${topic}`,
 		change: '更换第二个人',
 		back: '返回单张星盘',
 		privacy: '这个链接包含两个人的出生信息。',

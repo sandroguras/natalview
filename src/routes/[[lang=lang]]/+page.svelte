@@ -10,7 +10,10 @@
 	import type { BirthFormValue } from '$lib/form/types';
 	import ResultPanel from '$lib/result/ResultPanel.svelte';
 	import ResultActions from '$lib/result/ResultActions.svelte';
-	import type { Topic } from '$lib/export/aiText';
+	import { READING_TOPICS, type ReadingTopic } from '$lib/reading/types';
+	import { ReadingSession, type AnyTopic } from '$lib/reading/session.svelte';
+	import { setReadingSession } from '$lib/reading/view';
+	import ReadingView from '$lib/result/ReadingView.svelte';
 	import WheelSparks from '$lib/wheel/WheelSparks.svelte';
 	import { decodeShare, type ShareState } from '$lib/share/link';
 	import { pairFragment, parsePair, parseShort, shareFragment, type PairLink, type ShortLink, type ShortPlace } from '$lib/share/short';
@@ -36,7 +39,7 @@
 	import { chipLabels, formSunSign, isTabHash, pairStepFor, precheckPair, TAB_HASH, type HomeTab, type PairStep } from '$lib/form/homeTabs';
 	import { castForm } from '$lib/form/castForm';
 	import { findCrossAspects, type CrossAspect } from '$lib/astro/synastry';
-	import { pairLabels, type PairTopic } from '$lib/content/pair';
+	import { pairLabels, PAIR_TOPICS, type PairTopic } from '$lib/content/pair';
 	import { nextView, pairCastProps, pairStartProps, tabSwitchProps, type View, type ViewEvent } from '$lib/share/pairState';
 	import AddPairButton from '$lib/result/AddPairButton.svelte';
 	import PairActions from '$lib/result/PairActions.svelte';
@@ -45,6 +48,10 @@
 	import PairSwitch from '$lib/wheel/PairSwitch.svelte';
 
 	const msg = $derived(i18n.m);
+
+	/** The readings written on this visit (in memory only), shared by both reading buttons and the reading view. */
+	const reading = new ReadingSession();
+	setReadingSession(reading);
 
 	let form = $state<BirthFormValue>({ date: '', time: '12:00', place: null, settings: { ...DEFAULT_SETTINGS } });
 	let chart = $state<Chart | null>(null);
@@ -395,7 +402,19 @@
 	// would grow that row and re-centre both, so the panel's top would rise and the wheel would slide.
 	// While a drawer is open both are pinned where they are, and the row can only grow downwards.
 	/** The reading focus, shared by the actions in the panel and the copy under the chart data. */
-	let topic = $state<Topic>('personality');
+	let topic = $state<ReadingTopic>('personality');
+
+	// Readings belong to the chart (or pair) on screen: another one drops them, and an unfinished one stops.
+	$effect(() => {
+		reading.setSource(chart ? (paired && pair ? { mode: 'pair', a: paired.a, b: paired.b, cross: pair.cross } : { mode: 'single', chart }) : null, i18n.locale);
+	});
+
+	/** A topic picked inside the reading view: the select follows, and that reading is shown (or written). */
+	function pickReading(t: AnyTopic) {
+		if (reading.mode === 'pair') pairTopic = t as PairTopic;
+		else topic = t as ReadingTopic;
+		reading.start(t, 'view');
+	}
 	let panelEl = $state<HTMLElement | null>(null);
 	let pins = $state<{ stage: number; panel: number } | null>(null);
 	// Measured against the row itself, not the window: moving an element to the top for the measurement
@@ -628,6 +647,11 @@
 	</section>
 {/if}
 
+<ReadingView
+	topics={reading.mode === 'pair' ? PAIR_TOPICS : READING_TOPICS}
+	topicName={(t) => (reading.mode === 'pair' ? msg.pairTopics[t as PairTopic] : msg.topics[t as ReadingTopic])}
+	onpick={pickReading}
+/>
 <Footer />
 
 {#if tableWaiting}

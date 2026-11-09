@@ -15,13 +15,13 @@ export const sameAsEnglish: string[] = [
 const it: Messages = {
 	head: {
 		title: 'Natal: il tuo tema natale esatto, gratis e pensato per l’IA',
-		description: 'Il tuo tema natale esatto, gratis e senza registrazione. Leggilo qui o affidalo alla tua IA.'
+		description: 'Il tuo tema natale esatto, gratis e senza registrazione. Ricevi una lettura gratuita proprio qui o scaricalo per la tua IA.'
 	},
 	hero: {
 		titleBefore: 'Il cielo',
 		titleAccent: 'nell’istante',
 		titleAfter: 'del tuo arrivo.',
-		lede: 'Il tuo tema esatto, da leggere qui o da affidare alla tua IA.',
+		lede: 'Il tuo tema esatto, con una lettura gratuita proprio qui. Oppure scaricalo per la tua IA.',
 		pairTitleBefore: 'Due cieli,',
 		pairTitleAccent: 'fianco a fianco.',
 		pairLede: 'Tu e una persona a cui tieni: scopri dove si incontrano i vostri temi.'
@@ -124,12 +124,6 @@ const it: Messages = {
 		imageError: 'Impossibile creare l’immagine. Prova invece il file di testo.'
 	},
 	buttons: {
-		askAi: 'Chiedi a ChatGPT',
-		askAiSub: (topic: string) => `tema + prompt pronto: ${topic}`,
-		copiedAi: 'Copiato. Incollalo nella chat della tua IA',
-		aiOr: 'oppure',
-		copyText: 'Copia il testo',
-		aiPaste: 'Testo copiato: se la chat è vuota, incollalo',
 		download: 'Scarica',
 		preparingImage: 'Preparo l’immagine…',
 		share: 'Condividi',
@@ -169,7 +163,44 @@ const it: Messages = {
 	deep: {
 		title: 'Lettura profonda',
 		body: 'In arrivo. Stiamo verificando se interessa. Non ti è stato addebitato nulla.',
-		hint: 'Nel frattempo, “Chiedi a ChatGPT” dà alla tua IA tutto ciò che serve per una lettura completa.'
+		hint: 'Nel frattempo, “Ottieni la tua lettura” scrive gratis una lettura proprio qui.'
+	},
+	/** The on-site reading: the button, the reading view and its messages. */
+	reading: {
+		get: 'Ottieni la tua lettura',
+		open: 'Apri la tua lettura',
+		getPair: 'Ottieni la lettura di compatibilità',
+		openPair: 'Apri la lettura di compatibilità',
+		sub: (topic: string) => `scritta qui, solo per te: ${topic}`,
+		privacy: 'Il tuo tema natale (le posizioni dei pianeti, mai il tuo nome) viene inviato a Claude di Anthropic per scrivere la lettura. Non viene usato per l’addestramento e non conserviamo né il tema né la lettura.',
+		title: (topic: string) => `La tua lettura · ${topic}`,
+		titlePair: (topic: string) => `La vostra compatibilità · ${topic}`,
+		close: 'Chiudi',
+		notice: 'Non conserviamo la tua lettura. Se lasci o ricarichi la pagina, sparisce: salvala prima di andare.',
+		writing: 'Stiamo scrivendo la tua lettura…',
+		/** Shown one after another under the turning wheel while the reading is being written. */
+		steps: ['Guardiamo il Sole, la Luna e i pianeti…', 'Leggiamo gli aspetti tra i pianeti…', 'Vediamo come i pianeti si sostengono a vicenda…', 'Notiamo dove tirano in direzioni opposte…', 'Cerchiamo i temi più forti…'],
+		strengths: 'Punti di forza',
+		watchOut: 'A cosa fare attenzione',
+		summary: 'In un paragrafo',
+		disclaimer: 'Un tema natale è un linguaggio simbolico per riflettere, non un destino già scritto.',
+		keep: 'Questa lettura non viene salvata da nessuna parte. Conservala:',
+		copy: 'Copia il testo',
+		copied: 'Copiato',
+		save: 'Salva come .txt',
+		/** Short labels for the reading view's top bar (the full ones are their accessible names). */
+		copyShort: 'Copia',
+		saveShort: 'Salva',
+		more: 'Leggi un altro lato del tuo tema',
+		morePair: 'Un altro lato della vostra relazione',
+		/** Above the Buy me a coffee button at the end of a finished reading. */
+		tipLead: 'Le letture qui sono gratuite. Se questa ti è stata utile:',
+		busy: 'Per ora hai ricevuto parecchie letture. Torna un po’ più tardi.',
+		unavailable: 'Le letture sono a riposo in questo momento. Riprova più tardi.',
+		stopped: 'La lettura si è interrotta prima del tempo.',
+		retry: 'Riprova',
+		orb: (orb: string) => `orbe ${orb}`,
+		house: (n: number) => `casa ${n}`
 	},
 	headings: {
 		chartData: 'Dati del tema',
@@ -262,8 +293,6 @@ const it: Messages = {
 		unknownTime: (label: string) =>
 			`${label}: l’ora di nascita è sconosciuta, quindi la Luna è approssimativa e l’Ascendente e le case sono omessi.`,
 		timeUnknownCell: 'ora sconosciuta',
-		askAi: 'Chiedi a ChatGPT della nostra compatibilità',
-		askAiSub: (topic: string) => `entrambi i temi + prompt pronto: ${topic}`,
 		change: 'Cambia la seconda persona',
 		back: 'Torna a un solo tema',
 		privacy: 'Questo link contiene i dati di nascita di due persone.',

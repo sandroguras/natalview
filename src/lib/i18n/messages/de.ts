@@ -22,13 +22,13 @@ const inSign = (sign: string) => IN_SIGN[sign] ?? `in ${sign}`;
 const de: Messages = {
 	head: {
 		title: 'Natal: dein genaues Geburtshoroskop, kostenlos und für KI gemacht',
-		description: 'Dein genaues Geburtshoroskop, kostenlos und ohne Anmeldung. Lies es hier oder gib es deiner eigenen KI.'
+		description: 'Dein genaues Geburtshoroskop, kostenlos und ohne Anmeldung. Hol dir hier eine kostenlose Deutung oder lade es für deine eigene KI herunter.'
 	},
 	hero: {
 		titleBefore: 'Der Himmel',
 		titleAccent: 'in dem Moment,',
 		titleAfter: 'als du zur Welt kamst.',
-		lede: 'Dein genaues Horoskop: direkt hier lesen oder an deine eigene KI geben.',
+		lede: 'Dein genaues Horoskop mit einer kostenlosen Deutung direkt hier. Oder lade es für deine eigene KI herunter.',
 		pairTitleBefore: 'Zwei Himmel,',
 		pairTitleAccent: 'Seite an Seite.',
 		pairLede: 'Du und jemand, der dir wichtig ist: Schau, wo sich eure Horoskope berühren.'
@@ -131,12 +131,6 @@ const de: Messages = {
 		imageError: 'Das Bild konnte nicht erstellt werden. Versuch es stattdessen mit der Textdatei.'
 	},
 	buttons: {
-		askAi: 'ChatGPT fragen',
-		askAiSub: (topic: string) => `Horoskop + fertiger Prompt: ${topic}`,
-		copiedAi: 'Kopiert. Füg es in deinen KI-Chat ein',
-		aiOr: 'oder',
-		copyText: 'Text kopieren',
-		aiPaste: 'Text auch kopiert: Ist der Chat leer, füg ihn dort ein',
 		download: 'Herunterladen',
 		preparingImage: 'Bild wird erstellt…',
 		share: 'Teilen',
@@ -176,7 +170,44 @@ const de: Messages = {
 	deep: {
 		title: 'Ausführliche Deutung',
 		body: 'Kommt bald. Wir prüfen gerade, ob Interesse daran besteht. Es wurde nichts abgebucht.',
-		hint: 'Bis dahin gibt „ChatGPT fragen“ deiner eigenen KI alles, was sie für eine vollständige Deutung braucht.'
+		hint: 'Bis dahin schreibt dir „Meine Deutung erhalten“ kostenlos eine Deutung, direkt hier.'
+	},
+	/** The on-site reading: the button, the reading view and its messages. */
+	reading: {
+		get: 'Meine Deutung erhalten',
+		open: 'Meine Deutung öffnen',
+		getPair: 'Kompatibilitätsdeutung erhalten',
+		openPair: 'Kompatibilitätsdeutung öffnen',
+		sub: (topic: string) => `hier geschrieben, nur für dich: ${topic}`,
+		privacy: 'Dein Horoskop (die Planetenstände, nie dein Name) wird an Claude von Anthropic geschickt, um die Deutung zu schreiben. Es wird nicht zum Training verwendet, und wir speichern weder dein Horoskop noch deine Deutung.',
+		title: (topic: string) => `Deine Deutung · ${topic}`,
+		titlePair: (topic: string) => `Eure Kompatibilität · ${topic}`,
+		close: 'Schließen',
+		notice: 'Wir speichern deine Deutung nicht. Wenn du die Seite verlässt oder neu lädst, ist sie weg. Speichere sie also, bevor du gehst.',
+		writing: 'Deine Deutung wird geschrieben…',
+		/** Shown one after another under the turning wheel while the reading is being written. */
+		steps: ['Wir schauen auf Sonne, Mond und Planeten…', 'Wir lesen die Aspekte zwischen den Planeten…', 'Wir sehen, wie die Planeten einander stützen…', 'Wir bemerken, wo sie gegeneinander ziehen…', 'Wir suchen die stärksten Themen…'],
+		strengths: 'Stärken',
+		watchOut: 'Worauf du achten solltest',
+		summary: 'In einem Absatz',
+		disclaimer: 'Ein Horoskop ist eine symbolische Sprache zum Nachdenken, kein festgeschriebenes Schicksal.',
+		keep: 'Diese Deutung wird nirgends gespeichert. Bewahre sie auf:',
+		copy: 'Text kopieren',
+		copied: 'Kopiert',
+		save: 'Als .txt speichern',
+		/** Short labels for the reading view's top bar (the full ones are their accessible names). */
+		copyShort: 'Kopieren',
+		saveShort: 'Speichern',
+		more: 'Eine andere Seite deines Horoskops lesen',
+		morePair: 'Eine andere Seite von euch beiden',
+		/** Above the Buy me a coffee button at the end of a finished reading. */
+		tipLead: 'Die Deutungen hier sind kostenlos. Wenn dir diese etwas gebracht hat:',
+		busy: 'Gerade gab es schon viele Deutungen. Schau etwas später wieder vorbei.',
+		unavailable: 'Die Deutungen machen gerade Pause. Versuch es später noch einmal.',
+		stopped: 'Die Deutung wurde zu früh abgebrochen.',
+		retry: 'Erneut versuchen',
+		orb: (orb: string) => `Orbis ${orb}`,
+		house: (n: number) => `Haus ${n}`
 	},
 	headings: {
 		chartData: 'Horoskopdaten',
@@ -263,13 +294,11 @@ const de: Messages = {
 			`${total} ${total === 1 ? 'Aspekt' : 'Aspekte'} zwischen euren Horoskopen: ${harmonious} harmonische, ${tense} spannungsreiche, ${conjunctions} ${conjunctions === 1 ? 'Konjunktion' : 'Konjunktionen'}.`,
 		closest: (list: string) => `Die engsten: ${list}.`,
 		contact: (aLabel: string, aBody: string, aspect: string, bLabel: string, bBody: string) =>
-			`${aBody} (${aLabel}) – ${aspect} – ${bBody} (${bLabel})`,
+			`${aBody} (${aLabel}) und ${bBody} (${bLabel}): ${aspect}`,
 		noContacts: 'Keine Aspekte zwischen diesen Horoskopen innerhalb der Orben.',
 		unknownTime: (label: string) =>
 			`${label}: Die Geburtszeit ist unbekannt, daher ist der Mond nur ungefähr bestimmt, Aszendent und Häuser fehlen.`,
 		timeUnknownCell: 'Zeit unbekannt',
-		askAi: 'ChatGPT nach unserer Kompatibilität fragen',
-		askAiSub: (topic: string) => `beide Horoskope + fertiger Prompt: ${topic}`,
 		change: 'Zweite Person ändern',
 		back: 'Zurück zum Einzelhoroskop',
 		privacy: 'Dieser Link enthält die Geburtsdaten von zwei Personen.',

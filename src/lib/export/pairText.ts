@@ -5,11 +5,8 @@ import type { CrossAspect } from '$lib/astro/synastry';
 import type { Chart, Point } from '$lib/astro/types';
 import type { PairTopic } from '$lib/content/pair';
 import type { Messages } from '$lib/i18n';
-import { aiUrl } from './aiLinks';
 import { bornText, settingsText, timeKnownOf, where, type ExportMeta } from './aiText';
 
-/** The longest ChatGPT link (encoded) we build: a little over what single-chart texts are known to manage. */
-export const PAIR_LINK_MAX = 8192;
 
 function prompt(topic: PairTopic, aKnown: boolean, bKnown: boolean, m: Messages): string {
 	const lines = [...m.aiPair.intro, '', m.aiPair.focus(m.pairTopics[topic]), m.aiPair.guidelinesTitle, ...m.aiPair.guidelines];
@@ -73,31 +70,6 @@ export function buildPairAiText(
 	a: Chart, metaA: ExportMeta, b: Chart, metaB: ExportMeta, cross: CrossAspect[], topic: PairTopic, m: Messages
 ): string {
 	return build(a, metaA, b, metaB, cross, topic, m, 0);
-}
-
-/**
- * The same text for a `?q=` link: when the encoded ChatGPT link would pass PAIR_LINK_MAX, the widest
- * cross-aspects are dropped one by one (and counted in a closing line) until it fits.
- */
-export function pairLinkText(
-	a: Chart, metaA: ExportMeta, b: Chart, metaB: ExportMeta, cross: CrossAspect[], topic: PairTopic, m: Messages
-): string {
-	const sorted = [...cross].sort((x, y) => x.orb - y.orb);
-	const fits = (n: number) => {
-		const text = build(a, metaA, b, metaB, sorted.slice(0, sorted.length - n), topic, m, n);
-		return aiUrl('chatgpt', text).length <= PAIR_LINK_MAX ? text : null;
-	};
-	const whole = fits(0);
-	if (whole) return whole;
-	// The longest text still fitting: binary search on how many of the widest aspects go (length only falls as n grows).
-	let lo = 1;
-	let hi = sorted.length;
-	while (lo < hi) {
-		const mid = (lo + hi) >> 1;
-		if (fits(mid)) hi = mid;
-		else lo = mid + 1;
-	}
-	return fits(lo) ?? build(a, metaA, b, metaB, [], topic, m, sorted.length);
 }
 
 export const pairTxtFilename = (metaA: ExportMeta, metaB: ExportMeta) => `natal-pair-${metaA.date}-${metaB.date}.txt`;

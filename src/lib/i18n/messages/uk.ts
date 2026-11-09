@@ -29,18 +29,18 @@ const prep = (before: string, word: string) => {
 
 /** "Сонце в Близнюках"; a dash form when the sign is not one we know the case of. */
 const inSign = (body: string, sign: string) =>
-	LOCATIVE[sign] ? `${body} ${prep(body, LOCATIVE[sign])} ${LOCATIVE[sign]}` : `${body} — ${sign}`;
+	LOCATIVE[sign] ? `${body} ${prep(body, LOCATIVE[sign])} ${LOCATIVE[sign]}` : `${body}, ${sign}`;
 
 const uk: Messages = {
 	head: {
 		title: 'Natal: точна натальна карта онлайн, безкоштовно й для ШІ',
-		description: 'Твоя точна натальна карта безкоштовно й без реєстрації. Читай її тут або передай своєму ШІ.'
+		description: 'Твоя точна натальна карта безкоштовно й без реєстрації. Отримай безкоштовний розбір просто тут або завантаж карту для свого ШІ.'
 	},
 	hero: {
 		titleBefore: 'Небо',
 		titleAccent: 'в мить',
 		titleAfter: 'твого народження.',
-		lede: 'Твоя точна карта: читай її тут або передай своєму ШІ.',
+		lede: 'Твоя точна карта і безкоштовний розбір просто тут. Або завантаж її для свого ШІ.',
 		pairTitleBefore: 'Небо',
 		pairTitleAccent: 'на двох.',
 		pairLede: 'Ти й той, хто тобі дорогий: подивись, де сходяться ваші карти.'
@@ -118,7 +118,7 @@ const uk: Messages = {
 		timeZone: 'Часовий пояс',
 		useThese: 'Застосувати',
 		loadError: 'Не вдалося завантажити список місць. Перевір з’єднання або введи координати.',
-		rangeError: 'Широта має бути від −90 до 90, довгота — від −180 до 180.'
+		rangeError: 'Широта має бути від −90 до 90, а довгота від −180 до 180.'
 	},
 	blocker: {
 		date: 'Введи дату народження.',
@@ -143,12 +143,6 @@ const uk: Messages = {
 		imageError: 'Не вдалося створити зображення. Спробуй текстовий файл.'
 	},
 	buttons: {
-		askAi: 'Запитати ChatGPT',
-		askAiSub: (topic: string) => `карта + готовий запит: ${topic}`,
-		copiedAi: 'Скопійовано. Встав у чат зі ШІ',
-		aiOr: 'або',
-		copyText: 'Копіювати текст',
-		aiPaste: 'Текст теж скопійовано: якщо чат порожній, встав його',
 		download: 'Завантажити',
 		preparingImage: 'Готуємо зображення…',
 		share: 'Поділитися',
@@ -188,7 +182,44 @@ const uk: Messages = {
 	deep: {
 		title: 'Глибокий розбір',
 		body: 'Незабаром. Ми перевіряємо, чи це потрібно людям. Гроші не списано.',
-		hint: 'А поки що кнопка «Запитати ChatGPT» дасть твоєму ШІ все потрібне для повного розбору.'
+		hint: 'А поки що кнопка «Отримати мій розбір» безплатно напише розбір просто тут.'
+	},
+	/** The on-site reading: the button, the reading view and its messages. */
+	reading: {
+		get: 'Отримати мій розбір',
+		open: 'Відкрити мій розбір',
+		getPair: 'Отримати розбір сумісності',
+		openPair: 'Відкрити наш розбір',
+		sub: (topic: string) => `пишеться тут, лише для тебе: ${topic}`,
+		privacy: 'Твоя карта (положення планет, але не твоє ім’я) надсилається до Claude від Anthropic, щоб написати розбір. Вона не використовується для навчання, і ми не зберігаємо ні карту, ні розбір.',
+		title: (topic: string) => `Твій розбір · ${topic}`,
+		titlePair: (topic: string) => `Ваша сумісність · ${topic}`,
+		close: 'Закрити',
+		notice: 'Ми не зберігаємо твій розбір. Якщо піти зі сторінки або оновити її, він зникне, тож збережи його, перш ніж піти.',
+		writing: 'Пишемо твій розбір…',
+		/** Shown one after another under the turning wheel while the reading is being written. */
+		steps: ['Дивимося на Сонце, Місяць і планети…', 'Читаємо аспекти між планетами…', 'Стежимо, як планети підтримують одна одну…', 'Помічаємо, де вони тягнуть у різні боки…', 'Шукаємо головні теми…'],
+		strengths: 'Сильні сторони',
+		watchOut: 'На що звернути увагу',
+		summary: 'Якщо коротко',
+		disclaimer: 'Натальна карта говорить мовою символів. Це привід замислитися, а не вирок долі.',
+		keep: 'Цей розбір ніде не зберігається. Збережи його:',
+		copy: 'Копіювати текст',
+		copied: 'Скопійовано',
+		save: 'Зберегти у .txt',
+		/** Short labels for the reading view's top bar (the full ones are their accessible names). */
+		copyShort: 'Копіювати',
+		saveShort: 'Зберегти',
+		more: 'Прочитати про іншу сторону своєї карти',
+		morePair: 'Інша сторона вашої пари',
+		/** Above the Buy me a coffee button at the end of a finished reading. */
+		tipLead: 'Розбори тут безкоштовні. Якщо цей виявився корисним:',
+		busy: 'Наразі розборів уже достатньо. Зазирни трохи пізніше.',
+		unavailable: 'Розбори зараз відпочивають. Спробуй пізніше.',
+		stopped: 'Розбір обірвався раніше часу.',
+		retry: 'Спробувати знову',
+		orb: (orb: string) => `орб ${orb}`,
+		house: (n: number) => `${n} дім`
 	},
 	headings: {
 		chartData: 'Дані карти',
@@ -275,13 +306,11 @@ const uk: Messages = {
 			`${total} ${forms(total, { one: 'аспект', few: 'аспекти', many: 'аспектів', other: 'аспекту' })} між вашими картами: ${harmonious} ${forms(harmonious, { one: 'гармонійний', few: 'гармонійних', many: 'гармонійних', other: 'гармонійних' })}, ${tense} ${forms(tense, { one: 'напружений', few: 'напружених', many: 'напружених', other: 'напружених' })}, ${conjunctions} ${forms(conjunctions, { one: 'з’єднання', few: 'з’єднання', many: 'з’єднань', other: 'з’єднання' })}.`,
 		closest: (list: string) => `Найточніші: ${list}.`,
 		contact: (aLabel: string, aBody: string, aspect: string, bLabel: string, bBody: string) =>
-			`${aBody} (${aLabel}) — ${aspect} — ${bBody} (${bLabel})`,
+			`${aBody} (${aLabel}) і ${bBody} (${bLabel}): ${aspect}`,
 		noContacts: 'Між цими картами немає аспектів у межах орбісів.',
 		unknownTime: (label: string) =>
 			`${label}: час народження невідомий, тому Місяць приблизний, а Асцендент і доми не показано.`,
 		timeUnknownCell: 'час невідомий',
-		askAi: 'Запитати ChatGPT про нашу сумісність',
-		askAiSub: (topic: string) => `обидві карти + готовий запит: ${topic}`,
 		change: 'Змінити другу людину',
 		back: 'Повернутися до однієї карти',
 		privacy: 'Це посилання містить дані народження двох людей.',

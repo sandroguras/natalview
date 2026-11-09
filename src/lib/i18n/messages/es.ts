@@ -19,13 +19,13 @@ export const sameAsEnglish: string[] = [
 const es: Messages = {
 	head: {
 		title: 'Natal: tu carta natal exacta, gratis y hecha para la IA',
-		description: 'Tu carta natal exacta, gratis y sin registro. Léela aquí o pásasela a tu propia IA.'
+		description: 'Tu carta natal exacta, gratis y sin registro. Recibe una lectura gratuita aquí mismo o descárgala para tu propia IA.'
 	},
 	hero: {
 		titleBefore: 'El cielo,',
 		titleAccent: 'el momento',
 		titleAfter: 'en que llegaste.',
-		lede: 'Tu carta exacta, lista para leerla aquí o para pasársela a tu propia IA.',
+		lede: 'Tu carta exacta, con una lectura gratuita aquí mismo. O descárgala para tu propia IA.',
 		pairTitleBefore: 'Dos cielos,',
 		pairTitleAccent: 'uno junto al otro.',
 		pairLede: 'Tú y alguien que te importa: mira dónde se encuentran las dos cartas.'
@@ -128,12 +128,6 @@ const es: Messages = {
 		imageError: 'No se pudo crear la imagen. Prueba con el archivo de texto.'
 	},
 	buttons: {
-		askAi: 'Preguntar a ChatGPT',
-		askAiSub: (topic: string) => `carta + prompt listo: ${topic}`,
-		copiedAi: 'Copiado. Pégalo en el chat de tu IA',
-		aiOr: 'o',
-		copyText: 'Copiar texto',
-		aiPaste: 'Texto copiado: si el chat está vacío, pégalo',
 		download: 'Descargar',
 		preparingImage: 'Preparando imagen…',
 		share: 'Compartir',
@@ -173,7 +167,44 @@ const es: Messages = {
 	deep: {
 		title: 'Lectura profunda',
 		body: 'Muy pronto. Estamos viendo si a la gente le interesa. No se te ha cobrado nada.',
-		hint: 'Mientras tanto, “Preguntar a ChatGPT” le da a tu propia IA todo lo que necesita para una lectura completa.'
+		hint: 'Mientras tanto, “Obtener mi lectura” te escribe gratis una lectura aquí mismo.'
+	},
+	/** The on-site reading: the button, the reading view and its messages. */
+	reading: {
+		get: 'Obtener mi lectura',
+		open: 'Abrir mi lectura',
+		getPair: 'Obtener la lectura de compatibilidad',
+		openPair: 'Abrir la lectura de compatibilidad',
+		sub: (topic: string) => `escrita aquí, solo para ti: ${topic}`,
+		privacy: 'Tu carta (las posiciones de los planetas, nunca tu nombre) se envía a Claude de Anthropic para escribir la lectura. No se usa para entrenar, y no guardamos ni tu carta ni tu lectura.',
+		title: (topic: string) => `Tu lectura · ${topic}`,
+		titlePair: (topic: string) => `Compatibilidad · ${topic}`,
+		close: 'Cerrar',
+		notice: 'No guardamos tu lectura. Si sales de esta página o la recargas, se pierde, así que guárdala antes de irte.',
+		writing: 'Escribiendo tu lectura…',
+		/** Shown one after another under the turning wheel while the reading is being written. */
+		steps: ['Miramos el Sol, la Luna y los planetas…', 'Leemos los aspectos entre los planetas…', 'Vemos cómo se apoyan los planetas entre sí…', 'Notamos dónde tiran en direcciones opuestas…', 'Buscamos los temas más fuertes…'],
+		strengths: 'Fortalezas',
+		watchOut: 'A tener en cuenta',
+		summary: 'En un párrafo',
+		disclaimer: 'Una carta natal es un lenguaje simbólico para reflexionar, no un destino escrito.',
+		keep: 'Esta lectura no se guarda en ningún sitio. Consérvala:',
+		copy: 'Copiar texto',
+		copied: 'Copiado',
+		save: 'Guardar como .txt',
+		/** Short labels for the reading view's top bar (the full ones are their accessible names). */
+		copyShort: 'Copiar',
+		saveShort: 'Guardar',
+		more: 'Lee otra faceta de tu carta',
+		morePair: 'Otra faceta de esta relación',
+		/** Above the Buy me a coffee button at the end of a finished reading. */
+		tipLead: 'Las lecturas aquí son gratuitas. Si esta te ha servido:',
+		busy: 'Por ahora ya van muchas lecturas. Vuelve un poco más tarde.',
+		unavailable: 'Las lecturas están descansando ahora mismo. Inténtalo más tarde.',
+		stopped: 'La lectura se cortó antes de tiempo.',
+		retry: 'Intentar de nuevo',
+		orb: (orb: string) => `orbe ${orb}`,
+		house: (n: number) => `casa ${n}`
 	},
 	headings: {
 		chartData: 'Datos de la carta',
@@ -266,8 +297,6 @@ const es: Messages = {
 		unknownTime: (label: string) =>
 			`${label}: la hora de nacimiento es desconocida, así que la Luna es aproximada y se omiten el Ascendente y las casas.`,
 		timeUnknownCell: 'hora desconocida',
-		askAi: 'Preguntar a ChatGPT por nuestra compatibilidad',
-		askAiSub: (topic: string) => `las dos cartas + prompt listo: ${topic}`,
 		change: 'Cambiar la segunda persona',
 		back: 'Volver a una sola carta',
 		privacy: 'Este enlace contiene los datos de nacimiento de dos personas.',
