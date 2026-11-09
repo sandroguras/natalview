@@ -2,6 +2,7 @@
 	import { formatDegMin, formatOrb } from '$lib/astro/format';
 	import { ASPECT_GLYPHS, ASPECT_TONE, BODY_GLYPHS, SIGN_GLYPHS, elementOf } from '$lib/astro/glyphs';
 	import type { BodyId } from '$lib/astro/types';
+	import { pairLabels } from '$lib/content/pair';
 	import { i18n } from '$lib/i18n/locale.svelte';
 	import { resolveBasis, type BasisContext } from '$lib/reading/basis';
 	import { basisWords } from '$lib/reading/plainText';
@@ -12,14 +13,16 @@
 
 	const msg = $derived(i18n.m);
 	const basis = $derived(section.basis.map((r) => resolveBasis(r, ctx)).filter((b) => b !== null));
-	const spoken = $derived(basis.map((b) => basisWords(b, msg)).join(' · '));
+	/** In a pair, each chip shows its person's name: their Sun sign, as on the pair page (never "A" and "B"). */
+	const names = $derived(ctx.mode === 'pair' ? pairLabels(ctx.a, ctx.b, msg) : null);
+	const spoken = $derived(basis.map((b) => basisWords(b, msg, names ?? undefined)).join(' · '));
 </script>
 
 {#snippet body(id: BodyId)}
 	<span class:sym={!BODY_GLYPHS[id].isText} class:txt={BODY_GLYPHS[id].isText}>{BODY_GLYPHS[id].glyph}</span>
 {/snippet}
 {#snippet chip(who: 'A' | 'B' | null)}
-	{#if who}<span class="chip {who === 'A' ? 'a' : 'b'}">{who}</span>{/if}
+	{#if who}<span class="chip {who === 'A' ? 'a' : 'b'}">{names ? (who === 'A' ? names.a : names.b) : who}</span>{/if}
 {/snippet}
 
 <section class="block">
@@ -66,7 +69,7 @@
 	.num { font: 400 0.75rem var(--mono); font-variant-numeric: tabular-nums; }
 	.house { color: var(--dim); font-size: 0.75rem; }
 	.dot { color: var(--faint); }
-	.chip { display: inline-block; min-width: 1.125rem; padding: 0 0.25rem; border-radius: 0.1875rem; color: var(--ink); font: 600 0.625rem/1.125rem var(--sans); text-align: center; }
+	.chip { display: inline-block; min-width: 1.125rem; padding: 0 0.375rem; border-radius: 0.1875rem; color: var(--ink); font: 600 0.625rem/1.125rem var(--sans); text-align: center; }
 	.chip.a { background: var(--chip-a); }
 	.chip.b { background: var(--chip-b); }
 	.para { margin: 0 0 0.75rem; font-size: 1rem; line-height: 1.65; color: var(--ink); }

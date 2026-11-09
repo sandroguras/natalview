@@ -1,7 +1,9 @@
 // The reading endpoint's logic, apart from SvelteKit and the SDK so it can be tested with a fake model.
 // Nothing is stored, and nothing about the chart or the reading is logged.
 import type { ReadingEvent } from '$lib/reading/types';
-import { buildPrompt, type Prompt } from './prompt';
+import { loadMessages } from '$lib/i18n';
+import { buildPrompt, pairNames, type Prompt } from './prompt';
+import { cleanReadingText, cleanSection } from './clean';
 import { SectionScanner } from './scanner';
 import { MAX_BODY_CHARS, parseReadingRequest } from './validate';
 
@@ -41,7 +43,9 @@ export async function handleReading(raw: string, deps: ReadingDeps): Promise<Res
 	else deps.signal.addEventListener('abort', stop, { once: true });
 	const gone = ac.signal;
 
-	const chunks = deps.stream(buildPrompt(req), gone)[Symbol.asyncIterator]();
+	// A pair is named by its Sun signs in the visitor's language, worked out here from the charts (never sent in).
+	const names = req.mode === 'pair' ? pairNames(req.a, req.b, await loadMessages(req.locale)) : undefined;
+	const chunks = deps.stream(buildPrompt(req, names), gone)[Symbol.asyncIterator]();
 	// Wait for the first words before answering 200: a refused key, a spent credit or an outage is a plain 503.
 	let first: IteratorResult<string>;
 	try {
@@ -60,15 +64,15 @@ export async function handleReading(raw: string, deps: ReadingDeps): Promise<Res
 			};
 			const scanner = new SectionScanner();
 			try {
-				for (const s of scanner.push(first.value)) send({ t: 'section', section: s });
+				for (const s of scanner.push(first.value)) send({ t: 'section', section: cleanSection(s, req.locale) });
 				for (let next = await chunks.next(); !next.done; next = await chunks.next()) {
 					if (gone.aborted) break;
-					for (const s of scanner.push(next.value)) send({ t: 'section', section: s });
+					for (const s of scanner.push(next.value)) send({ t: 'section', section: cleanSection(s, req.locale) });
 				}
 				if (!gone.aborted) {
 					const reading = scanner.finish();
 					if (reading) {
-						send({ t: 'summary', text: reading.summary });
+						send({ t: 'summary', text: cleanReadingText(reading.summary, req.locale) });
 						send({ t: 'end' });
 					} else send({ t: 'error' });
 				}

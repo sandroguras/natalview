@@ -3,10 +3,26 @@
 import { formatOrb } from '$lib/astro/format';
 import { BODY_NAMES_EN as BODY, SIGN_NAMES_EN as SIGN } from '$lib/astro/glyphs';
 import type { CrossAspect } from '$lib/astro/synastry';
-import type { PairTopic } from '$lib/content/pair';
+import { signLabel, type PairTopic } from '$lib/content/pair';
 import { settingsText, where } from '$lib/export/aiText';
+import type { Messages } from '$lib/i18n';
 import type { Locale } from '$lib/i18n/locales';
 import type { ChartPayload, ReadingRequest, ReadingTopic } from '$lib/reading/types';
+
+/** How the two people of a pair are called: their Sun signs in the visitor's language, as on the pair page. */
+export interface PairNames {
+	a: string;
+	b: string;
+}
+
+const sunSignOf = (c: ChartPayload) => Math.floor((c.points.find((p) => p.id === 'sun')?.lon ?? 0) / 30);
+
+/** The pair page's labels ("Leo" and "Gemini", or "Leo 1" and "Leo 2"), worked out here from the chart data itself. */
+export function pairNames(a: ChartPayload, b: ChartPayload, m: Messages): PairNames {
+	const sa = sunSignOf(a);
+	const sb = sunSignOf(b);
+	return { a: signLabel(sa, sb, 1, m), b: signLabel(sb, sa, 2, m) };
+}
 
 export interface Prompt {
 	system: string;
@@ -60,14 +76,14 @@ const PAIR_FOCUS: Record<PairTopic, string> = {
 	work: 'working together'
 };
 
-function rules(req: ReadingRequest): string[] {
+function rules(req: ReadingRequest, n: PairNames): string[] {
 	const pair = req.mode === 'pair';
 	return [
 		pair
-			? 'You are a thoughtful, experienced astrologer writing a compatibility reading for two people, Person A and Person B, for a website. They have no astrology background.'
+			? `You are a thoughtful, experienced astrologer writing a compatibility reading for two people for a website. On the site they are called "${n.a}" and "${n.b}", after their Sun signs. They have no astrology background.`
 			: 'You are a thoughtful, experienced astrologer writing a personal reading for a website. The reader has no astrology background.',
 		'',
-		`Write the whole reading in ${LANGUAGE_NAMES[req.locale]}. Address the reader with ${ADDRESS[req.locale]}.` +
+		`Write the whole reading in ${LANGUAGE_NAMES[req.locale]}: every word in that language, and never use letters or characters from another writing system (no Chinese or Japanese characters unless the language is Chinese or Japanese). Address the reader with ${ADDRESS[req.locale]}.` +
 			(GENDER_NOTES[req.locale] ? ` ${GENDER_NOTES[req.locale]}` : ''),
 		'',
 		'Rules:',
@@ -76,7 +92,7 @@ function rules(req: ReadingRequest): string[] {
 		"- Never assume the reader's gender or the gender of any partner. Speak of \"a partner\", \"someone\", \"the person you love\".",
 		'- Base every point on the chart data below. In each section\'s "basis", list the placements or aspects it rests on, using only bodies and aspects that appear in the data. Never write degrees, minutes or orbs in the text: the page shows them.',
 		pair
-			? '- In "basis", a placement\'s owner is "A" or "B" and its "aspect" and "other" are "none"; for an aspect between the charts, "body" is A\'s body, "other" is B\'s, and "owner" is "none".'
+			? `- In "basis", a placement's owner is "A" for ${n.a} or "B" for ${n.b}, and its "aspect" and "other" are "none"; for an aspect between the charts, "body" is ${n.a}'s body, "other" is ${n.b}'s, and "owner" is "none".`
 			: '- In "basis", "owner" is always "none"; a placement has "aspect" and "other" set to "none".',
 		'- 5 or 6 sections and a closing summary, about 800 to 1,000 words in all. In languages that need more words or characters, aim for the same reading time.',
 		'- Each section: a short plain-language heading (not just a planet\'s name) and 2 to 4 short paragraphs. In at most two sections, add "strengths" and "watchOut" lists of 2 to 4 short items; leave both empty elsewhere.',
@@ -85,7 +101,9 @@ function rules(req: ReadingRequest): string[] {
 			: '- Start with the big picture (Sun, Moon, Rising), then the strongest themes for the focus.',
 		...(pair
 			? [
-					'- Address them together ("you two") and name them only as A and B.',
+					`- Address them together ("you two") and call them only "${n.a}" and "${n.b}", never "A", "B", "Person A" or any other name. Inflect these names as ${LANGUAGE_NAMES[req.locale]} grammar needs; any agreement follows the sign's name, never a guessed gender.`,
+					`- Mention each one's Sun sign once, naturally, then just use the name; avoid sentences like "${n.a} has the Sun in ${n.a}".`,
+					`- Whenever you describe a contact between the charts, say whose planet is whose by name, for example "${n.a}'s Mars is opposite ${n.b}'s Moon"; never "one of you" or "the other".`,
 					'- Give strengths and frictions both, and how to work with the frictions. Never call a relationship doomed or destined.'
 				]
 			: []),
@@ -96,13 +114,14 @@ function rules(req: ReadingRequest): string[] {
 	];
 }
 
-function unknownTime(req: ReadingRequest): string[] {
+function unknownTime(req: ReadingRequest, n: PairNames): string[] {
 	if (req.mode === 'single') {
 		return req.chart.timeKnown ? [] : ["The birth time is unknown: do not use houses, the Ascendant or the MC, and treat the Moon's sign as approximate."];
 	}
 	return (['A', 'B'] as const)
 		.filter((who) => !(who === 'A' ? req.a : req.b).timeKnown)
-		.map((who) => `Person ${who}'s birth time is unknown: do not use ${who}'s houses, Ascendant or MC, and treat ${who}'s Moon as approximate.`);
+		.map((who) => (who === 'A' ? n.a : n.b))
+		.map((name) => `${name}'s birth time is unknown: do not use ${name}'s houses, Ascendant or MC, and treat ${name}'s Moon as approximate.`);
 }
 
 /** The positions of one chart, in the same line formats as the .txt export, without any birth data. */
@@ -123,7 +142,7 @@ const signOf = (c: ChartPayload) => {
 
 const crossLine = (x: CrossAspect) => `A ${BODY[x.a]} ${x.type} B ${BODY[x.b]} (${formatOrb(x.orb)}${x.approx ? ', approximate' : ''})`;
 
-function data(req: ReadingRequest): string {
+function data(req: ReadingRequest, n: PairNames): string {
 	if (req.mode === 'single') {
 		const c = req.chart;
 		const out = ['NATAL CHART', `Settings: ${settingsText(c.settings, c.houseSystemUsed)}`, `Birth time: ${c.timeKnown ? 'known' : 'unknown'}`, '', 'PLANETS AND POINTS', ...chartLines(c)];
@@ -134,15 +153,16 @@ function data(req: ReadingRequest): string {
 		return out.join('\n');
 	}
 	return [
-		`PERSON A${signOf(req.a)}`, ...chartLines(req.a), '',
-		`PERSON B${signOf(req.b)}`, ...chartLines(req.b), '',
+		`PERSON A, called "${n.a}"${signOf(req.a)}`, ...chartLines(req.a), '',
+		`PERSON B, called "${n.b}"${signOf(req.b)}`, ...chartLines(req.b), '',
 		`Settings (both): ${settingsText(req.a.settings, req.a.houseSystemUsed ?? req.b.houseSystemUsed)}`, '',
 		"ASPECTS BETWEEN THE CHARTS (A's body first, orb)", ...req.cross.map(crossLine)
 	].join('\n');
 }
 
-export function buildPrompt(req: ReadingRequest): Prompt {
+/** The prompt for a reading; a pair also needs the two people's names (from pairNames). */
+export function buildPrompt(req: ReadingRequest, names: PairNames = { a: 'A', b: 'B' }): Prompt {
 	const focus = req.mode === 'single' ? SINGLE_FOCUS[req.topic] : PAIR_FOCUS[req.topic];
-	const system = [...rules(req), '', `Focus: ${focus}.`, ...unknownTime(req)].join('\n');
-	return { system, user: data(req) };
+	const system = [...rules(req, names), '', `Focus: ${focus}.`, ...unknownTime(req, names)].join('\n');
+	return { system, user: data(req, names) };
 }

@@ -8,7 +8,10 @@ import { pairFixture } from '$lib/astro/__fixtures__/pair';
 import { FIX_DATE, FIX_META } from '$lib/i18n/__fixtures__/inputs';
 import { LOCALES } from '$lib/i18n/locales';
 import { pairRequest, singleRequest } from '$lib/reading/payload';
-import { ADDRESS, buildPrompt, GENDER_NOTES, LANGUAGE_NAMES } from './prompt';
+import { ADDRESS, buildPrompt, GENDER_NOTES, LANGUAGE_NAMES, pairNames } from './prompt';
+import en from '$lib/i18n/messages/en';
+import ru from '$lib/i18n/messages/ru';
+import { pairLabels } from '$lib/content/pair';
 
 let known: Chart;
 let unknown: Chart;
@@ -28,6 +31,7 @@ describe('single-chart prompt', () => {
 		expect(system).toContain("Never assume the reader's gender");
 		expect(system).not.toMatch(/follow-up/i);
 		expect(system).toContain('Never use long dashes');
+		expect(system).toContain('never use letters or characters from another writing system');
 		expect(system).not.toContain('{');
 	});
 
@@ -57,15 +61,37 @@ describe('single-chart prompt', () => {
 });
 
 describe('pair prompt', () => {
-	it('names A and B, both charts and the aspects between them', async () => {
+	it('names the two people by their Sun signs, as the pair page does, never A and B', async () => {
 		const { pairA, pairBNoTime } = await pairFixture();
-		const { system, user } = buildPrompt(pairRequest(pairA, pairBNoTime, findCrossAspects(pairA, pairBNoTime), 'love', 'en'));
-		expect(system).toContain("Person B's birth time is unknown");
-		expect(system).not.toContain("Person A's birth time is unknown");
+		const req = pairRequest(pairA, pairBNoTime, findCrossAspects(pairA, pairBNoTime), 'love', 'en');
+		if (req.mode !== 'pair') throw new Error('pair expected');
+		const names = pairNames(req.a, req.b, en);
+		expect(names).toEqual({ a: pairLabels(pairA, pairBNoTime, en).a, b: pairLabels(pairA, pairBNoTime, en).b });
+		const { system, user } = buildPrompt(req, names);
+		expect(system).toContain(`"${names.a}" and "${names.b}"`);
+		expect(system).toMatch(/never "A", "B"/);
+		expect(system).not.toMatch(/name them only as A and B/i);
+		expect(system).toContain(`say whose planet is whose by name, for example "${names.a}'s Mars is opposite ${names.b}'s Moon"`);
+		expect(system).toMatch(/never "one of you" or "the other"/);
+		expect(system).toContain(`${names.b}'s birth time is unknown`);
+		expect(system).not.toContain(`${names.a}'s birth time is unknown`);
 		expect(system.toLowerCase()).toContain('never call a relationship doomed');
 		expect(system).toContain('Focus: love and romance');
-		for (const part of ['PERSON A', 'PERSON B', 'ASPECTS BETWEEN THE CHARTS']) expect(user).toContain(part);
+		expect(user).toContain(`PERSON A, called "${names.a}"`);
+		expect(user).toContain(`PERSON B, called "${names.b}"`);
+		expect(user).toContain('ASPECTS BETWEEN THE CHARTS');
 		expect(user).not.toMatch(/Kyiv|Lisbon|1979|1992/);
+	});
+
+	it('uses the names in the visitor\'s language and numbers a shared sign', async () => {
+		const { pairA, pairB } = await pairFixture();
+		const req = pairRequest(pairA, pairB, findCrossAspects(pairA, pairB), 'love', 'ru');
+		if (req.mode !== 'pair') throw new Error('pair expected');
+		expect(pairNames(req.a, req.b, ru)).toEqual({ a: pairLabels(pairA, pairB, ru).a, b: pairLabels(pairA, pairB, ru).b });
+		const twins = pairNames(req.a, req.a, en);
+		expect(twins.a).not.toBe(twins.b);
+		expect(twins.a).toMatch(/1$/);
+		expect(twins.b).toMatch(/2$/);
 	});
 });
 
