@@ -6,13 +6,13 @@ export const sameAsEnglish: string[] = ['pair.numbered'];
 const ja: Messages = {
 	head: {
 		title: 'Natal：無料で正確なホロスコープ（ネイタルチャート）、AIにそのまま渡せる',
-		description: '登録不要・無料で、あなたの正確なホロスコープ（ネイタルチャート）を作成。ここで読むことも、あなたのAIに渡すこともできます。'
+		description: '登録不要・無料で、あなたの正確なホロスコープ（ネイタルチャート）を作成。ここで無料のリーディングを受け取ることも、ダウンロードしてあなたのAIに渡すこともできます。'
 	},
 	hero: {
 		titleBefore: '空、',
 		titleAccent: 'その瞬間',
 		titleAfter: 'あなたは生まれた。',
-		lede: 'あなたの正確なチャート。ここで読むことも、あなたのAIに渡すこともできます。',
+		lede: 'あなたの正確なチャート。ここで無料のリーディングを受け取ることも、ダウンロードしてあなたのAIに渡すこともできます。',
 		pairTitleBefore: 'ふたつの空、',
 		pairTitleAccent: '寄り添って。',
 		pairLede: 'あなたと、大切な人。ふたりのチャートが重なり合うところを見てみましょう。'
@@ -184,6 +184,8 @@ const ja: Messages = {
 		saveShort: '保存',
 		more: 'ホロスコープの別の面を読む',
 		morePair: 'おふたりの別の面',
+		/** Above the Buy me a coffee button at the end of a finished reading. */
+		tipLead: 'ここでのリーディングは無料です。お役に立てたなら：',
 		busy: '現在リーディングが混み合っています。少し時間をおいてお試しください。',
 		unavailable: 'ただいまリーディングはお休み中です。後ほどお試しください。',
 		stopped: 'リーディングが途中で止まりました。',

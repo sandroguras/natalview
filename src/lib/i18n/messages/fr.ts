@@ -34,13 +34,13 @@ const count = (n: number, one: string, many: string) => `${n} ${n < 2 ? one : ma
 const fr: Messages = {
 	head: {
 		title: 'Natal : votre thème astral exact, gratuit et pensé pour l’IA',
-		description: 'Votre thème astral exact, gratuit et sans inscription. Lisez-le ici ou confiez-le à votre propre IA.'
+		description: 'Votre thème astral exact, gratuit et sans inscription. Recevez une lecture gratuite ici même, ou téléchargez-le pour votre propre IA.'
 	},
 	hero: {
 		titleBefore: 'Le ciel,',
 		titleAccent: 'à l’instant',
 		titleAfter: 'de votre arrivée.',
-		lede: 'Votre thème exact, prêt à lire ici ou à confier à votre propre IA.',
+		lede: 'Votre thème exact, avec une lecture gratuite ici même. Ou téléchargez-le pour votre propre IA.',
 		pairTitleBefore: 'Deux ciels,',
 		pairTitleAccent: 'côte à côte.',
 		pairLede: 'Vous et une personne qui vous est chère : découvrez où vos thèmes se rejoignent.'
@@ -212,6 +212,8 @@ const fr: Messages = {
 		saveShort: 'Enregistrer',
 		more: 'Lire une autre facette de votre thème',
 		morePair: 'Une autre facette de votre duo',
+		/** Above the Buy me a coffee button at the end of a finished reading. */
+		tipLead: 'Les lectures sont gratuites ici. Si celle-ci vous a été utile :',
 		busy: 'Beaucoup de lectures pour le moment. Revenez un peu plus tard.',
 		unavailable: 'Les lectures se reposent en ce moment. Réessayez plus tard.',
 		stopped: 'La lecture s’est arrêtée trop tôt.',

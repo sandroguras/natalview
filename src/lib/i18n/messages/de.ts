@@ -22,13 +22,13 @@ const inSign = (sign: string) => IN_SIGN[sign] ?? `in ${sign}`;
 const de: Messages = {
 	head: {
 		title: 'Natal: dein genaues Geburtshoroskop, kostenlos und für KI gemacht',
-		description: 'Dein genaues Geburtshoroskop, kostenlos und ohne Anmeldung. Lies es hier oder gib es deiner eigenen KI.'
+		description: 'Dein genaues Geburtshoroskop, kostenlos und ohne Anmeldung. Hol dir hier eine kostenlose Deutung oder lade es für deine eigene KI herunter.'
 	},
 	hero: {
 		titleBefore: 'Der Himmel',
 		titleAccent: 'in dem Moment,',
 		titleAfter: 'als du zur Welt kamst.',
-		lede: 'Dein genaues Horoskop: direkt hier lesen oder an deine eigene KI geben.',
+		lede: 'Dein genaues Horoskop mit einer kostenlosen Deutung direkt hier. Oder lade es für deine eigene KI herunter.',
 		pairTitleBefore: 'Zwei Himmel,',
 		pairTitleAccent: 'Seite an Seite.',
 		pairLede: 'Du und jemand, der dir wichtig ist: Schau, wo sich eure Horoskope berühren.'
@@ -200,6 +200,8 @@ const de: Messages = {
 		saveShort: 'Speichern',
 		more: 'Eine andere Seite deines Horoskops lesen',
 		morePair: 'Eine andere Seite von euch beiden',
+		/** Above the Buy me a coffee button at the end of a finished reading. */
+		tipLead: 'Die Deutungen hier sind kostenlos. Wenn dir diese etwas gebracht hat:',
 		busy: 'Gerade gab es schon viele Deutungen. Schau etwas später wieder vorbei.',
 		unavailable: 'Die Deutungen machen gerade Pause. Versuch es später noch einmal.',
 		stopped: 'Die Deutung wurde zu früh abgebrochen.',

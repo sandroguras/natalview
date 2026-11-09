@@ -6,13 +6,13 @@ export const sameAsEnglish: string[] = ['pair.numbered'];
 const zh: Messages = {
 	head: {
 		title: 'Natal：免费精准的本命星盘，专为 AI 打造',
-		description: '免费、无需注册，精准排出你的本命星盘。可以在这里直接解读，也可以交给你自己的 AI。'
+		description: '免费、无需注册，精准排出你的本命星盘。在这里免费获取解读，也可以下载给你自己的 AI。'
 	},
 	hero: {
 		titleBefore: '天空，',
 		titleAccent: '那一刻',
 		titleAfter: '你来到世上。',
-		lede: '你的精准星盘，可以在这里解读，也可以交给你自己的 AI。',
+		lede: '你的精准星盘，在这里免费解读，也可以下载给你自己的 AI。',
 		pairTitleBefore: '两片星空，',
 		pairTitleAccent: '交相辉映。',
 		pairLede: '你和你在乎的人：看看你们的星盘在哪里交汇。'
@@ -184,6 +184,8 @@ const zh: Messages = {
 		saveShort: '保存',
 		more: '阅读你星盘的另一面',
 		morePair: '你们关系的另一面',
+		/** Above the Buy me a coffee button at the end of a finished reading. */
+		tipLead: '这里的解读是免费的。如果这份解读对你有帮助：',
 		busy: '目前解读次数已经较多，请稍后再来。',
 		unavailable: '解读暂时休息中，请稍后再试。',
 		stopped: '解读提前中断了。',

@@ -9,13 +9,13 @@ export const sameAsEnglish: string[] = ['pair.numbered', 'pair.orb', 'reading.or
 const tr: Messages = {
 	head: {
 		title: 'Natal: kesin doğum haritan, ücretsiz ve yapay zekâ için hazır',
-		description: 'Kesin doğum haritan, ücretsiz ve üyelik gerektirmeden. Burada oku ya da kendi yapay zekâna ver.'
+		description: 'Kesin doğum haritan, ücretsiz ve üyelik gerektirmeden. Ücretsiz yorumunu burada al ya da kendi yapay zekân için indir.'
 	},
 	hero: {
 		titleBefore: 'Gökyüzü,',
 		titleAccent: 'dünyaya geldiğin',
 		titleAfter: 'o an.',
-		lede: 'Kesin doğum haritan: burada okumaya ya da kendi yapay zekâna vermeye hazır.',
+		lede: 'Kesin doğum haritan ve ücretsiz yorumun burada. Ya da kendi yapay zekân için indir.',
 		pairTitleBefore: 'İki gökyüzü,',
 		pairTitleAccent: 'yan yana.',
 		pairLede: 'Sen ve değer verdiğin biri: haritalarınızın nerede buluştuğunu gör.'
@@ -187,6 +187,8 @@ const tr: Messages = {
 		saveShort: 'Kaydet',
 		more: 'Haritanın başka bir yönünü oku',
 		morePair: 'İkinizin başka bir yönü',
+		/** Above the Buy me a coffee button at the end of a finished reading. */
+		tipLead: 'Buradaki yorumlar ücretsiz. Bu yorum işine yaradıysa:',
 		busy: 'Şimdilik epey yorum oldu. Biraz sonra tekrar gel.',
 		unavailable: 'Yorumlar şu an dinleniyor. Daha sonra tekrar dene.',
 		stopped: 'Yorum erken kesildi.',

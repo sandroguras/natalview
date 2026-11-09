@@ -10,6 +10,7 @@
 	import { downloadText } from '$lib/ui/download';
 	import ReadingBlock from './ReadingBlock.svelte';
 	import ReadingLoader from './ReadingLoader.svelte';
+	import TipLink from '$lib/ui/TipLink.svelte';
 
 	/**
 	 * The reading, over the page: a full-screen sheet on phones, a book-width column over the dimmed chart on
@@ -180,6 +181,12 @@
 								</div>
 							</div>
 						{/if}
+
+						<!-- Last, once the visitor has had the whole reading: a quiet thank-you, never before it. -->
+						<div class="thanks">
+							<p>{msg.reading.tipLead}</p>
+							<TipLink place="reading" button />
+						</div>
 					{/if}
 				{/if}
 			{/if}
@@ -221,6 +228,9 @@
 	.disclaimer { margin: 1.25rem 0 0; color: var(--faint); font-size: 0.8125rem; font-style: italic; }
 
 	.keep, .more { margin-top: 2.25rem; }
+	/* The thank-you: set apart by a rule and more air, so it reads as an aside after the reading, not part of it. */
+	.thanks { margin-top: 2.75rem; padding-top: 1.75rem; border-top: 1px solid var(--line); }
+	.thanks p { margin: 0 0 0.75rem; color: var(--dim); font-size: 0.8125rem; }
 	.keep p, .more p { margin: 0 0 0.625rem; color: var(--dim); font-size: 0.8125rem; }
 	.row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 	.ghost { padding: 0.625rem 1rem; background: none; border: 1px solid var(--line); color: var(--ink); font: 500 0.875rem var(--sans); }

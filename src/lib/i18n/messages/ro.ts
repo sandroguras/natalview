@@ -19,13 +19,13 @@ const CONJUNCTIONS: Record<string, string> = { one: 'conjuncție', few: 'conjunc
 const ro: Messages = {
 	head: {
 		title: 'Natal: harta ta natală exactă, gratuită și gata pentru AI',
-		description: 'Harta ta natală exactă, gratuit și fără cont. Citește-o aici sau dă-o asistentului tău AI.'
+		description: 'Harta ta natală exactă, gratuit și fără cont. Primește o interpretare gratuită chiar aici sau descarc-o pentru asistentul tău AI.'
 	},
 	hero: {
 		titleBefore: 'Cerul',
 		titleAccent: 'în clipa',
 		titleAfter: 'în care ai venit pe lume.',
-		lede: 'Harta ta exactă, gata de citit aici sau de dat asistentului tău AI.',
+		lede: 'Harta ta exactă, cu o interpretare gratuită chiar aici. Sau descarc-o pentru asistentul tău AI.',
 		pairTitleBefore: 'Două ceruri,',
 		pairTitleAccent: 'alături.',
 		pairLede: 'Tu și cineva la care ții: vezi unde se întâlnesc hărțile voastre.'
@@ -197,6 +197,8 @@ const ro: Messages = {
 		saveShort: 'Salvează',
 		more: 'Citește despre altă latură a hărții tale',
 		morePair: 'O altă latură a relației voastre',
+		/** Above the Buy me a coffee button at the end of a finished reading. */
+		tipLead: 'Interpretările de aici sunt gratuite. Dacă aceasta ți-a folosit:',
 		busy: 'Ai primit destule interpretări deocamdată. Revino puțin mai târziu.',
 		unavailable: 'Interpretările se odihnesc acum. Încearcă din nou mai târziu.',
 		stopped: 'Interpretarea s-a oprit prea devreme.',

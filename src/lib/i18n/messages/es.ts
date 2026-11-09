@@ -19,13 +19,13 @@ export const sameAsEnglish: string[] = [
 const es: Messages = {
 	head: {
 		title: 'Natal: tu carta natal exacta, gratis y hecha para la IA',
-		description: 'Tu carta natal exacta, gratis y sin registro. Léela aquí o pásasela a tu propia IA.'
+		description: 'Tu carta natal exacta, gratis y sin registro. Recibe una lectura gratuita aquí mismo o descárgala para tu propia IA.'
 	},
 	hero: {
 		titleBefore: 'El cielo,',
 		titleAccent: 'el momento',
 		titleAfter: 'en que llegaste.',
-		lede: 'Tu carta exacta, lista para leerla aquí o para pasársela a tu propia IA.',
+		lede: 'Tu carta exacta, con una lectura gratuita aquí mismo. O descárgala para tu propia IA.',
 		pairTitleBefore: 'Dos cielos,',
 		pairTitleAccent: 'uno junto al otro.',
 		pairLede: 'Tú y alguien que te importa: mira dónde se encuentran las dos cartas.'
@@ -197,6 +197,8 @@ const es: Messages = {
 		saveShort: 'Guardar',
 		more: 'Lee otra faceta de tu carta',
 		morePair: 'Otra faceta de esta relación',
+		/** Above the Buy me a coffee button at the end of a finished reading. */
+		tipLead: 'Las lecturas aquí son gratuitas. Si esta te ha servido:',
 		busy: 'Por ahora ya van muchas lecturas. Vuelve un poco más tarde.',
 		unavailable: 'Las lecturas están descansando ahora mismo. Inténtalo más tarde.',
 		stopped: 'La lectura se cortó antes de tiempo.',

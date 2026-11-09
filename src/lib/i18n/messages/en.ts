@@ -4,14 +4,14 @@
 const en = {
 	head: {
 		title: 'Natal: your exact birth chart, free and made for AI',
-		description: 'Your exact natal chart, free and without signup. Read it here or hand it to your own AI.'
+		description: 'Your exact natal chart, free and without signup. Get a free reading right here, or download it for your own AI.'
 	},
 	hero: {
 		/** The heading is three parts: before, the highlighted phrase, after. */
 		titleBefore: 'The sky,',
 		titleAccent: 'the moment',
 		titleAfter: 'you arrived.',
-		lede: 'Your exact chart, ready to read here or to hand to your own AI.',
+		lede: 'Your exact chart, with a free reading right here, or download it for your own AI.',
 		/** The Compatibility tab's heading: the first line, then the highlighted phrase under it. */
 		pairTitleBefore: 'Two skies,',
 		pairTitleAccent: 'side by side.',
@@ -186,6 +186,8 @@ const en = {
 		saveShort: 'Save',
 		more: 'Read another side of your chart',
 		morePair: 'Another side of the two of you',
+		/** Above the Buy me a coffee button at the end of a finished reading. */
+		tipLead: 'Readings here are free. If this one was useful to you:',
 		busy: 'You’ve had a lot of readings for now. Please come back later.',
 		unavailable: 'Readings are resting right now. Please try again later.',
 		stopped: 'The reading stopped early.',

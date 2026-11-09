@@ -7,7 +7,7 @@
 	 * colours, not the service's yellow. `button` is the outlined full-width look of the Deep reading dialog; without
 	 * it, a quiet footer link.
 	 */
-	let { place, button = false }: { place: 'footer' | 'deep'; button?: boolean } = $props();
+	let { place, button = false }: { place: 'footer' | 'deep' | 'reading'; button?: boolean } = $props();
 </script>
 
 <a class="tip" class:button href={TIP_URL} target="_blank" rel="noopener" onclick={() => track('click_tip', { place })}>

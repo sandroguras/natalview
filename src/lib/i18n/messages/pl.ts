@@ -20,13 +20,13 @@ const inSign = (sign: string) => IN_SIGN[sign] ?? `w znaku ${sign}`;
 const pl: Messages = {
 	head: {
 		title: 'Natal: dokładny horoskop urodzeniowy, za darmo i gotowy dla AI',
-		description: 'Twój dokładny horoskop urodzeniowy, za darmo i bez rejestracji. Przeczytaj go tutaj albo przekaż własnej AI.'
+		description: 'Twój dokładny horoskop urodzeniowy, za darmo i bez rejestracji. Otrzymaj darmowy odczyt tutaj albo pobierz go dla własnej AI.'
 	},
 	hero: {
 		titleBefore: 'Niebo',
 		titleAccent: 'w chwili',
 		titleAfter: 'twoich narodzin.',
-		lede: 'Twój dokładny horoskop, gotowy do czytania tutaj albo do przekazania własnej AI.',
+		lede: 'Twój dokładny horoskop z darmowym odczytem tutaj. Albo pobierz go dla własnej AI.',
 		pairTitleBefore: 'Dwa nieba,',
 		pairTitleAccent: 'jedno spotkanie.',
 		pairLede: 'Ty i ktoś, na kim ci zależy: zobacz, gdzie spotykają się wasze horoskopy.'
@@ -198,6 +198,8 @@ const pl: Messages = {
 		saveShort: 'Zapisz',
 		more: 'Przeczytaj o innej stronie swojego horoskopu',
 		morePair: 'Inna strona waszej relacji',
+		/** Above the Buy me a coffee button at the end of a finished reading. */
+		tipLead: 'Odczyty są tu darmowe. Jeśli ten się przydał:',
 		busy: 'Na razie było już sporo odczytów. Wróć trochę później.',
 		unavailable: 'Odczyty teraz odpoczywają. Spróbuj ponownie później.',
 		stopped: 'Odczyt urwał się za wcześnie.',

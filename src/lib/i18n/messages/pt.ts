@@ -19,13 +19,13 @@ const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : 
 const pt: Messages = {
 	head: {
 		title: 'Natal: seu mapa astral exato, grátis e feito para IA',
-		description: 'Seu mapa astral exato, grátis e sem cadastro. Leia aqui ou leve para a sua própria IA.'
+		description: 'Seu mapa astral exato, grátis e sem cadastro. Receba uma leitura grátis aqui mesmo ou baixe para a sua própria IA.'
 	},
 	hero: {
 		titleBefore: 'O céu,',
 		titleAccent: 'no instante',
 		titleAfter: 'em que você chegou.',
-		lede: 'Seu mapa exato, pronto para ler aqui ou levar para a sua própria IA.',
+		lede: 'Seu mapa exato, com uma leitura grátis aqui mesmo. Ou baixe para a sua própria IA.',
 		pairTitleBefore: 'Dois céus,',
 		pairTitleAccent: 'lado a lado.',
 		pairLede: 'Você e alguém de quem gosta: veja onde os dois mapas se encontram.'
@@ -197,6 +197,8 @@ const pt: Messages = {
 		saveShort: 'Salvar',
 		more: 'Leia outro lado do seu mapa',
 		morePair: 'Outro lado desta relação',
+		/** Above the Buy me a coffee button at the end of a finished reading. */
+		tipLead: 'As leituras aqui são grátis. Se esta foi útil para você:',
 		busy: 'Por enquanto já foram muitas leituras. Volte um pouco mais tarde.',
 		unavailable: 'As leituras estão descansando agora. Tente de novo mais tarde.',
 		stopped: 'A leitura parou antes da hora.',
