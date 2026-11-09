@@ -25,7 +25,15 @@ const es: Messages = {
 		titleBefore: 'El cielo,',
 		titleAccent: 'el momento',
 		titleAfter: 'en que llegaste.',
-		lede: 'Tu carta exacta, lista para leerla aquí o para pasársela a tu propia IA.'
+		lede: 'Tu carta exacta, lista para leerla aquí o para pasársela a tu propia IA.',
+		pairTitleBefore: 'Dos cielos,',
+		pairTitleAccent: 'lado a lado.',
+		pairLede: 'Las dos cartas y los aspectos entre ellas, calculados en tu navegador.'
+	},
+	home: {
+		tabsLabel: 'Carta natal o compatibilidad',
+		single: 'Carta natal',
+		pair: 'Compatibilidad'
 	},
 	header: {
 		tagline: 'Gratis. Sin registro. Código abierto.',
@@ -233,7 +241,10 @@ const es: Messages = {
 	aspects: { conjunction: 'conjunción', sextile: 'sextil', square: 'cuadratura', trine: 'trígono', opposition: 'oposición' },
 	pair: {
 		add: 'Compatibilidad: añadir a una segunda persona',
+		firstPerson: 'Primera persona',
 		secondTitle: 'Segunda persona',
+		next: 'Siguiente: segunda persona',
+		edit: 'Editar',
 		secondLocal: 'Su carta se calcula en tu navegador. No se guarda ni se envía nada.',
 		sameSettings: (s: string) => `Los mismos ajustes que la primera carta: ${s}`,
 		show: 'Ver la compatibilidad',

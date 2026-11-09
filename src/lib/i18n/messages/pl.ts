@@ -26,7 +26,15 @@ const pl: Messages = {
 		titleBefore: 'Niebo',
 		titleAccent: 'w chwili',
 		titleAfter: 'twoich narodzin.',
-		lede: 'Twój dokładny horoskop, gotowy do czytania tutaj albo do przekazania własnej AI.'
+		lede: 'Twój dokładny horoskop, gotowy do czytania tutaj albo do przekazania własnej AI.',
+		pairTitleBefore: 'Dwa nieba,',
+		pairTitleAccent: 'obok siebie.',
+		pairLede: 'Oba horoskopy i aspekty między nimi, obliczone w twojej przeglądarce.'
+	},
+	home: {
+		tabsLabel: 'Horoskop urodzeniowy albo zgodność',
+		single: 'Horoskop urodzeniowy',
+		pair: 'Zgodność'
 	},
 	header: {
 		tagline: 'Za darmo. Bez rejestracji. Otwarty kod.',
@@ -234,7 +242,10 @@ const pl: Messages = {
 	aspects: { conjunction: 'koniunkcja', sextile: 'sekstyl', square: 'kwadratura', trine: 'trygon', opposition: 'opozycja' },
 	pair: {
 		add: 'Zgodność: dodaj drugą osobę',
+		firstPerson: 'Pierwsza osoba',
 		secondTitle: 'Druga osoba',
+		next: 'Dalej: druga osoba',
+		edit: 'Edytuj',
 		secondLocal: 'Horoskop drugiej osoby jest obliczany w twojej przeglądarce. Nic nie jest zapisywane ani wysyłane.',
 		sameSettings: (s: string) => `Te same ustawienia co w pierwszym horoskopie: ${s}`,
 		show: 'Pokaż zgodność',

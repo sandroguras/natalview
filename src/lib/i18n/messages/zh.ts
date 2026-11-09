@@ -12,7 +12,15 @@ const zh: Messages = {
 		titleBefore: '天空，',
 		titleAccent: '那一刻',
 		titleAfter: '你来到世上。',
-		lede: '你的精准星盘，可以在这里解读，也可以交给你自己的 AI。'
+		lede: '你的精准星盘，可以在这里解读，也可以交给你自己的 AI。',
+		pairTitleBefore: '两片天空，',
+		pairTitleAccent: '并肩相映。',
+		pairLede: '两张星盘及其之间的相位，都在你的浏览器里计算。'
+	},
+	home: {
+		tabsLabel: '本命星盘或合盘',
+		single: '本命星盘',
+		pair: '合盘'
 	},
 	header: {
 		tagline: '免费。无需注册。开源。',
@@ -218,7 +226,10 @@ const zh: Messages = {
 	aspects: { conjunction: '合相', sextile: '六分相', square: '四分相', trine: '三分相', opposition: '对分相' },
 	pair: {
 		add: '合盘：添加第二个人',
+		firstPerson: '第一个人',
 		secondTitle: '第二个人',
+		next: '下一步：第二个人',
+		edit: '修改',
 		secondLocal: '对方的星盘在你的浏览器里计算。不会保存或发送任何内容。',
 		sameSettings: (s: string) => `与第一张星盘设置相同：${s}`,
 		show: '查看合盘',

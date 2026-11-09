@@ -25,7 +25,15 @@ const pt: Messages = {
 		titleBefore: 'O céu,',
 		titleAccent: 'no instante',
 		titleAfter: 'em que você chegou.',
-		lede: 'Seu mapa exato, pronto para ler aqui ou levar para a sua própria IA.'
+		lede: 'Seu mapa exato, pronto para ler aqui ou levar para a sua própria IA.',
+		pairTitleBefore: 'Dois céus,',
+		pairTitleAccent: 'lado a lado.',
+		pairLede: 'Os dois mapas e os aspectos entre eles, calculados no seu navegador.'
+	},
+	home: {
+		tabsLabel: 'Mapa astral ou compatibilidade',
+		single: 'Mapa astral',
+		pair: 'Compatibilidade'
 	},
 	header: {
 		tagline: 'Grátis. Sem cadastro. Código aberto.',
@@ -231,7 +239,10 @@ const pt: Messages = {
 	aspects: { conjunction: 'conjunção', sextile: 'sêxtil', square: 'quadratura', trine: 'trígono', opposition: 'oposição' },
 	pair: {
 		add: 'Compatibilidade: adicionar uma segunda pessoa',
+		firstPerson: 'Primeira pessoa',
 		secondTitle: 'Segunda pessoa',
+		next: 'Próximo: segunda pessoa',
+		edit: 'Editar',
 		secondLocal: 'O mapa dela é calculado no seu navegador. Nada é armazenado ou enviado.',
 		sameSettings: (s: string) => `Mesmas configurações do primeiro mapa: ${s}`,
 		show: 'Ver a compatibilidade',

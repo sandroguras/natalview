@@ -25,7 +25,15 @@ const ro: Messages = {
 		titleBefore: 'Cerul',
 		titleAccent: 'în clipa',
 		titleAfter: 'în care ai venit pe lume.',
-		lede: 'Harta ta exactă, gata de citit aici sau de dat asistentului tău AI.'
+		lede: 'Harta ta exactă, gata de citit aici sau de dat asistentului tău AI.',
+		pairTitleBefore: 'Două ceruri,',
+		pairTitleAccent: 'unul lângă altul.',
+		pairLede: 'Ambele hărți și aspectele dintre ele, calculate în browserul tău.'
+	},
+	home: {
+		tabsLabel: 'Hartă natală sau compatibilitate',
+		single: 'Hartă natală',
+		pair: 'Compatibilitate'
 	},
 	header: {
 		tagline: 'Gratuit. Fără cont. Cod deschis.',
@@ -233,7 +241,10 @@ const ro: Messages = {
 	aspects: { conjunction: 'conjuncție', sextile: 'sextil', square: 'careu', trine: 'trigon', opposition: 'opoziție' },
 	pair: {
 		add: 'Compatibilitate: adaugă a doua persoană',
+		firstPerson: 'Prima persoană',
 		secondTitle: 'A doua persoană',
+		next: 'Mai departe: a doua persoană',
+		edit: 'Modifică',
 		secondLocal: 'Harta ei se calculează în browserul tău. Nimic nu este salvat sau trimis.',
 		sameSettings: (s: string) => `Aceleași setări ca la prima hartă: ${s}`,
 		show: 'Arată compatibilitatea',

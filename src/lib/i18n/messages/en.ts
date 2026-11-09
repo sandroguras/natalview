@@ -11,7 +11,17 @@ const en = {
 		titleBefore: 'The sky,',
 		titleAccent: 'the moment',
 		titleAfter: 'you arrived.',
-		lede: 'Your exact chart, ready to read here or to hand to your own AI.'
+		lede: 'Your exact chart, ready to read here or to hand to your own AI.',
+		/** The Compatibility tab's heading: the first line, then the highlighted phrase under it. */
+		pairTitleBefore: 'Two skies,',
+		pairTitleAccent: 'side by side.',
+		pairLede: 'Both charts and the aspects between them, calculated in your browser.'
+	},
+	home: {
+		/** The two tabs over the home form; the label names the tab list for screen readers. */
+		tabsLabel: 'Natal chart or compatibility',
+		single: 'Natal chart',
+		pair: 'Compatibility'
 	},
 	header: {
 		tagline: 'Free. No signup. Open source.',
@@ -222,7 +232,10 @@ const en = {
 	aspects: { conjunction: 'conjunction', sextile: 'sextile', square: 'square', trine: 'trine', opposition: 'opposition' },
 	pair: {
 		add: 'Compatibility: add a second person',
+		firstPerson: 'First person',
 		secondTitle: 'Second person',
+		next: 'Next: second person',
+		edit: 'Edit',
 		secondLocal: 'Their chart is calculated in your browser. Nothing is stored or sent.',
 		sameSettings: (s: string) => `Same settings as the first chart: ${s}`,
 		show: 'Show compatibility',

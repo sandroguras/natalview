@@ -15,7 +15,15 @@ const tr: Messages = {
 		titleBefore: 'Gökyüzü,',
 		titleAccent: 'dünyaya geldiğin',
 		titleAfter: 'o an.',
-		lede: 'Kesin doğum haritan: burada okumaya ya da kendi yapay zekâna vermeye hazır.'
+		lede: 'Kesin doğum haritan: burada okumaya ya da kendi yapay zekâna vermeye hazır.',
+		pairTitleBefore: 'İki gökyüzü,',
+		pairTitleAccent: 'yan yana.',
+		pairLede: 'İki harita ve aralarındaki açılar, tarayıcında hesaplanır.'
+	},
+	home: {
+		tabsLabel: 'Doğum haritası ya da uyum',
+		single: 'Doğum haritası',
+		pair: 'Uyum'
 	},
 	header: {
 		tagline: 'Ücretsiz. Üyelik yok. Açık kaynak.',
@@ -221,7 +229,10 @@ const tr: Messages = {
 	aspects: { conjunction: 'kavuşum', sextile: 'altmışlık', square: 'kare', trine: 'üçgen', opposition: 'karşıt' },
 	pair: {
 		add: 'Uyum: ikinci bir kişi ekle',
+		firstPerson: 'Birinci kişi',
 		secondTitle: 'İkinci kişi',
+		next: 'İleri: ikinci kişi',
+		edit: 'Düzenle',
 		secondLocal: 'Onun haritası tarayıcında hesaplanır. Hiçbir şey saklanmaz ya da gönderilmez.',
 		sameSettings: (s: string) => `İlk haritayla aynı ayarlar: ${s}`,
 		show: 'Uyumu göster',

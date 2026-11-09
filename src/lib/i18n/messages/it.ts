@@ -21,7 +21,15 @@ const it: Messages = {
 		titleBefore: 'Il cielo',
 		titleAccent: 'nell’istante',
 		titleAfter: 'del tuo arrivo.',
-		lede: 'Il tuo tema esatto, da leggere qui o da affidare alla tua IA.'
+		lede: 'Il tuo tema esatto, da leggere qui o da affidare alla tua IA.',
+		pairTitleBefore: 'Due cieli,',
+		pairTitleAccent: 'fianco a fianco.',
+		pairLede: 'Entrambi i temi e gli aspetti tra loro, calcolati nel tuo browser.'
+	},
+	home: {
+		tabsLabel: 'Tema natale o compatibilità',
+		single: 'Tema natale',
+		pair: 'Compatibilità'
 	},
 	header: {
 		tagline: 'Gratis. Senza registrazione. Open source.',
@@ -229,7 +237,10 @@ const it: Messages = {
 	aspects: { conjunction: 'congiunzione', sextile: 'sestile', square: 'quadratura', trine: 'trigono', opposition: 'opposizione' },
 	pair: {
 		add: 'Compatibilità: aggiungi una seconda persona',
+		firstPerson: 'Prima persona',
 		secondTitle: 'Seconda persona',
+		next: 'Avanti: seconda persona',
+		edit: 'Modifica',
 		secondLocal: 'Il suo tema viene calcolato nel tuo browser. Non viene salvato né inviato nulla.',
 		sameSettings: (s: string) => `Stesse impostazioni del primo tema: ${s}`,
 		show: 'Mostra la compatibilità',

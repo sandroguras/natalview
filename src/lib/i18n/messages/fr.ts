@@ -40,7 +40,15 @@ const fr: Messages = {
 		titleBefore: 'Le ciel,',
 		titleAccent: 'à l’instant',
 		titleAfter: 'de votre arrivée.',
-		lede: 'Votre thème exact, prêt à lire ici ou à confier à votre propre IA.'
+		lede: 'Votre thème exact, prêt à lire ici ou à confier à votre propre IA.',
+		pairTitleBefore: 'Deux ciels,',
+		pairTitleAccent: 'côte à côte.',
+		pairLede: 'Les deux thèmes et les aspects entre eux, calculés dans votre navigateur.'
+	},
+	home: {
+		tabsLabel: 'Thème astral ou compatibilité',
+		single: 'Thème astral',
+		pair: 'Compatibilité'
 	},
 	header: {
 		tagline: 'Gratuit. Sans inscription. Logiciel libre.',
@@ -246,7 +254,10 @@ const fr: Messages = {
 	aspects: { conjunction: 'conjonction', sextile: 'sextile', square: 'carré', trine: 'trigone', opposition: 'opposition' },
 	pair: {
 		add: 'Compatibilité : ajouter une deuxième personne',
+		firstPerson: 'Première personne',
 		secondTitle: 'Deuxième personne',
+		next: 'Suivant : deuxième personne',
+		edit: 'Modifier',
 		secondLocal: 'Son thème est calculé dans votre navigateur. Rien n’est enregistré ni envoyé.',
 		sameSettings: (s: string) => `Mêmes réglages que le premier thème : ${s}`,
 		show: 'Afficher la compatibilité',
