@@ -186,7 +186,7 @@ const de: Messages = {
 		notice: 'Wir speichern deine Deutung nicht. Wenn du die Seite verlässt oder neu lädst, ist sie weg. Speichere sie also, bevor du gehst.',
 		writing: 'Deine Deutung wird geschrieben…',
 		/** Shown one after another under the turning wheel while the reading is being written. */
-		steps: ['Wir schauen auf Sonne, Mond und Planeten…', 'Wir lesen die Aspekte zwischen den Planeten…', 'Wir suchen die stärksten Themen…', 'Wir bringen es in Worte…', 'Wir sehen, wie die Planeten einander stützen…', 'Wir bemerken, wo sie gegeneinander ziehen…', 'Wir wählen die klarsten Worte…', 'Wir lesen alles noch einmal…'],
+		steps: ['Wir schauen auf Sonne, Mond und Planeten…', 'Wir lesen die Aspekte zwischen den Planeten…', 'Wir sehen, wie die Planeten einander stützen…', 'Wir bemerken, wo sie gegeneinander ziehen…', 'Wir suchen die stärksten Themen…'],
 		strengths: 'Stärken',
 		watchOut: 'Worauf du achten solltest',
 		summary: 'In einem Absatz',

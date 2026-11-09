@@ -172,7 +172,7 @@ const en = {
 		notice: 'We don’t keep your reading. If you leave or refresh this page, it’s gone, so save it before you go.',
 		writing: 'Writing your reading…',
 		/** Shown one after another under the turning wheel while the reading is being written. */
-		steps: ['Looking at the Sun, the Moon and the planets…', 'Reading the aspects between the planets…', 'Finding the strongest themes…', 'Putting it into words…', 'Seeing how the planets support each other…', 'Noticing where they pull against each other…', 'Choosing the clearest words…', 'Giving it a final look…'],
+		steps: ['Looking at the Sun, the Moon and the planets…', 'Reading the aspects between the planets…', 'Seeing how the planets support each other…', 'Noticing where they pull against each other…', 'Finding the strongest themes…'],
 		strengths: 'Strengths',
 		watchOut: 'Watch out for',
 		summary: 'In one paragraph',
