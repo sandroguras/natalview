@@ -190,6 +190,9 @@ const ro: Messages = {
 		copy: 'Copiază textul',
 		copied: 'Copiat',
 		save: 'Salvează ca .txt',
+		/** Short labels for the reading view's top bar (the full ones are their accessible names). */
+		copyShort: 'Copiază',
+		saveShort: 'Salvează',
 		more: 'Citește despre altă latură a hărții tale',
 		morePair: 'O altă latură a relației voastre',
 		busy: 'Ai primit destule interpretări deocamdată. Revino puțin mai târziu.',

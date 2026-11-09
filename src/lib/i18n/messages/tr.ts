@@ -180,6 +180,9 @@ const tr: Messages = {
 		copy: 'Metni kopyala',
 		copied: 'Kopyalandı',
 		save: '.txt olarak kaydet',
+		/** Short labels for the reading view's top bar (the full ones are their accessible names). */
+		copyShort: 'Kopyala',
+		saveShort: 'Kaydet',
 		more: 'Haritanın başka bir yönünü oku',
 		morePair: 'İkinizin başka bir yönü',
 		busy: 'Şimdilik epey yorum oldu. Biraz sonra tekrar gel.',

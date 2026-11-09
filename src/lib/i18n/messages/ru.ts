@@ -194,6 +194,9 @@ const ru: Messages = {
 		copy: 'Копировать текст',
 		copied: 'Скопировано',
 		save: 'Сохранить в .txt',
+		/** Short labels for the reading view's top bar (the full ones are their accessible names). */
+		copyShort: 'Копировать',
+		saveShort: 'Сохранить',
 		more: 'Прочитать о другой стороне своей карты',
 		morePair: 'Другая сторона вашей пары',
 		busy: 'На сейчас разборов уже достаточно. Загляни чуть позже.',

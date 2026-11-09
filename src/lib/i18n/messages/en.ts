@@ -179,6 +179,9 @@ const en = {
 		copy: 'Copy text',
 		copied: 'Copied',
 		save: 'Save as .txt',
+		/** Short labels for the reading view's top bar (the full ones are their accessible names). */
+		copyShort: 'Copy',
+		saveShort: 'Save',
 		more: 'Read another side of your chart',
 		morePair: 'Another side of the two of you',
 		busy: 'You’ve had a lot of readings for now. Please come back later.',

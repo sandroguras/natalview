@@ -190,6 +190,9 @@ const es: Messages = {
 		copy: 'Copiar texto',
 		copied: 'Copiado',
 		save: 'Guardar como .txt',
+		/** Short labels for the reading view's top bar (the full ones are their accessible names). */
+		copyShort: 'Copiar',
+		saveShort: 'Guardar',
 		more: 'Lee otra faceta de tu carta',
 		morePair: 'Otra faceta de esta relación',
 		busy: 'Por ahora ya van muchas lecturas. Vuelve un poco más tarde.',

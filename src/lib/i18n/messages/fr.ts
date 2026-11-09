@@ -205,6 +205,9 @@ const fr: Messages = {
 		copy: 'Copier le texte',
 		copied: 'Copié',
 		save: 'Enregistrer en .txt',
+		/** Short labels for the reading view's top bar (the full ones are their accessible names). */
+		copyShort: 'Copier',
+		saveShort: 'Enregistrer',
 		more: 'Lire une autre facette de votre thème',
 		morePair: 'Une autre facette de votre duo',
 		busy: 'Beaucoup de lectures pour le moment. Revenez un peu plus tard.',

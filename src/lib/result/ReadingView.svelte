@@ -88,7 +88,28 @@
 	<div class="sheet">
 		<header class="bar">
 			<h2 id="reading-title">{title}</h2>
-			<button type="button" class="x" aria-label={msg.reading.close} onclick={closeReadingView}>×</button>
+			<div class="tools">
+				<!-- Copy and Save up here too, like the header's pill buttons; faded until the reading is finished. -->
+				<button
+					type="button" class="tool" disabled={entry?.status !== 'done'} onclick={copy}
+					aria-label={copied ? msg.reading.copied : msg.reading.copy} title={msg.reading.copy}
+				>
+					{#if copied}
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" /></svg>
+					{:else}
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2" /><path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2" /></svg>
+					{/if}
+					<span>{copied ? msg.reading.copied : msg.reading.copyShort}</span>
+				</button>
+				<button
+					type="button" class="tool" disabled={entry?.status !== 'done'} onclick={save}
+					aria-label={msg.reading.save} title={msg.reading.save}
+				>
+					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 19.5h14" /></svg>
+					<span>{msg.reading.saveShort}</span>
+				</button>
+				<button type="button" class="x" aria-label={msg.reading.close} onclick={closeReadingView}>×</button>
+			</div>
 		</header>
 		<div class="body" bind:this={scroller}>
 			{#if entry && ctx}
@@ -149,6 +170,14 @@
 	h2 { margin: 0; font: 500 1.125rem/1.2 var(--serif); color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 	.x { flex: none; display: grid; place-items: center; width: 2.25rem; height: 2.25rem; padding: 0; background: none; border: 1px solid var(--line); border-radius: 50%; color: var(--ink); font: 400 1.25rem/1 var(--sans); }
 	.x:hover { border-color: var(--metal); color: var(--metal); transform: none; }
+	.tools { flex: none; display: flex; align-items: center; gap: 0.5rem; }
+	/* The same pill as the header's Light / language buttons. */
+	.tool { display: inline-flex; align-items: center; gap: 0.375rem; height: 2.25rem; padding: 0 0.75rem 0 0.625rem; background: transparent; border: 1px solid var(--line); border-radius: 62.4375rem; color: var(--ink); font: 500 0.75rem var(--sans); }
+	.tool svg { width: 1rem; height: 1rem; color: var(--metal); }
+	.tool:hover:not(:disabled) { border-color: var(--metal); transform: none; }
+	.tool:disabled { opacity: 0.35; cursor: default; transform: none; }
+	/* A little more air before the close button than between the two tools. */
+	.tools .x { margin-left: 0.25rem; }
 
 	.body { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 1.5rem 1.5rem 2.5rem; }
 	.notice { margin: 0 0 2rem; padding: 0.5rem 0.75rem; border-left: 2px solid var(--metal); background: color-mix(in srgb, var(--metal) 8%, transparent); color: var(--dim); font-size: 0.8125rem; line-height: 1.45; }
@@ -173,10 +202,16 @@
 	@media (max-width: 53.75em), (pointer: coarse) and (max-height: 32em) {
 		.sheet { width: 100%; height: 100dvh; margin: 0; border: 0; border-radius: 0; box-shadow: none; padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left); }
 		.bar { padding-left: 1rem; }
+		/* Phones: the tools become round icons the size of the close button; their names stay for screen readers. */
+		.tool { justify-content: center; width: 2.25rem; padding: 0; }
+		.tool span { display: none; }
+		/* With three round buttons beside it, the title may take two lines rather than being cut off. */
+		h2 { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; white-space: normal; font-size: 1rem; line-height: 1.2; }
 		.body { padding: 1.25rem 1rem calc(2rem + env(safe-area-inset-bottom)); }
 	}
 	@media (pointer: coarse) {
 		.x { width: 2.75rem; height: 2.75rem; }
+		.tool { height: 2.75rem; min-width: 2.75rem; }
 		.ghost { min-height: 2.75rem; }
 		.row .ghost { flex: 1 1 auto; }
 	}

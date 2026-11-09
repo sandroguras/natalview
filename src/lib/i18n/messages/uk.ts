@@ -205,6 +205,9 @@ const uk: Messages = {
 		copy: 'Копіювати текст',
 		copied: 'Скопійовано',
 		save: 'Зберегти у .txt',
+		/** Short labels for the reading view's top bar (the full ones are their accessible names). */
+		copyShort: 'Копіювати',
+		saveShort: 'Зберегти',
 		more: 'Прочитати про іншу сторону своєї карти',
 		morePair: 'Інша сторона вашої пари',
 		busy: 'Наразі розборів уже достатньо. Зазирни трохи пізніше.',

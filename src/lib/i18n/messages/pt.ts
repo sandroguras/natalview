@@ -190,6 +190,9 @@ const pt: Messages = {
 		copy: 'Copiar texto',
 		copied: 'Copiado',
 		save: 'Salvar como .txt',
+		/** Short labels for the reading view's top bar (the full ones are their accessible names). */
+		copyShort: 'Copiar',
+		saveShort: 'Salvar',
 		more: 'Leia outro lado do seu mapa',
 		morePair: 'Outro lado desta relação',
 		busy: 'Por enquanto já foram muitas leituras. Volte um pouco mais tarde.',

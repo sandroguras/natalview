@@ -177,6 +177,9 @@ const zh: Messages = {
 		copy: '复制文本',
 		copied: '已复制',
 		save: '保存为 .txt',
+		/** Short labels for the reading view's top bar (the full ones are their accessible names). */
+		copyShort: '复制',
+		saveShort: '保存',
 		more: '阅读你星盘的另一面',
 		morePair: '你们关系的另一面',
 		busy: '目前解读次数已经较多，请稍后再来。',

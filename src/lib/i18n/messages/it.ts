@@ -186,6 +186,9 @@ const it: Messages = {
 		copy: 'Copia il testo',
 		copied: 'Copiato',
 		save: 'Salva come .txt',
+		/** Short labels for the reading view's top bar (the full ones are their accessible names). */
+		copyShort: 'Copia',
+		saveShort: 'Salva',
 		more: 'Leggi un altro lato del tuo tema',
 		morePair: 'Un altro lato della vostra relazione',
 		busy: 'Per ora hai ricevuto parecchie letture. Torna un po’ più tardi.',

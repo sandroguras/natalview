@@ -191,6 +191,9 @@ const pl: Messages = {
 		copy: 'Kopiuj tekst',
 		copied: 'Skopiowano',
 		save: 'Zapisz jako .txt',
+		/** Short labels for the reading view's top bar (the full ones are their accessible names). */
+		copyShort: 'Kopiuj',
+		saveShort: 'Zapisz',
 		more: 'Przeczytaj o innej stronie swojego horoskopu',
 		morePair: 'Inna strona waszej relacji',
 		busy: 'Na razie było już sporo odczytów. Wróć trochę później.',

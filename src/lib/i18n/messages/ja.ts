@@ -177,6 +177,9 @@ const ja: Messages = {
 		copy: 'テキストをコピー',
 		copied: 'コピーしました',
 		save: '.txt で保存',
+		/** Short labels for the reading view's top bar (the full ones are their accessible names). */
+		copyShort: 'コピー',
+		saveShort: '保存',
 		more: 'ホロスコープの別の面を読む',
 		morePair: 'おふたりの別の面',
 		busy: '現在リーディングが混み合っています。少し時間をおいてお試しください。',
