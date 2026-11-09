@@ -5,7 +5,7 @@ import en from '$lib/i18n/messages/en';
 import { decodeShare } from '$lib/share/link';
 import { parsePair, parseShort, shareFragment } from '$lib/share/short';
 import { castForm } from './castForm';
-import { chipLabels, formSunSign, isTabHash, precheckPair } from './homeTabs';
+import { chipLabels, firstPersonReady, formSunSign, isTabHash, pairStepFor, precheckPair } from './homeTabs';
 import type { BirthFormValue } from './types';
 
 const lisbon = { id: 2267057, label: 'Lisbon, Lisbon, Portugal', lat: 38.7167, lon: -9.1333, tz: 'Europe/Lisbon' };
@@ -89,5 +89,26 @@ describe('precheckPair', () => {
 
 	it('stops on an incomplete first person', () => {
 		expect(precheckPair(form({ place: null }), form())).toBe('incomplete');
+	});
+});
+
+describe('the step the Compatibility tab shows', () => {
+	it('knows a first person who can be cast', () => {
+		expect(firstPersonReady(form())).toBe(true);
+		expect(firstPersonReady(form({ time: null }))).toBe(true);
+	});
+
+	it('knows a first person who cannot be cast yet', () => {
+		expect(firstPersonReady(form({ place: null }))).toBe(false);
+		expect(firstPersonReady(form({ date: '1992-06-' }))).toBe(false);
+		expect(firstPersonReady(form({ date: '2999-01-01' }))).toBe(false);
+		// Lisbon has no 01:30 on 29 March 1992 (clocks went forward): the form asks which time was meant.
+		expect(firstPersonReady(form({ date: '1992-03-29', time: '01:30' }))).toBe(false);
+	});
+
+	it('stays on step 2 only while the first person can be cast', () => {
+		expect(pairStepFor(2, form())).toBe(2);
+		expect(pairStepFor(2, form({ place: null }))).toBe(1);
+		expect(pairStepFor(1, form())).toBe(1);
 	});
 });

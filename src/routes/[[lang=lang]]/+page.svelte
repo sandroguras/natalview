@@ -32,7 +32,7 @@
 	import { takeDraft, takeHomeDraft } from '$lib/form/draft';
 	import HomeTabs from '$lib/form/HomeTabs.svelte';
 	import PersonLine from '$lib/form/PersonLine.svelte';
-	import { chipLabels, formSunSign, isTabHash, precheckPair, TAB_HASH, type HomeTab, type PairStep } from '$lib/form/homeTabs';
+	import { chipLabels, formSunSign, isTabHash, pairStepFor, precheckPair, TAB_HASH, type HomeTab, type PairStep } from '$lib/form/homeTabs';
 	import { castForm } from '$lib/form/castForm';
 	import { findCrossAspects, type CrossAspect } from '$lib/astro/synastry';
 	import { pairLabels, type PairTopic } from '$lib/content/pair';
@@ -161,8 +161,7 @@
 				if (home) {
 					homeTab = home.tab;
 					if (home.b) tabB = home.b;
-					// Step 2 only with a first person to fold; the form decides the rest when Next is pressed.
-					pairStep = home.step === 2 && !!form.date && !!form.place ? 2 : 1;
+					pairStep = pairStepFor(home.step, form);
 					setHomeAddress();
 				}
 			} catch {}
@@ -346,6 +345,8 @@
 	}
 	function pickTab(tab: HomeTab) {
 		engineError = '';
+		// The first person may have been changed on the Natal chart tab: step 2 only while they can still be cast.
+		if (tab === 'pair') pairStep = pairStepFor(pairStep, form);
 		track('tab_switch', tabSwitchProps(tab, 'click'));
 		setHomeAddress();
 	}
@@ -369,7 +370,11 @@
 			return;
 		}
 		const kind = precheckPair(form, tabB);
-		if (kind === 'incomplete') return;
+		if (kind === 'incomplete') {
+			// The second form's button is off until it is complete, so this is the first person: back to their form.
+			pairStep = pairStepFor(pairStep, form);
+			return;
+		}
 		if (kind !== 'ok') {
 			engineError = msg.errors[kind];
 			return;
@@ -568,7 +573,8 @@
 				<p class="lede">{msg.hero.lede}</p>
 			{:else}
 				<h1>{msg.hero.pairTitleBefore}<br /><i>{msg.hero.pairTitleAccent}</i></h1>
-				{#if pairStep === 1}<p class="lede">{msg.hero.pairLede}</p>{/if}
+				<!-- On both steps: the second person's birth data is typed here too, so the privacy line stays in view. -->
+				<p class="lede">{msg.hero.pairLede}</p>
 			{/if}
 			<!-- One form for Natal chart and Compatibility's first person, so switching tabs keeps every field as typed. -->
 			{#if homeTab === 'single' || pairStep === 1}

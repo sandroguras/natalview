@@ -2,6 +2,7 @@ import { bodyPosition } from '$lib/astro/ephemeris';
 import type { Zodiac } from '$lib/astro/types';
 import { signLabel } from '$lib/content/pair';
 import type { Messages } from '$lib/i18n';
+import { isAllowedBirthDate, todayIso } from '$lib/time/dates';
 import { resolveBirthTime } from '$lib/time/resolve';
 import { castForm, type CastResult } from './castForm';
 import type { BirthFormValue } from './types';
@@ -55,3 +56,21 @@ export function precheckPair(a: BirthFormValue, b: BirthFormValue): CastResult['
 	const second = castForm(b, a.settings).kind;
 	return second !== 'ok' ? second : castForm(a, a.settings).kind;
 }
+
+/**
+ * Can the first person be cast as typed? The same test the form's own button uses (a full, allowed date and a
+ * birth time that resolves in the place's zone), without the ephemeris.
+ */
+export function firstPersonReady(form: BirthFormValue): boolean {
+	const p = form.place;
+	if (!p || !/^\d{4}-\d{2}-\d{2}$/.test(form.date) || !isAllowedBirthDate(form.date, todayIso())) return false;
+	try {
+		const r = resolveBirthTime({ date: form.date, time: form.time, tz: p.tz, lon: p.lon, offsetOverrideMinutes: form.offsetOverrideMinutes, overlap: form.overlap });
+		return r.status === 'ok';
+	} catch {
+		return false;
+	}
+}
+
+/** Step 2 needs a first person to fold into one line; without one the tab shows their form, with what is missing. */
+export const pairStepFor = (step: PairStep, first: BirthFormValue): PairStep => (step === 2 && firstPersonReady(first) ? 2 : 1);
