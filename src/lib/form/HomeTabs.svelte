@@ -7,9 +7,12 @@
 	const m = $derived(i18n.m);
 	const TABS: HomeTab[] = ['single', 'pair'];
 	const id = $props.id();
+	/** Colours fade only after a tap or key: a page opened on the Compatibility tab shows it lit at once. */
+	let animate = $state(false);
 
 	function pick(next: HomeTab) {
 		if (next === tab) return;
+		animate = true;
 		tab = next;
 		onpick(next);
 	}
@@ -24,7 +27,7 @@
 	}
 </script>
 
-<div class="tabs" role="tablist" aria-label={m.home.tabsLabel} tabindex="-1" onkeydown={onkey}>
+<div class="tabs" class:animate role="tablist" aria-label={m.home.tabsLabel} tabindex="-1" onkeydown={onkey}>
 	{#each TABS as key (key)}
 		<button
 			type="button" class="tab" class:on={tab === key} id="{id}-{key}" role="tab"
@@ -40,5 +43,6 @@
 	.tab { min-width: 0; min-height: 2.75rem; padding: 0 0.75rem; border: 1px solid transparent; border-radius: 999px; background: transparent; font: 500 0.875rem var(--sans); color: var(--dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 	.tab:hover { color: var(--ink); transform: none; }
 	.tab:focus-visible { outline: 2px solid var(--metal); outline-offset: 2px; }
+	.tabs:not(.animate) .tab { transition: none; }
 	.tab.on { background: color-mix(in srgb, var(--metal) 16%, transparent); border-color: var(--metal); color: var(--ink); }
 </style>
