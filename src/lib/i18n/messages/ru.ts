@@ -18,7 +18,7 @@ const IN_SIGN: Record<string, string> = {
 };
 
 /** "Солнце в Близнецах"; a dash form when the sign is not one we know the case of. */
-const inSign = (body: string, sign: string) => (IN_SIGN[sign] ? `${body} ${IN_SIGN[sign]}` : `${body} — ${sign}`);
+const inSign = (body: string, sign: string) => (IN_SIGN[sign] ? `${body} ${IN_SIGN[sign]}` : `${body}, ${sign}`);
 
 const ru: Messages = {
 	head: {
@@ -107,7 +107,7 @@ const ru: Messages = {
 		timeZone: 'Часовой пояс',
 		useThese: 'Применить',
 		loadError: 'Не удалось загрузить список мест. Проверь подключение или введи координаты.',
-		rangeError: 'Широта должна быть от −90 до 90, долгота — от −180 до 180.'
+		rangeError: 'Широта должна быть от −90 до 90, а долгота от −180 до 180.'
 	},
 	blocker: {
 		date: 'Введи дату рождения.',
@@ -189,7 +189,7 @@ const ru: Messages = {
 		strengths: 'Сильные стороны',
 		watchOut: 'На что обратить внимание',
 		summary: 'Если коротко',
-		disclaimer: 'Натальная карта — символический язык для размышлений, а не приговор судьбы.',
+		disclaimer: 'Натальная карта говорит языком символов. Это повод задуматься, а не приговор судьбы.',
 		keep: 'Этот разбор нигде не сохраняется. Сохрани его:',
 		copy: 'Копировать текст',
 		copied: 'Скопировано',
@@ -291,7 +291,7 @@ const ru: Messages = {
 			`${total} ${forms(total, { one: 'аспект', few: 'аспекта', many: 'аспектов', other: 'аспекта' })} между вашими картами: ${harmonious} ${forms(harmonious, { one: 'гармоничный', few: 'гармоничных', many: 'гармоничных', other: 'гармоничных' })}, ${tense} ${forms(tense, { one: 'напряжённый', few: 'напряжённых', many: 'напряжённых', other: 'напряжённых' })}, ${conjunctions} ${forms(conjunctions, { one: 'соединение', few: 'соединения', many: 'соединений', other: 'соединения' })}.`,
 		closest: (list: string) => `Самые точные: ${list}.`,
 		contact: (aLabel: string, aBody: string, aspect: string, bLabel: string, bBody: string) =>
-			`${aBody} (${aLabel}) — ${aspect} — ${bBody} (${bLabel})`,
+			`${aBody} (${aLabel}) и ${bBody} (${bLabel}): ${aspect}`,
 		noContacts: 'Между этими картами нет аспектов в пределах орбисов.',
 		unknownTime: (label: string) =>
 			`${label}: время рождения неизвестно, поэтому положение Луны приблизительное, а Асцендент и дома не показаны.`,

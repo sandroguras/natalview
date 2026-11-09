@@ -276,7 +276,7 @@ const tr: Messages = {
 			`Haritalarınız arasında ${total} açı var: ${harmonious} uyumlu, ${tense} gerilimli, ${conjunctions} kavuşum.`,
 		closest: (list: string) => `En yakın olanlar: ${list}.`,
 		contact: (aLabel: string, aBody: string, aspect: string, bLabel: string, bBody: string) =>
-			`${aBody} (${aLabel}) – ${aspect} – ${bBody} (${bLabel})`,
+			`${aBody} (${aLabel}) ve ${bBody} (${bLabel}): ${aspect}`,
 		noContacts: 'Bu haritalar arasında orb sınırları içinde açı yok.',
 		unknownTime: (label: string) =>
 			`${label}: doğum saati bilinmiyor, bu yüzden Ay’ın konumu yaklaşık; Yükselen ve evler hesaba katılmadı.`,

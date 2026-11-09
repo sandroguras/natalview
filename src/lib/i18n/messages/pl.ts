@@ -289,7 +289,7 @@ const pl: Messages = {
 			`${total} ${ASPECTS[plural.select(total)] ?? ASPECTS.other} między waszymi horoskopami: ${harmonious} ${HARMONIOUS[plural.select(harmonious)] ?? HARMONIOUS.other}, ${tense} ${TENSE[plural.select(tense)] ?? TENSE.other}, ${conjunctions} ${CONJUNCTIONS[plural.select(conjunctions)] ?? CONJUNCTIONS.other}.`,
 		closest: (list: string) => `Najdokładniejsze: ${list}.`,
 		contact: (aLabel: string, aBody: string, aspect: string, bLabel: string, bBody: string) =>
-			`${aBody} (${aLabel}) — ${aspect} — ${bBody} (${bLabel})`,
+			`${aBody} (${aLabel}) i ${bBody} (${bLabel}): ${aspect}`,
 		noContacts: 'Między tymi horoskopami nie ma aspektów w granicach orbów.',
 		unknownTime: (label: string) =>
 			`${label}: godzina urodzenia jest nieznana, więc Księżyc jest przybliżony, a ascendent i domy pominięto.`,

@@ -27,6 +27,7 @@ describe('single-chart prompt', () => {
 		expect(system).toContain('Focus: personality');
 		expect(system).toContain("Never assume the reader's gender");
 		expect(system).not.toMatch(/follow-up/i);
+		expect(system).toContain('Never use long dashes');
 		expect(system).not.toContain('{');
 	});
 

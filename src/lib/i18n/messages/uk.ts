@@ -29,7 +29,7 @@ const prep = (before: string, word: string) => {
 
 /** "Сонце в Близнюках"; a dash form when the sign is not one we know the case of. */
 const inSign = (body: string, sign: string) =>
-	LOCATIVE[sign] ? `${body} ${prep(body, LOCATIVE[sign])} ${LOCATIVE[sign]}` : `${body} — ${sign}`;
+	LOCATIVE[sign] ? `${body} ${prep(body, LOCATIVE[sign])} ${LOCATIVE[sign]}` : `${body}, ${sign}`;
 
 const uk: Messages = {
 	head: {
@@ -118,7 +118,7 @@ const uk: Messages = {
 		timeZone: 'Часовий пояс',
 		useThese: 'Застосувати',
 		loadError: 'Не вдалося завантажити список місць. Перевір з’єднання або введи координати.',
-		rangeError: 'Широта має бути від −90 до 90, довгота — від −180 до 180.'
+		rangeError: 'Широта має бути від −90 до 90, а довгота від −180 до 180.'
 	},
 	blocker: {
 		date: 'Введи дату народження.',
@@ -200,7 +200,7 @@ const uk: Messages = {
 		strengths: 'Сильні сторони',
 		watchOut: 'На що звернути увагу',
 		summary: 'Якщо коротко',
-		disclaimer: 'Натальна карта — символічна мова для роздумів, а не вирок долі.',
+		disclaimer: 'Натальна карта говорить мовою символів. Це привід замислитися, а не вирок долі.',
 		keep: 'Цей розбір ніде не зберігається. Збережи його:',
 		copy: 'Копіювати текст',
 		copied: 'Скопійовано',
@@ -302,7 +302,7 @@ const uk: Messages = {
 			`${total} ${forms(total, { one: 'аспект', few: 'аспекти', many: 'аспектів', other: 'аспекту' })} між вашими картами: ${harmonious} ${forms(harmonious, { one: 'гармонійний', few: 'гармонійних', many: 'гармонійних', other: 'гармонійних' })}, ${tense} ${forms(tense, { one: 'напружений', few: 'напружених', many: 'напружених', other: 'напружених' })}, ${conjunctions} ${forms(conjunctions, { one: 'з’єднання', few: 'з’єднання', many: 'з’єднань', other: 'з’єднання' })}.`,
 		closest: (list: string) => `Найточніші: ${list}.`,
 		contact: (aLabel: string, aBody: string, aspect: string, bLabel: string, bBody: string) =>
-			`${aBody} (${aLabel}) — ${aspect} — ${bBody} (${bLabel})`,
+			`${aBody} (${aLabel}) і ${bBody} (${bLabel}): ${aspect}`,
 		noContacts: 'Між цими картами немає аспектів у межах орбісів.',
 		unknownTime: (label: string) =>
 			`${label}: час народження невідомий, тому Місяць приблизний, а Асцендент і доми не показано.`,

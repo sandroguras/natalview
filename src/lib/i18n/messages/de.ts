@@ -183,7 +183,7 @@ const de: Messages = {
 		title: (topic: string) => `Deine Deutung · ${topic}`,
 		titlePair: (topic: string) => `Eure Kompatibilität · ${topic}`,
 		close: 'Schließen',
-		notice: 'Wir speichern deine Deutung nicht. Wenn du die Seite verlässt oder neu lädst, ist sie weg – speichere sie also, bevor du gehst.',
+		notice: 'Wir speichern deine Deutung nicht. Wenn du die Seite verlässt oder neu lädst, ist sie weg. Speichere sie also, bevor du gehst.',
 		writing: 'Deine Deutung wird geschrieben…',
 		strengths: 'Stärken',
 		watchOut: 'Worauf du achten solltest',
@@ -290,7 +290,7 @@ const de: Messages = {
 			`${total} ${total === 1 ? 'Aspekt' : 'Aspekte'} zwischen euren Horoskopen: ${harmonious} harmonische, ${tense} spannungsreiche, ${conjunctions} ${conjunctions === 1 ? 'Konjunktion' : 'Konjunktionen'}.`,
 		closest: (list: string) => `Die engsten: ${list}.`,
 		contact: (aLabel: string, aBody: string, aspect: string, bLabel: string, bBody: string) =>
-			`${aBody} (${aLabel}) – ${aspect} – ${bBody} (${bLabel})`,
+			`${aBody} (${aLabel}) und ${bBody} (${bLabel}): ${aspect}`,
 		noContacts: 'Keine Aspekte zwischen diesen Horoskopen innerhalb der Orben.',
 		unknownTime: (label: string) =>
 			`${label}: Die Geburtszeit ist unbekannt, daher ist der Mond nur ungefähr bestimmt, Aszendent und Häuser fehlen.`,

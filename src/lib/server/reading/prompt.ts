@@ -91,7 +91,8 @@ function rules(req: ReadingRequest): string[] {
 			: []),
 		'- The summary is one paragraph that ties the reading together.',
 		'- The reading is complete on its own: do not invite questions.',
-		'- Warm, concrete, plain language; explain any astrology term in a few words.'
+		'- Warm, concrete, plain language; explain any astrology term in a few words.',
+		'- Never use long dashes (— or –) in any language: write a comma, a colon or a new sentence instead. They read as machine-written.'
 	];
 }
 
