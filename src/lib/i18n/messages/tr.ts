@@ -172,6 +172,8 @@ const tr: Messages = {
 		close: 'Kapat',
 		notice: 'Yorumunu saklamıyoruz. Bu sayfadan çıkarsan ya da sayfayı yenilersen kaybolur; gitmeden önce kaydet.',
 		writing: 'Yorumun yazılıyor…',
+		/** Shown one after another under the turning wheel while the reading is being written. */
+		steps: ['Güneş, Ay ve gezegenler inceleniyor…', 'Gezegenler arasındaki açılar okunuyor…', 'En güçlü temalar aranıyor…', 'Hepsi kelimelere dökülüyor…'],
 		strengths: 'Güçlü yanlar',
 		watchOut: 'Dikkat edilecekler',
 		summary: 'Tek paragrafta',

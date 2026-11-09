@@ -9,6 +9,7 @@
 	import { copyText } from '$lib/ui/clipboard';
 	import { downloadText } from '$lib/ui/download';
 	import ReadingBlock from './ReadingBlock.svelte';
+	import ReadingLoader from './ReadingLoader.svelte';
 
 	/**
 	 * The reading, over the page: a full-screen sheet on phones, a book-width column over the dimmed chart on
@@ -32,6 +33,7 @@
 
 	let dialog = $state<HTMLDialogElement>();
 	let scroller = $state<HTMLElement>();
+
 	let copied = $state(false);
 
 	$effect(() => {
@@ -142,8 +144,14 @@
 				{:else}
 					{#each entry.sections as section}<ReadingBlock {section} {ctx} />{/each}
 
-					{#if entry.status === 'writing'}
-						<p class="writing" role="status">{msg.reading.writing}</p>
+					{#if entry.status === 'writing' && entry.sections.length === 0}
+						<!-- Before the first section: the home screen's wheel turning like a clock, and what is happening, step by step. -->
+						<div role="status"><ReadingLoader size="big" steps={msg.reading.steps} /></div>
+					{:else if entry.status === 'writing'}
+						<p class="writing" role="status">
+							<ReadingLoader size="small" />
+							{msg.reading.writing}
+						</p>
 					{:else if entry.status === 'failed'}
 						<div class="stopped" role="status">
 							<p>{msg.reading.stopped}</p>
@@ -202,7 +210,7 @@
 	.body { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 1.5rem 1.5rem 2.5rem; }
 	.notice { margin: 0 0 2rem; padding: 0.5rem 0.75rem; border-left: 2px solid var(--metal); background: color-mix(in srgb, var(--metal) 8%, transparent); color: var(--dim); font-size: 0.8125rem; line-height: 1.45; }
 	.writing, .message { margin: 2rem 0 0; color: var(--dim); font-size: 0.9375rem; }
-	.writing { animation: breathe 1.6s ease-in-out infinite; }
+	.writing { display: flex; align-items: center; gap: 0.625rem; }
 	@keyframes breathe { 50% { opacity: 0.45; } }
 	.stopped { margin-top: 2rem; }
 	.stopped p { margin: 0 0 0.75rem; color: var(--dim); }

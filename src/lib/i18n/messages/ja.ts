@@ -169,6 +169,8 @@ const ja: Messages = {
 		close: '閉じる',
 		notice: 'リーディングは保存されません。ページを離れたり再読み込みしたりすると消えてしまうので、その前に保存してください。',
 		writing: 'リーディングを作成中…',
+		/** Shown one after another under the turning wheel while the reading is being written. */
+		steps: ['太陽、月、惑星を見ています…', '惑星どうしのアスペクトを読んでいます…', 'いちばん強いテーマを探しています…', '言葉にまとめています…'],
 		strengths: '強み',
 		watchOut: '気をつけたいこと',
 		summary: 'ひとことでまとめると',

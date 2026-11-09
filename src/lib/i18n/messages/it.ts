@@ -178,6 +178,8 @@ const it: Messages = {
 		close: 'Chiudi',
 		notice: 'Non conserviamo la tua lettura. Se lasci o ricarichi la pagina, sparisce: salvala prima di andare.',
 		writing: 'Stiamo scrivendo la tua lettura…',
+		/** Shown one after another under the turning wheel while the reading is being written. */
+		steps: ['Guardiamo il Sole, la Luna e i pianeti…', 'Leggiamo gli aspetti tra i pianeti…', 'Cerchiamo i temi più forti…', 'Lo mettiamo in parole…'],
 		strengths: 'Punti di forza',
 		watchOut: 'A cosa fare attenzione',
 		summary: 'In un paragrafo',

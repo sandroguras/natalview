@@ -182,6 +182,8 @@ const es: Messages = {
 		close: 'Cerrar',
 		notice: 'No guardamos tu lectura. Si sales de esta página o la recargas, se pierde, así que guárdala antes de irte.',
 		writing: 'Escribiendo tu lectura…',
+		/** Shown one after another under the turning wheel while the reading is being written. */
+		steps: ['Miramos el Sol, la Luna y los planetas…', 'Leemos los aspectos entre los planetas…', 'Buscamos los temas más fuertes…', 'Lo ponemos en palabras…'],
 		strengths: 'Fortalezas',
 		watchOut: 'A tener en cuenta',
 		summary: 'En un párrafo',

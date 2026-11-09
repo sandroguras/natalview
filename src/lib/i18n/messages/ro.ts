@@ -182,6 +182,8 @@ const ro: Messages = {
 		close: 'Închide',
 		notice: 'Nu păstrăm interpretarea ta. Dacă părăsești sau reîncarci pagina, dispare, așa că salveaz-o înainte să pleci.',
 		writing: 'Îți scriem interpretarea…',
+		/** Shown one after another under the turning wheel while the reading is being written. */
+		steps: ['Privim Soarele, Luna și planetele…', 'Citim aspectele dintre planete…', 'Căutăm temele cele mai puternice…', 'Punem totul în cuvinte…'],
 		strengths: 'Puncte forte',
 		watchOut: 'Puncte de atenție',
 		summary: 'Pe scurt',

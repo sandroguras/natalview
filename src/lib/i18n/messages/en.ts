@@ -171,6 +171,8 @@ const en = {
 		close: 'Close',
 		notice: 'We don’t keep your reading. If you leave or refresh this page, it’s gone, so save it before you go.',
 		writing: 'Writing your reading…',
+		/** Shown one after another under the turning wheel while the reading is being written. */
+		steps: ['Looking at the Sun, the Moon and the planets…', 'Reading the aspects between the planets…', 'Finding the strongest themes…', 'Putting it into words…'],
 		strengths: 'Strengths',
 		watchOut: 'Watch out for',
 		summary: 'In one paragraph',

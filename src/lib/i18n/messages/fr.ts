@@ -197,6 +197,8 @@ const fr: Messages = {
 		close: 'Fermer',
 		notice: 'Nous ne gardons pas votre lecture. Si vous quittez ou rechargez cette page, elle disparaît : enregistrez-la avant de partir.',
 		writing: 'Rédaction de votre lecture…',
+		/** Shown one after another under the turning wheel while the reading is being written. */
+		steps: ['Nous regardons le Soleil, la Lune et les planètes…', 'Nous lisons les aspects entre les planètes…', 'Nous cherchons les thèmes les plus forts…', 'Nous mettons tout cela en mots…'],
 		strengths: 'Points forts',
 		watchOut: 'Points de vigilance',
 		summary: 'En un paragraphe',

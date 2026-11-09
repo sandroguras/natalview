@@ -169,6 +169,8 @@ const zh: Messages = {
 		close: '关闭',
 		notice: '我们不会保存你的解读。离开或刷新此页面后它就会消失，请在离开前保存。',
 		writing: '正在撰写你的解读…',
+		/** Shown one after another under the turning wheel while the reading is being written. */
+		steps: ['正在查看太阳、月亮和行星…', '正在解读行星之间的相位…', '正在寻找最突出的主题…', '正在组织语言…'],
 		strengths: '优势',
 		watchOut: '需要留意',
 		summary: '一段话总结',
