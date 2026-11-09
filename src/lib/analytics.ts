@@ -21,7 +21,11 @@ export const ANALYTICS_EVENTS = [
 	'pair_start',
 	'pair_cast',
 	'open_shared_pair',
-	'tab_switch'
+	'tab_switch',
+	'reading_request',
+	'reading_done',
+	'reading_fail',
+	'reading_save'
 ] as const;
 export type AnalyticsEvent = (typeof ANALYTICS_EVENTS)[number];
 
