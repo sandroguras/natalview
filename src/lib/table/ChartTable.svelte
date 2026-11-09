@@ -109,6 +109,8 @@
 		</tbody>
 	</table>
 	</div>
+	<!-- Right under the planets, whose names it is about; the elements grid below has nothing to tap. -->
+	<p class="hint">{m.table.hint}</p>
 	<ElementsGrid {chart} {t} {pace} />
 	{#if tip}
 		<div class="tip" class:above={tip.above} id="placement-tip" role="tooltip" use:portal bind:this={bubble} style="left: {tip.x}px; top: {tip.y}px">
@@ -124,6 +126,8 @@
 	/* Where the table scrolls sideways, room under its last row for the scroll bar (phones draw it over the
 	   content otherwise). */
 	@media (max-width: 70em) { .scroll { padding-bottom: 0.875rem; } }
+	.hint { font-size: 0.75rem; color: var(--faint); margin: 0.75rem 0 0; }
+	@media (max-width: 70em) { .hint { margin-top: 0; } }
 	.grid { border-collapse: separate; border-spacing: 0; font-size: 0.8125rem; }
 	td { height: 2.3125rem; padding: 0; }
 	.g { width: 2.25rem; min-width: 2.25rem; text-align: center; font-size: 1.1875rem; border: 1px solid var(--line); border-top-width: 0; position: sticky; left: 0; background: var(--bg); z-index: 2; }
