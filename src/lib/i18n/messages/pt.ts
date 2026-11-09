@@ -183,7 +183,7 @@ const pt: Messages = {
 		notice: 'Não guardamos sua leitura. Se você sair ou recarregar esta página, ela some, então salve antes de ir.',
 		writing: 'Escrevendo sua leitura…',
 		/** Shown one after another under the turning wheel while the reading is being written. */
-		steps: ['Olhando o Sol, a Lua e os planetas…', 'Lendo os aspectos entre os planetas…', 'Buscando os temas mais fortes…', 'Colocando tudo em palavras…'],
+		steps: ['Olhando o Sol, a Lua e os planetas…', 'Lendo os aspectos entre os planetas…', 'Buscando os temas mais fortes…', 'Colocando tudo em palavras…', 'Vendo como os planetas se apoiam…', 'Notando onde eles puxam para lados opostos…', 'Escolhendo as palavras mais claras…', 'Dando uma última revisada…'],
 		strengths: 'Pontos fortes',
 		watchOut: 'Pontos de atenção',
 		summary: 'Em um parágrafo',

@@ -173,7 +173,7 @@ const tr: Messages = {
 		notice: 'Yorumunu saklamıyoruz. Bu sayfadan çıkarsan ya da sayfayı yenilersen kaybolur; gitmeden önce kaydet.',
 		writing: 'Yorumun yazılıyor…',
 		/** Shown one after another under the turning wheel while the reading is being written. */
-		steps: ['Güneş, Ay ve gezegenler inceleniyor…', 'Gezegenler arasındaki açılar okunuyor…', 'En güçlü temalar aranıyor…', 'Hepsi kelimelere dökülüyor…'],
+		steps: ['Güneş, Ay ve gezegenler inceleniyor…', 'Gezegenler arasındaki açılar okunuyor…', 'En güçlü temalar aranıyor…', 'Hepsi kelimelere dökülüyor…', 'Gezegenlerin birbirini nasıl desteklediğine bakılıyor…', 'Birbirine karşı çektikleri yerler fark ediliyor…', 'En açık kelimeler seçiliyor…', 'Son bir kez gözden geçiriliyor…'],
 		strengths: 'Güçlü yanlar',
 		watchOut: 'Dikkat edilecekler',
 		summary: 'Tek paragrafta',

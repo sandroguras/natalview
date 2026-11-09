@@ -184,7 +184,7 @@ const pl: Messages = {
 		notice: 'Nie przechowujemy twojego odczytu. Jeśli opuścisz lub odświeżysz tę stronę, zniknie, więc zapisz go przed wyjściem.',
 		writing: 'Piszemy twój odczyt…',
 		/** Shown one after another under the turning wheel while the reading is being written. */
-		steps: ['Patrzymy na Słońce, Księżyc i planety…', 'Czytamy aspekty między planetami…', 'Szukamy najważniejszych tematów…', 'Ubieramy to w słowa…'],
+		steps: ['Patrzymy na Słońce, Księżyc i planety…', 'Czytamy aspekty między planetami…', 'Szukamy najważniejszych tematów…', 'Ubieramy to w słowa…', 'Sprawdzamy, jak planety się wspierają…', 'Zauważamy, gdzie się ze sobą ścierają…', 'Wybieramy najjaśniejsze słowa…', 'Czytamy wszystko jeszcze raz…'],
 		strengths: 'Mocne strony',
 		watchOut: 'Na co uważać',
 		summary: 'W jednym akapicie',

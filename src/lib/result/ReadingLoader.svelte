@@ -5,7 +5,7 @@
 	/**
 	 * What the reading view shows while Claude writes: the home screen's empty wheel, its rings turning like a clock
 	 * with the signs kept upright (the wheel's own idle motion; still under reduced motion). The big one comes with
-	 * progress lines that change every few seconds and stay on the last; the small one sits beside "Writing…".
+	 * progress lines that change every few seconds and start over after the last, so something keeps moving on a slow connection; the small one sits beside "Writing…".
 	 */
 	let { size, steps = [] }: { size: 'big' | 'small'; steps?: readonly string[] } = $props();
 
@@ -13,7 +13,7 @@
 	$effect(() => {
 		if (size !== 'big' || steps.length < 2) return;
 		step = 0;
-		const id = setInterval(() => (step = Math.min(step + 1, steps.length - 1)), 2600);
+		const id = setInterval(() => (step = (step + 1) % steps.length), 2600);
 		return () => clearInterval(id);
 	});
 </script>

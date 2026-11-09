@@ -183,7 +183,7 @@ const es: Messages = {
 		notice: 'No guardamos tu lectura. Si sales de esta página o la recargas, se pierde, así que guárdala antes de irte.',
 		writing: 'Escribiendo tu lectura…',
 		/** Shown one after another under the turning wheel while the reading is being written. */
-		steps: ['Miramos el Sol, la Luna y los planetas…', 'Leemos los aspectos entre los planetas…', 'Buscamos los temas más fuertes…', 'Lo ponemos en palabras…'],
+		steps: ['Miramos el Sol, la Luna y los planetas…', 'Leemos los aspectos entre los planetas…', 'Buscamos los temas más fuertes…', 'Lo ponemos en palabras…', 'Vemos cómo se apoyan los planetas entre sí…', 'Notamos dónde tiran en direcciones opuestas…', 'Elegimos las palabras más claras…', 'Le damos un último repaso…'],
 		strengths: 'Fortalezas',
 		watchOut: 'A tener en cuenta',
 		summary: 'En un párrafo',
