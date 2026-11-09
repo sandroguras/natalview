@@ -133,6 +133,16 @@ describe('ReadingSession', () => {
 		expect(s.has('love')).toBe(true);
 	});
 
+	it('drops readings in the old language when the site language changes', () => {
+		const { s, calls } = session();
+		s.start('love', 'top');
+		s.setSource({ mode: 'single', chart }, 'ru');
+		expect(calls[0].signal.aborted).toBe(true);
+		expect(s.has('love')).toBe(false);
+		s.start('love', 'top');
+		expect(calls[1].req).toMatchObject({ locale: 'ru' });
+	});
+
 	it('does nothing without a chart', () => {
 		const f = fakeFetcher();
 		const s = new ReadingSession(f.fetcher);

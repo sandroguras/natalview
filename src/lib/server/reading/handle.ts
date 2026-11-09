@@ -33,7 +33,15 @@ export async function handleReading(raw: string, deps: ReadingDeps): Promise<Res
 	if (!req) return json(400, 'bad_request');
 	if (deps.off) return json(503, 'unavailable');
 
-	const chunks = deps.stream(buildPrompt(req), deps.signal)[Symbol.asyncIterator]();
+	// Our own abort: the request's signal does not fire once its body was read (SvelteKit on Node), so a visitor who
+	// goes away is noticed by the response stream being cancelled, and that stops the model too.
+	const ac = new AbortController();
+	const stop = () => ac.abort();
+	if (deps.signal.aborted) stop();
+	else deps.signal.addEventListener('abort', stop, { once: true });
+	const gone = ac.signal;
+
+	const chunks = deps.stream(buildPrompt(req), gone)[Symbol.asyncIterator]();
 	// Wait for the first words before answering 200: a refused key, a spent credit or an outage is a plain 503.
 	let first: IteratorResult<string>;
 	try {
@@ -47,15 +55,17 @@ export async function handleReading(raw: string, deps: ReadingDeps): Promise<Res
 	const encoder = new TextEncoder();
 	const body$ = new ReadableStream<Uint8Array>({
 		async start(controller) {
-			const send = (e: ReadingEvent) => controller.enqueue(encoder.encode(JSON.stringify(e) + '\n'));
+			const send = (e: ReadingEvent) => {
+				if (!gone.aborted) controller.enqueue(encoder.encode(JSON.stringify(e) + '\n'));
+			};
 			const scanner = new SectionScanner();
 			try {
 				for (const s of scanner.push(first.value)) send({ t: 'section', section: s });
 				for (let next = await chunks.next(); !next.done; next = await chunks.next()) {
-					if (deps.signal.aborted) break;
+					if (gone.aborted) break;
 					for (const s of scanner.push(next.value)) send({ t: 'section', section: s });
 				}
-				if (!deps.signal.aborted) {
+				if (!gone.aborted) {
 					const reading = scanner.finish();
 					if (reading) {
 						send({ t: 'summary', text: reading.summary });
@@ -63,12 +73,15 @@ export async function handleReading(raw: string, deps: ReadingDeps): Promise<Res
 					} else send({ t: 'error' });
 				}
 			} catch (err) {
-				if (!deps.signal.aborted) {
+				if (!gone.aborted) {
 					logFailure('mid-way', err);
 					send({ t: 'error' });
 				}
 			}
-			controller.close();
+			if (!gone.aborted) controller.close();
+		},
+		cancel() {
+			stop();
 		}
 	});
 	return new Response(body$, { headers: { 'content-type': 'application/x-ndjson; charset=utf-8', 'cache-control': 'no-store' } });

@@ -39,13 +39,19 @@
 		if (open && !dialog.open) {
 			dialog.showModal();
 			document.documentElement.style.overflow = 'hidden';
-		} else if (!open && dialog.open) {
-			dialog.close();
-			document.documentElement.style.overflow = '';
-			copied = false;
-			takeOpener()?.focus({ preventScroll: true });
-		}
+		} else if (!open && dialog.open) dialog.close();
 	});
+
+	/**
+	 * However the dialog closed (Back, ×, or the browser closing it itself, as Chrome does on a second Escape),
+	 * tidy up here and drop the history entry if it is still there, so the page scrolls and the button works again.
+	 */
+	function onClose() {
+		document.documentElement.style.overflow = '';
+		copied = false;
+		takeOpener()?.focus({ preventScroll: true });
+		closeReadingView();
+	}
 
 	// A new topic starts at its top.
 	$effect(() => {
@@ -78,7 +84,7 @@
 	}
 </script>
 
-<dialog bind:this={dialog} class="reading" aria-labelledby="reading-title" oncancel={onCancel} onclick={onBackdrop}>
+<dialog bind:this={dialog} class="reading" aria-labelledby="reading-title" oncancel={onCancel} onclose={onClose} onclick={onBackdrop}>
 	<div class="sheet">
 		<header class="bar">
 			<h2 id="reading-title">{title}</h2>

@@ -2,7 +2,7 @@ import type { Messages } from '../index';
 
 /** Key paths that are rightly identical to English in this language (e.g. a planet name). */
 export const sameAsEnglish: string[] = [
-	'pair.numbered', 'pair.aspect', 'pair.orb',
+	'pair.numbered', 'pair.aspect', 'pair.orb', 'reading.orb',
 	'bodies.venus', 'bodies.jupiter', 'bodies.saturn', 'bodies.uranus', 'bodies.pluto',
 	'bodies.lilith', 'bodies.chiron', 'bodies.vertex', 'signs[9]',
 	'form.zodiac', 'form.tropical', 'table.modes.fixed', 'table.modes.mutable', 'table.separatingShort', 'share.incognito'
@@ -196,7 +196,7 @@ const ro: Messages = {
 		unavailable: 'Interpretările se odihnesc acum. Încearcă din nou mai târziu.',
 		stopped: 'Interpretarea s-a oprit prea devreme.',
 		retry: 'Încearcă din nou',
-		orb: (orb: string) => `orbă ${orb}`,
+		orb: (orb: string) => `orb ${orb}`,
 		house: (n: number) => `casa ${n}`
 	},
 	headings: {

@@ -43,12 +43,15 @@ export class ReadingSession {
 		return this.context?.mode ?? 'single';
 	}
 
-	/** The chart (or pair) readings are about. A different one drops every reading of the old one. */
+	/**
+	 * The chart (or pair) readings are about, and the language they are written in. A different chart or language
+	 * drops every reading, so the view never shows text in the language the visitor just switched away from.
+	 */
 	setSource(ctx: BasisContext | null, locale: Locale): void {
-		this.locale = locale;
-		if (sameSource(this.context, ctx)) return;
+		if (sameSource(this.context, ctx) && locale === this.locale) return;
 		this.reset();
 		this.context = ctx;
+		this.locale = locale;
 	}
 
 	/** Whether this topic has a reading being written or finished (the button then says "Open"). */

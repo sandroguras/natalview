@@ -96,6 +96,26 @@ describe('handleReading', () => {
 		expect(await events(r)).toEqual([{ t: 'section', section: reading.sections[0] }, { t: 'error' }]);
 	});
 
+	it('stops the model when the visitor goes away mid-reading, without logging an error', async () => {
+		const spy = vi.spyOn(console, 'error').mockImplementation(() => {});
+		let seen: AbortSignal | undefined;
+		let release!: () => void;
+		const stream = async function* (_p: Prompt, signal: AbortSignal) {
+			seen = signal;
+			yield text.slice(0, text.indexOf('A builder'));
+			await new Promise<void>((r) => (release = r));
+			yield text.slice(text.indexOf('A builder'));
+		};
+		const r = await handleReading(body, deps(stream));
+		const reader = r.body!.getReader();
+		await reader.read();
+		await reader.cancel();
+		expect(seen?.aborted).toBe(true);
+		release();
+		await new Promise((res) => setTimeout(res, 0));
+		expect(spy).not.toHaveBeenCalled();
+	});
+
 	it('never logs the chart or the reading', async () => {
 		const spies = (['log', 'info', 'warn', 'error', 'debug'] as const).map((k) => vi.spyOn(console, k).mockImplementation(() => {}));
 		await (await handleReading(body, deps(fake([text.slice(0, 80)], new Error('boom')).stream))).text();
