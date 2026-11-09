@@ -6,7 +6,7 @@
 
 **Architecture:** The browser sends the computed chart (no birth date, place or name) to one SvelteKit endpoint on Vercel. The endpoint validates it, builds an English prompt, streams Claude's structured JSON answer, and re-emits each finished section as one NDJSON line. A page-level `ReadingSession` (in memory only) drives a `<dialog>` reading view opened with SvelteKit shallow routing, so the Back gesture closes it. Pages stay prerendered; the only server code is the endpoint.
 
-**Tech Stack:** SvelteKit 2 + Svelte 5 runes, `@sveltejs/adapter-vercel` 7.0.2 (replacing adapter-static), `@anthropic-ai/sdk` 1.6.0, TypeScript, Vitest.
+**Tech Stack:** SvelteKit 2 + Svelte 5 runes, `@sveltejs/adapter-vercel` 6.3.5 (replacing adapter-static; 7.x needs SvelteKit 3), `@anthropic-ai/sdk` 1.6.0, TypeScript, Vitest.
 
 **Spec:** `docs/superpowers/specs/2026-11-09-on-site-reading-design.md`. Its "Owner's decisions" section overrides anything above it.
 
@@ -43,7 +43,7 @@
 **Interfaces:**
 - Produces: the site builds with `@sveltejs/adapter-vercel`; every page is still prerendered; `@anthropic-ai/sdk` is installed.
 
-- [ ] **Step 1: Cut the branch and commit the design docs**
+- [x] **Step 1: Cut the branch and commit the design docs**
 
 ```bash
 git switch main && git pull && git switch -c feat/on-site-reading
@@ -53,22 +53,22 @@ git commit -m "docs: design and plan for the on-site AI reading"
 
 (The two files are untracked, so they come along from the branch they were written on.)
 
-- [ ] **Step 2: Swap the adapter and add the SDK**
+- [x] **Step 2: Swap the adapter and add the SDK**
 
 ```bash
 npm uninstall @sveltejs/adapter-static
-npm install -D -E @sveltejs/adapter-vercel@7.0.2
+npm install -D -E @sveltejs/adapter-vercel@6.3.5
 npm install -E @anthropic-ai/sdk@1.6.0
 ```
 
 In `svelte.config.js` import `adapter` from `@sveltejs/adapter-vercel` (no options). In `vercel.json` set `"framework": "sveltekit"` and remove `outputDirectory` (keep `buildCommand`). Create `.env.example` with two lines, `ANTHROPIC_API_KEY=` and `READING_OFF=`, each preceded by a one-line comment (`READING_OFF=1` stops all new readings).
 
-- [ ] **Step 3: Build and confirm the pages are still static**
+- [x] **Step 3: Build and confirm the pages are still static**
 
 Run: `npm run build && ls .vercel/output/static/index.html .vercel/output/static/ru/index.html .vercel/output/static/ja/index.html`
 Expected: build succeeds; all three files exist.
 
-- [ ] **Step 4: Run tests and check, then commit**
+- [x] **Step 4: Run tests and check, then commit**
 
 Run: `npm test && npm run check` — Expected: clean.
 
