@@ -53,3 +53,25 @@ describe('readingFilename', () => {
 		expect(readingFilename('pair', 'friendship')).not.toMatch(/\d/);
 	});
 });
+
+describe('readingText for a pair', () => {
+	it('names the two people by their Sun signs, never A and B', async () => {
+		const { pairFixture } = await import('$lib/astro/__fixtures__/pair');
+		const { findCrossAspects } = await import('$lib/astro/synastry');
+		const { pairLabels } = await import('$lib/content/pair');
+		const { pairA, pairB } = await pairFixture();
+		const cross = findCrossAspects(pairA, pairB);
+		const x = cross[0];
+		const r: Reading = {
+			sections: [{ heading: 'Together', basis: [{ body: x.a, owner: 'none', aspect: x.type, other: x.b }, { body: 'moon', owner: 'B', aspect: 'none', other: 'none' }], paragraphs: ['P.'], strengths: [], watchOut: [] }],
+			summary: 'S.'
+		};
+		const names = pairLabels(pairA, pairB, en);
+		const t = readingText(r, { mode: 'pair', a: pairA, b: pairB, cross }, 'T', en);
+		expect(t).toContain(`${names.a} ${en.bodies[x.a]}`);
+		expect(t).toContain(`${names.b} ${en.bodies[x.b]}`);
+		expect(t).toContain(`${names.b}: `);
+		expect(t).not.toMatch(/\b[AB] (Sun|Moon|Mercury|Venus|Mars|Jupiter|Saturn|Uranus|Neptune|Pluto|Node|ASC|MC)\b/);
+		expect(t).not.toMatch(/(^|\n|· )[AB]: /);
+	});
+});

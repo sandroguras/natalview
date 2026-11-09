@@ -4,7 +4,11 @@ import { initEphemeris } from '$lib/astro/ephemeris';
 import { julianDayUT } from '$lib/astro/julian';
 import { DEFAULT_SETTINGS } from '$lib/astro/types';
 import { FIX_DATE, FIX_META } from '$lib/i18n/__fixtures__/inputs';
-import { singleRequest } from '$lib/reading/payload';
+import { pairRequest, singleRequest } from '$lib/reading/payload';
+import { findCrossAspects } from '$lib/astro/synastry';
+import { pairFixture } from '$lib/astro/__fixtures__/pair';
+import { pairLabels } from '$lib/content/pair';
+import ru from '$lib/i18n/messages/ru';
 import type { Reading, ReadingEvent } from '$lib/reading/types';
 import { handleReading } from './handle';
 import type { Prompt } from './prompt';
@@ -114,6 +118,24 @@ describe('handleReading', () => {
 		release();
 		await new Promise((res) => setTimeout(res, 0));
 		expect(spy).not.toHaveBeenCalled();
+	});
+
+	it('gives Claude the pair\'s sign names in the visitor\'s language', async () => {
+		const { pairA, pairB } = await pairFixture();
+		const f = fake([text]);
+		const pairBody = JSON.stringify(pairRequest(pairA, pairB, findCrossAspects(pairA, pairB), 'love', 'ru'));
+		await (await handleReading(pairBody, deps(f.stream))).text();
+		const names = pairLabels(pairA, pairB, ru);
+		expect(f.calls[0].system).toContain(`"${names.a}" and "${names.b}"`);
+	});
+
+	it('removes Chinese or Japanese characters that slipped into a reading in another language', async () => {
+		const slipped: Reading = {
+			sections: [{ heading: 'Сила', basis: [], paragraphs: ['Для одного是 простая мысль'], strengths: [], watchOut: [] }],
+			summary: 'Итог的 здесь'
+		};
+		const r = await handleReading(body, deps(fake([JSON.stringify(slipped)]).stream));
+		expect(JSON.stringify(await events(r))).not.toMatch(/[是的]/);
 	});
 
 	it('never logs the chart or the reading', async () => {
