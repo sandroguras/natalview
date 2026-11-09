@@ -21,12 +21,17 @@ export interface PairLabels {
 
 const sunSign = (c: Chart) => c.points.find((p) => p.id === 'sun')?.sign ?? 0;
 
+/** One person's name: their Sun sign, numbered (1 or 2) when the other person's Sun is in the same sign. */
+export function signLabel(sign: number, other: number | null, n: 1 | 2, m: Messages): string {
+	return sign === other ? m.pair.numbered(m.signs[sign], n) : m.signs[sign];
+}
+
 /** "Virgo" and "Gemini"; "Gemini 1" and "Gemini 2" when both Suns are in the same sign. */
 export function pairLabels(a: Chart, b: Chart, m: Messages): PairLabels {
 	const sa = sunSign(a);
 	const sb = sunSign(b);
-	const la = sa === sb ? m.pair.numbered(m.signs[sa], 1) : m.signs[sa];
-	const lb = sa === sb ? m.pair.numbered(m.signs[sb], 2) : m.signs[sb];
+	const la = signLabel(sa, sb, 1, m);
+	const lb = signLabel(sb, sa, 2, m);
 	return { a: la, b: lb, pair: m.pair.and(la, lb) };
 }
 
