@@ -8,6 +8,7 @@
 	import DateField from './DateField.svelte';
 	import PlaceSearch from './PlaceSearch.svelte';
 	import type { BirthFormValue } from './types';
+	import { clockOpensPicker } from './timePicker';
 
 	let { value = $bindable(), oncast, second }: {
 		value: BirthFormValue;
@@ -28,7 +29,10 @@
 	 * browser's time picker where there is one.
 	 */
 	const CLOCK_HIT = 28; // px from the right edge: the clock's area
+	/** What pressed the time field last: Safari does not say on the click itself whether it was a finger. */
+	let lastPointer = 'mouse';
 	function clockClick(e: MouseEvent & { currentTarget: HTMLInputElement }) {
+		if (!clockOpensPicker(lastPointer)) return;
 		const r = e.currentTarget.getBoundingClientRect();
 		if (r.right - e.clientX > CLOCK_HIT) return;
 		// Mac Safari has no time picker, and a click on the field's empty right edge does not enter it: focus
@@ -109,6 +113,7 @@
 					disabled={value.time === null}
 					value={value.time ?? remembered}
 					oninput={(e) => { value.time = e.currentTarget.value; value.overlap = undefined; }}
+					onpointerdown={(e) => (lastPointer = e.pointerType)}
 					onclick={clockClick}
 				/>
 				<svg class="clock" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></svg>
