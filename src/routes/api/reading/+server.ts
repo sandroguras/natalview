@@ -1,6 +1,8 @@
+import { dev } from '$app/environment';
 import { env } from '$env/dynamic/private';
 import { streamReadingText } from '$lib/server/reading/claude';
 import { handleReading } from '$lib/server/reading/handle';
+import { sampleReadingText } from '$lib/server/reading/sample';
 import type { RequestHandler } from './$types';
 
 /** Not prerendered: the one piece of the site that runs on the server (a Vercel function). */
@@ -11,9 +13,12 @@ export const config = { maxDuration: 60 };
 
 export const POST: RequestHandler = async ({ request }) => {
 	const apiKey = env.ANTHROPIC_API_KEY ?? '';
+	const off = env.READING_OFF === '1';
+	// On a local copy without a key, a canned sample plays instead, so the reading view can be seen without Claude.
+	const sample = dev && !apiKey;
 	return handleReading(await request.text(), {
-		off: env.READING_OFF === '1' || !apiKey,
-		stream: (prompt, signal) => streamReadingText(prompt, apiKey, signal),
+		off: off || (!apiKey && !sample),
+		stream: (prompt, signal) => (sample ? sampleReadingText(signal) : streamReadingText(prompt, apiKey, signal)),
 		signal: request.signal
 	});
 };
