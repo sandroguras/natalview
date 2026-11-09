@@ -573,7 +573,6 @@
 				<p class="lede">{msg.hero.lede}</p>
 			{:else}
 				<h1>{msg.hero.pairTitleBefore}<br /><i>{msg.hero.pairTitleAccent}</i></h1>
-				<!-- On both steps: the second person's birth data is typed here too, so the privacy line stays in view. -->
 				<p class="lede">{msg.hero.pairLede}</p>
 			{/if}
 			<!-- One form for Natal chart and Compatibility's first person, so switching tabs keeps every field as typed. -->

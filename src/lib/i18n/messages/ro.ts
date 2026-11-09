@@ -28,7 +28,7 @@ const ro: Messages = {
 		lede: 'Harta ta exactă, gata de citit aici sau de dat asistentului tău AI.',
 		pairTitleBefore: 'Două ceruri,',
 		pairTitleAccent: 'unul lângă altul.',
-		pairLede: 'Ambele hărți și aspectele dintre ele, calculate în browserul tău.'
+		pairLede: 'Ambele hărți și aspectele dintre ele.'
 	},
 	home: {
 		tabsLabel: 'Hartă natală sau compatibilitate',

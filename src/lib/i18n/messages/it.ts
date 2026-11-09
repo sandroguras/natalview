@@ -24,7 +24,7 @@ const it: Messages = {
 		lede: 'Il tuo tema esatto, da leggere qui o da affidare alla tua IA.',
 		pairTitleBefore: 'Due cieli,',
 		pairTitleAccent: 'fianco a fianco.',
-		pairLede: 'Entrambi i temi e gli aspetti tra loro, calcolati nel tuo browser.'
+		pairLede: 'Entrambi i temi e gli aspetti tra loro.'
 	},
 	home: {
 		tabsLabel: 'Tema natale o compatibilità',

@@ -28,7 +28,7 @@ const es: Messages = {
 		lede: 'Tu carta exacta, lista para leerla aquí o para pasársela a tu propia IA.',
 		pairTitleBefore: 'Dos cielos,',
 		pairTitleAccent: 'lado a lado.',
-		pairLede: 'Las dos cartas y los aspectos entre ellas, calculados en tu navegador.'
+		pairLede: 'Las dos cartas y los aspectos entre ellas.'
 	},
 	home: {
 		tabsLabel: 'Carta natal o compatibilidad',

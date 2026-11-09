@@ -29,7 +29,7 @@ const pl: Messages = {
 		lede: 'Twój dokładny horoskop, gotowy do czytania tutaj albo do przekazania własnej AI.',
 		pairTitleBefore: 'Dwa nieba,',
 		pairTitleAccent: 'obok siebie.',
-		pairLede: 'Oba horoskopy i aspekty między nimi, obliczone w twojej przeglądarce.'
+		pairLede: 'Oba horoskopy i aspekty między nimi.'
 	},
 	home: {
 		tabsLabel: 'Horoskop urodzeniowy albo zgodność',

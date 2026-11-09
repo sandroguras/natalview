@@ -15,7 +15,7 @@ const ja: Messages = {
 		lede: 'あなたの正確なチャート。ここで読むことも、あなたのAIに渡すこともできます。',
 		pairTitleBefore: 'ふたつの空、',
 		pairTitleAccent: '並べてみる。',
-		pairLede: 'ふたりのチャートと、そのあいだのアスペクト。計算はあなたのブラウザの中で行われます。'
+		pairLede: 'ふたりのチャートと、そのあいだのアスペクト。'
 	},
 	home: {
 		tabsLabel: 'ホロスコープまたは相性',

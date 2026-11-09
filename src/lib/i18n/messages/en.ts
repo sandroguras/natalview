@@ -15,7 +15,7 @@ const en = {
 		/** The Compatibility tab's heading: the first line, then the highlighted phrase under it. */
 		pairTitleBefore: 'Two skies,',
 		pairTitleAccent: 'side by side.',
-		pairLede: 'Both charts and the aspects between them, calculated in your browser.'
+		pairLede: 'Both charts and the aspects between them.'
 	},
 	home: {
 		/** The two tabs over the home form; the label names the tab list for screen readers. */
