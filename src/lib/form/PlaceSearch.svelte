@@ -6,6 +6,7 @@
 	import { i18n } from '$lib/i18n/locale.svelte';
 	import { LOCALE_INFO } from '$lib/i18n/locales';
 	import { countryName } from '$lib/places/countryName';
+	import { placeLabel, shownRegion } from '$lib/places/label';
 
 	let { place = $bindable(), idSuffix = '' }: { place: Place | null; idSuffix?: string } = $props();
 	const msg = $derived(i18n.m);
@@ -67,7 +68,7 @@
 
 	/** The country in the visitor's language. */
 	const country = (h: PlaceHit) => countryName(h.countryCode, LOCALE_INFO[i18n.locale].intl, h.country);
-	const labelOf = (h: PlaceHit) => [h.name, h.admin1, country(h)].filter((x, i, a) => x && a.indexOf(x) === i).join(', ');
+	const labelOf = (h: PlaceHit) => placeLabel(h, country(h));
 
 	function choose(h: PlaceHit) {
 		place = { id: h.id, label: labelOf(h), lat: h.lat, lon: h.lon, tz: h.tz };
@@ -123,7 +124,7 @@
 						<li role="option" aria-selected={i === active}>
 							<button type="button" class:active={i === active} onmousedown={(e) => e.preventDefault()} onclick={() => choose(h)}>
 								<span class="nm">{h.name}</span>
-								<span class="rg">{[h.admin1, country(h)].filter(Boolean).join(', ')}</span>
+								<span class="rg">{[shownRegion(h), country(h)].filter(Boolean).join(', ')}</span>
 								{#if h.formerly}<span class="fm">{msg.place.formerly(h.formerly)}</span>{:else if h.alsoKnownAs}<span class="fm">{msg.place.also(h.alsoKnownAs)}</span>{/if}
 							</button>
 						</li>

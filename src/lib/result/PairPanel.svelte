@@ -44,7 +44,7 @@
 	/** A person's sign for a Big Three row; null for a Rising without a birth time. */
 	const signOf = (c: Chart, id: 'sun' | 'moon' | 'asc') =>
 		id === 'asc' && !c.input.timeKnown ? null : (c.points.find((p) => p.id === id)?.sign ?? null);
-	/** "23 August 1979, 14:30 · Kyiv, Kyiv City, Ukraine" for the shared caption. */
+	/** "23 August 1979, 14:30 · Kyiv, Ukraine" for the shared caption. */
 	const line = (m: ExportMeta) => `${dateEcho(m.date, LOCALE_INFO[i18n.locale].intl)}${m.time ? `, ${m.time}` : ''} · ${m.placeLabel}`;
 </script>
 
