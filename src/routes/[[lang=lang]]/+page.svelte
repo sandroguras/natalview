@@ -28,6 +28,7 @@
 	import { i18n } from '$lib/i18n/locale.svelte';
 	import { LOCALE_INFO } from '$lib/i18n/locales';
 	import { countryName } from '$lib/places/countryName';
+	import { placeLabel } from '$lib/places/label';
 	import { onScreen } from '$lib/share/current.svelte';
 	import { takeDraft, takeHomeDraft } from '$lib/form/draft';
 	import HomeTabs from '$lib/form/HomeTabs.svelte';
@@ -237,7 +238,7 @@
 			const index = await loadPlaces(p.slug);
 			const row = index.rows.find((r) => r.id === p.id);
 			if (!row) return null;
-			const label = [row.name, row.admin1, countryName(row.country, LOCALE_INFO[i18n.locale].intl, index.countries[row.country] ?? row.country)].filter((x, i, a) => x && a.indexOf(x) === i).join(', ');
+			const label = placeLabel(row, countryName(row.country, LOCALE_INFO[i18n.locale].intl, index.countries[row.country] ?? row.country));
 			return { id: row.id, label, lat: row.lat, lon: row.lon, tz: row.tz };
 		} catch {
 			return null;
