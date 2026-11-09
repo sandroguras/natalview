@@ -13,9 +13,9 @@ const zh: Messages = {
 		titleAccent: '那一刻',
 		titleAfter: '你来到世上。',
 		lede: '你的精准星盘，可以在这里解读，也可以交给你自己的 AI。',
-		pairTitleBefore: '两片天空，',
-		pairTitleAccent: '并肩相映。',
-		pairLede: '你和你在乎的那个人：看看你们的星盘在哪里交汇。'
+		pairTitleBefore: '两片星空，',
+		pairTitleAccent: '交相辉映。',
+		pairLede: '你和你在乎的人：看看你们的星盘在哪里交汇。'
 	},
 	home: {
 		tabsLabel: '本命星盘或合盘',

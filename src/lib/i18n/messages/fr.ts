@@ -43,7 +43,7 @@ const fr: Messages = {
 		lede: 'Votre thème exact, prêt à lire ici ou à confier à votre propre IA.',
 		pairTitleBefore: 'Deux ciels,',
 		pairTitleAccent: 'côte à côte.',
-		pairLede: 'Vous et une personne qui compte pour vous : voyez où vos thèmes se rencontrent.'
+		pairLede: 'Vous et une personne qui vous est chère : découvrez où vos thèmes se rejoignent.'
 	},
 	home: {
 		tabsLabel: 'Thème astral ou compatibilité',

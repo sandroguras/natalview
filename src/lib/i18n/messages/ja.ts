@@ -14,8 +14,8 @@ const ja: Messages = {
 		titleAfter: 'あなたは生まれた。',
 		lede: 'あなたの正確なチャート。ここで読むことも、あなたのAIに渡すこともできます。',
 		pairTitleBefore: 'ふたつの空、',
-		pairTitleAccent: '並べてみる。',
-		pairLede: 'あなたと、大切なあの人。ふたりのチャートが重なり合うところを見てみましょう。'
+		pairTitleAccent: '寄り添って。',
+		pairLede: 'あなたと、大切な人。ふたりのチャートが重なり合うところを見てみましょう。'
 	},
 	home: {
 		tabsLabel: 'ホロスコープまたは相性',

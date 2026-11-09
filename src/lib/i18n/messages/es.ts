@@ -27,7 +27,7 @@ const es: Messages = {
 		titleAfter: 'en que llegaste.',
 		lede: 'Tu carta exacta, lista para leerla aquí o para pasársela a tu propia IA.',
 		pairTitleBefore: 'Dos cielos,',
-		pairTitleAccent: 'lado a lado.',
+		pairTitleAccent: 'uno junto al otro.',
 		pairLede: 'Tú y alguien que te importa: mira dónde se encuentran las dos cartas.'
 	},
 	home: {

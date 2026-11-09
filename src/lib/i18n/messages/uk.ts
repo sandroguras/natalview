@@ -41,9 +41,9 @@ const uk: Messages = {
 		titleAccent: 'в мить',
 		titleAfter: 'твого народження.',
 		lede: 'Твоя точна карта: читай її тут або передай своєму ШІ.',
-		pairTitleBefore: 'Два неба,',
-		pairTitleAccent: 'пліч-о-пліч.',
-		pairLede: 'Ти й той, хто тобі дорогий: подивись, де перетинаються ваші карти.'
+		pairTitleBefore: 'Небо',
+		pairTitleAccent: 'на двох.',
+		pairLede: 'Ти й той, хто тобі дорогий: подивись, де сходяться ваші карти.'
 	},
 	home: {
 		tabsLabel: 'Натальна карта або сумісність',

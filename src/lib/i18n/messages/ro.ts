@@ -27,8 +27,8 @@ const ro: Messages = {
 		titleAfter: 'în care ai venit pe lume.',
 		lede: 'Harta ta exactă, gata de citit aici sau de dat asistentului tău AI.',
 		pairTitleBefore: 'Două ceruri,',
-		pairTitleAccent: 'unul lângă altul.',
-		pairLede: 'Tu și cineva drag ție: vezi unde se întâlnesc hărțile voastre.'
+		pairTitleAccent: 'alături.',
+		pairLede: 'Tu și cineva la care ții: vezi unde se întâlnesc hărțile voastre.'
 	},
 	home: {
 		tabsLabel: 'Hartă natală sau compatibilitate',
@@ -243,7 +243,7 @@ const ro: Messages = {
 		add: 'Compatibilitate: adaugă a doua persoană',
 		firstPerson: 'Prima persoană',
 		secondTitle: 'A doua persoană',
-		next: 'Mai departe: a doua persoană',
+		next: 'Continuă: a doua persoană',
 		edit: 'Modifică',
 		secondLocal: 'Harta ei se calculează în browserul tău. Nimic nu este salvat sau trimis.',
 		sameSettings: (s: string) => `Aceleași setări ca la prima hartă: ${s}`,

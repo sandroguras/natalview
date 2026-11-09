@@ -30,9 +30,9 @@ const ru: Messages = {
 		titleAccent: 'в миг',
 		titleAfter: 'твоего рождения.',
 		lede: 'Твоя точная карта: читай её здесь или передай своему ИИ.',
-		pairTitleBefore: 'Два неба,',
-		pairTitleAccent: 'бок о бок.',
-		pairLede: 'Ты и тот, кто тебе дорог: посмотри, где пересекаются ваши карты.'
+		pairTitleBefore: 'Небо',
+		pairTitleAccent: 'на двоих.',
+		pairLede: 'Ты и тот, кто тебе дорог: посмотри, где сходятся ваши карты.'
 	},
 	home: {
 		tabsLabel: 'Натальная карта или совместимость',
