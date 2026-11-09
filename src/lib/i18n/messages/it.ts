@@ -169,7 +169,37 @@ const it: Messages = {
 	deep: {
 		title: 'Lettura profonda',
 		body: 'In arrivo. Stiamo verificando se interessa. Non ti è stato addebitato nulla.',
-		hint: 'Nel frattempo, “Chiedi a ChatGPT” dà alla tua IA tutto ciò che serve per una lettura completa.'
+		hint: 'Nel frattempo, “Ottieni la tua lettura” scrive gratis una lettura proprio qui.'
+	},
+	/** The on-site reading: the button, the reading view and its messages. */
+	reading: {
+		get: 'Ottieni la tua lettura',
+		open: 'Apri la tua lettura',
+		getPair: 'Ottieni la lettura di compatibilità',
+		openPair: 'Apri la lettura di compatibilità',
+		sub: (topic: string) => `scritta qui, solo per te: ${topic}`,
+		privacy: 'Il tuo tema natale (le posizioni dei pianeti, mai il tuo nome) viene inviato a Claude di Anthropic per scrivere la lettura. Non viene usato per l’addestramento e non conserviamo né il tema né la lettura.',
+		title: (topic: string) => `La tua lettura · ${topic}`,
+		titlePair: (topic: string) => `La vostra compatibilità · ${topic}`,
+		close: 'Chiudi',
+		notice: 'Non conserviamo la tua lettura. Se lasci o ricarichi la pagina, sparisce: salvala prima di andare.',
+		writing: 'Stiamo scrivendo la tua lettura…',
+		strengths: 'Punti di forza',
+		watchOut: 'A cosa fare attenzione',
+		summary: 'In un paragrafo',
+		disclaimer: 'Un tema natale è un linguaggio simbolico per riflettere, non un destino già scritto.',
+		keep: 'Questa lettura non viene salvata da nessuna parte. Conservala:',
+		copy: 'Copia il testo',
+		copied: 'Copiato',
+		save: 'Salva come .txt',
+		more: 'Leggi un altro lato del tuo tema',
+		morePair: 'Un altro lato della vostra relazione',
+		busy: 'Per ora hai ricevuto parecchie letture. Torna un po’ più tardi.',
+		unavailable: 'Le letture sono a riposo in questo momento. Riprova più tardi.',
+		stopped: 'La lettura si è interrotta prima del tempo.',
+		retry: 'Riprova',
+		orb: (orb: string) => `orbe ${orb}`,
+		house: (n: number) => `casa ${n}`
 	},
 	headings: {
 		chartData: 'Dati del tema',

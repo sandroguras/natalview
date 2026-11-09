@@ -163,7 +163,37 @@ const en = {
 	deep: {
 		title: 'Deep reading',
 		body: "Coming soon. We're checking if people want this. Nothing was charged.",
-		hint: 'Meanwhile, “Ask ChatGPT” gives your own AI everything it needs for a full reading.'
+		hint: 'Meanwhile, “Get my reading” writes a free reading for you right here.'
+	},
+	/** The on-site reading: the button, the reading view and its messages. */
+	reading: {
+		get: 'Get my reading',
+		open: 'Open my reading',
+		getPair: 'Get our compatibility reading',
+		openPair: 'Open our reading',
+		sub: (topic: string) => `written here, just for you: ${topic}`,
+		privacy: 'Your chart (planet positions, never your name) is sent to Anthropic’s Claude to write the reading. It isn’t used for training, and we don’t keep your chart or your reading.',
+		title: (topic: string) => `Your reading · ${topic}`,
+		titlePair: (topic: string) => `Your compatibility · ${topic}`,
+		close: 'Close',
+		notice: 'We don’t keep your reading. If you leave or refresh this page, it’s gone, so save it before you go.',
+		writing: 'Writing your reading…',
+		strengths: 'Strengths',
+		watchOut: 'Watch out for',
+		summary: 'In one paragraph',
+		disclaimer: 'A chart is a symbolic language for reflection, not fate.',
+		keep: 'This reading isn’t saved anywhere. Keep it:',
+		copy: 'Copy text',
+		copied: 'Copied',
+		save: 'Save as .txt',
+		more: 'Read another side of your chart',
+		morePair: 'Another side of the two of you',
+		busy: 'You’ve had a lot of readings for now. Please come back later.',
+		unavailable: 'Readings are resting right now. Please try again later.',
+		stopped: 'The reading stopped early.',
+		retry: 'Try again',
+		orb: (orb: string) => `orb ${orb}`,
+		house: (n: number) => `house ${n}`
 	},
 	headings: {
 		chartData: 'Chart data',

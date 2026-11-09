@@ -4,7 +4,7 @@ import type { Messages } from '../index';
 export const checkedOnPhone: string[] = ['buttons.copyLink'];
 
 /** Key paths that are rightly identical to English in this language (e.g. a planet name). */
-export const sameAsEnglish: string[] = ['pair.numbered', 'pair.orb', 'bodies.mars', 'bodies.lilith', 'bodies.vertex'];
+export const sameAsEnglish: string[] = ['pair.numbered', 'pair.orb', 'reading.orb', 'bodies.mars', 'bodies.lilith', 'bodies.vertex'];
 
 const tr: Messages = {
 	head: {
@@ -163,7 +163,37 @@ const tr: Messages = {
 	deep: {
 		title: 'Detaylı yorum',
 		body: 'Çok yakında. İnsanların bunu isteyip istemediğine bakıyoruz. Senden hiçbir ücret alınmadı.',
-		hint: 'O zamana kadar “ChatGPT’ye sor”, kendi yapay zekâna eksiksiz bir yorum için gereken her şeyi verir.'
+		hint: 'O zamana kadar “Yorumunu al” sana burada ücretsiz bir yorum yazar.'
+	},
+	/** The on-site reading: the button, the reading view and its messages. */
+	reading: {
+		get: 'Yorumunu al',
+		open: 'Yorumunu aç',
+		getPair: 'Uyum yorumunu al',
+		openPair: 'Uyum yorumunu aç',
+		sub: (topic: string) => `burada, sadece senin için yazılır: ${topic}`,
+		privacy: 'Haritan (gezegen konumları, asla adın değil) yorumu yazması için Anthropic’in Claude’una gönderilir. Eğitim için kullanılmaz; haritanı da yorumunu da saklamayız.',
+		title: (topic: string) => `Yorumun · ${topic}`,
+		titlePair: (topic: string) => `Uyumunuz · ${topic}`,
+		close: 'Kapat',
+		notice: 'Yorumunu saklamıyoruz. Bu sayfadan çıkarsan ya da sayfayı yenilersen kaybolur; gitmeden önce kaydet.',
+		writing: 'Yorumun yazılıyor…',
+		strengths: 'Güçlü yanlar',
+		watchOut: 'Dikkat edilecekler',
+		summary: 'Tek paragrafta',
+		disclaimer: 'Doğum haritası kaderin hükmü değil, düşünmek için sembolik bir dildir.',
+		keep: 'Bu yorum hiçbir yerde saklanmaz. Kendine sakla:',
+		copy: 'Metni kopyala',
+		copied: 'Kopyalandı',
+		save: '.txt olarak kaydet',
+		more: 'Haritanın başka bir yönünü oku',
+		morePair: 'İkinizin başka bir yönü',
+		busy: 'Şimdilik epey yorum oldu. Biraz sonra tekrar gel.',
+		unavailable: 'Yorumlar şu an dinleniyor. Daha sonra tekrar dene.',
+		stopped: 'Yorum erken kesildi.',
+		retry: 'Tekrar dene',
+		orb: (orb: string) => `orb ${orb}`,
+		house: (n: number) => `${n}. ev`
 	},
 	headings: {
 		chartData: 'Harita verileri',

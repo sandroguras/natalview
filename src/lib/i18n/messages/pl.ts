@@ -1,7 +1,7 @@
 import type { Messages } from '../index';
 
 /** Key paths that are rightly identical to English in this language (e.g. a planet name). */
-export const sameAsEnglish: string[] = ['pair.numbered', 'pair.orb', 'bodies.mars', 'bodies.saturn', 'bodies.lilith', 'bodies.chiron', 'bodies.vertex', 'share.incognito'];
+export const sameAsEnglish: string[] = ['pair.numbered', 'pair.orb', 'reading.orb', 'bodies.mars', 'bodies.saturn', 'bodies.lilith', 'bodies.chiron', 'bodies.vertex', 'share.incognito'];
 
 const plural = new Intl.PluralRules('pl');
 const POINTS: Record<string, string> = { one: 'punkt', few: 'punkty', many: 'punktów', other: 'punktu' };
@@ -174,7 +174,37 @@ const pl: Messages = {
 	deep: {
 		title: 'Pełny odczyt',
 		body: 'Już wkrótce. Sprawdzamy, czy ludzie tego chcą. Nie pobraliśmy żadnej opłaty.',
-		hint: 'Tymczasem „Zapytaj ChatGPT” daje twojej AI wszystko, czego potrzebuje do pełnego odczytu.'
+		hint: 'Tymczasem „Otrzymaj swój odczyt” bezpłatnie napisze odczyt tutaj, na miejscu.'
+	},
+	/** The on-site reading: the button, the reading view and its messages. */
+	reading: {
+		get: 'Otrzymaj swój odczyt',
+		open: 'Otwórz swój odczyt',
+		getPair: 'Otrzymaj odczyt zgodności',
+		openPair: 'Otwórz odczyt zgodności',
+		sub: (topic: string) => `pisany tutaj, tylko dla ciebie: ${topic}`,
+		privacy: 'Twój horoskop (położenia planet, nigdy twoje imię) trafia do Claude od Anthropic, który pisze odczyt. Nie służy do trenowania, a my nie przechowujemy ani horoskopu, ani odczytu.',
+		title: (topic: string) => `Twój odczyt · ${topic}`,
+		titlePair: (topic: string) => `Wasza zgodność · ${topic}`,
+		close: 'Zamknij',
+		notice: 'Nie przechowujemy twojego odczytu. Jeśli opuścisz lub odświeżysz tę stronę, zniknie, więc zapisz go przed wyjściem.',
+		writing: 'Piszemy twój odczyt…',
+		strengths: 'Mocne strony',
+		watchOut: 'Na co uważać',
+		summary: 'W jednym akapicie',
+		disclaimer: 'Horoskop to symboliczny język do refleksji, a nie wyrok losu.',
+		keep: 'Ten odczyt nie jest nigdzie zapisywany. Zachowaj go:',
+		copy: 'Kopiuj tekst',
+		copied: 'Skopiowano',
+		save: 'Zapisz jako .txt',
+		more: 'Przeczytaj o innej stronie swojego horoskopu',
+		morePair: 'Inna strona waszej relacji',
+		busy: 'Na razie było już sporo odczytów. Wróć trochę później.',
+		unavailable: 'Odczyty teraz odpoczywają. Spróbuj ponownie później.',
+		stopped: 'Odczyt urwał się za wcześnie.',
+		retry: 'Spróbuj ponownie',
+		orb: (orb: string) => `orb ${orb}`,
+		house: (n: number) => `dom ${n}`
 	},
 	headings: {
 		chartData: 'Dane horoskopu',

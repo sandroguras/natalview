@@ -160,7 +160,37 @@ const ja: Messages = {
 	deep: {
 		title: '詳しいリーディング',
 		body: '近日公開予定です。ニーズがあるかどうかを確かめているところです。料金は一切発生していません。',
-		hint: 'それまでは、「ChatGPTに聞く」で、あなたのAIが本格的なリーディングに必要な情報をすべて受け取れます。'
+		hint: 'それまでは「リーディングを受け取る」で、ここで無料のリーディングをお届けします。'
+	},
+	/** The on-site reading: the button, the reading view and its messages. */
+	reading: {
+		get: 'リーディングを受け取る',
+		open: 'リーディングを開く',
+		getPair: '相性リーディングを受け取る',
+		openPair: '相性リーディングを開く',
+		sub: (topic: string) => `ここで書き下ろします：${topic}`,
+		privacy: 'ホロスコープ（惑星の位置のみ。お名前は含みません）は、リーディング作成のために Anthropic の Claude に送信されます。学習には使われず、ホロスコープもリーディングも当サイトでは保存しません。',
+		title: (topic: string) => `リーディング · ${topic}`,
+		titlePair: (topic: string) => `相性 · ${topic}`,
+		close: '閉じる',
+		notice: 'リーディングは保存されません。ページを離れたり再読み込みしたりすると消えてしまうので、その前に保存してください。',
+		writing: 'リーディングを作成中…',
+		strengths: '強み',
+		watchOut: '気をつけたいこと',
+		summary: 'ひとことでまとめると',
+		disclaimer: 'ホロスコープは運命を決めるものではなく、自分を見つめるための象徴の言葉です。',
+		keep: 'このリーディングはどこにも保存されません。お手元に残すには：',
+		copy: 'テキストをコピー',
+		copied: 'コピーしました',
+		save: '.txt で保存',
+		more: 'ホロスコープの別の面を読む',
+		morePair: 'おふたりの別の面',
+		busy: '現在リーディングが混み合っています。少し時間をおいてお試しください。',
+		unavailable: 'ただいまリーディングはお休み中です。後ほどお試しください。',
+		stopped: 'リーディングが途中で止まりました。',
+		retry: 'もう一度試す',
+		orb: (orb: string) => `オーブ ${orb}`,
+		house: (n: number) => `第${n}ハウス`
 	},
 	headings: {
 		chartData: 'チャートデータ',

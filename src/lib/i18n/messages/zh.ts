@@ -160,7 +160,37 @@ const zh: Messages = {
 	deep: {
 		title: '深度解读',
 		body: '即将推出。我们正在了解大家是否需要这项服务。你没有被收取任何费用。',
-		hint: '在此之前，“问 ChatGPT”能为你自己的 AI 提供完整解读所需的一切。'
+		hint: '在此之前，“获取我的解读”会在这里免费为你写一份解读。'
+	},
+	/** The on-site reading: the button, the reading view and its messages. */
+	reading: {
+		get: '获取我的解读',
+		open: '打开我的解读',
+		getPair: '获取合盘解读',
+		openPair: '打开合盘解读',
+		sub: (topic: string) => `在这里专门为你撰写：${topic}`,
+		privacy: '你的星盘（行星位置，绝不包括你的名字）会发送给 Anthropic 的 Claude 来撰写解读。它不会被用于训练，我们也不会保存你的星盘或解读。',
+		title: (topic: string) => `你的解读 · ${topic}`,
+		titlePair: (topic: string) => `你们的合盘 · ${topic}`,
+		close: '关闭',
+		notice: '我们不会保存你的解读。离开或刷新此页面后它就会消失，请在离开前保存。',
+		writing: '正在撰写你的解读…',
+		strengths: '优势',
+		watchOut: '需要留意',
+		summary: '一段话总结',
+		disclaimer: '星盘是一种用于自我反思的象征语言，而非命运的定论。',
+		keep: '这份解读不会保存在任何地方。请保存：',
+		copy: '复制文本',
+		copied: '已复制',
+		save: '保存为 .txt',
+		more: '阅读你星盘的另一面',
+		morePair: '你们关系的另一面',
+		busy: '目前解读次数已经较多，请稍后再来。',
+		unavailable: '解读暂时休息中，请稍后再试。',
+		stopped: '解读提前中断了。',
+		retry: '重试',
+		orb: (orb: string) => `容许度 ${orb}`,
+		house: (n: number) => `第${n}宫`
 	},
 	headings: {
 		chartData: '星盘数据',

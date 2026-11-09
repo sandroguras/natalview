@@ -173,7 +173,37 @@ const ro: Messages = {
 	deep: {
 		title: 'Interpretare amplă',
 		body: 'În curând. Verificăm dacă oamenii își doresc asta. Nu ți s-a perceput nicio plată.',
-		hint: 'Până atunci, „Întreabă ChatGPT” îi dă asistentului tău AI tot ce îi trebuie pentru o interpretare completă.'
+		hint: 'Până atunci, „Obține interpretarea” îți scrie gratuit o interpretare chiar aici.'
+	},
+	/** The on-site reading: the button, the reading view and its messages. */
+	reading: {
+		get: 'Obține interpretarea',
+		open: 'Deschide interpretarea',
+		getPair: 'Obține interpretarea compatibilității',
+		openPair: 'Deschide interpretarea compatibilității',
+		sub: (topic: string) => `scrisă aici, doar pentru tine: ${topic}`,
+		privacy: 'Harta ta (pozițiile planetelor, niciodată numele tău) este trimisă către Claude de la Anthropic, care scrie interpretarea. Nu este folosită pentru antrenare, iar noi nu păstrăm nici harta, nici interpretarea.',
+		title: (topic: string) => `Interpretarea ta · ${topic}`,
+		titlePair: (topic: string) => `Compatibilitatea voastră · ${topic}`,
+		close: 'Închide',
+		notice: 'Nu păstrăm interpretarea ta. Dacă părăsești sau reîncarci pagina, dispare, așa că salveaz-o înainte să pleci.',
+		writing: 'Îți scriem interpretarea…',
+		strengths: 'Puncte forte',
+		watchOut: 'Puncte de atenție',
+		summary: 'Pe scurt',
+		disclaimer: 'O hartă natală este un limbaj simbolic pentru reflecție, nu o sentință a destinului.',
+		keep: 'Interpretarea aceasta nu este salvată nicăieri. Păstreaz-o:',
+		copy: 'Copiază textul',
+		copied: 'Copiat',
+		save: 'Salvează ca .txt',
+		more: 'Citește despre altă latură a hărții tale',
+		morePair: 'O altă latură a relației voastre',
+		busy: 'Ai primit destule interpretări deocamdată. Revino puțin mai târziu.',
+		unavailable: 'Interpretările se odihnesc acum. Încearcă din nou mai târziu.',
+		stopped: 'Interpretarea s-a oprit prea devreme.',
+		retry: 'Încearcă din nou',
+		orb: (orb: string) => `orbă ${orb}`,
+		house: (n: number) => `casa ${n}`
 	},
 	headings: {
 		chartData: 'Datele hărții',

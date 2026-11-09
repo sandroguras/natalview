@@ -176,7 +176,37 @@ const de: Messages = {
 	deep: {
 		title: 'Ausführliche Deutung',
 		body: 'Kommt bald. Wir prüfen gerade, ob Interesse daran besteht. Es wurde nichts abgebucht.',
-		hint: 'Bis dahin gibt „ChatGPT fragen“ deiner eigenen KI alles, was sie für eine vollständige Deutung braucht.'
+		hint: 'Bis dahin schreibt dir „Meine Deutung erhalten“ kostenlos eine Deutung, direkt hier.'
+	},
+	/** The on-site reading: the button, the reading view and its messages. */
+	reading: {
+		get: 'Meine Deutung erhalten',
+		open: 'Meine Deutung öffnen',
+		getPair: 'Kompatibilitätsdeutung erhalten',
+		openPair: 'Kompatibilitätsdeutung öffnen',
+		sub: (topic: string) => `hier geschrieben, nur für dich: ${topic}`,
+		privacy: 'Dein Horoskop (die Planetenstände, nie dein Name) wird an Claude von Anthropic geschickt, um die Deutung zu schreiben. Es wird nicht zum Training verwendet, und wir speichern weder dein Horoskop noch deine Deutung.',
+		title: (topic: string) => `Deine Deutung · ${topic}`,
+		titlePair: (topic: string) => `Eure Kompatibilität · ${topic}`,
+		close: 'Schließen',
+		notice: 'Wir speichern deine Deutung nicht. Wenn du die Seite verlässt oder neu lädst, ist sie weg – speichere sie also, bevor du gehst.',
+		writing: 'Deine Deutung wird geschrieben…',
+		strengths: 'Stärken',
+		watchOut: 'Worauf du achten solltest',
+		summary: 'In einem Absatz',
+		disclaimer: 'Ein Horoskop ist eine symbolische Sprache zum Nachdenken, kein festgeschriebenes Schicksal.',
+		keep: 'Diese Deutung wird nirgends gespeichert. Bewahre sie auf:',
+		copy: 'Text kopieren',
+		copied: 'Kopiert',
+		save: 'Als .txt speichern',
+		more: 'Eine andere Seite deines Horoskops lesen',
+		morePair: 'Eine andere Seite von euch beiden',
+		busy: 'Gerade gab es schon viele Deutungen. Schau etwas später wieder vorbei.',
+		unavailable: 'Die Deutungen machen gerade Pause. Versuch es später noch einmal.',
+		stopped: 'Die Deutung wurde zu früh abgebrochen.',
+		retry: 'Erneut versuchen',
+		orb: (orb: string) => `Orbis ${orb}`,
+		house: (n: number) => `Haus ${n}`
 	},
 	headings: {
 		chartData: 'Horoskopdaten',

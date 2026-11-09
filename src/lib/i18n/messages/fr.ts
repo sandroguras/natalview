@@ -188,7 +188,37 @@ const fr: Messages = {
 	deep: {
 		title: 'Lecture approfondie',
 		body: 'Bientôt disponible. Nous évaluons d’abord l’intérêt pour cette fonction. Rien n’a été débité.',
-		hint: 'En attendant, « Demander à ChatGPT » donne à votre IA tout ce qu’il lui faut pour une lecture complète.'
+		hint: 'En attendant, « Obtenir ma lecture » vous écrit gratuitement une lecture, ici même.'
+	},
+	/** The on-site reading: the button, the reading view and its messages. */
+	reading: {
+		get: 'Obtenir ma lecture',
+		open: 'Ouvrir ma lecture',
+		getPair: 'Obtenir la lecture de compatibilité',
+		openPair: 'Ouvrir la lecture de compatibilité',
+		sub: (topic: string) => `écrite ici, rien que pour vous : ${topic}`,
+		privacy: 'Votre thème (les positions des planètes, jamais votre nom) est envoyé à Claude d’Anthropic pour écrire la lecture. Il ne sert pas à l’entraînement, et nous ne gardons ni votre thème ni votre lecture.',
+		title: (topic: string) => `Votre lecture · ${topic}`,
+		titlePair: (topic: string) => `Votre compatibilité · ${topic}`,
+		close: 'Fermer',
+		notice: 'Nous ne gardons pas votre lecture. Si vous quittez ou rechargez cette page, elle disparaît : enregistrez-la avant de partir.',
+		writing: 'Rédaction de votre lecture…',
+		strengths: 'Points forts',
+		watchOut: 'Points de vigilance',
+		summary: 'En un paragraphe',
+		disclaimer: 'Un thème natal est un langage symbolique pour réfléchir, pas un destin tout tracé.',
+		keep: 'Cette lecture n’est enregistrée nulle part. Gardez-la :',
+		copy: 'Copier le texte',
+		copied: 'Copié',
+		save: 'Enregistrer en .txt',
+		more: 'Lire une autre facette de votre thème',
+		morePair: 'Une autre facette de votre duo',
+		busy: 'Beaucoup de lectures pour le moment. Revenez un peu plus tard.',
+		unavailable: 'Les lectures se reposent en ce moment. Réessayez plus tard.',
+		stopped: 'La lecture s’est arrêtée trop tôt.',
+		retry: 'Réessayer',
+		orb: (orb: string) => `orbe ${orb}`,
+		house: (n: number) => `maison ${n}`
 	},
 	headings: {
 		chartData: 'Données du thème',

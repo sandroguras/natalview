@@ -173,7 +173,37 @@ const es: Messages = {
 	deep: {
 		title: 'Lectura profunda',
 		body: 'Muy pronto. Estamos viendo si a la gente le interesa. No se te ha cobrado nada.',
-		hint: 'Mientras tanto, “Preguntar a ChatGPT” le da a tu propia IA todo lo que necesita para una lectura completa.'
+		hint: 'Mientras tanto, “Obtener mi lectura” te escribe gratis una lectura aquí mismo.'
+	},
+	/** The on-site reading: the button, the reading view and its messages. */
+	reading: {
+		get: 'Obtener mi lectura',
+		open: 'Abrir mi lectura',
+		getPair: 'Obtener la lectura de compatibilidad',
+		openPair: 'Abrir la lectura de compatibilidad',
+		sub: (topic: string) => `escrita aquí, solo para ti: ${topic}`,
+		privacy: 'Tu carta (las posiciones de los planetas, nunca tu nombre) se envía a Claude de Anthropic para escribir la lectura. No se usa para entrenar, y no guardamos ni tu carta ni tu lectura.',
+		title: (topic: string) => `Tu lectura · ${topic}`,
+		titlePair: (topic: string) => `Compatibilidad · ${topic}`,
+		close: 'Cerrar',
+		notice: 'No guardamos tu lectura. Si sales de esta página o la recargas, se pierde, así que guárdala antes de irte.',
+		writing: 'Escribiendo tu lectura…',
+		strengths: 'Fortalezas',
+		watchOut: 'A tener en cuenta',
+		summary: 'En un párrafo',
+		disclaimer: 'Una carta natal es un lenguaje simbólico para reflexionar, no un destino escrito.',
+		keep: 'Esta lectura no se guarda en ningún sitio. Consérvala:',
+		copy: 'Copiar texto',
+		copied: 'Copiado',
+		save: 'Guardar como .txt',
+		more: 'Lee otra faceta de tu carta',
+		morePair: 'Otra faceta de esta relación',
+		busy: 'Por ahora ya van muchas lecturas. Vuelve un poco más tarde.',
+		unavailable: 'Las lecturas están descansando ahora mismo. Inténtalo más tarde.',
+		stopped: 'La lectura se cortó antes de tiempo.',
+		retry: 'Intentar de nuevo',
+		orb: (orb: string) => `orbe ${orb}`,
+		house: (n: number) => `casa ${n}`
 	},
 	headings: {
 		chartData: 'Datos de la carta',
