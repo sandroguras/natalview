@@ -11,3 +11,5 @@ build/
 static/sweph/
 .vercel
 .env*
+# The template with empty values, so everyone knows which settings exist.
+!.env.example
