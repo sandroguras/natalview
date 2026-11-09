@@ -596,4 +596,9 @@
 	@media (max-width: 53.75em), (pointer: coarse) and (max-height: 32em) {
 		.top { padding-top: max(1rem, calc(env(safe-area-inset-top, 0px) + 0.75rem)); }
 	}
+	/* Phones held upright: never less than 2.5rem, whatever the inset says. On a real iPhone Safari drew the page under
+	   the status bar while reporting no inset, and the 1rem floor left the buttons under the Dynamic Island. */
+	@media (pointer: coarse) and (orientation: portrait) {
+		.top { padding-top: max(2.5rem, calc(env(safe-area-inset-top, 0px) + 0.75rem)); }
+	}
 </style>
