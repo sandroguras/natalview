@@ -41,7 +41,7 @@
 			return { label: id === 'asc' ? msg.result.rising : id === 'sun' ? msg.result.sun : msg.result.moon, sign: p.sign };
 		})
 	);
-	/** "10 March 1990, 09:15 · Kyiv, Kyiv City, Ukraine" for the shared-chart caption. */
+	/** "10 March 1990, 09:15 · Kyiv, Ukraine" for the shared-chart caption. */
 	const sharedLine = $derived.by(() => {
 		return `${dateEcho(meta.date, LOCALE_INFO[i18n.locale].intl)}${meta.time ? `, ${meta.time}` : ''} · ${meta.placeLabel}`;
 	});

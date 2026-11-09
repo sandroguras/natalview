@@ -49,6 +49,8 @@ export interface PlaceHit {
 	/** ISO code, for the country's name in the visitor's language. */
 	countryCode: string;
 	admin1: string;
+	/** Other spellings of the name, for telling whether the region only repeats it. */
+	alt: string[];
 	lat: number;
 	lon: number;
 	tz: string;
@@ -157,6 +159,7 @@ export function searchPlaces(index: PlaceIndex, query: string, limit = 8): Place
 		country: index.countries[row.country] ?? row.country,
 		countryCode: row.country,
 		admin1: row.admin1,
+		alt: row.alt,
 		lat: row.lat,
 		lon: row.lon,
 		tz: row.tz,
