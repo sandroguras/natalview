@@ -31,7 +31,7 @@ const de: Messages = {
 		lede: 'Dein genaues Horoskop: direkt hier lesen oder an deine eigene KI geben.',
 		pairTitleBefore: 'Zwei Himmel,',
 		pairTitleAccent: 'Seite an Seite.',
-		pairLede: 'Beide Horoskope und die Aspekte zwischen ihnen.'
+		pairLede: 'Du und jemand, der dir wichtig ist: Sieh, wo sich eure Horoskope begegnen.'
 	},
 	home: {
 		tabsLabel: 'Geburtshoroskop oder Kompatibilität',

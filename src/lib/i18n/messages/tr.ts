@@ -18,7 +18,7 @@ const tr: Messages = {
 		lede: 'Kesin doğum haritan: burada okumaya ya da kendi yapay zekâna vermeye hazır.',
 		pairTitleBefore: 'İki gökyüzü,',
 		pairTitleAccent: 'yan yana.',
-		pairLede: 'İki harita ve aralarındaki açılar.'
+		pairLede: 'Sen ve değer verdiğin biri: haritalarınızın nerede buluştuğunu gör.'
 	},
 	home: {
 		tabsLabel: 'Doğum haritası ya da uyum',

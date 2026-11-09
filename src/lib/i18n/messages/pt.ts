@@ -28,7 +28,7 @@ const pt: Messages = {
 		lede: 'Seu mapa exato, pronto para ler aqui ou levar para a sua própria IA.',
 		pairTitleBefore: 'Dois céus,',
 		pairTitleAccent: 'lado a lado.',
-		pairLede: 'Os dois mapas e os aspectos entre eles.'
+		pairLede: 'Você e alguém de quem você gosta: veja onde os dois mapas se encontram.'
 	},
 	home: {
 		tabsLabel: 'Mapa astral ou compatibilidade',

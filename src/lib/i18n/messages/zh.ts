@@ -15,7 +15,7 @@ const zh: Messages = {
 		lede: '你的精准星盘，可以在这里解读，也可以交给你自己的 AI。',
 		pairTitleBefore: '两片天空，',
 		pairTitleAccent: '并肩相映。',
-		pairLede: '两张星盘，以及它们之间的相位。'
+		pairLede: '你和你在乎的那个人：看看你们的星盘在哪里交汇。'
 	},
 	home: {
 		tabsLabel: '本命星盘或合盘',
