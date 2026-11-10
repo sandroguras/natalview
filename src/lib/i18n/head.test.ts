@@ -11,14 +11,14 @@ describe('headFor', () => {
 	it('links every language version, plus x-default at the root', () => {
 		const { alternates } = headFor('ru', en);
 		expect(alternates).toHaveLength(14);
-		expect(alternates).toContainEqual({ hreflang: 'en', href: 'https://project-webway.vercel.app/' });
-		expect(alternates).toContainEqual({ hreflang: 'ru', href: 'https://project-webway.vercel.app/ru/' });
-		expect(alternates).toContainEqual({ hreflang: 'pt-BR', href: 'https://project-webway.vercel.app/pt/' });
-		expect(alternates).toContainEqual({ hreflang: 'zh-Hans', href: 'https://project-webway.vercel.app/zh/' });
-		expect(alternates).toContainEqual({ hreflang: 'x-default', href: 'https://project-webway.vercel.app/' });
+		expect(alternates).toContainEqual({ hreflang: 'en', href: 'https://natalview.com/' });
+		expect(alternates).toContainEqual({ hreflang: 'ru', href: 'https://natalview.com/ru/' });
+		expect(alternates).toContainEqual({ hreflang: 'pt-BR', href: 'https://natalview.com/pt/' });
+		expect(alternates).toContainEqual({ hreflang: 'zh-Hans', href: 'https://natalview.com/zh/' });
+		expect(alternates).toContainEqual({ hreflang: 'x-default', href: 'https://natalview.com/' });
 	});
 	it('names the canonical address of the page itself', () => {
-		expect(headFor('ja', en).canonical).toBe('https://project-webway.vercel.app/ja/');
-		expect(headFor('en', en).canonical).toBe('https://project-webway.vercel.app/');
+		expect(headFor('ja', en).canonical).toBe('https://natalview.com/ja/');
+		expect(headFor('en', en).canonical).toBe('https://natalview.com/');
 	});
 });

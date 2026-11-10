@@ -35,11 +35,11 @@ describe('track', () => {
 describe('scrubUrl', () => {
 	it('drops the share-link fragment that carries birth data', async () => {
 		const { scrubUrl } = await import('./analytics');
-		expect(scrubUrl('https://project-webway.vercel.app/#eyJ2IjoxLCJkYXRlIjoi')).toBe('https://project-webway.vercel.app/');
+		expect(scrubUrl('https://natalview.com/#eyJ2IjoxLCJkYXRlIjoi')).toBe('https://natalview.com/');
 	});
 	it('keeps a URL without a fragment', async () => {
 		const { scrubUrl } = await import('./analytics');
-		expect(scrubUrl('https://project-webway.vercel.app/?ref=reddit')).toBe('https://project-webway.vercel.app/?ref=reddit');
+		expect(scrubUrl('https://natalview.com/?ref=reddit')).toBe('https://natalview.com/?ref=reddit');
 	});
 	it('scrubs the URL of every outgoing analytics event', async () => {
 		const { beforeSend } = await import('./analytics');

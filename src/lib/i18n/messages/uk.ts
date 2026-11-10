@@ -33,7 +33,7 @@ const inSign = (body: string, sign: string) =>
 
 const uk: Messages = {
 	head: {
-		title: 'Natal: точна натальна карта онлайн, безкоштовно й для ШІ',
+		title: 'NatalView: точна натальна карта онлайн, безкоштовно й для ШІ',
 		description: 'Твоя точна натальна карта безкоштовно й без реєстрації. Отримай безкоштовний розбір просто тут або завантаж карту для свого ШІ.'
 	},
 	hero: {
@@ -246,7 +246,7 @@ const uk: Messages = {
 		title: 'Натальна карта',
 		chartData: 'Дані карти',
 		timeUnknown: 'час невідомий',
-		footer: 'Розраховано за допомогою Swiss Ephemeris  ·  project-webway.vercel.app'
+		footer: 'Розраховано за допомогою Swiss Ephemeris  ·  natalview.com'
 	},
 	footer: {
 		source: 'Відкритий код (AGPL-3.0)',

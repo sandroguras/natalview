@@ -5,7 +5,7 @@ export const sameAsEnglish: string[] = ['pair.numbered'];
 
 const zh: Messages = {
 	head: {
-		title: 'Natal：免费精准的本命星盘，专为 AI 打造',
+		title: 'NatalView：免费精准的本命星盘，专为 AI 打造',
 		description: '免费、无需注册，精准排出你的本命星盘。在这里免费获取解读，也可以下载给你自己的 AI。'
 	},
 	hero: {
@@ -217,7 +217,7 @@ const zh: Messages = {
 		title: '本命星盘',
 		chartData: '星盘数据',
 		timeUnknown: '时间未知',
-		footer: '由 Swiss Ephemeris 计算  ·  project-webway.vercel.app'
+		footer: '由 Swiss Ephemeris 计算  ·  natalview.com'
 	},
 	footer: {
 		source: '开源（AGPL-3.0）',

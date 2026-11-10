@@ -21,7 +21,7 @@ const inSign = (sign: string) => IN_SIGN[sign] ?? `in ${sign}`;
 
 const de: Messages = {
 	head: {
-		title: 'Natal: dein genaues Geburtshoroskop, kostenlos und für KI gemacht',
+		title: 'NatalView: dein genaues Geburtshoroskop, kostenlos und für KI gemacht',
 		description: 'Dein genaues Geburtshoroskop, kostenlos und ohne Anmeldung. Hol dir hier eine kostenlose Deutung oder lade es für deine eigene KI herunter.'
 	},
 	hero: {
@@ -234,7 +234,7 @@ const de: Messages = {
 		title: 'Geburtshoroskop',
 		chartData: 'Horoskopdaten',
 		timeUnknown: 'Uhrzeit unbekannt',
-		footer: 'Berechnet mit Swiss Ephemeris  ·  project-webway.vercel.app'
+		footer: 'Berechnet mit Swiss Ephemeris  ·  natalview.com'
 	},
 	footer: {
 		source: 'Open Source (AGPL-3.0)',

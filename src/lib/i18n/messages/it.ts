@@ -14,7 +14,7 @@ export const sameAsEnglish: string[] = [
 
 const it: Messages = {
 	head: {
-		title: 'Natal: il tuo tema natale esatto, gratis e pensato per l’IA',
+		title: 'NatalView: il tuo tema natale esatto, gratis e pensato per l’IA',
 		description: 'Il tuo tema natale esatto, gratis e senza registrazione. Ricevi una lettura gratuita proprio qui o scaricalo per la tua IA.'
 	},
 	hero: {
@@ -228,7 +228,7 @@ const it: Messages = {
 		title: 'Tema natale',
 		chartData: 'Dati del tema',
 		timeUnknown: 'ora sconosciuta',
-		footer: 'Calcolato con Swiss Ephemeris  ·  project-webway.vercel.app'
+		footer: 'Calcolato con Swiss Ephemeris  ·  natalview.com'
 	},
 	footer: {
 		source: 'Open source (AGPL-3.0)',

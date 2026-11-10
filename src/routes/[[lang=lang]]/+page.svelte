@@ -553,7 +553,7 @@
 </script>
 
 <header class="top">
-	<div class="word"><b>Natal</b><span>.</span></div>
+	<div class="word"><b>Natal</b>View</div>
 	<div class="right"><span class="tag">{msg.header.tagline}</span><LanguageSwitcher /><ThemeToggle /></div>
 </header>
 

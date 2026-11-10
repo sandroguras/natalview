@@ -33,7 +33,7 @@ const count = (n: number, one: string, many: string) => `${n} ${n < 2 ? one : ma
 // French typography: no-break space ( ) before a colon and inside « », narrow no-break space ( ) before ? ! ;
 const fr: Messages = {
 	head: {
-		title: 'Natal : votre thème astral exact, gratuit et pensé pour l’IA',
+		title: 'NatalView : votre thème astral exact, gratuit et pensé pour l’IA',
 		description: 'Votre thème astral exact, gratuit et sans inscription. Recevez une lecture gratuite ici même, ou téléchargez-le pour votre propre IA.'
 	},
 	hero: {
@@ -245,7 +245,7 @@ const fr: Messages = {
 		title: 'Thème astral',
 		chartData: 'Données du thème',
 		timeUnknown: 'heure inconnue',
-		footer: 'Calculé avec Swiss Ephemeris  ·  project-webway.vercel.app'
+		footer: 'Calculé avec Swiss Ephemeris  ·  natalview.com'
 	},
 	footer: {
 		source: 'Logiciel libre (AGPL-3.0)',
