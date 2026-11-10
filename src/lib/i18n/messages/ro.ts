@@ -232,6 +232,8 @@ const ro: Messages = {
 		title: 'Hartă natală',
 		chartData: 'Datele hărții',
 		timeUnknown: 'oră necunoscută',
+		/** Small line above the site's address in the picture's top-right corner. */
+		generatedOn: 'Generat pe',
 		footer: 'Calculat cu Swiss Ephemeris  ·  natalview.com'
 	},
 	footer: {

@@ -120,6 +120,21 @@ export function text(x: number, y: number, body: string, attrs: string): string 
 	return `<text x="${x}" y="${y}" ${attrs}>${body}</text>`;
 }
 
+/** The site's address on every picture, styled like the page header: "natal" upright in the metal colour, "view" in italic, ".com" quieter. */
+export const WORDMARK_SIZE = 30;
+
+/**
+ * The top-right corner: a small "Generated on" line, then the address under it, right-aligned at `x`. The
+ * address's baseline is `y`, about level with the picture's title, and the small line sits just above it.
+ */
+export function wordmark(x: number, y: number, colors: ThemeColors, fonts: { SERIF: string; SANS: string }, label: string, size = WORDMARK_SIZE): string {
+	const c = (k: string) => colors[k] ?? '#888';
+	return (
+		text(x, y - Math.round(size * 0.95), esc(label), `font-family="${fonts.SANS}" font-size="${Math.round(size * 0.47)}" text-anchor="end" fill="${c('faint')}"`) +
+		text(x, y, `<tspan font-weight="500" fill="${c('metal')}">natal</tspan><tspan font-style="italic" fill="${c('ink')}">view</tspan><tspan fill="${c('dim')}">.com</tspan>`, `font-family="${fonts.SERIF}" font-size="${size}" text-anchor="end"`)
+	);
+}
+
 /**
  * A chart's table as on the page, for a picture: positions on the left, the aspect staircase continuing each
  * row, the elements and modes grid in the empty corner top right, under a title. Everything is scaled so the
@@ -260,6 +275,8 @@ export function buildChartSvg(
 		parts.push(text(end ? W - pad : pad, y, esc(fitText(body, max, s, serif)), `${attrs} font-size="${s}"${end ? ' text-anchor="end"' : ''}`));
 	};
 	line1(m.image.title, 50, 34, `font-family="${SERIF}" fill="${c('ink')}"`, true);
+	// The site's address in the empty top-right corner, "Generated on" above it; a little lower than the title so the small line keeps clear of the edge.
+	parts.push(wordmark(W - pad, 54, colors, { SERIF, SANS }, m.image.generatedOn));
 	if (!opts.hidden) {
 		line1(humanDate(meta, m, locale), 80, 16, `font-family="${SANS}" fill="${c('dim')}"`);
 		line1(meta.placeLabel, 102, 15, `font-family="${SANS}" fill="${c('dim')}"`);
@@ -309,6 +326,7 @@ export function buildInstagramSvg(
 	const mid = W / 2;
 
 	parts.push(text(mid, 66, esc(m.image.title), `font-family="${SERIF}" font-size="46" text-anchor="middle" fill="${c('ink')}"`));
+	parts.push(wordmark(W - 36, 66, colors, { SERIF, SANS }, m.image.generatedOn));
 	if (!opts.hidden) {
 		const birth = `${humanDate(meta, m, locale)}  ·  ${meta.placeLabel}`;
 		parts.push(text(mid, 102, esc(birth), `font-family="${SANS}" font-size="20" text-anchor="middle" fill="${c('dim')}"`));

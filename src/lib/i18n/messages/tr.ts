@@ -220,6 +220,8 @@ const tr: Messages = {
 		title: 'Doğum haritası',
 		chartData: 'Harita verileri',
 		timeUnknown: 'saat bilinmiyor',
+		/** Small line above the site's address in the picture's top-right corner. */
+		generatedOn: 'Oluşturulduğu yer',
 		footer: 'Swiss Ephemeris ile hesaplandı  ·  natalview.com'
 	},
 	footer: {

@@ -228,6 +228,8 @@ const it: Messages = {
 		title: 'Tema natale',
 		chartData: 'Dati del tema',
 		timeUnknown: 'ora sconosciuta',
+		/** Small line above the site's address in the picture's top-right corner. */
+		generatedOn: 'Generato su',
 		footer: 'Calcolato con Swiss Ephemeris  ·  natalview.com'
 	},
 	footer: {

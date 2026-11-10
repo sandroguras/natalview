@@ -246,6 +246,8 @@ const uk: Messages = {
 		title: 'Натальна карта',
 		chartData: 'Дані карти',
 		timeUnknown: 'час невідомий',
+		/** Small line above the site's address in the picture's top-right corner. */
+		generatedOn: 'Створено на',
 		footer: 'Розраховано за допомогою Swiss Ephemeris  ·  natalview.com'
 	},
 	footer: {

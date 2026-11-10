@@ -217,6 +217,8 @@ const zh: Messages = {
 		title: '本命星盘',
 		chartData: '星盘数据',
 		timeUnknown: '时间未知',
+		/** Small line above the site's address in the picture's top-right corner. */
+		generatedOn: '生成于',
 		footer: '由 Swiss Ephemeris 计算  ·  natalview.com'
 	},
 	footer: {

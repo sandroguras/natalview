@@ -230,6 +230,8 @@ const pt: Messages = {
 		title: 'Mapa astral',
 		chartData: 'Dados do mapa',
 		timeUnknown: 'hora desconhecida',
+		/** Small line above the site's address in the picture's top-right corner. */
+		generatedOn: 'Gerado em',
 		footer: 'Calculado com Swiss Ephemeris  ·  natalview.com'
 	},
 	footer: {

@@ -4,7 +4,7 @@
  * picture's light style. A tall sheet: it opens in full where it is shared, and an AI gets it all on one page.
  * Like the single picture, its header sits in the wheels' empty top-left corners: the title, the first person's
  * date, time and place and the settings over the left wheel, the second person's date, time and place over the
- * right wheel, in the middle of the sheet. The top-right corner stays free for the site's label.
+ * right wheel, in the middle of the sheet. The top-right corner holds the site's address, as on every picture.
  * (The owner chose to show both on 2026-11-08; the Instagram picture still carries no birth data.) No score.
  * Built as SVG strings like chartImage.ts, which also rasterises them.
  */
@@ -15,7 +15,10 @@ import type { Chart } from '$lib/astro/types';
 import type { Locale, Messages } from '$lib/i18n';
 import type { PairLabels } from '$lib/content/pair';
 import type { ExportMeta } from './aiText';
-import { INSTAGRAM_SIZE, IMAGE_WIDTH, chartTable, esc, fitText, fontStacks, humanDate, placeWheel, settingsParts, text, textWidth, type PictureOptions, type ThemeColors } from './chartImage';
+import { INSTAGRAM_SIZE, IMAGE_WIDTH, WORDMARK_SIZE, chartTable, esc, fitText, fontStacks, humanDate, placeWheel, settingsParts, text, textWidth, wordmark, type PictureOptions, type ThemeColors } from './chartImage';
+
+/** Room the wordmark takes in a page's top-right corner, kept free of the section title. */
+const WORDMARK_ROOM = Math.round(WORDMARK_SIZE * 7.5);
 
 /** The two people's quiet chip colours in the light picture; the ink (#1c1814) on either is far above 4.5:1. */
 export const PAIR_CHIP_A = '#f1dccb';
@@ -206,7 +209,7 @@ function pairSections(p: PairSheet) {
 
 		// The header in each wheel's empty top-left corner. Not the circles themselves but the axis degrees
 		// written just outside them (to about 52.5% of the size from the centre) limit each line; above the
-		// circles a line may run to the wheel's middle, and the top-right corner stays free for the site's label.
+		// circles a line may run to the wheel's middle, and the top-right corner holds the site's address.
 		// A line shrinks down to 13 px before it is cut with an ellipsis.
 		const R = wheel * 0.525;
 		const ringTop = wheelTop + wheel / 2 - R;
@@ -229,6 +232,7 @@ function pairSections(p: PairSheet) {
 			parts.push(text(start[who], y, esc(fitText(body, max, s, serif)), `${attrs} font-size="${s}"`));
 		};
 		corner(m.pair.imageTitle, 50, 34, `font-family="${SERIF}" fill="${c('ink')}"`, 'a', true);
+		parts.push(wordmark(W - pad, 54, colors, fonts, m.image.generatedOn));
 		/** A person's birth lines in their wheel's corner; none in incognito. */
 		const birth = (who: 'a' | 'b') => {
 			if (p.hidden) return;
@@ -254,7 +258,7 @@ function pairSections(p: PairSheet) {
 
 	/** The aspects between the charts, all of them, closest first, under their title (24 px above `top`). */
 	function between(parts: string[], top: number): number {
-		parts.push(text(pad, top - 24, esc(fitText(m.pair.crossTitle, W - pad * 2, 34, true)), `font-family="${SERIF}" font-size="34" fill="${c('ink')}"`));
+		parts.push(text(pad, top - 24, esc(fitText(m.pair.crossTitle, W - pad * 2 - WORDMARK_ROOM, 34, true)), `font-family="${SERIF}" font-size="34" fill="${c('ink')}"`));
 		const t = cross.length
 			? crossTable(cross, labels, { a: sunSign(a), b: sunSign(b) }, { x: pad, top, width: W - pad * 2, gap: 40 }, fonts, c, m)
 			: { markup: text(pad, top + 22, esc(fitText(m.pair.noContacts, W - pad * 2, 18)), `font-family="${SANS}" font-size="18" fill="${c('dim')}"`), bottom: top + 40 };
@@ -346,6 +350,8 @@ export function buildPairPages(
 	return draws.map((draw, i) => {
 		const parts: string[] = [];
 		const bottom = draw(parts);
+		// The first page has the address in its header; the others get it level with their section title.
+		if (i > 0) parts.push(wordmark(IMAGE_WIDTH - 20, 60, colors, fontStacks(locale), m.image.generatedOn));
 		return s.sheet(parts, s.footer(parts, bottom + 44, { page: `${i + 1} / ${draws.length}` }));
 	});
 }
@@ -370,6 +376,7 @@ export function buildPairInstagramSvg(
 	const mid = W / 2;
 
 	parts.push(text(mid, 66, esc(fitText(m.pair.imageTitle, W - 80, 46, true)), `font-family="${SERIF}" font-size="46" text-anchor="middle" fill="${c('ink')}"`));
+	parts.push(wordmark(W - 36, 66, colors, fonts, m.image.generatedOn));
 	parts.push(text(mid, 112, esc(fitText(labels.pair, W - 80, 34, true)), `font-family="${SERIF}" font-size="34" text-anchor="middle" fill="${c('dim')}"`));
 
 	const wheel = 480;

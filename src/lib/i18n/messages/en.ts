@@ -220,6 +220,8 @@ const en = {
 		title: 'Natal chart',
 		chartData: 'Chart data',
 		timeUnknown: 'time unknown',
+		/** Small line above the site's address in the picture's top-right corner. */
+		generatedOn: 'Generated on',
 		footer: 'Calculated with Swiss Ephemeris  ·  natalview.com'
 	},
 	footer: {

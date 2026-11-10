@@ -235,6 +235,8 @@ const ru: Messages = {
 		title: 'Натальная карта',
 		chartData: 'Данные карты',
 		timeUnknown: 'время неизвестно',
+		/** Small line above the site's address in the picture's top-right corner. */
+		generatedOn: 'Создано на',
 		footer: 'Рассчитано с помощью Swiss Ephemeris  ·  natalview.com'
 	},
 	footer: {

@@ -245,6 +245,8 @@ const fr: Messages = {
 		title: 'Thème astral',
 		chartData: 'Données du thème',
 		timeUnknown: 'heure inconnue',
+		/** Small line above the site's address in the picture's top-right corner. */
+		generatedOn: 'Généré sur',
 		footer: 'Calculé avec Swiss Ephemeris  ·  natalview.com'
 	},
 	footer: {
