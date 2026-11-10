@@ -21,4 +21,8 @@ describe('headFor', () => {
 		expect(headFor('ja', en).canonical).toBe('https://natalview.com/ja/');
 		expect(headFor('en', en).canonical).toBe('https://natalview.com/');
 	});
+	it('names the site NatalView for link previews, with the page language', () => {
+		expect(headFor('en', en).og).toEqual({ siteName: 'NatalView', locale: 'en_US' });
+		expect(headFor('pt', en).og.locale).toBe('pt_BR');
+	});
 });

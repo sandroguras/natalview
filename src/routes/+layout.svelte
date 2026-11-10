@@ -29,6 +29,13 @@
 	<meta name="description" content={head.description} />
 	<link rel="canonical" href={head.canonical} />
 	{#each head.alternates as a (a.hreflang)}<link rel="alternate" hreflang={a.hreflang} href={a.href} />{/each}
+	<meta property="og:site_name" content={head.og.siteName} />
+	<meta property="og:type" content="website" />
+	<meta property="og:title" content={head.title} />
+	<meta property="og:description" content={head.description} />
+	<meta property="og:url" content={head.canonical} />
+	<meta property="og:locale" content={head.og.locale} />
+	<meta name="twitter:card" content="summary" />
 </svelte:head>
 
 {#if sky && sky !== 'off'}<SkyBackground mode={sky} />{/if}
