@@ -5,7 +5,7 @@
 </script>
 
 <footer>
-	<a href="https://github.com/sandroguras/project-webway" rel="noopener">{m.footer.source}</a>
+	<a href="https://github.com/sandroguras/natalview" rel="noopener">{m.footer.source}</a>
 	<span>{m.footer.engine}</span>
 	<a href="https://www.geonames.org/" rel="noopener">{m.footer.places}</a>
 	<span>{m.footer.purpose}</span>
