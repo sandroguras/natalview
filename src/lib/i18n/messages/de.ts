@@ -234,6 +234,8 @@ const de: Messages = {
 		title: 'Geburtshoroskop',
 		chartData: 'Horoskopdaten',
 		timeUnknown: 'Uhrzeit unbekannt',
+		/** Small line above the site's address in the picture's top-right corner. */
+		generatedOn: 'Erstellt auf',
 		footer: 'Berechnet mit Swiss Ephemeris  ·  natalview.com'
 	},
 	footer: {

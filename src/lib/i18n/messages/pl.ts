@@ -233,6 +233,8 @@ const pl: Messages = {
 		title: 'Horoskop urodzeniowy',
 		chartData: 'Dane horoskopu',
 		timeUnknown: 'godzina nieznana',
+		/** Small line above the site's address in the picture's top-right corner. */
+		generatedOn: 'Wygenerowano na',
 		footer: 'Obliczono za pomocą Swiss Ephemeris  ·  natalview.com'
 	},
 	footer: {

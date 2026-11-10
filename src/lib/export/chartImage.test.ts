@@ -214,3 +214,24 @@ describe('header', () => {
 		expect(textWidth(cut, 15)).toBeLessThanOrEqual(200);
 	});
 });
+
+describe('top-right corner', () => {
+	const address = /<tspan[^>]*>natal<\/tspan><tspan[^>]*>view<\/tspan><tspan[^>]*>\.com<\/tspan>/;
+	it('says "Generated on" over natalview.com, right-aligned, on the tall and the 4:5 picture', () => {
+		for (const { svg, width } of [buildChartSvg(chart, meta, wheel, LIGHT_COLORS, en, 'en'), buildInstagramSvg(chart, meta, wheel, LIGHT_COLORS, en, 'en')]) {
+			expect(svg).toMatch(address);
+			const label = svg.match(/<text x="(\d+)" y="(\d+)"[^>]*text-anchor="end"[^>]*>Generated on<\/text><text x="(\d+)" y="(\d+)"/);
+			expect(label).not.toBeNull();
+			const [, lx, ly, ax, ay] = label!.map(Number);
+			expect(lx).toBe(ax);
+			expect(lx).toBeGreaterThan(width - 40);
+			expect(ly).toBeLessThan(ay);
+			expect(ly).toBeGreaterThan(20);
+		}
+	});
+	it('is translated, and kept in incognito', async () => {
+		const ru = (await import('$lib/i18n/messages/ru')).default;
+		expect(buildChartSvg(chart, meta, wheel, LIGHT_COLORS, ru, 'ru').svg).toContain('>Создано на</text>');
+		expect(buildChartSvg(chart, meta, wheel, LIGHT_COLORS, en, 'en', { hidden: true }).svg).toMatch(address);
+	});
+});

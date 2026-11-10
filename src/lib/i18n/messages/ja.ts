@@ -217,6 +217,8 @@ const ja: Messages = {
 		title: 'ホロスコープ',
 		chartData: 'チャートデータ',
 		timeUnknown: '時刻不明',
+		/** Small line above the site's address in the picture's top-right corner. */
+		generatedOn: '作成元',
 		footer: 'Swiss Ephemeris で計算  ·  natalview.com'
 	},
 	footer: {

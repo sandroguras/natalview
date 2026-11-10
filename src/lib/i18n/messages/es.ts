@@ -232,6 +232,8 @@ const es: Messages = {
 		title: 'Carta natal',
 		chartData: 'Datos de la carta',
 		timeUnknown: 'hora desconocida',
+		/** Small line above the site's address in the picture's top-right corner. */
+		generatedOn: 'Generado en',
 		footer: 'Calculado con Swiss Ephemeris  ·  natalview.com'
 	},
 	footer: {

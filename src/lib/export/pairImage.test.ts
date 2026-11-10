@@ -217,3 +217,19 @@ describe('pairImageFilename', () => {
 		expect(pairImageFilename('instagram')).toBe('natal-pair-instagram.png');
 	});
 });
+
+describe('top-right corner of the pair pictures', () => {
+	it('carries "Generated on" and natalview.com on the tall sheet, every shared page and the 4:5 picture', () => {
+		const { cross, labels } = build();
+		const metas = { a: fx.metaA, b: fx.metaB };
+		const all = [
+			buildPairSvg(fx.pairA, fx.pairB, metas, FIX_WHEEL, FIX_WHEEL, cross, labels, LIGHT_COLORS, en, 'en'),
+			...buildPairPages(fx.pairA, fx.pairB, metas, FIX_WHEEL, FIX_WHEEL, cross, labels, LIGHT_COLORS, en, 'en'),
+			buildPairInstagramSvg(fx.pairA, fx.pairB, FIX_WHEEL, FIX_WHEEL, cross, labels, LIGHT_COLORS, en, 'en')
+		];
+		for (const { svg } of all) {
+			expect(svg.match(/>Generated on<\/text>/g)).toHaveLength(1);
+			expect(svg).toMatch(/<tspan[^>]*>natal<\/tspan><tspan[^>]*>view<\/tspan><tspan[^>]*>\.com<\/tspan>/);
+		}
+	});
+});
