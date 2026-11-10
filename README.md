@@ -1,14 +1,14 @@
 # NatalView
 
-A free natal chart site: enter a birth date, time and place, get an accurate chart in seconds, then read it on the site, hand it to your own AI, or compare it with someone else's.
+A free natal chart site: enter a birth date, time and place, get an accurate chart in seconds, then get a free reading written right on the page, download the chart for your own AI, or compare it with someone else's.
 
 Live at https://natalview.com, in 13 languages.
 
 ## Principles
 
-- **Free, no signup.** Everything is calculated in the browser. Birth data is never sent to or stored on a server.
-- **Made for AI.** One click copies the chart plus a ready-made prompt for ChatGPT, Claude or any other chat.
-- **Accurate.** Swiss Ephemeris, checked in the tests against NASA JPL Horizons, Astronomy Engine and Astro.com charts.
+- **Free, no signup, no ads.**
+- **Private.** The chart is calculated in the browser. The birth date, time, place and name never leave it. A reading sends only the computed chart (planet positions, houses, aspects), and nothing is stored.
+- **Accurate.** Swiss Ephemeris, checked in the tests against NASA JPL Horizons, Astronomy Engine and Astro.com charts. AI chats often guess a Moon or Ascendant; here the AI only ever writes from exact positions.
 - **Open source.** AGPL-3.0, as Swiss Ephemeris requires.
 
 ## What the site does
@@ -21,12 +21,18 @@ Live at https://natalview.com, in 13 languages.
 - Births from 1800 to 2399, with historical time zones, daylight-saving gaps and overlaps.
 - Places from GeoNames (towns of 1,000+ people, with former names), or coordinates by hand.
 
-**For AI**
-- "Ask ChatGPT" copies the chart and a prompt with a chosen focus: personality, love, work or the year ahead.
-- The same text can be copied or downloaded as a `.txt` file. The prompt follows the page's language; the chart data stays in English.
+**Reading**
+- "Get my reading" writes a free reading on the page with Anthropic's Claude (Haiku), in the page's language, streamed as it's written.
+- Pick a focus: personality, love and relationships, work and purpose, or the year ahead.
+- The reading isn't saved anywhere: copy it or save it as a `.txt` before leaving the page.
+- Limited to a few readings per visitor in a short time, so the free tier stays free.
+
+**For your own AI**
+- Download "Text for AI": a `.txt` with the full chart and a ready-made prompt for ChatGPT, Claude or any other chat. The prompt follows the page's language; the chart data stays in English.
 
 **Compatibility**
 - Add a second person to see both wheels, the aspects between the two charts, a short summary and both people's tables.
+- A compatibility reading with its own focus: love and romance, friendship, or working together.
 
 **Sharing**
 - A link opens the same chart or pair. Birth data sits after the `#`, so it never reaches the server or analytics.
@@ -39,11 +45,10 @@ Live at https://natalview.com, in 13 languages.
 English, Russian, Ukrainian, Polish, Romanian, German, French, Italian, Spanish, Portuguese, Turkish, Chinese and Japanese. Each has its own address (`/ru/`, `/ja/` and so on). The translations have not yet been checked by native speakers.
 
 **Support**
-- A "Buy me a coffee" link in the footer and the Deep reading dialog: [buymeacoffee.com/sandroguras](https://buymeacoffee.com/sandroguras).
+- "Buy me a coffee" at the end of each reading, in the footer and in the Deep reading dialog: [buymeacoffee.com/sandroguras](https://buymeacoffee.com/sandroguras).
 
 **Not yet**
 - The "Deep reading, year ahead" button ($3) only measures interest: nothing is charged.
-- No custom domain yet.
 
 ## Privacy rules for this repository
 
@@ -59,8 +64,10 @@ npm install
 npm run dev        # http://localhost:5173
 npm test           # unit tests, including checks against JPL Horizons, Astronomy Engine and Astro.com
 npm run check      # type check
-npm run build      # static site in build/
+npm run build      # Vercel build: prerendered pages plus one function for readings
 ```
+
+Readings need `ANTHROPIC_API_KEY` in the environment (`.env` locally, project settings on Vercel). Without a key, `npm run dev` plays a canned sample reading instead, so the reading view can still be worked on. `READING_OFF=1` turns readings off and shows "Readings are resting right now".
 
 - `npm run build:places` rebuilds the city data in `static/data/places/` from GeoNames (downloads about 220 MB into `.cache/`). The result is committed. `npm run check:places` checks its size.
 - `scripts/fetch-horizons.mjs` refreshes the JPL Horizons test fixtures in `tests/fixtures/`.
@@ -75,7 +82,9 @@ Where things live in `src/lib/`:
 | `form/` | Birth data form and settings |
 | `wheel/`, `sky/` | The wheel and the background sky |
 | `table/` | Chart and pair data tables |
-| `result/` | The result page: actions, AI block, pair view |
+| `result/` | The result page: actions, reading button and view, pair view |
+| `reading/` | What a reading sends (computed chart only) and the client that streams it |
+| `server/reading/` | The one server route (`src/routes/api/reading/`): prompt, Claude call, checks on the output |
 | `export/`, `share/` | Pictures, text for AI, links and sharing |
 | `content/` | Short meanings of placements and the pair summary |
 | `i18n/` | Languages: `messages/<lang>.ts` and `content/texts/<lang>.json` |
@@ -88,7 +97,7 @@ Where things live in `src/lib/`:
 
 ## Docs
 
-- `docs/superpowers/specs/`: designs of each feature (first launch, languages, share pictures, compatibility).
+- `docs/superpowers/specs/`: designs of each feature (first launch, languages, share pictures, compatibility, home tabs, on-site reading).
 - `docs/superpowers/plans/`: the implementation plans that went with them.
 - `docs/backlog.md`: noted and postponed items (in Russian).
 - `docs/known-timezone-differences.md`: where our time zones differ from Astro.com and why.
