@@ -22,7 +22,7 @@ const inSign = (body: string, sign: string) => (IN_SIGN[sign] ? `${body} ${IN_SI
 
 const ru: Messages = {
 	head: {
-		title: 'Natal: точная натальная карта онлайн, бесплатно и для ИИ',
+		title: 'NatalView: точная натальная карта онлайн, бесплатно и для ИИ',
 		description: 'Твоя точная натальная карта бесплатно и без регистрации. Получи бесплатный разбор прямо здесь или скачай карту для своего ИИ.'
 	},
 	hero: {
@@ -235,7 +235,7 @@ const ru: Messages = {
 		title: 'Натальная карта',
 		chartData: 'Данные карты',
 		timeUnknown: 'время неизвестно',
-		footer: 'Рассчитано с помощью Swiss Ephemeris  ·  project-webway.vercel.app'
+		footer: 'Рассчитано с помощью Swiss Ephemeris  ·  natalview.com'
 	},
 	footer: {
 		source: 'Открытый код (AGPL-3.0)',

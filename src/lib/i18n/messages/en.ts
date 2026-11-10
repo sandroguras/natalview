@@ -3,7 +3,7 @@
 
 const en = {
 	head: {
-		title: 'Natal: your exact birth chart, free and made for AI',
+		title: 'NatalView: your exact birth chart, free and made for AI',
 		description: 'Your exact natal chart, free and without signup. Get a free reading right here, or download it for your own AI.'
 	},
 	hero: {
@@ -220,7 +220,7 @@ const en = {
 		title: 'Natal chart',
 		chartData: 'Chart data',
 		timeUnknown: 'time unknown',
-		footer: 'Calculated with Swiss Ephemeris  ·  project-webway.vercel.app'
+		footer: 'Calculated with Swiss Ephemeris  ·  natalview.com'
 	},
 	footer: {
 		source: 'Open source (AGPL-3.0)',

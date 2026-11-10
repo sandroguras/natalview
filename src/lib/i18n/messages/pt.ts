@@ -18,7 +18,7 @@ const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : 
 
 const pt: Messages = {
 	head: {
-		title: 'Natal: seu mapa astral exato, grátis e feito para IA',
+		title: 'NatalView: seu mapa astral exato, grátis e feito para IA',
 		description: 'Seu mapa astral exato, grátis e sem cadastro. Receba uma leitura grátis aqui mesmo ou baixe para a sua própria IA.'
 	},
 	hero: {
@@ -230,7 +230,7 @@ const pt: Messages = {
 		title: 'Mapa astral',
 		chartData: 'Dados do mapa',
 		timeUnknown: 'hora desconhecida',
-		footer: 'Calculado com Swiss Ephemeris  ·  project-webway.vercel.app'
+		footer: 'Calculado com Swiss Ephemeris  ·  natalview.com'
 	},
 	footer: {
 		source: 'Código aberto (AGPL-3.0)',

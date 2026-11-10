@@ -5,7 +5,7 @@ export const sameAsEnglish: string[] = ['pair.numbered'];
 
 const ja: Messages = {
 	head: {
-		title: 'Natal：無料で正確なホロスコープ（ネイタルチャート）、AIにそのまま渡せる',
+		title: 'NatalView：無料で正確なホロスコープ（ネイタルチャート）、AIにそのまま渡せる',
 		description: '登録不要・無料で、あなたの正確なホロスコープ（ネイタルチャート）を作成。ここで無料のリーディングを受け取ることも、ダウンロードしてあなたのAIに渡すこともできます。'
 	},
 	hero: {
@@ -217,7 +217,7 @@ const ja: Messages = {
 		title: 'ホロスコープ',
 		chartData: 'チャートデータ',
 		timeUnknown: '時刻不明',
-		footer: 'Swiss Ephemeris で計算  ·  project-webway.vercel.app'
+		footer: 'Swiss Ephemeris で計算  ·  natalview.com'
 	},
 	footer: {
 		source: 'オープンソース（AGPL-3.0）',

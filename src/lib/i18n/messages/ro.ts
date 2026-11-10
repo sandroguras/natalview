@@ -18,7 +18,7 @@ const CONJUNCTIONS: Record<string, string> = { one: 'conjuncție', few: 'conjunc
 
 const ro: Messages = {
 	head: {
-		title: 'Natal: harta ta natală exactă, gratuită și gata pentru AI',
+		title: 'NatalView: harta ta natală exactă, gratuită și gata pentru AI',
 		description: 'Harta ta natală exactă, gratuit și fără cont. Primește o interpretare gratuită chiar aici sau descarc-o pentru asistentul tău AI.'
 	},
 	hero: {
@@ -232,7 +232,7 @@ const ro: Messages = {
 		title: 'Hartă natală',
 		chartData: 'Datele hărții',
 		timeUnknown: 'oră necunoscută',
-		footer: 'Calculat cu Swiss Ephemeris  ·  project-webway.vercel.app'
+		footer: 'Calculat cu Swiss Ephemeris  ·  natalview.com'
 	},
 	footer: {
 		source: 'Cod deschis (AGPL-3.0)',

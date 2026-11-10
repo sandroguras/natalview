@@ -18,7 +18,7 @@ export const sameAsEnglish: string[] = [
 
 const es: Messages = {
 	head: {
-		title: 'Natal: tu carta natal exacta, gratis y hecha para la IA',
+		title: 'NatalView: tu carta natal exacta, gratis y hecha para la IA',
 		description: 'Tu carta natal exacta, gratis y sin registro. Recibe una lectura gratuita aquí mismo o descárgala para tu propia IA.'
 	},
 	hero: {
@@ -232,7 +232,7 @@ const es: Messages = {
 		title: 'Carta natal',
 		chartData: 'Datos de la carta',
 		timeUnknown: 'hora desconocida',
-		footer: 'Calculado con Swiss Ephemeris  ·  project-webway.vercel.app'
+		footer: 'Calculado con Swiss Ephemeris  ·  natalview.com'
 	},
 	footer: {
 		source: 'Código abierto (AGPL-3.0)',

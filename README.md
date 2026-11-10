@@ -1,8 +1,8 @@
-# Natal
+# NatalView
 
 A free natal chart site: enter a birth date, time and place, get an accurate chart in seconds, then read it on the site, hand it to your own AI, or compare it with someone else's.
 
-Live at https://project-webway.vercel.app, in 13 languages.
+Live at https://natalview.com, in 13 languages.
 
 ## Principles
 

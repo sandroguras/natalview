@@ -8,7 +8,7 @@ export const sameAsEnglish: string[] = ['pair.numbered', 'pair.orb', 'reading.or
 
 const tr: Messages = {
 	head: {
-		title: 'Natal: kesin doğum haritan, ücretsiz ve yapay zekâ için hazır',
+		title: 'NatalView: kesin doğum haritan, ücretsiz ve yapay zekâ için hazır',
 		description: 'Kesin doğum haritan, ücretsiz ve üyelik gerektirmeden. Ücretsiz yorumunu burada al ya da kendi yapay zekân için indir.'
 	},
 	hero: {
@@ -220,7 +220,7 @@ const tr: Messages = {
 		title: 'Doğum haritası',
 		chartData: 'Harita verileri',
 		timeUnknown: 'saat bilinmiyor',
-		footer: 'Swiss Ephemeris ile hesaplandı  ·  project-webway.vercel.app'
+		footer: 'Swiss Ephemeris ile hesaplandı  ·  natalview.com'
 	},
 	footer: {
 		source: 'Açık kaynak (AGPL-3.0)',
