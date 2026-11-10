@@ -40,28 +40,6 @@
 			"has": [
 				{
 					"type": "host",
-					"value": "natalvibe.com"
-				}
-			],
-			"destination": "https://natalview.com/:path*",
-			"permanent": true
-		},
-		{
-			"source": "/:path*",
-			"has": [
-				{
-					"type": "host",
-					"value": "www.natalvibe.com"
-				}
-			],
-			"destination": "https://natalview.com/:path*",
-			"permanent": true
-		},
-		{
-			"source": "/:path*",
-			"has": [
-				{
-					"type": "host",
 					"value": "project-webway.vercel.app"
 				}
 			],
