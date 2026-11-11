@@ -173,10 +173,16 @@ export const SOUTH_TRACES: Trace[] = [
 	{ points: [[300, 150], [225, 150]], phase: 'short', turns: false }
 ];
 
-/** The laser's sweep along the frame (nothing is redrawn, only a glow left behind): both ways from the top middle to the bottom middle. */
+/**
+ * The outer frame: 3.5 u outside the square, so every house line ends on the inner frame (the square's own edge)
+ * and none runs through it.
+ */
+export const FRAME_OUT = 3.5;
+
+/** The laser's sweep along the outer frame (nothing is redrawn, only a glow left behind): both ways from the top middle to the bottom middle. */
 export const FRAME_SWEEP: [number, number][][] = [
-	[[150, 0], [0, 0], [0, 300], [150, 300]],
-	[[150, 0], [300, 0], [300, 300], [150, 300]]
+	[[150, -FRAME_OUT], [-FRAME_OUT, -FRAME_OUT], [-FRAME_OUT, 300 + FRAME_OUT], [150, 300 + FRAME_OUT]],
+	[[150, -FRAME_OUT], [300 + FRAME_OUT, -FRAME_OUT], [300 + FRAME_OUT, 300 + FRAME_OUT], [150, 300 + FRAME_OUT]]
 ];
 
 const sameXY = (a: [number, number], b: [number, number]) => a[0] === b[0] && a[1] === b[1];

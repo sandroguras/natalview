@@ -183,11 +183,13 @@ describe('traces', () => {
 		expect(SOUTH_TRACES.every((t) => !t.turns)).toBe(true);
 	});
 
-	it('sweeps the frame both ways from the top middle to the bottom middle', () => {
+	it('sweeps the outer frame both ways from the top middle to the bottom middle', () => {
 		expect(FRAME_SWEEP).toHaveLength(2);
 		for (const s of FRAME_SWEEP) {
-			expect(s[0]).toEqual([150, 0]);
-			expect(s.at(-1)).toEqual([150, 300]);
+			expect(s[0]).toEqual([150, -3.5]);
+			expect(s.at(-1)).toEqual([150, 303.5]);
+			// Every corner on the outer frame, 3.5 u outside the square.
+			for (const [x, y] of s) expect(x === -3.5 || x === 303.5 || y === -3.5 || y === 303.5).toBe(true);
 		}
 	});
 });

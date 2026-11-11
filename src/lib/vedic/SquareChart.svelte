@@ -247,7 +247,7 @@
 <!-- svelte-ignore a11y_no_noninteractive_tabindex (tabindex is 0 only while role is "button") -->
 <svg
 	class="chart"
-	viewBox="-4 -4 308 308"
+	viewBox="-8 -8 316 316"
 	role={building ? 'button' : 'img'}
 	tabindex={building ? 0 : waiting ? undefined : -1}
 	aria-label={building ? msg.vedic.skipLabel : label}
@@ -276,8 +276,8 @@
 	{/if}
 	{#if north}
 		{#if first !== null}<polygon class="tint" points={NORTH_HOUSES[0].poly.map((p) => p.join(',')).join(' ')} opacity={complete ? undefined : markE.toFixed(3)} />{/if}
-		<rect class="frame" x="0" y="0" width="300" height="300" />
-		<rect class="frame2" x="3.5" y="3.5" width="293" height="293" />
+		<rect class="frame" x="-3.5" y="-3.5" width="307" height="307" />
+		<rect class="frame2" x="0" y="0" width="300" height="300" />
 		{#if complete}
 			<path class="line" stroke-width={LINE_STROKE} d={pathOf(NORTH_TRACES)} />
 		{:else}
@@ -301,8 +301,8 @@
 		{/each}
 	{:else}
 		{#if first !== null}<rect class="tint" x={SOUTH_CELLS[first][0] * 75} y={SOUTH_CELLS[first][1] * 75} width="75" height="75" opacity={complete ? undefined : markE.toFixed(3)} />{/if}
-		<rect class="frame" x="0" y="0" width="300" height="300" />
-		<rect class="frame2" x="3.5" y="3.5" width="293" height="293" />
+		<rect class="frame" x="-3.5" y="-3.5" width="307" height="307" />
+		<rect class="frame2" x="0" y="0" width="300" height="300" />
 		{#if complete}
 			<path class="line" stroke-width={LINE_STROKE} d={pathOf(SOUTH_TRACES)} />
 		{:else}
@@ -335,15 +335,19 @@
 </svg>
 
 <style>
-	/* Visible overflow: the laser's glow along the frame may reach a little past the drawing. */
-	.chart { display: block; width: 100%; height: auto; overflow: visible; }
+	/*
+	 * Visible overflow: the laser's glow along the frame may reach a little past the drawing. The picture is 316 u
+	 * wide (the outer frame sits outside the square) but keeps the size it had at 308 u: it is that much wider than
+	 * its cell, the extra hanging 4 u over each edge, so a unit is as large on the page as before.
+	 */
+	.chart { display: block; width: calc(100% * 316 / 308); height: auto; margin: calc(-100% * 4 / 308); overflow: visible; }
 	.clickable { cursor: pointer; }
 	/* No box after a mouse click; keyboard users get a thin ring instead, as on the wheel. */
 	.chart:focus { outline: none; }
 	.chart:focus-visible { outline: 1.5px solid var(--metal); outline-offset: 0.375rem; }
 	/* Every text has a halo of the page colour, so lines pass under it (the wheel's 6 u halo at this scale). */
 	text { font-family: var(--mono); paint-order: stroke; stroke: var(--bg); stroke-width: 2.5px; stroke-linejoin: round; }
-	/* The wheel's double rim in square form: a gold rule and a fainter hairline inside it. */
+	/* The wheel's double rim in square form: a gold rule and a fainter hairline inside it, on which the house lines end. */
 	.frame { stroke: var(--metal); fill: none; stroke-width: 1; }
 	.frame2 { stroke: var(--metal); fill: none; stroke-width: 0.5; opacity: 0.6; }
 	.corner { stroke: var(--metal); }
