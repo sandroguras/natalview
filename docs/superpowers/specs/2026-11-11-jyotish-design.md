@@ -73,7 +73,7 @@ One row per graha and the lagna. Columns: name, sign, degree, house, nakshatra, 
 
 Jyotish leans on the birth time more than the Western chart does. The lagna changes sign about every two hours and the navamsa lagna about every 13 minutes. The dasha dates follow the Moon's exact place inside its nakshatra: each hour of error in the birth time moves every date in the timeline by 3 to 10 months, depending on the nakshatra. The place matters for the lagna and for the time zone; the grahas, nakshatras and dashas depend only on the moment.
 
-The form still allows "time unknown", as today, and the page then shows only what is true for the whole day (my call; open question 5):
+The form still allows "time unknown", as today, and the page then shows only what is true for the whole day (owner, 2026-11-11, on my recommendation):
 
 - **Grahas by sign**, as today, with the Moon marked uncertain on a day it changes sign.
 - **The chart is drawn from the Moon's sign** as the first house when the Moon stays in one sign all that day (a bit more than half of all days). This is Chandra lagna, a traditional way to read a chart beside the lagna, and the page labels it so. On a day the Moon changes sign: signs only, no houses.
@@ -84,7 +84,7 @@ The form still allows "time unknown", as today, and the page then shows only wha
 ### The reading
 
 - The request gets a marker for the tradition, and the prompt gets a Jyotish variant: sidereal signs, Whole Sign houses, nakshatras, the lagna lord, the current dasha, sign-based aspects. Same structure of the answer as today (sections, basis, summary), same languages, same rules about tone and gender.
-- **What the reading is told about the dashas** (my call; open question 6): the lords of the current mahadasha and antardasha, and the time left in each, rounded (years for the mahadasha, months for the antardasha). No dates. The page itself shows the exact dates, which the browser has worked out, next to the reading.
+- **What the reading is told about the dashas** (owner, 2026-11-11, on my recommendation): the lords of the current mahadasha and antardasha, and the time left in each, rounded (years for the mahadasha, months for the antardasha). No dates. The page itself shows the exact dates, which the browser has worked out, next to the reading.
   - Why not the dates: the README promises that the birth date, time and place never leave the browser. Dasha dates are not the birth date, but they are counted straight from the birth moment, so they stay in the browser as well. A model can also misquote or miscount a date; the page cannot.
   - What this does not claim: the request already carries the positions at full precision, and someone with an ephemeris could work the birth moment back from those. That is true today and the dashas change nothing about it.
 - Cost: readings are paid from a fixed monthly budget; a second mode means more readings. The existing rate limit applies unchanged.
@@ -130,10 +130,8 @@ All of this is standard and public; the builder should confirm each rule against
 2. **North Indian or South Indian chart as the default?** Both will be in the mockups.
 3. **Names.** Sanskrit (Surya, Chandra, Mangala …), the familiar ones (Sun, Moon, Mars …), or the familiar ones with Sanskrit next to them? My call: familiar first, Sanskrit beside it, nakshatras always by their Sanskrit names.
 4. **Reading only, or short static texts too?** For example a few lines per nakshatra of the Moon. My call: reading only at first.
-5. **Unknown birth time:** the behaviour described above (chart from the Moon's sign, both nakshatras, no dasha and no D9), or something else?
-6. **Dashas in the reading:** lords and rounded time left (my call), or exact dates?
 
-Answered: when to build (now; see "Why").
+Answered: when to build (now; see "Why"); unknown birth time (see "Unknown birth time"); what the reading is told about the dashas (see "The reading").
 
 ## Left to the builder
 
