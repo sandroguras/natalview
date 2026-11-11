@@ -126,11 +126,12 @@ export const WORDMARK_SIZE = 30;
 /**
  * The top-right corner: a small "Generated on" line, then the address under it, right-aligned at `x`. The
  * address's baseline is `y`, about level with the picture's title, and the small line sits just above it.
+ * An empty label leaves the small line out (the fingerprint shows the address alone).
  */
 export function wordmark(x: number, y: number, colors: ThemeColors, fonts: { SERIF: string; SANS: string }, label: string, size = WORDMARK_SIZE): string {
 	const c = (k: string) => colors[k] ?? '#888';
 	return (
-		text(x, y - Math.round(size * 0.95), esc(label), `font-family="${fonts.SANS}" font-size="${Math.round(size * 0.47)}" text-anchor="end" fill="${c('faint')}"`) +
+		(label ? text(x, y - Math.round(size * 0.95), esc(label), `font-family="${fonts.SANS}" font-size="${Math.round(size * 0.47)}" text-anchor="end" fill="${c('faint')}"`) : '') +
 		text(x, y, `<tspan font-weight="500" fill="${c('metal')}">natal</tspan><tspan font-style="italic" fill="${c('ink')}">view</tspan><tspan fill="${c('dim')}">.com</tspan>`, `font-family="${fonts.SERIF}" font-size="${size}" text-anchor="end"`)
 	);
 }
