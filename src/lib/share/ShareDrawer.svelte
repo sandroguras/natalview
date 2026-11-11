@@ -21,7 +21,7 @@
 	 * what they show changes, which makes new pictures while the drawer is open.
 	 */
 	let {
-		id, place, buildPictures, link, nativeTitle, privacy, warn = false, event = 'share_image', onclosed
+		id, place, buildPictures, link, nativeTitle, privacy, warn = false, event = 'share_image', mode, onclosed
 	}: {
 		id: string;
 		place: 'top' | 'bottom';
@@ -34,6 +34,8 @@
 		warn?: boolean;
 		/** The analytics event for a shared picture. */
 		event?: 'share_image' | 'share_pair';
+		/** Tells another page's chart apart in the events (the Vedic one); none for the Western chart and the pair. */
+		mode?: 'vedic';
 		/** Once the closing animation has ended. */
 		onclosed?: () => void;
 	} = $props();
@@ -95,7 +97,7 @@
 		noteTimer = setTimeout(() => (note = ''), 4000);
 	}
 
-	const shareProps = (network: string) => ({ network, format, place, incognito: incognito.on ? 'yes' : 'no' });
+	const shareProps = (network: string) => ({ network, format, place, incognito: incognito.on ? 'yes' : 'no', ...(mode ? { mode } : {}) });
 
 	/*
 	 * The share buttons are synchronous on purpose, with the pictures prepared beforehand: browsers (iPhone Safari
@@ -171,7 +173,7 @@
 			clearTimeout(linkTimer);
 			linkTimer = setTimeout(() => (copiedLink = false), 2200);
 		}
-		track('share_link', { place });
+		track('share_link', mode ? { place, mode } : { place });
 	}
 </script>
 
