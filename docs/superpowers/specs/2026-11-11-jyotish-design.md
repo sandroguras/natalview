@@ -1,6 +1,6 @@
 # Vedic chart (Jyotish)
 
-Status: design, 2026-11-11. Decisions the owner took are marked "owner"; where the owner followed my recommendation it says so. Everything marked "my call" is mine, with the reason, and can be overruled. The list of my calls the owner has not looked at closely is near the end.
+Status: design, 2026-11-11. Decisions the owner took are marked "owner"; where the owner followed my recommendation it says so. Everything marked "my call" is mine, with the reason, and can be overruled. The list of my calls the owner has not looked at closely is near the end. A reviewer has read this as the builder would (2026-11-11); what that turned up is worked in, and the one question that is the owner's is marked "open".
 
 A note on words: "Vedic astrology" and "Jyotish" are two names for the same system. This document says "Vedic" for the page and the mode, and uses the Sanskrit terms (graha, lagna, nakshatra, dasha) for the things themselves.
 
@@ -73,7 +73,7 @@ The page gets what the home page has for search engines and link previews: title
 
 My calls:
 
-- The switch on the home screen gets a third entry, "Vedic chart", after "Natal chart" and "Compatibility". It is a link to `/vedic`, not an in-page tab. The Vedic page shows the same switch with "Vedic chart" selected; its other two entries lead back to `/` and `/#compatibility`.
+- **Open, for the owner:** how the home screen leads to the Vedic page. A third entry in today's switch (`src/lib/form/HomeTabs.svelte`) does not fit on a phone: at 375 px three equal pills leave about 70 px a label, and "Compatibility", "Натальная карта" and "Geburtshoroskop" would be cut. The choices are a quiet link outside the switch (my recommendation: the Western page keeps its first screen as it is), a second row, or shorter labels in 13 languages. Mockups go to the owner. Whatever is chosen, the Vedic page gets the matching way back to `/`.
 - What was typed carries over both ways, so a visitor who filled in the form and then tries the other page does not type it again. The language switch already carries the form (`src/lib/form/draft.ts`); the same idea serves here, and nothing about the person goes into the address or to the server.
 - The language switch on the Vedic page stays on the Vedic page.
 
@@ -107,7 +107,7 @@ Names (owner, on my recommendation):
 
 ### Dasha
 
-- First the block "your period now": the current mahadasha and antardasha, and the date each ends. In the mockup: "Ketu period, Sun sub-period", with "Ketu until Aug 2031 · Sun until Feb 2027" under it. The page's words for mahadasha and antardasha are plain ones ("period", "sub-period") with the Sanskrit term available beside them. (my call)
+- First the block "your period now": the current mahadasha and antardasha, and the date each ends. For example: "Ketu period, Moon sub-period", with "Ketu until Aug 2031 · Moon until Feb 2027" under it. (The mockup showed the Sun there, which does not add up; do not copy its figures.) The page's words for mahadasha and antardasha are plain ones ("period", "sub-period") with the Sanskrit term available beside them. (my call)
 - Then the mahadashas as a timeline: the periods from birth through the 120-year cycle, each with its start year, the current one marked. The antardashas of the current mahadasha open on tap.
 - "Now" is the visitor's own clock, worked out in the browser.
 - Exact layout is for the builder; the owner checks it on a preview.
@@ -116,14 +116,15 @@ Names (owner, on my recommendation):
 
 Jyotish leans on the birth time more than the Western chart does. The lagna changes sign about every two hours and the navamsa lagna about every 13 minutes. The dasha dates follow the Moon's exact place inside its nakshatra: each hour of error in the birth time moves every date in the timeline by 3 to 10 months, depending on the nakshatra. The place matters for the lagna and for the time zone; the grahas, nakshatras and dashas depend only on the moment.
 
-The form still allows "time unknown", as today, and the page then shows only what is true for the whole day (owner, on my recommendation):
+What the site does today with an unknown time: it casts the chart for 12:00 local time (`src/lib/time/resolve.ts`), shows every position with its degrees, drops the houses, and flags the Moon on every such chart ("may be off by up to 7°"). It does not look at the rest of the day. So the rules below are new calculation and new display, for the Vedic page only: the builder works out the positions at the start and the end of the local calendar day at the birth place and compares them.
 
-- **Grahas by sign**, as today, with the Moon marked uncertain on a day it changes sign.
-- **The chart is drawn from the Moon's sign** as the first house when the Moon stays in one sign all that day (a bit more than half of all days). This is Chandra lagna, a traditional way to read a chart beside the lagna, and the page labels it so. On a day the Moon changes sign: signs only, no houses. The South Indian style needs no first house and draws as usual without a marked box; the North Indian style cannot be drawn without one, so on such a day the page shows the South Indian chart and says why. (the last sentence is my call)
-- **The Moon's nakshatra:** a day almost always spans two; both are shown ("Rohini or Mrigashira, depending on the time"). The same goes for any other graha whose nakshatra or pada changes that day; padas are left out where they are not certain. (my call)
+The form still allows "time unknown", and the page then says nothing as certain that is not true for the whole day (owner, on my recommendation):
+
+- **Signs:** a graha that is in one sign all day is shown in it. One that changes sign that day (the Moon on a bit under half of all days, the others rarely) is shown with both signs and marked uncertain; the chart draws it in its noon sign with the same mark. Degrees are the noon ones and are marked approximate, as the Western page treats them. (the detail is my call)
+- **The chart is drawn from the Moon's sign** as the first house when the Moon stays in one sign all that day. This is Chandra lagna, a traditional way to read a chart beside the lagna, and the page labels it so. On a day the Moon changes sign: signs only, no houses. The South Indian style needs no first house and draws as usual without a marked box; the North Indian style cannot be drawn without one, so on such a day the page shows the South Indian chart and says why. (the last sentence is my call)
+- **Nakshatras:** the Moon's is shown as every nakshatra it touches that day: usually two, on a slow day one, on a fast day three ("Rohini or Mrigashira, depending on the time"). The same goes for any other graha whose nakshatra changes that day. Padas are shown only where they are the same all day. (my call)
 - **No dasha block or timeline and no D9.** One line says why and invites the visitor to add the birth time. An approximate timeline is not offered: with a day of uncertainty it can be wrong by the whole length of the first period, 6 to 20 years.
-- The "day" is the local calendar day at the birth place, as the site treats an unknown time today.
-- The reading is told the same: houses from the Moon only when the chart is drawn so and named as such, no lagna, no dasha.
+- The reading is told the same: houses from the Moon only when the chart is drawn so and named as such, no lagna, no dasha, and the signs and nakshatras that are uncertain named as uncertain.
 
 ### The reading
 
@@ -155,7 +156,7 @@ All of this is standard and public; the builder should confirm each rule against
 - **Navamsa:** each sign divided into nine parts of 3°20′; the navamsa sign is the count of 3°20′ parts from 0° Aries, taken modulo 12. Houses in D9 are Whole Sign from the navamsa lagna.
 - **Vimshottari dasha:** 120 years in the order Ketu 7, Venus 20, Sun 6, Moon 10, Mars 7, Rahu 18, Jupiter 16, Saturn 19, Mercury 17. The first lord is the lord of the Moon's nakshatra (the same order, repeated three times from Ashwini); the part of that first period already passed at birth equals the part of the nakshatra the Moon has already crossed. Antardashas divide each mahadasha in the same order and proportions, starting with the mahadasha's own lord.
 - **Year length for dasha dates:** programs differ (365.25 days, the tropical year, 360 days). The builder settles it by matching the reference software and writes the choice down.
-- **Aspects (graha drishti):** by sign, not by orb. Every graha looks at the seventh sign from its own; Mars also at the fourth and eighth, Jupiter at the fifth and ninth, Saturn at the third and tenth. They are worked out for the reading; the page does not draw or list them in the first version. (my call: the square chart has no place for aspect lines, and a list means little to a newcomer)
+- **Aspects (graha drishti):** by sign, not by orb. Each of the seven visible grahas looks at the seventh sign from its own; Mars also at the fourth and eighth, Jupiter at the fifth and ninth, Saturn at the third and tenth. Rahu and Ketu are given no aspects: sources disagree about them, and counted like the others they would always aspect each other. (my call) They are worked out for the reading; the page does not draw or list them in the first version. (my call: the square chart has no place for aspect lines, and a list means little to a newcomer)
 
 ## Languages
 
@@ -166,9 +167,9 @@ All of this is standard and public; the builder should confirm each rule against
 
 ## Tests
 
-- Unit tests for the pure parts: nakshatra and pada from a longitude (including the borders), the navamsa sign, the dasha sequence, balance at birth and the antardashas, the rounding of "time left", Ketu, sign-based aspects, the unknown-time rules (one sign or two, one nakshatra or two), a Vedic address opening in Vedic mode, the redirect.
-- **Reference charts:** a handful of charts compared with established Jyotish software (candidates: Jagannatha Hora, Astro-Seek's Vedic chart), in the style of `tests/reference/`: graha longitudes, lagna, nakshatras and padas, D9 signs, the first dasha lord and the dasha dates. Differences that are a matter of convention (node type, year length, small differences between programs' Lahiri values near a border) get written down, as `docs/known-timezone-differences.md` does for time zones. No real person's birth data in the repository (see the README's privacy rules).
-- The reading's prompt gets fixtures as today's prompts have (`src/lib/i18n/__fixtures__/`).
+- Unit tests for the pure parts: nakshatra and pada from a longitude (including the borders), the navamsa sign, the dasha sequence, balance at birth and the antardashas, the rounding of "time left", Ketu, sign-based aspects, the unknown-time rules (one sign or two; one, two or three nakshatras), a Vedic address opening in Vedic mode, the redirect.
+- **Reference charts:** a handful of charts compared with established Jyotish software (candidates: Jagannatha Hora, Astro-Seek's Vedic chart), kept as `tests/reference/` keeps its charts: graha longitudes, lagna, nakshatras and padas, D9 signs, the first dasha lord and the dasha dates. The moments are invented ones typed into the reference software, not anyone's birth (today's `tests/reference/astrocom.json` uses public figures from Astro-Databank; the new charts do not follow it in that). Differences that are a matter of convention (node type, year length, small differences between programs' Lahiri values near a border) get written down, as `docs/known-timezone-differences.md` does for time zones.
+- The Jyotish prompt is tested as today's is (`src/lib/server/reading/prompt.test.ts`: assertions on what the prompt must and must not contain, for example no dates and no outer planets), and the request check likewise (`validate.test.ts`).
 - `npm run check` and the full suite pass; the Western page's tests pass unchanged.
 - By hand at 375 px and 1440 px, light and dark, English and Russian, and on the owner's iPhone through a preview link: both chart styles, a chart with four grahas in a corner house, unknown time on a day the Moon changes sign and on a day it does not, the reading, a shared link, the redirect, typing carried between the pages.
 
@@ -177,7 +178,7 @@ All of this is standard and public; the builder should confirm each rule against
 For the owner to skim when approving:
 
 1. Two steps: pictures and the text export come after the page itself is live.
-2. The home screen switch gets a third entry that leads to the Vedic page, and what was typed carries over.
+2. What was typed carries over between the home page and the Vedic page. (How the home screen leads to the Vedic page is the open question under "Getting there and back".)
 3. The Vedic form keeps one setting, the node.
 4. D9 sits after the table on a phone and under the first chart on a desktop.
 5. The page says "period" and "sub-period", with the Sanskrit words beside them.
