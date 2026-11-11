@@ -17,7 +17,7 @@ Timing (owner, 2026-11-11): build it now. The owner splits the work: building go
 
 ## Goals (all my calls until the owner confirms)
 
-1. **A separate Vedic mode**, not a setting: its own page with its own address, title and description in every language, so it can be linked from posts and found by search. It reuses today's birth form (date, time, place) and the same engine.
+1. **A separate Vedic mode**, not a setting (owner, 2026-11-11): its own page at `/vedic`, with its own title and description in every language, so it can be linked from posts and found by search. It reuses today's birth form (date, time, place) and the same engine.
 2. **The square chart** in place of the wheel: the rashi chart (D1) with the lagna, drawn in the North Indian or the South Indian style, with a switch between the two.
 3. **The nine grahas and the lagna** in the table: Sun, Moon, Mars, Mercury, Jupiter, Venus, Saturn, Rahu, Ketu. For each: sign, degree, house, nakshatra and pada, retrograde mark.
 4. **Vimshottari dasha**: the current mahadasha and antardasha shown first ("you are in Saturn / Mercury until …"), then the timeline of all mahadashas for the life.
@@ -29,7 +29,7 @@ Timing (owner, 2026-11-11): build it now. The owner splits the work: building go
 ## Non-goals for the first version
 
 - Compatibility in Vedic mode. Left out of this document for now (owner, 2026-11-11).
-- Static interpretation texts for the placements. Today's texts in `src/lib/content/texts/<lang>.json` are Western and cannot be reused, and writing a Jyotish set in 13 languages is the most expensive part of the whole idea. The first version relies on the reading. (my call; open question 4)
+- Static interpretation texts for the placements. Today's texts in `src/lib/content/texts/<lang>.json` are Western and cannot be reused, and writing a Jyotish set in 13 languages is the most expensive part of the whole idea. The first version relies on the reading. (my call; open question 3)
 - Other ayanamsas (Raman, Krishnamurti and so on). Lahiri only, as the engine is set up now.
 - More divisional charts than D9, yogas, shadbala, ashtakavarga, panchanga (tithi, karana, yoga of the day), other dasha systems, transits (gochara).
 - Hindi or other Indian languages. Worth a separate decision if Indian visitors arrive.
@@ -45,7 +45,15 @@ Timing (owner, 2026-11-11): build it now. The owner splits the work: building go
 
 ### Where it lives
 
-To be decided (open question 1). My call: its own page, `/vedic` (and `/ru/vedic` and so on), reached from the home screen by a third entry next to "Natal chart" and "Compatibility". Reason: the home-tabs design already noted that separate pages with their own titles are what search engines need, and the Vedic result has a different layout from the wheel page. The alternative is a third tab with a `#vedic` address, which is cheaper and gets no search page of its own.
+Owner, 2026-11-11, on my recommendation:
+
+- **One page, at `/vedic`** (and `/ru/vedic` and so on for the other languages), reached from the home screen by a third entry next to "Natal chart" and "Compatibility".
+- **`/jyotish` redirects to it** with a permanent redirect (308, as the old domains do), in every language (`/ru/jyotish` to `/ru/vedic`). Vedic astrology and Jyotish are two names for the same system, so there is one page and either address can be used in a post.
+- **Both words in the title and description**, because many visitors do not know the two names mean the same thing: in English along the lines of "Vedic chart (Jyotish)", in Russian "Джйотиш: ведическая карта рождения", and each language in its own usual wording. The word leading the title is the one that language's audience searches for.
+
+Why `/vedic` is the address and not `/jyotish`: in English, and in most of the site's other languages, "Vedic" in its local form is the common search term; "Jyotish" is known mostly to people already familiar with it. Why a page and not a third tab with a `#vedic` address: search engines need a page with its own title, and the Vedic result has a different layout from the wheel page.
+
+How the redirect is made is for the builder; note that host redirects in `vercel.json` are not applied with `adapter-vercel` (see `docs/backlog.md`), so check that a path redirect really works on a preview.
 
 ### The form
 
@@ -55,13 +63,13 @@ Today's form without the settings block's zodiac and house system (fixed: sidere
 
 - North Indian style: the diamond layout, houses in fixed places, the lagna on top, sign numbers written in the houses.
 - South Indian style: the 4 by 4 square, signs in fixed places, the lagna marked.
-- The switch between them and which one is the default: open question 2. Mockups of both, phone and desktop, light and dark, come before this section is filled in.
+- The switch between them and which one is the default: open question 1. Mockups of both, phone and desktop, light and dark, come before this section is filled in.
 - D9 is drawn in the same style, smaller or under a tab. To be designed with the mockups.
 - Spacing and touch targets as on the rest of the site (44 px, air between groups; checked on phone and desktop).
 
 ### The table
 
-One row per graha and the lagna. Columns: name, sign, degree, house, nakshatra, pada. How the grahas and nakshatras are named in each language (Sanskrit names, the familiar planet names, or both) is open question 3.
+One row per graha and the lagna. Columns: name, sign, degree, house, nakshatra, pada. How the grahas and nakshatras are named in each language (Sanskrit names, the familiar planet names, or both) is open question 2.
 
 ### Dasha
 
@@ -126,12 +134,11 @@ All of this is standard and public; the builder should confirm each rule against
 
 ## Open questions for the owner
 
-1. **Own page or a third tab?** My call is an own page, `/vedic`, with an entry on the home screen.
-2. **North Indian or South Indian chart as the default?** Both will be in the mockups.
-3. **Names.** Sanskrit (Surya, Chandra, Mangala …), the familiar ones (Sun, Moon, Mars …), or the familiar ones with Sanskrit next to them? My call: familiar first, Sanskrit beside it, nakshatras always by their Sanskrit names.
-4. **Reading only, or short static texts too?** For example a few lines per nakshatra of the Moon. My call: reading only at first.
+1. **North Indian or South Indian chart as the default?** Both will be in the mockups.
+2. **Names.** Sanskrit (Surya, Chandra, Mangala …), the familiar ones (Sun, Moon, Mars …), or the familiar ones with Sanskrit next to them? My call: familiar first, Sanskrit beside it, nakshatras always by their Sanskrit names.
+3. **Reading only, or short static texts too?** For example a few lines per nakshatra of the Moon. My call: reading only at first.
 
-Answered: when to build (now; see "Why"); unknown birth time (see "Unknown birth time"); what the reading is told about the dashas (see "The reading").
+Answered: when to build (now; see "Why"); where it lives (own page at `/vedic`, `/jyotish` redirects; see "Where it lives"); unknown birth time (see "Unknown birth time"); what the reading is told about the dashas (see "The reading").
 
 ## Left to the builder
 
