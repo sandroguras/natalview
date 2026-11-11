@@ -21,8 +21,8 @@ function everyWindow(scale: number) {
 }
 
 describe('square chart timeline', () => {
-	it('lasts 5570 ms, the D9 0.55 of that', () => {
-		expect(squareTotal()).toBe(5570);
+	it('lasts 5170 ms, the D9 0.55 of that', () => {
+		expect(squareTotal()).toBe(5170);
 		expect(Math.abs(squareTotal(SQUARE_TIMELINE.D9_SCALE) - 0.55 * squareTotal())).toBeLessThan(1);
 	});
 
@@ -34,18 +34,20 @@ describe('square chart timeline', () => {
 		expect(ornamentFadeWindow()).toEqual({ start: 1100, dur: 500 });
 	});
 
-	it('puts the flip phase where the owner approved it', () => {
-		expect(goldWindow(0)).toEqual({ start: 1900, dur: 380 });
-		expect(goldWindow(1)).toEqual({ start: 1935, dur: 380 });
-		expect(flipWindow(0)).toEqual({ start: 2250, dur: 560 });
-		expect(flipWindow(1)).toEqual({ start: 2420, dur: 560 });
-		expect(flipWindow(11)).toEqual({ start: 4120, dur: 560 });
-		expect(numberWindow(0)).toEqual({ start: 2750, dur: 380 });
-		expect(cornerWindow(0)).toEqual({ start: 2750, dur: 350 });
-		expect(labelWindow(0)).toEqual({ start: 2880, dur: 520 });
-		expect(labelFadeWindow(0)).toEqual({ start: 2880, dur: 260 });
-		expect(titleWindow()).toEqual({ start: 2250, dur: 600 });
-		expect(end(labelWindow(11))).toBe(5270);
+	it('puts the flip phase where the owner approved it, overlapping the end of the inking', () => {
+		expect(goldWindow(0)).toEqual({ start: 1500, dur: 380 });
+		expect(goldWindow(1)).toEqual({ start: 1535, dur: 380 });
+		expect(flipWindow(0)).toEqual({ start: 1850, dur: 560 });
+		// The first parts turn while the diamond and the frame sweep are still being inked.
+		expect(flipWindow(0).start).toBeLessThan(end(inkWindow()));
+		expect(flipWindow(1)).toEqual({ start: 2020, dur: 560 });
+		expect(flipWindow(11)).toEqual({ start: 3720, dur: 560 });
+		expect(numberWindow(0)).toEqual({ start: 2350, dur: 380 });
+		expect(cornerWindow(0)).toEqual({ start: 2350, dur: 350 });
+		expect(labelWindow(0)).toEqual({ start: 2480, dur: 520 });
+		expect(labelFadeWindow(0)).toEqual({ start: 2480, dur: 260 });
+		expect(titleWindow()).toEqual({ start: 1850, dur: 600 });
+		expect(end(labelWindow(11))).toBe(4870);
 	});
 
 	it('turns the parts one after another, in the flip order', () => {
@@ -132,7 +134,7 @@ describe('flipState', () => {
 	const at = (i: number, share: number, scale = 1) => flipWindow(i, scale).start + share * flipWindow(i, scale).dur;
 
 	it('shows nothing before the gold arrives', () => {
-		for (const t of [-1, 0, 1800]) {
+		for (const t of [-1, 0, 1400]) {
 			const f = flipState(t, 0);
 			expect(f.face).toBe(0);
 			expect(f.theta).toBe(0);

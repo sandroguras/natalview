@@ -4,7 +4,7 @@ import type { TracePhase } from './squareLayout';
 /**
  * The square charts' build, in ms: the wheel's machinery (one clock, laser inking, afterglows) at a shorter length.
  * The lines are inked, then each part (a North house, a South sign's cell) turns gold and flips over about its axis,
- * one after another in the flip order, landing with its number and its labels: about 5.6 s for the birth chart.
+ * one after another in the flip order, landing with its number and its labels: about 5.2 s for the birth chart.
  * The navamsa runs the same timeline at D9_SCALE.
  */
 export const SQUARE_TIMELINE = {
@@ -14,12 +14,12 @@ export const SQUARE_TIMELINE = {
 	INK_START: 1100,
 	INK_DUR: 1100,
 	SHORT_DUR: 500,
-	/** The gold faces fade in one after another, in the flip order. */
-	GOLD_START: 1900,
+	/** The gold faces fade in one after another, in the flip order, while the lines are still being inked. */
+	GOLD_START: 1500,
 	GOLD_GAP: 35,
 	GOLD_DUR: 380,
-	/** The first flip, after a short pause; a new one every FLIP_GAP. */
-	FLIP_START: 2250,
+	/** The first flip, as the inking finishes (the two overlap); a new one every FLIP_GAP. */
+	FLIP_START: 1850,
 	FLIP_GAP: 170,
 	FLIP_DUR: 560,
 	/** A part's number (or sign name) pops in this long before the part lands. */
@@ -69,9 +69,6 @@ export const shortWindow = (scale = 1) => win(S.INK_START, S.SHORT_DUR, scale);
 export const ornamentFadeWindow = (scale = 1) => win(S.INK_START, S.SHORT_DUR, scale);
 /** South's centre title. */
 export const titleWindow = (scale = 1) => win(S.FLIP_START, S.TITLE_DUR, scale);
-
-/** The old tint phase, kept until the component draws the tint with the lagna part's flip. */
-export const markWindow = (scale = 1) => win(2100, 500, scale);
 
 /** Part `i` of the flip order: its gold face fading in. */
 export const goldWindow = (i: number, scale = 1) => win(S.GOLD_START + i * S.GOLD_GAP, S.GOLD_DUR, scale);
