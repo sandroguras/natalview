@@ -18,9 +18,13 @@ const zh: Messages = {
 		pairLede: '你和你在乎的人：看看你们的星盘在哪里交汇。'
 	},
 	home: {
-		tabsLabel: '本命星盘或合盘',
-		single: '本命星盘',
-		pair: '合盘'
+		tabsLabel: '本命星盘、合盘或印度占星星盘',
+		single: '本命盘',
+		pair: '合盘',
+		vedic: '印度占星',
+		singleFull: '本命星盘',
+		pairFull: '合盘',
+		vedicFull: '吠陀星盘（印度占星）'
 	},
 	header: {
 		tagline: '免费。无需注册。开源。',
@@ -318,6 +322,62 @@ const zh: Messages = {
 		],
 		unknownTime: (who: string) =>
 			`${who} 的出生时间未知：请忽略 ${who} 的宫位、上升点和天顶（MC），并把 ${who} 的月亮视为近似值。`
+	},
+	/** The Vedic (Jyotish) chart page at /vedic. */
+	vedic: {
+		head: {
+			title: '印度占星（吠陀占星）：免费本命盘，含月宿与大运 | NatalView',
+			description: '免费、无需注册，排出你的吠陀本命盘：方形星盘、月宿、你当前的大运，以及直接写在页面上的解读。'
+		},
+		titleBefore: '你的星盘，',
+		titleAccent: '以吠陀方式解读。',
+		lede: '印度占星，又称吠陀占星：恒星黄道、方形星盘、月宿，以及你人生的各个大运。',
+		style: { label: '星盘样式', north: '北印度式', south: '南印度式' },
+		d1: '本命盘',
+		d9: '九分盘（D9）',
+		d9Note: '九分盘与本命盘对照阅读，用来看每颗行星的内在一面。',
+		table: {
+			graha: '行星',
+			sign: '星座',
+			degree: '度数',
+			house: '宫位',
+			nakshatra: '月宿',
+			approx: '约',
+			pada: (n: number) => `第${n}足`,
+			or: (a: string, b: string) => `${a}或${b}`
+		},
+		lagna: '拉格纳',
+		lagnaPlain: '上升',
+		sanskrit: { sun: '苏利耶', moon: '钱德拉', mars: '曼加拉', mercury: '布达', jupiter: '古鲁', venus: '舒克拉', saturn: '沙尼', rahu: '罗睺', ketu: '计都' },
+		abbr: { lagna: 'As', sun: 'Su', moon: 'Mo', mars: 'Ma', mercury: 'Me', jupiter: 'Ju', venus: 'Ve', saturn: 'Sa', rahu: 'Ra', ketu: 'Ke' },
+		nakshatras: [
+			'娄宿', '胃宿', '昴宿', '毕宿', '觜宿', '参宿', '井宿', '鬼宿', '柳宿',
+			'星宿', '张宿', '翼宿', '轸宿', '角宿', '亢宿', '氐宿', '房宿', '心宿',
+			'尾宿', '箕宿', '斗宿', '女宿', '虚宿', '危宿', '室宿', '壁宿', '奎宿'
+		],
+		period: {
+			now: '你当前的大运',
+			terms: '大运 = Mahadasha，小运 = Antardasha',
+			timeline: '你一生的大运',
+			current: '当前',
+			subPeriods: '小运',
+			none: '没有正在进行的大运：从这次出生起算的 120 年周期已经结束。',
+			line: (maha: string, antar: string) => `${maha}大运，${antar}小运`,
+			until: (name: string, date: string) => `${name}至${date}`
+		},
+		unknown: {
+			chandra: '因为出生时间未知，宫位从月亮所在的星座起算（Chandra lagna）。',
+			noHouses: '这一天月亮会换星座，所以没有出生时间，星盘就没有宫位。',
+			southOnly: '以南印度式显示：北印度式需要第一宫。',
+			noDasha: '大运和九分盘需要出生时间：相差一小时，日期就会差几个月。添加出生时间即可查看。'
+		},
+		copyLink: '复制链接',
+		copied: '已复制',
+		sharedChart: '别人分享的吠陀星盘',
+		basis: {
+			aspects: (a: string, b: string) => `${a}对${b}形成相位`,
+			period: (maha: string, antar: string) => `${maha} / ${antar} 大运`
+		}
 	}
 };
 

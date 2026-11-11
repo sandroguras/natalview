@@ -1,7 +1,7 @@
 import type { Messages } from '../index';
 
 /** Key paths that are rightly identical to English in this language (e.g. a planet name). */
-export const sameAsEnglish: string[] = ['pair.numbered', 'pair.orb', 'reading.orb', 'bodies.mars', 'bodies.saturn', 'bodies.lilith', 'bodies.chiron', 'bodies.vertex', 'share.incognito'];
+export const sameAsEnglish: string[] = ['pair.numbered', 'pair.orb', 'reading.orb', 'bodies.mars', 'bodies.saturn', 'bodies.lilith', 'bodies.chiron', 'bodies.vertex', 'share.incognito', 'vedic.d9', 'vedic.table.pada'];
 
 const plural = new Intl.PluralRules('pl');
 const POINTS: Record<string, string> = { one: 'punkt', few: 'punkty', many: 'punktów', other: 'punktu' };
@@ -32,9 +32,13 @@ const pl: Messages = {
 		pairLede: 'Ty i ktoś, na kim ci zależy: zobacz, gdzie spotykają się wasze horoskopy.'
 	},
 	home: {
-		tabsLabel: 'Horoskop albo zgodność',
+		tabsLabel: 'Horoskop, zgodność albo horoskop wedyjski',
 		single: 'Horoskop',
-		pair: 'Zgodność'
+		pair: 'Zgodność',
+		vedic: 'Wedyjski',
+		singleFull: 'Horoskop',
+		pairFull: 'Zgodność',
+		vedicFull: 'Horoskop wedyjski (Jyotish)'
 	},
 	header: {
 		tagline: 'Za darmo. Bez rejestracji. Otwarty kod.',
@@ -334,6 +338,62 @@ const pl: Messages = {
 		],
 		unknownTime: (who: string) =>
 			`Godzina urodzenia ${who} jest nieznana: pomiń domy, ascendent i MC ${who}, a Księżyc ${who} traktuj jako przybliżony.`
+	},
+	/** The Vedic (Jyotish) chart page at /vedic. */
+	vedic: {
+		head: {
+			title: 'Astrologia wedyjska (Jyotish): darmowy horoskop urodzeniowy z nakszatrami i daszami | NatalView',
+			description: 'Twój wedyjski horoskop urodzeniowy za darmo i bez rejestracji: kwadratowy horoskop, nakszatry, twój obecny okres i odczyt napisany od razu na stronie.'
+		},
+		titleBefore: 'Twój horoskop,',
+		titleAccent: 'po wedyjsku.',
+		lede: 'Jyotish, czyli astrologia wedyjska: zodiak syderyczny, kwadratowy horoskop, nakszatry i okresy twojego życia.',
+		style: { label: 'Styl horoskopu', north: 'Północnoindyjski', south: 'Południowoindyjski' },
+		d1: 'Horoskop urodzeniowy',
+		d9: 'Navamsa (D9)',
+		d9Note: 'Horoskop dziewiątych części, czytany obok horoskopu urodzeniowego, by zobaczyć wewnętrzną stronę każdej planety.',
+		table: {
+			graha: 'Planeta',
+			sign: 'Znak',
+			degree: 'Stopień',
+			house: 'Dom',
+			nakshatra: 'Nakszatra',
+			approx: 'około',
+			pada: (n: number) => `pada ${n}`,
+			or: (a: string, b: string) => `${a} lub ${b}`
+		},
+		lagna: 'Lagna',
+		lagnaPlain: 'ascendent',
+		sanskrit: { sun: 'Surya', moon: 'Chandra', mars: 'Mangala', mercury: 'Budha', jupiter: 'Guru', venus: 'Shukra', saturn: 'Shani', rahu: 'Rahu', ketu: 'Ketu' },
+		abbr: { lagna: 'As', sun: 'Su', moon: 'Mo', mars: 'Ma', mercury: 'Me', jupiter: 'Ju', venus: 'Ve', saturn: 'Sa', rahu: 'Ra', ketu: 'Ke' },
+		nakshatras: [
+			'Ashwini', 'Bharani', 'Krittika', 'Rohini', 'Mrigashira', 'Ardra', 'Punarvasu', 'Pushya', 'Ashlesha',
+			'Magha', 'Purva Phalguni', 'Uttara Phalguni', 'Hasta', 'Chitra', 'Swati', 'Vishakha', 'Anuradha', 'Jyeshtha',
+			'Mula', 'Purva Ashadha', 'Uttara Ashadha', 'Shravana', 'Dhanishta', 'Shatabhisha', 'Purva Bhadrapada', 'Uttara Bhadrapada', 'Revati'
+		],
+		period: {
+			now: 'Twój obecny okres',
+			terms: 'okres = mahadasza, podokres = antardasza',
+			timeline: 'Okresy twojego życia',
+			current: 'teraz',
+			subPeriods: 'Podokresy',
+			none: 'Brak bieżącego okresu: 120-letni cykl liczony od tych narodzin już się skończył.',
+			line: (maha: string, antar: string) => `Okres: ${maha}, podokres: ${antar}`,
+			until: (name: string, date: string) => `${name} do ${date}`
+		},
+		unknown: {
+			chandra: 'Domy liczone są od znaku Księżyca (Chandra lagna), bo godzina urodzenia jest nieznana.',
+			noHouses: 'Tego dnia Księżyc zmienia znak, więc bez godziny urodzenia horoskop nie ma domów.',
+			southOnly: 'Pokazano w stylu południowoindyjskim: północnoindyjski wymaga pierwszego domu.',
+			noDasha: 'Okresy i navamsa wymagają godziny urodzenia: jedna godzina przesuwa daty o miesiące. Dodaj godzinę urodzenia, aby je zobaczyć.'
+		},
+		copyLink: 'Kopiuj link',
+		copied: 'Skopiowano',
+		sharedChart: 'Horoskop wedyjski udostępniony przez kogoś',
+		basis: {
+			aspects: (a: string, b: string) => `Aspekt: ${a} → ${b}`,
+			period: (maha: string, antar: string) => `Okres ${maha} / ${antar}`
+		}
 	}
 };
 

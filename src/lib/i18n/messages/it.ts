@@ -9,7 +9,8 @@ export const sameAsEnglish: string[] = [
 	'table.applyingShort',
 	'table.separatingShort',
 	'table.modes.cardinal',
-	'footer.source'
+	'footer.source',
+	'vedic.d9', 'vedic.table.nakshatra', 'vedic.table.pada'
 ];
 
 const it: Messages = {
@@ -27,9 +28,13 @@ const it: Messages = {
 		pairLede: 'Tu e una persona a cui tieni: scopri dove si incontrano i vostri temi.'
 	},
 	home: {
-		tabsLabel: 'Tema natale o compatibilità',
-		single: 'Tema natale',
-		pair: 'Compatibilità'
+		tabsLabel: 'Tema natale, compatibilità o tema vedico',
+		single: 'Natale',
+		pair: 'Coppia',
+		vedic: 'Vedica',
+		singleFull: 'Tema natale',
+		pairFull: 'Compatibilità',
+		vedicFull: 'Tema vedico (Jyotish)'
 	},
 	header: {
 		tagline: 'Gratis. Senza registrazione. Open source.',
@@ -329,6 +334,62 @@ const it: Messages = {
 		],
 		unknownTime: (who: string) =>
 			`L’ora di nascita di ${who} è sconosciuta: ignora le case, l’Ascendente e il MC di ${who} e considera la Luna di ${who} approssimativa.`
+	},
+	/** The Vedic (Jyotish) chart page at /vedic. */
+	vedic: {
+		head: {
+			title: 'Astrologia vedica (Jyotish): tema natale gratis con nakshatra e dasha | NatalView',
+			description: 'Il tuo tema natale vedico, gratis e senza registrazione: la carta quadrata, i nakshatra, il tuo periodo attuale e una lettura scritta direttamente sulla pagina.'
+		},
+		titleBefore: 'Il tuo tema,',
+		titleAccent: 'alla maniera vedica.',
+		lede: 'Jyotish, detta anche astrologia vedica: lo zodiaco siderale, la carta quadrata, i nakshatra e i periodi della tua vita.',
+		style: { label: 'Stile della carta', north: 'Nord indiano', south: 'Sud indiano' },
+		d1: 'Tema natale',
+		d9: 'Navamsa (D9)',
+		d9Note: 'La carta della nona parte, letta accanto al tema natale per il lato interiore di ogni pianeta.',
+		table: {
+			graha: 'Pianeta',
+			sign: 'Segno',
+			degree: 'Grado',
+			house: 'Casa',
+			nakshatra: 'Nakshatra',
+			approx: 'circa',
+			pada: (n: number) => `pada ${n}`,
+			or: (a: string, b: string) => `${a} o ${b}`
+		},
+		lagna: 'Lagna',
+		lagnaPlain: 'ascendente',
+		sanskrit: { sun: 'Surya', moon: 'Chandra', mars: 'Mangala', mercury: 'Budha', jupiter: 'Guru', venus: 'Shukra', saturn: 'Shani', rahu: 'Rahu', ketu: 'Ketu' },
+		abbr: { lagna: 'As', sun: 'Su', moon: 'Mo', mars: 'Ma', mercury: 'Me', jupiter: 'Ju', venus: 'Ve', saturn: 'Sa', rahu: 'Ra', ketu: 'Ke' },
+		nakshatras: [
+			'Ashwini', 'Bharani', 'Krittika', 'Rohini', 'Mrigashira', 'Ardra', 'Punarvasu', 'Pushya', 'Ashlesha',
+			'Magha', 'Purva Phalguni', 'Uttara Phalguni', 'Hasta', 'Chitra', 'Swati', 'Vishakha', 'Anuradha', 'Jyeshtha',
+			'Mula', 'Purva Ashadha', 'Uttara Ashadha', 'Shravana', 'Dhanishta', 'Shatabhisha', 'Purva Bhadrapada', 'Uttara Bhadrapada', 'Revati'
+		],
+		period: {
+			now: 'Il tuo periodo ora',
+			terms: 'periodo = mahadasha, sottoperiodo = antardasha',
+			timeline: 'I periodi della tua vita',
+			current: 'ora',
+			subPeriods: 'Sottoperiodi',
+			none: 'Nessun periodo in corso: il ciclo di 120 anni contato da questa nascita è terminato.',
+			line: (maha: string, antar: string) => `Periodo: ${maha}, sottoperiodo: ${antar}`,
+			until: (name: string, date: string) => `${name} fino a ${date}`
+		},
+		unknown: {
+			chandra: 'Le case partono dal segno della Luna (Chandra lagna), perché l’ora di nascita è sconosciuta.',
+			noHouses: 'In questo giorno la Luna cambia segno, quindi senza l’ora di nascita il tema non ha case.',
+			southOnly: 'Mostrata in stile sud indiano: quello nord indiano ha bisogno di una prima casa.',
+			noDasha: 'I periodi e la navamsa richiedono l’ora di nascita: un’ora sposta le date di mesi. Aggiungi l’ora di nascita per vederli.'
+		},
+		copyLink: 'Copia link',
+		copied: 'Copiato',
+		sharedChart: 'Un tema vedico condiviso da qualcuno',
+		basis: {
+			aspects: (a: string, b: string) => `Aspetto: ${a} su ${b}`,
+			period: (maha: string, antar: string) => `Periodo ${maha} / ${antar}`
+		}
 	}
 };
 

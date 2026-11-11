@@ -18,10 +18,16 @@ const en = {
 		pairLede: 'You and someone you care about: see where your charts meet.'
 	},
 	home: {
-		/** The two tabs over the home form; the label names the tab list for screen readers. */
-		tabsLabel: 'Natal chart or compatibility',
-		single: 'Natal chart',
-		pair: 'Compatibility'
+		/** The three pills over the home form; the label names the list for screen readers. */
+		tabsLabel: 'Natal chart, compatibility or Vedic chart',
+		/** The visible pill texts: one short word each, so all three fit in one row on a phone. */
+		single: 'Natal',
+		pair: 'Match',
+		vedic: 'Vedic',
+		/** Each pill's full name for screen readers. */
+		singleFull: 'Natal chart',
+		pairFull: 'Compatibility',
+		vedicFull: 'Vedic chart (Jyotish)'
 	},
 	header: {
 		tagline: 'Free. No signup. Open source.',
@@ -323,6 +329,84 @@ const en = {
 		],
 		unknownTime: (who: string) =>
 			`${who}'s birth time is unknown: ignore ${who}'s houses, Ascendant and MC, and treat ${who}'s Moon as approximate.`
+	},
+	/** The Vedic (Jyotish) chart page at /vedic. */
+	vedic: {
+		head: {
+			title: 'Vedic chart (Jyotish): free birth chart with nakshatras and dashas | NatalView',
+			description: 'Your Vedic birth chart, free and without signup: the square chart, nakshatras, your current period and a reading written right on the page.'
+		},
+		/** The heading: the first line, then the highlighted phrase under it. */
+		titleBefore: 'Your chart,',
+		titleAccent: 'the Vedic way.',
+		lede: 'Jyotish, also called Vedic astrology: the sidereal zodiac, the square chart, nakshatras and the periods of your life.',
+		style: { label: 'Chart style', north: 'North Indian', south: 'South Indian' },
+		d1: 'Birth chart',
+		d9: 'Navamsa (D9)',
+		d9Note: 'The ninth-part chart, read beside the birth chart for the inner side of each planet.',
+		/** The grahas table's column heads and cell words. */
+		table: {
+			graha: 'Planet',
+			sign: 'Sign',
+			degree: 'Degree',
+			house: 'House',
+			nakshatra: 'Nakshatra',
+			/** Before a degree that is only approximate (birth time unknown). */
+			approx: 'about',
+			pada: (n: number) => `pada ${n}`,
+			/** Two or three nakshatras a planet passes through on a day with no birth time. */
+			or: (a: string, b: string) => `${a} or ${b}`
+		},
+		/** The rising sign's row: the Sanskrit term, with the everyday word beside it. */
+		lagna: 'Lagna',
+		lagnaPlain: 'rising sign',
+		/** The grahas' Sanskrit names, in this language's usual spelling. */
+		sanskrit: {
+			sun: 'Surya', moon: 'Chandra', mars: 'Mangala', mercury: 'Budha', jupiter: 'Guru',
+			venus: 'Shukra', saturn: 'Shani', rahu: 'Rahu', ketu: 'Ketu'
+		},
+		/** Two-letter labels in the square chart; unique within a language. */
+		abbr: {
+			lagna: 'As', sun: 'Su', moon: 'Mo', mars: 'Ma', mercury: 'Me', jupiter: 'Ju',
+			venus: 'Ve', saturn: 'Sa', rahu: 'Ra', ketu: 'Ke'
+		},
+		/** The 27 nakshatras in order from 0° sidereal Aries, in this language's usual spelling. */
+		nakshatras: [
+			'Ashwini', 'Bharani', 'Krittika', 'Rohini', 'Mrigashira', 'Ardra', 'Punarvasu', 'Pushya', 'Ashlesha',
+			'Magha', 'Purva Phalguni', 'Uttara Phalguni', 'Hasta', 'Chitra', 'Swati', 'Vishakha', 'Anuradha', 'Jyeshtha',
+			'Mula', 'Purva Ashadha', 'Uttara Ashadha', 'Shravana', 'Dhanishta', 'Shatabhisha', 'Purva Bhadrapada', 'Uttara Bhadrapada', 'Revati'
+		],
+		/** The Vimshottari periods: mahadasha is "period", antardasha "sub-period". */
+		period: {
+			now: 'Your period now',
+			terms: 'period = mahadasha, sub-period = antardasha',
+			timeline: 'The periods of your life',
+			/** Marks the running period in the timeline. */
+			current: 'now',
+			subPeriods: 'Sub-periods',
+			none: 'No current period: the 120-year cycle counted from this birth has ended.',
+			/** "Ketu period, Moon sub-period"; the names are graha names. */
+			line: (maha: string, antar: string) => `${maha} period, ${antar} sub-period`,
+			/** "Ketu until Aug 2031"; the date comes already formatted. */
+			until: (name: string, date: string) => `${name} until ${date}`
+		},
+		/** Notes for a chart without a birth time. */
+		unknown: {
+			chandra: "Houses are counted from the Moon's sign (Chandra lagna), because the birth time is unknown.",
+			noHouses: 'The Moon changes sign on this day, so without a birth time the chart has no houses.',
+			southOnly: 'Shown in the South Indian style: the North Indian one needs a first house.',
+			noDasha: 'The periods and the navamsa need the birth time: one hour changes the dates by months. Add your birth time to see them.'
+		},
+		copyLink: 'Copy link',
+		copied: 'Copied',
+		sharedChart: 'A Vedic chart someone shared',
+		/** The reading's "based on" lines. */
+		basis: {
+			/** "Mars aspects Moon": a graha's sign-based aspect on another. */
+			aspects: (a: string, b: string) => `${a} aspects ${b}`,
+			/** "Ketu / Moon period". */
+			period: (maha: string, antar: string) => `${maha} / ${antar} period`
+		}
 	}
 };
 

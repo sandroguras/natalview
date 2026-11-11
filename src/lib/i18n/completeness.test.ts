@@ -16,8 +16,14 @@ it('has every language of the site (once all translations are in)', () => {
 const SAME_EVERYWHERE = new Set([
 	'form.houseSystems.placidus', 'form.houseSystems.koch', 'form.houseSystems.porphyry',
 	'form.houseSystems.regiomontanus', 'form.houseSystems.campanus',
-	'bodies.asc', 'bodies.mc', 'form.offsetDst', 'ai.answerIn'
+	'bodies.asc', 'bodies.mc', 'form.offsetDst', 'ai.answerIn',
+	'vedic.lagna', 'home.vedic'
 ]);
+
+/** Key paths under these may stay the same as English in every language (Sanskrit names and chart abbreviations). */
+const SAME_EVERYWHERE_UNDER = ['vedic.nakshatras', 'vedic.sanskrit', 'vedic.abbr'];
+const sameEverywhere = (path: string) =>
+	SAME_EVERYWHERE.has(path) || SAME_EVERYWHERE_UNDER.some((p) => path.startsWith(p + '.') || path.startsWith(p + '['));
 
 type Leaf = { path: string; value: string };
 
@@ -48,9 +54,12 @@ describe.each(READY)('%s', (locale) => {
 	it.skipIf(locale === 'en')('leaves nothing in English', async () => {
 		const m = await loadMessages(locale);
 		const file = (await import(`./messages/${locale}.ts`)) as { sameAsEnglish?: string[] };
-		const allowed = new Set([...SAME_EVERYWHERE, ...(file.sameAsEnglish ?? [])]);
+		const allowed = new Set(file.sameAsEnglish ?? []);
 		const english = new Map(enLeaves.map((l) => [l.path, l.value]));
-		const left = leaves(m).filter((l) => !allowed.has(l.path.replace(/\(\)$/, '')) && l.value === english.get(l.path));
+		const left = leaves(m).filter((l) => {
+			const path = l.path.replace(/\(\)$/, '');
+			return !sameEverywhere(path) && !allowed.has(path) && l.value === english.get(l.path);
+		});
 		expect(left.map((l) => l.path)).toEqual([]);
 	});
 

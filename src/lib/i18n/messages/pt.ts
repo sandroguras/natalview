@@ -10,7 +10,8 @@ export const sameAsEnglish: string[] = [
 	'table.separatingShort',
 	'table.modes.mutable',
 	'signs[6]',
-	'bodies.lilith'
+	'bodies.lilith',
+	'vedic.d9', 'vedic.table.nakshatra', 'vedic.table.pada'
 ];
 
 /** Portuguese counts: 1 is singular, everything else (including 0) plural. */
@@ -31,9 +32,13 @@ const pt: Messages = {
 		pairLede: 'Você e alguém de quem gosta: veja onde os dois mapas se encontram.'
 	},
 	home: {
-		tabsLabel: 'Mapa astral ou compatibilidade',
-		single: 'Mapa astral',
-		pair: 'Compatibilidade'
+		tabsLabel: 'Mapa astral, compatibilidade ou mapa védico',
+		single: 'Astral',
+		pair: 'Casal',
+		vedic: 'Védico',
+		singleFull: 'Mapa astral',
+		pairFull: 'Compatibilidade',
+		vedicFull: 'Mapa védico (Jyotish)'
 	},
 	header: {
 		tagline: 'Grátis. Sem cadastro. Código aberto.',
@@ -331,6 +336,62 @@ const pt: Messages = {
 		],
 		unknownTime: (who: string) =>
 			`A hora de nascimento de ${who} é desconhecida: ignore as casas, o Ascendente e o MC de ${who}, e trate a Lua de ${who} como aproximada.`
+	},
+	/** The Vedic (Jyotish) chart page at /vedic. */
+	vedic: {
+		head: {
+			title: 'Mapa astral védico (Jyotish): mapa grátis com nakshatras e dashas | NatalView',
+			description: 'Seu mapa astral védico, grátis e sem cadastro: o mapa quadrado, os nakshatras, seu período atual e uma leitura escrita aqui mesmo na página.'
+		},
+		titleBefore: 'Seu mapa,',
+		titleAccent: 'do jeito védico.',
+		lede: 'Jyotish, também chamada de astrologia védica: o zodíaco sideral, o mapa quadrado, os nakshatras e os períodos da sua vida.',
+		style: { label: 'Estilo do mapa', north: 'Norte-indiano', south: 'Sul-indiano' },
+		d1: 'Mapa astral',
+		d9: 'Navamsa (D9)',
+		d9Note: 'O mapa da nona parte, lido ao lado do mapa astral para mostrar o lado interior de cada planeta.',
+		table: {
+			graha: 'Planeta',
+			sign: 'Signo',
+			degree: 'Grau',
+			house: 'Casa',
+			nakshatra: 'Nakshatra',
+			approx: 'cerca de',
+			pada: (n: number) => `pada ${n}`,
+			or: (a: string, b: string) => `${a} ou ${b}`
+		},
+		lagna: 'Lagna',
+		lagnaPlain: 'ascendente',
+		sanskrit: { sun: 'Surya', moon: 'Chandra', mars: 'Mangala', mercury: 'Budha', jupiter: 'Guru', venus: 'Shukra', saturn: 'Shani', rahu: 'Rahu', ketu: 'Ketu' },
+		abbr: { lagna: 'As', sun: 'Su', moon: 'Mo', mars: 'Ma', mercury: 'Me', jupiter: 'Ju', venus: 'Ve', saturn: 'Sa', rahu: 'Ra', ketu: 'Ke' },
+		nakshatras: [
+			'Ashwini', 'Bharani', 'Krittika', 'Rohini', 'Mrigashira', 'Ardra', 'Punarvasu', 'Pushya', 'Ashlesha',
+			'Magha', 'Purva Phalguni', 'Uttara Phalguni', 'Hasta', 'Chitra', 'Swati', 'Vishakha', 'Anuradha', 'Jyeshtha',
+			'Mula', 'Purva Ashadha', 'Uttara Ashadha', 'Shravana', 'Dhanishta', 'Shatabhisha', 'Purva Bhadrapada', 'Uttara Bhadrapada', 'Revati'
+		],
+		period: {
+			now: 'Seu período agora',
+			terms: 'período = mahadasha, subperíodo = antardasha',
+			timeline: 'Os períodos da sua vida',
+			current: 'agora',
+			subPeriods: 'Subperíodos',
+			none: 'Nenhum período em curso: o ciclo de 120 anos contado a partir deste nascimento já terminou.',
+			line: (maha: string, antar: string) => `Período: ${maha}, subperíodo: ${antar}`,
+			until: (name: string, date: string) => `${name} até ${date}`
+		},
+		unknown: {
+			chandra: 'As casas são contadas a partir do signo da Lua (Chandra lagna), porque a hora de nascimento é desconhecida.',
+			noHouses: 'Neste dia a Lua muda de signo, então sem a hora de nascimento o mapa não tem casas.',
+			southOnly: 'Mostrado no estilo sul-indiano: o norte-indiano precisa de uma primeira casa.',
+			noDasha: 'Os períodos e a navamsa precisam da hora de nascimento: uma hora muda as datas em meses. Adicione sua hora de nascimento para vê-los.'
+		},
+		copyLink: 'Copiar link',
+		copied: 'Copiado',
+		sharedChart: 'Um mapa védico que alguém compartilhou',
+		basis: {
+			aspects: (a: string, b: string) => `Aspecto: ${a} sobre ${b}`,
+			period: (maha: string, antar: string) => `Período ${maha} / ${antar}`
+		}
 	}
 };
 

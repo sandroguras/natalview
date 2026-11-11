@@ -8,7 +8,8 @@ export const sameAsEnglish: string[] = [
 	'bodies.lilith', 'bodies.chiron', 'bodies.vertex',
 	'table.applyingShort', 'table.separatingShort', 'table.modes.fixed',
 	// Only the fallback for an unknown sign name ("Sonne in X") equals English; real signs get "im Widder" etc.
-	'table.inSign'
+	'table.inSign',
+	'vedic.d9', 'vedic.table.graha', 'vedic.table.nakshatra'
 ];
 
 /** Sign name (nominative) → "in" + dative, as German astrologers write it: "im Widder", "in den Zwillingen". */
@@ -34,9 +35,13 @@ const de: Messages = {
 		pairLede: 'Du und jemand, der dir wichtig ist: Schau, wo sich eure Horoskope berühren.'
 	},
 	home: {
-		tabsLabel: 'Geburtshoroskop oder Kompatibilität',
-		single: 'Geburtshoroskop',
-		pair: 'Kompatibilität'
+		tabsLabel: 'Geburtshoroskop, Kompatibilität oder vedisches Horoskop',
+		single: 'Horoskop',
+		pair: 'Paar',
+		vedic: 'Vedisch',
+		singleFull: 'Geburtshoroskop',
+		pairFull: 'Kompatibilität',
+		vedicFull: 'Vedisches Horoskop (Jyotish)'
 	},
 	header: {
 		tagline: 'Kostenlos. Ohne Anmeldung. Open Source.',
@@ -335,6 +340,62 @@ const de: Messages = {
 		],
 		unknownTime: (who: string) =>
 			`Die Geburtszeit von ${who} ist unbekannt: Lass Häuser, Aszendent und MC von ${who} außer Acht und betrachte die Mondposition von ${who} nur als ungefähr.`
+	},
+	/** The Vedic (Jyotish) chart page at /vedic. */
+	vedic: {
+		head: {
+			title: 'Vedische Astrologie (Jyotish): kostenloses Geburtshoroskop mit Nakshatras und Dashas | NatalView',
+			description: 'Dein vedisches Geburtshoroskop, kostenlos und ohne Anmeldung: das quadratische Horoskop, Nakshatras, deine aktuelle Periode und eine Deutung direkt auf der Seite.'
+		},
+		titleBefore: 'Dein Horoskop,',
+		titleAccent: 'auf vedische Art.',
+		lede: 'Jyotish, auch vedische Astrologie genannt: der siderische Tierkreis, das quadratische Horoskop, die Nakshatras und die Perioden deines Lebens.',
+		style: { label: 'Horoskopstil', north: 'Nordindisch', south: 'Südindisch' },
+		d1: 'Geburtshoroskop',
+		d9: 'Navamsa (D9)',
+		d9Note: 'Das Horoskop der Neuntel, neben dem Geburtshoroskop gelesen, für die innere Seite jedes Planeten.',
+		table: {
+			graha: 'Planet',
+			sign: 'Zeichen',
+			degree: 'Grad',
+			house: 'Haus',
+			nakshatra: 'Nakshatra',
+			approx: 'ca.',
+			pada: (n: number) => `Pada ${n}`,
+			or: (a: string, b: string) => `${a} oder ${b}`
+		},
+		lagna: 'Lagna',
+		lagnaPlain: 'Aszendent',
+		sanskrit: { sun: 'Surya', moon: 'Chandra', mars: 'Mangala', mercury: 'Budha', jupiter: 'Guru', venus: 'Shukra', saturn: 'Shani', rahu: 'Rahu', ketu: 'Ketu' },
+		abbr: { lagna: 'As', sun: 'Su', moon: 'Mo', mars: 'Ma', mercury: 'Me', jupiter: 'Ju', venus: 'Ve', saturn: 'Sa', rahu: 'Ra', ketu: 'Ke' },
+		nakshatras: [
+			'Ashwini', 'Bharani', 'Krittika', 'Rohini', 'Mrigashira', 'Ardra', 'Punarvasu', 'Pushya', 'Ashlesha',
+			'Magha', 'Purva Phalguni', 'Uttara Phalguni', 'Hasta', 'Chitra', 'Swati', 'Vishakha', 'Anuradha', 'Jyeshtha',
+			'Mula', 'Purva Ashadha', 'Uttara Ashadha', 'Shravana', 'Dhanishta', 'Shatabhisha', 'Purva Bhadrapada', 'Uttara Bhadrapada', 'Revati'
+		],
+		period: {
+			now: 'Deine Periode jetzt',
+			terms: 'Periode = Mahadasha, Unterperiode = Antardasha',
+			timeline: 'Die Perioden deines Lebens',
+			current: 'jetzt',
+			subPeriods: 'Unterperioden',
+			none: 'Keine laufende Periode: Der 120-jährige Zyklus ab dieser Geburt ist abgelaufen.',
+			line: (maha: string, antar: string) => `${maha}-Periode, ${antar}-Unterperiode`,
+			until: (name: string, date: string) => `${name} bis ${date}`
+		},
+		unknown: {
+			chandra: 'Die Häuser werden vom Zeichen des Mondes aus gezählt (Chandra Lagna), weil die Geburtszeit unbekannt ist.',
+			noHouses: 'An diesem Tag wechselt der Mond das Zeichen, deshalb hat das Horoskop ohne Geburtszeit keine Häuser.',
+			southOnly: 'Im südindischen Stil gezeigt: Der nordindische braucht ein erstes Haus.',
+			noDasha: 'Die Perioden und das Navamsa brauchen die Geburtszeit: Eine Stunde verschiebt die Daten um Monate. Gib deine Geburtszeit an, um sie zu sehen.'
+		},
+		copyLink: 'Link kopieren',
+		copied: 'Kopiert',
+		sharedChart: 'Ein geteiltes vedisches Horoskop',
+		basis: {
+			aspects: (a: string, b: string) => `Aspekt: ${a} auf ${b}`,
+			period: (maha: string, antar: string) => `Periode ${maha} / ${antar}`
+		}
 	}
 };
 

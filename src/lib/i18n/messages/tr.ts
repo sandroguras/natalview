@@ -21,9 +21,13 @@ const tr: Messages = {
 		pairLede: 'Sen ve değer verdiğin biri: haritalarınızın nerede buluştuğunu gör.'
 	},
 	home: {
-		tabsLabel: 'Doğum haritası ya da uyum',
-		single: 'Doğum haritası',
-		pair: 'Uyum'
+		tabsLabel: 'Doğum haritası, uyum ya da Vedik harita',
+		single: 'Doğum',
+		pair: 'Uyum',
+		vedic: 'Vedik',
+		singleFull: 'Doğum haritası',
+		pairFull: 'Uyum',
+		vedicFull: 'Vedik harita (Jyotish)'
 	},
 	header: {
 		tagline: 'Ücretsiz. Üyelik yok. Açık kaynak.',
@@ -321,6 +325,62 @@ const tr: Messages = {
 		],
 		unknownTime: (who: string) =>
 			`${who} için doğum saati bilinmiyor: ${who} haritasındaki evleri, Yükselen’i ve MC’yi dikkate alma; ${who} haritasındaki Ay’ı yaklaşık kabul et.`
+	},
+	/** The Vedic (Jyotish) chart page at /vedic. */
+	vedic: {
+		head: {
+			title: 'Vedik astroloji (Jyotish): nakşatralar ve daşalarla ücretsiz doğum haritası | NatalView',
+			description: 'Vedik doğum haritan, ücretsiz ve üyelik gerektirmeden: kare harita, nakşatralar, şu anki dönemin ve sayfada yazılan bir yorum.'
+		},
+		titleBefore: 'Haritan,',
+		titleAccent: 'Vedik yoldan.',
+		lede: 'Jyotish, diğer adıyla Vedik astroloji: sideral zodyak, kare harita, nakşatralar ve hayatının dönemleri.',
+		style: { label: 'Harita stili', north: 'Kuzey Hint', south: 'Güney Hint' },
+		d1: 'Doğum haritası',
+		d9: 'Navamşa (D9)',
+		d9Note: 'Dokuzda bir bölümlerin haritası. Her gezegenin iç yüzü için doğum haritasının yanında okunur.',
+		table: {
+			graha: 'Gezegen',
+			sign: 'Burç',
+			degree: 'Derece',
+			house: 'Ev',
+			nakshatra: 'Nakşatra',
+			approx: 'yaklaşık',
+			pada: (n: number) => `${n}. pada`,
+			or: (a: string, b: string) => `${a} ya da ${b}`
+		},
+		lagna: 'Lagna',
+		lagnaPlain: 'Yükselen',
+		sanskrit: { sun: 'Surya', moon: 'Çandra', mars: 'Mangala', mercury: 'Budha', jupiter: 'Guru', venus: 'Şukra', saturn: 'Şani', rahu: 'Rahu', ketu: 'Ketu' },
+		abbr: { lagna: 'As', sun: 'Su', moon: 'Mo', mars: 'Ma', mercury: 'Me', jupiter: 'Ju', venus: 'Ve', saturn: 'Sa', rahu: 'Ra', ketu: 'Ke' },
+		nakshatras: [
+			'Aşvini', 'Bharani', 'Krittika', 'Rohini', 'Mrigaşira', 'Ardra', 'Punarvasu', 'Puşya', 'Aşleşa',
+			'Magha', 'Purva Phalguni', 'Uttara Phalguni', 'Hasta', 'Çitra', 'Svati', 'Vişakha', 'Anuradha', 'Jyeştha',
+			'Mula', 'Purva Aşadha', 'Uttara Aşadha', 'Şravana', 'Dhanişta', 'Şatabhişa', 'Purva Bhadrapada', 'Uttara Bhadrapada', 'Revati'
+		],
+		period: {
+			now: 'Şu anki dönemin',
+			terms: 'dönem = mahadaşa, alt dönem = antardaşa',
+			timeline: 'Hayatının dönemleri',
+			current: 'şimdi',
+			subPeriods: 'Alt dönemler',
+			none: 'Şu an süren bir dönem yok: bu doğumdan sayılan 120 yıllık döngü sona erdi.',
+			line: (maha: string, antar: string) => `${maha} dönemi, ${antar} alt dönemi`,
+			until: (name: string, date: string) => `${name}, bitiş: ${date}`
+		},
+		unknown: {
+			chandra: 'Doğum saati bilinmediği için evler Ay’ın burcundan sayılır (Çandra lagna).',
+			noHouses: 'Ay bu gün burç değiştiriyor, bu yüzden doğum saati olmadan haritada ev yok.',
+			southOnly: 'Güney Hint stilinde gösteriliyor: Kuzey Hint stili için birinci ev gerekir.',
+			noDasha: 'Dönemler ve navamşa için doğum saati gerekir: bir saat, tarihleri aylarca kaydırır. Görmek için doğum saatini ekle.'
+		},
+		copyLink: 'Bağlantıyı kopyala',
+		copied: 'Kopyalandı',
+		sharedChart: 'Birinin paylaştığı Vedik harita',
+		basis: {
+			aspects: (a: string, b: string) => `Bakış: ${a} → ${b}`,
+			period: (maha: string, antar: string) => `${maha} / ${antar} dönemi`
+		}
 	}
 };
 

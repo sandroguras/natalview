@@ -18,9 +18,13 @@ const ja: Messages = {
 		pairLede: 'あなたと、大切な人。ふたりのチャートが重なり合うところを見てみましょう。'
 	},
 	home: {
-		tabsLabel: 'ホロスコープまたは相性',
-		single: 'ホロスコープ',
-		pair: '相性'
+		tabsLabel: 'ホロスコープ、相性、インド占星術',
+		single: 'ネイタル',
+		pair: '相性',
+		vedic: 'インド占星',
+		singleFull: 'ホロスコープ',
+		pairFull: '相性',
+		vedicFull: 'インド占星術（ジョーティシュ）'
 	},
 	header: {
 		tagline: '無料。登録不要。オープンソース。',
@@ -318,6 +322,62 @@ const ja: Messages = {
 		],
 		unknownTime: (who: string) =>
 			`${who} の出生時刻は不明です。${who} のハウス、アセンダント、MCは無視し、${who} の月は概算として扱ってください。`
+	},
+	/** The Vedic (Jyotish) chart page at /vedic. */
+	vedic: {
+		head: {
+			title: 'インド占星術（ジョーティシュ）：ナクシャトラとダシャーがわかる無料のホロスコープ | NatalView',
+			description: '登録不要・無料で、あなたのインド占星術のホロスコープを作成。四角いチャート、ナクシャトラ、いまの大周期、そしてページ上で書き下ろすリーディングが見られます。'
+		},
+		titleBefore: 'あなたのチャートを、',
+		titleAccent: 'インド占星術で。',
+		lede: 'ジョーティシュ（ヴェーダ占星術）は、サイデリアル方式の黄道、四角いチャート、ナクシャトラ、人生の大周期を読み解く占星術です。',
+		style: { label: 'チャートの形式', north: '北インド式', south: '南インド式' },
+		d1: '出生チャート',
+		d9: 'ナヴァムシャ（D9）',
+		d9Note: '9分割のチャートです。出生チャートと並べて読み、各惑星の内面を見ます。',
+		table: {
+			graha: '惑星',
+			sign: '星座',
+			degree: '度数',
+			house: 'ハウス',
+			nakshatra: 'ナクシャトラ',
+			approx: '約',
+			pada: (n: number) => `パダ${n}`,
+			or: (a: string, b: string) => `${a}または${b}`
+		},
+		lagna: 'ラグナ',
+		lagnaPlain: 'アセンダント',
+		sanskrit: { sun: 'スーリヤ', moon: 'チャンドラ', mars: 'マンガラ', mercury: 'ブダ', jupiter: 'グル', venus: 'シュクラ', saturn: 'シャニ', rahu: 'ラーフ', ketu: 'ケートゥ' },
+		abbr: { lagna: 'As', sun: 'Su', moon: 'Mo', mars: 'Ma', mercury: 'Me', jupiter: 'Ju', venus: 'Ve', saturn: 'Sa', rahu: 'Ra', ketu: 'Ke' },
+		nakshatras: [
+			'アシュヴィニー', 'バラニー', 'クリッティカー', 'ローヒニー', 'ムリガシラー', 'アールドラー', 'プナルヴァス', 'プシュヤ', 'アーシュレーシャー',
+			'マガー', 'プールヴァ・パールグニー', 'ウッタラ・パールグニー', 'ハスタ', 'チトラー', 'スヴァーティー', 'ヴィシャーカー', 'アヌラーダー', 'ジェーシュター',
+			'ムーラ', 'プールヴァ・アーシャーダー', 'ウッタラ・アーシャーダー', 'シュラヴァナ', 'ダニシュター', 'シャタビシャー', 'プールヴァ・バードラパダー', 'ウッタラ・バードラパダー', 'レーヴァティー'
+		],
+		period: {
+			now: 'いまの大周期',
+			terms: '大周期 = マハーダシャー、小周期 = アンタルダシャー',
+			timeline: '人生の大周期',
+			current: 'いま',
+			subPeriods: '小周期',
+			none: '進行中の大周期はありません。この出生から数えた120年の周期は終わっています。',
+			line: (maha: string, antar: string) => `${maha}の大周期、${antar}の小周期`,
+			until: (name: string, date: string) => `${name}：${date}まで`
+		},
+		unknown: {
+			chandra: '出生時刻が不明なため、ハウスは月のある星座から数えています（チャンドラ・ラグナ）。',
+			noHouses: 'この日は月が星座を移るため、出生時刻がないとチャートにハウスがありません。',
+			southOnly: '南インド式で表示しています。北インド式には第1ハウスが必要です。',
+			noDasha: '大周期とナヴァムシャには出生時刻が必要です。1時間違うだけで日付が数か月ずれます。出生時刻を入力すると表示されます。'
+		},
+		copyLink: 'リンクをコピー',
+		copied: 'コピーしました',
+		sharedChart: '共有されたインド占星術のチャート',
+		basis: {
+			aspects: (a: string, b: string) => `${a}から${b}へのアスペクト`,
+			period: (maha: string, antar: string) => `${maha}／${antar}の周期`
+		}
 	}
 };
 
