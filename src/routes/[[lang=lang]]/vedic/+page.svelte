@@ -216,9 +216,11 @@
 
 {#snippet navamsa(c: VedicChart)}
 	<section class="d9" aria-labelledby="d9-title">
-		<h2 id="d9-title">{msg.vedic.d9}</h2>
-		<p class="d9-note">{msg.vedic.d9Note}</p>
-		<div class="square"><SquareChart chart={c} style={shownStyle} division="d9" /></div>
+		<div class="chart-card">
+			<h2 id="d9-title">{msg.vedic.d9}</h2>
+			<p class="d9-note">{msg.vedic.d9Note}</p>
+			<div class="square"><SquareChart chart={c} style={shownStyle} division="d9" /></div>
+		</div>
 	</section>
 {/snippet}
 
@@ -226,14 +228,17 @@
 
 <section class="hero" class:result={!!result}>
 	<div class="stage">
-		{#if result}
-			<div class="style">
-				<StyleSwitch bind:style={() => shownStyle, pickStyle} locked={southOnly} />
-				{#if southOnly}<p class="note">{msg.vedic.unknown.southOnly}</p>{/if}
-			</div>
-			{#if result.chart.timeKnown}<h2 class="d1">{msg.vedic.d1}</h2>{/if}
-		{/if}
-		<div class="square"><SquareChart chart={result?.chart ?? null} style={shownStyle} /></div>
+		<!-- The chart, its switch and its heading on one dark backdrop, so the moving sky never shows through. -->
+		<div class="chart-card">
+			{#if result}
+				<div class="style">
+					<StyleSwitch bind:style={() => shownStyle, pickStyle} locked={southOnly} />
+					{#if southOnly}<p class="note">{msg.vedic.unknown.southOnly}</p>{/if}
+				</div>
+				{#if result.chart.timeKnown}<h2 class="d1">{msg.vedic.d1}</h2>{/if}
+			{/if}
+			<div class="square"><SquareChart chart={result?.chart ?? null} style={shownStyle} /></div>
+		</div>
 		{#if result?.chart.timeKnown && !phone}{@render navamsa(result.chart)}{/if}
 	</div>
 	<div class="panel">
@@ -273,11 +278,16 @@
 	/* With the navamsa under the birth chart the column is taller than the window: both columns start at the top. */
 	.hero.result { align-items: start; }
 	.stage { position: relative; display: flex; flex-direction: column; align-items: center; }
-	.square { width: 100%; max-width: min(72svh, 40rem); }
-	.style { width: 100%; max-width: 20rem; margin: 0 0 1.25rem; }
+	/*
+	 * The wheel's backdrop in square form: the page colour, a faint glow in the middle, and a feathered edge that
+	 * fades into the sky. The card holds the heading and the switch too, so none of them sits on the bare sky.
+	 */
+	.chart-card { width: 100%; max-width: min(72svh, 40rem); display: flex; flex-direction: column; align-items: center; background: var(--bg); border-radius: 0.75rem; box-shadow: 0 0 2rem 0.75rem var(--bg); padding-top: 0.5rem; }
+	.square { width: 100%; max-width: min(72svh, 40rem); background: radial-gradient(circle closest-side, var(--glow), transparent 94%), var(--bg); border-radius: 0.375rem; }
+	.style { width: min(100%, 22rem); margin: 0 auto 2rem; }
 	.style .note { margin: 0.625rem 0 0; text-align: center; }
 	.note { color: var(--metal); font-size: 0.75rem; }
-	.d1, .d9 h2 { font: 400 1.375rem/1.1 var(--serif); margin: 0 0 0.75rem; text-align: center; }
+	.d1, .d9 h2 { font: 400 1.625rem/1 var(--serif); margin: 0 0 0.875rem; text-align: center; }
 	.d9 { display: flex; flex-direction: column; align-items: center; width: 100%; margin-top: 2.25rem; }
 	.d9-note { max-width: 36ch; margin: 0 0 1rem; color: var(--dim); font-size: 0.8125rem; text-align: center; }
 	h1 { font: 400 clamp(2.375rem, 4.6vw, 3.625rem)/1.02 var(--serif); margin: 0 0 0.875rem; letter-spacing: -0.01em; }
@@ -300,12 +310,18 @@
 	/* Under the chart data: a hairline, then the reading in the panel's width (as on the home page). */
 	.next { margin-top: 1.75rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
 	.next-in { max-width: 26rem; }
+	/* Phones: clear of the header above, as the home page's pair switch. */
+	@media (pointer: coarse) {
+		.style { margin: 1.25rem auto 1.5rem; }
+	}
 	@media (max-width: 53.75em), (pointer: coarse) and (max-height: 32em) {
 		.hero { grid-template-columns: 1fr; padding: 0.375rem 1rem 0.875rem; gap: 0.75rem; min-height: 0; flex: none; }
 		.panel { padding: 1.375rem 1.125rem 1.25rem; }
 		.data { width: auto; margin: 0.25rem 0.5rem 2.25rem; padding: 0.875rem 0.75rem 1.25rem; }
-		.style { margin-bottom: 1rem; }
 		/* After the table, a hairline as between the plate's other parts. */
 		.d9 { margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
 	}
+	/* Inside the data plate (phones) the plate already hides the sky: the card would only show as a darker patch
+	   over the hairline, so only the square keeps its own backdrop. */
+	.data .chart-card { background: none; box-shadow: none; }
 </style>

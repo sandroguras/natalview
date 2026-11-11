@@ -34,12 +34,17 @@
 </div>
 
 <style>
-	/* The same segmented control as the home tabs: two equal halves, the chosen one outlined in gold. */
-	.tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 0.25rem; padding: 0.25rem; border: 1px solid var(--line); border-radius: 999px; }
+	/* The home page's pair switch: two separate pills, the chosen one outlined in gold. Each pill is filled with the
+	   page colour, so the sky never shows through its text. */
+	.tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; padding: 0; border: 0; }
 	.tabs:focus { outline: none; }
-	.tab { min-width: 0; min-height: 2.75rem; padding: 0 0.75rem; border: 1px solid transparent; border-radius: 999px; background: transparent; font: 500 0.875rem var(--sans); color: var(--dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-	.tab:hover:not(:disabled) { color: var(--ink); transform: none; }
+	.tab { min-width: 0; min-height: 2.5rem; padding: 0 0.75rem; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); font: 500 0.875rem var(--sans); color: var(--dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+	.tab:hover:not(:disabled) { border-color: var(--metal); color: var(--ink); transform: none; }
 	.tab:focus-visible { outline: 2px solid var(--metal); outline-offset: 2px; }
 	.tab:disabled { opacity: 0.4; cursor: not-allowed; }
 	.tab.on { background: color-mix(in srgb, var(--metal) 16%, transparent); border-color: var(--metal); color: var(--ink); }
+	/* Touch: 44px targets. */
+	@media (pointer: coarse) {
+		.tab { min-height: 2.75rem; font-size: 0.9375rem; }
+	}
 </style>
