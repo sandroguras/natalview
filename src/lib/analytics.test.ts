@@ -47,6 +47,13 @@ describe('scrubUrl', () => {
 	});
 });
 
+describe('Vedic events', () => {
+	it('exist', async () => {
+		const { ANALYTICS_EVENTS } = await import('./analytics');
+		expect(ANALYTICS_EVENTS).toContain('vedic_style');
+	});
+});
+
 describe('pair events', () => {
 	beforeEach(() => vercelTrack.mockClear());
 

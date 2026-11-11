@@ -22,6 +22,15 @@ describe('redirectTarget', () => {
 		expect(redirectTarget('/ru/', '', ['de'], null)).toBeNull();
 		expect(redirectTarget('/de/', '#x', ['ru'], 'fr')).toBeNull();
 	});
+	it('sends the English Vedic page to the Vedic page in the browser language', () => {
+		expect(redirectTarget('/vedic/', '#x', ['ru'], null)).toBe('/ru/vedic/#x');
+		expect(redirectTarget('/vedic/', '', ['de'], null, '?bg=off')).toBe('/de/vedic/?bg=off');
+		expect(redirectTarget('/vedic/', '', ['en-US'], null)).toBeNull();
+	});
+	it('never redirects from a language Vedic page or any other address', () => {
+		expect(redirectTarget('/ru/vedic/', '#x', ['de'], null)).toBeNull();
+		expect(redirectTarget('/other/', '#x', ['ru'], null)).toBeNull();
+	});
 });
 
 describe('REDIRECT_SCRIPT', () => {
@@ -40,7 +49,7 @@ describe('REDIRECT_SCRIPT', () => {
 	it('does exactly what redirectTarget does', () => {
 		const browsers = [['ru'], ['de-AT'], ['pt-PT'], ['zh-TW', 'zh'], ['zh-CN'], ['ko', 'sv'], ['en-GB', 'fr'], [], ['ko', 'uk-UA']];
 		const stored = [null, 'en', 'ja', 'xx'];
-		for (const b of browsers) for (const s of stored) for (const p of ['/', '/ru/']) {
+		for (const b of browsers) for (const s of stored) for (const p of ['/', '/ru/', '/vedic/', '/ru/vedic/', '/other/']) {
 			expect(run(p, '#c', b, s, '?q'), `${p} ${b} ${s}`).toBe(redirectTarget(p, '#c', b, s, '?q'));
 		}
 	});

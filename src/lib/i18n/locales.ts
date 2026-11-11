@@ -41,6 +41,12 @@ export const HREFLANG: Record<Locale, string> = {
 /** Path of a language's page: English at the root. */
 export const localePath = (l: Locale) => (l === 'en' ? '/' : `/${l}/`);
 
+/** The site's pages: the home screen (natal chart and compatibility) and the Vedic chart. */
+export type SitePage = 'home' | 'vedic';
+
+/** Path of a page in a language: the Vedic page is a folder under the language's root. */
+export const pagePath = (l: Locale, page: SitePage) => (page === 'vedic' ? `${localePath(l)}vedic/` : localePath(l));
+
 export const isLocale = (s: string | null | undefined): s is Locale => !!s && (LOCALES as readonly string[]).includes(s);
 
 /** Traditional Chinese (Taiwan, Hong Kong, Macau): we only have Simplified, which would be the wrong script. */

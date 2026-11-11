@@ -1,46 +1,95 @@
 <script lang="ts">
+	import { track } from '$lib/analytics';
 	import { i18n } from '$lib/i18n/locale.svelte';
-	import type { HomeTab } from './homeTabs';
+	import { pagePath, type SitePage } from '$lib/i18n/locales';
+	import { tabSwitchProps } from '$lib/share/pairState';
+	import { TAB_HASH, type HomeTab } from './homeTabs';
 
-	/** The switch over the home form: one chart, or two people for compatibility. `onpick` hears clicks and keys only. */
-	let { tab = $bindable(), onpick }: { tab: HomeTab; onpick: (tab: HomeTab) => void } = $props();
+	/**
+	 * The switch at the top of the form: one chart, two people for compatibility, or the Vedic chart. On the home
+	 * page the first two switch in place and Vedic is a link to its page; on the Vedic page the first two are links
+	 * back home. `onpick` hears clicks and keys on the in-page tabs only; `onleave` runs before a link pill leaves
+	 * the page, so the page can save the form.
+	 */
+	let {
+		tab = $bindable(),
+		onpick,
+		page = 'home',
+		onleave
+	}: { tab?: HomeTab; onpick?: (tab: HomeTab) => void; page?: SitePage; onleave?: () => void } = $props();
 	const m = $derived(i18n.m);
-	const TABS: HomeTab[] = ['single', 'pair'];
+	type Pill = HomeTab | 'vedic';
+	const PILLS: Pill[] = ['single', 'pair', 'vedic'];
 	const id = $props.id();
 	/** Colours fade only after a tap or key: a page opened on the Compatibility tab shows it lit at once. */
 	let animate = $state(false);
+
+	const current = $derived<Pill>(page === 'vedic' ? 'vedic' : (tab ?? 'single'));
+	/** A pill that opens another page rather than a tab on this one. */
+	const isLink = (key: Pill) => (page === 'vedic' ? key !== 'vedic' : key === 'vedic');
+	const href = (key: Pill) =>
+		key === 'vedic' ? pagePath(i18n.locale, 'vedic') : pagePath(i18n.locale, 'home') + (key === 'pair' ? `#${TAB_HASH}` : '');
+	const label = (key: Pill) => (key === 'single' ? m.home.single : key === 'pair' ? m.home.pair : m.home.vedic);
+	const fullLabel = (key: Pill) => (key === 'single' ? m.home.singleFull : key === 'pair' ? m.home.pairFull : m.home.vedicFull);
 
 	function pick(next: HomeTab) {
 		if (next === tab) return;
 		animate = true;
 		tab = next;
-		onpick(next);
+		onpick?.(next);
 	}
-	// Arrow keys move between the tabs, as in any tab list.
+	/** A link pill: the page saves what it needs, the switch is counted, then the browser follows the link. */
+	function leave(e: MouseEvent, key: Pill) {
+		// A modified click (new tab, new window) just follows the plain link.
+		if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+		onleave?.();
+		track('tab_switch', tabSwitchProps(key, 'click'));
+	}
+	// Arrow keys move between the pills, as in any tab list. An in-page tab opens as it is reached; a link pill
+	// only takes the focus, so the page is never left by an arrow key.
 	function onkey(e: KeyboardEvent) {
+		const el = e.target as HTMLElement;
+		if ((e.key === ' ' || e.key === 'Spacebar') && el instanceof HTMLAnchorElement) {
+			// Space follows a link pill as Enter does (a link alone would scroll the page).
+			e.preventDefault();
+			el.click();
+			return;
+		}
 		if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft' && e.key !== 'Home' && e.key !== 'End') return;
 		e.preventDefault();
-		const i = TABS.indexOf(tab);
-		const next = e.key === 'Home' ? 0 : e.key === 'End' ? TABS.length - 1 : (i + (e.key === 'ArrowRight' ? 1 : -1) + TABS.length) % TABS.length;
-		pick(TABS[next]);
-		document.getElementById(`${id}-${TABS[next]}`)?.focus();
+		const focused = PILLS.findIndex((key) => document.getElementById(`${id}-${key}`) === document.activeElement);
+		const i = focused < 0 ? PILLS.indexOf(current) : focused;
+		const n = PILLS.length;
+		const next = PILLS[e.key === 'Home' ? 0 : e.key === 'End' ? n - 1 : (i + (e.key === 'ArrowRight' ? 1 : -1) + n) % n];
+		if (!isLink(next) && next !== 'vedic') pick(next);
+		document.getElementById(`${id}-${next}`)?.focus();
 	}
 </script>
 
 <div class="tabs" class:animate role="tablist" aria-label={m.home.tabsLabel} tabindex="-1" onkeydown={onkey}>
-	{#each TABS as key (key)}
-		<button
-			type="button" class="tab" class:on={tab === key} id="{id}-{key}" role="tab"
-			aria-selected={tab === key} tabindex={tab === key ? 0 : -1} onclick={() => pick(key)}
-		>{key === 'single' ? m.home.single : m.home.pair}</button>
+	{#each PILLS as key (key)}
+		{#if isLink(key)}
+			<!-- Full page load, as between language pages: the page opens fresh and reads the form handed over. -->
+			<a
+				class="tab" id="{id}-{key}" role="tab" href={href(key)} data-sveltekit-reload aria-selected="false"
+				aria-label={fullLabel(key)} tabindex="-1" onclick={(e) => leave(e, key)}
+			>{label(key)}</a>
+		{:else}
+			<button
+				type="button" class="tab" class:on={current === key} id="{id}-{key}" role="tab" aria-label={fullLabel(key)}
+				aria-selected={current === key} tabindex={current === key ? 0 : -1} onclick={() => key !== 'vedic' && pick(key)}
+			>{label(key)}</button>
+		{/if}
 	{/each}
 </div>
 
 <style>
-	/* One segmented control in the pair pills' style: two equal halves, the open one outlined in gold. */
-	.tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 0.25rem; padding: 0.25rem; margin: 0 0 1.75rem; border: 1px solid var(--line); border-radius: 999px; }
+	/* One segmented control in the pair pills' style: three equal parts, the open one outlined in gold. */
+	.tabs { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.25rem; padding: 0.25rem; margin: 0 0 1.75rem; border: 1px solid var(--line); border-radius: 999px; }
 	.tabs:focus { outline: none; }
-	.tab { min-width: 0; min-height: 2.75rem; padding: 0 0.75rem; border: 1px solid transparent; border-radius: 999px; background: transparent; font: 500 0.875rem var(--sans); color: var(--dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+	.tab { min-width: 0; min-height: 2.75rem; padding: 0 0.375rem; border: 1px solid transparent; border-radius: 999px; background: transparent; font: 500 0.875rem var(--sans); color: var(--dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+	/* A link pill looks like the buttons beside it: text centred in the same 44px pill. */
+	a.tab { display: block; line-height: calc(2.75rem - 2px); text-align: center; text-decoration: none; transition: background 0.2s, color 0.2s, border-color 0.2s; }
 	.tab:hover { color: var(--ink); transform: none; }
 	.tab:focus-visible { outline: 2px solid var(--metal); outline-offset: 2px; }
 	.tabs:not(.animate) .tab { transition: none; }
