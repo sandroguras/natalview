@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { aspectStroke, glyphSpots } from './aspectLines';
+import { WHEEL_ASPECT_BODIES, orbLimit } from '../astro/aspects';
+import { pairFixture } from '../astro/__fixtures__/pair';
+import { aspectStroke, glyphSpots, wheelLines } from './aspectLines';
 
 describe('aspectStroke', () => {
 	it('is thickest for an almost exact aspect and thinner as the orb widens', () => {
@@ -35,5 +37,30 @@ describe('glyphSpots', () => {
 		expect(spots[0]).toEqual([500, 500]);
 		expect(Math.hypot(spots[1][0] - 500, spots[1][1] - 500)).toBeGreaterThanOrEqual(30);
 		expect(spots[1][0]).toBe(500);
+	});
+});
+
+describe('wheelLines', () => {
+	it('leaves out conjunctions and points outside the wheel', async () => {
+		const { pairA } = await pairFixture();
+		const lines = wheelLines(pairA);
+		expect(lines.length).toBeGreaterThan(0);
+		for (const l of lines) {
+			expect(l.type).not.toBe('conjunction');
+			for (const id of [l.a, l.b]) expect(['asc', 'mc', 'fortune', 'vertex']).not.toContain(id);
+		}
+	});
+	it('matches aspectStroke', async () => {
+		const { pairA } = await pairFixture();
+		for (const l of wheelLines(pairA)) {
+			expect({ width: l.width, dotted: l.dotted }).toEqual(aspectStroke(l.orb, orbLimit(l.a, l.b, l.type)));
+		}
+	});
+	it('counts the same as the chart’s aspects the wheel shows', async () => {
+		const { pairA } = await pairFixture();
+		const expected = pairA.aspects.filter(
+			(a) => a.type !== 'conjunction' && WHEEL_ASPECT_BODIES.includes(a.a) && WHEEL_ASPECT_BODIES.includes(a.b)
+		).length;
+		expect(wheelLines(pairA)).toHaveLength(expected);
 	});
 });

@@ -1,0 +1,48 @@
+import { describe, expect, it } from 'vitest';
+import { BOT_PRIVACY, BOT_PRIVACY_CONTACT, BOT_PRIVACY_LOCALES } from './botPrivacy';
+
+const all = (lang: (typeof BOT_PRIVACY_LOCALES)[number]) => {
+	const p = BOT_PRIVACY[lang];
+	return [p.title, p.updated, ...p.sections.flatMap((s) => [s.heading, ...s.body])];
+};
+
+describe('BOT_PRIVACY', () => {
+	it('has English, Russian and Ukrainian', () => {
+		expect(Object.keys(BOT_PRIVACY).sort()).toEqual(['en', 'ru', 'uk']);
+		expect([...BOT_PRIVACY_LOCALES].sort()).toEqual(['en', 'ru', 'uk']);
+	});
+	it('gives every language the same sections, each with text', () => {
+		const n = BOT_PRIVACY.en.sections.length;
+		for (const lang of BOT_PRIVACY_LOCALES) {
+			const { sections } = BOT_PRIVACY[lang];
+			expect(sections).toHaveLength(n);
+			for (const s of sections) {
+				expect(s.heading.trim()).not.toBe('');
+				expect(s.body.length).toBeGreaterThan(0);
+			}
+			// Paragraph for paragraph, so a translation cannot quietly drop a statement.
+			expect(sections.map((s) => s.body.length)).toEqual(BOT_PRIVACY.en.sections.map((s) => s.body.length));
+		}
+	});
+	it('uses no long dashes', () => {
+		for (const lang of BOT_PRIVACY_LOCALES) for (const t of all(lang)) expect(t).not.toMatch(/[—–]/);
+	});
+	it('mentions /delete and /chart in every language', () => {
+		for (const lang of BOT_PRIVACY_LOCALES) {
+			const text = all(lang).join('\n');
+			expect(text).toContain('/delete');
+			expect(text).toContain('/chart');
+		}
+	});
+	it('gives the contact address in every language', () => {
+		expect(BOT_PRIVACY_CONTACT).toBe('privacy@natalview.com');
+		for (const lang of BOT_PRIVACY_LOCALES) expect(all(lang).join('\n')).toContain(BOT_PRIVACY_CONTACT);
+	});
+	it('names Anthropic and the site in every language', () => {
+		for (const lang of BOT_PRIVACY_LOCALES) {
+			const text = all(lang).join('\n');
+			expect(text).toContain('Anthropic');
+			expect(text).toContain('natalview.com');
+		}
+	});
+});

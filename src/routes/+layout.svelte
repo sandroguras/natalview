@@ -3,6 +3,7 @@
 	import { onMount } from 'svelte';
 	import { inject } from '@vercel/analytics';
 	import { dev } from '$app/environment';
+	import { page } from '$app/state';
 	import { beforeSend } from '$lib/analytics';
 	import SkyBackground from '$lib/sky/SkyBackground.svelte';
 	import { headFor } from '$lib/i18n/head';
@@ -25,17 +26,20 @@
 </script>
 
 <svelte:head>
-	<title>{i18n.m.head.title}</title>
-	<meta name="description" content={head.description} />
-	<link rel="canonical" href={head.canonical} />
-	{#each head.alternates as a (a.hreflang)}<link rel="alternate" hreflang={a.hreflang} href={a.href} />{/each}
-	<meta property="og:site_name" content={head.og.siteName} />
-	<meta property="og:type" content="website" />
-	<meta property="og:title" content={head.title} />
-	<meta property="og:description" content={head.description} />
-	<meta property="og:url" content={head.canonical} />
-	<meta property="og:locale" content={head.og.locale} />
-	<meta name="twitter:card" content="summary" />
+	<!-- A page with its own head (the bot's privacy policy) is not the home page in every language. -->
+	{#if !page.data.ownHead}
+		<title>{i18n.m.head.title}</title>
+		<meta name="description" content={head.description} />
+		<link rel="canonical" href={head.canonical} />
+		{#each head.alternates as a (a.hreflang)}<link rel="alternate" hreflang={a.hreflang} href={a.href} />{/each}
+		<meta property="og:site_name" content={head.og.siteName} />
+		<meta property="og:type" content="website" />
+		<meta property="og:title" content={head.title} />
+		<meta property="og:description" content={head.description} />
+		<meta property="og:url" content={head.canonical} />
+		<meta property="og:locale" content={head.og.locale} />
+		<meta name="twitter:card" content="summary" />
+	{/if}
 </svelte:head>
 
 {#if sky && sky !== 'off'}<SkyBackground mode={sky} />{/if}
