@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { GRAHA_ORDER, type GrahaId, type VedicChart, type VedicPoint } from './types';
-import { CHAR_W, LINE_STROKE, NORTH_HOUSES, NUM_FONT, SOUTH_CELLS, blockSize, firstSignOf, labelRows, occupants } from './squareLayout';
+import {
+	CHAR_W, LINE_STROKE, NORTH_AXES, NORTH_FLIP_ORDER, NORTH_HOUSES, NUM_FONT, SOUTH_AXES, SOUTH_CELLS, SOUTH_FLIP_ORDER, blockSize,
+	firstSignOf, labelRows, occupants, projectFlip, southCell, type Segment
+} from './squareLayout';
 
 function inside([x, y]: [number, number], poly: [number, number][]) {
 	let on = false;
@@ -199,5 +202,166 @@ describe('blockSize', () => {
 	it('grows with marks', () => {
 		const plain = blockSize([{ uncertain: false, retrograde: false }], 'corner').width;
 		expect(blockSize(marked(1), 'corner').width).toBeGreaterThan(plain);
+	});
+});
+
+/** Distance from a point to the infinite line through a segment. */
+function distanceToLine([px, py]: [number, number], [[ax, ay], [bx, by]]: Segment) {
+	return Math.abs((bx - ax) * (py - ay) - (by - ay) * (px - ax)) / Math.hypot(bx - ax, by - ay);
+}
+
+/** A point mirrored across the line through a segment. */
+function reflect([px, py]: [number, number], [[ax, ay], [bx, by]]: Segment): [number, number] {
+	const len = Math.hypot(bx - ax, by - ay);
+	const dx = (bx - ax) / len;
+	const dy = (by - ay) / len;
+	const along = (px - ax) * dx + (py - ay) * dy;
+	const fx = ax + along * dx;
+	const fy = ay + along * dy;
+	return [2 * fx - px, 2 * fy - py];
+}
+
+/** The same points, in any order (within 1e-9). */
+function sameSet(a: [number, number][], b: [number, number][]) {
+	expect(a).toHaveLength(b.length);
+	for (const p of a) expect(b.some((q) => Math.hypot(p[0] - q[0], p[1] - q[1]) < 1e-9)).toBe(true);
+}
+
+function onBoundary(p: [number, number], poly: [number, number][]) {
+	return poly.some((a, i) => distanceToSegment(p, a, poly[(i + 1) % poly.length]) < 1e-9);
+}
+
+const onFrame = ([x, y]: [number, number]) => x === 0 || x === 300 || y === 0 || y === 300;
+
+/** Every part with its axis: the 12 North houses (house order) and the 12 South cells (sign order). */
+const PARTS: { name: string; poly: [number, number][]; axis: Segment }[] = [
+	...NORTH_HOUSES.map((h, i) => ({ name: `house ${i + 1}`, poly: h.poly, axis: NORTH_AXES[i] })),
+	...SOUTH_CELLS.map((_, sign) => ({ name: `sign ${sign}`, poly: southCell(sign), axis: SOUTH_AXES[sign] }))
+];
+
+describe('flip order', () => {
+	it('North: the left upper triangle first, then clockwise (houses 3, 2, 1, 12 ... 4)', () => {
+		expect(NORTH_FLIP_ORDER).toEqual([3, 2, 1, 12, 11, 10, 9, 8, 7, 6, 5, 4]);
+		expect([...NORTH_FLIP_ORDER].sort((a, b) => a - b)).toEqual(Array.from({ length: 12 }, (_, i) => i + 1));
+	});
+
+	it('South: Pisces in the top left corner first, then clockwise round the grid', () => {
+		expect(SOUTH_FLIP_ORDER.slice(0, 2)).toEqual([11, 0]);
+		expect([...SOUTH_FLIP_ORDER].sort((a, b) => a - b)).toEqual(Array.from({ length: 12 }, (_, i) => i));
+		// Each cell is next to the one before it, and the first one goes right along the top row.
+		for (let i = 1; i < 12; i++) {
+			const [c0, r0] = SOUTH_CELLS[SOUTH_FLIP_ORDER[i - 1]];
+			const [c1, r1] = SOUTH_CELLS[SOUTH_FLIP_ORDER[i]];
+			expect(Math.abs(c1 - c0) + Math.abs(r1 - r0)).toBe(1);
+		}
+		expect(SOUTH_CELLS[SOUTH_FLIP_ORDER[1]]).toEqual([1, 0]);
+	});
+});
+
+describe('flip axes', () => {
+	it('has an axis for each of the 12 North houses and the 12 South cells', () => {
+		expect(NORTH_AXES).toHaveLength(12);
+		expect(SOUTH_AXES).toHaveLength(12);
+	});
+
+	it('ends every axis on its part\'s outline', () => {
+		for (const p of PARTS) {
+			for (const end of p.axis) expect(onBoundary(end, p.poly), `${p.name} ${end}`).toBe(true);
+		}
+	});
+
+	it('mirrors every part onto itself across its axis', () => {
+		for (const p of PARTS) sameSet(p.poly.map((v) => reflect(v, p.axis)), p.poly);
+	});
+
+	it('North: each triangle about the line from its frame edge\'s middle to its inner vertex', () => {
+		for (const [i, h] of NORTH_HOUSES.entries()) {
+			if (h.shape === 'diamond') continue;
+			const inner = h.poly.find((v) => !onFrame(v))!;
+			const edge = h.poly.filter(onFrame);
+			const mid: [number, number] = [(edge[0][0] + edge[1][0]) / 2, (edge[0][1] + edge[1][1]) / 2];
+			sameSet([...NORTH_AXES[i]], [inner, mid]);
+		}
+	});
+
+	it('North: the top and bottom diamonds about the vertical centre line, the side ones about the horizontal', () => {
+		for (const i of [0, 6]) expect(NORTH_AXES[i].every(([x]) => x === 150)).toBe(true);
+		for (const i of [3, 9]) expect(NORTH_AXES[i].every(([, y]) => y === 150)).toBe(true);
+	});
+
+	it('South: the corner cells about the diagonal from the chart\'s corner, the others about their centre line', () => {
+		for (const [sign, [col, row]] of SOUTH_CELLS.entries()) {
+			const [a, b] = SOUTH_AXES[sign];
+			const corner = (col === 0 || col === 3) && (row === 0 || row === 3);
+			if (corner) {
+				expect([0, 300]).toContain(a[0]);
+				expect([0, 300]).toContain(a[1]);
+				expect(Math.abs(b[0] - a[0])).toBe(75);
+				expect(Math.abs(b[1] - a[1])).toBe(75);
+			} else if (row === 0 || row === 3) {
+				expect(a[0]).toBe(col * 75 + 37.5);
+				expect(b[0]).toBe(col * 75 + 37.5);
+			} else {
+				expect(a[1]).toBe(row * 75 + 37.5);
+				expect(b[1]).toBe(row * 75 + 37.5);
+			}
+		}
+	});
+
+	it('gives each South sign its own cell', () => {
+		for (const [sign, [col, row]] of SOUTH_CELLS.entries()) {
+			sameSet(southCell(sign), [[col * 75, row * 75], [col * 75 + 75, row * 75], [col * 75 + 75, row * 75 + 75], [col * 75, row * 75 + 75]]);
+		}
+	});
+});
+
+describe('projectFlip', () => {
+	const DEPTH = 500;
+	const DIAMOND = PARTS[0];
+	const CORNER = PARTS.find((p) => p.name === 'sign 11')!;
+
+	it('leaves the points where they are at 0', () => {
+		for (const p of [DIAMOND, CORNER]) {
+			const out = projectFlip(p.poly, p.axis, 0, DEPTH);
+			out.forEach((q, i) => {
+				expect(q[0]).toBeCloseTo(p.poly[i][0], 9);
+				expect(q[1]).toBeCloseTo(p.poly[i][1], 9);
+			});
+		}
+	});
+
+	it('lands every part on its own outline at pi: the mirror image of a symmetric shape', () => {
+		for (const p of PARTS) sameSet(projectFlip(p.poly, p.axis, Math.PI, DEPTH), p.poly);
+	});
+
+	it('shows a part edge on at pi/2: every point on the axis line', () => {
+		for (const p of PARTS) {
+			for (const q of projectFlip(p.poly, p.axis, Math.PI / 2, DEPTH)) expect(distanceToLine(q, p.axis)).toBeLessThan(1e-9);
+		}
+	});
+
+	it('works the same about a diagonal axis', () => {
+		const half = projectFlip(CORNER.poly, CORNER.axis, Math.PI / 2, DEPTH);
+		for (const q of half) expect(distanceToLine(q, CORNER.axis)).toBeLessThan(1e-9);
+		sameSet(projectFlip(CORNER.poly, CORNER.axis, Math.PI, DEPTH), CORNER.poly);
+		// Part way, the points on the axis stay put and the others move toward it.
+		const mid = projectFlip(CORNER.poly, CORNER.axis, Math.PI / 3, DEPTH);
+		CORNER.poly.forEach((v, i) => {
+			const d = distanceToLine(v, CORNER.axis);
+			if (d < 1e-9) expect(Math.hypot(mid[i][0] - v[0], mid[i][1] - v[1])).toBeLessThan(1e-9);
+			else expect(distanceToLine(mid[i], CORNER.axis)).toBeLessThan(d);
+		});
+	});
+
+	it('draws the side turning away smaller than the side turning toward the viewer (perspective)', () => {
+		const out = projectFlip(DIAMOND.poly, DIAMOND.axis, Math.PI / 3, DEPTH);
+		const left = out.find((_, i) => DIAMOND.poly[i][0] < 150)!;
+		const right = out.find((_, i) => DIAMOND.poly[i][0] > 150)!;
+		expect(Math.abs(left[0] - 150)).not.toBeCloseTo(Math.abs(right[0] - 150), 3);
+		// With no depth it is a plain squash: both sides the same.
+		const flat = projectFlip(DIAMOND.poly, DIAMOND.axis, Math.PI / 3, Infinity);
+		const l2 = flat.find((_, i) => DIAMOND.poly[i][0] < 150)!;
+		const r2 = flat.find((_, i) => DIAMOND.poly[i][0] > 150)!;
+		expect(Math.abs(l2[0] - 150)).toBeCloseTo(Math.abs(r2[0] - 150), 9);
 	});
 });

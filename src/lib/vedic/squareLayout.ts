@@ -206,3 +206,82 @@ export function pathOf(traces: Trace[]): string {
 	}
 	return d;
 }
+
+/** A straight line from one point to another. */
+export type Segment = [[number, number], [number, number]];
+
+/**
+ * After the lines are inked, every part turns over once, gold side first, and lands showing its number and its
+ * labels. North goes by house (1 to 12): the left upper triangle first, then clockwise.
+ */
+export const NORTH_FLIP_ORDER = [3, 2, 1, 12, 11, 10, 9, 8, 7, 6, 5, 4];
+
+/** South goes by sign (0 Aries to 11 Pisces): Pisces in the top left corner first, then clockwise round the grid. */
+export const SOUTH_FLIP_ORDER = [11, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+
+/**
+ * What each North house turns over about, in house order: a triangle about its line of symmetry (its frame edge's
+ * middle to its inner vertex), the top and bottom diamonds about the vertical centre line, the side ones about the
+ * horizontal. The direction of each segment sets which way the part turns.
+ */
+export const NORTH_AXES: Segment[] = [
+	[[150, 0], [150, 150]],
+	[[75, 0], [75, 75]],
+	[[0, 75], [75, 75]],
+	[[0, 150], [150, 150]],
+	[[0, 225], [75, 225]],
+	[[75, 225], [75, 300]],
+	[[150, 150], [150, 300]],
+	[[225, 225], [225, 300]],
+	[[225, 225], [300, 225]],
+	[[150, 150], [300, 150]],
+	[[225, 75], [300, 75]],
+	[[225, 0], [225, 75]]
+];
+
+/** A South sign's cell as a polygon, clockwise from its top left corner. */
+export function southCell(sign: number): [number, number][] {
+	const x = SOUTH_CELLS[sign][0] * 75;
+	const y = SOUTH_CELLS[sign][1] * 75;
+	return [[x, y], [x + 75, y], [x + 75, y + 75], [x, y + 75]];
+}
+
+/**
+ * What each South cell turns over about, in sign order: a corner cell about the diagonal from the chart's corner to
+ * its inner corner, the middle cells of the top and bottom rows about their vertical centre line, those of the side
+ * columns about their horizontal one.
+ */
+export const SOUTH_AXES: Segment[] = SOUTH_CELLS.map(([col, row]): Segment => {
+	const x = col * 75;
+	const y = row * 75;
+	const edgeCol = col === 0 || col === 3;
+	const edgeRow = row === 0 || row === 3;
+	if (edgeCol && edgeRow) {
+		return [[col === 0 ? x : x + 75, row === 0 ? y : y + 75], [col === 0 ? x + 75 : x, row === 0 ? y + 75 : y]];
+	}
+	if (edgeRow) return [[x + 37.5, y], [x + 37.5, y + 75]];
+	return [[x, y + 37.5], [x + 75, y + 37.5]];
+});
+
+/**
+ * A part turned by `theta` (0 to pi) about its axis, as seen from in front: each point keeps its place along the
+ * axis, its distance across it shrinks with cos(theta), and perspective (eye `depth` u in front) draws the side
+ * coming toward the viewer larger. At pi a shape symmetric about its axis lies on its own outline again.
+ */
+export function projectFlip(poly: [number, number][], [[ax, ay], [bx, by]]: Segment, theta: number, depth: number): [number, number][] {
+	const len = Math.hypot(bx - ax, by - ay);
+	const dx = (bx - ax) / len;
+	const dy = (by - ay) / len;
+	const nx = -dy;
+	const ny = dx;
+	const cx = (ax + bx) / 2;
+	const cy = (ay + by) / 2;
+	const co = Math.cos(theta);
+	const si = Math.sin(theta);
+	return poly.map(([x, y]) => {
+		const along = (x - cx) * dx + (y - cy) * dy;
+		const u = (x - cx) * nx + (y - cy) * ny;
+		const f = depth === Infinity ? 1 : depth / (depth + u * si);
+		return [cx + along * f * dx + u * co * f * nx, cy + along * f * dy + u * co * f * ny];
+	});
+}
