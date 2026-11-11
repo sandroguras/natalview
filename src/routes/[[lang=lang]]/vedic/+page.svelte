@@ -7,7 +7,7 @@
 	import { DEFAULT_SETTINGS } from '$lib/astro/types';
 	import type { ExportMeta } from '$lib/export/aiText';
 	import BirthForm from '$lib/form/BirthForm.svelte';
-	import { markBuiltHere, saveDraft, takeDraft, takeOwnLink, wasBuiltHere } from '$lib/form/draft';
+	import { markBuiltHere, markOwnLink, markPairNextLink, saveDraft, takeDraft, takeOwnLink, wasBuiltHere } from '$lib/form/draft';
 	import HomeTabs from '$lib/form/HomeTabs.svelte';
 	import type { BirthFormValue } from '$lib/form/types';
 	import { i18n } from '$lib/i18n/locale.svelte';
@@ -377,6 +377,12 @@
 	}
 
 	/** Off to the home page: the form typed here goes along (this tab only; blocked storage just means it starts empty). */
+	/** Natal or Match over a chart: the visitor's own chart is marked as theirs on the way (someone else's stays shared). */
+	function leaveResult(key: 'single' | 'pair' | 'vedic') {
+		if (!shared) markOwnLink(westernHref);
+		if (key === 'pair') markPairNextLink(westernHref);
+	}
+
 	function leave() {
 		try {
 			saveDraft($state.snapshot(form), sessionStorage);
@@ -446,7 +452,10 @@
 	<div class="panel" bind:offsetHeight={panelH} style:top={result ? `${Math.min(STICKY_GAP, innerH - panelH - STICKY_GAP)}px` : null}>
 		{#if engineError}<p class="err">{engineError}</p>{/if}
 		{#if result}
-			<VedicPanel chart={result.chart} meta={result.meta} share={result.share} style={shownStyle} {shared} {westernHref} {nowJd} still={quiet} bind:topic onedit={edit} onnew={startOwn} onsettle={finish} />
+			<!-- The switch stays over the chart: Natal is the same birth as a Western chart, Match that chart with a
+			     second person's form after it. -->
+			<HomeTabs page="vedic" hrefs={{ single: westernHref, pair: westernHref }} onleave={leaveResult} />
+			<VedicPanel chart={result.chart} meta={result.meta} share={result.share} style={shownStyle} {shared} {nowJd} still={quiet} bind:topic onedit={edit} onnew={startOwn} onsettle={finish} />
 		{:else}
 			<HomeTabs page="vedic" onleave={leave} />
 			<h1>{msg.vedic.titleBefore}<br /><i>{msg.vedic.titleAccent}</i></h1>

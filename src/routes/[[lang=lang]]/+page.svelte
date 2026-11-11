@@ -29,7 +29,9 @@
 	import Wheel from '$lib/wheel/Wheel.svelte';
 	import { i18n } from '$lib/i18n/locale.svelte';
 	import { onScreen } from '$lib/share/current.svelte';
-	import { markBuiltHere, saveDraft, takeDraft, takeHomeDraft, takeOwnLink, wasBuiltHere } from '$lib/form/draft';
+	import { markBuiltHere, markOwnLink, saveDraft, takeDraft, takeHomeDraft, takeOwnLink, takePairNextLink, wasBuiltHere } from '$lib/form/draft';
+	import { pagePath } from '$lib/i18n/locales';
+	import { vedicFragment } from '$lib/vedic/vedicLink';
 	import HomeTabs from '$lib/form/HomeTabs.svelte';
 	import PersonLine from '$lib/form/PersonLine.svelte';
 	import { chipLabels, formSunSign, isTabHash, pairStepFor, precheckPair, TAB_HASH, type HomeTab, type PairStep } from '$lib/form/homeTabs';
@@ -186,8 +188,10 @@
 		if (both) return openSharedPair(both);
 		const short = parseShort(location.hash);
 		if (short) {
-			// The visitor's own chart, opened from the Vedic page: built as theirs, not shown as shared.
+			// The visitor's own chart, opened from the Vedic page: built as theirs, not shown as shared. Match pressed
+			// there: the second person's form follows.
 			const own = takeOwnLink();
+			const pairNext = takePairNextLink();
 			const place = await resolveSharedPlace(short.place, i18n.locale);
 			if (!place) {
 				engineError = msg.errors.linkPlace;
@@ -195,9 +199,12 @@
 			}
 			form = { date: short.date, time: short.time, settings: short.settings, offsetOverrideMinutes: short.offsetMinutes, place };
 			// Back from the Vedic page with a chart this page has already built: shown finished, not built again.
-			if (own) return cast({ still: wasBuiltHere('home', form) });
-			track('open_shared');
-			cast({ instant: true });
+			if (own) await cast({ still: wasBuiltHere('home', form) || pairNext });
+			else {
+				track('open_shared');
+				await cast({ instant: true });
+			}
+			if (pairNext && chart) startPair('top');
 			return;
 		}
 		// Older long links (base64 JSON) keep working.
@@ -357,6 +364,20 @@
 			saveDraft($state.snapshot(form), sessionStorage);
 		} catch {}
 	}
+	/** The same birth on the Vedic page (its own sidereal settings; only the node travels). */
+	const vedicHref = $derived(share ? `${pagePath(i18n.locale, 'vedic')}#${vedicFragment(share)}` : '');
+
+	/** The switch over a chart: Natal back to the one chart, Match to the second person's form. */
+	function pickResultTab(tab: HomeTab) {
+		track('tab_switch', tabSwitchProps(tab, 'click'));
+		if (tab === 'pair') startPair('top');
+		else backToOne(view === 'second' ? 'cancel' : 'back');
+	}
+	/** Vedic over a chart: the visitor's own chart is marked as theirs on the way; someone else's stays shared. */
+	function leaveResult(key: 'single' | 'pair' | 'vedic') {
+		if (key === 'vedic' && !instant) markOwnLink(vedicHref);
+	}
+
 	function pickTab(tab: HomeTab) {
 		engineError = '';
 		// The first person may have been changed on the Natal chart tab: step 2 only while they can still be cast.
@@ -577,6 +598,8 @@
 		{#if engineError}<p class="err">{engineError}</p>{/if}
 		{#if linkNote}<p class="link-note">{linkNote}</p>{/if}
 		{#if showResult && chart && meta && share}
+			<!-- The switch stays over a chart: the same birth as a Vedic chart, or a second person for Match. -->
+			<HomeTabs tab={view === 'single' ? 'single' : 'pair'} onpick={pickResultTab} hrefs={{ vedic: vedicHref }} onleave={leaveResult} />
 			{#if view === 'second'}
 				<BirthForm bind:value={formB} oncast={() => castB()} second={{ settings: chart.input.settings, oncancel: cancelSecond }} />
 			{:else if paired && pair}

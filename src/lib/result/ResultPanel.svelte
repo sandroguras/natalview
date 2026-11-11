@@ -1,10 +1,7 @@
 <script lang="ts">
 	import { SIGN_GLYPHS, elementOf } from '$lib/astro/glyphs';
 	import { i18n } from '$lib/i18n/locale.svelte';
-	import { LOCALE_INFO, pagePath } from '$lib/i18n/locales';
-	import { markOwnLink } from '$lib/form/draft';
-	import { tabSwitchProps } from '$lib/share/pairState';
-	import { vedicFragment } from '$lib/vedic/vedicLink';
+	import { LOCALE_INFO } from '$lib/i18n/locales';
 	import { dateEcho } from '$lib/time/dates';
 	import type { Chart } from '$lib/astro/types';
 	import { track } from '$lib/analytics';
@@ -45,8 +42,6 @@
 		})
 	);
 	/** "10 March 1990, 09:15 · Kyiv, Ukraine" for the shared-chart caption. */
-	/** The same birth on the Vedic page (its own sidereal settings; only the node travels). */
-	const vedicHref = $derived(`${pagePath(i18n.locale, 'vedic')}#${vedicFragment(share)}`);
 	const sharedLine = $derived.by(() => {
 		return `${dateEcho(meta.date, LOCALE_INFO[i18n.locale].intl)}${meta.time ? `, ${meta.time}` : ''} · ${meta.placeLabel}`;
 	});
@@ -77,9 +72,6 @@
 	{#if shared && onnew}
 		<button class="own" onclick={onnew}>{msg.buttons.makeOwn}</button>
 	{/if}
-	<!-- A full page load: the Vedic page reads the birth from its address. The visitor's own chart is marked as
-	     theirs on the way, so it does not arrive as a shared one; someone else's stays shared. -->
-	<a class="vedic" href={vedicHref} data-sveltekit-reload onclick={() => { if (!shared) markOwnLink(vedicHref); track('tab_switch', tabSwitchProps('vedic', 'click')); }}>{msg.vedic.toVedic}</a>
 	<button class="edit" onclick={onedit}>{msg.buttons.editDetails}</button>
 </div>
 
@@ -122,11 +114,6 @@
 	.own:hover { border-color: var(--metal); }
 	.edit { display: block; margin: 1.25rem auto 0; background: none; border: 0; color: var(--dim); font: 400 0.75rem var(--sans); text-decoration: underline; text-underline-offset: 0.1875rem; }
 	.edit:hover { color: var(--metal); transform: none; }
-	/* "Open as a Vedic chart": the same quiet link as "Edit details", just above it (as on the Vedic page). */
-	.vedic { display: block; width: fit-content; margin: 1.25rem auto 0; color: var(--dim); font: 400 0.75rem var(--sans); text-decoration: underline; text-underline-offset: 0.1875rem; }
-	.vedic:hover { color: var(--metal); }
-	.vedic:focus-visible { outline: 2px solid var(--metal); outline-offset: 2px; }
-	.vedic + .edit { margin-top: 0.5rem; }
 	.warn { color: var(--hard); font-size: 0.8125rem; margin: 0 0 0.625rem; }
 	.note { color: var(--metal); font-size: 0.75rem; margin: 0 0 0.625rem; }
 	/* Touch: 44px targets and 16px text in the select. */
@@ -134,7 +121,5 @@
 		.own { min-height: 2.75rem; }
 		.edit { display: flex; align-items: center; min-height: 2.75rem; padding: 0 1rem; margin-top: 0.75rem; }
 		.deep { min-height: 3rem; }
-		.vedic { display: flex; align-items: center; min-height: 2.75rem; padding: 0 1rem; margin-top: 0.75rem; }
-		.vedic + .edit { margin-top: 0; }
 	}
 </style>

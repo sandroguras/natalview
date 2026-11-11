@@ -9,14 +9,22 @@
 	 * The switch at the top of the form: one chart, two people for compatibility, or the Vedic chart. On the home
 	 * page the first two switch in place and Vedic is a link to its page; on the Vedic page the first two are links
 	 * back home. `onpick` hears clicks and keys on the in-page tabs only; `onleave` runs before a link pill leaves
-	 * the page, so the page can save the form.
+	 * the page, so the page can save the form. Over a chart the switch stays, and `hrefs` points a pill at that
+	 * same chart on the other page instead of at an empty form.
 	 */
 	let {
 		tab = $bindable(),
 		onpick,
 		page = 'home',
-		onleave
-	}: { tab?: HomeTab; onpick?: (tab: HomeTab) => void; page?: SitePage; onleave?: () => void } = $props();
+		onleave,
+		hrefs
+	}: {
+		tab?: HomeTab; onpick?: (tab: HomeTab) => void; page?: SitePage;
+		/** Before a link pill leaves the page, with the pill being followed. */
+		onleave?: (key: 'single' | 'pair' | 'vedic') => void;
+		/** Where a pill leads instead of the other page's empty form; such a pill is always a link. */
+		hrefs?: Partial<Record<'single' | 'pair' | 'vedic', string>>;
+	} = $props();
 	const m = $derived(i18n.m);
 	type Pill = HomeTab | 'vedic';
 	const PILLS: Pill[] = ['single', 'pair', 'vedic'];
@@ -26,9 +34,10 @@
 
 	const current = $derived<Pill>(page === 'vedic' ? 'vedic' : (tab ?? 'single'));
 	/** A pill that opens another page rather than a tab on this one. */
-	const isLink = (key: Pill) => (page === 'vedic' ? key !== 'vedic' : key === 'vedic');
+	const isLink = (key: Pill) => hrefs?.[key] !== undefined || (page === 'vedic' ? key !== 'vedic' : key === 'vedic');
 	const href = (key: Pill) =>
-		key === 'vedic' ? pagePath(i18n.locale, 'vedic') : pagePath(i18n.locale, 'home') + (key === 'pair' ? `#${TAB_HASH}` : '');
+		hrefs?.[key] ??
+		(key === 'vedic' ? pagePath(i18n.locale, 'vedic') : pagePath(i18n.locale, 'home') + (key === 'pair' ? `#${TAB_HASH}` : ''));
 	const label = (key: Pill) => (key === 'single' ? m.home.single : key === 'pair' ? m.home.pair : m.home.vedic);
 	const fullLabel = (key: Pill) => (key === 'single' ? m.home.singleFull : key === 'pair' ? m.home.pairFull : m.home.vedicFull);
 
@@ -42,7 +51,7 @@
 	function leave(e: MouseEvent, key: Pill) {
 		// A modified click (new tab, new window) just follows the plain link.
 		if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-		onleave?.();
+		onleave?.(key);
 		track('tab_switch', tabSwitchProps(key, 'click'));
 	}
 	// Arrow keys move between the pills, as in any tab list. An in-page tab opens as it is reached; a link pill

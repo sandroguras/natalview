@@ -387,8 +387,6 @@ const ro: Messages = {
 			southOnly: 'Afișată în stil sud-indian: cel nord-indian are nevoie de o primă casă.',
 			noDasha: 'Perioadele și navamsa au nevoie de ora nașterii: o oră mută datele cu luni întregi. Adaugă ora nașterii ca să le vezi.'
 		},
-		toWestern: 'Deschide ca hartă occidentală',
-		toVedic: 'Deschide ca hartă vedică',
 		skipLabel: 'Hartă vedică. Apasă pentru a sări peste animație.',
 		sharedChart: 'O hartă vedică distribuită de cineva',
 		basis: {

@@ -389,8 +389,6 @@ const de: Messages = {
 			southOnly: 'Im südindischen Stil gezeigt: Der nordindische braucht ein erstes Haus.',
 			noDasha: 'Die Perioden und das Navamsa brauchen die Geburtszeit: Eine Stunde verschiebt die Daten um Monate. Gib deine Geburtszeit an, um sie zu sehen.'
 		},
-		toWestern: 'Als westliches Horoskop öffnen',
-		toVedic: 'Als vedisches Horoskop öffnen',
 		skipLabel: 'Vedisches Horoskop. Drücken, um die Animation zu überspringen.',
 		sharedChart: 'Ein geteiltes vedisches Horoskop',
 		basis: {

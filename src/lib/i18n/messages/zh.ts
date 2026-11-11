@@ -371,8 +371,6 @@ const zh: Messages = {
 			southOnly: '以南印度式显示：北印度式需要第一宫。',
 			noDasha: '大运和九分盘需要出生时间：相差一小时，日期就会差几个月。添加出生时间即可查看。'
 		},
-		toWestern: '用西方星盘打开',
-		toVedic: '用吠陀星盘打开',
 		skipLabel: '吠陀星盘图。点击可跳过动画。',
 		sharedChart: '别人分享的吠陀星盘',
 		basis: {

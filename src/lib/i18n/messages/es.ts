@@ -387,8 +387,6 @@ const es: Messages = {
 			southOnly: 'Se muestra en el estilo del sur de la India: el del norte necesita una primera casa.',
 			noDasha: 'Los periodos y la navamsa necesitan la hora de nacimiento: una hora cambia las fechas en meses. Añade tu hora de nacimiento para verlos.'
 		},
-		toWestern: 'Abrir como carta occidental',
-		toVedic: 'Abrir como carta védica',
 		skipLabel: 'Carta védica. Pulsa para saltar la animación.',
 		sharedChart: 'Una carta védica que alguien compartió',
 		basis: {

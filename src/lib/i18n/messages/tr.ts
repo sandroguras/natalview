@@ -374,8 +374,6 @@ const tr: Messages = {
 			southOnly: 'Güney Hint stilinde gösteriliyor: Kuzey Hint stili için birinci ev gerekir.',
 			noDasha: 'Dönemler ve navamşa için doğum saati gerekir: bir saat, tarihleri aylarca kaydırır. Görmek için doğum saatini ekle.'
 		},
-		toWestern: 'Batı haritası olarak aç',
-		toVedic: 'Vedik harita olarak aç',
 		skipLabel: 'Vedik harita. Animasyonu geçmek için bas.',
 		sharedChart: 'Birinin paylaştığı Vedik harita',
 		basis: {

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { DEFAULT_SETTINGS } from '$lib/astro/types';
-import { markBuilt, markOwnChart, saveDraft, saveHomeDraft, takeDraft, takeHomeDraft, takeOwnChart, wasBuilt } from './draft';
+import { markBuilt, markOwnChart, markPairNext, saveDraft, saveHomeDraft, takeDraft, takeHomeDraft, takeOwnChart, takePairNext, wasBuilt } from './draft';
 import type { BirthFormValue } from './types';
 
 const memory = () => {
@@ -107,5 +107,22 @@ describe('charts already built on a page in this tab', () => {
 		const blocked = { getItem: () => { throw new Error('blocked'); }, setItem: () => { throw new Error('blocked'); }, removeItem: () => { throw new Error('blocked'); } };
 		expect(() => markBuilt('home', form, blocked)).not.toThrow();
 		expect(wasBuilt('home', form, blocked)).toBe(false);
+	});
+});
+
+describe('a second person next, after crossing from the Vedic page', () => {
+	it('asks the home page once, for the exact chart only', () => {
+		const s = memory();
+		markPairNext('abc123', s);
+		expect(takePairNext('#zzz', s)).toBe(false);
+		markPairNext('abc123', s);
+		expect(takePairNext('#abc123', s)).toBe(true);
+		expect(takePairNext('#abc123', s)).toBe(false);
+	});
+	it('is independent of the own-chart note', () => {
+		const s = memory();
+		markPairNext('abc123', s);
+		expect(takeOwnChart('#abc123', s)).toBe(false);
+		expect(takePairNext('#abc123', s)).toBe(true);
 	});
 });

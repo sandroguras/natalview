@@ -400,8 +400,6 @@ const fr: Messages = {
 			southOnly: 'Affichée dans le style du Sud de l’Inde : celui du Nord a besoin d’une première maison.',
 			noDasha: 'Les périodes et la navamsa demandent l’heure de naissance : une heure décale les dates de plusieurs mois. Ajoutez votre heure de naissance pour les voir.'
 		},
-		toWestern: 'Ouvrir en thème occidental',
-		toVedic: 'Ouvrir en thème védique',
 		skipLabel: 'Thème védique. Appuyez pour passer l’animation.',
 		sharedChart: 'Un thème védique partagé',
 		basis: {

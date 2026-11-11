@@ -387,8 +387,6 @@ const pl: Messages = {
 			southOnly: 'Pokazano w stylu południowoindyjskim: północnoindyjski wymaga pierwszego domu.',
 			noDasha: 'Okresy i navamsa wymagają godziny urodzenia: jedna godzina przesuwa daty o miesiące. Dodaj godzinę urodzenia, aby je zobaczyć.'
 		},
-		toWestern: 'Otwórz jako horoskop zachodni',
-		toVedic: 'Otwórz jako horoskop wedyjski',
 		skipLabel: 'Horoskop wedyjski. Naciśnij, by pominąć animację.',
 		sharedChart: 'Horoskop wedyjski udostępniony przez kogoś',
 		basis: {

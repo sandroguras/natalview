@@ -84,6 +84,48 @@ export function takeOwnChart(hash: string, storage: Storage): boolean {
 	}
 }
 
+const PAIR_NEXT_KEY = 'natal-pair-next';
+
+/**
+ * Match pressed over a Vedic chart: the home page opens that chart (its link is the part after '#') and then the
+ * form for the second person. Kept in this tab only, read once.
+ */
+export function markPairNext(fragment: string, storage: Storage): void {
+	try {
+		storage.setItem(PAIR_NEXT_KEY, fragment);
+	} catch {
+		// Storage blocked: the home page just shows the chart.
+	}
+}
+
+/** Whether the second person's form should follow the chart in this address; the note is forgotten either way. */
+export function takePairNext(hash: string, storage: Storage): boolean {
+	try {
+		const mark = storage.getItem(PAIR_NEXT_KEY);
+		storage.removeItem(PAIR_NEXT_KEY);
+		const fragment = hash.replace(/^#/, '');
+		return !!fragment && mark === fragment;
+	} catch {
+		return false;
+	}
+}
+
+/** In the browser: markPairNext for a link to the home page. */
+export function markPairNextLink(href: string): void {
+	try {
+		markPairNext(href.split('#')[1] ?? '', sessionStorage);
+	} catch {}
+}
+
+/** In the browser: takePairNext for this page's address. */
+export function takePairNextLink(): boolean {
+	try {
+		return takePairNext(location.hash, sessionStorage);
+	} catch {
+		return false;
+	}
+}
+
 /** In the browser: marks the chart in a link to the other page as the visitor's own (sessionStorage can throw). */
 export function markOwnLink(href: string): void {
 	try {

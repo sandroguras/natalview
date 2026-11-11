@@ -383,8 +383,6 @@ const it: Messages = {
 			southOnly: 'Mostrata in stile sud indiano: quello nord indiano ha bisogno di una prima casa.',
 			noDasha: 'I periodi e la navamsa richiedono l’ora di nascita: un’ora sposta le date di mesi. Aggiungi l’ora di nascita per vederli.'
 		},
-		toWestern: 'Apri come tema occidentale',
-		toVedic: 'Apri come tema vedico',
 		skipLabel: 'Tema vedico. Premi per saltare l’animazione.',
 		sharedChart: 'Un tema vedico condiviso da qualcuno',
 		basis: {

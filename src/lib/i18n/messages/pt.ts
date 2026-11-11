@@ -385,8 +385,6 @@ const pt: Messages = {
 			southOnly: 'Mostrado no estilo sul-indiano: o norte-indiano precisa de uma primeira casa.',
 			noDasha: 'Os períodos e a navamsa precisam da hora de nascimento: uma hora muda as datas em meses. Adicione sua hora de nascimento para vê-los.'
 		},
-		toWestern: 'Abrir como mapa ocidental',
-		toVedic: 'Abrir como mapa védico',
 		skipLabel: 'Mapa védico. Toque para pular a animação.',
 		sharedChart: 'Um mapa védico que alguém compartilhou',
 		basis: {

@@ -397,10 +397,6 @@ const en = {
 			southOnly: 'Shown in the South Indian style: the North Indian one needs a first house.',
 			noDasha: 'The periods and the navamsa need the birth time: one hour changes the dates by months. Add your birth time to see them.'
 		},
-		/** A link from the Vedic result to the same birth as a Western chart on the home page. */
-		toWestern: 'Open as a Western chart',
-		/** On the Western single-chart result: the same birth on the Vedic page. */
-		toVedic: 'Open as a Vedic chart',
 		/** The square chart while it is being drawn: a click or Enter skips to the finished chart. */
 		skipLabel: 'Vedic chart. Press to skip the animation.',
 		sharedChart: 'A Vedic chart someone shared',
