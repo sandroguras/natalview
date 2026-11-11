@@ -1,12 +1,28 @@
 <script lang="ts">
+	import { untrack } from 'svelte';
 	import { i18n } from '$lib/i18n/locale.svelte';
 	import { elementOf } from '$lib/astro/glyphs';
+	import { afterglow, clamp01, easeInOutSine, easeOutBack, easeOutQuint, progress } from '$lib/wheel/timeline';
 	import type { ChartStyle, Division } from './chartStyle';
-	import { LABEL_GAP, LINE_STEP, LINE_STROKE, MARK_R_SCALE, MARK_RAISE, NORTH_HOUSES, NUM_FONT, SOUTH_CELLS, firstSignOf, labelRows, occupants, type HouseShape, type Occupant } from './squareLayout';
+	import {
+		FRAME_SWEEP, LABEL_GAP, LINE_STEP, LINE_STROKE, MARK_R_SCALE, MARK_RAISE, NORTH_HOUSES, NORTH_TRACES, NUM_FONT, SOUTH_CELLS,
+		SOUTH_TRACES, firstSignOf, labelRows, occupants, pathOf, polylinePath, type HouseShape, type Occupant
+	} from './squareLayout';
+	import {
+		SQUARE_TIMELINE, cornerWindow, inkWindow, labelFadeWindow, labelOffset, labelWindow, linesWindow, markWindow, numberWindow,
+		ornamentFadeWindow, pointAlong, traceWindow, turnFrom, turnWindow
+	} from './squareTimeline';
 	import type { VedicChart } from './types';
 
-	/** The square chart. `chart` null draws the empty frame. North needs a first house; without one the South drawing is used. */
-	let { chart, style, division = 'd1' }: { chart: VedicChart | null; style: ChartStyle; division?: Division } = $props();
+	/**
+	 * The square chart. `chart` null draws the empty frame. North needs a first house; without one the South drawing is used.
+	 * `t`: ms since the build began (below 0: not begun; Infinity: complete), every frame a pure function of it, as
+	 * the wheel. `onskip` ends the build (click, Enter or Space while it runs). `idle`: the empty chart's inner shape
+	 * turns slowly while there is no chart.
+	 */
+	let {
+		chart, style, division = 'd1', t = Infinity, onskip, idle = false
+	}: { chart: VedicChart | null; style: ChartStyle; division?: Division; t?: number; onskip?: () => void; idle?: boolean } = $props();
 	const msg = $derived(i18n.m);
 
 	const first = $derived(chart ? firstSignOf(chart, division) : null);
@@ -51,6 +67,112 @@
 		}
 		return parts.length ? `${head}. ${parts.join('. ')}` : head;
 	});
+
+	// Ids inside this <svg> carry the instance's id: the page shows two squares at once.
+	const uid = $props.id();
+	const laserId = `square-laser-${uid}`;
+	const rot = (a: number) => `rotate(${a.toFixed(2)} 150 150)`;
+	const xy = (n: number) => n.toFixed(2);
+
+	/** Lines before the laser reaches them: drawn at this share of their final strength, as pencil before ink. */
+	const PENCIL = 0.55;
+	/** The empty chart's inner shape turns at the wheel's zodiac speed, in degrees a second. */
+	const IDLE_SPEED = 4.5;
+
+	// Idle: the inner diamond (North) or the centre ornament (South) turns slowly beside the form. It picks up where
+	// it stopped, and its angle is where the cast's turn into place starts. None with reduced motion.
+	let idleDeg = $state(0);
+	$effect(() => {
+		if (chart || !idle || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+		const base = untrack(() => idleDeg);
+		let began: number | null = null;
+		let raf = requestAnimationFrame(function spin(now: number) {
+			began ??= now;
+			idleDeg = base + ((now - began) / 1000) * IDLE_SPEED;
+			raf = requestAnimationFrame(spin);
+		});
+		return () => cancelAnimationFrame(raf);
+	});
+
+	/** Where the turn into place starts: a gentle forward turn from the idle angle (a quarter turn after another chart). */
+	let from = $state(turnFrom(0));
+	let drawn: VedicChart | null = null;
+	$effect.pre(() => {
+		const c = chart;
+		if (c && c !== drawn) {
+			from = turnFrom(drawn ? 0 : untrack(() => idleDeg));
+			// The build ends with the shape at rest at 0, so a later idle spin goes on from there.
+			idleDeg = 0;
+		}
+		drawn = c;
+	});
+
+	// Frame values: a pure function of t once a chart is shown.
+	const scale = $derived(division === 'd9' ? SQUARE_TIMELINE.D9_SCALE : 1);
+	/** The birth chart turns its inner shape into place; the navamsa has no idle to continue from. */
+	const turns = $derived(division === 'd1');
+	const T = $derived(chart ? t : -1);
+	/** Only while the build runs is there anything to skip. */
+	const building = $derived(!!chart && t !== Infinity);
+	/** At rest the chart is drawn exactly as a still picture: one path for the lines, no wrappers' values. */
+	const complete = $derived(!!chart && t === Infinity);
+	const turnE = $derived(chart ? easeOutQuint(progress(T, turnWindow(scale))) : 0);
+	const angle = $derived(chart ? (turns ? from * (1 - turnE) : 0) : idleDeg);
+
+	const traces = $derived(north ? NORTH_TRACES : SOUTH_TRACES);
+	const tracePaths = $derived(traces.map((tr) => polylinePath(tr.points)));
+	/** Each line: how much is inked, how strong its pencil is, its afterglow and the laser tip. */
+	const tracing = $derived(
+		traces.map((tr, i) => {
+			const w = traceWindow(tr.phase, scale);
+			const p = chart ? easeInOutSine(progress(T, w)) : 0;
+			// North: the diamond brightens while it turns; the diagonals have no pencil beside the form (the idle shows
+			// the diamond alone) and in the birth chart's build, only in the navamsa's.
+			const pencil = !north ? PENCIL : tr.turns ? PENCIL + (1 - PENCIL) * turnE : chart && !turns ? PENCIL : 0;
+			return { d: tracePaths[i], turning: tr.turns, p, pencil, glow: chart ? afterglow(T, w) : 0, tip: p > 0 && p < 1 ? pointAlong(tr.points, p) : null };
+		})
+	);
+	const SWEEP_D = FRAME_SWEEP.map(polylinePath).join('');
+	/** The laser's pass along the frame: two tips, then a glow over the whole frame. */
+	const sweep = $derived.by(() => {
+		if (!chart) return { glow: 0, tips: [] as [number, number][] };
+		const w = inkWindow(scale);
+		const p = easeInOutSine(progress(T, w));
+		return { glow: afterglow(T, w), tips: p > 0 && p < 1 ? FRAME_SWEEP.map((s) => pointAlong(s, p)) : [] };
+	});
+	/** North: where the four diagonals meet, a flash as they finish. */
+	const flash = $derived(chart && north ? afterglow(T, linesWindow(scale)) : 0);
+	const markE = $derived(chart ? easeInOutSine(progress(T, markWindow(scale))) : 0);
+	/** South: the centre ornament, faded out as the short lines are inked; only the birth chart's build has one. */
+	const ornament = $derived(north ? 0 : chart ? (turns ? PENCIL * (1 - progress(T, ornamentFadeWindow(scale))) : 0) : PENCIL);
+	/** South: the stroke across the first sign's corner. */
+	const cornerTrace = $derived.by(() => {
+		const w = cornerWindow(scale);
+		const p = chart ? easeInOutSine(progress(T, w)) : 0;
+		return { w, p, glow: chart ? afterglow(T, w) : 0 };
+	});
+
+	interface Frame { opacity: string | undefined; transform: string | undefined }
+	const REST: Frame = { opacity: undefined, transform: undefined };
+	/** A sign number pops in about its own point. */
+	function numberFrame(k: number, [x, y]: [number, number]): Frame {
+		if (complete) return REST;
+		const e = easeOutBack(progress(T, numberWindow(k, scale)));
+		const s = 0.55 + 0.45 * e;
+		return { opacity: clamp01(e).toFixed(3), transform: `matrix(${s.toFixed(4)} 0 0 ${s.toFixed(4)} ${xy(x * (1 - s))} ${xy(y * (1 - s))})` };
+	}
+	/** A South sign name fades in from a little to the right. */
+	function nameFrame(k: number): Frame {
+		if (complete) return REST;
+		const e = easeOutQuint(progress(T, numberWindow(k, scale)));
+		return { opacity: e.toFixed(3), transform: `translate(${xy(4 * (1 - e))} 0)` };
+	}
+	/** A house's labels arrive from the middle of the chart, outward. */
+	function labelFrame(k: number, target: [number, number]): Frame {
+		if (complete) return REST;
+		const [dx, dy] = labelOffset(target, easeOutQuint(progress(T, labelWindow(k, scale))));
+		return { opacity: easeInOutSine(progress(T, labelFadeWindow(k, scale))).toFixed(3), transform: `translate(${xy(dx)} ${xy(dy)})` };
+	}
 </script>
 
 {#snippet block(labels: Occupant[], shape: HouseShape, cx: number, cy: number)}
@@ -62,41 +184,133 @@
 	{/each}
 {/snippet}
 
-<svg class="chart" viewBox="-4 -4 308 308" role="img" aria-label={label}>
+{#snippet tip([x, y]: [number, number])}
+	<g filter="url(#{laserId})">
+		<circle cx={xy(x)} cy={xy(y)} r="3" fill="var(--laser)" opacity=".55" />
+		<circle cx={xy(x)} cy={xy(y)} r="1.1" fill="var(--laser-core)" />
+	</g>
+{/snippet}
+
+<!-- The lines while the laser inks them: the part not yet reached in pencil, the part behind the tip in full. -->
+{#snippet inking(turning: boolean)}
+	{#each tracing as tr, i (i)}
+		{#if tr.turning === turning}
+			{#if tr.p < 1 && tr.pencil > 0}
+				<g opacity={tr.pencil.toFixed(3)}><path class="line" stroke-width={LINE_STROKE} d={tr.d} pathLength="1" stroke-dasharray="1" stroke-dashoffset={(-tr.p).toFixed(4)} /></g>
+			{/if}
+			{#if tr.p > 0}
+				<path class="line" stroke-width={LINE_STROKE} d={tr.d} pathLength="1" stroke-dasharray="1" stroke-dashoffset={(1 - tr.p).toFixed(4)} />
+			{/if}
+			{#if tr.glow > 0}
+				<path d={tr.d} fill="none" stroke="var(--laser)" stroke-width="0.9" opacity={(tr.glow * 0.85).toFixed(3)} filter="url(#{laserId})" />
+			{/if}
+			{#if tr.tip}{@render tip(tr.tip)}{/if}
+		{/if}
+	{/each}
+{/snippet}
+
+<!-- The laser's pass along the frame: nothing is redrawn, only two tips and the glow they leave. -->
+{#snippet frameSweep()}
+	{#if sweep.glow > 0}
+		<path d={SWEEP_D} fill="none" stroke="var(--laser)" stroke-width="0.9" opacity={(sweep.glow * 0.85).toFixed(3)} filter="url(#{laserId})" />
+	{/if}
+	{#each sweep.tips as p, i (i)}{@render tip(p)}{/each}
+{/snippet}
+
+<!-- svelte-ignore a11y_no_noninteractive_tabindex (tabindex is 0 only while role is "button") -->
+<svg
+	class="chart"
+	viewBox="-4 -4 308 308"
+	role={building ? 'button' : 'img'}
+	tabindex={building ? 0 : -1}
+	aria-label={building ? msg.vedic.skipLabel : label}
+	onclick={() => building && onskip?.()}
+	onkeydown={(e) => {
+		if (building && (e.key === 'Enter' || e.key === ' ')) {
+			e.preventDefault();
+			onskip?.();
+		}
+	}}
+	class:clickable={building}
+>
+	{#if !complete}
+		<defs>
+			<!-- In user space: most of these lines are level or upright, and a box of no height would clip their glow. -->
+			<filter id={laserId} filterUnits="userSpaceOnUse" x="-20" y="-20" width="340" height="340">
+				<feGaussianBlur stdDeviation="1.5" result="blur" />
+				<feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+			</filter>
+		</defs>
+	{/if}
 	{#if north}
-		{#if first !== null}<polygon class="tint" points={NORTH_HOUSES[0].poly.map((p) => p.join(',')).join(' ')} />{/if}
+		{#if first !== null}<polygon class="tint" points={NORTH_HOUSES[0].poly.map((p) => p.join(',')).join(' ')} opacity={complete ? undefined : markE.toFixed(3)} />{/if}
 		<rect class="frame" x="0" y="0" width="300" height="300" />
 		<rect class="frame2" x="3.5" y="3.5" width="293" height="293" />
-		<path class="line" stroke-width={LINE_STROKE} d="M0 0L300 300M300 0L0 300M150 0L300 150L150 300L0 150Z" />
+		{#if complete}
+			<path class="line" stroke-width={LINE_STROKE} d={pathOf(NORTH_TRACES)} />
+		{:else}
+			{@render inking(false)}
+			<!-- The inner diamond turns into place while it is inked. -->
+			<g transform={rot(angle)}>{@render inking(true)}</g>
+			{#if flash > 0}
+				<g filter="url(#{laserId})" opacity={flash.toFixed(3)}>
+					<circle cx="150" cy="150" r="5" fill="var(--laser)" opacity=".55" />
+					<circle cx="150" cy="150" r="2" fill="var(--laser-core)" />
+				</g>
+			{/if}
+			{@render frameSweep()}
+		{/if}
 		{#each NORTH_HOUSES as h, i (i)}
 			{#if occ && first !== null}
 				{@const sign = (first + i) % 12}
-				{@render block(occ[sign].labels, h.shape, h.centre[0], h.centre[1])}
-				<text class="num" x={h.number[0]} y={h.number[1]} text-anchor="middle" dominant-baseline="middle" font-size={NUM_FONT}>{sign + 1}</text>
+				{@const lf = labelFrame(i, h.centre)}
+				{@const nf = numberFrame(i, h.number)}
+				<g opacity={lf.opacity} transform={lf.transform}>{@render block(occ[sign].labels, h.shape, h.centre[0], h.centre[1])}</g>
+				<text class="num" x={h.number[0]} y={h.number[1]} text-anchor="middle" dominant-baseline="middle" font-size={NUM_FONT} opacity={nf.opacity} transform={nf.transform}>{sign + 1}</text>
 			{/if}
 		{/each}
 	{:else}
-		{#if first !== null}<rect class="tint" x={SOUTH_CELLS[first][0] * 75} y={SOUTH_CELLS[first][1] * 75} width="75" height="75" />{/if}
+		{#if first !== null}<rect class="tint" x={SOUTH_CELLS[first][0] * 75} y={SOUTH_CELLS[first][1] * 75} width="75" height="75" opacity={complete ? undefined : markE.toFixed(3)} />{/if}
 		<rect class="frame" x="0" y="0" width="300" height="300" />
 		<rect class="frame2" x="3.5" y="3.5" width="293" height="293" />
-		<path class="line" stroke-width={LINE_STROKE} d="M75 0V300M225 0V300M0 75H300M0 225H300M150 0V75M150 225V300M0 150H75M225 150H300" />
+		{#if complete}
+			<path class="line" stroke-width={LINE_STROKE} d={pathOf(SOUTH_TRACES)} />
+		{:else}
+			{@render inking(false)}
+			<!-- The wheel's rose in square form: it turns into place, then fades before the signs arrive. -->
+			{#if ornament > 0}<g transform={rot(angle)} opacity={ornament.toFixed(3)}><path class="ornament" d="M150 90L210 150L150 210L90 150Z" /></g>{/if}
+			{@render frameSweep()}
+		{/if}
 		{#if first !== null}
 			{@const x = SOUTH_CELLS[first][0] * 75}
 			{@const y = SOUTH_CELLS[first][1] * 75}
-			<path class="frame corner" d="M{x} {y + 20}L{x + 20} {y}" />
+			{#if complete}
+				<path class="frame corner" d="M{x} {y + 20}L{x + 20} {y}" />
+			{:else}
+				{#if cornerTrace.p > 0}<path class="frame corner" d="M{x} {y + 20}L{x + 20} {y}" pathLength="1" stroke-dasharray="1" stroke-dashoffset={(1 - cornerTrace.p).toFixed(4)} />{/if}
+				{#if cornerTrace.glow > 0}<path d="M{x} {y + 20}L{x + 20} {y}" fill="none" stroke="var(--laser)" stroke-width="0.9" opacity={(cornerTrace.glow * 0.85).toFixed(3)} filter="url(#{laserId})" />{/if}
+				{#if cornerTrace.p > 0 && cornerTrace.p < 1}{@render tip(pointAlong([[x, y + 20], [x + 20, y]], cornerTrace.p))}{/if}
+			{/if}
 		{/if}
 		{#if occ}
 			{#each SOUTH_CELLS as [col, row], sign (sign)}
-				<text class="sign {elementOf(sign)}" x={col * 75 + (sign === first ? 24 : 6)} y={row * 75 + 13}>{msg.signs[sign]}</text>
-				{@render block(occ[sign].labels, 'corner', col * 75 + 37.5, row * 75 + 43)}
+				{@const nf = nameFrame(sign)}
+				{@const lf = labelFrame(sign, [col * 75 + 37.5, row * 75 + 43])}
+				<text class="sign {elementOf(sign)}" x={col * 75 + (sign === first ? 24 : 6)} y={row * 75 + 13} opacity={nf.opacity} transform={nf.transform}>{msg.signs[sign]}</text>
+				<g opacity={lf.opacity} transform={lf.transform}>{@render block(occ[sign].labels, 'corner', col * 75 + 37.5, row * 75 + 43)}</g>
 			{/each}
-			<text class="mid" x="150" y="155" text-anchor="middle">{division === 'd1' ? msg.vedic.d1 : msg.vedic.d9}</text>
+			<text class="mid" x="150" y="155" text-anchor="middle" opacity={complete ? undefined : markE.toFixed(3)}>{division === 'd1' ? msg.vedic.d1 : msg.vedic.d9}</text>
 		{/if}
 	{/if}
 </svg>
 
 <style>
-	.chart { display: block; width: 100%; height: auto; }
+	/* Visible overflow: the laser's glow along the frame may reach a little past the drawing. */
+	.chart { display: block; width: 100%; height: auto; overflow: visible; }
+	.clickable { cursor: pointer; }
+	/* No box after a mouse click; keyboard users get a thin ring instead, as on the wheel. */
+	.chart:focus { outline: none; }
+	.chart:focus-visible { outline: 1.5px solid var(--metal); outline-offset: 0.375rem; }
 	/* Every text has a halo of the page colour, so lines pass under it (the wheel's 6 u halo at this scale). */
 	text { font-family: var(--mono); paint-order: stroke; stroke: var(--bg); stroke-width: 2.5px; stroke-linejoin: round; }
 	/* The wheel's double rim in square form: a gold rule and a fainter hairline inside it. */
@@ -106,6 +320,8 @@
 	/* House lines in the wheel's cusp gold; the width comes from LINE_STROKE. */
 	.line { stroke: var(--metal); fill: none; opacity: 0.55; }
 	.tint { fill: var(--glow); }
+	/* South's centre ornament, only while the chart is empty or being drawn. */
+	.ornament { fill: none; stroke: var(--metal); stroke-width: 0.6; }
 	.pl { fill: var(--ink); font-weight: 500; }
 	.asc { fill: var(--metal); font-weight: 500; }
 	.num { fill: var(--metal); }
