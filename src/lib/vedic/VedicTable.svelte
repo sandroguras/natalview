@@ -46,15 +46,15 @@
 	<table class:untimed={!chart.timeKnown}>
 		<thead>
 			<tr>
-				<th class="g"></th>
+				<th class="g" aria-hidden="true"></th>
 				<th class="n">{m.vedic.table.graha}</th>
-				<th class="s"></th>
+				<th class="s" aria-hidden="true"></th>
 				<th class="sn">{m.vedic.table.sign}</th>
 				<th class="d">{m.vedic.table.degree}</th>
 				<th class="h">{m.vedic.table.house}</th>
-				<th class="spacer"></th>
+				<th class="spacer" aria-hidden="true"></th>
 				<th class="k">{m.vedic.table.nakshatra}</th>
-				<th class="p"></th>
+				<th class="p" aria-hidden="true"></th>
 			</tr>
 		</thead>
 		<tbody>

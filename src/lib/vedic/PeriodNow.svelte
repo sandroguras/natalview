@@ -1,8 +1,7 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
 	import { i18n } from '$lib/i18n/locale.svelte';
 	import { LOCALE_INFO } from '$lib/i18n/locales';
-	import { dashaView, jdNow, monthYearWithin } from './dashaView';
+	import { dashaView, monthYearWithin } from './dashaView';
 	import { grahaName } from './names';
 	import type { VedicChart } from './types';
 
@@ -11,20 +10,17 @@
 	 * clock, read after mount, as the page is prerendered: nothing shows before that.
 	 */
 	let {
-		chart, birthYear, birthMonth
+		chart, nowJd, birthYear, birthMonth
 	}: {
 		chart: VedicChart;
+		/** The visitor's "now" as a Julian day, read by the page after mount; null before that. */
+		nowJd: number | null;
 		/** The local birth year and month (1 to 12), which can differ from the UTC ones near a month's turn. */
 		birthYear: number;
 		birthMonth: number;
 	} = $props();
 	const m = $derived(i18n.m);
 	const intl = $derived(LOCALE_INFO[i18n.locale].intl);
-
-	let nowJd = $state<number | null>(null);
-	onMount(() => {
-		nowJd = jdNow();
-	});
 
 	const view = $derived(chart.dasha && nowJd !== null ? dashaView(chart.dasha, chart.birthJd, nowJd, { year: birthYear, month: birthMonth }) : null);
 	const name = (id: Parameters<typeof grahaName>[0]) => grahaName(id, m);

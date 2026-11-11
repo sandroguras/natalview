@@ -1,8 +1,7 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
 	import { i18n } from '$lib/i18n/locale.svelte';
 	import { LOCALE_INFO } from '$lib/i18n/locales';
-	import { dashaView, jdNow, monthYearOf } from './dashaView';
+	import { dashaView, monthYearOf } from './dashaView';
 	import { grahaName } from './names';
 	import type { VedicChart } from './types';
 
@@ -12,9 +11,11 @@
 	 * timeline shows with no row current. The current row opens to its sub-periods, closed at first.
 	 */
 	let {
-		chart, birthYear, birthMonth
+		chart, nowJd, birthYear, birthMonth
 	}: {
 		chart: VedicChart;
+		/** The visitor's "now" as a Julian day, read by the page after mount; null before that. */
+		nowJd: number | null;
 		/** The local birth year and month (1 to 12), which can differ from the UTC ones near a month's turn. */
 		birthYear: number;
 		birthMonth: number;
@@ -22,11 +23,6 @@
 	const m = $derived(i18n.m);
 	const intl = $derived(LOCALE_INFO[i18n.locale].intl);
 	const id = $props.id();
-
-	let nowJd = $state<number | null>(null);
-	onMount(() => {
-		nowJd = jdNow();
-	});
 
 	const view = $derived(chart.dasha ? dashaView(chart.dasha, chart.birthJd, nowJd ?? Number.NEGATIVE_INFINITY, { year: birthYear, month: birthMonth }) : null);
 	const name = (g: Parameters<typeof grahaName>[0]) => grahaName(g, m);

@@ -22,9 +22,11 @@
 	 * Western chart, edit the details, cast your own).
 	 */
 	let {
-		chart, meta, share, shared, westernHref, topic = $bindable(), onedit, onnew
+		chart, meta, share, shared, westernHref, nowJd, topic = $bindable(), onedit, onnew
 	}: {
 		chart: VedicChart; meta: ExportMeta; share: ShareState;
+		/** "Now" as the page read it after mount (null before), shared with the periods timeline. */
+		nowJd: number | null;
 		/** The home page with this birth in its address, in the visitor's Western settings. */
 		westernHref: string;
 		/** Someone else's chart from a link: say so, and offer a way to cast your own. */
@@ -77,12 +79,13 @@
 		{#each big3 as b, i (i)}
 			<li>
 				<small>{b.label}</small>
-				<span>{#if b.signs.length}<span class="sym {elementOf(b.signs[0])}" class:unsure={b.signs.length > 1}>{SIGN_GLYPHS[b.signs[0]]}</span> {/if}{b.text}</span>
+				<!-- A space after the glyph, as the home panel's big three has between glyph and name. -->
+				<span>{#if b.signs.length}<span class="sym {elementOf(b.signs[0])}" class:unsure={b.signs.length > 1} aria-hidden="true">{SIGN_GLYPHS[b.signs[0]]}</span>{' '}{/if}{b.text}</span>
 			</li>
 		{/each}
 	</ul>
 
-	<PeriodNow {chart} birthYear={Number(meta.date.slice(0, 4))} birthMonth={Number(meta.date.slice(5, 7))} />
+	<PeriodNow {chart} {nowJd} birthYear={Number(meta.date.slice(0, 4))} birthMonth={Number(meta.date.slice(5, 7))} />
 
 	{#if houseNote}<p class="note">{houseNote}</p>{/if}
 	{#if !chart.timeKnown}<p class="note">{m.vedic.unknown.noDasha}</p>{/if}

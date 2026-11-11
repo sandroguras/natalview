@@ -23,6 +23,7 @@
 	import { isPhoneLayout, PHONE_LAYOUT } from '$lib/ui/layout';
 	import SiteHeader from '$lib/ui/SiteHeader.svelte';
 	import { castVedic } from '$lib/vedic/castVedic';
+	import { jdNow } from '$lib/vedic/dashaView';
 	import { readStyle, saveStyle, type ChartStyle } from '$lib/vedic/chartStyle';
 	import PeriodTimeline from '$lib/vedic/PeriodTimeline.svelte';
 	import SquareChart from '$lib/vedic/SquareChart.svelte';
@@ -52,6 +53,11 @@
 	setReadingSession(reading);
 	/** Phones show the navamsa after the table, desktops under the birth chart. */
 	let phone = $state(false);
+	/**
+	 * "Now" for the periods, read once after mount (the page is prerendered, so it stays out of the HTML), so the
+	 * panel's current period and the timeline's current row always agree.
+	 */
+	let nowJd = $state<number | null>(null);
 	let reduced = false;
 	/**
 	 * Which link lookup or cast is the latest. Both wait (place shard, ephemeris), so an older one can finish
@@ -92,6 +98,7 @@
 		onLayout();
 		mq.addEventListener('change', onLayout);
 		style = readStyle(styleStorage());
+		nowJd = jdNow();
 		initEphemeris().catch(() => (engineError = msg.errors.engine));
 		if (readVedicHash(location.hash)) void openShared();
 		else takeFormDraft();
@@ -252,7 +259,7 @@
 	<div class="panel">
 		{#if engineError}<p class="err">{engineError}</p>{/if}
 		{#if result}
-			<VedicPanel chart={result.chart} meta={result.meta} share={result.share} {shared} {westernHref} bind:topic onedit={edit} onnew={startOwn} />
+			<VedicPanel chart={result.chart} meta={result.meta} share={result.share} {shared} {westernHref} {nowJd} bind:topic onedit={edit} onnew={startOwn} />
 		{:else}
 			<HomeTabs page="vedic" onleave={leave} />
 			<h1>{msg.vedic.titleBefore}<br /><i>{msg.vedic.titleAccent}</i></h1>
@@ -268,7 +275,7 @@
 		<!-- The table, and the periods beside it on wide screens (under it otherwise), as the home page's elements grid. -->
 		<div class="body">
 			<VedicTable chart={result.chart} />
-			<PeriodTimeline chart={result.chart} birthYear={Number(result.meta.date.slice(0, 4))} birthMonth={Number(result.meta.date.slice(5, 7))} />
+			<PeriodTimeline chart={result.chart} birthYear={Number(result.meta.date.slice(0, 4))} birthMonth={Number(result.meta.date.slice(5, 7))} {nowJd} />
 		</div>
 		{#if result.chart.timeKnown && phone}{@render navamsa(result.chart)}{/if}
 		<!-- The reading again, so someone who has read down to here can ask without scrolling back up. -->
@@ -320,7 +327,9 @@
 	.sec { display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid var(--line); padding-top: 0.75rem; margin-bottom: 0.875rem; gap: 0.75rem; flex-wrap: wrap; }
 	.sec h2 { font: 400 1.625rem/1 var(--serif); margin: 0; }
 	@media (min-width: 70em) {
-		.body { display: grid; grid-template-columns: max-content minmax(16rem, 24rem); justify-content: space-between; column-gap: 3.5rem; align-items: start; }
+		.body { display: grid; grid-template-columns: minmax(0, max-content) minmax(16rem, 24rem); justify-content: space-between; column-gap: 3.5rem; align-items: start; }
+		/* The table's track may shrink below its natural width: its own scroller takes over, not the page. */
+		.body > :global(:first-child) { min-width: 0; }
 	}
 	/* Under the chart data: a hairline, then the reading in the panel's width (as on the home page). */
 	.next { margin-top: 1.75rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
