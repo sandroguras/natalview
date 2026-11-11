@@ -24,7 +24,8 @@ export const sameAsEnglish: string[] = [
 	'bodies.vertex',
 	'aspects.sextile',
 	'aspects.opposition',
-	'table.counts'
+	'table.counts',
+	'vedic.d9', 'vedic.table.nakshatra', 'vedic.table.pada'
 ];
 
 /** French counts: 0 and 1 are singular, 2 and more plural. */
@@ -46,9 +47,13 @@ const fr: Messages = {
 		pairLede: 'Vous et une personne qui vous est chère : découvrez où vos thèmes se rejoignent.'
 	},
 	home: {
-		tabsLabel: 'Thème astral ou compatibilité',
-		single: 'Thème astral',
-		pair: 'Compatibilité'
+		tabsLabel: 'Thème astral, compatibilité ou thème védique',
+		single: 'Astral',
+		pair: 'Couple',
+		vedic: 'Védique',
+		singleFull: 'Thème astral',
+		pairFull: 'Compatibilité',
+		vedicFull: 'Thème védique (Jyotish)'
 	},
 	header: {
 		tagline: 'Gratuit. Sans inscription. Logiciel libre.',
@@ -346,6 +351,78 @@ const fr: Messages = {
 		],
 		unknownTime: (who: string) =>
 			`L’heure de naissance de ${who} est inconnue : ignorez les maisons, l’Ascendant et le MC de ${who}, et considérez la Lune de ${who} comme approximative.`
+	},
+	/** The Vedic (Jyotish) chart page at /vedic. */
+	vedic: {
+		head: {
+			title: 'Astrologie védique (Jyotish) : thème astral gratuit avec nakshatras et dashas | NatalView',
+			description: 'Votre thème astral védique, gratuit et sans inscription : la carte carrée, les nakshatras, votre période actuelle et une lecture écrite directement sur la page.'
+		},
+		titleBefore: 'Votre thème,',
+		titleAccent: 'à la manière védique.',
+		lede: 'Le Jyotish, aussi appelé astrologie védique : le zodiaque sidéral, la carte carrée, les nakshatras et les périodes de votre vie.',
+		style: { label: 'Style de carte', north: 'Nord de l’Inde', south: 'Sud de l’Inde' },
+		d1: 'Thème astral',
+		d9: 'Navamsa (D9)',
+		d9Note: 'La carte de la neuvième partie, lue à côté du thème astral pour le côté intérieur de chaque planète.',
+		table: {
+			graha: 'Planète',
+			sign: 'Signe',
+			degree: 'Degré',
+			house: 'Maison',
+			nakshatra: 'Nakshatra',
+			approx: 'env.',
+			pada: (n: number) => `pada ${n}`,
+			or: (a: string, b: string) => `${a} ou ${b}`
+		},
+		lagna: 'Lagna',
+		lagnaPlain: 'ascendant',
+		sanskrit: { sun: 'Surya', moon: 'Chandra', mars: 'Mangala', mercury: 'Budha', jupiter: 'Guru', venus: 'Shukra', saturn: 'Shani', rahu: 'Rahu', ketu: 'Ketu' },
+		abbr: { lagna: 'As', sun: 'Su', moon: 'Mo', mars: 'Ma', mercury: 'Me', jupiter: 'Ju', venus: 'Ve', saturn: 'Sa', rahu: 'Ra', ketu: 'Ke' },
+		nakshatras: [
+			'Ashwini', 'Bharani', 'Krittika', 'Rohini', 'Mrigashira', 'Ardra', 'Punarvasu', 'Pushya', 'Ashlesha',
+			'Magha', 'Purva Phalguni', 'Uttara Phalguni', 'Hasta', 'Chitra', 'Swati', 'Vishakha', 'Anuradha', 'Jyeshtha',
+			'Mula', 'Purva Ashadha', 'Uttara Ashadha', 'Shravana', 'Dhanishta', 'Shatabhisha', 'Purva Bhadrapada', 'Uttara Bhadrapada', 'Revati'
+		],
+		period: {
+			now: 'Votre période actuelle',
+			terms: 'période = mahadasha, sous-période = antardasha',
+			timeline: 'Les périodes de votre vie',
+			current: 'en cours',
+			subPeriods: 'Sous-périodes',
+			none: 'Aucune période en cours : le cycle de 120 ans compté depuis cette naissance est terminé.',
+			line: (maha: string, antar: string) => `Période : ${maha}, sous-période : ${antar}`,
+			until: (name: string, date: string) => `${name} jusqu’à ${date}`
+		},
+		unknown: {
+			chandra: 'Les maisons sont comptées depuis le signe de la Lune (Chandra lagna), car l’heure de naissance est inconnue.',
+			noHouses: 'Ce jour-là, la Lune change de signe : sans heure de naissance, le thème n’a donc pas de maisons.',
+			southOnly: 'Affichée dans le style du Sud de l’Inde : celui du Nord a besoin d’une première maison.',
+			noDasha: 'Les périodes et la navamsa demandent l’heure de naissance : une heure décale les dates de plusieurs mois. Ajoutez votre heure de naissance pour les voir.'
+		},
+		skipLabel: 'Thème védique. Appuyez pour passer l’animation.',
+		sharedChart: 'Un thème védique partagé',
+		basis: {
+			aspects: (a: string, b: string) => `Aspect : ${a} sur ${b}`,
+			period: (maha: string, antar: string) => `Période ${maha} / ${antar}`
+		},
+		download: { imageSub: 'PNG · carte carrée et tableau', textSub: '.txt · thème, périodes et prompt' },
+		share: { nativeTitle: 'Mon thème védique' },
+		image: { title: 'Thème védique' },
+		ai: {
+			intro: [
+				'Vous êtes un astrologue védique attentif et expérimenté. Lisez le thème védique (Jyotish) ci-dessous et',
+				'expliquez-le dans un langage simple et chaleureux, pour une personne qui ne connaît pas l’astrologie.'
+			],
+			guidelines: [
+				'- Abordez l’astrologie comme un outil d’introspection, pas comme une prédiction du destin.',
+				'- Aucun conseil médical, juridique ou financier. Aucune prédiction de mort, de maladie ou de catastrophe.',
+				'- Commencez par la vue d’ensemble (Lagna, signe de la Lune, nakshatra de la Lune), puis les tendances les plus marquantes et la période actuelle.',
+				'- Citez les positions précises sur lesquelles repose chaque point.',
+				'- Terminez en m’invitant à poser d’autres questions.'
+			],
+			unknownTime: 'L’heure de naissance est inconnue : il n’y a ni Lagna ni périodes. Les maisons, si elles figurent, partent de la Lune.'
+		}
 	}
 };
 

@@ -9,6 +9,10 @@ describe('switchHref', () => {
 	});
 	it('goes to the root for English', () => expect(switchHref('en', '#x')).toBe('/#x'));
 	it('keeps a query string', () => expect(switchHref('de', '#x', '?bg=off')).toBe('/de/?bg=off#x'));
+	it('stays on the Vedic page', () => {
+		expect(switchHref('ja', '#x', '', 'vedic')).toBe('/ja/vedic/#x');
+		expect(switchHref('en', '', '?bg=off', 'vedic')).toBe('/vedic/?bg=off');
+	});
 });
 
 describe('chartUrl', () => {

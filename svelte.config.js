@@ -8,5 +8,14 @@ import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
  */
 export default {
 	preprocess: vitePreprocess(),
-	kit: { adapter: adapter() }
+	kit: {
+		adapter: adapter(),
+		prerender: {
+			// "#compatibility" names the home page's Compatibility tab, which the page opens itself (src/lib/form/homeTabs.ts),
+			// so no element carries that id. Any other missing "#…" still fails the build.
+			handleMissingId: ({ id, message }) => {
+				if (id !== 'compatibility') throw new Error(message);
+			}
+		}
+	}
 };

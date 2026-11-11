@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { LOCALES, LOCALE_INFO, pickLocale } from './locales';
+import { LOCALES, LOCALE_INFO, pagePath, pickLocale } from './locales';
 import { loadMessages } from './index';
 
 describe('pickLocale', () => {
@@ -55,5 +55,16 @@ describe('the paid button', () => {
 			expect(m.buttons.deep, l).not.toMatch(words);
 			expect(JSON.stringify(m.deep), l).not.toMatch(words);
 		}
+	});
+});
+
+describe('pagePath', () => {
+	it('puts the home page at the language root', () => {
+		expect(pagePath('en', 'home')).toBe('/');
+		expect(pagePath('ru', 'home')).toBe('/ru/');
+	});
+	it('puts the Vedic page in a folder under the language root', () => {
+		expect(pagePath('en', 'vedic')).toBe('/vedic/');
+		expect(pagePath('ru', 'vedic')).toBe('/ru/vedic/');
 	});
 });

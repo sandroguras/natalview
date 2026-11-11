@@ -12,6 +12,8 @@ import ru from '$lib/i18n/messages/ru';
 import type { Reading, ReadingEvent } from '$lib/reading/types';
 import { handleReading } from './handle';
 import type { Prompt } from './prompt';
+import { READING_SCHEMA, VEDIC_READING_SCHEMA } from './schema';
+import { knownTime, unknownTime } from './vedicFixture';
 
 let body: string;
 const reading: Reading = {
@@ -127,6 +129,36 @@ describe('handleReading', () => {
 		await (await handleReading(pairBody, deps(f.stream))).text();
 		const names = pairLabels(pairA, pairB, ru);
 		expect(f.calls[0].system).toContain(`"${names.a}" and "${names.b}"`);
+	});
+
+	it('gives Claude the Western schema for a natal chart', async () => {
+		const f = fake([text]);
+		await (await handleReading(body, deps(f.stream))).text();
+		expect(f.calls[0].schema).toBe(READING_SCHEMA);
+	});
+
+	it('streams a Vedic reading with the Jyotish prompt and the Vedic schema', async () => {
+		for (const req of [knownTime('work', 'en'), unknownTime(null, 'ru')]) {
+			const f = fake(pieces(text, 5));
+			const r = await handleReading(JSON.stringify(req), deps(f.stream));
+			expect(r.status).toBe(200);
+			expect(await events(r)).toEqual([
+				{ t: 'section', section: reading.sections[0] },
+				{ t: 'section', section: reading.sections[1] },
+				{ t: 'summary', text: 'Sum.' },
+				{ t: 'end' }
+			]);
+			expect(f.calls).toHaveLength(1);
+			expect(f.calls[0].schema).toBe(VEDIC_READING_SCHEMA);
+			expect(f.calls[0].system).toContain('Jyotish');
+		}
+	});
+
+	it('refuses a Vedic request with a pair topic before calling the model', async () => {
+		const f = fake([text]);
+		const r = await handleReading(JSON.stringify({ ...knownTime(), topic: 'friendship' }), deps(f.stream));
+		expect(r.status).toBe(400);
+		expect(f.calls).toHaveLength(0);
 	});
 
 	it('removes Chinese or Japanese characters that slipped into a reading in another language', async () => {

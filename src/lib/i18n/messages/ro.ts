@@ -5,7 +5,8 @@ export const sameAsEnglish: string[] = [
 	'pair.numbered', 'pair.aspect', 'pair.orb', 'reading.orb',
 	'bodies.venus', 'bodies.jupiter', 'bodies.saturn', 'bodies.uranus', 'bodies.pluto',
 	'bodies.lilith', 'bodies.chiron', 'bodies.vertex', 'signs[9]',
-	'form.zodiac', 'form.tropical', 'table.modes.fixed', 'table.modes.mutable', 'table.separatingShort', 'share.incognito'
+	'form.zodiac', 'form.tropical', 'table.modes.fixed', 'table.modes.mutable', 'table.separatingShort', 'share.incognito',
+	'vedic.d9', 'vedic.table.nakshatra', 'vedic.table.pada'
 ];
 
 /** Romanian counts: 1 punct, 2–19 puncte, 20 de puncte (Intl: one, few, other). */
@@ -31,9 +32,13 @@ const ro: Messages = {
 		pairLede: 'Tu și cineva la care ții: vezi unde se întâlnesc hărțile voastre.'
 	},
 	home: {
-		tabsLabel: 'Hartă natală sau compatibilitate',
-		single: 'Hartă natală',
-		pair: 'Compatibilitate'
+		tabsLabel: 'Hartă natală, compatibilitate sau hartă vedică',
+		single: 'Natală',
+		pair: 'Cuplu',
+		vedic: 'Vedică',
+		singleFull: 'Hartă natală',
+		pairFull: 'Compatibilitate',
+		vedicFull: 'Hartă vedică (Jyotish)'
 	},
 	header: {
 		tagline: 'Gratuit. Fără cont. Cod deschis.',
@@ -333,6 +338,78 @@ const ro: Messages = {
 		],
 		unknownTime: (who: string) =>
 			`Ora nașterii pentru ${who} nu este cunoscută: ignoră casele, Ascendentul și MC-ul lui ${who}, iar Luna lui ${who} consider-o aproximativă.`
+	},
+	/** The Vedic (Jyotish) chart page at /vedic. */
+	vedic: {
+		head: {
+			title: 'Hartă vedică (Jyotish): hartă natală gratuită cu nakshatre și dasha | NatalView',
+			description: 'Harta ta natală vedică, gratuit și fără cont: harta pătrată, nakshatrele, perioada ta actuală și o interpretare scrisă chiar pe pagină.'
+		},
+		titleBefore: 'Harta ta,',
+		titleAccent: 'în stil vedic.',
+		lede: 'Jyotish, numită și astrologie vedică: zodiacul sideral, harta pătrată, nakshatrele și perioadele vieții tale.',
+		style: { label: 'Stilul hărții', north: 'Nord-indian', south: 'Sud-indian' },
+		d1: 'Harta natală',
+		d9: 'Navamsa (D9)',
+		d9Note: 'Harta celei de-a noua părți, citită lângă harta natală pentru latura interioară a fiecărei planete.',
+		table: {
+			graha: 'Planetă',
+			sign: 'Semn',
+			degree: 'Grad',
+			house: 'Casă',
+			nakshatra: 'Nakshatra',
+			approx: 'circa',
+			pada: (n: number) => `pada ${n}`,
+			or: (a: string, b: string) => `${a} sau ${b}`
+		},
+		lagna: 'Lagna',
+		lagnaPlain: 'ascendent',
+		sanskrit: { sun: 'Surya', moon: 'Chandra', mars: 'Mangala', mercury: 'Budha', jupiter: 'Guru', venus: 'Shukra', saturn: 'Shani', rahu: 'Rahu', ketu: 'Ketu' },
+		abbr: { lagna: 'As', sun: 'Su', moon: 'Mo', mars: 'Ma', mercury: 'Me', jupiter: 'Ju', venus: 'Ve', saturn: 'Sa', rahu: 'Ra', ketu: 'Ke' },
+		nakshatras: [
+			'Ashwini', 'Bharani', 'Krittika', 'Rohini', 'Mrigashira', 'Ardra', 'Punarvasu', 'Pushya', 'Ashlesha',
+			'Magha', 'Purva Phalguni', 'Uttara Phalguni', 'Hasta', 'Chitra', 'Swati', 'Vishakha', 'Anuradha', 'Jyeshtha',
+			'Mula', 'Purva Ashadha', 'Uttara Ashadha', 'Shravana', 'Dhanishta', 'Shatabhisha', 'Purva Bhadrapada', 'Uttara Bhadrapada', 'Revati'
+		],
+		period: {
+			now: 'Perioada ta acum',
+			terms: 'perioadă = mahadasha, subperioadă = antardasha',
+			timeline: 'Perioadele vieții tale',
+			current: 'acum',
+			subPeriods: 'Subperioade',
+			none: 'Nicio perioadă în curs: ciclul de 120 de ani socotit de la această naștere s-a încheiat.',
+			line: (maha: string, antar: string) => `Perioadă: ${maha}, subperioadă: ${antar}`,
+			until: (name: string, date: string) => `${name} până în ${date}`
+		},
+		unknown: {
+			chandra: 'Casele sunt numărate din semnul Lunii (Chandra lagna), pentru că ora nașterii este necunoscută.',
+			noHouses: 'În această zi Luna își schimbă semnul, așa că fără ora nașterii harta nu are case.',
+			southOnly: 'Afișată în stil sud-indian: cel nord-indian are nevoie de o primă casă.',
+			noDasha: 'Perioadele și navamsa au nevoie de ora nașterii: o oră mută datele cu luni întregi. Adaugă ora nașterii ca să le vezi.'
+		},
+		skipLabel: 'Hartă vedică. Apasă pentru a sări peste animație.',
+		sharedChart: 'O hartă vedică distribuită de cineva',
+		basis: {
+			aspects: (a: string, b: string) => `Aspect: ${a} → ${b}`,
+			period: (maha: string, antar: string) => `Perioada ${maha} / ${antar}`
+		},
+		download: { imageSub: 'PNG · harta pătrată și tabelul', textSub: '.txt · hartă, perioade și prompt' },
+		share: { nativeTitle: 'Harta mea vedică' },
+		image: { title: 'Hartă vedică' },
+		ai: {
+			intro: [
+				'Ești un astrolog vedic atent și cu experiență. Citește harta vedică (Jyotish) de mai jos și',
+				'explic-o într-un limbaj simplu și cald, pentru cineva fără cunoștințe de astrologie.'
+			],
+			guidelines: [
+				'- Tratează astrologia ca pe un instrument de autocunoaștere, nu ca pe o predicție a destinului.',
+				'- Fără sfaturi medicale, juridice sau financiare. Fără predicții despre moarte, boală sau dezastre.',
+				'- Începe cu imaginea de ansamblu (Lagna, semnul Lunii, nakshatra Lunii), apoi treci la temele cele mai puternice și la perioada actuală.',
+				'- Menționează pozițiile concrete pe care se bazează fiecare idee.',
+				'- La final, invită-mă să pun întrebări suplimentare.'
+			],
+			unknownTime: 'Ora nașterii nu este cunoscută: nu există Lagna și nici perioade. Casele, dacă apar, se numără de la Lună.'
+		}
 	}
 };
 

@@ -7,7 +7,7 @@ Live at https://natalview.com, in 13 languages.
 ## Principles
 
 - **Free, no signup, no ads.**
-- **Private.** The chart is calculated in the browser. The birth date, time, place and name never leave it. A reading sends only the computed chart (planet positions, houses, aspects), and nothing is stored.
+- **Private.** The chart is calculated in the browser. The birth date, time, place and name never leave it. A reading sends only the computed chart (planet positions, houses, aspects), and nothing is stored. A Vedic reading also sends the rulers of the current period and the rounded time left in it, never a date.
 - **Accurate.** Swiss Ephemeris, checked in the tests against NASA JPL Horizons, Astronomy Engine and Astro.com charts. AI chats often guess a Moon or Ascendant; here the AI only ever writes from exact positions.
 - **Open source.** AGPL-3.0, as Swiss Ephemeris requires.
 
@@ -20,6 +20,10 @@ Live at https://natalview.com, in 13 languages.
 - Unknown birth time: the chart is still cast, without houses and Ascendant.
 - Births from 1800 to 2399, with historical time zones, daylight-saving gaps and overlaps.
 - Places from GeoNames (towns of 1,000+ people, with former names), or coordinates by hand.
+
+**The Vedic chart**
+- A Jyotish chart at `/vedic`: the square chart in North or South Indian style, sidereal (Lahiri) with whole-sign houses, nakshatras and padas, the navamsa (D9), and sign aspects.
+- The Vimshottari periods: the period running now and the timeline of all nine, and a Jyotish reading with a focus on personality, love and relationships, or work and purpose.
 
 **Reading**
 - "Get my reading" writes a free reading on the page with Anthropic's Claude (Haiku), in the page's language, streamed as it's written.

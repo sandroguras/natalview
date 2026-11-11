@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vedic chart: which style?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--sans:'Instrument Sans',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;--serif:'Cormorant Garamond',Georgia,serif;--mono:'IBM Plex Mono',Menlo,Consolas,monospace}
+:root[data-theme="dark"]{--bg:#0c0a12;--bg2:#15111d;--panel:#191422;--line:#3a3145;--ink:#efe6d4;--dim:#a2967f;--faint:#6d6456;--metal:#cda85f;--metal2:#8d7238;--glow:rgba(205,168,95,.13);--fire:#e5714c;--earth:#9db368;--air:#e4cf8a;--water:#67b7c2;--btn-ink:#17110a}
+:root[data-theme="light"]{--bg:#efe6d3;--bg2:#e7dcc5;--panel:#f6eedd;--line:#c9b99a;--ink:#221a12;--dim:#6b5d49;--faint:#9a8b72;--metal:#7c2d1a;--metal2:#a78a5e;--glow:rgba(124,45,26,.05);--fire:#b5381d;--earth:#56702a;--air:#a07a12;--water:#1d6a78;--btn-ink:#f6eedd}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;padding:24px 16px 64px;color:var(--ink);font:15px/1.5 var(--sans);-webkit-font-smoothing:antialiased;transition:background-color .3s,color .3s}
+.wrap{max-width:1180px;margin:0 auto}
+.top{display:flex;gap:16px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;margin-bottom:8px}
+h1{font:500 34px/1.1 var(--serif);margin:0}
+h1 em{color:var(--metal);font-style:italic}
+.lede{color:var(--dim);max-width:70ch;margin:8px 0 28px}
+.theme{min-height:44px;padding:0 16px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:3px;font:600 14px var(--sans);cursor:pointer}
+h2{font:500 13px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin:40px 0 16px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:24px}
+.card{border:1px solid var(--line);border-radius:6px;background:var(--bg2);padding:20px;cursor:pointer;transition:border-color .2s,box-shadow .2s}
+.card:hover{border-color:var(--metal2)}
+.card.selected{border-color:var(--metal);box-shadow:0 0 0 1px var(--metal),0 0 32px var(--glow)}
+.card-head{display:flex;align-items:baseline;gap:12px;margin-bottom:4px}
+.letter{font:500 13px var(--mono);color:var(--btn-ink);background:var(--metal);border-radius:3px;padding:2px 8px}
+.card h3{font:500 24px/1.2 var(--serif);margin:0}
+.card p.how{color:var(--dim);margin:6px 0 20px;font-size:14px}
+.card ul{margin:20px 0 0;padding-left:18px;color:var(--dim);font-size:14px}
+.card li{margin:4px 0}
+.card li b{color:var(--ink);font-weight:500}
+
+/* phone */
+.phone{width:375px;max-width:100%;margin:0 auto;border:1px solid var(--line);border-radius:28px;background:var(--bg);overflow:hidden}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:16px 16px 12px;border-bottom:1px solid var(--line)}
+.logo{font:500 20px var(--serif)}
+.logo span{color:var(--metal);font-style:italic}
+.lang{font:500 12px var(--mono);color:var(--dim);border:1px solid var(--line);border-radius:3px;padding:4px 8px}
+.screen{padding:16px}
+.kicker{font:500 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.title{font:500 26px/1.15 var(--serif);margin:2px 0 14px}
+.title em{color:var(--metal);font-style:italic}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:14px}
+.seg span{min-height:44px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:999px;font:500 13px var(--sans);color:var(--dim)}
+.seg span.on{border-color:var(--metal);color:var(--ink);background:var(--panel)}
+.chart{display:block;width:100%;height:auto}
+.now{margin-top:16px;border:1px solid var(--line);border-radius:4px;background:var(--panel);padding:12px 14px}
+.now .k{font:500 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.now .v{font:500 19px/1.3 var(--serif);margin-top:2px}
+.now .v b{color:var(--metal);font-weight:500}
+.now .s{font:400 12px var(--mono);color:var(--dim);margin-top:4px}
+table{width:100%;border-collapse:collapse;margin-top:16px;font-size:13px}
+th{font:500 10px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--faint);text-align:left;padding:6px 4px;border-bottom:1px solid var(--line)}
+td{padding:9px 4px;border-bottom:1px solid var(--line);vertical-align:baseline}
+td.n{font-weight:500}
+td.d{font:400 12px var(--mono);color:var(--dim);white-space:nowrap}
+td.h{font:400 12px var(--mono);color:var(--dim);text-align:center}
+td.k{color:var(--dim)}
+.fade{height:28px;margin-top:-28px;position:relative;background:linear-gradient(transparent,var(--bg))}
+
+/* desktop */
+.desk{border:1px solid var(--line);border-radius:8px;background:var(--bg);overflow:hidden}
+.desk .bar{padding:14px 28px}
+.desk .body{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px;padding:28px;align-items:start}
+.desk .title{font-size:30px}
+.desk .seg{max-width:300px}
+.desk table{margin-top:0;font-size:14px}
+@media (max-width:760px){.desk .body{grid-template-columns:1fr}}
+.desks{display:grid;gap:24px}
+.tag{font:500 12px var(--mono);color:var(--dim);margin:0 0 8px}
+
+/* svg text */
+svg text{font-family:var(--mono)}
+.g-frame{stroke:var(--metal2);fill:none;stroke-width:1.2}
+.g-line{stroke:var(--line);fill:none;stroke-width:1}
+.g-pl{fill:var(--ink);font-size:13px;font-weight:500}
+.g-asc{fill:var(--metal);font-size:12px;font-weight:500}
+.g-num{fill:var(--metal);font-size:10.5px}
+.g-sign{font-size:8.5px;font-family:var(--sans);letter-spacing:.04em}
+.g-mid{fill:var(--dim);font-family:var(--serif);font-size:19px;font-style:italic}
+.g-mid2{fill:var(--faint);font-family:var(--sans);font-size:8.5px;letter-spacing:.14em}
+.g-ascfill{fill:var(--glow)}
+.fire{fill:var(--fire)}.earth{fill:var(--earth)}.air{fill:var(--air)}.water{fill:var(--water)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <h1>Vedic chart: <em>which style?</em></h1>
+    <button class="theme" onclick="flip()">Switch light / dark</button>
+  </div>
+  <p class="lede">The same sample chart drawn the two traditional ways. Both would be on the page with a switch; the question is which one a visitor sees first. North Indian was chosen as the default on 2026-11-11; see docs/superpowers/specs/2026-11-11-jyotish-design.md. The names, the table columns and the period block are placeholders, and the sample figures are invented.</p>
+
+  <h2>On a phone</h2>
+  <div class="cards">
+    <div class="card" data-choice="north" onclick="toggleSelect(this)">
+      <div class="card-head"><span class="letter">A</span><h3>North Indian (diamond)</h3></div>
+      <p class="how">The houses never move: house 1 is always the top diamond, then they go round to the left. The small gold number says which sign is in that house (5 = Leo).</p>
+      <div class="phone" data-style="north"></div>
+      <ul>
+        <li><b>The look people know.</b> Most pictures of a "Vedic chart" online are this one.</li>
+        <li><b>Houses are easy,</b> which matches how the reading talks ("your 7th house").</li>
+        <li><b>Signs are numbers,</b> so a newcomer has to learn that 5 means Leo.</li>
+        <li><b>Corners are tight</b> when three or four planets share a house.</li>
+      </ul>
+    </div>
+    <div class="card" data-choice="south" onclick="toggleSelect(this)">
+      <div class="card-head"><span class="letter">B</span><h3>South Indian (grid)</h3></div>
+      <p class="how">The signs never move: Aries is always the second box on the top row, then they go round clockwise. The rising sign is marked "As" with a corner stroke.</p>
+      <div class="phone" data-style="south"></div>
+      <ul>
+        <li><b>Easier to read cold:</b> every box carries its sign's name.</li>
+        <li><b>Roomy:</b> every box is the same size, so crowded signs still fit.</li>
+        <li><b>Houses must be counted</b> from the marked box (or read from the table).</li>
+        <li><b>Less iconic:</b> looks like a plain grid in a shared picture.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>On a desktop</h2>
+  <div class="desks">
+    <div><p class="tag">A · North Indian</p><div class="desk" data-style="north"></div></div>
+    <div><p class="tag">B · South Indian</p><div class="desk" data-style="south"></div></div>
+  </div>
+</div>
+
+<script>
+const SIGNS = ['Aries','Taurus','Gemini','Cancer','Leo','Virgo','Libra','Scorpio','Sagittarius','Capricorn','Aquarius','Pisces'];
+const ELEM = ['fire','earth','air','water'];
+const LAGNA = 4; // Leo
+const PLANETS = [
+  {ab:'Su', name:'Sun', sign:1, deg:'19°22′', nak:'Rohini', pada:3},
+  {ab:'Mo', name:'Moon', sign:7, deg:'4°51′', nak:'Anuradha', pada:1},
+  {ab:'Ma', name:'Mars', sign:0, deg:'27°10′', nak:'Krittika', pada:1},
+  {ab:'Me', name:'Mercury', sign:1, deg:'2°40′', nak:'Krittika', pada:2},
+  {ab:'Ju', name:'Jupiter', sign:2, deg:'8°15′', nak:'Ardra', pada:1},
+  {ab:'Ve', name:'Venus', sign:2, deg:'24°30′', nak:'Punarvasu', pada:2},
+  {ab:'Sa', name:'Saturn', sign:9, deg:'21°02′', nak:'Shravana', pada:4, r:true},
+  {ab:'Ra', name:'Rahu', sign:9, deg:'16°44′', nak:'Shravana', pada:3, r:true},
+  {ab:'Ke', name:'Ketu', sign:3, deg:'16°44′', nak:'Ashlesha', pada:1, r:true}
+];
+const inSign = s => PLANETS.filter(p => p.sign === s).map(p => p.ab + (p.r && p.ab === 'Sa' ? 'ᴿ' : ''));
+const houseOf = s => ((s - LAGNA + 12) % 12) + 1;
+
+function lines(items, per){ const out=[]; for(let i=0;i<items.length;i+=per) out.push(items.slice(i,i+per).join(' ')); return out; }
+function textBlock(cx, cy, rows, cls, lh){
+  const y0 = cy - ((rows.length-1)*lh)/2;
+  return rows.map((r,i)=>`<text class="${cls}" x="${cx}" y="${y0+i*lh}" text-anchor="middle" dominant-baseline="middle">${r}</text>`).join('');
+}
+
+function north(){
+  // house: [centroid x, y, number x, y, planets per line]
+  const H = [
+    [150,70,150,136,3],[75,27,75,60,2],[27,75,58,79,1],[75,150,134,154,3],
+    [27,225,58,229,1],[75,273,75,246,2],[150,230,150,172,3],[225,273,225,246,2],
+    [273,225,242,229,1],[225,150,166,154,3],[273,75,242,79,1],[225,27,225,60,2]
+  ];
+  let s = `<svg class="chart" viewBox="-4 -4 308 308" role="img" aria-label="North Indian chart">`;
+  s += `<polygon class="g-ascfill" points="150,0 75,75 150,150 225,75"/>`;
+  s += `<rect class="g-frame" x="0" y="0" width="300" height="300"/>`;
+  s += `<path class="g-line" d="M0 0L300 300M300 0L0 300M150 0L300 150L150 300L0 150Z"/>`;
+  H.forEach(([cx,cy,nx,ny,per],i)=>{
+    const sign = (LAGNA + i) % 12;
+    const items = inSign(sign);
+    const rows = lines(items, per);
+    if(i===0) rows.unshift('As');
+    s += rows.map((r,k)=>{
+      const lh=15, y0 = cy - ((rows.length-1)*lh)/2;
+      const cls = (i===0 && k===0) ? 'g-asc' : 'g-pl';
+      return `<text class="${cls}" x="${cx}" y="${y0+k*lh}" text-anchor="middle" dominant-baseline="middle">${r}</text>`;
+    }).join('');
+    s += `<text class="g-num" x="${nx}" y="${ny}" text-anchor="middle" dominant-baseline="middle">${sign+1}</text>`;
+  });
+  return s + `</svg>`;
+}
+
+function south(){
+  // sign index -> [col,row]; Pisces top-left, clockwise
+  const POS = {11:[0,0],0:[1,0],1:[2,0],2:[3,0],3:[3,1],4:[3,2],5:[3,3],6:[2,3],7:[1,3],8:[0,3],9:[0,2],10:[0,1]};
+  const c = 75;
+  let s = `<svg class="chart" viewBox="-4 -4 308 308" role="img" aria-label="South Indian chart">`;
+  const [lc,lr] = POS[LAGNA];
+  s += `<rect class="g-ascfill" x="${lc*c}" y="${lr*c}" width="${c}" height="${c}"/>`;
+  s += `<rect class="g-frame" x="0" y="0" width="300" height="300"/>`;
+  s += `<path class="g-line" d="M75 0V300M225 0V300M0 75H300M0 225H300M150 0V75M150 225V300M0 150H75M225 150H300"/>`;
+  s += `<path class="g-frame" d="M${lc*c} ${lr*c+20}L${lc*c+20} ${lr*c}" style="stroke:var(--metal)"/>`;
+  for(let sign=0; sign<12; sign++){
+    const [col,row] = POS[sign], x = col*c, y = row*c;
+    s += `<text class="g-sign ${ELEM[sign%4]}" x="${x+ (sign===LAGNA?24:6)}" y="${y+13}">${SIGNS[sign]}</text>`;
+    const rows = lines(inSign(sign), 2);
+    if(sign===LAGNA) rows.unshift('As');
+    s += rows.map((r,k)=>{
+      const lh=15, cy=y+43, y0 = cy - ((rows.length-1)*lh)/2;
+      const cls = (sign===LAGNA && k===0) ? 'g-asc' : 'g-pl';
+      return `<text class="${cls}" x="${x+c/2}" y="${y0+k*lh}" text-anchor="middle" dominant-baseline="middle">${r}</text>`;
+    }).join('');
+  }
+  s += `<text class="g-mid" x="150" y="147" text-anchor="middle">Rashi</text>`;
+  s += `<text class="g-mid2" x="150" y="166" text-anchor="middle">BIRTH CHART · D1</text>`;
+  return s + `</svg>`;
+}
+
+function rows(n){
+  const all = [{name:'Lagna', sign:LAGNA, deg:'12°04′', nak:'Magha', pada:4, asc:true}, ...PLANETS];
+  return all.slice(0,n).map(p=>`<tr><td class="n">${p.name}${p.r?' <span style="color:var(--dim);font-weight:400">R</span>':''}</td><td>${SIGNS[p.sign]}</td><td class="d">${p.deg}</td><td class="h">${houseOf(p.sign)}</td><td class="k">${p.nak} ${p.pada}</td></tr>`).join('');
+}
+const thead = `<tr><th>Graha</th><th>Sign</th><th>Degree</th><th style="text-align:center">House</th><th>Nakshatra</th></tr>`;
+const seg = st => `<div class="seg"><span class="${st==='north'?'on':''}">North Indian</span><span class="${st==='south'?'on':''}">South Indian</span></div>`;
+const now = `<div class="now"><div class="k">Your period now</div><div class="v"><b>Ketu</b> period, <b>Moon</b> sub-period</div><div class="s">Ketu until Aug 2031 · Moon until Feb 2027</div></div>`;
+const bar = `<div class="bar"><div class="logo">Natal<span>View</span></div><div class="lang">EN</div></div>`;
+const head = `<div class="kicker">Sample chart</div><div class="title">Vedic chart <em>(Jyotish)</em></div>`;
+
+document.querySelectorAll('.phone').forEach(el=>{
+  const st = el.dataset.style;
+  el.innerHTML = bar + `<div class="screen">${head}${seg(st)}${st==='north'?north():south()}${now}<table>${thead}${rows(4)}</table><div class="fade"></div></div>`;
+});
+document.querySelectorAll('.desk').forEach(el=>{
+  const st = el.dataset.style;
+  el.innerHTML = bar + `<div class="body"><div>${head}${seg(st)}${st==='north'?north():south()}</div><div>${now}<table style="margin-top:20px">${thead}${rows(10)}</table></div></div>`;
+});
+function flip(){ const r=document.documentElement; r.dataset.theme = r.dataset.theme==='dark'?'light':'dark'; }
+</script>
+</body>
+</html>

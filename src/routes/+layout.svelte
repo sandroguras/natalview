@@ -7,14 +7,16 @@
 	import { beforeSend } from '$lib/analytics';
 	import SkyBackground from '$lib/sky/SkyBackground.svelte';
 	import { headFor } from '$lib/i18n/head';
-	import { i18n, setLocale } from '$lib/i18n/locale.svelte';
+	import { setLocale } from '$lib/i18n/locale.svelte';
 
 	let { data, children } = $props();
 	// Before anything renders (also while prerendering), so the whole page is in one language.
 	// svelte-ignore state_referenced_locally
 	setLocale(data.locale, data.messages, data.texts);
 	$effect.pre(() => setLocale(data.locale, data.messages, data.texts));
-	const head = $derived(headFor(data.locale, data.messages));
+	/** Which page this is, for its title, description and language links. */
+	const sitePage = $derived(page.route.id?.endsWith('/vedic') ? 'vedic' : 'home');
+	const head = $derived(headFor(data.locale, data.messages, sitePage));
 	// Background under test: ?bg=stars (stars only), ?bg=off (none); default is the astrolabe sky with planets.
 	let sky = $state<'astrolabe' | 'stars' | 'off' | null>(null);
 
@@ -28,7 +30,7 @@
 <svelte:head>
 	<!-- A page with its own head (the bot's privacy policy) is not the home page in every language. -->
 	{#if !page.data.ownHead}
-		<title>{i18n.m.head.title}</title>
+		<title>{head.title}</title>
 		<meta name="description" content={head.description} />
 		<link rel="canonical" href={head.canonical} />
 		{#each head.alternates as a (a.hreflang)}<link rel="alternate" hreflang={a.hreflang} href={a.href} />{/each}

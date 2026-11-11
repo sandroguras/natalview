@@ -5,6 +5,8 @@ import type { PairTopic } from '$lib/content/pair';
 import type { Locale } from '$lib/i18n/locales';
 import type { BasisContext } from './basis';
 import { fetchReading, type ReadingOutcome } from './client';
+import { jdNow } from '$lib/vedic/dashaView';
+import { vedicRequest } from '$lib/vedic/vedicPayload';
 import { pairRequest, singleRequest } from './payload';
 import type { ReadingSection, ReadingTopic } from './types';
 
@@ -21,9 +23,14 @@ export interface ReadingEntry {
 
 type Fetcher = typeof fetchReading;
 
-const sameSource = (x: BasisContext | null, y: BasisContext | null) =>
-	x === y ||
-	(!!x && !!y && (x.mode === 'single' && y.mode === 'single' ? x.chart === y.chart : x.mode === 'pair' && y.mode === 'pair' && x.a === y.a && x.b === y.b));
+/** The same chart (or pair) as before: compared by identity, as a new cast is a new object. */
+function sameSource(x: BasisContext | null, y: BasisContext | null): boolean {
+	if (x === y) return true;
+	if (!x || !y) return false;
+	if (x.mode === 'single' && y.mode === 'single') return x.chart === y.chart;
+	if (x.mode === 'pair' && y.mode === 'pair') return x.a === y.a && x.b === y.b;
+	return x.mode === 'vedic' && y.mode === 'vedic' && x.chart === y.chart;
+}
 
 export class ReadingSession {
 	context = $state.raw<BasisContext | null>(null);
@@ -39,7 +46,8 @@ export class ReadingSession {
 		return this.current ? (this.entries.get(this.current) ?? null) : null;
 	}
 
-	get mode(): 'single' | 'pair' {
+	/** A Vedic reading is about one chart: anything not 'pair' takes the single-chart wording. */
+	get mode(): 'single' | 'pair' | 'vedic' {
 		return this.context?.mode ?? 'single';
 	}
 
@@ -74,10 +82,13 @@ export class ReadingSession {
 		this.controllers.set(topic, ac);
 
 		const mode = ctx.mode;
+		// A Vedic request's period is worked out from the visitor's clock now, when the reading is asked for.
 		const req =
 			ctx.mode === 'single'
 				? singleRequest(ctx.chart, topic as ReadingTopic, this.locale)
-				: pairRequest(ctx.a, ctx.b, ctx.cross, topic as PairTopic, this.locale);
+				: ctx.mode === 'vedic'
+					? vedicRequest(ctx.chart, topic as ReadingTopic, this.locale, jdNow())
+					: pairRequest(ctx.a, ctx.b, ctx.cross, topic as PairTopic, this.locale);
 		track('reading_request', { topic, place, mode });
 
 		void this.fetcher(

@@ -25,4 +25,25 @@ describe('headFor', () => {
 		expect(headFor('en', en).og).toEqual({ siteName: 'NatalView', locale: 'en_US' });
 		expect(headFor('pt', en).og.locale).toBe('pt_BR');
 	});
+	it('keeps the home page as it was when no page is named', () => {
+		expect(headFor('en', en)).toEqual(headFor('en', en, 'home'));
+		expect(headFor('en', en).canonical).toBe('https://natalview.com/');
+	});
+});
+
+describe('headFor the Vedic page', () => {
+	it('gives the Vedic title and description', () => {
+		const h = headFor('ru', en, 'vedic');
+		expect(h.title).toBe(en.vedic.head.title);
+		expect(h.description).toBe(en.vedic.head.description);
+	});
+	it('names its own address as canonical, and every language version of it', () => {
+		const h = headFor('ru', en, 'vedic');
+		expect(h.canonical).toBe('https://natalview.com/ru/vedic/');
+		expect(h.alternates).toHaveLength(14);
+		for (const a of h.alternates) expect(a.href.endsWith('vedic/'), a.href).toBe(true);
+		expect(h.alternates).toContainEqual({ hreflang: 'en', href: 'https://natalview.com/vedic/' });
+		expect(h.alternates).toContainEqual({ hreflang: 'x-default', href: 'https://natalview.com/vedic/' });
+		expect(headFor('en', en, 'vedic').canonical).toBe('https://natalview.com/vedic/');
+	});
 });

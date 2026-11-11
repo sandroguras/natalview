@@ -3,6 +3,7 @@
 import type { ReadingEvent } from '$lib/reading/types';
 import { loadMessages } from '$lib/i18n';
 import { buildPrompt, pairNames, type Prompt } from './prompt';
+import { buildVedicPrompt } from './vedicPrompt';
 import { cleanReadingText, cleanSection } from './clean';
 import { SectionScanner } from './scanner';
 import { MAX_BODY_CHARS, parseReadingRequest } from './validate';
@@ -45,7 +46,8 @@ export async function handleReading(raw: string, deps: ReadingDeps): Promise<Res
 
 	// A pair is named by its Sun signs in the visitor's language, worked out here from the charts (never sent in).
 	const names = req.mode === 'pair' ? pairNames(req.a, req.b, await loadMessages(req.locale)) : undefined;
-	const chunks = deps.stream(buildPrompt(req, names), gone)[Symbol.asyncIterator]();
+	const prompt = req.mode === 'vedic' ? buildVedicPrompt(req) : buildPrompt(req, names);
+	const chunks = deps.stream(prompt, gone)[Symbol.asyncIterator]();
 	// Wait for the first words before answering 200: a refused key, a spent credit or an outage is a plain 503.
 	let first: IteratorResult<string>;
 	try {

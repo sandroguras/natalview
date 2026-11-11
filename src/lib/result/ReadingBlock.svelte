@@ -5,10 +5,14 @@
 	import { pairLabels } from '$lib/content/pair';
 	import { i18n } from '$lib/i18n/locale.svelte';
 	import { resolveBasis, type BasisContext } from '$lib/reading/basis';
-	import { basisWords } from '$lib/reading/plainText';
+	import { basisWords, vedicPointName } from '$lib/reading/plainText';
 	import type { ReadingSection } from '$lib/reading/types';
+	import { grahaName } from '$lib/vedic/names';
 
-	/** One section of a reading: heading, what it rests on (from the chart itself), text and the optional lists. */
+	/**
+	 * One section of a reading: heading, what it rests on (from the chart itself), text and the optional lists.
+	 * The chips are read out from the line's label, so a Vedic aspect is heard as "Mars aspects Moon", not an arrow.
+	 */
 	let { section, ctx }: { section: ReadingSection; ctx: BasisContext } = $props();
 
 	const msg = $derived(i18n.m);
@@ -36,6 +40,19 @@
 						<span class="sym {elementOf(b.point.sign)}">{SIGN_GLYPHS[b.point.sign]}</span>
 						<span class="num">{formatDegMin(b.point.lon)}</span>
 						{#if b.point.house !== null}<span class="house">{msg.reading.house(b.point.house)}</span>{/if}
+					{:else if b.kind === 'graha'}
+						{@const p = b.point}
+						<!-- A Vedic placement: the name, then only what holds all day. No degree: the table beside it has that. -->
+						<span>{vedicPointName(p, msg)}</span>
+						{#if p.signs.length === 1}<span class="sym {elementOf(p.signs[0])}">{SIGN_GLYPHS[p.signs[0]]}</span>{/if}
+						{#if p.house !== null}<span class="house">{msg.reading.house(p.house)}</span>{/if}
+						{#if p.nakshatras.length === 1}
+							<span>{msg.vedic.nakshatras[p.nakshatras[0]]}{#if p.pada !== null}{' '}{msg.vedic.table.pada(p.pada)}{/if}</span>
+						{/if}
+					{:else if b.kind === 'drishti'}
+						<span>{grahaName(b.from, msg)}</span><span>→</span><span>{grahaName(b.to, msg)}</span>
+					{:else if b.kind === 'period'}
+						<span>{msg.vedic.basis.period(grahaName(b.maha, msg), grahaName(b.antar, msg))}</span>
 					{:else}
 						{@render chip(b.aOwner)}{@render body(b.a)}
 						<span class="sym {ASPECT_TONE[b.type]}">{ASPECT_GLYPHS[b.type]}</span>

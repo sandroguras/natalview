@@ -34,4 +34,7 @@ describe('analytics props for the home tabs', () => {
 	it('names the tab and how it was opened, nothing else', () => {
 		expect(tabSwitchProps('pair', 'link')).toEqual({ tab: 'pair', via: 'link' });
 	});
+	it('names the Vedic page as a tab too', () => {
+		expect(tabSwitchProps('vedic', 'click')).toEqual({ tab: 'vedic', via: 'click' });
+	});
 });

@@ -4,12 +4,15 @@
 	// the browser's Back button and stopped the same language from being chosen again).
 	import { fly } from 'svelte/transition';
 	import { cubicOut } from 'svelte/easing';
-	import { LOCALES, LOCALE_INFO, STORAGE_KEY, localePath, type Locale } from '$lib/i18n/locales';
+	import { LOCALES, LOCALE_INFO, STORAGE_KEY, pagePath, type Locale, type SitePage } from '$lib/i18n/locales';
 	import { i18n } from '$lib/i18n/locale.svelte';
 	import { carryHash, switchHref } from '$lib/i18n/switch';
 	import { saveDraft, saveHomeDraft } from '$lib/form/draft';
 	import { onScreen } from '$lib/share/current.svelte';
 	import { fadeOutThen } from './pageFade';
+
+	/** The page on screen: switching language stays on it. */
+	let { page = 'home' }: { page?: SitePage } = $props();
 
 	let open = $state(false);
 	let wrap = $state<HTMLElement | null>(null);
@@ -46,7 +49,7 @@
 			if (onScreen.home) saveHomeDraft($state.snapshot(onScreen.home), sessionStorage);
 			hash = '';
 		}
-		const href = switchHref(target, hash, location.search);
+		const href = switchHref(target, hash, location.search, page);
 		fadeOutThen(() => location.assign(href), {
 			reduced: matchMedia('(prefers-reduced-motion: reduce)').matches,
 			crossDocument: 'onpageswap' in window,
@@ -100,7 +103,7 @@
 		<ul class="menu" role="menu" bind:this={list} onkeydown={onListKey} transition:fly={{ y: -6, duration: 180, easing: cubicOut }}>
 			{#each LOCALES as l (l)}
 				<li role="none">
-					<a role="menuitem" href={localePath(l)} lang={l} hreflang={l} aria-current={l === i18n.locale ? 'true' : undefined} class:current={l === i18n.locale} onclick={(e) => go(e, l)}>
+					<a role="menuitem" href={pagePath(l, page)} lang={l} hreflang={l} aria-current={l === i18n.locale ? 'true' : undefined} class:current={l === i18n.locale} onclick={(e) => go(e, l)}>
 						<span>{LOCALE_INFO[l].native}</span>
 						{#if l === i18n.locale}<svg class="check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>{/if}
 					</a>

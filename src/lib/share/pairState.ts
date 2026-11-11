@@ -23,8 +23,8 @@ export function nextView(_view: View, event: ViewEvent): View {
 /** Analytics props for the second form opening: which copy of the button, or step 2 of the Compatibility tab. */
 export const pairStartProps = (place: 'top' | 'bottom' | 'tab') => ({ place });
 
-/** Analytics props for a home tab opening: which tab, and whether by a click or by its link. */
-export const tabSwitchProps = (tab: HomeTab, via: 'click' | 'link') => ({ tab, via });
+/** Analytics props for a pill of the switch opening: which tab (or the Vedic page), and whether by a click or by its link. */
+export const tabSwitchProps = (tab: HomeTab | 'vedic', via: 'click' | 'link') => ({ tab, via });
 
 /** Analytics props for a cast pair: the shared settings only, never anything about the two people. */
 export const pairCastProps = (s: ChartSettings) => ({ zodiac: s.zodiac, houseSystem: s.houseSystem });

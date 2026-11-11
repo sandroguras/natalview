@@ -17,24 +17,22 @@
 	import WheelSparks from '$lib/wheel/WheelSparks.svelte';
 	import { withoutTelegramParams } from '$lib/share/telegram';
 	import { decodeShare, type ShareState } from '$lib/share/link';
-	import { pairFragment, parsePair, parseShort, shareFragment, type PairLink, type ShortLink, type ShortPlace } from '$lib/share/short';
-	import { loadPlaces } from '$lib/places/search';
+	import { pairFragment, parsePair, parseShort, shareFragment, type PairLink, type ShortLink } from '$lib/share/short';
+	import { resolveSharedPlace } from '$lib/places/sharedPlace';
 	import type { Place } from '$lib/form/types';
 	import CastStrip from '$lib/table/CastStrip.svelte';
 	import ChartTable from '$lib/table/ChartTable.svelte';
 	import Footer from '$lib/ui/Footer.svelte';
-	import ThemeToggle from '$lib/ui/ThemeToggle.svelte';
-	import LanguageSwitcher from '$lib/ui/LanguageSwitcher.svelte';
+	import SiteHeader from '$lib/ui/SiteHeader.svelte';
 	import { totalDuration } from '$lib/wheel/timeline';
 	import { isPhoneLayout } from '$lib/ui/layout';
 	import { quickSettleMs, TABLE_BUILD_MS } from '$lib/table/tableModel';
 	import Wheel from '$lib/wheel/Wheel.svelte';
 	import { i18n } from '$lib/i18n/locale.svelte';
-	import { LOCALE_INFO } from '$lib/i18n/locales';
-	import { countryName } from '$lib/places/countryName';
-	import { placeLabel } from '$lib/places/label';
 	import { onScreen } from '$lib/share/current.svelte';
-	import { takeDraft, takeHomeDraft } from '$lib/form/draft';
+	import { markBuiltHere, markOwnLink, saveDraft, takeDraft, takeHomeDraft, takeOwnLink, takePairNextLink, wasBuiltHere } from '$lib/form/draft';
+	import { pagePath } from '$lib/i18n/locales';
+	import { vedicFragment } from '$lib/vedic/vedicLink';
 	import HomeTabs from '$lib/form/HomeTabs.svelte';
 	import PersonLine from '$lib/form/PersonLine.svelte';
 	import { chipLabels, formSunSign, isTabHash, pairStepFor, precheckPair, TAB_HASH, type HomeTab, type PairStep } from '$lib/form/homeTabs';
@@ -82,6 +80,8 @@
 	 * table still builds when it scrolls into view, as the pair's person tables do.
 	 */
 	let instant = $state(false);
+	/** The chart appears finished, without its build or the panel's fade-in: a link, or a chart already built here. */
+	let quiet = $state(false);
 
 	// Compatibility: the second person's form, then the pair. The first chart stays `chart`, `meta`, `share`.
 	const blankForm = (settings = DEFAULT_SETTINGS): BirthFormValue => ({ date: '', time: '12:00', place: null, settings: { ...settings } });
@@ -193,14 +193,23 @@
 		if (both) return openSharedPair(both);
 		const short = parseShort(location.hash);
 		if (short) {
-			const place = await resolveSharedPlace(short.place);
+			// The visitor's own chart, opened from the Vedic page: built as theirs, not shown as shared. Match pressed
+			// there: the second person's form follows.
+			const own = takeOwnLink();
+			const pairNext = takePairNextLink();
+			const place = await resolveSharedPlace(short.place, i18n.locale);
 			if (!place) {
 				engineError = msg.errors.linkPlace;
 				return;
 			}
 			form = { date: short.date, time: short.time, settings: short.settings, offsetOverrideMinutes: short.offsetMinutes, place };
-			track('open_shared');
-			cast({ instant: true });
+			// Back from the Vedic page with a chart this page has already built: shown finished, not built again.
+			if (own) await cast({ still: wasBuiltHere('home', form) || pairNext, crossed: true });
+			else {
+				track('open_shared');
+				await cast({ instant: true });
+			}
+			if (pairNext && chart) startPair('top');
 			return;
 		}
 		// Older long links (base64 JSON) keep working.
@@ -217,7 +226,7 @@
 
 	/** A pair link: both charts at once; if only the second place can't be found, the first chart with a note. */
 	async function openSharedPair(link: PairLink) {
-		const [a, b] = await Promise.all([resolveSharedPlace(link.a.place), resolveSharedPlace(link.b.place)]);
+		const [a, b] = await Promise.all([resolveSharedPlace(link.a.place, i18n.locale), resolveSharedPlace(link.b.place, i18n.locale)]);
 		if (!a) {
 			engineError = msg.errors.linkPlace;
 			return;
@@ -244,25 +253,12 @@
 		date: l.date, time: l.time, settings: l.settings, offsetOverrideMinutes: l.offsetMinutes, place
 	});
 
-	async function resolveSharedPlace(p: ShortPlace): Promise<Place | null> {
-		if (p.kind === 'coords') return { id: null, label: `${p.lat.toFixed(4)}, ${p.lon.toFixed(4)}`, lat: p.lat, lon: p.lon, tz: p.tz };
-		try {
-			const index = await loadPlaces(p.slug);
-			const row = index.rows.find((r) => r.id === p.id);
-			if (!row) return null;
-			const label = placeLabel(row, countryName(row.country, LOCALE_INFO[i18n.locale].intl, index.countries[row.country] ?? row.country));
-			return { id: row.id, label, lat: row.lat, lon: row.lon, tz: row.tz };
-		} catch {
-			return null;
-		}
-	}
-
 	/**
 	 * `instant`: a chart from a link (complete wheel, marked as shared). `pairWith`: the first person of a pair cast
 	 * from the Compatibility tab, the second right after in the same update (so the single result never shows in
 	 * between); no `cast` event (that counts people who cast their own chart).
 	 */
-	async function cast(opts: { instant?: boolean; pairWith?: BirthFormValue } = {}) {
+	async function cast(opts: { instant?: boolean; still?: boolean; crossed?: boolean; pairWith?: BirthFormValue } = {}) {
 		// castForm builds the chart synchronously, so the ephemeris loads first.
 		try {
 			await initEphemeris();
@@ -287,6 +283,7 @@
 		mismatch = false;
 		tableSeen = false;
 		instant = !!opts.instant;
+		quiet = instant || !!opts.still;
 		// A chart cast from the form is the visitor's own: the address must stop pointing at a shared one,
 		// or a reload would bring that back.
 		if (!instant && location.hash) history.replaceState(null, '', location.pathname + location.search);
@@ -311,7 +308,10 @@
 		if (opts.pairWith) {
 			formB = opts.pairWith;
 			castB();
-		} else track('cast', { zodiac: settings.zodiac, houseSystem: settings.houseSystem });
+		} else if (!opts.crossed) {
+			// Not for the same chart carried over from the Vedic page: that is not a new cast.
+			track('cast', { zodiac: settings.zodiac, houseSystem: settings.houseSystem });
+		}
 
 		import('$lib/astro/crosscheck')
 			.then(({ crossCheck }) => {
@@ -326,7 +326,8 @@
 		// so a wheel scrolled flush to the top was clipped by the notch; the header above it keeps that room.
 		if (isPhoneLayout() && !instant && !opts.pairWith) window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
 		const total = totalDuration(chart.points.length, chart.aspects.length);
-		if (reduced || instant || opts.pairWith) {
+		if (!opts.pairWith) markBuiltHere('home', $state.snapshot(form));
+		if (reduced || quiet || opts.pairWith) {
 			finish();
 			return;
 		}
@@ -350,14 +351,46 @@
 		onScreen.home = { tab: homeTab, step: pairStep, b: $state.snapshot(tabB) };
 	});
 
-	/** `/#compatibility`: straight to the Compatibility tab, then the form card shows (app.html held it back). */
+	/**
+	 * `/#compatibility`: straight to the Compatibility tab, then the form card shows (app.html held it back).
+	 * Arriving from the Vedic page's Match pill, the form typed there comes along as the first person.
+	 */
 	function openTabFromLink() {
+		try {
+			const draft = takeDraft(sessionStorage);
+			if (draft) form = draft;
+		} catch {}
 		homeTab = 'pair';
 		pairStep = 1;
 		track('tab_switch', tabSwitchProps('pair', 'link'));
 		void tick().then(showPanel);
 	}
 	const showPanel = () => document.documentElement.removeAttribute('data-tab-pending');
+	/** Off to the Vedic page: the form typed here goes along (this tab only; blocked storage just means it starts empty). */
+	function leaveHome() {
+		try {
+			saveDraft($state.snapshot(form), sessionStorage);
+		} catch {}
+	}
+	/** The same birth on the Vedic page (its own sidereal settings; only the node travels). */
+	const vedicHref = $derived(share ? `${pagePath(i18n.locale, 'vedic')}#${vedicFragment(share)}` : '');
+
+	/** The switch over a chart: Natal back to the one chart, Match to the second person's form. */
+	function pickResultTab(tab: HomeTab) {
+		track('tab_switch', tabSwitchProps(tab, 'click'));
+		if (tab === 'pair') startPair('top');
+		else backToOne(view === 'second' ? 'cancel' : 'back');
+	}
+	/** Vedic over a chart: the visitor's own chart is marked as theirs on the way; someone else's stays shared. */
+	function leaveResult(key: 'single' | 'pair' | 'vedic') {
+		if (key !== 'vedic' || instant) return;
+		markOwnLink(vedicHref);
+		// The Vedic link carries only the node: the zodiac and houses go along here, for the way back.
+		try {
+			saveDraft($state.snapshot(form), sessionStorage);
+		} catch {}
+	}
+
 	function pickTab(tab: HomeTab) {
 		engineError = '';
 		// The first person may have been changed on the Natal chart tab: step 2 only while they can still be cast.
@@ -557,10 +590,7 @@
 	}
 </script>
 
-<header class="top">
-	<div class="word"><b>Natal</b>View</div>
-	<div class="right"><span class="tag">{msg.header.tagline}</span><LanguageSwitcher /><ThemeToggle /></div>
-</header>
+<SiteHeader />
 
 <section class="hero">
 	<div class="stage" bind:this={stage} style:align-self={pins && 'start'} style:margin-top={pins && `${pins.stage}px`}>
@@ -581,6 +611,8 @@
 		{#if engineError}<p class="err">{engineError}</p>{/if}
 		{#if linkNote}<p class="link-note">{linkNote}</p>{/if}
 		{#if showResult && chart && meta && share}
+			<!-- The switch stays over a chart: the same birth as a Vedic chart, or a second person for Match. -->
+			<HomeTabs tab={view === 'single' ? 'single' : 'pair'} onpick={pickResultTab} hrefs={{ vedic: vedicHref }} onleave={leaveResult} />
 			{#if view === 'second'}
 				<BirthForm bind:value={formB} oncast={() => castB()} second={{ settings: chart.input.settings, oncancel: cancelSecond }} />
 			{:else if paired && pair}
@@ -590,10 +622,10 @@
 					onchange={() => startPair('top')} onback={() => backToOne('back')} onnew={startOwn} onexpand={pinPanel}
 				/>
 			{:else}
-				<ResultPanel {chart} {meta} {share} {mismatch} bind:topic still={instant} shared={instant} onedit={edit} onnew={startOwn} onexpand={pinPanel} onsettle={finish} onpair={() => startPair('top')} />
+				<ResultPanel {chart} {meta} {share} {mismatch} bind:topic still={quiet} shared={instant} onedit={edit} onnew={startOwn} onexpand={pinPanel} onsettle={finish} onpair={() => startPair('top')} />
 			{/if}
 		{:else}
-			<HomeTabs bind:tab={homeTab} onpick={pickTab} />
+			<HomeTabs bind:tab={homeTab} onpick={pickTab} onleave={leaveHome} />
 			{#if homeTab === 'single'}
 				<!-- Chinese and Japanese put no space between words. -->
 				<h1>{msg.hero.titleBefore}<br /><i>{msg.hero.titleAccent}</i>{i18n.locale === 'zh' || i18n.locale === 'ja' ? '' : ' '}{msg.hero.titleAfter}</h1>
@@ -667,11 +699,6 @@
 {/if}
 
 <style>
-	.top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%; max-width: 100rem; margin: 0 auto; padding: 1.375rem 1.75rem 0; }
-	.word { font: italic 400 1.625rem/1 var(--serif); }
-	.word b { font-style: normal; font-weight: 500; color: var(--metal); }
-	.right { display: flex; align-items: center; gap: 1rem; }
-	.tag { font-size: 0.75rem; color: var(--dim); letter-spacing: 0.02em; }
 	/* The first screen fills the window: wheel and panel centred, the footer (or the table) below. */
 	.hero { flex: 1 0 auto; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(20rem, 1fr); gap: clamp(1.75rem, 3vw, 3.5rem); align-items: center; width: 100%; max-width: 100rem; min-height: calc(100svh - 4rem); margin: 0 auto; padding: 0.5rem 1.75rem 1.125rem; }
 	:global(body:not(:has(.data))) .hero { min-height: 0; }
@@ -716,16 +743,7 @@
 	@keyframes arrive { from { opacity: 0; } to { opacity: 1; } }
 	@media (max-width: 53.75em), (pointer: coarse) and (max-height: 32em) {
 		.hero { grid-template-columns: 1fr; padding: 0.375rem 1rem 0.875rem; gap: 0.75rem; min-height: 0; flex: none; }
-		.top { padding: 1rem 1rem 0; }
-		.tag { display: none; }
 		.panel { padding: 1.375rem 1.125rem 1.25rem; }
 		.data { width: auto; margin: 0.25rem 0.5rem 2.25rem; padding: 0.875rem 0.75rem 1.25rem; }
-	}
-	/* Phones: when iOS Safari draws the page up under the status bar, the header must clear the Dynamic
-	   Island, and only then. The safe-area inset is that status bar's height (0 when the page starts below it;
-	   needs viewport-fit=cover in app.html), so the room on top follows what the phone really does instead of a
-	   fixed 2.5rem that doubled up with the status bar. */
-	@media (max-width: 53.75em), (pointer: coarse) and (max-height: 32em) {
-		.top { padding-top: max(1rem, calc(env(safe-area-inset-top, 0px) + 0.75rem)); }
 	}
 </style>

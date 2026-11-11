@@ -11,7 +11,7 @@
 	import PersonChip, { type Chip } from './PersonChip.svelte';
 	import { clockOpensPicker } from './timePicker';
 
-	let { value = $bindable(), oncast, second, chip, submitLabel }: {
+	let { value = $bindable(), oncast, second, chip, submitLabel, settingsMode = 'full' }: {
 		value: BirthFormValue;
 		oncast: () => void;
 		/** Second-person mode: no settings block, the first chart's settings are used; Cancel only with `oncancel`. */
@@ -20,6 +20,8 @@
 		chip?: Chip;
 		/** The button's text, when it is not "Cast my chart" or "Show compatibility". */
 		submitLabel?: string;
+		/** 'node': the settings block holds only the node (the Vedic page fixes zodiac and houses itself). */
+		settingsMode?: 'full' | 'node';
 	} = $props();
 	const sx = $derived(second ? '-b' : '');
 	const msg = $derived(i18n.m);
@@ -79,9 +81,10 @@
 		return [
 			s.zodiac === 'tropical' ? msg.form.tropical : msg.form.sidereal,
 			msg.form.houseSystems[s.houseSystem],
-			s.node === 'mean' ? msg.form.meanNode : msg.form.trueNode
+			nodeName(s)
 		].join(', ');
 	}
+	const nodeName = (s: ChartSettings) => (s.node === 'mean' ? msg.form.meanNode : msg.form.trueNode);
 
 	function saveOffset() {
 		const m = offsetText.trim().replace('−', '-').match(/^(?:UTC)?\s*([+-])\s*(\d{1,2})(?::?(\d{2}))?$/i);
@@ -201,10 +204,11 @@
 	<details class="settings">
 		<summary>
 			<span class="s-title">{msg.form.settings}</span>
-			<span class="s-now">{settingNames(value.settings)}</span>
+			<span class="s-now">{settingsMode === 'node' ? nodeName(value.settings) : settingNames(value.settings)}</span>
 			<svg class="s-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
 		</summary>
 		<div class="s-body">
+		{#if settingsMode === 'full'}
 		<div class="pair">
 			<div class="field">
 				<label for="zodiac">{msg.form.zodiac}</label>
@@ -220,6 +224,7 @@
 				</select>
 			</div>
 		</div>
+		{/if}
 		<div class="field">
 			<label for="node">{msg.form.node}</label>
 			<select id="node" bind:value={value.settings.node}>

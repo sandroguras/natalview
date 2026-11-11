@@ -8,6 +8,7 @@ import { settingsText, where } from '$lib/export/aiText';
 import type { Messages } from '$lib/i18n';
 import type { Locale } from '$lib/i18n/locales';
 import type { ChartPayload, ReadingRequest, ReadingTopic } from '$lib/reading/types';
+import { READING_SCHEMA } from './schema';
 
 /** How the two people of a pair are called: their Sun signs in the visitor's language, as on the pair page. */
 export interface PairNames {
@@ -24,9 +25,14 @@ export function pairNames(a: ChartPayload, b: ChartPayload, m: Messages): PairNa
 	return { a: signLabel(sa, sb, 1, m), b: signLabel(sb, sa, 2, m) };
 }
 
+/** A natal chart or a pair; the Jyotish reading has its own prompt (vedicPrompt.ts). */
+export type WesternRequest = Exclude<ReadingRequest, { mode: 'vedic' }>;
+
 export interface Prompt {
 	system: string;
 	user: string;
+	/** The JSON schema the answer must follow. */
+	schema: Record<string, unknown>;
 }
 
 export const LANGUAGE_NAMES: Record<Locale, string> = {
@@ -64,7 +70,7 @@ export const GENDER_NOTES: Partial<Record<Locale, string>> = {
 	de: 'In German, avoid gendered role nouns for the reader or a partner: write «der Mensch an deiner Seite» or «die Person, die du liebst», never «Partner/Partnerin».'
 };
 
-const SINGLE_FOCUS: Record<ReadingTopic, string> = {
+export const SINGLE_FOCUS: Record<ReadingTopic, string> = {
 	personality: 'personality: character, inner needs, strengths and inner tensions',
 	love: 'love and relationships: how the reader loves, what they need from a partner, patterns in closeness',
 	work: 'work and purpose: talents, working style, ambition and direction'
@@ -76,26 +82,42 @@ const PAIR_FOCUS: Record<PairTopic, string> = {
 	work: 'working together'
 };
 
-function rules(req: ReadingRequest, n: PairNames): string[] {
+/** The reading's language, the site's form of address and, where the grammar needs one, the gender note. */
+export const languageLine = (locale: Locale): string =>
+	`Write the whole reading in ${LANGUAGE_NAMES[locale]}: every word in that language, and never use letters or characters from another writing system (no Chinese or Japanese characters unless the language is Chinese or Japanese). Address the reader with ${ADDRESS[locale]}.` +
+	(GENDER_NOTES[locale] ? ` ${GENDER_NOTES[locale]}` : '');
+
+// The rules that hold whatever the tradition: shared word for word by the Western and the Jyotish prompt.
+export const RULE_REFLECTION = '- Astrology is a tool for self-reflection here, not a prediction of fate. Never claim certainty about events.';
+export const RULE_NO_ADVICE = '- No medical, legal or financial advice. No predictions of death, illness or disaster.';
+export const RULE_NO_GENDER = "- Never assume the reader's gender or the gender of any partner. Speak of \"a partner\", \"someone\", \"the person you love\".";
+export const RULE_LENGTH = '- 5 or 6 sections and a closing summary, about 800 to 1,000 words in all. In languages that need more words or characters, aim for the same reading time.';
+export const RULE_SECTIONS =
+	'- Each section: a short plain-language heading (not just a planet\'s name) and 2 to 4 short paragraphs. In at most two sections, add "strengths" and "watchOut" lists of 2 to 4 short items; leave both empty elsewhere.';
+export const RULE_SUMMARY = '- The summary is one paragraph that ties the reading together.';
+export const RULE_COMPLETE = '- The reading is complete on its own: do not invite questions.';
+export const RULE_PLAIN = '- Warm, concrete, plain language; explain any astrology term in a few words.';
+export const RULE_NO_LONG_DASHES = '- Never use long dashes (— or –) in any language: write a comma, a colon or a new sentence instead. They read as machine-written.';
+
+function rules(req: WesternRequest, n: PairNames): string[] {
 	const pair = req.mode === 'pair';
 	return [
 		pair
 			? `You are a thoughtful, experienced astrologer writing a compatibility reading for two people for a website. On the site they are called "${n.a}" and "${n.b}", after their Sun signs. They have no astrology background.`
 			: 'You are a thoughtful, experienced astrologer writing a personal reading for a website. The reader has no astrology background.',
 		'',
-		`Write the whole reading in ${LANGUAGE_NAMES[req.locale]}: every word in that language, and never use letters or characters from another writing system (no Chinese or Japanese characters unless the language is Chinese or Japanese). Address the reader with ${ADDRESS[req.locale]}.` +
-			(GENDER_NOTES[req.locale] ? ` ${GENDER_NOTES[req.locale]}` : ''),
+		languageLine(req.locale),
 		'',
 		'Rules:',
-		'- Astrology is a tool for self-reflection here, not a prediction of fate. Never claim certainty about events.',
-		'- No medical, legal or financial advice. No predictions of death, illness or disaster.',
-		"- Never assume the reader's gender or the gender of any partner. Speak of \"a partner\", \"someone\", \"the person you love\".",
+		RULE_REFLECTION,
+		RULE_NO_ADVICE,
+		RULE_NO_GENDER,
 		'- Base every point on the chart data below. In each section\'s "basis", list the placements or aspects it rests on, using only bodies and aspects that appear in the data. Never write degrees, minutes or orbs in the text: the page shows them.',
 		pair
 			? `- In "basis", a placement's owner is "A" for ${n.a} or "B" for ${n.b}, and its "aspect" and "other" are "none"; for an aspect between the charts, "body" is ${n.a}'s body, "other" is ${n.b}'s, and "owner" is "none".`
 			: '- In "basis", "owner" is always "none"; a placement has "aspect" and "other" set to "none".',
-		'- 5 or 6 sections and a closing summary, about 800 to 1,000 words in all. In languages that need more words or characters, aim for the same reading time.',
-		'- Each section: a short plain-language heading (not just a planet\'s name) and 2 to 4 short paragraphs. In at most two sections, add "strengths" and "watchOut" lists of 2 to 4 short items; leave both empty elsewhere.',
+		RULE_LENGTH,
+		RULE_SECTIONS,
 		pair
 			? '- Start with the big picture of both (Sun, Moon, Rising), then the strongest contacts between the charts.'
 			: '- Start with the big picture (Sun, Moon, Rising), then the strongest themes for the focus.',
@@ -107,14 +129,14 @@ function rules(req: ReadingRequest, n: PairNames): string[] {
 					'- Give strengths and frictions both, and how to work with the frictions. Never call a relationship doomed or destined.'
 				]
 			: []),
-		'- The summary is one paragraph that ties the reading together.',
-		'- The reading is complete on its own: do not invite questions.',
-		'- Warm, concrete, plain language; explain any astrology term in a few words.',
-		'- Never use long dashes (— or –) in any language: write a comma, a colon or a new sentence instead. They read as machine-written.'
+		RULE_SUMMARY,
+		RULE_COMPLETE,
+		RULE_PLAIN,
+		RULE_NO_LONG_DASHES
 	];
 }
 
-function unknownTime(req: ReadingRequest, n: PairNames): string[] {
+function unknownTime(req: WesternRequest, n: PairNames): string[] {
 	if (req.mode === 'single') {
 		return req.chart.timeKnown ? [] : ["The birth time is unknown: do not use houses, the Ascendant or the MC, and treat the Moon's sign as approximate."];
 	}
@@ -142,7 +164,7 @@ const signOf = (c: ChartPayload) => {
 
 const crossLine = (x: CrossAspect) => `A ${BODY[x.a]} ${x.type} B ${BODY[x.b]} (${formatOrb(x.orb)}${x.approx ? ', approximate' : ''})`;
 
-function data(req: ReadingRequest, n: PairNames): string {
+function data(req: WesternRequest, n: PairNames): string {
 	if (req.mode === 'single') {
 		const c = req.chart;
 		const out = ['NATAL CHART', `Settings: ${settingsText(c.settings, c.houseSystemUsed)}`, `Birth time: ${c.timeKnown ? 'known' : 'unknown'}`, '', 'PLANETS AND POINTS', ...chartLines(c)];
@@ -160,9 +182,13 @@ function data(req: ReadingRequest, n: PairNames): string {
 	].join('\n');
 }
 
-/** The prompt for a reading; a pair also needs the two people's names (from pairNames). */
+/**
+ * The prompt for a natal or pair reading; a pair also needs the two people's names (from pairNames). It takes any
+ * request, as the page's builders return one, but a Vedic request has its own prompt (buildVedicPrompt).
+ */
 export function buildPrompt(req: ReadingRequest, names: PairNames = { a: 'A', b: 'B' }): Prompt {
+	if (req.mode === 'vedic') throw new Error('a Vedic request takes buildVedicPrompt');
 	const focus = req.mode === 'single' ? SINGLE_FOCUS[req.topic] : PAIR_FOCUS[req.topic];
 	const system = [...rules(req, names), '', `Focus: ${focus}.`, ...unknownTime(req, names)].join('\n');
-	return { system, user: data(req, names) };
+	return { system, user: data(req, names), schema: READING_SCHEMA };
 }

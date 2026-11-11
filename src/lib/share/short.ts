@@ -28,7 +28,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
  * What a link with no setting tokens means. Fixed when links began (true node then), so links already
  * shared keep showing the same chart after the site's default moved to the mean node.
  */
-const LINK_BASE: ChartSettings = { zodiac: 'tropical', houseSystem: 'placidus', node: 'true' };
+export const LINK_BASE: ChartSettings = { zodiac: 'tropical', houseSystem: 'placidus', node: 'true' };
 
 /** "São Paulo, São Paulo, Brazil" → "sao-paulo". */
 export function placeSlug(label: string): string {
@@ -122,7 +122,7 @@ function readShort(raw: string): ShortLink | null {
 export const chartUrl = (origin: string, fragment: string) => `${origin}/#${fragment}`;
 
 /** The short "#…" for the chart in a share state (city by GeoNames id, else coordinates and zone). */
-function shareLink(share: ShareState): ShortLink {
+export function shareLink(share: ShareState): ShortLink {
 	return {
 		date: share.date,
 		time: share.time,

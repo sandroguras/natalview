@@ -1,13 +1,14 @@
 import { LOCALES, STORAGE_KEY, pickLocale } from './locales';
 
 /**
- * Where the root page should send a visitor before it paints: the page in their language, keeping the
- * query and the chart after "#". Null to stay. Language pages never redirect, so there are no loops.
+ * Where an English page (the root or /vedic/) should send a visitor before it paints: the same page in their
+ * language, keeping the query and the chart after "#". Null to stay. Language pages never redirect, so there
+ * are no loops.
  */
 export function redirectTarget(pathname: string, hash: string, browser: readonly string[], stored: string | null, search = ''): string | null {
-	if (pathname !== '/') return null;
+	if (pathname !== '/' && pathname !== '/vedic/') return null;
 	const locale = pickLocale(browser, stored);
-	return locale === 'en' ? null : `/${locale}/${search}${hash}`;
+	return locale === 'en' ? null : `/${locale}${pathname}${search}${hash}`;
 }
 
 /**
@@ -15,7 +16,8 @@ export function redirectTarget(pathname: string, hash: string, browser: readonly
  * happens before anything shows (no flash of English). Kept equal to redirectTarget by a test.
  */
 export const REDIRECT_SCRIPT = `(function () {
-	if (location.pathname !== '/') return;
+	var path = location.pathname;
+	if (path !== '/' && path !== '/vedic/') return;
 	var L = ${JSON.stringify([...LOCALES]).replace(/"/g, "'")};
 	var stored = null;
 	try { stored = localStorage.getItem('${STORAGE_KEY}'); } catch (e) {}
@@ -31,5 +33,5 @@ export const REDIRECT_SCRIPT = `(function () {
 			if (L.indexOf(main) >= 0) { pick = main; break; }
 		}
 	}
-	if (pick !== 'en') location.replace('/' + pick + '/' + location.search + location.hash);
+	if (pick !== 'en') location.replace('/' + pick + path + location.search + location.hash);
 })();`;

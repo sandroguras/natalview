@@ -5,7 +5,8 @@ import { julianDayUT } from '$lib/astro/julian';
 import { DEFAULT_SETTINGS, type Chart } from '$lib/astro/types';
 import { FIX_DATE, FIX_META } from '$lib/i18n/__fixtures__/inputs';
 import en from '$lib/i18n/messages/en';
-import { readingFilename, readingText } from './plainText';
+import type { VedicPoint } from '$lib/vedic/types';
+import { basisWords, readingFilename, readingText } from './plainText';
 import type { Reading } from './types';
 
 let chart: Chart;
@@ -51,6 +52,7 @@ describe('readingFilename', () => {
 		expect(readingFilename('single', 'love')).toBe('natal-reading-love.txt');
 		expect(readingFilename('pair', 'love')).toBe('natal-pair-reading-love.txt');
 		expect(readingFilename('pair', 'friendship')).not.toMatch(/\d/);
+		expect(readingFilename('vedic', 'work')).toBe('vedic-reading-work.txt');
 	});
 });
 
@@ -73,5 +75,27 @@ describe('readingText for a pair', () => {
 		expect(t).toContain(`${names.b}: `);
 		expect(t).not.toMatch(/\b[AB] (Sun|Moon|Mercury|Venus|Mars|Jupiter|Saturn|Uranus|Neptune|Pluto|Node|ASC|MC)\b/);
 		expect(t).not.toMatch(/(^|\n|· )[AB]: /);
+	});
+});
+
+describe('basisWords, Vedic', () => {
+	/** An invented Moon in Scorpio, Anuradha pada 1, house 4. */
+	const moon: VedicPoint = { id: 'moon', lon: 214, retrograde: false, signs: [7], nakshatras: [16], pada: 1, house: 4, navamsa: 3 };
+
+	it('says a placement with its sign, house, nakshatra and pada', () => {
+		expect(basisWords({ kind: 'graha', point: moon }, en)).toBe('Moon in Scorpio, house 4, Anuradha pada 1');
+		expect(basisWords({ kind: 'graha', point: { ...moon, id: 'rahu', house: null } }, en)).toBe('Rahu in Scorpio, Anuradha pada 1');
+		expect(basisWords({ kind: 'graha', point: { ...moon, id: 'lagna', house: 1 } }, en)).toBe('Lagna in Scorpio, house 1, Anuradha pada 1');
+	});
+
+	it('leaves out what is not certain', () => {
+		expect(basisWords({ kind: 'graha', point: { ...moon, pada: null } }, en)).toBe('Moon in Scorpio, house 4, Anuradha');
+		expect(basisWords({ kind: 'graha', point: { ...moon, nakshatras: [16, 17], pada: null } }, en)).toBe('Moon in Scorpio, house 4');
+		expect(basisWords({ kind: 'graha', point: { ...moon, signs: [7, 8], nakshatras: [17, 18], pada: null, house: null } }, en)).toBe('Moon');
+	});
+
+	it('says a sign aspect and the current period', () => {
+		expect(basisWords({ kind: 'drishti', from: 'mars', to: 'moon' }, en)).toBe('Mars aspects Moon');
+		expect(basisWords({ kind: 'period', maha: 'ketu', antar: 'moon' }, en)).toBe('Ketu / Moon period');
 	});
 });
