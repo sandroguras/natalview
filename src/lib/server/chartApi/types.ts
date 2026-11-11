@@ -2,7 +2,14 @@ import type { BodyId } from '$lib/astro/types';
 import type { Locale } from '$lib/i18n/locales';
 import type { WheelLine } from '$lib/wheel/aspectLines';
 
-/** The Chart API's wire types. The Telegram bot keeps its own copy of these. */
+/**
+ * The Chart API's wire types. The Telegram bot keeps its own copy of these.
+ * Requests must send `content-type: application/json` (SvelteKit answers 403 to form-like content types).
+ */
+/**
+ * The API computes from the given lat/lon/tz. When `id` is set, `name` must be the `label` that /api/places
+ * returned for it: the site derives the place shard from that name.
+ */
 export interface ApiPlace {
 	id: number | null;
 	name: string;

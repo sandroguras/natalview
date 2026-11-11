@@ -116,9 +116,10 @@ export function loadPlaces(query: string, fetchFn: typeof fetch = fetch): Promis
 			.then(([file, c]) => indexPlaces({ ...file, countries: c }))
 			.catch((e) => {
 				shards.delete(key);
+				// A missing shard just means no place starts with that letter; the countries file is fine.
+				if (String(e).includes('HTTP 404')) return { rows: [], countries: {} };
 				// A failed countries load must not stick either: a long-lived server would fail every later search.
 				if (countries === names) countries = null;
-				if (String(e).includes('HTTP 404')) return { rows: [], countries: {} };
 				throw e;
 			});
 		shards.set(key, hit);

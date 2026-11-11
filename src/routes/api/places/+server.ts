@@ -5,5 +5,5 @@ import type { RequestHandler } from './$types';
 export const prerender = false;
 
 /** event.fetch serves static/ on the same origin, which is where the place shards live. */
-export const GET: RequestHandler = ({ request, url, fetch }) =>
-	handlePlaces(url, request.headers.get('authorization'), { key: env.CHART_API_KEY ?? '', fetchFn: fetch });
+export const POST: RequestHandler = async ({ request, fetch }) =>
+	handlePlaces(await request.text(), request.headers.get('authorization'), { key: env.CHART_API_KEY ?? '', fetchFn: fetch });

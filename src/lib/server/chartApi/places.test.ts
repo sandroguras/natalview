@@ -40,17 +40,21 @@ describe('findPlaces', () => {
 
 describe('handlePlaces', () => {
 	const deps = { key: 'secret', fetchFn: diskFetch };
-	const url = (q: string) => new URL(`https://natalview.com/api/places?${q}`);
-	it('is 401 without the key', async () => {
-		const res = await handlePlaces(url('q=Berlin&lang=en'), null, deps);
-		expect(res.status).toBe(401);
+	const body = (b: unknown) => JSON.stringify(b);
+	it('is 401 without the key, before looking at the body', async () => {
+		expect((await handlePlaces(body({ q: 'Berlin', lang: 'en' }), null, deps)).status).toBe(401);
+		expect((await handlePlaces('not json', null, deps)).status).toBe(401);
 	});
-	it('is 400 for a missing or unknown lang', async () => {
-		expect((await handlePlaces(url('q=Berlin'), 'Bearer secret', deps)).status).toBe(400);
-		expect((await handlePlaces(url('q=Berlin&lang=xx'), 'Bearer secret', deps)).status).toBe(400);
+	it('is 400 for bad JSON, a missing or unknown lang, a missing or long q', async () => {
+		const auth = 'Bearer secret';
+		expect((await handlePlaces('{oops', auth, deps)).status).toBe(400);
+		expect((await handlePlaces(body({ q: 'Berlin' }), auth, deps)).status).toBe(400);
+		expect((await handlePlaces(body({ q: 'Berlin', lang: 'xx' }), auth, deps)).status).toBe(400);
+		expect((await handlePlaces(body({ lang: 'en' }), auth, deps)).status).toBe(400);
+		expect((await handlePlaces(body({ q: 'a'.repeat(101), lang: 'en' }), auth, deps)).status).toBe(400);
 	});
 	it('answers places', async () => {
-		const res = await handlePlaces(url('q=Berlin&lang=en'), 'Bearer secret', deps);
+		const res = await handlePlaces(body({ q: 'Berlin', lang: 'en' }), 'Bearer secret', deps);
 		expect(res.status).toBe(200);
 		expect(res.headers.get('cache-control')).toBe('no-store');
 		expect((await res.json()).places[0].id).toBe(2950159);

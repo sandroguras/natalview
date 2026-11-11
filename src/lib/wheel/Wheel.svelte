@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { i18n } from '$lib/i18n/locale.svelte';
 	import { onMount } from 'svelte';
-		import { glyphSpots, wheelLines } from './aspectLines';
+	import { glyphSpots, wheelLines } from './aspectLines';
 	import { ASPECT_GLYPHS, BODY_GLYPHS, SIGN_GLYPHS, elementOf } from '$lib/astro/glyphs';
 	import { formatLon } from '$lib/astro/format';
 	import type { Chart } from '$lib/astro/types';

@@ -57,10 +57,10 @@ With an unknown time the site's own unknown-time behaviour applies (no houses, n
 the same "Moon position is approximate" flag the site's result panel shows a note for, so the bot can show that note
 too. The lines themselves are drawn as the site draws them.
 
-### `GET /api/places?q=…&lang=…`
+### `POST /api/places`
 
-The site's place search (`src/lib/places/search.ts` over `static/data/places*`), up to 5 results: id, label in the
-requested language (`label.ts`, `countryName`), country. A GET is fine here: a city name alone is not birth data.
+JSON body `{ q, lang }` (so a typed place never sits in a URL). The site's place search (`src/lib/places/search.ts` over `static/data/places*`), up to 5 results: id, label in the
+requested language (`label.ts`, `countryName`), country.
 
 ### `POST /api/fingerprint`
 

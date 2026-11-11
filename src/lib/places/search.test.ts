@@ -143,4 +143,20 @@ describe('Chinese and Japanese names', () => {
 		await expect(fresh.loadPlaces('Berlin', fake)).rejects.toThrow('HTTP 500');
 		expect((await fresh.loadPlaces('Berlin', fake)).countries).toEqual({ DE: 'Germany' });
 	});
+	it('keeps the countries file when a shard is missing', async () => {
+		vi.resetModules();
+		const fresh = await import('./search');
+		let countryFetches = 0;
+		const fake = ((url: string) => {
+			if (url.endsWith('countries.json')) {
+				countryFetches++;
+				return Promise.resolve(new Response(JSON.stringify({ DE: 'Germany' })));
+			}
+			if (url.endsWith('/0071.json')) return Promise.resolve(new Response('', { status: 404 }));
+			return Promise.resolve(new Response(JSON.stringify({ v: 1, countries: {}, rows: [] })));
+		}) as unknown as typeof fetch;
+		expect((await fresh.loadPlaces('q', fake)).rows).toEqual([]);
+		await fresh.loadPlaces('Berlin', fake);
+		expect(countryFetches).toBe(1);
+	});
 });

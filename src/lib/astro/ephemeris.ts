@@ -29,7 +29,11 @@ export function initEphemeris(): Promise<void> {
 			await instance.initSwissEph();
 			instance.set_sid_mode(SE_SIDM_LAHIRI, 0, 0);
 			swe = instance;
-		})();
+		})().catch((err) => {
+			// A failed load must not stick: the next call retries.
+			loading = null;
+			throw err;
+		});
 	}
 	return loading;
 }

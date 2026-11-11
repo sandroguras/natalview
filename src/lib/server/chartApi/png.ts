@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { Resvg } from '@resvg/resvg-js';
 import { initEphemeris } from '$lib/astro/ephemeris';
 import { fingerprintSvg } from '$lib/fingerprint/svg';
-import { castRequest, parseChartRequest } from './compute';
+import { castRequest, isObject, parseChartRequest } from './compute';
 import { authorized, json, logFailure, MAX_BODY_CHARS } from './handle';
 // `?inline` makes Vite embed each file in the server bundle as a data URI, so the fonts always travel with the
 // function and no file path has to survive bundling.
@@ -38,7 +38,6 @@ export function renderPng(svg: string, size: number): Uint8Array {
 }
 
 const SIZE_DEFAULT = 1080;
-const isObject = (x: unknown): x is Record<string, unknown> => typeof x === 'object' && x !== null && !Array.isArray(x);
 
 /**
  * POST /api/fingerprint: a ChartRequest plus optional `size` (clamped to 256..2048) and `theme`. Answers the
