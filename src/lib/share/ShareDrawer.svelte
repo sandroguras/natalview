@@ -21,7 +21,7 @@
 	 * what they show changes, which makes new pictures while the drawer is open.
 	 */
 	let {
-		id, place, buildPictures, link, nativeTitle, privacy, warn = false, event = 'share_image', mode, onclosed
+		id, place, buildPictures, link, nativeTitle, privacy, warn = false, event = 'share_image', mode: chartMode, onclosed
 	}: {
 		id: string;
 		place: 'top' | 'bottom';
@@ -97,7 +97,7 @@
 		noteTimer = setTimeout(() => (note = ''), 4000);
 	}
 
-	const shareProps = (network: string) => ({ network, format, place, incognito: incognito.on ? 'yes' : 'no', ...(mode ? { mode } : {}) });
+	const shareProps = (network: string) => ({ network, format, place, incognito: incognito.on ? 'yes' : 'no', ...(chartMode ? { mode: chartMode } : {}) });
 
 	/*
 	 * The share buttons are synchronous on purpose, with the pictures prepared beforehand: browsers (iPhone Safari
@@ -173,7 +173,7 @@
 			clearTimeout(linkTimer);
 			linkTimer = setTimeout(() => (copiedLink = false), 2200);
 		}
-		track('share_link', mode ? { place, mode } : { place });
+		track('share_link', chartMode ? { place, mode: chartMode } : { place });
 	}
 </script>
 
