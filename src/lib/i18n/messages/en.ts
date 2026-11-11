@@ -397,8 +397,6 @@ const en = {
 			southOnly: 'Shown in the South Indian style: the North Indian one needs a first house.',
 			noDasha: 'The periods and the navamsa need the birth time: one hour changes the dates by months. Add your birth time to see them.'
 		},
-		copyLink: 'Copy link',
-		copied: 'Copied',
 		/** A link from the Vedic result to the same birth as a Western chart on the home page. */
 		toWestern: 'Open as a Western chart',
 		/** On the Western single-chart result: the same birth on the Vedic page. */
@@ -412,6 +410,27 @@ const en = {
 			aspects: (a: string, b: string) => `${a} aspects ${b}`,
 			/** "Ketu / Moon period". */
 			period: (maha: string, antar: string) => `${maha} / ${antar} period`
+		},
+		/** The Download menu's lines under "Image" and "Text for AI". */
+		download: { imageSub: 'PNG · square chart and table', textSub: '.txt · chart, periods and prompt' },
+		/** The title the share sheet gets with the pictures. */
+		share: { nativeTitle: 'My Vedic chart' },
+		/** The picture's title. */
+		image: { title: 'Vedic chart' },
+		/** The instructions in the text for your own AI (the Vedic counterpart of `ai`); the chart under them stays in English. */
+		ai: {
+			intro: [
+				'You are a thoughtful, experienced Vedic astrologer. Read the Vedic chart (Jyotish) below and',
+				'explain it in plain, warm language for someone with no astrology background.'
+			],
+			guidelines: [
+				'- Treat astrology as a tool for self-reflection, not a prediction of fate.',
+				'- No medical, legal or financial advice. No predictions of death, illness or disaster.',
+				'- Start with the big picture (Lagna, Moon sign, Moon nakshatra), then the strongest themes and the current period.',
+				'- Mention the specific placements you base each point on.',
+				'- End by inviting me to ask follow-up questions.'
+			],
+			unknownTime: 'Birth time is unknown: there is no Lagna and there are no periods. Houses, if given, count from the Moon.'
 		}
 	}
 };

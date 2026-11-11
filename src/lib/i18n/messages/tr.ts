@@ -374,8 +374,6 @@ const tr: Messages = {
 			southOnly: 'Güney Hint stilinde gösteriliyor: Kuzey Hint stili için birinci ev gerekir.',
 			noDasha: 'Dönemler ve navamşa için doğum saati gerekir: bir saat, tarihleri aylarca kaydırır. Görmek için doğum saatini ekle.'
 		},
-		copyLink: 'Bağlantıyı kopyala',
-		copied: 'Kopyalandı',
 		toWestern: 'Batı haritası olarak aç',
 		toVedic: 'Vedik harita olarak aç',
 		skipLabel: 'Vedik harita. Animasyonu geçmek için bas.',
@@ -383,6 +381,23 @@ const tr: Messages = {
 		basis: {
 			aspects: (a: string, b: string) => `Açı: ${a} → ${b}`,
 			period: (maha: string, antar: string) => `${maha} / ${antar} dönemi`
+		},
+		download: { imageSub: 'PNG · kare harita ve tablo', textSub: '.txt · harita, dönemler ve istem' },
+		share: { nativeTitle: 'Vedik haritam' },
+		image: { title: 'Vedik harita' },
+		ai: {
+			intro: [
+				'Düşünceli ve deneyimli bir Vedik astrologsun. Aşağıdaki Vedik haritayı (Jyotish) oku ve',
+				'astroloji bilgisi olmayan biri için sade, sıcak bir dille açıkla.'
+			],
+			guidelines: [
+				'- Astrolojiyi kaderin bir kehaneti olarak değil, kendini tanımanın bir aracı olarak ele al.',
+				'- Tıbbi, hukuki ya da finansal tavsiye verme. Ölüm, hastalık ya da felaket öngörüsünde bulunma.',
+				'- Genel tabloyla başla (Lagna, Ay burcu, Ay’ın nakşatrası), sonra en güçlü temalara ve şu anki döneme geç.',
+				'- Her yorumun dayandığı yerleşimleri açıkça belirt.',
+				'- Sonunda beni yeni sorular sormaya davet et.'
+			],
+			unknownTime: 'Doğum saati bilinmiyor: Lagna ve dönemler yok. Evler varsa Ay’dan sayılır.'
 		}
 	}
 };

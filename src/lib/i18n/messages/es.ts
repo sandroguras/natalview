@@ -387,8 +387,6 @@ const es: Messages = {
 			southOnly: 'Se muestra en el estilo del sur de la India: el del norte necesita una primera casa.',
 			noDasha: 'Los periodos y la navamsa necesitan la hora de nacimiento: una hora cambia las fechas en meses. Añade tu hora de nacimiento para verlos.'
 		},
-		copyLink: 'Copiar enlace',
-		copied: 'Copiado',
 		toWestern: 'Abrir como carta occidental',
 		toVedic: 'Abrir como carta védica',
 		skipLabel: 'Carta védica. Pulsa para saltar la animación.',
@@ -396,6 +394,23 @@ const es: Messages = {
 		basis: {
 			aspects: (a: string, b: string) => `Aspecto: ${a} sobre ${b}`,
 			period: (maha: string, antar: string) => `Periodo ${maha} / ${antar}`
+		},
+		download: { imageSub: 'PNG · carta cuadrada y tabla', textSub: '.txt · carta, periodos y prompt' },
+		share: { nativeTitle: 'Mi carta védica' },
+		image: { title: 'Carta védica' },
+		ai: {
+			intro: [
+				'Eres un astrólogo védico reflexivo y con experiencia. Lee la carta védica (Jyotish) de abajo y',
+				'explícala con un lenguaje sencillo y cálido para alguien sin conocimientos de astrología.'
+			],
+			guidelines: [
+				'- Trata la astrología como una herramienta de autoconocimiento, no como una predicción del destino.',
+				'- Nada de consejos médicos, legales ni financieros. Nada de predicciones de muerte, enfermedad o desgracias.',
+				'- Empieza por el panorama general (Lagna, signo lunar, nakshatra de la Luna) y luego pasa a los temas más fuertes y al periodo actual.',
+				'- Menciona las posiciones concretas en las que basas cada punto.',
+				'- Termina invitándome a hacer más preguntas.'
+			],
+			unknownTime: 'La hora de nacimiento es desconocida: no hay Lagna ni periodos. Las casas, si aparecen, se cuentan desde la Luna.'
 		}
 	}
 };

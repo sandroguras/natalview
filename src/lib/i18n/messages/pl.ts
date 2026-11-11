@@ -387,8 +387,6 @@ const pl: Messages = {
 			southOnly: 'Pokazano w stylu południowoindyjskim: północnoindyjski wymaga pierwszego domu.',
 			noDasha: 'Okresy i navamsa wymagają godziny urodzenia: jedna godzina przesuwa daty o miesiące. Dodaj godzinę urodzenia, aby je zobaczyć.'
 		},
-		copyLink: 'Kopiuj link',
-		copied: 'Skopiowano',
 		toWestern: 'Otwórz jako horoskop zachodni',
 		toVedic: 'Otwórz jako horoskop wedyjski',
 		skipLabel: 'Horoskop wedyjski. Naciśnij, by pominąć animację.',
@@ -396,6 +394,23 @@ const pl: Messages = {
 		basis: {
 			aspects: (a: string, b: string) => `Aspekt: ${a} → ${b}`,
 			period: (maha: string, antar: string) => `Okres ${maha} / ${antar}`
+		},
+		download: { imageSub: 'PNG · kwadratowy horoskop i tabela', textSub: '.txt · horoskop, okresy i prompt' },
+		share: { nativeTitle: 'Mój horoskop wedyjski' },
+		image: { title: 'Horoskop wedyjski' },
+		ai: {
+			intro: [
+				'Jesteś uważnym, doświadczonym astrologiem wedyjskim. Przeczytaj poniższy horoskop wedyjski (Jyotish) i',
+				'wyjaśnij go prostym, ciepłym językiem komuś, kto nie zna się na astrologii.'
+			],
+			guidelines: [
+				'- Traktuj astrologię jako narzędzie autorefleksji, a nie przepowiednię losu.',
+				'- Bez porad medycznych, prawnych ani finansowych. Bez przepowiedni śmierci, choroby ani katastrof.',
+				'- Zacznij od ogólnego obrazu (lagna, znak Księżyca, nakszatra Księżyca), potem przejdź do najsilniejszych motywów i obecnego okresu.',
+				'- Przy każdej myśli wskaż konkretne położenia, na których się opierasz.',
+				'- Na koniec zaproś mnie do zadawania kolejnych pytań.'
+			],
+			unknownTime: 'Godzina urodzenia jest nieznana: nie ma lagny ani okresów. Domy, jeśli są podane, liczy się od Księżyca.'
 		}
 	}
 };

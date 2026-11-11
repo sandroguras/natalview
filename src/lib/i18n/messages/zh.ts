@@ -371,8 +371,6 @@ const zh: Messages = {
 			southOnly: '以南印度式显示：北印度式需要第一宫。',
 			noDasha: '大运和九分盘需要出生时间：相差一小时，日期就会差几个月。添加出生时间即可查看。'
 		},
-		copyLink: '复制链接',
-		copied: '已复制',
 		toWestern: '用西方星盘打开',
 		toVedic: '用吠陀星盘打开',
 		skipLabel: '吠陀星盘图。点击可跳过动画。',
@@ -380,6 +378,23 @@ const zh: Messages = {
 		basis: {
 			aspects: (a: string, b: string) => `${a}对${b}形成相位`,
 			period: (maha: string, antar: string) => `${maha} / ${antar} 大运`
+		},
+		download: { imageSub: 'PNG · 方形星盘和表格', textSub: '.txt · 星盘、大运和提示词' },
+		share: { nativeTitle: '我的吠陀星盘' },
+		image: { title: '吠陀星盘' },
+		ai: {
+			intro: [
+				'你是一位体贴、经验丰富的吠陀占星师。请解读下面的吠陀星盘（印度占星），',
+				'用平实、温暖的语言，讲给一位完全没有占星基础的人听。'
+			],
+			guidelines: [
+				'- 把占星当作自我反思的工具，而不是对命运的预言。',
+				'- 不提供医疗、法律或财务建议。不预言死亡、疾病或灾难。',
+				'- 先讲整体（拉格纳、月亮星座、月亮所在月宿），再讲最突出的主题和当前的大运。',
+				'- 每一点都注明你所依据的具体星体落点。',
+				'- 最后邀请我继续提问。'
+			],
+			unknownTime: '出生时间未知：没有拉格纳，也没有大运。如列出宫位，则从月亮起算。'
 		}
 	}
 };

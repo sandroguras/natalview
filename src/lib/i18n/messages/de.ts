@@ -389,8 +389,6 @@ const de: Messages = {
 			southOnly: 'Im südindischen Stil gezeigt: Der nordindische braucht ein erstes Haus.',
 			noDasha: 'Die Perioden und das Navamsa brauchen die Geburtszeit: Eine Stunde verschiebt die Daten um Monate. Gib deine Geburtszeit an, um sie zu sehen.'
 		},
-		copyLink: 'Link kopieren',
-		copied: 'Kopiert',
 		toWestern: 'Als westliches Horoskop öffnen',
 		toVedic: 'Als vedisches Horoskop öffnen',
 		skipLabel: 'Vedisches Horoskop. Drücken, um die Animation zu überspringen.',
@@ -398,6 +396,23 @@ const de: Messages = {
 		basis: {
 			aspects: (a: string, b: string) => `Aspekt: ${a} auf ${b}`,
 			period: (maha: string, antar: string) => `Periode ${maha} / ${antar}`
+		},
+		download: { imageSub: 'PNG · quadratisches Horoskop und Tabelle', textSub: '.txt · Horoskop, Perioden und Prompt' },
+		share: { nativeTitle: 'Mein vedisches Horoskop' },
+		image: { title: 'Vedisches Horoskop' },
+		ai: {
+			intro: [
+				'Du bist ein einfühlsamer, erfahrener vedischer Astrologe. Lies das vedische Horoskop (Jyotish) unten und',
+				'erkläre es in einfacher, warmer Sprache für jemanden ohne astrologisches Vorwissen.'
+			],
+			guidelines: [
+				'- Behandle Astrologie als Werkzeug zur Selbstreflexion, nicht als Vorhersage des Schicksals.',
+				'- Keine medizinischen, rechtlichen oder finanziellen Ratschläge. Keine Vorhersagen von Tod, Krankheit oder Unglück.',
+				'- Beginne mit dem Gesamtbild (Lagna, Mondzeichen, Mond-Nakshatra) und geh dann auf die stärksten Themen und die aktuelle Periode ein.',
+				'- Nenne bei jedem Punkt die konkreten Stellungen, auf die du dich stützt.',
+				'- Lade mich am Ende ein, weitere Fragen zu stellen.'
+			],
+			unknownTime: 'Die Geburtszeit ist unbekannt: Es gibt kein Lagna und keine Perioden. Häuser, falls angegeben, zählen vom Mond aus.'
 		}
 	}
 };

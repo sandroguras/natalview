@@ -385,8 +385,6 @@ const pt: Messages = {
 			southOnly: 'Mostrado no estilo sul-indiano: o norte-indiano precisa de uma primeira casa.',
 			noDasha: 'Os períodos e a navamsa precisam da hora de nascimento: uma hora muda as datas em meses. Adicione sua hora de nascimento para vê-los.'
 		},
-		copyLink: 'Copiar link',
-		copied: 'Copiado',
 		toWestern: 'Abrir como mapa ocidental',
 		toVedic: 'Abrir como mapa védico',
 		skipLabel: 'Mapa védico. Toque para pular a animação.',
@@ -394,6 +392,23 @@ const pt: Messages = {
 		basis: {
 			aspects: (a: string, b: string) => `Aspecto: ${a} sobre ${b}`,
 			period: (maha: string, antar: string) => `Período ${maha} / ${antar}`
+		},
+		download: { imageSub: 'PNG · mapa quadrado e tabela', textSub: '.txt · mapa, períodos e prompt' },
+		share: { nativeTitle: 'Meu mapa védico' },
+		image: { title: 'Mapa védico' },
+		ai: {
+			intro: [
+				'Você é um astrólogo védico atencioso e experiente. Leia o mapa védico (Jyotish) abaixo e',
+				'explique-o em linguagem simples e calorosa para alguém sem conhecimento de astrologia.'
+			],
+			guidelines: [
+				'- Trate a astrologia como uma ferramenta de autoconhecimento, não como uma previsão do destino.',
+				'- Nada de conselhos médicos, jurídicos ou financeiros. Nada de previsões de morte, doença ou desastre.',
+				'- Comece pelo panorama geral (Lagna, signo da Lua, nakshatra da Lua) e depois passe aos temas mais fortes e ao período atual.',
+				'- Cite as posições específicas em que cada ponto se baseia.',
+				'- Termine me convidando a fazer mais perguntas.'
+			],
+			unknownTime: 'A hora de nascimento é desconhecida: não há Lagna nem períodos. As casas, se aparecerem, são contadas a partir da Lua.'
 		}
 	}
 };

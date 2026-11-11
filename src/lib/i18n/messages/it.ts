@@ -383,8 +383,6 @@ const it: Messages = {
 			southOnly: 'Mostrata in stile sud indiano: quello nord indiano ha bisogno di una prima casa.',
 			noDasha: 'I periodi e la navamsa richiedono l’ora di nascita: un’ora sposta le date di mesi. Aggiungi l’ora di nascita per vederli.'
 		},
-		copyLink: 'Copia link',
-		copied: 'Copiato',
 		toWestern: 'Apri come tema occidentale',
 		toVedic: 'Apri come tema vedico',
 		skipLabel: 'Tema vedico. Premi per saltare l’animazione.',
@@ -392,6 +390,23 @@ const it: Messages = {
 		basis: {
 			aspects: (a: string, b: string) => `Aspetto: ${a} su ${b}`,
 			period: (maha: string, antar: string) => `Periodo ${maha} / ${antar}`
+		},
+		download: { imageSub: 'PNG · carta quadrata e tabella', textSub: '.txt · tema, periodi e prompt' },
+		share: { nativeTitle: 'Il mio tema vedico' },
+		image: { title: 'Tema vedico' },
+		ai: {
+			intro: [
+				'Sei un astrologo vedico attento ed esperto. Leggi il tema vedico (Jyotish) qui sotto e',
+				'spiegalo con un linguaggio semplice e caloroso a chi non sa nulla di astrologia.'
+			],
+			guidelines: [
+				'- Tratta l’astrologia come uno strumento di riflessione su di sé, non come una previsione del destino.',
+				'- Nessun consiglio medico, legale o finanziario. Nessuna previsione di morte, malattia o disgrazia.',
+				'- Parti dal quadro generale (Lagna, segno della Luna, nakshatra della Luna), poi passa ai temi più forti e al periodo attuale.',
+				'- Indica le posizioni precise su cui basi ogni punto.',
+				'- Concludi invitandomi a farti altre domande.'
+			],
+			unknownTime: 'L’ora di nascita è sconosciuta: non ci sono Lagna né periodi. Le case, se indicate, si contano dalla Luna.'
 		}
 	}
 };

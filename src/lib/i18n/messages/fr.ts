@@ -400,8 +400,6 @@ const fr: Messages = {
 			southOnly: 'Affichée dans le style du Sud de l’Inde : celui du Nord a besoin d’une première maison.',
 			noDasha: 'Les périodes et la navamsa demandent l’heure de naissance : une heure décale les dates de plusieurs mois. Ajoutez votre heure de naissance pour les voir.'
 		},
-		copyLink: 'Copier le lien',
-		copied: 'Copié',
 		toWestern: 'Ouvrir en thème occidental',
 		toVedic: 'Ouvrir en thème védique',
 		skipLabel: 'Thème védique. Appuyez pour passer l’animation.',
@@ -409,6 +407,23 @@ const fr: Messages = {
 		basis: {
 			aspects: (a: string, b: string) => `Aspect : ${a} sur ${b}`,
 			period: (maha: string, antar: string) => `Période ${maha} / ${antar}`
+		},
+		download: { imageSub: 'PNG · carte carrée et tableau', textSub: '.txt · thème, périodes et prompt' },
+		share: { nativeTitle: 'Mon thème védique' },
+		image: { title: 'Thème védique' },
+		ai: {
+			intro: [
+				'Vous êtes un astrologue védique attentif et expérimenté. Lisez le thème védique (Jyotish) ci-dessous et',
+				'expliquez-le dans un langage simple et chaleureux, pour une personne qui ne connaît pas l’astrologie.'
+			],
+			guidelines: [
+				'- Abordez l’astrologie comme un outil d’introspection, pas comme une prédiction du destin.',
+				'- Aucun conseil médical, juridique ou financier. Aucune prédiction de mort, de maladie ou de catastrophe.',
+				'- Commencez par la vue d’ensemble (Lagna, signe de la Lune, nakshatra de la Lune), puis les tendances les plus marquantes et la période actuelle.',
+				'- Citez les positions précises sur lesquelles repose chaque point.',
+				'- Terminez en m’invitant à poser d’autres questions.'
+			],
+			unknownTime: 'L’heure de naissance est inconnue : il n’y a ni Lagna ni périodes. Les maisons, si elles figurent, partent de la Lune.'
 		}
 	}
 };

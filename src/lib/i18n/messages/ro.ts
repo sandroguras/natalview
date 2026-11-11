@@ -387,8 +387,6 @@ const ro: Messages = {
 			southOnly: 'Afișată în stil sud-indian: cel nord-indian are nevoie de o primă casă.',
 			noDasha: 'Perioadele și navamsa au nevoie de ora nașterii: o oră mută datele cu luni întregi. Adaugă ora nașterii ca să le vezi.'
 		},
-		copyLink: 'Copiază linkul',
-		copied: 'Copiat',
 		toWestern: 'Deschide ca hartă occidentală',
 		toVedic: 'Deschide ca hartă vedică',
 		skipLabel: 'Hartă vedică. Apasă pentru a sări peste animație.',
@@ -396,6 +394,23 @@ const ro: Messages = {
 		basis: {
 			aspects: (a: string, b: string) => `Aspect: ${a} → ${b}`,
 			period: (maha: string, antar: string) => `Perioada ${maha} / ${antar}`
+		},
+		download: { imageSub: 'PNG · harta pătrată și tabelul', textSub: '.txt · hartă, perioade și prompt' },
+		share: { nativeTitle: 'Harta mea vedică' },
+		image: { title: 'Hartă vedică' },
+		ai: {
+			intro: [
+				'Ești un astrolog vedic atent și cu experiență. Citește harta vedică (Jyotish) de mai jos și',
+				'explic-o într-un limbaj simplu și cald, pentru cineva fără cunoștințe de astrologie.'
+			],
+			guidelines: [
+				'- Tratează astrologia ca pe un instrument de autocunoaștere, nu ca pe o predicție a destinului.',
+				'- Fără sfaturi medicale, juridice sau financiare. Fără predicții despre moarte, boală sau dezastre.',
+				'- Începe cu imaginea de ansamblu (Lagna, semnul Lunii, nakshatra Lunii), apoi treci la temele cele mai puternice și la perioada actuală.',
+				'- Menționează pozițiile concrete pe care se bazează fiecare idee.',
+				'- La final, invită-mă să pun întrebări suplimentare.'
+			],
+			unknownTime: 'Ora nașterii nu este cunoscută: nu există Lagna și nici perioade. Casele, dacă apar, se numără de la Lună.'
 		}
 	}
 };
