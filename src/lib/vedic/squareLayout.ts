@@ -43,30 +43,42 @@ export interface NorthHouse {
 	centre: [number, number];
 	/** Where the sign number goes. */
 	number: [number, number];
-	/** The eight triangles; the four diamonds are false. */
-	corner: boolean;
+	/** The four diamonds, the four triangles on the top and bottom edges, the four narrow ones on the sides. */
+	shape: HouseShape;
 }
 
-/** House 1 is the top diamond, the rest follow anticlockwise. The houses never move, the signs do. */
+/** How a house is shaped, which decides how its labels are stacked. South Indian cells use 'corner'. */
+export type HouseShape = 'diamond' | 'corner' | 'side';
+
+/**
+ * House 1 is the top diamond, the rest follow anticlockwise. The houses never move, the signs do.
+ * Each sign number sits on its house's axis of symmetry: 22 u from the centre in a diamond (the crossing of four
+ * lines needs the most air), 20 u from the inner vertex in a triangle.
+ */
 export const NORTH_HOUSES: NorthHouse[] = [
-	{ poly: [[150, 0], [75, 75], [150, 150], [225, 75]], centre: [150, 70], number: [150, 136], corner: false },
-	{ poly: [[0, 0], [150, 0], [75, 75]], centre: [75, 27], number: [75, 60], corner: true },
-	{ poly: [[0, 0], [75, 75], [0, 150]], centre: [32, 75], number: [68, 75], corner: true },
-	{ poly: [[0, 150], [75, 75], [150, 150], [75, 225]], centre: [75, 150], number: [134, 154], corner: false },
-	{ poly: [[0, 150], [75, 225], [0, 300]], centre: [32, 225], number: [68, 225], corner: true },
-	{ poly: [[0, 300], [75, 225], [150, 300]], centre: [75, 273], number: [75, 246], corner: true },
-	{ poly: [[150, 150], [75, 225], [150, 300], [225, 225]], centre: [150, 230], number: [150, 172], corner: false },
-	{ poly: [[150, 300], [225, 225], [300, 300]], centre: [225, 273], number: [225, 246], corner: true },
-	{ poly: [[300, 300], [225, 225], [300, 150]], centre: [268, 225], number: [232, 225], corner: true },
-	{ poly: [[300, 150], [225, 225], [150, 150], [225, 75]], centre: [225, 150], number: [166, 154], corner: false },
-	{ poly: [[300, 150], [225, 75], [300, 0]], centre: [268, 75], number: [232, 75], corner: true },
-	{ poly: [[300, 0], [225, 75], [150, 0]], centre: [225, 27], number: [225, 60], corner: true }
+	{ poly: [[150, 0], [75, 75], [150, 150], [225, 75]], centre: [150, 70], number: [150, 128], shape: 'diamond' },
+	{ poly: [[0, 0], [150, 0], [75, 75]], centre: [75, 27], number: [75, 55], shape: 'corner' },
+	{ poly: [[0, 0], [75, 75], [0, 150]], centre: [26, 75], number: [55, 75], shape: 'side' },
+	{ poly: [[0, 150], [75, 75], [150, 150], [75, 225]], centre: [69, 150], number: [128, 150], shape: 'diamond' },
+	{ poly: [[0, 150], [75, 225], [0, 300]], centre: [26, 225], number: [55, 225], shape: 'side' },
+	{ poly: [[0, 300], [75, 225], [150, 300]], centre: [75, 273], number: [75, 245], shape: 'corner' },
+	{ poly: [[150, 150], [75, 225], [150, 300], [225, 225]], centre: [150, 230], number: [150, 172], shape: 'diamond' },
+	{ poly: [[150, 300], [225, 225], [300, 300]], centre: [225, 273], number: [225, 245], shape: 'corner' },
+	{ poly: [[300, 300], [225, 225], [300, 150]], centre: [274, 225], number: [245, 225], shape: 'side' },
+	{ poly: [[300, 150], [225, 225], [150, 150], [225, 75]], centre: [231, 150], number: [172, 150], shape: 'diamond' },
+	{ poly: [[300, 150], [225, 75], [300, 0]], centre: [274, 75], number: [245, 75], shape: 'side' },
+	{ poly: [[300, 0], [225, 75], [150, 0]], centre: [225, 27], number: [225, 55], shape: 'corner' }
 ];
 
 /** The South Indian grid: the signs never move. [column, row] of each sign on a 4 by 4 grid, Aries second on the top row, clockwise. */
 export const SOUTH_CELLS: [number, number][] = [
 	[1, 0], [2, 0], [3, 0], [3, 1], [3, 2], [3, 3], [2, 3], [1, 3], [0, 3], [0, 2], [0, 1], [0, 0]
 ];
+
+/** The sign numbers' font size, in units of the square. */
+export const NUM_FONT = 10.5;
+/** The house lines' stroke width, in units of the square. */
+export const LINE_STROKE = 0.7;
 
 /** Layout numbers, all as fractions of the label font size; the component draws with these, so blockSize describes what is drawn. */
 /** Distance between two text lines. */
@@ -85,10 +97,18 @@ export const MARK_RAISE = 0.4;
 
 /**
  * How many labels go on one row and how big they are, so a crowded house still fits.
- * Corner triangles are narrow (the side ones have the least room), so they shrink sooner than diamonds.
+ * Triangles are narrow, so they shrink sooner than diamonds. The side ones are tall at the frame but narrow where
+ * the number sits, so they stack one label per row until that gets too tall.
  */
-export function labelRows(count: number, corner: boolean): { perRow: number; fontSize: number } {
-	if (corner) {
+export function labelRows(count: number, shape: HouseShape): { perRow: number; fontSize: number } {
+	if (shape === 'side') {
+		if (count <= 1) return { perRow: 1, fontSize: 13 };
+		if (count <= 4) return { perRow: 1, fontSize: 11 };
+		if (count <= 6) return { perRow: 1, fontSize: 8.5 };
+		if (count <= 8) return { perRow: 2, fontSize: 8.5 };
+		return { perRow: 2, fontSize: 6.5 };
+	}
+	if (shape === 'corner') {
 		if (count <= 1) return { perRow: 2, fontSize: 13 };
 		if (count <= 4) return { perRow: 2, fontSize: 11 };
 		if (count <= 6) return { perRow: 2, fontSize: 10 };
@@ -104,8 +124,8 @@ function labelWidth(l: { uncertain: boolean; retrograde: boolean }) {
 }
 
 /** The room the labels of one house take: the widest row and all rows together. */
-export function blockSize(labels: { uncertain: boolean; retrograde: boolean }[], corner: boolean): { width: number; height: number } {
-	const { perRow, fontSize } = labelRows(labels.length, corner);
+export function blockSize(labels: { uncertain: boolean; retrograde: boolean }[], shape: HouseShape): { width: number; height: number } {
+	const { perRow, fontSize } = labelRows(labels.length, shape);
 	let widest = 0;
 	for (let i = 0; i < labels.length; i += perRow) {
 		const row = labels.slice(i, i + perRow);
