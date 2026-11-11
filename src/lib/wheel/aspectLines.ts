@@ -3,6 +3,10 @@
  * know from Astro-Seek: the closer to exact, the thicker the line; the weakest, near the edge of the allowed orb,
  * dotted; and the aspect's glyph in the middle of the line.
  */
+import { orbLimit, WHEEL_ASPECT_BODIES } from '../astro/aspects';
+import { ASPECT_TONE } from '../astro/glyphs';
+import type { AspectType, BodyId, Chart } from '../astro/types';
+
 export interface AspectStroke {
 	width: number;
 	dotted: boolean;
@@ -37,4 +41,27 @@ export function glyphSpots(lines: { a: Pt; b: Pt }[], gap = 34): Pt[] {
 		placed.push(free ?? at(0.5));
 	}
 	return placed;
+}
+
+export interface WheelLine {
+	a: BodyId;
+	b: BodyId;
+	type: Exclude<AspectType, 'conjunction'>;
+	orb: number;
+	tone: 'soft' | 'hard';
+	/** From aspectStroke. */
+	width: number;
+	dotted: boolean;
+}
+
+/** The aspect lines the wheel draws, in chart.aspects order: no conjunctions, only WHEEL_ASPECT_BODIES. */
+export function wheelLines(chart: Chart): WheelLine[] {
+	const lines: WheelLine[] = [];
+	for (const x of chart.aspects) {
+		if (x.type === 'conjunction' || !WHEEL_ASPECT_BODIES.includes(x.a) || !WHEEL_ASPECT_BODIES.includes(x.b)) continue;
+		// Thick when nearly exact, dotted when barely in orb.
+		const stroke = aspectStroke(x.orb, orbLimit(x.a, x.b, x.type));
+		lines.push({ a: x.a, b: x.b, type: x.type, orb: x.orb, tone: ASPECT_TONE[x.type] as 'soft' | 'hard', ...stroke });
+	}
+	return lines;
 }

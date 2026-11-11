@@ -1,9 +1,8 @@
 <script lang="ts">
 	import { i18n } from '$lib/i18n/locale.svelte';
 	import { onMount } from 'svelte';
-	import { WHEEL_ASPECT_BODIES, orbLimit } from '$lib/astro/aspects';
-	import { aspectStroke, glyphSpots } from './aspectLines';
-	import { ASPECT_GLYPHS, BODY_GLYPHS, SIGN_GLYPHS, ASPECT_TONE, elementOf } from '$lib/astro/glyphs';
+		import { glyphSpots, wheelLines } from './aspectLines';
+	import { ASPECT_GLYPHS, BODY_GLYPHS, SIGN_GLYPHS, elementOf } from '$lib/astro/glyphs';
 	import { formatLon } from '$lib/astro/format';
 	import type { Chart } from '$lib/astro/types';
 	import { axisLabels, axisNameTurn, degreeArc, polar, spreadLabels } from './geometry';
@@ -114,14 +113,10 @@
 	});
 	const lines = $derived.by(() => {
 		if (!chart) return [];
-		const drawn = chart.aspects
-			.filter((a) => a.type !== 'conjunction' && WHEEL_ASPECT_BODIES.includes(a.a) && WHEEL_ASPECT_BODIES.includes(a.b))
-			.map((a) => {
-				const lon = (id: string) => chart!.points.find((p) => p.id === id)!.lon;
-				// Thick when nearly exact, dotted when barely in orb (see aspectLines.ts).
-				const stroke = aspectStroke(a.orb, orbLimit(a.a, a.b, a.type));
-				return { ids: [a.a, a.b] as string[], a: P(lon(a.a), 203), b: P(lon(a.b), 203), tone: ASPECT_TONE[a.type], glyph: ASPECT_GLYPHS[a.type], ...stroke };
-			});
+		const lon = (id: string) => chart!.points.find((p) => p.id === id)!.lon;
+		const drawn = wheelLines(chart).map(({ a, b, type, tone, width, dotted }) => ({
+			ids: [a, b] as string[], a: P(lon(a), 203), b: P(lon(b), 203), tone, glyph: ASPECT_GLYPHS[type], width, dotted
+		}));
 		const spots = glyphSpots(drawn);
 		return drawn.map((l, k) => ({ ...l, mid: spots[k] }));
 	});
