@@ -16,8 +16,8 @@
 	import ReadingView from '$lib/result/ReadingView.svelte';
 	import WheelSparks from '$lib/wheel/WheelSparks.svelte';
 	import { decodeShare, type ShareState } from '$lib/share/link';
-	import { pairFragment, parsePair, parseShort, shareFragment, type PairLink, type ShortLink, type ShortPlace } from '$lib/share/short';
-	import { loadPlaces } from '$lib/places/search';
+	import { pairFragment, parsePair, parseShort, shareFragment, type PairLink, type ShortLink } from '$lib/share/short';
+	import { resolveSharedPlace } from '$lib/places/sharedPlace';
 	import type { Place } from '$lib/form/types';
 	import CastStrip from '$lib/table/CastStrip.svelte';
 	import ChartTable from '$lib/table/ChartTable.svelte';
@@ -28,9 +28,6 @@
 	import { quickSettleMs, TABLE_BUILD_MS } from '$lib/table/tableModel';
 	import Wheel from '$lib/wheel/Wheel.svelte';
 	import { i18n } from '$lib/i18n/locale.svelte';
-	import { LOCALE_INFO } from '$lib/i18n/locales';
-	import { countryName } from '$lib/places/countryName';
-	import { placeLabel } from '$lib/places/label';
 	import { onScreen } from '$lib/share/current.svelte';
 	import { saveDraft, takeDraft, takeHomeDraft } from '$lib/form/draft';
 	import HomeTabs from '$lib/form/HomeTabs.svelte';
@@ -187,7 +184,7 @@
 		if (both) return openSharedPair(both);
 		const short = parseShort(location.hash);
 		if (short) {
-			const place = await resolveSharedPlace(short.place);
+			const place = await resolveSharedPlace(short.place, i18n.locale);
 			if (!place) {
 				engineError = msg.errors.linkPlace;
 				return;
@@ -211,7 +208,7 @@
 
 	/** A pair link: both charts at once; if only the second place can't be found, the first chart with a note. */
 	async function openSharedPair(link: PairLink) {
-		const [a, b] = await Promise.all([resolveSharedPlace(link.a.place), resolveSharedPlace(link.b.place)]);
+		const [a, b] = await Promise.all([resolveSharedPlace(link.a.place, i18n.locale), resolveSharedPlace(link.b.place, i18n.locale)]);
 		if (!a) {
 			engineError = msg.errors.linkPlace;
 			return;
@@ -237,19 +234,6 @@
 	const formFromLink = (l: ShortLink, place: Place): BirthFormValue => ({
 		date: l.date, time: l.time, settings: l.settings, offsetOverrideMinutes: l.offsetMinutes, place
 	});
-
-	async function resolveSharedPlace(p: ShortPlace): Promise<Place | null> {
-		if (p.kind === 'coords') return { id: null, label: `${p.lat.toFixed(4)}, ${p.lon.toFixed(4)}`, lat: p.lat, lon: p.lon, tz: p.tz };
-		try {
-			const index = await loadPlaces(p.slug);
-			const row = index.rows.find((r) => r.id === p.id);
-			if (!row) return null;
-			const label = placeLabel(row, countryName(row.country, LOCALE_INFO[i18n.locale].intl, index.countries[row.country] ?? row.country));
-			return { id: row.id, label, lat: row.lat, lon: row.lon, tz: row.tz };
-		} catch {
-			return null;
-		}
-	}
 
 	/**
 	 * `instant`: a chart from a link (complete wheel, marked as shared). `pairWith`: the first person of a pair cast

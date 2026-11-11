@@ -1,21 +1,273 @@
 <script lang="ts">
+	import { onMount } from 'svelte';
+	import { track } from '$lib/analytics';
+	import { initEphemeris } from '$lib/astro/ephemeris';
+	import { DEFAULT_SETTINGS } from '$lib/astro/types';
+	import type { ExportMeta } from '$lib/export/aiText';
+	import BirthForm from '$lib/form/BirthForm.svelte';
+	import { saveDraft, takeDraft } from '$lib/form/draft';
 	import HomeTabs from '$lib/form/HomeTabs.svelte';
+	import type { BirthFormValue } from '$lib/form/types';
+	import { i18n } from '$lib/i18n/locale.svelte';
+	import { resolveSharedPlace } from '$lib/places/sharedPlace';
+	import type { ReadingTopic } from '$lib/reading/types';
+	import { onScreen } from '$lib/share/current.svelte';
+	import type { ShareState } from '$lib/share/link';
 	import Footer from '$lib/ui/Footer.svelte';
+	import { isPhoneLayout, PHONE_LAYOUT } from '$lib/ui/layout';
 	import SiteHeader from '$lib/ui/SiteHeader.svelte';
+	import { castVedic } from '$lib/vedic/castVedic';
+	import { readStyle, saveStyle, type ChartStyle } from '$lib/vedic/chartStyle';
+	import SquareChart from '$lib/vedic/SquareChart.svelte';
+	import StyleSwitch from '$lib/vedic/StyleSwitch.svelte';
+	import type { VedicChart } from '$lib/vedic/types';
+	import VedicPanel from '$lib/vedic/VedicPanel.svelte';
+	import VedicTable from '$lib/vedic/VedicTable.svelte';
+	import { readVedicHash, vedicFragment } from '$lib/vedic/vedicLink';
+
+	const msg = $derived(i18n.m);
+
+	/** The settings start as the home page's: zodiac and houses are never touched here, so going back keeps them. */
+	const blankForm = (): BirthFormValue => ({ date: '', time: '12:00', place: null, settings: { ...DEFAULT_SETTINGS } });
+	let form = $state<BirthFormValue>(blankForm());
+	let chart = $state.raw<VedicChart | null>(null);
+	let meta = $state.raw<ExportMeta | null>(null);
+	let share = $state.raw<ShareState | null>(null);
+	let showResult = $state(false);
+	/** Someone else's chart, opened from a link. */
+	let shared = $state(false);
+	let style = $state<ChartStyle>('north');
+	let engineError = $state('');
+	/** The reading focus; the reading itself comes later. */
+	let topic = $state<ReadingTopic>('personality');
+	/** Phones show the navamsa after the table, desktops under the birth chart. */
+	let phone = $state(false);
+	let reduced = false;
+
+	const result = $derived(showResult && chart && meta && share ? { chart, meta, share } : null);
+	/** No first house (unknown time, the Moon changing sign): only the South Indian chart can be drawn. */
+	const southOnly = $derived(!!result && result.chart.firstSign === null);
+	const shownStyle = $derived<ChartStyle>(southOnly ? 'south' : style);
+
+	/** localStorage itself can throw when blocked, before readStyle and saveStyle get to catch anything. */
+	function styleStorage(): Storage | null {
+		try {
+			return localStorage;
+		} catch {
+			return null;
+		}
+	}
+	function pickStyle(next: ChartStyle) {
+		// A locked switch shows South without it being the visitor's choice; the stored choice stays as it was.
+		if (southOnly || next === style) return;
+		style = next;
+		saveStyle(next, styleStorage());
+		track('vedic_style', { style: next });
+	}
+
+	onMount(() => {
+		reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+		const mq = matchMedia(PHONE_LAYOUT);
+		const onLayout = () => (phone = mq.matches);
+		onLayout();
+		mq.addEventListener('change', onLayout);
+		style = readStyle(styleStorage());
+		initEphemeris().catch(() => (engineError = msg.errors.engine));
+		if (readVedicHash(location.hash)) void openShared();
+		else takeFormDraft();
+		window.addEventListener('hashchange', onHash);
+		return () => {
+			mq.removeEventListener('change', onLayout);
+			window.removeEventListener('hashchange', onHash);
+		};
+	});
+
+	/** The form typed on the home page or in another language comes back here (and a stale one is cleared). */
+	function takeFormDraft() {
+		try {
+			const draft = takeDraft(sessionStorage);
+			if (draft) form = draft;
+		} catch {}
+	}
+
+	/** A Vedic link pasted into the address of this open page. Anything else in the address is left alone. */
+	function onHash() {
+		if (readVedicHash(location.hash)) void openShared();
+	}
+
+	/** The chart in the address. Only its node is used: the Vedic chart is always sidereal with whole-sign houses. */
+	async function openShared() {
+		const link = readVedicHash(location.hash);
+		if (!link) return;
+		const place = await resolveSharedPlace(link.place, i18n.locale);
+		if (!place) {
+			engineError = msg.errors.linkPlace;
+			takeFormDraft();
+			return;
+		}
+		form = {
+			date: link.date, time: link.time, place, offsetOverrideMinutes: link.offsetMinutes,
+			settings: { ...form.settings, node: link.settings.node }
+		};
+		track('open_shared', { mode: 'vedic' });
+		await cast({ fromLink: true });
+	}
+
+	/** `fromLink`: a chart from the address, marked as shared. A chart cast from the form is the visitor's own. */
+	async function cast(opts: { fromLink?: boolean } = {}) {
+		// castVedic works synchronously, so the ephemeris loads first.
+		try {
+			await initEphemeris();
+		} catch {
+			engineError = msg.errors.engine;
+			return;
+		}
+		const r = castVedic(form);
+		if (r.kind === 'incomplete') return;
+		if (r.kind === 'timeZone') {
+			engineError = msg.errors.timeZone;
+			return;
+		}
+		engineError = '';
+		// A failed calculation still clears the previous chart: the form comes back with the message.
+		chart = null;
+		showResult = false;
+		if (r.kind === 'calculation') {
+			engineError = msg.errors.calculation;
+			return;
+		}
+		shared = !!opts.fromLink;
+		// The address must stop pointing at a shared chart, or a reload would bring that one back.
+		if (!shared && location.hash) history.replaceState(null, '', location.pathname + location.search);
+		chart = r.chart;
+		meta = r.meta;
+		share = r.share;
+		showResult = true;
+		track('cast', { mode: 'vedic', node: r.chart.node });
+		// Phones: back to the very top (the header keeps the chart clear of the notch), as on the home page.
+		if (isPhoneLayout() && !shared) window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+	}
+
+	/** Back to the form with everything as it was typed. */
+	function edit() {
+		engineError = '';
+		showResult = false;
+	}
+
+	/** From a shared chart to a blank form for the visitor's own. */
+	function startOwn() {
+		if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+		form = blankForm();
+		chart = null;
+		meta = null;
+		share = null;
+		shared = false;
+		showResult = false;
+		engineError = '';
+		track('start_own');
+		window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+	}
+
+	/** Off to the home page: the form typed here goes along (this tab only; blocked storage just means it starts empty). */
+	function leave() {
+		try {
+			saveDraft($state.snapshot(form), sessionStorage);
+		} catch {}
+	}
+
+	// Tell the language switcher what to take along: the chart on screen, or the form being filled in.
+	$effect(() => {
+		onScreen.mode = result ? 'chart' : 'form';
+		onScreen.fragment = result ? vedicFragment(result.share) : null;
+		onScreen.form = form;
+		onScreen.home = null;
+	});
 </script>
+
+{#snippet navamsa(c: VedicChart)}
+	<section class="d9" aria-labelledby="d9-title">
+		<h2 id="d9-title">{msg.vedic.d9}</h2>
+		<p class="d9-note">{msg.vedic.d9Note}</p>
+		<div class="square"><SquareChart chart={c} style={shownStyle} division="d9" /></div>
+	</section>
+{/snippet}
 
 <SiteHeader page="vedic" />
 
-<main>
-	<HomeTabs page="vedic" />
-</main>
+<section class="hero" class:result={!!result}>
+	<div class="stage">
+		{#if result}
+			<div class="style">
+				<StyleSwitch bind:style={() => shownStyle, pickStyle} locked={southOnly} />
+				{#if southOnly}<p class="note">{msg.vedic.unknown.southOnly}</p>{/if}
+			</div>
+			{#if result.chart.timeKnown}<h2 class="d1">{msg.vedic.d1}</h2>{/if}
+		{/if}
+		<div class="square"><SquareChart chart={result?.chart ?? null} style={shownStyle} /></div>
+		{#if result?.chart.timeKnown && !phone}{@render navamsa(result.chart)}{/if}
+	</div>
+	<div class="panel">
+		{#if engineError}<p class="err">{engineError}</p>{/if}
+		{#if result}
+			<VedicPanel chart={result.chart} meta={result.meta} share={result.share} {shared} bind:topic onedit={edit} onnew={startOwn} />
+		{:else}
+			<HomeTabs page="vedic" onleave={leave} />
+			<h1>{msg.vedic.titleBefore}<br /><i>{msg.vedic.titleAccent}</i></h1>
+			<p class="lede">{msg.vedic.lede}</p>
+			<BirthForm bind:value={form} oncast={cast} settingsMode="node" />
+		{/if}
+	</div>
+</section>
+
+<!-- Phones: the period block (Task 8) goes here, between the chart (with its panel) and the table. -->
+
+{#if result}
+	<section class="data">
+		<div class="sec"><h2>{msg.headings.chartData}</h2></div>
+		<VedicTable chart={result.chart} />
+		{#if result.chart.timeKnown && phone}{@render navamsa(result.chart)}{/if}
+	</section>
+{/if}
 
 <Footer />
 
 <style>
-	/* A placeholder until the Vedic page is built: the switch sits where the home page's form card starts. */
-	main { width: 100%; max-width: 30rem; margin: 0 auto; padding: 1.875rem 1.75rem 1.625rem; }
+	/* The home page's two columns and plates, copied rather than shared so the home page stays as it is. */
+	.hero { flex: 1 0 auto; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(20rem, 1fr); gap: clamp(1.75rem, 3vw, 3.5rem); align-items: center; width: 100%; max-width: 100rem; min-height: calc(100svh - 4rem); margin: 0 auto; padding: 0.5rem 1.75rem 1.125rem; }
+	:global(body:not(:has(.data))) .hero { min-height: 0; }
+	/* With the navamsa under the birth chart the column is taller than the window: both columns start at the top. */
+	.hero.result { align-items: start; }
+	.stage { position: relative; display: flex; flex-direction: column; align-items: center; }
+	.square { width: 100%; max-width: min(72svh, 40rem); }
+	.style { width: 100%; max-width: 20rem; margin: 0 0 1.25rem; }
+	.style .note { margin: 0.625rem 0 0; text-align: center; }
+	.note { color: var(--metal); font-size: 0.75rem; }
+	.d1, .d9 h2 { font: 400 1.375rem/1.1 var(--serif); margin: 0 0 0.75rem; text-align: center; }
+	.d9 { display: flex; flex-direction: column; align-items: center; width: 100%; margin-top: 2.25rem; }
+	.d9-note { max-width: 36ch; margin: 0 0 1rem; color: var(--dim); font-size: 0.8125rem; text-align: center; }
+	h1 { font: 400 clamp(2.375rem, 4.6vw, 3.625rem)/1.02 var(--serif); margin: 0 0 0.875rem; letter-spacing: -0.01em; }
+	h1 i { color: var(--metal); }
+	.lede { color: var(--dim); margin: 0 0 1.375rem; max-width: 36ch; }
+	.err { color: var(--hard); font-size: 0.8125rem; }
+	/* Plates keep the foreground in front of the moving sky: planets pass behind them. */
+	.panel, .data {
+		position: relative;
+		/* No backdrop-filter: in Chrome it let the fixed sky canvas show through the plate. */
+		background: linear-gradient(160deg, color-mix(in srgb, var(--bg) 96%, transparent), color-mix(in srgb, var(--bg2) 94%, transparent));
+		border: 1px solid color-mix(in srgb, var(--line) 55%, transparent);
+		border-radius: 1.125rem;
+		box-shadow: 0 1.875rem 5.625rem -1.875rem color-mix(in srgb, var(--bg) 95%, transparent);
+	}
+	.panel { padding: 1.875rem 1.875rem 1.625rem; }
+	.data { width: 100%; max-width: 96.5rem; margin: 0.5rem auto 3rem; padding: 1.125rem 1.75rem 1.75rem; }
+	.sec { display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid var(--line); padding-top: 0.75rem; margin-bottom: 0.875rem; gap: 0.75rem; flex-wrap: wrap; }
+	.sec h2 { font: 400 1.625rem/1 var(--serif); margin: 0; }
 	@media (max-width: 53.75em), (pointer: coarse) and (max-height: 32em) {
-		main { padding: 1.75rem 2.125rem 1.25rem; }
+		.hero { grid-template-columns: 1fr; padding: 0.375rem 1rem 0.875rem; gap: 0.75rem; min-height: 0; flex: none; }
+		.panel { padding: 1.375rem 1.125rem 1.25rem; }
+		.data { width: auto; margin: 0.25rem 0.5rem 2.25rem; padding: 0.875rem 0.75rem 1.25rem; }
+		.style { margin-bottom: 1rem; }
+		/* After the table, a hairline as between the plate's other parts. */
+		.d9 { margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
 	}
 </style>
