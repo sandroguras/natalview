@@ -4,6 +4,7 @@
 	import { i18n } from '$lib/i18n/locale.svelte';
 	import { LOCALE_INFO } from '$lib/i18n/locales';
 	import { GRAHA_GLYPHS } from './glyphs';
+	import { eitherOf } from './names';
 	import type { VedicChart, VedicPoint } from './types';
 
 	/** The lagna and the nine grahas: sign, degree, house, nakshatra. Without a birth time it says only what holds all day. */
@@ -20,19 +21,7 @@
 		return { name: m.bodies[p.id], beside: m.vedic.sanskrit[p.id] };
 	}
 
-	/**
-	 * "a or b" in the language's own words. Three (a planet crossing two borders in one day) go through the
-	 * browser's list format for "a, b or c"; where that is missing, the two-way phrase is nested.
-	 */
-	function either(items: string[]): string {
-		if (items.length === 1) return items[0];
-		if (items.length === 2) return m.vedic.table.or(items[0], items[1]);
-		try {
-			return new Intl.ListFormat(LOCALE_INFO[i18n.locale].intl, { type: 'disjunction' }).format(items);
-		} catch {
-			return items.slice(1).reduce((a, b) => m.vedic.table.or(a, b));
-		}
-	}
+	const either = (items: string[]) => eitherOf(items, m, LOCALE_INFO[i18n.locale].intl);
 
 	const sign = (p: VedicPoint) => either(p.signs.map((s) => m.signs[s]));
 	/** One nakshatra with its pada; two or three (no birth time) without one, as the pada is not known then. */

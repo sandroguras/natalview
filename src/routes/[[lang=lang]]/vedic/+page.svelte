@@ -22,6 +22,7 @@
 	import SiteHeader from '$lib/ui/SiteHeader.svelte';
 	import { castVedic } from '$lib/vedic/castVedic';
 	import { readStyle, saveStyle, type ChartStyle } from '$lib/vedic/chartStyle';
+	import PeriodTimeline from '$lib/vedic/PeriodTimeline.svelte';
 	import SquareChart from '$lib/vedic/SquareChart.svelte';
 	import StyleSwitch from '$lib/vedic/StyleSwitch.svelte';
 	import type { VedicChart } from '$lib/vedic/types';
@@ -257,7 +258,11 @@
 {#if result}
 	<section class="data">
 		<div class="sec"><h2>{msg.headings.chartData}</h2></div>
-		<VedicTable chart={result.chart} />
+		<!-- The table, and the periods beside it on wide screens (under it otherwise), as the home page's elements grid. -->
+		<div class="body">
+			<VedicTable chart={result.chart} />
+			<PeriodTimeline chart={result.chart} birthYear={Number(result.meta.date.slice(0, 4))} birthMonth={Number(result.meta.date.slice(5, 7))} />
+		</div>
 		{#if result.chart.timeKnown && phone}{@render navamsa(result.chart)}{/if}
 		<!-- The reading again, so someone who has read down to here can ask without scrolling back up. -->
 		<div class="next">
@@ -307,6 +312,9 @@
 	.data { width: 100%; max-width: 96.5rem; margin: 0.5rem auto 3rem; padding: 1.125rem 1.75rem 1.75rem; }
 	.sec { display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid var(--line); padding-top: 0.75rem; margin-bottom: 0.875rem; gap: 0.75rem; flex-wrap: wrap; }
 	.sec h2 { font: 400 1.625rem/1 var(--serif); margin: 0; }
+	@media (min-width: 70em) {
+		.body { display: grid; grid-template-columns: max-content minmax(16rem, 24rem); justify-content: space-between; column-gap: 3.5rem; align-items: start; }
+	}
 	/* Under the chart data: a hairline, then the reading in the panel's width (as on the home page). */
 	.next { margin-top: 1.75rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
 	.next-in { max-width: 26rem; }

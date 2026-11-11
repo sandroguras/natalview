@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { onDestroy } from 'svelte';
 	import { track } from '$lib/analytics';
+	import { SIGN_GLYPHS, elementOf } from '$lib/astro/glyphs';
 	import type { ExportMeta } from '$lib/export/aiText';
 	import { i18n } from '$lib/i18n/locale.svelte';
 	import { LOCALE_INFO } from '$lib/i18n/locales';
@@ -9,13 +10,15 @@
 	import type { ShareState } from '$lib/share/link';
 	import { dateEcho } from '$lib/time/dates';
 	import { copyText } from '$lib/ui/clipboard';
-	import DashaBlock from './DashaBlock.svelte';
+	import { eitherOf } from './names';
+	import PeriodNow from './PeriodNow.svelte';
 	import type { VedicChart } from './types';
 	import { vedicFragment, vedicUrl } from './vedicLink';
 
 	/**
-	 * The Vedic result beside the chart: who it is for when it came from a link, what an unknown birth time leaves
-	 * out, the reading, and the ways on (copy the link, edit the details, cast your own).
+	 * The Vedic result beside the chart: who it is for when it came from a link, the big three and the period now,
+	 * what an unknown birth time leaves out, the reading, and the ways on (copy the link, edit the details, cast
+	 * your own).
 	 */
 	let {
 		chart, meta, share, shared, topic = $bindable(), onedit, onnew
@@ -29,6 +32,21 @@
 		onnew: () => void;
 	} = $props();
 	const m = $derived(i18n.m);
+	const intl = $derived(LOCALE_INFO[i18n.locale].intl);
+
+	/**
+	 * The home panel's big three, the Vedic way: lagna, Moon sign, Moon's nakshatra. Without a birth time there is
+	 * no lagna, and a Moon that may change sign or nakshatra that day shows every candidate, as the table does.
+	 */
+	const big3 = $derived.by(() => {
+		const moon = chart.grahas.find((g) => g.id === 'moon')!;
+		const signRow = (label: string, signs: number[]) => ({ label, signs, text: eitherOf(signs.map((s) => m.signs[s]), m, intl) });
+		return [
+			...(chart.lagna ? [signRow(m.vedic.lagna, chart.lagna.signs)] : []),
+			signRow(m.result.moon, moon.signs),
+			{ label: m.vedic.table.nakshatra, signs: [] as number[], text: eitherOf(moon.nakshatras.map((n) => m.vedic.nakshatras[n]), m, intl) }
+		];
+	});
 
 	/** "10 March 1990, 09:15 · Kyiv, Ukraine", as the Western shared chart says it. */
 	const sharedLine = $derived(`${dateEcho(meta.date, LOCALE_INFO[i18n.locale].intl)}${meta.time ? `, ${meta.time}` : ''} · ${meta.placeLabel}`);
@@ -52,7 +70,16 @@
 <div class="result">
 	{#if shared}<p class="shared"><span>{m.vedic.sharedChart}</span>{sharedLine}</p>{/if}
 
-	<DashaBlock {chart} birthYear={Number(meta.date.slice(0, 4))} birthMonth={Number(meta.date.slice(5, 7))} />
+	<ul class="big3">
+		{#each big3 as b, i (i)}
+			<li>
+				<small>{b.label}</small>
+				<span>{#if b.signs.length}<span class="sym {elementOf(b.signs[0])}" class:unsure={b.signs.length > 1}>{SIGN_GLYPHS[b.signs[0]]}</span> {/if}{b.text}</span>
+			</li>
+		{/each}
+	</ul>
+
+	<PeriodNow {chart} birthYear={Number(meta.date.slice(0, 4))} birthMonth={Number(meta.date.slice(5, 7))} />
 
 	{#if houseNote}<p class="note">{houseNote}</p>{/if}
 	{#if !chart.timeKnown}<p class="note">{m.vedic.unknown.noDasha}</p>{/if}
@@ -72,9 +99,13 @@
 	/* The Western result panel's look: the shared caption, quiet notes, outlined buttons, "Edit details" as a link. */
 	.shared { margin: 0 0 0.875rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--line); font-size: 0.8125rem; color: var(--dim); }
 	.shared span { display: block; margin-bottom: 0.25rem; font: 600 0.625rem var(--sans); letter-spacing: 0.13em; text-transform: uppercase; color: var(--metal); }
+	/* The home panel's big three: label column as wide as the longest label, sign in serif. */
+	.big3 { list-style: none; padding: 0; margin: 0 0 0.875rem; display: grid; grid-template-columns: max-content minmax(0, 1fr); column-gap: 0.875rem; }
+	.big3 li { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: baseline; font: 400 clamp(1.6875rem, 2.8vw, 2.25rem)/1.22 var(--serif); }
+	.big3 small { font: 600 0.625rem var(--sans); letter-spacing: 0.13em; text-transform: uppercase; color: var(--dim); min-width: 3.25rem; }
+	.unsure { opacity: 0.6; }
 	.note { color: var(--metal); font-size: 0.75rem; margin: 0 0 0.625rem; }
-	.note + .copy, .shared + .copy { margin-top: 0.5rem; }
-	.copy { width: 100%; padding: 0.75rem; display: flex; align-items: center; justify-content: center; gap: 0.5rem; background: transparent; border: 1px solid var(--line); color: var(--ink); }
+	.copy { width: 100%; padding: 0.75rem 0.625rem; display: flex; align-items: center; justify-content: center; gap: 0.5rem; background: transparent; border: 1px solid var(--line); color: var(--ink); }
 	.copy:hover { border-color: var(--metal); }
 	.copy svg { width: 1.125rem; height: 1.125rem; flex: none; fill: none; stroke: var(--metal); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 	.own { width: 100%; margin-top: 0.5rem; padding: 0.75rem; background: transparent; border: 1px solid var(--line); color: var(--ink); }
