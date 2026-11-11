@@ -401,6 +401,8 @@ const en = {
 		copied: 'Copied',
 		/** A link from the Vedic result to the same birth as a Western chart on the home page. */
 		toWestern: 'Open as a Western chart',
+		/** The square chart while it is being drawn: a click or Enter skips to the finished chart. */
+		skipLabel: 'Vedic chart. Press to skip the animation.',
 		sharedChart: 'A Vedic chart someone shared',
 		/** The reading's "based on" lines. */
 		basis: {

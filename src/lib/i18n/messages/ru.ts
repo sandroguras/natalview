@@ -392,6 +392,7 @@ const ru: Messages = {
 		copyLink: 'Копировать ссылку',
 		copied: 'Скопировано',
 		toWestern: 'Открыть западную карту',
+		skipLabel: 'Ведическая карта. Нажми, чтобы пропустить анимацию.',
 		sharedChart: 'Ведическая карта по ссылке',
 		basis: {
 			aspects: (a: string, b: string) => `Аспект: ${a} → ${b}`,

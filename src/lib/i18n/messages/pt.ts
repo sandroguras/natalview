@@ -388,6 +388,7 @@ const pt: Messages = {
 		copyLink: 'Copiar link',
 		copied: 'Copiado',
 		toWestern: 'Abrir como mapa ocidental',
+		skipLabel: 'Mapa védico. Toque para pular a animação.',
 		sharedChart: 'Um mapa védico que alguém compartilhou',
 		basis: {
 			aspects: (a: string, b: string) => `Aspecto: ${a} sobre ${b}`,

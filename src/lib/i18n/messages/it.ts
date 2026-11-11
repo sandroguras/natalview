@@ -386,6 +386,7 @@ const it: Messages = {
 		copyLink: 'Copia link',
 		copied: 'Copiato',
 		toWestern: 'Apri come tema occidentale',
+		skipLabel: 'Tema vedico. Premi per saltare l’animazione.',
 		sharedChart: 'Un tema vedico condiviso da qualcuno',
 		basis: {
 			aspects: (a: string, b: string) => `Aspetto: ${a} su ${b}`,

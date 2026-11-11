@@ -377,6 +377,7 @@ const tr: Messages = {
 		copyLink: 'Bağlantıyı kopyala',
 		copied: 'Kopyalandı',
 		toWestern: 'Batı haritası olarak aç',
+		skipLabel: 'Vedik harita. Animasyonu geçmek için bas.',
 		sharedChart: 'Birinin paylaştığı Vedik harita',
 		basis: {
 			aspects: (a: string, b: string) => `Açı: ${a} → ${b}`,

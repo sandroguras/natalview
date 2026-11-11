@@ -390,6 +390,7 @@ const es: Messages = {
 		copyLink: 'Copiar enlace',
 		copied: 'Copiado',
 		toWestern: 'Abrir como carta occidental',
+		skipLabel: 'Carta védica. Pulsa para saltar la animación.',
 		sharedChart: 'Una carta védica que alguien compartió',
 		basis: {
 			aspects: (a: string, b: string) => `Aspecto: ${a} sobre ${b}`,
