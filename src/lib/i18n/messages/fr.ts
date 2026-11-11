@@ -423,7 +423,7 @@ const fr: Messages = {
 				'- Citez les positions précises sur lesquelles repose chaque point.',
 				'- Terminez en m’invitant à poser d’autres questions.'
 			],
-			unknownTime: 'L’heure de naissance est inconnue : il n’y a ni Lagna ni périodes. Les maisons, si elles figurent, partent de la Lune.'
+			unknownTime: 'L’heure de naissance est inconnue : il n’y a ni Lagna ni périodes. Les maisons, si elles figurent, partent de la Lune.'
 		}
 	}
 };
