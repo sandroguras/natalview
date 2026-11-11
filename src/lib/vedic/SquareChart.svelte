@@ -5,12 +5,13 @@
 	import { afterglow, clamp01, easeInOutSine, easeOutBack, easeOutQuint, progress } from '$lib/wheel/timeline';
 	import type { ChartStyle, Division } from './chartStyle';
 	import {
-		FRAME_SWEEP, LABEL_GAP, LINE_STEP, LINE_STROKE, MARK_R_SCALE, MARK_RAISE, NORTH_HOUSES, NORTH_TRACES, NUM_FONT, SOUTH_CELLS,
-		SOUTH_TRACES, firstSignOf, labelRows, occupants, pathOf, polylinePath, type HouseShape, type Occupant
+		FRAME_SWEEP, LABEL_GAP, LINE_STEP, LINE_STROKE, MARK_R_SCALE, MARK_RAISE, NORTH_AXES, NORTH_FLIP_ORDER, NORTH_HOUSES, NORTH_TRACES,
+		NUM_FONT, SOUTH_AXES, SOUTH_CELLS, SOUTH_FLIP_ORDER, SOUTH_TRACES, firstSignOf, labelRows, occupants, pathOf, polylinePath,
+		projectFlip, southCell, type HouseShape, type Occupant, type Segment
 	} from './squareLayout';
 	import {
-		SQUARE_TIMELINE, cornerWindow, inkWindow, labelFadeWindow, labelOffset, labelWindow, linesWindow, markWindow, numberWindow,
-		ornamentFadeWindow, pointAlong, traceWindow, turnFrom, turnWindow
+		FLIP_LOOK, SQUARE_TIMELINE, cornerWindow, flipState, inkWindow, labelFadeWindow, labelOffset, labelWindow, linesWindow, numberWindow,
+		ornamentFadeWindow, pointAlong, titleWindow, traceWindow, turnFrom, turnWindow
 	} from './squareTimeline';
 	import type { VedicChart } from './types';
 
@@ -72,6 +73,8 @@
 	const uid = $props.id();
 	const laserId = `square-laser-${uid}`;
 	const tipId = `square-tip-${uid}`;
+	const goldId = `square-gold-${uid}`;
+	const axisId = `square-axis-${uid}`;
 	const rot = (a: number) => `rotate(${a.toFixed(2)} 150 150)`;
 	const xy = (n: number) => n.toFixed(2);
 
@@ -148,36 +151,58 @@
 	});
 	/** North: where the four diagonals meet, a flash as they finish. */
 	const flash = $derived(chart && north ? afterglow(T, linesWindow(scale)) : 0);
-	const markE = $derived(chart ? easeInOutSine(progress(T, markWindow(scale))) : 0);
+	/** South's centre title, from the first flip. */
+	const titleE = $derived(chart ? easeInOutSine(progress(T, titleWindow(scale))) : 0);
 	/** South: the centre ornament, faded out as the short lines are inked; only the birth chart's build has one. */
 	const ornament = $derived(north ? 0 : chart ? (turns ? PENCIL * (1 - progress(T, ornamentFadeWindow(scale))) : 0) : PENCIL);
-	/** South: the stroke across the first sign's corner. */
+
+	/** Where each house (North) or sign (South) comes in the flip order. */
+	const NORTH_ORDER_OF = NORTH_HOUSES.map((_, i) => NORTH_FLIP_ORDER.indexOf(i + 1));
+	const SOUTH_ORDER_OF = SOUTH_CELLS.map((_, sign) => SOUTH_FLIP_ORDER.indexOf(sign));
+	const pointsOf = (poly: [number, number][]) => poly.map(([x, y]) => `${xy(x)},${xy(y)}`).join(' ');
+
+	/** The parts in flip order: North's houses, South's cells, each with the axis it turns about. */
+	const parts = $derived(
+		north
+			? NORTH_FLIP_ORDER.map((h) => ({ poly: NORTH_HOUSES[h - 1].poly, axis: NORTH_AXES[h - 1], lagna: h === 1 }))
+			: SOUTH_FLIP_ORDER.map((sign) => ({ poly: southCell(sign), axis: SOUTH_AXES[sign], lagna: sign === first }))
+	);
+	/**
+	 * Each part at this moment: its face (gold before and during the first half of its turn, the dark back after),
+	 * its outline glint and its axis laser while it turns. Nothing at rest: the finished chart has no faces at all.
+	 */
+	const flips = $derived.by(() => {
+		if (!chart || complete) return [];
+		return parts.map((part, i) => {
+			const f = flipState(T, i, scale);
+			const shown = f.face > 0 || (part.lagna && f.turning && f.tint > 0);
+			const points = shown ? pointsOf(f.turning ? projectFlip(part.poly, part.axis, f.theta, FLIP_LOOK.DEPTH) : part.poly) : '';
+			return { ...f, points, axisLine: part.axis, lagna: part.lagna };
+		});
+	});
+	/** The lagna part's tint: revealed by its own flip, the resting shape once it has landed (and at rest). */
+	const lagnaFlip = $derived(flips.find((f) => f.lagna) ?? null);
+
+	/** South: the stroke across the first sign's corner, drawn as that cell lands. */
 	const cornerTrace = $derived.by(() => {
-		const w = cornerWindow(scale);
-		const p = chart ? easeInOutSine(progress(T, w)) : 0;
-		return { w, p, glow: chart ? afterglow(T, w) : 0 };
+		if (!chart || first === null || north) return { p: 0 };
+		return { p: easeInOutSine(progress(T, cornerWindow(SOUTH_ORDER_OF[first], scale))) };
 	});
 
 	interface Frame { opacity: string | undefined; transform: string | undefined }
 	const REST: Frame = { opacity: undefined, transform: undefined };
-	/** A sign number pops in about its own point. */
-	function numberFrame(k: number, [x, y]: [number, number]): Frame {
+	/** A sign number (North) or sign name (South) pops in about its own point as part `i` of the flip order lands. */
+	function popFrame(i: number, [x, y]: [number, number]): Frame {
 		if (complete) return REST;
-		const e = easeOutBack(progress(T, numberWindow(k, scale)));
-		const s = 0.55 + 0.45 * e;
-		return { opacity: clamp01(e).toFixed(3), transform: `matrix(${s.toFixed(4)} 0 0 ${s.toFixed(4)} ${xy(x * (1 - s))} ${xy(y * (1 - s))})` };
+		const n = progress(T, numberWindow(i, scale));
+		const s = 0.55 + 0.45 * easeOutBack(n);
+		return { opacity: clamp01(n * 2.5).toFixed(3), transform: `matrix(${s.toFixed(4)} 0 0 ${s.toFixed(4)} ${xy(x * (1 - s))} ${xy(y * (1 - s))})` };
 	}
-	/** A South sign name fades in from a little to the right. */
-	function nameFrame(k: number): Frame {
+	/** The labels of part `i` arrive from the middle of the chart, outward, just after it lands. */
+	function labelFrame(i: number, target: [number, number]): Frame {
 		if (complete) return REST;
-		const e = easeOutQuint(progress(T, numberWindow(k, scale)));
-		return { opacity: e.toFixed(3), transform: `translate(${xy(4 * (1 - e))} 0)` };
-	}
-	/** A house's labels arrive from the middle of the chart, outward. */
-	function labelFrame(k: number, target: [number, number]): Frame {
-		if (complete) return REST;
-		const [dx, dy] = labelOffset(target, easeOutQuint(progress(T, labelWindow(k, scale))));
-		return { opacity: easeInOutSine(progress(T, labelFadeWindow(k, scale))).toFixed(3), transform: `translate(${xy(dx)} ${xy(dy)})` };
+		const [dx, dy] = labelOffset(target, easeOutQuint(progress(T, labelWindow(i, scale))));
+		return { opacity: progress(T, labelFadeWindow(i, scale)).toFixed(3), transform: `translate(${xy(dx)} ${xy(dy)})` };
 	}
 </script>
 
@@ -236,6 +261,29 @@
 	{/each}
 {/snippet}
 
+<!--
+	The flip: each part's face under the lines, gold until it is edge on, then its dark back until it lands. The
+	outline glints while it turns. The lagna's tint is drawn before (under) the faces.
+-->
+{#snippet faces()}
+	{#each flips as f, i (i)}
+		{#if f.face > 0}
+			<polygon points={f.points} fill={f.front ? `url(#${goldId})` : 'var(--metal)'} opacity={f.face.toFixed(3)} stroke="var(--laser)" stroke-width="1.1" stroke-opacity={f.glint.toFixed(3)} stroke-linejoin="round" />
+		{/if}
+	{/each}
+{/snippet}
+
+<!-- While a part turns, a laser along its axis: a soft glow and a bright core. -->
+{#snippet axes()}
+	{#each flips as f, i (i)}
+		{#if f.axis > 0}
+			{@const [[x1, y1], [x2, y2]]: Segment = f.axisLine}
+			<line {x1} {y1} {x2} {y2} stroke="var(--laser)" stroke-width="2.2" opacity={(0.8 * f.axis).toFixed(3)} filter="url(#{axisId})" />
+			<line {x1} {y1} {x2} {y2} stroke="var(--laser-core)" stroke-width="0.6" opacity={(0.95 * f.axis).toFixed(3)} />
+		{/if}
+	{/each}
+{/snippet}
+
 <!-- The laser's pass along the frame: nothing is redrawn, only two tips and the glow they leave. -->
 {#snippet frameSweep()}
 	{#if sweep.glow > 0}
@@ -272,16 +320,36 @@
 				<feGaussianBlur stdDeviation="1.5" result="blur" />
 				<feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
 			</filter>
+			{#if chart}
+				<!-- The axis laser's glow: blur alone (the core is its own line), in user space for the level and upright axes. -->
+				<filter id={axisId} filterUnits="userSpaceOnUse" x="-10" y="-10" width="320" height="320">
+					<feGaussianBlur stdDeviation="1.3" />
+				</filter>
+				<!-- The flipping parts' gold, one gradient for all twelve (it follows each face's own box). -->
+				<linearGradient id={goldId} x1="0" y1="0" x2="1" y2="1">
+					<stop offset="0" style="stop-color: var(--laser); stop-opacity: 0.95" />
+					<stop offset="0.5" style="stop-color: var(--metal); stop-opacity: 0.92" />
+					<stop offset="1" style="stop-color: var(--metal2); stop-opacity: 0.88" />
+				</linearGradient>
+			{/if}
 		</defs>
 	{/if}
 	{#if north}
-		{#if first !== null}<polygon class="tint" points={NORTH_HOUSES[0].poly.map((p) => p.join(',')).join(' ')} opacity={complete ? undefined : markE.toFixed(3)} />{/if}
+		{#if first !== null}
+			{#if complete || lagnaFlip?.tint === 1}
+				<polygon class="tint" points={NORTH_HOUSES[0].poly.map((p) => p.join(',')).join(' ')} />
+			{:else if lagnaFlip && lagnaFlip.tint > 0}
+				<polygon class="tint" points={lagnaFlip.points} opacity={lagnaFlip.tint.toFixed(3)} />
+			{/if}
+		{/if}
+		{#if !complete}{@render faces()}{/if}
 		<rect class="frame" x="-3.5" y="-3.5" width="307" height="307" />
 		<rect class="frame2" x="0" y="0" width="300" height="300" />
 		{#if complete}
 			<path class="line" stroke-width={LINE_STROKE} d={pathOf(NORTH_TRACES)} />
 		{:else}
 			{@render inking()}
+			{@render axes()}
 			{#if flash > 0}
 				<g filter="url(#{tipId})" opacity={flash.toFixed(3)}>
 					<circle cx="150" cy="150" r="5" fill="var(--laser)" opacity=".55" />
@@ -293,14 +361,21 @@
 		{#each NORTH_HOUSES as h, i (i)}
 			{#if occ && first !== null}
 				{@const sign = (first + i) % 12}
-				{@const lf = labelFrame(i, h.centre)}
-				{@const nf = numberFrame(i, h.number)}
+				{@const lf = labelFrame(NORTH_ORDER_OF[i], h.centre)}
+				{@const nf = popFrame(NORTH_ORDER_OF[i], h.number)}
 				<g opacity={lf.opacity} transform={lf.transform}>{@render block(occ[sign].labels, h.shape, h.centre[0], h.centre[1])}</g>
 				<text class="num" x={h.number[0]} y={h.number[1]} text-anchor="middle" dominant-baseline="middle" font-size={NUM_FONT} opacity={nf.opacity} transform={nf.transform}>{sign + 1}</text>
 			{/if}
 		{/each}
 	{:else}
-		{#if first !== null}<rect class="tint" x={SOUTH_CELLS[first][0] * 75} y={SOUTH_CELLS[first][1] * 75} width="75" height="75" opacity={complete ? undefined : markE.toFixed(3)} />{/if}
+		{#if first !== null}
+			{#if complete || lagnaFlip?.tint === 1}
+				<rect class="tint" x={SOUTH_CELLS[first][0] * 75} y={SOUTH_CELLS[first][1] * 75} width="75" height="75" />
+			{:else if lagnaFlip && lagnaFlip.tint > 0}
+				<polygon class="tint" points={lagnaFlip.points} opacity={lagnaFlip.tint.toFixed(3)} />
+			{/if}
+		{/if}
+		{#if !complete}{@render faces()}{/if}
 		<rect class="frame" x="-3.5" y="-3.5" width="307" height="307" />
 		<rect class="frame2" x="0" y="0" width="300" height="300" />
 		{#if complete}
@@ -309,6 +384,7 @@
 			{@render inking()}
 			<!-- The wheel's rose in square form: it turns into place, then fades before the signs arrive. -->
 			{#if ornament > 0}<g transform={rot(angle)} opacity={ornament.toFixed(3)}><path class="ornament" d="M150 90L210 150L150 210L90 150Z" /></g>{/if}
+			{@render axes()}
 			{@render frameSweep()}
 		{/if}
 		{#if first !== null}
@@ -318,18 +394,18 @@
 				<path class="frame corner" d="M{x} {y + 20}L{x + 20} {y}" />
 			{:else}
 				{#if cornerTrace.p > 0}<path class="frame corner" d="M{x} {y + 20}L{x + 20} {y}" pathLength="1" stroke-dasharray="1" stroke-dashoffset={(1 - cornerTrace.p).toFixed(4)} />{/if}
-				{#if cornerTrace.glow > 0}<path d="M{x} {y + 20}L{x + 20} {y}" fill="none" stroke="var(--laser)" stroke-width="0.9" opacity={(cornerTrace.glow * 0.85).toFixed(3)} filter="url(#{laserId})" />{/if}
 				{#if cornerTrace.p > 0 && cornerTrace.p < 1}{@render tip(pointAlong([[x, y + 20], [x + 20, y]], cornerTrace.p))}{/if}
 			{/if}
 		{/if}
 		{#if occ}
 			{#each SOUTH_CELLS as [col, row], sign (sign)}
-				{@const nf = nameFrame(sign)}
-				{@const lf = labelFrame(sign, [col * 75 + 37.5, row * 75 + 43])}
-				<text class="sign {elementOf(sign)}" x={col * 75 + (sign === first ? 24 : 6)} y={row * 75 + 13} opacity={nf.opacity} transform={nf.transform}>{msg.signs[sign]}</text>
+				{@const nx = col * 75 + (sign === first ? 24 : 6)}
+				{@const nf = popFrame(SOUTH_ORDER_OF[sign], [nx, row * 75 + 13])}
+				{@const lf = labelFrame(SOUTH_ORDER_OF[sign], [col * 75 + 37.5, row * 75 + 43])}
+				<text class="sign {elementOf(sign)}" x={nx} y={row * 75 + 13} opacity={nf.opacity} transform={nf.transform}>{msg.signs[sign]}</text>
 				<g opacity={lf.opacity} transform={lf.transform}>{@render block(occ[sign].labels, 'corner', col * 75 + 37.5, row * 75 + 43)}</g>
 			{/each}
-			<text class="mid" x="150" y="155" text-anchor="middle" opacity={complete ? undefined : markE.toFixed(3)}>{division === 'd1' ? msg.vedic.d1 : msg.vedic.d9}</text>
+			<text class="mid" x="150" y="155" text-anchor="middle" opacity={complete ? undefined : titleE.toFixed(3)}>{division === 'd1' ? msg.vedic.d1 : msg.vedic.d9}</text>
 		{/if}
 	{/if}
 </svg>
