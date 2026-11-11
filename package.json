@@ -39,6 +39,7 @@
     "@fontsource/instrument-sans": "5.3.0",
     "@js-joda/core": "6.3.2",
     "@js-joda/timezone": "3.2.1",
+    "@resvg/resvg-js": "2.6.2",
     "@vercel/analytics": "2.0.1",
     "astronomy-engine": "2.1.19",
     "simple-icons": "^16.36.0",
