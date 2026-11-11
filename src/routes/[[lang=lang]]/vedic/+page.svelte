@@ -43,6 +43,11 @@
 	/** Phones show the navamsa after the table, desktops under the birth chart. */
 	let phone = $state(false);
 	let reduced = false;
+	/**
+	 * Which link lookup or cast is the latest. Both wait (place shard, ephemeris), so an older one can finish
+	 * after a newer one; it then returns without touching anything.
+	 */
+	let seq = 0;
 
 	const result = $derived(showResult && chart && meta && share ? { chart, meta, share } : null);
 	/** No first house (unknown time, the Moon changing sign): only the South Indian chart can be drawn. */
@@ -99,10 +104,13 @@
 	async function openShared() {
 		const link = readVedicHash(location.hash);
 		if (!link) return;
+		const id = ++seq;
 		const place = await resolveSharedPlace(link.place, i18n.locale);
+		if (id !== seq) return;
 		if (!place) {
 			engineError = msg.errors.linkPlace;
-			takeFormDraft();
+			// With a chart on screen the form is what "Edit details" brings back: a draft must not replace it.
+			if (!showResult) takeFormDraft();
 			return;
 		}
 		form = {
@@ -115,13 +123,15 @@
 
 	/** `fromLink`: a chart from the address, marked as shared. A chart cast from the form is the visitor's own. */
 	async function cast(opts: { fromLink?: boolean } = {}) {
+		const id = ++seq;
 		// castVedic works synchronously, so the ephemeris loads first.
 		try {
 			await initEphemeris();
 		} catch {
-			engineError = msg.errors.engine;
+			if (id === seq) engineError = msg.errors.engine;
 			return;
 		}
+		if (id !== seq) return;
 		const r = castVedic(form);
 		if (r.kind === 'incomplete') return;
 		if (r.kind === 'timeZone') {
@@ -156,6 +166,8 @@
 
 	/** From a shared chart to a blank form for the visitor's own. */
 	function startOwn() {
+		// A link still loading must not fill the blank form afterwards.
+		seq++;
 		if (location.hash) history.replaceState(null, '', location.pathname + location.search);
 		form = blankForm();
 		chart = null;
