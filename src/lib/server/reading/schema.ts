@@ -1,11 +1,13 @@
 // The shape the model must answer in (structured output). 'none' stands in for null, so every field is a plain enum.
 import { ROW_ORDER } from '$lib/astro/types';
 import type { ReadingSection } from '$lib/reading/types';
+import { GRAHA_ORDER } from '$lib/vedic/types';
 
 const ASPECTS = ['conjunction', 'sextile', 'square', 'trine', 'opposition'];
 const strings = { type: 'array', items: { type: 'string' } };
 
-export const READING_SCHEMA = {
+/** The answer's shape with the given choices for a basis item's four fields. */
+const readingSchema = (body: string[], owner: string[], aspect: string[], other: string[]) => ({
 	type: 'object',
 	additionalProperties: false,
 	required: ['sections', 'summary'],
@@ -25,10 +27,10 @@ export const READING_SCHEMA = {
 							additionalProperties: false,
 							required: ['body', 'owner', 'aspect', 'other'],
 							properties: {
-								body: { type: 'string', enum: [...ROW_ORDER] },
-								owner: { type: 'string', enum: ['A', 'B', 'none'] },
-								aspect: { type: 'string', enum: [...ASPECTS, 'none'] },
-								other: { type: 'string', enum: [...ROW_ORDER, 'none'] }
+								body: { type: 'string', enum: body },
+								owner: { type: 'string', enum: owner },
+								aspect: { type: 'string', enum: aspect },
+								other: { type: 'string', enum: other }
 							}
 						}
 					},
@@ -40,7 +42,12 @@ export const READING_SCHEMA = {
 		},
 		summary: { type: 'string' }
 	}
-} as const;
+});
+
+export const READING_SCHEMA = readingSchema([...ROW_ORDER], ['A', 'B', 'none'], [...ASPECTS, 'none'], [...ROW_ORDER, 'none']);
+
+/** A Jyotish reading: a basis item is a graha or the lagna, a sign aspect (drishti) or the current period. */
+export const VEDIC_READING_SCHEMA = readingSchema([...GRAHA_ORDER, 'lagna'], ['none'], ['none', 'drishti', 'period'], [...GRAHA_ORDER, 'none']);
 
 const isStrings = (v: unknown): v is string[] => Array.isArray(v) && v.every((x) => typeof x === 'string');
 
