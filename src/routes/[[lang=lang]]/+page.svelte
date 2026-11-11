@@ -15,6 +15,7 @@
 	import { setReadingSession } from '$lib/reading/view';
 	import ReadingView from '$lib/result/ReadingView.svelte';
 	import WheelSparks from '$lib/wheel/WheelSparks.svelte';
+	import { withoutTelegramParams } from '$lib/share/telegram';
 	import { decodeShare, type ShareState } from '$lib/share/link';
 	import { pairFragment, parsePair, parseShort, shareFragment, type PairLink, type ShortLink } from '$lib/share/short';
 	import { resolveSharedPlace } from '$lib/places/sharedPlace';
@@ -158,6 +159,10 @@
 		reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 		if (reduced) swap = { duration: 0, easing: cubicInOut };
 		initEphemeris().then(() => (engineReady = true), () => (engineError = msg.errors.engine));
+		// Telegram adds its launch parameters to the fragment; drop them before anything else reads the address.
+		// SvelteKit's replaceState throws here (the router is not ready yet), so the history API it is.
+		const clean = withoutTelegramParams(location.hash);
+		if (clean !== location.hash) history.replaceState(history.state, '', location.pathname + location.search + clean);
 		if (isTabHash(location.hash)) openTabFromLink();
 		else if (location.hash) openShared();
 		else {

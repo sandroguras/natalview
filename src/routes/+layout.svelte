@@ -28,17 +28,20 @@
 </script>
 
 <svelte:head>
-	<title>{head.title}</title>
-	<meta name="description" content={head.description} />
-	<link rel="canonical" href={head.canonical} />
-	{#each head.alternates as a (a.hreflang)}<link rel="alternate" hreflang={a.hreflang} href={a.href} />{/each}
-	<meta property="og:site_name" content={head.og.siteName} />
-	<meta property="og:type" content="website" />
-	<meta property="og:title" content={head.title} />
-	<meta property="og:description" content={head.description} />
-	<meta property="og:url" content={head.canonical} />
-	<meta property="og:locale" content={head.og.locale} />
-	<meta name="twitter:card" content="summary" />
+	<!-- A page with its own head (the bot's privacy policy) is not the home page in every language. -->
+	{#if !page.data.ownHead}
+		<title>{head.title}</title>
+		<meta name="description" content={head.description} />
+		<link rel="canonical" href={head.canonical} />
+		{#each head.alternates as a (a.hreflang)}<link rel="alternate" hreflang={a.hreflang} href={a.href} />{/each}
+		<meta property="og:site_name" content={head.og.siteName} />
+		<meta property="og:type" content="website" />
+		<meta property="og:title" content={head.title} />
+		<meta property="og:description" content={head.description} />
+		<meta property="og:url" content={head.canonical} />
+		<meta property="og:locale" content={head.og.locale} />
+		<meta name="twitter:card" content="summary" />
+	{/if}
 </svelte:head>
 
 {#if sky && sky !== 'off'}<SkyBackground mode={sky} />{/if}
