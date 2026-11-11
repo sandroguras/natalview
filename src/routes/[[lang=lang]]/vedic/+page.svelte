@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
+	import { onMount, tick } from 'svelte';
 	import { cubicInOut } from 'svelte/easing';
 	import { fade } from 'svelte/transition';
 	import { track } from '$lib/analytics';
@@ -108,13 +108,27 @@
 			return null;
 		}
 	}
-	function pickStyle(next: ChartStyle) {
+	/** The latest style pick, and the one waiting for a build to finish drawing (null when none waits). */
+	let styleSeq = 0;
+	let pendingStyle: ChartStyle | null = null;
+	async function pickStyle(next: ChartStyle) {
 		// A locked switch shows South without it being the visitor's choice; the stored choice stays as it was.
-		if (southOnly || next === style) return;
-		// A switch during the build shows the other drawing complete: the build is not replayed in it. A navamsa
+		if (southOnly || next === (pendingStyle ?? style)) return;
+		const id = ++styleSeq;
+		pendingStyle = next;
+		// A switch during the build shows the other drawing complete: the build is not replayed in it. The old drawing
+		// is completed first and drawn once that way, so it fades out finished, not in a mid-build frame. A navamsa
 		// still waiting to be seen keeps waiting, and builds in the new style.
-		if (t !== Infinity) finish();
-		if (d9T !== Infinity && d9T !== D9_UNSEEN) finishD9();
+		const d9Building = d9T !== Infinity && d9T !== D9_UNSEEN;
+		if (t !== Infinity || d9Building) {
+			finish();
+			if (d9Building) finishD9();
+			await tick();
+			// A later pick came in meanwhile: that one wins.
+			if (id !== styleSeq) return;
+		}
+		pendingStyle = null;
+		if (next === style) return;
 		fadeStyle = true;
 		style = next;
 		saveStyle(next, styleStorage());
@@ -135,6 +149,8 @@
 		else takeFormDraft();
 		window.addEventListener('hashchange', onHash);
 		return () => {
+			// A cast or link lookup still waiting must not start anything once the page is gone.
+			seq++;
 			stopClocks();
 			mq.removeEventListener('change', onLayout);
 			window.removeEventListener('hashchange', onHash);
@@ -322,6 +338,9 @@
 
 	/** Back to the form with everything as it was typed. */
 	function edit() {
+		// The builds end before the chart goes away, as the home page ends the wheel's before leaving it.
+		finish();
+		finishD9();
 		stopClocks();
 		engineError = '';
 		showResult = false;

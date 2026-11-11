@@ -71,6 +71,7 @@
 	// Ids inside this <svg> carry the instance's id: the page shows two squares at once.
 	const uid = $props.id();
 	const laserId = `square-laser-${uid}`;
+	const tipId = `square-tip-${uid}`;
 	const rot = (a: number) => `rotate(${a.toFixed(2)} 150 150)`;
 	const xy = (n: number) => n.toFixed(2);
 
@@ -97,13 +98,13 @@
 	/** Where the turn into place starts: a gentle forward turn from the idle angle (a quarter turn after another chart). */
 	let from = $state(turnFrom(0));
 	let drawn: VedicChart | null = null;
+	/** The shape's angle in the last frame drawn with a chart, so an idle spin after it goes on from there. */
+	let lastAngle = 0;
 	$effect.pre(() => {
 		const c = chart;
-		if (c && c !== drawn) {
-			from = turnFrom(drawn ? 0 : untrack(() => idleDeg));
-			// The build ends with the shape at rest at 0, so a later idle spin goes on from there.
-			idleDeg = 0;
-		}
+		if (c && c !== drawn) from = turnFrom(drawn ? 0 : untrack(() => idleDeg));
+		// Back to the empty chart: the idle spin starts where the shape is (0 after a finished build).
+		if (!c && drawn) idleDeg = lastAngle;
 		drawn = c;
 	});
 
@@ -112,12 +113,17 @@
 	/** The birth chart turns its inner shape into place; the navamsa has no idle to continue from. */
 	const turns = $derived(division === 'd1');
 	const T = $derived(chart ? t : -1);
-	/** Only while the build runs is there anything to skip. */
-	const building = $derived(!!chart && t !== Infinity);
+	/** Only while the build runs is there anything to skip; a navamsa waiting to be seen (t below 0) is a plain picture. */
+	const building = $derived(!!chart && t >= 0 && t !== Infinity);
+	/** Waiting to be seen: no tab stop at all. */
+	const waiting = $derived(!!chart && t < 0);
 	/** At rest the chart is drawn exactly as a still picture: one path for the lines, no wrappers' values. */
 	const complete = $derived(!!chart && t === Infinity);
 	const turnE = $derived(chart ? easeOutQuint(progress(T, turnWindow(scale))) : 0);
 	const angle = $derived(chart ? (turns ? from * (1 - turnE) : 0) : idleDeg);
+	$effect.pre(() => {
+		if (chart) lastAngle = angle;
+	});
 
 	const traces = $derived(north ? NORTH_TRACES : SOUTH_TRACES);
 	const tracePaths = $derived(traces.map((tr) => polylinePath(tr.points)));
@@ -185,26 +191,47 @@
 {/snippet}
 
 {#snippet tip([x, y]: [number, number])}
-	<g filter="url(#{laserId})">
+	<g filter="url(#{tipId})">
 		<circle cx={xy(x)} cy={xy(y)} r="3" fill="var(--laser)" opacity=".55" />
 		<circle cx={xy(x)} cy={xy(y)} r="1.1" fill="var(--laser-core)" />
 	</g>
 {/snippet}
 
-<!-- The lines while the laser inks them: the part not yet reached in pencil, the part behind the tip in full. -->
-{#snippet inking(turning: boolean)}
-	{#each tracing as tr, i (i)}
-		{#if tr.turning === turning}
-			{#if tr.p < 1 && tr.pencil > 0}
-				<g opacity={tr.pencil.toFixed(3)}><path class="line" stroke-width={LINE_STROKE} d={tr.d} pathLength="1" stroke-dasharray="1" stroke-dashoffset={(-tr.p).toFixed(4)} /></g>
-			{/if}
+<!--
+	The lines while the laser inks them: the part not yet reached in pencil, the part behind the tip in full. Each
+	strength is one group carrying the opacity, with the paths inside it at full strength, so where lines cross or
+	join they are no brighter than in the single resting path (group opacity composites the group once).
+-->
+{#snippet pencil(turning: boolean)}
+	{@const shown = tracing.filter((tr) => tr.turning === turning && tr.p < 1 && tr.pencil > 0)}
+	{#if shown.length}
+		<g opacity={shown[0].pencil.toFixed(3)}>
+			<g class="inked">
+				{#each shown as tr, i (i)}<path class="line" stroke-width={LINE_STROKE} d={tr.d} pathLength="1" stroke-dasharray="1" stroke-dashoffset={(-tr.p).toFixed(4)} />{/each}
+			</g>
+		</g>
+	{/if}
+{/snippet}
+
+{#snippet inking()}
+	{@render pencil(false)}
+	<!-- The inner diamond turns into place while it is inked. -->
+	<g transform={rot(angle)}>{@render pencil(true)}</g>
+	<g class="inked">
+		{#each tracing as tr, i (i)}
 			{#if tr.p > 0}
-				<path class="line" stroke-width={LINE_STROKE} d={tr.d} pathLength="1" stroke-dasharray="1" stroke-dashoffset={(1 - tr.p).toFixed(4)} />
+				<path class="line" stroke-width={LINE_STROKE} d={tr.d} pathLength="1" stroke-dasharray="1" stroke-dashoffset={(1 - tr.p).toFixed(4)} transform={tr.turning ? rot(angle) : undefined} />
 			{/if}
-			{#if tr.glow > 0}
-				<path d={tr.d} fill="none" stroke="var(--laser)" stroke-width="0.9" opacity={(tr.glow * 0.85).toFixed(3)} filter="url(#{laserId})" />
-			{/if}
-			{#if tr.tip}{@render tip(tr.tip)}{/if}
+		{/each}
+	</g>
+	{#each tracing as tr, i (i)}
+		{#if tr.glow > 0 || tr.tip}
+			<g transform={tr.turning ? rot(angle) : undefined}>
+				{#if tr.glow > 0}
+					<path d={tr.d} fill="none" stroke="var(--laser)" stroke-width="0.9" opacity={(tr.glow * 0.85).toFixed(3)} filter="url(#{laserId})" />
+				{/if}
+				{#if tr.tip}{@render tip(tr.tip)}{/if}
+			</g>
 		{/if}
 	{/each}
 {/snippet}
@@ -222,7 +249,7 @@
 	class="chart"
 	viewBox="-4 -4 308 308"
 	role={building ? 'button' : 'img'}
-	tabindex={building ? 0 : -1}
+	tabindex={building ? 0 : waiting ? undefined : -1}
 	aria-label={building ? msg.vedic.skipLabel : label}
 	onclick={() => building && onskip?.()}
 	onkeydown={(e) => {
@@ -240,6 +267,11 @@
 				<feGaussianBlur stdDeviation="1.5" result="blur" />
 				<feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
 			</filter>
+			<!-- The tips and the centre flash are circles with a real box: the wheel's small region, far cheaper per frame. -->
+			<filter id={tipId} x="-50%" y="-50%" width="200%" height="200%">
+				<feGaussianBlur stdDeviation="1.5" result="blur" />
+				<feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+			</filter>
 		</defs>
 	{/if}
 	{#if north}
@@ -249,11 +281,9 @@
 		{#if complete}
 			<path class="line" stroke-width={LINE_STROKE} d={pathOf(NORTH_TRACES)} />
 		{:else}
-			{@render inking(false)}
-			<!-- The inner diamond turns into place while it is inked. -->
-			<g transform={rot(angle)}>{@render inking(true)}</g>
+			{@render inking()}
 			{#if flash > 0}
-				<g filter="url(#{laserId})" opacity={flash.toFixed(3)}>
+				<g filter="url(#{tipId})" opacity={flash.toFixed(3)}>
 					<circle cx="150" cy="150" r="5" fill="var(--laser)" opacity=".55" />
 					<circle cx="150" cy="150" r="2" fill="var(--laser-core)" />
 				</g>
@@ -276,7 +306,7 @@
 		{#if complete}
 			<path class="line" stroke-width={LINE_STROKE} d={pathOf(SOUTH_TRACES)} />
 		{:else}
-			{@render inking(false)}
+			{@render inking()}
 			<!-- The wheel's rose in square form: it turns into place, then fades before the signs arrive. -->
 			{#if ornament > 0}<g transform={rot(angle)} opacity={ornament.toFixed(3)}><path class="ornament" d="M150 90L210 150L150 210L90 150Z" /></g>{/if}
 			{@render frameSweep()}
@@ -319,6 +349,9 @@
 	.corner { stroke: var(--metal); }
 	/* House lines in the wheel's cusp gold; the width comes from LINE_STROKE. */
 	.line { stroke: var(--metal); fill: none; opacity: 0.55; }
+	/* While being drawn the group carries the lines' strength, the paths inside it are full. */
+	.inked { opacity: 0.55; }
+	.inked .line { opacity: 1; }
 	.tint { fill: var(--glow); }
 	/* South's centre ornament, only while the chart is empty or being drawn. */
 	.ornament { fill: none; stroke: var(--metal); stroke-width: 0.6; }
