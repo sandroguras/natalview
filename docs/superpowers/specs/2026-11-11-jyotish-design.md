@@ -1,6 +1,6 @@
 # Vedic chart (Jyotish)
 
-Status: design, 2026-11-11. Decisions the owner took are marked "owner"; where the owner followed my recommendation it says so. Everything marked "my call" is mine, with the reason, and can be overruled. The list of my calls the owner has not looked at closely is near the end. A reviewer has read this as the builder would (2026-11-11); what that turned up is worked in, and the one question that is the owner's is marked "open".
+Status: design, 2026-11-11. Decisions the owner took are marked "owner"; where the owner followed my recommendation it says so. Everything marked "my call" is mine, with the reason, and can be overruled. The list of my calls the owner has not looked at closely is near the end. A reviewer has read this as the builder would (2026-11-11); what that turned up is worked in, and its one question for the owner is answered under "Getting there and back".
 
 A note on words: "Vedic astrology" and "Jyotish" are two names for the same system. This document says "Vedic" for the page and the mode, and uses the Sanskrit terms (graha, lagna, nakshatra, dasha) for the things themselves.
 
@@ -45,12 +45,12 @@ My call, so that the first step can go live and be posted about while the second
 - More divisional charts than D9, yogas, shadbala, ashtakavarga, panchanga (tithi, karana, yoga of the day), other dasha systems, transits (gochara).
 - Hindi or other Indian languages. Worth a separate decision if Indian visitors arrive.
 - Links from a person's Western result to their Vedic one and back. Later.
-- Any change to the Western chart, the pair view, or the existing settings block. The "Sidereal (Lahiri)" setting stays where it is.
+- Any change to the Western chart, the pair view, or the existing settings block. The "Sidereal (Lahiri)" setting stays where it is. (The home screen's switch does change; see "Getting there and back".)
 
 ## Anti-goals
 
 - A Western chart with a Vedic label on it: the wheel, the outer planets, orb aspects and Western house systems shown as "Jyotish".
-- The Western page getting harder to use: no new choices on it.
+- The Western page getting harder to use: nothing new on it beyond the third pill in the switch.
 - Dates in the dasha timeline shown with confidence they do not have (see "Unknown birth time").
 
 ## How it behaves
@@ -71,11 +71,15 @@ The page gets what the home page has for search engines and link previews: title
 
 ### Getting there and back
 
-My calls:
-
-- **Open, for the owner:** how the home screen leads to the Vedic page. A third entry in today's switch (`src/lib/form/HomeTabs.svelte`) does not fit on a phone: at 375 px three equal pills leave about 70 px a label, and "Compatibility", "Натальная карта" and "Geburtshoroskop" would be cut. The choices are a quiet link outside the switch (my recommendation: the Western page keeps its first screen as it is), a second row, or shorter labels in 13 languages. Mockups go to the owner. Whatever is chosen, the Vedic page gets the matching way back to `/`.
-- What was typed carries over both ways, so a visitor who filled in the form and then tries the other page does not type it again. The language switch already carries the form (`src/lib/form/draft.ts`); the same idea serves here, and nothing about the person goes into the address or to the server.
+- **Three short pills in one row** (owner, 2026-11-11, variant C of `mockups/vedic-home-entry.html`): today's switch on the home screen (`src/lib/form/HomeTabs.svelte`) gets a third pill, and all three labels are shortened so that they fit on a phone. In the mockup: "Natal", "Match", "Vedic"; in Russian "Натальная", "Пара", "Джйотиш". The owner's reason for accepting vaguer words: the third pill is for people who already know what they are looking for and will recognise it; it does not have to explain itself to the others.
+- The labels are drafts. The English ones go to the owner before translation; each language uses the word its audience knows for the third pill ("Vedic" or "Jyotish"). All 13 languages must fit at 375 px without being cut; the builder checks every one, and a language that cannot fit gets a shorter word, not smaller type. (my call)
+- Screen readers keep today's full names ("Natal chart", "Compatibility") and get a full name for the third pill; only the visible labels are short. (my call)
+- This changes two labels on the Western home page in every language. It is the one change to that page this design makes.
+- The third pill is a link to `/vedic`, not an in-page tab. The Vedic page shows the same switch with the third pill selected; its other two lead back to `/` and `/#compatibility`. (my call)
+- What was typed carries over both ways, so a visitor who filled in the form and then tries the other page does not type it again. The language switch already carries the form (`src/lib/form/draft.ts`); the same idea serves here, and nothing about the person goes into the address or to the server. (my call)
 - The language switch on the Vedic page stays on the Vedic page.
+
+**Kept in reserve** (owner: "we might return to that later"): variant A of the same mockup. Today's two-pill switch stays exactly as it is, with its full labels, and one quiet line under it leads to the Vedic page: "Looking for Jyotish? Vedic chart →" (in Russian "Ищешь Джйотиш? Ведическая карта →"), at least 44 px tall; the Vedic page has the same kind of line back. It was my recommendation, because it leaves the Western page's first screen and its labels untouched. Variant B (a second row with one wide pill) was turned down: it pushes the form down for every visitor.
 
 ### The form
 
@@ -89,7 +93,7 @@ Before a chart is cast, an empty square chart stands where the home page has its
 - **South Indian style:** the 4 by 4 square, signs in fixed places starting with Pisces in the top left corner and going clockwise, the lagna's box marked.
 - **North Indian is the default**, with a switch to South Indian above the chart; the choice is remembered in the browser. (my call: the owner saw mockups of both and left the choice to me.) Reasons: it is the picture most people recognise as a Vedic chart, so it serves shared pictures and posts better, and its houses sit in fixed places, which is how the reading speaks ("your 7th house").
 - Its two weaknesses need care. Signs are shown as numbers, which a newcomer cannot read: the table names every sign, and the builder may add a quiet aid (for example the sign's name on tap). The corner houses are tight: the layout must hold four grahas in one corner house at 375 px without overlap.
-- The mockups (throwaway, not in the repository) used two-letter abbreviations for the grahas (Su, Mo, Ma …) and "As" for the lagna, a tinted first house in the North Indian chart, and sign names in the element colours plus a corner stroke on the lagna's box in the South Indian one. A starting point, not decisions. Abbreviations in the chart follow each language (my call: Latin letters where the language has no settled abbreviations).
+- The mockups (`mockups/vedic-chart-style.html`) used two-letter abbreviations for the grahas (Su, Mo, Ma …) and "As" for the lagna, a tinted first house in the North Indian chart, and sign names in the element colours plus a corner stroke on the lagna's box in the South Indian one. A starting point, not decisions. Abbreviations in the chart follow each language (my call: Latin letters where the language has no settled abbreviations).
 - **D9** is a second chart in the same style and under the same switch, with its own heading that says in plain words what it is. On a phone it comes after the table; on a desktop under the first chart. It shows the navamsa lagna. (my call)
 - Layout as in the mockups: on a phone the chart, then the current period, then the table; on a desktop the chart on the left, the period and the table on the right.
 - Spacing and touch targets as on the rest of the site (44 px, air between groups; checked on phone and desktop).
@@ -107,7 +111,7 @@ Names (owner, on my recommendation):
 
 ### Dasha
 
-- First the block "your period now": the current mahadasha and antardasha, and the date each ends. For example: "Ketu period, Moon sub-period", with "Ketu until Aug 2031 · Moon until Feb 2027" under it. (The mockup showed the Sun there, which does not add up; do not copy its figures.) The page's words for mahadasha and antardasha are plain ones ("period", "sub-period") with the Sanskrit term available beside them. (my call)
+- First the block "your period now": the current mahadasha and antardasha, and the date each ends. For example: "Ketu period, Moon sub-period", with "Ketu until Aug 2031 · Moon until Feb 2027" under it. (The figures in the mockups are invented; do not copy them into tests.) The page's words for mahadasha and antardasha are plain ones ("period", "sub-period") with the Sanskrit term available beside them. (my call)
 - Then the mahadashas as a timeline: the periods from birth through the 120-year cycle, each with its start year, the current one marked. The antardashas of the current mahadasha open on tap.
 - "Now" is the visitor's own clock, worked out in the browser.
 - Exact layout is for the builder; the owner checks it on a preview.
@@ -171,14 +175,14 @@ All of this is standard and public; the builder should confirm each rule against
 - **Reference charts:** a handful of charts compared with established Jyotish software (candidates: Jagannatha Hora, Astro-Seek's Vedic chart), kept as `tests/reference/` keeps its charts: graha longitudes, lagna, nakshatras and padas, D9 signs, the first dasha lord and the dasha dates. The moments are invented ones typed into the reference software, not anyone's birth (today's `tests/reference/astrocom.json` uses public figures from Astro-Databank; the new charts do not follow it in that). Differences that are a matter of convention (node type, year length, small differences between programs' Lahiri values near a border) get written down, as `docs/known-timezone-differences.md` does for time zones.
 - The Jyotish prompt is tested as today's is (`src/lib/server/reading/prompt.test.ts`: assertions on what the prompt must and must not contain, for example no dates and no outer planets), and the request check likewise (`validate.test.ts`).
 - `npm run check` and the full suite pass; the Western page's tests pass unchanged.
-- By hand at 375 px and 1440 px, light and dark, English and Russian, and on the owner's iPhone through a preview link: both chart styles, a chart with four grahas in a corner house, unknown time on a day the Moon changes sign and on a day it does not, the reading, a shared link, the redirect, typing carried between the pages.
+- By hand at 375 px and 1440 px, light and dark, English and Russian, and on the owner's iPhone through a preview link: both chart styles, a chart with four grahas in a corner house, unknown time on a day the Moon changes sign and on a day it does not, the reading, a shared link, the redirect, typing carried between the pages, and the three pills in all 13 languages at 375 px.
 
 ## My calls the owner has not looked at closely
 
 For the owner to skim when approving:
 
 1. Two steps: pictures and the text export come after the page itself is live.
-2. What was typed carries over between the home page and the Vedic page. (How the home screen leads to the Vedic page is the open question under "Getting there and back".)
+2. What was typed carries over between the home page and the Vedic page, and the Vedic page shows the same three-pill switch.
 3. The Vedic form keeps one setting, the node.
 4. D9 sits after the table on a phone and under the first chart on a desktop.
 5. The page says "period" and "sub-period", with the Sanskrit words beside them.

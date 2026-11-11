@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home screen: the way to the Vedic chart</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Golos+Text:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--sans:'Instrument Sans','Golos Text',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;--serif:'Cormorant Garamond',Georgia,serif;--mono:'IBM Plex Mono',Menlo,Consolas,monospace}
+:root[data-theme="dark"]{--bg:#0c0a12;--bg2:#15111d;--panel:#191422;--line:#3a3145;--ink:#efe6d4;--dim:#a2967f;--faint:#6d6456;--metal:#cda85f;--metal2:#8d7238;--glow:rgba(205,168,95,.13);--btn-ink:#17110a}
+:root[data-theme="light"]{--bg:#efe6d3;--bg2:#e7dcc5;--panel:#f6eedd;--line:#c9b99a;--ink:#221a12;--dim:#6b5d49;--faint:#9a8b72;--metal:#7c2d1a;--metal2:#a78a5e;--glow:rgba(124,45,26,.05);--btn-ink:#f6eedd}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;padding:24px 16px 64px;color:var(--ink);font:15px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1240px;margin:0 auto}
+.top{display:flex;gap:16px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;margin-bottom:8px}
+h1{font:500 34px/1.1 var(--serif);margin:0}
+h1 em{color:var(--metal);font-style:italic}
+.lede{color:var(--dim);max-width:72ch;margin:8px 0 28px}
+.theme{min-height:44px;padding:0 16px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:3px;font:600 14px var(--sans);cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:24px}
+.card{border:1px solid var(--line);border-radius:6px;background:var(--bg2);padding:20px;cursor:pointer;transition:border-color .2s,box-shadow .2s}
+.card:hover{border-color:var(--metal2)}
+.card.selected{border-color:var(--metal);box-shadow:0 0 0 1px var(--metal),0 0 32px var(--glow)}
+.card-head{display:flex;align-items:baseline;gap:12px;margin-bottom:4px}
+.letter{font:500 13px var(--mono);color:var(--btn-ink);background:var(--metal);border-radius:3px;padding:2px 8px}
+.rec{font:500 11px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--metal);border:1px solid var(--metal2);border-radius:999px;padding:2px 10px}
+.card h3{font:500 24px/1.2 var(--serif);margin:0}
+.card p.how{color:var(--dim);margin:6px 0 20px;font-size:14px;min-height:4.5em}
+.card ul{margin:20px 0 0;padding-left:18px;color:var(--dim);font-size:14px}
+.card li{margin:4px 0}
+.card li b{color:var(--ink);font-weight:500}
+.tag{font:500 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin:20px 0 8px;text-align:center}
+
+.phone{width:375px;max-width:100%;margin:0 auto;border:1px solid var(--line);border-radius:28px;background:var(--bg);overflow:hidden}
+.phone.slim{border-radius:16px}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:16px 16px 12px;border-bottom:1px solid var(--line)}
+.logo{font:500 20px var(--serif)}
+.logo span{color:var(--metal);font-style:italic}
+.lang{font:500 12px var(--mono);color:var(--dim);border:1px solid var(--line);border-radius:3px;padding:4px 8px}
+.screen{padding:16px}
+.formcard{border:1px solid var(--line);border-radius:6px;background:var(--panel);padding:20px 20px 4px}
+.slim .formcard{padding-bottom:20px}
+
+/* today's switch, copied from HomeTabs.svelte */
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border:1px solid var(--line);border-radius:999px}
+.tabs.three{grid-template-columns:1fr 1fr 1fr}
+.tabs.rows{border-radius:26px}
+.tabs.rows .wide{grid-column:1 / -1}
+.tab{min-width:0;min-height:44px;padding:0 12px;display:flex;align-items:center;justify-content:center;border:1px solid transparent;border-radius:999px;font:500 14px var(--sans);color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tabs.three .tab{padding:0 6px}
+.tab.on{background:color-mix(in srgb,var(--metal) 16%,transparent);border-color:var(--metal);color:var(--ink)}
+.quiet{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;margin-top:8px;font:500 14px var(--sans);color:var(--dim)}
+.quiet b{color:var(--metal);font-weight:500;border-bottom:1px solid var(--metal2)}
+.after{height:28px}
+.after.q{height:12px}
+.hero{font:500 30px/1.12 var(--serif);margin:0 0 10px}
+.hero em{color:var(--metal);font-style:italic}
+.sub{color:var(--dim);font-size:14px;margin:0 0 20px}
+.field{height:48px;border:1px solid var(--line);border-radius:3px;margin-bottom:16px;display:flex;align-items:center;padding:0 12px;color:var(--faint);font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <h1>Home screen: <em>the way to the Vedic chart</em></h1>
+    <button class="theme" onclick="flip()">Switch light / dark</button>
+  </div>
+  <p class="lede">Three pills do not fit in today's switch on a phone: "Compatibility" and the Russian "Натальная карта" would be cut off. So here are three ways to lead a visitor from the home screen to the Vedic page. Each is shown as the top of the home form on a phone in English, with the Russian labels under it, since Russian has the longest words. The owner chose C on 2026-11-11 and asked to keep A in case it is wanted later; see docs/superpowers/specs/2026-11-11-jyotish-design.md.</p>
+
+  <div class="cards">
+    <div class="card" data-choice="quiet-link" onclick="toggleSelect(this)">
+      <div class="card-head"><span class="letter">A</span><h3>A quiet link</h3><span class="rec">Kept in reserve</span></div>
+      <p class="how">Today's switch stays exactly as it is. One line under it leads to the Vedic page. The Vedic page has the same kind of line back.</p>
+      <div class="phone" data-opt="a" data-lang="en"></div>
+      <div class="tag">In Russian</div>
+      <div class="phone slim" data-opt="a" data-lang="ru"></div>
+      <ul>
+        <li><b>The Western page keeps its first screen:</b> no labels change in 13 languages.</li>
+        <li><b>Room for both words,</b> "Vedic" and "Jyotish".</li>
+        <li><b>Less visible</b> than a pill; people who came for Jyotish mostly land on its own page from a post or search anyway.</li>
+      </ul>
+    </div>
+    <div class="card" data-choice="second-row" onclick="toggleSelect(this)">
+      <div class="card-head"><span class="letter">B</span><h3>A second row</h3></div>
+      <p class="how">The switch grows a second row with one wide pill. All three look equal, and nothing is shortened.</p>
+      <div class="phone" data-opt="b" data-lang="en"></div>
+      <div class="tag">In Russian</div>
+      <div class="phone slim" data-opt="b" data-lang="ru"></div>
+      <ul>
+        <li><b>Most visible:</b> the Vedic chart is offered as an equal third choice.</li>
+        <li><b>Pushes the form down</b> by about 50 px on every phone, for every visitor.</li>
+        <li><b>A heavier first screen:</b> three choices before the first field.</li>
+      </ul>
+    </div>
+    <div class="card" data-choice="short-labels" onclick="toggleSelect(this)">
+      <div class="card-head"><span class="letter">C</span><h3>Three short pills</h3><span class="rec">Chosen</span></div>
+      <p class="how">One row of three, made to fit by shortening the labels: "Natal", "Match", "Vedic".</p>
+      <div class="phone" data-opt="c" data-lang="en"></div>
+      <div class="tag">In Russian</div>
+      <div class="phone slim" data-opt="c" data-lang="ru"></div>
+      <ul>
+        <li><b>Compact:</b> no extra height.</li>
+        <li><b>Changes today's labels</b> in all 13 languages, and short words are vaguer ("Match", "Пара").</li>
+        <li><b>Fragile:</b> German and other long-word languages may still not fit.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+<script>
+const T = {
+  en:{single:'Natal chart',pair:'Compatibility',vedic:'Vedic chart (Jyotish)',q:'Looking for Jyotish?',qa:'Vedic chart',s1:'Natal',s2:'Match',s3:'Vedic',h:['The sky, ','the moment',' you arrived.'],sub:'Your exact chart, with a free reading right here, or download it for your own AI.',f:'Date of birth'},
+  ru:{single:'Натальная карта',pair:'Совместимость',vedic:'Джйотиш: ведическая карта',q:'Ищешь Джйотиш?',qa:'Ведическая карта',s1:'Натальная',s2:'Пара',s3:'Джйотиш'}
+};
+function entry(opt, t){
+  if(opt==='a') return `<div class="tabs"><div class="tab on">${t.single}</div><div class="tab">${t.pair}</div></div><div class="quiet">${t.q} <b>${t.qa} →</b></div><div class="after q"></div>`;
+  if(opt==='b') return `<div class="tabs rows"><div class="tab on">${t.single}</div><div class="tab">${t.pair}</div><div class="tab wide">${t.vedic}</div></div><div class="after"></div>`;
+  return `<div class="tabs three"><div class="tab on">${t.s1}</div><div class="tab">${t.s2}</div><div class="tab">${t.s3}</div></div><div class="after"></div>`;
+}
+document.querySelectorAll('.phone').forEach(el=>{
+  const t = T[el.dataset.lang], e = T.en, opt = el.dataset.opt;
+  if(el.classList.contains('slim')){
+    el.innerHTML = `<div class="screen"><div class="formcard">${entry(opt,t).replace(/<div class="after[^"]*"><\/div>/,'')}</div></div>`;
+  } else {
+    el.innerHTML = `<div class="bar"><div class="logo">Natal<span>View</span></div><div class="lang">EN</div></div><div class="screen"><div class="formcard">${entry(opt,t)}<p class="hero">${e.h[0]}<em>${e.h[1]}</em>${e.h[2]}</p><p class="sub">${e.sub}</p><div class="field">${e.f}</div></div></div>`;
+  }
+});
+function flip(){ const r=document.documentElement; r.dataset.theme = r.dataset.theme==='dark'?'light':'dark'; }
+</script>
+</body>
+</html>
