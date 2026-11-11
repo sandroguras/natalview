@@ -40,11 +40,11 @@
 	onDestroy(() => clearTimeout(timer));
 
 	async function copyLink() {
-		if (await copyText(vedicUrl(location.origin, vedicFragment(share)))) {
-			copied = true;
-			clearTimeout(timer);
-			timer = setTimeout(() => (copied = false), 2000);
-		}
+		// Counted only when the link really reached the clipboard.
+		if (!(await copyText(vedicUrl(location.origin, vedicFragment(share))))) return;
+		copied = true;
+		clearTimeout(timer);
+		timer = setTimeout(() => (copied = false), 2000);
 		track('share_link', { mode: 'vedic' });
 	}
 </script>
@@ -52,7 +52,7 @@
 <div class="result">
 	{#if shared}<p class="shared"><span>{m.vedic.sharedChart}</span>{sharedLine}</p>{/if}
 
-	<DashaBlock {chart} birthYear={Number(meta.date.slice(0, 4))} />
+	<DashaBlock {chart} birthYear={Number(meta.date.slice(0, 4))} birthMonth={Number(meta.date.slice(5, 7))} />
 
 	{#if houseNote}<p class="note">{houseNote}</p>{/if}
 	{#if !chart.timeKnown}<p class="note">{m.vedic.unknown.noDasha}</p>{/if}

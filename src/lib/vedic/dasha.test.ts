@@ -69,4 +69,10 @@ describe('roundedLeft', () => {
 	it('counts months', () => {
 		expect(roundedLeft(now + 100, now).months).toBe(3);
 	});
+	it('counts all the months left, not only those after the whole years', () => {
+		expect(roundedLeft(now + 500, now)).toEqual({ years: 1, months: 16 });
+	});
+	it('is never negative', () => {
+		expect(roundedLeft(now - 10, now)).toEqual({ years: 0, months: 0 });
+	});
 });

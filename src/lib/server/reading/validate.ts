@@ -4,7 +4,7 @@ import { ROW_ORDER, type Aspect, type AspectType, type BodyId, type ChartSetting
 import { PAIR_TOPICS, type PairTopic } from '$lib/content/pair';
 import { isLocale } from '$lib/i18n/locales';
 import { READING_TOPICS, type ChartPayload, type ReadingRequest, type ReadingTopic, type VedicPayload } from '$lib/reading/types';
-import { nakshatraOf } from '$lib/vedic/nakshatra';
+import { nakshatraOf, signOf } from '$lib/vedic/nakshatra';
 import { GRAHA_ORDER } from '$lib/vedic/types';
 
 /** A request body longer than this is refused before parsing (a pair is about 15 000 characters). */
@@ -103,7 +103,7 @@ function vedicChart(v: unknown): VedicPayload {
 		const id = graha(q.id);
 		if (id !== GRAHA_ORDER[i]) refuse();
 		const l = lon(q.lon);
-		const signs = picks(q.signs, 2, 11, Math.floor(l / 30), true);
+		const signs = picks(q.signs, 2, 11, signOf(l), true);
 		const nakshatras = picks(q.nakshatras, 3, 26, nakshatraOf(l).index, false);
 		if (timeKnown && (signs.length !== 1 || nakshatras.length !== 1)) refuse();
 		return { id, lon: l, retrograde: bool(q.retrograde), signs, nakshatras };

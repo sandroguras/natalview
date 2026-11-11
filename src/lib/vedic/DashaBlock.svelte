@@ -2,7 +2,7 @@
 	import { onMount } from 'svelte';
 	import { i18n } from '$lib/i18n/locale.svelte';
 	import { LOCALE_INFO } from '$lib/i18n/locales';
-	import { dashaView, jdNow, monthYear, monthYearWithin } from './dashaView';
+	import { dashaView, jdNow, monthYearOf, monthYearWithin } from './dashaView';
 	import { grahaName } from './names';
 	import type { VedicChart } from './types';
 
@@ -10,7 +10,14 @@
 	 * "Your period now" and the timeline of the nine periods. Nothing without a birth time. "Now" is the visitor's
 	 * own clock, read after mount, as the page is prerendered; before that only the timeline shows, none of it current.
 	 */
-	let { chart, birthYear }: { chart: VedicChart; /** The local birth year, which can differ from the UTC one near New Year. */ birthYear: number } = $props();
+	let {
+		chart, birthYear, birthMonth
+	}: {
+		chart: VedicChart;
+		/** The local birth year and month (1 to 12), which can differ from the UTC ones near a month's turn. */
+		birthYear: number;
+		birthMonth: number;
+	} = $props();
 	const m = $derived(i18n.m);
 	const intl = $derived(LOCALE_INFO[i18n.locale].intl);
 
@@ -19,13 +26,14 @@
 		nowJd = jdNow();
 	});
 
-	const view = $derived(chart.dasha ? dashaView(chart.dasha, chart.birthJd, nowJd ?? Number.NEGATIVE_INFINITY, birthYear) : null);
+	const view = $derived(chart.dasha ? dashaView(chart.dasha, chart.birthJd, nowJd ?? Number.NEGATIVE_INFINITY, { year: birthYear, month: birthMonth }) : null);
 	const name = (id: Parameters<typeof grahaName>[0]) => grahaName(id, m);
 </script>
 
 {#if view}
 	<div class="dasha">
-		{#if nowJd !== null}
+		<!-- Before the birth (a wrong clock, or a birth later today) there is nothing to say about now. -->
+		{#if nowJd !== null && view.none !== 'before-birth'}
 			<div class="now">
 				<div class="k">{m.vedic.period.now}</div>
 				{#if view.now}
@@ -54,11 +62,11 @@
 							<div class="sub">
 								<div class="k">{m.vedic.period.subPeriods}</div>
 								<ul>
-									{#each r.maha.antar as a (a.lord)}
-										<li class:cur={view.now?.antar === a}>
-											<span class="lord">{name(a.lord)}</span>
-											<span class="year">{monthYear(a.startJd, intl)}</span>
-											{#if view.now?.antar === a}<span class="mark">{m.vedic.period.current}</span>{/if}
+									{#each r.sub as s (s.antar.lord)}
+										<li class:cur={s.current}>
+											<span class="lord">{name(s.antar.lord)}</span>
+											<span class="year">{monthYearOf(s.year, s.month, intl)}</span>
+											{#if s.current}<span class="mark">{m.vedic.period.current}</span>{/if}
 										</li>
 									{/each}
 								</ul>

@@ -52,10 +52,11 @@ export function currentPeriod(mahas: Maha[], nowJd: number): { maha: Maha; antar
 	return null;
 }
 
-/** Whole years and whole months left until a period ends (both rounded down). */
+/**
+ * Time left until a period ends, rounded down: `years` is the whole years left and `months` is ALL the whole months
+ * left (500 days give 1 year and 16 months, not 1 year and 4 months). Never negative.
+ */
 export function roundedLeft(endJd: number, nowJd: number): { years: number; months: number } {
 	const days = Math.max(0, endJd - nowJd);
-	const years = Math.floor(days / DASHA_YEAR_DAYS);
-	const months = Math.floor((days - years * DASHA_YEAR_DAYS) / (DASHA_YEAR_DAYS / 12));
-	return { years, months };
+	return { years: Math.floor(days / DASHA_YEAR_DAYS), months: Math.floor(days / (DASHA_YEAR_DAYS / 12)) };
 }

@@ -141,6 +141,19 @@ describe('buildVedicChart, unknown time', () => {
 		expect(n[2]).toBe((n[1] + 1) % 27);
 	});
 
+	it('keeps the noon nakshatra when a graha turns around on a border during the day', () => {
+		// An invented day (1969-06-10, midnight to midnight at UTC-2): Mercury starts and ends it in Rohini but
+		// turns around in Krittika in between, just below 40 degrees.
+		const start = julianDayUT(1969, 6, 10, 2);
+		for (const node of ['mean', 'true'] as const) {
+			const c = buildVedicChart({ jdUT: start + 0.5, lat: LAT, lon: LON, node, day: { startJd: start, endJd: start + 1 } });
+			for (const g of c.grahas) expect(g.nakshatras, `${node} ${g.id}`).toContain(nakshatraOf(g.lon).index);
+			const mercury = graha(c, 'mercury');
+			expect(mercury.nakshatras).toEqual([3, 2]);
+			expect(mercury.pada).toBeNull();
+		}
+	});
+
 	it('leaves the aspects to the grahas that stay in one sign', () => {
 		const start = scan(true);
 		const c = unknown(start + 0.5, start, start + 1);

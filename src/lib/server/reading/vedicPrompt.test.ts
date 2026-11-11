@@ -56,6 +56,33 @@ describe('Vedic prompt, birth time known', () => {
 		expect(system).toContain('"lagna"');
 	});
 
+	it('says every month left in the sub-period, more than a year of them too', () => {
+		const req = knownTime();
+		req.chart.dasha = { maha: 'saturn', antar: 'saturn', mahaYearsLeft: 12, antarMonthsLeft: 16 };
+		expect(buildVedicPrompt(req).user).toContain('Saturn antardasha, about 16 months left');
+	});
+
+	it('never calls Rahu or Ketu retrograde, though the true node says they are', () => {
+		const req = knownTime();
+		expect(req.chart.grahas.filter((g) => g.id === 'rahu' || g.id === 'ketu').every((g) => g.retrograde)).toBe(true);
+		const { user } = buildVedicPrompt(req);
+		expect(user).toMatch(/^Saturn \(Shani\): .*, retrograde$/m);
+		for (const line of user.split('\n').filter((l) => /^(Rahu|Ketu): /.test(l))) expect(line).not.toContain('retrograde');
+	});
+
+	it('lists the sign aspects and the navamsa exactly', () => {
+		expect(user.split('\n')).toContain('Mars aspects Saturn (8th sign from Mars)');
+		expect(user).toMatch(/^Lagna Cancer \| /m);
+	});
+
+	it('reads a Lagna a hair below a sign border in the next sign, as the page and the check do', () => {
+		const req = knownTime();
+		req.chart.lagna = 30 - 1e-12;
+		const { user } = buildVedicPrompt(req);
+		expect(user).toContain('LAGNA: Taurus');
+		expect(user).toMatch(/Its lord, Venus, /);
+	});
+
 	it('answers in the Vedic schema', () => {
 		expect(schema).toBe(VEDIC_READING_SCHEMA);
 	});
@@ -80,6 +107,32 @@ describe('Vedic prompt, birth time unknown', () => {
 		expect(user).toMatch(/^Moon \(Chandra\): Taurus or Gemini, uncertain/m);
 		expect(user).toContain('Rohini or Mrigashira, uncertain');
 		expect(system).not.toContain('Chandra lagna');
+	});
+
+	it('leaves a graha of uncertain sign out of the sign aspects', () => {
+		const { user } = buildVedicPrompt(unknownTime('moon'));
+		const aspects = user.slice(user.indexOf('ASPECTS BY SIGN')).split('\n').slice(1);
+		expect(aspects.length).toBeGreaterThan(0);
+		for (const line of aspects) expect(line).not.toContain('Mercury');
+	});
+
+	it('opens with the Moon, its nakshatra and the Sun when both are certain', () => {
+		const { system } = buildVedicPrompt(unknownTime('moon'));
+		expect(system).toContain('- Start with the Moon, its nakshatra and the Sun, then the strongest themes for the focus.');
+	});
+
+	it("opens with the Moon's sign and the Sun when only its nakshatra is uncertain", () => {
+		const req = unknownTime('moon');
+		Object.assign(req.chart.grahas.find((g) => g.id === 'moon')!, { lon: 52, nakshatras: [3, 4] });
+		const { system } = buildVedicPrompt(req);
+		expect(system).toContain("- Start with the Moon's sign and the Sun, then the strongest themes for the focus. Mention the Moon's nakshatra only as a possibility: it is uncertain.");
+		expect(system).not.toContain('Start with the Moon, its nakshatra');
+	});
+
+	it("opens with the Sun when the Moon's sign is uncertain", () => {
+		const { system } = buildVedicPrompt(unknownTime(null));
+		expect(system).toContain("- Start with the Sun, then the Moon, saying plainly that the Moon's sign is uncertain without a birth time; then the strongest themes for the focus.");
+		expect(system).not.toContain('Start with the Moon');
 	});
 
 	it('has no current period without one', () => {

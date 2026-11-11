@@ -1,7 +1,7 @@
 // Invented Vedic reading requests for the tests: made-up longitudes, never anyone's birth data.
 import type { ReadingTopic, VedicPayload } from '$lib/reading/types';
 import type { Locale } from '$lib/i18n/locales';
-import { nakshatraOf } from '$lib/vedic/nakshatra';
+import { nakshatraOf, signOf } from '$lib/vedic/nakshatra';
 import { GRAHA_ORDER, type GrahaId } from '$lib/vedic/types';
 import type { VedicRequest } from './vedicPrompt';
 
@@ -14,7 +14,7 @@ const certain = (id: GrahaId) => ({
 	id,
 	lon: LON[id],
 	retrograde: id === 'saturn' || id === 'rahu' || id === 'ketu',
-	signs: [Math.floor(LON[id] / 30)],
+	signs: [signOf(LON[id])],
 	nakshatras: [nakshatraOf(LON[id]).index]
 });
 

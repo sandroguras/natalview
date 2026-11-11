@@ -10,6 +10,7 @@ import { pairRequest, singleRequest } from '$lib/reading/payload';
 import type { ReadingRequest } from '$lib/reading/types';
 import { buildVedicChart } from '$lib/vedic/chart';
 import { DASHA_YEAR_DAYS } from '$lib/vedic/dasha';
+import { nakshatraOf } from '$lib/vedic/nakshatra';
 import { vedicRequest } from '$lib/vedic/vedicPayload';
 import { parseReadingRequest } from './validate';
 import { knownTime, unknownTime } from './vedicFixture';
@@ -130,6 +131,13 @@ describe('parseReadingRequest, Vedic', () => {
 		expect(parseReadingRequest(r)).toBeNull();
 	});
 
+	it('reads a longitude a hair below a sign border in the next sign, as the page does', () => {
+		const lon = 30 - 1e-12;
+		const at = (signs: number[]) => vedic((r: any) => Object.assign(r.chart.grahas[0], { lon, signs, nakshatras: [nakshatraOf(lon).index] }));
+		expect(parseReadingRequest(at([1]))).not.toBeNull();
+		expect(parseReadingRequest(at([0]))).toBeNull();
+	});
+
 	it('refuses houses from the Moon when the Moon\'s sign is uncertain', () => {
 		const r = wire(unknownTime(null));
 		r.chart.houseBase = 'moon';
@@ -163,5 +171,15 @@ describe('parseReadingRequest, Vedic requests built by the page', () => {
 			expect(parseReadingRequest(req), `day ${i}`).toEqual(req);
 		}
 		expect([...seen].sort()).toEqual(['false', 'true']);
+	});
+
+	it('accepts an unknown-time chart on a day a graha turns around on a nakshatra border', () => {
+		// 1969-06-10, midnight to midnight at UTC-2: Mercury turns around just below 40 degrees.
+		const start = julianDayUT(1969, 6, 10, 2);
+		for (const node of ['true', 'mean'] as const) {
+			const c = buildVedicChart({ ...at, jdUT: start + 0.5, node, day: { startJd: start, endJd: start + 1 } });
+			const req = wire(vedicRequest(c, 'love', 'en', c.birthJd + 30 * DASHA_YEAR_DAYS));
+			expect(parseReadingRequest(req), node).toEqual(req);
+		}
 	});
 });

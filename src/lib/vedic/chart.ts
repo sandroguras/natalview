@@ -2,11 +2,10 @@ import { bodyPosition, houseData } from '$lib/astro/ephemeris';
 import type { NodeType } from '$lib/astro/types';
 import { buildDasha } from './dasha';
 import { findDrishti } from './drishti';
-import { nakshatraOf, navamsaSign } from './nakshatra';
+import { nakshatraOf, navamsaSign, signOf } from './nakshatra';
 import { GRAHA_ORDER, type GrahaId, type VedicChart, type VedicPoint } from './types';
 
 const SID = 'sidereal-lahiri' as const;
-const sign = (lon: number) => Math.floor(lon / 30);
 
 type Day = { startJd: number; endJd: number } | null;
 
@@ -36,17 +35,20 @@ function pointAt(id: GrahaId, jd: number, node: NodeType, day: Day): VedicPoint 
 	const { lon, retrograde } = grahaAt(id, jd, node);
 	if (!day) {
 		const n = nakshatraOf(lon);
-		return { id, lon, retrograde, signs: [sign(lon)], nakshatras: [n.index], pada: n.pada, house: null, navamsa: navamsaSign(lon) };
+		return { id, lon, retrograde, signs: [signOf(lon)], nakshatras: [n.index], pada: n.pada, house: null, navamsa: navamsaSign(lon) };
 	}
 	const start = grahaAt(id, day.startJd, node).lon;
 	const end = grahaAt(id, day.endJd, node).lon;
-	const a = nakshatraOf(start);
-	const b = nakshatraOf(end);
+	const [a, n, b] = [start, lon, end].map(nakshatraOf);
+	// Start to noon, then noon to end: a graha that turns around during the day may be back where it began by
+	// night, and the noon nakshatra must still be listed.
+	const nakshatras = [...new Set([...nakshatraRun(a.index, n.index), ...nakshatraRun(n.index, b.index)])];
+	const samePada = a.index === n.index && n.index === b.index && a.pada === n.pada && n.pada === b.pada;
 	return {
 		id, lon, retrograde,
-		signs: [...new Set([sign(lon), sign(start), sign(end)])],
-		nakshatras: nakshatraRun(a.index, b.index),
-		pada: a.index === b.index && a.pada === b.pada ? a.pada : null,
+		signs: [...new Set([signOf(lon), signOf(start), signOf(end)])],
+		nakshatras,
+		pada: samePada ? n.pada : null,
 		house: null, navamsa: null
 	};
 }
@@ -81,7 +83,7 @@ export function buildVedicChart(input: { jdUT: number; lat: number; lon: number;
 
 	const asc = houseData(jdUT, lat, lon, 'whole-sign', SID).asc;
 	const n = nakshatraOf(asc);
-	const firstSign = sign(asc);
+	const firstSign = signOf(asc);
 	for (const g of grahas) g.house = houseFrom(g.signs[0], firstSign);
 	const lagna: VedicPoint = {
 		id: 'lagna', lon: asc, retrograde: false, signs: [firstSign], nakshatras: [n.index], pada: n.pada,

@@ -10,6 +10,11 @@ const EPS = 1e-9;
 
 const wrap = (lon: number) => norm360(norm360(lon) + EPS);
 
+/** Sidereal sign (0 = Aries ... 11 = Pisces), with the same border rule as the nakshatra, pada and navamsa. */
+export function signOf(lon: number): number {
+	return Math.floor(wrap(lon) / 30) % 12;
+}
+
 /** Nakshatra (0 = Ashwini ... 26 = Revati), pada 1 to 4, and how much of the nakshatra is already crossed. */
 export function nakshatraOf(lon: number): { index: number; pada: 1 | 2 | 3 | 4; fraction: number } {
 	const x = wrap(lon);

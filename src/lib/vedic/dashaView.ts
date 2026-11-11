@@ -17,7 +17,13 @@ export function jdToDate(jd: number): Date {
  * and a long month name would need another grammatical case. No day is shown, as the periods are not that exact.
  */
 export function monthYear(jd: number, intl: string): string {
-	return new Intl.DateTimeFormat(intl, { month: 'short', year: 'numeric', timeZone: 'UTC' }).format(jdToDate(jd));
+	const d = jdToDate(jd);
+	return monthYearOf(d.getUTCFullYear(), d.getUTCMonth() + 1, intl);
+}
+
+/** A month (1 to 12) and year in the same short style as `monthYear`, for a local month such as the birth month. */
+export function monthYearOf(year: number, month: number, intl: string): string {
+	return new Intl.DateTimeFormat(intl, { month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(Date.UTC(year, month - 1, 15)));
 }
 
 /**
@@ -33,18 +39,39 @@ export function monthYearWithin(jd: number, intl: string): string {
 	return parts.filter((_, k) => !drop.has(k)).map((p) => p.value).join('').trim();
 }
 
-export interface DashaRow { maha: Maha; startYear: number; current: boolean }
+/** A local month: the year and the month, 1 to 12. */
+export interface LocalMonth { year: number; month: number }
+
+/** A sub-period as listed: the month and year it is shown starting in, and whether it is running now. */
+export interface SubRow extends LocalMonth { antar: Antar; current: boolean }
+
+export interface DashaRow { maha: Maha; startYear: number; current: boolean; sub: SubRow[] }
+
+/** Why there is no current period: the clock is before the birth, or the 120 years are over. */
+export type NoPeriod = 'before-birth' | 'ended';
 
 /**
  * The running period and the nine rows of the timeline. `now` is null before birth and after the 120 years; then
- * no row is current. The first period began before birth, so its row shows the birth year (the local one, which can differ from the UTC year).
+ * no row is current and `none` says which. The first period began before birth, so its row shows the birth year
+ * (the local one, which can differ from the UTC year); of its sub-periods, those over by birth are left out and
+ * the one running at birth shows the birth month.
  */
-export function dashaView(mahas: Maha[], birthJd: number, nowJd: number, birthYear: number): { now: { maha: Maha; antar: Antar } | null; rows: DashaRow[] } {
+export function dashaView(
+	mahas: Maha[], birthJd: number, nowJd: number, birth: LocalMonth
+): { now: { maha: Maha; antar: Antar } | null; none: NoPeriod | null; rows: DashaRow[] } {
 	const now = nowJd < birthJd ? null : currentPeriod(mahas, nowJd);
+	const none: NoPeriod | null = nowJd < birthJd ? 'before-birth' : now ? null : 'ended';
 	const rows = mahas.map((maha, i) => ({
 		maha,
-		startYear: i === 0 ? birthYear : jdToDate(maha.startJd).getUTCFullYear(),
-		current: now !== null && now.maha === maha
+		startYear: i === 0 ? birth.year : jdToDate(maha.startJd).getUTCFullYear(),
+		current: now !== null && now.maha === maha,
+		sub: maha.antar
+			.filter((a) => a.endJd > birthJd)
+			.map((antar): SubRow => {
+				const d = jdToDate(antar.startJd);
+				const start = antar.startJd <= birthJd ? birth : { year: d.getUTCFullYear(), month: d.getUTCMonth() + 1 };
+				return { antar, ...start, current: now !== null && now.antar === antar };
+			})
 	}));
-	return { now, rows };
+	return { now, none, rows };
 }

@@ -63,6 +63,29 @@ describe('vedicPayload', () => {
 		});
 	});
 
+	/** A moment in `known`'s life when the running sub-period has `months` and a half left. */
+	function monthsBeforeAnEnd(months: number): number {
+		const monthDays = 365.25 / 12;
+		for (const maha of known.dasha!) {
+			for (const a of maha.antar) {
+				const now = a.endJd - (months + 0.5) * monthDays;
+				if (now >= a.startJd && now >= known.birthJd) return now;
+			}
+		}
+		throw new Error(`no sub-period runs ${months} months`);
+	}
+
+	for (const months of [16, 30]) {
+		it(`counts every month left in the sub-period, about ${months} of them`, () => {
+			const now = monthsBeforeAnEnd(months);
+			const antar = currentPeriod(known.dasha!, now)!.antar;
+			// Days left over the length of an average month, rounded down; worked out here, not by the code under test.
+			const expected = Math.floor((antar.endJd - now) / (365.25 / 12));
+			expect(expected).toBe(months);
+			expect(vedicPayload(known, now).dasha!.antarMonthsLeft).toBe(expected);
+		});
+	}
+
 	it('has no period before birth or after the 120 years', () => {
 		expect(vedicPayload(known, known.birthJd - 1).dasha).toBeNull();
 		expect(vedicPayload(known, known.birthJd + 125 * DASHA_YEAR_DAYS).dasha).toBeNull();

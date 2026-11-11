@@ -5,7 +5,7 @@ import { BODY_NAMES_EN, SIGN_NAMES_EN as SIGN } from '$lib/astro/glyphs';
 import en from '$lib/i18n/messages/en';
 import type { ReadingRequest, VedicPayload } from '$lib/reading/types';
 import { findDrishti } from '$lib/vedic/drishti';
-import { nakshatraOf, navamsaSign } from '$lib/vedic/nakshatra';
+import { nakshatraOf, navamsaSign, signOf } from '$lib/vedic/nakshatra';
 import type { GrahaId } from '$lib/vedic/types';
 import {
 	languageLine,
@@ -49,7 +49,7 @@ const ordinal = (n: number) => (n === 3 ? '3rd' : `${n}th`);
 
 /** The sign house 1 is counted from, or null when the chart has no houses. */
 function firstSign(c: VedicPayload): number | null {
-	if (c.houseBase === 'lagna' && c.lagna !== null) return Math.floor(c.lagna / 30);
+	if (c.houseBase === 'lagna' && c.lagna !== null) return signOf(c.lagna);
 	if (c.houseBase === 'moon') return c.grahas.find((g) => g.id === 'moon')!.signs[0];
 	return null;
 }
@@ -68,6 +68,21 @@ function nakshatraText(lon: number, nakshatras: number[], timeKnown: boolean): s
 
 const years = (n: number) => (n === 0 ? 'less than a year left' : `about ${n} ${n === 1 ? 'year' : 'years'} left`);
 const months = (n: number) => (n === 0 ? 'less than a month left' : `about ${n} ${n === 1 ? 'month' : 'months'} left`);
+
+/** Where the reading starts: only with what is certain. */
+function opening(c: VedicPayload): string {
+	if (c.lagna !== null) {
+		return `- Start with the Lagna (the rising sign), the Moon's nakshatra and the Sun, then the strongest themes for the focus${c.dasha ? ', then the current period' : ''}.`;
+	}
+	const moon = c.grahas.find((g) => g.id === 'moon')!;
+	if (moon.signs.length > 1) {
+		return "- Start with the Sun, then the Moon, saying plainly that the Moon's sign is uncertain without a birth time; then the strongest themes for the focus.";
+	}
+	if (moon.nakshatras.length > 1) {
+		return "- Start with the Moon's sign and the Sun, then the strongest themes for the focus. Mention the Moon's nakshatra only as a possibility: it is uncertain.";
+	}
+	return '- Start with the Moon, its nakshatra and the Sun, then the strongest themes for the focus.';
+}
 
 function rules(req: VedicRequest): string[] {
 	const c = req.chart;
@@ -92,9 +107,7 @@ function rules(req: VedicRequest): string[] {
 		...(c.dasha ? ['- The current period: "aspect" is "period", "body" is the mahadasha lord and "other" the antardasha lord.'] : []),
 		RULE_LENGTH,
 		RULE_SECTIONS,
-		hasLagna
-			? `- Start with the Lagna (the rising sign), the Moon's nakshatra and the Sun, then the strongest themes for the focus${c.dasha ? ', then the current period' : ''}.`
-			: '- Start with the Moon, its nakshatra and the Sun, then the strongest themes for the focus.',
+		opening(c),
 		RULE_SUMMARY,
 		RULE_COMPLETE,
 		RULE_PLAIN,
@@ -117,6 +130,9 @@ function unknownTime(c: VedicPayload): string[] {
 	return out;
 }
 
+/** Rahu and Ketu always move backward in their mean motion, so the word would only invite a meaning that is not there. */
+const retrogradeText = (g: Graha) => (g.retrograde && g.id !== 'rahu' && g.id !== 'ketu' ? 'retrograde' : '');
+
 function data(c: VedicPayload): string {
 	const first = firstSign(c);
 	const houses =
@@ -132,10 +148,10 @@ function data(c: VedicPayload): string {
 		`Birth time: ${c.timeKnown ? 'known' : 'unknown (positions for the birth day, so some are uncertain)'}.`
 	];
 	if (c.lagna !== null) {
-		const lord = c.grahas.find((g) => g.id === SIGN_LORD[Math.floor(c.lagna! / 30)])!;
+		const lord = c.grahas.find((g) => g.id === SIGN_LORD[signOf(c.lagna!)])!;
 		out.push(
 			'',
-			`LAGNA: ${SIGN[Math.floor(c.lagna / 30)]}, ${nakshatraText(c.lagna, [nakshatraOf(c.lagna).index], c.timeKnown)}. ` +
+			`LAGNA: ${SIGN[signOf(c.lagna)]}, ${nakshatraText(c.lagna, [nakshatraOf(c.lagna).index], c.timeKnown)}. ` +
 				`Its lord, ${called(lord.id)}, is in ${signAndHouse(lord, first)}.`
 		);
 	}
@@ -143,7 +159,7 @@ function data(c: VedicPayload): string {
 		'',
 		'GRAHAS (planets)',
 		...c.grahas.map((g) =>
-			[`${label(g.id)}: ${signAndHouse(g, first)}`, nakshatraText(g.lon, g.nakshatras, c.timeKnown), g.retrograde ? 'retrograde' : '']
+			[`${label(g.id)}: ${signAndHouse(g, first)}`, nakshatraText(g.lon, g.nakshatras, c.timeKnown), retrogradeText(g)]
 				.filter(Boolean)
 				.join(', ')
 		)
