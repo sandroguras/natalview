@@ -204,7 +204,7 @@
 			}
 			form = { date: short.date, time: short.time, settings: short.settings, offsetOverrideMinutes: short.offsetMinutes, place };
 			// Back from the Vedic page with a chart this page has already built: shown finished, not built again.
-			if (own) await cast({ still: wasBuiltHere('home', form) || pairNext });
+			if (own) await cast({ still: wasBuiltHere('home', form) || pairNext, crossed: true });
 			else {
 				track('open_shared');
 				await cast({ instant: true });
@@ -258,7 +258,7 @@
 	 * from the Compatibility tab, the second right after in the same update (so the single result never shows in
 	 * between); no `cast` event (that counts people who cast their own chart).
 	 */
-	async function cast(opts: { instant?: boolean; still?: boolean; pairWith?: BirthFormValue } = {}) {
+	async function cast(opts: { instant?: boolean; still?: boolean; crossed?: boolean; pairWith?: BirthFormValue } = {}) {
 		// castForm builds the chart synchronously, so the ephemeris loads first.
 		try {
 			await initEphemeris();
@@ -308,7 +308,10 @@
 		if (opts.pairWith) {
 			formB = opts.pairWith;
 			castB();
-		} else track('cast', { zodiac: settings.zodiac, houseSystem: settings.houseSystem });
+		} else if (!opts.crossed) {
+			// Not for the same chart carried over from the Vedic page: that is not a new cast.
+			track('cast', { zodiac: settings.zodiac, houseSystem: settings.houseSystem });
+		}
 
 		import('$lib/astro/crosscheck')
 			.then(({ crossCheck }) => {
@@ -380,7 +383,12 @@
 	}
 	/** Vedic over a chart: the visitor's own chart is marked as theirs on the way; someone else's stays shared. */
 	function leaveResult(key: 'single' | 'pair' | 'vedic') {
-		if (key === 'vedic' && !instant) markOwnLink(vedicHref);
+		if (key !== 'vedic' || instant) return;
+		markOwnLink(vedicHref);
+		// The Vedic link carries only the node: the zodiac and houses go along here, for the way back.
+		try {
+			saveDraft($state.snapshot(form), sessionStorage);
+		} catch {}
 	}
 
 	function pickTab(tab: HomeTab) {

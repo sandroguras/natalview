@@ -126,3 +126,33 @@ describe('a second person next, after crossing from the Vedic page', () => {
 		expect(takePairNext('#abc123', s)).toBe(true);
 	});
 });
+
+describe('notes for links whose place has letters beyond ASCII', () => {
+	it('match the address the browser reports percent-encoded', () => {
+		const s = memory();
+		markOwnChart('1990-03-10_0915_wrocław-3081368', s);
+		expect(takeOwnChart('#1990-03-10_0915_wroc%C5%82aw-3081368', s)).toBe(true);
+		markPairNext('1990-03-10_0915_wrocław-3081368', s);
+		expect(takePairNext('#1990-03-10_0915_wroc%C5%82aw-3081368', s)).toBe(true);
+	});
+	it('survive a malformed escape', () => {
+		const s = memory();
+		markOwnChart('a%E0%A4%A', s);
+		expect(takeOwnChart('#a%E0%A4%A', s)).toBe(true);
+	});
+});
+
+describe('a chart already built, with its place found again from a link', () => {
+	it('is the same chart when only the coordinates of the same place differ', () => {
+		const s = memory();
+		markBuilt('home', form, s);
+		expect(wasBuilt('home', { ...form, place: { ...form.place!, lat: 50.45, lon: 30.52 } }, s)).toBe(true);
+	});
+	it('tells places typed as coordinates apart by those', () => {
+		const s = memory();
+		const typed = { ...form, place: { ...form.place!, id: null } };
+		markBuilt('home', typed, s);
+		expect(wasBuilt('home', typed, s)).toBe(true);
+		expect(wasBuilt('home', { ...typed, place: { ...typed.place, lat: 10 } }, s)).toBe(false);
+	});
+});

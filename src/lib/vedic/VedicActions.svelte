@@ -59,12 +59,13 @@
 		const host = document.createElement('div');
 		host.style.cssText = 'position:fixed;left:-10000px;top:0;width:300px;visibility:hidden';
 		document.body.append(host);
-		const drawn = mount(SquareChart, { target: host, props: { chart: c, style: shown, division: 'd9', t: Infinity } });
+		let drawn: ReturnType<typeof mount> | null = null;
 		try {
+			drawn = mount(SquareChart, { target: host, props: { chart: c, style: shown, division: 'd9', t: Infinity } });
 			flushSync();
-			return host.querySelector('svg')?.outerHTML ?? null;
+			return host.querySelector('svg[data-division="d9"]')?.outerHTML ?? null;
 		} finally {
-			void unmount(drawn);
+			if (drawn) void unmount(drawn);
 			host.remove();
 		}
 	}

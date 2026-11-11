@@ -70,7 +70,9 @@
 		const i = focused < 0 ? PILLS.indexOf(current) : focused;
 		const n = PILLS.length;
 		const next = PILLS[e.key === 'Home' ? 0 : e.key === 'End' ? n - 1 : (i + (e.key === 'ArrowRight' ? 1 : -1) + n) % n];
-		if (!isLink(next) && next !== 'vedic') pick(next);
+		// Over a chart (hrefs set) an arrow only moves the focus, Enter or Space opens: an arrow must not drop the
+		// pair or a half-typed second person.
+		if (!hrefs && !isLink(next) && next !== 'vedic') pick(next);
 		document.getElementById(`${id}-${next}`)?.focus();
 	}
 </script>

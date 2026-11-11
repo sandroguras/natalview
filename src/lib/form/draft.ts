@@ -60,6 +60,22 @@ export function takeHomeDraft(storage: Storage): HomeDraft | null {
 const OWN_KEY = 'natal-own-chart';
 
 /**
+ * A link's part after '#' in one spelling: the browser reports it percent-encoded (a place like Wrocław comes back
+ * as wroc%C5%82aw), while the link was written with the letters themselves.
+ */
+function sameFragment(mark: string | null, hash: string): boolean {
+	const plain = (f: string) => {
+		try {
+			return decodeURIComponent(f);
+		} catch {
+			return f;
+		}
+	};
+	const fragment = hash.replace(/^#/, '');
+	return !!fragment && mark !== null && plain(mark) === plain(fragment);
+}
+
+/**
  * Before the visitor's own chart moves between the Western and Vedic pages: its link (the part after '#') is
  * the address of the next page, and this note tells that page the chart is the visitor's, not one shared with
  * them. Kept in this tab only, read once.
@@ -77,8 +93,7 @@ export function takeOwnChart(hash: string, storage: Storage): boolean {
 	try {
 		const mark = storage.getItem(OWN_KEY);
 		storage.removeItem(OWN_KEY);
-		const fragment = hash.replace(/^#/, '');
-		return !!fragment && mark === fragment;
+		return sameFragment(mark, hash);
 	} catch {
 		return false;
 	}
@@ -103,8 +118,7 @@ export function takePairNext(hash: string, storage: Storage): boolean {
 	try {
 		const mark = storage.getItem(PAIR_NEXT_KEY);
 		storage.removeItem(PAIR_NEXT_KEY);
-		const fragment = hash.replace(/^#/, '');
-		return !!fragment && mark === fragment;
+		return sameFragment(mark, hash);
 	} catch {
 		return false;
 	}
@@ -147,9 +161,13 @@ export function takeOwnLink(): boolean {
 const BUILT_KEY = 'natal-built';
 const BUILT_KEEP = 30;
 
-/** One chart on one page: the birth and the settings that change the drawing. */
+/**
+ * One chart on one page: the birth and the settings that change the drawing. A place from the list is known by
+ * its id (a link brings its coordinates back from the place data, which may differ a little from the search's);
+ * a place typed as coordinates, by those.
+ */
 const builtId = (page: 'home' | 'vedic', f: BirthFormValue) =>
-	JSON.stringify([page, f.date, f.time, f.place?.lat, f.place?.lon, f.offsetOverrideMinutes ?? null, f.settings]);
+	JSON.stringify([page, f.date, f.time, f.place?.id || [f.place?.lat, f.place?.lon], f.offsetOverrideMinutes ?? null, f.settings]);
 
 function builtList(storage: Storage): string[] {
 	try {

@@ -171,6 +171,18 @@
 		} catch {}
 	}
 
+	/** The Western page's settings handed over with the visitor's own chart, if they belong to this birth. */
+	function carriedSettings(date: string) {
+		try {
+			const draft = takeDraft(sessionStorage);
+			return draft && draft.date === date ? draft.settings : null;
+		} catch {
+			return null;
+		}
+	}
+	/** This page draws the same chart whatever the Western zodiac and houses: only the node counts as "already built". */
+	const builtForm = (f: BirthFormValue): BirthFormValue => ({ ...f, settings: { ...DEFAULT_SETTINGS, node: f.settings.node } });
+
 	/** A Vedic link pasted into the address of this open page. Anything else in the address is left alone. */
 	function onHash() {
 		if (readVedicHash(location.hash)) void openShared();
@@ -191,18 +203,21 @@
 			if (!showResult) takeFormDraft();
 			return;
 		}
+		// The visitor's Western settings come along with their own chart (the link carries only the node), so the
+		// way back to the Western chart keeps their zodiac and houses.
+		const carried = own ? carriedSettings(link.date) : null;
 		form = {
 			date: link.date, time: link.time, place, offsetOverrideMinutes: link.offsetMinutes,
-			settings: { ...form.settings, node: link.settings.node }
+			settings: { ...(carried ?? form.settings), node: link.settings.node }
 		};
 		// Back from the Western page with a chart this page has already built: shown finished, not built again.
-		if (own) return cast({ still: wasBuiltHere('vedic', form) });
+		if (own) return cast({ still: wasBuiltHere('vedic', builtForm(form)), crossed: true });
 		track('open_shared', { mode: 'vedic' });
 		await cast({ fromLink: true });
 	}
 
 	/** `fromLink`: a chart from the address, marked as shared. A chart cast from the form is the visitor's own. */
-	async function cast(opts: { fromLink?: boolean; still?: boolean } = {}) {
+	async function cast(opts: { fromLink?: boolean; still?: boolean; crossed?: boolean } = {}) {
 		const id = ++seq;
 		// castVedic works synchronously, so the ephemeris loads first.
 		try {
@@ -239,10 +254,11 @@
 		meta = r.meta;
 		share = r.share;
 		showResult = true;
-		track('cast', { mode: 'vedic', node: r.chart.node });
+		// Counts charts cast here, not the same chart carried over from the Western page.
+		if (!opts.crossed) track('cast', { mode: 'vedic', node: r.chart.node });
 		// Phones: back to the very top (the header keeps the chart clear of the notch), as on the home page.
 		if (isPhoneLayout() && !shared) window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
-		markBuiltHere('vedic', $state.snapshot(form));
+		markBuiltHere('vedic', builtForm($state.snapshot(form)));
 		// A chart from a link, one already built here, or reduced motion: both charts complete at once (the table
 		// still builds when seen).
 		if (reduced || quiet) {
@@ -376,13 +392,13 @@
 		window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
 	}
 
-	/** Off to the home page: the form typed here goes along (this tab only; blocked storage just means it starts empty). */
 	/** Natal or Match over a chart: the visitor's own chart is marked as theirs on the way (someone else's stays shared). */
 	function leaveResult(key: 'single' | 'pair' | 'vedic') {
 		if (!shared) markOwnLink(westernHref);
 		if (key === 'pair') markPairNextLink(westernHref);
 	}
 
+	/** Off to the home page: the form typed here goes along (this tab only; blocked storage just means it starts empty). */
 	function leave() {
 		try {
 			saveDraft($state.snapshot(form), sessionStorage);
