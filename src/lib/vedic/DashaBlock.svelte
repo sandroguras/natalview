@@ -2,7 +2,7 @@
 	import { onMount } from 'svelte';
 	import { i18n } from '$lib/i18n/locale.svelte';
 	import { LOCALE_INFO } from '$lib/i18n/locales';
-	import { dashaView, jdNow, monthYear } from './dashaView';
+	import { dashaView, jdNow, monthYear, monthYearWithin } from './dashaView';
 	import { grahaName } from './names';
 	import type { VedicChart } from './types';
 
@@ -10,7 +10,7 @@
 	 * "Your period now" and the timeline of the nine periods. Nothing without a birth time. "Now" is the visitor's
 	 * own clock, read after mount, as the page is prerendered; before that only the timeline shows, none of it current.
 	 */
-	let { chart }: { chart: VedicChart } = $props();
+	let { chart, birthYear }: { chart: VedicChart; /** The local birth year, which can differ from the UTC one near New Year. */ birthYear: number } = $props();
 	const m = $derived(i18n.m);
 	const intl = $derived(LOCALE_INFO[i18n.locale].intl);
 
@@ -19,7 +19,7 @@
 		nowJd = jdNow();
 	});
 
-	const view = $derived(chart.dasha ? dashaView(chart.dasha, chart.birthJd, nowJd ?? Number.NEGATIVE_INFINITY) : null);
+	const view = $derived(chart.dasha ? dashaView(chart.dasha, chart.birthJd, nowJd ?? Number.NEGATIVE_INFINITY, birthYear) : null);
 	const name = (id: Parameters<typeof grahaName>[0]) => grahaName(id, m);
 </script>
 
@@ -30,8 +30,8 @@
 				<div class="k">{m.vedic.period.now}</div>
 				{#if view.now}
 					<div class="v">{m.vedic.period.line(name(view.now.maha.lord), name(view.now.antar.lord))}</div>
-					<div class="s">{m.vedic.period.until(name(view.now.maha.lord), monthYear(view.now.maha.endJd, intl))}</div>
-					<div class="s">{m.vedic.period.until(name(view.now.antar.lord), monthYear(view.now.antar.endJd, intl))}</div>
+					<div class="s">{m.vedic.period.until(name(view.now.maha.lord), monthYearWithin(view.now.maha.endJd, intl))}</div>
+					<div class="s">{m.vedic.period.until(name(view.now.antar.lord), monthYearWithin(view.now.antar.endJd, intl))}</div>
 					<div class="terms">{m.vedic.period.terms}</div>
 				{:else}
 					<div class="v none">{m.vedic.period.none}</div>
@@ -44,11 +44,12 @@
 			{#each view.rows as r (r.maha.lord)}
 				<li class:current={r.current}>
 					{#if r.current}
-						<details open>
+						<details>
 							<summary>
 								<span class="lord">{name(r.maha.lord)}</span>
 								<span class="year">{r.startYear}</span>
 								<span class="mark">{m.vedic.period.current}</span>
+								<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
 							</summary>
 							<div class="sub">
 								<div class="k">{m.vedic.period.subPeriods}</div>
@@ -56,7 +57,7 @@
 									{#each r.maha.antar as a (a.lord)}
 										<li class:cur={view.now?.antar === a}>
 											<span class="lord">{name(a.lord)}</span>
-											<span class="year">{monthYear(a.endJd, intl)}</span>
+											<span class="year">{monthYear(a.startJd, intl)}</span>
 											{#if view.now?.antar === a}<span class="mark">{m.vedic.period.current}</span>{/if}
 										</li>
 									{/each}
@@ -92,9 +93,11 @@
 	.lord { flex: 1; min-width: 0; overflow-wrap: anywhere; font-size: 0.9375rem; }
 	.year { font: 400 0.75rem var(--mono); color: var(--dim); font-variant-numeric: tabular-nums; white-space: nowrap; }
 	.mark { font: 600 0.625rem var(--sans); letter-spacing: 0.13em; text-transform: uppercase; color: var(--metal); }
-	.current > details .lord { color: var(--metal); font-weight: 500; }
+	.current > details > summary .lord { color: var(--metal); font-weight: 500; }
+	.chev { width: 1.125rem; height: 1.125rem; flex: none; fill: none; stroke: var(--dim); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+	details[open] .chev { transform: rotate(180deg); }
 	.sub { padding: 0.25rem 0 0.75rem 0.75rem; }
 	.sub ul li { display: flex; align-items: center; gap: 0.75rem; min-height: 2rem; }
-	.sub .lord { font-size: 0.8125rem; color: var(--dim); }
-	.sub .cur .lord { color: var(--ink); }
+	.sub .lord { font-size: 0.8125rem; }
+	.sub .cur .lord { color: var(--metal); font-weight: 500; }
 </style>

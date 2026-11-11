@@ -51,7 +51,7 @@
 <div class="result">
 	{#if shared}<p class="shared"><span>{m.vedic.sharedChart}</span>{sharedLine}</p>{/if}
 
-	<DashaBlock {chart} />
+	<DashaBlock {chart} birthYear={Number(meta.date.slice(0, 4))} />
 
 	{#if houseNote}<p class="note">{houseNote}</p>{/if}
 	{#if !chart.timeKnown}<p class="note">{m.vedic.unknown.noDasha}</p>{/if}
