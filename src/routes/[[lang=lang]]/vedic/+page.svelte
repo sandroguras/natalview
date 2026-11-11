@@ -231,8 +231,6 @@
 	</div>
 </section>
 
-<!-- Phones: the period block (Task 8) goes here, between the chart (with its panel) and the table. -->
-
 {#if result}
 	<section class="data">
 		<div class="sec"><h2>{msg.headings.chartData}</h2></div>

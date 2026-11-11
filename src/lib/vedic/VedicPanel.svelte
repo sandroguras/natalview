@@ -8,6 +8,7 @@
 	import type { ShareState } from '$lib/share/link';
 	import { dateEcho } from '$lib/time/dates';
 	import { copyText } from '$lib/ui/clipboard';
+	import DashaBlock from './DashaBlock.svelte';
 	import type { VedicChart } from './types';
 	import { vedicFragment, vedicUrl } from './vedicLink';
 
@@ -50,7 +51,7 @@
 <div class="result">
 	{#if shared}<p class="shared"><span>{m.vedic.sharedChart}</span>{sharedLine}</p>{/if}
 
-	<!-- The period block (Task 8) goes here, above the notes. -->
+	<DashaBlock {chart} />
 
 	{#if houseNote}<p class="note">{houseNote}</p>{/if}
 	{#if !chart.timeKnown}<p class="note">{m.vedic.unknown.noDasha}</p>{/if}
