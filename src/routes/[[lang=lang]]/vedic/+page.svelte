@@ -22,6 +22,7 @@
 	import type { ShareState } from '$lib/share/link';
 	import { shareFragment } from '$lib/share/short';
 	import Footer from '$lib/ui/Footer.svelte';
+	import { quickSettleMs, TABLE_BUILD_MS } from '$lib/table/tableModel';
 	import { isPhoneLayout, PHONE_LAYOUT } from '$lib/ui/layout';
 	import SiteHeader from '$lib/ui/SiteHeader.svelte';
 	import { castVedic } from '$lib/vedic/castVedic';
@@ -76,6 +77,13 @@
 	let fadeStyle = $state(false);
 	const NO_FADE = { duration: 0 };
 	const styleFade = $derived(fadeStyle ? swap : NO_FADE);
+	// The table and the periods beside it run on their own clock, started when the data plate scrolls into view,
+	// so their build is never missed (for a linked chart too). Before that the clock sits below 0.
+	let dataEl = $state<HTMLElement | null>(null);
+	const TABLE_UNSEEN = -1;
+	let tableT = $state(TABLE_UNSEEN);
+	let tableSeen = $state(false);
+	let tableRaf = 0;
 	/**
 	 * Which link lookup or cast is the latest. Both wait (place shard, ephemeris), so an older one can finish
 	 * after a newer one; it then returns without touching anything.
@@ -190,6 +198,9 @@
 		showResult = false;
 		stopClocks();
 		fadeStyle = false;
+		// Rows wait unseen until the table scrolls into view.
+		tableSeen = false;
+		tableT = TABLE_UNSEEN;
 		if (r.kind === 'calculation') {
 			engineError = msg.errors.calculation;
 			return;
@@ -265,10 +276,48 @@
 		d9T = Infinity;
 	}
 
+	/** The table has not scrolled into view yet: the chevron to it shows. */
+	const tableWaiting = $derived(!!result && !tableSeen);
+	$effect(() => {
+		if (!dataEl || !tableWaiting) return;
+		const io = new IntersectionObserver(
+			(entries) => {
+				if (!entries.some((e) => e.isIntersecting)) return;
+				tableSeen = true;
+				startTable();
+			},
+			{ rootMargin: '0px 0px -25% 0px' }
+		);
+		io.observe(dataEl);
+		return () => io.disconnect();
+	});
+
+	/** The home page's quick wave, kept running until the last row's glow has faded. */
+	function startTable() {
+		cancelAnimationFrame(tableRaf);
+		if (!result || reduced) {
+			tableT = Infinity;
+			return;
+		}
+		const settle = quickSettleMs(TABLE_BUILD_MS);
+		const start = performance.now();
+		const step = (now: number) => {
+			tableT = now - start;
+			if (tableT < settle) tableRaf = requestAnimationFrame(step);
+			else tableT = Infinity;
+		};
+		tableRaf = requestAnimationFrame(step);
+	}
+
+	function goToTable() {
+		dataEl?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+	}
+
 	/** Every running build stops: a new chart, the form again, leaving the page. */
 	function stopClocks() {
 		cancelAnimationFrame(raf);
 		cancelAnimationFrame(d9Raf);
+		cancelAnimationFrame(tableRaf);
 	}
 
 	/** Back to the form with everything as it was typed. */
@@ -361,7 +410,7 @@
 	<div class="panel">
 		{#if engineError}<p class="err">{engineError}</p>{/if}
 		{#if result}
-			<VedicPanel chart={result.chart} meta={result.meta} share={result.share} {shared} {westernHref} {nowJd} bind:topic onedit={edit} onnew={startOwn} />
+			<VedicPanel chart={result.chart} meta={result.meta} share={result.share} {shared} {westernHref} {nowJd} still={shared} bind:topic onedit={edit} onnew={startOwn} />
 		{:else}
 			<HomeTabs page="vedic" onleave={leave} />
 			<h1>{msg.vedic.titleBefore}<br /><i>{msg.vedic.titleAccent}</i></h1>
@@ -372,12 +421,15 @@
 </section>
 
 {#if result}
-	<section class="data">
-		<div class="sec"><h2>{msg.headings.chartData}</h2></div>
+	<section class="data" bind:this={dataEl}>
+		<div class="sec">
+			<h2>{msg.headings.chartData}</h2>
+			{#if tableT !== Infinity}<span>{msg.table.calculating}</span>{/if}
+		</div>
 		<!-- The table, and the periods beside it on wide screens (under it otherwise), as the home page's elements grid. -->
 		<div class="body">
-			<VedicTable chart={result.chart} />
-			<PeriodTimeline chart={result.chart} birthYear={Number(result.meta.date.slice(0, 4))} birthMonth={Number(result.meta.date.slice(5, 7))} {nowJd} />
+			<VedicTable chart={result.chart} t={tableT} buildMs={TABLE_BUILD_MS} />
+			<PeriodTimeline chart={result.chart} birthYear={Number(result.meta.date.slice(0, 4))} birthMonth={Number(result.meta.date.slice(5, 7))} {nowJd} t={tableT} />
 		</div>
 		{#if result.chart.timeKnown && phone}{@render navamsa(result.chart)}{/if}
 		<!-- The reading again, so someone who has read down to here can ask without scrolling back up. -->
@@ -391,6 +443,13 @@
 
 <ReadingView topics={READING_TOPICS} topicName={(t) => msg.topics[t as ReadingTopic]} onpick={pickReading} />
 <Footer />
+
+{#if tableWaiting}
+	<!-- Just the chevron, as on the home page: a caption under it got lost over the text and the background. -->
+	<button class="to-table" onclick={goToTable} aria-label={msg.headings.toTable}>
+		<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+	</button>
+{/if}
 
 <style>
 	/* The home page's two columns and plates, copied rather than shared so the home page stays as it is. */
@@ -426,9 +485,21 @@
 		box-shadow: 0 1.875rem 5.625rem -1.875rem color-mix(in srgb, var(--bg) 95%, transparent);
 	}
 	.panel { padding: 1.875rem 1.875rem 1.625rem; }
-	.data { width: 100%; max-width: 96.5rem; margin: 0.5rem auto 3rem; padding: 1.125rem 1.75rem 1.75rem; }
+	.data { width: 100%; max-width: 96.5rem; margin: 0.5rem auto 3rem; padding: 1.125rem 1.75rem 1.75rem; animation: rise 0.6s ease both; }
+	@keyframes rise { from { opacity: 0; transform: translateY(0.875rem); } to { opacity: 1; transform: none; } }
 	.sec { display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid var(--line); padding-top: 0.75rem; margin-bottom: 0.875rem; gap: 0.75rem; flex-wrap: wrap; }
 	.sec h2 { font: 400 1.625rem/1 var(--serif); margin: 0; }
+	.sec span { font: 400 0.75rem var(--mono); color: var(--dim); }
+	/* The home page's "to table" chevron: fixed at the bottom, pulsing until the table has been seen. */
+	.to-table { position: fixed; left: 50%; bottom: 1.375rem; z-index: 30; transform: translateX(-50%); display: flex; background: none; border: 0; padding: 0; color: var(--metal); animation: arrive 0.6s ease both; }
+	.to-table:hover { transform: translateX(-50%) translateY(-2px); }
+	/* The circle itself pulses: a soft glow that breathes with it, so nothing drifts apart. */
+	.to-table svg { width: 3rem; height: 3rem; padding: 0.75rem; border-radius: 50%; border: 1px solid var(--metal); background: color-mix(in srgb, var(--bg) 88%, transparent); animation: pulse 1.8s ease-in-out infinite; }
+	@keyframes pulse {
+		0%, 100% { transform: translateY(0) scale(1); box-shadow: 0 0 0 0 color-mix(in srgb, var(--metal) 0%, transparent); }
+		50% { transform: translateY(0.1875rem) scale(1.06); box-shadow: 0 0 1.125rem 0.125rem color-mix(in srgb, var(--metal) 45%, transparent); }
+	}
+	@keyframes arrive { from { opacity: 0; } to { opacity: 1; } }
 	@media (min-width: 70em) {
 		.body { display: grid; grid-template-columns: minmax(0, max-content) minmax(16rem, 24rem); justify-content: space-between; column-gap: 3.5rem; align-items: start; }
 		/* The table's track may shrink below its natural width: its own scroller takes over, not the page. */

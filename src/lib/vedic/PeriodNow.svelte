@@ -10,9 +10,11 @@
 	 * clock, read after mount, as the page is prerendered: nothing shows before that.
 	 */
 	let {
-		chart, nowJd, birthYear, birthMonth
+		chart, nowJd, birthYear, birthMonth, still = false
 	}: {
 		chart: VedicChart;
+		/** Opened from a link: appear as is, without the entrance. */
+		still?: boolean;
 		/** The visitor's "now" as a Julian day, read by the page after mount; null before that. */
 		nowJd: number | null;
 		/** The local birth year and month (1 to 12), which can differ from the UTC ones near a month's turn. */
@@ -28,7 +30,7 @@
 
 <!-- Before the birth (a wrong clock, or a birth later today) there is nothing to say about now. -->
 {#if view && view.none !== 'before-birth'}
-	<div class="now">
+	<div class="now" class:still>
 		<div class="k">{m.vedic.period.now}</div>
 		{#if view.now}
 			<div class="v">{m.vedic.period.line(name(view.now.maha.lord), name(view.now.antar.lord))}</div>
@@ -49,4 +51,13 @@
 	.v.none { font-size: 1rem; line-height: 1.3; color: var(--dim); }
 	.s { font: 400 0.75rem var(--mono); color: var(--dim); margin-top: 0.375rem; }
 	.terms { font-size: 0.6875rem; color: var(--faint); margin-top: 0.5rem; }
+	/* After the big three, in the same rhythm: the label and the period as one, then the dates, then the terms. */
+	.k, .v, .s, .terms { animation: sign-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: 1.45s; }
+	.s { animation-delay: 1.6s; }
+	.terms { animation-delay: 1.75s; }
+	@keyframes sign-in {
+		from { opacity: 0; filter: blur(0.375rem); transform: translateY(0.375rem); }
+		to { opacity: 1; filter: none; transform: none; }
+	}
+	.still .k, .still .v, .still .s, .still .terms { animation: none; }
 </style>

@@ -22,9 +22,11 @@
 	 * Western chart, edit the details, cast your own).
 	 */
 	let {
-		chart, meta, share, shared, westernHref, nowJd, topic = $bindable(), onedit, onnew
+		chart, meta, share, shared, westernHref, nowJd, still = false, topic = $bindable(), onedit, onnew
 	}: {
 		chart: VedicChart; meta: ExportMeta; share: ShareState;
+		/** Opened from a link: appear as is, without the fade-in. */
+		still?: boolean;
 		/** "Now" as the page read it after mount (null before), shared with the periods timeline. */
 		nowJd: number | null;
 		/** The home page with this birth in its address, in the visitor's Western settings. */
@@ -72,7 +74,7 @@
 	}
 </script>
 
-<div class="result">
+<div class="result" class:still>
 	{#if shared}<p class="shared"><span>{m.vedic.sharedChart}</span>{sharedLine}</p>{/if}
 
 	<ul class="big3">
@@ -85,7 +87,7 @@
 		{/each}
 	</ul>
 
-	<PeriodNow {chart} {nowJd} birthYear={Number(meta.date.slice(0, 4))} birthMonth={Number(meta.date.slice(5, 7))} />
+	<PeriodNow {chart} {nowJd} {still} birthYear={Number(meta.date.slice(0, 4))} birthMonth={Number(meta.date.slice(5, 7))} />
 
 	{#if houseNote}<p class="note">{houseNote}</p>{/if}
 	{#if !chart.timeKnown}<p class="note">{m.vedic.unknown.noDasha}</p>{/if}
@@ -104,6 +106,26 @@
 </div>
 
 <style>
+	/* The home result panel's entrance: a slow fade-in that never blocks (the buttons work from the first frame),
+	   then the big three flaring up one after another, each sign's glyph in a burst of its element's colour. */
+	.result { animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }
+	@keyframes rise { from { opacity: 0; transform: translateY(0.625rem); } to { opacity: 1; transform: none; } }
+	.big3 li { animation: sign-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: var(--d); }
+	.big3 li .sym { display: inline-block; animation: sign-flare 1.8s ease-out both; animation-delay: var(--d); }
+	.big3 li:nth-child(1) { --d: 0.25s; }
+	.big3 li:nth-child(2) { --d: 0.65s; }
+	.big3 li:nth-child(3) { --d: 1.05s; }
+	@keyframes sign-in {
+		from { opacity: 0; filter: blur(0.375rem); transform: translateY(0.375rem); }
+		to { opacity: 1; filter: none; transform: none; }
+	}
+	@keyframes sign-flare {
+		0% { opacity: 0; transform: scale(5); text-shadow: 0 0 4rem currentColor, 0 0 1.75rem currentColor, 0 0 0.675rem currentColor; }
+		30% { opacity: 1; transform: scale(1.52); text-shadow: 0 0 3.5rem currentColor, 0 0 1.55rem currentColor, 0 0 0.45rem currentColor; }
+		55% { transform: scale(1); text-shadow: 0 0 2.25rem currentColor, 0 0 0.875rem currentColor; }
+		100% { text-shadow: 0 0 0 transparent; }
+	}
+	.still, .still .big3 li, .still .big3 li .sym { animation: none; }
 	/* The Western result panel's look: the shared caption, quiet notes, outlined buttons, "Edit details" as a link. */
 	.shared { margin: 0 0 0.875rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--line); font-size: 0.8125rem; color: var(--dim); }
 	.shared span { display: block; margin-bottom: 0.25rem; font: 600 0.625rem var(--sans); letter-spacing: 0.13em; text-transform: uppercase; color: var(--metal); }

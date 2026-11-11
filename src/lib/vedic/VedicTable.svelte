@@ -3,14 +3,26 @@
 	import { SIGN_GLYPHS, elementOf } from '$lib/astro/glyphs';
 	import { i18n } from '$lib/i18n/locale.svelte';
 	import { LOCALE_INFO } from '$lib/i18n/locales';
+	import { TABLE_BUILD_MS, quickCssScale, quickRowWindow, rowPhase, type QuickPace } from '$lib/table/tableModel';
+	import { easeOut, progress } from '$lib/wheel/timeline';
 	import { GRAHA_GLYPHS } from './glyphs';
 	import { eitherOf } from './names';
 	import type { VedicChart, VedicPoint } from './types';
 
-	/** The lagna and the nine grahas: sign, degree, house, nakshatra. Without a birth time it says only what holds all day. */
-	let { chart }: { chart: VedicChart } = $props();
+	/**
+	 * The lagna and the nine grahas: sign, degree, house, nakshatra. Without a birth time it says only what holds all day.
+	 * `t`: ms since the table scrolled into view (below 0: not yet; Infinity: complete). It builds as the home page's
+	 * chart data, one quick wave of rows in `buildMs`. `still`: complete, with no entrance at all.
+	 */
+	let { chart, t = Infinity, still = false, buildMs = TABLE_BUILD_MS }: { chart: VedicChart; t?: number; still?: boolean; buildMs?: number } = $props();
 	const m = $derived(i18n.m);
 	const rows = $derived(chart.lagna ? [chart.lagna, ...chart.grahas] : chart.grahas);
+	const pace = $derived<QuickPace>({ rows: rows.length, ms: buildMs });
+	// The CSS entrance effects (row flare) shorten with the build so none outlasts it.
+	const k = $derived(quickCssScale(buildMs));
+	/** While a row lands its degree spins into place, as on the home table. */
+	const liveLon = (i: number, p: VedicPoint) => p.lon - (1 - easeOut(progress(t, quickRowWindow(i, pace)))) * 150;
+	const signOf = (lon: number) => Math.floor((((lon % 360) + 360) % 360) / 30);
 	/** Chinese and Japanese put no space between "about" and the figure. */
 	const gap = $derived(i18n.locale === 'zh' || i18n.locale === 'ja' ? '' : ' ');
 
@@ -32,8 +44,8 @@
 </script>
 
 <!-- Without a birth time the degree shows "≈", and a screen reader hears the word ("about 19°21'"). -->
-{#snippet degree(p: VedicPoint)}
-	{#if chart.timeKnown}{formatDegMin(p.lon)}{:else}<span aria-hidden="true">≈{formatDegMin(p.lon)}</span><span class="sr">{m.vedic.table.approx + gap + formatDegMin(p.lon)}</span>{/if}
+{#snippet degree(lon: number)}
+	{#if chart.timeKnown}{formatDegMin(lon)}{:else}<span aria-hidden="true">≈{formatDegMin(lon)}</span><span class="sr">{m.vedic.table.approx + gap + formatDegMin(lon)}</span>{/if}
 {/snippet}
 
 <!-- An uncertain sign shows the first one's glyph, dimmed; the words beside it name both. -->
@@ -41,8 +53,13 @@
 	<span class="sym {elementOf(p.signs[0])}" class:unsure={p.signs.length > 1} aria-hidden="true">{SIGN_GLYPHS[p.signs[0]]}</span>
 {/snippet}
 
+<!-- While a row lands, the glyph rolls with the spinning degree. -->
+{#snippet rollingGlyph(lon: number)}
+	<span class="sym {elementOf(signOf(lon))}" aria-hidden="true">{SIGN_GLYPHS[signOf(lon)]}</span>
+{/snippet}
+
 <!-- The home table's grid: a glyph box, the name, the sign, the degree, a house box, then the nakshatra apart. -->
-<div class="scroll">
+<div class="scroll" class:still style="--k: {k}">
 	<table class:untimed={!chart.timeKnown}>
 		<thead>
 			<tr>
@@ -60,19 +77,23 @@
 		<tbody>
 			{#each rows as p, i (p.id)}
 				{@const n = names(p)}
-				<tr class:lagna={p.id === 'lagna'} class:first={i === 0}>
+				{@const phase = rowPhase(i, false, t, pace)}
+				{@const live = phase === 'live'}
+				{@const lon = live ? liveLon(i, p) : p.lon}
+				<!-- The sign's name, the house, the nakshatra and the pada wait (hidden, keeping their room) until the row lands. -->
+				<tr class={phase} class:lit={phase !== 'waiting'} class:lagna={p.id === 'lagna'} class:first={i === 0}>
 					<td class="g" class:sym={p.id !== 'lagna'} class:txt={p.id === 'lagna'} aria-hidden="true">{glyph(p)}</td>
 					<td class="n">
 						<span class="name">{n.name}</span>{#if p.retrograde}<sup>R</sup>{/if}{#if n.beside}<span class="beside">{n.beside}</span>{/if}
 					</td>
-					<td class="s">{@render signGlyph(p)}</td>
+					<td class="s">{#if live}{@render rollingGlyph(lon)}{:else}{@render signGlyph(p)}{/if}</td>
 					<!-- On phones the glyph moves before the sign and the degree under it (their own cells are hidden there). -->
-					<td class="sn"><span class="sg-in">{@render signGlyph(p)}</span>{sign(p)}<span class="deg-in">{@render degree(p)}</span></td>
-					<td class="d">{@render degree(p)}</td>
-					<td class="h">{p.house ?? '-'}</td>
+					<td class="sn"><span class="sg-in">{#if live}{@render rollingGlyph(lon)}{:else}{@render signGlyph(p)}{/if}</span><span class="later">{sign(p)}</span><span class="deg-in">{@render degree(lon)}</span></td>
+					<td class="d">{@render degree(lon)}</td>
+					<td class="h"><span class="later">{p.house ?? '-'}</span></td>
 					<td class="spacer"></td>
-					<td class="k">{nakshatra(p)}{#if pada(p)}<span class="pada-in">{pada(p)}</span>{/if}</td>
-					<td class="p">{pada(p) ?? ''}</td>
+					<td class="k"><span class="later">{nakshatra(p)}{#if pada(p)}<span class="pada-in">{pada(p)}</span>{/if}</span></td>
+					<td class="p"><span class="later">{pada(p) ?? ''}</span></td>
 				</tr>
 			{/each}
 		</tbody>
@@ -113,6 +134,32 @@
 	td.p { padding: 0 0.5625rem; text-align: center; border: 1px solid var(--line); border-left: 0; border-top-width: 0; font: 400 0.75rem var(--mono); color: var(--dim); white-space: nowrap; }
 	tr.first td:not(.spacer) { border-top-width: 1px; border-top-style: solid; border-top-color: var(--line); }
 	.sg-in, .deg-in, .pada-in { display: none; }
+	/*
+	 * The home table's build: rows materialise one by one, top to bottom, out of a soft blur, with a brief flare of
+	 * laser light; --k shortens every effect for the quick build. The cells left of the spacer flare, each a beat
+	 * after the one before.
+	 */
+	tr.waiting > td { opacity: 0; }
+	.waiting .later, .live .later { visibility: hidden; }
+	tr.lit > td { animation: row-in calc(0.7s * var(--k)) cubic-bezier(0.22, 1, 0.36, 1) both; }
+	tr.lit > td.g, tr.lit > td.n, tr.lit > td.s, tr.lit > td.sn, tr.lit > td.d, tr.lit > td.h {
+		animation: row-in calc(0.7s * var(--k)) cubic-bezier(0.22, 1, 0.36, 1) both, flare calc(1.3s * var(--k)) ease-out;
+	}
+	tr.lit > td:nth-child(2) { animation-delay: calc(40ms * var(--k)); }
+	tr.lit > td:nth-child(3) { animation-delay: calc(80ms * var(--k)); }
+	tr.lit > td:nth-child(4) { animation-delay: calc(120ms * var(--k)); }
+	tr.lit > td:nth-child(5) { animation-delay: calc(160ms * var(--k)); }
+	tr.lit > td:nth-child(6) { animation-delay: calc(200ms * var(--k)); }
+	@keyframes row-in {
+		from { opacity: 0; filter: blur(0.25rem); transform: translateY(-0.375rem); }
+		to { opacity: 1; filter: none; transform: none; }
+	}
+	@keyframes flare {
+		0% { background-color: color-mix(in srgb, var(--laser) 38%, transparent); box-shadow: inset 0 0 1rem color-mix(in srgb, var(--laser) 55%, transparent); text-shadow: 0 0 0.625rem var(--laser); }
+		100% { box-shadow: inset 0 0 0 transparent; text-shadow: none; }
+	}
+	tr.live .d, tr.live .deg-in { color: var(--metal); }
+	.still tr.lit > td { animation: none; }
 	.sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 	/*
 	 * Phones: the table fits 375 px. The sign glyph goes before the sign and the degree under it, the Sanskrit
