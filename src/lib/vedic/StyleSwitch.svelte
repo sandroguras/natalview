@@ -1,0 +1,43 @@
+<script lang="ts">
+	import { i18n } from '$lib/i18n/locale.svelte';
+	import type { ChartStyle } from './chartStyle';
+
+	/** North or South Indian chart. It only switches and shows; the page remembers the choice. `locked` disables North (a chart without houses has no North drawing). */
+	let { style = $bindable(), locked = false }: { style: ChartStyle; locked?: boolean } = $props();
+	const m = $derived(i18n.m);
+	const STYLES: ChartStyle[] = ['north', 'south'];
+	const id = $props.id();
+
+	const allowed = (s: ChartStyle) => !(locked && s === 'north');
+
+	// Arrow keys move between the pills, as in any tab list; a locked pill is skipped.
+	function onkey(e: KeyboardEvent) {
+		if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft' && e.key !== 'Home' && e.key !== 'End') return;
+		e.preventDefault();
+		const open = STYLES.filter(allowed);
+		const i = open.indexOf(style);
+		const next = e.key === 'Home' ? 0 : e.key === 'End' ? open.length - 1 : (i + (e.key === 'ArrowRight' ? 1 : -1) + open.length) % open.length;
+		style = open[next];
+		document.getElementById(`${id}-${open[next]}`)?.focus();
+	}
+</script>
+
+<div class="tabs" role="tablist" aria-label={m.vedic.style.label} tabindex="-1" onkeydown={onkey}>
+	{#each STYLES as key (key)}
+		<button
+			type="button" class="tab" class:on={style === key} id="{id}-{key}" role="tab"
+			aria-selected={style === key} disabled={!allowed(key)} tabindex={style === key ? 0 : -1} onclick={() => (style = key)}
+		>{m.vedic.style[key]}</button>
+	{/each}
+</div>
+
+<style>
+	/* The same segmented control as the home tabs: two equal halves, the chosen one outlined in gold. */
+	.tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 0.25rem; padding: 0.25rem; border: 1px solid var(--line); border-radius: 999px; }
+	.tabs:focus { outline: none; }
+	.tab { min-width: 0; min-height: 2.75rem; padding: 0 0.75rem; border: 1px solid transparent; border-radius: 999px; background: transparent; font: 500 0.875rem var(--sans); color: var(--dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+	.tab:hover:not(:disabled) { color: var(--ink); transform: none; }
+	.tab:focus-visible { outline: 2px solid var(--metal); outline-offset: 2px; }
+	.tab:disabled { opacity: 0.4; cursor: not-allowed; }
+	.tab.on { background: color-mix(in srgb, var(--metal) 16%, transparent); border-color: var(--metal); color: var(--ink); }
+</style>
