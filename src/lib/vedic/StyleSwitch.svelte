@@ -9,13 +9,15 @@
 	const id = $props.id();
 
 	const allowed = (s: ChartStyle) => !(locked && s === 'north');
+	/** What the pills show: a locked chart is South whatever was chosen, and the choice itself is left alone. */
+	const shown = $derived<ChartStyle>(locked ? 'south' : style);
 
 	// Arrow keys move between the pills, as in any tab list; a locked pill is skipped.
 	function onkey(e: KeyboardEvent) {
 		if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft' && e.key !== 'Home' && e.key !== 'End') return;
 		e.preventDefault();
 		const open = STYLES.filter(allowed);
-		const i = open.indexOf(style);
+		const i = open.indexOf(shown);
 		const next = e.key === 'Home' ? 0 : e.key === 'End' ? open.length - 1 : (i + (e.key === 'ArrowRight' ? 1 : -1) + open.length) % open.length;
 		style = open[next];
 		document.getElementById(`${id}-${open[next]}`)?.focus();
@@ -25,8 +27,8 @@
 <div class="tabs" role="tablist" aria-label={m.vedic.style.label} tabindex="-1" onkeydown={onkey}>
 	{#each STYLES as key (key)}
 		<button
-			type="button" class="tab" class:on={style === key} id="{id}-{key}" role="tab"
-			aria-selected={style === key} disabled={!allowed(key)} tabindex={style === key ? 0 : -1} onclick={() => (style = key)}
+			type="button" class="tab" class:on={shown === key} id="{id}-{key}" role="tab"
+			aria-selected={shown === key} disabled={!allowed(key)} tabindex={shown === key ? 0 : -1} onclick={() => (style = key)}
 		>{m.vedic.style[key]}</button>
 	{/each}
 </div>

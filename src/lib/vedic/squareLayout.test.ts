@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { GRAHA_ORDER, type GrahaId, type VedicChart, type VedicPoint } from './types';
-import { NORTH_HOUSES, SOUTH_CELLS, firstSignOf, labelRows, occupants } from './squareLayout';
+import { NORTH_HOUSES, SOUTH_CELLS, blockSize, firstSignOf, labelRows, occupants } from './squareLayout';
 
 function inside([x, y]: [number, number], poly: [number, number][]) {
 	let on = false;
@@ -98,18 +98,49 @@ describe('firstSignOf', () => {
 });
 
 describe('labelRows', () => {
-	it('keeps up to nine labels inside a corner triangle', () => {
-		for (let n = 1; n <= 9; n++) {
-			const { perRow, fontSize } = labelRows(n, true);
-			expect(Math.ceil(n / perRow) * fontSize * 1.15).toBeLessThanOrEqual(44);
-			expect(perRow * fontSize * 1.9).toBeLessThanOrEqual(50);
-		}
-	});
-	it('follows the stated steps', () => {
-		expect(labelRows(4, true)).toEqual({ perRow: 2, fontSize: 13 });
-		expect(labelRows(5, true)).toEqual({ perRow: 2, fontSize: 11 });
-		expect(labelRows(7, true)).toEqual({ perRow: 3, fontSize: 8 });
+	it('follows the steps', () => {
+		expect(labelRows(1, true)).toEqual({ perRow: 2, fontSize: 13 });
+		expect(labelRows(4, true)).toEqual({ perRow: 2, fontSize: 11 });
+		expect(labelRows(6, true)).toEqual({ perRow: 2, fontSize: 10 });
+		expect(labelRows(9, true)).toEqual({ perRow: 3, fontSize: 6.5 });
 		expect(labelRows(6, false)).toEqual({ perRow: 3, fontSize: 13 });
 		expect(labelRows(7, false)).toEqual({ perRow: 3, fontSize: 11 });
+	});
+});
+
+const marked = (n: number) => Array.from({ length: n }, () => ({ uncertain: true, retrograde: true }));
+
+/** The labels' rectangle must sit inside the house and leave the sign number alone. */
+function fits(house: number, count: number) {
+	const h = NORTH_HOUSES[house - 1];
+	const { width, height } = blockSize(marked(count), h.corner);
+	const [cx, cy] = h.centre;
+	const corners: [number, number][] = [
+		[cx - width / 2, cy - height / 2], [cx + width / 2, cy - height / 2],
+		[cx + width / 2, cy + height / 2], [cx - width / 2, cy + height / 2]
+	];
+	const [nx, ny] = h.number;
+	const hitsNumber = Math.abs(nx - cx) < width / 2 + 6 && Math.abs(ny - cy) < height / 2 + 5;
+	return { inside: corners.every((c) => inside(c, h.poly)), hitsNumber };
+}
+
+describe('blockSize', () => {
+	it('keeps labels with both marks inside every corner triangle, clear of the sign number', () => {
+		for (const house of [2, 3, 5, 6, 8, 9, 11, 12]) {
+			for (let n = 1; n <= 10; n++) {
+				expect(fits(house, n), `house ${house}, ${n} labels`).toEqual({ inside: true, hitsNumber: false });
+			}
+		}
+	});
+	it('keeps labels with both marks inside every diamond, clear of the sign number', () => {
+		for (const house of [1, 4, 7, 10]) {
+			for (let n = 1; n <= 10; n++) {
+				expect(fits(house, n), `house ${house}, ${n} labels`).toEqual({ inside: true, hitsNumber: false });
+			}
+		}
+	});
+	it('grows with marks', () => {
+		const plain = blockSize([{ uncertain: false, retrograde: false }], true).width;
+		expect(blockSize(marked(1), true).width).toBeGreaterThan(plain);
 	});
 });

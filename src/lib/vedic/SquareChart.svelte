@@ -2,7 +2,7 @@
 	import { i18n } from '$lib/i18n/locale.svelte';
 	import { elementOf } from '$lib/astro/glyphs';
 	import type { ChartStyle, Division } from './chartStyle';
-	import { NORTH_HOUSES, SOUTH_CELLS, firstSignOf, labelRows, occupants, type Occupant } from './squareLayout';
+	import { LABEL_GAP, LINE_STEP, MARK_R_SCALE, MARK_RAISE, NORTH_HOUSES, SOUTH_CELLS, firstSignOf, labelRows, occupants, type Occupant } from './squareLayout';
 	import type { VedicChart } from './types';
 
 	/** The square chart. `chart` null draws the empty frame. North needs a first house; without one the South drawing is used. */
@@ -18,19 +18,19 @@
 	/** One text line per row of labels. Retrograde is a small raised R, uncertain a "?"; the dy of the next label puts the line level again. */
 	function rows(labels: Occupant[], corner: boolean) {
 		const { perRow, fontSize } = labelRows(labels.length, corner);
-		const gap = fontSize * 0.6;
+		const gap = fontSize * LABEL_GAP;
 		const lines: Seg[][] = [];
 		for (let i = 0; i < labels.length; i += perRow) {
 			const line: Seg[] = [];
 			let raised = false;
 			labels.slice(i, i + perRow).forEach((l, k) => {
-				line.push({ text: msg.vedic.abbr[l.id] + (l.uncertain ? '?' : ''), cls: l.id === 'lagna' ? 'asc' : 'pl', dx: k === 0 ? 0 : gap, dy: raised ? fontSize * 0.4 : 0, size: null });
+				line.push({ text: msg.vedic.abbr[l.id] + (l.uncertain ? '?' : ''), cls: l.id === 'lagna' ? 'asc' : 'pl', dx: k === 0 ? 0 : gap, dy: raised ? fontSize * MARK_RAISE : 0, size: null });
 				raised = l.retrograde;
-				if (raised) line.push({ text: 'R', cls: l.id === 'lagna' ? 'asc' : 'pl', dx: 0, dy: -fontSize * 0.4, size: fontSize * 0.65 });
+				if (raised) line.push({ text: 'R', cls: l.id === 'lagna' ? 'asc' : 'pl', dx: 0, dy: -fontSize * MARK_RAISE, size: fontSize * MARK_R_SCALE });
 			});
 			lines.push(line);
 		}
-		return { lines, fontSize, step: fontSize * 1.15 };
+		return { lines, fontSize, step: fontSize * LINE_STEP };
 	}
 
 	function fullName(o: Occupant) {
