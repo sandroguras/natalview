@@ -1,6 +1,6 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { buildChart } from '$lib/astro/chart';
-import { initEphemeris } from '$lib/astro/ephemeris';
+import { bodyPosition, initEphemeris } from '$lib/astro/ephemeris';
 import { julianDayUT } from '$lib/astro/julian';
 import { findCrossAspects } from '$lib/astro/synastry';
 import { DEFAULT_SETTINGS } from '$lib/astro/types';
@@ -8,6 +8,9 @@ import { pairFixture } from '$lib/astro/__fixtures__/pair';
 import { FIX_DATE, FIX_META } from '$lib/i18n/__fixtures__/inputs';
 import { pairRequest, singleRequest } from '$lib/reading/payload';
 import type { ReadingRequest } from '$lib/reading/types';
+import { buildVedicChart } from '$lib/vedic/chart';
+import { DASHA_YEAR_DAYS } from '$lib/vedic/dasha';
+import { vedicRequest } from '$lib/vedic/vedicPayload';
 import { parseReadingRequest } from './validate';
 import { knownTime, unknownTime } from './vedicFixture';
 
@@ -131,5 +134,34 @@ describe('parseReadingRequest, Vedic', () => {
 		const r = wire(unknownTime(null));
 		r.chart.houseBase = 'moon';
 		expect(parseReadingRequest(r)).toBeNull();
+	});
+});
+
+describe('parseReadingRequest, Vedic requests built by the page', () => {
+	// Invented moments and a made-up place: never anyone's birth data.
+	const at = { lat: 38.72, lon: -9.13 };
+	const moonSign = (jd: number) => Math.floor(bodyPosition(jd, 'moon', 'sidereal-lahiri').lon / 30);
+	const unknownDay = (start: number) => buildVedicChart({ ...at, jdUT: start + 0.5, node: 'mean', day: { startJd: start, endJd: start + 1 } });
+
+	it('accepts a known-time chart at any moment of its life, and before or after it', () => {
+		for (const node of ['true', 'mean'] as const) {
+			const c = buildVedicChart({ ...at, jdUT: julianDayUT(1992, 6, 3, 14.5), node, day: null });
+			for (const years of [-1, 0, 0.5, 30, 119, 125]) {
+				const req = wire(vedicRequest(c, 'personality', 'en', c.birthJd + years * DASHA_YEAR_DAYS));
+				expect(parseReadingRequest(req), `${node} ${years}`).toEqual(req);
+			}
+		}
+	});
+
+	it('accepts an unknown-time chart whether the Moon stays in its sign or changes it', () => {
+		const seen = new Set<string>();
+		// Sixty invented days: the Moon both stays and changes sign, and planets cross nakshatra borders.
+		for (let start = julianDayUT(2001, 3, 1, 0), i = 0; i < 60; i++, start++) {
+			const c = unknownDay(start);
+			seen.add(String(moonSign(start) !== moonSign(start + 1)));
+			const req = wire(vedicRequest(c, 'love', 'ru', c.birthJd + 30 * DASHA_YEAR_DAYS));
+			expect(parseReadingRequest(req), `day ${i}`).toEqual(req);
+		}
+		expect([...seen].sort()).toEqual(['false', 'true']);
 	});
 });

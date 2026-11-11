@@ -4,7 +4,8 @@
 	import type { ExportMeta } from '$lib/export/aiText';
 	import { i18n } from '$lib/i18n/locale.svelte';
 	import { LOCALE_INFO } from '$lib/i18n/locales';
-	import type { ReadingTopic } from '$lib/reading/types';
+	import { READING_TOPICS, type ReadingTopic } from '$lib/reading/types';
+	import ReadingButton from '$lib/result/ReadingButton.svelte';
 	import type { ShareState } from '$lib/share/link';
 	import { dateEcho } from '$lib/time/dates';
 	import { copyText } from '$lib/ui/clipboard';
@@ -14,7 +15,7 @@
 
 	/**
 	 * The Vedic result beside the chart: who it is for when it came from a link, what an unknown birth time leaves
-	 * out, and the ways on (copy the link, edit the details, cast your own).
+	 * out, the reading, and the ways on (copy the link, edit the details, cast your own).
 	 */
 	let {
 		chart, meta, share, shared, topic = $bindable(), onedit, onnew
@@ -22,7 +23,7 @@
 		chart: VedicChart; meta: ExportMeta; share: ShareState;
 		/** Someone else's chart from a link: say so, and offer a way to cast your own. */
 		shared: boolean;
-		/** The reading focus, for the reading button that comes later. */
+		/** The reading focus, shared with the reading button under the table. */
 		topic: ReadingTopic;
 		onedit: () => void;
 		onnew: () => void;
@@ -55,6 +56,9 @@
 
 	{#if houseNote}<p class="note">{houseNote}</p>{/if}
 	{#if !chart.timeKnown}<p class="note">{m.vedic.unknown.noDasha}</p>{/if}
+
+	<!-- The reading works with or without a birth time: without one it rests on what holds all day. -->
+	<ReadingButton mode="single" topics={READING_TOPICS} bind:topic topicName={(t) => m.topics[t]} place="top" />
 
 	<button class="copy" onclick={copyLink}>
 		<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" /></svg>

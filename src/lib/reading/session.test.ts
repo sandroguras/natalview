@@ -9,6 +9,7 @@ const { julianDayUT } = await import('$lib/astro/julian');
 const { DEFAULT_SETTINGS } = await import('$lib/astro/types');
 const { FIX_DATE, FIX_META } = await import('$lib/i18n/__fixtures__/inputs');
 const { ReadingSession } = await import('./session.svelte');
+const { buildVedicChart } = await import('$lib/vedic/chart');
 import type { Chart } from '$lib/astro/types';
 import type { ReadingOutcome } from './client';
 import type { ReadingEvent, ReadingRequest, ReadingSection } from './types';
@@ -149,5 +150,27 @@ describe('ReadingSession', () => {
 		s.start('love', 'top');
 		expect(f.calls).toHaveLength(0);
 		expect(s.shown).toBeNull();
+	});
+});
+
+describe('ReadingSession, Vedic chart', () => {
+	// An invented moment and a made-up place.
+	const vedic = () => buildVedicChart({ jdUT: julianDayUT(1992, 6, 3, 14.5), lat: 38.72, lon: -9.13, node: 'mean', day: null });
+
+	it('sends a Vedic request with no date, and keeps readings for the same chart', () => {
+		const f = fakeFetcher();
+		const s = new ReadingSession(f.fetcher);
+		const c = vedic();
+		s.setSource({ mode: 'vedic', chart: c }, 'en');
+		expect(s.mode).toBe('vedic');
+		s.start('work', 'top');
+		expect(f.calls[0].req).toMatchObject({ mode: 'vedic', topic: 'work', locale: 'en' });
+		expect(JSON.stringify(f.calls[0].req)).not.toMatch(/\d{4}-\d{2}-\d{2}|jd|date|start|end/i);
+		expect(track).toHaveBeenCalledWith('reading_request', { topic: 'work', place: 'top', mode: 'vedic' });
+		s.setSource({ mode: 'vedic', chart: c }, 'en');
+		expect(s.has('work')).toBe(true);
+		s.setSource({ mode: 'vedic', chart: vedic() }, 'en');
+		expect(f.calls[0].signal.aborted).toBe(true);
+		expect(s.has('work')).toBe(false);
 	});
 });

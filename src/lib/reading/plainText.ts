@@ -1,14 +1,20 @@
 import { formatDegMin, formatOrb } from '$lib/astro/format';
 import { pairLabels, type PairLabels, type PairTopic } from '$lib/content/pair';
 import type { Messages } from '$lib/i18n';
+import { grahaName } from '$lib/vedic/names';
+import type { GrahaId, VedicPoint } from '$lib/vedic/types';
 import { resolveBasis, type BasisContext, type ResolvedBasis } from './basis';
 import type { Reading, ReadingTopic } from './types';
 
 /**
  * One basis item in words, in the visitor's language: "Sun square Moon, orb 3°20'" or "Sun in Gemini 12°34', house 10".
  * In a pair, each body carries its person's name (their Sun sign, as on the pair page): "Leo Mars opposite Gemini Moon".
+ * A Vedic item: "Moon in Scorpio, house 4, Anuradha pada 1", "Mars aspects Moon" or "Ketu / Moon period".
  */
 export function basisWords(b: ResolvedBasis, m: Messages, names?: Pick<PairLabels, 'a' | 'b'>): string {
+	if (b.kind === 'graha') return vedicPlacementWords(b.point, m);
+	if (b.kind === 'drishti') return m.vedic.basis.aspects(grahaName(b.from, m), grahaName(b.to, m));
+	if (b.kind === 'period') return m.vedic.basis.period(grahaName(b.maha, m), grahaName(b.antar, m));
 	const who = (o: 'A' | 'B' | null) => (o && names ? (o === 'A' ? names.a : names.b) : o);
 	if (b.kind === 'placement') {
 		const p = b.point;
@@ -18,6 +24,21 @@ export function basisWords(b: ResolvedBasis, m: Messages, names?: Pick<PairLabel
 	const a = `${b.aOwner ? `${who(b.aOwner)} ` : ''}${m.bodies[b.a]}`;
 	const other = `${b.bOwner ? `${who(b.bOwner)} ` : ''}${m.bodies[b.b]}`;
 	return `${a} ${m.aspects[b.type]} ${other}, ${m.reading.orb(formatOrb(b.orb))}`;
+}
+
+/** The name of a graha or the lagna, as the Vedic table says it. */
+export const vedicPointName = (p: VedicPoint, m: Messages) => (p.id === 'lagna' ? m.vedic.lagna : grahaName(p.id as GrahaId, m));
+
+/**
+ * "Moon in Scorpio, house 4, Anuradha pada 1". Without a birth time only what holds all day is said: no sign
+ * when it changes, no nakshatra when there are several, no pada when it changes. No degree, as in the chips.
+ */
+function vedicPlacementWords(p: VedicPoint, m: Messages): string {
+	const name = vedicPointName(p, m);
+	const parts = [p.signs.length === 1 ? m.table.inSign(name, m.signs[p.signs[0]]) : name];
+	if (p.house !== null) parts.push(m.reading.house(p.house));
+	if (p.nakshatras.length === 1) parts.push(`${m.vedic.nakshatras[p.nakshatras[0]]}${p.pada !== null ? ` ${m.vedic.table.pada(p.pada)}` : ''}`);
+	return parts.join(', ');
 }
 
 /** The reading as plain text, for Copy text and Save as .txt. Basis items the chart doesn't have are left out. */
@@ -35,5 +56,5 @@ export function readingText(r: Reading, ctx: BasisContext, title: string, m: Mes
 	return blocks.join('\n\n') + '\n';
 }
 
-export const readingFilename = (mode: 'single' | 'pair', topic: ReadingTopic | PairTopic) =>
-	mode === 'pair' ? `natal-pair-reading-${topic}.txt` : `natal-reading-${topic}.txt`;
+export const readingFilename = (mode: 'single' | 'pair' | 'vedic', topic: ReadingTopic | PairTopic) =>
+	mode === 'pair' ? `natal-pair-reading-${topic}.txt` : mode === 'vedic' ? `vedic-reading-${topic}.txt` : `natal-reading-${topic}.txt`;

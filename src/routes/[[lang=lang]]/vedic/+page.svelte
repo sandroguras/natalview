@@ -10,7 +10,11 @@
 	import type { BirthFormValue } from '$lib/form/types';
 	import { i18n } from '$lib/i18n/locale.svelte';
 	import { resolveSharedPlace } from '$lib/places/sharedPlace';
-	import type { ReadingTopic } from '$lib/reading/types';
+	import { ReadingSession, type AnyTopic } from '$lib/reading/session.svelte';
+	import { READING_TOPICS, type ReadingTopic } from '$lib/reading/types';
+	import { setReadingSession } from '$lib/reading/view';
+	import ReadingButton from '$lib/result/ReadingButton.svelte';
+	import ReadingView from '$lib/result/ReadingView.svelte';
 	import { onScreen } from '$lib/share/current.svelte';
 	import type { ShareState } from '$lib/share/link';
 	import Footer from '$lib/ui/Footer.svelte';
@@ -38,8 +42,11 @@
 	let shared = $state(false);
 	let style = $state<ChartStyle>('north');
 	let engineError = $state('');
-	/** The reading focus; the reading itself comes later. */
+	/** The reading focus, shared by the button in the panel and the one under the table. */
 	let topic = $state<ReadingTopic>('personality');
+	/** The readings written on this visit (in memory only), shared by both reading buttons and the reading view. */
+	const reading = new ReadingSession();
+	setReadingSession(reading);
 	/** Phones show the navamsa after the table, desktops under the birth chart. */
 	let phone = $state(false);
 	let reduced = false;
@@ -187,6 +194,17 @@
 		} catch {}
 	}
 
+	// Readings belong to the chart on screen: another one (or another language) drops them, and an unfinished one stops.
+	$effect(() => {
+		reading.setSource(chart ? { mode: 'vedic', chart } : null, i18n.locale);
+	});
+
+	/** A topic picked inside the reading view: the select follows, and that reading is shown (or written). */
+	function pickReading(t: AnyTopic) {
+		topic = t as ReadingTopic;
+		reading.start(t, 'view');
+	}
+
 	// Tell the language switcher what to take along: the chart on screen, or the form being filled in.
 	$effect(() => {
 		onScreen.mode = result ? 'chart' : 'form';
@@ -236,9 +254,16 @@
 		<div class="sec"><h2>{msg.headings.chartData}</h2></div>
 		<VedicTable chart={result.chart} />
 		{#if result.chart.timeKnown && phone}{@render navamsa(result.chart)}{/if}
+		<!-- The reading again, so someone who has read down to here can ask without scrolling back up. -->
+		<div class="next">
+			<div class="next-in">
+				<ReadingButton mode="single" topics={READING_TOPICS} bind:topic topicName={(t) => msg.topics[t]} place="bottom" />
+			</div>
+		</div>
 	</section>
 {/if}
 
+<ReadingView topics={READING_TOPICS} topicName={(t) => msg.topics[t as ReadingTopic]} onpick={pickReading} />
 <Footer />
 
 <style>
@@ -272,6 +297,9 @@
 	.data { width: 100%; max-width: 96.5rem; margin: 0.5rem auto 3rem; padding: 1.125rem 1.75rem 1.75rem; }
 	.sec { display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid var(--line); padding-top: 0.75rem; margin-bottom: 0.875rem; gap: 0.75rem; flex-wrap: wrap; }
 	.sec h2 { font: 400 1.625rem/1 var(--serif); margin: 0; }
+	/* Under the chart data: a hairline, then the reading in the panel's width (as on the home page). */
+	.next { margin-top: 1.75rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+	.next-in { max-width: 26rem; }
 	@media (max-width: 53.75em), (pointer: coarse) and (max-height: 32em) {
 		.hero { grid-template-columns: 1fr; padding: 0.375rem 1rem 0.875rem; gap: 0.75rem; min-height: 0; flex: none; }
 		.panel { padding: 1.375rem 1.125rem 1.25rem; }
