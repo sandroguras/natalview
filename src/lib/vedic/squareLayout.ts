@@ -133,3 +133,70 @@ export function blockSize(labels: { uncertain: boolean; retrograde: boolean }[],
 	}
 	return { width: widest * fontSize, height: Math.ceil(labels.length / perRow) * fontSize * LINE_STEP };
 }
+
+/** Which window of the build inks a line: the long lines first, the diamond (North) or the short lines (South) after. */
+export type TracePhase = 'lines' | 'ink' | 'short';
+
+/**
+ * One line of a chart as the laser draws it: a polyline from where the tip starts to where it stops. The resting
+ * drawing is built from the same data (`pathOf`), so drawing and animation cannot drift apart.
+ */
+export interface Trace {
+	points: [number, number][];
+	phase: TracePhase;
+	/** Part of the inner diamond, which turns into place while it is inked. */
+	turns: boolean;
+}
+
+/**
+ * North: the four half-diagonals from the corners to the centre, then the diamond, inked by two tips from its top
+ * vertex, one each way round, meeting at the bottom one.
+ */
+export const NORTH_TRACES: Trace[] = [
+	{ points: [[0, 0], [150, 150]], phase: 'lines', turns: false },
+	{ points: [[300, 0], [150, 150]], phase: 'lines', turns: false },
+	{ points: [[300, 300], [150, 150]], phase: 'lines', turns: false },
+	{ points: [[0, 300], [150, 150]], phase: 'lines', turns: false },
+	{ points: [[150, 0], [0, 150], [150, 300]], phase: 'ink', turns: true },
+	{ points: [[150, 0], [300, 150], [150, 300]], phase: 'ink', turns: true }
+];
+
+/** South: the two long lines each way across the grid, then the four short ones from the frame inward. */
+export const SOUTH_TRACES: Trace[] = [
+	{ points: [[75, 0], [75, 300]], phase: 'lines', turns: false },
+	{ points: [[225, 0], [225, 300]], phase: 'lines', turns: false },
+	{ points: [[0, 75], [300, 75]], phase: 'lines', turns: false },
+	{ points: [[0, 225], [300, 225]], phase: 'lines', turns: false },
+	{ points: [[150, 0], [150, 75]], phase: 'short', turns: false },
+	{ points: [[150, 300], [150, 225]], phase: 'short', turns: false },
+	{ points: [[0, 150], [75, 150]], phase: 'short', turns: false },
+	{ points: [[300, 150], [225, 150]], phase: 'short', turns: false }
+];
+
+/** The laser's sweep along the frame (nothing is redrawn, only a glow left behind): both ways from the top middle to the bottom middle. */
+export const FRAME_SWEEP: [number, number][][] = [
+	[[150, 0], [0, 0], [0, 300], [150, 300]],
+	[[150, 0], [300, 0], [300, 300], [150, 300]]
+];
+
+const sameXY = (a: [number, number], b: [number, number]) => a[0] === b[0] && a[1] === b[1];
+
+/** One polyline as SVG path data. */
+export const polylinePath = (points: [number, number][]) => points.map(([x, y], i) => `${i ? 'L' : 'M'}${x} ${y}`).join('');
+
+/**
+ * The resting drawing of a set of traces as one path. Two traces in a row that leave the same point and meet at the
+ * same point (the diamond's two halves) become one closed shape, so its corners join as they always did.
+ */
+export function pathOf(traces: Trace[]): string {
+	let d = '';
+	for (let i = 0; i < traces.length; i++) {
+		const a = traces[i].points;
+		const b = traces[i + 1]?.points;
+		if (b && sameXY(a[0], b[0]) && sameXY(a[a.length - 1], b[b.length - 1])) {
+			d += polylinePath([...a, ...b.slice(1, -1).reverse()]) + 'Z';
+			i++;
+		} else d += polylinePath(a);
+	}
+	return d;
+}
