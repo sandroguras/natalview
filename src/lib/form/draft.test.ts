@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { DEFAULT_SETTINGS } from '$lib/astro/types';
-import { markOwnChart, saveDraft, saveHomeDraft, takeDraft, takeHomeDraft, takeOwnChart } from './draft';
+import { markBuilt, markOwnChart, saveDraft, saveHomeDraft, takeDraft, takeHomeDraft, takeOwnChart, wasBuilt } from './draft';
 import type { BirthFormValue } from './types';
 
 const memory = () => {
@@ -78,5 +78,34 @@ describe('own chart across the Western and Vedic pages', () => {
 		const blocked = { getItem: () => { throw new Error('blocked'); }, setItem: () => { throw new Error('blocked'); }, removeItem: () => { throw new Error('blocked'); } };
 		expect(() => markOwnChart('abc123', blocked)).not.toThrow();
 		expect(takeOwnChart('#abc123', blocked)).toBe(false);
+	});
+});
+
+describe('charts already built on a page in this tab', () => {
+	it('remembers a chart per page', () => {
+		const s = memory();
+		expect(wasBuilt('home', form, s)).toBe(false);
+		markBuilt('home', form, s);
+		expect(wasBuilt('home', form, s)).toBe(true);
+		expect(wasBuilt('vedic', form, s)).toBe(false);
+	});
+	it('tells a different birth or different settings apart', () => {
+		const s = memory();
+		markBuilt('home', form, s);
+		expect(wasBuilt('home', { ...form, time: '09:16' }, s)).toBe(false);
+		expect(wasBuilt('home', { ...form, settings: { ...form.settings, zodiac: 'sidereal-lahiri' } }, s)).toBe(false);
+	});
+	it('keeps only the latest charts, and survives blocked or broken storage', () => {
+		const s = memory();
+		for (let i = 0; i < 40; i++) markBuilt('home', { ...form, date: `1990-01-${String(i % 28 + 1).padStart(2, '0')}`, time: String(i) }, s);
+		expect(wasBuilt('home', { ...form, date: '1990-01-01', time: '0' }, s)).toBe(false);
+		expect(wasBuilt('home', { ...form, date: '1990-01-12', time: '39' }, s)).toBe(true);
+		s.setItem('natal-built', '{not json');
+		expect(wasBuilt('home', form, s)).toBe(false);
+		markBuilt('home', form, s);
+		expect(wasBuilt('home', form, s)).toBe(true);
+		const blocked = { getItem: () => { throw new Error('blocked'); }, setItem: () => { throw new Error('blocked'); }, removeItem: () => { throw new Error('blocked'); } };
+		expect(() => markBuilt('home', form, blocked)).not.toThrow();
+		expect(wasBuilt('home', form, blocked)).toBe(false);
 	});
 });

@@ -29,7 +29,7 @@
 	import Wheel from '$lib/wheel/Wheel.svelte';
 	import { i18n } from '$lib/i18n/locale.svelte';
 	import { onScreen } from '$lib/share/current.svelte';
-	import { saveDraft, takeDraft, takeHomeDraft, takeOwnLink } from '$lib/form/draft';
+	import { markBuiltHere, saveDraft, takeDraft, takeHomeDraft, takeOwnLink, wasBuiltHere } from '$lib/form/draft';
 	import HomeTabs from '$lib/form/HomeTabs.svelte';
 	import PersonLine from '$lib/form/PersonLine.svelte';
 	import { chipLabels, formSunSign, isTabHash, pairStepFor, precheckPair, TAB_HASH, type HomeTab, type PairStep } from '$lib/form/homeTabs';
@@ -77,6 +77,8 @@
 	 * table still builds when it scrolls into view, as the pair's person tables do.
 	 */
 	let instant = $state(false);
+	/** The chart appears finished, without its build or the panel's fade-in: a link, or a chart already built here. */
+	let quiet = $state(false);
 
 	// Compatibility: the second person's form, then the pair. The first chart stays `chart`, `meta`, `share`.
 	const blankForm = (settings = DEFAULT_SETTINGS): BirthFormValue => ({ date: '', time: '12:00', place: null, settings: { ...settings } });
@@ -192,7 +194,8 @@
 				return;
 			}
 			form = { date: short.date, time: short.time, settings: short.settings, offsetOverrideMinutes: short.offsetMinutes, place };
-			if (own) return cast();
+			// Back from the Vedic page with a chart this page has already built: shown finished, not built again.
+			if (own) return cast({ still: wasBuiltHere('home', form) });
 			track('open_shared');
 			cast({ instant: true });
 			return;
@@ -243,7 +246,7 @@
 	 * from the Compatibility tab, the second right after in the same update (so the single result never shows in
 	 * between); no `cast` event (that counts people who cast their own chart).
 	 */
-	async function cast(opts: { instant?: boolean; pairWith?: BirthFormValue } = {}) {
+	async function cast(opts: { instant?: boolean; still?: boolean; pairWith?: BirthFormValue } = {}) {
 		// castForm builds the chart synchronously, so the ephemeris loads first.
 		try {
 			await initEphemeris();
@@ -268,6 +271,7 @@
 		mismatch = false;
 		tableSeen = false;
 		instant = !!opts.instant;
+		quiet = instant || !!opts.still;
 		// A chart cast from the form is the visitor's own: the address must stop pointing at a shared one,
 		// or a reload would bring that back.
 		if (!instant && location.hash) history.replaceState(null, '', location.pathname + location.search);
@@ -307,7 +311,8 @@
 		// so a wheel scrolled flush to the top was clipped by the notch; the header above it keeps that room.
 		if (isPhoneLayout() && !instant && !opts.pairWith) window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
 		const total = totalDuration(chart.points.length, chart.aspects.length);
-		if (reduced || instant || opts.pairWith) {
+		if (!opts.pairWith) markBuiltHere('home', $state.snapshot(form));
+		if (reduced || quiet || opts.pairWith) {
 			finish();
 			return;
 		}
@@ -581,7 +586,7 @@
 					onchange={() => startPair('top')} onback={() => backToOne('back')} onnew={startOwn} onexpand={pinPanel}
 				/>
 			{:else}
-				<ResultPanel {chart} {meta} {share} {mismatch} bind:topic still={instant} shared={instant} onedit={edit} onnew={startOwn} onexpand={pinPanel} onsettle={finish} onpair={() => startPair('top')} />
+				<ResultPanel {chart} {meta} {share} {mismatch} bind:topic still={quiet} shared={instant} onedit={edit} onnew={startOwn} onexpand={pinPanel} onsettle={finish} onpair={() => startPair('top')} />
 			{/if}
 		{:else}
 			<HomeTabs bind:tab={homeTab} onpick={pickTab} onleave={leaveHome} />

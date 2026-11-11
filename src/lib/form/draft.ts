@@ -101,3 +101,55 @@ export function takeOwnLink(): boolean {
 		return false;
 	}
 }
+
+const BUILT_KEY = 'natal-built';
+const BUILT_KEEP = 30;
+
+/** One chart on one page: the birth and the settings that change the drawing. */
+const builtId = (page: 'home' | 'vedic', f: BirthFormValue) =>
+	JSON.stringify([page, f.date, f.time, f.place?.lat, f.place?.lon, f.offsetOverrideMinutes ?? null, f.settings]);
+
+function builtList(storage: Storage): string[] {
+	try {
+		const list = JSON.parse(storage.getItem(BUILT_KEY) ?? '[]');
+		return Array.isArray(list) ? list.filter((x) => typeof x === 'string') : [];
+	} catch {
+		return [];
+	}
+}
+
+/**
+ * The chart has been built on this page in this tab: going back to it from the other page shows it finished
+ * instead of playing the build again. Only the latest few are kept.
+ */
+export function markBuilt(page: 'home' | 'vedic', f: BirthFormValue, storage: Storage): void {
+	const id = builtId(page, f);
+	try {
+		const list = builtList(storage).filter((x) => x !== id);
+		list.push(id);
+		storage.setItem(BUILT_KEY, JSON.stringify(list.slice(-BUILT_KEEP)));
+	} catch {
+		// No storage: the build simply plays again next time.
+	}
+}
+
+/** Whether this chart was already built on this page in this tab. */
+export function wasBuilt(page: 'home' | 'vedic', f: BirthFormValue, storage: Storage): boolean {
+	return builtList(storage).includes(builtId(page, f));
+}
+
+/** In the browser: markBuilt in this tab's storage (sessionStorage itself can throw). */
+export function markBuiltHere(page: 'home' | 'vedic', f: BirthFormValue): void {
+	try {
+		markBuilt(page, f, sessionStorage);
+	} catch {}
+}
+
+/** In the browser: wasBuilt in this tab's storage. */
+export function wasBuiltHere(page: 'home' | 'vedic', f: BirthFormValue): boolean {
+	try {
+		return wasBuilt(page, f, sessionStorage);
+	} catch {
+		return false;
+	}
+}

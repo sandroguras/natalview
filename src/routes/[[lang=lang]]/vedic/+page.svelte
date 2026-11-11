@@ -7,7 +7,7 @@
 	import { DEFAULT_SETTINGS } from '$lib/astro/types';
 	import type { ExportMeta } from '$lib/export/aiText';
 	import BirthForm from '$lib/form/BirthForm.svelte';
-	import { saveDraft, takeDraft, takeOwnLink } from '$lib/form/draft';
+	import { markBuiltHere, saveDraft, takeDraft, takeOwnLink, wasBuiltHere } from '$lib/form/draft';
 	import HomeTabs from '$lib/form/HomeTabs.svelte';
 	import type { BirthFormValue } from '$lib/form/types';
 	import { i18n } from '$lib/i18n/locale.svelte';
@@ -48,6 +48,8 @@
 	let showResult = $state(false);
 	/** Someone else's chart, opened from a link. */
 	let shared = $state(false);
+	/** The charts appear finished, without their build or the panel's fade-in: a link, or a chart already built here. */
+	let quiet = $state(false);
 	let style = $state<ChartStyle>('north');
 	let engineError = $state('');
 	/** The reading focus, shared by the button in the panel and the one under the table. */
@@ -69,6 +71,10 @@
 	/** Before the navamsa scrolls into view its clock sits below 0: it waits in pencil, then builds on its own. */
 	const D9_UNSEEN = -1;
 	let d9T = $state(D9_UNSEEN);
+	/** The panel's height and the window's, for its sticky top on two columns. */
+	let panelH = $state(0);
+	let innerH = $state(0);
+	const STICKY_GAP = 16;
 	let d9Raf = 0;
 	let d9El = $state<HTMLElement | null>(null);
 	/** The cross-fade between the North and South drawings (the home page's between two wheels); none with reduced motion. */
@@ -189,13 +195,14 @@
 			date: link.date, time: link.time, place, offsetOverrideMinutes: link.offsetMinutes,
 			settings: { ...form.settings, node: link.settings.node }
 		};
-		if (own) return cast();
+		// Back from the Western page with a chart this page has already built: shown finished, not built again.
+		if (own) return cast({ still: wasBuiltHere('vedic', form) });
 		track('open_shared', { mode: 'vedic' });
 		await cast({ fromLink: true });
 	}
 
 	/** `fromLink`: a chart from the address, marked as shared. A chart cast from the form is the visitor's own. */
-	async function cast(opts: { fromLink?: boolean } = {}) {
+	async function cast(opts: { fromLink?: boolean; still?: boolean } = {}) {
 		const id = ++seq;
 		// castVedic works synchronously, so the ephemeris loads first.
 		try {
@@ -225,6 +232,7 @@
 			return;
 		}
 		shared = !!opts.fromLink;
+		quiet = shared || !!opts.still;
 		// The address must stop pointing at a shared chart, or a reload would bring that one back.
 		if (!shared && location.hash) history.replaceState(null, '', location.pathname + location.search);
 		chart = r.chart;
@@ -234,8 +242,10 @@
 		track('cast', { mode: 'vedic', node: r.chart.node });
 		// Phones: back to the very top (the header keeps the chart clear of the notch), as on the home page.
 		if (isPhoneLayout() && !shared) window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
-		// A chart from a link, or reduced motion: both charts complete at once (the table still builds when seen).
-		if (reduced || shared) {
+		markBuiltHere('vedic', $state.snapshot(form));
+		// A chart from a link, one already built here, or reduced motion: both charts complete at once (the table
+		// still builds when seen).
+		if (reduced || quiet) {
 			d9T = Infinity;
 			finish();
 			return;
@@ -409,6 +419,8 @@
 
 <SiteHeader page="vedic" />
 
+<svelte:window bind:innerHeight={innerH} />
+
 <section class="hero" class:result={!!result}>
 	<div class="stage">
 		<!-- The chart, its switch and its heading on one dark backdrop, so the moving sky never shows through. -->
@@ -429,10 +441,12 @@
 		</div>
 		{#if result?.chart.timeKnown && !phone}{@render navamsa(result.chart)}{/if}
 	</div>
-	<div class="panel">
+	<!-- On two columns the panel follows the visitor down past the birth chart to the navamsa (sticky); a panel
+	     taller than the window scrolls until its bottom shows, then stays (the negative top). -->
+	<div class="panel" bind:offsetHeight={panelH} style:top={result ? `${Math.min(STICKY_GAP, innerH - panelH - STICKY_GAP)}px` : null}>
 		{#if engineError}<p class="err">{engineError}</p>{/if}
 		{#if result}
-			<VedicPanel chart={result.chart} meta={result.meta} share={result.share} style={shownStyle} {shared} {westernHref} {nowJd} still={shared} bind:topic onedit={edit} onnew={startOwn} onsettle={finish} />
+			<VedicPanel chart={result.chart} meta={result.meta} share={result.share} style={shownStyle} {shared} {westernHref} {nowJd} still={quiet} bind:topic onedit={edit} onnew={startOwn} onsettle={finish} />
 		{:else}
 			<HomeTabs page="vedic" onleave={leave} />
 			<h1>{msg.vedic.titleBefore}<br /><i>{msg.vedic.titleAccent}</i></h1>
@@ -480,6 +494,8 @@
 	:global(body:not(:has(.data))) .hero { min-height: 0; }
 	/* With the navamsa under the birth chart the column is taller than the window: both columns start at the top. */
 	.hero.result { align-items: start; }
+	/* Two columns: the panel stays in view while the chart column (birth chart, then navamsa) scrolls past. */
+	.hero.result .panel { position: sticky; }
 	.stage { position: relative; display: flex; flex-direction: column; align-items: center; }
 	/*
 	 * The wheel's backdrop in square form: the page colour, a faint glow in the middle, and a feathered edge that
@@ -538,6 +554,8 @@
 	@media (max-width: 53.75em), (pointer: coarse) and (max-height: 32em) {
 		.hero { grid-template-columns: 1fr; padding: 0.375rem 1rem 0.875rem; gap: 0.75rem; min-height: 0; flex: none; }
 		.panel { padding: 1.375rem 1.125rem 1.25rem; }
+		/* One column: the panel sits under the chart and scrolls with the page. */
+		.hero.result .panel { position: static; }
 		.data { width: auto; margin: 0.25rem 0.5rem 2.25rem; padding: 0.875rem 0.75rem 1.25rem; }
 		/* After the table, a hairline as between the plate's other parts. */
 		.d9 { margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
