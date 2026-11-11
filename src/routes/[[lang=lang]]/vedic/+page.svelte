@@ -1,5 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import { cubicInOut } from 'svelte/easing';
+	import { fade } from 'svelte/transition';
 	import { track } from '$lib/analytics';
 	import { initEphemeris } from '$lib/astro/ephemeris';
 	import { DEFAULT_SETTINGS } from '$lib/astro/types';
@@ -31,6 +33,7 @@
 	import type { VedicChart } from '$lib/vedic/types';
 	import VedicPanel from '$lib/vedic/VedicPanel.svelte';
 	import VedicTable from '$lib/vedic/VedicTable.svelte';
+	import { SQUARE_TIMELINE, squareTotal } from '$lib/vedic/squareTimeline';
 	import { readVedicHash, vedicFragment } from '$lib/vedic/vedicLink';
 
 	const msg = $derived(i18n.m);
@@ -59,6 +62,20 @@
 	 */
 	let nowJd = $state<number | null>(null);
 	let reduced = false;
+	/** The birth chart's build: ms since the cast, Infinity when complete (the home page's wheel clock). */
+	let t = $state(0);
+	let raf = 0;
+	/** Before the navamsa scrolls into view its clock sits below 0: it waits in pencil, then builds on its own. */
+	const D9_UNSEEN = -1;
+	let d9T = $state(D9_UNSEEN);
+	let d9Raf = 0;
+	let d9El = $state<HTMLElement | null>(null);
+	/** The cross-fade between the North and South drawings (the home page's between two wheels); none with reduced motion. */
+	let swap = $state({ duration: 320, easing: cubicInOut });
+	/** Only a style picked on the switch cross-fades; a cast, or the stored style read on load, shows at once. */
+	let fadeStyle = $state(false);
+	const NO_FADE = { duration: 0 };
+	const styleFade = $derived(fadeStyle ? swap : NO_FADE);
 	/**
 	 * Which link lookup or cast is the latest. Both wait (place shard, ephemeris), so an older one can finish
 	 * after a newer one; it then returns without touching anything.
@@ -86,6 +103,11 @@
 	function pickStyle(next: ChartStyle) {
 		// A locked switch shows South without it being the visitor's choice; the stored choice stays as it was.
 		if (southOnly || next === style) return;
+		// A switch during the build shows the other drawing complete: the build is not replayed in it. A navamsa
+		// still waiting to be seen keeps waiting, and builds in the new style.
+		if (t !== Infinity) finish();
+		if (d9T !== Infinity && d9T !== D9_UNSEEN) finishD9();
+		fadeStyle = true;
 		style = next;
 		saveStyle(next, styleStorage());
 		track('vedic_style', { style: next });
@@ -93,6 +115,7 @@
 
 	onMount(() => {
 		reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+		if (reduced) swap = { duration: 0, easing: cubicInOut };
 		const mq = matchMedia(PHONE_LAYOUT);
 		const onLayout = () => (phone = mq.matches);
 		onLayout();
@@ -104,6 +127,7 @@
 		else takeFormDraft();
 		window.addEventListener('hashchange', onHash);
 		return () => {
+			stopClocks();
 			mq.removeEventListener('change', onLayout);
 			window.removeEventListener('hashchange', onHash);
 		};
@@ -164,6 +188,8 @@
 		// A failed calculation still clears the previous chart: the form comes back with the message.
 		chart = null;
 		showResult = false;
+		stopClocks();
+		fadeStyle = false;
 		if (r.kind === 'calculation') {
 			engineError = msg.errors.calculation;
 			return;
@@ -178,10 +204,76 @@
 		track('cast', { mode: 'vedic', node: r.chart.node });
 		// Phones: back to the very top (the header keeps the chart clear of the notch), as on the home page.
 		if (isPhoneLayout() && !shared) window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+		// A chart from a link, or reduced motion: both charts complete at once (the table still builds when seen).
+		if (reduced || shared) {
+			d9T = Infinity;
+			finish();
+			return;
+		}
+		d9T = D9_UNSEEN;
+		const total = squareTotal();
+		const start = performance.now();
+		const step = (now: number) => {
+			t = now - start;
+			if (t < total) raf = requestAnimationFrame(step);
+			else finish();
+		};
+		t = 0;
+		raf = requestAnimationFrame(step);
+	}
+
+	/** Ends the birth chart's build: a click or a key on the chart, a style switch. */
+	function finish() {
+		cancelAnimationFrame(raf);
+		t = Infinity;
+	}
+
+	// The navamsa builds when it scrolls into view (the table's margin), so its build is never missed.
+	const d9Waiting = $derived(!!result?.chart.timeKnown && d9T === D9_UNSEEN);
+	$effect(() => {
+		if (!d9El || !d9Waiting) return;
+		const io = new IntersectionObserver(
+			(entries) => {
+				if (entries.some((e) => e.isIntersecting)) startD9();
+			},
+			{ rootMargin: '0px 0px -25% 0px' }
+		);
+		io.observe(d9El);
+		return () => io.disconnect();
+	});
+
+	/** The navamsa's build: the birth chart's timeline at a quicker pace, without the turn into place. */
+	function startD9() {
+		cancelAnimationFrame(d9Raf);
+		if (reduced) {
+			d9T = Infinity;
+			return;
+		}
+		const total = squareTotal(SQUARE_TIMELINE.D9_SCALE);
+		const start = performance.now();
+		const step = (now: number) => {
+			d9T = now - start;
+			if (d9T < total) d9Raf = requestAnimationFrame(step);
+			else d9T = Infinity;
+		};
+		d9T = 0;
+		d9Raf = requestAnimationFrame(step);
+	}
+
+	function finishD9() {
+		cancelAnimationFrame(d9Raf);
+		d9T = Infinity;
+	}
+
+	/** Every running build stops: a new chart, the form again, leaving the page. */
+	function stopClocks() {
+		cancelAnimationFrame(raf);
+		cancelAnimationFrame(d9Raf);
 	}
 
 	/** Back to the form with everything as it was typed. */
 	function edit() {
+		stopClocks();
 		engineError = '';
 		showResult = false;
 	}
@@ -190,6 +282,7 @@
 	function startOwn() {
 		// A link still loading must not fill the blank form afterwards.
 		seq++;
+		stopClocks();
 		if (location.hash) history.replaceState(null, '', location.pathname + location.search);
 		form = blankForm();
 		chart = null;
@@ -230,11 +323,15 @@
 </script>
 
 {#snippet navamsa(c: VedicChart)}
-	<section class="d9" aria-labelledby="d9-title">
+	<section class="d9" aria-labelledby="d9-title" bind:this={d9El}>
 		<div class="chart-card">
 			<h2 id="d9-title">{msg.vedic.d9}</h2>
 			<p class="d9-note">{msg.vedic.d9Note}</p>
-			<div class="square"><SquareChart chart={c} style={shownStyle} division="d9" /></div>
+			<div class="square">
+				{#key shownStyle}
+					<div class="layer" in:fade={styleFade} out:fade={styleFade}><SquareChart chart={c} style={shownStyle} division="d9" t={d9T} onskip={finishD9} /></div>
+				{/key}
+			</div>
 		</div>
 	</section>
 {/snippet}
@@ -252,7 +349,12 @@
 				</div>
 				{#if result.chart.timeKnown}<h2 class="d1">{msg.vedic.d1}</h2>{/if}
 			{/if}
-			<div class="square"><SquareChart chart={result?.chart ?? null} style={shownStyle} /></div>
+			<!-- A style switch cross-fades the two drawings in one cell, so the page does not jump. -->
+			<div class="square">
+				{#key shownStyle}
+					<div class="layer" in:fade={styleFade} out:fade={styleFade}><SquareChart chart={result?.chart ?? null} style={shownStyle} {t} onskip={finish} idle /></div>
+				{/key}
+			</div>
 		</div>
 		{#if result?.chart.timeKnown && !phone}{@render navamsa(result.chart)}{/if}
 	</div>
@@ -302,7 +404,8 @@
 	 * fades into the sky. The card holds the heading and the switch too, so none of them sits on the bare sky.
 	 */
 	.chart-card { width: 100%; max-width: min(72svh, 40rem); display: flex; flex-direction: column; align-items: center; background: var(--bg); border-radius: 0.75rem; box-shadow: 0 0 2rem 0.75rem var(--bg); padding-top: 0.5rem; }
-	.square { width: 100%; max-width: min(72svh, 40rem); background: radial-gradient(circle closest-side, var(--glow), transparent 94%), var(--bg); border-radius: 0.375rem; }
+	.square { display: grid; width: 100%; max-width: min(72svh, 40rem); background: radial-gradient(circle closest-side, var(--glow), transparent 94%), var(--bg); border-radius: 0.375rem; }
+	.layer { grid-area: 1 / 1; min-width: 0; }
 	.style { width: min(100%, 22rem); margin: 0 auto 2rem; }
 	.style .note { margin: 0.625rem 0 0; text-align: center; }
 	.note { color: var(--metal); font-size: 0.75rem; }
