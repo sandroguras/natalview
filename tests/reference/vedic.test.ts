@@ -2,7 +2,7 @@
 // house system Whole Sign, ayanamsa Lahiri. The five births are invented moments, not anyone's birth data.
 // The figures were read from screenshots of its nakshatra table on 2026-11-11: sign, degree and arcminute,
 // nakshatra and pada for the ascendant and the nine grahas, plus the Moon's nakshatra lord.
-// Astro-Seek cuts to whole arcminutes (ours minus theirs is 0 to 1 arcminute), shows the MEAN node, and spells
+// Astro-Seek cuts to whole arcminutes (ours minus theirs is about 0 to 1 arcminute, at most 1.01 measured), shows the MEAN node, and spells
 // some nakshatras differently, so the JSON stores each nakshatra as its index 0 to 26 (0 = Ashwini).
 // Only chart 1 came with the site's own header (universal time and coordinates); for the others the universal
 // time is what our time-zone pipeline gives, and the Moon agreeing to the arcminute confirms it.
@@ -76,15 +76,10 @@ describe('Vedic chart against Astro-Seek', () => {
 			it('first period lord', () => {
 				expect(chart.dasha![0].lord).toBe(c.firstLord);
 			});
-
-			it('largest difference (printed)', () => {
-				const worst = Math.max(...IDS.filter((id) => id !== 'lagna').map((id) => diffArcmin(point(id).lon, refLon(c.points[id]))));
-				console.log(`${c.label}: largest graha difference ${worst.toFixed(2)} arcmin`);
-			});
 		});
 	}
 
-	it('the true node is not the one compared: chart 1 Rahu is over 30 arcmin away', () => {
+	it('the true node is not the one compared: chart 1 Rahu is over half a degree away', () => {
 		const c = (cases as RefCase[])[0];
 		const rahu = chartOf(c, 'true').grahas.find((g) => g.id === 'rahu')!;
 		expect(diffArcmin(rahu.lon, refLon(c.points.rahu))).toBeGreaterThan(30);
