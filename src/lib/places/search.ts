@@ -111,11 +111,13 @@ export function loadPlaces(query: string, fetchFn: typeof fetch = fetch): Promis
 	const key = cjk ? cjkShardKey(query) : shardKey(query);
 	let hit = shards.get(key);
 	if (!hit) {
-		countries ??= getJson<Record<string, string>>(fetchFn, '/data/places/countries.json');
-		hit = Promise.all([getJson<PlaceFile>(fetchFn, cjk ? `/data/places-cjk/${key}.json` : `/data/places/${key}.json`), countries])
-			.then(([file, names]) => indexPlaces({ ...file, countries: names }))
+		const names = (countries ??= getJson<Record<string, string>>(fetchFn, '/data/places/countries.json'));
+		hit = Promise.all([getJson<PlaceFile>(fetchFn, cjk ? `/data/places-cjk/${key}.json` : `/data/places/${key}.json`), names])
+			.then(([file, c]) => indexPlaces({ ...file, countries: c }))
 			.catch((e) => {
 				shards.delete(key);
+				// A failed countries load must not stick either: a long-lived server would fail every later search.
+				if (countries === names) countries = null;
 				if (String(e).includes('HTTP 404')) return { rows: [], countries: {} };
 				throw e;
 			});

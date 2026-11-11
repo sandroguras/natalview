@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import fixture from './fixture.json';
 import { normalize } from './normalize';
 import { cjkShardKey, hasCjk, indexPlaces, loadPlaces, searchPlaces, shardKey, type PlaceFile } from './search';
@@ -128,5 +128,19 @@ describe('Chinese and Japanese names', () => {
 		urls.length = 0;
 		await loadPlaces('Tokyo', fake);
 		expect(urls.some((u) => u.includes('places-cjk'))).toBe(false);
+	});
+	it('retries the countries file after it failed once', async () => {
+		vi.resetModules();
+		const fresh = await import('./search');
+		let failed = false;
+		const fake = ((url: string) => {
+			if (url.endsWith('countries.json') && !failed) {
+				failed = true;
+				return Promise.resolve(new Response('', { status: 500 }));
+			}
+			return Promise.resolve(new Response(JSON.stringify(url.endsWith('countries.json') ? { DE: 'Germany' } : { v: 1, countries: {}, rows: [] })));
+		}) as unknown as typeof fetch;
+		await expect(fresh.loadPlaces('Berlin', fake)).rejects.toThrow('HTTP 500');
+		expect((await fresh.loadPlaces('Berlin', fake)).countries).toEqual({ DE: 'Germany' });
 	});
 });
