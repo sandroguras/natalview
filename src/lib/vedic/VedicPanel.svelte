@@ -14,6 +14,7 @@
 	import { copyText } from '$lib/ui/clipboard';
 	import { eitherOf } from './names';
 	import PeriodNow from './PeriodNow.svelte';
+	import { vedicSummary } from './summary';
 	import type { VedicChart } from './types';
 	import { vedicFragment, vedicUrl } from './vedicLink';
 
@@ -87,6 +88,7 @@
 			</li>
 		{/each}
 	</ul>
+	<p class="blurb">{vedicSummary(i18n.texts, chart)}</p>
 
 	<PeriodNow {chart} {nowJd} {still} birthYear={Number(meta.date.slice(0, 4))} birthMonth={Number(meta.date.slice(5, 7))} />
 
@@ -136,6 +138,9 @@
 	.big3 li { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: baseline; font: 400 clamp(1.6875rem, 2.8vw, 2.25rem)/1.22 var(--serif); }
 	.big3 small { font: 600 0.625rem var(--sans); letter-spacing: 0.13em; text-transform: uppercase; color: var(--dim); min-width: 3.25rem; }
 	.unsure { opacity: 0.6; }
+	/* The home panel's short paragraph: the first sentences about the lagna, the Moon and the Sun. */
+	.blurb { color: var(--dim); margin: 0 0 0.875rem; max-width: 42ch; font-size: 0.875rem; }
+	.blurb:empty { display: none; }
 	.note { color: var(--metal); font-size: 0.75rem; margin: 0 0 0.625rem; }
 	.copy { width: 100%; padding: 0.75rem 0.625rem; display: flex; align-items: center; justify-content: center; gap: 0.5rem; background: transparent; border: 1px solid var(--line); color: var(--ink); }
 	.copy:hover { border-color: var(--metal); }

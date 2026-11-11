@@ -20,7 +20,7 @@ export function placementText(texts: PlacementTexts, id: BodyId, sign: number): 
 }
 
 /** First sentence: up to the first full stop, question or exclamation mark, including Chinese and Japanese ones. */
-const firstSentence = (t: string) => t.split(/(?<=[.!?])\s|(?<=[。！？])/)[0];
+export const firstSentence = (t: string) => t.split(/(?<=[.!?])\s|(?<=[。！？])/)[0];
 
 /** First sentences of the Sun, Moon and Rising texts (Rising only when the birth time is known). */
 export function chartSummary(texts: PlacementTexts, chart: Chart): string {
