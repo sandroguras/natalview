@@ -171,9 +171,15 @@ function grahaTable(
 	return { markup: parts.join(''), bottom: top + headH + rows.length * rowH };
 }
 
+/** The tall picture's options: incognito, and the navamsa square to set beside the birth chart (birth time known). */
+export interface VedicPictureOptions extends PictureOptions {
+	navamsa?: string | null;
+}
+
 /**
  * The tall picture: title, birth and settings, the square chart in the style on screen, the big three, the grahas
- * table and the footer. `squareMarkup` is the page's birth-chart square at rest (never the navamsa).
+ * table and the footer. `squareMarkup` is the page's birth-chart square at rest. With `opts.navamsa` the two
+ * squares sit side by side, each under its name, as Jyotish software shows the rasi and navamsa charts together.
  */
 export function buildVedicSvg(
 	chart: VedicChart,
@@ -182,7 +188,7 @@ export function buildVedicSvg(
 	colors: ThemeColors,
 	m: Messages,
 	locale: Locale,
-	opts: PictureOptions = {}
+	opts: VedicPictureOptions = {}
 ): { svg: string; width: number; height: number } {
 	const { SERIF, SANS } = fontStacks(locale);
 	const W = IMAGE_WIDTH;
@@ -202,12 +208,27 @@ export function buildVedicSvg(
 	const settingsY = opts.hidden ? 80 : 128;
 	parts.push(text(pad, settingsY, esc(fitText(vedicSettingsParts(chart, m).join('  ·  '), full, 14)), `font-family="${SANS}" font-size="14" fill="${c('faint')}"`));
 
-	// The square as wide as the sheet, its outer frame a few px inside the margins.
-	const squareTop = settingsY + 28;
-	const size = full;
-	parts.push(placeSquare(squareMarkup, colors, pad, squareTop, size));
+	let chartsBottom: number;
+	if (opts.navamsa) {
+		// Two half-width squares in one row, the birth chart on the left, each with its name above it.
+		const gap = 40;
+		const size = (full - gap) / 2;
+		const labelY = settingsY + 58;
+		const squareTop = labelY + 18;
+		[[squareMarkup, m.vedic.d1], [opts.navamsa, m.vedic.d9]].forEach(([markup, name], i) => {
+			const x = pad + i * (size + gap);
+			parts.push(text(x + size / 2, labelY, esc(fitText(name, size, 26, true)), `font-family="${SERIF}" font-size="26" text-anchor="middle" fill="${c('ink')}"`));
+			parts.push(placeSquare(markup, colors, x, squareTop, size));
+		});
+		chartsBottom = squareTop + size;
+	} else {
+		// The square as wide as the sheet, its outer frame a few px inside the margins.
+		const squareTop = settingsY + 28;
+		parts.push(placeSquare(squareMarkup, colors, pad, squareTop, full));
+		chartsBottom = squareTop + full;
+	}
 
-	const big3Top = squareTop + size + 60;
+	const big3Top = chartsBottom + 60;
 	parts.push(bigThreeRow(chart, m, locale, colors, { y: big3Top, W, pad, labelSize: 17, valueSize: 40 }));
 
 	const table = grahaTable(chart, m, locale, colors, { top: big3Top + 48 + 96, W, pad });

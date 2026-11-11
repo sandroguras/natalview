@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { tick } from 'svelte';
+	import { flushSync, mount, tick, unmount } from 'svelte';
 	import { track } from '$lib/analytics';
 	import type { ExportMeta } from '$lib/export/aiText';
 	import { i18n } from '$lib/i18n/locale.svelte';
@@ -11,6 +11,7 @@
 	import type { Pictures } from '$lib/share/prepared';
 	import { downloadBlob, downloadText } from '$lib/ui/download';
 	import type { ChartStyle } from './chartStyle';
+	import SquareChart from './SquareChart.svelte';
 	import { jdNow } from './dashaView';
 	import type { VedicChart } from './types';
 	import { buildVedicAiText, vedicTxtFilename } from './vedicText';
@@ -48,6 +49,26 @@
 		return square;
 	}
 
+	/**
+	 * The navamsa's square at rest, for the tall picture, or null without a birth time (there is no navamsa then).
+	 * Drawn finished off screen rather than read from the page, where it may still be waiting to build until the
+	 * visitor scrolls to it: saving a picture must not spend that build.
+	 */
+	function navamsaMarkup(c: VedicChart, shown: ChartStyle): string | null {
+		if (!c.timeKnown) return null;
+		const host = document.createElement('div');
+		host.style.cssText = 'position:fixed;left:-10000px;top:0;width:300px;visibility:hidden';
+		document.body.append(host);
+		const drawn = mount(SquareChart, { target: host, props: { chart: c, style: shown, division: 'd9', t: Infinity } });
+		try {
+			flushSync();
+			return host.querySelector('svg')?.outerHTML ?? null;
+		} finally {
+			void unmount(drawn);
+			host.remove();
+		}
+	}
+
 	/** Both pictures, as files ready to hand to the share sheet or the download. New when the chart, style or language changes. */
 	const buildPictures = $derived.by(() => {
 		// New pictures when incognito changes too: they hide the birth data then.
@@ -59,7 +80,7 @@
 				import('$lib/export/chartImage'),
 				import('./vedicImage')
 			]);
-			const tall = buildVedicSvg(c, mt, square, VEDIC_COLORS, m, locale, { hidden });
+			const tall = buildVedicSvg(c, mt, square, VEDIC_COLORS, m, locale, { hidden, navamsa: navamsaMarkup(c, shown) });
 			const insta = buildVedicInstagramSvg(c, mt, square, VEDIC_COLORS, m, locale, { hidden });
 			const [tallPng, instaPng] = await Promise.all([
 				svgToPng(tall.svg, tall.width, tall.height),
@@ -82,7 +103,7 @@
 			import('./vedicImage')
 		]);
 		const hidden = incognito.on;
-		const { svg, width, height } = buildVedicSvg(chart, meta, square, VEDIC_COLORS, msg, i18n.locale, { hidden });
+		const { svg, width, height } = buildVedicSvg(chart, meta, square, VEDIC_COLORS, msg, i18n.locale, { hidden, navamsa: navamsaMarkup(chart, style) });
 		downloadBlob(vedicImageFilename(meta, { hidden }), await svgToPng(svg, width, height));
 		track('download_png', { place, incognito: hidden ? 'yes' : 'no', mode: 'vedic' });
 	}

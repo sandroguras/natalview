@@ -33,6 +33,24 @@ beforeAll(async () => {
 });
 
 describe('buildVedicSvg', () => {
+	it('puts the navamsa beside the birth chart, each under its name, when one is given', () => {
+		const d9 = square.replace('data-style="north"', 'data-style="north" data-division="d9"');
+		const one = buildVedicSvg(known, meta, square, VEDIC_COLORS, en, 'en');
+		const two = buildVedicSvg(known, meta, square, VEDIC_COLORS, en, 'en', { navamsa: d9 });
+		expect(two.svg.match(/<svg class="sq"/g)).toHaveLength(2);
+		expect(two.svg).toContain(`>${en.vedic.d1}<`);
+		expect(two.svg).toContain(`>${en.vedic.d9}<`);
+		expect(two.svg).not.toContain('var(--');
+		// Side by side: the two squares share a row, so the sheet is shorter than with one full-width square.
+		expect(two.height).toBeLessThan(one.height);
+		const xs = [...two.svg.matchAll(/<svg class="sq" x="([\d.]+)" y="([\d.]+)" width="([\d.]+)"/g)].map((r) => r.slice(1).map(Number));
+		expect(xs[0][1]).toBe(xs[1][1]);
+		expect(xs[0][0] + xs[0][2]).toBeLessThan(xs[1][0]);
+		expect(xs[1][0] + xs[1][2]).toBeLessThanOrEqual(IMAGE_WIDTH);
+		// One chart alone keeps the old picture: no names over it.
+		expect(one.svg).not.toContain(`>${en.vedic.d9}<`);
+	});
+
 	it('is a standalone SVG of the Western picture width, every theme variable resolved', () => {
 		const { svg, width, height } = buildVedicSvg(known, meta, square, VEDIC_COLORS, en, 'en');
 		expect(width).toBe(IMAGE_WIDTH);
