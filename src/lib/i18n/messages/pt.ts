@@ -370,7 +370,7 @@ const pt: Messages = {
 			'Mula', 'Purva Ashadha', 'Uttara Ashadha', 'Shravana', 'Dhanishta', 'Shatabhisha', 'Purva Bhadrapada', 'Uttara Bhadrapada', 'Revati'
 		],
 		period: {
-			now: 'Seu período agora',
+			now: 'Seu período atual',
 			terms: 'período = mahadasha, subperíodo = antardasha',
 			timeline: 'Os períodos da sua vida',
 			current: 'agora',

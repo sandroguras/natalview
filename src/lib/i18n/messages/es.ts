@@ -343,12 +343,12 @@ const es: Messages = {
 	vedic: {
 		head: {
 			title: 'Carta védica (Jyotish): carta natal gratis con nakshatras y dashas | NatalView',
-			description: 'Tu carta natal védica, gratis y sin registro: la carta cuadrada, los nakshatras, tu periodo actual y una lectura escrita aquí mismo en la página.'
+			description: 'Tu carta natal védica, gratis y sin registro: la carta cuadrada, los nakshatras, tu periodo actual y una lectura escrita en la página.'
 		},
 		titleBefore: 'Tu carta,',
 		titleAccent: 'a la manera védica.',
 		lede: 'Jyotish, también llamada astrología védica: el zodiaco sideral, la carta cuadrada, los nakshatras y los periodos de tu vida.',
-		style: { label: 'Estilo de la carta', north: 'Norindio', south: 'Sudindio' },
+		style: { label: 'Estilo de la carta', north: 'Norte de la India', south: 'Sur de la India' },
 		d1: 'Carta natal',
 		d9: 'Navamsa (D9)',
 		d9Note: 'La carta de la novena parte, que se lee junto a la carta natal para ver el lado interior de cada planeta.',
@@ -372,7 +372,7 @@ const es: Messages = {
 			'Mula', 'Purva Ashadha', 'Uttara Ashadha', 'Shravana', 'Dhanishta', 'Shatabhisha', 'Purva Bhadrapada', 'Uttara Bhadrapada', 'Revati'
 		],
 		period: {
-			now: 'Tu periodo ahora',
+			now: 'Tu periodo actual',
 			terms: 'periodo = mahadasha, subperiodo = antardasha',
 			timeline: 'Los periodos de tu vida',
 			current: 'ahora',
@@ -384,7 +384,7 @@ const es: Messages = {
 		unknown: {
 			chandra: 'Las casas se cuentan desde el signo de la Luna (Chandra lagna), porque la hora de nacimiento es desconocida.',
 			noHouses: 'Este día la Luna cambia de signo, así que sin la hora de nacimiento la carta no tiene casas.',
-			southOnly: 'Se muestra en estilo sudindio: el norindio necesita una primera casa.',
+			southOnly: 'Se muestra en el estilo del sur de la India: el del norte necesita una primera casa.',
 			noDasha: 'Los periodos y la navamsa necesitan la hora de nacimiento: una hora cambia las fechas en meses. Añade tu hora de nacimiento para verlos.'
 		},
 		copyLink: 'Copiar enlace',

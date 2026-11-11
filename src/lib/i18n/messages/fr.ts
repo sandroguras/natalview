@@ -355,16 +355,16 @@ const fr: Messages = {
 	/** The Vedic (Jyotish) chart page at /vedic. */
 	vedic: {
 		head: {
-			title: 'Astrologie védique (Jyotish) : thème astral gratuit avec nakshatras et dashas | NatalView',
-			description: 'Votre thème astral védique, gratuit et sans inscription : la carte carrée, les nakshatras, votre période actuelle et une lecture écrite directement sur la page.'
+			title: 'Astrologie védique (Jyotish) : thème astral gratuit avec nakshatras et dashas | NatalView',
+			description: 'Votre thème astral védique, gratuit et sans inscription : la carte carrée, les nakshatras, votre période actuelle et une lecture écrite directement sur la page.'
 		},
 		titleBefore: 'Votre thème,',
 		titleAccent: 'à la manière védique.',
-		lede: 'Le Jyotish, aussi appelé astrologie védique : le zodiaque sidéral, la carte carrée, les nakshatras et les périodes de votre vie.',
+		lede: 'Le Jyotish, aussi appelé astrologie védique : le zodiaque sidéral, la carte carrée, les nakshatras et les périodes de votre vie.',
 		style: { label: 'Style de carte', north: 'Nord de l’Inde', south: 'Sud de l’Inde' },
 		d1: 'Thème astral',
 		d9: 'Navamsa (D9)',
-		d9Note: 'La carte de la neuvième part, lue à côté du thème astral pour le côté intérieur de chaque planète.',
+		d9Note: 'La carte de la neuvième partie, lue à côté du thème astral pour le côté intérieur de chaque planète.',
 		table: {
 			graha: 'Planète',
 			sign: 'Signe',
@@ -390,21 +390,21 @@ const fr: Messages = {
 			timeline: 'Les périodes de votre vie',
 			current: 'en cours',
 			subPeriods: 'Sous-périodes',
-			none: 'Aucune période en cours : le cycle de 120 ans compté depuis cette naissance est terminé.',
-			line: (maha: string, antar: string) => `Période : ${maha}, sous-période : ${antar}`,
+			none: 'Aucune période en cours : le cycle de 120 ans compté depuis cette naissance est terminé.',
+			line: (maha: string, antar: string) => `Période : ${maha}, sous-période : ${antar}`,
 			until: (name: string, date: string) => `${name} jusqu’à ${date}`
 		},
 		unknown: {
 			chandra: 'Les maisons sont comptées depuis le signe de la Lune (Chandra lagna), car l’heure de naissance est inconnue.',
-			noHouses: 'Ce jour-là, la Lune change de signe : sans heure de naissance, la carte n’a donc pas de maisons.',
-			southOnly: 'Affichée dans le style du Sud de l’Inde : celui du Nord a besoin d’une première maison.',
-			noDasha: 'Les périodes et la navamsa demandent l’heure de naissance : une heure décale les dates de plusieurs mois. Ajoutez votre heure de naissance pour les voir.'
+			noHouses: 'Ce jour-là, la Lune change de signe : sans heure de naissance, le thème n’a donc pas de maisons.',
+			southOnly: 'Affichée dans le style du Sud de l’Inde : celui du Nord a besoin d’une première maison.',
+			noDasha: 'Les périodes et la navamsa demandent l’heure de naissance : une heure décale les dates de plusieurs mois. Ajoutez votre heure de naissance pour les voir.'
 		},
 		copyLink: 'Copier le lien',
 		copied: 'Copié',
 		sharedChart: 'Un thème védique partagé',
 		basis: {
-			aspects: (a: string, b: string) => `Aspect : ${a} sur ${b}`,
+			aspects: (a: string, b: string) => `Aspect : ${a} sur ${b}`,
 			period: (maha: string, antar: string) => `Période ${maha} / ${antar}`
 		}
 	}

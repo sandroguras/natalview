@@ -333,7 +333,7 @@ const tr: Messages = {
 			description: 'Vedik doğum haritan, ücretsiz ve üyelik gerektirmeden: kare harita, nakşatralar, şu anki dönemin ve sayfada yazılan bir yorum.'
 		},
 		titleBefore: 'Haritan,',
-		titleAccent: 'Vedik yoldan.',
+		titleAccent: 'Vedik usulle.',
 		lede: 'Jyotish, diğer adıyla Vedik astroloji: sideral zodyak, kare harita, nakşatralar ve hayatının dönemleri.',
 		style: { label: 'Harita stili', north: 'Kuzey Hint', south: 'Güney Hint' },
 		d1: 'Doğum haritası',
@@ -366,7 +366,7 @@ const tr: Messages = {
 			subPeriods: 'Alt dönemler',
 			none: 'Şu an süren bir dönem yok: bu doğumdan sayılan 120 yıllık döngü sona erdi.',
 			line: (maha: string, antar: string) => `${maha} dönemi, ${antar} alt dönemi`,
-			until: (name: string, date: string) => `${name}, bitiş: ${date}`
+			until: (name: string, date: string) => `${name} (${date} tarihine kadar)`
 		},
 		unknown: {
 			chandra: 'Doğum saati bilinmediği için evler Ay’ın burcundan sayılır (Çandra lagna).',
@@ -378,7 +378,7 @@ const tr: Messages = {
 		copied: 'Kopyalandı',
 		sharedChart: 'Birinin paylaştığı Vedik harita',
 		basis: {
-			aspects: (a: string, b: string) => `Bakış: ${a} → ${b}`,
+			aspects: (a: string, b: string) => `Açı: ${a} → ${b}`,
 			period: (maha: string, antar: string) => `${maha} / ${antar} dönemi`
 		}
 	}

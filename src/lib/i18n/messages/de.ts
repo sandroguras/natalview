@@ -353,7 +353,7 @@ const de: Messages = {
 		style: { label: 'Horoskopstil', north: 'Nordindisch', south: 'Südindisch' },
 		d1: 'Geburtshoroskop',
 		d9: 'Navamsa (D9)',
-		d9Note: 'Das Horoskop der Neuntel, neben dem Geburtshoroskop gelesen, für die innere Seite jedes Planeten.',
+		d9Note: 'Das Neuntel-Horoskop, neben dem Geburtshoroskop gelesen, für die innere Seite jedes Planeten.',
 		table: {
 			graha: 'Planet',
 			sign: 'Zeichen',
@@ -374,7 +374,7 @@ const de: Messages = {
 			'Mula', 'Purva Ashadha', 'Uttara Ashadha', 'Shravana', 'Dhanishta', 'Shatabhisha', 'Purva Bhadrapada', 'Uttara Bhadrapada', 'Revati'
 		],
 		period: {
-			now: 'Deine Periode jetzt',
+			now: 'Deine aktuelle Periode',
 			terms: 'Periode = Mahadasha, Unterperiode = Antardasha',
 			timeline: 'Die Perioden deines Lebens',
 			current: 'jetzt',
