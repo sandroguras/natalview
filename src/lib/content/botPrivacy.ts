@@ -37,7 +37,7 @@ export const BOT_PRIVACY: Record<BotPrivacyLocale, BotPrivacy> = {
 				]
 			},
 			{
-				heading: 'What is saved, and only if you agree',
+				heading: 'What is saved (only if you agree)',
 				body: [
 					'The bot saves your chart only after you tap “Yes, save”.',
 					'Then it keeps your birth date, time and place, your Telegram user id, the language you chose, and when you agreed.',
@@ -64,13 +64,13 @@ export const BOT_PRIVACY: Record<BotPrivacyLocale, BotPrivacy> = {
 				body: [
 					'To make a chart, the bot sends the details to the servers of natalview.com. They compute the chart and keep nothing.',
 					'The “Full chart” button opens natalview.com, which works as the site itself describes.',
-					'If you ask for the AI reading there, your chart is sent to Anthropic’s API to write it. It is not stored.'
+					'If you ask for the AI reading there, your chart is sent to Anthropic’s API for it. It is not stored.'
 				]
 			},
 			{
 				heading: 'Who else gets your data',
 				body: [
-					'Nothing is sold or shared with anyone else.',
+					'Apart from that, nothing is sold or shared with anyone.',
 					'Telegram itself keeps your chat history under Telegram’s own privacy policy.'
 				]
 			},
@@ -85,21 +85,21 @@ export const BOT_PRIVACY: Record<BotPrivacyLocale, BotPrivacy> = {
 		updated: 'Обновлено 11 ноября 2026 года',
 		sections: [
 			{
-				heading: 'Кто ведёт бота',
+				heading: 'Кто управляет ботом',
 				body: [
-					'Бота NatalView в Telegram ведёт NatalView (natalview.com). Он рисует твою натальную карту по дате, времени и месту рождения.',
+					'Ботом NatalView в Telegram управляет NatalView (natalview.com). Он рисует твою натальную карту по дате, времени и месту рождения.',
 					'Здесь написано, что бот хранит, зачем и как это удалить.'
 				]
 			},
 			{
 				heading: 'Пока ты вводишь данные',
 				body: [
-					'Пока ты вводишь дату, время и место рождения и пока не ответишь на вопрос о сохранении, бот держит эти данные в зашифрованном виде.',
-					'Они удаляются не позже чем через сутки, обычно в течение часа. Если ты не сохраняешь карту, после этого бот не хранит никаких данных рождения.'
+					'Пока ты вводишь дату, время и место рождения и пока не ответишь на вопрос о сохранении, бот хранит эти данные в зашифрованном виде.',
+					'Они удаляются не позже чем через сутки, обычно в течение часа. Если ты не сохранишь карту, после этого бот не хранит никаких данных рождения.'
 				]
 			},
 			{
-				heading: 'Что сохраняется, и только с твоего согласия',
+				heading: 'Что сохраняется (только с твоего согласия)',
 				body: [
 					'Бот сохраняет карту, только если ты нажмёшь «Да, сохранить».',
 					'Тогда он хранит дату, время и место рождения, твой id пользователя Telegram, выбранный язык и момент согласия.',
@@ -126,13 +126,13 @@ export const BOT_PRIVACY: Record<BotPrivacyLocale, BotPrivacy> = {
 				body: [
 					'Чтобы построить карту, бот отправляет данные на серверы natalview.com. Они рассчитывают карту и ничего не хранят.',
 					'Кнопка «Полная карта» открывает natalview.com, а там всё работает так, как описано на самом сайте.',
-					'Если ты попросишь там разбор от ИИ, карта отправляется в API Anthropic, чтобы его написать. Она не хранится.'
+					'Если ты попросишь там разбор от ИИ, для него карта отправится в API Anthropic. Она не сохраняется.'
 				]
 			},
 			{
-				heading: 'Кому ещё попадают данные',
+				heading: 'Кто ещё получает данные',
 				body: [
-					'Мы ничего не продаём и никому больше не передаём.',
+					'Кроме этого, данные никому не продаются и не передаются.',
 					'Сам Telegram хранит историю чата по своей политике конфиденциальности.'
 				]
 			},
@@ -157,11 +157,11 @@ export const BOT_PRIVACY: Record<BotPrivacyLocale, BotPrivacy> = {
 				heading: 'Поки ти вводиш дані',
 				body: [
 					'Поки ти вводиш дату, час і місце народження і поки не відповіси на запитання про збереження, бот тримає ці дані в зашифрованому вигляді.',
-					'Їх видаляють не пізніше ніж за добу, зазвичай протягом години. Якщо ти не зберігаєш карту, після цього бот не тримає жодних даних народження.'
+					'Їх видаляють щонайпізніше через добу, зазвичай протягом години. Якщо ти не збережеш карту, після цього бот не тримає жодних даних народження.'
 				]
 			},
 			{
-				heading: 'Що зберігається, і лише з твоєї згоди',
+				heading: 'Що зберігається (лише з твоєї згоди)',
 				body: [
 					'Бот зберігає карту, лише якщо ти натиснеш «Так, зберегти».',
 					'Тоді він зберігає дату, час і місце народження, твій id користувача Telegram, обрану мову та момент згоди.',
@@ -188,13 +188,13 @@ export const BOT_PRIVACY: Record<BotPrivacyLocale, BotPrivacy> = {
 				body: [
 					'Щоб побудувати карту, бот надсилає дані на сервери natalview.com. Вони розраховують карту й нічого не зберігають.',
 					'Кнопка «Повна карта» відкриває natalview.com, а там усе працює так, як описано на самому сайті.',
-					'Якщо ти попросиш там розбір від ШІ, карту надсилають до API Anthropic, щоб його написати. Вона не зберігається.'
+					'Якщо ти попросиш там розбір від ШІ, для нього карту надішлють до API Anthropic. Вона не зберігається.'
 				]
 			},
 			{
-				heading: 'Кому ще потрапляють дані',
+				heading: 'Хто ще отримує дані',
 				body: [
-					'Ми нічого не продаємо й нікому більше не передаємо.',
+					'Крім цього, дані нікому не продаються і не передаються.',
 					'Сам Telegram зберігає історію чату за власною політикою конфіденційності.'
 				]
 			},
