@@ -16,7 +16,6 @@
 	import { ReadingSession, type AnyTopic } from '$lib/reading/session.svelte';
 	import { READING_TOPICS, type ReadingTopic } from '$lib/reading/types';
 	import { setReadingSession } from '$lib/reading/view';
-	import ReadingButton from '$lib/result/ReadingButton.svelte';
 	import ReadingView from '$lib/result/ReadingView.svelte';
 	import { onScreen } from '$lib/share/current.svelte';
 	import type { ShareState } from '$lib/share/link';
@@ -32,6 +31,7 @@
 	import SquareChart from '$lib/vedic/SquareChart.svelte';
 	import StyleSwitch from '$lib/vedic/StyleSwitch.svelte';
 	import type { VedicChart } from '$lib/vedic/types';
+	import VedicActions from '$lib/vedic/VedicActions.svelte';
 	import VedicPanel from '$lib/vedic/VedicPanel.svelte';
 	import VedicTable from '$lib/vedic/VedicTable.svelte';
 	import { SQUARE_TIMELINE, squareTotal } from '$lib/vedic/squareTimeline';
@@ -252,7 +252,7 @@
 		raf = requestAnimationFrame(step);
 	}
 
-	/** Ends the birth chart's build: a click or a key on the chart, a style switch. */
+	/** Ends the birth chart's build: a click or a key on the chart, a style switch, a Download or Share menu opening. */
 	function finish() {
 		cancelAnimationFrame(raf);
 		t = Infinity;
@@ -432,7 +432,7 @@
 	<div class="panel">
 		{#if engineError}<p class="err">{engineError}</p>{/if}
 		{#if result}
-			<VedicPanel chart={result.chart} meta={result.meta} share={result.share} {shared} {westernHref} {nowJd} still={shared} bind:topic onedit={edit} onnew={startOwn} />
+			<VedicPanel chart={result.chart} meta={result.meta} share={result.share} style={shownStyle} {shared} {westernHref} {nowJd} still={shared} bind:topic onedit={edit} onnew={startOwn} onsettle={finish} />
 		{:else}
 			<HomeTabs page="vedic" onleave={leave} />
 			<h1>{msg.vedic.titleBefore}<br /><i>{msg.vedic.titleAccent}</i></h1>
@@ -454,10 +454,11 @@
 			<PeriodTimeline chart={result.chart} birthYear={Number(result.meta.date.slice(0, 4))} birthMonth={Number(result.meta.date.slice(5, 7))} {nowJd} t={tableT} />
 		</div>
 		{#if result.chart.timeKnown && phone}{@render navamsa(result.chart)}{/if}
-		<!-- The reading again, so someone who has read down to here can ask without scrolling back up. -->
+		<!-- The same actions again, so someone who has read down to here can ask, download or share without
+		     scrolling back up. -->
 		<div class="next">
 			<div class="next-in">
-				<ReadingButton mode="single" topics={READING_TOPICS} bind:topic topicName={(t) => msg.topics[t]} place="bottom" />
+				<VedicActions chart={result.chart} meta={result.meta} share={result.share} style={shownStyle} bind:topic place="bottom" onsettle={finish} />
 			</div>
 		</div>
 	</section>

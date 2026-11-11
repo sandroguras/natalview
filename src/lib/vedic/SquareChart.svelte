@@ -293,6 +293,7 @@
 {/snippet}
 
 <!-- svelte-ignore a11y_no_noninteractive_tabindex (tabindex is 0 only while role is "button") -->
+<!-- The data attributes let the Download and Share menus find the birth chart in the drawing on screen. -->
 <svg
 	class="chart"
 	viewBox="-8 -8 316 316"
@@ -307,6 +308,8 @@
 		}
 	}}
 	class:clickable={building}
+	data-division={division}
+	data-style={north ? 'north' : 'south'}
 >
 	{#if !complete}
 		<defs>
