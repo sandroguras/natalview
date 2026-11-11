@@ -38,6 +38,13 @@ describe('BOT_PRIVACY', () => {
 		expect(BOT_PRIVACY_CONTACT).toBe('privacy@natalview.com');
 		for (const lang of BOT_PRIVACY_LOCALES) expect(all(lang).join('\n')).toContain(BOT_PRIVACY_CONTACT);
 	});
+	it('says the daily totals hold no user id and no birth data, in every language', () => {
+		const words = { en: ['totals', 'no user id'], ru: ['итоги', 'id пользователя'], uk: ['підсумки', 'id користувача'] } as const;
+		for (const lang of BOT_PRIVACY_LOCALES) {
+			const text = all(lang).join('\n');
+			for (const w of words[lang]) expect(text).toContain(w);
+		}
+	});
 	it('names Anthropic and the site in every language', () => {
 		for (const lang of BOT_PRIVACY_LOCALES) {
 			const text = all(lang).join('\n');

@@ -53,6 +53,12 @@ export const BOT_PRIVACY: Record<BotPrivacyLocale, BotPrivacy> = {
 				]
 			},
 			{
+				heading: 'Daily totals',
+				body: [
+					'The bot also keeps totals for each day, such as how many charts were made, saved and deleted, by language. They hold no user id and no birth data, so they can’t be linked to you.'
+				]
+			},
+			{
 				heading: 'Deleting your data',
 				body: [
 					'Send /delete to the bot, and everything it keeps about you is erased at once.',
@@ -115,6 +121,12 @@ export const BOT_PRIVACY: Record<BotPrivacyLocale, BotPrivacy> = {
 				]
 			},
 			{
+				heading: 'Общая статистика по дням',
+				body: [
+					'Ещё бот ведёт общие итоги за каждый день: например, сколько карт сделано, сохранено и удалено, по языкам. В них нет ни id пользователя, ни данных рождения, поэтому связать их с тобой нельзя.'
+				]
+			},
+			{
 				heading: 'Как всё удалить',
 				body: [
 					'Отправь боту /delete, и всё, что он хранит о тебе, сразу удалится.',
@@ -174,6 +186,12 @@ export const BOT_PRIVACY: Record<BotPrivacyLocale, BotPrivacy> = {
 				heading: 'Захист від зловживань',
 				body: [
 					'Щоб обмежити зловживання, бот рахує, скільки карт кожна людина зробила за останню годину. У цьому лічильнику немає даних народження.'
+				]
+			},
+			{
+				heading: 'Загальна статистика за днями',
+				body: [
+					'Ще бот веде загальні підсумки за кожен день: наприклад, скільки карт створено, збережено й видалено, за мовами. У них немає ні id користувача, ні даних народження, тож пов’язати їх із тобою неможливо.'
 				]
 			},
 			{
