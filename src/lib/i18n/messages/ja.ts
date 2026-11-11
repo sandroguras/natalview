@@ -373,6 +373,7 @@ const ja: Messages = {
 		},
 		copyLink: 'リンクをコピー',
 		copied: 'コピーしました',
+		toWestern: '西洋占星術のチャートで開く',
 		sharedChart: '共有されたインド占星術のチャート',
 		basis: {
 			aspects: (a: string, b: string) => `${a}から${b}へのアスペクト`,

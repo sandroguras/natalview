@@ -389,6 +389,7 @@ const ro: Messages = {
 		},
 		copyLink: 'Copiază linkul',
 		copied: 'Copiat',
+		toWestern: 'Deschide ca hartă occidentală',
 		sharedChart: 'O hartă vedică distribuită de cineva',
 		basis: {
 			aspects: (a: string, b: string) => `Aspect: ${a} → ${b}`,

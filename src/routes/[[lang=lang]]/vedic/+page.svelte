@@ -9,6 +9,7 @@
 	import HomeTabs from '$lib/form/HomeTabs.svelte';
 	import type { BirthFormValue } from '$lib/form/types';
 	import { i18n } from '$lib/i18n/locale.svelte';
+	import { pagePath } from '$lib/i18n/locales';
 	import { resolveSharedPlace } from '$lib/places/sharedPlace';
 	import { ReadingSession, type AnyTopic } from '$lib/reading/session.svelte';
 	import { READING_TOPICS, type ReadingTopic } from '$lib/reading/types';
@@ -17,6 +18,7 @@
 	import ReadingView from '$lib/result/ReadingView.svelte';
 	import { onScreen } from '$lib/share/current.svelte';
 	import type { ShareState } from '$lib/share/link';
+	import { shareFragment } from '$lib/share/short';
 	import Footer from '$lib/ui/Footer.svelte';
 	import { isPhoneLayout, PHONE_LAYOUT } from '$lib/ui/layout';
 	import SiteHeader from '$lib/ui/SiteHeader.svelte';
@@ -61,6 +63,11 @@
 	/** No first house (unknown time, the Moon changing sign): only the South Indian chart can be drawn. */
 	const southOnly = $derived(!!result && result.chart.firstSign === null);
 	const shownStyle = $derived<ChartStyle>(southOnly ? 'south' : style);
+	/**
+	 * The same birth as a Western chart on the home page, in the visitor's own Western settings (this page never
+	 * changes zodiac and houses), not the sidereal ones it casts with. The birth stays after the '#'.
+	 */
+	const westernHref = $derived(result ? `${pagePath(i18n.locale, 'home')}#${shareFragment({ ...result.share, settings: { ...form.settings } })}` : '');
 
 	/** localStorage itself can throw when blocked, before readStyle and saveStyle get to catch anything. */
 	function styleStorage(): Storage | null {
@@ -245,7 +252,7 @@
 	<div class="panel">
 		{#if engineError}<p class="err">{engineError}</p>{/if}
 		{#if result}
-			<VedicPanel chart={result.chart} meta={result.meta} share={result.share} {shared} bind:topic onedit={edit} onnew={startOwn} />
+			<VedicPanel chart={result.chart} meta={result.meta} share={result.share} {shared} {westernHref} bind:topic onedit={edit} onnew={startOwn} />
 		{:else}
 			<HomeTabs page="vedic" onleave={leave} />
 			<h1>{msg.vedic.titleBefore}<br /><i>{msg.vedic.titleAccent}</i></h1>

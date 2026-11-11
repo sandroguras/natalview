@@ -8,6 +8,7 @@
 	import { READING_TOPICS, type ReadingTopic } from '$lib/reading/types';
 	import ReadingButton from '$lib/result/ReadingButton.svelte';
 	import type { ShareState } from '$lib/share/link';
+	import { tabSwitchProps } from '$lib/share/pairState';
 	import { dateEcho } from '$lib/time/dates';
 	import { copyText } from '$lib/ui/clipboard';
 	import { eitherOf } from './names';
@@ -17,13 +18,15 @@
 
 	/**
 	 * The Vedic result beside the chart: who it is for when it came from a link, the big three and the period now,
-	 * what an unknown birth time leaves out, the reading, and the ways on (copy the link, edit the details, cast
-	 * your own).
+	 * what an unknown birth time leaves out, the reading, and the ways on (copy the link, the same birth as a
+	 * Western chart, edit the details, cast your own).
 	 */
 	let {
-		chart, meta, share, shared, topic = $bindable(), onedit, onnew
+		chart, meta, share, shared, westernHref, topic = $bindable(), onedit, onnew
 	}: {
 		chart: VedicChart; meta: ExportMeta; share: ShareState;
+		/** The home page with this birth in its address, in the visitor's Western settings. */
+		westernHref: string;
 		/** Someone else's chart from a link: say so, and offer a way to cast your own. */
 		shared: boolean;
 		/** The reading focus, shared with the reading button under the table. */
@@ -92,6 +95,8 @@
 		<span aria-live="polite">{copied ? m.vedic.copied : m.vedic.copyLink}</span>
 	</button>
 	{#if shared}<button class="own" onclick={onnew}>{m.buttons.makeOwn}</button>{/if}
+	<!-- A full page load: the home page reads the birth from its address, as from a shared link. -->
+	<a class="western" href={westernHref} data-sveltekit-reload onclick={() => track('tab_switch', tabSwitchProps('single', 'click'))}>{m.vedic.toWestern}</a>
 	<button class="edit" onclick={onedit}>{m.buttons.editDetails}</button>
 </div>
 
@@ -112,10 +117,17 @@
 	.own:hover { border-color: var(--metal); }
 	.edit { display: block; margin: 1.25rem auto 0; background: none; border: 0; color: var(--dim); font: 400 0.75rem var(--sans); text-decoration: underline; text-underline-offset: 0.1875rem; }
 	.edit:hover { color: var(--metal); transform: none; }
+	/* "Open as a Western chart": the same quiet link as "Edit details", just above it. */
+	.western { display: block; width: fit-content; margin: 1.25rem auto 0; color: var(--dim); font: 400 0.75rem var(--sans); text-decoration: underline; text-underline-offset: 0.1875rem; }
+	.western:hover { color: var(--metal); }
+	.western:focus-visible { outline: 2px solid var(--metal); outline-offset: 2px; }
+	.western + .edit { margin-top: 0.5rem; }
 	/* Touch: 44px targets. */
 	@media (pointer: coarse) {
 		.copy { min-height: 3rem; }
 		.own { min-height: 2.75rem; }
 		.edit { display: flex; align-items: center; min-height: 2.75rem; padding: 0 1rem; margin-top: 0.75rem; }
+		.western { display: flex; align-items: center; min-height: 2.75rem; padding: 0 1rem; margin-top: 0.75rem; }
+		.western + .edit { margin-top: 0; }
 	}
 </style>

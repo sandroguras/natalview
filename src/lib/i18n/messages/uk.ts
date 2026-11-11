@@ -402,6 +402,7 @@ const uk: Messages = {
 		},
 		copyLink: 'Копіювати посилання',
 		copied: 'Скопійовано',
+		toWestern: 'Відкрити західну карту',
 		sharedChart: 'Ведична карта за посиланням',
 		basis: {
 			aspects: (a: string, b: string) => `Аспект: ${a} → ${b}`,

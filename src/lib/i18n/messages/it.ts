@@ -385,6 +385,7 @@ const it: Messages = {
 		},
 		copyLink: 'Copia link',
 		copied: 'Copiato',
+		toWestern: 'Apri come tema occidentale',
 		sharedChart: 'Un tema vedico condiviso da qualcuno',
 		basis: {
 			aspects: (a: string, b: string) => `Aspetto: ${a} su ${b}`,

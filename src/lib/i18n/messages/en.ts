@@ -399,6 +399,8 @@ const en = {
 		},
 		copyLink: 'Copy link',
 		copied: 'Copied',
+		/** A link from the Vedic result to the same birth as a Western chart on the home page. */
+		toWestern: 'Open as a Western chart',
 		sharedChart: 'A Vedic chart someone shared',
 		/** The reading's "based on" lines. */
 		basis: {

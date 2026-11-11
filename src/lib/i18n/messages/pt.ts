@@ -387,6 +387,7 @@ const pt: Messages = {
 		},
 		copyLink: 'Copiar link',
 		copied: 'Copiado',
+		toWestern: 'Abrir como mapa ocidental',
 		sharedChart: 'Um mapa védico que alguém compartilhou',
 		basis: {
 			aspects: (a: string, b: string) => `Aspecto: ${a} sobre ${b}`,

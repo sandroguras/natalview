@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { i18n } from '$lib/i18n/locale.svelte';
-	import type { SitePage } from '$lib/i18n/locales';
+	import { pagePath, type SitePage } from '$lib/i18n/locales';
 	import LanguageSwitcher from './LanguageSwitcher.svelte';
 	import ThemeToggle from './ThemeToggle.svelte';
 
@@ -10,7 +10,12 @@
 </script>
 
 <header class="top">
-	<div class="word"><b>Natal</b>View</div>
+	<!-- Elsewhere than the home page, the name leads back to it (the Western chart). -->
+	{#if page === 'vedic'}
+		<a class="word home" href={pagePath(i18n.locale, 'home')} data-sveltekit-reload><b>Natal</b>View</a>
+	{:else}
+		<div class="word"><b>Natal</b>View</div>
+	{/if}
 	<div class="right"><span class="tag">{msg.header.tagline}</span><LanguageSwitcher {page} /><ThemeToggle /></div>
 </header>
 
@@ -18,6 +23,10 @@
 	.top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%; max-width: 100rem; margin: 0 auto; padding: 1.375rem 1.75rem 0; }
 	.word { font: italic 400 1.625rem/1 var(--serif); }
 	.word b { font-style: normal; font-weight: 500; color: var(--metal); }
+	.home { color: inherit; text-decoration: none; }
+	.home:focus-visible { outline: 2px solid var(--metal); outline-offset: 2px; }
+	/* Touch: a 44px target, the same height as the controls on the right, so the bar keeps its height. */
+	@media (pointer: coarse) { .home { display: flex; align-items: center; min-height: 2.75rem; } }
 	.right { display: flex; align-items: center; gap: 1rem; }
 	.tag { font-size: 0.75rem; color: var(--dim); letter-spacing: 0.02em; }
 	@media (max-width: 53.75em), (pointer: coarse) and (max-height: 32em) {

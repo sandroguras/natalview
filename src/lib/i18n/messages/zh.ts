@@ -373,6 +373,7 @@ const zh: Messages = {
 		},
 		copyLink: '复制链接',
 		copied: '已复制',
+		toWestern: '用西方星盘打开',
 		sharedChart: '别人分享的吠陀星盘',
 		basis: {
 			aspects: (a: string, b: string) => `${a}对${b}形成相位`,

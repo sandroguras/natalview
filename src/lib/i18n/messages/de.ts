@@ -391,6 +391,7 @@ const de: Messages = {
 		},
 		copyLink: 'Link kopieren',
 		copied: 'Kopiert',
+		toWestern: 'Als westliches Horoskop öffnen',
 		sharedChart: 'Ein geteiltes vedisches Horoskop',
 		basis: {
 			aspects: (a: string, b: string) => `Aspekt: ${a} auf ${b}`,
