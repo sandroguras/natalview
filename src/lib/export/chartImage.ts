@@ -65,7 +65,7 @@ export function fontStacks(locale: Locale) {
 		MONO: `'IBM Plex Mono', ${cjkSans}, Menlo, Consolas, monospace`
 	};
 }
-const SYM = "'Apple Symbols', 'Segoe UI Symbol', 'Noto Sans Symbols 2', 'DejaVu Sans', serif";
+export const SYM = "'Apple Symbols', 'Segoe UI Symbol', 'Noto Sans Symbols 2', 'DejaVu Sans', serif";
 
 export const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
