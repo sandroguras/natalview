@@ -30,7 +30,10 @@ export function parseChartRequest(body: unknown): ChartRequest | null {
 	return { date, time, place: { id: id as number | null, name, lat, lon, tz }, overlap, lang };
 }
 
-/** The cast behind computeChart, also used by the picture endpoint. Ephemeris must be loaded. */
+/**
+ * The cast behind computeChart, also used by the picture endpoint. Ephemeris must be loaded.
+ * Throws when the engine fails; callers answer 500.
+ */
 export function castRequest(
 	req: ChartRequest
 ): { ok: true; chart: Chart; offsetMinutes: number } | { ok: false; reply: Exclude<ChartReply, { status: 'ok' }> } {
@@ -48,7 +51,7 @@ export function castRequest(
 	return { ok: true, chart, offsetMinutes: r.offsetMinutes };
 }
 
-/** The chart for a request, in the shape the bot reads. Ephemeris must be loaded. */
+/** The chart for a request, in the shape the bot reads. Ephemeris must be loaded. Throws when the engine fails; callers answer 500. */
 export function computeChart(req: ChartRequest, origin: string): ChartReply {
 	const cast = castRequest(req);
 	if (!cast.ok) return cast.reply;
@@ -58,6 +61,8 @@ export function computeChart(req: ChartRequest, origin: string): ChartReply {
 		date: req.date,
 		time: req.time,
 		settings: DEFAULT_SETTINGS,
+		// A repeated-hour time is only the same chart on the site when the link carries the chosen offset.
+		offsetMinutes: req.overlap ? offsetMinutes : undefined,
 		place:
 			place.id !== null
 				? { kind: 'id', id: place.id, slug: placeSlug(place.name) }

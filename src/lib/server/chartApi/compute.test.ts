@@ -1,12 +1,14 @@
-import { beforeAll, describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it, vi } from 'vitest';
+import { buildChart } from '$lib/astro/chart';
 import { initEphemeris } from '$lib/astro/ephemeris';
 import { DEFAULT_SETTINGS } from '$lib/astro/types';
 import { castForm } from '$lib/form/castForm';
 import { parseShort } from '$lib/share/short';
-import { todayIso } from '$lib/time/dates';
 import { resolveBirthTime } from '$lib/time/resolve';
 import { computeChart, parseChartRequest } from './compute';
 import type { ChartRequest } from './types';
+
+vi.mock('$lib/astro/chart', async (orig) => ({ ...(await orig<typeof import('$lib/astro/chart')>()), buildChart: vi.fn((await orig<typeof import('$lib/astro/chart')>()).buildChart) }));
 
 const ORIGIN = 'https://natalview.com';
 const berlin = { id: 2950159, name: 'Berlin, Germany', lat: 52.52, lon: 13.405, tz: 'Europe/Berlin' };
@@ -59,11 +61,28 @@ describe('computeChart', () => {
 	});
 
 	it('date rules', () => {
-		const t = new Date();
-		t.setDate(t.getDate() + 1);
-		for (const date of ['1899-12-31', todayIso(t)]) {
+		for (const date of ['1899-12-31', '2999-01-01', '2400-01-01']) {
 			expect(computeChart({ ...base, date }, ORIGIN)).toEqual({ status: 'invalid', field: 'date' });
 		}
+	});
+
+	it('carries the chosen offset in the link only for a repeated hour', () => {
+		const req = { ...base, date: '2021-10-31', time: '02:30' };
+		const offsetOf = (r: ChartRequest) => {
+			const reply = computeChart(r, ORIGIN);
+			if (reply.status !== 'ok') throw new Error('expected ok');
+			return parseShort(new URL(reply.siteUrl).hash)?.offsetMinutes;
+		};
+		expect(offsetOf({ ...req, overlap: 'later' })).toBe(60);
+		expect(offsetOf({ ...req, overlap: 'earlier' })).toBe(120);
+		expect(offsetOf(base)).toBeUndefined();
+	});
+
+	it('throws when the engine fails', () => {
+		vi.mocked(buildChart).mockImplementationOnce(() => {
+			throw new Error('engine');
+		});
+		expect(() => computeChart(base, ORIGIN)).toThrow('engine');
 	});
 
 	it('siteUrl', () => {
