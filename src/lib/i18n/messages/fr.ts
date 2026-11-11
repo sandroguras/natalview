@@ -403,6 +403,7 @@ const fr: Messages = {
 		copyLink: 'Copier le lien',
 		copied: 'Copié',
 		toWestern: 'Ouvrir en thème occidental',
+		toVedic: 'Ouvrir en thème védique',
 		skipLabel: 'Thème védique. Appuyez pour passer l’animation.',
 		sharedChart: 'Un thème védique partagé',
 		basis: {

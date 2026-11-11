@@ -390,6 +390,7 @@ const ro: Messages = {
 		copyLink: 'Copiază linkul',
 		copied: 'Copiat',
 		toWestern: 'Deschide ca hartă occidentală',
+		toVedic: 'Deschide ca hartă vedică',
 		skipLabel: 'Hartă vedică. Apasă pentru a sări peste animație.',
 		sharedChart: 'O hartă vedică distribuită de cineva',
 		basis: {

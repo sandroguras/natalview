@@ -374,6 +374,7 @@ const ja: Messages = {
 		copyLink: 'リンクをコピー',
 		copied: 'コピーしました',
 		toWestern: '西洋占星術のチャートで開く',
+		toVedic: 'インド占星術のチャートで開く',
 		skipLabel: 'インド占星術のチャート。押すとアニメーションをスキップします。',
 		sharedChart: '共有されたインド占星術のチャート',
 		basis: {

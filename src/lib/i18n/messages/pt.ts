@@ -388,6 +388,7 @@ const pt: Messages = {
 		copyLink: 'Copiar link',
 		copied: 'Copiado',
 		toWestern: 'Abrir como mapa ocidental',
+		toVedic: 'Abrir como mapa védico',
 		skipLabel: 'Mapa védico. Toque para pular a animação.',
 		sharedChart: 'Um mapa védico que alguém compartilhou',
 		basis: {

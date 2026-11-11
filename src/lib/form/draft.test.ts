@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { DEFAULT_SETTINGS } from '$lib/astro/types';
-import { saveDraft, saveHomeDraft, takeDraft, takeHomeDraft } from './draft';
+import { markOwnChart, saveDraft, saveHomeDraft, takeDraft, takeHomeDraft, takeOwnChart } from './draft';
 import type { BirthFormValue } from './types';
 
 const memory = () => {
@@ -54,5 +54,29 @@ describe('home tab and second person across a language switch', () => {
 		const broken = { getItem: () => { throw new Error('blocked'); }, setItem: () => { throw new Error('blocked'); }, removeItem: () => {} };
 		expect(() => saveHomeDraft({ tab: 'pair', step: 1, b: null }, broken)).not.toThrow();
 		expect(takeHomeDraft(broken)).toBeNull();
+	});
+});
+
+describe('own chart across the Western and Vedic pages', () => {
+	it('says the chart in the address is the visitor own once, for the exact fragment only', () => {
+		const s = memory();
+		markOwnChart('abc123', s);
+		expect(takeOwnChart('#abc123', s)).toBe(true);
+		expect(takeOwnChart('#abc123', s)).toBe(false);
+	});
+	it('does not claim a different chart, and forgets the mark either way', () => {
+		const s = memory();
+		markOwnChart('abc123', s);
+		expect(takeOwnChart('#zzz999', s)).toBe(false);
+		expect(takeOwnChart('#abc123', s)).toBe(false);
+	});
+	it('is false with no mark, an empty address or blocked storage', () => {
+		expect(takeOwnChart('#abc123', memory())).toBe(false);
+		const s = memory();
+		markOwnChart('', s);
+		expect(takeOwnChart('', s)).toBe(false);
+		const blocked = { getItem: () => { throw new Error('blocked'); }, setItem: () => { throw new Error('blocked'); }, removeItem: () => { throw new Error('blocked'); } };
+		expect(() => markOwnChart('abc123', blocked)).not.toThrow();
+		expect(takeOwnChart('#abc123', blocked)).toBe(false);
 	});
 });

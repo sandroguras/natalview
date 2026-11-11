@@ -390,6 +390,7 @@ const pl: Messages = {
 		copyLink: 'Kopiuj link',
 		copied: 'Skopiowano',
 		toWestern: 'Otwórz jako horoskop zachodni',
+		toVedic: 'Otwórz jako horoskop wedyjski',
 		skipLabel: 'Horoskop wedyjski. Naciśnij, by pominąć animację.',
 		sharedChart: 'Horoskop wedyjski udostępniony przez kogoś',
 		basis: {

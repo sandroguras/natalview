@@ -7,7 +7,7 @@
 	import { DEFAULT_SETTINGS } from '$lib/astro/types';
 	import type { ExportMeta } from '$lib/export/aiText';
 	import BirthForm from '$lib/form/BirthForm.svelte';
-	import { saveDraft, takeDraft } from '$lib/form/draft';
+	import { saveDraft, takeDraft, takeOwnLink } from '$lib/form/draft';
 	import HomeTabs from '$lib/form/HomeTabs.svelte';
 	import type { BirthFormValue } from '$lib/form/types';
 	import { i18n } from '$lib/i18n/locale.svelte';
@@ -174,6 +174,8 @@
 	async function openShared() {
 		const link = readVedicHash(location.hash);
 		if (!link) return;
+		// The visitor's own chart, opened from the Western page: built as theirs, not shown as shared.
+		const own = takeOwnLink();
 		const id = ++seq;
 		const place = await resolveSharedPlace(link.place, i18n.locale);
 		if (id !== seq) return;
@@ -187,6 +189,7 @@
 			date: link.date, time: link.time, place, offsetOverrideMinutes: link.offsetMinutes,
 			settings: { ...form.settings, node: link.settings.node }
 		};
+		if (own) return cast();
 		track('open_shared', { mode: 'vedic' });
 		await cast({ fromLink: true });
 	}

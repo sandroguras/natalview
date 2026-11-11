@@ -3,6 +3,7 @@
 	import { track } from '$lib/analytics';
 	import { SIGN_GLYPHS, elementOf } from '$lib/astro/glyphs';
 	import type { ExportMeta } from '$lib/export/aiText';
+	import { markOwnLink } from '$lib/form/draft';
 	import { i18n } from '$lib/i18n/locale.svelte';
 	import { LOCALE_INFO } from '$lib/i18n/locales';
 	import { READING_TOPICS, type ReadingTopic } from '$lib/reading/types';
@@ -100,8 +101,9 @@
 		<span aria-live="polite">{copied ? m.vedic.copied : m.vedic.copyLink}</span>
 	</button>
 	{#if shared}<button class="own" onclick={onnew}>{m.buttons.makeOwn}</button>{/if}
-	<!-- A full page load: the home page reads the birth from its address, as from a shared link. -->
-	<a class="western" href={westernHref} data-sveltekit-reload onclick={() => track('tab_switch', tabSwitchProps('single', 'click'))}>{m.vedic.toWestern}</a>
+	<!-- A full page load: the home page reads the birth from its address. The visitor's own chart is marked as
+	     theirs on the way, so it does not arrive as a shared one; someone else's stays shared. -->
+	<a class="western" href={westernHref} data-sveltekit-reload onclick={() => { if (!shared) markOwnLink(westernHref); track('tab_switch', tabSwitchProps('single', 'click')); }}>{m.vedic.toWestern}</a>
 	<button class="edit" onclick={onedit}>{m.buttons.editDetails}</button>
 </div>
 

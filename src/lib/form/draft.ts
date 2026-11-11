@@ -56,3 +56,48 @@ export function takeHomeDraft(storage: Storage): HomeDraft | null {
 		return null;
 	}
 }
+
+const OWN_KEY = 'natal-own-chart';
+
+/**
+ * Before the visitor's own chart moves between the Western and Vedic pages: its link (the part after '#') is
+ * the address of the next page, and this note tells that page the chart is the visitor's, not one shared with
+ * them. Kept in this tab only, read once.
+ */
+export function markOwnChart(fragment: string, storage: Storage): void {
+	try {
+		storage.setItem(OWN_KEY, fragment);
+	} catch {
+		// Storage blocked: the next page shows the chart as a shared one, which still works.
+	}
+}
+
+/** Whether the chart in this address is the one marked as the visitor's own; the note is forgotten either way. */
+export function takeOwnChart(hash: string, storage: Storage): boolean {
+	try {
+		const mark = storage.getItem(OWN_KEY);
+		storage.removeItem(OWN_KEY);
+		const fragment = hash.replace(/^#/, '');
+		return !!fragment && mark === fragment;
+	} catch {
+		return false;
+	}
+}
+
+/** In the browser: marks the chart in a link to the other page as the visitor's own (sessionStorage can throw). */
+export function markOwnLink(href: string): void {
+	try {
+		markOwnChart(href.split('#')[1] ?? '', sessionStorage);
+	} catch {
+		// No storage: the next page shows the chart as shared.
+	}
+}
+
+/** In the browser: whether the chart in this page's address was marked as the visitor's own; read once. */
+export function takeOwnLink(): boolean {
+	try {
+		return takeOwnChart(location.hash, sessionStorage);
+	} catch {
+		return false;
+	}
+}

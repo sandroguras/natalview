@@ -374,6 +374,7 @@ const zh: Messages = {
 		copyLink: '复制链接',
 		copied: '已复制',
 		toWestern: '用西方星盘打开',
+		toVedic: '用吠陀星盘打开',
 		skipLabel: '吠陀星盘图。点击可跳过动画。',
 		sharedChart: '别人分享的吠陀星盘',
 		basis: {

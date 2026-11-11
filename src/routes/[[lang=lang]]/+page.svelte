@@ -29,7 +29,7 @@
 	import Wheel from '$lib/wheel/Wheel.svelte';
 	import { i18n } from '$lib/i18n/locale.svelte';
 	import { onScreen } from '$lib/share/current.svelte';
-	import { saveDraft, takeDraft, takeHomeDraft } from '$lib/form/draft';
+	import { saveDraft, takeDraft, takeHomeDraft, takeOwnLink } from '$lib/form/draft';
 	import HomeTabs from '$lib/form/HomeTabs.svelte';
 	import PersonLine from '$lib/form/PersonLine.svelte';
 	import { chipLabels, formSunSign, isTabHash, pairStepFor, precheckPair, TAB_HASH, type HomeTab, type PairStep } from '$lib/form/homeTabs';
@@ -184,12 +184,15 @@
 		if (both) return openSharedPair(both);
 		const short = parseShort(location.hash);
 		if (short) {
+			// The visitor's own chart, opened from the Vedic page: built as theirs, not shown as shared.
+			const own = takeOwnLink();
 			const place = await resolveSharedPlace(short.place, i18n.locale);
 			if (!place) {
 				engineError = msg.errors.linkPlace;
 				return;
 			}
 			form = { date: short.date, time: short.time, settings: short.settings, offsetOverrideMinutes: short.offsetMinutes, place };
+			if (own) return cast();
 			track('open_shared');
 			cast({ instant: true });
 			return;
