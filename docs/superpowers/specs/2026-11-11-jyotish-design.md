@@ -29,7 +29,7 @@ Timing (owner, 2026-11-11): build it now. The owner splits the work: building go
 ## Non-goals for the first version
 
 - Compatibility in Vedic mode. Left out of this document for now (owner, 2026-11-11).
-- Static interpretation texts for the placements. Today's texts in `src/lib/content/texts/<lang>.json` are Western and cannot be reused, and writing a Jyotish set in 13 languages is the most expensive part of the whole idea. The first version relies on the reading. (my call; open question 3)
+- Static interpretation texts for the placements. Today's texts in `src/lib/content/texts/<lang>.json` are Western and cannot be reused, and writing a Jyotish set in 13 languages is the most expensive part of the whole idea. The first version relies on the reading. (my call; open question 2)
 - Other ayanamsas (Raman, Krishnamurti and so on). Lahiri only, as the engine is set up now.
 - More divisional charts than D9, yogas, shadbala, ashtakavarga, panchanga (tithi, karana, yoga of the day), other dasha systems, transits (gochara).
 - Hindi or other Indian languages. Worth a separate decision if Indian visitors arrive.
@@ -63,13 +63,15 @@ Today's form without the settings block's zodiac and house system (fixed: sidere
 
 - North Indian style: the diamond layout, houses in fixed places, the lagna on top, sign numbers written in the houses.
 - South Indian style: the 4 by 4 square, signs in fixed places, the lagna marked.
-- The switch between them and which one is the default: open question 1. Mockups of both, phone and desktop, light and dark, come before this section is filled in.
+- **North Indian is the default**, with a switch to South Indian above the chart; the choice is remembered in the browser. (my call: the owner saw mockups of both on 2026-11-11 and left the choice to me.) Reasons: it is the picture most people recognise as a Vedic chart, so it serves shared pictures and posts better, and its houses sit in fixed places, which is how the reading speaks ("your 7th house").
+- Its two weaknesses need care from the builder. Signs are shown as numbers, which a newcomer cannot read: the table under the chart names every sign, and the builder may add a quiet aid (for example the sign's name on tap). The corner houses are tight: the layout must hold four grahas in one corner house at 375 px without overlap.
+- The mockups (throwaway, not in the repository) used two-letter abbreviations for the grahas (Su, Mo, Ma …), "As" for the lagna, a tinted first house in the North Indian chart, and sign names in the element colours plus a corner stroke on the lagna's box in the South Indian one. These are a starting point, not decisions.
 - D9 is drawn in the same style, smaller or under a tab. To be designed with the mockups.
 - Spacing and touch targets as on the rest of the site (44 px, air between groups; checked on phone and desktop).
 
 ### The table
 
-One row per graha and the lagna. Columns: name, sign, degree, house, nakshatra, pada. How the grahas and nakshatras are named in each language (Sanskrit names, the familiar planet names, or both) is open question 2.
+One row per graha and the lagna. Columns: name, sign, degree, house, nakshatra, pada. How the grahas and nakshatras are named in each language (Sanskrit names, the familiar planet names, or both) is open question 1.
 
 ### Dasha
 
@@ -134,11 +136,10 @@ All of this is standard and public; the builder should confirm each rule against
 
 ## Open questions for the owner
 
-1. **North Indian or South Indian chart as the default?** Both will be in the mockups.
-2. **Names.** Sanskrit (Surya, Chandra, Mangala …), the familiar ones (Sun, Moon, Mars …), or the familiar ones with Sanskrit next to them? My call: familiar first, Sanskrit beside it, nakshatras always by their Sanskrit names.
-3. **Reading only, or short static texts too?** For example a few lines per nakshatra of the Moon. My call: reading only at first.
+1. **Names.** Sanskrit (Surya, Chandra, Mangala …), the familiar ones (Sun, Moon, Mars …), or the familiar ones with Sanskrit next to them? My call: familiar first, Sanskrit beside it, nakshatras always by their Sanskrit names.
+2. **Reading only, or short static texts too?** For example a few lines per nakshatra of the Moon. My call: reading only at first.
 
-Answered: when to build (now; see "Why"); where it lives (own page at `/vedic`, `/jyotish` redirects; see "Where it lives"); unknown birth time (see "Unknown birth time"); what the reading is told about the dashas (see "The reading").
+Answered: when to build (now; see "Why"); chart style (North Indian first; see "The chart"); where it lives (own page at `/vedic`, `/jyotish` redirects; see "Where it lives"); unknown birth time (see "Unknown birth time"); what the reading is told about the dashas (see "The reading").
 
 ## Left to the builder
 
