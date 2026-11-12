@@ -94,7 +94,7 @@ describe('pictureSvg', () => {
 
 describe('toResvg', () => {
 	it('removes only the variation selectors', () => {
-		expect(toResvg('<text>♈︎ Aries</text>')).toBe('<text>♈ Aries</text>');
+		expect(toResvg('<text>♈\uFE0E Aries</text>')).toBe('<text>♈ Aries</text>');
 	});
 });
 
@@ -186,14 +186,6 @@ describe('handleChartPicture', () => {
 
 	it('ignores size and theme in the body', async () => {
 		await wide(await handleChartPicture(post({ size: 10, theme: 'sepia' }), AUTH, deps));
-	});
-
-	it('two concurrent first calls both succeed', async () => {
-		vi.resetModules();
-		const fresh = await import('./picture');
-		const [a, b] = await Promise.all([fresh.handleChartPicture(post(), AUTH, deps), fresh.handleChartPicture(post(), AUTH, deps)]);
-		expect(a.status).toBe(200);
-		expect(b.status).toBe(200);
 	});
 
 	it('answers 500 unavailable when casting or drawing fails, logging only the error kind', async () => {

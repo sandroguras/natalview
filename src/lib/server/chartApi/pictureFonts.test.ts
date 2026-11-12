@@ -1,4 +1,5 @@
-import { basename } from 'node:path';
+import { readdirSync, statSync } from 'node:fs';
+import { basename, dirname } from 'node:path';
 import * as fontkit from 'fontkit';
 import { describe, expect, it } from 'vitest';
 import { ASPECT_GLYPHS, BODY_GLYPHS, SIGN_GLYPHS } from '$lib/astro/glyphs';
@@ -45,7 +46,7 @@ function resolve(ch: string, stack: string, loaded: Face[]): Face | undefined {
 
 describe('pictureText', () => {
 	it('collects each role and drops the variation selector', () => {
-		const t = pictureText([{ image: { title: 'Ab', generatedOn: 'G', footer: 'F' }, result: { sun: 'S', moon: 'M', rising: 'R' }, signs: ['Овен'] }], ['♈︎']);
+		const t = pictureText([{ image: { title: 'Ab', generatedOn: 'G', footer: 'F' }, result: { sun: 'S', moon: 'M', rising: 'R' }, signs: ['Овен'] }], ['♈\uFE0E']);
 		expect(t.serif).toContain('О'); // a sign name
 		expect(t.serif).toContain('w'); // the wordmark
 		expect(t.sans).toContain('V');
@@ -129,6 +130,15 @@ describe('pictureFontFiles', () => {
 
 	it('the zodiac signs and planets share the Noto Sans Symbols design', () => {
 		const loaded = faces('en');
-		for (const ch of ['♈︎', '♓︎', '☿︎', '♇︎', '☌︎']) expect(resolve(pictureText([], [ch]).symbols, SYM, loaded)?.family, ch).toBe('Noto Sans Symbols');
+		for (const ch of ['♈\uFE0E', '♓\uFE0E', '☿\uFE0E', '♇\uFE0E', '☌\uFE0E']) expect(resolve(pictureText([], [ch]).symbols, SYM, loaded)?.family, ch).toBe('Noto Sans Symbols');
+	});
+});
+
+describe('pictureFontFiles writes atomically', () => {
+	it('leaves only complete font files, no temp parts', () => {
+		const files = pictureFontFiles('en');
+		const dir = dirname(files[0]);
+		for (const f of files) expect(statSync(f).size).toBeGreaterThan(1000);
+		expect(readdirSync(dir).filter((n) => n.endsWith('.part'))).toEqual([]);
 	});
 });

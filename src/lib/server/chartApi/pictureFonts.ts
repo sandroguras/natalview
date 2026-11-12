@@ -1,6 +1,6 @@
 // The chart picture's fonts for resvg, which has no system fonts on Vercel. The files are OFL subsets written by
 // `npm run build:picture-fonts` (scripts/picture-fonts.mjs); each family's licence sits next to them.
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, renameSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import type { Locale } from '$lib/i18n';
@@ -39,7 +39,10 @@ function files(): string[] {
 		const uri = embedded[`../fonts/picture/${name}`];
 		if (!uri) throw new Error(`picture font missing: ${name}`);
 		const file = join(dir, name);
-		writeFileSync(file, Buffer.from(uri.slice(uri.indexOf(',') + 1), 'base64'));
+		// Written under a unique name and renamed into place, so a parallel process never reads a half-written font.
+		const part = `${file}.${process.pid}.${Math.random().toString(36).slice(2)}.part`;
+		writeFileSync(part, Buffer.from(uri.slice(uri.indexOf(',') + 1), 'base64'));
+		renameSync(part, file);
 		return file;
 	}));
 }

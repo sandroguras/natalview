@@ -357,3 +357,9 @@ git commit -m "feat(api): POST /api/chart-picture for the Telegram bot"
 - [ ] **Step 3: Check the firewall rule** in the Vercel dashboard: the Chart API rule matches paths starting with
   `/api/chart`, which already covers `/api/chart-picture`. If it lists exact paths instead, add this path (owner's OK).
 - [ ] **Step 4: Check the logs** of the preview's function: no date, time or place appears for these calls.
+
+## As built
+
+- No CJK fonts: the owner declined the download, so `zh` and `ja` are refused like an unknown `lang`.
+- Symbols come from Noto Sans Symbols first, then Noto Sans Symbols 2, then Noto Sans Math (the owner approved the extra font).
+- A font family is matched by name ID 16, then name ID 1.

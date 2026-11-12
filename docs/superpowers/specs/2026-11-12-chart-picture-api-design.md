@@ -16,6 +16,8 @@ locale). It answers a PNG of the site's Instagram-format picture (`buildInstagra
 colours the site uses for saved pictures. Same key (`Authorization: Bearer <CHART_API_KEY>`), same firewall rule as
 the other Chart API paths, same "keeps nothing, logs no birth data" rules.
 
+`zh` and `ja` answer like an unknown `lang` (400 bad_request) until CJK faces are vendored (owner's choice, 2026-11-12).
+
 ## Anti-goals
 
 - A picture that differs from what the site's save button produces for the same chart, language and incognito.

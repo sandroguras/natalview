@@ -21,7 +21,7 @@ export function pictureSvg(chart: Chart, m: Messages, locale: Locale, wheel = re
 
 /** What resvg needs on top: the text-presentation selectors (U+FE0E) removed; no symbol font on the server knows them. */
 export function toResvg(svg: string): string {
-	return svg.replace(/︎/g, '');
+	return svg.replace(/\uFE0E/g, '');
 }
 
 /** The 1080x1350 PNG. */

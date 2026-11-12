@@ -3,7 +3,10 @@
 // as in github.com/google/fonts/ofl: cormorantgaramond/, instrumentsans/, golostext/, ibmplexmono/,
 // notosanssymbols/, notosanssymbols2/, notosansmath/, each with its OFL.txt. Rerun it whenever a translation the picture draws changes.
 
-const VS = '︎';
+import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const VS = '\uFE0E';
 
 /** @param {string[]} parts */
 function uniqueSorted(parts) {
@@ -30,7 +33,6 @@ export function pictureText(messages, symbols) {
 async function main() {
 	const { copyFileSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } = await import('node:fs');
 	const { join } = await import('node:path');
-	const { fileURLToPath } = await import('node:url');
 	const { default: subsetFont } = await import('subset-font');
 	const fontkit = await import('fontkit');
 
@@ -115,4 +117,4 @@ async function main() {
 	console.log(`${'total'.padEnd(34)} ${(total / 1024).toFixed(1).padStart(7)} KB`);
 }
 
-if (import.meta.main) await main();
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) await main();
