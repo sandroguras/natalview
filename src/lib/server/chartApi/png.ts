@@ -7,8 +7,8 @@ import { join } from 'node:path';
 import { Resvg } from '@resvg/resvg-js';
 import { initEphemeris } from '$lib/astro/ephemeris';
 import { fingerprintSvg } from '$lib/fingerprint/svg';
-import { castRequest, isObject, parseChartRequest } from './compute';
-import { authorized, json, logFailure, MAX_BODY_CHARS } from './handle';
+import { castRequest } from './compute';
+import { json, logFailure, readChartRequest } from './handle';
 // `?inline` makes Vite embed each file in the server bundle as a data URI, so the fonts always travel with the
 // function and no file path has to survive bundling.
 import regular from '../fonts/CormorantGaramond-Regular.ttf?inline';
@@ -49,16 +49,9 @@ const SIZE_DEFAULT = 1080;
  * PNG, or, when the birth cannot be cast (gap, overlap, invalid), the same JSON reply as /api/chart.
  */
 export async function handleFingerprint(raw: string, auth: string | null, deps: { key: string }): Promise<Response> {
-	if (!authorized(auth, deps.key)) return json(401, { error: 'unauthorized' });
-	if (raw.length > MAX_BODY_CHARS) return json(400, { error: 'bad_request' });
-	let body: unknown;
-	try {
-		body = JSON.parse(raw);
-	} catch {
-		return json(400, { error: 'bad_request' });
-	}
-	const req = parseChartRequest(body);
-	if (!req || !isObject(body)) return json(400, { error: 'bad_request' });
+	const read = readChartRequest(raw, auth, deps.key);
+	if (read instanceof Response) return read;
+	const { req, body } = read;
 	const { size: rawSize, theme = 'light' } = body;
 	if (rawSize !== undefined && (typeof rawSize !== 'number' || !Number.isFinite(rawSize))) return json(400, { error: 'bad_request' });
 	if (theme !== 'light' && theme !== 'dark') return json(400, { error: 'bad_request' });

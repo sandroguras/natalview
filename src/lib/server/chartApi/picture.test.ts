@@ -1,6 +1,6 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import UPNG from 'upng-js';
-import { beforeAll, describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { buildChart } from '$lib/astro/chart';
 import { initEphemeris } from '$lib/astro/ephemeris';
 import { julianDayUT } from '$lib/astro/julian';
@@ -10,10 +10,11 @@ import { FIX_DATE, FIX_META, FIX_WHEEL } from '$lib/i18n/__fixtures__/inputs';
 import en from '$lib/i18n/messages/en';
 import { LOCALE_INFO, LOCALES, loadMessages, type Locale } from '$lib/i18n';
 import { dateEcho } from '$lib/time/dates';
+import * as compute from './compute';
 import { castRequest } from './compute';
-import { picturePng, pictureSvg, toResvg } from './picture';
+import { handleChartPicture, picturePng, pictureSvg, toResvg } from './picture';
 import { PICTURE_DEFAULT_FAMILY, pictureFontFiles } from './pictureFonts';
-import { renderPng } from './png';
+import { handleFingerprint, renderPng } from './png';
 import { svgTexts } from './svgTexts';
 import type { ChartRequest } from './types';
 
@@ -121,5 +122,91 @@ describe('picturePng', () => {
 			if (!existsSync(reference(locale))) writeFileSync(reference(locale), png);
 			expect(pixelsOff(png, readFileSync(reference(locale))), locale).toBeLessThan(0.002);
 		}
+	});
+});
+
+describe('handleChartPicture', () => {
+	const KEY = 'k'.repeat(64);
+	const AUTH = `Bearer ${KEY}`;
+	const deps = { key: KEY };
+	const post = (extra: object = {}) => JSON.stringify({ ...BERLIN, ...extra });
+	const summary = async (res: Response) => [res.status, res.headers.get('content-type'), res.headers.get('cache-control'), await res.text()];
+	const wide = async (res: Response) => {
+		expect(res.status).toBe(200);
+		expect(res.headers.get('content-type')).toBe('image/png');
+		expect(res.headers.get('cache-control')).toBe('no-store');
+		const view = new DataView(await res.arrayBuffer());
+		expect([view.getUint32(16), view.getUint32(20)]).toEqual([1080, 1350]);
+	};
+
+	it('answers exactly what /api/fingerprint answers when there is no picture', async () => {
+		const cases: [string, string | null][] = [
+			[post(), null],
+			[post(), 'Bearer nope'],
+			['{nope', AUTH],
+			['x'.repeat(5000), AUTH],
+			['{"date":"1990-05-17"}', AUTH],
+			[post({ lang: 'xx' }), AUTH],
+			[post({ date: '2024-03-31', time: '02:30' }), AUTH],
+			[post({ date: '2023-10-29', time: '02:30' }), AUTH],
+			[post({ date: '1850-01-01' }), AUTH]
+		];
+		for (const [body, auth] of cases) {
+			expect(await summary(await handleChartPicture(body, auth, deps)), body.slice(0, 40)).toEqual(await summary(await handleFingerprint(body, auth, deps)));
+		}
+	});
+
+	it('refuses zh and ja exactly like an unknown language, still key first', async () => {
+		const unknownLang = await summary(await handleChartPicture(post({ lang: 'xx' }), AUTH, deps));
+		const castSpy = vi.spyOn(compute, 'castRequest');
+		for (const lang of ['zh', 'ja']) {
+			expect(await summary(await handleChartPicture(post({ lang }), AUTH, deps)), lang).toEqual(unknownLang);
+			expect((await handleChartPicture(post({ lang }), null, deps)).status).toBe(401);
+		}
+		expect(castSpy).not.toHaveBeenCalled();
+		castSpy.mockRestore();
+		// the fingerprint still takes them
+		expect((await handleFingerprint(post({ lang: 'zh' }), AUTH, deps)).status).toBe(200);
+	});
+
+	it('computes nothing without the key', async () => {
+		const spy = vi.spyOn(compute, 'castRequest');
+		await handleChartPicture(post(), null, deps);
+		await handleChartPicture(post(), 'Bearer nope', deps);
+		expect(spy).not.toHaveBeenCalled();
+		spy.mockRestore();
+	});
+
+	it('answers a 1080x1350 image/png, no-store', async () => {
+		await wide(await handleChartPicture(post(), AUTH, deps));
+		await wide(await handleChartPicture(post({ time: null }), AUTH, deps));
+		const place = { id: null, name: 'Longyearbyen, Svalbard', lat: 78.2232, lon: 15.6267, tz: 'Arctic/Longyearbyen' };
+		await wide(await handleChartPicture(post({ place }), AUTH, deps));
+	});
+
+	it('ignores size and theme in the body', async () => {
+		await wide(await handleChartPicture(post({ size: 10, theme: 'sepia' }), AUTH, deps));
+	});
+
+	it('two concurrent first calls both succeed', async () => {
+		vi.resetModules();
+		const fresh = await import('./picture');
+		const [a, b] = await Promise.all([fresh.handleChartPicture(post(), AUTH, deps), fresh.handleChartPicture(post(), AUTH, deps)]);
+		expect(a.status).toBe(200);
+		expect(b.status).toBe(200);
+	});
+
+	it('answers 500 unavailable when casting or drawing fails, logging only the error kind', async () => {
+		const spy = vi.spyOn(compute, 'castRequest').mockImplementation(() => {
+			throw new TypeError('secret 1990-05-17 Berlin');
+		});
+		const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+		const res = await handleChartPicture(post(), AUTH, deps);
+		expect(res.status).toBe(500);
+		expect(await res.json()).toEqual({ error: 'unavailable' });
+		expect(res.headers.get('cache-control')).toBe('no-store');
+		expect(JSON.stringify(log.mock.calls)).not.toContain('Berlin');
+		spy.mockRestore();
+		log.mockRestore();
 	});
 });
