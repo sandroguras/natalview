@@ -1,5 +1,6 @@
-// Rasterises the fingerprint SVG for the Telegram bot. resvg has no system fonts on Vercel, so the one
-// piece of text (the wordmark) is set in vendored Cormorant Garamond TTFs.
+// Rasterises the fingerprint SVG for the Telegram bot (renderPng also draws the chart picture, with its own fonts).
+// resvg has no system fonts on Vercel, so the fingerprint's one piece of text (the wordmark) is set in vendored
+// Cormorant Garamond TTFs.
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -27,11 +28,15 @@ function fonts(): string[] {
 	}));
 }
 
-/** The SVG as a PNG `size` pixels wide (the fingerprint is square). */
-export function renderPng(svg: string, size: number): Uint8Array {
+/**
+ * The SVG as a PNG `width` pixels wide. `font` names the font files and the family resvg falls back to; the
+ * fingerprint keeps its Cormorant Garamond by default.
+ */
+export function renderPng(svg: string, width: number, font?: { files: string[]; defaultFamily: string }): Uint8Array {
+	const { files, defaultFamily } = font ?? { files: fonts(), defaultFamily: 'Cormorant Garamond' };
 	return new Resvg(svg, {
-		fitTo: { mode: 'width', value: size },
-		font: { loadSystemFonts: false, fontFiles: fonts(), defaultFontFamily: 'Cormorant Garamond' }
+		fitTo: { mode: 'width', value: width },
+		font: { loadSystemFonts: false, fontFiles: files, defaultFontFamily: defaultFamily }
 	})
 		.render()
 		.asPng();
