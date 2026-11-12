@@ -1,13 +1,14 @@
-// Rasterises the fingerprint SVG for the Telegram bot. resvg has no system fonts on Vercel, so the one
-// piece of text (the wordmark) is set in vendored Cormorant Garamond TTFs.
+// Rasterises the fingerprint SVG for the Telegram bot (renderPng also draws the chart picture, with its own fonts).
+// resvg has no system fonts on Vercel, so the fingerprint's one piece of text (the wordmark) is set in vendored
+// Cormorant Garamond TTFs.
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { Resvg } from '@resvg/resvg-js';
 import { initEphemeris } from '$lib/astro/ephemeris';
 import { fingerprintSvg } from '$lib/fingerprint/svg';
-import { castRequest, isObject, parseChartRequest } from './compute';
-import { authorized, json, logFailure, MAX_BODY_CHARS } from './handle';
+import { castRequest } from './compute';
+import { json, logFailure, readChartRequest } from './handle';
 // `?inline` makes Vite embed each file in the server bundle as a data URI, so the fonts always travel with the
 // function and no file path has to survive bundling.
 import regular from '../fonts/CormorantGaramond-Regular.ttf?inline';
@@ -27,11 +28,15 @@ function fonts(): string[] {
 	}));
 }
 
-/** The SVG as a PNG `size` pixels wide (the fingerprint is square). */
-export function renderPng(svg: string, size: number): Uint8Array {
+/**
+ * The SVG as a PNG `width` pixels wide. `font` names the font files and the family resvg falls back to; the
+ * fingerprint keeps its Cormorant Garamond by default.
+ */
+export function renderPng(svg: string, width: number, font?: { files: string[]; defaultFamily: string }): Uint8Array {
+	const { files, defaultFamily } = font ?? { files: fonts(), defaultFamily: 'Cormorant Garamond' };
 	return new Resvg(svg, {
-		fitTo: { mode: 'width', value: size },
-		font: { loadSystemFonts: false, fontFiles: fonts(), defaultFontFamily: 'Cormorant Garamond' }
+		fitTo: { mode: 'width', value: width },
+		font: { loadSystemFonts: false, fontFiles: files, defaultFontFamily: defaultFamily }
 	})
 		.render()
 		.asPng();
@@ -44,16 +49,9 @@ const SIZE_DEFAULT = 1080;
  * PNG, or, when the birth cannot be cast (gap, overlap, invalid), the same JSON reply as /api/chart.
  */
 export async function handleFingerprint(raw: string, auth: string | null, deps: { key: string }): Promise<Response> {
-	if (!authorized(auth, deps.key)) return json(401, { error: 'unauthorized' });
-	if (raw.length > MAX_BODY_CHARS) return json(400, { error: 'bad_request' });
-	let body: unknown;
-	try {
-		body = JSON.parse(raw);
-	} catch {
-		return json(400, { error: 'bad_request' });
-	}
-	const req = parseChartRequest(body);
-	if (!req || !isObject(body)) return json(400, { error: 'bad_request' });
+	const read = readChartRequest(raw, auth, deps.key);
+	if (read instanceof Response) return read;
+	const { req, body } = read;
 	const { size: rawSize, theme = 'light' } = body;
 	if (rawSize !== undefined && (typeof rawSize !== 'number' || !Number.isFinite(rawSize))) return json(400, { error: 'bad_request' });
 	if (theme !== 'light' && theme !== 'dark') return json(400, { error: 'bad_request' });
