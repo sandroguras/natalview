@@ -1,6 +1,5 @@
 import { env } from '$env/dynamic/private';
-import { handleChartReading } from '$lib/server/chartApi/reading';
-import { streamReadingText } from '$lib/server/reading/claude';
+import { chartReadingStream, handleChartReading } from '$lib/server/chartApi/reading';
 import type { RequestHandler } from './$types';
 
 /** Not prerendered: a Vercel function that only the Telegram bot calls, with a key. */
@@ -14,6 +13,6 @@ export const POST: RequestHandler = async ({ request }) => {
 	return handleChartReading(await request.text(), request.headers.get('authorization'), {
 		key: env.CHART_API_KEY ?? '',
 		off: env.READING_OFF === '1' || !apiKey,
-		stream: (prompt, signal) => streamReadingText(prompt, apiKey, signal)
+		stream: chartReadingStream(apiKey)
 	});
 };

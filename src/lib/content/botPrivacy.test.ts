@@ -61,4 +61,17 @@ describe('BOT_PRIVACY', () => {
 			expect(text).toContain(words[lang][2]);
 		}
 	});
+	it('says Anthropic gets the computed charts and the question, not the birth date, time or place', () => {
+		const words = {
+			en: ['computes your chart', 'gets only the computed chart or charts', 'if you ask a question, the text of that question', 'does not get a birth date, time or place'],
+			ru: ['рассчитывается твоя карта', 'получает только рассчитанную карту или обе карты', 'а если ты задаёшь вопрос, то и текст этого вопроса', 'Даты, времени и места рождения он не получает'],
+			uk: ['розраховується твоя карта', 'отримує лише розраховану карту або обидві карти', 'а якщо ти ставиш запитання, то й текст цього запитання', 'Дати, часу й місця народження він не отримує']
+		} as const;
+		for (const lang of BOT_PRIVACY_LOCALES) {
+			const heading = { en: 'Paid readings', ru: 'Платные разборы', uk: 'Платні розбори' }[lang];
+			const paid = BOT_PRIVACY[lang].sections.find((s) => s.heading === heading)!;
+			const text = paid.body.join('\n');
+			for (const w of words[lang]) expect(text).toContain(w);
+		}
+	});
 });

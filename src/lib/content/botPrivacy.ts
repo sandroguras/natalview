@@ -76,7 +76,7 @@ export const BOT_PRIVACY: Record<BotPrivacyLocale, BotPrivacy> = {
 			{
 				heading: 'Paid readings',
 				body: [
-					'For a paid text, the bot sends your saved birth details to natalview.com and to Anthropic’s API, which make the text. For a compatibility reading it also sends the other person’s details, and for a question, the text of your question.',
+					'For a paid text, the bot sends your saved birth details to natalview.com, which computes your chart from them. For a compatibility reading it also sends the other person’s details there, and natalview.com computes both charts. Anthropic’s API, which writes the text, gets only the computed chart or charts and, if you ask a question, the text of that question. It does not get a birth date, time or place.',
 					'The other person’s details and your question are kept, encrypted, only until the text is sent, an hour at most.',
 					'The bot keeps no payment records. Telegram keeps the transaction. The daily totals also count invoices, payments and refunds.'
 				]
@@ -152,7 +152,7 @@ export const BOT_PRIVACY: Record<BotPrivacyLocale, BotPrivacy> = {
 			{
 				heading: 'Платные разборы',
 				body: [
-					'Для платного текста бот отправляет сохранённые данные рождения на natalview.com и в API Anthropic, которые и делают текст. Для разбора совместимости он отправляет ещё и данные другого человека, а для вопроса текст твоего вопроса.',
+					'Для платного текста бот отправляет сохранённые данные рождения на natalview.com, где по ним рассчитывается твоя карта. Для разбора совместимости он отправляет туда и данные другого человека, и natalview.com рассчитывает обе карты. API Anthropic, который пишет текст, получает только рассчитанную карту или обе карты, а если ты задаёшь вопрос, то и текст этого вопроса. Даты, времени и места рождения он не получает.',
 					'Данные другого человека и твой вопрос хранятся в зашифрованном виде только до отправки текста, не дольше часа.',
 					'Бот не хранит записей об оплате. Транзакцию хранит Telegram. В общие итоги по дням входят и счета, и оплаты, и возвраты.'
 				]
@@ -228,7 +228,7 @@ export const BOT_PRIVACY: Record<BotPrivacyLocale, BotPrivacy> = {
 			{
 				heading: 'Платні розбори',
 				body: [
-					'Для платного тексту бот надсилає збережені дані народження на natalview.com і до API Anthropic, які й роблять текст. Для розбору сумісності він надсилає ще й дані іншої людини, а для запитання текст твого запитання.',
+					'Для платного тексту бот надсилає збережені дані народження на natalview.com, де за ними розраховується твоя карта. Для розбору сумісності він надсилає туди й дані іншої людини, і natalview.com розраховує обидві карти. API Anthropic, який пише текст, отримує лише розраховану карту або обидві карти, а якщо ти ставиш запитання, то й текст цього запитання. Дати, часу й місця народження він не отримує.',
 					'Дані іншої людини й твоє запитання зберігаються в зашифрованому вигляді лише до надсилання тексту, не довше години.',
 					'Бот не зберігає записів про оплату. Транзакцію зберігає Telegram. До загальних підсумків за днями входять і рахунки, і оплати, і повернення.'
 				]

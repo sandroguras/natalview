@@ -1,7 +1,25 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { Reading } from '$lib/reading/types';
 import type { Prompt } from '../reading/prompt';
-import { handleChartReading } from './reading';
+import { chartReadingStream, handleChartReading } from './reading';
+
+/** The SDK's client options, as the stream built them. */
+const clients = vi.hoisted(() => [] as { maxRetries?: number; timeout?: number }[]);
+vi.mock('@anthropic-ai/sdk', () => ({
+	default: class {
+		constructor(opts: { maxRetries?: number; timeout?: number }) {
+			clients.push(opts);
+		}
+		messages = {
+			stream: () => ({
+				async *[Symbol.asyncIterator]() {
+					yield { type: 'content_block_delta', delta: { type: 'text_delta', text: 'x' } };
+				},
+				finalMessage: async () => ({ stop_reason: 'end_turn' })
+			})
+		};
+	}
+}));
 
 const KEY = 'secret';
 const AUTH = `Bearer ${KEY}`;
@@ -103,5 +121,14 @@ describe('handleChartReading', () => {
 	it('503 when the JSON never completes or the stream is empty', async () => {
 		expect((await call(single, deps(fake([text.slice(0, text.length - 10)]).stream))).status).toBe(503);
 		expect((await call(single, deps(fake([]).stream))).status).toBe(503);
+	});
+
+	it('the bot’s stream calls Claude without retries: a slow failure must leave the bot time to answer', async () => {
+		clients.length = 0;
+		const chunks: string[] = [];
+		for await (const c of chartReadingStream('k')({ system: 's', user: 'u', schema: {} } as unknown as Prompt, new AbortController().signal)) chunks.push(c);
+		expect(chunks).toEqual(['x']);
+		expect(clients).toHaveLength(1);
+		expect(clients[0].maxRetries).toBe(0);
 	});
 });

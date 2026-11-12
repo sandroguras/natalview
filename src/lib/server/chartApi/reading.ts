@@ -7,6 +7,7 @@ import { PAIR_TOPICS, type PairTopic } from '$lib/content/pair';
 import { loadMessages } from '$lib/i18n';
 import { pairRequest, singleRequest } from '$lib/reading/payload';
 import { READING_TOPICS, type ReadingTopic } from '$lib/reading/types';
+import { streamReadingText } from '../reading/claude';
 import { cleanReadingText, cleanSection } from '../reading/clean';
 import { buildPrompt, pairNames, type Prompt } from '../reading/prompt';
 import { SectionScanner } from '../reading/scanner';
@@ -25,6 +26,15 @@ export interface ChartReadingDeps {
 }
 
 const BAD = () => json(400, { error: 'bad_request' });
+
+/**
+ * The model call for this endpoint: one try, no retries. The bot waits a fixed time for the reading, so a retry after
+ * a slow failure would only use up the time the bot needs to tell the person.
+ */
+export const chartReadingStream =
+	(apiKey: string): ChartReadingDeps['stream'] =>
+	(prompt, signal) =>
+		streamReadingText(prompt, apiKey, signal, 0);
 
 /**
  * POST /api/chart-reading: `{ mode: 'single', topic, lang, person }` or `{ mode: 'pair', topic, lang, a, b }`, each

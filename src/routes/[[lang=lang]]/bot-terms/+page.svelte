@@ -16,7 +16,7 @@
 
 <svelte:head>
 	<title>{p.title}</title>
-	<!-- Only for the link set in BotFather: kept out of search results and out of the site's navigation. -->
+	<!-- Only for the links the bot sends (/paysupport, /terms): kept out of search results and out of the site's navigation. -->
 	<meta name="robots" content="noindex" />
 	<meta property="og:site_name" content={SITE_NAME} />
 	<meta property="og:title" content={p.title} />
