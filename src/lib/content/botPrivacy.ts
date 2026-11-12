@@ -20,7 +20,7 @@ export interface BotPrivacy {
 export const BOT_PRIVACY: Record<BotPrivacyLocale, BotPrivacy> = {
 	en: {
 		title: 'Privacy policy of the NatalView bot',
-		updated: 'Last updated 11 November 2026',
+		updated: 'Last updated 12 November 2026',
 		sections: [
 			{
 				heading: 'Who runs the bot',
@@ -39,7 +39,7 @@ export const BOT_PRIVACY: Record<BotPrivacyLocale, BotPrivacy> = {
 			{
 				heading: 'What is saved (only if you agree)',
 				body: [
-					'The bot saves your chart only after you tap “Yes, save”.',
+					'The bot saves your chart only after you tap “Yes, it’s mine” under the question “Is this your chart?”, which says that tapping it saves the chart.',
 					'Then it keeps your birth date, time and place, your Telegram user id, the language you chose, and when you agreed.',
 					'It does not keep your name, username, photo or messages.',
 					'Saved data is encrypted, and the key is kept apart from the data.',
@@ -88,7 +88,7 @@ export const BOT_PRIVACY: Record<BotPrivacyLocale, BotPrivacy> = {
 	},
 	ru: {
 		title: 'Политика конфиденциальности бота NatalView',
-		updated: 'Обновлено 11 ноября 2026 года',
+		updated: 'Обновлено 12 ноября 2026 года',
 		sections: [
 			{
 				heading: 'Кто управляет ботом',
@@ -107,7 +107,7 @@ export const BOT_PRIVACY: Record<BotPrivacyLocale, BotPrivacy> = {
 			{
 				heading: 'Что сохраняется (только с твоего согласия)',
 				body: [
-					'Бот сохраняет карту, только если ты нажмёшь «Да, сохранить».',
+					'Бот сохраняет карту, только если ты нажмёшь «Да, моя» под вопросом «Это твоя карта?», где сказано, что это сохранит карту.',
 					'Тогда он хранит дату, время и место рождения, твой id пользователя Telegram, выбранный язык и момент согласия.',
 					'Бот не хранит ни твоё имя, ни @username, ни фото, ни сообщения.',
 					'Сохранённые данные зашифрованы, а ключ хранится отдельно от них.',
@@ -156,7 +156,7 @@ export const BOT_PRIVACY: Record<BotPrivacyLocale, BotPrivacy> = {
 	},
 	uk: {
 		title: 'Політика конфіденційності бота NatalView',
-		updated: 'Оновлено 11 листопада 2026 року',
+		updated: 'Оновлено 12 листопада 2026 року',
 		sections: [
 			{
 				heading: 'Хто керує ботом',
@@ -175,7 +175,7 @@ export const BOT_PRIVACY: Record<BotPrivacyLocale, BotPrivacy> = {
 			{
 				heading: 'Що зберігається (лише з твоєї згоди)',
 				body: [
-					'Бот зберігає карту, лише якщо ти натиснеш «Так, зберегти».',
+					'Бот зберігає карту, лише якщо ти натиснеш «Так, моя» під питанням «Це твоя карта?», де сказано, що це збереже карту.',
 					'Тоді він зберігає дату, час і місце народження, твій id користувача Telegram, обрану мову та момент згоди.',
 					'Бот не зберігає ні твого імені, ні @username, ні фото, ні повідомлень.',
 					'Збережені дані зашифровані, а ключ зберігається окремо від них.',
