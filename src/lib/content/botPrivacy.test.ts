@@ -52,4 +52,13 @@ describe('BOT_PRIVACY', () => {
 			expect(text).toContain('natalview.com');
 		}
 	});
+	it('has a paid readings section in every language', () => {
+		const words = { en: ['Paid readings', 'Anthropic', 'no payment records'], ru: ['Платные разборы', 'Anthropic', 'не хранит записей'], uk: ['Платні розбори', 'Anthropic', 'не зберігає записів'] } as const;
+		for (const lang of BOT_PRIVACY_LOCALES) {
+			const p = BOT_PRIVACY[lang];
+			expect(p.sections.map((s) => s.heading)).toContain(words[lang][0]);
+			const text = all(lang).join('\n');
+			expect(text).toContain(words[lang][2]);
+		}
+	});
 });

@@ -74,6 +74,14 @@ export const BOT_PRIVACY: Record<BotPrivacyLocale, BotPrivacy> = {
 				]
 			},
 			{
+				heading: 'Paid readings',
+				body: [
+					'For a paid text, the bot sends your saved birth details to natalview.com and to Anthropic’s API, which make the text. For a compatibility reading it also sends the other person’s details, and for a question, the text of your question.',
+					'The other person’s details and your question are kept, encrypted, only until the text is sent, an hour at most.',
+					'The bot keeps no payment records. Telegram keeps the transaction. The daily totals also count invoices, payments and refunds.'
+				]
+			},
+			{
 				heading: 'Who else gets your data',
 				body: [
 					'Apart from that, nothing is sold or shared with anyone.',
@@ -142,6 +150,14 @@ export const BOT_PRIVACY: Record<BotPrivacyLocale, BotPrivacy> = {
 				]
 			},
 			{
+				heading: 'Платные разборы',
+				body: [
+					'Для платного текста бот отправляет сохранённые данные рождения на natalview.com и в API Anthropic, которые и делают текст. Для разбора совместимости он отправляет ещё и данные другого человека, а для вопроса текст твоего вопроса.',
+					'Данные другого человека и твой вопрос хранятся в зашифрованном виде только до отправки текста, не дольше часа.',
+					'Бот не хранит записей об оплате. Транзакцию хранит Telegram. В общие итоги по дням входят и счета, и оплаты, и возвраты.'
+				]
+			},
+			{
 				heading: 'Кто ещё получает данные',
 				body: [
 					'Кроме этого, данные никому не продаются и не передаются.',
@@ -207,6 +223,14 @@ export const BOT_PRIVACY: Record<BotPrivacyLocale, BotPrivacy> = {
 					'Щоб побудувати карту, бот надсилає дані на сервери natalview.com. Вони розраховують карту й нічого не зберігають.',
 					'Кнопка «Повна карта» відкриває natalview.com, а там усе працює так, як описано на самому сайті.',
 					'Якщо ти попросиш там розбір від ШІ, для нього карту надішлють до API Anthropic. Вона не зберігається.'
+				]
+			},
+			{
+				heading: 'Платні розбори',
+				body: [
+					'Для платного тексту бот надсилає збережені дані народження на natalview.com і до API Anthropic, які й роблять текст. Для розбору сумісності він надсилає ще й дані іншої людини, а для запитання текст твого запитання.',
+					'Дані іншої людини й твоє запитання зберігаються в зашифрованому вигляді лише до надсилання тексту, не довше години.',
+					'Бот не зберігає записів про оплату. Транзакцію зберігає Telegram. До загальних підсумків за днями входять і рахунки, і оплати, і повернення.'
 				]
 			},
 			{
