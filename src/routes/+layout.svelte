@@ -7,6 +7,7 @@
 	import { beforeSend } from '$lib/analytics';
 	import SkyBackground from '$lib/sky/SkyBackground.svelte';
 	import { headFor } from '$lib/i18n/head';
+	import { SITE_NAME, SITE_URL } from '$lib/site';
 	import { setLocale } from '$lib/i18n/locale.svelte';
 
 	let { data, children } = $props();
@@ -40,7 +41,11 @@
 		<meta property="og:description" content={head.description} />
 		<meta property="og:url" content={head.canonical} />
 		<meta property="og:locale" content={head.og.locale} />
-		<meta name="twitter:card" content="summary" />
+		<meta property="og:image" content={`${SITE_URL}/brand/og.jpg`} />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content={SITE_NAME} />
+		<meta name="twitter:card" content="summary_large_image" />
 	{/if}
 </svelte:head>
 
