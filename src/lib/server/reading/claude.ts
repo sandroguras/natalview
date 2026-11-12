@@ -5,10 +5,11 @@ export const READING_MODEL = 'claude-haiku-5-5';
 
 /**
  * The reading as it is written: text chunks of one JSON object (the schema). Thinking is left to low effort: a reading
- * is writing, not reasoning. Throws on any API failure (spent credit, spend limit, overload, refusal).
+ * is writing, not reasoning. Throws on any API failure (spent credit, spend limit, overload, refusal). `retries`: how
+ * often the SDK tries again after a failed call; the page's reading keeps one.
  */
-export async function* streamReadingText(prompt: Prompt, apiKey: string, signal: AbortSignal): AsyncIterable<string> {
-	const client = new Anthropic({ apiKey, maxRetries: 1, timeout: 55_000 });
+export async function* streamReadingText(prompt: Prompt, apiKey: string, signal: AbortSignal, retries = 1): AsyncIterable<string> {
+	const client = new Anthropic({ apiKey, maxRetries: retries, timeout: 55_000 });
 	const stream = client.messages.stream(
 		{
 			model: READING_MODEL,
