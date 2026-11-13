@@ -21,6 +21,10 @@
 	import { resolveSharedPlace } from '$lib/places/sharedPlace';
 	import type { Place } from '$lib/form/types';
 	import CastStrip from '$lib/table/CastStrip.svelte';
+	import SkyBar from '$lib/transits/SkyBar.svelte';
+	import { SkyState } from '$lib/transits/skyState.svelte';
+	import { setSkyState } from '$lib/transits/context';
+	import { skyBuildTotal } from '$lib/wheel/skyTimeline';
 	import ChartTable from '$lib/table/ChartTable.svelte';
 	import Footer from '$lib/ui/Footer.svelte';
 	import SiteHeader from '$lib/ui/SiteHeader.svelte';
@@ -109,6 +113,39 @@
 	const chips = $derived(chipLabels(signA, signB, msg));
 	const paired = $derived(view === 'pair' && chart && pair ? { a: chart, b: pair.chart, labels: pairLabels(chart, pair.chart, msg) } : null);
 	const shown = $derived(paired && show === 'b' ? paired.b : chart);
+
+	// Transits: one sky state per chart (off, today); a new chart, a link or a language switch starts over.
+	let sky = $state.raw<SkyState | null>(null);
+	setSkyState(() => sky);
+	$effect.pre(() => {
+		const c = chart;
+		const next = c ? new SkyState(c) : null;
+		sky = next;
+		return () => next?.destroy();
+	});
+	/** The sky lives on the Natal view of one chart only: Match and the second form turn it off. */
+	const skyHere = $derived(!!sky && !!chart && showResult && view === 'single');
+	$effect(() => {
+		if (!skyHere && sky?.on) sky.turnOff();
+	});
+	/** Milliseconds since the sky was turned on, for the ring's build; Infinity once built (or with reduced motion). */
+	let skyT = $state(Infinity);
+	let skyRaf = 0;
+	function playSkyBuild() {
+		cancelAnimationFrame(skyRaf);
+		if (matchMedia('(prefers-reduced-motion: reduce)').matches || !sky || !chart) return void (skyT = Infinity);
+		const asc = chart.points.find((p) => p.id === 'asc')?.lon ?? 0;
+		const total = skyBuildTotal(sky.sky.map((p) => (((p.lon - asc) % 360) + 360) % 360 / 360));
+		const t0 = performance.now();
+		skyT = 0;
+		const frame = (now: number) => {
+			skyT = now - t0 >= total ? Infinity : now - t0;
+			if (skyT !== Infinity) skyRaf = requestAnimationFrame(frame);
+		};
+		skyRaf = requestAnimationFrame(frame);
+	}
+	onMount(() => () => cancelAnimationFrame(skyRaf));
+	const wheelSky = $derived(skyHere && sky?.on ? { points: sky.sky, selected: sky.selected, t: skyT } : null);
 	/** The pair view always shows finished wheels: switching redraws at once. */
 	const wheelT = $derived(paired ? Infinity : t);
 	const sunOf = (c: Chart) => c.points.find((p) => p.id === 'sun')!.sign;
@@ -600,12 +637,13 @@
 			     A single chart keeps one layer (key 'a'), so casting is unchanged. -->
 			{#key paired ? show : 'a'}
 				<div class="wheel-layer" in:fade={swap} out:fade={swap}>
-					<Wheel chart={shown} t={wheelT} onskip={finish} />
+					<Wheel chart={shown} t={wheelT} onskip={finish} sky={wheelSky} />
 				</div>
 			{/key}
 			<WheelSparks quiet={!!chart && t !== Infinity} />
 		</div>
 		{#if shown}<CastStrip chart={shown} t={wheelT} />{/if}
+		{#if skyHere && sky}<SkyBar {sky} onturnon={playSkyBuild} />{/if}
 	</div>
 	<div class="panel" bind:this={panelEl} style:align-self={pins && 'start'} style:margin-top={pins && `${pins.panel}px`}>
 		{#if engineError}<p class="err">{engineError}</p>{/if}

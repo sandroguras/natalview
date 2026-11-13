@@ -24,7 +24,10 @@ export const ANALYTICS_EVENTS = [
 	'reading_done',
 	'reading_fail',
 	'reading_save',
-	'vedic_style'
+	'vedic_style',
+	'sky_on',
+	'sky_move',
+	'sky_pick'
 ] as const;
 export type AnalyticsEvent = (typeof ANALYTICS_EVENTS)[number];
 
