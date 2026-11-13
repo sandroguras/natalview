@@ -1,0 +1,341 @@
+{
+ "aspectTypes": {
+  "conjunction": "A conjunction is a 0° angle: two forces sitting together and acting as one.",
+  "sextile": "A sextile is a 60° angle: a friendly link that opens doors when you make a small effort.",
+  "square": "A square is a 90° angle: friction that pushes you to act and grow.",
+  "trine": "A trine is a 120° angle: an easy flow where talents come naturally.",
+  "opposition": "An opposition is a 180° angle: a tug between two sides that asks you to find balance."
+ },
+ "pairs": {
+  "sun-moon": [
+   "What you want and what you need may line up closely, giving you a focused, wholehearted way of living.",
+   "Head and heart tend to agree with each other, so you may feel at ease in your own skin.",
+   "What you aim for and what feels comfortable may not always match. Learning to honour both can make you deeply self-aware."
+  ],
+  "sun-mercury": [
+   "Your thoughts and your sense of self may be closely tied, so you tend to speak with conviction and think about who you are.",
+   "Ideas tend to come to you clearly, and you may find it easy to put your purpose into words.",
+   "Thinking and identity can pull in different directions, which may sharpen your mind as you sort out what you truly believe."
+  ],
+  "sun-venus": [
+   "Charm and warmth may be woven into who you are. You tend to value beauty, kindness and good company.",
+   "Affection and self-expression tend to flow together, so you may find it natural to be liked and to like yourself.",
+   "What you want for yourself and what you want from others may compete. Balancing the two can teach you graceful self-respect."
+  ],
+  "sun-mars": [
+   "Drive and identity may be fused into one bold force. You tend to go after what you want with energy and courage.",
+   "Confidence and action tend to work as a team, so you may find it easy to turn plans into progress.",
+   "Restless energy may push against your sense of self, stirring impatience. Channelled well, it can become real courage."
+  ],
+  "sun-jupiter": [
+   "Optimism may sit at the core of who you are. You tend to think big, trust life and lift others with your enthusiasm.",
+   "Luck can seem to meet you halfway, and generosity tends to come easily. Growth may feel like a natural rhythm.",
+   "A wish for more can push you to overreach at times. Learning where enough is can turn your big heart into wisdom."
+  ],
+  "sun-saturn": [
+   "Seriousness and purpose may blend in you, giving you a steady, responsible core that grows stronger with age.",
+   "Discipline tends to support your goals, so you may build things patiently and earn respect over time.",
+   "Self-doubt or a heavy sense of duty can weigh on your confidence. Working through it may give you rare inner strength."
+  ],
+  "sun-uranus": [
+   "Your sense of self may be bound up with freedom and originality. You tend to stand out without trying.",
+   "Fresh ideas tend to come easily, and you may find ways to be yourself that inspire others to do the same.",
+   "A hunger for freedom may clash with stability, bringing sudden changes of direction. Embraced, it can make you a true innovator."
+  ],
+  "sun-neptune": [
+   "Imagination and identity may merge, giving you a dreamy, compassionate nature and a gift for art or care.",
+   "Intuition tends to guide you gently, and you may find meaning through creativity, music or helping others.",
+   "Your sense of self can feel blurry at times, and others may project onto you. Clear boundaries can turn this into deep empathy."
+  ],
+  "sun-pluto": [
+   "Intensity may be at the heart of who you are. You tend to go deep, and you may reinvent yourself more than once.",
+   "Inner power tends to support your goals, giving you staying power and a knack for real transformation.",
+   "Power struggles may shape your path, inside or with others. Facing them can give you remarkable resilience."
+  ],
+  "sun-asc": [
+   "What people see tends to be exactly who you are. You may come across as bright, direct and self-assured.",
+   "Your inner self and outer style tend to match well, so first impressions may feel genuine and easy.",
+   "How you come across may differ from how you feel inside. Bridging the gap can make you more fully yourself with others."
+  ],
+  "sun-mc": [
+   "Your purpose and your public path may be closely linked. You tend to want work that shows who you are.",
+   "Career and identity tend to support each other, so recognition may come when you simply act like yourself.",
+   "Personal goals and public expectations can pull apart at times. Finding your own version of success can be the reward."
+  ],
+  "moon-mercury": [
+   "Feelings and thoughts may run together, so you tend to talk about emotions easily and remember things by how they felt.",
+   "Heart and mind tend to cooperate, giving you a warm, intuitive way of communicating.",
+   "Logic and emotion may argue inside you. Letting each have a voice can make you both thoughtful and wise."
+  ],
+  "moon-venus": [
+   "Tenderness may come naturally to you. You tend to need affection, beauty and a gentle, pleasant home.",
+   "Comfort and love tend to flow together, so you may be easy to be close to and quick to make others feel welcome.",
+   "What soothes you and what you desire may not always agree. Sorting this out can bring you emotional maturity."
+  ],
+  "moon-mars": [
+   "Feelings may turn into action fast. You tend to be passionate, protective and quick to respond.",
+   "Emotion and energy tend to work together, giving you the courage to act on what you feel.",
+   "Strong feelings can flare into frustration when needs go unmet. With practice, this fire can become honest, brave care."
+  ],
+  "moon-jupiter": [
+   "A big, generous heart may be one of your gifts. You tend to feel hopeful and to care for others freely.",
+   "Emotional optimism tends to come easily, and you may bounce back from setbacks with grace.",
+   "Feelings can swell larger than the moment calls for. Learning moderation may turn your warmth into lasting support."
+  ],
+  "moon-saturn": [
+   "Your feelings may be serious and carefully held. You tend to show love through loyalty and dependable care.",
+   "Emotional steadiness tends to come with time, and you may be a calm, reliable presence for others.",
+   "You may have learned early to keep feelings in check. Softening that guard can reveal a deep, lasting strength."
+  ],
+  "moon-uranus": [
+   "Your emotions may be lively and unpredictable. You tend to need freedom and space, even in close bonds.",
+   "Emotional independence tends to feel natural, and you may handle change with surprising calm.",
+   "Sudden mood shifts may surprise you and others. Making room for freedom can turn this into emotional originality."
+  ],
+  "moon-neptune": [
+   "Sensitivity may run very deep. You tend to absorb moods, dream vividly and feel what others feel.",
+   "Intuition and compassion tend to flow together, so you may comfort people without needing words.",
+   "Feelings can become hazy or overwhelming at times. Rest and clear boundaries may turn this into deep empathy."
+  ],
+  "moon-pluto": [
+   "Emotions may run intense and private. You tend to bond deeply and sense what lies beneath the surface.",
+   "Emotional depth tends to be a strength, giving you insight and the ability to heal and renew yourself.",
+   "Strong feelings and a need for control may collide. Learning to let go can bring you powerful emotional freedom."
+  ],
+  "moon-asc": [
+   "Your feelings may show openly on your face. People tend to see you as caring, sensitive and approachable.",
+   "Warmth tends to come across naturally, so others may feel at home with you quickly.",
+   "What you feel and how you appear may not quite match. Letting your real mood show can bring closer connections."
+  ],
+  "moon-mc": [
+   "Home and career may be closely tied. You tend to want work that feels nurturing or emotionally meaningful.",
+   "Caring instincts tend to support your public life, and you may be valued for how you look after people.",
+   "Family needs and ambitions can pull against each other. Balancing them may give you a uniquely grounded success."
+  ],
+  "mercury-venus": [
+   "Your words may carry charm and grace. You tend to speak kindly and enjoy beautiful ideas, art and language.",
+   "Tact tends to come easily, so you may smooth over conflicts and say things in a way people enjoy hearing.",
+   "Honesty and the wish to please may tug at each other. Finding kind but clear words can become your gift."
+  ],
+  "mercury-mars": [
+   "Your mind may be quick and sharp. You tend to speak directly and enjoy a lively debate.",
+   "Thought and action tend to work together, so you may decide fast and follow through with energy.",
+   "Words can come out sharper than you intend. Pausing a moment may turn a quick temper into persuasive strength."
+  ],
+  "mercury-jupiter": [
+   "Your thinking may be broad and hopeful. You tend to love big ideas, learning and sharing what you know.",
+   "Learning tends to come easily, and you may be a natural teacher, storyteller or guide.",
+   "Big ideas can outrun the details at times. Checking the small print may turn your vision into wise judgement."
+  ],
+  "mercury-saturn": [
+   "Your mind may be careful and structured. You tend to think things through and speak with weight.",
+   "Focus and patience tend to support your thinking, so you may master complex subjects over time.",
+   "Self-doubt may slow your words or make you overly cautious. Trusting your mind can turn this into real authority."
+  ],
+  "mercury-uranus": [
+   "Your thinking may be original and lightning fast. You tend to have sudden insights others miss.",
+   "Inventive ideas tend to flow freely, and you may explain new concepts in ways people grasp quickly.",
+   "Restless thoughts can jump ahead of others or clash with convention. Patience can turn this into brilliance."
+  ],
+  "mercury-neptune": [
+   "Your mind may think in images and feelings. You tend to be imaginative, poetic and intuitive.",
+   "Imagination and words tend to work together, giving you a gift for stories, music or gentle persuasion.",
+   "Details can slip or meanings blur at times. Writing things down may help your rich imagination shine."
+  ],
+  "mercury-pluto": [
+   "Your mind may be probing and intense. You tend to dig until you find the truth beneath the surface.",
+   "Insight tends to come naturally, and you may be skilled at research, strategy or understanding people.",
+   "Thoughts can become fixed or words too forceful. Staying open can turn this depth into powerful persuasion."
+  ],
+  "mercury-asc": [
+   "You may come across as curious, talkative and quick. Conversation tends to be your way of meeting the world.",
+   "Ideas and presence tend to align, so people may find you easy to talk to and quick to understand.",
+   "What you think and how you come across can seem out of step. Finding your own voice may close that gap."
+  ],
+  "mercury-mc": [
+   "Communication may be central to your career. You tend to be drawn to work with words, ideas or teaching.",
+   "Your ideas tend to support your public path, and you may be known for clear thinking.",
+   "Your opinions and your professional role may clash at times. Speaking up wisely can become a career strength."
+  ],
+  "venus-mars": [
+   "Desire and affection may blend into one warm, magnetic force. You tend to love with passion and openness.",
+   "Romance and drive tend to work together, so you may pursue what you love with both grace and energy.",
+   "Wanting closeness and wanting independence may pull against each other. Balancing them can bring vivid, honest love."
+  ],
+  "venus-jupiter": [
+   "Generosity and charm may come together in you. You tend to enjoy pleasure, beauty and sharing good things.",
+   "Good fortune in friendship and love tends to come easily, and you may bring joy wherever you go.",
+   "A love of indulgence can run ahead of what is wise. Finding balance may turn your generosity into lasting abundance."
+  ],
+  "venus-saturn": [
+   "Love may feel serious and lasting to you. You tend to value loyalty and commitment over passing romance.",
+   "Patience in love tends to pay off, and relationships may grow stronger and more rewarding over time.",
+   "Fear of rejection or a sense of unworthiness may hold you back in love. Working through it can build deep, mature bonds."
+  ],
+  "venus-uranus": [
+   "Your taste in love and beauty may be unusual and exciting. You tend to need freedom within closeness.",
+   "Unconventional tastes tend to work in your favour, and you may attract interesting, original people.",
+   "Closeness and freedom may tug at each other, making love feel unpredictable. Honest space can keep bonds alive."
+  ],
+  "venus-neptune": [
+   "Romance may feel dreamy and idealistic. You tend to love with compassion and a strong artistic sense.",
+   "Imagination and affection tend to flow together, giving you a gift for art, music or tender care.",
+   "Idealising others can lead to disappointment at times. Seeing people clearly may turn this into true devotion."
+  ],
+  "venus-pluto": [
+   "Love may be intense and all-or-nothing for you. You tend to form deep, transforming bonds.",
+   "Depth in love tends to be a strength, and you may be able to renew relationships through honesty.",
+   "Jealousy or a fear of loss may stir in close bonds. Facing it openly can make your love deeply resilient."
+  ],
+  "venus-asc": [
+   "You may come across as charming and pleasant to be around. People tend to warm to you quickly.",
+   "Grace tends to show in how you present yourself, and you may have a natural eye for style.",
+   "Pleasing others and being yourself may compete. Choosing what feels true can make your charm even more real."
+  ],
+  "venus-mc": [
+   "Beauty, harmony or people skills may shape your career. You tend to be well liked in public life.",
+   "Diplomacy tends to help your career, and you may do well in creative, social or caring fields.",
+   "Personal pleasures and public duties may pull apart. Finding work you love can bring the two together."
+  ],
+  "mars-jupiter": [
+   "Energy and optimism may merge into great enthusiasm. You tend to chase big goals with confidence.",
+   "Action and opportunity tend to align, so your efforts may lead to growth and success.",
+   "Big energy can lead to overconfidence or overdoing things. Pacing yourself can turn drive into lasting achievement."
+  ],
+  "mars-saturn": [
+   "Drive and discipline may fuse into steady, determined effort. You tend to work hard and endure.",
+   "Patience and energy tend to support each other, so you may achieve through persistence and careful planning.",
+   "Starting and stopping may frustrate you at times. Learning patient effort can make your strength nearly unshakable."
+  ],
+  "mars-uranus": [
+   "Your energy may come in sudden, electric bursts. You tend to act boldly and independently.",
+   "Courage and originality tend to work together, so you may be quick to try new paths.",
+   "Impulsiveness can lead to restlessness or rebellion. Channelling it into a cause can make you a bold pioneer."
+  ],
+  "mars-neptune": [
+   "Your drive may be guided by ideals and intuition. You tend to act for a cause or a dream.",
+   "Inspiration tends to fuel your actions, and you may work tirelessly for art, kindness or a vision.",
+   "Energy can scatter or motivation fade without a clear aim. A meaningful goal may turn this into quiet strength."
+  ],
+  "mars-pluto": [
+   "Your willpower may be intense and focused. You tend to pursue goals with great determination.",
+   "Strength and endurance tend to come together, giving you power to overcome obstacles.",
+   "Strong will can spill into control or conflict. Directed well, it may become extraordinary resilience."
+  ],
+  "mars-asc": [
+   "You may come across as energetic, bold and direct. People tend to notice your drive straight away.",
+   "Confidence tends to show naturally, so you may lead with courage and get things moving.",
+   "Your energy and your outward style may clash, so you can seem more forceful than you mean. Awareness can turn it into strength."
+  ],
+  "mars-mc": [
+   "Ambition may drive your career strongly. You tend to want to lead and to make your mark.",
+   "Energy tends to support your goals, and you may advance through effort and initiative.",
+   "Your drive may meet resistance from bosses or rules. Choosing your battles can turn this into leadership."
+  ],
+  "jupiter-saturn": [
+   "Hope and caution may blend into practical wisdom. You tend to grow steadily and plan for the long term.",
+   "Vision and structure tend to work together, so you may turn big ideas into solid results.",
+   "Optimism and caution may pull against each other. Learning when to expand and when to hold can bring sound judgement."
+  ],
+  "jupiter-uranus": [
+   "Sudden opportunities may come your way. You tend to seek freedom, growth and exciting new ideas.",
+   "Luck and originality tend to combine, and you may find success through innovation.",
+   "Restless hopes can lead to sudden changes of plan. Grounding them can turn breakthroughs into real progress."
+  ],
+  "jupiter-neptune": [
+   "Faith and imagination may merge into a strong spiritual or creative streak. You tend to see the best in life.",
+   "Compassion and vision tend to flow together, and you may find meaning in art, ideals or service.",
+   "Dreams can grow larger than reality allows. Staying grounded may turn your idealism into real inspiration."
+  ],
+  "jupiter-pluto": [
+   "A drive for growth and influence may run strong in you. You tend to aim for meaningful impact.",
+   "Power and opportunity tend to align, so you may achieve a lot through focus and conviction.",
+   "Ambition can push toward excess or power struggles. Using it with care can make you a force for good."
+  ],
+  "jupiter-asc": [
+   "You may come across as warm, open and optimistic. People tend to find you generous and uplifting.",
+   "Friendliness tends to show naturally, and opportunities may come to you through how you meet people.",
+   "Big ideas can make you seem larger than life or overpromising. Matching words with action builds real trust."
+  ],
+  "jupiter-mc": [
+   "Growth and luck may be tied to your career. You tend to aim high and may find success in public life.",
+   "Opportunities tend to support your path, and you may rise through optimism and good will.",
+   "Ambition can outrun practical limits at times. Keeping goals realistic may turn hope into lasting achievement."
+  ],
+  "saturn-uranus": [
+   "Tradition and change may blend in you. You tend to build new things on solid ground.",
+   "Structure and innovation tend to support each other, so you may bring fresh ideas into practical form.",
+   "The pull between the old and the new may feel strong. Balancing them can make you a wise reformer."
+  ],
+  "saturn-neptune": [
+   "Dreams and discipline may come together. You tend to work patiently to make ideals real.",
+   "Imagination and structure tend to cooperate, and you may give practical shape to creative or spiritual goals.",
+   "Reality and dreams can clash, bringing moments of doubt. Working through them may give you grounded faith."
+  ],
+  "saturn-pluto": [
+   "Endurance and depth may fuse into great inner strength. You tend to handle hard things with resolve.",
+   "Discipline and power tend to support each other, so you may build things that truly last.",
+   "Pressure and control may weigh on you at times. Facing them can give you exceptional resilience."
+  ],
+  "saturn-asc": [
+   "You may come across as serious, reliable and mature. People tend to trust your steadiness.",
+   "Responsibility tends to show in your manner, and you may earn respect through calm reliability.",
+   "Reserve can make you seem distant or cautious at first. Letting warmth show can reveal your quiet strength."
+  ],
+  "saturn-mc": [
+   "Career may matter deeply to you. You tend to climb steadily and take your public role seriously.",
+   "Hard work tends to pay off in your career, and you may build a solid reputation over time.",
+   "Pressure or setbacks may test your ambitions. Persistence can turn them into well-earned authority."
+  ],
+  "uranus-neptune": [
+   "You may share a generation's longing for freedom and higher ideals, mixing vision with a wish to change things.",
+   "Intuition and originality tend to work together, and you may sense new ways forward before others do.",
+   "Ideals and the urge for change may pull in different ways. Finding your own path can make you quietly visionary."
+  ],
+  "uranus-pluto": [
+   "You may carry a strong drive for deep change, shared with many in your generation.",
+   "Change and renewal tend to come easily, and you may adapt well when the world shifts.",
+   "A restless urge to break old patterns may stir in you. Guided well, it can make you a force for renewal."
+  ],
+  "uranus-asc": [
+   "You may come across as unusual, independent and hard to predict. People tend to remember you.",
+   "Originality tends to show naturally, and others may admire your fresh way of being.",
+   "Your need for freedom can make others see you as unpredictable. Owning your uniqueness can turn this into charisma."
+  ],
+  "uranus-mc": [
+   "Your career may take unusual turns. You tend to want work that feels free and innovative.",
+   "Original ideas tend to help your career, and you may thrive in fields that reward change.",
+   "Sudden shifts in direction may shake up your path. Embracing them can lead to a truly original career."
+  ],
+  "neptune-pluto": [
+   "You may share a generation's deep longing for meaning and renewal, felt quietly beneath daily life.",
+   "Spiritual depth and inner change tend to support each other, and you may sense life's hidden currents.",
+   "Deep, unseen forces may stir questions about meaning. Exploring them can bring rich inner insight."
+  ],
+  "neptune-asc": [
+   "You may come across as gentle, dreamy and hard to pin down. People tend to sense your sensitivity.",
+   "Compassion tends to show in your presence, and others may find you soothing and inspiring.",
+   "Others may see what they hope to see in you. Clear boundaries can help your true self shine through."
+  ],
+  "neptune-mc": [
+   "Your career may follow a dream or a calling. You tend to be drawn to art, healing or service.",
+   "Imagination tends to support your public path, and you may succeed in creative or caring work.",
+   "Your direction may feel unclear at times. Following a meaningful vision can turn confusion into purpose."
+  ],
+  "pluto-asc": [
+   "You may come across as intense and magnetic. People tend to sense hidden depths in you.",
+   "Quiet power tends to show in your presence, and you may influence others without trying.",
+   "Your intensity can seem guarded or overwhelming to others. Openness can turn this into compelling strength."
+  ],
+  "pluto-mc": [
+   "Your career may involve power, influence or deep change. You tend to want work that truly matters.",
+   "Drive and insight tend to support your path, and you may transform the fields you work in.",
+   "Power dynamics may shape your public life. Facing them honestly can make you a strong, trusted leader."
+  ],
+  "asc-mc": [
+   "How you come across and where you are headed may be closely linked. You tend to present yourself with purpose.",
+   "Your personal style tends to support your goals, so people may easily see where you are going.",
+   "Your manner and your ambitions may not always match. Aligning them can make your path feel more your own."
+  ]
+ }
+}
