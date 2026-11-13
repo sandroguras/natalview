@@ -58,19 +58,22 @@
 {/if}
 
 <style>
-	.sky { margin: 0 0 1.25rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+	.sky { margin: 0 0 1.25rem; padding-top: 0.875rem; border-top: 1px solid var(--line); }
 	h2 { margin: 0 0 0.25rem; font: 600 0.625rem var(--sans); letter-spacing: 0.13em; text-transform: uppercase; color: var(--metal); }
-	h3 { margin: 1.25rem 0 0.25rem; font: 600 0.625rem var(--sans); letter-spacing: 0.13em; text-transform: uppercase; color: var(--faint); }
+	h3 { margin: 1.25rem 0 0.25rem; font: 600 0.625rem var(--sans); letter-spacing: 0.13em; text-transform: uppercase; color: var(--dim); }
 	.moon { margin: 0.25rem 0 0; color: var(--dim); font-size: 0.875rem; }
 	.moon .sym { margin-right: 0.125rem; }
-	ul { list-style: none; margin: 0; padding: 0; }
-	li + li { border-top: 1px solid var(--line); }
-	.row { width: 100%; min-height: 3.5rem; display: grid; grid-template-columns: 4rem minmax(0, 1fr) 2.25rem; gap: 0.625rem; align-items: center; padding: 0.625rem 0.375rem; background: transparent; border: 0; border-radius: 0.1875rem; text-align: left; color: var(--ink); }
+	/* Rows bleed out by their padding, so their content lines up with the captions above. */
+	ul { list-style: none; margin: 0 -0.375rem; padding: 0; }
+	li { border-top: 1px solid var(--line); }
+	/* The glyph column is the timeline's (4.25rem), so both lists line up. */
+	.row { width: 100%; min-height: 3.5rem; display: grid; grid-template-columns: 4.25rem minmax(0, 1fr) 2.25rem; column-gap: 0.625rem; align-items: center; padding: 0.625rem 0.375rem; background: transparent; border: 0; border-radius: 0.1875rem; text-align: left; color: var(--ink); }
 	.row:hover { transform: none; background: color-mix(in srgb, var(--metal) 6%, transparent); }
-	.row.sel { background: color-mix(in srgb, var(--metal) 10%, transparent); }
+	.row.sel { background: color-mix(in srgb, var(--metal) 14%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--metal) 60%, transparent); }
+	.row:focus-visible { outline: 2px solid var(--metal); outline-offset: -2px; }
 	.what { display: flex; flex-direction: column; min-width: 0; }
 	.name { font: 500 0.875rem/1.3 var(--sans); }
-	.meta { margin-top: 0.125rem; font-size: 0.78125rem; line-height: 1.4; color: var(--dim); }
+	.meta { margin-top: 0.125rem; font-size: 0.8125rem; line-height: 1.45; color: var(--dim); }
 	.meter { height: 0.25rem; border-radius: 0.125rem; background: var(--line); overflow: hidden; }
 	.meter i { display: block; height: 100%; background: var(--metal); }
 	.quiet { margin: 0.25rem 0 0; color: var(--dim); font-size: 0.8125rem; }

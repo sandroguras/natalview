@@ -51,11 +51,13 @@
 
 <style>
 	.tl { position: relative; margin-top: 0.375rem; font-size: 0.75rem; }
-	.months { display: grid; grid-template-columns: 4.25rem repeat(12, minmax(0, 1fr)); font: 500 0.625rem var(--mono); color: var(--faint); margin-bottom: 0.25rem; }
+	.months { display: grid; grid-template-columns: 4.25rem repeat(12, minmax(0, 1fr)); font: 500 0.625rem var(--mono); color: var(--dim); margin-bottom: 0.25rem; }
 	.months span + span { border-left: 1px solid var(--line); padding-left: 0.125rem; overflow: hidden; }
-	.r { width: 100%; min-height: 2.75rem; display: grid; grid-template-columns: 4.25rem minmax(0, 1fr); align-items: center; padding: 0 0 0 0.25rem; background: transparent; border: 0; border-top: 1px solid var(--line); border-radius: 0.1875rem; text-align: left; }
+	/* No padding: the bars start exactly at the month grid and the dashed line of the chosen day. */
+	.r { width: 100%; min-height: 2.75rem; display: grid; grid-template-columns: 4.25rem minmax(0, 1fr); align-items: center; padding: 0; background: transparent; border: 0; border-top: 1px solid var(--line); text-align: left; }
 	.r:hover { transform: none; background: color-mix(in srgb, var(--metal) 6%, transparent); }
-	.r.sel { background: color-mix(in srgb, var(--metal) 10%, transparent); }
+	.r.sel { background: color-mix(in srgb, var(--metal) 14%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--metal) 60%, transparent); }
+	.r:focus-visible { outline: 2px solid var(--metal); outline-offset: -2px; }
 	.r :global(.trio) { font-size: 1.0625rem; }
 	.track { position: relative; height: 2.75rem; }
 	.bar { position: absolute; top: 0.9375rem; height: 0.875rem; border-radius: 0.4375rem; background: color-mix(in srgb, var(--metal) 26%, transparent); border: 1px solid var(--metal2); }

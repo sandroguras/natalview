@@ -656,7 +656,7 @@
 <SiteHeader />
 
 <section class="hero">
-	<div class="stage" bind:this={stage} style:align-self={pins && 'start'} style:margin-top={pins && `${pins.stage}px`}>
+	<div class="stage" class:sky-on={!!wheelSky} bind:this={stage} style:align-self={pins && 'start'} style:margin-top={pins && `${pins.stage}px`}>
 		{#if paired}<PairSwitch labels={paired.labels} signA={sunOf(paired.a)} signB={sunOf(paired.b)} bind:show />{/if}
 		<div class="wheel-box">
 			<!-- Switching between the two people cross-fades the wheels instead of swapping them in one frame.
@@ -769,6 +769,10 @@
 	.stage { position: relative; display: flex; flex-direction: column; align-items: center; }
 	.stage :global(svg) { position: relative; max-width: min(80svh, 56.25rem); }
 	.wheel-box { position: relative; display: grid; width: 100%; max-width: min(80svh, 56.25rem); }
+	/* With the day's sky on, the panel grows: the wheel stays at the top instead of re-centring downwards, and gives up
+	   enough height that the switch, the date and the slider under it stay on screen. */
+	.stage.sky-on { align-self: start; position: sticky; top: 1rem; }
+	.stage.sky-on :global(svg), .stage.sky-on .wheel-box { max-width: min(calc(100svh - 21rem), 56.25rem); }
 	/* Both wheels share one cell while they cross-fade, so the page does not jump. */
 	.wheel-layer { grid-area: 1 / 1; min-width: 0; }
 	h1 { font: 400 clamp(2.375rem, 4.6vw, 3.625rem)/1.02 var(--serif); margin: 0 0 0.875rem; letter-spacing: -0.01em; }
@@ -806,6 +810,8 @@
 	}
 	@keyframes arrive { from { opacity: 0; } to { opacity: 1; } }
 	@media (max-width: 53.75em), (pointer: coarse) and (max-height: 32em) {
+		.stage.sky-on { position: relative; top: auto; }
+		.stage.sky-on :global(svg), .stage.sky-on .wheel-box { max-width: min(80svh, 56.25rem); }
 		.hero { grid-template-columns: 1fr; padding: 0.375rem 1rem 0.875rem; gap: 0.75rem; min-height: 0; flex: none; }
 		.panel { padding: 1.375rem 1.125rem 1.25rem; }
 		.data { width: auto; margin: 0.25rem 0.5rem 2.25rem; padding: 0.875rem 0.75rem 1.25rem; }

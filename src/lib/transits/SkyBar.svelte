@@ -64,6 +64,7 @@
 				<input
 					type="range" min={SKY_MIN_DAY} max={SKY_MAX_DAY} step="1" value={sky.day}
 					aria-label={m.sky.date} aria-valuetext={date}
+					style:--fill="{((sky.day - SKY_MIN_DAY) / (SKY_MAX_DAY - SKY_MIN_DAY)) * 100}%"
 					oninput={(e) => setDay(+e.currentTarget.value, 'slider')} onkeydown={onKey}
 				/>
 				<button type="button" class="step" aria-label={m.sky.nextDay} onclick={() => setDay(sky.day + 1, 'step')}>{@render chevron('M9 6l6 6-6 6')}</button>
@@ -93,8 +94,28 @@
 	.row { display: grid; grid-template-columns: 2.75rem 1fr 2.75rem; gap: 0.5rem; align-items: center; margin-top: 0.75rem; }
 	.step { width: 2.75rem; height: 2.75rem; padding: 0; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 0.1875rem; background: transparent; color: var(--ink); }
 	.step svg { width: 1.125rem; height: 1.125rem; }
-	input[type='range'] { width: 100%; height: 2.75rem; margin: 0; accent-color: var(--metal); cursor: pointer; }
-	.ends { display: flex; justify-content: space-between; margin: -0.375rem 0 0; padding: 0 3.25rem; font: 400 0.6875rem var(--mono); color: var(--faint); }
+	/* The site's own slider, the same in every browser and theme: a hairline track, gold up to the thumb. */
+	input[type='range'] { -webkit-appearance: none; appearance: none; width: 100%; height: 2.75rem; margin: 0; background: transparent; cursor: pointer; }
+	input[type='range']::-webkit-slider-runnable-track { height: 0.25rem; border-radius: 999px; background: linear-gradient(var(--metal), var(--metal)) 0 / var(--fill, 0%) 100% no-repeat, var(--line); }
+	input[type='range']::-webkit-slider-thumb { -webkit-appearance: none; width: 1.125rem; height: 1.125rem; margin-top: -0.4375rem; border-radius: 50%; background: var(--metal); border: 2px solid var(--bg); box-shadow: 0 0 0 1px var(--metal); }
+	input[type='range']::-moz-range-track { height: 0.25rem; border-radius: 999px; background: var(--line); }
+	input[type='range']::-moz-range-progress { height: 0.25rem; border-radius: 999px; background: var(--metal); }
+	input[type='range']::-moz-range-thumb { width: 1.125rem; height: 1.125rem; border-radius: 50%; background: var(--metal); border: 2px solid var(--bg); box-shadow: 0 0 0 1px var(--metal); }
+	input[type='range']:focus-visible { outline: none; }
+	input[type='range']:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 1px var(--metal), 0 0 0 0.3125rem color-mix(in srgb, var(--metal) 30%, transparent); }
+	input[type='range']:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 1px var(--metal), 0 0 0 0.3125rem color-mix(in srgb, var(--metal) 30%, transparent); }
+	.ends { display: flex; justify-content: space-between; margin: -0.375rem 0 0; padding: 0 3.25rem; font: 400 0.6875rem var(--mono); color: var(--dim); }
 	.buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-top: 0.75rem; }
-	.buttons button { min-height: 2.75rem; border: 1px solid var(--line); border-radius: 0.1875rem; background: transparent; color: var(--ink); font: 500 0.875rem var(--sans); }
+	/* Bordered buttons as elsewhere on the page (Download, Share): 600 weight, gold border on hover, gold focus ring. */
+	.buttons button { min-height: 2.75rem; border: 1px solid var(--line); border-radius: 0.1875rem; background: transparent; color: var(--ink); font: 600 0.875rem var(--sans); }
+	.step:hover, .buttons button:hover { border-color: var(--metal); transform: none; }
+	.step:focus-visible, .buttons button:focus-visible { outline: 2px solid var(--metal); outline-offset: 2px; }
+	/* Computers: the bar sits under the wheel in the first screen, so its groups sit a little closer. */
+	@media (min-width: 53.76em) and (not ((pointer: coarse) and (max-height: 32em))) {
+		.bar { margin-top: 0.75rem; }
+		.when { margin-top: 1rem; }
+		.row, .buttons { margin-top: 0.5rem; }
+	}
+	/* Phones: more air before the panel card under it. */
+	@media (max-width: 53.75em), (pointer: coarse) and (max-height: 32em) { .bar { margin-bottom: 0.5rem; } }
 </style>
