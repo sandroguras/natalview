@@ -219,8 +219,9 @@ const pl: Messages = {
 		calculating: 'obliczanie…',
 		counts: (points: number, aspects: number) =>
 			`${points} ${POINTS[plural.select(points)] ?? POINTS.other} · ${aspects} ${ASPECTS[plural.select(aspects)] ?? ASPECTS.other}`,
-		hint: 'Stuknij nazwę planety, by zobaczyć krótkie znaczenie.',
+		hint: 'Dotknij nazwy planety lub aspektu, aby przeczytać krótkie objaśnienie.',
 		inSign: (body: string, sign: string) => `${body} ${inSign(sign)}`,
+		house: (n: number) => `${n}. dom`,
 		aspectTitle: (aspect: string, orb: string, applying: boolean) =>
 			`${aspect}, orb ${orb}°, ${applying ? 'w fazie zbliżania' : 'w fazie oddalania'}`,
 		applyingShort: 'z',

@@ -15,7 +15,7 @@ Live at https://natalview.com, in 13 languages.
 
 **The chart**
 - Astrolabe-style wheel that builds itself in a short animation, light and dark theme.
-- Full data table: planets, Node, Lilith, Chiron, Fortune, Vertex, ASC and MC, houses, retrograde marks, aspects with orbs (applying or separating), elements and modes. Tap a planet for a short meaning.
+- Full data table: planets, Node, Lilith, Chiron, Fortune, Vertex, ASC and MC, houses, retrograde marks, aspects with orbs (applying or separating), elements and modes. Tap a planet for what its sign and house mean, or an aspect for what the two planets mean together.
 - Settings: tropical or sidereal (Lahiri) zodiac, seven house systems, mean or true node.
 - Unknown birth time: the chart is still cast, without houses and Ascendant.
 - Births from 1800 to 2399, with historical time zones, daylight-saving gaps and overlaps.
@@ -97,8 +97,8 @@ Where things live in `src/lib/`:
 | `reading/` | What a reading sends (computed chart only) and the client that streams it |
 | `server/reading/` | The one server route (`src/routes/api/reading/`): prompt, Claude call, checks on the output |
 | `export/`, `share/` | Pictures, text for AI, links and sharing |
-| `content/` | Short meanings of placements and the pair summary |
-| `i18n/` | Languages: `messages/<lang>.ts` and `content/texts/<lang>.json` |
+| `content/` | Short meanings of placements (`texts/`), houses and aspects (`meanings/`), and the pair summary |
+| `i18n/` | Languages: `messages/<lang>.ts`, `content/texts/<lang>.json` and `content/meanings/<lang>.json` |
 
 ## Workflow and deploy
 

@@ -1,0 +1,525 @@
+{
+ "houses": {
+  "sun": [
+   "Votre personnalité transparaît sans doute dans votre allure, vos gestes et votre façon d’aborder le monde. On vous remarque peut-être avant même que vous parliez.",
+   "Vous trouvez peut-être votre identité à travers l’argent, vos biens et ce qui compte pour vous. Cultiver votre valeur intérieure peut vous stabiliser.",
+   "C’est peut-être en parlant, en écrivant, en apprenant et en sillonnant votre quartier que vous vous sentez pleinement en vie. Frères, sœurs et échanges quotidiens peuvent vous façonner.",
+   "Le foyer, la famille et vos racines sont peut-être au cœur de qui vous êtes. Une base intime et stable peut vous aider à rayonner vers l’extérieur.",
+   "La créativité, l’amour, le jeu et les enfants pourraient être ce qui vous illumine le plus. Faire place à la joie peut vous sembler essentiel, pas facultatif.",
+   "Vous trouvez peut-être votre voie dans le travail quotidien, les routines utiles et le soin du corps. Une petite tâche bien faite peut vous combler.",
+   "C’est peut-être dans le couple et les liens en tête-à-tête que vous apprenez à vous connaître. Garder votre propre centre peut rendre le partage plus facile.",
+   "L’argent partagé, l’intimité profonde et les transformations intérieures attirent peut-être votre énergie. Vous grandissez souvent en acceptant de vous laisser transformer.",
+   "Les voyages, les études et les grandes questions de sens sont peut-être votre terrain naturel. Une vision large du monde peut vous donner le sentiment d’être chez vous.",
+   "La carrière, la réputation et la vie publique sont peut-être les domaines où vous voulez le plus briller. La reconnaissance vient souvent quand vous assumez un rôle visible.",
+   "Les amis, les groupes et les espoirs partagés pour l’avenir font peut-être ressortir le meilleur de vous. Vous rayonnez souvent en œuvrant pour une cause commune.",
+   "Votre lumière brille peut-être surtout dans le calme, en coulisses ou dans la solitude. Les moments à l’écart peuvent vous ressourcer, et un travail discret compte aussi."
+  ],
+  "moon": [
+   "Vos émotions se lisent peut-être facilement sur votre visage et dans votre façon d’accueillir les gens. On sent souvent votre humeur dès votre arrivée.",
+   "Le réconfort vient peut-être d’un peu d’argent de côté, d’objets familiers et de ce qui compte pour vous. Vous sentir en sécurité tend à apaiser votre cœur.",
+   "Parler, écrire et échanger au quotidien avec vos frères, sœurs ou voisins peut vous apaiser. Une bonne conversation calme souvent vite votre humeur.",
+   "Le foyer et la famille sont peut-être votre ancrage émotionnel le plus profond. Un cocon intime où vous vous sentez à votre place peut vous sembler essentiel.",
+   "Le jeu, l’amour, les loisirs créatifs et les enfants nourrissent peut-être votre cœur. La joie et l’expression de soi peuvent vous aider à digérer vos émotions.",
+   "Les routines, le travail et le soin du corps stabilisent peut-être vos humeurs. Une journée bien rythmée peut vous nourrir en douceur.",
+   "C’est peut-être en couple ou dans un lien en tête-à-tête que vous vous sentez le plus chez vous. Apprendre à trouver le calme par vous-même peut rendre l’amour plus léger.",
+   "Vos émotions sont peut-être profondes autour de la confiance, de l’intimité et des ressources partagées. Laisser quelqu’un s’approcher peut sembler risqué, et pourtant faire du bien.",
+   "Les voyages, l’apprentissage et les grandes idées sur la vie vous remontent peut-être le moral. Explorer de nouveaux lieux ou de nouvelles croyances peut vous libérer intérieurement.",
+   "Vos émotions se montrent peut-être dans votre carrière et votre vie publique. Un métier où l’on prend soin des autres, d’une façon ou d’une autre, pourrait vous attirer.",
+   "Les amis et la communauté sont peut-être comme une seconde famille pour vous. Appartenir à un groupe porté par des espoirs communs peut être très réconfortant.",
+   "Vos sentiments vivent peut-être à l’abri des regards, et vous avez sans doute besoin de bien plus de solitude qu’on ne le croit. Le repos et le calme tendent à vous ressourcer."
+  ],
+  "mercury": [
+   "Vous dégagez peut-être de la vivacité, de la curiosité et le goût de la conversation. Votre esprit est souvent la première chose que l’on remarque chez vous.",
+   "Une pensée pratique sur l’argent, les biens et les valeurs vous vient peut-être naturellement. Parler ou écrire pourrait devenir une source de revenus.",
+   "Les idées, la parole, l’écriture et les petites courses du quotidien sont peut-être votre terrain de jeu. Frères, sœurs, voisins et apprentissages de tous les jours aiguisent votre esprit.",
+   "Une grande part de votre réflexion se fait peut-être à la maison ou tourne autour de la famille et du passé. Les conversations avec vos proches peuvent façonner vos opinions.",
+   "Une pensée créative et ludique est peut-être votre don. Jeux, histoires, séduction et moments avec les enfants peuvent révéler un esprit vif et plein d’humour.",
+   "Les listes, les plans et la résolution de problèmes concrets au travail vous conviennent peut-être bien. Votre esprit tend à rester très actif, alors le repos mental compte.",
+   "C’est peut-être en dialoguant avec votre partenaire ou vos proches que vous pensez le mieux. En parler en tête-à-tête peut beaucoup clarifier les choses.",
+   "Votre esprit est peut-être attiré par les secrets, la recherche et ce qui se cache sous la surface. Des échanges profonds sur la confiance et l’argent commun peuvent compter.",
+   "Les grandes idées, les voyages, les langues et les études supérieures stimulent peut-être votre esprit. Vous pensez souvent en termes de sens et de vue d’ensemble.",
+   "La communication joue peut-être un rôle clé dans votre carrière et votre image publique. Parler, écrire ou enseigner peut faire grandir votre réputation.",
+   "Les discussions de groupe, les réseaux et les amis pleins d’idées vous stimulent peut-être. Partager des visions d’avenir peut vous donner de l’élan.",
+   "Vos pensées circulent peut-être en silence et par intuition, souvent sous la surface. Tenir un journal ou prendre du temps pour vous peut vous aider à entendre votre propre esprit."
+  ],
+  "venus": [
+   "Le charme et la grâce se voient peut-être dans votre allure et vos manières. On vous trouve souvent accessible, et vous faites généralement bonne impression.",
+   "Vous aimez peut-être les belles choses, la bonne cuisine et le confort, et attirez les ressources avec aisance. Reconnaître votre propre valeur peut être essentiel.",
+   "Les mots aimables et une façon douce de parler vous viennent peut-être naturellement. Des liens chaleureux avec frères, sœurs, voisins ou camarades peuvent vous apporter de la joie.",
+   "Un foyer beau et accueillant compte peut-être beaucoup pour vous. L’harmonie familiale tend à vous apporter un sentiment de paix.",
+   "L’amour, l’art, les loisirs et les enfants vous procurent peut-être un vrai bonheur. La séduction et le jeu créatif peuvent être votre élément naturel.",
+   "Un cadre de travail agréable et des collègues bienveillants comptent peut-être pour vous. Des routines douces qui prennent soin du corps peuvent être une forme d’amour de soi.",
+   "C’est peut-être dans le couple et les liens en tête-à-tête que l’amour circule le plus facilement. Choisir des égaux, pas des sauveurs, peut garder la relation douce.",
+   "Votre amour est peut-être profond et discret, avec des liens forts autour de la confiance et des ressources partagées. L’intimité tend à vous transformer.",
+   "Les voyages, les cultures étrangères et l’apprentissage ont peut-être pour vous quelque chose de romantique. Vous pourriez rencontrer des êtres chers lors d’études ou d’aventures lointaines.",
+   "La grâce et la diplomatie servent peut-être votre carrière et votre image publique. Un métier lié à la beauté, à l’art ou au contact humain pourrait bien vous convenir.",
+   "Les amitiés et la communauté sont peut-être une vraie source d’affection. Vous apportez souvent chaleur et harmonie dans les groupes que vous rejoignez.",
+   "Vos affections sont peut-être discrètes, tendres ou gardées secrètes. Une gentillesse offerte en toute discrétion peut avoir pour vous un sens profond."
+  ],
+  "mars": [
+   "L’énergie et l’élan se voient peut-être clairement dans votre façon de vous tenir. Vous avez tendance à agir d’abord et à réfléchir ensuite, alors doser votre rythme peut aider.",
+   "Vous travaillez peut-être dur pour gagner votre vie et défendez ce qui compte pour vous. Subvenir à vos besoins par vous-même tend à compter pour votre fierté.",
+   "Vos paroles sont peut-être directes, rapides et parfois tranchantes. Les débats animés et les journées bien remplies conviennent souvent à votre esprit agité.",
+   "Des émotions fortes peuvent s’éveiller à la maison ou autour de la famille. Mettre cette énergie dans l’aménagement ou l’amélioration de votre espace peut aider.",
+   "Votre passion se déverse peut-être dans l’amour, le sport, les projets créatifs et les loisirs. Vous jouez souvent pour gagner, et une saine rivalité peut vous stimuler.",
+   "Vous mettez peut-être beaucoup d’énergie dans le travail quotidien et les routines physiques. Bouger régulièrement peut aider à relâcher les tensions accumulées.",
+   "Votre partenaire réveille peut-être votre feu, l’étincelle comme les frictions. Apprendre à gérer les conflits avec équité peut approfondir vos liens.",
+   "Le désir et la volonté sont peut-être profonds et intenses chez vous. Vous gérez sans doute l’argent commun ou les moments difficiles avec ténacité, et grandissez à travers les transformations.",
+   "Vous défendez peut-être vos convictions et cherchez l’aventure à l’étranger ou dans les études. Rester à l’écoute d’autres points de vue peut élargir votre force.",
+   "L’ambition anime peut-être votre carrière et votre vie publique. Vous aimez souvent prendre les commandes, et un effort constant peut vous mener loin.",
+   "Les amis et les groupes vous enflamment peut-être pour une cause commune. Vous pourriez mener la charge, même si l’esprit d’équipe aide vos efforts à durer.",
+   "Votre élan agit peut-être en silence, en coulisses ou en privé. Exprimer votre colère ouvertement, plutôt que de la garder pour vous, peut vous soulager."
+  ],
+  "jupiter": [
+   "L’optimisme et la générosité rayonnent peut-être de vous. On vous voit souvent comme une personne chaleureuse et haute en couleur, et la chance pourrait suivre votre ouverture.",
+   "L’argent et les ressources viennent peut-être à vous avec une relative facilité, tout comme les dépenses. Des valeurs généreuses tendent à enrichir votre vie.",
+   "Apprendre, parler et écrire vous font peut-être vraiment grandir. De bons liens avec vos frères, sœurs ou voisins peuvent ouvrir des portes heureuses.",
+   "Un foyer spacieux et heureux est peut-être une bénédiction dans votre vie. La famille tend à être une source de soutien et d’abondance intérieure.",
+   "La joie, la créativité et l’amour vous viennent peut-être généreusement. Les enfants, les loisirs et le jeu peuvent être des sources de bonheur.",
+   "Vous grandissez peut-être grâce à un travail utile et à de bonnes habitudes. Aider les autres au quotidien apporte souvent ses propres récompenses.",
+   "Le couple et les liens en tête-à-tête vous apportent peut-être chance et ouverture. Vous grandissez souvent au contact de personnes qui élargissent votre monde.",
+   "Les ressources partagées et les liens profonds peuvent apporter des cadeaux inattendus. Vous trouvez souvent la sagesse dans les périodes de transformation intérieure.",
+   "Les voyages, les études supérieures et la foi sont peut-être les domaines où vous vous épanouissez. Enseigner ou explorer d’autres cultures peut ressembler à une vocation.",
+   "La carrière et la vie publique vous offrent peut-être de belles occasions. Vous progressez souvent en partageant votre vision, et la reconnaissance peut suivre.",
+   "Les amis et les groupes comptent peut-être parmi vos plus grandes chances. Des espoirs partagés pour l’avenir peuvent ouvrir des portes inattendues.",
+   "Un sentiment discret de protection vous accompagne peut-être dans les moments difficiles. La solitude, la réflexion et la pratique spirituelle peuvent vous faire grandir."
+  ],
+  "saturn": [
+   "Vous dégagez peut-être une impression de sérieux, de réserve ou de maturité précoce. La confiance tend à grandir pas à pas, et avec elle une vraie autorité.",
+   "L’argent et l’estime de soi vous demandent peut-être des efforts. Une épargne prudente et un travail patient tendent à bâtir une sécurité durable.",
+   "Vous pesez sans doute vos pensées et vos mots, parfois après des doutes précoces sur votre droit à la parole. La pratique peut vous mener à une vraie maîtrise.",
+   "Le foyer et la famille vous ont peut-être beaucoup demandé très tôt. Bâtir vos propres fondations solides peut être un projet profondément gratifiant.",
+   "La joie et la créativité vous semblent peut-être devoir se mériter. Vous autoriser à jouer peut être une façon discrète de grandir.",
+   "Vous prenez peut-être le travail quotidien et les routines très au sérieux. Les habitudes régulières vous conviennent, mais le repos fait partie du travail bien fait.",
+   "Le couple et les liens en tête-à-tête vous semblent peut-être lourds de sens, et l’engagement tend à compter. L’amour se renforce souvent avec le temps.",
+   "La confiance et l’intimité viennent peut-être lentement et avec prudence. Affronter vos peurs autour de la proximité et de l’argent commun peut forger une grande force.",
+   "Vos convictions sont peut-être durement acquises, façonnées par l’étude et l’expérience. Votre sagesse tend à s’approfondir à mesure que vous confrontez les idées à la vie.",
+   "La carrière et la vie publique sont peut-être les domaines où vous travaillez le plus. La réussite vient souvent plus tard et dure plus longtemps, bâtie pas à pas.",
+   "Vous préférez peut-être quelques amis fidèles aux grandes foules. Prendre des responsabilités au sein d’un groupe peut vous aider à trouver votre place.",
+   "Des peurs discrètes agissent peut-être en arrière-plan de votre esprit. La solitude, la réflexion et une douce honnêteté envers vous-même peuvent les changer en sagesse."
+  ],
+  "uranus": [
+   "Vous donnez peut-être une impression d’originalité, de singularité ou d’imprévisibilité. Être vous-même sans vous excuser tend à être votre style.",
+   "Vos revenus et vos valeurs évoluent peut-être de façon soudaine ou inhabituelle. Des façons inventives de gagner votre vie et une vision souple de la valeur peuvent vous convenir.",
+   "Votre esprit bondit peut-être vers des idées inattendues et des angles neufs. Des façons inhabituelles de parler, d’écrire ou d’apprendre peuvent vous distinguer.",
+   "La vie de famille est peut-être peu conventionnelle ou sujette à des changements soudains. Créer un espace qui laisse place à la liberté peut vous sembler essentiel.",
+   "L’amour et la créativité arrivent peut-être sous des formes surprenantes et excitantes. Vous aimez souvent la nouveauté, et votre façon de jouer peut être inventive.",
+   "Les routines rigides vous étouffent peut-être, et vous travaillez sans doute mieux à votre manière. La technologie ou les emplois flexibles peuvent convenir à votre quotidien.",
+   "Votre partenaire doit peut-être vous laisser beaucoup d’espace, ou vous réserve des surprises. Les liens fondés sur l’amitié et la liberté peuvent s’épanouir.",
+   "L’intimité et les ressources partagées apportent peut-être des virages soudains et des prises de conscience. Le changement peut vous révéler qui vous êtes vraiment.",
+   "Vous remettez peut-être en question les croyances et cherchez la vérité là où on ne l’attend pas. Les voyages et les études peuvent provoquer des déclics marquants.",
+   "Votre parcours professionnel est peut-être atypique ou change plusieurs fois de cap. Un travail qui laisse place à la liberté et à l’originalité pourrait vous convenir le mieux.",
+   "Vos amis sont peut-être originaux, variés et tournés vers l’avenir. Vous pourriez vous épanouir dans des groupes qui œuvrent pour le changement et un avenir plus juste.",
+   "Des éclairs de lucidité naissent peut-être de votre monde intérieur. Des moments de calme peuvent laisser remonter à la surface des intuitions surprenantes."
+  ],
+  "neptune": [
+   "Vous dégagez peut-être quelque chose de doux, de rêveur ou d’insaisissable. Les autres projettent souvent des choses sur vous, alors bien vous connaître est un atout.",
+   "L’argent et les biens vous semblent peut-être un peu flous ou mouvants. Un budget clair peut aider, et vous accordez sans doute de la valeur à ce qui dépasse le matériel.",
+   "Votre pensée est peut-être imaginative, poétique et intuitive. L’écriture, la musique ou l’art peuvent donner forme à des idées que les mots seuls ne saisissent pas.",
+   "Le foyer est peut-être un sanctuaire, ou la vie de famille vous a semblé floue. Créer un espace paisible et inspirant peut nourrir votre âme.",
+   "L’amour et la créativité sont peut-être remplis de rêves et d’inspiration. L’art, la musique ou le cinéma peuvent offrir un bel exutoire à votre cœur.",
+   "Un travail quotidien tourné vers le soin ou la création vous attire peut-être. Des routines douces et des limites claires peuvent protéger votre énergie.",
+   "Vous idéalisez peut-être votre partenaire et vos liens en tête-à-tête. Voir les gens tels qu’ils sont vraiment peut rendre votre amour encore plus réel.",
+   "Les liens profonds vous semblent peut-être presque mystiques, et les limites peuvent se brouiller. De la clarté autour de l’argent commun et de la confiance peut vous protéger.",
+   "La foi, les voyages et la quête de sens vous appellent peut-être fortement. Les études spirituelles ou les contrées lointaines peuvent être une grande source d’inspiration.",
+   "Votre image publique est peut-être difficile à cerner, ou votre carrière tournée vers l’art ou le soin. Un travail au service d’un rêve ou d’un idéal pourrait vous convenir.",
+   "Vos amis et vos groupes reflètent peut-être vos idéaux et votre compassion. Choisir votre entourage avec soin peut garder vos rêves ancrés.",
+   "La solitude, les rêves et le monde intérieur sont peut-être votre vrai refuge. Le calme, l’art ou la méditation peuvent vraiment vous ressourcer."
+  ],
+  "pluto": [
+   "Votre présence est peut-être intense et magnétique, même quand vous parlez peu. Vous avez tendance à vous réinventer plus d’une fois dans la vie.",
+   "L’argent et les biens suscitent peut-être de forts enjeux de pouvoir ou de contrôle. Trouver votre valeur en vous-même peut transformer votre rapport à eux.",
+   "Vos mots ont peut-être du poids et vont sous la surface. Les conversations, la recherche, vos frères et sœurs peuvent vous marquer profondément.",
+   "Vos racines familiales recèlent peut-être des courants puissants et cachés. Explorer votre passé peut vous apaiser en profondeur et renforcer votre identité.",
+   "La passion est peut-être profonde dans l’amour, la créativité et le jeu. Vous exprimer pleinement peut être transformateur, voire libérateur.",
+   "Vous apportez peut-être une grande concentration à votre travail quotidien et à vos habitudes. De petits changements réguliers peuvent transformer votre bien-être avec le temps.",
+   "Le couple et les liens en tête-à-tête sont peut-être intenses et transformateurs. Partager le pouvoir équitablement peut en faire de profondes alliances.",
+   "L’intimité, la confiance et les ressources partagées sont peut-être des thèmes centraux. Vous grandissez souvent à travers les transformations, dont vous ressortez chaque fois avec plus de force.",
+   "Vos convictions sont peut-être passionnées et revues en profondeur. Les voyages, les études ou une quête intense de vérité peuvent changer votre regard.",
+   "La carrière et la vie publique sont peut-être les domaines où vous cherchez une vraie influence. Utiliser le pouvoir avec soin peut rendre votre impact à la fois fort et juste.",
+   "Les amis et les groupes vous transforment peut-être, et vous les transformez aussi. Unir vos forces à d’autres pour une cause peut être très puissant.",
+   "De grandes forces s’agitent peut-être en silence dans votre vie intérieure. La réflexion, un travail sur soi ou la création peuvent changer ces profondeurs cachées en force."
+  ],
+  "node": [
+   "Votre croissance passe peut-être par la découverte de votre identité et de votre façon de vous montrer. Vous faire passer en premier, parfois, peut être libérateur.",
+   "Votre chemin mène peut-être à bâtir vos propres ressources et votre sentiment de valeur. Des valeurs simples et stables peuvent vous aider à grandir.",
+   "Votre croissance réside peut-être dans l’apprentissage quotidien, l’échange et la curiosité. Poser des questions et écouter peut ouvrir de nouvelles portes.",
+   "Le foyer, la famille et vos racines intérieures sont peut-être votre direction de croissance. Vous accorder une vie intime et ressourçante peut vous combler.",
+   "La créativité, le jeu et l’expression sincère de vous-même vous appellent peut-être à avancer. Vous autoriser à occuper le devant de la scène peut sembler juste.",
+   "Un travail utile au quotidien et des routines saines sont peut-être votre terrain de progression. Rendre service concrètement peut ancrer vos rêves dans le réel.",
+   "C’est peut-être dans le couple et les liens en tête-à-tête que vous grandissez le plus. Apprendre à coopérer et à partager peut ouvrir votre cœur.",
+   "Les ressources partagées, l’intimité et les transformations profondes sont peut-être votre chemin. Laisser entrer les autres, et lâcher prise, peut être doucement libérateur.",
+   "Les voyages, les études supérieures et la quête de sens vous font peut-être signe. Faire confiance à une vision plus large peut vous guider au-delà du connu.",
+   "La carrière, une mission publique et la prise de responsabilités vous appellent peut-être. Assumer un rôle visible peut avoir un sens profond pour vous.",
+   "L’amitié, la communauté et les idéaux partagés sont peut-être votre direction. Appartenir à un groupe engagé pour une cause peut vous faire grandir.",
+   "La solitude, la réflexion et la compassion sont peut-être les voies de votre croissance. Lâcher le contrôle et vous fier à une foi tranquille peut apporter la paix."
+  ],
+  "lilith": [
+   "Votre part indomptée se voit peut-être dans votre façon de vous présenter. Vous refusez sans doute d’adoucir votre image juste pour plaire.",
+   "L’argent, le plaisir et ce que vous possédez sont peut-être des domaines où vous imposez vos propres règles. Donner de la valeur aux choses à votre façon peut ressembler à la liberté.",
+   "Vous dites peut-être tout haut ce que d’autres préfèrent taire. Parler, écrire et apprendre peuvent devenir des exutoires pour un esprit farouche et honnête.",
+   "Les schémas familiaux et la vie au foyer réveillent peut-être votre côté rebelle. Vous pourriez rejeter des traditions qui ne vous ont jamais vraiment ressemblé.",
+   "Le désir, l’amour et le jeu créatif sont peut-être là où votre côté sauvage rayonne. Vous exprimez sans doute votre joie sans demander la permission.",
+   "Les règles au travail et les routines rigides heurtent peut-être votre nature. Organiser votre quotidien à votre manière peut vous soulager.",
+   "En couple et dans les liens en tête-à-tête, vous refusez peut-être de vous effacer pour préserver la paix. Une relation d’égal à égal tend à compter pour vous.",
+   "L’intimité, le désir et le pouvoir partagé sont peut-être le terrain de votre part la plus brute. Vous êtes sans doute à l’aise avec des profondeurs que d’autres évitent.",
+   "Les croyances figées éveillent peut-être votre esprit de défi. Les voyages, les études et la quête de sens peuvent vous mener à une vérité bien à vous.",
+   "L’autorité, dans la carrière et la vie publique, rencontre peut-être votre résistance. Tracer une voie hors des sentiers battus peut convenir à votre esprit indépendant.",
+   "Entre amis et en groupe, vous refusez peut-être de simplement suivre le mouvement. Rester fidèle à vous-même peut vous valoir un vrai respect.",
+   "Des sentiments cachés et un monde intérieur secret abritent peut-être votre énergie indomptée. Honorer ce que vous gardez pour vous peut être discrètement puissant."
+  ],
+  "chiron": [
+   "Un point sensible touche peut-être votre apparence ou l’image que vous renvoyez. Vous accepter peut aider les autres à se sentir bien dans leur peau.",
+   "L’argent, les biens et l’estime de soi réveillent peut-être une vieille blessure. Votre parcours peut aider les autres à reconnaître leur propre valeur.",
+   "Prendre la parole ou vous sentir à la hauteur intellectuellement a peut-être été difficile. Vos mots peuvent plus tard aider d’autres personnes à trouver leur voix.",
+   "Le foyer, la famille et le sentiment d’appartenance portent peut-être une blessure ancienne. Créer un espace sûr peut vous faire du bien, à vous comme à ceux que vous aimez.",
+   "Le jeu, la créativité ou l’amour vous semblent peut-être délicats à atteindre. Encourager la joie chez les autres peut aussi faire éclore la vôtre.",
+   "Vous êtes peut-être sensible à tout ce qui touche au travail, aux routines ou au soin du corps. Des habitudes douces peuvent vous aider, vous et les autres, à vous épanouir.",
+   "Le couple et les liens en tête-à-tête sont peut-être le lieu où resurgissent d’anciennes blessures. Votre compréhension peut faire de vous une présence sage aux côtés des autres.",
+   "La confiance, l’intimité et les ressources partagées sont peut-être un terrain délicat. Votre profondeur peut aider les autres à traverser des changements difficiles.",
+   "Les questions de croyance, d’apprentissage ou de sens ont peut-être été douloureuses autrefois. Votre quête peut aussi ouvrir de plus larges horizons aux autres.",
+   "La carrière, la réussite et l’image publique éveillent peut-être des doutes sur vous-même. Votre honnêteté face aux difficultés peut inspirer et guider les autres.",
+   "Trouver votre place parmi des amis ou dans un groupe est peut-être un point sensible. Votre façon d’accueillir les autres peut les aider à se sentir vraiment à leur place.",
+   "La solitude, la sensibilité et des peurs cachées sont peut-être votre point fragile. Une compassion tranquille, tournée d’abord vers vous-même, peut devenir votre don."
+  ]
+ },
+ "aspectTypes": {
+  "conjunction": "Une conjonction est un angle de 0° : deux forces réunies qui agissent comme une seule.",
+  "sextile": "Un sextile est un angle de 60° : un lien amical qui ouvre des portes pour peu que vous fassiez un petit effort.",
+  "square": "Un carré est un angle de 90° : une friction qui vous pousse à agir et à grandir.",
+  "trine": "Un trigone est un angle de 120° : un courant facile où les talents s’expriment naturellement.",
+  "opposition": "Une opposition est un angle de 180° : une tension entre deux pôles qui vous invite à trouver l’équilibre."
+ },
+ "pairs": {
+  "sun-moon": [
+   "Ce que vous voulez et ce dont vous avez besoin vont peut-être dans le même sens, ce qui vous donne une manière de vivre concentrée et entière.",
+   "La tête et le cœur tendent à s’accorder, si bien que vous vous sentez peut-être bien dans votre peau.",
+   "Ce que vous visez et ce qui vous rassure ne coïncident pas toujours. Apprendre à honorer les deux peut vous donner une grande connaissance de vous-même."
+  ],
+  "sun-mercury": [
+   "Vos pensées et votre identité sont peut-être étroitement liées : vous parlez souvent avec conviction et réfléchissez volontiers à qui vous êtes.",
+   "Les idées vous viennent souvent avec clarté, et mettre des mots sur vos objectifs vous est peut-être facile.",
+   "Votre pensée et votre identité peuvent tirer dans des directions différentes, ce qui aiguise peut-être votre esprit à mesure que vous clarifiez vos vraies convictions."
+  ],
+  "sun-venus": [
+   "Le charme et la chaleur font peut-être partie intégrante de qui vous êtes. Vous tenez souvent à la beauté, à la gentillesse et à la bonne compagnie.",
+   "L’affection et l’expression de soi tendent à aller de pair, si bien que plaire et vous aimer vous-même vous vient peut-être naturellement.",
+   "Ce que vous voulez pour vous et ce que vous attendez des autres peuvent entrer en concurrence. Équilibrer les deux peut vous apprendre un respect de vous-même plein de grâce."
+  ],
+  "sun-mars": [
+   "L’élan et l’identité ne forment peut-être chez vous qu’une seule force audacieuse. Vous poursuivez souvent ce que vous voulez avec énergie et courage.",
+   "La confiance et l’action tendent à faire équipe, si bien que transformer vos projets en progrès vous est peut-être facile.",
+   "Une énergie agitée peut bousculer votre sentiment d’identité et éveiller de l’impatience. Bien canalisée, elle peut devenir un vrai courage."
+  ],
+  "sun-jupiter": [
+   "L’optimisme est peut-être au cœur de qui vous êtes. Vous voyez souvent grand, faites confiance à la vie et entraînez les autres par votre enthousiasme.",
+   "La chance semble parfois venir à votre rencontre, et la générosité vous vient souvent facilement. Grandir peut ressembler pour vous à un rythme naturel.",
+   "L’envie d’avoir toujours plus peut parfois vous pousser trop loin. Apprendre à reconnaître quand c’est suffisant peut changer votre grand cœur en sagesse."
+  ],
+  "sun-saturn": [
+   "Le sérieux et le sens du devoir se mêlent peut-être en vous, ce qui vous donne un noyau stable et responsable qui se renforce avec l’âge.",
+   "La discipline tend à soutenir vos objectifs : vous construisez peut-être avec patience et gagnez le respect au fil du temps.",
+   "Le doute de soi ou un lourd sentiment de devoir peuvent peser sur votre confiance. Le traverser peut vous donner une rare force intérieure."
+  ],
+  "sun-uranus": [
+   "Votre identité est peut-être liée à la liberté et à l’originalité. Vous vous démarquez souvent sans même essayer.",
+   "Les idées neuves vous viennent souvent facilement, et vous trouvez peut-être des façons d’être vous-même qui inspirent les autres à faire de même.",
+   "Un besoin de liberté peut se heurter à la stabilité et entraîner de brusques changements de cap. Accueilli, il peut nourrir chez vous un vrai talent d’innovation."
+  ],
+  "sun-neptune": [
+   "L’imagination et l’identité se confondent peut-être, ce qui vous donne une nature rêveuse et compatissante, et un don pour l’art ou le soin des autres.",
+   "L’intuition tend à vous guider en douceur, et vous trouvez peut-être du sens dans la création, la musique ou l’aide aux autres.",
+   "Votre identité peut sembler floue par moments, et les autres projettent peut-être des choses sur vous. Des limites claires peuvent changer cela en profonde empathie."
+  ],
+  "sun-pluto": [
+   "L’intensité est peut-être au cœur de qui vous êtes. Vous allez souvent en profondeur, et vous pourriez vous réinventer plus d’une fois.",
+   "Votre puissance intérieure tend à soutenir vos objectifs : elle vous donne de l’endurance et un vrai talent pour la transformation.",
+   "Des rapports de force, en vous ou avec les autres, façonnent peut-être votre chemin. Les affronter peut vous donner une résilience remarquable."
+  ],
+  "sun-asc": [
+   "Ce que les gens voient correspond souvent exactement à qui vous êtes. Vous dégagez peut-être de l’éclat, de la franchise et de l’assurance.",
+   "Votre moi intérieur et votre style extérieur tendent à bien s’accorder, si bien que la première impression que vous laissez est souvent sincère et naturelle.",
+   "L’image que vous renvoyez peut différer de ce que vous ressentez au fond. Combler cet écart peut vous aider à être pleinement vous-même avec les autres."
+  ],
+  "sun-mc": [
+   "Votre raison d’être et votre parcours public sont peut-être étroitement liés. Vous cherchez souvent un travail qui reflète qui vous êtes.",
+   "Carrière et identité tendent à se soutenir, si bien que la reconnaissance vient peut-être quand vous êtes simplement vous-même.",
+   "Vos objectifs personnels et les attentes extérieures peuvent parfois s’écarter. Trouver votre propre définition de la réussite peut en être la récompense."
+  ],
+  "moon-mercury": [
+   "Vos émotions et vos pensées vont peut-être de pair : vous parlez souvent facilement de ce que vous ressentez et vous souvenez des choses par l’émotion qu’elles ont laissée.",
+   "Le cœur et l’esprit tendent à coopérer, ce qui vous donne une façon chaleureuse et intuitive de communiquer.",
+   "La logique et l’émotion se disputent peut-être en vous. Laisser chacune s’exprimer peut vous apporter à la fois réflexion et sagesse."
+  ],
+  "moon-venus": [
+   "La tendresse vous vient peut-être naturellement. Vous avez souvent besoin d’affection, de beauté et d’un foyer doux et agréable.",
+   "Le réconfort et l’amour tendent à aller ensemble : on se sent peut-être vite proche de vous, et vous savez mettre les autres à l’aise.",
+   "Ce qui vous apaise et ce que vous désirez ne s’accordent pas toujours. Y voir clair peut vous apporter une vraie maturité émotionnelle."
+  ],
+  "moon-mars": [
+   "Vos émotions se traduisent peut-être vite en actes. Vous avez souvent un tempérament passionné, protecteur et réactif.",
+   "L’émotion et l’énergie tendent à travailler ensemble, ce qui vous donne le courage d’agir selon ce que vous ressentez.",
+   "Des émotions fortes peuvent tourner à la frustration quand vos besoins ne sont pas comblés. Avec de la pratique, ce feu peut devenir une attention sincère et courageuse."
+  ],
+  "moon-jupiter": [
+   "Un cœur grand et généreux est peut-être l’un de vos dons. Vous gardez souvent espoir et prenez soin des autres sans compter.",
+   "L’optimisme émotionnel vous vient souvent facilement, et vous rebondissez peut-être avec grâce après les revers.",
+   "Vos émotions peuvent prendre plus de place que le moment ne le demande. Apprendre la mesure peut faire de votre chaleur un soutien durable."
+  ],
+  "moon-saturn": [
+   "Vos émotions sont peut-être sérieuses et gardées avec soin. Vous montrez souvent votre amour par la loyauté et une présence fiable.",
+   "La stabilité émotionnelle tend à venir avec le temps, et vous êtes peut-être une présence calme et rassurante pour les autres.",
+   "Vous avez peut-être appris tôt à contenir vos émotions. Baisser un peu la garde peut révéler une force profonde et durable."
+  ],
+  "moon-uranus": [
+   "Vos émotions sont peut-être vives et imprévisibles. Vous avez souvent besoin de liberté et d’espace, même dans les liens proches.",
+   "L’indépendance émotionnelle vous semble souvent naturelle, et vous accueillez peut-être le changement avec un calme surprenant.",
+   "De brusques changements d’humeur peuvent vous surprendre, vous comme les autres. Faire place à la liberté peut transformer cela en originalité émotionnelle."
+  ],
+  "moon-neptune": [
+   "Votre sensibilité est peut-être très profonde. Vous absorbez souvent les ambiances, rêvez intensément et ressentez ce que ressentent les autres.",
+   "L’intuition et la compassion tendent à aller de pair, si bien que vous réconfortez peut-être les gens sans avoir besoin de mots.",
+   "Les émotions peuvent parfois devenir floues ou envahissantes. Le repos et des limites claires peuvent changer cela en profonde empathie."
+  ],
+  "moon-pluto": [
+   "Vos émotions sont peut-être intenses et secrètes. Vous créez souvent des liens profonds et percevez ce qui se cache sous la surface.",
+   "La profondeur émotionnelle tend à être une force : elle vous donne de la perspicacité et la capacité de vous régénérer.",
+   "Des émotions fortes et un besoin de contrôle peuvent entrer en collision. Apprendre à lâcher prise peut vous offrir une grande liberté intérieure."
+  ],
+  "moon-asc": [
+   "Vos émotions se lisent peut-être ouvertement sur votre visage. On vous voit souvent comme une personne attentionnée, sensible et accessible.",
+   "La chaleur transparaît souvent naturellement chez vous, si bien que les autres se sentent peut-être vite à l’aise en votre présence.",
+   "Ce que vous ressentez et ce que vous montrez ne concordent peut-être pas tout à fait. Laisser paraître votre vraie humeur peut rapprocher les autres de vous."
+  ],
+  "moon-mc": [
+   "Le foyer et la carrière sont peut-être étroitement liés. Vous cherchez souvent un travail qui ait une dimension de soin ou un vrai sens émotionnel.",
+   "Votre instinct protecteur tend à servir votre vie publique, et on vous apprécie peut-être pour la façon dont vous prenez soin des gens.",
+   "Les besoins de la famille et vos ambitions peuvent tirer en sens contraire. Les équilibrer peut vous offrir une réussite singulièrement ancrée."
+  ],
+  "mercury-venus": [
+   "Vos mots ont peut-être du charme et de la grâce. Vous parlez souvent avec douceur et aimez les belles idées, l’art et le langage.",
+   "Le tact vous vient souvent facilement : vous savez peut-être apaiser les conflits et dire les choses d’une façon agréable à entendre.",
+   "L’honnêteté et l’envie de plaire peuvent se tirailler. Trouver des mots à la fois doux et clairs peut devenir votre don."
+  ],
+  "mercury-mars": [
+   "Votre esprit est peut-être vif et acéré. Vous parlez souvent sans détour et aimez les débats animés.",
+   "La pensée et l’action tendent à travailler ensemble : vous décidez peut-être vite et allez au bout avec énergie.",
+   "Vos mots peuvent sortir plus tranchants que prévu. Marquer une pause peut transformer un tempérament vif en force de persuasion."
+  ],
+  "mercury-jupiter": [
+   "Votre pensée est peut-être large et optimiste. Vous aimez souvent les grandes idées, apprendre et partager ce que vous savez.",
+   "Apprendre vous vient souvent facilement, et vous avez peut-être l’âme d’un enseignant, d’un conteur ou d’un guide.",
+   "Les grandes idées peuvent parfois devancer les détails. Vérifier les petites lignes peut changer votre vision en jugement avisé."
+  ],
+  "mercury-saturn": [
+   "Votre esprit est peut-être méthodique et structuré. Vous réfléchissez souvent longuement et vos paroles ont du poids.",
+   "La concentration et la patience tendent à soutenir votre réflexion, si bien que vous pourriez maîtriser des sujets complexes avec le temps.",
+   "Le doute peut ralentir vos mots ou vous pousser à trop de prudence. Faire confiance à votre esprit peut changer cela en véritable autorité."
+  ],
+  "mercury-uranus": [
+   "Votre pensée est peut-être originale et rapide comme l’éclair. Vous avez souvent des intuitions soudaines qui échappent aux autres.",
+   "Les idées inventives tendent à jaillir librement, et vous savez peut-être expliquer des notions nouvelles de façon à ce qu’on les saisisse vite.",
+   "Des pensées agitées peuvent devancer les autres ou bousculer les conventions. La patience peut transformer cela en brio."
+  ],
+  "mercury-neptune": [
+   "Votre esprit pense peut-être en images et en sensations. Vous avez souvent une imagination riche, une âme poétique et une forte intuition.",
+   "L’imagination et les mots tendent à travailler ensemble, ce qui vous donne un don pour les histoires, la musique ou la persuasion en douceur.",
+   "Les détails peuvent parfois vous échapper ou le sens se brouiller. Noter les choses par écrit peut aider votre riche imagination à briller."
+  ],
+  "mercury-pluto": [
+   "Votre esprit est peut-être pénétrant et intense. Vous creusez souvent jusqu’à trouver la vérité sous la surface.",
+   "La perspicacité vous vient souvent naturellement, et vous excellez peut-être dans la recherche, la stratégie ou la compréhension des gens.",
+   "Vos pensées peuvent se figer ou vos mots se faire trop insistants. Rester à l’écoute peut changer cette profondeur en puissante force de persuasion."
+  ],
+  "mercury-asc": [
+   "Vous dégagez peut-être de la curiosité, de la vivacité et le goût de la conversation, qui est souvent votre façon d’aller vers le monde.",
+   "Vos idées et votre présence tendent à s’accorder : on vous parle peut-être facilement, et vous comprenez vite.",
+   "Ce que vous pensez et l’image que vous renvoyez peuvent sembler décalés. Trouver votre propre voix peut réduire cet écart."
+  ],
+  "mercury-mc": [
+   "La communication est peut-être au cœur de votre carrière. Les métiers des mots, des idées ou de l’enseignement vous attirent souvent.",
+   "Vos idées tendent à servir votre parcours public, et la clarté de votre pensée pourrait faire votre réputation.",
+   "Vos opinions et votre rôle professionnel peuvent parfois s’opposer. Savoir prendre la parole avec sagesse peut devenir un atout dans votre carrière."
+  ],
+  "venus-mars": [
+   "Le désir et l’affection se mêlent peut-être en une force chaleureuse et magnétique. Vous aimez souvent avec passion et ouverture.",
+   "L’amour et l’élan tendent à travailler ensemble, si bien que vous poursuivez peut-être ce que vous aimez avec grâce et énergie.",
+   "Le besoin de proximité et le besoin d’indépendance peuvent tirer en sens contraire. Les équilibrer peut vous offrir un amour vivant et sincère."
+  ],
+  "venus-jupiter": [
+   "La générosité et le charme se rejoignent peut-être en vous. Vous aimez souvent le plaisir, la beauté et le partage des bonnes choses.",
+   "La chance en amitié et en amour tend à venir facilement, et vous apportez peut-être de la joie partout où vous allez.",
+   "Le goût des plaisirs peut parfois dépasser ce qui est raisonnable. Trouver l’équilibre peut faire de votre générosité une abondance durable."
+  ],
+  "venus-saturn": [
+   "L’amour vous semble peut-être une affaire sérieuse et durable. Vous préférez souvent la loyauté et l’engagement aux amours passagères.",
+   "La patience en amour tend à porter ses fruits, et vos relations deviennent peut-être plus solides et plus riches avec le temps.",
+   "La peur du rejet ou le sentiment de ne pas mériter l’amour peuvent vous retenir. Les traverser peut bâtir des liens profonds et mûrs."
+  ],
+  "venus-uranus": [
+   "Vos goûts en amour et en beauté sont peut-être inhabituels et stimulants. Vous avez souvent besoin de liberté au sein même de la proximité.",
+   "Vos goûts peu conventionnels tendent à jouer en votre faveur, et vous attirez peut-être des personnes intéressantes et originales.",
+   "La proximité et la liberté peuvent se tirailler, rendant l’amour imprévisible. Un espace honnête peut garder vos liens vivants."
+  ],
+  "venus-neptune": [
+   "L’amour a peut-être pour vous quelque chose de rêveur et d’idéaliste. Vous aimez souvent avec compassion et un sens artistique marqué.",
+   "L’imagination et l’affection tendent à aller de pair, ce qui vous donne un don pour l’art, la musique ou la tendresse envers les autres.",
+   "Idéaliser les autres peut parfois mener à la déception. Voir les gens clairement peut transformer cela en dévouement véritable."
+  ],
+  "venus-pluto": [
+   "L’amour est peut-être pour vous intense, tout ou rien. Vous nouez souvent des liens profonds et transformateurs.",
+   "La profondeur en amour tend à être une force, et vous savez peut-être renouveler vos relations par l’honnêteté.",
+   "La jalousie ou la peur de perdre l’autre peuvent s’éveiller dans les liens proches. Les regarder en face peut rendre votre amour très résilient."
+  ],
+  "venus-asc": [
+   "Vous dégagez peut-être du charme et une présence agréable. Les gens se prennent souvent vite d’affection pour vous.",
+   "La grâce se voit souvent dans votre façon de vous présenter, et vous avez peut-être un sens naturel du style.",
+   "Plaire aux autres et être vous-même peuvent entrer en concurrence. Choisir ce qui sonne juste peut rendre votre charme encore plus authentique."
+  ],
+  "venus-mc": [
+   "La beauté, l’harmonie ou le sens du contact façonnent peut-être votre carrière. On vous apprécie souvent dans la vie publique.",
+   "La diplomatie tend à servir votre carrière, et vous pourriez réussir dans les domaines créatifs, sociaux ou du soin.",
+   "Les plaisirs personnels et les devoirs publics peuvent s’écarter. Trouver un travail que vous aimez peut réunir les deux."
+  ],
+  "mars-jupiter": [
+   "L’énergie et l’optimisme se fondent peut-être en un grand enthousiasme. Vous poursuivez souvent de grands objectifs avec assurance.",
+   "L’action et les occasions tendent à s’aligner, si bien que vos efforts mènent peut-être à la croissance et au succès.",
+   "Une grande énergie peut pousser à l’excès de confiance ou à en faire trop. Doser votre rythme peut changer cet élan en réussite durable."
+  ],
+  "mars-saturn": [
+   "L’élan et la discipline se fondent peut-être en un effort régulier et déterminé. Vous travaillez souvent dur et tenez la distance.",
+   "La patience et l’énergie tendent à se soutenir, si bien que vous réussissez peut-être grâce à la persévérance et à une planification soignée.",
+   "Les élans suivis de coups d’arrêt peuvent parfois vous frustrer. Apprendre l’effort patient peut rendre votre force presque inébranlable."
+  ],
+  "mars-uranus": [
+   "Votre énergie arrive peut-être par élans soudains et électriques. Vous agissez souvent avec audace et indépendance.",
+   "Le courage et l’originalité tendent à travailler ensemble, si bien que vous explorez peut-être volontiers de nouvelles voies.",
+   "L’impulsivité peut mener à l’agitation ou à la rébellion. La mettre au service d’une cause peut faire de vous un esprit pionnier plein d’audace."
+  ],
+  "mars-neptune": [
+   "Votre élan est peut-être guidé par des idéaux et par l’intuition. Vous agissez souvent pour une cause ou un rêve.",
+   "L’inspiration tend à nourrir vos actions, et vous pourriez œuvrer sans relâche pour l’art, la bonté ou une vision.",
+   "L’énergie peut se disperser ou la motivation s’éteindre sans but clair. Un objectif qui a du sens peut changer cela en force tranquille."
+  ],
+  "mars-pluto": [
+   "Votre volonté est peut-être intense et concentrée. Vous poursuivez souvent vos objectifs avec une grande détermination.",
+   "La force et l’endurance tendent à aller de pair, ce qui vous donne le pouvoir de surmonter les obstacles.",
+   "Une volonté forte peut déborder en contrôle ou en conflit. Bien dirigée, elle peut devenir une résilience hors du commun."
+  ],
+  "mars-asc": [
+   "Vous dégagez peut-être de l’énergie, de l’audace et de la franchise. Les gens remarquent souvent votre élan tout de suite.",
+   "La confiance se voit souvent naturellement, si bien que vous menez peut-être avec courage et faites avancer les choses.",
+   "Votre énergie et votre style extérieur peuvent se heurter, et vous paraissez parfois plus brusque que vous ne le voulez. En prendre conscience peut en faire une force."
+  ],
+  "mars-mc": [
+   "L’ambition anime peut-être fortement votre carrière. Vous voulez souvent mener et laisser votre empreinte.",
+   "L’énergie tend à soutenir vos objectifs, et vous progressez peut-être grâce à l’effort et à l’initiative.",
+   "Votre élan peut se heurter aux supérieurs ou aux règles. Choisir vos combats peut transformer cela en leadership."
+  ],
+  "jupiter-saturn": [
+   "L’espoir et la prudence se mêlent peut-être en une sagesse pratique. Vous grandissez souvent pas à pas et planifiez sur le long terme.",
+   "La vision et la structure tendent à travailler ensemble, si bien que vous transformez peut-être les grandes idées en résultats solides.",
+   "L’optimisme et la prudence peuvent tirer en sens contraire. Apprendre quand vous étendre et quand tenir bon peut vous donner un jugement sûr."
+  ],
+  "jupiter-uranus": [
+   "Des occasions soudaines peuvent se présenter à vous. Vous recherchez souvent la liberté, la croissance et les idées nouvelles et stimulantes.",
+   "La chance et l’originalité tendent à se combiner, et vous pourriez réussir grâce à l’innovation.",
+   "Des espoirs impatients peuvent entraîner de brusques changements de plan. Les ancrer peut changer les percées en vrais progrès."
+  ],
+  "jupiter-neptune": [
+   "La foi et l’imagination se fondent peut-être en une forte veine spirituelle ou créative. Vous voyez souvent le meilleur de la vie.",
+   "La compassion et la vision tendent à aller de pair, et vous trouvez peut-être du sens dans l’art, les idéaux ou le service.",
+   "Les rêves peuvent devenir plus grands que ce que permet la réalité. Garder les pieds sur terre peut changer votre idéalisme en véritable inspiration."
+  ],
+  "jupiter-pluto": [
+   "Un désir de croissance et d’influence est peut-être fort en vous. Vous visez souvent un impact qui a du sens.",
+   "Le pouvoir et les occasions tendent à s’aligner, si bien que vous accomplissez peut-être beaucoup grâce à la concentration et à la conviction.",
+   "L’ambition peut pousser vers l’excès ou les luttes de pouvoir. L’utiliser avec soin peut faire de vous une force bienfaisante."
+  ],
+  "jupiter-asc": [
+   "Vous dégagez peut-être chaleur, ouverture et optimisme. Les gens trouvent souvent votre présence généreuse et stimulante.",
+   "La convivialité se voit souvent naturellement chez vous, et des occasions viennent peut-être de votre façon d’aller vers les gens.",
+   "Les grandes idées peuvent donner l’impression que vous en faites trop ou promettez beaucoup. Accorder vos actes à vos paroles peut bâtir une vraie confiance."
+  ],
+  "jupiter-mc": [
+   "La croissance et la chance sont peut-être liées à votre carrière. Vous visez souvent haut et pourriez réussir dans la vie publique.",
+   "Les occasions tendent à soutenir votre parcours, et vous progressez peut-être grâce à l’optimisme et à la bienveillance.",
+   "L’ambition peut parfois dépasser les limites concrètes. Garder des objectifs réalistes peut changer l’espoir en réussite durable."
+  ],
+  "saturn-uranus": [
+   "La tradition et le changement se mêlent peut-être en vous. Vous construisez souvent du neuf sur des bases solides.",
+   "La structure et l’innovation tendent à se soutenir, si bien que vous donnez peut-être une forme concrète aux idées neuves.",
+   "La tension entre l’ancien et le nouveau peut être forte. Les équilibrer peut vous aider à réformer avec sagesse."
+  ],
+  "saturn-neptune": [
+   "Les rêves et la discipline se rejoignent peut-être. Vous travaillez souvent avec patience pour rendre vos idéaux concrets.",
+   "L’imagination et la structure tendent à coopérer, et vous donnez peut-être une forme concrète à des objectifs créatifs ou spirituels.",
+   "La réalité et les rêves peuvent se heurter et apporter des moments de doute. Les traverser peut vous donner une foi bien ancrée."
+  ],
+  "saturn-pluto": [
+   "L’endurance et la profondeur se fondent peut-être en une grande force intérieure. Vous affrontez souvent les épreuves avec détermination.",
+   "La discipline et la puissance tendent à se soutenir, si bien que vous bâtissez peut-être des choses vraiment durables.",
+   "La pression et le contrôle peuvent parfois peser sur vous. Y faire face peut vous donner une résilience exceptionnelle."
+  ],
+  "saturn-asc": [
+   "Vous dégagez peut-être du sérieux, de la fiabilité et de la maturité. Les gens font souvent confiance à votre stabilité.",
+   "Le sens des responsabilités se voit souvent dans votre attitude, et vous gagnez peut-être le respect par votre calme fiabilité.",
+   "La réserve peut d’abord donner une impression de distance ou de prudence. Laisser paraître votre chaleur peut révéler votre force tranquille."
+  ],
+  "saturn-mc": [
+   "La carrière compte peut-être énormément pour vous. Vous progressez souvent avec constance et prenez votre rôle public au sérieux.",
+   "Le travail acharné tend à payer dans votre carrière, et vous bâtissez peut-être une solide réputation au fil du temps.",
+   "La pression ou les revers peuvent mettre vos ambitions à l’épreuve. La persévérance peut les changer en autorité bien méritée."
+  ],
+  "uranus-neptune": [
+   "Vous partagez peut-être avec votre génération un désir de liberté et d’idéaux élevés, mêlant vision et envie de changer les choses.",
+   "L’intuition et l’originalité tendent à travailler ensemble, et vous pressentez peut-être de nouvelles voies avant les autres.",
+   "Les idéaux et l’envie de changement peuvent tirer dans des directions différentes. Trouver votre propre chemin peut éveiller en vous une vision discrète et singulière."
+  ],
+  "uranus-pluto": [
+   "Vous portez peut-être un fort désir de transformation profonde, partagé par beaucoup de gens de votre génération.",
+   "Le changement et le renouveau tendent à venir facilement, et vous vous adaptez peut-être bien quand le monde bouge.",
+   "Une envie impatiente de briser les vieux schémas peut s’éveiller en vous. Bien guidée, elle peut faire de vous une force de renouveau."
+  ],
+  "uranus-asc": [
+   "Vous dégagez peut-être quelque chose de singulier, d’indépendant et d’imprévisible. Les gens se souviennent souvent de vous.",
+   "L’originalité se voit souvent naturellement, et les autres admirent peut-être votre manière d’être, neuve et libre.",
+   "Votre besoin de liberté peut faire dire aux autres que vous êtes imprévisible. Assumer votre singularité peut changer cela en charisme."
+  ],
+  "uranus-mc": [
+   "Votre carrière prend peut-être des tournants inattendus. Vous cherchez souvent un travail qui soit libre et innovant.",
+   "Les idées originales tendent à servir votre carrière, et vous pourriez vous épanouir dans des domaines qui valorisent le changement.",
+   "De brusques changements de direction peuvent bousculer votre parcours. Les accueillir peut mener à une carrière vraiment originale."
+  ],
+  "neptune-pluto": [
+   "Vous partagez peut-être avec votre génération une profonde soif de sens et de renouveau, ressentie en silence sous la vie quotidienne.",
+   "La profondeur spirituelle et la transformation intérieure tendent à se soutenir, et vous percevez peut-être les courants cachés de la vie.",
+   "Des forces profondes et invisibles peuvent soulever des questions de sens. Les explorer peut vous apporter une riche compréhension intérieure."
+  ],
+  "neptune-asc": [
+   "Vous dégagez peut-être de la douceur, de la rêverie et un côté insaisissable. Les gens perçoivent souvent votre sensibilité.",
+   "La compassion se ressent souvent dans votre présence, qui peut apaiser et inspirer les autres.",
+   "Les autres voient peut-être en vous ce qu’ils espèrent y voir. Des limites claires peuvent aider votre vraie nature à transparaître."
+  ],
+  "neptune-mc": [
+   "Votre carrière suit peut-être un rêve ou une vocation. L’art, le soin ou le service vous attirent souvent.",
+   "L’imagination tend à soutenir votre parcours public, et vous pourriez réussir dans un travail créatif ou tourné vers les autres.",
+   "Votre direction peut parfois sembler floue. Suivre une vision qui a du sens peut changer la confusion en raison d’être."
+  ],
+  "pluto-asc": [
+   "Vous dégagez peut-être une présence intense et magnétique. Les gens devinent souvent des profondeurs cachées en vous.",
+   "Une puissance tranquille se ressent souvent dans votre présence, et vous influencez peut-être les autres sans même essayer.",
+   "Votre intensité peut sembler réservée ou impressionnante aux yeux des autres. L’ouverture peut changer cela en une force captivante."
+  ],
+  "pluto-mc": [
+   "Votre carrière touche peut-être au pouvoir, à l’influence ou à la transformation. Vous cherchez souvent un travail qui compte vraiment.",
+   "L’élan et la perspicacité tendent à soutenir votre parcours, et vous pourriez transformer les domaines dans lesquels vous travaillez.",
+   "Les rapports de pouvoir façonnent peut-être votre vie publique. Les regarder en face avec honnêteté peut renforcer votre autorité et la confiance qu’on vous accorde."
+  ],
+  "asc-mc": [
+   "L’image que vous renvoyez et la direction que vous prenez sont peut-être étroitement liées. Vous vous présentez souvent avec un vrai sens du but.",
+   "Votre style personnel tend à servir vos objectifs, si bien que les gens voient peut-être facilement où vous allez.",
+   "Votre attitude et vos ambitions ne concordent pas toujours. Les accorder peut rendre votre chemin plus authentiquement vôtre."
+  ]
+ }
+}

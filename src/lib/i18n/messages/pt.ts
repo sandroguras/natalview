@@ -218,8 +218,9 @@ const pt: Messages = {
 	table: {
 		calculating: 'calculando…',
 		counts: (points: number, aspects: number) => `${count(points, 'ponto', 'pontos')} · ${count(aspects, 'aspecto', 'aspectos')}`,
-		hint: 'Toque no nome de um planeta para ver um breve significado.',
+		hint: 'Toque no nome de um planeta ou num aspecto para ler um breve significado.',
 		inSign: (body: string, sign: string) => `${body} em ${sign}`,
+		house: (n: number) => `Casa ${n}`,
 		aspectTitle: (aspect: string, orb: string, applying: boolean) => `${aspect}, orbe ${orb}°, ${applying ? 'em aplicação' : 'em separação'}`,
 		applyingShort: 'a',
 		separatingShort: 's',

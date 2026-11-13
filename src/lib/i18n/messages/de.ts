@@ -222,8 +222,9 @@ const de: Messages = {
 		calculating: 'wird berechnet…',
 		counts: (points: number, aspects: number) =>
 			`${points} ${points === 1 ? 'Punkt' : 'Punkte'} · ${aspects} ${aspects === 1 ? 'Aspekt' : 'Aspekte'}`,
-		hint: 'Tippe auf den Namen eines Planeten, um eine kurze Deutung zu sehen.',
+		hint: 'Tippe auf den Namen eines Planeten oder auf einen Aspekt, um eine kurze Deutung zu sehen.',
 		inSign: (body: string, sign: string) => `${body} ${inSign(sign)}`,
+		house: (n: number) => `${n}. Haus`,
 		aspectTitle: (aspect: string, orb: string, applying: boolean) => `${aspect}, Orbis ${orb}°, ${applying ? 'applikativ' : 'separativ'}`,
 		applyingShort: 'a',
 		separatingShort: 's',

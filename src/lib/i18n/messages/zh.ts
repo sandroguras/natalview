@@ -204,8 +204,9 @@ const zh: Messages = {
 	table: {
 		calculating: '计算中…',
 		counts: (points: number, aspects: number) => `${points} 个点 · ${aspects} 个相位`,
-		hint: '点击行星名称，查看简短释义。',
+		hint: '点按行星名称或相位，即可查看简短解读。',
 		inSign: (body: string, sign: string) => `${body}落在${sign}`,
+		house: (n: number) => `第${n}宫`,
 		aspectTitle: (aspect: string, orb: string, applying: boolean) => `${aspect}，容许度 ${orb}°，${applying ? '入相位' : '离相位'}`,
 		applyingShort: '入',
 		separatingShort: '离',

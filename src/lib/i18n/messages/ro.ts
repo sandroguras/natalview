@@ -219,8 +219,9 @@ const ro: Messages = {
 		calculating: 'se calculează…',
 		counts: (points: number, aspects: number) =>
 			`${points} ${POINTS[plural.select(points)] ?? POINTS.other} · ${aspects} ${ASPECTS[plural.select(aspects)] ?? ASPECTS.other}`,
-		hint: 'Atinge numele unei planete pentru o scurtă semnificație.',
+		hint: 'Atinge numele unei planete sau un aspect pentru o scurtă explicație.',
 		inSign: (body: string, sign: string) => `${body} în ${sign}`,
+		house: (n: number) => `Casa ${n}`,
 		aspectTitle: (aspect: string, orb: string, applying: boolean) =>
 			`${aspect}, orb ${orb}°, ${applying ? 'în formare' : 'în separare'}`,
 		applyingShort: 'f',
