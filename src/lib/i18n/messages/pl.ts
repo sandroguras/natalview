@@ -243,7 +243,6 @@ const pl: Messages = {
 		footer: 'Obliczono za pomocą Swiss Ephemeris  ·  natalview.com'
 	},
 	footer: {
-		source: 'Otwarty kod (AGPL-3.0)',
 		engine: 'Obliczono za pomocą Swiss Ephemeris',
 		places: 'Miejsca: GeoNames (CC BY 4.0)',
 		purpose: 'Dla rozrywki i autorefleksji'

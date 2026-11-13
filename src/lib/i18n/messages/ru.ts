@@ -245,7 +245,6 @@ const ru: Messages = {
 		footer: 'Рассчитано с помощью Swiss Ephemeris  ·  natalview.com'
 	},
 	footer: {
-		source: 'Открытый код (AGPL-3.0)',
 		engine: 'Рассчитано с помощью Swiss Ephemeris',
 		places: 'Места: GeoNames (CC BY 4.0)',
 		purpose: 'Для развлечения и самопознания'

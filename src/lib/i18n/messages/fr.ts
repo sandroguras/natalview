@@ -256,7 +256,6 @@ const fr: Messages = {
 		footer: 'Calculé avec Swiss Ephemeris  ·  natalview.com'
 	},
 	footer: {
-		source: 'Logiciel libre (AGPL-3.0)',
 		engine: 'Calculé avec Swiss Ephemeris',
 		places: 'Lieux : GeoNames (CC BY 4.0)',
 		purpose: 'À des fins de divertissement et d’introspection'

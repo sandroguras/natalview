@@ -9,7 +9,6 @@ export const sameAsEnglish: string[] = [
 	'table.applyingShort',
 	'table.separatingShort',
 	'table.modes.cardinal',
-	'footer.source',
 	'vedic.d9', 'vedic.table.nakshatra', 'vedic.table.pada'
 ];
 
@@ -239,7 +238,6 @@ const it: Messages = {
 		footer: 'Calcolato con Swiss Ephemeris  ·  natalview.com'
 	},
 	footer: {
-		source: 'Open source (AGPL-3.0)',
 		engine: 'Calcolato con Swiss Ephemeris',
 		places: 'Luoghi: GeoNames (CC BY 4.0)',
 		purpose: 'Per svago e riflessione personale'

@@ -256,7 +256,6 @@ const uk: Messages = {
 		footer: 'Розраховано за допомогою Swiss Ephemeris  ·  natalview.com'
 	},
 	footer: {
-		source: 'Відкритий код (AGPL-3.0)',
 		engine: 'Розраховано за допомогою Swiss Ephemeris',
 		places: 'Місця: GeoNames (CC BY 4.0)',
 		purpose: 'Для розваги та самопізнання'

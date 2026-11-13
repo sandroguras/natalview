@@ -245,7 +245,6 @@ const de: Messages = {
 		footer: 'Berechnet mit Swiss Ephemeris  ·  natalview.com'
 	},
 	footer: {
-		source: 'Open Source (AGPL-3.0)',
 		engine: 'Berechnet mit Swiss Ephemeris',
 		places: 'Orte: GeoNames (CC BY 4.0)',
 		purpose: 'Zur Unterhaltung und Selbstreflexion'
