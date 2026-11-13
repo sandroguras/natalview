@@ -37,3 +37,9 @@ export function sparkFrame(s: Spark, now: number): { angle: number; alpha: numbe
 	if (p < 0 || p > 1) return null;
 	return { angle: s.a0 + s.speed * (now - s.born), alpha: envelope(p) };
 }
+
+/** Scale and shift that draw wheel units on a canvas `px` pixels wide showing the wheel's view (as the wheel's viewBox). */
+export function wheelTransform(px: number, view: { x: number; size: number }): { k: number; t: number } {
+	const k = px / view.size;
+	return { k, t: -view.x * k || 0 };
+}

@@ -5,8 +5,17 @@ import { polar, spreadLabels } from './geometry';
 
 /** Radii in the wheel's 1000×1000 units (the angle degrees reach about r 527), and the glyphs' minimum spacing in degrees. */
 export const RING = { inner: 532, outer: 592, glyph: 562, tickIn: 526, tickOut: 540, retro: 584, retroShift: 4.4, gap: 11 } as const;
-export const SKY_VIEWBOX = '-104 -104 1208 1208';
-export const PLAIN_VIEWBOX = '0 0 1000 1000';
+/** The square of wheel units the wheel shows: from `x` to `x + size` both ways. */
+export interface WheelView {
+	x: number;
+	size: number;
+}
+export const PLAIN_VIEW: WheelView = { x: 0, size: 1000 };
+/** With the sky ring the wheel shows more room around it (the natal wheel draws smaller). */
+export const SKY_VIEW: WheelView = { x: -104, size: 1208 };
+const viewBox = (v: WheelView) => `${v.x} ${v.x} ${v.size} ${v.size}`;
+export const SKY_VIEWBOX = viewBox(SKY_VIEW);
+export const PLAIN_VIEWBOX = viewBox(PLAIN_VIEW);
 
 export interface RingSpot {
 	id: RingBody;

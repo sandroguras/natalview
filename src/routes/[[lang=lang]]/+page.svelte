@@ -25,6 +25,7 @@
 	import { SkyState } from '$lib/transits/skyState.svelte';
 	import { setSkyState } from '$lib/transits/context';
 	import { skyBuildTotal } from '$lib/wheel/skyTimeline';
+	import { PLAIN_VIEW, SKY_VIEW } from '$lib/wheel/skyRing';
 	import { skyPayload } from '$lib/transits/skyPayload';
 	import { dayMonthYear, jdToDate } from '$lib/transits/text';
 	import ChartTable from '$lib/table/ChartTable.svelte';
@@ -665,7 +666,7 @@
 					<Wheel chart={shown} t={wheelT} onskip={finish} sky={wheelSky} />
 				</div>
 			{/key}
-			<WheelSparks quiet={!!chart && t !== Infinity} />
+			<WheelSparks quiet={!!chart && t !== Infinity} view={wheelSky ? SKY_VIEW : PLAIN_VIEW} />
 		</div>
 		{#if shown}<CastStrip chart={shown} t={wheelT} />{/if}
 		{#if skyHere && sky}<SkyBar {sky} onturnon={playSkyBuild} />{/if}
