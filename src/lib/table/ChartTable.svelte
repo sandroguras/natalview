@@ -44,19 +44,25 @@
 		note?: string;
 		x: number;
 		y: number;
+		/** Where the bubble's pointer sits, from the bubble's left edge, so it points at what was tapped. */
+		ax: number;
 		above: boolean;
 	}
 	let tip = $state<Tip | null>(null);
 	let bubble = $state<HTMLElement | null>(null);
 
-	function showTip(e: MouseEvent, t: Omit<Tip, 'x' | 'y' | 'above'>) {
+	function showTip(e: MouseEvent, t: Omit<Tip, 'x' | 'y' | 'ax' | 'above'>) {
 		if (tip?.id === t.id) {
 			tip = null;
 			return;
 		}
 		const r = (e.currentTarget as HTMLElement).getBoundingClientRect();
 		const above = r.bottom + (t.sub || t.note ? 300 : 180) > window.innerHeight;
-		tip = { ...t, x: Math.max(8, Math.min(r.left, window.innerWidth - 8 - Math.min(18 * 16, window.innerWidth - 32))), y: above ? r.top - 10 : r.bottom + 10, above };
+		// Kept on screen: an aspect cell near the right edge would push the bubble off it.
+		const width = Math.min(18 * 16, window.innerWidth - 32);
+		const x = Math.max(8, Math.min(r.left, window.innerWidth - 8 - width));
+		const ax = Math.max(12, Math.min(r.left + Math.min(r.width / 2, 26) - 6 - x, width - 24));
+		tip = { ...t, x, y: above ? r.top - 10 : r.bottom + 10, ax, above };
 	}
 
 	function placementTip(r: TableRow, text: string | null) {
@@ -170,7 +176,7 @@
 	<p class="hint">{m.table.hint}</p>
 	<ElementsGrid {chart} {t} {pace} />
 	{#if tip}
-		<div class="tip" class:above={tip.above} id="placement-tip" role="tooltip" use:portal bind:this={bubble} style="left: {tip.x}px; top: {tip.y}px">
+		<div class="tip" class:above={tip.above} id="placement-tip" role="tooltip" use:portal bind:this={bubble} style="left: {tip.x}px; top: {tip.y}px; --ax: {tip.ax}px">
 			<b>{tip.title}</b>
 			{#if tip.kicker}<small class="kicker">{tip.kicker}</small>{/if}
 			{#if tip.text}<p>{tip.text}</p>{/if}
@@ -244,7 +250,7 @@
 	.a.tight.on { outline: 2px solid currentColor; outline-offset: -2px; }
 	.tip { position: fixed; z-index: 40; width: min(18rem, calc(100vw - 2rem)); padding: 0.75rem 0.875rem 0.8125rem; background: var(--panel); color: var(--ink); border: 1px solid color-mix(in srgb, var(--metal) 55%, var(--line)); border-radius: 0.75rem; box-shadow: 0 1rem 2.5rem color-mix(in srgb, var(--bg) 85%, transparent), 0 0 1.25rem color-mix(in srgb, var(--metal) 14%, transparent); animation: tip-in 0.18s cubic-bezier(0.22, 1, 0.36, 1) both; }
 	.tip.above { transform: translateY(-100%); animation-name: tip-in-above; }
-	.tip::before { content: ''; position: absolute; left: 1.25rem; width: 0.75rem; height: 0.75rem; background: var(--panel); border: 1px solid color-mix(in srgb, var(--metal) 55%, var(--line)); transform: rotate(45deg); }
+	.tip::before { content: ''; position: absolute; left: var(--ax, 1.25rem); width: 0.75rem; height: 0.75rem; background: var(--panel); border: 1px solid color-mix(in srgb, var(--metal) 55%, var(--line)); transform: rotate(45deg); }
 	.tip:not(.above)::before { top: -0.4375rem; border-right: 0; border-bottom: 0; }
 	.tip.above::before { bottom: -0.4375rem; border-left: 0; border-top: 0; }
 	.tip b { display: block; font: 400 1.125rem/1.2 var(--serif); color: var(--metal); margin-bottom: 0.25rem; }
