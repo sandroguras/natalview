@@ -412,6 +412,46 @@ const de: Messages = {
 			],
 			unknownTime: 'Die Geburtszeit ist unbekannt: Es gibt kein Lagna und keine Perioden. Häuser, falls angegeben, zählen vom Mond aus.'
 		}
+	},
+	sky: {
+		birthChart: 'Geburtshoroskop',
+		withSky: 'Mit dem Himmel von heute',
+		date: 'Datum',
+		prevDay: 'Vorheriger Tag',
+		nextDay: 'Nächster Tag',
+		play: 'Abspielen',
+		pause: 'Anhalten',
+		today: 'Heute',
+		yourSky: 'Dein Himmel',
+		strongest: 'Am stärksten an diesem Tag',
+		quiet: 'An diesem Tag keine großen Transite. Eine ruhige Phase.',
+		next12: 'Die nächsten 12 Monate',
+		moon: (sign: string) => `Mond in ${sign}`,
+		moonHouse: (sign: string, house: number) => `Mond in ${sign}, dein ${house}. Haus`,
+		span: (start: string, end: string) => `${start} bis ${end}`,
+		exact: (day: string) => `exakt am ${day}`,
+		wasExact: (day: string) => `war exakt am ${day}`,
+		name: {
+			conjunction: (t: string, n: string) => `${t} auf ${n}`,
+			sextile: (t: string, n: string) => `${t} im Sextil zu ${n}`,
+			square: (t: string, n: string) => `${t} im Quadrat zu ${n}`,
+			trine: (t: string, n: string) => `${t} im Trigon zu ${n}`,
+			opposition: (t: string, n: string) => `${t} in Opposition zu ${n}`
+		},
+		natal: {
+			sun: 'deiner Sonne', moon: 'deinem Mond', mercury: 'deinem Merkur', venus: 'deiner Venus', mars: 'deinem Mars',
+			jupiter: 'deinem Jupiter', saturn: 'deinem Saturn', asc: 'deinem Aszendenten', mc: 'deiner Himmelsmitte'
+		},
+		theme: { jupiter: 'Wachstum und Glück', saturn: 'Prüfungen und Struktur', uranus: 'plötzlicher Wandel', neptune: 'Träume und Nebel', pluto: 'tiefer Wandel' },
+		area: {
+			sun: 'in deinem Wesen', moon: 'in deinen Gefühlen', mercury: 'in deinem Denken und Reden', venus: 'in Liebe und Geld', mars: 'in Antrieb und Wut',
+			jupiter: 'in deinem Glück', saturn: 'in deinen Pflichten', asc: 'in deiner Wirkung auf andere', mc: 'in Beruf und Ansehen'
+		},
+		meaning: (theme: string, area: string) => `${theme} ${area}`,
+		overall: 'Insgesamt',
+		readingToday: 'für deinen Himmel heute',
+		readingOn: (date: string) => `für deinen Himmel am ${date}`,
+		viewTitle: (date: string) => `Dein Himmel · ${date}`
 	}
 };
 

@@ -1,4 +1,5 @@
 import { formatDegMin, formatOrb } from '$lib/astro/format';
+import { transitName } from '$lib/transits/text';
 import { pairLabels, type PairLabels, type PairTopic } from '$lib/content/pair';
 import type { Messages } from '$lib/i18n';
 import { grahaName } from '$lib/vedic/names';
@@ -15,6 +16,11 @@ export function basisWords(b: ResolvedBasis, m: Messages, names?: Pick<PairLabel
 	if (b.kind === 'graha') return vedicPlacementWords(b.point, m);
 	if (b.kind === 'drishti') return m.vedic.basis.aspects(grahaName(b.from, m), grahaName(b.to, m));
 	if (b.kind === 'period') return m.vedic.basis.period(grahaName(b.maha, m), grahaName(b.antar, m));
+	if (b.kind === 'transit') return `${transitName(m, b.transit, b.type, b.natal)}, ${m.reading.orb(formatOrb(b.orb))}`;
+	if (b.kind === 'skyPlacement') {
+		const where = `${m.table.inSign(m.bodies[b.id], m.signs[Math.floor(b.lon / 30) % 12])} ${formatDegMin(b.lon)}`;
+		return `${m.sky.yourSky}: ${where}${b.house !== null ? `, ${m.reading.house(b.house)}` : ''}`;
+	}
 	const who = (o: 'A' | 'B' | null) => (o && names ? (o === 'A' ? names.a : names.b) : o);
 	if (b.kind === 'placement') {
 		const p = b.point;
@@ -56,5 +62,5 @@ export function readingText(r: Reading, ctx: BasisContext, title: string, m: Mes
 	return blocks.join('\n\n') + '\n';
 }
 
-export const readingFilename = (mode: 'single' | 'pair' | 'vedic', topic: ReadingTopic | PairTopic) =>
-	mode === 'pair' ? `natal-pair-reading-${topic}.txt` : mode === 'vedic' ? `vedic-reading-${topic}.txt` : `natal-reading-${topic}.txt`;
+export const readingFilename = (mode: 'single' | 'pair' | 'vedic' | 'sky', topic: string) =>
+	mode === 'sky' ? `natal-sky-reading-${topic}.txt` : mode === 'pair' ? `natal-pair-reading-${topic}.txt` : mode === 'vedic' ? `vedic-reading-${topic}.txt` : `natal-reading-${topic}.txt`;

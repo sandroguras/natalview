@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sky ring build</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--sans:'Instrument Sans',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;--serif:'Cormorant Garamond',Georgia,serif;--mono:'IBM Plex Mono',Menlo,monospace;--symf:"Apple Symbols","Segoe UI Symbol","Noto Sans Symbols 2",serif}
+:root[data-theme="dark"]{--laser:#ffe7b0;--laser-core:#fff;--bg:#0c0a12;--bg2:#15111d;--panel:#191422;--line:#3a3145;--ink:#efe6d4;--dim:#a2967f;--faint:#6d6456;--metal:#cda85f;--metal2:#8d7238;--fire:#e5714c;--earth:#9db368;--air:#e4cf8a;--water:#67b7c2;--soft:#6fb4c4;--hard:#e5714c;--btn-ink:#17110a}
+:root[data-theme="light"]{--laser:#d4471c;--laser-core:#fff6e6;--bg:#efe6d3;--bg2:#e7dcc5;--panel:#f6eedd;--line:#c9b99a;--ink:#221a12;--dim:#6b5d49;--faint:#9a8b72;--metal:#7c2d1a;--metal2:#a78a5e;--fire:#b5381d;--earth:#56702a;--air:#a07a12;--water:#1d6a78;--soft:#1d6a78;--hard:#b5381d;--btn-ink:#f6eedd}
+*{box-sizing:border-box}
+html,body{background:var(--bg);color:var(--ink);margin:0;font:15px/1.5 var(--sans)}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:32px;max-width:1240px;margin:0 auto;padding:24px 16px 64px;align-items:start}
+@media (max-width:900px){.wrap{grid-template-columns:1fr}}
+h1{font:500 30px/1.1 var(--serif);margin:0 0 4px}
+h1 em{color:var(--metal);font-style:italic}
+.lede{color:var(--dim);margin:0 0 20px;font-size:14px}
+.stage{display:flex;justify-content:center}
+.stage svg{display:block;width:100%;max-width:620px;height:auto;overflow:visible}
+.stage.phone svg{max-width:343px}
+.sym{font-family:var(--symf);font-variant-emoji:text}
+.ctl{position:sticky;top:16px;border:1px solid var(--line);border-radius:6px;background:var(--panel);padding:16px}
+.ctl h2{font:600 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--metal);margin:0 0 12px}
+.row{margin:0 0 14px}
+.row label{display:flex;justify-content:space-between;font-size:13px;color:var(--dim)}
+.row label b{font:500 13px var(--mono);color:var(--ink)}
+.row input[type=range]{width:100%;accent-color:var(--metal);height:28px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border:1px solid var(--line);border-radius:999px;margin:0 0 14px}
+.seg button{min-height:36px;border:1px solid transparent;border-radius:999px;background:none;color:var(--dim);font:500 12.5px var(--sans);cursor:pointer}
+.seg button.on{background:color-mix(in srgb,var(--metal) 16%,transparent);border-color:var(--metal);color:var(--ink)}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 14px}
+.btns button{min-height:44px;border:1px solid var(--line);border-radius:3px;background:transparent;color:var(--ink);font:600 14px var(--sans);cursor:pointer}
+.btns button.primary{background:var(--metal);border-color:var(--metal);color:var(--btn-ink)}
+pre{font:12px/1.5 var(--mono);background:var(--bg);border:1px solid var(--line);border-radius:3px;padding:10px;margin:0;white-space:pre-wrap;color:var(--dim)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div>
+    <h1>Sky ring: <em>how it builds</em></h1>
+    <p class="lede">What happens when you switch to "With today's sky". The real ring geometry around an invented chart, with today's real sky. Change the sliders, press Replay, and tell me the values you like (the box at the bottom shows them).</p>
+    <div class="stage" id="stage"></div>
+  </div>
+  <div class="ctl">
+    <h2>Replay</h2>
+    <div class="btns"><button class="primary" id="replay">Replay</button><button id="theme">Light</button></div>
+    <div class="seg" id="size"><button data-v="desk" class="on">Computer</button><button data-v="phone">Phone</button></div>
+    <h2>Glyphs arrive</h2>
+    <div class="seg" id="mode"><button data-v="laser" class="on">Behind the laser</button><button data-v="stagger">One after another</button></div>
+    <div id="sliders"></div>
+    <h2>Values</h2>
+    <pre id="out"></pre>
+  </div>
+</div>
+<script>
+const P = {
+  bandMs: { v: 1100, min: 300, max: 2500, step: 50, label: 'Laser draws the ring (ms)' },
+  glyphStartMs: { v: 250, min: 0, max: 1500, step: 50, label: 'First glyph after (ms)', only: 'stagger' },
+  glyphStaggerMs: { v: 70, min: 0, max: 250, step: 10, label: 'Gap between glyphs (ms)', only: 'stagger' },
+  glyphMs: { v: 450, min: 100, max: 1200, step: 50, label: 'Each glyph fades in (ms)' },
+  glyphLift: { v: 24, min: 0, max: 70, step: 2, label: 'Glyphs drop in from (units)' },
+  laserDelayMs: { v: 1250, min: 0, max: 3000, step: 50, label: 'Transit laser starts at (ms)' },
+  laserMs: { v: 550, min: 150, max: 1500, step: 50, label: 'Transit laser draws (ms)' }
+};
+let mode = 'laser', size = 'desk';
+
+const ASC = 65.36;
+const NATAL = {Sun:356.48,Moon:51.2,Mercury:328.87,Venus:10.83,Mars:337.75,Jupiter:224.22,Saturn:335.67,Uranus:295.52,Neptune:292.93,Pluto:238.0,Node:237.1,Chiron:154.58};
+const MC = 300.85;
+const CUSPS=[65.36,86.28,103.02,120.85,144.81,185.35,245.36,266.28,283.02,300.85,324.81,5.35];
+const SKY = [['Sun',231.12,0],['Moon',277.67,0],['Mercury',215.04,1],['Venus',202.87,1],['Mars',144.64,0],['Jupiter',145.65,0],['Saturn',8.60,1],['Uranus',64.19,1],['Neptune',1.85,1],['Pluto',303.26,0]];
+const LIT = { t: 'Uranus', n: ASC };
+const G={Sun:'☉',Moon:'☽',Mercury:'☿',Venus:'♀',Mars:'♂',Jupiter:'♃',Saturn:'♄',Uranus:'♅',Neptune:'♆',Pluto:'♇',Node:'☊',Chiron:'⚷'};
+const VS='︎', SG='♈♉♊♋♌♍♎♏♐♑♒♓'.split(''), EL=['fire','earth','air','water'];
+const RING = { inner: 532, outer: 592, glyph: 562, tickIn: 526, tickOut: 540, retro: 584, retroShift: 4.4, gap: 11 };
+const f = x => x.toFixed(1);
+const norm = x => ((x % 360) + 360) % 360;
+const polar = (lon, r) => { const t = (180 + (lon - ASC)) * Math.PI / 180; return [500 + r * Math.cos(t), 500 - r * Math.sin(t)]; };
+const ease = x => x <= 0 ? 0 : x >= 1 ? 1 : -(Math.cos(Math.PI * x) - 1) / 2;
+function spread(lons, gap) {
+  const n = lons.length, o = lons.map((l, i) => ({ i, l: norm(l) })).sort((a, b) => a.l - b.l);
+  let start = 0, w = -1; for (let k = 0; k < n; k++) { const g = norm(o[(k + 1) % n].l - o[k].l) || 360; if (g > w) { w = g; start = (k + 1) % n; } }
+  const s = [...Array(n)].map((_, k) => o[(start + k) % n]); const p = s.map((x, k) => k === 0 ? x.l : x.l + (x.l < s[0].l ? 360 : 0));
+  for (let it = 0; it < 400; it++) { let m = false; for (let k = 0; k < n - 1; k++) { const g = p[k + 1] - p[k]; if (g < gap - 1e-9) { const q = (gap - g) / 2; p[k] -= q; p[k + 1] += q; m = true; } } if (!m) break; }
+  const out = []; s.forEach((x, k) => out[x.i] = norm(p[k])); return out;
+}
+
+function natal() {
+  let s = `<circle cx="500" cy="500" r="550" fill="var(--bg)"/>`;
+  s += `<g fill="none" stroke="var(--metal)"><circle cx="500" cy="500" r="493"/><circle cx="500" cy="500" r="486" stroke-width=".5" opacity=".6"/><circle cx="500" cy="500" r="480" stroke-width="1.4"/><circle cx="500" cy="500" r="418"/><circle cx="500" cy="500" r="246" stroke-width="1.2"/><circle cx="500" cy="500" r="206"/></g>`;
+  for (let i = 0; i < 12; i++) { const [a, b] = [polar(i * 30, 418), polar(i * 30, 480)]; s += `<line x1="${f(a[0])}" y1="${f(a[1])}" x2="${f(b[0])}" y2="${f(b[1])}" stroke="var(--metal)"/>`; const c = polar(i * 30 + 15, 449); s += `<text class="sym" x="${f(c[0])}" y="${f(c[1])}" font-size="40" text-anchor="middle" dominant-baseline="central" fill="var(--${EL[i % 4]})">${SG[i]}${VS}</text>`; }
+  for (let d = 0; d < 360; d += 5) { const [a, b] = [polar(d, 418), polar(d, d % 10 ? 405 : 398)]; s += `<line x1="${f(a[0])}" y1="${f(a[1])}" x2="${f(b[0])}" y2="${f(b[1])}" stroke="var(--metal)" opacity=".6"/>`; }
+  CUSPS.forEach((c, k) => { const ax = k % 3 === 0; const [a, b] = [polar(c, 246), polar(c, ax ? 486 : 398)]; s += `<line x1="${f(a[0])}" y1="${f(a[1])}" x2="${f(b[0])}" y2="${f(b[1])}" stroke="${ax ? 'var(--ink)' : 'var(--metal)'}" stroke-width="${ax ? 2 : 1}" opacity="${ax ? .42 : .55}"/>`; const m = c + norm(CUSPS[(k + 1) % 12] - c) / 2; const p = polar(m, 226); s += `<text x="${f(p[0])}" y="${f(p[1])}" font-family="IBM Plex Mono" font-size="15" fill="var(--dim)" text-anchor="middle" dominant-baseline="central">${k + 1}</text>`; });
+  const ids = Object.keys(NATAL), lab = spread(ids.map(k => NATAL[k]), 12.5);
+  const pl = ['Sun','Moon','Mercury','Venus','Mars','Jupiter','Saturn','Uranus','Neptune','Pluto'];
+  for (let i = 0; i < pl.length; i++) for (let j = i + 1; j < pl.length; j++) { let d = Math.abs(norm(NATAL[pl[i]] - NATAL[pl[j]])); d = d > 180 ? 360 - d : d; for (const [a, k] of [[60,'soft'],[90,'hard'],[120,'soft'],[180,'hard']]) if (Math.abs(d - a) <= 5) { const [x, y] = [polar(NATAL[pl[i]], 203), polar(NATAL[pl[j]], 203)]; s += `<line class="aline" x1="${f(x[0])}" y1="${f(x[1])}" x2="${f(y[0])}" y2="${f(y[1])}" stroke="var(--${k})" stroke-width="1.6" opacity=".75"/>`; } }
+  ids.forEach((id, i) => { const L = NATAL[id]; const t = polar(L, 418), g = polar(lab[i], 357), d = polar(lab[i], 322); s += `<g class="body"><circle cx="${f(t[0])}" cy="${f(t[1])}" r="3" fill="var(--metal)"/><text class="sym" x="${f(g[0])}" y="${f(g[1])}" font-size="36" text-anchor="middle" dominant-baseline="central" fill="var(--ink)" paint-order="stroke" stroke="var(--bg)" stroke-width="6">${G[id]}${VS}</text><text x="${f(d[0])}" y="${f(d[1])}" font-family="IBM Plex Mono" font-size="19" fill="var(--ink)" text-anchor="middle" dominant-baseline="central">${Math.floor(L % 30)}°</text></g>`; });
+  for (const [name, L, k] of [['ASC', ASC, 1], ['MC', MC, -1]]) { const p = polar(L + 4.5 * k, 246); s += `<text x="${f(p[0])}" y="${f(p[1])}" font-family="Instrument Sans" font-weight="600" font-size="17" fill="var(--ink)" text-anchor="middle" dominant-baseline="central" paint-order="stroke" stroke="var(--bg)" stroke-width="6">${name}</text>`; }
+  for (const L of [ASC, ASC + 180, MC, MC + 180]) { const p = polar(L, 513); const deg = Math.floor(norm(L) % 30), min = Math.round((norm(L) % 1) * 60); s += `<text x="${f(p[0])}" y="${f(p[1])}" font-family="IBM Plex Mono" font-size="15" fill="var(--ink)" text-anchor="middle" dominant-baseline="central" paint-order="stroke" stroke="var(--bg)" stroke-width="6">${deg}°${String(min).padStart(2, '0')}'</text>`; }
+  return s;
+}
+
+/** The ring at time t (ms): the laser traces the band from the Ascendant round the zodiac, glyphs arrive, then the transit laser. */
+function ring(t) {
+  const V = k => P[k].v;
+  const band = ease(t / V('bandMs'));
+  const lab = spread(SKY.map(x => x[1]), RING.gap);
+  // Each glyph's start: when the tracing laser passes its longitude, or one after another in zodiac order from the ASC.
+  const frac = SKY.map(x => norm(x[1] - ASC) / 360);
+  const order = frac.map((q, i) => [q, i]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+  const starts = SKY.map((_, i) => mode === 'laser' ? V('bandMs') * inverseEase(frac[i]) : V('glyphStartMs') + order.indexOf(i) * V('glyphStaggerMs'));
+  let s = `<g>`;
+  s += `<circle cx="500" cy="500" r="${(RING.inner + RING.outer) / 2}" fill="none" stroke="var(--metal)" stroke-opacity="${(0.07 * band).toFixed(3)}" stroke-width="${RING.outer - RING.inner}"/>`;
+  // Frame circles drawn from the ASC (left), counter-clockwise like the zodiac.
+  for (const [r, w, o] of [[RING.inner, .7, .7], [RING.outer, 1, 1]]) {
+    const [x0, y0] = polar(0 + ASC, r), [xm, ym] = polar(ASC + 180, r);
+    const d = `M ${f(x0)} ${f(y0)} A ${r} ${r} 0 1 0 ${f(xm)} ${f(ym)} A ${r} ${r} 0 1 0 ${f(x0)} ${f(y0)}`;
+    s += `<path d="${d}" fill="none" stroke="var(--metal2)" stroke-width="${w}" opacity="${o}" pathLength="1" stroke-dasharray="1" stroke-dashoffset="${(1 - band).toFixed(4)}"/>`;
+  }
+  if (band > 0 && band < 1) for (const r of [RING.inner, RING.outer]) { const p = polar(ASC + band * 360, r); s += `<g filter="url(#glow)"><circle cx="${f(p[0])}" cy="${f(p[1])}" r="7" fill="var(--laser)" opacity=".6"/><circle cx="${f(p[0])}" cy="${f(p[1])}" r="2.6" fill="var(--laser-core)"/></g>`; }
+  // Transit laser.
+  const lp = ease((t - V('laserDelayMs')) / V('laserMs'));
+  const li = SKY.findIndex(x => x[0] === LIT.t);
+  const from = polar(SKY[li][1], RING.tickIn), to = polar(LIT.n, 418);
+  if (lp > 0) {
+    const tip = [from[0] + (to[0] - from[0]) * lp, from[1] + (to[1] - from[1]) * lp];
+    const halo = ease((t - V('laserDelayMs') - V('laserMs') * .7) / 400);
+    s += `<circle cx="${f(polar(lab[li], RING.glyph)[0])}" cy="${f(polar(lab[li], RING.glyph)[1])}" r="30" fill="var(--laser)" opacity="${(.35 * halo).toFixed(3)}" filter="url(#glow)"/>`;
+    s += `<circle cx="${f(to[0])}" cy="${f(to[1])}" r="30" fill="var(--laser)" opacity="${(.35 * halo).toFixed(3)}" filter="url(#glow)"/>`;
+    s += `<line x1="${f(from[0])}" y1="${f(from[1])}" x2="${f(tip[0])}" y2="${f(tip[1])}" stroke="var(--laser)" stroke-width="5" opacity=".55" filter="url(#glow)"/>`;
+    s += `<line x1="${f(from[0])}" y1="${f(from[1])}" x2="${f(tip[0])}" y2="${f(tip[1])}" stroke="var(--laser)" stroke-width="1.6"/>`;
+    if (lp < 1) s += `<g filter="url(#glow)"><circle cx="${f(tip[0])}" cy="${f(tip[1])}" r="7" fill="var(--laser)" opacity=".6"/><circle cx="${f(tip[0])}" cy="${f(tip[1])}" r="2.6" fill="var(--laser-core)"/></g>`;
+  }
+  SKY.forEach(([id, L, R], i) => {
+    const q = ease((t - starts[i]) / V('glyphMs'));
+    if (t >= starts[i]) { const [a, b] = [polar(L, RING.tickIn), polar(L, RING.tickOut)]; s += `<line x1="${f(a[0])}" y1="${f(a[1])}" x2="${f(b[0])}" y2="${f(b[1])}" stroke="var(--metal)" stroke-width="1.6"/>`; }
+    if (q <= 0) return;
+    const g = polar(lab[i], RING.glyph + V('glyphLift') * (1 - q));
+    const dim = lp >= 1 && id !== LIT.t ? .55 : 1;
+    s += `<text class="sym" x="${f(g[0])}" y="${f(g[1])}" font-size="${size === 'phone' ? 46 : 36}" text-anchor="middle" dominant-baseline="central" fill="var(--metal)" paint-order="stroke" stroke="var(--bg)" stroke-width="5" opacity="${(q * dim).toFixed(3)}">${G[id]}${VS}</text>`;
+    if (R) { const r = polar(lab[i] - RING.retroShift, RING.retro); s += `<text x="${f(r[0])}" y="${f(r[1])}" font-family="IBM Plex Mono" font-size="${size === 'phone' ? 17 : 13}" fill="var(--hard)" text-anchor="middle" dominant-baseline="central" opacity="${q.toFixed(3)}">R</text>`; }
+  });
+  return s + '</g>';
+}
+/** The time fraction at which the eased laser reaches `p` of the circle. */
+function inverseEase(p) { let lo = 0, hi = 1; for (let k = 0; k < 30; k++) { const m = (lo + hi) / 2; if (ease(m) < p) lo = m; else hi = m; } return lo; }
+
+const stage = document.getElementById('stage');
+const N = natal();
+function total() { const V = k => P[k].v; return Math.max(V('bandMs') + V('glyphMs'), V('glyphStartMs') + 10 * V('glyphStaggerMs') + V('glyphMs'), V('laserDelayMs') + V('laserMs') + 500); }
+function draw(t) {
+  const dimNatal = t >= P.laserDelayMs.v + P.laserMs.v;
+  stage.innerHTML = `<svg viewBox="-104 -104 1208 1208"><defs><filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g style="transition:opacity .45s" opacity="${dimNatal ? .5 : 1}">${N}</g>${ring(t)}</svg>`;
+}
+let raf = 0, t0 = 0;
+function replay() { cancelAnimationFrame(raf); t0 = performance.now(); const T = total(); const tick = now => { const t = now - t0; draw(Math.min(t, T)); if (t < T) raf = requestAnimationFrame(tick); }; raf = requestAnimationFrame(tick); out(); }
+function out() { const o = {}; for (const k in P) if (!P[k].only || P[k].only === mode) o[k] = P[k].v; document.getElementById('out').textContent = `glyphs: ${mode === 'laser' ? 'behind the laser' : 'one after another'}\n` + JSON.stringify(o, null, 1).replace(/[{}"]/g, '').trim(); }
+function sliders() {
+  const box = document.getElementById('sliders'); box.innerHTML = '';
+  for (const k in P) { const p = P[k]; if (p.only && p.only !== mode) continue; const d = document.createElement('div'); d.className = 'row'; d.innerHTML = `<label>${p.label}<b>${p.v}</b></label><input type="range" min="${p.min}" max="${p.max}" step="${p.step}" value="${p.v}">`; d.querySelector('input').oninput = e => { p.v = +e.target.value; d.querySelector('b').textContent = p.v; out(); }; d.querySelector('input').onchange = replay; box.appendChild(d); }
+}
+function seg(id, set) { document.querySelectorAll(`#${id} button`).forEach(b => b.onclick = () => { document.querySelectorAll(`#${id} button`).forEach(x => x.classList.toggle('on', x === b)); set(b.dataset.v); }); }
+seg('mode', v => { mode = v; sliders(); replay(); });
+seg('size', v => { size = v; stage.classList.toggle('phone', v === 'phone'); replay(); });
+document.getElementById('replay').onclick = replay;
+const th = document.getElementById('theme');
+th.onclick = () => { const d = document.documentElement; d.dataset.theme = d.dataset.theme === 'dark' ? 'light' : 'dark'; th.textContent = d.dataset.theme === 'dark' ? 'Light' : 'Dark'; };
+sliders(); replay();
+</script>
+</body>
+</html>

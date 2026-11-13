@@ -423,6 +423,46 @@ const uk: Messages = {
 			],
 			unknownTime: 'Час народження невідомий: лагни й періодів немає. Доми, якщо вони є, рахуються від Місяця.'
 		}
+	},
+	sky: {
+		birthChart: 'Натальна карта',
+		withSky: 'З сьогоднішнім небом',
+		date: 'Дата',
+		prevDay: 'Попередній день',
+		nextDay: 'Наступний день',
+		play: 'Запустити',
+		pause: 'Пауза',
+		today: 'Сьогодні',
+		yourSky: 'Твоє небо',
+		strongest: 'Найсильніше цього дня',
+		quiet: 'Цього дня великих транзитів немає. Спокійний період.',
+		next12: 'Наступні 12 місяців',
+		moon: (sign: string) => `Місяць у знаку ${sign}`,
+		moonHouse: (sign: string, house: number) => `Місяць у знаку ${sign}, твій ${house}-й дім`,
+		span: (start: string, end: string) => `${start} → ${end}`,
+		exact: (day: string) => `точно ${day}`,
+		wasExact: (day: string) => `був точним ${day}`,
+		name: {
+			conjunction: (t: string, n: string) => `${t} у з’єднанні з ${n}`,
+			sextile: (t: string, n: string) => `${t} у секстилі з ${n}`,
+			square: (t: string, n: string) => `${t} у квадраті з ${n}`,
+			trine: (t: string, n: string) => `${t} у трині з ${n}`,
+			opposition: (t: string, n: string) => `${t} в опозиції з ${n}`
+		},
+		natal: {
+			sun: 'твоїм Сонцем', moon: 'твоїм Місяцем', mercury: 'твоїм Меркурієм', venus: 'твоєю Венерою', mars: 'твоїм Марсом',
+			jupiter: 'твоїм Юпітером', saturn: 'твоїм Сатурном', asc: 'твоїм Асцендентом', mc: 'твоєю Серединою неба'
+		},
+		theme: { jupiter: 'ріст і удача', saturn: 'випробування і порядок', uranus: 'раптові зміни', neptune: 'мрії і туман', pluto: 'глибокі зміни' },
+		area: {
+			sun: 'у тому, хто ти є', moon: 'у почуттях', mercury: 'у думках і спілкуванні', venus: 'у коханні й грошах', mars: 'в енергії та гніві',
+			jupiter: 'в удачі', saturn: 'в обов’язках', asc: 'у тому, як тебе бачать', mc: 'у кар’єрі та репутації'
+		},
+		meaning: (theme: string, area: string) => `${theme} ${area}`,
+		overall: 'Загалом',
+		readingToday: 'для твого неба на сьогодні',
+		readingOn: (date: string) => `для твого неба на ${date}`,
+		viewTitle: (date: string) => `Твоє небо · ${date}`
 	}
 };
 

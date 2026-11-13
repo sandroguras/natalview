@@ -10,7 +10,7 @@
 	import type { BirthFormValue } from '$lib/form/types';
 	import ResultPanel from '$lib/result/ResultPanel.svelte';
 	import ResultActions from '$lib/result/ResultActions.svelte';
-	import { READING_TOPICS, type ReadingTopic } from '$lib/reading/types';
+	import { READING_TOPICS, SKY_TOPICS, type ReadingTopic, type SkyTopic } from '$lib/reading/types';
 	import { ReadingSession, type AnyTopic } from '$lib/reading/session.svelte';
 	import { setReadingSession } from '$lib/reading/view';
 	import ReadingView from '$lib/result/ReadingView.svelte';
@@ -21,6 +21,13 @@
 	import { resolveSharedPlace } from '$lib/places/sharedPlace';
 	import type { Place } from '$lib/form/types';
 	import CastStrip from '$lib/table/CastStrip.svelte';
+	import SkyBar from '$lib/transits/SkyBar.svelte';
+	import { SkyState } from '$lib/transits/skyState.svelte';
+	import { setSkyState } from '$lib/transits/context';
+	import { skyBuildTotal } from '$lib/wheel/skyTimeline';
+	import { PLAIN_VIEW, SKY_VIEW } from '$lib/wheel/skyRing';
+	import { skyPayload } from '$lib/transits/skyPayload';
+	import { dayMonthYear, jdToDate } from '$lib/transits/text';
 	import ChartTable from '$lib/table/ChartTable.svelte';
 	import Footer from '$lib/ui/Footer.svelte';
 	import SiteHeader from '$lib/ui/SiteHeader.svelte';
@@ -109,6 +116,50 @@
 	const chips = $derived(chipLabels(signA, signB, msg));
 	const paired = $derived(view === 'pair' && chart && pair ? { a: chart, b: pair.chart, labels: pairLabels(chart, pair.chart, msg) } : null);
 	const shown = $derived(paired && show === 'b' ? paired.b : chart);
+
+	// Transits: one sky state per chart (off, today); a new chart, a link or a language switch starts over.
+	let sky = $state.raw<SkyState | null>(null);
+	setSkyState(() => sky);
+	$effect.pre(() => {
+		const c = chart;
+		const next = c ? new SkyState(c) : null;
+		sky = next;
+		return () => next?.destroy();
+	});
+	/** The sky lives on the Natal view of one chart only: Match and the second form turn it off. */
+	const skyHere = $derived(!!sky && !!chart && showResult && view === 'single');
+	$effect(() => {
+		if (!skyHere && sky?.on) sky.turnOff();
+	});
+	/** Milliseconds since the sky was turned on, for the ring's build; Infinity once built (or with reduced motion). */
+	let skyT = $state(Infinity);
+	let skyRaf = 0;
+	async function playSkyBuild() {
+		cancelAnimationFrame(skyRaf);
+		const s = sky;
+		const c = chart;
+		if (!s || !c) return;
+		if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+			skyT = Infinity;
+			return s.loadSpans();
+		}
+		// The ring stays hidden while the year's transits are worked out (a moment that holds the main thread), then
+		// builds without a hitch, ending on the laser to the strongest transit.
+		skyT = 0;
+		await s.loadSpans();
+		if (sky !== s || !s.on) return;
+		const asc = c.points.find((p) => p.id === 'asc')?.lon ?? 0;
+		const total = skyBuildTotal(s.sky.map((p) => (((p.lon - asc) % 360) + 360) % 360 / 360));
+		const t0 = performance.now();
+		skyT = 0;
+		const frame = (now: number) => {
+			skyT = now - t0 >= total ? Infinity : now - t0;
+			if (skyT !== Infinity) skyRaf = requestAnimationFrame(frame);
+		};
+		skyRaf = requestAnimationFrame(frame);
+	}
+	onMount(() => () => cancelAnimationFrame(skyRaf));
+	const wheelSky = $derived(skyHere && sky?.on ? { points: sky.sky, selected: sky.selected, t: skyT } : null);
 	/** The pair view always shows finished wheels: switching redraws at once. */
 	const wheelT = $derived(paired ? Infinity : t);
 	const sunOf = (c: Chart) => c.points.find((p) => p.id === 'sun')!.sign;
@@ -444,12 +495,24 @@
 
 	// Readings belong to the chart (or pair) on screen: another one drops them, and an unfinished one stops.
 	$effect(() => {
-		reading.setSource(chart ? (paired && pair ? { mode: 'pair', a: paired.a, b: paired.b, cross: pair.cross } : { mode: 'single', chart }) : null, i18n.locale);
+		const s = sky;
+		const skyOn = skyHere && s?.on;
+		reading.setSource(
+			chart
+				? paired && pair
+					? { mode: 'pair', a: paired.a, b: paired.b, cross: pair.cross }
+					: skyOn && s
+						? { mode: 'sky', chart, day: s.day, dateLabel: dayMonthYear(i18n.locale, jdToDate(s.jd)), payload: () => skyPayload(s.chart, s.spans ?? [], s.jd, s.day) }
+						: { mode: 'single', chart }
+				: null,
+			i18n.locale
+		);
 	});
 
 	/** A topic picked inside the reading view: the select follows, and that reading is shown (or written). */
 	function pickReading(t: AnyTopic) {
 		if (reading.mode === 'pair') pairTopic = t as PairTopic;
+		else if (reading.mode === 'sky' && sky) sky.topic = t as SkyTopic;
 		else topic = t as ReadingTopic;
 		reading.start(t, 'view');
 	}
@@ -593,19 +656,20 @@
 <SiteHeader />
 
 <section class="hero">
-	<div class="stage" bind:this={stage} style:align-self={pins && 'start'} style:margin-top={pins && `${pins.stage}px`}>
+	<div class="stage" class:sky-on={!!wheelSky} bind:this={stage} style:align-self={pins && 'start'} style:margin-top={pins && `${pins.stage}px`}>
 		{#if paired}<PairSwitch labels={paired.labels} signA={sunOf(paired.a)} signB={sunOf(paired.b)} bind:show />{/if}
 		<div class="wheel-box">
 			<!-- Switching between the two people cross-fades the wheels instead of swapping them in one frame.
 			     A single chart keeps one layer (key 'a'), so casting is unchanged. -->
 			{#key paired ? show : 'a'}
 				<div class="wheel-layer" in:fade={swap} out:fade={swap}>
-					<Wheel chart={shown} t={wheelT} onskip={finish} />
+					<Wheel chart={shown} t={wheelT} onskip={finish} sky={wheelSky} />
 				</div>
 			{/key}
-			<WheelSparks quiet={!!chart && t !== Infinity} />
+			<WheelSparks quiet={!!chart && t !== Infinity} view={wheelSky ? SKY_VIEW : PLAIN_VIEW} />
 		</div>
 		{#if shown}<CastStrip chart={shown} t={wheelT} />{/if}
+		{#if skyHere && sky}<SkyBar {sky} onturnon={playSkyBuild} />{/if}
 	</div>
 	<div class="panel" bind:this={panelEl} style:align-self={pins && 'start'} style:margin-top={pins && `${pins.panel}px`}>
 		{#if engineError}<p class="err">{engineError}</p>{/if}
@@ -685,8 +749,8 @@
 {/if}
 
 <ReadingView
-	topics={reading.mode === 'pair' ? PAIR_TOPICS : READING_TOPICS}
-	topicName={(t) => (reading.mode === 'pair' ? msg.pairTopics[t as PairTopic] : msg.topics[t as ReadingTopic])}
+	topics={reading.mode === 'pair' ? PAIR_TOPICS : reading.mode === 'sky' ? SKY_TOPICS : READING_TOPICS}
+	topicName={(t) => (reading.mode === 'pair' ? msg.pairTopics[t as PairTopic] : t === 'overall' ? msg.sky.overall : msg.topics[t as ReadingTopic])}
 	onpick={pickReading}
 />
 <Footer />
@@ -705,6 +769,10 @@
 	.stage { position: relative; display: flex; flex-direction: column; align-items: center; }
 	.stage :global(svg) { position: relative; max-width: min(80svh, 56.25rem); }
 	.wheel-box { position: relative; display: grid; width: 100%; max-width: min(80svh, 56.25rem); }
+	/* With the day's sky on, the panel grows: the wheel stays at the top instead of re-centring downwards, and gives up
+	   enough height that the switch, the date and the slider under it stay on screen. */
+	.stage.sky-on { align-self: start; position: sticky; top: 1rem; }
+	.stage.sky-on :global(svg), .stage.sky-on .wheel-box { max-width: min(calc(100svh - 21rem), 56.25rem); }
 	/* Both wheels share one cell while they cross-fade, so the page does not jump. */
 	.wheel-layer { grid-area: 1 / 1; min-width: 0; }
 	h1 { font: 400 clamp(2.375rem, 4.6vw, 3.625rem)/1.02 var(--serif); margin: 0 0 0.875rem; letter-spacing: -0.01em; }
@@ -742,6 +810,8 @@
 	}
 	@keyframes arrive { from { opacity: 0; } to { opacity: 1; } }
 	@media (max-width: 53.75em), (pointer: coarse) and (max-height: 32em) {
+		.stage.sky-on { position: relative; top: auto; }
+		.stage.sky-on :global(svg), .stage.sky-on .wheel-box { max-width: min(80svh, 56.25rem); }
 		.hero { grid-template-columns: 1fr; padding: 0.375rem 1rem 0.875rem; gap: 0.75rem; min-height: 0; flex: none; }
 		.panel { padding: 1.375rem 1.125rem 1.25rem; }
 		.data { width: auto; margin: 0.25rem 0.5rem 2.25rem; padding: 0.875rem 0.75rem 1.25rem; }

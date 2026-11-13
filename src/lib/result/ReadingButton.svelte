@@ -8,9 +8,11 @@
 	 * under the chart data); both open the same reading view.
 	 */
 	let {
-		mode, topics, topic = $bindable(), topicName, place
+		mode, topics, topic = $bindable(), topicName, place, sub
 	}: {
 		mode: 'single' | 'pair';
+		/** Replaces the sub-line under the button (the sky reading names its day there). */
+		sub?: string;
 		topics: readonly T[];
 		topic: T;
 		topicName: (t: T) => string;
@@ -36,7 +38,7 @@
 	</select>
 </label>
 <button type="button" class="primary" onclick={read}>
-	{label}<span>{msg.reading.sub(topicName(topic))}</span>
+	{label}<span>{sub ?? msg.reading.sub(topicName(topic))}</span>
 </button>
 <p class="privacy">{msg.reading.privacy}</p>
 

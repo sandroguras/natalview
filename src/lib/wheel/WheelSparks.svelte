@@ -3,10 +3,12 @@
 	// Drawn on a canvas over the SVG, so they never end up in the downloaded image.
 	import { onMount } from 'svelte';
 	import { mulberry32 } from '$lib/sky/starfield';
-	import { sparkFrame, spawnSpark, type Spark } from './sparks';
+	import { sparkFrame, spawnSpark, wheelTransform, type Spark } from './sparks';
+	import { PLAIN_VIEW, type WheelView } from './skyRing';
 
 	/** While the wheel is being built no new sparks start, so they don't compete with the laser. */
-	let { quiet = false }: { quiet?: boolean } = $props();
+	/** `view`: the wheel units the wheel shows, as its viewBox (wider while the sky ring is on), so sparks stay on its lines. */
+	let { quiet = false, view = PLAIN_VIEW }: { quiet?: boolean; view?: WheelView } = $props();
 	let canvas: HTMLCanvasElement;
 
 	const MAX_SPARKS = 5;
@@ -36,17 +38,20 @@
 				tail: css.getPropertyValue('--laser').trim() || color.tail
 			};
 		};
+		let dpr = 1;
 		function resize() {
-			const dpr = Math.min(2, window.devicePixelRatio || 1);
+			dpr = Math.min(2, window.devicePixelRatio || 1);
 			size = canvas.clientWidth;
 			canvas.width = Math.round(size * dpr);
 			canvas.height = Math.round(size * dpr);
-			// Draw in wheel units: 1000 × 1000 with the centre at 500, 500.
-			ctx!.setTransform((size * dpr) / 1000, 0, 0, (size * dpr) / 1000, 0, 0);
 		}
 
 		function draw() {
-			ctx!.clearRect(0, 0, 1000, 1000);
+			// Draw in wheel units (centre 500, 500), framed exactly as the wheel's own viewBox frames them.
+			const v = view;
+			const { k, t } = wheelTransform(size * dpr, v);
+			ctx!.setTransform(k, 0, 0, k, t, t);
+			ctx!.clearRect(v.x, v.x, v.size, v.size);
 			ctx!.globalCompositeOperation = 'lighter';
 			for (const s of sparks) {
 				const fr = sparkFrame(s, clock);

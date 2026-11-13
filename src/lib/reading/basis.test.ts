@@ -115,3 +115,30 @@ describe('resolveBasis, Vedic chart', () => {
 		expect(resolveBasis(ref('sun', 'square', 'moon'), ctx(vedic))).toBeNull();
 	});
 });
+
+describe('sky basis', () => {
+	const skyCtx = (): BasisContext => ({
+		mode: 'sky',
+		chart: known,
+		sky: {
+			daysFromToday: 0,
+			transits: [{ id: 'uranus', lon: 64.19, retrograde: true, house: 12 }],
+			contacts: [{ transit: 'uranus', natal: 'asc', type: 'conjunction', orb: 1.17, applying: false, monthsSinceStart: 4, monthsToExact: 6, monthsToEnd: 16 }],
+			coming: []
+		}
+	});
+
+	it('finds a transit in the request that was sent', () => {
+		const ref: BasisRef = { body: 'uranus', owner: 'sky', aspect: 'conjunction', other: 'asc' };
+		expect(resolveBasis(ref, skyCtx())).toEqual({ kind: 'transit', transit: 'uranus', type: 'conjunction', natal: 'asc', orb: 1.17 });
+		expect(resolveBasis({ ...ref, other: 'sun' }, skyCtx())).toBeNull();
+	});
+
+	it('finds a planet of the day and a natal placement', () => {
+		expect(resolveBasis({ body: 'uranus', owner: 'sky', aspect: 'none', other: 'none' }, skyCtx())).toEqual({
+			kind: 'skyPlacement', id: 'uranus', lon: 64.19, house: 12, retrograde: true
+		});
+		expect(resolveBasis({ body: 'mars', owner: 'sky', aspect: 'none', other: 'none' }, skyCtx())).toBeNull();
+		expect(resolveBasis({ body: 'sun', owner: 'none', aspect: 'none', other: 'none' }, skyCtx())).toMatchObject({ kind: 'placement', owner: null });
+	});
+});

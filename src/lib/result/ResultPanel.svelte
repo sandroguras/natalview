@@ -12,6 +12,8 @@
 	import DeepReadingModal from './DeepReadingModal.svelte';
 	import ResultActions from './ResultActions.svelte';
 	import AddPairButton from './AddPairButton.svelte';
+	import YourSky from '$lib/transits/YourSky.svelte';
+	import { useSky } from '$lib/transits/context';
 
 	let {
 		chart, meta, share, mismatch, onedit, onexpand, onnew, onsettle, onpair, still = false, shared = false, topic = $bindable()
@@ -34,6 +36,9 @@
 
 	const msg = $derived(i18n.m);
 	let deepOpen = $state(false);
+	const skyOf = useSky();
+	/** With the day's sky on, the Your sky block takes the summary's place; everything else stays. */
+	const skyOn = $derived(!!skyOf()?.on);
 
 	const big3 = $derived(
 		(chart.input.timeKnown ? (['sun', 'moon', 'asc'] as const) : (['sun', 'moon'] as const)).map((id) => {
@@ -54,7 +59,7 @@
 			<li><small>{b.label}</small><span><span class="sym {elementOf(b.sign)}">{SIGN_GLYPHS[b.sign]}</span> {msg.signs[b.sign]}</span></li>
 		{/each}
 	</ul>
-	<p class="blurb">{chartSummary(i18n.texts, chart)}</p>
+	{#if skyOn}<YourSky />{:else}<p class="blurb">{chartSummary(i18n.texts, chart)}</p>{/if}
 
 	{#if mismatch}<p class="warn">{msg.result.mismatch}</p>{/if}
 	{#if chart.houseSystemUsed && chart.houseSystemUsed !== chart.input.settings.houseSystem}

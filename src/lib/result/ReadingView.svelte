@@ -27,9 +27,12 @@
 	const msg = $derived(i18n.m);
 	const reading = getReadingSession();
 	const entry = $derived(reading.shown);
-	const ctx = $derived(reading.context);
+	/** The chart (and sky) the shown reading was written from. */
+	const ctx = $derived(entry?.ctx ?? null);
 	const open = $derived(!!page.state.reading && !!entry && !!ctx);
-	const title = $derived(entry ? (reading.mode === 'pair' ? msg.reading.titlePair : msg.reading.title)(topicName(entry.topic)) : '');
+	const title = $derived(
+		entry ? (entry.dateLabel ? msg.sky.viewTitle(entry.dateLabel) : (reading.mode === 'pair' ? msg.reading.titlePair : msg.reading.title)(topicName(entry.topic))) : ''
+	);
 	const others = $derived(entry ? topics.filter((t) => t !== entry.topic) : []);
 
 	let dialog = $state<HTMLDialogElement>();

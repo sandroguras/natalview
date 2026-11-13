@@ -1,6 +1,12 @@
 // English source texts. Every other language has a file of exactly this shape (see Messages in ../index.ts).
 // Functions are for texts with numbers or names inside; they let each language order words its own way.
 
+/** 1st, 2nd, 3rd, 4th … 11th, 12th, 13th, 21st. */
+const ordinal = (n: number) => {
+	const t = n % 100;
+	return n + (t >= 11 && t <= 13 ? 'th' : (['th', 'st', 'nd', 'rd'][n % 10] ?? 'th'));
+};
+
 const en = {
 	head: {
 		title: 'NatalView: your exact birth chart, free and made for AI',
@@ -428,6 +434,51 @@ const en = {
 			],
 			unknownTime: 'Birth time is unknown: there is no Lagna and there are no periods. Houses, if given, count from the Moon.'
 		}
+	},
+	/** Transits: the sky of a chosen day over the birth chart (switch, slider, the Your sky block, the timeline). */
+	sky: {
+		birthChart: 'Birth chart',
+		withSky: "With today's sky",
+		date: 'Date',
+		prevDay: 'Previous day',
+		nextDay: 'Next day',
+		play: 'Play',
+		pause: 'Pause',
+		today: 'Today',
+		yourSky: 'Your sky',
+		strongest: 'Strongest on this day',
+		quiet: 'No big transits on this day. A quiet stretch.',
+		next12: 'The next 12 months',
+		moon: (sign: string) => `Moon in ${sign}`,
+		moonHouse: (sign: string, house: number) => `Moon in ${sign}, your ${ordinal(house)} house`,
+		span: (start: string, end: string) => `${start} to ${end}`,
+		exact: (day: string) => `exact ${day}`,
+		wasExact: (day: string) => `was exact ${day}`,
+		/** A transit's name: the transit planet, then the natal point in the form `natal` gives. */
+		name: {
+			conjunction: (t: string, n: string) => `${t} on ${n}`,
+			sextile: (t: string, n: string) => `${t} sextiles ${n}`,
+			square: (t: string, n: string) => `${t} squares ${n}`,
+			trine: (t: string, n: string) => `${t} trines ${n}`,
+			opposition: (t: string, n: string) => `${t} opposes ${n}`
+		},
+		/** The natal points as the `name` patterns need them. */
+		natal: {
+			sun: 'your Sun', moon: 'your Moon', mercury: 'your Mercury', venus: 'your Venus', mars: 'your Mars',
+			jupiter: 'your Jupiter', saturn: 'your Saturn', asc: 'your Ascendant', mc: 'your Midheaven'
+		},
+		/** What each slow planet brings. */
+		theme: { jupiter: 'growth and luck', saturn: 'tests and structure', uranus: 'sudden change', neptune: 'dreams and fog', pluto: 'deep change' },
+		/** The part of life each natal point stands for, as `meaning` needs it. */
+		area: {
+			sun: 'who you are', moon: 'your feelings', mercury: 'how you think and talk', venus: 'love and money', mars: 'drive and anger',
+			jupiter: 'your luck', saturn: 'your duties', asc: 'how you come across', mc: 'career and reputation'
+		},
+		meaning: (theme: string, area: string) => `${theme} in ${area}`,
+		overall: 'Overall',
+		readingToday: 'for your sky today',
+		readingOn: (date: string) => `for your sky on ${date}`,
+		viewTitle: (date: string) => `Your sky · ${date}`
 	}
 };
 

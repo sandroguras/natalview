@@ -3,7 +3,8 @@ import { SYNASTRY_BODIES, type CrossAspect } from '$lib/astro/synastry';
 import { ROW_ORDER, type Aspect, type AspectType, type BodyId, type ChartSettings, type HouseSystem } from '$lib/astro/types';
 import { PAIR_TOPICS, type PairTopic } from '$lib/content/pair';
 import { isLocale } from '$lib/i18n/locales';
-import { READING_TOPICS, type ChartPayload, type ReadingRequest, type ReadingTopic, type VedicPayload } from '$lib/reading/types';
+import { READING_TOPICS, SKY_TOPICS, type ChartPayload, type ReadingRequest, type ReadingTopic, type SkyPayload, type SkyTopic, type VedicPayload } from '$lib/reading/types';
+import { RING_BODIES, SKY_MAX_DAY, SKY_MIN_DAY, TRANSIT_BODIES, TRANSIT_ORBS, type NatalTarget } from '$lib/astro/transits';
 import { nakshatraOf, signOf } from '$lib/vedic/nakshatra';
 import { GRAHA_ORDER } from '$lib/vedic/types';
 
@@ -121,6 +122,43 @@ function vedicChart(v: unknown): VedicPayload {
 	return { timeKnown, houseBase, node: oneOf(o.node, ['true', 'mean'] as const), lagna, grahas, dasha };
 }
 
+const TARGETS: readonly NatalTarget[] = ['sun', 'moon', 'mercury', 'venus', 'mars', 'jupiter', 'saturn', 'asc', 'mc'];
+const TIMED_ONLY: readonly NatalTarget[] = ['moon', 'asc', 'mc'];
+const MAX_ORB_SKY = Math.max(...Object.values(TRANSIT_ORBS));
+const months = (v: unknown) => int(v, 0, 60);
+
+/** The day's sky: exactly the ten planets in order, slow transits only, no house or Moon/angle without a birth time. */
+function skyPart(v: unknown, timeKnown: boolean): SkyPayload {
+	const o = exact(v, ['daysFromToday', 'transits', 'contacts', 'coming']);
+	const natal = (x: unknown): NatalTarget => {
+		const n = oneOf(x, TARGETS);
+		return !timeKnown && TIMED_ONLY.includes(n) ? refuse() : n;
+	};
+	const transits = list(o.transits, RING_BODIES.length).map((t, i) => {
+		const q = exact(t, ['id', 'lon', 'retrograde', 'house']);
+		if (q.id !== RING_BODIES[i]) refuse();
+		const house = timeKnown ? int(q.house, 1, 12) : q.house === null ? null : refuse();
+		return { id: RING_BODIES[i], lon: lon(q.lon), retrograde: bool(q.retrograde), house };
+	});
+	if (transits.length !== RING_BODIES.length) refuse();
+	return {
+		daysFromToday: int(o.daysFromToday, SKY_MIN_DAY, SKY_MAX_DAY),
+		transits,
+		contacts: list(o.contacts, TRANSIT_BODIES.length * TARGETS.length).map((c) => {
+			const q = exact(c, ['transit', 'natal', 'type', 'orb', 'applying', 'monthsSinceStart', 'monthsToExact', 'monthsToEnd']);
+			return {
+				transit: oneOf(q.transit, TRANSIT_BODIES), natal: natal(q.natal), type: oneOf(q.type, ASPECT_TYPES), orb: num(q.orb, 0, MAX_ORB_SKY),
+				applying: bool(q.applying), monthsSinceStart: months(q.monthsSinceStart),
+				monthsToExact: q.monthsToExact === null ? null : months(q.monthsToExact), monthsToEnd: months(q.monthsToEnd)
+			};
+		}),
+		coming: list(o.coming, 5).map((c) => {
+			const q = exact(c, ['transit', 'natal', 'type', 'monthsToStart']);
+			return { transit: oneOf(q.transit, TRANSIT_BODIES), natal: natal(q.natal), type: oneOf(q.type, ASPECT_TYPES), monthsToStart: int(q.monthsToStart, 0, 12) };
+		})
+	};
+}
+
 function parse(v: unknown): ReadingRequest {
 	const mode = (v as Obj | null)?.mode;
 	if (mode === 'single') {
@@ -141,6 +179,11 @@ function parse(v: unknown): ReadingRequest {
 	if (mode === 'vedic') {
 		const o = exact(v, ['mode', 'topic', 'locale', 'chart']);
 		return { mode, topic: oneOf<ReadingTopic>(o.topic, READING_TOPICS), locale: isLocale(o.locale as string) ? (o.locale as ReadingRequest['locale']) : refuse(), chart: vedicChart(o.chart) };
+	}
+	if (mode === 'sky') {
+		const o = exact(v, ['mode', 'topic', 'locale', 'chart', 'sky']);
+		const c = chart(o.chart);
+		return { mode, topic: oneOf<SkyTopic>(o.topic, SKY_TOPICS), locale: isLocale(o.locale as string) ? (o.locale as ReadingRequest['locale']) : refuse(), chart: c, sky: skyPart(o.sky, c.timeKnown) };
 	}
 	return refuse();
 }

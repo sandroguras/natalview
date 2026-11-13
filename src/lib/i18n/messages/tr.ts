@@ -397,6 +397,46 @@ const tr: Messages = {
 			],
 			unknownTime: 'Doğum saati bilinmiyor: Lagna ve dönemler yok. Evler varsa Ay’dan sayılır.'
 		}
+	},
+	sky: {
+		birthChart: 'Doğum haritası',
+		withSky: 'Bugünün gökyüzüyle',
+		date: 'Tarih',
+		prevDay: 'Önceki gün',
+		nextDay: 'Sonraki gün',
+		play: 'Oynat',
+		pause: 'Duraklat',
+		today: 'Bugün',
+		yourSky: 'Gökyüzün',
+		strongest: 'Bu günün en güçlüleri',
+		quiet: 'Bu gün büyük transit yok. Sakin bir dönem.',
+		next12: 'Önümüzdeki 12 ay',
+		moon: (sign: string) => `Ay ${sign} burcunda`,
+		moonHouse: (sign: string, house: number) => `Ay ${sign} burcunda, ${house}. evinde`,
+		span: (start: string, end: string) => `${start} → ${end}`,
+		exact: (day: string) => `tam açı: ${day}`,
+		wasExact: (day: string) => `tam açıydı: ${day}`,
+		name: {
+			conjunction: (t: string, n: string) => `${t}, ${n} kavuşum yapıyor`,
+			sextile: (t: string, n: string) => `${t}, ${n} sekstil yapıyor`,
+			square: (t: string, n: string) => `${t}, ${n} kare yapıyor`,
+			trine: (t: string, n: string) => `${t}, ${n} üçgen yapıyor`,
+			opposition: (t: string, n: string) => `${t}, ${n} karşıtlık yapıyor`
+		},
+		natal: {
+			sun: 'Güneşinle', moon: 'Ayınla', mercury: 'Merkürünle', venus: 'Venüsünle', mars: 'Marsınla',
+			jupiter: 'Jüpiterinle', saturn: 'Satürnünle', asc: 'Yükseleninle', mc: 'Gökyüzü Ortanla'
+		},
+		theme: { jupiter: 'büyüme ve şans', saturn: 'sınavlar ve düzen', uranus: 'ani değişim', neptune: 'hayaller ve sis', pluto: 'derin dönüşüm' },
+		area: {
+			sun: 'kim olduğunda', moon: 'duygularında', mercury: 'düşünme ve konuşma biçiminde', venus: 'aşkta ve parada', mars: 'enerjinde ve öfkende',
+			jupiter: 'şansında', saturn: 'sorumluluklarında', asc: 'nasıl göründüğünde', mc: 'kariyerinde ve itibarında'
+		},
+		meaning: (theme: string, area: string) => `${area} ${theme}`,
+		overall: 'Genel',
+		readingToday: 'bugünkü gökyüzün için',
+		readingOn: (date: string) => `${date} gökyüzün için`,
+		viewTitle: (date: string) => `Gökyüzün · ${date}`
 	}
 };
 

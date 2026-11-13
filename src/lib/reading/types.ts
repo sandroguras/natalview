@@ -4,6 +4,7 @@ import type { CrossAspect } from '$lib/astro/synastry';
 import type { PairTopic } from '$lib/content/pair';
 import type { Locale } from '$lib/i18n/locales';
 import type { GrahaId } from '$lib/vedic/types';
+import type { NatalTarget, RingBody, TransitBody } from '$lib/astro/transits';
 
 /** The single-chart topics a reading can have. The .txt export's "year ahead" is not one (owner, 2026-11-09). */
 export type ReadingTopic = 'personality' | 'love' | 'work';
@@ -32,13 +33,33 @@ export interface VedicPayload {
 	dasha: { maha: GrahaId; antar: GrahaId; mahaYearsLeft: number; antarMonthsLeft: number } | null;
 }
 
+/** A reading of the sky on a chosen day over the natal chart: "Personality" means something else there, so "Overall". */
+export type SkyTopic = 'overall' | 'love' | 'work';
+export const SKY_TOPICS: SkyTopic[] = ['overall', 'love', 'work'];
+
+/** The sky of the chosen day, as sent for a sky reading: positions and contacts only, never a calendar date. */
+export interface SkyPayload {
+	/** The chosen day relative to the visitor's today (whole days). */
+	daysFromToday: number;
+	/** The ten planets of the day, in RING_BODIES order, with the natal house each falls in (null without a birth time). */
+	transits: { id: RingBody; lon: number; retrograde: boolean; house: number | null }[];
+	/** The slow transits in orb that day; months are whole months. */
+	contacts: {
+		transit: TransitBody; natal: NatalTarget; type: AspectType; orb: number; applying: boolean;
+		monthsSinceStart: number; monthsToExact: number | null; monthsToEnd: number;
+	}[];
+	/** Slow transits starting in the 12 months after the day, at most five. */
+	coming: { transit: TransitBody; natal: NatalTarget; type: AspectType; monthsToStart: number }[];
+}
+
 export type ReadingRequest =
 	| { mode: 'single'; topic: ReadingTopic; locale: Locale; chart: ChartPayload }
 	| { mode: 'pair'; topic: PairTopic; locale: Locale; a: ChartPayload; b: ChartPayload; cross: CrossAspect[] }
-	| { mode: 'vedic'; topic: ReadingTopic; locale: Locale; chart: VedicPayload };
+	| { mode: 'vedic'; topic: ReadingTopic; locale: Locale; chart: VedicPayload }
+	| { mode: 'sky'; topic: SkyTopic; locale: Locale; chart: ChartPayload; sky: SkyPayload };
 
-/** Whose placement a basis item is: 'none' in a single reading. */
-export type Owner = 'A' | 'B' | 'none';
+/** Whose placement a basis item is: 'none' in a single reading; 'sky' for the chosen day's planets in a sky reading. */
+export type Owner = 'A' | 'B' | 'none' | 'sky';
 
 /**
  * What a section rests on, as the AI names it. With `aspect` 'none' it is a placement of `body`; otherwise the
