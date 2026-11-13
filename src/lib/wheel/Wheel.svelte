@@ -5,12 +5,13 @@
 	import { ASPECT_GLYPHS, BODY_GLYPHS, SIGN_GLYPHS, elementOf } from '$lib/astro/glyphs';
 	import { formatLon } from '$lib/astro/format';
 	import type { Chart } from '$lib/astro/types';
+	import { PLAIN_VIEWBOX, RING, SKY_VIEWBOX, ringLayout, type WheelSky } from './skyRing';
 	import { axisLabels, axisNameTurn, degreeArc, polar, spreadLabels } from './geometry';
 	import {
 		ASPECT_LINE_OPACITY, TIMELINE, afterglow, aspectWindow, easeInOutSine, easeOutQuint, pointWindow, progress
 	} from './timeline';
 
-	let { chart, t, onskip }: { chart: Chart | null; t: number; onskip?: () => void } = $props();
+	let { chart, t, onskip, sky = null }: { chart: Chart | null; t: number; onskip?: () => void; sky?: WheelSky | null } = $props();
 	// Ids inside this <svg> carry the instance's id: a pair page has up to three wheels at once, and the pair picture
 	// inlines two of them into one SVG, so plain ids would collide.
 	const uid = $props.id();
@@ -121,6 +122,23 @@
 		return drawn.map((l, k) => ({ ...l, mid: spots[k] }));
 	});
 
+	// The sky ring: the day's planets outside the angle degrees, and the selected transit as a laser line to its natal point.
+	const ring = $derived(chart && sky ? ringLayout(sky.points, asc) : []);
+	const skyLaser = $derived.by(() => {
+		const sel = sky?.selected;
+		if (!chart || !sky || !sel) return null;
+		const tp = sky.points.find((p) => p.id === sel.transit);
+		const natal = chart.points.find((p) => p.id === sel.natal);
+		const spot = ring.find((r) => r.id === sel.transit);
+		if (!tp || !natal || !spot) return null;
+		const label = labels.find((L) => L.p.id === sel.natal);
+		return {
+			from: P(tp.lon, RING.tickIn), to: P(natal.lon, 418), dashed: sel.type !== 'conjunction',
+			halos: [spot.glyph, label ? label.g : P(natal.lon, 418)]
+		};
+	});
+	const lit = $derived(sky?.selected?.natal ?? null);
+
 	/** The planet under the mouse: its aspect lines light up and the others step back. */
 	let hovered = $state<string | null>(null);
 	// Leaving waits a moment: crossing the small gap between a label's parts, or moving to a neighbour,
@@ -165,7 +183,8 @@
 
 <!-- svelte-ignore a11y_no_noninteractive_tabindex (tabindex is 0 only while role is "button") -->
 <svg
-	viewBox="0 0 1000 1000"
+	viewBox={sky && chart ? SKY_VIEWBOX : PLAIN_VIEWBOX}
+	class:sky-dim={!!skyLaser}
 	role={skippable ? 'button' : 'img'}
 	tabindex={skippable ? 0 : -1}
 	aria-label={skippable ? i18n.m.wheel.skipLabel : i18n.m.wheel.label}
@@ -289,7 +308,7 @@
 			{#each labels as L (L.p.id)}
 				{@const fr = pointFrame(L.index)}
 				<!-- svelte-ignore a11y_no_static_element_interactions -->
-				<g class="body" opacity={fr.opacity.toFixed(2)} transform={rot(fr.spin)} onmouseenter={() => enter(L.p.id)} onmouseleave={() => leave(L.p.id)}>
+				<g class="body" class:lit={lit === L.p.id} opacity={fr.opacity.toFixed(2)} transform={rot(fr.spin)} onmouseenter={() => enter(L.p.id)} onmouseleave={() => leave(L.p.id)}>
 						<!-- An invisible band over the whole label column, so the hover holds between its parts. -->
 						<polyline class="hit" points="{f(L.tip[0])},{f(L.tip[1])} {f(L.g[0])},{f(L.g[1])} {f(L.min[0])},{f(L.min[1])}" fill="none" stroke="transparent" stroke-width="50" stroke-linecap="round" stroke-linejoin="round" pointer-events="stroke" />
 					<line x1={f(L.tip[0])} y1={f(L.tip[1])} x2={f(L.lead[0])} y2={f(L.lead[1])} stroke="var(--metal)" stroke-width=".9" />
@@ -327,6 +346,25 @@
 			{/each}
 		</g>
 	{/if}
+
+	{#if chart && sky}
+		<!-- The day's sky: one group, so pictures can drop it whole (plainWheelSvg). -->
+		<g data-sky="" opacity={sky.build.toFixed(3)}>
+			<circle cx="500" cy="500" r={(RING.inner + RING.outer) / 2} fill="none" stroke="var(--metal)" stroke-opacity=".07" stroke-width={RING.outer - RING.inner} />
+			<circle cx="500" cy="500" r={RING.inner} fill="none" stroke="var(--metal2)" stroke-width=".7" opacity=".7" />
+			<circle cx="500" cy="500" r={RING.outer} fill="none" stroke="var(--metal2)" stroke-width="1" />
+			{#if skyLaser}
+				{#each skyLaser.halos as h}<circle cx={f(h[0])} cy={f(h[1])} r="30" fill="var(--laser)" opacity=".35" filter="url(#{laserId})" />{/each}
+				<line x1={f(skyLaser.from[0])} y1={f(skyLaser.from[1])} x2={f(skyLaser.to[0])} y2={f(skyLaser.to[1])} stroke="var(--laser)" stroke-width="5" opacity=".55" filter="url(#{laserId})" />
+				<line x1={f(skyLaser.from[0])} y1={f(skyLaser.from[1])} x2={f(skyLaser.to[0])} y2={f(skyLaser.to[1])} stroke="var(--laser)" stroke-width="1.6" stroke-dasharray={skyLaser.dashed ? '7 6' : undefined} />
+			{/if}
+			{#each ring as r (r.id)}
+				<line x1={f(r.tick[0][0])} y1={f(r.tick[0][1])} x2={f(r.tick[1][0])} y2={f(r.tick[1][1])} stroke="var(--metal)" stroke-width="1.6" />
+				<text class="sym skyg" x={f(r.glyph[0])} y={f(r.glyph[1])} font-size="36" text-anchor="middle" dominant-baseline="central" fill="var(--metal)" paint-order="stroke" stroke="var(--bg)" stroke-width="5" stroke-linejoin="round" opacity={skyLaser && sky.selected?.transit !== r.id ? 0.55 : 1}>{BODY_GLYPHS[r.id].glyph}</text>
+				{#if r.retro}<text class="skyr" x={f(r.retro[0])} y={f(r.retro[1])} font-size="13" font-family="IBM Plex Mono, monospace" text-anchor="middle" dominant-baseline="central" fill="var(--hard)">R</text>{/if}
+			{/each}
+		</g>
+	{/if}
 </svg>
 
 <style>
@@ -346,9 +384,11 @@
 		.flare:hover .pulse { animation: none; filter: drop-shadow(0 0 0.375rem var(--metal)); }
 	}
 	.aline, .aglyph { transition: opacity 0.45s ease; }
+	/* A transit is lit: the rest of the natal chart steps back, the natal point it touches stays bright. */
+	.sky-dim .body:not(.lit), .sky-dim .aline, .sky-dim .aglyph { opacity: 0.5; }
 	.aglyph { animation: glyph-in 0.4s ease-out both; pointer-events: none; }
 	/* Phones show the wheel at about 370px: bigger aspect glyphs there (22 → 28 units, outline in step). */
-	@media (max-width: 53.75em), (pointer: coarse) and (max-height: 32em) { .aglyph text { font-size: 28px; stroke-width: 6px; } }
+	@media (max-width: 53.75em), (pointer: coarse) and (max-height: 32em) { .aglyph text { font-size: 28px; stroke-width: 6px; } .skyg { font-size: 46px; stroke-width: 6px; } .skyr { font-size: 17px; } }
 	@keyframes glyph-in { from { opacity: 0; } }
 	/* No box after a mouse click; keyboard users get a thin round ring instead. */
 	svg:focus { outline: none; }

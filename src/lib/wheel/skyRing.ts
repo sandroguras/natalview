@@ -1,0 +1,35 @@
+// The ring of a chosen day's planets around the wheel, outside the angle degrees the wheel writes at its edge.
+import type { NatalTarget, RingBody, SkyPoint } from '$lib/astro/transits';
+import type { AspectType } from '$lib/astro/types';
+import { polar, spreadLabels } from './geometry';
+
+/** Radii in the wheel's 1000×1000 units (the angle degrees reach about r 527), and the glyphs' minimum spacing in degrees. */
+export const RING = { inner: 532, outer: 592, glyph: 562, tickIn: 526, tickOut: 540, retro: 584, retroShift: 4.4, gap: 11 } as const;
+export const SKY_VIEWBOX = '-104 -104 1208 1208';
+export const PLAIN_VIEWBOX = '0 0 1000 1000';
+
+export interface RingSpot {
+	id: RingBody;
+	/** The tick across the band's inner edge, at the exact longitude. */
+	tick: [number[], number[]];
+	glyph: number[];
+	/** Where the small "R" goes, or null when the planet moves forward. */
+	retro: number[] | null;
+}
+
+export function ringLayout(points: SkyPoint[], asc: number): RingSpot[] {
+	const shown = spreadLabels(points.map((p) => p.lon), RING.gap);
+	return points.map((p, i) => ({
+		id: p.id,
+		tick: [polar(p.lon, RING.tickIn, asc), polar(p.lon, RING.tickOut, asc)],
+		glyph: polar(shown[i], RING.glyph, asc),
+		retro: p.retrograde ? polar(shown[i] - RING.retroShift, RING.retro, asc) : null
+	}));
+}
+
+/** A chosen day's sky around the wheel: its planets, the transit lit by a laser line, and how far the ring has built (0 to 1). */
+export interface WheelSky {
+	points: SkyPoint[];
+	selected: { transit: RingBody; natal: NatalTarget; type: AspectType } | null;
+	build: number;
+}

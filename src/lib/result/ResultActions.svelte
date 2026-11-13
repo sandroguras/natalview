@@ -12,6 +12,7 @@
 	import ReadingButton from './ReadingButton.svelte';
 	import { tick } from 'svelte';
 	import { downloadBlob, downloadText } from '$lib/ui/download';
+	import { plainWheelSvg } from '$lib/wheel/plain';
 	/**
 	 * What a visitor can do with a chart: the reading focus and the on-site reading, Download and Share.
 	 * Shown twice on the page: in the result panel and again under the chart data, so nobody has to scroll back
@@ -39,7 +40,9 @@
 		return async (): Promise<Pictures> => {
 			// Opening the menu has just ended the wheel's animation; let the page draw that last frame before reading it.
 			await tick();
-			const wheel = document.querySelector('.stage svg')?.outerHTML;
+			const svg = document.querySelector('.stage svg')?.outerHTML;
+			// The plain birth chart, even while the day's sky is shown around it.
+			const wheel = svg && plainWheelSvg(svg);
 			if (!wheel) throw new Error('share: the wheel is not on the page');
 			// Loaded when the menu opens, never on page load.
 			const { buildChartSvg, buildInstagramSvg, imageFilename, LIGHT_COLORS, svgToPng } = await import('$lib/export/chartImage');
@@ -65,7 +68,7 @@
 		// Loaded on demand so the image code never weighs on the first page load.
 		const { buildChartSvg, LIGHT_COLORS, svgToPng, imageFilename } = await import('$lib/export/chartImage');
 		const hidden = incognito.on;
-		const { svg, width, height } = buildChartSvg(chart, meta, wheel.outerHTML, LIGHT_COLORS, msg, i18n.locale, { hidden });
+		const { svg, width, height } = buildChartSvg(chart, meta, plainWheelSvg(wheel.outerHTML), LIGHT_COLORS, msg, i18n.locale, { hidden });
 		downloadBlob(imageFilename(meta, { hidden }), await svgToPng(svg, width, height));
 		track('download_png', { place, incognito: hidden ? 'yes' : 'no' });
 	}
