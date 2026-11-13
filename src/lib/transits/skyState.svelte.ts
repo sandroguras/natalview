@@ -35,8 +35,8 @@ export class SkyState {
 	nowJd = $state(0);
 
 	readonly jd = $derived(this.nowJd + this.day);
-	readonly sky: SkyPoint[] = $derived(this.on ? skyAt(this.jd, this.chart.input.settings.zodiac) : []);
-	readonly active: ActiveTransit[] = $derived(this.spans ? activeTransits(this.chart, this.spans, this.jd) : []);
+	readonly sky: SkyPoint[] = $derived.by(() => (this.on ? skyAt(this.jd, this.chart.input.settings.zodiac) : []));
+	readonly active: ActiveTransit[] = $derived.by(() => (this.spans ? activeTransits(this.chart, this.spans, this.jd) : []));
 	readonly timeline: TransitSpan[] = $derived(
 		this.spans
 			? this.spans
@@ -45,7 +45,7 @@ export class SkyState {
 					.slice(0, TIMELINE_ROWS)
 			: []
 	);
-	readonly moon = $derived(this.on ? moonAt(this.chart, this.jd) : null);
+	readonly moon = $derived.by(() => (this.on ? moonAt(this.chart, this.jd) : null));
 	readonly selected: SkySelection | null = $derived.by(() => {
 		const p = this.pick;
 		const s = p ? (p.from === 'list' ? this.active[p.index] : this.timeline[p.index]) : undefined;
