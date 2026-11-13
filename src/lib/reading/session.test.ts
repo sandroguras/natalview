@@ -219,3 +219,19 @@ describe('sky readings', () => {
 		expect(s.has('overall')).toBe(false);
 	});
 });
+
+describe('setSource', () => {
+	it('leaves the context untouched when nothing changed, so a page effect that calls it settles', () => {
+		const { s } = session();
+		const before = s.context;
+		s.setSource({ mode: 'single', chart }, 'en');
+		expect(s.context).toBe(before);
+		const sky = (day: number) => ({ mode: 'sky' as const, chart, day, dateLabel: `d${day}`, payload: () => ({ daysFromToday: day, transits: [], contacts: [], coming: [] }) });
+		s.setSource(sky(3), 'en');
+		const skyCtx = s.context;
+		s.setSource(sky(3), 'en');
+		expect(s.context).toBe(skyCtx);
+		s.setSource(sky(4), 'en');
+		expect(s.context).not.toBe(skyCtx);
+	});
+});

@@ -6,7 +6,7 @@
 	import { useSky } from './context';
 	import SkyTimeline from './SkyTimeline.svelte';
 	import TransitTrio from './TransitTrio.svelte';
-	import { meaningLine, spanLine, transitName } from './text';
+	import { meaningLine, spanKey, spanLine, transitName } from './text';
 
 	/** The panel's block while the sky is on: where the Moon is, the strongest transits of the day, and the year ahead. */
 	const skyOf = useSky();
@@ -35,7 +35,7 @@
 		{#if sky.spans}
 			{#if rows.length}
 				<ul>
-					{#each rows as r, i (`${r.transit}-${r.type}-${r.natal}`)}
+					{#each rows as r, i (spanKey(r))}
 						<li>
 							<button type="button" class="row" class:sel={sky.pick?.from === 'list' && sky.pick.index === i} aria-pressed={sky.pick?.from === 'list' && sky.pick.index === i} onclick={() => pick(i)}>
 								<TransitTrio transit={r.transit} type={r.type} natal={r.natal} />

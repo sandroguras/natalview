@@ -4,7 +4,7 @@
 	import { LOCALE_INFO } from '$lib/i18n';
 	import { useSky } from './context';
 	import TransitTrio from './TransitTrio.svelte';
-	import { jdToDate, meaningLine, spanLine, transitName } from './text';
+	import { jdToDate, meaningLine, spanKey, spanLine, transitName } from './text';
 
 	/** The slow transits of the 12 months from the chosen day: a bar from start to end, a mark on each exact day. */
 	const skyOf = useSky();
@@ -15,9 +15,9 @@
 	const x = (jd: number) => (sky ? Math.max(0, Math.min(100, ((jd - sky.jd) / YEAR) * 100)) : 0);
 	const months = $derived.by(() => {
 		if (!sky) return [];
-		const fmt = new Intl.DateTimeFormat(LOCALE_INFO[locale].intl, { month: 'narrow', timeZone: 'UTC' });
+		const fmt = new Intl.DateTimeFormat(LOCALE_INFO[locale].intl, { month: 'narrow' });
 		const d = jdToDate(sky.jd);
-		return Array.from({ length: 12 }, (_, i) => fmt.format(new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + i, 15))));
+		return Array.from({ length: 12 }, (_, i) => fmt.format(new Date(d.getFullYear(), d.getMonth() + i, 15)));
 	});
 	const sel = $derived(sky && sky.pick?.from === 'timeline' ? sky.timeline[sky.pick.index] : undefined);
 
@@ -32,7 +32,7 @@
 	<div class="tl">
 		<div class="months" aria-hidden="true"><span></span>{#each months as mo}<span>{mo}</span>{/each}</div>
 		<div class="rows">
-		{#each sky.timeline as s, i (`${s.transit}-${s.type}-${s.natal}`)}
+		{#each sky.timeline as s, i (spanKey(s))}
 			<button type="button" class="r" class:sel={sel === s} aria-pressed={sel === s} aria-label={`${transitName(m, s.transit, s.type, s.natal)}, ${spanLine(m, locale, s, sky.jd)}`} onclick={() => pick(i)}>
 				<TransitTrio transit={s.transit} type={s.type} natal={s.natal} />
 				<span class="track">

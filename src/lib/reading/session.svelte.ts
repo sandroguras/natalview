@@ -1,4 +1,5 @@
 // The readings written during one page visit. In memory only: a refresh or a new chart loses them (owner's decision).
+import { untrack } from 'svelte';
 import { SvelteMap } from 'svelte/reactivity';
 import { track } from '$lib/analytics';
 import type { PairTopic } from '$lib/content/pair';
@@ -49,6 +50,12 @@ function sameSource(x: ReadingSource | null, y: ReadingSource | null): boolean {
 	return x.mode === 'vedic' && y.mode === 'vedic' && x.chart === y.chart;
 }
 
+/** The same mode and, for a sky source, the same day: nothing for the buttons or the view to change. */
+function sameView(x: ReadingSource | null, y: ReadingSource | null): boolean {
+	if (!x || !y || x.mode !== y.mode) return x === y;
+	return x.mode === 'sky' && y.mode === 'sky' ? x.day === y.day && x.dateLabel === y.dateLabel : true;
+}
+
 export class ReadingSession {
 	context = $state.raw<ReadingSource | null>(null);
 	private current = $state<string | null>(null);
@@ -73,8 +80,12 @@ export class ReadingSession {
 	 * drops every reading, so the view never shows text in the language the visitor just switched away from.
 	 */
 	setSource(ctx: ReadingSource | null, locale: Locale): void {
-		if (!sameSource(this.context, ctx) || locale !== this.locale) this.reset();
-		this.context = ctx;
+		// Read without tracking and write only on a real change: the page calls this from an effect with a new object
+		// each time, and writing the same thing back would make that effect run again, endlessly.
+		const prev = untrack(() => this.context);
+		const same = sameSource(prev, ctx) && locale === this.locale;
+		if (!same) this.reset();
+		if (!same || !sameView(prev, ctx)) this.context = ctx;
 		this.locale = locale;
 	}
 

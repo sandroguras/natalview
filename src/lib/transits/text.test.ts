@@ -5,7 +5,7 @@ import { TRANSIT_BODIES, transitSpans, type NatalTarget } from '$lib/astro/trans
 import type { AspectType } from '$lib/astro/types';
 import { LOCALES, loadMessages } from '$lib/i18n';
 import en from '$lib/i18n/messages/en';
-import { dayMonthYear, meaningLine, relativeDay, spanLine, transitName } from './text';
+import { dayMonthYear, fullDate, meaningLine, relativeDay, spanKey, spanLine, transitName } from './text';
 
 const ASPECTS: AspectType[] = ['conjunction', 'sextile', 'square', 'trine', 'opposition'];
 const TARGETS: NatalTarget[] = ['sun', 'moon', 'mercury', 'venus', 'mars', 'jupiter', 'saturn', 'asc', 'mc'];
@@ -44,6 +44,25 @@ describe('English transit texts', () => {
 		)!;
 		expect(spanLine(en, 'en', span, noonJd('2026-11-13'))).toBe('Jul 2026 to Mar 2028 · exact 20 May');
 		expect(spanLine(en, 'en', span, noonJd('2027-12-01'))).toBe('Jul 2026 to Mar 2028 · was exact 20 May');
+	});
+});
+
+describe('one time zone for every date on screen', () => {
+	it('names the same day in the heading and under the reading button', () => {
+		// Near midnight UTC the visitor's own day may already differ from the UTC one.
+		for (const h of [0, 1, 22, 23]) {
+			const d = new Date(Date.UTC(2026, 10, 14, h, 30));
+			const day = new Intl.DateTimeFormat('en-GB', { day: 'numeric' }).format(d);
+			expect(fullDate('en', d)).toContain(` ${day} `);
+			expect(dayMonthYear('en', d).startsWith(`${day} `)).toBe(true);
+		}
+	});
+});
+
+describe('spanKey', () => {
+	it('tells apart two passes of the same contact', () => {
+		const a = { transit: 'pluto', natal: 'sun', type: 'square', start: 2461000.5, end: 2461100.5, exact: [] } as const;
+		expect(spanKey(a)).not.toBe(spanKey({ ...a, start: 2461400.5 }));
 	});
 });
 

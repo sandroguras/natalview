@@ -17,7 +17,8 @@ export function meaningLine(m: Messages, t: TransitBody, n: NatalTarget): string
 	return m.sky.meaning(m.sky.theme[t], m.sky.area[n]);
 }
 
-const fmt = (locale: Locale, o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat(LOCALE_INFO[locale].intl, { timeZone: 'UTC', ...o });
+/** Every date on screen in the visitor's own time zone, like the date over the slider. */
+const fmt = (locale: Locale, o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat(LOCALE_INFO[locale].intl, o);
 
 /** "Friday, 13 November 2026", in the visitor's own time zone. */
 export const fullDate = (locale: Locale, d: Date) =>
@@ -35,6 +36,9 @@ export function relativeDay(locale: Locale, days: number, todayWord: string): st
 	const rtf = new Intl.RelativeTimeFormat(LOCALE_INFO[locale].intl, { numeric: 'always' });
 	return Math.abs(days) < 60 ? rtf.format(days, 'day') : rtf.format(Math.round(days / 30.44), 'month');
 }
+
+/** A key for one span: two passes of one contact a year apart are two spans. */
+export const spanKey = (s: Pick<TransitSpan, 'transit' | 'type' | 'natal' | 'start'>) => `${s.transit}-${s.type}-${s.natal}-${Math.round(s.start)}`;
 
 /** "Jul 2026 to Mar 2028 · exact 20 May": the next exact day from `atJd`, else the last one passed. */
 export function spanLine(m: Messages, locale: Locale, s: TransitSpan, atJd: number): string {
