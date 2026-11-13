@@ -1,0 +1,525 @@
+{
+ "houses": {
+  "sun": [
+   "Kişiliğin görünüşüne, hareketlerine ve dünyayı selamlayışına doğrudan yansımaya eğilimlidir. İnsanlar seni daha tek kelime etmeden fark edebilir.",
+   "Kim olduğunu para, eşyalar ve değer verdiğin şeyler üzerinden bulabilirsin. Değerini içeriden inşa etmek seni dengeleyebilir.",
+   "En canlı hâlini konuşurken, yazarken, öğrenirken ve mahallende dolaşırken hissedebilirsin. Kardeşler ve gündelik sohbetler seni şekillendirebilir.",
+   "Ev, aile ve kökler kim olduğunun tam merkezinde olabilir. Mahrem ve oturmuş bir temel, dışarıda parlamana yardım edebilir.",
+   "Yaratıcılık, aşk, oyun ve çocuklar en çok ışıldadığın alanlar olabilir. Neşeye zaman ayırmak sana bir seçenek değil, bir ihtiyaç gibi gelebilir.",
+   "Anlamı günlük işte, faydalı rutinlerde ve bedenine özen göstermekte bulabilirsin. İyi yapılmış küçük işler sana derin bir tatmin verebilir.",
+   "Kendini en çok partnerlerin ve birebir yakın bağların aynasında tanıyabilirsin. Kendi merkezini korumak paylaşmayı kolaylaştırabilir.",
+   "Ortak para, derin yakınlık ve içsel dönüşüm enerjini kendine çekebilir. Kendini dönüşmeye bıraktığında en çok büyümeye eğilimlisin.",
+   "Yolculuk, eğitim ve inançla ilgili büyük sorular senin doğal alanın olabilir. Dünyaya daha geniş bir bakış sana yuva gibi gelebilir.",
+   "Kariyer, itibar ve toplum önündeki hayat en çok parlamak istediğin yer olabilir. Görünür bir rol üstlendikçe takdir genellikle gelir.",
+   "Arkadaşlar, gruplar ve gelecek için ortak umutlar en iyi yanını ortaya çıkarabilir. Ortak bir amaç için çalışırken en çok parlayabilirsin.",
+   "Işığın en çok sessizlikte, perde arkasında ya da yalnızlıkta parlayabilir. Kendinle baş başa kalmak seni toparlayabilir; görünmeyen emek de önemlidir."
+  ],
+  "moon": [
+   "Duyguların yüzüne ve insanlarla karşılaşma biçimine kolayca yansıyabilir. İnsanlar ruh hâlini genellikle içeri girdiğin anda sezer.",
+   "Rahatlık, bankadaki birikimden, tanıdık eşyalardan ve değer verdiğin şeylerden gelebilir. Güvende hissetmek kalbini genellikle yatıştırır.",
+   "Konuşmak, yazmak ve kardeşlerle ya da komşularla gündelik temas seni rahatlatabilir. İyi bir sohbet ruh hâlini hızla toparlayabilir.",
+   "Ev ve aile en derin duygusal çapan olabilir. Ait olduğunu hissettiğin sıcak, mahrem bir alan sana genellikle vazgeçilmez gelir.",
+   "Oyun, aşk, yaratıcı hobiler ve çocuklar kalbini besleyebilir. Neşe ve kendini ifade etmek duygularını işleme biçimin olabilir.",
+   "Günlük rutinler, iş ve bedenine iyi bakmak ruh hâlini dengeleyebilir. Günün düzenli bir ritmi seni sessizce besleyebilir.",
+   "Kendini en çok partnerlerinle ve birebir yakın bağlarında evinde hissedebilirsin. Kendini yatıştırmayı öğrenmek aşkı hafifletebilir.",
+   "Güven, yakınlık ve ortak kaynaklar söz konusu olduğunda duyguların çok derinleşebilir. Başkalarını yakına almak riskli ama iyileştirici gelebilir.",
+   "Yolculuk, öğrenmek ve hayata dair büyük fikirler moralini yükseltebilir. Yeni yerleri ya da inançları keşfetmek seni duygusal olarak özgürleştirebilir.",
+   "Duyguların kariyerinde ve toplum önündeki hayatında görünür olabilir. İnsanlarla bir şekilde ilgilenen işlere çekilebilirsin.",
+   "Arkadaşlar ve topluluk sana ikinci bir aile gibi gelebilir. Ortak umutları olan bir gruba ait olmak seni derinden rahatlatabilir.",
+   "Duyguların içten içe akabilir ve başkalarının sandığından çok daha fazla yalnız zamana ihtiyaç duyabilirsin. Dinlenmek ve sessizlik seni genellikle yeniden doldurur."
+  ],
+  "mercury": [
+   "Hızlı, meraklı ve konuşkan biri gibi görünebilirsin. İnsanların sende ilk fark ettiği şey genellikle zihnindir.",
+   "Para, eşyalar ve değerler hakkında pratik düşünmek sana doğal gelebilir. Konuşmak ya da yazmak bir gelir kaynağına dönüşebilir.",
+   "Fikirler, sohbet, yazı ve yakın çevredeki işler senin alanın olabilir. Kardeşler, komşular ve gündelik öğrenme zihnini keskinleştirebilir.",
+   "Düşüncelerinin çoğu evde doğabilir ya da aile ve geçmiş etrafında dönebilir. Akrabalarla sohbetler görüşlerini şekillendirebilir.",
+   "Oyunbaz, yaratıcı düşünce senin armağanın olabilir. Oyunlar, hikâyeler, flört ve çocuklarla geçen zaman parlak ve esprili bir zihni ortaya çıkarabilir.",
+   "Listeler, planlar ve iş yerinde pratik sorunları çözmek sana iyi gelebilir. Zihnin genellikle meşguldür, bu yüzden zihinsel dinlenme önemlidir.",
+   "En iyi, partnerlerinle ve yakın dostlarınla diyalog içinde düşünebilirsin. Konuları birebir konuşmak pek çok şeyi netleştirebilir.",
+   "Zihnin sırlara, araştırmaya ve yüzeyin altındakine çekilebilir. Güven ve ortak para üzerine derin sohbetler önemli olabilir.",
+   "Büyük fikirler, yolculuk, diller ve yüksek öğrenim zihnini heyecanlandırabilir. Genellikle anlam ve büyük resim üzerinden düşünürsün.",
+   "İletişim kariyerinde ve toplum önündeki imajında kilit rol oynayabilir. Konuşmak, yazmak ya da öğretmek itibarını büyütebilir.",
+   "Grup sohbetleri, çevreler ve parlak fikirli arkadaşlar seni canlandırabilir. Gelecek hayallerini paylaşmak sana enerji verebilir.",
+   "Düşüncelerin sessiz ve sezgisel biçimde, çoğu zaman yüzeyin altında akabilir. Günlük tutmak ya da yalnız zaman, kendi zihnini duymana yardım edebilir."
+  ],
+  "venus": [
+   "Çekicilik ve zarafet görünüşüne ve tavrına yansıyabilir. İnsanlar seni genellikle kolay yaklaşılır bulur, ilk izlenimlerin çoğu zaman iyi olur.",
+   "Güzel şeylerden, iyi yemekten ve konfordan keyif alabilir, kaynakları kolayca çekebilirsin. Kendine değer vermek anahtar olabilir.",
+   "Nazik sözler ve yumuşak bir konuşma tarzı sana doğal gelebilir. Kardeşlerle, komşularla ya da sınıf arkadaşlarıyla sıcak bağlar neşe getirebilir.",
+   "Güzel ve davetkâr bir ev senin için çok önemli olabilir. Aile içindeki uyum sana genellikle bir huzur duygusu verir.",
+   "Aşk, sanat, eğlence ve çocuklar sana gerçek bir keyif verebilir. Flört ve yaratıcı oyun doğal ortamın gibi gelebilir.",
+   "Hoş bir çalışma ortamı ve nazik iş arkadaşları senin için önemli olabilir. Bedenine özen gösteren yumuşak rutinler kendini sevmenin bir yolu olabilir.",
+   "Sevgi en kolay partnerlerinle ve birebir yakın bağlarında akabilir. Kurtarıcıları değil, eşitleri seçmek ilişkileri tatlı tutabilir.",
+   "Sevgi senin için derin ve mahrem olabilir; güven ve ortak kaynaklar etrafında güçlü bağlar kurabilirsin. Yakınlık seni genellikle dönüştürür.",
+   "Yolculuk, yabancı kültürler ve öğrenmek sana romantik gelebilir. Sevdiğin insanlarla eğitim ya da uzak maceralar sayesinde tanışabilirsin.",
+   "Zarafet ve diplomasi kariyerine ve toplum önündeki imajına yardım edebilir. Güzellik, sanat ya da insan ilişkileriyle ilgili işler sana uygun olabilir.",
+   "Arkadaşlıklar ve topluluk içten bir sevgi kaynağı olabilir. Katıldığın gruplara sıcaklık ve uyum katabilirsin.",
+   "Sevgin mahrem, şefkatli ya da sessizce saklı olabilir. Görülmeden sunulan iyilik senin için derin bir anlam taşıyabilir."
+  ],
+  "mars": [
+   "Enerjin ve azmin duruşuna açıkça yansıyabilir. Önce harekete geçip sonra düşünmeye eğilimlisin, bu yüzden temponu ayarlamak işine yarayabilir.",
+   "Para için sıkı çalışabilir ve değer verdiğin şeyler için mücadele edebilirsin. Kendi yolunu kendin kazanmak gururun için genellikle önemlidir.",
+   "Sözlerin doğrudan, hızlı ve bazen keskin olabilir. Hararetli tartışmalar ve koşturmacalı günler huzursuz zihnine uygun düşebilir.",
+   "Evde ya da aile içinde güçlü duygular kıpırdanabilir. Bu enerjiyi yaşadığın alanı kurmaya ya da güzelleştirmeye yönlendirmek iyi gelebilir.",
+   "Tutkun aşka, spora, yaratıcı projelere ve eğlenceye akabilir. Kazanmak için oynamaya eğilimlisin; biraz sağlıklı rekabet seni heyecanlandırabilir.",
+   "Günlük işe ve fiziksel rutinlere büyük bir enerji katabilirsin. Düzenli hareket birikmiş gerginliği atmana yardım edebilir.",
+   "Partnerler içindeki ateşi, hem kıvılcımı hem sürtüşmeyi ortaya çıkarabilir. Çatışmayı adil biçimde yönetmeyi öğrenmek bağlarını derinleştirebilir.",
+   "Arzu ve irade derin ve yoğun olabilir. Ortak parayı ya da zor anları kararlılıkla göğüsleyebilir, derin değişimlerle büyüyebilirsin.",
+   "İnançların için mücadele edebilir, macerayı yurt dışında ya da öğrenmekte arayabilirsin. Başka görüşlere açık kalmak gücünü genişletebilir.",
+   "Hırs kariyerini ve toplum önündeki hayatını yönlendirebilir. Liderlik etmek istemeye eğilimlisin; istikrarlı çaba seni çok uzağa taşıyabilir.",
+   "Arkadaşlar ve gruplar seni ortak bir amaç için ateşleyebilir. Öne atılan sen olabilirsin, ama ekip çalışması çabanı daha kalıcı kılabilir.",
+   "Azmin sessizce, perde arkasında ya da mahremiyette çalışabilir. Öfkeni içinde tutmak yerine açıkça dile getirmek seni rahatlatabilir."
+  ],
+  "jupiter": [
+   "Senden iyimserlik ve cömertlik yayılabilir. İnsanlar seni genellikle sıcak ve hayat dolu görür; şans da açıklığının peşinden gelebilir.",
+   "Para ve kaynaklar sana görece kolay gelebilir, ama harcamak da öyle. Cömert değerler hayatını genellikle zenginleştirir.",
+   "Öğrenmek, konuşmak ve yazmak sana gerçek bir gelişim getirebilir. Kardeşler ya da komşularla iyi ilişkiler şanslı kapılar açabilir.",
+   "Ferah ve mutlu bir ev hayatında bir nimet olabilir. Aile genellikle bir destek ve içsel bolluk kaynağıdır.",
+   "Neşe, yaratıcılık ve aşk sana cömertçe gelebilir. Çocuklar, hobiler ve oyun birer şans pınarı olabilir.",
+   "Faydalı işler ve sağlıklı alışkanlıklar sayesinde büyüyebilirsin. Başkalarına gündelik yollarla yardım etmek genellikle kendi ödülünü getirir.",
+   "Partnerler ve birebir yakın bağlar sana şans ve genişleme getirebilir. En çok, dünyanı genişleten insanlar sayesinde büyüyebilirsin.",
+   "Ortak kaynaklar ve derin bağlar beklenmedik armağanlar getirebilir. İçsel değişim dönemlerinde genellikle bilgelik bulursun.",
+   "Yolculuk, yüksek öğrenim ve inanç, çiçek açtığın alanlar olabilir. Öğretmek ya da başka kültürleri keşfetmek sana bir çağrı gibi gelebilir.",
+   "Kariyer ve toplum önündeki hayat cömert fırsatlar sunabilir. Vizyonunu paylaşarak yükselmeye eğilimlisin; takdir de ardından gelebilir.",
+   "Arkadaşlar ve gruplar en büyük nimetlerin arasında olabilir. Gelecek için ortak umutlar hiç beklemediğin kapıları açabilir.",
+   "Zor zamanlarda seni sessiz bir korunma duygusu sarabilir. Yalnızlık, düşünmek ve manevi pratik gerçek bir gelişim getirebilir."
+  ],
+  "saturn": [
+   "Ciddi, ağırbaşlı ya da yaşından olgun biri gibi görünebilirsin. Özgüvenin genellikle adım adım büyür, onunla birlikte gerçek bir otorite de.",
+   "Para ve öz değer, üzerinde emek vermen gereken alanlar gibi gelebilir. Dikkatli birikim ve sabırlı çaba genellikle kalıcı bir güvence kurar.",
+   "Belki erken yaşta dinlenmediğini hissettikten sonra, dikkatle düşünüp ağırlıkla konuşabilirsin. Pratik seni bir uzmana dönüştürebilir.",
+   "Ev ve aile senden erken yaşta çok şey istemiş olabilir. Kendi güvenli temelini kurmak derinden ödüllendirici bir proje olabilir.",
+   "Neşe ve yaratıcılık hak etmen gereken şeyler gibi gelebilir. Kendine oynama izni vermek sessiz bir büyüme adımı olabilir.",
+   "Günlük işi ve rutinleri çok ciddiye alabilirsin. İstikrarlı alışkanlıklar sana uyar, ama dinlenmek de işi iyi yapmanın bir parçasıdır.",
+   "Partnerler ve birebir yakın bağlar ağır gelebilir; bağlılık genellikle önemlidir. Sevgi çoğu zaman zamanla güçlenir.",
+   "Güven ve yakınlık yavaş ve özenle gelebilir. Yakınlık ve ortak parayla ilgili korkularla yüzleşmek derin bir güç kazandırabilir.",
+   "İnançların zor kazanılmış, eğitim ve gerçek deneyimle şekillenmiş olabilir. Fikirleri hayatla sınadıkça bilgeliğin genellikle derinleşir.",
+   "Kariyer ve toplum önündeki hayat en çok emek verdiğin alan olabilir. Başarı genellikle daha geç gelir ve daha uzun sürer, adım adım kurulur.",
+   "Kalabalıklar yerine birkaç sadık arkadaşı tercih edebilirsin. Bir grupta sorumluluk üstlenmek yerini bulma biçimin olabilir.",
+   "Sessiz korkular zihninin arka planında çalışabilir. Yalnızlık, düşünmek ve kendine karşı nazik bir dürüstlük onları bilgeliğe dönüştürebilir."
+  ],
+  "uranus": [
+   "Özgün, alışılmadık ya da biraz öngörülemez biri gibi görünebilirsin. Özür dilemeden kendin olmak genellikle tarzındır.",
+   "Gelir ve değerler ani ya da alışılmadık biçimlerde değişebilir. Yaratıcı kazanç yolları ve değere dair esnek fikirler sana uygun olabilir.",
+   "Zihnin beklenmedik fikirlere ve taze bakış açılarına sıçrayabilir. Alışılmadık konuşma, yazma ya da öğrenme biçimleri seni farklı kılabilir.",
+   "Ev hayatın alışılmışın dışında olabilir ya da ani değişimlere açık olabilir. Özgürlüğe yer bırakan bir alan kurmak vazgeçilmez gelebilir.",
+   "Aşk ve yaratıcılık şaşırtıcı, heyecan verici biçimlerde gelebilir. Yeniyi sevmeye eğilimlisin; oyunun da yaratıcı olabilir.",
+   "Katı rutinler seni boğabilir; en iyi kendi yönteminle çalışabilirsin. Teknoloji ya da esnek işler gündelik hayatına uygun düşebilir.",
+   "Partnerlerin sana bolca alan tanıması gerekebilir ya da sürprizler getirebilirler. Dostluk ve özgürlük üzerine kurulan yakın bağlar gelişebilir.",
+   "Yakınlık ve ortak kaynaklar ani dönüşler ve taze içgörüler getirebilir. Ani değişim seni gerçekte kim olduğuna uyandırabilir.",
+   "İnançları sorgulayabilir ve hakikati alışılmadık yerlerde arayabilirsin. Yolculuk ve öğrenmek göz açıcı keşifleri ateşleyebilir.",
+   "Kariyer yolun alışılmadık olabilir ya da birden fazla kez yön değiştirebilir. Özgürlüğe ve özgünlüğe izin veren işler sana en çok uyabilir.",
+   "Arkadaşların sıra dışı, çeşitli ve ileri görüşlü olabilir. Değişim ve daha adil bir gelecek için çalışan gruplarda gelişebilirsin.",
+   "İçgörü kıvılcımları iç dünyandan, mahrem alanından gelebilir. Sessiz zamanlar şaşırtıcı sezgilerin yüzeye çıkmasına izin verebilir."
+  ],
+  "neptune": [
+   "Nazik, hayalperest ya da tanımlaması zor biri gibi görünebilirsin. İnsanlar sana kendi beklentilerini yansıtmaya eğilimlidir; kendini tanımak bu yüzden bir armağandır.",
+   "Para ve eşyalar biraz bulanık ya da akışkan gelebilir. Net bir bütçe yardımcı olabilir; maddi olanın ötesindeki şeylere de değer verebilirsin.",
+   "Düşüncelerin hayal gücü yüksek, şiirsel ve sezgisel olabilir. Yazı, müzik ya da sanat, kelimelerin tek başına yakalayamadığı fikirlere biçim verebilir.",
+   "Ev bir sığınak olabilir ya da aile hayatı belirsiz gelmiş olabilir. Huzurlu, ilham veren bir alan yaratmak ruhunu besleyebilir.",
+   "Aşk ve yaratıcılık hayallerle ve ilhamla dolu olabilir. Sanat, müzik ya da sinema kalbin için güzel bir çıkış yolu olabilir.",
+   "Şefkat ya da yaratıcılık içeren günlük işlere çekilebilirsin. Yumuşak rutinler ve net sınırlar enerjini korumana yardım edebilir.",
+   "Partnerleri ve birebir yakın bağları idealleştirebilirsin. İnsanları oldukları gibi görmek sevgini daha da gerçek kılabilir.",
+   "Derin bağlar neredeyse mistik gelebilir, sınırlar da bulanıklaşabilir. Ortak para ve güven konusunda netlik seni koruyabilir.",
+   "İnanç, yolculuk ve anlam arayışı seni güçlü biçimde çağırabilir. Manevi çalışmalar ya da uzak yerler sana derin bir ilham verebilir.",
+   "Toplum önündeki imajın yakalanması zor gelebilir ya da kariyerin sanatsal veya şefkat odaklı olabilir. Bir hayale ya da ideale hizmet eden işler sana uyabilir.",
+   "Arkadaşlar ve gruplar ideallerini ve şefkatini yansıtabilir. Yol arkadaşlarını özenle seçmek hayallerinin ayağını yere bastırabilir.",
+   "Yalnızlık, rüyalar ve iç dünya sana yuva gibi gelebilir. Sessiz zaman, sanat ya da meditasyon gerçekten yenileyici olabilir."
+  ],
+  "pluto": [
+   "Az konuştuğunda bile varlığın yoğun ve manyetik hissettirebilir. Hayatında kendini birden fazla kez yeniden yaratmaya eğilimlisin.",
+   "Para ve eşyalar güçlü güç ya da kontrol duyguları taşıyabilir. Değerini içeride bulmak onlarla ilişkini dönüştürebilir.",
+   "Sözlerin ağırlık taşıyabilir ve yüzeyin altını yoklayabilir. Sohbetler, araştırma ve kardeşler seni derinden şekillendirebilir.",
+   "Aile köklerinde güçlü, gizli akıntılar olabilir. Geçmişini keşfetmek derin bir iyileşme ve daha sağlam bir benlik duygusu getirebilir.",
+   "Aşkta, yaratıcılıkta ve oyunda tutku derinlere uzanabilir. Kendini tümüyle ifade etmek dönüştürücü, hatta özgürleştirici gelebilir.",
+   "Günlük işe ve alışkanlıklara büyük bir odak getirebilirsin. Rutindeki küçük, istikrarlı değişiklikler zamanla iyi oluşunu dönüştürebilir.",
+   "Partnerler ve birebir yakın bağlar yoğun ve hayat değiştirici olabilir. Gücü eşit paylaşmak onları derin müttefiklere dönüştürebilir.",
+   "Yakınlık, güven ve ortak kaynaklar temel konuların olabilir. Derin değişimlerle büyümeye ve her seferinde daha güçlü çıkmaya eğilimlisin.",
+   "İnançlar tutkuyla benimsenip köklü biçimde gözden geçirilebilir. Yolculuk, eğitim ya da derin bir hakikat arayışı bakış açını değiştirebilir.",
+   "Kariyer ve toplum önündeki hayat gerçek bir etki aradığın alan olabilir. Gücü özenle kullanmak etkini hem güçlü hem adil kılabilir.",
+   "Arkadaşlar ve gruplar seni değiştirebilir, sen de onları. Bir amaç için başkalarıyla güç birliği yapmak çok güçlü hissettirebilir.",
+   "İç dünyanda güçlü kuvvetler sessizce kıpırdanabilir. Düşünmek, terapi ya da yaratıcı çalışma gizli derinlikleri güce dönüştürebilir."
+  ],
+  "node": [
+   "Gelişim, kendi kimliğini ve kendini nasıl ortaya koyduğunu keşfetmekten geçebilir. Zaman zaman kendini öne koymak özgürleştirici gelebilir.",
+   "Yolun kendi kaynaklarını ve öz değer duygunu inşa etmeye çıkabilir. Sade ve istikrarlı değerler büyümene yardım edebilir.",
+   "Gündelik öğrenme, sohbet ve merak gelişiminin yattığı yer olabilir. Soru sormak ve dinlemek yeni kapılar açabilir.",
+   "Ev, aile ve içsel kökler gelişim yönün olabilir. Kendine mahrem ve besleyici bir hayat tanımak seni tamamlayabilir.",
+   "Yaratıcılık, oyun ve içten kendini ifade etme seni ileri çağırabilir. Sahnenin ortasına çıkmana izin vermek doğru gelebilir.",
+   "Faydalı günlük işler ve sağlıklı rutinler gelişim sınırın olabilir. Pratik hizmet, hayalleri gerçek hayata bağlayabilir.",
+   "Partnerler ve birebir yakın bağlar en çok büyüdüğün yer olabilir. İş birliği yapmayı ve paylaşmayı öğrenmek kalbini açabilir.",
+   "Ortak kaynaklar, yakınlık ve derin değişim senin yolun olabilir. Başkalarını içeri almak ve bırakmak sessizce özgürleştirici olabilir.",
+   "Yolculuk, yüksek öğrenim ve anlam arayışı seni çağırabilir. Daha büyük bir vizyona güvenmek seni tanıdık olanın ötesine taşıyabilir.",
+   "Kariyer, toplumsal bir amaç ve sorumluluk almak seni çağırabilir. Görünür bir rol üstlenmek sana derin bir anlam verebilir.",
+   "Dostluk, topluluk ve ortak idealler senin yönün olabilir. Bir amacı olan bir gruba ait olmak büyümene yardım edebilir.",
+   "Yalnızlık, düşünmek ve şefkat büyüdüğün alanlar olabilir. Kontrolü bırakmak ve sessiz bir inanca güvenmek huzur getirebilir."
+  ],
+  "lilith": [
+   "Evcilleşmemiş yanın kendini sunma biçiminde görünebilir. Sırf başkalarını memnun etmek için imajını yumuşatmayı reddedebilirsin.",
+   "Para, keyif ve sahip oldukların, kendi şartlarında ısrar ettiğin alanlar olabilir. Şeylere kendi bildiğin gibi değer vermek özgürlük gibi gelebilir.",
+   "Başkalarının söylenmeden bırakmayı tercih ettiğini dile getirebilirsin. Konuşmak, yazmak ve öğrenmek cesur ve dürüst bir zihnin çıkış yolu olabilir.",
+   "Aile kalıpları ve ev hayatı içindeki asi yanı kıpırdatabilir. Hiçbir zaman sana ait gelmeyen gelenekleri reddedebilirsin.",
+   "Arzu, aşk ve yaratıcı oyun vahşi yanının parladığı yer olabilir. Neşeni kimseden izin almadan ifade edebilirsin.",
+   "İş yeri kuralları ve katı rutinler doğana ters düşebilir. Gündelik hayatını kendi bildiğin gibi düzenlemek seni rahatlatabilir.",
+   "Partnerlerinle ve birebir yakın bağlarında, huzuru korumak için kendini küçültmeyi reddedebilirsin. Eşit bir zemin genellikle önemlidir.",
+   "Yakınlık, arzu ve paylaşılan güç ham yanının yaşadığı yer olabilir. Başkalarının kaçındığı derinliklerde kendini rahat hissedebilirsin.",
+   "Katı inançlar başkaldırını ateşleyebilir. Yolculuk, eğitim ve anlam arayışı seni tamamen sana ait bir hakikate götürebilir.",
+   "Kariyerdeki ve toplum önündeki otorite senin direncinle karşılaşabilir. Alışılmadık bir yol açmak bağımsız ruhuna uygun düşebilir.",
+   "Arkadaşlar ve gruplar arasında kalabalığı öylece izlemeyi reddedebilirsin. Kendine sadık kalmak sana gerçek bir saygı kazandırabilir.",
+   "Gizli duygular ve mahrem bir iç dünya evcilleşmemiş enerjini barındırabilir. Sakladıklarını onurlandırmak sessiz bir güç taşıyabilir."
+  ],
+  "chiron": [
+   "Görünüşün ya da başkalarına nasıl göründüğün hassas bir nokta olabilir. Kendini kabul etmen, başkalarının da kendi tenlerinde rahat hissetmesine yardım edebilir.",
+   "Para, eşyalar ve öz değer eski bir yarayı sızlatabilir. Senin yolculuğun, başkalarının kendi değerini görmesine yardım edebilir.",
+   "Sesini yükseltmek ya da kendini yeterince zeki hissetmek sana zor gelmiş olabilir. Sözlerin ileride başkalarının kendi seslerini bulmasına yardım edebilir.",
+   "Ev, aile ve aidiyet erken bir kırgınlık taşıyabilir. Güvenli bir alan yaratmak hem seni hem de değer verdiklerini iyileştirebilir.",
+   "Oyuna, yaratıcılığa ya da aşka uzanmak hassas gelebilir. Başkalarındaki neşeyi desteklemek, kendi neşenin de çiçek açmasına yardım edebilir.",
+   "İş, rutinler ya da bedenine özen göstermek konusunda hassas olabilirsin. Yumuşak alışkanlıklar hem sana hem başkalarına iyi gelebilir.",
+   "Eski kırgınlıklar en çok partnerlerinle ve birebir yakın bağlarında su yüzüne çıkabilir. Anlayışın seni bilge bir yol arkadaşı yapabilir.",
+   "Güven, yakınlık ve ortak kaynaklar hassas bir zemin olabilir. Derinliğin, başkalarının zor değişimlerden geçmesine yardım edebilir.",
+   "İnanç, öğrenme ya da anlamla ilgili sorular bir zamanlar canını yakmış olabilir. Arayışın başkalarına da daha geniş ufuklar açabilir.",
+   "Kariyer, başarı ve toplum önündeki imaj öz şüpheyi kıpırdatabilir. Zorluklar konusundaki dürüstlüğün başkalarına ilham ve yol gösterebilir.",
+   "Arkadaşlıklara ya da gruplara uyum sağlamak hassas gelebilir. Başkalarını kabul edişin, onların gerçekten ait olduklarını hissetmesine yardım edebilir.",
+   "Yalnızlık, hassasiyet ve gizli korkular yumuşak karnın olabilir. Önce kendine yönelttiğin sessiz bir şefkat, senin armağanına dönüşebilir."
+  ]
+ },
+ "aspectTypes": {
+  "conjunction": "Kavuşum 0°'lik bir açıdır: yan yana duran ve tek bir güç gibi davranan iki kuvvet.",
+  "sextile": "Altmışlık 60°'lik bir açıdır: küçük bir çaba gösterdiğinde kapılar açan dostane bir bağ.",
+  "square": "Kare 90°'lik bir açıdır: seni harekete geçmeye ve büyümeye iten bir sürtüşme.",
+  "trine": "Üçgen 120°'lik bir açıdır: yeteneklerin kendiliğinden ortaya çıktığı rahat bir akış.",
+  "opposition": "Karşıt açı 180°'lik bir açıdır: iki taraf arasında, senden denge bulmanı isteyen bir çekişme."
+ },
+ "pairs": {
+  "sun-moon": [
+   "İstediklerin ile ihtiyaç duydukların birbirine çok yakın olabilir; bu da sana odaklı ve gönülden bir yaşam biçimi verir.",
+   "Aklın ve kalbin genellikle aynı fikirdedir, bu yüzden kendi tenine rahat sığabilirsin.",
+   "Hedeflediklerin ile sana rahat gelenler her zaman örtüşmeyebilir. İkisini de onurlandırmayı öğrenmek seni kendini derinden tanıyan biri yapabilir."
+  ],
+  "sun-mercury": [
+   "Düşüncelerin ve benlik duygun sıkı sıkıya bağlı olabilir; bu yüzden inançla konuşmaya ve kim olduğun üzerine düşünmeye eğilimlisin.",
+   "Fikirler sana genellikle net gelir ve amacını kelimelere dökmek kolay olabilir.",
+   "Düşünce ve kimlik farklı yönlere çekebilir; gerçekten neye inandığını ayıklarken bu, zihnini keskinleştirebilir."
+  ],
+  "sun-venus": [
+   "Çekicilik ve sıcaklık kim olduğunun dokusuna işlemiş olabilir. Güzelliğe, nezakete ve iyi dostluğa değer vermeye eğilimlisin.",
+   "Sevgi ve kendini ifade etme genellikle birlikte akar; sevilmek ve kendini sevmek sana doğal gelebilir.",
+   "Kendin için istediklerin ile başkalarından istediklerin yarışabilir. İkisini dengelemek sana zarif bir öz saygı öğretebilir."
+  ],
+  "sun-mars": [
+   "Azim ve kimlik tek bir cesur güçte kaynaşmış olabilir. İstediğin şeyin peşinden enerji ve cesaretle gitmeye eğilimlisin.",
+   "Özgüven ve eylem genellikle bir ekip gibi çalışır; planlarını ilerlemeye dönüştürmek sana kolay gelebilir.",
+   "Huzursuz bir enerji benlik duygunu zorlayıp sabırsızlık uyandırabilir. İyi yönlendirildiğinde gerçek bir cesarete dönüşebilir."
+  ],
+  "sun-jupiter": [
+   "İyimserlik kim olduğunun özünde yer alabilir. Büyük düşünmeye, hayata güvenmeye ve coşkunla başkalarını yükseltmeye eğilimlisin.",
+   "Şans sanki seni yarı yolda karşılar, cömertlik de genellikle kolay gelir. Büyümek doğal bir ritim gibi hissettirebilir.",
+   "Daha fazlasını isteme arzusu seni zaman zaman aşırıya itebilir. Neyin yeterli olduğunu öğrenmek büyük kalbini bilgeliğe dönüştürebilir."
+  ],
+  "sun-saturn": [
+   "Ciddiyet ve amaç sende harmanlanabilir; sana yaşla birlikte güçlenen, istikrarlı ve sorumlu bir öz kazandırır.",
+   "Disiplin genellikle hedeflerini destekler; bir şeyleri sabırla inşa edip zamanla saygı kazanabilirsin.",
+   "Öz şüphe ya da ağır bir görev duygusu özgüvenine yük olabilir. Bunun üzerinde çalışmak sana nadir bir iç güç kazandırabilir."
+  ],
+  "sun-uranus": [
+   "Benlik duygun özgürlük ve özgünlükle iç içe olabilir. Hiç uğraşmadan göze çarpmaya eğilimlisin.",
+   "Taze fikirler genellikle kolay gelir; kendin olmanın başkalarına da ilham veren yollarını bulabilirsin.",
+   "Özgürlük açlığı istikrarla çatışıp ani yön değişiklikleri getirebilir. Benimsendiğinde seni gerçek bir yenilikçi yapabilir."
+  ],
+  "sun-neptune": [
+   "Hayal gücü ve kimlik birbirine karışabilir; sana hayalperest, şefkatli bir doğa ve sanata ya da şefkate yatkınlık verir.",
+   "Sezgi seni genellikle nazikçe yönlendirir; anlamı yaratıcılıkta, müzikte ya da başkalarına yardım etmekte bulabilirsin.",
+   "Benlik duygun zaman zaman bulanık gelebilir, başkaları da sana kendi beklentilerini yansıtabilir. Net sınırlar bunu derin bir empatiye dönüştürebilir."
+  ],
+  "sun-pluto": [
+   "Yoğunluk kim olduğunun kalbinde olabilir. Derine inmeye eğilimlisin ve kendini birden fazla kez yeniden yaratabilirsin.",
+   "İçsel güç genellikle hedeflerini destekler; sana dayanıklılık ve gerçek bir dönüşüm yeteneği verir.",
+   "Güç mücadeleleri, içinde ya da başkalarıyla, yolunu şekillendirebilir. Onlarla yüzleşmek sana dikkat çekici bir dayanıklılık kazandırabilir."
+  ],
+  "sun-asc": [
+   "İnsanların gördüğü genellikle tam olarak sensin. Parlak, doğrudan ve kendinden emin biri gibi görünebilirsin.",
+   "İç dünyan ve dış tarzın genellikle iyi örtüşür; ilk izlenimlerin samimi ve doğal hissettirebilir.",
+   "Nasıl göründüğün içinde hissettiğinden farklı olabilir. Bu boşluğu kapatmak, başkalarının yanında daha bütünüyle kendin olmanı sağlayabilir."
+  ],
+  "sun-mc": [
+   "Amacın ve toplum önündeki yolun sıkı sıkıya bağlı olabilir. Kim olduğunu gösteren bir iş istemeye eğilimlisin.",
+   "Kariyer ve kimlik genellikle birbirini destekler; sadece kendin olduğunda takdir gelebilir.",
+   "Kişisel hedefler ve toplumun beklentileri zaman zaman ayrışabilir. Kendi başarı tanımını bulmak asıl ödül olabilir."
+  ],
+  "moon-mercury": [
+   "Duygular ve düşünceler birlikte akabilir; duygular hakkında rahatça konuşmaya ve şeyleri nasıl hissettirdikleriyle hatırlamaya eğilimlisin.",
+   "Kalp ve akıl genellikle iş birliği yapar; sana sıcak ve sezgisel bir iletişim tarzı verir.",
+   "Mantık ve duygu içinde tartışabilir. İkisine de söz hakkı tanımak seni hem düşünceli hem bilge yapabilir."
+  ],
+  "moon-venus": [
+   "Şefkat sana doğal gelebilir. Sevgiye, güzelliğe ve yumuşak, hoş bir eve ihtiyaç duymaya eğilimlisin.",
+   "Rahatlık ve sevgi genellikle birlikte akar; sana yakın olmak kolaydır ve başkalarını çabucak hoş karşılanmış hissettirebilirsin.",
+   "Seni yatıştıran ile arzuladığın her zaman uyuşmayabilir. Bunu çözmek sana duygusal olgunluk kazandırabilir."
+  ],
+  "moon-mars": [
+   "Duygular hızla eyleme dönüşebilir. Tutkulu, koruyucu ve tepki vermekte hızlı olmaya eğilimlisin.",
+   "Duygu ve enerji genellikle birlikte çalışır; hissettiğine göre davranma cesaretini verir.",
+   "İhtiyaçlar karşılanmadığında güçlü duygular hayal kırıklığına dönüşüp alevlenebilir. Pratikle bu ateş dürüst ve cesur bir özene dönüşebilir."
+  ],
+  "moon-jupiter": [
+   "Büyük, cömert bir kalp armağanlarından biri olabilir. Umutlu hissetmeye ve başkalarına gönülden özen göstermeye eğilimlisin.",
+   "Duygusal iyimserlik genellikle kolay gelir; aksiliklerden zarafetle toparlanabilirsin.",
+   "Duygular anın gerektirdiğinden büyük kabarabilir. Ölçülü olmayı öğrenmek sıcaklığını kalıcı bir desteğe dönüştürebilir."
+  ],
+  "moon-saturn": [
+   "Duyguların ciddi ve özenle korunuyor olabilir. Sevgini sadakatle ve güvenilir bir özenle göstermeye eğilimlisin.",
+   "Duygusal istikrar genellikle zamanla gelir; başkaları için sakin ve güvenilir bir varlık olabilirsin.",
+   "Duygularını dizginlemeyi erken öğrenmiş olabilirsin. O korumayı biraz gevşetmek derin ve kalıcı bir gücü ortaya çıkarabilir."
+  ],
+  "moon-uranus": [
+   "Duyguların canlı ve öngörülemez olabilir. Yakın bağlarda bile özgürlüğe ve alana ihtiyaç duymaya eğilimlisin.",
+   "Duygusal bağımsızlık genellikle doğal gelir; değişimi şaşırtıcı bir sakinlikle karşılayabilirsin.",
+   "Ani ruh hâli değişimleri seni de başkalarını da şaşırtabilir. Özgürlüğe yer açmak bunu duygusal bir özgünlüğe dönüştürebilir."
+  ],
+  "moon-neptune": [
+   "Hassasiyetin çok derinlere uzanabilir. Ortamdaki havayı emmeye, canlı rüyalar görmeye ve başkalarının hissettiğini hissetmeye eğilimlisin.",
+   "Sezgi ve şefkat genellikle birlikte akar; insanları kelimelere gerek duymadan teselli edebilirsin.",
+   "Duygular zaman zaman bulanıklaşabilir ya da bunaltıcı gelebilir. Dinlenmek ve net sınırlar bunu derin bir empatiye dönüştürebilir."
+  ],
+  "moon-pluto": [
+   "Duyguların yoğun ve mahrem olabilir. Derin bağlar kurmaya ve yüzeyin altındakini sezmeye eğilimlisin.",
+   "Duygusal derinlik genellikle bir güçtür; sana içgörü ve kendini iyileştirip yenileme yeteneği verir.",
+   "Güçlü duygular ve kontrol ihtiyacı çatışabilir. Bırakmayı öğrenmek sana güçlü bir duygusal özgürlük getirebilir."
+  ],
+  "moon-asc": [
+   "Duyguların açıkça yüzüne yansıyabilir. İnsanlar seni genellikle şefkatli, hassas ve kolay yaklaşılır biri olarak görür.",
+   "Sıcaklığın genellikle kendiliğinden hissedilir; başkaları yanında çabucak kendini evinde gibi hissedebilir.",
+   "Hissettiğin ile göründüğün tam örtüşmeyebilir. Gerçek ruh hâlinin görünmesine izin vermek daha yakın bağlar getirebilir."
+  ],
+  "moon-mc": [
+   "Yuva ve kariyer sıkı sıkıya bağlı olabilir. Besleyici ya da duygusal olarak anlamlı gelen bir iş istemeye eğilimlisin.",
+   "Kollayıcı içgüdülerin genellikle toplum önündeki hayatını destekler; insanlara nasıl özen gösterdiğinle takdir görebilirsin.",
+   "Ailenin ihtiyaçları ile hırsların birbirine ters çekebilir. Bunları dengelemek sana kökleri sağlam, kendine özgü bir başarı verebilir."
+  ],
+  "mercury-venus": [
+   "Sözlerin çekicilik ve zarafet taşıyabilir. Nazik konuşmaya ve güzel fikirlerden, sanattan ve dilden keyif almaya eğilimlisin.",
+   "İncelik genellikle kolay gelir; çatışmaları yumuşatabilir ve şeyleri insanların duymaktan hoşlanacağı biçimde söyleyebilirsin.",
+   "Dürüstlük ve hoşa gitme isteği birbirini çekiştirebilir. Nazik ama net sözler bulmak senin armağanın olabilir."
+  ],
+  "mercury-mars": [
+   "Zihnin hızlı ve keskin olabilir. Doğrudan konuşmaya ve hararetli bir tartışmadan keyif almaya eğilimlisin.",
+   "Düşünce ve eylem genellikle birlikte çalışır; hızlı karar verip işi enerjiyle sonuna kadar götürebilirsin.",
+   "Sözler niyet ettiğinden daha keskin çıkabilir. Bir an durmak, çabuk parlamayı ikna edici bir güce dönüştürebilir."
+  ],
+  "mercury-jupiter": [
+   "Düşüncelerin geniş ve umut dolu olabilir. Büyük fikirleri, öğrenmeyi ve bildiklerini paylaşmayı sevmeye eğilimlisin.",
+   "Öğrenmek genellikle kolay gelir; doğuştan bir öğretmen, hikâye anlatıcısı ya da rehber olabilirsin.",
+   "Büyük fikirler zaman zaman ayrıntıların önüne geçebilir. İnce noktaları kontrol etmek vizyonunu sağlam bir yargıya dönüştürebilir."
+  ],
+  "mercury-saturn": [
+   "Zihnin dikkatli ve düzenli olabilir. Şeyleri enine boyuna düşünmeye ve ağırlıkla konuşmaya eğilimlisin.",
+   "Odak ve sabır genellikle düşünceni destekler; karmaşık konularda zamanla ustalaşabilirsin.",
+   "Öz şüphe sözlerini yavaşlatabilir ya da seni fazla temkinli yapabilir. Zihnine güvenmek bunu gerçek bir otoriteye dönüştürebilir."
+  ],
+  "mercury-uranus": [
+   "Düşüncelerin özgün ve şimşek hızında olabilir. Başkalarının kaçırdığı ani içgörülere sahip olmaya eğilimlisin.",
+   "Yaratıcı fikirler genellikle serbestçe akar; yeni kavramları insanların çabucak kavrayacağı biçimde anlatabilirsin.",
+   "Huzursuz düşünceler başkalarının önüne geçebilir ya da geleneklerle çatışabilir. Sabır bunu parlaklığa dönüştürebilir."
+  ],
+  "mercury-neptune": [
+   "Zihnin imgeler ve duygularla düşünebilir. Hayal gücü kuvvetli, şiirsel ve sezgisel olmaya eğilimlisin.",
+   "Hayal gücü ve kelimeler genellikle birlikte çalışır; sana hikâyelere, müziğe ya da nazik bir ikna gücüne yatkınlık verir.",
+   "Ayrıntılar zaman zaman kaçabilir ya da anlamlar bulanıklaşabilir. Şeyleri yazıya dökmek zengin hayal gücünün parlamasına yardım edebilir."
+  ],
+  "mercury-pluto": [
+   "Zihnin sorgulayıcı ve yoğun olabilir. Yüzeyin altındaki hakikati bulana kadar kazmaya eğilimlisin.",
+   "İçgörü genellikle doğal gelir; araştırmada, stratejide ya da insanları anlamada yetenekli olabilirsin.",
+   "Düşünceler katılaşabilir ya da sözler fazla sert olabilir. Açık kalmak bu derinliği güçlü bir ikna gücüne dönüştürebilir."
+  ],
+  "mercury-asc": [
+   "Meraklı, konuşkan ve hızlı biri gibi görünebilirsin. Sohbet genellikle dünyayla tanışma biçimindir.",
+   "Fikirlerin ve duruşun genellikle uyumludur; insanlar seninle kolayca konuşabilir ve seni çabucak anlayabilir.",
+   "Düşündüklerin ile nasıl göründüğün birbirinden kopuk görünebilir. Kendi sesini bulmak bu boşluğu kapatabilir."
+  ],
+  "mercury-mc": [
+   "İletişim kariyerinin merkezinde olabilir. Kelimelerle, fikirlerle ya da öğretmekle ilgili işlere çekilmeye eğilimlisin.",
+   "Fikirlerin genellikle toplum önündeki yolunu destekler; net düşüncenle tanınabilirsin.",
+   "Görüşlerin ile mesleki rolün zaman zaman çatışabilir. Bilgece söz almak kariyerinde bir güce dönüşebilir."
+  ],
+  "venus-mars": [
+   "Arzu ve sevgi sıcak, manyetik tek bir güçte birleşebilir. Tutkuyla ve açıklıkla sevmeye eğilimlisin.",
+   "Aşk ve azim genellikle birlikte çalışır; sevdiğin şeyin peşinden hem zarafetle hem enerjiyle gidebilirsin.",
+   "Yakınlık isteği ile bağımsızlık isteği birbirine ters çekebilir. Bunları dengelemek canlı ve dürüst bir sevgi getirebilir."
+  ],
+  "venus-jupiter": [
+   "Cömertlik ve çekicilik sende bir araya gelebilir. Keyiften, güzellikten ve güzel şeyleri paylaşmaktan hoşlanmaya eğilimlisin.",
+   "Dostlukta ve aşkta şans genellikle kolay gelir; gittiğin her yere neşe götürebilirsin.",
+   "Kendini şımartma sevgisi bazen akıllıca olanın önüne geçebilir. Denge bulmak cömertliğini kalıcı bir bolluğa dönüştürebilir."
+  ],
+  "venus-saturn": [
+   "Sevgi sana ciddi ve kalıcı gelebilir. Geçici romantizm yerine sadakate ve bağlılığa değer vermeye eğilimlisin.",
+   "Aşkta sabır genellikle karşılığını verir; ilişkiler zamanla güçlenip daha doyurucu hâle gelebilir.",
+   "Reddedilme korkusu ya da yetersizlik hissi seni aşkta geri tutabilir. Bunun üzerinde çalışmak derin ve olgun bağlar kurabilir."
+  ],
+  "venus-uranus": [
+   "Aşkta ve güzellikte zevkin alışılmadık ve heyecan verici olabilir. Yakınlık içinde bile özgürlüğe ihtiyaç duymaya eğilimlisin.",
+   "Sıra dışı zevklerin genellikle lehine çalışır; ilginç ve özgün insanları kendine çekebilirsin.",
+   "Yakınlık ve özgürlük birbirini çekiştirip aşkı öngörülemez hissettirebilir. Dürüstçe tanınan alan bağları canlı tutabilir."
+  ],
+  "venus-neptune": [
+   "Aşk hayalperest ve idealist gelebilir. Şefkatle ve güçlü bir sanat duygusuyla sevmeye eğilimlisin.",
+   "Hayal gücü ve sevgi genellikle birlikte akar; sana sanata, müziğe ya da şefkatli bir özene yatkınlık verir.",
+   "Başkalarını idealleştirmek zaman zaman hayal kırıklığı getirebilir. İnsanları net görmek bunu gerçek bir bağlılığa dönüştürebilir."
+  ],
+  "venus-pluto": [
+   "Aşk senin için yoğun ve ya hep ya hiç olabilir. Derin, dönüştürücü bağlar kurmaya eğilimlisin.",
+   "Aşktaki derinlik genellikle bir güçtür; ilişkileri dürüstlükle yenileyebilirsin.",
+   "Yakın bağlarda kıskançlık ya da kaybetme korkusu kıpırdanabilir. Bununla açıkça yüzleşmek sevgini çok dayanıklı kılabilir."
+  ],
+  "venus-asc": [
+   "Çekici ve yanında olması keyifli biri gibi görünebilirsin. İnsanlar sana genellikle çabucak ısınır.",
+   "Zarafet genellikle kendini sunuşuna yansır; stil konusunda doğal bir gözün olabilir.",
+   "Başkalarını memnun etmek ile kendin olmak yarışabilir. Doğru hissettireni seçmek çekiciliğini daha da gerçek kılabilir."
+  ],
+  "venus-mc": [
+   "Güzellik, uyum ya da insan ilişkilerindeki becerin kariyerini şekillendirebilir. Toplum önünde genellikle sevilirsin.",
+   "Diplomasi genellikle kariyerine yardım eder; yaratıcı, sosyal ya da şefkat odaklı alanlarda başarılı olabilirsin.",
+   "Kişisel keyifler ve toplumsal görevler birbirinden ayrışabilir. Sevdiğin bir işi bulmak ikisini bir araya getirebilir."
+  ],
+  "mars-jupiter": [
+   "Enerji ve iyimserlik büyük bir coşkuda birleşebilir. Büyük hedeflerin peşinden özgüvenle gitmeye eğilimlisin.",
+   "Eylem ve fırsat genellikle aynı hizaya gelir; çabaların büyümeye ve başarıya götürebilir.",
+   "Büyük enerji aşırı özgüvene ya da işleri abartmaya yol açabilir. Temponu ayarlamak azmini kalıcı başarılara dönüştürebilir."
+  ],
+  "mars-saturn": [
+   "Azim ve disiplin istikrarlı, kararlı bir çabada kaynaşabilir. Sıkı çalışmaya ve dayanmaya eğilimlisin.",
+   "Sabır ve enerji genellikle birbirini destekler; sebat ve dikkatli planlamayla başarabilirsin.",
+   "Başlayıp durmak zaman zaman seni bezdirebilir. Sabırlı çaba öğrenmek gücünü neredeyse sarsılmaz kılabilir."
+  ],
+  "mars-uranus": [
+   "Enerjin ani, elektrikli patlamalar hâlinde gelebilir. Cesurca ve bağımsızca harekete geçmeye eğilimlisin.",
+   "Cesaret ve özgünlük genellikle birlikte çalışır; yeni yollar denemekte hızlı olabilirsin.",
+   "Dürtüsellik huzursuzluğa ya da başkaldırıya yol açabilir. Bunu bir amaca yönlendirmek seni cesur bir öncü yapabilir."
+  ],
+  "mars-neptune": [
+   "Azmine idealler ve sezgi yön verebilir. Bir amaç ya da bir hayal için harekete geçmeye eğilimlisin.",
+   "İlham genellikle eylemlerini besler; sanat, iyilik ya da bir vizyon için yorulmadan çalışabilirsin.",
+   "Net bir hedef olmadığında enerji dağılabilir ya da motivasyon sönebilir. Anlamlı bir amaç bunu sessiz bir güce dönüştürebilir."
+  ],
+  "mars-pluto": [
+   "İraden yoğun ve odaklı olabilir. Hedeflerinin peşinden büyük bir kararlılıkla gitmeye eğilimlisin.",
+   "Güç ve dayanıklılık genellikle bir araya gelir; sana engelleri aşma kudreti verir.",
+   "Güçlü bir irade kontrole ya da çatışmaya taşabilir. İyi yönlendirildiğinde olağanüstü bir dayanıklılığa dönüşebilir."
+  ],
+  "mars-asc": [
+   "Enerjik, cesur ve doğrudan biri gibi görünebilirsin. İnsanlar azmini genellikle hemen fark eder.",
+   "Özgüven genellikle kendiliğinden görünür; cesaretle öncülük edip işleri harekete geçirebilirsin.",
+   "Enerjin ile dış tarzın çatışabilir, bu yüzden niyet ettiğinden daha sert görünebilirsin. Farkındalık bunu bir güce dönüştürebilir."
+  ],
+  "mars-mc": [
+   "Hırs kariyerini güçlü biçimde yönlendirebilir. Liderlik etmek ve iz bırakmak istemeye eğilimlisin.",
+   "Enerji genellikle hedeflerini destekler; çaba ve inisiyatifle ilerleyebilirsin.",
+   "Azmin yöneticilerden ya da kurallardan direnç görebilir. Savaşlarını seçmek bunu liderliğe dönüştürebilir."
+  ],
+  "jupiter-saturn": [
+   "Umut ve temkin pratik bir bilgelikte harmanlanabilir. İstikrarla büyümeye ve uzun vadeli plan yapmaya eğilimlisin.",
+   "Vizyon ve yapı genellikle birlikte çalışır; büyük fikirleri sağlam sonuçlara dönüştürebilirsin.",
+   "İyimserlik ve temkin birbirine ters çekebilir. Ne zaman açılıp ne zaman bekleyeceğini öğrenmek sağlam bir muhakeme getirebilir."
+  ],
+  "jupiter-uranus": [
+   "Karşına beklenmedik fırsatlar çıkabilir. Özgürlüğün, büyümenin ve heyecan verici yeni fikirlerin peşine düşmeye eğilimlisin.",
+   "Şans ve özgünlük genellikle birleşir; başarıyı yenilikçilik sayesinde bulabilirsin.",
+   "Huzursuz umutlar ani plan değişikliklerine yol açabilir. Onları yere bağlamak atılımları gerçek bir ilerlemeye dönüştürebilir."
+  ],
+  "jupiter-neptune": [
+   "İnanç ve hayal gücü güçlü bir manevi ya da yaratıcı damarda birleşebilir. Hayatın iyi yanını görmeye eğilimlisin.",
+   "Şefkat ve vizyon genellikle birlikte akar; anlamı sanatta, ideallerde ya da hizmette bulabilirsin.",
+   "Hayaller gerçekliğin izin verdiğinden büyük olabilir. Ayakların yere basması idealizmini gerçek bir ilhama dönüştürebilir."
+  ],
+  "jupiter-pluto": [
+   "Büyüme ve etki arzusu sende güçlü olabilir. Anlamlı bir etki bırakmayı hedeflemeye eğilimlisin.",
+   "Güç ve fırsat genellikle aynı hizaya gelir; odak ve inançla çok şey başarabilirsin.",
+   "Hırs aşırılığa ya da güç mücadelelerine itebilir. Özenle kullanıldığında seni iyilik için bir güce dönüştürebilir."
+  ],
+  "jupiter-asc": [
+   "Sıcak, açık ve iyimser biri gibi görünebilirsin. İnsanlar seni genellikle cömert ve moral verici bulur.",
+   "Güler yüzün genellikle kendiliğinden görünür; fırsatlar insanlarla tanışma biçimin sayesinde gelebilir.",
+   "Büyük fikirler seni olduğundan büyük ya da fazla söz veren biri gibi gösterebilir. Sözlerini eylemle desteklemek gerçek bir güven kurar."
+  ],
+  "jupiter-mc": [
+   "Büyüme ve şans kariyerine bağlı olabilir. Yüksek hedeflemeye eğilimlisin ve toplum önündeki hayatta başarı bulabilirsin.",
+   "Fırsatlar genellikle yolunu destekler; iyimserlik ve iyi niyetle yükselebilirsin.",
+   "Hırs zaman zaman pratik sınırların önüne geçebilir. Hedefleri gerçekçi tutmak umudu kalıcı başarılara dönüştürebilir."
+  ],
+  "saturn-uranus": [
+   "Gelenek ve değişim sende harmanlanabilir. Yeni şeyleri sağlam bir zemin üzerine kurmaya eğilimlisin.",
+   "Yapı ve yenilik genellikle birbirini destekler; taze fikirlere pratik bir biçim verebilirsin.",
+   "Eski ile yeni arasındaki çekişme güçlü hissedilebilir. İkisini dengelemek seni bilge bir yenilikçi yapabilir."
+  ],
+  "saturn-neptune": [
+   "Hayaller ve disiplin bir araya gelebilir. İdealleri gerçeğe dönüştürmek için sabırla çalışmaya eğilimlisin.",
+   "Hayal gücü ve yapı genellikle iş birliği yapar; yaratıcı ya da manevi hedeflere pratik bir biçim verebilirsin.",
+   "Gerçeklik ve hayaller çatışıp şüphe anları getirebilir. Bunların üzerinde çalışmak sana ayakları yere basan bir inanç kazandırabilir."
+  ],
+  "saturn-pluto": [
+   "Dayanıklılık ve derinlik büyük bir iç güçte kaynaşabilir. Zor şeylerle kararlılıkla başa çıkmaya eğilimlisin.",
+   "Disiplin ve güç genellikle birbirini destekler; gerçekten kalıcı şeyler inşa edebilirsin.",
+   "Baskı ve kontrol zaman zaman üzerine çökebilir. Onlarla yüzleşmek sana olağanüstü bir dayanıklılık kazandırabilir."
+  ],
+  "saturn-asc": [
+   "Ciddi, güvenilir ve olgun biri gibi görünebilirsin. İnsanlar genellikle istikrarına güvenir.",
+   "Sorumluluk genellikle tavrına yansır; sakin güvenilirliğinle saygı kazanabilirsin.",
+   "Mesafeli duruşun ilk başta seni soğuk ya da temkinli gösterebilir. Sıcaklığının görünmesine izin vermek sessiz gücünü ortaya çıkarabilir."
+  ],
+  "saturn-mc": [
+   "Kariyer senin için derinden önemli olabilir. İstikrarla yükselmeye ve toplum önündeki rolünü ciddiye almaya eğilimlisin.",
+   "Kariyerinde sıkı çalışma genellikle karşılığını verir; zamanla sağlam bir itibar kurabilirsin.",
+   "Baskılar ya da aksilikler hırslarını sınayabilir. Sebat bunları hak edilmiş bir otoriteye dönüştürebilir."
+  ],
+  "uranus-neptune": [
+   "Bir kuşağın özgürlüğe ve yüce ideallere duyduğu özlemi paylaşabilir, vizyonu bir şeyleri değiştirme isteğiyle harmanlayabilirsin.",
+   "Sezgi ve özgünlük genellikle birlikte çalışır; ileriye giden yeni yolları başkalarından önce sezebilirsin.",
+   "İdealler ve değişim dürtüsü farklı yönlere çekebilir. Kendi yolunu bulmak seni sessiz bir vizyoner yapabilir."
+  ],
+  "uranus-pluto": [
+   "Kuşağından pek çok kişiyle paylaştığın, derin değişime yönelik güçlü bir dürtü taşıyabilirsin.",
+   "Değişim ve yenilenme genellikle kolay gelir; dünya değiştiğinde iyi uyum sağlayabilirsin.",
+   "Eski kalıpları kırmaya yönelik huzursuz bir dürtü içinde kıpırdanabilir. İyi yönlendirildiğinde seni bir yenilenme gücüne dönüştürebilir."
+  ],
+  "uranus-asc": [
+   "Alışılmadık, bağımsız ve tahmin edilmesi zor biri gibi görünebilirsin. İnsanlar seni genellikle hatırlar.",
+   "Özgünlüğün genellikle kendiliğinden görünür; başkaları taze varoluş biçimine hayran olabilir.",
+   "Özgürlük ihtiyacın başkalarının seni öngörülemez görmesine yol açabilir. Benzersizliğini sahiplenmek bunu karizmaya dönüştürebilir."
+  ],
+  "uranus-mc": [
+   "Kariyerin alışılmadık dönemeçlerden geçebilir. Özgür ve yenilikçi hissettiren bir iş istemeye eğilimlisin.",
+   "Özgün fikirler genellikle kariyerine yardım eder; değişimi ödüllendiren alanlarda gelişebilirsin.",
+   "Ani yön değişiklikleri yolunu sarsabilir. Onları kucaklamak seni gerçekten özgün bir kariyere götürebilir."
+  ],
+  "neptune-pluto": [
+   "Bir kuşağın anlam ve yenilenmeye duyduğu, gündelik hayatın altında sessizce hissedilen derin özlemi paylaşabilirsin.",
+   "Manevi derinlik ve içsel değişim genellikle birbirini destekler; hayatın gizli akıntılarını sezebilirsin.",
+   "Derin, görünmez kuvvetler anlamla ilgili sorular uyandırabilir. Onları keşfetmek zengin bir içsel kavrayış getirebilir."
+  ],
+  "neptune-asc": [
+   "Nazik, hayalperest ve tanımlaması zor biri gibi görünebilirsin. İnsanlar hassasiyetini genellikle sezer.",
+   "Şefkat genellikle varlığına yansır; başkaları seni yatıştırıcı ve ilham verici bulabilir.",
+   "Başkaları sende görmeyi umduklarını görebilir. Net sınırlar gerçek benliğinin parlamasına yardım edebilir."
+  ],
+  "neptune-mc": [
+   "Kariyerin bir hayalin ya da bir çağrının peşinden gidebilir. Sanata, şifaya ya da hizmete çekilmeye eğilimlisin.",
+   "Hayal gücü genellikle toplum önündeki yolunu destekler; yaratıcı ya da şefkat odaklı işlerde başarılı olabilirsin.",
+   "Yönün zaman zaman belirsiz gelebilir. Anlamlı bir vizyonu izlemek kafa karışıklığını bir amaca dönüştürebilir."
+  ],
+  "pluto-asc": [
+   "Yoğun ve manyetik biri gibi görünebilirsin. İnsanlar sende genellikle gizli derinlikler sezer.",
+   "Sessiz bir güç genellikle varlığına yansır; hiç uğraşmadan başkalarını etkileyebilirsin.",
+   "Yoğunluğun başkalarına kapalı ya da bunaltıcı gelebilir. Açıklık bunu etkileyici bir güce dönüştürebilir."
+  ],
+  "pluto-mc": [
+   "Kariyerin güç, etki ya da derin değişimle ilgili olabilir. Gerçekten önemli olan bir iş istemeye eğilimlisin.",
+   "Azim ve içgörü genellikle yolunu destekler; çalıştığın alanları dönüştürebilirsin.",
+   "Güç dinamikleri toplum önündeki hayatını şekillendirebilir. Onlarla dürüstçe yüzleşmek seni güçlü ve güvenilir bir lider yapabilir."
+  ],
+  "asc-mc": [
+   "Nasıl göründüğün ile nereye gittiğin sıkı sıkıya bağlı olabilir. Kendini bir amaçla ortaya koymaya eğilimlisin.",
+   "Kişisel tarzın genellikle hedeflerini destekler; insanlar nereye gittiğini kolayca görebilir.",
+   "Tavrın ve hırsların her zaman örtüşmeyebilir. Onları aynı hizaya getirmek yolunu daha çok sana ait hissettirebilir."
+  ]
+ }
+}
