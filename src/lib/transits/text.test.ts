@@ -5,7 +5,7 @@ import { TRANSIT_BODIES, transitSpans, type NatalTarget } from '$lib/astro/trans
 import type { AspectType } from '$lib/astro/types';
 import { LOCALES, loadMessages } from '$lib/i18n';
 import en from '$lib/i18n/messages/en';
-import { dayMonthYear, fullDate, meaningLine, relativeDay, spanKey, spanLine, transitName } from './text';
+import { dayMonth, dayMonthYear, fullDate, meaningLine, relativeDay, spanKey, spanLine, transitName } from './text';
 
 const ASPECTS: AspectType[] = ['conjunction', 'sextile', 'square', 'trine', 'opposition'];
 const TARGETS: NatalTarget[] = ['sun', 'moon', 'mercury', 'venus', 'mars', 'jupiter', 'saturn', 'asc', 'mc'];
@@ -56,6 +56,14 @@ describe('one time zone for every date on screen', () => {
 			expect(fullDate('en', d)).toContain(` ${day} `);
 			expect(dayMonthYear('en', d).startsWith(`${day} `)).toBe(true);
 		}
+	});
+});
+
+describe('exact days', () => {
+	it('write the month in full, never a cut abbreviation', () => {
+		const d = new Date(2026, 1, 23, 12);
+		expect(dayMonth('ru', d)).toBe('23 февраля');
+		expect(dayMonth('en', d)).toBe('23 February');
 	});
 });
 

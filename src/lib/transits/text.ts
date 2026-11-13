@@ -23,8 +23,8 @@ const fmt = (locale: Locale, o: Intl.DateTimeFormatOptions) => new Intl.DateTime
 /** "Friday, 13 November 2026", in the visitor's own time zone. */
 export const fullDate = (locale: Locale, d: Date) =>
 	new Intl.DateTimeFormat(LOCALE_INFO[locale].intl, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(d);
-/** "20 May". */
-export const dayMonth = (locale: Locale, d: Date) => fmt(locale, { day: 'numeric', month: 'short' }).format(d).replace(/\.$/, '');
+/** "20 May", "23 февраля": the month in full, so no language shows a cut abbreviation. */
+export const dayMonth = (locale: Locale, d: Date) => fmt(locale, { day: 'numeric', month: 'long' }).format(d);
 /** "May 2027". */
 export const monthYear = (locale: Locale, d: Date) => fmt(locale, { month: 'short', year: 'numeric' }).format(d);
 /** "21 October 2027". */
