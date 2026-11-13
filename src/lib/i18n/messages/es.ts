@@ -219,8 +219,9 @@ const es: Messages = {
 		calculating: 'calculando…',
 		counts: (points: number, aspects: number) =>
 			`${points} ${points === 1 ? 'punto' : 'puntos'} · ${aspects} ${aspects === 1 ? 'aspecto' : 'aspectos'}`,
-		hint: 'Toca el nombre de un planeta para ver su significado.',
+		hint: 'Toca el nombre de un planeta o un aspecto para leer un breve significado.',
 		inSign: (body: string, sign: string) => `${body} en ${sign}`,
+		house: (n: number) => `Casa ${n}`,
 		aspectTitle: (aspect: string, orb: string, applying: boolean) =>
 			`${aspect}, orbe ${orb}°, ${applying ? 'en aplicación' : 'en separación'}`,
 		applyingShort: 'a',

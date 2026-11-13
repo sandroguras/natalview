@@ -222,8 +222,9 @@ const ru: Messages = {
 		calculating: 'считаем…',
 		counts: (points: number, aspects: number) =>
 			`${points} ${forms(points, { one: 'точка', few: 'точки', many: 'точек', other: 'точки' })} · ${aspects} ${forms(aspects, { one: 'аспект', few: 'аспекта', many: 'аспектов', other: 'аспекта' })}`,
-		hint: 'Нажми на название планеты, чтобы прочитать короткое пояснение.',
+		hint: 'Нажми на название планеты или на аспект, чтобы прочитать короткое пояснение.',
 		inSign,
+		house: (n: number) => `${n}-й дом`,
 		aspectTitle: (aspect: string, orb: string, applying: boolean) => `${aspect}, орбис ${orb}°, ${applying ? 'сходится' : 'расходится'}`,
 		applyingShort: 'с',
 		separatingShort: 'р',

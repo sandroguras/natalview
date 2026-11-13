@@ -233,8 +233,9 @@ const uk: Messages = {
 		calculating: 'рахуємо…',
 		counts: (points: number, aspects: number) =>
 			`${points} ${forms(points, { one: 'точка', few: 'точки', many: 'точок', other: 'точки' })} · ${aspects} ${forms(aspects, { one: 'аспект', few: 'аспекти', many: 'аспектів', other: 'аспекту' })}`,
-		hint: 'Торкнися назви планети, щоб прочитати коротке пояснення.',
+		hint: 'Натисни на назву планети або на аспект, щоб прочитати коротке пояснення.',
 		inSign,
+		house: (n: number) => `${n}-й дім`,
 		aspectTitle: (aspect: string, orb: string, applying: boolean) => `${aspect}, орбіс ${orb}°, ${applying ? 'сходиться' : 'розходиться'}`,
 		applyingShort: 'с',
 		separatingShort: 'р',

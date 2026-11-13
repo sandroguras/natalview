@@ -207,8 +207,9 @@ const tr: Messages = {
 	table: {
 		calculating: 'hesaplanıyor…',
 		counts: (points: number, aspects: number) => `${points} nokta · ${aspects} açı`,
-		hint: 'Kısa anlamını görmek için bir gezegenin adına dokun.',
+		hint: 'Kısa bir açıklama için bir gezegenin adına ya da bir açıya dokun.',
 		inSign: (body: string, sign: string) => `${body} ${sign} burcunda`,
+		house: (n: number) => `${n}. ev`,
 		aspectTitle: (aspect: string, orb: string, applying: boolean) => `${aspect}, orb ${orb}°, ${applying ? 'yaklaşan' : 'ayrılan'}`,
 		applyingShort: 'y',
 		separatingShort: 'a',

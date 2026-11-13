@@ -1,6 +1,7 @@
 // Every language must have every text, none left in English, in the same shape as English.
 import { describe, expect, it } from 'vitest';
 import { loadTexts } from '$lib/content/placements';
+import { loadMeanings } from '$lib/content/meanings';
 import en from './messages/en';
 import { LOCALES, loadMessages } from './index';
 
@@ -70,6 +71,23 @@ describe.each(READY)('%s', (locale) => {
 		for (const [body, list] of Object.entries(texts.signs)) {
 			expect(list, body).toHaveLength(12);
 			for (const t of list!) expect(t.trim(), body).not.toBe('');
+		}
+	});
+
+	it('has every house and aspect text, in its own words', async () => {
+		const texts = await loadMeanings(locale);
+		const en = await loadMeanings('en');
+		const shape = (t: typeof en) => ({
+			houses: Object.fromEntries(Object.entries(t.houses).map(([k, v]) => [k, v!.length])),
+			aspectTypes: Object.keys(t.aspectTypes).sort(),
+			pairs: Object.fromEntries(Object.entries(t.pairs).map(([k, v]) => [k, v.length]))
+		});
+		expect(shape(texts)).toEqual(shape(en));
+		const flat = (t: typeof en) => [...Object.values(t.houses).flat(), ...Object.values(t.aspectTypes), ...Object.values(t.pairs).flat()] as string[];
+		const english = new Set(flat(en));
+		for (const t of flat(texts)) {
+			expect(t.trim(), t).not.toBe('');
+			if (locale !== 'en') expect(english.has(t), t).toBe(false);
 		}
 	});
 

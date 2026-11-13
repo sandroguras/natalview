@@ -204,8 +204,9 @@ const ja: Messages = {
 	table: {
 		calculating: '計算中…',
 		counts: (points: number, aspects: number) => `ポイント ${points} · アスペクト ${aspects}`,
-		hint: '天体名をタップすると、短い解説が表示されます。',
+		hint: '天体名やアスペクトをタップすると、短い解説が表示されます。',
 		inSign: (body: string, sign: string) => `${sign}の${body}`,
+		house: (n: number) => `第${n}ハウス`,
 		aspectTitle: (aspect: string, orb: string, applying: boolean) => `${aspect}、オーブ ${orb}°、${applying ? 'アプライ（接近中）' : 'セパレート（分離中）'}`,
 		applyingShort: '近',
 		separatingShort: '離',
