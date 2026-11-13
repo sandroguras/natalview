@@ -1,0 +1,525 @@
+{
+ "houses": {
+  "sun": [
+   "Deine Persönlichkeit zeigt sich oft ganz direkt darin, wie du aussiehst, dich bewegst und anderen begegnest. Man bemerkt dich vielleicht, bevor du ein Wort sagst.",
+   "Geld, Besitz und das, was dir wichtig ist, sind vielleicht der Ort, an dem du dich selbst findest. Ein Selbstwert, der von innen wächst, kann dir Halt geben.",
+   "Am lebendigsten fühlst du dich vielleicht beim Reden, Schreiben, Lernen und Unterwegssein in deiner Umgebung. Geschwister und Alltagsgespräche können dich prägen.",
+   "Zuhause, Familie und deine Wurzeln stehen vielleicht im Mittelpunkt dessen, wer du bist. Ein geschützter, sicherer Rückzugsort kann dir helfen, nach außen zu strahlen.",
+   "Kreativität, Romantik, Spiel und Kinder bringen dich vielleicht am meisten zum Leuchten. Zeit für Freude kann sich für dich unverzichtbar anfühlen, nicht wie ein Extra.",
+   "Sinn findest du vielleicht in der täglichen Arbeit, in nützlichen Abläufen und in der Pflege deines Körpers. Kleine Aufgaben, gut erledigt, können dich tief zufrieden machen.",
+   "In Partnerschaften und engen Zweierbeziehungen lernst du dich vielleicht selbst kennen. Bei dir zu bleiben, kann das Teilen leichter machen.",
+   "Gemeinsames Geld, tiefe Nähe und innerer Wandel ziehen deine Energie vielleicht an. Du wächst oft am meisten, wenn du dich verwandeln lässt.",
+   "Reisen, Studium und die großen Fragen des Glaubens sind vielleicht dein natürliches Terrain. Ein weiter Blick auf die Welt kann sich wie Zuhause anfühlen.",
+   "Beruf, Ansehen und öffentliches Leben sind vielleicht die Bereiche, in denen du am liebsten strahlst. Anerkennung kommt oft, wenn du in eine sichtbare Rolle trittst.",
+   "Freunde, Gruppen und gemeinsame Hoffnungen für die Zukunft bringen vielleicht das Beste in dir hervor. Am hellsten strahlst du womöglich, wenn du dich für eine gemeinsame Sache einsetzt.",
+   "Dein Licht leuchtet vielleicht am stärksten im Stillen, hinter den Kulissen oder für dich allein. Zeit allein kann dich stärken, und auch verborgene Arbeit zählt."
+  ],
+  "moon": [
+   "Deine Gefühle sind dir vielleicht leicht anzusehen, auch daran, wie du Menschen begegnest. Andere spüren deine Stimmung oft, sobald du den Raum betrittst.",
+   "Geborgenheit findest du vielleicht in Erspartem, vertrauten Dingen und dem, was dir wertvoll ist. Ein Gefühl von Sicherheit beruhigt dein Herz meist.",
+   "Reden, Schreiben und der alltägliche Kontakt mit Geschwistern oder Nachbarn tun dir vielleicht gut. Ein gutes Gespräch kann deine Stimmung schnell beruhigen.",
+   "Zuhause und Familie sind vielleicht dein tiefster emotionaler Anker. Ein gemütlicher, geschützter Ort, an den du gehörst, ist dir meist sehr wichtig.",
+   "Spiel, Romantik, kreative Hobbys und Kinder nähren vielleicht dein Herz. Freude und Selbstausdruck können dein Weg sein, Gefühle zu verarbeiten.",
+   "Tägliche Abläufe, Arbeit und die Sorge für deinen Körper geben deinen Stimmungen vielleicht Halt. Ein geordneter Tagesrhythmus kann dich still nähren.",
+   "In Partnerschaften und engen Zweierbeziehungen fühlst du dich vielleicht am meisten zu Hause. Wenn du lernst, dich selbst zu beruhigen, kann sich Liebe leichter anfühlen.",
+   "Bei Vertrauen, Nähe und gemeinsamen Ressourcen gehen deine Gefühle vielleicht sehr tief. Andere nah heranzulassen, kann sich riskant anfühlen und zugleich heilsam sein.",
+   "Reisen, Lernen und große Gedanken über das Leben heben vielleicht deine Stimmung. Neue Orte oder Weltanschauungen zu entdecken, kann dich innerlich befreien.",
+   "Deine Gefühle zeigen sich vielleicht in deinem Beruf und im öffentlichen Leben. Dich zieht womöglich Arbeit an, bei der du auf irgendeine Weise für Menschen sorgst.",
+   "Freunde und Gemeinschaft fühlen sich für dich vielleicht wie eine zweite Familie an. Zu einer Gruppe mit gemeinsamen Hoffnungen zu gehören, kann sehr tröstlich sein.",
+   "Deine Gefühle bleiben vielleicht eher privat, und du brauchst womöglich viel mehr Zeit für dich, als andere ahnen. Ruhe und Stille füllen deine Reserven meist wieder auf."
+  ],
+  "mercury": [
+   "Du wirkst vielleicht schnell, neugierig und gesprächig. Dein Verstand ist oft das Erste, was anderen an dir auffällt.",
+   "Praktisches Denken über Geld, Besitz und Werte liegt dir vielleicht. Reden oder Schreiben könnte zu einer Einkommensquelle werden.",
+   "Ideen, Gespräche, Schreiben und Erledigungen in der Nähe sind vielleicht dein Heimspiel. Geschwister, Nachbarn und tägliches Lernen können deinen Geist schärfen.",
+   "Vieles von deinem Denken geschieht vielleicht zu Hause oder kreist um Familie und Vergangenheit. Gespräche mit Verwandten können deine Ansichten prägen.",
+   "Spielerisches, kreatives Denken ist vielleicht deine Gabe. Spiele, Geschichten, Flirts und Zeit mit Kindern können deinen hellen, witzigen Geist hervorlocken.",
+   "Listen, Pläne und das Lösen praktischer Probleme bei der Arbeit liegen dir vielleicht. Dein Kopf ist oft beschäftigt, deshalb ist geistige Ruhe wichtig.",
+   "Im Austausch mit Partnern und engen Vertrauten denkst du vielleicht am besten. Dinge unter vier Augen durchzusprechen, kann vieles klären.",
+   "Dein Verstand fühlt sich vielleicht zu Geheimnissen, Forschung und dem Verborgenen hingezogen. Tiefe Gespräche über Vertrauen und gemeinsames Geld können wichtig sein.",
+   "Große Ideen, Reisen, Sprachen und ein Studium begeistern dich vielleicht. Du denkst oft in Sinnzusammenhängen und im großen Ganzen.",
+   "Kommunikation spielt vielleicht eine Schlüsselrolle in deinem Beruf und deinem Ansehen. Sprechen, Schreiben oder Unterrichten kann deinem Ruf helfen zu wachsen.",
+   "Gruppenchats, Netzwerke und Freunde mit klugen Ideen regen dich vielleicht an. Visionen für die Zukunft zu teilen, kann dir Energie geben.",
+   "Deine Gedanken laufen vielleicht still und intuitiv, oft unter der Oberfläche. Tagebuchschreiben oder Zeit allein kann dir helfen, deine eigene innere Stimme zu hören."
+  ],
+  "venus": [
+   "Charme und Anmut zeigen sich vielleicht in deinem Auftreten. Menschen finden dich meist zugänglich, und erste Eindrücke gelingen oft gut.",
+   "Du genießt vielleicht schöne Dinge, gutes Essen und Komfort und ziehst Ressourcen mühelos an. Dich selbst wertzuschätzen, kann der Schlüssel sein.",
+   "Freundliche Worte und eine sanfte Art zu sprechen liegen dir vielleicht. Herzliche Bande zu Geschwistern, Nachbarn oder Mitschülern können dir Freude schenken.",
+   "Ein schönes, einladendes Zuhause bedeutet dir vielleicht sehr viel. Harmonie in der Familie gibt dir meist ein Gefühl von Frieden.",
+   "Romantik, Kunst, Spaß und Kinder bereiten dir vielleicht echte Freude. Flirten und kreatives Spiel können sich wie dein Element anfühlen.",
+   "Ein angenehmer Arbeitsplatz und freundliche Kollegen sind dir vielleicht wichtig. Sanfte Routinen, die deinem Körper guttun, können sich wie Selbstliebe anfühlen.",
+   "In Partnerschaften und engen Zweierbeziehungen fließt Liebe vielleicht am leichtesten. Partner auf Augenhöhe statt Retter zu wählen, kann die Dinge harmonisch halten.",
+   "Liebe ist für dich vielleicht tief und privat, mit starken Bindungen rund um Vertrauen und gemeinsame Ressourcen. Nähe verwandelt dich oft.",
+   "Reisen, fremde Kulturen und Lernen haben für dich vielleicht etwas Romantisches. Geliebte Menschen triffst du womöglich beim Studium oder auf fernen Abenteuern.",
+   "Anmut und Diplomatie helfen dir vielleicht im Beruf und in der Öffentlichkeit. Arbeit mit Schönheit, Kunst oder Menschen könnte gut zu dir passen.",
+   "Freundschaften und Gemeinschaft sind vielleicht eine Quelle echter Zuneigung. Du bringst womöglich Wärme und Harmonie in die Gruppen, denen du dich anschließt.",
+   "Deine Zuneigung ist vielleicht privat, zart oder still verborgen. Freundlichkeit, die unbemerkt geschenkt wird, kann sich für dich zutiefst bedeutsam anfühlen."
+  ],
+  "mars": [
+   "Energie und Tatkraft zeigen sich vielleicht deutlich in deinem Auftreten. Du handelst oft zuerst und denkst danach, deshalb kann ein gutes Tempo helfen.",
+   "Du arbeitest vielleicht hart für Geld und kämpfst für das, was dir wichtig ist. Dein eigenes Geld zu verdienen, ist deinem Stolz meist wichtig.",
+   "Deine Worte sind vielleicht direkt, schnell und manchmal scharf. Lebhafte Debatten und bewegte Tage können deinem rastlosen Geist entsprechen.",
+   "Zu Hause oder in der Familie regen sich vielleicht starke Gefühle. Diese Energie in den Aufbau oder die Verschönerung deines Zuhauses zu lenken, kann helfen.",
+   "Leidenschaft fließt vielleicht in Romantik, Sport, kreative Projekte und Spaß. Du spielst oft, um zu gewinnen, und ein bisschen gesunder Wettbewerb kann dich begeistern.",
+   "Du bringst vielleicht viel Energie in die tägliche Arbeit und körperliche Routinen. Regelmäßige Bewegung kann helfen, angestaute Spannung zu lösen.",
+   "Partner wecken vielleicht dein Feuer, den Funken wie die Reibung. Wenn du lernst, Konflikte fair auszutragen, können eure Bindungen tiefer werden.",
+   "Verlangen und Willenskraft gehen bei dir vielleicht tief und sind intensiv. Mit gemeinsamem Geld oder Krisen gehst du womöglich beherzt um und wächst an tiefem Wandel.",
+   "Du kämpfst vielleicht für deine Überzeugungen und suchst Abenteuer in der Ferne oder beim Lernen. Offen für andere Sichtweisen zu bleiben, kann deine Stärke erweitern.",
+   "Ehrgeiz treibt vielleicht deinen Beruf und dein öffentliches Leben an. Du willst oft führen, und stetiger Einsatz kann dich weit bringen.",
+   "Freunde und Gruppen begeistern dich vielleicht für eine gemeinsame Sache. Du gehst womöglich voran, doch Teamarbeit kann deinen Einsatz nachhaltiger machen.",
+   "Dein Antrieb wirkt vielleicht still, hinter den Kulissen oder im Privaten. Ärger offen anzusprechen, statt ihn zurückzuhalten, kann dich erleichtern."
+  ],
+  "jupiter": [
+   "Optimismus und Großzügigkeit strahlen vielleicht von dir aus. Andere erleben dich oft als warm und lebensgroß, und Glück folgt womöglich deiner Offenheit.",
+   "Geld und Ressourcen kommen vielleicht relativ leicht zu dir, das Ausgeben allerdings auch. Großzügige Werte bereichern dein Leben meist.",
+   "Lernen, Reden und Schreiben lassen dich vielleicht wirklich wachsen. Gute Bande zu Geschwistern oder Nachbarn können dir glückliche Türen öffnen.",
+   "Ein großzügiges, fröhliches Zuhause ist vielleicht ein Segen in deinem Leben. Die Familie ist oft eine Quelle von Rückhalt und innerer Fülle.",
+   "Freude, Kreativität und Romantik kommen vielleicht reichlich zu dir. Kinder, Hobbys und Spiel können Quellen des Glücks sein.",
+   "Du wächst vielleicht durch sinnvolle Arbeit und gesunde Gewohnheiten. Anderen im Alltag zu helfen, trägt meist seinen eigenen Lohn in sich.",
+   "Partnerschaften und enge Zweierbeziehungen bringen dir vielleicht Glück und Weite. Am meisten wächst du womöglich durch Menschen, die deine Welt größer machen.",
+   "Gemeinsame Ressourcen und tiefe Bindungen bringen vielleicht unerwartete Geschenke. Weisheit findest du oft in Zeiten inneren Wandels.",
+   "Reisen, höhere Bildung und Glaube sind vielleicht die Bereiche, in denen du aufblühst. Lehren oder andere Kulturen zu entdecken, kann sich wie deine Berufung anfühlen.",
+   "Beruf und öffentliches Leben bieten dir vielleicht großzügige Chancen. Du kommst oft voran, wenn du deine Vision teilst, und Anerkennung kann folgen.",
+   "Freunde und Gruppen gehören vielleicht zu den schönsten Geschenken deines Lebens. Gemeinsame Hoffnungen für die Zukunft können Türen öffnen, mit denen du nie gerechnet hast.",
+   "In schweren Zeiten umgibt dich vielleicht ein stilles Gefühl von Schutz. Alleinsein, Besinnung und spirituelle Praxis können dich wirklich wachsen lassen."
+  ],
+  "saturn": [
+   "Du wirkst vielleicht ernst, zurückhaltend oder älter, als du bist. Selbstvertrauen wächst meist stetig und mit ihm echte Autorität.",
+   "Geld und Selbstwert fühlen sich vielleicht wie Bereiche an, an denen du hart arbeiten musst. Sorgfältiges Sparen und geduldiger Einsatz schaffen meist dauerhafte Sicherheit.",
+   "Du denkst vielleicht sorgfältig und sprichst mit Gewicht, womöglich nach frühen Zweifeln, ob man dir zuhört. Mit Übung kann daraus echtes Können werden.",
+   "Zuhause und Familie haben dir früh vielleicht viel abverlangt. Dein eigenes sicheres Fundament aufzubauen, kann ein zutiefst lohnendes Projekt sein.",
+   "Freude und Kreativität fühlen sich vielleicht wie etwas an, das du dir verdienen musst. Dir selbst das Spielen zu erlauben, kann ein stiller Schritt der Entwicklung sein.",
+   "Du nimmst tägliche Arbeit und Routinen vielleicht sehr ernst. Beständige Gewohnheiten liegen dir, doch auch Erholung gehört zu guter Arbeit.",
+   "Partnerschaften und enge Zweierbeziehungen fühlen sich vielleicht gewichtig an, und Verbindlichkeit zählt meist. Liebe wird mit der Zeit oft stärker.",
+   "Vertrauen und Nähe entstehen bei dir vielleicht langsam und behutsam. Ängsten rund um Nähe und gemeinsames Geld zu begegnen, kann tiefe Stärke aufbauen.",
+   "Deine Überzeugungen sind vielleicht hart erarbeitet, geprägt von Studium und echter Erfahrung. Deine Weisheit vertieft sich meist, wenn du Ideen am Leben prüfst.",
+   "Beruf und öffentliches Leben sind vielleicht die Bereiche, in denen du am härtesten arbeitest. Erfolg kommt oft später und hält länger, Schritt für Schritt aufgebaut.",
+   "Ein paar treue Freunde sind dir vielleicht lieber als große Gruppen. Verantwortung in einer Gemeinschaft zu übernehmen, kann dir helfen, deinen Platz zu finden.",
+   "Leise Ängste arbeiten vielleicht im Hintergrund deines Denkens. Alleinsein, Besinnung und sanfte Ehrlichkeit dir selbst gegenüber können sie in Weisheit verwandeln."
+  ],
+  "uranus": [
+   "Du wirkst vielleicht originell, ungewöhnlich oder ein wenig unberechenbar. Ganz du selbst zu sein, ohne dich zu entschuldigen, ist meist dein Stil.",
+   "Einkommen und Werte verändern sich vielleicht plötzlich oder auf ungewöhnliche Weise. Erfinderische Wege, Geld zu verdienen, und ein flexibles Verständnis von Wert können zu dir passen.",
+   "Dein Verstand springt vielleicht zu unerwarteten Ideen und neuen Blickwinkeln. Ungewöhnliche Arten zu sprechen, zu schreiben oder zu lernen können dich auszeichnen.",
+   "Dein Zuhause ist vielleicht unkonventionell oder neigt zu plötzlichen Veränderungen. Einen Ort zu schaffen, der Freiheit lässt, kann sich unverzichtbar anfühlen.",
+   "Romantik und Kreativität zeigen sich vielleicht in überraschenden, aufregenden Formen. Du liebst oft das Neue, und dein Spiel kann erfinderisch sein.",
+   "Starre Routinen fühlen sich vielleicht beengend an, und du arbeitest womöglich am besten auf deine eigene Art. Technik oder flexible Jobs können zu deinem Alltag passen.",
+   "Partner müssen dir vielleicht viel Raum lassen, oder sie bringen Überraschungen mit. Enge Bindungen, die auf Freundschaft und Freiheit beruhen, können aufblühen.",
+   "Nähe und gemeinsame Ressourcen bringen vielleicht plötzliche Wendungen und neue Einsichten. Plötzlicher Wandel kann dir zeigen, wer du wirklich bist.",
+   "Du hinterfragst vielleicht Überzeugungen und suchst die Wahrheit an ungewöhnlichen Orten. Reisen und Lernen können augenöffnende Durchbrüche anstoßen.",
+   "Dein beruflicher Weg ist vielleicht ungewöhnlich oder ändert mehr als einmal die Richtung. Arbeit, die Freiheit und Originalität erlaubt, passt meist am besten zu dir.",
+   "Deine Freunde sind vielleicht eigenwillig, vielfältig und zukunftsorientiert. Du blühst womöglich in Gruppen auf, die sich für Wandel und eine gerechtere Zukunft einsetzen.",
+   "Geistesblitze kommen vielleicht aus deiner inneren, privaten Welt. Stille Zeit kann überraschende Eingebungen an die Oberfläche steigen lassen."
+  ],
+  "neptune": [
+   "Du wirkst vielleicht sanft, verträumt oder schwer zu fassen. Andere projizieren oft etwas auf dich, daher ist Selbsterkenntnis ein Geschenk.",
+   "Geld und Besitz fühlen sich vielleicht etwas verschwommen oder fließend an. Ein klares Budget kann helfen, und du schätzt womöglich Dinge jenseits des Materiellen.",
+   "Dein Denken ist vielleicht fantasievoll, poetisch und intuitiv. Schreiben, Musik oder Kunst können Ideen eine Form geben, die Worte allein nicht fassen.",
+   "Dein Zuhause ist vielleicht ein Zufluchtsort, oder das Familienleben fühlte sich unklar an. Einen friedlichen, inspirierenden Raum zu schaffen, kann deine Seele nähren.",
+   "Romantik und Kreativität sind vielleicht voller Träume und Inspiration. Kunst, Musik oder Film können ein schönes Ventil für dein Herz sein.",
+   "Dich ziehen vielleicht fürsorgliche oder kreative Tätigkeiten im Alltag an. Sanfte Routinen und klare Grenzen können helfen, deine Energie zu schützen.",
+   "Partner und enge Zweierbeziehungen idealisierst du vielleicht. Menschen so zu sehen, wie sie wirklich sind, kann deine Liebe noch echter machen.",
+   "Tiefe Bindungen fühlen sich vielleicht fast mystisch an, und Grenzen können verschwimmen. Klarheit bei gemeinsamem Geld und Vertrauen kann dich schützen.",
+   "Glaube, Reisen und die Suche nach Sinn rufen dich vielleicht stark. Spirituelles Lernen oder ferne Orte können dich zutiefst inspirieren.",
+   "Dein öffentliches Bild wirkt vielleicht schwer greifbar, oder dein Beruf ist künstlerisch oder fürsorglich. Arbeit, die einem Traum oder Ideal dient, kann gut zu dir passen.",
+   "Freunde und Gruppen spiegeln vielleicht deine Ideale und dein Mitgefühl. Weggefährten mit Bedacht zu wählen, kann deine Träume erden.",
+   "Alleinsein, Träume und die innere Welt fühlen sich für dich vielleicht wie Zuhause an. Stille Zeit, Kunst oder Meditation können dich wirklich auftanken."
+  ],
+  "pluto": [
+   "Deine Ausstrahlung wirkt vielleicht intensiv und magnetisch, auch wenn du wenig sagst. Du erfindest dich im Leben oft mehr als einmal neu.",
+   "Geld und Besitz sind für dich vielleicht mit starken Gefühlen von Macht oder Kontrolle verbunden. Deinen Wert in dir zu finden, kann deinen Umgang damit verwandeln.",
+   "Deine Worte haben vielleicht Gewicht und dringen unter die Oberfläche. Gespräche, Recherche und Geschwister können dich tief prägen.",
+   "In deinen familiären Wurzeln wirken vielleicht starke, verborgene Strömungen. Deine Vergangenheit zu erkunden, kann tief heilsam sein und dein Selbstgefühl stärken.",
+   "Leidenschaft geht bei dir vielleicht tief, in Romantik, Kreativität und Spiel. Dich ganz auszudrücken, kann sich verwandelnd, ja befreiend anfühlen.",
+   "Du bringst vielleicht große Konzentration in tägliche Arbeit und Gewohnheiten. Kleine, stetige Veränderungen im Alltag können dein Wohlbefinden mit der Zeit verwandeln.",
+   "Partnerschaften und enge Zweierbeziehungen sind vielleicht intensiv und lebensverändernd. Macht gleichmäßig zu teilen, kann euch zu tiefen Verbündeten machen.",
+   "Nähe, Vertrauen und gemeinsame Ressourcen sind vielleicht Kernthemen für dich. Du wächst oft an tiefem Wandel und gehst jedes Mal gestärkt daraus hervor.",
+   "Überzeugungen vertrittst du vielleicht mit Leidenschaft und überdenkst sie grundlegend. Reisen, Studium oder eine tiefe Suche nach Wahrheit können deinen Blick verändern.",
+   "Im Beruf und im öffentlichen Leben suchst du vielleicht echten Einfluss. Macht mit Bedacht zu nutzen, kann deine Wirkung stark und fair zugleich machen.",
+   "Freunde und Gruppen verändern dich vielleicht, und du veränderst sie. Sich mit anderen für eine Sache zusammenzutun, kann sich kraftvoll anfühlen.",
+   "In deinem Innenleben regen sich vielleicht still starke Kräfte. Besinnung, Therapie oder kreative Arbeit können verborgene Tiefen in Stärke verwandeln."
+  ],
+  "node": [
+   "Wachstum kommt vielleicht dadurch, dass du deine eigene Identität findest und zeigst, wer du bist. Dich manchmal an erste Stelle zu setzen, kann befreiend sein.",
+   "Dein Weg führt vielleicht dahin, eigene Ressourcen und ein Gefühl für deinen Wert aufzubauen. Einfache, beständige Werte können dir beim Wachsen helfen.",
+   "Dein Wachstum liegt vielleicht im alltäglichen Lernen, im Gespräch und in der Neugier. Fragen zu stellen und zuzuhören, kann neue Türen öffnen.",
+   "Zuhause, Familie und innere Wurzeln sind vielleicht deine Wachstumsrichtung. Dir ein privates, nährendes Leben zu erlauben, kann dich erfüllen.",
+   "Kreativität, Spiel und herzlicher Selbstausdruck rufen dich vielleicht nach vorn. Dir zu erlauben, im Mittelpunkt zu stehen, kann sich richtig anfühlen.",
+   "Sinnvolle tägliche Arbeit und gesunde Routinen sind vielleicht dein Wachstumsfeld. Praktisches Dienen kann Träume im echten Leben verankern.",
+   "In Partnerschaften und engen Zweierbeziehungen wächst du vielleicht am meisten. Zusammenarbeiten und Teilen zu lernen, kann dein Herz öffnen.",
+   "Gemeinsame Ressourcen, Nähe und tiefer Wandel sind vielleicht dein Weg. Andere hereinzulassen und loszulassen, kann still befreiend sein.",
+   "Reisen, höhere Bildung und die Suche nach Sinn locken dich vielleicht. Einer größeren Vision zu vertrauen, kann dich über das Vertraute hinausführen.",
+   "Beruf, eine öffentliche Aufgabe und das Übernehmen von Verantwortung rufen dich vielleicht. Eine sichtbare Rolle anzunehmen, kann sich zutiefst sinnvoll anfühlen.",
+   "Freundschaft, Gemeinschaft und gemeinsame Ideale sind vielleicht deine Richtung. Zu einer Gruppe mit einem Anliegen zu gehören, kann dir beim Wachsen helfen.",
+   "Alleinsein, Besinnung und Mitgefühl sind vielleicht der Ort, an dem du wächst. Kontrolle loszulassen und stillem Vertrauen zu folgen, kann Frieden bringen."
+  ],
+  "lilith": [
+   "Deine ungezähmte Seite zeigt sich vielleicht darin, wie du dich präsentierst. Du weigerst dich womöglich, dein Bild zu glätten, nur um anderen zu gefallen.",
+   "Bei Geld, Genuss und Besitz bestehst du vielleicht auf deinen eigenen Bedingungen. Dinge auf deine Weise zu bewerten, kann sich wie Freiheit anfühlen.",
+   "Du sprichst vielleicht aus, was andere lieber ungesagt lassen. Reden, Schreiben und Lernen können zum Ventil für einen wilden, ehrlichen Geist werden.",
+   "Familienmuster und das Leben zu Hause wecken vielleicht deinen rebellischen Zug. Du lehnst womöglich Traditionen ab, die sich nie wirklich wie deine angefühlt haben.",
+   "Begehren, Romantik und kreatives Spiel sind vielleicht der Ort, an dem deine wilde Seite aufleuchtet. Du zeigst Freude womöglich, ohne um Erlaubnis zu fragen.",
+   "Regeln am Arbeitsplatz und starre Routinen reiben sich vielleicht an deinem Wesen. Den Alltag auf deine Art zu gestalten, kann dich erleichtern.",
+   "In Partnerschaften und engen Zweierbeziehungen weigerst du dich vielleicht, dich des Friedens wegen kleinzumachen. Augenhöhe ist dir meist wichtig.",
+   "Nähe, Begehren und geteilte Macht sind vielleicht der Ort, an dem deine ursprüngliche Seite lebt. Mit Tiefen, die andere meiden, fühlst du dich womöglich wohl.",
+   "Starre Überzeugungen wecken vielleicht deinen Trotz. Reisen, Studium und die Suche nach Sinn können dich zu einer Wahrheit führen, die ganz deine ist.",
+   "Autorität im Beruf und im öffentlichen Leben stößt bei dir vielleicht auf Widerstand. Einen ungewöhnlichen eigenen Weg zu gehen, kann deinem unabhängigen Geist entsprechen.",
+   "Unter Freunden und in Gruppen weigerst du dich vielleicht, einfach der Masse zu folgen. Dir treu zu bleiben, kann dir echten Respekt einbringen.",
+   "Verborgene Gefühle und eine private Innenwelt bergen vielleicht deine ungezähmte Energie. Zu würdigen, was du für dich behältst, kann eine stille Kraft sein."
+  ],
+  "chiron": [
+   "Ein wunder Punkt liegt vielleicht darin, wie du aussiehst oder wirkst. Dich selbst anzunehmen, kann auch anderen helfen, sich in ihrer Haut wohlzufühlen.",
+   "Geld, Besitz und Selbstwert berühren vielleicht eine alte empfindliche Stelle. Dein Weg kann anderen helfen, ihren eigenen Wert zu erkennen.",
+   "Dich zu Wort zu melden oder dich klug genug zu fühlen, fiel dir vielleicht schwer. Deine Worte können später anderen helfen, ihre eigene Stimme zu finden.",
+   "Zuhause, Familie und Zugehörigkeit tragen vielleicht eine frühe Verletzung in sich. Einen sicheren Ort zu schaffen, kann dir und den Menschen, die dir wichtig sind, guttun.",
+   "Nach Spiel, Kreativität oder Liebe zu greifen, fühlt sich vielleicht heikel an. Wenn du Freude in anderen förderst, kann auch deine eigene aufblühen.",
+   "Bei Arbeit, Routinen oder der Sorge für deinen Körper bist du vielleicht empfindlich. Sanfte Gewohnheiten können dir und anderen helfen aufzublühen.",
+   "In Partnerschaften und engen Zweierbeziehungen kommen vielleicht alte Verletzungen hoch. Dein Verständnis kann dich zu einem weisen Gegenüber machen.",
+   "Vertrauen, Nähe und gemeinsame Ressourcen sind vielleicht ein empfindliches Terrain. Deine Tiefe kann anderen helfen, schwierige Veränderungen zu durchleben.",
+   "Fragen des Glaubens, des Lernens oder des Sinns haben dich vielleicht einmal geschmerzt. Deine Suche kann auch anderen weitere Horizonte eröffnen.",
+   "Beruf, Erfolg und öffentliches Bild wecken vielleicht Selbstzweifel. Deine Ehrlichkeit über eigene Kämpfe kann andere inspirieren und leiten.",
+   "In Freundschaften oder Gruppen dazuzugehören, fühlt sich vielleicht heikel an. Deine Offenheit für andere kann ihnen das Gefühl geben, wirklich dazuzugehören.",
+   "Alleinsein, Sensibilität und verborgene Ängste sind vielleicht dein weicher Punkt. Stilles Mitgefühl, zuerst dir selbst geschenkt, kann zu deiner Gabe werden."
+  ]
+ },
+ "aspectTypes": {
+  "conjunction": "Eine Konjunktion ist ein Winkel von 0°: Zwei Kräfte stehen beieinander und wirken wie eine.",
+  "sextile": "Ein Sextil ist ein Winkel von 60°: eine freundliche Verbindung, die Türen öffnet, wenn du dich ein wenig bemühst.",
+  "square": "Ein Quadrat ist ein Winkel von 90°: Reibung, die dich zum Handeln und Wachsen anspornt.",
+  "trine": "Ein Trigon ist ein Winkel von 120°: ein leichter Fluss, in dem Talente sich wie von selbst entfalten.",
+  "opposition": "Eine Opposition ist ein Winkel von 180°: ein Ziehen zwischen zwei Seiten, das dich bittet, ein Gleichgewicht zu finden."
+ },
+ "pairs": {
+  "sun-moon": [
+   "Was du willst und was du brauchst, passt vielleicht gut zusammen und schenkt dir eine fokussierte, ganzherzige Art zu leben.",
+   "Kopf und Herz sind sich meist einig, sodass du dich in deiner Haut vielleicht wohlfühlst.",
+   "Was du anstrebst und was sich gut anfühlt, passt nicht immer zusammen. Beides zu würdigen, kann dir eine tiefe Selbstkenntnis schenken."
+  ],
+  "sun-mercury": [
+   "Deine Gedanken und dein Selbstbild sind vielleicht eng verbunden, darum sprichst du oft mit Überzeugung und denkst viel darüber nach, wer du bist.",
+   "Ideen kommen dir meist klar, und es fällt dir vielleicht leicht, dein Ziel in Worte zu fassen.",
+   "Denken und Identität können in verschiedene Richtungen ziehen, was deinen Verstand schärfen kann, während du klärst, woran du wirklich glaubst."
+  ],
+  "sun-venus": [
+   "Charme und Wärme sind vielleicht fest in dein Wesen eingewoben. Schönheit, Freundlichkeit und gute Gesellschaft sind dir meist wichtig.",
+   "Zuneigung und Selbstausdruck fließen meist zusammen, sodass es dir vielleicht leichtfällt, gemocht zu werden und dich selbst zu mögen.",
+   "Was du dir für dich wünschst und was du von anderen willst, kann konkurrieren. Beides auszubalancieren, kann dich anmutige Selbstachtung lehren."
+  ],
+  "sun-mars": [
+   "Antrieb und Identität verschmelzen vielleicht zu einer kühnen Kraft. Du gehst meist mit Energie und Mut auf das zu, was du willst.",
+   "Selbstvertrauen und Tatkraft arbeiten meist Hand in Hand, sodass du Pläne vielleicht leicht in Fortschritt verwandelst.",
+   "Unruhige Energie drängt vielleicht gegen dein Selbstbild und weckt Ungeduld. Gut gelenkt, kann daraus echter Mut werden."
+  ],
+  "sun-jupiter": [
+   "Optimismus liegt vielleicht im Kern deines Wesens. Du denkst oft groß, vertraust dem Leben und steckst andere mit deiner Begeisterung an.",
+   "Das Glück scheint dir manchmal entgegenzukommen, und Großzügigkeit fällt dir meist leicht. Wachstum fühlt sich vielleicht wie ein natürlicher Rhythmus an.",
+   "Der Wunsch nach mehr kann dich manchmal dazu bringen, dich zu übernehmen. Zu lernen, wo genug ist, kann dein großes Herz in Weisheit verwandeln."
+  ],
+  "sun-saturn": [
+   "Ernst und Zielstrebigkeit verbinden sich vielleicht in dir und geben dir einen beständigen, verantwortungsvollen Kern, der mit den Jahren stärker wird.",
+   "Disziplin unterstützt meist deine Ziele, sodass du vielleicht geduldig aufbaust und dir mit der Zeit Respekt verdienst.",
+   "Selbstzweifel oder ein schweres Pflichtgefühl können auf deinem Selbstvertrauen lasten. Dich damit auseinanderzusetzen, kann dir seltene innere Stärke schenken."
+  ],
+  "sun-uranus": [
+   "Dein Selbstbild ist vielleicht eng mit Freiheit und Originalität verbunden. Du fällst oft auf, ohne es darauf anzulegen.",
+   "Neue Ideen kommen dir meist leicht, und du findest vielleicht Wege, du selbst zu sein, die andere ermutigen, es dir gleichzutun.",
+   "Der Hunger nach Freiheit kann mit Stabilität kollidieren und plötzliche Richtungswechsel bringen. Angenommen, kann daraus echter Erfindergeist werden."
+  ],
+  "sun-neptune": [
+   "Fantasie und Identität verschmelzen vielleicht und schenken dir ein verträumtes, mitfühlendes Wesen und eine Begabung für Kunst oder Fürsorge.",
+   "Intuition leitet dich meist sanft, und Sinn findest du vielleicht in Kreativität, Musik oder darin, anderen zu helfen.",
+   "Dein Selbstbild kann sich manchmal verschwommen anfühlen, und andere projizieren vielleicht etwas auf dich. Klare Grenzen können daraus tiefe Empathie machen."
+  ],
+  "sun-pluto": [
+   "Intensität liegt vielleicht im Herzen deines Wesens. Du gehst meist in die Tiefe und erfindest dich womöglich mehr als einmal neu.",
+   "Innere Kraft unterstützt meist deine Ziele und schenkt dir Ausdauer und ein Gespür für echte Verwandlung.",
+   "Machtkämpfe prägen vielleicht deinen Weg, in dir selbst oder mit anderen. Dich ihnen zu stellen, kann dir bemerkenswerte Widerstandskraft geben."
+  ],
+  "sun-asc": [
+   "Was andere sehen, ist meist genau das, was du bist. Du wirkst vielleicht strahlend, direkt und selbstsicher.",
+   "Dein inneres Wesen und dein äußerer Stil passen meist gut zusammen, sodass erste Eindrücke vielleicht echt und unkompliziert wirken.",
+   "Wie du wirkst, kann sich von dem unterscheiden, wie du dich innen fühlst. Diese Lücke zu überbrücken, kann dich im Kontakt mit anderen ganz du selbst sein lassen."
+  ],
+  "sun-mc": [
+   "Dein Lebensziel und dein öffentlicher Weg sind vielleicht eng verbunden. Du wünschst dir meist eine Arbeit, die zeigt, wer du bist.",
+   "Beruf und Identität stützen sich meist gegenseitig, sodass Anerkennung vielleicht kommt, wenn du einfach du selbst bist.",
+   "Persönliche Ziele und öffentliche Erwartungen können manchmal auseinanderdriften. Deine eigene Version von Erfolg zu finden, kann der Lohn sein."
+  ],
+  "moon-mercury": [
+   "Gefühle und Gedanken laufen vielleicht ineinander, darum sprichst du meist leicht über Emotionen und erinnerst dich daran, wie sich etwas angefühlt hat.",
+   "Herz und Verstand arbeiten meist zusammen und schenken dir eine warme, intuitive Art zu kommunizieren.",
+   "Logik und Gefühl streiten vielleicht in dir. Beiden eine Stimme zu geben, kann dich nachdenklich und weise machen."
+  ],
+  "moon-venus": [
+   "Zärtlichkeit liegt dir vielleicht ganz natürlich. Du brauchst meist Zuneigung, Schönheit und ein sanftes, angenehmes Zuhause.",
+   "Geborgenheit und Liebe fließen meist zusammen, sodass man dir vielleicht leicht nahekommt und du anderen schnell das Gefühl gibst, willkommen zu sein.",
+   "Was dich beruhigt und was du begehrst, stimmt nicht immer überein. Das zu ordnen, kann dir emotionale Reife schenken."
+  ],
+  "moon-mars": [
+   "Gefühle werden bei dir vielleicht schnell zu Taten. Du bist meist leidenschaftlich, beschützend und reagierst rasch.",
+   "Gefühl und Energie arbeiten meist zusammen und geben dir den Mut, nach dem zu handeln, was du fühlst.",
+   "Starke Gefühle können zu Frust aufflammen, wenn Bedürfnisse unerfüllt bleiben. Mit Übung kann dieses Feuer zu ehrlicher, mutiger Fürsorge werden."
+  ],
+  "moon-jupiter": [
+   "Ein großes, großzügiges Herz ist vielleicht eine deiner Gaben. Du bist meist zuversichtlich und sorgst gern für andere.",
+   "Emotionaler Optimismus fällt dir meist leicht, und du erholst dich vielleicht mit Anmut von Rückschlägen.",
+   "Gefühle können größer werden, als der Moment es verlangt. Maß zu lernen, kann deine Wärme in beständigen Rückhalt verwandeln."
+  ],
+  "moon-saturn": [
+   "Deine Gefühle sind vielleicht ernst und sorgsam gehütet. Liebe zeigst du meist durch Treue und verlässliche Fürsorge.",
+   "Emotionale Beständigkeit kommt meist mit der Zeit, und du bist für andere vielleicht eine ruhige, verlässliche Stütze.",
+   "Du hast vielleicht früh gelernt, Gefühle im Zaum zu halten. Diese Wachsamkeit zu lockern, kann eine tiefe, dauerhafte Stärke zum Vorschein bringen."
+  ],
+  "moon-uranus": [
+   "Deine Gefühle sind vielleicht lebhaft und unberechenbar. Du brauchst meist Freiheit und Raum, auch in engen Bindungen.",
+   "Emotionale Unabhängigkeit fühlt sich meist natürlich an, und mit Veränderungen gehst du vielleicht überraschend gelassen um.",
+   "Plötzliche Stimmungswechsel überraschen vielleicht dich und andere. Raum für Freiheit zu schaffen, kann daraus emotionale Originalität machen."
+  ],
+  "moon-neptune": [
+   "Deine Sensibilität reicht vielleicht sehr tief. Du nimmst meist Stimmungen auf, träumst lebhaft und fühlst, was andere fühlen.",
+   "Intuition und Mitgefühl fließen meist zusammen, sodass du Menschen vielleicht auch ohne Worte trösten kannst.",
+   "Gefühle können manchmal verschwommen oder überwältigend werden. Ruhe und klare Grenzen können daraus tiefe Empathie machen."
+  ],
+  "moon-pluto": [
+   "Deine Gefühle sind vielleicht intensiv und privat. Du gehst meist tiefe Bindungen ein und spürst, was unter der Oberfläche liegt.",
+   "Emotionale Tiefe ist meist eine Stärke und schenkt dir Einsicht und die Fähigkeit, zu heilen und dich zu erneuern.",
+   "Starke Gefühle und ein Bedürfnis nach Kontrolle können zusammenstoßen. Loslassen zu lernen, kann dir große emotionale Freiheit bringen."
+  ],
+  "moon-asc": [
+   "Deine Gefühle stehen dir vielleicht offen ins Gesicht geschrieben. Andere erleben dich meist als fürsorglich, sensibel und zugänglich.",
+   "Wärme kommt meist ganz natürlich rüber, sodass andere sich bei dir vielleicht schnell zu Hause fühlen.",
+   "Was du fühlst und wie du wirkst, passt vielleicht nicht ganz zusammen. Deine echte Stimmung zu zeigen, kann engere Verbindungen schaffen."
+  ],
+  "moon-mc": [
+   "Zuhause und Beruf sind vielleicht eng verbunden. Du wünschst dir meist eine Arbeit, die fürsorglich oder emotional bedeutsam ist.",
+   "Deine fürsorglichen Instinkte unterstützen meist dein öffentliches Leben, und man schätzt dich vielleicht dafür, wie du dich um Menschen kümmerst.",
+   "Familiäre Bedürfnisse und Ambitionen können gegeneinander ziehen. Sie auszubalancieren, kann dir einen ganz eigenen, geerdeten Erfolg schenken."
+  ],
+  "mercury-venus": [
+   "Deine Worte tragen vielleicht Charme und Anmut. Du sprichst meist freundlich und hast Freude an schönen Ideen, Kunst und Sprache.",
+   "Taktgefühl fällt dir meist leicht, sodass du Konflikte vielleicht glättest und Dinge so sagst, dass andere sie gern hören.",
+   "Ehrlichkeit und der Wunsch zu gefallen ziehen vielleicht aneinander. Freundliche, aber klare Worte zu finden, kann zu deiner Gabe werden."
+  ],
+  "mercury-mars": [
+   "Dein Verstand ist vielleicht schnell und scharf. Du sprichst meist direkt und hast Freude an einer lebhaften Debatte.",
+   "Denken und Handeln arbeiten meist zusammen, sodass du vielleicht schnell entscheidest und tatkräftig umsetzt.",
+   "Worte können schärfer herauskommen, als du es meinst. Einen Moment innezuhalten, kann ein schnelles Temperament in Überzeugungskraft verwandeln."
+  ],
+  "mercury-jupiter": [
+   "Dein Denken ist vielleicht weit und zuversichtlich. Du liebst meist große Ideen, das Lernen und das Teilen deines Wissens.",
+   "Lernen fällt dir meist leicht, und du hast vielleicht ein natürliches Talent zum Lehren, Erzählen oder Begleiten.",
+   "Große Ideen können den Details manchmal davonlaufen. Das Kleingedruckte zu prüfen, kann deine Vision in kluges Urteilsvermögen verwandeln."
+  ],
+  "mercury-saturn": [
+   "Dein Verstand ist vielleicht sorgfältig und strukturiert. Du denkst die Dinge meist gründlich durch und sprichst mit Gewicht.",
+   "Konzentration und Geduld unterstützen meist dein Denken, sodass du komplexe Themen mit der Zeit vielleicht meisterst.",
+   "Selbstzweifel bremsen vielleicht deine Worte oder machen dich übervorsichtig. Deinem Verstand zu vertrauen, kann daraus echte Autorität machen."
+  ],
+  "mercury-uranus": [
+   "Dein Denken ist vielleicht originell und blitzschnell. Du hast oft plötzliche Einsichten, die anderen entgehen.",
+   "Erfinderische Ideen fließen meist frei, und du kannst neue Konzepte vielleicht so erklären, dass andere sie schnell verstehen.",
+   "Unruhige Gedanken können anderen vorauseilen oder mit Konventionen kollidieren. Geduld kann daraus Brillanz machen."
+  ],
+  "mercury-neptune": [
+   "Dein Verstand denkt vielleicht in Bildern und Gefühlen. Du bist meist fantasievoll, poetisch und intuitiv.",
+   "Fantasie und Worte arbeiten meist zusammen und schenken dir eine Begabung für Geschichten, Musik oder sanfte Überzeugung.",
+   "Details können manchmal entgleiten oder Bedeutungen verschwimmen. Dinge aufzuschreiben, kann deiner reichen Fantasie helfen zu glänzen."
+  ],
+  "mercury-pluto": [
+   "Dein Verstand ist vielleicht forschend und intensiv. Du gräbst meist, bis du die Wahrheit unter der Oberfläche findest.",
+   "Einsicht kommt dir meist ganz natürlich, und du bist vielleicht begabt für Recherche, Strategie oder das Verstehen von Menschen.",
+   "Gedanken können sich festfahren oder Worte zu heftig werden. Offen zu bleiben, kann diese Tiefe in starke Überzeugungskraft verwandeln."
+  ],
+  "mercury-asc": [
+   "Du wirkst vielleicht neugierig, gesprächig und schnell. Gespräche sind meist deine Art, der Welt zu begegnen.",
+   "Ideen und Auftreten passen meist zusammen, sodass man vielleicht leicht mit dir reden kann und dich schnell versteht.",
+   "Was du denkst und wie du wirkst, kann aus dem Takt geraten. Deine eigene Stimme zu finden, kann diese Lücke schließen."
+  ],
+  "mercury-mc": [
+   "Kommunikation steht vielleicht im Mittelpunkt deines Berufs. Dich zieht meist Arbeit mit Worten, Ideen oder Unterricht an.",
+   "Deine Ideen unterstützen meist deinen öffentlichen Weg, und du bist vielleicht für klares Denken bekannt.",
+   "Deine Meinungen und deine berufliche Rolle können manchmal kollidieren. Mit Bedacht das Wort zu ergreifen, kann zu einer beruflichen Stärke werden."
+  ],
+  "venus-mars": [
+   "Begehren und Zuneigung verschmelzen vielleicht zu einer warmen, magnetischen Kraft. Du liebst meist mit Leidenschaft und Offenheit.",
+   "Romantik und Antrieb arbeiten meist zusammen, sodass du das, was du liebst, vielleicht mit Anmut und Energie verfolgst.",
+   "Der Wunsch nach Nähe und der Wunsch nach Unabhängigkeit ziehen vielleicht gegeneinander. Sie auszubalancieren, kann lebendige, ehrliche Liebe bringen."
+  ],
+  "venus-jupiter": [
+   "Großzügigkeit und Charme kommen in dir vielleicht zusammen. Du genießt meist Freude, Schönheit und das Teilen schöner Dinge.",
+   "Glück in Freundschaft und Liebe kommt meist leicht, und du bringst vielleicht Freude, wohin du auch gehst.",
+   "Die Lust am Genuss kann dem Vernünftigen manchmal vorauseilen. Ein Gleichgewicht zu finden, kann deine Großzügigkeit in beständige Fülle verwandeln."
+  ],
+  "venus-saturn": [
+   "Liebe fühlt sich für dich vielleicht ernst und beständig an. Treue und Verbindlichkeit sind dir meist wichtiger als flüchtige Romantik.",
+   "Geduld in der Liebe zahlt sich meist aus, und Beziehungen werden mit der Zeit vielleicht stärker und erfüllender.",
+   "Angst vor Ablehnung oder das Gefühl, nicht genug zu sein, hält dich in der Liebe vielleicht zurück. Daran zu arbeiten, kann tiefe, reife Bindungen schaffen."
+  ],
+  "venus-uranus": [
+   "Dein Geschmack in Liebe und Schönheit ist vielleicht ungewöhnlich und aufregend. Du brauchst meist Freiheit in der Nähe.",
+   "Unkonventioneller Geschmack wirkt meist zu deinen Gunsten, und du ziehst vielleicht interessante, originelle Menschen an.",
+   "Nähe und Freiheit ziehen vielleicht aneinander, sodass sich Liebe unberechenbar anfühlen kann. Ehrlicher Freiraum kann Bindungen lebendig halten."
+  ],
+  "venus-neptune": [
+   "Romantik fühlt sich für dich vielleicht verträumt und idealistisch an. Du liebst meist mit Mitgefühl und einem starken künstlerischen Sinn.",
+   "Fantasie und Zuneigung fließen meist zusammen und schenken dir eine Begabung für Kunst, Musik oder zärtliche Fürsorge.",
+   "Andere zu idealisieren, kann manchmal zu Enttäuschung führen. Menschen klar zu sehen, kann daraus echte Hingabe machen."
+  ],
+  "venus-pluto": [
+   "Liebe ist für dich vielleicht intensiv und ein Alles-oder-nichts. Du gehst meist tiefe, verwandelnde Bindungen ein.",
+   "Tiefe in der Liebe ist meist eine Stärke, und du kannst Beziehungen vielleicht durch Ehrlichkeit erneuern.",
+   "Eifersucht oder Verlustangst regen sich vielleicht in engen Bindungen. Ihnen offen zu begegnen, kann deine Liebe sehr widerstandsfähig machen."
+  ],
+  "venus-asc": [
+   "Du wirkst vielleicht charmant, und man ist gern in deiner Nähe. Menschen fassen meist schnell Zuneigung zu dir.",
+   "Anmut zeigt sich meist darin, wie du dich präsentierst, und du hast vielleicht ein natürliches Gespür für Stil.",
+   "Anderen zu gefallen und du selbst zu sein, kann miteinander konkurrieren. Zu wählen, was sich echt anfühlt, kann deinen Charme noch echter machen."
+  ],
+  "venus-mc": [
+   "Schönheit, Harmonie oder Menschenkenntnis prägen vielleicht deinen Beruf. In der Öffentlichkeit bist du meist beliebt.",
+   "Diplomatie hilft dir meist im Beruf, und in kreativen, sozialen oder fürsorglichen Bereichen kannst du vielleicht gut vorankommen.",
+   "Persönliche Freuden und öffentliche Pflichten können auseinanderdriften. Eine Arbeit zu finden, die du liebst, kann beides zusammenbringen."
+  ],
+  "mars-jupiter": [
+   "Energie und Optimismus verschmelzen vielleicht zu großer Begeisterung. Du verfolgst große Ziele meist mit Zuversicht.",
+   "Tatkraft und Gelegenheit passen meist zusammen, sodass dein Einsatz vielleicht zu Wachstum und Erfolg führt.",
+   "Viel Energie kann zu Übermut oder Übertreibung führen. Dein Tempo zu dosieren, kann Antrieb in bleibende Erfolge verwandeln."
+  ],
+  "mars-saturn": [
+   "Antrieb und Disziplin verschmelzen vielleicht zu beständigem, entschlossenem Einsatz. Du arbeitest meist hart und hältst durch.",
+   "Geduld und Energie unterstützen sich meist gegenseitig, sodass du vielleicht durch Beharrlichkeit und sorgfältige Planung viel erreichst.",
+   "Ständiges Anfangen und Stocken frustriert dich vielleicht manchmal. Geduldigen Einsatz zu lernen, kann deine Stärke nahezu unerschütterlich machen."
+  ],
+  "mars-uranus": [
+   "Deine Energie kommt vielleicht in plötzlichen, elektrischen Schüben. Du handelst meist kühn und unabhängig.",
+   "Mut und Originalität arbeiten meist zusammen, sodass du vielleicht schnell neue Wege ausprobierst.",
+   "Impulsivität kann zu Unruhe oder Rebellion führen. Sie in ein Anliegen zu lenken, kann daraus kühnen Pioniergeist machen."
+  ],
+  "mars-neptune": [
+   "Dein Antrieb folgt vielleicht Idealen und Intuition. Du handelst meist für eine Sache oder einen Traum.",
+   "Inspiration befeuert meist dein Handeln, und du setzt dich vielleicht unermüdlich für Kunst, Güte oder eine Vision ein.",
+   "Ohne klares Ziel kann sich Energie zerstreuen oder Motivation nachlassen. Ein sinnvolles Ziel kann daraus stille Stärke machen."
+  ],
+  "mars-pluto": [
+   "Deine Willenskraft ist vielleicht intensiv und fokussiert. Du verfolgst Ziele meist mit großer Entschlossenheit.",
+   "Stärke und Ausdauer kommen meist zusammen und geben dir die Kraft, Hindernisse zu überwinden.",
+   "Ein starker Wille kann in Kontrolle oder Konflikt überschwappen. Gut gelenkt, kann er zu außergewöhnlicher Widerstandskraft werden."
+  ],
+  "mars-asc": [
+   "Du wirkst vielleicht energisch, kühn und direkt. Anderen fällt dein Antrieb meist sofort auf.",
+   "Selbstvertrauen zeigt sich meist ganz natürlich, sodass du vielleicht mutig vorangehst und Dinge in Bewegung bringst.",
+   "Deine Energie und dein äußerer Stil können kollidieren, sodass du energischer wirkst, als du es meinst. Bewusstheit kann daraus Stärke machen."
+  ],
+  "mars-mc": [
+   "Ehrgeiz treibt deinen Beruf vielleicht stark an. Du willst meist führen und Spuren hinterlassen.",
+   "Energie unterstützt meist deine Ziele, und du kommst vielleicht durch Einsatz und Eigeninitiative voran.",
+   "Dein Antrieb stößt vielleicht auf Widerstand von Vorgesetzten oder Regeln. Deine Kämpfe klug zu wählen, kann daraus Führungsstärke machen."
+  ],
+  "jupiter-saturn": [
+   "Hoffnung und Vorsicht verbinden sich vielleicht zu praktischer Weisheit. Du wächst meist stetig und planst langfristig.",
+   "Vision und Struktur arbeiten meist zusammen, sodass du große Ideen vielleicht in solide Ergebnisse verwandelst.",
+   "Optimismus und Vorsicht ziehen vielleicht gegeneinander. Zu lernen, wann du dich ausdehnst und wann du innehältst, kann ein gutes Urteilsvermögen schenken."
+  ],
+  "jupiter-uranus": [
+   "Plötzliche Gelegenheiten kommen vielleicht auf dich zu. Du suchst meist Freiheit, Wachstum und aufregende neue Ideen.",
+   "Glück und Originalität verbinden sich meist, und Erfolg findest du vielleicht durch Innovation.",
+   "Rastlose Hoffnungen können zu plötzlichen Planänderungen führen. Sie zu erden, kann Durchbrüche in echten Fortschritt verwandeln."
+  ],
+  "jupiter-neptune": [
+   "Glaube und Fantasie verschmelzen vielleicht zu einer starken spirituellen oder kreativen Ader. Du siehst meist das Beste im Leben.",
+   "Mitgefühl und Vision fließen meist zusammen, und Sinn findest du vielleicht in Kunst, Idealen oder im Dienst an anderen.",
+   "Träume können größer werden, als die Wirklichkeit erlaubt. Geerdet zu bleiben, kann deinen Idealismus in echte Inspiration verwandeln."
+  ],
+  "jupiter-pluto": [
+   "Ein Drang nach Wachstum und Einfluss ist in dir vielleicht stark. Du strebst meist nach einer Wirkung, die Bedeutung hat.",
+   "Kraft und Gelegenheit passen meist zusammen, sodass du durch Fokus und Überzeugung vielleicht viel erreichst.",
+   "Ehrgeiz kann zu Maßlosigkeit oder Machtkämpfen drängen. Mit Bedacht eingesetzt, kann er dich zu einer Kraft für das Gute machen."
+  ],
+  "jupiter-asc": [
+   "Du wirkst vielleicht warm, offen und optimistisch. Andere erleben dich meist als großzügig und ermutigend.",
+   "Freundlichkeit zeigt sich meist ganz natürlich, und Chancen kommen vielleicht durch die Art, wie du Menschen begegnest.",
+   "Große Ideen können dich überlebensgroß wirken lassen oder dazu führen, dass du zu viel versprichst. Worte mit Taten zu verbinden, schafft echtes Vertrauen."
+  ],
+  "jupiter-mc": [
+   "Wachstum und Glück sind vielleicht mit deinem Beruf verbunden. Du zielst meist hoch und findest womöglich Erfolg im öffentlichen Leben.",
+   "Gelegenheiten unterstützen meist deinen Weg, und du kommst vielleicht durch Optimismus und Wohlwollen voran.",
+   "Ehrgeiz kann manchmal den praktischen Grenzen davonlaufen. Realistische Ziele können Hoffnung in bleibende Erfolge verwandeln."
+  ],
+  "saturn-uranus": [
+   "Tradition und Wandel verbinden sich vielleicht in dir. Du baust Neues meist auf festem Grund.",
+   "Struktur und Innovation stützen sich meist gegenseitig, sodass du frische Ideen vielleicht in eine praktische Form bringst.",
+   "Das Ziehen zwischen Altem und Neuem kann sich stark anfühlen. Beides auszubalancieren, kann dir helfen, Dinge weise zu erneuern."
+  ],
+  "saturn-neptune": [
+   "Träume und Disziplin kommen vielleicht zusammen. Du arbeitest meist geduldig daran, Ideale Wirklichkeit werden zu lassen.",
+   "Fantasie und Struktur arbeiten meist zusammen, und du gibst kreativen oder spirituellen Zielen vielleicht eine praktische Form.",
+   "Wirklichkeit und Träume können aufeinanderprallen und Momente des Zweifels bringen. Dich damit auseinanderzusetzen, kann dir einen geerdeten Glauben schenken."
+  ],
+  "saturn-pluto": [
+   "Ausdauer und Tiefe verschmelzen vielleicht zu großer innerer Stärke. Schwierigem begegnest du meist mit Entschlossenheit.",
+   "Disziplin und Kraft stützen sich meist gegenseitig, sodass du vielleicht Dinge aufbaust, die wirklich Bestand haben.",
+   "Druck und Kontrolle lasten vielleicht manchmal auf dir. Dich ihnen zu stellen, kann dir außergewöhnliche Widerstandskraft geben."
+  ],
+  "saturn-asc": [
+   "Du wirkst vielleicht ernst, verlässlich und reif. Andere vertrauen meist auf deine Beständigkeit.",
+   "Verantwortung zeigt sich meist in deinem Auftreten, und du verdienst dir vielleicht Respekt durch ruhige Verlässlichkeit.",
+   "Zurückhaltung kann dich anfangs distanziert oder vorsichtig wirken lassen. Wärme zu zeigen, kann deine stille Stärke sichtbar machen."
+  ],
+  "saturn-mc": [
+   "Der Beruf ist dir vielleicht sehr wichtig. Du steigst meist stetig auf und nimmst deine öffentliche Rolle ernst.",
+   "Harte Arbeit zahlt sich im Beruf meist aus, und du baust dir mit der Zeit vielleicht einen soliden Ruf auf.",
+   "Druck oder Rückschläge stellen deine Ambitionen vielleicht auf die Probe. Beharrlichkeit kann daraus wohlverdiente Autorität machen."
+  ],
+  "uranus-neptune": [
+   "Du teilst vielleicht die Sehnsucht einer Generation nach Freiheit und höheren Idealen und verbindest Vision mit dem Wunsch, etwas zu verändern.",
+   "Intuition und Originalität arbeiten meist zusammen, und du spürst neue Wege vielleicht früher als andere.",
+   "Ideale und der Drang nach Veränderung ziehen vielleicht in verschiedene Richtungen. Deinen eigenen Weg zu finden, kann dir eine stille visionäre Kraft schenken."
+  ],
+  "uranus-pluto": [
+   "Du trägst vielleicht einen starken Drang nach tiefem Wandel in dir, den du mit vielen deiner Generation teilst.",
+   "Wandel und Erneuerung fallen dir meist leicht, und du passt dich vielleicht gut an, wenn sich die Welt verändert.",
+   "Ein unruhiger Drang, alte Muster zu durchbrechen, regt sich vielleicht in dir. Gut gelenkt, kann er dich zu einer Kraft der Erneuerung machen."
+  ],
+  "uranus-asc": [
+   "Du wirkst vielleicht ungewöhnlich, unabhängig und schwer vorhersehbar. Man erinnert sich meist an dich.",
+   "Originalität zeigt sich meist ganz natürlich, und andere bewundern vielleicht deine frische Art, du selbst zu sein.",
+   "Dein Bedürfnis nach Freiheit kann dich für andere unberechenbar wirken lassen. Zu deiner Einzigartigkeit zu stehen, kann daraus Ausstrahlung machen."
+  ],
+  "uranus-mc": [
+   "Dein Berufsweg nimmt vielleicht ungewöhnliche Wendungen. Du wünschst dir meist eine Arbeit, die sich frei und innovativ anfühlt.",
+   "Originelle Ideen helfen dir meist im Beruf, und du blühst vielleicht in Bereichen auf, die Wandel belohnen.",
+   "Plötzliche Richtungswechsel können deinen Weg durcheinanderbringen. Sie anzunehmen, kann zu einem wirklich eigenständigen Berufsweg führen."
+  ],
+  "neptune-pluto": [
+   "Du teilst vielleicht die tiefe Sehnsucht einer Generation nach Sinn und Erneuerung, still spürbar unter dem Alltag.",
+   "Spirituelle Tiefe und innerer Wandel stützen sich meist gegenseitig, und du spürst vielleicht die verborgenen Strömungen des Lebens.",
+   "Tiefe, unsichtbare Kräfte werfen vielleicht Fragen nach dem Sinn auf. Ihnen nachzugehen, kann dir reiche innere Einsichten schenken."
+  ],
+  "neptune-asc": [
+   "Du wirkst vielleicht sanft, verträumt und schwer zu fassen. Andere spüren meist deine Sensibilität.",
+   "Mitgefühl zeigt sich meist in deiner Ausstrahlung, und andere empfinden dich vielleicht als beruhigend und inspirierend.",
+   "Andere sehen in dir vielleicht, was sie sehen möchten. Klare Grenzen können deinem wahren Selbst helfen, durchzuscheinen."
+  ],
+  "neptune-mc": [
+   "Dein Berufsweg folgt vielleicht einem Traum oder einer Berufung. Dich ziehen meist Kunst, Heilberufe oder der Dienst an anderen an.",
+   "Fantasie unterstützt meist deinen öffentlichen Weg, und in kreativer oder fürsorglicher Arbeit kannst du vielleicht erfolgreich sein.",
+   "Deine Richtung fühlt sich manchmal vielleicht unklar an. Einer sinnvollen Vision zu folgen, kann Verwirrung in Bestimmung verwandeln."
+  ],
+  "pluto-asc": [
+   "Du wirkst vielleicht intensiv und magnetisch. Andere spüren meist verborgene Tiefen in dir.",
+   "Stille Kraft zeigt sich meist in deiner Ausstrahlung, und du beeinflusst andere vielleicht, ohne es zu wollen.",
+   "Deine Intensität kann auf andere verschlossen oder überwältigend wirken. Offenheit kann daraus eine fesselnde Stärke machen."
+  ],
+  "pluto-mc": [
+   "Dein Beruf hat vielleicht mit Macht, Einfluss oder tiefem Wandel zu tun. Du wünschst dir meist eine Arbeit, die wirklich zählt.",
+   "Antrieb und Einsicht unterstützen meist deinen Weg, und du verwandelst vielleicht die Bereiche, in denen du arbeitest.",
+   "Machtdynamiken prägen vielleicht dein öffentliches Leben. Ihnen ehrlich zu begegnen, kann dich zu einer starken, vertrauenswürdigen Führungskraft machen."
+  ],
+  "asc-mc": [
+   "Wie du wirkst und wohin du gehst, ist vielleicht eng verbunden. Du trittst meist mit einem klaren Ziel auf.",
+   "Dein persönlicher Stil unterstützt meist deine Ziele, sodass andere vielleicht leicht erkennen, wohin du willst.",
+   "Dein Auftreten und deine Ambitionen passen nicht immer zusammen. Sie in Einklang zu bringen, kann deinen Weg mehr zu deinem eigenen machen."
+  ]
+ }
+}
