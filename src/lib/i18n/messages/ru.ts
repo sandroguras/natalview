@@ -415,22 +415,22 @@ const ru: Messages = {
 	},
 	sky: {
 		birthChart: 'Натальная карта',
-		withSky: 'С сегодняшним небом',
+		withSky: 'Небо сегодня',
 		date: 'Дата',
 		prevDay: 'Предыдущий день',
 		nextDay: 'Следующий день',
-		play: 'Запустить',
+		play: 'Пуск',
 		pause: 'Пауза',
 		today: 'Сегодня',
 		yourSky: 'Твоё небо',
-		strongest: 'Сильнее всего в этот день',
+		strongest: 'Главное в этот день',
 		quiet: 'В этот день больших транзитов нет. Спокойный период.',
-		next12: 'Следующие 12 месяцев',
-		moon: (sign: string) => `Луна в знаке ${sign}`,
-		moonHouse: (sign: string, house: number) => `Луна в знаке ${sign}, твой ${house}-й дом`,
+		next12: 'Ближайшие 12 месяцев',
+		moon: (sign: string) => inSign('Луна', sign),
+		moonHouse: (sign: string, house: number) => `${inSign('Луна', sign)}, в твоём ${house}-м доме`,
 		span: (start: string, end: string) => `${start} → ${end}`,
-		exact: (day: string) => `точно ${day}`,
-		wasExact: (day: string) => `был точным ${day}`,
+		exact: (day: string) => `точный аспект ${day}`,
+		wasExact: (day: string) => `точный аспект был ${day}`,
 		name: {
 			conjunction: (t: string, n: string) => `${t} в соединении с ${n}`,
 			sextile: (t: string, n: string) => `${t} в секстиле с ${n}`,
@@ -444,13 +444,13 @@ const ru: Messages = {
 		},
 		theme: { jupiter: 'рост и удача', saturn: 'испытания и порядок', uranus: 'внезапные перемены', neptune: 'мечты и туман', pluto: 'глубокие перемены' },
 		area: {
-			sun: 'в том, кто ты есть', moon: 'в чувствах', mercury: 'в мыслях и общении', venus: 'в любви и деньгах', mars: 'в напоре и гневе',
-			jupiter: 'в удаче', saturn: 'в обязанностях', asc: 'в том, как тебя видят', mc: 'в карьере и репутации'
+			sun: 'в самоощущении', moon: 'в чувствах', mercury: 'в мыслях и общении', venus: 'в любви и деньгах', mars: 'в энергии и гневе',
+			jupiter: 'в планах и убеждениях', saturn: 'в обязанностях', asc: 'в том, как тебя видят', mc: 'в карьере и репутации'
 		},
 		meaning: (theme: string, area: string) => `${theme} ${area}`,
 		overall: 'В целом',
-		readingToday: 'для твоего неба на сегодня',
-		readingOn: (date: string) => `для твоего неба на ${date}`,
+		readingToday: 'о твоём небе на сегодня',
+		readingOn: (date: string) => `о твоём небе на ${date}`,
 		viewTitle: (date: string) => `Твоё небо · ${date}`
 	}
 };

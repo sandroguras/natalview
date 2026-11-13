@@ -5,7 +5,8 @@ import { TRANSIT_BODIES, transitSpans, type NatalTarget } from '$lib/astro/trans
 import type { AspectType } from '$lib/astro/types';
 import { LOCALES, loadMessages } from '$lib/i18n';
 import en from '$lib/i18n/messages/en';
-import { dayMonth, dayMonthYear, fullDate, meaningLine, relativeDay, spanKey, spanLine, transitName } from './text';
+import ru from '$lib/i18n/messages/ru';
+import { dayMonth, dayMonthYear, fullDate, monthYear, meaningLine, relativeDay, spanKey, spanLine, transitName } from './text';
 
 const ASPECTS: AspectType[] = ['conjunction', 'sextile', 'square', 'trine', 'opposition'];
 const TARGETS: NatalTarget[] = ['sun', 'moon', 'mercury', 'venus', 'mars', 'jupiter', 'saturn', 'asc', 'mc'];
@@ -64,6 +65,18 @@ describe('exact days', () => {
 		const d = new Date(2026, 1, 23, 12);
 		expect(dayMonth('ru', d)).toBe('23 февраля');
 		expect(dayMonth('en', d)).toBe('23 February');
+	});
+});
+
+describe('Russian', () => {
+	it('puts the Moon in its sign and house the Russian way', () => {
+		expect(ru.sky.moon('Козерог')).toBe('Луна в Козероге');
+		expect(ru.sky.moonHouse('Козерог', 8)).toBe('Луна в Козероге, в твоём 8-м доме');
+	});
+
+	it('writes month and year without the "г." tail', () => {
+		expect(monthYear('ru', new Date(2024, 4, 15))).toBe('май 2024');
+		expect(monthYear('uk', new Date(2024, 4, 15))).not.toMatch(/р\.$/);
 	});
 });
 

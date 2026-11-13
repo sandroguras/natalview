@@ -25,8 +25,8 @@ export const fullDate = (locale: Locale, d: Date) =>
 	new Intl.DateTimeFormat(LOCALE_INFO[locale].intl, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(d);
 /** "20 May", "23 февраля": the month in full, so no language shows a cut abbreviation. */
 export const dayMonth = (locale: Locale, d: Date) => fmt(locale, { day: 'numeric', month: 'long' }).format(d);
-/** "May 2027". */
-export const monthYear = (locale: Locale, d: Date) => fmt(locale, { month: 'short', year: 'numeric' }).format(d);
+/** "May 2027"; Russian and Ukrainian without the "г." / "р." after the year. */
+export const monthYear = (locale: Locale, d: Date) => fmt(locale, { month: 'short', year: 'numeric' }).format(d).replace(/\s(г|р)\.$/, '');
 /** "21 October 2027". */
 export const dayMonthYear = (locale: Locale, d: Date) => fmt(locale, { day: 'numeric', month: 'long', year: 'numeric' }).format(d);
 
