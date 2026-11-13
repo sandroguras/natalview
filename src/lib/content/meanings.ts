@@ -12,7 +12,7 @@ export interface MeaningTexts {
 	/** What each kind of aspect does, for any two points. */
 	aspectTypes: Record<AspectType, string>;
 	/** `<a>-<b>` in ROW_ORDER: [conjunction, sextile or trine, square or opposition]. */
-	pairs: Record<string, [string, string, string]>;
+	pairs: Record<string, string[]>;
 }
 
 /** Bodies with a text for each house. Fortune and Vertex have none; the angles are houses themselves. */
