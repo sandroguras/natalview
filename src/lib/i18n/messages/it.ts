@@ -406,6 +406,46 @@ const it: Messages = {
 			],
 			unknownTime: 'L’ora di nascita è sconosciuta: non ci sono Lagna né periodi. Le case, se indicate, si contano dalla Luna.'
 		}
+	},
+	sky: {
+		birthChart: 'Tema natale',
+		withSky: 'Con il cielo di oggi',
+		date: 'Data',
+		prevDay: 'Giorno precedente',
+		nextDay: 'Giorno successivo',
+		play: 'Riproduci',
+		pause: 'Pausa',
+		today: 'Oggi',
+		yourSky: 'Il tuo cielo',
+		strongest: 'I più forti in questo giorno',
+		quiet: 'Nessun grande transito in questo giorno. Un periodo tranquillo.',
+		next12: 'I prossimi 12 mesi',
+		moon: (sign: string) => `Luna in ${sign}`,
+		moonHouse: (sign: string, house: number) => `Luna in ${sign}, la tua casa ${house}`,
+		span: (start: string, end: string) => `da ${start} a ${end}`,
+		exact: (day: string) => `esatto il ${day}`,
+		wasExact: (day: string) => `era esatto il ${day}`,
+		name: {
+			conjunction: (t: string, n: string) => `${t} in congiunzione con ${n}`,
+			sextile: (t: string, n: string) => `${t} in sestile con ${n}`,
+			square: (t: string, n: string) => `${t} in quadratura con ${n}`,
+			trine: (t: string, n: string) => `${t} in trigono con ${n}`,
+			opposition: (t: string, n: string) => `${t} in opposizione con ${n}`
+		},
+		natal: {
+			sun: 'il tuo Sole', moon: 'la tua Luna', mercury: 'il tuo Mercurio', venus: 'la tua Venere', mars: 'il tuo Marte',
+			jupiter: 'il tuo Giove', saturn: 'il tuo Saturno', asc: 'il tuo Ascendente', mc: 'il tuo Medio Cielo'
+		},
+		theme: { jupiter: 'crescita e fortuna', saturn: 'prove e struttura', uranus: 'cambiamento improvviso', neptune: 'sogni e nebbia', pluto: 'trasformazione profonda' },
+		area: {
+			sun: 'in chi sei', moon: 'nelle tue emozioni', mercury: 'nel modo in cui pensi e parli', venus: 'in amore e denaro', mars: 'nella grinta e nella rabbia',
+			jupiter: 'nella tua fortuna', saturn: 'nei tuoi doveri', asc: 'nel modo in cui ti vedono', mc: 'nella carriera e nella reputazione'
+		},
+		meaning: (theme: string, area: string) => `${theme} ${area}`,
+		overall: 'In generale',
+		readingToday: 'per il tuo cielo di oggi',
+		readingOn: (date: string) => `per il tuo cielo del ${date}`,
+		viewTitle: (date: string) => `Il tuo cielo · ${date}`
 	}
 };
 

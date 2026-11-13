@@ -1,0 +1,68 @@
+import { beforeAll, describe, expect, it } from 'vitest';
+import { initEphemeris } from '$lib/astro/ephemeris';
+import { noonJd, transitTestChart } from '$lib/astro/__fixtures__/transitChart';
+import { TRANSIT_BODIES, transitSpans, type NatalTarget } from '$lib/astro/transits';
+import type { AspectType } from '$lib/astro/types';
+import { LOCALES, loadMessages } from '$lib/i18n';
+import en from '$lib/i18n/messages/en';
+import { dayMonthYear, meaningLine, relativeDay, spanLine, transitName } from './text';
+
+const ASPECTS: AspectType[] = ['conjunction', 'sextile', 'square', 'trine', 'opposition'];
+const TARGETS: NatalTarget[] = ['sun', 'moon', 'mercury', 'venus', 'mars', 'jupiter', 'saturn', 'asc', 'mc'];
+
+beforeAll(async () => {
+	await initEphemeris();
+});
+
+describe('English transit texts', () => {
+	it('names a transit', () => {
+		expect(transitName(en, 'uranus', 'conjunction', 'asc')).toBe('Uranus on your Ascendant');
+		expect(transitName(en, 'saturn', 'square', 'sun')).toBe('Saturn squares your Sun');
+	});
+
+	it('says what a transit is about', () => {
+		expect(meaningLine(en, 'uranus', 'asc')).toBe('sudden change in how you come across');
+	});
+
+	it('writes the Moon line with an ordinal house', () => {
+		expect(en.sky.moonHouse('Capricorn', 8)).toBe('Moon in Capricorn, your 8th house');
+		const ords = [1, 2, 3, 11, 12].map((h) => en.sky.moonHouse('X', h).replace('Moon in X, your ', '').replace(' house', ''));
+		expect(ords).toEqual(['1st', '2nd', '3rd', '11th', '12th']);
+	});
+
+	it('writes dates and distances in time', () => {
+		expect(dayMonthYear('en', new Date(Date.UTC(2027, 9, 21, 12)))).toBe('21 October 2027');
+		expect(relativeDay('en', 0, 'Today')).toBe('Today');
+		expect(relativeDay('en', 12, 'Today')).toBe('in 12 days');
+		expect(relativeDay('en', -120, 'Today')).toBe('4 months ago');
+	});
+
+	it('writes a span with its next exact day', () => {
+		const chart = transitTestChart();
+		const span = transitSpans(chart, noonJd('2025-06-01'), noonJd('2028-12-31')).find(
+			(s) => s.transit === 'uranus' && s.natal === 'asc' && s.type === 'conjunction'
+		)!;
+		expect(spanLine(en, 'en', span, noonJd('2026-11-13'))).toBe('Jul 2026 to Mar 2028 · exact 20 May');
+		expect(spanLine(en, 'en', span, noonJd('2027-12-01'))).toBe('Jul 2026 to Mar 2028 · was exact 20 May');
+	});
+});
+
+describe('every language', () => {
+	it('has a clean sentence for every transit and meaning', async () => {
+		for (const locale of LOCALES) {
+			const m = await loadMessages(locale);
+			for (const t of TRANSIT_BODIES) {
+				for (const n of TARGETS) {
+					const meaning = meaningLine(m, t, n);
+					expect(meaning, `${locale} ${t} ${n}`).toBeTruthy();
+					expect(meaning).not.toMatch(/—| – /);
+					for (const a of ASPECTS) {
+						const name = transitName(m, t, a, n);
+						expect(name, `${locale} ${t} ${a} ${n}`).toBeTruthy();
+						expect(name).not.toMatch(/—| – /);
+					}
+				}
+			}
+		}
+	});
+});

@@ -394,6 +394,46 @@ const zh: Messages = {
 			],
 			unknownTime: '出生时间未知：没有拉格纳，也没有大运。如列出宫位，则从月亮起算。'
 		}
+	},
+	sky: {
+		birthChart: '本命盘',
+		withSky: '叠加今日天象',
+		date: '日期',
+		prevDay: '前一天',
+		nextDay: '后一天',
+		play: '播放',
+		pause: '暂停',
+		today: '今天',
+		yourSky: '你的天空',
+		strongest: '这一天最强的行运',
+		quiet: '这一天没有大的行运。一段平静的时期。',
+		next12: '未来 12 个月',
+		moon: (sign: string) => `月亮在${sign}`,
+		moonHouse: (sign: string, house: number) => `月亮在${sign}，你的第${house}宫`,
+		span: (start: string, end: string) => `${start}至${end}`,
+		exact: (day: string) => `${day}精确`,
+		wasExact: (day: string) => `${day}曾精确`,
+		name: {
+			conjunction: (t: string, n: string) => `${t}合${n}`,
+			sextile: (t: string, n: string) => `${t}六合${n}`,
+			square: (t: string, n: string) => `${t}刑${n}`,
+			trine: (t: string, n: string) => `${t}拱${n}`,
+			opposition: (t: string, n: string) => `${t}冲${n}`
+		},
+		natal: {
+			sun: '你的太阳', moon: '你的月亮', mercury: '你的水星', venus: '你的金星', mars: '你的火星',
+			jupiter: '你的木星', saturn: '你的土星', asc: '你的上升点', mc: '你的天顶'
+		},
+		theme: { jupiter: '成长与好运', saturn: '考验与秩序', uranus: '突然的变化', neptune: '梦想与迷雾', pluto: '深层转变' },
+		area: {
+			sun: '自我', moon: '情绪', mercury: '思考与表达', venus: '爱情与金钱', mars: '行动力与怒气',
+			jupiter: '运气', saturn: '责任', asc: '给人的印象', mc: '事业与名声'
+		},
+		meaning: (theme: string, area: string) => `${area}方面：${theme}`,
+		overall: '总体',
+		readingToday: '针对你今天的天空',
+		readingOn: (date: string) => `针对你${date}的天空`,
+		viewTitle: (date: string) => `你的天空 · ${date}`
 	}
 };
 

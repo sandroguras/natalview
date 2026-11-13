@@ -423,6 +423,46 @@ const fr: Messages = {
 			],
 			unknownTime: 'L’heure de naissance est inconnue : il n’y a ni Lagna ni périodes. Les maisons, si elles figurent, partent de la Lune.'
 		}
+	},
+	sky: {
+		birthChart: 'Thème natal',
+		withSky: 'Avec le ciel du jour',
+		date: 'Jour',
+		prevDay: 'Jour précédent',
+		nextDay: 'Jour suivant',
+		play: 'Lecture',
+		pause: 'Mettre en pause',
+		today: 'Aujourd’hui',
+		yourSky: 'Votre ciel',
+		strongest: 'Le plus fort ce jour-là',
+		quiet: 'Aucun grand transit ce jour-là. Une période calme.',
+		next12: 'Les 12 prochains mois',
+		moon: (sign: string) => `Lune en ${sign}`,
+		moonHouse: (sign: string, house: number) => `Lune en ${sign}, votre maison ${house}`,
+		span: (start: string, end: string) => `${start} → ${end}`,
+		exact: (day: string) => `exact le ${day}`,
+		wasExact: (day: string) => `était exact le ${day}`,
+		name: {
+			conjunction: (t: string, n: string) => `${t} sur ${n}`,
+			sextile: (t: string, n: string) => `${t} en sextile à ${n}`,
+			square: (t: string, n: string) => `${t} en carré à ${n}`,
+			trine: (t: string, n: string) => `${t} en trigone à ${n}`,
+			opposition: (t: string, n: string) => `${t} en opposition à ${n}`
+		},
+		natal: {
+			sun: 'votre Soleil', moon: 'votre Lune', mercury: 'votre Mercure', venus: 'votre Vénus', mars: 'votre Mars',
+			jupiter: 'votre Jupiter', saturn: 'votre Saturne', asc: 'votre Ascendant', mc: 'votre Milieu du Ciel'
+		},
+		theme: { jupiter: 'croissance et chance', saturn: 'épreuves et structure', uranus: 'changement soudain', neptune: 'rêves et brouillard', pluto: 'transformation profonde' },
+		area: {
+			sun: 'dans votre identité', moon: 'dans vos émotions', mercury: 'dans votre façon de penser et de parler', venus: 'en amour et en argent', mars: 'dans votre énergie et votre colère',
+			jupiter: 'dans votre chance', saturn: 'dans vos devoirs', asc: 'dans l’image que vous donnez', mc: 'dans votre carrière et votre réputation'
+		},
+		meaning: (theme: string, area: string) => `${theme} ${area}`,
+		overall: 'Vue d’ensemble',
+		readingToday: 'pour votre ciel d’aujourd’hui',
+		readingOn: (date: string) => `pour votre ciel du ${date}`,
+		viewTitle: (date: string) => `Votre ciel · ${date}`
 	}
 };
 

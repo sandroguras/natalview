@@ -410,6 +410,46 @@ const ro: Messages = {
 			],
 			unknownTime: 'Ora nașterii nu este cunoscută: nu există Lagna și nici perioade. Casele, dacă apar, se numără de la Lună.'
 		}
+	},
+	sky: {
+		birthChart: 'Harta natală',
+		withSky: 'Cu cerul de azi',
+		date: 'Data',
+		prevDay: 'Ziua anterioară',
+		nextDay: 'Ziua următoare',
+		play: 'Pornește',
+		pause: 'Pauză',
+		today: 'Azi',
+		yourSky: 'Cerul tău',
+		strongest: 'Cele mai puternice în această zi',
+		quiet: 'Niciun tranzit mare în această zi. O perioadă liniștită.',
+		next12: 'Următoarele 12 luni',
+		moon: (sign: string) => `Luna în ${sign}`,
+		moonHouse: (sign: string, house: number) => `Luna în ${sign}, casa ta ${house}`,
+		span: (start: string, end: string) => `${start} → ${end}`,
+		exact: (day: string) => `exact pe ${day}`,
+		wasExact: (day: string) => `a fost exact pe ${day}`,
+		name: {
+			conjunction: (t: string, n: string) => `${t} pe ${n}`,
+			sextile: (t: string, n: string) => `${t} în sextil cu ${n}`,
+			square: (t: string, n: string) => `${t} în careu cu ${n}`,
+			trine: (t: string, n: string) => `${t} în trigon cu ${n}`,
+			opposition: (t: string, n: string) => `${t} în opoziție cu ${n}`
+		},
+		natal: {
+			sun: 'Soarele tău', moon: 'Luna ta', mercury: 'Mercurul tău', venus: 'Venus ta', mars: 'Marte tău',
+			jupiter: 'Jupiter tău', saturn: 'Saturnul tău', asc: 'Ascendentul tău', mc: 'Mijlocul Cerului tău'
+		},
+		theme: { jupiter: 'creștere și noroc', saturn: 'încercări și structură', uranus: 'schimbare bruscă', neptune: 'vise și ceață', pluto: 'transformare profundă' },
+		area: {
+			sun: 'în cine ești', moon: 'în emoțiile tale', mercury: 'în felul în care gândești și vorbești', venus: 'în dragoste și bani', mars: 'în energie și furie',
+			jupiter: 'în norocul tău', saturn: 'în îndatoririle tale', asc: 'în felul în care te văd ceilalți', mc: 'în carieră și reputație'
+		},
+		meaning: (theme: string, area: string) => `${theme} ${area}`,
+		overall: 'În ansamblu',
+		readingToday: 'pentru cerul tău de azi',
+		readingOn: (date: string) => `pentru cerul tău din ${date}`,
+		viewTitle: (date: string) => `Cerul tău · ${date}`
 	}
 };
 

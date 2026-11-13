@@ -394,6 +394,46 @@ const ja: Messages = {
 			],
 			unknownTime: '出生時刻は不明です。ラグナと大周期はありません。ハウスがある場合は月から数えています。'
 		}
+	},
+	sky: {
+		birthChart: '出生図',
+		withSky: '今日の空を重ねる',
+		date: '日付',
+		prevDay: '前の日',
+		nextDay: '次の日',
+		play: '再生',
+		pause: '一時停止',
+		today: '今日',
+		yourSky: 'あなたの空',
+		strongest: 'この日にいちばん強いもの',
+		quiet: 'この日は大きなトランジットはありません。穏やかな時期です。',
+		next12: 'これからの12か月',
+		moon: (sign: string) => `月は${sign}`,
+		moonHouse: (sign: string, house: number) => `月は${sign}、第${house}ハウス`,
+		span: (start: string, end: string) => `${start}〜${end}`,
+		exact: (day: string) => `${day}に正確な角度`,
+		wasExact: (day: string) => `${day}に正確な角度でした`,
+		name: {
+			conjunction: (t: string, n: string) => `${t}が${n}にコンジャンクション`,
+			sextile: (t: string, n: string) => `${t}が${n}とセクスタイル`,
+			square: (t: string, n: string) => `${t}が${n}とスクエア`,
+			trine: (t: string, n: string) => `${t}が${n}とトライン`,
+			opposition: (t: string, n: string) => `${t}が${n}とオポジション`
+		},
+		natal: {
+			sun: '出生の太陽', moon: '出生の月', mercury: '出生の水星', venus: '出生の金星', mars: '出生の火星',
+			jupiter: '出生の木星', saturn: '出生の土星', asc: 'アセンダント', mc: 'MC'
+		},
+		theme: { jupiter: '成長と幸運', saturn: '試練と秩序', uranus: '突然の変化', neptune: '夢と霧', pluto: '深い変容' },
+		area: {
+			sun: '自分らしさ', moon: '気持ち', mercury: '考え方と話し方', venus: '恋愛とお金', mars: '行動力と怒り',
+			jupiter: '運', saturn: '責任', asc: '周りからの印象', mc: '仕事と評判'
+		},
+		meaning: (theme: string, area: string) => `${area}に${theme}`,
+		overall: '全体',
+		readingToday: '今日の空のリーディング',
+		readingOn: (date: string) => `${date}の空のリーディング`,
+		viewTitle: (date: string) => `あなたの空 · ${date}`
 	}
 };
 

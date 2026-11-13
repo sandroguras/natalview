@@ -410,6 +410,46 @@ const es: Messages = {
 			],
 			unknownTime: 'La hora de nacimiento es desconocida: no hay Lagna ni periodos. Las casas, si aparecen, se cuentan desde la Luna.'
 		}
+	},
+	sky: {
+		birthChart: 'Carta natal',
+		withSky: 'Con el cielo de hoy',
+		date: 'Fecha',
+		prevDay: 'Día anterior',
+		nextDay: 'Día siguiente',
+		play: 'Reproducir',
+		pause: 'Pausa',
+		today: 'Hoy',
+		yourSky: 'Tu cielo',
+		strongest: 'Lo más fuerte este día',
+		quiet: 'Ningún tránsito grande este día. Una etapa tranquila.',
+		next12: 'Los próximos 12 meses',
+		moon: (sign: string) => `Luna en ${sign}`,
+		moonHouse: (sign: string, house: number) => `Luna en ${sign}, tu casa ${house}`,
+		span: (start: string, end: string) => `de ${start} a ${end}`,
+		exact: (day: string) => `exacto el ${day}`,
+		wasExact: (day: string) => `fue exacto el ${day}`,
+		name: {
+			conjunction: (t: string, n: string) => `${t} sobre ${n}`,
+			sextile: (t: string, n: string) => `${t} en sextil con ${n}`,
+			square: (t: string, n: string) => `${t} en cuadratura con ${n}`,
+			trine: (t: string, n: string) => `${t} en trígono con ${n}`,
+			opposition: (t: string, n: string) => `${t} en oposición a ${n}`
+		},
+		natal: {
+			sun: 'tu Sol', moon: 'tu Luna', mercury: 'tu Mercurio', venus: 'tu Venus', mars: 'tu Marte',
+			jupiter: 'tu Júpiter', saturn: 'tu Saturno', asc: 'tu Ascendente', mc: 'tu Medio Cielo'
+		},
+		theme: { jupiter: 'crecimiento y suerte', saturn: 'pruebas y estructura', uranus: 'cambio repentino', neptune: 'sueños y niebla', pluto: 'cambio profundo' },
+		area: {
+			sun: 'en quién eres', moon: 'en tus emociones', mercury: 'en cómo piensas y hablas', venus: 'en el amor y el dinero', mars: 'en tu impulso y tu enojo',
+			jupiter: 'en tu suerte', saturn: 'en tus deberes', asc: 'en cómo te ven', mc: 'en tu carrera y tu reputación'
+		},
+		meaning: (theme: string, area: string) => `${theme} ${area}`,
+		overall: 'General',
+		readingToday: 'para tu cielo de hoy',
+		readingOn: (date: string) => `para tu cielo del ${date}`,
+		viewTitle: (date: string) => `Tu cielo · ${date}`
 	}
 };
 
