@@ -26,7 +26,7 @@ export function pairNames(a: ChartPayload, b: ChartPayload, m: Messages): PairNa
 }
 
 /** A natal chart or a pair; the Jyotish reading has its own prompt (vedicPrompt.ts). */
-export type WesternRequest = Exclude<ReadingRequest, { mode: 'vedic' }>;
+export type WesternRequest = Exclude<ReadingRequest, { mode: 'vedic' } | { mode: 'sky' }>;
 
 export interface Prompt {
 	system: string;
@@ -165,15 +165,7 @@ const signOf = (c: ChartPayload) => {
 const crossLine = (x: CrossAspect) => `A ${BODY[x.a]} ${x.type} B ${BODY[x.b]} (${formatOrb(x.orb)}${x.approx ? ', approximate' : ''})`;
 
 function data(req: WesternRequest, n: PairNames): string {
-	if (req.mode === 'single') {
-		const c = req.chart;
-		const out = ['NATAL CHART', `Settings: ${settingsText(c.settings, c.houseSystemUsed)}`, `Birth time: ${c.timeKnown ? 'known' : 'unknown'}`, '', 'PLANETS AND POINTS', ...chartLines(c)];
-		if (c.cusps) out.push('', 'HOUSE CUSPS', c.cusps.map((x, i) => `${i + 1} ${where(x)}`).join(' | '));
-		if (c.aspects.length) {
-			out.push('', 'ASPECTS (orb)', ...c.aspects.map((a) => `${BODY[a.a]} ${a.type} ${BODY[a.b]} (${formatOrb(a.orb)}, ${a.applying ? 'applying' : 'separating'})`));
-		}
-		return out.join('\n');
-	}
+	if (req.mode === 'single') return natalChartText(req.chart);
 	return [
 		`PERSON A, called "${n.a}"${signOf(req.a)}`, ...chartLines(req.a), '',
 		`PERSON B, called "${n.b}"${signOf(req.b)}`, ...chartLines(req.b), '',
@@ -182,12 +174,23 @@ function data(req: WesternRequest, n: PairNames): string {
 	].join('\n');
 }
 
+/** One natal chart as the model reads it: settings, positions, cusps and aspects (shared with the sky prompt). */
+export function natalChartText(c: ChartPayload): string {
+	const out = ['NATAL CHART', `Settings: ${settingsText(c.settings, c.houseSystemUsed)}`, `Birth time: ${c.timeKnown ? 'known' : 'unknown'}`, '', 'PLANETS AND POINTS', ...chartLines(c)];
+	if (c.cusps) out.push('', 'HOUSE CUSPS', c.cusps.map((x, i) => `${i + 1} ${where(x)}`).join(' | '));
+	if (c.aspects.length) {
+		out.push('', 'ASPECTS (orb)', ...c.aspects.map((a) => `${BODY[a.a]} ${a.type} ${BODY[a.b]} (${formatOrb(a.orb)}, ${a.applying ? 'applying' : 'separating'})`));
+	}
+	return out.join('\n');
+}
+
 /**
  * The prompt for a natal or pair reading; a pair also needs the two people's names (from pairNames). It takes any
  * request, as the page's builders return one, but a Vedic request has its own prompt (buildVedicPrompt).
  */
 export function buildPrompt(req: ReadingRequest, names: PairNames = { a: 'A', b: 'B' }): Prompt {
 	if (req.mode === 'vedic') throw new Error('a Vedic request takes buildVedicPrompt');
+	if (req.mode === 'sky') throw new Error('a sky request takes buildSkyPrompt');
 	const focus = req.mode === 'single' ? SINGLE_FOCUS[req.topic] : PAIR_FOCUS[req.topic];
 	const system = [...rules(req, names), '', `Focus: ${focus}.`, ...unknownTime(req, names)].join('\n');
 	return { system, user: data(req, names), schema: READING_SCHEMA };

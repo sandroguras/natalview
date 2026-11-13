@@ -49,6 +49,9 @@ export const READING_SCHEMA = readingSchema([...ROW_ORDER], ['A', 'B', 'none'], 
 /** A Jyotish reading: a basis item is a graha or the lagna, a sign aspect (drishti) or the current period. */
 export const VEDIC_READING_SCHEMA = readingSchema([...GRAHA_ORDER, 'lagna'], ['none'], ['none', 'drishti', 'period'], [...GRAHA_ORDER, 'none']);
 
+/** A sky reading: a natal placement or aspect ("none"), a planet of the day ("sky", aspect "none") or a transit ("sky", its aspect, the natal point). */
+export const SKY_READING_SCHEMA = readingSchema([...ROW_ORDER], ['sky', 'none'], [...ASPECTS, 'none'], [...ROW_ORDER, 'none']);
+
 const isStrings = (v: unknown): v is string[] => Array.isArray(v) && v.every((x) => typeof x === 'string');
 
 /** A section with every field present and of the right kind (values are held to the schema by the API). */

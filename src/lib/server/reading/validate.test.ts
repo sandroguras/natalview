@@ -183,3 +183,39 @@ describe('parseReadingRequest, Vedic requests built by the page', () => {
 		}
 	});
 });
+
+describe('sky requests', () => {
+	// Imported lazily: the fixture needs the ephemeris, started in beforeAll above.
+	const load = async () => (await import('./skyFixture')).skyFixture;
+
+	it('accepts the page’s request as it is', async () => {
+		const req = wire((await load())());
+		expect(parseReadingRequest(req)).toEqual(req);
+		const timeless = wire((await load())(false));
+		expect(parseReadingRequest(timeless)).toEqual(timeless);
+	});
+
+	it('refuses anything that is not exactly the shape the page sends', async () => {
+		const ok = wire((await load())());
+		const bad: unknown[] = [
+			{ ...ok, sky: { ...ok.sky, date: '2026-11-13' } },
+			{ ...ok, sky: { ...ok.sky, daysFromToday: 731 } },
+			{ ...ok, sky: { ...ok.sky, daysFromToday: 1.5 } },
+			{ ...ok, sky: { ...ok.sky, transits: ok.sky.transits.slice(1) } },
+			{ ...ok, sky: { ...ok.sky, transits: [ok.sky.transits[1], ok.sky.transits[0], ...ok.sky.transits.slice(2)] } },
+			{ ...ok, sky: { ...ok.sky, contacts: [{ ...ok.sky.contacts[0], orb: 2.5 }] } },
+			{ ...ok, sky: { ...ok.sky, contacts: [{ ...ok.sky.contacts[0], transit: 'mars' }] } },
+			{ ...ok, sky: { ...ok.sky, contacts: [{ ...ok.sky.contacts[0], monthsToEnd: 61 }] } },
+			{ ...ok, topic: 'personality' }
+		];
+		for (const b of bad) expect(parseReadingRequest(b)).toBeNull();
+	});
+
+	it('refuses houses or the Moon and angles for a chart without a birth time', async () => {
+		const t = wire((await load())(false));
+		const withHouse = { ...t, sky: { ...t.sky, transits: t.sky.transits.map((x: { house: number | null }) => ({ ...x, house: 1 })) } };
+		expect(parseReadingRequest(withHouse)).toBeNull();
+		const moon = { ...t, sky: { ...t.sky, coming: [{ transit: 'saturn', natal: 'moon', type: 'square', monthsToStart: 3 }] } };
+		expect(parseReadingRequest(moon)).toBeNull();
+	});
+});

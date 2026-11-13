@@ -154,6 +154,17 @@ describe('handleReading', () => {
 		}
 	});
 
+	it('streams a sky reading with the sky prompt and schema', async () => {
+		const { skyFixture } = await import('./skyFixture');
+		const { SKY_READING_SCHEMA } = await import('./schema');
+		const f = fake(pieces(text, 3));
+		const r = await handleReading(JSON.stringify(skyFixture()), deps(f.stream));
+		expect(r.status).toBe(200);
+		expect((await events(r)).at(-1)).toEqual({ t: 'end' });
+		expect(f.calls[0].schema).toBe(SKY_READING_SCHEMA);
+		expect(f.calls[0].user).toContain('ACTIVE TRANSITS');
+	});
+
 	it('refuses a Vedic request with a pair topic before calling the model', async () => {
 		const f = fake([text]);
 		const r = await handleReading(JSON.stringify({ ...knownTime(), topic: 'friendship' }), deps(f.stream));
