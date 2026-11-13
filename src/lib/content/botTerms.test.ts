@@ -29,11 +29,14 @@ describe('BOT_TERMS', () => {
 				expect(t).not.toContain('!');
 			}
 	});
-	it('names all three prices with the right plural', () => {
+	it('names both prices with the right plural, and the free questions with their limit', () => {
 		const words = { en: 'Stars', ru: 'звёзд', uk: 'зірок' } as const;
+		const free = { en: 'free, up to 3 in 24 hours', ru: 'бесплатны, до 3 за 24 часа', uk: 'безкоштовні, до 3 за 24 години' } as const;
 		for (const lang of BOT_TERMS_LOCALES) {
 			const text = all(lang).join('\n');
-			for (const n of [10, 25, 35]) expect(text).toContain(`${n} ${words[lang]}`);
+			for (const n of [25, 35]) expect(text).toContain(`${n} ${words[lang]}`);
+			expect(text).not.toContain(`10 ${words[lang]}`);
+			expect(text).toContain(free[lang]);
 		}
 	});
 	it('says the invoice shows the price, and names /paysupport, 14 days and the contact', () => {

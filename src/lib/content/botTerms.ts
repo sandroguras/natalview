@@ -19,12 +19,12 @@ export interface BotTerms {
 export const BOT_TERMS: Record<BotTermsLocale, BotTerms> = {
 	en: {
 		title: 'Terms of the paid readings in the NatalView bot',
-		updated: 'Last updated 12 November 2026',
+		updated: 'Last updated 13 November 2026',
 		sections: [
 			{
 				heading: 'What you buy',
 				body: [
-					'The bot sells three texts about your birth chart, paid in Telegram Stars: an AI reading of your chart, a compatibility reading with someone you enter, and an answer to one question about your chart.',
+					'The bot sells two texts about your birth chart, paid in Telegram Stars: an in-depth reading of your chart and a compatibility reading with someone you enter. It also answers questions about your chart for free, up to 3 a day.',
 					'The texts are made by Claude, an AI model from Anthropic. They are for self-reflection.',
 					'They are not predictions, and not medical, legal or financial advice.'
 				]
@@ -32,7 +32,7 @@ export const BOT_TERMS: Record<BotTermsLocale, BotTerms> = {
 			{
 				heading: 'Prices',
 				body: [
-					'An AI reading of your chart costs 25 Stars. A compatibility reading costs 35 Stars. An answer to one question costs 10 Stars.',
+					'An in-depth reading of your chart costs 25 Stars. A compatibility reading costs 35 Stars. Answers to questions are free, up to 3 in 24 hours.',
 					'The invoice shows the price before you pay. If you don’t pay, nothing is charged.'
 				]
 			},
@@ -63,12 +63,12 @@ export const BOT_TERMS: Record<BotTermsLocale, BotTerms> = {
 	},
 	ru: {
 		title: 'Условия платных разборов в боте NatalView',
-		updated: 'Обновлено 12 ноября 2026 года',
+		updated: 'Обновлено 13 ноября 2026 года',
 		sections: [
 			{
 				heading: 'Что ты покупаешь',
 				body: [
-					'Бот продаёт три текста о твоей натальной карте за звёзды Telegram: разбор твоей карты от ИИ, разбор совместимости с человеком, которого ты укажешь, и ответ на один вопрос о твоей карте.',
+					'Бот продаёт два текста о твоей натальной карте за звёзды Telegram: подробный разбор твоей карты и разбор совместимости с человеком, которого ты укажешь. А ещё он бесплатно отвечает на вопросы о твоей карте, до 3 в день.',
 					'Тексты пишет Claude, модель ИИ от Anthropic. Они нужны для самопознания.',
 					'Это не предсказания и не медицинский, юридический или финансовый совет.'
 				]
@@ -76,7 +76,7 @@ export const BOT_TERMS: Record<BotTermsLocale, BotTerms> = {
 			{
 				heading: 'Цены',
 				body: [
-					'Разбор твоей карты от ИИ стоит 25 звёзд. Разбор совместимости стоит 35 звёзд. Ответ на один вопрос стоит 10 звёзд.',
+					'Подробный разбор твоей карты стоит 25 звёзд. Разбор совместимости стоит 35 звёзд. Ответы на вопросы бесплатны, до 3 за 24 часа.',
 					'Цена видна в счёте до оплаты. Если ты не оплатишь, ничего не спишется.'
 				]
 			},
@@ -107,12 +107,12 @@ export const BOT_TERMS: Record<BotTermsLocale, BotTerms> = {
 	},
 	uk: {
 		title: 'Умови платних розборів у боті NatalView',
-		updated: 'Оновлено 12 листопада 2026 року',
+		updated: 'Оновлено 13 листопада 2026 року',
 		sections: [
 			{
 				heading: 'Що ти купуєш',
 				body: [
-					'Бот продає три тексти про твою натальну карту за зірки Telegram: розбір твоєї карти від ШІ, розбір сумісності з людиною, яку ти вкажеш, і відповідь на одне запитання про твою карту.',
+					'Бот продає два тексти про твою натальну карту за зірки Telegram: детальний розбір твоєї карти і розбір сумісності з людиною, яку ти вкажеш. А ще він безкоштовно відповідає на запитання про твою карту, до 3 на день.',
 					'Тексти пише Claude, модель ШІ від Anthropic. Вони потрібні для самопізнання.',
 					'Це не передбачення і не медична, юридична чи фінансова порада.'
 				]
@@ -120,7 +120,7 @@ export const BOT_TERMS: Record<BotTermsLocale, BotTerms> = {
 			{
 				heading: 'Ціни',
 				body: [
-					'Розбір твоєї карти від ШІ коштує 25 зірок. Розбір сумісності коштує 35 зірок. Відповідь на одне запитання коштує 10 зірок.',
+					'Детальний розбір твоєї карти коштує 25 зірок. Розбір сумісності коштує 35 зірок. Відповіді на запитання безкоштовні, до 3 за 24 години.',
 					'Ціну видно в рахунку до оплати. Якщо ти не сплатиш, нічого не спишеться.'
 				]
 			},
