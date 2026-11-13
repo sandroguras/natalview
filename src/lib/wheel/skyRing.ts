@@ -27,9 +27,18 @@ export function ringLayout(points: SkyPoint[], asc: number): RingSpot[] {
 	}));
 }
 
-/** A chosen day's sky around the wheel: its planets, the transit lit by a laser line, and how far the ring has built (0 to 1). */
+/** A chosen day's sky around the wheel: its planets, the transit lit by a laser line, and how far its build has gone. */
 export interface WheelSky {
 	points: SkyPoint[];
 	selected: { transit: RingBody; natal: NatalTarget; type: AspectType } | null;
-	build: number;
+	/** Milliseconds since the sky was turned on (the build plays over the first second or two); Infinity = built. */
+	t: number;
+}
+
+/** A full circle as a path starting at the Ascendant and running counter-clockwise like the zodiac, so it can be traced. */
+export function ringPath(r: number, asc: number): string {
+	const a = polar(asc, r, asc);
+	const b = polar(asc + 180, r, asc);
+	const n = (x: number) => x.toFixed(1);
+	return `M ${n(a[0])} ${n(a[1])} A ${r} ${r} 0 1 0 ${n(b[0])} ${n(b[1])} A ${r} ${r} 0 1 0 ${n(a[0])} ${n(a[1])}`;
 }

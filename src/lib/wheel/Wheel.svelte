@@ -5,7 +5,8 @@
 	import { ASPECT_GLYPHS, BODY_GLYPHS, SIGN_GLYPHS, elementOf } from '$lib/astro/glyphs';
 	import { formatLon } from '$lib/astro/format';
 	import type { Chart } from '$lib/astro/types';
-	import { PLAIN_VIEWBOX, RING, SKY_VIEWBOX, ringLayout, type WheelSky } from './skyRing';
+	import { PLAIN_VIEWBOX, RING, SKY_VIEWBOX, ringLayout, ringPath, type WheelSky } from './skyRing';
+	import { SKY_BUILD, skyBuildFrame } from './skyTimeline';
 	import { axisLabels, axisNameTurn, degreeArc, polar, spreadLabels } from './geometry';
 	import {
 		ASPECT_LINE_OPACITY, TIMELINE, afterglow, aspectWindow, easeInOutSine, easeOutQuint, pointWindow, progress
@@ -138,6 +139,12 @@
 		};
 	});
 	const lit = $derived(sky?.selected?.natal ?? null);
+	/** The ring's build: each planet arrives once the tracing laser has passed it (its distance round from the ASC). */
+	const build = $derived(sky ? skyBuildFrame(sky.t, sky.points.map((p) => (((p.lon - asc) % 360) + 360) % 360 / 360)) : null);
+	const tracer = $derived(build && build.band > 0 && build.band < 1 ? [P(asc + build.band * 360, RING.inner), P(asc + build.band * 360, RING.outer)] : []);
+	const laserTip = $derived(
+		skyLaser && build ? [skyLaser.from[0] + (skyLaser.to[0] - skyLaser.from[0]) * build.laser, skyLaser.from[1] + (skyLaser.to[1] - skyLaser.from[1]) * build.laser] : null
+	);
 
 	/** The planet under the mouse: its aspect lines light up and the others step back. */
 	let hovered = $state<string | null>(null);
@@ -184,7 +191,7 @@
 <!-- svelte-ignore a11y_no_noninteractive_tabindex (tabindex is 0 only while role is "button") -->
 <svg
 	viewBox={sky && chart ? SKY_VIEWBOX : PLAIN_VIEWBOX}
-	class:sky-dim={!!skyLaser}
+	class:sky-dim={!!skyLaser && !!build && build.laser >= 1}
 	role={skippable ? 'button' : 'img'}
 	tabindex={skippable ? 0 : -1}
 	aria-label={skippable ? i18n.m.wheel.skipLabel : i18n.m.wheel.label}
@@ -347,21 +354,37 @@
 		</g>
 	{/if}
 
-	{#if chart && sky}
+	{#if chart && sky && build}
 		<!-- The day's sky: one group, so pictures can drop it whole (plainWheelSvg). -->
-		<g data-sky="" opacity={sky.build.toFixed(3)}>
-			<circle cx="500" cy="500" r={(RING.inner + RING.outer) / 2} fill="none" stroke="var(--metal)" stroke-opacity=".07" stroke-width={RING.outer - RING.inner} />
-			<circle cx="500" cy="500" r={RING.inner} fill="none" stroke="var(--metal2)" stroke-width=".7" opacity=".7" />
-			<circle cx="500" cy="500" r={RING.outer} fill="none" stroke="var(--metal2)" stroke-width="1" />
-			{#if skyLaser}
-				{#each skyLaser.halos as h}<circle cx={f(h[0])} cy={f(h[1])} r="30" fill="var(--laser)" opacity=".35" filter="url(#{laserId})" />{/each}
-				<line x1={f(skyLaser.from[0])} y1={f(skyLaser.from[1])} x2={f(skyLaser.to[0])} y2={f(skyLaser.to[1])} stroke="var(--laser)" stroke-width="5" opacity=".55" filter="url(#{laserId})" />
-				<line x1={f(skyLaser.from[0])} y1={f(skyLaser.from[1])} x2={f(skyLaser.to[0])} y2={f(skyLaser.to[1])} stroke="var(--laser)" stroke-width="1.6" stroke-dasharray={skyLaser.dashed ? '7 6' : undefined} />
+		<g data-sky="">
+			<circle cx="500" cy="500" r={(RING.inner + RING.outer) / 2} fill="none" stroke="var(--metal)" stroke-opacity={(0.07 * build.band).toFixed(3)} stroke-width={RING.outer - RING.inner} />
+			<path d={ringPath(RING.inner, asc)} fill="none" stroke="var(--metal2)" stroke-width=".7" opacity=".7" pathLength="1" stroke-dasharray="1" stroke-dashoffset={(1 - build.band).toFixed(4)} />
+			<path d={ringPath(RING.outer, asc)} fill="none" stroke="var(--metal2)" stroke-width="1" pathLength="1" stroke-dasharray="1" stroke-dashoffset={(1 - build.band).toFixed(4)} />
+			{#each tracer as tip}
+				<g filter="url(#{laserId})">
+					<circle cx={f(tip[0])} cy={f(tip[1])} r="7" fill="var(--laser)" opacity=".6" />
+					<circle cx={f(tip[0])} cy={f(tip[1])} r="2.6" fill="var(--laser-core)" />
+				</g>
+			{/each}
+			{#if skyLaser && laserTip && build.laser > 0}
+				{#each skyLaser.halos as h}<circle cx={f(h[0])} cy={f(h[1])} r="30" fill="var(--laser)" opacity={(0.35 * build.halo).toFixed(3)} filter="url(#{laserId})" />{/each}
+				<line x1={f(skyLaser.from[0])} y1={f(skyLaser.from[1])} x2={f(laserTip[0])} y2={f(laserTip[1])} stroke="var(--laser)" stroke-width="5" opacity=".55" filter="url(#{laserId})" />
+				<line x1={f(skyLaser.from[0])} y1={f(skyLaser.from[1])} x2={f(laserTip[0])} y2={f(laserTip[1])} stroke="var(--laser)" stroke-width="1.6" stroke-dasharray={skyLaser.dashed ? '7 6' : undefined} />
+				{#if build.laser < 1}
+					<g filter="url(#{laserId})">
+						<circle cx={f(laserTip[0])} cy={f(laserTip[1])} r="7" fill="var(--laser)" opacity=".6" />
+						<circle cx={f(laserTip[0])} cy={f(laserTip[1])} r="2.6" fill="var(--laser-core)" />
+					</g>
+				{/if}
 			{/if}
-			{#each ring as r (r.id)}
-				<line x1={f(r.tick[0][0])} y1={f(r.tick[0][1])} x2={f(r.tick[1][0])} y2={f(r.tick[1][1])} stroke="var(--metal)" stroke-width="1.6" />
-				<text class="sym skyg" x={f(r.glyph[0])} y={f(r.glyph[1])} font-size="36" text-anchor="middle" dominant-baseline="central" fill="var(--metal)" paint-order="stroke" stroke="var(--bg)" stroke-width="5" stroke-linejoin="round" opacity={skyLaser && sky.selected?.transit !== r.id ? 0.55 : 1}>{BODY_GLYPHS[r.id].glyph}</text>
-				{#if r.retro}<text class="skyr" x={f(r.retro[0])} y={f(r.retro[1])} font-size="13" font-family="IBM Plex Mono, monospace" text-anchor="middle" dominant-baseline="central" fill="var(--hard)">R</text>{/if}
+			{#each ring as r, i (r.id)}
+				{@const q = build.glyphs[i]}
+				{#if q > 0}
+					{@const g = q < 1 ? P(Math.atan2(500 - r.glyph[1], r.glyph[0] - 500) * 180 / Math.PI + asc - 180, RING.glyph + SKY_BUILD.glyphLift * (1 - q)) : r.glyph}
+					<line x1={f(r.tick[0][0])} y1={f(r.tick[0][1])} x2={f(r.tick[1][0])} y2={f(r.tick[1][1])} stroke="var(--metal)" stroke-width="1.6" />
+					<text class="sym skyg" x={f(g[0])} y={f(g[1])} font-size="36" text-anchor="middle" dominant-baseline="central" fill="var(--metal)" paint-order="stroke" stroke="var(--bg)" stroke-width="5" stroke-linejoin="round" opacity={(q * (skyLaser && build.laser >= 1 && sky.selected?.transit !== r.id ? 0.55 : 1)).toFixed(3)}>{BODY_GLYPHS[r.id].glyph}</text>
+					{#if r.retro}<text class="skyr" x={f(r.retro[0])} y={f(r.retro[1])} font-size="13" font-family="IBM Plex Mono, monospace" text-anchor="middle" dominant-baseline="central" fill="var(--hard)" opacity={q.toFixed(3)}>R</text>{/if}
+				{/if}
 			{/each}
 		</g>
 	{/if}
