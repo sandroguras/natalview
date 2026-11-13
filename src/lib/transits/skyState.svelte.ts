@@ -5,6 +5,7 @@ import {
 	type ActiveTransit, type NatalTarget, type SkyPoint, type TransitBody, type TransitSpan
 } from '$lib/astro/transits';
 import type { AspectType, Chart } from '$lib/astro/types';
+import type { SkyTopic } from '$lib/reading/types';
 import { jdNow } from '$lib/vedic/dashaView';
 
 export { SKY_MAX_DAY, SKY_MIN_DAY };
@@ -30,6 +31,8 @@ export class SkyState {
 	day = $state(0);
 	playing = $state(false);
 	pick = $state<SkyPick>({ from: 'list', index: 0 });
+	/** The sky reading's focus, shared by the panel's and the bottom action block. */
+	topic = $state<SkyTopic>('overall');
 	/** null until the first turn on; worked out a moment later so the ring can appear first. */
 	spans = $state.raw<TransitSpan[] | null>(null);
 	nowJd = $state(0);

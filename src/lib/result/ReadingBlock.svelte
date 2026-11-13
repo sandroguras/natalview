@@ -53,6 +53,16 @@
 						<span>{grahaName(b.from, msg)}</span><span>→</span><span>{grahaName(b.to, msg)}</span>
 					{:else if b.kind === 'period'}
 						<span>{msg.vedic.basis.period(grahaName(b.maha, msg), grahaName(b.antar, msg))}</span>
+					{:else if b.kind === 'transit'}
+						<span class="skyb">{@render body(b.transit)}</span>
+						<span class="sym {ASPECT_TONE[b.type]}">{ASPECT_GLYPHS[b.type]}</span>
+						<span class="natal">{@render body(b.natal)}</span>
+						<span class="num">{msg.reading.orb(formatOrb(b.orb))}</span>
+					{:else if b.kind === 'skyPlacement'}
+						<span class="skyb">{@render body(b.id)}</span>
+						<span class="sym {elementOf(Math.floor(b.lon / 30) % 12)}">{SIGN_GLYPHS[Math.floor(b.lon / 30) % 12]}</span>
+						<span class="num">{formatDegMin(b.lon)}</span>
+						{#if b.house !== null}<span class="house">{msg.reading.house(b.house)}</span>{/if}
 					{:else}
 						{@render chip(b.aOwner)}{@render body(b.a)}
 						<span class="sym {ASPECT_TONE[b.type]}">{ASPECT_GLYPHS[b.type]}</span>
@@ -86,6 +96,9 @@
 	.num { font: 400 0.75rem var(--mono); font-variant-numeric: tabular-nums; }
 	.house { color: var(--dim); font-size: 0.75rem; }
 	.dot { color: var(--faint); }
+	/* A planet of the chosen day is gold, as on the ring; the natal point it touches is ink. */
+	.skyb { color: var(--metal); }
+	.natal { color: var(--ink); }
 	.chip { display: inline-block; min-width: 1.125rem; padding: 0 0.375rem; border-radius: 0.1875rem; color: var(--ink); font: 600 0.625rem/1.125rem var(--sans); text-align: center; }
 	.chip.a { background: var(--chip-a); }
 	.chip.b { background: var(--chip-b); }

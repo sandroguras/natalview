@@ -5,23 +5,30 @@ import type { AspectType, BodyId, Chart, Point } from '$lib/astro/types';
 import { currentPeriod } from '$lib/vedic/dasha';
 import { jdNow } from '$lib/vedic/dashaView';
 import type { GrahaId, VedicChart, VedicPoint } from '$lib/vedic/types';
-import type { BasisRef } from './types';
+import type { NatalTarget, RingBody, TransitBody } from '$lib/astro/transits';
+import type { BasisRef, SkyPayload } from './types';
 
 export type BasisContext =
 	| { mode: 'single'; chart: Chart }
 	| { mode: 'pair'; a: Chart; b: Chart; cross: CrossAspect[] }
-	| { mode: 'vedic'; chart: VedicChart };
+	| { mode: 'vedic'; chart: VedicChart }
+	/** A sky reading: the natal chart and the day's sky exactly as the request sent it. */
+	| { mode: 'sky'; chart: Chart; sky: SkyPayload };
 
 export type ResolvedBasis =
 	| { kind: 'placement'; owner: 'A' | 'B' | null; point: Point }
 	| { kind: 'aspect'; a: BodyId; b: BodyId; type: AspectType; orb: number; aOwner: 'A' | null; bOwner: 'B' | null }
 	| { kind: 'graha'; point: VedicPoint }
 	| { kind: 'drishti'; from: GrahaId; to: GrahaId }
-	| { kind: 'period'; maha: GrahaId; antar: GrahaId };
+	| { kind: 'period'; maha: GrahaId; antar: GrahaId }
+	| { kind: 'transit'; transit: TransitBody; type: AspectType; natal: NatalTarget; orb: number }
+	| { kind: 'skyPlacement'; id: RingBody; lon: number; house: number | null; retrograde: boolean };
 
 /** The chart's own data for `ref`, or null when the chart has no such placement or aspect (it is then not shown). */
 export function resolveBasis(ref: BasisRef, ctx: BasisContext): ResolvedBasis | null {
 	if (ctx.mode === 'vedic') return resolveVedic(ref, ctx.chart);
+	if (ctx.mode === 'sky' && ref.owner === 'sky') return resolveSky(ref, ctx.sky);
+	if (ctx.mode === 'sky') return resolveBasis(ref, { mode: 'single', chart: ctx.chart });
 	if (ref.aspect === 'drishti' || ref.aspect === 'period') return null;
 	if (ref.aspect === 'none') {
 		const chart = ctx.mode === 'single' ? ctx.chart : ref.owner === 'A' ? ctx.a : ref.owner === 'B' ? ctx.b : null;
@@ -35,6 +42,16 @@ export function resolveBasis(ref: BasisRef, ctx: BasisContext): ResolvedBasis | 
 	}
 	const x = ctx.cross.find((c) => c.type === ref.aspect && c.a === ref.body && c.b === ref.other);
 	return x ? { kind: 'aspect', a: x.a, b: x.b, type: x.type, orb: x.orb, aOwner: 'A', bOwner: 'B' } : null;
+}
+
+/** A planet of the day, or a transit to a natal point, from the sky the request sent. */
+function resolveSky(ref: BasisRef, sky: SkyPayload): ResolvedBasis | null {
+	if (ref.aspect === 'none') {
+		const t = sky.transits.find((x) => x.id === ref.body);
+		return t ? { kind: 'skyPlacement', id: t.id, lon: t.lon, house: t.house, retrograde: t.retrograde } : null;
+	}
+	const c = sky.contacts.find((x) => x.transit === ref.body && x.type === ref.aspect && x.natal === ref.other);
+	return c ? { kind: 'transit', transit: c.transit, type: c.type, natal: c.natal, orb: c.orb } : null;
 }
 
 /**

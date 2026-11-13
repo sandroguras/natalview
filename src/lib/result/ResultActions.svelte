@@ -13,6 +13,9 @@
 	import { tick } from 'svelte';
 	import { downloadBlob, downloadText } from '$lib/ui/download';
 	import { plainWheelSvg } from '$lib/wheel/plain';
+	import { useSky } from '$lib/transits/context';
+	import { dayMonthYear, jdToDate } from '$lib/transits/text';
+	import { SKY_TOPICS, type SkyTopic } from '$lib/reading/types';
 	/**
 	 * What a visitor can do with a chart: the reading focus and the on-site reading, Download and Share.
 	 * Shown twice on the page: in the result panel and again under the chart data, so nobody has to scroll back
@@ -31,6 +34,11 @@
 	} = $props();
 
 	const msg = $derived(i18n.m);
+	const skyOf = useSky();
+	/** With the day's sky on, the reading button writes the sky reading of the chosen day. */
+	const sky = $derived(skyOf()?.on ? skyOf() : null);
+	const skyName = (t: SkyTopic) => (t === 'overall' ? msg.sky.overall : msg.topics[t]);
+	const skySub = $derived(sky ? (sky.day === 0 ? msg.sky.readingToday : msg.sky.readingOn(dayMonthYear(i18n.locale, jdToDate(sky.jd)))) : '');
 
 
 	/** Both pictures, as files ready to hand to the share sheet or the download. New when the chart or language changes. */
@@ -80,7 +88,11 @@
 	const buildShareUrl = () => chartUrl(location.origin, shareFragment(share));
 </script>
 
-<ReadingButton mode="single" topics={READING_TOPICS} bind:topic topicName={(t) => msg.topics[t]} {place} />
+{#if sky}
+	<ReadingButton mode="single" topics={SKY_TOPICS} bind:topic={sky.topic} topicName={skyName} {place} sub={skySub} />
+{:else}
+	<ReadingButton mode="single" topics={READING_TOPICS} bind:topic topicName={(t) => msg.topics[t]} {place} />
+{/if}
 <ActionMenus
 	ids="drawer" {place} imageSub={msg.download.imageSub} textSub={msg.download.textSub}
 	onimage={downloadImage} ontext={download}

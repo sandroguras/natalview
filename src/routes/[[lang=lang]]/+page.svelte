@@ -10,7 +10,7 @@
 	import type { BirthFormValue } from '$lib/form/types';
 	import ResultPanel from '$lib/result/ResultPanel.svelte';
 	import ResultActions from '$lib/result/ResultActions.svelte';
-	import { READING_TOPICS, type ReadingTopic } from '$lib/reading/types';
+	import { READING_TOPICS, SKY_TOPICS, type ReadingTopic, type SkyTopic } from '$lib/reading/types';
 	import { ReadingSession, type AnyTopic } from '$lib/reading/session.svelte';
 	import { setReadingSession } from '$lib/reading/view';
 	import ReadingView from '$lib/result/ReadingView.svelte';
@@ -25,6 +25,8 @@
 	import { SkyState } from '$lib/transits/skyState.svelte';
 	import { setSkyState } from '$lib/transits/context';
 	import { skyBuildTotal } from '$lib/wheel/skyTimeline';
+	import { skyPayload } from '$lib/transits/skyPayload';
+	import { dayMonthYear, jdToDate } from '$lib/transits/text';
 	import ChartTable from '$lib/table/ChartTable.svelte';
 	import Footer from '$lib/ui/Footer.svelte';
 	import SiteHeader from '$lib/ui/SiteHeader.svelte';
@@ -481,12 +483,24 @@
 
 	// Readings belong to the chart (or pair) on screen: another one drops them, and an unfinished one stops.
 	$effect(() => {
-		reading.setSource(chart ? (paired && pair ? { mode: 'pair', a: paired.a, b: paired.b, cross: pair.cross } : { mode: 'single', chart }) : null, i18n.locale);
+		const s = sky;
+		const skyOn = skyHere && s?.on;
+		reading.setSource(
+			chart
+				? paired && pair
+					? { mode: 'pair', a: paired.a, b: paired.b, cross: pair.cross }
+					: skyOn && s
+						? { mode: 'sky', chart, day: s.day, dateLabel: dayMonthYear(i18n.locale, jdToDate(s.jd)), payload: () => skyPayload(s.chart, s.spans ?? [], s.jd, s.day) }
+						: { mode: 'single', chart }
+				: null,
+			i18n.locale
+		);
 	});
 
 	/** A topic picked inside the reading view: the select follows, and that reading is shown (or written). */
 	function pickReading(t: AnyTopic) {
 		if (reading.mode === 'pair') pairTopic = t as PairTopic;
+		else if (reading.mode === 'sky' && sky) sky.topic = t as SkyTopic;
 		else topic = t as ReadingTopic;
 		reading.start(t, 'view');
 	}
@@ -723,8 +737,8 @@
 {/if}
 
 <ReadingView
-	topics={reading.mode === 'pair' ? PAIR_TOPICS : READING_TOPICS}
-	topicName={(t) => (reading.mode === 'pair' ? msg.pairTopics[t as PairTopic] : msg.topics[t as ReadingTopic])}
+	topics={reading.mode === 'pair' ? PAIR_TOPICS : reading.mode === 'sky' ? SKY_TOPICS : READING_TOPICS}
+	topicName={(t) => (reading.mode === 'pair' ? msg.pairTopics[t as PairTopic] : t === 'overall' ? msg.sky.overall : msg.topics[t as ReadingTopic])}
 	onpick={pickReading}
 />
 <Footer />

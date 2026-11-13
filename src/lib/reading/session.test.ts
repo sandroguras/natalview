@@ -174,3 +174,48 @@ describe('ReadingSession, Vedic chart', () => {
 		expect(s.has('work')).toBe(false);
 	});
 });
+
+describe('sky readings', () => {
+	const sky = (day: number, payloadDays = day) => ({
+		mode: 'sky' as const, chart, day, dateLabel: `day ${day}`,
+		payload: () => ({ daysFromToday: payloadDays, transits: [], contacts: [], coming: [] })
+	});
+
+	it('sends a sky request built when the reading is asked for, and keeps it with the entry', () => {
+		const { s, calls } = session();
+		s.setSource(sky(12), 'en');
+		s.start('overall', 'top');
+		expect(calls[0].req).toMatchObject({ mode: 'sky', topic: 'overall', locale: 'en', sky: { daysFromToday: 12 } });
+		expect(s.shown?.dateLabel).toBe('day 12');
+		expect(s.shown?.ctx).toMatchObject({ mode: 'sky', sky: { daysFromToday: 12 } });
+		expect(track).toHaveBeenCalledWith('reading_request', { topic: 'overall', place: 'top', mode: 'sky' });
+	});
+
+	it('never throws a reading away when the switch flips or the date moves', () => {
+		const { s, calls } = session();
+		s.start('personality', 'top');
+		s.setSource(sky(0), 'en');
+		s.start('overall', 'top');
+		s.setSource(sky(30), 'en');
+		expect(s.has('overall')).toBe(false);
+		s.start('overall', 'top');
+		expect(calls).toHaveLength(3);
+		s.setSource(sky(0), 'en');
+		expect(s.has('overall')).toBe(true);
+		s.setSource({ mode: 'single', chart }, 'en');
+		expect(s.has('personality')).toBe(true);
+		expect(calls.every((c) => !c.signal.aborted)).toBe(true);
+	});
+
+	it('drops every reading for a new chart or language', () => {
+		const { s } = session();
+		s.setSource(sky(0), 'en');
+		s.start('overall', 'top');
+		s.setSource({ ...sky(0), chart: other }, 'en');
+		expect(s.has('overall')).toBe(false);
+		s.setSource({ ...sky(0), chart: other }, 'en');
+		s.start('overall', 'top');
+		s.setSource({ ...sky(0), chart: other }, 'ru');
+		expect(s.has('overall')).toBe(false);
+	});
+});
