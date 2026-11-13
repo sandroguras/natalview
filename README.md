@@ -21,6 +21,13 @@ Live at https://natalview.com, in 13 languages.
 - Births from 1800 to 2399, with historical time zones, daylight-saving gaps and overlaps.
 - Places from GeoNames (towns of 1,000+ people, with former names), or coordinates by hand.
 
+**Your sky (transits)**
+- "With today's sky" under the wheel adds the planets of a chosen day as a gold outer ring. The plain birth chart stays the default, and pictures and links always show it.
+- A date slider (one day at a time, Play, Today) moves the sky from a year back to two years ahead.
+- "Your sky" lists the strongest slow transits of that day (Jupiter to Pluto on your Sun to Saturn, Ascendant and Midheaven) with when they start, peak and end, plus where the Moon is; a timeline shows the next 12 months. Tap one to see it drawn on the wheel.
+- A reading of your sky on the chosen day. It sends the chart and that day's planets and transits, never a date.
+- Sidereal charts compare sidereal with sidereal. Without a birth time the Moon, the angles and houses are left out.
+
 **The Vedic chart**
 - A Jyotish chart at `/vedic`: the square chart in North or South Indian style, sidereal (Lahiri) with whole-sign houses, nakshatras and padas, the navamsa (D9), and sign aspects.
 - The Vimshottari periods: the period running now and the timeline of all nine, and a Jyotish reading with a focus on personality, love and relationships, or work and purpose.
