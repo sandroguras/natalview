@@ -52,8 +52,8 @@ describe('BOT_PRIVACY', () => {
 			expect(text).toContain('natalview.com');
 		}
 	});
-	it('has a paid readings section in every language', () => {
-		const words = { en: ['Paid readings', 'Anthropic', 'no payment records'], ru: ['Платные разборы', 'Anthropic', 'не хранит записей'], uk: ['Платні розбори', 'Anthropic', 'не зберігає записів'] } as const;
+	it('has a readings and questions section in every language', () => {
+		const words = { en: ['Readings and questions', 'Anthropic', 'no payment records'], ru: ['Разборы и вопросы', 'Anthropic', 'не хранит записей'], uk: ['Розбори й запитання', 'Anthropic', 'не зберігає записів'] } as const;
 		for (const lang of BOT_PRIVACY_LOCALES) {
 			const p = BOT_PRIVACY[lang];
 			expect(p.sections.map((s) => s.heading)).toContain(words[lang][0]);
@@ -68,9 +68,20 @@ describe('BOT_PRIVACY', () => {
 			uk: ['розраховується твоя карта', 'отримує лише розраховану карту або обидві карти', 'а якщо ти ставиш запитання, то й текст цього запитання', 'Дати, часу й місця народження він не отримує']
 		} as const;
 		for (const lang of BOT_PRIVACY_LOCALES) {
-			const heading = { en: 'Paid readings', ru: 'Платные разборы', uk: 'Платні розбори' }[lang];
+			const heading = { en: 'Readings and questions', ru: 'Разборы и вопросы', uk: 'Розбори й запитання' }[lang];
 			const paid = BOT_PRIVACY[lang].sections.find((s) => s.heading === heading)!;
 			const text = paid.body.join('\n');
+			for (const w of words[lang]) expect(text).toContain(w);
+		}
+	});
+	it('says the question is not kept, is counted for the daily limit, and /delete keeps that count', () => {
+		const words = {
+			en: ['Your question is not kept.', 'in the last 24 hours', 'deleting doesn’t reset the daily limit'],
+			ru: ['Твой вопрос не хранится.', 'за последние 24 часа', 'удаление не сбрасывало дневной лимит'],
+			uk: ['Твоє запитання не зберігається.', 'за останні 24 години', 'видалення не скидало денний ліміт']
+		} as const;
+		for (const lang of BOT_PRIVACY_LOCALES) {
+			const text = all(lang).join('\n');
 			for (const w of words[lang]) expect(text).toContain(w);
 		}
 	});

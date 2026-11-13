@@ -20,7 +20,7 @@ export interface BotPrivacy {
 export const BOT_PRIVACY: Record<BotPrivacyLocale, BotPrivacy> = {
 	en: {
 		title: 'Privacy policy of the NatalView bot',
-		updated: 'Last updated 12 November 2026',
+		updated: 'Last updated 13 November 2026',
 		sections: [
 			{
 				heading: 'Who runs the bot',
@@ -49,7 +49,7 @@ export const BOT_PRIVACY: Record<BotPrivacyLocale, BotPrivacy> = {
 			{
 				heading: 'Limiting misuse',
 				body: [
-					'To limit misuse, the bot counts how many charts each person made in the last hour. This count holds no birth data.'
+					'To limit misuse, the bot counts how many charts each person made in the last hour and how many questions it answered for them in the last 24 hours. These counts hold no birth data.'
 				]
 			},
 			{
@@ -61,7 +61,7 @@ export const BOT_PRIVACY: Record<BotPrivacyLocale, BotPrivacy> = {
 			{
 				heading: 'Deleting your data',
 				body: [
-					'Send /delete to the bot, and everything it keeps about you is erased at once.',
+					'Send /delete to the bot, and everything it keeps about you is erased at once. Only the count of answered questions stays until its 24 hours are up, so that deleting doesn’t reset the daily limit. It holds no birth data.',
 					'If the bot shuts down, all saved data is deleted.'
 				]
 			},
@@ -74,11 +74,11 @@ export const BOT_PRIVACY: Record<BotPrivacyLocale, BotPrivacy> = {
 				]
 			},
 			{
-				heading: 'Paid readings',
+				heading: 'Readings and questions',
 				body: [
-					'For a paid text, the bot sends your saved birth details to natalview.com, which computes your chart from them. For a compatibility reading it also sends the other person’s details there, and natalview.com computes both charts. Anthropic’s API, which writes the text, gets only the computed chart or charts and, if you ask a question, the text of that question. It does not get a birth date, time or place.',
-					'The other person’s details and your question are kept, encrypted, only until the text is sent, an hour at most.',
-					'The bot keeps no payment records. Telegram keeps the transaction. The daily totals also count invoices, payments and refunds.'
+					'For a paid text or an answer to a question, the bot sends your saved birth details to natalview.com, which computes your chart from them. For a compatibility reading it also sends the other person’s details there, and natalview.com computes both charts. Anthropic’s API, which writes the text, gets only the computed chart or charts and, if you ask a question, the text of that question. It does not get a birth date, time or place.',
+					'The other person’s details are kept, encrypted, only until the text is sent, an hour at most. Your question is not kept.',
+					'The bot keeps no payment records. Telegram keeps the transaction. The daily totals also count invoices, payments, refunds and answered questions.'
 				]
 			},
 			{
@@ -96,7 +96,7 @@ export const BOT_PRIVACY: Record<BotPrivacyLocale, BotPrivacy> = {
 	},
 	ru: {
 		title: 'Политика конфиденциальности бота NatalView',
-		updated: 'Обновлено 12 ноября 2026 года',
+		updated: 'Обновлено 13 ноября 2026 года',
 		sections: [
 			{
 				heading: 'Кто управляет ботом',
@@ -125,7 +125,7 @@ export const BOT_PRIVACY: Record<BotPrivacyLocale, BotPrivacy> = {
 			{
 				heading: 'Защита от злоупотреблений',
 				body: [
-					'Чтобы ограничить злоупотребления, бот считает, сколько карт каждый человек сделал за последний час. В этом счётчике нет данных рождения.'
+					'Чтобы ограничить злоупотребления, бот считает, сколько карт каждый человек сделал за последний час и на сколько его вопросов ответил за последние 24 часа. В этих счётчиках нет данных рождения.'
 				]
 			},
 			{
@@ -137,7 +137,7 @@ export const BOT_PRIVACY: Record<BotPrivacyLocale, BotPrivacy> = {
 			{
 				heading: 'Как всё удалить',
 				body: [
-					'Отправь боту /delete, и всё, что он хранит о тебе, сразу удалится.',
+					'Отправь боту /delete, и всё, что он хранит о тебе, сразу удалится. Остаётся только счётчик ответов на вопросы, до конца его 24 часов, чтобы удаление не сбрасывало дневной лимит. Данных рождения в нём нет.',
 					'Если бот перестанет работать, все сохранённые данные будут удалены.'
 				]
 			},
@@ -150,11 +150,11 @@ export const BOT_PRIVACY: Record<BotPrivacyLocale, BotPrivacy> = {
 				]
 			},
 			{
-				heading: 'Платные разборы',
+				heading: 'Разборы и вопросы',
 				body: [
-					'Для платного текста бот отправляет сохранённые данные рождения на natalview.com, где по ним рассчитывается твоя карта. Для разбора совместимости он отправляет туда и данные другого человека, и natalview.com рассчитывает обе карты. API Anthropic, который пишет текст, получает только рассчитанную карту или обе карты, а если ты задаёшь вопрос, то и текст этого вопроса. Даты, времени и места рождения он не получает.',
-					'Данные другого человека и твой вопрос хранятся в зашифрованном виде только до отправки текста, не дольше часа.',
-					'Бот не хранит записей об оплате. Транзакцию хранит Telegram. В общие итоги по дням входят и счета, и оплаты, и возвраты.'
+					'Для платного текста или ответа на вопрос бот отправляет сохранённые данные рождения на natalview.com, где по ним рассчитывается твоя карта. Для разбора совместимости он отправляет туда и данные другого человека, и natalview.com рассчитывает обе карты. API Anthropic, который пишет текст, получает только рассчитанную карту или обе карты, а если ты задаёшь вопрос, то и текст этого вопроса. Даты, времени и места рождения он не получает.',
+					'Данные другого человека хранятся в зашифрованном виде только до отправки текста, не дольше часа. Твой вопрос не хранится.',
+					'Бот не хранит записей об оплате. Транзакцию хранит Telegram. В общие итоги по дням входят и счета, и оплаты, и возвраты, и ответы на вопросы.'
 				]
 			},
 			{
@@ -172,7 +172,7 @@ export const BOT_PRIVACY: Record<BotPrivacyLocale, BotPrivacy> = {
 	},
 	uk: {
 		title: 'Політика конфіденційності бота NatalView',
-		updated: 'Оновлено 12 листопада 2026 року',
+		updated: 'Оновлено 13 листопада 2026 року',
 		sections: [
 			{
 				heading: 'Хто керує ботом',
@@ -201,7 +201,7 @@ export const BOT_PRIVACY: Record<BotPrivacyLocale, BotPrivacy> = {
 			{
 				heading: 'Захист від зловживань',
 				body: [
-					'Щоб обмежити зловживання, бот рахує, скільки карт кожна людина зробила за останню годину. У цьому лічильнику немає даних народження.'
+					'Щоб обмежити зловживання, бот рахує, скільки карт кожна людина зробила за останню годину і на скільки її запитань відповів за останні 24 години. У цих лічильниках немає даних народження.'
 				]
 			},
 			{
@@ -213,7 +213,7 @@ export const BOT_PRIVACY: Record<BotPrivacyLocale, BotPrivacy> = {
 			{
 				heading: 'Як усе видалити',
 				body: [
-					'Надішли ботові /delete, і все, що він зберігає про тебе, одразу зникне.',
+					'Надішли ботові /delete, і все, що він зберігає про тебе, одразу зникне. Залишається лише лічильник відповідей на запитання, до кінця його 24 годин, щоб видалення не скидало денний ліміт. Даних народження в ньому немає.',
 					'Якщо бот припинить роботу, усі збережені дані буде видалено.'
 				]
 			},
@@ -226,11 +226,11 @@ export const BOT_PRIVACY: Record<BotPrivacyLocale, BotPrivacy> = {
 				]
 			},
 			{
-				heading: 'Платні розбори',
+				heading: 'Розбори й запитання',
 				body: [
-					'Для платного тексту бот надсилає збережені дані народження на natalview.com, де за ними розраховується твоя карта. Для розбору сумісності він надсилає туди й дані іншої людини, і natalview.com розраховує обидві карти. API Anthropic, який пише текст, отримує лише розраховану карту або обидві карти, а якщо ти ставиш запитання, то й текст цього запитання. Дати, часу й місця народження він не отримує.',
-					'Дані іншої людини й твоє запитання зберігаються в зашифрованому вигляді лише до надсилання тексту, не довше години.',
-					'Бот не зберігає записів про оплату. Транзакцію зберігає Telegram. До загальних підсумків за днями входять і рахунки, і оплати, і повернення.'
+					'Для платного тексту або відповіді на запитання бот надсилає збережені дані народження на natalview.com, де за ними розраховується твоя карта. Для розбору сумісності він надсилає туди й дані іншої людини, і natalview.com розраховує обидві карти. API Anthropic, який пише текст, отримує лише розраховану карту або обидві карти, а якщо ти ставиш запитання, то й текст цього запитання. Дати, часу й місця народження він не отримує.',
+					'Дані іншої людини зберігаються в зашифрованому вигляді лише до надсилання тексту, не довше години. Твоє запитання не зберігається.',
+					'Бот не зберігає записів про оплату. Транзакцію зберігає Telegram. До загальних підсумків за днями входять і рахунки, і оплати, і повернення, і відповіді на запитання.'
 				]
 			},
 			{
