@@ -49,7 +49,7 @@
 <div class="bar">
 	<div class="switch" role="group">
 		<button type="button" class:on={!sky.on} aria-pressed={!sky.on} onclick={() => sky.turnOff()}>{m.sky.birthChart}</button>
-		<button type="button" class:on={sky.on} aria-pressed={sky.on} onclick={turnOn}><i class="dot" aria-hidden="true"></i>{m.sky.withSky}</button>
+		<button type="button" class:on={sky.on} aria-pressed={sky.on} onclick={turnOn}>{m.sky.withSky}</button>
 	</div>
 	{#if sky.on}
 		<div class="when">
@@ -78,11 +78,10 @@
 	.bar { width: 100%; max-width: 26.25rem; margin: 1rem auto 0; }
 	/* The site's pill switch (HomeTabs), two parts. */
 	.switch { display: grid; grid-template-columns: 1fr 1fr; gap: 0.25rem; padding: 0.25rem; border: 1px solid var(--line); border-radius: 999px; }
-	.switch button { min-width: 0; min-height: 2.75rem; padding: 0 0.5rem; display: flex; align-items: center; justify-content: center; gap: 0.4rem; border: 1px solid transparent; border-radius: 999px; background: transparent; font: 500 0.875rem var(--sans); color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+	.switch button { min-width: 0; min-height: 2.75rem; padding: 0 0.5rem; display: flex; align-items: center; justify-content: center; border: 1px solid transparent; border-radius: 999px; background: transparent; font: 500 0.875rem var(--sans); color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 	.switch button:hover { color: var(--ink); transform: none; }
 	.switch button.on { background: color-mix(in srgb, var(--metal) 16%, transparent); border-color: var(--metal); color: var(--ink); }
 	.switch button:focus-visible { outline: 2px solid var(--metal); outline-offset: 2px; }
-	.dot { flex: none; width: 0.4375rem; height: 0.4375rem; border-radius: 50%; background: var(--metal); }
 	.when { margin-top: 1.25rem; }
 	.date { margin: 0; text-align: center; font: 400 1.375rem/1.2 var(--serif); }
 	.date span { display: block; margin-top: 0.125rem; font: 400 0.75rem var(--sans); color: var(--dim); }
