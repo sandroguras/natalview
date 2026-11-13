@@ -61,7 +61,7 @@ export const BOT_PRIVACY: Record<BotPrivacyLocale, BotPrivacy> = {
 			{
 				heading: 'Deleting your data',
 				body: [
-					'Send /delete to the bot, and everything it keeps about you is erased at once.',
+					'Send /delete to the bot, and everything it keeps about you is erased at once. Only the count of answered questions stays until its 24 hours are up, so that deleting doesn’t reset the daily limit. It holds no birth data.',
 					'If the bot shuts down, all saved data is deleted.'
 				]
 			},
@@ -137,7 +137,7 @@ export const BOT_PRIVACY: Record<BotPrivacyLocale, BotPrivacy> = {
 			{
 				heading: 'Как всё удалить',
 				body: [
-					'Отправь боту /delete, и всё, что он хранит о тебе, сразу удалится.',
+					'Отправь боту /delete, и всё, что он хранит о тебе, сразу удалится. Остаётся только счётчик ответов на вопросы, до конца его 24 часов, чтобы удаление не сбрасывало дневной лимит. Данных рождения в нём нет.',
 					'Если бот перестанет работать, все сохранённые данные будут удалены.'
 				]
 			},
@@ -213,7 +213,7 @@ export const BOT_PRIVACY: Record<BotPrivacyLocale, BotPrivacy> = {
 			{
 				heading: 'Як усе видалити',
 				body: [
-					'Надішли ботові /delete, і все, що він зберігає про тебе, одразу зникне.',
+					'Надішли ботові /delete, і все, що він зберігає про тебе, одразу зникне. Залишається лише лічильник відповідей на запитання, до кінця його 24 годин, щоб видалення не скидало денний ліміт. Даних народження в ньому немає.',
 					'Якщо бот припинить роботу, усі збережені дані буде видалено.'
 				]
 			},

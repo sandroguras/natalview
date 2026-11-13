@@ -74,11 +74,11 @@ describe('BOT_PRIVACY', () => {
 			for (const w of words[lang]) expect(text).toContain(w);
 		}
 	});
-	it('says the question is not kept and is counted for the daily limit', () => {
+	it('says the question is not kept, is counted for the daily limit, and /delete keeps that count', () => {
 		const words = {
-			en: ['Your question is not kept.', 'in the last 24 hours'],
-			ru: ['Твой вопрос не хранится.', 'за последние 24 часа'],
-			uk: ['Твоє запитання не зберігається.', 'за останні 24 години']
+			en: ['Your question is not kept.', 'in the last 24 hours', 'deleting doesn’t reset the daily limit'],
+			ru: ['Твой вопрос не хранится.', 'за последние 24 часа', 'удаление не сбрасывало дневной лимит'],
+			uk: ['Твоє запитання не зберігається.', 'за останні 24 години', 'видалення не скидало денний ліміт']
 		} as const;
 		for (const lang of BOT_PRIVACY_LOCALES) {
 			const text = all(lang).join('\n');
