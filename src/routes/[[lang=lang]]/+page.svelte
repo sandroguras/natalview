@@ -133,11 +133,22 @@
 	/** Milliseconds since the sky was turned on, for the ring's build; Infinity once built (or with reduced motion). */
 	let skyT = $state(Infinity);
 	let skyRaf = 0;
-	function playSkyBuild() {
+	async function playSkyBuild() {
 		cancelAnimationFrame(skyRaf);
-		if (matchMedia('(prefers-reduced-motion: reduce)').matches || !sky || !chart) return void (skyT = Infinity);
-		const asc = chart.points.find((p) => p.id === 'asc')?.lon ?? 0;
-		const total = skyBuildTotal(sky.sky.map((p) => (((p.lon - asc) % 360) + 360) % 360 / 360));
+		const s = sky;
+		const c = chart;
+		if (!s || !c) return;
+		if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+			skyT = Infinity;
+			return s.loadSpans();
+		}
+		// The ring stays hidden while the year's transits are worked out (a moment that holds the main thread), then
+		// builds without a hitch, ending on the laser to the strongest transit.
+		skyT = 0;
+		await s.loadSpans();
+		if (sky !== s || !s.on) return;
+		const asc = c.points.find((p) => p.id === 'asc')?.lon ?? 0;
+		const total = skyBuildTotal(s.sky.map((p) => (((p.lon - asc) % 360) + 360) % 360 / 360));
 		const t0 = performance.now();
 		skyT = 0;
 		const frame = (now: number) => {

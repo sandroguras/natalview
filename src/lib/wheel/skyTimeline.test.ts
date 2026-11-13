@@ -33,4 +33,14 @@ describe('skyBuildFrame', () => {
 		expect(early.glyphs[0]).toBeGreaterThan(0);
 		expect(early.glyphs[3]).toBe(0);
 	});
+
+	it('uses the owner’s timings: glyphs one after another from the Ascendant, 70 ms apart', () => {
+		expect(SKY_BUILD).toMatchObject({ glyphs: 'stagger', bandMs: 1100, glyphStartMs: 250, glyphStaggerMs: 70, glyphMs: 450, glyphLift: 24, laserDelayMs: 1250, laserMs: 550 });
+		// The second glyph round from the ASC (fraction 0.1) starts 70 ms after the first (fraction 0).
+		const t = SKY_BUILD.glyphStartMs + SKY_BUILD.glyphStaggerMs + 1;
+		const f = skyBuildFrame(t, fr);
+		expect(f.glyphs[0]).toBeGreaterThan(0);
+		expect(f.glyphs[1]).toBeGreaterThan(0);
+		expect(f.glyphs[2]).toBe(0);
+	});
 });

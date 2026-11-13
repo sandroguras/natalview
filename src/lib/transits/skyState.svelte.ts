@@ -33,7 +33,7 @@ export class SkyState {
 	pick = $state<SkyPick>({ from: 'list', index: 0 });
 	/** The sky reading's focus, shared by the panel's and the bottom action block. */
 	topic = $state<SkyTopic>('overall');
-	/** null until the first turn on; worked out a moment later so the ring can appear first. */
+	/** null until loadSpans() has run: the page asks for them once the ring has built, so the build plays smoothly. */
 	spans = $state.raw<TransitSpan[] | null>(null);
 	nowJd = $state(0);
 
@@ -60,18 +60,32 @@ export class SkyState {
 	constructor(
 		readonly chart: Chart,
 		private now: () => number = () => jdNow(),
-		private defer: (f: () => void) => void = (f) => setTimeout(f, 0)
+		private defer: (f: () => void, ms: number) => void = (f, ms) => void setTimeout(f, ms)
 	) {}
+
+	private ready: Promise<void> | null = null;
 
 	turnOn(): void {
 		if (!this.nowJd) this.nowJd = this.now();
 		this.on = true;
-		if (!this.spans) {
-			const { from, to } = skyWindow(this.nowJd);
-			this.defer(() => {
-				this.spans = transitSpans(this.chart, from, to);
-			});
+	}
+
+	/**
+	 * Works out the transits of the whole slider range, `afterMs` from now, once; resolves when they are there. The
+	 * calculation holds the main thread for a moment, so the page waits for it before playing the ring's build.
+	 */
+	loadSpans(afterMs = 0): Promise<void> {
+		if (this.spans) return Promise.resolve();
+		if (!this.ready) {
+			const { from, to } = skyWindow(this.nowJd || this.now());
+			this.ready = new Promise((done) =>
+				this.defer(() => {
+					this.spans = transitSpans(this.chart, from, to);
+					done();
+				}, afterMs)
+			);
 		}
+		return this.ready;
 	}
 
 	turnOff(): void {

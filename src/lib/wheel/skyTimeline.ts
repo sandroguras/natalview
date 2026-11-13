@@ -1,12 +1,11 @@
-// How the sky ring builds when the visitor turns the sky on (tuned on mockups/transits-ring-prototype.html): a laser
-// traces the ring from the Ascendant round the zodiac, each planet arrives once the laser has passed it, then the lit
-// transit's laser line is drawn to its natal point.
+// How the sky ring builds when the visitor turns the sky on: a laser traces the ring from the Ascendant round the
+// zodiac while the planets arrive one after another in zodiac order from the Ascendant, then the lit transit's laser
+// line is drawn to its natal point. Timings picked by the owner on mockups/transits-ring-prototype.html (2026-11-13).
 import { easeInOutSine } from './timeline';
 
-// PROVISIONAL: the prototype's starting values, until the owner picks theirs.
 export const SKY_BUILD = {
 	/** 'laser': each glyph starts when the tracing laser passes it; 'stagger': one after another from the Ascendant. */
-	glyphs: 'laser' as 'laser' | 'stagger',
+	glyphs: 'stagger' as 'laser' | 'stagger',
 	bandMs: 1100,
 	glyphStartMs: 250,
 	glyphStaggerMs: 70,
