@@ -267,6 +267,11 @@ const tr: Messages = {
 	},
 	aspects: { conjunction: 'kavuşum', sextile: 'altmışlık', square: 'kare', trine: 'üçgen', opposition: 'karşıt' },
 	pair: {
+		/** Title and description of the page opened on Compatibility (/compatibility/), for search and link previews. */
+		head: {
+			title: 'Doğum tarihine göre burç uyumu: iki kişi için ücretsiz sinastri haritası | NatalView',
+			description: 'İki doğum haritasını ücretsiz ve üyelik gerektirmeden karşılaştır: iki harita yan yana, aranızdaki açılar ve sayfada yazılan bir yorum.'
+		},
 		add: 'Uyum: ikinci bir kişi ekle',
 		firstPerson: 'Birinci kişi',
 		secondTitle: 'İkinci kişi',
@@ -468,6 +473,29 @@ const tr: Messages = {
 		readingToday: 'bugünkü gökyüzün için',
 		readingOn: (date: string) => `${date} tarihindeki gökyüzün için`,
 		viewTitle: (date: string) => `Gökyüzün · ${date}`
+	},
+	/** "Questions people ask" at the bottom of each chart page, also given to search engines as FAQ markup. */
+	faq: {
+		title: 'Sık sorulan sorular',
+		natal: [
+			{ q: 'NatalView ücretsiz mi?', a: 'Evet. Harita, konumların tam tablosu ve bu sayfadaki yorum ücretsiz; üye olman da gerekmiyor.' },
+			{ q: 'Kesin doğum saatime ihtiyacım var mı?', a: 'Yükselen ve evler için evet: Yükselen burç yaklaşık iki saatte bir değişir. Saat olmadan da her gezegeni burcuyla birlikte görürsün; “Doğum saatimi bilmiyorum” kutusunu işaretlemen yeterli.' },
+			{ q: 'Hangi zodyak ve ev sistemi kullanılıyor?', a: 'Batılı astrologların çoğu gibi tropikal zodyak ve Placidus evleri. Ayarlar’dan sideral zodyağa ya da Tam Burç, Koch veya Eşit gibi başka bir ev sistemine geçebilirsin.' },
+			{ q: 'Harita ne kadar doğru?', a: 'Konumlar, profesyonel astroloji yazılımlarının kullandığı verilerle aynı olan Swiss Ephemeris’ten gelir; doğduğun dakika ve yer için, o tarihin saat dilimi ve yaz saati dikkate alınarak hesaplanır.' },
+			{ q: 'Doğum bilgilerim saklanıyor mu?', a: 'Hayır. Haritan tarayıcında hesaplanır; doğum tarihin, saatin, yerin ve adın tarayıcından hiç çıkmaz. Yorum için yalnızca hesaplanmış harita gönderilir ve hiçbir şey saklanmaz.' }
+		],
+		pair: [
+			{ q: 'Uyum burada nasıl çalışıyor?', a: 'İki doğum haritası hesaplanır ve yan yana konur. Bir kişinin gezegenleriyle diğerininkiler arasındaki açılar, astrologların sinastriyi okuduğu gibi, nerede kolayca anlaştığınızı ve nerede sürtüştüğünüzü gösterir.' },
+			{ q: 'İkimizin de kesin doğum saatine ihtiyacı var mı?', a: 'Yardımcı olur ama şart değil. Saat yoksa o kişi için Yükselen ve evler hesaba katılmaz; gezegenler yine de karşılaştırılır.' },
+			{ q: 'Ücretsiz mi?', a: 'Evet. İki harita, aralarındaki açıların tablosu ve bu sayfadaki yorum ücretsiz; üyelik de gerekmiyor.' },
+			{ q: 'Bir şey saklanıyor mu?', a: 'Hayır. İki harita da tarayıcında hesaplanır ve iki kişiyle ilgili hiçbir şey bir sunucuya kaydedilmez. Yorum için yalnızca hesaplanmış haritalar gönderilir ve hiçbir şey saklanmaz.' }
+		],
+		vedic: [
+			{ q: 'Vedik harita Batı haritamdan nasıl farklı?', a: 'Yıldızlara bağlı sideral zodyağı kullanır; bu zodyak bugün Batı astrolojisinin tropikal zodyağından yaklaşık 24° geride. Bu yüzden birçok gezegen bir burç önceye düşer ve harita kare olarak çizilir.' },
+			{ q: 'Hangi ayanamşa ve evler kullanılıyor?', a: 'Hindistan’da en çok kullanılan Lahiri ayanamşası ve klasik Jyotish’teki gibi tam burç evleri.' },
+			{ q: 'Dönemler (daşalar) nedir?', a: 'Vimşottari daşa sistemi hayatı, her biri bir gezegenin yönettiği dönemlere ayırır. Sayfa, şu an içinde bulunduğun dönemi, alt dönemini ve bu alt dönemin ne zaman bittiğini gösterir.' },
+			{ q: 'Doğum saatimi bilmiyorsam ne olur?', a: 'O zaman evler Ay’ın burcundan sayılır (Çandra lagna); bu, Yükselen olmadan bir haritayı okumanın klasik yoludur.' }
+		]
 	}
 };
 

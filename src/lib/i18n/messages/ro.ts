@@ -280,6 +280,11 @@ const ro: Messages = {
 	},
 	aspects: { conjunction: 'conjuncție', sextile: 'sextil', square: 'careu', trine: 'trigon', opposition: 'opoziție' },
 	pair: {
+		/** Title and description of the page opened on Compatibility (/compatibility/), for search and link previews. */
+		head: {
+			title: 'Compatibilitate după data nașterii: sinastrie gratuită pentru doi | NatalView',
+			description: 'Compară gratuit două hărți natale, fără cont: ambele roți una lângă alta, aspectele dintre voi și o interpretare scrisă chiar pe pagină.'
+		},
 		add: 'Compatibilitate: adaugă a doua persoană',
 		firstPerson: 'Prima persoană',
 		secondTitle: 'A doua persoană',
@@ -481,6 +486,29 @@ const ro: Messages = {
 		readingToday: 'pentru cerul tău de azi',
 		readingOn: (date: string) => `pentru cerul tău din ${date}`,
 		viewTitle: (date: string) => `Cerul tău · ${date}`
+	},
+	/** "Questions people ask" at the bottom of each chart page, also given to search engines as FAQ markup. */
+	faq: {
+		title: 'Întrebări frecvente',
+		natal: [
+			{ q: 'Este NatalView gratuit?', a: 'Da. Harta, tabelul complet al pozițiilor și interpretarea de pe această pagină sunt gratuite și nu e nevoie de cont.' },
+			{ q: 'Am nevoie de ora exactă a nașterii?', a: 'Pentru Ascendent și case, da: Ascendentul se schimbă cam la fiecare două ore. Fără oră primești totuși fiecare planetă în semnul ei; doar bifează „Nu știu ora nașterii”.' },
+			{ q: 'Ce zodiac și ce sistem de case folosește?', a: 'Zodiacul tropical și casele Placidus, ca la majoritatea astrologilor occidentali. În Setări poți trece la zodiacul sideral sau la alt sistem de case, de exemplu semne întregi, Koch sau case egale.' },
+			{ q: 'Cât de exactă este harta?', a: 'Pozițiile provin din Swiss Ephemeris, aceleași date pe care le folosesc programele profesionale de astrologie, pentru minutul și locul exact al nașterii tale, cu fusul orar și ora de vară din acea zi.' },
+			{ q: 'Datele mele de naștere sunt stocate?', a: 'Nu. Harta ta se calculează în browserul tău, iar data, ora, locul nașterii și numele tău nu ies niciodată din el. O interpretare trimite doar harta calculată și nu se păstrează nimic.' }
+		],
+		pair: [
+			{ q: 'Cum funcționează aici compatibilitatea?', a: 'Ambele hărți natale sunt calculate și puse una lângă alta. Aspectele dintre planetele unei persoane și cele ale celeilalte arată unde vă înțelegeți ușor și unde apar frecări, așa cum citesc astrologii sinastria.' },
+			{ q: 'E nevoie de ora exactă a nașterii pentru ambele persoane?', a: 'Ajută, dar nu e obligatoriu. Fără oră, Ascendentul și casele acelei persoane sunt lăsate deoparte, dar planetele se compară în continuare.' },
+			{ q: 'Este gratuit?', a: 'Da. Ambele hărți, tabelul aspectelor dintre ele și interpretarea de pe această pagină sunt gratuite, fără cont.' },
+			{ q: 'Se stochează ceva?', a: 'Nu. Ambele hărți se calculează în browserul tău și nimic despre vreuna dintre persoane nu se salvează pe un server. O interpretare trimite doar hărțile calculate și nu se păstrează nimic.' }
+		],
+		vedic: [
+			{ q: 'Prin ce diferă harta vedică de harta mea occidentală?', a: 'Folosește zodiacul sideral, legat de stele, care astăzi se află cu circa 24° în urma zodiacului tropical din astrologia occidentală. Așa că multe planete cad cu un semn mai devreme, iar harta se desenează ca un pătrat.' },
+			{ q: 'Ce ayanamsa și ce case folosește?', a: 'Ayanamsa Lahiri, cea mai folosită în India, și casele pe semne întregi, ca în Jyotish-ul clasic.' },
+			{ q: 'Ce sunt perioadele (dasha)?', a: 'Sistemul Vimshottari dasha împarte viața în perioade, fiecare guvernată de o planetă. Pagina arată perioada în care te afli acum, subperioada ei și când se încheie acea subperioadă.' },
+			{ q: 'Ce fac dacă nu știu ora nașterii?', a: 'Atunci casele se numără de la semnul Lunii (Chandra lagna), modul clasic de a citi o hartă fără ascendent.' }
+		]
 	}
 };
 

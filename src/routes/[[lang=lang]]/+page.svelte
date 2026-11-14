@@ -30,6 +30,9 @@
 	import { dayMonthYear, jdToDate } from '$lib/transits/text';
 	import ChartTable from '$lib/table/ChartTable.svelte';
 	import Footer from '$lib/ui/Footer.svelte';
+	import Faq from '$lib/ui/Faq.svelte';
+	import { page } from '$app/state';
+	import { headFor, sitePageOf } from '$lib/i18n/head';
 	import SiteHeader from '$lib/ui/SiteHeader.svelte';
 	import { totalDuration } from '$lib/wheel/timeline';
 	import { isPhoneLayout } from '$lib/ui/layout';
@@ -38,11 +41,11 @@
 	import { i18n } from '$lib/i18n/locale.svelte';
 	import { onScreen } from '$lib/share/current.svelte';
 	import { markBuiltHere, markOwnLink, saveDraft, takeDraft, takeHomeDraft, takeOwnLink, takePairNextLink, wasBuiltHere } from '$lib/form/draft';
-	import { pagePath } from '$lib/i18n/locales';
+	import { pagePath, type SitePage } from '$lib/i18n/locales';
 	import { vedicFragment } from '$lib/vedic/vedicLink';
 	import HomeTabs from '$lib/form/HomeTabs.svelte';
 	import PersonLine from '$lib/form/PersonLine.svelte';
-	import { chipLabels, formSunSign, isTabHash, pairStepFor, precheckPair, TAB_HASH, type HomeTab, type PairStep } from '$lib/form/homeTabs';
+	import { chipLabels, formSunSign, isTabHash, pairStepFor, precheckPair, type HomeTab, type PairStep } from '$lib/form/homeTabs';
 	import { castForm } from '$lib/form/castForm';
 	import { findCrossAspects, type CrossAspect } from '$lib/astro/synastry';
 	import { pairLabels, PAIR_TOPICS, type PairTopic } from '$lib/content/pair';
@@ -110,7 +113,8 @@
 
 	// The home screen's two tabs. Natal chart and Compatibility's first person are the same `form`; the tab's second
 	// person is its own value, untouched by the "add a second person" route's resets, and lives until reload.
-	let homeTab = $state<HomeTab>('single');
+	// /compatibility/ is this same screen built with the Compatibility tab open (no blank card while it switches).
+	let homeTab = $state<HomeTab>(sitePageOf(page.route.id) === 'compatibility' ? 'pair' : 'single');
 	let pairStep = $state<PairStep>(1);
 	let tabB = $state<BirthFormValue>(blankForm());
 	/** The chips need the ephemeris; until it loads they read "First person" / "Second person". */
@@ -120,6 +124,15 @@
 	const chips = $derived(chipLabels(signA, signB, msg));
 	const paired = $derived(view === 'pair' && chart && pair ? { a: chart, b: pair.chart, labels: pairLabels(chart, pair.chart, msg) } : null);
 	const shown = $derived(paired && show === 'b' ? paired.b : chart);
+	/**
+	 * The address the screen belongs to: /compatibility/ while the Compatibility tab or a pair is on screen, else the
+	 * home page. The address bar, the language switch and the questions at the bottom follow it.
+	 */
+	const addressPage = $derived<SitePage>((showResult ? !!paired : homeTab === 'pair') ? 'compatibility' : 'home');
+	// The tab's title follows when the address changes in place (the head was built for the address opened).
+	$effect(() => {
+		document.title = headFor(i18n.locale, msg, addressPage).title;
+	});
 
 	// Transits: one sky state per chart (off, today); a new chart, a link or a language switch starts over.
 	let sky = $state.raw<SkyState | null>(null);
@@ -408,7 +421,8 @@
 	});
 
 	/**
-	 * `/#compatibility`: straight to the Compatibility tab, then the form card shows (app.html held it back).
+	 * `/#compatibility` (the tab's address before /compatibility/): straight to the Compatibility tab, then the form
+	 * card shows (app.html held it back).
 	 * Arriving from the Vedic page's Match pill, the form typed there comes along as the first person.
 	 */
 	function openTabFromLink() {
@@ -419,6 +433,8 @@
 		homeTab = 'pair';
 		pairStep = 1;
 		track('tab_switch', tabSwitchProps('pair', 'link'));
+		// An old /#compatibility link ends on the tab's own address.
+		setHomeAddress();
 		void tick().then(showPanel);
 	}
 	const showPanel = () => document.documentElement.removeAttribute('data-tab-pending');
@@ -508,7 +524,7 @@
 	/** While the home form is on screen the address names the open tab (no history entry, as everywhere here). */
 	function setHomeAddress() {
 		if (showResult) return;
-		const url = location.pathname + location.search + (homeTab === 'pair' ? `#${TAB_HASH}` : '');
+		const url = pagePath(i18n.locale, addressPage) + location.search;
 		if (url !== location.pathname + location.search + location.hash) history.replaceState(null, '', url);
 	}
 	function toStep2() {
@@ -687,7 +703,7 @@
 	function setAddress() {
 		if (!share) return;
 		const fragment = paired && pair ? pairFragment(share, pair.share) : instant ? shareFragment(share) : '';
-		const url = location.pathname + location.search + (fragment ? `#${fragment}` : '');
+		const url = pagePath(i18n.locale, addressPage) + location.search + (fragment ? `#${fragment}` : '');
 		if (url !== location.pathname + location.search + location.hash) history.replaceState(null, '', url);
 	}
 
@@ -711,7 +727,7 @@
 	}
 </script>
 
-<SiteHeader />
+<SiteHeader page={addressPage} />
 
 <section class="hero">
 	<div class="stage" class:sky-on={!!wheelSky} bind:this={stage} style:align-self={pins && 'start'} style:margin-top={pins && `${pins.stage}px`}>
@@ -823,6 +839,7 @@
 	topicName={(t) => (reading.mode === 'pair' ? msg.pairTopics[t as PairTopic] : t === 'overall' ? msg.sky.overall : msg.topics[t as ReadingTopic])}
 	onpick={pickReading}
 />
+<Faq title={msg.faq.title} items={addressPage === 'compatibility' ? msg.faq.pair : msg.faq.natal} />
 <Footer />
 <PeopleSheet onopen={openPerson} onnew={newChart} />
 
@@ -836,7 +853,6 @@
 <style>
 	/* The first screen fills the window: wheel and panel centred, the footer (or the table) below. */
 	.hero { flex: 1 0 auto; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(20rem, 1fr); gap: clamp(1.75rem, 3vw, 3.5rem); align-items: center; width: 100%; max-width: 100rem; min-height: calc(100svh - 4rem); margin: 0 auto; padding: 0.5rem 1.75rem 1.125rem; }
-	:global(body:not(:has(.data))) .hero { min-height: 0; }
 	.stage { position: relative; display: flex; flex-direction: column; align-items: center; }
 	.stage :global(svg) { position: relative; max-width: min(80svh, 56.25rem); }
 	.wheel-box { position: relative; display: grid; width: 100%; max-width: min(80svh, 56.25rem); }

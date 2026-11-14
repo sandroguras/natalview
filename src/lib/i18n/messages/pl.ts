@@ -280,6 +280,11 @@ const pl: Messages = {
 	},
 	aspects: { conjunction: 'koniunkcja', sextile: 'sekstyl', square: 'kwadratura', trine: 'trygon', opposition: 'opozycja' },
 	pair: {
+		/** Title and description of the page opened on Compatibility (/compatibility/), for search and link previews. */
+		head: {
+			title: 'Zgodność według daty urodzenia: darmowa synastria dla dwojga | NatalView',
+			description: 'Porównaj dwa horoskopy urodzeniowe za darmo i bez rejestracji: oba koła obok siebie, aspekty między wami i odczyt napisany od razu na stronie.'
+		},
 		add: 'Zgodność: dodaj drugą osobę',
 		firstPerson: 'Pierwsza osoba',
 		secondTitle: 'Druga osoba',
@@ -481,6 +486,29 @@ const pl: Messages = {
 		readingToday: 'dla twojego nieba dziś',
 		readingOn: (date: string) => `dla twojego nieba ${date}`,
 		viewTitle: (date: string) => `Twoje niebo · ${date}`
+	},
+	/** "Questions people ask" at the bottom of each chart page, also given to search engines as FAQ markup. */
+	faq: {
+		title: 'Częste pytania',
+		natal: [
+			{ q: 'Czy NatalView jest darmowy?', a: 'Tak. Horoskop, pełna tabela położeń i odczyt na tej stronie są darmowe i nie trzeba się nigdzie rejestrować.' },
+			{ q: 'Czy potrzebuję dokładnej godziny urodzenia?', a: 'Do ascendentu i domów tak: ascendent zmienia się mniej więcej co dwie godziny. Bez godziny nadal zobaczysz każdą planetę w jej znaku; wystarczy zaznaczyć „Nie znam godziny urodzenia”.' },
+			{ q: 'Jaki zodiak i system domów są tu używane?', a: 'Zodiak tropikalny i domy Placidusa, jak u większości astrologów zachodnich. W „Ustawieniach” możesz przełączyć się na zodiak syderyczny albo inny system domów, np. całe znaki, Koch lub domy równe.' },
+			{ q: 'Jak dokładny jest horoskop?', a: 'Położenia pochodzą ze Swiss Ephemeris, tych samych danych, z których korzysta profesjonalne oprogramowanie astrologiczne, dla twojej dokładnej minuty i miejsca, ze strefą czasową i czasem letnim obowiązującymi tego dnia.' },
+			{ q: 'Czy moje dane urodzenia są zapisywane?', a: 'Nie. Horoskop jest obliczany w twojej przeglądarce, a data, godzina, miejsce urodzenia i imię nigdy jej nie opuszczają. Do odczytu wysyłany jest tylko obliczony horoskop i nic nie zostaje zapisane.' }
+		],
+		pair: [
+			{ q: 'Jak działa tutaj zgodność?', a: 'Oba horoskopy urodzeniowe są obliczane i kładzione obok siebie. Aspekty między planetami jednej osoby a planetami drugiej pokazują, gdzie dogadujecie się bez trudu, a gdzie się ścieracie: tak astrologowie czytają synastrię.' },
+			{ q: 'Czy potrzebne są dokładne godziny urodzenia obu osób?', a: 'Przydają się, ale nie są konieczne. Jeśli godzina jest nieznana, ascendent i domy tej osoby są pomijane, a planety i tak są porównywane.' },
+			{ q: 'Czy to za darmo?', a: 'Tak. Oba horoskopy, tabela aspektów między nimi i odczyt na tej stronie są darmowe, bez rejestracji.' },
+			{ q: 'Czy coś jest zapisywane?', a: 'Nie. Oba horoskopy są obliczane w twojej przeglądarce i nic o żadnej z tych osób nie jest zapisywane na serwerze. Do odczytu wysyłane są tylko obliczone horoskopy i nic nie zostaje zapisane.' }
+		],
+		vedic: [
+			{ q: 'Czym horoskop wedyjski różni się od mojego zachodniego?', a: 'Używa zodiaku syderycznego, związanego z gwiazdami, który dziś jest przesunięty o około 24° wstecz względem zodiaku tropikalnego astrologii zachodniej. Dlatego wiele planet wypada o jeden znak wcześniej, a horoskop rysuje się jako kwadrat.' },
+			{ q: 'Jaka ajanamsa i jakie domy są tu używane?', a: 'Ajanamsa Lahiri, najczęściej używana w Indiach, i domy całych znaków, jak w klasycznym Jyotish.' },
+			{ q: 'Czym są okresy (dasze)?', a: 'System dasz Vimshottari dzieli życie na okresy, a każdym rządzi jedna planeta. Strona pokazuje twój obecny okres, jego podokres i to, kiedy ten podokres się kończy.' },
+			{ q: 'A jeśli nie znam godziny urodzenia?', a: 'Wtedy domy liczy się od znaku Księżyca (Chandra lagna), co jest klasycznym sposobem czytania horoskopu bez ascendentu.' }
+		]
 	}
 };
 

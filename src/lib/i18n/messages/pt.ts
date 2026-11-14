@@ -278,6 +278,11 @@ const pt: Messages = {
 	},
 	aspects: { conjunction: 'conjunção', sextile: 'sêxtil', square: 'quadratura', trine: 'trígono', opposition: 'oposição' },
 	pair: {
+		/** Title and description of the page opened on Compatibility (/compatibility/), for search and link previews. */
+		head: {
+			title: 'Compatibilidade por data de nascimento: mapa de sinastria grátis para dois | NatalView',
+			description: 'Compare dois mapas astrais grátis e sem cadastro: as duas mandalas lado a lado, os aspectos entre vocês e uma leitura escrita aqui mesmo na página.'
+		},
 		add: 'Compatibilidade: adicionar uma segunda pessoa',
 		firstPerson: 'Primeira pessoa',
 		secondTitle: 'Segunda pessoa',
@@ -479,6 +484,29 @@ const pt: Messages = {
 		readingToday: 'para o seu céu de hoje',
 		readingOn: (date: string) => `para o seu céu em ${date}`,
 		viewTitle: (date: string) => `Seu céu · ${date}`
+	},
+	/** "Questions people ask" at the bottom of each chart page, also given to search engines as FAQ markup. */
+	faq: {
+		title: 'Perguntas frequentes',
+		natal: [
+			{ q: 'O NatalView é grátis?', a: 'Sim. O mapa, a tabela completa de posições e a leitura nesta página são grátis, e não é preciso fazer cadastro.' },
+			{ q: 'Preciso da hora exata de nascimento?', a: 'Para o Ascendente e as casas, sim: o Ascendente muda mais ou menos a cada duas horas. Sem a hora, você ainda vê cada planeta no seu signo: é só marcar “Não sei a hora de nascimento”.' },
+			{ q: 'Qual zodíaco e qual sistema de casas o site usa?', a: 'O zodíaco tropical e as casas Placidus, como na maior parte da astrologia ocidental. Em Configurações você pode mudar para o zodíaco sideral ou para outro sistema de casas, como Signos inteiros, Koch ou Casas iguais.' },
+			{ q: 'Qual é a precisão do mapa?', a: 'As posições vêm da Swiss Ephemeris, os mesmos dados usados por softwares profissionais de astrologia, para o minuto e o local exatos do seu nascimento, com o fuso horário e o horário de verão daquela data.' },
+			{ q: 'Meus dados de nascimento ficam salvos?', a: 'Não. Seu mapa é calculado no seu navegador, e sua data, hora e local de nascimento e seu nome nunca saem dele. Uma leitura envia só o mapa calculado, e nada é guardado.' }
+		],
+		pair: [
+			{ q: 'Como funciona a compatibilidade aqui?', a: 'Os dois mapas astrais são calculados e colocados lado a lado. Os aspectos entre os planetas de uma pessoa e os da outra mostram onde vocês fluem com facilidade e onde há atrito, do jeito que a astrologia lê a sinastria.' },
+			{ q: 'Precisa da hora exata de nascimento das duas pessoas?', a: 'Ajuda, mas não é obrigatório. Sem a hora, o Ascendente e as casas dessa pessoa ficam de fora, mas os planetas ainda são comparados.' },
+			{ q: 'É grátis?', a: 'Sim. Os dois mapas, a tabela de aspectos entre eles e a leitura nesta página são grátis, sem cadastro.' },
+			{ q: 'Alguma coisa fica salva?', a: 'Não. Os dois mapas são calculados no seu navegador, e nada sobre nenhuma das duas pessoas fica salvo em servidor. Uma leitura envia só os mapas calculados, e nada é guardado.' }
+		],
+		vedic: [
+			{ q: 'Qual a diferença entre o mapa védico e o meu mapa ocidental?', a: 'Ele usa o zodíaco sideral, ligado às estrelas, que hoje fica cerca de 24° atrás do zodíaco tropical da astrologia ocidental. Por isso muitos planetas caem um signo antes, e o mapa é desenhado como um quadrado.' },
+			{ q: 'Qual ayanamsa e quais casas ele usa?', a: 'A ayanamsa Lahiri, a mais usada na Índia, e casas de signos inteiros, como na Jyotish clássica.' },
+			{ q: 'O que são os períodos (dashas)?', a: 'O sistema de dashas Vimshottari divide a vida em períodos, cada um regido por um planeta. A página mostra o período em que você está agora, o subperíodo e quando esse subperíodo termina.' },
+			{ q: 'E se eu não souber minha hora de nascimento?', a: 'Então as casas são contadas a partir do signo da Lua (Chandra lagna), o jeito clássico de ler um mapa sem ascendente.' }
+		]
 	}
 };
 

@@ -21,6 +21,7 @@
 	import type { ShareState } from '$lib/share/link';
 	import { shareFragment } from '$lib/share/short';
 	import Footer from '$lib/ui/Footer.svelte';
+	import Faq from '$lib/ui/Faq.svelte';
 	import { quickSettleMs, TABLE_BUILD_MS } from '$lib/table/tableModel';
 	import { isPhoneLayout, PHONE_LAYOUT } from '$lib/ui/layout';
 	import SiteHeader from '$lib/ui/SiteHeader.svelte';
@@ -504,6 +505,7 @@
 {/if}
 
 <ReadingView topics={READING_TOPICS} topicName={(t) => msg.topics[t as ReadingTopic]} onpick={pickReading} />
+<Faq title={msg.faq.title} items={msg.faq.vedic} />
 <Footer />
 
 {#if tableWaiting}

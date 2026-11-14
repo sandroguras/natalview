@@ -41,11 +41,15 @@ export const HREFLANG: Record<Locale, string> = {
 /** Path of a language's page: English at the root. */
 export const localePath = (l: Locale) => (l === 'en' ? '/' : `/${l}/`);
 
-/** The site's pages: the home screen (natal chart and compatibility) and the Vedic chart. */
-export type SitePage = 'home' | 'vedic';
+/**
+ * The site's pages: the home screen (natal chart), the same screen opened on Compatibility, and the Vedic chart.
+ * Every one exists in every language (the sitemap lists them all).
+ */
+export const SITE_PAGES = ['home', 'compatibility', 'vedic'] as const;
+export type SitePage = (typeof SITE_PAGES)[number];
 
-/** Path of a page in a language: the Vedic page is a folder under the language's root. */
-export const pagePath = (l: Locale, page: SitePage) => (page === 'vedic' ? `${localePath(l)}vedic/` : localePath(l));
+/** Path of a page in a language: the other pages are folders under the language's root. */
+export const pagePath = (l: Locale, page: SitePage) => (page === 'home' ? localePath(l) : `${localePath(l)}${page}/`);
 
 export const isLocale = (s: string | null | undefined): s is Locale => !!s && (LOCALES as readonly string[]).includes(s);
 

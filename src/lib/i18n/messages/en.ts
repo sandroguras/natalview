@@ -279,6 +279,11 @@ const en = {
 	},
 	aspects: { conjunction: 'conjunction', sextile: 'sextile', square: 'square', trine: 'trine', opposition: 'opposition' },
 	pair: {
+		/** Title and description of the page opened on Compatibility (/compatibility/), for search and link previews. */
+		head: {
+			title: 'Compatibility by birth date: free synastry chart for two | NatalView',
+			description: 'Compare two birth charts for free, without signup: both wheels side by side, the aspects between you and a reading written right on the page.'
+		},
 		add: 'Compatibility: add a second person',
 		firstPerson: 'First person',
 		secondTitle: 'Second person',
@@ -517,6 +522,29 @@ const en = {
 		readingToday: 'for your sky today',
 		readingOn: (date: string) => `for your sky on ${date}`,
 		viewTitle: (date: string) => `Your sky · ${date}`
+	},
+	/** "Questions people ask" at the bottom of each chart page, also given to search engines as FAQ markup. */
+	faq: {
+		title: 'Questions people ask',
+		natal: [
+			{ q: 'Is NatalView free?', a: 'Yes. The chart, the full table of positions and the reading on this page are free, and there is nothing to sign up for.' },
+			{ q: 'Do I need my exact birth time?', a: 'For the rising sign and the houses, yes: the rising sign changes about every two hours. Without a time you still get every planet in its sign; just tick the box for an unknown birth time.' },
+			{ q: 'Which zodiac and house system does it use?', a: 'The tropical zodiac and Placidus houses, as most Western astrologers use. Under Settings you can switch to the sidereal zodiac or to another house system, such as Whole Sign, Koch or Equal.' },
+			{ q: 'How accurate is the chart?', a: 'Positions come from the Swiss Ephemeris, the same data professional astrology software uses, for your exact minute and place, with the time zone and daylight saving of that date.' },
+			{ q: 'Is my birth data stored?', a: 'No. Your chart is calculated in your browser, and your birth date, time, place and name never leave it. A reading sends only the computed chart, and nothing is kept.' }
+		],
+		pair: [
+			{ q: 'How does compatibility work here?', a: 'Both birth charts are calculated and laid side by side. The aspects between one person’s planets and the other’s show where you flow easily and where you rub, the way astrologers read synastry.' },
+			{ q: 'Do we both need exact birth times?', a: 'It helps but is not required. Without a time the rising sign and houses are left out for that person, while the planets still compare.' },
+			{ q: 'Is it free?', a: 'Yes. Both charts, the table of aspects between them and the reading on this page are free, with no signup.' },
+			{ q: 'Is anything stored?', a: 'No. Both charts are calculated in your browser, and nothing about either person is saved on a server. A reading sends only the computed charts, and nothing is kept.' }
+		],
+		vedic: [
+			{ q: 'How is the Vedic chart different from my Western one?', a: 'It uses the sidereal zodiac, tied to the stars, which today sits about 24° behind the tropical zodiac of Western astrology. So many planets fall one sign earlier, and the chart is drawn as a square.' },
+			{ q: 'Which ayanamsa and houses does it use?', a: 'The Lahiri ayanamsa, the one most used in India, and whole-sign houses, as in classical Jyotish.' },
+			{ q: 'What are the periods (dashas)?', a: 'The Vimshottari dasha system divides a life into periods, each ruled by a planet. The page shows the period you are in now, its sub-period and when that sub-period ends.' },
+			{ q: 'What if I don’t know my birth time?', a: 'Then the houses are counted from the Moon’s sign (Chandra lagna), the classical way to read a chart without a rising sign.' }
+		]
 	}
 };
 

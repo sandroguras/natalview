@@ -3,7 +3,7 @@
 	import { i18n } from '$lib/i18n/locale.svelte';
 	import { pagePath, type SitePage } from '$lib/i18n/locales';
 	import { tabSwitchProps } from '$lib/share/pairState';
-	import { TAB_HASH, type HomeTab } from './homeTabs';
+	import type { HomeTab } from './homeTabs';
 
 	/**
 	 * The switch at the top of the form: one chart, two people for compatibility, or the Vedic chart. On the home
@@ -37,7 +37,7 @@
 	const isLink = (key: Pill) => hrefs?.[key] !== undefined || (page === 'vedic' ? key !== 'vedic' : key === 'vedic');
 	const href = (key: Pill) =>
 		hrefs?.[key] ??
-		(key === 'vedic' ? pagePath(i18n.locale, 'vedic') : pagePath(i18n.locale, 'home') + (key === 'pair' ? `#${TAB_HASH}` : ''));
+		pagePath(i18n.locale, key === 'vedic' ? 'vedic' : key === 'pair' ? 'compatibility' : 'home');
 	const label = (key: Pill) => (key === 'single' ? m.home.single : key === 'pair' ? m.home.pair : m.home.vedic);
 	const fullLabel = (key: Pill) => (key === 'single' ? m.home.singleFull : key === 'pair' ? m.home.pairFull : m.home.vedicFull);
 

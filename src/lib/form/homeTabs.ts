@@ -12,7 +12,7 @@ export type HomeTab = 'single' | 'pair';
 /** Compatibility asks for the first person, then the second. */
 export type PairStep = 1 | 2;
 
-/** The address of the Compatibility tab: `/#compatibility`, so a post can link straight to it. */
+/** The Compatibility tab's old address, `/#compatibility`: links already posted still open the tab (now at /compatibility/). */
 export const TAB_HASH = 'compatibility';
 export const isTabHash = (hash: string) => hash.replace(/^#/, '') === TAB_HASH;
 

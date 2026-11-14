@@ -297,6 +297,11 @@ const fr: Messages = {
 	},
 	aspects: { conjunction: 'conjonction', sextile: 'sextile', square: 'carré', trine: 'trigone', opposition: 'opposition' },
 	pair: {
+		/** Title and description of the page opened on Compatibility (/compatibility/), for search and link previews. */
+		head: {
+			title: 'Compatibilité par date de naissance : synastrie gratuite pour deux | NatalView',
+			description: 'Comparez deux thèmes astraux gratuitement et sans inscription : les deux roues côte à côte, les aspects entre vous et une lecture écrite directement sur la page.'
+		},
 		add: 'Compatibilité : ajouter une deuxième personne',
 		firstPerson: 'Première personne',
 		secondTitle: 'Deuxième personne',
@@ -498,6 +503,29 @@ const fr: Messages = {
 		readingToday: 'pour votre ciel d’aujourd’hui',
 		readingOn: (date: string) => `pour votre ciel du ${first(date)}`,
 		viewTitle: (date: string) => `Votre ciel · ${date}`
+	},
+	/** "Questions people ask" at the bottom of each chart page, also given to search engines as FAQ markup. */
+	faq: {
+		title: 'Questions fréquentes',
+		natal: [
+			{ q: 'NatalView est-il gratuit ?', a: 'Oui. Le thème, le tableau complet des positions et la lecture sur cette page sont gratuits, et aucune inscription n’est nécessaire.' },
+			{ q: 'Faut-il connaître son heure de naissance exacte ?', a: 'Pour l’Ascendant et les maisons, oui : l’Ascendant change environ toutes les deux heures. Sans heure, vous voyez tout de même chaque planète dans son signe. Il suffit de cocher « Je ne connais pas l’heure de naissance ».' },
+			{ q: 'Quel zodiaque et quel système de maisons sont utilisés ?', a: 'Le zodiaque tropical et les maisons Placidus, les plus courants en astrologie occidentale. Dans Réglages, vous pouvez passer au zodiaque sidéral ou à un autre système de maisons, comme Signes entiers, Koch ou Maisons égales.' },
+			{ q: 'Le thème est-il précis ?', a: 'Les positions viennent de la Swiss Ephemeris, les mêmes données que celles des logiciels d’astrologie professionnels, pour la minute et le lieu exacts de votre naissance, avec le fuseau horaire et l’heure d’été de cette date.' },
+			{ q: 'Mes données de naissance sont-elles stockées ?', a: 'Non. Votre thème est calculé dans votre navigateur, et vos date, heure et lieu de naissance ainsi que votre nom n’en sortent jamais. Une lecture n’envoie que le thème calculé, et rien n’est conservé.' }
+		],
+		pair: [
+			{ q: 'Comment fonctionne la compatibilité ici ?', a: 'Les deux thèmes astraux sont calculés et placés côte à côte. Les aspects entre les planètes d’une personne et celles de l’autre montrent où le courant passe facilement et où il y a des frictions, comme on lit une synastrie en astrologie.' },
+			{ q: 'Faut-il les deux heures de naissance exactes ?', a: 'C’est mieux, mais ce n’est pas obligatoire. Sans heure, l’Ascendant et les maisons de cette personne sont laissés de côté, mais les planètes se comparent quand même.' },
+			{ q: 'Est-ce gratuit ?', a: 'Oui. Les deux thèmes, le tableau des aspects entre eux et la lecture sur cette page sont gratuits, sans inscription.' },
+			{ q: 'Quelque chose est-il stocké ?', a: 'Non. Les deux thèmes sont calculés dans votre navigateur, et rien sur l’une ou l’autre personne n’est enregistré sur un serveur. Une lecture n’envoie que les thèmes calculés, et rien n’est conservé.' }
+		],
+		vedic: [
+			{ q: 'En quoi le thème védique diffère-t-il de mon thème occidental ?', a: 'Il utilise le zodiaque sidéral, lié aux étoiles, qui se trouve aujourd’hui environ 24° en arrière du zodiaque tropical de l’astrologie occidentale. Beaucoup de planètes tombent donc un signe plus tôt, et le thème est dessiné sous forme de carré.' },
+			{ q: 'Quel ayanamsa et quelles maisons sont utilisés ?', a: 'L’ayanamsa Lahiri, le plus utilisé en Inde, et les maisons en signes entiers, comme dans le Jyotish classique.' },
+			{ q: 'Que sont les périodes (dashas) ?', a: 'Le système des dashas Vimshottari divise une vie en périodes, chacune gouvernée par une planète. La page montre la période dans laquelle vous êtes, sa sous-période et la date où cette sous-période se termine.' },
+			{ q: 'Et si je ne connais pas mon heure de naissance ?', a: 'Les maisons sont alors comptées depuis le signe de la Lune (Chandra lagna), la manière classique de lire un thème sans ascendant.' }
+		]
 	}
 };
 
