@@ -27,7 +27,7 @@
 				<button type="button" class="chip {tones[p.id] ?? ''}" class:me={p.me} aria-pressed={tones[p.id] ? true : undefined} onclick={() => onpick(p)}>
 					<span class="sym {elementOf(p.signs.sun)}" aria-hidden="true">{SIGN_GLYPHS[p.signs.sun]}</span>
 					<span class="name">{p.name}</span>
-					{#if p.me}<span class="star" aria-label={m.meTag}>★</span>{/if}
+					{#if p.me}<span class="star" aria-hidden="true">★</span><span class="sr">({m.meTag})</span>{/if}
 				</button>
 			</li>
 		{/each}
@@ -58,6 +58,7 @@
 	/* Sign glyphs draw high in the symbol fonts; nudged down as in the pair pills. */
 	.chip .sym { font-size: 1.0625rem; line-height: 1; position: relative; top: 0.08em; }
 	.name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+	.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 	.star { margin-left: -0.125rem; font-size: 0.625rem; line-height: 1; color: var(--metal); }
 	@media (pointer: coarse) {
 		.chip { min-height: 2.75rem; }
