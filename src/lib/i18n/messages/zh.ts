@@ -340,6 +340,8 @@ const zh: Messages = {
 		cancel: '取消',
 		saveButton: '保存',
 		savedAs: (name: string) => `已保存为“${name}”`,
+		getReading: (name: string) => `获取${name}的解读`,
+		openReading: (name: string) => `打开${name}的解读`,
 		rename: '重命名',
 		forget: '删除',
 		forgetAsk: (name: string) => `删除“${name}”？`,
@@ -347,9 +349,7 @@ const zh: Messages = {
 		forgetAllAsk: '删除这个浏览器里保存的所有人？',
 		storage: '只保存在这台设备的这个浏览器里。清除浏览器的网站数据也会把它们删掉。',
 		failed: '这个浏览器不允许保存。无痕窗口常常会阻止保存。',
-		orNew: '或新建星盘',
 		orSomeoneNew: '或添加新的人',
-		welcome: '欢迎回来。',
 		newChart: '新建星盘',
 		pickHint: '点一个人，填入下一个位置。',
 		timeUnknown: '时间未知'

@@ -358,6 +358,8 @@ const de: Messages = {
 		cancel: 'Abbrechen',
 		saveButton: 'Speichern',
 		savedAs: (name: string) => `Als ${name} gespeichert`,
+		getReading: (name: string) => `Deutung für ${name} erhalten`,
+		openReading: (name: string) => `Deutung für ${name} öffnen`,
 		rename: 'Umbenennen',
 		forget: 'Vergessen',
 		forgetAsk: (name: string) => `${name} vergessen?`,
@@ -365,9 +367,7 @@ const de: Messages = {
 		forgetAllAsk: 'Alle in diesem Browser gespeicherten Personen vergessen?',
 		storage: 'Nur in diesem Browser auf diesem Gerät gespeichert. Wenn du die Websitedaten des Browsers löschst, sind sie auch weg.',
 		failed: 'Dieser Browser hat das Speichern nicht erlaubt. Private Fenster blockieren das oft.',
-		orNew: 'oder ein neues Horoskop',
 		orSomeoneNew: 'oder jemand Neues',
-		welcome: 'Willkommen zurück.',
 		newChart: 'Neues Horoskop',
 		pickHint: 'Tippe auf eine Person, um den nächsten Platz zu füllen.',
 		timeUnknown: 'Zeit unbekannt'

@@ -340,6 +340,8 @@ const ja: Messages = {
 		cancel: 'キャンセル',
 		saveButton: '保存',
 		savedAs: (name: string) => `「${name}」として保存しました`,
+		getReading: (name: string) => `${name}さんのリーディングを受け取る`,
+		openReading: (name: string) => `${name}さんのリーディングを開く`,
 		rename: '名前を変更',
 		forget: '削除',
 		forgetAsk: (name: string) => `「${name}」を削除しますか？`,
@@ -347,9 +349,7 @@ const ja: Messages = {
 		forgetAllAsk: 'このブラウザに保存したすべての人を削除しますか？',
 		storage: 'この端末のこのブラウザにだけ保存されます。ブラウザのサイトデータを消去すると、これも消えます。',
 		failed: 'このブラウザでは保存できませんでした。プライベートウィンドウではよくブロックされます。',
-		orNew: 'または新しいホロスコープ',
 		orSomeoneNew: 'または新しい人',
-		welcome: 'おかえりなさい。',
 		newChart: '新しいホロスコープ',
 		pickHint: '人をタップすると、次の枠に入ります。',
 		timeUnknown: '時刻不明'

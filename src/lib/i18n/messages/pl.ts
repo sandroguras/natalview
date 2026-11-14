@@ -356,6 +356,8 @@ const pl: Messages = {
 		cancel: 'Anuluj',
 		saveButton: 'Zapisz',
 		savedAs: (name: string) => `Zapisano jako ${name}`,
+		getReading: (name: string) => `Otrzymaj odczyt: ${name}`,
+		openReading: (name: string) => `Otwórz odczyt: ${name}`,
 		rename: 'Zmień nazwę',
 		forget: 'Usuń',
 		forgetAsk: (name: string) => `Usunąć ${name}?`,
@@ -363,9 +365,7 @@ const pl: Messages = {
 		forgetAllAsk: 'Usunąć wszystkie osoby zapisane w tej przeglądarce?',
 		storage: 'Zapisane tylko w tej przeglądarce na tym urządzeniu. Wyczyszczenie danych witryny w przeglądarce też je usunie.',
 		failed: 'Ta przeglądarka nie pozwoliła zapisać. Okna prywatne często to blokują.',
-		orNew: 'albo nowy horoskop',
 		orSomeoneNew: 'albo nowa osoba',
-		welcome: 'Witaj ponownie.',
 		newChart: 'Nowy horoskop',
 		pickHint: 'Dotknij osoby, by wypełnić kolejne miejsce.',
 		timeUnknown: 'godzina nieznana'

@@ -358,6 +358,8 @@ const ru: Messages = {
 		cancel: 'Отмена',
 		saveButton: 'Сохранить',
 		savedAs: (name: string) => `Сохранено как ${name}`,
+		getReading: (name: string) => `Получить разбор: ${name}`,
+		openReading: (name: string) => `Открыть разбор: ${name}`,
 		rename: 'Переименовать',
 		forget: 'Забыть',
 		forgetAsk: (name: string) => `Забыть ${name}?`,
@@ -365,9 +367,7 @@ const ru: Messages = {
 		forgetAllAsk: 'Забыть всех, кто сохранён в этом браузере?',
 		storage: 'Хранится только в этом браузере на этом устройстве. Если очистить данные сайта в браузере, они тоже удалятся.',
 		failed: 'Этот браузер не разрешил сохранение. Приватные окна часто его блокируют.',
-		orNew: 'или новая карта',
 		orSomeoneNew: 'или кто-то новый',
-		welcome: 'С возвращением.',
 		newChart: 'Новая карта',
 		pickHint: 'Нажми на человека, чтобы заполнить следующее место.',
 		timeUnknown: 'время неизвестно'

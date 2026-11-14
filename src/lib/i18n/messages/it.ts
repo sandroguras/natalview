@@ -352,6 +352,8 @@ const it: Messages = {
 		cancel: 'Annulla',
 		saveButton: 'Salva',
 		savedAs: (name: string) => `Salvato come ${name}`,
+		getReading: (name: string) => `Ottieni la lettura per ${name}`,
+		openReading: (name: string) => `Apri la lettura per ${name}`,
 		rename: 'Rinomina',
 		forget: 'Dimentica',
 		forgetAsk: (name: string) => `Dimenticare ${name}?`,
@@ -359,9 +361,7 @@ const it: Messages = {
 		forgetAllAsk: 'Dimenticare tutte le persone salvate in questo browser?',
 		storage: 'Salvate solo in questo browser, su questo dispositivo. Cancellando i dati del sito dal browser si cancellano anche loro.',
 		failed: 'Questo browser non ha permesso il salvataggio. Le finestre private spesso lo bloccano.',
-		orNew: 'o un nuovo tema',
 		orSomeoneNew: 'o una persona nuova',
-		welcome: 'Eccoti di nuovo.',
 		newChart: 'Nuovo tema',
 		pickHint: 'Tocca una persona per riempire il posto successivo.',
 		timeUnknown: 'ora sconosciuta'

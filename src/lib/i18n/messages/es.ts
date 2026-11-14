@@ -356,6 +356,8 @@ const es: Messages = {
 		cancel: 'Cancelar',
 		saveButton: 'Guardar',
 		savedAs: (name: string) => `Se guardó como ${name}`,
+		getReading: (name: string) => `Obtener la lectura de ${name}`,
+		openReading: (name: string) => `Abrir la lectura de ${name}`,
 		rename: 'Renombrar',
 		forget: 'Olvidar',
 		forgetAsk: (name: string) => `¿Olvidar a ${name}?`,
@@ -363,9 +365,7 @@ const es: Messages = {
 		forgetAllAsk: '¿Olvidar a todas las personas guardadas en este navegador?',
 		storage: 'Se guardan solo en este navegador, en este dispositivo. Si borras los datos del sitio en el navegador, también se borran.',
 		failed: 'Este navegador no permitió guardar. Las ventanas privadas suelen bloquearlo.',
-		orNew: 'o una carta nueva',
 		orSomeoneNew: 'o alguien nuevo',
-		welcome: 'Hola de nuevo.',
 		newChart: 'Carta nueva',
 		pickHint: 'Toca a una persona para llenar el siguiente lugar.',
 		timeUnknown: 'hora desconocida'

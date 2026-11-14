@@ -369,6 +369,8 @@ const fr: Messages = {
 		cancel: 'Annuler',
 		saveButton: 'Enregistrer',
 		savedAs: (name: string) => `Enregistré sous ${name}`,
+		getReading: (name: string) => `Obtenir la lecture pour ${name}`,
+		openReading: (name: string) => `Ouvrir la lecture pour ${name}`,
 		rename: 'Renommer',
 		forget: 'Oublier',
 		forgetAsk: (name: string) => `Oublier ${name} ?`,
@@ -376,9 +378,7 @@ const fr: Messages = {
 		forgetAllAsk: 'Oublier toutes les personnes enregistrées dans ce navigateur ?',
 		storage: 'Ces personnes sont enregistrées uniquement dans ce navigateur, sur cet appareil. Effacer les données du site dans le navigateur les supprime aussi.',
 		failed: 'Ce navigateur n’a pas autorisé l’enregistrement. Les fenêtres privées le bloquent souvent.',
-		orNew: 'ou un nouveau thème',
 		orSomeoneNew: 'ou une nouvelle personne',
-		welcome: 'Bon retour !',
 		newChart: 'Nouveau thème',
 		pickHint: 'Touchez une personne pour remplir la place suivante.',
 		timeUnknown: 'heure inconnue'

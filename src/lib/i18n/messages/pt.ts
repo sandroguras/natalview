@@ -354,6 +354,8 @@ const pt: Messages = {
 		cancel: 'Cancelar',
 		saveButton: 'Salvar',
 		savedAs: (name: string) => `Salvo como ${name}`,
+		getReading: (name: string) => `Receber a leitura de ${name}`,
+		openReading: (name: string) => `Abrir a leitura de ${name}`,
 		rename: 'Renomear',
 		forget: 'Esquecer',
 		forgetAsk: (name: string) => `Esquecer ${name}?`,
@@ -361,9 +363,7 @@ const pt: Messages = {
 		forgetAllAsk: 'Esquecer todas as pessoas salvas neste navegador?',
 		storage: 'Ficam salvas só neste navegador, neste dispositivo. Limpar os dados do site no navegador também as apaga.',
 		failed: 'Este navegador não permitiu salvar. Janelas anônimas costumam bloquear isso.',
-		orNew: 'ou um novo mapa',
 		orSomeoneNew: 'ou outra pessoa',
-		welcome: 'Que bom ver você de novo.',
 		newChart: 'Novo mapa',
 		pickHint: 'Toque em uma pessoa para preencher o próximo lugar.',
 		timeUnknown: 'hora desconhecida'

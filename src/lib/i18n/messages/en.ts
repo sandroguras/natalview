@@ -357,6 +357,9 @@ const en = {
 		cancel: 'Cancel',
 		saveButton: 'Save',
 		savedAs: (name: string) => `Saved as ${name}`,
+		/** The reading button on a saved person's chart (not on your own). */
+		getReading: (name: string) => `Get ${name}’s reading`,
+		openReading: (name: string) => `Open ${name}’s reading`,
 		rename: 'Rename',
 		forget: 'Forget',
 		forgetAsk: (name: string) => `Forget ${name}?`,
@@ -364,9 +367,7 @@ const en = {
 		forgetAllAsk: 'Forget everyone saved in this browser?',
 		storage: 'Saved only in this browser on this device. Clearing the browser’s site data removes them too.',
 		failed: 'This browser didn’t allow saving. Private windows often block it.',
-		orNew: 'or a new chart',
 		orSomeoneNew: 'or someone new',
-		welcome: 'Welcome back.',
 		newChart: 'New chart',
 		/** The Match tab: tap a saved person to fill the next place. */
 		pickHint: 'Tap a person to fill the next place.',

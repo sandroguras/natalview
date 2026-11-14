@@ -343,6 +343,8 @@ const tr: Messages = {
 		cancel: 'Vazgeç',
 		saveButton: 'Kaydet',
 		savedAs: (name: string) => `${name} olarak kaydedildi`,
+		getReading: (name: string) => `${name} için yorumu al`,
+		openReading: (name: string) => `${name} için yorumu aç`,
 		rename: 'Yeniden adlandır',
 		forget: 'Unut',
 		forgetAsk: (name: string) => `${name} unutulsun mu?`,
@@ -350,9 +352,7 @@ const tr: Messages = {
 		forgetAllAsk: 'Bu tarayıcıda kayıtlı herkes unutulsun mu?',
 		storage: 'Yalnızca bu cihazdaki bu tarayıcıda saklanır. Tarayıcının site verilerini temizlersen bunlar da silinir.',
 		failed: 'Bu tarayıcı kaydetmeye izin vermedi. Gizli pencereler bunu sık sık engeller.',
-		orNew: 'ya da yeni bir harita',
 		orSomeoneNew: 'ya da yeni biri',
-		welcome: 'Tekrar hoş geldin.',
 		newChart: 'Yeni harita',
 		pickHint: 'Sıradaki yeri doldurmak için bir kişiye dokun.',
 		timeUnknown: 'saat bilinmiyor'

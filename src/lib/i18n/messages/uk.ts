@@ -369,6 +369,8 @@ const uk: Messages = {
 		cancel: 'Скасувати',
 		saveButton: 'Зберегти',
 		savedAs: (name: string) => `Збережено як ${name}`,
+		getReading: (name: string) => `Отримати розбір: ${name}`,
+		openReading: (name: string) => `Відкрити розбір: ${name}`,
 		rename: 'Перейменувати',
 		forget: 'Забути',
 		forgetAsk: (name: string) => `Забути ${name}?`,
@@ -376,9 +378,7 @@ const uk: Messages = {
 		forgetAllAsk: 'Забути всіх, хто збережений у цьому браузері?',
 		storage: 'Зберігається лише в цьому браузері на цьому пристрої. Якщо очистити дані сайту в браузері, вони теж зникнуть.',
 		failed: 'Цей браузер не дозволив зберегти. Приватні вікна часто це блокують.',
-		orNew: 'або нова карта',
 		orSomeoneNew: 'або хтось новий',
-		welcome: 'З поверненням.',
 		newChart: 'Нова карта',
 		pickHint: 'Торкнися людини, щоб заповнити наступне місце.',
 		timeUnknown: 'час невідомий'

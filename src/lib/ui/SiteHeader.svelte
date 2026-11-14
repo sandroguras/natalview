@@ -5,13 +5,12 @@
 	import LanguageSwitcher from './LanguageSwitcher.svelte';
 	import ThemeToggle from './ThemeToggle.svelte';
 	import { people } from '$lib/people/store.svelte';
-	import { peopleLayout } from '$lib/people/layout.svelte';
 
 	/** The bar over every page: the logo, the tagline, the language and the theme. `page` keeps a language switch on it. */
 	let { page = 'home' }: { page?: SitePage } = $props();
 	const msg = $derived(i18n.m);
-	/** Layout B of My people: the button that opens the list, on the home page once someone is saved. */
-	const peopleButton = $derived(page === 'home' && peopleLayout.value === 'b' && people.list.length > 0);
+	/** My people: the button that opens the list, on the home page once someone is saved. */
+	const peopleButton = $derived(page === 'home' && people.list.length > 0);
 </script>
 
 <!-- The logo in both themes: the page shows the one that matches (gold on night, rust on paper). -->

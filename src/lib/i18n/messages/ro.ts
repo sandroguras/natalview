@@ -356,6 +356,8 @@ const ro: Messages = {
 		cancel: 'Anulează',
 		saveButton: 'Salvează',
 		savedAs: (name: string) => `S-a salvat ca ${name}`,
+		getReading: (name: string) => `Obține interpretarea pentru ${name}`,
+		openReading: (name: string) => `Deschide interpretarea pentru ${name}`,
 		rename: 'Redenumește',
 		forget: 'Uită',
 		forgetAsk: (name: string) => `Uiți de ${name}?`,
@@ -363,9 +365,7 @@ const ro: Messages = {
 		forgetAllAsk: 'Uiți toate persoanele salvate în acest browser?',
 		storage: 'Salvate doar în acest browser, pe acest dispozitiv. Dacă ștergi datele site-ului din browser, dispar și ele.',
 		failed: 'Acest browser nu a permis salvarea. Ferestrele private o blochează adesea.',
-		orNew: 'sau o hartă nouă',
 		orSomeoneNew: 'sau cineva nou',
-		welcome: 'Bine ai revenit.',
 		newChart: 'Hartă nouă',
 		pickHint: 'Atinge o persoană ca să completezi locul următor.',
 		timeUnknown: 'ora necunoscută'
