@@ -4,6 +4,7 @@
 	import type { Person } from './people';
 	import PersonRow from './PersonRow.svelte';
 	import { people } from './store.svelte';
+	import { focusField } from './focusField';
 
 	/**
 	 * Everyone saved, as rows; in edit mode each row gets Rename, This is me and Forget, and the list ends with
@@ -22,8 +23,7 @@
 		asking = null;
 		// Drawn and focused inside the tap itself: iOS opens the keyboard only for a focus the tap made.
 		flushSync(() => (renaming = p.id));
-		renameInput?.focus();
-		renameInput?.select();
+		focusField(renameInput);
 	}
 	/** The rename closes; focus goes back to that row's Rename button, not to the page behind the sheet. */
 	function endRename(keep: boolean) {
@@ -109,7 +109,8 @@
 	.del { color: var(--hard) !important; }
 	.ask { font-size: 0.8125rem; color: var(--ink); }
 	.rename { display: flex; gap: 0.5rem; padding: 0.5rem 0.25rem; }
-	.rename input { flex: 1; min-width: 0; padding: 0.375rem 0; border: 0; border-bottom: 1px solid var(--metal); background: none; color: var(--ink); font: 400 1rem var(--sans); outline: none; }
+	.rename input { flex: 1; min-width: 0; padding: 0.375rem 0; border: 0; border-bottom: 1px solid var(--metal); background: none; color: var(--ink); font: 400 1rem var(--sans); outline: none; caret-color: var(--metal); }
+	.rename input:focus { box-shadow: 0 1px 0 var(--metal); }
 	.rename button { padding: 0.375rem 0.875rem; background: var(--metal); border: 1px solid var(--metal); color: var(--btn-ink); }
 	.storage { margin: 0.75rem 0 0; font-size: 0.75rem; color: var(--faint); }
 	.failed { margin: 0.75rem 0 0; font-size: 0.8125rem; color: var(--hard); }
