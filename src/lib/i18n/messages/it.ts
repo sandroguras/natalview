@@ -363,7 +363,6 @@ const it: Messages = {
 		failed: 'Questo browser non ha permesso il salvataggio. Le finestre private spesso lo bloccano.',
 		orSomeoneNew: 'o una persona nuova',
 		newChart: 'Nuovo tema',
-		pickHint: 'Tocca una persona per riempire il posto successivo.',
 		timeUnknown: 'ora sconosciuta'
 	},
 	/** The Vedic (Jyotish) chart page at /vedic. */

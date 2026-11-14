@@ -351,7 +351,6 @@ const ja: Messages = {
 		failed: 'このブラウザでは保存できませんでした。プライベートウィンドウではよくブロックされます。',
 		orSomeoneNew: 'または新しい人',
 		newChart: '新しいホロスコープ',
-		pickHint: '人をタップすると、次の枠に入ります。',
 		timeUnknown: '時刻不明'
 	},
 	/** The Vedic (Jyotish) chart page at /vedic. */

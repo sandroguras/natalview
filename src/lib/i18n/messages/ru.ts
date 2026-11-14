@@ -369,7 +369,6 @@ const ru: Messages = {
 		failed: 'Этот браузер не разрешил сохранение. Приватные окна часто его блокируют.',
 		orSomeoneNew: 'или кто-то новый',
 		newChart: 'Новая карта',
-		pickHint: 'Нажми на человека, чтобы заполнить следующее место.',
 		timeUnknown: 'время неизвестно'
 	},
 	/** The Vedic (Jyotish) chart page at /vedic. */

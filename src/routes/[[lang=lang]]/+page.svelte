@@ -472,6 +472,8 @@
 	}
 	/** Match: a tapped person fills the first place, then the second, and the pair opens. */
 	function pickForPair(p: Person) {
+		// The person already in the first place can't be their own second person.
+		if (pairTones[p.id] === 'a') return;
 		if (pairStep === 1) {
 			form = clone(p.form);
 			toStep2();
@@ -888,7 +890,8 @@
 		.stage.sky-on { position: relative; top: auto; }
 		.stage.sky-on :global(svg), .stage.sky-on .wheel-box { max-width: min(80svh, 56.25rem); }
 		.stage.sky-on :global(.bar) { margin-top: 1rem; }
-		.hero { grid-template-columns: 1fr; padding: 0.375rem 1rem 0.875rem; gap: 0.75rem; min-height: 0; flex: none; }
+		/* minmax(0, …): a long row inside (the saved people's chips) scrolls in its place instead of widening the page. */
+		.hero { grid-template-columns: minmax(0, 1fr); padding: 0.375rem 1rem 0.875rem; gap: 0.75rem; min-height: 0; flex: none; }
 		.panel { padding: 1.375rem 1.125rem 1.25rem; }
 		.data { width: auto; margin: 0.25rem 0.5rem 2.25rem; padding: 0.875rem 0.75rem 1.25rem; }
 	}

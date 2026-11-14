@@ -367,7 +367,6 @@ const es: Messages = {
 		failed: 'Este navegador no permitió guardar. Las ventanas privadas suelen bloquearlo.',
 		orSomeoneNew: 'o alguien nuevo',
 		newChart: 'Carta nueva',
-		pickHint: 'Toca a una persona para llenar el siguiente lugar.',
 		timeUnknown: 'hora desconocida'
 	},
 	/** The Vedic (Jyotish) chart page at /vedic. */

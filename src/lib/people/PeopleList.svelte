@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { tick } from 'svelte';
+	import { flushSync } from 'svelte';
 	import { i18n } from '$lib/i18n/locale.svelte';
 	import type { Person } from './people';
 	import PersonRow from './PersonRow.svelte';
@@ -16,19 +16,28 @@
 	let asking = $state<string | null>(null);
 	let renameInput = $state<HTMLInputElement | null>(null);
 
-	async function startRename(p: Person) {
-		renaming = p.id;
+	function startRename(p: Person) {
 		draft = p.name;
 		asking = null;
-		await tick();
+		// Drawn and focused inside the tap itself: iOS opens the keyboard only for a focus the tap made.
+		flushSync(() => (renaming = p.id));
 		renameInput?.focus();
 		renameInput?.select();
 	}
-	function finishRename(e: SubmitEvent) {
-		e.preventDefault();
+	function finishRename() {
 		const n = draft.trim();
 		if (renaming && n) people.rename(renaming, n);
 		renaming = null;
+	}
+	/** Enter keeps the new name; Escape drops it, and only it (the sheet stays open). */
+	function renameKey(e: KeyboardEvent) {
+		if (e.key === 'Enter') {
+			e.preventDefault();
+			finishRename();
+		} else if (e.key === 'Escape') {
+			e.stopPropagation();
+			renaming = null;
+		}
 	}
 	$effect(() => {
 		if (!edit) {
@@ -42,10 +51,11 @@
 	{#each people.people as p (p.id)}
 		<li>
 			{#if renaming === p.id}
-				<form class="rename" onsubmit={finishRename}>
-					<input name="chart-label" type="text" bind:this={renameInput} bind:value={draft} maxlength="40" aria-label={m.rename} autocomplete="off" autocapitalize="words" spellcheck="false" data-1p-ignore data-lpignore="true" data-form-type="other" enterkeyhint="done" />
-					<button type="submit">{m.saveButton}</button>
-				</form>
+				<!-- Not a <form>, and no field name: see SavePerson (iOS contact AutoFill). -->
+				<div class="rename">
+					<input type="text" bind:this={renameInput} bind:value={draft} onkeydown={renameKey} maxlength="40" aria-label={m.rename} autocomplete="off" autocapitalize="words" spellcheck="false" data-1p-ignore data-lpignore="true" data-form-type="other" enterkeyhint="done" />
+					<button type="button" onclick={finishRename}>{m.saveButton}</button>
+				</div>
 			{:else}
 				<PersonRow person={p} onopen={() => onopen(p)} />
 			{/if}

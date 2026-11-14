@@ -12,9 +12,37 @@
 	let { onopen, onnew }: { onopen: (p: Person) => void; onnew: () => void } = $props();
 	const m = $derived(i18n.m.people);
 	let closeBtn = $state<HTMLButtonElement | null>(null);
+	let sheetEl = $state<HTMLElement | null>(null);
+	const isOpen = $derived(people.sheet.open);
+	// Opening: focus moves into the sheet once (not again on Edit / Done), the page behind stops scrolling, and on
+	// closing focus goes back to what opened it (the People button, or Edit by the chips).
 	$effect(() => {
-		if (people.sheet.open) closeBtn?.focus();
+		if (!isOpen) return;
+		const opener = document.activeElement as HTMLElement | null;
+		const root = document.documentElement;
+		const overflow = root.style.overflow;
+		root.style.overflow = 'hidden';
+		closeBtn?.focus();
+		return () => {
+			root.style.overflow = overflow;
+			if (opener?.isConnected) opener.focus();
+		};
 	});
+	/** Tab stays inside the open sheet (it is modal). */
+	function trap(e: KeyboardEvent) {
+		if (e.key !== 'Tab' || !sheetEl) return;
+		const all = [...sheetEl.querySelectorAll<HTMLElement>('button, input, [tabindex]:not([tabindex="-1"])')].filter((x) => !x.hasAttribute('disabled'));
+		if (!all.length) return;
+		const first = all[0];
+		const last = all[all.length - 1];
+		if (e.shiftKey && document.activeElement === first) {
+			e.preventDefault();
+			last.focus();
+		} else if (!e.shiftKey && document.activeElement === last) {
+			e.preventDefault();
+			first.focus();
+		}
+	}
 	$effect(() => {
 		// Nobody left after "Forget everyone": nothing to show.
 		if (people.sheet.open && people.ready && people.list.length === 0) people.closeSheet();
@@ -25,7 +53,7 @@
 
 {#if people.sheet.open}
 	<div class="scrim" transition:fade={{ duration: 180 }} onclick={() => people.closeSheet()} aria-hidden="true"></div>
-	<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="people-title" transition:fly={{ y: 40, duration: 240 }}>
+	<div class="sheet" bind:this={sheetEl} role="dialog" aria-modal="true" aria-labelledby="people-title" tabindex="-1" onkeydown={trap} transition:fly={{ y: 40, duration: 240 }}>
 		<div class="grab" aria-hidden="true"></div>
 		<div class="head">
 			<h2 id="people-title">{m.title}</h2>

@@ -369,8 +369,6 @@ const en = {
 		failed: 'This browser didn’t allow saving. Private windows often block it.',
 		orSomeoneNew: 'or someone new',
 		newChart: 'New chart',
-		/** The Match tab: tap a saved person to fill the next place. */
-		pickHint: 'Tap a person to fill the next place.',
 		/** A person's line when the birth time is unknown. */
 		timeUnknown: 'time unknown'
 	},

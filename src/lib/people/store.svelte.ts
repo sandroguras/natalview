@@ -1,5 +1,14 @@
 import type { BirthFormValue } from '$lib/form/types';
-import { addPerson, forgetPerson, ordered, readPeople, renamePerson, sameBirth, setMe, writePeople, type Person } from './people';
+import { addPerson, forgetPerson, ordered, PEOPLE_KEY, readPeople, renamePerson, sameBirth, setMe, writePeople, type Person } from './people';
+
+/** The browser's storage, or null where it is missing or blocked (reading it can throw). */
+function local(): Storage | null {
+	try {
+		return typeof localStorage === 'undefined' ? null : localStorage;
+	} catch {
+		return null;
+	}
+}
 
 /**
  * "My people" for this page: read from localStorage once in the browser, written back on every change. Nothing
@@ -24,30 +33,32 @@ class PeopleStore {
 	}
 
 	load() {
-		if (typeof localStorage === 'undefined') return;
-		this.list = readPeople(localStorage);
+		// Blocked site data makes even reading `localStorage` throw: then nobody is saved, and the page still works.
+		const storage = local();
+		this.list = storage ? readPeople(storage) : [];
 		this.ready = true;
 		window.addEventListener('storage', (e) => {
-			if (e.key === null || e.key === 'natalview-people') this.list = readPeople(localStorage);
+			const s = local();
+			if (s && (e.key === null || e.key === PEOPLE_KEY)) this.list = readPeople(s);
 		});
 	}
 
-	private commit(next: Person[]) {
-		this.list = next;
-		try {
-			this.failed = !writePeople(next, localStorage);
-		} catch {
-			this.failed = true;
-		}
+	/** Keeps the change only if the browser stored it: the list never shows someone who'd be gone after a reload. */
+	private commit(next: Person[]): boolean {
+		const storage = local();
+		const ok = !!storage && writePeople(next, storage);
+		this.failed = !ok;
+		if (ok) this.list = next;
+		return ok;
 	}
 
 	find(form: BirthFormValue | null) {
 		return form ? (this.list.find((p) => sameBirth(p.form, form)) ?? null) : null;
 	}
-	add(p: Omit<Person, 'id'>) {
+	/** The new (or renamed) person's id; null when the browser refused to store it. */
+	add(p: Omit<Person, 'id'>): string | null {
 		const r = addPerson(this.list, p);
-		this.commit(r.people);
-		return r.id;
+		return this.commit(r.people) ? r.id : null;
 	}
 	rename(id: string, name: string) {
 		this.commit(renamePerson(this.list, id, name));

@@ -354,7 +354,6 @@ const tr: Messages = {
 		failed: 'Bu tarayıcı kaydetmeye izin vermedi. Gizli pencereler bunu sık sık engeller.',
 		orSomeoneNew: 'ya da yeni biri',
 		newChart: 'Yeni harita',
-		pickHint: 'Sıradaki yeri doldurmak için bir kişiye dokun.',
 		timeUnknown: 'saat bilinmiyor'
 	},
 	/** The Vedic (Jyotish) chart page at /vedic. */

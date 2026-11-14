@@ -367,7 +367,6 @@ const ro: Messages = {
 		failed: 'Acest browser nu a permis salvarea. Ferestrele private o blochează adesea.',
 		orSomeoneNew: 'sau cineva nou',
 		newChart: 'Hartă nouă',
-		pickHint: 'Atinge o persoană ca să completezi locul următor.',
 		timeUnknown: 'ora necunoscută'
 	},
 	/** The Vedic (Jyotish) chart page at /vedic. */

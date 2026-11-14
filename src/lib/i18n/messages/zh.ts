@@ -351,7 +351,6 @@ const zh: Messages = {
 		failed: '这个浏览器不允许保存。无痕窗口常常会阻止保存。',
 		orSomeoneNew: '或添加新的人',
 		newChart: '新建星盘',
-		pickHint: '点一个人，填入下一个位置。',
 		timeUnknown: '时间未知'
 	},
 	/** The Vedic (Jyotish) chart page at /vedic. */

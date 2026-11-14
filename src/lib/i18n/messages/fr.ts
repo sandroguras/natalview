@@ -380,7 +380,6 @@ const fr: Messages = {
 		failed: 'Ce navigateur n’a pas autorisé l’enregistrement. Les fenêtres privées le bloquent souvent.',
 		orSomeoneNew: 'ou une nouvelle personne',
 		newChart: 'Nouveau thème',
-		pickHint: 'Touchez une personne pour remplir la place suivante.',
 		timeUnknown: 'heure inconnue'
 	},
 	/** The Vedic (Jyotish) chart page at /vedic. */

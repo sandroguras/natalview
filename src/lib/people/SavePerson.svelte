@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { tick } from 'svelte';
+	import { flushSync } from 'svelte';
 	import { track } from '$lib/analytics';
 	import type { Chart } from '$lib/astro/types';
 	import type { BirthFormValue } from '$lib/form/types';
@@ -17,41 +17,61 @@
 	let name = $state('');
 	let me = $state(false);
 	let input = $state<HTMLInputElement | null>(null);
+	let box = $state<HTMLElement | null>(null);
+	/** The browser refused this save (blocked storage, a private window). */
+	let failed = $state(false);
 	const id = $props.id();
 
-	async function start() {
+	function start() {
 		name = saved?.name ?? (people.list.length === 0 ? m.defaultMe : '');
-		me = saved?.me ?? (people.list.length === 0);
-		open = true;
-		await tick();
+		me = saved?.me ?? people.list.length === 0;
+		failed = false;
+		// Drawn and focused inside the tap itself: iOS opens the keyboard only for a focus the tap made.
+		flushSync(() => (open = true));
 		input?.focus();
 		input?.select();
 	}
-	function save(e: SubmitEvent) {
-		e.preventDefault();
+	/** Closed again: focus goes to what took the field's place (Rename, or the Save button), not to the page. */
+	function close() {
+		flushSync(() => (open = false));
+		box?.querySelector<HTMLElement>('button')?.focus();
+	}
+	function save() {
 		const n = name.trim();
 		if (!n) return input?.focus();
 		const sign = (pid: 'sun' | 'moon' | 'asc') => chart.points.find((p) => p.id === pid)?.sign ?? 0;
 		const signs = { sun: sign('sun'), moon: sign('moon'), asc: chart.input.timeKnown ? sign('asc') : null };
-		people.add({ name: n, me, form: JSON.parse(JSON.stringify(form)), signs });
-		if (!saved) track('person_save', { me: String(me), count: String(people.list.length) });
-		open = false;
+		const wasSaved = !!saved;
+		if (!people.add({ name: n, me, form: JSON.parse(JSON.stringify(form)), signs })) {
+			failed = true;
+			return;
+		}
+		if (!wasSaved) track('person_save', { me: String(me), count: String(people.list.length) });
+		close();
+	}
+	function key(e: KeyboardEvent) {
+		if (e.key === 'Enter') {
+			e.preventDefault();
+			save();
+		} else if (e.key === 'Escape') close();
 	}
 </script>
 
+<div bind:this={box}>
 {#if open}
-	<form class="ask" onsubmit={save}>
-		<label class="label" for="{id}-label">{m.saveAs}</label>
-		<!-- Not a contact field: iOS offers contacts for anything whose id or name says "name" and ignores
-		     autocomplete="off", so neither does here; the data- attributes keep password managers out. -->
-		<input id="{id}-label" name="chart-label" type="text" bind:this={input} bind:value={name} maxlength="40" autocomplete="off" autocapitalize="words" spellcheck="false" data-1p-ignore data-lpignore="true" data-form-type="other" enterkeyhint="done" />
+	<!-- No <form>, and no "name" in the field's id or name: iOS reads both as a contact form and offers the visitor's
+	     own contact card (it ignores autocomplete="off"). The data- attributes keep password managers out. -->
+	<div class="ask" role="group" aria-labelledby="{id}-title">
+		<label class="label" id="{id}-title" for="{id}-label">{m.saveAs}</label>
+		<input id="{id}-label" type="text" bind:this={input} bind:value={name} onkeydown={key} maxlength="40" autocomplete="off" autocapitalize="words" spellcheck="false" data-1p-ignore data-lpignore="true" data-form-type="other" enterkeyhint="done" />
 		<label class="check"><input type="checkbox" bind:checked={me} /> {m.thisIsMe}</label>
 		<p class="local">{m.local}</p>
+		{#if failed}<p class="failed" role="alert">{m.failed}</p>{/if}
 		<div class="two">
-			<button type="button" class="ghost" onclick={() => (open = false)}>{m.cancel}</button>
-			<button type="submit" class="solid">{m.saveButton}</button>
+			<button type="button" class="ghost" onclick={close}>{m.cancel}</button>
+			<button type="button" class="solid" onclick={save}>{m.saveButton}</button>
 		</div>
-	</form>
+	</div>
 {:else if saved}
 	<p class="done">
 		<span>✓ {m.savedAs(saved.name)}</span>
@@ -63,7 +83,7 @@
 		{m.save}
 	</button>
 {/if}
-{#if people.failed}<p class="failed">{m.failed}</p>{/if}
+</div>
 
 <style>
 	.save { width: 100%; margin-top: 0.75rem; padding: 0.75rem; display: flex; align-items: center; justify-content: center; gap: 0.5rem; background: transparent; border: 1px solid var(--line); color: var(--ink); }

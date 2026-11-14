@@ -380,7 +380,6 @@ const uk: Messages = {
 		failed: 'Цей браузер не дозволив зберегти. Приватні вікна часто це блокують.',
 		orSomeoneNew: 'або хтось новий',
 		newChart: 'Нова карта',
-		pickHint: 'Торкнися людини, щоб заповнити наступне місце.',
 		timeUnknown: 'час невідомий'
 	},
 	/** The Vedic (Jyotish) chart page at /vedic. */

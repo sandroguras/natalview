@@ -62,6 +62,14 @@
 		.crowded :global(.mode) { padding: 0 0.625rem; }
 		.logo { height: 2.75rem; }
 	}
+	/* Narrow phones (and Japanese "日本語" at 360px): with the People button there too, the logo gives up some width. */
+	@media (max-width: 24em) {
+		.top:has(.crowded) .logo { height: 2.25rem; }
+		.crowded { gap: 0.375rem; }
+	}
+	@media (max-width: 21em) {
+		.top:has(.crowded) .logo { height: 1.875rem; }
+	}
 	/* Phones: when iOS Safari draws the page up under the status bar, the header must clear the Dynamic
 	   Island, and only then. The safe-area inset is that status bar's height (0 when the page starts below it;
 	   needs viewport-fit=cover in app.html), so the room on top follows what the phone really does instead of a

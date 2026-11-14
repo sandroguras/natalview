@@ -367,7 +367,6 @@ const pl: Messages = {
 		failed: 'Ta przeglądarka nie pozwoliła zapisać. Okna prywatne często to blokują.',
 		orSomeoneNew: 'albo nowa osoba',
 		newChart: 'Nowy horoskop',
-		pickHint: 'Dotknij osoby, by wypełnić kolejne miejsce.',
 		timeUnknown: 'godzina nieznana'
 	},
 	/** The Vedic (Jyotish) chart page at /vedic. */

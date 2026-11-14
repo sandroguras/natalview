@@ -369,7 +369,6 @@ const de: Messages = {
 		failed: 'Dieser Browser hat das Speichern nicht erlaubt. Private Fenster blockieren das oft.',
 		orSomeoneNew: 'oder jemand Neues',
 		newChart: 'Neues Horoskop',
-		pickHint: 'Tippe auf eine Person, um den nächsten Platz zu füllen.',
 		timeUnknown: 'Zeit unbekannt'
 	},
 	/** The Vedic (Jyotish) chart page at /vedic. */

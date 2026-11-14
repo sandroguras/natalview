@@ -365,7 +365,6 @@ const pt: Messages = {
 		failed: 'Este navegador não permitiu salvar. Janelas anônimas costumam bloquear isso.',
 		orSomeoneNew: 'ou outra pessoa',
 		newChart: 'Novo mapa',
-		pickHint: 'Toque em uma pessoa para preencher o próximo lugar.',
 		timeUnknown: 'hora desconhecida'
 	},
 	/** The Vedic (Jyotish) chart page at /vedic. */
