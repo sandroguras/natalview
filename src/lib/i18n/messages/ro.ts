@@ -490,6 +490,48 @@ const ro: Messages = {
 	/** "Questions people ask" at the bottom of each chart page, also given to search engines as FAQ markup. */
 	faq: {
 		title: 'Întrebări frecvente',
+		/**
+		 * The short explainer beside the questions: a heading (the *starred* words in gold), two paragraphs (the
+		 * **starred** words stand out) and three facts. A fact's value is a number or a symbol.
+		 */
+		intro: {
+			natal: {
+				title: 'Ce *arată* harta ta',
+				body: [
+					'Harta natală este cerul din minutul și locul nașterii tale: unde se aflau **Soarele, Luna și planetele** printre cele douăsprezece semne și în care dintre cele **douăsprezece case**, domeniile vieții, cade fiecare.',
+					'**Ascendentul** este semnul care răsărea la orizontul estic în acel minut. Se schimbă cam la fiecare două ore, de aceea ora nașterii contează. Liniile din interiorul roții sunt **aspectele**, unghiurile dintre planete care arată cum lucrează ele împreună.'
+				],
+				facts: [
+					{ value: '12', label: 'semne zodiacale' },
+					{ value: '12', label: 'case, câte una pentru fiecare domeniu al vieții' },
+					{ value: '~2', label: 'ore durează un Ascendent' }
+				]
+			},
+			pair: {
+				title: 'Cum funcționează *sinastria*',
+				body: [
+					'Sinastria pune două hărți natale una lângă alta. Contează felul în care **planetele unei persoane** le întâlnesc pe **ale celeilalte**: unghiurile dintre ele, numite aspecte.',
+					'Trigoanele și sextilele arată unde lucrurile **curg ușor**, careurile și opozițiile unde vă **ciocniți și creșteți**, iar conjuncțiile unde vă **contopiți**. Interpretarea le citește pentru dragoste, prietenie sau lucrul împreună.'
+				],
+				facts: [
+					{ value: '5', label: 'tipuri de aspecte între hărți' },
+					{ value: '3', label: 'teme de interpretare: dragoste, prietenie, muncă' },
+					{ value: '0', label: 'date despre voi păstrate pe un server' }
+				]
+			},
+			vedic: {
+				title: 'De ce harta vedică *e diferită*',
+				body: [
+					'Zodiacul occidental începe acolo unde se află Soarele la echinocțiul de primăvară, un punct care alunecă înapoi față de stele cu circa **un grad la 72 de ani**. Zodiacul vedic rămâne legat de stele, așa că azi cele două sunt la circa **24° distanță** și multe planete stau cu un semn mai devreme.',
+					'Jyotish împarte cerul și în **27 de nakshatre**, conace lunare care colorează fiecare planetă, și măsoară viața prin **dasha**: perioade guvernate pe rând de planete, pornind de la nakshatra Lunii la naștere.'
+				],
+				facts: [
+					{ value: '24°', label: 'între cele două zodiacuri azi' },
+					{ value: '27', label: 'de nakshatre, conacele lunare' },
+					{ value: '120', label: 'de ani durează un ciclu dasha complet' }
+				]
+			}
+		},
 		natal: [
 			{ q: 'Este NatalView gratuit?', a: 'Da. Harta, tabelul complet al pozițiilor și interpretarea de pe această pagină sunt gratuite și nu e nevoie de cont.' },
 			{ q: 'Am nevoie de ora exactă a nașterii?', a: 'Pentru Ascendent și case, da: Ascendentul se schimbă cam la fiecare două ore. Fără oră primești totuși fiecare planetă în semnul ei; doar bifează „Nu știu ora nașterii”.' },

@@ -30,7 +30,7 @@
 	import { dayMonthYear, jdToDate } from '$lib/transits/text';
 	import ChartTable from '$lib/table/ChartTable.svelte';
 	import Footer from '$lib/ui/Footer.svelte';
-	import Faq from '$lib/ui/Faq.svelte';
+	import LearnSection from '$lib/ui/LearnSection.svelte';
 	import { page } from '$app/state';
 	import { headFor, sitePageOf } from '$lib/i18n/head';
 	import SiteHeader from '$lib/ui/SiteHeader.svelte';
@@ -846,7 +846,7 @@
 	topicName={(t) => (reading.mode === 'pair' ? msg.pairTopics[t as PairTopic] : t === 'overall' ? msg.sky.overall : msg.topics[t as ReadingTopic])}
 	onpick={pickReading}
 />
-<Faq title={msg.faq.title} items={addressPage === 'compatibility' ? msg.faq.pair : msg.faq.natal} />
+<LearnSection label={msg.faq.title} intro={addressPage === 'compatibility' ? msg.faq.intro.pair : msg.faq.intro.natal} items={addressPage === 'compatibility' ? msg.faq.pair : msg.faq.natal} />
 <Footer />
 <PeopleSheet onopen={openPerson} onnew={newChart} />
 

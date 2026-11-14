@@ -477,6 +477,48 @@ const tr: Messages = {
 	/** "Questions people ask" at the bottom of each chart page, also given to search engines as FAQ markup. */
 	faq: {
 		title: 'Sık sorulan sorular',
+		/**
+		 * The short explainer beside the questions: a heading (the *starred* words in gold), two paragraphs (the
+		 * **starred** words stand out) and three facts. A fact's value is a number or a symbol.
+		 */
+		intro: {
+			natal: {
+				title: 'Haritan neyi *gösterir*',
+				body: [
+					'Doğum haritası, doğduğun dakikada ve yerde gökyüzüdür: **Güneş, Ay ve gezegenlerin** on iki burç arasında nerede durduğu ve her birinin, hayat alanları olan **on iki evden** hangisine düştüğü.',
+					'**Yükselen burç**, o dakikada doğu ufkundan yükselen burçtur. Yaklaşık iki saatte bir değişir; doğum saatinin önemli olmasının nedeni budur. Çarkın içindeki çizgiler **açılardır**: gezegenler arasındaki, birlikte nasıl çalıştıklarını gösteren açılar.'
+				],
+				facts: [
+					{ value: '12', label: 'zodyak burcu' },
+					{ value: '12', label: 'ev, her hayat alanı için bir tane' },
+					{ value: '~2', label: 'saat: bir yükselen burcun süresi' }
+				]
+			},
+			pair: {
+				title: '*Sinastri* nasıl çalışır',
+				body: [
+					'Sinastri iki doğum haritasını yan yana koyar. Önemli olan, **bir kişinin gezegenleri** ile **diğerininkilerin** nasıl buluştuğudur: aralarındaki açılar.',
+					'Üçgenler ve altmışlıklar işlerin nerede **kolayca aktığını**, kareler ve karşıtlar nerede **sürtüşüp büyüdüğünüzü**, kavuşumlar da nerede **kaynaştığınızı** gösterir. Yorum bunlara aşk, arkadaşlık ya da birlikte çalışma açısından bakar.'
+				],
+				facts: [
+					{ value: '5', label: 'haritalar arası açı türü' },
+					{ value: '3', label: 'yorum odağı: aşk, arkadaşlık, iş' },
+					{ value: '0', label: 'ikiniz hakkında sunucuda saklanan bilgi' }
+				]
+			},
+			vedic: {
+				title: 'Vedik harita neden *farklı*',
+				body: [
+					'Batı zodyağı, Güneş’in ilkbahar ekinoksunda bulunduğu noktadan başlar; bu nokta yıldızlara göre yaklaşık **72 yılda bir derece** geriye kayar. Vedik zodyak yıldızlara bağlı kalır, bu yüzden bugün ikisi arasında yaklaşık **24° fark** var ve birçok gezegen bir burç önce yer alır.',
+					'Jyotish ayrıca gökyüzünü **27 nakşatraya**, yani her gezegene kendi rengini katan ay konaklarına böler ve bir hayatı **daşalarla** zamanlar: doğumda Ay’ın nakşatrasından başlayarak gezegenlerin sırayla yönettiği dönemler.'
+				],
+				facts: [
+					{ value: '24°', label: 'bugün iki zodyak arasındaki fark' },
+					{ value: '27', label: 'nakşatra, yani ay konağı' },
+					{ value: '120', label: 'yıl: tam bir daşa döngüsü' }
+				]
+			}
+		},
 		natal: [
 			{ q: 'NatalView ücretsiz mi?', a: 'Evet. Harita, konumların tam tablosu ve bu sayfadaki yorum ücretsiz; üye olman da gerekmiyor.' },
 			{ q: 'Kesin doğum saatime ihtiyacım var mı?', a: 'Yükselen ve evler için evet: Yükselen burç yaklaşık iki saatte bir değişir. Saat olmadan da her gezegeni burcuyla birlikte görürsün; “Doğum saatimi bilmiyorum” kutusunu işaretlemen yeterli.' },

@@ -526,6 +526,48 @@ const en = {
 	/** "Questions people ask" at the bottom of each chart page, also given to search engines as FAQ markup. */
 	faq: {
 		title: 'Questions people ask',
+		/**
+		 * The short explainer beside the questions: a heading (the *starred* words in gold), two paragraphs (the
+		 * **starred** words stand out) and three facts. A fact's value is a number or a symbol.
+		 */
+		intro: {
+			natal: {
+				title: 'What your chart *shows*',
+				body: [
+					'A birth chart is the sky at the minute and place you were born: where the **Sun, Moon and planets** stood among the twelve signs, and which of the **twelve houses**, the areas of life, each one falls in.',
+					'The **rising sign** is the sign coming up on the eastern horizon at that minute. It changes about every two hours, which is why the birth time matters. The lines inside the wheel are **aspects**, the angles between planets that show how they work together.'
+				],
+				facts: [
+					{ value: '12', label: 'signs of the zodiac' },
+					{ value: '12', label: 'houses, one for each area of life' },
+					{ value: '~2', label: 'hours a rising sign lasts' }
+				]
+			},
+			pair: {
+				title: 'How *synastry* works',
+				body: [
+					'Synastry lays two birth charts side by side. What matters is how **one person’s planets** meet **the other’s**: the angles between them, called aspects.',
+					'Trines and sextiles show where things **flow easily**, squares and oppositions where you **rub and grow**, and conjunctions where you **blend**. The reading looks at them for love, friendship or working together.'
+				],
+				facts: [
+					{ value: '5', label: 'kinds of aspect between the charts' },
+					{ value: '3', label: 'reading focuses: love, friendship, work' },
+					{ value: '0', label: 'things kept on a server about either of you' }
+				]
+			},
+			vedic: {
+				title: 'Why the Vedic chart *differs*',
+				body: [
+					'The Western zodiac starts where the Sun is at the spring equinox, a point that slides back against the stars about **one degree every 72 years**. The Vedic zodiac stays tied to the stars, so today the two are about **24° apart** and many planets sit one sign earlier.',
+					'Jyotish also divides the sky into **27 nakshatras**, lunar mansions that colour each planet, and times a life by **dashas**: periods ruled by the planets in turn, starting from the Moon’s nakshatra at birth.'
+				],
+				facts: [
+					{ value: '24°', label: 'between the two zodiacs today' },
+					{ value: '27', label: 'nakshatras, the lunar mansions' },
+					{ value: '120', label: 'years in one full dasha cycle' }
+				]
+			}
+		},
 		natal: [
 			{ q: 'Is NatalView free?', a: 'Yes. The chart, the full table of positions and the reading on this page are free, and there is nothing to sign up for.' },
 			{ q: 'Do I need my exact birth time?', a: 'For the rising sign and the houses, yes: the rising sign changes about every two hours. Without a time you still get every planet in its sign; just tick the box for an unknown birth time.' },

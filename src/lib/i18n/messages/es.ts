@@ -490,6 +490,48 @@ const es: Messages = {
 	/** "Questions people ask" at the bottom of each chart page, also given to search engines as FAQ markup. */
 	faq: {
 		title: 'Preguntas frecuentes',
+		/**
+		 * The short explainer beside the questions: a heading (the *starred* words in gold), two paragraphs (the
+		 * **starred** words stand out) and three facts. A fact's value is a number or a symbol.
+		 */
+		intro: {
+			natal: {
+				title: 'Lo que *muestra* tu carta',
+				body: [
+					'Una carta natal es el cielo en el minuto y el lugar en que naciste: dónde estaban el **Sol, la Luna y los planetas** entre los doce signos, y en cuál de las **doce casas**, las áreas de la vida, cae cada uno.',
+					'El **Ascendente** es el signo que asoma por el horizonte este en ese minuto. Cambia más o menos cada dos horas, y por eso importa la hora de nacimiento. Las líneas dentro de la rueda son los **aspectos**, los ángulos entre planetas que muestran cómo trabajan juntos.'
+				],
+				facts: [
+					{ value: '12', label: 'signos del zodiaco' },
+					{ value: '12', label: 'casas, una por cada área de la vida' },
+					{ value: '~2', label: 'horas que dura un Ascendente' }
+				]
+			},
+			pair: {
+				title: 'Cómo funciona la *sinastría*',
+				body: [
+					'La sinastría coloca dos cartas natales una junto a la otra. Lo que cuenta es cómo **los planetas de una persona** se encuentran con **los de la otra**: los ángulos entre ellos, llamados aspectos.',
+					'Los trígonos y sextiles muestran dónde todo **fluye con facilidad**, las cuadraturas y oposiciones dónde hay **roces que hacen crecer**, y las conjunciones dónde **se funden**. La lectura los mira en el amor, la amistad o el trabajo en común.'
+				],
+				facts: [
+					{ value: '5', label: 'tipos de aspecto entre las cartas' },
+					{ value: '3', label: 'enfoques de lectura: amor, amistad, trabajo' },
+					{ value: '0', label: 'datos de las dos personas guardados en un servidor' }
+				]
+			},
+			vedic: {
+				title: 'Por qué la carta védica es *distinta*',
+				body: [
+					'El zodiaco occidental empieza donde está el Sol en el equinoccio de primavera, un punto que retrocede respecto a las estrellas cerca de **un grado cada 72 años**. El zodiaco védico sigue ligado a las estrellas, así que hoy hay unos **24° de diferencia** entre los dos y muchos planetas quedan un signo antes.',
+					'El Jyotish divide además el cielo en **27 nakshatras**, mansiones lunares que tiñen a cada planeta, y marca los tiempos de una vida con los **dashas**: periodos regidos por los planetas por turnos, a partir del nakshatra de la Luna al nacer.'
+				],
+				facts: [
+					{ value: '24°', label: 'entre los dos zodiacos hoy' },
+					{ value: '27', label: 'nakshatras, las mansiones lunares' },
+					{ value: '120', label: 'años en un ciclo completo de dashas' }
+				]
+			}
+		},
 		natal: [
 			{ q: '¿NatalView es gratis?', a: 'Sí. La carta, la tabla completa de posiciones y la lectura de esta página son gratis, y no hace falta registrarse.' },
 			{ q: '¿Necesito mi hora exacta de nacimiento?', a: 'Para el Ascendente y las casas, sí: el Ascendente cambia más o menos cada dos horas. Sin la hora ves de todos modos cada planeta en su signo: basta con marcar “No sé la hora de nacimiento”.' },

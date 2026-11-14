@@ -488,6 +488,48 @@ const pt: Messages = {
 	/** "Questions people ask" at the bottom of each chart page, also given to search engines as FAQ markup. */
 	faq: {
 		title: 'Perguntas frequentes',
+		/**
+		 * The short explainer beside the questions: a heading (the *starred* words in gold), two paragraphs (the
+		 * **starred** words stand out) and three facts. A fact's value is a number or a symbol.
+		 */
+		intro: {
+			natal: {
+				title: 'O que o seu mapa *mostra*',
+				body: [
+					'Um mapa astral é o céu no minuto e no lugar em que você nasceu: onde estavam o **Sol, a Lua e os planetas** entre os doze signos, e em qual das **doze casas**, as áreas da vida, cada um cai.',
+					'O **Ascendente** é o signo que surge no horizonte leste naquele minuto. Ele muda mais ou menos a cada duas horas, e é por isso que a hora de nascimento importa. As linhas dentro da mandala são os **aspectos**, os ângulos entre os planetas que mostram como eles trabalham juntos.'
+				],
+				facts: [
+					{ value: '12', label: 'signos do zodíaco' },
+					{ value: '12', label: 'casas, uma para cada área da vida' },
+					{ value: '~2', label: 'horas que dura um Ascendente' }
+				]
+			},
+			pair: {
+				title: 'Como funciona a *sinastria*',
+				body: [
+					'A sinastria coloca dois mapas astrais lado a lado. O que importa é como **os planetas de uma pessoa** encontram **os da outra**: os ângulos entre eles, chamados aspectos.',
+					'Trígonos e sêxteis mostram onde as coisas **fluem com facilidade**, quadraturas e oposições onde vocês **se atritam e crescem**, e conjunções onde vocês **se fundem**. A leitura olha para eles no amor, na amizade ou no trabalho em conjunto.'
+				],
+				facts: [
+					{ value: '5', label: 'tipos de aspecto entre os mapas' },
+					{ value: '3', label: 'focos de leitura: amor, amizade, trabalho' },
+					{ value: '0', label: 'dados das duas pessoas salvos em servidor' }
+				]
+			},
+			vedic: {
+				title: 'Por que o mapa védico é *diferente*',
+				body: [
+					'O zodíaco ocidental começa onde o Sol está no equinócio de primavera, um ponto que recua em relação às estrelas cerca de **um grau a cada 72 anos**. O zodíaco védico continua ligado às estrelas, então hoje há cerca de **24° de distância** entre os dois e muitos planetas ficam um signo antes.',
+					'A Jyotish também divide o céu em **27 nakshatras**, mansões lunares que dão um tom a cada planeta, e marca o tempo de uma vida pelos **dashas**: períodos regidos pelos planetas, um de cada vez, a partir do nakshatra da Lua no nascimento.'
+				],
+				facts: [
+					{ value: '24°', label: 'entre os dois zodíacos hoje' },
+					{ value: '27', label: 'nakshatras, as mansões lunares' },
+					{ value: '120', label: 'anos em um ciclo completo de dashas' }
+				]
+			}
+		},
 		natal: [
 			{ q: 'O NatalView é grátis?', a: 'Sim. O mapa, a tabela completa de posições e a leitura nesta página são grátis, e não é preciso fazer cadastro.' },
 			{ q: 'Preciso da hora exata de nascimento?', a: 'Para o Ascendente e as casas, sim: o Ascendente muda mais ou menos a cada duas horas. Sem a hora, você ainda vê cada planeta no seu signo: é só marcar “Não sei a hora de nascimento”.' },

@@ -492,6 +492,48 @@ const de: Messages = {
 	/** "Questions people ask" at the bottom of each chart page, also given to search engines as FAQ markup. */
 	faq: {
 		title: 'Häufige Fragen',
+		/**
+		 * The short explainer beside the questions: a heading (the *starred* words in gold), two paragraphs (the
+		 * **starred** words stand out) and three facts. A fact's value is a number or a symbol.
+		 */
+		intro: {
+			natal: {
+				title: 'Was dein Horoskop *zeigt*',
+				body: [
+					'Ein Geburtshoroskop ist der Himmel in der Minute und an dem Ort deiner Geburt: wo **Sonne, Mond und Planeten** in den zwölf Zeichen standen und in welches der **zwölf Häuser**, der Lebensbereiche, jeder von ihnen fällt.',
+					'Der **Aszendent** ist das Zeichen, das in dieser Minute am östlichen Horizont aufsteigt. Er wechselt etwa alle zwei Stunden, deshalb kommt es auf die Geburtszeit an. Die Linien im Kreis sind **Aspekte**, die Winkel zwischen den Planeten, die zeigen, wie sie zusammenwirken.'
+				],
+				facts: [
+					{ value: '12', label: 'Tierkreiszeichen' },
+					{ value: '12', label: 'Häuser, eins für jeden Lebensbereich' },
+					{ value: '~2', label: 'Stunden dauert ein Aszendent' }
+				]
+			},
+			pair: {
+				title: 'So funktioniert *Synastrie*',
+				body: [
+					'Die Synastrie legt zwei Geburtshoroskope nebeneinander. Entscheidend ist, wie **die Planeten des einen** auf **die des anderen** treffen: die Winkel zwischen ihnen, die Aspekte genannt werden.',
+					'Trigone und Sextile zeigen, wo es **leicht fließt**, Quadrate und Oppositionen, wo ihr **euch reibt und wachst**, und Konjunktionen, wo ihr **verschmelzt**. Die Deutung betrachtet sie für Liebe, Freundschaft oder Zusammenarbeit.'
+				],
+				facts: [
+					{ value: '5', label: 'Arten von Aspekten zwischen den Horoskopen' },
+					{ value: '3', label: 'Schwerpunkte der Deutung: Liebe, Freundschaft, Arbeit' },
+					{ value: '0', label: 'Daten über euch, auf einem Server gespeichert' }
+				]
+			},
+			vedic: {
+				title: 'Warum das vedische Horoskop *anders* ist',
+				body: [
+					'Der westliche Tierkreis beginnt dort, wo die Sonne zur Frühlings-Tagundnachtgleiche steht, ein Punkt, der sich gegenüber den Sternen etwa **alle 72 Jahre um ein Grad** zurückschiebt. Der vedische Tierkreis bleibt an die Sterne gebunden, deshalb liegen die beiden heute etwa **24° auseinander**, und viele Planeten stehen ein Zeichen früher.',
+					'Jyotish teilt den Himmel außerdem in **27 Nakshatras**, Mondstationen, die jedem Planeten eine eigene Färbung geben, und ordnet ein Leben nach **Dashas**: Perioden, die die Planeten nacheinander regieren, beginnend mit dem Nakshatra des Mondes bei der Geburt.'
+				],
+				facts: [
+					{ value: '24°', label: 'zwischen den beiden Tierkreisen heute' },
+					{ value: '27', label: 'Nakshatras, die Mondstationen' },
+					{ value: '120', label: 'Jahre dauert ein voller Dasha-Zyklus' }
+				]
+			}
+		},
 		natal: [
 			{ q: 'Ist NatalView kostenlos?', a: 'Ja. Das Horoskop, die vollständige Tabelle der Stellungen und die Deutung auf dieser Seite sind kostenlos, und du musst dich nirgends anmelden.' },
 			{ q: 'Brauche ich meine genaue Geburtszeit?', a: 'Für den Aszendenten und die Häuser ja: Der Aszendent wechselt etwa alle zwei Stunden das Zeichen. Ohne Uhrzeit bekommst du trotzdem jeden Planeten in seinem Zeichen; setz einfach den Haken bei „Ich kenne die Geburtszeit nicht“.' },

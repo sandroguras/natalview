@@ -490,6 +490,48 @@ const pl: Messages = {
 	/** "Questions people ask" at the bottom of each chart page, also given to search engines as FAQ markup. */
 	faq: {
 		title: 'Częste pytania',
+		/**
+		 * The short explainer beside the questions: a heading (the *starred* words in gold), two paragraphs (the
+		 * **starred** words stand out) and three facts. A fact's value is a number or a symbol.
+		 */
+		intro: {
+			natal: {
+				title: 'Co *pokazuje* twój horoskop',
+				body: [
+					'Horoskop urodzeniowy to niebo w minucie i miejscu twoich narodzin: gdzie stały **Słońce, Księżyc i planety** wśród dwunastu znaków i w którym z **dwunastu domów**, czyli obszarów życia, leży każda z nich.',
+					'**Ascendent** to znak, który wschodził na wschodnim horyzoncie w tej minucie. Zmienia się mniej więcej co dwie godziny, dlatego godzina urodzenia jest tak ważna. Linie wewnątrz koła to **aspekty**, czyli kąty między planetami, które pokazują, jak planety ze sobą współpracują.'
+				],
+				facts: [
+					{ value: '12', label: 'znaków zodiaku' },
+					{ value: '12', label: 'domów, po jednym na każdy obszar życia' },
+					{ value: '~2', label: 'godziny trwa jeden ascendent' }
+				]
+			},
+			pair: {
+				title: 'Jak działa *synastria*',
+				body: [
+					'Synastria kładzie dwa horoskopy urodzeniowe obok siebie. Liczy się to, jak **planety jednej osoby** spotykają się z **planetami drugiej**: kąty między nimi, zwane aspektami.',
+					'Trygony i sekstyle pokazują, gdzie wszystko **płynie łatwo**, kwadratury i opozycje, gdzie się **ścieracie i rośniecie**, a koniunkcje, gdzie się **łączycie**. Odczyt patrzy na nie pod kątem miłości, przyjaźni albo wspólnej pracy.'
+				],
+				facts: [
+					{ value: '5', label: 'rodzajów aspektów między horoskopami' },
+					{ value: '3', label: 'tematy odczytu: miłość, przyjaźń, praca' },
+					{ value: '0', label: 'danych o was zapisanych na serwerze' }
+				]
+			},
+			vedic: {
+				title: 'Dlaczego horoskop wedyjski *jest inny*',
+				body: [
+					'Zodiak zachodni zaczyna się tam, gdzie Słońce stoi w równonoc wiosenną, a ten punkt przesuwa się wstecz względem gwiazd o mniej więcej **jeden stopień na 72 lata**. Zodiak wedyjski pozostaje związany z gwiazdami, więc dziś oba dzieli około **24°**, a wiele planet wypada o jeden znak wcześniej.',
+					'Jyotish dzieli też niebo na **27 nakszatr**, stacji księżycowych, które nadają barwę każdej planecie, i odmierza życie **daszami**: okresami, którymi po kolei rządzą planety, licząc od nakszatry Księżyca w chwili narodzin.'
+				],
+				facts: [
+					{ value: '24°', label: 'między dwoma zodiakami dziś' },
+					{ value: '27', label: 'nakszatr, czyli stacji księżycowych' },
+					{ value: '120', label: 'lat trwa pełny cykl dasz' }
+				]
+			}
+		},
 		natal: [
 			{ q: 'Czy NatalView jest darmowy?', a: 'Tak. Horoskop, pełna tabela położeń i odczyt na tej stronie są darmowe i nie trzeba się nigdzie rejestrować.' },
 			{ q: 'Czy potrzebuję dokładnej godziny urodzenia?', a: 'Do ascendentu i domów tak: ascendent zmienia się mniej więcej co dwie godziny. Bez godziny nadal zobaczysz każdą planetę w jej znaku; wystarczy zaznaczyć „Nie znam godziny urodzenia”.' },

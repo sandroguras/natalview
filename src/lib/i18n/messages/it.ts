@@ -492,6 +492,48 @@ const it: Messages = {
 	/** "Questions people ask" at the bottom of each chart page, also given to search engines as FAQ markup. */
 	faq: {
 		title: 'Domande frequenti',
+		/**
+		 * The short explainer beside the questions: a heading (the *starred* words in gold), two paragraphs (the
+		 * **starred** words stand out) and three facts. A fact's value is a number or a symbol.
+		 */
+		intro: {
+			natal: {
+				title: 'Cosa *mostra* il tuo tema',
+				body: [
+					'Un tema natale è il cielo nel minuto e nel luogo della tua nascita: dove si trovavano il **Sole, la Luna e i pianeti** tra i dodici segni, e in quale delle **dodici case**, gli ambiti della vita, cade ciascuno.',
+					'Il **segno ascendente** è quello che sorge all’orizzonte est in quel minuto. Cambia circa ogni due ore, ed è per questo che l’ora di nascita conta. Le linee dentro la ruota sono gli **aspetti**, gli angoli tra i pianeti che mostrano come lavorano insieme.'
+				],
+				facts: [
+					{ value: '12', label: 'segni dello zodiaco' },
+					{ value: '12', label: 'case, una per ogni ambito della vita' },
+					{ value: '~2', label: 'ore dura ogni Ascendente' }
+				]
+			},
+			pair: {
+				title: 'Come funziona la *sinastria*',
+				body: [
+					'La sinastria mette due temi natali fianco a fianco. Conta come **i pianeti di una persona** incontrano **quelli dell’altra**: gli angoli tra di loro, chiamati aspetti.',
+					'Trigoni e sestili mostrano dove le cose **scorrono con facilità**, quadrature e opposizioni dove **vi scontrate e crescete**, e le congiunzioni dove **vi fondete**. La lettura li considera per l’amore, l’amicizia o il lavoro insieme.'
+				],
+				facts: [
+					{ value: '5', label: 'tipi di aspetto tra i temi' },
+					{ value: '3', label: 'argomenti della lettura: amore, amicizia, lavoro' },
+					{ value: '0', label: 'dati su di voi conservati su un server' }
+				]
+			},
+			vedic: {
+				title: 'Perché il tema vedico è *diverso*',
+				body: [
+					'Lo zodiaco occidentale parte dal punto in cui si trova il Sole all’equinozio di primavera, un punto che scivola indietro rispetto alle stelle di circa **un grado ogni 72 anni**. Lo zodiaco vedico resta legato alle stelle, quindi oggi i due sono a circa **24° di distanza** e molti pianeti si trovano un segno prima.',
+					'La Jyotish divide inoltre il cielo in **27 nakshatra**, dimore lunari che colorano ogni pianeta, e scandisce la vita con i **dasha**: periodi governati a turno dai pianeti, a partire dal nakshatra della Luna alla nascita.'
+				],
+				facts: [
+					{ value: '24°', label: 'tra i due zodiaci oggi' },
+					{ value: '27', label: 'nakshatra, le dimore lunari' },
+					{ value: '120', label: 'anni in un ciclo completo di dasha' }
+				]
+			}
+		},
 		natal: [
 			{ q: 'NatalView è gratis?', a: 'Sì. Il tema, la tabella completa delle posizioni e la lettura su questa pagina sono gratuiti, e non serve registrarsi.' },
 			{ q: 'Serve l’ora di nascita esatta?', a: 'Per l’Ascendente e le case, sì: l’Ascendente cambia circa ogni due ore. Senza l’ora vedi comunque ogni pianeta nel suo segno: basta spuntare «Non conosco l’ora di nascita».' },

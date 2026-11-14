@@ -507,6 +507,48 @@ const fr: Messages = {
 	/** "Questions people ask" at the bottom of each chart page, also given to search engines as FAQ markup. */
 	faq: {
 		title: 'Questions fréquentes',
+		/**
+		 * The short explainer beside the questions: a heading (the *starred* words in gold), two paragraphs (the
+		 * **starred** words stand out) and three facts. A fact's value is a number or a symbol.
+		 */
+		intro: {
+			natal: {
+				title: 'Ce que *montre* votre thème',
+				body: [
+					'Un thème astral, c’est le ciel à la minute et au lieu de votre naissance : où se trouvaient le **Soleil, la Lune et les planètes** parmi les douze signes, et dans laquelle des **douze maisons**, les domaines de la vie, tombe chacun d’eux.',
+					'Le **signe ascendant** est celui qui se lève à l’horizon est à cette minute. Il change environ toutes les deux heures, d’où l’importance de l’heure de naissance. Les lignes à l’intérieur de la roue sont les **aspects**, les angles entre planètes qui montrent comment elles agissent ensemble.'
+				],
+				facts: [
+					{ value: '12', label: 'signes du zodiaque' },
+					{ value: '12', label: 'maisons, une par domaine de la vie' },
+					{ value: '~2', label: 'heures que dure un Ascendant' }
+				]
+			},
+			pair: {
+				title: 'Comment fonctionne la *synastrie*',
+				body: [
+					'La synastrie place deux thèmes astraux côte à côte. Ce qui compte, c’est la façon dont **les planètes d’une personne** rencontrent **celles de l’autre** : les angles entre elles, appelés aspects.',
+					'Les trigones et les sextiles montrent où tout **coule facilement**, les carrés et les oppositions où vous **vous frottez et grandissez**, et les conjonctions où vous **vous fondez**. La lecture les examine pour l’amour, l’amitié ou le travail en commun.'
+				],
+				facts: [
+					{ value: '5', label: 'types d’aspect entre les thèmes' },
+					{ value: '3', label: 'axes de lecture : amour, amitié, travail' },
+					{ value: '0', label: 'données sur l’une ou l’autre personne stockées sur un serveur' }
+				]
+			},
+			vedic: {
+				title: 'Pourquoi le thème védique est *différent*',
+				body: [
+					'Le zodiaque occidental commence là où se trouve le Soleil à l’équinoxe de printemps, un point qui recule par rapport aux étoiles d’environ **un degré tous les 72 ans**. Le zodiaque védique reste lié aux étoiles : aujourd’hui, **24° environ** séparent les deux, et beaucoup de planètes se trouvent un signe plus tôt.',
+					'Le Jyotish divise aussi le ciel en **27 nakshatras**, des demeures lunaires qui colorent chaque planète, et rythme une vie par les **dashas** : des périodes gouvernées tour à tour par les planètes, à partir du nakshatra de la Lune à la naissance.'
+				],
+				facts: [
+					{ value: '24°', label: 'entre les deux zodiaques aujourd’hui' },
+					{ value: '27', label: 'nakshatras, les demeures lunaires' },
+					{ value: '120', label: 'ans dans un cycle complet de dashas' }
+				]
+			}
+		},
 		natal: [
 			{ q: 'NatalView est-il gratuit ?', a: 'Oui. Le thème, le tableau complet des positions et la lecture sur cette page sont gratuits, et aucune inscription n’est nécessaire.' },
 			{ q: 'Faut-il connaître son heure de naissance exacte ?', a: 'Pour l’Ascendant et les maisons, oui : l’Ascendant change environ toutes les deux heures. Sans heure, vous voyez tout de même chaque planète dans son signe. Il suffit de cocher « Je ne connais pas l’heure de naissance ».' },
