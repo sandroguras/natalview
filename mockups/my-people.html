@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My people: saved charts in the browser</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Golos+Text:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--sans:'Instrument Sans','Golos Text',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;--serif:'Cormorant Garamond',Georgia,serif;--mono:'IBM Plex Mono',Menlo,Consolas,monospace}
+:root[data-theme="dark"]{--bg:#0c0a12;--bg2:#15111d;--panel:#191422;--line:#3a3145;--ink:#efe6d4;--dim:#a2967f;--faint:#6d6456;--metal:#cda85f;--metal2:#8d7238;--glow:rgba(205,168,95,.13);--btn-ink:#17110a;--fire:#e5714c;--earth:#9db368;--air:#e4cf8a;--water:#67b7c2;--chip-a:#4a3426;--chip-b:#1f3e48}
+:root[data-theme="light"]{--bg:#efe6d3;--bg2:#e7dcc5;--panel:#f6eedd;--line:#c9b99a;--ink:#221a12;--dim:#6b5d49;--faint:#9a8b72;--metal:#7c2d1a;--metal2:#a78a5e;--glow:rgba(124,45,26,.05);--btn-ink:#f6eedd;--fire:#b5381d;--earth:#56702a;--air:#a07a12;--water:#1d6a78;--chip-a:#e8c6a6;--chip-b:#bcd8de}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;padding:24px 16px 64px;color:var(--ink);font:15px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+.sym{font-family:"Apple Symbols","Segoe UI Symbol","Noto Sans Symbols 2",serif;font-variant-emoji:text}
+.fire{color:var(--fire)}.earth{color:var(--earth)}.air{color:var(--air)}.water{color:var(--water)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{display:flex;gap:16px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;margin-bottom:8px}
+h1{font:500 34px/1.1 var(--serif);margin:0}
+h1 em{color:var(--metal);font-style:italic}
+h2{font:500 28px/1.15 var(--serif);margin:48px 0 4px}
+h2 small{font:500 12px var(--mono);color:var(--faint);margin-right:10px;vertical-align:middle}
+.lede{color:var(--dim);max-width:76ch;margin:8px 0 28px}
+.theme{min-height:44px;padding:0 16px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:3px;font:600 14px var(--sans);cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:24px}
+.card{border:1px solid var(--line);border-radius:6px;background:var(--bg2);padding:20px;cursor:pointer;transition:border-color .2s,box-shadow .2s}
+.card:hover{border-color:var(--metal2)}
+.card.selected{border-color:var(--metal);box-shadow:0 0 0 1px var(--metal),0 0 32px var(--glow)}
+.card.plain{cursor:default}
+.card.plain:hover{border-color:var(--line)}
+.card-head{display:flex;align-items:baseline;gap:12px;margin-bottom:4px;flex-wrap:wrap}
+.letter{font:500 13px var(--mono);color:var(--btn-ink);background:var(--metal);border-radius:3px;padding:2px 8px}
+.rec{font:500 11px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--metal);border:1px solid var(--metal2);border-radius:999px;padding:2px 10px}
+.card h3{font:500 24px/1.2 var(--serif);margin:0}
+.card p.how{color:var(--dim);margin:6px 0 20px;font-size:14px;min-height:4.5em}
+.card ul{margin:20px 0 0;padding-left:18px;color:var(--dim);font-size:14px}
+.card li{margin:4px 0}
+.card li b{color:var(--ink);font-weight:500}
+.tag{font:500 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin:20px 0 8px;text-align:center}
+
+/* A phone screen */
+.phone{width:375px;max-width:100%;margin:0 auto;border:1px solid var(--line);border-radius:28px;background:var(--bg);overflow:hidden;position:relative}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:14px 16px 12px}
+.logo{font:500 21px var(--serif);display:flex;align-items:center;gap:8px}
+.logo i{width:26px;height:26px;border:1px solid var(--metal2);border-radius:50%;display:inline-block}
+.logo span{color:var(--metal);font-style:italic}
+.bar .r{display:flex;gap:6px}
+.pill{font:500 12px var(--sans);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:5px 10px;white-space:nowrap;display:inline-flex;align-items:center;gap:5px}
+.pill.lit{border-color:var(--metal);background:color-mix(in srgb,var(--metal) 12%,transparent)}
+.pill .n{font:500 11px var(--mono);color:var(--metal)}
+.screen{padding:4px 16px 16px}
+.formcard{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:16px 18px 18px}
+.tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;padding:4px;border:1px solid var(--line);border-radius:999px}
+.tab{min-height:42px;display:flex;align-items:center;justify-content:center;border:1px solid transparent;border-radius:999px;font:500 14px var(--sans);color:var(--dim)}
+.tab.on{background:color-mix(in srgb,var(--metal) 16%,transparent);border-color:var(--metal);color:var(--ink)}
+.hero{font:400 32px/1.08 var(--serif);margin:20px 0 8px}
+.hero em{color:var(--metal);font-style:italic}
+.hero.small{font-size:26px;margin-top:18px}
+.sub{color:var(--dim);font-size:14px;margin:0 0 16px}
+.label{font:600 11px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin:14px 0 6px;display:flex;justify-content:space-between;align-items:baseline}
+.label a{font:500 12px var(--sans);letter-spacing:0;text-transform:none;color:var(--dim);text-decoration:underline dotted;text-underline-offset:3px}
+.field{height:40px;border-bottom:1px solid var(--line);display:flex;align-items:center;color:var(--faint);font:400 14px var(--mono);margin-bottom:6px}
+.field.sans{font-family:var(--sans)}
+.field.filled{color:var(--ink)}
+.cta{margin-top:16px;height:46px;border-radius:3px;background:var(--metal);color:var(--btn-ink);display:flex;align-items:center;justify-content:center;font:600 14px var(--sans)}
+.cta.ghost{background:none;border:1px solid var(--line);color:var(--ink)}
+.cta.off{opacity:.45}
+.note{font-size:12px;color:var(--faint);margin:10px 0 0}
+
+/* People chips (option A) */
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.chip{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 12px;border:1px solid var(--line);border-radius:999px;font:500 13px var(--sans);color:var(--ink);background:var(--bg2)}
+.chip .sym{font-size:15px;line-height:1}
+.chip.me{border-color:var(--metal2)}
+.chip.me::after{content:'★';font-size:10px;color:var(--metal)}
+.chip.add{color:var(--dim);border-style:dashed;background:none}
+.chip.a{background:var(--chip-a);border-color:var(--metal)}
+.chip.b{background:var(--chip-b);border-color:var(--metal)}
+.or{display:flex;align-items:center;gap:10px;color:var(--faint);font-size:12px;margin:14px 0 2px}
+.or::before,.or::after{content:'';flex:1;height:1px;background:var(--line)}
+
+/* People rows (option C, the list sheet) */
+.rows{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.row b{font:500 15px var(--sans)}
+.row b .star{color:var(--metal);font-size:11px;margin-left:4px}
+.row .big3{font-size:16px;letter-spacing:4px;text-align:right}
+.row .meta{grid-column:1/-1;font:400 12px var(--mono);color:var(--faint)}
+.row .acts{grid-column:1/-1;display:flex;gap:14px;font:500 12px var(--sans);color:var(--dim);margin-top:4px}
+.row .acts span{text-decoration:underline dotted;text-underline-offset:3px}
+.row .acts .del{margin-left:auto;color:var(--fire)}
+
+/* Bottom sheet (option B) */
+.dim{position:absolute;inset:0;background:color-mix(in srgb,var(--bg) 55%,#000 20%);opacity:.7}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--panel);border-top:1px solid var(--metal2);border-radius:18px 18px 0 0;padding:10px 18px 18px;box-shadow:0 -12px 40px rgba(0,0,0,.25)}
+.grab{width:40px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 10px}
+.sheet h4{font:500 24px var(--serif);margin:0 0 8px;display:flex;justify-content:space-between;align-items:baseline}
+.sheet h4 span{font:500 13px var(--sans);color:var(--dim)}
+
+/* Chart page */
+.wheel{height:150px;margin:6px 16px 0;border-radius:50% 50% 0 0/100% 100% 0 0;border:1px solid var(--metal2);border-bottom:0;background:radial-gradient(circle at 50% 100%,transparent 52%,color-mix(in srgb,var(--metal) 6%,transparent) 53%,transparent 70%)}
+.switch{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border:1px solid var(--line);border-radius:999px;margin:12px 16px 14px}
+.switch div{min-height:40px;display:flex;align-items:center;justify-content:center;border-radius:999px;font:500 14px var(--sans);color:var(--dim)}
+.switch .on{background:color-mix(in srgb,var(--metal) 16%,transparent);border:1px solid var(--metal);color:var(--ink)}
+.kicker{font:600 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--metal);margin:16px 0 2px}
+.who{font:500 14px var(--sans);color:var(--dim);margin:0 0 12px}
+.who b{color:var(--ink);font-weight:500}
+.b3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.b3 div{font:600 10px var(--sans);letter-spacing:.12em;color:var(--faint)}
+.b3 span{display:block;font:400 18px var(--serif);letter-spacing:0;color:var(--ink);margin-top:2px}
+.acts2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.btn{min-height:44px;border:1px solid var(--line);border-radius:3px;display:flex;align-items:center;justify-content:center;gap:6px;font:600 13px var(--sans);color:var(--ink);background:color-mix(in srgb,var(--bg2) 60%,transparent);text-align:center;padding:0 8px}
+.btn.wide{grid-column:1/-1}
+.btn.lit{border-color:var(--metal);color:var(--metal)}
+.btn.done{border-color:var(--metal2);color:var(--dim);font-weight:500}
+.btn.done b{color:var(--ink);font-weight:600}
+.btn.red{border-color:var(--metal);color:var(--metal);justify-content:space-between;padding:0 14px}
+.inline{grid-column:1/-1;border:1px solid var(--metal);border-radius:6px;padding:12px;background:var(--panel);box-shadow:0 0 24px var(--glow)}
+.inline .label{margin-top:0}
+.inline .field{color:var(--ink);font-family:var(--sans);border-bottom-color:var(--metal2)}
+.check{display:flex;align-items:center;gap:8px;font-size:13px;margin:10px 0 2px}
+.check i{width:16px;height:16px;border:1px solid var(--metal2);border-radius:3px;display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-size:11px;color:var(--metal)}
+.inline .two{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;margin-top:12px}
+.inline .two div{height:40px;font-size:13px;margin:0}
+.toast{margin:10px 16px 0;border:1px solid var(--metal2);border-radius:999px;padding:8px 14px;font-size:13px;display:flex;justify-content:space-between;background:var(--panel)}
+.toast span{color:var(--metal);text-decoration:underline dotted;text-underline-offset:3px}
+.edit{font-size:12px;color:var(--dim);text-align:center;margin:12px 0 0;text-decoration:underline;text-underline-offset:3px}
+
+/* Pair slots in Match */
+.slots{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;margin:4px 0 10px}
+.slot{min-height:56px;border:1px dashed var(--line);border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;color:var(--faint);text-align:center;padding:6px}
+.slot.full{border-style:solid;border-color:var(--metal)}
+.slot.full.a{background:var(--chip-a)}
+.slot.full.b{background:var(--chip-b)}
+.slot b{font:500 14px var(--sans);color:var(--ink)}
+.amp{font:italic 22px var(--serif);color:var(--metal)}
+
+.decide{margin-top:40px;border:1px solid var(--line);border-radius:6px;padding:20px 24px;background:var(--bg2)}
+.decide h3{font:500 24px var(--serif);margin:0 0 8px}
+.decide ol{margin:0;padding-left:20px;color:var(--dim)}
+.decide li{margin:8px 0}
+.decide li b{color:var(--ink);font-weight:500}
+@media (max-width:420px){body{padding:16px 8px 48px}.card{padding:14px}.phone{border-radius:20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <h1>My people: <em>your saved charts, in this browser</em></h1>
+    <button class="theme" onclick="flip()">Switch light / dark</button>
+  </div>
+  <p class="lede">Today every visit starts from an empty form, and a compatibility check means typing two birth dates again. My people keeps the charts you choose to save (a name, the birth date, time, place and settings) in this browser only. Nothing goes to a server, as with the rest of the site. Below: where the saved people show up (pick one of A, B, C), how a chart is saved, how they fill the Match tab, and how to rename or forget them. All names and dates are made up.</p>
+
+  <h2><small>1</small>Where your people show up</h2>
+  <p class="lede">The home form on a phone, with four saved people. Tap a card to mark the one you like.</p>
+  <div class="cards">
+    <div class="card" onclick="pick(this)">
+      <div class="card-head"><span class="letter">A</span><h3>A row of chips on the form</h3><span class="rec">Recommended</span></div>
+      <p class="how">Under the switch, one scrolling row: each person with their Sun sign. One tap opens their chart. "+ New" or the empty form below starts a new one. Nobody saved yet: the row isn't there.</p>
+      <div class="phone">
+        ${BAR}
+        <div class="screen"><div class="formcard">
+          ${TABS}
+          <div class="label" style="margin-top:16px">My people <a>Edit</a></div>
+          <div class="chips">${CHIP('me','Me',2,'air')}${CHIP('','Anna',11,'water')}${CHIP('','Mark',4,'fire')}${CHIP('','Grandma',9,'earth')}</div>
+          <div class="or">or a new chart</div>
+          <p class="hero small">The sky, <em>the moment</em> you arrived.</p>
+          <div class="label">Date <span style="font-weight:400;letter-spacing:0">DD.MM.YYYY</span></div>
+          <div class="field">DD.MM.YYYY</div>
+          <div class="label">Place of birth</div>
+          <div class="field sans">City, e.g. London or New York</div>
+          <div class="cta off">Cast my chart</div>
+        </div></div>
+      </div>
+      <ul>
+        <li><b>One tap to any saved chart,</b> right where people already look.</li>
+        <li><b>The same chips fill the Match tab</b> (section 3), so the idea is learned once.</li>
+        <li><b>Adds about 70 px</b> above the form, only for people who have saved someone.</li>
+      </ul>
+    </div>
+
+    <div class="card" onclick="pick(this)">
+      <div class="card-head"><span class="letter">B</span><h3>A "People" button in the header</h3></div>
+      <p class="how">A small pill next to the language, with the count. It opens a sheet with everyone, from any page: home, a chart, the Vedic page.</p>
+      <div class="phone">
+        <div class="bar"><div class="logo"><i></i>Natal<span>View</span></div><div class="r"><span class="pill lit">People <span class="n">4</span></span><span class="pill">EN</span></div></div>
+        <div class="screen"><div class="formcard">
+          ${TABS}
+          <p class="hero">The sky, <em>the moment</em> you arrived.</p>
+          <p class="sub">Your exact chart, with a free reading right here.</p>
+          <div class="field">DD.MM.YYYY</div>
+        </div></div>
+        <div class="dim"></div>
+        <div class="sheet">
+          <div class="grab"></div>
+          <h4>My people <span>Edit</span></h4>
+          <div class="rows">
+            ${ROW('Me',true,'03.06.1992 · 07:40 · Lisbon',[2,'air'],[3,'water'],[3,'water'],false)}
+            ${ROW('Anna',false,'21.03.1995 · 14:05 · Porto',[11,'water'],[7,'water'],[5,'earth'],false)}
+            ${ROW('Mark',false,'09.08.1990 · time unknown · Madrid',[4,'fire'],[0,'fire'],null,false)}
+          </div>
+          <div class="cta ghost" style="margin-top:12px">+ New chart</div>
+        </div>
+      </div>
+      <ul>
+        <li><b>Reachable from every page,</b> including the middle of someone else's chart.</li>
+        <li><b>The home form stays as it is today.</b></li>
+        <li><b>One more control in a full header</b> (logo, language, theme); hidden until something is saved. Two taps to a chart instead of one.</li>
+      </ul>
+    </div>
+
+    <div class="card" onclick="pick(this)">
+      <div class="card-head"><span class="letter">C</span><h3>"Welcome back" list first</h3></div>
+      <p class="how">When people are saved, the form card opens on the list instead of the empty fields; "New chart" brings the fields back.</p>
+      <div class="phone">
+        ${BAR}
+        <div class="screen"><div class="formcard">
+          ${TABS}
+          <p class="hero small">Welcome back.</p>
+          <div class="rows">
+            ${ROW('Me',true,'03.06.1992 · Lisbon',[2,'air'],[3,'water'],[3,'water'],false)}
+            ${ROW('Anna',false,'21.03.1995 · Porto',[11,'water'],[7,'water'],[5,'earth'],false)}
+            ${ROW('Mark',false,'09.08.1990 · Madrid',[4,'fire'],[0,'fire'],null,false)}
+            ${ROW('Grandma',false,'14.01.1948 · Coimbra',[9,'earth'],[1,'earth'],[6,'air'],false)}
+          </div>
+          <div class="cta ghost">+ New chart</div>
+        </div></div>
+      </div>
+      <ul>
+        <li><b>Clearest for a returning visitor:</b> their charts are the whole screen.</li>
+        <li><b>Hides the site's promise</b> ("The sky, the moment you arrived") from people who come back to make a chart for someone new.</li>
+        <li><b>Long lists push "New chart" below the fold.</b></li>
+      </ul>
+    </div>
+  </div>
+
+  <h2><small>2</small>Saving a chart</h2>
+  <p class="lede">On the chart page, in the actions under Download and Share. Works for your own chart and for one opened from someone's link.</p>
+  <div class="cards">
+    <div class="card plain">
+      <div class="card-head"><h3>Before</h3></div>
+      <p class="how">A new button above "Compatibility". It doesn't show for a chart that is already saved.</p>
+      <div class="phone">${CHART('save')}</div>
+    </div>
+    <div class="card plain">
+      <div class="card-head"><h3>Naming it</h3></div>
+      <p class="how">The button opens in place: a name (first save suggests "Me"), "This is me" for your own chart (it becomes the default first person in Match), and the privacy line.</p>
+      <div class="phone">${CHART('name')}</div>
+    </div>
+    <div class="card plain">
+      <div class="card-head"><h3>Saved</h3></div>
+      <p class="how">The button turns into a quiet "Saved as Anna" with Rename. A short line confirms it and points to the list.</p>
+      <div class="phone">${CHART('saved')}</div>
+    </div>
+  </div>
+
+  <h2><small>3</small>Compatibility from saved people</h2>
+  <p class="lede">The Match tab gets the same chips. The first tap fills the first person, the second fills the second, and the pair opens. Anyone can still be typed in by hand below.</p>
+  <div class="cards">
+    <div class="card plain">
+      <div class="card-head"><h3>Pick two</h3></div>
+      <p class="how">"Me" fills the first place already when you've marked a chart as yours.</p>
+      <div class="phone">
+        ${BAR}
+        <div class="screen"><div class="formcard">
+          ${TABS_MATCH}
+          <p class="hero small">Two charts, <em>side by side.</em></p>
+          <div class="slots">
+            <div class="slot full a"><b>Me</b><span class="sym air">♊&#xFE0E;</span></div><span class="amp">&amp;</span><div class="slot">Tap a person<br>or type below</div>
+          </div>
+          <div class="chips">${CHIP('a me','Me',2,'air')}${CHIP('','Anna',11,'water')}${CHIP('','Mark',4,'fire')}${CHIP('','Grandma',9,'earth')}</div>
+          <div class="or">or someone new</div>
+          <div class="field">Their date of birth</div>
+        </div></div>
+      </div>
+    </div>
+    <div class="card plain">
+      <div class="card-head"><h3>Ready</h3></div>
+      <p class="how">Both places filled: "Compare" opens the pair view. Tapping a filled place empties it. After a pair with someone new, the chart page offers to save them too.</p>
+      <div class="phone">
+        ${BAR}
+        <div class="screen"><div class="formcard">
+          ${TABS_MATCH}
+          <p class="hero small">Two charts, <em>side by side.</em></p>
+          <div class="slots">
+            <div class="slot full a"><b>Me</b><span class="sym air">♊&#xFE0E;</span></div><span class="amp">&amp;</span><div class="slot full b"><b>Anna</b><span class="sym water">♓&#xFE0E;</span></div>
+          </div>
+          <div class="chips">${CHIP('a me','Me',2,'air')}${CHIP('b','Anna',11,'water')}${CHIP('','Mark',4,'fire')}${CHIP('','Grandma',9,'earth')}</div>
+          <div class="cta">Compare Me &amp; Anna</div>
+        </div></div>
+      </div>
+    </div>
+  </div>
+
+  <h2><small>4</small>Renaming and forgetting</h2>
+  <p class="lede">"Edit" next to My people opens the list with actions. Forgetting asks once; "Forget everyone" is for a shared computer.</p>
+  <div class="cards">
+    <div class="card plain">
+      <div class="card-head"><h3>Edit list</h3></div>
+      <p class="how">Each row: name, birth details, Sun, Moon and Rising. Rename, mark as me, forget.</p>
+      <div class="phone">
+        ${BAR}
+        <div class="screen"><div class="formcard">
+          <p class="hero small" style="margin-top:2px;display:flex;justify-content:space-between;align-items:baseline">My people <span style="font:500 13px var(--sans);color:var(--metal)">Done</span></p>
+          <div class="rows">
+            ${ROW('Me',true,'03.06.1992 · 07:40 · Lisbon',[2,'air'],[3,'water'],[3,'water'],true)}
+            ${ROW('Anna',false,'21.03.1995 · 14:05 · Porto',[11,'water'],[7,'water'],[5,'earth'],true)}
+            ${ROW('Mark',false,'09.08.1990 · time unknown · Madrid',[4,'fire'],[0,'fire'],null,true)}
+            ${ROW('Grandma',false,'14.01.1948 · 06:30 · Coimbra',[9,'earth'],[1,'earth'],[6,'air'],true)}
+          </div>
+          <p class="note">Saved only in this browser on this device. Clearing the browser's site data removes them too.</p>
+          <div class="cta ghost" style="color:var(--fire)">Forget everyone</div>
+        </div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="decide">
+    <h3>To decide</h3>
+    <ol>
+      <li><b>Where people show up:</b> A, B or C. A needs no new header control and reuses the chips in Match.</li>
+      <li><b>Saved automatically or only on request?</b> The mockup saves only when asked: a chart opened from a friend's link shouldn't land in your list by itself.</li>
+      <li><b>How many to keep?</b> Suggest no limit; the row scrolls, and the edit list handles long lists.</li>
+      <li><b>Moving to another device:</b> not in this first version. A later "Export / import" file could cover it, still with no account and no server.</li>
+      <li><b>Vedic page:</b> the same chips on its form, so a saved person opens straight into their Jyotish chart.</li>
+    </ol>
+  </div>
+</div>
+<script>
+const SIGNS = ['♈','♉','♊','♋','♌','♍','♎','♏','♐','♑','♒','♓'].map((g) => g + '\uFE0E');
+const BAR = `<div class="bar"><div class="logo"><i></i>Natal<span>View</span></div><div class="r"><span class="pill">EN</span><span class="pill">Dark</span></div></div>`;
+const TABS = `<div class="tabs"><div class="tab on">Natal</div><div class="tab">Match</div><div class="tab">Vedic</div></div>`;
+const TABS_MATCH = `<div class="tabs"><div class="tab">Natal</div><div class="tab on">Match</div><div class="tab">Vedic</div></div>`;
+const CHIP = (cls, name, sign, el) => `<span class="chip ${cls}"><span class="sym ${el}">${SIGNS[sign]}</span>${name}</span>`;
+const g = (x) => x ? `<span class="sym ${x[1]}">${SIGNS[x[0]]}</span>` : `<span style="color:var(--faint);font:12px var(--mono)">–</span>`;
+const ROW = (name, me, meta, sun, moon, asc, edit) => `<div class="row"><b>${name}${me ? '<span class="star">★ me</span>' : ''}</b><span class="big3">${g(sun)}${g(moon)}${g(asc)}</span><span class="meta">${meta}</span>${edit ? `<span class="acts"><span>Rename</span><span>${me ? 'Not me' : 'This is me'}</span><span class="del">Forget</span></span>` : ''}</div>`;
+function CHART(state){
+  const save = state === 'save' ? `<div class="btn wide lit">＋ Save to My people</div>`
+    : state === 'name' ? `<div class="inline"><div class="label">Save as</div><div class="field">Anna</div><div class="check"><i></i>This is me</div><p class="note" style="margin-top:6px">Saved only in this browser. Nothing goes to a server.</p><div class="two"><div class="cta ghost">Cancel</div><div class="cta">Save</div></div></div>`
+    : `<div class="btn wide done"><span>✓ Saved as <b>Anna</b></span><span style="color:var(--faint)">·</span><span style="text-decoration:underline dotted;text-underline-offset:3px">Rename</span></div>`;
+  return `${BAR}<div class="wheel"></div>
+    <div class="switch"><div class="on">Birth chart</div><div>With today's sky</div></div>
+    ${state === 'saved' ? '<div class="toast">Anna is in My people <span>See all</span></div>' : ''}
+    <div class="screen"><div class="formcard">
+      ${TABS}
+      <div class="kicker">Shared chart</div>
+      <p class="who"><b>21 March 1995, 14:05</b> · Porto, Portugal</p>
+      <div class="b3"><div>SUN<span><span class="sym water">♓&#xFE0E;</span> Pisces</span></div><div>MOON<span><span class="sym water">♏&#xFE0E;</span> Scorpio</span></div><div>RISING<span><span class="sym earth">♍&#xFE0E;</span> Virgo</span></div></div>
+      <div class="acts2">
+        <div class="btn">Download ⌄</div><div class="btn">Share ⌄</div>
+        ${save}
+        <div class="btn wide">Compatibility: add a second person</div>
+        <div class="btn wide red"><span>Deep reading, year ahead</span><span>$3</span></div>
+      </div>
+      <p class="edit">Edit details</p>
+    </div></div>`;
+}
+// The cards are written with ${...} placeholders (no '>' inside them: innerHTML escapes it); filled in once the helpers exist.
+document.body.innerHTML = document.body.innerHTML.replace(/\$\{([^}]*(?:\{[^}]*\}[^}]*)*)\}/g, (_, expr) => { try { return Function('BAR','TABS','TABS_MATCH','CHIP','ROW','CHART',`return (${expr})`)(BAR, TABS, TABS_MATCH, CHIP, ROW, CHART); } catch (e) { return ''; } });
+function pick(el){ document.querySelectorAll('.card').forEach(c => c !== el && c.classList.remove('selected')); el.classList.toggle('selected'); }
+function flip(){ const r = document.documentElement; r.dataset.theme = r.dataset.theme === 'dark' ? 'light' : 'dark'; }
+</script>
+</body>
+</html>
