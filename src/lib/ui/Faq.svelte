@@ -33,6 +33,8 @@
 	h2 { margin: 0; justify-self: end; max-width: 22ch; text-align: right; font: 400 clamp(1.875rem, 3vw, 2.5rem)/1.08 var(--serif); color: var(--ink); }
 	.rows { border-top: 1px solid var(--line); }
 	details { border-bottom: 1px solid var(--line); }
+	/* The footer's own line comes next: no second line just above it. */
+	details:last-child { border-bottom: 0; }
 	summary { list-style: none; min-height: 3.25rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.75rem 0; cursor: pointer; font: 500 0.9375rem/1.35 var(--sans); color: var(--ink); }
 	summary::-webkit-details-marker { display: none; }
 	/* A gold plus that turns into a minus. */

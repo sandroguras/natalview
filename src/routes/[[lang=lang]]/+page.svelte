@@ -128,10 +128,17 @@
 	 * The address the screen belongs to: /compatibility/ while the Compatibility tab or a pair is on screen, else the
 	 * home page. The address bar, the language switch and the questions at the bottom follow it.
 	 */
-	const addressPage = $derived<SitePage>((showResult ? !!paired : homeTab === 'pair') ? 'compatibility' : 'home');
-	// The tab's title follows when the address changes in place (the head was built for the address opened).
+	const addressPage = $derived<SitePage>((showResult ? !!paired || view === 'second' : homeTab === 'pair') ? 'compatibility' : 'home');
+	// The head follows when the address changes in place (it was built for the address the page opened on).
 	$effect(() => {
-		document.title = headFor(i18n.locale, msg, addressPage).title;
+		const h = headFor(i18n.locale, msg, addressPage);
+		document.title = h.title;
+		const set = (sel: string, attr: string, value: string) => document.head.querySelector(sel)?.setAttribute(attr, value);
+		set('link[rel="canonical"]', 'href', h.canonical);
+		set('meta[name="description"]', 'content', h.description);
+		set('meta[property="og:url"]', 'content', h.canonical);
+		set('meta[property="og:title"]', 'content', h.title);
+		set('meta[property="og:description"]', 'content', h.description);
 	});
 
 	// Transits: one sky state per chart (off, today); a new chart, a link or a language switch starts over.
