@@ -6,7 +6,16 @@ import {
 } from '$lib/astro/transits';
 import type { AspectType, Chart } from '$lib/astro/types';
 import type { SkyTopic } from '$lib/reading/types';
-import { jdNow } from '$lib/vedic/dashaView';
+import { jdNow, jdToDate } from '$lib/vedic/dashaView';
+
+/** Whole calendar days from `a` to `b` on the visitor's own clock (a 23 or 25 hour day still counts as one). */
+function localDaysBetween(a: number, b: number): number {
+	const midnight = (jd: number) => {
+		const d = jdToDate(jd);
+		return new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+	};
+	return Math.round((midnight(b) - midnight(a)) / 86_400_000);
+}
 
 export { SKY_MAX_DAY, SKY_MIN_DAY };
 export const PLAY_STEP_DAYS = 2;
@@ -67,7 +76,22 @@ export class SkyState {
 
 	turnOn(): void {
 		if (!this.nowJd) this.nowJd = this.now();
+		else this.refreshNow();
 		this.on = true;
+	}
+
+	/**
+	 * Moves "today" to the visitor's new calendar day once midnight has passed: a phone keeps a tab open for days, and
+	 * the sky would go on showing the day it was first turned on. Today stays today; a day picked on the slider keeps
+	 * its date. Within the same day nothing moves, so the sky and the transits stay as they are.
+	 */
+	refreshNow(): void {
+		if (!this.nowJd) return;
+		const n = this.now();
+		const shift = localDaysBetween(this.nowJd, n);
+		if (!shift) return;
+		this.nowJd = n;
+		if (this.day !== 0) this.setDay(this.day - shift);
 	}
 
 	/**
