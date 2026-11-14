@@ -81,6 +81,22 @@ describe('pair prompt', () => {
 		expect(user).toContain(`PERSON B, called "${names.b}"`);
 		expect(user).toContain('ASPECTS BETWEEN THE CHARTS');
 		expect(user).not.toMatch(/Kyiv|Lisbon|1979|1992/);
+		// Without marks (the Telegram bot's API), nothing about them.
+		expect(system).not.toContain('⟦');
+	});
+
+	it('asks for the two people to be marked when the site wants saved names, never sending a name', async () => {
+		const { pairA, pairB } = await pairFixture();
+		const req = pairRequest(pairA, pairB, findCrossAspects(pairA, pairB), 'love', 'ru', true);
+		if (req.mode !== 'pair') throw new Error('pair expected');
+		const names = pairNames(req.a, req.b, ru);
+		const { system, user } = buildPrompt(req, names);
+		expect(system).toContain(`⟦A:…⟧ around each mention of ${names.a}`);
+		expect(system).toContain(`"⟦A:${names.a}⟧ and ⟦B:${names.b}⟧"`);
+		expect(system).toMatch(/inflected as the sentence needs/);
+		expect(system).toMatch(/never in headings/);
+		expect(JSON.stringify(req)).not.toMatch(/Tanya|You|Ты/);
+		expect(user).not.toContain('⟦');
 	});
 
 	it('uses the names in the visitor\'s language and numbers a shared sign', async () => {

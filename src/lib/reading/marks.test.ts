@@ -1,0 +1,41 @@
+import { describe, expect, it } from 'vitest';
+import en from '$lib/i18n/messages/en';
+import ja from '$lib/i18n/messages/ja';
+import { plainMarks, showNames } from './marks';
+
+const names = { a: 'You', b: 'Tanya' };
+
+describe('showNames', () => {
+	it('adds each saved name on the first mention only', () => {
+		expect(showNames('⟦A:Taurus⟧ is calm and ⟦B:Gemini⟧ quick; ⟦A:Taurus⟧ waits.', names, en)).toBe('Taurus (You) is calm and Gemini (Tanya) quick; Taurus waits.');
+	});
+	it('keeps the word as the model inflected it', () => {
+		expect(showNames('⟦B:Близнецам⟧ нужно движение, а ⟦A:Тельцу⟧ покой.', { a: 'Ты', b: 'Таня' }, en)).toBe('Близнецам (Таня) нужно движение, а Тельцу (Ты) покой.');
+	});
+	it('leaves someone not saved as written', () => {
+		expect(showNames('⟦A:Taurus⟧ and ⟦B:Gemini⟧', { a: 'You', b: null }, en)).toBe('Taurus (You) and Gemini');
+		expect(showNames('⟦A:Taurus⟧ and ⟦B:Gemini⟧', null, en)).toBe('Taurus and Gemini');
+	});
+	it('uses the language’s own brackets', () => {
+		expect(showNames('⟦A:牡牛座⟧は穏やか', { a: 'あなた', b: null }, ja)).toBe('牡牛座（あなた）は穏やか');
+	});
+	it('removes broken marks without leaving brackets', () => {
+		expect(showNames('⟦A:Taurus and Gemini⟧⟧ ⟦B: hi', names, en)).toBe('Taurus and Gemini (You) hi');
+		expect(showNames('No marks at all.', names, en)).toBe('No marks at all.');
+		expect(showNames('⟦C:Leo⟧ waits', names, en)).toBe('Leo waits');
+		expect(showNames('⟦A:⟧ waits', names, en)).toBe(' waits');
+	});
+	it('reads marks with small slips: lower case, spaces, a full-width colon', () => {
+		expect(showNames('⟦a:Gemini⟧ and ⟦ B : Aries ⟧', names, en)).toBe('Gemini (You) and Aries (Tanya)');
+		expect(showNames('⟦A：双子座⟧は', { a: 'あなた', b: null }, ja)).toBe('双子座（あなた）は');
+	});
+	it('puts the name on a mention that isn’t a possessive', () => {
+		expect(showNames('⟦A:Gemini⟧’s Venus warms ⟦B:Aries⟧, and ⟦A:Gemini⟧ knows it.', names, en)).toBe('Gemini’s Venus warms Aries (Tanya), and Gemini (You) knows it.');
+	});
+});
+
+describe('plainMarks', () => {
+	it('keeps the words and drops the marks', () => {
+		expect(plainMarks('How ⟦A:Taurus⟧ and ⟦B:Gemini⟧ meet')).toBe('How Taurus and Gemini meet');
+	});
+});

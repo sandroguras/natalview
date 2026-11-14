@@ -283,6 +283,7 @@ const tr: Messages = {
 		},
 		and: (a: string, b: string) => `${a} ve ${b}`,
 		numbered: (sign: string, n: number) => `${sign} ${n}`,
+		named: (sign: string, name: string) => `${sign} (${name})`,
 		shared: 'Paylaşılan uyum',
 		counts: (total: number, harmonious: number, tense: number, conjunctions: number) =>
 			`Haritalarınız arasında ${total} açı var: ${harmonious} uyumlu, ${tense} gerilimli, ${conjunctions} kavuşum.`,
@@ -337,6 +338,7 @@ const tr: Messages = {
 		save: 'Kişilerime kaydet',
 		saveAs: 'Şu adla kaydet',
 		defaultMe: 'Ben',
+		you: 'Sen',
 		thisIsMe: 'Bu benim',
 		notMe: 'Ben değilim',
 		meTag: 'ben',

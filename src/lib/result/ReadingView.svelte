@@ -4,6 +4,9 @@
 	import { track } from '$lib/analytics';
 	import { i18n } from '$lib/i18n/locale.svelte';
 	import { readingFilename, readingText } from '$lib/reading/plainText';
+	import { distinctNames } from '$lib/content/pair';
+	import { people } from '$lib/people/store.svelte';
+	import { showNames } from '$lib/reading/marks';
 	import type { AnyTopic } from '$lib/reading/session.svelte';
 	import { closeReadingView, getReadingSession, REOPEN_EVENT, takeOpener } from '$lib/reading/view';
 	import { copyText } from '$lib/ui/clipboard';
@@ -94,7 +97,7 @@
 		return () => window.removeEventListener(REOPEN_EVENT, reopen);
 	});
 
-	const plain = () => (entry && ctx && entry.summary !== null ? readingText({ sections: entry.sections, summary: entry.summary }, ctx, title, msg) : '');
+	const plain = () => (entry && ctx && entry.summary !== null ? readingText({ sections: entry.sections, summary: entry.summary }, ctx, title, msg, people.pairNames) : '');
 	async function copy() {
 		if (!entry) return;
 		if (await copyText(plain())) {
@@ -164,7 +167,7 @@
 					{:else}
 						<section class="summary">
 							<h3>{msg.reading.summary}</h3>
-							<p>{entry.summary}</p>
+							<p>{showNames(entry.summary ?? "", distinctNames(people.pairNames, msg), msg)}</p>
 						</section>
 						<p class="disclaimer">{msg.reading.disclaimer}</p>
 

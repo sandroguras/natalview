@@ -309,6 +309,7 @@ const uk: Messages = {
 		},
 		and: (a: string, b: string) => `${a} і ${b}`,
 		numbered: (sign: string, n: number) => `${sign} ${n}`,
+		named: (sign: string, name: string) => `${sign} (${name})`,
 		shared: 'Сумісність за посиланням',
 		counts: (total: number, harmonious: number, tense: number, conjunctions: number) =>
 			`${total} ${forms(total, { one: 'аспект', few: 'аспекти', many: 'аспектів', other: 'аспекту' })} між вашими картами: ${harmonious} ${forms(harmonious, { one: 'гармонійний', few: 'гармонійних', many: 'гармонійних', other: 'гармонійних' })}, ${tense} ${forms(tense, { one: 'напружений', few: 'напружених', many: 'напружених', other: 'напружених' })}, ${conjunctions} ${forms(conjunctions, { one: 'з’єднання', few: 'з’єднання', many: 'з’єднань', other: 'з’єднання' })}.`,
@@ -363,6 +364,7 @@ const uk: Messages = {
 		save: 'Зберегти в «Мої люди»',
 		saveAs: 'Зберегти як',
 		defaultMe: 'Я',
+		you: 'Ти',
 		thisIsMe: 'Це я',
 		notMe: 'Не я',
 		meTag: 'я',

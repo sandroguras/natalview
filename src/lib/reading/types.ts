@@ -54,7 +54,8 @@ export interface SkyPayload {
 
 export type ReadingRequest =
 	| { mode: 'single'; topic: ReadingTopic; locale: Locale; chart: ChartPayload }
-	| { mode: 'pair'; topic: PairTopic; locale: Locale; a: ChartPayload; b: ChartPayload; cross: CrossAspect[] }
+	/** `marks`: mark each mention of the two people in the text (⟦A:…⟧, ⟦B:…⟧), for the site to show saved names. */
+	| { mode: 'pair'; topic: PairTopic; locale: Locale; a: ChartPayload; b: ChartPayload; cross: CrossAspect[]; marks?: true }
 	| { mode: 'vedic'; topic: ReadingTopic; locale: Locale; chart: VedicPayload }
 	| { mode: 'sky'; topic: SkyTopic; locale: Locale; chart: ChartPayload; sky: SkyPayload };
 

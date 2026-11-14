@@ -5,7 +5,7 @@
 	import { track } from '$lib/analytics';
 	import type { ExportMeta } from '$lib/export/aiText';
 	import { buildPairAiText, pairTxtFilename } from '$lib/export/pairText';
-	import { PAIR_TOPICS, type PairLabels, type PairTopic } from '$lib/content/pair';
+	import { PAIR_TOPICS, pairLabels, type PairLabels, type PairTopic } from '$lib/content/pair';
 	import type { ShareState } from '$lib/share/link';
 	import { chartUrl, pairFragment } from '$lib/share/short';
 	import type { Pictures } from '$lib/share/prepared';
@@ -53,7 +53,9 @@
 	 */
 	const buildPictures = $derived.by(() => {
 		// New pictures when incognito changes too: they hide both people's birth data then.
-		const [a, b, ma, mb, cr, lb, m, locale, hidden] = [chartA, chartB, metaA, metaB, cross, labels, msg, i18n.locale, incognito.on];
+		const [a, b, ma, mb, cr, m, locale, hidden] = [chartA, chartB, metaA, metaB, cross, msg, i18n.locale, incognito.on];
+		// Saved names ("Taurus (Tanya)") go in the pictures too, but not in incognito ones: the signs alone there.
+		const lb = hidden ? pairLabels(a, b, m) : labels;
 		return async (): Promise<Pictures> => {
 			const [wa, wb] = await wheels();
 			// Loaded when the menu opens, never on page load.
@@ -87,7 +89,8 @@
 				import('$lib/export/pairImage')
 			]);
 			const hidden = incognito.on;
-			const { svg, width, height } = buildPairSvg(chartA, chartB, { a: metaA, b: metaB }, wa, wb, cross, labels, LIGHT_COLORS, msg, i18n.locale, { hidden });
+			const lb = hidden ? pairLabels(chartA, chartB, msg) : labels;
+			const { svg, width, height } = buildPairSvg(chartA, chartB, { a: metaA, b: metaB }, wa, wb, cross, lb, LIGHT_COLORS, msg, i18n.locale, { hidden });
 			downloadBlob(pairImageFilename(), await svgToPng(svg, width, height));
 			track('download_png', { place, mode: 'pair', incognito: hidden ? 'yes' : 'no' });
 		} catch (e) {

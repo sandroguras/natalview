@@ -249,7 +249,7 @@
 		shared = !!opts.fromLink;
 		quiet = shared || !!opts.still;
 		// The address must stop pointing at a shared chart, or a reload would bring that one back.
-		if (!shared && location.hash) history.replaceState(null, '', location.pathname + location.search);
+		if (!shared && location.hash) history.replaceState(history.state, '', location.pathname + location.search);
 		chart = r.chart;
 		meta = r.meta;
 		share = r.share;
@@ -380,7 +380,7 @@
 		// A link still loading must not fill the blank form afterwards.
 		seq++;
 		stopClocks();
-		if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+		if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
 		form = blankForm();
 		chart = null;
 		meta = null;

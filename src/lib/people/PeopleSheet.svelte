@@ -28,6 +28,24 @@
 			if (opener?.isConnected) opener.focus();
 		};
 	});
+	// With the keyboard open (Rename), the sheet sits on it and is only as tall as what's visible: fixed to the bottom
+	// of the screen, the keyboard would cover it.
+	$effect(() => {
+		const vv = window.visualViewport;
+		const el = sheetEl;
+		if (!isOpen || !vv || !el) return;
+		const fit = () => {
+			el.style.setProperty('--kb', `${Math.max(0, window.innerHeight - vv.height - vv.offsetTop)}px`);
+			el.style.setProperty('--vvh', `${vv.height}px`);
+		};
+		fit();
+		vv.addEventListener('resize', fit);
+		vv.addEventListener('scroll', fit);
+		return () => {
+			vv.removeEventListener('resize', fit);
+			vv.removeEventListener('scroll', fit);
+		};
+	});
 	/** Tab stays inside the open sheet (it is modal). */
 	function trap(e: KeyboardEvent) {
 		if (e.key !== 'Tab' || !sheetEl) return;
@@ -71,7 +89,7 @@
 
 <style>
 	.scrim { position: fixed; inset: 0; z-index: 60; background: color-mix(in srgb, var(--bg) 40%, #000 35%); opacity: 0.6; }
-	.sheet { position: fixed; z-index: 61; right: 0; bottom: 0; left: 0; max-height: 85svh; display: flex; flex-direction: column; background: var(--panel); border-top: 1px solid var(--metal2); border-radius: 1.125rem 1.125rem 0 0; box-shadow: 0 -1rem 3rem rgba(0, 0, 0, 0.3); padding: 0.5rem max(1.125rem, env(safe-area-inset-right, 0px)) max(1.125rem, env(safe-area-inset-bottom, 0px)) max(1.125rem, env(safe-area-inset-left, 0px)); }
+	.sheet { position: fixed; z-index: 61; right: 0; bottom: var(--kb, 0px); left: 0; max-height: calc(var(--vvh, 100svh) * 0.85); display: flex; flex-direction: column; background: var(--panel); border-top: 1px solid var(--metal2); border-radius: 1.125rem 1.125rem 0 0; box-shadow: 0 -1rem 3rem rgba(0, 0, 0, 0.3); padding: 0.5rem max(1.125rem, env(safe-area-inset-right, 0px)) max(1.125rem, env(safe-area-inset-bottom, 0px)) max(1.125rem, env(safe-area-inset-left, 0px)); }
 	.grab { width: 2.5rem; height: 0.25rem; border-radius: 0.125rem; background: var(--line); margin: 0 auto 0.5rem; }
 	.head { display: flex; align-items: center; gap: 1rem; margin-bottom: 0.5rem; }
 	h2 { flex: 1; margin: 0; font: 400 1.625rem var(--serif); }

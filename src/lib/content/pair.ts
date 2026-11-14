@@ -12,11 +12,23 @@ export const TOPIC_BODIES: Record<PairTopic, BodyId[]> = {
 	work: ['sun', 'mercury', 'mars', 'jupiter', 'saturn', 'mc']
 };
 
-/** How the two people are named on screen: by their Sun signs, never "A" and "B". */
+/**
+ * How the two people are named on screen: by their Sun signs, never "A" and "B", with the name of a person saved in
+ * My people after it ("Taurus (You)", "Gemini (Tanya)"). `whoA` / `whoB` are the short forms for running text: the
+ * name alone when there is one, else the sign.
+ */
 export interface PairLabels {
 	a: string;
 	b: string;
 	pair: string;
+	whoA: string;
+	whoB: string;
+}
+
+/** The two people's names from My people ("You" for the visitor's own chart), or null for someone not saved. */
+export interface PairNames {
+	a: string | null;
+	b: string | null;
 }
 
 const sunSign = (c: Chart) => c.points.find((p) => p.id === 'sun')?.sign ?? 0;
@@ -26,13 +38,29 @@ export function signLabel(sign: number, other: number | null, n: 1 | 2, m: Messa
 	return sign === other ? m.pair.numbered(m.signs[sign], n) : m.signs[sign];
 }
 
-/** "Virgo" and "Gemini"; "Gemini 1" and "Gemini 2" when both Suns are in the same sign. */
-export function pairLabels(a: Chart, b: Chart, m: Messages): PairLabels {
+/** The two names as shown: two people saved under the same name are numbered ("Anna 1", "Anna 2"). */
+export function distinctNames(names: PairNames | null | undefined, m: Messages): PairNames {
+	const a = names?.a ?? null;
+	const b = names?.b ?? null;
+	return a && b && a === b ? { a: m.pair.numbered(a, 1), b: m.pair.numbered(b, 2) } : { a, b };
+}
+
+/**
+ * "Virgo" and "Gemini"; "Gemini 1" and "Gemini 2" when both Suns are in the same sign; with saved names,
+ * "Virgo (You)" and "Gemini (Tanya)" (two people saved under the same name are numbered too).
+ */
+export function pairLabels(a: Chart, b: Chart, m: Messages, names?: PairNames | null): PairLabels {
 	const sa = sunSign(a);
 	const sb = sunSign(b);
 	const la = signLabel(sa, sb, 1, m);
 	const lb = signLabel(sb, sa, 2, m);
-	return { a: la, b: lb, pair: m.pair.and(la, lb) };
+	const { a: na, b: nb } = distinctNames(names, m);
+	const fa = na ? m.pair.named(la, na) : la;
+	const fb = nb ? m.pair.named(lb, nb) : lb;
+	// In running text a saved name stands alone, but not "You": phrases like "Tanya's Venus" or "Venus de Tanya"
+	// don't take a pronoun ("You's Venus", "Venus de Tú"), so the visitor's own chart keeps its sign there.
+	const short = (name: string | null, sign: string) => (name && name !== m.people.you ? name : sign);
+	return { a: fa, b: fb, pair: m.pair.and(fa, fb), whoA: short(na, la), whoB: short(nb, lb) };
 }
 
 /** Contacts that touch the topic's key bodies, tightest first; filled with the closest others when fewer than n. */
@@ -47,7 +75,7 @@ export function closestContacts(cross: CrossAspect[], topic: PairTopic, n = 3): 
 
 /** One contact as a phrase — bodies, signs and the aspect; no orb, which reads as noise in prose. */
 export function contactText(c: CrossAspect, labels: PairLabels, m: Messages): string {
-	return m.pair.contact(labels.a, m.bodies[c.a], m.aspects[c.type], labels.b, m.bodies[c.b]);
+	return m.pair.contact(labels.whoA, m.bodies[c.a], m.aspects[c.type], labels.whoB, m.bodies[c.b]);
 }
 
 /** Counts of harmonious, tense and conjunction contacts, then the closest ones for the topic. */

@@ -18,7 +18,7 @@ export const POST: RequestHandler = async ({ request }) => {
 	const sample = dev && !apiKey;
 	return handleReading(await request.text(), {
 		off: off || (!apiKey && !sample),
-		stream: (prompt, signal) => (sample ? sampleReadingText(signal) : streamReadingText(prompt, apiKey, signal)),
+		stream: (prompt, signal) => (sample ? sampleReadingText(signal, 1000, `${prompt.system}\n${prompt.user}`) : streamReadingText(prompt, apiKey, signal)),
 		signal: request.signal
 	});
 };
