@@ -43,7 +43,7 @@
 		<li>
 			{#if renaming === p.id}
 				<form class="rename" onsubmit={finishRename}>
-					<input bind:this={renameInput} bind:value={draft} maxlength="40" aria-label={m.rename} enterkeyhint="done" />
+					<input name="chart-label" type="text" bind:this={renameInput} bind:value={draft} maxlength="40" aria-label={m.rename} autocomplete="off" autocapitalize="words" spellcheck="false" data-1p-ignore data-lpignore="true" data-form-type="other" enterkeyhint="done" />
 					<button type="submit">{m.saveButton}</button>
 				</form>
 			{:else}

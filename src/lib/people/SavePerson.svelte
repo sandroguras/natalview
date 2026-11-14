@@ -41,8 +41,10 @@
 
 {#if open}
 	<form class="ask" onsubmit={save}>
-		<label class="label" for="{id}-name">{m.saveAs}</label>
-		<input id="{id}-name" bind:this={input} bind:value={name} maxlength="40" autocomplete="off" enterkeyhint="done" />
+		<label class="label" for="{id}-label">{m.saveAs}</label>
+		<!-- Not a contact field: iOS offers contacts for anything whose id or name says "name" and ignores
+		     autocomplete="off", so neither does here; the data- attributes keep password managers out. -->
+		<input id="{id}-label" name="chart-label" type="text" bind:this={input} bind:value={name} maxlength="40" autocomplete="off" autocapitalize="words" spellcheck="false" data-1p-ignore data-lpignore="true" data-form-type="other" enterkeyhint="done" />
 		<label class="check"><input type="checkbox" bind:checked={me} /> {m.thisIsMe}</label>
 		<p class="local">{m.local}</p>
 		<div class="two">
