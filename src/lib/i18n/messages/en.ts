@@ -174,8 +174,8 @@ const en = {
 	reading: {
 		get: 'Get my reading',
 		open: 'Open my reading',
-		getPair: 'Get our compatibility reading',
-		openPair: 'Open our reading',
+		getPair: 'Get compatibility reading',
+		openPair: 'Open compatibility reading',
 		sub: (topic: string) => `written here, just for you: ${topic}`,
 		privacy: 'Your chart (planet positions, never your name) is sent to Anthropic’s Claude to write the reading. It isn’t used for training, and we don’t keep your chart or your reading.',
 		title: (topic: string) => `Your reading · ${topic}`,
