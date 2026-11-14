@@ -351,7 +351,7 @@
 		quiet = instant || !!opts.still;
 		// A chart cast from the form is the visitor's own: the address must stop pointing at a shared one,
 		// or a reload would bring that back.
-		if (!instant && location.hash) history.replaceState(null, '', location.pathname + location.search);
+		if (!instant && location.hash) history.replaceState(history.state, '', location.pathname + location.search);
 		// Rows wait unseen until the table scrolls into view, for a linked chart too.
 		tableT = TABLE_UNSEEN;
 		await tick();
@@ -518,7 +518,7 @@
 	function setHomeAddress() {
 		if (showResult) return;
 		const url = location.pathname + location.search + (homeTab === 'pair' ? `#${TAB_HASH}` : '');
-		if (url !== location.pathname + location.search + location.hash) history.replaceState(null, '', url);
+		if (url !== location.pathname + location.search + location.hash) history.replaceState(history.state, '', url);
 	}
 	function toStep2() {
 		pairStep = 2;
@@ -689,6 +689,9 @@
 		setAddress();
 	}
 
+	// Address changes keep the history entry's state (`history.state`): SvelteKit keeps its own bookkeeping there.
+	// Replaced with null, it no longer knew the entry, so after a closed reading it still thought the reading was
+	// open, and the next close stepped back off the site.
 	/**
 	 * The address holds the pair while it is on screen, so a reload or a language switch brings it back.
 	 * Otherwise the first chart's link if it came from one, else nothing (the visitor's own chart).
@@ -697,14 +700,14 @@
 		if (!share) return;
 		const fragment = paired && pair ? pairFragment(share, pair.share) : instant ? shareFragment(share) : '';
 		const url = location.pathname + location.search + (fragment ? `#${fragment}` : '');
-		if (url !== location.pathname + location.search + location.hash) history.replaceState(null, '', url);
+		if (url !== location.pathname + location.search + location.hash) history.replaceState(history.state, '', url);
 	}
 
 	/** From a shared chart to a blank form for the visitor's own. */
 	function startOwn() {
 		cancelAnimationFrame(raf);
 		cancelAnimationFrame(tableRaf);
-		if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+		if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
 		leavePair('make-own');
 		linkNote = '';
 		form = { date: '', time: '12:00', place: null, settings: { ...DEFAULT_SETTINGS } };
