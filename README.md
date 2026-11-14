@@ -41,6 +41,10 @@ Live at https://natalview.com, in 13 languages.
 **For your own AI**
 - Download "Text for AI": a `.txt` with the full chart and a ready-made prompt for ChatGPT, Claude or any other chat. The prompt follows the page's language; the chart data stays in English.
 
+**My people**
+- "Save to My people" on a chart keeps it in this browser only (localStorage), with a name and "This is me". A People button in the header lists everyone: open a chart, rename, mark yourself, forget one or all.
+- Saved people are one tap away in Match, on the home form and over a chart. A saved person's chart says whose reading it is ("Get Tanya's reading").
+
 **Compatibility**
 - Add a second person to see both wheels, the aspects between the two charts, a short summary and both people's tables.
 - A compatibility reading with its own focus: love and romance, friendship, or working together.
