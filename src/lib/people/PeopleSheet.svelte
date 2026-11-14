@@ -1,0 +1,66 @@
+<script lang="ts">
+	import { fade, fly } from 'svelte/transition';
+	import { i18n } from '$lib/i18n/locale.svelte';
+	import type { Person } from './people';
+	import PeopleList from './PeopleList.svelte';
+	import { people } from './store.svelte';
+
+	/**
+	 * The People sheet: from the bottom on a phone, a panel on the right on a computer. Layout B opens it from the
+	 * header; every layout opens it from Edit. Tapping a person opens their chart; "New chart" an empty form.
+	 */
+	let { onopen, onnew }: { onopen: (p: Person) => void; onnew: () => void } = $props();
+	const m = $derived(i18n.m.people);
+	let closeBtn = $state<HTMLButtonElement | null>(null);
+	$effect(() => {
+		if (people.sheet.open) closeBtn?.focus();
+	});
+	$effect(() => {
+		// Nobody left after "Forget everyone": nothing to show.
+		if (people.sheet.open && people.ready && people.list.length === 0) people.closeSheet();
+	});
+</script>
+
+<svelte:window onkeydown={(e) => e.key === 'Escape' && people.sheet.open && people.closeSheet()} />
+
+{#if people.sheet.open}
+	<div class="scrim" transition:fade={{ duration: 180 }} onclick={() => people.closeSheet()} aria-hidden="true"></div>
+	<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="people-title" transition:fly={{ y: 40, duration: 240 }}>
+		<div class="grab" aria-hidden="true"></div>
+		<div class="head">
+			<h2 id="people-title">{m.title}</h2>
+			<button type="button" class="link" onclick={() => (people.sheet = { open: true, edit: !people.sheet.edit })}>{people.sheet.edit ? m.done : m.edit}</button>
+			<button type="button" class="x" bind:this={closeBtn} onclick={() => people.closeSheet()} aria-label={m.close}>×</button>
+		</div>
+		<div class="body">
+			<PeopleList edit={people.sheet.edit} onopen={(p) => { people.closeSheet(); onopen(p); }} />
+			{#if !people.sheet.edit}
+				<button type="button" class="new" onclick={() => { people.closeSheet(); onnew(); }}>+ {m.newChart}</button>
+			{/if}
+		</div>
+	</div>
+{/if}
+
+<style>
+	.scrim { position: fixed; inset: 0; z-index: 60; background: color-mix(in srgb, var(--bg) 40%, #000 35%); opacity: 0.6; }
+	.sheet { position: fixed; z-index: 61; right: 0; bottom: 0; left: 0; max-height: 85svh; display: flex; flex-direction: column; background: var(--panel); border-top: 1px solid var(--metal2); border-radius: 1.125rem 1.125rem 0 0; box-shadow: 0 -1rem 3rem rgba(0, 0, 0, 0.3); padding: 0.5rem max(1.125rem, env(safe-area-inset-right, 0px)) max(1.125rem, env(safe-area-inset-bottom, 0px)) max(1.125rem, env(safe-area-inset-left, 0px)); }
+	.grab { width: 2.5rem; height: 0.25rem; border-radius: 0.125rem; background: var(--line); margin: 0 auto 0.5rem; }
+	.head { display: flex; align-items: center; gap: 1rem; margin-bottom: 0.5rem; }
+	h2 { flex: 1; margin: 0; font: 400 1.625rem var(--serif); }
+	.link { background: none; border: 0; padding: 0; color: var(--metal); font: 500 0.875rem var(--sans); }
+	.link:hover { transform: none; text-decoration: underline; }
+	.x { background: none; border: 0; padding: 0 0.25rem; color: var(--dim); font: 300 1.75rem/1 var(--sans); }
+	.x:hover { color: var(--ink); transform: none; }
+	.body { overflow-y: auto; min-height: 0; }
+	.new { width: 100%; margin-top: 0.875rem; padding: 0.75rem; background: none; border: 1px solid var(--line); color: var(--ink); }
+	.new:hover { border-color: var(--metal); }
+	/* A computer: a panel on the right, full height. */
+	@media (min-width: 53.8125em) and (pointer: fine) {
+		.sheet { left: auto; top: 0; width: 26rem; max-height: none; border-top: 0; border-left: 1px solid var(--metal2); border-radius: 0; padding-top: 1.5rem; }
+		.grab { display: none; }
+	}
+	@media (pointer: coarse) {
+		.link, .x { min-height: 2.75rem; min-width: 2.75rem; }
+		.new { min-height: 3rem; }
+	}
+</style>

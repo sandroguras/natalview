@@ -340,6 +340,36 @@ const es: Messages = {
 		unknownTime: (who: string) =>
 			`La hora de nacimiento de ${who} es desconocida: ignora las casas, el Ascendente y el MC de ${who}, y trata la Luna de ${who} como aproximada.`
 	},
+	people: {
+		title: 'Mi gente',
+		header: 'Gente',
+		edit: 'Editar',
+		done: 'Listo',
+		close: 'Cerrar',
+		save: 'Guardar en Mi gente',
+		saveAs: 'Guardar como',
+		defaultMe: 'Yo',
+		thisIsMe: 'Soy yo',
+		notMe: 'No soy yo',
+		meTag: 'yo',
+		local: 'Se guarda solo en este navegador. Nada va a ningún servidor.',
+		cancel: 'Cancelar',
+		saveButton: 'Guardar',
+		savedAs: (name: string) => `Se guardó como ${name}`,
+		rename: 'Renombrar',
+		forget: 'Olvidar',
+		forgetAsk: (name: string) => `¿Olvidar a ${name}?`,
+		forgetAll: 'Olvidar toda la lista',
+		forgetAllAsk: '¿Olvidar a todas las personas guardadas en este navegador?',
+		storage: 'Se guardan solo en este navegador, en este dispositivo. Si borras los datos del sitio en el navegador, también se borran.',
+		failed: 'Este navegador no permitió guardar. Las ventanas privadas suelen bloquearlo.',
+		orNew: 'o una carta nueva',
+		orSomeoneNew: 'o alguien nuevo',
+		welcome: 'Hola de nuevo.',
+		newChart: 'Carta nueva',
+		pickHint: 'Toca a una persona para llenar el siguiente lugar.',
+		timeUnknown: 'hora desconocida'
+	},
 	/** The Vedic (Jyotish) chart page at /vedic. */
 	vedic: {
 		head: {

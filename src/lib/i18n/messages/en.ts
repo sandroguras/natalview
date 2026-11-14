@@ -338,6 +338,41 @@ const en = {
 		unknownTime: (who: string) =>
 			`${who}'s birth time is unknown: ignore ${who}'s houses, Ascendant and MC, and treat ${who}'s Moon as approximate.`
 	},
+	/** "My people": charts saved in this browser only. */
+	people: {
+		title: 'My people',
+		/** The header button (layout B), with the count after it. */
+		header: 'People',
+		edit: 'Edit',
+		done: 'Done',
+		close: 'Close',
+		save: 'Save to My people',
+		saveAs: 'Save as',
+		/** The name suggested for the first chart saved. */
+		defaultMe: 'Me',
+		thisIsMe: 'This is me',
+		notMe: 'Not me',
+		meTag: 'me',
+		local: 'Saved only in this browser. Nothing goes to a server.',
+		cancel: 'Cancel',
+		saveButton: 'Save',
+		savedAs: (name: string) => `Saved as ${name}`,
+		rename: 'Rename',
+		forget: 'Forget',
+		forgetAsk: (name: string) => `Forget ${name}?`,
+		forgetAll: 'Forget everyone',
+		forgetAllAsk: 'Forget everyone saved in this browser?',
+		storage: 'Saved only in this browser on this device. Clearing the browser’s site data removes them too.',
+		failed: 'This browser didn’t allow saving. Private windows often block it.',
+		orNew: 'or a new chart',
+		orSomeoneNew: 'or someone new',
+		welcome: 'Welcome back.',
+		newChart: 'New chart',
+		/** The Match tab: tap a saved person to fill the next place. */
+		pickHint: 'Tap a person to fill the next place.',
+		/** A person's line when the birth time is unknown. */
+		timeUnknown: 'time unknown'
+	},
 	/** The Vedic (Jyotish) chart page at /vedic. */
 	vedic: {
 		head: {

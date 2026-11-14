@@ -52,6 +52,13 @@
 	import PairPanel from '$lib/result/PairPanel.svelte';
 	import PairTabs from '$lib/table/PairTabs.svelte';
 	import PairSwitch from '$lib/wheel/PairSwitch.svelte';
+	import { people } from '$lib/people/store.svelte';
+	import { peopleLayout } from '$lib/people/layout.svelte';
+	import type { Person } from '$lib/people/people';
+	import PeopleChips from '$lib/people/PeopleChips.svelte';
+	import PeopleList from '$lib/people/PeopleList.svelte';
+	import PeopleSheet from '$lib/people/PeopleSheet.svelte';
+	import LayoutSwitch from '$lib/people/LayoutSwitch.svelte';
 
 	const msg = $derived(i18n.m);
 
@@ -207,6 +214,8 @@
 	}
 
 	onMount(() => {
+		people.load();
+		peopleLayout.init();
 		reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 		if (reduced) swap = { duration: 0, easing: cubicInOut };
 		initEphemeris().then(() => (engineReady = true), () => (engineError = msg.errors.engine));
@@ -442,8 +451,51 @@
 		} catch {}
 	}
 
+	// My people: saved charts, in this browser only.
+	const clone = (f: BirthFormValue): BirthFormValue => JSON.parse(JSON.stringify(f));
+	const hasPeople = $derived(people.list.length > 0);
+	/** Layout C: the Welcome back list stands in for the empty form until "New chart". */
+	let newInC = $state(false);
+	const welcome = $derived(peopleLayout.value === 'c' && hasPeople && !newInC);
+	/** A saved person's chart, built as the visitor's own. */
+	function openPerson(p: Person) {
+		form = clone(p.form);
+		homeTab = 'single';
+		pairStep = 1;
+		track('person_open', { layout: peopleLayout.value });
+		void cast();
+	}
+	/** "New chart" from the people sheet or the Welcome back list: the empty form. */
+	function newChart() {
+		newInC = true;
+		if (showResult) return startOwn();
+		form = blankForm();
+		homeTab = 'single';
+		setHomeAddress();
+		window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+	}
+	/** Match: a tapped person fills the first place, then the second, and the pair opens. */
+	function pickForPair(p: Person) {
+		if (pairStep === 1) {
+			form = clone(p.form);
+			toStep2();
+		} else {
+			tabB = clone(p.form);
+			void castPairFromTab();
+		}
+	}
+	const pairTones = $derived.by((): Record<string, 'a' | 'b'> => {
+		const a = pairStep === 2 ? people.find(form) : null;
+		return a ? { [a.id]: 'a' } : {};
+	});
+
 	function pickTab(tab: HomeTab) {
 		engineError = '';
+		// Match with an empty first place: "me" fills it, and the second person is next.
+		if (tab === 'pair' && !form.date && people.me) {
+			form = clone(people.me.form);
+			pairStep = 2;
+		}
 		// The first person may have been changed on the Natal chart tab: step 2 only while they can still be cast.
 		if (tab === 'pair') pairStep = pairStepFor(pairStep, form);
 		track('tab_switch', tabSwitchProps(tab, 'click'));
@@ -686,20 +738,40 @@
 					onchange={() => startPair('top')} onback={() => backToOne('back')} onnew={startOwn} onexpand={pinPanel}
 				/>
 			{:else}
-				<ResultPanel {chart} {meta} {share} {mismatch} bind:topic still={quiet} shared={instant} onedit={edit} onnew={startOwn} onexpand={pinPanel} onsettle={finish} onpair={() => startPair('top')} />
+				<ResultPanel {chart} {meta} {share} {mismatch} {form} bind:topic still={quiet} shared={instant} onedit={edit} onnew={startOwn} onexpand={pinPanel} onsettle={finish} onpair={() => startPair('top')} />
 			{/if}
 		{:else}
 			<HomeTabs bind:tab={homeTab} onpick={pickTab} onleave={leaveHome} />
-			{#if homeTab === 'single'}
+			{#if homeTab === 'single' && welcome}
+				<!-- My people, layout C: the saved charts first; "New chart" brings the form. -->
+				<div class="welcome">
+					<h1 class="small">{msg.people.welcome}</h1>
+					<button type="button" class="people-edit" onclick={() => people.openSheet(true)}>{msg.people.edit}</button>
+				</div>
+				<PeopleList edit={false} onopen={openPerson} />
+				<button type="button" class="new-chart" onclick={newChart}>+ {msg.people.newChart}</button>
+			{:else if homeTab === 'single'}
+				{#if peopleLayout.value === 'a' && hasPeople}
+					<PeopleChips people={people.people} onpick={openPerson} onedit={() => people.openSheet(true)} />
+					<p class="or">{msg.people.orNew}</p>
+				{:else if peopleLayout.value === 'c' && hasPeople}
+					<button type="button" class="back-people" onclick={() => (newInC = false)}>← {msg.people.title} ({people.list.length})</button>
+				{/if}
 				<!-- Chinese and Japanese put no space between words. -->
 				<h1>{msg.hero.titleBefore}<br /><i>{msg.hero.titleAccent}</i>{i18n.locale === 'zh' || i18n.locale === 'ja' ? '' : ' '}{msg.hero.titleAfter}</h1>
 				<p class="lede">{msg.hero.lede}</p>
 			{:else}
 				<h1>{msg.hero.pairTitleBefore}<br /><i>{msg.hero.pairTitleAccent}</i></h1>
 				<p class="lede">{msg.hero.pairLede}</p>
+				{#if hasPeople}
+					<PeopleChips people={people.people} onpick={pickForPair} onedit={() => people.openSheet(true)} tones={pairTones} />
+					<p class="or">{msg.people.orSomeoneNew}</p>
+				{/if}
 			{/if}
 			<!-- One form for Natal chart and Compatibility's first person, so switching tabs keeps every field as typed. -->
-			{#if homeTab === 'single' || pairStep === 1}
+			{#if homeTab === 'single' && welcome}
+				<!-- Layout C's list is on screen instead of the form. -->
+			{:else if homeTab === 'single' || pairStep === 1}
 				<BirthForm
 					bind:value={form}
 					oncast={homeTab === 'single' ? cast : toStep2}
@@ -754,6 +826,8 @@
 	onpick={pickReading}
 />
 <Footer />
+<PeopleSheet onopen={openPerson} onnew={newChart} />
+<LayoutSwitch />
 
 {#if tableWaiting}
 	<!-- Just the chevron: a caption under it got lost over the text and the background. -->
@@ -779,6 +853,17 @@
 	h1 i { color: var(--metal); }
 	.lede { color: var(--dim); margin: 0 0 1.375rem; max-width: 36ch; }
 	.err { color: var(--hard); font-size: 0.8125rem; }
+	/* My people on the home form. */
+	.or { display: flex; align-items: center; gap: 0.625rem; margin: 0 0 1.125rem; color: var(--faint); font-size: 0.75rem; }
+	.or::before, .or::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+	.welcome { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+	h1.small { font-size: clamp(2rem, 3.6vw, 2.75rem); }
+	.people-edit, .back-people { background: none; border: 0; padding: 0; color: var(--dim); font: 400 0.8125rem var(--sans); text-decoration: underline dotted; text-underline-offset: 0.1875rem; }
+	.people-edit:hover, .back-people:hover { color: var(--metal); transform: none; }
+	.back-people { display: block; margin: 0 0 1rem; }
+	.new-chart { width: 100%; margin-top: 1rem; padding: 0.75rem; background: none; border: 1px solid var(--line); color: var(--ink); }
+	.new-chart:hover { border-color: var(--metal); }
+	@media (pointer: coarse) { .new-chart { min-height: 3rem; } .people-edit, .back-people { min-height: 2.75rem; } }
 	.link-note { color: var(--metal); font-size: 0.8125rem; margin: 0 0 1rem; }
 	/* Plates keep the foreground in front of the moving sky: planets pass behind them. */
 	.panel, .data {

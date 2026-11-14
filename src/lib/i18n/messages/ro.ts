@@ -340,6 +340,36 @@ const ro: Messages = {
 		unknownTime: (who: string) =>
 			`Ora nașterii pentru ${who} nu este cunoscută: ignoră casele, Ascendentul și MC-ul lui ${who}, iar Luna lui ${who} consider-o aproximativă.`
 	},
+	people: {
+		title: 'Oamenii mei',
+		header: 'Oameni',
+		edit: 'Modifică',
+		done: 'Gata',
+		close: 'Închide',
+		save: 'Salvează în Oamenii mei',
+		saveAs: 'Salvează ca',
+		defaultMe: 'Eu',
+		thisIsMe: 'Sunt eu',
+		notMe: 'Nu sunt eu',
+		meTag: 'eu',
+		local: 'Salvat doar în acest browser. Nimic nu ajunge pe un server.',
+		cancel: 'Anulează',
+		saveButton: 'Salvează',
+		savedAs: (name: string) => `S-a salvat ca ${name}`,
+		rename: 'Redenumește',
+		forget: 'Uită',
+		forgetAsk: (name: string) => `Uiți de ${name}?`,
+		forgetAll: 'Uită tot',
+		forgetAllAsk: 'Uiți toate persoanele salvate în acest browser?',
+		storage: 'Salvate doar în acest browser, pe acest dispozitiv. Dacă ștergi datele site-ului din browser, dispar și ele.',
+		failed: 'Acest browser nu a permis salvarea. Ferestrele private o blochează adesea.',
+		orNew: 'sau o hartă nouă',
+		orSomeoneNew: 'sau cineva nou',
+		welcome: 'Bine ai revenit.',
+		newChart: 'Hartă nouă',
+		pickHint: 'Atinge o persoană ca să completezi locul următor.',
+		timeUnknown: 'ora necunoscută'
+	},
 	/** The Vedic (Jyotish) chart page at /vedic. */
 	vedic: {
 		head: {

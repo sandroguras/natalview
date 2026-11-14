@@ -324,6 +324,36 @@ const zh: Messages = {
 		unknownTime: (who: string) =>
 			`${who} 的出生时间未知：请忽略 ${who} 的宫位、上升点和天顶（MC），并把 ${who} 的月亮视为近似值。`
 	},
+	people: {
+		title: '我的亲友',
+		header: '亲友',
+		edit: '修改',
+		done: '完成',
+		close: '关闭',
+		save: '存到我的亲友',
+		saveAs: '保存为',
+		defaultMe: '我',
+		thisIsMe: '这是我',
+		notMe: '不是我',
+		meTag: '我',
+		local: '只保存在这个浏览器里，不会发送到服务器。',
+		cancel: '取消',
+		saveButton: '保存',
+		savedAs: (name: string) => `已保存为“${name}”`,
+		rename: '重命名',
+		forget: '删除',
+		forgetAsk: (name: string) => `删除“${name}”？`,
+		forgetAll: '全部删除',
+		forgetAllAsk: '删除这个浏览器里保存的所有人？',
+		storage: '只保存在这台设备的这个浏览器里。清除浏览器的网站数据也会把它们删掉。',
+		failed: '这个浏览器不允许保存。无痕窗口常常会阻止保存。',
+		orNew: '或新建星盘',
+		orSomeoneNew: '或添加新的人',
+		welcome: '欢迎回来。',
+		newChart: '新建星盘',
+		pickHint: '点一个人，填入下一个位置。',
+		timeUnknown: '时间未知'
+	},
 	/** The Vedic (Jyotish) chart page at /vedic. */
 	vedic: {
 		head: {

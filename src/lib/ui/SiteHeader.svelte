@@ -4,10 +4,14 @@
 	import { SITE_NAME } from '$lib/site';
 	import LanguageSwitcher from './LanguageSwitcher.svelte';
 	import ThemeToggle from './ThemeToggle.svelte';
+	import { people } from '$lib/people/store.svelte';
+	import { peopleLayout } from '$lib/people/layout.svelte';
 
 	/** The bar over every page: the logo, the tagline, the language and the theme. `page` keeps a language switch on it. */
 	let { page = 'home' }: { page?: SitePage } = $props();
 	const msg = $derived(i18n.m);
+	/** Layout B of My people: the button that opens the list, on the home page once someone is saved. */
+	const peopleButton = $derived(page === 'home' && peopleLayout.value === 'b' && people.list.length > 0);
 </script>
 
 <!-- The logo in both themes: the page shows the one that matches (gold on night, rust on paper). -->
@@ -23,7 +27,16 @@
 	{:else}
 		<div class="word">{@render logo()}</div>
 	{/if}
-	<div class="right"><span class="tag">{msg.header.tagline}</span><LanguageSwitcher {page} /><ThemeToggle /></div>
+	<div class="right" class:crowded={peopleButton}>
+		<span class="tag">{msg.header.tagline}</span>
+		{#if peopleButton}
+			<button type="button" class="people" aria-haspopup="dialog" aria-label="{msg.people.title}: {people.list.length}" onclick={() => people.openSheet()}>
+				<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2" /><path d="M3.5 19c.6-3.4 2.8-5.3 5.5-5.3s4.9 1.9 5.5 5.3" /><circle cx="16.5" cy="9.5" r="2.6" /><path d="M15.2 14.1c2.6-.4 4.6 1.3 5.3 4.4" /></svg>
+				<span class="word" aria-hidden="true">{msg.people.header}</span><span class="n" aria-hidden="true">{people.list.length}</span>
+			</button>
+		{/if}
+		<LanguageSwitcher {page} /><ThemeToggle />
+	</div>
 </header>
 
 <style>
@@ -35,9 +48,19 @@
 	.home:focus-visible { outline: 2px solid var(--metal); outline-offset: 2px; }
 	.right { display: flex; align-items: center; gap: 1rem; }
 	.tag { font-size: 0.75rem; color: var(--dim); letter-spacing: 0.02em; }
+	.people { display: inline-flex; align-items: center; gap: 0.375rem; min-height: 2.25rem; padding: 0 0.75rem; border: 1px solid var(--metal); border-radius: 999px; background: color-mix(in srgb, var(--metal) 12%, transparent); color: var(--ink); font: 500 0.8125rem var(--sans); white-space: nowrap; }
+	.people .n { font: 500 0.75rem var(--mono); color: var(--metal); }
+	.people svg { width: 1.125rem; height: 1.125rem; fill: none; stroke: var(--metal); stroke-width: 1.5; stroke-linecap: round; }
 	@media (max-width: 53.75em), (pointer: coarse) and (max-height: 32em) {
 		.top { padding: 1rem 1rem 0; }
 		.tag { display: none; }
+		.right { gap: 0.5rem; }
+		/* Phones: the icon and the count; the word doesn't fit beside the language and the theme. */
+		.people .word { display: none; }
+		.people { padding: 0 0.5rem; gap: 0.25rem; }
+		/* With the People button there, the theme switch keeps only its icon (its label stays for screen readers). */
+		.crowded :global(.mode span) { display: none; }
+		.crowded :global(.mode) { padding: 0 0.625rem; }
 		.logo { height: 2.75rem; }
 	}
 	/* Phones: when iOS Safari draws the page up under the status bar, the header must clear the Dynamic

@@ -340,6 +340,36 @@ const pl: Messages = {
 		unknownTime: (who: string) =>
 			`Godzina urodzenia ${who} jest nieznana: pomiń domy, ascendent i MC ${who}, a Księżyc ${who} traktuj jako przybliżony.`
 	},
+	people: {
+		title: 'Moi ludzie',
+		header: 'Ludzie',
+		edit: 'Edytuj',
+		done: 'Gotowe',
+		close: 'Zamknij',
+		save: 'Zapisz w „Moi ludzie”',
+		saveAs: 'Zapisz jako',
+		defaultMe: 'Ja',
+		thisIsMe: 'To ja',
+		notMe: 'To nie ja',
+		meTag: 'ja',
+		local: 'Zapisane tylko w tej przeglądarce. Nic nie trafia na serwer.',
+		cancel: 'Anuluj',
+		saveButton: 'Zapisz',
+		savedAs: (name: string) => `Zapisano jako ${name}`,
+		rename: 'Zmień nazwę',
+		forget: 'Usuń',
+		forgetAsk: (name: string) => `Usunąć ${name}?`,
+		forgetAll: 'Usuń wszystko',
+		forgetAllAsk: 'Usunąć wszystkie osoby zapisane w tej przeglądarce?',
+		storage: 'Zapisane tylko w tej przeglądarce na tym urządzeniu. Wyczyszczenie danych witryny w przeglądarce też je usunie.',
+		failed: 'Ta przeglądarka nie pozwoliła zapisać. Okna prywatne często to blokują.',
+		orNew: 'albo nowy horoskop',
+		orSomeoneNew: 'albo nowa osoba',
+		welcome: 'Witaj ponownie.',
+		newChart: 'Nowy horoskop',
+		pickHint: 'Dotknij osoby, by wypełnić kolejne miejsce.',
+		timeUnknown: 'godzina nieznana'
+	},
 	/** The Vedic (Jyotish) chart page at /vedic. */
 	vedic: {
 		head: {
