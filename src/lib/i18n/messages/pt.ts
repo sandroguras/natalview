@@ -518,15 +518,15 @@ const pt: Messages = {
 				]
 			},
 			vedic: {
-				title: 'Por que o mapa védico é *diferente*',
+				title: 'Por que os signos *mudam*',
 				body: [
-					'O zodíaco ocidental começa onde o Sol está no equinócio de primavera, um ponto que recua em relação às estrelas cerca de **um grau a cada 72 anos**. O zodíaco védico continua ligado às estrelas, então hoje há cerca de **24° de distância** entre os dois e muitos planetas ficam um signo antes.',
-					'A Jyotish também divide o céu em **27 nakshatras**, mansões lunares que dão um tom a cada planeta, e marca o tempo de uma vida pelos **dashas**: períodos regidos pelos planetas, um de cada vez, a partir do nakshatra da Lua no nascimento.'
+					'O zodíaco ocidental começa onde o Sol está no equinócio de primavera. Esse ponto recua devagar em relação às estrelas, cerca de **um grau a cada 72 anos**. O zodíaco védico continua ligado às estrelas, então, depois de dois mil anos, há cerca de **24° de distância** entre os dois.',
+					'Assim, um planeta nos **primeiros 24° de um signo ocidental** cai no signo anterior no mapa védico. Um planeta mais adiante no signo fica onde está. Por isso alguns dos seus signos mudam e outros não, e por isso eles só mudam um signo para trás.'
 				],
 				facts: [
 					{ value: '24°', label: 'entre os dois zodíacos hoje' },
-					{ value: '27', label: 'nakshatras, as mansões lunares' },
-					{ value: '120', label: 'anos em um ciclo completo de dashas' }
+					{ value: '1°', label: 'a mais a cada 72 anos' },
+					{ value: '~80%', label: 'dos Sóis voltam um signo' }
 				]
 			}
 		},
@@ -544,10 +544,12 @@ const pt: Messages = {
 			{ q: 'Alguma coisa fica salva?', a: 'Não. Os dois mapas são calculados no seu navegador, e nada sobre nenhuma das duas pessoas fica salvo em servidor. Uma leitura envia só os mapas calculados, e nada é guardado.' }
 		],
 		vedic: [
-			{ q: 'Qual a diferença entre o mapa védico e o meu mapa ocidental?', a: 'Ele usa o zodíaco sideral, ligado às estrelas, que hoje fica cerca de 24° atrás do zodíaco tropical da astrologia ocidental. Por isso muitos planetas caem um signo antes, e o mapa é desenhado como um quadrado.' },
+			{ q: 'Qual dos dois está certo?', a: 'Os dois, para o que medem. O zodíaco ocidental segue as estações, o védico segue as estrelas. A astrologia ocidental lê o primeiro, e a Jyotish sempre leu o segundo.' },
+			{ q: 'Preciso da hora de nascimento?', a: 'Para o Ascendente, sim: ele muda mais ou menos a cada duas horas. Sem ela, as casas são contadas a partir do signo da Lua (Chandra lagna), o jeito clássico de ler um mapa sem ascendente.' },
+			{ q: 'Por que meu Sol muda de signo, mas meu Ascendente não?', a: 'Cada ponto só muda se estiver nos primeiros 24° do seu signo ocidental. Seus pontos estão em graus diferentes, então podem cair de formas diferentes.' },
+			{ q: 'Alguma coisa fica salva?', a: 'Não. Seu mapa é calculado no seu navegador, e seus dados de nascimento nunca saem dele. Uma leitura envia só o mapa calculado, e nada é guardado.' },
 			{ q: 'Qual ayanamsa e quais casas ele usa?', a: 'A ayanamsa Lahiri, a mais usada na Índia, e casas de signos inteiros, como na Jyotish clássica.' },
-			{ q: 'O que são os períodos (dashas)?', a: 'O sistema de dashas Vimshottari divide a vida em períodos, cada um regido por um planeta. A página mostra o período em que você está agora, o subperíodo e quando esse subperíodo termina.' },
-			{ q: 'E se eu não souber minha hora de nascimento?', a: 'Então as casas são contadas a partir do signo da Lua (Chandra lagna), o jeito clássico de ler um mapa sem ascendente.' }
+			{ q: 'O que são os períodos (dashas)?', a: 'O sistema de dashas Vimshottari divide a vida em períodos, cada um regido por um planeta. A página mostra o período em que você está agora, o subperíodo e quando esse subperíodo termina.' }
 		]
 	}
 };

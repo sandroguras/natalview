@@ -520,15 +520,15 @@ const ro: Messages = {
 				]
 			},
 			vedic: {
-				title: 'De ce harta vedică *e diferită*',
+				title: 'De ce se *mută* semnele',
 				body: [
-					'Zodiacul occidental începe acolo unde se află Soarele la echinocțiul de primăvară, un punct care alunecă înapoi față de stele cu circa **un grad la 72 de ani**. Zodiacul vedic rămâne legat de stele, așa că azi cele două sunt la circa **24° distanță** și multe planete stau cu un semn mai devreme.',
-					'Jyotish împarte cerul și în **27 de nakshatre**, conace lunare care colorează fiecare planetă, și măsoară viața prin **dasha**: perioade guvernate pe rând de planete, pornind de la nakshatra Lunii la naștere.'
+					'Zodiacul occidental începe acolo unde se află Soarele la echinocțiul de primăvară. Acest punct alunecă încet înapoi față de stele, cu circa **un grad la 72 de ani**. Zodiacul vedic rămâne legat de stele, așa că după două mii de ani cele două sunt la circa **24° distanță**.',
+					'Așa că o planetă aflată în **primele 24° ale unui semn occidental** cade în harta vedică în semnul dinainte. O planetă aflată mai departe în semn rămâne pe loc. De aceea unele dintre semnele tale se mută și altele nu, și de aceea se mută mereu doar cu un semn înapoi.'
 				],
 				facts: [
-					{ value: '24°', label: 'între cele două zodiacuri azi' },
-					{ value: '27', label: 'de nakshatre, conacele lunare' },
-					{ value: '120', label: 'de ani durează un ciclu dasha complet' }
+					{ value: '24°', label: 'între zodiacuri azi' },
+					{ value: '1°', label: 'în plus la fiecare 72 de ani' },
+					{ value: '~80%', label: 'dintre semnele solare se mută cu unul înapoi' }
 				]
 			}
 		},
@@ -546,10 +546,12 @@ const ro: Messages = {
 			{ q: 'Se stochează ceva?', a: 'Nu. Ambele hărți se calculează în browserul tău și nimic despre vreuna dintre persoane nu se salvează pe un server. O interpretare trimite doar hărțile calculate și nu se păstrează nimic.' }
 		],
 		vedic: [
-			{ q: 'Prin ce diferă harta vedică de harta mea occidentală?', a: 'Folosește zodiacul sideral, legat de stele, care astăzi se află cu circa 24° în urma zodiacului tropical din astrologia occidentală. Așa că multe planete cad cu un semn mai devreme, iar harta se desenează ca un pătrat.' },
+			{ q: 'Care dintre ele e corect?', a: 'Amândouă, pentru ceea ce măsoară. Zodiacul occidental urmează anotimpurile, cel vedic urmează stelele. Astrologia occidentală îl citește pe primul, Jyotish l-a citit dintotdeauna pe al doilea.' },
+			{ q: 'Am nevoie de ora nașterii?', a: 'Pentru Ascendent, da: se schimbă cam la fiecare două ore. Fără ea, casele se numără de la semnul Lunii (Chandra lagna), modul clasic de a citi o hartă fără ascendent.' },
+			{ q: 'De ce mi se mută Soarele, dar nu și Ascendentul?', a: 'Un punct se mută doar dacă se află în primele 24° ale semnului său occidental. Punctele tale stau la grade diferite, așa că pot ajunge în locuri diferite.' },
+			{ q: 'Se stochează ceva?', a: 'Nu. Harta ta se calculează în browserul tău, iar datele tale de naștere nu ies niciodată din el. O interpretare trimite doar harta calculată și nu se păstrează nimic.' },
 			{ q: 'Ce ayanamsa și ce case folosește?', a: 'Ayanamsa Lahiri, cea mai folosită în India, și casele pe semne întregi, ca în Jyotish-ul clasic.' },
-			{ q: 'Ce sunt perioadele (dasha)?', a: 'Sistemul Vimshottari dasha împarte viața în perioade, fiecare guvernată de o planetă. Pagina arată perioada în care te afli acum, subperioada ei și când se încheie acea subperioadă.' },
-			{ q: 'Ce fac dacă nu știu ora nașterii?', a: 'Atunci casele se numără de la semnul Lunii (Chandra lagna), modul clasic de a citi o hartă fără ascendent.' }
+			{ q: 'Ce sunt perioadele (dasha)?', a: 'Sistemul Vimshottari dasha împarte viața în perioade, fiecare guvernată de o planetă. Pagina arată perioada în care te afli acum, subperioada ei și când se încheie acea subperioadă.' }
 		]
 	}
 };

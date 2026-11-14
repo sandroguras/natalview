@@ -507,15 +507,15 @@ const tr: Messages = {
 				]
 			},
 			vedic: {
-				title: 'Vedik harita neden *farklı*',
+				title: 'Burçlar neden *kayar*',
 				body: [
-					'Batı zodyağı, Güneş’in ilkbahar ekinoksunda bulunduğu noktadan başlar; bu nokta yıldızlara göre yaklaşık **72 yılda bir derece** geriye kayar. Vedik zodyak yıldızlara bağlı kalır, bu yüzden bugün ikisi arasında yaklaşık **24° fark** var ve birçok gezegen bir burç önce yer alır.',
-					'Jyotish ayrıca gökyüzünü **27 nakşatraya**, yani her gezegene kendi rengini katan ay konaklarına böler ve bir hayatı **daşalarla** zamanlar: doğumda Ay’ın nakşatrasından başlayarak gezegenlerin sırayla yönettiği dönemler.'
+					'Batı zodyağı, Güneş’in ilkbahar ekinoksunda bulunduğu noktadan başlar. Bu nokta yıldızlara göre yavaşça geriye kayar, yaklaşık **72 yılda bir derece**. Vedik zodyak yıldızlara bağlı kalır, bu yüzden iki bin yıl sonra ikisi arasında yaklaşık **24° fark** oluşmuştur.',
+					'Bu yüzden **bir Batı burcunun ilk 24 derecesindeki** bir gezegen, Vedik haritada bir önceki burca düşer. Burcun daha ilerisindeki bir gezegen olduğu yerde kalır. Bazı burçlarının kayıp bazılarının kaymamasının ve hep yalnızca bir burç geriye kaymalarının nedeni budur.'
 				],
 				facts: [
-					{ value: '24°', label: 'bugün iki zodyak arasındaki fark' },
-					{ value: '27', label: 'nakşatra, yani ay konağı' },
-					{ value: '120', label: 'yıl: tam bir daşa döngüsü' }
+					{ value: '24°', label: 'bugün iki zodyak arasında' },
+					{ value: '1°', label: 'her 72 yılda bir daha' },
+					{ value: '~80%', label: 'kişinin Güneş’i bir burç geriye düşer' }
 				]
 			}
 		},
@@ -533,10 +533,12 @@ const tr: Messages = {
 			{ q: 'Bir şey saklanıyor mu?', a: 'Hayır. İki harita da tarayıcında hesaplanır ve iki kişiyle ilgili hiçbir şey bir sunucuya kaydedilmez. Yorum için yalnızca hesaplanmış haritalar gönderilir ve hiçbir şey saklanmaz.' }
 		],
 		vedic: [
-			{ q: 'Vedik harita Batı haritamdan nasıl farklı?', a: 'Yıldızlara bağlı sideral zodyağı kullanır; bu zodyak bugün Batı astrolojisinin tropikal zodyağından yaklaşık 24° geride. Bu yüzden birçok gezegen bir burç önceye düşer ve harita kare olarak çizilir.' },
+			{ q: 'Hangisi doğru?', a: 'İkisi de, ölçtükleri şey açısından. Batı zodyağı mevsimleri, Vedik zodyak yıldızları izler. Batı astrolojisi birincisini okur, Jyotish ise her zaman ikincisini okumuştur.' },
+			{ q: 'Doğum saatime ihtiyacım var mı?', a: 'Yükselen için evet: yaklaşık iki saatte bir değişir. Saat olmadan evler Ay’ın burcundan sayılır (Çandra lagna); bu, Yükselen olmadan bir haritayı okumanın klasik yoludur.' },
+			{ q: 'Neden Güneş’im kayıyor da Yükselen’im kaymıyor?', a: 'Her nokta yalnızca Batı burcunun ilk 24 derecesindeyse kayar. Noktaların farklı derecelerde durduğu için farklı yerlere düşebilir.' },
+			{ q: 'Bir şey saklanıyor mu?', a: 'Hayır. Haritan tarayıcında hesaplanır ve doğum bilgilerin tarayıcından hiç çıkmaz. Yorum için yalnızca hesaplanmış harita gönderilir ve hiçbir şey saklanmaz.' },
 			{ q: 'Hangi ayanamşa ve evler kullanılıyor?', a: 'Hindistan’da en çok kullanılan Lahiri ayanamşası ve klasik Jyotish’teki gibi tam burç evleri.' },
-			{ q: 'Dönemler (daşalar) nedir?', a: 'Vimşottari daşa sistemi hayatı, her biri bir gezegenin yönettiği dönemlere ayırır. Sayfa, şu an içinde bulunduğun dönemi, alt dönemini ve bu alt dönemin ne zaman bittiğini gösterir.' },
-			{ q: 'Doğum saatimi bilmiyorsam ne olur?', a: 'O zaman evler Ay’ın burcundan sayılır (Çandra lagna); bu, Yükselen olmadan bir haritayı okumanın klasik yoludur.' }
+			{ q: 'Dönemler (daşalar) nedir?', a: 'Vimşottari daşa sistemi hayatı, her biri bir gezegenin yönettiği dönemlere ayırır. Sayfa, şu an içinde bulunduğun dönemi, alt dönemini ve bu alt dönemin ne zaman bittiğini gösterir.' }
 		]
 	}
 };

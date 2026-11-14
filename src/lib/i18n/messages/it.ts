@@ -522,15 +522,15 @@ const it: Messages = {
 				]
 			},
 			vedic: {
-				title: 'Perché il tema vedico è *diverso*',
+				title: 'Perché i segni si *spostano*',
 				body: [
-					'Lo zodiaco occidentale parte dal punto in cui si trova il Sole all’equinozio di primavera, un punto che scivola indietro rispetto alle stelle di circa **un grado ogni 72 anni**. Lo zodiaco vedico resta legato alle stelle, quindi oggi i due sono a circa **24° di distanza** e molti pianeti si trovano un segno prima.',
-					'La Jyotish divide inoltre il cielo in **27 nakshatra**, dimore lunari che colorano ogni pianeta, e scandisce la vita con i **dasha**: periodi governati a turno dai pianeti, a partire dal nakshatra della Luna alla nascita.'
+					'Lo zodiaco occidentale parte dal punto in cui si trova il Sole all’equinozio di primavera. Quel punto scivola lentamente indietro rispetto alle stelle, di circa **un grado ogni 72 anni**. Lo zodiaco vedico resta legato alle stelle, quindi dopo duemila anni i due sono a circa **24° di distanza**.',
+					'Così un pianeta nei **primi 24° di un segno occidentale** cade nel segno precedente nel tema vedico. Un pianeta più avanti nel segno resta dov’è. Ecco perché alcuni dei tuoi segni si spostano e altri no, e perché si spostano sempre e solo di un segno indietro.'
 				],
 				facts: [
 					{ value: '24°', label: 'tra i due zodiaci oggi' },
-					{ value: '27', label: 'nakshatra, le dimore lunari' },
-					{ value: '120', label: 'anni in un ciclo completo di dasha' }
+					{ value: '1°', label: 'in più ogni 72 anni' },
+					{ value: '~80%', label: 'dei Soli cade un segno prima' }
 				]
 			}
 		},
@@ -548,10 +548,12 @@ const it: Messages = {
 			{ q: 'Viene salvato qualcosa?', a: 'No. I due temi vengono calcolati nel tuo browser, e nulla di nessuna delle due persone viene salvato su un server. Una lettura invia solo i temi calcolati, e non viene conservato nulla.' }
 		],
 		vedic: [
-			{ q: 'In cosa il tema vedico è diverso da quello occidentale?', a: 'Usa lo zodiaco siderale, legato alle stelle, che oggi si trova circa 24° indietro rispetto allo zodiaco tropicale dell’astrologia occidentale. Per questo molti pianeti cadono un segno prima, e il tema è disegnato come un quadrato.' },
+			{ q: 'Quale dei due è giusto?', a: 'Entrambi, per ciò che misurano. Lo zodiaco occidentale segue le stagioni, quello vedico segue le stelle. L’astrologia occidentale legge il primo, la Jyotish da sempre legge il secondo.' },
+			{ q: 'Serve l’ora di nascita?', a: 'Per l’Ascendente sì: cambia circa ogni due ore. Senza l’ora, le case si contano dal segno della Luna (Chandra lagna), il modo classico di leggere un tema senza ascendente.' },
+			{ q: 'Perché il mio Sole si sposta ma il mio Ascendente no?', a: 'Ogni punto si sposta solo se si trova nei primi 24° del suo segno occidentale. I tuoi punti sono a gradi diversi, quindi possono finire in modo diverso.' },
+			{ q: 'Viene salvato qualcosa?', a: 'No. Il tuo tema viene calcolato nel tuo browser e i tuoi dati di nascita non escono mai da lì. Una lettura invia solo il tema calcolato, e non viene conservato nulla.' },
 			{ q: 'Quale ayanamsa e quali case usa?', a: 'L’ayanamsa Lahiri, la più usata in India, e le case a segni interi, come nella Jyotish classica.' },
-			{ q: 'Cosa sono i periodi (dasha)?', a: 'Il sistema dei dasha Vimshottari divide la vita in periodi, ciascuno governato da un pianeta. La pagina mostra il periodo in cui ti trovi ora, il suo sottoperiodo e quando finisce quel sottoperiodo.' },
-			{ q: 'E se non conosco la mia ora di nascita?', a: 'Allora le case si contano dal segno della Luna (Chandra lagna), il modo classico di leggere un tema senza ascendente.' }
+			{ q: 'Cosa sono i periodi (dasha)?', a: 'Il sistema dei dasha Vimshottari divide la vita in periodi, ciascuno governato da un pianeta. La pagina mostra il periodo in cui ti trovi ora, il suo sottoperiodo e quando finisce quel sottoperiodo.' }
 		]
 	}
 };

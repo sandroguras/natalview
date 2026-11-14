@@ -522,15 +522,15 @@ const de: Messages = {
 				]
 			},
 			vedic: {
-				title: 'Warum das vedische Horoskop *anders* ist',
+				title: 'Warum Zeichen *wandern*',
 				body: [
-					'Der westliche Tierkreis beginnt dort, wo die Sonne zur Frühlings-Tagundnachtgleiche steht, ein Punkt, der sich gegenüber den Sternen etwa **alle 72 Jahre um ein Grad** zurückschiebt. Der vedische Tierkreis bleibt an die Sterne gebunden, deshalb liegen die beiden heute etwa **24° auseinander**, und viele Planeten stehen ein Zeichen früher.',
-					'Jyotish teilt den Himmel außerdem in **27 Nakshatras**, Mondstationen, die jedem Planeten eine eigene Färbung geben, und ordnet ein Leben nach **Dashas**: Perioden, die die Planeten nacheinander regieren, beginnend mit dem Nakshatra des Mondes bei der Geburt.'
+					'Der westliche Tierkreis beginnt dort, wo die Sonne zur Frühlings-Tagundnachtgleiche steht. Dieser Punkt rückt gegenüber den Sternen langsam zurück, etwa **ein Grad alle 72 Jahre**. Der vedische Tierkreis bleibt an die Sterne gebunden, deshalb liegen die beiden nach zweitausend Jahren etwa **24° auseinander**.',
+					'Ein Planet in den **ersten 24° eines westlichen Zeichens** fällt im vedischen Horoskop deshalb ins Zeichen davor. Ein Planet weiter hinten im Zeichen bleibt, wo er ist. Darum wandern manche deiner Zeichen und andere nicht, und darum immer nur ein Zeichen zurück.'
 				],
 				facts: [
-					{ value: '24°', label: 'zwischen den beiden Tierkreisen heute' },
-					{ value: '27', label: 'Nakshatras, die Mondstationen' },
-					{ value: '120', label: 'Jahre dauert ein voller Dasha-Zyklus' }
+					{ value: '24°', label: 'zwischen den Tierkreisen heute' },
+					{ value: '1°', label: 'mehr alle 72 Jahre' },
+					{ value: '~80%', label: 'aller Sonnen fallen ein Zeichen zurück' }
 				]
 			}
 		},
@@ -548,10 +548,12 @@ const de: Messages = {
 			{ q: 'Wird etwas gespeichert?', a: 'Nein. Beide Horoskope werden in deinem Browser berechnet, und über keine der beiden Personen wird etwas auf einem Server gespeichert. Für eine Deutung werden nur die berechneten Horoskope gesendet, und nichts wird aufbewahrt.' }
 		],
 		vedic: [
-			{ q: 'Wie unterscheidet sich das vedische Horoskop von meinem westlichen?', a: 'Es nutzt den siderischen Tierkreis, der sich an den Sternen ausrichtet und heute etwa 24° hinter dem tropischen Tierkreis der westlichen Astrologie liegt. Deshalb stehen viele Planeten ein Zeichen früher, und das Horoskop wird als Quadrat gezeichnet.' },
+			{ q: 'Welcher Tierkreis stimmt?', a: 'Beide, für das, was sie messen. Der westliche Tierkreis folgt den Jahreszeiten, der vedische den Sternen. Die westliche Astrologie liest den ersten, Jyotish hat schon immer den zweiten gelesen.' },
+			{ q: 'Brauche ich meine Geburtszeit?', a: 'Für den Aszendenten ja: Er wechselt etwa alle zwei Stunden. Ohne sie werden die Häuser vom Zeichen des Mondes aus gezählt (Chandra Lagna), die klassische Art, ein Horoskop ohne Aszendenten zu lesen.' },
+			{ q: 'Warum wandert meine Sonne, aber nicht mein Aszendent?', a: 'Jeder Punkt wandert nur, wenn er in den ersten 24° seines westlichen Zeichens steht. Deine Punkte stehen auf unterschiedlichen Graden, deshalb können sie unterschiedlich landen.' },
+			{ q: 'Wird etwas gespeichert?', a: 'Nein. Dein Horoskop wird in deinem Browser berechnet, und deine Geburtsdaten verlassen ihn nie. Für eine Deutung wird nur das berechnete Horoskop gesendet, und nichts wird aufbewahrt.' },
 			{ q: 'Welches Ayanamsa und welche Häuser verwendet es?', a: 'Das Lahiri-Ayanamsa, das in Indien am häufigsten verwendet wird, und Ganzzeichen-Häuser wie im klassischen Jyotish.' },
-			{ q: 'Was sind die Perioden (Dashas)?', a: 'Das Vimshottari-Dasha-System teilt ein Leben in Perioden, die jeweils von einem Planeten regiert werden. Die Seite zeigt die Periode, in der du gerade bist, ihre Unterperiode und wann diese Unterperiode endet.' },
-			{ q: 'Was, wenn ich meine Geburtszeit nicht kenne?', a: 'Dann werden die Häuser vom Zeichen des Mondes aus gezählt (Chandra Lagna), die klassische Art, ein Horoskop ohne Aszendenten zu lesen.' }
+			{ q: 'Was sind die Perioden (Dashas)?', a: 'Das Vimshottari-Dasha-System teilt ein Leben in Perioden, die jeweils von einem Planeten regiert werden. Die Seite zeigt die Periode, in der du gerade bist, ihre Unterperiode und wann diese Unterperiode endet.' }
 		]
 	}
 };

@@ -520,15 +520,15 @@ const es: Messages = {
 				]
 			},
 			vedic: {
-				title: 'Por qué la carta védica es *distinta*',
+				title: 'Por qué los signos se *mueven*',
 				body: [
-					'El zodiaco occidental empieza donde está el Sol en el equinoccio de primavera, un punto que retrocede respecto a las estrellas cerca de **un grado cada 72 años**. El zodiaco védico sigue ligado a las estrellas, así que hoy hay unos **24° de diferencia** entre los dos y muchos planetas quedan un signo antes.',
-					'El Jyotish divide además el cielo en **27 nakshatras**, mansiones lunares que tiñen a cada planeta, y marca los tiempos de una vida con los **dashas**: periodos regidos por los planetas por turnos, a partir del nakshatra de la Luna al nacer.'
+					'El zodiaco occidental empieza donde está el Sol en el equinoccio de primavera. Ese punto retrocede despacio respecto a las estrellas, cerca de **un grado cada 72 años**. El zodiaco védico sigue ligado a las estrellas, así que después de dos mil años hay unos **24° de diferencia** entre los dos.',
+					'Así, un planeta en los **primeros 24° de un signo occidental** cae en el signo anterior en la carta védica. Un planeta más avanzado en el signo se queda donde está. Por eso algunos de tus signos se mueven y otros no, y por eso solo se mueven un signo hacia atrás.'
 				],
 				facts: [
 					{ value: '24°', label: 'entre los dos zodiacos hoy' },
-					{ value: '27', label: 'nakshatras, las mansiones lunares' },
-					{ value: '120', label: 'años en un ciclo completo de dashas' }
+					{ value: '1°', label: 'más cada 72 años' },
+					{ value: '~80%', label: 'de los Soles retroceden un signo' }
 				]
 			}
 		},
@@ -546,10 +546,12 @@ const es: Messages = {
 			{ q: '¿Se guarda algo?', a: 'No. Las dos cartas se calculan en tu navegador, y no se guarda nada de ninguna de las dos personas en ningún servidor. Una lectura envía solo las cartas calculadas, y no se guarda nada.' }
 		],
 		vedic: [
-			{ q: '¿En qué se diferencia la carta védica de mi carta occidental?', a: 'Usa el zodiaco sideral, ligado a las estrellas, que hoy va unos 24° por detrás del zodiaco tropical de la astrología occidental. Por eso muchos planetas caen un signo antes, y la carta se dibuja como un cuadrado.' },
+			{ q: '¿Cuál de los dos es el correcto?', a: 'Los dos, para lo que miden. El zodiaco occidental sigue las estaciones; el védico, las estrellas. La astrología occidental lee el primero y el Jyotish siempre ha leído el segundo.' },
+			{ q: '¿Necesito mi hora de nacimiento?', a: 'Para el Ascendente, sí: cambia más o menos cada dos horas. Sin ella, las casas se cuentan desde el signo de la Luna (Chandra lagna), la forma clásica de leer una carta sin ascendente.' },
+			{ q: '¿Por qué mi Sol se mueve y mi Ascendente no?', a: 'Cada punto se mueve solo si está en los primeros 24° de su signo occidental. Tus puntos están en grados distintos, así que pueden caer de forma distinta.' },
+			{ q: '¿Se guarda algo?', a: 'No. Tu carta se calcula en tu navegador y tus datos de nacimiento nunca salen de él. Una lectura envía solo la carta calculada, y no se guarda nada.' },
 			{ q: '¿Qué ayanamsa y qué casas usa?', a: 'La ayanamsa Lahiri, la más usada en la India, y casas de signos enteros, como en el Jyotish clásico.' },
-			{ q: '¿Qué son los periodos (dashas)?', a: 'El sistema de dashas Vimshottari divide la vida en periodos, cada uno regido por un planeta. La página muestra el periodo en el que estás ahora, su subperiodo y cuándo termina ese subperiodo.' },
-			{ q: '¿Y si no sé mi hora de nacimiento?', a: 'Entonces las casas se cuentan desde el signo de la Luna (Chandra lagna), la forma clásica de leer una carta sin ascendente.' }
+			{ q: '¿Qué son los periodos (dashas)?', a: 'El sistema de dashas Vimshottari divide la vida en periodos, cada uno regido por un planeta. La página muestra el periodo en el que estás ahora, su subperiodo y cuándo termina ese subperiodo.' }
 		]
 	}
 };

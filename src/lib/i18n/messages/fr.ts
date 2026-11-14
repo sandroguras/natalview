@@ -537,15 +537,15 @@ const fr: Messages = {
 				]
 			},
 			vedic: {
-				title: 'Pourquoi le thème védique est *différent*',
+				title: 'Pourquoi les signes se *décalent*',
 				body: [
-					'Le zodiaque occidental commence là où se trouve le Soleil à l’équinoxe de printemps, un point qui recule par rapport aux étoiles d’environ **un degré tous les 72 ans**. Le zodiaque védique reste lié aux étoiles : aujourd’hui, **24° environ** séparent les deux, et beaucoup de planètes se trouvent un signe plus tôt.',
-					'Le Jyotish divise aussi le ciel en **27 nakshatras**, des demeures lunaires qui colorent chaque planète, et rythme une vie par les **dashas** : des périodes gouvernées tour à tour par les planètes, à partir du nakshatra de la Lune à la naissance.'
+					'Le zodiaque occidental commence là où se trouve le Soleil à l’équinoxe de printemps. Ce point recule lentement par rapport aux étoiles, d’environ **un degré tous les 72 ans**. Le zodiaque védique reste lié aux étoiles : après deux mille ans, **24° environ** séparent les deux.',
+					'Ainsi, une planète située dans les **24 premiers degrés d’un signe occidental** tombe dans le signe précédent dans le thème védique. Une planète plus avancée dans le signe reste où elle est. C’est pourquoi certains de vos signes se décalent et d’autres non, et pourquoi ils ne reculent jamais que d’un signe.'
 				],
 				facts: [
-					{ value: '24°', label: 'entre les deux zodiaques aujourd’hui' },
-					{ value: '27', label: 'nakshatras, les demeures lunaires' },
-					{ value: '120', label: 'ans dans un cycle complet de dashas' }
+					{ value: '24°', label: 'entre les zodiaques aujourd’hui' },
+					{ value: '1°', label: 'de plus tous les 72 ans' },
+					{ value: '~80%', label: 'des Soleils reculent d’un signe' }
 				]
 			}
 		},
@@ -563,10 +563,12 @@ const fr: Messages = {
 			{ q: 'Quelque chose est-il stocké ?', a: 'Non. Les deux thèmes sont calculés dans votre navigateur, et rien sur l’une ou l’autre personne n’est enregistré sur un serveur. Une lecture n’envoie que les thèmes calculés, et rien n’est conservé.' }
 		],
 		vedic: [
-			{ q: 'En quoi le thème védique diffère-t-il de mon thème occidental ?', a: 'Il utilise le zodiaque sidéral, lié aux étoiles, qui se trouve aujourd’hui environ 24° en arrière du zodiaque tropical de l’astrologie occidentale. Beaucoup de planètes tombent donc un signe plus tôt, et le thème est dessiné sous forme de carré.' },
+			{ q: 'Lequel est le bon ?', a: 'Les deux, pour ce qu’ils mesurent. Le zodiaque occidental suit les saisons, le védique suit les étoiles. L’astrologie occidentale lit le premier, le Jyotish a toujours lu le second.' },
+			{ q: 'Ai-je besoin de mon heure de naissance ?', a: 'Pour l’Ascendant, oui : il change environ toutes les deux heures. Sans elle, les maisons sont comptées depuis le signe de la Lune (Chandra lagna), la manière classique de lire un thème sans ascendant.' },
+			{ q: 'Pourquoi mon Soleil change-t-il de signe, mais pas mon Ascendant ?', a: 'Un point ne se décale que s’il se trouve dans les 24 premiers degrés de son signe occidental. Vos points sont à des degrés différents, ils peuvent donc tomber différemment.' },
+			{ q: 'Quelque chose est-il stocké ?', a: 'Non. Votre thème est calculé dans votre navigateur et vos données de naissance n’en sortent jamais. Une lecture n’envoie que le thème calculé, et rien n’est conservé.' },
 			{ q: 'Quel ayanamsa et quelles maisons sont utilisés ?', a: 'L’ayanamsa Lahiri, le plus utilisé en Inde, et les maisons en signes entiers, comme dans le Jyotish classique.' },
-			{ q: 'Que sont les périodes (dashas) ?', a: 'Le système des dashas Vimshottari divise une vie en périodes, chacune gouvernée par une planète. La page montre la période dans laquelle vous êtes, sa sous-période et la date où cette sous-période se termine.' },
-			{ q: 'Et si je ne connais pas mon heure de naissance ?', a: 'Les maisons sont alors comptées depuis le signe de la Lune (Chandra lagna), la manière classique de lire un thème sans ascendant.' }
+			{ q: 'Que sont les périodes (dashas) ?', a: 'Le système des dashas Vimshottari divise une vie en périodes, chacune gouvernée par une planète. La page montre la période dans laquelle vous êtes, sa sous-période et la date où cette sous-période se termine.' }
 		]
 	}
 };

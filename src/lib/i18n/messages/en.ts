@@ -556,15 +556,15 @@ const en = {
 				]
 			},
 			vedic: {
-				title: 'Why the Vedic chart *differs*',
+				title: 'Why signs *move*',
 				body: [
-					'The Western zodiac starts where the Sun is at the spring equinox, a point that slides back against the stars about **one degree every 72 years**. The Vedic zodiac stays tied to the stars, so today the two are about **24° apart** and many planets sit one sign earlier.',
-					'Jyotish also divides the sky into **27 nakshatras**, lunar mansions that colour each planet, and times a life by **dashas**: periods ruled by the planets in turn, starting from the Moon’s nakshatra at birth.'
+					'The Western zodiac starts where the Sun is at the spring equinox. That point slides slowly back against the stars, about **one degree every 72 years**. The Vedic zodiac stays tied to the stars, so after two thousand years the two are about **24° apart**.',
+					'So a planet in the **first 24° of a Western sign** falls into the sign before it in the Vedic chart. A planet later in the sign stays where it is. That is why some of your signs move and some don’t, and why they only ever move one sign back.'
 				],
 				facts: [
-					{ value: '24°', label: 'between the two zodiacs today' },
-					{ value: '27', label: 'nakshatras, the lunar mansions' },
-					{ value: '120', label: 'years in one full dasha cycle' }
+					{ value: '24°', label: 'between the zodiacs today' },
+					{ value: '1°', label: 'more every 72 years' },
+					{ value: '~80%', label: 'of Suns fall one sign back' }
 				]
 			}
 		},
@@ -582,10 +582,12 @@ const en = {
 			{ q: 'Is anything stored?', a: 'No. Both charts are calculated in your browser, and nothing about either person is saved on a server. A reading sends only the computed charts, and nothing is kept.' }
 		],
 		vedic: [
-			{ q: 'How is the Vedic chart different from my Western one?', a: 'It uses the sidereal zodiac, tied to the stars, which today sits about 24° behind the tropical zodiac of Western astrology. So many planets fall one sign earlier, and the chart is drawn as a square.' },
+			{ q: 'Which one is right?', a: 'Both, for what they measure. The Western zodiac follows the seasons, the Vedic one follows the stars. Western astrology reads the first, Jyotish has always read the second.' },
+			{ q: 'Do I need my birth time?', a: 'For the rising sign, yes: it changes about every two hours. Without it, the houses are counted from the Moon’s sign (Chandra lagna), the classical way to read a chart without a rising sign.' },
+			{ q: 'Why does my Sun move but not my rising?', a: 'Each point moves only if it sits in the first 24° of its Western sign. Your points sit at different degrees, so they can land differently.' },
+			{ q: 'Is anything stored?', a: 'No. Your chart is calculated in your browser and your birth details never leave it. A reading sends only the computed chart, and nothing is kept.' },
 			{ q: 'Which ayanamsa and houses does it use?', a: 'The Lahiri ayanamsa, the one most used in India, and whole-sign houses, as in classical Jyotish.' },
-			{ q: 'What are the periods (dashas)?', a: 'The Vimshottari dasha system divides a life into periods, each ruled by a planet. The page shows the period you are in now, its sub-period and when that sub-period ends.' },
-			{ q: 'What if I don’t know my birth time?', a: 'Then the houses are counted from the Moon’s sign (Chandra lagna), the classical way to read a chart without a rising sign.' }
+			{ q: 'What are the periods (dashas)?', a: 'The Vimshottari dasha system divides a life into periods, each ruled by a planet. The page shows the period you are in now, its sub-period and when that sub-period ends.' }
 		]
 	}
 };

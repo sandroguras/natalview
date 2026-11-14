@@ -520,15 +520,15 @@ const pl: Messages = {
 				]
 			},
 			vedic: {
-				title: 'Dlaczego horoskop wedyjski *jest inny*',
+				title: 'Dlaczego znaki się *przesuwają*',
 				body: [
-					'Zodiak zachodni zaczyna się tam, gdzie Słońce stoi w równonoc wiosenną, a ten punkt przesuwa się wstecz względem gwiazd o mniej więcej **jeden stopień na 72 lata**. Zodiak wedyjski pozostaje związany z gwiazdami, więc dziś oba dzieli około **24°**, a wiele planet wypada o jeden znak wcześniej.',
-					'Jyotish dzieli też niebo na **27 nakszatr**, stacji księżycowych, które nadają barwę każdej planecie, i odmierza życie **daszami**: okresami, którymi po kolei rządzą planety, licząc od nakszatry Księżyca w chwili narodzin.'
+					'Zodiak zachodni zaczyna się tam, gdzie Słońce stoi w równonoc wiosenną. Ten punkt powoli przesuwa się wstecz względem gwiazd, o mniej więcej **jeden stopień na 72 lata**. Zodiak wedyjski pozostaje związany z gwiazdami, więc po dwóch tysiącach lat oba dzieli około **24°**.',
+					'Dlatego planeta w **pierwszych 24° znaku zachodniego** trafia w horoskopie wedyjskim do poprzedniego znaku. Planeta dalej w znaku zostaje na miejscu. Właśnie dlatego niektóre twoje znaki się przesuwają, a inne nie, i dlatego zawsze tylko o jeden znak wstecz.'
 				],
 				facts: [
-					{ value: '24°', label: 'między dwoma zodiakami dziś' },
-					{ value: '27', label: 'nakszatr, czyli stacji księżycowych' },
-					{ value: '120', label: 'lat trwa pełny cykl dasz' }
+					{ value: '24°', label: 'między zodiakami dziś' },
+					{ value: '1°', label: 'więcej co 72 lata' },
+					{ value: '~80%', label: 'znaków Słońca cofa się o jeden' }
 				]
 			}
 		},
@@ -546,10 +546,12 @@ const pl: Messages = {
 			{ q: 'Czy coś jest zapisywane?', a: 'Nie. Oba horoskopy są obliczane w twojej przeglądarce i nic o żadnej z tych osób nie jest zapisywane na serwerze. Do odczytu wysyłane są tylko obliczone horoskopy i nic nie zostaje zapisane.' }
 		],
 		vedic: [
-			{ q: 'Czym horoskop wedyjski różni się od mojego zachodniego?', a: 'Używa zodiaku syderycznego, związanego z gwiazdami, który dziś jest przesunięty o około 24° wstecz względem zodiaku tropikalnego astrologii zachodniej. Dlatego wiele planet wypada o jeden znak wcześniej, a horoskop rysuje się jako kwadrat.' },
+			{ q: 'Który jest właściwy?', a: 'Oba, każdy w tym, co mierzy. Zodiak zachodni podąża za porami roku, wedyjski za gwiazdami. Astrologia zachodnia czyta pierwszy, a Jyotish od zawsze czyta drugi.' },
+			{ q: 'Czy potrzebuję godziny urodzenia?', a: 'Do ascendentu tak: zmienia się mniej więcej co dwie godziny. Bez niej domy liczy się od znaku Księżyca (Chandra lagna), co jest klasycznym sposobem czytania horoskopu bez ascendentu.' },
+			{ q: 'Dlaczego moje Słońce się przesuwa, a ascendent nie?', a: 'Każdy punkt przesuwa się tylko wtedy, gdy leży w pierwszych 24° swojego znaku zachodniego. Twoje punkty leżą na różnych stopniach, więc mogą trafić w różne miejsca.' },
+			{ q: 'Czy coś jest zapisywane?', a: 'Nie. Horoskop jest obliczany w twojej przeglądarce, a dane urodzenia nigdy jej nie opuszczają. Do odczytu wysyłany jest tylko obliczony horoskop i nic nie zostaje zapisane.' },
 			{ q: 'Jaka ajanamsa i jakie domy są tu używane?', a: 'Ajanamsa Lahiri, najczęściej używana w Indiach, i domy całych znaków, jak w klasycznym Jyotish.' },
-			{ q: 'Czym są okresy (dasze)?', a: 'System dasz Vimshottari dzieli życie na okresy, a każdym rządzi jedna planeta. Strona pokazuje twój obecny okres, jego podokres i to, kiedy ten podokres się kończy.' },
-			{ q: 'A jeśli nie znam godziny urodzenia?', a: 'Wtedy domy liczy się od znaku Księżyca (Chandra lagna), co jest klasycznym sposobem czytania horoskopu bez ascendentu.' }
+			{ q: 'Czym są okresy (dasze)?', a: 'System dasz Vimshottari dzieli życie na okresy, a każdym rządzi jedna planeta. Strona pokazuje twój obecny okres, jego podokres i to, kiedy ten podokres się kończy.' }
 		]
 	}
 };
