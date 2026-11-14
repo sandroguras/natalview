@@ -9,10 +9,13 @@ instructions for Claude sessions on top of it.
   **QA pass with a separate agent** before handing it back: a fresh agent that did not write the code, briefed on what
   changed and how to reach it, that tests it at phone (iPhone 13 emulation) and desktop widths in light and dark and
   reports problems with evidence. It reports only; you decide on and make the fixes.
-- Tell the owner what the QA pass found and what you fixed, then deploy the preview.
+- Tell the owner what the QA pass found and what you fixed, then give them the preview link.
 
-## Previews
+## Previews and releases
 
-- Deploy branch previews from a plain copy of the branch, without git details, as the README's "Workflow and deploy"
-  section shows. Deployed from inside the repo, Vercel blocks previews whose commits are authored by Claude.
-- Give the owner the preview link after each round of changes.
+- Push the branch: Vercel builds its preview by itself and posts the link on the pull request (or find it with the
+  Vercel API, `api.vercel.com`, by the branch name). Give the owner that link after each round of changes.
+- Going live is a merge into `main`, only when the owner asks. Vercel deploys `main` by itself; check the production
+  deployment reaches Ready before saying it's live.
+- Don't deploy with the Vercel CLI, from plain copies or under another author: if Vercel blocks a deployment, tell the
+  owner what its message says.

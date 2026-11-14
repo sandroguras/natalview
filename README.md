@@ -107,13 +107,9 @@ Where things live in `src/lib/`:
 ## Workflow and deploy
 
 - Every change goes on its own branch with a pull request into `main`.
-- A test version of a branch: a preview link, never production. Deploy the branch's files **without git details**, from a plain copy:
-  ```bash
-  rm -rf /tmp/preview && mkdir /tmp/preview && git archive HEAD | tar -x -C /tmp/preview
-  cd /tmp/preview && VERCEL_ORG_ID=team_2tmOGSwufGPKAEUnsBDcGHBK VERCEL_PROJECT_ID=prj_MyFqxYSmNp11ZrpsnYYPQ60DFdHu npx --yes vercel@56.3.2 deploy --yes
-  ```
-  Deployed from inside the repo, Vercel checks each commit's author and blocks a preview whose author isn't on the team (commits made by Claude), so previews have always gone up from a plain copy. On your own computer `vercel deploy --scope sandroguras` from a checkout works too. In a Claude cloud session the Vercel token is a saved network secret for api.vercel.com: pass `--token proxyinjected` (any value without a dash) and the proxy puts in the real one.
-- A push to `main` runs the tests and deploys production through GitHub Actions (`.github/workflows/deploy.yml`). Don't run `vercel deploy --prod` by hand.
+- Deploys are Vercel's own: the `project-webway` project is connected to this repository. Every pushed branch gets a preview link (Vercel posts it on the pull request), and every push to `main` goes live on natalview.com. Nothing to run by hand.
+- GitHub Actions only runs the tests and the type check (`.github/workflows/test.yml`), on pull requests and on `main`.
+- Vercel deploys a commit only when its author email belongs to the GitHub account linked to the Vercel login (`sandroguras`).
 
 ## Docs
 
