@@ -877,6 +877,8 @@
 	.sec { display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid var(--line); padding-top: 0.75rem; margin-bottom: 0.875rem; gap: 0.75rem; flex-wrap: wrap; }
 	.sec h2 { font: 400 1.625rem/1 var(--serif); margin: 0; }
 	.sec span { font: 400 0.75rem var(--mono); color: var(--dim); }
+	/* Hidden while typing: on a phone it would sit on the field just above the keyboard. */
+	:global(body:has(input:focus)) .to-table { display: none; }
 	.to-table { position: fixed; left: 50%; bottom: 1.375rem; z-index: 30; transform: translateX(-50%); display: flex; background: none; border: 0; padding: 0; color: var(--metal); animation: arrive 0.6s ease both; }
 	.to-table:hover { transform: translateX(-50%) translateY(-2px); }
 	/* The circle itself pulses: a soft glow that breathes with it, so nothing drifts apart. */

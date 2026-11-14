@@ -9,24 +9,22 @@
 export function focusField(el: HTMLInputElement | null): void {
 	if (!el) return;
 	el.focus();
-	if (!matchMedia('(pointer: coarse)').matches) {
-		el.select();
-		return;
-	}
-	const end = el.value.length;
-	el.setSelectionRange(end, end);
+	if (matchMedia('(pointer: coarse)').matches) {
+		const end = el.value.length;
+		el.setSelectionRange(end, end);
+	} else el.select();
 	reveal(el);
-	// Again once the keyboard is up: on its resize, or after its slide if the browser sends none.
+	// The keyboard can open late or in steps (the suggestion bar comes after it): for a moment after the focus, each
+	// change of the visible area brings the field back into view, once the changes pause.
 	const vv = window.visualViewport;
-	let done = false;
-	const again = () => {
-		if (done) return;
-		done = true;
-		vv?.removeEventListener('resize', again);
-		if (document.activeElement === el) reveal(el);
+	if (!vv) return;
+	let pause = 0;
+	const onResize = () => {
+		clearTimeout(pause);
+		pause = window.setTimeout(() => document.activeElement === el && reveal(el), 80);
 	};
-	vv?.addEventListener('resize', again);
-	setTimeout(again, 450);
+	vv.addEventListener('resize', onResize);
+	setTimeout(() => vv.removeEventListener('resize', onResize), 1500);
 }
 
 /** Scrolls so the field sits in the upper part of the visible area, if it is outside or near the bottom of it. */
