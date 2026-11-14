@@ -11,8 +11,12 @@ export interface WheelView {
 	size: number;
 }
 export const PLAIN_VIEW: WheelView = { x: 0, size: 1000 };
-/** With the sky ring the wheel shows more room around it (the natal wheel draws smaller). */
-export const SKY_VIEW: WheelView = { x: -104, size: 1208 };
+/**
+ * With the sky ring the wheel shows more room around it (the natal wheel draws smaller). The room left outside the
+ * ring's outer edge (592) is the same share of the picture as outside the plain wheel's rim (6 of 1000), so the
+ * switch under the wheel sits the same distance below it either way: (99 − 92) / 1198 ≈ 6 / 1000.
+ */
+export const SKY_VIEW: WheelView = { x: -99, size: 1198 };
 const viewBox = (v: WheelView) => `${v.x} ${v.x} ${v.size} ${v.size}`;
 export const SKY_VIEWBOX = viewBox(SKY_VIEW);
 export const PLAIN_VIEWBOX = viewBox(PLAIN_VIEW);

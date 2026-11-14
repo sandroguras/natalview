@@ -1,6 +1,13 @@
 import { readIncognito, writeIncognito } from './incognito';
 
-const store = () => (typeof localStorage === 'undefined' ? undefined : localStorage);
+/** The browser's storage, or undefined where it is missing or blocked (with site data blocked, reading it throws). */
+const store = () => {
+	try {
+		return typeof localStorage === 'undefined' ? undefined : localStorage;
+	} catch {
+		return undefined;
+	}
+};
 
 let on = $state(readIncognito(store()));
 

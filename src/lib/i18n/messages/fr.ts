@@ -353,6 +353,35 @@ const fr: Messages = {
 		unknownTime: (who: string) =>
 			`L’heure de naissance de ${who} est inconnue : ignorez les maisons, l’Ascendant et le MC de ${who}, et considérez la Lune de ${who} comme approximative.`
 	},
+	people: {
+		title: 'Mes proches',
+		header: 'Proches',
+		edit: 'Modifier',
+		done: 'Terminé',
+		close: 'Fermer',
+		save: 'Ajouter à Mes proches',
+		saveAs: 'Enregistrer sous',
+		defaultMe: 'Moi',
+		thisIsMe: 'C’est moi',
+		notMe: 'Ce n’est pas moi',
+		meTag: 'moi',
+		local: 'Enregistré uniquement dans ce navigateur. Rien n’est envoyé à un serveur.',
+		cancel: 'Annuler',
+		saveButton: 'Enregistrer',
+		savedAs: (name: string) => `Enregistré sous ${name}`,
+		getReading: (name: string) => `Obtenir la lecture pour ${name}`,
+		openReading: (name: string) => `Ouvrir la lecture pour ${name}`,
+		rename: 'Renommer',
+		forget: 'Oublier',
+		forgetAsk: (name: string) => `Oublier ${name} ?`,
+		forgetAll: 'Tout oublier',
+		forgetAllAsk: 'Oublier toutes les personnes enregistrées dans ce navigateur ?',
+		storage: 'Ces personnes sont enregistrées uniquement dans ce navigateur, sur cet appareil. Effacer les données du site dans le navigateur les supprime aussi.',
+		failed: 'Ce navigateur n’a pas autorisé l’enregistrement. Les fenêtres privées le bloquent souvent.',
+		orSomeoneNew: 'ou une nouvelle personne',
+		newChart: 'Nouveau thème',
+		timeUnknown: 'heure inconnue'
+	},
 	/** The Vedic (Jyotish) chart page at /vedic. */
 	vedic: {
 		head: {

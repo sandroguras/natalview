@@ -1,0 +1,114 @@
+<script lang="ts">
+	import { flushSync } from 'svelte';
+	import { track } from '$lib/analytics';
+	import type { Chart } from '$lib/astro/types';
+	import type { BirthFormValue } from '$lib/form/types';
+	import { i18n } from '$lib/i18n/locale.svelte';
+	import { people } from './store.svelte';
+
+	/**
+	 * "Save to My people" under Download and Share. It opens in place for a name and "This is me", then reads
+	 * "Saved as Anna · Rename". Only in this browser: the list is in localStorage and never sent anywhere.
+	 */
+	let { chart, form }: { chart: Chart; form: BirthFormValue } = $props();
+	const m = $derived(i18n.m.people);
+	const saved = $derived(people.find(form));
+	let open = $state(false);
+	let name = $state('');
+	let me = $state(false);
+	let input = $state<HTMLInputElement | null>(null);
+	let box = $state<HTMLElement | null>(null);
+	/** The browser refused this save (blocked storage, a private window). */
+	let failed = $state(false);
+	const id = $props.id();
+
+	function start() {
+		name = saved?.name ?? (people.list.length === 0 ? m.defaultMe : '');
+		me = saved?.me ?? people.list.length === 0;
+		failed = false;
+		// Drawn and focused inside the tap itself: iOS opens the keyboard only for a focus the tap made.
+		flushSync(() => (open = true));
+		input?.focus();
+		input?.select();
+	}
+	/** Closed again: focus goes to what took the field's place (Rename, or the Save button), not to the page. */
+	function close() {
+		flushSync(() => (open = false));
+		box?.querySelector<HTMLElement>('button')?.focus();
+	}
+	function save() {
+		const n = name.trim();
+		if (!n) return input?.focus();
+		const sign = (pid: 'sun' | 'moon' | 'asc') => chart.points.find((p) => p.id === pid)?.sign ?? 0;
+		const signs = { sun: sign('sun'), moon: sign('moon'), asc: chart.input.timeKnown ? sign('asc') : null };
+		const wasSaved = !!saved;
+		if (!people.add({ name: n, me, form: JSON.parse(JSON.stringify(form)), signs })) {
+			failed = true;
+			return;
+		}
+		if (!wasSaved) track('person_save', { me: String(me), count: String(people.list.length) });
+		close();
+	}
+	function key(e: KeyboardEvent) {
+		// Enter that confirms a Japanese or Chinese conversion (IME) is not "save".
+		if (e.isComposing || e.keyCode === 229) return;
+		if (e.key === 'Enter') {
+			e.preventDefault();
+			save();
+		} else if (e.key === 'Escape') close();
+	}
+</script>
+
+<div bind:this={box}>
+{#if open}
+	<!-- No <form>, and no "name" in the field's id or name: iOS reads both as a contact form and offers the visitor's
+	     own contact card (it ignores autocomplete="off"). The data- attributes keep password managers out. -->
+	<div class="ask" role="group" aria-labelledby="{id}-title">
+		<label class="label" id="{id}-title" for="{id}-label">{m.saveAs}</label>
+		<input id="{id}-label" type="text" bind:this={input} bind:value={name} onkeydown={key} maxlength="40" autocomplete="off" autocapitalize="words" spellcheck="false" data-1p-ignore data-lpignore="true" data-form-type="other" enterkeyhint="done" />
+		<label class="check"><input type="checkbox" bind:checked={me} /> {m.thisIsMe}</label>
+		<p class="local">{m.local}</p>
+		{#if failed}<p class="failed" role="alert">{m.failed}</p>{/if}
+		<div class="two">
+			<button type="button" class="ghost" onclick={close}>{m.cancel}</button>
+			<button type="button" class="solid" onclick={save}>{m.saveButton}</button>
+		</div>
+	</div>
+{:else if saved}
+	<p class="done">
+		<span>✓ {m.savedAs(saved.name)}</span>
+		<button type="button" onclick={start}>{m.rename}</button>
+	</p>
+{:else}
+	<button type="button" class="save" onclick={start}>
+		<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5h10v15l-5-3.6-5 3.6z" /></svg>
+		{m.save}
+	</button>
+{/if}
+</div>
+
+<style>
+	.save { width: 100%; margin-top: 0.75rem; padding: 0.75rem; display: flex; align-items: center; justify-content: center; gap: 0.5rem; background: transparent; border: 1px solid var(--line); color: var(--ink); }
+	.save:hover { border-color: var(--metal); }
+	.save svg { width: 1.125rem; height: 1.125rem; fill: none; stroke: var(--metal); stroke-width: 1.5; stroke-linejoin: round; }
+	.ask { margin-top: 0.75rem; padding: 0.875rem; border: 1px solid var(--metal); border-radius: 0.375rem; background: color-mix(in srgb, var(--bg) 50%, transparent); }
+	.label { display: block; font: 600 0.6875rem var(--sans); letter-spacing: 0.1em; text-transform: uppercase; color: var(--dim); margin-bottom: 0.25rem; }
+	.ask input:not([type='checkbox']) { width: 100%; padding: 0.5rem 0; border: 0; border-bottom: 1px solid var(--metal2); background: none; color: var(--ink); font: 400 1rem var(--sans); outline: none; }
+	.ask input:not([type='checkbox']):focus { border-bottom-color: var(--metal); }
+	.check { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.75rem; font-size: 0.875rem; }
+	.check input { accent-color: var(--metal); width: 1rem; height: 1rem; }
+	.local { margin: 0.5rem 0 0; font-size: 0.75rem; color: var(--faint); }
+	.two { display: grid; grid-template-columns: 1fr 1.4fr; gap: 0.5rem; margin-top: 0.75rem; }
+	.ghost { padding: 0.625rem; background: transparent; border: 1px solid var(--line); color: var(--ink); }
+	.solid { padding: 0.625rem; background: var(--metal); border: 1px solid var(--metal); color: var(--btn-ink); }
+	.done { margin: 0.75rem 0 0; padding: 0.625rem 0.75rem; display: flex; justify-content: center; align-items: center; gap: 0.5rem; border: 1px solid color-mix(in srgb, var(--metal2) 60%, transparent); border-radius: 0.1875rem; font-size: 0.875rem; color: var(--dim); flex-wrap: wrap; }
+	.done span { color: var(--ink); }
+	.done button { background: none; border: 0; padding: 0; color: var(--dim); font: 400 0.875rem var(--sans); text-decoration: underline dotted; text-underline-offset: 0.1875rem; }
+	.done button:hover { color: var(--metal); transform: none; }
+	.failed { margin: 0.5rem 0 0; font-size: 0.75rem; color: var(--hard); }
+	@media (pointer: coarse) {
+		.save, .ghost, .solid { min-height: 3rem; }
+		.done { min-height: 3rem; }
+		.done button { min-height: 2.75rem; }
+	}
+</style>

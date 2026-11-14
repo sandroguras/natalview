@@ -27,7 +27,9 @@ export const ANALYTICS_EVENTS = [
 	'vedic_style',
 	'sky_on',
 	'sky_move',
-	'sky_pick'
+	'sky_pick',
+	'person_save',
+	'person_open'
 ] as const;
 export type AnalyticsEvent = (typeof ANALYTICS_EVENTS)[number];
 

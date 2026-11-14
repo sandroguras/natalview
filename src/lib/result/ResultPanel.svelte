@@ -12,12 +12,16 @@
 	import DeepReadingModal from './DeepReadingModal.svelte';
 	import ResultActions from './ResultActions.svelte';
 	import AddPairButton from './AddPairButton.svelte';
+	import SavePerson from '$lib/people/SavePerson.svelte';
+	import type { BirthFormValue } from '$lib/form/types';
 	import YourSky from '$lib/transits/YourSky.svelte';
 	import { useSky } from '$lib/transits/context';
 
 	let {
-		chart, meta, share, mismatch, onedit, onexpand, onnew, onsettle, onpair, still = false, shared = false, topic = $bindable()
+		chart, meta, share, mismatch, onedit, onexpand, onnew, onsettle, onpair, form, still = false, shared = false, topic = $bindable()
 	}: {
+		/** The birth details on screen, for "Save to My people". */
+		form?: BirthFormValue;
 		chart: Chart; meta: ExportMeta; share: ShareState; mismatch: boolean; onedit: () => void;
 		/** The reading focus, shared with the action block under the chart data. */
 		topic: ReadingTopic;
@@ -70,6 +74,7 @@
 	{/if}
 
 	<ResultActions {chart} {meta} {share} bind:topic place="top" {onexpand} {onsettle} />
+	{#if form}<SavePerson {chart} {form} />{/if}
 	{#if onpair}<AddPairButton onclick={onpair} />{/if}
 	<button class="deep" onclick={() => { deepOpen = true; track('click_deep_reading'); }}>
 		<span>{msg.buttons.deep}</span><em>$3</em>

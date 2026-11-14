@@ -342,6 +342,35 @@ const de: Messages = {
 		unknownTime: (who: string) =>
 			`Die Geburtszeit von ${who} ist unbekannt: Lass Häuser, Aszendent und MC von ${who} außer Acht und betrachte die Mondposition von ${who} nur als ungefähr.`
 	},
+	people: {
+		title: 'Meine Leute',
+		header: 'Leute',
+		edit: 'Ändern',
+		done: 'Fertig',
+		close: 'Schließen',
+		save: 'In „Meine Leute“ speichern',
+		saveAs: 'Speichern als',
+		defaultMe: 'Ich',
+		thisIsMe: 'Das bin ich',
+		notMe: 'Nicht ich',
+		meTag: 'ich',
+		local: 'Nur in diesem Browser gespeichert. Nichts geht an einen Server.',
+		cancel: 'Abbrechen',
+		saveButton: 'Speichern',
+		savedAs: (name: string) => `Als ${name} gespeichert`,
+		getReading: (name: string) => `Deutung für ${name} erhalten`,
+		openReading: (name: string) => `Deutung für ${name} öffnen`,
+		rename: 'Umbenennen',
+		forget: 'Vergessen',
+		forgetAsk: (name: string) => `${name} vergessen?`,
+		forgetAll: 'Alle vergessen',
+		forgetAllAsk: 'Alle in diesem Browser gespeicherten Personen vergessen?',
+		storage: 'Nur in diesem Browser auf diesem Gerät gespeichert. Wenn du die Websitedaten des Browsers löschst, sind sie auch weg.',
+		failed: 'Dieser Browser hat das Speichern nicht erlaubt. Private Fenster blockieren das oft.',
+		orSomeoneNew: 'oder jemand Neues',
+		newChart: 'Neues Horoskop',
+		timeUnknown: 'Zeit unbekannt'
+	},
 	/** The Vedic (Jyotish) chart page at /vedic. */
 	vedic: {
 		head: {

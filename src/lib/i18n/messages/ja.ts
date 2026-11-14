@@ -324,6 +324,35 @@ const ja: Messages = {
 		unknownTime: (who: string) =>
 			`${who} の出生時刻は不明です。${who} のハウス、アセンダント、MCは無視し、${who} の月は概算として扱ってください。`
 	},
+	people: {
+		title: '保存した人',
+		header: '保存した人',
+		edit: '編集',
+		done: '完了',
+		close: '閉じる',
+		save: '保存した人に追加',
+		saveAs: '保存する名前',
+		defaultMe: '自分',
+		thisIsMe: 'これは自分',
+		notMe: '自分ではない',
+		meTag: '自分',
+		local: 'このブラウザにだけ保存されます。サーバーには何も送られません。',
+		cancel: 'キャンセル',
+		saveButton: '保存',
+		savedAs: (name: string) => `「${name}」として保存しました`,
+		getReading: (name: string) => `${name}さんのリーディングを受け取る`,
+		openReading: (name: string) => `${name}さんのリーディングを開く`,
+		rename: '名前を変更',
+		forget: '削除',
+		forgetAsk: (name: string) => `「${name}」を削除しますか？`,
+		forgetAll: 'すべて削除',
+		forgetAllAsk: 'このブラウザに保存したすべての人を削除しますか？',
+		storage: 'この端末のこのブラウザにだけ保存されます。ブラウザのサイトデータを消去すると、これも消えます。',
+		failed: 'このブラウザでは保存できませんでした。プライベートウィンドウではよくブロックされます。',
+		orSomeoneNew: 'または新しい人',
+		newChart: '新しいホロスコープ',
+		timeUnknown: '時刻不明'
+	},
 	/** The Vedic (Jyotish) chart page at /vedic. */
 	vedic: {
 		head: {

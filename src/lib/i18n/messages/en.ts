@@ -174,8 +174,8 @@ const en = {
 	reading: {
 		get: 'Get my reading',
 		open: 'Open my reading',
-		getPair: 'Get our compatibility reading',
-		openPair: 'Open our reading',
+		getPair: 'Get compatibility reading',
+		openPair: 'Open compatibility reading',
 		sub: (topic: string) => `written here, just for you: ${topic}`,
 		privacy: 'Your chart (planet positions, never your name) is sent to Anthropic’s Claude to write the reading. It isn’t used for training, and we don’t keep your chart or your reading.',
 		title: (topic: string) => `Your reading · ${topic}`,
@@ -337,6 +337,40 @@ const en = {
 		],
 		unknownTime: (who: string) =>
 			`${who}'s birth time is unknown: ignore ${who}'s houses, Ascendant and MC, and treat ${who}'s Moon as approximate.`
+	},
+	/** "My people": charts saved in this browser only. */
+	people: {
+		title: 'My people',
+		/** The header button (layout B), with the count after it. */
+		header: 'People',
+		edit: 'Edit',
+		done: 'Done',
+		close: 'Close',
+		save: 'Save to My people',
+		saveAs: 'Save as',
+		/** The name suggested for the first chart saved. */
+		defaultMe: 'Me',
+		thisIsMe: 'This is me',
+		notMe: 'Not me',
+		meTag: 'me',
+		local: 'Saved only in this browser. Nothing goes to a server.',
+		cancel: 'Cancel',
+		saveButton: 'Save',
+		savedAs: (name: string) => `Saved as ${name}`,
+		/** The reading button on a saved person's chart (not on your own). */
+		getReading: (name: string) => `Get ${name}’s reading`,
+		openReading: (name: string) => `Open ${name}’s reading`,
+		rename: 'Rename',
+		forget: 'Forget',
+		forgetAsk: (name: string) => `Forget ${name}?`,
+		forgetAll: 'Forget everyone',
+		forgetAllAsk: 'Forget everyone saved in this browser?',
+		storage: 'Saved only in this browser on this device. Clearing the browser’s site data removes them too.',
+		failed: 'This browser didn’t allow saving. Private windows often block it.',
+		orSomeoneNew: 'or someone new',
+		newChart: 'New chart',
+		/** A person's line when the birth time is unknown. */
+		timeUnknown: 'time unknown'
 	},
 	/** The Vedic (Jyotish) chart page at /vedic. */
 	vedic: {

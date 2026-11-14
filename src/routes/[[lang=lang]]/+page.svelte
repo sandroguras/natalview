@@ -52,6 +52,10 @@
 	import PairPanel from '$lib/result/PairPanel.svelte';
 	import PairTabs from '$lib/table/PairTabs.svelte';
 	import PairSwitch from '$lib/wheel/PairSwitch.svelte';
+	import { people } from '$lib/people/store.svelte';
+	import type { Person } from '$lib/people/people';
+	import PeopleChips from '$lib/people/PeopleChips.svelte';
+	import PeopleSheet from '$lib/people/PeopleSheet.svelte';
 
 	const msg = $derived(i18n.m);
 
@@ -207,6 +211,7 @@
 	}
 
 	onMount(() => {
+		people.load();
 		reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 		if (reduced) swap = { duration: 0, easing: cubicInOut };
 		initEphemeris().then(() => (engineReady = true), () => (engineError = msg.errors.engine));
@@ -442,8 +447,59 @@
 		} catch {}
 	}
 
+	// My people: saved charts, in this browser only.
+	const clone = (f: BirthFormValue): BirthFormValue => JSON.parse(JSON.stringify(f));
+	const hasPeople = $derived(people.list.length > 0);
+	// The saved person whose chart is on screen, if any: the reading button says their name.
+	$effect(() => {
+		people.current = showResult && chart && view === 'single' ? people.find(form) : null;
+	});
+	/** A saved person's chart, built as the visitor's own. */
+	function openPerson(p: Person) {
+		form = clone(p.form);
+		homeTab = 'single';
+		pairStep = 1;
+		track('person_open');
+		void cast();
+	}
+	/** "New chart" from the people sheet: the empty form. */
+	function newChart() {
+		if (showResult) return startOwn();
+		form = blankForm();
+		homeTab = 'single';
+		setHomeAddress();
+		window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+	}
+	/** Match: a tapped person fills the first place, then the second, and the pair opens. */
+	function pickForPair(p: Person) {
+		// The person already in the first place can't be their own second person.
+		if (pairTones[p.id] === 'a') return;
+		if (pairStep === 1) {
+			form = clone(p.form);
+			toStep2();
+		} else {
+			tabB = clone(p.form);
+			void castPairFromTab();
+		}
+	}
+	/** The second person's form over a chart: everyone saved except the person on screen. */
+	const secondChoices = $derived(people.people.filter((p) => p.id !== people.find(form)?.id));
+	function pickSecond(p: Person) {
+		formB = clone(p.form);
+		castB();
+	}
+		const pairTones = $derived.by((): Record<string, 'a' | 'b'> => {
+		const a = pairStep === 2 ? people.find(form) : null;
+		return a ? { [a.id]: 'a' } : {};
+	});
+
 	function pickTab(tab: HomeTab) {
 		engineError = '';
+		// Match with an empty first place: "me" fills it, and the second person is next.
+		if (tab === 'pair' && !form.date && people.me) {
+			form = clone(people.me.form);
+			pairStep = 2;
+		}
 		// The first person may have been changed on the Natal chart tab: step 2 only while they can still be cast.
 		if (tab === 'pair') pairStep = pairStepFor(pairStep, form);
 		track('tab_switch', tabSwitchProps(tab, 'click'));
@@ -546,6 +602,8 @@
 		setAddress();
 		pins = null;
 		showResult = false;
+		// Phones: the form takes the panel's place under the wheel, off screen; go to it, as "add a second person" does.
+		void tick().then(() => scrollToPanel('top'));
 	}
 
 	/** "Compatibility: add a second person" (top or bottom copy), or "Change second person" with the form filled in. */
@@ -678,7 +736,15 @@
 			<!-- The switch stays over a chart: the same birth as a Vedic chart, or a second person for Match. -->
 			<HomeTabs tab={view === 'single' ? 'single' : 'pair'} onpick={pickResultTab} hrefs={{ vedic: vedicHref }} onleave={leaveResult} />
 			{#if view === 'second'}
-				<BirthForm bind:value={formB} oncast={() => castB()} second={{ settings: chart.input.settings, oncancel: cancelSecond }} />
+				<BirthForm bind:value={formB} oncast={() => castB()} second={{ settings: chart.input.settings, oncancel: cancelSecond }}>
+					{#snippet above()}
+						<!-- Saved people, one tap to the pair (the person on screen left out). -->
+						{#if secondChoices.length}
+							<PeopleChips people={secondChoices} onpick={pickSecond} onedit={() => people.openSheet(true)} />
+							<p class="or">{msg.people.orSomeoneNew}</p>
+						{/if}
+					{/snippet}
+				</BirthForm>
 			{:else if paired && pair}
 				<PairPanel
 					chartA={paired.a} chartB={paired.b} metaA={meta} metaB={pair.meta} shareA={share} shareB={pair.share}
@@ -686,7 +752,7 @@
 					onchange={() => startPair('top')} onback={() => backToOne('back')} onnew={startOwn} onexpand={pinPanel}
 				/>
 			{:else}
-				<ResultPanel {chart} {meta} {share} {mismatch} bind:topic still={quiet} shared={instant} onedit={edit} onnew={startOwn} onexpand={pinPanel} onsettle={finish} onpair={() => startPair('top')} />
+				<ResultPanel {chart} {meta} {share} {mismatch} {form} bind:topic still={quiet} shared={instant} onedit={edit} onnew={startOwn} onexpand={pinPanel} onsettle={finish} onpair={() => startPair('top')} />
 			{/if}
 		{:else}
 			<HomeTabs bind:tab={homeTab} onpick={pickTab} onleave={leaveHome} />
@@ -697,6 +763,10 @@
 			{:else}
 				<h1>{msg.hero.pairTitleBefore}<br /><i>{msg.hero.pairTitleAccent}</i></h1>
 				<p class="lede">{msg.hero.pairLede}</p>
+				{#if hasPeople}
+					<PeopleChips people={people.people} onpick={pickForPair} onedit={() => people.openSheet(true)} tones={pairTones} />
+					<p class="or">{msg.people.orSomeoneNew}</p>
+				{/if}
 			{/if}
 			<!-- One form for Natal chart and Compatibility's first person, so switching tabs keeps every field as typed. -->
 			{#if homeTab === 'single' || pairStep === 1}
@@ -754,6 +824,7 @@
 	onpick={pickReading}
 />
 <Footer />
+<PeopleSheet onopen={openPerson} onnew={newChart} />
 
 {#if tableWaiting}
 	<!-- Just the chevron: a caption under it got lost over the text and the background. -->
@@ -773,12 +844,18 @@
 	   enough height that the switch, the date and the slider under it stay on screen. */
 	.stage.sky-on { align-self: start; position: sticky; top: 1rem; }
 	.stage.sky-on :global(svg), .stage.sky-on .wheel-box { max-width: min(calc(100svh - 21rem), 56.25rem); }
+	/* Both wheels keep 0.6% of their size free under the rim; the sky wheel is drawn smaller here, so the switch moves
+	   down by the difference and sits as far below the wheel as it does under the plain one. */
+	.stage.sky-on :global(.bar) { margin-top: calc(0.75rem + 0.006 * (min(80svh, 56.25rem) - min(calc(100svh - 21rem), 56.25rem))); }
 	/* Both wheels share one cell while they cross-fade, so the page does not jump. */
 	.wheel-layer { grid-area: 1 / 1; min-width: 0; }
 	h1 { font: 400 clamp(2.375rem, 4.6vw, 3.625rem)/1.02 var(--serif); margin: 0 0 0.875rem; letter-spacing: -0.01em; }
 	h1 i { color: var(--metal); }
 	.lede { color: var(--dim); margin: 0 0 1.375rem; max-width: 36ch; }
 	.err { color: var(--hard); font-size: 0.8125rem; }
+	/* My people on the home form. */
+	.or { display: flex; align-items: center; gap: 0.625rem; margin: 0 0 1.125rem; color: var(--faint); font-size: 0.75rem; }
+	.or::before, .or::after { content: ''; flex: 1; height: 1px; background: var(--line); }
 	.link-note { color: var(--metal); font-size: 0.8125rem; margin: 0 0 1rem; }
 	/* Plates keep the foreground in front of the moving sky: planets pass behind them. */
 	.panel, .data {
@@ -812,7 +889,9 @@
 	@media (max-width: 53.75em), (pointer: coarse) and (max-height: 32em) {
 		.stage.sky-on { position: relative; top: auto; }
 		.stage.sky-on :global(svg), .stage.sky-on .wheel-box { max-width: min(80svh, 56.25rem); }
-		.hero { grid-template-columns: 1fr; padding: 0.375rem 1rem 0.875rem; gap: 0.75rem; min-height: 0; flex: none; }
+		.stage.sky-on :global(.bar) { margin-top: 1rem; }
+		/* minmax(0, …): a long row inside (the saved people's chips) scrolls in its place instead of widening the page. */
+		.hero { grid-template-columns: minmax(0, 1fr); padding: 0.375rem 1rem 0.875rem; gap: 0.75rem; min-height: 0; flex: none; }
 		.panel { padding: 1.375rem 1.125rem 1.25rem; }
 		.data { width: auto; margin: 0.25rem 0.5rem 2.25rem; padding: 0.875rem 0.75rem 1.25rem; }
 	}

@@ -327,6 +327,35 @@ const tr: Messages = {
 		unknownTime: (who: string) =>
 			`${who} için doğum saati bilinmiyor: ${who} haritasındaki evleri, Yükselen’i ve MC’yi dikkate alma; ${who} haritasındaki Ay’ı yaklaşık kabul et.`
 	},
+	people: {
+		title: 'Kişilerim',
+		header: 'Kişiler',
+		edit: 'Düzenle',
+		done: 'Tamam',
+		close: 'Kapat',
+		save: 'Kişilerime kaydet',
+		saveAs: 'Şu adla kaydet',
+		defaultMe: 'Ben',
+		thisIsMe: 'Bu benim',
+		notMe: 'Ben değilim',
+		meTag: 'ben',
+		local: 'Yalnızca bu tarayıcıda saklanır. Hiçbir şey sunucuya gitmez.',
+		cancel: 'Vazgeç',
+		saveButton: 'Kaydet',
+		savedAs: (name: string) => `${name} olarak kaydedildi`,
+		getReading: (name: string) => `${name} için yorumu al`,
+		openReading: (name: string) => `${name} için yorumu aç`,
+		rename: 'Yeniden adlandır',
+		forget: 'Unut',
+		forgetAsk: (name: string) => `${name} unutulsun mu?`,
+		forgetAll: 'Hepsini unut',
+		forgetAllAsk: 'Bu tarayıcıda kayıtlı herkes unutulsun mu?',
+		storage: 'Yalnızca bu cihazdaki bu tarayıcıda saklanır. Tarayıcının site verilerini temizlersen bunlar da silinir.',
+		failed: 'Bu tarayıcı kaydetmeye izin vermedi. Gizli pencereler bunu sık sık engeller.',
+		orSomeoneNew: 'ya da yeni biri',
+		newChart: 'Yeni harita',
+		timeUnknown: 'saat bilinmiyor'
+	},
 	/** The Vedic (Jyotish) chart page at /vedic. */
 	vedic: {
 		head: {

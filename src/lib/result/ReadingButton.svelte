@@ -2,6 +2,7 @@
 	import { i18n } from '$lib/i18n/locale.svelte';
 	import type { AnyTopic } from '$lib/reading/session.svelte';
 	import { getReadingSession, openReadingView } from '$lib/reading/view';
+	import { people } from '$lib/people/store.svelte';
 
 	/**
 	 * The reading focus and the button that writes the reading on the site. Shown twice on the page (the panel and
@@ -22,8 +23,13 @@
 	const msg = $derived(i18n.m);
 	const reading = getReadingSession();
 	const ready = $derived(reading.has(topic));
+	/** A saved person's chart (not the visitor's own): the button says whose reading it is. */
+	const who = $derived(mode === 'single' && people.current && !people.current.me ? people.current.name : null);
 	const label = $derived(
-		mode === 'pair' ? (ready ? msg.reading.openPair : msg.reading.getPair) : ready ? msg.reading.open : msg.reading.get
+		mode === 'pair'
+			? ready ? msg.reading.openPair : msg.reading.getPair
+			: who ? (ready ? msg.people.openReading(who) : msg.people.getReading(who))
+			: ready ? msg.reading.open : msg.reading.get
 	);
 
 	function read(e: MouseEvent) {

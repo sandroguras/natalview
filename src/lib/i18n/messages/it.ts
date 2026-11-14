@@ -336,6 +336,35 @@ const it: Messages = {
 		unknownTime: (who: string) =>
 			`L’ora di nascita di ${who} è sconosciuta: ignora le case, l’Ascendente e il MC di ${who} e considera la Luna di ${who} approssimativa.`
 	},
+	people: {
+		title: 'Le mie persone',
+		header: 'Persone',
+		edit: 'Modifica',
+		done: 'Fatto',
+		close: 'Chiudi',
+		save: 'Salva tra le mie persone',
+		saveAs: 'Salva come',
+		defaultMe: 'Io',
+		thisIsMe: 'Sono io',
+		notMe: 'Non sono io',
+		meTag: 'io',
+		local: 'Salvato solo in questo browser. Nulla va su un server.',
+		cancel: 'Annulla',
+		saveButton: 'Salva',
+		savedAs: (name: string) => `Salvato come ${name}`,
+		getReading: (name: string) => `Ottieni la lettura per ${name}`,
+		openReading: (name: string) => `Apri la lettura per ${name}`,
+		rename: 'Rinomina',
+		forget: 'Dimentica',
+		forgetAsk: (name: string) => `Dimenticare ${name}?`,
+		forgetAll: 'Dimentica tutto',
+		forgetAllAsk: 'Dimenticare tutte le persone salvate in questo browser?',
+		storage: 'Salvate solo in questo browser, su questo dispositivo. Cancellando i dati del sito dal browser si cancellano anche loro.',
+		failed: 'Questo browser non ha permesso il salvataggio. Le finestre private spesso lo bloccano.',
+		orSomeoneNew: 'o una persona nuova',
+		newChart: 'Nuovo tema',
+		timeUnknown: 'ora sconosciuta'
+	},
 	/** The Vedic (Jyotish) chart page at /vedic. */
 	vedic: {
 		head: {
