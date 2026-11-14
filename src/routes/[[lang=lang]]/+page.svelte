@@ -840,6 +840,9 @@
 	   enough height that the switch, the date and the slider under it stay on screen. */
 	.stage.sky-on { align-self: start; position: sticky; top: 1rem; }
 	.stage.sky-on :global(svg), .stage.sky-on .wheel-box { max-width: min(calc(100svh - 21rem), 56.25rem); }
+	/* Both wheels keep 0.6% of their size free under the rim; the sky wheel is drawn smaller here, so the switch moves
+	   down by the difference and sits as far below the wheel as it does under the plain one. */
+	.stage.sky-on :global(.bar) { margin-top: calc(0.75rem + 0.006 * (min(80svh, 56.25rem) - min(calc(100svh - 21rem), 56.25rem))); }
 	/* Both wheels share one cell while they cross-fade, so the page does not jump. */
 	.wheel-layer { grid-area: 1 / 1; min-width: 0; }
 	h1 { font: 400 clamp(2.375rem, 4.6vw, 3.625rem)/1.02 var(--serif); margin: 0 0 0.875rem; letter-spacing: -0.01em; }
@@ -882,6 +885,7 @@
 	@media (max-width: 53.75em), (pointer: coarse) and (max-height: 32em) {
 		.stage.sky-on { position: relative; top: auto; }
 		.stage.sky-on :global(svg), .stage.sky-on .wheel-box { max-width: min(80svh, 56.25rem); }
+		.stage.sky-on :global(.bar) { margin-top: 1rem; }
 		.hero { grid-template-columns: 1fr; padding: 0.375rem 1rem 0.875rem; gap: 0.75rem; min-height: 0; flex: none; }
 		.panel { padding: 1.375rem 1.125rem 1.25rem; }
 		.data { width: auto; margin: 0.25rem 0.5rem 2.25rem; padding: 0.875rem 0.75rem 1.25rem; }

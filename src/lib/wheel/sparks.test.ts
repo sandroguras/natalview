@@ -36,9 +36,9 @@ describe('wheelTransform', () => {
 		const { wheelTransform } = await import('./sparks');
 		const { PLAIN_VIEW, SKY_VIEW } = await import('./skyRing');
 		expect(wheelTransform(1000, PLAIN_VIEW)).toEqual({ k: 1, t: 0 });
-		const sky = wheelTransform(1208, SKY_VIEW);
+		const sky = wheelTransform(1198, SKY_VIEW);
 		expect(sky.k).toBeCloseTo(1, 9);
-		expect(sky.t).toBeCloseTo(104, 9);
+		expect(sky.t).toBeCloseTo(99, 9);
 		// The wheel's centre (500, 500) lands in the middle of the canvas either way.
 		const c = (x: { k: number; t: number }, px: number) => 500 * x.k + x.t - px / 2;
 		expect(c(wheelTransform(600, PLAIN_VIEW), 600)).toBeCloseTo(0, 9);
