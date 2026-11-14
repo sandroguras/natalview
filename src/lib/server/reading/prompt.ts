@@ -59,15 +59,15 @@ export const ADDRESS: Record<Locale, string> = {
 
 /** Languages whose grammar marks gender: how to stay neutral about the reader and any partner. */
 export const GENDER_NOTES: Partial<Record<Locale, string>> = {
-	ru: 'In Russian, avoid gendered past tense, short adjectives and participles about the reader: write «тебе важно», «для тебя», «ты умеешь», never «ты сильный/сильная» or «ты сделал/сделала»; for a partner write «близкий человек» or «человек рядом».',
-	uk: 'In Ukrainian, avoid gendered past tense and adjectives about the reader: write «тобі важливо», «для тебе», «ти вмієш», never «ти сильний/сильна»; for a partner write «близька людина».',
+	ru: 'In Russian, avoid gendered past tense, short adjectives and participles about the reader: write «тебе важно», «для тебя», «ты умеешь», never «ты сильный/сильная», «ты готов/готова», «ты понял/поняла» or «ты сделал/сделала»; for a partner write «близкий человек» or «человек рядом».',
+	uk: 'In Ukrainian, avoid gendered past tense and adjectives about the reader: write «тобі важливо», «для тебе», «ти вмієш», never «ти сильний/сильна» or «ти зробив/зробила» (write «тобі вдалося»); for a partner write «близька людина».',
 	pl: 'In Polish, avoid gendered past tense and adjectives about the reader: write «jest dla ciebie ważne», «potrafisz», never «jesteś silny/silna» or «zrobiłeś/zrobiłaś»; for a partner write «bliska osoba».',
-	ro: 'In Romanian, avoid adjectives that agree with the reader\'s gender: write «pentru tine contează», «știi să», never «ești puternic/puternică»; for a partner write «persoana iubită».',
-	it: 'In Italian, avoid adjectives and participles that agree with the reader\'s gender: write «per te conta», «sai», never «sei forte e deciso/decisa»; for a partner write «la persona amata» or «chi ti sta accanto».',
+	ro: 'In Romanian, avoid adjectives that agree with the reader\'s gender: write «pentru tine contează», «știi să», never «ești puternic/puternică», «ai fost rănit/rănită» or «singur/singură»; for a partner write «persoana iubită».',
+	it: 'In Italian, avoid adjectives and participles that agree with the reader\'s gender: write «per te conta», «sai», never «sei deciso/decisa» or «ti senti amato/amata»; for a partner write «la persona amata» or «chi ti sta accanto», not «il partner».',
 	es: 'In Spanish, avoid adjectives and participles that agree with the reader\'s gender: write «para ti es importante», «sabes», never «eres fuerte y decidido/decidida»; for a partner write «la persona que amas».',
 	pt: 'In Portuguese, avoid adjectives and participles that agree with the reader\'s gender: write «para você é importante», «você sabe», never «você é forte e decidido/decidida»; for a partner write «a pessoa amada» or «quem está ao seu lado».',
 	fr: 'In French, avoid adjectives and participles that agree with the reader\'s gender: write «pour vous, il est important de», «vous savez», never «vous êtes fort/forte» or «déterminé/déterminée»; for a partner write «la personne qui partage votre vie».',
-	de: 'In German, avoid gendered role nouns for the reader or a partner: write «der Mensch an deiner Seite» or «die Person, die du liebst», never «Partner/Partnerin».'
+	de: 'In German, avoid gendered role nouns for the reader or a partner: for the reader write «du hast Führungsqualitäten», never «du bist ein geborener Anführer» or «eine Kämpferin»; for a partner write «der Mensch an deiner Seite» or «die Person, die du liebst», never «Partner/Partnerin» («Partnerschaft» is fine).'
 };
 
 export const SINGLE_FOCUS: Record<ReadingTopic, string> = {

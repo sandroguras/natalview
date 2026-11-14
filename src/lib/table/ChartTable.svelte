@@ -139,7 +139,7 @@
 						{:else}
 							<span class="name">{r.name}</span>
 						{/if}
-						{#if r.retrograde}<sup>R</sup>{/if}
+						{#if r.retrograde}<sup><span aria-hidden="true">R</span><span class="sr">{m.table.retrograde}</span></sup>{/if}
 					</td>
 					<td class="s sym {elementOf(signOf(lon))}">{phase === 'waiting' ? '' : SIGN_GLYPHS[signOf(lon)]}</td>
 					<td class="d">{phase === 'waiting' ? '—' : formatDegMin(lon)}</td>
@@ -263,4 +263,12 @@
 	button.mark:focus-visible { outline: 2px solid var(--metal); outline-offset: -2px; }
 	@keyframes tip-in { from { opacity: 0; transform: translateY(-0.25rem) scale(0.97); } to { opacity: 1; transform: none; } }
 	@keyframes tip-in-above { from { opacity: 0; transform: translateY(calc(-100% + 0.25rem)) scale(0.97); } to { opacity: 1; transform: translateY(-100%); } }
+	.sr {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
 </style>

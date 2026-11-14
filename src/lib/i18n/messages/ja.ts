@@ -5,14 +5,14 @@ export const sameAsEnglish: string[] = ['pair.numbered'];
 
 const ja: Messages = {
 	head: {
-		title: 'NatalView：無料で正確なホロスコープ（ネイタルチャート）、AIにそのまま渡せる',
-		description: '登録不要・無料で、あなたの正確なホロスコープ（ネイタルチャート）を作成。ここで無料のリーディングを受け取ることも、ダウンロードしてあなたのAIに渡すこともできます。'
+		title: 'NatalView：正確なホロスコープ（ネイタルチャート）を無料で。AIにもそのまま渡せます',
+		description: '登録不要・無料で、正確なホロスコープ（ネイタルチャート）を作成。ここで無料のリーディングを受け取ることも、ダウンロードしてお使いのAIに渡すこともできます。'
 	},
 	hero: {
-		titleBefore: '空、',
+		titleBefore: 'あなたが生まれた',
 		titleAccent: 'その瞬間',
-		titleAfter: 'あなたは生まれた。',
-		lede: 'あなたの正確なチャート。ここで無料のリーディングを受け取ることも、ダウンロードしてあなたのAIに渡すこともできます。',
+		titleAfter: 'の空。',
+		lede: '正確なチャートを、ここで無料のリーディングとともに。ダウンロードして、お使いのAIに渡すこともできます。',
 		pairTitleBefore: 'ふたつの空、',
 		pairTitleAccent: '寄り添って。',
 		pairLede: 'あなたと、大切な人。ふたりのチャートが重なり合うところを見てみましょう。'
@@ -113,7 +113,7 @@ const ja: Messages = {
 		rising: 'アセンダント',
 		sharedChart: '共有されたチャート',
 		mismatch: 'この計算結果には問題があるようです',
-		polarHouses: '赤道からこれほど離れた場所ではプラシーダスが定義できないため、ポルフィリーのハウスを表示しています。',
+		polarHouses: '赤道からこれほど離れた場所ではプラシーダス方式が使えないため、ポルフィリー方式のハウスを表示しています。',
 		unknownTime: '出生時刻が不明です。月の位置は最大7°ずれる可能性があり、ハウスとアセンダントは表示されません。',
 		readingFocus: 'リーディングのテーマ',
 		imageError: '画像を作成できませんでした。テキストファイルをお試しください。'
@@ -124,7 +124,7 @@ const ja: Messages = {
 		share: '共有',
 		copyLink: 'リンクをコピー',
 		copied: 'コピーしました',
-		deep: '詳しいリーディング、年運',
+		deep: '詳しいリーディング・年運',
 		makeOwn: '自分のチャートを作る',
 		editDetails: '入力内容を編集',
 		gotIt: 'OK'
@@ -166,7 +166,7 @@ const ja: Messages = {
 		open: 'リーディングを開く',
 		getPair: '相性リーディングを受け取る',
 		openPair: '相性リーディングを開く',
-		sub: (topic: string) => `ここで書き下ろします：${topic}`,
+		sub: (topic: string) => `あなただけのために、ここで書き下ろします：${topic}`,
 		privacy: 'ホロスコープ（惑星の位置のみ。お名前は含みません）は、リーディング作成のために Anthropic の Claude に送信されます。学習には使われず、ホロスコープもリーディングも当サイトでは保存しません。',
 		title: (topic: string) => `リーディング · ${topic}`,
 		titlePair: (topic: string) => `相性 · ${topic}`,
@@ -190,7 +190,7 @@ const ja: Messages = {
 		morePair: 'おふたりの別の面',
 		/** Above the Buy me a coffee button at the end of a finished reading. */
 		tipLead: 'ここでのリーディングは無料です。お役に立てたなら：',
-		busy: '現在リーディングが混み合っています。少し時間をおいてお試しください。',
+		busy: '短い間にたくさんのリーディングをご利用いただきました。時間をおいて、またお越しください。',
 		unavailable: 'ただいまリーディングはお休み中です。後ほどお試しください。',
 		stopped: 'リーディングが途中で止まりました。',
 		retry: 'もう一度試す',
@@ -203,6 +203,7 @@ const ja: Messages = {
 	},
 	table: {
 		calculating: '計算中…',
+		retrograde: '逆行',
 		counts: (points: number, aspects: number) => `ポイント ${points} · アスペクト ${aspects}`,
 		hint: '天体名やアスペクトをタップすると、短い解説が表示されます。',
 		inSign: (body: string, sign: string) => `${sign}の${body}`,
@@ -268,7 +269,7 @@ const ja: Messages = {
 		secondTitle: '2人目',
 		next: '次へ：2人目',
 		edit: '編集',
-		secondLocal: '相手のチャートはあなたのブラウザ内で計算されます。何も保存・送信されません。',
+		secondLocal: '相手のチャートもこのブラウザ内で計算され、サーバーには何も保存されません。',
 		sameSettings: (s: string) => `1つ目のチャートと同じ設定：${s}`,
 		show: '相性を見る',
 		cancel: 'キャンセル',
@@ -282,7 +283,7 @@ const ja: Messages = {
 		named: (sign: string, name: string) => `${sign}（${name}）`,
 		shared: '共有された相性',
 		counts: (total: number, harmonious: number, tense: number, conjunctions: number) =>
-			`2つのチャートの間に ${total} 個のアスペクト：調和 ${harmonious}、緊張 ${tense}、コンジャンクション ${conjunctions}。`,
+			`2つのチャートの間に${total}個のアスペクト：調和 ${harmonious}、緊張 ${tense}、コンジャンクション ${conjunctions}。`,
 		closest: (list: string) => `最も正確なもの：${list}。`,
 		contact: (aLabel: string, aBody: string, aspect: string, bLabel: string, bBody: string) =>
 			`${aLabel}の${aBody}と${bLabel}の${bBody}の${aspect}`,
@@ -294,7 +295,7 @@ const ja: Messages = {
 		back: '1つのチャートに戻る',
 		privacy: 'このリンクには2人分の出生データが含まれています。',
 		crossTitle: 'チャート間のアスペクト',
-		crossCount: (n: number) => `${n} 個のアスペクト`,
+		crossCount: (n: number) => `アスペクト${n}個`,
 		aspect: 'アスペクト',
 		orb: 'オーブ',
 		chartDataOf: (label: string) => `チャートデータ · ${label}`,
@@ -359,7 +360,7 @@ const ja: Messages = {
 	vedic: {
 		head: {
 			title: 'インド占星術（ジョーティシュ）：ナクシャトラとダシャーがわかる無料のホロスコープ | NatalView',
-			description: '登録不要・無料で、あなたのインド占星術（ヴェーダ占星術）のホロスコープを作成。四角いチャート、ナクシャトラ、いまの大周期、そしてページ上で書き下ろすリーディングが見られます。'
+			description: '登録不要・無料で、インド占星術（ヴェーダ占星術）のホロスコープを作成。四角いチャート、ナクシャトラ、いまの大周期、そしてページ上で書き下ろすリーディングが見られます。'
 		},
 		titleBefore: 'あなたのチャートを、',
 		titleAccent: 'インド占星術で。',
@@ -420,7 +421,7 @@ const ja: Messages = {
 			guidelines: [
 				'- 占星術は運命の予言ではなく、自分を見つめるための道具として扱ってください。',
 				'- 医療・法律・金銭に関する助言はしないでください。死や病気、災害の予言もしないでください。',
-				'- まず全体像（ラグナ、月のサイン、月のナクシャトラ）から始め、次に最も強く表れているテーマといまの大周期を取り上げてください。',
+				'- まず全体像（ラグナ、月の星座、月のナクシャトラ）から始め、次に最も強く表れているテーマといまの大周期を取り上げてください。',
 				'- それぞれの指摘について、根拠となる具体的な配置を挙げてください。',
 				'- 最後に、追加の質問をするよう私に促してください。'
 			],
@@ -428,7 +429,7 @@ const ja: Messages = {
 		}
 	},
 	sky: {
-		birthChart: '出生図',
+		birthChart: '出生チャート',
 		withSky: '今日の空を重ねる',
 		date: '日付',
 		prevDay: '前の日',
@@ -459,7 +460,7 @@ const ja: Messages = {
 		theme: { jupiter: '成長と幸運', saturn: '試練と秩序', uranus: '突然の変化', neptune: '夢と霧', pluto: '深い変容' },
 		area: {
 			sun: '自分らしさ', moon: '気持ち', mercury: '考え方と話し方', venus: '恋愛とお金', mars: '行動力と怒り',
-			jupiter: '運', saturn: '責任', asc: '周りからの印象', mc: '仕事と評判'
+			jupiter: '希望や信念', saturn: '責任', asc: '周りからの印象', mc: '仕事と評判'
 		},
 		meaning: (theme: string, area: string) => `${area}に${theme}`,
 		overall: '全体',

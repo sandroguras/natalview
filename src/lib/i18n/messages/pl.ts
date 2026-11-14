@@ -19,8 +19,8 @@ const inSign = (sign: string) => IN_SIGN[sign] ?? `w znaku ${sign}`;
 
 const pl: Messages = {
 	head: {
-		title: 'NatalView: dokładny horoskop urodzeniowy, za darmo i gotowy dla AI',
-		description: 'Twój dokładny horoskop urodzeniowy, za darmo i bez rejestracji. Otrzymaj darmowy odczyt tutaj albo pobierz go dla własnej AI.'
+		title: 'NatalView: dokładny horoskop urodzeniowy, darmowy i gotowy dla AI',
+		description: 'Twój dokładny horoskop urodzeniowy, za darmo i bez rejestracji. Otrzymaj darmowy odczyt tutaj albo pobierz horoskop dla własnej AI.'
 	},
 	hero: {
 		titleBefore: 'Niebo',
@@ -32,11 +32,11 @@ const pl: Messages = {
 		pairLede: 'Ty i ktoś, na kim ci zależy: zobacz, gdzie spotykają się wasze horoskopy.'
 	},
 	home: {
-		tabsLabel: 'Horoskop, zgodność albo horoskop wedyjski',
+		tabsLabel: 'Horoskop urodzeniowy, zgodność albo horoskop wedyjski',
 		single: 'Horoskop',
 		pair: 'Zgodność',
 		vedic: 'Wedyjski',
-		singleFull: 'Horoskop',
+		singleFull: 'Horoskop urodzeniowy',
 		pairFull: 'Zgodność',
 		vedicFull: 'Horoskop wedyjski (Jyotish)'
 	},
@@ -70,14 +70,14 @@ const pl: Messages = {
 		offsetLmt: 'średni czas miejscowy',
 		offsetDst: 'czas letni',
 		pre1970: 'Sprawdź przesunięcie UTC dla urodzeń sprzed 1970 roku',
-		lmtNote: 'Zanim wprowadzono strefy czasowe, zegary szły za słońcem. Dla tego miejsca używamy średniego czasu miejscowego.',
-		limitedTesting: 'Ten rok był testowany w ograniczonym zakresie. Pozycje powinny mimo to być dokładne.',
+		lmtNote: 'Przed wprowadzeniem stref czasowych zegary ustawiano według słońca. Dla tego miejsca używamy średniego czasu miejscowego.',
+		limitedTesting: 'Ten rok był testowany w ograniczonym zakresie. Pozycje mimo to powinny być dokładne.',
 		overlap: (tz: string) => `Ta godzina wystąpiła w strefie ${tz} dwa razy, bo zegary cofnięto. Którą wybierasz?`,
 		overlapFirst: (offset: string) => `Pierwsza (${offset})`,
 		overlapSecond: (offset: string) => `Druga (${offset})`,
 		gap: 'Zegary przestawiono tu do przodu, więc ta godzina nie istniała.',
 		gapUse: (time: string) => `Wybierz ${time}`,
-		outOfRange: 'Możemy obliczyć horoskopy dla urodzeń z lat 1800–2399.',
+		outOfRange: 'Możemy obliczyć horoskopy dla urodzeń od 1800 do 2399 roku.',
 		settings: 'Ustawienia',
 		zodiac: 'Zodiak',
 		tropical: 'Tropikalny',
@@ -91,7 +91,7 @@ const pl: Messages = {
 		meanNode: 'Węzeł średni',
 		trueNode: 'Węzeł prawdziwy',
 		cast: 'Oblicz mój horoskop',
-		privacy: 'Obliczane w twojej przeglądarce. Nic nie trafia na serwer.'
+		privacy: 'Obliczane w twojej przeglądarce. Nic nie jest zapisywane na serwerze.'
 	},
 	place: {
 		label: 'Miejsce urodzenia',
@@ -106,7 +106,7 @@ const pl: Messages = {
 		longitude: 'Długość geograficzna',
 		longitudePlaceholder: 'Długość, np. 21.01',
 		timeZone: 'Strefa czasowa',
-		useThese: 'Użyj tych',
+		useThese: 'Zastosuj',
 		loadError: 'Nie udało się wczytać miejsc. Sprawdź połączenie albo podaj współrzędne.',
 		rangeError: 'Szerokość musi mieścić się między −90 a 90, długość między −180 a 180.'
 	},
@@ -130,7 +130,7 @@ const pl: Messages = {
 		polarHouses: 'System Placidus nie działa tak daleko od równika, więc pokazujemy domy w systemie Porphyry.',
 		unknownTime: 'Godzina urodzenia nieznana: Księżyc może być przesunięty nawet o 7°, a domy i ascendent są ukryte.',
 		readingFocus: 'Temat odczytu',
-		imageError: 'Nie udało się utworzyć obrazu. Spróbuj pliku tekstowego.'
+		imageError: 'Nie udało się utworzyć obrazu. Pobierz zamiast tego plik tekstowy.'
 	},
 	buttons: {
 		download: 'Pobierz',
@@ -172,7 +172,7 @@ const pl: Messages = {
 	deep: {
 		title: 'Pełny odczyt',
 		body: 'Już wkrótce. Sprawdzamy, czy ludzie tego chcą. Nie pobraliśmy żadnej opłaty.',
-		hint: 'Tymczasem „Otrzymaj swój odczyt” bezpłatnie napisze odczyt tutaj, na miejscu.'
+		hint: 'Tymczasem przycisk „Otrzymaj swój odczyt” przygotuje dla ciebie darmowy odczyt od razu tutaj.'
 	},
 	/** The on-site reading: the button, the reading view and its messages. */
 	reading: {
@@ -181,11 +181,11 @@ const pl: Messages = {
 		getPair: 'Otrzymaj odczyt zgodności',
 		openPair: 'Otwórz odczyt zgodności',
 		sub: (topic: string) => `pisany tutaj, tylko dla ciebie: ${topic}`,
-		privacy: 'Twój horoskop (położenia planet, nigdy twoje imię) trafia do Claude od Anthropic, który pisze odczyt. Nie służy do trenowania, a my nie przechowujemy ani horoskopu, ani odczytu.',
+		privacy: 'Twój horoskop (położenia planet, nigdy twoje imię) trafia do modelu Claude firmy Anthropic, który pisze odczyt. Nie jest używany do trenowania, a my nie przechowujemy ani horoskopu, ani odczytu.',
 		title: (topic: string) => `Twój odczyt · ${topic}`,
 		titlePair: (topic: string) => `Wasza zgodność · ${topic}`,
 		close: 'Zamknij',
-		notice: 'Nie przechowujemy twojego odczytu. Jeśli opuścisz lub odświeżysz tę stronę, zniknie, więc zapisz go przed wyjściem.',
+		notice: 'Nie przechowujemy twojego odczytu. Jeśli opuścisz lub odświeżysz tę stronę, odczyt zniknie, więc zapisz go przed wyjściem.',
 		writing: 'Piszemy twój odczyt…',
 		/** Shown one after another under the turning wheel while the reading is being written. */
 		steps: ['Patrzymy na Słońce, Księżyc i planety…', 'Czytamy aspekty między planetami…', 'Sprawdzamy, jak planety się wspierają…', 'Zauważamy, gdzie się ze sobą ścierają…', 'Szukamy najważniejszych tematów…'],
@@ -203,9 +203,9 @@ const pl: Messages = {
 		more: 'Przeczytaj o innej stronie swojego horoskopu',
 		morePair: 'Inna strona waszej relacji',
 		/** Above the Buy me a coffee button at the end of a finished reading. */
-		tipLead: 'Odczyty są tu darmowe. Jeśli ten się przydał:',
-		busy: 'Na razie było już sporo odczytów. Wróć trochę później.',
-		unavailable: 'Odczyty teraz odpoczywają. Spróbuj ponownie później.',
+		tipLead: 'Odczyty są tu darmowe. Jeśli ten ci się przydał:',
+		busy: 'Masz już za sobą sporo odczytów. Wróć trochę później.',
+		unavailable: 'Odczyty mają teraz przerwę. Spróbuj ponownie później.',
 		stopped: 'Odczyt urwał się za wcześnie.',
 		retry: 'Spróbuj ponownie',
 		orb: (orb: string) => `orb ${orb}`,
@@ -217,6 +217,7 @@ const pl: Messages = {
 	},
 	table: {
 		calculating: 'obliczanie…',
+		retrograde: 'retrogradny',
 		counts: (points: number, aspects: number) =>
 			`${points} ${POINTS[plural.select(points)] ?? POINTS.other} · ${aspects} ${ASPECTS[plural.select(aspects)] ?? ASPECTS.other}`,
 		hint: 'Dotknij nazwy planety lub aspektu, aby przeczytać krótkie objaśnienie.',
@@ -284,7 +285,7 @@ const pl: Messages = {
 		secondTitle: 'Druga osoba',
 		next: 'Dalej: druga osoba',
 		edit: 'Edytuj',
-		secondLocal: 'Horoskop drugiej osoby jest obliczany w twojej przeglądarce. Nic nie jest zapisywane ani wysyłane.',
+		secondLocal: 'Horoskop drugiej osoby jest obliczany w twojej przeglądarce. Nic nie jest zapisywane na serwerze.',
 		sameSettings: (s: string) => `Te same ustawienia co w pierwszym horoskopie: ${s}`,
 		show: 'Pokaż zgodność',
 		cancel: 'Anuluj',
@@ -319,7 +320,7 @@ const pl: Messages = {
 		nativeTitle: 'Nasza zgodność'
 	},
 	pairTopics: {
-		love: 'Miłość i romans',
+		love: 'Miłość i związek',
 		friendship: 'Przyjaźń',
 		work: 'Wspólna praca'
 	},
@@ -335,7 +336,7 @@ const pl: Messages = {
 			'- Bez porad medycznych, prawnych ani finansowych.',
 			'- Zacznij od ogólnego obrazu obu osób (Słońce, Księżyc, ascendent), potem przejdź do najsilniejszych aspektów między horoskopami.',
 			'- Przy każdej myśli wskaż konkretne kontakty, na których się opierasz.',
-			'- Pokaż zarówno mocne strony, jak i tarcia oraz jak sobie z nimi radzić.',
+			'- Pokaż zarówno mocne strony, jak i punkty tarcia, a także to, jak sobie z nimi radzić.',
 			'- Na koniec zaproś do zadawania kolejnych pytań.'
 		],
 		unknownTime: (who: string) =>
@@ -366,7 +367,7 @@ const pl: Messages = {
 		forgetAll: 'Usuń wszystko',
 		forgetAllAsk: 'Usunąć wszystkie osoby zapisane w tej przeglądarce?',
 		storage: 'Zapisane tylko w tej przeglądarce na tym urządzeniu. Wyczyszczenie danych witryny w przeglądarce też je usunie.',
-		failed: 'Ta przeglądarka nie pozwoliła zapisać. Okna prywatne często to blokują.',
+		failed: 'Ta przeglądarka nie pozwoliła na zapis. Okna prywatne często to blokują.',
 		orSomeoneNew: 'albo nowa osoba',
 		newChart: 'Nowy horoskop',
 		timeUnknown: 'godzina nieznana'
@@ -456,8 +457,8 @@ const pl: Messages = {
 		strongest: 'Najsilniejsze tego dnia',
 		quiet: 'Tego dnia brak dużych tranzytów. Spokojny czas.',
 		next12: 'Następne 12 miesięcy',
-		moon: (sign: string) => `Księżyc w znaku ${sign}`,
-		moonHouse: (sign: string, house: number) => `Księżyc w znaku ${sign}, twój ${house}. dom`,
+		moon: (sign: string) => `Księżyc ${inSign(sign)}`,
+		moonHouse: (sign: string, house: number) => `Księżyc ${inSign(sign)}, w twoim ${house}. domu`,
 		span: (start: string, end: string) => `${start} → ${end}`,
 		exact: (day: string) => `dokładny ${day}`,
 		wasExact: (day: string) => `był dokładny ${day}`,
@@ -470,12 +471,12 @@ const pl: Messages = {
 		},
 		natal: {
 			sun: 'twoim Słońcem', moon: 'twoim Księżycem', mercury: 'twoim Merkurym', venus: 'twoją Wenus', mars: 'twoim Marsem',
-			jupiter: 'twoim Jowiszem', saturn: 'twoim Saturnem', asc: 'twoim Ascendentem', mc: 'twoim Medium Coeli'
+			jupiter: 'twoim Jowiszem', saturn: 'twoim Saturnem', asc: 'twoim ascendentem', mc: 'twoim Medium Coeli'
 		},
 		theme: { jupiter: 'wzrost i szczęście', saturn: 'próby i porządek', uranus: 'nagła zmiana', neptune: 'marzenia i mgła', pluto: 'głęboka przemiana' },
 		area: {
 			sun: 'w tym, kim jesteś', moon: 'w uczuciach', mercury: 'w myśleniu i mówieniu', venus: 'w miłości i pieniądzach', mars: 'w energii i złości',
-			jupiter: 'w szczęściu', saturn: 'w obowiązkach', asc: 'w tym, jak cię widzą', mc: 'w karierze i reputacji'
+			jupiter: 'w nadziejach i przekonaniach', saturn: 'w obowiązkach', asc: 'w tym, jak cię widzą', mc: 'w karierze i reputacji'
 		},
 		meaning: (theme: string, area: string) => `${theme} ${area}`,
 		overall: 'Ogólnie',

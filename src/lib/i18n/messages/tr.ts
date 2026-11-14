@@ -170,19 +170,19 @@ const tr: Messages = {
 		getPair: 'Uyum yorumunu al',
 		openPair: 'Uyum yorumunu aç',
 		sub: (topic: string) => `burada, sadece senin için yazılır: ${topic}`,
-		privacy: 'Haritan (gezegen konumları, asla adın değil) yorumu yazması için Anthropic’in Claude’una gönderilir. Eğitim için kullanılmaz; haritanı da yorumunu da saklamayız.',
+		privacy: 'Yorumu yazabilmesi için haritan (adın değil, yalnızca gezegen konumları) Anthropic’in Claude modeline gönderilir. Eğitim için kullanılmaz; haritanı da yorumunu da saklamayız.',
 		title: (topic: string) => `Yorumun · ${topic}`,
 		titlePair: (topic: string) => `Uyumunuz · ${topic}`,
 		close: 'Kapat',
 		notice: 'Yorumunu saklamıyoruz. Bu sayfadan çıkarsan ya da sayfayı yenilersen kaybolur; gitmeden önce kaydet.',
 		writing: 'Yorumun yazılıyor…',
 		/** Shown one after another under the turning wheel while the reading is being written. */
-		steps: ['Güneş, Ay ve gezegenler inceleniyor…', 'Gezegenler arasındaki açılar okunuyor…', 'Gezegenlerin birbirini nasıl desteklediğine bakılıyor…', 'Birbirine karşı çektikleri yerler fark ediliyor…', 'En güçlü temalar aranıyor…'],
+		steps: ['Güneş, Ay ve gezegenler inceleniyor…', 'Gezegenler arasındaki açılar okunuyor…', 'Gezegenlerin birbirini nasıl desteklediğine bakılıyor…', 'Birbirleriyle çatıştıkları noktalar bulunuyor…', 'En güçlü temalar aranıyor…'],
 		strengths: 'Güçlü yanlar',
 		watchOut: 'Dikkat edilecekler',
 		summary: 'Tek paragrafta',
 		disclaimer: 'Doğum haritası kaderin hükmü değil, düşünmek için sembolik bir dildir.',
-		keep: 'Bu yorum hiçbir yerde saklanmaz. Kendine sakla:',
+		keep: 'Bu yorum hiçbir yerde saklanmaz. Kaybetmemek için:',
 		copy: 'Metni kopyala',
 		copied: 'Kopyalandı',
 		save: '.txt olarak kaydet',
@@ -193,8 +193,8 @@ const tr: Messages = {
 		morePair: 'İkinizin başka bir yönü',
 		/** Above the Buy me a coffee button at the end of a finished reading. */
 		tipLead: 'Buradaki yorumlar ücretsiz. Bu yorum işine yaradıysa:',
-		busy: 'Şimdilik epey yorum oldu. Biraz sonra tekrar gel.',
-		unavailable: 'Yorumlar şu an dinleniyor. Daha sonra tekrar dene.',
+		busy: 'Şimdilik epey yorum aldın. Biraz sonra tekrar gel.',
+		unavailable: 'Yorumlar şu an mola veriyor. Daha sonra tekrar dene.',
 		stopped: 'Yorum erken kesildi.',
 		retry: 'Tekrar dene',
 		orb: (orb: string) => `orb ${orb}`,
@@ -206,6 +206,7 @@ const tr: Messages = {
 	},
 	table: {
 		calculating: 'hesaplanıyor…',
+		retrograde: 'retro',
 		counts: (points: number, aspects: number) => `${points} nokta · ${aspects} açı`,
 		hint: 'Kısa bir açıklama için bir gezegenin adına ya da bir açıya dokun.',
 		inSign: (body: string, sign: string) => `${body} ${sign} burcunda`,
@@ -271,7 +272,7 @@ const tr: Messages = {
 		secondTitle: 'İkinci kişi',
 		next: 'İleri: ikinci kişi',
 		edit: 'Düzenle',
-		secondLocal: 'Onun haritası tarayıcında hesaplanır. Hiçbir şey saklanmaz ya da gönderilmez.',
+		secondLocal: 'Onun haritası tarayıcında hesaplanır. Hiçbir şey sunucuda saklanmaz.',
 		sameSettings: (s: string) => `İlk haritayla aynı ayarlar: ${s}`,
 		show: 'Uyumu göster',
 		cancel: 'Vazgeç',
@@ -326,7 +327,7 @@ const tr: Messages = {
 			'- Sonunda yeni sorular sormaya davet et.'
 		],
 		unknownTime: (who: string) =>
-			`${who} için doğum saati bilinmiyor: ${who} haritasındaki evleri, Yükselen’i ve MC’yi dikkate alma; ${who} haritasındaki Ay’ı yaklaşık kabul et.`
+			`${who} için doğum saati bilinmiyor: bu kişinin evlerini, Yükselen’ini ve MC’sini dikkate alma, Ay’ını da yaklaşık kabul et.`
 	},
 	people: {
 		title: 'Kişilerim',
@@ -353,7 +354,7 @@ const tr: Messages = {
 		forgetAll: 'Hepsini unut',
 		forgetAllAsk: 'Bu tarayıcıda kayıtlı herkes unutulsun mu?',
 		storage: 'Yalnızca bu cihazdaki bu tarayıcıda saklanır. Tarayıcının site verilerini temizlersen bunlar da silinir.',
-		failed: 'Bu tarayıcı kaydetmeye izin vermedi. Gizli pencereler bunu sık sık engeller.',
+		failed: 'Bu tarayıcı kaydetmeye izin vermedi. Gizli pencereler bunu genellikle engeller.',
 		orSomeoneNew: 'ya da yeni biri',
 		newChart: 'Yeni harita',
 		timeUnknown: 'saat bilinmiyor'
@@ -440,34 +441,34 @@ const tr: Messages = {
 		pause: 'Duraklat',
 		today: 'Bugün',
 		yourSky: 'Gökyüzün',
-		strongest: 'Bu günün en güçlüleri',
+		strongest: 'Bu günün en güçlü transitleri',
 		quiet: 'Bu gün büyük transit yok. Sakin bir dönem.',
 		next12: 'Önümüzdeki 12 ay',
 		moon: (sign: string) => `Ay ${sign} burcunda`,
 		moonHouse: (sign: string, house: number) => `Ay ${sign} burcunda, ${house}. evinde`,
 		span: (start: string, end: string) => `${start} → ${end}`,
-		exact: (day: string) => `tam açı: ${day}`,
-		wasExact: (day: string) => `tam açıydı: ${day}`,
+		exact: (day: string) => `tam açı ${day} tarihinde`,
+		wasExact: (day: string) => `tam açı ${day} tarihindeydi`,
 		name: {
 			conjunction: (t: string, n: string) => `${t}, ${n} kavuşum yapıyor`,
-			sextile: (t: string, n: string) => `${t}, ${n} sekstil yapıyor`,
-			square: (t: string, n: string) => `${t}, ${n} kare yapıyor`,
-			trine: (t: string, n: string) => `${t}, ${n} üçgen yapıyor`,
-			opposition: (t: string, n: string) => `${t}, ${n} karşıtlık yapıyor`
+			sextile: (t: string, n: string) => `${t}, ${n} altmışlık açı yapıyor`,
+			square: (t: string, n: string) => `${t}, ${n} kare açı yapıyor`,
+			trine: (t: string, n: string) => `${t}, ${n} üçgen açı yapıyor`,
+			opposition: (t: string, n: string) => `${t}, ${n} karşıt açı yapıyor`
 		},
 		natal: {
-			sun: 'Güneşinle', moon: 'Ayınla', mercury: 'Merkürünle', venus: 'Venüsünle', mars: 'Marsınla',
-			jupiter: 'Jüpiterinle', saturn: 'Satürnünle', asc: 'Yükseleninle', mc: 'Gökyüzü Ortanla'
+			sun: 'Güneş’inle', moon: 'Ay’ınla', mercury: 'Merkür’ünle', venus: 'Venüs’ünle', mars: 'Mars’ınla',
+			jupiter: 'Jüpiter’inle', saturn: 'Satürn’ünle', asc: 'Yükselen’inle', mc: 'MC’nle'
 		},
 		theme: { jupiter: 'büyüme ve şans', saturn: 'sınavlar ve düzen', uranus: 'ani değişim', neptune: 'hayaller ve sis', pluto: 'derin dönüşüm' },
 		area: {
-			sun: 'kim olduğunda', moon: 'duygularında', mercury: 'düşünme ve konuşma biçiminde', venus: 'aşkta ve parada', mars: 'enerjinde ve öfkende',
-			jupiter: 'şansında', saturn: 'sorumluluklarında', asc: 'nasıl göründüğünde', mc: 'kariyerinde ve itibarında'
+			sun: 'kimliğinde', moon: 'duygularında', mercury: 'düşünme ve konuşma biçiminde', venus: 'aşkta ve parada', mars: 'enerjinde ve öfkende',
+			jupiter: 'umutlarında ve inançlarında', saturn: 'sorumluluklarında', asc: 'nasıl göründüğünde', mc: 'kariyerinde ve itibarında'
 		},
 		meaning: (theme: string, area: string) => `${area} ${theme}`,
 		overall: 'Genel',
 		readingToday: 'bugünkü gökyüzün için',
-		readingOn: (date: string) => `${date} gökyüzün için`,
+		readingOn: (date: string) => `${date} tarihindeki gökyüzün için`,
 		viewTitle: (date: string) => `Gökyüzün · ${date}`
 	}
 };

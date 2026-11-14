@@ -13,6 +13,12 @@ export const sameAsEnglish: string[] = [
 	'vedic.d9', 'vedic.table.nakshatra', 'vedic.table.pada'
 ];
 
+/** «a» before a word, «ad» before one starting with a: «fino ad agosto», «a marzo». */
+const ad = (next: string) => (/^a/i.test(next) ? 'ad' : 'a');
+/** The article before a day number, elided before 1, 8 and 11: «il 3 marzo», «l’1 marzo», «l’8 marzo», «l’11 marzo». */
+const il = (day: string) => (/^(1|8|11)(?!\d)/.test(day) ? 'l’' : 'il ');
+const del = (day: string) => (/^(1|8|11)(?!\d)/.test(day) ? 'dell’' : 'del ');
+
 const it: Messages = {
 	head: {
 		title: 'NatalView: il tuo tema natale esatto, gratis e pensato per l’IA',
@@ -31,7 +37,7 @@ const it: Messages = {
 		tabsLabel: 'Tema natale, compatibilità o tema vedico',
 		single: 'Natale',
 		pair: 'Coppia',
-		vedic: 'Vedica',
+		vedic: 'Vedico',
 		singleFull: 'Tema natale',
 		pairFull: 'Compatibilità',
 		vedicFull: 'Tema vedico (Jyotish)'
@@ -56,7 +62,7 @@ const it: Messages = {
 		unknownTime: 'Non conosco l’ora di nascita',
 		future: 'Questa data è nel futuro. Inserisci una data di nascita fino a oggi.',
 		tooEarly: 'Calcoliamo temi per le nascite dal 1900 in poi.',
-		offsetLabel: 'Scarto da UTC',
+		offsetLabel: 'Differenza da UTC',
 		offsetSave: 'salva',
 		offsetCancel: 'annulla',
 		offsetEdit: 'modifica',
@@ -65,10 +71,10 @@ const it: Messages = {
 		offsetSetByYou: 'impostato da te',
 		offsetLmt: 'tempo medio locale',
 		offsetDst: 'ora legale',
-		pre1970: 'Controlla lo scarto da UTC per le nascite prima del 1970',
+		pre1970: 'Controlla la differenza da UTC per le nascite prima del 1970',
 		lmtNote: 'Prima dei fusi orari, gli orologi seguivano il sole. Per questo luogo usiamo il tempo medio locale.',
-		limitedTesting: 'Quest’anno è stato testato poco. Le posizioni dovrebbero comunque essere precise.',
-		overlap: (tz: string) => `Quest’ora si è ripetuta due volte in ${tz}, perché gli orologi sono stati spostati indietro. Quale delle due?`,
+		limitedTesting: 'Per l’anno indicato abbiamo fatto pochi test. Le posizioni dovrebbero comunque essere precise.',
+		overlap: (tz: string) => `In ${tz} quest’ora si è ripetuta, perché gli orologi sono stati spostati indietro. Quale delle due?`,
 		overlapFirst: (offset: string) => `La prima (${offset})`,
 		overlapSecond: (offset: string) => `La seconda (${offset})`,
 		gap: 'Qui gli orologi sono stati spostati avanti, quindi quest’ora non è mai esistita.',
@@ -81,7 +87,7 @@ const it: Messages = {
 		houses: 'Case',
 		houseSystems: {
 			placidus: 'Placidus', 'whole-sign': 'Segni interi', koch: 'Koch', equal: 'Uguali',
-			porphyry: 'Porphyry', regiomontanus: 'Regiomontanus', campanus: 'Campanus'
+			porphyry: 'Porfirio', regiomontanus: 'Regiomontanus', campanus: 'Campanus'
 		},
 		node: 'Nodo lunare',
 		meanNode: 'Nodo medio',
@@ -108,13 +114,13 @@ const it: Messages = {
 	},
 	blocker: {
 		date: 'Inserisci la tua data di nascita.',
-		time: 'Inserisci l’ora di nascita oppure spunta “Non conosco l’ora di nascita”.',
+		time: 'Inserisci l’ora di nascita oppure spunta «Non conosco l’ora di nascita».',
 		place: 'Scegli il tuo luogo di nascita tra i suggerimenti.'
 	},
 	errors: {
 		engine: 'Il motore di calcolo non si è caricato. Ricarica la pagina.',
 		linkPlace: 'Non siamo riusciti a trovare il luogo da questo link. Inserisci i dati qui sotto.',
-		timeZone: 'Non siamo riusciti a determinare il fuso orario di questo luogo. Prova a inserire a mano lo scarto da UTC.',
+		timeZone: 'Non siamo riusciti a determinare il fuso orario di questo luogo. Prova a inserire a mano la differenza da UTC.',
 		calculation: 'Qualcosa è andato storto nel calcolo di questo tema. Riprova.'
 	},
 	result: {
@@ -123,9 +129,9 @@ const it: Messages = {
 		rising: 'Ascendente',
 		sharedChart: 'Tema condiviso',
 		mismatch: 'Qualcosa non torna in questo calcolo',
-		polarHouses: 'Il sistema Placidus non è definito così lontano dall’equatore, quindi mostriamo le case Porphyry.',
+		polarHouses: 'Il sistema Placidus non è definito così lontano dall’equatore, quindi mostriamo le case Porfirio.',
 		unknownTime: 'Ora di nascita sconosciuta: la Luna può discostarsi fino a 7°, e le case e l’Ascendente sono nascosti.',
-		readingFocus: 'Tema della lettura',
+		readingFocus: 'Argomento della lettura',
 		imageError: 'Impossibile creare l’immagine. Prova invece il file di testo.'
 	},
 	buttons: {
@@ -134,7 +140,7 @@ const it: Messages = {
 		share: 'Condividi',
 		copyLink: 'Copia link',
 		copied: 'Copiato',
-		deep: 'Lettura profonda, anno a venire',
+		deep: 'Lettura approfondita e anno a venire',
 		makeOwn: 'Crea il tuo tema',
 		editDetails: 'Modifica dati',
 		gotIt: 'Ho capito'
@@ -152,8 +158,8 @@ const it: Messages = {
 		saved: 'Immagine salvata',
 		savedDrop: 'Immagine salvata. Trascinala nel post',
 		pasteNote: (keys: string) => `Immagine copiata. Premi ${keys} nel post`,
-		sheetHint: 'Si apre il menu del telefono: scegli lì l’app',
-		desktopHint: (keys: string) => `L’immagine viene copiata: nel post premi ${keys}`,
+		sheetHint: 'Si apre il menu di condivisione del telefono: scegli lì l’app',
+		desktopHint: (keys: string) => `L’immagine è stata copiata: premi ${keys} nel post`,
 		formatLabel: 'Formato immagine',
 		formatTall: 'Standard',
 		formatInstagram: '4:5 per Instagram',
@@ -166,9 +172,9 @@ const it: Messages = {
 		incognitoOn: 'Modalità in incognito attiva'
 	},
 	deep: {
-		title: 'Lettura profonda',
+		title: 'Lettura approfondita',
 		body: 'In arrivo. Stiamo verificando se interessa. Non ti è stato addebitato nulla.',
-		hint: 'Nel frattempo, “Ottieni la tua lettura” scrive gratis una lettura proprio qui.'
+		hint: 'Nel frattempo, «Ottieni la tua lettura» scrive per te una lettura gratuita proprio qui.'
 	},
 	/** The on-site reading: the button, the reading view and its messages. */
 	reading: {
@@ -197,11 +203,11 @@ const it: Messages = {
 		copyShort: 'Copia',
 		saveShort: 'Salva',
 		more: 'Leggi un altro lato del tuo tema',
-		morePair: 'Un altro lato della vostra relazione',
+		morePair: 'Un altro lato di voi due',
 		/** Above the Buy me a coffee button at the end of a finished reading. */
 		tipLead: 'Le letture qui sono gratuite. Se questa ti è stata utile:',
 		busy: 'Per ora hai ricevuto parecchie letture. Torna un po’ più tardi.',
-		unavailable: 'Le letture sono a riposo in questo momento. Riprova più tardi.',
+		unavailable: 'Le letture sono in pausa in questo momento. Riprova più tardi.',
 		stopped: 'La lettura si è interrotta prima del tempo.',
 		retry: 'Riprova',
 		orb: (orb: string) => `orbe ${orb}`,
@@ -213,13 +219,14 @@ const it: Messages = {
 	},
 	table: {
 		calculating: 'calcolo in corso…',
+		retrograde: 'retrogrado',
 		counts: (points: number, aspects: number) =>
 			`${points} ${points === 1 ? 'punto' : 'punti'} · ${aspects} ${aspects === 1 ? 'aspetto' : 'aspetti'}`,
 		hint: 'Tocca il nome di un pianeta o un aspetto per leggerne il significato in breve.',
 		inSign: (body: string, sign: string) => `${body} in ${sign}`,
 		house: (n: number) => `Casa ${n}`,
 		aspectTitle: (aspect: string, orb: string, applying: boolean) =>
-			`${aspect}, orbita ${orb}°, ${applying ? 'in applicazione' : 'in separazione'}`,
+			`${aspect}, orbe ${orb}°, ${applying ? 'in applicazione' : 'in separazione'}`,
 		applyingShort: 'a',
 		separatingShort: 's',
 		elementsLabel: 'Elementi e modalità',
@@ -249,7 +256,7 @@ const it: Messages = {
 			'Sei un astrologo attento ed esperto. Leggi il tema natale qui sotto e',
 			'spiegalo con un linguaggio semplice e caloroso a chi non sa nulla di astrologia.'
 		],
-		focus: (topic: string) => `Tema principale: ${topic}.`,
+		focus: (topic: string) => `Argomento principale: ${topic}.`,
 		guidelinesTitle: 'Linee guida:',
 		guidelines: [
 			'- Tratta l’astrologia come uno strumento di riflessione su di sé, non come una previsione del destino.',
@@ -280,13 +287,13 @@ const it: Messages = {
 		secondTitle: 'Seconda persona',
 		next: 'Avanti: seconda persona',
 		edit: 'Modifica',
-		secondLocal: 'Il suo tema viene calcolato nel tuo browser. Non viene salvato né inviato nulla.',
+		secondLocal: 'Il suo tema viene calcolato nel tuo browser. Nulla viene salvato su un server.',
 		sameSettings: (s: string) => `Stesse impostazioni del primo tema: ${s}`,
 		show: 'Mostra la compatibilità',
 		cancel: 'Annulla',
 		blocker: {
 			date: 'Inserisci la data di nascita della seconda persona.',
-			time: 'Inserisci l’ora di nascita della seconda persona oppure spunta “Non conosco l’ora di nascita”.',
+			time: 'Inserisci l’ora di nascita della seconda persona oppure spunta «Non conosco l’ora di nascita».',
 			place: 'Scegli il luogo di nascita della seconda persona tra i suggerimenti.'
 		},
 		and: (a: string, b: string) => `${a} e ${b}`,
@@ -295,7 +302,7 @@ const it: Messages = {
 		shared: 'Compatibilità condivisa',
 		counts: (total: number, harmonious: number, tense: number, conjunctions: number) =>
 			`${total} ${total === 1 ? 'aspetto' : 'aspetti'} tra i vostri temi: ${harmonious} ${harmonious === 1 ? 'armonico' : 'armonici'}, ${tense} ${tense === 1 ? 'teso' : 'tesi'}, ${conjunctions} ${conjunctions === 1 ? 'congiunzione' : 'congiunzioni'}.`,
-		closest: (list: string) => `I più precisi: ${list}.`,
+		closest: (list: string) => `I più stretti: ${list}.`,
 		contact: (aLabel: string, aBody: string, aspect: string, bLabel: string, bBody: string) =>
 			`${aBody} di ${aLabel} in ${aspect} con ${bBody} di ${bLabel}`,
 		noContacts: 'Nessun aspetto tra questi temi entro gli orbi.',
@@ -324,7 +331,7 @@ const it: Messages = {
 			'Sei un astrologo attento ed esperto.',
 			'Qui sotto ci sono due temi natali, Person A e Person B, e gli aspetti tra di essi. Spiega con un linguaggio semplice e caloroso come queste due persone si incastrano.'
 		],
-		focus: (topic: string) => `Tema principale: ${topic}.`,
+		focus: (topic: string) => `Argomento principale: ${topic}.`,
 		guidelinesTitle: 'Linee guida:',
 		guidelines: [
 			'- Tratta l’astrologia come uno strumento di riflessione, non come un destino. Non dire mai che una relazione è condannata o predestinata.',
@@ -354,12 +361,12 @@ const it: Messages = {
 		cancel: 'Annulla',
 		saveButton: 'Salva',
 		savedAs: (name: string) => `Salvato come ${name}`,
-		getReading: (name: string) => `Ottieni la lettura per ${name}`,
-		openReading: (name: string) => `Apri la lettura per ${name}`,
+		getReading: (name: string) => `Ottieni la lettura di ${name}`,
+		openReading: (name: string) => `Apri la lettura di ${name}`,
 		rename: 'Rinomina',
 		forget: 'Dimentica',
 		forgetAsk: (name: string) => `Dimenticare ${name}?`,
-		forgetAll: 'Dimentica tutto',
+		forgetAll: 'Dimentica tutti',
 		forgetAllAsk: 'Dimenticare tutte le persone salvate in questo browser?',
 		storage: 'Salvate solo in questo browser, su questo dispositivo. Cancellando i dati del sito dal browser si cancellano anche loro.',
 		failed: 'Questo browser non ha permesso il salvataggio. Le finestre private spesso lo bloccano.',
@@ -393,7 +400,7 @@ const it: Messages = {
 		lagna: 'Lagna',
 		lagnaPlain: 'ascendente',
 		sanskrit: { sun: 'Surya', moon: 'Chandra', mars: 'Mangala', mercury: 'Budha', jupiter: 'Guru', venus: 'Shukra', saturn: 'Shani', rahu: 'Rahu', ketu: 'Ketu' },
-		abbr: { lagna: 'As', sun: 'Su', moon: 'Mo', mars: 'Ma', mercury: 'Me', jupiter: 'Ju', venus: 'Ve', saturn: 'Sa', rahu: 'Ra', ketu: 'Ke' },
+		abbr: { lagna: 'As', sun: 'So', moon: 'Lu', mars: 'Ma', mercury: 'Me', jupiter: 'Gi', venus: 'Ve', saturn: 'Sa', rahu: 'Ra', ketu: 'Ke' },
 		nakshatras: [
 			'Ashwini', 'Bharani', 'Krittika', 'Rohini', 'Mrigashira', 'Ardra', 'Punarvasu', 'Pushya', 'Ashlesha',
 			'Magha', 'Purva Phalguni', 'Uttara Phalguni', 'Hasta', 'Chitra', 'Swati', 'Vishakha', 'Anuradha', 'Jyeshtha',
@@ -407,7 +414,7 @@ const it: Messages = {
 			subPeriods: 'Sottoperiodi',
 			none: 'Nessun periodo in corso: il ciclo di 120 anni contato da questa nascita è terminato.',
 			line: (maha: string, antar: string) => `Periodo: ${maha}, sottoperiodo: ${antar}`,
-			until: (name: string, date: string) => `${name} fino a ${date}`
+			until: (name: string, date: string) => `${name} fino ${ad(date)} ${date}`
 		},
 		unknown: {
 			chandra: 'Le case partono dal segno della Luna (Chandra lagna), perché l’ora di nascita è sconosciuta.',
@@ -453,10 +460,10 @@ const it: Messages = {
 		quiet: 'Nessun grande transito in questo giorno. Un periodo tranquillo.',
 		next12: 'I prossimi 12 mesi',
 		moon: (sign: string) => `Luna in ${sign}`,
-		moonHouse: (sign: string, house: number) => `Luna in ${sign}, la tua casa ${house}`,
-		span: (start: string, end: string) => `da ${start} a ${end}`,
-		exact: (day: string) => `esatto il ${day}`,
-		wasExact: (day: string) => `era esatto il ${day}`,
+		moonHouse: (sign: string, house: number) => `Luna in ${sign}, nella tua casa ${house}`,
+		span: (start: string, end: string) => `da ${start} ${ad(end)} ${end}`,
+		exact: (day: string) => `esatto ${il(day)}${day}`,
+		wasExact: (day: string) => `era esatto ${il(day)}${day}`,
 		name: {
 			conjunction: (t: string, n: string) => `${t} in congiunzione con ${n}`,
 			sextile: (t: string, n: string) => `${t} in sestile con ${n}`,
@@ -470,13 +477,13 @@ const it: Messages = {
 		},
 		theme: { jupiter: 'crescita e fortuna', saturn: 'prove e struttura', uranus: 'cambiamento improvviso', neptune: 'sogni e nebbia', pluto: 'trasformazione profonda' },
 		area: {
-			sun: 'in chi sei', moon: 'nelle tue emozioni', mercury: 'nel modo in cui pensi e parli', venus: 'in amore e denaro', mars: 'nella grinta e nella rabbia',
-			jupiter: 'nella tua fortuna', saturn: 'nei tuoi doveri', asc: 'nel modo in cui ti vedono', mc: 'nella carriera e nella reputazione'
+			sun: 'nella tua identità', moon: 'nelle tue emozioni', mercury: 'nel modo in cui pensi e parli', venus: 'in amore e denaro', mars: 'nella grinta e nella rabbia',
+			jupiter: 'nelle tue speranze e convinzioni', saturn: 'nei tuoi doveri', asc: 'nel modo in cui ti vedono', mc: 'nella carriera e nella reputazione'
 		},
 		meaning: (theme: string, area: string) => `${theme} ${area}`,
 		overall: 'In generale',
 		readingToday: 'per il tuo cielo di oggi',
-		readingOn: (date: string) => `per il tuo cielo del ${date}`,
+		readingOn: (date: string) => `per il tuo cielo ${del(date)}${date}`,
 		viewTitle: (date: string) => `Il tuo cielo · ${date}`
 	}
 };
