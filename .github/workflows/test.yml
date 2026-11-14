@@ -1,0 +1,27 @@
+# Runs the tests on every pull request and on every push to main.
+#
+# Deploying is Vercel's job: the project is connected to this repository (Vercel → project-webway → Settings → Git),
+# so every pushed branch gets a preview link (posted on its pull request) and every push to main goes live.
+
+name: Test
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .tool-versions
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm test
