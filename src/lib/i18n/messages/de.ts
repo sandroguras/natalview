@@ -184,14 +184,14 @@ const de: Messages = {
 		getPair: 'Kompatibilitätsdeutung erhalten',
 		openPair: 'Kompatibilitätsdeutung öffnen',
 		sub: (topic: string) => `hier geschrieben, nur für dich: ${topic}`,
-		privacy: 'Dein Horoskop (die Planetenstände, nie dein Name) wird an Claude von Anthropic geschickt, um die Deutung zu schreiben. Es wird nicht zum Training verwendet, und wir speichern weder dein Horoskop noch deine Deutung.',
+		privacy: 'Für die Deutung wird dein Horoskop (die Planetenstände, nie dein Name) an Claude von Anthropic geschickt. Es wird nicht zum Training verwendet, und wir speichern weder dein Horoskop noch deine Deutung.',
 		title: (topic: string) => `Deine Deutung · ${topic}`,
 		titlePair: (topic: string) => `Eure Kompatibilität · ${topic}`,
 		close: 'Schließen',
 		notice: 'Wir speichern deine Deutung nicht. Wenn du die Seite verlässt oder neu lädst, ist sie weg. Speichere sie also, bevor du gehst.',
 		writing: 'Deine Deutung wird geschrieben…',
 		/** Shown one after another under the turning wheel while the reading is being written. */
-		steps: ['Wir schauen auf Sonne, Mond und Planeten…', 'Wir lesen die Aspekte zwischen den Planeten…', 'Wir sehen, wie die Planeten einander stützen…', 'Wir bemerken, wo sie gegeneinander ziehen…', 'Wir suchen die stärksten Themen…'],
+		steps: ['Wir schauen auf Sonne, Mond und Planeten…', 'Wir lesen die Aspekte zwischen den Planeten…', 'Wir sehen, wie die Planeten einander stützen…', 'Wir bemerken, wo sie sich aneinander reiben…', 'Wir suchen die stärksten Themen…'],
 		strengths: 'Stärken',
 		watchOut: 'Worauf du achten solltest',
 		summary: 'In einem Absatz',
@@ -207,7 +207,7 @@ const de: Messages = {
 		morePair: 'Eine andere Seite von euch beiden',
 		/** Above the Buy me a coffee button at the end of a finished reading. */
 		tipLead: 'Die Deutungen hier sind kostenlos. Wenn dir diese etwas gebracht hat:',
-		busy: 'Gerade gab es schon viele Deutungen. Schau etwas später wieder vorbei.',
+		busy: 'Du hast gerade schon viele Deutungen bekommen. Schau bitte später wieder vorbei.',
 		unavailable: 'Die Deutungen machen gerade Pause. Versuch es später noch einmal.',
 		stopped: 'Die Deutung wurde zu früh abgebrochen.',
 		retry: 'Erneut versuchen',
@@ -220,6 +220,7 @@ const de: Messages = {
 	},
 	table: {
 		calculating: 'wird berechnet…',
+		retrograde: 'rückläufig',
 		counts: (points: number, aspects: number) =>
 			`${points} ${points === 1 ? 'Punkt' : 'Punkte'} · ${aspects} ${aspects === 1 ? 'Aspekt' : 'Aspekte'}`,
 		hint: 'Tippe auf den Namen eines Planeten oder auf einen Aspekt, um eine kurze Deutung zu sehen.',
@@ -286,7 +287,7 @@ const de: Messages = {
 		secondTitle: 'Zweite Person',
 		next: 'Weiter: zweite Person',
 		edit: 'Ändern',
-		secondLocal: 'Das Horoskop der zweiten Person wird in deinem Browser berechnet. Nichts wird gespeichert oder gesendet.',
+		secondLocal: 'Das Horoskop der zweiten Person wird in deinem Browser berechnet. Nichts wird auf einem Server gespeichert.',
 		sameSettings: (s: string) => `Dieselben Einstellungen wie beim ersten Horoskop: ${s}`,
 		show: 'Kompatibilität anzeigen',
 		cancel: 'Abbrechen',
@@ -299,13 +300,13 @@ const de: Messages = {
 		numbered: (sign: string, n: number) => `${sign} ${n}`,
 		shared: 'Geteilte Kompatibilität',
 		counts: (total: number, harmonious: number, tense: number, conjunctions: number) =>
-			`${total} ${total === 1 ? 'Aspekt' : 'Aspekte'} zwischen euren Horoskopen: ${harmonious} harmonische, ${tense} spannungsreiche, ${conjunctions} ${conjunctions === 1 ? 'Konjunktion' : 'Konjunktionen'}.`,
+			`${total} ${total === 1 ? 'Aspekt' : 'Aspekte'} zwischen euren Horoskopen: ${harmonious} ${harmonious === 1 ? 'harmonischer' : 'harmonische'}, ${tense} ${tense === 1 ? 'spannungsreicher' : 'spannungsreiche'}, ${conjunctions} ${conjunctions === 1 ? 'Konjunktion' : 'Konjunktionen'}.`,
 		closest: (list: string) => `Die engsten: ${list}.`,
 		contact: (aLabel: string, aBody: string, aspect: string, bLabel: string, bBody: string) =>
 			`${aBody} (${aLabel}) und ${bBody} (${bLabel}): ${aspect}`,
 		noContacts: 'Keine Aspekte zwischen diesen Horoskopen innerhalb der Orben.',
 		unknownTime: (label: string) =>
-			`${label}: Die Geburtszeit ist unbekannt, daher ist der Mond nur ungefähr bestimmt, Aszendent und Häuser fehlen.`,
+			`${label}: Die Geburtszeit ist unbekannt, daher ist der Mond nur ungefähr bestimmt, und Aszendent und Häuser fehlen.`,
 		timeUnknownCell: 'Zeit unbekannt',
 		change: 'Zweite Person ändern',
 		back: 'Zurück zum Einzelhoroskop',
@@ -383,7 +384,7 @@ const de: Messages = {
 		style: { label: 'Horoskopstil', north: 'Nordindisch', south: 'Südindisch' },
 		d1: 'Geburtshoroskop',
 		d9: 'Navamsa (D9)',
-		d9Note: 'Das Neuntel-Horoskop, neben dem Geburtshoroskop gelesen, für die innere Seite jedes Planeten.',
+		d9Note: 'Das Neuntel-Horoskop. Es wird neben dem Geburtshoroskop gelesen und zeigt die innere Seite jedes Planeten.',
 		table: {
 			graha: 'Planet',
 			sign: 'Zeichen',
@@ -456,8 +457,8 @@ const de: Messages = {
 		strongest: 'Am stärksten an diesem Tag',
 		quiet: 'An diesem Tag keine großen Transite. Eine ruhige Phase.',
 		next12: 'Die nächsten 12 Monate',
-		moon: (sign: string) => `Mond in ${sign}`,
-		moonHouse: (sign: string, house: number) => `Mond in ${sign}, dein ${house}. Haus`,
+		moon: (sign: string) => `Mond ${inSign(sign)}`,
+		moonHouse: (sign: string, house: number) => `Mond ${inSign(sign)}, in deinem ${house}. Haus`,
 		span: (start: string, end: string) => `${start} bis ${end}`,
 		exact: (day: string) => `exakt am ${day}`,
 		wasExact: (day: string) => `war exakt am ${day}`,
@@ -475,7 +476,7 @@ const de: Messages = {
 		theme: { jupiter: 'Wachstum und Glück', saturn: 'Prüfungen und Struktur', uranus: 'plötzlicher Wandel', neptune: 'Träume und Nebel', pluto: 'tiefer Wandel' },
 		area: {
 			sun: 'in deinem Wesen', moon: 'in deinen Gefühlen', mercury: 'in deinem Denken und Reden', venus: 'in Liebe und Geld', mars: 'in Antrieb und Wut',
-			jupiter: 'in deinem Glück', saturn: 'in deinen Pflichten', asc: 'in deiner Wirkung auf andere', mc: 'in Beruf und Ansehen'
+			jupiter: 'in deinen Hoffnungen und Überzeugungen', saturn: 'in deinen Pflichten', asc: 'in deiner Wirkung auf andere', mc: 'in Beruf und Ansehen'
 		},
 		meaning: (theme: string, area: string) => `${theme} ${area}`,
 		overall: 'Insgesamt',

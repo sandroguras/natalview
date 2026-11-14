@@ -24,7 +24,7 @@ export const BOT_TERMS: Record<BotTermsLocale, BotTerms> = {
 			{
 				heading: 'What you buy',
 				body: [
-					'The bot sells two texts about your birth chart, paid in Telegram Stars: an in-depth reading of your chart and a compatibility reading with someone you enter. It also answers questions about your chart for free, up to 3 a day.',
+					'The bot sells two texts about your birth chart, paid in Telegram Stars: an in-depth reading of your chart and a compatibility reading for you and someone whose details you enter. It also answers questions about your chart for free, up to 3 in 24 hours.',
 					'The texts are made by Claude, an AI model from Anthropic. They are for self-reflection.',
 					'They are not predictions, and not medical, legal or financial advice.'
 				]
@@ -68,7 +68,7 @@ export const BOT_TERMS: Record<BotTermsLocale, BotTerms> = {
 			{
 				heading: 'Что ты покупаешь',
 				body: [
-					'Бот продаёт два текста о твоей натальной карте за звёзды Telegram: подробный разбор твоей карты и разбор совместимости с человеком, которого ты укажешь. А ещё он бесплатно отвечает на вопросы о твоей карте, до 3 в день.',
+					'Бот продаёт два текста о твоей натальной карте за звёзды Telegram: подробный разбор твоей карты и разбор совместимости с человеком, которого ты укажешь. А ещё он бесплатно отвечает на вопросы о твоей карте, до 3 за 24 часа.',
 					'Тексты пишет Claude, модель ИИ от Anthropic. Они нужны для самопознания.',
 					'Это не предсказания и не медицинский, юридический или финансовый совет.'
 				]
@@ -87,7 +87,7 @@ export const BOT_TERMS: Record<BotTermsLocale, BotTerms> = {
 			{
 				heading: 'Возврат',
 				body: [
-					'Если бот не смог сделать текст, он сам вернёт звёзды и скажет об этом.',
+					'Если бот не сможет подготовить текст, он сам вернёт звёзды и сообщит об этом.',
 					'По любым другим вопросам о возврате отправь боту /paysupport в течение 14 дней после оплаты.'
 				]
 			},
@@ -112,8 +112,8 @@ export const BOT_TERMS: Record<BotTermsLocale, BotTerms> = {
 			{
 				heading: 'Що ти купуєш',
 				body: [
-					'Бот продає два тексти про твою натальну карту за зірки Telegram: детальний розбір твоєї карти і розбір сумісності з людиною, яку ти вкажеш. А ще він безкоштовно відповідає на запитання про твою карту, до 3 на день.',
-					'Тексти пише Claude, модель ШІ від Anthropic. Вони потрібні для самопізнання.',
+					'Бот продає два тексти про твою натальну карту за зірки Telegram: детальний розбір твоєї карти і розбір сумісності з людиною, яку ти вкажеш. А ще він безкоштовно відповідає на запитання про твою карту, до 3 за 24 години.',
+					'Тексти пише Claude, модель ШІ від Anthropic. Вони призначені для самопізнання.',
 					'Це не передбачення і не медична, юридична чи фінансова порада.'
 				]
 			},
@@ -121,17 +121,17 @@ export const BOT_TERMS: Record<BotTermsLocale, BotTerms> = {
 				heading: 'Ціни',
 				body: [
 					'Детальний розбір твоєї карти коштує 25 зірок. Розбір сумісності коштує 35 зірок. Відповіді на запитання безкоштовні, до 3 за 24 години.',
-					'Ціну видно в рахунку до оплати. Якщо ти не сплатиш, нічого не спишеться.'
+					'Ціну видно в рахунку до оплати. Якщо ти не оплатиш рахунок, нічого не буде списано.'
 				]
 			},
 			{
 				heading: 'Доставка',
-				body: ['Текст приходить у чат одразу після оплати. Зазвичай це займає менше хвилини.']
+				body: ['Текст приходить у чат одразу після оплати. Зазвичай на це йде менше хвилини.']
 			},
 			{
 				heading: 'Повернення',
 				body: [
-					'Якщо бот не зміг зробити текст, він сам поверне зірки й скаже про це.',
+					'Якщо бот не зможе створити текст, він сам поверне зірки й повідомить про це.',
 					'З будь-яких інших питань про повернення надішли боту /paysupport протягом 14 днів після оплати.'
 				]
 			},

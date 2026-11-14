@@ -128,7 +128,7 @@ const ro: Messages = {
 		sharedChart: 'Hartă distribuită',
 		mismatch: 'Ceva pare în neregulă cu acest calcul',
 		polarHouses: 'Sistemul Placidus nu e definit atât de departe de ecuator, așa că afișăm casele Porphyry.',
-		unknownTime: 'Ora nașterii necunoscută: Luna poate fi deplasată cu până la 7°, iar casele și Ascendentul sunt ascunse.',
+		unknownTime: 'Ora nașterii este necunoscută: poziția Lunii poate varia cu până la 7°, iar casele și Ascendentul sunt ascunse.',
 		readingFocus: 'Tema interpretării',
 		imageError: 'Nu am putut crea imaginea. Încearcă fișierul text.'
 	},
@@ -138,7 +138,7 @@ const ro: Messages = {
 		share: 'Distribuie',
 		copyLink: 'Copiază linkul',
 		copied: 'Copiat',
-		deep: 'Interpretare amplă, anul care vine',
+		deep: 'Interpretare amplă și anul care vine',
 		makeOwn: 'Fă-ți propria hartă',
 		editDetails: 'Modifică datele',
 		gotIt: 'Am înțeles'
@@ -156,8 +156,8 @@ const ro: Messages = {
 		saved: 'Imagine salvată',
 		savedDrop: 'Imagine salvată. Trage-o în postare',
 		pasteNote: (keys: string) => `Imagine copiată. Apasă ${keys} în fereastra postării`,
-		sheetHint: 'Se deschide meniul telefonului: alege acolo aplicația',
-		desktopHint: (keys: string) => `Imaginea se copiază: în fereastra postării apasă ${keys}`,
+		sheetHint: 'Se deschide meniul de distribuire al telefonului: alege acolo aplicația',
+		desktopHint: (keys: string) => `Imaginea a fost copiată: în fereastra postării apasă ${keys}`,
 		formatLabel: 'Formatul imaginii',
 		formatTall: 'Obișnuită',
 		formatInstagram: '4:5 pentru Instagram',
@@ -165,7 +165,7 @@ const ro: Messages = {
 		nativeTitle: 'Harta mea natală',
 		/** The tick that shares and downloads pictures without the link and the birth data. */
 		incognito: 'Incognito',
-		incognitoHint: 'Fără link, dată, oră și loc al nașterii',
+		incognitoHint: 'Fără link, fără data, ora și locul nașterii',
 		/** Over "Copy link" while incognito is on. */
 		incognitoOn: 'Modul incognito este activ'
 	},
@@ -204,7 +204,7 @@ const ro: Messages = {
 		morePair: 'O altă latură a relației voastre',
 		/** Above the Buy me a coffee button at the end of a finished reading. */
 		tipLead: 'Interpretările de aici sunt gratuite. Dacă aceasta ți-a folosit:',
-		busy: 'Ai primit destule interpretări deocamdată. Revino puțin mai târziu.',
+		busy: 'Ai primit deja multe interpretări. Revino puțin mai târziu.',
 		unavailable: 'Interpretările se odihnesc acum. Încearcă din nou mai târziu.',
 		stopped: 'Interpretarea s-a oprit prea devreme.',
 		retry: 'Încearcă din nou',
@@ -217,6 +217,7 @@ const ro: Messages = {
 	},
 	table: {
 		calculating: 'se calculează…',
+		retrograde: 'retrograd',
 		counts: (points: number, aspects: number) =>
 			`${points} ${POINTS[plural.select(points)] ?? POINTS.other} · ${aspects} ${ASPECTS[plural.select(aspects)] ?? ASPECTS.other}`,
 		hint: 'Atinge numele unei planete sau un aspect pentru o scurtă explicație.',
@@ -284,7 +285,7 @@ const ro: Messages = {
 		secondTitle: 'A doua persoană',
 		next: 'Continuă: a doua persoană',
 		edit: 'Modifică',
-		secondLocal: 'Harta ei se calculează în browserul tău. Nimic nu este salvat sau trimis.',
+		secondLocal: 'Harta celei de-a doua persoane se calculează în browserul tău. Nimic nu se salvează pe un server.',
 		sameSettings: (s: string) => `Aceleași setări ca la prima hartă: ${s}`,
 		show: 'Arată compatibilitatea',
 		cancel: 'Anulează',
@@ -301,10 +302,10 @@ const ro: Messages = {
 		closest: (list: string) => `Cele mai exacte: ${list}.`,
 		contact: (aLabel: string, aBody: string, aspect: string, bLabel: string, bBody: string) =>
 			`${aBody} (${aLabel}) și ${bBody} (${bLabel}): ${aspect}`,
-		noContacts: 'Între aceste hărți nu există aspecte în limitele orbelor.',
+		noContacts: 'Între aceste hărți nu există aspecte în limitele de orb admise.',
 		unknownTime: (label: string) =>
 			`${label}: ora nașterii nu este cunoscută, așa că Luna este aproximativă, iar Ascendentul și casele sunt omise.`,
-		timeUnknownCell: 'ora necunoscută',
+		timeUnknownCell: 'oră necunoscută',
 		change: 'Schimbă a doua persoană',
 		back: 'Înapoi la o singură hartă',
 		privacy: 'Acest link conține datele de naștere ale a două persoane.',
@@ -325,16 +326,16 @@ const ro: Messages = {
 	aiPair: {
 		intro: [
 			'Ești un astrolog atent și cu experiență.',
-			'Mai jos sunt două hărți natale, Person A și Person B, și aspectele dintre ele. Explică într-un limbaj simplu și cald cât de bine se potrivesc cele două persoane.'
+			'Mai jos sunt două hărți natale, Person A și Person B, și aspectele dintre ele. Explică într-un limbaj simplu și cald cum se potrivesc cele două persoane.'
 		],
 		focus: (topic: string) => `Tema: ${topic}.`,
 		guidelinesTitle: 'Indicații:',
 		guidelines: [
-			'- Tratează astrologia ca pe un instrument de reflecție, nu ca pe o soartă. Nu spune niciodată că o relație este condamnată sau predestinată.',
+			'- Tratează astrologia ca pe un instrument de reflecție, nu ca pe o sentință a sorții. Nu spune niciodată că o relație este condamnată sau predestinată.',
 			'- Fără sfaturi medicale, juridice sau financiare.',
-			'- Începe cu imaginea de ansamblu a ambilor (Soare, Lună, Ascendent), apoi treci la cele mai puternice aspecte dintre hărți.',
+			'- Începe cu imaginea de ansamblu a fiecăruia (Soare, Lună, Ascendent), apoi treci la cele mai puternice aspecte dintre hărți.',
 			'- Menționează contactele concrete pe care se bazează fiecare idee.',
-			'- Arată atât punctele forte, cât și fricțiunile, și cum se poate lucra cu ele.',
+			'- Arată atât punctele forte, cât și fricțiunile, plus cum se poate lucra cu fricțiunile.',
 			'- La final, invită la întrebări suplimentare.'
 		],
 		unknownTime: (who: string) =>
@@ -361,13 +362,13 @@ const ro: Messages = {
 		rename: 'Redenumește',
 		forget: 'Uită',
 		forgetAsk: (name: string) => `Uiți de ${name}?`,
-		forgetAll: 'Uită tot',
+		forgetAll: 'Uită toate persoanele',
 		forgetAllAsk: 'Uiți toate persoanele salvate în acest browser?',
 		storage: 'Salvate doar în acest browser, pe acest dispozitiv. Dacă ștergi datele site-ului din browser, dispar și ele.',
 		failed: 'Acest browser nu a permis salvarea. Ferestrele private o blochează adesea.',
 		orSomeoneNew: 'sau cineva nou',
 		newChart: 'Hartă nouă',
-		timeUnknown: 'ora necunoscută'
+		timeUnknown: 'oră necunoscută'
 	},
 	/** The Vedic (Jyotish) chart page at /vedic. */
 	vedic: {
@@ -381,7 +382,7 @@ const ro: Messages = {
 		style: { label: 'Stilul hărții', north: 'Nord-indian', south: 'Sud-indian' },
 		d1: 'Harta natală',
 		d9: 'Navamsa (D9)',
-		d9Note: 'Harta celei de-a noua părți, citită lângă harta natală pentru latura interioară a fiecărei planete.',
+		d9Note: 'Harta împărțirii în nouă, citită alături de harta natală ca să arate latura interioară a fiecărei planete.',
 		table: {
 			graha: 'Planetă',
 			sign: 'Semn',
@@ -408,13 +409,13 @@ const ro: Messages = {
 			current: 'acum',
 			subPeriods: 'Subperioade',
 			none: 'Nicio perioadă în curs: ciclul de 120 de ani socotit de la această naștere s-a încheiat.',
-			line: (maha: string, antar: string) => `Perioadă: ${maha}, subperioadă: ${antar}`,
+			line: (maha: string, antar: string) => `Perioada ${maha}, subperioada ${antar}`,
 			until: (name: string, date: string) => `${name} până în ${date}`
 		},
 		unknown: {
-			chandra: 'Casele sunt numărate din semnul Lunii (Chandra lagna), pentru că ora nașterii este necunoscută.',
+			chandra: 'Casele sunt numărate de la semnul Lunii (Chandra lagna), pentru că ora nașterii este necunoscută.',
 			noHouses: 'În această zi Luna își schimbă semnul, așa că fără ora nașterii harta nu are case.',
-			southOnly: 'Afișată în stil sud-indian: cel nord-indian are nevoie de o primă casă.',
+			southOnly: 'Afișată în stil sud-indian: cel nord-indian are nevoie de casa 1.',
 			noDasha: 'Perioadele și navamsa au nevoie de ora nașterii: o oră mută datele cu luni întregi. Adaugă ora nașterii ca să le vezi.'
 		},
 		skipLabel: 'Hartă vedică. Apasă pentru a sări peste animație.',
@@ -455,7 +456,7 @@ const ro: Messages = {
 		quiet: 'Niciun tranzit mare în această zi. O perioadă liniștită.',
 		next12: 'Următoarele 12 luni',
 		moon: (sign: string) => `Luna în ${sign}`,
-		moonHouse: (sign: string, house: number) => `Luna în ${sign}, casa ta ${house}`,
+		moonHouse: (sign: string, house: number) => `Luna în ${sign}, în casa ${house} din harta ta`,
 		span: (start: string, end: string) => `${start} → ${end}`,
 		exact: (day: string) => `exact pe ${day}`,
 		wasExact: (day: string) => `a fost exact pe ${day}`,
@@ -467,13 +468,13 @@ const ro: Messages = {
 			opposition: (t: string, n: string) => `${t} în opoziție cu ${n}`
 		},
 		natal: {
-			sun: 'Soarele tău', moon: 'Luna ta', mercury: 'Mercurul tău', venus: 'Venus ta', mars: 'Marte tău',
-			jupiter: 'Jupiter tău', saturn: 'Saturnul tău', asc: 'Ascendentul tău', mc: 'Mijlocul Cerului tău'
+			sun: 'Soarele tău', moon: 'Luna ta', mercury: 'Mercurul tău', venus: 'Venus a ta', mars: 'Marte al tău',
+			jupiter: 'Jupiterul tău', saturn: 'Saturnul tău', asc: 'Ascendentul tău', mc: 'Mijlocul Cerului tău'
 		},
 		theme: { jupiter: 'creștere și noroc', saturn: 'încercări și structură', uranus: 'schimbare bruscă', neptune: 'vise și ceață', pluto: 'transformare profundă' },
 		area: {
-			sun: 'în cine ești', moon: 'în emoțiile tale', mercury: 'în felul în care gândești și vorbești', venus: 'în dragoste și bani', mars: 'în energie și furie',
-			jupiter: 'în norocul tău', saturn: 'în îndatoririle tale', asc: 'în felul în care te văd ceilalți', mc: 'în carieră și reputație'
+			sun: 'în identitatea ta', moon: 'în emoțiile tale', mercury: 'în felul în care gândești și vorbești', venus: 'în dragoste și bani', mars: 'în energie și furie',
+			jupiter: 'în speranțele și convingerile tale', saturn: 'în îndatoririle tale', asc: 'în felul în care te văd ceilalți', mc: 'în carieră și reputație'
 		},
 		meaning: (theme: string, area: string) => `${theme} ${area}`,
 		overall: 'În ansamblu',

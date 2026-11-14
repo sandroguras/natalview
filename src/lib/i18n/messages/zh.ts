@@ -18,7 +18,7 @@ const zh: Messages = {
 		pairLede: '你和你在乎的人：看看你们的星盘在哪里交汇。'
 	},
 	home: {
-		tabsLabel: '本命星盘、合盘或印度占星星盘',
+		tabsLabel: '本命星盘、合盘或吠陀星盘',
 		single: '本命盘',
 		pair: '合盘',
 		vedic: '印度占星',
@@ -38,7 +38,7 @@ const zh: Messages = {
 		dateFormatHint: 'YYYY.MM.DD',
 		datePlaceholder: 'YYYY.MM.DD',
 		noSuchDate: '没有这个日期',
-		badDay: '日期：01 至 31',
+		badDay: '日：01 至 31',
 		badMonth: '月份：01 至 12',
 		calendar: '从日历中选择日期',
 		calendarTitle: '从日历中选择',
@@ -52,18 +52,18 @@ const zh: Messages = {
 		offsetEdit: '修改',
 		offsetReset: '重置',
 		offsetFormatError: '请使用 +04:00 或 -05:30 这样的格式。',
-		offsetSetByYou: '你手动设置',
+		offsetSetByYou: '手动设置',
 		offsetLmt: '地方平时',
 		offsetDst: '夏令时',
 		pre1970: '1970 年以前出生，请核对 UTC 时差',
-		lmtNote: '在标准时区出现之前，时钟跟随太阳。对这个地点，我们使用地方平时。',
+		lmtNote: '在标准时区出现之前，时间以太阳为准。这个地点我们采用地方平时。',
 		limitedTesting: '这一年份的测试还比较有限，但位置应该仍然准确。',
 		overlap: (tz: string) => `由于时钟回拨，这个时间在 ${tz} 出现了两次。是哪一次？`,
 		overlapFirst: (offset: string) => `第一次（${offset}）`,
 		overlapSecond: (offset: string) => `第二次（${offset}）`,
 		gap: '这里的时钟向前拨快了，所以这个时间并不存在。',
 		gapUse: (time: string) => `改用 ${time}`,
-		outOfRange: '我们可以计算 1800 年至 2399 年之间的出生。',
+		outOfRange: '我们可以计算 1800 年至 2399 年之间出生的星盘。',
 		settings: '设置',
 		zodiac: '黄道',
 		tropical: '回归黄道',
@@ -81,7 +81,7 @@ const zh: Messages = {
 	},
 	place: {
 		label: '出生地',
-		placeholder: '城市，例如 北京 或 上海',
+		placeholder: '城市，例如北京或上海',
 		formerly: (name: string) => `旧称 ${name}`,
 		also: (name: string) => `又称 ${name}`,
 		noMatch: '没有找到。换一种写法试试，或者输入经纬度。',
@@ -92,7 +92,7 @@ const zh: Messages = {
 		longitude: '经度',
 		longitudePlaceholder: '经度，例如 116.40',
 		timeZone: '时区',
-		useThese: '使用这些',
+		useThese: '使用此坐标',
 		loadError: '无法加载地点。请检查网络连接，或者输入经纬度。',
 		rangeError: '纬度必须在 −90 到 90 之间，经度必须在 −180 到 180 之间。'
 	},
@@ -113,7 +113,7 @@ const zh: Messages = {
 		rising: '上升',
 		sharedChart: '分享的星盘',
 		mismatch: '这次计算的结果似乎有些不对',
-		polarHouses: '在离赤道这么远的地方，普拉西度制无法定义，因此显示的是波菲利制宫位。',
+		polarHouses: '普拉西度制在离赤道这么远的地方无法成立，因此改用波菲利制宫位。',
 		unknownTime: '出生时间未知：月亮位置可能偏差多达 7°，宫位和上升点已隐藏。',
 		readingFocus: '解读重点',
 		imageError: '无法生成图片。请改用文本文件。'
@@ -143,7 +143,7 @@ const zh: Messages = {
 		savedDrop: '图片已保存，把它拖进帖子里',
 		pasteNote: (keys: string) => `图片已复制，在帖子里按 ${keys} 粘贴`,
 		sheetHint: '将打开手机的分享菜单：在那里选择应用',
-		desktopHint: (keys: string) => `图片会被复制：在帖子里按 ${keys} 粘贴`,
+		desktopHint: (keys: string) => `图片已复制：在帖子里按 ${keys} 粘贴`,
 		formatLabel: '图片格式',
 		formatTall: '标准',
 		formatInstagram: 'Instagram 4:5',
@@ -157,7 +157,7 @@ const zh: Messages = {
 	},
 	deep: {
 		title: '深度解读',
-		body: '即将推出。我们正在了解大家是否需要这项服务。你没有被收取任何费用。',
+		body: '即将推出。我们正在了解大家是否需要这项服务。没有产生任何费用。',
 		hint: '在此之前，“获取我的解读”会在这里免费为你写一份解读。'
 	},
 	/** The on-site reading: the button, the reading view and its messages. */
@@ -167,7 +167,7 @@ const zh: Messages = {
 		getPair: '获取合盘解读',
 		openPair: '打开合盘解读',
 		sub: (topic: string) => `在这里专门为你撰写：${topic}`,
-		privacy: '你的星盘（行星位置，绝不包括你的名字）会发送给 Anthropic 的 Claude 来撰写解读。它不会被用于训练，我们也不会保存你的星盘或解读。',
+		privacy: '你的星盘（行星位置，绝不包括你的名字）会发送给 Anthropic 的 Claude，用来撰写解读。这些数据不会用于训练，我们也不会保存你的星盘或解读。',
 		title: (topic: string) => `你的解读 · ${topic}`,
 		titlePair: (topic: string) => `你们的合盘 · ${topic}`,
 		close: '关闭',
@@ -179,18 +179,18 @@ const zh: Messages = {
 		watchOut: '需要留意',
 		summary: '一段话总结',
 		disclaimer: '星盘是一种用于自我反思的象征语言，而非命运的定论。',
-		keep: '这份解读不会保存在任何地方。请保存：',
+		keep: '这份解读不会保存在任何地方。请自行保存：',
 		copy: '复制文本',
 		copied: '已复制',
 		save: '保存为 .txt',
 		/** Short labels for the reading view's top bar (the full ones are their accessible names). */
 		copyShort: '复制',
 		saveShort: '保存',
-		more: '阅读你星盘的另一面',
+		more: '看看你星盘的另一面',
 		morePair: '你们关系的另一面',
 		/** Above the Buy me a coffee button at the end of a finished reading. */
 		tipLead: '这里的解读是免费的。如果这份解读对你有帮助：',
-		busy: '目前解读次数已经较多，请稍后再来。',
+		busy: '你短时间内的解读次数较多，请稍后再来。',
 		unavailable: '解读暂时休息中，请稍后再试。',
 		stopped: '解读提前中断了。',
 		retry: '重试',
@@ -203,6 +203,7 @@ const zh: Messages = {
 	},
 	table: {
 		calculating: '计算中…',
+		retrograde: '逆行',
 		counts: (points: number, aspects: number) => `${points} 个点 · ${aspects} 个相位`,
 		hint: '点按行星名称或相位，即可查看简短解读。',
 		inSign: (body: string, sign: string) => `${body}落在${sign}`,
@@ -268,7 +269,7 @@ const zh: Messages = {
 		secondTitle: '第二个人',
 		next: '下一步：第二个人',
 		edit: '修改',
-		secondLocal: '对方的星盘在你的浏览器里计算。不会保存或发送任何内容。',
+		secondLocal: '对方的星盘在你的浏览器里计算，服务器不保存任何数据。',
 		sameSettings: (s: string) => `与第一张星盘设置相同：${s}`,
 		show: '查看合盘',
 		cancel: '取消',
@@ -377,7 +378,7 @@ const zh: Messages = {
 			or: (a: string, b: string) => `${a}或${b}`
 		},
 		lagna: '拉格纳',
-		lagnaPlain: '上升',
+		lagnaPlain: '上升星座',
 		sanskrit: { sun: '苏利耶', moon: '钱德拉', mars: '曼加拉', mercury: '布达', jupiter: '古鲁', venus: '舒克拉', saturn: '沙尼', rahu: '罗睺', ketu: '计都' },
 		abbr: { lagna: 'As', sun: 'Su', moon: 'Mo', mars: 'Ma', mercury: 'Me', jupiter: 'Ju', venus: 'Ve', saturn: 'Sa', rahu: 'Ra', ketu: 'Ke' },
 		nakshatras: [
@@ -391,13 +392,13 @@ const zh: Messages = {
 			timeline: '你一生的大运',
 			current: '当前',
 			subPeriods: '小运',
-			none: '没有正在进行的大运：从这次出生起算的 120 年周期已经结束。',
+			none: '没有正在进行的大运：从出生起算的 120 年周期已经结束。',
 			line: (maha: string, antar: string) => `${maha}大运，${antar}小运`,
 			until: (name: string, date: string) => `${name}至${date}`
 		},
 		unknown: {
 			chandra: '因为出生时间未知，宫位从月亮所在的星座起算（Chandra lagna）。',
-			noHouses: '这一天月亮会换星座，所以没有出生时间，星盘就没有宫位。',
+			noHouses: '这一天月亮会换星座，所以没有出生时间就无法排出宫位。',
 			southOnly: '以南印度式显示：北印度式需要第一宫。',
 			noDasha: '大运和九分盘需要出生时间：相差一小时，日期就会差几个月。添加出生时间即可查看。'
 		},
@@ -434,9 +435,9 @@ const zh: Messages = {
 		play: '播放',
 		pause: '暂停',
 		today: '今天',
-		yourSky: '你的天空',
+		yourSky: '你的天象',
 		strongest: '这一天最强的行运',
-		quiet: '这一天没有大的行运。一段平静的时期。',
+		quiet: '这一天没有明显的行运，比较平静。',
 		next12: '未来 12 个月',
 		moon: (sign: string) => `月亮在${sign}`,
 		moonHouse: (sign: string, house: number) => `月亮在${sign}，你的第${house}宫`,
@@ -457,13 +458,13 @@ const zh: Messages = {
 		theme: { jupiter: '成长与好运', saturn: '考验与秩序', uranus: '突然的变化', neptune: '梦想与迷雾', pluto: '深层转变' },
 		area: {
 			sun: '自我', moon: '情绪', mercury: '思考与表达', venus: '爱情与金钱', mars: '行动力与怒气',
-			jupiter: '运气', saturn: '责任', asc: '给人的印象', mc: '事业与名声'
+			jupiter: '希望与信念', saturn: '责任', asc: '给人的印象', mc: '事业与名声'
 		},
 		meaning: (theme: string, area: string) => `${area}方面：${theme}`,
 		overall: '总体',
-		readingToday: '针对你今天的天空',
-		readingOn: (date: string) => `针对你${date}的天空`,
-		viewTitle: (date: string) => `你的天空 · ${date}`
+		readingToday: '为你今天的天象而写',
+		readingOn: (date: string) => `为你${date}的天象而写`,
+		viewTitle: (date: string) => `你的天象 · ${date}`
 	}
 };
 
