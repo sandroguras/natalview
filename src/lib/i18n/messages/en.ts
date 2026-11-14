@@ -366,6 +366,8 @@ const en = {
 		/** The reading button on a saved person's chart (not on your own). */
 		getReading: (name: string) => `Get ${name}’s reading`,
 		openReading: (name: string) => `Open ${name}’s reading`,
+		/** The reading view's title for a saved person's chart. */
+		readingTitle: (name: string, topic: string) => `${name}’s reading · ${topic}`,
 		rename: 'Rename',
 		forget: 'Forget',
 		forgetAsk: (name: string) => `Forget ${name}?`,

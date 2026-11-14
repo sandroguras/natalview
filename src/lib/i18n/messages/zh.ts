@@ -345,6 +345,8 @@ const zh: Messages = {
 		savedAs: (name: string) => `已保存为“${name}”`,
 		getReading: (name: string) => `获取${name}的解读`,
 		openReading: (name: string) => `打开${name}的解读`,
+		/** The reading view's title for a saved person's chart. */
+		readingTitle: (name: string, topic: string) => `${name}的解读 · ${topic}`,
 		rename: '重命名',
 		forget: '删除',
 		forgetAsk: (name: string) => `删除“${name}”？`,

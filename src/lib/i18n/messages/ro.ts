@@ -361,6 +361,8 @@ const ro: Messages = {
 		savedAs: (name: string) => `S-a salvat ca ${name}`,
 		getReading: (name: string) => `Obține interpretarea pentru ${name}`,
 		openReading: (name: string) => `Deschide interpretarea pentru ${name}`,
+		/** The reading view's title for a saved person's chart. */
+		readingTitle: (name: string, topic: string) => `Interpretarea pentru ${name} · ${topic}`,
 		rename: 'Redenumește',
 		forget: 'Uită',
 		forgetAsk: (name: string) => `Uiți de ${name}?`,

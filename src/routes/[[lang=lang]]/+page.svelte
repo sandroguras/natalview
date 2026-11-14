@@ -123,7 +123,15 @@
 		const p = people.find(f);
 		return p ? (p.me ? msg.people.you : p.name) : null;
 	};
-	const pairNames = $derived(view === 'pair' && pair ? { a: savedName(form), b: savedName(formB) } : null);
+	/** A saved person's own chart (not the visitor's): its readings are about them, and the text shows their name. */
+	const otherPerson = $derived.by(() => {
+		if (view !== 'single' || !showResult || !chart) return null;
+		const p = people.find(form);
+		return p && !p.me ? p.name : null;
+	});
+	const pairNames = $derived(
+		view === 'pair' && pair ? { a: savedName(form), b: savedName(formB) } : otherPerson ? { a: otherPerson, b: null } : null
+	);
 	$effect(() => {
 		people.pairNames = pairNames;
 	});
@@ -570,7 +578,8 @@
 						? { mode: 'sky', chart, day: s.day, dateLabel: dayMonthYear(i18n.locale, jdToDate(s.jd)), payload: () => skyPayload(s.chart, s.spans ?? [], s.jd, s.day) }
 						: { mode: 'single', chart }
 				: null,
-			i18n.locale
+			i18n.locale,
+			!!otherPerson && !(skyHere && s?.on)
 		);
 	});
 

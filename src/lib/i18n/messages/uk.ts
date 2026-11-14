@@ -374,6 +374,8 @@ const uk: Messages = {
 		savedAs: (name: string) => `Збережено як ${name}`,
 		getReading: (name: string) => `Отримати розбір: ${name}`,
 		openReading: (name: string) => `Відкрити розбір: ${name}`,
+		/** The reading view's title for a saved person's chart. */
+		readingTitle: (name: string, topic: string) => `Розбір: ${name} · ${topic}`,
 		rename: 'Перейменувати',
 		forget: 'Забути',
 		forgetAsk: (name: string) => `Забути ${name}?`,

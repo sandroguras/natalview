@@ -361,6 +361,8 @@ const es: Messages = {
 		savedAs: (name: string) => `Se guardó como ${name}`,
 		getReading: (name: string) => `Obtener la lectura de ${name}`,
 		openReading: (name: string) => `Abrir la lectura de ${name}`,
+		/** The reading view's title for a saved person's chart. */
+		readingTitle: (name: string, topic: string) => `Lectura de ${name} · ${topic}`,
 		rename: 'Renombrar',
 		forget: 'Olvidar',
 		forgetAsk: (name: string) => `¿Olvidar a ${name}?`,

@@ -33,8 +33,16 @@
 	/** The chart (and sky) the shown reading was written from. */
 	const ctx = $derived(entry?.ctx ?? null);
 	const open = $derived(!!page.state.reading && !!entry && !!ctx);
+	/** A saved person's chart (not the visitor's): the title names them. */
+	const about = $derived(reading.mode === 'single' && people.pairNames && !people.pairNames.b ? people.pairNames.a : null);
 	const title = $derived(
-		entry ? (entry.dateLabel ? msg.sky.viewTitle(entry.dateLabel) : (reading.mode === 'pair' ? msg.reading.titlePair : msg.reading.title)(topicName(entry.topic))) : ''
+		entry
+			? entry.dateLabel
+				? msg.sky.viewTitle(entry.dateLabel)
+				: reading.mode === 'single' && about
+					? msg.people.readingTitle(about, topicName(entry.topic))
+					: (reading.mode === 'pair' ? msg.reading.titlePair : msg.reading.title)(topicName(entry.topic))
+			: ''
 	);
 	const others = $derived(entry ? topics.filter((t) => t !== entry.topic) : []);
 
