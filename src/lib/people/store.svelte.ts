@@ -20,6 +20,8 @@ class PeopleStore {
 	ready = $state(false);
 	/** The browser refused the last write. */
 	failed = $state(false);
+	/** The pair on screen's names ("You", "Tanya", or null for someone not saved), set by the home page. */
+	pairNames = $state<{ a: string | null; b: string | null } | null>(null);
 	/** The saved person whose chart is on screen (set by the home page), for the reading button. */
 	current = $state<Person | null>(null);
 	/** The people sheet (the header button, or Edit next to the chips). */

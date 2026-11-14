@@ -126,7 +126,12 @@ function rules(req: WesternRequest, n: PairNames): string[] {
 					`- Address them together ("you two") and call them only "${n.a}" and "${n.b}", never "A", "B", "Person A" or any other name. Inflect these names as ${LANGUAGE_NAMES[req.locale]} grammar needs; any agreement follows the sign's name, never a guessed gender.`,
 					`- Mention each one's Sun sign once, naturally, then just use the name; avoid sentences like "${n.a} has the Sun in ${n.a}".`,
 					`- Whenever you describe a contact between the charts, say whose planet is whose by name, for example "${n.a}'s Mars is opposite ${n.b}'s Moon"; never "one of you" or "the other".`,
-					'- Give strengths and frictions both, and how to work with the frictions. Never call a relationship doomed or destined.'
+					'- Give strengths and frictions both, and how to work with the frictions. Never call a relationship doomed or destined.',
+					...(req.marks
+						? [
+								`- Mark every mention of the two people: put ⟦A:…⟧ around each mention of ${n.a} and ⟦B:…⟧ around each mention of ${n.b}, with the name inside exactly as you write it, inflected as the sentence needs, for example "⟦A:${n.a}⟧ and ⟦B:${n.b}⟧". Only the name goes inside, never other words. Mark them in the paragraphs, the "strengths" and "watchOut" items and the summary; never in headings. The page turns the marks into names, so they are never seen.`
+							]
+						: [])
 				]
 			: []),
 		RULE_SUMMARY,

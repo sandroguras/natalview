@@ -166,8 +166,12 @@ function parse(v: unknown): ReadingRequest {
 		return { mode, topic: oneOf<ReadingTopic>(o.topic, READING_TOPICS), locale: isLocale(o.locale as string) ? (o.locale as ReadingRequest['locale']) : refuse(), chart: chart(o.chart) };
 	}
 	if (mode === 'pair') {
-		const o = exact(v, ['mode', 'topic', 'locale', 'a', 'b', 'cross']);
+		// `marks`: the site asks for the two people's names to be marked in the text (it shows saved names there).
+		const withMarks = typeof v === 'object' && v !== null && 'marks' in v;
+		const o = exact(v, withMarks ? ['mode', 'topic', 'locale', 'a', 'b', 'cross', 'marks'] : ['mode', 'topic', 'locale', 'a', 'b', 'cross']);
+		if (withMarks && o.marks !== true) refuse();
 		return {
+			...(withMarks ? { marks: true as const } : {}),
 			mode,
 			topic: oneOf<PairTopic>(o.topic, PAIR_TOPICS),
 			locale: isLocale(o.locale as string) ? (o.locale as ReadingRequest['locale']) : refuse(),

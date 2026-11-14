@@ -1,6 +1,7 @@
 import { formatDegMin, formatOrb } from '$lib/astro/format';
 import { transitName } from '$lib/transits/text';
-import { pairLabels, type PairLabels, type PairTopic } from '$lib/content/pair';
+import { distinctNames, pairLabels, type PairLabels, type PairNames, type PairTopic } from '$lib/content/pair';
+import { plainMarks, showNames } from './marks';
 import type { Messages } from '$lib/i18n';
 import { grahaName } from '$lib/vedic/names';
 import type { GrahaId, VedicPoint } from '$lib/vedic/types';
@@ -47,18 +48,23 @@ function vedicPlacementWords(p: VedicPoint, m: Messages): string {
 	return parts.join(', ');
 }
 
-/** The reading as plain text, for Copy text and Save as .txt. Basis items the chart doesn't have are left out. */
-export function readingText(r: Reading, ctx: BasisContext, title: string, m: Messages): string {
-	const names = ctx.mode === 'pair' ? pairLabels(ctx.a, ctx.b, m) : undefined;
+/**
+ * The reading as plain text, for Copy text and Save as .txt. Basis items the chart doesn't have are left out.
+ * `saved`: a pair's names from My people, shown as on the page.
+ */
+export function readingText(r: Reading, ctx: BasisContext, title: string, m: Messages, saved?: PairNames | null): string {
+	const names = ctx.mode === 'pair' ? pairLabels(ctx.a, ctx.b, m, saved) : undefined;
+	const who = distinctNames(saved, m);
+	const say = (t: string) => showNames(t, who, m);
 	const blocks: string[] = [title];
 	for (const s of r.sections) {
 		const basis = s.basis.map((ref) => resolveBasis(ref, ctx)).filter((b) => b !== null).map((b) => basisWords(b, m, names));
-		blocks.push([s.heading, ...(basis.length ? [basis.join(' · ')] : [])].join('\n'));
-		blocks.push(...s.paragraphs);
-		if (s.strengths.length) blocks.push([`${m.reading.strengths}:`, ...s.strengths.map((x) => `- ${x}`)].join('\n'));
-		if (s.watchOut.length) blocks.push([`${m.reading.watchOut}:`, ...s.watchOut.map((x) => `- ${x}`)].join('\n'));
+		blocks.push([plainMarks(s.heading), ...(basis.length ? [basis.join(' · ')] : [])].join('\n'));
+		blocks.push(...s.paragraphs.map(say));
+		if (s.strengths.length) blocks.push([`${m.reading.strengths}:`, ...s.strengths.map((x) => `- ${say(x)}`)].join('\n'));
+		if (s.watchOut.length) blocks.push([`${m.reading.watchOut}:`, ...s.watchOut.map((x) => `- ${say(x)}`)].join('\n'));
 	}
-	blocks.push(`${m.reading.summary}\n${r.summary}`, m.reading.disclaimer);
+	blocks.push(`${m.reading.summary}\n${say(r.summary)}`, m.reading.disclaimer);
 	return blocks.join('\n\n') + '\n';
 }
 

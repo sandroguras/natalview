@@ -20,6 +20,7 @@ export const singleRequest = (c: Chart, topic: ReadingTopic, locale: Locale): Re
 	mode: 'single', topic, locale, chart: chartPayload(c)
 });
 
-export const pairRequest = (a: Chart, b: Chart, cross: CrossAspect[], topic: PairTopic, locale: Locale): ReadingRequest => ({
-	mode: 'pair', topic, locale, a: chartPayload(a), b: chartPayload(b), cross
+/** `marks`: ask for the people's mentions to be marked (the site does; the Telegram bot's API doesn't). */
+export const pairRequest = (a: Chart, b: Chart, cross: CrossAspect[], topic: PairTopic, locale: Locale, marks = false): ReadingRequest => ({
+	mode: 'pair', topic, locale, a: chartPayload(a), b: chartPayload(b), cross, ...(marks ? { marks: true as const } : {})
 });

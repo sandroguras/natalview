@@ -2,7 +2,9 @@
 	import { formatDegMin, formatOrb } from '$lib/astro/format';
 	import { ASPECT_GLYPHS, ASPECT_TONE, BODY_GLYPHS, SIGN_GLYPHS, elementOf } from '$lib/astro/glyphs';
 	import type { BodyId } from '$lib/astro/types';
-	import { pairLabels } from '$lib/content/pair';
+	import { distinctNames, pairLabels } from '$lib/content/pair';
+	import { people } from '$lib/people/store.svelte';
+	import { plainMarks, showNames } from '$lib/reading/marks';
 	import { i18n } from '$lib/i18n/locale.svelte';
 	import { resolveBasis, type BasisContext } from '$lib/reading/basis';
 	import { basisWords, vedicPointName } from '$lib/reading/plainText';
@@ -18,7 +20,10 @@
 	const msg = $derived(i18n.m);
 	const basis = $derived(section.basis.map((r) => resolveBasis(r, ctx)).filter((b) => b !== null));
 	/** In a pair, each chip shows its person's name: their Sun sign, as on the pair page (never "A" and "B"). */
-	const names = $derived(ctx.mode === 'pair' ? pairLabels(ctx.a, ctx.b, msg) : null);
+	const names = $derived(ctx.mode === 'pair' ? pairLabels(ctx.a, ctx.b, msg, people.pairNames) : null);
+	/** Saved people's names in the text: on each paragraph's or item's first mention of them (see marks.ts). */
+	const saved = $derived(distinctNames(people.pairNames, msg));
+	const say = (t: string) => showNames(t, saved, msg);
 	const spoken = $derived(basis.map((b) => basisWords(b, msg, names ?? undefined)).join(' · '));
 </script>
 
@@ -30,7 +35,7 @@
 {/snippet}
 
 <section class="block">
-	<h3>{section.heading}</h3>
+	<h3>{plainMarks(section.heading)}</h3>
 	{#if basis.length}
 		<p class="basis" aria-label={spoken}>
 			{#each basis as b, i}
@@ -73,14 +78,14 @@
 			{/each}
 		</p>
 	{/if}
-	{#each section.paragraphs as p}<p class="para">{p}</p>{/each}
+	{#each section.paragraphs as p}<p class="para">{say(p)}</p>{/each}
 	{#if section.strengths.length || section.watchOut.length}
 		<div class="lists">
 			{#if section.strengths.length}
-				<div><h4>{msg.reading.strengths}</h4><ul>{#each section.strengths as s}<li>{s}</li>{/each}</ul></div>
+				<div><h4>{msg.reading.strengths}</h4><ul>{#each section.strengths as s}<li>{say(s)}</li>{/each}</ul></div>
 			{/if}
 			{#if section.watchOut.length}
-				<div><h4>{msg.reading.watchOut}</h4><ul>{#each section.watchOut as s}<li>{s}</li>{/each}</ul></div>
+				<div><h4>{msg.reading.watchOut}</h4><ul>{#each section.watchOut as s}<li>{say(s)}</li>{/each}</ul></div>
 			{/if}
 		</div>
 	{/if}

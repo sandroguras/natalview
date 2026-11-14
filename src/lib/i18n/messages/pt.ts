@@ -293,6 +293,7 @@ const pt: Messages = {
 		},
 		and: (a: string, b: string) => `${a} e ${b}`,
 		numbered: (sign: string, n: number) => `${sign} ${n}`,
+		named: (sign: string, name: string) => `${sign} (${name})`,
 		shared: 'Compatibilidade compartilhada',
 		counts: (total: number, harmonious: number, tense: number, conjunctions: number) =>
 			`${count(total, 'aspecto', 'aspectos')} entre os dois mapas: ${count(harmonious, 'harmonioso', 'harmoniosos')}, ${count(tense, 'tenso', 'tensos')}, ${count(conjunctions, 'conjunção', 'conjunções')}.`,
@@ -347,6 +348,7 @@ const pt: Messages = {
 		save: 'Salvar em Minhas pessoas',
 		saveAs: 'Salvar como',
 		defaultMe: 'Eu',
+		you: 'Você',
 		thisIsMe: 'Sou eu',
 		notMe: 'Não sou eu',
 		meTag: 'eu',

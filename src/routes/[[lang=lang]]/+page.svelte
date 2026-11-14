@@ -118,7 +118,16 @@
 	const signA = $derived(engineReady ? formSunSign(form, form.settings.zodiac) : null);
 	const signB = $derived(engineReady ? formSunSign(tabB, form.settings.zodiac) : null);
 	const chips = $derived(chipLabels(signA, signB, msg));
-	const paired = $derived(view === 'pair' && chart && pair ? { a: chart, b: pair.chart, labels: pairLabels(chart, pair.chart, msg) } : null);
+	/** A saved person's name for a pair ("You" for the visitor's own chart); null for someone not saved. */
+	const savedName = (f: BirthFormValue) => {
+		const p = people.find(f);
+		return p ? (p.me ? msg.people.you : p.name) : null;
+	};
+	const pairNames = $derived(view === 'pair' && pair ? { a: savedName(form), b: savedName(formB) } : null);
+	$effect(() => {
+		people.pairNames = pairNames;
+	});
+	const paired = $derived(view === 'pair' && chart && pair ? { a: chart, b: pair.chart, labels: pairLabels(chart, pair.chart, msg, pairNames) } : null);
 	const shown = $derived(paired && show === 'b' ? paired.b : chart);
 
 	// Transits: one sky state per chart (off, today); a new chart, a link or a language switch starts over.

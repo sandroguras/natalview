@@ -293,6 +293,8 @@ const en = {
 		},
 		and: (a: string, b: string) => `${a} and ${b}`,
 		numbered: (sign: string, n: number) => `${sign} ${n}`,
+		/** A saved person's name after their sign: "Taurus (You)", "Gemini (Tanya)". */
+		named: (sign: string, name: string) => `${sign} (${name})`,
 		shared: 'Shared compatibility',
 		counts: (total: number, harmonious: number, tense: number, conjunctions: number) =>
 			`${total} aspects between your charts: ${harmonious} harmonious, ${tense} tense, ${conjunctions} conjunctions.`,
@@ -350,6 +352,8 @@ const en = {
 		saveAs: 'Save as',
 		/** The name suggested for the first chart saved. */
 		defaultMe: 'Me',
+		/** The visitor's own chart in a pair: "Taurus (You)". */
+		you: 'You',
 		thisIsMe: 'This is me',
 		notMe: 'Not me',
 		meTag: 'me',

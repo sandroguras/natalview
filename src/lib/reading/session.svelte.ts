@@ -129,7 +129,7 @@ export class ReadingSession {
 					? vedicRequest(ctx.chart, topic as ReadingTopic, this.locale, jdNow())
 					: ctx.mode === 'sky'
 						? { mode: 'sky' as const, topic: topic as SkyTopic, locale: this.locale, chart: chartPayload(ctx.chart), sky: sky! }
-						: pairRequest(ctx.a, ctx.b, ctx.cross, topic as PairTopic, this.locale);
+						: pairRequest(ctx.a, ctx.b, ctx.cross, topic as PairTopic, this.locale, true);
 		track('reading_request', { topic, place, mode });
 
 		void this.fetcher(

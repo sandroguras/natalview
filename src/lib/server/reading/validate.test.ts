@@ -42,6 +42,13 @@ describe('parseReadingRequest', () => {
 		expect(parseReadingRequest(wire(pair))).toEqual(pair);
 	});
 
+	it('accepts a pair request that asks for the people to be marked, and only with marks: true', () => {
+		expect(parseReadingRequest(wire({ ...pair, marks: true }))).toEqual({ ...pair, marks: true });
+		expect(parseReadingRequest(wire({ ...pair, marks: false }))).toBeNull();
+		expect(parseReadingRequest(wire({ ...pair, marks: 'yes' }))).toBeNull();
+		expect(parseReadingRequest(wire({ ...single, marks: true }))).toBeNull();
+	});
+
 	it.each([
 		['the year ahead topic', (r: any) => (r.topic = 'year')],
 		['an unknown language', (r: any) => (r.locale = 'xx')],

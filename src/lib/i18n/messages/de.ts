@@ -297,6 +297,7 @@ const de: Messages = {
 		},
 		and: (a: string, b: string) => `${a} und ${b}`,
 		numbered: (sign: string, n: number) => `${sign} ${n}`,
+		named: (sign: string, name: string) => `${sign} (${name})`,
 		shared: 'Geteilte Kompatibilität',
 		counts: (total: number, harmonious: number, tense: number, conjunctions: number) =>
 			`${total} ${total === 1 ? 'Aspekt' : 'Aspekte'} zwischen euren Horoskopen: ${harmonious} harmonische, ${tense} spannungsreiche, ${conjunctions} ${conjunctions === 1 ? 'Konjunktion' : 'Konjunktionen'}.`,
@@ -351,6 +352,7 @@ const de: Messages = {
 		save: 'In „Meine Leute“ speichern',
 		saveAs: 'Speichern als',
 		defaultMe: 'Ich',
+		you: 'Du',
 		thisIsMe: 'Das bin ich',
 		notMe: 'Nicht ich',
 		meTag: 'ich',
