@@ -124,7 +124,7 @@
 <dialog bind:this={dialog} class="reading" aria-labelledby="reading-title" oncancel={onCancel} onclose={onClose} onclick={onBackdrop}>
 	<div class="sheet">
 		<header class="bar">
-			<h2 id="reading-title">{title}</h2>
+			<h2 id="reading-title" title={title}>{title}</h2>
 			<div class="tools">
 				<!-- Copy and Save up here too, like the header's pill buttons; faded until the reading is finished. -->
 				<button

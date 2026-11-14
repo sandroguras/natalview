@@ -13,12 +13,19 @@ export const getReadingSession = () => getContext<ReadingSession>(KEY);
 
 let opener: HTMLElement | null = null;
 
+/**
+ * Whether the view's own history entry is the current one. SvelteKit's page.state can still say so after the
+ * visitor changed the "#…" by hand (that entry has no state at all): opening then pushes a new entry, so closing
+ * stays on this chart instead of stepping back to the one before.
+ */
+const onOwnEntry = () => !!page.state.reading && history.state !== null;
+
 /** Opens the view, remembering the button that did it so focus can go back there on close. */
 export function openReadingView(from?: HTMLElement | null): void {
 	opener = from ?? null;
 	backPending = false;
 	// The current "#…" goes along: a shared chart lives there, and an empty URL would drop it while the view is open.
-	if (!page.state.reading) pushState(location.hash, { reading: true });
+	if (!onOwnEntry()) pushState(location.hash, { reading: true });
 	else window.dispatchEvent(new Event(REOPEN_EVENT));
 }
 

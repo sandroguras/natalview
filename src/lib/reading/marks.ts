@@ -11,7 +11,8 @@ import type { Messages } from '$lib/i18n';
  */
 // Tolerant of small slips in the marks: a lower-case letter, spaces, a full-width colon (Chinese and Japanese).
 // An English possessive right after the mark ("⟦B:Gemini⟧'s Venus") is taken with it.
-const MARK = /⟦\s*([ABab])\s*[:：]\s*([^⟦⟧]*?)\s*⟧(['’]s\b)?/g;
+// Not a letter of any script after the "s", so a Turkish suffix ("⟦B:Koç⟧'sı") is no possessive.
+const MARK = /⟦\s*([ABab])\s*[:：]\s*([^⟦⟧]*?)\s*⟧(['’]s(?![\p{L}\p{N}]))?/gu;
 
 export function showNames(text: string, names: PairNames | null, m: Messages, withNames = true): string {
 	const seen = new Set<string>();
@@ -20,11 +21,18 @@ export function showNames(text: string, names: PairNames | null, m: Messages, wi
 			const who = letter.toUpperCase();
 			const name = withNames ? (who === 'A' ? names?.a : names?.b) : null;
 			if (!word || !name) return word + (own ?? '');
+			// Only an English reading writes "'s" (the visitor's "You" is the English word there).
+			if (own && name === m.people.you && m.people.you !== 'You') return word + own;
 			// "Gemini (Tanya)'s Venus" reads badly, and leaving the sign alone hid who it was: a possessive takes the
 			// name itself, "Tanya's Venus", and the visitor's own chart "your Venus".
+			// A name shown this way counts as the first mention ("your" doesn't say which sign is the visitor's). The
+			// apostrophe is the site's curly one.
 			if (own) {
-				if (name !== m.people.you) return name + own;
-				return /(^|[.!?:]\s+|\n)\s*$/.test(all.slice(0, at)) ? 'Your' : 'your';
+				if (name !== m.people.you) {
+					seen.add(who);
+					return `${name}’s`;
+				}
+				return /(^|[.!?]\s+|\n)\s*$/.test(all.slice(0, at)) ? 'Your' : 'your';
 			}
 			if (seen.has(who)) return word;
 			seen.add(who);

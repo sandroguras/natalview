@@ -23,8 +23,9 @@
 	const msg = $derived(i18n.m);
 	const reading = getReadingSession();
 	const ready = $derived(reading.has(topic));
-	/** A saved person's chart (not the visitor's own): the button says whose reading it is. */
-	const who = $derived(mode === 'single' && people.current && !people.current.me ? people.current.name : null);
+	/** A saved person's chart (not the visitor's own): the button says whose reading it is. Not a sky reading,
+	 * which is about the visitor's day ("your sky"). */
+	const who = $derived(mode === 'single' && reading.mode === 'single' && people.current && !people.current.me ? people.current.name : null);
 	const label = $derived(
 		mode === 'pair'
 			? ready ? msg.reading.openPair : msg.reading.getPair
