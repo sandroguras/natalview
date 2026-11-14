@@ -480,7 +480,13 @@
 			void castPairFromTab();
 		}
 	}
-	const pairTones = $derived.by((): Record<string, 'a' | 'b'> => {
+	/** The second person's form over a chart: everyone saved except the person on screen. */
+	const secondChoices = $derived(people.people.filter((p) => p.id !== people.find(form)?.id));
+	function pickSecond(p: Person) {
+		formB = clone(p.form);
+		castB();
+	}
+		const pairTones = $derived.by((): Record<string, 'a' | 'b'> => {
 		const a = pairStep === 2 ? people.find(form) : null;
 		return a ? { [a.id]: 'a' } : {};
 	});
@@ -726,7 +732,15 @@
 			<!-- The switch stays over a chart: the same birth as a Vedic chart, or a second person for Match. -->
 			<HomeTabs tab={view === 'single' ? 'single' : 'pair'} onpick={pickResultTab} hrefs={{ vedic: vedicHref }} onleave={leaveResult} />
 			{#if view === 'second'}
-				<BirthForm bind:value={formB} oncast={() => castB()} second={{ settings: chart.input.settings, oncancel: cancelSecond }} />
+				<BirthForm bind:value={formB} oncast={() => castB()} second={{ settings: chart.input.settings, oncancel: cancelSecond }}>
+					{#snippet above()}
+						<!-- Saved people, one tap to the pair (the person on screen left out). -->
+						{#if secondChoices.length}
+							<PeopleChips people={secondChoices} onpick={pickSecond} onedit={() => people.openSheet(true)} />
+							<p class="or">{msg.people.orSomeoneNew}</p>
+						{/if}
+					{/snippet}
+				</BirthForm>
 			{:else if paired && pair}
 				<PairPanel
 					chartA={paired.a} chartB={paired.b} metaA={meta} metaB={pair.meta} shareA={share} shareB={pair.share}

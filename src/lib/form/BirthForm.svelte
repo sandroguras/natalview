@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
+	import { onMount, type Snippet } from 'svelte';
 	import type { ChartSettings, HouseSystem } from '$lib/astro/types';
 	import { i18n } from '$lib/i18n/locale.svelte';
 	import { isFutureDate, MIN_BIRTH_DATE, todayIso } from '$lib/time/dates';
@@ -11,7 +11,7 @@
 	import PersonChip, { type Chip } from './PersonChip.svelte';
 	import { clockOpensPicker } from './timePicker';
 
-	let { value = $bindable(), oncast, second, chip, submitLabel, settingsMode = 'full' }: {
+	let { value = $bindable(), oncast, second, chip, submitLabel, settingsMode = 'full', above }: {
 		value: BirthFormValue;
 		oncast: () => void;
 		/** Second-person mode: no settings block, the first chart's settings are used; Cancel only with `oncancel`. */
@@ -22,6 +22,8 @@
 		submitLabel?: string;
 		/** 'node': the settings block holds only the node (the Vedic page fixes zodiac and houses itself). */
 		settingsMode?: 'full' | 'node';
+		/** Under the heading, before the fields: the saved people to pick from instead of typing. */
+		above?: Snippet;
 	} = $props();
 	const sx = $derived(second ? '-b' : '');
 	const msg = $derived(i18n.m);
@@ -110,6 +112,7 @@
 		<h2 class="second-title">{msg.pair.secondTitle}</h2>
 		<p class="fine second-local">{msg.pair.secondLocal}</p>
 	{/if}
+	{@render above?.()}
 	<!-- Date and time share one row; "unknown time" sits under it. -->
 	<div class="pair when">
 		<DateField idSuffix={sx} bind:value={value.date} onchange={() => { value.overlap = undefined; value.offsetOverrideMinutes = undefined; }} />

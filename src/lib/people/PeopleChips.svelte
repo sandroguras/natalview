@@ -35,7 +35,7 @@
 </div>
 
 <style>
-	.people { margin: 0 0 1.25rem; }
+	.people { margin: 0 0 0.75rem; }
 	/* The label sits as close to its chips as the form's labels to their fields. */
 	.head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.25rem; }
 	.label { font: 600 0.6875rem var(--sans); letter-spacing: 0.1em; text-transform: uppercase; color: var(--dim); }
