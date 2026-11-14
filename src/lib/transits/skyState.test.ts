@@ -3,6 +3,7 @@ import { initEphemeris } from '$lib/astro/ephemeris';
 import { noonJd, transitTestChart } from '$lib/astro/__fixtures__/transitChart';
 import { SKY_MAX_DAY, SKY_MIN_DAY, SkyState } from './skyState.svelte';
 import type { Chart } from '$lib/astro/types';
+import { jdNow } from '$lib/vedic/dashaView';
 
 let chart: Chart;
 const NOW = noonJd('2026-11-13');
@@ -124,5 +125,53 @@ describe('SkyState', () => {
 		const day = s.day;
 		vi.advanceTimersByTime(600);
 		expect(s.day).toBe(day);
+	});
+
+	describe('after midnight', () => {
+		/** The visitor's own clock: 23:30 on 13 November, then the same tab after midnight. */
+		const local = (d: number, h: number, min = 0) => jdNow(new Date(2026, 10, d, h, min));
+		const clock = (start: number) => {
+			let t = start;
+			const s = new SkyState(chart, () => t, (f) => f());
+			return { s, set: (v: number) => (t = v) };
+		};
+
+		it('turning the sky on again on a new day shows the new today', () => {
+			const { s, set } = clock(local(13, 23, 30));
+			s.turnOn();
+			s.turnOff();
+			set(local(14, 9));
+			s.turnOn();
+			expect(s.nowJd).toBe(local(14, 9));
+			expect(s.day).toBe(0);
+		});
+
+		it('moves today forward on a tab left open past midnight', () => {
+			const { s, set } = clock(local(13, 23, 30));
+			s.turnOn();
+			set(local(14, 0, 5));
+			s.refreshNow();
+			expect(s.nowJd).toBe(local(14, 0, 5));
+			expect(s.day).toBe(0);
+		});
+
+		it('keeps a picked date on its calendar day', () => {
+			const { s, set } = clock(local(13, 23, 30));
+			s.turnOn();
+			s.setDay(10);
+			set(local(15, 8));
+			s.refreshNow();
+			expect(s.day).toBe(8);
+		});
+
+		it('changes nothing within the same day', () => {
+			const { s, set } = clock(local(13, 0, 10));
+			s.turnOn();
+			set(local(13, 23, 50));
+			s.refreshNow();
+			s.turnOff();
+			s.turnOn();
+			expect(s.nowJd).toBe(local(13, 0, 10));
+		});
 	});
 });

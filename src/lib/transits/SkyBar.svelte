@@ -19,6 +19,14 @@
 	const locale = $derived(i18n.locale);
 	const date = $derived(fullDate(locale, jdToDate(sky.jd)));
 
+	// A tab left open past midnight, or brought back from the background the next day, moves on to the new today.
+	$effect(() => {
+		const s = sky;
+		const id = setInterval(() => s.refreshNow(), 60_000);
+		return () => clearInterval(id);
+	});
+	const refresh = () => document.visibilityState === 'visible' && sky.refreshNow();
+
 	function moved(way: 'slider' | 'step' | 'play') {
 		if (movedOnce) return;
 		movedOnce = true;
@@ -50,6 +58,9 @@
 {#snippet chevron(d: string)}
 	<svg viewBox="0 0 24 24" aria-hidden="true"><path {d} fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
 {/snippet}
+
+<svelte:document onvisibilitychange={refresh} />
+<svelte:window onpageshow={refresh} onfocus={refresh} />
 
 <div class="bar">
 	<div class="switch" role="group">
