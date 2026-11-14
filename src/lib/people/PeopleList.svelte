@@ -15,6 +15,7 @@
 	let draft = $state('');
 	let asking = $state<string | null>(null);
 	let renameInput = $state<HTMLInputElement | null>(null);
+	let listEl = $state<HTMLElement | null>(null);
 
 	function startRename(p: Person) {
 		draft = p.name;
@@ -24,19 +25,25 @@
 		renameInput?.focus();
 		renameInput?.select();
 	}
-	function finishRename() {
+	/** The rename closes; focus goes back to that row's Rename button, not to the page behind the sheet. */
+	function endRename(keep: boolean) {
+		const id = renaming;
 		const n = draft.trim();
-		if (renaming && n) people.rename(renaming, n);
-		renaming = null;
+		if (keep && id && n) people.rename(id, n);
+		flushSync(() => (renaming = null));
+		listEl?.querySelector<HTMLElement>(`[data-id="${id}"] .acts button`)?.focus();
 	}
+	const finishRename = () => endRename(true);
 	/** Enter keeps the new name; Escape drops it, and only it (the sheet stays open). */
 	function renameKey(e: KeyboardEvent) {
+		// Enter that confirms a Japanese or Chinese conversion (IME) is not "keep".
+		if (e.isComposing || e.keyCode === 229) return;
 		if (e.key === 'Enter') {
 			e.preventDefault();
 			finishRename();
 		} else if (e.key === 'Escape') {
 			e.stopPropagation();
-			renaming = null;
+			endRename(false);
 		}
 	}
 	$effect(() => {
@@ -47,9 +54,9 @@
 	});
 </script>
 
-<ul class="rows">
+<ul class="rows" bind:this={listEl}>
 	{#each people.people as p (p.id)}
-		<li>
+		<li data-id={p.id}>
 			{#if renaming === p.id}
 				<!-- Not a <form>, and no field name: see SavePerson (iOS contact AutoFill). -->
 				<div class="rename">
@@ -76,6 +83,8 @@
 	{/each}
 </ul>
 {#if edit}
+	<!-- A change the browser refused (blocked storage): nothing changed, and this says why. -->
+	{#if people.failed}<p class="failed" role="alert">{m.failed}</p>{/if}
 	<p class="storage">{m.storage}</p>
 	{#if asking === '*'}
 		<div class="all">
@@ -103,6 +112,7 @@
 	.rename input { flex: 1; min-width: 0; padding: 0.375rem 0; border: 0; border-bottom: 1px solid var(--metal); background: none; color: var(--ink); font: 400 1rem var(--sans); outline: none; }
 	.rename button { padding: 0.375rem 0.875rem; background: var(--metal); border: 1px solid var(--metal); color: var(--btn-ink); }
 	.storage { margin: 0.75rem 0 0; font-size: 0.75rem; color: var(--faint); }
+	.failed { margin: 0.75rem 0 0; font-size: 0.8125rem; color: var(--hard); }
 	.forget-all { width: 100%; margin-top: 0.75rem; padding: 0.625rem; background: none; border: 1px solid var(--line); color: var(--hard); }
 	.forget-all:hover { border-color: var(--hard); }
 	.all { margin-top: 0.75rem; padding: 0.75rem; border: 1px solid var(--hard); border-radius: 0.25rem; font-size: 0.875rem; }

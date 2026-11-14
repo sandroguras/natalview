@@ -50,6 +50,8 @@
 		close();
 	}
 	function key(e: KeyboardEvent) {
+		// Enter that confirms a Japanese or Chinese conversion (IME) is not "save".
+		if (e.isComposing || e.keyCode === 229) return;
 		if (e.key === 'Enter') {
 			e.preventDefault();
 			save();

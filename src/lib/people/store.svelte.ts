@@ -73,6 +73,7 @@ class PeopleStore {
 		this.commit([]);
 	}
 	openSheet(edit = false) {
+		this.failed = false;
 		this.sheet = { open: true, edit };
 	}
 	closeSheet() {
