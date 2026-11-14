@@ -549,7 +549,7 @@ const it: Messages = {
 		],
 		vedic: [
 			{ q: 'Quale dei due è giusto?', a: 'Entrambi, per ciò che misurano. Lo zodiaco occidentale segue le stagioni, quello vedico segue le stelle. L’astrologia occidentale legge il primo, la Jyotish da sempre legge il secondo.' },
-			{ q: 'Serve l’ora di nascita?', a: 'Per l’Ascendente sì: cambia circa ogni due ore. Senza l’ora, le case si contano dal segno della Luna (Chandra lagna), il modo classico di leggere un tema senza ascendente.' },
+			{ q: 'Serve l’ora di nascita?', a: 'Per l’Ascendente sì: cambia circa ogni due ore. Al Sole non serve, e alla Luna solo di rado, nel giorno in cui cambia segno. Senza l’ora, le case si contano dal segno della Luna (Chandra lagna).' },
 			{ q: 'Perché il mio Sole si sposta ma il mio Ascendente no?', a: 'Ogni punto si sposta solo se si trova nei primi 24° del suo segno occidentale. I tuoi punti sono a gradi diversi, quindi possono finire in modo diverso.' },
 			{ q: 'Viene salvato qualcosa?', a: 'No. Il tuo tema viene calcolato nel tuo browser e i tuoi dati di nascita non escono mai da lì. Una lettura invia solo il tema calcolato, e non viene conservato nulla.' },
 			{ q: 'Quale ayanamsa e quali case usa?', a: 'L’ayanamsa Lahiri, la più usata in India, e le case a segni interi, come nella Jyotish classica.' },

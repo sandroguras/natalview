@@ -534,7 +534,7 @@ const tr: Messages = {
 		],
 		vedic: [
 			{ q: 'Hangisi doğru?', a: 'İkisi de, ölçtükleri şey açısından. Batı zodyağı mevsimleri, Vedik zodyak yıldızları izler. Batı astrolojisi birincisini okur, Jyotish ise her zaman ikincisini okumuştur.' },
-			{ q: 'Doğum saatime ihtiyacım var mı?', a: 'Yükselen için evet: yaklaşık iki saatte bir değişir. Saat olmadan evler Ay’ın burcundan sayılır (Çandra lagna); bu, Yükselen olmadan bir haritayı okumanın klasik yoludur.' },
+			{ q: 'Doğum saatime ihtiyacım var mı?', a: 'Yükselen için evet: yaklaşık iki saatte bir değişir. Güneş için gerekmez, Ay için de yalnızca nadiren, burç değiştirdiği bir günde gerekir. Saat olmadan evler Ay’ın burcundan sayılır (Çandra lagna).' },
 			{ q: 'Neden Güneş’im kayıyor da Yükselen’im kaymıyor?', a: 'Her nokta yalnızca Batı burcunun ilk 24 derecesindeyse kayar. Noktaların farklı derecelerde durduğu için farklı yerlere düşebilir.' },
 			{ q: 'Bir şey saklanıyor mu?', a: 'Hayır. Haritan tarayıcında hesaplanır ve doğum bilgilerin tarayıcından hiç çıkmaz. Yorum için yalnızca hesaplanmış harita gönderilir ve hiçbir şey saklanmaz.' },
 			{ q: 'Hangi ayanamşa ve evler kullanılıyor?', a: 'Hindistan’da en çok kullanılan Lahiri ayanamşası ve klasik Jyotish’teki gibi tam burç evleri.' },

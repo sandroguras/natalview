@@ -547,7 +547,7 @@ const pl: Messages = {
 		],
 		vedic: [
 			{ q: 'Który jest właściwy?', a: 'Oba, każdy w tym, co mierzy. Zodiak zachodni podąża za porami roku, wedyjski za gwiazdami. Astrologia zachodnia czyta pierwszy, a Jyotish od zawsze czyta drugi.' },
-			{ q: 'Czy potrzebuję godziny urodzenia?', a: 'Do ascendentu tak: zmienia się mniej więcej co dwie godziny. Bez niej domy liczy się od znaku Księżyca (Chandra lagna), co jest klasycznym sposobem czytania horoskopu bez ascendentu.' },
+			{ q: 'Czy potrzebuję godziny urodzenia?', a: 'Do ascendentu tak: zmienia się mniej więcej co dwie godziny. Słońce jej nie potrzebuje, a Księżyc tylko rzadko, w dniu, w którym zmienia znak. Bez godziny domy liczy się od znaku Księżyca (Chandra lagna).' },
 			{ q: 'Dlaczego moje Słońce się przesuwa, a ascendent nie?', a: 'Każdy punkt przesuwa się tylko wtedy, gdy leży w pierwszych 24° swojego znaku zachodniego. Twoje punkty leżą na różnych stopniach, więc mogą trafić w różne miejsca.' },
 			{ q: 'Czy coś jest zapisywane?', a: 'Nie. Horoskop jest obliczany w twojej przeglądarce, a dane urodzenia nigdy jej nie opuszczają. Do odczytu wysyłany jest tylko obliczony horoskop i nic nie zostaje zapisane.' },
 			{ q: 'Jaka ajanamsa i jakie domy są tu używane?', a: 'Ajanamsa Lahiri, najczęściej używana w Indiach, i domy całych znaków, jak w klasycznym Jyotish.' },

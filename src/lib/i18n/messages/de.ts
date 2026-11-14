@@ -549,7 +549,7 @@ const de: Messages = {
 		],
 		vedic: [
 			{ q: 'Welcher Tierkreis stimmt?', a: 'Beide, für das, was sie messen. Der westliche Tierkreis folgt den Jahreszeiten, der vedische den Sternen. Die westliche Astrologie liest den ersten, Jyotish hat schon immer den zweiten gelesen.' },
-			{ q: 'Brauche ich meine Geburtszeit?', a: 'Für den Aszendenten ja: Er wechselt etwa alle zwei Stunden. Ohne sie werden die Häuser vom Zeichen des Mondes aus gezählt (Chandra Lagna), die klassische Art, ein Horoskop ohne Aszendenten zu lesen.' },
+			{ q: 'Brauche ich meine Geburtszeit?', a: 'Für den Aszendenten ja: Er wechselt etwa alle zwei Stunden. Die Sonne braucht sie nicht, und der Mond nur selten, an einem Tag, an dem er das Zeichen wechselt. Ohne Uhrzeit werden die Häuser vom Zeichen des Mondes aus gezählt (Chandra Lagna).' },
 			{ q: 'Warum wandert meine Sonne, aber nicht mein Aszendent?', a: 'Jeder Punkt wandert nur, wenn er in den ersten 24° seines westlichen Zeichens steht. Deine Punkte stehen auf unterschiedlichen Graden, deshalb können sie unterschiedlich landen.' },
 			{ q: 'Wird etwas gespeichert?', a: 'Nein. Dein Horoskop wird in deinem Browser berechnet, und deine Geburtsdaten verlassen ihn nie. Für eine Deutung wird nur das berechnete Horoskop gesendet, und nichts wird aufbewahrt.' },
 			{ q: 'Welches Ayanamsa und welche Häuser verwendet es?', a: 'Das Lahiri-Ayanamsa, das in Indien am häufigsten verwendet wird, und Ganzzeichen-Häuser wie im klassischen Jyotish.' },

@@ -583,7 +583,7 @@ const en = {
 		],
 		vedic: [
 			{ q: 'Which one is right?', a: 'Both, for what they measure. The Western zodiac follows the seasons, the Vedic one follows the stars. Western astrology reads the first, Jyotish has always read the second.' },
-			{ q: 'Do I need my birth time?', a: 'For the rising sign, yes: it changes about every two hours. Without it, the houses are counted from the Moon’s sign (Chandra lagna), the classical way to read a chart without a rising sign.' },
+			{ q: 'Do I need my birth time?', a: 'For the rising sign, yes: it changes about every two hours. The Sun doesn’t need it, and the Moon only rarely does, on a day it changes sign. Without a time, the houses are counted from the Moon’s sign (Chandra lagna).' },
 			{ q: 'Why does my Sun move but not my rising?', a: 'Each point moves only if it sits in the first 24° of its Western sign. Your points sit at different degrees, so they can land differently.' },
 			{ q: 'Is anything stored?', a: 'No. Your chart is calculated in your browser and your birth details never leave it. A reading sends only the computed chart, and nothing is kept.' },
 			{ q: 'Which ayanamsa and houses does it use?', a: 'The Lahiri ayanamsa, the one most used in India, and whole-sign houses, as in classical Jyotish.' },

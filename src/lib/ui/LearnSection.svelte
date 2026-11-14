@@ -78,11 +78,11 @@
 
 	/* Between phone and wide screens the left column is too narrow for three cards side by side: rows instead. */
 	@media (max-width: 75em) {
-		.facts { grid-template-columns: minmax(0, 1fr); gap: 0.625rem; }
+		.facts { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
 		.facts li { display: flex; align-items: baseline; gap: 1rem; }
 		.facts strong { margin: 0; min-width: 3.5rem; }
 	}
 	@media (max-width: 53.75em), (pointer: coarse) and (max-height: 32em) {
-		.learn { grid-template-columns: minmax(0, 1fr); margin-top: 0.5rem; padding: 2rem 1rem 3rem; gap: 2rem; }
+		.learn { grid-template-columns: minmax(0, 1fr); margin-top: 0.5rem; padding: 2rem 1rem 3rem; gap: 2.5rem; }
 	}
 </style>
