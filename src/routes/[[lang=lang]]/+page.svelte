@@ -600,6 +600,8 @@
 		setAddress();
 		pins = null;
 		showResult = false;
+		// Phones: the form takes the panel's place under the wheel, off screen; go to it, as "add a second person" does.
+		void tick().then(() => scrollToPanel('top'));
 	}
 
 	/** "Compatibility: add a second person" (top or bottom copy), or "Change second person" with the form filled in. */
