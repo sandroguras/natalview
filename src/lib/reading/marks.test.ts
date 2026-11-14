@@ -20,8 +20,17 @@ describe('showNames', () => {
 		expect(showNames('⟦A:牡牛座⟧は穏やか', { a: 'あなた', b: null }, ja)).toBe('牡牛座（あなた）は穏やか');
 	});
 	it('removes broken marks without leaving brackets', () => {
-		expect(showNames('⟦A:Taurus and Gemini⟧⟧ ⟦B: hi', names, en)).toBe('Taurus and Gemini (You)  hi');
+		expect(showNames('⟦A:Taurus and Gemini⟧⟧ ⟦B: hi', names, en)).toBe('Taurus and Gemini (You) hi');
 		expect(showNames('No marks at all.', names, en)).toBe('No marks at all.');
+		expect(showNames('⟦C:Leo⟧ waits', names, en)).toBe('Leo waits');
+		expect(showNames('⟦A:⟧ waits', names, en)).toBe(' waits');
+	});
+	it('reads marks with small slips: lower case, spaces, a full-width colon', () => {
+		expect(showNames('⟦a:Gemini⟧ and ⟦ B : Aries ⟧', names, en)).toBe('Gemini (You) and Aries (Tanya)');
+		expect(showNames('⟦A：双子座⟧は', { a: 'あなた', b: null }, ja)).toBe('双子座（あなた）は');
+	});
+	it('puts the name on a mention that isn’t a possessive', () => {
+		expect(showNames('⟦A:Gemini⟧’s Venus warms ⟦B:Aries⟧, and ⟦A:Gemini⟧ knows it.', names, en)).toBe('Gemini’s Venus warms Aries (Tanya), and Gemini (You) knows it.');
 	});
 });
 

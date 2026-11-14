@@ -8,18 +8,25 @@ import type { Messages } from '$lib/i18n';
  * stay plain, so a paragraph doesn't repeat the name in every sentence. Without a name the word is left as written.
  * Anything that looks like a broken mark is removed, so no bracket ever shows.
  */
-const MARK = /⟦([AB]):([^⟦⟧]*)⟧/g;
+// Tolerant of small slips in the marks: a lower-case letter, spaces, a full-width colon (Chinese and Japanese).
+const MARK = /⟦\s*([ABab])\s*[:：]\s*([^⟦⟧]*?)\s*⟧/g;
+/** A possessive right after the mark ("Gemini's Venus"): the name waits for the next mention instead. */
+const POSSESSIVE = /^['’]s\b/;
 
 export function showNames(text: string, names: PairNames | null, m: Messages, withNames = true): string {
 	const seen = new Set<string>();
 	return text
-		.replace(MARK, (_, who: 'A' | 'B', word: string) => {
+		.replace(MARK, (_, letter: string, word: string, at: number, all: string) => {
+			const who = letter.toUpperCase();
 			const name = withNames ? (who === 'A' ? names?.a : names?.b) : null;
-			if (!name || seen.has(who)) return word;
+			const after = all.slice(at + _.length);
+			if (!word || !name || seen.has(who) || POSSESSIVE.test(after)) return word;
 			seen.add(who);
 			return m.pair.named(word, name);
 		})
-		.replace(/⟦[AB]:?|⟧/g, '');
+		// Whatever is left of a mark the model got wrong: the brackets go, and a letter and colon just inside them.
+		.replace(/⟦\s*(?:[A-Za-z]\s*[:：])?\s*/g, '')
+		.replace(/⟧/g, '');
 }
 
 /** The marks taken out, the words kept (headings, which never carry names). */
