@@ -25,11 +25,15 @@ export const sameAsEnglish: string[] = [
 	'aspects.sextile',
 	'aspects.opposition',
 	'table.counts',
-	'vedic.d9', 'vedic.table.nakshatra', 'vedic.table.pada'
+	'vedic.d9', 'vedic.table.nakshatra', 'vedic.table.pada',
+	'sky.pause'
 ];
 
 /** French counts: 0 and 1 are singular, 2 and more plural. */
 const count = (n: number, one: string, many: string) => `${n} ${n < 2 ? one : many}`;
+
+/** The first of the month is written « 1er » in French ("1 novembre" from Intl becomes "1er novembre"). */
+const first = (date: string) => date.replace(/^1(?=\s)/, '1er');
 
 // French typography: no-break space ( ) before a colon and inside « », narrow no-break space ( ) before ? ! ;
 const fr: Messages = {
@@ -49,7 +53,7 @@ const fr: Messages = {
 	home: {
 		tabsLabel: 'Thème astral, compatibilité ou thème védique',
 		single: 'Astral',
-		pair: 'Couple',
+		pair: 'Duo',
 		vedic: 'Védique',
 		singleFull: 'Thème astral',
 		pairFull: 'Compatibilité',
@@ -187,7 +191,7 @@ const fr: Messages = {
 	deep: {
 		title: 'Lecture approfondie',
 		body: 'Bientôt disponible. Nous évaluons d’abord l’intérêt pour cette fonction. Rien n’a été débité.',
-		hint: 'En attendant, « Obtenir ma lecture » vous écrit gratuitement une lecture, ici même.'
+		hint: 'En attendant, « Obtenir ma lecture » vous écrit gratuitement une lecture, ici même.'
 	},
 	/** The on-site reading: the button, the reading view and its messages. */
 	reading: {
@@ -195,20 +199,20 @@ const fr: Messages = {
 		open: 'Ouvrir ma lecture',
 		getPair: 'Obtenir la lecture de compatibilité',
 		openPair: 'Ouvrir la lecture de compatibilité',
-		sub: (topic: string) => `écrite ici, rien que pour vous : ${topic}`,
+		sub: (topic: string) => `écrite ici, rien que pour vous : ${topic}`,
 		privacy: 'Votre thème (les positions des planètes, jamais votre nom) est envoyé à Claude d’Anthropic pour écrire la lecture. Il ne sert pas à l’entraînement, et nous ne gardons ni votre thème ni votre lecture.',
 		title: (topic: string) => `Votre lecture · ${topic}`,
 		titlePair: (topic: string) => `Votre compatibilité · ${topic}`,
 		close: 'Fermer',
-		notice: 'Nous ne gardons pas votre lecture. Si vous quittez ou rechargez cette page, elle disparaît : enregistrez-la avant de partir.',
+		notice: 'Nous ne gardons pas votre lecture. Si vous quittez ou rechargez cette page, elle disparaît : enregistrez-la avant de partir.',
 		writing: 'Rédaction de votre lecture…',
 		/** Shown one after another under the turning wheel while the reading is being written. */
-		steps: ['Nous regardons le Soleil, la Lune et les planètes…', 'Nous lisons les aspects entre les planètes…', 'Nous voyons comment les planètes se soutiennent…', 'Nous repérons où elles tirent en sens contraire…', 'Nous cherchons les thèmes les plus forts…'],
+		steps: ['Nous regardons le Soleil, la Lune et les planètes…', 'Nous lisons les aspects entre les planètes…', 'Nous voyons comment les planètes se soutiennent…', 'Nous repérons où elles tirent en sens contraire…', 'Nous cherchons les tendances les plus fortes…'],
 		strengths: 'Points forts',
 		watchOut: 'Points de vigilance',
 		summary: 'En un paragraphe',
 		disclaimer: 'Un thème natal est un langage symbolique pour réfléchir, pas un destin tout tracé.',
-		keep: 'Cette lecture n’est enregistrée nulle part. Gardez-la :',
+		keep: 'Cette lecture n’est enregistrée nulle part. Gardez-la :',
 		copy: 'Copier le texte',
 		copied: 'Copié',
 		save: 'Enregistrer en .txt',
@@ -218,8 +222,8 @@ const fr: Messages = {
 		more: 'Lire une autre facette de votre thème',
 		morePair: 'Une autre facette de votre duo',
 		/** Above the Buy me a coffee button at the end of a finished reading. */
-		tipLead: 'Les lectures sont gratuites ici. Si celle-ci vous a été utile :',
-		busy: 'Beaucoup de lectures pour le moment. Revenez un peu plus tard.',
+		tipLead: 'Les lectures sont gratuites ici. Si celle-ci vous a été utile :',
+		busy: 'Vous avez demandé beaucoup de lectures pour le moment. Revenez un peu plus tard.',
 		unavailable: 'Les lectures se reposent en ce moment. Réessayez plus tard.',
 		stopped: 'La lecture s’est arrêtée trop tôt.',
 		retry: 'Réessayer',
@@ -232,6 +236,7 @@ const fr: Messages = {
 	},
 	table: {
 		calculating: 'calcul en cours…',
+		retrograde: 'rétrograde',
 		counts: (points: number, aspects: number) => `${count(points, 'point', 'points')} · ${count(aspects, 'aspect', 'aspects')}`,
 		hint: 'Touchez le nom d’une planète ou un aspect pour lire une courte explication.',
 		inSign: (body: string, sign: string) => `${body} en ${sign}`,
@@ -297,7 +302,7 @@ const fr: Messages = {
 		secondTitle: 'Deuxième personne',
 		next: 'Suivant : deuxième personne',
 		edit: 'Modifier',
-		secondLocal: 'Son thème est calculé dans votre navigateur. Rien n’est enregistré ni envoyé.',
+		secondLocal: 'Son thème est calculé dans votre navigateur. Rien n’est stocké sur un serveur.',
 		sameSettings: (s: string) => `Mêmes réglages que le premier thème : ${s}`,
 		show: 'Afficher la compatibilité',
 		cancel: 'Annuler',
@@ -331,7 +336,7 @@ const fr: Messages = {
 		nativeTitle: 'Notre compatibilité'
 	},
 	pairTopics: {
-		love: 'Amour et romance',
+		love: 'Amour et couple',
 		friendship: 'Amitié',
 		work: 'Travailler ensemble'
 	},
@@ -391,10 +396,10 @@ const fr: Messages = {
 		titleBefore: 'Votre thème,',
 		titleAccent: 'à la manière védique.',
 		lede: 'Le Jyotish, aussi appelé astrologie védique : le zodiaque sidéral, la carte carrée, les nakshatras et les périodes de votre vie.',
-		style: { label: 'Style de carte', north: 'Nord de l’Inde', south: 'Sud de l’Inde' },
+		style: { label: 'Style de carte', north: 'Nord-indien', south: 'Sud-indien' },
 		d1: 'Thème astral',
 		d9: 'Navamsa (D9)',
-		d9Note: 'La carte de la neuvième partie, lue à côté du thème astral pour le côté intérieur de chaque planète.',
+		d9Note: 'La carte des neuvièmes de signe, lue avec le thème astral pour éclairer la nature profonde de chaque planète.',
 		table: {
 			graha: 'Planète',
 			sign: 'Signe',
@@ -422,13 +427,13 @@ const fr: Messages = {
 			subPeriods: 'Sous-périodes',
 			none: 'Aucune période en cours : le cycle de 120 ans compté depuis cette naissance est terminé.',
 			line: (maha: string, antar: string) => `Période : ${maha}, sous-période : ${antar}`,
-			until: (name: string, date: string) => `${name} jusqu’à ${date}`
+			until: (name: string, date: string) => `${name} jusqu’en ${date}`
 		},
 		unknown: {
 			chandra: 'Les maisons sont comptées depuis le signe de la Lune (Chandra lagna), car l’heure de naissance est inconnue.',
 			noHouses: 'Ce jour-là, la Lune change de signe : sans heure de naissance, le thème n’a donc pas de maisons.',
-			southOnly: 'Affichée dans le style du Sud de l’Inde : celui du Nord a besoin d’une première maison.',
-			noDasha: 'Les périodes et la navamsa demandent l’heure de naissance : une heure décale les dates de plusieurs mois. Ajoutez votre heure de naissance pour les voir.'
+			southOnly: 'Affichage en style sud-indien : le style nord-indien a besoin d’une première maison.',
+			noDasha: 'Les périodes et la navamsa demandent l’heure de naissance : une heure d’écart décale les dates de plusieurs mois. Ajoutez votre heure de naissance pour les voir.'
 		},
 		skipLabel: 'Thème védique. Appuyez pour passer l’animation.',
 		sharedChart: 'Un thème védique partagé',
@@ -460,18 +465,18 @@ const fr: Messages = {
 		date: 'Jour',
 		prevDay: 'Jour précédent',
 		nextDay: 'Jour suivant',
-		play: 'Lecture',
-		pause: 'Mettre en pause',
+		play: 'Lancer',
+		pause: 'Pause',
 		today: 'Aujourd’hui',
 		yourSky: 'Votre ciel',
 		strongest: 'Le plus fort ce jour-là',
 		quiet: 'Aucun grand transit ce jour-là. Une période calme.',
 		next12: 'Les 12 prochains mois',
 		moon: (sign: string) => `Lune en ${sign}`,
-		moonHouse: (sign: string, house: number) => `Lune en ${sign}, votre maison ${house}`,
+		moonHouse: (sign: string, house: number) => `Lune en ${sign}, dans votre maison ${house}`,
 		span: (start: string, end: string) => `${start} → ${end}`,
-		exact: (day: string) => `exact le ${day}`,
-		wasExact: (day: string) => `était exact le ${day}`,
+		exact: (day: string) => `exact le ${first(day)}`,
+		wasExact: (day: string) => `était exact le ${first(day)}`,
 		name: {
 			conjunction: (t: string, n: string) => `${t} sur ${n}`,
 			sextile: (t: string, n: string) => `${t} en sextile à ${n}`,
@@ -486,12 +491,12 @@ const fr: Messages = {
 		theme: { jupiter: 'croissance et chance', saturn: 'épreuves et structure', uranus: 'changement soudain', neptune: 'rêves et brouillard', pluto: 'transformation profonde' },
 		area: {
 			sun: 'dans votre identité', moon: 'dans vos émotions', mercury: 'dans votre façon de penser et de parler', venus: 'en amour et en argent', mars: 'dans votre énergie et votre colère',
-			jupiter: 'dans votre chance', saturn: 'dans vos devoirs', asc: 'dans l’image que vous donnez', mc: 'dans votre carrière et votre réputation'
+			jupiter: 'dans vos espoirs et vos convictions', saturn: 'dans vos devoirs', asc: 'dans l’image que vous donnez', mc: 'dans votre carrière et votre réputation'
 		},
 		meaning: (theme: string, area: string) => `${theme} ${area}`,
 		overall: 'Vue d’ensemble',
 		readingToday: 'pour votre ciel d’aujourd’hui',
-		readingOn: (date: string) => `pour votre ciel du ${date}`,
+		readingOn: (date: string) => `pour votre ciel du ${first(date)}`,
 		viewTitle: (date: string) => `Votre ciel · ${date}`
 	}
 };

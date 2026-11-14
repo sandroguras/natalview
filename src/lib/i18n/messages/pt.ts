@@ -156,8 +156,8 @@ const pt: Messages = {
 		saved: 'Imagem salva',
 		savedDrop: 'Imagem salva. Arraste-a para a sua publicação',
 		pasteNote: (keys: string) => `Imagem copiada. Pressione ${keys} na publicação`,
-		sheetHint: 'Abre o menu do celular: escolha o app lá',
-		desktopHint: (keys: string) => `A imagem é copiada: na publicação pressione ${keys}`,
+		sheetHint: 'O menu de compartilhamento do celular vai abrir: escolha o app lá',
+		desktopHint: (keys: string) => `A imagem fica copiada: pressione ${keys} na publicação`,
 		formatLabel: 'Formato da imagem',
 		formatTall: 'Padrão',
 		formatInstagram: '4:5 para o Instagram',
@@ -165,7 +165,7 @@ const pt: Messages = {
 		nativeTitle: 'Meu mapa astral',
 		/** The tick that shares and downloads pictures without the link and the birth data. */
 		incognito: 'Anônimo',
-		incognitoHint: 'Sem link, data, hora e local de nascimento',
+		incognitoHint: 'Sem link, data, hora ou local de nascimento',
 		/** Over "Copy link" while incognito is on. */
 		incognitoOn: 'Modo anônimo ativado'
 	},
@@ -200,11 +200,11 @@ const pt: Messages = {
 		/** Short labels for the reading view's top bar (the full ones are their accessible names). */
 		copyShort: 'Copiar',
 		saveShort: 'Salvar',
-		more: 'Leia outro lado do seu mapa',
+		more: 'Ler outro lado do seu mapa',
 		morePair: 'Outro lado desta relação',
 		/** Above the Buy me a coffee button at the end of a finished reading. */
 		tipLead: 'As leituras aqui são grátis. Se esta foi útil para você:',
-		busy: 'Por enquanto já foram muitas leituras. Volte um pouco mais tarde.',
+		busy: 'Por enquanto, você já recebeu muitas leituras. Volte mais tarde.',
 		unavailable: 'As leituras estão descansando agora. Tente de novo mais tarde.',
 		stopped: 'A leitura parou antes da hora.',
 		retry: 'Tentar de novo',
@@ -217,6 +217,7 @@ const pt: Messages = {
 	},
 	table: {
 		calculating: 'calculando…',
+		retrograde: 'retrógrado',
 		counts: (points: number, aspects: number) => `${count(points, 'ponto', 'pontos')} · ${count(aspects, 'aspecto', 'aspectos')}`,
 		hint: 'Toque no nome de um planeta ou num aspecto para ler um breve significado.',
 		inSign: (body: string, sign: string) => `${body} em ${sign}`,
@@ -225,7 +226,7 @@ const pt: Messages = {
 		applyingShort: 'a',
 		separatingShort: 's',
 		elementsLabel: 'Elementos e modalidades',
-		elements: { fire: 'FOGO', air: 'AR', earth: 'TERR', water: 'ÁGUA' },
+		elements: { fire: 'FOGO', air: 'AR', earth: 'TERRA', water: 'ÁGUA' },
 		modes: { cardinal: 'CARD', fixed: 'FIXO', mutable: 'MUT' }
 	},
 	wheel: {
@@ -282,7 +283,7 @@ const pt: Messages = {
 		secondTitle: 'Segunda pessoa',
 		next: 'Próximo: segunda pessoa',
 		edit: 'Editar',
-		secondLocal: 'O mapa dela é calculado no seu navegador. Nada é armazenado ou enviado.',
+		secondLocal: 'O mapa da segunda pessoa é calculado no seu navegador. Nada fica salvo em servidor.',
 		sameSettings: (s: string) => `Mesmas configurações do primeiro mapa: ${s}`,
 		show: 'Ver a compatibilidade',
 		cancel: 'Cancelar',
@@ -318,7 +319,7 @@ const pt: Messages = {
 	pairTopics: {
 		love: 'Amor e romance',
 		friendship: 'Amizade',
-		work: 'Trabalhar juntos'
+		work: 'Parceria no trabalho'
 	},
 	aiPair: {
 		intro: [
@@ -359,7 +360,7 @@ const pt: Messages = {
 		rename: 'Renomear',
 		forget: 'Esquecer',
 		forgetAsk: (name: string) => `Esquecer ${name}?`,
-		forgetAll: 'Esquecer tudo',
+		forgetAll: 'Esquecer todo mundo',
 		forgetAllAsk: 'Esquecer todas as pessoas salvas neste navegador?',
 		storage: 'Ficam salvas só neste navegador, neste dispositivo. Limpar os dados do site no navegador também as apaga.',
 		failed: 'Este navegador não permitiu salvar. Janelas anônimas costumam bloquear isso.',
@@ -449,11 +450,11 @@ const pt: Messages = {
 		pause: 'Pausar',
 		today: 'Hoje',
 		yourSky: 'Seu céu',
-		strongest: 'O mais forte neste dia',
-		quiet: 'Nenhum trânsito grande neste dia. Uma fase tranquila.',
+		strongest: 'Os mais fortes neste dia',
+		quiet: 'Nenhum trânsito importante neste dia. Uma fase tranquila.',
 		next12: 'Os próximos 12 meses',
 		moon: (sign: string) => `Lua em ${sign}`,
-		moonHouse: (sign: string, house: number) => `Lua em ${sign}, sua casa ${house}`,
+		moonHouse: (sign: string, house: number) => `Lua em ${sign}, na sua casa ${house}`,
 		span: (start: string, end: string) => `de ${start} a ${end}`,
 		exact: (day: string) => `exato em ${day}`,
 		wasExact: (day: string) => `foi exato em ${day}`,
@@ -471,7 +472,7 @@ const pt: Messages = {
 		theme: { jupiter: 'crescimento e sorte', saturn: 'provas e estrutura', uranus: 'mudança repentina', neptune: 'sonhos e névoa', pluto: 'transformação profunda' },
 		area: {
 			sun: 'em quem você é', moon: 'nas suas emoções', mercury: 'no seu jeito de pensar e falar', venus: 'no amor e no dinheiro', mars: 'na sua garra e na sua raiva',
-			jupiter: 'na sua sorte', saturn: 'nos seus deveres', asc: 'em como as pessoas te veem', mc: 'na carreira e na reputação'
+			jupiter: 'nas suas esperanças e crenças', saturn: 'nos seus deveres', asc: 'em como os outros veem você', mc: 'na carreira e na reputação'
 		},
 		meaning: (theme: string, area: string) => `${theme} ${area}`,
 		overall: 'Geral',

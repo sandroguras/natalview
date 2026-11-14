@@ -66,7 +66,7 @@ const es: Messages = {
 		offsetEdit: 'editar',
 		offsetReset: 'restablecer',
 		offsetFormatError: 'Usa un formato como +04:00 o -05:30.',
-		offsetSetByYou: 'fijado por ti',
+		offsetSetByYou: 'fijada por ti',
 		offsetLmt: 'hora media local',
 		offsetDst: 'horario de verano',
 		pre1970: 'Revisa la diferencia con UTC para nacimientos antes de 1970',
@@ -85,7 +85,7 @@ const es: Messages = {
 		houses: 'Casas',
 		houseSystems: {
 			placidus: 'Placidus', 'whole-sign': 'Signos enteros', koch: 'Koch', equal: 'Iguales',
-			porphyry: 'Porphyry', regiomontanus: 'Regiomontanus', campanus: 'Campanus'
+			porphyry: 'Porfirio', regiomontanus: 'Regiomontanus', campanus: 'Campanus'
 		},
 		node: 'Nodo lunar',
 		meanNode: 'Nodo medio',
@@ -127,7 +127,7 @@ const es: Messages = {
 		rising: 'Ascendente',
 		sharedChart: 'Carta compartida',
 		mismatch: 'Algo no cuadra en este cálculo',
-		polarHouses: 'Placidus no está definido tan lejos del ecuador, así que se muestran las casas Porphyry.',
+		polarHouses: 'Placidus no está definido tan lejos del ecuador, así que se muestran las casas Porfirio.',
 		unknownTime: 'Hora de nacimiento desconocida: la Luna puede variar hasta 7°, y las casas y el Ascendente quedan ocultos.',
 		readingFocus: 'Enfoque de la lectura',
 		imageError: 'No se pudo crear la imagen. Prueba con el archivo de texto.'
@@ -138,7 +138,7 @@ const es: Messages = {
 		share: 'Compartir',
 		copyLink: 'Copiar enlace',
 		copied: 'Copiado',
-		deep: 'Lectura profunda, año próximo',
+		deep: 'Lectura profunda y el año que viene',
 		makeOwn: 'Haz tu propia carta',
 		editDetails: 'Editar datos',
 		gotIt: 'Entendido'
@@ -156,8 +156,8 @@ const es: Messages = {
 		saved: 'Imagen guardada',
 		savedDrop: 'Imagen guardada. Arrástrala a tu publicación',
 		pasteNote: (keys: string) => `Imagen copiada. Pulsa ${keys} en la publicación`,
-		sheetHint: 'Se abre el menú del teléfono: elige ahí la app',
-		desktopHint: (keys: string) => `La imagen se copia: en la publicación pulsa ${keys}`,
+		sheetHint: 'Se abrirá el menú para compartir de tu teléfono: elige ahí la app',
+		desktopHint: (keys: string) => `La imagen está copiada: pulsa ${keys} en la publicación`,
 		formatLabel: 'Formato de imagen',
 		formatTall: 'Estándar',
 		formatInstagram: '4:5 para Instagram',
@@ -171,7 +171,7 @@ const es: Messages = {
 	},
 	deep: {
 		title: 'Lectura profunda',
-		body: 'Muy pronto. Estamos viendo si a la gente le interesa. No se te ha cobrado nada.',
+		body: 'Próximamente. Estamos viendo si a la gente le interesa. No se te ha cobrado nada.',
 		hint: 'Mientras tanto, “Obtener mi lectura” te escribe gratis una lectura aquí mismo.'
 	},
 	/** The on-site reading: the button, the reading view and its messages. */
@@ -204,7 +204,7 @@ const es: Messages = {
 		morePair: 'Otra faceta de esta relación',
 		/** Above the Buy me a coffee button at the end of a finished reading. */
 		tipLead: 'Las lecturas aquí son gratuitas. Si esta te ha servido:',
-		busy: 'Por ahora ya van muchas lecturas. Vuelve un poco más tarde.',
+		busy: 'Ya has pedido muchas lecturas por ahora. Vuelve más tarde.',
 		unavailable: 'Las lecturas están descansando ahora mismo. Inténtalo más tarde.',
 		stopped: 'La lectura se cortó antes de tiempo.',
 		retry: 'Intentar de nuevo',
@@ -217,6 +217,7 @@ const es: Messages = {
 	},
 	table: {
 		calculating: 'calculando…',
+		retrograde: 'retrógrado',
 		counts: (points: number, aspects: number) =>
 			`${points} ${points === 1 ? 'punto' : 'puntos'} · ${aspects} ${aspects === 1 ? 'aspecto' : 'aspectos'}`,
 		hint: 'Toca el nombre de un planeta o un aspecto para leer un breve significado.',
@@ -284,7 +285,7 @@ const es: Messages = {
 		secondTitle: 'Segunda persona',
 		next: 'Siguiente: segunda persona',
 		edit: 'Editar',
-		secondLocal: 'Su carta se calcula en tu navegador. No se guarda ni se envía nada.',
+		secondLocal: 'Su carta se calcula en tu navegador. No se guarda nada en ningún servidor.',
 		sameSettings: (s: string) => `Los mismos ajustes que la primera carta: ${s}`,
 		show: 'Ver la compatibilidad',
 		cancel: 'Cancelar',
@@ -320,7 +321,7 @@ const es: Messages = {
 	pairTopics: {
 		love: 'Amor y romance',
 		friendship: 'Amistad',
-		work: 'Trabajar juntos'
+		work: 'Trabajo en común'
 	},
 	aiPair: {
 		intro: [
@@ -332,9 +333,9 @@ const es: Messages = {
 		guidelines: [
 			'- Trata la astrología como una herramienta de reflexión, no como el destino. Nunca digas que una relación está condenada o predestinada.',
 			'- Nada de consejos médicos, legales ni financieros.',
-			'- Empieza por el panorama general de ambos (Sol, Luna, Ascendente) y luego pasa a los aspectos más fuertes entre las cartas.',
+			'- Empieza por el panorama general de las dos personas (Sol, Luna, Ascendente) y luego pasa a los aspectos más fuertes entre las cartas.',
 			'- Menciona los contactos concretos en los que basas cada punto.',
-			'- Señala tanto las fortalezas como las fricciones, y cómo trabajar con las fricciones.',
+			'- Señala tanto las fortalezas como las fricciones, y cómo manejar esas fricciones.',
 			'- Termina invitando a hacer más preguntas.'
 		],
 		unknownTime: (who: string) =>
@@ -377,7 +378,7 @@ const es: Messages = {
 		},
 		titleBefore: 'Tu carta,',
 		titleAccent: 'a la manera védica.',
-		lede: 'Jyotish, también llamada astrología védica: el zodiaco sideral, la carta cuadrada, los nakshatras y los periodos de tu vida.',
+		lede: 'Jyotish, también conocido como astrología védica: el zodiaco sideral, la carta cuadrada, los nakshatras y los periodos de tu vida.',
 		style: { label: 'Estilo de la carta', north: 'Norte de la India', south: 'Sur de la India' },
 		d1: 'Carta natal',
 		d9: 'Navamsa (D9)',
@@ -415,7 +416,7 @@ const es: Messages = {
 			chandra: 'Las casas se cuentan desde el signo de la Luna (Chandra lagna), porque la hora de nacimiento es desconocida.',
 			noHouses: 'Este día la Luna cambia de signo, así que sin la hora de nacimiento la carta no tiene casas.',
 			southOnly: 'Se muestra en el estilo del sur de la India: el del norte necesita una primera casa.',
-			noDasha: 'Los periodos y la navamsa necesitan la hora de nacimiento: una hora cambia las fechas en meses. Añade tu hora de nacimiento para verlos.'
+			noDasha: 'Los periodos y la navamsa necesitan la hora de nacimiento: una hora de diferencia mueve las fechas varios meses. Añade tu hora de nacimiento para verlos.'
 		},
 		skipLabel: 'Carta védica. Pulsa para saltar la animación.',
 		sharedChart: 'Una carta védica que alguien compartió',
@@ -452,7 +453,7 @@ const es: Messages = {
 		today: 'Hoy',
 		yourSky: 'Tu cielo',
 		strongest: 'Lo más fuerte este día',
-		quiet: 'Ningún tránsito grande este día. Una etapa tranquila.',
+		quiet: 'Ningún tránsito importante este día. Una etapa tranquila.',
 		next12: 'Los próximos 12 meses',
 		moon: (sign: string) => `Luna en ${sign}`,
 		moonHouse: (sign: string, house: number) => `Luna en ${sign}, tu casa ${house}`,
@@ -473,7 +474,7 @@ const es: Messages = {
 		theme: { jupiter: 'crecimiento y suerte', saturn: 'pruebas y estructura', uranus: 'cambio repentino', neptune: 'sueños y niebla', pluto: 'cambio profundo' },
 		area: {
 			sun: 'en quién eres', moon: 'en tus emociones', mercury: 'en cómo piensas y hablas', venus: 'en el amor y el dinero', mars: 'en tu impulso y tu enojo',
-			jupiter: 'en tu suerte', saturn: 'en tus deberes', asc: 'en cómo te ven', mc: 'en tu carrera y tu reputación'
+			jupiter: 'en tus esperanzas y creencias', saturn: 'en tus deberes', asc: 'en cómo te ven', mc: 'en tu carrera y tu reputación'
 		},
 		meaning: (theme: string, area: string) => `${theme} ${area}`,
 		overall: 'General',

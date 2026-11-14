@@ -70,7 +70,7 @@ export const BOT_PRIVACY: Record<BotPrivacyLocale, BotPrivacy> = {
 				body: [
 					'To make a chart, the bot sends the details to the servers of natalview.com. They compute the chart and keep nothing.',
 					'The “Full chart” button opens natalview.com, which works as the site itself describes.',
-					'If you ask for the AI reading there, your chart is sent to Anthropic’s API for it. It is not stored.'
+					'If you ask for the AI reading there, your chart is sent to Anthropic’s API to write it. It is not stored.'
 				]
 			},
 			{
@@ -101,7 +101,7 @@ export const BOT_PRIVACY: Record<BotPrivacyLocale, BotPrivacy> = {
 			{
 				heading: 'Кто управляет ботом',
 				body: [
-					'Ботом NatalView в Telegram управляет NatalView (natalview.com). Он рисует твою натальную карту по дате, времени и месту рождения.',
+					'Ботом NatalView в Telegram управляет NatalView (natalview.com). Бот рисует картинку твоей натальной карты по дате, времени и месту рождения.',
 					'Здесь написано, что бот хранит, зачем и как это удалить.'
 				]
 			},
@@ -109,7 +109,7 @@ export const BOT_PRIVACY: Record<BotPrivacyLocale, BotPrivacy> = {
 				heading: 'Пока ты вводишь данные',
 				body: [
 					'Пока ты вводишь дату, время и место рождения и пока не ответишь на вопрос о сохранении, бот хранит эти данные в зашифрованном виде.',
-					'Они удаляются не позже чем через сутки, обычно в течение часа. Если ты не сохранишь карту, после этого бот не хранит никаких данных рождения.'
+					'Они удаляются не позже чем через сутки, обычно в течение часа. Если ты не сохранишь карту, после этого у бота не остаётся никаких данных рождения.'
 				]
 			},
 			{
@@ -137,7 +137,7 @@ export const BOT_PRIVACY: Record<BotPrivacyLocale, BotPrivacy> = {
 			{
 				heading: 'Как всё удалить',
 				body: [
-					'Отправь боту /delete, и всё, что он хранит о тебе, сразу удалится. Остаётся только счётчик ответов на вопросы, до конца его 24 часов, чтобы удаление не сбрасывало дневной лимит. Данных рождения в нём нет.',
+					'Отправь боту /delete, и всё, что он хранит о тебе, сразу удалится. Остаётся только счётчик ответов на вопросы, пока не пройдут его 24 часа, чтобы удаление не сбрасывало дневной лимит. Данных рождения в нём нет.',
 					'Если бот перестанет работать, все сохранённые данные будут удалены.'
 				]
 			},
@@ -191,7 +191,7 @@ export const BOT_PRIVACY: Record<BotPrivacyLocale, BotPrivacy> = {
 			{
 				heading: 'Що зберігається (лише з твоєї згоди)',
 				body: [
-					'Бот зберігає карту, лише якщо ти натиснеш «Так, моя» під питанням «Це твоя карта?», де сказано, що це збереже карту.',
+					'Бот зберігає карту, лише якщо ти натиснеш «Так, моя» під запитанням «Це твоя карта?», де сказано, що це збереже карту.',
 					'Тоді він зберігає дату, час і місце народження, твій id користувача Telegram, обрану мову та момент згоди.',
 					'Бот не зберігає ні твого імені, ні @username, ні фото, ні повідомлень.',
 					'Збережені дані зашифровані, а ключ зберігається окремо від них.',

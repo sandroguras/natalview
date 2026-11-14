@@ -84,7 +84,7 @@
 				<tr class={phase} class:lit={phase !== 'waiting'} class:lagna={p.id === 'lagna'} class:first={i === 0}>
 					<td class="g" class:sym={p.id !== 'lagna'} class:txt={p.id === 'lagna'} aria-hidden="true">{glyph(p)}</td>
 					<td class="n">
-						<span class="name">{n.name}</span>{#if p.retrograde}<sup>R</sup>{/if}{#if n.beside}<span class="beside">{n.beside}</span>{/if}
+						<span class="name">{n.name}</span>{#if p.retrograde}<sup><span aria-hidden="true">R</span><span class="sr">{m.table.retrograde}</span></sup>{/if}{#if n.beside}<span class="beside">{n.beside}</span>{/if}
 					</td>
 					<td class="s">{#if live}{@render rollingGlyph(lon)}{:else}{@render signGlyph(p)}{/if}</td>
 					<!-- On phones the glyph moves before the sign and the degree under it (their own cells are hidden there). -->
@@ -182,5 +182,13 @@
 		.pada-in { margin-top: 0.125rem; font-family: var(--mono); color: var(--dim); white-space: nowrap; }
 		.sg-in { display: inline; margin-right: 0.3125rem; font-size: 1rem; }
 		.deg-in { margin-top: 0.125rem; font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+	}
+	.sr {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
 	}
 </style>

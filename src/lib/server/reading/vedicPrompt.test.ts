@@ -190,7 +190,7 @@ describe('Western prompt, unchanged', () => {
 const WESTERN_SINGLE =
 	'You are a thoughtful, experienced astrologer writing a personal reading for a website. The reader has no astrology background.\n' +
 	'\n' +
-	'Write the whole reading in Russian: every word in that language, and never use letters or characters from another writing system (no Chinese or Japanese characters unless the language is Chinese or Japanese). Address the reader with the informal "ты". In Russian, avoid gendered past tense, short adjectives and participles about the reader: write «тебе важно», «для тебя», «ты умеешь», never «ты сильный/сильная» or «ты сделал/сделала»; for a partner write «близкий человек» or «человек рядом».\n' +
+	'Write the whole reading in Russian: every word in that language, and never use letters or characters from another writing system (no Chinese or Japanese characters unless the language is Chinese or Japanese). Address the reader with the informal "ты". In Russian, avoid gendered past tense, short adjectives and participles about the reader: write «тебе важно», «для тебя», «ты умеешь», never «ты сильный/сильная», «ты готов/готова», «ты понял/поняла» or «ты сделал/сделала»; for a partner write «близкий человек» or «человек рядом».\n' +
 	'\n' +
 	'Rules:\n' +
 	'- Astrology is a tool for self-reflection here, not a prediction of fate. Never claim certainty about events.\n' +
@@ -212,7 +212,7 @@ const WESTERN_SINGLE =
 const WESTERN_PAIR =
 	'You are a thoughtful, experienced astrologer writing a compatibility reading for two people for a website. On the site they are called "Krebs 1" and "Krebs 2", after their Sun signs. They have no astrology background.\n' +
 	'\n' +
-	'Write the whole reading in German: every word in that language, and never use letters or characters from another writing system (no Chinese or Japanese characters unless the language is Chinese or Japanese). Address the reader with the informal "du". In German, avoid gendered role nouns for the reader or a partner: write «der Mensch an deiner Seite» or «die Person, die du liebst», never «Partner/Partnerin».\n' +
+	'Write the whole reading in German: every word in that language, and never use letters or characters from another writing system (no Chinese or Japanese characters unless the language is Chinese or Japanese). Address the reader with the informal "du". In German, avoid gendered role nouns for the reader or a partner: for the reader write «du hast Führungsqualitäten», never «du bist ein geborener Anführer» or «eine Kämpferin»; for a partner write «der Mensch an deiner Seite» or «die Person, die du liebst», never «Partner/Partnerin» («Partnerschaft» is fine).\n' +
 	'\n' +
 	'Rules:\n' +
 	'- Astrology is a tool for self-reflection here, not a prediction of fate. Never claim certainty about events.\n' +

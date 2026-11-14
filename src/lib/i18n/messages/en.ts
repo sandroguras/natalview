@@ -37,7 +37,7 @@ const en = {
 	},
 	header: {
 		tagline: 'Free. No signup. Open source.',
-		themeToggle: 'Switch light or dark mode',
+		themeToggle: 'Switch between light and dark mode',
 		light: 'Light',
 		dark: 'Dark',
 		language: 'Language'
@@ -53,7 +53,7 @@ const en = {
 		calendar: 'Choose the date from a calendar',
 		calendarTitle: 'Choose from a calendar',
 		time: 'Time',
-		unknownTime: "I don't know the birth time",
+		unknownTime: 'I don’t know the birth time',
 		future: 'That date is in the future. Enter a birth date up to today.',
 		tooEarly: 'We calculate charts for births from 1900 onwards.',
 		offsetLabel: 'UTC offset',
@@ -71,7 +71,7 @@ const en = {
 		overlap: (tz: string) => `This time happened twice in ${tz} because the clocks went back. Which one?`,
 		overlapFirst: (offset: string) => `First (${offset})`,
 		overlapSecond: (offset: string) => `Second (${offset})`,
-		gap: "Clocks jumped forward here, so this time didn't exist.",
+		gap: 'Clocks jumped forward here, so this time didn’t exist.',
 		gapUse: (time: string) => `Use ${time}`,
 		outOfRange: 'We can calculate births between 1800 and 2399.',
 		settings: 'Settings',
@@ -103,7 +103,7 @@ const en = {
 		longitudePlaceholder: 'Longitude, e.g. -9.14',
 		timeZone: 'Time zone',
 		useThese: 'Use these',
-		loadError: "Couldn't load places. Check your connection, or enter coordinates.",
+		loadError: 'Couldn’t load places. Check your connection, or enter coordinates.',
 		rangeError: 'Latitude must be between −90 and 90, longitude between −180 and 180.'
 	},
 	blocker: {
@@ -112,9 +112,9 @@ const en = {
 		place: 'Choose your place of birth from the suggestions.'
 	},
 	errors: {
-		engine: "The calculation engine didn't load. Please reload the page.",
-		linkPlace: "We couldn't find the place from this link. Enter the details below.",
-		timeZone: "We couldn't work out the time zone for this place. Try entering the UTC offset by hand.",
+		engine: 'The calculation engine didn’t load. Please reload the page.',
+		linkPlace: 'We couldn’t find the place from this link. Enter the details below.',
+		timeZone: 'We couldn’t work out the time zone for this place. Try entering the UTC offset by hand.',
 		calculation: 'Something went wrong while calculating this chart. Please try again.'
 	},
 	result: {
@@ -123,10 +123,10 @@ const en = {
 		rising: 'Rising',
 		sharedChart: 'Shared chart',
 		mismatch: 'Something looks off with this calculation',
-		polarHouses: "Placidus isn't defined this far from the equator, so Porphyry houses are shown.",
+		polarHouses: 'Placidus isn’t defined this far from the equator, so Porphyry houses are shown.',
 		unknownTime: 'Birth time unknown: the Moon may be off by up to 7°, and houses and the Ascendant are hidden.',
 		readingFocus: 'Reading focus',
-		imageError: "Couldn't create the image. Try the text file instead."
+		imageError: 'Couldn’t create the image. Try the text file instead.'
 	},
 	buttons: {
 		download: 'Download',
@@ -167,7 +167,7 @@ const en = {
 	},
 	deep: {
 		title: 'Deep reading',
-		body: "Coming soon. We're checking if people want this. Nothing was charged.",
+		body: 'Coming soon. We’re checking whether people want this. Nothing was charged.',
 		hint: 'Meanwhile, “Get my reading” writes a free reading for you right here.'
 	},
 	/** The on-site reading: the button, the reading view and its messages. */
@@ -213,6 +213,8 @@ const en = {
 	},
 	table: {
 		calculating: 'calculating…',
+		/** Read out for the small R after a planet's name (the R stays as it is). */
+		retrograde: 'retrograde',
 		counts: (points: number, aspects: number) =>
 			`${points} ${points === 1 ? 'point' : 'points'} · ${aspects} ${aspects === 1 ? 'aspect' : 'aspects'}`,
 		hint: 'Tap a planet’s name or an aspect for a short meaning.',
@@ -282,7 +284,7 @@ const en = {
 		secondTitle: 'Second person',
 		next: 'Next: second person',
 		edit: 'Edit',
-		secondLocal: 'Their chart is calculated in your browser. Nothing is stored or sent.',
+		secondLocal: 'Their chart is calculated in your browser. Nothing is stored on a server.',
 		sameSettings: (s: string) => `Same settings as the first chart: ${s}`,
 		show: 'Show compatibility',
 		cancel: 'Cancel',
@@ -295,7 +297,7 @@ const en = {
 		numbered: (sign: string, n: number) => `${sign} ${n}`,
 		shared: 'Shared compatibility',
 		counts: (total: number, harmonious: number, tense: number, conjunctions: number) =>
-			`${total} aspects between your charts: ${harmonious} harmonious, ${tense} tense, ${conjunctions} conjunctions.`,
+			`${total} ${total === 1 ? 'aspect' : 'aspects'} between your charts: ${harmonious} harmonious, ${tense} tense, ${conjunctions} ${conjunctions === 1 ? 'conjunction' : 'conjunctions'}.`,
 		closest: (list: string) => `The closest: ${list}.`,
 		contact: (aLabel: string, aBody: string, aspect: string, bLabel: string, bBody: string) =>
 			`${aLabel}’s ${aBody} ${aspect} ${bLabel}’s ${bBody}`,
@@ -307,7 +309,7 @@ const en = {
 		back: 'Back to one chart',
 		privacy: 'This link carries the birth data of two people.',
 		crossTitle: 'Aspects between the charts',
-		crossCount: (n: number) => `${n} aspects`,
+		crossCount: (n: number) => `${n} ${n === 1 ? 'aspect' : 'aspects'}`,
 		aspect: 'Aspect',
 		orb: 'Orb',
 		chartDataOf: (label: string) => `Chart data · ${label}`,
@@ -332,7 +334,7 @@ const en = {
 			'- No medical, legal or financial advice.',
 			'- Start with the big picture of both (Sun, Moon, Rising), then the strongest aspects between the charts.',
 			'- Name the specific contacts behind each point.',
-			'- Give strengths and frictions both, and how to work with the frictions.',
+			'- Give both strengths and frictions, and how to work with the frictions.',
 			'- End by inviting follow-up questions.'
 		],
 		unknownTime: (who: string) =>
@@ -385,7 +387,7 @@ const en = {
 		style: { label: 'Chart style', north: 'North Indian', south: 'South Indian' },
 		d1: 'Birth chart',
 		d9: 'Navamsa (D9)',
-		d9Note: 'The ninth-part chart, read beside the birth chart for the inner side of each planet.',
+		d9Note: 'The ninth-division chart, read alongside the birth chart to show the inner side of each planet.',
 		/** The grahas table's column heads and cell words. */
 		table: {
 			graha: 'Planet',
@@ -434,7 +436,7 @@ const en = {
 		},
 		/** Notes for a chart without a birth time. */
 		unknown: {
-			chandra: "Houses are counted from the Moon's sign (Chandra lagna), because the birth time is unknown.",
+			chandra: 'Houses are counted from the Moon’s sign (Chandra lagna), because the birth time is unknown.',
 			noHouses: 'The Moon changes sign on this day, so without a birth time the chart has no houses.',
 			southOnly: 'Shown in the South Indian style: the North Indian one needs a first house.',
 			noDasha: 'The periods and the navamsa need the birth time: one hour changes the dates by months. Add your birth time to see them.'
@@ -474,7 +476,7 @@ const en = {
 	/** Transits: the sky of a chosen day over the birth chart (switch, slider, the Your sky block, the timeline). */
 	sky: {
 		birthChart: 'Birth chart',
-		withSky: "With today's sky",
+		withSky: 'With today’s sky',
 		date: 'Date',
 		prevDay: 'Previous day',
 		nextDay: 'Next day',
@@ -508,7 +510,7 @@ const en = {
 		/** The part of life each natal point stands for, as `meaning` needs it. */
 		area: {
 			sun: 'who you are', moon: 'your feelings', mercury: 'how you think and talk', venus: 'love and money', mars: 'drive and anger',
-			jupiter: 'your luck', saturn: 'your duties', asc: 'how you come across', mc: 'career and reputation'
+			jupiter: 'your hopes and beliefs', saturn: 'your duties', asc: 'how you come across', mc: 'career and reputation'
 		},
 		meaning: (theme: string, area: string) => `${theme} in ${area}`,
 		overall: 'Overall',
