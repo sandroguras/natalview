@@ -5,6 +5,7 @@
 	import LanguageSwitcher from './LanguageSwitcher.svelte';
 	import ThemeToggle from './ThemeToggle.svelte';
 	import { people } from '$lib/people/store.svelte';
+	import { warmLink } from './warm';
 
 	/** The bar over every page: the logo, the tagline, the language and the theme. `page` keeps a language switch on it. */
 	let { page = 'home' }: { page?: SitePage } = $props();
@@ -22,7 +23,7 @@
 <header class="top">
 	<!-- Elsewhere than the home page, the logo leads back to it (the Western chart). -->
 	{#if page === 'vedic'}
-		<a class="word home" href={pagePath(i18n.locale, 'home')} data-sveltekit-reload>{@render logo()}</a>
+		<a class="word home" href={pagePath(i18n.locale, 'home')} data-sveltekit-reload data-warm {@attach warmLink}>{@render logo()}</a>
 	{:else}
 		<div class="word">{@render logo()}</div>
 	{/if}

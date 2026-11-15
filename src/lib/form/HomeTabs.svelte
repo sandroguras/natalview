@@ -3,6 +3,7 @@
 	import { i18n } from '$lib/i18n/locale.svelte';
 	import { pagePath, type SitePage } from '$lib/i18n/locales';
 	import { tabSwitchProps } from '$lib/share/pairState';
+	import { warmLink } from '$lib/ui/warm';
 	import type { HomeTab } from './homeTabs';
 
 	/**
@@ -80,10 +81,11 @@
 <div class="tabs" class:animate role="tablist" aria-label={m.home.tabsLabel} tabindex="-1" onkeydown={onkey}>
 	{#each PILLS as key (key)}
 		{#if isLink(key)}
-			<!-- Full page load, as between language pages: the page opens fresh and reads the form handed over. -->
+			<!-- Full page load, as between language pages: the page opens fresh and reads the form handed over. Its
+			     page and code are fetched ahead (data-warm: the speculation rules in app.html; warmLink: the code). -->
 			<a
-				class="tab" id="{id}-{key}" role="tab" href={href(key)} data-sveltekit-reload aria-selected="false"
-				aria-label={fullLabel(key)} tabindex="-1" onclick={(e) => leave(e, key)}
+				class="tab" id="{id}-{key}" role="tab" href={href(key)} data-sveltekit-reload data-warm aria-selected="false"
+				aria-label={fullLabel(key)} tabindex="-1" onclick={(e) => leave(e, key)} {@attach warmLink}
 			>{label(key)}</a>
 		{:else}
 			<button
