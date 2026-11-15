@@ -33,8 +33,16 @@
 	/** The chart (and sky) the shown reading was written from. */
 	const ctx = $derived(entry?.ctx ?? null);
 	const open = $derived(!!page.state.reading && !!entry && !!ctx);
+	/** A saved person's chart (not the visitor's): the title names them. */
+	const about = $derived(reading.mode === 'single' && people.pairNames && !people.pairNames.b ? people.pairNames.a : null);
 	const title = $derived(
-		entry ? (entry.dateLabel ? msg.sky.viewTitle(entry.dateLabel) : (reading.mode === 'pair' ? msg.reading.titlePair : msg.reading.title)(topicName(entry.topic))) : ''
+		entry
+			? entry.dateLabel
+				? msg.sky.viewTitle(entry.dateLabel)
+				: reading.mode === 'single' && about
+					? msg.people.readingTitle(about, topicName(entry.topic))
+					: (reading.mode === 'pair' ? msg.reading.titlePair : msg.reading.title)(topicName(entry.topic))
+			: ''
 	);
 	const others = $derived(entry ? topics.filter((t) => t !== entry.topic) : []);
 
@@ -116,7 +124,7 @@
 <dialog bind:this={dialog} class="reading" aria-labelledby="reading-title" oncancel={onCancel} onclose={onClose} onclick={onBackdrop}>
 	<div class="sheet">
 		<header class="bar">
-			<h2 id="reading-title">{title}</h2>
+			<h2 id="reading-title" title={title}>{title}</h2>
 			<div class="tools">
 				<!-- Copy and Save up here too, like the header's pill buttons; faded until the reading is finished. -->
 				<button

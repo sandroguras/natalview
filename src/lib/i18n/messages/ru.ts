@@ -363,6 +363,8 @@ const ru: Messages = {
 		savedAs: (name: string) => `Сохранено как ${name}`,
 		getReading: (name: string) => `Получить разбор: ${name}`,
 		openReading: (name: string) => `Открыть разбор: ${name}`,
+		/** The reading view's title for a saved person's chart. */
+		readingTitle: (name: string, topic: string) => `Разбор: ${name} · ${topic}`,
 		rename: 'Переименовать',
 		forget: 'Забыть',
 		forgetAsk: (name: string) => `Забыть ${name}?`,

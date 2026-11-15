@@ -46,7 +46,11 @@ describe('parseReadingRequest', () => {
 		expect(parseReadingRequest(wire({ ...pair, marks: true }))).toEqual({ ...pair, marks: true });
 		expect(parseReadingRequest(wire({ ...pair, marks: false }))).toBeNull();
 		expect(parseReadingRequest(wire({ ...pair, marks: 'yes' }))).toBeNull();
-		expect(parseReadingRequest(wire({ ...single, marks: true }))).toBeNull();
+	});
+	it('accepts a single request for a saved person, and only with marks: true', () => {
+		expect(parseReadingRequest(wire({ ...single, marks: true }))).toEqual({ ...single, marks: true });
+		expect(parseReadingRequest(wire({ ...single, marks: false }))).toBeNull();
+		expect(parseReadingRequest(wire({ ...single, marks: 1 }))).toBeNull();
 	});
 
 	it.each([

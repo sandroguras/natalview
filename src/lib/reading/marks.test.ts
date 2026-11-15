@@ -29,8 +29,16 @@ describe('showNames', () => {
 		expect(showNames('⟦a:Gemini⟧ and ⟦ B : Aries ⟧', names, en)).toBe('Gemini (You) and Aries (Tanya)');
 		expect(showNames('⟦A：双子座⟧は', { a: 'あなた', b: null }, ja)).toBe('双子座（あなた）は');
 	});
-	it('puts the name on a mention that isn’t a possessive', () => {
-		expect(showNames('⟦A:Gemini⟧’s Venus warms ⟦B:Aries⟧, and ⟦A:Gemini⟧ knows it.', names, en)).toBe('Gemini’s Venus warms Aries (Tanya), and Gemini (You) knows it.');
+	it('turns an English possessive into the name, and the visitor’s into “your”', () => {
+		expect(showNames('⟦A:Taurus⟧’s Mars is trine ⟦B:Gemini⟧’s Venus, and ⟦A:Taurus⟧ knows it.', names, en)).toBe('Your Mars is trine Tanya’s Venus, and Taurus (You) knows it.');
+		expect(showNames('So ⟦A:Taurus⟧\'s Mercury helps. ⟦B:Gemini⟧\'s Moon too.', { a: 'Tanya', b: 'You' }, en)).toBe('So Tanya’s Mercury helps. Your Moon too.');
+		// A shown name counts as the first mention; "your" doesn't. After a colon, no capital.
+		expect(showNames('⟦B:Gemini⟧’s Moon, and ⟦B:Gemini⟧ cares: ⟦A:Taurus⟧’s Mars', names, en)).toBe('Tanya’s Moon, and Gemini cares: your Mars');
+	});
+	it('leaves a suffix outside the mark alone, and never writes “your” in another language', () => {
+		expect(showNames('⟦B:Koç⟧\'sı test', names, en)).toBe('Koç (Tanya)\'sı test');
+		expect(showNames('⟦A:Taurus⟧\'s', { a: 'Sen', b: null }, { ...en, people: { ...en.people, you: 'Sen' } })).toBe('Taurus\'s');
+		expect(showNames('⟦A:Taurus⟧’s Mars', null, en)).toBe('Taurus’s Mars');
 	});
 });
 

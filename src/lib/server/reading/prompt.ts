@@ -25,6 +25,9 @@ export function pairNames(a: ChartPayload, b: ChartPayload, m: Messages): PairNa
 	return { a: signLabel(sa, sb, 1, m), b: signLabel(sb, sa, 2, m) };
 }
 
+/** A saved person's single chart is called by their Sun sign in the visitor's language, as a pair's people are. */
+export const personName = (c: ChartPayload, m: Messages): PairNames => ({ a: m.signs[sunSignOf(c)], b: '' });
+
 /** A natal chart or a pair; the Jyotish reading has its own prompt (vedicPrompt.ts). */
 export type WesternRequest = Exclude<ReadingRequest, { mode: 'vedic' } | { mode: 'sky' }>;
 
@@ -99,12 +102,29 @@ export const RULE_COMPLETE = '- The reading is complete on its own: do not invit
 export const RULE_PLAIN = '- Warm, concrete, plain language; explain any astrology term in a few words.';
 export const RULE_NO_LONG_DASHES = '- Never use long dashes (— or –) in any language: write a comma, a colon or a new sentence instead. They read as machine-written.';
 
+/** The rule asking for each mention of the people to be marked, for one person or two. */
+const markRule = (who: string, example: string) =>
+	`- Mark every mention of ${who}, with the name inside exactly as you write it, inflected as the sentence needs, for example "${example}". Only the name goes inside, never other words. Mark them in the paragraphs, the "strengths" and "watchOut" items and the summary; never in headings. The page turns the marks into names, so they are never seen.`;
+
+/** A saved person's chart, read by the visitor who saved it: about that person, by their Sun sign, never "you". */
+function otherRules(req: WesternRequest, n: PairNames): string[] {
+	if (req.mode !== 'single' || !req.marks) return [];
+	return [
+		`- This chart is not the reader's own: it belongs to someone the reader knows, called "${n.a}" on the site, after their Sun sign. Write about them in the third person and call them only "${n.a}", never "you", "the native", "this person" or any other name. Do not address the reader at all. Inflect "${n.a}" as ${LANGUAGE_NAMES[req.locale]} grammar needs; any agreement follows the sign's name, never a guessed gender, and the gender rules above apply to them as to the reader.`,
+		`- Mention their Sun sign once, naturally, then just use the name; avoid sentences like "${n.a} has the Sun in ${n.a}". The name stands for a person, not the sign: never "${n.a} is an earth sign".`,
+		markRule(`${n.a}: put ⟦A:…⟧ around each mention`, `⟦A:${n.a}⟧`)
+	];
+}
+
 function rules(req: WesternRequest, n: PairNames): string[] {
 	const pair = req.mode === 'pair';
+	const other = req.mode === 'single' && !!req.marks;
 	return [
 		pair
 			? `You are a thoughtful, experienced astrologer writing a compatibility reading for two people for a website. On the site they are called "${n.a}" and "${n.b}", after their Sun signs. They have no astrology background.`
-			: 'You are a thoughtful, experienced astrologer writing a personal reading for a website. The reader has no astrology background.',
+			: other
+				? `You are a thoughtful, experienced astrologer writing a reading of someone's chart for a website, for a reader who saved the chart of "${n.a}", someone they know. Neither has an astrology background.`
+				: 'You are a thoughtful, experienced astrologer writing a personal reading for a website. The reader has no astrology background.',
 		'',
 		languageLine(req.locale),
 		'',
@@ -125,15 +145,17 @@ function rules(req: WesternRequest, n: PairNames): string[] {
 			? [
 					`- Address them together ("you two") and call them only "${n.a}" and "${n.b}", never "A", "B", "Person A" or any other name. Inflect these names as ${LANGUAGE_NAMES[req.locale]} grammar needs; any agreement follows the sign's name, never a guessed gender.`,
 					`- Mention each one's Sun sign once, naturally, then just use the name; avoid sentences like "${n.a} has the Sun in ${n.a}".`,
+					`- Use "you" only for the two of them together. For one of them, always write the name: "${n.b}'s Rising sign is Capricorn, so ${n.b} may seem composed", never "so you may seem composed". The names stand for people, not signs: never "${n.a} is an earth sign".`,
 					`- Whenever you describe a contact between the charts, say whose planet is whose by name, for example "${n.a}'s Mars is opposite ${n.b}'s Moon"; never "one of you" or "the other".`,
 					'- Give strengths and frictions both, and how to work with the frictions. Never call a relationship doomed or destined.',
 					...(req.marks
 						? [
-								`- Mark every mention of the two people: put ⟦A:…⟧ around each mention of ${n.a} and ⟦B:…⟧ around each mention of ${n.b}, with the name inside exactly as you write it, inflected as the sentence needs, for example "⟦A:${n.a}⟧ and ⟦B:${n.b}⟧". Only the name goes inside, never other words. Mark them in the paragraphs, the "strengths" and "watchOut" items and the summary; never in headings. The page turns the marks into names, so they are never seen.`
+								markRule(`the two people: put ⟦A:…⟧ around each mention of ${n.a} and ⟦B:…⟧ around each mention of ${n.b}`, `⟦A:${n.a}⟧ and ⟦B:${n.b}⟧`)
 							]
 						: [])
 				]
 			: []),
+		...otherRules(req, n),
 		RULE_SUMMARY,
 		RULE_COMPLETE,
 		RULE_PLAIN,
@@ -196,7 +218,8 @@ export function natalChartText(c: ChartPayload): string {
 export function buildPrompt(req: ReadingRequest, names: PairNames = { a: 'A', b: 'B' }): Prompt {
 	if (req.mode === 'vedic') throw new Error('a Vedic request takes buildVedicPrompt');
 	if (req.mode === 'sky') throw new Error('a sky request takes buildSkyPrompt');
-	const focus = req.mode === 'single' ? SINGLE_FOCUS[req.topic] : PAIR_FOCUS[req.topic];
+	const focus =
+		req.mode === 'single' ? SINGLE_FOCUS[req.topic].replace('the reader', req.marks ? names.a : 'the reader') : PAIR_FOCUS[req.topic];
 	const system = [...rules(req, names), '', `Focus: ${focus}.`, ...unknownTime(req, names)].join('\n');
 	return { system, user: data(req, names), schema: READING_SCHEMA };
 }

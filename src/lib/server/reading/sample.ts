@@ -58,6 +58,23 @@ const pairSample = (a: string, b: string): Reading => ({
 	summary: `A sample summary: ⟦A:${a}⟧ and ⟦B:${b}⟧ balance each other.`
 });
 
+/** A saved person's single-chart sample, about them by their Sun sign with each mention marked (⟦A:…⟧). */
+const personSample = (a: string): Reading => ({
+	sections: [
+		{
+			heading: 'A steady heart',
+			basis: [{ body: 'sun', owner: 'none', aspect: 'none', other: 'none' }],
+			paragraphs: [
+				`This is a sample reading of a saved person's chart, shown only on a local copy without an API key. ⟦A:${a}⟧ takes things slowly and means what they say.`,
+				`⟦A:${a}⟧'s Moon looks for comfort, and ⟦A:${a}⟧ shows care through small acts.`
+			],
+			strengths: [`⟦A:${a}⟧ keeps promises`],
+			watchOut: []
+		}
+	],
+	summary: `A sample summary: ⟦A:${a}⟧ is steady and warm.`
+});
+
 const wait = (ms: number, signal: AbortSignal) =>
 	new Promise<void>((resolve) => {
 		const t = setTimeout(resolve, ms);
@@ -70,8 +87,10 @@ const wait = (ms: number, signal: AbortSignal) =>
  */
 export async function* sampleReadingText(signal: AbortSignal, pace = 1000, prompt = ''): AsyncIterable<string> {
 	// A pair prompt that asks for marks gets the pair sample, with the names it gives the two people.
+	// A saved person's single chart gets its own, with the name it gives them.
 	const named = /Mark every mention[\s\S]*?"⟦A:(.+?)⟧ and ⟦B:(.+?)⟧"/.exec(prompt);
-	const reading = named ? pairSample(named[1], named[2]) : SAMPLE;
+	const one = named ? null : /Mark every mention[\s\S]*?"⟦A:(.+?)⟧"/.exec(prompt);
+	const reading = named ? pairSample(named[1], named[2]) : one ? personSample(one[1]) : SAMPLE;
 	const text = JSON.stringify(reading);
 	const cuts = reading.sections.map((s) => text.indexOf(JSON.stringify(s)) + JSON.stringify(s).length);
 	let from = 0;

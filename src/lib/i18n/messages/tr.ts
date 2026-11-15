@@ -348,6 +348,8 @@ const tr: Messages = {
 		savedAs: (name: string) => `${name} olarak kaydedildi`,
 		getReading: (name: string) => `${name} için yorumu al`,
 		openReading: (name: string) => `${name} için yorumu aç`,
+		/** The reading view's title for a saved person's chart. */
+		readingTitle: (name: string, topic: string) => `${name} için yorum · ${topic}`,
 		rename: 'Yeniden adlandır',
 		forget: 'Unut',
 		forgetAsk: (name: string) => `${name} unutulsun mu?`,

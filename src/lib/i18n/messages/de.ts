@@ -363,6 +363,8 @@ const de: Messages = {
 		savedAs: (name: string) => `Als ${name} gespeichert`,
 		getReading: (name: string) => `Deutung für ${name} erhalten`,
 		openReading: (name: string) => `Deutung für ${name} öffnen`,
+		/** The reading view's title for a saved person's chart. */
+		readingTitle: (name: string, topic: string) => `Deutung für ${name} · ${topic}`,
 		rename: 'Umbenennen',
 		forget: 'Vergessen',
 		forgetAsk: (name: string) => `${name} vergessen?`,

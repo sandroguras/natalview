@@ -345,6 +345,8 @@ const ja: Messages = {
 		savedAs: (name: string) => `「${name}」として保存しました`,
 		getReading: (name: string) => `${name}さんのリーディングを受け取る`,
 		openReading: (name: string) => `${name}さんのリーディングを開く`,
+		/** The reading view's title for a saved person's chart. */
+		readingTitle: (name: string, topic: string) => `${name}さんのリーディング · ${topic}`,
 		rename: '名前を変更',
 		forget: '削除',
 		forgetAsk: (name: string) => `「${name}」を削除しますか？`,
