@@ -55,7 +55,7 @@ export const BOT_PRIVACY: Record<BotPrivacyLocale, BotPrivacy> = {
 			{
 				heading: 'Daily totals',
 				body: [
-					'The bot also keeps totals for each day, such as how many charts were made, saved and deleted, by language. They hold no user id and no birth data, so they can’t be linked to you.'
+					'The bot also keeps totals for each day, such as how many charts were made, saved and deleted, by language, and which link people opened the bot from (for example a link in a channel post). They hold no user id and no birth data, so they can’t be linked to you.'
 				]
 			},
 			{
@@ -131,7 +131,7 @@ export const BOT_PRIVACY: Record<BotPrivacyLocale, BotPrivacy> = {
 			{
 				heading: 'Общая статистика по дням',
 				body: [
-					'Ещё бот ведёт общие итоги за каждый день: например, сколько карт сделано, сохранено и удалено, по языкам. В них нет ни id пользователя, ни данных рождения, поэтому связать их с тобой нельзя.'
+					'Ещё бот ведёт общие итоги за каждый день: например, сколько карт сделано, сохранено и удалено, по языкам, а также по какой ссылке открывали бота (например, из поста в канале). В них нет ни id пользователя, ни данных рождения, поэтому связать их с тобой нельзя.'
 				]
 			},
 			{
@@ -207,7 +207,7 @@ export const BOT_PRIVACY: Record<BotPrivacyLocale, BotPrivacy> = {
 			{
 				heading: 'Загальна статистика за днями',
 				body: [
-					'Ще бот веде загальні підсумки за кожен день: наприклад, скільки карт створено, збережено й видалено, за мовами. У них немає ні id користувача, ні даних народження, тож пов’язати їх із тобою неможливо.'
+					'Ще бот веде загальні підсумки за кожен день: наприклад, скільки карт створено, збережено й видалено, за мовами, а також за яким посиланням відкривали бота (наприклад, із допису в каналі). У них немає ні id користувача, ні даних народження, тож пов’язати їх із тобою неможливо.'
 				]
 			},
 			{
