@@ -302,7 +302,8 @@
 				track('open_shared');
 				await cast({ instant: true });
 			}
-			if (pairNext && chart) startPair('top');
+			// A chart link on /compatibility/ (Match was open over it, then a reload or a shared address): the same.
+			if ((pairNext || sitePageOf(page.route.id) === 'compatibility') && chart) startPair('top');
 			return;
 		}
 		// Older long links (base64 JSON) keep working.
