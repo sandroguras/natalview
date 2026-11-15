@@ -47,6 +47,12 @@
 				}, { once: true });
 			})();
 		</script>
+		<!-- The pills and the logo (data-warm) leave with a full page load: where the browser can, the next page is
+		     fetched ahead, when the pointer rests on the link or a finger presses it. Fetched only, never run ahead:
+		     the next page reads the form handed over at the click. Its code: src/lib/ui/warm.ts. -->
+		<script type="speculationrules">
+			{ "prefetch": [{ "where": { "selector_matches": "a[data-warm]" }, "eagerness": "moderate" }] }
+		</script>
 		%sveltekit.head%
 	</head>
 	<body data-sveltekit-preload-data="hover">
