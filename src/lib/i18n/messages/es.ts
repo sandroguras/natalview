@@ -301,6 +301,7 @@ const es: Messages = {
 		},
 		and: (a: string, b: string) => `${a} y ${b}`,
 		numbered: (sign: string, n: number) => `${sign} ${n}`,
+		named: (sign: string, name: string) => `${sign} (${name})`,
 		shared: 'Compatibilidad compartida',
 		counts: (total: number, harmonious: number, tense: number, conjunctions: number) =>
 			`${total} ${total === 1 ? 'aspecto' : 'aspectos'} entre las dos cartas: ${harmonious} ${harmonious === 1 ? 'armónico' : 'armónicos'}, ${tense} ${tense === 1 ? 'tenso' : 'tensos'}, ${conjunctions} ${conjunctions === 1 ? 'conjunción' : 'conjunciones'}.`,
@@ -355,6 +356,7 @@ const es: Messages = {
 		save: 'Guardar en Mi gente',
 		saveAs: 'Guardar como',
 		defaultMe: 'Yo',
+		you: 'Tú',
 		thisIsMe: 'Soy yo',
 		notMe: 'No soy yo',
 		meTag: 'yo',
@@ -364,6 +366,8 @@ const es: Messages = {
 		savedAs: (name: string) => `Se guardó como ${name}`,
 		getReading: (name: string) => `Obtener la lectura de ${name}`,
 		openReading: (name: string) => `Abrir la lectura de ${name}`,
+		/** The reading view's title for a saved person's chart. */
+		readingTitle: (name: string, topic: string) => `Lectura de ${name} · ${topic}`,
 		rename: 'Renombrar',
 		forget: 'Olvidar',
 		forgetAsk: (name: string) => `¿Olvidar a ${name}?`,

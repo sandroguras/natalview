@@ -18,7 +18,9 @@ const SAME_EVERYWHERE = new Set([
 	'form.houseSystems.placidus', 'form.houseSystems.koch', 'form.houseSystems.porphyry',
 	'form.houseSystems.regiomontanus', 'form.houseSystems.campanus',
 	'bodies.asc', 'bodies.mc', 'form.offsetDst', 'ai.answerIn',
-	'vedic.lagna', 'home.vedic'
+	'vedic.lagna', 'home.vedic',
+	// "Taurus (Tanya)": brackets around a name read the same in most languages.
+	'pair.named'
 ]);
 
 /** Key paths under these may stay the same as English in every language (Sanskrit names and chart abbreviations). */

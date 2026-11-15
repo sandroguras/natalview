@@ -162,12 +162,25 @@ function skyPart(v: unknown, timeKnown: boolean): SkyPayload {
 function parse(v: unknown): ReadingRequest {
 	const mode = (v as Obj | null)?.mode;
 	if (mode === 'single') {
-		const o = exact(v, ['mode', 'topic', 'locale', 'chart']);
-		return { mode, topic: oneOf<ReadingTopic>(o.topic, READING_TOPICS), locale: isLocale(o.locale as string) ? (o.locale as ReadingRequest['locale']) : refuse(), chart: chart(o.chart) };
+		// `marks`: the chart is a saved person's, and the site shows their name where the text mentions them.
+		const withMarks = typeof v === 'object' && v !== null && 'marks' in v;
+		const o = exact(v, withMarks ? ['mode', 'topic', 'locale', 'chart', 'marks'] : ['mode', 'topic', 'locale', 'chart']);
+		if (withMarks && o.marks !== true) refuse();
+		return {
+			...(withMarks ? { marks: true as const } : {}),
+			mode,
+			topic: oneOf<ReadingTopic>(o.topic, READING_TOPICS),
+			locale: isLocale(o.locale as string) ? (o.locale as ReadingRequest['locale']) : refuse(),
+			chart: chart(o.chart)
+		};
 	}
 	if (mode === 'pair') {
-		const o = exact(v, ['mode', 'topic', 'locale', 'a', 'b', 'cross']);
+		// `marks`: the site asks for the two people's names to be marked in the text (it shows saved names there).
+		const withMarks = typeof v === 'object' && v !== null && 'marks' in v;
+		const o = exact(v, withMarks ? ['mode', 'topic', 'locale', 'a', 'b', 'cross', 'marks'] : ['mode', 'topic', 'locale', 'a', 'b', 'cross']);
+		if (withMarks && o.marks !== true) refuse();
 		return {
+			...(withMarks ? { marks: true as const } : {}),
 			mode,
 			topic: oneOf<PairTopic>(o.topic, PAIR_TOPICS),
 			locale: isLocale(o.locale as string) ? (o.locale as ReadingRequest['locale']) : refuse(),

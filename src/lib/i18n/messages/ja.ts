@@ -285,6 +285,7 @@ const ja: Messages = {
 		},
 		and: (a: string, b: string) => `${a}と${b}`,
 		numbered: (sign: string, n: number) => `${sign} ${n}`,
+		named: (sign: string, name: string) => `${sign}（${name}）`,
 		shared: '共有された相性',
 		counts: (total: number, harmonious: number, tense: number, conjunctions: number) =>
 			`2つのチャートの間に${total}個のアスペクト：調和 ${harmonious}、緊張 ${tense}、コンジャンクション ${conjunctions}。`,
@@ -339,6 +340,7 @@ const ja: Messages = {
 		save: '保存した人に追加',
 		saveAs: '保存する名前',
 		defaultMe: '自分',
+		you: 'あなた',
 		thisIsMe: 'これは自分',
 		notMe: '自分ではない',
 		meTag: '自分',
@@ -348,6 +350,8 @@ const ja: Messages = {
 		savedAs: (name: string) => `「${name}」として保存しました`,
 		getReading: (name: string) => `${name}さんのリーディングを受け取る`,
 		openReading: (name: string) => `${name}さんのリーディングを開く`,
+		/** The reading view's title for a saved person's chart. */
+		readingTitle: (name: string, topic: string) => `${name}さんのリーディング · ${topic}`,
 		rename: '名前を変更',
 		forget: '削除',
 		forgetAsk: (name: string) => `「${name}」を削除しますか？`,

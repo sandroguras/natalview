@@ -5,6 +5,7 @@
 	import type { BirthFormValue } from '$lib/form/types';
 	import { i18n } from '$lib/i18n/locale.svelte';
 	import { people } from './store.svelte';
+	import { focusField } from './focusField';
 
 	/**
 	 * "Save to My people" under Download and Share. It opens in place for a name and "This is me", then reads
@@ -28,8 +29,7 @@
 		failed = false;
 		// Drawn and focused inside the tap itself: iOS opens the keyboard only for a focus the tap made.
 		flushSync(() => (open = true));
-		input?.focus();
-		input?.select();
+		focusField(input);
 	}
 	/** Closed again: focus goes to what took the field's place (Rename, or the Save button), not to the page. */
 	function close() {
@@ -93,8 +93,9 @@
 	.save svg { width: 1.125rem; height: 1.125rem; fill: none; stroke: var(--metal); stroke-width: 1.5; stroke-linejoin: round; }
 	.ask { margin-top: 0.75rem; padding: 0.875rem; border: 1px solid var(--metal); border-radius: 0.375rem; background: color-mix(in srgb, var(--bg) 50%, transparent); }
 	.label { display: block; font: 600 0.6875rem var(--sans); letter-spacing: 0.1em; text-transform: uppercase; color: var(--dim); margin-bottom: 0.25rem; }
-	.ask input:not([type='checkbox']) { width: 100%; padding: 0.5rem 0; border: 0; border-bottom: 1px solid var(--metal2); background: none; color: var(--ink); font: 400 1rem var(--sans); outline: none; }
-	.ask input:not([type='checkbox']):focus { border-bottom-color: var(--metal); }
+	.ask input:not([type='checkbox']) { width: 100%; padding: 0.5rem 0; border: 0; border-bottom: 1px solid var(--metal2); caret-color: var(--metal); background: none; color: var(--ink); font: 400 1rem var(--sans); outline: none; }
+	/* Focused: a clear gold line (2px, the same height, so nothing moves). */
+	.ask input:not([type='checkbox']):focus { border-bottom-color: var(--metal); box-shadow: 0 1px 0 var(--metal); }
 	.check { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.75rem; font-size: 0.875rem; }
 	.check input { accent-color: var(--metal); width: 1rem; height: 1rem; }
 	.local { margin: 0.5rem 0 0; font-size: 0.75rem; color: var(--faint); }

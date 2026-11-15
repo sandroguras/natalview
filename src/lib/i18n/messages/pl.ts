@@ -301,6 +301,7 @@ const pl: Messages = {
 		},
 		and: (a: string, b: string) => `${a} i ${b}`,
 		numbered: (sign: string, n: number) => `${sign} ${n}`,
+		named: (sign: string, name: string) => `${sign} (${name})`,
 		shared: 'Zgodność z linku',
 		counts: (total: number, harmonious: number, tense: number, conjunctions: number) =>
 			`${total} ${ASPECTS[plural.select(total)] ?? ASPECTS.other} między waszymi horoskopami: ${harmonious} ${HARMONIOUS[plural.select(harmonious)] ?? HARMONIOUS.other}, ${tense} ${TENSE[plural.select(tense)] ?? TENSE.other}, ${conjunctions} ${CONJUNCTIONS[plural.select(conjunctions)] ?? CONJUNCTIONS.other}.`,
@@ -355,6 +356,7 @@ const pl: Messages = {
 		save: 'Zapisz w „Moi ludzie”',
 		saveAs: 'Zapisz jako',
 		defaultMe: 'Ja',
+		you: 'Ty',
 		thisIsMe: 'To ja',
 		notMe: 'To nie ja',
 		meTag: 'ja',
@@ -364,6 +366,8 @@ const pl: Messages = {
 		savedAs: (name: string) => `Zapisano jako ${name}`,
 		getReading: (name: string) => `Otrzymaj odczyt: ${name}`,
 		openReading: (name: string) => `Otwórz odczyt: ${name}`,
+		/** The reading view's title for a saved person's chart. */
+		readingTitle: (name: string, topic: string) => `Odczyt: ${name} · ${topic}`,
 		rename: 'Zmień nazwę',
 		forget: 'Usuń',
 		forgetAsk: (name: string) => `Usunąć ${name}?`,

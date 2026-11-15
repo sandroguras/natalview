@@ -300,6 +300,8 @@ const en = {
 		},
 		and: (a: string, b: string) => `${a} and ${b}`,
 		numbered: (sign: string, n: number) => `${sign} ${n}`,
+		/** A saved person's name after their sign: "Taurus (You)", "Gemini (Tanya)". */
+		named: (sign: string, name: string) => `${sign} (${name})`,
 		shared: 'Shared compatibility',
 		counts: (total: number, harmonious: number, tense: number, conjunctions: number) =>
 			`${total} ${total === 1 ? 'aspect' : 'aspects'} between your charts: ${harmonious} harmonious, ${tense} tense, ${conjunctions} ${conjunctions === 1 ? 'conjunction' : 'conjunctions'}.`,
@@ -357,6 +359,8 @@ const en = {
 		saveAs: 'Save as',
 		/** The name suggested for the first chart saved. */
 		defaultMe: 'Me',
+		/** The visitor's own chart in a pair: "Taurus (You)". */
+		you: 'You',
 		thisIsMe: 'This is me',
 		notMe: 'Not me',
 		meTag: 'me',
@@ -367,6 +371,8 @@ const en = {
 		/** The reading button on a saved person's chart (not on your own). */
 		getReading: (name: string) => `Get ${name}’s reading`,
 		openReading: (name: string) => `Open ${name}’s reading`,
+		/** The reading view's title for a saved person's chart. */
+		readingTitle: (name: string, topic: string) => `${name}’s reading · ${topic}`,
 		rename: 'Rename',
 		forget: 'Forget',
 		forgetAsk: (name: string) => `Forget ${name}?`,

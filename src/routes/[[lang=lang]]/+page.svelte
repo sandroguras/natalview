@@ -122,7 +122,24 @@
 	const signA = $derived(engineReady ? formSunSign(form, form.settings.zodiac) : null);
 	const signB = $derived(engineReady ? formSunSign(tabB, form.settings.zodiac) : null);
 	const chips = $derived(chipLabels(signA, signB, msg));
-	const paired = $derived(view === 'pair' && chart && pair ? { a: chart, b: pair.chart, labels: pairLabels(chart, pair.chart, msg) } : null);
+	/** A saved person's name for a pair ("You" for the visitor's own chart); null for someone not saved. */
+	const savedName = (f: BirthFormValue) => {
+		const p = people.find(f);
+		return p ? (p.me ? msg.people.you : p.name) : null;
+	};
+	/** A saved person's own chart (not the visitor's): its readings are about them, and the text shows their name. */
+	const otherPerson = $derived.by(() => {
+		if (view !== 'single' || !showResult || !chart) return null;
+		const p = people.find(form);
+		return p && !p.me ? p.name : null;
+	});
+	const pairNames = $derived(
+		view === 'pair' && pair ? { a: savedName(form), b: savedName(formB) } : otherPerson ? { a: otherPerson, b: null } : null
+	);
+	$effect(() => {
+		people.pairNames = pairNames;
+	});
+	const paired = $derived(view === 'pair' && chart && pair ? { a: chart, b: pair.chart, labels: pairLabels(chart, pair.chart, msg, pairNames) } : null);
 	const shown = $derived(paired && show === 'b' ? paired.b : chart);
 	/**
 	 * The address the screen belongs to: /compatibility/ while the Compatibility tab or a pair is on screen, else the
@@ -362,7 +379,7 @@
 		quiet = instant || !!opts.still;
 		// A chart cast from the form is the visitor's own: the address must stop pointing at a shared one,
 		// or a reload would bring that back.
-		if (!instant && location.hash) history.replaceState(null, '', location.pathname + location.search);
+		if (!instant && location.hash) history.replaceState(history.state, '', location.pathname + location.search);
 		// Rows wait unseen until the table scrolls into view, for a linked chart too.
 		tableT = TABLE_UNSEEN;
 		await tick();
@@ -532,7 +549,7 @@
 	function setHomeAddress() {
 		if (showResult) return;
 		const url = pagePath(i18n.locale, addressPage) + location.search;
-		if (url !== location.pathname + location.search + location.hash) history.replaceState(null, '', url);
+		if (url !== location.pathname + location.search + location.hash) history.replaceState(history.state, '', url);
 	}
 	function toStep2() {
 		pairStep = 2;
@@ -584,7 +601,8 @@
 						? { mode: 'sky', chart, day: s.day, dateLabel: dayMonthYear(i18n.locale, jdToDate(s.jd)), payload: () => skyPayload(s.chart, s.spans ?? [], s.jd, s.day) }
 						: { mode: 'single', chart }
 				: null,
-			i18n.locale
+			i18n.locale,
+			!!otherPerson && !(skyHere && s?.on)
 		);
 	});
 
@@ -703,6 +721,9 @@
 		setAddress();
 	}
 
+	// Address changes keep the history entry's state (`history.state`): SvelteKit keeps its own bookkeeping there.
+	// Replaced with null, it no longer knew the entry, so after a closed reading it still thought the reading was
+	// open, and the next close stepped back off the site.
 	/**
 	 * The address holds the pair while it is on screen, so a reload or a language switch brings it back.
 	 * Otherwise the first chart's link if it came from one, else nothing (the visitor's own chart).
@@ -711,14 +732,14 @@
 		if (!share) return;
 		const fragment = paired && pair ? pairFragment(share, pair.share) : instant ? shareFragment(share) : '';
 		const url = pagePath(i18n.locale, addressPage) + location.search + (fragment ? `#${fragment}` : '');
-		if (url !== location.pathname + location.search + location.hash) history.replaceState(null, '', url);
+		if (url !== location.pathname + location.search + location.hash) history.replaceState(history.state, '', url);
 	}
 
 	/** From a shared chart to a blank form for the visitor's own. */
 	function startOwn() {
 		cancelAnimationFrame(raf);
 		cancelAnimationFrame(tableRaf);
-		if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+		if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
 		leavePair('make-own');
 		linkNote = '';
 		form = { date: '', time: '12:00', place: null, settings: { ...DEFAULT_SETTINGS } };
@@ -900,6 +921,8 @@
 	.sec { display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid var(--line); padding-top: 0.75rem; margin-bottom: 0.875rem; gap: 0.75rem; flex-wrap: wrap; }
 	.sec h2 { font: 400 1.625rem/1 var(--serif); margin: 0; }
 	.sec span { font: 400 0.75rem var(--mono); color: var(--dim); }
+	/* Hidden while typing: on a phone it would sit on the field just above the keyboard. */
+	:global(body:has(input:focus)) .to-table { display: none; }
 	.to-table { position: fixed; left: 50%; bottom: 1.375rem; z-index: 30; transform: translateX(-50%); display: flex; background: none; border: 0; padding: 0; color: var(--metal); animation: arrive 0.6s ease both; }
 	.to-table:hover { transform: translateX(-50%) translateY(-2px); }
 	/* The circle itself pulses: a soft glow that breathes with it, so nothing drifts apart. */

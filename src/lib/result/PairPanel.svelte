@@ -124,13 +124,15 @@
 	.shared { margin: 0 0 1.125rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--line); font-size: 0.8125rem; color: var(--dim); }
 	.cap { display: block; margin-bottom: 0.5rem; font: 600 0.625rem var(--sans); letter-spacing: 0.13em; text-transform: uppercase; color: var(--metal); }
 	/* The chip in its own column, so both people's lines wrap the same way. */
-	.shared p { display: grid; grid-template-columns: max-content minmax(0, 1fr); align-items: baseline; gap: 0.5rem; margin: 0 0 0.5rem; }
+	/* The chip as wide as its label, up to 65%: a long saved name wraps instead of pushing the line off screen. */
+	.shared p { display: grid; grid-template-columns: fit-content(65%) minmax(0, 1fr); align-items: baseline; gap: 0.5rem; margin: 0 0 0.5rem; }
 	.shared p:last-child { margin-bottom: 0; }
 
 	/* Two people side by side, smaller than the single Big Three so "Sagittarius" fits twice on a 375px phone.
 	   The label column is as wide as the longest label in this language, shared through subgrid. */
 	.big3 { display: grid; grid-template-columns: max-content minmax(0, 1fr) minmax(0, 1fr); column-gap: 0.75rem; margin: 0 0 1rem; }
 	.row { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: baseline; }
+	.head-cell { min-width: 0; }
 	.head { align-items: center; margin-bottom: 0.375rem; }
 	.head-cell { min-width: 0; }
 	.sign { font: 400 clamp(1.1875rem, 1.9vw, 1.5rem)/1.3 var(--serif); padding: 0.25rem 0; border-top: 1px solid color-mix(in srgb, var(--line) 60%, transparent); }

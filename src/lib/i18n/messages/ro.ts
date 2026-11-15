@@ -301,6 +301,7 @@ const ro: Messages = {
 		},
 		and: (a: string, b: string) => `${a} și ${b}`,
 		numbered: (sign: string, n: number) => `${sign} ${n}`,
+		named: (sign: string, name: string) => `${sign} (${name})`,
 		shared: 'Compatibilitate din link',
 		counts: (total: number, harmonious: number, tense: number, conjunctions: number) =>
 			`${total} ${ASPECTS[plural.select(total)] ?? ASPECTS.other} între hărțile voastre: ${harmonious} ${HARMONIOUS[plural.select(harmonious)] ?? HARMONIOUS.other}, ${tense} ${TENSE[plural.select(tense)] ?? TENSE.other}, ${conjunctions} ${CONJUNCTIONS[plural.select(conjunctions)] ?? CONJUNCTIONS.other}.`,
@@ -355,6 +356,7 @@ const ro: Messages = {
 		save: 'Salvează în Oamenii mei',
 		saveAs: 'Salvează ca',
 		defaultMe: 'Eu',
+		you: 'Tu',
 		thisIsMe: 'Sunt eu',
 		notMe: 'Nu sunt eu',
 		meTag: 'eu',
@@ -364,6 +366,8 @@ const ro: Messages = {
 		savedAs: (name: string) => `S-a salvat ca ${name}`,
 		getReading: (name: string) => `Obține interpretarea pentru ${name}`,
 		openReading: (name: string) => `Deschide interpretarea pentru ${name}`,
+		/** The reading view's title for a saved person's chart. */
+		readingTitle: (name: string, topic: string) => `Interpretarea pentru ${name} · ${topic}`,
 		rename: 'Redenumește',
 		forget: 'Uită',
 		forgetAsk: (name: string) => `Uiți de ${name}?`,

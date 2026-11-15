@@ -299,6 +299,7 @@ const pt: Messages = {
 		},
 		and: (a: string, b: string) => `${a} e ${b}`,
 		numbered: (sign: string, n: number) => `${sign} ${n}`,
+		named: (sign: string, name: string) => `${sign} (${name})`,
 		shared: 'Compatibilidade compartilhada',
 		counts: (total: number, harmonious: number, tense: number, conjunctions: number) =>
 			`${count(total, 'aspecto', 'aspectos')} entre os dois mapas: ${count(harmonious, 'harmonioso', 'harmoniosos')}, ${count(tense, 'tenso', 'tensos')}, ${count(conjunctions, 'conjunção', 'conjunções')}.`,
@@ -353,6 +354,7 @@ const pt: Messages = {
 		save: 'Salvar em Minhas pessoas',
 		saveAs: 'Salvar como',
 		defaultMe: 'Eu',
+		you: 'Você',
 		thisIsMe: 'Sou eu',
 		notMe: 'Não sou eu',
 		meTag: 'eu',
@@ -362,6 +364,8 @@ const pt: Messages = {
 		savedAs: (name: string) => `Salvo como ${name}`,
 		getReading: (name: string) => `Receber a leitura de ${name}`,
 		openReading: (name: string) => `Abrir a leitura de ${name}`,
+		/** The reading view's title for a saved person's chart. */
+		readingTitle: (name: string, topic: string) => `Leitura de ${name} · ${topic}`,
 		rename: 'Renomear',
 		forget: 'Esquecer',
 		forgetAsk: (name: string) => `Esquecer ${name}?`,

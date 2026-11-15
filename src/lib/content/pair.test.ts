@@ -12,17 +12,34 @@ beforeAll(async () => {
 const c = (a: CrossAspect['a'], b: CrossAspect['b'], type: CrossAspect['type'], orb: number, approx = false): CrossAspect => ({
 	a, b, type, orb, approx
 });
-const L = { a: 'Virgo', b: 'Gemini', pair: 'Virgo and Gemini' };
+const L = { a: 'Virgo', b: 'Gemini', pair: 'Virgo and Gemini', whoA: 'Virgo', whoB: 'Gemini' };
 
 describe('pairLabels', () => {
 	it('names people by their Sun signs', () => {
 		const sun = (ch: PairFixture['pairA']) => en.signs[ch.points.find((p) => p.id === 'sun')!.sign];
 		const l = pairLabels(fx.pairA, fx.pairB, en);
-		expect(l).toEqual({ a: sun(fx.pairA), b: sun(fx.pairB), pair: `${sun(fx.pairA)} and ${sun(fx.pairB)}` });
+		expect(l).toEqual({ a: sun(fx.pairA), b: sun(fx.pairB), pair: `${sun(fx.pairA)} and ${sun(fx.pairB)}`, whoA: sun(fx.pairA), whoB: sun(fx.pairB) });
 		expect([l.a, l.b]).toEqual(['Leo', 'Gemini']);
 	});
 	it('numbers them when the signs are the same', () => {
-		expect(pairLabels(fx.pairB, fx.pairB, en)).toEqual({ a: 'Gemini 1', b: 'Gemini 2', pair: 'Gemini 1 and Gemini 2' });
+		expect(pairLabels(fx.pairB, fx.pairB, en)).toEqual({ a: 'Gemini 1', b: 'Gemini 2', pair: 'Gemini 1 and Gemini 2', whoA: 'Gemini 1', whoB: 'Gemini 2' });
+	});
+	it('adds the names of people saved in My people after their signs', () => {
+		const l = pairLabels(fx.pairA, fx.pairB, en, { a: 'You', b: 'Tanya' });
+		// "You" stays out of running text ("You's Venus"): the visitor's own chart keeps its sign there.
+		expect(l).toMatchObject({ a: 'Leo (You)', b: 'Gemini (Tanya)', pair: 'Leo (You) and Gemini (Tanya)', whoA: 'Leo', whoB: 'Tanya' });
+	});
+	it('keeps the sign alone for someone not saved', () => {
+		expect(pairLabels(fx.pairA, fx.pairB, en, { a: 'You', b: null })).toMatchObject({ a: 'Leo (You)', b: 'Gemini', whoB: 'Gemini' });
+	});
+	it('numbers two saved people with the same name', () => {
+		expect(pairLabels(fx.pairA, fx.pairB, en, { a: 'Anna', b: 'Anna' })).toMatchObject({ a: 'Leo (Anna 1)', b: 'Gemini (Anna 2)' });
+	});
+	it('names them alone in the contact phrases', () => {
+		const l = pairLabels(fx.pairA, fx.pairB, en, { a: 'You', b: 'Tanya' });
+		expect(contactText(c('sun', 'moon', 'trine', 1), l, en)).toBe('Leo’s Sun trine Tanya’s Moon');
+		const both = pairLabels(fx.pairA, fx.pairB, en, { a: 'Anna', b: 'Tanya' });
+		expect(contactText(c('sun', 'moon', 'trine', 1), both, en)).toBe('Anna’s Sun trine Tanya’s Moon');
 	});
 });
 

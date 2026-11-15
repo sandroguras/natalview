@@ -225,6 +225,7 @@ const WESTERN_PAIR =
 	'- Start with the big picture of both (Sun, Moon, Rising), then the strongest contacts between the charts.\n' +
 	'- Address them together ("you two") and call them only "Krebs 1" and "Krebs 2", never "A", "B", "Person A" or any other name. Inflect these names as German grammar needs; any agreement follows the sign\'s name, never a guessed gender.\n' +
 	'- Mention each one\'s Sun sign once, naturally, then just use the name; avoid sentences like "Krebs 1 has the Sun in Krebs 1".\n' +
+	'- Use "you" only for the two of them together. For one of them, always write the name: "Krebs 2\'s Rising sign is Capricorn, so Krebs 2 may seem composed", never "so you may seem composed". The names stand for people, not signs: never "Krebs 1 is an earth sign".\n' +
 	'- Whenever you describe a contact between the charts, say whose planet is whose by name, for example "Krebs 1\'s Mars is opposite Krebs 2\'s Moon"; never "one of you" or "the other".\n' +
 	'- Give strengths and frictions both, and how to work with the frictions. Never call a relationship doomed or destined.\n' +
 	'- The summary is one paragraph that ties the reading together.\n' +

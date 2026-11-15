@@ -303,6 +303,7 @@ const it: Messages = {
 		},
 		and: (a: string, b: string) => `${a} e ${b}`,
 		numbered: (sign: string, n: number) => `${sign} ${n}`,
+		named: (sign: string, name: string) => `${sign} (${name})`,
 		shared: 'Compatibilità condivisa',
 		counts: (total: number, harmonious: number, tense: number, conjunctions: number) =>
 			`${total} ${total === 1 ? 'aspetto' : 'aspetti'} tra i vostri temi: ${harmonious} ${harmonious === 1 ? 'armonico' : 'armonici'}, ${tense} ${tense === 1 ? 'teso' : 'tesi'}, ${conjunctions} ${conjunctions === 1 ? 'congiunzione' : 'congiunzioni'}.`,
@@ -357,6 +358,7 @@ const it: Messages = {
 		save: 'Salva tra le mie persone',
 		saveAs: 'Salva come',
 		defaultMe: 'Io',
+		you: 'Tu',
 		thisIsMe: 'Sono io',
 		notMe: 'Non sono io',
 		meTag: 'io',
@@ -366,6 +368,8 @@ const it: Messages = {
 		savedAs: (name: string) => `Salvato come ${name}`,
 		getReading: (name: string) => `Ottieni la lettura di ${name}`,
 		openReading: (name: string) => `Apri la lettura di ${name}`,
+		/** The reading view's title for a saved person's chart. */
+		readingTitle: (name: string, topic: string) => `Lettura di ${name} · ${topic}`,
 		rename: 'Rinomina',
 		forget: 'Dimentica',
 		forgetAsk: (name: string) => `Dimenticare ${name}?`,

@@ -303,6 +303,7 @@ const de: Messages = {
 		},
 		and: (a: string, b: string) => `${a} und ${b}`,
 		numbered: (sign: string, n: number) => `${sign} ${n}`,
+		named: (sign: string, name: string) => `${sign} (${name})`,
 		shared: 'Geteilte Kompatibilität',
 		counts: (total: number, harmonious: number, tense: number, conjunctions: number) =>
 			`${total} ${total === 1 ? 'Aspekt' : 'Aspekte'} zwischen euren Horoskopen: ${harmonious} ${harmonious === 1 ? 'harmonischer' : 'harmonische'}, ${tense} ${tense === 1 ? 'spannungsreicher' : 'spannungsreiche'}, ${conjunctions} ${conjunctions === 1 ? 'Konjunktion' : 'Konjunktionen'}.`,
@@ -357,6 +358,7 @@ const de: Messages = {
 		save: 'In „Meine Leute“ speichern',
 		saveAs: 'Speichern als',
 		defaultMe: 'Ich',
+		you: 'Du',
 		thisIsMe: 'Das bin ich',
 		notMe: 'Nicht ich',
 		meTag: 'ich',
@@ -366,6 +368,8 @@ const de: Messages = {
 		savedAs: (name: string) => `Als ${name} gespeichert`,
 		getReading: (name: string) => `Deutung für ${name} erhalten`,
 		openReading: (name: string) => `Deutung für ${name} öffnen`,
+		/** The reading view's title for a saved person's chart. */
+		readingTitle: (name: string, topic: string) => `Deutung für ${name} · ${topic}`,
 		rename: 'Umbenennen',
 		forget: 'Vergessen',
 		forgetAsk: (name: string) => `${name} vergessen?`,

@@ -303,6 +303,7 @@ const ru: Messages = {
 		},
 		and: (a: string, b: string) => `${a} и ${b}`,
 		numbered: (sign: string, n: number) => `${sign} ${n}`,
+		named: (sign: string, name: string) => `${sign} (${name})`,
 		shared: 'Совместимость по ссылке',
 		counts: (total: number, harmonious: number, tense: number, conjunctions: number) =>
 			`${total} ${forms(total, { one: 'аспект', few: 'аспекта', many: 'аспектов', other: 'аспекта' })} между вашими картами: ${harmonious} ${forms(harmonious, { one: 'гармоничный', few: 'гармоничных', many: 'гармоничных', other: 'гармоничных' })}, ${tense} ${forms(tense, { one: 'напряжённый', few: 'напряжённых', many: 'напряжённых', other: 'напряжённых' })}, ${conjunctions} ${forms(conjunctions, { one: 'соединение', few: 'соединения', many: 'соединений', other: 'соединения' })}.`,
@@ -357,6 +358,7 @@ const ru: Messages = {
 		save: 'Сохранить в «Мои люди»',
 		saveAs: 'Сохранить как',
 		defaultMe: 'Я',
+		you: 'Ты',
 		thisIsMe: 'Это я',
 		notMe: 'Не я',
 		meTag: 'я',
@@ -366,6 +368,8 @@ const ru: Messages = {
 		savedAs: (name: string) => `Сохранено как ${name}`,
 		getReading: (name: string) => `Получить разбор: ${name}`,
 		openReading: (name: string) => `Открыть разбор: ${name}`,
+		/** The reading view's title for a saved person's chart. */
+		readingTitle: (name: string, topic: string) => `Разбор: ${name} · ${topic}`,
 		rename: 'Переименовать',
 		forget: 'Забыть',
 		forgetAsk: (name: string) => `Забыть ${name}?`,

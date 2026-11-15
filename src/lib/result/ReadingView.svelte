@@ -4,6 +4,9 @@
 	import { track } from '$lib/analytics';
 	import { i18n } from '$lib/i18n/locale.svelte';
 	import { readingFilename, readingText } from '$lib/reading/plainText';
+	import { distinctNames } from '$lib/content/pair';
+	import { people } from '$lib/people/store.svelte';
+	import { showNames } from '$lib/reading/marks';
 	import type { AnyTopic } from '$lib/reading/session.svelte';
 	import { closeReadingView, getReadingSession, REOPEN_EVENT, takeOpener } from '$lib/reading/view';
 	import { copyText } from '$lib/ui/clipboard';
@@ -30,8 +33,16 @@
 	/** The chart (and sky) the shown reading was written from. */
 	const ctx = $derived(entry?.ctx ?? null);
 	const open = $derived(!!page.state.reading && !!entry && !!ctx);
+	/** A saved person's chart (not the visitor's): the title names them. */
+	const about = $derived(reading.mode === 'single' && people.pairNames && !people.pairNames.b ? people.pairNames.a : null);
 	const title = $derived(
-		entry ? (entry.dateLabel ? msg.sky.viewTitle(entry.dateLabel) : (reading.mode === 'pair' ? msg.reading.titlePair : msg.reading.title)(topicName(entry.topic))) : ''
+		entry
+			? entry.dateLabel
+				? msg.sky.viewTitle(entry.dateLabel)
+				: reading.mode === 'single' && about
+					? msg.people.readingTitle(about, topicName(entry.topic))
+					: (reading.mode === 'pair' ? msg.reading.titlePair : msg.reading.title)(topicName(entry.topic))
+			: ''
 	);
 	const others = $derived(entry ? topics.filter((t) => t !== entry.topic) : []);
 
@@ -94,7 +105,7 @@
 		return () => window.removeEventListener(REOPEN_EVENT, reopen);
 	});
 
-	const plain = () => (entry && ctx && entry.summary !== null ? readingText({ sections: entry.sections, summary: entry.summary }, ctx, title, msg) : '');
+	const plain = () => (entry && ctx && entry.summary !== null ? readingText({ sections: entry.sections, summary: entry.summary }, ctx, title, msg, people.pairNames) : '');
 	async function copy() {
 		if (!entry) return;
 		if (await copyText(plain())) {
@@ -113,7 +124,7 @@
 <dialog bind:this={dialog} class="reading" aria-labelledby="reading-title" oncancel={onCancel} onclose={onClose} onclick={onBackdrop}>
 	<div class="sheet">
 		<header class="bar">
-			<h2 id="reading-title">{title}</h2>
+			<h2 id="reading-title" title={title}>{title}</h2>
 			<div class="tools">
 				<!-- Copy and Save up here too, like the header's pill buttons; faded until the reading is finished. -->
 				<button
@@ -164,7 +175,7 @@
 					{:else}
 						<section class="summary">
 							<h3>{msg.reading.summary}</h3>
-							<p>{entry.summary}</p>
+							<p>{showNames(entry.summary ?? "", distinctNames(people.pairNames, msg), msg)}</p>
 						</section>
 						<p class="disclaimer">{msg.reading.disclaimer}</p>
 

@@ -62,6 +62,8 @@ export class ReadingSession {
 	private entries = new SvelteMap<string, ReadingEntry>();
 	private controllers = new Map<string, AbortController>();
 	private locale: Locale = 'en';
+	/** The single chart is a saved person's, not the visitor's: its readings are about them, by name (see marks.ts). */
+	private other = $state(false);
 
 	constructor(private fetcher: Fetcher = fetchReading) {}
 
@@ -79,7 +81,7 @@ export class ReadingSession {
 	 * The chart (or pair) readings are about, and the language they are written in. A different chart or language
 	 * drops every reading, so the view never shows text in the language the visitor just switched away from.
 	 */
-	setSource(ctx: ReadingSource | null, locale: Locale): void {
+	setSource(ctx: ReadingSource | null, locale: Locale, other = false): void {
 		// Read without tracking and write only on a real change: the page calls this from an effect with a new object
 		// each time, and writing the same thing back would make that effect run again, endlessly.
 		const prev = untrack(() => this.context);
@@ -87,11 +89,14 @@ export class ReadingSession {
 		if (!same) this.reset();
 		if (!same || !sameView(prev, ctx)) this.context = ctx;
 		this.locale = locale;
+		// Saving the chart, or marking it as one's own, keeps the readings already written: each kind has its own.
+		if (untrack(() => this.other) !== other) this.other = other;
 	}
 
 	/** A topic's reading in the current source: a sky reading belongs to its day. */
 	private key(topic: AnyTopic, ctx: ReadingSource | null = this.context): string {
-		return ctx?.mode === 'sky' ? `sky|${ctx.day}|${topic}` : `${ctx?.mode === 'pair' ? 'pair' : 'chart'}|${topic}`;
+		if (ctx?.mode === 'sky') return `sky|${ctx.day}|${topic}`;
+		return ctx?.mode === 'pair' ? `pair|${topic}` : `chart${ctx?.mode === 'single' && this.other ? '|other' : ''}|${topic}`;
 	}
 
 	/** Whether this topic has a reading being written or finished (the button then says "Open"). */
@@ -124,12 +129,12 @@ export class ReadingSession {
 		// A Vedic request's period is worked out from the visitor's clock now, when the reading is asked for.
 		const req =
 			ctx.mode === 'single'
-				? singleRequest(ctx.chart, topic as ReadingTopic, this.locale)
+				? singleRequest(ctx.chart, topic as ReadingTopic, this.locale, this.other)
 				: ctx.mode === 'vedic'
 					? vedicRequest(ctx.chart, topic as ReadingTopic, this.locale, jdNow())
 					: ctx.mode === 'sky'
 						? { mode: 'sky' as const, topic: topic as SkyTopic, locale: this.locale, chart: chartPayload(ctx.chart), sky: sky! }
-						: pairRequest(ctx.a, ctx.b, ctx.cross, topic as PairTopic, this.locale);
+						: pairRequest(ctx.a, ctx.b, ctx.cross, topic as PairTopic, this.locale, true);
 		track('reading_request', { topic, place, mode });
 
 		void this.fetcher(

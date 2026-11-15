@@ -285,6 +285,7 @@ const zh: Messages = {
 		},
 		and: (a: string, b: string) => `${a}和${b}`,
 		numbered: (sign: string, n: number) => `${sign} ${n}`,
+		named: (sign: string, name: string) => `${sign}（${name}）`,
 		shared: '分享的合盘',
 		counts: (total: number, harmonious: number, tense: number, conjunctions: number) =>
 			`两张星盘之间共有 ${total} 个相位：${harmonious} 个和谐，${tense} 个紧张，${conjunctions} 个合相。`,
@@ -339,6 +340,7 @@ const zh: Messages = {
 		save: '存到我的亲友',
 		saveAs: '保存为',
 		defaultMe: '我',
+		you: '你',
 		thisIsMe: '这是我',
 		notMe: '不是我',
 		meTag: '我',
@@ -348,6 +350,8 @@ const zh: Messages = {
 		savedAs: (name: string) => `已保存为“${name}”`,
 		getReading: (name: string) => `获取${name}的解读`,
 		openReading: (name: string) => `打开${name}的解读`,
+		/** The reading view's title for a saved person's chart. */
+		readingTitle: (name: string, topic: string) => `${name}的解读 · ${topic}`,
 		rename: '重命名',
 		forget: '删除',
 		forgetAsk: (name: string) => `删除“${name}”？`,

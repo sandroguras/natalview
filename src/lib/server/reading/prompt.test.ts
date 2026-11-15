@@ -8,7 +8,7 @@ import { pairFixture } from '$lib/astro/__fixtures__/pair';
 import { FIX_DATE, FIX_META } from '$lib/i18n/__fixtures__/inputs';
 import { LOCALES } from '$lib/i18n/locales';
 import { pairRequest, singleRequest } from '$lib/reading/payload';
-import { ADDRESS, buildPrompt, GENDER_NOTES, LANGUAGE_NAMES, pairNames } from './prompt';
+import { ADDRESS, buildPrompt, GENDER_NOTES, LANGUAGE_NAMES, pairNames, personName } from './prompt';
 import en from '$lib/i18n/messages/en';
 import ru from '$lib/i18n/messages/ru';
 import { pairLabels } from '$lib/content/pair';
@@ -53,6 +53,23 @@ describe('single-chart prompt', () => {
 		expect(ADDRESS.de).toMatch(/du/);
 	});
 
+	it('writes about a saved person by their Sun sign, marked, never sending a name', () => {
+		const req = singleRequest(known, 'love', 'ru', true);
+		if (req.mode !== 'single') throw new Error('single expected');
+		const n = personName(req.chart, ru);
+		expect(ru.signs).toContain(n.a);
+		const { system, user } = buildPrompt(req, n);
+		expect(system).toContain(`called "${n.a}" on the site`);
+		expect(system).toMatch(/third person/);
+		expect(system).toContain(`"⟦A:${n.a}⟧"`);
+		expect(system).toContain(`Focus: love and relationships: how ${n.a} loves`);
+		expect(system).not.toContain('writing a personal reading');
+		expect(JSON.stringify(req)).not.toMatch(/Tanya|Таня/);
+		expect(user).not.toContain('⟦');
+		// The visitor's own chart: no marks, spoken to as "you".
+		expect(buildPrompt(singleRequest(known, 'love', 'ru')).system).not.toContain('⟦');
+	});
+
 	it('drops houses, the Ascendant and the MC when the time is unknown', () => {
 		const { system, user } = buildPrompt(singleRequest(unknown, 'personality', 'en'));
 		expect(system).toContain('The birth time is unknown');
@@ -81,6 +98,22 @@ describe('pair prompt', () => {
 		expect(user).toContain(`PERSON B, called "${names.b}"`);
 		expect(user).toContain('ASPECTS BETWEEN THE CHARTS');
 		expect(user).not.toMatch(/Kyiv|Lisbon|1979|1992/);
+		// Without marks (the Telegram bot's API), nothing about them.
+		expect(system).not.toContain('⟦');
+	});
+
+	it('asks for the two people to be marked when the site wants saved names, never sending a name', async () => {
+		const { pairA, pairB } = await pairFixture();
+		const req = pairRequest(pairA, pairB, findCrossAspects(pairA, pairB), 'love', 'ru', true);
+		if (req.mode !== 'pair') throw new Error('pair expected');
+		const names = pairNames(req.a, req.b, ru);
+		const { system, user } = buildPrompt(req, names);
+		expect(system).toContain(`⟦A:…⟧ around each mention of ${names.a}`);
+		expect(system).toContain(`"⟦A:${names.a}⟧ and ⟦B:${names.b}⟧"`);
+		expect(system).toMatch(/inflected as the sentence needs/);
+		expect(system).toMatch(/never in headings/);
+		expect(JSON.stringify(req)).not.toMatch(/Tanya|You|Ты/);
+		expect(user).not.toContain('⟦');
 	});
 
 	it('uses the names in the visitor\'s language and numbers a shared sign', async () => {

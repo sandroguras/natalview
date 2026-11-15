@@ -314,6 +314,7 @@ const uk: Messages = {
 		},
 		and: (a: string, b: string) => `${a} і ${b}`,
 		numbered: (sign: string, n: number) => `${sign} ${n}`,
+		named: (sign: string, name: string) => `${sign} (${name})`,
 		shared: 'Сумісність за посиланням',
 		counts: (total: number, harmonious: number, tense: number, conjunctions: number) =>
 			`${total} ${forms(total, { one: 'аспект', few: 'аспекти', many: 'аспектів', other: 'аспекту' })} між вашими картами: ${harmonious} ${forms(harmonious, { one: 'гармонійний', few: 'гармонійних', many: 'гармонійних', other: 'гармонійних' })}, ${tense} ${forms(tense, { one: 'напружений', few: 'напружених', many: 'напружених', other: 'напружених' })}, ${conjunctions} ${forms(conjunctions, { one: 'з’єднання', few: 'з’єднання', many: 'з’єднань', other: 'з’єднання' })}.`,
@@ -368,6 +369,7 @@ const uk: Messages = {
 		save: 'Зберегти в «Мої люди»',
 		saveAs: 'Зберегти як',
 		defaultMe: 'Я',
+		you: 'Ти',
 		thisIsMe: 'Це я',
 		notMe: 'Не я',
 		meTag: 'я',
@@ -377,6 +379,8 @@ const uk: Messages = {
 		savedAs: (name: string) => `Збережено як ${name}`,
 		getReading: (name: string) => `Отримати розбір: ${name}`,
 		openReading: (name: string) => `Відкрити розбір: ${name}`,
+		/** The reading view's title for a saved person's chart. */
+		readingTitle: (name: string, topic: string) => `Розбір: ${name} · ${topic}`,
 		rename: 'Перейменувати',
 		forget: 'Забути',
 		forgetAsk: (name: string) => `Забути ${name}?`,
