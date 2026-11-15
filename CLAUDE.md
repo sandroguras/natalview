@@ -15,7 +15,25 @@ instructions for Claude sessions on top of it.
 
 - Push the branch: Vercel builds its preview by itself and posts the link on the pull request (or find it with the
   Vercel API, `api.vercel.com`, by the branch name). Give the owner that link after each round of changes.
-- Going live is a merge into `main`, only when the owner asks. Vercel deploys `main` by itself; check the production
+- Going live is a merge into `main`, only when the owner asks ("go live", "push live"). Mark a draft pull request
+  ready first, check it contains the latest `main`, and merge with the head commit pinned. Vercel deploys `main` by itself; check the production
   deployment reaches Ready before saying it's live.
 - Don't deploy with the Vercel CLI, from plain copies or under another author: if Vercel blocks a deployment, tell the
   owner what its message says.
+- natalview.com can't be opened from a cloud session (the network blocks it): check the live site through the Vercel
+  API (the production deployment for the merged commit) and say that the pages themselves weren't loaded.
+
+## Working notes
+
+- The owner writes short messages and wants plain answers: what changed, what QA found, the link.
+- With no `ANTHROPIC_API_KEY` here, real AI text can't be checked: dev plays `src/lib/server/reading/sample.ts`. When
+  the owner pastes a real reading, check it against the prompt rules (`src/lib/server/reading/prompt.ts`) and the
+  marks handling (`src/lib/reading/marks.ts`).
+- The `vedicPrompt.test.ts` pair prompt is a literal: a change to the pair rules needs the same line added there.
+
+## Open small points (from the owner's review, not yet done)
+
+- Pair summary names you by sign: "The closest: Gemini's Venus square Tanya's Mercury".
+- A saved person's reading ends with "Read another side of your chart".
+- A pair of two saved people (neither is you) is titled "Your compatibility".
+- Long names are cut off in the picture chips.

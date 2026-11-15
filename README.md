@@ -44,6 +44,7 @@ Live at https://natalview.com, in 13 languages.
 **My people**
 - "Save to My people" on a chart keeps it in this browser only (localStorage), with a name and "This is me". A People button in the header lists everyone: open a chart, rename, mark yourself, forget one or all.
 - Saved people are one tap away in Match, on the home form and over a chart. A saved person's chart says whose reading it is ("Get Tanya's reading").
+- Readings use the saved names: a pair reading says "Taurus (You)" and "Gemini (Tanya)", and a saved person's own chart reads about them by name. The names never leave the browser: the AI writes ⟦A:Taurus⟧-style marks and the page puts the names in (`src/lib/reading/marks.ts`).
 
 **Compatibility**
 - Add a second person to see both wheels, the aspects between the two charts, a short summary and both people's tables.
@@ -73,6 +74,7 @@ Every page names its other language versions (hreflang). `/sitemap.xml` lists ev
 ## Privacy rules for this repository
 
 - No real birth data anywhere in the repository, including tests and fixtures.
+- Names never go to the server: reading requests carry only `marks: true`, and the server makes stand-in names from Sun signs.
 - Analytics (Vercel Web Analytics) gets event names, settings and the page language only. `src/lib/analytics.ts` drops anything that looks like a date or time and cuts the `#` part off every URL.
 
 ## Develop
