@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { onMount, tick } from 'svelte';
+	import { onMount, tick, untrack } from 'svelte';
 	import { fade } from 'svelte/transition';
 	import { cubicInOut } from 'svelte/easing';
 	import { initEphemeris } from '$lib/astro/ephemeris';
@@ -531,6 +531,20 @@
 		const pairTones = $derived.by((): Record<string, 'a' | 'b'> => {
 		const a = pairStep === 2 ? people.find(form) : null;
 		return a ? { [a.id]: 'a' } : {};
+	});
+
+	// Arriving on Match (/compatibility/, an old #compatibility link): "me" fills the empty first place, as when the
+	// tab is picked. Once, when My people has loaded, so clearing the form later leaves it empty.
+	let arrivalFilled = false;
+	$effect(() => {
+		if (arrivalFilled || !people.ready) return;
+		arrivalFilled = true;
+		untrack(() => {
+			if (homeTab === 'pair' && !showResult && !form.date && people.me) {
+				form = clone(people.me.form);
+				pairStep = pairStepFor(2, form);
+			}
+		});
 	});
 
 	function pickTab(tab: HomeTab) {
