@@ -48,6 +48,7 @@ Live at https://natalview.com, in 13 languages.
 **Compatibility**
 - Add a second person to see both wheels, the aspects between the two charts, a short summary and both people's tables.
 - A compatibility reading with its own focus: love and romance, friendship, or working together.
+- Its own address, `/compatibility/` (and `/ru/compatibility/` …), so search can find it. Old `/#compatibility` links still open it.
 
 **Sharing**
 - A link opens the same chart or pair. Birth data sits after the `#`, so it never reaches the server or analytics.
@@ -58,6 +59,10 @@ Live at https://natalview.com, in 13 languages.
 **Languages**
 
 English, Russian, Ukrainian, Polish, Romanian, German, French, Italian, Spanish, Portuguese, Turkish, Chinese and Japanese. Each has its own address (`/ru/`, `/ja/` and so on). The translations have not yet been checked by native speakers.
+
+**Search**
+
+Every page names its other language versions (hreflang). `/sitemap.xml` lists every page in every language, and `/robots.txt` points to it. The home, compatibility and Vedic pages end with "Questions people ask", given to search engines as FAQ markup too.
 
 **Support**
 - "Buy me a coffee" at the end of each reading, in the footer and in the Deep reading dialog: [buymeacoffee.com/sandroguras](https://buymeacoffee.com/sandroguras).

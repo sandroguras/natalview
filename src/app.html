@@ -38,7 +38,11 @@
 					return;
 				}
 				addEventListener('pagereveal', function (e) {
-					if (e.viewTransition && !switched) e.viewTransition.skipTransition();
+					// Skipping rejects the transition's "ready" promise; caught, so it isn't an error in the console.
+					if (e.viewTransition && !switched) {
+						e.viewTransition.ready.catch(function () {});
+						e.viewTransition.skipTransition();
+					}
 					else if (!e.viewTransition && switched) fadeIn();
 				}, { once: true });
 			})();

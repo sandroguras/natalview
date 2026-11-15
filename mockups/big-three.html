@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Big three page: Western and Vedic side by side</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Golos+Text:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Tokens copied from src/app.css */
+:root{--sans:'Instrument Sans','Golos Text',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;--serif:'Cormorant Garamond',Georgia,serif;--mono:'IBM Plex Mono',Menlo,Consolas,monospace}
+:root[data-theme="dark"]{
+  --bg:#0c0a12;--bg2:#15111d;--panel:#191422;--line:#3a3145;--ink:#efe6d4;--dim:#a2967f;--faint:#6d6456;
+  --metal:#cda85f;--metal2:#8d7238;--glow:rgba(205,168,95,.13);--btn-ink:#17110a;
+  --fire:#e5714c;--earth:#9db368;--air:#e4cf8a;--water:#67b7c2;
+  --sky:radial-gradient(1px 1px at 12% 22%,#efe6d4aa 50%,transparent 51%),radial-gradient(1px 1px at 72% 12%,#efe6d488 50%,transparent 51%),radial-gradient(1.5px 1.5px at 88% 46%,#cda85f99 50%,transparent 51%),radial-gradient(1px 1px at 34% 8%,#efe6d466 50%,transparent 51%),radial-gradient(1px 1px at 55% 30%,#efe6d455 50%,transparent 51%),radial-gradient(1px 1px at 6% 64%,#efe6d466 50%,transparent 51%),radial-gradient(1.5px 1.5px at 40% 52%,#efe6d433 50%,transparent 51%),radial-gradient(1px 1px at 94% 80%,#efe6d466 50%,transparent 51%);
+}
+:root[data-theme="light"]{
+  --bg:#efe6d3;--bg2:#e7dcc5;--panel:#f6eedd;--line:#c9b99a;--ink:#221a12;--dim:#6b5d49;--faint:#9a8b72;
+  --metal:#7c2d1a;--metal2:#a78a5e;--glow:rgba(124,45,26,.05);--btn-ink:#f6eedd;
+  --fire:#b5381d;--earth:#56702a;--air:#a07a12;--water:#1d6a78;
+  --sky:none;
+}
+*{box-sizing:border-box}
+html{background:var(--bg);font-size:clamp(1rem, 0.759rem + 0.268vw, 1.1875rem)}
+body{margin:0;min-height:100svh;color:var(--ink);font:0.9375rem/1.5 var(--sans);-webkit-font-smoothing:antialiased;background:var(--sky);background-size:420px 420px;transition:background-color .4s,color .4s}
+.sym{font-family:"Apple Symbols","Segoe UI Symbol","Noto Sans Symbols 2",serif;font-variant-emoji:text}
+.fire{color:var(--fire)}.earth{color:var(--earth)}.air{color:var(--air)}.water{color:var(--water)}
+button{cursor:pointer;font:600 0.875rem var(--sans);border-radius:0.1875rem}
+
+/* ---------- Mockup controls (not part of the design) ---------- */
+.mock{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;gap:0.5rem 1rem;align-items:center;padding:0.5rem 1rem;background:color-mix(in srgb,var(--bg2) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px dashed var(--metal2);font:500 0.75rem var(--sans);color:var(--dim)}
+.mock b{font:600 0.625rem var(--sans);letter-spacing:.13em;text-transform:uppercase;color:var(--metal)}
+.mock .grp{display:flex;gap:0.25rem;align-items:center}
+.mock .grp span{margin-right:0.25rem}
+.mock button{min-height:2rem;padding:0 0.625rem;border:1px solid var(--line);background:transparent;color:var(--dim);font-weight:500;font-size:0.75rem}
+.mock button.on{border-color:var(--metal);color:var(--ink);background:color-mix(in srgb,var(--metal) 14%,transparent)}
+
+/* ---------- Header, like the home page ---------- */
+header{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:max(1rem,env(safe-area-inset-top)) 1.5rem 1rem;max-width:84rem;margin:0 auto}
+.logo{display:flex;align-items:center;gap:0.5rem;font:500 1.375rem var(--serif);color:var(--ink);text-decoration:none}
+.logo i{color:var(--metal)}
+.logo svg{width:1.75rem;height:1.75rem}
+.hright{display:flex;gap:0.5rem;align-items:center;font-size:0.75rem;color:var(--dim)}
+.hright .pill{min-height:2.75rem;display:flex;align-items:center;padding:0 0.75rem;border:1px solid var(--line);border-radius:999px}
+.hright .claim{margin-right:0.5rem}
+
+/* ---------- Page grid ---------- */
+main{max-width:84rem;margin:0 auto;padding:0 1.5rem 3rem;display:grid;grid-template-columns:minmax(0,1fr) 27rem;gap:2.5rem 3.5rem;align-items:start}
+.sky{position:sticky;top:4.5rem;display:flex;flex-direction:column;align-items:center;gap:1rem;padding-top:0.5rem}
+.sky svg{width:min(100%,38rem);height:auto;overflow:visible}
+.legend{display:flex;gap:1.5rem;flex-wrap:wrap;justify-content:center;font:600 0.625rem var(--sans);letter-spacing:.13em;text-transform:uppercase;color:var(--dim)}
+.legend span{display:flex;align-items:center;gap:0.5rem}
+.legend i{display:inline-block;width:1.5rem;height:0.5rem;border:1px solid var(--metal2);border-radius:1px}
+.legend .v i{background:color-mix(in srgb,var(--metal) 22%,transparent)}
+.caption{max-width:30rem;text-align:center;color:var(--dim);font-size:0.8125rem;margin:0}
+
+.panel{border:1px solid var(--line);border-radius:0.375rem;background:color-mix(in srgb,var(--panel) 88%,transparent);padding:1.5rem}
+.eyebrow{font:600 0.625rem var(--sans);letter-spacing:.13em;text-transform:uppercase;color:var(--metal);margin:0 0 0.75rem}
+h1{font:400 clamp(2.25rem,4vw,3rem)/1.06 var(--serif);margin:0 0 0.875rem}
+h1 em{color:var(--metal)}
+.sub{color:var(--dim);font-size:0.875rem;margin:0 0 1.5rem;max-width:40ch}
+
+/* form, after the home form */
+.field{margin-bottom:1.125rem}
+.field label{display:block;font:600 0.625rem var(--sans);letter-spacing:.13em;text-transform:uppercase;color:var(--dim);margin-bottom:0.375rem}
+.field label em{font-style:normal;color:var(--faint);letter-spacing:.06em;margin-left:0.375rem;font-weight:500}
+.input{min-height:2.75rem;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);font:400 0.9375rem var(--mono);color:var(--ink)}
+.input.ph{color:var(--faint);font-family:var(--sans)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.check{display:flex;align-items:center;gap:0.625rem;min-height:2.75rem;font-size:0.8125rem;color:var(--dim);margin:-0.375rem 0 0.5rem}
+.check i{width:1rem;height:1rem;border:1px solid var(--line);border-radius:2px;display:inline-grid;place-items:center;font-style:normal;font-size:0.6875rem;color:var(--btn-ink)}
+.check.on i{background:var(--metal);border-color:var(--metal)}
+.go{width:100%;min-height:3rem;margin-top:0.75rem;border:0;background:var(--metal);color:var(--btn-ink);font-size:0.9375rem;letter-spacing:.01em}
+.fine{margin:0.875rem 0 0;color:var(--faint);font-size:0.75rem;text-align:center}
+
+/* ---------- Result ---------- */
+.verdict{font:400 clamp(1.75rem,3vw,2.125rem)/1.12 var(--serif);margin:0 0 0.5rem}
+.verdict em{color:var(--metal)}
+.why1{color:var(--dim);font-size:0.875rem;margin:0 0 1.5rem;max-width:40ch}
+.cols{display:grid;grid-template-columns:4.25rem minmax(0,1fr) 1.5rem minmax(0,1fr);text-align:center;gap:0 0.5rem;font:600 0.625rem var(--sans);letter-spacing:.13em;text-transform:uppercase;color:var(--faint);padding-bottom:0.5rem;border-bottom:1px solid var(--line)}
+.cols span:nth-child(1){grid-column:2}
+.cols span:nth-child(2){grid-column:4}
+
+/* Variant A: two columns */
+.trioA{list-style:none;margin:0 0 1.5rem;padding:0}
+.trioA li{display:grid;grid-template-columns:4.25rem minmax(0,1fr) 1.5rem minmax(0,1fr);gap:0 0.5rem;align-items:baseline;padding:0.875rem 0 0.75rem;border-bottom:1px solid var(--line)}
+.trioA small{font:600 0.625rem var(--sans);letter-spacing:.13em;text-transform:uppercase;color:var(--dim)}
+.trioA .s{font:400 clamp(1.375rem,2.4vw,1.625rem)/1.15 var(--serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trioA .deg{display:block;font:400 0.6875rem var(--mono);color:var(--faint);margin-top:0.125rem}
+/* Both sign columns are centred, so the → or = in the middle column sits exactly halfway between them. */
+.trioA .w,.trioA .v{text-align:center;min-width:0}
+.trioA .arr{color:var(--faint);font:400 1.25rem/1 var(--sans);text-align:center}
+.trioA .tag{grid-column:2 / -1;margin-top:0.5rem;justify-self:start}
+.trioA li.moved .v .s{color:var(--ink)}
+.trioA li.moved .arr{color:var(--metal)}
+.trioA li.same .v .s{color:var(--dim)}
+.trioA li.none .s{color:var(--faint);font-size:1.0625rem;font-family:var(--sans);white-space:normal}
+
+.tag{display:inline-flex;align-items:center;gap:0.375rem;font:600 0.625rem var(--sans);letter-spacing:.13em;text-transform:uppercase;padding:0.25rem 0.5rem;border-radius:999px;border:1px solid var(--line);color:var(--dim)}
+.tag.mv{border-color:var(--metal);color:var(--metal);background:color-mix(in srgb,var(--metal) 10%,transparent)}
+
+/* Variant B: one ruler per point */
+.trioB{list-style:none;margin:0 0 1.5rem;padding:0;display:grid;gap:1.25rem}
+.trioB li{padding-bottom:1.25rem;border-bottom:1px solid var(--line)}
+.trioB .top{display:flex;justify-content:space-between;align-items:center;gap:0.75rem;margin-bottom:0.375rem}
+.trioB small{font:600 0.625rem var(--sans);letter-spacing:.13em;text-transform:uppercase;color:var(--dim)}
+.trioB .line{font:400 clamp(1.375rem,2.4vw,1.625rem)/1.2 var(--serif);margin-bottom:0.75rem}
+.trioB .line .arr{color:var(--metal);margin:0 0.375rem}
+.trioB li.same .line .arr{color:var(--faint)}
+.ruler{display:grid;grid-template-columns:3.75rem minmax(0,1fr);row-gap:0.75rem;align-items:center;user-select:none}
+.ruler > small{font:600 0.5625rem var(--sans);letter-spacing:.13em;text-transform:uppercase;color:var(--faint)}
+.tracks{grid-column:2;grid-row:1 / span 2;position:relative;display:grid;row-gap:0.75rem}
+.track{position:relative;z-index:1;height:1.625rem;border:1px solid var(--line);border-radius:2px;overflow:hidden;background:var(--panel)}
+.seg{position:absolute;top:0;bottom:0;display:flex;align-items:center;justify-content:center;gap:0.25rem;font:500 0.6875rem var(--sans);color:var(--faint);white-space:nowrap;border-left:1px solid var(--metal2)}
+.seg.hit{background:color-mix(in srgb,var(--metal) 16%,transparent);color:var(--ink)}
+.needle{position:absolute;top:-0.25rem;bottom:-0.25rem;width:2px;margin-left:-1px;background:var(--metal);box-shadow:0 0 10px var(--glow)}
+.needle::after{content:'';position:absolute;left:50%;top:50%;width:0.5rem;height:0.5rem;margin:-0.25rem 0 0 -0.25rem;border-radius:50%;background:var(--metal)}
+.tick{position:absolute;z-index:2;width:0;height:0;border-left:0.3125rem solid transparent;border-right:0.3125rem solid transparent;margin-left:-0.3125rem}
+.tick.w{top:1.25rem;border-bottom:0.375rem solid var(--metal)}
+.tick.v{bottom:1.25rem;border-top:0.375rem solid var(--metal)}
+
+.actions{display:grid;gap:0.625rem}
+.btn{min-height:2.75rem;display:flex;align-items:center;justify-content:center;gap:0.5rem;border:1px solid var(--line);background:transparent;color:var(--ink);font:600 0.875rem var(--sans);border-radius:0.1875rem;padding:0 1rem}
+.btn.pri{background:var(--metal);border-color:var(--metal);color:var(--btn-ink)}
+.btn.out{border-color:var(--metal);color:var(--metal)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0.625rem}
+.again{display:flex;align-items:center;justify-content:center;min-height:2.75rem;margin-top:0.5rem;font-size:0.8125rem;color:var(--dim)}
+.again u{text-decoration-color:var(--metal2);text-underline-offset:0.25em}
+
+/* ---------- Below the fold ---------- */
+.learn{max-width:84rem;margin:0 auto;padding:3rem 1.5rem 4rem;display:grid;grid-template-columns:minmax(0,1fr) 27rem;gap:2.5rem 3.5rem;border-top:1px solid var(--line)}
+.learn h2{font:400 clamp(1.75rem,3vw,2.25rem)/1.1 var(--serif);margin:0 0 1rem}
+.learn h2 em{color:var(--metal)}
+.learn p{color:var(--dim);margin:0 0 1rem;max-width:58ch}
+.learn p b{color:var(--ink);font-weight:500}
+.rule{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:1.75rem}
+.rule div{border:1px solid var(--line);border-radius:0.375rem;padding:1rem;background:var(--bg2)}
+.rule strong{display:block;font:400 1.75rem/1 var(--serif);color:var(--metal);margin-bottom:0.5rem}
+.rule span{font-size:0.8125rem;color:var(--dim)}
+.faq h3{font:600 0.625rem var(--sans);letter-spacing:.13em;text-transform:uppercase;color:var(--dim);margin:0.5rem 0 0.5rem}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;min-height:3.25rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;cursor:pointer;font:500 0.9375rem var(--sans);padding:0.75rem 0}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'+';font:400 1.25rem var(--serif);color:var(--metal);flex:none}
+details[open] summary::after{content:'−'}
+details p{margin:0 0 1rem;color:var(--dim);font-size:0.875rem}
+footer{max-width:84rem;margin:0 auto;padding:1.5rem 1.5rem 3rem;color:var(--faint);font-size:0.75rem;display:flex;gap:1.5rem;flex-wrap:wrap;border-top:1px solid var(--line)}
+
+[hidden]{display:none!important}
+
+/* ---------- Phone ---------- */
+@media (max-width:56rem){
+  header{padding:max(1rem,env(safe-area-inset-top)) 1rem 0.75rem}
+  .hright .claim{display:none}
+  main{grid-template-columns:minmax(0,1fr);padding:0 1rem 3rem;gap:2rem}
+  .panel{order:1;padding:1.25rem 1rem}
+  .sky{order:2;position:static;padding-top:0}
+  .learn{grid-template-columns:minmax(0,1fr);padding:2rem 1rem 3rem}
+  .rule{grid-template-columns:minmax(0,1fr)}
+  .rule div{display:flex;gap:1rem;align-items:baseline}
+  .rule strong{margin:0;min-width:3.5rem}
+  footer{padding:1.5rem 1rem 2.5rem}
+  .mock{padding:0.5rem 1rem;gap:0.375rem 0.75rem}
+  .mock .lbl{display:none}
+}
+@media (max-width:22rem){
+  .trioA li,.cols{grid-template-columns:3.5rem minmax(0,1fr) 1.25rem minmax(0,1fr)}
+}
+</style>
+</head>
+<body>
+
+<div class="mock" aria-label="Mockup controls">
+  <b class="lbl">Mockup</b>
+  <div class="grp"><span>Rows</span><button data-k="variant" data-v="A" class="on">A Columns</button><button data-k="variant" data-v="B">B Rulers</button></div>
+  <div class="grp"><span>State</span><button data-k="state" data-v="result" class="on">Result</button><button data-k="state" data-v="notime">No time</button><button data-k="state" data-v="form">Form</button></div>
+  <div class="grp"><button data-k="theme" data-v="toggle">Light / dark</button></div>
+</div>
+
+<header>
+  <a class="logo" href="#"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1" style="color:var(--metal)"><circle cx="16" cy="16" r="14"/><circle cx="16" cy="16" r="9"/><path d="M16 2v4M16 26v4M2 16h4M26 16h4"/></svg>Natal<i>View</i></a>
+  <div class="hright"><span class="claim">Free. No signup. Open source.</span><span class="pill">EN</span><span class="pill">Light</span></div>
+</header>
+
+<main>
+  <section class="sky" aria-label="The two zodiacs">
+    <svg id="wheel" viewBox="0 0 440 440" role="img" aria-label="Western zodiac outside, Vedic zodiac inside, about 24 degrees apart"></svg>
+    <div class="legend"><span><i></i>Western (tropical)</span><span class="v"><i></i>Vedic (sidereal)</span></div>
+    <p class="caption" id="caption">Your planets sit in one place in the sky. Only the grid of signs around them differs: the Vedic one is turned about 24° back.</p>
+  </section>
+
+  <section class="panel">
+    <!-- form state -->
+    <div id="form">
+      <p class="eyebrow">Big three calculator</p>
+      <h1>Your big three, <em>in both skies.</em></h1>
+      <p class="sub">Sun, Moon and rising in the Western zodiac and in the Vedic one, side by side. Most people find at least one sign moves.</p>
+      <div class="row2">
+        <div class="field"><label>Date <em>DD.MM.YYYY</em></label><div class="input ph">DD.MM.YYYY</div></div>
+        <div class="field"><label>Time</label><div class="input">12:00</div></div>
+      </div>
+      <div class="check"><i></i>I don't know the birth time</div>
+      <div class="field"><label>Place of birth</label><div class="input ph">City, e.g. London or New York</div></div>
+      <button class="go">Show my big three</button>
+      <p class="fine">Calculated in your browser. Nothing is stored.</p>
+    </div>
+
+    <!-- result state -->
+    <div id="result" hidden>
+      <p class="eyebrow" id="who">2 Aug 1994 · 14:30 · Lisbon</p>
+      <p class="verdict" id="verdict"></p>
+      <p class="why1" id="why1"></p>
+      <div id="rowsA">
+        <div class="cols"><span>Western</span><span>Vedic</span></div>
+        <ul class="trioA" id="trioA"></ul>
+      </div>
+      <ul class="trioB" id="trioB" hidden></ul>
+      <div class="actions">
+        <button class="btn pri">Share my big three</button>
+        <div class="two"><button class="btn out">Full natal chart</button><button class="btn out">Vedic chart</button></div>
+      </div>
+      <a class="again" href="#"><u>Try another birth</u></a>
+    </div>
+  </section>
+
+</main>
+
+  <section class="learn wrapx">
+    <div>
+      <h2>Why signs <em>move</em></h2>
+      <p>The Western zodiac starts where the Sun is at the spring equinox. That point slides slowly back against the stars, about <b>one degree every 72 years</b>. The Vedic zodiac stays tied to the stars, so after two thousand years the two are about <b>24° apart</b>.</p>
+      <p>So a planet in the <b>first 24° of a Western sign</b> falls into the sign before it in the Vedic chart. A planet later in the sign stays where it is. That is why some of your signs move and some don't, and why they only ever move one sign back.</p>
+      <div class="rule">
+        <div><strong>24°</strong><span>between the zodiacs today</span></div>
+        <div><strong>1°</strong><span>more every 72 years</span></div>
+        <div><strong>~80%</strong><span>of Suns fall one sign back</span></div>
+      </div>
+    </div>
+    <div class="faq">
+      <h3>Questions people ask</h3>
+      <details open><summary>Which one is right?</summary><p>Both, for what they measure. The Western zodiac follows the seasons, the Vedic one follows the stars. Western astrology reads the first, Jyotish has always read the second.</p></details>
+      <details><summary>Do I need my birth time?</summary><p>For the rising sign, yes: it changes about every two hours. The Sun doesn't need it, and the Moon only rarely does, on a day it changes sign.</p></details>
+      <details><summary>Why does my Sun move but not my rising?</summary><p>Each point moves only if it sits in the first 24° of its Western sign. Your three points sit at different degrees, so they can land differently.</p></details>
+      <details><summary>Is anything stored?</summary><p>No. Your chart is calculated in your browser and your birth details never leave it.</p></details>
+    </div>
+  </section>
+
+<footer><span>NatalView</span><span>Privacy</span><span>Source code</span><span>Buy me a coffee</span></footer>
+
+<script>
+/* Example birth for the mockup: 2 Aug 1994, 14:30, Lisbon. Lahiri ayanamsa 1994 ≈ 23°47′. Rounded values. */
+const AY = 23.79;
+const SIGNS = ['Aries','Taurus','Gemini','Cancer','Leo','Virgo','Libra','Scorpio','Sagittarius','Capricorn','Aquarius','Pisces'];
+const GLYPH = ['♈','♉','♊','♋','♌','♍','♎','♏','♐','♑','♒','♓'].map(g=>g+'︎');
+const EL = ['fire','earth','air','water'];
+const POINTS = [
+  {id:'sun',label:'Sun',glyph:'☉︎',lon:130.20},
+  {id:'moon',label:'Moon',glyph:'☽︎',lon:332.67},
+  {id:'asc',label:'Rising',glyph:'AC',lon:238.52}
+];
+const state = {variant:'A', state:'result'};
+
+const norm = x => ((x % 360) + 360) % 360;
+const signOf = lon => Math.floor(norm(lon) / 30);
+const dm = lon => { const d = norm(lon) % 30; const deg = Math.floor(d); const min = Math.round((d - deg) * 60); return `${deg}°${String(min).padStart(2,'0')}′`; };
+const sg = i => `<span class="sym ${EL[i % 4]}">${GLYPH[i]}</span> ${SIGNS[i]}`;
+
+function points(){ return state.state === 'notime' ? POINTS.filter(p => p.id !== 'asc') : POINTS; }
+
+function renderText(){
+  const ps = points();
+  const moved = ps.filter(p => signOf(p.lon) !== signOf(p.lon - AY));
+  const n = moved.length;
+  const words = ['None','One','Two','All three'];
+  document.getElementById('who').textContent = state.state === 'notime' ? '2 Aug 1994 · time unknown · Lisbon' : '2 Aug 1994 · 14:30 · Lisbon';
+  const two = state.state === 'notime';
+  document.getElementById('verdict').innerHTML = two
+    ? (n === 2 ? 'Your Sun and Moon <em>both move.</em>' : n === 1 ? `Your ${moved[0].label} <em>moves.</em>` : 'Your Sun and Moon <em>stay put.</em>')
+    : (n === 0 ? 'Your big three <em>stay put.</em>' : `${words[n]} of your three <em>move${n===1?'s':''}.</em>`);
+  const nm = p => p.id === 'asc' ? 'rising' : p.label;
+  const names = moved.map(nm);
+  const stay = ps.filter(p => !moved.includes(p));
+  let t = n ? `In the Vedic chart your ${names.join(' and ')} ${n===1?'sits':'sit'} one sign earlier.` : '';
+  if (stay.length) t += ` Your ${stay.map(nm).join(' and ')} ${stay.length===1?'stays':'stay'} in ${SIGNS[signOf(stay[0].lon)]}.`;
+  if (state.state === 'notime') t += ' Add your birth time to see your rising sign.';
+  document.getElementById('why1').textContent = t.trim();
+
+  // Variant A
+  document.getElementById('trioA').innerHTML = POINTS.map(p => {
+    if (state.state === 'notime' && p.id === 'asc') return `<li class="none"><small>${p.label}</small><span class="s" style="grid-column:2 / -1">Needs the birth time</span></li>`;
+    const w = signOf(p.lon), v = signOf(p.lon - AY), mv = w !== v;
+    return `<li class="${mv?'moved':'same'}"><small>${p.label}</small>
+      <span class="w"><span class="s">${sg(w)}</span><span class="deg">${dm(p.lon)}</span></span>
+      <span class="arr">${mv?'→':'='}</span>
+      <span class="v"><span class="s">${sg(v)}</span><span class="deg">${dm(p.lon - AY)}</span></span>
+      </li>`;
+  }).join('');
+
+  // Variant B
+  document.getElementById('trioB').innerHTML = ps.map(p => {
+    const w = signOf(p.lon), v = signOf(p.lon - AY), mv = w !== v;
+    const lo = p.lon - 30, span = 60, pct = x => ((x - lo) / span * 100).toFixed(2) + '%';
+    const segs = (offset, hitSign) => {
+      let out = '';
+      for (let k = Math.floor((lo - offset) / 30); (k * 30 + offset) < lo + span; k++) {
+        const a = Math.max(lo, k * 30 + offset), b = Math.min(lo + span, (k + 1) * 30 + offset);
+        const s = norm(k * 30) / 30;
+        const first = (k * 30 + offset) >= lo;
+        out += `<div class="seg ${s===hitSign?'hit':''}" style="left:${pct(a)};width:calc(${pct(b)} - ${pct(a)});${first?'':'border-left:0'}">${(b-a)>9?sg(s).replace(/class="sym [a-z]+"/,'class="sym"'):''}</div>`;
+      }
+      return out;
+    };
+    return `<li class="${mv?'moved':'same'}">
+      <div class="top"><small>${p.label}</small><span class="tag ${mv?'mv':''}">${mv?'Moves one sign':'Stays'}</span></div>
+      <div class="line">${sg(w)}<span class="arr">${mv?'→':'='}</span>${sg(v)}</div>
+      <div class="ruler" aria-hidden="true">
+        <small>Western</small><small style="grid-row:2">Vedic</small>
+        <div class="tracks">
+          <div class="needle" style="left:50%"></div>
+          <div class="track">${segs(0, w)}</div>
+          <div class="track">${segs(AY, v)}</div>
+          <span class="tick w" style="left:50%"></span><span class="tick v" style="left:50%"></span>
+        </div>
+      </div>
+    </li>`;
+  }).join('') + (state.state === 'notime' ? `<li class="same"><div class="top"><small>Rising</small><span class="tag">Needs the birth time</span></div></li>` : '');
+}
+
+/* Double ring: Western band outside, Vedic band inside, rising on the left as in a chart. */
+function renderWheel(){
+  const svg = document.getElementById('wheel');
+  const C = 220, R = [208, 176, 168, 136], ascLon = POINTS[2].lon;
+  const show = state.state !== 'form';
+  const ang = lon => (180 + (lon - ascLon)) * Math.PI / 180;
+  const P = (lon, r) => [C + r * Math.cos(ang(lon)), C - r * Math.sin(ang(lon))];
+  const arc = (a, b, r1, r2) => { const [x1,y1]=P(a,r1),[x2,y2]=P(b,r1),[x3,y3]=P(b,r2),[x4,y4]=P(a,r2); return `M${x1} ${y1} A${r1} ${r1} 0 0 0 ${x2} ${y2} L${x3} ${y3} A${r2} ${r2} 0 0 1 ${x4} ${y4}Z`; };
+  const hits = show ? points() : [];
+  let s = `<defs><filter id="gl"><feGaussianBlur stdDeviation="3"/></filter></defs>`;
+  s += `<circle cx="${C}" cy="${C}" r="${R[0]}" fill="none" stroke="var(--line)"/><circle cx="${C}" cy="${C}" r="${R[1]}" fill="none" stroke="var(--line)"/>`;
+  s += `<circle cx="${C}" cy="${C}" r="${R[2]}" fill="none" stroke="var(--metal2)" stroke-opacity=".7"/><circle cx="${C}" cy="${C}" r="${R[3]}" fill="none" stroke="var(--metal2)" stroke-opacity=".7"/>`;
+  for (let k = 0; k < 12; k++) {
+    const a = k * 30, b = a + 30;
+    const wHit = hits.some(p => signOf(p.lon) === k), vHit = hits.some(p => signOf(p.lon - AY) === k);
+    s += `<path d="${arc(a,b,R[0],R[1])}" fill="${wHit?'color-mix(in srgb,var(--metal) 14%,transparent)':'transparent'}" stroke="var(--line)"/>`;
+    s += `<path d="${arc(a+AY,b+AY,R[2],R[3])}" fill="${vHit?'color-mix(in srgb,var(--metal) 26%,transparent)':'color-mix(in srgb,var(--metal) 5%,transparent)'}" stroke="var(--metal2)" stroke-opacity=".7"/>`;
+    const [gx,gy] = P(a+15,(R[0]+R[1])/2), [vx,vy] = P(a+15+AY,(R[2]+R[3])/2);
+    s += `<text x="${gx}" y="${gy}" class="sym" font-size="17" text-anchor="middle" dominant-baseline="central" fill="var(--${EL[k%4]})" opacity="${wHit||!show?1:.55}">${GLYPH[k]}</text>`;
+    s += `<text x="${vx}" y="${vy}" class="sym" font-size="17" text-anchor="middle" dominant-baseline="central" fill="var(--${EL[k%4]})" opacity="${vHit||!show?1:.55}">${GLYPH[k]}</text>`;
+  }
+  // the 24° gap between the two starts of Aries
+  const g1 = P(0, R[1]-4), g2 = P(AY, R[2]+4);
+  const [ax1,ay1] = P(0,(R[1]+R[2])/2), [ax2,ay2] = P(AY,(R[1]+R[2])/2);
+  s += `<path d="M${ax1} ${ay1} A${(R[1]+R[2])/2} ${(R[1]+R[2])/2} 0 0 0 ${ax2} ${ay2}" fill="none" stroke="var(--metal)" stroke-width="1.5"/>`;
+  const [tx,ty] = P(AY/2, R[3]-16);
+  s += `<text x="${tx}" y="${ty}" font-family="IBM Plex Mono,monospace" font-size="11" text-anchor="middle" dominant-baseline="central" fill="var(--metal)">24°</text>`;
+  // the three points: one line through both bands
+  hits.forEach((p, i) => {
+    const [x1,y1] = P(p.lon, 96), [x2,y2] = P(p.lon, R[0]+6), [lx,ly] = P(p.lon + (p.id==='asc'?-7:p.id==='moon'?7:0), 80);
+    s += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--metal)" stroke-width="5" opacity=".25" filter="url(#gl)"/>`;
+    s += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--metal)" stroke-width="1.25"/>`;
+    s += `<text x="${lx}" y="${ly}" class="${p.id==='asc'?'':'sym'}" font-family="${p.id==='asc'?'IBM Plex Mono,monospace':''}" font-size="${p.id==='asc'?12:19}" text-anchor="middle" dominant-baseline="central" fill="var(--ink)">${p.glyph}</text>`;
+  });
+  s += `<circle cx="${C}" cy="${C}" r="60" fill="none" stroke="var(--line)" stroke-dasharray="2 4"/>`;
+  svg.innerHTML = s;
+  document.getElementById('caption').textContent = show
+    ? 'Each line is one of your points. It sits in one place in the sky; only the grid of signs around it differs.'
+    : 'Outside the Western zodiac, inside the Vedic one. They are about 24° apart, so some signs fall one sign back.';
+}
+
+function render(){
+  document.getElementById('form').hidden = state.state !== 'form';
+  document.getElementById('result').hidden = state.state === 'form';
+  document.getElementById('rowsA').hidden = state.variant !== 'A';
+  document.getElementById('trioB').hidden = state.variant !== 'B';
+  renderText(); renderWheel();
+  document.querySelectorAll('.mock button[data-k="variant"],.mock button[data-k="state"]').forEach(b => b.classList.toggle('on', state[b.dataset.k] === b.dataset.v));
+}
+document.querySelectorAll('.mock button').forEach(b => b.addEventListener('click', () => {
+  if (b.dataset.k === 'theme') { const r = document.documentElement; r.dataset.theme = r.dataset.theme === 'dark' ? 'light' : 'dark'; return; }
+  state[b.dataset.k] = b.dataset.v; render();
+}));
+render();
+</script>
+</body>
+</html>

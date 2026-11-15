@@ -6,7 +6,7 @@
 	import { page } from '$app/state';
 	import { beforeSend } from '$lib/analytics';
 	import SkyBackground from '$lib/sky/SkyBackground.svelte';
-	import { headFor } from '$lib/i18n/head';
+	import { headFor, sitePageOf } from '$lib/i18n/head';
 	import { SITE_NAME, SITE_URL } from '$lib/site';
 	import { setLocale } from '$lib/i18n/locale.svelte';
 
@@ -16,7 +16,7 @@
 	setLocale(data.locale, data.messages, data.texts);
 	$effect.pre(() => setLocale(data.locale, data.messages, data.texts));
 	/** Which page this is, for its title, description and language links. */
-	const sitePage = $derived(page.route.id?.endsWith('/vedic') ? 'vedic' : 'home');
+	const sitePage = $derived(sitePageOf(page.route.id));
 	const head = $derived(headFor(data.locale, data.messages, sitePage));
 	// Background under test: ?bg=stars (stars only), ?bg=off (none); default is the astrolabe sky with planets.
 	let sky = $state<'astrolabe' | 'stars' | 'off' | null>(null);

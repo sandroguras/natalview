@@ -26,7 +26,7 @@ const OG_LOCALE: Record<Locale, string> = {
 export function headFor(locale: Locale, m: Messages, page: SitePage = 'home'): Head {
 	const alternates = LOCALES.map((l) => ({ hreflang: HREFLANG[l], href: SITE_URL + pagePath(l, page) }));
 	alternates.push({ hreflang: 'x-default', href: SITE_URL + pagePath('en', page) });
-	const text = page === 'vedic' ? m.vedic.head : m.head;
+	const text = page === 'vedic' ? m.vedic.head : page === 'compatibility' ? m.pair.head : m.head;
 	return {
 		title: text.title,
 		description: text.description,
@@ -34,4 +34,11 @@ export function headFor(locale: Locale, m: Messages, page: SitePage = 'home'): H
 		alternates,
 		og: { siteName: SITE_NAME, locale: OG_LOCALE[locale] }
 	};
+}
+
+/** Which site page a route is (for its title, description and language links): the route's last folder. */
+export function sitePageOf(routeId: string | null | undefined): SitePage {
+	if (routeId?.endsWith('/vedic')) return 'vedic';
+	if (routeId?.endsWith('/compatibility')) return 'compatibility';
+	return 'home';
 }

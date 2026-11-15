@@ -297,6 +297,11 @@ const fr: Messages = {
 	},
 	aspects: { conjunction: 'conjonction', sextile: 'sextile', square: 'carré', trine: 'trigone', opposition: 'opposition' },
 	pair: {
+		/** Title and description of the page opened on Compatibility (/compatibility/), for search and link previews. */
+		head: {
+			title: 'Compatibilité par date de naissance : synastrie gratuite pour deux | NatalView',
+			description: 'Comparez deux thèmes astraux gratuitement et sans inscription : les deux roues côte à côte, les aspects entre vous et une lecture écrite directement sur la page.'
+		},
 		add: 'Compatibilité : ajouter une deuxième personne',
 		firstPerson: 'Première personne',
 		secondTitle: 'Deuxième personne',
@@ -502,6 +507,73 @@ const fr: Messages = {
 		readingToday: 'pour votre ciel d’aujourd’hui',
 		readingOn: (date: string) => `pour votre ciel du ${first(date)}`,
 		viewTitle: (date: string) => `Votre ciel · ${date}`
+	},
+	/** "Questions people ask" at the bottom of each chart page, also given to search engines as FAQ markup. */
+	faq: {
+		title: 'Questions fréquentes',
+		/**
+		 * The short explainer beside the questions: a heading (the *starred* words in gold), two paragraphs (the
+		 * **starred** words stand out) and three facts. A fact's value is a number or a symbol.
+		 */
+		intro: {
+			natal: {
+				title: 'Ce que *montre* votre thème',
+				body: [
+					'Un thème astral, c’est le ciel à la minute et au lieu de votre naissance : où se trouvaient le **Soleil, la Lune et les planètes** parmi les douze signes, et dans laquelle des **douze maisons**, les domaines de la vie, tombe chacun d’eux.',
+					'Le **signe ascendant** est celui qui se lève à l’horizon est à cette minute. Il change environ toutes les deux heures, d’où l’importance de l’heure de naissance. Les lignes à l’intérieur de la roue sont les **aspects**, les angles entre planètes qui montrent comment elles agissent ensemble.'
+				],
+				facts: [
+					{ value: '12', label: 'signes du zodiaque' },
+					{ value: '12', label: 'maisons, une par domaine de la vie' },
+					{ value: '~2', label: 'heures que dure un Ascendant' }
+				]
+			},
+			pair: {
+				title: 'Comment fonctionne la *synastrie*',
+				body: [
+					'La synastrie place deux thèmes astraux côte à côte. Ce qui compte, c’est la façon dont **les planètes d’une personne** rencontrent **celles de l’autre** : les angles entre elles, appelés aspects.',
+					'Les trigones et les sextiles montrent où tout **coule facilement**, les carrés et les oppositions où vous **vous frottez et grandissez**, et les conjonctions où vous **vous fondez**. La lecture les examine pour l’amour, l’amitié ou le travail en commun.'
+				],
+				facts: [
+					{ value: '5', label: 'types d’aspect entre les thèmes' },
+					{ value: '3', label: 'axes de lecture : amour, amitié, travail' },
+					{ value: '0', label: 'données sur l’une ou l’autre personne stockées sur un serveur' }
+				]
+			},
+			vedic: {
+				title: 'Pourquoi les signes se *décalent*',
+				body: [
+					'Le zodiaque occidental commence là où se trouve le Soleil à l’équinoxe de printemps. Ce point recule lentement par rapport aux étoiles, d’environ **un degré tous les 72 ans**. Le zodiaque védique reste lié aux étoiles : après deux mille ans, **24° environ** séparent les deux.',
+					'Ainsi, une planète située dans les **24 premiers degrés d’un signe occidental** tombe dans le signe précédent dans le thème védique. Une planète plus avancée dans le signe reste où elle est. C’est pourquoi certains de vos signes se décalent et d’autres non, et pourquoi ils ne reculent jamais que d’un signe.'
+				],
+				facts: [
+					{ value: '24°', label: 'entre les zodiaques aujourd’hui' },
+					{ value: '1°', label: 'de plus tous les 72 ans' },
+					{ value: '~80%', label: 'des Soleils reculent d’un signe' }
+				]
+			}
+		},
+		natal: [
+			{ q: 'NatalView est-il gratuit ?', a: 'Oui. Le thème, le tableau complet des positions et la lecture sur cette page sont gratuits, et aucune inscription n’est nécessaire.' },
+			{ q: 'Faut-il connaître son heure de naissance exacte ?', a: 'Pour l’Ascendant et les maisons, oui : l’Ascendant change environ toutes les deux heures. Sans heure, vous voyez tout de même chaque planète dans son signe. Il suffit de cocher « Je ne connais pas l’heure de naissance ».' },
+			{ q: 'Quel zodiaque et quel système de maisons sont utilisés ?', a: 'Le zodiaque tropical et les maisons Placidus, les plus courants en astrologie occidentale. Dans Réglages, vous pouvez passer au zodiaque sidéral ou à un autre système de maisons, comme Signes entiers, Koch ou Maisons égales.' },
+			{ q: 'Le thème est-il précis ?', a: 'Les positions viennent de la Swiss Ephemeris, les mêmes données que celles des logiciels d’astrologie professionnels, pour la minute et le lieu exacts de votre naissance, avec le fuseau horaire et l’heure d’été de cette date.' },
+			{ q: 'Mes données de naissance sont-elles stockées ?', a: 'Non. Votre thème est calculé dans votre navigateur, et vos date, heure et lieu de naissance ainsi que votre nom n’en sortent jamais. Une lecture n’envoie que le thème calculé, et rien n’est conservé.' }
+		],
+		pair: [
+			{ q: 'Comment fonctionne la compatibilité ici ?', a: 'Les deux thèmes astraux sont calculés et placés côte à côte. Les aspects entre les planètes d’une personne et celles de l’autre montrent où le courant passe facilement et où il y a des frictions, comme on lit une synastrie en astrologie.' },
+			{ q: 'Faut-il les deux heures de naissance exactes ?', a: 'C’est mieux, mais ce n’est pas obligatoire. Sans heure, l’Ascendant et les maisons de cette personne sont laissés de côté, mais les planètes se comparent quand même.' },
+			{ q: 'Est-ce gratuit ?', a: 'Oui. Les deux thèmes, le tableau des aspects entre eux et la lecture sur cette page sont gratuits, sans inscription.' },
+			{ q: 'Quelque chose est-il stocké ?', a: 'Non. Les deux thèmes sont calculés dans votre navigateur, et rien sur l’une ou l’autre personne n’est enregistré sur un serveur. Une lecture n’envoie que les thèmes calculés, et rien n’est conservé.' }
+		],
+		vedic: [
+			{ q: 'Lequel est le bon ?', a: 'Les deux, pour ce qu’ils mesurent. Le zodiaque occidental suit les saisons, le védique suit les étoiles. L’astrologie occidentale lit le premier, le Jyotish a toujours lu le second.' },
+			{ q: 'Ai-je besoin de mon heure de naissance ?', a: 'Pour l’Ascendant, oui : il change environ toutes les deux heures. Le Soleil n’en a pas besoin, et la Lune rarement, le jour où elle change de signe. Sans heure, les maisons sont comptées depuis le signe de la Lune (Chandra lagna).' },
+			{ q: 'Pourquoi mon Soleil change-t-il de signe, mais pas mon Ascendant ?', a: 'Un point ne se décale que s’il se trouve dans les 24 premiers degrés de son signe occidental. Vos points sont à des degrés différents, ils peuvent donc tomber différemment.' },
+			{ q: 'Quelque chose est-il stocké ?', a: 'Non. Votre thème est calculé dans votre navigateur et vos données de naissance n’en sortent jamais. Une lecture n’envoie que le thème calculé, et rien n’est conservé.' },
+			{ q: 'Quel ayanamsa et quelles maisons sont utilisés ?', a: 'L’ayanamsa Lahiri, le plus utilisé en Inde, et les maisons en signes entiers, comme dans le Jyotish classique.' },
+			{ q: 'Que sont les périodes (dashas) ?', a: 'Le système des dashas Vimshottari divise une vie en périodes, chacune gouvernée par une planète. La page montre la période dans laquelle vous êtes, sa sous-période et la date où cette sous-période se termine.' }
+		]
 	}
 };
 

@@ -282,6 +282,11 @@ const it: Messages = {
 	},
 	aspects: { conjunction: 'congiunzione', sextile: 'sestile', square: 'quadratura', trine: 'trigono', opposition: 'opposizione' },
 	pair: {
+		/** Title and description of the page opened on Compatibility (/compatibility/), for search and link previews. */
+		head: {
+			title: 'Compatibilità per data di nascita: sinastria di coppia gratis | NatalView',
+			description: 'Confronta due temi natali gratis e senza registrazione: le due ruote fianco a fianco, gli aspetti tra voi e una lettura scritta direttamente sulla pagina.'
+		},
 		add: 'Compatibilità: aggiungi una seconda persona',
 		firstPerson: 'Prima persona',
 		secondTitle: 'Seconda persona',
@@ -487,6 +492,73 @@ const it: Messages = {
 		readingToday: 'per il tuo cielo di oggi',
 		readingOn: (date: string) => `per il tuo cielo ${del(date)}${date}`,
 		viewTitle: (date: string) => `Il tuo cielo · ${date}`
+	},
+	/** "Questions people ask" at the bottom of each chart page, also given to search engines as FAQ markup. */
+	faq: {
+		title: 'Domande frequenti',
+		/**
+		 * The short explainer beside the questions: a heading (the *starred* words in gold), two paragraphs (the
+		 * **starred** words stand out) and three facts. A fact's value is a number or a symbol.
+		 */
+		intro: {
+			natal: {
+				title: 'Cosa *mostra* il tuo tema',
+				body: [
+					'Un tema natale è il cielo nel minuto e nel luogo della tua nascita: dove si trovavano il **Sole, la Luna e i pianeti** tra i dodici segni, e in quale delle **dodici case**, gli ambiti della vita, cade ciascuno.',
+					'Il **segno ascendente** è quello che sorge all’orizzonte est in quel minuto. Cambia circa ogni due ore, ed è per questo che l’ora di nascita conta. Le linee dentro la ruota sono gli **aspetti**, gli angoli tra i pianeti che mostrano come lavorano insieme.'
+				],
+				facts: [
+					{ value: '12', label: 'segni dello zodiaco' },
+					{ value: '12', label: 'case, una per ogni ambito della vita' },
+					{ value: '~2', label: 'ore dura ogni Ascendente' }
+				]
+			},
+			pair: {
+				title: 'Come funziona la *sinastria*',
+				body: [
+					'La sinastria mette due temi natali fianco a fianco. Conta come **i pianeti di una persona** incontrano **quelli dell’altra**: gli angoli tra di loro, chiamati aspetti.',
+					'Trigoni e sestili mostrano dove le cose **scorrono con facilità**, quadrature e opposizioni dove **vi scontrate e crescete**, e le congiunzioni dove **vi fondete**. La lettura li considera per l’amore, l’amicizia o il lavoro insieme.'
+				],
+				facts: [
+					{ value: '5', label: 'tipi di aspetto tra i temi' },
+					{ value: '3', label: 'argomenti della lettura: amore, amicizia, lavoro' },
+					{ value: '0', label: 'dati su di voi conservati su un server' }
+				]
+			},
+			vedic: {
+				title: 'Perché i segni si *spostano*',
+				body: [
+					'Lo zodiaco occidentale parte dal punto in cui si trova il Sole all’equinozio di primavera. Quel punto scivola lentamente indietro rispetto alle stelle, di circa **un grado ogni 72 anni**. Lo zodiaco vedico resta legato alle stelle, quindi dopo duemila anni i due sono a circa **24° di distanza**.',
+					'Così un pianeta nei **primi 24° di un segno occidentale** cade nel segno precedente nel tema vedico. Un pianeta più avanti nel segno resta dov’è. Ecco perché alcuni dei tuoi segni si spostano e altri no, e perché si spostano sempre e solo di un segno indietro.'
+				],
+				facts: [
+					{ value: '24°', label: 'tra i due zodiaci oggi' },
+					{ value: '1°', label: 'in più ogni 72 anni' },
+					{ value: '~80%', label: 'dei Soli cade un segno prima' }
+				]
+			}
+		},
+		natal: [
+			{ q: 'NatalView è gratis?', a: 'Sì. Il tema, la tabella completa delle posizioni e la lettura su questa pagina sono gratuiti, e non serve registrarsi.' },
+			{ q: 'Serve l’ora di nascita esatta?', a: 'Per l’Ascendente e le case, sì: l’Ascendente cambia circa ogni due ore. Senza l’ora vedi comunque ogni pianeta nel suo segno: basta spuntare «Non conosco l’ora di nascita».' },
+			{ q: 'Quale zodiaco e quale sistema di case usa?', a: 'Lo zodiaco tropicale e le case Placidus, come nella maggior parte dell’astrologia occidentale. In Impostazioni puoi passare allo zodiaco siderale o a un altro sistema di case, come Segni interi, Koch o Uguali.' },
+			{ q: 'Quanto è preciso il tema?', a: 'Le posizioni vengono dalla Swiss Ephemeris, gli stessi dati usati dai software di astrologia professionali, per il minuto e il luogo esatti della tua nascita, con il fuso orario e l’ora legale di quella data.' },
+			{ q: 'I miei dati di nascita vengono salvati?', a: 'No. Il tuo tema viene calcolato nel tuo browser, e data, ora e luogo di nascita e nome non escono mai da lì. Una lettura invia solo il tema calcolato, e non viene conservato nulla.' }
+		],
+		pair: [
+			{ q: 'Come funziona qui la compatibilità?', a: 'I due temi natali vengono calcolati e messi fianco a fianco. Gli aspetti tra i pianeti di una persona e quelli dell’altra mostrano dove tutto scorre con facilità e dove c’è attrito, come si legge la sinastria in astrologia.' },
+			{ q: 'Serve l’ora di nascita esatta di entrambe le persone?', a: 'Aiuta, ma non è obbligatoria. Senza l’ora, per quella persona si omettono l’Ascendente e le case, mentre i pianeti si confrontano comunque.' },
+			{ q: 'È gratis?', a: 'Sì. I due temi, la tabella degli aspetti tra di essi e la lettura su questa pagina sono gratuiti, senza registrazione.' },
+			{ q: 'Viene salvato qualcosa?', a: 'No. I due temi vengono calcolati nel tuo browser, e nulla di nessuna delle due persone viene salvato su un server. Una lettura invia solo i temi calcolati, e non viene conservato nulla.' }
+		],
+		vedic: [
+			{ q: 'Quale dei due è giusto?', a: 'Entrambi, per ciò che misurano. Lo zodiaco occidentale segue le stagioni, quello vedico segue le stelle. L’astrologia occidentale legge il primo, la Jyotish da sempre legge il secondo.' },
+			{ q: 'Serve l’ora di nascita?', a: 'Per l’Ascendente sì: cambia circa ogni due ore. Al Sole non serve, e alla Luna solo di rado, nel giorno in cui cambia segno. Senza l’ora, le case si contano dal segno della Luna (Chandra lagna).' },
+			{ q: 'Perché il mio Sole si sposta ma il mio Ascendente no?', a: 'Ogni punto si sposta solo se si trova nei primi 24° del suo segno occidentale. I tuoi punti sono a gradi diversi, quindi possono finire in modo diverso.' },
+			{ q: 'Viene salvato qualcosa?', a: 'No. Il tuo tema viene calcolato nel tuo browser e i tuoi dati di nascita non escono mai da lì. Una lettura invia solo il tema calcolato, e non viene conservato nulla.' },
+			{ q: 'Quale ayanamsa e quali case usa?', a: 'L’ayanamsa Lahiri, la più usata in India, e le case a segni interi, come nella Jyotish classica.' },
+			{ q: 'Cosa sono i periodi (dasha)?', a: 'Il sistema dei dasha Vimshottari divide la vita in periodi, ciascuno governato da un pianeta. La pagina mostra il periodo in cui ti trovi ora, il suo sottoperiodo e quando finisce quel sottoperiodo.' }
+		]
 	}
 };
 

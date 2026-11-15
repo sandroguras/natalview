@@ -278,6 +278,11 @@ const pt: Messages = {
 	},
 	aspects: { conjunction: 'conjunção', sextile: 'sêxtil', square: 'quadratura', trine: 'trígono', opposition: 'oposição' },
 	pair: {
+		/** Title and description of the page opened on Compatibility (/compatibility/), for search and link previews. */
+		head: {
+			title: 'Compatibilidade por data de nascimento: mapa de sinastria grátis para dois | NatalView',
+			description: 'Compare dois mapas astrais grátis e sem cadastro: as duas mandalas lado a lado, os aspectos entre vocês e uma leitura escrita aqui mesmo na página.'
+		},
 		add: 'Compatibilidade: adicionar uma segunda pessoa',
 		firstPerson: 'Primeira pessoa',
 		secondTitle: 'Segunda pessoa',
@@ -483,6 +488,73 @@ const pt: Messages = {
 		readingToday: 'para o seu céu de hoje',
 		readingOn: (date: string) => `para o seu céu em ${date}`,
 		viewTitle: (date: string) => `Seu céu · ${date}`
+	},
+	/** "Questions people ask" at the bottom of each chart page, also given to search engines as FAQ markup. */
+	faq: {
+		title: 'Perguntas frequentes',
+		/**
+		 * The short explainer beside the questions: a heading (the *starred* words in gold), two paragraphs (the
+		 * **starred** words stand out) and three facts. A fact's value is a number or a symbol.
+		 */
+		intro: {
+			natal: {
+				title: 'O que o seu mapa *mostra*',
+				body: [
+					'Um mapa astral é o céu no minuto e no lugar em que você nasceu: onde estavam o **Sol, a Lua e os planetas** entre os doze signos, e em qual das **doze casas**, as áreas da vida, cada um cai.',
+					'O **Ascendente** é o signo que surge no horizonte leste naquele minuto. Ele muda mais ou menos a cada duas horas, e é por isso que a hora de nascimento importa. As linhas dentro da mandala são os **aspectos**, os ângulos entre os planetas que mostram como eles trabalham juntos.'
+				],
+				facts: [
+					{ value: '12', label: 'signos do zodíaco' },
+					{ value: '12', label: 'casas, uma para cada área da vida' },
+					{ value: '~2', label: 'horas que dura um Ascendente' }
+				]
+			},
+			pair: {
+				title: 'Como funciona a *sinastria*',
+				body: [
+					'A sinastria coloca dois mapas astrais lado a lado. O que importa é como **os planetas de uma pessoa** encontram **os da outra**: os ângulos entre eles, chamados aspectos.',
+					'Trígonos e sêxteis mostram onde as coisas **fluem com facilidade**, quadraturas e oposições onde vocês **se atritam e crescem**, e conjunções onde vocês **se fundem**. A leitura olha para eles no amor, na amizade ou no trabalho em conjunto.'
+				],
+				facts: [
+					{ value: '5', label: 'tipos de aspecto entre os mapas' },
+					{ value: '3', label: 'focos de leitura: amor, amizade, trabalho' },
+					{ value: '0', label: 'dados das duas pessoas salvos em servidor' }
+				]
+			},
+			vedic: {
+				title: 'Por que os signos *mudam*',
+				body: [
+					'O zodíaco ocidental começa onde o Sol está no equinócio de primavera. Esse ponto recua devagar em relação às estrelas, cerca de **um grau a cada 72 anos**. O zodíaco védico continua ligado às estrelas, então, depois de dois mil anos, há cerca de **24° de distância** entre os dois.',
+					'Assim, um planeta nos **primeiros 24° de um signo ocidental** cai no signo anterior no mapa védico. Um planeta mais adiante no signo fica onde está. Por isso alguns dos seus signos mudam e outros não, e por isso eles só mudam um signo para trás.'
+				],
+				facts: [
+					{ value: '24°', label: 'entre os dois zodíacos hoje' },
+					{ value: '1°', label: 'a mais a cada 72 anos' },
+					{ value: '~80%', label: 'dos Sóis voltam um signo' }
+				]
+			}
+		},
+		natal: [
+			{ q: 'O NatalView é grátis?', a: 'Sim. O mapa, a tabela completa de posições e a leitura nesta página são grátis, e não é preciso fazer cadastro.' },
+			{ q: 'Preciso da hora exata de nascimento?', a: 'Para o Ascendente e as casas, sim: o Ascendente muda mais ou menos a cada duas horas. Sem a hora, você ainda vê cada planeta no seu signo: é só marcar “Não sei a hora de nascimento”.' },
+			{ q: 'Qual zodíaco e qual sistema de casas o site usa?', a: 'O zodíaco tropical e as casas Placidus, como na maior parte da astrologia ocidental. Em Configurações você pode mudar para o zodíaco sideral ou para outro sistema de casas, como Signos inteiros, Koch ou Casas iguais.' },
+			{ q: 'Qual é a precisão do mapa?', a: 'As posições vêm da Swiss Ephemeris, os mesmos dados usados por softwares profissionais de astrologia, para o minuto e o local exatos do seu nascimento, com o fuso horário e o horário de verão daquela data.' },
+			{ q: 'Meus dados de nascimento ficam salvos?', a: 'Não. Seu mapa é calculado no seu navegador, e sua data, hora e local de nascimento e seu nome nunca saem dele. Uma leitura envia só o mapa calculado, e nada é guardado.' }
+		],
+		pair: [
+			{ q: 'Como funciona a compatibilidade aqui?', a: 'Os dois mapas astrais são calculados e colocados lado a lado. Os aspectos entre os planetas de uma pessoa e os da outra mostram onde vocês fluem com facilidade e onde há atrito, do jeito que a astrologia lê a sinastria.' },
+			{ q: 'Precisa da hora exata de nascimento das duas pessoas?', a: 'Ajuda, mas não é obrigatório. Sem a hora, o Ascendente e as casas dessa pessoa ficam de fora, mas os planetas ainda são comparados.' },
+			{ q: 'É grátis?', a: 'Sim. Os dois mapas, a tabela de aspectos entre eles e a leitura nesta página são grátis, sem cadastro.' },
+			{ q: 'Alguma coisa fica salva?', a: 'Não. Os dois mapas são calculados no seu navegador, e nada sobre nenhuma das duas pessoas fica salvo em servidor. Uma leitura envia só os mapas calculados, e nada é guardado.' }
+		],
+		vedic: [
+			{ q: 'Qual dos dois está certo?', a: 'Os dois, para o que medem. O zodíaco ocidental segue as estações, o védico segue as estrelas. A astrologia ocidental lê o primeiro, e a Jyotish sempre leu o segundo.' },
+			{ q: 'Preciso da hora de nascimento?', a: 'Para o Ascendente, sim: ele muda mais ou menos a cada duas horas. O Sol não precisa dela, e a Lua só raramente, no dia em que muda de signo. Sem a hora, as casas são contadas a partir do signo da Lua (Chandra lagna).' },
+			{ q: 'Por que meu Sol muda de signo, mas meu Ascendente não?', a: 'Cada ponto só muda se estiver nos primeiros 24° do seu signo ocidental. Seus pontos estão em graus diferentes, então podem cair de formas diferentes.' },
+			{ q: 'Alguma coisa fica salva?', a: 'Não. Seu mapa é calculado no seu navegador, e seus dados de nascimento nunca saem dele. Uma leitura envia só o mapa calculado, e nada é guardado.' },
+			{ q: 'Qual ayanamsa e quais casas ele usa?', a: 'A ayanamsa Lahiri, a mais usada na Índia, e casas de signos inteiros, como na Jyotish clássica.' },
+			{ q: 'O que são os períodos (dashas)?', a: 'O sistema de dashas Vimshottari divide a vida em períodos, cada um regido por um planeta. A página mostra o período em que você está agora, o subperíodo e quando esse subperíodo termina.' }
+		]
 	}
 };
 

@@ -282,6 +282,11 @@ const de: Messages = {
 	},
 	aspects: { conjunction: 'Konjunktion', sextile: 'Sextil', square: 'Quadrat', trine: 'Trigon', opposition: 'Opposition' },
 	pair: {
+		/** Title and description of the page opened on Compatibility (/compatibility/), for search and link previews. */
+		head: {
+			title: 'Partnerhoroskop nach Geburtsdatum: kostenloser Synastrie-Vergleich für zwei | NatalView',
+			description: 'Vergleiche zwei Geburtshoroskope kostenlos und ohne Anmeldung: beide Horoskope nebeneinander, die Aspekte zwischen euch und eine Deutung direkt auf der Seite.'
+		},
 		add: 'Kompatibilität: zweite Person hinzufügen',
 		firstPerson: 'Erste Person',
 		secondTitle: 'Zweite Person',
@@ -487,6 +492,73 @@ const de: Messages = {
 		readingToday: 'für deinen Himmel heute',
 		readingOn: (date: string) => `für deinen Himmel am ${date}`,
 		viewTitle: (date: string) => `Dein Himmel · ${date}`
+	},
+	/** "Questions people ask" at the bottom of each chart page, also given to search engines as FAQ markup. */
+	faq: {
+		title: 'Häufige Fragen',
+		/**
+		 * The short explainer beside the questions: a heading (the *starred* words in gold), two paragraphs (the
+		 * **starred** words stand out) and three facts. A fact's value is a number or a symbol.
+		 */
+		intro: {
+			natal: {
+				title: 'Was dein Horoskop *zeigt*',
+				body: [
+					'Ein Geburtshoroskop ist der Himmel in der Minute und an dem Ort deiner Geburt: wo **Sonne, Mond und Planeten** in den zwölf Zeichen standen und in welches der **zwölf Häuser**, der Lebensbereiche, jeder von ihnen fällt.',
+					'Der **Aszendent** ist das Zeichen, das in dieser Minute am östlichen Horizont aufsteigt. Er wechselt etwa alle zwei Stunden, deshalb kommt es auf die Geburtszeit an. Die Linien im Kreis sind **Aspekte**, die Winkel zwischen den Planeten, die zeigen, wie sie zusammenwirken.'
+				],
+				facts: [
+					{ value: '12', label: 'Tierkreiszeichen' },
+					{ value: '12', label: 'Häuser, eins für jeden Lebensbereich' },
+					{ value: '~2', label: 'Stunden dauert ein Aszendent' }
+				]
+			},
+			pair: {
+				title: 'So funktioniert *Synastrie*',
+				body: [
+					'Die Synastrie legt zwei Geburtshoroskope nebeneinander. Entscheidend ist, wie **die Planeten des einen** auf **die des anderen** treffen: die Winkel zwischen ihnen, die Aspekte genannt werden.',
+					'Trigone und Sextile zeigen, wo es **leicht fließt**, Quadrate und Oppositionen, wo ihr **euch reibt und wachst**, und Konjunktionen, wo ihr **verschmelzt**. Die Deutung betrachtet sie für Liebe, Freundschaft oder Zusammenarbeit.'
+				],
+				facts: [
+					{ value: '5', label: 'Arten von Aspekten zwischen den Horoskopen' },
+					{ value: '3', label: 'Schwerpunkte der Deutung: Liebe, Freundschaft, Arbeit' },
+					{ value: '0', label: 'Daten über euch, auf einem Server gespeichert' }
+				]
+			},
+			vedic: {
+				title: 'Warum Zeichen *wandern*',
+				body: [
+					'Der westliche Tierkreis beginnt dort, wo die Sonne zur Frühlings-Tagundnachtgleiche steht. Dieser Punkt rückt gegenüber den Sternen langsam zurück, etwa **ein Grad alle 72 Jahre**. Der vedische Tierkreis bleibt an die Sterne gebunden, deshalb liegen die beiden nach zweitausend Jahren etwa **24° auseinander**.',
+					'Ein Planet in den **ersten 24° eines westlichen Zeichens** fällt im vedischen Horoskop deshalb ins Zeichen davor. Ein Planet weiter hinten im Zeichen bleibt, wo er ist. Darum wandern manche deiner Zeichen und andere nicht, und darum immer nur ein Zeichen zurück.'
+				],
+				facts: [
+					{ value: '24°', label: 'zwischen den Tierkreisen heute' },
+					{ value: '1°', label: 'mehr alle 72 Jahre' },
+					{ value: '~80%', label: 'aller Sonnen fallen ein Zeichen zurück' }
+				]
+			}
+		},
+		natal: [
+			{ q: 'Ist NatalView kostenlos?', a: 'Ja. Das Horoskop, die vollständige Tabelle der Stellungen und die Deutung auf dieser Seite sind kostenlos, und du musst dich nirgends anmelden.' },
+			{ q: 'Brauche ich meine genaue Geburtszeit?', a: 'Für den Aszendenten und die Häuser ja: Der Aszendent wechselt etwa alle zwei Stunden das Zeichen. Ohne Uhrzeit bekommst du trotzdem jeden Planeten in seinem Zeichen; setz einfach den Haken bei „Ich kenne die Geburtszeit nicht“.' },
+			{ q: 'Welchen Tierkreis und welches Häusersystem verwendet NatalView?', a: 'Den tropischen Tierkreis und Placidus-Häuser, wie die meisten westlichen Astrologen. Unter „Einstellungen“ kannst du auf den siderischen Tierkreis oder ein anderes Häusersystem umstellen, etwa Ganzzeichen, Koch oder Äqual.' },
+			{ q: 'Wie genau ist das Horoskop?', a: 'Die Positionen stammen aus der Swiss Ephemeris, denselben Daten, die professionelle Astrologie-Software nutzt, berechnet für deine genaue Minute und deinen Ort, mit der Zeitzone und Sommerzeit dieses Datums.' },
+			{ q: 'Werden meine Geburtsdaten gespeichert?', a: 'Nein. Dein Horoskop wird in deinem Browser berechnet, und dein Geburtsdatum, deine Geburtszeit, dein Geburtsort und dein Name verlassen ihn nie. Für eine Deutung wird nur das berechnete Horoskop gesendet, und nichts wird aufbewahrt.' }
+		],
+		pair: [
+			{ q: 'Wie funktioniert die Kompatibilität hier?', a: 'Beide Geburtshoroskope werden berechnet und nebeneinandergelegt. Die Aspekte zwischen den Planeten des einen und denen des anderen zeigen, wo es zwischen euch leicht fließt und wo es reibt, so wie Astrologen eine Synastrie lesen.' },
+			{ q: 'Brauchen wir beide die genaue Geburtszeit?', a: 'Sie hilft, ist aber nicht nötig. Ohne Uhrzeit fallen Aszendent und Häuser für diese Person weg, die Planeten werden trotzdem verglichen.' },
+			{ q: 'Ist es kostenlos?', a: 'Ja. Beide Horoskope, die Tabelle der Aspekte zwischen ihnen und die Deutung auf dieser Seite sind kostenlos, ohne Anmeldung.' },
+			{ q: 'Wird etwas gespeichert?', a: 'Nein. Beide Horoskope werden in deinem Browser berechnet, und über keine der beiden Personen wird etwas auf einem Server gespeichert. Für eine Deutung werden nur die berechneten Horoskope gesendet, und nichts wird aufbewahrt.' }
+		],
+		vedic: [
+			{ q: 'Welcher Tierkreis stimmt?', a: 'Beide, für das, was sie messen. Der westliche Tierkreis folgt den Jahreszeiten, der vedische den Sternen. Die westliche Astrologie liest den ersten, Jyotish hat schon immer den zweiten gelesen.' },
+			{ q: 'Brauche ich meine Geburtszeit?', a: 'Für den Aszendenten ja: Er wechselt etwa alle zwei Stunden. Die Sonne braucht sie nicht, und der Mond nur selten, an einem Tag, an dem er das Zeichen wechselt. Ohne Uhrzeit werden die Häuser vom Zeichen des Mondes aus gezählt (Chandra Lagna).' },
+			{ q: 'Warum wandert meine Sonne, aber nicht mein Aszendent?', a: 'Jeder Punkt wandert nur, wenn er in den ersten 24° seines westlichen Zeichens steht. Deine Punkte stehen auf unterschiedlichen Graden, deshalb können sie unterschiedlich landen.' },
+			{ q: 'Wird etwas gespeichert?', a: 'Nein. Dein Horoskop wird in deinem Browser berechnet, und deine Geburtsdaten verlassen ihn nie. Für eine Deutung wird nur das berechnete Horoskop gesendet, und nichts wird aufbewahrt.' },
+			{ q: 'Welches Ayanamsa und welche Häuser verwendet es?', a: 'Das Lahiri-Ayanamsa, das in Indien am häufigsten verwendet wird, und Ganzzeichen-Häuser wie im klassischen Jyotish.' },
+			{ q: 'Was sind die Perioden (Dashas)?', a: 'Das Vimshottari-Dasha-System teilt ein Leben in Perioden, die jeweils von einem Planeten regiert werden. Die Seite zeigt die Periode, in der du gerade bist, ihre Unterperiode und wann diese Unterperiode endet.' }
+		]
 	}
 };
 

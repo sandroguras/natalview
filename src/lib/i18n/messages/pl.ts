@@ -280,6 +280,11 @@ const pl: Messages = {
 	},
 	aspects: { conjunction: 'koniunkcja', sextile: 'sekstyl', square: 'kwadratura', trine: 'trygon', opposition: 'opozycja' },
 	pair: {
+		/** Title and description of the page opened on Compatibility (/compatibility/), for search and link previews. */
+		head: {
+			title: 'Zgodność według daty urodzenia: darmowa synastria dla dwojga | NatalView',
+			description: 'Porównaj dwa horoskopy urodzeniowe za darmo i bez rejestracji: oba koła obok siebie, aspekty między wami i odczyt napisany od razu na stronie.'
+		},
 		add: 'Zgodność: dodaj drugą osobę',
 		firstPerson: 'Pierwsza osoba',
 		secondTitle: 'Druga osoba',
@@ -485,6 +490,73 @@ const pl: Messages = {
 		readingToday: 'dla twojego nieba dziś',
 		readingOn: (date: string) => `dla twojego nieba ${date}`,
 		viewTitle: (date: string) => `Twoje niebo · ${date}`
+	},
+	/** "Questions people ask" at the bottom of each chart page, also given to search engines as FAQ markup. */
+	faq: {
+		title: 'Częste pytania',
+		/**
+		 * The short explainer beside the questions: a heading (the *starred* words in gold), two paragraphs (the
+		 * **starred** words stand out) and three facts. A fact's value is a number or a symbol.
+		 */
+		intro: {
+			natal: {
+				title: 'Co *pokazuje* twój horoskop',
+				body: [
+					'Horoskop urodzeniowy to niebo w minucie i miejscu twoich narodzin: gdzie stały **Słońce, Księżyc i planety** wśród dwunastu znaków i w którym z **dwunastu domów**, czyli obszarów życia, leży każda z nich.',
+					'**Ascendent** to znak, który wschodził na wschodnim horyzoncie w tej minucie. Zmienia się mniej więcej co dwie godziny, dlatego godzina urodzenia jest tak ważna. Linie wewnątrz koła to **aspekty**, czyli kąty między planetami, które pokazują, jak planety ze sobą współpracują.'
+				],
+				facts: [
+					{ value: '12', label: 'znaków zodiaku' },
+					{ value: '12', label: 'domów, po jednym na każdy obszar życia' },
+					{ value: '~2', label: 'godziny trwa jeden ascendent' }
+				]
+			},
+			pair: {
+				title: 'Jak działa *synastria*',
+				body: [
+					'Synastria kładzie dwa horoskopy urodzeniowe obok siebie. Liczy się to, jak **planety jednej osoby** spotykają się z **planetami drugiej**: kąty między nimi, zwane aspektami.',
+					'Trygony i sekstyle pokazują, gdzie wszystko **płynie łatwo**, kwadratury i opozycje, gdzie się **ścieracie i rośniecie**, a koniunkcje, gdzie się **łączycie**. Odczyt patrzy na nie pod kątem miłości, przyjaźni albo wspólnej pracy.'
+				],
+				facts: [
+					{ value: '5', label: 'rodzajów aspektów między horoskopami' },
+					{ value: '3', label: 'tematy odczytu: miłość, przyjaźń, praca' },
+					{ value: '0', label: 'danych o was zapisanych na serwerze' }
+				]
+			},
+			vedic: {
+				title: 'Dlaczego znaki się *przesuwają*',
+				body: [
+					'Zodiak zachodni zaczyna się tam, gdzie Słońce stoi w równonoc wiosenną. Ten punkt powoli przesuwa się wstecz względem gwiazd, o mniej więcej **jeden stopień na 72 lata**. Zodiak wedyjski pozostaje związany z gwiazdami, więc po dwóch tysiącach lat oba dzieli około **24°**.',
+					'Dlatego planeta w **pierwszych 24° znaku zachodniego** trafia w horoskopie wedyjskim do poprzedniego znaku. Planeta dalej w znaku zostaje na miejscu. Właśnie dlatego niektóre twoje znaki się przesuwają, a inne nie, i dlatego zawsze tylko o jeden znak wstecz.'
+				],
+				facts: [
+					{ value: '24°', label: 'między zodiakami dziś' },
+					{ value: '1°', label: 'więcej co 72 lata' },
+					{ value: '~80%', label: 'znaków Słońca cofa się o jeden' }
+				]
+			}
+		},
+		natal: [
+			{ q: 'Czy NatalView jest darmowy?', a: 'Tak. Horoskop, pełna tabela położeń i odczyt na tej stronie są darmowe i nie trzeba się nigdzie rejestrować.' },
+			{ q: 'Czy potrzebuję dokładnej godziny urodzenia?', a: 'Do ascendentu i domów tak: ascendent zmienia się mniej więcej co dwie godziny. Bez godziny nadal zobaczysz każdą planetę w jej znaku; wystarczy zaznaczyć „Nie znam godziny urodzenia”.' },
+			{ q: 'Jaki zodiak i system domów są tu używane?', a: 'Zodiak tropikalny i domy Placidusa, jak u większości astrologów zachodnich. W „Ustawieniach” możesz przełączyć się na zodiak syderyczny albo inny system domów, np. całe znaki, Koch lub domy równe.' },
+			{ q: 'Jak dokładny jest horoskop?', a: 'Położenia pochodzą ze Swiss Ephemeris, tych samych danych, z których korzysta profesjonalne oprogramowanie astrologiczne, dla twojej dokładnej minuty i miejsca, ze strefą czasową i czasem letnim obowiązującymi tego dnia.' },
+			{ q: 'Czy moje dane urodzenia są zapisywane?', a: 'Nie. Horoskop jest obliczany w twojej przeglądarce, a data, godzina, miejsce urodzenia i imię nigdy jej nie opuszczają. Do odczytu wysyłany jest tylko obliczony horoskop i nic nie zostaje zapisane.' }
+		],
+		pair: [
+			{ q: 'Jak działa tutaj zgodność?', a: 'Oba horoskopy urodzeniowe są obliczane i kładzione obok siebie. Aspekty między planetami jednej osoby a planetami drugiej pokazują, gdzie dogadujecie się bez trudu, a gdzie się ścieracie: tak astrologowie czytają synastrię.' },
+			{ q: 'Czy potrzebne są dokładne godziny urodzenia obu osób?', a: 'Przydają się, ale nie są konieczne. Jeśli godzina jest nieznana, ascendent i domy tej osoby są pomijane, a planety i tak są porównywane.' },
+			{ q: 'Czy to za darmo?', a: 'Tak. Oba horoskopy, tabela aspektów między nimi i odczyt na tej stronie są darmowe, bez rejestracji.' },
+			{ q: 'Czy coś jest zapisywane?', a: 'Nie. Oba horoskopy są obliczane w twojej przeglądarce i nic o żadnej z tych osób nie jest zapisywane na serwerze. Do odczytu wysyłane są tylko obliczone horoskopy i nic nie zostaje zapisane.' }
+		],
+		vedic: [
+			{ q: 'Który jest właściwy?', a: 'Oba, każdy w tym, co mierzy. Zodiak zachodni podąża za porami roku, wedyjski za gwiazdami. Astrologia zachodnia czyta pierwszy, a Jyotish od zawsze czyta drugi.' },
+			{ q: 'Czy potrzebuję godziny urodzenia?', a: 'Do ascendentu tak: zmienia się mniej więcej co dwie godziny. Słońce jej nie potrzebuje, a Księżyc tylko rzadko, w dniu, w którym zmienia znak. Bez godziny domy liczy się od znaku Księżyca (Chandra lagna).' },
+			{ q: 'Dlaczego moje Słońce się przesuwa, a ascendent nie?', a: 'Każdy punkt przesuwa się tylko wtedy, gdy leży w pierwszych 24° swojego znaku zachodniego. Twoje punkty leżą na różnych stopniach, więc mogą trafić w różne miejsca.' },
+			{ q: 'Czy coś jest zapisywane?', a: 'Nie. Horoskop jest obliczany w twojej przeglądarce, a dane urodzenia nigdy jej nie opuszczają. Do odczytu wysyłany jest tylko obliczony horoskop i nic nie zostaje zapisane.' },
+			{ q: 'Jaka ajanamsa i jakie domy są tu używane?', a: 'Ajanamsa Lahiri, najczęściej używana w Indiach, i domy całych znaków, jak w klasycznym Jyotish.' },
+			{ q: 'Czym są okresy (dasze)?', a: 'System dasz Vimshottari dzieli życie na okresy, a każdym rządzi jedna planeta. Strona pokazuje twój obecny okres, jego podokres i to, kiedy ten podokres się kończy.' }
+		]
 	}
 };
 

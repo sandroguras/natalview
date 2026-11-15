@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import en from './messages/en';
-import { headFor } from './head';
+import { headFor, sitePageOf } from './head';
 
 describe('headFor', () => {
 	it('gives the page title and description in its language', () => {
@@ -45,5 +45,25 @@ describe('headFor the Vedic page', () => {
 		expect(h.alternates).toContainEqual({ hreflang: 'en', href: 'https://natalview.com/vedic/' });
 		expect(h.alternates).toContainEqual({ hreflang: 'x-default', href: 'https://natalview.com/vedic/' });
 		expect(headFor('en', en, 'vedic').canonical).toBe('https://natalview.com/vedic/');
+	});
+});
+
+describe('headFor the compatibility page', () => {
+	it('gives the compatibility title and description, its own address and every language version', () => {
+		const h = headFor('ru', en, 'compatibility');
+		expect(h.title).toBe(en.pair.head.title);
+		expect(h.description).toBe(en.pair.head.description);
+		expect(h.canonical).toBe('https://natalview.com/ru/compatibility/');
+		expect(h.alternates).toContainEqual({ hreflang: 'x-default', href: 'https://natalview.com/compatibility/' });
+		expect(h.alternates).toContainEqual({ hreflang: 'zh-Hans', href: 'https://natalview.com/zh/compatibility/' });
+	});
+});
+
+describe('sitePageOf', () => {
+	it('names the page of each route', () => {
+		expect(sitePageOf('/[[lang=lang]]')).toBe('home');
+		expect(sitePageOf('/[[lang=lang]]/compatibility')).toBe('compatibility');
+		expect(sitePageOf('/[[lang=lang]]/vedic')).toBe('vedic');
+		expect(sitePageOf(null)).toBe('home');
 	});
 });

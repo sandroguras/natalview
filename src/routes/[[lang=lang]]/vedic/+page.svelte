@@ -21,6 +21,7 @@
 	import type { ShareState } from '$lib/share/link';
 	import { shareFragment } from '$lib/share/short';
 	import Footer from '$lib/ui/Footer.svelte';
+	import LearnSection from '$lib/ui/LearnSection.svelte';
 	import { quickSettleMs, TABLE_BUILD_MS } from '$lib/table/tableModel';
 	import { isPhoneLayout, PHONE_LAYOUT } from '$lib/ui/layout';
 	import SiteHeader from '$lib/ui/SiteHeader.svelte';
@@ -504,6 +505,7 @@
 {/if}
 
 <ReadingView topics={READING_TOPICS} topicName={(t) => msg.topics[t as ReadingTopic]} onpick={pickReading} />
+<LearnSection label={msg.faq.title} intro={msg.faq.intro.vedic} items={msg.faq.vedic} />
 <Footer />
 
 {#if tableWaiting}
@@ -516,7 +518,6 @@
 <style>
 	/* The home page's two columns and plates, copied rather than shared so the home page stays as it is. */
 	.hero { flex: 1 0 auto; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(20rem, 1fr); gap: clamp(1.75rem, 3vw, 3.5rem); align-items: center; width: 100%; max-width: 100rem; min-height: calc(100svh - 4rem); margin: 0 auto; padding: 0.5rem 1.75rem 1.125rem; }
-	:global(body:not(:has(.data))) .hero { min-height: 0; }
 	/* With the navamsa under the birth chart the column is taller than the window: both columns start at the top. */
 	.hero.result { align-items: start; }
 	/* Two columns: the panel stays in view while the chart column (birth chart, then navamsa) scrolls past. */

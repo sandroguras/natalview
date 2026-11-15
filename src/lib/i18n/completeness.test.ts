@@ -25,8 +25,10 @@ const SAME_EVERYWHERE = new Set([
 
 /** Key paths under these may stay the same as English in every language (Sanskrit names and chart abbreviations). */
 const SAME_EVERYWHERE_UNDER = ['vedic.nakshatras', 'vedic.sanskrit', 'vedic.abbr'];
+/** The explainers' facts are numbers or symbols ("12", "24°"), the same in every language. */
+const FACT_VALUE = /^faq\.intro\.\w+\.facts\[\d+\]\.value$/;
 const sameEverywhere = (path: string) =>
-	SAME_EVERYWHERE.has(path) || SAME_EVERYWHERE_UNDER.some((p) => path.startsWith(p + '.') || path.startsWith(p + '['));
+	SAME_EVERYWHERE.has(path) || FACT_VALUE.test(path) || SAME_EVERYWHERE_UNDER.some((p) => path.startsWith(p + '.') || path.startsWith(p + '['));
 
 type Leaf = { path: string; value: string };
 
