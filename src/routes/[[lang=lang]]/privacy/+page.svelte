@@ -100,4 +100,19 @@
 	@media (pointer: coarse) {
 		.langs a { min-width: 2.75rem; min-height: 2.75rem; padding: 0 0.5rem; }
 	}
+	/* Narrow phones: the theme button as its round icon, as in the site's header. Its word ("Тёмная") pushed the row
+	   past the screen's edge at 360 px. */
+	@media (max-width: 24em) {
+		.right :global(.mode span) { display: none; }
+		.right :global(.mode) { box-sizing: border-box; width: 2.75rem; height: 2.75rem; min-height: 2.75rem; padding: 0; justify-content: center; }
+	}
+	/* 320 px: the header's gaps and the logo give up a little, never the 44 px buttons; the title's long word
+	   ("конфиденциальности") gets a size that fits the plate. */
+	@media (max-width: 21em) {
+		.top { gap: 0.5rem; }
+		.right { gap: 0.25rem; }
+		.langs { gap: 0; }
+		.word { font-size: 1.375rem; }
+		h1 { font-size: 1.75rem; }
+	}
 </style>
