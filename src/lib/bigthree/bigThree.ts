@@ -15,7 +15,7 @@ export type BigPointId = 'sun' | 'moon' | 'asc';
 /** Where a point sits in one zodiac: its longitude (local noon without a time), and every sign it is in that day. */
 export interface ZodiacPlace {
 	lon: number;
-	/** One entry when certain; otherwise the noon sign first, then the other one. */
+	/** One entry when certain; otherwise the signs it passes through that day, in order of time. */
 	signs: number[];
 }
 /** Moves one sign back in the Vedic chart, stays in the same sign, or depends on the birth time. */
@@ -48,7 +48,7 @@ function placeIn(id: BigPointId, jd: number, lat: number, lon: number, zodiac: Z
 	const at = lonAt(id, jd, lat, lon, zodiac);
 	if (!day) return { lon: at, signs: [signOf(at)] };
 	// The Sun and Moon only move forward, so the day's start, noon and end catch every sign they pass through.
-	const signs = [...new Set([at, lonAt(id, day.startJd, lat, lon, zodiac), lonAt(id, day.endJd, lat, lon, zodiac)].map(signOf))];
+	const signs = [...new Set([lonAt(id, day.startJd, lat, lon, zodiac), at, lonAt(id, day.endJd, lat, lon, zodiac)].map(signOf))];
 	return { lon: at, signs };
 }
 

@@ -59,6 +59,10 @@ describe('castBigThree', () => {
 		const crossing = days.map((b) => point(b, 'moon')).find((m) => m.western.signs.length === 2);
 		expect(crossing).toBeDefined();
 		expect(crossing!.shift).toBe('depends');
+		// In order of time: the sign it starts the day in, then the next one.
+		expect((crossing!.western.signs[1] - crossing!.western.signs[0] + 12) % 12).toBe(1);
+		// 2 January 2000 in Lisbon: the Vedic Moon starts the day in Libra and ends it in Scorpio.
+		expect(point(ok(form({ date: '2000-01-02', time: null })), 'moon').vedic.signs).toEqual([6, 7]);
 		const b = days.find((d) => point(d, 'moon') === crossing)!;
 		const s = summarize(b);
 		expect(s.depends).toContain('moon');

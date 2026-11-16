@@ -20,8 +20,11 @@
 		chip?: Chip;
 		/** The button's text, when it is not "Cast my chart" or "Show compatibility". */
 		submitLabel?: string;
-		/** 'node': the settings block holds only the node (the Vedic page fixes zodiac and houses itself). */
-		settingsMode?: 'full' | 'node';
+		/**
+		 * 'node': the settings block holds only the node (the Vedic page fixes zodiac and houses itself); 'none': no
+		 * settings block (the Big three page, where none of them changes the result).
+		 */
+		settingsMode?: 'full' | 'node' | 'none';
 		/** Under the heading, before the fields: the saved people to pick from instead of typing. */
 		above?: Snippet;
 	} = $props();
@@ -203,7 +206,7 @@
 	     most people keep the defaults. The closed row says what is set, so nobody has to open it to know. -->
 	{#if second}
 		<p class="fine same">{msg.pair.sameSettings(settingNames(second.settings))}</p>
-	{:else}
+	{:else if settingsMode !== 'none'}
 	<details class="settings">
 		<summary>
 			<span class="s-title">{msg.form.settings}</span>
