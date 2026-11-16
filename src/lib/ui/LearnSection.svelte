@@ -71,7 +71,7 @@
 	summary::-webkit-details-marker { display: none; }
 	/* A gold plus, drawn (the serif "+" was thin and small), that folds into a minus when the answer opens. */
 	summary::after {
-		content: ''; flex: none; width: 1.125rem; height: 1.125rem;
+		content: ''; flex: none; width: 1.125rem; height: 1.125rem; margin-right: 0.5rem;
 		background: linear-gradient(var(--metal), var(--metal)) center / 100% 1.5px no-repeat, linear-gradient(var(--metal), var(--metal)) center / 1.5px 100% no-repeat;
 		transition: background-size 0.2s ease;
 	}
