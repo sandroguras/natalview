@@ -183,7 +183,14 @@ describe('sign-in with an emailed code', () => {
 		expect(sendCode).toHaveBeenCalledTimes(1);
 	});
 
-	it.todo('deleting the user removes their people row');
+	it('deleting the user removes their people row', async () => {
+		const { auth, db, sendCode } = await setup();
+		const code = await askForCode(auth, sendCode);
+		const { user } = await auth.api.signInEmailOTP({ body: { email: EMAIL, otp: code } });
+		await db.insertInto('people').values({ user_id: user.id, data: 'sealed', version: 1, updated_at: new Date() }).execute();
+		await db.deleteFrom('user' as never).where('id' as never, '=', user.id as never).execute();
+		expect(await db.selectFrom('people').selectAll().execute()).toEqual([]);
+	});
 });
 
 describe('getAuth', () => {

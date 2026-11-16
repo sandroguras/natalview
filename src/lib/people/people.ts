@@ -15,7 +15,7 @@ type Storage = Pick<globalThis.Storage, 'getItem' | 'setItem' | 'removeItem'>;
 export const PEOPLE_KEY = 'natalview-people';
 const VERSION = 1;
 
-const isPerson = (p: unknown): p is Person => {
+export const isPerson = (p: unknown): p is Person => {
 	const x = p as Person;
 	return !!x && typeof x.id === 'string' && typeof x.name === 'string' && typeof x.form?.date === 'string' && !!x.form.settings && !!x.form.place && typeof x.signs?.sun === 'number';
 };

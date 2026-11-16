@@ -1,5 +1,6 @@
 import { dev } from '$app/environment';
 import { env } from '$env/dynamic/private';
+import { mkdir } from 'node:fs/promises';
 import { Kysely, PostgresDialect } from 'kysely';
 import { DbNotConfiguredError } from '../notConfigured';
 import { migrate } from './migrate';
@@ -19,6 +20,7 @@ async function open(): Promise<Kysely<Database>> {
 	} else if (dev) {
 		// Loaded only here so the production function bundle never contains PGlite.
 		const [{ PGlite }, { PGliteDialect }] = await Promise.all([import('@electric-sql/pglite'), import('kysely')]);
+		await mkdir('.cache', { recursive: true });
 		db = new Kysely<Database>({ dialect: new PGliteDialect({ pglite: new PGlite('.cache/pglite') }) });
 	} else {
 		throw new DbNotConfiguredError();
