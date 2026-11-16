@@ -9,7 +9,12 @@
 	 * The People sheet: from the bottom on a phone, a panel on the right on a computer. Layout B opens it from the
 	 * header; every layout opens it from Edit. Tapping a person opens their chart; "New chart" an empty form.
 	 */
-	let { onopen, onnew }: { onopen: (p: Person) => void; onnew: () => void } = $props();
+	let { onopen, onnew, signsOf }: {
+		onopen: (p: Person) => void;
+		onnew: () => void;
+		/** The three signs to show per person instead of the stored Western ones (the Vedic page's). */
+		signsOf?: (p: Person) => Person['signs'] | null;
+	} = $props();
 	const m = $derived(i18n.m.people);
 	let closeBtn = $state<HTMLButtonElement | null>(null);
 	let sheetEl = $state<HTMLElement | null>(null);
@@ -79,7 +84,7 @@
 			<button type="button" class="x" bind:this={closeBtn} onclick={() => people.closeSheet()} aria-label={m.close}>×</button>
 		</div>
 		<div class="body">
-			<PeopleList edit={people.sheet.edit} onopen={(p) => { people.closeSheet(); onopen(p); }} />
+			<PeopleList edit={people.sheet.edit} {signsOf} onopen={(p) => { people.closeSheet(); onopen(p); }} />
 			{#if !people.sheet.edit}
 				<button type="button" class="new" onclick={() => { people.closeSheet(); onnew(); }}>+ {m.newChart}</button>
 			{/if}

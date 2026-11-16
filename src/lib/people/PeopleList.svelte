@@ -10,7 +10,12 @@
 	 * Everyone saved, as rows; in edit mode each row gets Rename, This is me and Forget, and the list ends with
 	 * "Forget everyone". Used by the People sheet (layout B, and Edit everywhere) and the Welcome back list (C).
 	 */
-	let { edit, onopen }: { edit: boolean; onopen: (p: Person) => void } = $props();
+	let { edit, onopen, signsOf }: {
+		edit: boolean;
+		onopen: (p: Person) => void;
+		/** The three signs to show for a person instead of the stored Western ones (the Vedic page's). */
+		signsOf?: (p: Person) => Person['signs'] | null;
+	} = $props();
 	const m = $derived(i18n.m.people);
 	let renaming = $state<string | null>(null);
 	let draft = $state('');
@@ -64,7 +69,7 @@
 					<button type="button" onclick={finishRename}>{m.saveButton}</button>
 				</div>
 			{:else}
-				<PersonRow person={p} onopen={() => onopen(p)} />
+				<PersonRow person={p} onopen={() => onopen(p)} signs={signsOf ? signsOf(p) : undefined} />
 			{/if}
 			{#if edit && renaming !== p.id}
 				<div class="acts">

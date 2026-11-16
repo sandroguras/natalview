@@ -10,8 +10,8 @@
 	/** The bar over every page: the logo, the tagline, the language and the theme. `page` keeps a language switch on it. */
 	let { page = 'home' }: { page?: SitePage } = $props();
 	const msg = $derived(i18n.m);
-	/** My people: the button that opens the list, on the home screen (either tab) once someone is saved. */
-	const peopleButton = $derived(page !== 'vedic' && people.list.length > 0);
+	/** My people: the button that opens the list, on the home screen (either tab) and the Vedic page once someone is saved. */
+	const peopleButton = $derived(people.list.length > 0);
 </script>
 
 <!-- The logo in both themes: the page shows the one that matches (gold on night, rust on paper). -->
@@ -57,10 +57,13 @@
 		.right { gap: 0.5rem; }
 		/* Phones: the icon and the count; the word doesn't fit beside the language and the theme. */
 		.people .word { display: none; }
-		.people { padding: 0 0.5rem; gap: 0.25rem; }
+		.people { padding: 0 0.75rem; gap: 0.3125rem; }
+		/* The three buttons on one line, one height (44 px touch targets): the People pill was 36 px beside 44 px ones. */
+		.people, .right :global(.trigger), .right :global(.mode) { box-sizing: border-box; height: 2.75rem; min-height: 2.75rem; }
 		/* With the People button there, the theme switch keeps only its icon (its label stays for screen readers). */
 		.crowded :global(.mode span) { display: none; }
-		.crowded :global(.mode) { padding: 0 0.625rem; }
+		/* Icon only: a round button, as wide as it is tall. */
+		.crowded :global(.mode) { width: 2.75rem; padding: 0; justify-content: center; }
 		.logo { height: 2.75rem; }
 	}
 	/* Narrow phones (and Japanese "日本語" at 360px): with the People button there too, the logo gives up some width. */
@@ -70,6 +73,9 @@
 	}
 	@media (max-width: 21em) {
 		.top:has(.crowded) .logo { height: 1.875rem; }
+		/* 320 px: the pills keep their 44 px height and give up some padding, so the row stays inside the margin. */
+		.crowded .people { padding: 0 0.5rem; }
+		.crowded :global(.trigger) { padding: 0 0.5rem; }
 	}
 	/* Phones: when iOS Safari draws the page up under the status bar, the header must clear the Dynamic
 	   Island, and only then. The safe-area inset is that status bar's height (0 when the page starts below it;

@@ -7,7 +7,7 @@
 	import { LOCALES, LOCALE_INFO, STORAGE_KEY, pagePath, type Locale, type SitePage } from '$lib/i18n/locales';
 	import { i18n } from '$lib/i18n/locale.svelte';
 	import { carryHash, switchHref } from '$lib/i18n/switch';
-	import { saveDraft, saveHomeDraft } from '$lib/form/draft';
+	import { markOwnLink, saveDraft, saveHomeDraft } from '$lib/form/draft';
 	import { onScreen } from '$lib/share/current.svelte';
 	import { fadeOutThen } from './pageFade';
 
@@ -44,6 +44,8 @@
 		// Take along what is on screen: a chart (its "#…", also for one cast from the form), or the form being
 		// filled in (handed over through sessionStorage; an old "#…" would otherwise reopen the shared chart).
 		let hash = carryHash(location.hash, onScreen.fragment);
+		// A chart the visitor cast here has no "#" of its own: the next page shows it as theirs, not as shared.
+		if (!location.hash && hash) markOwnLink(hash);
 		if (onScreen.mode === 'form') {
 			if (onScreen.form) saveDraft($state.snapshot(onScreen.form), sessionStorage);
 			if (onScreen.home) saveHomeDraft($state.snapshot(onScreen.home), sessionStorage);

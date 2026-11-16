@@ -21,6 +21,10 @@
 	import type { ShareState } from '$lib/share/link';
 	import { shareFragment } from '$lib/share/short';
 	import Footer from '$lib/ui/Footer.svelte';
+	import PeopleSheet from '$lib/people/PeopleSheet.svelte';
+	import type { Person } from '$lib/people/people';
+	import { people } from '$lib/people/store.svelte';
+	import { vedicSigns } from '$lib/people/vedicSigns';
 	import LearnSection from '$lib/ui/LearnSection.svelte';
 	import { quickSettleMs, TABLE_BUILD_MS } from '$lib/table/tableModel';
 	import { isPhoneLayout, PHONE_LAYOUT } from '$lib/ui/layout';
@@ -151,7 +155,8 @@
 		mq.addEventListener('change', onLayout);
 		style = readStyle(styleStorage());
 		nowJd = jdNow();
-		initEphemeris().catch(() => (engineError = msg.errors.engine));
+		people.load();
+		initEphemeris().then(() => (engineReady = true), () => (engineError = msg.errors.engine));
 		if (readVedicHash(location.hash)) void openShared();
 		else takeFormDraft();
 		window.addEventListener('hashchange', onHash);
@@ -376,6 +381,26 @@
 		showResult = false;
 	}
 
+	// My people, as on the home page: the list shows each person's Vedic Sun, Moon and Lagna here (worked out once the
+	// ephemeris is in; until then the row leaves them out rather than show the Western ones).
+	let engineReady = $state(false);
+	const vedicBig3 = $derived(engineReady ? new Map(people.list.map((p) => [p.id, vedicSigns(p.form)])) : null);
+	const signsOf = (p: Person) => vedicBig3?.get(p.id) ?? null;
+	/** A saved person's Vedic chart, built as the visitor's own. */
+	function openPerson(p: Person) {
+		seq++;
+		if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
+		form = JSON.parse(JSON.stringify(p.form));
+		track('person_open', { mode: 'vedic' });
+		void cast();
+	}
+	/** "New chart" from the people sheet: the empty form. */
+	function newChart() {
+		if (showResult || shared) return startOwn();
+		form = blankForm();
+		window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+	}
+
 	/** From a shared chart to a blank form for the visitor's own. */
 	function startOwn() {
 		// A link still loading must not fill the blank form afterwards.
@@ -506,6 +531,8 @@
 
 <ReadingView topics={READING_TOPICS} topicName={(t) => msg.topics[t as ReadingTopic]} onpick={pickReading} />
 <LearnSection label={msg.faq.title} intro={msg.faq.intro.vedic} items={msg.faq.vedic} />
+<PeopleSheet onopen={openPerson} onnew={newChart} {signsOf} />
+
 <Footer />
 
 {#if tableWaiting}

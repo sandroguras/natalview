@@ -69,9 +69,13 @@
 	details { border-bottom: 1px solid var(--line); }
 	summary { list-style: none; min-height: 3.25rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.75rem 0; cursor: pointer; font: 500 0.9375rem/1.35 var(--sans); color: var(--ink); }
 	summary::-webkit-details-marker { display: none; }
-	/* A gold plus that turns into a minus. */
-	summary::after { content: '+'; flex: none; font: 400 1.25rem/1 var(--serif); color: var(--metal); }
-	details[open] summary::after { content: '−'; }
+	/* A gold plus, drawn (the serif "+" was thin and small), that folds into a minus when the answer opens. */
+	summary::after {
+		content: ''; flex: none; width: 1.125rem; height: 1.125rem; margin-right: 0.5rem;
+		background: linear-gradient(var(--metal), var(--metal)) center / 100% 1.5px no-repeat, linear-gradient(var(--metal), var(--metal)) center / 1.5px 100% no-repeat;
+		transition: background-size 0.2s ease;
+	}
+	details[open] summary::after { background-size: 100% 1.5px, 1.5px 0; }
 	summary:hover { color: var(--metal); }
 	summary:focus-visible { outline: 2px solid var(--metal); outline-offset: 2px; }
 	details p { margin: 0 0 1rem; color: var(--dim); font-size: 0.875rem; }

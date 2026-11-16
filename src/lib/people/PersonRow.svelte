@@ -5,15 +5,19 @@
 	import { formatDateText } from '$lib/time/dates';
 	import type { Person } from './people';
 
-	/** A saved person in a list: name, birth details, Sun, Moon and Rising. Tapping it opens their chart. */
-	let { person, onopen }: { person: Person; onopen: () => void } = $props();
+	/**
+	 * A saved person in a list: name, birth details, Sun, Moon and Rising. Tapping it opens their chart. `signs`
+	 * replaces the stored (Western) ones, as the Vedic page does with the Vedic signs; null leaves the three out.
+	 */
+	let { person, onopen, signs: shownSigns }: { person: Person; onopen: () => void; signs?: Person['signs'] | null } = $props();
 	const m = $derived(i18n.m.people);
 	const line = $derived(
 		[formatDateText(person.form.date, LOCALE_INFO[i18n.locale].dateOrder), person.form.time ?? m.timeUnknown, person.form.place?.label.split(',')[0]]
 			.filter(Boolean)
 			.join(' · ')
 	);
-	const signs = $derived([person.signs.sun, person.signs.moon, person.signs.asc]);
+	const big3 = $derived(shownSigns === undefined ? person.signs : shownSigns);
+	const signs = $derived(big3 ? [big3.sun, big3.moon, big3.asc] : []);
 </script>
 
 <button type="button" class="row" onclick={onopen}>
