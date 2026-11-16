@@ -34,7 +34,7 @@ function bigThreeSummary(s: BigThreeSummary & { shared: boolean; signs: Record<B
 		const same = s.stayed.every((id) => s.signs[id] === s.signs[s.stayed[0]]);
 		parts.push(
 			same ? `${Your} ${names(s.stayed)} ${s.stayed.length === 1 ? 'stays' : 'stay'} in ${s.signs[s.stayed[0]]}.`
-				: `${Your} ${s.stayed.map((id, i) => `${i ? `${your} ` : ''}${POINT_NAMES[id]}${i ? '' : ' stays'} in ${s.signs[id]}`).join(' and ')}.`
+				: `${Your} ${andList(s.stayed.map((id, i) => `${i ? `${your} ` : ''}${POINT_NAMES[id]}${i ? '' : ' stays'} in ${s.signs[id]}`))}.`
 		);
 	}
 	if (s.depends.length) parts.push(`${Your} ${names(s.depends)} ${s.depends.length === 1 ? 'depends' : 'depend'} on the birth time.`);

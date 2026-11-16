@@ -2,11 +2,13 @@
 	import { i18n } from '$lib/i18n/locale.svelte';
 	import { pagePath } from '$lib/i18n/locales';
 	import TipLink from './TipLink.svelte';
+	import { warmLink } from './warm';
 	const m = $derived(i18n.m);
 </script>
 
 <footer>
-	<a href={pagePath(i18n.locale, 'big-three')}>{m.footer.bigThree}</a>
+	<!-- A full page load, as between the site's other pages (each one starts fresh); its code is fetched ahead. -->
+	<a href={pagePath(i18n.locale, 'big-three')} data-sveltekit-reload data-warm {@attach warmLink}>{m.footer.bigThree}</a>
 	<a href="https://github.com/sandroguras/natalview" rel="noopener">{m.footer.source}</a>
 	<span>{m.footer.engine}</span>
 	<a href="https://www.geonames.org/" rel="noopener">{m.footer.places}</a>

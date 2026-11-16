@@ -65,7 +65,12 @@
 
 <figure class="sky">
 	<svg viewBox="0 0 440 440" role="img" aria-label={m.label}>
-		<defs><filter id="bt-glow"><feGaussianBlur stdDeviation="3" /></filter></defs>
+		<defs>
+			<filter id="bt-glow"><feGaussianBlur stdDeviation="3" /></filter>
+			<radialGradient id="bt-backdrop"><stop offset="0.86" class="bd" /><stop offset="1" class="bd" stop-opacity="0" /></radialGradient>
+		</defs>
+		<!-- An opaque disc with a soft edge, so planets drifting across the sky pass behind the wheel (as on home). -->
+		<circle cx={C} cy={C} r={R[0] + 26} fill="url(#bt-backdrop)" />
 		<circle cx={C} cy={C} r={R[0]} class="ring" />
 		<circle cx={C} cy={C} r={R[1]} class="ring" />
 		<circle cx={C} cy={C} r={R[2]} class="ring v" />
@@ -97,6 +102,7 @@
 <style>
 	.sky { display: flex; flex-direction: column; align-items: center; gap: 1rem; margin: 0; padding-top: 0.5rem; }
 	svg { width: min(100%, 38rem); height: auto; overflow: visible; }
+	.bd { stop-color: var(--bg); }
 	.ring { fill: none; stroke: var(--line); }
 	.ring.v { stroke: var(--metal2); stroke-opacity: 0.7; }
 	.band { fill: transparent; stroke: var(--line); transition: fill 0.35s; }

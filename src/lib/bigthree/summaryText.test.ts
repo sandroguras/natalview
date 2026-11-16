@@ -21,6 +21,11 @@ describe('English big three summary', () => {
 			'In the Vedic chart your Sun sits one sign earlier. Your Moon stays in Pisces and your rising in Scorpio.'
 		);
 	});
+	it('lists three staying points in different signs with commas', () => {
+		const signs3 = { sun: 'Leo', moon: 'Scorpio', asc: 'Aries' };
+		const s = en.bigThree.summary({ moved: [], stayed: ['sun', 'moon', 'asc'], depends: [], timeKnown: true, shared: false, signs: signs3 });
+		expect(s.detail).toBe('Your Sun stays in Leo, your Moon in Scorpio and your rising in Aries.');
+	});
 	it('speaks of the Sun and Moon without a time', () => {
 		const s = say({ moved: ['sun', 'moon'], timeKnown: false });
 		expect(s.verdict).toBe('Your Sun and Moon *both move.*');

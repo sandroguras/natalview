@@ -505,8 +505,8 @@ const ja: Messages = {
 		},
 		actions: {
 			share: 'ビッグスリーをシェア',
-			natal: '出生チャートをすべて見る',
-			vedic: 'インド占星術のチャート',
+			natal: '出生チャート全体',
+			vedic: 'インド占星術',
 			again: 'ほかの生年月日で試す',
 			own: '自分のを作る',
 			copied: 'リンクをコピーしました'

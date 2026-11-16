@@ -6,9 +6,10 @@
 	import BigThreeResult from '$lib/bigthree/BigThreeResult.svelte';
 	import { castBigThree, summarize, type BigThree } from '$lib/bigthree/bigThree';
 	import DoubleZodiac from '$lib/bigthree/DoubleZodiac.svelte';
-	import { bigWheelTotal } from '$lib/bigthree/wheelGeometry';
+	import { BIG_WHEEL_MS, bigWheelTotal } from '$lib/bigthree/wheelGeometry';
 	import type { ExportMeta } from '$lib/export/aiText';
 	import BirthForm from '$lib/form/BirthForm.svelte';
+	import { takeDraft, takeOwnLink } from '$lib/form/draft';
 	import type { BirthFormValue } from '$lib/form/types';
 	import { i18n } from '$lib/i18n/locale.svelte';
 	import { resolveSharedPlace } from '$lib/places/sharedPlace';
@@ -45,6 +46,13 @@
 		// Loaded now, so the first cast doesn't wait for it.
 		initEphemeris().catch(() => {});
 		if (location.hash) void openLink();
+		else {
+			// The form typed before a language switch comes back here (and isn't left for another page to find).
+			try {
+				const draft = takeDraft(sessionStorage);
+				if (draft) form = draft;
+			} catch {}
+		}
 		const onHash = () => {
 			if (parseShort(location.hash)) void openLink();
 		};
@@ -64,13 +72,17 @@
 		onScreen.home = null;
 	});
 
-	/** The big three in the address, shown finished and as someone else's. */
+	/**
+	 * The big three in the address, shown finished: as someone else's, or as the visitor's own when it came along on a
+	 * language switch (marked by the switcher).
+	 */
 	async function openLink() {
 		const link = parseShort(location.hash);
 		if (!link) {
 			engineError = msg.errors.linkPlace;
 			return;
 		}
+		const own = takeOwnLink();
 		const id = ++seq;
 		const place = await resolveSharedPlace(link.place, i18n.locale);
 		if (id !== seq) return;
@@ -79,11 +91,13 @@
 			return;
 		}
 		form = { date: link.date, time: link.time, place, offsetOverrideMinutes: link.offsetMinutes, settings: { ...DEFAULT_SETTINGS, node: link.settings.node } };
-		track('open_shared', { mode: 'big-three' });
-		await cast(true);
+		if (!own) track('open_shared', { mode: 'big-three' });
+		await cast({ fromLink: !own, still: true });
 	}
 
-	async function cast(fromLink = false) {
+	/** `fromLink`: someone else's big three from the address. `still`: shown finished, without the wheel's build. */
+	async function cast(opts: { fromLink?: boolean; still?: boolean } = {}) {
+		const fromLink = !!opts.fromLink;
 		const id = ++seq;
 		try {
 			await initEphemeris();
@@ -103,16 +117,17 @@
 		// The visitor's own big three leaves no link in the address, so a reload doesn't bring it back as shared.
 		if (!shared && location.hash) history.replaceState(history.state, '', location.pathname + location.search);
 		result = { bigThree: r.bigThree, meta: r.meta, share: r.share };
-		if (!fromLink) track('big_three', { moved: String(summarize(r.bigThree).moved.length) });
+		if (!opts.still) track('big_three', { moved: String(summarize(r.bigThree).moved.length) });
 		// Phones: the result replaces the form at the top of the page.
-		if (isPhoneLayout() && !shared) panelEl?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+		if (isPhoneLayout() && !opts.still) panelEl?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
 		cancelAnimationFrame(raf);
-		if (reduced || shared) {
+		if (reduced || opts.still) {
 			t = Infinity;
 			return;
 		}
 		const total = bigWheelTotal(r.bigThree.points.length);
-		const start = performance.now();
+		// Without a birth time the wheel doesn't turn: the lines start at once instead of after the turn.
+		const start = performance.now() - (r.bigThree.timeKnown ? 0 : BIG_WHEEL_MS.lineStart);
 		const step = (now: number) => {
 			t = now - start;
 			if (t < total) raf = requestAnimationFrame(step);
@@ -132,7 +147,7 @@
 		form = blankForm();
 		t = Infinity;
 		if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
-		panelEl?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+		if (isPhoneLayout()) panelEl?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
 	}
 </script>
 
