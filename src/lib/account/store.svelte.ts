@@ -1,0 +1,192 @@
+import { authClient } from './client';
+import { isEmail, normalizeCode, normalizeEmail } from './input';
+
+export type SignInError = 'email' | 'code' | 'expired' | 'unavailable' | 'network' | 'too-many';
+
+/** Where a Google sign-in parks the page's `#` part (birth data, never sent to a server) and a pending save. */
+const RETURN_KEY = 'natal-signin-return';
+
+/** Blocked site data makes even touching `sessionStorage` throw. */
+function session(): Storage | null {
+	try {
+		return typeof sessionStorage === 'undefined' ? null : sessionStorage;
+	} catch {
+		return null;
+	}
+}
+
+interface AuthError {
+	status?: number;
+	code?: string;
+}
+
+/** The kind of sign-in failure a response (or a thrown fetch error) stands for. */
+function failure(e: AuthError | null | undefined): SignInError {
+	if (!e || !e.status) return 'network';
+	if (e.code === 'INVALID_OTP') return 'code';
+	if (e.code === 'OTP_EXPIRED') return 'expired';
+	if (e.code === 'TOO_MANY_ATTEMPTS' || e.status === 429) return 'too-many';
+	if (e.status === 503) return 'unavailable';
+	if (e.code === 'INVALID_EMAIL') return 'email';
+	return e.status >= 500 ? 'unavailable' : 'code';
+}
+
+/**
+ * The visitor's account in this browser: whether they are signed in, and the sign-in sheet. Having an account is
+ * optional; everything works signed out.
+ */
+class AccountStore {
+	status = $state<'unknown' | 'out' | 'in'>('unknown');
+	email = $state<string | null>(null);
+	sheet = $state<{ open: boolean; step: 'email' | 'code'; email: string; error: SignInError | null }>({ open: false, step: 'email', email: '', error: null });
+	/** Whether "Continue with Google" is set up on the server. */
+	googleAvailable = $state(false);
+	/** A Google sign-in came back with a save waiting: the save form opens for the chart on screen. */
+	resumeSave = $state(false);
+
+	private loading: Promise<void> | null = null;
+	private pendingAfterSignIn: (() => void) | null = null;
+	private listeners = new Set<(status: 'in' | 'out') => void>();
+
+	/** Calls `fn` whenever this browser signs in or out (not for the first read of the session). */
+	onChange(fn: (status: 'in' | 'out') => void) {
+		this.listeners.add(fn);
+	}
+	private set(status: 'in' | 'out', email: string | null) {
+		const changed = this.status !== status;
+		this.status = status;
+		this.email = email;
+		if (changed) for (const fn of this.listeners) fn(status);
+	}
+
+	/** Reads the session once per page, and finishes a Google return. */
+	load(): Promise<void> {
+		return (this.loading ??= this.read());
+	}
+	private async read() {
+		const [s, o] = await Promise.all([
+			authClient.getSession().then(
+				(r) => (r.error ? null : r.data),
+				() => null
+			),
+			fetch('/api/account/options').then(
+				async (r) => (r.ok ? ((await r.json()) as { google?: boolean }) : null),
+				() => null
+			)
+		]);
+		this.googleAvailable = o?.google === true;
+		// The first read sets the state without telling the listeners: the list store loads right after.
+		this.status = s?.user ? 'in' : 'out';
+		this.email = s?.user?.email ?? null;
+		this.finishGoogleReturn();
+	}
+	private finishGoogleReturn() {
+		const store = session();
+		if (!store) return;
+		try {
+			const raw = store.getItem(RETURN_KEY);
+			if (!raw) return;
+			store.removeItem(RETURN_KEY);
+			const parked = JSON.parse(raw) as { hash?: string; save?: boolean };
+			if (typeof parked.hash === 'string' && parked.hash.startsWith('#')) history.replaceState(null, '', location.pathname + parked.hash);
+			if (parked.save && this.status === 'in') this.resumeSave = true;
+		} catch {
+			/* damaged or blocked: carry on without it */
+		}
+	}
+
+	openSignIn(then?: () => void) {
+		this.pendingAfterSignIn = then ?? null;
+		this.sheet = { open: true, step: 'email', email: '', error: null };
+	}
+	closeSignIn() {
+		this.pendingAfterSignIn = null;
+		this.sheet = { ...this.sheet, open: false, error: null };
+	}
+
+	async sendCode(raw: string): Promise<boolean> {
+		const email = normalizeEmail(raw);
+		this.sheet = { ...this.sheet, email, error: null };
+		if (!isEmail(email)) {
+			this.sheet.error = 'email';
+			return false;
+		}
+		try {
+			const r = await authClient.emailOtp.sendVerificationOtp({ email, type: 'sign-in' });
+			if (r.error) {
+				this.sheet.error = failure(r.error);
+				return false;
+			}
+		} catch {
+			this.sheet.error = 'network';
+			return false;
+		}
+		this.sheet.step = 'code';
+		return true;
+	}
+
+	async verify(rawCode: string): Promise<boolean> {
+		this.sheet.error = null;
+		try {
+			const r = await authClient.signIn.emailOtp({ email: this.sheet.email, otp: normalizeCode(rawCode) });
+			if (r.error) {
+				this.sheet.error = failure(r.error);
+				return false;
+			}
+		} catch {
+			this.sheet.error = 'network';
+			return false;
+		}
+		const then = this.pendingAfterSignIn;
+		const email = this.sheet.email;
+		this.pendingAfterSignIn = null;
+		this.sheet = { open: false, step: 'email', email: '', error: null };
+		this.set('in', email);
+		then?.();
+		return true;
+	}
+
+	/** Leaves for Google and comes back to this same page; the `#` part stays in this browser. */
+	async google(): Promise<void> {
+		this.sheet.error = null;
+		const store = session();
+		try {
+			store?.setItem(RETURN_KEY, JSON.stringify({ hash: location.hash, save: this.pendingAfterSignIn !== null }));
+		} catch {
+			/* blocked: the return then lands on the page without the chart */
+		}
+		try {
+			const r = await authClient.signIn.social({ provider: 'google', callbackURL: location.origin + location.pathname });
+			if (r.error) throw r.error;
+		} catch (e) {
+			try {
+				store?.removeItem(RETURN_KEY);
+			} catch {
+				/* nothing to undo */
+			}
+			this.sheet.error = failure(e as AuthError);
+		}
+	}
+
+	async signOut(): Promise<void> {
+		try {
+			await authClient.signOut();
+		} catch {
+			/* signed out here anyway: the cookie is gone or the server is */
+		}
+		this.set('out', null);
+	}
+
+	async deleteAccount(): Promise<'done' | 'sign-in-again' | 'failed'> {
+		try {
+			const r = await authClient.deleteUser();
+			if (r.error) return r.error.code === 'SESSION_EXPIRED' ? 'sign-in-again' : 'failed';
+		} catch {
+			return 'failed';
+		}
+		this.set('out', null);
+		return 'done';
+	}
+}
+
+export const account = new AccountStore();

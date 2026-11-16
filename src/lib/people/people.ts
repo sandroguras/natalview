@@ -84,3 +84,14 @@ export const renamePerson = (people: Person[], id: string, name: string) => peop
 /** Marks one person as the visitor (or unmarks them). */
 export const setMe = (people: Person[], id: string, me: boolean) => people.map((x) => ({ ...x, me: x.id === id ? me : me ? false : x.me }));
 export const forgetPerson = (people: Person[], id: string) => people.filter((x) => x.id !== id);
+
+/** The server's list first, then the people saved only in this browser (a birth the server has is not added twice). */
+export function mergeLocal(server: Person[], local: Person[]): Person[] {
+	let merged = server;
+	for (const { id: _id, ...p } of local) {
+		if (merged.some((x) => sameBirth(x.form, p.form))) continue;
+		// The server's "me" wins: a local "me" only counts when the server has none.
+		merged = addPerson(merged, { ...p, me: p.me && !merged.some((x) => x.me) }).people;
+	}
+	return merged;
+}

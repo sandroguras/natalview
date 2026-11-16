@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { DEFAULT_SETTINGS } from '$lib/astro/types';
 import type { BirthFormValue } from '$lib/form/types';
-import { addPerson, forgetPerson, ordered, PEOPLE_KEY, readPeople, renamePerson, sameBirth, setMe, writePeople, type Person } from './people';
+import { addPerson, forgetPerson, mergeLocal, ordered, PEOPLE_KEY, readPeople, renamePerson, sameBirth, setMe, writePeople, type Person } from './people';
 
 // Made-up births, as everywhere in the tests.
 const lisbon = { id: 2267057, label: 'Lisbon, Portugal', lat: 38.71667, lon: -9.13333, tz: 'Europe/Lisbon' };
@@ -78,5 +78,28 @@ describe('storage', () => {
 	it('reports a refused write', () => {
 		const s = { ...memory(), setItem: () => { throw new Error('quota'); } };
 		expect(writePeople(addPerson([], { name: 'Me', me: true, form: form('1992-06-03', '07:40'), signs }).people, s)).toBe(false);
+	});
+});
+
+describe('mergeLocal', () => {
+	const mk = (id: string, name: string, me: boolean, f: BirthFormValue): Person => ({ id, name, me, form: f, signs });
+	const server = [mk('s1', 'Me', true, form('1992-06-03', '07:40')), mk('s2', 'Anna', false, form('1995-03-21', '14:05', porto))];
+
+	it('keeps the server list first and appends a new birth', () => {
+		const out = mergeLocal(server, [mk('l1', 'Ben', false, form('1990-01-02', '10:00'))]);
+		expect(out.map((p) => p.name)).toEqual(['Me', 'Anna', 'Ben']);
+		expect(out.slice(0, 2)).toEqual(server);
+	});
+	it('drops a local duplicate of the same birth', () => {
+		expect(mergeLocal(server, [mk('l1', 'Another name', false, form('1995-03-21', '14:05', porto))])).toEqual(server);
+	});
+	it('keeps the server me when the local list has one too', () => {
+		const out = mergeLocal(server, [mk('l1', 'Ben', true, form('1990-01-02', '10:00'))]);
+		expect(out.filter((p) => p.me).map((p) => p.name)).toEqual(['Me']);
+		expect(out).toHaveLength(3);
+	});
+	it('takes a local me when the server has none', () => {
+		const out = mergeLocal([server[1]], [mk('l1', 'Ben', true, form('1990-01-02', '10:00'))]);
+		expect(out.find((p) => p.me)?.name).toBe('Ben');
 	});
 });
