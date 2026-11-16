@@ -294,7 +294,7 @@ const de: Messages = {
 		secondTitle: 'Zweite Person',
 		next: 'Weiter: zweite Person',
 		edit: 'Ändern',
-		secondLocal: 'Das Horoskop der zweiten Person wird in deinem Browser berechnet. Nichts wird auf einem Server gespeichert.',
+		secondLocal: 'Das Horoskop der zweiten Person wird in deinem Browser berechnet. Gespeichert nur, wenn du dich anmeldest und es speicherst.',
 		sameSettings: (s: string) => `Dieselben Einstellungen wie beim ersten Horoskop: ${s}`,
 		show: 'Kompatibilität anzeigen',
 		cancel: 'Abbrechen',
@@ -568,7 +568,7 @@ const de: Messages = {
 				facts: [
 					{ value: '5', label: 'Arten von Aspekten zwischen den Horoskopen' },
 					{ value: '3', label: 'Schwerpunkte der Deutung: Liebe, Freundschaft, Arbeit' },
-					{ value: '0', label: 'Daten über euch, auf einem Server gespeichert' }
+					{ value: '0', label: 'Geburtsdaten, die an die KI gehen' }
 				]
 			},
 			vedic: {
@@ -589,19 +589,19 @@ const de: Messages = {
 			{ q: 'Brauche ich meine genaue Geburtszeit?', a: 'Für den Aszendenten und die Häuser ja: Der Aszendent wechselt etwa alle zwei Stunden das Zeichen. Ohne Uhrzeit bekommst du trotzdem jeden Planeten in seinem Zeichen; setz einfach den Haken bei „Ich kenne die Geburtszeit nicht“.' },
 			{ q: 'Welchen Tierkreis und welches Häusersystem verwendet NatalView?', a: 'Den tropischen Tierkreis und Placidus-Häuser, wie die meisten westlichen Astrologen. Unter „Einstellungen“ kannst du auf den siderischen Tierkreis oder ein anderes Häusersystem umstellen, etwa Ganzzeichen, Koch oder Äqual.' },
 			{ q: 'Wie genau ist das Horoskop?', a: 'Die Positionen stammen aus der Swiss Ephemeris, denselben Daten, die professionelle Astrologie-Software nutzt, berechnet für deine genaue Minute und deinen Ort, mit der Zeitzone und Sommerzeit dieses Datums.' },
-			{ q: 'Werden meine Geburtsdaten gespeichert?', a: 'Nein. Dein Horoskop wird in deinem Browser berechnet, und dein Geburtsdatum, deine Geburtszeit, dein Geburtsort und dein Name verlassen ihn nie. Für eine Deutung wird nur das berechnete Horoskop gesendet, und nichts wird aufbewahrt.' }
+			{ q: 'Werden meine Geburtsdaten gespeichert?', a: 'Nur, wenn du sie in „Meine Leute“ speicherst: Dann liegen sie verschlüsselt in deinem Konto. Sonst wird dein Horoskop in deinem Browser berechnet, und dein Geburtsdatum, deine Geburtszeit, dein Geburtsort und dein Name verlassen ihn nie. Für eine Deutung wird nur das berechnete Horoskop gesendet, und nichts wird aufbewahrt.' }
 		],
 		pair: [
 			{ q: 'Wie funktioniert die Kompatibilität hier?', a: 'Beide Geburtshoroskope werden berechnet und nebeneinandergelegt. Die Aspekte zwischen den Planeten des einen und denen des anderen zeigen, wo es zwischen euch leicht fließt und wo es reibt, so wie Astrologen eine Synastrie lesen.' },
 			{ q: 'Brauchen wir beide die genaue Geburtszeit?', a: 'Sie hilft, ist aber nicht nötig. Ohne Uhrzeit fallen Aszendent und Häuser für diese Person weg, die Planeten werden trotzdem verglichen.' },
 			{ q: 'Ist es kostenlos?', a: 'Ja. Beide Horoskope, die Tabelle der Aspekte zwischen ihnen und die Deutung auf dieser Seite sind kostenlos, ohne Anmeldung.' },
-			{ q: 'Wird etwas gespeichert?', a: 'Nein. Beide Horoskope werden in deinem Browser berechnet, und über keine der beiden Personen wird etwas auf einem Server gespeichert. Für eine Deutung werden nur die berechneten Horoskope gesendet, und nichts wird aufbewahrt.' }
+			{ q: 'Wird etwas gespeichert?', a: 'Nur, was du in „Meine Leute“ speicherst, verschlüsselt in deinem Konto. Sonst werden beide Horoskope in deinem Browser berechnet, und über keine der beiden Personen wird etwas auf einem Server gespeichert. Für eine Deutung werden nur die berechneten Horoskope gesendet, und nichts wird aufbewahrt.' }
 		],
 		vedic: [
 			{ q: 'Welcher Tierkreis stimmt?', a: 'Beide, für das, was sie messen. Der westliche Tierkreis folgt den Jahreszeiten, der vedische den Sternen. Die westliche Astrologie liest den ersten, Jyotish hat schon immer den zweiten gelesen.' },
 			{ q: 'Brauche ich meine Geburtszeit?', a: 'Für den Aszendenten ja: Er wechselt etwa alle zwei Stunden. Die Sonne braucht sie nicht, und der Mond nur selten, an einem Tag, an dem er das Zeichen wechselt. Ohne Uhrzeit werden die Häuser vom Zeichen des Mondes aus gezählt (Chandra Lagna).' },
 			{ q: 'Warum wandert meine Sonne, aber nicht mein Aszendent?', a: 'Jeder Punkt wandert nur, wenn er in den ersten 24° seines westlichen Zeichens steht. Deine Punkte stehen auf unterschiedlichen Graden, deshalb können sie unterschiedlich landen.' },
-			{ q: 'Wird etwas gespeichert?', a: 'Nein. Dein Horoskop wird in deinem Browser berechnet, und deine Geburtsdaten verlassen ihn nie. Für eine Deutung wird nur das berechnete Horoskop gesendet, und nichts wird aufbewahrt.' },
+			{ q: 'Wird etwas gespeichert?', a: 'Nur, was du in „Meine Leute“ speicherst, verschlüsselt in deinem Konto. Sonst wird dein Horoskop in deinem Browser berechnet, und deine Geburtsdaten verlassen ihn nie. Für eine Deutung wird nur das berechnete Horoskop gesendet, und nichts wird aufbewahrt.' },
 			{ q: 'Welches Ayanamsa und welche Häuser verwendet es?', a: 'Das Lahiri-Ayanamsa, das in Indien am häufigsten verwendet wird, und Ganzzeichen-Häuser wie im klassischen Jyotish.' },
 			{ q: 'Was sind die Perioden (Dashas)?', a: 'Das Vimshottari-Dasha-System teilt ein Leben in Perioden, die jeweils von einem Planeten regiert werden. Die Seite zeigt die Periode, in der du gerade bist, ihre Unterperiode und wann diese Unterperiode endet.' }
 		]

@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { flushSync } from 'svelte';
+	import { account } from '$lib/account/store.svelte';
 	import { i18n } from '$lib/i18n/locale.svelte';
 	import type { Person } from './people';
 	import PersonRow from './PersonRow.svelte';
@@ -90,7 +91,9 @@
 {#if edit}
 	<!-- A change the browser refused (blocked storage): nothing changed, and this says why. -->
 	{#if people.failed}<p class="failed" role="alert">{m.failed}</p>{/if}
-	<p class="storage">{m.storage}</p>
+	<!-- Where the list is kept: in the account. Signed out (people an earlier version kept in this browser), the
+	     banner over the list says to sign in instead, so this line, which would be untrue there, stays out. -->
+	{#if account.status === 'in'}<p class="storage">{m.storage}</p>{/if}
 	{#if asking === '*'}
 		<div class="all">
 			<span>{m.forgetAllAsk}</span>

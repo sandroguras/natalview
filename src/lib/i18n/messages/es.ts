@@ -291,7 +291,7 @@ const es: Messages = {
 		secondTitle: 'Segunda persona',
 		next: 'Siguiente: segunda persona',
 		edit: 'Editar',
-		secondLocal: 'Su carta se calcula en tu navegador. No se guarda nada en ningún servidor.',
+		secondLocal: 'Su carta se calcula en tu navegador. Solo se guarda si entras y la guardas.',
 		sameSettings: (s: string) => `Los mismos ajustes que la primera carta: ${s}`,
 		show: 'Ver la compatibilidad',
 		cancel: 'Cancelar',
@@ -565,7 +565,7 @@ const es: Messages = {
 				facts: [
 					{ value: '5', label: 'tipos de aspecto entre las cartas' },
 					{ value: '3', label: 'enfoques de lectura: amor, amistad, trabajo' },
-					{ value: '0', label: 'datos de las dos personas guardados en un servidor' }
+					{ value: '0', label: 'datos de nacimiento enviados a la IA' }
 				]
 			},
 			vedic: {
@@ -586,19 +586,19 @@ const es: Messages = {
 			{ q: '¿Necesito mi hora exacta de nacimiento?', a: 'Para el Ascendente y las casas, sí: el Ascendente cambia más o menos cada dos horas. Sin la hora ves de todos modos cada planeta en su signo: basta con marcar “No sé la hora de nacimiento”.' },
 			{ q: '¿Qué zodiaco y qué sistema de casas usa?', a: 'El zodiaco tropical y las casas Placidus, como en la mayor parte de la astrología occidental. En Ajustes puedes cambiar al zodiaco sideral o a otro sistema de casas, como Signos enteros, Koch o Iguales.' },
 			{ q: '¿Qué precisión tiene la carta?', a: 'Las posiciones vienen de Swiss Ephemeris, los mismos datos que usa el software profesional de astrología, para el minuto y el lugar exactos de tu nacimiento, con la zona horaria y el horario de verano de esa fecha.' },
-			{ q: '¿Se guardan mis datos de nacimiento?', a: 'No. Tu carta se calcula en tu navegador, y tu fecha, hora y lugar de nacimiento y tu nombre nunca salen de él. Una lectura envía solo la carta calculada, y no se guarda nada.' }
+			{ q: '¿Se guardan mis datos de nacimiento?', a: 'Solo si los guardas en Mi gente: entonces se conservan cifrados en tu cuenta. Si no, tu carta se calcula en tu navegador, y tu fecha, hora y lugar de nacimiento y tu nombre nunca salen de él. Una lectura envía solo la carta calculada, y no se guarda nada.' }
 		],
 		pair: [
 			{ q: '¿Cómo funciona aquí la compatibilidad?', a: 'Se calculan las dos cartas natales y se colocan una junto a la otra. Los aspectos entre los planetas de una persona y los de la otra muestran dónde todo fluye con facilidad y dónde hay roces, tal como se lee la sinastría en astrología.' },
 			{ q: '¿Hacen falta las dos horas exactas de nacimiento?', a: 'Ayuda, pero no es obligatorio. Sin la hora, el Ascendente y las casas de esa persona quedan fuera, pero los planetas se comparan igualmente.' },
 			{ q: '¿Es gratis?', a: 'Sí. Las dos cartas, la tabla de aspectos entre ellas y la lectura de esta página son gratis, sin registro.' },
-			{ q: '¿Se guarda algo?', a: 'No. Las dos cartas se calculan en tu navegador, y no se guarda nada de ninguna de las dos personas en ningún servidor. Una lectura envía solo las cartas calculadas, y no se guarda nada.' }
+			{ q: '¿Se guarda algo?', a: 'Solo lo que guardes en Mi gente, cifrado en tu cuenta. Si no, las dos cartas se calculan en tu navegador, y no se guarda nada de ninguna de las dos personas en ningún servidor. Una lectura envía solo las cartas calculadas, y no se guarda nada.' }
 		],
 		vedic: [
 			{ q: '¿Cuál de los dos es el correcto?', a: 'Los dos, para lo que miden. El zodiaco occidental sigue las estaciones; el védico, las estrellas. La astrología occidental lee el primero y el Jyotish siempre ha leído el segundo.' },
 			{ q: '¿Necesito mi hora de nacimiento?', a: 'Para el Ascendente, sí: cambia más o menos cada dos horas. El Sol no la necesita, y la Luna solo rara vez, el día en que cambia de signo. Sin la hora, las casas se cuentan desde el signo de la Luna (Chandra lagna).' },
 			{ q: '¿Por qué mi Sol se mueve y mi Ascendente no?', a: 'Cada punto se mueve solo si está en los primeros 24° de su signo occidental. Tus puntos están en grados distintos, así que pueden caer de forma distinta.' },
-			{ q: '¿Se guarda algo?', a: 'No. Tu carta se calcula en tu navegador y tus datos de nacimiento nunca salen de él. Una lectura envía solo la carta calculada, y no se guarda nada.' },
+			{ q: '¿Se guarda algo?', a: 'Solo lo que guardes en Mi gente, cifrado en tu cuenta. Si no, tu carta se calcula en tu navegador y tus datos de nacimiento nunca salen de él. Una lectura envía solo la carta calculada, y no se guarda nada.' },
 			{ q: '¿Qué ayanamsa y qué casas usa?', a: 'La ayanamsa Lahiri, la más usada en la India, y casas de signos enteros, como en el Jyotish clásico.' },
 			{ q: '¿Qué son los periodos (dashas)?', a: 'El sistema de dashas Vimshottari divide la vida en periodos, cada uno regido por un planeta. La página muestra el periodo en el que estás ahora, su subperiodo y cuándo termina ese subperiodo.' }
 		]

@@ -293,7 +293,7 @@ const pl: Messages = {
 		secondTitle: 'Druga osoba',
 		next: 'Dalej: druga osoba',
 		edit: 'Edytuj',
-		secondLocal: 'Horoskop drugiej osoby jest obliczany w twojej przeglądarce. Nic nie jest zapisywane na serwerze.',
+		secondLocal: 'Horoskop drugiej osoby jest obliczany w twojej przeglądarce. Zapisywany tylko, jeśli się zalogujesz i go zapiszesz.',
 		sameSettings: (s: string) => `Te same ustawienia co w pierwszym horoskopie: ${s}`,
 		show: 'Pokaż zgodność',
 		cancel: 'Anuluj',
@@ -567,7 +567,7 @@ const pl: Messages = {
 				facts: [
 					{ value: '5', label: 'rodzajów aspektów między horoskopami' },
 					{ value: '3', label: 'tematy odczytu: miłość, przyjaźń, praca' },
-					{ value: '0', label: 'danych o was zapisanych na serwerze' }
+					{ value: '0', label: 'danych urodzenia wysłanych do AI' }
 				]
 			},
 			vedic: {
@@ -588,19 +588,19 @@ const pl: Messages = {
 			{ q: 'Czy potrzebuję dokładnej godziny urodzenia?', a: 'Do ascendentu i domów tak: ascendent zmienia się mniej więcej co dwie godziny. Bez godziny nadal zobaczysz każdą planetę w jej znaku; wystarczy zaznaczyć „Nie znam godziny urodzenia”.' },
 			{ q: 'Jaki zodiak i system domów są tu używane?', a: 'Zodiak tropikalny i domy Placidusa, jak u większości astrologów zachodnich. W „Ustawieniach” możesz przełączyć się na zodiak syderyczny albo inny system domów, np. całe znaki, Koch lub domy równe.' },
 			{ q: 'Jak dokładny jest horoskop?', a: 'Położenia pochodzą ze Swiss Ephemeris, tych samych danych, z których korzysta profesjonalne oprogramowanie astrologiczne, dla twojej dokładnej minuty i miejsca, ze strefą czasową i czasem letnim obowiązującymi tego dnia.' },
-			{ q: 'Czy moje dane urodzenia są zapisywane?', a: 'Nie. Horoskop jest obliczany w twojej przeglądarce, a data, godzina, miejsce urodzenia i imię nigdy jej nie opuszczają. Do odczytu wysyłany jest tylko obliczony horoskop i nic nie zostaje zapisane.' }
+			{ q: 'Czy moje dane urodzenia są zapisywane?', a: 'Tylko jeśli zapiszesz je w „Moi ludzie”: wtedy są przechowywane na twoim koncie, zaszyfrowane. W przeciwnym razie horoskop jest obliczany w twojej przeglądarce, a data, godzina, miejsce urodzenia i imię nigdy jej nie opuszczają. Do odczytu wysyłany jest tylko obliczony horoskop i nic nie zostaje zapisane.' }
 		],
 		pair: [
 			{ q: 'Jak działa tutaj zgodność?', a: 'Oba horoskopy urodzeniowe są obliczane i kładzione obok siebie. Aspekty między planetami jednej osoby a planetami drugiej pokazują, gdzie dogadujecie się bez trudu, a gdzie się ścieracie: tak astrologowie czytają synastrię.' },
 			{ q: 'Czy potrzebne są dokładne godziny urodzenia obu osób?', a: 'Przydają się, ale nie są konieczne. Jeśli godzina jest nieznana, ascendent i domy tej osoby są pomijane, a planety i tak są porównywane.' },
 			{ q: 'Czy to za darmo?', a: 'Tak. Oba horoskopy, tabela aspektów między nimi i odczyt na tej stronie są darmowe, bez rejestracji.' },
-			{ q: 'Czy coś jest zapisywane?', a: 'Nie. Oba horoskopy są obliczane w twojej przeglądarce i nic o żadnej z tych osób nie jest zapisywane na serwerze. Do odczytu wysyłane są tylko obliczone horoskopy i nic nie zostaje zapisane.' }
+			{ q: 'Czy coś jest zapisywane?', a: 'Tylko to, co zapiszesz w „Moi ludzie”, zaszyfrowane na twoim koncie. W przeciwnym razie oba horoskopy są obliczane w twojej przeglądarce i nic o żadnej z tych osób nie jest zapisywane na serwerze. Do odczytu wysyłane są tylko obliczone horoskopy i nic nie zostaje zapisane.' }
 		],
 		vedic: [
 			{ q: 'Który jest właściwy?', a: 'Oba, każdy w tym, co mierzy. Zodiak zachodni podąża za porami roku, wedyjski za gwiazdami. Astrologia zachodnia czyta pierwszy, a Jyotish od zawsze czyta drugi.' },
 			{ q: 'Czy potrzebuję godziny urodzenia?', a: 'Do ascendentu tak: zmienia się mniej więcej co dwie godziny. Słońce jej nie potrzebuje, a Księżyc tylko rzadko, w dniu, w którym zmienia znak. Bez godziny domy liczy się od znaku Księżyca (Chandra lagna).' },
 			{ q: 'Dlaczego moje Słońce się przesuwa, a ascendent nie?', a: 'Każdy punkt przesuwa się tylko wtedy, gdy leży w pierwszych 24° swojego znaku zachodniego. Twoje punkty leżą na różnych stopniach, więc mogą trafić w różne miejsca.' },
-			{ q: 'Czy coś jest zapisywane?', a: 'Nie. Horoskop jest obliczany w twojej przeglądarce, a dane urodzenia nigdy jej nie opuszczają. Do odczytu wysyłany jest tylko obliczony horoskop i nic nie zostaje zapisane.' },
+			{ q: 'Czy coś jest zapisywane?', a: 'Tylko to, co zapiszesz w „Moi ludzie”, zaszyfrowane na twoim koncie. W przeciwnym razie horoskop jest obliczany w twojej przeglądarce, a dane urodzenia nigdy jej nie opuszczają. Do odczytu wysyłany jest tylko obliczony horoskop i nic nie zostaje zapisane.' },
 			{ q: 'Jaka ajanamsa i jakie domy są tu używane?', a: 'Ajanamsa Lahiri, najczęściej używana w Indiach, i domy całych znaków, jak w klasycznym Jyotish.' },
 			{ q: 'Czym są okresy (dasze)?', a: 'System dasz Vimshottari dzieli życie na okresy, a każdym rządzi jedna planeta. Strona pokazuje twój obecny okres, jego podokres i to, kiedy ten podokres się kończy.' }
 		]

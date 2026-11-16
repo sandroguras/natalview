@@ -291,7 +291,7 @@ const en = {
 		secondTitle: 'Second person',
 		next: 'Next: second person',
 		edit: 'Edit',
-		secondLocal: 'Their chart is calculated in your browser. Nothing is stored on a server.',
+		secondLocal: 'Their chart is calculated in your browser. Kept only if you sign in and save it.',
 		sameSettings: (s: string) => `Same settings as the first chart: ${s}`,
 		show: 'Show compatibility',
 		cancel: 'Cancel',
@@ -604,7 +604,7 @@ const en = {
 				facts: [
 					{ value: '5', label: 'kinds of aspect between the charts' },
 					{ value: '3', label: 'reading focuses: love, friendship, work' },
-					{ value: '0', label: 'things kept on a server about either of you' }
+					{ value: '0', label: 'birth details sent to the AI' }
 				]
 			},
 			vedic: {
@@ -621,23 +621,23 @@ const en = {
 			}
 		},
 		natal: [
-			{ q: 'Is NatalView free?', a: 'Yes. The chart, the full table of positions and the reading on this page are free, and there is nothing to sign up for.' },
+			{ q: 'Is NatalView free?', a: 'Yes. The chart, the full table of positions and the reading on this page are free, and none of it needs an account.' },
 			{ q: 'Do I need my exact birth time?', a: 'For the rising sign and the houses, yes: the rising sign changes about every two hours. Without a time you still get every planet in its sign; just tick the box for an unknown birth time.' },
 			{ q: 'Which zodiac and house system does it use?', a: 'The tropical zodiac and Placidus houses, as most Western astrologers use. Under Settings you can switch to the sidereal zodiac or to another house system, such as Whole Sign, Koch or Equal.' },
 			{ q: 'How accurate is the chart?', a: 'Positions come from the Swiss Ephemeris, the same data professional astrology software uses, for your exact minute and place, with the time zone and daylight saving of that date.' },
-			{ q: 'Is my birth data stored?', a: 'No. Your chart is calculated in your browser, and your birth date, time, place and name never leave it. A reading sends only the computed chart, and nothing is kept.' }
+			{ q: 'Is my birth data stored?', a: 'Only if you save it to My people: then it’s kept in your account, encrypted. Otherwise your chart is calculated in your browser, and your birth date, time, place and name never leave it. A reading sends only the computed chart, and nothing is kept.' }
 		],
 		pair: [
 			{ q: 'How does compatibility work here?', a: 'Both birth charts are calculated and laid side by side. The aspects between one person’s planets and the other’s show where you flow easily and where you rub, the way astrologers read synastry.' },
 			{ q: 'Do we both need exact birth times?', a: 'It helps but is not required. Without a time the rising sign and houses are left out for that person, while the planets still compare.' },
 			{ q: 'Is it free?', a: 'Yes. Both charts, the table of aspects between them and the reading on this page are free, with no signup.' },
-			{ q: 'Is anything stored?', a: 'No. Both charts are calculated in your browser, and nothing about either person is saved on a server. A reading sends only the computed charts, and nothing is kept.' }
+			{ q: 'Is anything stored?', a: 'Only what you save to My people, encrypted in your account. Otherwise both charts are calculated in your browser, and nothing about either person is saved on a server. A reading sends only the computed charts, and nothing is kept.' }
 		],
 		vedic: [
 			{ q: 'Which one is right?', a: 'Both, for what they measure. The Western zodiac follows the seasons, the Vedic one follows the stars. Western astrology reads the first, Jyotish has always read the second.' },
 			{ q: 'Do I need my birth time?', a: 'For the rising sign, yes: it changes about every two hours. The Sun doesn’t need it, and the Moon only rarely does, on a day it changes sign. Without a time, the houses are counted from the Moon’s sign (Chandra lagna).' },
 			{ q: 'Why does my Sun move but not my rising?', a: 'Each point moves only if it sits in the first 24° of its Western sign. Your points sit at different degrees, so they can land differently.' },
-			{ q: 'Is anything stored?', a: 'No. Your chart is calculated in your browser and your birth details never leave it. A reading sends only the computed chart, and nothing is kept.' },
+			{ q: 'Is anything stored?', a: 'Only what you save to My people, encrypted in your account. Otherwise your chart is calculated in your browser and your birth details never leave it. A reading sends only the computed chart, and nothing is kept.' },
 			{ q: 'Which ayanamsa and houses does it use?', a: 'The Lahiri ayanamsa, the one most used in India, and whole-sign houses, as in classical Jyotish.' },
 			{ q: 'What are the periods (dashas)?', a: 'The Vimshottari dasha system divides a life into periods, each ruled by a planet. The page shows the period you are in now, its sub-period and when that sub-period ends.' }
 		]
