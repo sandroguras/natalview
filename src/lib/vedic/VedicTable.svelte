@@ -3,14 +3,13 @@
 	import { SIGN_GLYPHS, elementOf } from '$lib/astro/glyphs';
 	import { i18n } from '$lib/i18n/locale.svelte';
 	import { LOCALE_INFO } from '$lib/i18n/locales';
-	import { loadMeanings, type MeaningTexts } from '$lib/content/meanings';
 	import { TABLE_BUILD_MS, quickCssScale, quickRowWindow, rowPhase, type QuickPace } from '$lib/table/tableModel';
 	import TipBubble from '$lib/table/TipBubble.svelte';
 	import { toggleTipAt, type Tip } from '$lib/table/tip';
 	import { easeOut, progress } from '$lib/wheel/timeline';
 	import { GRAHA_GLYPHS } from './glyphs';
 	import { eitherOf } from './names';
-	import { vedicTipTexts } from './tips';
+	import { loadVedicTexts, vedicTipTexts, type VedicTexts } from './tips';
 	import type { VedicChart, VedicPoint } from './types';
 
 	/**
@@ -46,22 +45,25 @@
 	const glyph = (p: VedicPoint) => (p.id === 'lagna' ? m.vedic.abbr.lagna : GRAHA_GLYPHS[p.id]);
 	const pada = (p: VedicPoint) => (p.nakshatras.length === 1 && p.pada !== null ? m.vedic.table.pada(p.pada) : null);
 
-	// The home table's tooltips on the names: the sign's text, and the house's under it. House texts come in their
-	// own file, fetched once the table is on screen.
-	let meanings = $state<MeaningTexts | null>(null);
+	// Tooltips on the names: the sign's text (with a line when the planet is strong or weak there), and the house's
+	// under it. The Vedic table has its own texts, fetched once the table is on screen.
+	let vedicTexts = $state<VedicTexts | null>(null);
 	$effect(() => {
 		const locale = i18n.locale;
-		loadMeanings(locale).then((x) => {
-			if (i18n.locale === locale) meanings = x;
+		loadVedicTexts(locale).then((x) => {
+			if (i18n.locale === locale) vedicTexts = x;
 		});
 	});
 	let tip = $state<Tip | null>(null);
-	const tipTexts = (p: VedicPoint) => vedicTipTexts(i18n.texts, meanings, p);
+	/** Counted from the Moon (no birth time), the Moon is always in the 1st: its house text would say nothing. */
+	const fromMoon = $derived(chart.houseBase === 'moon');
+	const tipTexts = (p: VedicPoint) => (vedicTexts ? vedicTipTexts(vedicTexts, p, fromMoon && p.id === 'moon') : null);
 
 	function showTip(e: MouseEvent, p: VedicPoint, texts: { sign: string | null; house: string | null }) {
 		const title = m.table.inSign(names(p).name, sign(p));
 		const house = texts.house && p.house !== null ? [{ title: m.table.house(p.house), text: texts.house }] : undefined;
-		tip = toggleTipAt(tip, { id: p.id, title, text: texts.sign, subs: house }, e);
+		const note = house && fromMoon ? m.vedic.unknown.chandra : undefined;
+		tip = toggleTipAt(tip, { id: p.id, title, text: texts.sign, subs: house, note }, e);
 	}
 </script>
 
