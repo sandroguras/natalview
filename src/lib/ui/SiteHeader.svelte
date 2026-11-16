@@ -41,8 +41,10 @@
 
 <style>
 	.top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%; max-width: 100rem; margin: 0 auto; padding: 1.375rem 1.75rem 0; }
-	.word { display: flex; align-items: center; flex-shrink: 0; }
-	.logo { display: block; height: 3.25rem; width: auto; }
+	.word { display: flex; align-items: center; flex: 0 1 auto; min-width: 0; }
+	/* When the buttons need the room (a long language name, a two-digit People count, a narrow phone), the logo gives
+	   way: its box narrows and the picture scales down inside it, never the buttons below 44 px. */
+	.logo { display: block; height: 3.25rem; width: auto; max-width: 100%; object-fit: contain; object-position: left center; }
 	:global(:root[data-theme='light']) .logo.dark, :global(:root:not([data-theme='light'])) .logo.light { display: none; }
 	.home { color: inherit; text-decoration: none; border-radius: 0.375rem; }
 	.home:focus-visible { outline: 2px solid var(--metal); outline-offset: 2px; }
@@ -66,16 +68,10 @@
 		.crowded :global(.mode) { width: 2.75rem; padding: 0; justify-content: center; }
 		.logo { height: 2.75rem; }
 	}
-	/* Japanese: the language button reads "日本語", the widest label; with the People button there too, the logo gives
-	   up some width on every phone. */
-	@media (max-width: 25em) {
-		:global(:root:lang(ja)) .top:has(.crowded) .logo { height: 2.25rem; }
-	}
 	/* Narrow phones: with the People button there too, the logo gives up some width. The theme button is a round
 	   icon on every page here: its word ("Тёмная", "Dunkel") pushed the row past the screen's edge. */
 	@media (max-width: 24em) {
 		.top:has(.crowded) .logo { height: 2.25rem; }
-		:global(:root:lang(ja)) .top:has(.crowded) .logo { height: 1.875rem; }
 		.crowded { gap: 0.375rem; }
 		.right :global(.mode span) { display: none; }
 		.right :global(.mode) { box-sizing: border-box; width: 2.75rem; height: 2.75rem; min-height: 2.75rem; padding: 0; justify-content: center; }
@@ -85,8 +81,8 @@
 		/* 320 px: the pills keep their 44 px height and give up some padding, so the row stays inside the margin. */
 		.crowded .people { padding: 0 0.5rem; }
 		.crowded :global(.trigger) { padding: 0 0.5rem; }
-		/* The language's name and its caret say what the button is; the globe makes room ("日本語", "中文"). */
-		.right :global(.trigger > svg) { display: none; }
+		/* Japanese and Chinese: the language's name and its caret say what the button is; the globe makes room. */
+		:global(:root:lang(ja)) .right :global(.trigger > svg), :global(:root:lang(zh)) .right :global(.trigger > svg) { display: none; }
 	}
 	/* Phones: when iOS Safari draws the page up under the status bar, the header must clear the Dynamic
 	   Island, and only then. The safe-area inset is that status bar's height (0 when the page starts below it;
