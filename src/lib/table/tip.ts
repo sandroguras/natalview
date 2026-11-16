@@ -20,6 +20,10 @@ export interface Tip extends TipContent {
 	/** Where the bubble's pointer sits, from the bubble's left edge, so it points at what was tapped. */
 	ax: number;
 	above: boolean;
+	/** The top and bottom of what was tapped, to move the bubble to its other side once its height is known. */
+	from: { top: number; bottom: number };
+	/** Too tall for either side: it covers what was tapped, so it has no pointer. */
+	loose?: boolean;
 }
 
 type Rect = Pick<DOMRect, 'left' | 'top' | 'bottom' | 'width'>;
@@ -35,7 +39,23 @@ export function toggleTip(open: Tip | null, t: TipContent, r: Rect, view: { widt
 	const width = Math.min(18 * 16, view.width - 32);
 	const x = Math.max(8, Math.min(r.left, view.width - 8 - width));
 	const ax = Math.max(12, Math.min(r.left + Math.min(r.width / 2, 26) - 6 - x, width - 24));
-	return { ...t, x, y: above ? r.top - 10 : r.bottom + 10, ax, above };
+	return { ...t, x, y: above ? r.top - 10 : r.bottom + 10, ax, above, from: { top: r.top, bottom: r.bottom } };
+}
+
+/**
+ * The tip at its real height: moved to the other side of what was tapped when it would run off the screen on this
+ * side and the other has more room; taller than either side, kept on screen over what was tapped (`loose`, without
+ * its pointer). The same tip when it can stay as it is.
+ */
+export function fitTip(tip: Tip, height: number, viewHeight: number): Tip {
+	const below = viewHeight - 8 - (tip.from.bottom + 10);
+	const above = tip.from.top - 10 - 8;
+	const up = tip.above ? !(height > above && below > above) : height > below && above > below;
+	const at = up ? tip.from.top - 10 : tip.from.bottom + 10;
+	const y = up ? Math.min(viewHeight - 8, Math.max(at, 8 + height)) : Math.max(8, Math.min(at, viewHeight - 8 - height));
+	const loose = y !== at;
+	if (up === tip.above && y === tip.y && loose === !!tip.loose) return tip;
+	return { ...tip, above: up, y, loose };
 }
 
 /** `toggleTip` for a click on the element that opens it, in this window. */

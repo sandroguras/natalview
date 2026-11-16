@@ -53,7 +53,9 @@ export function vedicTipTexts(texts: VedicTexts, p: VedicPoint, skipHouse = fals
 	const s = p.signs.length === 1 ? p.signs[0] : null;
 	const d = s === null ? null : dignityOf(p.id, s);
 	const line = d ? texts.dignity[d][p.id as Planet] : null;
-	const sign = s === null ? null : [texts.signs[p.id]?.[s], line].filter(Boolean).join(' ') || null;
+	const text = s === null ? null : (texts.signs[p.id]?.[s] ?? null);
+	// Chinese and Japanese put no space after a full stop.
+	const sign = text && line ? text + (/[。！？]$/.test(text) ? '' : ' ') + line : text || line;
 	const house = p.id === 'lagna' || p.house === null || skipHouse ? null : (texts.houses[p.id]?.[p.house - 1] ?? null);
 	return sign || house ? { sign, house } : null;
 }

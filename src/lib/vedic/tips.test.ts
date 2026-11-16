@@ -86,6 +86,11 @@ describe('vedicTipTexts', () => {
 		expect(vedicTipTexts(texts, point('sun', [6], 1))!.sign).toBe(`${texts.signs.sun[6]} ${texts.dignity.debilitated.sun}`);
 	});
 
+	it('puts no space before the strength line after a Chinese or Japanese full stop', () => {
+		const cjk = { ...texts, signs: { ...texts.signs, venus: Array(12).fill('金星。') }, dignity: { ...texts.dignity, own: { ...texts.dignity.own, venus: '主管。' } } };
+		expect(vedicTipTexts(cjk, point('venus', [1], 12))!.sign).toBe('金星。主管。');
+	});
+
 	it('gives the lagna its sign text and no house text', () => {
 		expect(vedicTipTexts(texts, point('lagna', [3], 1))).toEqual({ sign: texts.signs.lagna[3], house: null });
 	});

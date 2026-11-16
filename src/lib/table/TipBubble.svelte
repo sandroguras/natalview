@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { Tip } from './tip';
+	import { fitTip, type Tip } from './tip';
 
 	/**
 	 * The chart tables' speech-bubble tooltip. Closes on a click elsewhere, a scroll, a resize or Escape; a click on
@@ -7,6 +7,14 @@
 	 */
 	let { tip = $bindable(null), openers }: { tip: Tip | null; openers: string } = $props();
 	let bubble = $state<HTMLElement | null>(null);
+
+	// Where it opens is a guess at its height; once drawn, a bubble that runs off the screen moves to the other side
+	// of the name (long translations make it taller than the guess).
+	$effect(() => {
+		if (!tip || !bubble) return;
+		const fitted = fitTip(tip, bubble.offsetHeight, window.innerHeight);
+		if (fitted !== tip) tip = fitted;
+	});
 
 	/**
 	 * Moves the tooltip to <body>. Inside the table it would be positioned against any ancestor with a transform
@@ -36,7 +44,7 @@
 <svelte:window onclick={close} onfocusin={blurClose} onscroll={() => close()} onresize={() => close()} onkeydown={(e) => e.key === 'Escape' && close()} />
 
 {#if tip}
-	<div class="tip" class:above={tip.above} id="placement-tip" role="tooltip" use:portal bind:this={bubble} style="left: {tip.x}px; top: {tip.y}px; --ax: {tip.ax}px">
+	<div class="tip" class:above={tip.above} class:loose={tip.loose} id="placement-tip" role="tooltip" use:portal bind:this={bubble} style="left: {tip.x}px; top: {tip.y}px; --ax: {tip.ax}px">
 		<b>{tip.title}</b>
 		{#if tip.kicker}<small class="kicker">{tip.kicker}</small>{/if}
 		{#if tip.text}<p>{tip.text}</p>{/if}
@@ -55,6 +63,7 @@
 	.tip::before { content: ''; position: absolute; left: var(--ax, 1.25rem); width: 0.75rem; height: 0.75rem; background: var(--panel); border: 1px solid color-mix(in srgb, var(--metal) 55%, var(--line)); transform: rotate(45deg); }
 	.tip:not(.above)::before { top: -0.4375rem; border-right: 0; border-bottom: 0; }
 	.tip.above::before { bottom: -0.4375rem; border-left: 0; border-top: 0; }
+	.tip.loose::before { display: none; }
 	.tip b { display: block; font: 400 1.125rem/1.2 var(--serif); color: var(--metal); margin-bottom: 0.25rem; }
 	.tip p { margin: 0; font-size: 0.8125rem; line-height: 1.45; color: var(--dim); }
 	.tip .kicker { display: block; font: 500 0.6875rem/1.3 var(--mono); color: var(--faint); margin: -0.125rem 0 0.375rem; }
