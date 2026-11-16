@@ -85,7 +85,10 @@ class AccountStore {
 		this.email = s?.user?.email ?? null;
 		if (save && this.status === 'in') this.resumeSave = true;
 	}
-	/** Back from Google: puts the page's `#` part back and says whether a save was waiting. */
+	/**
+	 * Back from Google: puts the page's `#` part back and says whether a save was waiting. Only with a `#` part: with
+	 * none (the visitor's own chart isn't in the address) no chart comes back, and the form would open on a later one.
+	 */
 	private takeGoogleReturn(): boolean {
 		const store = session();
 		if (!store) return false;
@@ -94,7 +97,8 @@ class AccountStore {
 			if (!raw) return false;
 			store.removeItem(RETURN_KEY);
 			const parked = JSON.parse(raw) as { hash?: string; save?: boolean };
-			if (typeof parked.hash === 'string' && parked.hash.startsWith('#')) history.replaceState(history.state, '', location.pathname + parked.hash);
+			if (typeof parked.hash !== 'string' || parked.hash.length < 2 || !parked.hash.startsWith('#')) return false;
+			history.replaceState(history.state, '', location.pathname + parked.hash);
 			return parked.save === true;
 		} catch {
 			/* damaged or blocked: carry on without it */

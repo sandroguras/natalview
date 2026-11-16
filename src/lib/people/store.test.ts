@@ -309,6 +309,16 @@ describe('what the sheets read', () => {
 		expect(account.resumeSave).toBe(true);
 	});
 
+	it('a save waits only for a chart that came back: no # part, no form on a later chart', async () => {
+		vi.resetModules();
+		session.data = { user: { email: 'a@b.co' }, session: {} };
+		sessionStorage.setItem('natal-signin-return', JSON.stringify({ hash: '', save: true }));
+		const { account } = await import('$lib/account/store.svelte');
+		await account.load();
+		expect(history.replaceState).not.toHaveBeenCalled();
+		expect(account.resumeSave).toBe(false);
+	});
+
 	it('keeps why the sheet opened: a waiting save, a fresh sign-in before a delete, or nothing', async () => {
 		const { account } = await fresh(false);
 		account.openSignIn(() => {});
