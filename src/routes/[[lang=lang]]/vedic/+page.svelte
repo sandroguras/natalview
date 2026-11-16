@@ -554,9 +554,8 @@
 	 * The wheel's backdrop in square form: the page colour, a faint glow in the middle, and a feathered edge that
 	 * fades into the sky. The card holds the heading and the switch too, so none of them sits on the bare sky.
 	 */
-	/* As large as the home page's wheel (min(80svh, 56.25rem)): a smaller cap made the charts look smaller than it. */
-	.chart-card { width: 100%; max-width: min(80svh, 56.25rem); display: flex; flex-direction: column; align-items: center; background: var(--bg); border-radius: 0.75rem; box-shadow: 0 0 2rem 0.75rem var(--bg); padding-top: 0.5rem; }
-	.square { display: grid; width: 100%; max-width: min(80svh, 56.25rem); background: radial-gradient(circle closest-side, var(--glow), transparent 94%), var(--bg); border-radius: 0.375rem; }
+	.chart-card { width: 100%; max-width: min(72svh, 40rem); display: flex; flex-direction: column; align-items: center; background: var(--bg); border-radius: 0.75rem; box-shadow: 0 0 2rem 0.75rem var(--bg); padding-top: 0.5rem; }
+	.square { display: grid; width: 100%; max-width: min(72svh, 40rem); background: radial-gradient(circle closest-side, var(--glow), transparent 94%), var(--bg); border-radius: 0.375rem; }
 	.layer { grid-area: 1 / 1; min-width: 0; }
 	.style { width: min(100%, 22rem); margin: 0 auto 2rem; }
 	.style .note { margin: 0.625rem 0 0; text-align: center; }
