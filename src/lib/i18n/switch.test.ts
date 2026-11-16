@@ -11,6 +11,7 @@ describe('switchHref', () => {
 	it('keeps a query string', () => expect(switchHref('de', '#x', '?bg=off')).toBe('/de/?bg=off#x'));
 	it('stays on the Vedic page', () => {
 		expect(switchHref('ja', '#x', '', 'vedic')).toBe('/ja/vedic/#x');
+		expect(switchHref('ru', '#x', '', 'big-three')).toBe('/ru/big-three/#x');
 		expect(switchHref('en', '', '?bg=off', 'vedic')).toBe('/vedic/?bg=off');
 	});
 });

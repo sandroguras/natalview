@@ -1,11 +1,46 @@
 // English source texts. Every other language has a file of exactly this shape (see Messages in ../index.ts).
 // Functions are for texts with numbers or names inside; they let each language order words its own way.
+import type { BigPointId, BigThreeSummary } from '$lib/bigthree/bigThree';
 
 /** 1st, 2nd, 3rd, 4th … 11th, 12th, 13th, 21st. */
 const ordinal = (n: number) => {
 	const t = n % 100;
 	return n + (t >= 11 && t <= 13 ? 'th' : (['th', 'st', 'nd', 'rd'][n % 10] ?? 'th'));
 };
+
+/** "Sun", "Sun and Moon", "Sun, Moon and rising". */
+const andList = (xs: string[]) => (xs.length < 3 ? xs.join(' and ') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`);
+const POINT_NAMES: Record<BigPointId, string> = { sun: 'Sun', moon: 'Moon', asc: 'rising' };
+
+/** What the Big three page says over the rows: the headline (*starred* words in gold) and the sentence under it. */
+function bigThreeSummary(s: BigThreeSummary & { shared: boolean; signs: Record<BigPointId, string> }): { verdict: string; detail: string } {
+	const your = s.shared ? 'the' : 'your';
+	const Your = s.shared ? 'The' : 'Your';
+	const names = (ids: BigPointId[]) => andList(ids.map((id) => POINT_NAMES[id]));
+	let verdict: string;
+	if (s.timeKnown) {
+		const n = s.moved.length;
+		verdict = n === 0 ? `${Your} big three *stay put.*` : n === 3 ? 'All three *move.*'
+			: `${n === 2 ? 'Two' : 'One'} of ${your} three *move${n === 1 ? 's' : ''}.*`;
+	} else if (s.moved.length === 2) verdict = `${Your} Sun and Moon *both move.*`;
+	else if (s.stayed.length === 2) verdict = `${Your} Sun and Moon *stay put.*`;
+	else if (s.moved.length === 1) verdict = `${Your} ${names(s.moved)} *moves.*`;
+	else if (s.stayed.length === 1) verdict = `${Your} ${names(s.stayed)} *stays put.*`;
+	else verdict = `${Your} Sun and Moon *depend on the birth time.*`;
+
+	const parts: string[] = [];
+	if (s.moved.length) parts.push(`In the Vedic chart ${your} ${names(s.moved)} ${s.moved.length === 1 ? 'sits' : 'sit'} one sign earlier.`);
+	if (s.stayed.length) {
+		const same = s.stayed.every((id) => s.signs[id] === s.signs[s.stayed[0]]);
+		parts.push(
+			same ? `${Your} ${names(s.stayed)} ${s.stayed.length === 1 ? 'stays' : 'stay'} in ${s.signs[s.stayed[0]]}.`
+				: `${Your} ${s.stayed.map((id, i) => `${i ? `${your} ` : ''}${POINT_NAMES[id]}${i ? '' : ' stays'} in ${s.signs[id]}`).join(' and ')}.`
+		);
+	}
+	if (s.depends.length) parts.push(`${Your} ${names(s.depends)} ${s.depends.length === 1 ? 'depends' : 'depend'} on the birth time.`);
+	if (!s.timeKnown) parts.push(s.shared ? 'Without a birth time there is no rising sign.' : 'Add your birth time to see your rising sign.');
+	return { verdict, detail: parts.join(' ') };
+}
 
 const en = {
 	head: {
@@ -244,7 +279,8 @@ const en = {
 		source: 'Open source (AGPL-3.0)',
 		engine: 'Calculated with Swiss Ephemeris',
 		places: 'Places: GeoNames (CC BY 4.0)',
-		purpose: 'For entertainment and self-reflection'
+		purpose: 'For entertainment and self-reflection',
+		bigThree: 'Big three calculator'
 	},
 	/** The instructions part of the AI text. The chart data under it always stays in English. */
 	ai: {
@@ -484,6 +520,49 @@ const en = {
 			unknownTime: 'Birth time is unknown: there is no Lagna and there are no periods. Houses, if given, count from the Moon.'
 		}
 	},
+	/** The Big three page (/big-three/): Sun, Moon and rising in the Western and the Vedic zodiac, side by side. */
+	bigThree: {
+		head: {
+			title: 'Big three calculator: Sun, Moon and rising in both zodiacs | NatalView',
+			description: 'Your Sun, Moon and rising sign in the Western and the Vedic zodiac, side by side. Free, no signup, calculated in your browser.'
+		},
+		eyebrow: 'Big three calculator',
+		/** The heading: the first line, then the highlighted phrase under it. */
+		titleBefore: 'Your big three,',
+		titleAccent: 'in both skies.',
+		lede: 'Sun, Moon and rising in the Western zodiac and in the Vedic one, side by side. Most people find at least one sign moves.',
+		submit: 'Show my big three',
+		fine: 'Calculated in your browser. Nothing is stored.',
+		/** The column heads. */
+		western: 'Western',
+		vedic: 'Vedic',
+		/** The row labels. */
+		points: { sun: 'Sun', moon: 'Moon', asc: 'Rising' },
+		/** The rising row without a birth time. */
+		needsTime: 'Needs the birth time',
+		/** Between two possible signs on a day one changes: "Pisces or Aries". */
+		or: 'or',
+		/** In the birth line, instead of the time. */
+		timeUnknown: 'time unknown',
+		/** Over someone else's big three, opened from a link. */
+		sharedEyebrow: 'A big three someone shared',
+		wheel: {
+			label: 'The Western zodiac outside, the Vedic zodiac inside, about 24 degrees apart',
+			western: 'Western (tropical)',
+			vedic: 'Vedic (sidereal)',
+			captionForm: 'Outside the Western zodiac, inside the Vedic one. They are about 24° apart, so some signs fall one sign back.',
+			captionResult: 'Each line is one of your points. It sits in one place in the sky; only the grid of signs around it differs.'
+		},
+		actions: {
+			share: 'Share my big three',
+			natal: 'Full natal chart',
+			vedic: 'Vedic chart',
+			again: 'Try another birth',
+			own: 'Make your own',
+			copied: 'Link copied'
+		},
+		summary: bigThreeSummary
+	},
 	/** Transits: the sky of a chosen day over the birth chart (switch, slider, the Your sky block, the timeline). */
 	sky: {
 		birthChart: 'Birth chart',
@@ -561,6 +640,18 @@ const en = {
 					{ value: '0', label: 'things kept on a server about either of you' }
 				]
 			},
+			bigThree: {
+				title: 'What your *big three* are',
+				body: [
+					'Your **Sun** is the core of you, your **Moon** your inner and emotional life, and your **rising sign** the way you meet the world. Together they say much more about you than the Sun sign alone.',
+					'The **Vedic zodiac** sits about **24° behind** the Western one. A point early in its Western sign lands in the sign before it, a point later in the sign stays, so the two columns can differ.'
+				],
+				facts: [
+					{ value: '3', label: 'points that describe you most' },
+					{ value: '~2', label: 'hours before the rising sign changes' },
+					{ value: '2½', label: 'days the Moon spends in each sign' }
+				]
+			},
 			vedic: {
 				title: 'Why signs *move*',
 				body: [
@@ -586,6 +677,13 @@ const en = {
 			{ q: 'Do we both need exact birth times?', a: 'It helps but is not required. Without a time the rising sign and houses are left out for that person, while the planets still compare.' },
 			{ q: 'Is it free?', a: 'Yes. Both charts, the table of aspects between them and the reading on this page are free, with no signup.' },
 			{ q: 'Is anything stored?', a: 'No. Both charts are calculated in your browser, and nothing about either person is saved on a server. A reading sends only the computed charts, and nothing is kept.' }
+		],
+		bigThree: [
+			{ q: 'What is the big three?', a: 'Your Sun, Moon and rising sign: the three points astrologers look at first. The Sun is your core, the Moon your inner life, and the rising sign how you come across to others.' },
+			{ q: 'Why are my Vedic signs different?', a: 'The Western zodiac follows the seasons and the Vedic one follows the stars, and over the centuries the two have drifted about 24° apart. A point in the first 24° of a Western sign falls one sign back in the Vedic chart.' },
+			{ q: 'Which zodiac should I go by?', a: 'The one of the tradition you follow: Western astrology uses the tropical zodiac, Vedic astrology (Jyotish) the sidereal one. Many people like to read both.' },
+			{ q: 'Do I need my birth time?', a: 'Only for the rising sign, which changes about every two hours. Without a time you still get your Sun and Moon, and on a day the Moon changes sign the page shows both possible signs.' },
+			{ q: 'Is anything stored?', a: 'No. Everything is calculated in your browser, and your birth details never leave it.' }
 		],
 		vedic: [
 			{ q: 'Which one is right?', a: 'Both, for what they measure. The Western zodiac follows the seasons, the Vedic one follows the stars. Western astrology reads the first, Jyotish has always read the second.' },

@@ -66,5 +66,6 @@ describe('pagePath', () => {
 	it('puts the Vedic page in a folder under the language root', () => {
 		expect(pagePath('en', 'vedic')).toBe('/vedic/');
 		expect(pagePath('ru', 'vedic')).toBe('/ru/vedic/');
+		expect(pagePath('ru', 'big-three')).toBe('/ru/big-three/');
 	});
 });

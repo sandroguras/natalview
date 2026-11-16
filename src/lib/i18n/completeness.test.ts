@@ -32,10 +32,37 @@ const sameEverywhere = (path: string) =>
 
 type Leaf = { path: string; value: string };
 
+/**
+ * Functions that need real arguments rather than placeholders: each sample is one call, and what it returns (a text,
+ * or an object of texts) is checked like any other text. The Big three summary is called on every wording branch.
+ */
+const bigSigns = { sun: 'X0', moon: 'X1', asc: 'X2' };
+const bigCase = (moved: string[], stayed: string[], depends: string[], timeKnown: boolean, shared: boolean) => [
+	{ moved, stayed, depends, timeKnown, shared, signs: bigSigns }
+];
+const SAMPLES: Record<string, unknown[][]> = {
+	'bigThree.summary': [
+		...[false, true].flatMap((shared) => [
+			bigCase(['sun', 'moon', 'asc'], [], [], true, shared),
+			bigCase(['sun', 'moon'], ['asc'], [], true, shared),
+			bigCase(['sun'], ['moon', 'asc'], [], true, shared),
+			bigCase([], ['sun', 'moon', 'asc'], [], true, shared),
+			bigCase(['sun', 'moon'], [], [], false, shared),
+			bigCase(['moon'], ['sun'], [], false, shared),
+			bigCase([], ['sun', 'moon'], [], false, shared),
+			bigCase(['sun'], [], ['moon'], false, shared),
+			bigCase([], ['sun'], ['moon'], false, shared),
+			bigCase([], [], ['sun', 'moon'], false, shared)
+		])
+	]
+};
+
 /** Every text in a messages object, by key path; functions are called with sample arguments. */
 function leaves(obj: unknown, path = ''): Leaf[] {
 	if (typeof obj === 'string') return [{ path, value: obj }];
 	if (typeof obj === 'function') {
+		const samples = SAMPLES[path];
+		if (samples) return samples.flatMap((args, i) => leaves((obj as (...a: unknown[]) => unknown)(...args), `${path}(${i})`));
 		const f = obj as (...args: unknown[]) => string;
 		return [{ path: path + '()', value: f(...Array.from({ length: f.length }, (_, i) => (i === 2 ? true : `X${i}`))) }];
 	}

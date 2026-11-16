@@ -5,12 +5,14 @@ describe('sitemapXml', () => {
 	const xml = sitemapXml();
 	const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
 
-	it('lists the home, compatibility and Vedic pages in all 13 languages', () => {
-		expect(locs).toHaveLength(39);
+	it('lists the home, compatibility, Vedic and Big three pages in all 13 languages', () => {
+		expect(locs).toHaveLength(52);
 		expect(locs).toContain('https://natalview.com/');
 		expect(locs).toContain('https://natalview.com/compatibility/');
 		expect(locs).toContain('https://natalview.com/ru/compatibility/');
 		expect(locs).toContain('https://natalview.com/ja/vedic/');
+		expect(locs).toContain('https://natalview.com/big-three/');
+		expect(locs).toContain('https://natalview.com/ru/big-three/');
 		expect(new Set(locs).size).toBe(locs.length);
 	});
 	it('gives each address all its language versions plus x-default', () => {

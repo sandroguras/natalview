@@ -25,6 +25,7 @@ export const ANALYTICS_EVENTS = [
 	'reading_fail',
 	'reading_save',
 	'vedic_style',
+	'big_three',
 	'sky_on',
 	'sky_move',
 	'sky_pick',

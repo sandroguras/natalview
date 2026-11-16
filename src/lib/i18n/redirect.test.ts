@@ -24,6 +24,7 @@ describe('redirectTarget', () => {
 	});
 	it('sends the English Vedic page to the Vedic page in the browser language', () => {
 		expect(redirectTarget('/vedic/', '#x', ['ru'], null)).toBe('/ru/vedic/#x');
+		expect(redirectTarget('/big-three/', '', ['ru'], null)).toBe('/ru/big-three/');
 		expect(redirectTarget('/compatibility/', '#a~b', ['ru'], null)).toBe('/ru/compatibility/#a~b');
 		expect(redirectTarget('/ru/compatibility/', '', ['de'], null)).toBeNull();
 		expect(redirectTarget('/vedic/', '', ['de'], null, '?bg=off')).toBe('/de/vedic/?bg=off');

@@ -51,6 +51,7 @@ describe('Vedic events', () => {
 	it('exist', async () => {
 		const { ANALYTICS_EVENTS } = await import('./analytics');
 		expect(ANALYTICS_EVENTS).toContain('vedic_style');
+		expect(ANALYTICS_EVENTS).toContain('big_three');
 		for (const e of ['sky_on', 'sky_move', 'sky_pick']) expect(ANALYTICS_EVENTS).toContain(e);
 	});
 });

@@ -45,6 +45,8 @@ describe('headFor the Vedic page', () => {
 		expect(h.alternates).toContainEqual({ hreflang: 'en', href: 'https://natalview.com/vedic/' });
 		expect(h.alternates).toContainEqual({ hreflang: 'x-default', href: 'https://natalview.com/vedic/' });
 		expect(headFor('en', en, 'vedic').canonical).toBe('https://natalview.com/vedic/');
+		expect(headFor('en', en, 'big-three').canonical).toBe('https://natalview.com/big-three/');
+		expect(headFor('en', en, 'big-three').title).toBe(en.bigThree.head.title);
 	});
 });
 
@@ -64,6 +66,7 @@ describe('sitePageOf', () => {
 		expect(sitePageOf('/[[lang=lang]]')).toBe('home');
 		expect(sitePageOf('/[[lang=lang]]/compatibility')).toBe('compatibility');
 		expect(sitePageOf('/[[lang=lang]]/vedic')).toBe('vedic');
+		expect(sitePageOf('/[[lang=lang]]/big-three')).toBe('big-three');
 		expect(sitePageOf(null)).toBe('home');
 	});
 });

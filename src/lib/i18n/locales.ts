@@ -42,10 +42,11 @@ export const HREFLANG: Record<Locale, string> = {
 export const localePath = (l: Locale) => (l === 'en' ? '/' : `/${l}/`);
 
 /**
- * The site's pages: the home screen (natal chart), the same screen opened on Compatibility, and the Vedic chart.
+ * The site's pages: the home screen (natal chart), the same screen opened on Compatibility, the Vedic chart and the
+ * Big three calculator.
  * Every one exists in every language (the sitemap lists them all).
  */
-export const SITE_PAGES = ['home', 'compatibility', 'vedic'] as const;
+export const SITE_PAGES = ['home', 'compatibility', 'vedic', 'big-three'] as const;
 export type SitePage = (typeof SITE_PAGES)[number];
 
 /** Path of a page in a language: the other pages are folders under the language's root. */
