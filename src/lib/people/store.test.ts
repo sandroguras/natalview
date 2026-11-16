@@ -357,3 +357,64 @@ describe('what the sheets read', () => {
 		expect(people.list).toEqual(stored);
 	});
 });
+
+describe('fix round 1', () => {
+	async function google(hash: string, fragment: string | null, save: boolean) {
+		const { account } = await fresh(false);
+		const { onScreen } = await import('$lib/share/current.svelte');
+		await account.load();
+		onScreen.mode = fragment ? 'chart' : 'form';
+		onScreen.fragment = fragment;
+		vi.stubGlobal('location', { origin: 'https://x.test', pathname: '/', hash });
+		if (save) account.openSignIn(() => {});
+		else account.openSignIn();
+		await account.google();
+		return JSON.parse(sessionStorage.getItem('natal-signin-return') ?? 'null') as { hash: string; save: boolean };
+	}
+
+	it('Google with a save for the visitor\'s own chart parks its short link, marked as theirs', async () => {
+		expect(await google('', '1990-03-10_0915_lisbon-2267057', true)).toEqual({ hash: '#1990-03-10_0915_lisbon-2267057', save: true });
+		expect(sessionStorage.getItem('natal-own-chart')).toBe('1990-03-10_0915_lisbon-2267057');
+	});
+
+	it('Google with a save for a linked chart keeps its address and marks nothing', async () => {
+		expect(await google('#shared-link', 'shared-link', true)).toEqual({ hash: '#shared-link', save: true });
+		expect(sessionStorage.getItem('natal-own-chart')).toBeNull();
+	});
+
+	it('Google without a save parks no chart', async () => {
+		expect(await google('', '1990-03-10_0915_lisbon-2267057', false)).toEqual({ hash: '', save: false });
+		expect(sessionStorage.getItem('natal-own-chart')).toBeNull();
+	});
+
+	it('a save waiting from a Google return is dropped on sign-out', async () => {
+		vi.resetModules();
+		session.data = { user: { email: 'a@b.co' }, session: {} };
+		sessionStorage.setItem('natal-signin-return', JSON.stringify({ hash: '#abc', save: true }));
+		const { account } = await import('$lib/account/store.svelte');
+		await account.load();
+		expect(account.resumeSave).toBe(true);
+		await account.signOut();
+		expect(account.resumeSave).toBe(false);
+	});
+
+	it('a failed list read says so and drops a waiting save', async () => {
+		vi.resetModules();
+		session.data = { user: { email: 'a@b.co' }, session: {} };
+		sessionStorage.setItem('natal-signin-return', JSON.stringify({ hash: '#abc', save: true }));
+		const { people } = await import('./store.svelte');
+		const { account } = await import('$lib/account/store.svelte');
+		queue.push(reply(503));
+		await people.load();
+		expect(people.listFailed).toBe(true);
+		expect(people.loaded).toBe(false);
+		expect(account.resumeSave).toBe(false);
+	});
+
+	it('a good list read is not a failure', async () => {
+		const { people } = await fresh(true);
+		queue.push(reply(200, { people: stored, version: 3 }));
+		await people.load();
+		expect(people.listFailed).toBe(false);
+	});
+});

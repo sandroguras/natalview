@@ -60,14 +60,17 @@
 			vv.removeEventListener('scroll', fit);
 		};
 	});
-	/** Tab stays inside the open sheet (it is modal). */
+	/** Tab stays inside the open sheet (it is modal), also from the sheet itself (focused by a click on its text). */
 	function trap(e: KeyboardEvent) {
 		if (e.key !== 'Tab' || !sheetEl) return;
 		const all = [...sheetEl.querySelectorAll<HTMLElement>('button, input, [tabindex]:not([tabindex="-1"])')].filter((x) => !x.hasAttribute('disabled'));
 		if (!all.length) return;
 		const first = all[0];
 		const last = all[all.length - 1];
-		if (e.shiftKey && document.activeElement === first) {
+		if (document.activeElement === sheetEl) {
+			e.preventDefault();
+			(e.shiftKey ? last : first).focus();
+		} else if (e.shiftKey && document.activeElement === first) {
 			e.preventDefault();
 			last.focus();
 		} else if (!e.shiftKey && document.activeElement === last) {
@@ -93,26 +96,32 @@
 		flushSync(() => (deleting = 'ask'));
 		cancelBtn?.focus();
 	}
-	function keepAccount() {
-		flushSync(() => (deleting = null));
+	/** The question goes away and the link comes back, with focus on it (not on the page behind the sheet). */
+	function backToLink(next: 'failed' | null) {
+		flushSync(() => (deleting = next));
 		deleteBtn?.focus();
+	}
+	/** Cancel. Inert while the request is on its way: it can't be called back, so it must not look cancelled. */
+	function keepAccount() {
+		if (deleting !== 'busy') backToLink(null);
 	}
 	async function deleteAccount() {
 		if (deleting === 'busy') return;
 		deleting = 'busy';
 		const r = await account.deleteAccount();
 		// Done: signed out, and the sheet closes with nobody left. A session too old to delete with: sign in again
-		// (the sign-in sheet opens over this one and says why), then Delete account again.
+		// (the sign-in sheet opens over this one and says why, and gives focus back to Delete account), then Delete
+		// account again. Failed: the link again, with the message under it.
 		if (r === 'sign-in-again') {
-			// Focus on Delete account first: the sign-in sheet gives it back there when it closes.
-			keepAccount();
+			backToLink(null);
 			account.openSignIn(undefined, 'again');
-		} else deleting = r === 'failed' ? 'failed' : null;
+		} else if (r === 'failed') backToLink('failed');
+		else deleting = null;
 	}
 </script>
 
 <!-- Escape with the sign-in sheet over this one is that sheet's. -->
-<svelte:window onkeydown={(e) => e.key === 'Escape' && people.sheet.open && !account.sheet.open && people.closeSheet()} />
+<svelte:window onkeydown={(e) => e.key === 'Escape' && !e.isComposing && people.sheet.open && !account.sheet.open && people.closeSheet()} />
 
 {#if people.sheet.open}
 	<div class="scrim" transition:fade={{ duration: 180 }} onclick={() => people.closeSheet()} aria-hidden="true"></div>
@@ -137,15 +146,16 @@
 					<button type="button" aria-haspopup="dialog" onclick={() => account.openSignIn()}>{a.signIn}</button>
 				</div>
 			{/if}
+			{#if people.listFailed}<p class="unread" role="alert">{a.listFailed}</p>{/if}
 			<PeopleList edit={people.sheet.edit} {signsOf} onopen={(p) => { people.closeSheet(); onopen(p); }} />
 			{#if !people.sheet.edit}
 				<button type="button" class="new" onclick={() => { people.closeSheet(); onnew(); }}>+ {m.newChart}</button>
 				{#if account.status === 'in'}
 					{#if deleting === 'ask' || deleting === 'busy'}
-						<div class="confirm" role="group" aria-label={a.deleteAccount}>
-							<p>{a.deleteAsk}</p>
+						<div class="confirm" role="group" aria-label={a.deleteAccount} aria-describedby="delete-ask">
+							<p id="delete-ask">{a.deleteAsk}</p>
 							<div class="two">
-								<button type="button" bind:this={cancelBtn} onclick={keepAccount}>{m.cancel}</button>
+								<button type="button" bind:this={cancelBtn} disabled={deleting === 'busy'} onclick={keepAccount}>{m.cancel}</button>
 								<button type="button" class="del" aria-busy={deleting === 'busy'} onclick={deleteAccount}>{a.deleteConfirm}</button>
 							</div>
 						</div>
@@ -190,8 +200,11 @@
 	.two button:hover { color: var(--metal); transform: none; }
 	.two .del { color: var(--hard); font-weight: 600; }
 	.two .del:hover { color: var(--hard); }
+	.two button:disabled { opacity: 0.45; cursor: default; }
 	[aria-busy='true'] { opacity: 0.65; cursor: progress; }
 	.failed { margin: 0.75rem 0 0; font-size: 0.8125rem; color: var(--hard); text-align: center; }
+	/* Over the list: the account's list couldn't be read. */
+	.unread { margin: 0 0 0.75rem; font-size: 0.8125rem; color: var(--hard); }
 	/* A computer: a panel on the right, full height. */
 	@media (min-width: 53.8125em) and (pointer: fine) {
 		.sheet { left: auto; top: 0; width: 26rem; max-height: none; border-top: 0; border-left: 1px solid var(--metal2); border-radius: 0; padding-top: 1.5rem; }
@@ -200,6 +213,7 @@
 	@media (pointer: coarse) {
 		.link, .x { min-height: 2.75rem; min-width: 2.75rem; }
 		.new { min-height: 3rem; }
-		.keep button, .quiet, .two button { min-height: 2.75rem; }
+		.keep button, .quiet { min-height: 2.75rem; }
+		.two button { min-height: 2.75rem; min-width: 2.75rem; }
 	}
 </style>

@@ -28,7 +28,7 @@ export const sameAsEnglish: string[] = [
 	'vedic.d9', 'vedic.table.nakshatra', 'vedic.table.pada',
 	'sky.pause',
 	// The account texts are still in English here.
-	'account.signIn', 'account.title', 'account.lede', 'account.email', 'account.sendCode', 'account.or', 'account.google', 'account.codeTitle', 'account.codeSent', 'account.code', 'account.verify', 'account.resend', 'account.resendIn', 'account.otherEmail', 'account.errors.email', 'account.errors.code', 'account.errors.expired', 'account.errors.unavailable', 'account.errors.network', 'account.errors.too-many', 'account.fine', 'account.privacy', 'account.signedInAs', 'account.signOut', 'account.keepBanner', 'account.deleteAccount', 'account.deleteAsk', 'account.deleteConfirm', 'account.deleteAgain', 'account.saveNeedsAccount'
+	'account.signIn', 'account.title', 'account.lede', 'account.email', 'account.sendCode', 'account.or', 'account.google', 'account.codeTitle', 'account.codeSent', 'account.code', 'account.verify', 'account.resend', 'account.resendIn', 'account.otherEmail', 'account.errors.email', 'account.errors.code', 'account.errors.expired', 'account.errors.unavailable', 'account.errors.network', 'account.errors.too-many', 'account.fine', 'account.privacy', 'account.signedInAs', 'account.signOut', 'account.keepBanner', 'account.deleteAccount', 'account.deleteAsk', 'account.deleteConfirm', 'account.deleteAgain', 'account.saveNeedsAccount', 'account.listFailed'
 ];
 
 /** French counts: 0 and 1 are singular, 2 and more plural. */
@@ -438,7 +438,9 @@ const fr: Messages = {
 		/** The sign-in sheet's first line when deleting needs a fresh sign-in. */
 		deleteAgain: 'For safety, sign in again, then delete.',
 		/** The sign-in sheet's first line when it opened from "Save to My people". */
-		saveNeedsAccount: 'Sign in to save charts to My people.'
+		saveNeedsAccount: 'Sign in to save charts to My people.',
+		/** Signed in, the account's list couldn't be read: in My people, and on a save that was refused for it. */
+		listFailed: 'Couldn’t load your charts. Check the connection and reload.'
 	},
 	/** The Vedic (Jyotish) chart page at /vedic. */
 	vedic: {

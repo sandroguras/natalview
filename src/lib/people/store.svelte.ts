@@ -55,6 +55,11 @@ class PeopleStore {
 	get loaded() {
 		return this.listRead;
 	}
+	/** Signed in, the account's list couldn't be read: My people and Save say so (nothing can be saved until a reload). */
+	private readFailed = $state(false);
+	get listFailed() {
+		return this.readFailed;
+	}
 
 	async load() {
 		await account.load();
@@ -76,6 +81,7 @@ class PeopleStore {
 		this.dirty = false;
 		this.running = false;
 		this.listRead = false;
+		this.readFailed = false;
 		this.failed = false;
 	}
 
@@ -98,6 +104,9 @@ class PeopleStore {
 			this.list = [];
 			this.confirmed = { people: [], version: 0 };
 			this.failed = true;
+			this.readFailed = true;
+			// A save waiting from a Google return can't happen now; it must not open on a later chart either.
+			account.resumeSave = false;
 			return;
 		}
 		this.confirmed = got;

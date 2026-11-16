@@ -32,6 +32,8 @@
 	let code = $state('');
 	/** A request is on its way: a second tap or Enter waits for it (the fields stay enabled, so focus stays put). */
 	let busy = $state(false);
+	/** Which button the error answers: under the field for the code steps, beside Google for Google. */
+	let errorAt = $state<'field' | 'google'>('field');
 	let sentAt = $state(0);
 	let now = $state(0);
 	const left = $derived(Math.max(0, RESEND_AFTER - Math.floor((now - sentAt) / 1000)));
@@ -53,6 +55,7 @@
 			email = account.why === 'again' ? (account.email ?? '') : '';
 			code = '';
 			busy = false;
+			errorAt = 'field';
 			// A computer goes straight to the email field. A phone gets the close button, as in the People sheet: the
 			// keyboard would cover Google and the fine print, and iOS opens it only for a focus the tap itself made.
 			// After this update: the sheet's fields are bound only once its own effects have run, after this one.
@@ -95,14 +98,20 @@
 		return () => clearInterval(t);
 	});
 
-	/** Tab stays inside the open sheet (it is modal); the privacy link is part of the round. */
+	/**
+	 * Tab stays inside the open sheet (it is modal), also from the sheet itself (focused by a click on its text); the
+	 * privacy link is part of the round.
+	 */
 	function trap(e: KeyboardEvent) {
 		if (e.key !== 'Tab' || !sheetEl) return;
 		const all = [...sheetEl.querySelectorAll<HTMLElement>('button, input, a[href], [tabindex]:not([tabindex="-1"])')].filter((x) => !x.hasAttribute('disabled'));
 		if (!all.length) return;
 		const first = all[0];
 		const last = all[all.length - 1];
-		if (e.shiftKey && document.activeElement === first) {
+		if (document.activeElement === sheetEl) {
+			e.preventDefault();
+			(e.shiftKey ? last : first).focus();
+		} else if (e.shiftKey && document.activeElement === first) {
 			e.preventDefault();
 			last.focus();
 		} else if (!e.shiftKey && document.activeElement === last) {
@@ -129,6 +138,7 @@
 	async function sendCode() {
 		if (busy) return;
 		busy = true;
+		errorAt = 'field';
 		const ok = await account.sendCode(email);
 		busy = false;
 		if (!account.sheet.open) return;
@@ -143,6 +153,7 @@
 	async function resend() {
 		if (busy) return;
 		busy = true;
+		errorAt = 'field';
 		const ok = await account.sendCode(view.email);
 		busy = false;
 		if (!ok || !account.sheet.open) return;
@@ -151,13 +162,10 @@
 		codeInput?.focus();
 	}
 	async function verify() {
-		if (busy) return;
-		// Enter or Sign in before all six digits: said here, without using up one of the code's tries.
-		if (code.length !== 6) {
-			account.sheet.error = 'code';
-			return codeInput?.focus();
-		}
+		// Before all six digits Enter does nothing (the field is still being filled), and Sign in goes to the field.
+		if (busy || code.length !== 6) return codeInput?.focus();
 		busy = true;
+		errorAt = 'field';
 		const ok = await account.verify(code);
 		busy = false;
 		if (ok || !account.sheet.open) return;
@@ -184,12 +192,13 @@
 	async function google() {
 		if (busy) return;
 		busy = true;
+		errorAt = 'google';
 		await account.google();
 		busy = false;
 	}
 </script>
 
-<svelte:window onkeydown={(e) => e.key === 'Escape' && account.sheet.open && account.closeSignIn()} />
+<svelte:window onkeydown={(e) => e.key === 'Escape' && !e.isComposing && account.sheet.open && account.closeSignIn()} />
 
 {#if account.sheet.open}
 	<div class="scrim" transition:fade={{ duration: 180 }} onclick={() => account.closeSignIn()} aria-hidden="true"></div>
@@ -204,8 +213,8 @@
 				<p class="lede" id="signin-lede">{view.why === 'save' ? m.saveNeedsAccount : view.why === 'again' ? m.deleteAgain : m.lede}</p>
 				<label class="label" for="signin-email">{m.email}</label>
 				<!-- A real email field: the phone offers the visitor's own address, which is the point here. -->
-				<input id="signin-email" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" enterkeyhint="send" bind:this={emailInput} bind:value={email} onkeydown={(e) => enter(e, sendCode)} aria-invalid={view.error === 'email'} aria-describedby={view.error ? 'signin-error' : undefined} />
-				{#if view.error}<p class="error" id="signin-error" role="alert">{m.errors[view.error]}</p>{/if}
+				<input id="signin-email" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" enterkeyhint="send" bind:this={emailInput} bind:value={email} onkeydown={(e) => enter(e, sendCode)} aria-invalid={view.error === 'email'} aria-describedby={view.error && errorAt === 'field' ? 'signin-error' : undefined} />
+				{#if view.error && errorAt === 'field'}<p class="error" id="signin-error" role="alert">{m.errors[view.error]}</p>{/if}
 				<button type="button" class="solid" aria-busy={busy} onclick={sendCode}>{m.sendCode}</button>
 				{#if account.googleAvailable}
 					<p class="or"><span>{m.or}</span></p>
@@ -213,6 +222,7 @@
 						<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z" /><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z" /><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2c-2 1.5-4.5 2.4-7.2 2.4-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z" /><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z" /></svg>
 						{m.google}
 					</button>
+					{#if view.error && errorAt === 'google'}<p class="error" role="alert">{m.errors[view.error]}</p>{/if}
 				{/if}
 				<!-- A new tab: following the link must not lose the chart on this page or the sign-in under way. -->
 				<p class="fine">{m.fine} <a href={privacyHref} target="_blank" rel="noopener">{m.privacy}</a></p>
@@ -278,7 +288,8 @@
 		.solid, .google { min-height: 3rem; }
 		/* The countdown sits where "Send a new code" comes, at its height, so nothing moves when it does. */
 		.wait { display: inline-flex; align-items: center; min-height: 2.75rem; }
-		/* The link inside the fine print: padding makes the tap area 44px tall without moving the line. */
-		.fine a { padding: 0.75rem 0.25rem; }
+		/* The link after the fine print gets a row of its own, 44 px tall: padding on an inline link would stick out
+		   below the sheet's scrolling box and make it scroll. */
+		.fine a { display: flex; align-items: center; width: fit-content; min-height: 2.75rem; }
 	}
 </style>

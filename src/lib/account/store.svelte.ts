@@ -1,3 +1,5 @@
+import { markOwnChart } from '$lib/form/draft';
+import { onScreen } from '$lib/share/current.svelte';
 import { authClient } from './client';
 import { isEmail, normalizeCode, normalizeEmail } from './input';
 
@@ -59,6 +61,8 @@ class AccountStore {
 		const changed = this.status !== status || (status === 'in' && this.email?.toLowerCase() !== email?.toLowerCase());
 		this.status = status;
 		this.email = email;
+		// A save waiting from a Google return belongs to the sign-in it came with, not to a later one.
+		if (changed) this.resumeSave = false;
 		if (changed) await Promise.all([...this.listeners].map((fn) => fn(status)));
 	}
 
@@ -163,8 +167,17 @@ class AccountStore {
 	async google(): Promise<void> {
 		this.sheet.error = null;
 		const store = session();
+		const save = this.pendingAfterSignIn !== null;
+		let hash = location.hash;
 		try {
-			store?.setItem(RETURN_KEY, JSON.stringify({ hash: location.hash, save: this.pendingAfterSignIn !== null }));
+			// A save for the visitor's own chart: it has no `#` in the address (only linked and pair charts do), so its
+			// short link goes along instead, marked as theirs, the way a language switch carries it. The page then opens
+			// it as their own chart, not a shared one, and the save form follows.
+			if (save && !hash && store && onScreen.mode === 'chart' && onScreen.fragment) {
+				hash = `#${onScreen.fragment}`;
+				markOwnChart(onScreen.fragment, store);
+			}
+			store?.setItem(RETURN_KEY, JSON.stringify({ hash, save }));
 		} catch {
 			/* blocked: the return then lands on the page without the chart */
 		}

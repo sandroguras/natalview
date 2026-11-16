@@ -425,7 +425,9 @@ const en = {
 		/** The sign-in sheet's first line when deleting needs a fresh sign-in. */
 		deleteAgain: 'For safety, sign in again, then delete.',
 		/** The sign-in sheet's first line when it opened from "Save to My people". */
-		saveNeedsAccount: 'Sign in to save charts to My people.'
+		saveNeedsAccount: 'Sign in to save charts to My people.',
+		/** Signed in, the account's list couldn't be read: in My people, and on a save that was refused for it. */
+		listFailed: 'Couldn’t load your charts. Check the connection and reload.'
 	},
 	/** The Vedic (Jyotish) chart page at /vedic. */
 	vedic: {

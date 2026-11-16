@@ -72,6 +72,7 @@
 	@media (max-width: 53.75em), (pointer: coarse) and (max-height: 32em) {
 		.top { padding: 1rem 1rem 0; }
 		.tag { display: none; }
+		/* 8 px between the buttons at every phone width (the logo narrows instead, see .logo). */
 		.right { gap: 0.5rem; }
 		/* Phones: the icon and the count (Sign in: the icon); the word doesn't fit beside the language and the theme. */
 		.pill .label { display: none; }
@@ -90,7 +91,6 @@
 	   icon on every page here: its word ("Тёмная", "Dunkel") pushed the row past the screen's edge. */
 	@media (max-width: 24em) {
 		.top:has(.crowded) .logo { height: 2.25rem; }
-		.crowded { gap: 0.375rem; }
 		.right :global(.mode span) { display: none; }
 		.right :global(.mode) { box-sizing: border-box; width: 2.75rem; height: 2.75rem; min-height: 2.75rem; padding: 0; justify-content: center; }
 	}
