@@ -158,6 +158,8 @@
 	button.name { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline dotted var(--faint); text-underline-offset: 0.25rem; }
 	button.name:hover, button.name[aria-expanded='true'] { color: var(--metal); }
 	button.name:focus-visible { outline: 2px solid var(--metal); outline-offset: 2px; }
+	/* Touch: the name's tap area grows past the word (padding taken back by the margin, so nothing moves) to 44px. */
+	@media (pointer: coarse) { button.name { padding: 0.75rem 0.5rem; margin: -0.75rem -0.5rem; } }
 	.hint { font-size: 0.75rem; color: var(--faint); margin: 0.75rem 0 0; }
 	@media (max-width: 70em) { .hint { margin-top: 0; } }
 	.s { width: 1.875rem; min-width: 1.875rem; text-align: center; }

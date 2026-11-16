@@ -23,9 +23,17 @@
 		if (e && e.type === 'click' && (e.target as HTMLElement).closest?.(openers)) return;
 		tip = null;
 	}
+
+	/** Keyboard: focus moving on to anything but the open tip's own name closes it. */
+	function blurClose(e: FocusEvent) {
+		if (!tip) return;
+		const el = e.target as HTMLElement;
+		if (bubble?.contains(el) || el.getAttribute?.('aria-expanded') === 'true') return;
+		tip = null;
+	}
 </script>
 
-<svelte:window onclick={close} onscroll={() => close()} onresize={() => close()} onkeydown={(e) => e.key === 'Escape' && close()} />
+<svelte:window onclick={close} onfocusin={blurClose} onscroll={() => close()} onresize={() => close()} onkeydown={(e) => e.key === 'Escape' && close()} />
 
 {#if tip}
 	<div class="tip" class:above={tip.above} id="placement-tip" role="tooltip" use:portal bind:this={bubble} style="left: {tip.x}px; top: {tip.y}px; --ax: {tip.ax}px">

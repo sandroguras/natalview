@@ -148,6 +148,9 @@
 	.name { font: inherit; color: inherit; background: none; border: 0; padding: 0; }
 	button.name { cursor: pointer; text-decoration: underline dotted var(--faint); text-underline-offset: 0.25rem; }
 	button.name:hover { color: var(--metal); }
+	button.name:focus-visible { outline: 2px solid var(--metal); outline-offset: 2px; }
+	/* Touch: the name's tap area grows past the word (padding taken back by the margin, so nothing moves), as tall as the row. */
+	@media (pointer: coarse) { button.name { padding: 0.5rem 0.5rem; margin: -0.5rem -0.5rem; } }
 	sup { color: var(--hard); font: 500 0.5625rem var(--mono); margin-left: 2px; }
 	.s { width: 1.875rem; min-width: 1.875rem; text-align: center; font-size: 1.0625rem; border-bottom: 1px solid var(--line); }
 	.d { width: 4.125rem; min-width: 4.125rem; font: 500 0.8125rem var(--mono); border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; white-space: nowrap; }
