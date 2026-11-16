@@ -30,4 +30,19 @@ describe('migrate', () => {
 		expect(await tableExists('ok')).toBe(false);
 		expect(await tableExists('_migrations')).toBe(false);
 	});
+
+	it('a file may hold several statements, comments included', async () => {
+		fresh();
+		const text = '-- first\ncreate table a (x int);\ncreate index on a (x);\n\n-- second\ncreate table b (y int);\n-- done\n';
+		await migrate(db, { '0001_many.sql': text });
+		expect(await tableExists('a')).toBe(true);
+		expect(await tableExists('b')).toBe(true);
+	});
+
+	it('a file whose second statement is broken leaves nothing behind', async () => {
+		fresh();
+		await expect(migrate(db, { '0001_half.sql': 'create table a (x int);\nnonsense;\n' })).rejects.toThrow();
+		expect(await tableExists('a')).toBe(false);
+		expect(await tableExists('_migrations')).toBe(false);
+	});
 });

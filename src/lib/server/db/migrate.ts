@@ -1,3 +1,6 @@
+// A migration file may hold several statements. PGlite runs one statement per query, so we split a file on
+// every semicolon that ends a line. The rule for writing migrations: never end a line with a semicolon inside
+// a statement (no multi-line function bodies, no semicolons at a line end inside string literals).
 import { sql, type Kysely } from 'kysely';
 
 /** The migration files bundled with the site: file name to SQL text. */
@@ -12,6 +15,14 @@ const LOCK_KEY = 4207;
 /** Keeps just the file name of a glob key such as './migrations/0001_a.sql'. */
 function baseName(path: string): string {
 	return path.slice(path.lastIndexOf('/') + 1);
+}
+
+/** Splits a migration file into its statements, dropping empty and comment-only pieces. */
+function statements(text: string): string[] {
+	return text
+		.split(/;[ \t]*(?:\r?\n|$)/)
+		.map((piece) => piece.trim())
+		.filter((piece) => piece.replace(/^\s*--.*$/gm, '').trim() !== '');
 }
 
 /**
@@ -33,7 +44,7 @@ export async function migrate(db: Kysely<any>, files: Record<string, string> = b
 		const applied = new Set(done.rows.map((r) => r.name));
 		for (const [name, text] of ordered) {
 			if (applied.has(name)) continue;
-			await sql.raw(text).execute(trx);
+			for (const statement of statements(text)) await sql.raw(statement).execute(trx);
 			await sql`insert into _migrations (name) values (${name})`.execute(trx);
 		}
 	});
