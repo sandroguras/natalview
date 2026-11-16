@@ -48,10 +48,12 @@ export function authOptions(deps: AuthDeps) {
 		account: { encryptOAuthTokens: true },
 		disabledPaths: UNUSED_CODE_ROUTES,
 		// Kept in the database: a Vercel function's memory lasts one instance, so it can't count across requests.
+		// Each count is a row keyed by the visitor's IP address. Every page asks for the session once, signed in or
+		// not, so that read is not counted: a visitor who never signs in leaves no IP address in the database.
 		rateLimit: {
 			enabled: true,
 			storage: 'database',
-			customRules: { '/email-otp/send-verification-otp': { window: 60, max: 3 } }
+			customRules: { '/email-otp/send-verification-otp': { window: 60, max: 3 }, '/get-session': false }
 		},
 		// Vercel sets x-real-ip to the visitor's address; x-forwarded-for is the fallback elsewhere.
 		advanced: { ipAddress: { ipAddressHeaders: ['x-real-ip', 'x-forwarded-for'] } },

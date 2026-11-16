@@ -363,7 +363,7 @@ const pl: Messages = {
 		thisIsMe: 'To ja',
 		notMe: 'To nie ja',
 		meTag: 'ja',
-		local: 'Zapisane na twoim koncie, zaszyfrowane. Widzisz je tylko ty.',
+		local: 'Zapisane na twoim koncie, zaszyfrowane.',
 		cancel: 'Anuluj',
 		saveButton: 'Zapisz',
 		savedAs: (name: string) => `Zapisano jako ${name}`,

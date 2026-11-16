@@ -364,7 +364,7 @@ const it: Messages = {
 		thisIsMe: 'Sono io',
 		notMe: 'Non sono io',
 		meTag: 'io',
-		local: 'Salvato nel tuo account, cifrato. Solo tu puoi vederlo.',
+		local: 'Salvato nel tuo account, cifrato.',
 		cancel: 'Annulla',
 		saveButton: 'Salva',
 		savedAs: (name: string) => `Salvato come ${name}`,

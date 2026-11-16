@@ -361,7 +361,7 @@ const ro: Messages = {
 		thisIsMe: 'Sunt eu',
 		notMe: 'Nu sunt eu',
 		meTag: 'eu',
-		local: 'Se salvează în contul tău, criptată. Doar tu o poți vedea.',
+		local: 'Se salvează în contul tău, criptată.',
 		cancel: 'Anulează',
 		saveButton: 'Salvează',
 		savedAs: (name: string) => `S-a salvat ca ${name}`,

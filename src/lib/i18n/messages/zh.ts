@@ -347,7 +347,7 @@ const zh: Messages = {
 		thisIsMe: '这是我',
 		notMe: '不是我',
 		meTag: '我',
-		local: '加密保存在你的账户里，只有你能看到。',
+		local: '加密保存在你的账户里。',
 		cancel: '取消',
 		saveButton: '保存',
 		savedAs: (name: string) => `已保存为“${name}”`,

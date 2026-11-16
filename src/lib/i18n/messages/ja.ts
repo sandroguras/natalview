@@ -347,7 +347,7 @@ const ja: Messages = {
 		thisIsMe: 'これは自分',
 		notMe: '自分ではない',
 		meTag: '自分',
-		local: 'アカウントに暗号化して保存されます。見られるのはあなただけです。',
+		local: 'アカウントに暗号化して保存されます。',
 		cancel: 'キャンセル',
 		saveButton: '保存',
 		savedAs: (name: string) => `「${name}」として保存しました`,

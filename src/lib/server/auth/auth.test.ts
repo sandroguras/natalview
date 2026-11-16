@@ -183,6 +183,28 @@ describe('sign-in with an emailed code', () => {
 		expect(sendCode).toHaveBeenCalledTimes(1);
 	});
 
+	it('a session read on a page view counts nothing, so no IP address is stored', async () => {
+		const { auth, db } = await setup();
+		const read = () => auth.handler(new Request('http://localhost:5173/api/auth/get-session', { headers: { 'x-real-ip': '203.0.113.7' } }));
+		for (let i = 0; i < 3; i++) expect((await read()).status).toBe(200);
+		expect(await db.selectFrom('rateLimit' as never).selectAll().execute()).toEqual([]);
+	});
+
+	it('sending a code is still counted per IP address (and so is stored)', async () => {
+		const { auth, db } = await setup();
+		const send = () =>
+			auth.handler(
+				new Request('http://localhost:5173/api/auth/email-otp/send-verification-otp', {
+					method: 'POST',
+					headers: { 'content-type': 'application/json', 'x-real-ip': '203.0.113.7' },
+					body: JSON.stringify({ email: EMAIL, type: 'sign-in' })
+				})
+			);
+		expect((await send()).status).toBe(200);
+		const rows = (await db.selectFrom('rateLimit' as never).selectAll().execute()) as { key: string }[];
+		expect(rows.map((r) => r.key)).toEqual([expect.stringContaining('203.0.113.7')]);
+	});
+
 	it('deleting the user removes their people row', async () => {
 		const { auth, db, sendCode } = await setup();
 		const code = await askForCode(auth, sendCode);

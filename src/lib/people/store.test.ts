@@ -368,8 +368,12 @@ describe('fix round 1', () => {
 		vi.stubGlobal('location', { origin: 'https://x.test', pathname: '/', hash });
 		if (save) account.openSignIn('save', () => {});
 		else account.openSignIn('header');
+		const before = Date.now();
 		await account.google();
-		return JSON.parse(sessionStorage.getItem('natal-signin-return') ?? 'null') as { hash: string; save: boolean };
+		const { at, ...parked } = JSON.parse(sessionStorage.getItem('natal-signin-return') ?? 'null') as { hash: string; save: boolean; at: number };
+		// When the visitor left for Google, so the return counts only for a session made after it.
+		expect(at).toBeGreaterThanOrEqual(before);
+		return parked;
 	}
 
 	it('Google with a save for the visitor\'s own chart parks its short link, marked as theirs', async () => {

@@ -27,6 +27,12 @@
 	<meta property="og:description" content={p.description} />
 	<meta property="og:url" content={SITE_URL + privacyPath(i18n.locale)} />
 	<meta property="og:locale" content={OG_LOCALE[i18n.locale]} />
+	<!-- The site's preview picture, as every other page has (see +layout.svelte). -->
+	<meta property="og:image" content={`${SITE_URL}/brand/og.jpg`} />
+	<meta property="og:image:width" content="1200" />
+	<meta property="og:image:height" content="630" />
+	<meta property="og:image:alt" content={SITE_NAME} />
+	<meta name="twitter:card" content="summary_large_image" />
 </svelte:head>
 
 <header class="top">
@@ -96,19 +102,19 @@
 		/* Edges in line with the header and footer (1rem), as the home page's form card. */
 		.policy { width: auto; margin: 1.5rem 1rem 2.5rem; padding: 1.75rem 1.25rem 2rem; }
 		section { margin-top: 2rem; }
+		/* The theme button as its round icon, as in the site's header on phones (its label stays for screen readers):
+		   its word ("Светлая", "Тёмная") pushed the row past the screen's edge at 360 px and into the margin at 390. */
+		.right :global(.mode span) { display: none; }
+		.right :global(.mode) { box-sizing: border-box; width: 2.75rem; height: 2.75rem; min-height: 2.75rem; padding: 0; justify-content: center; }
 	}
 	@media (pointer: coarse) {
 		.langs a { min-width: 2.75rem; min-height: 2.75rem; padding: 0 0.5rem; }
 	}
-	/* Narrow phones: the theme button as its round icon, as in the site's header. Its word ("Тёмная") pushed the row
-	   past the screen's edge at 360 px. */
-	@media (max-width: 24em) {
-		.right :global(.mode span) { display: none; }
-		.right :global(.mode) { box-sizing: border-box; width: 2.75rem; height: 2.75rem; min-height: 2.75rem; padding: 0; justify-content: center; }
-	}
-	/* 320 px: the header's gaps and the logo give up a little, never the 44 px buttons; the title's long word
-	   ("конфиденциальности") gets a size that fits the plate. */
-	@media (max-width: 21em) {
+	/* Should a font run wider than measured, the title's word breaks rather than leaving the plate. */
+	h1 { overflow-wrap: break-word; }
+	/* Up to 352 px the header (343 px at full size) gives up a little of its gaps and logo, never the 44 px buttons,
+	   and the title's long word ("конфиденциальности", 270 px at full size) gets a size that fits the plate. */
+	@media (max-width: 22em) {
 		.top { gap: 0.5rem; }
 		.right { gap: 0.25rem; }
 		.langs { gap: 0; }

@@ -155,7 +155,7 @@
 		if (busy) return;
 		busy = true;
 		errorAt = 'field';
-		const ok = await account.sendCode(view.email);
+		const ok = await account.sendCode(view.email, true);
 		busy = false;
 		if (!ok || !account.sheet.open) return;
 		code = '';

@@ -350,7 +350,7 @@ const tr: Messages = {
 		thisIsMe: 'Bu benim',
 		notMe: 'Ben değilim',
 		meTag: 'ben',
-		local: 'Hesabında şifreli olarak saklanır. Yalnızca sen görebilirsin.',
+		local: 'Hesabında şifreli olarak saklanır.',
 		cancel: 'Vazgeç',
 		saveButton: 'Kaydet',
 		savedAs: (name: string) => `${name} olarak kaydedildi`,

@@ -366,7 +366,7 @@ const en = {
 		thisIsMe: 'This is me',
 		notMe: 'Not me',
 		meTag: 'me',
-		local: 'Saved to your account, encrypted. Only you can see it.',
+		local: 'Saved to your account, encrypted.',
 		cancel: 'Cancel',
 		saveButton: 'Save',
 		savedAs: (name: string) => `Saved as ${name}`,

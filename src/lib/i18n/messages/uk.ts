@@ -376,7 +376,7 @@ const uk: Messages = {
 		thisIsMe: 'Це я',
 		notMe: 'Не я',
 		meTag: 'я',
-		local: 'Зберігається у твоєму акаунті в зашифрованому вигляді. Бачиш її лише ти.',
+		local: 'Зберігається у твоєму акаунті в зашифрованому вигляді.',
 		cancel: 'Скасувати',
 		saveButton: 'Зберегти',
 		savedAs: (name: string) => `Збережено як ${name}`,
@@ -417,7 +417,7 @@ const uk: Messages = {
 		errors: {
 			email: 'Це не схоже на адресу пошти.',
 			code: 'Код не підходить. Спробуй ще раз.',
-			expired: 'Код уже не діє. Отримай новий.',
+			expired: 'Код уже не діє. Запроси новий.',
 			unavailable: 'Вхід через пошту зараз недоступний.',
 			network: 'Немає з’єднання. Спробуй ще раз.',
 			'too-many': 'Забагато спроб. Зачекай хвилину й отримай новий код.'
@@ -430,7 +430,7 @@ const uk: Messages = {
 		/** Over the list in My people, signed out with people saved in this browser. */
 		keepBanner: 'Увійди, щоб ці карти були на всіх твоїх пристроях.',
 		deleteAccount: 'Видалити акаунт',
-		deleteAsk: 'Видалити акаунт і всі збережені карти? Це не можна скасувати.',
+		deleteAsk: 'Видалити акаунт і всі збережені карти? Цього не можна скасувати.',
 		deleteConfirm: 'Видалити',
 		/** The sign-in sheet's first line when deleting needs a fresh sign-in. */
 		deleteAgain: 'Для безпеки увійди ще раз, а потім видали акаунт.',

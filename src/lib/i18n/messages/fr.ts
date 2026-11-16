@@ -379,7 +379,7 @@ const fr: Messages = {
 		thisIsMe: 'C’est moi',
 		notMe: 'Ce n’est pas moi',
 		meTag: 'moi',
-		local: 'Enregistré dans votre compte, chiffré. Visible par vous uniquement.',
+		local: 'Enregistré dans votre compte, chiffré.',
 		cancel: 'Annuler',
 		saveButton: 'Enregistrer',
 		savedAs: (name: string) => `Enregistré sous ${name}`,

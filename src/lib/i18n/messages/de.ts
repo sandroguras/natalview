@@ -95,7 +95,7 @@ const de: Messages = {
 		meanNode: 'Mittlerer Knoten',
 		trueNode: 'Wahrer Knoten',
 		cast: 'Horoskop berechnen',
-		privacy: 'Wird in deinem Browser berechnet. Gespeichert nur, wenn du dich anmeldest und es speicherst.'
+		privacy: 'Wird in deinem Browser berechnet. Nur gespeichert, wenn du dich anmeldest und es speicherst.'
 	},
 	place: {
 		label: 'Geburtsort',
@@ -294,7 +294,7 @@ const de: Messages = {
 		secondTitle: 'Zweite Person',
 		next: 'Weiter: zweite Person',
 		edit: 'Ändern',
-		secondLocal: 'Das Horoskop der zweiten Person wird in deinem Browser berechnet. Gespeichert nur, wenn du dich anmeldest und es speicherst.',
+		secondLocal: 'Das Horoskop der zweiten Person wird in deinem Browser berechnet. Nur gespeichert, wenn du dich anmeldest und es speicherst.',
 		sameSettings: (s: string) => `Dieselben Einstellungen wie beim ersten Horoskop: ${s}`,
 		show: 'Kompatibilität anzeigen',
 		cancel: 'Abbrechen',
@@ -364,7 +364,7 @@ const de: Messages = {
 		thisIsMe: 'Das bin ich',
 		notMe: 'Nicht ich',
 		meTag: 'ich',
-		local: 'In deinem Konto gespeichert, verschlüsselt. Nur du kannst es sehen.',
+		local: 'In deinem Konto gespeichert, verschlüsselt.',
 		cancel: 'Abbrechen',
 		saveButton: 'Speichern',
 		savedAs: (name: string) => `Als ${name} gespeichert`,

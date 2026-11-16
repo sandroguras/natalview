@@ -10,6 +10,11 @@ export type SignInVia = 'header' | 'save' | 'people';
 
 /** Where a Google sign-in parks the page's `#` part (birth data, never sent to a server) and a pending save. */
 const RETURN_KEY = 'natal-signin-return';
+/**
+ * How far this browser's clock may be off the server's when a Google return is matched to its session: the session
+ * is the server's, the time the visitor left for Google is this browser's.
+ */
+const CLOCK_SLACK_MS = 5 * 60 * 1000;
 
 /** Blocked site data makes even touching `sessionStorage` throw. */
 function session(): Storage | null {
@@ -91,18 +96,20 @@ class AccountStore {
 		this.status = s?.user ? 'in' : 'out';
 		this.email = s?.user?.email ?? null;
 		if (back.google && this.status === 'in') {
-			// Only a return from Google counts, not every page load with a session.
-			track('sign_in_done', { method: 'google' });
+			// Only a return from Google counts, not every page load with a session, and only with a session made after
+			// leaving for Google: an older one (signed in already, or by email after backing out of Google) is not it.
+			const made = new Date(s?.session?.createdAt ?? 0).getTime();
+			if (back.at !== null && made >= back.at - CLOCK_SLACK_MS) track('sign_in_done', { method: 'google' });
 			if (back.save) this.resumeSave = true;
 		}
 	}
 	/**
-	 * Back from Google: says whether this page load is the return from Google, puts the page's `#` part back and says
-	 * whether a save was waiting. A save only with a `#` part: with none (the visitor's own chart isn't in the address)
-	 * no chart comes back, and the form would open on a later one.
+	 * Back from Google: says whether this page load is the return from Google (and when the visitor left for it), puts
+	 * the page's `#` part back and says whether a save was waiting. A save only with a `#` part: with none (the
+	 * visitor's own chart isn't in the address) no chart comes back, and the form would open on a later one.
 	 */
-	private takeGoogleReturn(): { google: boolean; save: boolean } {
-		const none = { google: false, save: false };
+	private takeGoogleReturn(): { google: boolean; save: boolean; at: number | null } {
+		const none = { google: false, save: false, at: null };
 		const store = session();
 		if (!store) return none;
 		let raw: string | null;
@@ -115,13 +122,14 @@ class AccountStore {
 			return none;
 		}
 		try {
-			const parked = JSON.parse(raw) as { hash?: string; save?: boolean };
-			if (typeof parked.hash !== 'string' || parked.hash.length < 2 || !parked.hash.startsWith('#')) return { google: true, save: false };
+			const parked = JSON.parse(raw) as { hash?: string; save?: boolean; at?: number };
+			const at = typeof parked.at === 'number' && Number.isFinite(parked.at) ? parked.at : null;
+			if (typeof parked.hash !== 'string' || parked.hash.length < 2 || !parked.hash.startsWith('#')) return { google: true, save: false, at };
 			history.replaceState(history.state, '', location.pathname + parked.hash);
-			return { google: true, save: parked.save === true };
+			return { google: true, save: parked.save === true, at };
 		} catch {
 			/* damaged: back from Google all the same, without the chart */
-			return { google: true, save: false };
+			return { google: true, save: false, at: null };
 		}
 	}
 
@@ -140,7 +148,8 @@ class AccountStore {
 		this.sheet = { ...this.sheet, open: false, error: null };
 	}
 
-	async sendCode(raw: string): Promise<boolean> {
+	/** Mails a sign-in code; `resend` is "Send a new code" (for analytics only). */
+	async sendCode(raw: string, resend = false): Promise<boolean> {
 		const email = normalizeEmail(raw);
 		this.sheet = { ...this.sheet, email, error: null };
 		if (!isEmail(email)) {
@@ -157,7 +166,7 @@ class AccountStore {
 			this.sheet.error = 'network';
 			return false;
 		}
-		track('sign_in_code_sent');
+		track('sign_in_code_sent', { resend: resend ? '1' : '0' });
 		this.sheet.step = 'code';
 		return true;
 	}
@@ -178,6 +187,12 @@ class AccountStore {
 		const email = this.sheet.email;
 		this.pendingAfterSignIn = null;
 		this.sheet = { open: false, step: 'email', email: '', error: null };
+		// Signed in by email: a Google return parked earlier (left for Google, then came back without it) is over.
+		try {
+			session()?.removeItem(RETURN_KEY);
+		} catch {
+			/* blocked: nothing was parked */
+		}
 		track('sign_in_done', { method: 'email' });
 		await this.set('in', email);
 		then?.();
@@ -198,7 +213,7 @@ class AccountStore {
 				hash = `#${onScreen.fragment}`;
 				markOwnChart(onScreen.fragment, store);
 			}
-			store?.setItem(RETURN_KEY, JSON.stringify({ hash, save }));
+			store?.setItem(RETURN_KEY, JSON.stringify({ hash, save, at: Date.now() }));
 		} catch {
 			/* blocked: the return then lands on the page without the chart */
 		}

@@ -69,6 +69,7 @@ describe('sign-in events', () => {
 		await account.sendCode('Anna@Example.com');
 		await account.verify('123456');
 		expect(sent().map(([name]) => name)).toEqual(['sign_in_start', 'sign_in_code_sent', 'sign_in_done']);
+		expect(sent()[1]).toEqual(['sign_in_code_sent', { resend: '0', lang: 'en' }]);
 		expect(sent()[2]).toEqual(['sign_in_done', { method: 'email', lang: 'en' }]);
 		expect(JSON.stringify(vercelTrack.mock.calls)).not.toContain('@');
 	});
@@ -88,13 +89,50 @@ describe('sign-in events', () => {
 		expect(sent()).toEqual([]);
 	});
 
-	it('counts a return from Google that signed in, once', async () => {
+	it('marks "Send a new code" as a resend', async () => {
+		const account = await fresh(false);
+		await account.sendCode('anna@example.com');
+		await account.sendCode('anna@example.com', true);
+		expect(sent()).toEqual([
+			['sign_in_code_sent', { resend: '0', lang: 'en' }],
+			['sign_in_code_sent', { resend: '1', lang: 'en' }]
+		]);
+	});
+
+	/** A page load back from Google: the parked return (left for Google at `at`) and a session made at `made`. */
+	async function back(at: number | undefined, made: number) {
 		vi.resetModules();
-		session.data = { user: { email: 'anna@example.com' }, session: {} };
-		sessionStorage.setItem('natal-signin-return', JSON.stringify({ hash: '', save: false }));
+		session.data = { user: { email: 'anna@example.com' }, session: { createdAt: new Date(made).toISOString() } };
+		sessionStorage.setItem('natal-signin-return', JSON.stringify({ hash: '', save: false, at }));
 		const { account } = await import('./store.svelte');
 		await account.load();
+	}
+
+	it('counts a return from Google that signed in, once', async () => {
+		const left = Date.now() - 20_000;
+		await back(left, left + 15_000);
 		expect(sent()).toEqual([['sign_in_done', { method: 'google', lang: 'en' }]]);
+	});
+
+	it('allows for this browser\'s clock being a little ahead of the server\'s', async () => {
+		const left = Date.now();
+		await back(left, left - 60_000);
+		expect(sent()).toEqual([['sign_in_done', { method: 'google', lang: 'en' }]]);
+	});
+
+	it('counts no Google sign-in for a session made well before leaving for Google, or with no time parked', async () => {
+		const left = Date.now();
+		await back(left, left - 3 * 60 * 60_000);
+		await back(undefined, left);
+		expect(sent()).toEqual([]);
+	});
+
+	it('an email sign-in ends a Google return parked earlier', async () => {
+		const account = await fresh(false);
+		sessionStorage.setItem('natal-signin-return', JSON.stringify({ hash: '', save: false, at: Date.now() }));
+		await account.sendCode('anna@example.com');
+		await account.verify('123456');
+		expect(sessionStorage.getItem('natal-signin-return')).toBeNull();
 	});
 
 	it('counts no Google sign-in on an ordinary page load with a session, or a return that didn’t sign in', async () => {

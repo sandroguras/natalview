@@ -359,7 +359,7 @@ const pt: Messages = {
 		thisIsMe: 'Sou eu',
 		notMe: 'Não sou eu',
 		meTag: 'eu',
-		local: 'Salvo na sua conta, com criptografia. Só você pode ver.',
+		local: 'Salvo na sua conta, com criptografia.',
 		cancel: 'Cancelar',
 		saveButton: 'Salvar',
 		savedAs: (name: string) => `Salvo como ${name}`,
