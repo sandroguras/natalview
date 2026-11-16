@@ -32,7 +32,7 @@
 		{#if peopleButton}
 			<button type="button" class="people" aria-haspopup="dialog" aria-label="{msg.people.title}: {people.list.length}" onclick={() => people.openSheet()}>
 				<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2" /><path d="M3.5 19c.6-3.4 2.8-5.3 5.5-5.3s4.9 1.9 5.5 5.3" /><circle cx="16.5" cy="9.5" r="2.6" /><path d="M15.2 14.1c2.6-.4 4.6 1.3 5.3 4.4" /></svg>
-				<span class="word" aria-hidden="true">{msg.people.header}</span><span class="n" aria-hidden="true">{people.list.length}</span>
+				<span class="label" aria-hidden="true">{msg.people.header}</span><span class="n" aria-hidden="true">{people.list.length}</span>
 			</button>
 		{/if}
 		<LanguageSwitcher {page} /><ThemeToggle />
@@ -58,7 +58,7 @@
 		.tag { display: none; }
 		.right { gap: 0.5rem; }
 		/* Phones: the icon and the count; the word doesn't fit beside the language and the theme. */
-		.people .word { display: none; }
+		.people .label { display: none; }
 		.people { padding: 0 0.75rem; gap: 0.3125rem; }
 		/* The three buttons on one line, one height (44 px touch targets): the People pill was 36 px beside 44 px ones. */
 		.people, .right :global(.trigger), .right :global(.mode) { box-sizing: border-box; height: 2.75rem; min-height: 2.75rem; }
