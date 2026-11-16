@@ -3,10 +3,14 @@
 	import { SIGN_GLYPHS, elementOf } from '$lib/astro/glyphs';
 	import { i18n } from '$lib/i18n/locale.svelte';
 	import { LOCALE_INFO } from '$lib/i18n/locales';
+	import { loadMeanings, type MeaningTexts } from '$lib/content/meanings';
 	import { TABLE_BUILD_MS, quickCssScale, quickRowWindow, rowPhase, type QuickPace } from '$lib/table/tableModel';
+	import TipBubble from '$lib/table/TipBubble.svelte';
+	import { toggleTipAt, type Tip } from '$lib/table/tip';
 	import { easeOut, progress } from '$lib/wheel/timeline';
 	import { GRAHA_GLYPHS } from './glyphs';
 	import { eitherOf } from './names';
+	import { vedicTipTexts } from './tips';
 	import type { VedicChart, VedicPoint } from './types';
 
 	/**
@@ -41,6 +45,24 @@
 	/** The lagna is a short word (as the home table's AC), the grahas their glyphs. */
 	const glyph = (p: VedicPoint) => (p.id === 'lagna' ? m.vedic.abbr.lagna : GRAHA_GLYPHS[p.id]);
 	const pada = (p: VedicPoint) => (p.nakshatras.length === 1 && p.pada !== null ? m.vedic.table.pada(p.pada) : null);
+
+	// The home table's tooltips on the names: the sign's text, and the house's under it. House texts come in their
+	// own file, fetched once the table is on screen.
+	let meanings = $state<MeaningTexts | null>(null);
+	$effect(() => {
+		const locale = i18n.locale;
+		loadMeanings(locale).then((x) => {
+			if (i18n.locale === locale) meanings = x;
+		});
+	});
+	let tip = $state<Tip | null>(null);
+	const tipTexts = (p: VedicPoint) => vedicTipTexts(i18n.texts, meanings, p);
+
+	function showTip(e: MouseEvent, p: VedicPoint, texts: { sign: string | null; house: string | null }) {
+		const title = m.table.inSign(names(p).name, sign(p));
+		const house = texts.house && p.house !== null ? [{ title: m.table.house(p.house), text: texts.house }] : undefined;
+		tip = toggleTipAt(tip, { id: p.id, title, text: texts.sign, subs: house }, e);
+	}
 </script>
 
 <!-- Without a birth time the degree shows "≈", and a screen reader hears the word ("about 19°21'"). -->
@@ -59,7 +81,8 @@
 {/snippet}
 
 <!-- The home table's grid: a glyph box, the name, the sign, the degree, a house box, then the nakshatra apart. -->
-<div class="scroll" class:still style="--k: {k}">
+<div class="wrap" class:still style="--k: {k}">
+<div class="scroll">
 	<table class:untimed={!chart.timeKnown}>
 		<thead>
 			<tr>
@@ -80,11 +103,21 @@
 				{@const phase = rowPhase(i, false, t, pace)}
 				{@const live = phase === 'live'}
 				{@const lon = live ? liveLon(i, p) : p.lon}
+				{@const texts = phase === 'done' ? tipTexts(p) : null}
 				<!-- The sign's name, the house, the nakshatra and the pada wait (hidden, keeping their room) until the row lands. -->
 				<tr class={phase} class:lit={phase !== 'waiting'} class:lagna={p.id === 'lagna'} class:first={i === 0}>
 					<td class="g" class:sym={p.id !== 'lagna'} class:txt={p.id === 'lagna'} aria-hidden="true">{glyph(p)}</td>
 					<td class="n">
-						<span class="name">{n.name}</span>{#if p.retrograde}<sup><span aria-hidden="true">R</span><span class="sr">{m.table.retrograde}</span></sup>{/if}{#if n.beside}<span class="beside">{n.beside}</span>{/if}
+						{#if texts}
+							<button
+								class="name"
+								aria-expanded={tip?.id === p.id}
+								aria-describedby={tip?.id === p.id ? 'placement-tip' : undefined}
+								onclick={(e) => showTip(e, p, texts)}
+							>{n.name}</button>
+						{:else}
+							<span class="name">{n.name}</span>
+						{/if}{#if p.retrograde}<sup><span aria-hidden="true">R</span><span class="sr">{m.table.retrograde}</span></sup>{/if}{#if n.beside}<span class="beside">{n.beside}</span>{/if}
 					</td>
 					<td class="s">{#if live}{@render rollingGlyph(lon)}{:else}{@render signGlyph(p)}{/if}</td>
 					<!-- On phones the glyph moves before the sign and the degree under it (their own cells are hidden there). -->
@@ -98,6 +131,9 @@
 			{/each}
 		</tbody>
 	</table>
+</div>
+<p class="hint">{m.vedic.table.hint}</p>
+<TipBubble bind:tip openers="button.name" />
 </div>
 
 <style>
@@ -118,6 +154,12 @@
 	.beside { margin-left: 0.375rem; font-weight: 400; color: var(--dim); }
 	sup { color: var(--hard); font: 500 0.5625rem var(--mono); margin-left: 2px; }
 	.lagna .name { color: var(--metal); }
+	/* As the home table's names: a dotted underline says there is more to read. */
+	button.name { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline dotted var(--faint); text-underline-offset: 0.25rem; }
+	button.name:hover, button.name[aria-expanded='true'] { color: var(--metal); }
+	button.name:focus-visible { outline: 2px solid var(--metal); outline-offset: 2px; }
+	.hint { font-size: 0.75rem; color: var(--faint); margin: 0.75rem 0 0; }
+	@media (max-width: 70em) { .hint { margin-top: 0; } }
 	.s { width: 1.875rem; min-width: 1.875rem; text-align: center; }
 	td.s { font-size: 1.0625rem; border-bottom: 1px solid var(--line); }
 	.unsure { opacity: 0.6; }
@@ -167,6 +209,7 @@
 	 */
 	@media (max-width: 53.75em), (pointer: coarse) and (max-height: 32em) {
 		.scroll { padding-bottom: 0; }
+		.hint { margin-top: 0.75rem; }
 		table { width: 100%; }
 		th { white-space: normal; }
 		th.n, th.sn, th.k { padding-left: 0.375rem; }

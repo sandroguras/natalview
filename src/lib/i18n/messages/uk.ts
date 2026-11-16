@@ -260,7 +260,8 @@ const uk: Messages = {
 		source: 'Відкритий код (AGPL-3.0)',
 		engine: 'Розраховано за допомогою Swiss Ephemeris',
 		places: 'Місця: GeoNames (CC BY 4.0)',
-		purpose: 'Для розваги та самопізнання'
+		purpose: 'Для розваги та самопізнання',
+		bot: 'Бот у Telegram'
 	},
 	ai: {
 		intro: [
@@ -413,6 +414,7 @@ const uk: Messages = {
 			nakshatra: 'Накшатра',
 			approx: 'близько',
 			pada: (n: number) => `пада ${n}`,
+			hint: 'Натисни на назву планети, щоб прочитати коротке пояснення.',
 			or: (a: string, b: string) => `${a} або ${b}`
 		},
 		lagna: 'Лагна',

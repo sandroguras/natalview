@@ -234,7 +234,8 @@ const tr: Messages = {
 		source: 'Açık kaynak (AGPL-3.0)',
 		engine: 'Swiss Ephemeris ile hesaplandı',
 		places: 'Yerler: GeoNames (CC BY 4.0)',
-		purpose: 'Eğlence ve kendini tanıma amaçlıdır'
+		purpose: 'Eğlence ve kendini tanıma amaçlıdır',
+		bot: 'Telegram botu'
 	},
 	ai: {
 		intro: [
@@ -387,6 +388,7 @@ const tr: Messages = {
 			nakshatra: 'Nakşatra',
 			approx: 'yaklaşık',
 			pada: (n: number) => `${n}. pada`,
+			hint: 'Kısa bir açıklama için bir gezegenin adına dokun.',
 			or: (a: string, b: string) => `${a} ya da ${b}`
 		},
 		lagna: 'Lagna',

@@ -244,7 +244,9 @@ const en = {
 		source: 'Open source (AGPL-3.0)',
 		engine: 'Calculated with Swiss Ephemeris',
 		places: 'Places: GeoNames (CC BY 4.0)',
-		purpose: 'For entertainment and self-reflection'
+		purpose: 'For entertainment and self-reflection',
+		/** The site's chart bot on Telegram. */
+		bot: 'Telegram bot'
 	},
 	/** The instructions part of the AI text. The chart data under it always stays in English. */
 	ai: {
@@ -409,6 +411,8 @@ const en = {
 			/** Before a degree that is only approximate (birth time unknown). */
 			approx: 'about',
 			pada: (n: number) => `pada ${n}`,
+			/** Under the table: the names open a short meaning (the Vedic table has no aspects). */
+			hint: 'Tap a planet’s name for a short meaning.',
 			/** Two or three nakshatras a planet passes through on a day with no birth time. */
 			or: (a: string, b: string) => `${a} or ${b}`
 		},
