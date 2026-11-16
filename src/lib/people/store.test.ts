@@ -5,10 +5,11 @@ import { PEOPLE_KEY, type Person } from './people';
 
 const session = { data: null as unknown };
 const emailOtp = vi.fn();
+const social = vi.fn(async (..._a: unknown[]) => ({ data: {}, error: null }));
 vi.mock('$lib/account/client', () => ({
 	authClient: {
 		getSession: vi.fn(async () => session),
-		signIn: { emailOtp: (...a: unknown[]) => emailOtp(...a), social: vi.fn() },
+		signIn: { emailOtp: (...a: unknown[]) => emailOtp(...a), social: (...a: unknown[]) => social(...a) },
 		emailOtp: { sendVerificationOtp: vi.fn(async () => ({ data: { success: true }, error: null })) },
 		signOut: vi.fn(async () => ({ data: {}, error: null })),
 		deleteUser: vi.fn()
@@ -49,6 +50,7 @@ beforeEach(() => {
 	fetchMock = vi.fn(async (url: string) => (url === '/api/account/options' ? reply(200, { google: false }) : (queue.shift() ?? fallback)));
 	vi.stubGlobal('fetch', fetchMock);
 	emailOtp.mockReset();
+	social.mockClear();
 });
 
 const stored = [person('a', 'Ann', '1990-01-01'), person('b', 'Bo', '1991-02-02')];
@@ -126,7 +128,107 @@ describe('people in an account', () => {
 	});
 });
 
+describe('overlapping edits and sign-out', () => {
+	const sg = stored[0].signs;
+	async function signedIn() {
+		const t = await fresh(true);
+		queue.push(reply(200, { people: stored, version: 3 }));
+		await t.people.load();
+		return t;
+	}
+
+	it('two quick edits where the first write fails end at the confirmed list', async () => {
+		const { people } = await signedIn();
+		queue.push(reply(500));
+		people.add({ name: 'One', me: false, form: form('2000-01-01'), signs: sg });
+		people.add({ name: 'Two', me: false, form: form('2001-01-01'), signs: sg });
+		await people.synced;
+		expect(people.list).toEqual(stored);
+		expect(people.failed).toBe(true);
+		expect(people.version).toBe(3);
+	});
+
+	it('two quick edits that both work: the second write carries the first one\'s version', async () => {
+		const { people } = await signedIn();
+		queue.push(reply(200, { version: 4 }), reply(200, { version: 5 }));
+		people.add({ name: 'One', me: false, form: form('2000-01-01'), signs: sg });
+		people.add({ name: 'Two', me: false, form: form('2001-01-01'), signs: sg });
+		await people.synced;
+		const puts = fetchMock.mock.calls.filter((c) => c[1]?.method === 'PUT').map((c) => JSON.parse(c[1].body));
+		expect(puts.map((b) => b.version)).toEqual([3, 4]);
+		expect(puts[1].people).toHaveLength(4);
+		expect(people.list).toHaveLength(4);
+		expect(people.version).toBe(5);
+	});
+
+	it('a late reply after sign-out changes nothing', async () => {
+		const { people, account } = await signedIn();
+		local.setItem(PEOPLE_KEY, JSON.stringify({ v: 1, people: [person('l1', 'Lo', '1980-01-01')] }));
+		let release: (v: unknown) => void = () => {};
+		queue.push(new Promise((r) => (release = r)));
+		people.add({ name: 'One', me: false, form: form('2000-01-01'), signs: sg });
+		await account.signOut();
+		expect(people.mode).toBe('local');
+		expect(people.list.map((p) => p.name)).toEqual(['Lo']);
+		release(reply(409, { people: stored, version: 9 }));
+		await people.synced;
+		expect(people.list.map((p) => p.name)).toEqual(['Lo']);
+		expect(local.getItem(PEOPLE_KEY)).toContain('Lo');
+	});
+
+	it('a failed read while signed in refuses writes and leaves the browser key alone', async () => {
+		const { people } = await fresh(true);
+		const key = JSON.stringify({ v: 1, people: [person('l1', 'Lo', '1980-01-01')] });
+		local.setItem(PEOPLE_KEY, key);
+		queue.push(reply(503));
+		await people.load();
+		expect(people.ready).toBe(true);
+		expect(people.mode).toBe('account');
+		expect(people.add({ name: 'One', me: false, form: form('2000-01-01'), signs: sg })).toBeNull();
+		expect(people.failed).toBe(true);
+		expect(local.getItem(PEOPLE_KEY)).toBe(key);
+	});
+
+	it('an invalid 409 body is a failure, not a new version', async () => {
+		const { people } = await signedIn();
+		queue.push(reply(409, { nope: 1 }));
+		people.add({ name: 'One', me: false, form: form('2000-01-01'), signs: sg });
+		await people.synced;
+		expect(people.list).toEqual(stored);
+		expect(people.failed).toBe(true);
+		expect(people.version).toBe(3);
+	});
+});
+
 describe('signing in', () => {
+	it('sends Google a callback without the # part', async () => {
+		const { account } = await fresh(false);
+		await account.load();
+		vi.stubGlobal('location', { origin: 'https://x.test', pathname: '/vedic/', hash: '#secret' });
+		await account.google();
+		expect(social).toHaveBeenCalledWith({ provider: 'google', callbackURL: 'https://x.test/vedic/' });
+		expect(sessionStorage.getItem('natal-signin-return')).toContain('#secret');
+	});
+
+	it('runs the pending save after the account list has loaded', async () => {
+		const { people, account } = await fresh(false);
+		await people.load();
+		let saved: string | null = null;
+		account.openSignIn(() => {
+			saved = people.add({ name: 'New', me: false, form: form('2000-03-03'), signs: stored[0].signs });
+		});
+		await account.sendCode('anna@example.com');
+		emailOtp.mockResolvedValue({ data: {}, error: null });
+		queue.push(reply(200, { people: stored, version: 3 }), reply(200, { version: 4 }));
+		await account.verify('123456');
+		expect(people.mode).toBe('account');
+		expect(saved).toBeTruthy();
+		await people.synced;
+		expect(people.list.some((p) => p.id === saved)).toBe(true);
+		expect(people.list).toHaveLength(3);
+		expect(local.m.has(PEOPLE_KEY)).toBe(false);
+	});
+
 	it('runs the pending step once after a good code', async () => {
 		const { account } = await fresh(false);
 		await account.load();
@@ -169,7 +271,7 @@ describe('signing in', () => {
 		fetchMock.mockImplementation(async () => reply(200, { google: true }));
 		const { account } = await import('$lib/account/store.svelte');
 		await account.load();
-		expect(history.replaceState).toHaveBeenCalledWith(null, '', '/#abc');
+		expect(history.replaceState).toHaveBeenCalledWith(undefined, '', '/#abc');
 		expect(sessionStorage.getItem('natal-signin-return')).toBeNull();
 		expect(account.resumeSave).toBe(true);
 		expect(account.googleAvailable).toBe(true);

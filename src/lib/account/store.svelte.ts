@@ -21,14 +21,14 @@ interface AuthError {
 }
 
 /** The kind of sign-in failure a response (or a thrown fetch error) stands for. */
-function failure(e: AuthError | null | undefined): SignInError {
+function failure(e: AuthError | null | undefined, fallback: SignInError): SignInError {
 	if (!e || !e.status) return 'network';
 	if (e.code === 'INVALID_OTP') return 'code';
 	if (e.code === 'OTP_EXPIRED') return 'expired';
 	if (e.code === 'TOO_MANY_ATTEMPTS' || e.status === 429) return 'too-many';
 	if (e.status === 503) return 'unavailable';
 	if (e.code === 'INVALID_EMAIL') return 'email';
-	return e.status >= 500 ? 'unavailable' : 'code';
+	return e.status >= 500 ? 'unavailable' : fallback;
 }
 
 /**
@@ -46,17 +46,17 @@ class AccountStore {
 
 	private loading: Promise<void> | null = null;
 	private pendingAfterSignIn: (() => void) | null = null;
-	private listeners = new Set<(status: 'in' | 'out') => void>();
+	private listeners = new Set<(status: 'in' | 'out') => void | Promise<void>>();
 
 	/** Calls `fn` whenever this browser signs in or out (not for the first read of the session). */
-	onChange(fn: (status: 'in' | 'out') => void) {
+	onChange(fn: (status: 'in' | 'out') => void | Promise<void>) {
 		this.listeners.add(fn);
 	}
-	private set(status: 'in' | 'out', email: string | null) {
+	private async set(status: 'in' | 'out', email: string | null) {
 		const changed = this.status !== status;
 		this.status = status;
 		this.email = email;
-		if (changed) for (const fn of this.listeners) fn(status);
+		if (changed) await Promise.all([...this.listeners].map((fn) => fn(status)));
 	}
 
 	/** Reads the session once per page, and finishes a Google return. */
@@ -88,7 +88,7 @@ class AccountStore {
 			if (!raw) return;
 			store.removeItem(RETURN_KEY);
 			const parked = JSON.parse(raw) as { hash?: string; save?: boolean };
-			if (typeof parked.hash === 'string' && parked.hash.startsWith('#')) history.replaceState(null, '', location.pathname + parked.hash);
+			if (typeof parked.hash === 'string' && parked.hash.startsWith('#')) history.replaceState(history.state, '', location.pathname + parked.hash);
 			if (parked.save && this.status === 'in') this.resumeSave = true;
 		} catch {
 			/* damaged or blocked: carry on without it */
@@ -114,7 +114,7 @@ class AccountStore {
 		try {
 			const r = await authClient.emailOtp.sendVerificationOtp({ email, type: 'sign-in' });
 			if (r.error) {
-				this.sheet.error = failure(r.error);
+				this.sheet.error = failure(r.error, 'unavailable');
 				return false;
 			}
 		} catch {
@@ -130,7 +130,7 @@ class AccountStore {
 		try {
 			const r = await authClient.signIn.emailOtp({ email: this.sheet.email, otp: normalizeCode(rawCode) });
 			if (r.error) {
-				this.sheet.error = failure(r.error);
+				this.sheet.error = failure(r.error, 'code');
 				return false;
 			}
 		} catch {
@@ -141,7 +141,7 @@ class AccountStore {
 		const email = this.sheet.email;
 		this.pendingAfterSignIn = null;
 		this.sheet = { open: false, step: 'email', email: '', error: null };
-		this.set('in', email);
+		await this.set('in', email);
 		then?.();
 		return true;
 	}
@@ -164,7 +164,7 @@ class AccountStore {
 			} catch {
 				/* nothing to undo */
 			}
-			this.sheet.error = failure(e as AuthError);
+			this.sheet.error = failure(e as AuthError, 'unavailable');
 		}
 	}
 
@@ -174,7 +174,7 @@ class AccountStore {
 		} catch {
 			/* signed out here anyway: the cookie is gone or the server is */
 		}
-		this.set('out', null);
+		await this.set('out', null);
 	}
 
 	async deleteAccount(): Promise<'done' | 'sign-in-again' | 'failed'> {
@@ -184,7 +184,7 @@ class AccountStore {
 		} catch {
 			return 'failed';
 		}
-		this.set('out', null);
+		await this.set('out', null);
 		return 'done';
 	}
 }
