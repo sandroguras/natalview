@@ -41,7 +41,7 @@
 				<span class="label" aria-hidden="true">{msg.people.header}</span><span class="n" aria-hidden="true">{people.list.length}</span>
 			</button>
 		{:else if slot === 'signin'}
-			<button type="button" class="pill signin" aria-haspopup="dialog" aria-label={msg.account.signIn} onclick={() => account.openSignIn()}>
+			<button type="button" class="pill signin" aria-haspopup="dialog" aria-label={msg.account.signIn} onclick={() => account.openSignIn('header')}>
 				<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.4" /><path d="M5.5 19.5c.7-3.6 3.3-5.8 6.5-5.8s5.8 2.2 6.5 5.8" /></svg>
 				<span class="label" aria-hidden="true">{msg.account.signIn}</span>
 			</button>

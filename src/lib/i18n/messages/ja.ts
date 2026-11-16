@@ -3,8 +3,6 @@ import type { Messages } from '../index';
 /** Key paths that are rightly identical to English in this language (e.g. a planet name). */
 export const sameAsEnglish: string[] = [
 	'pair.numbered',
-	// The account texts are still in English here.
-	'account.signIn', 'account.title', 'account.lede', 'account.email', 'account.sendCode', 'account.or', 'account.google', 'account.codeTitle', 'account.codeSent', 'account.code', 'account.verify', 'account.resend', 'account.resendIn', 'account.otherEmail', 'account.errors.email', 'account.errors.code', 'account.errors.expired', 'account.errors.unavailable', 'account.errors.network', 'account.errors.too-many', 'account.fine', 'account.privacy', 'account.signedInAs', 'account.signOut', 'account.keepBanner', 'account.deleteAccount', 'account.deleteAsk', 'account.deleteConfirm', 'account.deleteAgain', 'account.saveNeedsAccount', 'account.listFailed'
 ];
 
 const ja: Messages = {
@@ -31,7 +29,7 @@ const ja: Messages = {
 		vedicFull: 'インド占星術（ジョーティシュ）'
 	},
 	header: {
-		tagline: '無料。登録不要。オープンソース。',
+		tagline: '無料のホロスコープ。オープンソース。',
 		themeToggle: 'ライトモードとダークモードを切り替える',
 		light: 'ライト',
 		dark: 'ダーク',
@@ -81,7 +79,7 @@ const ja: Messages = {
 		meanNode: 'ミーンノード',
 		trueNode: 'トゥルーノード',
 		cast: 'チャートを作成',
-		privacy: 'ブラウザ内で計算され、サーバーには何も保存されません。'
+		privacy: 'ブラウザ内で計算されます。ログインして保存した場合のみ保管されます。'
 	},
 	place: {
 		label: '出生地',
@@ -235,7 +233,8 @@ const ja: Messages = {
 		source: 'オープンソース（AGPL-3.0）',
 		engine: 'Swiss Ephemeris で計算',
 		places: '地名データ：GeoNames（CC BY 4.0）',
-		purpose: '娯楽と自分を見つめるためのものです'
+		purpose: '娯楽と自分を見つめるためのものです',
+		privacy: 'プライバシー'
 	},
 	ai: {
 		intro: [
@@ -348,7 +347,7 @@ const ja: Messages = {
 		thisIsMe: 'これは自分',
 		notMe: '自分ではない',
 		meTag: '自分',
-		local: 'このブラウザにだけ保存されます。サーバーには何も送られません。',
+		local: 'アカウントに暗号化して保存されます。見られるのはあなただけです。',
 		cancel: 'キャンセル',
 		saveButton: '保存',
 		savedAs: (name: string) => `「${name}」として保存しました`,
@@ -360,9 +359,9 @@ const ja: Messages = {
 		forget: '削除',
 		forgetAsk: (name: string) => `「${name}」を削除しますか？`,
 		forgetAll: 'すべて削除',
-		forgetAllAsk: 'このブラウザに保存したすべての人を削除しますか？',
-		storage: 'この端末のこのブラウザにだけ保存されます。ブラウザのサイトデータを消去すると、これも消えます。',
-		failed: 'このブラウザでは保存できませんでした。プライベートウィンドウではよくブロックされます。',
+		forgetAllAsk: '保存した人をすべて削除しますか？',
+		storage: 'アカウントに暗号化して保存され、ログインしたどの端末でも見られます。',
+		failed: '保存できませんでした。接続を確認して、もう一度お試しください。',
 		orSomeoneNew: 'または新しい人',
 		newChart: '新しいホロスコープ',
 		timeUnknown: '時刻不明'
@@ -370,46 +369,46 @@ const ja: Messages = {
 	/** The free account: the sign-in sheet (an emailed code, or Google), the header's Sign in, and the account in My people. */
 	account: {
 		/** The header button and the People sheet's button. */
-		signIn: 'Sign in',
-		title: 'Sign in to NatalView',
-		lede: 'Keep your charts on every device. Free, no password.',
-		email: 'Email',
-		sendCode: 'Email me a code',
+		signIn: 'ログイン',
+		title: 'NatalViewにログイン',
+		lede: 'チャートをどの端末でも見られます。無料で、パスワードは不要です。',
+		email: 'メールアドレス',
+		sendCode: 'メールでコードを受け取る',
 		/** Between the email button and Google. */
-		or: 'or',
-		google: 'Continue with Google',
-		codeTitle: 'Check your email',
-		codeSent: (email: string) => `We sent a 6-digit code to ${email}.`,
-		code: 'Code',
+		or: 'または',
+		google: 'Googleで続ける',
+		codeTitle: 'メールをご確認ください',
+		codeSent: (email: string) => `${email} に6桁のコードを送信しました。`,
+		code: 'コード',
 		/** The button under the code field. */
-		verify: 'Sign in',
-		resend: 'Send a new code',
-		resendIn: (s: number) => `New code in ${s} s`,
-		otherEmail: 'Use another email',
+		verify: 'ログイン',
+		resend: 'コードを再送信',
+		resendIn: (s: number) => `${s}秒後に再送信できます`,
+		otherEmail: '別のメールアドレスを使う',
 		errors: {
-			email: 'That doesn’t look like an email address.',
-			code: 'That code didn’t match. Try again.',
-			expired: 'That code has expired. Send a new one.',
-			unavailable: 'Email sign-in isn’t available right now.',
-			network: 'No connection. Try again.',
-			'too-many': 'Too many tries. Wait a minute and send a new code.'
+			email: 'メールアドレスの形式ではないようです。',
+			code: 'コードが一致しません。もう一度お試しください。',
+			expired: 'コードの有効期限が切れています。新しいコードを送信してください。',
+			unavailable: '現在、メールでのログインはご利用いただけません。',
+			network: '接続できません。もう一度お試しください。',
+			'too-many': '試行回数が多すぎます。1分ほど待ってから、新しいコードを送信してください。'
 		},
 		/** Under the sign-in buttons, before the Privacy link. */
-		fine: 'New here? The same steps create your free account. Your charts are stored encrypted.',
-		privacy: 'Privacy',
-		signedInAs: (email: string) => `Signed in as ${email}`,
-		signOut: 'Sign out',
+		fine: '初めての方も、同じ手順で無料アカウントが作成されます。チャートは暗号化して保存されます。',
+		privacy: 'プライバシー',
+		signedInAs: (email: string) => `${email} でログイン中`,
+		signOut: 'ログアウト',
 		/** Over the list in My people, signed out with people saved in this browser. */
-		keepBanner: 'Sign in to keep these charts on every device.',
-		deleteAccount: 'Delete account',
-		deleteAsk: 'Delete your account and every saved chart? This can’t be undone.',
-		deleteConfirm: 'Delete',
+		keepBanner: 'ログインすると、これらのチャートをどの端末でも見られます。',
+		deleteAccount: 'アカウントを削除',
+		deleteAsk: 'アカウントと保存したすべてのチャートを削除しますか？元に戻すことはできません。',
+		deleteConfirm: '削除',
 		/** The sign-in sheet's first line when deleting needs a fresh sign-in. */
-		deleteAgain: 'For safety, sign in again, then delete.',
+		deleteAgain: '安全のため、もう一度ログインしてから削除してください。',
 		/** The sign-in sheet's first line when it opened from "Save to My people". */
-		saveNeedsAccount: 'Sign in to save charts to My people.',
+		saveNeedsAccount: '保存した人にチャートを追加するには、ログインしてください。',
 		/** Signed in, the account's list couldn't be read: in My people, and on a save that was refused for it. */
-		listFailed: 'Couldn’t load your charts. Check the connection and reload.'
+		listFailed: 'チャートを読み込めませんでした。接続を確認して、ページを再読み込みしてください。'
 	},
 	/** The Vedic (Jyotish) chart page at /vedic. */
 	vedic: {

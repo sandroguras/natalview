@@ -12,8 +12,6 @@ export const sameAsEnglish: string[] = [
 	'signs[6]',
 	'bodies.lilith',
 	'vedic.d9', 'vedic.table.nakshatra', 'vedic.table.pada',
-	// The account texts are still in English here.
-	'account.signIn', 'account.title', 'account.lede', 'account.email', 'account.sendCode', 'account.or', 'account.google', 'account.codeTitle', 'account.codeSent', 'account.code', 'account.verify', 'account.resend', 'account.resendIn', 'account.otherEmail', 'account.errors.email', 'account.errors.code', 'account.errors.expired', 'account.errors.unavailable', 'account.errors.network', 'account.errors.too-many', 'account.fine', 'account.privacy', 'account.signedInAs', 'account.signOut', 'account.keepBanner', 'account.deleteAccount', 'account.deleteAsk', 'account.deleteConfirm', 'account.deleteAgain', 'account.saveNeedsAccount', 'account.listFailed'
 ];
 
 /** Portuguese counts: 1 is singular, everything else (including 0) plural. */
@@ -43,7 +41,7 @@ const pt: Messages = {
 		vedicFull: 'Mapa védico (Jyotish)'
 	},
 	header: {
-		tagline: 'Grátis. Sem cadastro. Código aberto.',
+		tagline: 'Mapa grátis. Código aberto.',
 		themeToggle: 'Alternar entre modo claro e escuro',
 		light: 'Claro',
 		dark: 'Escuro',
@@ -93,7 +91,7 @@ const pt: Messages = {
 		meanNode: 'Nodo médio',
 		trueNode: 'Nodo verdadeiro',
 		cast: 'Calcular meu mapa',
-		privacy: 'Calculado no seu navegador. Nada fica salvo em servidor.'
+		privacy: 'Calculado no seu navegador. Só fica salvo se você entrar e salvar.'
 	},
 	place: {
 		label: 'Local de nascimento',
@@ -247,7 +245,8 @@ const pt: Messages = {
 		source: 'Código aberto (AGPL-3.0)',
 		engine: 'Calculado com Swiss Ephemeris',
 		places: 'Locais: GeoNames (CC BY 4.0)',
-		purpose: 'Para entretenimento e autoconhecimento'
+		purpose: 'Para entretenimento e autoconhecimento',
+		privacy: 'Privacidade'
 	},
 	ai: {
 		intro: [
@@ -360,7 +359,7 @@ const pt: Messages = {
 		thisIsMe: 'Sou eu',
 		notMe: 'Não sou eu',
 		meTag: 'eu',
-		local: 'Salvo só neste navegador. Nada vai para um servidor.',
+		local: 'Salvo na sua conta, com criptografia. Só você pode ver.',
 		cancel: 'Cancelar',
 		saveButton: 'Salvar',
 		savedAs: (name: string) => `Salvo como ${name}`,
@@ -372,9 +371,9 @@ const pt: Messages = {
 		forget: 'Esquecer',
 		forgetAsk: (name: string) => `Esquecer ${name}?`,
 		forgetAll: 'Esquecer todo mundo',
-		forgetAllAsk: 'Esquecer todas as pessoas salvas neste navegador?',
-		storage: 'Ficam salvas só neste navegador, neste dispositivo. Limpar os dados do site no navegador também as apaga.',
-		failed: 'Este navegador não permitiu salvar. Janelas anônimas costumam bloquear isso.',
+		forgetAllAsk: 'Esquecer todo mundo em Minhas pessoas?',
+		storage: 'Ficam salvas na sua conta, com criptografia, em todo dispositivo em que você entrar.',
+		failed: 'Não foi possível salvar. Confira a conexão e tente de novo.',
 		orSomeoneNew: 'ou outra pessoa',
 		newChart: 'Novo mapa',
 		timeUnknown: 'hora desconhecida'
@@ -382,46 +381,46 @@ const pt: Messages = {
 	/** The free account: the sign-in sheet (an emailed code, or Google), the header's Sign in, and the account in My people. */
 	account: {
 		/** The header button and the People sheet's button. */
-		signIn: 'Sign in',
-		title: 'Sign in to NatalView',
-		lede: 'Keep your charts on every device. Free, no password.',
-		email: 'Email',
-		sendCode: 'Email me a code',
+		signIn: 'Entrar',
+		title: 'Entrar no NatalView',
+		lede: 'Seus mapas em todos os seus dispositivos. Grátis, sem senha.',
+		email: 'E-mail',
+		sendCode: 'Enviar código por e-mail',
 		/** Between the email button and Google. */
-		or: 'or',
-		google: 'Continue with Google',
-		codeTitle: 'Check your email',
-		codeSent: (email: string) => `We sent a 6-digit code to ${email}.`,
-		code: 'Code',
+		or: 'ou',
+		google: 'Continuar com o Google',
+		codeTitle: 'Confira seu e-mail',
+		codeSent: (email: string) => `Enviamos um código de 6 dígitos para ${email}.`,
+		code: 'Código',
 		/** The button under the code field. */
-		verify: 'Sign in',
-		resend: 'Send a new code',
-		resendIn: (s: number) => `New code in ${s} s`,
-		otherEmail: 'Use another email',
+		verify: 'Entrar',
+		resend: 'Enviar novo código',
+		resendIn: (s: number) => `Novo código em ${s} s`,
+		otherEmail: 'Usar outro e-mail',
 		errors: {
-			email: 'That doesn’t look like an email address.',
-			code: 'That code didn’t match. Try again.',
-			expired: 'That code has expired. Send a new one.',
-			unavailable: 'Email sign-in isn’t available right now.',
-			network: 'No connection. Try again.',
-			'too-many': 'Too many tries. Wait a minute and send a new code.'
+			email: 'Isso não parece um endereço de e-mail.',
+			code: 'Esse código não confere. Tente de novo.',
+			expired: 'Esse código expirou. Peça um novo.',
+			unavailable: 'O login por e-mail não está disponível agora.',
+			network: 'Sem conexão. Tente de novo.',
+			'too-many': 'Tentativas demais. Espere um minuto e peça um novo código.'
 		},
 		/** Under the sign-in buttons, before the Privacy link. */
-		fine: 'New here? The same steps create your free account. Your charts are stored encrypted.',
-		privacy: 'Privacy',
-		signedInAs: (email: string) => `Signed in as ${email}`,
-		signOut: 'Sign out',
+		fine: 'Primeira vez aqui? Os mesmos passos criam sua conta grátis. Seus mapas ficam guardados com criptografia.',
+		privacy: 'Privacidade',
+		signedInAs: (email: string) => `Você entrou como ${email}`,
+		signOut: 'Sair',
 		/** Over the list in My people, signed out with people saved in this browser. */
-		keepBanner: 'Sign in to keep these charts on every device.',
-		deleteAccount: 'Delete account',
-		deleteAsk: 'Delete your account and every saved chart? This can’t be undone.',
-		deleteConfirm: 'Delete',
+		keepBanner: 'Entre para ter estes mapas em todos os seus dispositivos.',
+		deleteAccount: 'Excluir conta',
+		deleteAsk: 'Excluir sua conta e todos os mapas salvos? Isso não pode ser desfeito.',
+		deleteConfirm: 'Excluir',
 		/** The sign-in sheet's first line when deleting needs a fresh sign-in. */
-		deleteAgain: 'For safety, sign in again, then delete.',
+		deleteAgain: 'Por segurança, entre de novo e depois exclua a conta.',
 		/** The sign-in sheet's first line when it opened from "Save to My people". */
-		saveNeedsAccount: 'Sign in to save charts to My people.',
+		saveNeedsAccount: 'Entre para salvar mapas em Minhas pessoas.',
 		/** Signed in, the account's list couldn't be read: in My people, and on a save that was refused for it. */
-		listFailed: 'Couldn’t load your charts. Check the connection and reload.'
+		listFailed: 'Não foi possível carregar seus mapas. Confira a conexão e recarregue a página.'
 	},
 	/** The Vedic (Jyotish) chart page at /vedic. */
 	vedic: {

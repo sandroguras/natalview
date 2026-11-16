@@ -214,7 +214,7 @@ describe('signing in', () => {
 		const { people, account } = await fresh(false);
 		await people.load();
 		let saved: string | null = null;
-		account.openSignIn(() => {
+		account.openSignIn('save', () => {
 			saved = people.add({ name: 'New', me: false, form: form('2000-03-03'), signs: stored[0].signs });
 		});
 		await account.sendCode('anna@example.com');
@@ -233,7 +233,7 @@ describe('signing in', () => {
 		const { account } = await fresh(false);
 		await account.load();
 		const then = vi.fn();
-		account.openSignIn(then);
+		account.openSignIn('save', then);
 		emailOtp.mockResolvedValue({ data: { user: { email: 'anna@example.com' } }, error: null });
 		fallback = reply(200, { people: [], version: 0 });
 		expect(await account.sendCode(' Anna@Example.com ')).toBe(true);
@@ -249,7 +249,7 @@ describe('signing in', () => {
 		const { account } = await fresh(false);
 		await account.load();
 		const then = vi.fn();
-		account.openSignIn(then);
+		account.openSignIn('save', then);
 		await account.sendCode('anna@example.com');
 		emailOtp.mockResolvedValue({ data: null, error: { status: 400, code: 'INVALID_OTP' } });
 		expect(await account.verify('000000')).toBe(false);
@@ -321,11 +321,11 @@ describe('what the sheets read', () => {
 
 	it('keeps why the sheet opened: a waiting save, a fresh sign-in before a delete, or nothing', async () => {
 		const { account } = await fresh(false);
-		account.openSignIn(() => {});
+		account.openSignIn('save', () => {});
 		expect(account.why).toBe('save');
-		account.openSignIn(undefined, 'again');
+		account.openSignIn('people', undefined, 'again');
 		expect(account.why).toBe('again');
-		account.openSignIn();
+		account.openSignIn('header');
 		expect(account.why).toBeNull();
 	});
 
@@ -333,7 +333,7 @@ describe('what the sheets read', () => {
 		const { people, account } = await fresh(true);
 		queue.push(reply(200, { people: stored, version: 3 }));
 		await people.load();
-		account.openSignIn(undefined, 'again');
+		account.openSignIn('people', undefined, 'again');
 		await account.sendCode('other@example.com');
 		emailOtp.mockResolvedValue({ data: {}, error: null });
 		queue.push(reply(200, { people: [], version: 1 }));
@@ -349,7 +349,7 @@ describe('what the sheets read', () => {
 		await people.load();
 		const reads = () => fetchMock.mock.calls.filter((c) => c[0] === '/api/people' && !c[1]).length;
 		const before = reads();
-		account.openSignIn(undefined, 'again');
+		account.openSignIn('people', undefined, 'again');
 		await account.sendCode('Anna@example.com');
 		emailOtp.mockResolvedValue({ data: {}, error: null });
 		expect(await account.verify('123456')).toBe(true);
@@ -366,8 +366,8 @@ describe('fix round 1', () => {
 		onScreen.mode = fragment ? 'chart' : 'form';
 		onScreen.fragment = fragment;
 		vi.stubGlobal('location', { origin: 'https://x.test', pathname: '/', hash });
-		if (save) account.openSignIn(() => {});
-		else account.openSignIn();
+		if (save) account.openSignIn('save', () => {});
+		else account.openSignIn('header');
 		await account.google();
 		return JSON.parse(sessionStorage.getItem('natal-signin-return') ?? 'null') as { hash: string; save: boolean };
 	}

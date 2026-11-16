@@ -36,7 +36,7 @@ const en = {
 		vedicFull: 'Vedic chart (Jyotish)'
 	},
 	header: {
-		tagline: 'Free. No signup. Open source.',
+		tagline: 'Free chart. Open source.',
 		themeToggle: 'Switch between light and dark mode',
 		light: 'Light',
 		dark: 'Dark',
@@ -87,7 +87,7 @@ const en = {
 		meanNode: 'Mean node',
 		trueNode: 'True node',
 		cast: 'Cast my chart',
-		privacy: 'Calculated in your browser. Nothing is stored on a server.'
+		privacy: 'Calculated in your browser. Kept only if you sign in and save it.'
 	},
 	place: {
 		label: 'Place of birth',
@@ -244,7 +244,9 @@ const en = {
 		source: 'Open source (AGPL-3.0)',
 		engine: 'Calculated with Swiss Ephemeris',
 		places: 'Places: GeoNames (CC BY 4.0)',
-		purpose: 'For entertainment and self-reflection'
+		purpose: 'For entertainment and self-reflection',
+		/** The link to the privacy page. */
+		privacy: 'Privacy'
 	},
 	/** The instructions part of the AI text. The chart data under it always stays in English. */
 	ai: {
@@ -347,7 +349,7 @@ const en = {
 		unknownTime: (who: string) =>
 			`${who}'s birth time is unknown: ignore ${who}'s houses, Ascendant and MC, and treat ${who}'s Moon as approximate.`
 	},
-	/** "My people": charts saved in this browser only. */
+	/** "My people": charts saved in the account (signed out, the ones an earlier version kept in this browser). */
 	people: {
 		title: 'My people',
 		/** The header button (layout B), with the count after it. */
@@ -364,7 +366,7 @@ const en = {
 		thisIsMe: 'This is me',
 		notMe: 'Not me',
 		meTag: 'me',
-		local: 'Saved only in this browser. Nothing goes to a server.',
+		local: 'Saved to your account, encrypted. Only you can see it.',
 		cancel: 'Cancel',
 		saveButton: 'Save',
 		savedAs: (name: string) => `Saved as ${name}`,
@@ -377,9 +379,9 @@ const en = {
 		forget: 'Forget',
 		forgetAsk: (name: string) => `Forget ${name}?`,
 		forgetAll: 'Forget everyone',
-		forgetAllAsk: 'Forget everyone saved in this browser?',
-		storage: 'Saved only in this browser on this device. Clearing the browser’s site data removes them too.',
-		failed: 'This browser didn’t allow saving. Private windows often block it.',
+		forgetAllAsk: 'Forget everyone in My people?',
+		storage: 'Saved to your account, encrypted, on every device where you sign in.',
+		failed: 'Couldn’t save. Check the connection and try again.',
 		orSomeoneNew: 'or someone new',
 		newChart: 'New chart',
 		/** A person's line when the birth time is unknown. */

@@ -1,9 +1,12 @@
+import { track } from '$lib/analytics';
 import { markOwnChart } from '$lib/form/draft';
 import { onScreen } from '$lib/share/current.svelte';
 import { authClient } from './client';
 import { isEmail, normalizeCode, normalizeEmail } from './input';
 
 export type SignInError = 'email' | 'code' | 'expired' | 'unavailable' | 'network' | 'too-many';
+/** Where a sign-in started, for analytics: the header's Sign in, Save to My people, or the People sheet. */
+export type SignInVia = 'header' | 'save' | 'people';
 
 /** Where a Google sign-in parks the page's `#` part (birth data, never sent to a server) and a pending save. */
 const RETURN_KEY = 'natal-signin-return';
@@ -72,7 +75,7 @@ class AccountStore {
 	}
 	private async read() {
 		// Before the first wait: the page reads its `#` part (the chart) right after starting this load.
-		const save = this.takeGoogleReturn();
+		const back = this.takeGoogleReturn();
 		const [s, o] = await Promise.all([
 			authClient.getSession().then(
 				(r) => (r.error ? null : r.data),
@@ -87,31 +90,47 @@ class AccountStore {
 		// The first read sets the state without telling the listeners: the list store loads right after.
 		this.status = s?.user ? 'in' : 'out';
 		this.email = s?.user?.email ?? null;
-		if (save && this.status === 'in') this.resumeSave = true;
+		if (back.google && this.status === 'in') {
+			// Only a return from Google counts, not every page load with a session.
+			track('sign_in_done', { method: 'google' });
+			if (back.save) this.resumeSave = true;
+		}
 	}
 	/**
-	 * Back from Google: puts the page's `#` part back and says whether a save was waiting. Only with a `#` part: with
-	 * none (the visitor's own chart isn't in the address) no chart comes back, and the form would open on a later one.
+	 * Back from Google: says whether this page load is the return from Google, puts the page's `#` part back and says
+	 * whether a save was waiting. A save only with a `#` part: with none (the visitor's own chart isn't in the address)
+	 * no chart comes back, and the form would open on a later one.
 	 */
-	private takeGoogleReturn(): boolean {
+	private takeGoogleReturn(): { google: boolean; save: boolean } {
+		const none = { google: false, save: false };
 		const store = session();
-		if (!store) return false;
+		if (!store) return none;
+		let raw: string | null;
 		try {
-			const raw = store.getItem(RETURN_KEY);
-			if (!raw) return false;
+			raw = store.getItem(RETURN_KEY);
+			if (!raw) return none;
 			store.removeItem(RETURN_KEY);
-			const parked = JSON.parse(raw) as { hash?: string; save?: boolean };
-			if (typeof parked.hash !== 'string' || parked.hash.length < 2 || !parked.hash.startsWith('#')) return false;
-			history.replaceState(history.state, '', location.pathname + parked.hash);
-			return parked.save === true;
 		} catch {
-			/* damaged or blocked: carry on without it */
-			return false;
+			/* blocked: carry on without it */
+			return none;
+		}
+		try {
+			const parked = JSON.parse(raw) as { hash?: string; save?: boolean };
+			if (typeof parked.hash !== 'string' || parked.hash.length < 2 || !parked.hash.startsWith('#')) return { google: true, save: false };
+			history.replaceState(history.state, '', location.pathname + parked.hash);
+			return { google: true, save: parked.save === true };
+		} catch {
+			/* damaged: back from Google all the same, without the chart */
+			return { google: true, save: false };
 		}
 	}
 
-	/** Opens the sheet; `then` runs once after a code sign-in (a waiting save, the only step that waits). */
-	openSignIn(then?: () => void, why: 'save' | 'again' | null = then ? 'save' : null) {
+	/**
+	 * Opens the sheet; `then` runs once after a code sign-in (a waiting save, the only step that waits). `via` says
+	 * where it was opened from, for analytics.
+	 */
+	openSignIn(via: SignInVia, then?: () => void, why: 'save' | 'again' | null = then ? 'save' : null) {
+		track('sign_in_start', { via });
 		this.pendingAfterSignIn = then ?? null;
 		this.why = why;
 		this.sheet = { open: true, step: 'email', email: '', error: null };
@@ -138,6 +157,7 @@ class AccountStore {
 			this.sheet.error = 'network';
 			return false;
 		}
+		track('sign_in_code_sent');
 		this.sheet.step = 'code';
 		return true;
 	}
@@ -158,6 +178,7 @@ class AccountStore {
 		const email = this.sheet.email;
 		this.pendingAfterSignIn = null;
 		this.sheet = { open: false, step: 'email', email: '', error: null };
+		track('sign_in_done', { method: 'email' });
 		await this.set('in', email);
 		then?.();
 		return true;
@@ -200,6 +221,7 @@ class AccountStore {
 		} catch {
 			/* signed out here anyway: the cookie is gone or the server is */
 		}
+		track('sign_out');
 		await this.set('out', null);
 	}
 
@@ -210,6 +232,7 @@ class AccountStore {
 		} catch {
 			return 'failed';
 		}
+		track('account_delete');
 		await this.set('out', null);
 		return 'done';
 	}

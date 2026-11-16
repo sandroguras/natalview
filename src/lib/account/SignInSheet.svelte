@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { flushSync, tick, untrack } from 'svelte';
 	import { fade, fly } from 'svelte/transition';
+	import { privacyPath } from '$lib/content/sitePrivacy';
 	import { i18n } from '$lib/i18n/locale.svelte';
 	import { focusField } from '$lib/people/focusField';
 	import { lockScroll } from '$lib/ui/scrollLock';
@@ -15,7 +16,7 @@
 	const m = $derived(i18n.m.account);
 	const isOpen = $derived(account.sheet.open);
 	/** Only Russian and Ukrainian have their own privacy page; every other language reads the English one. */
-	const privacyHref = $derived(i18n.locale === 'ru' || i18n.locale === 'uk' ? `/${i18n.locale}/privacy/` : '/privacy/');
+	const privacyHref = $derived(privacyPath(i18n.locale));
 	/** Seconds before "Send a new code" is offered. */
 	const RESEND_AFTER = 30;
 

@@ -6,8 +6,6 @@ export const checkedOnPhone: string[] = ['buttons.copyLink'];
 /** Key paths that are rightly identical to English in this language (e.g. a planet name). */
 export const sameAsEnglish: string[] = [
 	'pair.numbered', 'pair.orb', 'reading.orb', 'bodies.mars', 'bodies.lilith', 'bodies.vertex',
-	// The account texts are still in English here.
-	'account.signIn', 'account.title', 'account.lede', 'account.email', 'account.sendCode', 'account.or', 'account.google', 'account.codeTitle', 'account.codeSent', 'account.code', 'account.verify', 'account.resend', 'account.resendIn', 'account.otherEmail', 'account.errors.email', 'account.errors.code', 'account.errors.expired', 'account.errors.unavailable', 'account.errors.network', 'account.errors.too-many', 'account.fine', 'account.privacy', 'account.signedInAs', 'account.signOut', 'account.keepBanner', 'account.deleteAccount', 'account.deleteAsk', 'account.deleteConfirm', 'account.deleteAgain', 'account.saveNeedsAccount', 'account.listFailed'
 ];
 
 const tr: Messages = {
@@ -34,7 +32,7 @@ const tr: Messages = {
 		vedicFull: 'Vedik harita (Jyotish)'
 	},
 	header: {
-		tagline: 'Ücretsiz. Üyelik yok. Açık kaynak.',
+		tagline: 'Ücretsiz harita. Açık kaynak.',
 		themeToggle: 'Açık ya da koyu moda geç',
 		light: 'Açık',
 		dark: 'Koyu',
@@ -84,7 +82,7 @@ const tr: Messages = {
 		meanNode: 'Ortalama düğüm',
 		trueNode: 'Gerçek düğüm',
 		cast: 'Haritamı çıkar',
-		privacy: 'Tarayıcında hesaplanır. Hiçbir şey sunucuda saklanmaz.'
+		privacy: 'Tarayıcında hesaplanır. Yalnızca giriş yapıp kaydedersen saklanır.'
 	},
 	place: {
 		label: 'Doğum yeri',
@@ -238,7 +236,8 @@ const tr: Messages = {
 		source: 'Açık kaynak (AGPL-3.0)',
 		engine: 'Swiss Ephemeris ile hesaplandı',
 		places: 'Yerler: GeoNames (CC BY 4.0)',
-		purpose: 'Eğlence ve kendini tanıma amaçlıdır'
+		purpose: 'Eğlence ve kendini tanıma amaçlıdır',
+		privacy: 'Gizlilik'
 	},
 	ai: {
 		intro: [
@@ -351,7 +350,7 @@ const tr: Messages = {
 		thisIsMe: 'Bu benim',
 		notMe: 'Ben değilim',
 		meTag: 'ben',
-		local: 'Yalnızca bu tarayıcıda saklanır. Hiçbir şey sunucuya gitmez.',
+		local: 'Hesabında şifreli olarak saklanır. Yalnızca sen görebilirsin.',
 		cancel: 'Vazgeç',
 		saveButton: 'Kaydet',
 		savedAs: (name: string) => `${name} olarak kaydedildi`,
@@ -363,9 +362,9 @@ const tr: Messages = {
 		forget: 'Unut',
 		forgetAsk: (name: string) => `${name} unutulsun mu?`,
 		forgetAll: 'Hepsini unut',
-		forgetAllAsk: 'Bu tarayıcıda kayıtlı herkes unutulsun mu?',
-		storage: 'Yalnızca bu cihazdaki bu tarayıcıda saklanır. Tarayıcının site verilerini temizlersen bunlar da silinir.',
-		failed: 'Bu tarayıcı kaydetmeye izin vermedi. Gizli pencereler bunu genellikle engeller.',
+		forgetAllAsk: 'Kişilerimdeki herkes unutulsun mu?',
+		storage: 'Hesabında şifreli olarak saklanır ve giriş yaptığın her cihazda görünür.',
+		failed: 'Kaydedilemedi. Bağlantını kontrol edip tekrar dene.',
 		orSomeoneNew: 'ya da yeni biri',
 		newChart: 'Yeni harita',
 		timeUnknown: 'saat bilinmiyor'
@@ -373,46 +372,46 @@ const tr: Messages = {
 	/** The free account: the sign-in sheet (an emailed code, or Google), the header's Sign in, and the account in My people. */
 	account: {
 		/** The header button and the People sheet's button. */
-		signIn: 'Sign in',
-		title: 'Sign in to NatalView',
-		lede: 'Keep your charts on every device. Free, no password.',
-		email: 'Email',
-		sendCode: 'Email me a code',
+		signIn: 'Giriş yap',
+		title: 'NatalView’e giriş yap',
+		lede: 'Haritaların tüm cihazlarında. Ücretsiz, şifresiz.',
+		email: 'E-posta',
+		sendCode: 'Bana kod gönder',
 		/** Between the email button and Google. */
-		or: 'or',
-		google: 'Continue with Google',
-		codeTitle: 'Check your email',
-		codeSent: (email: string) => `We sent a 6-digit code to ${email}.`,
-		code: 'Code',
+		or: 'ya da',
+		google: 'Google ile devam et',
+		codeTitle: 'E-postanı kontrol et',
+		codeSent: (email: string) => `${email} adresine 6 haneli bir kod gönderdik.`,
+		code: 'Kod',
 		/** The button under the code field. */
-		verify: 'Sign in',
-		resend: 'Send a new code',
-		resendIn: (s: number) => `New code in ${s} s`,
-		otherEmail: 'Use another email',
+		verify: 'Giriş yap',
+		resend: 'Yeni kod gönder',
+		resendIn: (s: number) => `${s} sn sonra yeni kod`,
+		otherEmail: 'Başka bir e-posta kullan',
 		errors: {
-			email: 'That doesn’t look like an email address.',
-			code: 'That code didn’t match. Try again.',
-			expired: 'That code has expired. Send a new one.',
-			unavailable: 'Email sign-in isn’t available right now.',
-			network: 'No connection. Try again.',
-			'too-many': 'Too many tries. Wait a minute and send a new code.'
+			email: 'Bu bir e-posta adresine benzemiyor.',
+			code: 'Kod eşleşmedi. Tekrar dene.',
+			expired: 'Kodun süresi doldu. Yeni bir kod iste.',
+			unavailable: 'E-postayla giriş şu anda kullanılamıyor.',
+			network: 'Bağlantı yok. Tekrar dene.',
+			'too-many': 'Çok fazla deneme. Bir dakika bekle ve yeni bir kod iste.'
 		},
 		/** Under the sign-in buttons, before the Privacy link. */
-		fine: 'New here? The same steps create your free account. Your charts are stored encrypted.',
-		privacy: 'Privacy',
-		signedInAs: (email: string) => `Signed in as ${email}`,
-		signOut: 'Sign out',
+		fine: 'Burada ilk kez mi? Aynı adımlar ücretsiz hesabını oluşturur. Haritaların şifrelenerek saklanır.',
+		privacy: 'Gizlilik',
+		signedInAs: (email: string) => `${email} ile giriş yapıldı`,
+		signOut: 'Çıkış yap',
 		/** Over the list in My people, signed out with people saved in this browser. */
-		keepBanner: 'Sign in to keep these charts on every device.',
-		deleteAccount: 'Delete account',
-		deleteAsk: 'Delete your account and every saved chart? This can’t be undone.',
-		deleteConfirm: 'Delete',
+		keepBanner: 'Bu haritaları tüm cihazlarında görmek için giriş yap.',
+		deleteAccount: 'Hesabı sil',
+		deleteAsk: 'Hesabın ve kayıtlı tüm haritaların silinsin mi? Bu geri alınamaz.',
+		deleteConfirm: 'Sil',
 		/** The sign-in sheet's first line when deleting needs a fresh sign-in. */
-		deleteAgain: 'For safety, sign in again, then delete.',
+		deleteAgain: 'Güvenlik için tekrar giriş yap, sonra hesabı sil.',
 		/** The sign-in sheet's first line when it opened from "Save to My people". */
-		saveNeedsAccount: 'Sign in to save charts to My people.',
+		saveNeedsAccount: 'Haritaları Kişilerime kaydetmek için giriş yap.',
 		/** Signed in, the account's list couldn't be read: in My people, and on a save that was refused for it. */
-		listFailed: 'Couldn’t load your charts. Check the connection and reload.'
+		listFailed: 'Haritaların yüklenemedi. Bağlantını kontrol et ve sayfayı yenile.'
 	},
 	/** The Vedic (Jyotish) chart page at /vedic. */
 	vedic: {

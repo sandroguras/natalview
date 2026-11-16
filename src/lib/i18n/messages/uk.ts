@@ -6,8 +6,6 @@ export const checkedOnPhone: string[] = ['buttons.copyLink'];
 
 export const sameAsEnglish: string[] = [
 	'pair.numbered',
-	// The account texts are still in English here.
-	'account.signIn', 'account.title', 'account.lede', 'account.email', 'account.sendCode', 'account.or', 'account.google', 'account.codeTitle', 'account.codeSent', 'account.code', 'account.verify', 'account.resend', 'account.resendIn', 'account.otherEmail', 'account.errors.email', 'account.errors.code', 'account.errors.expired', 'account.errors.unavailable', 'account.errors.network', 'account.errors.too-many', 'account.fine', 'account.privacy', 'account.signedInAs', 'account.signOut', 'account.keepBanner', 'account.deleteAccount', 'account.deleteAsk', 'account.deleteConfirm', 'account.deleteAgain', 'account.saveNeedsAccount', 'account.listFailed'
 ];
 
 const plural = new Intl.PluralRules('uk');
@@ -59,7 +57,7 @@ const uk: Messages = {
 		vedicFull: 'Ведична карта (Джйотиш)'
 	},
 	header: {
-		tagline: 'Безкоштовно. Без реєстрації. Відкритий код.',
+		tagline: 'Безкоштовна карта. Відкритий код.',
 		themeToggle: 'Перемкнути світлу або темну тему',
 		light: 'Світла',
 		dark: 'Темна',
@@ -109,7 +107,7 @@ const uk: Messages = {
 		meanNode: 'Середній вузол',
 		trueNode: 'Істинний вузол',
 		cast: 'Побудувати карту',
-		privacy: 'Розрахунок відбувається у твоєму браузері. На сервері нічого не зберігається.'
+		privacy: 'Розрахунок відбувається у твоєму браузері. Карта зберігається, лише якщо ти увійдеш і збережеш її.'
 	},
 	place: {
 		label: 'Місце народження',
@@ -264,7 +262,8 @@ const uk: Messages = {
 		source: 'Відкритий код (AGPL-3.0)',
 		engine: 'Розраховано за допомогою Swiss Ephemeris',
 		places: 'Місця: GeoNames (CC BY 4.0)',
-		purpose: 'Для розваги та самопізнання'
+		purpose: 'Для розваги та самопізнання',
+		privacy: 'Конфіденційність'
 	},
 	ai: {
 		intro: [
@@ -377,7 +376,7 @@ const uk: Messages = {
 		thisIsMe: 'Це я',
 		notMe: 'Не я',
 		meTag: 'я',
-		local: 'Зберігається лише в цьому браузері. На сервер нічого не надходить.',
+		local: 'Зберігається у твоєму акаунті в зашифрованому вигляді. Бачиш її лише ти.',
 		cancel: 'Скасувати',
 		saveButton: 'Зберегти',
 		savedAs: (name: string) => `Збережено як ${name}`,
@@ -389,9 +388,9 @@ const uk: Messages = {
 		forget: 'Забути',
 		forgetAsk: (name: string) => `Забути ${name}?`,
 		forgetAll: 'Забути всіх',
-		forgetAllAsk: 'Забути всіх, збережених у цьому браузері?',
-		storage: 'Зберігається лише в цьому браузері на цьому пристрої. Якщо очистити дані сайту в браузері, вони теж зникнуть.',
-		failed: 'Цей браузер не дозволив зберегти. Приватні вікна часто це блокують.',
+		forgetAllAsk: 'Забути всіх у «Моїх людях»?',
+		storage: 'Зберігаються у твоєму акаунті в зашифрованому вигляді й доступні на кожному пристрої, де ти увійдеш.',
+		failed: 'Не вдалося зберегти. Перевір з’єднання й спробуй ще раз.',
 		orSomeoneNew: 'або хтось новий',
 		newChart: 'Нова карта',
 		timeUnknown: 'час невідомий'
@@ -399,46 +398,46 @@ const uk: Messages = {
 	/** The free account: the sign-in sheet (an emailed code, or Google), the header's Sign in, and the account in My people. */
 	account: {
 		/** The header button and the People sheet's button. */
-		signIn: 'Sign in',
-		title: 'Sign in to NatalView',
-		lede: 'Keep your charts on every device. Free, no password.',
-		email: 'Email',
-		sendCode: 'Email me a code',
+		signIn: 'Увійти',
+		title: 'Вхід у NatalView',
+		lede: 'Зберігай карти на всіх своїх пристроях. Безкоштовно й без пароля.',
+		email: 'Пошта',
+		sendCode: 'Надіслати код на пошту',
 		/** Between the email button and Google. */
-		or: 'or',
-		google: 'Continue with Google',
-		codeTitle: 'Check your email',
-		codeSent: (email: string) => `We sent a 6-digit code to ${email}.`,
-		code: 'Code',
+		or: 'або',
+		google: 'Продовжити з Google',
+		codeTitle: 'Перевір пошту',
+		codeSent: (email: string) => `Ми надіслали 6-значний код на ${email}.`,
+		code: 'Код',
 		/** The button under the code field. */
-		verify: 'Sign in',
-		resend: 'Send a new code',
-		resendIn: (s: number) => `New code in ${s} s`,
-		otherEmail: 'Use another email',
+		verify: 'Увійти',
+		resend: 'Надіслати новий код',
+		resendIn: (s: number) => `Новий код за ${s} с`,
+		otherEmail: 'Вказати іншу пошту',
 		errors: {
-			email: 'That doesn’t look like an email address.',
-			code: 'That code didn’t match. Try again.',
-			expired: 'That code has expired. Send a new one.',
-			unavailable: 'Email sign-in isn’t available right now.',
-			network: 'No connection. Try again.',
-			'too-many': 'Too many tries. Wait a minute and send a new code.'
+			email: 'Це не схоже на адресу пошти.',
+			code: 'Код не підходить. Спробуй ще раз.',
+			expired: 'Код уже не діє. Отримай новий.',
+			unavailable: 'Вхід через пошту зараз недоступний.',
+			network: 'Немає з’єднання. Спробуй ще раз.',
+			'too-many': 'Забагато спроб. Зачекай хвилину й отримай новий код.'
 		},
 		/** Under the sign-in buttons, before the Privacy link. */
-		fine: 'New here? The same steps create your free account. Your charts are stored encrypted.',
-		privacy: 'Privacy',
-		signedInAs: (email: string) => `Signed in as ${email}`,
-		signOut: 'Sign out',
+		fine: 'Уперше тут? Ці самі кроки створять безкоштовний акаунт. Твої карти зберігаються в зашифрованому вигляді.',
+		privacy: 'Конфіденційність',
+		signedInAs: (email: string) => `Акаунт: ${email}`,
+		signOut: 'Вийти',
 		/** Over the list in My people, signed out with people saved in this browser. */
-		keepBanner: 'Sign in to keep these charts on every device.',
-		deleteAccount: 'Delete account',
-		deleteAsk: 'Delete your account and every saved chart? This can’t be undone.',
-		deleteConfirm: 'Delete',
+		keepBanner: 'Увійди, щоб ці карти були на всіх твоїх пристроях.',
+		deleteAccount: 'Видалити акаунт',
+		deleteAsk: 'Видалити акаунт і всі збережені карти? Це не можна скасувати.',
+		deleteConfirm: 'Видалити',
 		/** The sign-in sheet's first line when deleting needs a fresh sign-in. */
-		deleteAgain: 'For safety, sign in again, then delete.',
+		deleteAgain: 'Для безпеки увійди ще раз, а потім видали акаунт.',
 		/** The sign-in sheet's first line when it opened from "Save to My people". */
-		saveNeedsAccount: 'Sign in to save charts to My people.',
+		saveNeedsAccount: 'Увійди, щоб зберігати карти в «Мої люди».',
 		/** Signed in, the account's list couldn't be read: in My people, and on a save that was refused for it. */
-		listFailed: 'Couldn’t load your charts. Check the connection and reload.'
+		listFailed: 'Не вдалося завантажити твої карти. Перевір з’єднання й перезавантаж сторінку.'
 	},
 	/** The Vedic (Jyotish) chart page at /vedic. */
 	vedic: {

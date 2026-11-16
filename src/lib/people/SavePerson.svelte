@@ -55,7 +55,7 @@
 	/** "Save to My people": signed in, the form; signed out, sign in first (the form follows a good code). */
 	function onSave() {
 		refused = false;
-		if (account.status === 'out') account.openSignIn(openForm);
+		if (account.status === 'out') account.openSignIn('save', openForm);
 		else if (account.status === 'in') openForm();
 		// Tapped before the session was read (the page's first moment): decided once it is.
 		else waiting = true;
@@ -67,7 +67,7 @@
 		if (!waiting && !account.resumeSave) return;
 		if (waiting && account.status === 'out') {
 			waiting = false;
-			untrack(() => account.openSignIn(openForm));
+			untrack(() => account.openSignIn('save', openForm));
 		} else if (people.listFailed) {
 			// The store has dropped a save from Google already; a tap gets the reason.
 			refused = waiting;

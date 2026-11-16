@@ -3,8 +3,6 @@ import type { Messages } from '../index';
 /** Key paths that are rightly identical to English in this language (e.g. a planet name). */
 export const sameAsEnglish: string[] = [
 	'pair.numbered', 'pair.orb', 'reading.orb', 'bodies.mars', 'bodies.saturn', 'bodies.lilith', 'bodies.chiron', 'bodies.vertex', 'share.incognito', 'vedic.d9', 'vedic.table.pada',
-	// The account texts are still in English here.
-	'account.signIn', 'account.title', 'account.lede', 'account.email', 'account.sendCode', 'account.or', 'account.google', 'account.codeTitle', 'account.codeSent', 'account.code', 'account.verify', 'account.resend', 'account.resendIn', 'account.otherEmail', 'account.errors.email', 'account.errors.code', 'account.errors.expired', 'account.errors.unavailable', 'account.errors.network', 'account.errors.too-many', 'account.fine', 'account.privacy', 'account.signedInAs', 'account.signOut', 'account.keepBanner', 'account.deleteAccount', 'account.deleteAsk', 'account.deleteConfirm', 'account.deleteAgain', 'account.saveNeedsAccount', 'account.listFailed'
 ];
 
 const plural = new Intl.PluralRules('pl');
@@ -45,7 +43,7 @@ const pl: Messages = {
 		vedicFull: 'Horoskop wedyjski (Jyotish)'
 	},
 	header: {
-		tagline: 'Za darmo. Bez rejestracji. Otwarty kod.',
+		tagline: 'Darmowy horoskop. Otwarty kod.',
 		themeToggle: 'Przełącz tryb jasny lub ciemny',
 		light: 'Jasny',
 		dark: 'Ciemny',
@@ -95,7 +93,7 @@ const pl: Messages = {
 		meanNode: 'Węzeł średni',
 		trueNode: 'Węzeł prawdziwy',
 		cast: 'Oblicz mój horoskop',
-		privacy: 'Obliczane w twojej przeglądarce. Nic nie jest zapisywane na serwerze.'
+		privacy: 'Obliczane w twojej przeglądarce. Zapisywane tylko, jeśli się zalogujesz i zapiszesz.'
 	},
 	place: {
 		label: 'Miejsce urodzenia',
@@ -251,7 +249,8 @@ const pl: Messages = {
 		source: 'Otwarty kod (AGPL-3.0)',
 		engine: 'Obliczono za pomocą Swiss Ephemeris',
 		places: 'Miejsca: GeoNames (CC BY 4.0)',
-		purpose: 'Dla rozrywki i autorefleksji'
+		purpose: 'Dla rozrywki i autorefleksji',
+		privacy: 'Prywatność'
 	},
 	ai: {
 		intro: [
@@ -364,7 +363,7 @@ const pl: Messages = {
 		thisIsMe: 'To ja',
 		notMe: 'To nie ja',
 		meTag: 'ja',
-		local: 'Zapisane tylko w tej przeglądarce. Nic nie trafia na serwer.',
+		local: 'Zapisane na twoim koncie, zaszyfrowane. Widzisz je tylko ty.',
 		cancel: 'Anuluj',
 		saveButton: 'Zapisz',
 		savedAs: (name: string) => `Zapisano jako ${name}`,
@@ -376,9 +375,9 @@ const pl: Messages = {
 		forget: 'Usuń',
 		forgetAsk: (name: string) => `Usunąć ${name}?`,
 		forgetAll: 'Usuń wszystko',
-		forgetAllAsk: 'Usunąć wszystkie osoby zapisane w tej przeglądarce?',
-		storage: 'Zapisane tylko w tej przeglądarce na tym urządzeniu. Wyczyszczenie danych witryny w przeglądarce też je usunie.',
-		failed: 'Ta przeglądarka nie pozwoliła na zapis. Okna prywatne często to blokują.',
+		forgetAllAsk: 'Usunąć wszystkie osoby z „Moi ludzie”?',
+		storage: 'Zapisane na twoim koncie, zaszyfrowane, na każdym urządzeniu, na którym się zalogujesz.',
+		failed: 'Nie udało się zapisać. Sprawdź połączenie i spróbuj jeszcze raz.',
 		orSomeoneNew: 'albo nowa osoba',
 		newChart: 'Nowy horoskop',
 		timeUnknown: 'godzina nieznana'
@@ -386,46 +385,46 @@ const pl: Messages = {
 	/** The free account: the sign-in sheet (an emailed code, or Google), the header's Sign in, and the account in My people. */
 	account: {
 		/** The header button and the People sheet's button. */
-		signIn: 'Sign in',
-		title: 'Sign in to NatalView',
-		lede: 'Keep your charts on every device. Free, no password.',
-		email: 'Email',
-		sendCode: 'Email me a code',
+		signIn: 'Zaloguj się',
+		title: 'Zaloguj się do NatalView',
+		lede: 'Twoje horoskopy na każdym urządzeniu. Za darmo, bez hasła.',
+		email: 'E-mail',
+		sendCode: 'Wyślij mi kod',
 		/** Between the email button and Google. */
-		or: 'or',
-		google: 'Continue with Google',
-		codeTitle: 'Check your email',
-		codeSent: (email: string) => `We sent a 6-digit code to ${email}.`,
-		code: 'Code',
+		or: 'lub',
+		google: 'Kontynuuj z Google',
+		codeTitle: 'Sprawdź pocztę',
+		codeSent: (email: string) => `Wysłaliśmy 6-cyfrowy kod na adres ${email}.`,
+		code: 'Kod',
 		/** The button under the code field. */
-		verify: 'Sign in',
-		resend: 'Send a new code',
-		resendIn: (s: number) => `New code in ${s} s`,
-		otherEmail: 'Use another email',
+		verify: 'Zaloguj się',
+		resend: 'Wyślij nowy kod',
+		resendIn: (s: number) => `Nowy kod za ${s} s`,
+		otherEmail: 'Użyj innego adresu',
 		errors: {
-			email: 'That doesn’t look like an email address.',
-			code: 'That code didn’t match. Try again.',
-			expired: 'That code has expired. Send a new one.',
-			unavailable: 'Email sign-in isn’t available right now.',
-			network: 'No connection. Try again.',
-			'too-many': 'Too many tries. Wait a minute and send a new code.'
+			email: 'To nie wygląda na adres e-mail.',
+			code: 'Ten kod nie pasuje. Spróbuj jeszcze raz.',
+			expired: 'Ten kod wygasł. Wyślij nowy.',
+			unavailable: 'Logowanie przez e-mail jest teraz niedostępne.',
+			network: 'Brak połączenia. Spróbuj jeszcze raz.',
+			'too-many': 'Za dużo prób. Odczekaj minutę i wyślij nowy kod.'
 		},
 		/** Under the sign-in buttons, before the Privacy link. */
-		fine: 'New here? The same steps create your free account. Your charts are stored encrypted.',
-		privacy: 'Privacy',
-		signedInAs: (email: string) => `Signed in as ${email}`,
-		signOut: 'Sign out',
+		fine: 'Pierwszy raz tutaj? Te same kroki założą ci darmowe konto. Twoje horoskopy są przechowywane w formie zaszyfrowanej.',
+		privacy: 'Prywatność',
+		signedInAs: (email: string) => `Zalogowano jako ${email}`,
+		signOut: 'Wyloguj się',
 		/** Over the list in My people, signed out with people saved in this browser. */
-		keepBanner: 'Sign in to keep these charts on every device.',
-		deleteAccount: 'Delete account',
-		deleteAsk: 'Delete your account and every saved chart? This can’t be undone.',
-		deleteConfirm: 'Delete',
+		keepBanner: 'Zaloguj się, aby mieć te horoskopy na każdym urządzeniu.',
+		deleteAccount: 'Usuń konto',
+		deleteAsk: 'Usunąć konto i wszystkie zapisane horoskopy? Tego nie da się cofnąć.',
+		deleteConfirm: 'Usuń',
 		/** The sign-in sheet's first line when deleting needs a fresh sign-in. */
-		deleteAgain: 'For safety, sign in again, then delete.',
+		deleteAgain: 'Dla bezpieczeństwa zaloguj się ponownie, a potem usuń konto.',
 		/** The sign-in sheet's first line when it opened from "Save to My people". */
-		saveNeedsAccount: 'Sign in to save charts to My people.',
+		saveNeedsAccount: 'Zaloguj się, aby zapisywać horoskopy w „Moi ludzie”.',
 		/** Signed in, the account's list couldn't be read: in My people, and on a save that was refused for it. */
-		listFailed: 'Couldn’t load your charts. Check the connection and reload.'
+		listFailed: 'Nie udało się wczytać twoich horoskopów. Sprawdź połączenie i odśwież stronę.'
 	},
 	/** The Vedic (Jyotish) chart page at /vedic. */
 	vedic: {

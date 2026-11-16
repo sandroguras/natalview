@@ -6,8 +6,8 @@ Live at https://natalview.com, in 13 languages.
 
 ## Principles
 
-- **Free, no signup, no ads.**
-- **Private.** The chart is calculated in the browser. The birth date, time, place and name never leave it. A reading sends only the computed chart (planet positions, houses, aspects), and nothing is stored. A Vedic reading also sends the rulers of the current period and the rounded time left in it, never a date.
+- **Free chart, no signup.** Sign up (free) to keep your charts on every device. No ads.
+- **Private.** The chart is calculated in the browser: a chart you only look at never leaves it. An account is optional. It keeps the email address, the sign-in sessions and the charts saved to My people, which are encrypted (AES-256-GCM) before they're stored; "Delete account" removes it all at once. A reading sends only the computed chart (planet positions, houses, aspects), never a name or birth data, and nothing is stored. A Vedic reading also sends the rulers of the current period and the rounded time left in it, never a date. The privacy page (`/privacy/`) says the same to visitors.
 - **Accurate.** Swiss Ephemeris, checked in the tests against NASA JPL Horizons, Astronomy Engine and Astro.com charts. AI chats often guess a Moon or Ascendant; here the AI only ever writes from exact positions.
 - **Open source.** AGPL-3.0, as Swiss Ephemeris requires.
 
@@ -41,10 +41,13 @@ Live at https://natalview.com, in 13 languages.
 **For your own AI**
 - Download "Text for AI": a `.txt` with the full chart and a ready-made prompt for ChatGPT, Claude or any other chat. The prompt follows the page's language; the chart data stays in English.
 
-**My people**
-- "Save to My people" on a chart keeps it in this browser only (localStorage), with a name and "This is me". A People button in the header lists everyone: open a chart, rename, mark yourself, forget one or all.
+**My people and the account**
+- A free account: sign in with a 6-digit code sent by email, or with Google. No password. "Sign in" sits in the header; "Save to My people" asks for it first.
+- "Save to My people" on a chart keeps it in the account with a name and "This is me", encrypted on the server, so it's there on every device where you sign in. Charts an earlier version kept in this browser move into the account when you sign in.
+- A People button in the header lists everyone: open a chart, rename, mark yourself, forget one or all. Sign out and Delete account (the account and every saved chart at once) are there too.
 - Saved people are one tap away in Match, on the home form and over a chart. A saved person's chart says whose reading it is ("Get Tanya's reading").
-- Readings use the saved names: a pair reading says "Taurus (You)" and "Gemini (Tanya)", and a saved person's own chart reads about them by name. The names never leave the browser: the AI writes ⟦A:Taurus⟧-style marks and the page puts the names in (`src/lib/reading/marks.ts`).
+- Readings use the saved names: a pair reading says "Taurus (You)" and "Gemini (Tanya)", and a saved person's own chart reads about them by name. The names never go to the AI: it writes ⟦A:Taurus⟧-style marks and the page puts the names in (`src/lib/reading/marks.ts`).
+- The privacy page (`/privacy/`, `/ru/privacy/`, `/uk/privacy/`) says what an account keeps, who handles it and how to delete it. Other languages link the English page.
 
 **Compatibility**
 - Add a second person to see both wheels, the aspects between the two charts, a short summary and both people's tables.
@@ -74,8 +77,8 @@ Every page names its other language versions (hreflang). `/sitemap.xml` lists ev
 ## Privacy rules for this repository
 
 - No real birth data anywhere in the repository, including tests and fixtures.
-- Names never go to the server: reading requests carry only `marks: true`, and the server makes stand-in names from Sun signs.
-- Analytics (Vercel Web Analytics) gets event names, settings and the page language only. `src/lib/analytics.ts` drops anything that looks like a date or time and cuts the `#` part off every URL.
+- Names never go to the AI; saved names are stored encrypted in the account. Reading requests carry only `marks: true`, and the server makes stand-in names from Sun signs.
+- Analytics (Vercel Web Analytics) gets event names, settings and the page language only, never an email address. `src/lib/analytics.ts` drops anything that looks like a date, a time or an email address and cuts the `#` part off every URL.
 
 ## Develop
 
@@ -86,10 +89,21 @@ npm install
 npm run dev        # http://localhost:5173
 npm test           # unit tests, including checks against JPL Horizons, Astronomy Engine and Astro.com
 npm run check      # type check
-npm run build      # Vercel build: prerendered pages plus one function for readings
+npm run build      # Vercel build: prerendered pages plus server functions (readings, accounts)
 ```
 
 Readings need `ANTHROPIC_API_KEY` in the environment (`.env` locally, project settings on Vercel). Without a key, `npm run dev` plays a canned sample reading instead, so the reading view can still be worked on. `READING_OFF=1` turns readings off and shows "Readings are resting right now".
+
+Accounts need nothing locally: `npm run dev` runs the database in PGlite (in `.cache/pglite`), uses a fixed development secret and prints each sign-in code in the terminal (`[dev mail]`) instead of mailing it. Elsewhere they need these variables (all in `.env.example`); without them the account routes answer 503 and the pages work signed out:
+
+| Variable | What |
+|---|---|
+| `DATABASE_URL` | Postgres connection string |
+| `BETTER_AUTH_SECRET` | Signs sessions and cookies: at least 32 random characters |
+| `BETTER_AUTH_URL` | The site's address (`https://natalview.com` in production); left empty, a preview uses its own address |
+| `PEOPLE_DATA_KEY` | Encrypts the saved people: base64 of 32 random bytes |
+| `RESEND_API_KEY`, `MAIL_FROM` | Mails the sign-in codes (`MAIL_FROM` defaults to `NatalView <hello@natalview.com>`) |
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Google sign-in, shown only when both are set |
 
 - `npm run build:places` rebuilds the city data in `static/data/places/` from GeoNames (downloads about 220 MB into `.cache/`). The result is committed. `npm run check:places` checks its size.
 - `scripts/fetch-horizons.mjs` refreshes the JPL Horizons test fixtures in `tests/fixtures/`.
@@ -106,7 +120,10 @@ Where things live in `src/lib/`:
 | `table/` | Chart and pair data tables |
 | `result/` | The result page: actions, reading button and view, pair view |
 | `reading/` | What a reading sends (computed chart only) and the client that streams it |
-| `server/reading/` | The one server route (`src/routes/api/reading/`): prompt, Claude call, checks on the output |
+| `server/reading/` | The reading route (`src/routes/api/reading/`): prompt, Claude call, checks on the output |
+| `account/`, `people/` | Sign-in sheet and session in the browser; My people, synced with the account |
+| `server/auth/`, `server/people/` | Sign-in (Better Auth: emailed codes, Google) and the saved people's route (`src/routes/api/people/`) |
+| `server/db/`, `server/crypto/` | Postgres through Kysely (PGlite in dev and tests), migrations, and the encryption of saved data |
 | `export/`, `share/` | Pictures, text for AI, links and sharing |
 | `content/` | Short meanings of placements (`texts/`), houses and aspects (`meanings/`), and the pair summary |
 | `i18n/` | Languages: `messages/<lang>.ts`, `content/texts/<lang>.json` and `content/meanings/<lang>.json` |

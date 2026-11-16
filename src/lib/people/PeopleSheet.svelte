@@ -114,7 +114,7 @@
 		// account again. Failed: the link again, with the message under it.
 		if (r === 'sign-in-again') {
 			backToLink(null);
-			account.openSignIn(undefined, 'again');
+			account.openSignIn('people', undefined, 'again');
 		} else if (r === 'failed') backToLink('failed');
 		else deleting = null;
 	}
@@ -143,7 +143,7 @@
 			{:else if account.status === 'out' && people.list.length > 0}
 				<div class="keep">
 					<p>{a.keepBanner}</p>
-					<button type="button" aria-haspopup="dialog" onclick={() => account.openSignIn()}>{a.signIn}</button>
+					<button type="button" aria-haspopup="dialog" onclick={() => account.openSignIn('people')}>{a.signIn}</button>
 				</div>
 			{/if}
 			{#if people.listFailed}<p class="unread" role="alert">{a.listFailed}</p>{/if}

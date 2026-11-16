@@ -27,8 +27,7 @@ export const sameAsEnglish: string[] = [
 	'table.counts',
 	'vedic.d9', 'vedic.table.nakshatra', 'vedic.table.pada',
 	'sky.pause',
-	// The account texts are still in English here.
-	'account.signIn', 'account.title', 'account.lede', 'account.email', 'account.sendCode', 'account.or', 'account.google', 'account.codeTitle', 'account.codeSent', 'account.code', 'account.verify', 'account.resend', 'account.resendIn', 'account.otherEmail', 'account.errors.email', 'account.errors.code', 'account.errors.expired', 'account.errors.unavailable', 'account.errors.network', 'account.errors.too-many', 'account.fine', 'account.privacy', 'account.signedInAs', 'account.signOut', 'account.keepBanner', 'account.deleteAccount', 'account.deleteAsk', 'account.deleteConfirm', 'account.deleteAgain', 'account.saveNeedsAccount', 'account.listFailed'
+	'account.code'
 ];
 
 /** French counts: 0 and 1 are singular, 2 and more plural. */
@@ -62,7 +61,7 @@ const fr: Messages = {
 		vedicFull: 'Thème védique (Jyotish)'
 	},
 	header: {
-		tagline: 'Gratuit. Sans inscription. Logiciel libre.',
+		tagline: 'Thème gratuit. Logiciel libre.',
 		themeToggle: 'Basculer entre mode clair et mode sombre',
 		light: 'Clair',
 		dark: 'Sombre',
@@ -112,7 +111,7 @@ const fr: Messages = {
 		meanNode: 'Nœud moyen',
 		trueNode: 'Nœud vrai',
 		cast: 'Calculer mon thème',
-		privacy: 'Calculé dans votre navigateur. Rien n’est stocké sur un serveur.'
+		privacy: 'Calculé dans votre navigateur. Conservé seulement si vous vous connectez et l’enregistrez.'
 	},
 	place: {
 		label: 'Lieu de naissance',
@@ -266,7 +265,8 @@ const fr: Messages = {
 		source: 'Logiciel libre (AGPL-3.0)',
 		engine: 'Calculé avec Swiss Ephemeris',
 		places: 'Lieux : GeoNames (CC BY 4.0)',
-		purpose: 'À des fins de divertissement et d’introspection'
+		purpose: 'À des fins de divertissement et d’introspection',
+		privacy: 'Confidentialité'
 	},
 	ai: {
 		intro: [
@@ -379,7 +379,7 @@ const fr: Messages = {
 		thisIsMe: 'C’est moi',
 		notMe: 'Ce n’est pas moi',
 		meTag: 'moi',
-		local: 'Enregistré uniquement dans ce navigateur. Rien n’est envoyé à un serveur.',
+		local: 'Enregistré dans votre compte, chiffré. Visible par vous uniquement.',
 		cancel: 'Annuler',
 		saveButton: 'Enregistrer',
 		savedAs: (name: string) => `Enregistré sous ${name}`,
@@ -391,9 +391,9 @@ const fr: Messages = {
 		forget: 'Oublier',
 		forgetAsk: (name: string) => `Oublier ${name} ?`,
 		forgetAll: 'Tout oublier',
-		forgetAllAsk: 'Oublier toutes les personnes enregistrées dans ce navigateur ?',
-		storage: 'Ces personnes sont enregistrées uniquement dans ce navigateur, sur cet appareil. Effacer les données du site dans le navigateur les supprime aussi.',
-		failed: 'Ce navigateur n’a pas autorisé l’enregistrement. Les fenêtres privées le bloquent souvent.',
+		forgetAllAsk: 'Oublier toutes les personnes de Mes proches ?',
+		storage: 'Ces personnes sont enregistrées dans votre compte, chiffrées, et vous les retrouvez sur chaque appareil où vous vous connectez.',
+		failed: 'Impossible d’enregistrer. Vérifiez la connexion et réessayez.',
 		orSomeoneNew: 'ou une nouvelle personne',
 		newChart: 'Nouveau thème',
 		timeUnknown: 'heure inconnue'
@@ -401,46 +401,46 @@ const fr: Messages = {
 	/** The free account: the sign-in sheet (an emailed code, or Google), the header's Sign in, and the account in My people. */
 	account: {
 		/** The header button and the People sheet's button. */
-		signIn: 'Sign in',
-		title: 'Sign in to NatalView',
-		lede: 'Keep your charts on every device. Free, no password.',
-		email: 'Email',
-		sendCode: 'Email me a code',
+		signIn: 'Se connecter',
+		title: 'Se connecter à NatalView',
+		lede: 'Retrouvez vos thèmes sur tous vos appareils. Gratuit, sans mot de passe.',
+		email: 'E-mail',
+		sendCode: 'Recevoir un code par e-mail',
 		/** Between the email button and Google. */
-		or: 'or',
-		google: 'Continue with Google',
-		codeTitle: 'Check your email',
-		codeSent: (email: string) => `We sent a 6-digit code to ${email}.`,
+		or: 'ou',
+		google: 'Continuer avec Google',
+		codeTitle: 'Consultez vos e-mails',
+		codeSent: (email: string) => `Nous avons envoyé un code à 6 chiffres à ${email}.`,
 		code: 'Code',
 		/** The button under the code field. */
-		verify: 'Sign in',
-		resend: 'Send a new code',
-		resendIn: (s: number) => `New code in ${s} s`,
-		otherEmail: 'Use another email',
+		verify: 'Se connecter',
+		resend: 'Envoyer un nouveau code',
+		resendIn: (s: number) => `Nouveau code dans ${s} s`,
+		otherEmail: 'Utiliser une autre adresse',
 		errors: {
-			email: 'That doesn’t look like an email address.',
-			code: 'That code didn’t match. Try again.',
-			expired: 'That code has expired. Send a new one.',
-			unavailable: 'Email sign-in isn’t available right now.',
-			network: 'No connection. Try again.',
-			'too-many': 'Too many tries. Wait a minute and send a new code.'
+			email: 'Cette adresse e-mail ne semble pas valide.',
+			code: 'Ce code ne correspond pas. Réessayez.',
+			expired: 'Ce code a expiré. Demandez-en un nouveau.',
+			unavailable: 'La connexion par e-mail n’est pas disponible pour le moment.',
+			network: 'Pas de connexion. Réessayez.',
+			'too-many': 'Trop d’essais. Attendez une minute et demandez un nouveau code.'
 		},
 		/** Under the sign-in buttons, before the Privacy link. */
-		fine: 'New here? The same steps create your free account. Your charts are stored encrypted.',
-		privacy: 'Privacy',
-		signedInAs: (email: string) => `Signed in as ${email}`,
-		signOut: 'Sign out',
+		fine: 'Première visite ? Les mêmes étapes créent votre compte gratuit. Vos thèmes sont stockés chiffrés.',
+		privacy: 'Confidentialité',
+		signedInAs: (email: string) => `Compte : ${email}`,
+		signOut: 'Se déconnecter',
 		/** Over the list in My people, signed out with people saved in this browser. */
-		keepBanner: 'Sign in to keep these charts on every device.',
-		deleteAccount: 'Delete account',
-		deleteAsk: 'Delete your account and every saved chart? This can’t be undone.',
-		deleteConfirm: 'Delete',
+		keepBanner: 'Connectez-vous pour garder ces thèmes sur tous vos appareils.',
+		deleteAccount: 'Supprimer le compte',
+		deleteAsk: 'Supprimer votre compte et tous les thèmes enregistrés ? C’est définitif.',
+		deleteConfirm: 'Supprimer',
 		/** The sign-in sheet's first line when deleting needs a fresh sign-in. */
-		deleteAgain: 'For safety, sign in again, then delete.',
+		deleteAgain: 'Par sécurité, reconnectez-vous, puis supprimez le compte.',
 		/** The sign-in sheet's first line when it opened from "Save to My people". */
-		saveNeedsAccount: 'Sign in to save charts to My people.',
+		saveNeedsAccount: 'Connectez-vous pour enregistrer des thèmes dans Mes proches.',
 		/** Signed in, the account's list couldn't be read: in My people, and on a save that was refused for it. */
-		listFailed: 'Couldn’t load your charts. Check the connection and reload.'
+		listFailed: 'Impossible de charger vos thèmes. Vérifiez la connexion et rechargez la page.'
 	},
 	/** The Vedic (Jyotish) chart page at /vedic. */
 	vedic: {

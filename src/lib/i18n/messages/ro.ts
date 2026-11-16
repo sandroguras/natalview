@@ -7,8 +7,6 @@ export const sameAsEnglish: string[] = [
 	'bodies.lilith', 'bodies.chiron', 'bodies.vertex', 'signs[9]',
 	'form.zodiac', 'form.tropical', 'table.modes.fixed', 'table.modes.mutable', 'table.separatingShort', 'share.incognito',
 	'vedic.d9', 'vedic.table.nakshatra', 'vedic.table.pada',
-	// The account texts are still in English here.
-	'account.signIn', 'account.title', 'account.lede', 'account.email', 'account.sendCode', 'account.or', 'account.google', 'account.codeTitle', 'account.codeSent', 'account.code', 'account.verify', 'account.resend', 'account.resendIn', 'account.otherEmail', 'account.errors.email', 'account.errors.code', 'account.errors.expired', 'account.errors.unavailable', 'account.errors.network', 'account.errors.too-many', 'account.fine', 'account.privacy', 'account.signedInAs', 'account.signOut', 'account.keepBanner', 'account.deleteAccount', 'account.deleteAsk', 'account.deleteConfirm', 'account.deleteAgain', 'account.saveNeedsAccount', 'account.listFailed'
 ];
 
 /** Romanian counts: 1 punct, 2–19 puncte, 20 de puncte (Intl: one, few, other). */
@@ -43,7 +41,7 @@ const ro: Messages = {
 		vedicFull: 'Hartă vedică (Jyotish)'
 	},
 	header: {
-		tagline: 'Gratuit. Fără cont. Cod deschis.',
+		tagline: 'Hartă gratuită. Cod deschis.',
 		themeToggle: 'Comută între modul luminos și cel întunecat',
 		light: 'Luminos',
 		dark: 'Întunecat',
@@ -93,7 +91,7 @@ const ro: Messages = {
 		meanNode: 'Nod mediu',
 		trueNode: 'Nod adevărat',
 		cast: 'Calculează-mi harta',
-		privacy: 'Calculat în browserul tău. Nimic nu se salvează pe un server.'
+		privacy: 'Calculat în browserul tău. Se păstrează doar dacă te conectezi și o salvezi.'
 	},
 	place: {
 		label: 'Locul nașterii',
@@ -249,7 +247,8 @@ const ro: Messages = {
 		source: 'Cod deschis (AGPL-3.0)',
 		engine: 'Calculat cu Swiss Ephemeris',
 		places: 'Localități: GeoNames (CC BY 4.0)',
-		purpose: 'Pentru divertisment și autocunoaștere'
+		purpose: 'Pentru divertisment și autocunoaștere',
+		privacy: 'Confidențialitate'
 	},
 	ai: {
 		intro: [
@@ -362,7 +361,7 @@ const ro: Messages = {
 		thisIsMe: 'Sunt eu',
 		notMe: 'Nu sunt eu',
 		meTag: 'eu',
-		local: 'Salvat doar în acest browser. Nimic nu ajunge pe un server.',
+		local: 'Se salvează în contul tău, criptată. Doar tu o poți vedea.',
 		cancel: 'Anulează',
 		saveButton: 'Salvează',
 		savedAs: (name: string) => `S-a salvat ca ${name}`,
@@ -374,9 +373,9 @@ const ro: Messages = {
 		forget: 'Uită',
 		forgetAsk: (name: string) => `Uiți de ${name}?`,
 		forgetAll: 'Uită toate persoanele',
-		forgetAllAsk: 'Uiți toate persoanele salvate în acest browser?',
-		storage: 'Salvate doar în acest browser, pe acest dispozitiv. Dacă ștergi datele site-ului din browser, dispar și ele.',
-		failed: 'Acest browser nu a permis salvarea. Ferestrele private o blochează adesea.',
+		forgetAllAsk: 'Uiți toate persoanele din Oamenii mei?',
+		storage: 'Salvate în contul tău, criptate, pe orice dispozitiv pe care te conectezi.',
+		failed: 'Nu s-a putut salva. Verifică conexiunea și încearcă din nou.',
 		orSomeoneNew: 'sau cineva nou',
 		newChart: 'Hartă nouă',
 		timeUnknown: 'oră necunoscută'
@@ -384,46 +383,46 @@ const ro: Messages = {
 	/** The free account: the sign-in sheet (an emailed code, or Google), the header's Sign in, and the account in My people. */
 	account: {
 		/** The header button and the People sheet's button. */
-		signIn: 'Sign in',
-		title: 'Sign in to NatalView',
-		lede: 'Keep your charts on every device. Free, no password.',
-		email: 'Email',
-		sendCode: 'Email me a code',
+		signIn: 'Conectează-te',
+		title: 'Conectează-te la NatalView',
+		lede: 'Hărțile tale pe toate dispozitivele. Gratuit, fără parolă.',
+		email: 'E-mail',
+		sendCode: 'Trimite-mi un cod',
 		/** Between the email button and Google. */
-		or: 'or',
-		google: 'Continue with Google',
-		codeTitle: 'Check your email',
-		codeSent: (email: string) => `We sent a 6-digit code to ${email}.`,
-		code: 'Code',
+		or: 'sau',
+		google: 'Continuă cu Google',
+		codeTitle: 'Verifică-ți e-mailul',
+		codeSent: (email: string) => `Am trimis un cod de 6 cifre la ${email}.`,
+		code: 'Cod',
 		/** The button under the code field. */
-		verify: 'Sign in',
-		resend: 'Send a new code',
-		resendIn: (s: number) => `New code in ${s} s`,
-		otherEmail: 'Use another email',
+		verify: 'Conectează-te',
+		resend: 'Trimite un cod nou',
+		resendIn: (s: number) => `Cod nou în ${s} s`,
+		otherEmail: 'Folosește alt e-mail',
 		errors: {
-			email: 'That doesn’t look like an email address.',
-			code: 'That code didn’t match. Try again.',
-			expired: 'That code has expired. Send a new one.',
-			unavailable: 'Email sign-in isn’t available right now.',
-			network: 'No connection. Try again.',
-			'too-many': 'Too many tries. Wait a minute and send a new code.'
+			email: 'Nu pare a fi o adresă de e-mail.',
+			code: 'Codul nu se potrivește. Încearcă din nou.',
+			expired: 'Codul a expirat. Cere unul nou.',
+			unavailable: 'Conectarea prin e-mail nu este disponibilă acum.',
+			network: 'Nu există conexiune. Încearcă din nou.',
+			'too-many': 'Prea multe încercări. Așteaptă un minut și cere un cod nou.'
 		},
 		/** Under the sign-in buttons, before the Privacy link. */
-		fine: 'New here? The same steps create your free account. Your charts are stored encrypted.',
-		privacy: 'Privacy',
-		signedInAs: (email: string) => `Signed in as ${email}`,
-		signOut: 'Sign out',
+		fine: 'Prima dată aici? Aceiași pași îți creează contul gratuit. Hărțile tale sunt stocate criptat.',
+		privacy: 'Confidențialitate',
+		signedInAs: (email: string) => `Contul tău: ${email}`,
+		signOut: 'Deconectează-te',
 		/** Over the list in My people, signed out with people saved in this browser. */
-		keepBanner: 'Sign in to keep these charts on every device.',
-		deleteAccount: 'Delete account',
-		deleteAsk: 'Delete your account and every saved chart? This can’t be undone.',
-		deleteConfirm: 'Delete',
+		keepBanner: 'Conectează-te ca să păstrezi aceste hărți pe toate dispozitivele.',
+		deleteAccount: 'Șterge contul',
+		deleteAsk: 'Ștergi contul și toate hărțile salvate? Nu se poate anula.',
+		deleteConfirm: 'Șterge',
 		/** The sign-in sheet's first line when deleting needs a fresh sign-in. */
-		deleteAgain: 'For safety, sign in again, then delete.',
+		deleteAgain: 'Pentru siguranță, conectează-te din nou, apoi șterge contul.',
 		/** The sign-in sheet's first line when it opened from "Save to My people". */
-		saveNeedsAccount: 'Sign in to save charts to My people.',
+		saveNeedsAccount: 'Conectează-te ca să salvezi hărți în Oamenii mei.',
 		/** Signed in, the account's list couldn't be read: in My people, and on a save that was refused for it. */
-		listFailed: 'Couldn’t load your charts. Check the connection and reload.'
+		listFailed: 'Nu ți-am putut încărca hărțile. Verifică conexiunea și reîncarcă pagina.'
 	},
 	/** The Vedic (Jyotish) chart page at /vedic. */
 	vedic: {

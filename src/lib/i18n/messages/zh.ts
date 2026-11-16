@@ -3,8 +3,6 @@ import type { Messages } from '../index';
 /** Key paths that are rightly identical to English in this language (e.g. a planet name). */
 export const sameAsEnglish: string[] = [
 	'pair.numbered',
-	// The account texts are still in English here.
-	'account.signIn', 'account.title', 'account.lede', 'account.email', 'account.sendCode', 'account.or', 'account.google', 'account.codeTitle', 'account.codeSent', 'account.code', 'account.verify', 'account.resend', 'account.resendIn', 'account.otherEmail', 'account.errors.email', 'account.errors.code', 'account.errors.expired', 'account.errors.unavailable', 'account.errors.network', 'account.errors.too-many', 'account.fine', 'account.privacy', 'account.signedInAs', 'account.signOut', 'account.keepBanner', 'account.deleteAccount', 'account.deleteAsk', 'account.deleteConfirm', 'account.deleteAgain', 'account.saveNeedsAccount', 'account.listFailed'
 ];
 
 const zh: Messages = {
@@ -31,7 +29,7 @@ const zh: Messages = {
 		vedicFull: '吠陀星盘（印度占星）'
 	},
 	header: {
-		tagline: '免费。无需注册。开源。',
+		tagline: '免费星盘。开源。',
 		themeToggle: '切换浅色或深色模式',
 		light: '浅色',
 		dark: '深色',
@@ -81,7 +79,7 @@ const zh: Messages = {
 		meanNode: '平均交点',
 		trueNode: '真实交点',
 		cast: '排出我的星盘',
-		privacy: '在你的浏览器中计算，服务器不保存任何数据。'
+		privacy: '在你的浏览器中计算。只有登录并保存后才会保留。'
 	},
 	place: {
 		label: '出生地',
@@ -235,7 +233,8 @@ const zh: Messages = {
 		source: '开源（AGPL-3.0）',
 		engine: '由 Swiss Ephemeris 计算',
 		places: '地点数据：GeoNames（CC BY 4.0）',
-		purpose: '仅供娱乐与自我探索'
+		purpose: '仅供娱乐与自我探索',
+		privacy: '隐私'
 	},
 	ai: {
 		intro: [
@@ -348,7 +347,7 @@ const zh: Messages = {
 		thisIsMe: '这是我',
 		notMe: '不是我',
 		meTag: '我',
-		local: '只保存在这个浏览器里，不会发送到服务器。',
+		local: '加密保存在你的账户里，只有你能看到。',
 		cancel: '取消',
 		saveButton: '保存',
 		savedAs: (name: string) => `已保存为“${name}”`,
@@ -360,9 +359,9 @@ const zh: Messages = {
 		forget: '删除',
 		forgetAsk: (name: string) => `删除“${name}”？`,
 		forgetAll: '全部删除',
-		forgetAllAsk: '删除这个浏览器里保存的所有人？',
-		storage: '只保存在这台设备的这个浏览器里。清除浏览器的网站数据也会把它们删掉。',
-		failed: '这个浏览器不允许保存。无痕窗口常常会阻止保存。',
+		forgetAllAsk: '删除我的亲友里的所有人？',
+		storage: '加密保存在你的账户里，在你登录的每台设备上都能看到。',
+		failed: '保存失败。请检查网络连接后再试。',
 		orSomeoneNew: '或添加新的人',
 		newChart: '新建星盘',
 		timeUnknown: '时间未知'
@@ -370,46 +369,46 @@ const zh: Messages = {
 	/** The free account: the sign-in sheet (an emailed code, or Google), the header's Sign in, and the account in My people. */
 	account: {
 		/** The header button and the People sheet's button. */
-		signIn: 'Sign in',
-		title: 'Sign in to NatalView',
-		lede: 'Keep your charts on every device. Free, no password.',
-		email: 'Email',
-		sendCode: 'Email me a code',
+		signIn: '登录',
+		title: '登录 NatalView',
+		lede: '在你的所有设备上保存星盘。免费，无需密码。',
+		email: '邮箱',
+		sendCode: '发送验证码到邮箱',
 		/** Between the email button and Google. */
-		or: 'or',
-		google: 'Continue with Google',
-		codeTitle: 'Check your email',
-		codeSent: (email: string) => `We sent a 6-digit code to ${email}.`,
-		code: 'Code',
+		or: '或',
+		google: '使用 Google 继续',
+		codeTitle: '查看你的邮箱',
+		codeSent: (email: string) => `我们已向 ${email} 发送了 6 位验证码。`,
+		code: '验证码',
 		/** The button under the code field. */
-		verify: 'Sign in',
-		resend: 'Send a new code',
-		resendIn: (s: number) => `New code in ${s} s`,
-		otherEmail: 'Use another email',
+		verify: '登录',
+		resend: '重新发送验证码',
+		resendIn: (s: number) => `${s} 秒后可重新发送`,
+		otherEmail: '换一个邮箱',
 		errors: {
-			email: 'That doesn’t look like an email address.',
-			code: 'That code didn’t match. Try again.',
-			expired: 'That code has expired. Send a new one.',
-			unavailable: 'Email sign-in isn’t available right now.',
-			network: 'No connection. Try again.',
-			'too-many': 'Too many tries. Wait a minute and send a new code.'
+			email: '这看起来不像邮箱地址。',
+			code: '验证码不正确，请再试一次。',
+			expired: '验证码已过期，请重新发送。',
+			unavailable: '邮箱登录暂时不可用。',
+			network: '没有网络连接，请再试一次。',
+			'too-many': '尝试次数太多。请等一分钟，再发送新的验证码。'
 		},
 		/** Under the sign-in buttons, before the Privacy link. */
-		fine: 'New here? The same steps create your free account. Your charts are stored encrypted.',
-		privacy: 'Privacy',
-		signedInAs: (email: string) => `Signed in as ${email}`,
-		signOut: 'Sign out',
+		fine: '第一次来？同样的步骤会为你创建免费账户。你的星盘会加密保存。',
+		privacy: '隐私',
+		signedInAs: (email: string) => `已登录：${email}`,
+		signOut: '退出登录',
 		/** Over the list in My people, signed out with people saved in this browser. */
-		keepBanner: 'Sign in to keep these charts on every device.',
-		deleteAccount: 'Delete account',
-		deleteAsk: 'Delete your account and every saved chart? This can’t be undone.',
-		deleteConfirm: 'Delete',
+		keepBanner: '登录后，这些星盘在你的所有设备上都能看到。',
+		deleteAccount: '删除账户',
+		deleteAsk: '删除你的账户和所有保存的星盘？此操作无法撤销。',
+		deleteConfirm: '删除',
 		/** The sign-in sheet's first line when deleting needs a fresh sign-in. */
-		deleteAgain: 'For safety, sign in again, then delete.',
+		deleteAgain: '为了安全，请重新登录后再删除账户。',
 		/** The sign-in sheet's first line when it opened from "Save to My people". */
-		saveNeedsAccount: 'Sign in to save charts to My people.',
+		saveNeedsAccount: '登录后才能把星盘存到我的亲友。',
 		/** Signed in, the account's list couldn't be read: in My people, and on a save that was refused for it. */
-		listFailed: 'Couldn’t load your charts. Check the connection and reload.'
+		listFailed: '无法加载你的星盘。请检查网络连接并刷新页面。'
 	},
 	/** The Vedic (Jyotish) chart page at /vedic. */
 	vedic: {
