@@ -1,0 +1,32 @@
+// The errors that mean "this server isn't set up for accounts" (a preview without a database, say). They live apart
+// from the modules that throw them, with no imports, so the hook can recognise them without loading the database
+// or Better Auth on every request.
+
+/** Thrown when the site runs without a database: no DATABASE_URL outside local development. */
+export class DbNotConfiguredError extends Error {
+	constructor() {
+		super('DATABASE_URL is not set');
+		this.name = 'DbNotConfiguredError';
+	}
+}
+
+/** Thrown when sign-in can't run: no BETTER_AUTH_SECRET outside local development. */
+export class AuthNotConfiguredError extends Error {
+	constructor() {
+		super('BETTER_AUTH_SECRET is not set');
+		this.name = 'AuthNotConfiguredError';
+	}
+}
+
+/** Thrown when there is no way to send mail: no RESEND_API_KEY outside local development. */
+export class MailNotConfiguredError extends Error {
+	constructor() {
+		super('RESEND_API_KEY is not set');
+		this.name = 'MailNotConfiguredError';
+	}
+}
+
+/** True for any of the three: the account routes then answer 503 and the pages work signed out. */
+export function isNotConfigured(e: unknown): boolean {
+	return e instanceof DbNotConfiguredError || e instanceof AuthNotConfiguredError || e instanceof MailNotConfiguredError;
+}

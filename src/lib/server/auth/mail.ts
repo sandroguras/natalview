@@ -2,15 +2,10 @@ import { dev } from '$app/environment';
 import { getRequestEvent } from '$app/server';
 import { env } from '$env/dynamic/private';
 import { isLocale, type Locale } from '$lib/i18n/locales';
+import { MailNotConfiguredError } from '../notConfigured';
 import { mailText } from './mailText';
 
-/** Thrown when there is no way to send mail: no RESEND_API_KEY outside local development. */
-export class MailNotConfiguredError extends Error {
-	constructor() {
-		super('RESEND_API_KEY is not set');
-		this.name = 'MailNotConfiguredError';
-	}
-}
+export { MailNotConfiguredError };
 
 const DEFAULT_FROM = 'NatalView <hello@natalview.com>';
 

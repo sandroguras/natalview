@@ -11,11 +11,28 @@ export interface AuthDeps {
 	secret: string;
 	/** The site's own address; left out, Better Auth takes it from each request. */
 	baseURL?: string;
+	/** The exact origins (no wildcards) whose pages may call the auth routes, besides the base URL's own. */
+	trustedOrigins: string[];
 	/** Both Google values, or nothing: then there is no Google sign-in. */
 	google?: { clientId: string; clientSecret: string };
 	/** Mails a sign-in code to an address. */
 	sendCode: (to: string, code: string) => Promise<void>;
 }
+
+/**
+ * The email code plugin's routes other than sending and using a sign-in code. The site has no passwords and no other
+ * code flows: reset codes would mint a password, and the other kinds of code only go to existing accounts, so their
+ * timing would tell whether an address has one. Better Auth's router answers these with 404.
+ */
+const UNUSED_CODE_ROUTES = [
+	'/email-otp/check-verification-otp',
+	'/email-otp/verify-email',
+	'/email-otp/request-password-reset',
+	'/forget-password/email-otp',
+	'/email-otp/reset-password',
+	'/email-otp/request-email-change',
+	'/email-otp/change-email'
+];
 
 /** Sign-in with a 6-digit code by email, or with Google when it is set up. No passwords. */
 export function authOptions(deps: AuthDeps) {
@@ -28,19 +45,27 @@ export function authOptions(deps: AuthDeps) {
 			? { google: { clientId: deps.google.clientId, clientSecret: deps.google.clientSecret } }
 			: {},
 		user: { deleteUser: { enabled: true } },
+		account: { encryptOAuthTokens: true },
+		disabledPaths: UNUSED_CODE_ROUTES,
 		// Kept in the database: a Vercel function's memory lasts one instance, so it can't count across requests.
 		rateLimit: {
 			enabled: true,
 			storage: 'database',
 			customRules: { '/email-otp/send-verification-otp': { window: 60, max: 3 } }
 		},
-		trustedOrigins: ['https://natalview.com', 'https://*-sandroguras.vercel.app', 'http://localhost:5173'],
+		// Vercel sets x-real-ip to the visitor's address; x-forwarded-for is the fallback elsewhere.
+		advanced: { ipAddress: { ipAddressHeaders: ['x-real-ip', 'x-forwarded-for'] } },
+		trustedOrigins: deps.trustedOrigins,
 		plugins: [
 			emailOTP({
 				otpLength: 6,
 				expiresIn: 600,
 				allowedAttempts: 3,
-				sendVerificationOTP: ({ email, otp }) => deps.sendCode(email, otp)
+				storeOTP: 'hashed',
+				sendVerificationOTP: async ({ email, otp, type }) => {
+					// Only sign-in codes are ever mailed (see UNUSED_CODE_ROUTES).
+					if (type === 'sign-in') await deps.sendCode(email, otp);
+				}
 			})
 		]
 	} satisfies BetterAuthOptions;

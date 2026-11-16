@@ -1,16 +1,11 @@
 import { dev } from '$app/environment';
 import { env } from '$env/dynamic/private';
 import { Kysely, PostgresDialect } from 'kysely';
+import { DbNotConfiguredError } from '../notConfigured';
 import { migrate } from './migrate';
 import type { Database } from './types';
 
-/** Thrown when the site runs without a database: no DATABASE_URL outside local development. */
-export class DbNotConfiguredError extends Error {
-	constructor() {
-		super('DATABASE_URL is not set');
-		this.name = 'DbNotConfiguredError';
-	}
-}
+export { DbNotConfiguredError };
 
 let pending: Promise<Kysely<Database>> | undefined;
 

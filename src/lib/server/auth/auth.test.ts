@@ -1,10 +1,17 @@
 import { betterAuth } from 'better-auth';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-// Production behaviour: not dev, and the environment is whatever a test puts in `state.env`.
-const state = vi.hoisted(() => ({ env: {} as Record<string, string | undefined> }));
+// Production behaviour unless a test sets `state.dev`; the environment is whatever a test puts in `state.env`.
+const state = vi.hoisted(() => ({ dev: false, env: {} as Record<string, string | undefined> }));
 
-vi.mock('$app/environment', () => ({ dev: false, building: false, browser: false, version: 'test' }));
+vi.mock('$app/environment', () => ({
+	get dev() {
+		return state.dev;
+	},
+	building: false,
+	browser: false,
+	version: 'test'
+}));
 
 vi.mock('$env/dynamic/private', () => ({
 	get env() {
@@ -19,8 +26,14 @@ vi.mock('$app/server', async () => {
 	return { getRequestEvent: kit.getRequestEvent };
 });
 
+// getAuth gets a fresh in-memory database instead of DATABASE_URL.
+vi.mock('$lib/server/db/db', async (importOriginal) => {
+	const real = await importOriginal<typeof import('$lib/server/db/db')>();
+	const { createTestDb } = await import('$lib/server/db/testDb');
+	return { ...real, getDb: () => createTestDb() };
+});
+
 import { createTestDb } from '$lib/server/db/testDb';
-import { AuthNotConfiguredError, getAuth } from './auth';
 import { MailNotConfiguredError } from './mail';
 import { authOptions } from './options';
 
@@ -33,7 +46,9 @@ type SendCode = (to: string, code: string) => Promise<void>;
 async function setup(sendCode: SendCode = async () => {}) {
 	const fake = vi.fn(sendCode);
 	const db = await createTestDb();
-	const auth = betterAuth(authOptions({ db, secret: SECRET, baseURL: 'http://localhost:5173', sendCode: fake }));
+	const auth = betterAuth(
+		authOptions({ db, secret: SECRET, baseURL: 'http://localhost:5173', trustedOrigins: ['http://localhost:5173'], sendCode: fake })
+	);
 	return { auth, db, sendCode: fake };
 }
 
@@ -43,7 +58,17 @@ async function askForCode(auth: Awaited<ReturnType<typeof setup>>['auth'], sendC
 	return sendCode.mock.calls.at(-1)![1];
 }
 
+/** A code that is not `code`. */
+const other = (code: string) => (code === '000000' ? '111111' : '000000');
+
+/** A fresh copy of auth.ts, so getAuth's memo starts empty for each environment. */
+async function freshAuthModule() {
+	vi.resetModules();
+	return import('./auth');
+}
+
 beforeEach(() => {
+	state.dev = false;
 	state.env = {};
 });
 
@@ -66,14 +91,83 @@ describe('sign-in with an emailed code', () => {
 		expect(body.user.id).toBeTruthy();
 	});
 
+	it('two wrong codes, then the right one still signs in', async () => {
+		const { auth, sendCode } = await setup();
+		const code = await askForCode(auth, sendCode);
+		for (let i = 0; i < 2; i++) {
+			await expect(auth.api.signInEmailOTP({ body: { email: EMAIL, otp: other(code) } })).rejects.toMatchObject({
+				body: { code: 'INVALID_OTP' }
+			});
+		}
+		const signedIn = await auth.api.signInEmailOTP({ body: { email: EMAIL, otp: code } });
+		expect(signedIn.user.email).toBe(EMAIL);
+	});
+
 	it('a wrong code three times locks the code', async () => {
 		const { auth, sendCode } = await setup();
 		const code = await askForCode(auth, sendCode);
-		const wrong = code === '000000' ? '111111' : '000000';
 		for (let i = 0; i < 3; i++) {
-			await expect(auth.api.signInEmailOTP({ body: { email: EMAIL, otp: wrong } })).rejects.toThrow();
+			await expect(auth.api.signInEmailOTP({ body: { email: EMAIL, otp: other(code) } })).rejects.toMatchObject({
+				body: { code: 'INVALID_OTP' }
+			});
 		}
-		await expect(auth.api.signInEmailOTP({ body: { email: EMAIL, otp: code } })).rejects.toThrow();
+		await expect(auth.api.signInEmailOTP({ body: { email: EMAIL, otp: code } })).rejects.toMatchObject({
+			body: { code: 'TOO_MANY_ATTEMPTS' }
+		});
+	});
+
+	it('mails only sign-in codes: other kinds of code send nothing, even for an existing account', async () => {
+		const { auth, sendCode } = await setup();
+		const code = await askForCode(auth, sendCode);
+		await auth.api.signInEmailOTP({ body: { email: EMAIL, otp: code } });
+		sendCode.mockClear();
+		for (const type of ['forget-password', 'email-verification'] as const) {
+			await auth.api.sendVerificationOTP({ body: { email: EMAIL, type } });
+		}
+		expect(sendCode).not.toHaveBeenCalled();
+	});
+
+	it('the code is stored hashed, never as the code itself', async () => {
+		const { auth, db, sendCode } = await setup();
+		const code = await askForCode(auth, sendCode);
+		const rows = await db.selectFrom('verification' as never).select('value' as never).execute();
+		expect(rows).toHaveLength(1);
+		expect(JSON.stringify(rows)).not.toContain(code);
+	});
+
+	for (const path of [
+		'/email-otp/request-password-reset',
+		'/forget-password/email-otp',
+		'/email-otp/reset-password',
+		'/email-otp/check-verification-otp',
+		'/email-otp/verify-email',
+		'/email-otp/request-email-change',
+		'/email-otp/change-email'
+	]) {
+		it(`POST /api/auth${path} answers 404 (the site has no passwords and no other code flows)`, async () => {
+			const { auth, sendCode } = await setup();
+			const response = await auth.handler(
+				new Request(`http://localhost:5173/api/auth${path}`, {
+					method: 'POST',
+					headers: { 'content-type': 'application/json' },
+					body: JSON.stringify({ email: EMAIL, type: 'forget-password', otp: '123456', password: 'x'.repeat(12), newEmail: 'b@example.com' })
+				})
+			);
+			expect(response.status).toBe(404);
+			expect(sendCode).not.toHaveBeenCalled();
+		});
+	}
+
+	it('the sign-in path itself is not switched off', async () => {
+		const { auth } = await setup();
+		const response = await auth.handler(
+			new Request('http://localhost:5173/api/auth/sign-in/email-otp', {
+				method: 'POST',
+				headers: { 'content-type': 'application/json' },
+				body: JSON.stringify({ email: EMAIL, otp: '123456' })
+			})
+		);
+		expect(response.status).toBe(400);
 	});
 
 	// Better Auth runs the mailer inside runInBackgroundOrAwait, which catches and logs a rejected send and still
@@ -94,11 +188,86 @@ describe('sign-in with an emailed code', () => {
 
 describe('getAuth', () => {
 	it('outside dev without BETTER_AUTH_SECRET throws AuthNotConfiguredError', async () => {
+		const { getAuth, AuthNotConfiguredError } = await freshAuthModule();
 		await expect(getAuth()).rejects.toBeInstanceOf(AuthNotConfiguredError);
 	});
 
 	it('outside dev with an empty BETTER_AUTH_SECRET throws AuthNotConfiguredError', async () => {
 		state.env = { BETTER_AUTH_SECRET: '' };
+		const { getAuth, AuthNotConfiguredError } = await freshAuthModule();
 		await expect(getAuth()).rejects.toBeInstanceOf(AuthNotConfiguredError);
+	});
+
+	it('in dev without a secret it starts, and trusts the local dev server', async () => {
+		state.dev = true;
+		const { getAuth } = await freshAuthModule();
+		const auth = await getAuth();
+		const context = await auth.$context;
+		expect(context.secret.length).toBeGreaterThanOrEqual(32);
+		expect(context.isTrustedOrigin('http://localhost:5173')).toBe(true);
+		expect(context.isTrustedOrigin('https://natalview.com')).toBe(true);
+	});
+
+	const VERCEL = {
+		VERCEL_URL: 'natalview-abc123-sandroguras.vercel.app',
+		VERCEL_BRANCH_URL: 'natalview-git-feat-x-sandroguras.vercel.app',
+		VERCEL_PROJECT_PRODUCTION_URL: 'natalview.com'
+	};
+
+	const CONFIGS: Record<string, { env: Record<string, string>; baseURL: string; trusted: Record<string, boolean> }> = {
+		production: {
+			env: { ...VERCEL, VERCEL_ENV: 'production' },
+			baseURL: 'https://natalview.com',
+			trusted: {
+				'https://natalview.com': true,
+				'https://natalview.com.evil.io': false,
+				'https://evil.io': false,
+				'https://natalview-abc123-sandroguras.vercel.app': false,
+				'https://natalview-git-feat-x-sandroguras.vercel.app': false,
+				'https://random-sandroguras.vercel.app': false,
+				'http://localhost:5173': false
+			}
+		},
+		preview: {
+			env: { ...VERCEL, VERCEL_ENV: 'preview' },
+			baseURL: 'https://natalview-git-feat-x-sandroguras.vercel.app',
+			trusted: {
+				'https://natalview.com': true,
+				'https://natalview.com.evil.io': false,
+				'https://natalview-abc123-sandroguras.vercel.app': true,
+				'https://natalview-git-feat-x-sandroguras.vercel.app': true,
+				'http://natalview-git-feat-x-sandroguras.vercel.app': false,
+				'https://natalview-git-feat-x-sandroguras.vercel.app.evil.io': false,
+				'https://random-sandroguras.vercel.app': false,
+				'http://localhost:5173': false
+			}
+		}
+	};
+
+	for (const [name, config] of Object.entries(CONFIGS)) {
+		it(`${name}: base URL and trusted origins`, async () => {
+			state.env = { BETTER_AUTH_SECRET: SECRET, ...config.env };
+			const { getAuth } = await freshAuthModule();
+			const auth = await getAuth();
+			expect(auth.options.baseURL).toBe(config.baseURL);
+			const context = await auth.$context;
+			const trusted = Object.fromEntries(Object.keys(config.trusted).map((origin) => [origin, context.isTrustedOrigin(origin)]));
+			expect(trusted).toEqual(config.trusted);
+		});
+	}
+
+	it('BETTER_AUTH_URL wins as the base URL', async () => {
+		state.env = { BETTER_AUTH_SECRET: SECRET, ...VERCEL, VERCEL_ENV: 'production', BETTER_AUTH_URL: 'https://natalview.com' };
+		const { getAuth } = await freshAuthModule();
+		expect((await getAuth()).options.baseURL).toBe('https://natalview.com');
+		state.env = { BETTER_AUTH_SECRET: SECRET, ...VERCEL, VERCEL_ENV: 'preview', BETTER_AUTH_URL: 'https://example.test' };
+		const fresh = await freshAuthModule();
+		expect((await fresh.getAuth()).options.baseURL).toBe('https://example.test');
+	});
+
+	it('a preview without a branch address uses the deployment address', async () => {
+		state.env = { BETTER_AUTH_SECRET: SECRET, VERCEL_ENV: 'preview', VERCEL_URL: VERCEL.VERCEL_URL };
+		const { getAuth } = await freshAuthModule();
+		expect((await getAuth()).options.baseURL).toBe(`https://${VERCEL.VERCEL_URL}`);
 	});
 });

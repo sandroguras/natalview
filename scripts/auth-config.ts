@@ -11,6 +11,7 @@ export const auth = betterAuth(
 	authOptions({
 		db: new Kysely<Database>({ dialect: new PGliteDialect({ pglite: new PGlite() }) }),
 		secret: 'only-for-the-cli-schema-generation-0123456789',
+		trustedOrigins: [],
 		sendCode: async () => {}
 	})
 );
