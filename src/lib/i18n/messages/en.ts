@@ -532,7 +532,6 @@ const en = {
 		titleAccent: 'in both skies.',
 		lede: 'Sun, Moon and rising in the Western zodiac and in the Vedic one, side by side. Most people find at least one sign moves.',
 		submit: 'Show my big three',
-		fine: 'Calculated in your browser. Nothing is stored.',
 		/** The column heads. */
 		western: 'Western',
 		vedic: 'Vedic',

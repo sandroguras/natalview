@@ -1,3 +1,4 @@
+import type { BigPointId, BigThreeSummary } from '$lib/bigthree/bigThree';
 import type { Messages } from '../index';
 
 /** Key paths that are rightly identical to English in this language (e.g. a planet name). */
@@ -16,6 +17,51 @@ export const sameAsEnglish: string[] = [
 
 /** Portuguese counts: 1 is singular, everything else (including 0) plural. */
 const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
+
+/** The Big three points with "seu/sua" and, for someone else's chart, with the article. */
+const BIG_POINTS: Record<BigPointId, { own: string; shared: string }> = {
+	sun: { own: 'seu Sol', shared: 'o Sol' },
+	moon: { own: 'sua Lua', shared: 'a Lua' },
+	asc: { own: 'seu Ascendente', shared: 'o Ascendente' }
+};
+const upFirst = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+/** "a", "a e b", "a, b e c". */
+const eList = (xs: string[]) => (xs.length < 3 ? xs.join(' e ') : `${xs.slice(0, -1).join(', ')} e ${xs[xs.length - 1]}`);
+
+/** What the Big three page says over the rows: the headline (*starred* words in gold) and the sentence under it. */
+function bigThreeSummary(s: BigThreeSummary & { shared: boolean; signs: Record<BigPointId, string> }): { verdict: string; detail: string } {
+	const the = (id: BigPointId) => (s.shared ? BIG_POINTS[id].shared : BIG_POINTS[id].own);
+	const list = (ids: BigPointId[]) => eList(ids.map(the));
+	const List = (ids: BigPointId[]) => upFirst(list(ids));
+	const verb = (ids: BigPointId[], one: string, many: string) => (ids.length === 1 ? one : many);
+	let verdict: string;
+	if (s.timeKnown) {
+		const n = s.moved.length;
+		const of = s.shared ? 'dos três' : 'dos seus três';
+		verdict = n === 0 ? `${s.shared ? 'O' : 'Seu'} big three *não muda.*` : n === 3 ? 'Os três *mudam de signo.*'
+			: n === 2 ? `Dois ${of} *mudam de signo.*` : `Um ${of} *muda de signo.*`;
+	} else if (s.moved.length === 2) verdict = `Tanto ${the('sun')} quanto ${the('moon')} *mudam de signo.*`;
+	else if (s.stayed.length === 2) verdict = `${List(s.stayed)} *continuam no mesmo signo.*`;
+	else if (s.moved.length === 1) verdict = `${List(s.moved)} *muda de signo.*`;
+	else if (s.stayed.length === 1) verdict = `${List(s.stayed)} *continua no mesmo signo.*`;
+	else verdict = `${List(s.depends)} *dependem da hora de nascimento.*`;
+
+	const parts: string[] = [];
+	if (s.moved.length) parts.push(`No mapa védico, ${list(s.moved)} ${verb(s.moved, 'cai', 'caem')} no signo anterior.`);
+	if (s.stayed.length) {
+		const [first, ...rest] = s.stayed;
+		if (s.stayed.every((id) => s.signs[id] === s.signs[first])) {
+			parts.push(`${List(s.stayed)} ${verb(s.stayed, 'continua', 'continuam')} em ${s.signs[first]}.`);
+		} else {
+			// "Sua Lua continua em Peixes e seu Ascendente, em Escorpião." / "Seu Sol continua em Leão, sua Lua em Peixes e seu Ascendente em Escorpião."
+			const others = rest.map((id) => `${the(id)}${rest.length === 1 ? ',' : ''} em ${s.signs[id]}`);
+			parts.push(`${eList([`${upFirst(the(first))} continua em ${s.signs[first]}`, ...others])}.`);
+		}
+	}
+	if (s.depends.length) parts.push(`${List(s.depends)} ${verb(s.depends, 'depende', 'dependem')} da hora de nascimento.`);
+	if (!s.timeKnown) parts.push(s.shared ? 'Sem a hora de nascimento, não há Ascendente.' : 'Adicione sua hora de nascimento para ver seu Ascendente.');
+	return { verdict, detail: parts.join(' ') };
+}
 
 const pt: Messages = {
 	head: {
@@ -245,7 +291,8 @@ const pt: Messages = {
 		source: 'Código aberto (AGPL-3.0)',
 		engine: 'Calculado com Swiss Ephemeris',
 		places: 'Locais: GeoNames (CC BY 4.0)',
-		purpose: 'Para entretenimento e autoconhecimento'
+		purpose: 'Para entretenimento e autoconhecimento',
+		bigThree: 'Calculadora de big three'
 	},
 	ai: {
 		intro: [
@@ -449,6 +496,41 @@ const pt: Messages = {
 			unknownTime: 'A hora de nascimento é desconhecida: não há Lagna nem períodos. As casas, se aparecerem, são contadas a partir da Lua.'
 		}
 	},
+	/** The Big three page (/big-three/): Sun, Moon and rising in the Western and the Vedic zodiac, side by side. */
+	bigThree: {
+		head: {
+			title: 'Big three: Sol, Lua e Ascendente nos dois zodíacos | NatalView',
+			description: 'Seu Sol, sua Lua e seu Ascendente no zodíaco ocidental e no védico, lado a lado. Grátis, sem cadastro e calculado no seu navegador.'
+		},
+		eyebrow: 'Calculadora de big three',
+		titleBefore: 'Seu big three,',
+		titleAccent: 'nos dois céus.',
+		lede: 'Sol, Lua e Ascendente no zodíaco ocidental e no védico, lado a lado. Quase todo mundo tem pelo menos um signo que muda.',
+		submit: 'Ver meu big three',
+		western: 'Ocidental',
+		vedic: 'Védico',
+		points: { sun: 'Sol', moon: 'Lua', asc: 'Ascendente' },
+		needsTime: 'Precisa da hora de nascimento',
+		or: 'ou',
+		timeUnknown: 'hora desconhecida',
+		sharedEyebrow: 'Um big three que alguém compartilhou',
+		wheel: {
+			label: 'O zodíaco ocidental por fora e o védico por dentro, a cerca de 24 graus de distância',
+			western: 'Ocidental (tropical)',
+			vedic: 'Védico (sideral)',
+			captionForm: 'Por fora, o zodíaco ocidental; por dentro, o védico. Eles estão a cerca de 24° de distância, então alguns pontos caem no signo anterior.',
+			captionResult: 'Cada linha é um dos seus pontos. Ele fica num só lugar do céu: o que muda é só a grade de signos ao redor.'
+		},
+		actions: {
+			share: 'Compartilhar meu big three',
+			natal: 'Mapa astral completo',
+			vedic: 'Mapa védico',
+			again: 'Testar outro nascimento',
+			own: 'Descubra o seu',
+			copied: 'Link copiado'
+		},
+		summary: bigThreeSummary
+	},
 	sky: {
 		birthChart: 'Mapa natal',
 		withSky: 'Com o céu de hoje',
@@ -521,8 +603,20 @@ const pt: Messages = {
 					{ value: '0', label: 'dados das duas pessoas salvos em servidor' }
 				]
 			},
+			bigThree: {
+				title: 'O que é o seu *big three*',
+				body: [
+					'Seu **Sol** é a sua essência, sua **Lua** a sua vida interior e emocional, e seu **Ascendente** o jeito como você se apresenta ao mundo. Juntos, eles dizem muito mais sobre você do que só o signo solar.',
+					'O **zodíaco védico** fica cerca de **24° atrás** do ocidental. Um ponto no começo do seu signo ocidental cai no signo anterior, e um ponto mais adiante no signo continua onde está. Por isso as duas colunas podem ser diferentes.'
+				],
+				facts: [
+					{ value: '3', label: 'pontos que mais descrevem você' },
+					{ value: '~2', label: 'horas até o Ascendente mudar' },
+					{ value: '2½', label: 'dias que a Lua passa em cada signo' }
+				]
+			},
 			vedic: {
-				title: 'Por que os signos *mudam*',
+				title:'Por que os signos *mudam*',
 				body: [
 					'O zodíaco ocidental começa onde o Sol está no equinócio de primavera. Esse ponto recua devagar em relação às estrelas, cerca de **um grau a cada 72 anos**. O zodíaco védico continua ligado às estrelas, então, depois de dois mil anos, há cerca de **24° de distância** entre os dois.',
 					'Assim, um planeta nos **primeiros 24° de um signo ocidental** cai no signo anterior no mapa védico. Um planeta mais adiante no signo fica onde está. Por isso alguns dos seus signos mudam e outros não, e por isso eles só mudam um signo para trás.'
@@ -547,8 +641,15 @@ const pt: Messages = {
 			{ q: 'É grátis?', a: 'Sim. Os dois mapas, a tabela de aspectos entre eles e a leitura nesta página são grátis, sem cadastro.' },
 			{ q: 'Alguma coisa fica salva?', a: 'Não. Os dois mapas são calculados no seu navegador, e nada sobre nenhuma das duas pessoas fica salvo em servidor. Uma leitura envia só os mapas calculados, e nada é guardado.' }
 		],
+		bigThree: [
+			{ q: 'O que é o big three?', a: 'Seu Sol, sua Lua e seu Ascendente: os três pontos que os astrólogos olham primeiro. O Sol é a sua essência, a Lua a sua vida interior, e o Ascendente a impressão que você passa para os outros.' },
+			{ q: 'Por que meus signos védicos são diferentes?', a: 'O zodíaco ocidental segue as estações e o védico segue as estrelas, e ao longo dos séculos os dois se afastaram cerca de 24°. Um ponto nos primeiros 24° de um signo ocidental volta um signo no mapa védico.' },
+			{ q: 'Qual zodíaco devo seguir?', a: 'O da tradição que você segue: a astrologia ocidental usa o zodíaco tropical, e a védica (Jyotish), o sideral. Muita gente gosta de ler os dois.' },
+			{ q: 'Preciso saber a hora em que nasci?', a: 'Só para o Ascendente, que muda mais ou menos a cada duas horas. Sem a hora você ainda vê seu Sol e sua Lua, e, se a Lua muda de signo nesse dia, a página mostra os dois signos possíveis.' },
+			{ q: 'Algo fica salvo?', a: 'Não. Tudo é calculado no seu navegador, e seus dados de nascimento nunca saem de lá.' }
+		],
 		vedic: [
-			{ q: 'Qual dos dois está certo?', a: 'Os dois, para o que medem. O zodíaco ocidental segue as estações, o védico segue as estrelas. A astrologia ocidental lê o primeiro, e a Jyotish sempre leu o segundo.' },
+			{ q:'Qual dos dois está certo?', a: 'Os dois, para o que medem. O zodíaco ocidental segue as estações, o védico segue as estrelas. A astrologia ocidental lê o primeiro, e a Jyotish sempre leu o segundo.' },
 			{ q: 'Preciso da hora de nascimento?', a: 'Para o Ascendente, sim: ele muda mais ou menos a cada duas horas. O Sol não precisa dela, e a Lua só raramente, no dia em que muda de signo. Sem a hora, as casas são contadas a partir do signo da Lua (Chandra lagna).' },
 			{ q: 'Por que meu Sol muda de signo, mas meu Ascendente não?', a: 'Cada ponto só muda se estiver nos primeiros 24° do seu signo ocidental. Seus pontos estão em graus diferentes, então podem cair de formas diferentes.' },
 			{ q: 'Alguma coisa fica salva?', a: 'Não. Seu mapa é calculado no seu navegador, e seus dados de nascimento nunca saem dele. Uma leitura envia só o mapa calculado, e nada é guardado.' },

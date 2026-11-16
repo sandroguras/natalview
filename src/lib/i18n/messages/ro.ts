@@ -1,3 +1,4 @@
+import type { BigPointId, BigThreeSummary } from '$lib/bigthree/bigThree';
 import type { Messages } from '../index';
 
 /** Key paths that are rightly identical to English in this language (e.g. a planet name). */
@@ -6,7 +7,7 @@ export const sameAsEnglish: string[] = [
 	'bodies.venus', 'bodies.jupiter', 'bodies.saturn', 'bodies.uranus', 'bodies.pluto',
 	'bodies.lilith', 'bodies.chiron', 'bodies.vertex', 'signs[9]',
 	'form.zodiac', 'form.tropical', 'table.modes.fixed', 'table.modes.mutable', 'table.separatingShort', 'share.incognito',
-	'vedic.d9', 'vedic.table.nakshatra', 'vedic.table.pada'
+	'vedic.d9', 'vedic.table.nakshatra', 'vedic.table.pada', 'bigThree.vedic'
 ];
 
 /** Romanian counts: 1 punct, 2–19 puncte, 20 de puncte (Intl: one, few, other). */
@@ -16,6 +17,50 @@ const ASPECTS: Record<string, string> = { one: 'aspect', few: 'aspecte', other: 
 const HARMONIOUS: Record<string, string> = { one: 'armonios', few: 'armonioase', other: 'de armonioase' };
 const TENSE: Record<string, string> = { one: 'tensionat', few: 'tensionate', other: 'de tensionate' };
 const CONJUNCTIONS: Record<string, string> = { one: 'conjuncție', few: 'conjuncții', other: 'de conjuncții' };
+
+/** The Big three points with «tău/ta» and, for someone else's chart, without it. */
+const BIG_POINTS: Record<BigPointId, { own: string; shared: string }> = {
+	sun: { own: 'Soarele tău', shared: 'Soarele' },
+	moon: { own: 'Luna ta', shared: 'Luna' },
+	asc: { own: 'Ascendentul tău', shared: 'Ascendentul' }
+};
+/** "a", "a și b", "a, b și c". */
+const siList = (xs: string[]) => (xs.length < 3 ? xs.join(' și ') : `${xs.slice(0, -1).join(', ')} și ${xs[xs.length - 1]}`);
+
+/** What the Big three page says over the rows: the headline (*starred* words in gold) and the sentence under it. */
+function bigThreeSummary(s: BigThreeSummary & { shared: boolean; signs: Record<BigPointId, string> }): { verdict: string; detail: string } {
+	const the = (id: BigPointId) => (s.shared ? BIG_POINTS[id].shared : BIG_POINTS[id].own);
+	const list = (ids: BigPointId[]) => siList(ids.map(the));
+	const verb = (ids: BigPointId[], one: string, many: string) => (ids.length === 1 ? one : many);
+	// The count speaks of «semne» (neuter): unul, două, toate trei.
+	const yours = s.shared ? '' : ' ale tale';
+	let verdict: string;
+	if (s.timeKnown) {
+		const n = s.moved.length;
+		verdict = n === 0 ? `Cele trei semne${yours} *rămân pe loc.*` : n === 3 ? 'Toate cele trei semne *se mută.*'
+			: `${n === 2 ? 'Două' : 'Unul'} dintre cele trei semne${yours} *se mută.*`;
+	} else if (s.moved.length === 2) verdict = `Atât ${the('sun')}, cât și ${the('moon')} *se mută.*`;
+	else if (s.stayed.length === 2) verdict = `${list(s.stayed)} *rămân pe loc.*`;
+	else if (s.moved.length === 1) verdict = `${list(s.moved)} *se mută.*`;
+	else if (s.stayed.length === 1) verdict = `${list(s.stayed)} *rămâne pe loc.*`;
+	else verdict = `${list(s.depends)} *depind de ora nașterii.*`;
+
+	const parts: string[] = [];
+	if (s.moved.length) parts.push(`În harta vedică, ${list(s.moved)} ${verb(s.moved, 'cade', 'cad')} în semnul dinainte.`);
+	if (s.stayed.length) {
+		const [first, ...rest] = s.stayed;
+		if (s.stayed.every((id) => s.signs[id] === s.signs[first])) {
+			parts.push(`${list(s.stayed)} ${verb(s.stayed, 'rămâne', 'rămân')} în ${s.signs[first]}.`);
+		} else {
+			// «Luna ta rămâne în Pești, iar Ascendentul tău în Scorpion.» / «Soarele tău rămâne în Leu, Luna ta în Pești, iar Ascendentul tău în Scorpion.»
+			const items = [`${the(first)} rămâne în ${s.signs[first]}`, ...rest.map((id) => `${the(id)} în ${s.signs[id]}`)];
+			parts.push(`${items.slice(0, -1).join(', ')}, iar ${items[items.length - 1]}.`);
+		}
+	}
+	if (s.depends.length) parts.push(`${list(s.depends)} ${verb(s.depends, 'depinde', 'depind')} de ora nașterii.`);
+	if (!s.timeKnown) parts.push(s.shared ? 'Fără ora nașterii nu există Ascendent.' : 'Adaugă ora nașterii ca să-ți vezi Ascendentul.');
+	return { verdict, detail: parts.join(' ') };
+}
 
 const ro: Messages = {
 	head: {
@@ -247,7 +292,8 @@ const ro: Messages = {
 		source: 'Cod deschis (AGPL-3.0)',
 		engine: 'Calculat cu Swiss Ephemeris',
 		places: 'Localități: GeoNames (CC BY 4.0)',
-		purpose: 'Pentru divertisment și autocunoaștere'
+		purpose: 'Pentru divertisment și autocunoaștere',
+		bigThree: 'Calculator big three'
 	},
 	ai: {
 		intro: [
@@ -451,6 +497,41 @@ const ro: Messages = {
 			unknownTime: 'Ora nașterii nu este cunoscută: nu există Lagna și nici perioade. Casele, dacă apar, se numără de la Lună.'
 		}
 	},
+	/** The Big three page (/big-three/): Sun, Moon and rising in the Western and the Vedic zodiac, side by side. */
+	bigThree: {
+		head: {
+			title: 'Big three: Soare, Lună și Ascendent în ambele zodiacuri | NatalView',
+			description: 'Soarele, Luna și Ascendentul tău în zodiacul occidental și în cel vedic, unul lângă altul. Gratuit, fără cont, calculat în browserul tău.'
+		},
+		eyebrow: 'Calculator big three',
+		titleBefore: 'Cei trei mari ai tăi,',
+		titleAccent: 'în ambele ceruri.',
+		lede: 'Soare, Lună și Ascendent în zodiacul occidental și în cel vedic, unul lângă altul. La cei mai mulți, cel puțin un semn se mută.',
+		submit: 'Arată-mi semnele',
+		western: 'Occidental',
+		vedic: 'Vedic',
+		points: { sun: 'Soare', moon: 'Lună', asc: 'Ascendent' },
+		needsTime: 'Necesită ora nașterii',
+		or: 'sau',
+		timeUnknown: 'ora necunoscută',
+		sharedEyebrow: 'Un big three distribuit de cineva',
+		wheel: {
+			label: 'Zodiacul occidental în exterior și cel vedic în interior, la circa 24 de grade unul de altul',
+			western: 'Occidental (tropical)',
+			vedic: 'Vedic (sideral)',
+			captionForm: 'În exterior zodiacul occidental, în interior cel vedic. Sunt la circa 24° distanță, așa că unele puncte cad în semnul dinainte.',
+			captionResult: 'Fiecare linie este unul dintre punctele tale. Stă într-un singur loc pe cer: diferă doar grila de semne din jurul lui.'
+		},
+		actions: {
+			share: 'Distribuie semnele mele',
+			natal: 'Harta natală completă',
+			vedic: 'Harta vedică',
+			again: 'Încearcă alte date de naștere',
+			own: 'Află-ți semnele',
+			copied: 'Link copiat'
+		},
+		summary: bigThreeSummary
+	},
 	sky: {
 		birthChart: 'Harta natală',
 		withSky: 'Cu cerul de azi',
@@ -523,8 +604,20 @@ const ro: Messages = {
 					{ value: '0', label: 'date despre voi păstrate pe un server' }
 				]
 			},
+			bigThree: {
+				title: 'Ce sunt *cei trei mari*',
+				body: [
+					'**Soarele** tău este esența ta, **Luna** viața ta interioară și emoțională, iar **Ascendentul** felul în care întâmpini lumea. Împreună spun despre tine mult mai mult decât semnul solar singur.',
+					'**Zodiacul vedic** stă cu circa **24° în urma** celui occidental. Un punct de la începutul semnului său occidental ajunge în semnul dinainte, iar unul aflat mai departe în semn rămâne pe loc. De aceea cele două coloane pot diferi.'
+				],
+				facts: [
+					{ value: '3', label: 'puncte care te descriu cel mai bine' },
+					{ value: '~2', label: 'ore până se schimbă Ascendentul' },
+					{ value: '2½', label: 'zile stă Luna în fiecare semn' }
+				]
+			},
 			vedic: {
-				title: 'De ce se *mută* semnele',
+				title:'De ce se *mută* semnele',
 				body: [
 					'Zodiacul occidental începe acolo unde se află Soarele la echinocțiul de primăvară. Acest punct alunecă încet înapoi față de stele, cu circa **un grad la 72 de ani**. Zodiacul vedic rămâne legat de stele, așa că după două mii de ani cele două sunt la circa **24° distanță**.',
 					'Așa că o planetă aflată în **primele 24° ale unui semn occidental** cade în harta vedică în semnul dinainte. O planetă aflată mai departe în semn rămâne pe loc. De aceea unele dintre semnele tale se mută și altele nu, și de aceea se mută mereu doar cu un semn înapoi.'
@@ -549,8 +642,15 @@ const ro: Messages = {
 			{ q: 'Este gratuit?', a: 'Da. Ambele hărți, tabelul aspectelor dintre ele și interpretarea de pe această pagină sunt gratuite, fără cont.' },
 			{ q: 'Se stochează ceva?', a: 'Nu. Ambele hărți se calculează în browserul tău și nimic despre vreuna dintre persoane nu se salvează pe un server. O interpretare trimite doar hărțile calculate și nu se păstrează nimic.' }
 		],
+		bigThree: [
+			{ q: 'Ce înseamnă big three?', a: 'Soarele, Luna și Ascendentul tău: cele trei puncte la care se uită astrologii mai întâi. Soarele este esența ta, Luna viața ta interioară, iar Ascendentul felul în care te văd ceilalți.' },
+			{ q: 'De ce îmi diferă semnele vedice?', a: 'Zodiacul occidental urmează anotimpurile, iar cel vedic urmează stelele, și de-a lungul secolelor cele două s-au depărtat cu circa 24°. Un punct aflat în primele 24° ale unui semn occidental se mută cu un semn înapoi în harta vedică.' },
+			{ q: 'După ce zodiac să mă iau?', a: 'După cel al tradiției pe care o urmezi: astrologia occidentală folosește zodiacul tropical, iar cea vedică (Jyotish), pe cel sideral. Mulți oameni le citesc cu plăcere pe amândouă.' },
+			{ q: 'Îmi trebuie ora nașterii?', a: 'Doar pentru Ascendent, care se schimbă cam la fiecare două ore. Fără oră vezi totuși Soarele și Luna, iar dacă Luna își schimbă semnul chiar în acea zi, pagina arată ambele semne posibile.' },
+			{ q: 'Se salvează ceva?', a: 'Nu. Totul se calculează în browserul tău, iar datele tale de naștere nu ies niciodată de acolo.' }
+		],
 		vedic: [
-			{ q: 'Care dintre ele e corect?', a: 'Amândouă, pentru ceea ce măsoară. Zodiacul occidental urmează anotimpurile, cel vedic urmează stelele. Astrologia occidentală îl citește pe primul, Jyotish l-a citit dintotdeauna pe al doilea.' },
+			{ q:'Care dintre ele e corect?', a: 'Amândouă, pentru ceea ce măsoară. Zodiacul occidental urmează anotimpurile, cel vedic urmează stelele. Astrologia occidentală îl citește pe primul, Jyotish l-a citit dintotdeauna pe al doilea.' },
 			{ q: 'Am nevoie de ora nașterii?', a: 'Pentru Ascendent, da: se schimbă cam la fiecare două ore. Soarele nu are nevoie de ea, iar Luna doar rareori, în ziua în care își schimbă semnul. Fără oră, casele se numără de la semnul Lunii (Chandra lagna).' },
 			{ q: 'De ce mi se mută Soarele, dar nu și Ascendentul?', a: 'Un punct se mută doar dacă se află în primele 24° ale semnului său occidental. Punctele tale stau la grade diferite, așa că pot ajunge în locuri diferite.' },
 			{ q: 'Se stochează ceva?', a: 'Nu. Harta ta se calculează în browserul tău, iar datele tale de naștere nu ies niciodată din el. O interpretare trimite doar harta calculată și nu se păstrează nimic.' },

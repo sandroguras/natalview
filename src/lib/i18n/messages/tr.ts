@@ -1,10 +1,50 @@
 import type { Messages } from '../index';
+import type { BigPointId, BigThreeSummary } from '$lib/bigthree/bigThree';
 
 /** Long texts checked on a 375 px phone screen (fit on one line). */
 export const checkedOnPhone: string[] = ['buttons.copyLink'];
 
 /** Key paths that are rightly identical to English in this language (e.g. a planet name). */
 export const sameAsEnglish: string[] = ['pair.numbered', 'pair.orb', 'reading.orb', 'bodies.mars', 'bodies.lilith', 'bodies.vertex'];
+
+/** "Güneş", "Güneş ve Ay", "Güneş, Ay ve Yükselen". */
+const andList = (xs: string[]) => (xs.length < 3 ? xs.join(' ve ') : `${xs.slice(0, -1).join(', ')} ve ${xs[xs.length - 1]}`);
+const POINT_NAMES: Record<BigPointId, string> = { sun: 'Güneş', moon: 'Ay', asc: 'Yükselen' };
+/** With "your": Güneş’in, Ay’ın, Yükselen’in. */
+const YOUR_POINT: Record<BigPointId, string> = { sun: 'Güneş’in', moon: 'Ay’ın', asc: 'Yükselen’in' };
+
+/** What the Big three page says over the rows: the headline (*starred* words in gold) and the sentence under it. */
+function bigThreeSummary(s: BigThreeSummary & { shared: boolean; signs: Record<BigPointId, string> }): { verdict: string; detail: string } {
+	/** "Ay’ın"; just "Ay" for someone else's chart. */
+	const name = (id: BigPointId) => (s.shared ? POINT_NAMES : YOUR_POINT)[id];
+	const names = (ids: BigPointId[]) => andList(ids.map(name));
+	/** "Hem Güneş’in hem Ay’ın". */
+	const both = (ids: BigPointId[]) => `Hem ${name(ids[0])} hem ${name(ids[1])}`;
+	let verdict: string;
+	if (s.timeKnown) {
+		const n = s.moved.length;
+		verdict = n === 0 ? `${s.shared ? 'Büyük üçlü' : 'Büyük üçlün'} *yerinde kalıyor.*` : n === 3 ? 'Üçü de *kayıyor.*'
+			: `${s.shared ? 'Üç burçtan' : 'Üç burcundan'} ${n === 2 ? 'ikisi' : 'biri'} *kayıyor.*`;
+	} else if (s.moved.length === 2) verdict = `${both(s.moved)} *kayıyor.*`;
+	else if (s.stayed.length === 2) verdict = `${both(s.stayed)} *yerinde kalıyor.*`;
+	else if (s.moved.length === 1) verdict = `${names(s.moved)} *kayıyor.*`;
+	else if (s.stayed.length === 1) verdict = `${names(s.stayed)} *yerinde kalıyor.*`;
+	else verdict = `${names(['sun', 'moon'])} *doğum saatine bağlı.*`;
+
+	const parts: string[] = [];
+	if (s.moved.length) parts.push(`Vedik haritada ${names(s.moved)} bir burç geriye düşüyor.`);
+	if (s.stayed.length) {
+		const same = s.stayed.every((id) => s.signs[id] === s.signs[s.stayed[0]]);
+		// The sign stays bare before "burcunda".
+		parts.push(
+			same ? `${names(s.stayed)} ${s.signs[s.stayed[0]]} burcunda kalıyor.`
+				: `${s.stayed.map((id) => `${name(id)} ${s.signs[id]} burcunda`).join(', ')} kalıyor.`
+		);
+	}
+	if (s.depends.length) parts.push(`${names(s.depends)} doğum saatine bağlı.`);
+	if (!s.timeKnown) parts.push(s.shared ? 'Doğum saati olmadan Yükselen burç hesaplanamaz.' : 'Yükselen burcunu görmek için doğum saatini ekle.');
+	return { verdict, detail: parts.join(' ') };
+}
 
 const tr: Messages = {
 	head: {
@@ -234,7 +274,8 @@ const tr: Messages = {
 		source: 'Açık kaynak (AGPL-3.0)',
 		engine: 'Swiss Ephemeris ile hesaplandı',
 		places: 'Yerler: GeoNames (CC BY 4.0)',
-		purpose: 'Eğlence ve kendini tanıma amaçlıdır'
+		purpose: 'Eğlence ve kendini tanıma amaçlıdır',
+		bigThree: 'Büyük üçlü hesaplama'
 	},
 	ai: {
 		intro: [
@@ -438,6 +479,48 @@ const tr: Messages = {
 			unknownTime: 'Doğum saati bilinmiyor: Lagna ve dönemler yok. Evler varsa Ay’dan sayılır.'
 		}
 	},
+	/** The Big three page (/big-three/): Sun, Moon and rising in the Western and the Vedic zodiac, side by side. */
+	bigThree: {
+		head: {
+			title: 'Büyük üçlü hesaplama: iki zodyakta Güneş, Ay ve Yükselen | NatalView',
+			description: 'Güneş, Ay ve Yükselen burcun Batı ve Vedik zodyakta yan yana. Ücretsiz, üyelik gerektirmez, tarayıcında hesaplanır.'
+		},
+		eyebrow: 'Büyük üçlü hesaplama',
+		/** The heading: the first line, then the highlighted phrase under it. */
+		titleBefore: 'Büyük üçlün,',
+		titleAccent: 'iki zodyakta.',
+		lede: 'Güneş, Ay ve Yükselen; Batı zodyağında ve Vedik zodyakta yan yana. Çoğu kişide en az bir burç kayar.',
+		submit: 'Büyük üçlümü göster',
+		/** The column heads. */
+		western: 'Batı',
+		vedic: 'Vedik',
+		/** The row labels. */
+		points: { sun: 'Güneş', moon: 'Ay', asc: 'Yükselen' },
+		/** The rising row without a birth time. */
+		needsTime: 'Doğum saati gerekli',
+		/** Between two possible signs on a day one changes: "Pisces or Aries". */
+		or: 'ya da',
+		/** In the birth line, instead of the time. */
+		timeUnknown: 'saat bilinmiyor',
+		/** Over someone else's big three, opened from a link. */
+		sharedEyebrow: 'Birinin paylaştığı büyük üçlü',
+		wheel: {
+			label: 'Dışta Batı zodyağı, içte Vedik zodyak, aralarında yaklaşık 24 derece',
+			western: 'Batı (tropikal)',
+			vedic: 'Vedik (sideral)',
+			captionForm: 'Dışta Batı zodyağı, içte Vedik zodyak. Aralarında yaklaşık 24° var, bu yüzden bazı burçlar bir burç geriye düşer.',
+			captionResult: 'Her çizgi noktalarından biri. Gökyüzünde tek bir yerde durur; değişen yalnızca etrafındaki burç ızgarasıdır.'
+		},
+		actions: {
+			share: 'Büyük üçlümü paylaş',
+			natal: 'Tam doğum haritası',
+			vedic: 'Vedik harita',
+			again: 'Başka bir doğum dene',
+			own: 'Kendininkini hesapla',
+			copied: 'Bağlantı kopyalandı'
+		},
+		summary: bigThreeSummary
+	},
 	sky: {
 		birthChart: 'Doğum haritası',
 		withSky: 'Bugünün gökyüzüyle',
@@ -510,6 +593,18 @@ const tr: Messages = {
 					{ value: '0', label: 'ikiniz hakkında sunucuda saklanan bilgi' }
 				]
 			},
+			bigThree: {
+				title: 'Büyük üçlün *ne anlatır*',
+				body: [
+					'**Güneş** özün, **Ay** iç dünyan ve duyguların, **Yükselen burç** ise dünyayla karşılaşma biçimindir. Üçü birlikte seni tek başına Güneş burcundan çok daha iyi anlatır.',
+					'**Vedik zodyak**, Batı zodyağının yaklaşık **24° gerisindedir**. Batı burcunun başlarındaki bir nokta bir önceki burca düşer, burcun ilerisindeki bir nokta ise yerinde kalır; bu yüzden iki sütun farklı olabilir.'
+				],
+				facts: [
+					{ value: '3', label: 'seni en iyi anlatan nokta' },
+					{ value: '~2', label: 'saatte bir Yükselen değişir' },
+					{ value: '2½', label: 'gün, Ay’ın her burçta kaldığı süre' }
+				]
+			},
 			vedic: {
 				title: 'Burçlar neden *kayar*',
 				body: [
@@ -535,6 +630,13 @@ const tr: Messages = {
 			{ q: 'İkimizin de kesin doğum saatine ihtiyacı var mı?', a: 'Yardımcı olur ama şart değil. Saat yoksa o kişi için Yükselen ve evler hesaba katılmaz; gezegenler yine de karşılaştırılır.' },
 			{ q: 'Ücretsiz mi?', a: 'Evet. İki harita, aralarındaki açıların tablosu ve bu sayfadaki yorum ücretsiz; üyelik de gerekmiyor.' },
 			{ q: 'Bir şey saklanıyor mu?', a: 'Hayır. İki harita da tarayıcında hesaplanır ve iki kişiyle ilgili hiçbir şey bir sunucuya kaydedilmez. Yorum için yalnızca hesaplanmış haritalar gönderilir ve hiçbir şey saklanmaz.' }
+		],
+		bigThree: [
+			{ q: 'Büyük üçlü nedir?', a: 'Güneş, Ay ve Yükselen burcun: astrologların ilk baktığı üç nokta. Güneş özün, Ay iç dünyan, Yükselen ise başkalarına nasıl göründüğündür.' },
+			{ q: 'Vedik burçlarım neden farklı?', a: 'Batı zodyağı mevsimlere, Vedik zodyak yıldızlara bağlıdır ve yüzyıllar boyunca birbirlerinden yaklaşık 24° uzaklaştılar. Batı burcunun ilk 24 derecesindeki bir nokta, Vedik haritada bir burç geriye düşer.' },
+			{ q: 'Hangi zodyağa göre bakmalıyım?', a: 'İzlediğin geleneğe göre: Batı astrolojisi tropikal zodyağı, Vedik astroloji (Jyotish) sideral zodyağı kullanır. Pek çok kişi ikisine birden bakmayı sever.' },
+			{ q: 'Doğum saatime ihtiyacım var mı?', a: 'Yalnızca Yükselen için; o da yaklaşık iki saatte bir değişir. Saat olmadan da Güneş’ini ve Ay’ını görürsün; Ay’ın burç değiştirdiği bir günde sayfa iki olası burcu da gösterir.' },
+			{ q: 'Bir şey saklanıyor mu?', a: 'Hayır. Her şey tarayıcında hesaplanır ve doğum bilgilerin tarayıcından hiç çıkmaz.' }
 		],
 		vedic: [
 			{ q: 'Hangisi doğru?', a: 'İkisi de, ölçtükleri şey açısından. Batı zodyağı mevsimleri, Vedik zodyak yıldızları izler. Batı astrolojisi birincisini okur, Jyotish ise her zaman ikincisini okumuştur.' },

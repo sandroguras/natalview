@@ -1,7 +1,42 @@
 import type { Messages } from '../index';
+import type { BigPointId, BigThreeSummary } from '$lib/bigthree/bigThree';
 
 /** Key paths that are rightly identical to English in this language (e.g. a planet name). */
 export const sameAsEnglish: string[] = ['pair.numbered'];
+
+/** "太陽", "太陽と月", "太陽、月、アセンダント". */
+const toList = (xs: string[]) => xs.join(xs.length < 3 ? 'と' : '、');
+const POINT_NAMES: Record<BigPointId, string> = { sun: '太陽', moon: '月', asc: 'アセンダント' };
+
+/** What the Big three page says over the rows: the headline (*starred* words in gold) and the sentence under it. */
+function bigThreeSummary(s: BigThreeSummary & { shared: boolean; signs: Record<BigPointId, string> }): { verdict: string; detail: string } {
+	const your = s.shared ? '' : 'あなたの';
+	const names = (ids: BigPointId[]) => toList(ids.map((id) => POINT_NAMES[id]));
+	let verdict: string;
+	if (s.timeKnown) {
+		const n = s.moved.length;
+		verdict = n === 0 ? `${your}ビッグスリーは*すべてそのままです。*` : n === 3 ? '3つとも*ずれます。*'
+			: `${your}ビッグスリーのうち${n}つが*ずれます。*`;
+	} else if (s.moved.length === 2) verdict = `${your}太陽と月は*どちらもずれます。*`;
+	else if (s.stayed.length === 2) verdict = `${your}太陽と月は*どちらもそのままです。*`;
+	else if (s.moved.length === 1) verdict = `${your}${names(s.moved)}が*ずれます。*`;
+	else if (s.stayed.length === 1) verdict = `${your}${names(s.stayed)}は*そのままです。*`;
+	else verdict = `${your}太陽と月は*出生時刻によって変わります。*`;
+
+	// The sentences under it leave out あなたの, as Japanese does once the headline has said it.
+	const parts: string[] = [];
+	if (s.moved.length) parts.push(`インド占星術のチャートでは、${names(s.moved)}が1つ前の星座に入ります。`);
+	if (s.stayed.length) {
+		const same = s.stayed.every((id) => s.signs[id] === s.signs[s.stayed[0]]);
+		parts.push(
+			same ? `${names(s.stayed)}は${s.signs[s.stayed[0]]}のままです。`
+				: `${s.stayed.map((id) => `${POINT_NAMES[id]}は${s.signs[id]}`).join('、')}のままです。`
+		);
+	}
+	if (s.depends.length) parts.push(`${names(s.depends)}は出生時刻によって変わります。`);
+	if (!s.timeKnown) parts.push(s.shared ? '出生時刻がないため、アセンダントはわかりません。' : '出生時刻を入力すると、アセンダントもわかります。');
+	return { verdict, detail: parts.join('') };
+}
 
 const ja: Messages = {
 	head: {
@@ -231,7 +266,8 @@ const ja: Messages = {
 		source: 'オープンソース（AGPL-3.0）',
 		engine: 'Swiss Ephemeris で計算',
 		places: '地名データ：GeoNames（CC BY 4.0）',
-		purpose: '娯楽と自分を見つめるためのものです'
+		purpose: '娯楽と自分を見つめるためのものです',
+		bigThree: 'ビッグスリー計算'
 	},
 	ai: {
 		intro: [
@@ -435,6 +471,48 @@ const ja: Messages = {
 			unknownTime: '出生時刻は不明です。ラグナと大周期はありません。ハウスがある場合は月から数えています。'
 		}
 	},
+	/** The Big three page (/big-three/): Sun, Moon and rising in the Western and the Vedic zodiac, side by side. */
+	bigThree: {
+		head: {
+			title: 'ビッグスリー計算：太陽・月・アセンダントを西洋とインド占星術で | NatalView',
+			description: 'あなたの太陽・月・アセンダントを、西洋占星術とインド占星術の黄道帯で並べて表示。登録不要・無料で、ブラウザ内で計算します。'
+		},
+		eyebrow: 'ビッグスリー計算',
+		/** The heading: the first line, then the highlighted phrase under it. */
+		titleBefore: 'あなたのビッグスリーを、',
+		titleAccent: '2つの空で。',
+		lede: '太陽・月・アセンダントを、西洋の黄道帯とインド占星術の黄道帯で並べて見られます。たいていの人は、少なくとも1つの星座がずれます。',
+		submit: 'ビッグスリーを見る',
+		/** The column heads. */
+		western: '西洋',
+		vedic: 'インド',
+		/** The row labels. */
+		points: { sun: '太陽', moon: '月', asc: 'アセンダント' },
+		/** The rising row without a birth time. */
+		needsTime: '出生時刻が必要です',
+		/** Between two possible signs on a day one changes: "Pisces or Aries". */
+		or: 'または',
+		/** In the birth line, instead of the time. */
+		timeUnknown: '時刻不明',
+		/** Over someone else's big three, opened from a link. */
+		sharedEyebrow: '共有されたビッグスリー',
+		wheel: {
+			label: '外側が西洋の黄道帯、内側がインド占星術の黄道帯で、約24度ずれています',
+			western: '西洋（トロピカル）',
+			vedic: 'インド（サイデリアル）',
+			captionForm: '外側が西洋の黄道帯、内側がインド占星術の黄道帯です。約24°ずれているため、1つ前の星座に入る点もあります。',
+			captionResult: '1本の線が、あなたの1つの点を表します。空での位置は1か所だけで、違うのはまわりの星座の区切り方だけです。'
+		},
+		actions: {
+			share: 'ビッグスリーをシェア',
+			natal: '出生チャートをすべて見る',
+			vedic: 'インド占星術のチャート',
+			again: 'ほかの生年月日で試す',
+			own: '自分のを作る',
+			copied: 'リンクをコピーしました'
+		},
+		summary: bigThreeSummary
+	},
 	sky: {
 		birthChart: '出生チャート',
 		withSky: '今日の空を重ねる',
@@ -507,6 +585,18 @@ const ja: Messages = {
 					{ value: '0', label: 'サーバーに保存される、ふたりの情報' }
 				]
 			},
+			bigThree: {
+				title: 'あなたの*ビッグスリー*とは',
+				body: [
+					'**太陽**はあなたの核、**月**は内面と感情、**アセンダント**は世界との向き合い方を表します。この3つを合わせると、太陽星座だけよりもずっと多くのことがわかります。',
+					'**インド占星術の黄道帯**は、西洋の黄道帯より**約24°後ろ**にあります。西洋の星座の前半にある点は1つ前の星座に入り、後半にある点はそのままなので、2つの列の結果が違うことがあります。'
+				],
+				facts: [
+					{ value: '3', label: 'あなたをいちばんよく表す点' },
+					{ value: '~2', label: '時間：アセンダントが変わるまで' },
+					{ value: '2½', label: '日：月が1つの星座にいる期間' }
+				]
+			},
 			vedic: {
 				title: '星座が*ずれる*理由',
 				body: [
@@ -532,6 +622,13 @@ const ja: Messages = {
 			{ q: 'ふたりとも正確な出生時刻が必要ですか？', a: 'あると役立ちますが、必須ではありません。時刻がない人はアセンダントとハウスが省かれますが、惑星どうしの比較はできます。' },
 			{ q: '無料ですか？', a: 'はい。2つのチャート、ふたりの間のアスペクト表、このページのリーディングはすべて無料で、登録も不要です。' },
 			{ q: '何か保存されますか？', a: 'いいえ。2つのチャートはどちらもお使いのブラウザ内で計算され、どちらの人の情報もサーバーには保存されません。リーディングでは計算済みのチャートだけを送信し、何も保存しません。' }
+		],
+		bigThree: [
+			{ q: 'ビッグスリーとは何ですか？', a: 'あなたの太陽、月、アセンダントのことで、占星術師が最初に見る3つの点です。太陽はあなたの核、月は内面、アセンダントは周りの人にどう映るかを表します。' },
+			{ q: 'なぜインド占星術では星座が違うのですか？', a: '西洋の黄道帯は季節を、インド占星術の黄道帯は星を基準にしていて、何世紀もかけて両者は約24°離れました。西洋の星座の最初の24°にある点は、インド占星術のチャートでは1つ前の星座になります。' },
+			{ q: 'どちらの黄道帯で見ればいいですか？', a: 'あなたが学んでいる流派の黄道帯です。西洋占星術はトロピカル方式、インド占星術（ジョーティシュ）はサイデリアル方式の黄道帯を使います。両方を読むのが好きな人もたくさんいます。' },
+			{ q: '出生時刻がなくても使えますか？', a: 'はい。出生時刻が必要なのはアセンダントだけで、アセンダントはおよそ2時間ごとに変わります。時刻がなくても太陽と月はわかり、月が星座を移る日には、考えられる2つの星座を両方表示します。' },
+			{ q: 'データは保存されますか？', a: 'いいえ。すべてお使いのブラウザ内で計算され、出生データが外に送られることはありません。' }
 		],
 		vedic: [
 			{ q: 'どちらが正しいのですか？', a: 'どちらも、それぞれが測るものにとっては正しいのです。西洋の黄道帯は季節に、インド占星術の黄道帯は星に従います。西洋占星術は前者を、ジョーティシュは昔から後者を読んできました。' },

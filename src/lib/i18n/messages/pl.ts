@@ -1,4 +1,5 @@
 import type { Messages } from '../index';
+import type { BigPointId, BigThreeSummary } from '$lib/bigthree/bigThree';
 
 /** Key paths that are rightly identical to English in this language (e.g. a planet name). */
 export const sameAsEnglish: string[] = ['pair.numbered', 'pair.orb', 'reading.orb', 'bodies.mars', 'bodies.saturn', 'bodies.lilith', 'bodies.chiron', 'bodies.vertex', 'share.incognito', 'vedic.d9', 'vedic.table.pada'];
@@ -16,6 +17,52 @@ const IN_SIGN: Record<string, string> = {
 	Waga: 'w Wadze', Skorpion: 'w Skorpionie', Strzelec: 'w Strzelcu', Koziorożec: 'w Koziorożcu', Wodnik: 'w Wodniku', Ryby: 'w Rybach'
 };
 const inSign = (sign: string) => IN_SIGN[sign] ?? `w znaku ${sign}`;
+
+/** "Słońce", "Słońce i Księżyc", "Słońce, Księżyc i ascendent". */
+const andList = (xs: string[]) => (xs.length < 3 ? xs.join(' i ') : `${xs.slice(0, -1).join(', ')} i ${xs[xs.length - 1]}`);
+const POINT_NAMES: Record<BigPointId, string> = { sun: 'Słońce', moon: 'Księżyc', asc: 'ascendent' };
+/** "Your" agreeing with each point: twoje Słońce, twój Księżyc, twój ascendent. */
+const YOUR_POINT: Record<BigPointId, string> = { sun: 'twoje', moon: 'twój', asc: 'twój' };
+const capital = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
+
+/** What the Big three page says over the rows: the headline (*starred* words in gold) and the sentence under it. */
+function bigThreeSummary(s: BigThreeSummary & { shared: boolean; signs: Record<BigPointId, string> }): { verdict: string; detail: string } {
+	/** "twoje Słońce i Księżyc"; just "Słońce i Księżyc" for someone else's chart. */
+	const names = (ids: BigPointId[]) => {
+		const list = andList(ids.map((id) => POINT_NAMES[id]));
+		return s.shared ? list : `${ids.length === 1 ? YOUR_POINT[ids[0]] : 'twoje'} ${list}`;
+	};
+	const Names = (ids: BigPointId[]) => capital(names(ids));
+	const verb = (ids: BigPointId[], one: string, many: string) => (ids.length === 1 ? one : many);
+	/** The sign keeps its dictionary form after "w znaku". */
+	// «w Skorpionie»; «w znaku X» only for a name without a case form.
+	const inSignOf = (id: BigPointId) => inSign(s.signs[id]);
+	let verdict: string;
+	if (s.timeKnown) {
+		const n = s.moved.length;
+		const ofThree = s.shared ? 'z trzech znaków' : 'z trzech twoich znaków';
+		verdict = n === 0 ? `${s.shared ? 'Wielka trójka' : 'Twoja wielka trójka'} *zostaje na miejscu.*` : n === 3 ? 'Wszystkie trzy znaki *przesuwają się.*'
+			: n === 2 ? `Dwa ${ofThree} *przesuwają się.*` : `Jeden ${ofThree} *przesuwa się.*`;
+	} else if (s.moved.length === 2) verdict = `${Names(s.moved)} *przesuwają się.*`;
+	else if (s.stayed.length === 2) verdict = `${Names(s.stayed)} *zostają na miejscu.*`;
+	else if (s.moved.length === 1) verdict = `${Names(s.moved)} *przesuwa się.*`;
+	else if (s.stayed.length === 1) verdict = `${Names(s.stayed)} *zostaje na miejscu.*`;
+	else verdict = `${Names(['sun', 'moon'])} *zależą od godziny urodzenia.*`;
+
+	const parts: string[] = [];
+	if (s.moved.length) parts.push(`W horoskopie wedyjskim ${names(s.moved)} ${verb(s.moved, 'leży', 'leżą')} o jeden znak wcześniej.`);
+	if (s.stayed.length) {
+		const same = s.stayed.every((id) => s.signs[id] === s.signs[s.stayed[0]]);
+		if (same) parts.push(`${Names(s.stayed)} ${verb(s.stayed, 'pozostaje', 'pozostają')} ${inSignOf(s.stayed[0])}.`);
+		else {
+			const each = s.stayed.map((id, i) => (i ? `${names([id])} ${inSignOf(id)}` : `${Names([id])} pozostaje ${inSignOf(id)}`));
+			parts.push(`${each.slice(0, -1).join(', ')}, a ${each[each.length - 1]}.`);
+		}
+	}
+	if (s.depends.length) parts.push(`${Names(s.depends)} ${verb(s.depends, 'zależy', 'zależą')} od godziny urodzenia.`);
+	if (!s.timeKnown) parts.push(s.shared ? 'Bez godziny urodzenia nie ma ascendentu.' : 'Dodaj godzinę urodzenia, aby zobaczyć swój ascendent.');
+	return { verdict, detail: parts.join(' ') };
+}
 
 const pl: Messages = {
 	head: {
@@ -247,7 +294,8 @@ const pl: Messages = {
 		source: 'Otwarty kod (AGPL-3.0)',
 		engine: 'Obliczono za pomocą Swiss Ephemeris',
 		places: 'Miejsca: GeoNames (CC BY 4.0)',
-		purpose: 'Dla rozrywki i autorefleksji'
+		purpose: 'Dla rozrywki i autorefleksji',
+		bigThree: 'Kalkulator wielkiej trójki'
 	},
 	ai: {
 		intro: [
@@ -451,6 +499,48 @@ const pl: Messages = {
 			unknownTime: 'Godzina urodzenia jest nieznana: nie ma lagny ani okresów. Domy, jeśli są podane, liczy się od Księżyca.'
 		}
 	},
+	/** The Big three page (/big-three/): Sun, Moon and rising in the Western and the Vedic zodiac, side by side. */
+	bigThree: {
+		head: {
+			title: 'Wielka trójka: Słońce, Księżyc i ascendent w obu zodiakach | NatalView',
+			description: 'Twoje Słońce, Księżyc i ascendent w zodiaku zachodnim i wedyjskim, obok siebie. Za darmo, bez rejestracji, liczone w twojej przeglądarce.'
+		},
+		eyebrow: 'Kalkulator wielkiej trójki',
+		/** The heading: the first line, then the highlighted phrase under it. */
+		titleBefore: 'Twoja wielka trójka,',
+		titleAccent: 'w obu zodiakach.',
+		lede: 'Słońce, Księżyc i ascendent w zodiaku zachodnim i w wedyjskim, obok siebie. U większości osób przesuwa się co najmniej jeden znak.',
+		submit: 'Pokaż moją wielką trójkę',
+		/** The column heads. */
+		western: 'Zachodni',
+		vedic: 'Wedyjski',
+		/** The row labels. */
+		points: { sun: 'Słońce', moon: 'Księżyc', asc: 'Ascendent' },
+		/** The rising row without a birth time. */
+		needsTime: 'Potrzebna godzina urodzenia',
+		/** Between two possible signs on a day one changes: "Pisces or Aries". */
+		or: 'lub',
+		/** In the birth line, instead of the time. */
+		timeUnknown: 'godzina nieznana',
+		/** Over someone else's big three, opened from a link. */
+		sharedEyebrow: 'Udostępniona wielka trójka',
+		wheel: {
+			label: 'Na zewnątrz zodiak zachodni, w środku wedyjski, około 24 stopni od siebie',
+			western: 'Zachodni (tropikalny)',
+			vedic: 'Wedyjski (syderyczny)',
+			captionForm: 'Na zewnątrz zodiak zachodni, w środku wedyjski. Dzieli je około 24°, więc niektóre znaki cofają się o jeden.',
+			captionResult: 'Każda linia to jeden z twoich punktów. Stoi w jednym miejscu na niebie, zmienia się tylko siatka znaków wokół niego.'
+		},
+		actions: {
+			share: 'Udostępnij moją wielką trójkę',
+			natal: 'Pełny horoskop urodzeniowy',
+			vedic: 'Horoskop wedyjski',
+			again: 'Wpisz inne dane urodzenia',
+			own: 'Sprawdź swoją',
+			copied: 'Link skopiowany'
+		},
+		summary: bigThreeSummary
+	},
 	sky: {
 		birthChart: 'Horoskop urodzeniowy',
 		withSky: 'Z dzisiejszym niebem',
@@ -523,6 +613,18 @@ const pl: Messages = {
 					{ value: '0', label: 'danych o was zapisanych na serwerze' }
 				]
 			},
+			bigThree: {
+				title: 'Czym jest twoja *wielka trójka*',
+				body: [
+					'Twoje **Słońce** to twój rdzeń, **Księżyc** to życie wewnętrzne i emocje, a **ascendent** to sposób, w jaki wychodzisz do świata. Razem mówią o tobie dużo więcej niż sam znak Słońca.',
+					'**Zodiak wedyjski** jest cofnięty o około **24°** względem zachodniego. Punkt z początku swojego znaku zachodniego trafia do znaku poprzedniego, a punkt dalej w znaku w nim zostaje, dlatego obie kolumny mogą się różnić.'
+				],
+				facts: [
+					{ value: '3', label: 'punkty, które najlepiej cię opisują' },
+					{ value: '~2', label: 'godziny, zanim zmieni się ascendent' },
+					{ value: '2½', label: 'dnia spędza Księżyc w każdym znaku' }
+				]
+			},
 			vedic: {
 				title: 'Dlaczego znaki się *przesuwają*',
 				body: [
@@ -548,6 +650,13 @@ const pl: Messages = {
 			{ q: 'Czy potrzebne są dokładne godziny urodzenia obu osób?', a: 'Przydają się, ale nie są konieczne. Jeśli godzina jest nieznana, ascendent i domy tej osoby są pomijane, a planety i tak są porównywane.' },
 			{ q: 'Czy to za darmo?', a: 'Tak. Oba horoskopy, tabela aspektów między nimi i odczyt na tej stronie są darmowe, bez rejestracji.' },
 			{ q: 'Czy coś jest zapisywane?', a: 'Nie. Oba horoskopy są obliczane w twojej przeglądarce i nic o żadnej z tych osób nie jest zapisywane na serwerze. Do odczytu wysyłane są tylko obliczone horoskopy i nic nie zostaje zapisane.' }
+		],
+		bigThree: [
+			{ q: 'Czym jest wielka trójka?', a: 'To twoje Słońce, Księżyc i ascendent: trzy punkty, na które astrolodzy patrzą najpierw. Słońce to twój rdzeń, Księżyc życie wewnętrzne, a ascendent to, jak odbierają cię inni.' },
+			{ q: 'Dlaczego moje znaki wedyjskie są inne?', a: 'Zodiak zachodni jest związany z porami roku, a wedyjski z gwiazdami. Przez wieki rozeszły się o około 24°, więc punkt w pierwszych 24° znaku zachodniego trafia w horoskopie wedyjskim do znaku poprzedniego.' },
+			{ q: 'Którym zodiakiem się kierować?', a: 'Tym z tradycji, którą wybierasz: astrologia zachodnia używa zodiaku tropikalnego, wedyjska (Jyotish) syderycznego. Wiele osób lubi czytać oba.' },
+			{ q: 'Czy potrzebuję godziny urodzenia?', a: 'Tylko do ascendentu, który zmienia się mniej więcej co dwie godziny. Bez godziny i tak poznasz swoje Słońce i Księżyc, a w dniu, w którym Księżyc zmienia znak, strona pokaże oba możliwe znaki.' },
+			{ q: 'Czy coś jest zapisywane?', a: 'Nie. Wszystko jest liczone w twojej przeglądarce, a dane urodzenia nigdy jej nie opuszczają.' }
 		],
 		vedic: [
 			{ q: 'Który jest właściwy?', a: 'Oba, każdy w tym, co mierzy. Zodiak zachodni podąża za porami roku, wedyjski za gwiazdami. Astrologia zachodnia czyta pierwszy, a Jyotish od zawsze czyta drugi.' },

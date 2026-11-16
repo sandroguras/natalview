@@ -1,7 +1,41 @@
 import type { Messages } from '../index';
+import type { BigPointId, BigThreeSummary } from '$lib/bigthree/bigThree';
 
 /** Key paths that are rightly identical to English in this language (e.g. a planet name). */
 export const sameAsEnglish: string[] = ['pair.numbered'];
+
+/** "甲", "甲和乙", "甲、乙和丙". */
+const heList = (xs: string[]) => (xs.length < 3 ? xs.join('和') : `${xs.slice(0, -1).join('、')}和${xs[xs.length - 1]}`);
+const POINT_NAMES: Record<BigPointId, string> = { sun: '太阳', moon: '月亮', asc: '上升星座' };
+
+/** What the Big three page says over the rows: the headline (*starred* words in gold) and the sentence under it. */
+function bigThreeSummary(s: BigThreeSummary & { shared: boolean; signs: Record<BigPointId, string> }): { verdict: string; detail: string } {
+	const your = s.shared ? '' : '你的';
+	const names = (ids: BigPointId[]) => heList(ids.map((id) => POINT_NAMES[id]));
+	let verdict: string;
+	if (s.timeKnown) {
+		const n = s.moved.length;
+		verdict = n === 0 ? `${your}三巨头*都没有变。*` : n === 3 ? '三个*都换了星座。*'
+			: `${your}三巨头中有${n === 2 ? '两' : '一'}个*换了星座。*`;
+	} else if (s.moved.length === 2) verdict = `${your}太阳和月亮*都换了星座。*`;
+	else if (s.stayed.length === 2) verdict = `${your}太阳和月亮*都没有变。*`;
+	else if (s.moved.length === 1) verdict = `${your}${names(s.moved)}*换了星座。*`;
+	else if (s.stayed.length === 1) verdict = `${your}${names(s.stayed)}*没有变。*`;
+	else verdict = `${your}太阳和月亮*取决于出生时间。*`;
+
+	const parts: string[] = [];
+	if (s.moved.length) parts.push(`在吠陀星盘中，${your}${names(s.moved)}落在前一个星座。`);
+	if (s.stayed.length) {
+		const same = s.stayed.every((id) => s.signs[id] === s.signs[s.stayed[0]]);
+		parts.push(
+			same ? `${your}${names(s.stayed)}仍在${s.signs[s.stayed[0]]}。`
+				: `${your}${s.stayed.map((id) => `${POINT_NAMES[id]}仍在${s.signs[id]}`).join('，')}。`
+		);
+	}
+	if (s.depends.length) parts.push(`${your}${names(s.depends)}取决于出生时间。`);
+	if (!s.timeKnown) parts.push(s.shared ? '没有出生时间，就无法得出上升星座。' : '加上你的出生时间，就能看到你的上升星座。');
+	return { verdict, detail: parts.join('') };
+}
 
 const zh: Messages = {
 	head: {
@@ -231,7 +265,8 @@ const zh: Messages = {
 		source: '开源（AGPL-3.0）',
 		engine: '由 Swiss Ephemeris 计算',
 		places: '地点数据：GeoNames（CC BY 4.0）',
-		purpose: '仅供娱乐与自我探索'
+		purpose: '仅供娱乐与自我探索',
+		bigThree: '三巨头计算器'
 	},
 	ai: {
 		intro: [
@@ -435,6 +470,48 @@ const zh: Messages = {
 			unknownTime: '出生时间未知：没有拉格纳，也没有大运。如列出宫位，则从月亮起算。'
 		}
 	},
+	/** The Big three page (/big-three/): Sun, Moon and rising in the Western and the Vedic zodiac, side by side. */
+	bigThree: {
+		head: {
+			title: '三巨头计算器：西方与吠陀黄道中的太阳、月亮、上升 | NatalView',
+			description: '在西方黄道和吠陀黄道中并排查看你的太阳、月亮和上升星座。免费、无需注册，在你的浏览器中计算。'
+		},
+		eyebrow: '三巨头计算器',
+		/** The heading: the first line, then the highlighted phrase under it. */
+		titleBefore: '你的三巨头，',
+		titleAccent: '在两片天空下。',
+		lede: '西方黄道与吠陀黄道中的太阳、月亮和上升星座，并排对照。大多数人至少有一个星座会移动。',
+		submit: '查看我的三巨头',
+		/** The column heads. */
+		western: '西方',
+		vedic: '吠陀',
+		/** The row labels. */
+		points: { sun: '太阳', moon: '月亮', asc: '上升' },
+		/** The rising row without a birth time. */
+		needsTime: '需要出生时间',
+		/** Between two possible signs on a day one changes: "Pisces or Aries". */
+		or: '或',
+		/** In the birth line, instead of the time. */
+		timeUnknown: '时间未知',
+		/** Over someone else's big three, opened from a link. */
+		sharedEyebrow: '别人分享的三巨头',
+		wheel: {
+			label: '外圈是西方黄道，内圈是吠陀黄道，两者相差约 24 度',
+			western: '西方（回归黄道）',
+			vedic: '吠陀（恒星黄道）',
+			captionForm: '外圈是西方黄道，内圈是吠陀黄道。两者相差约 24°，所以有些点会退回前一个星座。',
+			captionResult: '每条线代表你的一个点。它在天空中的位置只有一个，不同的只是周围星座的划分。'
+		},
+		actions: {
+			share: '分享我的三巨头',
+			natal: '完整本命盘',
+			vedic: '吠陀星盘',
+			again: '换一个生日试试',
+			own: '查看你自己的',
+			copied: '链接已复制'
+		},
+		summary: bigThreeSummary
+	},
 	sky: {
 		birthChart: '本命盘',
 		withSky: '叠加今日天象',
@@ -507,6 +584,18 @@ const zh: Messages = {
 					{ value: '0', label: '条关于你们的信息存在服务器上' }
 				]
 			},
+			bigThree: {
+				title: '你的*三巨头*是什么',
+				body: [
+					'你的**太阳**是你的核心，**月亮**是你的内心与情感世界，**上升星座**则是你面对世界的方式。三者合在一起，比单看太阳星座更能说明你是怎样的人。',
+					'**吠陀黄道**比西方黄道**落后约 24°**。位于西方星座前段的点会落入前一个星座，位于后段的点则留在原处，所以两栏的结果可能不同。'
+				],
+				facts: [
+					{ value: '3', label: '个最能代表你的点' },
+					{ value: '~2', label: '小时，上升星座就会换一个' },
+					{ value: '2½', label: '天，月亮在每个星座停留的时间' }
+				]
+			},
 			vedic: {
 				title: '星座为何会*移动*',
 				body: [
@@ -532,6 +621,13 @@ const zh: Messages = {
 			{ q: '我们两个人都需要准确的出生时间吗？', a: '有会更好，但不是必需的。没有出生时间时，这个人的上升星座和宫位会被省略，行星仍然可以比较。' },
 			{ q: '免费吗？', a: '是的。两张星盘、它们之间的相位表和本页的解读都是免费的，无需注册。' },
 			{ q: '会保存任何信息吗？', a: '不会。两张星盘都在你的浏览器中计算，任何一方的信息都不会保存在服务器上。获取解读时只发送计算好的星盘，而且不会保留任何内容。' }
+		],
+		bigThree: [
+			{ q: '什么是三巨头？', a: '就是你的太阳、月亮和上升星座：占星师最先看的三个点。太阳是你的核心，月亮是你的内心世界，上升星座则是你给别人的印象。' },
+			{ q: '为什么我的吠陀星座不一样？', a: '西方黄道以季节为准，吠陀黄道以恒星为准，几百年来两者逐渐错开，如今相差约 24°。位于西方星座前 24° 的点，在吠陀星盘中会退回前一个星座。' },
+			{ q: '我应该看哪一种黄道？', a: '看你遵循哪种传统：西方占星使用回归黄道，吠陀占星（Jyotish）使用恒星黄道。很多人喜欢两种都看。' },
+			{ q: '一定要有出生时间吗？', a: '只有上升星座需要，它大约每两小时就会换一次。没有出生时间，你仍然能看到太阳和月亮；如果月亮在当天换了星座，页面会显示两个可能的星座。' },
+			{ q: '我的信息会被保存吗？', a: '不会。一切都在你的浏览器里计算，你的出生资料始终留在你的设备上。' }
 		],
 		vedic: [
 			{ q: '哪一个才是对的？', a: '两个都对，各自衡量的东西不同。西方黄道跟随季节，吠陀黄道跟随恒星。西方占星解读前者，印度占星一直解读后者。' },

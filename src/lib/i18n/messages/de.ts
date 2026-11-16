@@ -1,4 +1,5 @@
 import type { Messages } from '../index';
+import type { BigPointId, BigThreeSummary } from '$lib/bigthree/bigThree';
 
 /** Key paths that are rightly identical to English in this language (e.g. a planet name). */
 export const sameAsEnglish: string[] = [
@@ -19,6 +20,47 @@ const IN_SIGN: Record<string, string> = {
 	Schütze: 'im Schützen', Steinbock: 'im Steinbock', Wassermann: 'im Wassermann', Fische: 'in den Fischen'
 };
 const inSign = (sign: string) => IN_SIGN[sign] ?? `in ${sign}`;
+
+/** "a", "a und b", "a, b und c". */
+const undList = (xs: string[]) => (xs.length < 3 ? xs.join(' und ') : `${xs.slice(0, -1).join(', ')} und ${xs[xs.length - 1]}`);
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+/** Each point with its own possessive ("deine Sonne") or, for someone else's chart, its article ("die Sonne"); "er/sie" for it. */
+const BIG_POINT: Record<BigPointId, { your: string; the: string; it: string }> = {
+	sun: { your: 'deine Sonne', the: 'die Sonne', it: 'sie' },
+	moon: { your: 'dein Mond', the: 'der Mond', it: 'er' },
+	asc: { your: 'dein Aszendent', the: 'der Aszendent', it: 'er' }
+};
+
+/** What the Big three page says over the rows: the headline (*starred* words in gold) and the sentence under it. */
+function bigThreeSummary(s: BigThreeSummary & { shared: boolean; signs: Record<BigPointId, string> }): { verdict: string; detail: string } {
+	const point = (id: BigPointId) => (s.shared ? BIG_POINT[id].the : BIG_POINT[id].your);
+	const names = (ids: BigPointId[]) => undList(ids.map(point));
+	const both: BigPointId[] = ['sun', 'moon'];
+	let verdict: string;
+	if (s.timeKnown) {
+		const n = s.moved.length;
+		const of = s.shared ? 'der drei Zeichen' : 'deiner drei Zeichen';
+		verdict = n === 0 ? `${s.shared ? 'Die' : 'Deine'} Big Three *bleiben, wo sie sind.*` : n === 3 ? 'Alle drei *wandern.*'
+			: n === 2 ? `Zwei ${of} *wandern.*` : `Eines ${of} *wandert.*`;
+	} else if (s.moved.length === 2) verdict = `${cap(names(both))} *wandern beide.*`;
+	else if (s.stayed.length === 2) verdict = `${cap(names(both))} *bleiben, wo sie sind.*`;
+	else if (s.moved.length === 1) verdict = `${cap(names(s.moved))} *wandert.*`;
+	else if (s.stayed.length === 1) verdict = `${cap(names(s.stayed))} *bleibt, wo ${BIG_POINT[s.stayed[0]].it} ist.*`;
+	else verdict = `${cap(names(both))} *hängen von der Geburtszeit ab.*`;
+
+	const parts: string[] = [];
+	if (s.moved.length) parts.push(`Im vedischen Horoskop ${s.moved.length === 1 ? 'steht' : 'stehen'} ${names(s.moved)} ein Zeichen früher.`);
+	if (s.stayed.length) {
+		const same = s.stayed.every((id) => s.signs[id] === s.signs[s.stayed[0]]);
+		parts.push(
+			same ? `${cap(names(s.stayed))} ${s.stayed.length === 1 ? 'bleibt' : 'bleiben'} ${inSign(s.signs[s.stayed[0]])}.`
+				: `${cap(undList(s.stayed.map((id, i) => `${point(id)}${i ? '' : ' bleibt'} ${inSign(s.signs[id])}`)))}.`
+		);
+	}
+	if (s.depends.length) parts.push(`${cap(names(s.depends))} ${s.depends.length === 1 ? 'hängt' : 'hängen'} von der Geburtszeit ab.`);
+	if (!s.timeKnown) parts.push(s.shared ? 'Ohne Geburtszeit gibt es keinen Aszendenten.' : 'Gib deine Geburtszeit an, um deinen Aszendenten zu sehen.');
+	return { verdict, detail: parts.join(' ') };
+}
 
 const de: Messages = {
 	head: {
@@ -249,7 +291,8 @@ const de: Messages = {
 		source: 'Open Source (AGPL-3.0)',
 		engine: 'Berechnet mit Swiss Ephemeris',
 		places: 'Orte: GeoNames (CC BY 4.0)',
-		purpose: 'Zur Unterhaltung und Selbstreflexion'
+		purpose: 'Zur Unterhaltung und Selbstreflexion',
+		bigThree: 'Big-Three-Rechner'
 	},
 	ai: {
 		intro: [
@@ -453,6 +496,48 @@ const de: Messages = {
 			unknownTime: 'Die Geburtszeit ist unbekannt: Es gibt kein Lagna und keine Perioden. Häuser, falls angegeben, zählen vom Mond aus.'
 		}
 	},
+	/** The Big three page (/big-three/): Sun, Moon and rising in the Western and the Vedic zodiac, side by side. */
+	bigThree: {
+		head: {
+			title: 'Big Three: Sonne, Mond und Aszendent in beiden Tierkreisen | NatalView',
+			description: 'Deine Sonne, dein Mond und dein Aszendent im westlichen und im vedischen Tierkreis, nebeneinander. Kostenlos, ohne Anmeldung, in deinem Browser berechnet.'
+		},
+		eyebrow: 'Big-Three-Rechner',
+		/** The heading: the first line, then the highlighted phrase under it. */
+		titleBefore: 'Deine Big Three,',
+		titleAccent: 'unter beiden Himmeln.',
+		lede: 'Sonne, Mond und Aszendent im westlichen und im vedischen Tierkreis, nebeneinander. Bei den meisten wandert mindestens ein Zeichen.',
+		submit: 'Meine Big Three zeigen',
+		/** The column heads. */
+		western: 'Westlich',
+		vedic: 'Vedisch',
+		/** The row labels. */
+		points: { sun: 'Sonne', moon: 'Mond', asc: 'Aszendent' },
+		/** The rising row without a birth time. */
+		needsTime: 'Braucht die Geburtszeit',
+		/** Between two possible signs on a day one changes: "Pisces or Aries". */
+		or: 'oder',
+		/** In the birth line, instead of the time. */
+		timeUnknown: 'Uhrzeit unbekannt',
+		/** Over someone else's big three, opened from a link. */
+		sharedEyebrow: 'Geteilte Big Three',
+		wheel: {
+			label: 'Außen der westliche Tierkreis, innen der vedische, etwa 24 Grad gegeneinander verschoben',
+			western: 'Westlich (tropisch)',
+			vedic: 'Vedisch (siderisch)',
+			captionForm: 'Außen der westliche Tierkreis, innen der vedische. Sie liegen etwa 24° auseinander, deshalb fallen manche Punkte ein Zeichen zurück.',
+			captionResult: 'Jede Linie ist einer deiner Punkte. Er steht an genau einer Stelle am Himmel, nur das Raster der Zeichen um ihn herum ist anders.'
+		},
+		actions: {
+			share: 'Meine Big Three teilen',
+			natal: 'Ganzes Geburtshoroskop',
+			vedic: 'Vedisches Horoskop',
+			again: 'Andere Geburt eingeben',
+			own: 'Eigene berechnen',
+			copied: 'Link kopiert'
+		},
+		summary: bigThreeSummary
+	},
 	sky: {
 		birthChart: 'Geburtshoroskop',
 		withSky: 'Mit dem Himmel von heute',
@@ -525,6 +610,18 @@ const de: Messages = {
 					{ value: '0', label: 'Daten über euch, auf einem Server gespeichert' }
 				]
 			},
+			bigThree: {
+				title: 'Was deine *Big Three* sind',
+				body: [
+					'Deine **Sonne** ist dein Kern, dein **Mond** dein Innen- und Gefühlsleben und dein **Aszendent** die Art, wie du der Welt begegnest. Zusammen sagen sie viel mehr über dich als das Sonnenzeichen allein.',
+					'Der **vedische Tierkreis** liegt etwa **24° hinter** dem westlichen. Ein Punkt am Anfang seines westlichen Zeichens landet im Zeichen davor, ein Punkt weiter hinten bleibt, wo er ist. Deshalb können sich die beiden Spalten unterscheiden.'
+				],
+				facts: [
+					{ value: '3', label: 'Punkte, die dich am meisten beschreiben' },
+					{ value: '~2', label: 'Stunden, bis der Aszendent wechselt' },
+					{ value: '2½', label: 'Tage bleibt der Mond in jedem Zeichen' }
+				]
+			},
 			vedic: {
 				title: 'Warum Zeichen *wandern*',
 				body: [
@@ -550,6 +647,13 @@ const de: Messages = {
 			{ q: 'Brauchen wir beide die genaue Geburtszeit?', a: 'Sie hilft, ist aber nicht nötig. Ohne Uhrzeit fallen Aszendent und Häuser für diese Person weg, die Planeten werden trotzdem verglichen.' },
 			{ q: 'Ist es kostenlos?', a: 'Ja. Beide Horoskope, die Tabelle der Aspekte zwischen ihnen und die Deutung auf dieser Seite sind kostenlos, ohne Anmeldung.' },
 			{ q: 'Wird etwas gespeichert?', a: 'Nein. Beide Horoskope werden in deinem Browser berechnet, und über keine der beiden Personen wird etwas auf einem Server gespeichert. Für eine Deutung werden nur die berechneten Horoskope gesendet, und nichts wird aufbewahrt.' }
+		],
+		bigThree: [
+			{ q: 'Was sind die Big Three?', a: 'Sonne, Mond und Aszendent: die drei Punkte, die sich Astrologen zuerst ansehen. Die Sonne ist dein Kern, der Mond dein Innenleben und der Aszendent die Art, wie du auf andere wirkst.' },
+			{ q: 'Warum sind meine vedischen Zeichen anders?', a: 'Der westliche Tierkreis richtet sich nach den Jahreszeiten, der vedische nach den Sternen, und im Lauf der Jahrhunderte sind beide etwa 24° auseinandergedriftet. Ein Punkt in den ersten 24° eines westlichen Zeichens fällt im vedischen Horoskop ein Zeichen zurück.' },
+			{ q: 'Welchem Tierkreis soll ich folgen?', a: 'Dem deiner Tradition: Die westliche Astrologie nutzt den tropischen Tierkreis, die vedische Astrologie (Jyotish) den siderischen. Viele lesen gern beide.' },
+			{ q: 'Muss ich meine Geburtszeit kennen?', a: 'Nur für den Aszendenten, der etwa alle zwei Stunden wechselt. Ohne Uhrzeit bekommst du trotzdem Sonne und Mond, und an einem Tag, an dem der Mond das Zeichen wechselt, zeigt die Seite beide möglichen Zeichen.' },
+			{ q: 'Werden meine Daten gespeichert?', a: 'Nein. Alles wird in deinem Browser berechnet, und deine Geburtsdaten bleiben dort.' }
 		],
 		vedic: [
 			{ q: 'Welcher Tierkreis stimmt?', a: 'Beide, für das, was sie messen. Der westliche Tierkreis folgt den Jahreszeiten, der vedische den Sternen. Die westliche Astrologie liest den ersten, Jyotish hat schon immer den zweiten gelesen.' },

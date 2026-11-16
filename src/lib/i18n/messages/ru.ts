@@ -1,4 +1,5 @@
 import type { Messages } from '../index';
+import type { BigPointId, BigThreeSummary } from '$lib/bigthree/bigThree';
 
 /** Key paths that are rightly identical to English in this language (e.g. a planet name). */
 export const sameAsEnglish: string[] = ['pair.numbered'];
@@ -19,6 +20,52 @@ const IN_SIGN: Record<string, string> = {
 
 /** "Солнце в Близнецах"; a dash form when the sign is not one we know the case of. */
 const inSign = (body: string, sign: string) => (IN_SIGN[sign] ? `${body} ${IN_SIGN[sign]}` : `${body}, ${sign}`);
+
+/** "Солнце", "Солнце и Луна", "Солнце, Луна и Асцендент". */
+const andList = (xs: string[]) => (xs.length < 3 ? xs.join(' и ') : `${xs.slice(0, -1).join(', ')} и ${xs[xs.length - 1]}`);
+const POINT_NAMES: Record<BigPointId, string> = { sun: 'Солнце', moon: 'Луна', asc: 'Асцендент' };
+/** "Your" agreeing with each point: твоё Солнце, твоя Луна, твой Асцендент. */
+const YOUR_POINT: Record<BigPointId, string> = { sun: 'твоё', moon: 'твоя', asc: 'твой' };
+const capital = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
+
+/** What the Big three page says over the rows: the headline (*starred* words in gold) and the sentence under it. */
+function bigThreeSummary(s: BigThreeSummary & { shared: boolean; signs: Record<BigPointId, string> }): { verdict: string; detail: string } {
+	/** "твои Солнце и Луна"; just "Солнце и Луна" for someone else's chart. */
+	const names = (ids: BigPointId[]) => {
+		const list = andList(ids.map((id) => POINT_NAMES[id]));
+		return s.shared ? list : `${ids.length === 1 ? YOUR_POINT[ids[0]] : 'твои'} ${list}`;
+	};
+	const Names = (ids: BigPointId[]) => capital(names(ids));
+	const verb = (ids: BigPointId[], one: string, many: string) => (ids.length === 1 ? one : many);
+	/** The sign keeps its dictionary form after «в знаке». */
+	// «в Скорпионе»; «в знаке X» only for a name without a case form (the tests' placeholders).
+	const inSignOf = (id: BigPointId) => IN_SIGN[s.signs[id]] ?? `в знаке ${s.signs[id]}`;
+	let verdict: string;
+	if (s.timeKnown) {
+		const n = s.moved.length;
+		const ofThree = s.shared ? 'из трёх знаков' : 'из трёх твоих знаков';
+		verdict = n === 0 ? `${s.shared ? 'Большая тройка' : 'Твоя большая тройка'} *остаётся на месте.*` : n === 3 ? 'Все три знака *сдвигаются.*'
+			: n === 2 ? `Два ${ofThree} *сдвигаются.*` : `Один ${ofThree} *сдвигается.*`;
+	} else if (s.moved.length === 2) verdict = `${Names(s.moved)} *сдвигаются.*`;
+	else if (s.stayed.length === 2) verdict = `${Names(s.stayed)} *остаются на месте.*`;
+	else if (s.moved.length === 1) verdict = `${Names(s.moved)} *сдвигается.*`;
+	else if (s.stayed.length === 1) verdict = `${Names(s.stayed)} *остаётся на месте.*`;
+	else verdict = `${Names(['sun', 'moon'])} *зависят от времени рождения.*`;
+
+	const parts: string[] = [];
+	if (s.moved.length) parts.push(`В ведической карте ${names(s.moved)} ${verb(s.moved, 'стоит', 'стоят')} на один знак раньше.`);
+	if (s.stayed.length) {
+		const same = s.stayed.every((id) => s.signs[id] === s.signs[s.stayed[0]]);
+		if (same) parts.push(`${Names(s.stayed)} ${verb(s.stayed, 'остаётся', 'остаются')} ${inSignOf(s.stayed[0])}.`);
+		else {
+			const each = s.stayed.map((id, i) => (i ? `${names([id])} ${inSignOf(id)}` : `${Names([id])} остаётся ${inSignOf(id)}`));
+			parts.push(`${each.slice(0, -1).join(', ')}, а ${each[each.length - 1]}.`);
+		}
+	}
+	if (s.depends.length) parts.push(`${Names(s.depends)} ${verb(s.depends, 'зависит', 'зависят')} от времени рождения.`);
+	if (!s.timeKnown) parts.push(s.shared ? 'Без времени рождения Асцендента нет.' : 'Добавь время рождения, чтобы увидеть свой Асцендент.');
+	return { verdict, detail: parts.join(' ') };
+}
 
 const ru: Messages = {
 	head: {
@@ -249,7 +296,8 @@ const ru: Messages = {
 		source: 'Открытый код (AGPL-3.0)',
 		engine: 'Рассчитано с помощью Swiss Ephemeris',
 		places: 'Места: GeoNames (CC BY 4.0)',
-		purpose: 'Для развлечения и самопознания'
+		purpose: 'Для развлечения и самопознания',
+		bigThree: 'Калькулятор большой тройки'
 	},
 	ai: {
 		intro: [
@@ -453,6 +501,48 @@ const ru: Messages = {
 			unknownTime: 'Время рождения неизвестно: лагны и периодов нет. Дома, если они есть, считаются от Луны.'
 		}
 	},
+	/** The Big three page (/big-three/): Sun, Moon and rising in the Western and the Vedic zodiac, side by side. */
+	bigThree: {
+		head: {
+			title: 'Большая тройка: Солнце, Луна и Асцендент в двух зодиаках | NatalView',
+			description: 'Твои Солнце, Луна и Асцендент в западном и ведическом зодиаке, рядом. Бесплатно, без регистрации, расчёт прямо в твоём браузере.'
+		},
+		eyebrow: 'Калькулятор большой тройки',
+		/** The heading: the first line, then the highlighted phrase under it. */
+		titleBefore: 'Твоя большая тройка,',
+		titleAccent: 'в двух зодиаках.',
+		lede: 'Солнце, Луна и Асцендент в западном зодиаке и в ведическом, рядом. У большинства людей хотя бы один знак сдвигается.',
+		submit: 'Показать мою большую тройку',
+		/** The column heads. */
+		western: 'Западный',
+		vedic: 'Ведический',
+		/** The row labels. */
+		points: { sun: 'Солнце', moon: 'Луна', asc: 'Асцендент' },
+		/** The rising row without a birth time. */
+		needsTime: 'Нужно время рождения',
+		/** Between two possible signs on a day one changes: "Pisces or Aries". */
+		or: 'или',
+		/** In the birth line, instead of the time. */
+		timeUnknown: 'время неизвестно',
+		/** Over someone else's big three, opened from a link. */
+		sharedEyebrow: 'Большая тройка по ссылке',
+		wheel: {
+			label: 'Снаружи западный зодиак, внутри ведический, между ними около 24 градусов',
+			western: 'Западный (тропический)',
+			vedic: 'Ведический (сидерический)',
+			captionForm: 'Снаружи западный зодиак, внутри ведический. Между ними около 24°, поэтому некоторые знаки сдвигаются на один назад.',
+			captionResult: 'Каждая линия обозначает одну из твоих точек. На небе она стоит в одном месте, меняется только сетка знаков вокруг неё.'
+		},
+		actions: {
+			share: 'Поделиться большой тройкой',
+			natal: 'Полная натальная карта',
+			vedic: 'Ведическая карта',
+			again: 'Другие данные рождения',
+			own: 'Рассчитать свою',
+			copied: 'Ссылка скопирована'
+		},
+		summary: bigThreeSummary
+	},
 	sky: {
 		birthChart: 'Натальная карта',
 		withSky: 'Небо сегодня',
@@ -525,6 +615,18 @@ const ru: Messages = {
 					{ value: '0', label: 'сведений о вас двоих хранится на сервере' }
 				]
 			},
+			bigThree: {
+				title: 'Что такое твоя *большая тройка*',
+				body: [
+					'Твоё **Солнце** говорит о твоей сути, **Луна** о внутренней и эмоциональной жизни, а **Асцендент** о том, как ты встречаешь мир. Вместе они рассказывают о тебе намного больше, чем один знак Солнца.',
+					'**Ведический зодиак** отстаёт от западного примерно **на 24°**. Точка в начале своего западного знака попадает в предыдущий знак, а точка ближе к концу знака остаётся в нём, поэтому две колонки могут различаться.'
+				],
+				facts: [
+					{ value: '3', label: 'точки, которые описывают тебя лучше всего' },
+					{ value: '~2', label: 'часа до смены Асцендента' },
+					{ value: '2½', label: 'дня Луна проводит в каждом знаке' }
+				]
+			},
 			vedic: {
 				title: 'Почему знаки *сдвигаются*',
 				body: [
@@ -550,6 +652,13 @@ const ru: Messages = {
 			{ q: 'Нужно ли точное время рождения обоим?', a: 'Желательно, но не обязательно. Без времени у этого человека не будет Асцендента и домов, но планеты всё равно сравниваются.' },
 			{ q: 'Это бесплатно?', a: 'Да. Обе карты, таблица аспектов между ними и разбор на этой странице бесплатны, без регистрации.' },
 			{ q: 'Что-нибудь сохраняется?', a: 'Нет. Обе карты рассчитываются в твоём браузере, и на сервере не сохраняется ничего ни об одном из двух людей. Для разбора отправляются только рассчитанные карты, и ничего не сохраняется.' }
+		],
+		bigThree: [
+			{ q: 'Что такое большая тройка?', a: 'Твои Солнце, Луна и Асцендент: три точки, на которые астрологи смотрят в первую очередь. Солнце говорит о твоей сути, Луна о внутренней жизни, а Асцендент о том, каким тебя видят другие.' },
+			{ q: 'Почему мои ведические знаки другие?', a: 'Западный зодиак привязан к временам года, а ведический к звёздам. За века они разошлись примерно на 24°, поэтому точка в первых 24° западного знака в ведической карте оказывается в предыдущем знаке.' },
+			{ q: 'По какому зодиаку ориентироваться?', a: 'По тому, какой традиции ты следуешь: западная астрология использует тропический зодиак, ведическая (джйотиш) сидерический. Многим нравится смотреть оба.' },
+			{ q: 'Нужно ли время рождения?', a: 'Только для Асцендента: он меняется примерно каждые два часа. Без времени ты всё равно узнаешь Солнце и Луну, а в день, когда Луна меняет знак, страница покажет оба возможных знака.' },
+			{ q: 'Что-нибудь сохраняется?', a: 'Нет. Всё рассчитывается в твоём браузере, и данные рождения никуда из него не уходят.' }
 		],
 		vedic: [
 			{ q: 'Какой из них правильный?', a: 'Оба, каждый для своего. Западный зодиак следует за временами года, ведический за звёздами. Западная астрология читает первый, а джйотиш всегда читал второй.' },
