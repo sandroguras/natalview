@@ -59,6 +59,8 @@
 
 <style>
 	.tip { position: fixed; z-index: 40; width: min(18rem, calc(100vw - 2rem)); padding: 0.75rem 0.875rem 0.8125rem; background: var(--panel); color: var(--ink); border: 1px solid color-mix(in srgb, var(--metal) 55%, var(--line)); border-radius: 0.75rem; box-shadow: 0 1rem 2.5rem color-mix(in srgb, var(--bg) 85%, transparent), 0 0 1.25rem color-mix(in srgb, var(--metal) 14%, transparent); animation: tip-in 0.18s cubic-bezier(0.22, 1, 0.36, 1) both; }
+	/* Phones (under tip.ts's PHONE): the full width, less the margins. */
+	@media (max-width: 479.98px) { .tip { width: calc(100vw - 2rem); } }
 	.tip.above { transform: translateY(-100%); animation-name: tip-in-above; }
 	.tip::before { content: ''; position: absolute; left: var(--ax, 1.25rem); width: 0.75rem; height: 0.75rem; background: var(--panel); border: 1px solid color-mix(in srgb, var(--metal) 55%, var(--line)); transform: rotate(45deg); }
 	.tip:not(.above)::before { top: -0.4375rem; border-right: 0; border-bottom: 0; }

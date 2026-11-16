@@ -26,6 +26,9 @@ export interface Tip extends TipContent {
 	loose?: boolean;
 }
 
+/** Below this width (px) the bubble spans the screen less its margins, as TipBubble's CSS does. */
+export const PHONE = 480;
+
 type Rect = Pick<DOMRect, 'left' | 'top' | 'bottom' | 'width'>;
 
 /**
@@ -36,8 +39,10 @@ export function toggleTip(open: Tip | null, t: TipContent, r: Rect, view: { widt
 	if (open?.id === t.id) return null;
 	const above = r.bottom + (t.subs?.length || t.note ? 300 : 180) > view.height;
 	// Kept on screen: an aspect cell near the right edge would push the bubble off it.
-	const width = Math.min(18 * 16, view.width - 32);
-	const x = Math.max(8, Math.min(r.left, view.width - 8 - width));
+	// Phones: the full width, so a long text runs fewer lines and still fits above or under the name.
+	const width = view.width < PHONE ? view.width - 32 : Math.min(18 * 16, view.width - 32);
+	// A short name ("月") moves the bubble left, so its pointer can reach the word's middle.
+	const x = view.width < PHONE ? 16 : Math.max(8, Math.min(r.left - Math.max(0, 18 - r.width / 2), view.width - 8 - width));
 	const ax = Math.max(12, Math.min(r.left + Math.min(r.width / 2, 26) - 6 - x, width - 24));
 	return { ...t, x, y: above ? r.top - 10 : r.bottom + 10, ax, above, from: { top: r.top, bottom: r.bottom } };
 }

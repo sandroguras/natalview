@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { fitTip, toggleTip, type TipContent } from './tip';
 
-const view = { width: 390, height: 844 };
+const view = { width: 1024, height: 844 };
+const phone = { width: 390, height: 844 };
 const content: TipContent = { id: 'moon', title: 'Moon in Leo', text: 'Warm.' };
 
 describe('toggleTip', () => {
@@ -21,9 +22,18 @@ describe('toggleTip', () => {
 	});
 
 	it('stays on screen near the right edge', () => {
-		const t = toggleTip(null, content, { left: 360, top: 100, bottom: 130, width: 30 }, view)!;
+		const t = toggleTip(null, content, { left: 994, top: 100, bottom: 130, width: 30 }, view)!;
 		expect(t.x).toBe(view.width - 8 - 288);
 		expect(t.ax).toBeLessThanOrEqual(288 - 24);
+	});
+
+	it('spans a phone screen less its margins', () => {
+		expect(toggleTip(null, content, { left: 40, top: 100, bottom: 130, width: 60 }, phone)!.x).toBe(16);
+	});
+
+	it('points at the middle of a short name', () => {
+		const t = toggleTip(null, content, { left: 74, top: 100, bottom: 130, width: 14 }, view)!;
+		expect(t.x + t.ax + 6).toBe(74 + 7);
 	});
 
 	it('closes on a second tap on the same thing, and moves to another', () => {
