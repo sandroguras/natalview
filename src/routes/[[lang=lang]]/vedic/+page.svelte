@@ -1,4 +1,5 @@
 <script lang="ts">
+	import type { PageData } from './$types';
 	import { onMount, tick } from 'svelte';
 	import { cubicInOut } from 'svelte/easing';
 	import { fade } from 'svelte/transition';
@@ -35,7 +36,6 @@
 	import PeriodTimeline from '$lib/vedic/PeriodTimeline.svelte';
 	import SquareChart from '$lib/vedic/SquareChart.svelte';
 	import StyleSwitch from '$lib/vedic/StyleSwitch.svelte';
-	import { loadVedicTexts, type VedicTexts } from '$lib/vedic/tips';
 	import type { VedicChart } from '$lib/vedic/types';
 	import VedicActions from '$lib/vedic/VedicActions.svelte';
 	import VedicPanel from '$lib/vedic/VedicPanel.svelte';
@@ -45,14 +45,9 @@
 
 	const msg = $derived(i18n.m);
 
-	/** The Vedic texts (the panel's summary, the table's tooltips), fetched as the page opens, before any chart. */
-	let vedicTexts = $state.raw<VedicTexts | null>(null);
-	$effect(() => {
-		const locale = i18n.locale;
-		loadVedicTexts(locale).then((x) => {
-			if (i18n.locale === locale) vedicTexts = x;
-		});
-	});
+	/** The Vedic texts (the panel's summary, the table's tooltips), loaded with the page. */
+	let { data }: { data: PageData } = $props();
+	const vedicTexts = $derived(data.vedicTexts);
 
 	/** The settings start as the home page's: zodiac and houses are never touched here, so going back keeps them. */
 	const blankForm = (): BirthFormValue => ({ date: '', time: '12:00', place: null, settings: { ...DEFAULT_SETTINGS } });
