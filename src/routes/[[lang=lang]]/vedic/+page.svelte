@@ -35,6 +35,7 @@
 	import PeriodTimeline from '$lib/vedic/PeriodTimeline.svelte';
 	import SquareChart from '$lib/vedic/SquareChart.svelte';
 	import StyleSwitch from '$lib/vedic/StyleSwitch.svelte';
+	import { loadVedicTexts, type VedicTexts } from '$lib/vedic/tips';
 	import type { VedicChart } from '$lib/vedic/types';
 	import VedicActions from '$lib/vedic/VedicActions.svelte';
 	import VedicPanel from '$lib/vedic/VedicPanel.svelte';
@@ -43,6 +44,15 @@
 	import { readVedicHash, vedicFragment } from '$lib/vedic/vedicLink';
 
 	const msg = $derived(i18n.m);
+
+	/** The Vedic texts (the panel's summary, the table's tooltips), fetched as the page opens, before any chart. */
+	let vedicTexts = $state.raw<VedicTexts | null>(null);
+	$effect(() => {
+		const locale = i18n.locale;
+		loadVedicTexts(locale).then((x) => {
+			if (i18n.locale === locale) vedicTexts = x;
+		});
+	});
 
 	/** The settings start as the home page's: zodiac and houses are never touched here, so going back keeps them. */
 	const blankForm = (): BirthFormValue => ({ date: '', time: '12:00', place: null, settings: { ...DEFAULT_SETTINGS } });
@@ -497,7 +507,7 @@
 			<!-- The switch stays over the chart: Natal is the same birth as a Western chart, Match that chart with a
 			     second person's form after it. -->
 			<HomeTabs page="vedic" hrefs={{ single: westernHref, pair: westernHref }} onleave={leaveResult} />
-			<VedicPanel chart={result.chart} meta={result.meta} share={result.share} style={shownStyle} {shared} {nowJd} still={quiet} bind:topic onedit={edit} onnew={startOwn} onsettle={finish} />
+			<VedicPanel chart={result.chart} texts={vedicTexts} meta={result.meta} share={result.share} style={shownStyle} {shared} {nowJd} still={quiet} bind:topic onedit={edit} onnew={startOwn} onsettle={finish} />
 		{:else}
 			<HomeTabs page="vedic" onleave={leave} />
 			<h1>{msg.vedic.titleBefore}<br /><i>{msg.vedic.titleAccent}</i></h1>
@@ -515,7 +525,7 @@
 		</div>
 		<!-- The table, and the periods beside it on wide screens (under it otherwise), as the home page's elements grid. -->
 		<div class="body">
-			<VedicTable chart={result.chart} t={tableT} buildMs={TABLE_BUILD_MS} />
+			<VedicTable chart={result.chart} texts={vedicTexts} t={tableT} buildMs={TABLE_BUILD_MS} />
 			<PeriodTimeline chart={result.chart} birthYear={Number(result.meta.date.slice(0, 4))} birthMonth={Number(result.meta.date.slice(5, 7))} {nowJd} t={tableT} />
 		</div>
 		{#if result.chart.timeKnown && phone}{@render navamsa(result.chart)}{/if}

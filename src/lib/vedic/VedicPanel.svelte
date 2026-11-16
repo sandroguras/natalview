@@ -12,6 +12,7 @@
 	import { bigThree } from './names';
 	import PeriodNow from './PeriodNow.svelte';
 	import { vedicSummary } from './summary';
+	import type { VedicTexts } from './tips';
 	import type { VedicChart } from './types';
 	import VedicActions from './VedicActions.svelte';
 
@@ -22,9 +23,12 @@
 	 * (on the page) leads to the same birth as a Western chart.
 	 */
 	let {
-		chart, meta, share, style, shared, nowJd, still = false, topic = $bindable(), onedit, onnew, onsettle
+		chart, texts, meta, share, style, shared, nowJd, still = false, topic = $bindable(), onedit, onnew, onsettle
 	}: {
-		chart: VedicChart; meta: ExportMeta; share: ShareState;
+		chart: VedicChart;
+		/** The Vedic texts for the summary; null until fetched. */
+		texts: VedicTexts | null;
+		meta: ExportMeta; share: ShareState;
 		/** The square's style on screen: the pictures show the same drawing. */
 		style: ChartStyle;
 		/** Opened from a link: appear as is, without the fade-in. */
@@ -65,7 +69,7 @@
 			</li>
 		{/each}
 	</ul>
-	<p class="blurb">{vedicSummary(i18n.texts, chart)}</p>
+	<p class="blurb">{texts ? vedicSummary(texts, chart) : ''}</p>
 
 	<PeriodNow {chart} {nowJd} {still} birthYear={Number(meta.date.slice(0, 4))} birthMonth={Number(meta.date.slice(5, 7))} />
 

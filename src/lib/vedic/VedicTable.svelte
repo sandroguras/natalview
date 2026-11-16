@@ -9,7 +9,7 @@
 	import { easeOut, progress } from '$lib/wheel/timeline';
 	import { GRAHA_GLYPHS } from './glyphs';
 	import { eitherOf } from './names';
-	import { loadVedicTexts, vedicTipTexts, type VedicTexts } from './tips';
+	import { vedicTipTexts, type VedicTexts } from './tips';
 	import type { VedicChart, VedicPoint } from './types';
 
 	/**
@@ -17,7 +17,12 @@
 	 * `t`: ms since the table scrolled into view (below 0: not yet; Infinity: complete). It builds as the home page's
 	 * chart data, one quick wave of rows in `buildMs`. `still`: complete, with no entrance at all.
 	 */
-	let { chart, t = Infinity, still = false, buildMs = TABLE_BUILD_MS }: { chart: VedicChart; t?: number; still?: boolean; buildMs?: number } = $props();
+	let { chart, texts: vedicTexts = null, t = Infinity, still = false, buildMs = TABLE_BUILD_MS }: {
+		chart: VedicChart;
+		/** The Vedic texts for the tooltips; null until fetched. */
+		texts?: VedicTexts | null;
+		t?: number; still?: boolean; buildMs?: number;
+	} = $props();
 	const m = $derived(i18n.m);
 	const rows = $derived(chart.lagna ? [chart.lagna, ...chart.grahas] : chart.grahas);
 	const pace = $derived<QuickPace>({ rows: rows.length, ms: buildMs });
@@ -46,14 +51,7 @@
 	const pada = (p: VedicPoint) => (p.nakshatras.length === 1 && p.pada !== null ? m.vedic.table.pada(p.pada) : null);
 
 	// Tooltips on the names: the sign's text (with a line when the planet is strong or weak there), and the house's
-	// under it. The Vedic table has its own texts, fetched once the table is on screen.
-	let vedicTexts = $state<VedicTexts | null>(null);
-	$effect(() => {
-		const locale = i18n.locale;
-		loadVedicTexts(locale).then((x) => {
-			if (i18n.locale === locale) vedicTexts = x;
-		});
-	});
+	// under it, from the Vedic texts (null until they are fetched).
 	let tip = $state<Tip | null>(null);
 	/** Counted from the Moon (no birth time), the Moon is always in the 1st: its house text would say nothing. */
 	const fromMoon = $derived(chart.houseBase === 'moon');
