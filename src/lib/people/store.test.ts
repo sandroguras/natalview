@@ -277,3 +277,73 @@ describe('signing in', () => {
 		expect(account.googleAvailable).toBe(true);
 	});
 });
+
+describe('what the sheets read', () => {
+	it('says when the account list is here: after a good read, not after a failed one or a sign-out', async () => {
+		const out = await fresh(false);
+		await out.people.load();
+		expect(out.people.loaded).toBe(false);
+
+		const bad = await fresh(true);
+		queue.push(reply(503));
+		await bad.people.load();
+		expect(bad.people.loaded).toBe(false);
+
+		const good = await fresh(true);
+		queue.push(reply(200, { people: stored, version: 3 }));
+		await good.people.load();
+		expect(good.people.loaded).toBe(true);
+		await good.account.signOut();
+		expect(good.people.loaded).toBe(false);
+	});
+
+	it('puts the hash back before the first wait, so the page finds its chart', async () => {
+		vi.resetModules();
+		session.data = { user: { email: 'a@b.co' }, session: {} };
+		sessionStorage.setItem('natal-signin-return', JSON.stringify({ hash: '#abc', save: true }));
+		const { account } = await import('$lib/account/store.svelte');
+		const loading = account.load();
+		expect(history.replaceState).toHaveBeenCalledWith(undefined, '', '/#abc');
+		expect(account.resumeSave).toBe(false);
+		await loading;
+		expect(account.resumeSave).toBe(true);
+	});
+
+	it('keeps why the sheet opened: a waiting save, a fresh sign-in before a delete, or nothing', async () => {
+		const { account } = await fresh(false);
+		account.openSignIn(() => {});
+		expect(account.why).toBe('save');
+		account.openSignIn(undefined, 'again');
+		expect(account.why).toBe('again');
+		account.openSignIn();
+		expect(account.why).toBeNull();
+	});
+
+	it('signing in again as someone else loads their own list', async () => {
+		const { people, account } = await fresh(true);
+		queue.push(reply(200, { people: stored, version: 3 }));
+		await people.load();
+		account.openSignIn(undefined, 'again');
+		await account.sendCode('other@example.com');
+		emailOtp.mockResolvedValue({ data: {}, error: null });
+		queue.push(reply(200, { people: [], version: 1 }));
+		expect(await account.verify('123456')).toBe(true);
+		expect(account.email).toBe('other@example.com');
+		expect(people.list).toEqual([]);
+		expect(people.version).toBe(1);
+	});
+
+	it('signing in again as the same person keeps the list as it is', async () => {
+		const { people, account } = await fresh(true);
+		queue.push(reply(200, { people: stored, version: 3 }));
+		await people.load();
+		const reads = () => fetchMock.mock.calls.filter((c) => c[0] === '/api/people' && !c[1]).length;
+		const before = reads();
+		account.openSignIn(undefined, 'again');
+		await account.sendCode('Anna@example.com');
+		emailOtp.mockResolvedValue({ data: {}, error: null });
+		expect(await account.verify('123456')).toBe(true);
+		expect(reads()).toBe(before);
+		expect(people.list).toEqual(stored);
+	});
+});

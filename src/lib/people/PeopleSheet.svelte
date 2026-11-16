@@ -1,6 +1,9 @@
 <script lang="ts">
+	import { flushSync } from 'svelte';
 	import { fade, fly } from 'svelte/transition';
+	import { account } from '$lib/account/store.svelte';
 	import { i18n } from '$lib/i18n/locale.svelte';
+	import { lockScroll } from '$lib/ui/scrollLock';
 	import type { Person } from './people';
 	import PeopleList from './PeopleList.svelte';
 	import { people } from './store.svelte';
@@ -8,6 +11,8 @@
 	/**
 	 * The People sheet: from the bottom on a phone, a panel on the right on a computer. Layout B opens it from the
 	 * header; every layout opens it from Edit. Tapping a person opens their chart; "New chart" an empty form.
+	 * Over the list: who is signed in and Sign out, or (signed out, people in this browser) Sign in to keep them. Signed
+	 * in, "Delete account" at the bottom.
 	 */
 	let { onopen, onnew, signsOf }: {
 		onopen: (p: Person) => void;
@@ -16,20 +21,24 @@
 		signsOf?: (p: Person) => Person['signs'] | null;
 	} = $props();
 	const m = $derived(i18n.m.people);
+	const a = $derived(i18n.m.account);
 	let closeBtn = $state<HTMLButtonElement | null>(null);
 	let sheetEl = $state<HTMLElement | null>(null);
+	let deleteBtn = $state<HTMLButtonElement | null>(null);
+	let cancelBtn = $state<HTMLButtonElement | null>(null);
+	/** Delete account: the inline question, the request on its way, or a request that failed. */
+	let deleting = $state<'ask' | 'busy' | 'failed' | null>(null);
 	const isOpen = $derived(people.sheet.open);
 	// Opening: focus moves into the sheet once (not again on Edit / Done), the page behind stops scrolling, and on
 	// closing focus goes back to what opened it (the People button, or Edit by the chips).
 	$effect(() => {
 		if (!isOpen) return;
 		const opener = document.activeElement as HTMLElement | null;
-		const root = document.documentElement;
-		const overflow = root.style.overflow;
-		root.style.overflow = 'hidden';
+		const release = lockScroll();
+		deleting = null;
 		closeBtn?.focus();
 		return () => {
-			root.style.overflow = overflow;
+			release();
 			if (opener?.isConnected) opener.focus();
 		};
 	});
@@ -67,12 +76,43 @@
 		}
 	}
 	$effect(() => {
-		// Nobody left after "Forget everyone": nothing to show.
-		if (people.sheet.open && people.ready && people.list.length === 0) people.closeSheet();
+		// Signed out with nobody left ("Forget everyone", Sign out, Delete account): nothing to show. Signed in, the
+		// sheet stays, empty, out of edit mode: it holds the account.
+		if (!people.sheet.open || !people.ready || people.list.length > 0) return;
+		if (account.status === 'out') people.closeSheet();
+		else if (people.sheet.edit) people.sheet = { open: true, edit: false };
 	});
+
+	async function signOut() {
+		await account.signOut();
+		// Still open (people saved in this browser): Sign out is gone, focus stays in the sheet.
+		if (people.sheet.open) closeBtn?.focus();
+	}
+	/** The question replaces the link; focus goes to Cancel, the safe answer. */
+	function askDelete() {
+		flushSync(() => (deleting = 'ask'));
+		cancelBtn?.focus();
+	}
+	function keepAccount() {
+		flushSync(() => (deleting = null));
+		deleteBtn?.focus();
+	}
+	async function deleteAccount() {
+		if (deleting === 'busy') return;
+		deleting = 'busy';
+		const r = await account.deleteAccount();
+		// Done: signed out, and the sheet closes with nobody left. A session too old to delete with: sign in again
+		// (the sign-in sheet opens over this one and says why), then Delete account again.
+		if (r === 'sign-in-again') {
+			// Focus on Delete account first: the sign-in sheet gives it back there when it closes.
+			keepAccount();
+			account.openSignIn(undefined, 'again');
+		} else deleting = r === 'failed' ? 'failed' : null;
+	}
 </script>
 
-<svelte:window onkeydown={(e) => e.key === 'Escape' && people.sheet.open && people.closeSheet()} />
+<!-- Escape with the sign-in sheet over this one is that sheet's. -->
+<svelte:window onkeydown={(e) => e.key === 'Escape' && people.sheet.open && !account.sheet.open && people.closeSheet()} />
 
 {#if people.sheet.open}
 	<div class="scrim" transition:fade={{ duration: 180 }} onclick={() => people.closeSheet()} aria-hidden="true"></div>
@@ -80,13 +120,40 @@
 		<div class="grab" aria-hidden="true"></div>
 		<div class="head">
 			<h2 id="people-title">{m.title}</h2>
-			<button type="button" class="link" onclick={() => (people.sheet = { open: true, edit: !people.sheet.edit })}>{people.sheet.edit ? m.done : m.edit}</button>
+			{#if people.list.length > 0}
+				<button type="button" class="link" onclick={() => (people.sheet = { open: true, edit: !people.sheet.edit })}>{people.sheet.edit ? m.done : m.edit}</button>
+			{/if}
 			<button type="button" class="x" bind:this={closeBtn} onclick={() => people.closeSheet()} aria-label={m.close}>×</button>
 		</div>
 		<div class="body">
+			{#if account.status === 'in'}
+				<p class="acct">
+					{#if account.email}<span class="who">{a.signedInAs(account.email)}</span>{/if}
+					<button type="button" class="link" onclick={signOut}>{a.signOut}</button>
+				</p>
+			{:else if account.status === 'out' && people.list.length > 0}
+				<div class="keep">
+					<p>{a.keepBanner}</p>
+					<button type="button" aria-haspopup="dialog" onclick={() => account.openSignIn()}>{a.signIn}</button>
+				</div>
+			{/if}
 			<PeopleList edit={people.sheet.edit} {signsOf} onopen={(p) => { people.closeSheet(); onopen(p); }} />
 			{#if !people.sheet.edit}
 				<button type="button" class="new" onclick={() => { people.closeSheet(); onnew(); }}>+ {m.newChart}</button>
+				{#if account.status === 'in'}
+					{#if deleting === 'ask' || deleting === 'busy'}
+						<div class="confirm" role="group" aria-label={a.deleteAccount}>
+							<p>{a.deleteAsk}</p>
+							<div class="two">
+								<button type="button" bind:this={cancelBtn} onclick={keepAccount}>{m.cancel}</button>
+								<button type="button" class="del" aria-busy={deleting === 'busy'} onclick={deleteAccount}>{a.deleteConfirm}</button>
+							</div>
+						</div>
+					{:else}
+						<button type="button" class="quiet" bind:this={deleteBtn} onclick={askDelete}>{a.deleteAccount}</button>
+					{/if}
+					{#if deleting === 'failed'}<p class="failed" role="alert">{a.errors.network}</p>{/if}
+				{/if}
 			{/if}
 		</div>
 	</div>
@@ -105,6 +172,26 @@
 	.body { overflow-y: auto; min-height: 0; }
 	.new { width: 100%; margin-top: 0.875rem; padding: 0.75rem; background: none; border: 1px solid var(--line); color: var(--ink); }
 	.new:hover { border-color: var(--metal); }
+	/* Signed in: the address and Sign out on one line; a long address gives way, Sign out stays whole. */
+	.acct { display: flex; align-items: center; gap: 1rem; margin: 0 0 0.75rem; font-size: 0.8125rem; color: var(--dim); }
+	.who { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+	.acct .link { flex: none; margin-left: auto; }
+	/* Signed out with people in this browser: why to sign in, and the button. */
+	.keep { display: flex; flex-wrap: wrap; align-items: center; gap: 0.625rem 1rem; margin: 0 0 1rem; padding: 0.75rem 0.875rem; border: 1px solid color-mix(in srgb, var(--metal) 45%, transparent); border-radius: 0.375rem; background: color-mix(in srgb, var(--metal) 8%, transparent); }
+	.keep p { flex: 1 1 12rem; margin: 0; font-size: 0.875rem; }
+	.keep button { flex: none; padding: 0.5rem 1rem; background: var(--metal); border: 1px solid var(--metal); color: var(--btn-ink); }
+	/* Delete account: quiet, apart from New chart; asking first, in red. */
+	.quiet { display: block; margin: 1.5rem auto 0; background: none; border: 0; padding: 0; color: var(--dim); font: 500 0.8125rem var(--sans); text-decoration: underline dotted; text-underline-offset: 0.1875rem; }
+	.quiet:hover { color: var(--hard); transform: none; }
+	.confirm { margin-top: 1.5rem; padding: 0.75rem; border: 1px solid var(--hard); border-radius: 0.25rem; font-size: 0.875rem; }
+	.confirm p { margin: 0; }
+	.two { display: flex; justify-content: flex-end; gap: 1.25rem; margin-top: 0.5rem; }
+	.two button { background: none; border: 0; padding: 0; color: var(--dim); font: 500 0.8125rem var(--sans); text-decoration: underline dotted; text-underline-offset: 0.1875rem; }
+	.two button:hover { color: var(--metal); transform: none; }
+	.two .del { color: var(--hard); font-weight: 600; }
+	.two .del:hover { color: var(--hard); }
+	[aria-busy='true'] { opacity: 0.65; cursor: progress; }
+	.failed { margin: 0.75rem 0 0; font-size: 0.8125rem; color: var(--hard); text-align: center; }
 	/* A computer: a panel on the right, full height. */
 	@media (min-width: 53.8125em) and (pointer: fine) {
 		.sheet { left: auto; top: 0; width: 26rem; max-height: none; border-top: 0; border-left: 1px solid var(--metal2); border-radius: 0; padding-top: 1.5rem; }
@@ -113,5 +200,6 @@
 	@media (pointer: coarse) {
 		.link, .x { min-height: 2.75rem; min-width: 2.75rem; }
 		.new { min-height: 3rem; }
+		.keep button, .quiet, .two button { min-height: 2.75rem; }
 	}
 </style>

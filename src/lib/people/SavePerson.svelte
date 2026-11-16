@@ -1,5 +1,6 @@
 <script lang="ts">
-	import { flushSync } from 'svelte';
+	import { flushSync, tick, untrack } from 'svelte';
+	import { account } from '$lib/account/store.svelte';
 	import { track } from '$lib/analytics';
 	import type { Chart } from '$lib/astro/types';
 	import type { BirthFormValue } from '$lib/form/types';
@@ -9,7 +10,8 @@
 
 	/**
 	 * "Save to My people" under Download and Share. It opens in place for a name and "This is me", then reads
-	 * "Saved as Anna · Rename". Only in this browser: the list is in localStorage and never sent anywhere.
+	 * "Saved as Anna · Rename". Saving needs the free account: signed out, the sign-in sheet comes first and the name
+	 * form opens after it, for this same chart.
 	 */
 	let { chart, form }: { chart: Chart; form: BirthFormValue } = $props();
 	const m = $derived(i18n.m.people);
@@ -23,14 +25,37 @@
 	let failed = $state(false);
 	const id = $props.id();
 
-	function start() {
+	/** The form's first values, from the list as it is now (the account's, once signed in). */
+	function fill() {
 		name = saved?.name ?? (people.list.length === 0 ? m.defaultMe : '');
 		me = saved?.me ?? people.list.length === 0;
 		failed = false;
+	}
+	function start() {
+		fill();
 		// Drawn and focused inside the tap itself: iOS opens the keyboard only for a focus the tap made.
 		flushSync(() => (open = true));
 		focusField(input);
 	}
+	/** "Save to My people": signed in, the form; signed out, sign in first (the form follows a good code). */
+	function onSave() {
+		if (account.status === 'in') start();
+		else if (account.status === 'out') account.openSignIn(start);
+		// Tapped before the session was read (the page's first moment): decided once it is.
+		else void account.load().then(() => (account.status === 'in' ? start() : account.openSignIn(start)));
+	}
+	// Back from Google with a save waiting: the form opens for the chart on screen once the account's list is here
+	// (its names decide the suggested one). No tap made this, so on a phone the field waits for one to bring up
+	// the keyboard; and flushSync can't run inside an effect, so the focus waits for the form to be drawn.
+	$effect(() => {
+		if (!account.resumeSave || !people.loaded) return;
+		account.resumeSave = false;
+		untrack(() => {
+			fill();
+			open = true;
+		});
+		void tick().then(() => focusField(input));
+	});
 	/** Closed again: focus goes to what took the field's place (Rename, or the Save button), not to the page. */
 	function close() {
 		flushSync(() => (open = false));
@@ -80,7 +105,7 @@
 		<button type="button" onclick={start}>{m.rename}</button>
 	</p>
 {:else}
-	<button type="button" class="save" onclick={start}>
+	<button type="button" class="save" onclick={onSave}>
 		<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5h10v15l-5-3.6-5 3.6z" /></svg>
 		{m.save}
 	</button>

@@ -14,7 +14,9 @@ export const sameAsEnglish: string[] = [
 	'table.separatingShort',
 	'table.modes.cardinal',
 	'table.modes.mutable',
-	'home.single', 'vedic.d9', 'vedic.table.nakshatra', 'vedic.table.pada'
+	'home.single', 'vedic.d9', 'vedic.table.nakshatra', 'vedic.table.pada',
+	// The account texts are still in English here.
+	'account.signIn', 'account.title', 'account.lede', 'account.email', 'account.sendCode', 'account.or', 'account.google', 'account.codeTitle', 'account.codeSent', 'account.code', 'account.verify', 'account.resend', 'account.resendIn', 'account.otherEmail', 'account.errors.email', 'account.errors.code', 'account.errors.expired', 'account.errors.unavailable', 'account.errors.network', 'account.errors.too-many', 'account.fine', 'account.privacy', 'account.signedInAs', 'account.signOut', 'account.keepBanner', 'account.deleteAccount', 'account.deleteAsk', 'account.deleteConfirm', 'account.deleteAgain', 'account.saveNeedsAccount'
 ];
 
 const es: Messages = {
@@ -378,6 +380,48 @@ const es: Messages = {
 		orSomeoneNew: 'o alguien nuevo',
 		newChart: 'Carta nueva',
 		timeUnknown: 'hora desconocida'
+	},
+	/** The free account: the sign-in sheet (an emailed code, or Google), the header's Sign in, and the account in My people. */
+	account: {
+		/** The header button and the People sheet's button. */
+		signIn: 'Sign in',
+		title: 'Sign in to NatalView',
+		lede: 'Keep your charts on every device. Free, no password.',
+		email: 'Email',
+		sendCode: 'Email me a code',
+		/** Between the email button and Google. */
+		or: 'or',
+		google: 'Continue with Google',
+		codeTitle: 'Check your email',
+		codeSent: (email: string) => `We sent a 6-digit code to ${email}.`,
+		code: 'Code',
+		/** The button under the code field. */
+		verify: 'Sign in',
+		resend: 'Send a new code',
+		resendIn: (s: number) => `New code in ${s} s`,
+		otherEmail: 'Use another email',
+		errors: {
+			email: 'That doesn’t look like an email address.',
+			code: 'That code didn’t match. Try again.',
+			expired: 'That code has expired. Send a new one.',
+			unavailable: 'Email sign-in isn’t available right now.',
+			network: 'No connection. Try again.',
+			'too-many': 'Too many tries. Wait a minute and send a new code.'
+		},
+		/** Under the sign-in buttons, before the Privacy link. */
+		fine: 'New here? The same steps create your free account. Your charts are stored encrypted.',
+		privacy: 'Privacy',
+		signedInAs: (email: string) => `Signed in as ${email}`,
+		signOut: 'Sign out',
+		/** Over the list in My people, signed out with people saved in this browser. */
+		keepBanner: 'Sign in to keep these charts on every device.',
+		deleteAccount: 'Delete account',
+		deleteAsk: 'Delete your account and every saved chart? This can’t be undone.',
+		deleteConfirm: 'Delete',
+		/** The sign-in sheet's first line when deleting needs a fresh sign-in. */
+		deleteAgain: 'For safety, sign in again, then delete.',
+		/** The sign-in sheet's first line when it opened from "Save to My people". */
+		saveNeedsAccount: 'Sign in to save charts to My people.'
 	},
 	/** The Vedic (Jyotish) chart page at /vedic. */
 	vedic: {

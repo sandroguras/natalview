@@ -12,8 +12,8 @@ function local(): Storage | null {
 }
 
 /**
- * "My people" for this page: read from localStorage once in the browser, written back on every change. Nothing
- * here ever leaves the browser. Another tab's changes arrive through the storage event.
+ * "My people" for this page. Signed out: read from localStorage once in the browser, written back on every change,
+ * and another tab's changes arrive through the storage event. Signed in: the account's list, sealed on the server.
  */
 class PeopleStore {
 	list = $state<Person[]>([]);
@@ -50,7 +50,11 @@ class PeopleStore {
 	private dirty = false;
 	private running = false;
 	/** The account's list has been read: until then (a failed read) writes are refused. */
-	private loaded = false;
+	private listRead = $state(false);
+	/** Signed in and the account's list is here (false signed out, and while it loads or after a failed read). */
+	get loaded() {
+		return this.listRead;
+	}
 
 	async load() {
 		await account.load();
@@ -71,7 +75,7 @@ class PeopleStore {
 		this.epoch++;
 		this.dirty = false;
 		this.running = false;
-		this.loaded = false;
+		this.listRead = false;
 		this.failed = false;
 	}
 
@@ -98,7 +102,7 @@ class PeopleStore {
 		}
 		this.confirmed = got;
 		this.list = got.people;
-		this.loaded = true;
+		this.listRead = true;
 		const storage = local();
 		const mine = storage ? readPeople(storage) : [];
 		if (!storage || mine.length === 0) return;
@@ -181,7 +185,7 @@ class PeopleStore {
 
 	/** Account mode: the list changes at once, then the server is told. */
 	private commitRemote(next: Person[]): boolean {
-		if (!this.loaded) {
+		if (!this.listRead) {
 			this.failed = true;
 			return false;
 		}

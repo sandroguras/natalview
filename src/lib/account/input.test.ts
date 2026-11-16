@@ -14,4 +14,7 @@ describe('sign-in input', () => {
 		expect(normalizeCode('123 456')).toBe('123456');
 		expect(normalizeCode('12-34-567')).toBe('123456');
 	});
+	it('reads full-width digits (a Japanese or Chinese keyboard) as digits', () => {
+		expect(normalizeCode('１２３ ４５６')).toBe('123456');
+	});
 });

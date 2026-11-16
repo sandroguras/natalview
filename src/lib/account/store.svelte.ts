@@ -43,6 +43,8 @@ class AccountStore {
 	googleAvailable = $state(false);
 	/** A Google sign-in came back with a save waiting: the save form opens for the chart on screen. */
 	resumeSave = $state(false);
+	/** Why the sheet opened, for its first line: a save waiting, or a delete that needs a fresh sign-in. */
+	why = $state<'save' | 'again' | null>(null);
 
 	private loading: Promise<void> | null = null;
 	private pendingAfterSignIn: (() => void) | null = null;
@@ -53,7 +55,8 @@ class AccountStore {
 		this.listeners.add(fn);
 	}
 	private async set(status: 'in' | 'out', email: string | null) {
-		const changed = this.status !== status;
+		// Signing in again as someone else (the fresh sign-in before a delete) is a change too: their own list loads.
+		const changed = this.status !== status || (status === 'in' && this.email?.toLowerCase() !== email?.toLowerCase());
 		this.status = status;
 		this.email = email;
 		if (changed) await Promise.all([...this.listeners].map((fn) => fn(status)));
@@ -64,6 +67,8 @@ class AccountStore {
 		return (this.loading ??= this.read());
 	}
 	private async read() {
+		// Before the first wait: the page reads its `#` part (the chart) right after starting this load.
+		const save = this.takeGoogleReturn();
 		const [s, o] = await Promise.all([
 			authClient.getSession().then(
 				(r) => (r.error ? null : r.data),
@@ -78,25 +83,29 @@ class AccountStore {
 		// The first read sets the state without telling the listeners: the list store loads right after.
 		this.status = s?.user ? 'in' : 'out';
 		this.email = s?.user?.email ?? null;
-		this.finishGoogleReturn();
+		if (save && this.status === 'in') this.resumeSave = true;
 	}
-	private finishGoogleReturn() {
+	/** Back from Google: puts the page's `#` part back and says whether a save was waiting. */
+	private takeGoogleReturn(): boolean {
 		const store = session();
-		if (!store) return;
+		if (!store) return false;
 		try {
 			const raw = store.getItem(RETURN_KEY);
-			if (!raw) return;
+			if (!raw) return false;
 			store.removeItem(RETURN_KEY);
 			const parked = JSON.parse(raw) as { hash?: string; save?: boolean };
 			if (typeof parked.hash === 'string' && parked.hash.startsWith('#')) history.replaceState(history.state, '', location.pathname + parked.hash);
-			if (parked.save && this.status === 'in') this.resumeSave = true;
+			return parked.save === true;
 		} catch {
 			/* damaged or blocked: carry on without it */
+			return false;
 		}
 	}
 
-	openSignIn(then?: () => void) {
+	/** Opens the sheet; `then` runs once after a code sign-in (a waiting save, the only step that waits). */
+	openSignIn(then?: () => void, why: 'save' | 'again' | null = then ? 'save' : null) {
 		this.pendingAfterSignIn = then ?? null;
+		this.why = why;
 		this.sheet = { open: true, step: 'email', email: '', error: null };
 	}
 	closeSignIn() {
