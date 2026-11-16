@@ -35,7 +35,7 @@ export const SITE_PRIVACY: Record<SitePrivacyLocale, SitePrivacy> = {
 			{
 				heading: 'Without an account',
 				body: [
-					'Everything on natalview.com works without an account. Your chart is calculated in your browser from the birth date, time and place you enter. They aren’t sent to a server, and nothing is kept.',
+					'You can make a chart, compare two charts and get a reading without an account. Your chart is calculated in your browser from the birth date, time and place you enter. They aren’t sent to a server, and nothing is kept.',
 					'A share link carries the birth data after the “#” in the address, the part a browser never sends to a server.'
 				]
 			},
@@ -45,7 +45,7 @@ export const SITE_PRIVACY: Record<SitePrivacyLocale, SitePrivacy> = {
 					'An account is free and optional. It keeps your email address, to send you sign-in codes.',
 					'Your sign-in sessions: a cookie keeps you signed in on this device, and each session notes the IP address and browser it started from.',
 					'The charts you save to My people: names, birth dates, times, places and settings. They’re encrypted with AES-256-GCM before they’re stored, and the key is kept apart from the database.',
-					'If you sign in with Google, also the name and profile picture Google shares, and Google’s sign-in tokens, encrypted.',
+					'If you sign in with Google, also the name and profile picture Google shares, and the sign-in tokens Google sends.',
 					'Sign-in codes are stored only as a hash and expire after 10 minutes.'
 				]
 			},
@@ -89,7 +89,7 @@ export const SITE_PRIVACY: Record<SitePrivacyLocale, SitePrivacy> = {
 			{
 				heading: 'Без аккаунта',
 				body: [
-					'Всё на natalview.com работает без аккаунта. Карта рассчитывается в твоём браузере по дате, времени и месту рождения, которые ты вводишь. Они не отправляются на сервер, и ничего не хранится.',
+					'Построить карту, сравнить две карты и получить разбор можно без аккаунта. Карта рассчитывается в твоём браузере по дате, времени и месту рождения, которые ты вводишь. Они не отправляются на сервер, и ничего не хранится.',
 					'Ссылка, которой ты делишься, содержит данные рождения после знака «#» в адресе. Эту часть адреса браузер никогда не отправляет на сервер.'
 				]
 			},
@@ -99,7 +99,7 @@ export const SITE_PRIVACY: Record<SitePrivacyLocale, SitePrivacy> = {
 					'Аккаунт бесплатный, и заводить его не обязательно. Он хранит адрес твоей почты, чтобы присылать коды для входа.',
 					'Сеансы входа: cookie на этом устройстве, чтобы не входить каждый раз заново. Каждый сеанс запоминает IP-адрес и браузер, с которых он начат.',
 					'Карты, которые ты сохраняешь в «Мои люди»: имена, даты, время и места рождения, настройки. Перед сохранением они шифруются (AES-256-GCM), а ключ хранится отдельно от базы данных.',
-					'Если ты входишь через Google, ещё имя и фото профиля, которые передаёт Google, и токены входа Google в зашифрованном виде.',
+					'Если ты входишь через Google, ещё имя и фото профиля, которые передаёт Google, и токены входа от Google.',
 					'Коды для входа хранятся только в виде хеша и действуют 10 минут.'
 				]
 			},
@@ -143,7 +143,7 @@ export const SITE_PRIVACY: Record<SitePrivacyLocale, SitePrivacy> = {
 			{
 				heading: 'Без акаунта',
 				body: [
-					'Усе на natalview.com працює без акаунта. Карта розраховується у твоєму браузері за датою, часом і місцем народження, які ти вводиш. Вони не надсилаються на сервер, і нічого не зберігається.',
+					'Побудувати карту, порівняти дві карти й отримати розбір можна без акаунта. Карта розраховується у твоєму браузері за датою, часом і місцем народження, які ти вводиш. Вони не надсилаються на сервер, і нічого не зберігається.',
 					'Посилання, яким ти ділишся, містить дані народження після знака «#» в адресі. Цю частину адреси браузер ніколи не надсилає на сервер.'
 				]
 			},
@@ -153,7 +153,7 @@ export const SITE_PRIVACY: Record<SitePrivacyLocale, SitePrivacy> = {
 					'Акаунт безкоштовний, і заводити його не обов’язково. Він зберігає адресу твоєї пошти, щоб надсилати коди для входу.',
 					'Сеанси входу: cookie на цьому пристрої, щоб не входити щоразу заново. Кожен сеанс запам’ятовує IP-адресу й браузер, з яких його розпочато.',
 					'Карти, які ти зберігаєш у «Мої люди»: імена, дати, час і місця народження, налаштування. Перед збереженням їх шифрують (AES-256-GCM), а ключ зберігається окремо від бази даних.',
-					'Якщо ти входиш через Google, ще ім’я та фото профілю, які передає Google, і токени входу Google у зашифрованому вигляді.',
+					'Якщо ти входиш через Google, ще ім’я та фото профілю, які передає Google, і токени входу від Google.',
 					'Коди для входу зберігаються лише у вигляді хешу й діють 10 хвилин.'
 				]
 			},

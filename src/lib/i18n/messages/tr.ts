@@ -374,7 +374,7 @@ const tr: Messages = {
 		/** The header button and the People sheet's button. */
 		signIn: 'Giriş yap',
 		title: 'NatalView’e giriş yap',
-		lede: 'Haritaların tüm cihazlarında. Ücretsiz, şifresiz.',
+		lede: 'Haritaların tüm cihazlarında. Ücretsiz, parola gerekmez.',
 		email: 'E-posta',
 		sendCode: 'Bana kod gönder',
 		/** Between the email button and Google. */
