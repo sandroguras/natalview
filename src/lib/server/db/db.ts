@@ -14,9 +14,11 @@ async function open(): Promise<Kysely<Database>> {
 	let db: Kysely<Database>;
 	if (env.DATABASE_URL) {
 		const { Pool } = await import('pg');
-		db = new Kysely<Database>({
-			dialect: new PostgresDialect({ pool: new Pool({ connectionString: env.DATABASE_URL, max: 3 }) })
-		});
+		const pool = new Pool({ connectionString: env.DATABASE_URL, max: 3, connectionTimeoutMillis: 5000, idleTimeoutMillis: 10000 });
+		// An idle client whose connection drops makes the pool emit 'error'; unheard, that would end the process.
+		// Only the error's code: its message can quote the connection string.
+		pool.on('error', (e) => console.error('db pool', (e as { code?: string }).code ?? 'error'));
+		db = new Kysely<Database>({ dialect: new PostgresDialect({ pool }) });
 	} else if (dev) {
 		// Loaded only here so the production function bundle never contains PGlite.
 		const [{ PGlite }, { PGliteDialect }] = await Promise.all([import('@electric-sql/pglite'), import('kysely')]);
@@ -25,7 +27,13 @@ async function open(): Promise<Kysely<Database>> {
 	} else {
 		throw new DbNotConfiguredError();
 	}
-	await migrate(db);
+	try {
+		await migrate(db);
+	} catch (error) {
+		// The next getDb opens a new one: this one's pool (or PGlite's lock on .cache/pglite) must not linger.
+		await db.destroy().catch(() => {});
+		throw error;
+	}
 	return db;
 }
 
