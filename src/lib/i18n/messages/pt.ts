@@ -428,6 +428,7 @@ const pt: Messages = {
 		saveNeedsAccount: 'Entre para salvar mapas em Minhas pessoas.',
 		/** The sign-in sheet's first line when a reading, or the text for AI, needs an account. */
 		readNeedsAccount: 'Entre para ler seu mapa. É grátis.',
+		readPlanNeedsAccount: 'Primeiro entre. As leituras de casal, do céu e do mapa védico fazem parte do plano mensal.',
 		textNeedsAccount: 'Entre para baixar o texto para IA. É grátis.',
 		/** Signed in, the account's list couldn't be read: in My people, and on a save that was refused for it. */
 		listFailed: 'Não foi possível carregar seus mapas. Confira a conexão e recarregue a página.',

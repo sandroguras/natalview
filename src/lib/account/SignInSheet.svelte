@@ -216,7 +216,7 @@
 		</div>
 		<div class="body">
 			{#if view.step === 'email'}
-				<p class="lede" id="signin-lede">{view.why === 'save' ? m.saveNeedsAccount : view.why === 'again' ? m.deleteAgain : view.why === 'read' ? m.readNeedsAccount : view.why === 'text' ? m.textNeedsAccount : m.lede}</p>
+				<p class="lede" id="signin-lede">{view.why === 'save' ? m.saveNeedsAccount : view.why === 'again' ? m.deleteAgain : view.why === 'read' ? m.readNeedsAccount : view.why === 'read_plan' ? m.readPlanNeedsAccount : view.why === 'text' ? m.textNeedsAccount : m.lede}</p>
 				<label class="label" for="signin-email">{m.email}</label>
 				<!-- A real email field: the phone offers the visitor's own address, which is the point here. -->
 				<input id="signin-email" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" enterkeyhint="send" bind:this={emailInput} bind:value={email} onkeydown={(e) => enter(e, sendCode)} aria-invalid={view.error === 'email'} aria-describedby={view.error && errorAt === 'field' ? 'signin-error' : undefined} />

@@ -433,6 +433,7 @@ const de: Messages = {
 		saveNeedsAccount: 'Melde dich an, um Horoskope in „Meine Leute“ zu speichern.',
 		/** The sign-in sheet's first line when a reading, or the text for AI, needs an account. */
 		readNeedsAccount: 'Melde dich an, um dein Horoskop zu lesen. Das ist kostenlos.',
+		readPlanNeedsAccount: 'Melde dich zuerst an. Deutungen für Paare, den Himmel und das vedische Horoskop gehören zum Monatsplan.',
 		textNeedsAccount: 'Melde dich an, um den Text für die KI herunterzuladen. Das ist kostenlos.',
 		/** Signed in, the account's list couldn't be read: in My people, and on a save that was refused for it. */
 		listFailed: 'Deine Horoskope konnten nicht geladen werden. Prüf die Verbindung und lade die Seite neu.',

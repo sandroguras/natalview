@@ -419,6 +419,7 @@ const tr: Messages = {
 		saveNeedsAccount: 'Haritaları Kişilerime kaydetmek için giriş yap.',
 		/** The sign-in sheet's first line when a reading, or the text for AI, needs an account. */
 		readNeedsAccount: 'Haritanı okumak için giriş yap. Ücretsiz.',
+		readPlanNeedsAccount: 'Önce giriş yap. Çift, gökyüzü ve Vedik harita yorumları aylık plana dahil.',
 		textNeedsAccount: 'Yapay zekâ metnini indirmek için giriş yap. Ücretsiz.',
 		/** Signed in, the account's list couldn't be read: in My people, and on a save that was refused for it. */
 		listFailed: 'Haritaların yüklenemedi. Bağlantını kontrol et ve sayfayı yenile.',

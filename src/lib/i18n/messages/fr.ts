@@ -448,6 +448,7 @@ const fr: Messages = {
 		saveNeedsAccount: 'Connectez-vous pour enregistrer des thèmes dans Mes proches.',
 		/** The sign-in sheet's first line when a reading, or the text for AI, needs an account. */
 		readNeedsAccount: 'Connectez-vous pour lire votre thème. C’est gratuit.',
+		readPlanNeedsAccount: 'Connectez-vous d’abord. Les lectures de couple, du ciel et du thème védique font partie de l’abonnement mensuel.',
 		textNeedsAccount: 'Connectez-vous pour télécharger le texte pour l’IA. C’est gratuit.',
 		/** Signed in, the account's list couldn't be read: in My people, and on a save that was refused for it. */
 		listFailed: 'Impossible de charger vos thèmes. Vérifiez la connexion et rechargez la page.',

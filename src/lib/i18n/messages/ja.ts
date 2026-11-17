@@ -416,6 +416,7 @@ const ja: Messages = {
 		saveNeedsAccount: '保存した人にチャートを追加するには、ログインしてください。',
 		/** The sign-in sheet's first line when a reading, or the text for AI, needs an account. */
 		readNeedsAccount: 'ログインすると、あなたのチャートの鑑定を読めます。無料です。',
+		readPlanNeedsAccount: 'まずログインしてください。ペア、空、ヴェーダ占星術のチャートの鑑定は月額プランに含まれます。',
 		textNeedsAccount: 'ログインすると、AI用のテキストをダウンロードできます。無料です。',
 		/** Signed in, the account's list couldn't be read: in My people, and on a save that was refused for it. */
 		listFailed: 'チャートを読み込めませんでした。接続を確認して、ページを再読み込みしてください。',

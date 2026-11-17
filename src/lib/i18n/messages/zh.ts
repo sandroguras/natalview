@@ -416,6 +416,7 @@ const zh: Messages = {
 		saveNeedsAccount: '登录后才能把星盘存到我的亲友。',
 		/** The sign-in sheet's first line when a reading, or the text for AI, needs an account. */
 		readNeedsAccount: '登录后即可阅读你的星盘解读，免费。',
+		readPlanNeedsAccount: '请先登录。合盘、星空和吠陀星盘的解读包含在月度方案中。',
 		textNeedsAccount: '登录后即可下载给 AI 用的文本，免费。',
 		/** Signed in, the account's list couldn't be read: in My people, and on a save that was refused for it. */
 		listFailed: '无法加载你的星盘。请检查网络连接并刷新页面。',

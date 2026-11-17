@@ -48,7 +48,7 @@ export interface ReadingAccess {
 	status: 'unknown' | 'out' | 'in';
 	plan: { active: boolean } | null;
 	planRead: Promise<void>;
-	openSignIn: (via: 'read', then: () => void, why: 'read', after: null) => void;
+	openSignIn: (via: 'read', then: () => void, why: 'read' | 'read_plan', after: null) => void;
 }
 
 /**
@@ -228,7 +228,8 @@ export class ReadingSession {
 					this.reopen?.();
 				});
 			},
-			'read',
+			// The sheet's first line: a single chart's reading needs an account; the others need the plan as well.
+			at.ctx.mode === 'single' ? 'read' : 'read_plan',
 			null
 		);
 	}

@@ -434,6 +434,7 @@ const ru: Messages = {
 		saveNeedsAccount: 'Войди, чтобы сохранять карты в «Мои люди».',
 		/** The sign-in sheet's first line when a reading, or the text for AI, needs an account. */
 		readNeedsAccount: 'Войди, чтобы прочитать свою карту. Это бесплатно.',
+		readPlanNeedsAccount: 'Сначала войди. Толкования пары, неба и ведической карты входят в месячный план.',
 		textNeedsAccount: 'Войди, чтобы скачать текст для ИИ. Это бесплатно.',
 		/** Signed in, the account's list couldn't be read: in My people, and on a save that was refused for it. */
 		listFailed: 'Не удалось загрузить твои карты. Проверь соединение и перезагрузи страницу.',

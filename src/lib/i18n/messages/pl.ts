@@ -432,6 +432,7 @@ const pl: Messages = {
 		saveNeedsAccount: 'Zaloguj się, aby zapisywać horoskopy w „Moi ludzie”.',
 		/** The sign-in sheet's first line when a reading, or the text for AI, needs an account. */
 		readNeedsAccount: 'Zaloguj się, aby przeczytać swój horoskop. To bezpłatne.',
+		readPlanNeedsAccount: 'Najpierw się zaloguj. Interpretacje pary, nieba i wedyjskiego horoskopu są w planie miesięcznym.',
 		textNeedsAccount: 'Zaloguj się, aby pobrać tekst dla AI. To bezpłatne.',
 		/** Signed in, the account's list couldn't be read: in My people, and on a save that was refused for it. */
 		listFailed: 'Nie udało się wczytać twoich horoskopów. Sprawdź połączenie i odśwież stronę.',

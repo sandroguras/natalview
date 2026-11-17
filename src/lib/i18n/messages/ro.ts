@@ -430,6 +430,7 @@ const ro: Messages = {
 		saveNeedsAccount: 'Conectează-te ca să salvezi hărți în Oamenii mei.',
 		/** The sign-in sheet's first line when a reading, or the text for AI, needs an account. */
 		readNeedsAccount: 'Conectează-te ca să-ți citești harta. Este gratuit.',
+		readPlanNeedsAccount: 'Mai întâi conectează-te. Interpretările pentru cuplu, cer și harta vedică fac parte din planul lunar.',
 		textNeedsAccount: 'Conectează-te ca să descarci textul pentru AI. Este gratuit.',
 		/** Signed in, the account's list couldn't be read: in My people, and on a save that was refused for it. */
 		listFailed: 'Nu ți-am putut încărca hărțile. Verifică conexiunea și reîncarcă pagina.',

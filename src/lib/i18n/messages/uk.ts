@@ -445,6 +445,7 @@ const uk: Messages = {
 		saveNeedsAccount: 'Увійди, щоб зберігати карти в «Мої люди».',
 		/** The sign-in sheet's first line when a reading, or the text for AI, needs an account. */
 		readNeedsAccount: 'Увійди, щоб прочитати свою карту. Це безкоштовно.',
+		readPlanNeedsAccount: 'Спочатку увійди. Тлумачення пари, неба й ведичної карти входять у місячний план.',
 		textNeedsAccount: 'Увійди, щоб завантажити текст для ШІ. Це безкоштовно.',
 		/** Signed in, the account's list couldn't be read: in My people, and on a save that was refused for it. */
 		listFailed: 'Не вдалося завантажити твої карти. Перевір з’єднання й перезавантаж сторінку.',

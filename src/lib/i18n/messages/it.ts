@@ -433,6 +433,7 @@ const it: Messages = {
 		saveNeedsAccount: 'Accedi per salvare i temi tra le mie persone.',
 		/** The sign-in sheet's first line when a reading, or the text for AI, needs an account. */
 		readNeedsAccount: 'Accedi per leggere il tuo tema. È gratis.',
+		readPlanNeedsAccount: 'Prima accedi. Le letture di coppia, del cielo e del tema vedico fanno parte del piano mensile.',
 		textNeedsAccount: 'Accedi per scaricare il testo per l’IA. È gratis.',
 		/** Signed in, the account's list couldn't be read: in My people, and on a save that was refused for it. */
 		listFailed: 'Impossibile caricare i tuoi temi. Controlla la connessione e ricarica la pagina.',

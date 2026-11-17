@@ -10,7 +10,7 @@ export type SignInError = 'email' | 'code' | 'expired' | 'unavailable' | 'networ
 /** Where a sign-in started, for analytics: the header's Sign in, Save to My people, or the People sheet, or the plan offer. */
 export type SignInVia = 'header' | 'save' | 'people' | 'plan' | 'read' | 'text';
 /** Why the sheet opened, for its first line. */
-export type SignInWhy = 'save' | 'again' | 'read' | 'text';
+export type SignInWhy = 'save' | 'again' | 'read' | 'read_plan' | 'text';
 
 /** Where a Google sign-in parks the page's `#` part (birth data, never sent to a server) and a pending save. */
 const RETURN_KEY = 'natal-signin-return';

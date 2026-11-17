@@ -430,6 +430,7 @@ const es: Messages = {
 		saveNeedsAccount: 'Entra para guardar cartas en Mi gente.',
 		/** The sign-in sheet's first line when a reading, or the text for AI, needs an account. */
 		readNeedsAccount: 'Entra para leer tu carta. Es gratis.',
+		readPlanNeedsAccount: 'Primero entra. Las lecturas de pareja, del cielo y de la carta védica forman parte del plan mensual.',
 		textNeedsAccount: 'Entra para descargar el texto para IA. Es gratis.',
 		/** Signed in, the account's list couldn't be read: in My people, and on a save that was refused for it. */
 		listFailed: 'No se pudieron cargar tus cartas. Revisa la conexión y recarga la página.',

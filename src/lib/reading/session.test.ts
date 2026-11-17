@@ -312,6 +312,18 @@ describe('the reading gate', () => {
 		expect(track).not.toHaveBeenCalledWith('reading_fail', expect.anything());
 	});
 
+	// The sheet's line says what these readings need: the plan, not only an account ("read your chart" is the single one).
+	it.each([
+		['pair', () => ({ mode: 'pair' as const, a: chart, b: other, cross: { aspects: [] } as never }), 'love'],
+		['vedic', () => ({ mode: 'vedic' as const, chart: buildVedicChart({ jdUT: julianDayUT(1992, 6, 3, 14.5), lat: 38.72, lon: -9.13, node: 'mean', day: null }) }), 'work'],
+		['sky', () => ({ mode: 'sky' as const, chart, day: 0, dateLabel: 'today', payload: () => ({ daysFromToday: 0, transits: [], contacts: [], coming: [] }) }), 'overall']
+	])('signed out, a %s reading opens the sign-in with the plan\'s line', (_mode, source, topic) => {
+		const { s, opened } = gated('out');
+		s.setSource(source(), 'en');
+		expect(s.start(topic as never, 'top')).toBe(false);
+		expect(opened).toEqual([{ via: 'read', why: 'read_plan', after: null }]);
+	});
+
 	it('a free account reading its own chart, or an account whose plan is not read yet, sends the request', () => {
 		const a = gated('in', { active: false });
 		a.s.start('love', 'top');

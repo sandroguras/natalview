@@ -437,6 +437,8 @@ const en = {
 		saveNeedsAccount: 'Sign in to save charts to My people.',
 		/** The sign-in sheet's first line when a reading, or the text for AI, needs an account. */
 		readNeedsAccount: 'Sign in to read your chart. It’s free.',
+		/** Signed out, before a pair, sky or Vedic reading: those need the plan too, not just an account. */
+		readPlanNeedsAccount: 'Sign in first. Pair, sky and Vedic readings come with the monthly plan.',
 		textNeedsAccount: 'Sign in to download the text for AI. It’s free.',
 		/** Signed in, the account's list couldn't be read: in My people, and on a save that was refused for it. */
 		listFailed: 'Couldn’t load your charts. Check the connection and reload.',
