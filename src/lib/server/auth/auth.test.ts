@@ -38,6 +38,8 @@ import { MailNotConfiguredError } from './mail';
 import { authOptions } from './options';
 
 const SECRET = 'a-test-secret-of-more-than-thirty-two-characters';
+/** A key for sealed data (32 bytes): outside dev, sign-in only starts with one. */
+const DATA_KEY = Buffer.alloc(32, 9).toString('base64');
 const EMAIL = 'a@example.com';
 
 type SendCode = (to: string, code: string) => Promise<void>;
@@ -227,6 +229,22 @@ describe('getAuth', () => {
 		await expect(getAuth()).rejects.toBeInstanceOf(AuthNotConfiguredError);
 	});
 
+	for (const [name, key] of [
+		['without PEOPLE_DATA_KEY', undefined],
+		['with a PEOPLE_DATA_KEY of 16 bytes', Buffer.alloc(16, 9).toString('base64')]
+	] as const) {
+		it(`outside dev ${name} throws a "not configured" error: no sign-in when saving can't work`, async () => {
+			state.env = { BETTER_AUTH_SECRET: SECRET, PEOPLE_DATA_KEY: key };
+			const { getAuth } = await freshAuthModule();
+			const { isNotConfigured } = await import('../notConfigured');
+			const error = await getAuth().then(
+				() => null,
+				(e: unknown) => e
+			);
+			expect(isNotConfigured(error)).toBe(true);
+		});
+	}
+
 	it('in dev without a secret it starts, and trusts the local dev server', async () => {
 		state.dev = true;
 		const { getAuth } = await freshAuthModule();
@@ -275,7 +293,7 @@ describe('getAuth', () => {
 
 	for (const [name, config] of Object.entries(CONFIGS)) {
 		it(`${name}: base URL and trusted origins`, async () => {
-			state.env = { BETTER_AUTH_SECRET: SECRET, ...config.env };
+			state.env = { BETTER_AUTH_SECRET: SECRET, PEOPLE_DATA_KEY: DATA_KEY, ...config.env };
 			const { getAuth } = await freshAuthModule();
 			const auth = await getAuth();
 			expect(auth.options.baseURL).toBe(config.baseURL);
@@ -286,17 +304,40 @@ describe('getAuth', () => {
 	}
 
 	it('BETTER_AUTH_URL wins as the base URL', async () => {
-		state.env = { BETTER_AUTH_SECRET: SECRET, ...VERCEL, VERCEL_ENV: 'production', BETTER_AUTH_URL: 'https://natalview.com' };
+		state.env = { BETTER_AUTH_SECRET: SECRET, PEOPLE_DATA_KEY: DATA_KEY, ...VERCEL, VERCEL_ENV: 'production', BETTER_AUTH_URL: 'https://natalview.com' };
 		const { getAuth } = await freshAuthModule();
 		expect((await getAuth()).options.baseURL).toBe('https://natalview.com');
-		state.env = { BETTER_AUTH_SECRET: SECRET, ...VERCEL, VERCEL_ENV: 'preview', BETTER_AUTH_URL: 'https://example.test' };
+		state.env = { BETTER_AUTH_SECRET: SECRET, PEOPLE_DATA_KEY: DATA_KEY, ...VERCEL, VERCEL_ENV: 'preview', BETTER_AUTH_URL: 'https://example.test' };
 		const fresh = await freshAuthModule();
 		expect((await fresh.getAuth()).options.baseURL).toBe('https://example.test');
 	});
 
 	it('a preview without a branch address uses the deployment address', async () => {
-		state.env = { BETTER_AUTH_SECRET: SECRET, VERCEL_ENV: 'preview', VERCEL_URL: VERCEL.VERCEL_URL };
+		state.env = { BETTER_AUTH_SECRET: SECRET, PEOPLE_DATA_KEY: DATA_KEY, VERCEL_ENV: 'preview', VERCEL_URL: VERCEL.VERCEL_URL };
 		const { getAuth } = await freshAuthModule();
 		expect((await getAuth()).options.baseURL).toBe(`https://${VERCEL.VERCEL_URL}`);
+	});
+
+	// Better Auth skips its origin check when it runs under a test runner, so the shipped production settings are
+	// used here with only that switched back on: what natalview.com really does with a cookie-carrying request.
+	it('production refuses a cookie-carrying POST from another site, and takes it from natalview.com', async () => {
+		state.env = { BETTER_AUTH_SECRET: SECRET, PEOPLE_DATA_KEY: DATA_KEY, ...VERCEL, VERCEL_ENV: 'production' };
+		const { getAuth } = await freshAuthModule();
+		const shipped = (await getAuth()).options;
+		const auth = betterAuth({ ...shipped, advanced: { ...shipped.advanced, disableOriginCheck: false }, logger: { disabled: true } });
+		const signOut = (origin: string) =>
+			auth.handler(
+				new Request('https://natalview.com/api/auth/sign-out', {
+					method: 'POST',
+					headers: { origin, cookie: '__Secure-better-auth.session_token=made-up.value', 'content-type': 'application/json' },
+					body: '{}'
+				})
+			);
+		for (const origin of ['https://evil.example', 'https://natalview.com.evil.example', 'http://natalview.com']) {
+			const refused = await signOut(origin);
+			expect(refused.status, origin).toBe(403);
+			expect(((await refused.json()) as { code?: string }).code, origin).toBe('INVALID_ORIGIN');
+		}
+		expect((await signOut('https://natalview.com')).status).toBe(200);
 	});
 });

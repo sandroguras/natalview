@@ -1,8 +1,10 @@
 import { dev } from '$app/environment';
 import { getRequestEvent } from '$app/server';
 import { env } from '$env/dynamic/private';
+import { dataKey } from '$lib/server/crypto/sealed';
 import { getDb } from '$lib/server/db/db';
 import { betterAuth } from 'better-auth';
+import { sql } from 'kysely';
 import { sveltekitCookies } from 'better-auth/svelte-kit';
 import { AuthNotConfiguredError } from '../notConfigured';
 import { requestLocale, sendCode } from './mail';
@@ -36,10 +38,29 @@ function trustedOrigins(): string[] {
 	return origins;
 }
 
+/**
+ * Mails the code, and on failure marks the request (locals.mailFailed) before rethrowing: Better Auth catches the
+ * error, logs it and answers success, so the hook reads the mark to answer 503 instead of "code sent".
+ */
+async function sendCodeForRequest(to: string, code: string): Promise<void> {
+	try {
+		await sendCode(to, code, requestLocale());
+	} catch (error) {
+		try {
+			getRequestEvent().locals.mailFailed = true;
+		} catch {
+			/* outside a request (a direct auth.api call): nobody to answer */
+		}
+		throw error;
+	}
+}
+
 async function create() {
 	// Checked before anything else: Better Auth would quietly fall back to a built-in secret.
 	const secret = env.BETTER_AUTH_SECRET || (dev ? DEV_SECRET : '');
 	if (!secret) throw new AuthNotConfiguredError();
+	// Signing in is only offered when saving can work: without the key every list read and write would fail.
+	dataKey();
 	const db = await getDb();
 	const google =
 		env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET
@@ -51,7 +72,7 @@ async function create() {
 		baseURL: baseURL(),
 		trustedOrigins: trustedOrigins(),
 		google,
-		sendCode: (to, code) => sendCode(to, code, requestLocale())
+		sendCode: sendCodeForRequest
 	});
 	// sveltekitCookies goes last: it copies cookies set by server-side calls onto the SvelteKit response.
 	return betterAuth({ ...options, plugins: [...options.plugins, sveltekitCookies(getRequestEvent)] });
@@ -68,4 +89,24 @@ export function getAuth(): Promise<Auth> {
 		throw error;
 	});
 	return pending;
+}
+
+/** How long a per-IP request count is kept after its last request. The longest count window is a minute. */
+export const RATE_LIMIT_KEEP_MS = 10 * 60 * 1000;
+
+/**
+ * Deletes what Better Auth leaves behind: codes past their expiry (with the address they were for) and per-IP
+ * counts older than RATE_LIMIT_KEEP_MS. Better Auth only replaces or deletes these when the same address or IP comes
+ * back, so this runs on every request for a code. Failures are ignored, and never logged with data.
+ */
+export async function pruneExpired(): Promise<void> {
+	try {
+		const db = await getDb();
+		await Promise.allSettled([
+			sql`delete from "verification" where "expiresAt" < now()`.execute(db),
+			sql`delete from "rateLimit" where "lastRequest" < ${Date.now() - RATE_LIMIT_KEEP_MS}`.execute(db)
+		]);
+	} catch {
+		/* the next request for a code tries again */
+	}
 }

@@ -26,7 +26,20 @@ export class MailNotConfiguredError extends Error {
 	}
 }
 
-/** True for any of the three: the account routes then answer 503 and the pages work signed out. */
+/** Thrown when saved people can't be sealed: no PEOPLE_DATA_KEY outside local development, or not 32 bytes. */
+export class DataKeyNotConfiguredError extends Error {
+	constructor(message: string) {
+		super(message);
+		this.name = 'DataKeyNotConfiguredError';
+	}
+}
+
+/** True for any of these: the account routes then answer 503 and the pages work signed out. */
 export function isNotConfigured(e: unknown): boolean {
-	return e instanceof DbNotConfiguredError || e instanceof AuthNotConfiguredError || e instanceof MailNotConfiguredError;
+	return (
+		e instanceof DbNotConfiguredError ||
+		e instanceof AuthNotConfiguredError ||
+		e instanceof MailNotConfiguredError ||
+		e instanceof DataKeyNotConfiguredError
+	);
 }
