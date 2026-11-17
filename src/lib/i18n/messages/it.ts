@@ -10,7 +10,8 @@ export const sameAsEnglish: string[] = [
 	'table.separatingShort',
 	'table.modes.cardinal',
 	'footer.source',
-	'vedic.d9', 'vedic.table.nakshatra', 'vedic.table.pada'
+	'vedic.d9', 'vedic.table.nakshatra', 'vedic.table.pada',
+	'account.email', 'account.privacy', 'footer.privacy'
 ];
 
 /** «a» before a word, «ad» before one starting with a: «fino ad agosto», «a marzo». */
@@ -43,7 +44,7 @@ const it: Messages = {
 		vedicFull: 'Tema vedico (Jyotish)'
 	},
 	header: {
-		tagline: 'Gratis. Senza registrazione. Open source.',
+		tagline: 'Tema gratis. Open source.',
 		themeToggle: 'Passa alla modalità chiara o scura',
 		light: 'Chiaro',
 		dark: 'Scuro',
@@ -93,7 +94,7 @@ const it: Messages = {
 		meanNode: 'Nodo medio',
 		trueNode: 'Nodo vero',
 		cast: 'Calcola il mio tema',
-		privacy: 'Calcolato nel tuo browser. Nulla viene salvato su un server.'
+		privacy: 'Calcolato nel tuo browser. Viene salvato solo se accedi e lo salvi.'
 	},
 	place: {
 		label: 'Luogo di nascita',
@@ -249,7 +250,8 @@ const it: Messages = {
 		source: 'Open source (AGPL-3.0)',
 		engine: 'Calcolato con Swiss Ephemeris',
 		places: 'Luoghi: GeoNames (CC BY 4.0)',
-		purpose: 'Per svago e riflessione personale'
+		purpose: 'Per svago e riflessione personale',
+		privacy: 'Privacy'
 	},
 	ai: {
 		intro: [
@@ -292,7 +294,7 @@ const it: Messages = {
 		secondTitle: 'Seconda persona',
 		next: 'Avanti: seconda persona',
 		edit: 'Modifica',
-		secondLocal: 'Il suo tema viene calcolato nel tuo browser. Nulla viene salvato su un server.',
+		secondLocal: 'Il suo tema viene calcolato nel tuo browser. Viene salvato solo se accedi e lo salvi.',
 		sameSettings: (s: string) => `Stesse impostazioni del primo tema: ${s}`,
 		show: 'Mostra la compatibilità',
 		cancel: 'Annulla',
@@ -362,7 +364,7 @@ const it: Messages = {
 		thisIsMe: 'Sono io',
 		notMe: 'Non sono io',
 		meTag: 'io',
-		local: 'Salvato solo in questo browser. Nulla va su un server.',
+		local: 'Salvato nel tuo account, cifrato.',
 		cancel: 'Annulla',
 		saveButton: 'Salva',
 		savedAs: (name: string) => `Salvato come ${name}`,
@@ -374,12 +376,58 @@ const it: Messages = {
 		forget: 'Dimentica',
 		forgetAsk: (name: string) => `Dimenticare ${name}?`,
 		forgetAll: 'Dimentica tutti',
-		forgetAllAsk: 'Dimenticare tutte le persone salvate in questo browser?',
-		storage: 'Salvate solo in questo browser, su questo dispositivo. Cancellando i dati del sito dal browser si cancellano anche loro.',
-		failed: 'Questo browser non ha permesso il salvataggio. Le finestre private spesso lo bloccano.',
+		forgetAllAsk: 'Dimenticare tutte le mie persone?',
+		storage: 'Salvate nel tuo account, cifrate, su ogni dispositivo in cui accedi.',
+		failed: 'Impossibile salvare. Controlla la connessione e riprova.',
 		orSomeoneNew: 'o una persona nuova',
 		newChart: 'Nuovo tema',
 		timeUnknown: 'ora sconosciuta'
+	},
+	/** The free account: the sign-in sheet (an emailed code, or Google), the header's Sign in, and the account in My people. */
+	account: {
+		/** The header button and the People sheet's button. */
+		signIn: 'Accedi',
+		title: 'Accedi a NatalView',
+		lede: 'I tuoi temi su ogni dispositivo. Gratis, senza password.',
+		email: 'Email',
+		sendCode: 'Mandami un codice',
+		/** Between the email button and Google. */
+		or: 'oppure',
+		google: 'Continua con Google',
+		codeTitle: 'Controlla la tua email',
+		codeSent: (email: string) => `Abbiamo inviato un codice di 6 cifre a ${email}.`,
+		code: 'Codice',
+		/** The button under the code field. */
+		verify: 'Accedi',
+		resend: 'Invia un nuovo codice',
+		resendIn: (s: number) => `Nuovo codice tra ${s} s`,
+		otherEmail: 'Usa un’altra email',
+		errors: {
+			email: 'Non sembra un indirizzo email.',
+			code: 'Il codice non corrisponde. Riprova.',
+			expired: 'Il codice è scaduto. Chiedine uno nuovo.',
+			unavailable: 'L’accesso via email non è disponibile in questo momento.',
+			network: 'Nessuna connessione. Riprova.',
+			'too-many': 'Troppi tentativi. Aspetta un minuto e chiedi un nuovo codice.'
+		},
+		/** Under the sign-in buttons, before the Privacy link. */
+		fine: 'Prima volta qui? Gli stessi passaggi creano il tuo account gratuito. I tuoi temi sono salvati cifrati.',
+		privacy: 'Privacy',
+		signedInAs: (email: string) => `Accesso effettuato come ${email}`,
+		signOut: 'Esci',
+		/** Over the list in My people, signed out with people saved in this browser. */
+		keepBanner: 'Accedi per avere questi temi su ogni dispositivo.',
+		deleteAccount: 'Elimina account',
+		deleteAsk: 'Eliminare il tuo account e tutti i temi salvati? Non si può annullare.',
+		deleteConfirm: 'Elimina',
+		/** The sign-in sheet's first line when deleting needs a fresh sign-in. */
+		deleteAgain: 'Per sicurezza, accedi di nuovo, poi elimina l’account.',
+		/** The sign-in sheet's first line when it opened from "Save to My people". */
+		saveNeedsAccount: 'Accedi per salvare i temi tra le mie persone.',
+		/** Signed in, the account's list couldn't be read: in My people, and on a save that was refused for it. */
+		listFailed: 'Impossibile caricare i tuoi temi. Controlla la connessione e ricarica la pagina.',
+		signOutFailed: 'Impossibile uscire. Controlla la connessione e riprova.',
+		empty: 'Non hai ancora salvato nessuno. Crea un tema e salvalo qui.'
 	},
 	/** The Vedic (Jyotish) chart page at /vedic. */
 	vedic: {
@@ -522,7 +570,7 @@ const it: Messages = {
 				facts: [
 					{ value: '5', label: 'tipi di aspetto tra i temi' },
 					{ value: '3', label: 'argomenti della lettura: amore, amicizia, lavoro' },
-					{ value: '0', label: 'dati su di voi conservati su un server' }
+					{ value: '0', label: 'dati di nascita inviati all’IA' }
 				]
 			},
 			vedic: {
@@ -543,19 +591,19 @@ const it: Messages = {
 			{ q: 'Serve l’ora di nascita esatta?', a: 'Per l’Ascendente e le case, sì: l’Ascendente cambia circa ogni due ore. Senza l’ora vedi comunque ogni pianeta nel suo segno: basta spuntare «Non conosco l’ora di nascita».' },
 			{ q: 'Quale zodiaco e quale sistema di case usa?', a: 'Lo zodiaco tropicale e le case Placidus, come nella maggior parte dell’astrologia occidentale. In Impostazioni puoi passare allo zodiaco siderale o a un altro sistema di case, come Segni interi, Koch o Uguali.' },
 			{ q: 'Quanto è preciso il tema?', a: 'Le posizioni vengono dalla Swiss Ephemeris, gli stessi dati usati dai software di astrologia professionali, per il minuto e il luogo esatti della tua nascita, con il fuso orario e l’ora legale di quella data.' },
-			{ q: 'I miei dati di nascita vengono salvati?', a: 'No. Il tuo tema viene calcolato nel tuo browser, e data, ora e luogo di nascita e nome non escono mai da lì. Una lettura invia solo il tema calcolato, e non viene conservato nulla.' }
+			{ q: 'I miei dati di nascita vengono salvati?', a: 'Solo se li salvi tra le mie persone: allora vengono conservati cifrati nel tuo account. Altrimenti il tuo tema viene calcolato nel tuo browser, e data, ora e luogo di nascita e nome non escono mai da lì. Una lettura invia solo il tema calcolato, e non viene conservato nulla.' }
 		],
 		pair: [
 			{ q: 'Come funziona qui la compatibilità?', a: 'I due temi natali vengono calcolati e messi fianco a fianco. Gli aspetti tra i pianeti di una persona e quelli dell’altra mostrano dove tutto scorre con facilità e dove c’è attrito, come si legge la sinastria in astrologia.' },
 			{ q: 'Serve l’ora di nascita esatta di entrambe le persone?', a: 'Aiuta, ma non è obbligatoria. Senza l’ora, per quella persona si omettono l’Ascendente e le case, mentre i pianeti si confrontano comunque.' },
 			{ q: 'È gratis?', a: 'Sì. I due temi, la tabella degli aspetti tra di essi e la lettura su questa pagina sono gratuiti, senza registrazione.' },
-			{ q: 'Viene salvato qualcosa?', a: 'No. I due temi vengono calcolati nel tuo browser, e nulla di nessuna delle due persone viene salvato su un server. Una lettura invia solo i temi calcolati, e non viene conservato nulla.' }
+			{ q: 'Viene salvato qualcosa?', a: 'Solo ciò che salvi tra le mie persone, cifrato nel tuo account. Altrimenti i due temi vengono calcolati nel tuo browser, e nulla di nessuna delle due persone viene salvato su un server. Una lettura invia solo i temi calcolati, e non viene conservato nulla.' }
 		],
 		vedic: [
 			{ q: 'Quale dei due è giusto?', a: 'Entrambi, per ciò che misurano. Lo zodiaco occidentale segue le stagioni, quello vedico segue le stelle. L’astrologia occidentale legge il primo, la Jyotish da sempre legge il secondo.' },
 			{ q: 'Serve l’ora di nascita?', a: 'Per l’Ascendente sì: cambia circa ogni due ore. Al Sole non serve, e alla Luna solo di rado, nel giorno in cui cambia segno. Senza l’ora, le case si contano dal segno della Luna (Chandra lagna).' },
 			{ q: 'Perché il mio Sole si sposta ma il mio Ascendente no?', a: 'Ogni punto si sposta solo se si trova nei primi 24° del suo segno occidentale. I tuoi punti sono a gradi diversi, quindi possono finire in modo diverso.' },
-			{ q: 'Viene salvato qualcosa?', a: 'No. Il tuo tema viene calcolato nel tuo browser e i tuoi dati di nascita non escono mai da lì. Una lettura invia solo il tema calcolato, e non viene conservato nulla.' },
+			{ q: 'Viene salvato qualcosa?', a: 'Solo ciò che salvi tra le mie persone, cifrato nel tuo account. Altrimenti il tuo tema viene calcolato nel tuo browser e i tuoi dati di nascita non escono mai da lì. Una lettura invia solo il tema calcolato, e non viene conservato nulla.' },
 			{ q: 'Quale ayanamsa e quali case usa?', a: 'L’ayanamsa Lahiri, la più usata in India, e le case a segni interi, come nella Jyotish classica.' },
 			{ q: 'Cosa sono i periodi (dasha)?', a: 'Il sistema dei dasha Vimshottari divide la vita in periodi, ciascuno governato da un pianeta. La pagina mostra il periodo in cui ti trovi ora, il suo sottoperiodo e quando finisce quel sottoperiodo.' }
 		]

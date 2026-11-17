@@ -1,7 +1,9 @@
 import type { Messages } from '../index';
 
 /** Key paths that are rightly identical to English in this language (e.g. a planet name). */
-export const sameAsEnglish: string[] = ['pair.numbered'];
+export const sameAsEnglish: string[] = [
+	'pair.numbered',
+];
 
 const zh: Messages = {
 	head: {
@@ -27,7 +29,7 @@ const zh: Messages = {
 		vedicFull: '吠陀星盘（印度占星）'
 	},
 	header: {
-		tagline: '免费。无需注册。开源。',
+		tagline: '免费星盘。开源。',
 		themeToggle: '切换浅色或深色模式',
 		light: '浅色',
 		dark: '深色',
@@ -77,7 +79,7 @@ const zh: Messages = {
 		meanNode: '平均交点',
 		trueNode: '真实交点',
 		cast: '排出我的星盘',
-		privacy: '在你的浏览器中计算，服务器不保存任何数据。'
+		privacy: '在你的浏览器中计算。只有登录并保存后才会保留。'
 	},
 	place: {
 		label: '出生地',
@@ -231,7 +233,8 @@ const zh: Messages = {
 		source: '开源（AGPL-3.0）',
 		engine: '由 Swiss Ephemeris 计算',
 		places: '地点数据：GeoNames（CC BY 4.0）',
-		purpose: '仅供娱乐与自我探索'
+		purpose: '仅供娱乐与自我探索',
+		privacy: '隐私'
 	},
 	ai: {
 		intro: [
@@ -274,7 +277,7 @@ const zh: Messages = {
 		secondTitle: '第二个人',
 		next: '下一步：第二个人',
 		edit: '修改',
-		secondLocal: '对方的星盘在你的浏览器里计算，服务器不保存任何数据。',
+		secondLocal: '对方的星盘在你的浏览器里计算。只有登录并保存后才会保留。',
 		sameSettings: (s: string) => `与第一张星盘设置相同：${s}`,
 		show: '查看合盘',
 		cancel: '取消',
@@ -344,7 +347,7 @@ const zh: Messages = {
 		thisIsMe: '这是我',
 		notMe: '不是我',
 		meTag: '我',
-		local: '只保存在这个浏览器里，不会发送到服务器。',
+		local: '加密保存在你的账户里。',
 		cancel: '取消',
 		saveButton: '保存',
 		savedAs: (name: string) => `已保存为“${name}”`,
@@ -356,12 +359,58 @@ const zh: Messages = {
 		forget: '删除',
 		forgetAsk: (name: string) => `删除“${name}”？`,
 		forgetAll: '全部删除',
-		forgetAllAsk: '删除这个浏览器里保存的所有人？',
-		storage: '只保存在这台设备的这个浏览器里。清除浏览器的网站数据也会把它们删掉。',
-		failed: '这个浏览器不允许保存。无痕窗口常常会阻止保存。',
+		forgetAllAsk: '删除我的亲友里的所有人？',
+		storage: '加密保存在你的账户里，在你登录的每台设备上都能看到。',
+		failed: '保存失败。请检查网络连接后再试。',
 		orSomeoneNew: '或添加新的人',
 		newChart: '新建星盘',
 		timeUnknown: '时间未知'
+	},
+	/** The free account: the sign-in sheet (an emailed code, or Google), the header's Sign in, and the account in My people. */
+	account: {
+		/** The header button and the People sheet's button. */
+		signIn: '登录',
+		title: '登录 NatalView',
+		lede: '在你的所有设备上保存星盘。免费，无需密码。',
+		email: '邮箱',
+		sendCode: '发送验证码到邮箱',
+		/** Between the email button and Google. */
+		or: '或',
+		google: '使用 Google 继续',
+		codeTitle: '查看你的邮箱',
+		codeSent: (email: string) => `我们已向 ${email} 发送了 6 位验证码。`,
+		code: '验证码',
+		/** The button under the code field. */
+		verify: '登录',
+		resend: '重新发送验证码',
+		resendIn: (s: number) => `${s} 秒后可重新发送`,
+		otherEmail: '换一个邮箱',
+		errors: {
+			email: '这看起来不像邮箱地址。',
+			code: '验证码不正确，请再试一次。',
+			expired: '验证码已过期，请重新发送。',
+			unavailable: '邮箱登录暂时不可用。',
+			network: '没有网络连接，请再试一次。',
+			'too-many': '尝试次数太多。请等一分钟，再发送新的验证码。'
+		},
+		/** Under the sign-in buttons, before the Privacy link. */
+		fine: '第一次来？同样的步骤会为你创建免费账户。你的星盘会加密保存。',
+		privacy: '隐私',
+		signedInAs: (email: string) => `已登录：${email}`,
+		signOut: '退出登录',
+		/** Over the list in My people, signed out with people saved in this browser. */
+		keepBanner: '登录后，这些星盘在你的所有设备上都能看到。',
+		deleteAccount: '删除账户',
+		deleteAsk: '删除你的账户和所有保存的星盘？此操作无法撤销。',
+		deleteConfirm: '删除',
+		/** The sign-in sheet's first line when deleting needs a fresh sign-in. */
+		deleteAgain: '为了安全，请重新登录后再删除账户。',
+		/** The sign-in sheet's first line when it opened from "Save to My people". */
+		saveNeedsAccount: '登录后才能把星盘存到我的亲友。',
+		/** Signed in, the account's list couldn't be read: in My people, and on a save that was refused for it. */
+		listFailed: '无法加载你的星盘。请检查网络连接并刷新页面。',
+		signOutFailed: '退出登录失败。请检查网络连接后再试。',
+		empty: '还没有保存任何人。生成一张星盘，保存到这里吧。'
 	},
 	/** The Vedic (Jyotish) chart page at /vedic. */
 	vedic: {
@@ -504,7 +553,7 @@ const zh: Messages = {
 				facts: [
 					{ value: '5', label: '种星盘之间的相位' },
 					{ value: '3', label: '个解读方向：爱情、友谊、合作' },
-					{ value: '0', label: '条关于你们的信息存在服务器上' }
+					{ value: '0', label: '条出生信息发送给 AI' }
 				]
 			},
 			vedic: {
@@ -525,19 +574,19 @@ const zh: Messages = {
 			{ q: '我需要准确的出生时间吗？', a: '要看上升星座和宫位，就需要：上升星座大约每两小时就会换一次。没有出生时间，你仍然能看到每颗行星所在的星座，只需勾选“我不知道出生时间”。' },
 			{ q: '使用哪种黄道和宫位制？', a: '回归黄道和普拉西度制，与大多数西方占星师相同。在“设置”中，你可以改用恒星黄道，或换成其他宫位制，例如整宫制、科赫制或等宫制。' },
 			{ q: '星盘有多准确？', a: '行星位置来自 Swiss Ephemeris，也就是专业占星软件所用的同一套数据，按你出生的精确分钟和地点计算，并考虑当天的时区和夏令时。' },
-			{ q: '我的出生信息会被保存吗？', a: '不会。你的星盘在你的浏览器中计算，你的出生日期、时间、地点和名字都不会离开浏览器。获取解读时只发送计算好的星盘，而且不会保留任何内容。' }
+			{ q: '我的出生信息会被保存吗？', a: '只有当你把它们存到我的亲友时才会：那时会加密保存在你的账户里。否则，你的星盘在你的浏览器中计算，你的出生日期、时间、地点和名字都不会离开浏览器。获取解读时只发送计算好的星盘，而且不会保留任何内容。' }
 		],
 		pair: [
 			{ q: '这里的合盘是怎么做的？', a: '两张本命星盘分别计算后并排放在一起。一个人的行星与另一个人的行星之间的相位，显示出你们在哪里相处顺畅、在哪里容易摩擦，这正是占星师解读合盘的方式。' },
 			{ q: '我们两个人都需要准确的出生时间吗？', a: '有会更好，但不是必需的。没有出生时间时，这个人的上升星座和宫位会被省略，行星仍然可以比较。' },
 			{ q: '免费吗？', a: '是的。两张星盘、它们之间的相位表和本页的解读都是免费的，无需注册。' },
-			{ q: '会保存任何信息吗？', a: '不会。两张星盘都在你的浏览器中计算，任何一方的信息都不会保存在服务器上。获取解读时只发送计算好的星盘，而且不会保留任何内容。' }
+			{ q: '会保存任何信息吗？', a: '只保存你存到我的亲友里的内容，加密保存在你的账户里。否则，两张星盘都在你的浏览器中计算，任何一方的信息都不会保存在服务器上。获取解读时只发送计算好的星盘，而且不会保留任何内容。' }
 		],
 		vedic: [
 			{ q: '哪一个才是对的？', a: '两个都对，各自衡量的东西不同。西方黄道跟随季节，吠陀黄道跟随恒星。西方占星解读前者，印度占星一直解读后者。' },
 			{ q: '我需要出生时间吗？', a: '要看上升星座，就需要：它大约每两小时就会换一次。太阳不需要出生时间，月亮也很少需要，只有在它换星座的那一天才需要。没有出生时间，宫位会从月亮所在的星座起算（Chandra lagna）。' },
 			{ q: '为什么我的太阳换了星座，上升却没有？', a: '每个点只有位于它所在西方星座的前 24° 时才会移动。你的各个点所在度数不同，所以结果也可能不同。' },
-			{ q: '会保存任何信息吗？', a: '不会。你的星盘在你的浏览器中计算，你的出生信息不会离开浏览器。获取解读时只发送计算好的星盘，而且不会保留任何内容。' },
+			{ q: '会保存任何信息吗？', a: '只保存你存到我的亲友里的内容，加密保存在你的账户里。否则，你的星盘在你的浏览器中计算，你的出生信息不会离开浏览器。获取解读时只发送计算好的星盘，而且不会保留任何内容。' },
 			{ q: '使用哪种岁差和宫位制？', a: '使用 Lahiri 岁差（Ayanamsa），这是印度最常用的一种；宫位采用整宫制，与古典印度占星相同。' },
 			{ q: '什么是大运（Dasha）？', a: 'Vimshottari 大运体系把人的一生分成若干时期，每个时期由一颗行星主管。页面会显示你当前所处的大运、其中的小运，以及这个小运何时结束。' }
 		]

@@ -1,5 +1,6 @@
 <script lang="ts">
-	import { flushSync } from 'svelte';
+	import { flushSync, tick, untrack } from 'svelte';
+	import { account } from '$lib/account/store.svelte';
 	import { track } from '$lib/analytics';
 	import type { Chart } from '$lib/astro/types';
 	import type { BirthFormValue } from '$lib/form/types';
@@ -9,28 +10,78 @@
 
 	/**
 	 * "Save to My people" under Download and Share. It opens in place for a name and "This is me", then reads
-	 * "Saved as Anna · Rename". Only in this browser: the list is in localStorage and never sent anywhere.
+	 * "Saved as Anna · Rename". Saving needs the free account: signed out, the sign-in sheet comes first and the name
+	 * form opens after it, for this same chart.
 	 */
 	let { chart, form }: { chart: Chart; form: BirthFormValue } = $props();
 	const m = $derived(i18n.m.people);
+	const a = $derived(i18n.m.account);
 	const saved = $derived(people.find(form));
 	let open = $state(false);
 	let name = $state('');
 	let me = $state(false);
 	let input = $state<HTMLInputElement | null>(null);
 	let box = $state<HTMLElement | null>(null);
-	/** The browser refused this save (blocked storage, a private window). */
+	/** This save was refused: by the browser (blocked storage, a private window), or for an account list never read. */
 	let failed = $state(false);
+	/** Save was tapped before the session or the account's list was read: the form opens once they are. */
+	let waiting = $state(false);
+	/** Signed in, the account's list couldn't be read: nothing can be saved, and the line under Save says why. */
+	let refused = $state(false);
 	const id = $props.id();
 
-	function start() {
+	/** The form's first values, from the list as it is now (the account's, once signed in). */
+	function fill() {
 		name = saved?.name ?? (people.list.length === 0 ? m.defaultMe : '');
 		me = saved?.me ?? people.list.length === 0;
 		failed = false;
+	}
+	function start() {
+		fill();
 		// Drawn and focused inside the tap itself: iOS opens the keyboard only for a focus the tap made.
 		flushSync(() => (open = true));
 		focusField(input);
 	}
+	/**
+	 * Signed in: the form, once the account's list is here. Its names decide the suggested name and "This is me",
+	 * and whether this chart is saved already; opened before it, the form suggested "Me" for anyone.
+	 */
+	function openForm() {
+		refused = false;
+		if (people.loaded) start();
+		else if (people.listFailed) refused = true;
+		else waiting = true;
+	}
+	/** "Save to My people": signed in, the form; signed out, sign in first (the form follows a good code). */
+	function onSave() {
+		refused = false;
+		if (account.status === 'out') account.openSignIn('save', openForm);
+		else if (account.status === 'in') openForm();
+		// Tapped before the session was read (the page's first moment): decided once it is.
+		else waiting = true;
+	}
+	// A save waiting: tapped before the session or the list was read, or back from Google with one. The form opens
+	// for the chart on screen once the account's list is here. No tap made this, so on a phone the field waits for one
+	// to bring up the keyboard; and flushSync can't run inside an effect, so the focus waits for the form to be drawn.
+	$effect(() => {
+		if (!waiting && !account.resumeSave) return;
+		if (waiting && account.status === 'out') {
+			waiting = false;
+			untrack(() => account.openSignIn('save', openForm));
+		} else if (people.listFailed) {
+			// The store has dropped a save from Google already; a tap gets the reason.
+			refused = waiting;
+			waiting = false;
+		} else if (people.loaded) {
+			waiting = false;
+			account.resumeSave = false;
+			untrack(() => {
+				fill();
+				open = true;
+			});
+			void tick().then(() => focusField(input));
+		}
+	});
 	/** Closed again: focus goes to what took the field's place (Rename, or the Save button), not to the page. */
 	function close() {
 		flushSync(() => (open = false));
@@ -68,7 +119,7 @@
 		<input id="{id}-label" type="text" bind:this={input} bind:value={name} onkeydown={key} maxlength="40" autocomplete="off" autocapitalize="words" spellcheck="false" data-1p-ignore data-lpignore="true" data-form-type="other" enterkeyhint="done" />
 		<label class="check"><input type="checkbox" bind:checked={me} /> {m.thisIsMe}</label>
 		<p class="local">{m.local}</p>
-		{#if failed}<p class="failed" role="alert">{m.failed}</p>{/if}
+		{#if failed}<p class="failed" role="alert">{people.listFailed ? a.listFailed : m.failed}</p>{/if}
 		<div class="two">
 			<button type="button" class="ghost" onclick={close}>{m.cancel}</button>
 			<button type="button" class="solid" onclick={save}>{m.saveButton}</button>
@@ -80,16 +131,18 @@
 		<button type="button" onclick={start}>{m.rename}</button>
 	</p>
 {:else}
-	<button type="button" class="save" onclick={start}>
+	<button type="button" class="save" aria-busy={waiting} onclick={onSave}>
 		<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5h10v15l-5-3.6-5 3.6z" /></svg>
 		{m.save}
 	</button>
+	{#if refused}<p class="failed" role="alert">{a.listFailed}</p>{/if}
 {/if}
 </div>
 
 <style>
 	.save { width: 100%; margin-top: 0.75rem; padding: 0.75rem; display: flex; align-items: center; justify-content: center; gap: 0.5rem; background: transparent; border: 1px solid var(--line); color: var(--ink); }
 	.save:hover { border-color: var(--metal); }
+	.save[aria-busy='true'] { opacity: 0.65; cursor: progress; }
 	.save svg { width: 1.125rem; height: 1.125rem; fill: none; stroke: var(--metal); stroke-width: 1.5; stroke-linejoin: round; }
 	.ask { margin-top: 0.75rem; padding: 0.875rem; border: 1px solid var(--metal); border-radius: 0.375rem; background: color-mix(in srgb, var(--bg) 50%, transparent); }
 	.label { display: block; font: 600 0.6875rem var(--sans); letter-spacing: 0.1em; text-transform: uppercase; color: var(--dim); margin-bottom: 0.25rem; }

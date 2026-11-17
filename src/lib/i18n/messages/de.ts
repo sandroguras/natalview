@@ -9,7 +9,8 @@ export const sameAsEnglish: string[] = [
 	'table.applyingShort', 'table.separatingShort', 'table.modes.fixed',
 	// Only the fallback for an unknown sign name ("Sonne in X") equals English; real signs get "im Widder" etc.
 	'table.inSign',
-	'vedic.d9', 'vedic.table.graha', 'vedic.table.nakshatra'
+	'vedic.d9', 'vedic.table.graha', 'vedic.table.nakshatra',
+	'account.code'
 ];
 
 /** Sign name (nominative) → "in" + dative, as German astrologers write it: "im Widder", "in den Zwillingen". */
@@ -44,7 +45,7 @@ const de: Messages = {
 		vedicFull: 'Vedisches Horoskop (Jyotish)'
 	},
 	header: {
-		tagline: 'Kostenlos. Ohne Anmeldung. Open Source.',
+		tagline: 'Kostenloses Horoskop. Open Source.',
 		themeToggle: 'Zwischen hellem und dunklem Modus wechseln',
 		light: 'Hell',
 		dark: 'Dunkel',
@@ -94,7 +95,7 @@ const de: Messages = {
 		meanNode: 'Mittlerer Knoten',
 		trueNode: 'Wahrer Knoten',
 		cast: 'Horoskop berechnen',
-		privacy: 'Wird in deinem Browser berechnet. Nichts wird auf einem Server gespeichert.'
+		privacy: 'Wird in deinem Browser berechnet. Nur gespeichert, wenn du dich anmeldest und es speicherst.'
 	},
 	place: {
 		label: 'Geburtsort',
@@ -249,7 +250,8 @@ const de: Messages = {
 		source: 'Open Source (AGPL-3.0)',
 		engine: 'Berechnet mit Swiss Ephemeris',
 		places: 'Orte: GeoNames (CC BY 4.0)',
-		purpose: 'Zur Unterhaltung und Selbstreflexion'
+		purpose: 'Zur Unterhaltung und Selbstreflexion',
+		privacy: 'Datenschutz'
 	},
 	ai: {
 		intro: [
@@ -292,7 +294,7 @@ const de: Messages = {
 		secondTitle: 'Zweite Person',
 		next: 'Weiter: zweite Person',
 		edit: 'Ändern',
-		secondLocal: 'Das Horoskop der zweiten Person wird in deinem Browser berechnet. Nichts wird auf einem Server gespeichert.',
+		secondLocal: 'Das Horoskop der zweiten Person wird in deinem Browser berechnet. Nur gespeichert, wenn du dich anmeldest und es speicherst.',
 		sameSettings: (s: string) => `Dieselben Einstellungen wie beim ersten Horoskop: ${s}`,
 		show: 'Kompatibilität anzeigen',
 		cancel: 'Abbrechen',
@@ -362,7 +364,7 @@ const de: Messages = {
 		thisIsMe: 'Das bin ich',
 		notMe: 'Nicht ich',
 		meTag: 'ich',
-		local: 'Nur in diesem Browser gespeichert. Nichts geht an einen Server.',
+		local: 'In deinem Konto gespeichert, verschlüsselt.',
 		cancel: 'Abbrechen',
 		saveButton: 'Speichern',
 		savedAs: (name: string) => `Als ${name} gespeichert`,
@@ -374,12 +376,58 @@ const de: Messages = {
 		forget: 'Vergessen',
 		forgetAsk: (name: string) => `${name} vergessen?`,
 		forgetAll: 'Alle vergessen',
-		forgetAllAsk: 'Alle in diesem Browser gespeicherten Personen vergessen?',
-		storage: 'Nur in diesem Browser auf diesem Gerät gespeichert. Wenn du die Websitedaten des Browsers löschst, sind sie auch weg.',
-		failed: 'Dieser Browser hat das Speichern nicht erlaubt. Private Fenster blockieren das oft.',
+		forgetAllAsk: 'Alle in „Meine Leute“ vergessen?',
+		storage: 'In deinem Konto gespeichert, verschlüsselt, auf jedem Gerät, auf dem du dich anmeldest.',
+		failed: 'Speichern hat nicht geklappt. Prüf die Verbindung und versuch es noch einmal.',
 		orSomeoneNew: 'oder jemand Neues',
 		newChart: 'Neues Horoskop',
 		timeUnknown: 'Zeit unbekannt'
+	},
+	/** The free account: the sign-in sheet (an emailed code, or Google), the header's Sign in, and the account in My people. */
+	account: {
+		/** The header button and the People sheet's button. */
+		signIn: 'Anmelden',
+		title: 'Bei NatalView anmelden',
+		lede: 'Deine Horoskope auf jedem Gerät. Kostenlos, ohne Passwort.',
+		email: 'E-Mail',
+		sendCode: 'Schick mir einen Code',
+		/** Between the email button and Google. */
+		or: 'oder',
+		google: 'Weiter mit Google',
+		codeTitle: 'Schau in dein Postfach',
+		codeSent: (email: string) => `Wir haben einen 6-stelligen Code an ${email} geschickt.`,
+		code: 'Code',
+		/** The button under the code field. */
+		verify: 'Anmelden',
+		resend: 'Neuen Code senden',
+		resendIn: (s: number) => `Neuer Code in ${s} s`,
+		otherEmail: 'Andere E-Mail-Adresse verwenden',
+		errors: {
+			email: 'Das sieht nicht nach einer E-Mail-Adresse aus.',
+			code: 'Der Code stimmt nicht. Versuch es noch einmal.',
+			expired: 'Der Code ist abgelaufen. Fordere einen neuen an.',
+			unavailable: 'Die Anmeldung per E-Mail geht gerade nicht.',
+			network: 'Keine Verbindung. Versuch es noch einmal.',
+			'too-many': 'Zu viele Versuche. Warte eine Minute und fordere einen neuen Code an.'
+		},
+		/** Under the sign-in buttons, before the Privacy link. */
+		fine: 'Neu hier? Mit denselben Schritten legst du dein kostenloses Konto an. Deine Horoskope werden verschlüsselt gespeichert.',
+		privacy: 'Datenschutz',
+		signedInAs: (email: string) => `Angemeldet als ${email}`,
+		signOut: 'Abmelden',
+		/** Over the list in My people, signed out with people saved in this browser. */
+		keepBanner: 'Melde dich an, um diese Horoskope auf jedem Gerät zu haben.',
+		deleteAccount: 'Konto löschen',
+		deleteAsk: 'Dein Konto und alle gespeicherten Horoskope löschen? Das lässt sich nicht rückgängig machen.',
+		deleteConfirm: 'Löschen',
+		/** The sign-in sheet's first line when deleting needs a fresh sign-in. */
+		deleteAgain: 'Melde dich zur Sicherheit noch einmal an und lösche dann.',
+		/** The sign-in sheet's first line when it opened from "Save to My people". */
+		saveNeedsAccount: 'Melde dich an, um Horoskope in „Meine Leute“ zu speichern.',
+		/** Signed in, the account's list couldn't be read: in My people, and on a save that was refused for it. */
+		listFailed: 'Deine Horoskope konnten nicht geladen werden. Prüf die Verbindung und lade die Seite neu.',
+		signOutFailed: 'Abmelden hat nicht geklappt. Prüf die Verbindung und versuch es noch einmal.',
+		empty: 'Noch niemand gespeichert. Erstell ein Horoskop und speichere es hier.'
 	},
 	/** The Vedic (Jyotish) chart page at /vedic. */
 	vedic: {
@@ -522,7 +570,7 @@ const de: Messages = {
 				facts: [
 					{ value: '5', label: 'Arten von Aspekten zwischen den Horoskopen' },
 					{ value: '3', label: 'Schwerpunkte der Deutung: Liebe, Freundschaft, Arbeit' },
-					{ value: '0', label: 'Daten über euch, auf einem Server gespeichert' }
+					{ value: '0', label: 'Geburtsdaten, die an die KI gehen' }
 				]
 			},
 			vedic: {
@@ -543,19 +591,19 @@ const de: Messages = {
 			{ q: 'Brauche ich meine genaue Geburtszeit?', a: 'Für den Aszendenten und die Häuser ja: Der Aszendent wechselt etwa alle zwei Stunden das Zeichen. Ohne Uhrzeit bekommst du trotzdem jeden Planeten in seinem Zeichen; setz einfach den Haken bei „Ich kenne die Geburtszeit nicht“.' },
 			{ q: 'Welchen Tierkreis und welches Häusersystem verwendet NatalView?', a: 'Den tropischen Tierkreis und Placidus-Häuser, wie die meisten westlichen Astrologen. Unter „Einstellungen“ kannst du auf den siderischen Tierkreis oder ein anderes Häusersystem umstellen, etwa Ganzzeichen, Koch oder Äqual.' },
 			{ q: 'Wie genau ist das Horoskop?', a: 'Die Positionen stammen aus der Swiss Ephemeris, denselben Daten, die professionelle Astrologie-Software nutzt, berechnet für deine genaue Minute und deinen Ort, mit der Zeitzone und Sommerzeit dieses Datums.' },
-			{ q: 'Werden meine Geburtsdaten gespeichert?', a: 'Nein. Dein Horoskop wird in deinem Browser berechnet, und dein Geburtsdatum, deine Geburtszeit, dein Geburtsort und dein Name verlassen ihn nie. Für eine Deutung wird nur das berechnete Horoskop gesendet, und nichts wird aufbewahrt.' }
+			{ q: 'Werden meine Geburtsdaten gespeichert?', a: 'Nur, wenn du sie in „Meine Leute“ speicherst: Dann liegen sie verschlüsselt in deinem Konto. Sonst wird dein Horoskop in deinem Browser berechnet, und dein Geburtsdatum, deine Geburtszeit, dein Geburtsort und dein Name verlassen ihn nie. Für eine Deutung wird nur das berechnete Horoskop gesendet, und nichts wird aufbewahrt.' }
 		],
 		pair: [
 			{ q: 'Wie funktioniert die Kompatibilität hier?', a: 'Beide Geburtshoroskope werden berechnet und nebeneinandergelegt. Die Aspekte zwischen den Planeten des einen und denen des anderen zeigen, wo es zwischen euch leicht fließt und wo es reibt, so wie Astrologen eine Synastrie lesen.' },
 			{ q: 'Brauchen wir beide die genaue Geburtszeit?', a: 'Sie hilft, ist aber nicht nötig. Ohne Uhrzeit fallen Aszendent und Häuser für diese Person weg, die Planeten werden trotzdem verglichen.' },
 			{ q: 'Ist es kostenlos?', a: 'Ja. Beide Horoskope, die Tabelle der Aspekte zwischen ihnen und die Deutung auf dieser Seite sind kostenlos, ohne Anmeldung.' },
-			{ q: 'Wird etwas gespeichert?', a: 'Nein. Beide Horoskope werden in deinem Browser berechnet, und über keine der beiden Personen wird etwas auf einem Server gespeichert. Für eine Deutung werden nur die berechneten Horoskope gesendet, und nichts wird aufbewahrt.' }
+			{ q: 'Wird etwas gespeichert?', a: 'Nur, was du in „Meine Leute“ speicherst, verschlüsselt in deinem Konto. Sonst werden beide Horoskope in deinem Browser berechnet, und über keine der beiden Personen wird etwas auf einem Server gespeichert. Für eine Deutung werden nur die berechneten Horoskope gesendet, und nichts wird aufbewahrt.' }
 		],
 		vedic: [
 			{ q: 'Welcher Tierkreis stimmt?', a: 'Beide, für das, was sie messen. Der westliche Tierkreis folgt den Jahreszeiten, der vedische den Sternen. Die westliche Astrologie liest den ersten, Jyotish hat schon immer den zweiten gelesen.' },
 			{ q: 'Brauche ich meine Geburtszeit?', a: 'Für den Aszendenten ja: Er wechselt etwa alle zwei Stunden. Die Sonne braucht sie nicht, und der Mond nur selten, an einem Tag, an dem er das Zeichen wechselt. Ohne Uhrzeit werden die Häuser vom Zeichen des Mondes aus gezählt (Chandra Lagna).' },
 			{ q: 'Warum wandert meine Sonne, aber nicht mein Aszendent?', a: 'Jeder Punkt wandert nur, wenn er in den ersten 24° seines westlichen Zeichens steht. Deine Punkte stehen auf unterschiedlichen Graden, deshalb können sie unterschiedlich landen.' },
-			{ q: 'Wird etwas gespeichert?', a: 'Nein. Dein Horoskop wird in deinem Browser berechnet, und deine Geburtsdaten verlassen ihn nie. Für eine Deutung wird nur das berechnete Horoskop gesendet, und nichts wird aufbewahrt.' },
+			{ q: 'Wird etwas gespeichert?', a: 'Nur, was du in „Meine Leute“ speicherst, verschlüsselt in deinem Konto. Sonst wird dein Horoskop in deinem Browser berechnet, und deine Geburtsdaten verlassen ihn nie. Für eine Deutung wird nur das berechnete Horoskop gesendet, und nichts wird aufbewahrt.' },
 			{ q: 'Welches Ayanamsa und welche Häuser verwendet es?', a: 'Das Lahiri-Ayanamsa, das in Indien am häufigsten verwendet wird, und Ganzzeichen-Häuser wie im klassischen Jyotish.' },
 			{ q: 'Was sind die Perioden (Dashas)?', a: 'Das Vimshottari-Dasha-System teilt ein Leben in Perioden, die jeweils von einem Planeten regiert werden. Die Seite zeigt die Periode, in der du gerade bist, ihre Unterperiode und wann diese Unterperiode endet.' }
 		]

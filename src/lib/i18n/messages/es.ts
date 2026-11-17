@@ -14,7 +14,7 @@ export const sameAsEnglish: string[] = [
 	'table.separatingShort',
 	'table.modes.cardinal',
 	'table.modes.mutable',
-	'home.single', 'vedic.d9', 'vedic.table.nakshatra', 'vedic.table.pada'
+	'home.single', 'vedic.d9', 'vedic.table.nakshatra', 'vedic.table.pada',
 ];
 
 const es: Messages = {
@@ -41,7 +41,7 @@ const es: Messages = {
 		vedicFull: 'Carta védica (Jyotish)'
 	},
 	header: {
-		tagline: 'Gratis. Sin registro. Código abierto.',
+		tagline: 'Carta gratis. Código abierto.',
 		themeToggle: 'Cambiar entre modo claro y oscuro',
 		light: 'Claro',
 		dark: 'Oscuro',
@@ -91,7 +91,7 @@ const es: Messages = {
 		meanNode: 'Nodo medio',
 		trueNode: 'Nodo verdadero',
 		cast: 'Calcular mi carta',
-		privacy: 'Se calcula en tu navegador. No se guarda nada en ningún servidor.'
+		privacy: 'Se calcula en tu navegador. Solo se guarda si entras y la guardas.'
 	},
 	place: {
 		label: 'Lugar de nacimiento',
@@ -247,7 +247,8 @@ const es: Messages = {
 		source: 'Código abierto (AGPL-3.0)',
 		engine: 'Calculado con Swiss Ephemeris',
 		places: 'Lugares: GeoNames (CC BY 4.0)',
-		purpose: 'Para entretenimiento y autoconocimiento'
+		purpose: 'Para entretenimiento y autoconocimiento',
+		privacy: 'Privacidad'
 	},
 	ai: {
 		intro: [
@@ -290,7 +291,7 @@ const es: Messages = {
 		secondTitle: 'Segunda persona',
 		next: 'Siguiente: segunda persona',
 		edit: 'Editar',
-		secondLocal: 'Su carta se calcula en tu navegador. No se guarda nada en ningún servidor.',
+		secondLocal: 'Su carta se calcula en tu navegador. Solo se guarda si entras y la guardas.',
 		sameSettings: (s: string) => `Los mismos ajustes que la primera carta: ${s}`,
 		show: 'Ver la compatibilidad',
 		cancel: 'Cancelar',
@@ -360,7 +361,7 @@ const es: Messages = {
 		thisIsMe: 'Soy yo',
 		notMe: 'No soy yo',
 		meTag: 'yo',
-		local: 'Se guarda solo en este navegador. Nada va a ningún servidor.',
+		local: 'Se guarda en tu cuenta, cifrada.',
 		cancel: 'Cancelar',
 		saveButton: 'Guardar',
 		savedAs: (name: string) => `Se guardó como ${name}`,
@@ -372,12 +373,58 @@ const es: Messages = {
 		forget: 'Olvidar',
 		forgetAsk: (name: string) => `¿Olvidar a ${name}?`,
 		forgetAll: 'Olvidar toda la lista',
-		forgetAllAsk: '¿Olvidar a todas las personas guardadas en este navegador?',
-		storage: 'Se guardan solo en este navegador, en este dispositivo. Si borras los datos del sitio en el navegador, también se borran.',
-		failed: 'Este navegador no permitió guardar. Las ventanas privadas suelen bloquearlo.',
+		forgetAllAsk: '¿Olvidar a todas las personas de Mi gente?',
+		storage: 'Se guardan en tu cuenta, cifradas, en cada dispositivo donde entres.',
+		failed: 'No se pudo guardar. Revisa la conexión e inténtalo de nuevo.',
 		orSomeoneNew: 'o alguien nuevo',
 		newChart: 'Carta nueva',
 		timeUnknown: 'hora desconocida'
+	},
+	/** The free account: the sign-in sheet (an emailed code, or Google), the header's Sign in, and the account in My people. */
+	account: {
+		/** The header button and the People sheet's button. */
+		signIn: 'Entrar',
+		title: 'Entra en NatalView',
+		lede: 'Tus cartas en todos tus dispositivos. Gratis y sin contraseña.',
+		email: 'Correo',
+		sendCode: 'Envíame un código',
+		/** Between the email button and Google. */
+		or: 'o',
+		google: 'Continuar con Google',
+		codeTitle: 'Revisa tu correo',
+		codeSent: (email: string) => `Hemos enviado un código de 6 dígitos a ${email}.`,
+		code: 'Código',
+		/** The button under the code field. */
+		verify: 'Entrar',
+		resend: 'Enviar un código nuevo',
+		resendIn: (s: number) => `Código nuevo en ${s} s`,
+		otherEmail: 'Usar otro correo',
+		errors: {
+			email: 'Eso no parece una dirección de correo.',
+			code: 'El código no coincide. Inténtalo de nuevo.',
+			expired: 'El código ha caducado. Pide uno nuevo.',
+			unavailable: 'Ahora mismo no se puede entrar por correo.',
+			network: 'Sin conexión. Inténtalo de nuevo.',
+			'too-many': 'Demasiados intentos. Espera un minuto y pide un código nuevo.'
+		},
+		/** Under the sign-in buttons, before the Privacy link. */
+		fine: '¿Primera vez aquí? Los mismos pasos crean tu cuenta gratuita. Tus cartas se guardan cifradas.',
+		privacy: 'Privacidad',
+		signedInAs: (email: string) => `Sesión iniciada como ${email}`,
+		signOut: 'Cerrar sesión',
+		/** Over the list in My people, signed out with people saved in this browser. */
+		keepBanner: 'Entra para tener estas cartas en todos tus dispositivos.',
+		deleteAccount: 'Eliminar cuenta',
+		deleteAsk: '¿Eliminar tu cuenta y todas las cartas guardadas? No se puede deshacer.',
+		deleteConfirm: 'Eliminar',
+		/** The sign-in sheet's first line when deleting needs a fresh sign-in. */
+		deleteAgain: 'Por seguridad, vuelve a entrar y luego elimina la cuenta.',
+		/** The sign-in sheet's first line when it opened from "Save to My people". */
+		saveNeedsAccount: 'Entra para guardar cartas en Mi gente.',
+		/** Signed in, the account's list couldn't be read: in My people, and on a save that was refused for it. */
+		listFailed: 'No se pudieron cargar tus cartas. Revisa la conexión y recarga la página.',
+		signOutFailed: 'No se pudo cerrar la sesión. Revisa la conexión e inténtalo de nuevo.',
+		empty: 'Aún no has guardado a nadie. Haz una carta y guárdala aquí.'
 	},
 	/** The Vedic (Jyotish) chart page at /vedic. */
 	vedic: {
@@ -520,7 +567,7 @@ const es: Messages = {
 				facts: [
 					{ value: '5', label: 'tipos de aspecto entre las cartas' },
 					{ value: '3', label: 'enfoques de lectura: amor, amistad, trabajo' },
-					{ value: '0', label: 'datos de las dos personas guardados en un servidor' }
+					{ value: '0', label: 'datos de nacimiento enviados a la IA' }
 				]
 			},
 			vedic: {
@@ -541,19 +588,19 @@ const es: Messages = {
 			{ q: '¿Necesito mi hora exacta de nacimiento?', a: 'Para el Ascendente y las casas, sí: el Ascendente cambia más o menos cada dos horas. Sin la hora ves de todos modos cada planeta en su signo: basta con marcar “No sé la hora de nacimiento”.' },
 			{ q: '¿Qué zodiaco y qué sistema de casas usa?', a: 'El zodiaco tropical y las casas Placidus, como en la mayor parte de la astrología occidental. En Ajustes puedes cambiar al zodiaco sideral o a otro sistema de casas, como Signos enteros, Koch o Iguales.' },
 			{ q: '¿Qué precisión tiene la carta?', a: 'Las posiciones vienen de Swiss Ephemeris, los mismos datos que usa el software profesional de astrología, para el minuto y el lugar exactos de tu nacimiento, con la zona horaria y el horario de verano de esa fecha.' },
-			{ q: '¿Se guardan mis datos de nacimiento?', a: 'No. Tu carta se calcula en tu navegador, y tu fecha, hora y lugar de nacimiento y tu nombre nunca salen de él. Una lectura envía solo la carta calculada, y no se guarda nada.' }
+			{ q: '¿Se guardan mis datos de nacimiento?', a: 'Solo si los guardas en Mi gente: entonces se conservan cifrados en tu cuenta. Si no, tu carta se calcula en tu navegador, y tu fecha, hora y lugar de nacimiento y tu nombre nunca salen de él. Una lectura envía solo la carta calculada, y no se guarda nada.' }
 		],
 		pair: [
 			{ q: '¿Cómo funciona aquí la compatibilidad?', a: 'Se calculan las dos cartas natales y se colocan una junto a la otra. Los aspectos entre los planetas de una persona y los de la otra muestran dónde todo fluye con facilidad y dónde hay roces, tal como se lee la sinastría en astrología.' },
 			{ q: '¿Hacen falta las dos horas exactas de nacimiento?', a: 'Ayuda, pero no es obligatorio. Sin la hora, el Ascendente y las casas de esa persona quedan fuera, pero los planetas se comparan igualmente.' },
 			{ q: '¿Es gratis?', a: 'Sí. Las dos cartas, la tabla de aspectos entre ellas y la lectura de esta página son gratis, sin registro.' },
-			{ q: '¿Se guarda algo?', a: 'No. Las dos cartas se calculan en tu navegador, y no se guarda nada de ninguna de las dos personas en ningún servidor. Una lectura envía solo las cartas calculadas, y no se guarda nada.' }
+			{ q: '¿Se guarda algo?', a: 'Solo lo que guardes en Mi gente, cifrado en tu cuenta. Si no, las dos cartas se calculan en tu navegador, y no se guarda nada de ninguna de las dos personas en ningún servidor. Una lectura envía solo las cartas calculadas, y no se guarda nada.' }
 		],
 		vedic: [
 			{ q: '¿Cuál de los dos es el correcto?', a: 'Los dos, para lo que miden. El zodiaco occidental sigue las estaciones; el védico, las estrellas. La astrología occidental lee el primero y el Jyotish siempre ha leído el segundo.' },
 			{ q: '¿Necesito mi hora de nacimiento?', a: 'Para el Ascendente, sí: cambia más o menos cada dos horas. El Sol no la necesita, y la Luna solo rara vez, el día en que cambia de signo. Sin la hora, las casas se cuentan desde el signo de la Luna (Chandra lagna).' },
 			{ q: '¿Por qué mi Sol se mueve y mi Ascendente no?', a: 'Cada punto se mueve solo si está en los primeros 24° de su signo occidental. Tus puntos están en grados distintos, así que pueden caer de forma distinta.' },
-			{ q: '¿Se guarda algo?', a: 'No. Tu carta se calcula en tu navegador y tus datos de nacimiento nunca salen de él. Una lectura envía solo la carta calculada, y no se guarda nada.' },
+			{ q: '¿Se guarda algo?', a: 'Solo lo que guardes en Mi gente, cifrado en tu cuenta. Si no, tu carta se calcula en tu navegador y tus datos de nacimiento nunca salen de él. Una lectura envía solo la carta calculada, y no se guarda nada.' },
 			{ q: '¿Qué ayanamsa y qué casas usa?', a: 'La ayanamsa Lahiri, la más usada en la India, y casas de signos enteros, como en el Jyotish clásico.' },
 			{ q: '¿Qué son los periodos (dashas)?', a: 'El sistema de dashas Vimshottari divide la vida en periodos, cada uno regido por un planeta. La página muestra el periodo en el que estás ahora, su subperiodo y cuándo termina ese subperiodo.' }
 		]

@@ -4,14 +4,18 @@
 	import { SITE_NAME } from '$lib/site';
 	import LanguageSwitcher from './LanguageSwitcher.svelte';
 	import ThemeToggle from './ThemeToggle.svelte';
+	import { account } from '$lib/account/store.svelte';
 	import { people } from '$lib/people/store.svelte';
 	import { warmLink } from './warm';
 
 	/** The bar over every page: the logo, the tagline, the language and the theme. `page` keeps a language switch on it. */
 	let { page = 'home' }: { page?: SitePage } = $props();
 	const msg = $derived(i18n.m);
-	/** My people: the button that opens the list, on the home screen (either tab) and the Vedic page once someone is saved. */
-	const peopleButton = $derived(people.list.length > 0);
+	/**
+	 * The slot before the language: My people once someone is saved or the visitor is signed in (a count of 0 then),
+	 * else Sign in. Empty until the session and the list are read, so neither flashes in for a moment, nor the count.
+	 */
+	const slot = $derived(!people.ready ? null : people.list.length > 0 || account.status === 'in' ? 'people' : 'signin');
 </script>
 
 <!-- The logo in both themes: the page shows the one that matches (gold on night, rust on paper). -->
@@ -27,12 +31,20 @@
 	{:else}
 		<div class="word">{@render logo()}</div>
 	{/if}
-	<div class="right" class:crowded={peopleButton}>
+	<!-- data-account-slot: where focus goes when a sheet closes and what opened it was swapped (src/lib/ui/sheetFocus.ts).
+	     Always "crowded": the slot is filled on every page with this header once the session is read, so the phone
+	     rules that make room for it (the theme button as its icon alone) hold from the first paint, not after it. -->
+	<div class="right crowded">
 		<span class="tag">{msg.header.tagline}</span>
-		{#if peopleButton}
-			<button type="button" class="people" aria-haspopup="dialog" aria-label="{msg.people.title}: {people.list.length}" onclick={() => people.openSheet()}>
+		{#if slot === 'people'}
+			<button type="button" class="pill people" data-account-slot aria-haspopup="dialog" aria-label="{msg.people.title}: {people.list.length}" onclick={() => people.openSheet()}>
 				<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2" /><path d="M3.5 19c.6-3.4 2.8-5.3 5.5-5.3s4.9 1.9 5.5 5.3" /><circle cx="16.5" cy="9.5" r="2.6" /><path d="M15.2 14.1c2.6-.4 4.6 1.3 5.3 4.4" /></svg>
 				<span class="label" aria-hidden="true">{msg.people.header}</span><span class="n" aria-hidden="true">{people.list.length}</span>
+			</button>
+		{:else if slot === 'signin'}
+			<button type="button" class="pill signin" data-account-slot aria-haspopup="dialog" aria-label={msg.account.signIn} onclick={() => account.openSignIn('header')}>
+				<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.4" /><path d="M5.5 19.5c.7-3.6 3.3-5.8 6.5-5.8s5.8 2.2 6.5 5.8" /></svg>
+				<span class="label" aria-hidden="true">{msg.account.signIn}</span>
 			</button>
 		{/if}
 		<LanguageSwitcher {page} /><ThemeToggle />
@@ -50,18 +62,26 @@
 	.home:focus-visible { outline: 2px solid var(--metal); outline-offset: 2px; }
 	.right { display: flex; align-items: center; gap: 1rem; }
 	.tag { font-size: 0.75rem; color: var(--dim); letter-spacing: 0.02em; }
-	.people { display: inline-flex; align-items: center; gap: 0.375rem; min-height: 2.25rem; padding: 0 0.75rem; border: 1px solid var(--metal); border-radius: 999px; background: color-mix(in srgb, var(--metal) 12%, transparent); color: var(--ink); font: 500 0.8125rem var(--sans); white-space: nowrap; }
+	/* My people and Sign in: one pill shape. */
+	.pill { display: inline-flex; align-items: center; gap: 0.375rem; min-height: 2.25rem; padding: 0 0.75rem; border: 1px solid var(--metal); border-radius: 999px; background: color-mix(in srgb, var(--metal) 12%, transparent); color: var(--ink); font: 500 0.8125rem var(--sans); white-space: nowrap; }
 	.people .n { font: 500 0.75rem var(--mono); color: var(--metal); }
-	.people svg { width: 1.125rem; height: 1.125rem; fill: none; stroke: var(--metal); stroke-width: 1.5; stroke-linecap: round; }
+	.pill svg { width: 1.125rem; height: 1.125rem; flex: none; fill: none; stroke: var(--metal); stroke-width: 1.5; stroke-linecap: round; }
+	/* A touch screen wider than a phone (a tablet): 44 px, like the language and theme buttons beside it. */
+	@media (pointer: coarse) {
+		.pill { min-height: 2.75rem; }
+	}
 	@media (max-width: 53.75em), (pointer: coarse) and (max-height: 32em) {
 		.top { padding: 1rem 1rem 0; }
 		.tag { display: none; }
+		/* 8 px between the buttons at every phone width (the logo narrows instead, see .logo). */
 		.right { gap: 0.5rem; }
-		/* Phones: the icon and the count; the word doesn't fit beside the language and the theme. */
-		.people .label { display: none; }
-		.people { padding: 0 0.75rem; gap: 0.3125rem; }
+		/* Phones: the icon and the count (Sign in: the icon); the word doesn't fit beside the language and the theme. */
+		.pill .label { display: none; }
+		.pill { padding: 0 0.75rem; gap: 0.3125rem; }
+		/* Sign in as its icon alone: a round button, as wide as it is tall (its word stays as its label). */
+		.signin { width: 2.75rem; min-width: 2.75rem; padding: 0; justify-content: center; }
 		/* The three buttons on one line, one height (44 px touch targets): the People pill was 36 px beside 44 px ones. */
-		.people, .right :global(.trigger), .right :global(.mode) { box-sizing: border-box; height: 2.75rem; min-height: 2.75rem; }
+		.pill, .right :global(.trigger), .right :global(.mode) { box-sizing: border-box; height: 2.75rem; min-height: 2.75rem; }
 		/* With the People button there, the theme switch keeps only its icon (its label stays for screen readers). */
 		.crowded :global(.mode span) { display: none; }
 		/* Icon only: a round button, as wide as it is tall. */
@@ -72,7 +92,6 @@
 	   icon on every page here: its word ("Тёмная", "Dunkel") pushed the row past the screen's edge. */
 	@media (max-width: 24em) {
 		.top:has(.crowded) .logo { height: 2.25rem; }
-		.crowded { gap: 0.375rem; }
 		.right :global(.mode span) { display: none; }
 		.right :global(.mode) { box-sizing: border-box; width: 2.75rem; height: 2.75rem; min-height: 2.75rem; padding: 0; justify-content: center; }
 	}

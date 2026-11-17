@@ -11,7 +11,7 @@ export const sameAsEnglish: string[] = [
 	'table.modes.mutable',
 	'signs[6]',
 	'bodies.lilith',
-	'vedic.d9', 'vedic.table.nakshatra', 'vedic.table.pada'
+	'vedic.d9', 'vedic.table.nakshatra', 'vedic.table.pada',
 ];
 
 /** Portuguese counts: 1 is singular, everything else (including 0) plural. */
@@ -41,7 +41,7 @@ const pt: Messages = {
 		vedicFull: 'Mapa védico (Jyotish)'
 	},
 	header: {
-		tagline: 'Grátis. Sem cadastro. Código aberto.',
+		tagline: 'Mapa grátis. Código aberto.',
 		themeToggle: 'Alternar entre modo claro e escuro',
 		light: 'Claro',
 		dark: 'Escuro',
@@ -91,7 +91,7 @@ const pt: Messages = {
 		meanNode: 'Nodo médio',
 		trueNode: 'Nodo verdadeiro',
 		cast: 'Calcular meu mapa',
-		privacy: 'Calculado no seu navegador. Nada fica salvo em servidor.'
+		privacy: 'Calculado no seu navegador. Só fica salvo se você entrar e salvar.'
 	},
 	place: {
 		label: 'Local de nascimento',
@@ -245,7 +245,8 @@ const pt: Messages = {
 		source: 'Código aberto (AGPL-3.0)',
 		engine: 'Calculado com Swiss Ephemeris',
 		places: 'Locais: GeoNames (CC BY 4.0)',
-		purpose: 'Para entretenimento e autoconhecimento'
+		purpose: 'Para entretenimento e autoconhecimento',
+		privacy: 'Privacidade'
 	},
 	ai: {
 		intro: [
@@ -288,7 +289,7 @@ const pt: Messages = {
 		secondTitle: 'Segunda pessoa',
 		next: 'Próximo: segunda pessoa',
 		edit: 'Editar',
-		secondLocal: 'O mapa da segunda pessoa é calculado no seu navegador. Nada fica salvo em servidor.',
+		secondLocal: 'O mapa da segunda pessoa é calculado no seu navegador. Só fica salvo se você entrar e salvar.',
 		sameSettings: (s: string) => `Mesmas configurações do primeiro mapa: ${s}`,
 		show: 'Ver a compatibilidade',
 		cancel: 'Cancelar',
@@ -358,7 +359,7 @@ const pt: Messages = {
 		thisIsMe: 'Sou eu',
 		notMe: 'Não sou eu',
 		meTag: 'eu',
-		local: 'Salvo só neste navegador. Nada vai para um servidor.',
+		local: 'Salvo na sua conta, com criptografia.',
 		cancel: 'Cancelar',
 		saveButton: 'Salvar',
 		savedAs: (name: string) => `Salvo como ${name}`,
@@ -370,12 +371,58 @@ const pt: Messages = {
 		forget: 'Esquecer',
 		forgetAsk: (name: string) => `Esquecer ${name}?`,
 		forgetAll: 'Esquecer todo mundo',
-		forgetAllAsk: 'Esquecer todas as pessoas salvas neste navegador?',
-		storage: 'Ficam salvas só neste navegador, neste dispositivo. Limpar os dados do site no navegador também as apaga.',
-		failed: 'Este navegador não permitiu salvar. Janelas anônimas costumam bloquear isso.',
+		forgetAllAsk: 'Esquecer todo mundo em Minhas pessoas?',
+		storage: 'Ficam salvas na sua conta, com criptografia, em todo dispositivo em que você entrar.',
+		failed: 'Não foi possível salvar. Confira a conexão e tente de novo.',
 		orSomeoneNew: 'ou outra pessoa',
 		newChart: 'Novo mapa',
 		timeUnknown: 'hora desconhecida'
+	},
+	/** The free account: the sign-in sheet (an emailed code, or Google), the header's Sign in, and the account in My people. */
+	account: {
+		/** The header button and the People sheet's button. */
+		signIn: 'Entrar',
+		title: 'Entrar no NatalView',
+		lede: 'Seus mapas em todos os seus dispositivos. Grátis, sem senha.',
+		email: 'E-mail',
+		sendCode: 'Enviar código por e-mail',
+		/** Between the email button and Google. */
+		or: 'ou',
+		google: 'Continuar com o Google',
+		codeTitle: 'Confira seu e-mail',
+		codeSent: (email: string) => `Enviamos um código de 6 dígitos para ${email}.`,
+		code: 'Código',
+		/** The button under the code field. */
+		verify: 'Entrar',
+		resend: 'Enviar novo código',
+		resendIn: (s: number) => `Novo código em ${s} s`,
+		otherEmail: 'Usar outro e-mail',
+		errors: {
+			email: 'Isso não parece um endereço de e-mail.',
+			code: 'Esse código não confere. Tente de novo.',
+			expired: 'Esse código expirou. Peça um novo.',
+			unavailable: 'O login por e-mail não está disponível agora.',
+			network: 'Sem conexão. Tente de novo.',
+			'too-many': 'Tentativas demais. Espere um minuto e peça um novo código.'
+		},
+		/** Under the sign-in buttons, before the Privacy link. */
+		fine: 'Primeira vez aqui? Os mesmos passos criam sua conta grátis. Seus mapas ficam guardados com criptografia.',
+		privacy: 'Privacidade',
+		signedInAs: (email: string) => `Você entrou como ${email}`,
+		signOut: 'Sair',
+		/** Over the list in My people, signed out with people saved in this browser. */
+		keepBanner: 'Entre para ter estes mapas em todos os seus dispositivos.',
+		deleteAccount: 'Excluir conta',
+		deleteAsk: 'Excluir sua conta e todos os mapas salvos? Isso não pode ser desfeito.',
+		deleteConfirm: 'Excluir',
+		/** The sign-in sheet's first line when deleting needs a fresh sign-in. */
+		deleteAgain: 'Por segurança, entre de novo e depois exclua a conta.',
+		/** The sign-in sheet's first line when it opened from "Save to My people". */
+		saveNeedsAccount: 'Entre para salvar mapas em Minhas pessoas.',
+		/** Signed in, the account's list couldn't be read: in My people, and on a save that was refused for it. */
+		listFailed: 'Não foi possível carregar seus mapas. Confira a conexão e recarregue a página.',
+		signOutFailed: 'Não foi possível sair. Confira a conexão e tente de novo.',
+		empty: 'Você ainda não salvou ninguém. Faça um mapa e salve aqui.'
 	},
 	/** The Vedic (Jyotish) chart page at /vedic. */
 	vedic: {
@@ -518,7 +565,7 @@ const pt: Messages = {
 				facts: [
 					{ value: '5', label: 'tipos de aspecto entre os mapas' },
 					{ value: '3', label: 'focos de leitura: amor, amizade, trabalho' },
-					{ value: '0', label: 'dados das duas pessoas salvos em servidor' }
+					{ value: '0', label: 'dados de nascimento enviados à IA' }
 				]
 			},
 			vedic: {
@@ -539,19 +586,19 @@ const pt: Messages = {
 			{ q: 'Preciso da hora exata de nascimento?', a: 'Para o Ascendente e as casas, sim: o Ascendente muda mais ou menos a cada duas horas. Sem a hora, você ainda vê cada planeta no seu signo: é só marcar “Não sei a hora de nascimento”.' },
 			{ q: 'Qual zodíaco e qual sistema de casas o site usa?', a: 'O zodíaco tropical e as casas Placidus, como na maior parte da astrologia ocidental. Em Configurações você pode mudar para o zodíaco sideral ou para outro sistema de casas, como Signos inteiros, Koch ou Casas iguais.' },
 			{ q: 'Qual é a precisão do mapa?', a: 'As posições vêm da Swiss Ephemeris, os mesmos dados usados por softwares profissionais de astrologia, para o minuto e o local exatos do seu nascimento, com o fuso horário e o horário de verão daquela data.' },
-			{ q: 'Meus dados de nascimento ficam salvos?', a: 'Não. Seu mapa é calculado no seu navegador, e sua data, hora e local de nascimento e seu nome nunca saem dele. Uma leitura envia só o mapa calculado, e nada é guardado.' }
+			{ q: 'Meus dados de nascimento ficam salvos?', a: 'Só se você salvá-los em Minhas pessoas: aí eles ficam guardados com criptografia na sua conta. Caso contrário, seu mapa é calculado no seu navegador, e sua data, hora e local de nascimento e seu nome nunca saem dele. Uma leitura envia só o mapa calculado, e nada é guardado.' }
 		],
 		pair: [
 			{ q: 'Como funciona a compatibilidade aqui?', a: 'Os dois mapas astrais são calculados e colocados lado a lado. Os aspectos entre os planetas de uma pessoa e os da outra mostram onde vocês fluem com facilidade e onde há atrito, do jeito que a astrologia lê a sinastria.' },
 			{ q: 'Precisa da hora exata de nascimento das duas pessoas?', a: 'Ajuda, mas não é obrigatório. Sem a hora, o Ascendente e as casas dessa pessoa ficam de fora, mas os planetas ainda são comparados.' },
 			{ q: 'É grátis?', a: 'Sim. Os dois mapas, a tabela de aspectos entre eles e a leitura nesta página são grátis, sem cadastro.' },
-			{ q: 'Alguma coisa fica salva?', a: 'Não. Os dois mapas são calculados no seu navegador, e nada sobre nenhuma das duas pessoas fica salvo em servidor. Uma leitura envia só os mapas calculados, e nada é guardado.' }
+			{ q: 'Alguma coisa fica salva?', a: 'Só o que você salvar em Minhas pessoas, com criptografia na sua conta. Caso contrário, os dois mapas são calculados no seu navegador, e nada sobre nenhuma das duas pessoas fica salvo em servidor. Uma leitura envia só os mapas calculados, e nada é guardado.' }
 		],
 		vedic: [
 			{ q: 'Qual dos dois está certo?', a: 'Os dois, para o que medem. O zodíaco ocidental segue as estações, o védico segue as estrelas. A astrologia ocidental lê o primeiro, e a Jyotish sempre leu o segundo.' },
 			{ q: 'Preciso da hora de nascimento?', a: 'Para o Ascendente, sim: ele muda mais ou menos a cada duas horas. O Sol não precisa dela, e a Lua só raramente, no dia em que muda de signo. Sem a hora, as casas são contadas a partir do signo da Lua (Chandra lagna).' },
 			{ q: 'Por que meu Sol muda de signo, mas meu Ascendente não?', a: 'Cada ponto só muda se estiver nos primeiros 24° do seu signo ocidental. Seus pontos estão em graus diferentes, então podem cair de formas diferentes.' },
-			{ q: 'Alguma coisa fica salva?', a: 'Não. Seu mapa é calculado no seu navegador, e seus dados de nascimento nunca saem dele. Uma leitura envia só o mapa calculado, e nada é guardado.' },
+			{ q: 'Alguma coisa fica salva?', a: 'Só o que você salvar em Minhas pessoas, com criptografia na sua conta. Caso contrário, seu mapa é calculado no seu navegador, e seus dados de nascimento nunca saem dele. Uma leitura envia só o mapa calculado, e nada é guardado.' },
 			{ q: 'Qual ayanamsa e quais casas ele usa?', a: 'A ayanamsa Lahiri, a mais usada na Índia, e casas de signos inteiros, como na Jyotish clássica.' },
 			{ q: 'O que são os períodos (dashas)?', a: 'O sistema de dashas Vimshottari divide a vida em períodos, cada um regido por um planeta. A página mostra o período em que você está agora, o subperíodo e quando esse subperíodo termina.' }
 		]

@@ -4,7 +4,9 @@ import type { Messages } from '../index';
 export const checkedOnPhone: string[] = ['buttons.copyLink'];
 
 /** Key paths that are rightly identical to English in this language (e.g. a planet name). */
-export const sameAsEnglish: string[] = ['pair.numbered', 'pair.orb', 'reading.orb', 'bodies.mars', 'bodies.lilith', 'bodies.vertex'];
+export const sameAsEnglish: string[] = [
+	'pair.numbered', 'pair.orb', 'reading.orb', 'bodies.mars', 'bodies.lilith', 'bodies.vertex',
+];
 
 const tr: Messages = {
 	head: {
@@ -30,7 +32,7 @@ const tr: Messages = {
 		vedicFull: 'Vedik harita (Jyotish)'
 	},
 	header: {
-		tagline: 'Ücretsiz. Üyelik yok. Açık kaynak.',
+		tagline: 'Ücretsiz harita. Açık kaynak.',
 		themeToggle: 'Açık ya da koyu moda geç',
 		light: 'Açık',
 		dark: 'Koyu',
@@ -80,7 +82,7 @@ const tr: Messages = {
 		meanNode: 'Ortalama düğüm',
 		trueNode: 'Gerçek düğüm',
 		cast: 'Haritamı çıkar',
-		privacy: 'Tarayıcında hesaplanır. Hiçbir şey sunucuda saklanmaz.'
+		privacy: 'Tarayıcında hesaplanır. Yalnızca giriş yapıp kaydedersen saklanır.'
 	},
 	place: {
 		label: 'Doğum yeri',
@@ -234,7 +236,8 @@ const tr: Messages = {
 		source: 'Açık kaynak (AGPL-3.0)',
 		engine: 'Swiss Ephemeris ile hesaplandı',
 		places: 'Yerler: GeoNames (CC BY 4.0)',
-		purpose: 'Eğlence ve kendini tanıma amaçlıdır'
+		purpose: 'Eğlence ve kendini tanıma amaçlıdır',
+		privacy: 'Gizlilik'
 	},
 	ai: {
 		intro: [
@@ -277,7 +280,7 @@ const tr: Messages = {
 		secondTitle: 'İkinci kişi',
 		next: 'İleri: ikinci kişi',
 		edit: 'Düzenle',
-		secondLocal: 'Onun haritası tarayıcında hesaplanır. Hiçbir şey sunucuda saklanmaz.',
+		secondLocal: 'Onun haritası tarayıcında hesaplanır. Yalnızca giriş yapıp kaydedersen saklanır.',
 		sameSettings: (s: string) => `İlk haritayla aynı ayarlar: ${s}`,
 		show: 'Uyumu göster',
 		cancel: 'Vazgeç',
@@ -347,7 +350,7 @@ const tr: Messages = {
 		thisIsMe: 'Bu benim',
 		notMe: 'Ben değilim',
 		meTag: 'ben',
-		local: 'Yalnızca bu tarayıcıda saklanır. Hiçbir şey sunucuya gitmez.',
+		local: 'Hesabında şifreli olarak saklanır.',
 		cancel: 'Vazgeç',
 		saveButton: 'Kaydet',
 		savedAs: (name: string) => `${name} olarak kaydedildi`,
@@ -359,12 +362,58 @@ const tr: Messages = {
 		forget: 'Unut',
 		forgetAsk: (name: string) => `${name} unutulsun mu?`,
 		forgetAll: 'Hepsini unut',
-		forgetAllAsk: 'Bu tarayıcıda kayıtlı herkes unutulsun mu?',
-		storage: 'Yalnızca bu cihazdaki bu tarayıcıda saklanır. Tarayıcının site verilerini temizlersen bunlar da silinir.',
-		failed: 'Bu tarayıcı kaydetmeye izin vermedi. Gizli pencereler bunu genellikle engeller.',
+		forgetAllAsk: 'Kişilerimdeki herkes unutulsun mu?',
+		storage: 'Hesabında şifreli olarak saklanır ve giriş yaptığın her cihazda görünür.',
+		failed: 'Kaydedilemedi. Bağlantını kontrol edip tekrar dene.',
 		orSomeoneNew: 'ya da yeni biri',
 		newChart: 'Yeni harita',
 		timeUnknown: 'saat bilinmiyor'
+	},
+	/** The free account: the sign-in sheet (an emailed code, or Google), the header's Sign in, and the account in My people. */
+	account: {
+		/** The header button and the People sheet's button. */
+		signIn: 'Giriş yap',
+		title: 'NatalView’e giriş yap',
+		lede: 'Haritaların tüm cihazlarında. Ücretsiz, parola gerekmez.',
+		email: 'E-posta',
+		sendCode: 'Bana kod gönder',
+		/** Between the email button and Google. */
+		or: 'ya da',
+		google: 'Google ile devam et',
+		codeTitle: 'E-postanı kontrol et',
+		codeSent: (email: string) => `${email} adresine 6 haneli bir kod gönderdik.`,
+		code: 'Kod',
+		/** The button under the code field. */
+		verify: 'Giriş yap',
+		resend: 'Yeni kod gönder',
+		resendIn: (s: number) => `${s} sn sonra yeni kod`,
+		otherEmail: 'Başka bir e-posta kullan',
+		errors: {
+			email: 'Bu bir e-posta adresine benzemiyor.',
+			code: 'Kod eşleşmedi. Tekrar dene.',
+			expired: 'Kodun süresi doldu. Yeni bir kod iste.',
+			unavailable: 'E-postayla giriş şu anda kullanılamıyor.',
+			network: 'Bağlantı yok. Tekrar dene.',
+			'too-many': 'Çok fazla deneme. Bir dakika bekle ve yeni bir kod iste.'
+		},
+		/** Under the sign-in buttons, before the Privacy link. */
+		fine: 'Burada ilk kez mi? Aynı adımlar ücretsiz hesabını oluşturur. Haritaların şifrelenerek saklanır.',
+		privacy: 'Gizlilik',
+		signedInAs: (email: string) => `${email} ile giriş yapıldı`,
+		signOut: 'Çıkış yap',
+		/** Over the list in My people, signed out with people saved in this browser. */
+		keepBanner: 'Bu haritaları tüm cihazlarında görmek için giriş yap.',
+		deleteAccount: 'Hesabı sil',
+		deleteAsk: 'Hesabın ve kayıtlı tüm haritaların silinsin mi? Bu geri alınamaz.',
+		deleteConfirm: 'Sil',
+		/** The sign-in sheet's first line when deleting needs a fresh sign-in. */
+		deleteAgain: 'Güvenlik için tekrar giriş yap, sonra hesabı sil.',
+		/** The sign-in sheet's first line when it opened from "Save to My people". */
+		saveNeedsAccount: 'Haritaları Kişilerime kaydetmek için giriş yap.',
+		/** Signed in, the account's list couldn't be read: in My people, and on a save that was refused for it. */
+		listFailed: 'Haritaların yüklenemedi. Bağlantını kontrol et ve sayfayı yenile.',
+		signOutFailed: 'Çıkış yapılamadı. Bağlantını kontrol edip tekrar dene.',
+		empty: 'Henüz kimseyi kaydetmedin. Bir harita oluştur ve buraya kaydet.'
 	},
 	/** The Vedic (Jyotish) chart page at /vedic. */
 	vedic: {
@@ -507,7 +556,7 @@ const tr: Messages = {
 				facts: [
 					{ value: '5', label: 'haritalar arası açı türü' },
 					{ value: '3', label: 'yorum odağı: aşk, arkadaşlık, iş' },
-					{ value: '0', label: 'ikiniz hakkında sunucuda saklanan bilgi' }
+					{ value: '0', label: 'yapay zekâya gönderilen doğum bilgisi' }
 				]
 			},
 			vedic: {
@@ -528,19 +577,19 @@ const tr: Messages = {
 			{ q: 'Kesin doğum saatime ihtiyacım var mı?', a: 'Yükselen ve evler için evet: Yükselen burç yaklaşık iki saatte bir değişir. Saat olmadan da her gezegeni burcuyla birlikte görürsün; “Doğum saatimi bilmiyorum” kutusunu işaretlemen yeterli.' },
 			{ q: 'Hangi zodyak ve ev sistemi kullanılıyor?', a: 'Batılı astrologların çoğu gibi tropikal zodyak ve Placidus evleri. Ayarlar’dan sideral zodyağa ya da Tam Burç, Koch veya Eşit gibi başka bir ev sistemine geçebilirsin.' },
 			{ q: 'Harita ne kadar doğru?', a: 'Konumlar, profesyonel astroloji yazılımlarının kullandığı verilerle aynı olan Swiss Ephemeris’ten gelir; doğduğun dakika ve yer için, o tarihin saat dilimi ve yaz saati dikkate alınarak hesaplanır.' },
-			{ q: 'Doğum bilgilerim saklanıyor mu?', a: 'Hayır. Haritan tarayıcında hesaplanır; doğum tarihin, saatin, yerin ve adın tarayıcından hiç çıkmaz. Yorum için yalnızca hesaplanmış harita gönderilir ve hiçbir şey saklanmaz.' }
+			{ q: 'Doğum bilgilerim saklanıyor mu?', a: 'Yalnızca Kişilerime kaydedersen: o zaman hesabında şifreli olarak saklanır. Aksi hâlde haritan tarayıcında hesaplanır; doğum tarihin, saatin, yerin ve adın tarayıcından hiç çıkmaz. Yorum için yalnızca hesaplanmış harita gönderilir ve hiçbir şey saklanmaz.' }
 		],
 		pair: [
 			{ q: 'Uyum burada nasıl çalışıyor?', a: 'İki doğum haritası hesaplanır ve yan yana konur. Bir kişinin gezegenleriyle diğerininkiler arasındaki açılar, astrologların sinastriyi okuduğu gibi, nerede kolayca anlaştığınızı ve nerede sürtüştüğünüzü gösterir.' },
 			{ q: 'İkimizin de kesin doğum saatine ihtiyacı var mı?', a: 'Yardımcı olur ama şart değil. Saat yoksa o kişi için Yükselen ve evler hesaba katılmaz; gezegenler yine de karşılaştırılır.' },
 			{ q: 'Ücretsiz mi?', a: 'Evet. İki harita, aralarındaki açıların tablosu ve bu sayfadaki yorum ücretsiz; üyelik de gerekmiyor.' },
-			{ q: 'Bir şey saklanıyor mu?', a: 'Hayır. İki harita da tarayıcında hesaplanır ve iki kişiyle ilgili hiçbir şey bir sunucuya kaydedilmez. Yorum için yalnızca hesaplanmış haritalar gönderilir ve hiçbir şey saklanmaz.' }
+			{ q: 'Bir şey saklanıyor mu?', a: 'Yalnızca Kişilerime kaydettiklerin, hesabında şifreli olarak. Aksi hâlde iki harita da tarayıcında hesaplanır ve iki kişiyle ilgili hiçbir şey bir sunucuya kaydedilmez. Yorum için yalnızca hesaplanmış haritalar gönderilir ve hiçbir şey saklanmaz.' }
 		],
 		vedic: [
 			{ q: 'Hangisi doğru?', a: 'İkisi de, ölçtükleri şey açısından. Batı zodyağı mevsimleri, Vedik zodyak yıldızları izler. Batı astrolojisi birincisini okur, Jyotish ise her zaman ikincisini okumuştur.' },
 			{ q: 'Doğum saatime ihtiyacım var mı?', a: 'Yükselen için evet: yaklaşık iki saatte bir değişir. Güneş için gerekmez, Ay için de yalnızca nadiren, burç değiştirdiği bir günde gerekir. Saat olmadan evler Ay’ın burcundan sayılır (Çandra lagna).' },
 			{ q: 'Neden Güneş’im kayıyor da Yükselen’im kaymıyor?', a: 'Her nokta yalnızca Batı burcunun ilk 24 derecesindeyse kayar. Noktaların farklı derecelerde durduğu için farklı yerlere düşebilir.' },
-			{ q: 'Bir şey saklanıyor mu?', a: 'Hayır. Haritan tarayıcında hesaplanır ve doğum bilgilerin tarayıcından hiç çıkmaz. Yorum için yalnızca hesaplanmış harita gönderilir ve hiçbir şey saklanmaz.' },
+			{ q: 'Bir şey saklanıyor mu?', a: 'Yalnızca Kişilerime kaydettiklerin, hesabında şifreli olarak. Aksi hâlde haritan tarayıcında hesaplanır ve doğum bilgilerin tarayıcından hiç çıkmaz. Yorum için yalnızca hesaplanmış harita gönderilir ve hiçbir şey saklanmaz.' },
 			{ q: 'Hangi ayanamşa ve evler kullanılıyor?', a: 'Hindistan’da en çok kullanılan Lahiri ayanamşası ve klasik Jyotish’teki gibi tam burç evleri.' },
 			{ q: 'Dönemler (daşalar) nedir?', a: 'Vimşottari daşa sistemi hayatı, her biri bir gezegenin yönettiği dönemlere ayırır. Sayfa, şu an içinde bulunduğun dönemi, alt dönemini ve bu alt dönemin ne zaman bittiğini gösterir.' }
 		]

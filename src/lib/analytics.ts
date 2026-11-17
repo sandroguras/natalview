@@ -29,7 +29,13 @@ export const ANALYTICS_EVENTS = [
 	'sky_move',
 	'sky_pick',
 	'person_save',
-	'person_open'
+	'person_open',
+	// The account. Never with an email address or anything else about the person.
+	'sign_in_start',
+	'sign_in_code_sent',
+	'sign_in_done',
+	'sign_out',
+	'account_delete'
 ] as const;
 export type AnalyticsEvent = (typeof ANALYTICS_EVENTS)[number];
 
@@ -40,11 +46,13 @@ export function setAnalyticsLang(locale: string): void {
 }
 
 const LOOKS_LIKE_BIRTH_DATA = /\d{4}-\d{2}-\d{2}|\d{1,2}:\d{2}/;
+/** An email address, or anything with an @ in it: never sent, whatever the event. */
+const LOOKS_LIKE_EMAIL = /@/;
 
-/** Sends an analytics event. Props may only carry settings, never birth data. */
+/** Sends an analytics event. Props may only carry settings, never birth data or an email address. */
 export function track(event: AnalyticsEvent, props?: Record<string, string>): void {
-	if (props && Object.values(props).some((v) => LOOKS_LIKE_BIRTH_DATA.test(v))) {
-		if (import.meta.env.DEV) throw new Error(`analytics: props for "${event}" look like birth data`);
+	if (props && Object.values(props).some((v) => LOOKS_LIKE_BIRTH_DATA.test(v) || LOOKS_LIKE_EMAIL.test(v))) {
+		if (import.meta.env.DEV) throw new Error(`analytics: props for "${event}" look like birth data or an email address`);
 		return;
 	}
 	if (typeof window === 'undefined' && !import.meta.env.VITEST) return;

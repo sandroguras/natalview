@@ -1,9 +1,10 @@
 // The owner's rule: no long dashes (— or –) anywhere in the site's copy, in any language. They read as machine-written.
-// Checks the message files (comments left out), the content texts and the bot's legal pages.
+// Checks the message files (comments left out), the content texts, the bot's legal pages and the site's privacy page.
 import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { BOT_PRIVACY } from '$lib/content/botPrivacy';
 import { BOT_TERMS } from '$lib/content/botTerms';
+import { SITE_PRIVACY } from '$lib/content/sitePrivacy';
 
 const DASH = /[—–]/;
 
@@ -31,5 +32,8 @@ describe('no long dashes in copy', () => {
 	}
 	it('bot privacy policy and terms', () => {
 		expect(JSON.stringify([BOT_PRIVACY, BOT_TERMS])).not.toMatch(DASH);
+	});
+	it('site privacy policy', () => {
+		expect(JSON.stringify(SITE_PRIVACY)).not.toMatch(DASH);
 	});
 });

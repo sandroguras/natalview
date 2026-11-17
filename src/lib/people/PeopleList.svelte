@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { flushSync } from 'svelte';
+	import { account } from '$lib/account/store.svelte';
 	import { i18n } from '$lib/i18n/locale.svelte';
 	import type { Person } from './people';
 	import PersonRow from './PersonRow.svelte';
@@ -90,7 +91,9 @@
 {#if edit}
 	<!-- A change the browser refused (blocked storage): nothing changed, and this says why. -->
 	{#if people.failed}<p class="failed" role="alert">{m.failed}</p>{/if}
-	<p class="storage">{m.storage}</p>
+	<!-- Where the list is kept: in the account. Signed out (people an earlier version kept in this browser), the
+	     banner over the list says to sign in instead, so this line, which would be untrue there, stays out. -->
+	{#if account.status === 'in'}<p class="storage">{m.storage}</p>{/if}
 	{#if asking === '*'}
 		<div class="all">
 			<span>{m.forgetAllAsk}</span>
@@ -124,7 +127,8 @@
 	.all { margin-top: 0.75rem; padding: 0.75rem; border: 1px solid var(--hard); border-radius: 0.25rem; font-size: 0.875rem; }
 	.two { display: flex; justify-content: flex-end; gap: 1.25rem; margin-top: 0.5rem; }
 	@media (pointer: coarse) {
-		.acts button, .two button { min-height: 2.75rem; }
+		/* 44 px both ways: "Forget" alone was 40 px wide. */
+		.acts button, .two button { min-height: 2.75rem; min-width: 2.75rem; }
 		.forget-all { min-height: 3rem; }
 	}
 </style>

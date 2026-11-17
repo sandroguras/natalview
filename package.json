@@ -20,10 +20,12 @@
     "prebuild": "node scripts/copy-sweph.mjs"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "0.5.16",
     "@sveltejs/adapter-vercel": "6.3.5",
     "@sveltejs/kit": "2.70.4",
     "@sveltejs/vite-plugin-svelte": "7.3.1",
     "@types/node": "24.19.2",
+    "@types/pg": "8.23.1",
     "@types/upng-js": "^2.1.5",
     "fontkit": "3.0.0",
     "opencc-js": "1.4.2",
@@ -45,6 +47,9 @@
     "@resvg/resvg-js": "2.6.2",
     "@vercel/analytics": "2.0.1",
     "astronomy-engine": "2.1.19",
+    "better-auth": "1.7.25",
+    "kysely": "0.29.9",
+    "pg": "8.23.1",
     "simple-icons": "^16.36.0",
     "swisseph-wasm": "0.1.0",
     "upng-js": "^2.1.0"

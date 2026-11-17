@@ -22,6 +22,7 @@
 	import { shareFragment } from '$lib/share/short';
 	import Footer from '$lib/ui/Footer.svelte';
 	import PeopleSheet from '$lib/people/PeopleSheet.svelte';
+	import SignInSheet from '$lib/account/SignInSheet.svelte';
 	import type { Person } from '$lib/people/people';
 	import { people } from '$lib/people/store.svelte';
 	import { vedicSigns } from '$lib/people/vedicSigns';
@@ -532,6 +533,8 @@
 <ReadingView topics={READING_TOPICS} topicName={(t) => msg.topics[t as ReadingTopic]} onpick={pickReading} />
 <LearnSection label={msg.faq.title} intro={msg.faq.intro.vedic} items={msg.faq.vedic} />
 <PeopleSheet onopen={openPerson} onnew={newChart} {signsOf} />
+<!-- After My people: Sign in opens over it, and closing it hands focus back to that sheet. -->
+<SignInSheet />
 
 <Footer />
 

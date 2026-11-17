@@ -36,7 +36,7 @@ const en = {
 		vedicFull: 'Vedic chart (Jyotish)'
 	},
 	header: {
-		tagline: 'Free. No signup. Open source.',
+		tagline: 'Free chart. Open source.',
 		themeToggle: 'Switch between light and dark mode',
 		light: 'Light',
 		dark: 'Dark',
@@ -87,7 +87,7 @@ const en = {
 		meanNode: 'Mean node',
 		trueNode: 'True node',
 		cast: 'Cast my chart',
-		privacy: 'Calculated in your browser. Nothing is stored on a server.'
+		privacy: 'Calculated in your browser. Kept only if you sign in and save it.'
 	},
 	place: {
 		label: 'Place of birth',
@@ -244,7 +244,9 @@ const en = {
 		source: 'Open source (AGPL-3.0)',
 		engine: 'Calculated with Swiss Ephemeris',
 		places: 'Places: GeoNames (CC BY 4.0)',
-		purpose: 'For entertainment and self-reflection'
+		purpose: 'For entertainment and self-reflection',
+		/** The link to the privacy page. */
+		privacy: 'Privacy'
 	},
 	/** The instructions part of the AI text. The chart data under it always stays in English. */
 	ai: {
@@ -289,7 +291,7 @@ const en = {
 		secondTitle: 'Second person',
 		next: 'Next: second person',
 		edit: 'Edit',
-		secondLocal: 'Their chart is calculated in your browser. Nothing is stored on a server.',
+		secondLocal: 'Their chart is calculated in your browser. Kept only if you sign in and save it.',
 		sameSettings: (s: string) => `Same settings as the first chart: ${s}`,
 		show: 'Show compatibility',
 		cancel: 'Cancel',
@@ -347,7 +349,7 @@ const en = {
 		unknownTime: (who: string) =>
 			`${who}'s birth time is unknown: ignore ${who}'s houses, Ascendant and MC, and treat ${who}'s Moon as approximate.`
 	},
-	/** "My people": charts saved in this browser only. */
+	/** "My people": charts saved in the account (signed out, the ones an earlier version kept in this browser). */
 	people: {
 		title: 'My people',
 		/** The header button (layout B), with the count after it. */
@@ -364,7 +366,7 @@ const en = {
 		thisIsMe: 'This is me',
 		notMe: 'Not me',
 		meTag: 'me',
-		local: 'Saved only in this browser. Nothing goes to a server.',
+		local: 'Saved to your account, encrypted.',
 		cancel: 'Cancel',
 		saveButton: 'Save',
 		savedAs: (name: string) => `Saved as ${name}`,
@@ -377,13 +379,61 @@ const en = {
 		forget: 'Forget',
 		forgetAsk: (name: string) => `Forget ${name}?`,
 		forgetAll: 'Forget everyone',
-		forgetAllAsk: 'Forget everyone saved in this browser?',
-		storage: 'Saved only in this browser on this device. Clearing the browser’s site data removes them too.',
-		failed: 'This browser didn’t allow saving. Private windows often block it.',
+		forgetAllAsk: 'Forget everyone in My people?',
+		storage: 'Saved to your account, encrypted, on every device where you sign in.',
+		failed: 'Couldn’t save. Check the connection and try again.',
 		orSomeoneNew: 'or someone new',
 		newChart: 'New chart',
 		/** A person's line when the birth time is unknown. */
 		timeUnknown: 'time unknown'
+	},
+	/** The free account: the sign-in sheet (an emailed code, or Google), the header's Sign in, and the account in My people. */
+	account: {
+		/** The header button and the People sheet's button. */
+		signIn: 'Sign in',
+		title: 'Sign in to NatalView',
+		lede: 'Keep your charts on every device. Free, no password.',
+		email: 'Email',
+		sendCode: 'Email me a code',
+		/** Between the email button and Google. */
+		or: 'or',
+		google: 'Continue with Google',
+		codeTitle: 'Check your email',
+		codeSent: (email: string) => `We sent a 6-digit code to ${email}.`,
+		code: 'Code',
+		/** The button under the code field. */
+		verify: 'Sign in',
+		resend: 'Send a new code',
+		resendIn: (s: number) => `New code in ${s} s`,
+		otherEmail: 'Use another email',
+		errors: {
+			email: 'That doesn’t look like an email address.',
+			code: 'That code didn’t match. Try again.',
+			expired: 'That code has expired. Send a new one.',
+			unavailable: 'Email sign-in isn’t available right now.',
+			network: 'No connection. Try again.',
+			'too-many': 'Too many tries. Wait a minute and send a new code.'
+		},
+		/** Under the sign-in buttons, before the Privacy link. */
+		fine: 'New here? The same steps create your free account. Your charts are stored encrypted.',
+		privacy: 'Privacy',
+		signedInAs: (email: string) => `Signed in as ${email}`,
+		signOut: 'Sign out',
+		/** Over the list in My people, signed out with people saved in this browser. */
+		keepBanner: 'Sign in to keep these charts on every device.',
+		deleteAccount: 'Delete account',
+		deleteAsk: 'Delete your account and every saved chart? This can’t be undone.',
+		deleteConfirm: 'Delete',
+		/** The sign-in sheet's first line when deleting needs a fresh sign-in. */
+		deleteAgain: 'For safety, sign in again, then delete.',
+		/** The sign-in sheet's first line when it opened from "Save to My people". */
+		saveNeedsAccount: 'Sign in to save charts to My people.',
+		/** Signed in, the account's list couldn't be read: in My people, and on a save that was refused for it. */
+		listFailed: 'Couldn’t load your charts. Check the connection and reload.',
+		/** In My people, when Sign out didn't reach the server: still signed in. */
+		signOutFailed: 'Couldn’t sign out. Check the connection and try again.',
+		/** Signed in, with nobody saved yet: where the list would be in My people. */
+		empty: 'No one saved yet. Make a chart and save it here.'
 	},
 	/** The Vedic (Jyotish) chart page at /vedic. */
 	vedic: {
@@ -558,7 +608,7 @@ const en = {
 				facts: [
 					{ value: '5', label: 'kinds of aspect between the charts' },
 					{ value: '3', label: 'reading focuses: love, friendship, work' },
-					{ value: '0', label: 'things kept on a server about either of you' }
+					{ value: '0', label: 'birth details sent to the AI' }
 				]
 			},
 			vedic: {
@@ -575,23 +625,23 @@ const en = {
 			}
 		},
 		natal: [
-			{ q: 'Is NatalView free?', a: 'Yes. The chart, the full table of positions and the reading on this page are free, and there is nothing to sign up for.' },
+			{ q: 'Is NatalView free?', a: 'Yes. The chart, the full table of positions and the reading on this page are free, and none of it needs an account.' },
 			{ q: 'Do I need my exact birth time?', a: 'For the rising sign and the houses, yes: the rising sign changes about every two hours. Without a time you still get every planet in its sign; just tick the box for an unknown birth time.' },
 			{ q: 'Which zodiac and house system does it use?', a: 'The tropical zodiac and Placidus houses, as most Western astrologers use. Under Settings you can switch to the sidereal zodiac or to another house system, such as Whole Sign, Koch or Equal.' },
 			{ q: 'How accurate is the chart?', a: 'Positions come from the Swiss Ephemeris, the same data professional astrology software uses, for your exact minute and place, with the time zone and daylight saving of that date.' },
-			{ q: 'Is my birth data stored?', a: 'No. Your chart is calculated in your browser, and your birth date, time, place and name never leave it. A reading sends only the computed chart, and nothing is kept.' }
+			{ q: 'Is my birth data stored?', a: 'Only if you save it to My people: then it’s kept in your account, encrypted. Otherwise your chart is calculated in your browser, and your birth date, time, place and name never leave it. A reading sends only the computed chart, and nothing is kept.' }
 		],
 		pair: [
 			{ q: 'How does compatibility work here?', a: 'Both birth charts are calculated and laid side by side. The aspects between one person’s planets and the other’s show where you flow easily and where you rub, the way astrologers read synastry.' },
 			{ q: 'Do we both need exact birth times?', a: 'It helps but is not required. Without a time the rising sign and houses are left out for that person, while the planets still compare.' },
 			{ q: 'Is it free?', a: 'Yes. Both charts, the table of aspects between them and the reading on this page are free, with no signup.' },
-			{ q: 'Is anything stored?', a: 'No. Both charts are calculated in your browser, and nothing about either person is saved on a server. A reading sends only the computed charts, and nothing is kept.' }
+			{ q: 'Is anything stored?', a: 'Only what you save to My people, encrypted in your account. Otherwise both charts are calculated in your browser, and nothing about either person is saved on a server. A reading sends only the computed charts, and nothing is kept.' }
 		],
 		vedic: [
 			{ q: 'Which one is right?', a: 'Both, for what they measure. The Western zodiac follows the seasons, the Vedic one follows the stars. Western astrology reads the first, Jyotish has always read the second.' },
 			{ q: 'Do I need my birth time?', a: 'For the rising sign, yes: it changes about every two hours. The Sun doesn’t need it, and the Moon only rarely does, on a day it changes sign. Without a time, the houses are counted from the Moon’s sign (Chandra lagna).' },
 			{ q: 'Why does my Sun move but not my rising?', a: 'Each point moves only if it sits in the first 24° of its Western sign. Your points sit at different degrees, so they can land differently.' },
-			{ q: 'Is anything stored?', a: 'No. Your chart is calculated in your browser and your birth details never leave it. A reading sends only the computed chart, and nothing is kept.' },
+			{ q: 'Is anything stored?', a: 'Only what you save to My people, encrypted in your account. Otherwise your chart is calculated in your browser and your birth details never leave it. A reading sends only the computed chart, and nothing is kept.' },
 			{ q: 'Which ayanamsa and houses does it use?', a: 'The Lahiri ayanamsa, the one most used in India, and whole-sign houses, as in classical Jyotish.' },
 			{ q: 'What are the periods (dashas)?', a: 'The Vimshottari dasha system divides a life into periods, each ruled by a planet. The page shows the period you are in now, its sub-period and when that sub-period ends.' }
 		]

@@ -59,6 +59,7 @@
 	import type { Person } from '$lib/people/people';
 	import PeopleChips from '$lib/people/PeopleChips.svelte';
 	import PeopleSheet from '$lib/people/PeopleSheet.svelte';
+	import SignInSheet from '$lib/account/SignInSheet.svelte';
 
 	const msg = $derived(i18n.m);
 
@@ -885,6 +886,8 @@
 <LearnSection label={msg.faq.title} intro={addressPage === 'compatibility' ? msg.faq.intro.pair : msg.faq.intro.natal} items={addressPage === 'compatibility' ? msg.faq.pair : msg.faq.natal} />
 <Footer />
 <PeopleSheet onopen={openPerson} onnew={newChart} />
+<!-- After My people: Sign in opens over it, and closing it hands focus back to that sheet. -->
+<SignInSheet />
 
 {#if tableWaiting}
 	<!-- Just the chevron: a caption under it got lost over the text and the background. -->

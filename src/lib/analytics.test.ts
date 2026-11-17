@@ -30,6 +30,18 @@ describe('track', () => {
 		expect(() => track('reading_save', { note: '7:40' })).toThrow();
 		expect(vercelTrack).not.toHaveBeenCalled();
 	});
+
+	it('refuses props that hold an email address', () => {
+		expect(() => track('sign_in_done', { method: 'anna@example.com' })).toThrow();
+		expect(vercelTrack).not.toHaveBeenCalled();
+	});
+});
+
+describe('account events', () => {
+	it('exist', async () => {
+		const { ANALYTICS_EVENTS } = await import('./analytics');
+		for (const e of ['sign_in_start', 'sign_in_code_sent', 'sign_in_done', 'sign_out', 'account_delete']) expect(ANALYTICS_EVENTS).toContain(e);
+	});
 });
 
 describe('scrubUrl', () => {

@@ -26,7 +26,8 @@ export const sameAsEnglish: string[] = [
 	'aspects.opposition',
 	'table.counts',
 	'vedic.d9', 'vedic.table.nakshatra', 'vedic.table.pada',
-	'sky.pause'
+	'sky.pause',
+	'account.code'
 ];
 
 /** French counts: 0 and 1 are singular, 2 and more plural. */
@@ -60,7 +61,7 @@ const fr: Messages = {
 		vedicFull: 'Thème védique (Jyotish)'
 	},
 	header: {
-		tagline: 'Gratuit. Sans inscription. Logiciel libre.',
+		tagline: 'Thème gratuit. Logiciel libre.',
 		themeToggle: 'Basculer entre mode clair et mode sombre',
 		light: 'Clair',
 		dark: 'Sombre',
@@ -110,7 +111,7 @@ const fr: Messages = {
 		meanNode: 'Nœud moyen',
 		trueNode: 'Nœud vrai',
 		cast: 'Calculer mon thème',
-		privacy: 'Calculé dans votre navigateur. Rien n’est stocké sur un serveur.'
+		privacy: 'Calculé dans votre navigateur. Conservé seulement si vous vous connectez et l’enregistrez.'
 	},
 	place: {
 		label: 'Lieu de naissance',
@@ -264,7 +265,8 @@ const fr: Messages = {
 		source: 'Logiciel libre (AGPL-3.0)',
 		engine: 'Calculé avec Swiss Ephemeris',
 		places: 'Lieux : GeoNames (CC BY 4.0)',
-		purpose: 'À des fins de divertissement et d’introspection'
+		purpose: 'À des fins de divertissement et d’introspection',
+		privacy: 'Confidentialité'
 	},
 	ai: {
 		intro: [
@@ -307,7 +309,7 @@ const fr: Messages = {
 		secondTitle: 'Deuxième personne',
 		next: 'Suivant : deuxième personne',
 		edit: 'Modifier',
-		secondLocal: 'Son thème est calculé dans votre navigateur. Rien n’est stocké sur un serveur.',
+		secondLocal: 'Son thème est calculé dans votre navigateur. Conservé seulement si vous vous connectez et l’enregistrez.',
 		sameSettings: (s: string) => `Mêmes réglages que le premier thème : ${s}`,
 		show: 'Afficher la compatibilité',
 		cancel: 'Annuler',
@@ -377,7 +379,7 @@ const fr: Messages = {
 		thisIsMe: 'C’est moi',
 		notMe: 'Ce n’est pas moi',
 		meTag: 'moi',
-		local: 'Enregistré uniquement dans ce navigateur. Rien n’est envoyé à un serveur.',
+		local: 'Enregistré dans votre compte, chiffré.',
 		cancel: 'Annuler',
 		saveButton: 'Enregistrer',
 		savedAs: (name: string) => `Enregistré sous ${name}`,
@@ -389,12 +391,58 @@ const fr: Messages = {
 		forget: 'Oublier',
 		forgetAsk: (name: string) => `Oublier ${name} ?`,
 		forgetAll: 'Tout oublier',
-		forgetAllAsk: 'Oublier toutes les personnes enregistrées dans ce navigateur ?',
-		storage: 'Ces personnes sont enregistrées uniquement dans ce navigateur, sur cet appareil. Effacer les données du site dans le navigateur les supprime aussi.',
-		failed: 'Ce navigateur n’a pas autorisé l’enregistrement. Les fenêtres privées le bloquent souvent.',
+		forgetAllAsk: 'Oublier toutes les personnes de Mes proches ?',
+		storage: 'Ces personnes sont enregistrées dans votre compte, chiffrées, et vous les retrouvez sur chaque appareil où vous vous connectez.',
+		failed: 'Impossible d’enregistrer. Vérifiez la connexion et réessayez.',
 		orSomeoneNew: 'ou une nouvelle personne',
 		newChart: 'Nouveau thème',
 		timeUnknown: 'heure inconnue'
+	},
+	/** The free account: the sign-in sheet (an emailed code, or Google), the header's Sign in, and the account in My people. */
+	account: {
+		/** The header button and the People sheet's button. */
+		signIn: 'Se connecter',
+		title: 'Se connecter à NatalView',
+		lede: 'Retrouvez vos thèmes sur tous vos appareils. Gratuit, sans mot de passe.',
+		email: 'E-mail',
+		sendCode: 'Recevoir un code par e-mail',
+		/** Between the email button and Google. */
+		or: 'ou',
+		google: 'Continuer avec Google',
+		codeTitle: 'Consultez vos e-mails',
+		codeSent: (email: string) => `Nous avons envoyé un code à 6 chiffres à ${email}.`,
+		code: 'Code',
+		/** The button under the code field. */
+		verify: 'Se connecter',
+		resend: 'Envoyer un nouveau code',
+		resendIn: (s: number) => `Nouveau code dans ${s} s`,
+		otherEmail: 'Utiliser une autre adresse',
+		errors: {
+			email: 'Cette adresse e-mail ne semble pas valide.',
+			code: 'Ce code ne correspond pas. Réessayez.',
+			expired: 'Ce code a expiré. Demandez-en un nouveau.',
+			unavailable: 'La connexion par e-mail n’est pas disponible pour le moment.',
+			network: 'Pas de connexion. Réessayez.',
+			'too-many': 'Trop d’essais. Attendez une minute et demandez un nouveau code.'
+		},
+		/** Under the sign-in buttons, before the Privacy link. */
+		fine: 'Première visite ? Les mêmes étapes créent votre compte gratuit. Vos thèmes sont stockés chiffrés.',
+		privacy: 'Confidentialité',
+		signedInAs: (email: string) => `Compte : ${email}`,
+		signOut: 'Se déconnecter',
+		/** Over the list in My people, signed out with people saved in this browser. */
+		keepBanner: 'Connectez-vous pour garder ces thèmes sur tous vos appareils.',
+		deleteAccount: 'Supprimer le compte',
+		deleteAsk: 'Supprimer votre compte et tous les thèmes enregistrés ? C’est définitif.',
+		deleteConfirm: 'Supprimer',
+		/** The sign-in sheet's first line when deleting needs a fresh sign-in. */
+		deleteAgain: 'Par sécurité, reconnectez-vous, puis supprimez le compte.',
+		/** The sign-in sheet's first line when it opened from "Save to My people". */
+		saveNeedsAccount: 'Connectez-vous pour enregistrer des thèmes dans Mes proches.',
+		/** Signed in, the account's list couldn't be read: in My people, and on a save that was refused for it. */
+		listFailed: 'Impossible de charger vos thèmes. Vérifiez la connexion et rechargez la page.',
+		signOutFailed: 'Impossible de se déconnecter. Vérifiez la connexion et réessayez.',
+		empty: 'Vous n’avez encore enregistré personne. Créez un thème et enregistrez-le ici.'
 	},
 	/** The Vedic (Jyotish) chart page at /vedic. */
 	vedic: {
@@ -537,7 +585,7 @@ const fr: Messages = {
 				facts: [
 					{ value: '5', label: 'types d’aspect entre les thèmes' },
 					{ value: '3', label: 'axes de lecture : amour, amitié, travail' },
-					{ value: '0', label: 'données sur l’une ou l’autre personne stockées sur un serveur' }
+					{ value: '0', label: 'données de naissance envoyées à l’IA' }
 				]
 			},
 			vedic: {
@@ -558,19 +606,19 @@ const fr: Messages = {
 			{ q: 'Faut-il connaître son heure de naissance exacte ?', a: 'Pour l’Ascendant et les maisons, oui : l’Ascendant change environ toutes les deux heures. Sans heure, vous voyez tout de même chaque planète dans son signe. Il suffit de cocher « Je ne connais pas l’heure de naissance ».' },
 			{ q: 'Quel zodiaque et quel système de maisons sont utilisés ?', a: 'Le zodiaque tropical et les maisons Placidus, les plus courants en astrologie occidentale. Dans Réglages, vous pouvez passer au zodiaque sidéral ou à un autre système de maisons, comme Signes entiers, Koch ou Maisons égales.' },
 			{ q: 'Le thème est-il précis ?', a: 'Les positions viennent de la Swiss Ephemeris, les mêmes données que celles des logiciels d’astrologie professionnels, pour la minute et le lieu exacts de votre naissance, avec le fuseau horaire et l’heure d’été de cette date.' },
-			{ q: 'Mes données de naissance sont-elles stockées ?', a: 'Non. Votre thème est calculé dans votre navigateur, et vos date, heure et lieu de naissance ainsi que votre nom n’en sortent jamais. Une lecture n’envoie que le thème calculé, et rien n’est conservé.' }
+			{ q: 'Mes données de naissance sont-elles stockées ?', a: 'Seulement si vous les enregistrez dans Mes proches : elles sont alors conservées chiffrées dans votre compte. Sinon, votre thème est calculé dans votre navigateur, et vos date, heure et lieu de naissance ainsi que votre nom n’en sortent jamais. Une lecture n’envoie que le thème calculé, et rien n’est conservé.' }
 		],
 		pair: [
 			{ q: 'Comment fonctionne la compatibilité ici ?', a: 'Les deux thèmes astraux sont calculés et placés côte à côte. Les aspects entre les planètes d’une personne et celles de l’autre montrent où le courant passe facilement et où il y a des frictions, comme on lit une synastrie en astrologie.' },
 			{ q: 'Faut-il les deux heures de naissance exactes ?', a: 'C’est mieux, mais ce n’est pas obligatoire. Sans heure, l’Ascendant et les maisons de cette personne sont laissés de côté, mais les planètes se comparent quand même.' },
 			{ q: 'Est-ce gratuit ?', a: 'Oui. Les deux thèmes, le tableau des aspects entre eux et la lecture sur cette page sont gratuits, sans inscription.' },
-			{ q: 'Quelque chose est-il stocké ?', a: 'Non. Les deux thèmes sont calculés dans votre navigateur, et rien sur l’une ou l’autre personne n’est enregistré sur un serveur. Une lecture n’envoie que les thèmes calculés, et rien n’est conservé.' }
+			{ q: 'Quelque chose est-il stocké ?', a: 'Seulement ce que vous enregistrez dans Mes proches, chiffré dans votre compte. Sinon, les deux thèmes sont calculés dans votre navigateur, et rien sur l’une ou l’autre personne n’est enregistré sur un serveur. Une lecture n’envoie que les thèmes calculés, et rien n’est conservé.' }
 		],
 		vedic: [
 			{ q: 'Lequel est le bon ?', a: 'Les deux, pour ce qu’ils mesurent. Le zodiaque occidental suit les saisons, le védique suit les étoiles. L’astrologie occidentale lit le premier, le Jyotish a toujours lu le second.' },
 			{ q: 'Ai-je besoin de mon heure de naissance ?', a: 'Pour l’Ascendant, oui : il change environ toutes les deux heures. Le Soleil n’en a pas besoin, et la Lune rarement, le jour où elle change de signe. Sans heure, les maisons sont comptées depuis le signe de la Lune (Chandra lagna).' },
 			{ q: 'Pourquoi mon Soleil change-t-il de signe, mais pas mon Ascendant ?', a: 'Un point ne se décale que s’il se trouve dans les 24 premiers degrés de son signe occidental. Vos points sont à des degrés différents, ils peuvent donc tomber différemment.' },
-			{ q: 'Quelque chose est-il stocké ?', a: 'Non. Votre thème est calculé dans votre navigateur et vos données de naissance n’en sortent jamais. Une lecture n’envoie que le thème calculé, et rien n’est conservé.' },
+			{ q: 'Quelque chose est-il stocké ?', a: 'Seulement ce que vous enregistrez dans Mes proches, chiffré dans votre compte. Sinon, votre thème est calculé dans votre navigateur et vos données de naissance n’en sortent jamais. Une lecture n’envoie que le thème calculé, et rien n’est conservé.' },
 			{ q: 'Quel ayanamsa et quelles maisons sont utilisés ?', a: 'L’ayanamsa Lahiri, le plus utilisé en Inde, et les maisons en signes entiers, comme dans le Jyotish classique.' },
 			{ q: 'Que sont les périodes (dashas) ?', a: 'Le système des dashas Vimshottari divise une vie en périodes, chacune gouvernée par une planète. La page montre la période dans laquelle vous êtes, sa sous-période et la date où cette sous-période se termine.' }
 		]

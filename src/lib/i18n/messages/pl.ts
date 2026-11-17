@@ -1,7 +1,9 @@
 import type { Messages } from '../index';
 
 /** Key paths that are rightly identical to English in this language (e.g. a planet name). */
-export const sameAsEnglish: string[] = ['pair.numbered', 'pair.orb', 'reading.orb', 'bodies.mars', 'bodies.saturn', 'bodies.lilith', 'bodies.chiron', 'bodies.vertex', 'share.incognito', 'vedic.d9', 'vedic.table.pada'];
+export const sameAsEnglish: string[] = [
+	'pair.numbered', 'pair.orb', 'reading.orb', 'bodies.mars', 'bodies.saturn', 'bodies.lilith', 'bodies.chiron', 'bodies.vertex', 'share.incognito', 'vedic.d9', 'vedic.table.pada',
+];
 
 const plural = new Intl.PluralRules('pl');
 const POINTS: Record<string, string> = { one: 'punkt', few: 'punkty', many: 'punktów', other: 'punktu' };
@@ -41,7 +43,7 @@ const pl: Messages = {
 		vedicFull: 'Horoskop wedyjski (Jyotish)'
 	},
 	header: {
-		tagline: 'Za darmo. Bez rejestracji. Otwarty kod.',
+		tagline: 'Darmowy horoskop. Otwarty kod.',
 		themeToggle: 'Przełącz tryb jasny lub ciemny',
 		light: 'Jasny',
 		dark: 'Ciemny',
@@ -91,7 +93,7 @@ const pl: Messages = {
 		meanNode: 'Węzeł średni',
 		trueNode: 'Węzeł prawdziwy',
 		cast: 'Oblicz mój horoskop',
-		privacy: 'Obliczane w twojej przeglądarce. Nic nie jest zapisywane na serwerze.'
+		privacy: 'Obliczane w twojej przeglądarce. Zapisywane tylko, jeśli się zalogujesz i zapiszesz.'
 	},
 	place: {
 		label: 'Miejsce urodzenia',
@@ -247,7 +249,8 @@ const pl: Messages = {
 		source: 'Otwarty kod (AGPL-3.0)',
 		engine: 'Obliczono za pomocą Swiss Ephemeris',
 		places: 'Miejsca: GeoNames (CC BY 4.0)',
-		purpose: 'Dla rozrywki i autorefleksji'
+		purpose: 'Dla rozrywki i autorefleksji',
+		privacy: 'Prywatność'
 	},
 	ai: {
 		intro: [
@@ -290,7 +293,7 @@ const pl: Messages = {
 		secondTitle: 'Druga osoba',
 		next: 'Dalej: druga osoba',
 		edit: 'Edytuj',
-		secondLocal: 'Horoskop drugiej osoby jest obliczany w twojej przeglądarce. Nic nie jest zapisywane na serwerze.',
+		secondLocal: 'Horoskop drugiej osoby jest obliczany w twojej przeglądarce. Zapisywany tylko, jeśli się zalogujesz i go zapiszesz.',
 		sameSettings: (s: string) => `Te same ustawienia co w pierwszym horoskopie: ${s}`,
 		show: 'Pokaż zgodność',
 		cancel: 'Anuluj',
@@ -360,7 +363,7 @@ const pl: Messages = {
 		thisIsMe: 'To ja',
 		notMe: 'To nie ja',
 		meTag: 'ja',
-		local: 'Zapisane tylko w tej przeglądarce. Nic nie trafia na serwer.',
+		local: 'Zapisane na twoim koncie, zaszyfrowane.',
 		cancel: 'Anuluj',
 		saveButton: 'Zapisz',
 		savedAs: (name: string) => `Zapisano jako ${name}`,
@@ -372,12 +375,58 @@ const pl: Messages = {
 		forget: 'Usuń',
 		forgetAsk: (name: string) => `Usunąć ${name}?`,
 		forgetAll: 'Usuń wszystko',
-		forgetAllAsk: 'Usunąć wszystkie osoby zapisane w tej przeglądarce?',
-		storage: 'Zapisane tylko w tej przeglądarce na tym urządzeniu. Wyczyszczenie danych witryny w przeglądarce też je usunie.',
-		failed: 'Ta przeglądarka nie pozwoliła na zapis. Okna prywatne często to blokują.',
+		forgetAllAsk: 'Usunąć wszystkie osoby z „Moi ludzie”?',
+		storage: 'Zapisane na twoim koncie, zaszyfrowane, na każdym urządzeniu, na którym się zalogujesz.',
+		failed: 'Nie udało się zapisać. Sprawdź połączenie i spróbuj jeszcze raz.',
 		orSomeoneNew: 'albo nowa osoba',
 		newChart: 'Nowy horoskop',
 		timeUnknown: 'godzina nieznana'
+	},
+	/** The free account: the sign-in sheet (an emailed code, or Google), the header's Sign in, and the account in My people. */
+	account: {
+		/** The header button and the People sheet's button. */
+		signIn: 'Zaloguj się',
+		title: 'Zaloguj się do NatalView',
+		lede: 'Twoje horoskopy na każdym urządzeniu. Za darmo, bez hasła.',
+		email: 'E-mail',
+		sendCode: 'Wyślij mi kod',
+		/** Between the email button and Google. */
+		or: 'lub',
+		google: 'Kontynuuj z Google',
+		codeTitle: 'Sprawdź pocztę',
+		codeSent: (email: string) => `Wysłaliśmy 6-cyfrowy kod na adres ${email}.`,
+		code: 'Kod',
+		/** The button under the code field. */
+		verify: 'Zaloguj się',
+		resend: 'Wyślij nowy kod',
+		resendIn: (s: number) => `Nowy kod za ${s} s`,
+		otherEmail: 'Użyj innego adresu',
+		errors: {
+			email: 'To nie wygląda na adres e-mail.',
+			code: 'Ten kod nie pasuje. Spróbuj jeszcze raz.',
+			expired: 'Ten kod wygasł. Wyślij nowy.',
+			unavailable: 'Logowanie przez e-mail jest teraz niedostępne.',
+			network: 'Brak połączenia. Spróbuj jeszcze raz.',
+			'too-many': 'Za dużo prób. Odczekaj minutę i wyślij nowy kod.'
+		},
+		/** Under the sign-in buttons, before the Privacy link. */
+		fine: 'Pierwszy raz tutaj? Te same kroki założą ci darmowe konto. Twoje horoskopy są przechowywane w formie zaszyfrowanej.',
+		privacy: 'Prywatność',
+		signedInAs: (email: string) => `Zalogowano jako ${email}`,
+		signOut: 'Wyloguj się',
+		/** Over the list in My people, signed out with people saved in this browser. */
+		keepBanner: 'Zaloguj się, aby mieć te horoskopy na każdym urządzeniu.',
+		deleteAccount: 'Usuń konto',
+		deleteAsk: 'Usunąć konto i wszystkie zapisane horoskopy? Tego nie da się cofnąć.',
+		deleteConfirm: 'Usuń',
+		/** The sign-in sheet's first line when deleting needs a fresh sign-in. */
+		deleteAgain: 'Dla bezpieczeństwa zaloguj się ponownie, a potem usuń konto.',
+		/** The sign-in sheet's first line when it opened from "Save to My people". */
+		saveNeedsAccount: 'Zaloguj się, aby zapisywać horoskopy w „Moi ludzie”.',
+		/** Signed in, the account's list couldn't be read: in My people, and on a save that was refused for it. */
+		listFailed: 'Nie udało się wczytać twoich horoskopów. Sprawdź połączenie i odśwież stronę.',
+		signOutFailed: 'Nie udało się wylogować. Sprawdź połączenie i spróbuj jeszcze raz.',
+		empty: 'Nikogo tu jeszcze nie ma. Zrób horoskop i zapisz go tutaj.'
 	},
 	/** The Vedic (Jyotish) chart page at /vedic. */
 	vedic: {
@@ -520,7 +569,7 @@ const pl: Messages = {
 				facts: [
 					{ value: '5', label: 'rodzajów aspektów między horoskopami' },
 					{ value: '3', label: 'tematy odczytu: miłość, przyjaźń, praca' },
-					{ value: '0', label: 'danych o was zapisanych na serwerze' }
+					{ value: '0', label: 'danych urodzenia wysłanych do AI' }
 				]
 			},
 			vedic: {
@@ -541,19 +590,19 @@ const pl: Messages = {
 			{ q: 'Czy potrzebuję dokładnej godziny urodzenia?', a: 'Do ascendentu i domów tak: ascendent zmienia się mniej więcej co dwie godziny. Bez godziny nadal zobaczysz każdą planetę w jej znaku; wystarczy zaznaczyć „Nie znam godziny urodzenia”.' },
 			{ q: 'Jaki zodiak i system domów są tu używane?', a: 'Zodiak tropikalny i domy Placidusa, jak u większości astrologów zachodnich. W „Ustawieniach” możesz przełączyć się na zodiak syderyczny albo inny system domów, np. całe znaki, Koch lub domy równe.' },
 			{ q: 'Jak dokładny jest horoskop?', a: 'Położenia pochodzą ze Swiss Ephemeris, tych samych danych, z których korzysta profesjonalne oprogramowanie astrologiczne, dla twojej dokładnej minuty i miejsca, ze strefą czasową i czasem letnim obowiązującymi tego dnia.' },
-			{ q: 'Czy moje dane urodzenia są zapisywane?', a: 'Nie. Horoskop jest obliczany w twojej przeglądarce, a data, godzina, miejsce urodzenia i imię nigdy jej nie opuszczają. Do odczytu wysyłany jest tylko obliczony horoskop i nic nie zostaje zapisane.' }
+			{ q: 'Czy moje dane urodzenia są zapisywane?', a: 'Tylko jeśli zapiszesz je w „Moi ludzie”: wtedy są przechowywane na twoim koncie, zaszyfrowane. W przeciwnym razie horoskop jest obliczany w twojej przeglądarce, a data, godzina, miejsce urodzenia i imię nigdy jej nie opuszczają. Do odczytu wysyłany jest tylko obliczony horoskop i nic nie zostaje zapisane.' }
 		],
 		pair: [
 			{ q: 'Jak działa tutaj zgodność?', a: 'Oba horoskopy urodzeniowe są obliczane i kładzione obok siebie. Aspekty między planetami jednej osoby a planetami drugiej pokazują, gdzie dogadujecie się bez trudu, a gdzie się ścieracie: tak astrologowie czytają synastrię.' },
 			{ q: 'Czy potrzebne są dokładne godziny urodzenia obu osób?', a: 'Przydają się, ale nie są konieczne. Jeśli godzina jest nieznana, ascendent i domy tej osoby są pomijane, a planety i tak są porównywane.' },
 			{ q: 'Czy to za darmo?', a: 'Tak. Oba horoskopy, tabela aspektów między nimi i odczyt na tej stronie są darmowe, bez rejestracji.' },
-			{ q: 'Czy coś jest zapisywane?', a: 'Nie. Oba horoskopy są obliczane w twojej przeglądarce i nic o żadnej z tych osób nie jest zapisywane na serwerze. Do odczytu wysyłane są tylko obliczone horoskopy i nic nie zostaje zapisane.' }
+			{ q: 'Czy coś jest zapisywane?', a: 'Tylko to, co zapiszesz w „Moi ludzie”, zaszyfrowane na twoim koncie. W przeciwnym razie oba horoskopy są obliczane w twojej przeglądarce i nic o żadnej z tych osób nie jest zapisywane na serwerze. Do odczytu wysyłane są tylko obliczone horoskopy i nic nie zostaje zapisane.' }
 		],
 		vedic: [
 			{ q: 'Który jest właściwy?', a: 'Oba, każdy w tym, co mierzy. Zodiak zachodni podąża za porami roku, wedyjski za gwiazdami. Astrologia zachodnia czyta pierwszy, a Jyotish od zawsze czyta drugi.' },
 			{ q: 'Czy potrzebuję godziny urodzenia?', a: 'Do ascendentu tak: zmienia się mniej więcej co dwie godziny. Słońce jej nie potrzebuje, a Księżyc tylko rzadko, w dniu, w którym zmienia znak. Bez godziny domy liczy się od znaku Księżyca (Chandra lagna).' },
 			{ q: 'Dlaczego moje Słońce się przesuwa, a ascendent nie?', a: 'Każdy punkt przesuwa się tylko wtedy, gdy leży w pierwszych 24° swojego znaku zachodniego. Twoje punkty leżą na różnych stopniach, więc mogą trafić w różne miejsca.' },
-			{ q: 'Czy coś jest zapisywane?', a: 'Nie. Horoskop jest obliczany w twojej przeglądarce, a dane urodzenia nigdy jej nie opuszczają. Do odczytu wysyłany jest tylko obliczony horoskop i nic nie zostaje zapisane.' },
+			{ q: 'Czy coś jest zapisywane?', a: 'Tylko to, co zapiszesz w „Moi ludzie”, zaszyfrowane na twoim koncie. W przeciwnym razie horoskop jest obliczany w twojej przeglądarce, a dane urodzenia nigdy jej nie opuszczają. Do odczytu wysyłany jest tylko obliczony horoskop i nic nie zostaje zapisane.' },
 			{ q: 'Jaka ajanamsa i jakie domy są tu używane?', a: 'Ajanamsa Lahiri, najczęściej używana w Indiach, i domy całych znaków, jak w klasycznym Jyotish.' },
 			{ q: 'Czym są okresy (dasze)?', a: 'System dasz Vimshottari dzieli życie na okresy, a każdym rządzi jedna planeta. Strona pokazuje twój obecny okres, jego podokres i to, kiedy ten podokres się kończy.' }
 		]

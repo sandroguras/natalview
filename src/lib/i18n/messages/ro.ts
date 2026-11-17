@@ -6,7 +6,7 @@ export const sameAsEnglish: string[] = [
 	'bodies.venus', 'bodies.jupiter', 'bodies.saturn', 'bodies.uranus', 'bodies.pluto',
 	'bodies.lilith', 'bodies.chiron', 'bodies.vertex', 'signs[9]',
 	'form.zodiac', 'form.tropical', 'table.modes.fixed', 'table.modes.mutable', 'table.separatingShort', 'share.incognito',
-	'vedic.d9', 'vedic.table.nakshatra', 'vedic.table.pada'
+	'vedic.d9', 'vedic.table.nakshatra', 'vedic.table.pada',
 ];
 
 /** Romanian counts: 1 punct, 2–19 puncte, 20 de puncte (Intl: one, few, other). */
@@ -41,7 +41,7 @@ const ro: Messages = {
 		vedicFull: 'Hartă vedică (Jyotish)'
 	},
 	header: {
-		tagline: 'Gratuit. Fără cont. Cod deschis.',
+		tagline: 'Hartă gratuită. Cod deschis.',
 		themeToggle: 'Comută între modul luminos și cel întunecat',
 		light: 'Luminos',
 		dark: 'Întunecat',
@@ -91,7 +91,7 @@ const ro: Messages = {
 		meanNode: 'Nod mediu',
 		trueNode: 'Nod adevărat',
 		cast: 'Calculează-mi harta',
-		privacy: 'Calculat în browserul tău. Nimic nu se salvează pe un server.'
+		privacy: 'Calculat în browserul tău. Se păstrează doar dacă te conectezi și o salvezi.'
 	},
 	place: {
 		label: 'Locul nașterii',
@@ -247,7 +247,8 @@ const ro: Messages = {
 		source: 'Cod deschis (AGPL-3.0)',
 		engine: 'Calculat cu Swiss Ephemeris',
 		places: 'Localități: GeoNames (CC BY 4.0)',
-		purpose: 'Pentru divertisment și autocunoaștere'
+		purpose: 'Pentru divertisment și autocunoaștere',
+		privacy: 'Confidențialitate'
 	},
 	ai: {
 		intro: [
@@ -290,7 +291,7 @@ const ro: Messages = {
 		secondTitle: 'A doua persoană',
 		next: 'Continuă: a doua persoană',
 		edit: 'Modifică',
-		secondLocal: 'Harta celei de-a doua persoane se calculează în browserul tău. Nimic nu se salvează pe un server.',
+		secondLocal: 'Harta celei de-a doua persoane se calculează în browserul tău. Se păstrează doar dacă te conectezi și o salvezi.',
 		sameSettings: (s: string) => `Aceleași setări ca la prima hartă: ${s}`,
 		show: 'Arată compatibilitatea',
 		cancel: 'Anulează',
@@ -360,7 +361,7 @@ const ro: Messages = {
 		thisIsMe: 'Sunt eu',
 		notMe: 'Nu sunt eu',
 		meTag: 'eu',
-		local: 'Salvat doar în acest browser. Nimic nu ajunge pe un server.',
+		local: 'Se salvează în contul tău, criptată.',
 		cancel: 'Anulează',
 		saveButton: 'Salvează',
 		savedAs: (name: string) => `S-a salvat ca ${name}`,
@@ -372,12 +373,58 @@ const ro: Messages = {
 		forget: 'Uită',
 		forgetAsk: (name: string) => `Uiți de ${name}?`,
 		forgetAll: 'Uită toate persoanele',
-		forgetAllAsk: 'Uiți toate persoanele salvate în acest browser?',
-		storage: 'Salvate doar în acest browser, pe acest dispozitiv. Dacă ștergi datele site-ului din browser, dispar și ele.',
-		failed: 'Acest browser nu a permis salvarea. Ferestrele private o blochează adesea.',
+		forgetAllAsk: 'Uiți toate persoanele din Oamenii mei?',
+		storage: 'Salvate în contul tău, criptate, pe orice dispozitiv pe care te conectezi.',
+		failed: 'Nu s-a putut salva. Verifică conexiunea și încearcă din nou.',
 		orSomeoneNew: 'sau cineva nou',
 		newChart: 'Hartă nouă',
 		timeUnknown: 'oră necunoscută'
+	},
+	/** The free account: the sign-in sheet (an emailed code, or Google), the header's Sign in, and the account in My people. */
+	account: {
+		/** The header button and the People sheet's button. */
+		signIn: 'Conectează-te',
+		title: 'Conectează-te la NatalView',
+		lede: 'Hărțile tale pe toate dispozitivele. Gratuit, fără parolă.',
+		email: 'E-mail',
+		sendCode: 'Trimite-mi un cod',
+		/** Between the email button and Google. */
+		or: 'sau',
+		google: 'Continuă cu Google',
+		codeTitle: 'Verifică-ți e-mailul',
+		codeSent: (email: string) => `Am trimis un cod de 6 cifre la ${email}.`,
+		code: 'Cod',
+		/** The button under the code field. */
+		verify: 'Conectează-te',
+		resend: 'Trimite un cod nou',
+		resendIn: (s: number) => `Cod nou în ${s} s`,
+		otherEmail: 'Folosește alt e-mail',
+		errors: {
+			email: 'Nu pare a fi o adresă de e-mail.',
+			code: 'Codul nu se potrivește. Încearcă din nou.',
+			expired: 'Codul a expirat. Cere unul nou.',
+			unavailable: 'Conectarea prin e-mail nu este disponibilă acum.',
+			network: 'Nu există conexiune. Încearcă din nou.',
+			'too-many': 'Prea multe încercări. Așteaptă un minut și cere un cod nou.'
+		},
+		/** Under the sign-in buttons, before the Privacy link. */
+		fine: 'Prima dată aici? Aceiași pași îți creează contul gratuit. Hărțile tale sunt stocate criptat.',
+		privacy: 'Confidențialitate',
+		signedInAs: (email: string) => `Contul tău: ${email}`,
+		signOut: 'Deconectează-te',
+		/** Over the list in My people, signed out with people saved in this browser. */
+		keepBanner: 'Conectează-te ca să păstrezi aceste hărți pe toate dispozitivele.',
+		deleteAccount: 'Șterge contul',
+		deleteAsk: 'Ștergi contul și toate hărțile salvate? Nu se poate anula.',
+		deleteConfirm: 'Șterge',
+		/** The sign-in sheet's first line when deleting needs a fresh sign-in. */
+		deleteAgain: 'Pentru siguranță, conectează-te din nou, apoi șterge contul.',
+		/** The sign-in sheet's first line when it opened from "Save to My people". */
+		saveNeedsAccount: 'Conectează-te ca să salvezi hărți în Oamenii mei.',
+		/** Signed in, the account's list couldn't be read: in My people, and on a save that was refused for it. */
+		listFailed: 'Nu ți-am putut încărca hărțile. Verifică conexiunea și reîncarcă pagina.',
+		signOutFailed: 'Nu te-am putut deconecta. Verifică conexiunea și încearcă din nou.',
+		empty: 'Încă n-ai salvat pe nimeni. Fă o hartă și salveaz-o aici.'
 	},
 	/** The Vedic (Jyotish) chart page at /vedic. */
 	vedic: {
@@ -520,7 +567,7 @@ const ro: Messages = {
 				facts: [
 					{ value: '5', label: 'tipuri de aspecte între hărți' },
 					{ value: '3', label: 'teme de interpretare: dragoste, prietenie, muncă' },
-					{ value: '0', label: 'date despre voi păstrate pe un server' }
+					{ value: '0', label: 'date de naștere trimise către AI' }
 				]
 			},
 			vedic: {
@@ -541,19 +588,19 @@ const ro: Messages = {
 			{ q: 'Am nevoie de ora exactă a nașterii?', a: 'Pentru Ascendent și case, da: Ascendentul se schimbă cam la fiecare două ore. Fără oră primești totuși fiecare planetă în semnul ei; doar bifează „Nu știu ora nașterii”.' },
 			{ q: 'Ce zodiac și ce sistem de case folosește?', a: 'Zodiacul tropical și casele Placidus, ca la majoritatea astrologilor occidentali. În Setări poți trece la zodiacul sideral sau la alt sistem de case, de exemplu semne întregi, Koch sau case egale.' },
 			{ q: 'Cât de exactă este harta?', a: 'Pozițiile provin din Swiss Ephemeris, aceleași date pe care le folosesc programele profesionale de astrologie, pentru minutul și locul exact al nașterii tale, cu fusul orar și ora de vară din acea zi.' },
-			{ q: 'Datele mele de naștere sunt stocate?', a: 'Nu. Harta ta se calculează în browserul tău, iar data, ora, locul nașterii și numele tău nu ies niciodată din el. O interpretare trimite doar harta calculată și nu se păstrează nimic.' }
+			{ q: 'Datele mele de naștere sunt stocate?', a: 'Doar dacă le salvezi în Oamenii mei: atunci se păstrează criptate în contul tău. Altfel, harta ta se calculează în browserul tău, iar data, ora, locul nașterii și numele tău nu ies niciodată din el. O interpretare trimite doar harta calculată și nu se păstrează nimic.' }
 		],
 		pair: [
 			{ q: 'Cum funcționează aici compatibilitatea?', a: 'Ambele hărți natale sunt calculate și puse una lângă alta. Aspectele dintre planetele unei persoane și cele ale celeilalte arată unde vă înțelegeți ușor și unde apar frecări, așa cum citesc astrologii sinastria.' },
 			{ q: 'E nevoie de ora exactă a nașterii pentru ambele persoane?', a: 'Ajută, dar nu e obligatoriu. Fără oră, Ascendentul și casele acelei persoane sunt lăsate deoparte, dar planetele se compară în continuare.' },
 			{ q: 'Este gratuit?', a: 'Da. Ambele hărți, tabelul aspectelor dintre ele și interpretarea de pe această pagină sunt gratuite, fără cont.' },
-			{ q: 'Se stochează ceva?', a: 'Nu. Ambele hărți se calculează în browserul tău și nimic despre vreuna dintre persoane nu se salvează pe un server. O interpretare trimite doar hărțile calculate și nu se păstrează nimic.' }
+			{ q: 'Se stochează ceva?', a: 'Doar ce salvezi în Oamenii mei, criptat în contul tău. Altfel, ambele hărți se calculează în browserul tău și nimic despre vreuna dintre persoane nu se salvează pe un server. O interpretare trimite doar hărțile calculate și nu se păstrează nimic.' }
 		],
 		vedic: [
 			{ q: 'Care dintre ele e corect?', a: 'Amândouă, pentru ceea ce măsoară. Zodiacul occidental urmează anotimpurile, cel vedic urmează stelele. Astrologia occidentală îl citește pe primul, Jyotish l-a citit dintotdeauna pe al doilea.' },
 			{ q: 'Am nevoie de ora nașterii?', a: 'Pentru Ascendent, da: se schimbă cam la fiecare două ore. Soarele nu are nevoie de ea, iar Luna doar rareori, în ziua în care își schimbă semnul. Fără oră, casele se numără de la semnul Lunii (Chandra lagna).' },
 			{ q: 'De ce mi se mută Soarele, dar nu și Ascendentul?', a: 'Un punct se mută doar dacă se află în primele 24° ale semnului său occidental. Punctele tale stau la grade diferite, așa că pot ajunge în locuri diferite.' },
-			{ q: 'Se stochează ceva?', a: 'Nu. Harta ta se calculează în browserul tău, iar datele tale de naștere nu ies niciodată din el. O interpretare trimite doar harta calculată și nu se păstrează nimic.' },
+			{ q: 'Se stochează ceva?', a: 'Doar ce salvezi în Oamenii mei, criptat în contul tău. Altfel, harta ta se calculează în browserul tău, iar datele tale de naștere nu ies niciodată din el. O interpretare trimite doar harta calculată și nu se păstrează nimic.' },
 			{ q: 'Ce ayanamsa și ce case folosește?', a: 'Ayanamsa Lahiri, cea mai folosită în India, și casele pe semne întregi, ca în Jyotish-ul clasic.' },
 			{ q: 'Ce sunt perioadele (dasha)?', a: 'Sistemul Vimshottari dasha împarte viața în perioade, fiecare guvernată de o planetă. Pagina arată perioada în care te afli acum, subperioada ei și când se încheie acea subperioadă.' }
 		]
