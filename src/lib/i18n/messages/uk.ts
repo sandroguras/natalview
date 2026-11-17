@@ -154,10 +154,8 @@ const uk: Messages = {
 		share: 'Поділитися',
 		copyLink: 'Копіювати посилання',
 		copied: 'Скопійовано',
-		deep: 'Глибокий розбір, прогноз на рік',
 		makeOwn: 'Побудувати свою карту',
-		editDetails: 'Змінити дані',
-		gotIt: 'Зрозуміло'
+		editDetails: 'Змінити дані'
 	},
 	download: {
 		image: 'Зображення',
@@ -185,11 +183,6 @@ const uk: Messages = {
 		/** Over "Copy link" while incognito is on. */
 		incognitoOn: 'Увімкнено режим інкогніто'
 	},
-	deep: {
-		title: 'Глибокий розбір',
-		body: 'Незабаром. Ми перевіряємо, чи це потрібно людям. Гроші не списано.',
-		hint: 'А поки що кнопка «Отримати мій розбір» напише розбір просто тут.'
-	},
 	/** The on-site reading: the button, the reading view and its messages. */
 	reading: {
 		get: 'Отримати мій розбір',
@@ -199,6 +192,8 @@ const uk: Messages = {
 		sub: (topic: string) => `пишеться тут, лише для тебе: ${topic}`,
 		privacy: 'Твоя карта (положення планет, але не твоє ім’я) надсилається до Claude від Anthropic, щоб написати розбір. Вона не використовується для навчання, і ми не зберігаємо ні карту, ні розбір.',
 		title: (topic: string) => `Твій розбір · ${topic}`,
+		/** The view's title when there is no reading to name (the account turned it away). */
+		titlePlain: 'Твій розбір',
 		titlePair: (topic: string) => `Ваша сумісність · ${topic}`,
 		close: 'Закрити',
 		notice: 'Ми не зберігаємо твій розбір. Якщо піти зі сторінки або оновити її, він зникне, тож збережи його, перш ніж піти.',
@@ -445,7 +440,7 @@ const uk: Messages = {
 		saveNeedsAccount: 'Увійди, щоб зберігати карти в «Мої люди».',
 		/** The sign-in sheet's first line when a reading, or the text for AI, needs an account. */
 		readNeedsAccount: 'Увійди, щоб прочитати свою карту. Це безкоштовно.',
-		readPlanNeedsAccount: 'Спочатку увійди. Тлумачення пари, неба й ведичної карти входять у місячний план.',
+		readPlanNeedsAccount: 'Спочатку увійди. Розбори пари, неба й ведичної карти входять у місячний план.',
 		textNeedsAccount: 'Увійди, щоб завантажити текст для ШІ. Це безкоштовно.',
 		/** Signed in, the account's list couldn't be read: in My people, and on a save that was refused for it. */
 		listFailed: 'Не вдалося завантажити твої карти. Перевір з’єднання й перезавантаж сторінку.',
@@ -453,14 +448,14 @@ const uk: Messages = {
 		empty: 'Тут поки нікого немає. Побудуй карту й збережи її сюди.',
 		/** The monthly plan: the offer card, the account line in My people, and the notice after paying. */
 		plan: {
-			title: 'Кожне тлумачення повністю',
+			title: 'Кожен розбір повністю',
 			/** The price keeps its figure; the words around it are the language's. */
 			price: '$4.99 на місяць',
-			line1: 'Усі повні тлумачення: карта за темами, пара, небо на будь-який день, ведична карта',
-			line2: 'До 30 тлумачень на день',
+			line1: 'Усі повні розбори: карта за темами, пара, небо на будь-який день, ведична карта',
+			line2: 'До 30 розборів на день',
 			line3: 'Скасування будь-коли',
-			reasonPlan: 'Повне тлумачення входить у місячний план.',
-			reasonLimit: 'На сьогодні тлумачення скінчилися. У плані їх до 30 на день.',
+			reasonPlan: 'Повний розбір входить у місячний план.',
+			reasonLimit: 'На сьогодні розбори скінчилися. У плані їх до 30 на день.',
 			get: 'Оформити план',
 			fine: 'Оплата через Stripe і Link. До суми під час оплати може додатися податок.',
 			terms: 'Умови',

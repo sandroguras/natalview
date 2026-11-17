@@ -126,10 +126,8 @@ const ja: Messages = {
 		share: '共有',
 		copyLink: 'リンクをコピー',
 		copied: 'コピーしました',
-		deep: '詳しいリーディング・年運',
 		makeOwn: '自分のチャートを作る',
-		editDetails: '入力内容を編集',
-		gotIt: 'OK'
+		editDetails: '入力内容を編集'
 	},
 	download: {
 		image: '画像',
@@ -157,11 +155,6 @@ const ja: Messages = {
 		/** Over "Copy link" while incognito is on. */
 		incognitoOn: 'シークレットモードがオンです'
 	},
-	deep: {
-		title: '詳しいリーディング',
-		body: '近日公開予定です。ニーズがあるかどうかを確かめているところです。料金は一切発生していません。',
-		hint: 'それまでは「リーディングを受け取る」で、ここでリーディングをお届けします。'
-	},
 	/** The on-site reading: the button, the reading view and its messages. */
 	reading: {
 		get: 'リーディングを受け取る',
@@ -171,6 +164,8 @@ const ja: Messages = {
 		sub: (topic: string) => `あなただけのために、ここで書き下ろします：${topic}`,
 		privacy: 'ホロスコープ（惑星の位置のみ。お名前は含みません）は、リーディング作成のために Anthropic の Claude に送信されます。学習には使われず、ホロスコープもリーディングも当サイトでは保存しません。',
 		title: (topic: string) => `リーディング · ${topic}`,
+		/** The view's title when there is no reading to name (the account turned it away). */
+		titlePlain: 'リーディング',
 		titlePair: (topic: string) => `相性 · ${topic}`,
 		close: '閉じる',
 		notice: 'リーディングは保存されません。ページを離れたり再読み込みしたりすると消えてしまうので、その前に保存してください。',

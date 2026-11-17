@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { LOCALES } from '$lib/i18n/locales';
 import { SITE_PRIVACY } from './sitePrivacy';
-import { SITE_TERMS, SITE_TERMS_CONTACT, SITE_TERMS_LOCALES, termsPath } from './siteTerms';
+import { SITE_TERMS, SITE_TERMS_CONTACT, SITE_TERMS_LOCALES, SITE_TERMS_PRIVACY_LINK, termsPath } from './siteTerms';
 
 const all = (lang: (typeof SITE_TERMS_LOCALES)[number]) => {
 	const p = SITE_TERMS[lang];
@@ -47,6 +47,24 @@ describe('SITE_TERMS', () => {
 			expect(all(lang).join('\n')).toContain('NatalView');
 			expect(SITE_PRIVACY[lang].title).toContain('NatalView');
 		}
+	});
+});
+
+describe('the privacy link and the deletion wording', () => {
+	it('names the privacy policy once, by the words the page turns into a link', () => {
+		for (const lang of SITE_TERMS_LOCALES) {
+			const text = all(lang).join('\n');
+			expect(text.split(SITE_TERMS_PRIVACY_LINK[lang]).length - 1, lang).toBe(1);
+		}
+	});
+	it('says what the privacy page says: the plan is cancelled at once and Stripe is asked to delete the customer record', () => {
+		const want = { en: 'asks Stripe to delete your customer record', ru: 'просит Stripe удалить твою запись клиента', uk: 'просить Stripe видалити твій запис клієнта' };
+		for (const lang of SITE_TERMS_LOCALES) {
+			const deleting = SITE_TERMS[lang].sections.find((s) => s.body.some((b) => b.includes(want[lang])));
+			expect(deleting, lang).toBeTruthy();
+			expect(SITE_PRIVACY[lang].sections.flatMap((s) => s.body).join(' '), lang).toContain(want[lang]);
+		}
+		expect(all('en').join('\n')).not.toContain('is deleted too');
 	});
 });
 

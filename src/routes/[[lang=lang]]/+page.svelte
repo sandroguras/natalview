@@ -202,6 +202,8 @@
 		skyRaf = requestAnimationFrame(frame);
 	}
 	onMount(() => () => cancelAnimationFrame(skyRaf));
+	// Readings belong to the account that asked for them: a sign-out empties the session.
+	onMount(() => reading.watchAccount());
 	const wheelSky = $derived(skyHere && sky?.on ? { points: sky.sky, selected: sky.selected, t: skyT } : null);
 	/** The pair view always shows finished wheels: switching redraws at once. */
 	const wheelT = $derived(paired ? Infinity : t);

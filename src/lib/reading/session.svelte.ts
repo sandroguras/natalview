@@ -48,6 +48,8 @@ export interface ReadingAccess {
 	status: 'unknown' | 'out' | 'in';
 	plan: { active: boolean } | null;
 	planRead: Promise<void>;
+	/** Calls `fn` whenever the browser signs in or out (including as someone else); returns how to stop. */
+	onChange: (fn: (status: 'in' | 'out') => void) => () => void;
 	openSignIn: (via: 'read', then: () => void, why: 'read' | 'read_plan', after: null) => void;
 }
 
@@ -80,6 +82,16 @@ export class ReadingSession {
 	private other = $state(false);
 
 	constructor(private fetcher: Fetcher = fetchReading, private access: ReadingAccess = account) {}
+
+	/**
+	 * Readings belong to the account they were written for: on a sign-out, or a sign-in as someone else, every one is
+	 * dropped (and the reading view closes with its entry), so a shared device shows the next visitor nothing. A reading
+	 * waiting for the sign-in that was just made is the one thing kept. Call from the page once mounted; returns how to
+	 * stop listening.
+	 */
+	watchAccount(): () => void {
+		return this.access.onChange((status) => this.reset(status === 'in'));
+	}
 
 	/** The reading of the topic last started, or null. */
 	get shown(): ReadingEntry | null {
@@ -240,11 +252,15 @@ export class ReadingSession {
 		if (this.shown?.status === 'failed') this.start(this.shown.topic, 'view');
 	}
 
-	/** Stops every reading being written and forgets them all. */
-	reset(): void {
-		for (const ac of this.controllers.values()) ac.abort();
-		this.controllers.clear();
-		this.entries.clear();
-		this.current = null;
+	/** Stops every reading being written and forgets them all (`keepWaiting`: except one waiting for a sign-in). */
+	reset(keepWaiting = false): void {
+		const waiting = (e: ReadingEntry) => keepWaiting && e.status === 'failed' && e.reason === 'sign_in';
+		for (const [key, entry] of [...this.entries]) {
+			if (waiting(entry)) continue;
+			this.controllers.get(key)?.abort();
+			this.controllers.delete(key);
+			this.entries.delete(key);
+			if (this.current === key) this.current = null;
+		}
 	}
 }

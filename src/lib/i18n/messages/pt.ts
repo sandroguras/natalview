@@ -138,10 +138,8 @@ const pt: Messages = {
 		share: 'Compartilhar',
 		copyLink: 'Copiar link',
 		copied: 'Copiado',
-		deep: 'Leitura profunda, próximo ano',
 		makeOwn: 'Faça o seu mapa',
-		editDetails: 'Editar dados',
-		gotIt: 'Entendi'
+		editDetails: 'Editar dados'
 	},
 	download: {
 		image: 'Imagem',
@@ -169,11 +167,6 @@ const pt: Messages = {
 		/** Over "Copy link" while incognito is on. */
 		incognitoOn: 'Modo anônimo ativado'
 	},
-	deep: {
-		title: 'Leitura profunda',
-		body: 'Em breve. Estamos vendo se as pessoas querem isso. Nada foi cobrado.',
-		hint: 'Enquanto isso, “Receber minha leitura” escreve uma leitura para você aqui mesmo.'
-	},
 	/** The on-site reading: the button, the reading view and its messages. */
 	reading: {
 		get: 'Receber minha leitura',
@@ -183,6 +176,8 @@ const pt: Messages = {
 		sub: (topic: string) => `escrita aqui, só para você: ${topic}`,
 		privacy: 'Seu mapa (as posições dos planetas, nunca o seu nome) é enviado ao Claude, da Anthropic, para escrever a leitura. Ele não é usado para treinamento, e não guardamos nem o mapa nem a leitura.',
 		title: (topic: string) => `Sua leitura · ${topic}`,
+		/** The view's title when there is no reading to name (the account turned it away). */
+		titlePlain: 'Sua leitura',
 		titlePair: (topic: string) => `Compatibilidade · ${topic}`,
 		close: 'Fechar',
 		notice: 'Não guardamos sua leitura. Se você sair ou recarregar esta página, ela some, então salve antes de ir.',

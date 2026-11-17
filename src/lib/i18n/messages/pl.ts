@@ -140,10 +140,8 @@ const pl: Messages = {
 		share: 'Udostępnij',
 		copyLink: 'Kopiuj link',
 		copied: 'Skopiowano',
-		deep: 'Pełny odczyt, prognoza na rok',
 		makeOwn: 'Zrób własny horoskop',
-		editDetails: 'Edytuj dane',
-		gotIt: 'Rozumiem'
+		editDetails: 'Edytuj dane'
 	},
 	download: {
 		image: 'Obraz',
@@ -171,11 +169,6 @@ const pl: Messages = {
 		/** Over "Copy link" while incognito is on. */
 		incognitoOn: 'Tryb incognito jest włączony'
 	},
-	deep: {
-		title: 'Pełny odczyt',
-		body: 'Już wkrótce. Sprawdzamy, czy ludzie tego chcą. Nie pobraliśmy żadnej opłaty.',
-		hint: 'Tymczasem przycisk „Otrzymaj swój odczyt” przygotuje dla ciebie odczyt od razu tutaj.'
-	},
 	/** The on-site reading: the button, the reading view and its messages. */
 	reading: {
 		get: 'Otrzymaj swój odczyt',
@@ -185,6 +178,8 @@ const pl: Messages = {
 		sub: (topic: string) => `pisany tutaj, tylko dla ciebie: ${topic}`,
 		privacy: 'Twój horoskop (położenia planet, nigdy twoje imię) trafia do modelu Claude firmy Anthropic, który pisze odczyt. Nie jest używany do trenowania, a my nie przechowujemy ani horoskopu, ani odczytu.',
 		title: (topic: string) => `Twój odczyt · ${topic}`,
+		/** The view's title when there is no reading to name (the account turned it away). */
+		titlePlain: 'Twój odczyt',
 		titlePair: (topic: string) => `Wasza zgodność · ${topic}`,
 		close: 'Zamknij',
 		notice: 'Nie przechowujemy twojego odczytu. Jeśli opuścisz lub odświeżysz tę stronę, odczyt zniknie, więc zapisz go przed wyjściem.',

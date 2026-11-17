@@ -141,10 +141,8 @@ const it: Messages = {
 		share: 'Condividi',
 		copyLink: 'Copia link',
 		copied: 'Copiato',
-		deep: 'Lettura approfondita e anno a venire',
 		makeOwn: 'Crea il tuo tema',
-		editDetails: 'Modifica dati',
-		gotIt: 'Ho capito'
+		editDetails: 'Modifica dati'
 	},
 	download: {
 		image: 'Immagine',
@@ -172,11 +170,6 @@ const it: Messages = {
 		/** Over "Copy link" while incognito is on. */
 		incognitoOn: 'Modalità in incognito attiva'
 	},
-	deep: {
-		title: 'Lettura approfondita',
-		body: 'In arrivo. Stiamo verificando se interessa. Non ti è stato addebitato nulla.',
-		hint: 'Nel frattempo, «Ottieni la tua lettura» scrive per te una lettura proprio qui.'
-	},
 	/** The on-site reading: the button, the reading view and its messages. */
 	reading: {
 		get: 'Ottieni la tua lettura',
@@ -186,6 +179,8 @@ const it: Messages = {
 		sub: (topic: string) => `scritta qui, solo per te: ${topic}`,
 		privacy: 'Il tuo tema natale (le posizioni dei pianeti, mai il tuo nome) viene inviato a Claude di Anthropic per scrivere la lettura. Non viene usato per l’addestramento e non conserviamo né il tema né la lettura.',
 		title: (topic: string) => `La tua lettura · ${topic}`,
+		/** The view's title when there is no reading to name (the account turned it away). */
+		titlePlain: 'La tua lettura',
 		titlePair: (topic: string) => `La vostra compatibilità · ${topic}`,
 		close: 'Chiudi',
 		notice: 'Non conserviamo la tua lettura. Se lasci o ricarichi la pagina, sparisce: salvala prima di andare.',

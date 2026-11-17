@@ -242,12 +242,26 @@ describe('sync and status', () => {
 			expect((await run('sync')).body).toMatchObject({ active: true });
 			expect(stripe.subscriptions.list).not.toHaveBeenCalled();
 		});
-		it('calls Stripe again once the row is 10 s old', async () => {
-			await db.insertInto('billing').values({ user_id: 'u1', customer_id: 'cus_5', updated_at: ago(11_000) }).execute();
+		it('calls Stripe again once an active row is 10 s old', async () => {
+			await db.insertInto('billing').values({ user_id: 'u1', customer_id: 'cus_5', status: 'active', period_end: new Date(Date.now() + 86400000), updated_at: ago(11_000) }).execute();
+			stripe.subscriptions.list.mockResolvedValue({ data: [sub()] });
 			await run('sync');
 			expect(stripe.subscriptions.list).toHaveBeenCalledTimes(1);
 			await run('sync');
 			expect(stripe.subscriptions.list).toHaveBeenCalledTimes(1);
+		});
+		// A webhook that came just before the return may have stored `incomplete`: that row must not hide the paid plan.
+		it('an inactive row is always read again, however recently it was written', async () => {
+			await db.insertInto('billing').values({ user_id: 'u1', customer_id: 'cus_5', status: 'incomplete', updated_at: ago(1_000) }).execute();
+			stripe.subscriptions.list.mockResolvedValue({ data: [sub()] });
+			expect((await run('sync')).body).toMatchObject({ active: true });
+			expect(stripe.subscriptions.list).toHaveBeenCalledTimes(1);
+		});
+		it('an inactive row keeps being read on every sync while it stays inactive', async () => {
+			await db.insertInto('billing').values({ user_id: 'u1', customer_id: 'cus_5', status: 'none', updated_at: ago(1_000) }).execute();
+			await run('sync');
+			await run('sync');
+			expect(stripe.subscriptions.list).toHaveBeenCalledTimes(2);
 		});
 		// The return from Checkout comes back in seconds (at once in local development): its sync must read Stripe.
 		it('right after a first Checkout, the sync on the return reads Stripe', async () => {
@@ -306,6 +320,26 @@ describe('sync and status', () => {
 			expect(logged).toContain('api_error');
 			expect(logged).not.toContain('cus_5');
 			expect(logged).not.toContain('u@example.com');
+			log.mockRestore();
+		});
+		it('after a failed read, does not try Stripe again on every status call (the attempt is recorded)', async () => {
+			await db.insertInto('billing').values({ user_id: 'u1', customer_id: 'cus_5', status: 'active', period_end: ago(3600_000), updated_at: ago(120_000) }).execute();
+			stripe.subscriptions.list.mockRejectedValue(Object.assign(new Error('down'), { code: 'api_error' }));
+			const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+			await run('status');
+			await run('status');
+			await run('status');
+			expect(stripe.subscriptions.list).toHaveBeenCalledTimes(1);
+			log.mockRestore();
+		});
+		it('tries Stripe again 60 s after a failed read', async () => {
+			await db.insertInto('billing').values({ user_id: 'u1', customer_id: 'cus_5', status: 'active', period_end: ago(3600_000), updated_at: ago(120_000) }).execute();
+			stripe.subscriptions.list.mockRejectedValue(Object.assign(new Error('down'), { code: 'api_error' }));
+			const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+			await run('status');
+			await db.updateTable('billing').set({ updated_at: ago(61_000) }).where('user_id', '=', 'u1').execute();
+			await run('status');
+			expect(stripe.subscriptions.list).toHaveBeenCalledTimes(2);
 			log.mockRestore();
 		});
 		it('answers the stored row when Stripe is not set up', async () => {

@@ -37,17 +37,20 @@
 	const open = $derived(!!page.state.reading && !!entry && !!ctx);
 	/** A saved person's chart (not the visitor's): the title names them. */
 	const about = $derived(reading.mode === 'single' && people.pairNames && !people.pairNames.b ? people.pairNames.a : null);
-	const title = $derived(
-		entry
-			? entry.dateLabel
-				? msg.sky.viewTitle(entry.dateLabel)
-				: reading.mode === 'single' && about
-					? msg.people.readingTitle(about, topicName(entry.topic))
-					: (reading.mode === 'pair' ? msg.reading.titlePair : msg.reading.title)(topicName(entry.topic))
-			: ''
-	);
 	/** The account turned the reading away (not a failure): sign in, the plan, or the day's limit. */
 	const gate = $derived(entry?.status === 'failed' && (entry.reason === 'sign_in' || entry.reason === 'plan' || entry.reason === 'limit') ? entry.reason : null);
+	// A gate has no reading to name: the plain title, whatever the mode or topic asked for.
+	const title = $derived(
+		entry
+			? gate
+				? msg.reading.titlePlain
+				: entry.dateLabel
+					? msg.sky.viewTitle(entry.dateLabel)
+					: reading.mode === 'single' && about
+						? msg.people.readingTitle(about, topicName(entry.topic))
+						: (reading.mode === 'pair' ? msg.reading.titlePair : msg.reading.title)(topicName(entry.topic))
+			: ''
+	);
 	/** The day's limit was the plan's: the server says so, else what this page knows of the account. */
 	const onPlan = $derived(entry?.plan ?? account.plan?.active === true);
 	const others = $derived(entry ? topics.filter((t) => t !== entry.topic) : []);
@@ -241,7 +244,8 @@
 	@keyframes rise { from { opacity: 0; transform: translateY(0.75rem); } }
 
 	.bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.625rem 0.75rem 0.625rem 1.5rem; border-bottom: 1px solid var(--line); }
-	h2 { margin: 0; font: 500 1.125rem/1.2 var(--serif); color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+	/* keep-all: a CJK heading breaks at its spaces and marks, not inside a word. */
+	h2 { margin: 0; font: 500 1.125rem/1.2 var(--serif); color: var(--ink); word-break: keep-all; line-break: strict; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 	.x { flex: none; display: grid; place-items: center; width: 2.25rem; height: 2.25rem; padding: 0; background: none; border: 1px solid var(--line); border-radius: 50%; color: var(--ink); font: 400 1.25rem/1 var(--sans); }
 	.x:hover { border-color: var(--metal); color: var(--metal); transform: none; }
 	.tools { flex: none; display: flex; align-items: center; gap: 0.5rem; }

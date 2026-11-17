@@ -254,6 +254,20 @@ describe('the return from Stripe', () => {
 		expect(calls('/api/billing/sync')).toHaveLength(0);
 		expect(replaceState).toHaveBeenCalledWith(null, '', '/#abc');
 	});
+	it('the notice goes by itself after about six seconds', async () => {
+		vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+		try {
+			loc.search = '?checkout=done';
+			const account = await fresh(true);
+			expect(account.notice).toBe('plan_on');
+			vi.advanceTimersByTime(5000);
+			expect(account.notice).toBe('plan_on');
+			vi.advanceTimersByTime(1500);
+			expect(account.notice).toBeNull();
+		} finally {
+			vi.useRealTimers();
+		}
+	});
 	it('a notice can be dismissed', async () => {
 		loc.search = '?checkout=done';
 		const account = await fresh(true);

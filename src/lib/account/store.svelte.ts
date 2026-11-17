@@ -18,6 +18,8 @@ const RETURN_KEY = 'natal-signin-return';
 const BILLING_KEY = 'natal-billing-return';
 /** A chart parked for Stripe longer ago than this is not brought back: the trip it was for is long over. */
 const BILLING_KEEP_MS = 2 * 60 * 60 * 1000;
+/** How long "Your monthly plan is on." stays on the page before it goes by itself. */
+const NOTICE_MS = 6000;
 /**
  * How far this browser's clock may be off the server's when a Google return is matched to its session: the session
  * is the server's, the time the visitor left for Google is this browser's.
@@ -126,6 +128,7 @@ class AccountStore {
 	planRead: Promise<void> = Promise.resolve();
 	/** Goes up on every sign-in and sign-out: a plan read that started in an earlier one is ignored. */
 	private planEpoch = 0;
+	private noticeTimer: ReturnType<typeof setTimeout> | undefined;
 
 	/** The question which sign-in buttons the server has (Google), asked alongside the session: nothing waits for it. */
 	optionsRead: Promise<void> = Promise.resolve();
@@ -138,6 +141,7 @@ class AccountStore {
 	/** Calls `fn` whenever this browser signs in or out (not for the first read of the session). */
 	onChange(fn: (status: 'in' | 'out') => void | Promise<void>) {
 		this.listeners.add(fn);
+		return () => void this.listeners.delete(fn);
 	}
 	private async set(status: 'in' | 'out', email: string | null) {
 		// Signing in again as someone else (the fresh sign-in before a delete) is a change too: their own list loads.
@@ -197,12 +201,17 @@ class AccountStore {
 		if (plan) this.plan = plan;
 		if (back === 'done' && plan?.active) {
 			this.notice = 'plan_on';
+			clearTimeout(this.noticeTimer);
+			this.noticeTimer = setTimeout(() => {
+				if (this.notice === 'plan_on') this.notice = null;
+			}, NOTICE_MS);
 			track('checkout_done');
 		}
 	}
 	private planChanged(status: 'in' | 'out') {
 		this.planEpoch++;
 		this.notice = null;
+		clearTimeout(this.noticeTimer);
 		if (status === 'out') {
 			this.plan = null;
 			return;

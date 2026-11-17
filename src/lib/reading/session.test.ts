@@ -39,14 +39,25 @@ const tick = () => new Promise((r) => setTimeout(r, 0));
 function fakeAccess(status: 'unknown' | 'out' | 'in', plan: { active: boolean } | null = null) {
 	const opened: { via: string; why: string | null; after: unknown }[] = [];
 	let resume: (() => void) | undefined;
+	const listeners = new Set<(s: 'in' | 'out') => void>();
 	const access = {
 		status, plan, planRead: Promise.resolve(),
+		onChange: (fn: (s: 'in' | 'out') => void) => {
+			listeners.add(fn);
+			return () => void listeners.delete(fn);
+		},
 		openSignIn: (via: string, then?: () => void, why: string | null = null, after: unknown = null) => {
 			opened.push({ via, why, after });
 			resume = then;
 		}
 	};
-	return { access, opened, signIn: (st: 'in' = 'in', p: { active: boolean } | null = null) => { access.status = st; access.plan = p; resume?.(); } };
+	/** The account changes hands: its listeners hear it first, then what waited for a sign-in goes on. */
+	const change = (st: 'in' | 'out', p: { active: boolean } | null = null) => {
+		access.status = st;
+		access.plan = p;
+		for (const fn of listeners) fn(st);
+	};
+	return { access, opened, change, signIn: (st: 'in' = 'in', p: { active: boolean } | null = null) => { change(st, p); resume?.(); } };
 }
 
 function session() {
@@ -402,5 +413,74 @@ describe('the reading gate', () => {
 		f.calls[0].finish('limit');
 		await tick();
 		expect(s.shown).toMatchObject({ reason: 'limit', plan: true });
+	});
+});
+
+describe('the account changing hands', () => {
+	const watched = (plan: { active: boolean } | null = { active: true }) => {
+		const f = fakeFetcher();
+		const a = fakeAccess('in', plan);
+		const s = new ReadingSession(f.fetcher, a.access);
+		const stop = s.watchAccount();
+		s.setSource({ mode: 'single', chart }, 'en');
+		return { s, stop, ...f, ...a };
+	};
+	const pair = () => ({ mode: 'pair' as const, a: chart, b: other, cross: { aspects: [] } as never });
+
+	it('signing out drops every reading, so the buttons say Get again', async () => {
+		const { s, calls, change } = watched();
+		s.setSource(pair(), 'en');
+		s.start('love', 'top');
+		calls[0].emit({ t: 'section', section: section('H') });
+		calls[0].emit({ t: 'summary', text: 'S' });
+		calls[0].finish('done');
+		await tick();
+		expect(s.has('love')).toBe(true);
+		change('out');
+		expect(s.has('love')).toBe(false);
+		expect(s.shown).toBeNull();
+	});
+
+	it('signing out stops a reading still being written', () => {
+		const { s, calls, change } = watched();
+		s.start('love', 'top');
+		change('out');
+		expect(calls[0].signal.aborted).toBe(true);
+		expect(s.shown).toBeNull();
+	});
+
+	it('signing in as someone else drops the earlier account\u2019s readings', async () => {
+		const { s, calls, change } = watched();
+		s.start('love', 'top');
+		calls[0].emit({ t: 'summary', text: 'S' });
+		calls[0].finish('done');
+		await tick();
+		change('in', { active: false });
+		expect(s.has('love')).toBe(false);
+		expect(s.shown).toBeNull();
+	});
+
+	it('a sign-in that is waiting keeps going: the reading still starts after it', async () => {
+		const f = fakeFetcher();
+		const a = fakeAccess('out');
+		const s = new ReadingSession(f.fetcher, a.access);
+		s.watchAccount();
+		s.setSource({ mode: 'single', chart }, 'en');
+		s.start('love', 'top');
+		a.signIn('in');
+		await tick();
+		expect(f.calls).toHaveLength(1);
+		expect(s.shown).toMatchObject({ topic: 'love', status: 'writing' });
+	});
+
+	it('stops listening once the page is gone', async () => {
+		const { s, stop, calls, change } = watched();
+		s.start('love', 'top');
+		calls[0].emit({ t: 'summary', text: 'S' });
+		calls[0].finish('done');
+		await tick();
+		stop();
+		change('out');
+		expect(s.has('love')).toBe(true);
 	});
 });

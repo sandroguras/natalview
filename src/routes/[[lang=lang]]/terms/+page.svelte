@@ -1,5 +1,6 @@
 <script lang="ts">
-	import { SITE_TERMS_CONTACT, SITE_TERMS_LOCALES, termsPath } from '$lib/content/siteTerms';
+	import { privacyPath } from '$lib/content/sitePrivacy';
+	import { SITE_TERMS_CONTACT, SITE_TERMS_LOCALES, SITE_TERMS_PRIVACY_LINK, termsPath, type SiteTermsLocale } from '$lib/content/siteTerms';
 	import { OG_LOCALE } from '$lib/i18n/head';
 	import { i18n } from '$lib/i18n/locale.svelte';
 	import { HREFLANG, LOCALE_INFO, localePath } from '$lib/i18n/locales';
@@ -10,8 +11,14 @@
 	let { data } = $props();
 	const p = $derived(data.terms);
 
-	/** The contact address as a mail link; the rest stays plain text. */
-	const parts = (text: string) => text.split(SITE_TERMS_CONTACT).flatMap((t, i) => (i === 0 ? [t] : [SITE_TERMS_CONTACT, t])).filter(Boolean);
+	/** The contact address as a mail link and the privacy policy as a link to its page; the rest stays plain text. */
+	const parts = (text: string): { text: string; href?: string }[] => {
+		const policy = SITE_TERMS_PRIVACY_LINK[i18n.locale as SiteTermsLocale];
+		return text
+			.split(new RegExp(`(${SITE_TERMS_CONTACT.replace('.', '\\.')}|${policy})`))
+			.filter(Boolean)
+			.map((t) => (t === SITE_TERMS_CONTACT ? { text: t, href: `mailto:${t}` } : t === policy ? { text: t, href: privacyPath(i18n.locale) } : { text: t }));
+	};
 </script>
 
 <svelte:head>
@@ -57,7 +64,7 @@
 			{#each s.body as text, i (i)}
 				<p>
 					{#each parts(text) as part, j (j)}
-						{#if part === SITE_TERMS_CONTACT}<a href="mailto:{part}">{part}</a>{:else}{part}{/if}
+						{#if part.href}<a href={part.href}>{part.text}</a>{:else}{part.text}{/if}
 					{/each}
 				</p>
 			{/each}

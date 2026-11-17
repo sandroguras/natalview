@@ -126,10 +126,8 @@ const zh: Messages = {
 		share: '分享',
 		copyLink: '复制链接',
 		copied: '已复制',
-		deep: '深度解读、年度运势',
 		makeOwn: '排出你自己的星盘',
-		editDetails: '修改信息',
-		gotIt: '知道了'
+		editDetails: '修改信息'
 	},
 	download: {
 		image: '图片',
@@ -157,11 +155,6 @@ const zh: Messages = {
 		/** Over "Copy link" while incognito is on. */
 		incognitoOn: '无痕模式已开启'
 	},
-	deep: {
-		title: '深度解读',
-		body: '即将推出。我们正在了解大家是否需要这项服务。没有产生任何费用。',
-		hint: '在此之前，“获取我的解读”会在这里为你写一份解读。'
-	},
 	/** The on-site reading: the button, the reading view and its messages. */
 	reading: {
 		get: '获取我的解读',
@@ -171,6 +164,8 @@ const zh: Messages = {
 		sub: (topic: string) => `在这里专门为你撰写：${topic}`,
 		privacy: '你的星盘（行星位置，绝不包括你的名字）会发送给 Anthropic 的 Claude，用来撰写解读。这些数据不会用于训练，我们也不会保存你的星盘或解读。',
 		title: (topic: string) => `你的解读 · ${topic}`,
+		/** The view's title when there is no reading to name (the account turned it away). */
+		titlePlain: '你的解读',
 		titlePair: (topic: string) => `你们的合盘 · ${topic}`,
 		close: '关闭',
 		notice: '我们不会保存你的解读。离开或刷新此页面后它就会消失，请在离开前保存。',

@@ -174,8 +174,9 @@ export async function handleBilling(action: BillingAction, input: BillingInput, 
 		.where('user_id', '=', user.id)
 		.executeTakeFirst();
 	const age = stored ? Date.now() - stored.updated_at.getTime() : 0;
-	// The return from Stripe: read Stripe, unless it was read a moment ago (a webhook, or a sync asked for twice).
-	if (action === 'sync' && stored && age >= SYNC_EVERY_MS) await syncCustomer(deps.stripe(), deps.db, stored.customer_id);
+	// The return from Stripe: read Stripe, unless an active plan was read a moment ago (a webhook, or a sync asked for
+	// twice). An inactive row is always read again: a webhook that came just before the return may have stored `incomplete`.
+	if (action === 'sync' && stored && (!ENTITLED.includes(stored.status) || age >= SYNC_EVERY_MS)) await syncCustomer(deps.stripe(), deps.db, stored.customer_id);
 	// The page's status: a plan past its stored end may have renewed without its webhook reaching the site. Stripe is
 	// read first; if it can't be, the stored row answers (the plan stays on through its renewal grace, see planOf).
 	if (action === 'status' && stored && ENTITLED.includes(stored.status) && stored.period_end && stored.period_end.getTime() < Date.now() && age > STATUS_RESYNC_MS) {
@@ -184,6 +185,8 @@ export async function handleBilling(action: BillingAction, input: BillingInput, 
 		} catch (e) {
 			// The kind of failure only: no ids, no message.
 			if (!isNotConfigured(e)) console.error('billing status sync', (e as { code?: string }).code ?? (e as Error)?.name);
+			// The attempt is recorded, so an outage costs one try a minute, not one on every status call.
+			await deps.db.updateTable('billing').set({ updated_at: new Date() }).where('user_id', '=', user.id).execute();
 		}
 	}
 	return reply(200, await planAnswer(deps.db, user.id));

@@ -138,10 +138,8 @@ const es: Messages = {
 		share: 'Compartir',
 		copyLink: 'Copiar enlace',
 		copied: 'Copiado',
-		deep: 'Lectura profunda y el año que viene',
 		makeOwn: 'Haz tu propia carta',
-		editDetails: 'Editar datos',
-		gotIt: 'Entendido'
+		editDetails: 'Editar datos'
 	},
 	download: {
 		image: 'Imagen',
@@ -169,11 +167,6 @@ const es: Messages = {
 		/** Over "Copy link" while incognito is on. */
 		incognitoOn: 'Modo incógnito activado'
 	},
-	deep: {
-		title: 'Lectura profunda',
-		body: 'Próximamente. Estamos viendo si a la gente le interesa. No se te ha cobrado nada.',
-		hint: 'Mientras tanto, “Obtener mi lectura” te escribe una lectura aquí mismo.'
-	},
 	/** The on-site reading: the button, the reading view and its messages. */
 	reading: {
 		get: 'Obtener mi lectura',
@@ -183,6 +176,8 @@ const es: Messages = {
 		sub: (topic: string) => `escrita aquí, solo para ti: ${topic}`,
 		privacy: 'Tu carta (las posiciones de los planetas, nunca tu nombre) se envía a Claude de Anthropic para escribir la lectura. No se usa para entrenar, y no guardamos ni tu carta ni tu lectura.',
 		title: (topic: string) => `Tu lectura · ${topic}`,
+		/** The view's title when there is no reading to name (the account turned it away). */
+		titlePlain: 'Tu lectura',
 		titlePair: (topic: string) => `Compatibilidad · ${topic}`,
 		close: 'Cerrar',
 		notice: 'No guardamos tu lectura. Si sales de esta página o la recargas, se pierde, así que guárdala antes de irte.',

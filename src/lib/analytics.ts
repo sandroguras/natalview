@@ -12,7 +12,6 @@ export const ANALYTICS_EVENTS = [
 	'share_pair',
 	'open_shared',
 	'start_own',
-	'click_deep_reading',
 	'click_tip',
 	'theme_toggle',
 	'calc_mismatch',

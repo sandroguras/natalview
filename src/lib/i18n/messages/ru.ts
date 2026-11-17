@@ -143,10 +143,8 @@ const ru: Messages = {
 		share: 'Поделиться',
 		copyLink: 'Копировать ссылку',
 		copied: 'Скопировано',
-		deep: 'Глубокий разбор, прогноз на год',
 		makeOwn: 'Построить свою карту',
-		editDetails: 'Изменить данные',
-		gotIt: 'Понятно'
+		editDetails: 'Изменить данные'
 	},
 	download: {
 		image: 'Картинка',
@@ -174,11 +172,6 @@ const ru: Messages = {
 		/** Over "Copy link" while incognito is on. */
 		incognitoOn: 'Включён режим инкогнито'
 	},
-	deep: {
-		title: 'Глубокий разбор',
-		body: 'Скоро появится. Мы проверяем, нужно ли это людям. Деньги не списаны.',
-		hint: 'А пока кнопка «Получить мой разбор» напишет разбор прямо здесь.'
-	},
 	/** The on-site reading: the button, the reading view and its messages. */
 	reading: {
 		get: 'Получить мой разбор',
@@ -188,6 +181,8 @@ const ru: Messages = {
 		sub: (topic: string) => `пишется здесь, только для тебя: ${topic}`,
 		privacy: 'Твоя карта (положения планет, но не твоё имя) отправляется в Claude от Anthropic, чтобы написать разбор. Она не используется для обучения, и мы не храним ни карту, ни разбор.',
 		title: (topic: string) => `Твой разбор · ${topic}`,
+		/** The view's title when there is no reading to name (the account turned it away). */
+		titlePlain: 'Твой разбор',
 		titlePair: (topic: string) => `Ваша совместимость · ${topic}`,
 		close: 'Закрыть',
 		notice: 'Мы не храним твой разбор. Если уйти со страницы или обновить её, он пропадёт, поэтому сохрани его, прежде чем уходить.',
@@ -434,7 +429,7 @@ const ru: Messages = {
 		saveNeedsAccount: 'Войди, чтобы сохранять карты в «Мои люди».',
 		/** The sign-in sheet's first line when a reading, or the text for AI, needs an account. */
 		readNeedsAccount: 'Войди, чтобы прочитать свою карту. Это бесплатно.',
-		readPlanNeedsAccount: 'Сначала войди. Толкования пары, неба и ведической карты входят в месячный план.',
+		readPlanNeedsAccount: 'Сначала войди. Разборы пары, неба и ведической карты входят в месячный план.',
 		textNeedsAccount: 'Войди, чтобы скачать текст для ИИ. Это бесплатно.',
 		/** Signed in, the account's list couldn't be read: in My people, and on a save that was refused for it. */
 		listFailed: 'Не удалось загрузить твои карты. Проверь соединение и перезагрузи страницу.',
@@ -442,14 +437,14 @@ const ru: Messages = {
 		empty: 'Здесь пока никого нет. Построй карту и сохрани её сюда.',
 		/** The monthly plan: the offer card, the account line in My people, and the notice after paying. */
 		plan: {
-			title: 'Каждое толкование целиком',
+			title: 'Каждый разбор целиком',
 			/** The price keeps its figure; the words around it are the language's. */
 			price: '$4.99 в месяц',
-			line1: 'Все полные толкования: карта по темам, пара, небо на любой день, ведическая карта',
-			line2: 'До 30 толкований в день',
+			line1: 'Все полные разборы: карта по темам, пара, небо на любой день, ведическая карта',
+			line2: 'До 30 разборов в день',
 			line3: 'Отмена в любой момент',
-			reasonPlan: 'Полное толкование входит в месячный план.',
-			reasonLimit: 'На сегодня толкования закончились. В плане их до 30 в день.',
+			reasonPlan: 'Полный разбор входит в месячный план.',
+			reasonLimit: 'На сегодня разборы закончились. В плане их до 30 в день.',
 			get: 'Оформить план',
 			fine: 'Оплата через Stripe и Link. К сумме при оплате может добавиться налог.',
 			terms: 'Условия',

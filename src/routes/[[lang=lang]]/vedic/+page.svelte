@@ -64,6 +64,8 @@
 	/** The readings written on this visit (in memory only), shared by both reading buttons and the reading view. */
 	const reading = new ReadingSession();
 	setReadingSession(reading);
+	// Readings belong to the account that asked for them: a sign-out empties the session.
+	onMount(() => reading.watchAccount());
 	/** Phones show the navamsa after the table, desktops under the birth chart. */
 	let phone = $state(false);
 	/**

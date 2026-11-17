@@ -134,10 +134,8 @@ const en = {
 		share: 'Share',
 		copyLink: 'Copy link',
 		copied: 'Copied',
-		deep: 'Deep reading, year ahead',
 		makeOwn: 'Make your own chart',
-		editDetails: 'Edit details',
-		gotIt: 'Got it'
+		editDetails: 'Edit details'
 	},
 	download: {
 		image: 'Image',
@@ -165,11 +163,6 @@ const en = {
 		/** Over "Copy link" while incognito is on. */
 		incognitoOn: 'Incognito is on'
 	},
-	deep: {
-		title: 'Deep reading',
-		body: 'Coming soon. We’re checking whether people want this. Nothing was charged.',
-		hint: 'Meanwhile, “Get my reading” writes a reading for you right here.'
-	},
 	/** The on-site reading: the button, the reading view and its messages. */
 	reading: {
 		get: 'Get my reading',
@@ -179,6 +172,8 @@ const en = {
 		sub: (topic: string) => `written here, just for you: ${topic}`,
 		privacy: 'Your chart (planet positions, never your name) is sent to Anthropic’s Claude to write the reading. It isn’t used for training, and we don’t keep your chart or your reading.',
 		title: (topic: string) => `Your reading · ${topic}`,
+		/** The view's title when there is no reading to name (the account turned it away). */
+		titlePlain: 'Your reading',
 		titlePair: (topic: string) => `Your compatibility · ${topic}`,
 		close: 'Close',
 		notice: 'We don’t keep your reading. If you leave or refresh this page, it’s gone, so save it before you go.',

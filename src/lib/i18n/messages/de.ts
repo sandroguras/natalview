@@ -142,10 +142,8 @@ const de: Messages = {
 		share: 'Teilen',
 		copyLink: 'Link kopieren',
 		copied: 'Kopiert',
-		deep: 'Ausführliche Deutung, Jahresausblick',
 		makeOwn: 'Eigenes Horoskop erstellen',
-		editDetails: 'Daten ändern',
-		gotIt: 'Verstanden'
+		editDetails: 'Daten ändern'
 	},
 	download: {
 		image: 'Bild',
@@ -173,11 +171,6 @@ const de: Messages = {
 		/** Over "Copy link" while incognito is on. */
 		incognitoOn: 'Inkognito-Modus ist an'
 	},
-	deep: {
-		title: 'Ausführliche Deutung',
-		body: 'Kommt bald. Wir prüfen gerade, ob Interesse daran besteht. Es wurde nichts abgebucht.',
-		hint: 'Bis dahin schreibt dir „Meine Deutung erhalten“ direkt hier eine Deutung.'
-	},
 	/** The on-site reading: the button, the reading view and its messages. */
 	reading: {
 		get: 'Meine Deutung erhalten',
@@ -187,6 +180,8 @@ const de: Messages = {
 		sub: (topic: string) => `hier geschrieben, nur für dich: ${topic}`,
 		privacy: 'Für die Deutung wird dein Horoskop (die Planetenstände, nie dein Name) an Claude von Anthropic geschickt. Es wird nicht zum Training verwendet, und wir speichern weder dein Horoskop noch deine Deutung.',
 		title: (topic: string) => `Deine Deutung · ${topic}`,
+		/** The view's title when there is no reading to name (the account turned it away). */
+		titlePlain: 'Deine Deutung',
 		titlePair: (topic: string) => `Eure Kompatibilität · ${topic}`,
 		close: 'Schließen',
 		notice: 'Wir speichern deine Deutung nicht. Wenn du die Seite verlässt oder neu lädst, ist sie weg. Speichere sie also, bevor du gehst.',

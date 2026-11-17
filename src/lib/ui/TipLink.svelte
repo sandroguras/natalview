@@ -4,10 +4,10 @@
 
 	/**
 	 * "Buy me a coffee": the service's own name, the same in every language (the owner's choice). Drawn in the site's
-	 * colours, not the service's yellow. `button` is the outlined full-width look of the Deep reading dialog; without
+	 * colours, not the service's yellow. `button` is the outlined full-width look of the reading view; without
 	 * it, a quiet footer link.
 	 */
-	let { place, button = false }: { place: 'footer' | 'deep' | 'reading'; button?: boolean } = $props();
+	let { place, button = false }: { place: 'footer' | 'reading'; button?: boolean } = $props();
 </script>
 
 <a class="tip" class:button href={TIP_URL} target="_blank" rel="noopener" onclick={() => track('click_tip', { place })}>

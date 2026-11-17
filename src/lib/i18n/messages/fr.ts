@@ -158,10 +158,8 @@ const fr: Messages = {
 		share: 'Partager',
 		copyLink: 'Copier le lien',
 		copied: 'Copié',
-		deep: 'Lecture approfondie, année à venir',
 		makeOwn: 'Créer mon thème',
-		editDetails: 'Modifier les données',
-		gotIt: 'Compris'
+		editDetails: 'Modifier les données'
 	},
 	download: {
 		image: 'Image',
@@ -189,11 +187,6 @@ const fr: Messages = {
 		/** Over "Copy link" while incognito is on. */
 		incognitoOn: 'Mode incognito activé'
 	},
-	deep: {
-		title: 'Lecture approfondie',
-		body: 'Bientôt disponible. Nous évaluons d’abord l’intérêt pour cette fonction. Rien n’a été débité.',
-		hint: 'En attendant, « Obtenir ma lecture » vous écrit une lecture, ici même.'
-	},
 	/** The on-site reading: the button, the reading view and its messages. */
 	reading: {
 		get: 'Obtenir ma lecture',
@@ -203,6 +196,8 @@ const fr: Messages = {
 		sub: (topic: string) => `écrite ici, rien que pour vous : ${topic}`,
 		privacy: 'Votre thème (les positions des planètes, jamais votre nom) est envoyé à Claude d’Anthropic pour écrire la lecture. Il ne sert pas à l’entraînement, et nous ne gardons ni votre thème ni votre lecture.',
 		title: (topic: string) => `Votre lecture · ${topic}`,
+		/** The view's title when there is no reading to name (the account turned it away). */
+		titlePlain: 'Votre lecture',
 		titlePair: (topic: string) => `Votre compatibilité · ${topic}`,
 		close: 'Fermer',
 		notice: 'Nous ne gardons pas votre lecture. Si vous quittez ou rechargez cette page, elle disparaît : enregistrez-la avant de partir.',

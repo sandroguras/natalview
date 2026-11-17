@@ -138,10 +138,8 @@ const ro: Messages = {
 		share: 'Distribuie',
 		copyLink: 'Copiază linkul',
 		copied: 'Copiat',
-		deep: 'Interpretare amplă și anul care vine',
 		makeOwn: 'Fă-ți propria hartă',
-		editDetails: 'Modifică datele',
-		gotIt: 'Am înțeles'
+		editDetails: 'Modifică datele'
 	},
 	download: {
 		image: 'Imagine',
@@ -169,11 +167,6 @@ const ro: Messages = {
 		/** Over "Copy link" while incognito is on. */
 		incognitoOn: 'Modul incognito este activ'
 	},
-	deep: {
-		title: 'Interpretare amplă',
-		body: 'În curând. Verificăm dacă oamenii își doresc asta. Nu ți s-a perceput nicio plată.',
-		hint: 'Până atunci, „Obține interpretarea” îți scrie o interpretare chiar aici.'
-	},
 	/** The on-site reading: the button, the reading view and its messages. */
 	reading: {
 		get: 'Obține interpretarea',
@@ -183,6 +176,8 @@ const ro: Messages = {
 		sub: (topic: string) => `scrisă aici, doar pentru tine: ${topic}`,
 		privacy: 'Harta ta (pozițiile planetelor, niciodată numele tău) este trimisă către Claude de la Anthropic, care scrie interpretarea. Nu este folosită pentru antrenare, iar noi nu păstrăm nici harta, nici interpretarea.',
 		title: (topic: string) => `Interpretarea ta · ${topic}`,
+		/** The view's title when there is no reading to name (the account turned it away). */
+		titlePlain: 'Interpretarea ta',
 		titlePair: (topic: string) => `Compatibilitatea voastră · ${topic}`,
 		close: 'Închide',
 		notice: 'Nu păstrăm interpretarea ta. Dacă părăsești sau reîncarci pagina, dispare, așa că salveaz-o înainte să pleci.',

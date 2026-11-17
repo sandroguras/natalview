@@ -12,6 +12,13 @@ export type SiteTermsLocale = (typeof SITE_TERMS_LOCALES)[number];
 
 export const SITE_TERMS_CONTACT = 'hello@natalview.com';
 
+/** The words in each language's terms that the page turns into a link to the privacy page (each appears once). */
+export const SITE_TERMS_PRIVACY_LINK: Record<SiteTermsLocale, string> = {
+	en: 'privacy policy',
+	ru: 'политике конфиденциальности',
+	uk: 'політиці конфіденційності'
+};
+
 /** The terms page for a language: its own for Russian and Ukrainian, the English one for every other language. */
 export function termsPath(locale: Locale): string {
 	return (SITE_TERMS_LOCALES as readonly string[]).includes(locale) && locale !== 'en' ? `/${locale}/terms/` : '/terms/';
@@ -71,7 +78,7 @@ export const SITE_TERMS: Record<SiteTermsLocale, SiteTerms> = {
 			{
 				heading: 'Deleting your account',
 				body: [
-					'Deleting your account cancels the plan at once. There is no refund for the rest of the month. Your customer record at Stripe is deleted too.'
+					'Deleting your account cancels the plan at once and asks Stripe to delete your customer record. There is no refund for the rest of the month.'
 				]
 			},
 			{
@@ -134,7 +141,7 @@ export const SITE_TERMS: Record<SiteTermsLocale, SiteTerms> = {
 			{
 				heading: 'Удаление аккаунта',
 				body: [
-					'Удаление аккаунта сразу отменяет план. За остаток месяца деньги не возвращаются. Твоя запись клиента в Stripe тоже удаляется.'
+					'Удаление аккаунта сразу отменяет план, а NatalView просит Stripe удалить твою запись клиента. За остаток месяца деньги не возвращаются.'
 				]
 			},
 			{
@@ -197,7 +204,7 @@ export const SITE_TERMS: Record<SiteTermsLocale, SiteTerms> = {
 			{
 				heading: 'Видалення акаунта',
 				body: [
-					'Видалення акаунта одразу скасовує план. За решту місяця гроші не повертаються. Твій запис клієнта в Stripe теж видаляється.'
+					'Видалення акаунта одразу скасовує план, а NatalView просить Stripe видалити твій запис клієнта. За решту місяця гроші не повертаються.'
 				]
 			},
 			{

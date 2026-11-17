@@ -129,10 +129,8 @@ const tr: Messages = {
 		share: 'Paylaş',
 		copyLink: 'Bağlantıyı kopyala',
 		copied: 'Kopyalandı',
-		deep: 'Detaylı yorum, önümüzdeki yıl',
 		makeOwn: 'Kendi haritanı çıkar',
-		editDetails: 'Bilgileri düzenle',
-		gotIt: 'Anladım'
+		editDetails: 'Bilgileri düzenle'
 	},
 	download: {
 		image: 'Görsel',
@@ -160,11 +158,6 @@ const tr: Messages = {
 		/** Over "Copy link" while incognito is on. */
 		incognitoOn: 'Gizli mod açık'
 	},
-	deep: {
-		title: 'Detaylı yorum',
-		body: 'Çok yakında. İnsanların bunu isteyip istemediğine bakıyoruz. Senden hiçbir ücret alınmadı.',
-		hint: 'O zamana kadar “Yorumunu al” sana burada bir yorum yazar.'
-	},
 	/** The on-site reading: the button, the reading view and its messages. */
 	reading: {
 		get: 'Yorumunu al',
@@ -174,6 +167,8 @@ const tr: Messages = {
 		sub: (topic: string) => `burada, sadece senin için yazılır: ${topic}`,
 		privacy: 'Yorumu yazabilmesi için haritan (adın değil, yalnızca gezegen konumları) Anthropic’in Claude modeline gönderilir. Eğitim için kullanılmaz; haritanı da yorumunu da saklamayız.',
 		title: (topic: string) => `Yorumun · ${topic}`,
+		/** The view's title when there is no reading to name (the account turned it away). */
+		titlePlain: 'Yorumun',
 		titlePair: (topic: string) => `Uyumunuz · ${topic}`,
 		close: 'Kapat',
 		notice: 'Yorumunu saklamıyoruz. Bu sayfadan çıkarsan ya da sayfayı yenilersen kaybolur; gitmeden önce kaydet.',

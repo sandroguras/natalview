@@ -12,7 +12,7 @@ describe('copy about what is free', () => {
 			expect(m.faq.natal[0].a).toContain('$4.99');
 			expect(m.faq.pair[2].a).toContain('$4.99');
 			// The lines that used to say readings are free keep no "free" next to the word reading: they now say sign in.
-			const lines = [m.head.description, m.hero.lede, m.deep.hint, m.reading.tipLead];
+			const lines = [m.head.description, m.hero.lede, m.reading.tipLead];
 			for (const l of lines) expect(l, `${lang}: ${l}`).not.toMatch(/free reading|kostenlose Deutung|Readings here are free/i);
 		});
 	}
@@ -20,7 +20,6 @@ describe('copy about what is free', () => {
 		const m = await loadMessages('en');
 		expect(m.head.description).not.toMatch(/reading right here/i);
 		expect(m.hero.lede).toMatch(/sign in/i);
-		expect(m.deep.hint).not.toMatch(/free/i);
 		expect(m.reading.tipLead).not.toMatch(/free/i);
 		expect(m.faq.natal[0].a).toMatch(/free account/i);
 	});
