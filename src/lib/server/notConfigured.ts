@@ -34,12 +34,21 @@ export class DataKeyNotConfiguredError extends Error {
 	}
 }
 
+/** Thrown when billing can't run: no STRIPE_SECRET_KEY (outside local development), STRIPE_PRICE_ID or STRIPE_WEBHOOK_SECRET. */
+export class BillingNotConfiguredError extends Error {
+	constructor(message: string) {
+		super(message);
+		this.name = 'BillingNotConfiguredError';
+	}
+}
+
 /** True for any of these: the account routes then answer 503 and the pages work signed out. */
 export function isNotConfigured(e: unknown): boolean {
 	return (
 		e instanceof DbNotConfiguredError ||
 		e instanceof AuthNotConfiguredError ||
 		e instanceof MailNotConfiguredError ||
-		e instanceof DataKeyNotConfiguredError
+		e instanceof DataKeyNotConfiguredError ||
+		e instanceof BillingNotConfiguredError
 	);
 }
