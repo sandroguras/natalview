@@ -40,13 +40,13 @@ const first = (date: string) => date.replace(/^1(?=\s)/, '1er');
 const fr: Messages = {
 	head: {
 		title: 'NatalView : votre thème astral exact, gratuit et pensé pour l’IA',
-		description: 'Votre thème astral exact, gratuit et sans inscription. Recevez une lecture gratuite ici même, ou téléchargez-le pour votre propre IA.'
+		description: 'Votre thème astral exact, gratuit et sans inscription. Connectez-vous pour une lecture, ou pour le télécharger pour votre propre IA.'
 	},
 	hero: {
 		titleBefore: 'Le ciel,',
 		titleAccent: 'à l’instant',
 		titleAfter: 'de votre arrivée.',
-		lede: 'Votre thème exact, avec une lecture gratuite ici même. Ou téléchargez-le pour votre propre IA.',
+		lede: 'Votre thème exact, gratuit. Connectez-vous pour une lecture ici même, ou pour le texte pour votre propre IA.',
 		pairTitleBefore: 'Deux ciels,',
 		pairTitleAccent: 'côte à côte.',
 		pairLede: 'Vous et une personne qui vous est chère : découvrez où vos thèmes se rejoignent.'
@@ -192,7 +192,7 @@ const fr: Messages = {
 	deep: {
 		title: 'Lecture approfondie',
 		body: 'Bientôt disponible. Nous évaluons d’abord l’intérêt pour cette fonction. Rien n’a été débité.',
-		hint: 'En attendant, « Obtenir ma lecture » vous écrit gratuitement une lecture, ici même.'
+		hint: 'En attendant, « Obtenir ma lecture » vous écrit une lecture, ici même.'
 	},
 	/** The on-site reading: the button, the reading view and its messages. */
 	reading: {
@@ -223,7 +223,7 @@ const fr: Messages = {
 		more: 'Lire une autre facette de votre thème',
 		morePair: 'Une autre facette de votre duo',
 		/** Above the Buy me a coffee button at the end of a finished reading. */
-		tipLead: 'Les lectures sont gratuites ici. Si celle-ci vous a été utile :',
+		tipLead: 'Si cette lecture vous a été utile :',
 		busy: 'Vous avez demandé beaucoup de lectures pour le moment. Revenez un peu plus tard.',
 		unavailable: 'Les lectures se reposent en ce moment. Réessayez plus tard.',
 		stopped: 'La lecture s’est arrêtée trop tôt.',
@@ -271,7 +271,9 @@ const fr: Messages = {
 		engine: 'Calculé avec Swiss Ephemeris',
 		places: 'Lieux : GeoNames (CC BY 4.0)',
 		purpose: 'À des fins de divertissement et d’introspection',
-		privacy: 'Confidentialité'
+		privacy: 'Confidentialité',
+		/** The link to the terms page. */
+		terms: 'Conditions'
 	},
 	ai: {
 		intro: [
@@ -307,7 +309,7 @@ const fr: Messages = {
 		/** Title and description of the page opened on Compatibility (/compatibility/), for search and link previews. */
 		head: {
 			title: 'Compatibilité par date de naissance : synastrie gratuite pour deux | NatalView',
-			description: 'Comparez deux thèmes astraux gratuitement et sans inscription : les deux roues côte à côte, les aspects entre vous et une lecture écrite directement sur la page.'
+			description: 'Comparez deux thèmes astraux gratuitement et sans inscription : les deux roues côte à côte et les aspects entre vous.'
 		},
 		add: 'Compatibilité : ajouter une deuxième personne',
 		firstPerson: 'Première personne',
@@ -481,7 +483,7 @@ const fr: Messages = {
 	vedic: {
 		head: {
 			title: 'Astrologie védique (Jyotish) : thème astral gratuit avec nakshatras et dashas | NatalView',
-			description: 'Votre thème astral védique, gratuit et sans inscription : la carte carrée, les nakshatras, votre période actuelle et une lecture écrite directement sur la page.'
+			description: 'Votre thème astral védique, gratuit et sans inscription : la carte carrée, les nakshatras et votre période actuelle.'
 		},
 		titleBefore: 'Votre thème,',
 		titleAccent: 'à la manière védique.',
@@ -635,7 +637,7 @@ const fr: Messages = {
 			}
 		},
 		natal: [
-			{ q: 'NatalView est-il gratuit ?', a: 'Oui. Le thème, le tableau complet des positions et la lecture sur cette page sont gratuits, et aucune inscription n’est nécessaire.' },
+			{ q: 'NatalView est-il gratuit ?', a: 'Le thème et le tableau complet des positions sont gratuits, sans compte. Un compte gratuit garde vos thèmes, écrit des lectures courtes (3 par jour) et donne le texte pour l’IA. L’abonnement mensuel, $4.99 par mois, comprend chaque lecture complète.' },
 			{ q: 'Faut-il connaître son heure de naissance exacte ?', a: 'Pour l’Ascendant et les maisons, oui : l’Ascendant change environ toutes les deux heures. Sans heure, vous voyez tout de même chaque planète dans son signe. Il suffit de cocher « Je ne connais pas l’heure de naissance ».' },
 			{ q: 'Quel zodiaque et quel système de maisons sont utilisés ?', a: 'Le zodiaque tropical et les maisons Placidus, les plus courants en astrologie occidentale. Dans Réglages, vous pouvez passer au zodiaque sidéral ou à un autre système de maisons, comme Signes entiers, Koch ou Maisons égales.' },
 			{ q: 'Le thème est-il précis ?', a: 'Les positions viennent de la Swiss Ephemeris, les mêmes données que celles des logiciels d’astrologie professionnels, pour la minute et le lieu exacts de votre naissance, avec le fuseau horaire et l’heure d’été de cette date.' },
@@ -644,7 +646,7 @@ const fr: Messages = {
 		pair: [
 			{ q: 'Comment fonctionne la compatibilité ici ?', a: 'Les deux thèmes astraux sont calculés et placés côte à côte. Les aspects entre les planètes d’une personne et celles de l’autre montrent où le courant passe facilement et où il y a des frictions, comme on lit une synastrie en astrologie.' },
 			{ q: 'Faut-il les deux heures de naissance exactes ?', a: 'C’est mieux, mais ce n’est pas obligatoire. Sans heure, l’Ascendant et les maisons de cette personne sont laissés de côté, mais les planètes se comparent quand même.' },
-			{ q: 'Est-ce gratuit ?', a: 'Oui. Les deux thèmes, le tableau des aspects entre eux et la lecture sur cette page sont gratuits, sans inscription.' },
+			{ q: 'Est-ce gratuit ?', a: 'Les deux thèmes et le tableau des aspects entre eux sont gratuits, sans inscription. La lecture complète de compatibilité fait partie de l’abonnement mensuel, $4.99 par mois.' },
 			{ q: 'Quelque chose est-il stocké ?', a: 'Seulement ce que vous enregistrez dans Mes proches, chiffré dans votre compte. Sinon, les deux thèmes sont calculés dans votre navigateur, et rien sur l’une ou l’autre personne n’est enregistré sur un serveur. Une lecture n’envoie que les thèmes calculés, et rien n’est conservé.' }
 		],
 		vedic: [

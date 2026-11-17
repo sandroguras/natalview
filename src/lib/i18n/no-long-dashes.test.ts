@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { BOT_PRIVACY } from '$lib/content/botPrivacy';
 import { BOT_TERMS } from '$lib/content/botTerms';
 import { SITE_PRIVACY } from '$lib/content/sitePrivacy';
+import { SITE_TERMS } from '$lib/content/siteTerms';
 
 const DASH = /[—–]/;
 
@@ -35,5 +36,8 @@ describe('no long dashes in copy', () => {
 	});
 	it('site privacy policy', () => {
 		expect(JSON.stringify(SITE_PRIVACY)).not.toMatch(DASH);
+	});
+	it('site terms of sale', () => {
+		expect(JSON.stringify(SITE_TERMS)).not.toMatch(DASH);
 	});
 });

@@ -24,13 +24,13 @@ const inSign = (sign: string) => IN_SIGN[sign] ?? `in ${sign}`;
 const de: Messages = {
 	head: {
 		title: 'NatalView: dein genaues Geburtshoroskop, kostenlos und für KI gemacht',
-		description: 'Dein genaues Geburtshoroskop, kostenlos und ohne Anmeldung. Hol dir hier eine kostenlose Deutung oder lade es für deine eigene KI herunter.'
+		description: 'Dein genaues Geburtshoroskop, kostenlos und ohne Anmeldung. Melde dich für eine Deutung an oder lade es für deine eigene KI herunter.'
 	},
 	hero: {
 		titleBefore: 'Der Himmel',
 		titleAccent: 'in dem Moment,',
 		titleAfter: 'als du zur Welt kamst.',
-		lede: 'Dein genaues Horoskop mit einer kostenlosen Deutung direkt hier. Oder lade es für deine eigene KI herunter.',
+		lede: 'Dein genaues Horoskop, kostenlos. Melde dich für eine Deutung direkt hier an oder hol dir den Text für deine eigene KI.',
 		pairTitleBefore: 'Zwei Himmel,',
 		pairTitleAccent: 'Seite an Seite.',
 		pairLede: 'Du und jemand, der dir wichtig ist: Schau, wo sich eure Horoskope berühren.'
@@ -176,7 +176,7 @@ const de: Messages = {
 	deep: {
 		title: 'Ausführliche Deutung',
 		body: 'Kommt bald. Wir prüfen gerade, ob Interesse daran besteht. Es wurde nichts abgebucht.',
-		hint: 'Bis dahin schreibt dir „Meine Deutung erhalten“ kostenlos eine Deutung, direkt hier.'
+		hint: 'Bis dahin schreibt dir „Meine Deutung erhalten“ direkt hier eine Deutung.'
 	},
 	/** The on-site reading: the button, the reading view and its messages. */
 	reading: {
@@ -207,7 +207,7 @@ const de: Messages = {
 		more: 'Eine andere Seite deines Horoskops lesen',
 		morePair: 'Eine andere Seite von euch beiden',
 		/** Above the Buy me a coffee button at the end of a finished reading. */
-		tipLead: 'Die Deutungen hier sind kostenlos. Wenn dir diese etwas gebracht hat:',
+		tipLead: 'Wenn dir diese Deutung etwas gebracht hat:',
 		busy: 'Du hast gerade schon viele Deutungen bekommen. Schau bitte später wieder vorbei.',
 		unavailable: 'Die Deutungen machen gerade Pause. Versuch es später noch einmal.',
 		stopped: 'Die Deutung wurde zu früh abgebrochen.',
@@ -256,7 +256,9 @@ const de: Messages = {
 		engine: 'Berechnet mit Swiss Ephemeris',
 		places: 'Orte: GeoNames (CC BY 4.0)',
 		purpose: 'Zur Unterhaltung und Selbstreflexion',
-		privacy: 'Datenschutz'
+		privacy: 'Datenschutz',
+		/** The link to the terms page. */
+		terms: 'Bedingungen'
 	},
 	ai: {
 		intro: [
@@ -292,7 +294,7 @@ const de: Messages = {
 		/** Title and description of the page opened on Compatibility (/compatibility/), for search and link previews. */
 		head: {
 			title: 'Partnerhoroskop nach Geburtsdatum: kostenloser Synastrie-Vergleich für zwei | NatalView',
-			description: 'Vergleiche zwei Geburtshoroskope kostenlos und ohne Anmeldung: beide Horoskope nebeneinander, die Aspekte zwischen euch und eine Deutung direkt auf der Seite.'
+			description: 'Vergleiche zwei Geburtshoroskope kostenlos und ohne Anmeldung: beide Horoskope nebeneinander und die Aspekte zwischen euch.'
 		},
 		add: 'Kompatibilität: zweite Person hinzufügen',
 		firstPerson: 'Erste Person',
@@ -466,7 +468,7 @@ const de: Messages = {
 	vedic: {
 		head: {
 			title: 'Vedische Astrologie (Jyotish): kostenloses Geburtshoroskop mit Nakshatras und Dashas | NatalView',
-			description: 'Dein vedisches Geburtshoroskop, kostenlos und ohne Anmeldung: das quadratische Horoskop, Nakshatras, deine aktuelle Periode und eine Deutung direkt auf der Seite.'
+			description: 'Dein vedisches Geburtshoroskop, kostenlos und ohne Anmeldung: das quadratische Horoskop, Nakshatras und deine aktuelle Periode.'
 		},
 		titleBefore: 'Dein Horoskop,',
 		titleAccent: 'auf vedische Art.',
@@ -620,7 +622,7 @@ const de: Messages = {
 			}
 		},
 		natal: [
-			{ q: 'Ist NatalView kostenlos?', a: 'Ja. Das Horoskop, die vollständige Tabelle der Stellungen und die Deutung auf dieser Seite sind kostenlos, und du musst dich nirgends anmelden.' },
+			{ q: 'Ist NatalView kostenlos?', a: 'Das Horoskop und die vollständige Tabelle der Stellungen sind kostenlos, ohne Konto. Ein kostenloses Konto speichert deine Horoskope, schreibt kurze Deutungen (3 am Tag) und gibt dir den Text für KI. Der Monatsplan, $4.99 im Monat, enthält jede vollständige Deutung.' },
 			{ q: 'Brauche ich meine genaue Geburtszeit?', a: 'Für den Aszendenten und die Häuser ja: Der Aszendent wechselt etwa alle zwei Stunden das Zeichen. Ohne Uhrzeit bekommst du trotzdem jeden Planeten in seinem Zeichen; setz einfach den Haken bei „Ich kenne die Geburtszeit nicht“.' },
 			{ q: 'Welchen Tierkreis und welches Häusersystem verwendet NatalView?', a: 'Den tropischen Tierkreis und Placidus-Häuser, wie die meisten westlichen Astrologen. Unter „Einstellungen“ kannst du auf den siderischen Tierkreis oder ein anderes Häusersystem umstellen, etwa Ganzzeichen, Koch oder Äqual.' },
 			{ q: 'Wie genau ist das Horoskop?', a: 'Die Positionen stammen aus der Swiss Ephemeris, denselben Daten, die professionelle Astrologie-Software nutzt, berechnet für deine genaue Minute und deinen Ort, mit der Zeitzone und Sommerzeit dieses Datums.' },
@@ -629,7 +631,7 @@ const de: Messages = {
 		pair: [
 			{ q: 'Wie funktioniert die Kompatibilität hier?', a: 'Beide Geburtshoroskope werden berechnet und nebeneinandergelegt. Die Aspekte zwischen den Planeten des einen und denen des anderen zeigen, wo es zwischen euch leicht fließt und wo es reibt, so wie Astrologen eine Synastrie lesen.' },
 			{ q: 'Brauchen wir beide die genaue Geburtszeit?', a: 'Sie hilft, ist aber nicht nötig. Ohne Uhrzeit fallen Aszendent und Häuser für diese Person weg, die Planeten werden trotzdem verglichen.' },
-			{ q: 'Ist es kostenlos?', a: 'Ja. Beide Horoskope, die Tabelle der Aspekte zwischen ihnen und die Deutung auf dieser Seite sind kostenlos, ohne Anmeldung.' },
+			{ q: 'Ist es kostenlos?', a: 'Beide Horoskope und die Tabelle der Aspekte zwischen ihnen sind kostenlos, ohne Anmeldung. Die vollständige Partnerdeutung gehört zum Monatsplan, $4.99 im Monat.' },
 			{ q: 'Wird etwas gespeichert?', a: 'Nur, was du in „Meine Leute“ speicherst, verschlüsselt in deinem Konto. Sonst werden beide Horoskope in deinem Browser berechnet, und über keine der beiden Personen wird etwas auf einem Server gespeichert. Für eine Deutung werden nur die berechneten Horoskope gesendet, und nichts wird aufbewahrt.' }
 		],
 		vedic: [

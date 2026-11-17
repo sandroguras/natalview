@@ -23,13 +23,13 @@ const del = (day: string) => (/^(1|8|11)(?!\d)/.test(day) ? 'dell’' : 'del ');
 const it: Messages = {
 	head: {
 		title: 'NatalView: il tuo tema natale esatto, gratis e pensato per l’IA',
-		description: 'Il tuo tema natale esatto, gratis e senza registrazione. Ricevi una lettura gratuita proprio qui o scaricalo per la tua IA.'
+		description: 'Il tuo tema natale esatto, gratis e senza registrazione. Accedi per una lettura o per scaricarlo per la tua IA.'
 	},
 	hero: {
 		titleBefore: 'Il cielo',
 		titleAccent: 'nell’istante',
 		titleAfter: 'del tuo arrivo.',
-		lede: 'Il tuo tema esatto, con una lettura gratuita proprio qui. Oppure scaricalo per la tua IA.',
+		lede: 'Il tuo tema esatto, gratis. Accedi per una lettura proprio qui, o per il testo per la tua IA.',
 		pairTitleBefore: 'Due cieli,',
 		pairTitleAccent: 'fianco a fianco.',
 		pairLede: 'Tu e una persona a cui tieni: scopri dove si incontrano i vostri temi.'
@@ -175,7 +175,7 @@ const it: Messages = {
 	deep: {
 		title: 'Lettura approfondita',
 		body: 'In arrivo. Stiamo verificando se interessa. Non ti è stato addebitato nulla.',
-		hint: 'Nel frattempo, «Ottieni la tua lettura» scrive per te una lettura gratuita proprio qui.'
+		hint: 'Nel frattempo, «Ottieni la tua lettura» scrive per te una lettura proprio qui.'
 	},
 	/** The on-site reading: the button, the reading view and its messages. */
 	reading: {
@@ -206,7 +206,7 @@ const it: Messages = {
 		more: 'Leggi un altro lato del tuo tema',
 		morePair: 'Un altro lato di voi due',
 		/** Above the Buy me a coffee button at the end of a finished reading. */
-		tipLead: 'Le letture qui sono gratuite. Se questa ti è stata utile:',
+		tipLead: 'Se questa lettura ti è stata utile:',
 		busy: 'Per ora hai ricevuto parecchie letture. Torna un po’ più tardi.',
 		unavailable: 'Le letture sono in pausa in questo momento. Riprova più tardi.',
 		stopped: 'La lettura si è interrotta prima del tempo.',
@@ -256,7 +256,9 @@ const it: Messages = {
 		engine: 'Calcolato con Swiss Ephemeris',
 		places: 'Luoghi: GeoNames (CC BY 4.0)',
 		purpose: 'Per svago e riflessione personale',
-		privacy: 'Privacy'
+		privacy: 'Privacy',
+		/** The link to the terms page. */
+		terms: 'Termini'
 	},
 	ai: {
 		intro: [
@@ -292,7 +294,7 @@ const it: Messages = {
 		/** Title and description of the page opened on Compatibility (/compatibility/), for search and link previews. */
 		head: {
 			title: 'Compatibilità per data di nascita: sinastria di coppia gratis | NatalView',
-			description: 'Confronta due temi natali gratis e senza registrazione: le due ruote fianco a fianco, gli aspetti tra voi e una lettura scritta direttamente sulla pagina.'
+			description: 'Confronta due temi natali gratis e senza registrazione: le due ruote fianco a fianco e gli aspetti tra voi.'
 		},
 		add: 'Compatibilità: aggiungi una seconda persona',
 		firstPerson: 'Prima persona',
@@ -466,7 +468,7 @@ const it: Messages = {
 	vedic: {
 		head: {
 			title: 'Astrologia vedica (Jyotish): tema natale gratis con nakshatra e dasha | NatalView',
-			description: 'Il tuo tema natale vedico, gratis e senza registrazione: la carta quadrata, i nakshatra, il tuo periodo attuale e una lettura scritta direttamente sulla pagina.'
+			description: 'Il tuo tema natale vedico, gratis e senza registrazione: la carta quadrata, i nakshatra e il tuo periodo attuale.'
 		},
 		titleBefore: 'Il tuo tema,',
 		titleAccent: 'alla maniera vedica.',
@@ -620,7 +622,7 @@ const it: Messages = {
 			}
 		},
 		natal: [
-			{ q: 'NatalView è gratis?', a: 'Sì. Il tema, la tabella completa delle posizioni e la lettura su questa pagina sono gratuiti, e non serve registrarsi.' },
+			{ q: 'NatalView è gratis?', a: 'Il tema e la tabella completa delle posizioni sono gratuiti, senza account. Un account gratuito salva i tuoi temi, scrive letture brevi (3 al giorno) e dà il testo per l’IA. Il piano mensile, $4.99 al mese, ha ogni lettura completa.' },
 			{ q: 'Serve l’ora di nascita esatta?', a: 'Per l’Ascendente e le case, sì: l’Ascendente cambia circa ogni due ore. Senza l’ora vedi comunque ogni pianeta nel suo segno: basta spuntare «Non conosco l’ora di nascita».' },
 			{ q: 'Quale zodiaco e quale sistema di case usa?', a: 'Lo zodiaco tropicale e le case Placidus, come nella maggior parte dell’astrologia occidentale. In Impostazioni puoi passare allo zodiaco siderale o a un altro sistema di case, come Segni interi, Koch o Uguali.' },
 			{ q: 'Quanto è preciso il tema?', a: 'Le posizioni vengono dalla Swiss Ephemeris, gli stessi dati usati dai software di astrologia professionali, per il minuto e il luogo esatti della tua nascita, con il fuso orario e l’ora legale di quella data.' },
@@ -629,7 +631,7 @@ const it: Messages = {
 		pair: [
 			{ q: 'Come funziona qui la compatibilità?', a: 'I due temi natali vengono calcolati e messi fianco a fianco. Gli aspetti tra i pianeti di una persona e quelli dell’altra mostrano dove tutto scorre con facilità e dove c’è attrito, come si legge la sinastria in astrologia.' },
 			{ q: 'Serve l’ora di nascita esatta di entrambe le persone?', a: 'Aiuta, ma non è obbligatoria. Senza l’ora, per quella persona si omettono l’Ascendente e le case, mentre i pianeti si confrontano comunque.' },
-			{ q: 'È gratis?', a: 'Sì. I due temi, la tabella degli aspetti tra di essi e la lettura su questa pagina sono gratuiti, senza registrazione.' },
+			{ q: 'È gratis?', a: 'I due temi e la tabella degli aspetti tra di essi sono gratuiti, senza registrazione. La lettura completa di compatibilità fa parte del piano mensile, $4.99 al mese.' },
 			{ q: 'Viene salvato qualcosa?', a: 'Solo ciò che salvi tra le mie persone, cifrato nel tuo account. Altrimenti i due temi vengono calcolati nel tuo browser, e nulla di nessuna delle due persone viene salvato su un server. Una lettura invia solo i temi calcolati, e non viene conservato nulla.' }
 		],
 		vedic: [

@@ -20,13 +20,13 @@ const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : 
 const pt: Messages = {
 	head: {
 		title: 'NatalView: seu mapa astral exato, grátis e feito para IA',
-		description: 'Seu mapa astral exato, grátis e sem cadastro. Receba uma leitura grátis aqui mesmo ou baixe para a sua própria IA.'
+		description: 'Seu mapa astral exato, grátis e sem cadastro. Entre na conta para uma leitura ou para baixar o mapa para a sua própria IA.'
 	},
 	hero: {
 		titleBefore: 'O céu,',
 		titleAccent: 'no instante',
 		titleAfter: 'em que você chegou.',
-		lede: 'Seu mapa exato, com uma leitura grátis aqui mesmo. Ou baixe para a sua própria IA.',
+		lede: 'Seu mapa exato, grátis. Entre na conta para uma leitura aqui mesmo ou para o texto para a sua própria IA.',
 		pairTitleBefore: 'Dois céus,',
 		pairTitleAccent: 'lado a lado.',
 		pairLede: 'Você e alguém de quem gosta: veja onde os dois mapas se encontram.'
@@ -172,7 +172,7 @@ const pt: Messages = {
 	deep: {
 		title: 'Leitura profunda',
 		body: 'Em breve. Estamos vendo se as pessoas querem isso. Nada foi cobrado.',
-		hint: 'Enquanto isso, “Receber minha leitura” escreve uma leitura grátis para você aqui mesmo.'
+		hint: 'Enquanto isso, “Receber minha leitura” escreve uma leitura para você aqui mesmo.'
 	},
 	/** The on-site reading: the button, the reading view and its messages. */
 	reading: {
@@ -203,7 +203,7 @@ const pt: Messages = {
 		more: 'Ler outro lado do seu mapa',
 		morePair: 'Outro lado desta relação',
 		/** Above the Buy me a coffee button at the end of a finished reading. */
-		tipLead: 'As leituras aqui são grátis. Se esta foi útil para você:',
+		tipLead: 'Se esta leitura foi útil para você:',
 		busy: 'Por enquanto, você já recebeu muitas leituras. Volte mais tarde.',
 		unavailable: 'As leituras estão descansando agora. Tente de novo mais tarde.',
 		stopped: 'A leitura parou antes da hora.',
@@ -251,7 +251,9 @@ const pt: Messages = {
 		engine: 'Calculado com Swiss Ephemeris',
 		places: 'Locais: GeoNames (CC BY 4.0)',
 		purpose: 'Para entretenimento e autoconhecimento',
-		privacy: 'Privacidade'
+		privacy: 'Privacidade',
+		/** The link to the terms page. */
+		terms: 'Termos'
 	},
 	ai: {
 		intro: [
@@ -287,7 +289,7 @@ const pt: Messages = {
 		/** Title and description of the page opened on Compatibility (/compatibility/), for search and link previews. */
 		head: {
 			title: 'Compatibilidade por data de nascimento: mapa de sinastria grátis para dois | NatalView',
-			description: 'Compare dois mapas astrais grátis e sem cadastro: as duas mandalas lado a lado, os aspectos entre vocês e uma leitura escrita aqui mesmo na página.'
+			description: 'Compare dois mapas astrais grátis e sem cadastro: as duas mandalas lado a lado e os aspectos entre vocês.'
 		},
 		add: 'Compatibilidade: adicionar uma segunda pessoa',
 		firstPerson: 'Primeira pessoa',
@@ -461,7 +463,7 @@ const pt: Messages = {
 	vedic: {
 		head: {
 			title: 'Mapa astral védico (Jyotish): mapa grátis com nakshatras e dashas | NatalView',
-			description: 'Seu mapa astral védico, grátis e sem cadastro: o mapa quadrado, os nakshatras, seu período atual e uma leitura escrita aqui mesmo na página.'
+			description: 'Seu mapa astral védico, grátis e sem cadastro: o mapa quadrado, os nakshatras e seu período atual.'
 		},
 		titleBefore: 'Seu mapa,',
 		titleAccent: 'do jeito védico.',
@@ -615,7 +617,7 @@ const pt: Messages = {
 			}
 		},
 		natal: [
-			{ q: 'O NatalView é grátis?', a: 'Sim. O mapa, a tabela completa de posições e a leitura nesta página são grátis, e não é preciso fazer cadastro.' },
+			{ q: 'O NatalView é grátis?', a: 'O mapa e a tabela completa de posições são grátis, sem conta. Uma conta grátis guarda seus mapas, escreve leituras curtas (3 por dia) e dá o texto para IA. O plano mensal, $4.99 por mês, tem cada leitura completa.' },
 			{ q: 'Preciso da hora exata de nascimento?', a: 'Para o Ascendente e as casas, sim: o Ascendente muda mais ou menos a cada duas horas. Sem a hora, você ainda vê cada planeta no seu signo: é só marcar “Não sei a hora de nascimento”.' },
 			{ q: 'Qual zodíaco e qual sistema de casas o site usa?', a: 'O zodíaco tropical e as casas Placidus, como na maior parte da astrologia ocidental. Em Configurações você pode mudar para o zodíaco sideral ou para outro sistema de casas, como Signos inteiros, Koch ou Casas iguais.' },
 			{ q: 'Qual é a precisão do mapa?', a: 'As posições vêm da Swiss Ephemeris, os mesmos dados usados por softwares profissionais de astrologia, para o minuto e o local exatos do seu nascimento, com o fuso horário e o horário de verão daquela data.' },
@@ -624,7 +626,7 @@ const pt: Messages = {
 		pair: [
 			{ q: 'Como funciona a compatibilidade aqui?', a: 'Os dois mapas astrais são calculados e colocados lado a lado. Os aspectos entre os planetas de uma pessoa e os da outra mostram onde vocês fluem com facilidade e onde há atrito, do jeito que a astrologia lê a sinastria.' },
 			{ q: 'Precisa da hora exata de nascimento das duas pessoas?', a: 'Ajuda, mas não é obrigatório. Sem a hora, o Ascendente e as casas dessa pessoa ficam de fora, mas os planetas ainda são comparados.' },
-			{ q: 'É grátis?', a: 'Sim. Os dois mapas, a tabela de aspectos entre eles e a leitura nesta página são grátis, sem cadastro.' },
+			{ q: 'É grátis?', a: 'Os dois mapas e a tabela de aspectos entre eles são grátis, sem cadastro. A leitura completa de compatibilidade faz parte do plano mensal, $4.99 por mês.' },
 			{ q: 'Alguma coisa fica salva?', a: 'Só o que você salvar em Minhas pessoas, com criptografia na sua conta. Caso contrário, os dois mapas são calculados no seu navegador, e nada sobre nenhuma das duas pessoas fica salvo em servidor. Uma leitura envia só os mapas calculados, e nada é guardado.' }
 		],
 		vedic: [

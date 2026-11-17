@@ -2,7 +2,8 @@
 	import { onMount } from 'svelte';
 	import { track } from '$lib/analytics';
 	import { i18n } from '$lib/i18n/locale.svelte';
-	import { termsPath, type PlanWhere } from './plan';
+	import { termsPath } from '$lib/content/siteTerms';
+	import type { PlanWhere } from './plan';
 	import { account } from './store.svelte';
 
 	/**

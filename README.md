@@ -1,13 +1,13 @@
 # NatalView
 
-A free natal chart site: enter a birth date, time and place, get an accurate chart in seconds, then get a free reading written right on the page, download the chart for your own AI, or compare it with someone else's.
+A free natal chart site: enter a birth date, time and place, get an accurate chart in seconds, then compare it with someone else's. Signed in, get a reading written right on the page (a short one on the free account, every full one on the monthly plan) or download the chart for your own AI.
 
 Live at https://natalview.com, in 13 languages.
 
 ## Principles
 
-- **Free chart, no signup.** Sign up (free) to keep your charts on every device. No ads.
-- **Private.** The chart is calculated in the browser: a chart you only look at never leaves it. An account is optional. It keeps the email address, the sign-in sessions and the charts saved to My people, which are encrypted (AES-256-GCM) before they're stored; "Delete account" removes it all at once. A reading sends only the computed chart (planet positions, houses, aspects), never a name or birth data, and nothing is stored. A Vedic reading also sends the rulers of the current period and the rounded time left in it, never a date. The privacy page (`/privacy/`) says the same to visitors.
+- **Free chart, no signup. Sign in to keep it; full readings with the monthly plan.** A free account keeps your charts on every device and writes short readings. No ads.
+- **Private.** The chart is calculated in the browser: a chart you only look at never leaves it. An account is optional. It keeps the email address, the sign-in sessions and the charts saved to My people, which are encrypted (AES-256-GCM) before they're stored; "Delete account" removes it all at once. A reading sends only the computed chart (planet positions, houses, aspects), never a name or birth data, and the reading isn't stored. A Vedic reading also sends the rulers of the current period and the rounded time left in it, never a date. The privacy page (`/privacy/`) and the terms page (`/terms/`) say the same to visitors. Billing keeps only the Stripe customer id, the plan's status and end date, and the day's reading count (two days); card details go to Stripe and Link, never to the site.
 - **Accurate.** Swiss Ephemeris, checked in the tests against NASA JPL Horizons, Astronomy Engine and Astro.com charts. AI chats often guess a Moon or Ascendant; here the AI only ever writes from exact positions.
 - **Open source.** AGPL-3.0, as Swiss Ephemeris requires.
 
@@ -33,10 +33,10 @@ Live at https://natalview.com, in 13 languages.
 - The Vimshottari periods: the period running now and the timeline of all nine, and a Jyotish reading with a focus on personality, love and relationships, or work and purpose.
 
 **Reading**
-- "Get my reading" writes a free reading on the page with Anthropic's Claude (Haiku), in the page's language, streamed as it's written.
+- "Get my reading" needs an account. It writes a reading on the page with Anthropic's Claude (Haiku), in the page's language, streamed as it's written.
 - Pick a focus: personality, love and relationships, work and purpose, or the year ahead.
 - The reading isn't saved anywhere: copy it or save it as a `.txt` before leaving the page.
-- Limited to a few readings per visitor in a short time, so the free tier stays free.
+- A free account gets a short reading of a single chart, up to 3 a day. The monthly plan ($4.99 a month) has every full reading, up to 30 a day. A day is the UTC day.
 
 **For your own AI**
 - Download "Text for AI": a `.txt` with the full chart and a ready-made prompt for ChatGPT, Claude or any other chat. The prompt follows the page's language; the chart data stays in English.
@@ -47,7 +47,7 @@ Live at https://natalview.com, in 13 languages.
 - A People button in the header lists everyone: open a chart, rename, mark yourself, forget one or all. Sign out and Delete account (the account and every saved chart at once) are there too.
 - Saved people are one tap away in Match, on the home form and over a chart. A saved person's chart says whose reading it is ("Get Tanya's reading").
 - Readings use the saved names: a pair reading says "Taurus (You)" and "Gemini (Tanya)", and a saved person's own chart reads about them by name. The names never go to the AI: it writes ⟦A:Taurus⟧-style marks and the page puts the names in (`src/lib/reading/marks.ts`).
-- The privacy page (`/privacy/`, `/ru/privacy/`, `/uk/privacy/`) says what an account keeps, who handles it and how to delete it. Other languages link the English page.
+- The privacy page (`/privacy/`, `/ru/privacy/`, `/uk/privacy/`) says what an account keeps, who handles it and how to delete it. The terms of sale (`/terms/`, `/ru/terms/`, `/uk/terms/`) say what the free account and the plan give, the price, cancelling and refunds. Other languages link the English pages.
 
 **Compatibility**
 - Add a second person to see both wheels, the aspects between the two charts, a short summary and both people's tables.
@@ -104,6 +104,20 @@ Accounts need nothing locally: `npm run dev` runs the database in PGlite (in `.c
 | `PEOPLE_DATA_KEY` | Encrypts the saved people: base64 of 32 random bytes |
 | `RESEND_API_KEY`, `MAIL_FROM` | Mails the sign-in codes (`MAIL_FROM` defaults to `NatalView <hello@natalview.com>`) |
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Google sign-in, shown only when both are set |
+
+**Payments**
+
+The monthly plan ($4.99 a month) is sold through Stripe Checkout with Managed Payments: Stripe's Link is the reseller, sends the receipts and handles payment support. Without a Stripe key, `npm run dev` uses an in-memory fake, so nothing is needed locally. Elsewhere set these (in `.env.example`); without them the billing routes answer 503 and the plan isn't offered:
+
+| Variable | What |
+|---|---|
+| `STRIPE_SECRET_KEY` | Stripe secret key (`sk_live_...` or `sk_test_...`) |
+| `STRIPE_WEBHOOK_SECRET` | Signing secret of the webhook endpoint (`whsec_...`) |
+| `STRIPE_PRICE_ID` | The monthly plan's price (`price_...`) |
+| `STRIPE_MANAGED_PAYMENTS` | Checkout uses Managed Payments; set `0` to use Stripe Tax on a normal Checkout instead |
+
+- In the Stripe Dashboard add a webhook endpoint at `/api/billing/webhook` (`https://natalview.com/api/billing/webhook`) with four events: `checkout.session.completed`, `customer.subscription.created`, `customer.subscription.updated` and `customer.subscription.deleted`.
+- Save the customer portal once in the Stripe Dashboard (Settings, Billing, Customer portal); the account's "Manage" button opens it.
 
 - `npm run build:places` rebuilds the city data in `static/data/places/` from GeoNames (downloads about 220 MB into `.cache/`). The result is committed. `npm run check:places` checks its size.
 - `scripts/fetch-horizons.mjs` refreshes the JPL Horizons test fixtures in `tests/fixtures/`.

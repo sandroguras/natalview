@@ -11,13 +11,13 @@ export const sameAsEnglish: string[] = [
 const tr: Messages = {
 	head: {
 		title: 'NatalView: kesin doğum haritan, ücretsiz ve yapay zekâ için hazır',
-		description: 'Kesin doğum haritan, ücretsiz ve üyelik gerektirmeden. Ücretsiz yorumunu burada al ya da kendi yapay zekân için indir.'
+		description: 'Kesin doğum haritan, ücretsiz ve üyelik gerektirmeden. Yorum almak ya da kendi yapay zekân için indirmek üzere giriş yap.'
 	},
 	hero: {
 		titleBefore: 'Gökyüzü,',
 		titleAccent: 'dünyaya geldiğin',
 		titleAfter: 'o an.',
-		lede: 'Kesin doğum haritan ve ücretsiz yorumun burada. Ya da kendi yapay zekân için indir.',
+		lede: 'Kesin doğum haritan ücretsiz. Burada yorum almak ya da kendi yapay zekân için metin indirmek üzere giriş yap.',
 		pairTitleBefore: 'İki gökyüzü,',
 		pairTitleAccent: 'yan yana.',
 		pairLede: 'Sen ve değer verdiğin biri: haritalarınızın nerede buluştuğunu gör.'
@@ -163,7 +163,7 @@ const tr: Messages = {
 	deep: {
 		title: 'Detaylı yorum',
 		body: 'Çok yakında. İnsanların bunu isteyip istemediğine bakıyoruz. Senden hiçbir ücret alınmadı.',
-		hint: 'O zamana kadar “Yorumunu al” sana burada ücretsiz bir yorum yazar.'
+		hint: 'O zamana kadar “Yorumunu al” sana burada bir yorum yazar.'
 	},
 	/** The on-site reading: the button, the reading view and its messages. */
 	reading: {
@@ -194,7 +194,7 @@ const tr: Messages = {
 		more: 'Haritanın başka bir yönünü oku',
 		morePair: 'İkinizin başka bir yönü',
 		/** Above the Buy me a coffee button at the end of a finished reading. */
-		tipLead: 'Buradaki yorumlar ücretsiz. Bu yorum işine yaradıysa:',
+		tipLead: 'Bu yorum işine yaradıysa:',
 		busy: 'Şimdilik epey yorum aldın. Biraz sonra tekrar gel.',
 		unavailable: 'Yorumlar şu an mola veriyor. Daha sonra tekrar dene.',
 		stopped: 'Yorum erken kesildi.',
@@ -242,7 +242,9 @@ const tr: Messages = {
 		engine: 'Swiss Ephemeris ile hesaplandı',
 		places: 'Yerler: GeoNames (CC BY 4.0)',
 		purpose: 'Eğlence ve kendini tanıma amaçlıdır',
-		privacy: 'Gizlilik'
+		privacy: 'Gizlilik',
+		/** The link to the terms page. */
+		terms: 'Şartlar'
 	},
 	ai: {
 		intro: [
@@ -278,7 +280,7 @@ const tr: Messages = {
 		/** Title and description of the page opened on Compatibility (/compatibility/), for search and link previews. */
 		head: {
 			title: 'Doğum tarihine göre burç uyumu: iki kişi için ücretsiz sinastri haritası | NatalView',
-			description: 'İki doğum haritasını ücretsiz ve üyelik gerektirmeden karşılaştır: iki harita yan yana, aranızdaki açılar ve sayfada yazılan bir yorum.'
+			description: 'İki doğum haritasını ücretsiz ve üyelik gerektirmeden karşılaştır: iki harita yan yana ve aranızdaki açılar.'
 		},
 		add: 'Uyum: ikinci bir kişi ekle',
 		firstPerson: 'Birinci kişi',
@@ -452,7 +454,7 @@ const tr: Messages = {
 	vedic: {
 		head: {
 			title: 'Vedik astroloji (Jyotish): nakşatralar ve daşalarla ücretsiz doğum haritası | NatalView',
-			description: 'Vedik doğum haritan, ücretsiz ve üyelik gerektirmeden: kare harita, nakşatralar, şu anki dönemin ve sayfada yazılan bir yorum.'
+			description: 'Vedik doğum haritan, ücretsiz ve üyelik gerektirmeden: kare harita, nakşatralar ve şu anki dönemin.'
 		},
 		titleBefore: 'Haritan,',
 		titleAccent: 'Vedik usulle.',
@@ -606,7 +608,7 @@ const tr: Messages = {
 			}
 		},
 		natal: [
-			{ q: 'NatalView ücretsiz mi?', a: 'Evet. Harita, konumların tam tablosu ve bu sayfadaki yorum ücretsiz; üye olman da gerekmiyor.' },
+			{ q: 'NatalView ücretsiz mi?', a: 'Harita ve konumların tam tablosu ücretsiz, hesap gerekmez. Ücretsiz hesap haritalarını saklar, kısa yorumlar yazar (günde 3) ve yapay zekâ için metni verir. Ayda $4.99 olan aylık planda her tam yorum var.' },
 			{ q: 'Kesin doğum saatime ihtiyacım var mı?', a: 'Yükselen ve evler için evet: Yükselen burç yaklaşık iki saatte bir değişir. Saat olmadan da her gezegeni burcuyla birlikte görürsün; “Doğum saatimi bilmiyorum” kutusunu işaretlemen yeterli.' },
 			{ q: 'Hangi zodyak ve ev sistemi kullanılıyor?', a: 'Batılı astrologların çoğu gibi tropikal zodyak ve Placidus evleri. Ayarlar’dan sideral zodyağa ya da Tam Burç, Koch veya Eşit gibi başka bir ev sistemine geçebilirsin.' },
 			{ q: 'Harita ne kadar doğru?', a: 'Konumlar, profesyonel astroloji yazılımlarının kullandığı verilerle aynı olan Swiss Ephemeris’ten gelir; doğduğun dakika ve yer için, o tarihin saat dilimi ve yaz saati dikkate alınarak hesaplanır.' },
@@ -615,7 +617,7 @@ const tr: Messages = {
 		pair: [
 			{ q: 'Uyum burada nasıl çalışıyor?', a: 'İki doğum haritası hesaplanır ve yan yana konur. Bir kişinin gezegenleriyle diğerininkiler arasındaki açılar, astrologların sinastriyi okuduğu gibi, nerede kolayca anlaştığınızı ve nerede sürtüştüğünüzü gösterir.' },
 			{ q: 'İkimizin de kesin doğum saatine ihtiyacı var mı?', a: 'Yardımcı olur ama şart değil. Saat yoksa o kişi için Yükselen ve evler hesaba katılmaz; gezegenler yine de karşılaştırılır.' },
-			{ q: 'Ücretsiz mi?', a: 'Evet. İki harita, aralarındaki açıların tablosu ve bu sayfadaki yorum ücretsiz; üyelik de gerekmiyor.' },
+			{ q: 'Ücretsiz mi?', a: 'İki harita ve aralarındaki açıların tablosu ücretsiz, üyelik gerekmez. Tam uyum yorumu, ayda $4.99 olan aylık planın parçası.' },
 			{ q: 'Bir şey saklanıyor mu?', a: 'Yalnızca Kişilerime kaydettiklerin, hesabında şifreli olarak. Aksi hâlde iki harita da tarayıcında hesaplanır ve iki kişiyle ilgili hiçbir şey bir sunucuya kaydedilmez. Yorum için yalnızca hesaplanmış haritalar gönderilir ve hiçbir şey saklanmaz.' }
 		],
 		vedic: [

@@ -14,11 +14,6 @@ export type PlanWhere = 'reading' | 'account' | 'short_end';
 export type CheckoutOutcome = { kind: 'url'; url: string } | { kind: 'has_plan' | 'unavailable' | 'failed' };
 export type PortalOutcome = { kind: 'url'; url: string } | { kind: 'unavailable' | 'failed' };
 
-/** The terms page: Russian and Ukrainian have their own, every other language links the English one. */
-export function termsPath(locale: Locale): string {
-	return locale === 'ru' || locale === 'uk' ? `/${locale}/terms/` : '/terms/';
-}
-
 function isPlan(v: unknown): v is Plan {
 	const p = v as Plan | null;
 	return !!p && typeof p.active === 'boolean' && typeof p.renews === 'boolean' && (p.until === null || typeof p.until === 'string');

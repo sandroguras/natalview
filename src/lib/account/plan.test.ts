@@ -1,6 +1,6 @@
 // The browser's side of the monthly plan: each answer of the billing routes becomes one outcome the page can act on.
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { readPlan, postCheckout, postPortal, syncPlan, termsPath } from './plan';
+import { readPlan, postCheckout, postPortal, syncPlan } from './plan';
 
 const reply = (status: number, body: unknown = {}) => ({ status, ok: status >= 200 && status < 300, json: async () => body });
 const stub = (r: unknown) => vi.stubGlobal('fetch', vi.fn(async () => r));
@@ -69,15 +69,6 @@ describe('readPlan and syncPlan', () => {
 		expect((fetch as ReturnType<typeof vi.fn>).mock.calls[0][1].method).toBe('POST');
 		fails();
 		expect(await syncPlan()).toBeNull();
-	});
-});
-
-describe('termsPath', () => {
-	it('is language-prefixed only for Russian and Ukrainian', () => {
-		expect(termsPath('en')).toBe('/terms/');
-		expect(termsPath('ru')).toBe('/ru/terms/');
-		expect(termsPath('uk')).toBe('/uk/terms/');
-		expect(termsPath('de')).toBe('/terms/');
 	});
 });
 

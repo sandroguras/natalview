@@ -20,13 +20,13 @@ export const sameAsEnglish: string[] = [
 const es: Messages = {
 	head: {
 		title: 'NatalView: tu carta natal exacta, gratis y hecha para la IA',
-		description: 'Tu carta natal exacta, gratis y sin registro. Recibe una lectura gratuita aquí mismo o descárgala para tu propia IA.'
+		description: 'Tu carta natal exacta, gratis y sin registro. Inicia sesión para una lectura o para descargarla para tu propia IA.'
 	},
 	hero: {
 		titleBefore: 'El cielo,',
 		titleAccent: 'el momento',
 		titleAfter: 'en que llegaste.',
-		lede: 'Tu carta exacta, con una lectura gratuita aquí mismo. O descárgala para tu propia IA.',
+		lede: 'Tu carta exacta, gratis. Inicia sesión para una lectura aquí mismo o para el texto para tu propia IA.',
 		pairTitleBefore: 'Dos cielos,',
 		pairTitleAccent: 'uno junto al otro.',
 		pairLede: 'Tú y alguien que te importa: mira dónde se encuentran las dos cartas.'
@@ -172,7 +172,7 @@ const es: Messages = {
 	deep: {
 		title: 'Lectura profunda',
 		body: 'Próximamente. Estamos viendo si a la gente le interesa. No se te ha cobrado nada.',
-		hint: 'Mientras tanto, “Obtener mi lectura” te escribe gratis una lectura aquí mismo.'
+		hint: 'Mientras tanto, “Obtener mi lectura” te escribe una lectura aquí mismo.'
 	},
 	/** The on-site reading: the button, the reading view and its messages. */
 	reading: {
@@ -203,7 +203,7 @@ const es: Messages = {
 		more: 'Lee otra faceta de tu carta',
 		morePair: 'Otra faceta de esta relación',
 		/** Above the Buy me a coffee button at the end of a finished reading. */
-		tipLead: 'Las lecturas aquí son gratuitas. Si esta te ha servido:',
+		tipLead: 'Si esta lectura te ha servido:',
 		busy: 'Ya has pedido muchas lecturas por ahora. Vuelve más tarde.',
 		unavailable: 'Las lecturas están descansando ahora mismo. Inténtalo más tarde.',
 		stopped: 'La lectura se cortó antes de tiempo.',
@@ -253,7 +253,9 @@ const es: Messages = {
 		engine: 'Calculado con Swiss Ephemeris',
 		places: 'Lugares: GeoNames (CC BY 4.0)',
 		purpose: 'Para entretenimiento y autoconocimiento',
-		privacy: 'Privacidad'
+		privacy: 'Privacidad',
+		/** The link to the terms page. */
+		terms: 'Términos'
 	},
 	ai: {
 		intro: [
@@ -289,7 +291,7 @@ const es: Messages = {
 		/** Title and description of the page opened on Compatibility (/compatibility/), for search and link previews. */
 		head: {
 			title: 'Compatibilidad por fecha de nacimiento: carta de sinastría gratis para dos | NatalView',
-			description: 'Compara dos cartas natales gratis y sin registro: las dos ruedas una junto a la otra, los aspectos entre las dos cartas y una lectura escrita en la página.'
+			description: 'Compara dos cartas natales gratis y sin registro: las dos ruedas una junto a la otra y los aspectos entre las dos cartas.'
 		},
 		add: 'Compatibilidad: añadir a una segunda persona',
 		firstPerson: 'Primera persona',
@@ -463,7 +465,7 @@ const es: Messages = {
 	vedic: {
 		head: {
 			title: 'Carta védica (Jyotish): carta natal gratis con nakshatras y dashas | NatalView',
-			description: 'Tu carta natal védica, gratis y sin registro: la carta cuadrada, los nakshatras, tu periodo actual y una lectura escrita en la página.'
+			description: 'Tu carta natal védica, gratis y sin registro: la carta cuadrada, los nakshatras y tu periodo actual.'
 		},
 		titleBefore: 'Tu carta,',
 		titleAccent: 'a la manera védica.',
@@ -617,7 +619,7 @@ const es: Messages = {
 			}
 		},
 		natal: [
-			{ q: '¿NatalView es gratis?', a: 'Sí. La carta, la tabla completa de posiciones y la lectura de esta página son gratis, y no hace falta registrarse.' },
+			{ q: '¿NatalView es gratis?', a: 'La carta y la tabla completa de posiciones son gratis, sin cuenta. Una cuenta gratuita guarda tus cartas, escribe lecturas cortas (3 al día) y da el texto para la IA. El plan mensual, $4.99 al mes, tiene cada lectura completa.' },
 			{ q: '¿Necesito mi hora exacta de nacimiento?', a: 'Para el Ascendente y las casas, sí: el Ascendente cambia más o menos cada dos horas. Sin la hora ves de todos modos cada planeta en su signo: basta con marcar “No sé la hora de nacimiento”.' },
 			{ q: '¿Qué zodiaco y qué sistema de casas usa?', a: 'El zodiaco tropical y las casas Placidus, como en la mayor parte de la astrología occidental. En Ajustes puedes cambiar al zodiaco sideral o a otro sistema de casas, como Signos enteros, Koch o Iguales.' },
 			{ q: '¿Qué precisión tiene la carta?', a: 'Las posiciones vienen de Swiss Ephemeris, los mismos datos que usa el software profesional de astrología, para el minuto y el lugar exactos de tu nacimiento, con la zona horaria y el horario de verano de esa fecha.' },
@@ -626,7 +628,7 @@ const es: Messages = {
 		pair: [
 			{ q: '¿Cómo funciona aquí la compatibilidad?', a: 'Se calculan las dos cartas natales y se colocan una junto a la otra. Los aspectos entre los planetas de una persona y los de la otra muestran dónde todo fluye con facilidad y dónde hay roces, tal como se lee la sinastría en astrología.' },
 			{ q: '¿Hacen falta las dos horas exactas de nacimiento?', a: 'Ayuda, pero no es obligatorio. Sin la hora, el Ascendente y las casas de esa persona quedan fuera, pero los planetas se comparan igualmente.' },
-			{ q: '¿Es gratis?', a: 'Sí. Las dos cartas, la tabla de aspectos entre ellas y la lectura de esta página son gratis, sin registro.' },
+			{ q: '¿Es gratis?', a: 'Las dos cartas y la tabla de aspectos entre ellas son gratis, sin registro. La lectura completa de compatibilidad forma parte del plan mensual, $4.99 al mes.' },
 			{ q: '¿Se guarda algo?', a: 'Solo lo que guardes en Mi gente, cifrado en tu cuenta. Si no, las dos cartas se calculan en tu navegador, y no se guarda nada de ninguna de las dos personas en ningún servidor. Una lectura envía solo las cartas calculadas, y no se guarda nada.' }
 		],
 		vedic: [

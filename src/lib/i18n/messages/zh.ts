@@ -8,13 +8,13 @@ export const sameAsEnglish: string[] = [
 const zh: Messages = {
 	head: {
 		title: 'NatalView：免费精准的本命星盘，专为 AI 打造',
-		description: '免费、无需注册，精准排出你的本命星盘。在这里免费获取解读，也可以下载给你自己的 AI。'
+		description: '免费、无需注册，精准排出你的本命星盘。登录后可获取解读，也可以下载给你自己的 AI。'
 	},
 	hero: {
 		titleBefore: '天空，',
 		titleAccent: '那一刻',
 		titleAfter: '你来到世上。',
-		lede: '你的精准星盘，在这里免费解读，也可以下载给你自己的 AI。',
+		lede: '你的精准星盘，免费。登录后可在这里获取解读，也可以下载给你自己的 AI。',
 		pairTitleBefore: '两片星空，',
 		pairTitleAccent: '交相辉映。',
 		pairLede: '你和你在乎的人：看看你们的星盘在哪里交汇。'
@@ -160,7 +160,7 @@ const zh: Messages = {
 	deep: {
 		title: '深度解读',
 		body: '即将推出。我们正在了解大家是否需要这项服务。没有产生任何费用。',
-		hint: '在此之前，“获取我的解读”会在这里免费为你写一份解读。'
+		hint: '在此之前，“获取我的解读”会在这里为你写一份解读。'
 	},
 	/** The on-site reading: the button, the reading view and its messages. */
 	reading: {
@@ -191,7 +191,7 @@ const zh: Messages = {
 		more: '看看你星盘的另一面',
 		morePair: '你们关系的另一面',
 		/** Above the Buy me a coffee button at the end of a finished reading. */
-		tipLead: '这里的解读是免费的。如果这份解读对你有帮助：',
+		tipLead: '如果这份解读对你有帮助：',
 		busy: '你短时间内的解读次数较多，请稍后再来。',
 		unavailable: '解读暂时休息中，请稍后再试。',
 		stopped: '解读提前中断了。',
@@ -239,7 +239,9 @@ const zh: Messages = {
 		engine: '由 Swiss Ephemeris 计算',
 		places: '地点数据：GeoNames（CC BY 4.0）',
 		purpose: '仅供娱乐与自我探索',
-		privacy: '隐私'
+		privacy: '隐私',
+		/** The link to the terms page. */
+		terms: '条款'
 	},
 	ai: {
 		intro: [
@@ -275,7 +277,7 @@ const zh: Messages = {
 		/** Title and description of the page opened on Compatibility (/compatibility/), for search and link previews. */
 		head: {
 			title: '按出生日期测合盘：免费双人星盘配对 | NatalView',
-			description: '免费、无需注册，对比两张本命星盘：两张星盘并排显示，你们之间的相位，以及直接写在页面上的解读。'
+			description: '免费、无需注册，对比两张本命星盘：两张星盘并排显示，以及你们之间的相位。'
 		},
 		add: '合盘：添加第二个人',
 		firstPerson: '第一个人',
@@ -449,7 +451,7 @@ const zh: Messages = {
 	vedic: {
 		head: {
 			title: '印度占星（吠陀占星）：免费本命盘，含月宿与大运 | NatalView',
-			description: '免费、无需注册，排出你的吠陀本命盘：方形星盘、月宿、你当前的大运，以及直接写在页面上的解读。'
+			description: '免费、无需注册，排出你的吠陀本命盘：方形星盘、月宿和你当前的大运。'
 		},
 		titleBefore: '你的星盘，',
 		titleAccent: '以吠陀方式解读。',
@@ -603,7 +605,7 @@ const zh: Messages = {
 			}
 		},
 		natal: [
-			{ q: 'NatalView 免费吗？', a: '是的。本页的星盘、完整的行星位置表和解读都是免费的，也无需注册。' },
+			{ q: 'NatalView 免费吗？', a: '星盘和完整的行星位置表是免费的，无需账户。免费账户可保存你的星盘，写简短解读（每天 3 次），并提供给 AI 的文本。每月 $4.99 的月度方案包含每一份完整解读。' },
 			{ q: '我需要准确的出生时间吗？', a: '要看上升星座和宫位，就需要：上升星座大约每两小时就会换一次。没有出生时间，你仍然能看到每颗行星所在的星座，只需勾选“我不知道出生时间”。' },
 			{ q: '使用哪种黄道和宫位制？', a: '回归黄道和普拉西度制，与大多数西方占星师相同。在“设置”中，你可以改用恒星黄道，或换成其他宫位制，例如整宫制、科赫制或等宫制。' },
 			{ q: '星盘有多准确？', a: '行星位置来自 Swiss Ephemeris，也就是专业占星软件所用的同一套数据，按你出生的精确分钟和地点计算，并考虑当天的时区和夏令时。' },
@@ -612,7 +614,7 @@ const zh: Messages = {
 		pair: [
 			{ q: '这里的合盘是怎么做的？', a: '两张本命星盘分别计算后并排放在一起。一个人的行星与另一个人的行星之间的相位，显示出你们在哪里相处顺畅、在哪里容易摩擦，这正是占星师解读合盘的方式。' },
 			{ q: '我们两个人都需要准确的出生时间吗？', a: '有会更好，但不是必需的。没有出生时间时，这个人的上升星座和宫位会被省略，行星仍然可以比较。' },
-			{ q: '免费吗？', a: '是的。两张星盘、它们之间的相位表和本页的解读都是免费的，无需注册。' },
+			{ q: '免费吗？', a: '两张星盘和它们之间的相位表是免费的，无需注册。完整的合盘解读属于每月 $4.99 的月度方案。' },
 			{ q: '会保存任何信息吗？', a: '只保存你存到我的亲友里的内容，加密保存在你的账户里。否则，两张星盘都在你的浏览器中计算，任何一方的信息都不会保存在服务器上。获取解读时只发送计算好的星盘，而且不会保留任何内容。' }
 		],
 		vedic: [
