@@ -293,6 +293,33 @@ describe('getAuth', () => {
 		for (const o of ['http://localhost.evil.com:5173', 'http://evil.com:5197', 'https://localhost:5197', 'http://127.0.0.1:5197']) expect(context.isTrustedOrigin(o), o).toBe(false);
 	});
 
+	it('starts without loading billing (and the Stripe SDK), which the account deletion loads when it runs', async () => {
+		state.dev = true;
+		const loaded: string[] = [];
+		const cancelled: string[] = [];
+		vi.resetModules();
+		// Each counted when it is loaded.
+		vi.doMock('$lib/server/billing/handle', () => {
+			loaded.push('handle');
+			return { cancelBilling: async (_stripe: unknown, _db: unknown, userId: string) => void cancelled.push(userId) };
+		});
+		vi.doMock('$lib/server/billing/stripe', () => {
+			loaded.push('stripe');
+			return { getStripe: () => ({}) };
+		});
+		try {
+			const { getAuth } = await import('./auth');
+			const auth = await getAuth();
+			expect(loaded).toEqual([]);
+			await auth.options.user.deleteUser.beforeDelete({ id: 'u1' } as never);
+			expect(loaded.sort()).toEqual(['handle', 'stripe']);
+			expect(cancelled).toEqual(['u1']);
+		} finally {
+			vi.doUnmock('$lib/server/billing/handle');
+			vi.doUnmock('$lib/server/billing/stripe');
+		}
+	});
+
 	it('in dev, billing takes the same localhost origins as Better Auth', async () => {
 		state.dev = true;
 		const { trustedOrigins } = await freshAuthModule();

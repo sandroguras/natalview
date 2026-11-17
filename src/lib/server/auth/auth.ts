@@ -8,8 +8,6 @@ import { sql } from 'kysely';
 import { sveltekitCookies } from 'better-auth/svelte-kit';
 import { AuthNotConfiguredError } from '../notConfigured';
 import { DEV_ORIGINS } from './origins';
-import { cancelBilling } from '$lib/server/billing/handle';
-import { getStripe } from '$lib/server/billing/stripe';
 import { requestLocale, sendCode } from './mail';
 import { authOptions } from './options';
 
@@ -79,8 +77,12 @@ async function create() {
 		trustedOrigins: trustedOrigins(),
 		google,
 		sendCode: sendCodeForRequest,
-		// Cancels the plan at Stripe first; a failure stops the deletion (see options.ts).
-		beforeDeleteUser: (user) => cancelBilling(getStripe, db, user.id)
+		// Cancels the plan at Stripe first; a failure stops the deletion (see options.ts). Loaded here, when an account is
+		// deleted, so Better Auth's start (every signed-in request) doesn't load billing and the Stripe SDK.
+		beforeDeleteUser: async (user) => {
+			const [{ cancelBilling }, { getStripe }] = await Promise.all([import('$lib/server/billing/handle'), import('$lib/server/billing/stripe')]);
+			await cancelBilling(getStripe, db, user.id);
+		}
 	});
 	// sveltekitCookies goes last: it copies cookies set by server-side calls onto the SvelteKit response.
 	return betterAuth({ ...options, plugins: [...options.plugins, sveltekitCookies(getRequestEvent)] });
