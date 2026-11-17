@@ -3,7 +3,7 @@ import type { Kysely } from 'kysely';
 import type { Database } from '$lib/server/db/types';
 import { createTestDb } from '$lib/server/db/testDb';
 import { person } from './testPerson';
-import { cleanPeople, readPeople, writePeople } from './repo';
+import { cleanPeople, loadSealedPeople, storeSealedPeople } from './repo';
 
 const KEY = new Uint8Array(32).fill(7);
 
@@ -13,40 +13,49 @@ beforeEach(async () => {
 	await db.insertInto('user' as never).values({ id: 'u1', name: 'u', email: 'u@example.com', emailVerified: false, updatedAt: new Date() } as never).execute();
 });
 
-describe('readPeople / writePeople', () => {
+describe('loadSealedPeople / storeSealedPeople', () => {
 	it('reads an empty list at version 0 when there is no row', async () => {
-		expect(await readPeople(db, 'u1', KEY)).toEqual({ people: [], version: 0 });
+		expect(await loadSealedPeople(db, 'u1', KEY)).toEqual({ people: [], version: 0 });
 	});
 
 	it('round trip: write at version 0, read gives the list at version 1', async () => {
 		const list = [person()];
-		expect(await writePeople(db, 'u1', KEY, list, 0)).toEqual({ ok: true, version: 1 });
-		expect(await readPeople(db, 'u1', KEY)).toEqual({ people: list, version: 1 });
+		expect(await storeSealedPeople(db, 'u1', KEY, list, 0)).toEqual({ ok: true, version: 1 });
+		expect(await loadSealedPeople(db, 'u1', KEY)).toEqual({ people: list, version: 1 });
 	});
 
 	it('a stale write fails and returns the first writer\'s list', async () => {
-		await writePeople(db, 'u1', KEY, [person()], 0);
+		await storeSealedPeople(db, 'u1', KEY, [person()], 0);
 		const first = [person({ id: 'a' })];
-		expect(await writePeople(db, 'u1', KEY, first, 1)).toEqual({ ok: true, version: 2 });
-		const second = await writePeople(db, 'u1', KEY, [person({ id: 'b' })], 1);
+		expect(await storeSealedPeople(db, 'u1', KEY, first, 1)).toEqual({ ok: true, version: 2 });
+		const second = await storeSealedPeople(db, 'u1', KEY, [person({ id: 'b' })], 1);
 		expect(second).toEqual({ ok: false, current: { people: first, version: 2 } });
 	});
 
 	it('a second write at version 0 conflicts', async () => {
-		await writePeople(db, 'u1', KEY, [person()], 0);
-		const again = await writePeople(db, 'u1', KEY, [], 0);
+		await storeSealedPeople(db, 'u1', KEY, [person()], 0);
+		const again = await storeSealedPeople(db, 'u1', KEY, [], 0);
 		expect(again.ok).toBe(false);
 	});
 
 	it('the stored data never contains the name in clear text', async () => {
-		await writePeople(db, 'u1', KEY, [person()], 0);
+		await storeSealedPeople(db, 'u1', KEY, [person()], 0);
 		const row = await db.selectFrom('people').selectAll().executeTakeFirstOrThrow();
 		expect(row.data).not.toContain('Zelda');
 		expect(row.data).not.toContain('Testville');
 	});
 
+	it('the blob is bound to its user: copied onto another user\'s row, it does not open', async () => {
+		await db.insertInto('user' as never).values({ id: 'u2', name: 'v', email: 'v@example.com', emailVerified: false, updatedAt: new Date() } as never).execute();
+		await storeSealedPeople(db, 'u1', KEY, [person()], 0);
+		const { data } = await db.selectFrom('people').select('data').where('user_id', '=', 'u1').executeTakeFirstOrThrow();
+		await db.insertInto('people').values({ user_id: 'u2', data, version: 1, updated_at: new Date() }).execute();
+		await expect(loadSealedPeople(db, 'u2', KEY)).rejects.toThrow();
+		expect(await loadSealedPeople(db, 'u1', KEY)).toEqual({ people: [person()], version: 1 });
+	});
+
 	it('deleting the user deletes the row', async () => {
-		await writePeople(db, 'u1', KEY, [person()], 0);
+		await storeSealedPeople(db, 'u1', KEY, [person()], 0);
 		await db.deleteFrom('user' as never).where('id' as never, '=', 'u1' as never).execute();
 		expect(await db.selectFrom('people').selectAll().execute()).toEqual([]);
 	});

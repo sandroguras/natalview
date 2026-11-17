@@ -20,9 +20,18 @@ vi.mock('$env/dynamic/private', () => ({
 	}
 }));
 
+import { isNotConfigured } from '../notConfigured';
 import { dataKey, seal, unseal } from './sealed';
 
 const key = randomBytes(32);
+const catchError = (fn: () => unknown): unknown => {
+	try {
+		fn();
+	} catch (e) {
+		return e;
+	}
+	return null;
+};
 const otherKey = randomBytes(32);
 
 beforeEach(() => {
@@ -58,6 +67,15 @@ describe('seal and unseal', () => {
 		expect(() => unseal(`${prefix}.${iv}.${flipped}`, key)).toThrow();
 	});
 
+	it('with an aad, unseals only with the same one', () => {
+		const sealed = seal('secret', key, 'user-1');
+		expect(sealed.startsWith('v1.')).toBe(true);
+		expect(unseal(sealed, key, 'user-1')).toBe('secret');
+		expect(() => unseal(sealed, key, 'user-2')).toThrow();
+		expect(() => unseal(sealed, key)).toThrow();
+		expect(() => unseal(seal('secret', key), key, 'user-1')).toThrow();
+	});
+
 	it('throws on a v2 prefix', () => {
 		const [, iv, body] = seal('secret', key).split('.');
 		expect(() => unseal(`v2.${iv}.${body}`, key)).toThrow();
@@ -74,9 +92,11 @@ describe('dataKey', () => {
 		expect(Buffer.from(result).equals(raw)).toBe(true);
 	});
 
-	it('throws when the key decodes to 16 bytes', () => {
+	it('a key that decodes to 16 bytes is "not configured" (the routes answer 503)', () => {
+		state.dev = false;
 		state.env = { PEOPLE_DATA_KEY: randomBytes(16).toString('base64') };
 		expect(() => dataKey()).toThrow();
+		expect(isNotConfigured(catchError(dataKey))).toBe(true);
 	});
 
 	it('returns 32 bytes of 0x42 in dev without the variable', () => {
@@ -87,9 +107,10 @@ describe('dataKey', () => {
 		expect(Buffer.from(result).equals(Buffer.alloc(32, 0x42))).toBe(true);
 	});
 
-	it('throws outside dev without the variable', () => {
+	it('outside dev without the variable, throws a "not configured" error', () => {
 		state.dev = false;
 		state.env = {};
 		expect(() => dataKey()).toThrow();
+		expect(isNotConfigured(catchError(dataKey))).toBe(true);
 	});
 });

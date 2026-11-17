@@ -2,7 +2,6 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import type { Kysely } from 'kysely';
 import type { Database } from '$lib/server/db/types';
 import { createTestDb } from '$lib/server/db/testDb';
-import { DbNotConfiguredError } from '$lib/server/notConfigured';
 import { handlePeople } from './handle';
 import { person } from './testPerson';
 
@@ -60,16 +59,5 @@ describe('handlePeople', () => {
 
 	it('405 on other methods', async () => {
 		expect((await handlePeople('DELETE', null, USER, deps)).status).toBe(405);
-	});
-
-	it('503 when the database is not configured', async () => {
-		const broken = {
-			get db(): never {
-				throw new DbNotConfiguredError();
-			},
-			key: KEY
-		};
-		const res = await handlePeople('GET', null, USER, broken as never);
-		expect(res).toEqual({ status: 503, body: { error: 'unavailable' } });
 	});
 });

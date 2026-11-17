@@ -1,4 +1,4 @@
-/** One saved person, stored as an opaque (already encrypted) text blob per user. */
+/** A user's whole My people list, stored as one opaque (already encrypted) text blob, with its version. */
 export interface PeopleTable {
 	user_id: string;
 	data: string;
