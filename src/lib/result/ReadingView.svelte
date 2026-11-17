@@ -176,6 +176,12 @@
 				{:else if gate === 'limit'}
 					<p class="message" role="status">{onPlan ? msg.reading.limitPlan : msg.reading.limitFree}</p>
 					{#if !onPlan}<PlanOffer where="reading" />{/if}
+				{:else if gate === 'sign_in'}
+					<!-- Waiting for a sign-in (the view normally closes for it): never the "stopped early" line. -->
+					<div class="stopped" role="status">
+						<p>{msg.account.readNeedsAccount}</p>
+						<button type="button" class="ghost" onclick={() => reading.retry()}>{msg.account.signIn}</button>
+					</div>
 				{:else if entry.status === 'failed' && entry.reason === 'busy'}
 					<p class="message" role="status">{msg.reading.busy}</p>
 				{:else if entry.status === 'failed' && entry.reason === 'unavailable'}
