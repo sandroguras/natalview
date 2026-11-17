@@ -107,7 +107,7 @@ Accounts need nothing locally: `npm run dev` runs the database in PGlite (in `.c
 
 **Payments**
 
-The monthly plan ($4.99 a month) is sold through Stripe Checkout with Managed Payments: Stripe's Link is the reseller, sends the receipts and handles payment support. Without a Stripe key, `npm run dev` uses an in-memory fake, so nothing is needed locally. Elsewhere set these (in `.env.example`); without them the billing routes answer 503 and the plan isn't offered:
+The monthly plan ($4.99 a month) is sold through Stripe Checkout with Managed Payments: Stripe's Link is the reseller, sends the receipts and handles payment support. Without a Stripe key, `npm run dev` uses an in-memory fake, so nothing is needed locally. Elsewhere set these (in `.env.example`); without them the billing routes answer 503: the plan offer still shows, and tapping "Get the plan" says payments aren't available right now. Without `STRIPE_WEBHOOK_SECRET` only the webhook is off:
 
 | Variable | What |
 |---|---|
@@ -117,7 +117,7 @@ The monthly plan ($4.99 a month) is sold through Stripe Checkout with Managed Pa
 | `STRIPE_MANAGED_PAYMENTS` | Checkout uses Managed Payments; set `0` to use Stripe Tax on a normal Checkout instead |
 
 - In the Stripe Dashboard add a webhook endpoint at `/api/billing/webhook` (`https://natalview.com/api/billing/webhook`) with four events: `checkout.session.completed`, `customer.subscription.created`, `customer.subscription.updated` and `customer.subscription.deleted`.
-- Save the customer portal once in the Stripe Dashboard (Settings, Billing, Customer portal); the account's "Manage" button opens it.
+- Save the customer portal once in the Stripe Dashboard (Settings, Billing, Customer portal); the account's "Manage" button opens it. Set cancellations to take effect at the end of the billing period: the terms promise the plan stays until the end of the month paid for.
 
 - `npm run build:places` rebuilds the city data in `static/data/places/` from GeoNames (downloads about 220 MB into `.cache/`). The result is committed. `npm run check:places` checks its size.
 - `scripts/fetch-horizons.mjs` refreshes the JPL Horizons test fixtures in `tests/fixtures/`.
