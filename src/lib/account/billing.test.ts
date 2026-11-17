@@ -5,10 +5,11 @@ const vercelTrack = vi.fn();
 vi.mock('@vercel/analytics', () => ({ track: (...a: unknown[]) => vercelTrack(...a) }));
 
 const session = { data: null as unknown };
+const social = vi.fn();
 vi.mock('$lib/account/client', () => ({
 	authClient: {
 		getSession: vi.fn(async () => session),
-		signIn: { emailOtp: vi.fn(async () => ({ data: {}, error: null })), social: vi.fn(async () => ({ data: {}, error: null })) },
+		signIn: { emailOtp: vi.fn(async () => ({ data: {}, error: null })), social: (...a: unknown[]) => social(...a) },
 		emailOtp: { sendVerificationOtp: vi.fn(async () => ({ data: {}, error: null })) },
 		signOut: vi.fn(async () => ({ data: {}, error: null })),
 		deleteUser: vi.fn(async () => ({ data: {}, error: null }))
@@ -32,7 +33,7 @@ const calls = (url: string) => (fetch as ReturnType<typeof vi.fn>).mock.calls.fi
 
 async function fresh(signedIn: boolean) {
 	vi.resetModules();
-	session.data = signedIn ? { user: { email: 'anna@example.com' }, session: {} } : null;
+	session.data = signedIn ? { user: { email: 'anna@example.com' }, session: { createdAt: new Date().toISOString() } } : null;
 	const { account } = await import('./store.svelte');
 	await account.load();
 	await account.planRead;
@@ -57,6 +58,7 @@ beforeEach(() => {
 	vi.stubGlobal('history', { replaceState, state: null });
 	vi.stubGlobal('fetch', vi.fn(async (url: string) => answers[url] ?? reply(404)));
 	vercelTrack.mockReset();
+	social.mockReset().mockResolvedValue({ data: {}, error: null });
 });
 
 describe('the plan state', () => {
@@ -178,5 +180,55 @@ describe('the return from Stripe', () => {
 		const account = await fresh(true);
 		account.notice = null;
 		expect(account.notice).toBeNull();
+	});
+});
+
+describe('Google sign-in from the plan offer', () => {
+	const RETURN = 'natal-signin-return';
+	it('parks the kind of what waits, not a save', async () => {
+		const account = await fresh(false);
+		loc.hash = '#abc';
+		account.openSignIn('plan', () => {}, null, { kind: 'checkout', where: 'reading' });
+		await account.google();
+		const parked = JSON.parse(store.getItem(RETURN)!);
+		expect(parked).toMatchObject({ hash: '#abc', after: 'checkout', where: 'reading' });
+		expect(parked.save).toBeUndefined();
+	});
+	it('a save parks as a save', async () => {
+		const account = await fresh(false);
+		loc.hash = '#abc';
+		account.openSignIn('save', () => {});
+		await account.google();
+		expect(JSON.parse(store.getItem(RETURN)!)).toMatchObject({ after: 'save' });
+	});
+	it('the return goes on to Checkout once, and opens no save', async () => {
+		// The browser has put the parked `#` part back into the address by the time Checkout starts.
+		loc.hash = '#abc';
+		store.setItem(RETURN, JSON.stringify({ hash: '#abc', after: 'checkout', where: 'short_end', at: Date.now() }));
+		const account = await fresh(true);
+		await vi.waitFor(() => expect(loc.assign).toHaveBeenCalledWith('https://pay.test/c'));
+		expect(account.resumeSave).toBe(false);
+		expect(calls('/api/billing/checkout')).toHaveLength(1);
+		expect(JSON.parse((calls('/api/billing/checkout')[0][1] as { body: string }).body).returnTo).toBe('/#abc');
+		expect(vercelTrack).toHaveBeenCalledWith('checkout_start', { where: 'short_end', lang: 'en' });
+	});
+	it('an earlier version\'s `save: true` still resumes a save', async () => {
+		store.setItem(RETURN, JSON.stringify({ hash: '#abc', save: true, at: Date.now() }));
+		const account = await fresh(true);
+		expect(account.resumeSave).toBe(true);
+		expect(calls('/api/billing/checkout')).toHaveLength(0);
+	});
+	it('a failed or cancelled return goes on with nothing', async () => {
+		loc.search = '?error=access_denied';
+		store.setItem(RETURN, JSON.stringify({ hash: '#abc', after: 'checkout', where: 'reading', at: Date.now() }));
+		const account = await fresh(true);
+		expect(calls('/api/billing/checkout')).toHaveLength(0);
+		expect(loc.assign).not.toHaveBeenCalled();
+		expect(account.resumeSave).toBe(false);
+	});
+	it('a return without a session made for it does not go to Checkout', async () => {
+		store.setItem(RETURN, JSON.stringify({ hash: '', after: 'checkout', where: 'reading', at: Date.now() + 3600_000 }));
+		await fresh(true);
+		expect(calls('/api/billing/checkout')).toHaveLength(0);
 	});
 });

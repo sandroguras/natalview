@@ -39,6 +39,9 @@ function chartHash(store: Storage | null): string {
 	return `#${onScreen.fragment}`;
 }
 
+/** What waits for a sign-in: a save to My people, or Checkout for the plan (with where the offer was). */
+export type AfterSignIn = { kind: 'save' } | { kind: 'checkout'; where: PlanWhere };
+
 interface AuthError {
 	status?: number;
 	code?: string;
@@ -83,6 +86,8 @@ class AccountStore {
 	optionsRead: Promise<void> = Promise.resolve();
 	private loading: Promise<void> | null = null;
 	private pendingAfterSignIn: (() => void) | null = null;
+	/** The kind of what waits (see AfterSignIn): a Google sign-in parks it, as the callback can't survive the trip. */
+	private pendingKind: AfterSignIn | null = null;
 	private listeners = new Set<(status: 'in' | 'out') => void | Promise<void>>();
 
 	/** Calls `fn` whenever this browser signs in or out (not for the first read of the session). */
@@ -122,14 +127,19 @@ class AccountStore {
 		// The first read sets the state without telling the listeners: the list store loads right after.
 		this.status = s?.user ? 'in' : 'out';
 		this.email = s?.user?.email ?? null;
+		let wantCheckout: PlanWhere | null = null;
 		if (back.google && this.status === 'in') {
 			// Only a return from Google counts, not every page load with a session, and only with a session made after
 			// leaving for Google: an older one (signed in already, or by email after backing out of Google) is not it.
 			const made = new Date(s?.session?.createdAt ?? 0).getTime();
-			if (back.at !== null && made >= back.at - CLOCK_SLACK_MS) track('sign_in_done', { method: 'google' });
-			if (back.save) this.resumeSave = true;
+			const fresh = back.at !== null && made >= back.at - CLOCK_SLACK_MS;
+			if (fresh) track('sign_in_done', { method: 'google' });
+			if (back.after?.kind === 'save') this.resumeSave = true;
+			// Checkout goes on by itself, only after a sign-in made for it (not a stale note).
+			else if (back.after?.kind === 'checkout' && fresh) wantCheckout = back.after.where;
 		}
 		if (this.status === 'in') this.planRead = this.readPlanNow(billing);
+		if (wantCheckout) void this.checkout(wantCheckout);
 	}
 
 	/** Reads the plan (after a return from Stripe, from Stripe itself); a read from an earlier sign-in is dropped. */
@@ -223,8 +233,8 @@ class AccountStore {
 	 * A sign-in that failed or was cancelled at Google comes back with `?error=` (see google()): the chart comes back,
 	 * the error goes from the address, and nothing else happens (the sheet stays closed, no save opens).
 	 */
-	private takeGoogleReturn(): { google: boolean; save: boolean; at: number | null } {
-		const none = { google: false, save: false, at: null };
+	private takeGoogleReturn(): { google: boolean; after: AfterSignIn | null; at: number | null } {
+		const none = { google: false, after: null, at: null };
 		const store = session();
 		if (!store) return none;
 		let raw: string | null;
@@ -237,7 +247,7 @@ class AccountStore {
 			return none;
 		}
 		try {
-			const parked = JSON.parse(raw) as { hash?: string; save?: boolean; at?: number };
+			const parked = JSON.parse(raw) as { hash?: string; save?: boolean; after?: string; where?: string; at?: number };
 			const at = typeof parked.at === 'number' && Number.isFinite(parked.at) ? parked.at : null;
 			const hash = typeof parked.hash === 'string' && parked.hash.length >= 2 && parked.hash.startsWith('#') ? parked.hash : '';
 			const query = new URLSearchParams(location.search ?? '');
@@ -249,10 +259,15 @@ class AccountStore {
 				history.replaceState(history.state, '', location.pathname + (rest ? `?${rest}` : '') + (hash || location.hash || ''));
 			}
 			if (failed) return none;
-			return { google: true, save: hash !== '' && parked.save === true, at };
+			// `save: true` is the shape an earlier version parked: a save. A save needs a `#` part (see above); a checkout
+			// doesn't (it goes on without the chart if none came back).
+			let after: AfterSignIn | null = null;
+			if (parked.after === 'checkout' && (parked.where === 'reading' || parked.where === 'account' || parked.where === 'short_end')) after = { kind: 'checkout', where: parked.where };
+			else if ((parked.after === 'save' || parked.save === true) && hash !== '') after = { kind: 'save' };
+			return { google: true, after, at };
 		} catch {
 			/* damaged: back from Google all the same, without the chart */
-			return { google: true, save: false, at: null };
+			return { google: true, after: null, at: null };
 		}
 	}
 
@@ -260,14 +275,16 @@ class AccountStore {
 	 * Opens the sheet; `then` runs once after a code sign-in (a waiting save, the only step that waits). `via` says
 	 * where it was opened from, for analytics.
 	 */
-	openSignIn(via: SignInVia, then?: () => void, why: 'save' | 'again' | null = then ? 'save' : null) {
+	openSignIn(via: SignInVia, then?: () => void, why: 'save' | 'again' | null = then ? 'save' : null, after: AfterSignIn | null = then ? { kind: 'save' } : null) {
 		track('sign_in_start', { via });
 		this.pendingAfterSignIn = then ?? null;
+		this.pendingKind = then ? after : null;
 		this.why = why;
 		this.sheet = { open: true, step: 'email', email: '', error: null };
 	}
 	closeSignIn() {
 		this.pendingAfterSignIn = null;
+		this.pendingKind = null;
 		this.sheet = { ...this.sheet, open: false, error: null };
 	}
 
@@ -309,6 +326,7 @@ class AccountStore {
 		const then = this.pendingAfterSignIn;
 		const email = this.sheet.email;
 		this.pendingAfterSignIn = null;
+		this.pendingKind = null;
 		this.sheet = { open: false, step: 'email', email: '', error: null };
 		// Signed in by email: a Google return parked earlier (left for Google, then came back without it) is over.
 		try {
@@ -326,12 +344,12 @@ class AccountStore {
 	async google(): Promise<void> {
 		this.sheet.error = null;
 		const store = session();
-		const save = this.pendingAfterSignIn !== null;
+		const after = this.pendingKind;
 		let hash = location.hash;
 		try {
-			// A save for the visitor's own chart: the chart comes back with them, and the save form follows.
-			if (save) hash = chartHash(store);
-			store?.setItem(RETURN_KEY, JSON.stringify({ hash, save, at: Date.now() }));
+			// Something waiting (a save, or Checkout): the visitor's own chart comes back with them, and it goes on.
+			if (after) hash = chartHash(store);
+			store?.setItem(RETURN_KEY, JSON.stringify({ hash, after: after?.kind ?? null, where: after?.kind === 'checkout' ? after.where : undefined, at: Date.now() }));
 		} catch {
 			/* blocked: the return then lands on the page without the chart */
 		}

@@ -457,24 +457,24 @@ describe('fix round 1', () => {
 		else account.openSignIn('header');
 		const before = Date.now();
 		await account.google();
-		const { at, ...parked } = JSON.parse(sessionStorage.getItem('natal-signin-return') ?? 'null') as { hash: string; save: boolean; at: number };
+		const { at, ...parked } = JSON.parse(sessionStorage.getItem('natal-signin-return') ?? 'null') as { hash: string; after: string | null; at: number };
 		// When the visitor left for Google, so the return counts only for a session made after it.
 		expect(at).toBeGreaterThanOrEqual(before);
 		return parked;
 	}
 
 	it('Google with a save for the visitor\'s own chart parks its short link, marked as theirs', async () => {
-		expect(await google('', '1990-03-10_0915_lisbon-2267057', true)).toEqual({ hash: '#1990-03-10_0915_lisbon-2267057', save: true });
+		expect(await google('', '1990-03-10_0915_lisbon-2267057', true)).toEqual({ hash: '#1990-03-10_0915_lisbon-2267057', after: 'save' });
 		expect(sessionStorage.getItem('natal-own-chart')).toBe('1990-03-10_0915_lisbon-2267057');
 	});
 
 	it('Google with a save for a linked chart keeps its address and marks nothing', async () => {
-		expect(await google('#shared-link', 'shared-link', true)).toEqual({ hash: '#shared-link', save: true });
+		expect(await google('#shared-link', 'shared-link', true)).toEqual({ hash: '#shared-link', after: 'save' });
 		expect(sessionStorage.getItem('natal-own-chart')).toBeNull();
 	});
 
 	it('Google without a save parks no chart', async () => {
-		expect(await google('', '1990-03-10_0915_lisbon-2267057', false)).toEqual({ hash: '', save: false });
+		expect(await google('', '1990-03-10_0915_lisbon-2267057', false)).toEqual({ hash: '', after: null });
 		expect(sessionStorage.getItem('natal-own-chart')).toBeNull();
 	});
 

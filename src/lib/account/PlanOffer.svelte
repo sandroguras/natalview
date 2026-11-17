@@ -28,7 +28,7 @@
 	}
 	function get() {
 		if (account.status === 'in') void checkout();
-		else account.openSignIn('plan', () => void checkout(), null);
+		else account.openSignIn('plan', () => void checkout(), null, { kind: 'checkout', where });
 	}
 </script>
 
