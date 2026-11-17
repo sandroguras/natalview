@@ -281,14 +281,24 @@ describe('getAuth', () => {
 		});
 	}
 
-	it('in dev without a secret it starts, and trusts the local dev server', async () => {
+	it('in dev without a secret it starts, and trusts the local dev server on any port', async () => {
 		state.dev = true;
 		const { getAuth } = await freshAuthModule();
 		const auth = await getAuth();
 		const context = await auth.$context;
 		expect(context.secret.length).toBeGreaterThanOrEqual(32);
 		expect(context.isTrustedOrigin('http://localhost:5173')).toBe(true);
+		expect(context.isTrustedOrigin('http://localhost:5197')).toBe(true);
 		expect(context.isTrustedOrigin('https://natalview.com')).toBe(true);
+		for (const o of ['http://localhost.evil.com:5173', 'http://evil.com:5197', 'https://localhost:5197', 'http://127.0.0.1:5197']) expect(context.isTrustedOrigin(o), o).toBe(false);
+	});
+
+	it('in dev, billing takes the same localhost origins as Better Auth', async () => {
+		state.dev = true;
+		const { trustedOrigins } = await freshAuthModule();
+		const { isTrustedOrigin } = await import('./origins');
+		expect(isTrustedOrigin(trustedOrigins(), 'http://localhost:5197')).toBe(true);
+		expect(isTrustedOrigin(trustedOrigins(), 'http://localhost.evil.com:5197')).toBe(false);
 	});
 
 	const VERCEL = {
@@ -308,7 +318,8 @@ describe('getAuth', () => {
 				'https://natalview-abc123-sandroguras.vercel.app': false,
 				'https://natalview-git-feat-x-sandroguras.vercel.app': false,
 				'https://random-sandroguras.vercel.app': false,
-				'http://localhost:5173': false
+				'http://localhost:5173': false,
+				'http://localhost:5197': false
 			}
 		},
 		preview: {
@@ -322,7 +333,8 @@ describe('getAuth', () => {
 				'http://natalview-git-feat-x-sandroguras.vercel.app': false,
 				'https://natalview-git-feat-x-sandroguras.vercel.app.evil.io': false,
 				'https://random-sandroguras.vercel.app': false,
-				'http://localhost:5173': false
+				'http://localhost:5173': false,
+				'http://localhost:5197': false
 			}
 		}
 	};

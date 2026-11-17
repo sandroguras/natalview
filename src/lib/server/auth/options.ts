@@ -12,7 +12,7 @@ export interface AuthDeps {
 	secret: string;
 	/** The site's own address; left out, Better Auth takes it from each request. */
 	baseURL?: string;
-	/** The exact origins (no wildcards) whose pages may call the auth routes, besides the base URL's own. */
+	/** The origins whose pages may call the auth routes, besides the base URL's own: exact, or in dev DEV_ORIGINS (see origins.ts). */
 	trustedOrigins: string[];
 	/** Both Google values, or nothing: then there is no Google sign-in. */
 	google?: { clientId: string; clientSecret: string };

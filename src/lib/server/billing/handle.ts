@@ -1,6 +1,7 @@
 import type { Kysely } from 'kysely';
 import type Stripe from 'stripe';
 import { LOCALES, type Locale } from '$lib/i18n/locales';
+import { isTrustedOrigin } from '$lib/server/auth/origins';
 import type { Database } from '$lib/server/db/types';
 import { isNotConfigured } from '$lib/server/notConfigured';
 import { customerMissing } from './errors';
@@ -25,7 +26,7 @@ export interface BillingDeps {
 	/** Getters, so an answer that needs no Stripe (the status) works without it being set up. They throw "not configured". */
 	stripe: () => StripeLike;
 	settings: () => { priceId: string; managed: boolean };
-	/** The site's trusted origins (the list Better Auth gets). */
+	/** The site's trusted origins (the list Better Auth gets, read by isTrustedOrigin). */
 	origins: readonly string[];
 }
 
@@ -163,7 +164,7 @@ async function portal(input: BillingInput & { user: { id: string; email: string 
 export async function handleBilling(action: BillingAction, input: BillingInput, deps: BillingDeps): Promise<BillingResponse> {
 	const { user } = input;
 	if (!user) return reply(401, { error: 'sign_in' });
-	if ((action === 'checkout' || action === 'portal') && !deps.origins.includes(input.origin)) return BAD;
+	if ((action === 'checkout' || action === 'portal') && !isTrustedOrigin(deps.origins, input.origin)) return BAD;
 	const signedIn = { ...input, user };
 	if (action === 'checkout') return checkout(signedIn, deps);
 	if (action === 'portal') return portal(signedIn, deps);

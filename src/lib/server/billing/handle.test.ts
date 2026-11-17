@@ -169,6 +169,15 @@ describe('checkout', () => {
 		expect(stripe.customers.create).not.toHaveBeenCalled();
 	});
 
+	it('in local development takes the dev server on any localhost port, and nothing else', async () => {
+		const dev = { ...deps(), origins: [ORIGIN, 'http://localhost:*'] };
+		const at = (origin: string) => handleBilling('checkout', { user: USER, origin, body: { returnTo: '/', locale: 'en' } }, dev);
+		expect((await at('http://localhost:5197')).status).toBe(200);
+		expect(stripe.checkout.sessions.create.mock.calls[0][0].success_url).toBe('http://localhost:5197/?checkout=done');
+		for (const origin of ['http://localhost.evil.com:5197', 'https://evil.com', 'http://127.0.0.1:5197']) expect((await at(origin)).status, origin).toBe(400);
+		expect(stripe.checkout.sessions.create).toHaveBeenCalledTimes(1);
+	});
+
 	it('answers 400 bad_request when the request origin is not a trusted one', async () => {
 		expect(await checkout(undefined, USER, 'https://evil.com')).toEqual({ status: 400, body: { error: 'bad_request' } });
 		expect(await checkout({ returnTo: '/', locale: 'en' }, USER, 'https://evil.com')).toEqual({ status: 400, body: { error: 'bad_request' } });

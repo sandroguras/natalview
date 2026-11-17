@@ -7,6 +7,7 @@ import { betterAuth } from 'better-auth';
 import { sql } from 'kysely';
 import { sveltekitCookies } from 'better-auth/svelte-kit';
 import { AuthNotConfiguredError } from '../notConfigured';
+import { DEV_ORIGINS } from './origins';
 import { cancelBilling } from '$lib/server/billing/handle';
 import { getStripe } from '$lib/server/billing/stripe';
 import { requestLocale, sendCode } from './mail';
@@ -30,13 +31,16 @@ function baseURL(): string | undefined {
 	return host ? `https://${host}` : undefined;
 }
 
-/** natalview.com always; a preview's own two addresses on a preview; the local dev server in dev. Nothing wider. */
+/**
+ * natalview.com always; a preview's own two addresses on a preview; in dev the local dev server on any localhost port
+ * (DEV_ORIGINS, read by Better Auth and by billing's isTrustedOrigin). Nothing wider.
+ */
 export function trustedOrigins(): string[] {
 	const origins = ['https://natalview.com'];
 	if (!isProduction()) {
 		for (const host of [env.VERCEL_URL, env.VERCEL_BRANCH_URL]) if (host) origins.push(`https://${host}`);
 	}
-	if (dev) origins.push('http://localhost:5173');
+	if (dev) origins.push(DEV_ORIGINS);
 	return origins;
 }
 
