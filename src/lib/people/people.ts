@@ -71,10 +71,13 @@ export function newId(people: Person[]): string {
 /** "Me" first, then in the order they were saved. */
 export const ordered = (people: Person[]) => [...people.filter((p) => p.me), ...people.filter((p) => !p.me)];
 
-/** Adds a person (or renames the one with the same birth), keeping at most one "me". */
-export function addPerson(people: Person[], p: Omit<Person, 'id'>): { people: Person[]; id: string } {
+/**
+ * Adds a person (or renames the one with the same birth), keeping at most one "me". A new person gets `preferId` when
+ * it is free (so the same change made again on another list keeps its id), else a new id.
+ */
+export function addPerson(people: Person[], p: Omit<Person, 'id'>, preferId?: string): { people: Person[]; id: string } {
 	const same = people.find((x) => sameBirth(x.form, p.form));
-	const id = same?.id ?? newId(people);
+	const id = same?.id ?? (preferId && !people.some((x) => x.id === preferId) ? preferId : newId(people));
 	const rest = people.filter((x) => x.id !== id).map((x) => (p.me ? { ...x, me: false } : x));
 	const next = same ? people.map((x) => (x.id === id ? { ...p, id } : p.me ? { ...x, me: false } : x)) : [...rest, { ...p, id }];
 	return { people: next, id };
@@ -85,13 +88,16 @@ export const renamePerson = (people: Person[], id: string, name: string) => peop
 export const setMe = (people: Person[], id: string, me: boolean) => people.map((x) => ({ ...x, me: x.id === id ? me : me ? false : x.me }));
 export const forgetPerson = (people: Person[], id: string) => people.filter((x) => x.id !== id);
 
-/** The server's list first, then the people saved only in this browser (a birth the server has is not added twice). */
+/**
+ * The server's list first, then the people saved only in this browser (a birth the server has is not added twice).
+ * Each keeps its browser id when the server's list doesn't use it, so merging again on a newer list gives the same ids.
+ */
 export function mergeLocal(server: Person[], local: Person[]): Person[] {
 	let merged = server;
-	for (const { id: _id, ...p } of local) {
+	for (const { id, ...p } of local) {
 		if (merged.some((x) => sameBirth(x.form, p.form))) continue;
 		// The server's "me" wins: a local "me" only counts when the server has none.
-		merged = addPerson(merged, { ...p, me: p.me && !merged.some((x) => x.me) }).people;
+		merged = addPerson(merged, { ...p, me: p.me && !merged.some((x) => x.me) }, id).people;
 	}
 	return merged;
 }

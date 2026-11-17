@@ -429,7 +429,9 @@ const en = {
 		/** The sign-in sheet's first line when it opened from "Save to My people". */
 		saveNeedsAccount: 'Sign in to save charts to My people.',
 		/** Signed in, the account's list couldn't be read: in My people, and on a save that was refused for it. */
-		listFailed: 'Couldn’t load your charts. Check the connection and reload.'
+		listFailed: 'Couldn’t load your charts. Check the connection and reload.',
+		/** In My people, when Sign out didn't reach the server: still signed in. */
+		signOutFailed: 'Couldn’t sign out. Check the connection and try again.'
 	},
 	/** The Vedic (Jyotish) chart page at /vedic. */
 	vedic: {

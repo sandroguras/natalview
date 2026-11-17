@@ -44,6 +44,13 @@ describe('the list', () => {
 		expect(again.people.map((p) => p.name)).toEqual(['Anna K']);
 	});
 
+	it('a new person takes the id asked for when it is free; a same birth keeps its own', () => {
+		const { people, id } = addPerson([], b, 'x1');
+		expect(id).toBe('x1');
+		expect(addPerson(people, a, 'x1').id).not.toBe('x1');
+		expect(addPerson(people, { ...b, name: 'Anna K' }, 'x2').id).toBe('x1');
+	});
+
 	it('puts "me" first, renames, moves "me" and forgets', () => {
 		let people: Person[] = addPerson(addPerson([], b).people, a).people;
 		expect(ordered(people).map((p) => p.name)).toEqual(['Me', 'Anna']);
@@ -97,6 +104,13 @@ describe('mergeLocal', () => {
 		const out = mergeLocal(server, [mk('l1', 'Ben', true, form('1990-01-02', '10:00'))]);
 		expect(out.filter((p) => p.me).map((p) => p.name)).toEqual(['Me']);
 		expect(out).toHaveLength(3);
+	});
+	it('keeps the browser id unless the server list uses it, so merging twice gives the same ids', () => {
+		const local = [mk('l1', 'Ben', false, form('1990-01-02', '10:00')), mk('s1', 'Cleo', false, form('1991-01-02', '10:00'))];
+		const out = mergeLocal(server, local);
+		expect(out[2].id).toBe('l1');
+		expect(out[3].id).not.toBe('s1');
+		expect(mergeLocal(server, local)[2].id).toBe('l1');
 	});
 	it('takes a local me when the server has none', () => {
 		const out = mergeLocal([server[1]], [mk('l1', 'Ben', true, form('1990-01-02', '10:00'))]);

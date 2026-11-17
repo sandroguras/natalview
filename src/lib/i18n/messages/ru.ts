@@ -426,7 +426,8 @@ const ru: Messages = {
 		/** The sign-in sheet's first line when it opened from "Save to My people". */
 		saveNeedsAccount: 'Войди, чтобы сохранять карты в «Мои люди».',
 		/** Signed in, the account's list couldn't be read: in My people, and on a save that was refused for it. */
-		listFailed: 'Не удалось загрузить твои карты. Проверь соединение и перезагрузи страницу.'
+		listFailed: 'Не удалось загрузить твои карты. Проверь соединение и перезагрузи страницу.',
+		signOutFailed: 'Не удалось выйти. Проверь соединение и попробуй ещё раз.'
 	},
 	/** The Vedic (Jyotish) chart page at /vedic. */
 	vedic: {

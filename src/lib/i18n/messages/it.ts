@@ -425,7 +425,8 @@ const it: Messages = {
 		/** The sign-in sheet's first line when it opened from "Save to My people". */
 		saveNeedsAccount: 'Accedi per salvare i temi tra le mie persone.',
 		/** Signed in, the account's list couldn't be read: in My people, and on a save that was refused for it. */
-		listFailed: 'Impossibile caricare i tuoi temi. Controlla la connessione e ricarica la pagina.'
+		listFailed: 'Impossibile caricare i tuoi temi. Controlla la connessione e ricarica la pagina.',
+		signOutFailed: 'Impossibile uscire. Controlla la connessione e riprova.'
 	},
 	/** The Vedic (Jyotish) chart page at /vedic. */
 	vedic: {

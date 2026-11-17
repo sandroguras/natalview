@@ -6,12 +6,13 @@ import { PEOPLE_KEY, type Person } from './people';
 const session = { data: null as unknown };
 const emailOtp = vi.fn();
 const social = vi.fn(async (..._a: unknown[]) => ({ data: {}, error: null }));
+const signOut = vi.fn(async (): Promise<unknown> => ({ data: {}, error: null }));
 vi.mock('$lib/account/client', () => ({
 	authClient: {
 		getSession: vi.fn(async () => session),
 		signIn: { emailOtp: (...a: unknown[]) => emailOtp(...a), social: (...a: unknown[]) => social(...a) },
 		emailOtp: { sendVerificationOtp: vi.fn(async () => ({ data: { success: true }, error: null })) },
-		signOut: vi.fn(async () => ({ data: {}, error: null })),
+		signOut: () => signOut(),
 		deleteUser: vi.fn()
 	}
 }));
@@ -51,25 +52,63 @@ beforeEach(() => {
 	vi.stubGlobal('fetch', fetchMock);
 	emailOtp.mockReset();
 	social.mockClear();
+	signOut.mockReset().mockResolvedValue({ data: {}, error: null });
 });
+
+/** The bodies of the writes sent so far. */
+const puts = () => fetchMock.mock.calls.filter((c) => c[1]?.method === 'PUT').map((c) => JSON.parse(c[1].body) as { people: Person[]; version: number });
 
 const stored = [person('a', 'Ann', '1990-01-01'), person('b', 'Bo', '1991-02-02')];
 
 describe('people in an account', () => {
-	it('an add that gets 409 ends with the server list and version', async () => {
+	it('two devices: the phone saved Tanya, the desktop saves Max on the older list; both end up in the list', async () => {
 		const { people } = await fresh(true);
 		queue.push(reply(200, { people: stored, version: 3 }));
 		await people.load();
 		expect(people.list).toHaveLength(2);
-		const theirs = [person('z', 'Zed', '1985-05-05')];
-		queue.push(reply(409, { people: theirs, version: 7 }));
-		const id = people.add({ name: 'New', me: false, form: form('2000-03-03'), signs: stored[0].signs });
+		const phone = [...stored, person('t', 'Tanya', '1985-05-05')];
+		queue.push(reply(409, { people: phone, version: 4 }), reply(200, { version: 5 }));
+		const id = people.add({ name: 'Max', me: false, form: form('2000-03-03'), signs: stored[0].signs });
 		expect(id).toBeTruthy();
-		expect(people.list).toHaveLength(3);
+		expect(people.list.map((p) => p.name)).toEqual(['Ann', 'Bo', 'Max']);
 		await people.synced;
-		expect(people.list).toEqual(theirs);
-		expect(people.version).toBe(7);
+		expect(people.list.map((p) => p.name)).toEqual(['Ann', 'Bo', 'Tanya', 'Max']);
+		expect(people.list.find((p) => p.name === 'Max')?.id).toBe(id);
+		expect(people.version).toBe(5);
 		expect(people.failed).toBe(false);
+		// The second write is the change made again on the phone's list, at its version.
+		expect(puts().map((b) => b.version)).toEqual([3, 4]);
+		expect(puts()[1].people.map((p) => p.name)).toEqual(['Ann', 'Bo', 'Tanya', 'Max']);
+	});
+
+	it('changes made while a write is on its way are made again too, and keep their ids', async () => {
+		const { people } = await fresh(true);
+		queue.push(reply(200, { people: stored, version: 3 }));
+		await people.load();
+		let release: (v: unknown) => void = () => {};
+		queue.push(new Promise((r) => (release = r)), reply(200, { version: 6 }));
+		const id = people.add({ name: 'Max', me: false, form: form('2000-03-03'), signs: stored[0].signs })!;
+		people.rename(id, 'Maxim');
+		people.forget('a');
+		release(reply(409, { people: [...stored, person('t', 'Tanya', '1985-05-05')], version: 5 }));
+		await people.synced;
+		expect(people.list.map((p) => p.name)).toEqual(['Bo', 'Tanya', 'Maxim']);
+		expect(people.version).toBe(6);
+		expect(puts()).toHaveLength(2);
+	});
+
+	it('still conflicting after three replays: the server list stays and the save says it failed', async () => {
+		const { people } = await fresh(true);
+		queue.push(reply(200, { people: stored, version: 3 }));
+		await people.load();
+		const theirs = (v: number) => reply(409, { people: [person('z', `Zed${v}`, '1985-05-05')], version: v });
+		queue.push(theirs(4), theirs(5), theirs(6), theirs(7));
+		people.add({ name: 'Max', me: false, form: form('2000-03-03'), signs: stored[0].signs });
+		await people.synced;
+		expect(puts()).toHaveLength(4);
+		expect(people.list.map((p) => p.name)).toEqual(['Zed7']);
+		expect(people.version).toBe(7);
+		expect(people.failed).toBe(true);
 	});
 
 	it('an add that gets 500 puts the old list back and sets failed', async () => {
@@ -107,6 +146,18 @@ describe('people in an account', () => {
 		expect(people.list).toHaveLength(4);
 		expect(local.m.has(PEOPLE_KEY)).toBe(false);
 		expect(people.mode).toBe('account');
+	});
+
+	it('the browser people merged on sign-in survive a 409: merged again on the newer list', async () => {
+		const { people } = await fresh(true);
+		local.setItem(PEOPLE_KEY, JSON.stringify({ v: 1, people: [person('l1', 'Lo', '1980-01-01')] }));
+		const phone = [...stored, person('t', 'Tanya', '1985-05-05')];
+		queue.push(reply(200, { people: stored, version: 3 }), reply(409, { people: phone, version: 4 }), reply(200, { version: 5 }));
+		await people.load();
+		expect(people.list.map((p) => p.name)).toEqual(['Ann', 'Bo', 'Tanya', 'Lo']);
+		expect(people.list.find((p) => p.name === 'Lo')?.id).toBe('l1');
+		expect(people.version).toBe(5);
+		expect(local.m.has(PEOPLE_KEY)).toBe(false);
 	});
 
 	it('keeps the browser copy when the merge write fails', async () => {
@@ -206,7 +257,8 @@ describe('signing in', () => {
 		await account.load();
 		vi.stubGlobal('location', { origin: 'https://x.test', pathname: '/vedic/', hash: '#secret' });
 		await account.google();
-		expect(social).toHaveBeenCalledWith({ provider: 'google', callbackURL: 'https://x.test/vedic/' });
+		// A cancelled or failed Google sign-in comes back to the same page, not to Better Auth's error page.
+		expect(social).toHaveBeenCalledWith({ provider: 'google', callbackURL: 'https://x.test/vedic/', errorCallbackURL: 'https://x.test/vedic/' });
 		expect(sessionStorage.getItem('natal-signin-return')).toContain('#secret');
 	});
 
@@ -274,7 +326,42 @@ describe('signing in', () => {
 		expect(history.replaceState).toHaveBeenCalledWith(undefined, '', '/#abc');
 		expect(sessionStorage.getItem('natal-signin-return')).toBeNull();
 		expect(account.resumeSave).toBe(true);
+		await account.optionsRead;
 		expect(account.googleAvailable).toBe(true);
+	});
+
+	it('back from a cancelled Google sign-in: the chart comes back, the error leaves the address, nothing opens', async () => {
+		vi.resetModules();
+		session.data = null;
+		sessionStorage.setItem('natal-signin-return', JSON.stringify({ hash: '#abc', save: true, at: Date.now() }));
+		vi.stubGlobal('location', { origin: 'https://x.test', pathname: '/vedic/', search: '?error=access_denied&error_description=x', hash: '' });
+		const { account } = await import('$lib/account/store.svelte');
+		await account.load();
+		expect(history.replaceState).toHaveBeenCalledWith(undefined, '', '/vedic/#abc');
+		expect(account.status).toBe('out');
+		expect(account.resumeSave).toBe(false);
+		expect(account.sheet.open).toBe(false);
+	});
+
+	it('the same with no chart parked: only the error leaves the address', async () => {
+		vi.resetModules();
+		session.data = null;
+		sessionStorage.setItem('natal-signin-return', JSON.stringify({ hash: '', save: false, at: Date.now() }));
+		vi.stubGlobal('location', { origin: 'https://x.test', pathname: '/', search: '?error=access_denied', hash: '' });
+		const { account } = await import('$lib/account/store.svelte');
+		await account.load();
+		expect(history.replaceState).toHaveBeenCalledWith(undefined, '', '/');
+		expect(account.sheet.open).toBe(false);
+	});
+
+	it('the signed-in state never waits for the sign-in options', async () => {
+		vi.resetModules();
+		session.data = { user: { email: 'a@b.co' }, session: {} };
+		fetchMock.mockImplementation((url: string) => (url === '/api/account/options' ? new Promise(() => {}) : Promise.resolve(reply(200, { people: [], version: 0 }))));
+		const { account } = await import('$lib/account/store.svelte');
+		await account.load();
+		expect(account.status).toBe('in');
+		expect(account.googleAvailable).toBe(false);
 	});
 });
 
@@ -420,5 +507,117 @@ describe('fix round 1', () => {
 		queue.push(reply(200, { people: stored, version: 3 }));
 		await people.load();
 		expect(people.listFailed).toBe(false);
+	});
+});
+
+describe('sign-out and a session the server no longer knows', () => {
+	async function signedIn() {
+		const t = await fresh(true);
+		queue.push(reply(200, { people: stored, version: 3 }));
+		await t.people.load();
+		return t;
+	}
+
+	for (const [name, answer] of [
+		['an error answer', () => signOut.mockResolvedValue({ data: null, error: { status: 500 } })],
+		['no connection', () => signOut.mockRejectedValue(new TypeError('Failed to fetch'))]
+	] as const) {
+		it(`a sign-out that gets ${name} stays signed in, with the list as it was`, async () => {
+			const { people, account } = await signedIn();
+			answer();
+			expect(await account.signOut()).toBe(false);
+			expect(account.status).toBe('in');
+			expect(account.email).toBe('anna@example.com');
+			expect(people.mode).toBe('account');
+			expect(people.list).toEqual(stored);
+		});
+	}
+
+	it('a confirmed sign-out signs out here', async () => {
+		const { people, account } = await signedIn();
+		expect(await account.signOut()).toBe(true);
+		expect(account.status).toBe('out');
+		expect(people.mode).toBe('local');
+	});
+
+	it('a 401 on reading the list signs out here, without asking the server and without opening anything', async () => {
+		const { people, account } = await fresh(true);
+		local.setItem(PEOPLE_KEY, JSON.stringify({ v: 1, people: [person('l1', 'Lo', '1980-01-01')] }));
+		queue.push(reply(401, { error: 'unauthorized' }));
+		await people.load();
+		expect(account.status).toBe('out');
+		expect(people.mode).toBe('local');
+		expect(people.list.map((p) => p.name)).toEqual(['Lo']);
+		expect(people.failed).toBe(false);
+		expect(people.listFailed).toBe(false);
+		expect(account.sheet.open).toBe(false);
+		expect(signOut).not.toHaveBeenCalled();
+	});
+
+	it('a 401 on a write signs out here the same way', async () => {
+		const { people, account } = await signedIn();
+		queue.push(reply(401, { error: 'unauthorized' }));
+		people.add({ name: 'Max', me: false, form: form('2000-03-03'), signs: stored[0].signs });
+		await people.synced;
+		expect(account.status).toBe('out');
+		expect(people.mode).toBe('local');
+		expect(people.failed).toBe(false);
+		expect(account.sheet.open).toBe(false);
+		expect(signOut).not.toHaveBeenCalled();
+	});
+});
+
+describe('back in the tab', () => {
+	/** A page whose tab can be hidden and shown again. */
+	function tab() {
+		const listeners: (() => void)[] = [];
+		const doc = { visibilityState: 'hidden', addEventListener: (type: string, fn: () => void) => type === 'visibilitychange' && listeners.push(fn) };
+		vi.stubGlobal('document', doc);
+		return {
+			show() {
+				doc.visibilityState = 'visible';
+				for (const fn of listeners) fn();
+			}
+		};
+	}
+	const reads = () => fetchMock.mock.calls.filter((c) => c[0] === '/api/people' && !c[1]).length;
+	const settle = () => new Promise((r) => setTimeout(r, 0));
+
+	it('reads the list again and shows another device\'s changes', async () => {
+		const t = tab();
+		const { people } = await fresh(true);
+		queue.push(reply(200, { people: stored, version: 3 }));
+		await people.load();
+		queue.push(reply(200, { people: [...stored, person('t', 'Tanya', '1985-05-05')], version: 4 }));
+		t.show();
+		await settle();
+		expect(people.list.map((p) => p.name)).toEqual(['Ann', 'Bo', 'Tanya']);
+		expect(people.version).toBe(4);
+	});
+
+	it('reads nothing while a change of ours is on its way, and a read that comes back after a change is dropped', async () => {
+		const t = tab();
+		const { people } = await fresh(true);
+		queue.push(reply(200, { people: stored, version: 3 }));
+		await people.load();
+		let release: (v: unknown) => void = () => {};
+		queue.push(new Promise((r) => (release = r)));
+		people.add({ name: 'Max', me: false, form: form('2000-03-03'), signs: stored[0].signs });
+		const before = reads();
+		t.show();
+		expect(reads()).toBe(before);
+		release(reply(200, { version: 4 }));
+		await people.synced;
+
+		let late: (v: unknown) => void = () => {};
+		queue.push(new Promise((r) => (late = r)));
+		t.show();
+		queue.push(reply(200, { version: 5 }));
+		people.rename(people.list[2].id, 'Maxim');
+		late(reply(200, { people: stored, version: 9 }));
+		await people.synced;
+		await settle();
+		expect(people.list.map((p) => p.name)).toEqual(['Ann', 'Bo', 'Maxim']);
+		expect(people.version).toBe(5);
 	});
 });

@@ -28,6 +28,8 @@
 	let cancelBtn = $state<HTMLButtonElement | null>(null);
 	/** Delete account: the inline question, the request on its way, or a request that failed. */
 	let deleting = $state<'ask' | 'busy' | 'failed' | null>(null);
+	/** Sign out: on its way, or not confirmed by the server (still signed in, with the message). */
+	let signingOut = $state<'busy' | 'failed' | null>(null);
 	const isOpen = $derived(people.sheet.open);
 	// Opening: focus moves into the sheet once (not again on Edit / Done), the page behind stops scrolling, and on
 	// closing focus goes back to what opened it (the People button, or Edit by the chips).
@@ -36,6 +38,7 @@
 		const opener = document.activeElement as HTMLElement | null;
 		const release = lockScroll();
 		deleting = null;
+		signingOut = null;
 		closeBtn?.focus();
 		return () => {
 			release();
@@ -87,9 +90,13 @@
 	});
 
 	async function signOut() {
-		await account.signOut();
+		if (signingOut === 'busy') return;
+		signingOut = 'busy';
+		const done = await account.signOut();
+		// Not confirmed: still signed in (the session may still be good), so say so; Sign out stays for another try.
+		signingOut = done ? null : 'failed';
 		// Still open (people saved in this browser): Sign out is gone, focus stays in the sheet.
-		if (people.sheet.open) closeBtn?.focus();
+		if (done && people.sheet.open) closeBtn?.focus();
 	}
 	/** The question replaces the link; focus goes to Cancel, the safe answer. */
 	function askDelete() {
@@ -138,8 +145,9 @@
 			{#if account.status === 'in'}
 				<p class="acct">
 					{#if account.email}<span class="who">{a.signedInAs(account.email)}</span>{/if}
-					<button type="button" class="link" onclick={signOut}>{a.signOut}</button>
+					<button type="button" class="link" aria-busy={signingOut === 'busy'} onclick={signOut}>{a.signOut}</button>
 				</p>
+				{#if signingOut === 'failed'}<p class="unread" role="alert">{a.signOutFailed}</p>{/if}
 			{:else if account.status === 'out' && people.list.length > 0}
 				<div class="keep">
 					<p>{a.keepBanner}</p>
@@ -203,8 +211,9 @@
 	.two button:disabled { opacity: 0.45; cursor: default; }
 	[aria-busy='true'] { opacity: 0.65; cursor: progress; }
 	.failed { margin: 0.75rem 0 0; font-size: 0.8125rem; color: var(--hard); text-align: center; }
-	/* Over the list: the account's list couldn't be read. */
+	/* Over the list: the account's list couldn't be read, or Sign out didn't go through (closer to its line). */
 	.unread { margin: 0 0 0.75rem; font-size: 0.8125rem; color: var(--hard); }
+	.acct + .unread { margin-top: -0.375rem; }
 	/* A computer: a panel on the right, full height. */
 	@media (min-width: 53.8125em) and (pointer: fine) {
 		.sheet { left: auto; top: 0; width: 26rem; max-height: none; border-top: 0; border-left: 1px solid var(--metal2); border-radius: 0; padding-top: 1.5rem; }

@@ -56,6 +56,8 @@ class AccountStore {
 	/** Why the sheet opened, for its first line: a save waiting, or a delete that needs a fresh sign-in. */
 	why = $state<'save' | 'again' | null>(null);
 
+	/** The question which sign-in buttons the server has (Google), asked alongside the session: nothing waits for it. */
+	optionsRead: Promise<void> = Promise.resolve();
 	private loading: Promise<void> | null = null;
 	private pendingAfterSignIn: (() => void) | null = null;
 	private listeners = new Set<(status: 'in' | 'out') => void | Promise<void>>();
@@ -81,17 +83,17 @@ class AccountStore {
 	private async read() {
 		// Before the first wait: the page reads its `#` part (the chart) right after starting this load.
 		const back = this.takeGoogleReturn();
-		const [s, o] = await Promise.all([
-			authClient.getSession().then(
-				(r) => (r.error ? null : r.data),
-				() => null
-			),
-			fetch('/api/account/options').then(
-				async (r) => (r.ok ? ((await r.json()) as { google?: boolean }) : null),
-				() => null
-			)
-		]);
-		this.googleAvailable = o?.google === true;
+		// Not waited for: "Continue with Google" appears when the answer comes; the signed-in state doesn't wait on it.
+		this.optionsRead = fetch('/api/account/options')
+			.then(async (r) => (r.ok ? ((await r.json()) as { google?: boolean } | null) : null))
+			.then(
+				(o) => void (this.googleAvailable = o?.google === true),
+				() => {}
+			);
+		const s = await authClient.getSession().then(
+			(r) => (r.error ? null : r.data),
+			() => null
+		);
 		// The first read sets the state without telling the listeners: the list store loads right after.
 		this.status = s?.user ? 'in' : 'out';
 		this.email = s?.user?.email ?? null;
@@ -107,6 +109,8 @@ class AccountStore {
 	 * Back from Google: says whether this page load is the return from Google (and when the visitor left for it), puts
 	 * the page's `#` part back and says whether a save was waiting. A save only with a `#` part: with none (the
 	 * visitor's own chart isn't in the address) no chart comes back, and the form would open on a later one.
+	 * A sign-in that failed or was cancelled at Google comes back with `?error=` (see google()): the chart comes back,
+	 * the error goes from the address, and nothing else happens (the sheet stays closed, no save opens).
 	 */
 	private takeGoogleReturn(): { google: boolean; save: boolean; at: number | null } {
 		const none = { google: false, save: false, at: null };
@@ -124,9 +128,17 @@ class AccountStore {
 		try {
 			const parked = JSON.parse(raw) as { hash?: string; save?: boolean; at?: number };
 			const at = typeof parked.at === 'number' && Number.isFinite(parked.at) ? parked.at : null;
-			if (typeof parked.hash !== 'string' || parked.hash.length < 2 || !parked.hash.startsWith('#')) return { google: true, save: false, at };
-			history.replaceState(history.state, '', location.pathname + parked.hash);
-			return { google: true, save: parked.save === true, at };
+			const hash = typeof parked.hash === 'string' && parked.hash.length >= 2 && parked.hash.startsWith('#') ? parked.hash : '';
+			const query = new URLSearchParams(location.search ?? '');
+			const failed = query.has('error');
+			query.delete('error');
+			query.delete('error_description');
+			if (hash || failed) {
+				const rest = query.toString();
+				history.replaceState(history.state, '', location.pathname + (rest ? `?${rest}` : '') + (hash || location.hash || ''));
+			}
+			if (failed) return none;
+			return { google: true, save: hash !== '' && parked.save === true, at };
 		} catch {
 			/* damaged: back from Google all the same, without the chart */
 			return { google: true, save: false, at: null };
@@ -218,7 +230,9 @@ class AccountStore {
 			/* blocked: the return then lands on the page without the chart */
 		}
 		try {
-			const r = await authClient.signIn.social({ provider: 'google', callbackURL: location.origin + location.pathname });
+			// Back to this page either way: a cancelled or failed sign-in too (never with the `#` part, which stays here).
+			const back = location.origin + location.pathname;
+			const r = await authClient.signIn.social({ provider: 'google', callbackURL: back, errorCallbackURL: back });
 			if (r.error) throw r.error;
 		} catch (e) {
 			try {
@@ -230,14 +244,29 @@ class AccountStore {
 		}
 	}
 
-	async signOut(): Promise<void> {
+	/**
+	 * Signs out on the server, then here. If the server didn't confirm it (an error answer, or no connection), the
+	 * session cookie may still be good, so this browser stays signed in and the answer is false: on a shared device
+	 * "signed out" must be true.
+	 */
+	async signOut(): Promise<boolean> {
 		try {
-			await authClient.signOut();
+			const r = await authClient.signOut();
+			if (r?.error) return false;
 		} catch {
-			/* signed out here anyway: the cookie is gone or the server is */
+			return false;
 		}
 		track('sign_out');
 		await this.set('out', null);
+		return true;
+	}
+
+	/**
+	 * The server no longer knows this browser's session (/api/people answered 401): signed out here, as after Sign
+	 * out, without asking the server. Nothing opens; the header then offers Sign in.
+	 */
+	async sessionEnded(): Promise<void> {
+		if (this.status === 'in') await this.set('out', null);
 	}
 
 	async deleteAccount(): Promise<'done' | 'sign-in-again' | 'failed'> {

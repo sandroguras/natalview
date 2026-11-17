@@ -420,7 +420,8 @@ const pt: Messages = {
 		/** The sign-in sheet's first line when it opened from "Save to My people". */
 		saveNeedsAccount: 'Entre para salvar mapas em Minhas pessoas.',
 		/** Signed in, the account's list couldn't be read: in My people, and on a save that was refused for it. */
-		listFailed: 'Não foi possível carregar seus mapas. Confira a conexão e recarregue a página.'
+		listFailed: 'Não foi possível carregar seus mapas. Confira a conexão e recarregue a página.',
+		signOutFailed: 'Não foi possível sair. Confira a conexão e tente de novo.'
 	},
 	/** The Vedic (Jyotish) chart page at /vedic. */
 	vedic: {

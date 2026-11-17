@@ -422,7 +422,8 @@ const ro: Messages = {
 		/** The sign-in sheet's first line when it opened from "Save to My people". */
 		saveNeedsAccount: 'Conectează-te ca să salvezi hărți în Oamenii mei.',
 		/** Signed in, the account's list couldn't be read: in My people, and on a save that was refused for it. */
-		listFailed: 'Nu ți-am putut încărca hărțile. Verifică conexiunea și reîncarcă pagina.'
+		listFailed: 'Nu ți-am putut încărca hărțile. Verifică conexiunea și reîncarcă pagina.',
+		signOutFailed: 'Nu te-am putut deconecta. Verifică conexiunea și încearcă din nou.'
 	},
 	/** The Vedic (Jyotish) chart page at /vedic. */
 	vedic: {

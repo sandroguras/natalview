@@ -408,7 +408,8 @@ const zh: Messages = {
 		/** The sign-in sheet's first line when it opened from "Save to My people". */
 		saveNeedsAccount: '登录后才能把星盘存到我的亲友。',
 		/** Signed in, the account's list couldn't be read: in My people, and on a save that was refused for it. */
-		listFailed: '无法加载你的星盘。请检查网络连接并刷新页面。'
+		listFailed: '无法加载你的星盘。请检查网络连接并刷新页面。',
+		signOutFailed: '退出登录失败。请检查网络连接后再试。'
 	},
 	/** The Vedic (Jyotish) chart page at /vedic. */
 	vedic: {

@@ -440,7 +440,8 @@ const fr: Messages = {
 		/** The sign-in sheet's first line when it opened from "Save to My people". */
 		saveNeedsAccount: 'Connectez-vous pour enregistrer des thèmes dans Mes proches.',
 		/** Signed in, the account's list couldn't be read: in My people, and on a save that was refused for it. */
-		listFailed: 'Impossible de charger vos thèmes. Vérifiez la connexion et rechargez la page.'
+		listFailed: 'Impossible de charger vos thèmes. Vérifiez la connexion et rechargez la page.',
+		signOutFailed: 'Impossible de se déconnecter. Vérifiez la connexion et réessayez.'
 	},
 	/** The Vedic (Jyotish) chart page at /vedic. */
 	vedic: {
