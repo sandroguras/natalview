@@ -216,7 +216,8 @@ export class ReadingSession {
 		entry.reason = reason;
 		track('reading_gate', { reason, mode: at.ctx.mode });
 		if (reason !== 'sign_in') return;
-		// Neither a reading nor its place on the page survives a Google round trip: nothing parks (after: null).
+		// A Google round trip brings the chart back, not the reading or its place on the page: nothing goes on by itself
+		// after it (after: null), the visitor taps again.
 		this.access.openSignIn(
 			'read',
 			() => {
