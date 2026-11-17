@@ -2,8 +2,9 @@ import type { Kysely } from 'kysely';
 import type Stripe from 'stripe';
 import { LOCALES, type Locale } from '$lib/i18n/locales';
 import type { Database } from '$lib/server/db/types';
+import { isNotConfigured } from '$lib/server/notConfigured';
 import { customerMissing } from './errors';
-import { planOf } from './plan';
+import { ENTITLED, planOf } from './plan';
 import { returnUrl } from './returnUrl';
 import type { StripeLike, SubscriptionLike } from './stripe';
 import { syncCustomer } from './sync';
@@ -43,6 +44,11 @@ const STRIPE_LOCALE: Record<Locale, Stripe.Checkout.SessionCreateParams.Locale &
 
 const reply = (status: number, body: unknown): BillingResponse => ({ status, body });
 const BAD = reply(400, { error: 'bad_request' });
+
+/** A sync asked for within this long of the last read from Stripe answers that read: Stripe isn't called again. */
+const SYNC_EVERY_MS = 10_000;
+/** The status reads Stripe again for a plan past its stored end at most this often (see status). */
+const STATUS_RESYNC_MS = 60_000;
 
 /** The plan as the page reads it. */
 async function planAnswer(db: Kysely<Database>, userId: string): Promise<PlanAnswer> {
@@ -85,15 +91,27 @@ function target(body: unknown): { returnTo: unknown; locale: Locale } | null {
 	return typeof locale === 'string' && (LOCALES as readonly string[]).includes(locale) ? { returnTo, locale: locale as Locale } : null;
 }
 
+/**
+ * Checkout or the portal is open: Stripe may change the plan any moment now, so the next sync reads it however recent
+ * the last read was (the return from Checkout can come within seconds).
+ */
+async function expectChange(db: Kysely<Database>, userId: string): Promise<void> {
+	await db.updateTable('billing').set({ updated_at: new Date(0) }).where('user_id', '=', userId).execute();
+}
+
 async function checkout(input: BillingInput & { user: { id: string; email: string | null } }, deps: BillingDeps): Promise<BillingResponse> {
 	const { user, origin } = input;
 	const to = target(input.body);
 	const success = to && returnUrl(origin, to.returnTo, { checkout: 'done' });
 	const cancel = to && returnUrl(origin, to.returnTo, { checkout: 'cancel' });
 	if (!to || !success || !cancel) return BAD;
-	if ((await planOf(deps.db, user.id)).active) return reply(409, { error: 'has_plan' });
 
 	const stripe = deps.stripe();
+	// Stripe first, not the stored row: a webhook that never came must not let a subscriber pay twice.
+	const stored = await deps.db.selectFrom('billing').select('customer_id').where('user_id', '=', user.id).executeTakeFirst();
+	if (stored) await syncCustomer(stripe, deps.db, stored.customer_id);
+	if ((await planOf(deps.db, user.id)).active) return reply(409, { error: 'has_plan' });
+
 	const { priceId, managed } = deps.settings();
 	const params = (customer: string): Stripe.Checkout.SessionCreateParams => ({
 		mode: 'subscription',
@@ -116,7 +134,9 @@ async function checkout(input: BillingInput & { user: { id: string; email: strin
 		if (!customerMissing(e)) throw e;
 		session = await stripe.checkout.sessions.create(params(await replaceCustomer(stripe, deps.db, user)));
 	}
-	return session.url ? reply(200, { url: session.url }) : reply(503, { error: 'unavailable' });
+	if (!session.url) return reply(503, { error: 'unavailable' });
+	await expectChange(deps.db, user.id);
+	return reply(200, { url: session.url });
 }
 
 async function portal(input: BillingInput & { user: { id: string; email: string | null } }, deps: BillingDeps): Promise<BillingResponse> {
@@ -127,6 +147,7 @@ async function portal(input: BillingInput & { user: { id: string; email: string 
 	if (!stored) return reply(404, { error: 'no_customer' });
 	try {
 		const session = await deps.stripe().billingPortal.sessions.create({ customer: stored.customer_id, return_url: back, locale: STRIPE_LOCALE[to.locale] });
+		await expectChange(deps.db, input.user.id);
 		return reply(200, { url: session.url });
 	} catch (e) {
 		// The customer was deleted at Stripe: there is nothing to manage.
@@ -146,9 +167,23 @@ export async function handleBilling(action: BillingAction, input: BillingInput, 
 	const signedIn = { ...input, user };
 	if (action === 'checkout') return checkout(signedIn, deps);
 	if (action === 'portal') return portal(signedIn, deps);
-	if (action === 'sync') {
-		const stored = await deps.db.selectFrom('billing').select('customer_id').where('user_id', '=', user.id).executeTakeFirst();
-		if (stored) await syncCustomer(deps.stripe(), deps.db, stored.customer_id);
+	const stored = await deps.db
+		.selectFrom('billing')
+		.select(['customer_id', 'status', 'period_end', 'updated_at'])
+		.where('user_id', '=', user.id)
+		.executeTakeFirst();
+	const age = stored ? Date.now() - stored.updated_at.getTime() : 0;
+	// The return from Stripe: read Stripe, unless it was read a moment ago (a webhook, or a sync asked for twice).
+	if (action === 'sync' && stored && age >= SYNC_EVERY_MS) await syncCustomer(deps.stripe(), deps.db, stored.customer_id);
+	// The page's status: a plan past its stored end may have renewed without its webhook reaching the site. Stripe is
+	// read first; if it can't be, the stored row answers (the plan stays on through its renewal grace, see planOf).
+	if (action === 'status' && stored && ENTITLED.includes(stored.status) && stored.period_end && stored.period_end.getTime() < Date.now() && age > STATUS_RESYNC_MS) {
+		try {
+			await syncCustomer(deps.stripe(), deps.db, stored.customer_id);
+		} catch (e) {
+			// The kind of failure only: no ids, no message.
+			if (!isNotConfigured(e)) console.error('billing status sync', (e as { code?: string }).code ?? (e as Error)?.name);
+		}
 	}
 	return reply(200, await planAnswer(deps.db, user.id));
 }

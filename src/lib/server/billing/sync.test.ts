@@ -45,6 +45,14 @@ describe('syncCustomer', () => {
 		await syncCustomer(fake([sub({ cancel_at: 5000 })]).stripe, db, 'cus_1');
 		expect((await row()).cancel_at_period_end).toBe(true);
 	});
+	it('stores cancel_at as the period end when it comes before the items\' end', async () => {
+		await syncCustomer(fake([sub({ cancel_at: 1500, end: 2000 })]).stripe, db, 'cus_1');
+		expect(await row()).toMatchObject({ period_end: new Date(1500000), cancel_at_period_end: true });
+	});
+	it('keeps the items\' end when cancel_at is later', async () => {
+		await syncCustomer(fake([sub({ cancel_at: 5000, end: 2000 })]).stripe, db, 'cus_1');
+		expect(await row()).toMatchObject({ period_end: new Date(2000000), cancel_at_period_end: true });
+	});
 	it('prefers an active subscription over a canceled one', async () => {
 		const { stripe } = fake([sub({ id: 'sub_old', status: 'canceled', created: 200, end: 9000 }), sub({ id: 'sub_new', created: 100 })]);
 		await syncCustomer(stripe, db, 'cus_1');

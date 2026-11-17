@@ -6,6 +6,7 @@ import { planOf } from './plan';
 
 const NOW = new Date('2026-11-17T12:00:00Z');
 const day = (n: number) => new Date(NOW.getTime() + n * 86400000);
+const hours = (n: number) => new Date(NOW.getTime() + n * 3600000);
 
 let db: Kysely<Database>;
 beforeEach(async () => {
@@ -36,8 +37,28 @@ describe('planOf', () => {
 		await put('canceled', day(1));
 		expect(await planOf(db, 'u1', NOW)).toEqual({ active: false });
 	});
-	it('is inactive when the period has ended', async () => {
-		await put('active', day(-1));
+	it('is inactive when the period has ended, past the grace', async () => {
+		await put('active', day(-3));
+		expect(await planOf(db, 'u1', NOW)).toEqual({ active: false });
+	});
+	// A renewal's webhook may come late or not at all: a plan set to renew stays on for 48 hours past its end.
+	it('stays active 47 hours past the period end of a renewing plan', async () => {
+		await put('active', hours(-47));
+		expect(await planOf(db, 'u1', NOW)).toEqual({ active: true, until: hours(-47), renews: true });
+	});
+	it('is inactive 49 hours past the period end of a renewing plan', async () => {
+		await put('active', hours(-49));
+		expect(await planOf(db, 'u1', NOW)).toEqual({ active: false });
+	});
+	it('keeps the grace for trialing and past_due too, not for canceled', async () => {
+		for (const [status, active] of [['trialing', true], ['past_due', true], ['canceled', false], ['none', false]] as const) {
+			await db.deleteFrom('billing').execute();
+			await put(status, hours(-1));
+			expect((await planOf(db, 'u1', NOW)).active, status).toBe(active);
+		}
+	});
+	it('gives no grace to a plan set to cancel at period end', async () => {
+		await put('active', hours(-1), true);
 		expect(await planOf(db, 'u1', NOW)).toEqual({ active: false });
 	});
 });

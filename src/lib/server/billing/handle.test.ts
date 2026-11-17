@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Kysely } from 'kysely';
 import type { Database } from '$lib/server/db/types';
 import { createTestDb } from '$lib/server/db/testDb';
+import { BillingNotConfiguredError } from '$lib/server/notConfigured';
 import { cancelBilling, handleBilling, type BillingDeps } from './handle';
 import type { StripeLike, SubscriptionLike } from './stripe';
 
@@ -17,10 +18,14 @@ let stripe: {
 	subscriptions: { list: ReturnType<typeof vi.fn>; cancel: ReturnType<typeof vi.fn> };
 };
 let managed: boolean;
+let noStripe: boolean;
 
 const deps = (): BillingDeps => ({
 	db,
-	stripe: () => stripe as unknown as StripeLike,
+	stripe: () => {
+		if (noStripe) throw new BillingNotConfiguredError('STRIPE_SECRET_KEY is not set');
+		return stripe as unknown as StripeLike;
+	},
 	settings: () => ({ priceId: 'price_1', managed }),
 	origins: [ORIGIN, 'http://localhost:5173']
 });
@@ -29,6 +34,7 @@ beforeEach(async () => {
 	db = await createTestDb();
 	n = 0;
 	managed = true;
+	noStripe = false;
 	for (const id of ['u1', 'u2']) {
 		await db.insertInto('user' as never).values({ id, name: id, email: `${id}@example.com`, emailVerified: false, updatedAt: new Date() } as never).execute();
 	}
@@ -60,8 +66,26 @@ describe('checkout', () => {
 
 	it('answers 409 has_plan for a user with an active plan', async () => {
 		await db.insertInto('billing').values({ user_id: 'u1', customer_id: 'cus_x', status: 'active', period_end: new Date(Date.now() + 86400000) }).execute();
+		stripe.subscriptions.list.mockResolvedValue({ data: [sub()] });
 		expect(await checkout()).toEqual({ status: 409, body: { error: 'has_plan' } });
 		expect(stripe.checkout.sessions.create).not.toHaveBeenCalled();
+	});
+
+	// A lost webhook left the row behind Stripe: Stripe is read first, so a subscriber can't pay twice.
+	it('reads Stripe first: a stale inactive row with an active subscription at Stripe answers 409 has_plan and heals', async () => {
+		await db.insertInto('billing').values({ user_id: 'u1', customer_id: 'cus_x', status: 'canceled', updated_at: new Date(Date.now() - 3600_000) }).execute();
+		stripe.subscriptions.list.mockResolvedValue({ data: [sub()] });
+		expect(await checkout()).toEqual({ status: 409, body: { error: 'has_plan' } });
+		expect(stripe.subscriptions.list).toHaveBeenCalledWith({ customer: 'cus_x', status: 'all', limit: 10 });
+		expect(stripe.checkout.sessions.create).not.toHaveBeenCalled();
+		expect(await row()).toMatchObject({ status: 'active', subscription_id: 'sub_1' });
+	});
+
+	it('a stale active row whose plan ended at Stripe goes on to Checkout', async () => {
+		await db.insertInto('billing').values({ user_id: 'u1', customer_id: 'cus_x', status: 'active', period_end: new Date(Date.now() + 86400000) }).execute();
+		stripe.subscriptions.list.mockResolvedValue({ data: [sub({ status: 'canceled' })] });
+		expect((await checkout()).status).toBe(200);
+		expect(stripe.checkout.sessions.create).toHaveBeenCalledTimes(1);
 	});
 
 	it('creates a customer and a managed-payments session on the first purchase', async () => {
@@ -181,6 +205,7 @@ describe('portal', () => {
 
 describe('sync and status', () => {
 	const run = (action: 'sync' | 'status', user: typeof USER | null = USER) => handleBilling(action, { user, origin: ORIGIN, body: undefined }, deps());
+	const ago = (ms: number) => new Date(Date.now() - ms);
 	it('answer 401 signed out', async () => {
 		expect((await run('sync', null)).status).toBe(401);
 		expect((await run('status', null)).status).toBe(401);
@@ -191,7 +216,7 @@ describe('sync and status', () => {
 		expect(stripe.subscriptions.list).not.toHaveBeenCalled();
 	});
 	it('sync re-reads Stripe then answers the plan; status does not call Stripe', async () => {
-		await db.insertInto('billing').values({ user_id: 'u1', customer_id: 'cus_5' }).execute();
+		await db.insertInto('billing').values({ user_id: 'u1', customer_id: 'cus_5', updated_at: ago(60_000) }).execute();
 		const s = sub();
 		stripe.subscriptions.list.mockResolvedValue({ data: [s] });
 		const until = new Date(s.items.data[0].current_period_end * 1000).toISOString();
@@ -200,6 +225,87 @@ describe('sync and status', () => {
 		expect(await run('sync')).toEqual({ status: 200, body: { active: true, until, renews: true } });
 		expect(stripe.subscriptions.list).toHaveBeenCalledWith({ customer: 'cus_5', status: 'all', limit: 10 });
 		expect(await run('status')).toEqual({ status: 200, body: { active: true, until, renews: true } });
+	});
+
+	describe('sync: Stripe at most once in 10 seconds', () => {
+		it('answers the stored plan without calling Stripe when the row was read under 10 s ago', async () => {
+			await db.insertInto('billing').values({ user_id: 'u1', customer_id: 'cus_5', status: 'active', period_end: new Date(Date.now() + 86400000), updated_at: ago(5_000) }).execute();
+			expect((await run('sync')).body).toMatchObject({ active: true });
+			expect(stripe.subscriptions.list).not.toHaveBeenCalled();
+		});
+		it('calls Stripe again once the row is 10 s old', async () => {
+			await db.insertInto('billing').values({ user_id: 'u1', customer_id: 'cus_5', updated_at: ago(11_000) }).execute();
+			await run('sync');
+			expect(stripe.subscriptions.list).toHaveBeenCalledTimes(1);
+			await run('sync');
+			expect(stripe.subscriptions.list).toHaveBeenCalledTimes(1);
+		});
+		// The return from Checkout comes back in seconds (at once in local development): its sync must read Stripe.
+		it('right after a first Checkout, the sync on the return reads Stripe', async () => {
+			await checkout();
+			stripe.subscriptions.list.mockResolvedValue({ data: [sub()] });
+			expect((await run('sync')).body).toMatchObject({ active: true });
+			expect(stripe.subscriptions.list).toHaveBeenCalledTimes(1);
+		});
+		it('right after a Checkout that read Stripe first, the sync on the return reads it again', async () => {
+			await db.insertInto('billing').values({ user_id: 'u1', customer_id: 'cus_5', status: 'canceled', updated_at: ago(3600_000) }).execute();
+			await checkout();
+			expect(stripe.subscriptions.list).toHaveBeenCalledTimes(1);
+			stripe.subscriptions.list.mockResolvedValue({ data: [sub()] });
+			expect((await run('sync')).body).toMatchObject({ active: true });
+			expect(stripe.subscriptions.list).toHaveBeenCalledTimes(2);
+		});
+		it('right after opening the portal, the sync on the return reads Stripe', async () => {
+			await db.insertInto('billing').values({ user_id: 'u1', customer_id: 'cus_5', status: 'active', period_end: new Date(Date.now() + 86400000), updated_at: ago(1_000) }).execute();
+			await handleBilling('portal', { user: USER, origin: ORIGIN, body: { returnTo: '/', locale: 'en' } }, deps());
+			stripe.subscriptions.list.mockResolvedValue({ data: [sub({ cancel_at_period_end: true })] });
+			expect((await run('sync')).body).toMatchObject({ active: true, renews: false });
+			expect(stripe.subscriptions.list).toHaveBeenCalledTimes(1);
+		});
+	});
+
+	// A renewal's webhook was lost: the stored period has ended. The status reads Stripe before answering.
+	describe('status: a plan past its stored end is read again', () => {
+		const later = sub();
+		const until = new Date(later.items.data[0].current_period_end * 1000).toISOString();
+		it('re-reads Stripe for an entitled row past its period end, read over 60 s ago', async () => {
+			await db.insertInto('billing').values({ user_id: 'u1', customer_id: 'cus_5', status: 'active', period_end: ago(3600_000), updated_at: ago(120_000) }).execute();
+			stripe.subscriptions.list.mockResolvedValue({ data: [later] });
+			expect(await run('status')).toEqual({ status: 200, body: { active: true, until, renews: true } });
+			expect(stripe.subscriptions.list).toHaveBeenCalledTimes(1);
+		});
+		it('does not within 60 s of the last read, and answers the stored row', async () => {
+			const end = ago(3600_000);
+			await db.insertInto('billing').values({ user_id: 'u1', customer_id: 'cus_5', status: 'active', period_end: end, updated_at: ago(30_000) }).execute();
+			expect(await run('status')).toEqual({ status: 200, body: { active: true, until: end.toISOString(), renews: true } });
+			expect(stripe.subscriptions.list).not.toHaveBeenCalled();
+		});
+		it('does not for a row still inside its period, nor for one not entitled', async () => {
+			await db.insertInto('billing').values({ user_id: 'u1', customer_id: 'cus_5', status: 'active', period_end: new Date(Date.now() + 86400000), updated_at: ago(3600_000) }).execute();
+			await db.insertInto('billing').values({ user_id: 'u2', customer_id: 'cus_6', status: 'canceled', period_end: ago(3600_000), updated_at: ago(3600_000) }).execute();
+			await run('status');
+			await run('status', { id: 'u2', email: 'u2@example.com' });
+			expect(stripe.subscriptions.list).not.toHaveBeenCalled();
+		});
+		it('falls back to the stored row when Stripe fails, logging the kind only', async () => {
+			const end = ago(3600_000);
+			await db.insertInto('billing').values({ user_id: 'u1', customer_id: 'cus_5', status: 'active', period_end: end, updated_at: ago(120_000) }).execute();
+			stripe.subscriptions.list.mockRejectedValue(Object.assign(new Error('secret cus_5 u@example.com'), { code: 'api_error' }));
+			const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+			expect(await run('status')).toEqual({ status: 200, body: { active: true, until: end.toISOString(), renews: true } });
+			const logged = JSON.stringify(log.mock.calls);
+			expect(logged).toContain('api_error');
+			expect(logged).not.toContain('cus_5');
+			expect(logged).not.toContain('u@example.com');
+			log.mockRestore();
+		});
+		it('answers the stored row when Stripe is not set up', async () => {
+			noStripe = true;
+			await db.insertInto('billing').values({ user_id: 'u1', customer_id: 'cus_5', status: 'active', period_end: ago(3600_000), updated_at: ago(120_000) }).execute();
+			const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+			expect((await run('status')).status).toBe(200);
+			log.mockRestore();
+		});
 	});
 });
 

@@ -4,8 +4,14 @@ import { customerMissing } from './errors';
 import { ENTITLED } from './plan';
 import type { StripeLike, SubscriptionLike } from './stripe';
 
-/** The latest period end among a subscription's items, in seconds (none: 0). */
-const periodEnd = (s: SubscriptionLike) => Math.max(0, ...s.items.data.map((i) => i.current_period_end));
+/**
+ * When a subscription's paid time ends, in seconds (none: 0): the latest period end among its items, or its cancel_at
+ * when that comes earlier (a cancel set for a date inside the period).
+ */
+const periodEnd = (s: SubscriptionLike) => {
+	const items = Math.max(0, ...s.items.data.map((i) => i.current_period_end));
+	return s.cancel_at != null && s.cancel_at > 0 && s.cancel_at < items ? s.cancel_at : items;
+};
 
 /**
  * Re-reads a customer's subscriptions from Stripe and stores the one that counts: an entitled one (the later period end
