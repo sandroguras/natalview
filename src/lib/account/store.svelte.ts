@@ -14,6 +14,10 @@ export type SignInWhy = 'save' | 'again' | 'read' | 'text';
 
 /** Where a Google sign-in parks the page's `#` part (birth data, never sent to a server) and a pending save. */
 const RETURN_KEY = 'natal-signin-return';
+/** Where a trip to Stripe (Checkout or the customer portal) parks the page's `#` part: Stripe only gets the path. */
+const BILLING_KEY = 'natal-billing-return';
+/** A chart parked for Stripe longer ago than this is not brought back: the trip it was for is long over. */
+const BILLING_KEEP_MS = 2 * 60 * 60 * 1000;
 /**
  * How far this browser's clock may be off the server's when a Google return is matched to its session: the session
  * is the server's, the time the visitor left for Google is this browser's.
@@ -30,15 +34,54 @@ function session(): Storage | null {
 }
 
 /**
- * The `#` part that brings the chart on screen back after a trip away from the page (Google, Stripe). A linked or
- * pair chart has one in the address already. The visitor's own chart has none, so its short link goes along instead,
- * marked as theirs, the way a language switch carries it: the page then opens it as their own chart, not a shared one.
+ * The `#` part that brings the chart on screen back after a trip away from the page (Google, Stripe), and whether it is
+ * the visitor's own. A linked or pair chart has one in the address already. The visitor's own chart has none, so its
+ * short link goes along instead, marked as theirs, the way a language switch carries it: the page then opens it as
+ * their own chart, not a shared one.
  */
-function chartHash(store: Storage | null): string {
-	if (location.hash) return location.hash;
-	if (!store || onScreen.mode !== 'chart' || !onScreen.fragment) return '';
+function chartHash(store: Storage | null): { hash: string; own: boolean } {
+	if (location.hash) return { hash: location.hash, own: false };
+	if (!store || onScreen.mode !== 'chart' || !onScreen.fragment) return { hash: '', own: false };
 	markOwnChart(onScreen.fragment, store);
-	return `#${onScreen.fragment}`;
+	return { hash: `#${onScreen.fragment}`, own: true };
+}
+
+/** This page's address for Stripe to come back to: never its `#` part (that stays parked here), nor an earlier return's flags. */
+function billingReturnTo(): string {
+	const query = new URLSearchParams(location.search ?? '');
+	query.delete('checkout');
+	query.delete('portal');
+	const rest = query.toString();
+	return location.pathname + (rest ? `?${rest}` : '');
+}
+
+/** Forgets the chart parked for Stripe (blocked storage: nothing was parked). */
+function unparkBilling(store: Storage | null): void {
+	try {
+		store?.removeItem(BILLING_KEY);
+	} catch {
+		/* nothing to forget */
+	}
+}
+
+/** The `#` part parked for a trip to Stripe, forgotten as it is taken; '' when there is none, it is damaged or old. */
+function takeBillingHash(store: Storage | null): string {
+	let raw: string | null;
+	try {
+		raw = store?.getItem(BILLING_KEY) ?? null;
+		if (!raw) return '';
+		store?.removeItem(BILLING_KEY);
+	} catch {
+		return '';
+	}
+	try {
+		const parked = JSON.parse(raw) as { hash?: unknown; at?: unknown };
+		const age = typeof parked.at === 'number' && Number.isFinite(parked.at) ? Date.now() - parked.at : NaN;
+		if (!(age > -CLOCK_SLACK_MS && age <= BILLING_KEEP_MS)) return '';
+		return typeof parked.hash === 'string' && parked.hash.length >= 2 && parked.hash.startsWith('#') ? parked.hash : '';
+	} catch {
+		return '';
+	}
 }
 
 /** What waits for a sign-in: a save to My people, or Checkout for the plan (with where the offer was). */
@@ -141,7 +184,9 @@ class AccountStore {
 			else if (back.after?.kind === 'checkout' && fresh) wantCheckout = back.after.where;
 		}
 		if (this.status === 'in') this.planRead = this.readPlanNow(billing);
-		if (wantCheckout) void this.checkout(wantCheckout);
+		// With the chart Google brought back: the page has taken its own-chart note by now, and may or may not have
+		// cleared the address yet, so what is on screen can't tell any more.
+		if (wantCheckout) void this.toCheckout(wantCheckout, back.chart);
 	}
 
 	/** Reads the plan (after a return from Stripe, from Stripe itself); a read from an earlier sign-in is dropped. */
@@ -168,7 +213,8 @@ class AccountStore {
 
 	/**
 	 * Back from Stripe: `?checkout=done` or `?portal=back` (the plan is read from Stripe by the caller), and
-	 * `?checkout=cancel` (nothing to do). The parameter goes from the address, the `#` part stays.
+	 * `?checkout=cancel` (nothing to do). The parameter goes from the address and the chart parked before leaving comes
+	 * back into it, in this same task, so the page opens it as it does after Google (see parkForStripe).
 	 */
 	private takeBillingReturn(): 'done' | 'back' | null {
 		let query: URLSearchParams;
@@ -183,8 +229,9 @@ class AccountStore {
 		query.delete('checkout');
 		query.delete('portal');
 		const rest = query.toString();
+		const hash = takeBillingHash(session()) || location.hash || '';
 		try {
-			history.replaceState(history.state, '', location.pathname + (rest ? `?${rest}` : '') + (location.hash ?? ''));
+			history.replaceState(history.state, '', location.pathname + (rest ? `?${rest}` : '') + hash);
 		} catch {
 			/* no history: the parameter stays, and a reload syncs again, which is harmless */
 		}
@@ -193,40 +240,57 @@ class AccountStore {
 	}
 
 	/**
-	 * Leaves for Stripe Checkout; the page comes back to this address with the chart on screen (see chartHash).
+	 * Before leaving for Stripe: the chart on screen (or the one given) is parked in this tab, as Stripe only gets the
+	 * page's path, never its `#` part. Nothing on screen: an older parked chart goes, so it can't come back instead.
+	 */
+	private parkForStripe(store: Storage | null, chart: { hash: string; own: boolean } | null): void {
+		if (!store) return;
+		try {
+			let hash = chart?.hash ?? '';
+			// The visitor's own chart is marked as theirs again (the page took the note made for the trip it came back from).
+			if (hash && chart?.own) markOwnChart(hash.slice(1), store);
+			if (!hash) hash = chartHash(store).hash;
+			if (hash) store.setItem(BILLING_KEY, JSON.stringify({ hash, at: Date.now() }));
+			else store.removeItem(BILLING_KEY);
+		} catch {
+			/* blocked: the return then lands on the page without the chart */
+		}
+	}
+
+	/**
+	 * Leaves for Stripe Checkout; the page comes back to this address with the chart on screen (see parkForStripe).
 	 * `has_plan`: the plan is read again and the visitor stays.
 	 */
-	async checkout(where: PlanWhere): Promise<'redirected' | 'has_plan' | 'unavailable' | 'failed'> {
+	checkout(where: PlanWhere): Promise<'redirected' | 'has_plan' | 'unavailable' | 'failed'> {
+		return this.toCheckout(where, null);
+	}
+	/** `chart`: the one a Google return brought back, when Checkout goes on by itself after it. */
+	private async toCheckout(where: PlanWhere, chart: { hash: string; own: boolean } | null): Promise<'redirected' | 'has_plan' | 'unavailable' | 'failed'> {
 		track('checkout_start', { where });
-		const r = await postCheckout(this.returnTo(), i18n.locale);
+		const store = session();
+		this.parkForStripe(store, chart);
+		const r = await postCheckout(billingReturnTo(), i18n.locale);
 		if (r.kind === 'url') {
 			location.assign(r.url);
 			return 'redirected';
 		}
+		unparkBilling(store);
 		if (r.kind === 'has_plan') await (this.planRead = this.readPlanNow(null));
 		return r.kind;
 	}
 
-	/** Leaves for Stripe's customer portal (manage or cancel the plan). */
+	/** Leaves for Stripe's customer portal (manage or cancel the plan), with the chart parked as for Checkout. */
 	async portal(): Promise<'redirected' | 'unavailable' | 'failed'> {
 		track('portal_open');
-		const r = await postPortal(this.returnTo(), i18n.locale);
+		const store = session();
+		this.parkForStripe(store, null);
+		const r = await postPortal(billingReturnTo(), i18n.locale);
 		if (r.kind === 'url') {
 			location.assign(r.url);
 			return 'redirected';
 		}
+		unparkBilling(store);
 		return r.kind === 'unavailable' ? 'unavailable' : 'failed';
-	}
-
-	/** This page's address, with the chart on screen in its `#` part, for Stripe to come back to. */
-	private returnTo(): string {
-		let hash = location.hash;
-		try {
-			hash = chartHash(session());
-		} catch {
-			/* blocked: the return then lands on the page without the chart */
-		}
-		return location.pathname + (location.search ?? '') + hash;
 	}
 	/**
 	 * Back from Google: says whether this page load is the return from Google (and when the visitor left for it), puts
@@ -235,8 +299,8 @@ class AccountStore {
 	 * A sign-in that failed or was cancelled at Google comes back with `?error=` (see google()): the chart comes back,
 	 * the error goes from the address, and nothing else happens (the sheet stays closed, no save opens).
 	 */
-	private takeGoogleReturn(): { google: boolean; after: AfterSignIn | null; at: number | null } {
-		const none = { google: false, after: null, at: null };
+	private takeGoogleReturn(): { google: boolean; after: AfterSignIn | null; at: number | null; chart: { hash: string; own: boolean } | null } {
+		const none = { google: false, after: null, at: null, chart: null };
 		const store = session();
 		if (!store) return none;
 		let raw: string | null;
@@ -249,7 +313,7 @@ class AccountStore {
 			return none;
 		}
 		try {
-			const parked = JSON.parse(raw) as { hash?: string; save?: boolean; after?: string; where?: string; at?: number };
+			const parked = JSON.parse(raw) as { hash?: string; own?: boolean; save?: boolean; after?: string; where?: string; at?: number };
 			const at = typeof parked.at === 'number' && Number.isFinite(parked.at) ? parked.at : null;
 			const hash = typeof parked.hash === 'string' && parked.hash.length >= 2 && parked.hash.startsWith('#') ? parked.hash : '';
 			const query = new URLSearchParams(location.search ?? '');
@@ -266,10 +330,10 @@ class AccountStore {
 			let after: AfterSignIn | null = null;
 			if (parked.after === 'checkout' && (parked.where === 'reading' || parked.where === 'account' || parked.where === 'short_end')) after = { kind: 'checkout', where: parked.where };
 			else if ((parked.after === 'save' || parked.save === true) && hash !== '') after = { kind: 'save' };
-			return { google: true, after, at };
+			return { google: true, after, at, chart: hash ? { hash, own: parked.own === true } : null };
 		} catch {
 			/* damaged: back from Google all the same, without the chart */
-			return { google: true, after: null, at: null };
+			return { google: true, after: null, at: null, chart: null };
 		}
 	}
 
@@ -342,16 +406,17 @@ class AccountStore {
 		return true;
 	}
 
-	/** Leaves for Google and comes back to this same page; the `#` part stays in this browser. */
+	/**
+	 * Leaves for Google and comes back to this same page; the `#` part stays in this browser. The chart on screen comes
+	 * back with every sign-in (the visitor's own one marked as theirs); what waits (`after`) decides what goes on.
+	 */
 	async google(): Promise<void> {
 		this.sheet.error = null;
 		const store = session();
 		const after = this.pendingKind;
-		let hash = location.hash;
 		try {
-			// Something waiting (a save, or Checkout): the visitor's own chart comes back with them, and it goes on.
-			if (after) hash = chartHash(store);
-			store?.setItem(RETURN_KEY, JSON.stringify({ hash, after: after?.kind ?? null, where: after?.kind === 'checkout' ? after.where : undefined, at: Date.now() }));
+			const { hash, own } = chartHash(store);
+			store?.setItem(RETURN_KEY, JSON.stringify({ hash, own, after: after?.kind ?? null, where: after?.kind === 'checkout' ? after.where : undefined, at: Date.now() }));
 		} catch {
 			/* blocked: the return then lands on the page without the chart */
 		}

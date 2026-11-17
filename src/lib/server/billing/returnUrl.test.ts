@@ -4,8 +4,17 @@ import { returnUrl } from './returnUrl';
 const ORIGIN = 'https://natalview.com';
 
 describe('returnUrl', () => {
-	it('adds the checkout flag before the fragment and keeps the rest', () => {
-		expect(returnUrl(ORIGIN, '/ru/?x=1#c=abc', { checkout: 'done' })).toBe('https://natalview.com/ru/?x=1&checkout=done#c=abc');
+	it('adds the checkout flag and keeps the query', () => {
+		expect(returnUrl(ORIGIN, '/ru/?x=1', { checkout: 'done' })).toBe('https://natalview.com/ru/?x=1&checkout=done');
+	});
+	// The # part holds birth data: it stays in the browser, so a returnTo carrying one is not taken at all.
+	for (const withHash of ['/ru/?x=1#c=abc', '/#', '/a#b', '/?q=%23ok#x']) {
+		it(`refuses a returnTo with a # part: ${withHash}`, () => {
+			expect(returnUrl(ORIGIN, withHash, { checkout: 'done' })).toBeNull();
+		});
+	}
+	it('takes an encoded %23 in the query, which is not a # part', () => {
+		expect(returnUrl(ORIGIN, '/?q=%23ok', { portal: 'back' })).toBe('https://natalview.com/?q=%23ok&portal=back');
 	});
 	it('adds the portal flag and the cancel flag', () => {
 		expect(returnUrl(ORIGIN, '/vedic/', { portal: 'back' })).toBe('https://natalview.com/vedic/?portal=back');

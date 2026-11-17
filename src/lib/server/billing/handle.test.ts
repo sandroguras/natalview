@@ -130,6 +130,13 @@ describe('checkout', () => {
 		expect(stripe.checkout.sessions.create).toHaveBeenCalledTimes(1);
 	});
 
+	it('answers 400 bad_request for a returnTo with a # part, so no birth data reaches Stripe', async () => {
+		expect(await checkout({ returnTo: '/ru/?x=1#c=abc', locale: 'ru' })).toEqual({ status: 400, body: { error: 'bad_request' } });
+		expect(await handleBilling('portal', { user: USER, origin: ORIGIN, body: { returnTo: '/#v1.abc', locale: 'en' } }, deps())).toEqual({ status: 400, body: { error: 'bad_request' } });
+		expect(stripe.checkout.sessions.create).not.toHaveBeenCalled();
+		expect(stripe.billingPortal.sessions.create).not.toHaveBeenCalled();
+	});
+
 	it('answers 400 bad_request for a bad returnTo, locale or body', async () => {
 		for (const body of [{ returnTo: '//evil.com', locale: 'en' }, { returnTo: 'https://evil.com/', locale: 'en' }, { returnTo: '/', locale: 'xx' }, { returnTo: '/' }, null, 'x', []]) {
 			expect(await checkout(body)).toEqual({ status: 400, body: { error: 'bad_request' } });
