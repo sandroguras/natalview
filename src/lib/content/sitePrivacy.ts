@@ -46,8 +46,8 @@ export const SITE_PRIVACY: Record<SitePrivacyLocale, SitePrivacy> = {
 					'Your sign-in sessions: a cookie keeps you signed in on this device, and each session notes the IP address and browser it started from.',
 					'The charts you save to My people: names, birth dates, times, places and settings. They’re encrypted with AES-256-GCM before they’re stored, and the key is kept apart from the database.',
 					'If you sign in with Google, also the name and profile picture Google shares, and the sign-in tokens Google sends.',
-					'Sign-in codes are stored only as a hash and stop working after 10 minutes. An unused code and the address it was sent to are deleted soon after.',
-					'To stop abuse, sign-in requests, such as sending a code, are counted per IP address for about a minute, and the counts are deleted soon after. Just looking around the site counts nothing.'
+					'Sign-in codes are stored only as a hash and stop working after 10 minutes. Once expired, an unused code and the address it was sent to are deleted the next time anyone asks for a code.',
+					'To stop abuse, sign-in requests, such as sending a code, are counted per IP address for about a minute. Counts older than 10 minutes are deleted the next time anyone asks for a code. Just looking around the site counts nothing.'
 				]
 			},
 			{
@@ -101,8 +101,8 @@ export const SITE_PRIVACY: Record<SitePrivacyLocale, SitePrivacy> = {
 					'Сеансы входа: cookie на этом устройстве, чтобы не входить каждый раз заново. Каждый сеанс запоминает IP-адрес и браузер, с которых он начат.',
 					'Карты, которые ты сохраняешь в «Мои люди»: имена, даты, время и места рождения, настройки. Перед сохранением они шифруются (AES-256-GCM), а ключ хранится отдельно от базы данных.',
 					'Если ты входишь через Google, ещё имя и фото профиля, которые передаёт Google, и токены входа от Google.',
-					'Коды для входа хранятся только в виде хеша и перестают действовать через 10 минут. Неиспользованный код и адрес, на который он отправлен, вскоре после этого удаляются.',
-					'Чтобы защититься от злоупотреблений, запросы на вход (например, отправка кода) считаются по IP-адресу примерно минуту, и вскоре после этого счётчики удаляются. Когда ты просто смотришь сайт, ничего не считается.'
+					'Коды для входа хранятся только в виде хеша и перестают действовать через 10 минут. Просроченный неиспользованный код и адрес, на который он отправлен, удаляются, когда кто-нибудь в следующий раз запрашивает код.',
+					'Чтобы защититься от злоупотреблений, запросы на вход (например, отправка кода) считаются по IP-адресу примерно минуту. Счётчики старше 10 минут удаляются, когда кто-нибудь в следующий раз запрашивает код. Когда ты просто смотришь сайт, ничего не считается.'
 				]
 			},
 			{
@@ -156,8 +156,8 @@ export const SITE_PRIVACY: Record<SitePrivacyLocale, SitePrivacy> = {
 					'Сеанси входу: cookie на цьому пристрої, щоб не входити щоразу заново. Кожен сеанс запам’ятовує IP-адресу й браузер, з яких його розпочато.',
 					'Карти, які ти зберігаєш у «Мої люди»: імена, дати, час і місця народження, налаштування. Перед збереженням їх шифрують (AES-256-GCM), а ключ зберігається окремо від бази даних.',
 					'Якщо ти входиш через Google, ще ім’я та фото профілю, які передає Google, і токени входу від Google.',
-					'Коди для входу зберігаються лише у вигляді хешу й перестають діяти через 10 хвилин. Невикористаний код і адресу, на яку його надіслано, невдовзі після цього видаляють.',
-					'Щоб захиститися від зловживань, запити на вхід (наприклад, надсилання коду) рахуються за IP-адресою приблизно хвилину, і невдовзі після цього лічильники видаляють. Коли ти просто переглядаєш сайт, нічого не рахується.'
+					'Коди для входу зберігаються лише у вигляді хешу й перестають діяти через 10 хвилин. Прострочений невикористаний код і адресу, на яку його надіслано, видаляють, коли хтось наступного разу запитує код.',
+					'Щоб захиститися від зловживань, запити на вхід (наприклад, надсилання коду) рахуються за IP-адресою приблизно хвилину. Лічильники, старші за 10 хвилин, видаляють, коли хтось наступного разу запитує код. Коли ти просто переглядаєш сайт, нічого не рахується.'
 				]
 			},
 			{
