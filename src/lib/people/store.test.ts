@@ -621,3 +621,30 @@ describe('back in the tab', () => {
 		expect(people.version).toBe(5);
 	});
 });
+
+describe('the sheet on sign-out', () => {
+	async function signedInWithSheet() {
+		const t = await fresh(true);
+		queue.push(reply(200, { people: stored, version: 3 }));
+		await t.people.load();
+		t.people.openSheet(true);
+		return t;
+	}
+
+	it('closes (and leaves edit mode) in the same step as the list clears, when nobody is left in this browser', async () => {
+		const { people, account } = await signedInWithSheet();
+		let seen: { open: boolean; edit: boolean; count: number } | null = null;
+		// Runs right after the store's own handler, still inside the sign-out: what the next screen update gets.
+		account.onChange(() => void (seen = { ...people.sheet, count: people.list.length }));
+		await account.signOut();
+		expect(seen).toEqual({ open: false, edit: false, count: 0 });
+	});
+
+	it('stays open with the people kept in this browser', async () => {
+		const { people, account } = await signedInWithSheet();
+		local.setItem(PEOPLE_KEY, JSON.stringify({ v: 1, people: [person('l1', 'Lo', '1980-01-01')] }));
+		await account.signOut();
+		expect(people.sheet.open).toBe(true);
+		expect(people.list.map((p) => p.name)).toEqual(['Lo']);
+	});
+});

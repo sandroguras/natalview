@@ -441,7 +441,8 @@ const fr: Messages = {
 		saveNeedsAccount: 'Connectez-vous pour enregistrer des thèmes dans Mes proches.',
 		/** Signed in, the account's list couldn't be read: in My people, and on a save that was refused for it. */
 		listFailed: 'Impossible de charger vos thèmes. Vérifiez la connexion et rechargez la page.',
-		signOutFailed: 'Impossible de se déconnecter. Vérifiez la connexion et réessayez.'
+		signOutFailed: 'Impossible de se déconnecter. Vérifiez la connexion et réessayez.',
+		empty: 'Vous n’avez encore enregistré personne. Créez un thème et enregistrez-le ici.'
 	},
 	/** The Vedic (Jyotish) chart page at /vedic. */
 	vedic: {

@@ -426,7 +426,8 @@ const de: Messages = {
 		saveNeedsAccount: 'Melde dich an, um Horoskope in „Meine Leute“ zu speichern.',
 		/** Signed in, the account's list couldn't be read: in My people, and on a save that was refused for it. */
 		listFailed: 'Deine Horoskope konnten nicht geladen werden. Prüf die Verbindung und lade die Seite neu.',
-		signOutFailed: 'Abmelden hat nicht geklappt. Prüf die Verbindung und versuch es noch einmal.'
+		signOutFailed: 'Abmelden hat nicht geklappt. Prüf die Verbindung und versuch es noch einmal.',
+		empty: 'Noch niemand gespeichert. Erstell ein Horoskop und speichere es hier.'
 	},
 	/** The Vedic (Jyotish) chart page at /vedic. */
 	vedic: {

@@ -438,7 +438,8 @@ const uk: Messages = {
 		saveNeedsAccount: 'Увійди, щоб зберігати карти в «Мої люди».',
 		/** Signed in, the account's list couldn't be read: in My people, and on a save that was refused for it. */
 		listFailed: 'Не вдалося завантажити твої карти. Перевір з’єднання й перезавантаж сторінку.',
-		signOutFailed: 'Не вдалося вийти. Перевір з’єднання й спробуй ще раз.'
+		signOutFailed: 'Не вдалося вийти. Перевір з’єднання й спробуй ще раз.',
+		empty: 'Тут поки нікого немає. Побудуй карту й збережи її сюди.'
 	},
 	/** The Vedic (Jyotish) chart page at /vedic. */
 	vedic: {

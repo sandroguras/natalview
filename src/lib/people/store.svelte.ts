@@ -152,6 +152,9 @@ class PeopleStore {
 	private leaveAccount() {
 		this.reset();
 		this.fromBrowser();
+		// Nobody in this browser (Sign out, Delete account): the sheet closes in this same update, so it slides away
+		// with the account's people still in it. Closed after the list had cleared, it emptied first, then left.
+		if (this.list.length === 0) this.closeSheet();
 	}
 
 	/** Back in this tab: reads the account's list again, unless a change of ours is waiting or on its way. */

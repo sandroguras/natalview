@@ -5,6 +5,7 @@
 	import { i18n } from '$lib/i18n/locale.svelte';
 	import { focusField } from '$lib/people/focusField';
 	import { lockScroll } from '$lib/ui/scrollLock';
+	import { mayFocusOnOpen, returnFocus } from '$lib/ui/sheetFocus';
 	import { normalizeCode } from './input';
 	import { account, type SignInError } from './store.svelte';
 
@@ -39,37 +40,41 @@
 	let now = $state(0);
 	const left = $derived(Math.max(0, RESEND_AFTER - Math.floor((now - sentAt) / 1000)));
 
-	let closeBtn = $state<HTMLButtonElement | null>(null);
 	let sheetEl = $state<HTMLElement | null>(null);
 	let emailInput = $state<HTMLInputElement | null>(null);
 	let codeInput = $state<HTMLInputElement | null>(null);
 
-	// Opening: fresh fields, the page behind stops scrolling, and focus moves in. On closing, focus goes back to what
-	// opened the sheet; when that is gone (Sign in in My people becomes "Signed in as"), to the sheet still open below.
-	// Only opening and closing count: the fields that come and go with the steps must not run this again.
+	/** Counts openings: a focus meant for one opening never lands in a later one. */
+	let openings = 0;
+	// Opening: fresh fields, the page behind stops scrolling, and focus moves in, once. On closing, focus goes back to
+	// what opened the sheet; when that is gone (signing in swapped it), to the sheet still open below, else to the
+	// header's account button. Only opening and closing count: the fields that come and go with the steps, or anything
+	// else that changes while the sheet is open, must not run this again.
 	$effect(() => {
 		if (!isOpen) return;
 		return untrack(() => {
 			const opener = document.activeElement as HTMLElement | null;
+			const opening = ++openings;
 			const release = lockScroll();
 			// A fresh sign-in before a delete is for the same account: its address is already filled in.
 			email = account.why === 'again' ? (account.email ?? '') : '';
 			code = '';
 			busy = false;
 			errorAt = 'field';
-			// A computer goes straight to the email field. A phone gets the close button, as in the People sheet: the
-			// keyboard would cover Google and the fine print, and iOS opens it only for a focus the tap itself made.
-			// After this update: the sheet's fields are bound only once its own effects have run, after this one.
+			// A computer goes straight to the email field. A phone gets the sheet itself (screen readers read its title):
+			// the keyboard would cover Google and the fine print, and iOS opens it only for a focus the tap itself made.
+			// Not the close button: typing before tapping the field went to it, and Enter then closed the sheet.
+			// After this update: the sheet's fields are bound only once its own effects have run, after this one. And
+			// never over a field the visitor is in already.
 			void tick().then(() => {
-				if (!account.sheet.open) return;
+				if (opening !== openings || !account.sheet.open || !mayFocusOnOpen(sheetEl, document.activeElement)) return;
 				if (matchMedia('(pointer: fine)').matches) emailInput?.focus();
-				else closeBtn?.focus();
+				else sheetEl?.focus();
 			});
 			return () => {
 				release();
-				if (opener && opener !== document.body && opener.isConnected) opener.focus();
-				// This sheet is still in the page while it slides away (and still bound): the other one is wanted.
-				else [...document.querySelectorAll<HTMLElement>('[role="dialog"]')].find((d) => d !== sheetEl)?.focus();
+				// This sheet is still in the page while it slides away (and still bound): returnFocus skips it.
+				returnFocus(opener, sheetEl, document);
 			};
 		});
 	});
@@ -207,7 +212,7 @@
 		<div class="grab" aria-hidden="true"></div>
 		<div class="head">
 			<h2 id="signin-title">{view.step === 'code' ? m.codeTitle : m.title}</h2>
-			<button type="button" class="x" bind:this={closeBtn} onclick={() => account.closeSignIn()} aria-label={i18n.m.people.close}>×</button>
+			<button type="button" class="x" onclick={() => account.closeSignIn()} aria-label={i18n.m.people.close}>×</button>
 		</div>
 		<div class="body">
 			{#if view.step === 'email'}
@@ -249,6 +254,8 @@
 <style>
 	/* One layer above the People sheet (60 and 61), which can stay open under this one. */
 	.scrim { position: fixed; inset: 0; z-index: 62; background: color-mix(in srgb, var(--bg) 40%, #000 35%); opacity: 0.6; }
+	/* Focused itself on a phone when it opens (see above): no ring around the whole sheet. */
+	.sheet:focus { outline: none; }
 	.sheet { position: fixed; z-index: 63; right: 0; bottom: var(--kb, 0px); left: 0; max-height: calc(var(--vvh, 100svh) * 0.85); display: flex; flex-direction: column; background: var(--panel); border-top: 1px solid var(--metal2); border-radius: 1.125rem 1.125rem 0 0; box-shadow: 0 -1rem 3rem rgba(0, 0, 0, 0.3); padding: 0.5rem max(1.125rem, env(safe-area-inset-right, 0px)) max(1.125rem, env(safe-area-inset-bottom, 0px)) max(1.125rem, env(safe-area-inset-left, 0px)); }
 	.grab { width: 2.5rem; height: 0.25rem; border-radius: 0.125rem; background: var(--line); margin: 0 auto 0.5rem; }
 	.head { display: flex; align-items: center; gap: 1rem; margin-bottom: 0.5rem; }

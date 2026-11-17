@@ -412,7 +412,8 @@ const tr: Messages = {
 		saveNeedsAccount: 'Haritaları Kişilerime kaydetmek için giriş yap.',
 		/** Signed in, the account's list couldn't be read: in My people, and on a save that was refused for it. */
 		listFailed: 'Haritaların yüklenemedi. Bağlantını kontrol et ve sayfayı yenile.',
-		signOutFailed: 'Çıkış yapılamadı. Bağlantını kontrol edip tekrar dene.'
+		signOutFailed: 'Çıkış yapılamadı. Bağlantını kontrol edip tekrar dene.',
+		empty: 'Henüz kimseyi kaydetmedin. Bir harita oluştur ve buraya kaydet.'
 	},
 	/** The Vedic (Jyotish) chart page at /vedic. */
 	vedic: {

@@ -425,7 +425,8 @@ const pl: Messages = {
 		saveNeedsAccount: 'Zaloguj się, aby zapisywać horoskopy w „Moi ludzie”.',
 		/** Signed in, the account's list couldn't be read: in My people, and on a save that was refused for it. */
 		listFailed: 'Nie udało się wczytać twoich horoskopów. Sprawdź połączenie i odśwież stronę.',
-		signOutFailed: 'Nie udało się wylogować. Sprawdź połączenie i spróbuj jeszcze raz.'
+		signOutFailed: 'Nie udało się wylogować. Sprawdź połączenie i spróbuj jeszcze raz.',
+		empty: 'Nikogo tu jeszcze nie ma. Zrób horoskop i zapisz go tutaj.'
 	},
 	/** The Vedic (Jyotish) chart page at /vedic. */
 	vedic: {

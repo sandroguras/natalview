@@ -423,7 +423,8 @@ const es: Messages = {
 		saveNeedsAccount: 'Entra para guardar cartas en Mi gente.',
 		/** Signed in, the account's list couldn't be read: in My people, and on a save that was refused for it. */
 		listFailed: 'No se pudieron cargar tus cartas. Revisa la conexión y recarga la página.',
-		signOutFailed: 'No se pudo cerrar la sesión. Revisa la conexión e inténtalo de nuevo.'
+		signOutFailed: 'No se pudo cerrar la sesión. Revisa la conexión e inténtalo de nuevo.',
+		empty: 'Aún no has guardado a nadie. Haz una carta y guárdala aquí.'
 	},
 	/** The Vedic (Jyotish) chart page at /vedic. */
 	vedic: {

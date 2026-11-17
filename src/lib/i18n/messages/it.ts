@@ -426,7 +426,8 @@ const it: Messages = {
 		saveNeedsAccount: 'Accedi per salvare i temi tra le mie persone.',
 		/** Signed in, the account's list couldn't be read: in My people, and on a save that was refused for it. */
 		listFailed: 'Impossibile caricare i tuoi temi. Controlla la connessione e ricarica la pagina.',
-		signOutFailed: 'Impossibile uscire. Controlla la connessione e riprova.'
+		signOutFailed: 'Impossibile uscire. Controlla la connessione e riprova.',
+		empty: 'Non hai ancora salvato nessuno. Crea un tema e salvalo qui.'
 	},
 	/** The Vedic (Jyotish) chart page at /vedic. */
 	vedic: {

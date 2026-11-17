@@ -431,7 +431,9 @@ const en = {
 		/** Signed in, the account's list couldn't be read: in My people, and on a save that was refused for it. */
 		listFailed: 'Couldn’t load your charts. Check the connection and reload.',
 		/** In My people, when Sign out didn't reach the server: still signed in. */
-		signOutFailed: 'Couldn’t sign out. Check the connection and try again.'
+		signOutFailed: 'Couldn’t sign out. Check the connection and try again.',
+		/** Signed in, with nobody saved yet: where the list would be in My people. */
+		empty: 'No one saved yet. Make a chart and save it here.'
 	},
 	/** The Vedic (Jyotish) chart page at /vedic. */
 	vedic: {

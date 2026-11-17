@@ -31,17 +31,18 @@
 	{:else}
 		<div class="word">{@render logo()}</div>
 	{/if}
-	<!-- Always "crowded": the slot is filled on every page with this header once the session is read, so the phone
+	<!-- data-account-slot: where focus goes when a sheet closes and what opened it was swapped (src/lib/ui/sheetFocus.ts).
+	     Always "crowded": the slot is filled on every page with this header once the session is read, so the phone
 	     rules that make room for it (the theme button as its icon alone) hold from the first paint, not after it. -->
 	<div class="right crowded">
 		<span class="tag">{msg.header.tagline}</span>
 		{#if slot === 'people'}
-			<button type="button" class="pill people" aria-haspopup="dialog" aria-label="{msg.people.title}: {people.list.length}" onclick={() => people.openSheet()}>
+			<button type="button" class="pill people" data-account-slot aria-haspopup="dialog" aria-label="{msg.people.title}: {people.list.length}" onclick={() => people.openSheet()}>
 				<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2" /><path d="M3.5 19c.6-3.4 2.8-5.3 5.5-5.3s4.9 1.9 5.5 5.3" /><circle cx="16.5" cy="9.5" r="2.6" /><path d="M15.2 14.1c2.6-.4 4.6 1.3 5.3 4.4" /></svg>
 				<span class="label" aria-hidden="true">{msg.people.header}</span><span class="n" aria-hidden="true">{people.list.length}</span>
 			</button>
 		{:else if slot === 'signin'}
-			<button type="button" class="pill signin" aria-haspopup="dialog" aria-label={msg.account.signIn} onclick={() => account.openSignIn('header')}>
+			<button type="button" class="pill signin" data-account-slot aria-haspopup="dialog" aria-label={msg.account.signIn} onclick={() => account.openSignIn('header')}>
 				<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.4" /><path d="M5.5 19.5c.7-3.6 3.3-5.8 6.5-5.8s5.8 2.2 6.5 5.8" /></svg>
 				<span class="label" aria-hidden="true">{msg.account.signIn}</span>
 			</button>

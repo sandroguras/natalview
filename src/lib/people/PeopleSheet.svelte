@@ -1,9 +1,10 @@
 <script lang="ts">
-	import { flushSync } from 'svelte';
+	import { flushSync, tick, untrack } from 'svelte';
 	import { fade, fly } from 'svelte/transition';
 	import { account } from '$lib/account/store.svelte';
 	import { i18n } from '$lib/i18n/locale.svelte';
 	import { lockScroll } from '$lib/ui/scrollLock';
+	import { mayFocusOnOpen, returnFocus } from '$lib/ui/sheetFocus';
 	import type { Person } from './people';
 	import PeopleList from './PeopleList.svelte';
 	import { people } from './store.svelte';
@@ -31,19 +32,29 @@
 	/** Sign out: on its way, or not confirmed by the server (still signed in, with the message). */
 	let signingOut = $state<'busy' | 'failed' | null>(null);
 	const isOpen = $derived(people.sheet.open);
-	// Opening: focus moves into the sheet once (not again on Edit / Done), the page behind stops scrolling, and on
-	// closing focus goes back to what opened it (the People button, or Edit by the chips).
+	/** Counts openings: a focus meant for one opening never lands in a later one. */
+	let openings = 0;
+	// Opening: focus moves into the sheet once (not again on Edit / Done, nor on anything else that changes while it
+	// is open, and never over a field the visitor is in), the page behind stops scrolling, and on closing focus goes
+	// back to what opened it (the People button, or Edit by the chips). When that is gone (signing out or deleting the
+	// account swapped the header's My people for Sign in), to the header's account button.
 	$effect(() => {
 		if (!isOpen) return;
-		const opener = document.activeElement as HTMLElement | null;
-		const release = lockScroll();
-		deleting = null;
-		signingOut = null;
-		closeBtn?.focus();
-		return () => {
-			release();
-			if (opener?.isConnected) opener.focus();
-		};
+		return untrack(() => {
+			const opener = document.activeElement as HTMLElement | null;
+			const opening = ++openings;
+			const release = lockScroll();
+			deleting = null;
+			signingOut = null;
+			// After this update: the close button is bound only once the sheet's own effects have run, after this one.
+			void tick().then(() => {
+				if (opening === openings && people.sheet.open && mayFocusOnOpen(sheetEl, document.activeElement)) closeBtn?.focus();
+			});
+			return () => {
+				release();
+				returnFocus(opener, sheetEl, document);
+			};
+		});
 	});
 	// With the keyboard open (Rename), the sheet sits on it and is only as tall as what's visible: fixed to the bottom
 	// of the screen, the keyboard would cover it.
@@ -155,7 +166,12 @@
 				</div>
 			{/if}
 			{#if people.listFailed}<p class="unread" role="alert">{a.listFailed}</p>{/if}
-			<PeopleList edit={people.sheet.edit} {signsOf} onopen={(p) => { people.closeSheet(); onopen(p); }} />
+			{#if account.status === 'in' && people.loaded && people.list.length === 0}
+				<!-- Signed in with nobody yet: a line where the list would be, between its rules. -->
+				<p class="empty">{a.empty}</p>
+			{:else}
+				<PeopleList edit={people.sheet.edit} {signsOf} onopen={(p) => { people.closeSheet(); onopen(p); }} />
+			{/if}
 			{#if !people.sheet.edit}
 				<button type="button" class="new" onclick={() => { people.closeSheet(); onnew(); }}>+ {m.newChart}</button>
 				{#if account.status === 'in'}
@@ -188,6 +204,7 @@
 	.x { background: none; border: 0; padding: 0 0.25rem; color: var(--dim); font: 300 1.75rem/1 var(--sans); }
 	.x:hover { color: var(--ink); transform: none; }
 	.body { overflow-y: auto; min-height: 0; }
+	.empty { margin: 0; padding: 1.25rem 0.25rem; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-size: 0.875rem; color: var(--dim); text-align: center; }
 	.new { width: 100%; margin-top: 0.875rem; padding: 0.75rem; background: none; border: 1px solid var(--line); color: var(--ink); }
 	.new:hover { border-color: var(--metal); }
 	/* Signed in: the address and Sign out on one line; a long address gives way, Sign out stays whole. */

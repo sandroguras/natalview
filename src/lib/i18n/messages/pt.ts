@@ -421,7 +421,8 @@ const pt: Messages = {
 		saveNeedsAccount: 'Entre para salvar mapas em Minhas pessoas.',
 		/** Signed in, the account's list couldn't be read: in My people, and on a save that was refused for it. */
 		listFailed: 'Não foi possível carregar seus mapas. Confira a conexão e recarregue a página.',
-		signOutFailed: 'Não foi possível sair. Confira a conexão e tente de novo.'
+		signOutFailed: 'Não foi possível sair. Confira a conexão e tente de novo.',
+		empty: 'Você ainda não salvou ninguém. Faça um mapa e salve aqui.'
 	},
 	/** The Vedic (Jyotish) chart page at /vedic. */
 	vedic: {

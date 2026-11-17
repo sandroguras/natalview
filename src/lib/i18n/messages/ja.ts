@@ -409,7 +409,8 @@ const ja: Messages = {
 		saveNeedsAccount: '保存した人にチャートを追加するには、ログインしてください。',
 		/** Signed in, the account's list couldn't be read: in My people, and on a save that was refused for it. */
 		listFailed: 'チャートを読み込めませんでした。接続を確認して、ページを再読み込みしてください。',
-		signOutFailed: 'ログアウトできませんでした。接続を確認して、もう一度お試しください。'
+		signOutFailed: 'ログアウトできませんでした。接続を確認して、もう一度お試しください。',
+		empty: 'まだ誰も保存されていません。チャートを作って、ここに保存してください。'
 	},
 	/** The Vedic (Jyotish) chart page at /vedic. */
 	vedic: {

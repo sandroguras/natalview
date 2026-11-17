@@ -127,7 +127,8 @@
 	.all { margin-top: 0.75rem; padding: 0.75rem; border: 1px solid var(--hard); border-radius: 0.25rem; font-size: 0.875rem; }
 	.two { display: flex; justify-content: flex-end; gap: 1.25rem; margin-top: 0.5rem; }
 	@media (pointer: coarse) {
-		.acts button, .two button { min-height: 2.75rem; }
+		/* 44 px both ways: "Forget" alone was 40 px wide. */
+		.acts button, .two button { min-height: 2.75rem; min-width: 2.75rem; }
 		.forget-all { min-height: 3rem; }
 	}
 </style>

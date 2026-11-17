@@ -427,7 +427,8 @@ const ru: Messages = {
 		saveNeedsAccount: 'Войди, чтобы сохранять карты в «Мои люди».',
 		/** Signed in, the account's list couldn't be read: in My people, and on a save that was refused for it. */
 		listFailed: 'Не удалось загрузить твои карты. Проверь соединение и перезагрузи страницу.',
-		signOutFailed: 'Не удалось выйти. Проверь соединение и попробуй ещё раз.'
+		signOutFailed: 'Не удалось выйти. Проверь соединение и попробуй ещё раз.',
+		empty: 'Здесь пока никого нет. Построй карту и сохрани её сюда.'
 	},
 	/** The Vedic (Jyotish) chart page at /vedic. */
 	vedic: {
