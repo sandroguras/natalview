@@ -59,9 +59,17 @@ export function getStripe(): StripeLike {
 	return memo;
 }
 
-/** The plan's settings. In local development without a key the price is a stand-in. */
-export function billingSettings(): { priceId: string; managed: boolean; webhookSecret: string | null } {
+/** The plan's settings for Checkout. In local development without a key the price is a stand-in. */
+export function billingSettings(): { priceId: string; managed: boolean } {
 	const priceId = env.STRIPE_PRICE_ID || (dev && !env.STRIPE_SECRET_KEY ? 'price_dev' : '');
 	if (!priceId) throw new BillingNotConfiguredError('STRIPE_PRICE_ID is not set');
-	return { priceId, managed: env.STRIPE_MANAGED_PAYMENTS !== '0', webhookSecret: env.STRIPE_WEBHOOK_SECRET || null };
+	return { priceId, managed: env.STRIPE_MANAGED_PAYMENTS !== '0' };
+}
+
+/**
+ * The webhook's signing secret, or null. Read on its own: the webhook needs no price id, and a missing one (which only
+ * stops new Checkouts) must not stop renewals and cancels from reaching the site.
+ */
+export function webhookSecret(): string | null {
+	return env.STRIPE_WEBHOOK_SECRET || null;
 }

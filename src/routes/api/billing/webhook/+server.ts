@@ -1,5 +1,5 @@
 import { getDb } from '$lib/server/db/db';
-import { billingSettings, getStripe } from '$lib/server/billing/stripe';
+import { getStripe, webhookSecret } from '$lib/server/billing/stripe';
 import { handleWebhook } from '$lib/server/billing/webhook';
 import { BillingNotConfiguredError, isNotConfigured } from '$lib/server/notConfigured';
 import { json } from '@sveltejs/kit';
@@ -10,7 +10,7 @@ export const prerender = false;
 
 export const POST: RequestHandler = async ({ request }) => {
 	try {
-		const secret = billingSettings().webhookSecret;
+		const secret = webhookSecret();
 		if (!secret) throw new BillingNotConfiguredError('STRIPE_WEBHOOK_SECRET is not set');
 		const raw = await request.text();
 		return await handleWebhook(raw, request.headers.get('stripe-signature'), { stripe: getStripe(), db: await getDb(), secret });
