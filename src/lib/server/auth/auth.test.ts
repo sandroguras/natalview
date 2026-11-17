@@ -217,6 +217,42 @@ describe('sign-in with an emailed code', () => {
 	});
 });
 
+describe('deleting the account', () => {
+	/** Signs in, then deletes the account through the session, with the given hook before it. */
+	async function deleteWith(beforeDeleteUser: (user: { id: string }) => Promise<void>) {
+		const fake = vi.fn<SendCode>(async () => {});
+		const db = await createTestDb();
+		const auth = betterAuth(
+			authOptions({ db, secret: SECRET, baseURL: 'http://localhost:5173', trustedOrigins: ['http://localhost:5173'], sendCode: fake, beforeDeleteUser })
+		);
+		await auth.api.sendVerificationOTP({ body: { email: EMAIL, type: 'sign-in' } });
+		const signIn = await auth.api.signInEmailOTP({ body: { email: EMAIL, otp: fake.mock.calls[0][1] }, returnHeaders: true });
+		const headers = new Headers({ cookie: signIn.headers.getSetCookie().map((c) => c.split(';')[0]).join('; ') });
+		const result = await auth.api.deleteUser({ headers, body: {} }).then(
+			() => 'deleted',
+			(e: { status?: string }) => e.status ?? 'error'
+		);
+		const users = await db.selectFrom('user' as never).selectAll().execute();
+		return { result, users, userId: signIn.response.user.id };
+	}
+
+	it('runs the hook with the user before the row goes, and deletes', async () => {
+		const seen = vi.fn(async (_user: { id: string }) => {});
+		const { result, users, userId } = await deleteWith(seen);
+		expect(result).toBe('deleted');
+		expect(seen).toHaveBeenCalledWith(expect.objectContaining({ id: userId }));
+		expect(users).toEqual([]);
+	});
+
+	it('a hook that throws stops the deletion: the user row stays, and the client sees a normal error', async () => {
+		const { result, users } = await deleteWith(async () => {
+			throw new Error('stripe is down');
+		});
+		expect(result).toBe('INTERNAL_SERVER_ERROR');
+		expect(users).toHaveLength(1);
+	});
+});
+
 describe('getAuth', () => {
 	it('outside dev without BETTER_AUTH_SECRET throws AuthNotConfiguredError', async () => {
 		const { getAuth, AuthNotConfiguredError } = await freshAuthModule();

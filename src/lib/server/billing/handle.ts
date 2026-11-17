@@ -1,0 +1,174 @@
+import type { Kysely } from 'kysely';
+import type Stripe from 'stripe';
+import { LOCALES, type Locale } from '$lib/i18n/locales';
+import type { Database } from '$lib/server/db/types';
+import { planOf } from './plan';
+import { returnUrl } from './returnUrl';
+import type { StripeLike } from './stripe';
+import { syncCustomer } from './sync';
+
+export type BillingAction = 'checkout' | 'portal' | 'sync' | 'status';
+
+export type BillingResponse = { status: number; body: unknown };
+
+/** What the visitor's plan is, for the page: `until` an ISO date. */
+export interface PlanAnswer {
+	active: boolean;
+	until: string | null;
+	renews: boolean;
+}
+
+export interface BillingDeps {
+	db: Kysely<Database>;
+	/** Getters, so an answer that needs no Stripe (the status) works without it being set up. They throw "not configured". */
+	stripe: () => StripeLike;
+	settings: () => { priceId: string; managed: boolean };
+	/** The site's trusted origins (the list Better Auth gets). */
+	origins: readonly string[];
+}
+
+export interface BillingInput {
+	user: { id: string; email: string | null } | null | undefined;
+	/** The origin of the request's own URL. */
+	origin: string;
+	/** The parsed JSON body (undefined when there is none or it isn't JSON). */
+	body: unknown;
+}
+
+/** Stripe's Checkout and portal language values for the site's languages; Stripe has none for Ukrainian. */
+const STRIPE_LOCALE: Record<Locale, Stripe.Checkout.SessionCreateParams.Locale & Stripe.BillingPortal.SessionCreateParams.Locale> = {
+	en: 'en', ru: 'ru', uk: 'auto', pl: 'pl', ro: 'ro', it: 'it', es: 'es', pt: 'pt', fr: 'fr', de: 'de', tr: 'tr', zh: 'zh', ja: 'ja'
+};
+
+const reply = (status: number, body: unknown): BillingResponse => ({ status, body });
+const BAD = reply(400, { error: 'bad_request' });
+
+/** The plan as the page reads it. */
+async function planAnswer(db: Kysely<Database>, userId: string): Promise<PlanAnswer> {
+	const plan = await planOf(db, userId);
+	return plan.active ? { active: true, until: plan.until.toISOString(), renews: plan.renews } : { active: false, until: null, renews: false };
+}
+
+/** A Stripe "no such customer" answer: the customer was deleted there (a data-deletion request, say). */
+function customerMissing(e: unknown): boolean {
+	const { code, param } = (e ?? {}) as { code?: unknown; param?: unknown };
+	return code === 'resource_missing' && (param === undefined || param === 'customer');
+}
+
+/** A new Stripe customer for the user, tied by user id. */
+async function newCustomer(stripe: StripeLike, user: { id: string; email: string | null }): Promise<string> {
+	const params: Stripe.CustomerCreateParams = { metadata: { user_id: user.id } };
+	if (user.email) params.email = user.email;
+	return (await stripe.customers.create(params)).id;
+}
+
+/** The user's stored customer, made first if there is none. Two first purchases at once end up with one customer. */
+async function customerOf(stripe: StripeLike, db: Kysely<Database>, user: { id: string; email: string | null }): Promise<string> {
+	const stored = await db.selectFrom('billing').select('customer_id').where('user_id', '=', user.id).executeTakeFirst();
+	if (stored) return stored.customer_id;
+	const created = await newCustomer(stripe, user);
+	await db.insertInto('billing').values({ user_id: user.id, customer_id: created, status: 'none' }).onConflict((oc) => oc.column('user_id').doNothing()).execute();
+	const winner = await db.selectFrom('billing').select('customer_id').where('user_id', '=', user.id).executeTakeFirstOrThrow();
+	if (winner.customer_id !== created) await stripe.customers.del(created).catch(() => {});
+	return winner.customer_id;
+}
+
+/** Replaces a deleted customer: the new one, with the old plan forgotten (it went with the old customer). */
+async function replaceCustomer(stripe: StripeLike, db: Kysely<Database>, user: { id: string; email: string | null }): Promise<string> {
+	const created = await newCustomer(stripe, user);
+	await db
+		.updateTable('billing')
+		.set({ customer_id: created, subscription_id: null, status: 'none', period_end: null, cancel_at_period_end: false, updated_at: new Date() })
+		.where('user_id', '=', user.id)
+		.execute();
+	return created;
+}
+
+/** The request body's returnTo and locale, or null when either is not acceptable. */
+function target(body: unknown): { returnTo: unknown; locale: Locale } | null {
+	const { returnTo, locale } = (typeof body === 'object' && body !== null ? body : {}) as { returnTo?: unknown; locale?: unknown };
+	return typeof locale === 'string' && (LOCALES as readonly string[]).includes(locale) ? { returnTo, locale: locale as Locale } : null;
+}
+
+async function checkout(input: BillingInput & { user: { id: string; email: string | null } }, deps: BillingDeps): Promise<BillingResponse> {
+	const { user, origin } = input;
+	const to = target(input.body);
+	const success = to && returnUrl(origin, to.returnTo, { checkout: 'done' });
+	const cancel = to && returnUrl(origin, to.returnTo, { checkout: 'cancel' });
+	if (!to || !success || !cancel) return BAD;
+	if ((await planOf(deps.db, user.id)).active) return reply(409, { error: 'has_plan' });
+
+	const stripe = deps.stripe();
+	const { priceId, managed } = deps.settings();
+	const params = (customer: string): Stripe.Checkout.SessionCreateParams => ({
+		mode: 'subscription',
+		customer,
+		line_items: [{ price: priceId, quantity: 1 }],
+		...(managed ? { managed_payments: { enabled: true } } : { automatic_tax: { enabled: true } }),
+		client_reference_id: user.id,
+		metadata: { user_id: user.id },
+		subscription_data: { metadata: { user_id: user.id } },
+		success_url: success,
+		cancel_url: cancel,
+		locale: STRIPE_LOCALE[to.locale]
+	});
+
+	const customer = await customerOf(stripe, deps.db, user);
+	let session;
+	try {
+		session = await stripe.checkout.sessions.create(params(customer));
+	} catch (e) {
+		if (!customerMissing(e)) throw e;
+		session = await stripe.checkout.sessions.create(params(await replaceCustomer(stripe, deps.db, user)));
+	}
+	return session.url ? reply(200, { url: session.url }) : reply(503, { error: 'unavailable' });
+}
+
+async function portal(input: BillingInput & { user: { id: string; email: string | null } }, deps: BillingDeps): Promise<BillingResponse> {
+	const to = target(input.body);
+	const back = to && returnUrl(input.origin, to.returnTo, { portal: 'back' });
+	if (!to || !back) return BAD;
+	const stored = await deps.db.selectFrom('billing').select('customer_id').where('user_id', '=', input.user.id).executeTakeFirst();
+	if (!stored) return reply(404, { error: 'no_customer' });
+	const session = await deps.stripe().billingPortal.sessions.create({ customer: stored.customer_id, return_url: back, locale: STRIPE_LOCALE[to.locale] });
+	return reply(200, { url: session.url });
+}
+
+/**
+ * The billing routes without SvelteKit. The request's origin must be one of the site's own, because the addresses
+ * Stripe sends the visitor back to are built from it.
+ */
+export async function handleBilling(action: BillingAction, input: BillingInput, deps: BillingDeps): Promise<BillingResponse> {
+	const { user } = input;
+	if (!user) return reply(401, { error: 'sign_in' });
+	if ((action === 'checkout' || action === 'portal') && !deps.origins.includes(input.origin)) return BAD;
+	const signedIn = { ...input, user };
+	if (action === 'checkout') return checkout(signedIn, deps);
+	if (action === 'portal') return portal(signedIn, deps);
+	if (action === 'sync') {
+		const stored = await deps.db.selectFrom('billing').select('customer_id').where('user_id', '=', user.id).executeTakeFirst();
+		if (stored) await syncCustomer(deps.stripe(), deps.db, stored.customer_id);
+	}
+	return reply(200, await planAnswer(deps.db, user.id));
+}
+
+/**
+ * Ends a user's billing before their account goes: cancels every subscription of their customer that is still
+ * running (a failed cancel throws, so the deletion stops), then deletes the customer, which only logs on failure.
+ * No row, nothing to do. `stripe` may be a getter, so a user who never paid needs Stripe set up for nothing.
+ */
+export async function cancelBilling(stripe: StripeLike | (() => StripeLike), db: Kysely<Database>, userId: string): Promise<void> {
+	const stored = await db.selectFrom('billing').select('customer_id').where('user_id', '=', userId).executeTakeFirst();
+	if (!stored) return;
+	const client = typeof stripe === 'function' ? stripe() : stripe;
+	const { data } = await client.subscriptions.list({ customer: stored.customer_id, status: 'all', limit: 100 });
+	for (const sub of data) {
+		if (sub.status !== 'canceled' && sub.status !== 'incomplete_expired') await client.subscriptions.cancel(sub.id);
+	}
+	try {
+		await client.customers.del(stored.customer_id);
+	} catch (e) {
+		// The kind of failure only: no ids, no message.
+		console.error('stripe customer delete', (e as { code?: string }).code ?? (e as Error).name);
+	}
+}

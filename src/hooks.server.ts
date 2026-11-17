@@ -6,8 +6,11 @@ import { isNotConfigured } from '$lib/server/notConfigured';
 import { json, type Handle, type RequestEvent } from '@sveltejs/kit';
 import { sequence } from '@sveltejs/kit/hooks';
 
+/** The routes besides /api/people that read locals.user. /api/billing/webhook is Stripe's own call and is not one. */
+const ACCOUNT_ROUTES = new Set(['/api/billing/checkout', '/api/billing/portal', '/api/billing/sync', '/api/billing/status', '/api/reading']);
+
 /**
- * The requests that use the account; everything else (the pages, /api/reading, the bot's /api/chart*, and
+ * The requests that use the account; everything else (the pages, the bot's /api/chart*, and
  * /api/account/options, which reads settings only) never loads it.
  * /api/auth/* has no SvelteKit route (the hook answers it), so it is matched on the path as sent, which is what Better
  * Auth's router matches too. The routes that read locals.user are matched on SvelteKit's route instead, which is
@@ -16,7 +19,10 @@ import { sequence } from '@sveltejs/kit/hooks';
 function usesAccount(event: RequestEvent): boolean {
 	// Widened: the generated type lists only the routes that exist now.
 	const route: string | null = event.route.id;
-	return event.url.pathname.startsWith('/api/auth/') || (route !== null && (route === '/api/people' || route.startsWith('/api/people/')));
+	return (
+		event.url.pathname.startsWith('/api/auth/') ||
+		(route !== null && (route === '/api/people' || route.startsWith('/api/people/') || ACCOUNT_ROUTES.has(route)))
+	);
 }
 
 /** Better Auth mails the code in the background and answers success even when sending fails, so mail is checked first. */
@@ -40,6 +46,14 @@ const account: Handle = async ({ event, resolve }) => {
 	// the database: a visitor who never signs in costs no database work.
 	if (path === GET_SESSION && event.request.method === 'GET' && !SESSION_COOKIE.test(event.request.headers.get('cookie') ?? '')) {
 		return json(null, { headers: { 'cache-control': 'private, no-store' } });
+	}
+	// The same for every other route that only reads who is signed in.
+	const hasCookie = SESSION_COOKIE.test(event.request.headers.get('cookie') ?? '');
+	if (!path.startsWith('/api/auth/') && !hasCookie) {
+		event.locals.user = null;
+		const response = await resolve(event);
+		if (!response.headers.has('cache-control')) response.headers.set('cache-control', 'private, no-store');
+		return response;
 	}
 	try {
 		if (path === SEND_CODE) assertMailConfigured();
