@@ -70,4 +70,18 @@ describe('syncCustomer', () => {
 		await expect(syncCustomer(stripe, db, 'cus_other')).resolves.toBeUndefined();
 		expect((await row()).status).toBe('none');
 	});
+	it('writes none, with the subscription and period end cleared, when the customer is gone at Stripe', async () => {
+		await syncCustomer(fake([sub()]).stripe, db, 'cus_1');
+		const list = vi.fn(async () => {
+			throw Object.assign(new Error('No such customer'), { code: 'resource_missing', param: 'customer' });
+		});
+		await syncCustomer({ subscriptions: { list } } as unknown as StripeLike, db, 'cus_1');
+		expect(await row()).toMatchObject({ subscription_id: null, status: 'none', period_end: null, cancel_at_period_end: false });
+	});
+	it('still throws for another Stripe error', async () => {
+		const list = vi.fn(async () => {
+			throw Object.assign(new Error('down'), { code: 'api_error' });
+		});
+		await expect(syncCustomer({ subscriptions: { list } } as unknown as StripeLike, db, 'cus_1')).rejects.toThrow('down');
+	});
 });

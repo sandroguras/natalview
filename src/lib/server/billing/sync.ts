@@ -1,5 +1,6 @@
 import type { Kysely } from 'kysely';
 import type { Database } from '$lib/server/db/types';
+import { customerMissing } from './errors';
 import { ENTITLED } from './plan';
 import type { StripeLike, SubscriptionLike } from './stripe';
 
@@ -14,7 +15,14 @@ const periodEnd = (s: SubscriptionLike) => Math.max(0, ...s.items.data.map((i) =
 export async function syncCustomer(stripe: StripeLike, db: Kysely<Database>, customerId: string): Promise<void> {
 	const row = await db.selectFrom('billing').select('user_id').where('customer_id', '=', customerId).executeTakeFirst();
 	if (!row) return;
-	const { data } = await stripe.subscriptions.list({ customer: customerId, status: 'all', limit: 10 });
+	let data: SubscriptionLike[];
+	try {
+		({ data } = await stripe.subscriptions.list({ customer: customerId, status: 'all', limit: 10 }));
+	} catch (e) {
+		// The customer was deleted at Stripe: nothing is live. Anything else is for the caller (the webhook retries).
+		if (!customerMissing(e)) throw e;
+		data = [];
+	}
 	const entitled = data.filter((s) => ENTITLED.includes(s.status)).sort((a, b) => periodEnd(b) - periodEnd(a));
 	const chosen = entitled[0] ?? [...data].sort((a, b) => b.created - a.created)[0];
 	const values = chosen

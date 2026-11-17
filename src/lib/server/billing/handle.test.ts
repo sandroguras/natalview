@@ -83,7 +83,7 @@ describe('checkout', () => {
 			cancel_url: 'https://natalview.com/ru/?x=1&checkout=cancel',
 			locale: 'ru'
 		});
-		for (const forbidden of ['automatic_tax', 'tax_id_collection', 'payment_method_types', 'payment_method_configuration', 'adaptive_pricing', 'customer_update', 'invoice_creation']) {
+		for (const forbidden of ['automatic_tax', 'tax_id_collection', 'payment_method_types', 'payment_method_configuration', 'adaptive_pricing', 'customer_update', 'invoice_creation', 'customer_update']) {
 			expect(params).not.toHaveProperty(forbidden);
 		}
 		expect(params.subscription_data).not.toHaveProperty('invoice_settings');
@@ -95,6 +95,7 @@ describe('checkout', () => {
 		await checkout();
 		const params = stripe.checkout.sessions.create.mock.calls[0][0];
 		expect(params.automatic_tax).toEqual({ enabled: true });
+		expect(params.customer_update).toEqual({ address: 'auto' });
 		expect(params).not.toHaveProperty('managed_payments');
 	});
 
@@ -160,6 +161,11 @@ describe('portal', () => {
 		expect(await portal()).toEqual({ status: 200, body: { url: 'https://billing.stripe.com/p/1' } });
 		expect(stripe.billingPortal.sessions.create).toHaveBeenCalledWith({ customer: 'cus_9', return_url: 'https://natalview.com/vedic/?portal=back', locale: 'de' });
 	});
+	it('answers 404 no_customer when Stripe says the customer is gone', async () => {
+		await db.insertInto('billing').values({ user_id: 'u1', customer_id: 'cus_9' }).execute();
+		stripe.billingPortal.sessions.create.mockRejectedValueOnce(Object.assign(new Error('No such customer'), { code: 'resource_missing', param: 'customer' }));
+		expect(await portal()).toEqual({ status: 404, body: { error: 'no_customer' } });
+	});
 	it('answers 400 for a bad returnTo', async () => {
 		await db.insertInto('billing').values({ user_id: 'u1', customer_id: 'cus_9' }).execute();
 		expect(await handleBilling('portal', { user: USER, origin: ORIGIN, body: { returnTo: '//x', locale: 'de' } }, deps())).toEqual({ status: 400, body: { error: 'bad_request' } });
@@ -206,6 +212,12 @@ describe('cancelBilling', () => {
 		await cancelBilling(stripe as unknown as StripeLike, db, 'u1');
 		expect(stripe.subscriptions.cancel.mock.calls.map((c) => c[0])).toEqual(['s1', 's4']);
 		expect(stripe.customers.del).toHaveBeenCalledWith('cus_5');
+	});
+	it('goes on when the customer is already gone at Stripe', async () => {
+		await db.insertInto('billing').values({ user_id: 'u1', customer_id: 'cus_5' }).execute();
+		stripe.subscriptions.list.mockRejectedValue(Object.assign(new Error('No such customer'), { code: 'resource_missing', param: 'customer' }));
+		await expect(cancelBilling(stripe as unknown as StripeLike, db, 'u1')).resolves.toBeUndefined();
+		expect(stripe.subscriptions.cancel).not.toHaveBeenCalled();
 	});
 	it('throws when a cancel fails, and keeps the customer', async () => {
 		await db.insertInto('billing').values({ user_id: 'u1', customer_id: 'cus_5' }).execute();

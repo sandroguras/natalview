@@ -2,9 +2,10 @@ import type { Kysely } from 'kysely';
 import type Stripe from 'stripe';
 import { LOCALES, type Locale } from '$lib/i18n/locales';
 import type { Database } from '$lib/server/db/types';
+import { customerMissing } from './errors';
 import { planOf } from './plan';
 import { returnUrl } from './returnUrl';
-import type { StripeLike } from './stripe';
+import type { StripeLike, SubscriptionLike } from './stripe';
 import { syncCustomer } from './sync';
 
 export type BillingAction = 'checkout' | 'portal' | 'sync' | 'status';
@@ -47,12 +48,6 @@ const BAD = reply(400, { error: 'bad_request' });
 async function planAnswer(db: Kysely<Database>, userId: string): Promise<PlanAnswer> {
 	const plan = await planOf(db, userId);
 	return plan.active ? { active: true, until: plan.until.toISOString(), renews: plan.renews } : { active: false, until: null, renews: false };
-}
-
-/** A Stripe "no such customer" answer: the customer was deleted there (a data-deletion request, say). */
-function customerMissing(e: unknown): boolean {
-	const { code, param } = (e ?? {}) as { code?: unknown; param?: unknown };
-	return code === 'resource_missing' && (param === undefined || param === 'customer');
 }
 
 /** A new Stripe customer for the user, tied by user id. */
@@ -104,7 +99,7 @@ async function checkout(input: BillingInput & { user: { id: string; email: strin
 		mode: 'subscription',
 		customer,
 		line_items: [{ price: priceId, quantity: 1 }],
-		...(managed ? { managed_payments: { enabled: true } } : { automatic_tax: { enabled: true } }),
+		...(managed ? { managed_payments: { enabled: true } } : { automatic_tax: { enabled: true }, customer_update: { address: 'auto' } }),
 		client_reference_id: user.id,
 		metadata: { user_id: user.id },
 		subscription_data: { metadata: { user_id: user.id } },
@@ -130,8 +125,14 @@ async function portal(input: BillingInput & { user: { id: string; email: string 
 	if (!to || !back) return BAD;
 	const stored = await deps.db.selectFrom('billing').select('customer_id').where('user_id', '=', input.user.id).executeTakeFirst();
 	if (!stored) return reply(404, { error: 'no_customer' });
-	const session = await deps.stripe().billingPortal.sessions.create({ customer: stored.customer_id, return_url: back, locale: STRIPE_LOCALE[to.locale] });
-	return reply(200, { url: session.url });
+	try {
+		const session = await deps.stripe().billingPortal.sessions.create({ customer: stored.customer_id, return_url: back, locale: STRIPE_LOCALE[to.locale] });
+		return reply(200, { url: session.url });
+	} catch (e) {
+		// The customer was deleted at Stripe: there is nothing to manage.
+		if (customerMissing(e)) return reply(404, { error: 'no_customer' });
+		throw e;
+	}
 }
 
 /**
@@ -161,7 +162,14 @@ export async function cancelBilling(stripe: StripeLike | (() => StripeLike), db:
 	const stored = await db.selectFrom('billing').select('customer_id').where('user_id', '=', userId).executeTakeFirst();
 	if (!stored) return;
 	const client = typeof stripe === 'function' ? stripe() : stripe;
-	const { data } = await client.subscriptions.list({ customer: stored.customer_id, status: 'all', limit: 100 });
+	let data: SubscriptionLike[];
+	try {
+		({ data } = await client.subscriptions.list({ customer: stored.customer_id, status: 'all', limit: 100 }));
+	} catch (e) {
+		// The customer is already gone at Stripe: nothing is running, the account may go.
+		if (customerMissing(e)) return;
+		throw e;
+	}
 	for (const sub of data) {
 		if (sub.status !== 'canceled' && sub.status !== 'incomplete_expired') await client.subscriptions.cancel(sub.id);
 	}

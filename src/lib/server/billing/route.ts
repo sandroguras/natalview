@@ -38,7 +38,11 @@ export async function billingRoute(action: BillingAction, event: RequestEvent): 
 		);
 		return reply(out, status);
 	} catch (e) {
-		if (isNotConfigured(e)) return reply({ error: 'unavailable' }, 503);
-		throw e;
+		if (!isNotConfigured(e)) {
+			// The kind of failure only: Stripe's messages name customers and objects.
+			const { code, statusCode } = e as { code?: unknown; statusCode?: unknown };
+			console.error('billing route', action, (e as Error)?.name, code, statusCode);
+		}
+		return reply({ error: 'unavailable' }, 503);
 	}
 }
