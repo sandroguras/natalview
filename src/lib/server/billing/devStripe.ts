@@ -8,6 +8,8 @@ const DAY = 86400;
  */
 export function createDevStripe(): StripeLike {
 	let n = 0;
+	// Ids of their own per instance (per dev server run): the database outlives a restart, and customer ids are unique.
+	const run = `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
 	const subs: (SubscriptionLike & { customer: string })[] = [];
 	const live = (customer: string) => subs.find((s) => s.customer === customer && s.status === 'active');
 	const end = (s: SubscriptionLike) => {
@@ -17,7 +19,7 @@ export function createDevStripe(): StripeLike {
 	return {
 		customers: {
 			async create() {
-				return { id: `cus_dev_${++n}` };
+				return { id: `cus_dev_${run}_${++n}` };
 			},
 			async del(id) {
 				for (const s of subs) if (s.customer === id) end(s);
@@ -31,7 +33,7 @@ export function createDevStripe(): StripeLike {
 					if (!customer) throw new Error('devStripe: checkout needs a customer');
 					const now = Math.floor(Date.now() / 1000);
 					subs.push({
-						id: `sub_dev_${++n}`,
+						id: `sub_dev_${run}_${++n}`,
 						customer,
 						status: 'active',
 						created: now,
@@ -39,7 +41,7 @@ export function createDevStripe(): StripeLike {
 						cancel_at: null,
 						items: { data: [{ current_period_end: now + 30 * DAY }] }
 					});
-					return { id: `cs_dev_${++n}`, url: params.success_url ?? null };
+					return { id: `cs_dev_${run}_${++n}`, url: params.success_url ?? null };
 				}
 			}
 		},

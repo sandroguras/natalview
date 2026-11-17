@@ -40,6 +40,17 @@ describe('devStripe', () => {
 		await s.customers.del(id);
 		expect((await first(s, id)).status).toBe('canceled');
 	});
+	// A dev server restart keeps the PGlite database: a new process must not hand out a customer id stored already.
+	it('gives each instance its own ids', async () => {
+		const a = createDevStripe();
+		const b = createDevStripe();
+		const [ca, cb] = [(await a.customers.create({})).id, (await b.customers.create({})).id];
+		expect(ca).toMatch(/^cus_dev_\w+_1$/);
+		expect(ca).not.toBe(cb);
+		await checkout(a, ca);
+		await checkout(b, cb);
+		expect((await first(a, ca)).id).not.toBe((await first(b, cb)).id);
+	});
 	it('has no webhooks', async () => {
 		await expect(createDevStripe().webhooks.constructEventAsync('{}', 'h', 's')).rejects.toThrow();
 	});
