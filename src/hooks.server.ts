@@ -62,7 +62,10 @@ const account: Handle = async ({ event, resolve }) => {
 		if (isNotConfigured(e)) return unavailable();
 		throw e;
 	}
-	return resolve(event);
+	const response = await resolve(event);
+	// One user's own answer, SvelteKit's own 405 for another method included: never kept by a cache on the way.
+	if (!response.headers.has('cache-control')) response.headers.set('cache-control', 'private, no-store');
+	return response;
 };
 
 /** Runs while pages are prerendered: fills the page shell for the page's language (see pageHtml). */

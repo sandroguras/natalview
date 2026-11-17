@@ -295,6 +295,14 @@ describe('handle with a database', () => {
 		});
 	}
 
+	it('a /api/people answer the route made without a cache-control (SvelteKit\'s 405) gets private, no-store', async () => {
+		const run = await loadHandle();
+		const resolve = vi.fn(async () => new Response('Method not allowed', { status: 405 }));
+		const response = await run(fakeEvent('/api/people', { method: 'POST', body: '{}' }), resolve);
+		expect(response.status).toBe(405);
+		expect(response.headers.get('cache-control')).toBe('private, no-store');
+	});
+
 	it('a switched-off code flow answers 404 through the hook', async () => {
 		const run = await loadHandle();
 		const response = await run(fakeEvent('/api/auth/email-otp/request-password-reset', post({ email: EMAIL })), page());
