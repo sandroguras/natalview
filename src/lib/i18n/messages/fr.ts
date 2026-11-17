@@ -40,13 +40,13 @@ const first = (date: string) => date.replace(/^1(?=\s)/, '1er');
 const fr: Messages = {
 	head: {
 		title: 'NatalView : votre thème astral exact, gratuit et pensé pour l’IA',
-		description: 'Votre thème astral exact, gratuit et sans inscription. Connectez-vous pour une lecture, ou pour le télécharger pour votre propre IA.'
+		description: 'Votre thème astral exact, gratuit et sans inscription. Connectez-vous pour une lecture, ou pour télécharger le thème pour votre propre IA.'
 	},
 	hero: {
 		titleBefore: 'Le ciel,',
 		titleAccent: 'à l’instant',
 		titleAfter: 'de votre arrivée.',
-		lede: 'Votre thème exact, gratuit. Connectez-vous pour une lecture ici même, ou pour le texte pour votre propre IA.',
+		lede: 'Votre thème exact, gratuit. Connectez-vous pour une lecture ici même, ou obtenez le texte pour votre propre IA.',
 		pairTitleBefore: 'Deux ciels,',
 		pairTitleAccent: 'côte à côte.',
 		pairLede: 'Vous et une personne qui vous est chère : découvrez où vos thèmes se rejoignent.'

@@ -26,7 +26,7 @@ const pt: Messages = {
 		titleBefore: 'O céu,',
 		titleAccent: 'no instante',
 		titleAfter: 'em que você chegou.',
-		lede: 'Seu mapa exato, grátis. Entre na conta para uma leitura aqui mesmo ou para o texto para a sua própria IA.',
+		lede: 'Seu mapa exato, grátis. Entre na conta para uma leitura aqui mesmo ou pegue o texto para a sua própria IA.',
 		pairTitleBefore: 'Dois céus,',
 		pairTitleAccent: 'lado a lado.',
 		pairLede: 'Você e alguém de quem gosta: veja onde os dois mapas se encontram.'

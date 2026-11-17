@@ -20,13 +20,13 @@ export const sameAsEnglish: string[] = [
 const es: Messages = {
 	head: {
 		title: 'NatalView: tu carta natal exacta, gratis y hecha para la IA',
-		description: 'Tu carta natal exacta, gratis y sin registro. Inicia sesión para una lectura o para descargarla para tu propia IA.'
+		description: 'Tu carta natal exacta, gratis y sin registro. Inicia sesión para una lectura o para descargar la carta para tu propia IA.'
 	},
 	hero: {
 		titleBefore: 'El cielo,',
 		titleAccent: 'el momento',
 		titleAfter: 'en que llegaste.',
-		lede: 'Tu carta exacta, gratis. Inicia sesión para una lectura aquí mismo o para el texto para tu propia IA.',
+		lede: 'Tu carta exacta, gratis. Inicia sesión para una lectura aquí mismo o consigue el texto para tu propia IA.',
 		pairTitleBefore: 'Dos cielos,',
 		pairTitleAccent: 'uno junto al otro.',
 		pairLede: 'Tú y alguien que te importa: mira dónde se encuentran las dos cartas.'

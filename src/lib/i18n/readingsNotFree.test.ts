@@ -24,6 +24,22 @@ describe('copy about what is free', () => {
 		expect(m.reading.tipLead).not.toMatch(/free/i);
 		expect(m.faq.natal[0].a).toMatch(/free account/i);
 	});
+	// "…or text for your own AI" had no verb, and "…or to download it" no "it" to point at: each now says what it does.
+	it('the hero line gets the text with a verb, and the description says what is downloaded', async () => {
+		const want = {
+			en: ['or get the text for your own AI', 'or to download the chart for your own AI'],
+			es: ['o consigue el texto para tu propia IA', 'o para descargar la carta para tu propia IA'],
+			fr: ['ou obtenez le texte pour votre propre IA', 'ou pour télécharger le thème pour votre propre IA'],
+			it: ['o ottieni il testo per la tua IA', 'o per scaricare il tema per la tua IA'],
+			pt: ['ou pegue o texto para a sua própria IA', 'ou para baixar o mapa para a sua própria IA'],
+			ro: ['sau ia textul pentru asistentul tău AI', 'sau pentru a descărca harta pentru asistentul tău AI']
+		} as const;
+		for (const [lang, [lede, description]] of Object.entries(want)) {
+			const m = await loadMessages(lang as keyof typeof want);
+			expect(m.hero.lede, lang).toContain(lede);
+			expect(m.head.description, lang).toContain(description);
+		}
+	});
 	for (const lang of SITE_PRIVACY_LOCALES) {
 		it(`${lang}: the privacy page covers billing`, () => {
 			const text = JSON.stringify(SITE_PRIVACY[lang]);

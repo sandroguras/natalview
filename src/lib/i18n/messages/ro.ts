@@ -20,13 +20,13 @@ const CONJUNCTIONS: Record<string, string> = { one: 'conjuncție', few: 'conjunc
 const ro: Messages = {
 	head: {
 		title: 'NatalView: harta ta natală exactă, gratuită și gata pentru AI',
-		description: 'Harta ta natală exactă, gratuit și fără cont. Conectează-te pentru o interpretare sau pentru a o descărca pentru asistentul tău AI.'
+		description: 'Harta ta natală exactă, gratuit și fără cont. Conectează-te pentru o interpretare sau pentru a descărca harta pentru asistentul tău AI.'
 	},
 	hero: {
 		titleBefore: 'Cerul',
 		titleAccent: 'în clipa',
 		titleAfter: 'în care ai venit pe lume.',
-		lede: 'Harta ta exactă, gratuit. Conectează-te pentru o interpretare chiar aici sau pentru textul pentru asistentul tău AI.',
+		lede: 'Harta ta exactă, gratuit. Conectează-te pentru o interpretare chiar aici sau ia textul pentru asistentul tău AI.',
 		pairTitleBefore: 'Două ceruri,',
 		pairTitleAccent: 'alături.',
 		pairLede: 'Tu și cineva la care ții: vezi unde se întâlnesc hărțile voastre.'

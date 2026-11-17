@@ -10,14 +10,14 @@ const ordinal = (n: number) => {
 const en = {
 	head: {
 		title: 'NatalView: your exact birth chart, free and made for AI',
-		description: 'Your exact natal chart, free and without signup. Sign in for a reading, or to download it for your own AI.'
+		description: 'Your exact natal chart, free and without signup. Sign in for a reading, or to download the chart for your own AI.'
 	},
 	hero: {
 		/** The heading is three parts: before, the highlighted phrase, after. */
 		titleBefore: 'The sky,',
 		titleAccent: 'the moment',
 		titleAfter: 'you arrived.',
-		lede: 'Your exact chart, free. Sign in for a reading right here, or text for your own AI.',
+		lede: 'Your exact chart, free. Sign in for a reading right here, or get the text for your own AI.',
 		/** The Compatibility tab's heading: the first line, then the highlighted phrase under it. */
 		pairTitleBefore: 'Two skies,',
 		pairTitleAccent: 'side by side.',

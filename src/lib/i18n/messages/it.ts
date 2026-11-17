@@ -23,13 +23,13 @@ const del = (day: string) => (/^(1|8|11)(?!\d)/.test(day) ? 'dell’' : 'del ');
 const it: Messages = {
 	head: {
 		title: 'NatalView: il tuo tema natale esatto, gratis e pensato per l’IA',
-		description: 'Il tuo tema natale esatto, gratis e senza registrazione. Accedi per una lettura o per scaricarlo per la tua IA.'
+		description: 'Il tuo tema natale esatto, gratis e senza registrazione. Accedi per una lettura o per scaricare il tema per la tua IA.'
 	},
 	hero: {
 		titleBefore: 'Il cielo',
 		titleAccent: 'nell’istante',
 		titleAfter: 'del tuo arrivo.',
-		lede: 'Il tuo tema esatto, gratis. Accedi per una lettura proprio qui, o per il testo per la tua IA.',
+		lede: 'Il tuo tema esatto, gratis. Accedi per una lettura proprio qui, o ottieni il testo per la tua IA.',
 		pairTitleBefore: 'Due cieli,',
 		pairTitleAccent: 'fianco a fianco.',
 		pairLede: 'Tu e una persona a cui tieni: scopri dove si incontrano i vostri temi.'
