@@ -66,6 +66,6 @@
 	@media (pointer: coarse) {
 		.solid { min-height: 3rem; }
 		/* A 44px target that does not stretch the lines: the hit area is a pseudo-element around the link. */
-		.fine a::after { content: ''; position: absolute; inset: -0.875rem -0.5rem; }
+		.fine a::after { content: ''; position: absolute; inset: -1rem -0.5rem; }
 	}
 </style>
