@@ -303,6 +303,29 @@ describe('handleReading: the account gate', () => {
 		expect(empty.backs()).toBe(1);
 	});
 
+	// Going away before the first words is the visitor's own doing: the reading was asked for, so it counts.
+	it('keeps the count when the visitor goes away before the first words', async () => {
+		vi.spyOn(console, 'error').mockImplementation(() => {});
+		const away = new AbortController();
+		const stream = async function* (_p: Prompt, signal: AbortSignal) {
+			away.abort();
+			if (signal.aborted) throw Object.assign(new Error('aborted'), { name: 'AbortError' });
+			yield text;
+		};
+		const thrown = usage();
+		const r = await handleReading(body, { ...deps(stream, false, FREE, thrown), signal: away.signal });
+		expect(r.status).toBe(503);
+		expect(thrown.backs()).toBe(0);
+		// The same when the stream just ends because the visitor went away.
+		const away2 = new AbortController();
+		const ends = async function* () {
+			away2.abort();
+		};
+		const ended = usage();
+		await handleReading(body, { ...deps(ends, false, FREE, ended), signal: away2.signal });
+		expect(ended.backs()).toBe(0);
+	});
+
 	it('keeps the count when the stream fails mid-way', async () => {
 		vi.spyOn(console, 'error').mockImplementation(() => {});
 		const u = usage();

@@ -68,17 +68,20 @@ export async function handleReading(raw: string, deps: ReadingDeps): Promise<Res
 				: undefined;
 	const prompt = req.mode === 'vedic' ? buildVedicPrompt(req) : req.mode === 'sky' ? buildSkyPrompt(req) : buildPrompt(req, names, { short: !plan });
 	const chunks = deps.stream(prompt, gone)[Symbol.asyncIterator]();
-	// Wait for the first words before answering 200: a refused key, a spent credit or an outage is a plain 503.
+	// Wait for the first words before answering 200: a refused key, a spent credit or an outage is a plain 503, and the
+	// count goes back. Not when the visitor went away meanwhile: that reading was asked for, and its stop is theirs.
 	let first: IteratorResult<string>;
 	try {
 		first = await chunks.next();
 	} catch (err) {
-		logFailure('before the first words', err);
-		await deps.usage.giveBack();
+		if (!gone.aborted) {
+			logFailure('before the first words', err);
+			await deps.usage.giveBack();
+		}
 		return json(503, 'unavailable');
 	}
 	if (first.done) {
-		await deps.usage.giveBack();
+		if (!gone.aborted) await deps.usage.giveBack();
 		return json(503, 'unavailable');
 	}
 
