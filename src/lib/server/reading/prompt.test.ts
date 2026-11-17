@@ -8,7 +8,7 @@ import { pairFixture } from '$lib/astro/__fixtures__/pair';
 import { FIX_DATE, FIX_META } from '$lib/i18n/__fixtures__/inputs';
 import { LOCALES } from '$lib/i18n/locales';
 import { pairRequest, singleRequest } from '$lib/reading/payload';
-import { ADDRESS, buildPrompt, GENDER_NOTES, LANGUAGE_NAMES, pairNames, personName } from './prompt';
+import { ADDRESS, buildPrompt, RULE_LENGTH, RULE_LENGTH_SHORT, GENDER_NOTES, LANGUAGE_NAMES, pairNames, personName } from './prompt';
 import en from '$lib/i18n/messages/en';
 import ru from '$lib/i18n/messages/ru';
 import { pairLabels } from '$lib/content/pair';
@@ -74,6 +74,28 @@ describe('single-chart prompt', () => {
 		const { system, user } = buildPrompt(singleRequest(unknown, 'personality', 'en'));
 		expect(system).toContain('The birth time is unknown');
 		expect(user).not.toContain('HOUSE CUSPS');
+	});
+});
+
+describe('short single-chart prompt', () => {
+	it('is the default prompt without opts, and with short: false', () => {
+		const req = singleRequest(known, 'love', 'en');
+		expect(buildPrompt(req, undefined, {})).toEqual(buildPrompt(req));
+		expect(buildPrompt(req, undefined, { short: false })).toEqual(buildPrompt(req));
+		expect(buildPrompt(req).system).toContain(RULE_LENGTH);
+	});
+
+	it('swaps only the length rule', () => {
+		const req = singleRequest(known, 'love', 'en');
+		const full = buildPrompt(req);
+		const short = buildPrompt(req, undefined, { short: true });
+		expect(short.system).toBe(full.system.replace(RULE_LENGTH, RULE_LENGTH_SHORT));
+		expect(short.user).toBe(full.user);
+		expect(short.schema).toBe(full.schema);
+		expect(RULE_LENGTH_SHORT).toMatch(/2 sections/);
+		expect(RULE_LENGTH_SHORT).toMatch(/300 to 350 words/);
+		expect(RULE_LENGTH_SHORT).toMatch(/at most one section/);
+		expect(RULE_LENGTH_SHORT).not.toMatch(/—|–/);
 	});
 });
 

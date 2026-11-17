@@ -3,6 +3,7 @@
 import type { ReadingEvent } from '$lib/reading/types';
 import { loadMessages } from '$lib/i18n';
 import { buildPrompt, pairNames, personName, type Prompt } from './prompt';
+import { FREE_DAILY, PLAN_DAILY } from '$lib/server/billing/usage';
 import { buildVedicPrompt } from './vedicPrompt';
 import { buildSkyPrompt } from './skyPrompt';
 import { cleanReadingText, cleanSection } from './clean';
@@ -16,16 +17,25 @@ export interface ReadingDeps {
 	stream: (p: Prompt, signal: AbortSignal) => AsyncIterable<string>;
 	/** Aborted when the visitor goes away. */
 	signal: AbortSignal;
+	/** Who asks: null without an account. `plan` is whether they have the monthly plan. */
+	access: { userId: string; plan: boolean } | null;
+	/** The day's reading count for this user: `take` counts one if the limit allows, `giveBack` returns it. */
+	usage: { take(limit: number): Promise<boolean>; giveBack(): Promise<void> };
 }
 
-const json = (status: number, error: string) =>
-	new Response(JSON.stringify({ error }), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
+
+const json = (status: number, error: string, extra: Record<string, unknown> = {}) =>
+	new Response(JSON.stringify({ error, ...extra }), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
 
 /** Only the kind of failure: an error's message could echo the request. */
 const logFailure = (where: string, err: unknown) =>
 	console.error(`reading: ${where}`, (err as Error)?.constructor?.name, (err as { status?: number })?.status);
 
 export async function handleReading(raw: string, deps: ReadingDeps): Promise<Response> {
+	// Answer order: no account (401), a bad body (400), readings off (503), a mode the account lacks (402), the day's
+	// limit (429). A caller without an account learns nothing about the request shape, and nothing is counted for a
+	// refused or switched-off reading.
+	if (!deps.access) return json(401, 'sign_in');
 	if (raw.length > MAX_BODY_CHARS) return json(400, 'bad_request');
 	let body: unknown;
 	try {
@@ -36,6 +46,9 @@ export async function handleReading(raw: string, deps: ReadingDeps): Promise<Res
 	const req = parseReadingRequest(body);
 	if (!req) return json(400, 'bad_request');
 	if (deps.off) return json(503, 'unavailable');
+	const { plan } = deps.access;
+	if (!plan && req.mode !== 'single') return json(402, 'plan');
+	if (!(await deps.usage.take(plan ? PLAN_DAILY : FREE_DAILY))) return json(429, 'limit', { plan });
 
 	// Our own abort: the request's signal does not fire once its body was read (SvelteKit on Node), so a visitor who
 	// goes away is noticed by the response stream being cancelled, and that stops the model too.
@@ -53,7 +66,7 @@ export async function handleReading(raw: string, deps: ReadingDeps): Promise<Res
 			: req.mode === 'single' && req.marks
 				? personName(req.chart, await loadMessages(req.locale))
 				: undefined;
-	const prompt = req.mode === 'vedic' ? buildVedicPrompt(req) : req.mode === 'sky' ? buildSkyPrompt(req) : buildPrompt(req, names);
+	const prompt = req.mode === 'vedic' ? buildVedicPrompt(req) : req.mode === 'sky' ? buildSkyPrompt(req) : buildPrompt(req, names, { short: !plan });
 	const chunks = deps.stream(prompt, gone)[Symbol.asyncIterator]();
 	// Wait for the first words before answering 200: a refused key, a spent credit or an outage is a plain 503.
 	let first: IteratorResult<string>;
@@ -61,9 +74,13 @@ export async function handleReading(raw: string, deps: ReadingDeps): Promise<Res
 		first = await chunks.next();
 	} catch (err) {
 		logFailure('before the first words', err);
+		await deps.usage.giveBack();
 		return json(503, 'unavailable');
 	}
-	if (first.done) return json(503, 'unavailable');
+	if (first.done) {
+		await deps.usage.giveBack();
+		return json(503, 'unavailable');
+	}
 
 	const encoder = new TextEncoder();
 	const body$ = new ReadableStream<Uint8Array>({
@@ -97,5 +114,5 @@ export async function handleReading(raw: string, deps: ReadingDeps): Promise<Res
 			stop();
 		}
 	});
-	return new Response(body$, { headers: { 'content-type': 'application/x-ndjson; charset=utf-8', 'cache-control': 'no-store' } });
+	return new Response(body$, { headers: { 'content-type': 'application/x-ndjson; charset=utf-8', 'cache-control': 'no-store', 'x-natal-reading': plan ? 'full' : 'short' } });
 }

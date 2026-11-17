@@ -11,7 +11,7 @@ import { pairLabels } from '$lib/content/pair';
 import ru from '$lib/i18n/messages/ru';
 import type { Reading, ReadingEvent } from '$lib/reading/types';
 import { handleReading } from './handle';
-import type { Prompt } from './prompt';
+import { RULE_LENGTH, RULE_LENGTH_SHORT, type Prompt } from './prompt';
 import { READING_SCHEMA, VEDIC_READING_SCHEMA } from './schema';
 import { knownTime, unknownTime } from './vedicFixture';
 
@@ -43,7 +43,21 @@ function fake(chunks: string[], fail?: Error) {
 	return { stream, calls };
 }
 const pieces = (s: string, n: number) => Array.from({ length: n }, (_, i) => s.slice((i * s.length) / n, ((i + 1) * s.length) / n));
-const deps = (stream: (p: Prompt, s: AbortSignal) => AsyncIterable<string>, off = false) => ({ off, stream, signal: new AbortController().signal });
+/** A counter for the day's readings: records each take's limit and give-back; `ok` false means the day's limit is reached. */
+function usage(ok = true) {
+	const takes: number[] = [];
+	let backs = 0;
+	return { takes, backs: () => backs, take: async (limit: number) => (takes.push(limit), ok), giveBack: async () => void backs++ };
+}
+type Access = { userId: string; plan: boolean } | null;
+const PLAN: Access = { userId: 'u1', plan: true };
+const FREE: Access = { userId: 'u1', plan: false };
+const deps = (
+	stream: (p: Prompt, s: AbortSignal) => AsyncIterable<string>,
+	off = false,
+	access: Access = PLAN,
+	u: { take(limit: number): Promise<boolean>; giveBack(): Promise<void> } = usage()
+) => ({ off, stream, signal: new AbortController().signal, access, usage: u });
 const events = async (r: Response): Promise<ReadingEvent[]> => (await r.text()).trim().split('\n').map((l) => JSON.parse(l));
 
 describe('handleReading', () => {
@@ -187,5 +201,113 @@ describe('handleReading', () => {
 		await (await handleReading(body, deps(fake([], new Error('early')).stream))).text();
 		const printed = spies.flatMap((s) => s.mock.calls.flat()).map(String).join('\n');
 		expect(printed).not.toMatch(/Strong outside|PLANETS|Gemini|boom|early/);
+	});
+});
+
+describe('handleReading: the account gate', () => {
+	const pairBody = async () => {
+		const { pairA, pairB } = await pairFixture();
+		return JSON.stringify(pairRequest(pairA, pairB, findCrossAspects(pairA, pairB), 'love', 'en'));
+	};
+
+	it('answers 401 without an account, before looking at the body, and never calls the model', async () => {
+		const f = fake([text]);
+		const u = usage();
+		for (const raw of [body, '{oops', 'x'.repeat(40_000)]) {
+			const r = await handleReading(raw, deps(f.stream, true, null, u));
+			expect(r.status).toBe(401);
+			expect(await r.json()).toEqual({ error: 'sign_in' });
+			expect(r.headers.get('cache-control')).toBe('no-store');
+		}
+		expect(f.calls).toHaveLength(0);
+		expect(u.takes).toHaveLength(0);
+	});
+
+	it('answers 400 for a bad body from an account, before 503 and before counting', async () => {
+		const u = usage();
+		const r = await handleReading('{oops', deps(fake([]).stream, true, FREE, u));
+		expect(r.status).toBe(400);
+		expect(u.takes).toHaveLength(0);
+	});
+
+	it('answers 503 when readings are off, counting nothing', async () => {
+		const u = usage();
+		const f = fake([text]);
+		const r = await handleReading(body, deps(f.stream, true, FREE, u));
+		expect(r.status).toBe(503);
+		expect(u.takes).toHaveLength(0);
+		expect(f.calls).toHaveLength(0);
+	});
+
+	it('answers 402 to a free account asking for a pair, a Vedic or a sky reading, counting nothing', async () => {
+		const { skyFixture } = await import('./skyFixture');
+		const u = usage();
+		const f = fake([text]);
+		for (const raw of [await pairBody(), JSON.stringify(knownTime('work', 'en')), JSON.stringify(skyFixture())]) {
+			const r = await handleReading(raw, deps(f.stream, false, FREE, u));
+			expect(r.status).toBe(402);
+			expect(await r.json()).toEqual({ error: 'plan' });
+			expect(r.headers.get('cache-control')).toBe('no-store');
+		}
+		expect(u.takes).toHaveLength(0);
+		expect(f.calls).toHaveLength(0);
+	});
+
+	it('gives a free account a single chart with the short prompt, 3 a day', async () => {
+		const f = fake([text]);
+		const u = usage();
+		const r = await handleReading(body, deps(f.stream, false, FREE, u));
+		expect(r.status).toBe(200);
+		expect(r.headers.get('x-natal-reading')).toBe('short');
+		await r.text();
+		expect(u.takes).toEqual([3]);
+		expect(f.calls[0].system).toContain(RULE_LENGTH_SHORT);
+		expect(f.calls[0].system).not.toContain(RULE_LENGTH);
+	});
+
+	it('gives the plan the full prompt, 30 a day, and every mode', async () => {
+		const f = fake([text]);
+		const u = usage();
+		const r = await handleReading(body, deps(f.stream, false, PLAN, u));
+		expect(r.headers.get('x-natal-reading')).toBe('full');
+		await r.text();
+		expect(u.takes).toEqual([30]);
+		expect(f.calls[0].system).toContain(RULE_LENGTH);
+		expect(f.calls[0].system).not.toContain(RULE_LENGTH_SHORT);
+		const p = await handleReading(await pairBody(), deps(fake([text]).stream, false, PLAN, u));
+		expect(p.status).toBe(200);
+		expect(p.headers.get('x-natal-reading')).toBe('full');
+		await p.text();
+		expect(u.takes).toEqual([30, 30]);
+	});
+
+	it('answers 429 with the plan flag when the day is used up, never calling the model', async () => {
+		for (const access of [FREE, PLAN]) {
+			const f = fake([text]);
+			const r = await handleReading(body, deps(f.stream, false, access, usage(false)));
+			expect(r.status).toBe(429);
+			expect(await r.json()).toEqual({ error: 'limit', plan: access!.plan });
+			expect(r.headers.get('cache-control')).toBe('no-store');
+			expect(f.calls).toHaveLength(0);
+		}
+	});
+
+	it('gives the count back once when the model fails before its first words', async () => {
+		vi.spyOn(console, 'error').mockImplementation(() => {});
+		const u = usage();
+		const r = await handleReading(body, deps(fake([], new Error('down')).stream, false, FREE, u));
+		expect(r.status).toBe(503);
+		expect(u.backs()).toBe(1);
+		const empty = usage();
+		expect((await handleReading(body, deps(fake([]).stream, false, FREE, empty))).status).toBe(503);
+		expect(empty.backs()).toBe(1);
+	});
+
+	it('keeps the count when the stream fails mid-way', async () => {
+		vi.spyOn(console, 'error').mockImplementation(() => {});
+		const u = usage();
+		const r = await handleReading(body, deps(fake([text.slice(0, 80)], new Error('boom')).stream, false, FREE, u));
+		await r.text();
+		expect(u.backs()).toBe(0);
 	});
 });

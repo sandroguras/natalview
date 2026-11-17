@@ -1,6 +1,7 @@
 // A canned reading for local development without an API key, so the reading view (loader, sections, end) can be
 // seen and tested without calling Claude. Used only by the endpoint in dev mode; never on Vercel.
 import type { Reading } from '$lib/reading/types';
+import { RULE_LENGTH_SHORT } from './prompt';
 
 const SAMPLE: Reading = {
 	sections: [
@@ -90,7 +91,9 @@ export async function* sampleReadingText(signal: AbortSignal, pace = 1000, promp
 	// A saved person's single chart gets its own, with the name it gives them.
 	const named = /Mark every mention[\s\S]*?"⟦A:(.+?)⟧ and ⟦B:(.+?)⟧"/.exec(prompt);
 	const one = named ? null : /Mark every mention[\s\S]*?"⟦A:(.+?)⟧"/.exec(prompt);
-	const reading = named ? pairSample(named[1], named[2]) : one ? personSample(one[1]) : SAMPLE;
+	// The short rule (the free account's reading) gets 2 sections and the summary.
+	const short = prompt.includes(RULE_LENGTH_SHORT);
+	const reading = named ? pairSample(named[1], named[2]) : one ? personSample(one[1]) : short ? { ...SAMPLE, sections: SAMPLE.sections.slice(0, 2) } : SAMPLE;
 	const text = JSON.stringify(reading);
 	const cuts = reading.sections.map((s) => text.indexOf(JSON.stringify(s)) + JSON.stringify(s).length);
 	let from = 0;

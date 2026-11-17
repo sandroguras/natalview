@@ -22,7 +22,8 @@ export interface BillingTable {
 /** Readings started per user per UTC day. */
 export interface ReadingUsageTable {
 	user_id: string;
-	day: string;
+	/** A `date` column: the drivers hand it back as a Date, so the code never compares it as text (see billing/usage.ts). */
+	day: Date;
 	count: number;
 }
 

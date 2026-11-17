@@ -95,6 +95,9 @@ export const RULE_REFLECTION = '- Astrology is a tool for self-reflection here, 
 export const RULE_NO_ADVICE = '- No medical, legal or financial advice. No predictions of death, illness or disaster.';
 export const RULE_NO_GENDER = "- Never assume the reader's gender or the gender of any partner. Speak of \"a partner\", \"someone\", \"the person you love\".";
 export const RULE_LENGTH = '- 5 or 6 sections and a closing summary, about 800 to 1,000 words in all. In languages that need more words or characters, aim for the same reading time.';
+/** The free account's reading: the same rules with this one in place of RULE_LENGTH (single charts only). */
+export const RULE_LENGTH_SHORT =
+	'- 2 sections and a closing summary, about 300 to 350 words in all. In languages that need more words or characters, aim for the same reading time. Put the "strengths" and "watchOut" lists in at most one section.';
 export const RULE_SECTIONS =
 	'- Each section: a short plain-language heading (not just a planet\'s name) and 2 to 4 short paragraphs. In at most two sections, add "strengths" and "watchOut" lists of 2 to 4 short items; leave both empty elsewhere.';
 export const RULE_SUMMARY = '- The summary is one paragraph that ties the reading together.';
@@ -116,7 +119,7 @@ function otherRules(req: WesternRequest, n: PairNames): string[] {
 	];
 }
 
-function rules(req: WesternRequest, n: PairNames): string[] {
+function rules(req: WesternRequest, n: PairNames, short = false): string[] {
 	const pair = req.mode === 'pair';
 	const other = req.mode === 'single' && !!req.marks;
 	return [
@@ -136,7 +139,7 @@ function rules(req: WesternRequest, n: PairNames): string[] {
 		pair
 			? `- In "basis", a placement's owner is "A" for ${n.a} or "B" for ${n.b}, and its "aspect" and "other" are "none"; for an aspect between the charts, "body" is ${n.a}'s body, "other" is ${n.b}'s, and "owner" is "none".`
 			: '- In "basis", "owner" is always "none"; a placement has "aspect" and "other" set to "none".',
-		RULE_LENGTH,
+		short ? RULE_LENGTH_SHORT : RULE_LENGTH,
 		RULE_SECTIONS,
 		pair
 			? '- Start with the big picture of both (Sun, Moon, Rising), then the strongest contacts between the charts.'
@@ -213,13 +216,14 @@ export function natalChartText(c: ChartPayload): string {
 
 /**
  * The prompt for a natal or pair reading; a pair also needs the two people's names (from pairNames). It takes any
- * request, as the page's builders return one, but a Vedic request has its own prompt (buildVedicPrompt).
+ * request, as the page's builders return one, but a Vedic request has its own prompt (buildVedicPrompt). `short` swaps
+ * the length rule for the free account's short reading; it only applies to a single chart.
  */
-export function buildPrompt(req: ReadingRequest, names: PairNames = { a: 'A', b: 'B' }): Prompt {
+export function buildPrompt(req: ReadingRequest, names: PairNames = { a: 'A', b: 'B' }, opts: { short?: boolean } = {}): Prompt {
 	if (req.mode === 'vedic') throw new Error('a Vedic request takes buildVedicPrompt');
 	if (req.mode === 'sky') throw new Error('a sky request takes buildSkyPrompt');
 	const focus =
 		req.mode === 'single' ? SINGLE_FOCUS[req.topic].replace('the reader', req.marks ? names.a : 'the reader') : PAIR_FOCUS[req.topic];
-	const system = [...rules(req, names), '', `Focus: ${focus}.`, ...unknownTime(req, names)].join('\n');
+	const system = [...rules(req, names, opts.short === true && req.mode === 'single'), '', `Focus: ${focus}.`, ...unknownTime(req, names)].join('\n');
 	return { system, user: data(req, names), schema: READING_SCHEMA };
 }
