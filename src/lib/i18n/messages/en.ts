@@ -204,6 +204,11 @@ const en = {
 		unavailable: 'Readings are resting right now. Please try again later.',
 		stopped: 'The reading stopped early.',
 		retry: 'Try again',
+		/** Under a short reading's summary, over the plan offer. */
+		shortNote: 'This was the short reading. The plan has the full one.',
+		/** The day's readings are used up: on the free account, and on the plan. */
+		limitFree: '3 short readings a day. More tomorrow, or every reading with the plan.',
+		limitPlan: '30 readings a day. More tomorrow.',
 		orb: (orb: string) => `orb ${orb}`,
 		house: (n: number) => `house ${n}`
 	},
@@ -428,6 +433,9 @@ const en = {
 		deleteAgain: 'For safety, sign in again, then delete.',
 		/** The sign-in sheet's first line when it opened from "Save to My people". */
 		saveNeedsAccount: 'Sign in to save charts to My people.',
+		/** The sign-in sheet's first line when a reading, or the text for AI, needs an account. */
+		readNeedsAccount: 'Sign in to read your chart. It’s free.',
+		textNeedsAccount: 'Sign in to download the text for AI. It’s free.',
 		/** Signed in, the account's list couldn't be read: in My people, and on a save that was refused for it. */
 		listFailed: 'Couldn’t load your charts. Check the connection and reload.',
 		/** In My people, when Sign out didn't reach the server: still signed in. */

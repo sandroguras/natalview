@@ -23,6 +23,8 @@ export const ANALYTICS_EVENTS = [
 	'reading_request',
 	'reading_done',
 	'reading_fail',
+	/** A reading the account turned away: reason is sign_in, plan or limit. */
+	'reading_gate',
 	'reading_save',
 	'vedic_style',
 	'sky_on',

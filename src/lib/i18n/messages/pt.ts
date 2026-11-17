@@ -208,6 +208,11 @@ const pt: Messages = {
 		unavailable: 'As leituras estão descansando agora. Tente de novo mais tarde.',
 		stopped: 'A leitura parou antes da hora.',
 		retry: 'Tentar de novo',
+		/** Under a short reading's summary, over the plan offer. */
+		shortNote: 'Esta foi a leitura curta. O plano tem a completa.',
+		/** The day's readings are used up: on the free account, and on the plan. */
+		limitFree: '3 leituras curtas por dia. Amanhã há mais, ou todas com o plano.',
+		limitPlan: '30 leituras por dia. Amanhã há mais.',
 		orb: (orb: string) => `orbe ${orb}`,
 		house: (n: number) => `casa ${n}`
 	},
@@ -419,6 +424,9 @@ const pt: Messages = {
 		deleteAgain: 'Por segurança, entre de novo e depois exclua a conta.',
 		/** The sign-in sheet's first line when it opened from "Save to My people". */
 		saveNeedsAccount: 'Entre para salvar mapas em Minhas pessoas.',
+		/** The sign-in sheet's first line when a reading, or the text for AI, needs an account. */
+		readNeedsAccount: 'Entre para ler seu mapa. É grátis.',
+		textNeedsAccount: 'Entre para baixar o texto para IA. É grátis.',
 		/** Signed in, the account's list couldn't be read: in My people, and on a save that was refused for it. */
 		listFailed: 'Não foi possível carregar seus mapas. Confira a conexão e recarregue a página.',
 		signOutFailed: 'Não foi possível sair. Confira a conexão e tente de novo.',

@@ -196,6 +196,11 @@ const zh: Messages = {
 		unavailable: '解读暂时休息中，请稍后再试。',
 		stopped: '解读提前中断了。',
 		retry: '重试',
+		/** Under a short reading's summary, over the plan offer. */
+		shortNote: '这是简短版解读，完整版包含在月度计划里。',
+		/** The day's readings are used up: on the free account, and on the plan. */
+		limitFree: '每天 3 次简短解读。明天再来，或用计划解锁全部解读。',
+		limitPlan: '每天 30 次解读。明天再来。',
 		orb: (orb: string) => `容许度 ${orb}`,
 		house: (n: number) => `第${n}宫`
 	},
@@ -407,6 +412,9 @@ const zh: Messages = {
 		deleteAgain: '为了安全，请重新登录后再删除账户。',
 		/** The sign-in sheet's first line when it opened from "Save to My people". */
 		saveNeedsAccount: '登录后才能把星盘存到我的亲友。',
+		/** The sign-in sheet's first line when a reading, or the text for AI, needs an account. */
+		readNeedsAccount: '登录后即可阅读你的星盘解读，免费。',
+		textNeedsAccount: '登录后即可下载给 AI 用的文本，免费。',
 		/** Signed in, the account's list couldn't be read: in My people, and on a save that was refused for it. */
 		listFailed: '无法加载你的星盘。请检查网络连接并刷新页面。',
 		signOutFailed: '退出登录失败。请检查网络连接后再试。',

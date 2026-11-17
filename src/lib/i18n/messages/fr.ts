@@ -228,6 +228,11 @@ const fr: Messages = {
 		unavailable: 'Les lectures se reposent en ce moment. Réessayez plus tard.',
 		stopped: 'La lecture s’est arrêtée trop tôt.',
 		retry: 'Réessayer',
+		/** Under a short reading's summary, over the plan offer. */
+		shortNote: 'C’était la lecture courte. L’abonnement a la complète.',
+		/** The day's readings are used up: on the free account, and on the plan. */
+		limitFree: '3 lectures courtes par jour. Demain, il y en aura d’autres, ou toutes avec l’abonnement.',
+		limitPlan: '30 lectures par jour. Demain, il y en aura d’autres.',
 		orb: (orb: string) => `orbe ${orb}`,
 		house: (n: number) => `maison ${n}`
 	},
@@ -439,6 +444,9 @@ const fr: Messages = {
 		deleteAgain: 'Par sécurité, reconnectez-vous, puis supprimez le compte.',
 		/** The sign-in sheet's first line when it opened from "Save to My people". */
 		saveNeedsAccount: 'Connectez-vous pour enregistrer des thèmes dans Mes proches.',
+		/** The sign-in sheet's first line when a reading, or the text for AI, needs an account. */
+		readNeedsAccount: 'Connectez-vous pour lire votre thème. C’est gratuit.',
+		textNeedsAccount: 'Connectez-vous pour télécharger le texte pour l’IA. C’est gratuit.',
 		/** Signed in, the account's list couldn't be read: in My people, and on a save that was refused for it. */
 		listFailed: 'Impossible de charger vos thèmes. Vérifiez la connexion et rechargez la page.',
 		signOutFailed: 'Impossible de se déconnecter. Vérifiez la connexion et réessayez.',

@@ -10,6 +10,7 @@
 	import type { ShareState } from '$lib/share/link';
 	import type { Pictures } from '$lib/share/prepared';
 	import { downloadBlob, downloadText } from '$lib/ui/download';
+	import { signedInFirst } from '$lib/account/signedInFirst';
 	import type { ChartStyle } from './chartStyle';
 	import SquareChart from './SquareChart.svelte';
 	import { jdNow } from './dashaView';
@@ -110,6 +111,9 @@
 	}
 
 	function download() {
+		signedInFirst(downloadNow);
+	}
+	function downloadNow() {
 		downloadText(vedicTxtFilename(meta), buildVedicAiText(chart, meta, topic, msg, jdNow()));
 		track('download_txt', { place, mode: 'vedic' });
 	}

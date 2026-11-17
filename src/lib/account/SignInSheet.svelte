@@ -7,7 +7,7 @@
 	import { lockScroll } from '$lib/ui/scrollLock';
 	import { mayFocusOnOpen, returnFocus } from '$lib/ui/sheetFocus';
 	import { normalizeCode } from './input';
-	import { account, type SignInError } from './store.svelte';
+	import { account, type SignInError, type SignInWhy } from './store.svelte';
 
 	/**
 	 * Sign in: a 6-digit code by email, or Google when the server has it set up. The same frame as the People sheet
@@ -25,7 +25,7 @@
 	 * What the sheet shows, held while it slides away: a good code resets the store at once, and the closing sheet
 	 * flipped back to the email step on its way out.
 	 */
-	let view = $state<{ step: 'email' | 'code'; email: string; why: 'save' | 'again' | null; error: SignInError | null }>({ step: 'email', email: '', why: null, error: null });
+	let view = $state<{ step: 'email' | 'code'; email: string; why: SignInWhy | null; error: SignInError | null }>({ step: 'email', email: '', why: null, error: null });
 	$effect.pre(() => {
 		if (account.sheet.open) view = { step: account.sheet.step, email: account.sheet.email, why: account.why, error: account.sheet.error };
 	});
@@ -216,7 +216,7 @@
 		</div>
 		<div class="body">
 			{#if view.step === 'email'}
-				<p class="lede" id="signin-lede">{view.why === 'save' ? m.saveNeedsAccount : view.why === 'again' ? m.deleteAgain : m.lede}</p>
+				<p class="lede" id="signin-lede">{view.why === 'save' ? m.saveNeedsAccount : view.why === 'again' ? m.deleteAgain : view.why === 'read' ? m.readNeedsAccount : view.why === 'text' ? m.textNeedsAccount : m.lede}</p>
 				<label class="label" for="signin-email">{m.email}</label>
 				<!-- A real email field: the phone offers the visitor's own address, which is the point here. -->
 				<input id="signin-email" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" enterkeyhint="send" bind:this={emailInput} bind:value={email} onkeydown={(e) => enter(e, sendCode)} aria-invalid={view.error === 'email'} aria-describedby={view.error && errorAt === 'field' ? 'signin-error' : undefined} />

@@ -7,7 +7,7 @@ const section = (heading: string): ReadingSection => ({ heading, basis: [], para
 const line = (e: ReadingEvent) => JSON.stringify(e) + '\n';
 
 /** A fetch that answers with `status` and a body arriving in the given chunks. */
-function fakeFetch(status: number, chunks: string[] = [], opts: { hang?: boolean } = {}) {
+function fakeFetch(status: number, chunks: string[] = [], opts: { hang?: boolean; headers?: Record<string, string> } = {}) {
 	const sent: { url: string; init: RequestInit }[] = [];
 	const impl = async (url: string, init: RequestInit) => {
 		sent.push({ url, init });
@@ -22,7 +22,7 @@ function fakeFetch(status: number, chunks: string[] = [], opts: { hang?: boolean
 				c.close();
 			}
 		});
-		return new Response(body, { status });
+		return new Response(body, { status, headers: opts.headers });
 	};
 	return { impl: impl as unknown as typeof fetch, sent };
 }
@@ -60,8 +60,28 @@ describe('fetchReading', () => {
 		expect((await run(fakeFetch(200, [line({ t: 'section', section: section('One') })]))).outcome).toBe('stopped');
 	});
 
-	it.each([[429, 'busy'], [503, 'unavailable'], [400, 'error'], [500, 'error']] as const)('maps status %i to %s', async (status, outcome) => {
+	it.each([[429, 'busy'], [503, 'unavailable'], [400, 'error'], [500, 'error'], [401, 'sign_in'], [402, 'plan']] as const)('maps status %i to %s', async (status, outcome) => {
 		expect((await run(fakeFetch(status))).outcome).toBe(outcome);
+	});
+
+	it('maps a 429 whose body says the day\u2019s limit is used to limit, and any other 429 to busy', async () => {
+		expect((await run(fakeFetch(429, [JSON.stringify({ error: 'limit', plan: false })]))).outcome).toBe('limit');
+		expect((await run(fakeFetch(429, ['<html>Too many requests</html>']))).outcome).toBe('busy');
+		expect((await run(fakeFetch(429, [JSON.stringify({ error: 'other' })]))).outcome).toBe('busy');
+	});
+
+	it('says whether the day\u2019s limit was the plan\u2019s', async () => {
+		const answers: { short: boolean; plan: boolean | null }[] = [];
+		const f = fakeFetch(429, [JSON.stringify({ error: 'limit', plan: true })]);
+		await fetchReading(req, () => {}, new AbortController().signal, f.impl, (a) => answers.push(a));
+		expect(answers).toEqual([{ short: false, plan: true }]);
+	});
+
+	it.each([['short', true], ['full', false]] as const)('reports a %s reading from the x-natal-reading header', async (kind, short) => {
+		const answers: { short: boolean; plan: boolean | null }[] = [];
+		const f = fakeFetch(200, [line({ t: 'end' })], { headers: { 'x-natal-reading': kind } });
+		await fetchReading(req, () => {}, new AbortController().signal, f.impl, (a) => answers.push(a));
+		expect(answers).toEqual([{ short, plan: null }]);
 	});
 
 	it('reports a network failure as an error', async () => {

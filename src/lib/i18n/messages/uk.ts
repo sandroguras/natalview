@@ -224,6 +224,11 @@ const uk: Messages = {
 		unavailable: 'Розбори зараз відпочивають. Спробуй пізніше.',
 		stopped: 'Розбір обірвався раніше часу.',
 		retry: 'Спробувати знову',
+		/** Under a short reading's summary, over the plan offer. */
+		shortNote: 'Це був короткий розбір. Повний є в плані.',
+		/** The day's readings are used up: on the free account, and on the plan. */
+		limitFree: '3 короткі розбори на день. Завтра будуть ще, а з планом усі.',
+		limitPlan: '30 розборів на день. Завтра будуть ще.',
 		orb: (orb: string) => `орбіс ${orb}`,
 		house: (n: number) => `${n}-й дім`
 	},
@@ -436,6 +441,9 @@ const uk: Messages = {
 		deleteAgain: 'Для безпеки увійди ще раз, а потім видали акаунт.',
 		/** The sign-in sheet's first line when it opened from "Save to My people". */
 		saveNeedsAccount: 'Увійди, щоб зберігати карти в «Мої люди».',
+		/** The sign-in sheet's first line when a reading, or the text for AI, needs an account. */
+		readNeedsAccount: 'Увійди, щоб прочитати свою карту. Це безкоштовно.',
+		textNeedsAccount: 'Увійди, щоб завантажити текст для ШІ. Це безкоштовно.',
 		/** Signed in, the account's list couldn't be read: in My people, and on a save that was refused for it. */
 		listFailed: 'Не вдалося завантажити твої карти. Перевір з’єднання й перезавантаж сторінку.',
 		signOutFailed: 'Не вдалося вийти. Перевір з’єднання й спробуй ще раз.',

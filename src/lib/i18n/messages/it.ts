@@ -211,6 +211,11 @@ const it: Messages = {
 		unavailable: 'Le letture sono in pausa in questo momento. Riprova più tardi.',
 		stopped: 'La lettura si è interrotta prima del tempo.',
 		retry: 'Riprova',
+		/** Under a short reading's summary, over the plan offer. */
+		shortNote: 'Questa era la lettura breve. Il piano ha quella completa.',
+		/** The day's readings are used up: on the free account, and on the plan. */
+		limitFree: '3 letture brevi al giorno. Domani ce ne sono altre, o tutte con il piano.',
+		limitPlan: '30 letture al giorno. Domani ce ne sono altre.',
 		orb: (orb: string) => `orbe ${orb}`,
 		house: (n: number) => `casa ${n}`
 	},
@@ -424,6 +429,9 @@ const it: Messages = {
 		deleteAgain: 'Per sicurezza, accedi di nuovo, poi elimina l’account.',
 		/** The sign-in sheet's first line when it opened from "Save to My people". */
 		saveNeedsAccount: 'Accedi per salvare i temi tra le mie persone.',
+		/** The sign-in sheet's first line when a reading, or the text for AI, needs an account. */
+		readNeedsAccount: 'Accedi per leggere il tuo tema. È gratis.',
+		textNeedsAccount: 'Accedi per scaricare il testo per l’IA. È gratis.',
 		/** Signed in, the account's list couldn't be read: in My people, and on a save that was refused for it. */
 		listFailed: 'Impossibile caricare i tuoi temi. Controlla la connessione e ricarica la pagina.',
 		signOutFailed: 'Impossibile uscire. Controlla la connessione e riprova.',

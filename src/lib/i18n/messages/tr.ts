@@ -199,6 +199,11 @@ const tr: Messages = {
 		unavailable: 'Yorumlar şu an mola veriyor. Daha sonra tekrar dene.',
 		stopped: 'Yorum erken kesildi.',
 		retry: 'Tekrar dene',
+		/** Under a short reading's summary, over the plan offer. */
+		shortNote: 'Bu kısa yorumdu. Tam yorum planda.',
+		/** The day's readings are used up: on the free account, and on the plan. */
+		limitFree: 'Günde 3 kısa yorum. Yarın yenileri gelir, planla hepsi.',
+		limitPlan: 'Günde 30 yorum. Yarın yenileri gelir.',
 		orb: (orb: string) => `orb ${orb}`,
 		house: (n: number) => `${n}. ev`
 	},
@@ -410,6 +415,9 @@ const tr: Messages = {
 		deleteAgain: 'Güvenlik için tekrar giriş yap, sonra hesabı sil.',
 		/** The sign-in sheet's first line when it opened from "Save to My people". */
 		saveNeedsAccount: 'Haritaları Kişilerime kaydetmek için giriş yap.',
+		/** The sign-in sheet's first line when a reading, or the text for AI, needs an account. */
+		readNeedsAccount: 'Haritanı okumak için giriş yap. Ücretsiz.',
+		textNeedsAccount: 'Yapay zekâ metnini indirmek için giriş yap. Ücretsiz.',
 		/** Signed in, the account's list couldn't be read: in My people, and on a save that was refused for it. */
 		listFailed: 'Haritaların yüklenemedi. Bağlantını kontrol et ve sayfayı yenile.',
 		signOutFailed: 'Çıkış yapılamadı. Bağlantını kontrol edip tekrar dene.',

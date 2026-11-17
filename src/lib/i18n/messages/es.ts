@@ -208,6 +208,11 @@ const es: Messages = {
 		unavailable: 'Las lecturas están descansando ahora mismo. Inténtalo más tarde.',
 		stopped: 'La lectura se cortó antes de tiempo.',
 		retry: 'Intentar de nuevo',
+		/** Under a short reading's summary, over the plan offer. */
+		shortNote: 'Esta fue la lectura corta. El plan tiene la completa.',
+		/** The day's readings are used up: on the free account, and on the plan. */
+		limitFree: '3 lecturas cortas al día. Mañana hay más, o todas con el plan.',
+		limitPlan: '30 lecturas al día. Mañana hay más.',
 		orb: (orb: string) => `orbe ${orb}`,
 		house: (n: number) => `casa ${n}`
 	},
@@ -421,6 +426,9 @@ const es: Messages = {
 		deleteAgain: 'Por seguridad, vuelve a entrar y luego elimina la cuenta.',
 		/** The sign-in sheet's first line when it opened from "Save to My people". */
 		saveNeedsAccount: 'Entra para guardar cartas en Mi gente.',
+		/** The sign-in sheet's first line when a reading, or the text for AI, needs an account. */
+		readNeedsAccount: 'Entra para leer tu carta. Es gratis.',
+		textNeedsAccount: 'Entra para descargar el texto para IA. Es gratis.',
 		/** Signed in, the account's list couldn't be read: in My people, and on a save that was refused for it. */
 		listFailed: 'No se pudieron cargar tus cartas. Revisa la conexión y recarga la página.',
 		signOutFailed: 'No se pudo cerrar la sesión. Revisa la conexión e inténtalo de nuevo.',

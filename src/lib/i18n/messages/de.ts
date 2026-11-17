@@ -212,6 +212,11 @@ const de: Messages = {
 		unavailable: 'Die Deutungen machen gerade Pause. Versuch es später noch einmal.',
 		stopped: 'Die Deutung wurde zu früh abgebrochen.',
 		retry: 'Erneut versuchen',
+		/** Under a short reading's summary, over the plan offer. */
+		shortNote: 'Das war die kurze Deutung. Der Plan hat die vollständige.',
+		/** The day's readings are used up: on the free account, and on the plan. */
+		limitFree: '3 kurze Deutungen am Tag. Morgen gibt es mehr, oder alle mit dem Plan.',
+		limitPlan: '30 Deutungen am Tag. Morgen gibt es mehr.',
 		orb: (orb: string) => `Orbis ${orb}`,
 		house: (n: number) => `Haus ${n}`
 	},
@@ -424,6 +429,9 @@ const de: Messages = {
 		deleteAgain: 'Melde dich zur Sicherheit noch einmal an und lösche dann.',
 		/** The sign-in sheet's first line when it opened from "Save to My people". */
 		saveNeedsAccount: 'Melde dich an, um Horoskope in „Meine Leute“ zu speichern.',
+		/** The sign-in sheet's first line when a reading, or the text for AI, needs an account. */
+		readNeedsAccount: 'Melde dich an, um dein Horoskop zu lesen. Das ist kostenlos.',
+		textNeedsAccount: 'Melde dich an, um den Text für die KI herunterzuladen. Das ist kostenlos.',
 		/** Signed in, the account's list couldn't be read: in My people, and on a save that was refused for it. */
 		listFailed: 'Deine Horoskope konnten nicht geladen werden. Prüf die Verbindung und lade die Seite neu.',
 		signOutFailed: 'Abmelden hat nicht geklappt. Prüf die Verbindung und versuch es noch einmal.',

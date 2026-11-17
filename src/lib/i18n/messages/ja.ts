@@ -196,6 +196,11 @@ const ja: Messages = {
 		unavailable: 'ただいまリーディングはお休み中です。後ほどお試しください。',
 		stopped: 'リーディングが途中で止まりました。',
 		retry: 'もう一度試す',
+		/** Under a short reading's summary, over the plan offer. */
+		shortNote: 'これは短い鑑定です。全文は月額プランにあります。',
+		/** The day's readings are used up: on the free account, and on the plan. */
+		limitFree: '短い鑑定は1日3回まで。明日また、またはプランですべての鑑定を。',
+		limitPlan: '鑑定は1日30回まで。明日また。',
 		orb: (orb: string) => `オーブ ${orb}`,
 		house: (n: number) => `第${n}ハウス`
 	},
@@ -407,6 +412,9 @@ const ja: Messages = {
 		deleteAgain: '安全のため、もう一度ログインしてから削除してください。',
 		/** The sign-in sheet's first line when it opened from "Save to My people". */
 		saveNeedsAccount: '保存した人にチャートを追加するには、ログインしてください。',
+		/** The sign-in sheet's first line when a reading, or the text for AI, needs an account. */
+		readNeedsAccount: 'ログインすると、あなたのチャートの鑑定を読めます。無料です。',
+		textNeedsAccount: 'ログインすると、AI用のテキストをダウンロードできます。無料です。',
 		/** Signed in, the account's list couldn't be read: in My people, and on a save that was refused for it. */
 		listFailed: 'チャートを読み込めませんでした。接続を確認して、ページを再読み込みしてください。',
 		signOutFailed: 'ログアウトできませんでした。接続を確認して、もう一度お試しください。',

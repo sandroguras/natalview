@@ -8,7 +8,9 @@ import { postCheckout, postPortal, readPlan, syncPlan, type Plan, type PlanWhere
 
 export type SignInError = 'email' | 'code' | 'expired' | 'unavailable' | 'network' | 'too-many';
 /** Where a sign-in started, for analytics: the header's Sign in, Save to My people, or the People sheet, or the plan offer. */
-export type SignInVia = 'header' | 'save' | 'people' | 'plan';
+export type SignInVia = 'header' | 'save' | 'people' | 'plan' | 'read' | 'text';
+/** Why the sheet opened, for its first line. */
+export type SignInWhy = 'save' | 'again' | 'read' | 'text';
 
 /** Where a Google sign-in parks the page's `#` part (birth data, never sent to a server) and a pending save. */
 const RETURN_KEY = 'natal-signin-return';
@@ -71,7 +73,7 @@ class AccountStore {
 	/** A Google sign-in came back with a save waiting: the save form opens for the chart on screen. */
 	resumeSave = $state(false);
 	/** Why the sheet opened, for its first line: a save waiting, or a delete that needs a fresh sign-in. */
-	why = $state<'save' | 'again' | null>(null);
+	why = $state<SignInWhy | null>(null);
 
 	/** The monthly plan: null while unknown and signed out. */
 	plan = $state<Plan | null>(null);
@@ -275,7 +277,7 @@ class AccountStore {
 	 * Opens the sheet; `then` runs once after a code sign-in (a waiting save, the only step that waits). `via` says
 	 * where it was opened from, for analytics.
 	 */
-	openSignIn(via: SignInVia, then?: () => void, why: 'save' | 'again' | null = then ? 'save' : null, after: AfterSignIn | null = then ? { kind: 'save' } : null) {
+	openSignIn(via: SignInVia, then?: () => void, why: SignInWhy | null = then ? 'save' : null, after: AfterSignIn | null = then ? { kind: 'save' } : null) {
 		track('sign_in_start', { via });
 		this.pendingAfterSignIn = then ?? null;
 		this.pendingKind = then ? after : null;

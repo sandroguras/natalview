@@ -208,6 +208,11 @@ const ro: Messages = {
 		unavailable: 'Interpretările se odihnesc acum. Încearcă din nou mai târziu.',
 		stopped: 'Interpretarea s-a oprit prea devreme.',
 		retry: 'Încearcă din nou',
+		/** Under a short reading's summary, over the plan offer. */
+		shortNote: 'Aceasta a fost interpretarea scurtă. Planul o are pe cea completă.',
+		/** The day's readings are used up: on the free account, and on the plan. */
+		limitFree: '3 interpretări scurte pe zi. Mâine sunt altele, sau toate cu planul.',
+		limitPlan: '30 de interpretări pe zi. Mâine sunt altele.',
 		orb: (orb: string) => `orb ${orb}`,
 		house: (n: number) => `casa ${n}`
 	},
@@ -421,6 +426,9 @@ const ro: Messages = {
 		deleteAgain: 'Pentru siguranță, conectează-te din nou, apoi șterge contul.',
 		/** The sign-in sheet's first line when it opened from "Save to My people". */
 		saveNeedsAccount: 'Conectează-te ca să salvezi hărți în Oamenii mei.',
+		/** The sign-in sheet's first line when a reading, or the text for AI, needs an account. */
+		readNeedsAccount: 'Conectează-te ca să-ți citești harta. Este gratuit.',
+		textNeedsAccount: 'Conectează-te ca să descarci textul pentru AI. Este gratuit.',
 		/** Signed in, the account's list couldn't be read: in My people, and on a save that was refused for it. */
 		listFailed: 'Nu ți-am putut încărca hărțile. Verifică conexiunea și reîncarcă pagina.',
 		signOutFailed: 'Nu te-am putut deconecta. Verifică conexiunea și încearcă din nou.',

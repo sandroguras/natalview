@@ -210,6 +210,11 @@ const pl: Messages = {
 		unavailable: 'Odczyty mają teraz przerwę. Spróbuj ponownie później.',
 		stopped: 'Odczyt urwał się za wcześnie.',
 		retry: 'Spróbuj ponownie',
+		/** Under a short reading's summary, over the plan offer. */
+		shortNote: 'To był krótki odczyt. Pełny ma plan.',
+		/** The day's readings are used up: on the free account, and on the plan. */
+		limitFree: '3 krótkie odczyty dziennie. Jutro będą kolejne, a z planem wszystkie.',
+		limitPlan: '30 odczytów dziennie. Jutro będą kolejne.',
 		orb: (orb: string) => `orb ${orb}`,
 		house: (n: number) => `dom ${n}`
 	},
@@ -423,6 +428,9 @@ const pl: Messages = {
 		deleteAgain: 'Dla bezpieczeństwa zaloguj się ponownie, a potem usuń konto.',
 		/** The sign-in sheet's first line when it opened from "Save to My people". */
 		saveNeedsAccount: 'Zaloguj się, aby zapisywać horoskopy w „Moi ludzie”.',
+		/** The sign-in sheet's first line when a reading, or the text for AI, needs an account. */
+		readNeedsAccount: 'Zaloguj się, aby przeczytać swój horoskop. To bezpłatne.',
+		textNeedsAccount: 'Zaloguj się, aby pobrać tekst dla AI. To bezpłatne.',
 		/** Signed in, the account's list couldn't be read: in My people, and on a save that was refused for it. */
 		listFailed: 'Nie udało się wczytać twoich horoskopów. Sprawdź połączenie i odśwież stronę.',
 		signOutFailed: 'Nie udało się wylogować. Sprawdź połączenie i spróbuj jeszcze raz.',
