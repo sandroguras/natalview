@@ -8,12 +8,14 @@
 	import { people } from '$lib/people/store.svelte';
 	import { showNames } from '$lib/reading/marks';
 	import type { AnyTopic } from '$lib/reading/session.svelte';
-	import { closeReadingView, getReadingSession, REOPEN_EVENT, takeOpener } from '$lib/reading/view';
+	import { closeReadingView, getReadingSession, openReadingView, REOPEN_EVENT, takeOpener } from '$lib/reading/view';
 	import { copyText } from '$lib/ui/clipboard';
 	import { downloadText } from '$lib/ui/download';
 	import ReadingBlock from './ReadingBlock.svelte';
 	import ReadingLoader from './ReadingLoader.svelte';
 	import TipLink from '$lib/ui/TipLink.svelte';
+	import PlanOffer from '$lib/account/PlanOffer.svelte';
+	import { account } from '$lib/account/store.svelte';
 
 	/**
 	 * The reading, over the page: a full-screen sheet on phones, a book-width column over the dimmed chart on
@@ -35,18 +37,35 @@
 	const open = $derived(!!page.state.reading && !!entry && !!ctx);
 	/** A saved person's chart (not the visitor's): the title names them. */
 	const about = $derived(reading.mode === 'single' && people.pairNames && !people.pairNames.b ? people.pairNames.a : null);
+	/** The account turned the reading away (not a failure): sign in, the plan, or the day's limit. */
+	const gate = $derived(entry?.status === 'failed' && (entry.reason === 'sign_in' || entry.reason === 'plan' || entry.reason === 'limit') ? entry.reason : null);
+	// A gate has no reading to name: the plain title, whatever the mode or topic asked for.
 	const title = $derived(
 		entry
-			? entry.dateLabel
-				? msg.sky.viewTitle(entry.dateLabel)
-				: reading.mode === 'single' && about
-					? msg.people.readingTitle(about, topicName(entry.topic))
-					: (reading.mode === 'pair' ? msg.reading.titlePair : msg.reading.title)(topicName(entry.topic))
+			? gate
+				? msg.reading.titlePlain
+				: entry.dateLabel
+					? msg.sky.viewTitle(entry.dateLabel)
+					: reading.mode === 'single' && about
+						? msg.people.readingTitle(about, topicName(entry.topic))
+						: (reading.mode === 'pair' ? msg.reading.titlePair : msg.reading.title)(topicName(entry.topic))
 			: ''
 	);
+	/** The day's limit was the plan's: the server says so, else what this page knows of the account. */
+	const onPlan = $derived(entry?.plan ?? account.plan?.active === true);
 	const others = $derived(entry ? topics.filter((t) => t !== entry.topic) : []);
 
 	let dialog = $state<HTMLDialogElement>();
+
+	// The server turned the reading away for a missing sign-in: the sign-in sheet can't show over this dialog, so the
+	// view closes, and the session opens it again once the reading goes on after the sign-in.
+	$effect(() => {
+		if (open && gate === 'sign_in') requestClose();
+	});
+	$effect(() => {
+		reading.reopen = () => openReadingView();
+		return () => (reading.reopen = null);
+	});
 	let scroller = $state<HTMLElement>();
 
 	let copied = $state(false);
@@ -150,9 +169,20 @@
 		</header>
 		<div class="body" bind:this={scroller}>
 			{#if entry && ctx}
-				<p class="notice">{msg.reading.notice}</p>
+				{#if gate !== 'plan' && gate !== 'limit'}<p class="notice">{msg.reading.notice}</p>{/if}
 
-				{#if entry.status === 'failed' && entry.reason === 'busy'}
+				{#if gate === 'plan'}
+					<PlanOffer where="reading" reason="plan" />
+				{:else if gate === 'limit'}
+					<p class="message" role="status">{onPlan ? msg.reading.limitPlan : msg.reading.limitFree}</p>
+					{#if !onPlan}<PlanOffer where="reading" />{/if}
+				{:else if gate === 'sign_in'}
+					<!-- Waiting for a sign-in (the view normally closes for it): never the "stopped early" line. -->
+					<div class="stopped" role="status">
+						<p>{msg.account.readNeedsAccount}</p>
+						<button type="button" class="ghost" onclick={() => reading.retry()}>{msg.account.signIn}</button>
+					</div>
+				{:else if entry.status === 'failed' && entry.reason === 'busy'}
 					<p class="message" role="status">{msg.reading.busy}</p>
 				{:else if entry.status === 'failed' && entry.reason === 'unavailable'}
 					<p class="message" role="status">{msg.reading.unavailable}</p>
@@ -177,6 +207,10 @@
 							<h3>{msg.reading.summary}</h3>
 							<p>{showNames(entry.summary ?? "", distinctNames(people.pairNames, msg), msg)}</p>
 						</section>
+						{#if entry.short}
+							<p class="short">{msg.reading.shortNote}</p>
+							<PlanOffer where="short_end" />
+						{/if}
 						<p class="disclaimer">{msg.reading.disclaimer}</p>
 
 						<div class="keep">
@@ -216,7 +250,8 @@
 	@keyframes rise { from { opacity: 0; transform: translateY(0.75rem); } }
 
 	.bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.625rem 0.75rem 0.625rem 1.5rem; border-bottom: 1px solid var(--line); }
-	h2 { margin: 0; font: 500 1.125rem/1.2 var(--serif); color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+	/* keep-all: a CJK heading breaks at its spaces and marks, not inside a word. */
+	h2 { margin: 0; font: 500 1.125rem/1.2 var(--serif); color: var(--ink); word-break: keep-all; line-break: strict; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 	.x { flex: none; display: grid; place-items: center; width: 2.25rem; height: 2.25rem; padding: 0; background: none; border: 1px solid var(--line); border-radius: 50%; color: var(--ink); font: 400 1.25rem/1 var(--sans); }
 	.x:hover { border-color: var(--metal); color: var(--metal); transform: none; }
 	.tools { flex: none; display: flex; align-items: center; gap: 0.5rem; }
@@ -239,6 +274,7 @@
 	.summary { margin-top: 2.5rem; padding-top: 1.75rem; border-top: 1px solid var(--line); }
 	.summary h3 { margin: 0 0 0.5rem; font: 500 1.25rem var(--serif); }
 	.summary p { margin: 0; font-size: 1rem; line-height: 1.65; }
+	.short { margin: 1.5rem 0 0; color: var(--dim); font-size: 0.9375rem; line-height: 1.5; }
 	.disclaimer { margin: 1.25rem 0 0; color: var(--faint); font-size: 0.8125rem; font-style: italic; }
 
 	.keep, .more { margin-top: 2.25rem; }

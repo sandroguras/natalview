@@ -12,6 +12,7 @@
 	import ReadingButton from './ReadingButton.svelte';
 	import { tick } from 'svelte';
 	import { downloadBlob, downloadText } from '$lib/ui/download';
+	import { signedInFirst } from '$lib/account/signedInFirst';
 	import { plainWheelSvg } from '$lib/wheel/plain';
 	import { useSky } from '$lib/transits/context';
 	import { dayMonthYear, jdToDate } from '$lib/transits/text';
@@ -82,6 +83,9 @@
 	}
 
 	function download() {
+		signedInFirst(downloadNow);
+	}
+	function downloadNow() {
 		downloadText(txtFilename(meta), buildAiText(chart, meta, topic, msg));
 		track('download_txt', { place });
 	}

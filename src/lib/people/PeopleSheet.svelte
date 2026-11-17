@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { flushSync, tick, untrack } from 'svelte';
 	import { fade, fly } from 'svelte/transition';
+	import { planDate } from '$lib/account/plan';
 	import { account } from '$lib/account/store.svelte';
 	import { i18n } from '$lib/i18n/locale.svelte';
 	import { lockScroll } from '$lib/ui/scrollLock';
@@ -23,6 +24,7 @@
 	} = $props();
 	const m = $derived(i18n.m.people);
 	const a = $derived(i18n.m.account);
+	const pm = $derived(a.plan);
 	let closeBtn = $state<HTMLButtonElement | null>(null);
 	let sheetEl = $state<HTMLElement | null>(null);
 	let deleteBtn = $state<HTMLButtonElement | null>(null);
@@ -109,6 +111,18 @@
 		// Still open (people saved in this browser): Sign out is gone, focus stays in the sheet.
 		if (done && people.sheet.open) closeBtn?.focus();
 	}
+	/** The plan line's button (Get the monthly plan, or Manage): on its way, or what stopped it. */
+	let planBusy = $state(false);
+	let planProblem = $state<'unavailable' | 'failed' | null>(null);
+	async function planAction() {
+		if (planBusy) return;
+		planBusy = true;
+		planProblem = null;
+		const r = account.plan?.active ? await account.portal() : await account.checkout('account');
+		// Redirected: the page is going away. has_plan: the plan is read again and the line changes.
+		if (r === 'unavailable' || r === 'failed') planProblem = r;
+		if (r !== 'redirected') planBusy = false;
+	}
 	/** The question replaces the link; focus goes to Cancel, the safe answer. */
 	function askDelete() {
 		flushSync(() => (deleting = 'ask'));
@@ -159,6 +173,13 @@
 					<button type="button" class="link" aria-busy={signingOut === 'busy'} onclick={signOut}>{a.signOut}</button>
 				</p>
 				{#if signingOut === 'failed'}<p class="unread" role="alert">{a.signOutFailed}</p>{/if}
+				{#if account.plan}
+					<div class="plan">
+						<span class="what">{account.plan.active ? (account.plan.renews ? pm.renews : pm.ends)(planDate(account.plan.until, i18n.locale)) : pm.free}</span>
+						<button type="button" aria-busy={planBusy} onclick={planAction}>{account.plan.active ? pm.manage : pm.getMonthly}</button>
+					</div>
+					{#if planProblem}<p class="unread" role="alert">{planProblem === 'unavailable' ? pm.unavailable : pm.failed}</p>{/if}
+				{/if}
 			{:else if account.status === 'out' && people.list.length > 0}
 				<div class="keep">
 					<p>{a.keepBanner}</p>
@@ -211,6 +232,10 @@
 	.acct { display: flex; align-items: center; gap: 1rem; margin: 0 0 0.75rem; font-size: 0.8125rem; color: var(--dim); }
 	.who { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 	.acct .link { flex: none; margin-left: auto; }
+	/* The plan: what the account has, and the button that gets or manages it. */
+	.plan { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin: 0 0 1rem; padding: 0.75rem 0.875rem; border: 1px solid var(--line); border-radius: 0.375rem; }
+	.plan .what { flex: 1 1 10rem; min-width: 0; font-size: 0.875rem; }
+	.plan button { flex: none; min-height: 2.75rem; padding: 0.5rem 1rem; background: var(--metal); border: 1px solid var(--metal); color: var(--btn-ink); }
 	/* Signed out with people in this browser: why to sign in, and the button. */
 	.keep { display: flex; flex-wrap: wrap; align-items: center; gap: 0.625rem 1rem; margin: 0 0 1rem; padding: 0.75rem 0.875rem; border: 1px solid color-mix(in srgb, var(--metal) 45%, transparent); border-radius: 0.375rem; background: color-mix(in srgb, var(--metal) 8%, transparent); }
 	.keep p { flex: 1 1 12rem; margin: 0; font-size: 0.875rem; }

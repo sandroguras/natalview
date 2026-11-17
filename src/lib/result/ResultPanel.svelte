@@ -4,12 +4,10 @@
 	import { LOCALE_INFO } from '$lib/i18n/locales';
 	import { dateEcho } from '$lib/time/dates';
 	import type { Chart } from '$lib/astro/types';
-	import { track } from '$lib/analytics';
 	import { chartSummary } from '$lib/content/placements';
 	import type { ExportMeta } from '$lib/export/aiText';
 	import type { ReadingTopic } from '$lib/reading/types';
 	import type { ShareState } from '$lib/share/link';
-	import DeepReadingModal from './DeepReadingModal.svelte';
 	import ResultActions from './ResultActions.svelte';
 	import AddPairButton from './AddPairButton.svelte';
 	import SavePerson from '$lib/people/SavePerson.svelte';
@@ -39,7 +37,6 @@
 	} = $props();
 
 	const msg = $derived(i18n.m);
-	let deepOpen = $state(false);
 	const skyOf = useSky();
 	/** With the day's sky on, the Your sky block takes the summary's place; everything else stays. */
 	const skyOn = $derived(!!skyOf()?.on);
@@ -76,16 +73,12 @@
 	<ResultActions {chart} {meta} {share} bind:topic place="top" {onexpand} {onsettle} />
 	{#if form}<SavePerson {chart} {form} />{/if}
 	{#if onpair}<AddPairButton onclick={onpair} />{/if}
-	<button class="deep" onclick={() => { deepOpen = true; track('click_deep_reading'); }}>
-		<span>{msg.buttons.deep}</span><em>$3</em>
-	</button>
 	{#if shared && onnew}
 		<button class="own" onclick={onnew}>{msg.buttons.makeOwn}</button>
 	{/if}
 	<button class="edit" onclick={onedit}>{msg.buttons.editDetails}</button>
 </div>
 
-<DeepReadingModal bind:open={deepOpen} />
 
 <style>
 	/* A slow fade-in that never blocks: the buttons work from the first frame. */
@@ -116,8 +109,6 @@
 	.big3 li { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: baseline; font: 400 clamp(1.6875rem, 2.8vw, 2.25rem)/1.22 var(--serif); }
 	.big3 small { font: 600 0.625rem var(--sans); letter-spacing: 0.13em; text-transform: uppercase; color: var(--dim); min-width: 3.25rem; }
 	.blurb { color: var(--dim); margin: 0 0 0.875rem; max-width: 42ch; font-size: 0.875rem; }
-	.deep { width: 100%; margin-top: 1.25rem; padding: 0.75rem; background: transparent; border: 1px solid var(--metal); color: var(--metal); display: flex; justify-content: space-between; align-items: center; gap: 0.625rem; text-align: left; }
-	.deep em { font: 500 0.8125rem var(--mono); font-style: normal; }
 	.shared { margin: 0 0 0.875rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--line); font-size: 0.8125rem; color: var(--dim); }
 	.shared span { display: block; margin-bottom: 0.25rem; font: 600 0.625rem var(--sans); letter-spacing: 0.13em; text-transform: uppercase; color: var(--metal); }
 	.own { width: 100%; margin-top: 0.5rem; padding: 0.75rem; background: transparent; border: 1px solid var(--line); color: var(--ink); }
@@ -130,6 +121,5 @@
 	@media (pointer: coarse) {
 		.own { min-height: 2.75rem; }
 		.edit { display: flex; align-items: center; min-height: 2.75rem; padding: 0 1rem; margin-top: 0.75rem; }
-		.deep { min-height: 3rem; }
 	}
 </style>

@@ -60,6 +60,7 @@
 	import PeopleChips from '$lib/people/PeopleChips.svelte';
 	import PeopleSheet from '$lib/people/PeopleSheet.svelte';
 	import SignInSheet from '$lib/account/SignInSheet.svelte';
+	import PlanNotice from '$lib/account/PlanNotice.svelte';
 
 	const msg = $derived(i18n.m);
 
@@ -201,6 +202,8 @@
 		skyRaf = requestAnimationFrame(frame);
 	}
 	onMount(() => () => cancelAnimationFrame(skyRaf));
+	// Readings belong to the account that asked for them: a sign-out empties the session.
+	onMount(() => reading.watchAccount());
 	const wheelSky = $derived(skyHere && sky?.on ? { points: sky.sky, selected: sky.selected, t: skyT } : null);
 	/** The pair view always shows finished wheels: switching redraws at once. */
 	const wheelT = $derived(paired ? Infinity : t);
@@ -888,6 +891,7 @@
 <PeopleSheet onopen={openPerson} onnew={newChart} />
 <!-- After My people: Sign in opens over it, and closing it hands focus back to that sheet. -->
 <SignInSheet />
+<PlanNotice />
 
 {#if tableWaiting}
 	<!-- Just the chevron: a caption under it got lost over the text and the background. -->

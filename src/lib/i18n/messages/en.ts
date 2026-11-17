@@ -10,14 +10,14 @@ const ordinal = (n: number) => {
 const en = {
 	head: {
 		title: 'NatalView: your exact birth chart, free and made for AI',
-		description: 'Your exact natal chart, free and without signup. Get a free reading right here, or download it for your own AI.'
+		description: 'Your exact natal chart, free and without signup. Sign in for a reading, or to download the chart for your own AI.'
 	},
 	hero: {
 		/** The heading is three parts: before, the highlighted phrase, after. */
 		titleBefore: 'The sky,',
 		titleAccent: 'the moment',
 		titleAfter: 'you arrived.',
-		lede: 'Your exact chart, with a free reading right here, or download it for your own AI.',
+		lede: 'Your exact chart, free. Sign in for a reading right here, or get the text for your own AI.',
 		/** The Compatibility tab's heading: the first line, then the highlighted phrase under it. */
 		pairTitleBefore: 'Two skies,',
 		pairTitleAccent: 'side by side.',
@@ -134,10 +134,8 @@ const en = {
 		share: 'Share',
 		copyLink: 'Copy link',
 		copied: 'Copied',
-		deep: 'Deep reading, year ahead',
 		makeOwn: 'Make your own chart',
-		editDetails: 'Edit details',
-		gotIt: 'Got it'
+		editDetails: 'Edit details'
 	},
 	download: {
 		image: 'Image',
@@ -165,11 +163,6 @@ const en = {
 		/** Over "Copy link" while incognito is on. */
 		incognitoOn: 'Incognito is on'
 	},
-	deep: {
-		title: 'Deep reading',
-		body: 'Coming soon. We’re checking whether people want this. Nothing was charged.',
-		hint: 'Meanwhile, “Get my reading” writes a free reading for you right here.'
-	},
 	/** The on-site reading: the button, the reading view and its messages. */
 	reading: {
 		get: 'Get my reading',
@@ -179,6 +172,8 @@ const en = {
 		sub: (topic: string) => `written here, just for you: ${topic}`,
 		privacy: 'Your chart (planet positions, never your name) is sent to Anthropic’s Claude to write the reading. It isn’t used for training, and we don’t keep your chart or your reading.',
 		title: (topic: string) => `Your reading · ${topic}`,
+		/** The view's title when there is no reading to name (the account turned it away). */
+		titlePlain: 'Your reading',
 		titlePair: (topic: string) => `Your compatibility · ${topic}`,
 		close: 'Close',
 		notice: 'We don’t keep your reading. If you leave or refresh this page, it’s gone, so save it before you go.',
@@ -199,11 +194,16 @@ const en = {
 		more: 'Read another side of your chart',
 		morePair: 'Another side of the two of you',
 		/** Above the Buy me a coffee button at the end of a finished reading. */
-		tipLead: 'Readings here are free. If this one was useful to you:',
+		tipLead: 'If this reading was useful to you:',
 		busy: 'You’ve had a lot of readings for now. Please come back later.',
 		unavailable: 'Readings are resting right now. Please try again later.',
 		stopped: 'The reading stopped early.',
 		retry: 'Try again',
+		/** Under a short reading's summary, over the plan offer. */
+		shortNote: 'This was the short reading. The plan has the full one.',
+		/** The day's readings are used up: on the free account, and on the plan. */
+		limitFree: '3 short readings a day. More tomorrow, or every reading with the plan.',
+		limitPlan: '30 readings a day. More tomorrow.',
 		orb: (orb: string) => `orb ${orb}`,
 		house: (n: number) => `house ${n}`
 	},
@@ -246,7 +246,9 @@ const en = {
 		places: 'Places: GeoNames (CC BY 4.0)',
 		purpose: 'For entertainment and self-reflection',
 		/** The link to the privacy page. */
-		privacy: 'Privacy'
+		privacy: 'Privacy',
+		/** The link to the terms page. */
+		terms: 'Terms'
 	},
 	/** The instructions part of the AI text. The chart data under it always stays in English. */
 	ai: {
@@ -284,7 +286,7 @@ const en = {
 		/** Title and description of the page opened on Compatibility (/compatibility/), for search and link previews. */
 		head: {
 			title: 'Compatibility by birth date: free synastry chart for two | NatalView',
-			description: 'Compare two birth charts for free, without signup: both wheels side by side, the aspects between you and a reading written right on the page.'
+			description: 'Compare two birth charts for free, without signup: both wheels side by side and the aspects between you.'
 		},
 		add: 'Compatibility: add a second person',
 		firstPerson: 'First person',
@@ -428,18 +430,48 @@ const en = {
 		deleteAgain: 'For safety, sign in again, then delete.',
 		/** The sign-in sheet's first line when it opened from "Save to My people". */
 		saveNeedsAccount: 'Sign in to save charts to My people.',
+		/** The sign-in sheet's first line when a reading, or the text for AI, needs an account. */
+		readNeedsAccount: 'Sign in to read your chart. It’s free.',
+		/** Signed out, before a pair, sky or Vedic reading: those need the plan too, not just an account. */
+		readPlanNeedsAccount: 'Sign in first. Pair, sky and Vedic readings come with the monthly plan.',
+		textNeedsAccount: 'Sign in to download the text for AI. It’s free.',
 		/** Signed in, the account's list couldn't be read: in My people, and on a save that was refused for it. */
 		listFailed: 'Couldn’t load your charts. Check the connection and reload.',
 		/** In My people, when Sign out didn't reach the server: still signed in. */
 		signOutFailed: 'Couldn’t sign out. Check the connection and try again.',
 		/** Signed in, with nobody saved yet: where the list would be in My people. */
-		empty: 'No one saved yet. Make a chart and save it here.'
+		empty: 'No one saved yet. Make a chart and save it here.',
+		/** The monthly plan: the offer card, the account line in My people, and the notice after paying. */
+		plan: {
+			title: 'Every reading, in full',
+			/** The price keeps its figure; the words around it are the language's. */
+			price: '$4.99 a month',
+			line1: 'Every full reading: your chart by topic, a pair, the sky on any day, the Vedic chart',
+			line2: 'Up to 30 readings a day',
+			line3: 'Cancel any time',
+			reasonPlan: 'The full reading is part of the monthly plan.',
+			reasonLimit: 'You have used today’s readings. The plan has up to 30 a day.',
+			get: 'Get the plan',
+			fine: 'Payment by Stripe through Link. Tax may be added at checkout.',
+			terms: 'Terms',
+			unavailable: 'Payments aren’t available right now. Try again later.',
+			failed: 'Couldn’t start the payment. Check the connection and try again.',
+			free: 'Free account',
+			getMonthly: 'Get the monthly plan',
+			/** `renews 17 Dec 2026` in My people. */
+			renews: (date: string) => `Monthly plan · renews ${date}`,
+			/** `ends 17 Dec 2026` in My people. */
+			ends: (date: string) => `Monthly plan · ends ${date}`,
+			manage: 'Manage',
+			on: 'Your monthly plan is on.',
+			dismiss: 'Close'
+		}
 	},
 	/** The Vedic (Jyotish) chart page at /vedic. */
 	vedic: {
 		head: {
 			title: 'Vedic chart (Jyotish): free birth chart with nakshatras and dashas | NatalView',
-			description: 'Your Vedic birth chart, free and without signup: the square chart, nakshatras, your current period and a reading written right on the page.'
+			description: 'Your Vedic birth chart, free and without signup: the square chart, nakshatras and your current period.'
 		},
 		/** The heading: the first line, then the highlighted phrase under it. */
 		titleBefore: 'Your chart,',
@@ -625,7 +657,7 @@ const en = {
 			}
 		},
 		natal: [
-			{ q: 'Is NatalView free?', a: 'Yes. The chart, the full table of positions and the reading on this page are free, and none of it needs an account.' },
+			{ q: 'Is NatalView free?', a: 'The chart and the full table of positions are free, with no account. A free account saves your charts, writes short readings (3 a day) and gives the text for AI. The monthly plan, $4.99 a month, has every full reading.' },
 			{ q: 'Do I need my exact birth time?', a: 'For the rising sign and the houses, yes: the rising sign changes about every two hours. Without a time you still get every planet in its sign; just tick the box for an unknown birth time.' },
 			{ q: 'Which zodiac and house system does it use?', a: 'The tropical zodiac and Placidus houses, as most Western astrologers use. Under Settings you can switch to the sidereal zodiac or to another house system, such as Whole Sign, Koch or Equal.' },
 			{ q: 'How accurate is the chart?', a: 'Positions come from the Swiss Ephemeris, the same data professional astrology software uses, for your exact minute and place, with the time zone and daylight saving of that date.' },
@@ -634,7 +666,7 @@ const en = {
 		pair: [
 			{ q: 'How does compatibility work here?', a: 'Both birth charts are calculated and laid side by side. The aspects between one person’s planets and the other’s show where you flow easily and where you rub, the way astrologers read synastry.' },
 			{ q: 'Do we both need exact birth times?', a: 'It helps but is not required. Without a time the rising sign and houses are left out for that person, while the planets still compare.' },
-			{ q: 'Is it free?', a: 'Yes. Both charts, the table of aspects between them and the reading on this page are free, with no signup.' },
+			{ q: 'Is it free?', a: 'Both charts and the table of aspects between them are free, with no signup. The full compatibility reading is part of the monthly plan, $4.99 a month.' },
 			{ q: 'Is anything stored?', a: 'Only what you save to My people, encrypted in your account. Otherwise both charts are calculated in your browser, and nothing about either person is saved on a server. A reading sends only the computed charts, and nothing is kept.' }
 		],
 		vedic: [

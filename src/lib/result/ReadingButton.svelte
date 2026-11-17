@@ -34,8 +34,8 @@
 	);
 
 	function read(e: MouseEvent) {
-		reading.start(topic, place);
-		openReadingView(e.currentTarget as HTMLElement);
+		// Signed out, a sign-in opens instead; the view opens by itself once the reading goes on.
+		if (reading.start(topic, place)) openReadingView(e.currentTarget as HTMLElement);
 	}
 </script>
 

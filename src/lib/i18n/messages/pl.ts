@@ -22,13 +22,13 @@ const inSign = (sign: string) => IN_SIGN[sign] ?? `w znaku ${sign}`;
 const pl: Messages = {
 	head: {
 		title: 'NatalView: dokładny horoskop urodzeniowy, darmowy i gotowy dla AI',
-		description: 'Twój dokładny horoskop urodzeniowy, za darmo i bez rejestracji. Otrzymaj darmowy odczyt tutaj albo pobierz horoskop dla własnej AI.'
+		description: 'Twój dokładny horoskop urodzeniowy, za darmo i bez rejestracji. Zaloguj się po odczyt albo po pobranie horoskopu dla własnej AI.'
 	},
 	hero: {
 		titleBefore: 'Niebo',
 		titleAccent: 'w chwili',
 		titleAfter: 'twoich narodzin.',
-		lede: 'Twój dokładny horoskop z darmowym odczytem tutaj. Albo pobierz go dla własnej AI.',
+		lede: 'Twój dokładny horoskop za darmo. Zaloguj się po odczyt tutaj albo po tekst dla własnej AI.',
 		pairTitleBefore: 'Dwa nieba,',
 		pairTitleAccent: 'jedno spotkanie.',
 		pairLede: 'Ty i ktoś, na kim ci zależy: zobacz, gdzie spotykają się wasze horoskopy.'
@@ -140,10 +140,8 @@ const pl: Messages = {
 		share: 'Udostępnij',
 		copyLink: 'Kopiuj link',
 		copied: 'Skopiowano',
-		deep: 'Pełny odczyt, prognoza na rok',
 		makeOwn: 'Zrób własny horoskop',
-		editDetails: 'Edytuj dane',
-		gotIt: 'Rozumiem'
+		editDetails: 'Edytuj dane'
 	},
 	download: {
 		image: 'Obraz',
@@ -171,11 +169,6 @@ const pl: Messages = {
 		/** Over "Copy link" while incognito is on. */
 		incognitoOn: 'Tryb incognito jest włączony'
 	},
-	deep: {
-		title: 'Pełny odczyt',
-		body: 'Już wkrótce. Sprawdzamy, czy ludzie tego chcą. Nie pobraliśmy żadnej opłaty.',
-		hint: 'Tymczasem przycisk „Otrzymaj swój odczyt” przygotuje dla ciebie darmowy odczyt od razu tutaj.'
-	},
 	/** The on-site reading: the button, the reading view and its messages. */
 	reading: {
 		get: 'Otrzymaj swój odczyt',
@@ -185,6 +178,8 @@ const pl: Messages = {
 		sub: (topic: string) => `pisany tutaj, tylko dla ciebie: ${topic}`,
 		privacy: 'Twój horoskop (położenia planet, nigdy twoje imię) trafia do modelu Claude firmy Anthropic, który pisze odczyt. Nie jest używany do trenowania, a my nie przechowujemy ani horoskopu, ani odczytu.',
 		title: (topic: string) => `Twój odczyt · ${topic}`,
+		/** The view's title when there is no reading to name (the account turned it away). */
+		titlePlain: 'Twój odczyt',
 		titlePair: (topic: string) => `Wasza zgodność · ${topic}`,
 		close: 'Zamknij',
 		notice: 'Nie przechowujemy twojego odczytu. Jeśli opuścisz lub odświeżysz tę stronę, odczyt zniknie, więc zapisz go przed wyjściem.',
@@ -205,11 +200,16 @@ const pl: Messages = {
 		more: 'Przeczytaj o innej stronie swojego horoskopu',
 		morePair: 'Inna strona waszej relacji',
 		/** Above the Buy me a coffee button at the end of a finished reading. */
-		tipLead: 'Odczyty są tu darmowe. Jeśli ten ci się przydał:',
+		tipLead: 'Jeśli ten odczyt ci się przydał:',
 		busy: 'Masz już za sobą sporo odczytów. Wróć trochę później.',
 		unavailable: 'Odczyty mają teraz przerwę. Spróbuj ponownie później.',
 		stopped: 'Odczyt urwał się za wcześnie.',
 		retry: 'Spróbuj ponownie',
+		/** Under a short reading's summary, over the plan offer. */
+		shortNote: 'To był krótki odczyt. Pełny ma plan.',
+		/** The day's readings are used up: on the free account, and on the plan. */
+		limitFree: '3 krótkie odczyty dziennie. Jutro będą kolejne, a z planem wszystkie.',
+		limitPlan: '30 odczytów dziennie. Jutro będą kolejne.',
 		orb: (orb: string) => `orb ${orb}`,
 		house: (n: number) => `dom ${n}`
 	},
@@ -250,7 +250,9 @@ const pl: Messages = {
 		engine: 'Obliczono za pomocą Swiss Ephemeris',
 		places: 'Miejsca: GeoNames (CC BY 4.0)',
 		purpose: 'Dla rozrywki i autorefleksji',
-		privacy: 'Prywatność'
+		privacy: 'Prywatność',
+		/** The link to the terms page. */
+		terms: 'Warunki'
 	},
 	ai: {
 		intro: [
@@ -286,7 +288,7 @@ const pl: Messages = {
 		/** Title and description of the page opened on Compatibility (/compatibility/), for search and link previews. */
 		head: {
 			title: 'Zgodność według daty urodzenia: darmowa synastria dla dwojga | NatalView',
-			description: 'Porównaj dwa horoskopy urodzeniowe za darmo i bez rejestracji: oba koła obok siebie, aspekty między wami i odczyt napisany od razu na stronie.'
+			description: 'Porównaj dwa horoskopy urodzeniowe za darmo i bez rejestracji: oba koła obok siebie i aspekty między wami.'
 		},
 		add: 'Zgodność: dodaj drugą osobę',
 		firstPerson: 'Pierwsza osoba',
@@ -423,16 +425,45 @@ const pl: Messages = {
 		deleteAgain: 'Dla bezpieczeństwa zaloguj się ponownie, a potem usuń konto.',
 		/** The sign-in sheet's first line when it opened from "Save to My people". */
 		saveNeedsAccount: 'Zaloguj się, aby zapisywać horoskopy w „Moi ludzie”.',
+		/** The sign-in sheet's first line when a reading, or the text for AI, needs an account. */
+		readNeedsAccount: 'Zaloguj się, aby przeczytać swój horoskop. To bezpłatne.',
+		readPlanNeedsAccount: 'Najpierw się zaloguj. Interpretacje pary, nieba i wedyjskiego horoskopu są w planie miesięcznym.',
+		textNeedsAccount: 'Zaloguj się, aby pobrać tekst dla AI. To bezpłatne.',
 		/** Signed in, the account's list couldn't be read: in My people, and on a save that was refused for it. */
 		listFailed: 'Nie udało się wczytać twoich horoskopów. Sprawdź połączenie i odśwież stronę.',
 		signOutFailed: 'Nie udało się wylogować. Sprawdź połączenie i spróbuj jeszcze raz.',
-		empty: 'Nikogo tu jeszcze nie ma. Zrób horoskop i zapisz go tutaj.'
+		empty: 'Nikogo tu jeszcze nie ma. Zrób horoskop i zapisz go tutaj.',
+		/** The monthly plan: the offer card, the account line in My people, and the notice after paying. */
+		plan: {
+			title: 'Każda interpretacja w całości',
+			/** The price keeps its figure; the words around it are the language's. */
+			price: '$4.99 miesięcznie',
+			line1: 'Każda pełna interpretacja: twój horoskop według tematów, para, niebo na dowolny dzień, wedyjski horoskop',
+			line2: 'Do 30 interpretacji dziennie',
+			line3: 'Rezygnacja w każdej chwili',
+			reasonPlan: 'Pełna interpretacja jest częścią planu miesięcznego.',
+			reasonLimit: 'Dzisiejsze interpretacje się skończyły. Plan daje do 30 dziennie.',
+			get: 'Wybierz plan',
+			fine: 'Płatność przez Stripe i Link. Przy płatności może zostać doliczony podatek.',
+			terms: 'Warunki',
+			unavailable: 'Płatności są teraz niedostępne. Spróbuj później.',
+			failed: 'Nie udało się rozpocząć płatności. Sprawdź połączenie i spróbuj ponownie.',
+			free: 'Darmowe konto',
+			getMonthly: 'Wybierz plan miesięczny',
+			/** `renews 17 Dec 2026` in My people. */
+			renews: (date: string) => `Plan miesięczny · odnowi się ${date}`,
+			/** `ends 17 Dec 2026` in My people. */
+			ends: (date: string) => `Plan miesięczny · do ${date}`,
+			manage: 'Zarządzaj',
+			on: 'Twój plan miesięczny jest aktywny.',
+			dismiss: 'Zamknij'
+		}
 	},
 	/** The Vedic (Jyotish) chart page at /vedic. */
 	vedic: {
 		head: {
 			title: 'Astrologia wedyjska (Jyotish): darmowy horoskop urodzeniowy z nakszatrami i daszami | NatalView',
-			description: 'Twój wedyjski horoskop urodzeniowy za darmo i bez rejestracji: kwadratowy horoskop, nakszatry, twój obecny okres i odczyt napisany od razu na stronie.'
+			description: 'Twój wedyjski horoskop urodzeniowy za darmo i bez rejestracji: kwadratowy horoskop, nakszatry i twój obecny okres.'
 		},
 		titleBefore: 'Twój horoskop,',
 		titleAccent: 'po wedyjsku.',
@@ -586,7 +617,7 @@ const pl: Messages = {
 			}
 		},
 		natal: [
-			{ q: 'Czy NatalView jest darmowy?', a: 'Tak. Horoskop, pełna tabela położeń i odczyt na tej stronie są darmowe i nie trzeba się nigdzie rejestrować.' },
+			{ q: 'Czy NatalView jest darmowy?', a: 'Horoskop i pełna tabela położeń są darmowe, bez konta. Darmowe konto zapisuje twoje horoskopy, pisze krótkie odczyty (3 dziennie) i daje tekst dla AI. Plan miesięczny, $4.99 miesięcznie, ma każdy pełny odczyt.' },
 			{ q: 'Czy potrzebuję dokładnej godziny urodzenia?', a: 'Do ascendentu i domów tak: ascendent zmienia się mniej więcej co dwie godziny. Bez godziny nadal zobaczysz każdą planetę w jej znaku; wystarczy zaznaczyć „Nie znam godziny urodzenia”.' },
 			{ q: 'Jaki zodiak i system domów są tu używane?', a: 'Zodiak tropikalny i domy Placidusa, jak u większości astrologów zachodnich. W „Ustawieniach” możesz przełączyć się na zodiak syderyczny albo inny system domów, np. całe znaki, Koch lub domy równe.' },
 			{ q: 'Jak dokładny jest horoskop?', a: 'Położenia pochodzą ze Swiss Ephemeris, tych samych danych, z których korzysta profesjonalne oprogramowanie astrologiczne, dla twojej dokładnej minuty i miejsca, ze strefą czasową i czasem letnim obowiązującymi tego dnia.' },
@@ -595,7 +626,7 @@ const pl: Messages = {
 		pair: [
 			{ q: 'Jak działa tutaj zgodność?', a: 'Oba horoskopy urodzeniowe są obliczane i kładzione obok siebie. Aspekty między planetami jednej osoby a planetami drugiej pokazują, gdzie dogadujecie się bez trudu, a gdzie się ścieracie: tak astrologowie czytają synastrię.' },
 			{ q: 'Czy potrzebne są dokładne godziny urodzenia obu osób?', a: 'Przydają się, ale nie są konieczne. Jeśli godzina jest nieznana, ascendent i domy tej osoby są pomijane, a planety i tak są porównywane.' },
-			{ q: 'Czy to za darmo?', a: 'Tak. Oba horoskopy, tabela aspektów między nimi i odczyt na tej stronie są darmowe, bez rejestracji.' },
+			{ q: 'Czy to za darmo?', a: 'Oba horoskopy i tabela aspektów między nimi są darmowe, bez rejestracji. Pełny odczyt zgodności należy do planu miesięcznego, $4.99 miesięcznie.' },
 			{ q: 'Czy coś jest zapisywane?', a: 'Tylko to, co zapiszesz w „Moi ludzie”, zaszyfrowane na twoim koncie. W przeciwnym razie oba horoskopy są obliczane w twojej przeglądarce i nic o żadnej z tych osób nie jest zapisywane na serwerze. Do odczytu wysyłane są tylko obliczone horoskopy i nic nie zostaje zapisane.' }
 		],
 		vedic: [

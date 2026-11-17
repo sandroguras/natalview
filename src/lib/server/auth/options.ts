@@ -1,6 +1,7 @@
 // Better Auth's settings, with everything that depends on the environment passed in. No $env or $app imports here,
 // so Better Auth's CLI can load this file (through scripts/auth-config.ts) to write the schema.
 import type { BetterAuthOptions } from 'better-auth';
+import { APIError } from 'better-auth/api';
 import { emailOTP } from 'better-auth/plugins/email-otp';
 import type { Kysely } from 'kysely';
 import type { Database } from '../db/types';
@@ -11,12 +12,14 @@ export interface AuthDeps {
 	secret: string;
 	/** The site's own address; left out, Better Auth takes it from each request. */
 	baseURL?: string;
-	/** The exact origins (no wildcards) whose pages may call the auth routes, besides the base URL's own. */
+	/** The origins whose pages may call the auth routes, besides the base URL's own: exact, or in dev DEV_ORIGINS (see origins.ts). */
 	trustedOrigins: string[];
 	/** Both Google values, or nothing: then there is no Google sign-in. */
 	google?: { clientId: string; clientSecret: string };
 	/** Mails a sign-in code to an address. */
 	sendCode: (to: string, code: string) => Promise<void>;
+	/** Runs before a user is deleted (cancels their plan). A failure stops the deletion: the account stays. */
+	beforeDeleteUser?: (user: { id: string }) => Promise<void>;
 }
 
 /**
@@ -44,7 +47,21 @@ export function authOptions(deps: AuthDeps) {
 		socialProviders: deps.google
 			? { google: { clientId: deps.google.clientId, clientSecret: deps.google.clientSecret } }
 			: {},
-		user: { deleteUser: { enabled: true } },
+		user: {
+			deleteUser: {
+				enabled: true,
+				beforeDelete: async (user) => {
+					try {
+						await deps.beforeDeleteUser?.(user);
+					} catch (e) {
+						// The kind of failure only. APIError, not the raw error: the client gets a normal error answer, and the
+						// account stays (the user row is deleted only after this returns).
+						console.error('account deletion stopped', (e as { code?: string }).code ?? (e as Error).name);
+						throw new APIError('INTERNAL_SERVER_ERROR', { message: 'Could not end the plan, so the account was kept' });
+					}
+				}
+			}
+		},
 		account: { encryptOAuthTokens: true },
 		disabledPaths: UNUSED_CODE_ROUTES,
 		// Kept in the database: a Vercel function's memory lasts one instance, so it can't count across requests.

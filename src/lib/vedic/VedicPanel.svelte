@@ -1,11 +1,9 @@
 <script lang="ts">
-	import { track } from '$lib/analytics';
 	import { SIGN_GLYPHS, elementOf } from '$lib/astro/glyphs';
 	import type { ExportMeta } from '$lib/export/aiText';
 	import { i18n } from '$lib/i18n/locale.svelte';
 	import { LOCALE_INFO } from '$lib/i18n/locales';
 	import type { ReadingTopic } from '$lib/reading/types';
-	import DeepReadingModal from '$lib/result/DeepReadingModal.svelte';
 	import type { ShareState } from '$lib/share/link';
 	import { dateEcho } from '$lib/time/dates';
 	import type { ChartStyle } from './chartStyle';
@@ -18,7 +16,7 @@
 	/**
 	 * The Vedic result beside the chart, in the Western result panel's order: who it is for when it came from a link,
 	 * the big three, a short summary and the period now, what an unknown birth time leaves out, the reading with
-	 * Download and Share, the deep reading, and the ways on (cast your own, edit the details). The switch over it
+	 * Download and Share, and the ways on (cast your own, edit the details). The switch over it
 	 * (on the page) leads to the same birth as a Western chart.
 	 */
 	let {
@@ -45,7 +43,6 @@
 
 	/** Lagna, Moon sign, Moon's nakshatra (the pictures show the same three). */
 	const big3 = $derived(bigThree(chart, m, intl));
-	let deepOpen = $state(false);
 
 	/** "10 March 1990, 09:15 · Kyiv, Ukraine", as the Western shared chart says it. */
 	const sharedLine = $derived(`${dateEcho(meta.date, LOCALE_INFO[i18n.locale].intl)}${meta.time ? `, ${meta.time}` : ''} · ${meta.placeLabel}`);
@@ -74,14 +71,10 @@
 
 	<!-- The reading, Download and Share; the Share menu carries the link. -->
 	<VedicActions {chart} {meta} {share} {style} bind:topic place="top" {onsettle} />
-	<button class="deep" onclick={() => { deepOpen = true; track('click_deep_reading', { mode: 'vedic' }); }}>
-		<span>{m.buttons.deep}</span><em>$3</em>
-	</button>
 	{#if shared}<button class="own" onclick={onnew}>{m.buttons.makeOwn}</button>{/if}
 	<button class="edit" onclick={onedit}>{m.buttons.editDetails}</button>
 </div>
 
-<DeepReadingModal bind:open={deepOpen} />
 
 <style>
 	/* The home result panel's entrance: a slow fade-in that never blocks (the buttons work from the first frame),
@@ -116,16 +109,12 @@
 	.blurb { color: var(--dim); margin: 0 0 0.875rem; max-width: 42ch; font-size: 0.875rem; }
 	.blurb:empty { display: none; }
 	.note { color: var(--metal); font-size: 0.75rem; margin: 0 0 0.625rem; }
-	/* "Deep reading $3", as on the Western panel. */
-	.deep { width: 100%; margin-top: 1.25rem; padding: 0.75rem; background: transparent; border: 1px solid var(--metal); color: var(--metal); display: flex; justify-content: space-between; align-items: center; gap: 0.625rem; text-align: left; }
-	.deep em { font: 500 0.8125rem var(--mono); font-style: normal; }
 	.own { width: 100%; margin-top: 0.5rem; padding: 0.75rem; background: transparent; border: 1px solid var(--line); color: var(--ink); }
 	.own:hover { border-color: var(--metal); }
 	.edit { display: block; margin: 1.25rem auto 0; background: none; border: 0; color: var(--dim); font: 400 0.75rem var(--sans); text-decoration: underline; text-underline-offset: 0.1875rem; }
 	.edit:hover { color: var(--metal); transform: none; }
 	/* Touch: 44px targets. */
 	@media (pointer: coarse) {
-		.deep { min-height: 3rem; }
 		.own { min-height: 2.75rem; }
 		.edit { display: flex; align-items: center; min-height: 2.75rem; padding: 0 1rem; margin-top: 0.75rem; }
 	}

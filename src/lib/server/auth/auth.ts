@@ -7,6 +7,7 @@ import { betterAuth } from 'better-auth';
 import { sql } from 'kysely';
 import { sveltekitCookies } from 'better-auth/svelte-kit';
 import { AuthNotConfiguredError } from '../notConfigured';
+import { DEV_ORIGINS } from './origins';
 import { requestLocale, sendCode } from './mail';
 import { authOptions } from './options';
 
@@ -28,13 +29,16 @@ function baseURL(): string | undefined {
 	return host ? `https://${host}` : undefined;
 }
 
-/** natalview.com always; a preview's own two addresses on a preview; the local dev server in dev. Nothing wider. */
-function trustedOrigins(): string[] {
+/**
+ * natalview.com always; a preview's own two addresses on a preview; in dev the local dev server on any localhost port
+ * (DEV_ORIGINS, read by Better Auth and by billing's isTrustedOrigin). Nothing wider.
+ */
+export function trustedOrigins(): string[] {
 	const origins = ['https://natalview.com'];
 	if (!isProduction()) {
 		for (const host of [env.VERCEL_URL, env.VERCEL_BRANCH_URL]) if (host) origins.push(`https://${host}`);
 	}
-	if (dev) origins.push('http://localhost:5173');
+	if (dev) origins.push(DEV_ORIGINS);
 	return origins;
 }
 
@@ -72,7 +76,13 @@ async function create() {
 		baseURL: baseURL(),
 		trustedOrigins: trustedOrigins(),
 		google,
-		sendCode: sendCodeForRequest
+		sendCode: sendCodeForRequest,
+		// Cancels the plan at Stripe first; a failure stops the deletion (see options.ts). Loaded here, when an account is
+		// deleted, so Better Auth's start (every signed-in request) doesn't load billing and the Stripe SDK.
+		beforeDeleteUser: async (user) => {
+			const [{ cancelBilling }, { getStripe }] = await Promise.all([import('$lib/server/billing/handle'), import('$lib/server/billing/stripe')]);
+			await cancelBilling(getStripe, db, user.id);
+		}
 	});
 	// sveltekitCookies goes last: it copies cookies set by server-side calls onto the SvelteKit response.
 	return betterAuth({ ...options, plugins: [...options.plugins, sveltekitCookies(getRequestEvent)] });

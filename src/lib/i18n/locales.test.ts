@@ -47,17 +47,6 @@ describe('LOCALE_INFO', () => {
 	});
 });
 
-describe('the paid button', () => {
-	it('no longer promises compatibility (owner, 2026-11-07)', async () => {
-		const words = /compatib|kompatib|kompatyb|zgodno|dopasow|совмест|сумісн|uyum|相性|合盘|配对|Partnerschaft|affinit/i;
-		for (const l of LOCALES) {
-			const m = await loadMessages(l);
-			expect(m.buttons.deep, l).not.toMatch(words);
-			expect(JSON.stringify(m.deep), l).not.toMatch(words);
-		}
-	});
-});
-
 describe('pagePath', () => {
 	it('puts the home page at the language root', () => {
 		expect(pagePath('en', 'home')).toBe('/');

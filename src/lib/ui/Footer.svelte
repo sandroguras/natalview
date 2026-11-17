@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { privacyPath } from '$lib/content/sitePrivacy';
+	import { termsPath } from '$lib/content/siteTerms';
 	import { i18n } from '$lib/i18n/locale.svelte';
 	import TipLink from './TipLink.svelte';
 	const m = $derived(i18n.m);
@@ -12,6 +13,7 @@
 	<span>{m.footer.purpose}</span>
 	<!-- Russian and Ukrainian have their own privacy page; every other language links the English one. -->
 	<a href={privacyPath(i18n.locale)}>{m.footer.privacy}</a>
+	<a href={termsPath(i18n.locale)}>{m.footer.terms}</a>
 	<!-- Bottom-right corner: pushed to the end of the last row. -->
 	<span class="tip"><TipLink place="footer" /></span>
 </footer>

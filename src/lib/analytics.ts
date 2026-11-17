@@ -12,7 +12,6 @@ export const ANALYTICS_EVENTS = [
 	'share_pair',
 	'open_shared',
 	'start_own',
-	'click_deep_reading',
 	'click_tip',
 	'theme_toggle',
 	'calc_mismatch',
@@ -23,6 +22,8 @@ export const ANALYTICS_EVENTS = [
 	'reading_request',
 	'reading_done',
 	'reading_fail',
+	/** A reading the account turned away: reason is sign_in, plan or limit. */
+	'reading_gate',
 	'reading_save',
 	'vedic_style',
 	'sky_on',
@@ -35,7 +36,12 @@ export const ANALYTICS_EVENTS = [
 	'sign_in_code_sent',
 	'sign_in_done',
 	'sign_out',
-	'account_delete'
+	'account_delete',
+	// The monthly plan. Only where the offer was, never who.
+	'plan_offer',
+	'checkout_start',
+	'checkout_done',
+	'portal_open'
 ] as const;
 export type AnalyticsEvent = (typeof ANALYTICS_EVENTS)[number];
 

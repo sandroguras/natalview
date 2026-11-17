@@ -8,13 +8,13 @@ export const sameAsEnglish: string[] = [
 const ja: Messages = {
 	head: {
 		title: 'NatalView：正確なホロスコープ（ネイタルチャート）を無料で。AIにもそのまま渡せます',
-		description: '登録不要・無料で、正確なホロスコープ（ネイタルチャート）を作成。ここで無料のリーディングを受け取ることも、ダウンロードしてお使いのAIに渡すこともできます。'
+		description: '登録不要・無料で、正確なホロスコープ（ネイタルチャート）を作成。ログインすると、リーディングを受け取ることも、ダウンロードしてお使いのAIに渡すこともできます。'
 	},
 	hero: {
 		titleBefore: 'あなたが生まれた',
 		titleAccent: 'その瞬間',
 		titleAfter: 'の空。',
-		lede: '正確なチャートを、ここで無料のリーディングとともに。ダウンロードして、お使いのAIに渡すこともできます。',
+		lede: '正確なチャートを無料で。ログインすると、ここでリーディングを受け取れます。お使いのAI用のテキストも用意できます。',
 		pairTitleBefore: 'ふたつの空、',
 		pairTitleAccent: '寄り添って。',
 		pairLede: 'あなたと、大切な人。ふたりのチャートが重なり合うところを見てみましょう。'
@@ -126,10 +126,8 @@ const ja: Messages = {
 		share: '共有',
 		copyLink: 'リンクをコピー',
 		copied: 'コピーしました',
-		deep: '詳しいリーディング・年運',
 		makeOwn: '自分のチャートを作る',
-		editDetails: '入力内容を編集',
-		gotIt: 'OK'
+		editDetails: '入力内容を編集'
 	},
 	download: {
 		image: '画像',
@@ -157,11 +155,6 @@ const ja: Messages = {
 		/** Over "Copy link" while incognito is on. */
 		incognitoOn: 'シークレットモードがオンです'
 	},
-	deep: {
-		title: '詳しいリーディング',
-		body: '近日公開予定です。ニーズがあるかどうかを確かめているところです。料金は一切発生していません。',
-		hint: 'それまでは「リーディングを受け取る」で、ここで無料のリーディングをお届けします。'
-	},
 	/** The on-site reading: the button, the reading view and its messages. */
 	reading: {
 		get: 'リーディングを受け取る',
@@ -171,6 +164,8 @@ const ja: Messages = {
 		sub: (topic: string) => `あなただけのために、ここで書き下ろします：${topic}`,
 		privacy: 'ホロスコープ（惑星の位置のみ。お名前は含みません）は、リーディング作成のために Anthropic の Claude に送信されます。学習には使われず、ホロスコープもリーディングも当サイトでは保存しません。',
 		title: (topic: string) => `リーディング · ${topic}`,
+		/** The view's title when there is no reading to name (the account turned it away). */
+		titlePlain: 'リーディング',
 		titlePair: (topic: string) => `相性 · ${topic}`,
 		close: '閉じる',
 		notice: 'リーディングは保存されません。ページを離れたり再読み込みしたりすると消えてしまうので、その前に保存してください。',
@@ -191,11 +186,16 @@ const ja: Messages = {
 		more: 'ホロスコープの別の面を読む',
 		morePair: 'おふたりの別の面',
 		/** Above the Buy me a coffee button at the end of a finished reading. */
-		tipLead: 'ここでのリーディングは無料です。お役に立てたなら：',
+		tipLead: 'このリーディングがお役に立てたなら：',
 		busy: '短い間にたくさんのリーディングをご利用いただきました。時間をおいて、またお越しください。',
 		unavailable: 'ただいまリーディングはお休み中です。後ほどお試しください。',
 		stopped: 'リーディングが途中で止まりました。',
 		retry: 'もう一度試す',
+		/** Under a short reading's summary, over the plan offer. */
+		shortNote: 'これは短い鑑定です。全文は月額プランにあります。',
+		/** The day's readings are used up: on the free account, and on the plan. */
+		limitFree: '短い鑑定は1日3回まで。明日また、またはプランですべての鑑定を。',
+		limitPlan: '鑑定は1日30回まで。明日また。',
 		orb: (orb: string) => `オーブ ${orb}`,
 		house: (n: number) => `第${n}ハウス`
 	},
@@ -234,7 +234,9 @@ const ja: Messages = {
 		engine: 'Swiss Ephemeris で計算',
 		places: '地名データ：GeoNames（CC BY 4.0）',
 		purpose: '娯楽と自分を見つめるためのものです',
-		privacy: 'プライバシー'
+		privacy: 'プライバシー',
+		/** The link to the terms page. */
+		terms: '利用規約'
 	},
 	ai: {
 		intro: [
@@ -270,7 +272,7 @@ const ja: Messages = {
 		/** Title and description of the page opened on Compatibility (/compatibility/), for search and link previews. */
 		head: {
 			title: '生年月日で相性占い：ふたりの無料シナストリーチャート | NatalView',
-			description: '登録不要・無料で、ふたりのホロスコープを比べられます。2つのチャートを並べて表示し、ふたりの間のアスペクトと、ページ上で書き下ろすリーディングが見られます。'
+			description: '登録不要・無料で、ふたりのホロスコープを比べられます。2つのチャートを並べて表示し、ふたりの間のアスペクトが見られます。'
 		},
 		add: '相性：2人目を追加',
 		firstPerson: '1人目',
@@ -407,16 +409,45 @@ const ja: Messages = {
 		deleteAgain: '安全のため、もう一度ログインしてから削除してください。',
 		/** The sign-in sheet's first line when it opened from "Save to My people". */
 		saveNeedsAccount: '保存した人にチャートを追加するには、ログインしてください。',
+		/** The sign-in sheet's first line when a reading, or the text for AI, needs an account. */
+		readNeedsAccount: 'ログインすると、あなたのチャートの鑑定を読めます。無料です。',
+		readPlanNeedsAccount: 'まずログインしてください。ペア、空、ヴェーダ占星術のチャートの鑑定は月額プランに含まれます。',
+		textNeedsAccount: 'ログインすると、AI用のテキストをダウンロードできます。無料です。',
 		/** Signed in, the account's list couldn't be read: in My people, and on a save that was refused for it. */
 		listFailed: 'チャートを読み込めませんでした。接続を確認して、ページを再読み込みしてください。',
 		signOutFailed: 'ログアウトできませんでした。接続を確認して、もう一度お試しください。',
-		empty: 'まだ誰も保存されていません。チャートを作って、ここに保存してください。'
+		empty: 'まだ誰も保存されていません。チャートを作って、ここに保存してください。',
+		/** The monthly plan: the offer card, the account line in My people, and the notice after paying. */
+		plan: {
+			title: 'すべての鑑定を、全文で',
+			/** The price keeps its figure; the words around it are the language's. */
+			price: '月額 $4.99',
+			line1: 'すべての全文鑑定：テーマ別のチャート、ペア、好きな日の空、ヴェーダ占星術のチャート',
+			line2: '1日30回まで鑑定',
+			line3: 'いつでも解約できます',
+			reasonPlan: '全文の鑑定は月額プランに含まれます。',
+			reasonLimit: '今日の鑑定回数を使い切りました。プランは1日30回までです。',
+			get: 'プランに申し込む',
+			fine: 'お支払いは Stripe の Link 経由です。決済時に税が加わる場合があります。',
+			terms: '利用規約',
+			unavailable: '現在お支払いを受け付けていません。後でもう一度お試しください。',
+			failed: 'お支払いを開始できませんでした。接続を確認してもう一度お試しください。',
+			free: '無料アカウント',
+			getMonthly: '月額プランに申し込む',
+			/** `renews 17 Dec 2026` in My people. */
+			renews: (date: string) => `月額プラン · 更新日 ${date}`,
+			/** `ends 17 Dec 2026` in My people. */
+			ends: (date: string) => `月額プラン · 終了日 ${date}`,
+			manage: '管理',
+			on: '月額プランが有効になりました。',
+			dismiss: '閉じる'
+		}
 	},
 	/** The Vedic (Jyotish) chart page at /vedic. */
 	vedic: {
 		head: {
 			title: 'インド占星術（ジョーティシュ）：ナクシャトラとダシャーがわかる無料のホロスコープ | NatalView',
-			description: '登録不要・無料で、インド占星術（ヴェーダ占星術）のホロスコープを作成。四角いチャート、ナクシャトラ、いまの大周期、そしてページ上で書き下ろすリーディングが見られます。'
+			description: '登録不要・無料で、インド占星術（ヴェーダ占星術）のホロスコープを作成。四角いチャート、ナクシャトラ、いまの大周期が見られます。'
 		},
 		titleBefore: 'あなたのチャートを、',
 		titleAccent: 'インド占星術で。',
@@ -570,7 +601,7 @@ const ja: Messages = {
 			}
 		},
 		natal: [
-			{ q: 'NatalViewは無料ですか？', a: 'はい。このページのチャート、天体位置の一覧表、リーディングはすべて無料で、登録も必要ありません。' },
+			{ q: 'NatalViewは無料ですか？', a: 'チャートと天体位置の一覧表は無料で、アカウントも不要です。無料アカウントでは、チャートの保存、短いリーディング（1日3回）、AI用テキストが使えます。月額プラン（月 $4.99）では、すべてのフルリーディングが読めます。' },
 			{ q: '正確な出生時刻は必要ですか？', a: 'アセンダントとハウスには必要です。アセンダントはおよそ2時間ごとに星座が変わるためです。時刻がなくても、すべての惑星がどの星座にあるかはわかります。「出生時刻がわからない」にチェックを入れるだけです。' },
 			{ q: 'どの黄道帯とハウスシステムを使っていますか？', a: '多くの西洋占星術師と同じく、トロピカル方式の黄道帯とプラシーダス・ハウスです。「設定」で、サイデリアル方式の黄道帯や、ホールサイン、コッホ、イコールなど別のハウスシステムに切り替えられます。' },
 			{ q: 'チャートはどのくらい正確ですか？', a: '天体の位置は、プロ向けの占星術ソフトと同じデータであるSwiss Ephemerisをもとに、生まれた分単位の時刻と場所で、その日のタイムゾーンと夏時間を考慮して計算しています。' },
@@ -579,7 +610,7 @@ const ja: Messages = {
 		pair: [
 			{ q: 'ここでの相性はどのように見ますか？', a: 'ふたりの出生チャートを計算して並べます。一方の惑星ともう一方の惑星の間にできるアスペクトから、ふたりがすんなり通じ合うところと、ぶつかりやすいところがわかります。占星術師がシナストリーを読むのと同じ方法です。' },
 			{ q: 'ふたりとも正確な出生時刻が必要ですか？', a: 'あると役立ちますが、必須ではありません。時刻がない人はアセンダントとハウスが省かれますが、惑星どうしの比較はできます。' },
-			{ q: '無料ですか？', a: 'はい。2つのチャート、ふたりの間のアスペクト表、このページのリーディングはすべて無料で、登録も不要です。' },
+			{ q: '無料ですか？', a: '2つのチャートと、ふたりの間のアスペクト表は無料で、登録も不要です。コンパチビリティのフルリーディングは、月額プラン（月 $4.99）に含まれます。' },
 			{ q: '何か保存されますか？', a: '「保存した人」に追加したものだけが、アカウントに暗号化して保存されます。それ以外は、2つのチャートはどちらもお使いのブラウザ内で計算され、どちらの人の情報もサーバーには保存されません。リーディングでは計算済みのチャートだけを送信し、何も保存しません。' }
 		],
 		vedic: [

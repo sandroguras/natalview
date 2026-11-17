@@ -2,12 +2,13 @@
 	import { flushSync, tick, untrack } from 'svelte';
 	import { fade, fly } from 'svelte/transition';
 	import { privacyPath } from '$lib/content/sitePrivacy';
+	import { termsPath } from '$lib/content/siteTerms';
 	import { i18n } from '$lib/i18n/locale.svelte';
 	import { focusField } from '$lib/people/focusField';
 	import { lockScroll } from '$lib/ui/scrollLock';
 	import { mayFocusOnOpen, returnFocus } from '$lib/ui/sheetFocus';
 	import { normalizeCode } from './input';
-	import { account, type SignInError } from './store.svelte';
+	import { account, type SignInError, type SignInWhy } from './store.svelte';
 
 	/**
 	 * Sign in: a 6-digit code by email, or Google when the server has it set up. The same frame as the People sheet
@@ -16,8 +17,10 @@
 	 */
 	const m = $derived(i18n.m.account);
 	const isOpen = $derived(account.sheet.open);
-	/** Only Russian and Ukrainian have their own privacy page; every other language reads the English one. */
+	/** Only Russian and Ukrainian have their own privacy and terms pages; every other language reads the English ones. */
 	const privacyHref = $derived(privacyPath(i18n.locale));
+	/** Signing in means agreeing to the terms (they say so), so they sit beside the privacy page. */
+	const termsHref = $derived(termsPath(i18n.locale));
 	/** Seconds before "Send a new code" is offered. */
 	const RESEND_AFTER = 30;
 
@@ -25,7 +28,7 @@
 	 * What the sheet shows, held while it slides away: a good code resets the store at once, and the closing sheet
 	 * flipped back to the email step on its way out.
 	 */
-	let view = $state<{ step: 'email' | 'code'; email: string; why: 'save' | 'again' | null; error: SignInError | null }>({ step: 'email', email: '', why: null, error: null });
+	let view = $state<{ step: 'email' | 'code'; email: string; why: SignInWhy | null; error: SignInError | null }>({ step: 'email', email: '', why: null, error: null });
 	$effect.pre(() => {
 		if (account.sheet.open) view = { step: account.sheet.step, email: account.sheet.email, why: account.why, error: account.sheet.error };
 	});
@@ -106,7 +109,7 @@
 
 	/**
 	 * Tab stays inside the open sheet (it is modal), also from the sheet itself (focused by a click on its text); the
-	 * privacy link is part of the round.
+	 * privacy and terms links are part of the round.
 	 */
 	function trap(e: KeyboardEvent) {
 		if (e.key !== 'Tab' || !sheetEl) return;
@@ -216,7 +219,7 @@
 		</div>
 		<div class="body">
 			{#if view.step === 'email'}
-				<p class="lede" id="signin-lede">{view.why === 'save' ? m.saveNeedsAccount : view.why === 'again' ? m.deleteAgain : m.lede}</p>
+				<p class="lede" id="signin-lede">{view.why === 'save' ? m.saveNeedsAccount : view.why === 'again' ? m.deleteAgain : view.why === 'read' ? m.readNeedsAccount : view.why === 'read_plan' ? m.readPlanNeedsAccount : view.why === 'text' ? m.textNeedsAccount : m.lede}</p>
 				<label class="label" for="signin-email">{m.email}</label>
 				<!-- A real email field: the phone offers the visitor's own address, which is the point here. -->
 				<input id="signin-email" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" enterkeyhint="send" bind:this={emailInput} bind:value={email} onkeydown={(e) => enter(e, sendCode)} aria-invalid={view.error === 'email'} aria-describedby={view.error && errorAt === 'field' ? 'signin-error' : undefined} />
@@ -230,8 +233,8 @@
 					</button>
 					{#if view.error && errorAt === 'google'}<p class="error" role="alert">{m.errors[view.error]}</p>{/if}
 				{/if}
-				<!-- A new tab: following the link must not lose the chart on this page or the sign-in under way. -->
-				<p class="fine">{m.fine} <a href={privacyHref} target="_blank" rel="noopener">{m.privacy}</a></p>
+				<!-- A new tab: following a link must not lose the chart on this page or the sign-in under way. -->
+				<p class="fine">{m.fine} <span class="links"><a href={privacyHref} target="_blank" rel="noopener">{m.privacy}</a> <a href={termsHref} target="_blank" rel="noopener">{m.plan.terms}</a></span></p>
 			{:else}
 				<p class="lede" id="signin-lede">{m.codeSent(view.email)}</p>
 				<label class="label" for="signin-code">{m.code}</label>
@@ -280,6 +283,7 @@
 	[aria-busy='true'] { opacity: 0.65; cursor: progress; }
 	.fine { margin: 1.25rem 0 0; font-size: 0.75rem; color: var(--faint); }
 	.fine a { color: var(--dim); text-decoration: underline dotted; text-underline-offset: 0.1875rem; }
+	.fine a + a { margin-left: 0.75rem; }
 	.fine a:hover { color: var(--metal); }
 	.again { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1.25rem; margin-top: 1rem; }
 	.wait { font-size: 0.8125rem; color: var(--faint); font-variant-numeric: tabular-nums; }
@@ -296,8 +300,10 @@
 		.solid, .google { min-height: 3rem; }
 		/* The countdown sits where "Send a new code" comes, at its height, so nothing moves when it does. */
 		.wait { display: inline-flex; align-items: center; min-height: 2.75rem; }
-		/* The link after the fine print gets a row of its own, 44 px tall: padding on an inline link would stick out
-		   below the sheet's scrolling box and make it scroll. */
-		.fine a { display: flex; align-items: center; width: fit-content; min-height: 2.75rem; }
+		/* The links after the fine print get a row of their own, 44 px tall, with room between them: padding on an inline
+		   link would stick out below the sheet's scrolling box and make it scroll. */
+		.fine .links { display: flex; flex-wrap: wrap; gap: 0 1rem; }
+		.fine a { display: flex; align-items: center; justify-content: center; min-height: 2.75rem; min-width: 2.75rem; }
+		.fine a + a { margin-left: 0; }
 	}
 </style>

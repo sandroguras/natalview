@@ -26,6 +26,18 @@ describe('SITE_PRIVACY', () => {
 	it('uses no long dashes', () => {
 		for (const lang of SITE_PRIVACY_LOCALES) for (const t of all(lang)) expect(t).not.toMatch(/[—–]/);
 	});
+	// The email stays on the Stripe customer: the page says it goes there, and that deleting only asks Stripe to delete it.
+	it('says what goes to Stripe and that deleting the account asks Stripe to delete the customer record', () => {
+		const say: Record<(typeof SITE_PRIVACY_LOCALES)[number], string[]> = {
+			en: ['your account’s email address and its account number go to Stripe', 'asks Stripe to delete your customer record'],
+			ru: ['адрес почты твоего аккаунта и его номер передаются Stripe', 'просит Stripe удалить твою запись клиента'],
+			uk: ['адреса пошти твого акаунта та його номер передаються Stripe', 'просить Stripe видалити твій запис клієнта']
+		};
+		for (const lang of SITE_PRIVACY_LOCALES) {
+			const text = all(lang).join('\n');
+			for (const w of say[lang]) expect(text, `${lang}: ${w}`).toContain(w);
+		}
+	});
 	it('gives the contact address in every language', () => {
 		expect(SITE_PRIVACY_CONTACT).toBe('privacy@natalview.com');
 		for (const lang of SITE_PRIVACY_LOCALES) expect(all(lang).join('\n')).toContain(SITE_PRIVACY_CONTACT);
@@ -41,7 +53,7 @@ describe('SITE_PRIVACY', () => {
 		for (const lang of SITE_PRIVACY_LOCALES) {
 			const m = await loadMessages(lang);
 			const text = all(lang).join('\n');
-			for (const w of [m.account.deleteAccount, m.account.google, m.account.signOut, m.people.forget]) expect(text, `${lang}: ${w}`).toContain(w);
+			for (const w of [m.account.deleteAccount, m.account.google, m.account.signOut, m.people.forget, m.account.plan.get]) expect(text, `${lang}: ${w}`).toContain(w);
 		}
 	});
 });

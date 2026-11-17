@@ -217,6 +217,42 @@ describe('sign-in with an emailed code', () => {
 	});
 });
 
+describe('deleting the account', () => {
+	/** Signs in, then deletes the account through the session, with the given hook before it. */
+	async function deleteWith(beforeDeleteUser: (user: { id: string }) => Promise<void>) {
+		const fake = vi.fn<SendCode>(async () => {});
+		const db = await createTestDb();
+		const auth = betterAuth(
+			authOptions({ db, secret: SECRET, baseURL: 'http://localhost:5173', trustedOrigins: ['http://localhost:5173'], sendCode: fake, beforeDeleteUser })
+		);
+		await auth.api.sendVerificationOTP({ body: { email: EMAIL, type: 'sign-in' } });
+		const signIn = await auth.api.signInEmailOTP({ body: { email: EMAIL, otp: fake.mock.calls[0][1] }, returnHeaders: true });
+		const headers = new Headers({ cookie: signIn.headers.getSetCookie().map((c) => c.split(';')[0]).join('; ') });
+		const result = await auth.api.deleteUser({ headers, body: {} }).then(
+			() => 'deleted',
+			(e: { status?: string }) => e.status ?? 'error'
+		);
+		const users = await db.selectFrom('user' as never).selectAll().execute();
+		return { result, users, userId: signIn.response.user.id };
+	}
+
+	it('runs the hook with the user before the row goes, and deletes', async () => {
+		const seen = vi.fn(async (_user: { id: string }) => {});
+		const { result, users, userId } = await deleteWith(seen);
+		expect(result).toBe('deleted');
+		expect(seen).toHaveBeenCalledWith(expect.objectContaining({ id: userId }));
+		expect(users).toEqual([]);
+	});
+
+	it('a hook that throws stops the deletion: the user row stays, and the client sees a normal error', async () => {
+		const { result, users } = await deleteWith(async () => {
+			throw new Error('stripe is down');
+		});
+		expect(result).toBe('INTERNAL_SERVER_ERROR');
+		expect(users).toHaveLength(1);
+	});
+});
+
 describe('getAuth', () => {
 	it('outside dev without BETTER_AUTH_SECRET throws AuthNotConfiguredError', async () => {
 		const { getAuth, AuthNotConfiguredError } = await freshAuthModule();
@@ -245,14 +281,51 @@ describe('getAuth', () => {
 		});
 	}
 
-	it('in dev without a secret it starts, and trusts the local dev server', async () => {
+	it('in dev without a secret it starts, and trusts the local dev server on any port', async () => {
 		state.dev = true;
 		const { getAuth } = await freshAuthModule();
 		const auth = await getAuth();
 		const context = await auth.$context;
 		expect(context.secret.length).toBeGreaterThanOrEqual(32);
 		expect(context.isTrustedOrigin('http://localhost:5173')).toBe(true);
+		expect(context.isTrustedOrigin('http://localhost:5197')).toBe(true);
 		expect(context.isTrustedOrigin('https://natalview.com')).toBe(true);
+		for (const o of ['http://localhost.evil.com:5173', 'http://evil.com:5197', 'https://localhost:5197', 'http://127.0.0.1:5197']) expect(context.isTrustedOrigin(o), o).toBe(false);
+	});
+
+	it('starts without loading billing (and the Stripe SDK), which the account deletion loads when it runs', async () => {
+		state.dev = true;
+		const loaded: string[] = [];
+		const cancelled: string[] = [];
+		vi.resetModules();
+		// Each counted when it is loaded.
+		vi.doMock('$lib/server/billing/handle', () => {
+			loaded.push('handle');
+			return { cancelBilling: async (_stripe: unknown, _db: unknown, userId: string) => void cancelled.push(userId) };
+		});
+		vi.doMock('$lib/server/billing/stripe', () => {
+			loaded.push('stripe');
+			return { getStripe: () => ({}) };
+		});
+		try {
+			const { getAuth } = await import('./auth');
+			const auth = await getAuth();
+			expect(loaded).toEqual([]);
+			await auth.options.user.deleteUser.beforeDelete({ id: 'u1' } as never);
+			expect(loaded.sort()).toEqual(['handle', 'stripe']);
+			expect(cancelled).toEqual(['u1']);
+		} finally {
+			vi.doUnmock('$lib/server/billing/handle');
+			vi.doUnmock('$lib/server/billing/stripe');
+		}
+	});
+
+	it('in dev, billing takes the same localhost origins as Better Auth', async () => {
+		state.dev = true;
+		const { trustedOrigins } = await freshAuthModule();
+		const { isTrustedOrigin } = await import('./origins');
+		expect(isTrustedOrigin(trustedOrigins(), 'http://localhost:5197')).toBe(true);
+		expect(isTrustedOrigin(trustedOrigins(), 'http://localhost.evil.com:5197')).toBe(false);
 	});
 
 	const VERCEL = {
@@ -272,7 +345,8 @@ describe('getAuth', () => {
 				'https://natalview-abc123-sandroguras.vercel.app': false,
 				'https://natalview-git-feat-x-sandroguras.vercel.app': false,
 				'https://random-sandroguras.vercel.app': false,
-				'http://localhost:5173': false
+				'http://localhost:5173': false,
+				'http://localhost:5197': false
 			}
 		},
 		preview: {
@@ -286,7 +360,8 @@ describe('getAuth', () => {
 				'http://natalview-git-feat-x-sandroguras.vercel.app': false,
 				'https://natalview-git-feat-x-sandroguras.vercel.app.evil.io': false,
 				'https://random-sandroguras.vercel.app': false,
-				'http://localhost:5173': false
+				'http://localhost:5173': false,
+				'http://localhost:5197': false
 			}
 		}
 	};

@@ -15,6 +15,7 @@
 	import ReadingButton from './ReadingButton.svelte';
 	import { tick } from 'svelte';
 	import { downloadBlob, downloadText } from '$lib/ui/download';
+	import { signedInFirst } from '$lib/account/signedInFirst';
 
 	/**
 	 * What a visitor can do with a pair: the topic and the on-site compatibility reading, Download and
@@ -100,6 +101,9 @@
 	}
 
 	function download() {
+		signedInFirst(downloadNow);
+	}
+	function downloadNow() {
 		downloadText(pairTxtFilename(metaA, metaB), buildPairAiText(chartA, metaA, chartB, metaB, cross, topic, msg));
 		track('download_txt', { place, mode: 'pair' });
 	}

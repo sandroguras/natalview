@@ -35,7 +35,10 @@ async function sample(name: string, req: ReadingRequest, ctx: BasisContext) {
 	const res = await handleReading(JSON.stringify(req), {
 		off: false,
 		stream: (p, signal) => streamReadingText(p, process.env.ANTHROPIC_API_KEY ?? '', signal),
-		signal: new AbortController().signal
+		signal: new AbortController().signal,
+		// A plan account with no counting: the samples are full readings of every kind.
+		access: { userId: 'sample', plan: true },
+		usage: { take: async () => true, giveBack: async () => {} }
 	});
 	expect(res.status, name).toBe(200);
 	const events = (await res.text()).trim().split('\n').map((l) => JSON.parse(l) as ReadingEvent);

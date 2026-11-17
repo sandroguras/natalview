@@ -71,7 +71,18 @@ async function loadHandle() {
 }
 
 /** The site's server routes the tests touch (with Task 4's /api/people). /api/auth/* has none: the hook answers it. */
-const ROUTES = ['/api/people', '/api/account/options', '/api/reading', '/api/chart', '/api/chart-picture'];
+const ROUTES = [
+	'/api/people',
+	'/api/account/options',
+	'/api/reading',
+	'/api/chart',
+	'/api/chart-picture',
+	'/api/billing/checkout',
+	'/api/billing/portal',
+	'/api/billing/sync',
+	'/api/billing/status',
+	'/api/billing/webhook'
+];
 
 /** A request event as SvelteKit would build it, for a path on a host. Like SvelteKit, it finds the route on the decoded path. */
 function fakeEvent(path: string, init: RequestInit = {}, host = 'natalview.com'): RequestEvent {
@@ -118,7 +129,7 @@ afterEach(() => {
 
 describe('handle without a database (not dev, no DATABASE_URL)', () => {
 	for (const [method, path] of [
-		['POST', '/api/reading'],
+		['POST', '/api/billing/webhook'],
 		['GET', '/api/chart'],
 		['GET', '/api/chart-picture'],
 		['GET', '/api/peoplex'],
@@ -141,8 +152,9 @@ describe('handle without a database (not dev, no DATABASE_URL)', () => {
 
 	// /api/peop%6Ce is /api/people to SvelteKit's router, so it must be gated like it.
 	for (const [path, init] of [
-		['/api/people', {}],
-		['/api/peop%6Ce', {}],
+		['/api/people', { headers: { cookie: `${SESSION}=abc.def` } }],
+		['/api/peop%6Ce', { headers: { cookie: `${SESSION}=abc.def` } }],
+		['/api/billing/status', { headers: { cookie: `${SESSION}=abc.def` } }],
 		['/api/auth/get-session', { headers: { cookie: `${SESSION}=abc.def` } }],
 		['/api/auth/get-session', { headers: { cookie: `theme=dark; __Secure-${SESSION}=abc.def` } }],
 		['/api/auth/sign-in/email-otp', post({ email: EMAIL, otp: '123456' })]
@@ -176,7 +188,7 @@ describe('handle without a database (not dev, no DATABASE_URL)', () => {
 	it('with a secret but no database, /api/people still answers 503', async () => {
 		state.env = { BETTER_AUTH_SECRET: 'a-test-secret-of-more-than-thirty-two-characters', PEOPLE_DATA_KEY: DATA_KEY };
 		const run = await loadHandle();
-		const response = await run(fakeEvent('/api/people'), page());
+		const response = await run(fakeEvent('/api/people', { headers: { cookie: `${SESSION}=abc.def` } }), page());
 		expect(response.status).toBe(503);
 		expect(state.dbCalls).toBe(1);
 	});
@@ -185,7 +197,7 @@ describe('handle without a database (not dev, no DATABASE_URL)', () => {
 		state.env = { BETTER_AUTH_SECRET: 'a-test-secret-of-more-than-thirty-two-characters', PEOPLE_DATA_KEY: DATA_KEY };
 		state.dbError = new Error('connection refused');
 		const run = await loadHandle();
-		await expect(run(fakeEvent('/api/people'), page())).rejects.toThrow('connection refused');
+		await expect(run(fakeEvent('/api/people', { headers: { cookie: `${SESSION}=abc.def` } }), page())).rejects.toThrow('connection refused');
 	});
 });
 
@@ -204,7 +216,7 @@ describe('handle with a database', () => {
 			expect(sent.status).toBe(503);
 			expect(await sent.json()).toEqual({ error: 'unavailable' });
 			expect(fetchMock).not.toHaveBeenCalled();
-			const list = await run(fakeEvent('/api/people'), page());
+			const list = await run(fakeEvent('/api/people', { headers: { cookie: `${SESSION}=abc.def` } }), page());
 			expect(list.status).toBe(503);
 		});
 	}
@@ -283,6 +295,33 @@ describe('handle with a database', () => {
 		expect(response.status).toBe(200);
 		expect(await response.json()).toBeNull();
 	});
+
+	// Every gated route but /api/auth/* answers a visitor without a session cookie itself: nobody is signed in, so
+	// neither Better Auth nor the database is needed.
+	for (const path of ['/api/people', '/api/peop%6Ce', '/api/billing/checkout', '/api/billing/portal', '/api/billing/sync', '/api/billing/status', '/api/reading']) {
+		it(`${path} without a session cookie reaches the route with locals.user = null, no Better Auth, no database`, async () => {
+			const run = await loadHandle();
+			const resolve = page();
+			const event = fakeEvent(path, { headers: { cookie: 'theme=dark' } });
+			const response = await run(event, resolve);
+			expect(resolve).toHaveBeenCalledTimes(1);
+			expect(event.locals.user).toBeNull();
+			expect(response.headers.get('cache-control')).toBe('private, no-store');
+			expect(state.authLoads).toBe(0);
+			expect(state.dbCalls).toBe(0);
+		});
+	}
+
+	for (const path of ['/api/billing/checkout', '/api/billing/portal', '/api/billing/sync', '/api/billing/status', '/api/reading']) {
+		it(`${path} is gated: with a session cookie and no database it answers 503`, async () => {
+			state.useTestDb = false;
+			const run = await loadHandle();
+			const resolve = page();
+			const response = await run(fakeEvent(path, { headers: { cookie: `${SESSION}=abc.def` } }), resolve);
+			expect(response.status).toBe(503);
+			expect(resolve).not.toHaveBeenCalled();
+		});
+	}
 
 	for (const path of ['/api/people', '/api/peop%6Ce']) {
 		it(`${path} signed out reaches the route with locals.user = null`, async () => {

@@ -20,13 +20,13 @@ const CONJUNCTIONS: Record<string, string> = { one: 'conjuncție', few: 'conjunc
 const ro: Messages = {
 	head: {
 		title: 'NatalView: harta ta natală exactă, gratuită și gata pentru AI',
-		description: 'Harta ta natală exactă, gratuit și fără cont. Primește o interpretare gratuită chiar aici sau descarc-o pentru asistentul tău AI.'
+		description: 'Harta ta natală exactă, gratuit și fără cont. Conectează-te pentru o interpretare sau pentru a descărca harta pentru asistentul tău AI.'
 	},
 	hero: {
 		titleBefore: 'Cerul',
 		titleAccent: 'în clipa',
 		titleAfter: 'în care ai venit pe lume.',
-		lede: 'Harta ta exactă, cu o interpretare gratuită chiar aici. Sau descarc-o pentru asistentul tău AI.',
+		lede: 'Harta ta exactă, gratuit. Conectează-te pentru o interpretare chiar aici sau ia textul pentru asistentul tău AI.',
 		pairTitleBefore: 'Două ceruri,',
 		pairTitleAccent: 'alături.',
 		pairLede: 'Tu și cineva la care ții: vezi unde se întâlnesc hărțile voastre.'
@@ -138,10 +138,8 @@ const ro: Messages = {
 		share: 'Distribuie',
 		copyLink: 'Copiază linkul',
 		copied: 'Copiat',
-		deep: 'Interpretare amplă și anul care vine',
 		makeOwn: 'Fă-ți propria hartă',
-		editDetails: 'Modifică datele',
-		gotIt: 'Am înțeles'
+		editDetails: 'Modifică datele'
 	},
 	download: {
 		image: 'Imagine',
@@ -169,11 +167,6 @@ const ro: Messages = {
 		/** Over "Copy link" while incognito is on. */
 		incognitoOn: 'Modul incognito este activ'
 	},
-	deep: {
-		title: 'Interpretare amplă',
-		body: 'În curând. Verificăm dacă oamenii își doresc asta. Nu ți s-a perceput nicio plată.',
-		hint: 'Până atunci, „Obține interpretarea” îți scrie gratuit o interpretare chiar aici.'
-	},
 	/** The on-site reading: the button, the reading view and its messages. */
 	reading: {
 		get: 'Obține interpretarea',
@@ -183,6 +176,8 @@ const ro: Messages = {
 		sub: (topic: string) => `scrisă aici, doar pentru tine: ${topic}`,
 		privacy: 'Harta ta (pozițiile planetelor, niciodată numele tău) este trimisă către Claude de la Anthropic, care scrie interpretarea. Nu este folosită pentru antrenare, iar noi nu păstrăm nici harta, nici interpretarea.',
 		title: (topic: string) => `Interpretarea ta · ${topic}`,
+		/** The view's title when there is no reading to name (the account turned it away). */
+		titlePlain: 'Interpretarea ta',
 		titlePair: (topic: string) => `Compatibilitatea voastră · ${topic}`,
 		close: 'Închide',
 		notice: 'Nu păstrăm interpretarea ta. Dacă părăsești sau reîncarci pagina, dispare, așa că salveaz-o înainte să pleci.',
@@ -203,11 +198,16 @@ const ro: Messages = {
 		more: 'Citește despre altă latură a hărții tale',
 		morePair: 'O altă latură a relației voastre',
 		/** Above the Buy me a coffee button at the end of a finished reading. */
-		tipLead: 'Interpretările de aici sunt gratuite. Dacă aceasta ți-a folosit:',
+		tipLead: 'Dacă această interpretare ți-a folosit:',
 		busy: 'Ai primit deja multe interpretări. Revino puțin mai târziu.',
 		unavailable: 'Interpretările se odihnesc acum. Încearcă din nou mai târziu.',
 		stopped: 'Interpretarea s-a oprit prea devreme.',
 		retry: 'Încearcă din nou',
+		/** Under a short reading's summary, over the plan offer. */
+		shortNote: 'Aceasta a fost interpretarea scurtă. Planul o are pe cea completă.',
+		/** The day's readings are used up: on the free account, and on the plan. */
+		limitFree: '3 interpretări scurte pe zi. Mâine sunt altele, sau toate cu planul.',
+		limitPlan: '30 de interpretări pe zi. Mâine sunt altele.',
 		orb: (orb: string) => `orb ${orb}`,
 		house: (n: number) => `casa ${n}`
 	},
@@ -248,7 +248,9 @@ const ro: Messages = {
 		engine: 'Calculat cu Swiss Ephemeris',
 		places: 'Localități: GeoNames (CC BY 4.0)',
 		purpose: 'Pentru divertisment și autocunoaștere',
-		privacy: 'Confidențialitate'
+		privacy: 'Confidențialitate',
+		/** The link to the terms page. */
+		terms: 'Termeni'
 	},
 	ai: {
 		intro: [
@@ -284,7 +286,7 @@ const ro: Messages = {
 		/** Title and description of the page opened on Compatibility (/compatibility/), for search and link previews. */
 		head: {
 			title: 'Compatibilitate după data nașterii: sinastrie gratuită pentru doi | NatalView',
-			description: 'Compară gratuit două hărți natale, fără cont: ambele roți una lângă alta, aspectele dintre voi și o interpretare scrisă chiar pe pagină.'
+			description: 'Compară gratuit două hărți natale, fără cont: ambele roți una lângă alta și aspectele dintre voi.'
 		},
 		add: 'Compatibilitate: adaugă a doua persoană',
 		firstPerson: 'Prima persoană',
@@ -421,16 +423,45 @@ const ro: Messages = {
 		deleteAgain: 'Pentru siguranță, conectează-te din nou, apoi șterge contul.',
 		/** The sign-in sheet's first line when it opened from "Save to My people". */
 		saveNeedsAccount: 'Conectează-te ca să salvezi hărți în Oamenii mei.',
+		/** The sign-in sheet's first line when a reading, or the text for AI, needs an account. */
+		readNeedsAccount: 'Conectează-te ca să-ți citești harta. Este gratuit.',
+		readPlanNeedsAccount: 'Mai întâi conectează-te. Interpretările pentru cuplu, cer și harta vedică fac parte din planul lunar.',
+		textNeedsAccount: 'Conectează-te ca să descarci textul pentru AI. Este gratuit.',
 		/** Signed in, the account's list couldn't be read: in My people, and on a save that was refused for it. */
 		listFailed: 'Nu ți-am putut încărca hărțile. Verifică conexiunea și reîncarcă pagina.',
 		signOutFailed: 'Nu te-am putut deconecta. Verifică conexiunea și încearcă din nou.',
-		empty: 'Încă n-ai salvat pe nimeni. Fă o hartă și salveaz-o aici.'
+		empty: 'Încă n-ai salvat pe nimeni. Fă o hartă și salveaz-o aici.',
+		/** The monthly plan: the offer card, the account line in My people, and the notice after paying. */
+		plan: {
+			title: 'Fiecare interpretare, completă',
+			/** The price keeps its figure; the words around it are the language's. */
+			price: '$4.99 pe lună',
+			line1: 'Fiecare interpretare completă: harta ta pe teme, un cuplu, cerul în orice zi, harta vedică',
+			line2: 'Până la 30 de interpretări pe zi',
+			line3: 'Anulezi oricând',
+			reasonPlan: 'Interpretarea completă face parte din planul lunar.',
+			reasonLimit: 'Interpretările de azi s-au terminat. Planul are până la 30 pe zi.',
+			get: 'Ia planul',
+			fine: 'Plată prin Stripe și Link. La plată se poate adăuga taxă.',
+			terms: 'Termeni',
+			unavailable: 'Plățile nu sunt disponibile acum. Încearcă mai târziu.',
+			failed: 'Nu am putut începe plata. Verifică conexiunea și încearcă din nou.',
+			free: 'Cont gratuit',
+			getMonthly: 'Ia planul lunar',
+			/** `renews 17 Dec 2026` in My people. */
+			renews: (date: string) => `Plan lunar · se reînnoiește ${date}`,
+			/** `ends 17 Dec 2026` in My people. */
+			ends: (date: string) => `Plan lunar · până la ${date}`,
+			manage: 'Gestionează',
+			on: 'Planul tău lunar este activ.',
+			dismiss: 'Închide'
+		}
 	},
 	/** The Vedic (Jyotish) chart page at /vedic. */
 	vedic: {
 		head: {
 			title: 'Hartă vedică (Jyotish): hartă natală gratuită cu nakshatre și dasha | NatalView',
-			description: 'Harta ta natală vedică, gratuit și fără cont: harta pătrată, nakshatrele, perioada ta actuală și o interpretare scrisă chiar pe pagină.'
+			description: 'Harta ta natală vedică, gratuit și fără cont: harta pătrată, nakshatrele și perioada ta actuală.'
 		},
 		titleBefore: 'Harta ta,',
 		titleAccent: 'în stil vedic.',
@@ -584,7 +615,7 @@ const ro: Messages = {
 			}
 		},
 		natal: [
-			{ q: 'Este NatalView gratuit?', a: 'Da. Harta, tabelul complet al pozițiilor și interpretarea de pe această pagină sunt gratuite și nu e nevoie de cont.' },
+			{ q: 'Este NatalView gratuit?', a: 'Harta și tabelul complet al pozițiilor sunt gratuite, fără cont. Un cont gratuit îți salvează hărțile, scrie interpretări scurte (3 pe zi) și dă textul pentru AI. Planul lunar, $4.99 pe lună, are fiecare interpretare completă.' },
 			{ q: 'Am nevoie de ora exactă a nașterii?', a: 'Pentru Ascendent și case, da: Ascendentul se schimbă cam la fiecare două ore. Fără oră primești totuși fiecare planetă în semnul ei; doar bifează „Nu știu ora nașterii”.' },
 			{ q: 'Ce zodiac și ce sistem de case folosește?', a: 'Zodiacul tropical și casele Placidus, ca la majoritatea astrologilor occidentali. În Setări poți trece la zodiacul sideral sau la alt sistem de case, de exemplu semne întregi, Koch sau case egale.' },
 			{ q: 'Cât de exactă este harta?', a: 'Pozițiile provin din Swiss Ephemeris, aceleași date pe care le folosesc programele profesionale de astrologie, pentru minutul și locul exact al nașterii tale, cu fusul orar și ora de vară din acea zi.' },
@@ -593,7 +624,7 @@ const ro: Messages = {
 		pair: [
 			{ q: 'Cum funcționează aici compatibilitatea?', a: 'Ambele hărți natale sunt calculate și puse una lângă alta. Aspectele dintre planetele unei persoane și cele ale celeilalte arată unde vă înțelegeți ușor și unde apar frecări, așa cum citesc astrologii sinastria.' },
 			{ q: 'E nevoie de ora exactă a nașterii pentru ambele persoane?', a: 'Ajută, dar nu e obligatoriu. Fără oră, Ascendentul și casele acelei persoane sunt lăsate deoparte, dar planetele se compară în continuare.' },
-			{ q: 'Este gratuit?', a: 'Da. Ambele hărți, tabelul aspectelor dintre ele și interpretarea de pe această pagină sunt gratuite, fără cont.' },
+			{ q: 'Este gratuit?', a: 'Ambele hărți și tabelul aspectelor dintre ele sunt gratuite, fără cont. Interpretarea completă a compatibilității face parte din planul lunar, $4.99 pe lună.' },
 			{ q: 'Se stochează ceva?', a: 'Doar ce salvezi în Oamenii mei, criptat în contul tău. Altfel, ambele hărți se calculează în browserul tău și nimic despre vreuna dintre persoane nu se salvează pe un server. O interpretare trimite doar hărțile calculate și nu se păstrează nimic.' }
 		],
 		vedic: [
