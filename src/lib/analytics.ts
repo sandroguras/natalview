@@ -14,6 +14,7 @@ export const ANALYTICS_EVENTS = [
 	'start_own',
 	'click_deep_reading',
 	'click_tip',
+	'click_bot',
 	'theme_toggle',
 	'calc_mismatch',
 	'pair_start',

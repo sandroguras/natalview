@@ -247,7 +247,8 @@ const ro: Messages = {
 		source: 'Cod deschis (AGPL-3.0)',
 		engine: 'Calculat cu Swiss Ephemeris',
 		places: 'Localități: GeoNames (CC BY 4.0)',
-		purpose: 'Pentru divertisment și autocunoaștere'
+		purpose: 'Pentru divertisment și autocunoaștere',
+		bot: 'Bot pe Telegram'
 	},
 	ai: {
 		intro: [
@@ -400,6 +401,7 @@ const ro: Messages = {
 			nakshatra: 'Nakshatra',
 			approx: 'circa',
 			pada: (n: number) => `pada ${n}`,
+			hint: 'Atinge numele unei planete pentru o scurtă explicație.',
 			or: (a: string, b: string) => `${a} sau ${b}`
 		},
 		lagna: 'Lagna',

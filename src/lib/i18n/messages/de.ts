@@ -249,7 +249,8 @@ const de: Messages = {
 		source: 'Open Source (AGPL-3.0)',
 		engine: 'Berechnet mit Swiss Ephemeris',
 		places: 'Orte: GeoNames (CC BY 4.0)',
-		purpose: 'Zur Unterhaltung und Selbstreflexion'
+		purpose: 'Zur Unterhaltung und Selbstreflexion',
+		bot: 'Telegram-Bot'
 	},
 	ai: {
 		intro: [
@@ -402,6 +403,7 @@ const de: Messages = {
 			nakshatra: 'Nakshatra',
 			approx: 'ca.',
 			pada: (n: number) => `Pada ${n}`,
+			hint: 'Tippe auf den Namen eines Planeten, um eine kurze Deutung zu sehen.',
 			or: (a: string, b: string) => `${a} oder ${b}`
 		},
 		lagna: 'Lagna',

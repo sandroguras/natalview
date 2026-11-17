@@ -85,3 +85,10 @@ describe('pair events', () => {
 		expect(vercelTrack).toHaveBeenCalledTimes(sent.length + 1);
 	});
 });
+
+describe('footer events', () => {
+	it('count clicks on the chart bot link', async () => {
+		const { ANALYTICS_EVENTS } = await import('./analytics');
+		expect(ANALYTICS_EVENTS).toContain('click_bot');
+	});
+});

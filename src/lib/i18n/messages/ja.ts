@@ -231,7 +231,8 @@ const ja: Messages = {
 		source: 'オープンソース（AGPL-3.0）',
 		engine: 'Swiss Ephemeris で計算',
 		places: '地名データ：GeoNames（CC BY 4.0）',
-		purpose: '娯楽と自分を見つめるためのものです'
+		purpose: '娯楽と自分を見つめるためのものです',
+		bot: 'Telegramボット'
 	},
 	ai: {
 		intro: [
@@ -384,6 +385,7 @@ const ja: Messages = {
 			nakshatra: 'ナクシャトラ',
 			approx: '約',
 			pada: (n: number) => `パダ${n}`,
+			hint: '天体名をタップすると、短い解説が表示されます。',
 			or: (a: string, b: string) => `${a}または${b}`
 		},
 		lagna: 'ラグナ',

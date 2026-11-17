@@ -7,6 +7,8 @@
 	import { aspectText, houseText, loadMeanings, type MeaningTexts } from '$lib/content/meanings';
 	import { easeOut, progress } from '$lib/wheel/timeline';
 	import ElementsGrid from './ElementsGrid.svelte';
+	import TipBubble from './TipBubble.svelte';
+	import { toggleTipAt, type Tip, type TipContent } from './tip';
 	import { buildTableModel, quickCellAt, quickCssScale, rowPhase, rowWindow, type AspectCell, type QuickPace, type TableRow } from './tableModel';
 
 	/**
@@ -32,38 +34,8 @@
 	});
 
 	// A speech-bubble tooltip next to the planet's name or the aspect, instead of a row that splits the table.
-	interface Tip {
-		id: string;
-		title: string;
-		/** Small line under the title (the aspect, its orb and whether it's applying). */
-		kicker?: string;
-		text: string | null;
-		/** A second part under a line: the house text under the sign text. */
-		sub?: { title: string; text: string };
-		/** Small print at the end: what the aspect itself is. */
-		note?: string;
-		x: number;
-		y: number;
-		/** Where the bubble's pointer sits, from the bubble's left edge, so it points at what was tapped. */
-		ax: number;
-		above: boolean;
-	}
 	let tip = $state<Tip | null>(null);
-	let bubble = $state<HTMLElement | null>(null);
-
-	function showTip(e: MouseEvent, t: Omit<Tip, 'x' | 'y' | 'ax' | 'above'>) {
-		if (tip?.id === t.id) {
-			tip = null;
-			return;
-		}
-		const r = (e.currentTarget as HTMLElement).getBoundingClientRect();
-		const above = r.bottom + (t.sub || t.note ? 300 : 180) > window.innerHeight;
-		// Kept on screen: an aspect cell near the right edge would push the bubble off it.
-		const width = Math.min(18 * 16, window.innerWidth - 32);
-		const x = Math.max(8, Math.min(r.left, window.innerWidth - 8 - width));
-		const ax = Math.max(12, Math.min(r.left + Math.min(r.width / 2, 26) - 6 - x, width - 24));
-		tip = { ...t, x, y: above ? r.top - 10 : r.bottom + 10, ax, above };
-	}
+	const showTip = (e: MouseEvent, t: TipContent) => (tip = toggleTipAt(tip, t, e));
 
 	function placementTip(r: TableRow, text: string | null) {
 		const house = meanings ? houseText(meanings, r.id, r.house) : null;
@@ -71,7 +43,7 @@
 			id: r.id,
 			title: m.table.inSign(r.name, m.signs[r.sign]),
 			text,
-			sub: house && r.house !== null ? { title: m.table.house(r.house), text: house } : undefined
+			subs: house && r.house !== null ? [{ title: m.table.house(r.house), text: house }] : undefined
 		};
 	}
 
@@ -86,22 +58,6 @@
 			note: texts?.type
 		};
 	}
-	/**
-	 * Moves the tooltip to <body>. Inside the table it would be positioned against any ancestor with a transform
-	 * (the section's entrance animation leaves one), which pushed it far below the clicked name.
-	 */
-	function portal(node: HTMLElement) {
-		document.body.appendChild(node);
-		return { destroy: () => node.remove() };
-	}
-
-	function closeTip(e?: Event) {
-		if (!tip) return;
-		if (e && e.type === 'click' && bubble?.contains(e.target as Node)) return;
-		if (e && e.type === 'click' && (e.target as HTMLElement).closest?.('button.name, button.mark')) return;
-		tip = null;
-	}
-
 	// A row's aspect cells pop while that row lands.
 	const cellOn = (i: number) => t === Infinity || t > quickCellAt(i, pace);
 
@@ -113,8 +69,6 @@
 	}
 	const signOf = (lon: number) => Math.floor((((lon % 360) + 360) % 360) / 30);
 </script>
-
-<svelte:window onclick={closeTip} onscroll={() => closeTip()} onresize={() => closeTip()} onkeydown={(e) => e.key === 'Escape' && closeTip()} />
 
 <div class="wrap" class:still style="--k: {k}">
 	<!-- Only the positions and aspects scroll sideways, so the scroll bar runs right under them; the elements
@@ -175,18 +129,7 @@
 	<!-- Right under the planets, whose names it is about; the elements grid below has nothing to tap. -->
 	<p class="hint">{m.table.hint}</p>
 	<ElementsGrid {chart} {t} {pace} />
-	{#if tip}
-		<div class="tip" class:above={tip.above} id="placement-tip" role="tooltip" use:portal bind:this={bubble} style="left: {tip.x}px; top: {tip.y}px; --ax: {tip.ax}px">
-			<b>{tip.title}</b>
-			{#if tip.kicker}<small class="kicker">{tip.kicker}</small>{/if}
-			{#if tip.text}<p>{tip.text}</p>{/if}
-			{#if tip.sub}
-				<b class="sub">{tip.sub.title}</b>
-				<p>{tip.sub.text}</p>
-			{/if}
-			{#if tip.note}<p class="note">{tip.note}</p>{/if}
-		</div>
-	{/if}
+	<TipBubble bind:tip openers="button.name, button.mark" />
 </div>
 
 <style>
@@ -205,6 +148,9 @@
 	.name { font: inherit; color: inherit; background: none; border: 0; padding: 0; }
 	button.name { cursor: pointer; text-decoration: underline dotted var(--faint); text-underline-offset: 0.25rem; }
 	button.name:hover { color: var(--metal); }
+	button.name:focus-visible { outline: 2px solid var(--metal); outline-offset: 2px; }
+	/* Touch: the name's tap area grows past the word (padding taken back by the margin, so nothing moves), as tall as the row. */
+	@media (pointer: coarse) { button.name { padding: 0.5rem 0.5rem; margin: -0.5rem -0.5rem; } }
 	sup { color: var(--hard); font: 500 0.5625rem var(--mono); margin-left: 2px; }
 	.s { width: 1.875rem; min-width: 1.875rem; text-align: center; font-size: 1.0625rem; border-bottom: 1px solid var(--line); }
 	.d { width: 4.125rem; min-width: 4.125rem; font: 500 0.8125rem var(--mono); border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -248,21 +194,9 @@
 	.ag { font-size: 1.0625rem; text-align: center; }
 	.orb { font: 500 0.5625rem/1.05 var(--mono); color: var(--dim); text-align: right; }
 	.a.tight.on { outline: 2px solid currentColor; outline-offset: -2px; }
-	.tip { position: fixed; z-index: 40; width: min(18rem, calc(100vw - 2rem)); padding: 0.75rem 0.875rem 0.8125rem; background: var(--panel); color: var(--ink); border: 1px solid color-mix(in srgb, var(--metal) 55%, var(--line)); border-radius: 0.75rem; box-shadow: 0 1rem 2.5rem color-mix(in srgb, var(--bg) 85%, transparent), 0 0 1.25rem color-mix(in srgb, var(--metal) 14%, transparent); animation: tip-in 0.18s cubic-bezier(0.22, 1, 0.36, 1) both; }
-	.tip.above { transform: translateY(-100%); animation-name: tip-in-above; }
-	.tip::before { content: ''; position: absolute; left: var(--ax, 1.25rem); width: 0.75rem; height: 0.75rem; background: var(--panel); border: 1px solid color-mix(in srgb, var(--metal) 55%, var(--line)); transform: rotate(45deg); }
-	.tip:not(.above)::before { top: -0.4375rem; border-right: 0; border-bottom: 0; }
-	.tip.above::before { bottom: -0.4375rem; border-left: 0; border-top: 0; }
-	.tip b { display: block; font: 400 1.125rem/1.2 var(--serif); color: var(--metal); margin-bottom: 0.25rem; }
-	.tip p { margin: 0; font-size: 0.8125rem; line-height: 1.45; color: var(--dim); }
-	.tip .kicker { display: block; font: 500 0.6875rem/1.3 var(--mono); color: var(--faint); margin: -0.125rem 0 0.375rem; }
-	.tip b.sub { font-size: 1rem; margin: 0.625rem 0 0.25rem; padding-top: 0.625rem; border-top: 1px solid var(--line); }
-	.tip .note { margin-top: 0.5rem; font-size: 0.75rem; color: var(--faint); }
 	button.mark { font: inherit; color: inherit; background: none; border: 0; width: 100%; cursor: pointer; }
 	button.mark:hover, button.mark[aria-expanded='true'] { background: color-mix(in srgb, currentColor 14%, transparent); }
 	button.mark:focus-visible { outline: 2px solid var(--metal); outline-offset: -2px; }
-	@keyframes tip-in { from { opacity: 0; transform: translateY(-0.25rem) scale(0.97); } to { opacity: 1; transform: none; } }
-	@keyframes tip-in-above { from { opacity: 0; transform: translateY(calc(-100% + 0.25rem)) scale(0.97); } to { opacity: 1; transform: translateY(-100%); } }
 	.sr {
 		position: absolute;
 		width: 1px;
