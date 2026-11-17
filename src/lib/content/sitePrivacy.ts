@@ -54,9 +54,10 @@ export const SITE_PRIVACY: Record<SitePrivacyLocale, SitePrivacy> = {
 				heading: 'Payments',
 				body: [
 					'The monthly plan is paid through Link, Stripe’s service. Your card and payment details go to Stripe and Link, never to NatalView. Link sends your receipts.',
+					'When you tap “Get the plan”, your account’s email address and its account number go to Stripe to set up the payment.',
 					'NatalView keeps your Stripe customer id, the plan’s status and its end date.',
 					'It also keeps the day’s reading count, for two days: that day and the one before.',
-					'Deleting your account cancels the plan and deletes your customer record at Stripe. Stripe and Link keep the payment records the law requires.'
+					'Deleting your account cancels the plan at once and asks Stripe to delete your customer record. Stripe and Link keep the payment records the law requires.'
 				]
 			},
 			{
@@ -119,9 +120,10 @@ export const SITE_PRIVACY: Record<SitePrivacyLocale, SitePrivacy> = {
 				heading: 'Оплата',
 				body: [
 					'Месячный план оплачивается через Link, сервис Stripe. Данные карты и платежа попадают к Stripe и Link и никогда не попадают в NatalView. Link присылает тебе чеки.',
+					'Когда ты нажимаешь «Оформить план», адрес почты твоего аккаунта и его номер передаются Stripe, чтобы подготовить оплату.',
 					'NatalView хранит идентификатор твоего клиента в Stripe, статус плана и дату его окончания.',
 					'Ещё хранится счётчик разборов за день, два дня: этот день и предыдущий.',
-					'Удаление аккаунта отменяет план и удаляет твою запись клиента в Stripe. Платёжные записи, которые требует закон, хранят Stripe и Link.'
+					'При удалении аккаунта план сразу отменяется, а NatalView просит Stripe удалить твою запись клиента. Платёжные записи, которые требует закон, хранят Stripe и Link.'
 				]
 			},
 			{
@@ -184,9 +186,10 @@ export const SITE_PRIVACY: Record<SitePrivacyLocale, SitePrivacy> = {
 				heading: 'Оплата',
 				body: [
 					'Місячний план оплачується через Link, сервіс Stripe. Дані картки й платежу потрапляють до Stripe і Link і ніколи не потрапляють у NatalView. Link надсилає тобі чеки.',
+					'Коли ти натискаєш «Оформити план», адреса пошти твого акаунта та його номер передаються Stripe, щоб підготувати оплату.',
 					'NatalView зберігає ідентифікатор твого клієнта в Stripe, статус плану й дату його завершення.',
 					'Ще зберігається лічильник розборів за день, два дні: цей день і попередній.',
-					'Видалення акаунта скасовує план і видаляє твій запис клієнта в Stripe. Платіжні записи, яких вимагає закон, зберігають Stripe і Link.'
+					'Під час видалення акаунта план одразу скасовується, а NatalView просить Stripe видалити твій запис клієнта. Платіжні записи, яких вимагає закон, зберігають Stripe і Link.'
 				]
 			},
 			{
