@@ -40,6 +40,18 @@ describe('copy about what is free', () => {
 			expect(m.head.description, lang).toContain(description);
 		}
 	});
+	// The account strings around them speak informally ("попробуй", "спробуй", "versuch"): the payment errors too.
+	it('ru, uk and de: the payment errors use the informal register of the account strings', async () => {
+		const formal = { ru: /Попробуйте|Проверьте/, uk: /Спробуйте|Перевірте/, de: /\bSie\b|Prüfe |konnte nicht gestartet werden/ } as const;
+		const informal = { ru: /попробуй/i, uk: /спробуй/i, de: /versuch es/i } as const;
+		for (const lang of ['ru', 'uk', 'de'] as const) {
+			const { unavailable, failed } = (await loadMessages(lang)).account.plan;
+			for (const t of [unavailable, failed]) {
+				expect(t, `${lang}: ${t}`).not.toMatch(formal[lang]);
+				expect(t, `${lang}: ${t}`).toMatch(informal[lang]);
+			}
+		}
+	});
 	for (const lang of SITE_PRIVACY_LOCALES) {
 		it(`${lang}: the privacy page covers billing`, () => {
 			const text = JSON.stringify(SITE_PRIVACY[lang]);

@@ -452,8 +452,8 @@ const de: Messages = {
 			get: 'Plan holen',
 			fine: 'Zahlung über Stripe und Link. Bei der Zahlung kann Steuer hinzukommen.',
 			terms: 'Bedingungen',
-			unavailable: 'Zahlungen sind gerade nicht verfügbar. Versuch es später noch einmal.',
-			failed: 'Die Zahlung konnte nicht gestartet werden. Prüfe die Verbindung und versuch es erneut.',
+			unavailable: 'Bezahlen geht gerade nicht. Versuch es später noch einmal.',
+			failed: 'Die Zahlung ließ sich nicht starten. Prüf die Verbindung und versuch es noch einmal.',
 			free: 'Kostenloses Konto',
 			getMonthly: 'Monatsplan holen',
 			/** `renews 17 Dec 2026` in My people. */
