@@ -422,7 +422,32 @@ const pt: Messages = {
 		/** Signed in, the account's list couldn't be read: in My people, and on a save that was refused for it. */
 		listFailed: 'Não foi possível carregar seus mapas. Confira a conexão e recarregue a página.',
 		signOutFailed: 'Não foi possível sair. Confira a conexão e tente de novo.',
-		empty: 'Você ainda não salvou ninguém. Faça um mapa e salve aqui.'
+		empty: 'Você ainda não salvou ninguém. Faça um mapa e salve aqui.',
+		/** The monthly plan: the offer card, the account line in My people, and the notice after paying. */
+		plan: {
+			title: 'Cada leitura, completa',
+			/** The price keeps its figure; the words around it are the language's. */
+			price: '$4.99 por mês',
+			line1: 'Cada leitura completa: seu mapa por temas, um casal, o céu de qualquer dia, o mapa védico',
+			line2: 'Até 30 leituras por dia',
+			line3: 'Cancele quando quiser',
+			reasonPlan: 'A leitura completa faz parte do plano mensal.',
+			reasonLimit: 'Você usou as leituras de hoje. O plano dá até 30 por dia.',
+			get: 'Assinar o plano',
+			fine: 'Pagamento pela Stripe via Link. Impostos podem ser somados no pagamento.',
+			terms: 'Termos',
+			unavailable: 'Pagamentos indisponíveis agora. Tente de novo mais tarde.',
+			failed: 'Não foi possível iniciar o pagamento. Verifique a conexão e tente de novo.',
+			free: 'Conta gratuita',
+			getMonthly: 'Assinar o plano mensal',
+			/** `renews 17 Dec 2026` in My people. */
+			renews: (date: string) => `Plano mensal · renova ${date}`,
+			/** `ends 17 Dec 2026` in My people. */
+			ends: (date: string) => `Plano mensal · termina ${date}`,
+			manage: 'Gerenciar',
+			on: 'Seu plano mensal está ativo.',
+			dismiss: 'Fechar'
+		}
 	},
 	/** The Vedic (Jyotish) chart page at /vedic. */
 	vedic: {

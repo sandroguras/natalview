@@ -427,7 +427,32 @@ const de: Messages = {
 		/** Signed in, the account's list couldn't be read: in My people, and on a save that was refused for it. */
 		listFailed: 'Deine Horoskope konnten nicht geladen werden. Prüf die Verbindung und lade die Seite neu.',
 		signOutFailed: 'Abmelden hat nicht geklappt. Prüf die Verbindung und versuch es noch einmal.',
-		empty: 'Noch niemand gespeichert. Erstell ein Horoskop und speichere es hier.'
+		empty: 'Noch niemand gespeichert. Erstell ein Horoskop und speichere es hier.',
+		/** The monthly plan: the offer card, the account line in My people, and the notice after paying. */
+		plan: {
+			title: 'Jede Deutung, vollständig',
+			/** The price keeps its figure; the words around it are the language's. */
+			price: '$4.99 im Monat',
+			line1: 'Jede vollständige Deutung: dein Horoskop nach Themen, ein Paar, der Himmel an jedem Tag, das vedische Horoskop',
+			line2: 'Bis zu 30 Deutungen am Tag',
+			line3: 'Jederzeit kündbar',
+			reasonPlan: 'Die vollständige Deutung gehört zum Monatsplan.',
+			reasonLimit: 'Die Deutungen für heute sind aufgebraucht. Der Plan bietet bis zu 30 am Tag.',
+			get: 'Plan holen',
+			fine: 'Zahlung über Stripe und Link. Bei der Zahlung kann Steuer hinzukommen.',
+			terms: 'Bedingungen',
+			unavailable: 'Zahlungen sind gerade nicht verfügbar. Versuch es später noch einmal.',
+			failed: 'Die Zahlung konnte nicht gestartet werden. Prüfe die Verbindung und versuch es erneut.',
+			free: 'Kostenloses Konto',
+			getMonthly: 'Monatsplan holen',
+			/** `renews 17 Dec 2026` in My people. */
+			renews: (date: string) => `Monatsplan · verlängert sich am ${date}`,
+			/** `ends 17 Dec 2026` in My people. */
+			ends: (date: string) => `Monatsplan · endet am ${date}`,
+			manage: 'Verwalten',
+			on: 'Dein Monatsplan ist aktiv.',
+			dismiss: 'Schließen'
+		}
 	},
 	/** The Vedic (Jyotish) chart page at /vedic. */
 	vedic: {

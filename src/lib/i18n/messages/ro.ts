@@ -424,7 +424,32 @@ const ro: Messages = {
 		/** Signed in, the account's list couldn't be read: in My people, and on a save that was refused for it. */
 		listFailed: 'Nu ți-am putut încărca hărțile. Verifică conexiunea și reîncarcă pagina.',
 		signOutFailed: 'Nu te-am putut deconecta. Verifică conexiunea și încearcă din nou.',
-		empty: 'Încă n-ai salvat pe nimeni. Fă o hartă și salveaz-o aici.'
+		empty: 'Încă n-ai salvat pe nimeni. Fă o hartă și salveaz-o aici.',
+		/** The monthly plan: the offer card, the account line in My people, and the notice after paying. */
+		plan: {
+			title: 'Fiecare interpretare, completă',
+			/** The price keeps its figure; the words around it are the language's. */
+			price: '$4.99 pe lună',
+			line1: 'Fiecare interpretare completă: harta ta pe teme, un cuplu, cerul în orice zi, harta vedică',
+			line2: 'Până la 30 de interpretări pe zi',
+			line3: 'Anulezi oricând',
+			reasonPlan: 'Interpretarea completă face parte din planul lunar.',
+			reasonLimit: 'Interpretările de azi s-au terminat. Planul are până la 30 pe zi.',
+			get: 'Ia planul',
+			fine: 'Plată prin Stripe și Link. La plată se poate adăuga taxă.',
+			terms: 'Termeni',
+			unavailable: 'Plățile nu sunt disponibile acum. Încearcă mai târziu.',
+			failed: 'Nu am putut începe plata. Verifică conexiunea și încearcă din nou.',
+			free: 'Cont gratuit',
+			getMonthly: 'Ia planul lunar',
+			/** `renews 17 Dec 2026` in My people. */
+			renews: (date: string) => `Plan lunar · se reînnoiește ${date}`,
+			/** `ends 17 Dec 2026` in My people. */
+			ends: (date: string) => `Plan lunar · până la ${date}`,
+			manage: 'Gestionează',
+			on: 'Planul tău lunar este activ.',
+			dismiss: 'Închide'
+		}
 	},
 	/** The Vedic (Jyotish) chart page at /vedic. */
 	vedic: {

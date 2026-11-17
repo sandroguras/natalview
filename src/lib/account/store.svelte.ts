@@ -1,12 +1,14 @@
 import { track } from '$lib/analytics';
 import { markOwnChart } from '$lib/form/draft';
+import { i18n } from '$lib/i18n/locale.svelte';
 import { onScreen } from '$lib/share/current.svelte';
 import { authClient } from './client';
 import { isEmail, normalizeCode, normalizeEmail } from './input';
+import { postCheckout, postPortal, readPlan, syncPlan, type Plan, type PlanWhere } from './plan';
 
 export type SignInError = 'email' | 'code' | 'expired' | 'unavailable' | 'network' | 'too-many';
-/** Where a sign-in started, for analytics: the header's Sign in, Save to My people, or the People sheet. */
-export type SignInVia = 'header' | 'save' | 'people';
+/** Where a sign-in started, for analytics: the header's Sign in, Save to My people, or the People sheet, or the plan offer. */
+export type SignInVia = 'header' | 'save' | 'people' | 'plan';
 
 /** Where a Google sign-in parks the page's `#` part (birth data, never sent to a server) and a pending save. */
 const RETURN_KEY = 'natal-signin-return';
@@ -23,6 +25,18 @@ function session(): Storage | null {
 	} catch {
 		return null;
 	}
+}
+
+/**
+ * The `#` part that brings the chart on screen back after a trip away from the page (Google, Stripe). A linked or
+ * pair chart has one in the address already. The visitor's own chart has none, so its short link goes along instead,
+ * marked as theirs, the way a language switch carries it: the page then opens it as their own chart, not a shared one.
+ */
+function chartHash(store: Storage | null): string {
+	if (location.hash) return location.hash;
+	if (!store || onScreen.mode !== 'chart' || !onScreen.fragment) return '';
+	markOwnChart(onScreen.fragment, store);
+	return `#${onScreen.fragment}`;
 }
 
 interface AuthError {
@@ -56,6 +70,15 @@ class AccountStore {
 	/** Why the sheet opened, for its first line: a save waiting, or a delete that needs a fresh sign-in. */
 	why = $state<'save' | 'again' | null>(null);
 
+	/** The monthly plan: null while unknown and signed out. */
+	plan = $state<Plan | null>(null);
+	/** Said once on the page: the plan is on (the return from Checkout with an active plan). */
+	notice = $state<'plan_on' | null>(null);
+	/** The plan's last read (or the sync on a return from Stripe), for tests. */
+	planRead: Promise<void> = Promise.resolve();
+	/** Goes up on every sign-in and sign-out: a plan read that started in an earlier one is ignored. */
+	private planEpoch = 0;
+
 	/** The question which sign-in buttons the server has (Google), asked alongside the session: nothing waits for it. */
 	optionsRead: Promise<void> = Promise.resolve();
 	private loading: Promise<void> | null = null;
@@ -73,6 +96,7 @@ class AccountStore {
 		this.email = email;
 		// A save waiting from a Google return belongs to the sign-in it came with, not to a later one.
 		if (changed) this.resumeSave = false;
+		if (changed) this.planChanged(status);
 		if (changed) await Promise.all([...this.listeners].map((fn) => fn(status)));
 	}
 
@@ -83,6 +107,7 @@ class AccountStore {
 	private async read() {
 		// Before the first wait: the page reads its `#` part (the chart) right after starting this load.
 		const back = this.takeGoogleReturn();
+		const billing = this.takeBillingReturn();
 		// Not waited for: "Continue with Google" appears when the answer comes; the signed-in state doesn't wait on it.
 		this.optionsRead = fetch('/api/account/options')
 			.then(async (r) => (r.ok ? ((await r.json()) as { google?: boolean } | null) : null))
@@ -104,6 +129,92 @@ class AccountStore {
 			if (back.at !== null && made >= back.at - CLOCK_SLACK_MS) track('sign_in_done', { method: 'google' });
 			if (back.save) this.resumeSave = true;
 		}
+		if (this.status === 'in') this.planRead = this.readPlanNow(billing);
+	}
+
+	/** Reads the plan (after a return from Stripe, from Stripe itself); a read from an earlier sign-in is dropped. */
+	private async readPlanNow(back: 'done' | 'back' | null): Promise<void> {
+		const epoch = ++this.planEpoch;
+		const plan = await (back ? syncPlan() : readPlan());
+		if (epoch !== this.planEpoch) return;
+		if (plan) this.plan = plan;
+		if (back === 'done' && plan?.active) {
+			this.notice = 'plan_on';
+			track('checkout_done');
+		}
+	}
+	private planChanged(status: 'in' | 'out') {
+		this.planEpoch++;
+		this.notice = null;
+		if (status === 'out') {
+			this.plan = null;
+			return;
+		}
+		this.plan = null;
+		this.planRead = this.readPlanNow(null);
+	}
+
+	/**
+	 * Back from Stripe: `?checkout=done` or `?portal=back` (the plan is read from Stripe by the caller), and
+	 * `?checkout=cancel` (nothing to do). The parameter goes from the address, the `#` part stays.
+	 */
+	private takeBillingReturn(): 'done' | 'back' | null {
+		let query: URLSearchParams;
+		try {
+			query = new URLSearchParams(location.search ?? '');
+		} catch {
+			return null;
+		}
+		const checkout = query.get('checkout');
+		const portal = query.get('portal');
+		if (checkout === null && portal === null) return null;
+		query.delete('checkout');
+		query.delete('portal');
+		const rest = query.toString();
+		try {
+			history.replaceState(history.state, '', location.pathname + (rest ? `?${rest}` : '') + (location.hash ?? ''));
+		} catch {
+			/* no history: the parameter stays, and a reload syncs again, which is harmless */
+		}
+		if (checkout === 'done') return 'done';
+		return portal === 'back' ? 'back' : null;
+	}
+
+	/**
+	 * Leaves for Stripe Checkout; the page comes back to this address with the chart on screen (see chartHash).
+	 * `has_plan`: the plan is read again and the visitor stays.
+	 */
+	async checkout(where: PlanWhere): Promise<'redirected' | 'has_plan' | 'unavailable' | 'failed'> {
+		track('checkout_start', { where });
+		const r = await postCheckout(this.returnTo(), i18n.locale);
+		if (r.kind === 'url') {
+			location.assign(r.url);
+			return 'redirected';
+		}
+		if (r.kind === 'has_plan') await (this.planRead = this.readPlanNow(null));
+		return r.kind;
+	}
+
+	/** Leaves for Stripe's customer portal (manage or cancel the plan). */
+	async portal(): Promise<'redirected' | 'unavailable' | 'failed'> {
+		track('portal_open');
+		const r = await postPortal(this.returnTo(), i18n.locale);
+		if (r.kind === 'url') {
+			location.assign(r.url);
+			return 'redirected';
+		}
+		return r.kind === 'unavailable' ? 'unavailable' : 'failed';
+	}
+
+	/** This page's address, with the chart on screen in its `#` part, for Stripe to come back to. */
+	private returnTo(): string {
+		let hash = location.hash;
+		try {
+			hash = chartHash(session());
+		} catch {
+			/* blocked: the return then lands on the page without the chart */
+		}
+		return location.pathname + (location.search ?? '') + hash;
 	}
 	/**
 	 * Back from Google: says whether this page load is the return from Google (and when the visitor left for it), puts
@@ -218,13 +329,8 @@ class AccountStore {
 		const save = this.pendingAfterSignIn !== null;
 		let hash = location.hash;
 		try {
-			// A save for the visitor's own chart: it has no `#` in the address (only linked and pair charts do), so its
-			// short link goes along instead, marked as theirs, the way a language switch carries it. The page then opens
-			// it as their own chart, not a shared one, and the save form follows.
-			if (save && !hash && store && onScreen.mode === 'chart' && onScreen.fragment) {
-				hash = `#${onScreen.fragment}`;
-				markOwnChart(onScreen.fragment, store);
-			}
+			// A save for the visitor's own chart: the chart comes back with them, and the save form follows.
+			if (save) hash = chartHash(store);
 			store?.setItem(RETURN_KEY, JSON.stringify({ hash, save, at: Date.now() }));
 		} catch {
 			/* blocked: the return then lands on the page without the chart */

@@ -424,7 +424,32 @@ const es: Messages = {
 		/** Signed in, the account's list couldn't be read: in My people, and on a save that was refused for it. */
 		listFailed: 'No se pudieron cargar tus cartas. Revisa la conexión y recarga la página.',
 		signOutFailed: 'No se pudo cerrar la sesión. Revisa la conexión e inténtalo de nuevo.',
-		empty: 'Aún no has guardado a nadie. Haz una carta y guárdala aquí.'
+		empty: 'Aún no has guardado a nadie. Haz una carta y guárdala aquí.',
+		/** The monthly plan: the offer card, the account line in My people, and the notice after paying. */
+		plan: {
+			title: 'Cada lectura, completa',
+			/** The price keeps its figure; the words around it are the language's. */
+			price: '$4.99 al mes',
+			line1: 'Cada lectura completa: tu carta por temas, una pareja, el cielo de cualquier día, la carta védica',
+			line2: 'Hasta 30 lecturas al día',
+			line3: 'Cancela cuando quieras',
+			reasonPlan: 'La lectura completa forma parte del plan mensual.',
+			reasonLimit: 'Ya usaste las lecturas de hoy. El plan da hasta 30 al día.',
+			get: 'Obtener el plan',
+			fine: 'Pago con Stripe a través de Link. Al pagar se pueden añadir impuestos.',
+			terms: 'Términos',
+			unavailable: 'Los pagos no están disponibles ahora. Inténtalo más tarde.',
+			failed: 'No se pudo iniciar el pago. Revisa la conexión e inténtalo de nuevo.',
+			free: 'Cuenta gratuita',
+			getMonthly: 'Obtener el plan mensual',
+			/** `renews 17 Dec 2026` in My people. */
+			renews: (date: string) => `Plan mensual · se renueva ${date}`,
+			/** `ends 17 Dec 2026` in My people. */
+			ends: (date: string) => `Plan mensual · termina ${date}`,
+			manage: 'Gestionar',
+			on: 'Tu plan mensual está activo.',
+			dismiss: 'Cerrar'
+		}
 	},
 	/** The Vedic (Jyotish) chart page at /vedic. */
 	vedic: {

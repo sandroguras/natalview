@@ -410,7 +410,32 @@ const ja: Messages = {
 		/** Signed in, the account's list couldn't be read: in My people, and on a save that was refused for it. */
 		listFailed: 'チャートを読み込めませんでした。接続を確認して、ページを再読み込みしてください。',
 		signOutFailed: 'ログアウトできませんでした。接続を確認して、もう一度お試しください。',
-		empty: 'まだ誰も保存されていません。チャートを作って、ここに保存してください。'
+		empty: 'まだ誰も保存されていません。チャートを作って、ここに保存してください。',
+		/** The monthly plan: the offer card, the account line in My people, and the notice after paying. */
+		plan: {
+			title: 'すべての鑑定を、全文で',
+			/** The price keeps its figure; the words around it are the language's. */
+			price: '月額 $4.99',
+			line1: 'すべての全文鑑定：テーマ別のチャート、ペア、好きな日の空、ヴェーダ占星術のチャート',
+			line2: '1日30回まで鑑定',
+			line3: 'いつでも解約できます',
+			reasonPlan: '全文の鑑定は月額プランに含まれます。',
+			reasonLimit: '今日の鑑定回数を使い切りました。プランは1日30回までです。',
+			get: 'プランに申し込む',
+			fine: 'お支払いは Stripe の Link 経由です。決済時に税が加わる場合があります。',
+			terms: '利用規約',
+			unavailable: '現在お支払いを受け付けていません。後でもう一度お試しください。',
+			failed: 'お支払いを開始できませんでした。接続を確認してもう一度お試しください。',
+			free: '無料アカウント',
+			getMonthly: '月額プランに申し込む',
+			/** `renews 17 Dec 2026` in My people. */
+			renews: (date: string) => `月額プラン · 更新日 ${date}`,
+			/** `ends 17 Dec 2026` in My people. */
+			ends: (date: string) => `月額プラン · 終了日 ${date}`,
+			manage: '管理',
+			on: '月額プランが有効になりました。',
+			dismiss: '閉じる'
+		}
 	},
 	/** The Vedic (Jyotish) chart page at /vedic. */
 	vedic: {

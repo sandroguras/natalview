@@ -413,7 +413,32 @@ const tr: Messages = {
 		/** Signed in, the account's list couldn't be read: in My people, and on a save that was refused for it. */
 		listFailed: 'Haritaların yüklenemedi. Bağlantını kontrol et ve sayfayı yenile.',
 		signOutFailed: 'Çıkış yapılamadı. Bağlantını kontrol edip tekrar dene.',
-		empty: 'Henüz kimseyi kaydetmedin. Bir harita oluştur ve buraya kaydet.'
+		empty: 'Henüz kimseyi kaydetmedin. Bir harita oluştur ve buraya kaydet.',
+		/** The monthly plan: the offer card, the account line in My people, and the notice after paying. */
+		plan: {
+			title: 'Her yorum, tam hâliyle',
+			/** The price keeps its figure; the words around it are the language's. */
+			price: 'Ayda $4.99',
+			line1: 'Her tam yorum: haritan konulara göre, bir çift, istediğin günün gökyüzü, Vedik harita',
+			line2: 'Günde 30 yoruma kadar',
+			line3: 'İstediğin zaman iptal',
+			reasonPlan: 'Tam yorum aylık planın bir parçası.',
+			reasonLimit: 'Bugünkü yorumların bitti. Plan günde 30’a kadar veriyor.',
+			get: 'Planı al',
+			fine: 'Ödeme Stripe ile Link üzerinden. Ödemede vergi eklenebilir.',
+			terms: 'Şartlar',
+			unavailable: 'Ödemeler şu an kullanılamıyor. Sonra tekrar dene.',
+			failed: 'Ödeme başlatılamadı. Bağlantını kontrol edip tekrar dene.',
+			free: 'Ücretsiz hesap',
+			getMonthly: 'Aylık planı al',
+			/** `renews 17 Dec 2026` in My people. */
+			renews: (date: string) => `Aylık plan · yenilenir ${date}`,
+			/** `ends 17 Dec 2026` in My people. */
+			ends: (date: string) => `Aylık plan · biter ${date}`,
+			manage: 'Yönet',
+			on: 'Aylık planın açık.',
+			dismiss: 'Kapat'
+		}
 	},
 	/** The Vedic (Jyotish) chart page at /vedic. */
 	vedic: {

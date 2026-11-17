@@ -48,7 +48,7 @@ beforeEach(() => {
 	vi.stubGlobal('history', { replaceState: vi.fn() });
 	queue = [];
 	fallback = reply(200, {});
-	fetchMock = vi.fn(async (url: string) => (url === '/api/account/options' ? reply(200, { google: false }) : (queue.shift() ?? fallback)));
+	fetchMock = vi.fn(async (url: string) => (url === '/api/account/options' ? reply(200, { google: false }) : url.startsWith('/api/billing/') ? reply(401) : (queue.shift() ?? fallback)));
 	vi.stubGlobal('fetch', fetchMock);
 	emailOtp.mockReset();
 	social.mockClear();

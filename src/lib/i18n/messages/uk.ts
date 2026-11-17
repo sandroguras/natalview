@@ -439,7 +439,32 @@ const uk: Messages = {
 		/** Signed in, the account's list couldn't be read: in My people, and on a save that was refused for it. */
 		listFailed: 'Не вдалося завантажити твої карти. Перевір з’єднання й перезавантаж сторінку.',
 		signOutFailed: 'Не вдалося вийти. Перевір з’єднання й спробуй ще раз.',
-		empty: 'Тут поки нікого немає. Побудуй карту й збережи її сюди.'
+		empty: 'Тут поки нікого немає. Побудуй карту й збережи її сюди.',
+		/** The monthly plan: the offer card, the account line in My people, and the notice after paying. */
+		plan: {
+			title: 'Кожне тлумачення повністю',
+			/** The price keeps its figure; the words around it are the language's. */
+			price: '$4.99 на місяць',
+			line1: 'Усі повні тлумачення: карта за темами, пара, небо на будь-який день, ведична карта',
+			line2: 'До 30 тлумачень на день',
+			line3: 'Скасування будь-коли',
+			reasonPlan: 'Повне тлумачення входить у місячний план.',
+			reasonLimit: 'На сьогодні тлумачення скінчилися. У плані їх до 30 на день.',
+			get: 'Оформити план',
+			fine: 'Оплата через Stripe і Link. До суми під час оплати може додатися податок.',
+			terms: 'Умови',
+			unavailable: 'Оплата зараз недоступна. Спробуйте пізніше.',
+			failed: 'Не вдалося почати оплату. Перевірте з’єднання й спробуйте ще раз.',
+			free: 'Безкоштовний акаунт',
+			getMonthly: 'Оформити місячний план',
+			/** `renews 17 Dec 2026` in My people. */
+			renews: (date: string) => `Місячний план · продовження ${date}`,
+			/** `ends 17 Dec 2026` in My people. */
+			ends: (date: string) => `Місячний план · до ${date}`,
+			manage: 'Керувати',
+			on: 'Місячний план підключено.',
+			dismiss: 'Закрити'
+		}
 	},
 	/** The Vedic (Jyotish) chart page at /vedic. */
 	vedic: {

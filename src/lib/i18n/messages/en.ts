@@ -433,7 +433,32 @@ const en = {
 		/** In My people, when Sign out didn't reach the server: still signed in. */
 		signOutFailed: 'Couldn’t sign out. Check the connection and try again.',
 		/** Signed in, with nobody saved yet: where the list would be in My people. */
-		empty: 'No one saved yet. Make a chart and save it here.'
+		empty: 'No one saved yet. Make a chart and save it here.',
+		/** The monthly plan: the offer card, the account line in My people, and the notice after paying. */
+		plan: {
+			title: 'Every reading, in full',
+			/** The price keeps its figure; the words around it are the language's. */
+			price: '$4.99 a month',
+			line1: 'Every full reading: your chart by topic, a pair, the sky on any day, the Vedic chart',
+			line2: 'Up to 30 readings a day',
+			line3: 'Cancel any time',
+			reasonPlan: 'The full reading is part of the monthly plan.',
+			reasonLimit: 'You have used today’s readings. The plan has up to 30 a day.',
+			get: 'Get the plan',
+			fine: 'Payment by Stripe through Link. Tax may be added at checkout.',
+			terms: 'Terms',
+			unavailable: 'Payments aren’t available right now. Try again later.',
+			failed: 'Couldn’t start the payment. Check the connection and try again.',
+			free: 'Free account',
+			getMonthly: 'Get the monthly plan',
+			/** `renews 17 Dec 2026` in My people. */
+			renews: (date: string) => `Monthly plan · renews ${date}`,
+			/** `ends 17 Dec 2026` in My people. */
+			ends: (date: string) => `Monthly plan · ends ${date}`,
+			manage: 'Manage',
+			on: 'Your monthly plan is on.',
+			dismiss: 'Close'
+		}
 	},
 	/** The Vedic (Jyotish) chart page at /vedic. */
 	vedic: {

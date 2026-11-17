@@ -60,6 +60,7 @@
 	import PeopleChips from '$lib/people/PeopleChips.svelte';
 	import PeopleSheet from '$lib/people/PeopleSheet.svelte';
 	import SignInSheet from '$lib/account/SignInSheet.svelte';
+	import PlanNotice from '$lib/account/PlanNotice.svelte';
 
 	const msg = $derived(i18n.m);
 
@@ -888,6 +889,7 @@
 <PeopleSheet onopen={openPerson} onnew={newChart} />
 <!-- After My people: Sign in opens over it, and closing it hands focus back to that sheet. -->
 <SignInSheet />
+<PlanNotice />
 
 {#if tableWaiting}
 	<!-- Just the chevron: a caption under it got lost over the text and the background. -->

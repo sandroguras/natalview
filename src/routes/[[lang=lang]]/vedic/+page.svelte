@@ -23,6 +23,7 @@
 	import Footer from '$lib/ui/Footer.svelte';
 	import PeopleSheet from '$lib/people/PeopleSheet.svelte';
 	import SignInSheet from '$lib/account/SignInSheet.svelte';
+	import PlanNotice from '$lib/account/PlanNotice.svelte';
 	import type { Person } from '$lib/people/people';
 	import { people } from '$lib/people/store.svelte';
 	import { vedicSigns } from '$lib/people/vedicSigns';
@@ -535,6 +536,7 @@
 <PeopleSheet onopen={openPerson} onnew={newChart} {signsOf} />
 <!-- After My people: Sign in opens over it, and closing it hands focus back to that sheet. -->
 <SignInSheet />
+<PlanNotice />
 
 <Footer />
 

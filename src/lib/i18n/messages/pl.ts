@@ -426,7 +426,32 @@ const pl: Messages = {
 		/** Signed in, the account's list couldn't be read: in My people, and on a save that was refused for it. */
 		listFailed: 'Nie udało się wczytać twoich horoskopów. Sprawdź połączenie i odśwież stronę.',
 		signOutFailed: 'Nie udało się wylogować. Sprawdź połączenie i spróbuj jeszcze raz.',
-		empty: 'Nikogo tu jeszcze nie ma. Zrób horoskop i zapisz go tutaj.'
+		empty: 'Nikogo tu jeszcze nie ma. Zrób horoskop i zapisz go tutaj.',
+		/** The monthly plan: the offer card, the account line in My people, and the notice after paying. */
+		plan: {
+			title: 'Każda interpretacja w całości',
+			/** The price keeps its figure; the words around it are the language's. */
+			price: '$4.99 miesięcznie',
+			line1: 'Każda pełna interpretacja: twój horoskop według tematów, para, niebo na dowolny dzień, wedyjski horoskop',
+			line2: 'Do 30 interpretacji dziennie',
+			line3: 'Rezygnacja w każdej chwili',
+			reasonPlan: 'Pełna interpretacja jest częścią planu miesięcznego.',
+			reasonLimit: 'Dzisiejsze interpretacje się skończyły. Plan daje do 30 dziennie.',
+			get: 'Wybierz plan',
+			fine: 'Płatność przez Stripe i Link. Przy płatności może zostać doliczony podatek.',
+			terms: 'Warunki',
+			unavailable: 'Płatności są teraz niedostępne. Spróbuj później.',
+			failed: 'Nie udało się rozpocząć płatności. Sprawdź połączenie i spróbuj ponownie.',
+			free: 'Darmowe konto',
+			getMonthly: 'Wybierz plan miesięczny',
+			/** `renews 17 Dec 2026` in My people. */
+			renews: (date: string) => `Plan miesięczny · odnowi się ${date}`,
+			/** `ends 17 Dec 2026` in My people. */
+			ends: (date: string) => `Plan miesięczny · do ${date}`,
+			manage: 'Zarządzaj',
+			on: 'Twój plan miesięczny jest aktywny.',
+			dismiss: 'Zamknij'
+		}
 	},
 	/** The Vedic (Jyotish) chart page at /vedic. */
 	vedic: {

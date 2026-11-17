@@ -35,7 +35,12 @@ export const ANALYTICS_EVENTS = [
 	'sign_in_code_sent',
 	'sign_in_done',
 	'sign_out',
-	'account_delete'
+	'account_delete',
+	// The monthly plan. Only where the offer was, never who.
+	'plan_offer',
+	'checkout_start',
+	'checkout_done',
+	'portal_open'
 ] as const;
 export type AnalyticsEvent = (typeof ANALYTICS_EVENTS)[number];
 

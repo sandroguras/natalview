@@ -410,7 +410,32 @@ const zh: Messages = {
 		/** Signed in, the account's list couldn't be read: in My people, and on a save that was refused for it. */
 		listFailed: '无法加载你的星盘。请检查网络连接并刷新页面。',
 		signOutFailed: '退出登录失败。请检查网络连接后再试。',
-		empty: '还没有保存任何人。生成一张星盘，保存到这里吧。'
+		empty: '还没有保存任何人。生成一张星盘，保存到这里吧。',
+		/** The monthly plan: the offer card, the account line in My people, and the notice after paying. */
+		plan: {
+			title: '每一次解读，完整呈现',
+			/** The price keeps its figure; the words around it are the language's. */
+			price: '$4.99 每月',
+			line1: '所有完整解读：按主题的星盘、合盘、任意一天的星空、吠陀星盘',
+			line2: '每天最多 30 次解读',
+			line3: '随时取消',
+			reasonPlan: '完整解读属于月度方案。',
+			reasonLimit: '今天的解读次数已用完。方案每天最多 30 次。',
+			get: '开通方案',
+			fine: '由 Stripe 通过 Link 收款。结账时可能加收税费。',
+			terms: '条款',
+			unavailable: '暂时无法付款。请稍后再试。',
+			failed: '无法开始付款。请检查网络后重试。',
+			free: '免费账户',
+			getMonthly: '开通月度方案',
+			/** `renews 17 Dec 2026` in My people. */
+			renews: (date: string) => `月度方案 · 续订于 ${date}`,
+			/** `ends 17 Dec 2026` in My people. */
+			ends: (date: string) => `月度方案 · 结束于 ${date}`,
+			manage: '管理',
+			on: '你的月度方案已开通。',
+			dismiss: '关闭'
+		}
 	},
 	/** The Vedic (Jyotish) chart page at /vedic. */
 	vedic: {
