@@ -318,6 +318,7 @@ const ja: Messages = {
 		counts: (total: number, harmonious: number, tense: number, conjunctions: number) =>
 			`2つのチャートの間に${total}個のアスペクト：調和 ${harmonious}、緊張 ${tense}、コンジャンクション ${conjunctions}。`,
 		closestHead: '最も正確なアスペクト',
+		angles: { asc: 'アセンダント', mc: 'MC' },
 		/** `aLabel` / `bLabel`: null for the visitor's own chart, which is "you" here, never its sign. */
 		contact: (aLabel: string | null, aBody: string, aspect: string, bLabel: string | null, bBody: string) =>
 			`${aLabel ?? 'あなた'}の${aBody}と${bLabel ?? 'あなた'}の${bBody}の${aspect}`,

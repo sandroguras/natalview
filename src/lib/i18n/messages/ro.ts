@@ -334,6 +334,7 @@ const ro: Messages = {
 		counts: (total: number, harmonious: number, tense: number, conjunctions: number) =>
 			`${total} ${ASPECTS[plural.select(total)] ?? ASPECTS.other} între cele două hărți: ${harmonious} ${HARMONIOUS[plural.select(harmonious)] ?? HARMONIOUS.other}, ${tense} ${TENSE[plural.select(tense)] ?? TENSE.other}, ${conjunctions} ${CONJUNCTIONS[plural.select(conjunctions)] ?? CONJUNCTIONS.other}.`,
 		closestHead: 'Cele mai exacte aspecte',
+		angles: { asc: 'Ascendentul', mc: 'Mijlocul Cerului' },
 		/** `aLabel` / `bLabel`: null for the visitor's own chart, which is "you" here, never its sign. */
 		contact: (aLabel: string | null, aBody: string, aspect: string, bLabel: string | null, bBody: string) =>
 			`${aBody} (${aLabel ?? 'Tu'}) și ${bBody} (${bLabel ?? 'Tu'}): ${aspect}`,

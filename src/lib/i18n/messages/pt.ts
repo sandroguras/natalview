@@ -335,6 +335,7 @@ const pt: Messages = {
 		counts: (total: number, harmonious: number, tense: number, conjunctions: number) =>
 			`${count(total, 'aspecto', 'aspectos')} entre os dois mapas: ${count(harmonious, 'harmonioso', 'harmoniosos')}, ${count(tense, 'tenso', 'tensos')}, ${count(conjunctions, 'conjunção', 'conjunções')}.`,
 		closestHead: 'Os aspectos mais exatos',
+		angles: { asc: 'Ascendente', mc: 'Meio do Céu' },
 		/** `aLabel` / `bLabel`: null for the visitor's own chart, which is "you" here, never its sign. */
 		contact: (aLabel: string | null, aBody: string, aspect: string, bLabel: string | null, bBody: string) =>
 			`${aLabel === null ? `${yours(aBody)} ${aBody}` : `${aBody} de ${aLabel}`} em ${aspect} com ${bLabel === null ? `${yours(bBody)} ${bBody}` : `${bBody} de ${bLabel}`}`,

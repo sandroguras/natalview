@@ -345,6 +345,8 @@ const en = {
 			`${total} ${total === 1 ? 'aspect' : 'aspects'} between the two charts: ${harmonious} harmonious, ${tense} tense, ${conjunctions} ${conjunctions === 1 ? 'conjunction' : 'conjunctions'}.`,
 		/** Over the list of the closest contacts, each with its line. */
 		closestHead: 'The closest aspects',
+		/** The two angles by name in the list of the closest contacts, as the lines under them write them. */
+		angles: { asc: 'Ascendant', mc: 'Midheaven' },
 		/** `aLabel` / `bLabel`: null for the visitor's own chart, which is "you" here, never its sign. */
 		contact: (aLabel: string | null, aBody: string, aspect: string, bLabel: string | null, bBody: string) =>
 			`${aLabel === null ? 'your' : `${aLabel}’s`} ${aBody} ${aspect} ${bLabel === null ? 'your' : `${bLabel}’s`} ${bBody}`,

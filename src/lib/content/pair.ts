@@ -73,9 +73,13 @@ export function closestContacts(cross: CrossAspect[], topic: PairTopic, n = 3): 
 	return picked.sort((x, y) => x.orb - y.orb);
 }
 
-/** One contact as a phrase — bodies, signs and the aspect; no orb, which reads as noise in prose. */
-export function contactText(c: CrossAspect, labels: PairLabels, m: Messages): string {
-	return m.pair.contact(labels.whoA, m.bodies[c.a], m.aspects[c.type], labels.whoB, m.bodies[c.b]);
+/**
+ * One contact as a phrase — bodies, signs and the aspect; no orb, which reads as noise in prose. `full`: the angles by
+ * name ("Ascendant") rather than "ASC", as the lines under the closest contacts write them.
+ */
+export function contactText(c: CrossAspect, labels: PairLabels, m: Messages, full = false): string {
+	const name = (id: CrossAspect['a']) => (full && (id === 'asc' || id === 'mc') ? m.pair.angles[id] : m.bodies[id]);
+	return m.pair.contact(labels.whoA, name(c.a), m.aspects[c.type], labels.whoB, name(c.b));
 }
 
 /** How many contacts there are: all, harmonious, tense, conjunctions; or that there are none. */

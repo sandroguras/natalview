@@ -2,7 +2,7 @@ import type { Messages } from '../index';
 
 /** Key paths that are rightly identical to English in this language (e.g. a planet name). */
 export const sameAsEnglish: string[] = [
-	'pair.numbered', 'pair.crossCount', 'pair.aspect',
+	'pair.numbered', 'pair.crossCount', 'pair.aspect', 'pair.angles.asc',
 	'share.formatTall', 'share.incognito',
 	'form.date',
 	'form.tropical',
@@ -351,6 +351,7 @@ const fr: Messages = {
 		counts: (total: number, harmonious: number, tense: number, conjunctions: number) =>
 			`${count(total, 'aspect', 'aspects')} entre les deux thèmes : ${count(harmonious, 'harmonieux', 'harmonieux')}, ${count(tense, 'tendu', 'tendus')}, ${count(conjunctions, 'conjonction', 'conjonctions')}.`,
 		closestHead: 'Les aspects les plus serrés',
+		angles: { asc: 'Ascendant', mc: 'Milieu du Ciel' },
 		/** `aLabel` / `bLabel`: null for the visitor's own chart, which is "you" here, never its sign. */
 		contact: (aLabel: string | null, aBody: string, aspect: string, bLabel: string | null, bBody: string) =>
 			`${aBody} (${aLabel ?? 'Vous'}) en ${aspect} avec ${bBody} (${bLabel ?? 'Vous'})`,

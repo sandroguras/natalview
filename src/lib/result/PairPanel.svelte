@@ -40,17 +40,21 @@
 	let lines = $state<SynastryTexts | null>(null);
 	$effect(() => {
 		let live = true;
-		void loadSynastry(i18n.locale).then((t) => {
-			if (live) lines = t;
-		});
+		// Already asked for when the second person's form opened (the page), so usually here at once. If it fails
+		// (an old tab after a deploy), the contacts stand alone.
+		loadSynastry(i18n.locale)
+			.then((t) => {
+				if (live) lines = t;
+			})
+			.catch(() => {});
 		return () => {
 			live = false;
 		};
 	});
-	/** "your Mars sextile Tanya's MC" opens its own line, so it starts with a capital. */
-	const capital = (s: string) => s.charAt(0).toLocaleUpperCase(i18n.locale) + s.slice(1);
+	/** "your Mars sextile Tanya's Midheaven" opens its own line: the word for "your" gets a capital, a name stays as typed. */
+	const capital = (s: string) => (labels.whoA === null ? s.charAt(0).toLocaleUpperCase(i18n.locale) + s.slice(1) : s);
 	const closest = $derived(
-		closestContacts(cross, topic).map((c) => ({ key: `${c.a}-${c.b}-${c.type}`, text: capital(contactText(c, labels, msg)), line: contactMeaning(lines, c) }))
+		closestContacts(cross, topic).map((c) => ({ key: `${c.a}-${c.b}-${c.type}`, text: capital(contactText(c, labels, msg, true)), line: contactMeaning(lines, c) }))
 	);
 	const sunOf = (c: Chart) => c.points.find((p) => p.id === 'sun')!.sign;
 	const people = $derived([
@@ -105,8 +109,8 @@
 
 	<p class="blurb">{pairCounts(cross, msg)}</p>
 	{#if closest.length}
-		<p class="cap">{msg.pair.closestHead}</p>
-		<ul class="closest">
+		<h3 class="cap" id="pair-closest">{msg.pair.closestHead}</h3>
+		<ul class="closest" aria-labelledby="pair-closest">
 			{#each closest as c (c.key)}
 				<li><strong>{c.text}</strong>{#if c.line}<span>{c.line}</span>{/if}</li>
 			{/each}
@@ -171,7 +175,7 @@
 	.unknown { font: italic 400 0.8125rem var(--sans); color: var(--faint); }
 	.blurb { color: var(--dim); margin: 0 0 0.875rem; font-size: 0.875rem; }
 	/* The closest contacts: each named, with its line under it. */
-	p.cap { margin: 0 0 0.5rem; }
+	h3.cap { margin: 0 0 0.5rem; }
 	.closest { list-style: none; margin: 0 0 1rem; padding: 0; display: flex; flex-direction: column; gap: 0.75rem; }
 	.closest li { display: flex; flex-direction: column; gap: 0.1875rem; padding-left: 0.75rem; border-left: 1px solid var(--line); }
 	.closest strong { font: 500 0.875rem/1.4 var(--sans); color: var(--ink); overflow-wrap: anywhere; }
