@@ -1,10 +1,9 @@
 <script lang="ts">
 	import { BOT_PRIVACY_CONTACT, BOT_PRIVACY_LOCALES } from '$lib/content/botPrivacy';
 	import { i18n } from '$lib/i18n/locale.svelte';
-	import { LOCALE_INFO, localePath } from '$lib/i18n/locales';
 	import { SITE_NAME } from '$lib/site';
 	import Footer from '$lib/ui/Footer.svelte';
-	import ThemeToggle from '$lib/ui/ThemeToggle.svelte';
+	import BotPageHeader from '$lib/ui/BotPageHeader.svelte';
 
 	let { data } = $props();
 	const p = $derived(data.policy);
@@ -22,18 +21,7 @@
 	<meta property="og:title" content={p.title} />
 </svelte:head>
 
-<header class="top">
-	<a class="word" href={localePath(i18n.locale)}><b>Natal</b>View</a>
-	<div class="right">
-		<!-- Only the bot's three languages: the site's language menu would lead to home pages, not this policy. -->
-		<nav class="langs" aria-label={i18n.m.header.language}>
-			{#each BOT_PRIVACY_LOCALES as l (l)}
-				<a href="{l === 'en' ? '' : `/${l}`}/bot-privacy/" lang={l} hreflang={l} aria-current={l === i18n.locale ? 'page' : undefined}>{LOCALE_INFO[l].short}</a>
-			{/each}
-		</nav>
-		<ThemeToggle />
-	</div>
-</header>
+<BotPageHeader locales={BOT_PRIVACY_LOCALES} path="bot-privacy" />
 
 <main class="policy">
 	<h1>{p.title}</h1>
@@ -57,15 +45,6 @@
 <Footer />
 
 <style>
-	/* Header as on the home page. */
-	.top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%; max-width: 100rem; margin: 0 auto; padding: 1.375rem 1.75rem 0; }
-	.word { font: italic 400 1.625rem/1 var(--serif); color: var(--ink); text-decoration: none; }
-	.word b { font-style: normal; font-weight: 500; color: var(--metal); }
-	.right { display: flex; align-items: center; gap: 1rem; }
-	.langs { display: flex; gap: 0.25rem; }
-	.langs a { display: inline-flex; align-items: center; justify-content: center; min-width: 2.25rem; padding: 0.375rem 0.5rem; border: 1px solid transparent; border-radius: 62.4375rem; color: var(--dim); text-decoration: none; font: 500 0.75rem var(--sans); letter-spacing: 0.04em; }
-	.langs a:hover { color: var(--metal); }
-	.langs a[aria-current] { color: var(--ink); border-color: var(--line); }
 	/* A plate like the home page's form card, so the moving sky never runs through the text. */
 	.policy {
 		position: relative;
@@ -87,13 +66,8 @@
 	code { font: 400 0.875em var(--mono); color: var(--metal); }
 	.policy a { color: var(--metal); text-underline-offset: 0.2em; }
 	@media (max-width: 53.75em), (pointer: coarse) and (max-height: 32em) {
-		.top { padding: 1rem 1rem 0; padding-top: max(1rem, calc(env(safe-area-inset-top, 0px) + 0.75rem)); }
-		.right { gap: 0.5rem; }
 		/* Edges in line with the header and footer (1rem), as the home page's form card. */
 		.policy { width: auto; margin: 1.5rem 1rem 2.5rem; padding: 1.75rem 1.25rem 2rem; }
 		section { margin-top: 2rem; }
-	}
-	@media (pointer: coarse) {
-		.langs a { min-width: 2.75rem; min-height: 2.75rem; padding: 0 0.5rem; }
 	}
 </style>
