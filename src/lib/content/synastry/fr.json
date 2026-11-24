@@ -1,0 +1,427 @@
+{
+	"sun-sun": [
+		"Une même nature profonde : des buts et une étincelle semblables rendent ce lien vite familier, même si le devant de la scène doit parfois se partager.",
+		"Les Soleils s’harmonisent sans effort : l’encouragement l’emporte souvent sur la rivalité, et la confiance peut grandir dans ce lien.",
+		"Des façons de briller différentes peuvent se heurter : volontés et objectifs rivalisent peut-être, et respecter cette différence peut apporter une vraie croissance."
+	],
+	"sun-moon": [
+		"La lumière du Soleil éclaire les sentiments de la Lune : un signe classique d’affinité naturelle, de chaleur et de compréhension facile.",
+		"Le Soleil tend à soutenir les besoins de la Lune, et la Lune réconforte le Soleil : un échange calme et bienveillant, fait de don et d’accueil.",
+		"Ce que vise le Soleil et ce dont la Lune a besoin peuvent être en décalage : la patience envers des rythmes différents peut approfondir la compréhension."
+	],
+	"sun-mercury": [
+		"Mercure saisit vite ce qui compte pour le Soleil : la parole vient facilement, et les idées aident les objectifs du Soleil à prendre forme.",
+		"Intentions et idées circulent bien : Mercure met en mots les objectifs du Soleil, et la conversation est vivante et utile.",
+		"Mercure remet peut-être en question les objectifs du Soleil : les débats peuvent aiguiser la pensée quand la curiosité l’emporte sur la critique."
+	],
+	"sun-venus": [
+		"Vénus apprécie chaleureusement la vraie nature du Soleil : sympathie, gentillesse et douce aisance peuvent emplir cette relation.",
+		"L’affection va vers le Soleil, et le Soleil illumine Vénus : gentillesse, plaisir et bon goût se partagent facilement.",
+		"Ce que Vénus trouve agréable et ce que le Soleil juge important peuvent différer : de petits compromis entretiennent souvent la chaleur."
+	],
+	"sun-mars": [
+		"L’énergie de Mars enflamme les objectifs du Soleil : un contact vif et motivant, plein d’élan et parfois un peu brûlant.",
+		"Mars tend à soutenir les objectifs du Soleil par l’action : énergie et intention vont de pair, idéal pour des projets et des aventures en commun.",
+		"Mars peut s’opposer fortement à la volonté du Soleil : étincelles et rivalité peuvent jaillir, et des buts communs donnent à ce feu une direction utile."
+	],
+	"sun-jupiter": [
+		"Jupiter croit en la valeur du Soleil : générosité, encouragement et optimisme peuvent grandir fortement dans cette relation.",
+		"La croissance vient facilement : Jupiter élargit les horizons du Soleil, et la bonne humeur et la confiance suivent souvent.",
+		"L’enthousiasme de Jupiter peut en faire trop pour le Soleil : les promesses devancent parfois la réalité, et des projets ancrés dans le réel aident."
+	],
+	"sun-saturn": [
+		"Saturne donne une structure aux objectifs du Soleil : un contact sérieux et engagé, d’une vraie solidité dans la durée.",
+		"Saturne stabilise les objectifs du Soleil, et le Soleil réchauffe la prudence de Saturne : un lien fiable qui tend à se renforcer avec le temps.",
+		"Saturne peut sembler freiner l’expression du Soleil : patience et attentes justes peuvent transformer ce poids en respect."
+	],
+	"sun-uranus": [
+		"Uranus électrise l’identité du Soleil : une relation excitante et inhabituelle, pleine de surprises et de liberté.",
+		"Avec Uranus, le Soleil ose la nouveauté : le lien est rafraîchissant, ouvert et plein d’idées lumineuses.",
+		"Uranus bouscule peut-être les projets du Soleil par des changements soudains : laisser de la place à l’indépendance garde ce contact vif et stable."
+	],
+	"sun-neptune": [
+		"Neptune enveloppe le Soleil de rêves et d’idéaux : une relation inspirante et tendre, qui demande aussi un regard lucide.",
+		"Imagination et intention circulent ensemble : Neptune adoucit le Soleil par la compassion, et des idéaux partagés peuvent inspirer.",
+		"Neptune brouille peut-être l’image du Soleil : espoirs et réalité peuvent se mêler, et des mots simples et honnêtes gardent le lien vrai."
+	],
+	"sun-pluto": [
+		"Pluton apporte profondeur et intensité à l’identité du Soleil : un contact puissant qui reste rarement en surface.",
+		"Pluton donne de la force au Soleil : profondeur, loyauté et un élan commun pour changer les choses en mieux peuvent grandir ici.",
+		"Pluton pèse peut-être sur la volonté du Soleil : des questions de contrôle peuvent surgir, et l’honnêteté tend à transformer cette tension en croissance."
+	],
+	"sun-node": [
+		"Le Soleil éclaire le chemin du Nœud : cette relation peut sembler riche de sens, comme une lumière sur une direction où grandir.",
+		"Le Soleil tend à encourager la direction du Nœud : la croissance semble naturelle, et le lien peut aider les objectifs à s’éclaircir.",
+		"La volonté du Soleil et la direction du Nœud peuvent diverger : les vieilles habitudes tentent parfois, et choisir la croissance fait avancer le lien."
+	],
+	"sun-asc": [
+		"Le Soleil éclaire l’Ascendant : une première impression rayonnante et un fort sentiment de reconnaissance immédiate.",
+		"Sous la lumière du Soleil, la manière dont l’Ascendant aborde le monde est valorisée : les premières impressions sont chaleureuses, et la confiance grandit.",
+		"La volonté du Soleil et le style de l’Ascendant peuvent se heurter : les premières réactions sont parfois vives, et la patience révèle beaucoup à apprendre."
+	],
+	"sun-mc": [
+		"Le Soleil éclaire les ambitions du Milieu du Ciel : ce contact tend à soutenir la carrière, la réputation et les objectifs publics.",
+		"Les aspirations du Soleil se tournent vers le Milieu du Ciel : ce contact peut encourager les ambitions et favoriser la reconnaissance publique.",
+		"Les buts personnels du Soleil rivalisent peut-être avec les objectifs publics du Milieu du Ciel : équilibrer vie privée et vie publique demande du soin."
+	],
+	"moon-moon": [
+		"Des besoins et des humeurs semblables : le réconfort se donne et se reçoit facilement, et une douceur de foyer peut grandir dans ce lien.",
+		"Les émotions vibrent à l’unisson : les besoins se comprennent souvent sans beaucoup de mots, ce qui apporte calme et attention constante.",
+		"Des rythmes émotionnels différents : ce qui réconforte n’est pas forcément pareil, et découvrir ces besoins peut approfondir la proximité."
+	],
+	"moon-mercury": [
+		"Mercure trouve les mots pour les sentiments de la Lune : la parole est proche et intime, et les humeurs se comprennent facilement.",
+		"Pensée et sentiment circulent bien : Mercure écoute les humeurs de la Lune, et la Lune réchauffe les idées de Mercure.",
+		"La logique de Mercure passe peut-être à côté des sentiments de la Lune : les mots blessent parfois sans intention, et une écoute douce fait la différence."
+	],
+	"moon-venus": [
+		"L’affection de Vénus rencontre le besoin de réconfort de la Lune : un contact tendre et attentionné où la gentillesse vient facilement.",
+		"Soin et affection circulent librement : Vénus apaise la Lune, et auprès de la Lune, Vénus se sent comme à la maison.",
+		"Vénus et la Lune n’expriment peut-être pas l’attention de la même façon : de petits malentendus affectifs peuvent survenir, et une question posée avec douceur aide."
+	],
+	"moon-mars": [
+		"Mars éveille les sentiments de la Lune : un contact vif et fougueux, aux émotions fortes et plein de chaleur.",
+		"Mars tend à agir pour les besoins de la Lune : énergie et émotion vont bien de pair, avec un élan attentionné et protecteur.",
+		"Mars bouscule peut-être les humeurs de la Lune : colères rapides et blessures peuvent éclater, et ralentir ramène la tendresse."
+	],
+	"moon-jupiter": [
+		"Jupiter remonte le moral de la Lune : générosité, chaleur et soutien affectif sont souvent là en abondance.",
+		"Jupiter encourage les sentiments de la Lune : le lien est plein d’espoir, bienveillant et agréablement ouvert.",
+		"Le grand cœur de Jupiter néglige peut-être les besoins plus discrets de la Lune : ajuster la générosité aux vrais sentiments aide."
+	],
+	"moon-saturn": [
+		"Saturne stabilise les humeurs de la Lune : un contact loyal et protecteur, qui peut aussi ressembler à une contrainte.",
+		"Saturne tend à donner à la Lune un sentiment de sécurité : l’attention grandit peu à peu, et le lien devient fiable avec le temps.",
+		"Saturne peut sembler froid face au besoin de chaleur de la Lune : les limites peuvent blesser, et une présence patiente et rassurante bâtit la confiance."
+	],
+	"moon-uranus": [
+		"Uranus électrise les émotions de la Lune : un contact vibrant et imprévisible, grisant et parfois déstabilisant.",
+		"Uranus rafraîchit les humeurs de la Lune : ouverture et surprise gardent les émotions vivantes sans rien enlever au réconfort.",
+		"Uranus dérange peut-être le besoin de sécurité de la Lune : les changements soudains déstabilisent parfois, et des paroles claires et rassurantes apaisent les émotions."
+	],
+	"moon-neptune": [
+		"La Lune et Neptune fusionnent dans l’émotion : un lien intuitif et rêveur, qui demande aussi des limites claires.",
+		"La compassion circule facilement : Neptune perçoit les humeurs de la Lune, et la relation semble douce et pleine d’imagination.",
+		"Neptune brouille peut-être les sentiments de la Lune : les humeurs peuvent être mal comprises ou idéalisées, et des mots simples et honnêtes aident."
+	],
+	"moon-pluto": [
+		"Pluton remue les sentiments les plus profonds de la Lune : un contact intense et prenant, où les émotions sont fortes.",
+		"Pluton tend à approfondir la confiance de la Lune : l’honnêteté affective peut guérir de vieilles blessures, et la proximité grandit avec le temps.",
+		"Pluton pèse peut-être lourdement sur les sentiments de la Lune : la possessivité peut apparaître, et parler ouvertement des besoins tend à l’apaiser."
+	],
+	"moon-node": [
+		"La Lune se sent à l’aise dans la direction du Nœud : un lien nourricier, qui peut sembler à la fois familier et riche de sens.",
+		"La Lune tend à soutenir la croissance du Nœud avec tendresse : le réconfort émotionnel rend les nouveaux pas plus rassurants.",
+		"La zone de confort de la Lune et la direction du Nœud peuvent diverger : les vieilles habitudes freinent parfois la croissance, et avancer en douceur facilite le chemin."
+	],
+	"moon-asc": [
+		"La Lune se trouve sur l’Ascendant : un sentiment immédiat de réconfort, avec des émotions faciles à lire et à partager.",
+		"La manière d’être de l’Ascendant met la Lune à l’aise : la proximité tend à naître vite et naturellement dans ce contact.",
+		"Les humeurs de la Lune et la manière d’être de l’Ascendant ne s’accordent peut-être pas d’emblée : la patience aide émotions et style à trouver un rythme."
+	],
+	"moon-mc": [
+		"La Lune tient aux ambitions du Milieu du Ciel : le soutien affectif à la carrière et à la vie publique peut être fort ici.",
+		"La Lune tend à nourrir les ambitions du Milieu du Ciel : les objectifs de carrière sont choyés, et l’encouragement vient naturellement.",
+		"Le besoin de foyer et de réconfort de la Lune rivalise peut-être avec les objectifs publics du Milieu du Ciel : équilibrer foyer et travail demande du soin."
+	],
+	"mercury-mercury": [
+		"Des façons de penser et de parler semblables : les idées se rejoignent vite, et la conversation peut sembler sans effort.",
+		"Les esprits sont en accord : la compréhension vient vite, ce qui facilite la parole, l’apprentissage et les projets.",
+		"Des façons différentes de penser et de parler : des malentendus peuvent survenir, et la patience transforme le débat en apprentissage."
+	],
+	"mercury-venus": [
+		"Vénus aime la façon de penser de Mercure : la parole est agréable, aimable et souvent joueuse, avec un goût commun pour les idées.",
+		"Les mots aimables viennent facilement : Mercure exprime des idées qui plaisent à Vénus, et Vénus apporte de la grâce à la conversation.",
+		"La franchise de Mercure heurte peut-être le désir d’harmonie de Vénus : des mots pleins de tact gardent les échanges chaleureux."
+	],
+	"mercury-mars": [
+		"Mars dynamise la pensée de Mercure : des échanges rapides et vifs, des idées audacieuses, et des disputes possibles quand les esprits s’échauffent.",
+		"Les idées deviennent des actes : Mercure planifie et Mars se lance, idéal pour des échanges dynamiques et des projets communs.",
+		"Mars s’oppose peut-être aux idées de Mercure : les débats peuvent devenir vifs, et ralentir garde l’échange constructif."
+	],
+	"mercury-jupiter": [
+		"Jupiter élargit la pensée de Mercure : grandes idées, apprentissage et projets pleins d’espoir tendent à nourrir de longues conversations.",
+		"Les bonnes conversations viennent naturellement : Jupiter encourage les idées de Mercure, et savoir, humour et projets communs s’épanouissent.",
+		"La vue d’ensemble de Jupiter néglige peut-être les détails de Mercure : les projets peuvent trop grandir, et vérifier les faits garde les idées réalistes."
+	],
+	"mercury-saturn": [
+		"Saturne structure les idées de Mercure : des échanges sérieux et soignés, capables de transformer les projets en quelque chose de durable.",
+		"Saturne ancre la pensée de Mercure : projets clairs, accords fiables et apprentissage patient viennent facilement.",
+		"Saturne doute peut-être des idées de Mercure ou les freine : les échanges prennent parfois un air de jugement, et l’encouragement garde les idées vivantes."
+	],
+	"mercury-uranus": [
+		"Uranus éveille l’esprit de Mercure : des conversations brillantes et inhabituelles, pleines d’idées neuves et de surprises.",
+		"Les idées originales circulent facilement : Uranus inspire Mercure, et les échanges tendent à être rapides, inventifs et amusants.",
+		"Uranus secoue peut-être la pensée de Mercure : opinions soudaines ou changements de plan peuvent créer des frictions, et l’ouverture d’esprit aide."
+	],
+	"mercury-neptune": [
+		"Neptune colore d’imagination les mots de Mercure : la parole peut être poétique et intuitive, même si des détails risquent de se perdre.",
+		"Neptune nourrit l’imagination de Mercure : échanges créatifs, histoires partagées et douce compréhension viennent facilement.",
+		"Neptune brouille peut-être les mots de Mercure : projets flous ou messages mal compris peuvent survenir, et mettre les choses par écrit aide."
+	],
+	"mercury-pluto": [
+		"Pluton approfondit la pensée de Mercure : des conversations intenses et fouillées, qui vont souvent au cœur des choses.",
+		"Pluton aiguise la perspicacité de Mercure : une parole honnête et profonde peut révéler des vérités cachées et résoudre des problèmes difficiles.",
+		"Pluton met peut-être les opinions de Mercure sous forte pression : les débats peuvent tourner au bras de fer, et l’écoute garde l’échange ouvert."
+	],
+	"mercury-node": [
+		"Mercure parle à la direction du Nœud : les conversations peuvent sembler riches de sens et éclairer un chemin de croissance.",
+		"Mercure tend à nourrir d’idées la croissance du Nœud : échanges et apprentissage ouvrent des directions nouvelles.",
+		"Les vieilles habitudes de pensée de Mercure heurtent peut-être la direction du Nœud : de nouvelles questions et façons de penser aident la croissance."
+	],
+	"mercury-asc": [
+		"Mercure rencontre l’Ascendant sans détour : la parole vient facilement, et la manière d’être de l’Ascendant est vite comprise.",
+		"La conversation s’engage naturellement dès la première rencontre : Mercure apprécie la manière d’être de l’Ascendant, et les échanges restent faciles.",
+		"Mercure interprète peut-être mal la manière d’être de l’Ascendant : les premières impressions peuvent tromper, et poser des questions clarifie les choses."
+	],
+	"mercury-mc": [
+		"Mercure prête des idées aux ambitions du Milieu du Ciel : les échanges peuvent servir la carrière, les projets et les objectifs publics.",
+		"Mercure tend à soutenir les objectifs du Milieu du Ciel par le conseil et l’organisation : un lien productif pour le travail et l’ambition.",
+		"Mercure remet peut-être en question la direction du Milieu du Ciel : les idées sur la carrière et les buts peuvent s’opposer, et une planification claire mène à l’accord."
+	],
+	"venus-venus": [
+		"Des goûts semblables et une même façon de montrer l’affection : la sympathie vient facilement, et les plaisirs partagés se trouvent sans peine.",
+		"Affection et goûts s’harmonisent : gentillesse, beauté et bonne compagnie tendent à venir facilement dans ce lien.",
+		"Des goûts et des façons de montrer l’affection différents : ce qui semble agréable peut varier, et la curiosité à ce sujet crée de la chaleur."
+	],
+	"venus-mars": [
+		"La douceur de Vénus rencontre l’élan de Mars : une forte alchimie et une étincelle qui se traduit facilement en actes.",
+		"L’attirance circule naturellement : Mars poursuit ce qui plaît à Vénus, et affection et énergie s’équilibrent bien.",
+		"Vénus et Mars tirent dans des sens différents : l’alchimie peut être forte mais agitée, et la patience transforme la tension en étincelle vivante."
+	],
+	"venus-jupiter": [
+		"Jupiter amplifie la chaleur de Vénus : générosité, plaisir et affection tendent à grandir dans un contact joyeux et prodigue.",
+		"La gentillesse circule librement : Jupiter apporte la générosité et Vénus le charme, et le temps partagé devient un plaisir.",
+		"Jupiter gâte peut-être trop Vénus : l’excès de bonnes choses guette, et la modération garde le plaisir authentique."
+	],
+	"venus-saturn": [
+		"Saturne apporte de l’engagement à l’affection de Vénus : un contact loyal et durable, parfois réservé mais profondément fiable.",
+		"Saturne tend à stabiliser la chaleur de Vénus : l’affection s’approfondit lentement et devient calme, confiante et fiable.",
+		"Saturne peut sembler froid ou restrictif pour Vénus : l’affection peut paraître retenue, et des paroles rassurantes l’aident à grandir."
+	],
+	"venus-uranus": [
+		"Uranus apporte à Vénus un frisson d’excitation : attirance soudaine et alchimie inhabituelle, avec un fort besoin de liberté.",
+		"Uranus garde fraîche l’affection de Vénus : surprise, liberté et plaisir peuvent entretenir la sympathie.",
+		"Uranus dérange peut-être le désir d’harmonie de Vénus : humeurs changeantes ou besoin d’espace peuvent apparaître et demandent de la souplesse."
+	],
+	"venus-neptune": [
+		"Vénus et Neptune se fondent en une affection rêveuse et idéaliste : tendre et inspirante, même si un regard lucide peut être nécessaire.",
+		"Neptune adoucit Vénus par la compassion : la relation semble douce, aimable et d’inspiration artistique.",
+		"Neptune idéalise peut-être Vénus : les attentes peuvent s’éloigner de la réalité, et une parole honnête garde l’affection claire."
+	],
+	"venus-pluto": [
+		"Pluton transforme l’affection de Vénus en attirance intense : un contact magnétique, sur le mode du tout ou rien.",
+		"Pluton tend à renforcer ce que Vénus chérit : profondeur, loyauté et attachement durable peuvent grandir.",
+		"Pluton serre peut-être Vénus de trop près : jalousie ou peur de perdre peuvent surgir, et l’ouverture et la confiance les apaisent."
+	],
+	"venus-node": [
+		"Vénus réchauffe le chemin du Nœud : l’affection peut sembler riche de sens, comme si ce lien appartenait à une direction qui vaut la peine d’être suivie.",
+		"Vénus tend à adoucir la croissance du Nœud : sympathie et soutien rendent les nouvelles directions accueillantes.",
+		"Vénus préfère peut-être les plaisirs faciles à la direction du Nœud : le confort peut détourner de la croissance, et une attention douce aide."
+	],
+	"venus-asc": [
+		"Vénus se pose sur l’Ascendant : une sympathie immédiate, avec du charme et de l’estime dès la première rencontre.",
+		"Vénus est attirée par le style de l’Ascendant : les impressions sont agréables dès le début, et la sympathie grandit facilement.",
+		"Les goûts de Vénus et la manière d’être de l’Ascendant ne concordent peut-être pas : les premières impressions sont mitigées, et la chaleur vient souvent avec le temps."
+	],
+	"venus-mc": [
+		"Vénus embellit les ambitions du Milieu du Ciel : affection et soutien pour la carrière et la vie publique peuvent être forts.",
+		"Vénus tend à apporter du charme aux objectifs du Milieu du Ciel : un lien agréable pour le travail commun et l’image publique.",
+		"Vénus préfère peut-être la facilité quand le Milieu du Ciel vise des objectifs : plaisir et devoir peuvent s’opposer, et un juste équilibre aide."
+	],
+	"mars-mars": [
+		"Un élan et des façons d’agir semblables : les énergies s’accordent bien, même si les tempéraments peuvent s’enflammer au même moment.",
+		"Les énergies sont à l’unisson : action, sport et projets communs tendent à avancer sans heurts, au même rythme.",
+		"Des façons différentes d’agir et de s’affirmer : frictions ou rivalité peuvent naître, et le fair-play canalise l’énergie."
+	],
+	"mars-jupiter": [
+		"Jupiter stimule l’énergie de Mars : projets audacieux, aventure et enthousiasme tendent à s’épanouir.",
+		"Énergie et optimisme circulent bien : Jupiter encourage ce que Mars commence, idéal pour le sport, les voyages et les projets communs.",
+		"Jupiter pousse peut-être Mars à aller trop loin : excès de confiance ou gestes hâtifs peuvent survenir, et une dose de réalisme garde le cap."
+	],
+	"mars-saturn": [
+		"Saturne discipline l’énergie de Mars : travail et endurance peuvent accomplir beaucoup, même si l’effort semble parfois sérieux et exigeant.",
+		"Saturne tend à canaliser l’élan de Mars : patience et effort se combinent en résultats réguliers et durables.",
+		"Saturne bloque ou freine peut-être Mars : la frustration peut monter, et des accords clairs aident l’énergie à circuler."
+	],
+	"mars-uranus": [
+		"Uranus charge Mars d’une excitation fébrile : action audacieuse et imprévisible, énergie grisante et parfois explosive.",
+		"Uranus pousse Mars à l’audace : idées inventives et action rapide se combinent bien dans les projets communs.",
+		"Uranus provoque peut-être Mars : heurts soudains ou impatience peuvent éclater, et de l’espace pour l’indépendance apaise les choses."
+	],
+	"mars-neptune": [
+		"Neptune adoucit Mars par l’imagination : l’action peut être inspirée, même si les motivations semblent parfois floues.",
+		"Avec Neptune pour guide, l’énergie de Mars peut se diriger vers des buts créatifs, bienveillants ou idéalistes.",
+		"Neptune trouble peut-être Mars : l’énergie peut se disperser ou les motivations être mal comprises, et des intentions claires aident."
+	],
+	"mars-pluto": [
+		"Pluton intensifie l’élan de Mars : un contact puissant et déterminé, d’une grande énergie qui demande un exutoire constructif.",
+		"Pluton renforce la résolution de Mars : une détermination profonde et un effort concentré peuvent accomplir beaucoup.",
+		"Mars et Pluton s’affrontent peut-être comme deux volontés fortes : des luttes de pouvoir peuvent naître, et le respect transforme cette force en croissance."
+	],
+	"mars-node": [
+		"Mars met en mouvement la direction du Nœud : ce contact peut apporter courage et énergie à la croissance et aux nouveaux départs.",
+		"Mars tend à soutenir le chemin du Nœud par l’action : effort commun et saine émulation rendent possibles de nouveaux pas.",
+		"Mars résiste peut-être à la direction du Nœud : l’impatience peut faire dérailler la croissance, alors qu’un effort régulier garde le cap."
+	],
+	"mars-asc": [
+		"Mars se trouve juste sur l’Ascendant : énergie forte et réactions immédiates, un contact stimulant et parfois un peu combatif.",
+		"Mars dynamise la manière dont l’Ascendant aborde le monde : confiance et courage grandissent dans ce contact.",
+		"Mars défie peut-être la manière d’être de l’Ascendant : des frictions peuvent naître vite, et des réponses calmes les apaisent."
+	],
+	"mars-mc": [
+		"Mars fait avancer les objectifs du Milieu du Ciel : énergie et ambition s’alignent, un atout pour le travail commun.",
+		"Mars alimente les ambitions du Milieu du Ciel : effort et objectifs de carrière vont bien ensemble, idéal pour concrétiser les choses.",
+		"Mars s’oppose peut-être à la direction du Milieu du Ciel : une rivalité autour des objectifs peut naître, et l’esprit d’équipe la transforme en progrès."
+	],
+	"jupiter-jupiter": [
+		"Des croyances et des espoirs semblables : des valeurs communes, de l’humour et une même idée de ce qui rend la vie riche de sens.",
+		"Espoirs et convictions s’accordent : apprentissage, voyages et projets généreux se partagent facilement, et l’optimisme grandit.",
+		"Des croyances ou des façons de grandir différentes : les valeurs peuvent parfois s’opposer, et l’ouverture d’esprit peut élargir le regard."
+	],
+	"jupiter-saturn": [
+		"L’espoir de Jupiter rencontre la prudence de Saturne : vision et réalisme s’associent, idéal pour bâtir quelque chose de durable.",
+		"Jupiter apporte la vision et Saturne le plan : croissance et structure s’équilibrent bien, ce qui facilite un progrès régulier.",
+		"Jupiter veut s’étendre quand Saturne retient : optimisme et prudence peuvent s’opposer, et trouver un rythme commun aide."
+	],
+	"jupiter-uranus": [
+		"Jupiter et Uranus éveillent le goût de l’aventure : idées excitantes, coups de chance et un même amour de la liberté.",
+		"Jupiter tend à accueillir l’originalité d’Uranus : la croissance passe par des idées neuves et des occasions surprenantes.",
+		"Uranus bouleverse peut-être les projets de Jupiter par des changements soudains : l’agitation peut monter, et la souplesse garde l’aventure amusante."
+	],
+	"jupiter-neptune": [
+		"Jupiter et Neptune se fondent dans la foi et l’imagination : idéaux inspirants, compassion et grands rêves.",
+		"Jupiter laisse à l’imagination de Neptune la place de grandir : bonté, créativité et idéaux partagés viennent facilement.",
+		"Jupiter gonfle peut-être les rêves de Neptune : les espoirs peuvent s’éloigner de la réalité, et des pas concrets gardent les idéaux ancrés."
+	],
+	"jupiter-pluto": [
+		"Jupiter et Pluton s’unissent dans l’ambition : un contact puissant pour la croissance, l’influence et les transformations profondes.",
+		"Jupiter apporte de l’espoir à la profondeur de Pluton : les changements profonds semblent souvent positifs, et les grands buts deviennent accessibles.",
+		"Jupiter peut gonfler les ambitions de Pluton : vouloir toujours plus risque de peser sur le lien, et l’humilité garde la croissance saine."
+	],
+	"jupiter-node": [
+		"Jupiter ouvre le chemin du Nœud : cette relation peut sembler une chance et soutenir la croissance dans une direction riche de sens.",
+		"Jupiter tend à encourager la direction du Nœud : optimisme, bons conseils et nouvelles occasions rendent la croissance possible.",
+		"Jupiter offre peut-être des options faciles qui éloignent de la direction du Nœud : garder le cap sur la vraie croissance aide."
+	],
+	"jupiter-asc": [
+		"Jupiter se lève avec l’Ascendant : chaleur, générosité et bonne humeur tendent à se montrer dès la toute première rencontre.",
+		"Jupiter renforce la confiance de l’Ascendant : la manière d’aborder le monde est encouragée, et l’humour vient facilement.",
+		"L’enthousiasme de Jupiter peut sembler trop grand pour la manière d’être de l’Ascendant : une touche plus légère et douce garde l’accueil chaleureux."
+	],
+	"jupiter-mc": [
+		"Jupiter élargit les ambitions du Milieu du Ciel : ce contact peut apporter encouragement et nouvelles ouvertures pour la carrière et la vie publique.",
+		"Jupiter ouvre des portes au Milieu du Ciel : bons conseils et soutien généreux peuvent faire grandir les ambitions.",
+		"Jupiter promet peut-être au Milieu du Ciel plus que de raison : les grands projets de carrière peuvent devancer les faits, et des pas concrets aident."
+	],
+	"saturn-saturn": [
+		"Un sens semblable du devoir et du bon moment : un même sérieux face aux engagements et une approche stable de la vie.",
+		"Les engagements s’accordent : les limites tendent à être respectées, et le lien se construit sûrement avec le temps.",
+		"Des idées différentes du devoir et du bon moment : règles et responsabilités peuvent s’opposer, et des discussions patientes peuvent mener à des accords justes."
+	],
+	"saturn-uranus": [
+		"La structure de Saturne rencontre le besoin de changement d’Uranus : tradition et idées neuves se mêlent, de façon féconde ou tendue.",
+		"Saturne donne aux idées audacieuses d’Uranus un cadre solide : le changement tend à se faire de façon régulière et réaliste.",
+		"Les règles de Saturne et la liberté d’Uranus peuvent se heurter : la tension entre stabilité et changement demande des compromis."
+	],
+	"saturn-neptune": [
+		"Saturne donne forme aux rêves de Neptune : les idéaux peuvent devenir réels, même si le doute et la prudence peuvent aussi surgir.",
+		"Saturne tend à ancrer l’imagination de Neptune : la vision devient concrète, et l’attention prend une forme stable et fiable.",
+		"Le réalisme de Saturne refroidit peut-être les rêves de Neptune : la déception peut naître, et un soutien patient garde l’espoir vivant."
+	],
+	"saturn-pluto": [
+		"Saturne et Pluton s’unissent dans l’endurance : un contact sérieux et puissant, capable de porter de lourdes charges et de durer.",
+		"Saturne canalise l’intensité de Pluton : un engagement profond et des changements lents et durables peuvent naître de ce contact.",
+		"Le besoin de contrôle de Saturne et le besoin de pouvoir de Pluton peuvent se heurter : la pression peut monter, et une parole honnête aide à la relâcher."
+	],
+	"saturn-node": [
+		"Saturne ancre le chemin du Nœud : cette relation peut sembler sérieuse et importante pour la croissance à long terme.",
+		"Saturne tend à structurer la direction du Nœud : un guidage patient et un soutien constant aident la croissance à s’enraciner.",
+		"Saturne pèse peut-être sur la direction du Nœud : devoirs et prudence peuvent ralentir la croissance, et de petits pas réguliers la font avancer."
+	],
+	"saturn-asc": [
+		"Saturne se pose sur l’Ascendant : une présence sérieuse et protectrice dès le début, qui peut sembler un peu sévère.",
+		"Saturne donne à l’Ascendant un air de fiabilité : confiance et respect grandissent avec le temps.",
+		"Saturne peut sembler critique envers le style de l’Ascendant : le jugement peut peser lourd, et des mots gentils allègent l’ambiance."
+	],
+	"saturn-mc": [
+		"Saturne soutient les ambitions du Milieu du Ciel avec discipline : un contact sérieux et utile pour bâtir une carrière sur le long terme.",
+		"Saturne donne un plan aux ambitions du Milieu du Ciel : conseils fiables et progrès réguliers viennent avec le temps.",
+		"Saturne semble parfois bloquer les objectifs du Milieu du Ciel : retards et prudence peuvent frustrer, et la patience tend à payer."
+	],
+	"uranus-node": [
+		"Uranus surprend le chemin du Nœud : cette relation peut apporter de soudains changements de direction et une croissance nouvelle.",
+		"Uranus libère la direction du Nœud : idées et occasions inattendues ouvrent de nouveaux chemins de croissance.",
+		"Uranus dévie peut-être la direction du Nœud : les changements soudains peuvent déstabiliser la croissance, et l’ouverture au changement aide."
+	],
+	"uranus-asc": [
+		"Uranus électrise l’Ascendant : une première impression excitante et inhabituelle, et une relation qui reste vivante.",
+		"Uranus apporte un vent de fraîcheur à la manière dont l’Ascendant aborde le monde : nouveaux styles, idées neuves et goût du jeu.",
+		"Uranus bouscule peut-être la manière d’être de l’Ascendant : des réactions soudaines et inattendues peuvent déstabiliser, et un peu de patience apaise les choses."
+	],
+	"uranus-mc": [
+		"Uranus secoue les ambitions du Milieu du Ciel : ce contact peut provoquer des changements de carrière inattendus ou de nouvelles directions audacieuses.",
+		"Uranus tend à inspirer les objectifs du Milieu du Ciel : idées originales et approches nouvelles peuvent servir le travail et la vie publique.",
+		"Uranus dérange peut-être les projets du Milieu du Ciel : les changements soudains peuvent bousculer la carrière, et une approche souple fait avancer le travail."
+	],
+	"neptune-node": [
+		"Neptune inspire le chemin du Nœud : ce contact peut apporter un sens de la direction rêveur et spirituel, et des idéaux partagés.",
+		"Neptune tend à guider la croissance du Nœud avec compassion : imagination et bonté montrent la voie.",
+		"Neptune brouille peut-être la direction du Nœud : les buts peuvent sembler vagues ou incertains, et des objectifs clairs et simples aident."
+	],
+	"neptune-asc": [
+		"Neptune voile l’Ascendant : une première impression rêveuse et envoûtante, qui tient peut-être un peu de l’illusion.",
+		"Neptune donne à la manière d’être de l’Ascendant un doux éclat : les rencontres sont aimables et calmes, avec une touche de magie.",
+		"Neptune trouble peut-être l’image de l’Ascendant : les impressions peuvent être mal lues ou idéalisées, et l’honnêteté remet les choses au point."
+	],
+	"neptune-mc": [
+		"Neptune apporte une vision aux ambitions du Milieu du Ciel : ce contact peut inspirer des buts créatifs, bienveillants ou idéalistes dans la vie publique.",
+		"Neptune tend à inspirer le travail du Milieu du Ciel : imagination et compassion peuvent donner aux buts de carrière un sens plus profond.",
+		"Neptune rend peut-être flous les objectifs du Milieu du Ciel : les projets de carrière peuvent dériver ou décevoir, et des pas clairs et concrets aident."
+	],
+	"pluto-node": [
+		"Pluton approfondit le chemin du Nœud : un contact transformateur, qui peut sembler important pour la direction que prend la vie.",
+		"Pluton tend à renforcer la croissance du Nœud : un changement profond et honnête peut rendre la voie plus claire et plus solide.",
+		"Pluton pèse peut-être lourdement sur la direction du Nœud : l’intensité peut presser la croissance, et la patience laisse le changement s’installer."
+	],
+	"pluto-asc": [
+		"Pluton rencontre l’Ascendant avec intensité : une première impression magnétique et puissante, qui tend à marquer en profondeur.",
+		"Pluton renforce l’Ascendant : la manière d’aborder le monde gagne en profondeur, en force et en assurance tranquille.",
+		"Pluton écrase peut-être la manière d’être de l’Ascendant : l’intensité peut sembler trop forte, et une touche plus légère bâtit la confiance."
+	],
+	"pluto-mc": [
+		"Pluton transforme les ambitions du Milieu du Ciel : ce contact peut avoir une influence puissante et durable sur la carrière.",
+		"Pluton tend à renforcer l’élan du Milieu du Ciel : concentration et détermination peuvent aider les objectifs publics à réussir.",
+		"Pluton défie peut-être la direction du Milieu du Ciel : des luttes d’influence ou d’objectifs peuvent surgir, et le respect garde l’ambition juste."
+	],
+	"node-node": [
+		"Une direction de vie semblable : un même sens de ce qui fait grandir, qui peut donner à ce lien un vrai but.",
+		"Les chemins de croissance s’accordent : les Nœuds tendent à pointer dans des directions compatibles, et le progrès peut sembler partagé.",
+		"Les Nœuds pointent dans des directions différentes : les chemins de croissance peuvent se croiser, et le contraste peut être riche d’enseignements."
+	],
+	"node-asc": [
+		"Le Nœud se trouve sur l’Ascendant : la première rencontre peut sembler importante, comme un signe tourné vers la croissance.",
+		"Le Nœud accueille la manière d’être de l’Ascendant : cette façon d’aborder le monde peut favoriser la croissance.",
+		"La direction du Nœud et la manière d’être de l’Ascendant peuvent se heurter : la croissance demande de nouvelles façons d’aborder le monde."
+	],
+	"node-mc": [
+		"Le Nœud s’aligne sur le Milieu du Ciel : direction de vie et ambitions de carrière peuvent se rejoindre de façon riche de sens.",
+		"Le Nœud tend à soutenir les objectifs du Milieu du Ciel : croissance personnelle et ambitions publiques peuvent avancer au même pas.",
+		"La direction du Nœud et les ambitions du Milieu du Ciel peuvent diverger : carrière et croissance intérieure se disputent l’attention et demandent un équilibre."
+	],
+	"asc-asc": [
+		"Une façon semblable d’aborder le monde : manières et style s’accordent, et l’aisance tend à venir dès le début.",
+		"Les styles s’accordent bien : les Ascendants sont en harmonie, et le quotidien comme les moments publics partagés semblent faciles.",
+		"Des façons différentes d’aborder le monde : les premières impressions peuvent se heurter, mais le contraste peut devenir une source d’intérêt."
+	],
+	"asc-mc": [
+		"L’Ascendant tombe sur le Milieu du Ciel : style personnel et ambitions publiques s’alignent, un atout pour un travail commun en public.",
+		"Le style de l’Ascendant convient aux objectifs du Milieu du Ciel : une belle présence pour le travail commun et la réputation.",
+		"La manière d’être de l’Ascendant ne sert peut-être pas les ambitions du Milieu du Ciel : style et image publique peuvent s’opposer jusqu’à trouver un registre commun."
+	],
+	"mc-mc": [
+		"Des buts et une direction de carrière semblables : les ambitions sont faciles à comprendre, et un objectif public commun peut grandir.",
+		"Les ambitions s’accordent : les Milieux du Ciel tendent à soutenir objectifs et réputation, idéal pour viser les mêmes buts.",
+		"Des buts ou des parcours différents : les ambitions peuvent se disputer le temps et l’attention, et respecter des buts différents apaise cela."
+	]
+}

@@ -338,7 +338,8 @@ const it: Messages = {
 		shared: 'Compatibilità condivisa',
 		counts: (total: number, harmonious: number, tense: number, conjunctions: number) =>
 			`${total} ${total === 1 ? 'aspetto' : 'aspetti'} tra i due temi: ${harmonious} ${harmonious === 1 ? 'armonico' : 'armonici'}, ${tense} ${tense === 1 ? 'teso' : 'tesi'}, ${conjunctions} ${conjunctions === 1 ? 'congiunzione' : 'congiunzioni'}.`,
-		closest: (list: string) => `I più stretti: ${list}.`,
+		closestHead: 'Gli aspetti più stretti',
+		angles: { asc: 'Ascendente', mc: 'Medio Cielo' },
 		/** `aLabel` / `bLabel`: null for the visitor's own chart, which is "you" here, never its sign. */
 		contact: (aLabel: string | null, aBody: string, aspect: string, bLabel: string | null, bBody: string) =>
 			`${aLabel === null ? `${yours(aBody)} ${aBody}` : `${aBody} di ${aLabel}`} in ${aspect} con ${bLabel === null ? `${yours(bBody)} ${bBody}` : `${bBody} di ${bLabel}`}`,

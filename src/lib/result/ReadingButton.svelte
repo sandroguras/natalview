@@ -51,7 +51,8 @@
 
 <style>
 	.topic { display: flex; align-items: center; justify-content: space-between; gap: 0.625rem; font-size: 0.75rem; color: var(--dim); margin-bottom: 0.75rem; }
-	.topic select { background-color: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 0.1875rem; padding: 0.375rem 0.625rem; font: 500 0.8125rem var(--sans); }
+	/* min-width 0: a long topic name shrinks the box (its text cut) rather than push the page past a 320 px screen. */
+	.topic select { min-width: 0; background-color: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 0.1875rem; padding: 0.375rem 0.625rem; font: 500 0.8125rem var(--sans); }
 	.primary { width: 100%; padding: 0.9375rem; background: var(--metal); border: 1px solid var(--metal); color: var(--btn-ink); display: flex; flex-direction: column; gap: 2px; align-items: center; font: 600 0.875rem var(--sans); text-align: center; }
 	.primary span { font-weight: 400; font-size: 0.6875rem; opacity: 0.8; }
 	/* What is sent and to whom: quiet, right under the button. More air below, before the next group. */

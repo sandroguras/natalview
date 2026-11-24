@@ -346,7 +346,8 @@ const uk: Messages = {
 		shared: 'Сумісність за посиланням',
 		counts: (total: number, harmonious: number, tense: number, conjunctions: number) =>
 			`${total} ${forms(total, { one: 'аспект', few: 'аспекти', many: 'аспектів', other: 'аспекту' })} між двома картами: ${harmonious} ${forms(harmonious, { one: 'гармонійний', few: 'гармонійних', many: 'гармонійних', other: 'гармонійних' })}, ${tense} ${forms(tense, { one: 'напружений', few: 'напружених', many: 'напружених', other: 'напружених' })}, ${conjunctions} ${forms(conjunctions, { one: 'з’єднання', few: 'з’єднання', many: 'з’єднань', other: 'з’єднання' })}.`,
-		closest: (list: string) => `Найточніші: ${list}.`,
+		closestHead: 'Найточніші аспекти',
+		angles: { asc: 'Асцендент', mc: 'MC' },
 		/** `aLabel` / `bLabel`: null for the visitor's own chart, which is "you" here, never its sign. */
 		contact: (aLabel: string | null, aBody: string, aspect: string, bLabel: string | null, bBody: string) =>
 			`${aBody} (${aLabel ?? 'Ти'}) і ${bBody} (${bLabel ?? 'Ти'}): ${aspect}`,

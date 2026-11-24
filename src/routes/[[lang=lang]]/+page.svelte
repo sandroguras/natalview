@@ -50,6 +50,7 @@
 	import { castForm } from '$lib/form/castForm';
 	import { findCrossAspects, type CrossAspect } from '$lib/astro/synastry';
 	import { pairLabels, PAIR_TOPICS, type PairTopic } from '$lib/content/pair';
+	import { loadSynastry } from '$lib/content/synastry';
 	import { nextView, pairCastProps, pairStartProps, tabSwitchProps, type View, type ViewEvent } from '$lib/share/pairState';
 	import AddPairButton from '$lib/result/AddPairButton.svelte';
 	import PairActions from '$lib/result/PairActions.svelte';
@@ -572,6 +573,8 @@
 	function toStep2() {
 		pairStep = 2;
 		track('pair_start', pairStartProps('tab'));
+		// The pair panel's lines, fetched while the second person is typed in, so they arrive with the panel.
+		void loadSynastry(i18n.locale).catch(() => {});
 		void tick().then(() => scrollToPanel('top'));
 	}
 	/** "Show compatibility" in the tab: both people checked first, then the first cast quietly and the pair shown. */
@@ -684,6 +687,7 @@
 		view = nextView(view, 'add');
 		setAddress();
 		if (!changing) track('pair_start', pairStartProps(place));
+		void loadSynastry(i18n.locale).catch(() => {});
 		void tick().then(() => scrollToPanel(place));
 	}
 

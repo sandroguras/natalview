@@ -1,0 +1,427 @@
+{
+	"sun-sun": [
+		"Una esencia afín: metas parecidas y una chispa similar hacen que este vínculo se reconozca enseguida, aunque quizá haya que compartir el protagonismo.",
+		"Los Soles armonizan con facilidad: las identidades tienden a sumar en vez de competir, y la confianza puede crecer en este vínculo.",
+		"Distintas formas de brillar pueden chocar: voluntades y metas tal vez compitan, y respetar la diferencia puede traer un crecimiento real."
+	],
+	"sun-moon": [
+		"La luz del Sol ilumina los sentimientos de la Luna: una señal clásica de afinidad natural, calidez y fácil entendimiento.",
+		"El Sol tiende a apoyar las necesidades de la Luna, y la Luna reconforta al Sol: un dar y recibir sereno y lleno de cuidado.",
+		"Lo que busca el Sol y lo que necesita la Luna pueden ir a destiempo: la paciencia con ritmos distintos puede profundizar el entendimiento."
+	],
+	"sun-mercury": [
+		"Mercurio capta enseguida lo que mueve al Sol: la conversación fluye sola, y las ideas ayudan a dar forma a las metas del Sol.",
+		"El propósito y las ideas fluyen bien: Mercurio pone en palabras las metas del Sol, y la conversación resulta viva y útil.",
+		"Mercurio puede cuestionar o poner en duda las metas del Sol: los debates pueden afinar las ideas cuando la curiosidad pesa más que la crítica."
+	],
+	"sun-venus": [
+		"Venus aprecia con calidez la verdadera esencia del Sol: el cariño, la amabilidad y una grata comodidad pueden llenar esta conexión.",
+		"El afecto fluye hacia el Sol, y el Sol ilumina a Venus: la amabilidad, la diversión y el buen gusto se comparten con facilidad.",
+		"Lo que agrada a Venus y lo que el Sol valora pueden no coincidir: las pequeñas concesiones suelen mantener viva la calidez."
+	],
+	"sun-mars": [
+		"La energía de Marte enciende el propósito del Sol: un contacto vivo y motivador, con mucho empuje y, a veces, algo de fuego.",
+		"Marte tiende a respaldar con hechos las metas del Sol: energía y propósito fluyen a la par, ideal para proyectos y aventuras compartidos.",
+		"Marte puede chocar con fuerza contra la voluntad del Sol: pueden saltar chispas y surgir rivalidades, y las metas compartidas dan a ese fuego un cauce útil."
+	],
+	"sun-jupiter": [
+		"Júpiter cree en el Sol: la generosidad, el ánimo y el optimismo pueden crecer con fuerza en esta conexión.",
+		"Aquí el crecimiento llega con facilidad: Júpiter amplía los horizontes del Sol, y suelen sumarse el buen humor y la confianza.",
+		"El entusiasmo de Júpiter puede desbordar al Sol: las promesas pueden ir por delante de la realidad, y ayuda mantener los planes con los pies en la tierra."
+	],
+	"sun-saturn": [
+		"Saturno da estructura al propósito del Sol: un contacto serio y comprometido, con verdadera capacidad de durar.",
+		"Saturno da firmeza a las metas del Sol, y el Sol da calidez a la cautela de Saturno: un vínculo fiable que tiende a fortalecerse con el tiempo.",
+		"Saturno puede vivirse como un freno a la expresión del Sol: la paciencia y unas expectativas justas pueden convertir ese peso en respeto."
+	],
+	"sun-uranus": [
+		"Urano electriza la identidad del Sol: una conexión emocionante y poco común, llena de sorpresas y libertad.",
+		"Con Urano, el Sol se siente libre para probar cosas nuevas: el vínculo es refrescante, abierto y lleno de ideas brillantes.",
+		"Urano puede alterar los planes del Sol con cambios repentinos: dejar espacio a la independencia mantiene estable este contacto tan vivo."
+	],
+	"sun-neptune": [
+		"Neptuno envuelve al Sol en sueños e ideales: una conexión tierna e inspiradora que también pide mirar con claridad.",
+		"La imaginación y el propósito fluyen a la par: Neptuno suaviza al Sol con compasión, y los ideales compartidos pueden inspirar.",
+		"Neptuno puede desdibujar la imagen del Sol: esperanza y realidad se mezclan a veces, y hablar con claridad y franqueza mantiene el vínculo auténtico."
+	],
+	"sun-pluto": [
+		"Plutón aporta profundidad e intensidad a la identidad del Sol: un contacto poderoso que rara vez se queda en la superficie.",
+		"Plutón presta fuerza al Sol: aquí pueden crecer la profundidad, la lealtad y un impulso compartido de cambiar las cosas para bien.",
+		"Plutón puede ejercer presión sobre la voluntad del Sol: pueden surgir cuestiones de control, y la sinceridad suele convertir esa tensión en crecimiento."
+	],
+	"sun-node": [
+		"El Sol ilumina el camino del Nodo: esta conexión puede resultar muy significativa, como si alumbrara un rumbo hacia el que vale la pena crecer.",
+		"El Sol tiende a impulsar el rumbo del Nodo: el crecimiento surge con naturalidad, y el vínculo puede ayudar a aclarar las metas.",
+		"La voluntad del Sol y el rumbo del Nodo pueden tirar en sentidos opuestos: los viejos hábitos tientan a veces, y elegir crecer mantiene el vínculo en marcha."
+	],
+	"sun-asc": [
+		"El Sol ilumina el Ascendente: una primera impresión luminosa y una fuerte sensación de reconocimiento inmediato.",
+		"A la luz del Sol, la forma en que el Ascendente se presenta al mundo encuentra aprecio: las primeras impresiones son cálidas y la confianza crece.",
+		"La voluntad del Sol y el estilo del Ascendente pueden chocar un poco: las primeras reacciones quizá sean intensas, y con paciencia hay mucho que aprender."
+	],
+	"sun-mc": [
+		"El Sol ilumina las metas del Medio Cielo: este contacto suele favorecer la carrera, la reputación y los objetivos públicos.",
+		"El propósito fluye hacia el Medio Cielo: el Sol puede alentar las ambiciones y ayudar a lograr reconocimiento en la vida pública.",
+		"Las metas personales del Sol pueden competir con los objetivos públicos del Medio Cielo: equilibrar la vida privada y la pública pide cuidado."
+	],
+	"moon-moon": [
+		"Necesidades emocionales y estados de ánimo parecidos: el consuelo se da y se recibe con facilidad, y en este vínculo puede crecer una calidez de hogar.",
+		"Los sentimientos fluyen en sintonía: las necesidades suelen entenderse sin muchas palabras, lo que trae calma y un cuidado constante.",
+		"Ritmos emocionales distintos: lo que reconforta puede no coincidir, y conocer esas necesidades puede hacer más profunda la cercanía."
+	],
+	"moon-mercury": [
+		"Mercurio pone palabras a los sentimientos de la Luna: las charlas son cercanas y personales, y los estados de ánimo se entienden con facilidad.",
+		"Pensamiento y sentimiento fluyen bien: Mercurio escucha los estados de ánimo de la Luna, y la Luna da calidez a las ideas de Mercurio.",
+		"La lógica de Mercurio puede pasar por alto los sentimientos de la Luna: las palabras pueden herir sin querer, así que escuchar con delicadeza es importante."
+	],
+	"moon-venus": [
+		"El afecto de Venus se encuentra con la necesidad de consuelo de la Luna: un contacto tierno y cariñoso en el que la amabilidad surge con facilidad.",
+		"El cuidado y el afecto fluyen con libertad: Venus calma a la Luna, y la Luna ayuda a Venus a sentirse en casa.",
+		"Venus y la Luna pueden mostrar el cariño de maneras distintas: pueden darse pequeños malentendidos afectivos, y preguntar con suavidad ayuda."
+	],
+	"moon-mars": [
+		"Marte agita los sentimientos de la Luna: un contacto vivo y enérgico, con emociones intensas y mucha calidez.",
+		"Marte tiende a actuar ante las necesidades de la Luna: energía y emoción se combinan bien y dan un impulso protector y atento.",
+		"Marte puede meter prisa a la Luna: a veces surgen enfados rápidos y sentimientos heridos, y bajar el ritmo devuelve el cuidado."
+	],
+	"moon-jupiter": [
+		"Júpiter levanta el ánimo de la Luna: la generosidad, la calidez y el apoyo emocional suelen fluir en abundancia.",
+		"Júpiter alienta los sentimientos de la Luna: el vínculo resulta esperanzador, amable y abierto con naturalidad.",
+		"El estilo generoso de Júpiter puede pasar por alto las necesidades más calladas de la Luna: ajustar la generosidad a los sentimientos reales ayuda."
+	],
+	"moon-saturn": [
+		"Saturno estabiliza los estados de ánimo de la Luna: un contacto leal y protector, que a veces también puede vivirse como un freno.",
+		"Saturno tiende a dar a la Luna una sensación de seguridad: el cuidado crece de forma constante, y el vínculo se vuelve fiable con el tiempo.",
+		"Saturno puede parecer frío ante la necesidad de calidez de la Luna: los límites pueden doler, y dar seguridad con paciencia crea confianza."
+	],
+	"moon-uranus": [
+		"Urano estimula los sentimientos de la Luna: un contacto eléctrico e impredecible, emocionante y a veces inquietante.",
+		"Urano refresca los estados de ánimo de la Luna: la apertura y la sorpresa mantienen vivos los sentimientos sin perder la comodidad.",
+		"Urano puede sacudir la necesidad de seguridad de la Luna: los cambios bruscos inquietan, y tranquilizar con claridad ayuda a que los sentimientos se asienten."
+	],
+	"moon-neptune": [
+		"La Luna y Neptuno se funden en el sentimiento: un vínculo intuitivo y soñador que también pide límites claros.",
+		"La compasión fluye con facilidad: Neptuno percibe los estados de ánimo de la Luna, y la conexión resulta suave e imaginativa.",
+		"Neptuno puede desdibujar los sentimientos de la Luna: los estados de ánimo pueden malinterpretarse o idealizarse, y las palabras claras y sinceras ayudan."
+	],
+	"moon-pluto": [
+		"Plutón remueve los sentimientos más profundos de la Luna: un contacto intenso y absorbente en el que las emociones son fuertes.",
+		"Plutón tiende a hacer más profunda la confianza de la Luna: la sinceridad emocional puede sanar viejas heridas, y la cercanía crece con el tiempo.",
+		"Plutón puede presionar con fuerza los sentimientos de la Luna: puede surgir la posesividad, y hablar abiertamente de las necesidades suele aliviarla."
+	],
+	"moon-node": [
+		"La Luna se siente en casa con el rumbo del Nodo: un lazo protector que puede resultar familiar y significativo a la vez.",
+		"La Luna tiende a cuidar el crecimiento del Nodo: el bienestar emocional ayuda a que los pasos nuevos se den con seguridad.",
+		"La zona de confort de la Luna y el rumbo del Nodo pueden separarse: lo conocido puede frenar el crecimiento, y los pasos suaves allanan el camino."
+	],
+	"moon-asc": [
+		"La Luna se sitúa sobre el Ascendente: una sensación inmediata de comodidad, con sentimientos fáciles de leer y de compartir.",
+		"La forma de ser del Ascendente hace que la Luna se sienta cómoda: la cercanía suele crecer rápido y con naturalidad en este contacto.",
+		"Los estados de ánimo de la Luna y las maneras del Ascendente pueden no encajar al principio: la paciencia ayuda a que sentimientos y estilo encuentren un ritmo."
+	],
+	"moon-mc": [
+		"La Luna cuida las metas del Medio Cielo: aquí el apoyo emocional a la carrera y la vida pública puede ser grande.",
+		"La Luna tiende a nutrir las ambiciones del Medio Cielo: las metas profesionales se sienten cuidadas, y el ánimo constante surge con naturalidad.",
+		"La necesidad de hogar y comodidad de la Luna puede competir con los objetivos públicos del Medio Cielo: equilibrar casa y trabajo pide cuidado."
+	],
+	"mercury-mercury": [
+		"Formas parecidas de pensar y de hablar: las ideas conectan rápido, y la conversación puede fluir sin esfuerzo.",
+		"Las mentes funcionan en sintonía: el entendimiento llega rápido, lo que facilita conversar, aprender y planear.",
+		"Formas distintas de pensar y de hablar: pueden darse malentendidos, y la paciencia convierte el debate en aprendizaje."
+	],
+	"mercury-venus": [
+		"Venus disfruta de la forma de pensar de Mercurio: la conversación es agradable, amable y a menudo juguetona, con gustos afines en las ideas.",
+		"Las palabras amables fluyen con facilidad: Mercurio expresa ideas que agradan a Venus, y Venus aporta gracia a la conversación.",
+		"La franqueza de Mercurio puede chocar con el deseo de armonía de Venus: las palabras con tacto ayudan a que las conversaciones sigan siendo cálidas."
+	],
+	"mercury-mars": [
+		"Marte da energía al pensamiento de Mercurio: charlas rápidas y vivas e ideas audaces, con posibles discusiones cuando se caldean los ánimos.",
+		"Las ideas se convierten en acción: Mercurio planea y Marte se pone en marcha, ideal para charlas ágiles y proyectos compartidos.",
+		"Marte puede chocar con las ideas de Mercurio: los debates pueden volverse tensos, y bajar el ritmo mantiene la conversación constructiva."
+	],
+	"mercury-jupiter": [
+		"Júpiter amplía el pensamiento de Mercurio: las grandes ideas, el aprendizaje y los planes ilusionantes suelen llenar largas conversaciones.",
+		"Las buenas conversaciones surgen solas: Júpiter alienta las ideas de Mercurio, y florecen el aprendizaje, el humor y los planes compartidos.",
+		"La visión amplia de Júpiter puede pasar por alto los detalles de Mercurio: los planes pueden crecer demasiado, y comprobar los hechos mantiene las ideas realistas."
+	],
+	"mercury-saturn": [
+		"Saturno da estructura a las ideas de Mercurio: conversaciones serias y cuidadosas que pueden convertir los planes en algo duradero.",
+		"Saturno da solidez al pensamiento de Mercurio: los planes claros, los acuerdos fiables y el aprendizaje paciente surgen con facilidad.",
+		"Saturno puede dudar de las ideas de Mercurio o frenarlas: a veces hablar puede parecer un examen, y el ánimo mantiene las ideas en movimiento."
+	],
+	"mercury-uranus": [
+		"Urano despierta la mente de Mercurio: conversaciones brillantes y originales, llenas de ideas nuevas y sorpresas.",
+		"Las ideas originales fluyen con facilidad: Urano inspira a Mercurio, y la conversación suele ser rápida, ingeniosa y divertida.",
+		"Urano puede sacudir el pensamiento de Mercurio: las opiniones repentinas o los cambios de planes pueden generar roces, y una mente abierta ayuda."
+	],
+	"mercury-neptune": [
+		"Neptuno tiñe de imaginación las palabras de Mercurio: la conversación puede ser poética e intuitiva, aunque algunos detalles se escapen.",
+		"Neptuno alimenta la imaginación de Mercurio: las charlas creativas, las historias compartidas y la comprensión amable surgen con facilidad.",
+		"Neptuno puede desdibujar las palabras de Mercurio: puede haber planes vagos o mensajes cruzados, y poner las cosas por escrito ayuda."
+	],
+	"mercury-pluto": [
+		"Plutón hace más hondo el pensamiento de Mercurio: conversaciones intensas e incisivas que suelen ir al fondo de las cosas.",
+		"Plutón agudiza la percepción de Mercurio: las conversaciones sinceras y profundas pueden revelar verdades ocultas y resolver problemas difíciles.",
+		"Plutón puede presionar con fuerza las opiniones de Mercurio: los debates pueden convertirse en un pulso, y escuchar mantiene abierta la conversación."
+	],
+	"mercury-node": [
+		"Mercurio conecta con el rumbo del Nodo: las conversaciones pueden resultar significativas y ayudar a aclarar un camino de crecimiento.",
+		"Mercurio tiende a nutrir de ideas el crecimiento del Nodo: la conversación y el aprendizaje señalan rumbos nuevos.",
+		"Los viejos hábitos mentales de Mercurio pueden chocar con el rumbo del Nodo: las preguntas nuevas y otras formas de pensar favorecen el crecimiento."
+	],
+	"mercury-asc": [
+		"Mercurio se encuentra de frente con el Ascendente: la conversación arranca con facilidad, y la forma de presentarse se entiende enseguida.",
+		"La conversación fluye desde el primer encuentro: Mercurio disfruta del estilo del Ascendente, y la charla sigue siendo fácil.",
+		"Mercurio puede malinterpretar las maneras del Ascendente: las primeras impresiones pueden engañar, y preguntar aclara las cosas."
+	],
+	"mercury-mc": [
+		"Mercurio aporta ideas a las metas del Medio Cielo: las conversaciones pueden ser útiles para la carrera, los planes y los objetivos públicos.",
+		"Mercurio tiende a apoyar los objetivos del Medio Cielo con consejos y planificación: un lazo productivo para el trabajo y la ambición.",
+		"Mercurio puede cuestionar el rumbo del Medio Cielo: las ideas sobre la carrera y las metas pueden chocar, y una planificación clara trae acuerdo."
+	],
+	"venus-venus": [
+		"Gustos y formas de mostrar cariño parecidos: el aprecio surge con facilidad, y es sencillo encontrar placeres compartidos.",
+		"El afecto y el gusto fluyen en armonía: la amabilidad, la belleza y la buena compañía suelen darse con facilidad en este vínculo.",
+		"Gustos y formas de mostrar cariño distintos: lo que resulta agradable puede variar, y la curiosidad por esa diferencia crea calidez."
+	],
+	"venus-mars": [
+		"La calidez de Venus se encuentra con el empuje de Marte: una química fuerte y una chispa fácil de llevar a la acción.",
+		"La atracción fluye con naturalidad: Marte busca lo que Venus disfruta, y el afecto y la energía se equilibran bien.",
+		"Venus y Marte tiran en direcciones distintas: la química puede ser fuerte pero inquieta, y la paciencia convierte la tensión en una chispa viva."
+	],
+	"venus-jupiter": [
+		"Júpiter amplifica la calidez de Venus: la generosidad, la diversión y el afecto suelen crecer en un contacto alegre y desprendido.",
+		"La amabilidad fluye con libertad: Júpiter aporta generosidad y Venus encanto, y el tiempo compartido se vuelve un placer.",
+		"Júpiter puede mimar en exceso a Venus: hasta lo bueno puede ser demasiado, y la moderación mantiene el placer auténtico."
+	],
+	"venus-saturn": [
+		"Saturno aporta compromiso al afecto de Venus: un contacto leal y duradero, a veces reservado, pero profundamente fiable.",
+		"Saturno tiende a dar firmeza a la calidez de Venus: el afecto se hace más profundo poco a poco y se vuelve sereno, confiado y fiable.",
+		"Saturno puede resultar frío o restrictivo para Venus: el afecto puede parecer contenido, y dar seguridad ayuda a que crezca."
+	],
+	"venus-uranus": [
+		"Urano trae a Venus una sacudida de emoción: atracción repentina y una química poco común, con una fuerte necesidad de libertad.",
+		"Urano mantiene fresco el afecto de Venus: la sorpresa, la libertad y la diversión pueden mantener vivo el aprecio.",
+		"Urano puede alterar el deseo de armonía de Venus: pueden surgir cambios de humor o necesidad de espacio, lo que pide flexibilidad."
+	],
+	"venus-neptune": [
+		"Venus y Neptuno se funden en un afecto soñador e idealista: tierno e inspirador, aunque quizá necesite mirar con claridad.",
+		"Neptuno suaviza a Venus con compasión: la conexión resulta delicada, amable y de inspiración artística.",
+		"Neptuno puede idealizar a Venus: las expectativas pueden alejarse de la realidad, y hablar con sinceridad mantiene claro el afecto."
+	],
+	"venus-pluto": [
+		"Plutón convierte el afecto de Venus en una atracción intensa: un contacto magnético, de todo o nada.",
+		"Plutón tiende a reforzar lo que Venus valora: pueden crecer la profundidad, la lealtad y un apego duradero.",
+		"Plutón puede aferrarse con fuerza a Venus: pueden despertar los celos o el miedo a perder, y la apertura y la confianza los alivian."
+	],
+	"venus-node": [
+		"Venus da calidez al camino del Nodo: el afecto puede resultar significativo, como si este vínculo formara parte de un rumbo que vale la pena seguir.",
+		"Venus tiende a endulzar el crecimiento del Nodo: el aprecio y el apoyo hacen que los nuevos rumbos se sientan bienvenidos.",
+		"Venus puede preferir los placeres fáciles al rumbo del Nodo: la comodidad puede distraer del crecimiento, y centrarse con suavidad ayuda."
+	],
+	"venus-asc": [
+		"Venus cae sobre el Ascendente: una simpatía inmediata, con encanto y aprecio desde el primer encuentro.",
+		"Venus se siente atraída por el estilo del Ascendente: las impresiones son agradables desde el principio, y el aprecio crece con facilidad.",
+		"Lo que gusta a Venus y las maneras del Ascendente pueden no coincidir: las primeras impresiones pueden ser dispares, y la calidez suele crecer con el tiempo."
+	],
+	"venus-mc": [
+		"Venus embellece las metas del Medio Cielo: el afecto y el apoyo a la carrera y a la vida pública pueden ser fuertes.",
+		"Venus tiende a aportar encanto a los objetivos del Medio Cielo: un lazo agradable para el trabajo compartido y la imagen pública.",
+		"Venus puede preferir la comodidad mientras el Medio Cielo persigue metas: placer y deber pueden chocar, y un equilibrio justo ayuda."
+	],
+	"mars-mars": [
+		"Un empuje y una forma de actuar parecidos: la energía encaja bien, aunque los ánimos pueden encenderse al mismo tiempo.",
+		"La energía va en sintonía: la acción, el deporte y los proyectos compartidos suelen ir sobre ruedas, a un ritmo común.",
+		"Formas distintas de actuar y de afirmarse: pueden surgir roces o rivalidad, y el juego limpio encauza la energía."
+	],
+	"mars-jupiter": [
+		"Júpiter potencia la energía de Marte: los planes audaces, la aventura y el entusiasmo suelen florecer.",
+		"La energía y el optimismo fluyen bien: Júpiter anima lo que Marte empieza, ideal para el deporte, los viajes y las aventuras compartidas.",
+		"Júpiter puede empujar a Marte a excederse: puede haber exceso de confianza o decisiones precipitadas, y una dosis de realismo mantiene el rumbo."
+	],
+	"mars-saturn": [
+		"Saturno disciplina la energía de Marte: el trabajo duro y la constancia pueden lograr mucho, aunque el esfuerzo a veces resulte serio y exigente.",
+		"Saturno tiende a encauzar el empuje de Marte: la paciencia y el esfuerzo se combinan en resultados firmes y duraderos.",
+		"Saturno puede bloquear o frenar a Marte: la frustración puede acumularse, y los acuerdos claros ayudan a que la energía fluya."
+	],
+	"mars-uranus": [
+		"Urano carga a Marte de un nervio inquieto: acción audaz e impredecible y una energía vibrante, a veces volátil.",
+		"Urano inspira a Marte a actuar con audacia: las ideas ingeniosas y la acción rápida fluyen bien en los proyectos compartidos.",
+		"Urano puede provocar a Marte: pueden estallar choques repentinos o impaciencia, y dejar espacio a la independencia calma las cosas."
+	],
+	"mars-neptune": [
+		"Neptuno suaviza a Marte con imaginación: la acción puede estar inspirada, aunque a veces los motivos parezcan poco claros.",
+		"Con Neptuno como guía, la energía de Marte puede fluir hacia metas creativas, solidarias o idealistas.",
+		"Neptuno puede confundir a Marte: la energía puede dispersarse o los motivos malinterpretarse, y las intenciones claras ayudan."
+	],
+	"mars-pluto": [
+		"Plutón intensifica el empuje de Marte: un contacto potente y decidido, con una gran energía que necesita una salida constructiva.",
+		"Plutón refuerza la determinación de Marte: una resolución profunda y un esfuerzo enfocado pueden lograr mucho.",
+		"Marte y Plutón pueden chocar como voluntades fuertes: pueden surgir luchas por el control, y el respeto convierte esa fuerza en crecimiento."
+	],
+	"mars-node": [
+		"Marte pone en marcha el rumbo del Nodo: este contacto puede aportar valor y energía al crecimiento y a los nuevos comienzos.",
+		"Marte tiende a apoyar con hechos el camino del Nodo: el esfuerzo compartido y los retos sanos ayudan a dar pasos nuevos.",
+		"Marte puede ir en contra del rumbo del Nodo: la impaciencia puede desviar el crecimiento, y el esfuerzo constante lo mantiene en el buen camino."
+	],
+	"mars-asc": [
+		"Marte se sitúa justo sobre el Ascendente: energía fuerte y reacciones al instante, en un contacto emocionante y a veces algo combativo.",
+		"Marte da energía a la forma en que el Ascendente sale al encuentro del mundo: la confianza y el valor crecen en este contacto.",
+		"Marte puede desafiar las maneras del Ascendente: los roces pueden surgir rápido, y las respuestas serenas los suavizan."
+	],
+	"mars-mc": [
+		"Marte impulsa los objetivos del Medio Cielo: la energía y la ambición se alinean, con mucha fuerza para el trabajo compartido.",
+		"Marte alimenta las ambiciones del Medio Cielo: el esfuerzo y las metas profesionales se entienden bien, ideal para sacar las cosas adelante.",
+		"Marte puede chocar con el rumbo del Medio Cielo: puede surgir competencia por las metas, y el trabajo en equipo la convierte en progreso."
+	],
+	"jupiter-jupiter": [
+		"Creencias y esperanzas parecidas: valores compartidos, humor y una idea común de lo que da sentido a la vida.",
+		"Las esperanzas y las creencias encajan bien: el aprendizaje, los viajes y los planes generosos se comparten con facilidad, y el optimismo crece.",
+		"Creencias o formas de crecer distintas: los valores pueden chocar a veces, y una mente abierta puede ampliar la mirada."
+	],
+	"jupiter-saturn": [
+		"La esperanza de Júpiter se encuentra con la cautela de Saturno: visión y realismo se combinan, ideal para construir algo duradero.",
+		"Júpiter aporta la visión y Saturno el plan: crecimiento y estructura se equilibran bien, lo que facilita un avance constante.",
+		"Júpiter quiere expandirse mientras Saturno frena: el optimismo y la cautela pueden chocar, y acordar un ritmo ayuda."
+	],
+	"jupiter-uranus": [
+		"Júpiter y Urano despiertan la aventura: ideas emocionantes, golpes de suerte y un amor compartido por la libertad.",
+		"Júpiter tiende a acoger la originalidad de Urano: el crecimiento llega a través de ideas nuevas y oportunidades sorprendentes.",
+		"Urano puede trastocar los planes de Júpiter con cambios repentinos: la inquietud puede crecer, y ser flexible mantiene la aventura divertida."
+	],
+	"jupiter-neptune": [
+		"Júpiter y Neptuno se funden en fe e imaginación: ideales inspiradores, compasión y grandes sueños.",
+		"Júpiter da espacio a la imaginación de Neptuno para crecer: la amabilidad, la creatividad y los ideales compartidos surgen con facilidad.",
+		"Júpiter puede inflar los sueños de Neptuno: las esperanzas pueden alejarse de la realidad, y los pasos prácticos mantienen los ideales con los pies en la tierra."
+	],
+	"jupiter-pluto": [
+		"Júpiter y Plutón se unen en la ambición: un contacto poderoso para el crecimiento, la influencia y el cambio profundo.",
+		"Júpiter aporta esperanza a la profundidad de Plutón: los cambios profundos suelen vivirse como algo positivo, y las grandes metas quedan al alcance.",
+		"Júpiter puede inflar las ambiciones de Plutón: querer cada vez más puede tensar el vínculo, y la humildad mantiene sano el crecimiento."
+	],
+	"jupiter-node": [
+		"Júpiter abre el camino del Nodo: esta conexión puede parecer afortunada, y favorece el crecimiento hacia un rumbo con sentido.",
+		"Júpiter tiende a alentar el rumbo del Nodo: el optimismo, los buenos consejos y las nuevas oportunidades hacen que crecer parezca posible.",
+		"Júpiter puede ofrecer opciones fáciles que alejan del rumbo del Nodo: mantener el foco en el crecimiento real ayuda."
+	],
+	"jupiter-asc": [
+		"Júpiter se eleva junto al Ascendente: la calidez, la generosidad y el buen ánimo suelen notarse desde el primer encuentro.",
+		"Júpiter refuerza la confianza del Ascendente: la manera de salir al mundo recibe aliento, y el humor surge con facilidad.",
+		"El entusiasmo de Júpiter puede resultar excesivo para las maneras del Ascendente: un toque más ligero y suave mantiene cálida la bienvenida."
+	],
+	"jupiter-mc": [
+		"Júpiter amplía las metas del Medio Cielo: este contacto puede traer ánimo y nuevas oportunidades para la carrera y la vida pública.",
+		"Júpiter abre puertas al Medio Cielo: los buenos consejos y un apoyo generoso pueden ayudar a que las ambiciones crezcan.",
+		"Júpiter puede prometer al Medio Cielo más de lo que es realista: los grandes planes profesionales pueden adelantarse a los hechos, y los pasos firmes ayudan."
+	],
+	"saturn-saturn": [
+		"Un sentido parecido del deber y de los tiempos: la misma seriedad ante los compromisos y una forma constante de afrontar la vida.",
+		"El compromiso fluye en sintonía: los límites suelen respetarse, y el vínculo se construye de forma fiable con el tiempo.",
+		"Ideas distintas del deber y de los tiempos: las normas y las responsabilidades pueden chocar, y hablar con paciencia puede llevar a acuerdos justos."
+	],
+	"saturn-uranus": [
+		"La estructura de Saturno se encuentra con el impulso de cambio de Urano: tradición e ideas nuevas se mezclan, algo que puede ser fértil o tenso.",
+		"Saturno da a las ideas audaces de Urano un marco sólido: el cambio suele llegar de forma estable y factible.",
+		"Las normas de Saturno y la libertad de Urano pueden chocar: la tensión entre estabilidad y cambio pide llegar a acuerdos."
+	],
+	"saturn-neptune": [
+		"Saturno da forma a los sueños de Neptuno: los ideales pueden hacerse realidad, aunque también pueden aflorar la duda y la cautela.",
+		"Saturno tiende a dar solidez a la imaginación de Neptuno: la visión se vuelve práctica, y el cuidado toma una forma estable y fiable.",
+		"El realismo de Saturno puede apagar los sueños de Neptuno: puede surgir la decepción, y un apoyo paciente mantiene viva la esperanza."
+	],
+	"saturn-pluto": [
+		"Saturno y Plutón se unen en la resistencia: un contacto serio y poderoso que puede soportar grandes cargas y perdurar.",
+		"Saturno encauza la intensidad de Plutón: de este contacto pueden nacer un compromiso profundo y un cambio lento y duradero.",
+		"La necesidad de control de Saturno y la de poder de Plutón pueden chocar: la presión puede acumularse, y hablar con sinceridad ayuda a liberarla."
+	],
+	"saturn-node": [
+		"Saturno ancla el camino del Nodo: esta conexión puede vivirse como algo serio e importante para el crecimiento a largo plazo.",
+		"Saturno tiende a dar estructura al rumbo del Nodo: una guía paciente y un apoyo constante ayudan a que el crecimiento eche raíces.",
+		"Saturno puede pesar sobre el rumbo del Nodo: los deberes y la cautela pueden frenar el crecimiento, y los pasos pequeños y constantes lo mantienen en marcha."
+	],
+	"saturn-asc": [
+		"Saturno se posa sobre el Ascendente: una presencia seria y protectora desde el principio, que puede parecer algo severa.",
+		"Saturno da al Ascendente un aire de fiabilidad: la confianza y el respeto crecen con el tiempo.",
+		"Saturno puede mostrarse crítico con el estilo del Ascendente: los juicios pueden pesar mucho, y las palabras amables aligeran el ambiente."
+	],
+	"saturn-mc": [
+		"Saturno respalda con disciplina las metas del Medio Cielo: un contacto serio y útil para construir una carrera a largo plazo.",
+		"Saturno da un plan a las ambiciones del Medio Cielo: los consejos fiables y el avance constante llegan con el tiempo.",
+		"Saturno puede parecer un obstáculo para los objetivos del Medio Cielo: los retrasos y la cautela pueden frustrar, y la paciencia suele dar fruto."
+	],
+	"uranus-node": [
+		"Urano trae sorpresas al camino del Nodo: esta conexión puede provocar cambios de rumbo repentinos y un crecimiento renovado.",
+		"Urano libera el rumbo del Nodo: ideas y oportunidades inesperadas abren nuevos caminos de crecimiento.",
+		"Urano puede desviar el rumbo del Nodo: los cambios bruscos pueden desestabilizar el crecimiento, y la apertura al cambio ayuda."
+	],
+	"uranus-asc": [
+		"Urano electriza el Ascendente: una primera impresión emocionante y poco común, y una conexión que mantiene viva la chispa.",
+		"Urano trae aire fresco a la forma en que el Ascendente sale al mundo: nuevos estilos, nuevas ideas y un toque de diversión.",
+		"Urano puede sacudir las maneras del Ascendente: las reacciones repentinas e inesperadas pueden desconcertar, y un poco de paciencia devuelve la calma."
+	],
+	"uranus-mc": [
+		"Urano sacude las metas del Medio Cielo: este contacto puede provocar cambios profesionales inesperados o nuevos rumbos audaces.",
+		"Urano tiende a inspirar los objetivos del Medio Cielo: las ideas originales y los enfoques nuevos pueden favorecer el trabajo y la vida pública.",
+		"Urano puede alterar los planes del Medio Cielo: los cambios repentinos pueden trastocar los pasos profesionales, y un enfoque flexible mantiene el trabajo en marcha."
+	],
+	"neptune-node": [
+		"Neptuno inspira el camino del Nodo: este contacto puede aportar un sentido del rumbo soñador y espiritual, e ideales compartidos.",
+		"Neptuno tiende a guiar con compasión el crecimiento del Nodo: la imaginación y la amabilidad señalan el camino.",
+		"Neptuno puede desdibujar el rumbo del Nodo: las metas pueden parecer vagas o inciertas, y los objetivos claros y sencillos ayudan."
+	],
+	"neptune-asc": [
+		"Neptuno pone un velo sobre el Ascendente: una primera impresión soñadora y cautivadora, que quizá sea en parte una ilusión.",
+		"Neptuno da a las maneras del Ascendente un brillo suave: los encuentros resultan amables y serenos, con un toque de magia.",
+		"Neptuno puede nublar la imagen del Ascendente: las impresiones pueden malinterpretarse o idealizarse, y la sinceridad aclara las cosas."
+	],
+	"neptune-mc": [
+		"Neptuno aporta visión a las metas del Medio Cielo: este contacto puede inspirar objetivos creativos, solidarios o idealistas en la vida pública.",
+		"Neptuno tiende a inspirar la labor del Medio Cielo: la imaginación y la compasión pueden dar un sentido más hondo a las metas profesionales.",
+		"Neptuno puede volver difusas las metas del Medio Cielo: los planes profesionales pueden perder el rumbo o decepcionar, y los pasos claros y prácticos ayudan."
+	],
+	"pluto-node": [
+		"Plutón hace más hondo el camino del Nodo: un contacto transformador que puede parecer decisivo para el rumbo que toma la vida.",
+		"Plutón tiende a dar fuerza al crecimiento del Nodo: un cambio profundo y sincero puede hacer el camino más claro y firme.",
+		"Plutón puede presionar con fuerza el rumbo del Nodo: la intensidad puede acelerar demasiado el crecimiento, y la paciencia deja que el cambio se asiente."
+	],
+	"pluto-asc": [
+		"Plutón toca el Ascendente con intensidad: una primera impresión magnética y poderosa que suele calar hondo.",
+		"Plutón da poder al Ascendente: la forma de salir al mundo gana profundidad, fuerza y una confianza serena.",
+		"Plutón puede eclipsar las maneras del Ascendente: la intensidad puede resultar excesiva, y un toque más ligero crea confianza."
+	],
+	"pluto-mc": [
+		"Plutón transforma las metas del Medio Cielo: este contacto puede tener una influencia poderosa y duradera en la carrera y las ambiciones.",
+		"Plutón tiende a reforzar el empuje del Medio Cielo: el enfoque y la determinación pueden ayudar a que los objetivos públicos prosperen.",
+		"Plutón puede desafiar el rumbo del Medio Cielo: pueden surgir pugnas por la influencia o las metas, y el respeto mantiene la ambición en un terreno justo."
+	],
+	"node-node": [
+		"Un rumbo vital parecido: una idea compartida de hacia dónde está el crecimiento, que puede dar a este vínculo un propósito claro.",
+		"Los caminos de crecimiento encajan bien: los Nodos suelen apuntar en direcciones compatibles, así que el avance puede vivirse como algo compartido.",
+		"Los Nodos apuntan en direcciones distintas: los caminos de crecimiento pueden cruzarse, y el contraste puede enseñar mucho."
+	],
+	"node-asc": [
+		"El Nodo se sitúa sobre el Ascendente: el primer encuentro puede parecer significativo, como si señalara un camino de crecimiento.",
+		"El Nodo acoge las maneras del Ascendente: la forma de salir al mundo puede favorecer el crecimiento.",
+		"El rumbo del Nodo y las maneras del Ascendente pueden chocar: el crecimiento pide nuevas formas de salir al mundo."
+	],
+	"node-mc": [
+		"El Nodo se alinea con el Medio Cielo: el rumbo vital y las metas profesionales pueden unirse de una forma significativa.",
+		"El Nodo tiende a apoyar los objetivos del Medio Cielo: el crecimiento personal y las ambiciones públicas pueden avanzar al mismo paso.",
+		"El rumbo del Nodo y las metas del Medio Cielo pueden separarse: la carrera y el crecimiento interior pueden competir por la atención y piden equilibrio."
+	],
+	"asc-asc": [
+		"Una forma parecida de salir al mundo: las maneras y el estilo coinciden, así que la comodidad suele llegar desde el principio.",
+		"Los estilos encajan bien: los Ascendentes armonizan, así que el trato diario y los momentos públicos compartidos resultan fáciles.",
+		"Formas distintas de salir al mundo: las primeras impresiones pueden chocar, aunque el contraste puede volverse una fuente de interés."
+	],
+	"asc-mc": [
+		"El Ascendente cae sobre el Medio Cielo: el estilo personal y las metas públicas se alinean, algo útil para el trabajo compartido de cara al público.",
+		"El estilo del Ascendente encaja con los objetivos del Medio Cielo: una buena presencia para el trabajo compartido y la reputación.",
+		"Las maneras del Ascendente pueden no encajar con las metas del Medio Cielo: el estilo y la imagen pública pueden chocar hasta encontrar un tono común."
+	],
+	"mc-mc": [
+		"Metas parecidas y una dirección profesional similar: las ambiciones se entienden con facilidad, y puede crecer un propósito público común.",
+		"Las ambiciones encajan bien: este contacto suele respaldar metas y reputaciones, ideal para trabajar por los mismos fines.",
+		"Metas o caminos profesionales distintos: las ambiciones pueden competir por el tiempo y la atención, y el respeto por metas diferentes lo alivia."
+	]
+}

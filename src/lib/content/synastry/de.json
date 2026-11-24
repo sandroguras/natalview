@@ -1,0 +1,427 @@
+{
+	"sun-sun": [
+		"Ein verwandter Wesenskern: Ähnliche Ziele und ein ähnlicher Funke machen diese Verbindung schnell vertraut, auch wenn das Rampenlicht vielleicht geteilt werden muss.",
+		"Die Sonnen harmonieren leicht: Statt Konkurrenz entsteht eher Ermutigung, und das Selbstvertrauen kann in dieser Verbindung wachsen.",
+		"Verschiedene Arten zu strahlen können sich reiben: Wille und Ziele stehen vielleicht im Wettstreit, und den Unterschied zu achten, kann echtes Wachstum bringen."
+	],
+	"sun-moon": [
+		"Das Licht der Sonne fällt auf die Gefühle des Mondes: ein klassisches Zeichen für natürliche Harmonie, Wärme und leichtes Verständnis.",
+		"Die Sonne stützt meist die Bedürfnisse des Mondes, und der Mond schenkt der Sonne Geborgenheit: ein ruhiges, fürsorgliches Geben und Nehmen.",
+		"Was die Sonne anstrebt und was der Mond braucht, passt nicht immer zusammen: Geduld mit unterschiedlichen Rhythmen kann das Verständnis vertiefen."
+	],
+	"sun-mercury": [
+		"Der Merkur versteht schnell, worum es der Sonne geht: Das Reden fällt leicht, und Ideen geben den Zielen der Sonne Gestalt.",
+		"Ziel und Ideen fließen gut zusammen: Der Merkur bringt die Ziele der Sonne in Worte, und Gespräche wirken lebendig und hilfreich.",
+		"Der Merkur stellt die Ziele der Sonne vielleicht infrage: Debatten können das Denken schärfen, wenn die Neugier stärker ist als die Kritik."
+	],
+	"sun-venus": [
+		"Die Venus schätzt das wahre Wesen der Sonne von Herzen: Zuneigung, Freundlichkeit und eine angenehme Leichtigkeit können diese Verbindung erfüllen.",
+		"Zuneigung fließt zur Sonne, und die Sonne bringt die Venus zum Leuchten: Freundlichkeit, Spaß und guter Geschmack lassen sich leicht teilen.",
+		"Was die Venus angenehm findet und was der Sonne wichtig ist, kann sich unterscheiden: Kleine Kompromisse halten die Wärme meist lebendig."
+	],
+	"sun-mars": [
+		"Die Energie des Mars befeuert die Ziele der Sonne: ein lebhafter, motivierender Kontakt mit viel Antrieb und manchmal auch etwas Hitze.",
+		"Der Mars unterstützt die Ziele der Sonne meist mit Taten: Energie und Absicht fließen zusammen, gut für gemeinsame Projekte und Abenteuer.",
+		"Der Mars kann sich hart gegen den Willen der Sonne stemmen: Funken und Rivalität flammen vielleicht auf, und gemeinsame Ziele lenken die Hitze in gute Bahnen."
+	],
+	"sun-jupiter": [
+		"Der Jupiter glaubt an die Sonne: Großzügigkeit, Ermutigung und Optimismus können in dieser Verbindung kräftig wachsen.",
+		"Wachstum fällt hier leicht: Der Jupiter erweitert den Horizont der Sonne, und gute Laune und Vertrauen folgen meist von selbst.",
+		"Die Begeisterung des Jupiters kann für die Sonne zu viel werden: Versprechen eilen der Wirklichkeit vielleicht voraus, und Pläne mit Bodenhaftung helfen."
+	],
+	"sun-saturn": [
+		"Der Saturn gibt den Zielen der Sonne Struktur: ein ernsthafter, verbindlicher Kontakt mit echtem Durchhaltevermögen.",
+		"Der Saturn festigt die Ziele der Sonne, und die Sonne wärmt die Vorsicht des Saturns: eine verlässliche Verbindung, die mit der Zeit meist stärker wird.",
+		"Der Saturn wirkt vielleicht wie eine Bremse für den Selbstausdruck der Sonne: Geduld und faire Erwartungen können die Schwere in Respekt verwandeln."
+	],
+	"sun-uranus": [
+		"Der Uranus elektrisiert das Selbstgefühl der Sonne: eine aufregende, ungewöhnliche Verbindung voller Überraschungen und Freiheit.",
+		"Mit dem Uranus traut sich die Sonne Neues zu: Die Verbindung ist erfrischend, offen und voller zündender Ideen.",
+		"Der Uranus bringt die Pläne der Sonne vielleicht mit plötzlichen Wendungen durcheinander: Freiraum für Unabhängigkeit hält diesen lebhaften Kontakt stabil."
+	],
+	"sun-neptune": [
+		"Der Neptun hüllt die Sonne in Träume und Ideale: eine inspirierende, zärtliche Verbindung, die auch einen klaren Blick verlangt.",
+		"Fantasie und Ziel fließen zusammen: Der Neptun besänftigt die Sonne mit Mitgefühl, und gemeinsame Ideale können beflügeln.",
+		"Der Neptun verschleiert vielleicht das Bild der Sonne: Hoffnung und Wirklichkeit vermischen sich leicht, und offene, ehrliche Worte halten die Verbindung echt."
+	],
+	"sun-pluto": [
+		"Der Pluto bringt Tiefe und Intensität in das Selbstgefühl der Sonne: ein kraftvoller Kontakt, der selten an der Oberfläche bleibt.",
+		"Der Pluto leiht der Sonne Kraft: Tiefe, Treue und der gemeinsame Wunsch, Dinge zum Besseren zu wenden, können hier wachsen.",
+		"Der Pluto übt vielleicht Druck auf den Willen der Sonne aus: Fragen der Kontrolle können aufkommen, und Ehrlichkeit verwandelt die Spannung meist in Wachstum."
+	],
+	"sun-node": [
+		"Die Sonne beleuchtet den Weg des Mondknotens: Diese Verbindung wirkt vielleicht bedeutsam, wie ein Licht, das eine lohnende Richtung für Wachstum zeigt.",
+		"Die Sonne ermutigt meist die Richtung des Mondknotens: Wachstum fühlt sich natürlich an, und die Verbindung kann helfen, Ziele zu klären.",
+		"Der Wille der Sonne und die Richtung des Mondknotens können auseinanderstreben: Alte Gewohnheiten locken vielleicht, und Mut zum Wachstum hält die Verbindung lebendig."
+	],
+	"sun-asc": [
+		"Die Sonne erhellt den Aszendenten: ein strahlender erster Eindruck und das starke Gefühl eines sofortigen Wiedererkennens.",
+		"Im Licht der Sonne wird die Art des Aszendenten, der Welt zu begegnen, wertgeschätzt: Erste Eindrücke sind warm, und das Selbstvertrauen wächst.",
+		"Der Wille der Sonne und der Stil des Aszendenten können sich reiben: Erste Reaktionen fallen vielleicht heftig aus, und Geduld zeigt, wie viel es zu lernen gibt."
+	],
+	"sun-mc": [
+		"Die Sonne scheint auf das Streben der Himmelsmitte: Dieser Kontakt unterstützt meist Beruf, Ansehen und öffentliche Ziele.",
+		"Zielstrebigkeit fließt zur Himmelsmitte: Die Sonne kann ehrgeizige Pläne bestärken und zu Anerkennung im öffentlichen Leben verhelfen.",
+		"Die persönlichen Ziele der Sonne konkurrieren vielleicht mit den öffentlichen Zielen der Himmelsmitte: Die Balance zwischen Privatem und Öffentlichem braucht Achtsamkeit."
+	],
+	"moon-moon": [
+		"Ähnliche Bedürfnisse und Stimmungen: Geborgenheit lässt sich leicht geben und empfangen, und in dieser Verbindung kann ein Gefühl von Zuhause wachsen.",
+		"Die Gefühle schwingen im Einklang: Bedürfnisse werden meist ohne viele Worte verstanden, und das bringt Ruhe und beständige Fürsorge.",
+		"Unterschiedliche emotionale Rhythmen: Was Geborgenheit schenkt, ist vielleicht nicht dasselbe, und diese Bedürfnisse kennenzulernen, kann die Nähe vertiefen."
+	],
+	"moon-mercury": [
+		"Der Merkur findet Worte für die Gefühle des Mondes: Gespräche fühlen sich nah und persönlich an, und Stimmungen sind leicht zu verstehen.",
+		"Denken und Fühlen fließen gut zusammen: Der Merkur hört auf die Stimmungen des Mondes, und der Mond wärmt die Ideen des Merkurs.",
+		"Die Logik des Merkurs übersieht vielleicht die Gefühle des Mondes: Worte können ungewollt verletzen, darum ist behutsames Zuhören wichtig."
+	],
+	"moon-venus": [
+		"Die Zuneigung der Venus trifft auf das Bedürfnis des Mondes nach Geborgenheit: ein zärtlicher, fürsorglicher Kontakt, in dem Freundlichkeit leichtfällt.",
+		"Fürsorge und Zuneigung fließen frei: Die Venus beruhigt den Mond, und beim Mond fühlt sich die Venus zu Hause.",
+		"Die Venus und der Mond zeigen Fürsorge vielleicht auf verschiedene Weise: Kleine Missverständnisse in der Zuneigung können vorkommen, und sanftes Nachfragen hilft."
+	],
+	"moon-mars": [
+		"Der Mars weckt die Gefühle des Mondes: ein lebhafter, temperamentvoller Kontakt mit starken Emotionen und viel Wärme.",
+		"Der Mars setzt sich meist für die Bedürfnisse des Mondes ein: Energie und Gefühl wirken gut Seite an Seite, mit einem fürsorglichen, schützenden Antrieb.",
+		"Der Mars treibt die Stimmungen des Mondes vielleicht zu sehr an: Schneller Ärger und verletzte Gefühle können aufflammen, und mehr Ruhe bringt die Fürsorge zurück."
+	],
+	"moon-jupiter": [
+		"Der Jupiter hebt die Stimmung des Mondes: Großzügigkeit, Wärme und emotionaler Rückhalt fließen meist in Fülle.",
+		"Der Jupiter bestärkt die Gefühle des Mondes: Die Verbindung wirkt hoffnungsvoll, herzlich und angenehm offen.",
+		"Die großherzige Art des Jupiters übersieht vielleicht die leiseren Bedürfnisse des Mondes: Großzügigkeit, die zu den echten Gefühlen passt, hilft."
+	],
+	"moon-saturn": [
+		"Der Saturn gibt den Stimmungen des Mondes Halt: ein treuer, schützender Kontakt, der sich auch wie Zurückhaltung anfühlen kann.",
+		"Der Saturn gibt dem Mond meist ein Gefühl von Sicherheit: Fürsorge wächst stetig, und die Verbindung wird mit der Zeit verlässlich.",
+		"Für das Wärmebedürfnis des Mondes wirkt der Saturn vielleicht kühl: Grenzen können wehtun, und geduldige Bestätigung schafft Vertrauen."
+	],
+	"moon-uranus": [
+		"Der Uranus bringt Spannung in die Gefühle des Mondes: ein elektrisierender, unberechenbarer Kontakt, aufregend und manchmal verunsichernd.",
+		"Der Uranus frischt die Stimmungen des Mondes auf: Offenheit und Überraschung halten die Gefühle lebendig, ohne dass die Geborgenheit verloren geht.",
+		"Der Uranus stört vielleicht das Sicherheitsbedürfnis des Mondes: Plötzliche Wechsel können verunsichern, und klare Bestätigung hilft den Gefühlen, zur Ruhe zu kommen."
+	],
+	"moon-neptune": [
+		"Der Mond und der Neptun verschmelzen im Gefühl: eine intuitive, verträumte Verbindung, die auch klare Grenzen braucht.",
+		"Mitgefühl fließt leicht: Der Neptun spürt die Stimmungen des Mondes, und die Verbindung wirkt sanft und fantasievoll.",
+		"Der Neptun verschleiert vielleicht die Gefühle des Mondes: Stimmungen werden leicht missverstanden oder idealisiert, und klare, ehrliche Worte helfen."
+	],
+	"moon-pluto": [
+		"Der Pluto wühlt die tiefsten Gefühle des Mondes auf: ein intensiver, fesselnder Kontakt voller starker Emotionen.",
+		"Der Pluto vertieft meist das Vertrauen des Mondes: Emotionale Ehrlichkeit kann alte Wunden heilen, und die Nähe wächst mit der Zeit.",
+		"Der Pluto übt vielleicht starken Druck auf die Gefühle des Mondes aus: Besitzansprüche können entstehen, und offen ausgesprochene Bedürfnisse entschärfen das meist."
+	],
+	"moon-node": [
+		"Der Mond fühlt sich in der Richtung des Mondknotens zu Hause: eine nährende Verbindung, die vielleicht zugleich vertraut und bedeutsam wirkt.",
+		"Der Mond begleitet das Wachstum des Mondknotens meist mit Fürsorge: Emotionale Geborgenheit lässt neue Schritte sicher wirken.",
+		"Die Komfortzone des Mondes und die Richtung des Mondknotens streben vielleicht auseinander: Alte Gewohnheiten bremsen das Wachstum, und sanfte Schritte ebnen den Weg."
+	],
+	"moon-asc": [
+		"Der Mond steht auf dem Aszendenten: ein sofortiges Wohlgefühl, und Gefühle lassen sich leicht lesen und teilen.",
+		"Bei der Art des Aszendenten fühlt sich der Mond wohl: Nähe wächst in diesem Kontakt meist schnell und ganz natürlich.",
+		"Die Stimmungen des Mondes und die Art des Aszendenten passen anfangs vielleicht nicht zusammen: Geduld hilft Gefühl und Stil, einen gemeinsamen Rhythmus zu finden."
+	],
+	"moon-mc": [
+		"Dem Mond liegen die Ziele der Himmelsmitte am Herzen: Die emotionale Unterstützung für Beruf und öffentliches Leben kann hier stark sein.",
+		"Der Mond nährt meist den Ehrgeiz der Himmelsmitte: Berufliche Ziele fühlen sich umsorgt an, und stetige Ermutigung kommt ganz natürlich.",
+		"Der Wunsch des Mondes nach Geborgenheit konkurriert vielleicht mit den öffentlichen Zielen der Himmelsmitte: Zuhause und Beruf brauchen eine achtsame Balance."
+	],
+	"mercury-mercury": [
+		"Ähnliche Arten zu denken und zu sprechen: Ideen finden schnell zusammen, und Gespräche können mühelos wirken.",
+		"Die Gedanken sind im Einklang: Verständnis stellt sich schnell ein, und das macht Reden, Lernen und Planen leicht.",
+		"Unterschiedliche Arten zu denken und zu sprechen: Missverständnisse können vorkommen, und Geduld verwandelt Debatten in gemeinsames Lernen."
+	],
+	"mercury-venus": [
+		"Die Venus mag die Denkweise des Merkurs: Gespräche sind angenehm, freundlich und oft verspielt, mit einem gemeinsamen Geschmack für Ideen.",
+		"Freundliche Worte fließen leicht: Der Merkur äußert Ideen, die der Venus gefallen, und die Venus bringt Anmut ins Gespräch.",
+		"Die Direktheit des Merkurs eckt vielleicht am Harmoniebedürfnis der Venus an: Taktvolle Worte halten Gespräche warm."
+	],
+	"mercury-mars": [
+		"Der Mars belebt das Denken des Merkurs: schnelle, lebhafte Gespräche und kühne Ideen, und wenn die Gemüter sich erhitzen, auch mal Streit.",
+		"Ideen werden zu Taten: Der Merkur plant, und der Mars legt los, gut für zügige Gespräche und gemeinsame Projekte.",
+		"Der Mars stellt sich vielleicht gegen die Ideen des Merkurs: Debatten können scharf werden, und ein ruhigeres Tempo hält das Gespräch konstruktiv."
+	],
+	"mercury-jupiter": [
+		"Der Jupiter weitet das Denken des Merkurs: Große Ideen, Lernen und hoffnungsvolle Pläne füllen meist lange Gespräche.",
+		"Gute Gespräche ergeben sich von selbst: Der Jupiter ermutigt die Ideen des Merkurs, und Lernen, Humor und gemeinsame Pläne gedeihen.",
+		"Das große Ganze des Jupiters übersieht vielleicht die Details des Merkurs: Pläne können zu groß werden, und ein Blick auf die Fakten hält Ideen realistisch."
+	],
+	"mercury-saturn": [
+		"Der Saturn gibt den Ideen des Merkurs Struktur: ernsthafte, sorgfältige Gespräche, die Pläne in etwas Bleibendes verwandeln können.",
+		"Der Saturn erdet das Denken des Merkurs: Klare Pläne, verlässliche Absprachen und geduldiges Lernen gelingen leicht.",
+		"Der Saturn bezweifelt oder bremst vielleicht die Ideen des Merkurs: Gespräche fühlen sich manchmal bewertet an, und Ermutigung hält die Ideen im Fluss."
+	],
+	"mercury-uranus": [
+		"Der Uranus entfacht den Geist des Merkurs: brillante, ungewöhnliche Gespräche voller neuer Ideen und Überraschungen.",
+		"Originelle Ideen fließen leicht: Der Uranus inspiriert den Merkur, und Gespräche sind meist schnell, einfallsreich und lustig.",
+		"Der Uranus bringt das Denken des Merkurs vielleicht aus dem Takt: Sprunghafte Meinungen oder Planänderungen können Reibung erzeugen, und Offenheit hilft."
+	],
+	"mercury-neptune": [
+		"Der Neptun färbt die Worte des Merkurs mit Fantasie: Gespräche können poetisch und intuitiv sein, auch wenn Details vielleicht verloren gehen.",
+		"Der Neptun nährt die Fantasie des Merkurs: Kreative Gespräche, gemeinsame Geschichten und sanftes Verständnis ergeben sich leicht.",
+		"Der Neptun verwischt vielleicht die Worte des Merkurs: Vage Pläne oder Missverständnisse können vorkommen, und Dinge aufzuschreiben, hilft."
+	],
+	"mercury-pluto": [
+		"Der Pluto vertieft das Denken des Merkurs: intensive, forschende Gespräche, die meist zum Kern der Dinge vordringen.",
+		"Der Pluto schärft die Einsicht des Merkurs: Ehrliche, tiefe Gespräche können verborgene Wahrheiten aufdecken und schwierige Probleme lösen.",
+		"Der Pluto setzt die Ansichten des Merkurs vielleicht stark unter Druck: Debatten können zu Machtproben werden, und Zuhören hält das Gespräch offen."
+	],
+	"mercury-node": [
+		"Der Merkur spricht die Richtung des Mondknotens an: Gespräche wirken vielleicht bedeutsam und machen einen Weg des Wachstums klarer.",
+		"Der Merkur nährt das Wachstum des Mondknotens meist mit Ideen: Gespräche und Lernen weisen in neue Richtungen.",
+		"Alte Denkgewohnheiten des Merkurs stoßen vielleicht mit der Richtung des Mondknotens zusammen: Neue Fragen und neue Denkweisen bringen das Wachstum voran."
+	],
+	"mercury-asc": [
+		"Der Merkur begegnet dem Aszendenten direkt: Gespräche kommen leicht in Gang, und das Auftreten des Aszendenten wird schnell verstanden.",
+		"Das Gespräch fließt von der ersten Begegnung an: Der Merkur mag die Art des Aszendenten, und das Reden bleibt leicht.",
+		"Der Merkur deutet die Art des Aszendenten vielleicht falsch: Erste Eindrücke können täuschen, und Nachfragen schafft Klarheit."
+	],
+	"mercury-mc": [
+		"Der Merkur liefert Ideen für das Streben der Himmelsmitte: Gespräche können für Beruf, Pläne und öffentliche Ziele nützlich sein.",
+		"Der Merkur unterstützt die Ziele der Himmelsmitte meist mit Rat und Planung: eine produktive Verbindung für Arbeit und Ehrgeiz.",
+		"Der Merkur stellt die Richtung der Himmelsmitte vielleicht infrage: Vorstellungen zu Beruf und Zielen können kollidieren, und klare Planung schafft Einigkeit."
+	],
+	"venus-venus": [
+		"Ähnlicher Geschmack und ähnliche Arten, Zuneigung zu zeigen: Sympathie stellt sich leicht ein, und gemeinsame Freuden sind schnell gefunden.",
+		"Zuneigung und Geschmack fließen harmonisch: Freundlichkeit, Schönheit und gute Gesellschaft ergeben sich in dieser Verbindung meist leicht.",
+		"Unterschiedlicher Geschmack und verschiedene Arten, Zuneigung zu zeigen: Was angenehm ist, kann sich unterscheiden, und Neugier darauf schafft Wärme."
+	],
+	"venus-mars": [
+		"Die Wärme der Venus trifft auf den Antrieb des Mars: eine starke Chemie und ein Funke, dem leicht Taten folgen.",
+		"Anziehung fließt ganz natürlich: Der Mars strebt nach dem, was der Venus gefällt, und Zuneigung und Energie halten sich gut die Waage.",
+		"Die Venus und der Mars ziehen in verschiedene Richtungen: Die Chemie kann stark und doch unruhig sein, und Geduld macht aus der Spannung einen lebendigen Funken."
+	],
+	"venus-jupiter": [
+		"Der Jupiter verstärkt die Wärme der Venus: Großzügigkeit, Freude und Zuneigung wachsen meist in einem fröhlichen, freigebigen Kontakt.",
+		"Freundlichkeit fließt frei: Der Jupiter bringt Großzügigkeit und die Venus Charme, und gemeinsame Zeit wird zum Vergnügen.",
+		"Der Jupiter verwöhnt die Venus vielleicht zu sehr: Vom Guten kann es zu viel geben, und Maßhalten bewahrt den echten Genuss."
+	],
+	"venus-saturn": [
+		"Der Saturn bringt Verbindlichkeit in die Zuneigung der Venus: ein treuer, beständiger Kontakt, manchmal zurückhaltend, aber zutiefst verlässlich.",
+		"Der Saturn festigt meist die Wärme der Venus: Zuneigung vertieft sich langsam und wird ruhig, vertrauensvoll und verlässlich.",
+		"Für die Venus wirkt der Saturn vielleicht kühl oder einengend: Zuneigung kann gebremst wirken, und Bestätigung lässt die Wärme wachsen."
+	],
+	"venus-uranus": [
+		"Der Uranus bringt der Venus einen Schub Aufregung: plötzliche Anziehung und ungewöhnliche Chemie, mit einem starken Bedürfnis nach Freiheit.",
+		"Der Uranus hält die Zuneigung der Venus frisch: Überraschung, Freiheit und Spaß können die Sympathie lebendig halten.",
+		"Der Uranus stört vielleicht das Harmoniebedürfnis der Venus: Wechselhafte Stimmungen oder der Wunsch nach Freiraum können aufkommen und verlangen Flexibilität."
+	],
+	"venus-neptune": [
+		"Die Venus und der Neptun verschmelzen zu verträumter, idealistischer Zuneigung: zärtlich und inspirierend, auch wenn ein klarer Blick nötig sein kann.",
+		"Der Neptun macht die Venus durch Mitgefühl sanfter: Die Verbindung wirkt zart, freundlich und künstlerisch inspiriert.",
+		"Der Neptun idealisiert die Venus vielleicht: Erwartungen können sich von der Wirklichkeit entfernen, und ehrliche Gespräche halten die Zuneigung klar."
+	],
+	"venus-pluto": [
+		"Der Pluto vertieft die Zuneigung der Venus zu intensiver Anziehung: ein magnetischer Alles-oder-nichts-Kontakt.",
+		"Der Pluto stärkt meist, was der Venus wichtig ist: Tiefe, Treue und dauerhafte Bindung können wachsen.",
+		"Der Pluto hält die Venus vielleicht zu fest: Eifersucht oder Verlustangst können aufkommen, und Offenheit und Vertrauen lindern das."
+	],
+	"venus-node": [
+		"Die Venus wärmt den Weg des Mondknotens: Zuneigung wirkt vielleicht bedeutsam, als gehöre diese Verbindung zu einer Richtung, der zu folgen sich lohnt.",
+		"Die Venus versüßt meist das Wachstum des Mondknotens: Sympathie und Unterstützung lassen neue Richtungen willkommen wirken.",
+		"Die Venus zieht leichte Freuden vielleicht der Richtung des Mondknotens vor: Bequemlichkeit kann vom Wachstum ablenken, und sanfter Fokus hilft."
+	],
+	"venus-asc": [
+		"Die Venus trifft auf den Aszendenten: sofortige Sympathie, mit Charme und Wertschätzung von der ersten Begegnung an.",
+		"Die Venus fühlt sich vom Stil des Aszendenten angezogen: Die Eindrücke sind von Anfang an angenehm, und die Sympathie wächst leicht.",
+		"Was der Venus gefällt und die Art des Aszendenten passen vielleicht nicht zusammen: Erste Eindrücke können gemischt sein, und Wärme wächst meist mit der Zeit."
+	],
+	"venus-mc": [
+		"Die Venus schenkt den Zielen der Himmelsmitte Anmut: Zuneigung und Unterstützung für Beruf und öffentliches Leben können stark sein.",
+		"Die Venus bringt meist Charme in die Ziele der Himmelsmitte: eine angenehme Verbindung für gemeinsame Arbeit und das öffentliche Bild.",
+		"Die Venus sucht vielleicht das Leichte, während die Himmelsmitte auf Ziele drängt: Vergnügen und Pflicht können kollidieren, und ein faires Gleichgewicht hilft."
+	],
+	"mars-mars": [
+		"Ähnlicher Antrieb und ähnliche Arten zu handeln: Die Energie passt gut zusammen, auch wenn das Temperament gleichzeitig hochkochen kann.",
+		"Die Energie ist im Einklang: Taten, Sport und gemeinsame Projekte laufen meist reibungslos, im gleichen Takt.",
+		"Unterschiedliche Arten zu handeln und Stärke zu zeigen: Reibung oder Rivalität können entstehen, und Fairness lenkt die Energie in gute Bahnen."
+	],
+	"mars-jupiter": [
+		"Der Jupiter verstärkt die Energie des Mars: Kühne Pläne, Abenteuer und Begeisterung gedeihen meist.",
+		"Energie und Optimismus fließen gut zusammen: Der Jupiter feuert an, was der Mars beginnt, gut für Sport, Reisen und gemeinsame Vorhaben.",
+		"Der Jupiter treibt den Mars vielleicht über das Ziel hinaus: Übermut oder voreilige Schritte können vorkommen, und eine Portion Realismus hält Pläne auf Kurs."
+	],
+	"mars-saturn": [
+		"Der Saturn diszipliniert die Energie des Mars: Harte Arbeit und Ausdauer können viel erreichen, auch wenn sich die Mühe ernst und fordernd anfühlen kann.",
+		"Der Saturn lenkt meist den Antrieb des Mars: Geduld und Einsatz verbinden sich zu stetigen, dauerhaften Ergebnissen.",
+		"Der Saturn blockiert oder bremst den Mars vielleicht: Frust kann sich aufstauen, und klare Absprachen bringen die Energie in Fluss."
+	],
+	"mars-uranus": [
+		"Der Uranus lädt den Mars mit rastloser Spannung auf: kühne, unberechenbare Taten und eine aufregende, manchmal explosive Energie.",
+		"Der Uranus inspiriert den Mars zu mutigem Handeln: Einfallsreiche Ideen und schnelle Taten fließen in gemeinsamen Projekten gut zusammen.",
+		"Der Uranus provoziert den Mars vielleicht: Plötzliche Zusammenstöße oder Ungeduld können aufflammen, und Freiraum für Unabhängigkeit beruhigt die Lage."
+	],
+	"mars-neptune": [
+		"Der Neptun besänftigt den Mars mit Fantasie: Handeln kann inspiriert sein, auch wenn die Beweggründe manchmal unklar wirken.",
+		"Mit dem Neptun als Wegweiser kann die Energie des Mars in kreative, fürsorgliche oder idealistische Ziele fließen.",
+		"Der Neptun verwirrt den Mars vielleicht: Energie kann sich zerstreuen oder Beweggründe werden missverstanden, und klare Absichten helfen."
+	],
+	"mars-pluto": [
+		"Der Pluto verstärkt den Antrieb des Mars: ein kraftvoller, entschlossener Kontakt mit großer Energie, die ein konstruktives Ventil braucht.",
+		"Der Pluto stärkt die Entschlossenheit des Mars: Tiefe Willenskraft und gebündelter Einsatz können sehr viel erreichen.",
+		"Der Mars und der Pluto prallen vielleicht als starke Willen aufeinander: Kämpfe um Kontrolle können entstehen, und Respekt verwandelt die Kraft in Wachstum."
+	],
+	"mars-node": [
+		"Der Mars setzt die Richtung des Mondknotens in Bewegung: Dieser Kontakt bringt vielleicht Mut und Energie für Wachstum und Neuanfänge.",
+		"Der Mars unterstützt den Weg des Mondknotens meist mit Taten: Gemeinsamer Einsatz und gesunde Herausforderung bringen neue Schritte voran.",
+		"Der Mars stemmt sich vielleicht gegen die Richtung des Mondknotens: Ungeduld kann das Wachstum aus der Bahn werfen, und stetiger Einsatz hält es auf Kurs."
+	],
+	"mars-asc": [
+		"Der Mars steht genau auf dem Aszendenten: starke Energie und sofortige Reaktionen, aufregend und manchmal ein wenig kämpferisch.",
+		"Der Mars belebt die Art, wie der Aszendent der Welt begegnet: Selbstvertrauen und Mut wachsen in diesem Kontakt.",
+		"Der Mars fordert die Art des Aszendenten vielleicht heraus: Reibung kann schnell entstehen, und ruhige Antworten entschärfen das."
+	],
+	"mars-mc": [
+		"Der Mars treibt die Ziele der Himmelsmitte voran: Energie und Ehrgeiz ziehen an einem Strang, stark für gemeinsame Arbeit.",
+		"Der Mars befeuert den Ehrgeiz der Himmelsmitte: Einsatz und berufliche Ziele passen gut zusammen, ideal, um etwas zu bewegen.",
+		"Der Mars stemmt sich vielleicht gegen die Richtung der Himmelsmitte: Konkurrenz um Ziele kann entstehen, und Teamarbeit macht daraus Fortschritt."
+	],
+	"jupiter-jupiter": [
+		"Ähnliche Überzeugungen und Hoffnungen: gemeinsame Werte, Humor und ein geteiltes Gespür dafür, was dem Leben Sinn gibt.",
+		"Hoffnungen und Überzeugungen passen gut zusammen: Lernen, Reisen und großzügige Pläne lassen sich leicht teilen, und der Optimismus wächst.",
+		"Unterschiedliche Überzeugungen oder Arten zu wachsen: Werte können manchmal kollidieren, und Offenheit kann den Blick weiten."
+	],
+	"jupiter-saturn": [
+		"Die Hoffnung des Jupiters trifft auf die Vorsicht des Saturns: Vision und Realismus verbinden sich, gut, um etwas Bleibendes aufzubauen.",
+		"Der Jupiter bringt die Vision und der Saturn den Plan: Wachstum und Struktur halten sich gut die Waage, und stetiger Fortschritt fällt leichter.",
+		"Der Jupiter will wachsen, während der Saturn bremst: Optimismus und Vorsicht kollidieren vielleicht, und ein vereinbartes Tempo hilft."
+	],
+	"jupiter-uranus": [
+		"Der Jupiter und der Uranus entfachen Abenteuerlust: aufregende Ideen, glückliche Zufälle und eine gemeinsame Liebe zur Freiheit.",
+		"Der Jupiter begrüßt meist die Originalität des Uranus: Wachstum entsteht durch neue Ideen und überraschende Chancen.",
+		"Der Uranus wirft die Pläne des Jupiters vielleicht mit plötzlichen Wendungen um: Unruhe kann wachsen, und Flexibilität hält das Abenteuer heiter."
+	],
+	"jupiter-neptune": [
+		"Der Jupiter und der Neptun verschmelzen in Glaube und Fantasie: inspirierende Ideale, Mitgefühl und große Träume.",
+		"Der Jupiter gibt der Fantasie des Neptuns Raum zum Wachsen: Güte, Kreativität und gemeinsame Ideale ergeben sich leicht.",
+		"Der Jupiter bläht die Träume des Neptuns vielleicht auf: Hoffnungen können sich von der Wirklichkeit lösen, und praktische Schritte halten die Ideale geerdet."
+	],
+	"jupiter-pluto": [
+		"Der Jupiter und der Pluto vereinen sich im Ehrgeiz: ein kraftvoller Kontakt für Wachstum, Einfluss und tiefen Wandel.",
+		"Der Jupiter bringt Hoffnung in die Tiefe des Plutos: Tiefe Veränderungen fühlen sich meist positiv an, und große Ziele rücken in Reichweite.",
+		"Der Jupiter kann den Ehrgeiz des Plutos aufblähen: Das Streben nach immer mehr belastet vielleicht die Verbindung, und Demut hält das Wachstum gesund."
+	],
+	"jupiter-node": [
+		"Der Jupiter öffnet den Weg des Mondknotens: Diese Verbindung wirkt vielleicht wie ein Glücksfall und fördert Wachstum in eine sinnvolle Richtung.",
+		"Der Jupiter bestärkt meist die Richtung des Mondknotens: Optimismus, guter Rat und neue Chancen lassen Wachstum möglich erscheinen.",
+		"Der Jupiter bietet vielleicht bequeme Wege, die von der Richtung des Mondknotens wegführen: Der Fokus auf echtes Wachstum hilft."
+	],
+	"jupiter-asc": [
+		"Der Jupiter steigt mit dem Aszendenten auf: Wärme, Großzügigkeit und Frohsinn zeigen sich meist schon bei der ersten Begegnung.",
+		"Der Jupiter stärkt das Selbstvertrauen des Aszendenten: Die Art, der Welt zu begegnen, fühlt sich bestärkt an, und Humor fällt leicht.",
+		"Die Begeisterung des Jupiters wirkt für die Art des Aszendenten vielleicht zu groß: Ein leichterer, sanfterer Ton hält das Willkommen warm."
+	],
+	"jupiter-mc": [
+		"Der Jupiter erweitert die Ziele der Himmelsmitte: Dieser Kontakt kann Ermutigung und neue Chancen für Beruf und öffentliches Leben bringen.",
+		"Der Jupiter öffnet der Himmelsmitte Türen: Guter Rat und großzügige Unterstützung können ehrgeizige Pläne beflügeln.",
+		"Der Jupiter verspricht der Himmelsmitte vielleicht mehr, als realistisch ist: Große Karrierepläne können den Fakten davonlaufen, und bodenständige Schritte helfen."
+	],
+	"saturn-saturn": [
+		"Ein ähnliches Gespür für Pflicht und Timing: ein gemeinsamer Ernst bei Verpflichtungen und eine beständige Haltung zum Leben.",
+		"Verbindlichkeit im Einklang: Grenzen werden meist respektiert, und die Verbindung wächst mit der Zeit verlässlich.",
+		"Unterschiedliche Vorstellungen von Pflicht und Timing: Regeln und Verantwortung kollidieren vielleicht, und geduldige Gespräche können zu fairen Absprachen führen."
+	],
+	"saturn-uranus": [
+		"Die Struktur des Saturns trifft auf den Veränderungsdrang des Uranus: Tradition und neue Ideen mischen sich, was fruchtbar oder spannungsreich sein kann.",
+		"Der Saturn gibt den kühnen Ideen des Uranus einen festen Rahmen: Veränderung geschieht meist auf stetige, machbare Weise.",
+		"Die Regeln des Saturns und die Freiheit des Uranus kollidieren vielleicht: Die Spannung zwischen Stabilität und Wandel verlangt nach Kompromissen."
+	],
+	"saturn-neptune": [
+		"Der Saturn gibt den Träumen des Neptuns Gestalt: Ideale können Wirklichkeit werden, auch wenn Zweifel und Vorsicht auftauchen können.",
+		"Der Saturn erdet meist die Fantasie des Neptuns: Visionen werden praktisch, und Fürsorge nimmt eine stetige, verlässliche Form an.",
+		"Der Realismus des Saturns dämpft vielleicht die Träume des Neptuns: Enttäuschung kann entstehen, und geduldige Unterstützung hält die Hoffnung lebendig."
+	],
+	"saturn-pluto": [
+		"Der Saturn und der Pluto vereinen sich in Ausdauer: ein ernster, kraftvoller Kontakt, der schwere Lasten tragen und lange halten kann.",
+		"Der Saturn lenkt die Intensität des Plutos: Aus diesem Kontakt können tiefe Verbindlichkeit und langsamer, dauerhafter Wandel wachsen.",
+		"Das Kontrollbedürfnis des Saturns und das Machtstreben des Plutos prallen vielleicht zusammen: Druck kann sich aufstauen, und ehrliche Gespräche wirken wie ein Ventil."
+	],
+	"saturn-node": [
+		"Der Saturn verankert den Weg des Mondknotens: Diese Verbindung wirkt vielleicht ernst und wichtig für langfristiges Wachstum.",
+		"Der Saturn gibt der Richtung des Mondknotens meist Struktur: Geduldige Führung und stetige Unterstützung helfen dem Wachstum, Wurzeln zu schlagen.",
+		"Der Saturn lastet vielleicht auf der Richtung des Mondknotens: Pflichten und Vorsicht können das Wachstum bremsen, und kleine, stetige Schritte halten es in Gang."
+	],
+	"saturn-asc": [
+		"Der Saturn trifft auf den Aszendenten: eine ernste, schützende Präsenz von Anfang an, die etwas streng wirken kann.",
+		"Der Saturn verleiht dem Aszendenten einen Hauch von Verlässlichkeit: Vertrauen und Respekt wachsen mit der Zeit.",
+		"Der Saturn wirkt gegenüber dem Stil des Aszendenten vielleicht kritisch: Urteile können schwer wiegen, und freundliche Worte heben die Stimmung."
+	],
+	"saturn-mc": [
+		"Der Saturn stützt die Ziele der Himmelsmitte mit Disziplin: ein ernster, nützlicher Kontakt, um langfristig eine Karriere aufzubauen.",
+		"Der Saturn gibt dem Ehrgeiz der Himmelsmitte einen Plan: Verlässlicher Rat und stetiger Fortschritt kommen mit der Zeit.",
+		"Der Saturn scheint die Ziele der Himmelsmitte manchmal zu blockieren: Verzögerungen und Vorsicht können frustrieren, und Geduld zahlt sich meist aus."
+	],
+	"uranus-node": [
+		"Der Uranus überrascht den Weg des Mondknotens: Diese Verbindung bringt vielleicht plötzliche Richtungswechsel und frisches Wachstum.",
+		"Der Uranus befreit die Richtung des Mondknotens: Unerwartete Ideen und Chancen öffnen neue Wege zum Wachstum.",
+		"Der Uranus bringt die Richtung des Mondknotens vielleicht vom Kurs ab: Plötzliche Wechsel können das Wachstum aus dem Tritt bringen, und Offenheit für Wandel hilft."
+	],
+	"uranus-asc": [
+		"Der Uranus elektrisiert den Aszendenten: ein aufregender, ungewöhnlicher erster Eindruck und eine Verbindung, die lebendig bleibt.",
+		"Der Uranus bringt frischen Wind in die Art, wie der Aszendent der Welt begegnet: ein neuer Stil, neue Ideen und viel Spaß.",
+		"Der Uranus bringt die Art des Aszendenten vielleicht aus dem Gleichgewicht: Plötzliche, unerwartete Reaktionen können verunsichern, und etwas Geduld beruhigt die Lage."
+	],
+	"uranus-mc": [
+		"Der Uranus rüttelt die Ziele der Himmelsmitte auf: Dieser Kontakt bringt vielleicht unerwartete berufliche Wechsel oder kühne neue Richtungen.",
+		"Der Uranus inspiriert meist die Ziele der Himmelsmitte: Originelle Ideen und frische Ansätze können Arbeit und öffentlichem Leben guttun.",
+		"Der Uranus bringt die Pläne der Himmelsmitte vielleicht durcheinander: Plötzliche Wechsel können berufliche Schritte stören, und Flexibilität hält die Arbeit in Bewegung."
+	],
+	"neptune-node": [
+		"Der Neptun inspiriert den Weg des Mondknotens: Dieser Kontakt bringt vielleicht ein verträumtes, spirituelles Gespür für die Richtung und gemeinsame Ideale.",
+		"Der Neptun begleitet das Wachstum des Mondknotens meist mit Mitgefühl: Fantasie und Güte weisen den Weg nach vorn.",
+		"Der Neptun verschleiert vielleicht die Richtung des Mondknotens: Ziele können vage oder unsicher wirken, und klare, einfache Vorhaben helfen."
+	],
+	"neptune-asc": [
+		"Der Neptun legt einen Schleier über den Aszendenten: ein verträumter, bezaubernder erster Eindruck, der vielleicht zum Teil Wunschdenken ist.",
+		"Der Neptun verleiht der Art des Aszendenten einen sanften Glanz: Begegnungen wirken freundlich und ruhig, mit einem Hauch von Magie.",
+		"Der Neptun trübt vielleicht das Bild des Aszendenten: Eindrücke werden leicht missverstanden oder idealisiert, und Ehrlichkeit stellt die Dinge scharf."
+	],
+	"neptune-mc": [
+		"Der Neptun bringt Vision in das Streben der Himmelsmitte: Dieser Kontakt inspiriert vielleicht kreative, fürsorgliche oder idealistische Ziele im öffentlichen Leben.",
+		"Der Neptun inspiriert meist das Wirken der Himmelsmitte: Fantasie und Mitgefühl können beruflichen Zielen einen tieferen Sinn geben.",
+		"Der Neptun lässt die Ziele der Himmelsmitte vielleicht verschwimmen: Berufliche Pläne können abdriften oder enttäuschen, und klare, praktische Schritte helfen."
+	],
+	"pluto-node": [
+		"Der Pluto vertieft den Weg des Mondknotens: ein verwandelnder Kontakt, der vielleicht wichtig für die Richtung des Lebens ist.",
+		"Der Pluto stärkt meist das Wachstum des Mondknotens: Tiefer, ehrlicher Wandel kann den Weg nach vorn klarer und fester machen.",
+		"Der Pluto übt vielleicht starken Druck auf die Richtung des Mondknotens aus: Intensität kann das Wachstum zu sehr beschleunigen, und Geduld lässt den Wandel ankommen."
+	],
+	"pluto-asc": [
+		"Der Pluto trifft mit Intensität auf den Aszendenten: ein magnetischer, kraftvoller erster Eindruck, der meist tief geht.",
+		"Der Pluto stärkt den Aszendenten: Die Art, der Welt zu begegnen, gewinnt Tiefe, Kraft und stille Zuversicht.",
+		"Der Pluto überwältigt vielleicht die Art des Aszendenten: Intensität kann zu stark wirken, und ein leichterer Ton schafft Vertrauen."
+	],
+	"pluto-mc": [
+		"Der Pluto verwandelt die Ziele der Himmelsmitte: Dieser Kontakt kann einen starken, nachhaltigen Einfluss auf Beruf und Ehrgeiz haben.",
+		"Der Pluto stärkt meist den Antrieb der Himmelsmitte: Fokus und Entschlossenheit können öffentlichen Zielen zum Erfolg verhelfen.",
+		"Der Pluto stellt die Richtung der Himmelsmitte vielleicht infrage: Kämpfe um Einfluss oder Ziele können entstehen, und Respekt hält den Ehrgeiz fair."
+	],
+	"node-node": [
+		"Eine ähnliche Lebensrichtung: ein gemeinsames Gespür dafür, wo Wachstum liegt, das dieser Verbindung Sinn geben kann.",
+		"Die Wege des Wachstums passen gut zusammen: Die Mondknoten weisen meist in verträgliche Richtungen, sodass sich Fortschritt gemeinsam anfühlen kann.",
+		"Die Mondknoten weisen in verschiedene Richtungen: Die Wege des Wachstums kreuzen sich vielleicht, und der Kontrast kann viel lehren."
+	],
+	"node-asc": [
+		"Der Mondknoten steht auf dem Aszendenten: Die erste Begegnung wirkt vielleicht bedeutsam, wie ein Fingerzeig in Richtung Wachstum.",
+		"Der Mondknoten heißt das Auftreten des Aszendenten willkommen: Die Art, der Welt zu begegnen, kann das Wachstum fördern.",
+		"Die Richtung des Mondknotens und die Art des Aszendenten kollidieren vielleicht: Wachstum verlangt neue Wege, der Welt zu begegnen."
+	],
+	"node-mc": [
+		"Der Mondknoten verbindet sich mit der Himmelsmitte: Lebensrichtung und berufliche Ziele finden vielleicht auf bedeutsame Weise zusammen.",
+		"Der Mondknoten unterstützt meist die Ziele der Himmelsmitte: Persönliches Wachstum und öffentlicher Ehrgeiz können im Gleichschritt gehen.",
+		"Die Richtung des Mondknotens und die Ziele der Himmelsmitte streben vielleicht auseinander: Beruf und inneres Wachstum ringen um Aufmerksamkeit und brauchen Balance."
+	],
+	"asc-asc": [
+		"Eine ähnliche Art, der Welt zu begegnen: Auftreten und Stil passen zusammen, sodass sich meist von Anfang an Leichtigkeit einstellt.",
+		"Die Stile passen gut zusammen: Die zwei Aszendenten harmonieren, sodass Begegnungen im Alltag und gemeinsame Auftritte leichtfallen.",
+		"Unterschiedliche Arten, der Welt zu begegnen: Erste Eindrücke prallen vielleicht aufeinander, doch gerade der Kontrast kann spannend werden."
+	],
+	"asc-mc": [
+		"Der Aszendent fällt auf die Himmelsmitte: Persönlicher Stil und öffentliche Ziele stimmen überein, hilfreich für gemeinsame Arbeit in der Öffentlichkeit.",
+		"Der Stil des Aszendenten passt zu den Zielen der Himmelsmitte: ein guter Auftritt für gemeinsame Arbeit und Ansehen.",
+		"Die Art des Aszendenten passt vielleicht nicht zu den Zielen der Himmelsmitte: Stil und öffentliches Bild können kollidieren, bis ein gemeinsamer Ton gefunden ist."
+	],
+	"mc-mc": [
+		"Ähnliche Ziele und eine ähnliche berufliche Richtung: Der Ehrgeiz ist leicht zu verstehen, und eine gemeinsame öffentliche Aufgabe kann wachsen.",
+		"Die ehrgeizigen Pläne passen gut zusammen: Die Himmelsmitten stützen meist Ziele und Ansehen, gut, um auf dasselbe hinzuarbeiten.",
+		"Unterschiedliche Ziele oder Berufswege: Ehrgeizige Pläne konkurrieren vielleicht um Zeit und Aufmerksamkeit, und Respekt vor verschiedenen Zielen entspannt das."
+	]
+}

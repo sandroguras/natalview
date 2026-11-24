@@ -333,7 +333,8 @@ const pl: Messages = {
 		shared: 'Zgodność z linku',
 		counts: (total: number, harmonious: number, tense: number, conjunctions: number) =>
 			`${total} ${ASPECTS[plural.select(total)] ?? ASPECTS.other} między dwoma horoskopami: ${harmonious} ${HARMONIOUS[plural.select(harmonious)] ?? HARMONIOUS.other}, ${tense} ${TENSE[plural.select(tense)] ?? TENSE.other}, ${conjunctions} ${CONJUNCTIONS[plural.select(conjunctions)] ?? CONJUNCTIONS.other}.`,
-		closest: (list: string) => `Najdokładniejsze: ${list}.`,
+		closestHead: 'Najdokładniejsze aspekty',
+		angles: { asc: 'Ascendent', mc: 'MC' },
 		/** `aLabel` / `bLabel`: null for the visitor's own chart, which is "you" here, never its sign. */
 		contact: (aLabel: string | null, aBody: string, aspect: string, bLabel: string | null, bBody: string) =>
 			`${aBody} (${aLabel ?? 'Ty'}) i ${bBody} (${bLabel ?? 'Ty'}): ${aspect}`,
