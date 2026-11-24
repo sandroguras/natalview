@@ -264,8 +264,9 @@
 		/* Phones: the tools become round icons the size of the close button; their names stay for screen readers. */
 		.tool { justify-content: center; width: 2.25rem; padding: 0; }
 		.tool span { display: none; }
-		/* With three round buttons beside it, the title may take two lines rather than being cut off. */
-		h2 { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; white-space: normal; font-size: 1rem; line-height: 1.2; }
+		/* With three round buttons beside it, the title may take up to three lines rather than being cut off (two saved
+		   people's long names and the topic: "Alexandra Konstantinova und Maximilian · Liebe & Romantik"). */
+		h2 { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; white-space: normal; font-size: 1rem; line-height: 1.2; }
 		.body { padding: 1.25rem 1rem calc(2rem + env(safe-area-inset-bottom)); }
 	}
 	@media (pointer: coarse) {

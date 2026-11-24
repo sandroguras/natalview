@@ -315,7 +315,7 @@ const tr: Messages = {
 		named: (sign: string, name: string) => `${sign} (${name})`,
 		shared: 'Paylaşılan uyum',
 		counts: (total: number, harmonious: number, tense: number, conjunctions: number) =>
-			`Haritalarınız arasında ${total} açı var: ${harmonious} uyumlu, ${tense} gerilimli, ${conjunctions} kavuşum.`,
+			`İki harita arasında ${total} açı var: ${harmonious} uyumlu, ${tense} gerilimli, ${conjunctions} kavuşum.`,
 		closest: (list: string) => `En yakın olanlar: ${list}.`,
 		/** `aLabel` / `bLabel`: null for the visitor's own chart, which is "you" here, never its sign. */
 		contact: (aLabel: string | null, aBody: string, aspect: string, bLabel: string | null, bBody: string) =>

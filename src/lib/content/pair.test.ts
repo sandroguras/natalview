@@ -112,7 +112,7 @@ describe('pairSummary', () => {
 	});
 	it('works on the real test pair', () => {
 		const s = pairSummary(findCrossAspects(fx.pairA, fx.pairB), 'love', pairLabels(fx.pairA, fx.pairB, en), en);
-		expect(s).toContain('aspects between your charts');
+		expect(s).toContain('aspects between the two charts');
 		expect(s).toContain('The closest:');
 	});
 });

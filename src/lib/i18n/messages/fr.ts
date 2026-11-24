@@ -345,7 +345,7 @@ const fr: Messages = {
 		named: (sign: string, name: string) => `${sign} (${name})`,
 		shared: 'Compatibilité partagée',
 		counts: (total: number, harmonious: number, tense: number, conjunctions: number) =>
-			`${count(total, 'aspect', 'aspects')} entre vos deux thèmes : ${count(harmonious, 'harmonieux', 'harmonieux')}, ${count(tense, 'tendu', 'tendus')}, ${count(conjunctions, 'conjonction', 'conjonctions')}.`,
+			`${count(total, 'aspect', 'aspects')} entre les deux thèmes : ${count(harmonious, 'harmonieux', 'harmonieux')}, ${count(tense, 'tendu', 'tendus')}, ${count(conjunctions, 'conjonction', 'conjonctions')}.`,
 		closest: (list: string) => `Les plus serrés : ${list}.`,
 		/** `aLabel` / `bLabel`: null for the visitor's own chart, which is "you" here, never its sign. */
 		contact: (aLabel: string | null, aBody: string, aspect: string, bLabel: string | null, bBody: string) =>
