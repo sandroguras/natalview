@@ -173,6 +173,10 @@
 	$effect(() => {
 		if (city) track('map_city', {});
 	});
+	let needEl = $state<HTMLElement>();
+	$effect(() => {
+		if (needTime) void tick().then(() => needEl?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }));
+	});
 	let lineCard = $state<HTMLElement>();
 	$effect(() => {
 		if (selected && isPhoneLayout()) void tick().then(() => lineCard?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }));
@@ -250,14 +254,16 @@
 		{:else}
 			<h1>{am.titleBefore}<br /><i>{am.titleAccent}</i></h1>
 			<p class="lede">{am.lede}</p>
+			<BirthForm bind:value={form} oncast={() => cast()} settingsMode="none" />
 			{#if needTime}
-				<div class="need" role="status">
+				<!-- Under the button that was just pressed, where the eye is. -->
+				<div class="need" role="status" bind:this={needEl}>
 					<p>{am.needTime}</p>
 					<a href={pagePath(i18n.locale, 'home')} onclick={toChart} data-sveltekit-reload>{am.seeChart}</a>
 				</div>
+			{:else}
+				<p class="note">{am.timeNote}</p>
 			{/if}
-			<BirthForm bind:value={form} oncast={() => cast()} settingsMode="none" />
-			<p class="note">{am.timeNote}</p>
 		{/if}
 	</div>
 </section>
@@ -319,7 +325,7 @@
 	.lede { color: var(--dim); margin: 0 0 1.375rem; max-width: 38ch; }
 	.note { margin: 0.75rem 0 0; color: var(--dim); font-size: 0.75rem; }
 	.err { color: var(--hard); font-size: 0.8125rem; }
-	.need { margin: 0 0 1.25rem; padding: 0.875rem 1rem; border: 1px solid var(--metal); border-radius: 0.375rem; }
+	.need { margin: 1rem 0 0; padding: 0.875rem 1rem; border: 1px solid var(--metal); border-radius: 0.375rem; }
 	.need p { margin: 0 0 0.625rem; font-size: 0.875rem; line-height: 1.5; }
 	.need a { color: var(--metal); font-size: 0.875rem; }
 	.panel, .lines {

@@ -32,6 +32,12 @@ Live at https://natalview.com, in 13 languages.
 - A Jyotish chart at `/vedic`: the square chart in North or South Indian style, sidereal (Lahiri) with whole-sign houses, nakshatras and padas, the navamsa (D9), and sign aspects.
 - The Vimshottari periods: the period running now and the timeline of all nine, and a Jyotish reading with a focus on personality, love and relationships, or work and purpose.
 
+**The world map (astrocartography)**
+- At `/astrocartography`: where each of the ten planets was rising, setting, overhead (MC) or underfoot (IC) at the birth minute, as 40 lines on a world map (`src/lib/astro/lines.ts`, checked against Astronomy Engine to about 1 km). Needs a birth time: 4 minutes move the lines about 100 km.
+- The map is drawn from an outline that ships with the site (`static/data/world.json`, Natural Earth via `scripts/build-world.mjs`), never a map service. Planet chips, drag, pinch, Ctrl and the wheel, buttons and keys; a tap opens the nearest line's meaning (`src/lib/content/astro/<lang>.json`).
+- Check a city: the lines within 700 km with distance and side (strong under 300 km), and the Rising and Midheaven there. The birth place is checked first and never drawn. Cities checked are never sent anywhere, analytics included.
+- A link carries the birth after the `#` like the other pages.
+
 **Reading**
 - "Get my reading" writes a free reading on the page with Anthropic's Claude (Haiku), in the page's language, streamed as it's written.
 - Pick a focus: personality, love and relationships, work and purpose, or the year ahead.
