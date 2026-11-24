@@ -22,7 +22,12 @@
 	let { session, who }: { session: QuestionSession; who: string | null } = $props();
 
 	const msg = $derived(i18n.m);
-	const open = $derived(!!page.state.question);
+	/**
+	 * Open while this view's own history entry is the current one. The entry carries a number new to each opening:
+	 * one left in the history from before a reload (SvelteKit keeps it but doesn't apply it) is never mistaken for it.
+	 */
+	let entry = $state(0);
+	const open = $derived(entry !== 0 && page.state.question === entry);
 	const left = $derived(session.left);
 	const title = $derived(who ? msg.question.titleOf(who) : msg.question.title);
 	const names = $derived(distinctNames(people.pairNames, msg));
@@ -32,19 +37,21 @@
 	let field = $state<HTMLTextAreaElement>();
 	let text = $state('');
 	let copied = $state<number | null>(null);
-	const chars = $derived([...text].length);
+	/** Counted as the field's maxlength counts (UTF-16 units), so the field is full exactly at the limit shown. */
+	const chars = $derived(text.length);
 	const canAsk = $derived(text.trim().length > 0 && !session.writing && left > 0);
 
 	let opener: HTMLElement | null = null;
-	let backPending = false;
 
 	/** Opens the view from `from` (focus goes back there on close). */
 	export function show(from?: HTMLElement | null): void {
+		if (open) return;
 		opener = from ?? null;
-		backPending = false;
 		session.refresh();
 		track('question_open', { mode: who ? 'other' : 'own' });
-		if (!page.state.question) pushState(location.hash, { question: true });
+		entry = Date.now();
+		// The current "#…" goes along: a shared chart lives there.
+		pushState(location.hash, { question: entry });
 	}
 
 	$effect(() => {
@@ -57,15 +64,17 @@
 		} else if (!open && dialog.open) dialog.close();
 	});
 
-	/** However the dialog closed (×, Escape, the dimmed area or Back), tidy up and drop the history entry if it is still there. */
+	/**
+	 * However the dialog closed (×, Escape, the dimmed area or Back), tidy up, and step back off its history entry if
+	 * that is still the current one (after Back it no longer is). Safe to call twice.
+	 */
 	function onClose() {
 		document.documentElement.style.overflow = '';
 		opener?.focus({ preventScroll: true });
 		opener = null;
-		if (page.state.question && !backPending) {
-			backPending = true;
-			history.back();
-		}
+		const own = entry !== 0 && page.state.question === entry;
+		entry = 0;
+		if (own) history.back();
 	}
 	function requestClose() {
 		if (dialog?.open) dialog.close();

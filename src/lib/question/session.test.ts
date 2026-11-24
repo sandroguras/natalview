@@ -113,6 +113,14 @@ describe('QuestionSession', () => {
 		expect(calls).toHaveLength(1);
 	});
 
+	it('keeps the answers when the chart is saved as someone else, and asks the next one about them', () => {
+		const { s, calls } = setup();
+		s.ask('One');
+		s.setSource(chart, 'en', true);
+		expect(calls[0].signal.aborted).toBe(false);
+		expect(s.answers).toHaveLength(1);
+	});
+
 	it('starts afresh for another chart or language, stopping the answer being written', () => {
 		const { s, calls } = setup();
 		s.ask('One');

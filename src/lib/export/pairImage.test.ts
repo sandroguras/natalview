@@ -119,6 +119,18 @@ describe('buildPairSvg', () => {
 		expect(insta).toContain(`>${labels.pair}</text>`);
 		expect(insta).toContain(`</tspan> ${labels.a}</text>`);
 	});
+	it('keeps a long name whole in the Instagram chips in every language, both chips at one size', async () => {
+		const cross = findCrossAspects(fx.pairA, fx.pairB);
+		for (const code of ['en', 'ru', 'de', 'uk', 'pl', 'fr', 'ja'] as const) {
+			const m = (await import(`$lib/i18n/messages/${code}.ts`)).default as typeof en;
+			const labels = pairLabels(fx.pairA, fx.pairB, m, { a: 'Alexandra Konstantinova', b: 'Maximilian' });
+			const insta = buildPairInstagramSvg(fx.pairA, fx.pairB, FIX_WHEEL, FIX_WHEEL, cross, labels, LIGHT_COLORS, m, code).svg;
+			// The whole name in a chip, with or without the sign's name before it; nothing cut.
+			expect(insta, code).toMatch(/<\/tspan> [^<…]*Alexandra Konstantinova[)）]?<\/text>/);
+			const sizes = [...insta.matchAll(/font-size="(\d+)" dominant-baseline="central" text-anchor="middle" fill="[^"]+"><tspan/g)].map((x) => x[1]);
+			expect(new Set(sizes.slice(0, 2)).size, code).toBe(1);
+		}
+	});
 	it('calls the visitor "You" in the aspects\' header', () => {
 		const cross = findCrossAspects(fx.pairA, fx.pairB);
 		const labels = pairLabels(fx.pairA, fx.pairB, en, { a: 'You', b: null });

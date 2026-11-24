@@ -46,11 +46,26 @@ function cell(chart: Chart, who: Who, x: number, y: number, size: number, maxW: 
 }
 
 /**
- * A rounded chip around a person's Sun sign label, centred on cx with its top at y. A long label (a saved name:
- * "Leo (Alexandra Konstantinova)") shrinks to two thirds of the size before it is cut. Returns its markup.
+ * The two chips' texts at one size, so they look alike side by side. A long label (a saved name: "Leo (Alexandra
+ * Konstantinova)") shrinks to two thirds of the size; one still too long drops the sign's name, which the glyph beside
+ * it already says ("♌ Alexandra Konstantinova"), and only then is cut.
  */
-function chip(cx: number, y: number, h: number, label: string, glyph: string, fill: string, size: number, maxW: number, fonts: ReturnType<typeof fontStacks>, c: (k: string) => string): string {
-	const fit = shrinkToFit(label, maxW, size, Math.round(size * 0.66), true, 2.2);
+function chipTexts(labels: PairLabels, m: Messages, maxW: number, size: number): { a: string; b: string; size: number } {
+	const min = Math.round(size * 0.66);
+	const pick = (label: string, who: string | null) => {
+		const full = shrinkToFit(label, maxW, size, min, true, 2.2);
+		return full.text === label ? full : shrinkToFit(who ?? m.people.you, maxW, size, min, true, 2.2);
+	};
+	const a = pick(labels.a, labels.whoA);
+	const b = pick(labels.b, labels.whoB);
+	const s = Math.min(a.size, b.size);
+	const at = (t: { text: string; size: number }) => (t.size === s ? t.text : fitText(t.text, maxW - s * 2.2, s, true));
+	return { a: at(a), b: at(b), size: s };
+}
+
+/** A rounded chip around a person's label (from chipTexts), centred on cx with its top at y. Returns its markup. */
+function chip(cx: number, y: number, h: number, label: string, glyph: string, fill: string, size: number, fonts: ReturnType<typeof fontStacks>, c: (k: string) => string): string {
+	const fit = { text: label, size };
 	const w = Math.round(textWidth(fit.text, fit.size, true) + fit.size * 2.2);
 	return (
 		`<rect x="${Math.round(cx - w / 2)}" y="${y}" width="${w}" height="${h}" rx="${h / 2}" fill="${fill}"/>` +
@@ -264,8 +279,9 @@ function pairSections(p: PairSheet) {
 
 		// The people and their Big Three, compact: the tables carry the detail.
 		const chipY = wheelTop + wheel + 20;
-		parts.push(chip(xA + wheel / 2, chipY, 36, labels.a, SIGN_GLYPHS[sunSign(a)], PAIR_CHIP_A, 22, wheel, fonts, c));
-		parts.push(chip(xB + wheel / 2, chipY, 36, labels.b, SIGN_GLYPHS[sunSign(b)], PAIR_CHIP_B, 22, wheel, fonts, c));
+		const t = chipTexts(labels, m, wheel, 22);
+		parts.push(chip(xA + wheel / 2, chipY, 36, t.a, SIGN_GLYPHS[sunSign(a)], PAIR_CHIP_A, t.size, fonts, c));
+		parts.push(chip(xB + wheel / 2, chipY, 36, t.b, SIGN_GLYPHS[sunSign(b)], PAIR_CHIP_B, t.size, fonts, c));
 
 		const grid = bigThreeGrid(a, b, labels, { x: pad, top: chipY + 36 + 28, width: W - pad * 2, labelW: 200, rowH: 56, size: 26, chipSize: 22 }, fonts, c, m);
 		parts.push(grid.markup);
@@ -403,8 +419,9 @@ export function buildPairInstagramSvg(
 	parts.push(placeWheel(wheelA, colors, xA, wheelTop, wheel));
 	parts.push(placeWheel(wheelB, colors, xB, wheelTop, wheel));
 	const chipY = wheelTop + wheel + 24;
-	parts.push(chip(xA + wheel / 2, chipY, 52, labels.a, SIGN_GLYPHS[sunSign(a)], PAIR_CHIP_A, 30, wheel, fonts, c));
-	parts.push(chip(xB + wheel / 2, chipY, 52, labels.b, SIGN_GLYPHS[sunSign(b)], PAIR_CHIP_B, 30, wheel, fonts, c));
+	const t = chipTexts(labels, m, wheel, 30);
+	parts.push(chip(xA + wheel / 2, chipY, 52, t.a, SIGN_GLYPHS[sunSign(a)], PAIR_CHIP_A, t.size, fonts, c));
+	parts.push(chip(xB + wheel / 2, chipY, 52, t.b, SIGN_GLYPHS[sunSign(b)], PAIR_CHIP_B, t.size, fonts, c));
 
 	const grid = bigThreeGrid(a, b, labels, { x: 40, top: chipY + 52 + 60, width: W - 80, labelW: 190, rowH: 150, size: 44, chipSize: 30 }, fonts, c, m);
 	parts.push(grid.markup);

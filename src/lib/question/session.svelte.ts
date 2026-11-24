@@ -49,10 +49,13 @@ export class QuestionSession {
 		this.times = readTimes(this.storage(), this.now());
 	}
 
-	/** The chart questions are about, the language of the answers, and whether it is a saved person's chart. */
+	/**
+	 * The chart questions are about, the language of the answers, and whether it is a saved person's chart. Another
+	 * chart or language starts afresh; saving the chart, or marking it as one's own, keeps the answers already written
+	 * (as the readings are kept) and only changes how the next question is asked.
+	 */
 	setSource(chart: Chart | null, locale: Locale, other: boolean): void {
-		if (chart === this.chart && locale === this.locale && other === this.other) return;
-		this.reset();
+		if (chart !== this.chart || locale !== this.locale) this.reset();
 		this.chart = chart;
 		this.locale = locale;
 		this.other = other;

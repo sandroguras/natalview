@@ -18,6 +18,7 @@
 	import { useSky } from '$lib/transits/context';
 	import { people } from '$lib/people/store.svelte';
 	import { QuestionSession } from '$lib/question/session.svelte';
+	import { QUESTIONS_KEY } from '$lib/question/limit';
 	import BotLink from './BotLink.svelte';
 	import QuestionView from './QuestionView.svelte';
 
@@ -59,6 +60,14 @@
 	/** The questions asked about this chart; another chart, language or person starts afresh. */
 	const questions = new QuestionSession();
 	$effect(() => questions.setSource(chart, i18n.locale, !!who));
+	// A question answered in another tab counts here too.
+	$effect(() => {
+		const sync = (e: StorageEvent) => {
+			if (e.key === null || e.key === QUESTIONS_KEY) questions.refresh();
+		};
+		addEventListener('storage', sync);
+		return () => removeEventListener('storage', sync);
+	});
 	let questionView = $state<ReturnType<typeof QuestionView>>();
 
 	/** "10 March 1990, 09:15 · Kyiv, Ukraine" for the shared-chart caption. */
