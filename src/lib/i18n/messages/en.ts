@@ -36,7 +36,6 @@ const en = {
 		vedicFull: 'Vedic chart (Jyotish)'
 	},
 	header: {
-		tagline: 'Free. No signup. Open source.',
 		themeToggle: 'Switch between light and dark mode',
 		light: 'Light',
 		dark: 'Dark',
@@ -184,6 +183,10 @@ const en = {
 		/** In the empty field: on your own chart, and on a saved person's. */
 		placeholder: 'For example: Why do I find it hard to slow down?',
 		placeholderOther: 'For example: What helps them feel at ease?',
+		/** Tappable examples under the field, which they fill: on your own chart, and on a saved person's. */
+		examplesLabel: 'Or pick one:',
+		examples: ['What kind of work suits me?', 'What do I need in love?', 'How do I recharge best?'],
+		examplesOther: ['What kind of work suits them?', 'What do they need in love?', 'How do they recharge best?'],
 		ask: 'Ask',
 		privacy: 'Your question and the chart (planet positions, never a name) are sent to Anthropic’s Claude to write the answer. They aren’t used for training, and we keep neither. Leave out anything you wouldn’t want to send.',
 		notice: 'We don’t keep answers. Copy one before you leave if you want it.',

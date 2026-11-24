@@ -39,7 +39,7 @@ Live at https://natalview.com, in 13 languages.
 - Limited to a few readings per visitor in a short time, so the free tier stays free.
 
 **Ask your chart**
-- "Ask your chart a question" on the result panel opens a field for one question in the visitor's own words (up to 300 characters). The answer is written on the page from the chart, as one section with the placements it rests on and a short "In short" line, in the page's language. On a saved person's chart the question is about them, by name, as their readings are.
+- "Ask your chart a question" on the result panel opens a field for one question in the visitor's own words (up to 300 characters), with three example questions under it that fill the field when tapped (counted as `question_example`). The answer is written on the page from the chart, as one section with the placements it rests on and a short "In short" line, in the page's language. On a saved person's chart the question is about them, by name, as their readings are.
 - 3 free questions in 24 hours, each coming back 24 hours after its answer, as in the Telegram bot. Only a written answer counts. The count lives in this browser as the answers' times (`src/lib/question/limit.ts`), never the questions; the firewall's limit on the reading endpoint is what holds against abuse, and questions share it with readings.
 - When they are used up, the view points to the Telegram bot, where 3 more are free and further ones cost Stars.
 - The question is the one free text the endpoint takes (`mode: 'question'` in `src/lib/server/reading/validate.ts`); its prompt is `questionPrompt.ts`.

@@ -27,7 +27,6 @@ const zh: Messages = {
 		vedicFull: '吠陀星盘（印度占星）'
 	},
 	header: {
-		tagline: '免费。无需注册。开源。',
 		themeToggle: '切换浅色或深色模式',
 		light: '浅色',
 		dark: '深色',
@@ -170,6 +169,9 @@ const zh: Messages = {
 		label: '你的问题',
 		placeholder: '例如：为什么我很难放慢节奏？',
 		placeholderOther: '例如：什么能让这个人感到安心？',
+		examplesLabel: '或者选一个：',
+		examples: ['什么样的工作适合我？', '在感情里我需要什么？', '我怎样才能最好地恢复精力？'],
+		examplesOther: ['什么样的工作适合这个人？', '在感情里这个人需要什么？', '这个人怎样才能最好地恢复精力？'],
 		ask: '提问',
 		privacy: '你的问题和星盘（行星位置，绝不包括名字）会发送给 Anthropic 的 Claude，用来撰写回答。这些数据不会用于训练，我们也不会保存。请不要写下你不想发送的内容。',
 		notice: '我们不会保存回答。如果想留着，请先复制。',

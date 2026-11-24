@@ -60,7 +60,6 @@ const fr: Messages = {
 		vedicFull: 'Thème védique (Jyotish)'
 	},
 	header: {
-		tagline: 'Gratuit. Sans inscription. Logiciel libre.',
 		themeToggle: 'Basculer entre mode clair et mode sombre',
 		light: 'Clair',
 		dark: 'Sombre',
@@ -203,6 +202,9 @@ const fr: Messages = {
 		label: 'Votre question',
 		placeholder: 'Par exemple : pourquoi ai-je du mal à ralentir ?',
 		placeholderOther: 'Par exemple : qu’est-ce qui aide cette personne à se sentir en paix ?',
+		examplesLabel: 'Ou choisissez :',
+		examples: ['Quel travail me convient ?', 'De quoi ai-je besoin en amour ?', 'Comment recharger au mieux mes batteries ?'],
+		examplesOther: ['Quel travail convient à cette personne ?', 'De quoi cette personne a-t-elle besoin en amour ?', 'Comment cette personne recharge-t-elle au mieux ses batteries ?'],
 		ask: 'Demander',
 		privacy: 'Votre question et le thème (les positions des planètes, jamais un nom) sont envoyés à Claude d’Anthropic pour écrire la réponse. Ils ne servent pas à l’entraînement, et nous ne gardons ni l’un ni l’autre. N’y mettez rien que vous ne voudriez pas envoyer.',
 		notice: 'Nous ne gardons pas les réponses. Copiez-en une si vous voulez la garder.',

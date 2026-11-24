@@ -147,7 +147,7 @@
 	.blurb { color: var(--dim); margin: 0 0 0.875rem; font-size: 0.875rem; }
 	.note { color: var(--metal); font-size: 0.75rem; margin: 0 0 0.625rem; }
 	.actions { margin-top: 1.25rem; }
-	.own { width: 100%; margin-top: 1.25rem; padding: 0.75rem; background: transparent; border: 1px solid var(--line); color: var(--ink); }
+	.own { width: 100%; margin-top: 0.75rem; padding: 0.75rem; background: transparent; border: 1px solid var(--line); color: var(--ink); }
 	.own:hover { border-color: var(--metal); }
 	.ways { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.25rem 1.25rem; margin-top: 1.25rem; }
 	.link { background: none; border: 0; padding: 0.25rem 0.25rem; color: var(--dim); font: 400 0.75rem var(--sans); text-decoration: underline; text-underline-offset: 0.1875rem; }

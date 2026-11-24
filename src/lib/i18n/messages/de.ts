@@ -44,7 +44,6 @@ const de: Messages = {
 		vedicFull: 'Vedisches Horoskop (Jyotish)'
 	},
 	header: {
-		tagline: 'Kostenlos. Ohne Anmeldung. Open Source.',
 		themeToggle: 'Zwischen hellem und dunklem Modus wechseln',
 		light: 'Hell',
 		dark: 'Dunkel',
@@ -187,6 +186,9 @@ const de: Messages = {
 		label: 'Deine Frage',
 		placeholder: 'Zum Beispiel: Warum fällt es mir schwer, einen Gang zurückzuschalten?',
 		placeholderOther: 'Zum Beispiel: Was hilft dieser Person, zur Ruhe zu kommen?',
+		examplesLabel: 'Oder wähle:',
+		examples: ['Welche Arbeit passt zu mir?', 'Was brauche ich in der Liebe?', 'Wie tanke ich am besten auf?'],
+		examplesOther: ['Welche Arbeit passt zu dieser Person?', 'Was braucht diese Person in der Liebe?', 'Wie tankt diese Person am besten auf?'],
 		ask: 'Fragen',
 		privacy: 'Für die Antwort werden deine Frage und das Horoskop (die Planetenstände, nie ein Name) an Claude von Anthropic geschickt. Sie werden nicht zum Training verwendet, und wir speichern beides nicht. Schreib nichts hinein, was du nicht verschicken willst.',
 		notice: 'Wir speichern keine Antworten. Kopiere eine Antwort, wenn du sie behalten willst.',

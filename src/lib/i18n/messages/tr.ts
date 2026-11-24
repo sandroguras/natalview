@@ -30,7 +30,6 @@ const tr: Messages = {
 		vedicFull: 'Vedik harita (Jyotish)'
 	},
 	header: {
-		tagline: 'Ücretsiz. Üyelik yok. Açık kaynak.',
 		themeToggle: 'Açık ya da koyu moda geç',
 		light: 'Açık',
 		dark: 'Koyu',
@@ -173,6 +172,9 @@ const tr: Messages = {
 		label: 'Sorun',
 		placeholder: 'Örneğin: Yavaşlamak bana neden zor geliyor?',
 		placeholderOther: 'Örneğin: Bu kişinin huzur bulmasına ne yardımcı olur?',
+		examplesLabel: 'Ya da birini seç:',
+		examples: ['Bana nasıl bir iş uyar?', 'Aşkta neye ihtiyacım var?', 'En iyi nasıl enerji toplarım?'],
+		examplesOther: ['Bu kişiye nasıl bir iş uyar?', 'Bu kişinin aşkta neye ihtiyacı var?', 'Bu kişi en iyi nasıl enerji toplar?'],
 		ask: 'Sor',
 		privacy: 'Cevabı yazabilmesi için sorun ve harita (yalnızca gezegen konumları, asla bir ad değil) Anthropic’in Claude modeline gönderilir. Eğitim için kullanılmaz; ikisini de saklamayız. Göndermek istemediğin hiçbir şeyi yazma.',
 		notice: 'Cevapları saklamıyoruz. Saklamak istediğin cevabı kopyala.',

@@ -46,7 +46,6 @@ const it: Messages = {
 		vedicFull: 'Tema vedico (Jyotish)'
 	},
 	header: {
-		tagline: 'Gratis. Senza registrazione. Open source.',
 		themeToggle: 'Passa alla modalità chiara o scura',
 		light: 'Chiaro',
 		dark: 'Scuro',
@@ -189,6 +188,9 @@ const it: Messages = {
 		label: 'La tua domanda',
 		placeholder: 'Per esempio: perché faccio fatica a rallentare?',
 		placeholderOther: 'Per esempio: che cosa aiuta questa persona a sentirsi in pace?',
+		examplesLabel: 'Oppure scegli:',
+		examples: ['Che lavoro fa per me?', 'Di cosa ho bisogno in amore?', 'Come ricarico meglio le energie?'],
+		examplesOther: ['Che lavoro fa per questa persona?', 'Di cosa ha bisogno questa persona in amore?', 'Come ricarica meglio le energie questa persona?'],
 		ask: 'Chiedi',
 		privacy: 'La tua domanda e il tema (le posizioni dei pianeti, mai un nome) vengono inviati a Claude di Anthropic per scrivere la risposta. Non vengono usati per l’addestramento e non conserviamo nessuno dei due. Non scrivere nulla che non vorresti inviare.',
 		notice: 'Non conserviamo le risposte. Copiane una se vuoi tenerla.',
