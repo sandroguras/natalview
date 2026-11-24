@@ -1,7 +1,7 @@
 import type { Messages } from '../index';
 
 /** Key paths that are rightly identical to English in this language (e.g. a planet name). */
-export const sameAsEnglish: string[] = ['pair.numbered', 'pair.orb', 'reading.orb', 'bodies.mars', 'bodies.saturn', 'bodies.lilith', 'bodies.chiron', 'bodies.vertex', 'share.incognito', 'vedic.d9', 'vedic.table.pada'];
+export const sameAsEnglish: string[] = ['pair.numbered', 'pair.orb', 'reading.orb', 'bodies.mars', 'bodies.saturn', 'bodies.lilith', 'bodies.chiron', 'bodies.vertex', 'share.incognito', 'vedic.d9', 'vedic.table.pada', 'astro.line', 'astro.kindShort.asc', 'astro.kindShort.dsc', 'astro.kindShort.mc', 'astro.kindShort.ic'];
 
 const plural = new Intl.PluralRules('pl');
 const POINTS: Record<string, string> = { one: 'punkt', few: 'punkty', many: 'punktów', other: 'punktu' };
@@ -526,6 +526,49 @@ const pl: Messages = {
 		readingOn: (date: string) => `dla twojego nieba ${date}`,
 		viewTitle: (date: string) => `Twoje niebo · ${date}`
 	},
+	/** The astrocartography page: the birth chart's planets as lines on a world map. */
+	astro: {
+		head: {
+			title: 'Astrokartografia za darmo: gdzie twoje planety są najsilniejsze | NatalView',
+			description: 'Twoja mapa astrokartograficzna za darmo i bez rejestracji: gdzie każda planeta twojego horoskopu urodzeniowego wschodziła, zachodziła lub stała w zenicie i które linie przebiegają blisko dowolnego miasta.'
+		},
+		titleBefore: 'Twoje planety,',
+		titleAccent: 'na mapie świata.',
+		lede: 'Gdzie w minucie twoich narodzin każda planeta wschodziła, zachodziła, stała w zenicie lub w nadirze i co astrologowie odczytują w miejscach blisko tych linii.',
+		timeNote: 'Mapa wymaga godziny urodzenia: każde 4 minuty błędu przesuwają linie o około 100 km.',
+		needTime: 'Mapa wymaga godziny urodzenia. Ziemia obraca się o jeden stopień co cztery minuty, więc bez niej linie mogłyby przebiegać gdziekolwiek. Dodaj godzinę, nawet przybliżoną, albo zobacz swój horoskop bez niej.',
+		seeChart: 'Zobacz mój horoskop bez godziny',
+		kinds: { asc: 'wschodzi', dsc: 'zachodzi', mc: 'w zenicie', ic: 'w nadirze' },
+		kindShort: { asc: 'AS', dsc: 'DS', mc: 'MC', ic: 'IC' },
+		/** „Wenus wschodzi”, „Saturn w nadirze”. */
+		line: (planet: string, kind: string) => `${planet} ${kind}`,
+		map: {
+			label: 'Mapa świata z liniami twoich planet',
+			zoomIn: 'Przybliż',
+			zoomOut: 'Oddal',
+			reset: 'Cały świat',
+			filter: 'Planety na mapie',
+			all: 'Wszystkie',
+			hint: 'Dotknij linii, aby przeczytać, co oznacza.',
+			close: 'Zamknij'
+		},
+		city: {
+			label: 'Sprawdź miasto',
+			placeholder: 'Miasto, np. Lizbona lub Tokio',
+			birth: 'Twoje miejsce urodzenia',
+			near: 'Linie w pobliżu',
+			none: 'Brak linii w promieniu 700 km stąd.',
+			distance: (km: string, side: 'east' | 'west') => `${km} km na ${side === 'east' ? 'wschód' : 'zachód'}`,
+			strong: 'działa tu silnie',
+			felt: 'wciąż tu działa',
+			/** "X to Waga": the sign names stay in the nominative. */
+			angles: (rising: string, mc: string) => `Tutaj twój ascendent to ${rising}, a Medium Coeli to ${mc}.`
+		},
+		copyLink: 'Kopiuj link do tej mapy',
+		copied: 'Link skopiowany',
+		listTitle: 'Wszystkie twoje linie',
+		reflect: 'Do autorefleksji: linie opisują tendencje, które astrologowie dostrzegają w różnych miejscach. To nie rada, by się przeprowadzać czy podróżować.'
+	},
 	/** "Questions people ask" at the bottom of each chart page, also given to search engines as FAQ markup. */
 	faq: {
 		title: 'Częste pytania',
@@ -569,6 +612,18 @@ const pl: Messages = {
 					{ value: '1°', label: 'więcej co 72 lata' },
 					{ value: '~80%', label: 'znaków Słońca cofa się o jeden' }
 				]
+			},
+			astro: {
+				title: 'Jak powstają *linie*',
+				body: [
+					'W minucie twoich narodzin każda planeta gdzieś na Ziemi **wschodziła**, gdzie indziej **zachodziła**, wzdłuż jednego południka stała **w zenicie**, a wzdłuż przeciwnego **w nadirze**, dokładnie pod stopami. Po połączeniu tych miejsc powstają cztery linie dla każdej planety.',
+					'Astrologowie uważają, że miejsce **blisko linii** wysuwa na pierwszy plan tematy tej planety. Ziemia obraca się o jeden stopień co cztery minuty, więc to **godzina urodzenia** decyduje, gdzie przebiegną linie.'
+				],
+				facts: [
+					{ value: '40', label: 'linii: po cztery dla każdej z dziesięciu planet' },
+					{ value: '~100 km', label: 'przesuwa się linia przy 4 minutach błędu' },
+					{ value: '0', label: 'serwisów mapowych widzi, co oglądasz' }
+				]
 			}
 		},
 		natal: [
@@ -591,6 +646,13 @@ const pl: Messages = {
 			{ q: 'Czy coś jest zapisywane?', a: 'Nie. Horoskop jest obliczany w twojej przeglądarce, a dane urodzenia nigdy jej nie opuszczają. Do odczytu wysyłany jest tylko obliczony horoskop i nic nie zostaje zapisane.' },
 			{ q: 'Jaka ajanamsa i jakie domy są tu używane?', a: 'Ajanamsa Lahiri, najczęściej używana w Indiach, i domy całych znaków, jak w klasycznym Jyotish.' },
 			{ q: 'Czym są okresy (dasze)?', a: 'System dasz Vimshottari dzieli życie na okresy, a każdym rządzi jedna planeta. Strona pokazuje twój obecny okres, jego podokres i to, kiedy ten podokres się kończy.' }
+		],
+		astro: [
+			{ q: 'Czym jest astrokartografia?', a: 'To twój horoskop urodzeniowy przeniesiony na mapę świata: linie, wzdłuż których każda planeta wschodziła, zachodziła, stała w zenicie lub w nadirze w minucie twoich narodzin. Astrologowie korzystają z niej, gdy zastanawiają się, gdzie mieszkać, pracować albo podróżować.' },
+			{ q: 'Czy potrzebuję dokładnej godziny urodzenia?', a: 'Tak. Ziemia obraca się o jeden stopień co cztery minuty, więc 4 minuty błędu przesuwają każdą linię o około 100 km na równiku. Bez godziny nie ma mapy.' },
+			{ q: 'Jak blisko linii trzeba być?', a: 'W promieniu około 300 km linię zwykle uznaje się za silną, a do około 700 km za wciąż odczuwalną. Dalej nie pojawia się już na liście dla miasta.' },
+			{ q: 'Czy warto się przeprowadzić z powodu linii?', a: 'Nie. Linie opisują tendencje, które astrologowie dostrzegają w różnych miejscach, i służą autorefleksji. O przeprowadzce decyduje dużo więcej niż mapa.' },
+			{ q: 'Czy coś jest gdzieś wysyłane?', a: 'Nie. Mapa jest rysowana w twojej przeglądarce na podstawie konturów, które przychodzą razem ze stroną. Dane urodzenia i sprawdzane miasta nigdy nie opuszczają przeglądarki.' }
 		]
 	}
 };
