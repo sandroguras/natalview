@@ -32,6 +32,7 @@ export const ANALYTICS_EVENTS = [
 	'person_save',
 	'person_open',
 	'question_open',
+	'question_example',
 	'question_ask',
 	'question_done',
 	'question_fail',

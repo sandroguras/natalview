@@ -41,7 +41,6 @@ const ro: Messages = {
 		vedicFull: 'Hartă vedică (Jyotish)'
 	},
 	header: {
-		tagline: 'Gratuit. Fără cont. Cod deschis.',
 		themeToggle: 'Comută între modul luminos și cel întunecat',
 		light: 'Luminos',
 		dark: 'Întunecat',
@@ -184,6 +183,9 @@ const ro: Messages = {
 		label: 'Întrebarea ta',
 		placeholder: 'De exemplu: de ce îmi vine greu să încetinesc?',
 		placeholderOther: 'De exemplu: ce o ajută pe această persoană să se liniștească?',
+		examplesLabel: 'Sau alege:',
+		examples: ['Ce fel de muncă mi se potrivește?', 'De ce am nevoie în dragoste?', 'Cum îmi refac cel mai bine forțele?'],
+		examplesOther: ['Ce fel de muncă i se potrivește acestei persoane?', 'De ce are nevoie această persoană în dragoste?', 'Cum își reface cel mai bine forțele această persoană?'],
 		ask: 'Întreabă',
 		privacy: 'Întrebarea ta și harta (pozițiile planetelor, niciodată un nume) sunt trimise către Claude de la Anthropic, care scrie răspunsul. Nu sunt folosite pentru antrenare, iar noi nu le păstrăm. Nu scrie nimic din ce n-ai vrea să trimiți.',
 		notice: 'Nu păstrăm răspunsurile. Copiază un răspuns dacă vrei să-l păstrezi.',
@@ -195,7 +197,9 @@ const ro: Messages = {
 	},
 	bot: {
 		title: 'Harta ta pe Telegram',
-		sub: 'Păstrează-o în botul nostru și pune-i întrebări'
+		sub: 'Păstrează-o în botul nostru și pune-i întrebări',
+		pairTitle: 'Compatibilitatea pe Telegram',
+		pairSub: 'O interpretare completă a compatibilității în botul nostru'
 	},
 	/** The on-site reading: the button, the reading view and its messages. */
 	reading: {

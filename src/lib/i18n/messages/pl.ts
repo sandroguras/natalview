@@ -41,7 +41,6 @@ const pl: Messages = {
 		vedicFull: 'Horoskop wedyjski (Jyotish)'
 	},
 	header: {
-		tagline: 'Za darmo. Bez rejestracji. Otwarty kod.',
 		themeToggle: 'Przełącz tryb jasny lub ciemny',
 		light: 'Jasny',
 		dark: 'Ciemny',
@@ -184,6 +183,9 @@ const pl: Messages = {
 		label: 'Twoje pytanie',
 		placeholder: 'Na przykład: dlaczego trudno mi zwolnić?',
 		placeholderOther: 'Na przykład: co pomaga tej osobie poczuć spokój?',
+		examplesLabel: 'Albo wybierz:',
+		examples: ['Jaka praca do mnie pasuje?', 'Czego potrzebuję w miłości?', 'Co pomaga mi odzyskać siły?'],
+		examplesOther: ['Jaka praca pasuje do tej osoby?', 'Czego ta osoba potrzebuje w miłości?', 'Co pomaga tej osobie odzyskać siły?'],
 		ask: 'Zapytaj',
 		privacy: 'Twoje pytanie i horoskop (położenia planet, nigdy imię) trafiają do modelu Claude firmy Anthropic, który pisze odpowiedź. Nie są używane do trenowania, a my ich nie przechowujemy. Nie wpisuj niczego, czego nie chcesz wysyłać.',
 		notice: 'Nie przechowujemy odpowiedzi. Skopiuj odpowiedź, jeśli chcesz ją zachować.',
@@ -195,7 +197,9 @@ const pl: Messages = {
 	},
 	bot: {
 		title: 'Twój horoskop na Telegramie',
-		sub: 'Zapisz go w naszym bocie i zadawaj pytania'
+		sub: 'Zapisz go w naszym bocie i zadawaj pytania',
+		pairTitle: 'Zgodność na Telegramie',
+		pairSub: 'Pełny odczyt zgodności w naszym bocie'
 	},
 	/** The on-site reading: the button, the reading view and its messages. */
 	reading: {

@@ -41,7 +41,6 @@ const es: Messages = {
 		vedicFull: 'Carta védica (Jyotish)'
 	},
 	header: {
-		tagline: 'Gratis. Sin registro. Código abierto.',
 		themeToggle: 'Cambiar entre modo claro y oscuro',
 		light: 'Claro',
 		dark: 'Oscuro',
@@ -184,6 +183,9 @@ const es: Messages = {
 		label: 'Tu pregunta',
 		placeholder: 'Por ejemplo: ¿por qué me cuesta bajar el ritmo?',
 		placeholderOther: 'Por ejemplo: ¿qué ayuda a esta persona a sentirse en paz?',
+		examplesLabel: 'O elige una:',
+		examples: ['¿Qué tipo de trabajo me va bien?', '¿Qué necesito en el amor?', '¿Cómo recargo mejor las energías?'],
+		examplesOther: ['¿Qué tipo de trabajo le va bien a esta persona?', '¿Qué necesita esta persona en el amor?', '¿Cómo recarga mejor las energías esta persona?'],
 		ask: 'Preguntar',
 		privacy: 'Tu pregunta y la carta (las posiciones de los planetas, nunca un nombre) se envían a Claude de Anthropic para escribir la respuesta. No se usan para entrenar, y no guardamos ninguna de las dos. No escribas nada que no quieras enviar.',
 		notice: 'No guardamos las respuestas. Copia una si quieres conservarla.',
@@ -195,7 +197,9 @@ const es: Messages = {
 	},
 	bot: {
 		title: 'Tu carta en Telegram',
-		sub: 'Guárdala en nuestro bot y hazle preguntas'
+		sub: 'Guárdala en nuestro bot y hazle preguntas',
+		pairTitle: 'Compatibilidad en Telegram',
+		pairSub: 'Una lectura completa de compatibilidad en nuestro bot'
 	},
 	/** The on-site reading: the button, the reading view and its messages. */
 	reading: {

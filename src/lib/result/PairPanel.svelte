@@ -8,10 +8,14 @@
 	import { pairSummary, type PairLabels, type PairTopic } from '$lib/content/pair';
 	import type { ExportMeta } from '$lib/export/aiText';
 	import type { ShareState } from '$lib/share/link';
+	import BotLink from './BotLink.svelte';
 	import PairActions from './PairActions.svelte';
 	import PairChip from './PairChip.svelte';
 
-	/** The panel in pair view: both Big Threes, the summary, the AI hand-off, Download and Share, and the ways out. */
+	/**
+	 * The panel in pair view: both Big Threes, the summary, the AI hand-off, Download and Share, the bot's
+	 * compatibility reading, and the ways out.
+	 */
 	let {
 		chartA, chartB, metaA, metaB, shareA, shareB, cross, labels, topic = $bindable(), shared = false,
 		onchange, onback, onnew, onexpand
@@ -89,6 +93,7 @@
 
 	<div class="actions">
 		<PairActions {chartA} {chartB} {metaA} {metaB} {shareA} {shareB} {cross} {labels} bind:topic place="top" {onexpand} />
+		<BotLink place="pair" />
 	</div>
 
 	{#if shared && onnew}
@@ -142,7 +147,7 @@
 	.blurb { color: var(--dim); margin: 0 0 0.875rem; font-size: 0.875rem; }
 	.note { color: var(--metal); font-size: 0.75rem; margin: 0 0 0.625rem; }
 	.actions { margin-top: 1.25rem; }
-	.own { width: 100%; margin-top: 1.25rem; padding: 0.75rem; background: transparent; border: 1px solid var(--line); color: var(--ink); }
+	.own { width: 100%; margin-top: 0.75rem; padding: 0.75rem; background: transparent; border: 1px solid var(--line); color: var(--ink); }
 	.own:hover { border-color: var(--metal); }
 	.ways { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.25rem 1.25rem; margin-top: 1.25rem; }
 	.link { background: none; border: 0; padding: 0.25rem 0.25rem; color: var(--dim); font: 400 0.75rem var(--sans); text-decoration: underline; text-underline-offset: 0.1875rem; }

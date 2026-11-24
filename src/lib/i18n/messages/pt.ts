@@ -44,7 +44,6 @@ const pt: Messages = {
 		vedicFull: 'Mapa védico (Jyotish)'
 	},
 	header: {
-		tagline: 'Grátis. Sem cadastro. Código aberto.',
 		themeToggle: 'Alternar entre modo claro e escuro',
 		light: 'Claro',
 		dark: 'Escuro',
@@ -187,6 +186,9 @@ const pt: Messages = {
 		label: 'Sua pergunta',
 		placeholder: 'Por exemplo: por que é difícil para mim desacelerar?',
 		placeholderOther: 'Por exemplo: o que ajuda essa pessoa a se sentir em paz?',
+		examplesLabel: 'Ou escolha uma:',
+		examples: ['Que tipo de trabalho combina comigo?', 'Do que eu preciso no amor?', 'Como eu recarrego melhor as energias?'],
+		examplesOther: ['Que tipo de trabalho combina com essa pessoa?', 'Do que essa pessoa precisa no amor?', 'Como essa pessoa recarrega melhor as energias?'],
 		ask: 'Perguntar',
 		privacy: 'Sua pergunta e o mapa (as posições dos planetas, nunca um nome) são enviados ao Claude, da Anthropic, para escrever a resposta. Eles não são usados para treinamento, e não guardamos nenhum dos dois. Não escreva nada que você não queira enviar.',
 		notice: 'Não guardamos as respostas. Copie uma se quiser guardá-la.',
@@ -198,7 +200,9 @@ const pt: Messages = {
 	},
 	bot: {
 		title: 'Seu mapa no Telegram',
-		sub: 'Guarde no nosso bot e faça perguntas'
+		sub: 'Guarde no nosso bot e faça perguntas',
+		pairTitle: 'Compatibilidade no Telegram',
+		pairSub: 'Uma leitura completa de compatibilidade no nosso bot'
 	},
 	/** The on-site reading: the button, the reading view and its messages. */
 	reading: {
