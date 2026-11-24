@@ -195,7 +195,9 @@ const pl: Messages = {
 	},
 	bot: {
 		title: 'Twój horoskop na Telegramie',
-		sub: 'Zapisz go w naszym bocie i zadawaj pytania'
+		sub: 'Zapisz go w naszym bocie i zadawaj pytania',
+		pairTitle: 'Zgodność na Telegramie',
+		pairSub: 'Pełny odczyt zgodności w naszym bocie'
 	},
 	/** The on-site reading: the button, the reading view and its messages. */
 	reading: {

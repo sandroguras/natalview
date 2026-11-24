@@ -181,7 +181,9 @@ const zh: Messages = {
 	},
 	bot: {
 		title: '在 Telegram 里查看你的星盘',
-		sub: '保存在我们的机器人里，随时提问'
+		sub: '保存在我们的机器人里，随时提问',
+		pairTitle: '在 Telegram 里看合盘',
+		pairSub: '在我们的机器人里获取完整的合盘解读'
 	},
 	/** The on-site reading: the button, the reading view and its messages. */
 	reading: {

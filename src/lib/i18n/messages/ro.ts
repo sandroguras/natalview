@@ -195,7 +195,9 @@ const ro: Messages = {
 	},
 	bot: {
 		title: 'Harta ta pe Telegram',
-		sub: 'Păstrează-o în botul nostru și pune-i întrebări'
+		sub: 'Păstrează-o în botul nostru și pune-i întrebări',
+		pairTitle: 'Compatibilitatea pe Telegram',
+		pairSub: 'O interpretare completă a compatibilității în botul nostru'
 	},
 	/** The on-site reading: the button, the reading view and its messages. */
 	reading: {

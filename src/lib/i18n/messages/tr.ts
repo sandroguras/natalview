@@ -184,7 +184,9 @@ const tr: Messages = {
 	},
 	bot: {
 		title: 'Haritan Telegram’da',
-		sub: 'Botumuza kaydet ve ona sorular sor'
+		sub: 'Botumuza kaydet ve ona sorular sor',
+		pairTitle: 'Uyum Telegram’da',
+		pairSub: 'Botumuzda ayrıntılı bir uyum yorumu'
 	},
 	/** The on-site reading: the button, the reading view and its messages. */
 	reading: {

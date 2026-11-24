@@ -200,7 +200,9 @@ const it: Messages = {
 	},
 	bot: {
 		title: 'Il tuo tema su Telegram',
-		sub: 'Salvalo nel nostro bot e fagli domande'
+		sub: 'Salvalo nel nostro bot e fagli domande',
+		pairTitle: 'Compatibilità su Telegram',
+		pairSub: 'Una lettura completa di compatibilità nel nostro bot'
 	},
 	/** The on-site reading: the button, the reading view and its messages. */
 	reading: {

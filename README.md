@@ -73,7 +73,7 @@ Every page names its other language versions (hreflang). `/sitemap.xml` lists ev
 
 **Support**
 - "Buy me a coffee" at the end of each reading, in the footer and in the Deep reading dialog: [buymeacoffee.com/sandroguras](https://buymeacoffee.com/sandroguras).
-- The Telegram bot (readings for Stars) on the result panel, where the free questions run out, and in the footer; each counted as `click_bot` with its place.
+- The Telegram bot (readings for Stars) on all three result panels, beside Download and Share: the chart's and the Vedic chart's ("Your chart in Telegram") and the pair's, which names the bot's compatibility reading. Also where the free questions run out, and in the footer. Each is counted as `click_bot` with its place: `result`, `vedic`, `pair`, `question`, `footer`.
 
 **Not yet**
 - The "Deep reading, year ahead" button ($3) only measures interest: nothing is charged.

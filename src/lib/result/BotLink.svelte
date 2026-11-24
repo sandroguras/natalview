@@ -4,11 +4,14 @@
 	import { BOT_URL } from '$lib/site';
 
 	/**
-	 * The chart bot on Telegram, where readings are sold for Stars. On the result panel a quiet row with a line under
-	 * its name; where the free questions run out, an outlined button with `label`. Counted as click_bot by `place`.
+	 * The chart bot on Telegram, where readings are sold for Stars. On the result panels (the chart, the pair, the
+	 * Vedic chart) a quiet row with a line under its name, the pair's about the bot's compatibility reading; where the
+	 * free questions run out, an outlined button with `label`. Counted as click_bot by `place`.
 	 */
-	let { place, label }: { place: 'result' | 'question'; label?: string } = $props();
+	let { place, label }: { place: 'result' | 'pair' | 'vedic' | 'question'; label?: string } = $props();
 	const m = $derived(i18n.m);
+	const title = $derived(place === 'pair' ? m.bot.pairTitle : m.bot.title);
+	const sub = $derived(place === 'pair' ? m.bot.pairSub : m.bot.sub);
 </script>
 
 <a class="bot" class:button={!!label} href={BOT_URL} target="_blank" rel="noopener" onclick={() => track('click_bot', { place })}>
@@ -16,7 +19,7 @@
 	{#if label}
 		<span>{label}</span>
 	{:else}
-		<span class="t"><strong>{m.bot.title}</strong><small>{m.bot.sub}</small></span>
+		<span class="t"><strong>{title}</strong><small>{sub}</small></span>
 		<span class="go" aria-hidden="true">→</span>
 	{/if}
 </a>

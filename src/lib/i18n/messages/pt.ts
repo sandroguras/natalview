@@ -198,7 +198,9 @@ const pt: Messages = {
 	},
 	bot: {
 		title: 'Seu mapa no Telegram',
-		sub: 'Guarde no nosso bot e faça perguntas'
+		sub: 'Guarde no nosso bot e faça perguntas',
+		pairTitle: 'Compatibilidade no Telegram',
+		pairSub: 'Uma leitura completa de compatibilidade no nosso bot'
 	},
 	/** The on-site reading: the button, the reading view and its messages. */
 	reading: {

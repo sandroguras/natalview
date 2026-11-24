@@ -8,10 +8,14 @@
 	import { pairSummary, type PairLabels, type PairTopic } from '$lib/content/pair';
 	import type { ExportMeta } from '$lib/export/aiText';
 	import type { ShareState } from '$lib/share/link';
+	import BotLink from './BotLink.svelte';
 	import PairActions from './PairActions.svelte';
 	import PairChip from './PairChip.svelte';
 
-	/** The panel in pair view: both Big Threes, the summary, the AI hand-off, Download and Share, and the ways out. */
+	/**
+	 * The panel in pair view: both Big Threes, the summary, the AI hand-off, Download and Share, the bot's
+	 * compatibility reading, and the ways out.
+	 */
 	let {
 		chartA, chartB, metaA, metaB, shareA, shareB, cross, labels, topic = $bindable(), shared = false,
 		onchange, onback, onnew, onexpand
@@ -89,6 +93,7 @@
 
 	<div class="actions">
 		<PairActions {chartA} {chartB} {metaA} {metaB} {shareA} {shareB} {cross} {labels} bind:topic place="top" {onexpand} />
+		<BotLink place="pair" />
 	</div>
 
 	{#if shared && onnew}

@@ -198,7 +198,9 @@ const ru: Messages = {
 	},
 	bot: {
 		title: 'Твоя карта в Telegram',
-		sub: 'Сохрани её в нашем боте и задавай вопросы'
+		sub: 'Сохрани её в нашем боте и задавай вопросы',
+		pairTitle: 'Совместимость в Telegram',
+		pairSub: 'Полный разбор совместимости в нашем боте'
 	},
 	/** The on-site reading: the button, the reading view and its messages. */
 	reading: {

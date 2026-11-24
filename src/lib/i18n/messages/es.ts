@@ -195,7 +195,9 @@ const es: Messages = {
 	},
 	bot: {
 		title: 'Tu carta en Telegram',
-		sub: 'Guárdala en nuestro bot y hazle preguntas'
+		sub: 'Guárdala en nuestro bot y hazle preguntas',
+		pairTitle: 'Compatibilidad en Telegram',
+		pairSub: 'Una lectura completa de compatibilidad en nuestro bot'
 	},
 	/** The on-site reading: the button, the reading view and its messages. */
 	reading: {

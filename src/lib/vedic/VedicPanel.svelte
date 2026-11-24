@@ -5,6 +5,7 @@
 	import { i18n } from '$lib/i18n/locale.svelte';
 	import { LOCALE_INFO } from '$lib/i18n/locales';
 	import type { ReadingTopic } from '$lib/reading/types';
+	import BotLink from '$lib/result/BotLink.svelte';
 	import DeepReadingModal from '$lib/result/DeepReadingModal.svelte';
 	import type { ShareState } from '$lib/share/link';
 	import { dateEcho } from '$lib/time/dates';
@@ -19,8 +20,8 @@
 	/**
 	 * The Vedic result beside the chart, in the Western result panel's order: who it is for when it came from a link,
 	 * the big three, a short summary and the period now, what an unknown birth time leaves out, the reading with
-	 * Download and Share, the deep reading, and the ways on (cast your own, edit the details). The switch over it
-	 * (on the page) leads to the same birth as a Western chart.
+	 * Download and Share, the deep reading, the Telegram bot, and the ways on (cast your own, edit the details). The
+	 * switch over it (on the page) leads to the same birth as a Western chart.
 	 */
 	let {
 		chart, texts, meta, share, style, shared, nowJd, still = false, topic = $bindable(), onedit, onnew, onsettle
@@ -81,6 +82,7 @@
 	<button class="deep" onclick={() => { deepOpen = true; track('click_deep_reading', { mode: 'vedic' }); }}>
 		<span>{m.buttons.deep}</span><em>$3</em>
 	</button>
+	<BotLink place="vedic" />
 	{#if shared}<button class="own" onclick={onnew}>{m.buttons.makeOwn}</button>{/if}
 	<button class="edit" onclick={onedit}>{m.buttons.editDetails}</button>
 </div>
@@ -123,7 +125,7 @@
 	/* "Deep reading $3", as on the Western panel. */
 	.deep { width: 100%; margin-top: 1.25rem; padding: 0.75rem; background: transparent; border: 1px solid var(--metal); color: var(--metal); display: flex; justify-content: space-between; align-items: center; gap: 0.625rem; text-align: left; }
 	.deep em { font: 500 0.8125rem var(--mono); font-style: normal; }
-	.own { width: 100%; margin-top: 0.5rem; padding: 0.75rem; background: transparent; border: 1px solid var(--line); color: var(--ink); }
+	.own { width: 100%; margin-top: 0.75rem; padding: 0.75rem; background: transparent; border: 1px solid var(--line); color: var(--ink); }
 	.own:hover { border-color: var(--metal); }
 	.edit { display: block; margin: 1.25rem auto 0; background: none; border: 0; color: var(--dim); font: 400 0.75rem var(--sans); text-decoration: underline; text-underline-offset: 0.1875rem; }
 	.edit:hover { color: var(--metal); transform: none; }

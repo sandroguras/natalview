@@ -181,7 +181,9 @@ const ja: Messages = {
 	},
 	bot: {
 		title: 'Telegram でホロスコープを',
-		sub: 'ボットに保存して、質問できます'
+		sub: 'ボットに保存して、質問できます',
+		pairTitle: 'Telegram で相性を',
+		pairSub: 'ボットで詳しい相性リーディングを受け取れます'
 	},
 	/** The on-site reading: the button, the reading view and its messages. */
 	reading: {

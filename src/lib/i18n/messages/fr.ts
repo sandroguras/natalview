@@ -214,7 +214,9 @@ const fr: Messages = {
 	},
 	bot: {
 		title: 'Votre thème dans Telegram',
-		sub: 'Gardez-le dans notre bot et posez-lui vos questions'
+		sub: 'Gardez-le dans notre bot et posez-lui vos questions',
+		pairTitle: 'Compatibilité dans Telegram',
+		pairSub: 'Une lecture complète de compatibilité dans notre bot'
 	},
 	/** The on-site reading: the button, the reading view and its messages. */
 	reading: {

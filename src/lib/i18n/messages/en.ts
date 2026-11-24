@@ -198,7 +198,10 @@ const en = {
 	/** The chart bot on Telegram, offered on the result panel. */
 	bot: {
 		title: 'Your chart in Telegram',
-		sub: 'Keep it in our bot and ask it questions'
+		sub: 'Keep it in our bot and ask it questions',
+		/** On the pair panel: the bot's compatibility reading. */
+		pairTitle: 'Compatibility in Telegram',
+		pairSub: 'A full compatibility reading in our bot'
 	},
 	/** The on-site reading: the button, the reading view and its messages. */
 	reading: {

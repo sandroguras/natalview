@@ -198,7 +198,9 @@ const de: Messages = {
 	},
 	bot: {
 		title: 'Dein Horoskop in Telegram',
-		sub: 'Speichere es in unserem Bot und stell ihm Fragen'
+		sub: 'Speichere es in unserem Bot und stell ihm Fragen',
+		pairTitle: 'Kompatibilität in Telegram',
+		pairSub: 'Eine ausführliche Kompatibilitätsdeutung in unserem Bot'
 	},
 	/** The on-site reading: the button, the reading view and its messages. */
 	reading: {

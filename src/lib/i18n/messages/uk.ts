@@ -209,7 +209,9 @@ const uk: Messages = {
 	},
 	bot: {
 		title: 'Твоя карта в Telegram',
-		sub: 'Збережи її в нашому боті й став запитання'
+		sub: 'Збережи її в нашому боті й став запитання',
+		pairTitle: 'Сумісність у Telegram',
+		pairSub: 'Повний розбір сумісності в нашому боті'
 	},
 	/** The on-site reading: the button, the reading view and its messages. */
 	reading: {
