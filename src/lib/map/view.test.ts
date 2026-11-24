@@ -60,7 +60,7 @@ describe('the city check', () => {
 		for (const n of near) {
 			expect(n.km).toBeLessThanOrEqual(NEAR_KM);
 			expect(n.km % 10).toBe(0);
-			expect(n.strong).toBe(n.km < STRONG_KM + 5);
+			expect(n.strong).toBe(n.km < STRONG_KM);
 		}
 		// At this invented moment the Sun is overhead just west of Lisbon.
 		expect(near[0].line.planet).toBe('sun');

@@ -7,7 +7,7 @@
 	import { DEFAULT_SETTINGS, type Zodiac } from '$lib/astro/types';
 	import BirthForm from '$lib/form/BirthForm.svelte';
 	import { castForm } from '$lib/form/castForm';
-	import { saveDraft, takeDraft } from '$lib/form/draft';
+	import { saveDraft, takeDraft, takeOwnLink } from '$lib/form/draft';
 	import PlaceSearch from '$lib/form/PlaceSearch.svelte';
 	import type { BirthFormValue, Place } from '$lib/form/types';
 	import { i18n } from '$lib/i18n/locale.svelte';
@@ -17,6 +17,7 @@
 	import { mapFragment, mapUrl, readMapHash } from '$lib/map/mapLink';
 	import WorldMap from '$lib/map/WorldMap.svelte';
 	import { resolveSharedPlace } from '$lib/places/sharedPlace';
+	import { onScreen } from '$lib/share/current.svelte';
 	import type { ShareState } from '$lib/share/link';
 	import { copyText } from '$lib/ui/clipboard';
 	import { clearChartLink } from '$lib/ui/chartLink';
@@ -82,6 +83,8 @@
 	async function openShared() {
 		const link = readMapHash(location.hash);
 		if (!link) return;
+		// The visitor's own map, carried over a language switch: shown as theirs (with the birth place), not as shared.
+		const own = takeOwnLink();
 		const id = ++seq;
 		const place = await resolveSharedPlace(link.place, i18n.locale);
 		if (id !== seq) return;
@@ -90,8 +93,8 @@
 			return;
 		}
 		form = { date: link.date, time: link.time, place, offsetOverrideMinutes: link.offsetMinutes, settings: { ...DEFAULT_SETTINGS } };
-		track('open_shared', { mode: 'map' });
-		await cast(true);
+		if (!own) track('open_shared', { mode: 'map' });
+		await cast(!own);
 	}
 
 	async function cast(fromLink = false) {
@@ -149,6 +152,11 @@
 		track('map_filter', { planet: shown.length === MAP_PLANETS.length ? 'all' : p });
 	}
 
+	function showAll() {
+		shown = [...MAP_PLANETS];
+		track('map_filter', { planet: 'all' });
+	}
+
 	function pick(line: MapLine | null) {
 		selected = line;
 		if (line) track('map_line', { planet: line.planet, kind: line.kind });
@@ -172,6 +180,13 @@
 	const cityAngles = $derived(result && cityPoint ? anglesAt(result.jdUT, cityPoint, result.zodiac) : null);
 	$effect(() => {
 		if (city) track('map_city', {});
+	});
+	// Tell the language switcher what to take along: the map on screen, or the form being filled in.
+	$effect(() => {
+		onScreen.mode = result ? 'chart' : 'form';
+		onScreen.fragment = result ? mapFragment(result.share) : null;
+		onScreen.form = form;
+		onScreen.home = null;
 	});
 	let needEl = $state<HTMLElement>();
 	$effect(() => {
@@ -209,7 +224,7 @@
 		<div class="map-card">
 			{#if result}
 				<div class="chips" role="group" aria-label={am.map.filter}>
-					<button type="button" class="chip all" aria-pressed={shown.length === MAP_PLANETS.length} onclick={() => (shown = [...MAP_PLANETS])}>{am.map.all}</button>
+					<button type="button" class="chip all" aria-pressed={shown.length === MAP_PLANETS.length} onclick={showAll}>{am.map.all}</button>
 					{#each MAP_PLANETS as p (p)}
 						<button type="button" class="chip p-{p}" aria-pressed={shown.includes(p) && shown.length < MAP_PLANETS.length} aria-label={msg.bodies[p]} title={msg.bodies[p]} onclick={() => toggle(p)}>
 							<span aria-hidden="true">{BODY_GLYPHS[p].glyph}</span>
@@ -302,8 +317,8 @@
 		--p-jupiter: #e5a45a; --p-saturn: #bfae8e; --p-uranus: #4fd3db; --p-neptune: #7b97f7; --p-pluto: #c68cf2;
 	}
 	:global(:root[data-theme='light']) .hero, :global(:root[data-theme='light']) .lines {
-		--p-sun: #a66f00; --p-moon: #5d5d73; --p-mercury: #3b7a26; --p-venus: #b8345f; --p-mars: #c0341a;
-		--p-jupiter: #9c5815; --p-saturn: #6f6044; --p-uranus: #0f7882; --p-neptune: #2b49b8; --p-pluto: #7737a8;
+		--p-sun: #875a00; --p-moon: #5d5d73; --p-mercury: #336b21; --p-venus: #b8345f; --p-mars: #c0341a;
+		--p-jupiter: #9c5815; --p-saturn: #6f6044; --p-uranus: #0c6a73; --p-neptune: #2b49b8; --p-pluto: #7737a8;
 	}
 	.p-sun { --c: var(--p-sun); } .p-moon { --c: var(--p-moon); } .p-mercury { --c: var(--p-mercury); } .p-venus { --c: var(--p-venus); }
 	.p-mars { --c: var(--p-mars); } .p-jupiter { --c: var(--p-jupiter); } .p-saturn { --c: var(--p-saturn); } .p-uranus { --c: var(--p-uranus); }
@@ -363,6 +378,7 @@
 		.chip { min-width: 2.75rem; height: 2.75rem; }
 		.near button, summary { min-height: 2.75rem; }
 		.close { width: 2.75rem; height: 2.75rem; }
+		.edit { display: flex; align-items: center; min-height: 2.75rem; padding: 0 1rem; margin-top: 0.75rem; }
 	}
 	@media (max-width: 53.75em), (pointer: coarse) and (max-height: 32em) {
 		.hero { grid-template-columns: 1fr; padding: 0.375rem 1rem 0.875rem; gap: 0.75rem; min-height: 0; flex: none; }

@@ -20,7 +20,11 @@ export function linesNear(lines: MapLine[], p: GeoPoint): NearLine[] {
 		.map((line) => ({ line, ...lineDistance(p, line) }))
 		.filter((d) => d.km <= NEAR_KM)
 		.sort((a, b) => a.km - b.km)
-		.map((d) => ({ line: d.line, km: Math.round(d.km / 10) * 10, side: d.side, strong: d.km < STRONG_KM }));
+		.map((d) => {
+			// Strength follows the distance shown, so "300 km" never reads strong one time and felt the next.
+			const km = Math.round(d.km / 10) * 10;
+			return { line: d.line, km, side: d.side, strong: km < STRONG_KM };
+		});
 }
 
 /** The chart's Rising and Midheaven signs (0 = Aries) as they would be at a place: the relocated chart's angles. */

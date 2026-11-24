@@ -79,7 +79,7 @@
 	const pathOf = (l: MapLine) =>
 		l.runs.map((run) => run.map((p, i) => `${i ? 'L' : 'M'}${p.lon.toFixed(2)} ${(-p.lat).toFixed(2)}`).join('')).join('');
 	const paths = $derived(visible.map((l) => ({ line: l, d: pathOf(l) })));
-	const isSelected = (l: MapLine) => !!selected && selected.planet === l.planet && selected.kind === l.kind;
+	const isSelected = (l: Pick<MapLine, 'planet' | 'kind'>) => !!selected && selected.planet === l.planet && selected.kind === l.kind;
 
 	/**
 	 * A label for each line shown, where it can be read: overhead lines along the top of the view, underfoot lines
@@ -91,31 +91,43 @@
 		const h = box.height / k;
 		const left = view.cx - w / 2;
 		const top = view.cy - h / 2;
-		const out: { key: string; x: number; y: number; text: string; planet: MapPlanet }[] = [];
-		const gap = 30 / k;
-		const place = (key: string, planet: MapPlanet, x: number, y: number, text: string) => {
-			// The copy of x that falls in view.
-			const xs = [x, x - 360, x + 360].filter((v) => v > left + 8 / k && v < left + w - 8 / k);
-			if (!xs.length) return;
-			const vx = xs[0];
-			if (out.some((o) => Math.abs(o.x - vx) < gap && Math.abs(o.y - y) < 14 / k)) return;
-			out.push({ key, x: vx, y, text, planet });
+		const out: { key: string; x: number; y: number; planet: MapPlanet; kind: MapLine['kind'] }[] = [];
+		// A label is about 40 px wide and 14 px tall; it stays clear of the edges and of the zoom buttons' column.
+		const minX = left + 22 / k;
+		const maxX = left + w - 64 / k;
+		const taken = (x: number, y: number) => out.some((o) => Math.abs(o.x - x) < 42 / k && Math.abs(o.y - y) < 15 / k);
+		/** The first of the rows `ys` where the label fits at x (or its copy in view); false when none. */
+		const place = (l: MapLine, x: number, ys: number[]) => {
+			const vx = [x, x - 360, x + 360].find((v) => v > minX && v < maxX);
+			if (vx === undefined) return false;
+			const y = ys.find((y) => !taken(vx, y));
+			if (y === undefined) return false;
+			out.push({ key: `${l.planet}-${l.kind}`, x: vx, y, planet: l.planet, kind: l.kind });
+			return true;
 		};
+		/** Where a rising or setting curve crosses height y, if it does in view. */
+		const crossing = (l: MapLine, y: number): number | null => {
+			for (const run of l.runs) {
+				for (let i = 1; i < run.length; i++) {
+					const ay = -run[i - 1].lat;
+					const by = -run[i].lat;
+					if ((ay - y) * (by - y) > 0 || ay === by) continue;
+					const t = (y - ay) / (by - ay);
+					const x = run[i - 1].lon + t * (run[i].lon - run[i - 1].lon);
+					if ([x, x - 360, x + 360].some((v) => v > minX && v < maxX)) return x;
+				}
+			}
+			return null;
+		};
+		// Rows to try, top to bottom of the view, so a crowded row passes labels on to the next.
+		const row = (f: number) => top + h * f;
 		for (const l of visible) {
-			const text = `${BODY_GLYPHS[l.planet].glyph} ${m.kindShort[l.kind]}`;
-			const key = `${l.planet}-${l.kind}`;
-			if (l.kind === 'mc') place(key, l.planet, l.runs[0][0].lon, top + 14 / k, text);
-			else if (l.kind === 'ic') place(key, l.planet, l.runs[0][0].lon, top + h - 8 / k, text);
+			if (l.kind === 'mc') place(l, l.runs[0][0].lon, [top + 15 / k, top + 31 / k, top + 47 / k]);
+			else if (l.kind === 'ic') place(l, l.runs[0][0].lon, [top + h - 9 / k, top + h - 25 / k, top + h - 41 / k]);
 			else {
-				// Where the curve crosses the middle of the view.
-				for (const run of l.runs) {
-					for (let i = 1; i < run.length; i++) {
-						const ay = -run[i - 1].lat;
-						const by = -run[i].lat;
-						if ((ay - view.cy) * (by - view.cy) > 0 || ay === by) continue;
-						const t = (view.cy - ay) / (by - ay);
-						place(key, l.planet, run[i - 1].lon + t * (run[i].lon - run[i - 1].lon), view.cy + (l.kind === 'asc' ? -6 : 14) / k, text);
-					}
+				for (const f of [0.5, 0.36, 0.64, 0.24, 0.76]) {
+					const x = crossing(l, row(f));
+					if (x !== null && place(l, x, [row(f) + (l.kind === 'asc' ? -5 : 13) / k])) break;
 				}
 			}
 		}
@@ -126,7 +138,6 @@
 	const pointers = new Map<number, { x: number; y: number }>();
 	let downAt = { x: 0, y: 0, t: 0 };
 	let moved = false;
-	let lastTap = 0;
 	let pinchDist = 0;
 	let el = $state<HTMLDivElement>();
 
@@ -170,14 +181,7 @@
 		const had = pointers.delete(e.pointerId);
 		if (!had || pointers.size > 0) return;
 		if (moved || performance.now() - downAt.t > 600) return;
-		const now = performance.now();
-		// A second tap soon after on the same spot zooms in there.
-		if (now - lastTap < 320) {
-			view = zoomAt(view, box, 2, downAt.x, downAt.y);
-			lastTap = 0;
-			return;
-		}
-		lastTap = now;
+		// A tap picks a line (no double-tap zoom: its first tap would already have opened one).
 		const at = toMap(view, box, downAt.x, downAt.y);
 		onpick?.(nearestLine(visible, at.x, at.y, 22 / k));
 	}
@@ -189,7 +193,7 @@
 		if (!e.ctrlKey && !e.metaKey) return;
 		e.preventDefault();
 		const p = local(e);
-		view = zoomAt(view, box, Math.exp(-e.deltaY * 0.01), p.x, p.y);
+		view = zoomAt(view, box, Math.exp(-Math.max(-50, Math.min(50, e.deltaY)) * 0.01), p.x, p.y);
 	}
 	function key(e: KeyboardEvent) {
 		const step = 60;
@@ -233,7 +237,10 @@
 				</g>
 			{/each}
 			{#each labels as l (l.key + l.x)}
-				<text class="label p-{l.planet}" x={l.x} y={l.y} font-size={11 / k} stroke-width={3 / k} text-anchor="middle">{l.text}</text>
+				<text
+					class="label p-{l.planet}" class:off={!!selected && !isSelected(l)} x={l.x} y={l.y} font-size={11 / k} stroke-width={3 / k}
+					text-anchor="middle"
+				><tspan font-size={15 / k}>{BODY_GLYPHS[l.planet].glyph}</tspan> {m.kindShort[l.kind]}</text>
 			{/each}
 			{#if marker}
 				{#each [-360, 0, 360] as dx (dx)}
@@ -259,12 +266,12 @@
 		--sea: #0f0d18; --land: #2a2538; --border: #3d3650;
 	}
 	:global(:root[data-theme='light']) .map {
-		--p-sun: #a66f00; --p-moon: #5d5d73; --p-mercury: #3b7a26; --p-venus: #b8345f; --p-mars: #c0341a;
-		--p-jupiter: #9c5815; --p-saturn: #6f6044; --p-uranus: #0f7882; --p-neptune: #2b49b8; --p-pluto: #7737a8;
+		--p-sun: #875a00; --p-moon: #5d5d73; --p-mercury: #336b21; --p-venus: #b8345f; --p-mars: #c0341a;
+		--p-jupiter: #9c5815; --p-saturn: #6f6044; --p-uranus: #0c6a73; --p-neptune: #2b49b8; --p-pluto: #7737a8;
 		--sea: #f3ecdd; --land: #ddd0b6; --border: #c4b394;
 	}
 	/* The whole world at zoom 1 on a computer: 360° wide, the map's 138° tall. */
-	.box { position: relative; width: 100%; aspect-ratio: 360 / 138; overflow: hidden; border-radius: 0.75rem; border: 1px solid var(--line); background: var(--sea); touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
+	.box { position: relative; width: 100%; max-height: 72svh; aspect-ratio: 360 / 138; overflow: hidden; border-radius: 0.75rem; border: 1px solid var(--line); background: var(--sea); touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
 	.zoomed .box { touch-action: none; }
 	.box:active { cursor: grabbing; }
 	.box:focus-visible { outline: 2px solid var(--metal); outline-offset: 2px; }
@@ -278,7 +285,8 @@
 	.k-dsc, .k-ic { stroke-dasharray: 6 4; }
 	.line.on { stroke-width: 3.5px; }
 	.line.off { opacity: 0.3; }
-	.label { fill: var(--c); stroke: var(--sea); paint-order: stroke; font-family: var(--sans); font-weight: 600; pointer-events: none; }
+	.label { fill: var(--c); stroke: var(--sea); paint-order: stroke; font-family: var(--sans); font-weight: 600; pointer-events: none; transition: opacity 0.2s; }
+	.label.off { opacity: 0.3; }
 	.marker { fill: var(--metal); stroke: var(--sea); }
 	.p-sun { --c: var(--p-sun); } .p-moon { --c: var(--p-moon); } .p-mercury { --c: var(--p-mercury); } .p-venus { --c: var(--p-venus); }
 	.p-mars { --c: var(--p-mars); } .p-jupiter { --c: var(--p-jupiter); } .p-saturn { --c: var(--p-saturn); } .p-uranus { --c: var(--p-uranus); }
