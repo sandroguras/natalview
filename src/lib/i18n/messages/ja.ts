@@ -1,7 +1,10 @@
 import type { Messages } from '../index';
 
 /** Key paths that are rightly identical to English in this language (e.g. a planet name). */
-export const sameAsEnglish: string[] = ['pair.numbered'];
+export const sameAsEnglish: string[] = [
+	'pair.numbered',
+	'astro.kindShort.asc', 'astro.kindShort.dsc', 'astro.kindShort.mc', 'astro.kindShort.ic'
+];
 
 const ja: Messages = {
 	head: {
@@ -510,6 +513,49 @@ const ja: Messages = {
 		readingOn: (date: string) => `${date}の空のリーディング`,
 		viewTitle: (date: string) => `あなたの空 · ${date}`
 	},
+	/** The astrocartography page: the birth chart's planets as lines on a world map. */
+	astro: {
+		head: {
+			title: 'アストロカートグラフィー：あなたの惑星が強く働く場所がわかる無料の世界地図 | NatalView',
+			description: '登録不要・無料で、アストロカートグラフィーの地図を作成。出生チャートの各惑星がどこで昇り、沈み、頭上にあったか、そしてどの都市の近くをどのラインが通るかがわかります。'
+		},
+		titleBefore: 'あなたの惑星を、',
+		titleAccent: '世界地図の上に。',
+		lede: 'あなたが生まれたその瞬間、それぞれの惑星はどこで昇り、どこで沈み、どこで頭上や足元にあったのか。そのラインの近くの場所に、占星術師が何を読み取るのかもわかります。',
+		timeNote: 'この地図には出生時刻が必要です。時刻が4分ずれるごとに、ラインは約100kmずれます。',
+		needTime: 'この地図には出生時刻が必要です。地球は4分で1度自転するため、時刻がないとラインがどこを通ってもおかしくありません。おおよそでもよいので時刻を入力するか、時刻なしでホロスコープをご覧ください。',
+		seeChart: '時刻なしでホロスコープを見る',
+		/** The four kinds of line, before the planet in `line`: "昇る金星", "足元の土星". */
+		kinds: { asc: '昇る', dsc: '沈む', mc: '頭上の', ic: '足元の' },
+		kindShort: { asc: 'AS', dsc: 'DS', mc: 'MC', ic: 'IC' },
+		line: (planet: string, kind: string) => `${kind}${planet}`,
+		map: {
+			label: 'あなたの惑星のラインを描いた世界地図',
+			zoomIn: '拡大',
+			zoomOut: '縮小',
+			reset: '世界全体',
+			filter: '地図に表示する惑星',
+			all: 'すべて',
+			hint: 'ラインをタップすると、その意味が表示されます。',
+			close: '閉じる'
+		},
+		city: {
+			label: '都市を調べる',
+			placeholder: '都市名（例：リスボン、東京）',
+			birth: '生まれた場所',
+			near: 'この近くのライン',
+			none: 'ここから700km以内にラインはありません。',
+			/** One line near the city: "西へ180km". */
+			distance: (km: string, side: 'east' | 'west') => `${side === 'east' ? '東' : '西'}へ${km}km`,
+			strong: 'ここで強く働く',
+			felt: 'ここでも感じられる',
+			angles: (rising: string, mc: string) => `ここでは、アセンダントは${rising}、MCは${mc}になります。`
+		},
+		copyLink: 'この地図のリンクをコピー',
+		copied: 'リンクをコピーしました',
+		listTitle: 'あなたのすべてのライン',
+		reflect: '自分を見つめるためのものです。ラインは占星術師が場所に見いだす傾向を表すもので、引っ越しや旅行をすすめるものではありません。'
+	},
 	/** "Questions people ask" at the bottom of each chart page, also given to search engines as FAQ markup. */
 	faq: {
 		title: 'よくある質問',
@@ -553,6 +599,18 @@ const ja: Messages = {
 					{ value: '1°', label: '72年ごとに広がるずれ' },
 					{ value: '~80%', label: 'の太陽が1つ前の星座に入る' }
 				]
+			},
+			astro: {
+				title: '*ライン*の描き方',
+				body: [
+					'あなたが生まれた瞬間、それぞれの惑星は地球上のどこかで**昇り**、別のどこかで**沈み**、ある子午線に沿って**頭上**にあり、その反対側の子午線に沿って**足元**にありました。それらの場所を結ぶと、1つの惑星につき4本のラインになります。',
+					'占星術師は、**ラインの近く**の場所では、その惑星のテーマが表に出やすいと読みます。地球は4分で1度自転するため、ラインがどこを通るかは**出生時刻**で決まります。'
+				],
+				facts: [
+					{ value: '40', label: '本のライン：10個の惑星に4本ずつ' },
+					{ value: '~100 km', label: '4分の時刻のずれでラインが動く距離' },
+					{ value: '0', label: 'どこを見ているかを知る地図サービス' }
+				]
 			}
 		},
 		natal: [
@@ -575,6 +633,13 @@ const ja: Messages = {
 			{ q: '何か保存されますか？', a: 'いいえ。チャートはお使いのブラウザ内で計算され、出生データがブラウザの外に出ることはありません。リーディングでは計算済みのチャートだけを送信し、何も保存しません。' },
 			{ q: 'アヤナムシャとハウスは何を使っていますか？', a: 'インドで最も広く使われているラヒリのアヤナムシャと、古典的なジョーティシュと同じホールサイン・ハウスです。' },
 			{ q: '大周期（ダシャー）とは何ですか？', a: 'ヴィムショッタリ・ダシャーは、人生をいくつかの周期に分け、それぞれを1つの惑星が支配すると考える方式です。このページでは、いまの大周期とその小周期、そしてその小周期がいつ終わるかを表示します。' }
+		],
+		astro: [
+			{ q: 'アストロカートグラフィーとは何ですか？', a: 'あなたの出生チャートを世界地図に描いたものです。生まれた瞬間に、それぞれの惑星が昇り、沈み、頭上にあり、足元にあった場所をラインで示します。占星術師は、住む場所や働く場所、旅先を考えるときに使います。' },
+			{ q: '正確な出生時刻は必要ですか？', a: 'はい。地球は4分で1度自転するため、4分のずれで、赤道上ではすべてのラインが約100km動きます。時刻がなければ地図は作れません。' },
+			{ q: 'ラインにどのくらい近ければ影響がありますか？', a: 'およそ300km以内なら強く、およそ700kmまではまだ感じられると読むのが一般的です。それより遠いラインは、都市の結果には表示されません。' },
+			{ q: 'ラインを理由に引っ越すべきですか？', a: 'いいえ。ラインは占星術師が場所に見いだす傾向を表すもので、自分を見つめるためのものです。引っ越しは、地図よりもずっと多くのことで決まります。' },
+			{ q: '何かがどこかに送信されますか？', a: 'いいえ。地図はサイトに含まれる世界の輪郭データをもとに、お使いのブラウザ内で描かれます。出生データも、調べた都市も、ブラウザの外に出ることはありません。' }
 		]
 	}
 };
