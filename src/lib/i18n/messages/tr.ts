@@ -528,6 +528,7 @@ const tr: Messages = {
 		timeNote: 'Harita için doğum saatin gerekiyor: her 4 dakikalık hata, çizgileri yaklaşık 100 km kaydırır.',
 		needTime: 'Bu harita için doğum saati gerekir. Dünya her dört dakikada bir derece döner; saat olmadan çizgiler herhangi bir yerden geçebilir. Saati, kabaca da olsa ekle ya da doğum haritanı saat olmadan gör.',
 		seeChart: 'Doğum haritamı saat olmadan gör',
+		showMap: 'Dünya haritamı göster',
 		/** The four kinds of line, before the planet in `line`: "Doğan Venüs", "Dipteki Satürn". */
 		kinds: { asc: 'doğan', dsc: 'batan', mc: 'tepedeki', ic: 'dipteki' },
 		kindShort: { asc: 'AS', dsc: 'DS', mc: 'MC', ic: 'IC' },

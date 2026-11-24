@@ -10,7 +10,9 @@ export const sameAsEnglish: string[] = [
 	'table.separatingShort',
 	'table.modes.cardinal',
 	'footer.source',
-	'vedic.d9', 'vedic.table.nakshatra', 'vedic.table.pada'
+	'vedic.d9', 'vedic.table.nakshatra', 'vedic.table.pada',
+	// "Venere che sorge": the planet, then the words for the line, as in English.
+	'astro.line', 'astro.kindShort.asc', 'astro.kindShort.dsc', 'astro.kindShort.mc', 'astro.kindShort.ic'
 ];
 
 /** «a» before a word, «ad» before one starting with a: «fino ad agosto», «a marzo». */
@@ -531,6 +533,49 @@ const it: Messages = {
 		readingOn: (date: string) => `per il tuo cielo ${del(date)}${date}`,
 		viewTitle: (date: string) => `Il tuo cielo · ${date}`
 	},
+	/** The astrocartography page: the birth chart's planets as lines on a world map. */
+	astro: {
+		head: {
+			title: 'Astrocartografia gratis: dove i tuoi pianeti sono più forti | NatalView',
+			description: 'La tua mappa astrocartografica, gratis e senza registrazione: dove ogni pianeta del tuo tema natale sorgeva, tramontava o era allo zenit, e quali linee passano vicino a qualsiasi città.'
+		},
+		titleBefore: 'I tuoi pianeti,',
+		titleAccent: 'sulla mappa del mondo.',
+		lede: 'Dove ogni pianeta sorgeva, tramontava, era allo zenit o al nadir nel minuto della tua nascita, e cosa leggono gli astrologi nei luoghi vicini a quelle linee.',
+		timeNote: 'La mappa ha bisogno della tua ora di nascita: ogni 4 minuti di errore spostano le linee di circa 100 km.',
+		needTime: 'La mappa ha bisogno di un’ora di nascita. La Terra ruota di un grado ogni quattro minuti, quindi senza l’ora le linee potrebbero passare ovunque. Aggiungi l’ora, anche approssimativa, oppure guarda il tuo tema senza.',
+		seeChart: 'Vedi il mio tema senza l’ora',
+		showMap: 'Mostra la mia mappa',
+		/** Read after the planet's name: "Venere che sorge", "Saturno al nadir". */
+		kinds: { asc: 'che sorge', dsc: 'che tramonta', mc: 'allo zenit', ic: 'al nadir' },
+		kindShort: { asc: 'AS', dsc: 'DS', mc: 'MC', ic: 'IC' },
+		line: (planet: string, kind: string) => `${planet} ${kind}`,
+		map: {
+			label: 'Mappa del mondo con le tue linee planetarie',
+			zoomIn: 'Ingrandisci',
+			zoomOut: 'Riduci',
+			reset: 'Tutto il mondo',
+			filter: 'Pianeti sulla mappa',
+			all: 'Tutti',
+			hint: 'Tocca una linea per leggere cosa significa.',
+			close: 'Chiudi'
+		},
+		city: {
+			label: 'Controlla una città',
+			placeholder: 'Città, es. Lisbona o Tokyo',
+			birth: 'Il tuo luogo di nascita',
+			near: 'Linee qui vicino',
+			none: 'Nessuna linea entro 700 km da qui.',
+			distance: (km: string, side: 'east' | 'west') => `${km} km a ${side === 'east' ? 'est' : 'ovest'}`,
+			strong: 'forte qui',
+			felt: 'si sente qui',
+			angles: (rising: string, mc: string) => `Qui il tuo Ascendente sarebbe in ${rising} e il tuo Medio Cielo in ${mc}.`
+		},
+		copyLink: 'Copia il link di questa mappa',
+		copied: 'Link copiato',
+		listTitle: 'Tutte le tue linee',
+		reflect: 'Per riflettere su di te: le linee descrivono tendenze che gli astrologi vedono nei luoghi, non consigli per trasferirti o viaggiare.'
+	},
 	/** "Questions people ask" at the bottom of each chart page, also given to search engines as FAQ markup. */
 	faq: {
 		title: 'Domande frequenti',
@@ -574,6 +619,18 @@ const it: Messages = {
 					{ value: '1°', label: 'in più ogni 72 anni' },
 					{ value: '~80%', label: 'dei Soli cade un segno prima' }
 				]
+			},
+			astro: {
+				title: 'Come si tracciano le *linee*',
+				body: [
+					'Nel minuto della tua nascita, ogni pianeta **sorgeva** in qualche punto della Terra, **tramontava** altrove, era **allo zenit** lungo un meridiano e **al nadir** lungo quello opposto. Unendo quei luoghi si ottengono quattro linee per pianeta.',
+					'Gli astrologi leggono un luogo **vicino a una linea** come un posto in cui i temi di quel pianeta passano in primo piano. La Terra ruota di un grado ogni quattro minuti, quindi è l’**ora di nascita** a decidere dove cadono le linee.'
+				],
+				facts: [
+					{ value: '40', label: 'linee: quattro per ciascuno dei dieci pianeti' },
+					{ value: '~100 km', label: 'si sposta una linea con 4 minuti di differenza' },
+					{ value: '0', label: 'servizi di mappe che vedono dove guardi' }
+				]
 			}
 		},
 		natal: [
@@ -596,6 +653,13 @@ const it: Messages = {
 			{ q: 'Viene salvato qualcosa?', a: 'No. Il tuo tema viene calcolato nel tuo browser e i tuoi dati di nascita non escono mai da lì. Una lettura invia solo il tema calcolato, e non viene conservato nulla.' },
 			{ q: 'Quale ayanamsa e quali case usa?', a: 'L’ayanamsa Lahiri, la più usata in India, e le case a segni interi, come nella Jyotish classica.' },
 			{ q: 'Cosa sono i periodi (dasha)?', a: 'Il sistema dei dasha Vimshottari divide la vita in periodi, ciascuno governato da un pianeta. La pagina mostra il periodo in cui ti trovi ora, il suo sottoperiodo e quando finisce quel sottoperiodo.' }
+		],
+		astro: [
+			{ q: 'Cos’è l’astrocartografia?', a: 'Una mappa del mondo del tuo tema natale: le linee dove ogni pianeta sorgeva, tramontava, era allo zenit o al nadir nel minuto della tua nascita. Gli astrologi la usano per riflettere sui luoghi in cui vivere, lavorare o viaggiare.' },
+			{ q: 'Serve l’ora di nascita esatta?', a: 'Sì. La Terra ruota di un grado ogni quattro minuti, quindi 4 minuti di errore spostano ogni linea di circa 100 km all’equatore. Senza l’ora non c’è mappa.' },
+			{ q: 'Quanto deve essere vicina una linea?', a: 'Entro circa 300 km una linea di solito si considera forte, e fino a circa 700 km si sente ancora. Oltre, per una città non viene elencata.' },
+			{ q: 'Dovrei trasferirmi per via di una linea?', a: 'No. Le linee descrivono tendenze che gli astrologi vedono nei luoghi, per riflettere su di sé. Un trasferimento dipende da molto più che da una mappa.' },
+			{ q: 'Viene inviato qualcosa da qualche parte?', a: 'No. La mappa viene disegnata nel tuo browser a partire da un contorno del mondo incluso nel sito, e i tuoi dati di nascita e le città che controlli non escono mai da lì.' }
 		]
 	}
 };

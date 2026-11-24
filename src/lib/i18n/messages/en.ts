@@ -592,6 +592,8 @@ const en = {
 		/** When the birth time is unknown. */
 		needTime: 'The map needs a birth time. The Earth turns one degree every four minutes, so without one the lines could run anywhere. Add the time, even a rough one, or see your chart without it.',
 		seeChart: 'See my chart without a time',
+		/** The form's button on this page. */
+		showMap: 'Show my map',
 		/** The four kinds of line, as words and as the short labels on the map. */
 		kinds: { asc: 'rising', dsc: 'setting', mc: 'overhead', ic: 'underfoot' },
 		kindShort: { asc: 'AS', dsc: 'DS', mc: 'MC', ic: 'IC' },

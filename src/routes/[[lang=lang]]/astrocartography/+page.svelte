@@ -254,7 +254,7 @@
 		{:else}
 			<h1>{am.titleBefore}<br /><i>{am.titleAccent}</i></h1>
 			<p class="lede">{am.lede}</p>
-			<BirthForm bind:value={form} oncast={() => cast()} settingsMode="none" />
+			<BirthForm bind:value={form} oncast={() => cast()} settingsMode="none" submitLabel={am.showMap} />
 			{#if needTime}
 				<!-- Under the button that was just pressed, where the eye is. -->
 				<div class="need" role="status" bind:this={needEl}>

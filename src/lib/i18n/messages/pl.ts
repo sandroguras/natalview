@@ -538,6 +538,7 @@ const pl: Messages = {
 		timeNote: 'Mapa wymaga godziny urodzenia: każde 4 minuty błędu przesuwają linie o około 100 km.',
 		needTime: 'Mapa wymaga godziny urodzenia. Ziemia obraca się o jeden stopień co cztery minuty, więc bez niej linie mogłyby przebiegać gdziekolwiek. Dodaj godzinę, nawet przybliżoną, albo zobacz swój horoskop bez niej.',
 		seeChart: 'Zobacz mój horoskop bez godziny',
+		showMap: 'Pokaż moją mapę',
 		kinds: { asc: 'wschodzi', dsc: 'zachodzi', mc: 'w zenicie', ic: 'w nadirze' },
 		kindShort: { asc: 'AS', dsc: 'DS', mc: 'MC', ic: 'IC' },
 		/** „Wenus wschodzi”, „Saturn w nadirze”. */

@@ -542,6 +542,7 @@ const pt: Messages = {
 		timeNote: 'O mapa-múndi precisa da sua hora de nascimento: cada 4 minutos de erro deslocam as linhas cerca de 100 km.',
 		needTime: 'O mapa-múndi precisa de uma hora de nascimento. A Terra gira um grau a cada quatro minutos, então, sem ela, as linhas poderiam passar por qualquer lugar. Adicione a hora, mesmo que aproximada, ou veja seu mapa astral sem ela.',
 		seeChart: 'Ver meu mapa astral sem a hora',
+		showMap: 'Ver meu mapa-múndi',
 		/** The four kinds of line: "Vênus nascente", "Saturno sob os pés". */
 		kinds: { asc: 'nascente', dsc: 'poente', mc: 'no alto do céu', ic: 'sob os pés' },
 		kindShort: { asc: 'AS', dsc: 'DS', mc: 'MC', ic: 'IC' },

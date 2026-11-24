@@ -291,7 +291,7 @@
 		.zoom button { width: 2.75rem; height: 2.75rem; }
 	}
 	/* Phones: taller than wide is too much, the whole world too little; about a hemisphere shows, and it pans. */
-	@media (max-width: 53.75em) {
+	@media (max-width: 53.75em), (pointer: coarse) and (max-height: 32em) {
 		.box { aspect-ratio: 1.15 / 1; }
 	}
 </style>

@@ -26,7 +26,9 @@ export const sameAsEnglish: string[] = [
 	'aspects.opposition',
 	'table.counts',
 	'vedic.d9', 'vedic.table.nakshatra', 'vedic.table.pada',
-	'sky.pause'
+	'sky.pause',
+	// "Soleil levant": the planet, then the word for the line, as in English.
+	'astro.line', 'astro.kindShort.asc', 'astro.kindShort.dsc', 'astro.kindShort.mc', 'astro.kindShort.ic'
 ];
 
 /** French counts: 0 and 1 are singular, 2 and more plural. */
@@ -543,6 +545,50 @@ const fr: Messages = {
 		readingOn: (date: string) => `pour votre ciel du ${first(date)}`,
 		viewTitle: (date: string) => `Votre ciel · ${date}`
 	},
+	/** The astrocartography page: the birth chart's planets as lines on a world map. */
+	astro: {
+		head: {
+			title: 'Astrocartographie gratuite : où vos planètes sont les plus fortes | NatalView',
+			description: 'Votre carte d’astrocartographie, gratuite et sans inscription : où chaque planète de votre thème astral se levait, se couchait ou était au zénith, et quelles lignes passent près d’une ville.'
+		},
+		titleBefore: 'Vos planètes,',
+		titleAccent: 'sur la carte du monde.',
+		lede: 'Où chaque planète se levait, se couchait, était au zénith ou au nadir à la minute de votre naissance, et ce que les astrologues lisent dans les lieux proches de ces lignes.',
+		timeNote: 'La carte a besoin de votre heure de naissance : chaque erreur de 4 minutes déplace les lignes d’environ 100 km.',
+		needTime: 'La carte a besoin d’une heure de naissance. La Terre tourne d’un degré toutes les quatre minutes : sans heure, les lignes pourraient passer n’importe où. Ajoutez l’heure, même approximative, ou consultez votre thème sans elle.',
+		seeChart: 'Voir mon thème sans l’heure',
+		showMap: 'Afficher ma carte',
+		/** Read after the planet's name: "Soleil levant", "Saturne au nadir". */
+		kinds: { asc: 'levant', dsc: 'couchant', mc: 'au zénith', ic: 'au nadir' },
+		kindShort: { asc: 'AS', dsc: 'DS', mc: 'MC', ic: 'IC' },
+		/** "Levant" and "couchant" agree with the planet: "Soleil levant", but "Lune levante", "Vénus couchante". */
+		line: (planet: string, kind: string) => `${planet} ${kind}${/ant$/.test(kind) && ['Lune', 'Vénus'].includes(planet) ? 'e' : ''}`,
+		map: {
+			label: 'Carte du monde avec vos lignes planétaires',
+			zoomIn: 'Zoom avant',
+			zoomOut: 'Zoom arrière',
+			reset: 'Monde entier',
+			filter: 'Planètes sur la carte',
+			all: 'Toutes',
+			hint: 'Touchez une ligne pour lire ce qu’elle signifie.',
+			close: 'Fermer'
+		},
+		city: {
+			label: 'Explorer une ville',
+			placeholder: 'Ville, par ex. Lisbonne ou Tokyo',
+			birth: 'Votre lieu de naissance',
+			near: 'Lignes à proximité',
+			none: 'Aucune ligne à moins de 700 km d’ici.',
+			distance: (km: string, side: 'east' | 'west') => `${km} km à l’${side === 'east' ? 'est' : 'ouest'}`,
+			strong: 'forte ici',
+			felt: 'ressentie ici',
+			angles: (rising: string, mc: string) => `Ici, votre Ascendant serait en ${rising} et votre Milieu du Ciel en ${mc}.`
+		},
+		copyLink: 'Copier le lien de cette carte',
+		copied: 'Lien copié',
+		listTitle: 'Toutes vos lignes',
+		reflect: 'Pour l’introspection : les lignes décrivent des tendances que les astrologues voient dans les lieux, pas un conseil de déménager ou de voyager.'
+	},
 	/** "Questions people ask" at the bottom of each chart page, also given to search engines as FAQ markup. */
 	faq: {
 		title: 'Questions fréquentes',
@@ -586,6 +632,18 @@ const fr: Messages = {
 					{ value: '1°', label: 'de plus tous les 72 ans' },
 					{ value: '~80%', label: 'des Soleils reculent d’un signe' }
 				]
+			},
+			astro: {
+				title: 'Comment les *lignes* sont tracées',
+				body: [
+					'À la minute de votre naissance, chaque planète **se levait** quelque part sur Terre, **se couchait** ailleurs, était **au zénith** le long d’un méridien et **au nadir** le long du méridien opposé. En reliant ces lieux, on obtient quatre lignes par planète.',
+					'Pour les astrologues, un lieu **proche d’une ligne** met en avant les thèmes de cette planète. La Terre tourne d’un degré toutes les quatre minutes : c’est donc l’**heure de naissance** qui décide où passent les lignes.'
+				],
+				facts: [
+					{ value: '40', label: 'lignes : quatre pour chacune des dix planètes' },
+					{ value: '~100 km', label: 'de décalage d’une ligne pour 4 minutes d’écart' },
+					{ value: '0', label: 'service de cartographie qui voit où vous regardez' }
+				]
 			}
 		},
 		natal: [
@@ -608,6 +666,13 @@ const fr: Messages = {
 			{ q: 'Quelque chose est-il stocké ?', a: 'Non. Votre thème est calculé dans votre navigateur et vos données de naissance n’en sortent jamais. Une lecture n’envoie que le thème calculé, et rien n’est conservé.' },
 			{ q: 'Quel ayanamsa et quelles maisons sont utilisés ?', a: 'L’ayanamsa Lahiri, le plus utilisé en Inde, et les maisons en signes entiers, comme dans le Jyotish classique.' },
 			{ q: 'Que sont les périodes (dashas) ?', a: 'Le système des dashas Vimshottari divise une vie en périodes, chacune gouvernée par une planète. La page montre la période dans laquelle vous êtes, sa sous-période et la date où cette sous-période se termine.' }
+		],
+		astro: [
+			{ q: 'Qu’est-ce que l’astrocartographie ?', a: 'Une carte du monde de votre thème astral : les lignes où chaque planète se levait, se couchait, était au zénith ou au nadir à la minute de votre naissance. Les astrologues s’en servent pour réfléchir aux lieux où vivre, travailler ou voyager.' },
+			{ q: 'Faut-il connaître son heure de naissance exacte ?', a: 'Oui. La Terre tourne d’un degré toutes les quatre minutes : 4 minutes d’erreur déplacent donc chaque ligne d’environ 100 km à l’équateur. Sans heure, pas de carte.' },
+			{ q: 'À quelle distance d’une ligne cela compte-t-il ?', a: 'À moins de 300 km environ, une ligne est généralement lue comme forte, et jusqu’à 700 km environ comme encore ressentie. Au-delà, elle n’est pas indiquée pour une ville.' },
+			{ q: 'Dois-je déménager à cause d’une ligne ?', a: 'Non. Les lignes décrivent des tendances que les astrologues voient dans les lieux, pour l’introspection. Un déménagement dépend de bien plus que d’une carte.' },
+			{ q: 'Quelque chose est-il envoyé quelque part ?', a: 'Non. La carte est dessinée dans votre navigateur à partir d’un fond de carte fourni avec le site, et vos données de naissance comme les villes que vous consultez n’en sortent jamais.' }
 		]
 	}
 };

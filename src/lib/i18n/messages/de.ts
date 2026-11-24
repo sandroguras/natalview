@@ -9,7 +9,9 @@ export const sameAsEnglish: string[] = [
 	'table.applyingShort', 'table.separatingShort', 'table.modes.fixed',
 	// Only the fallback for an unknown sign name ("Sonne in X") equals English; real signs get "im Widder" etc.
 	'table.inSign',
-	'vedic.d9', 'vedic.table.graha', 'vedic.table.nakshatra'
+	'vedic.d9', 'vedic.table.graha', 'vedic.table.nakshatra',
+	// "Venus aufgehend": the planet, then the word for the line, as in English.
+	'astro.line', 'astro.kindShort.asc', 'astro.kindShort.dsc', 'astro.kindShort.mc', 'astro.kindShort.ic'
 ];
 
 /** Sign name (nominative) → "in" + dative, as German astrologers write it: "im Widder", "in den Zwillingen". */
@@ -528,6 +530,49 @@ const de: Messages = {
 		readingOn: (date: string) => `für deinen Himmel am ${date}`,
 		viewTitle: (date: string) => `Dein Himmel · ${date}`
 	},
+	/** The astrocartography page: the birth chart's planets as lines on a world map. */
+	astro: {
+		head: {
+			title: 'Astrokartografie kostenlos: wo deine Planeten am stärksten wirken | NatalView',
+			description: 'Deine Astrokartografie, kostenlos und ohne Anmeldung: wo jeder Planet deines Geburtshoroskops aufging, unterging oder im Zenit stand, und welche Linien in der Nähe einer Stadt verlaufen.'
+		},
+		titleBefore: 'Deine Planeten,',
+		titleAccent: 'auf der Weltkarte.',
+		lede: 'Wo jeder Planet in der Minute deiner Geburt aufging, unterging, im Zenit oder im Nadir stand, und was Astrologen an den Orten nahe diesen Linien lesen.',
+		timeNote: 'Die Karte braucht deine Geburtszeit: Pro 4 Minuten Abweichung verschieben sich die Linien um etwa 100 km.',
+		needTime: 'Die Karte braucht eine Geburtszeit. Die Erde dreht sich alle vier Minuten um ein Grad weiter, deshalb könnten die Linien ohne Uhrzeit überall verlaufen. Gib die Uhrzeit ein, auch eine ungefähre, oder sieh dir dein Horoskop ohne sie an.',
+		seeChart: 'Mein Horoskop ohne Uhrzeit ansehen',
+		showMap: 'Meine Weltkarte zeigen',
+		/** Read after the planet's name: "Venus aufgehend", "Saturn im Nadir". */
+		kinds: { asc: 'aufgehend', dsc: 'untergehend', mc: 'im Zenit', ic: 'im Nadir' },
+		kindShort: { asc: 'AS', dsc: 'DS', mc: 'MC', ic: 'IC' },
+		line: (planet: string, kind: string) => `${planet} ${kind}`,
+		map: {
+			label: 'Weltkarte mit deinen Planetenlinien',
+			zoomIn: 'Vergrößern',
+			zoomOut: 'Verkleinern',
+			reset: 'Ganze Welt',
+			filter: 'Planeten auf der Karte',
+			all: 'Alle',
+			hint: 'Tippe auf eine Linie, um zu lesen, was sie bedeutet.',
+			close: 'Schließen'
+		},
+		city: {
+			label: 'Eine Stadt prüfen',
+			placeholder: 'Stadt, z. B. Lissabon oder Tokio',
+			birth: 'Wo du geboren bist',
+			near: 'Linien in der Nähe',
+			none: 'Keine Linien im Umkreis von 700 km.',
+			distance: (km: string, side: 'east' | 'west') => `${km} km ${side === 'east' ? 'östlich' : 'westlich'}`,
+			strong: 'hier stark',
+			felt: 'hier spürbar',
+			angles: (rising: string, mc: string) => `Hier hättest du Aszendent ${rising} und Himmelsmitte ${mc}.`
+		},
+		copyLink: 'Link zu dieser Karte kopieren',
+		copied: 'Link kopiert',
+		listTitle: 'Alle deine Linien',
+		reflect: 'Zur Selbstreflexion: Die Linien beschreiben Tendenzen, die Astrologen an Orten sehen, keine Empfehlung, umzuziehen oder zu reisen.'
+	},
 	/** "Questions people ask" at the bottom of each chart page, also given to search engines as FAQ markup. */
 	faq: {
 		title: 'Häufige Fragen',
@@ -571,6 +616,18 @@ const de: Messages = {
 					{ value: '1°', label: 'mehr alle 72 Jahre' },
 					{ value: '~80%', label: 'aller Sonnen fallen ein Zeichen zurück' }
 				]
+			},
+			astro: {
+				title: 'Wie die *Linien* entstehen',
+				body: [
+					'In der Minute deiner Geburt gab es für jeden Planeten Orte auf der Erde, an denen er **aufging**, und andere, an denen er **unterging**; entlang eines Meridians stand er **im Zenit**, entlang des gegenüberliegenden **im Nadir**. Verbindet man diese Orte, ergeben sich vier Linien pro Planet.',
+					'Für Astrologen rücken an einem Ort **nahe einer Linie** die Themen dieses Planeten in den Vordergrund. Die Erde dreht sich alle vier Minuten um ein Grad, deshalb entscheidet die **Geburtszeit**, wo die Linien verlaufen.'
+				],
+				facts: [
+					{ value: '40', label: 'Linien: vier für jeden der zehn Planeten' },
+					{ value: '~100 km', label: 'wandert eine Linie bei 4 Minuten Zeitunterschied' },
+					{ value: '0', label: 'Kartendienste, die sehen, wohin du schaust' }
+				]
 			}
 		},
 		natal: [
@@ -593,6 +650,13 @@ const de: Messages = {
 			{ q: 'Wird etwas gespeichert?', a: 'Nein. Dein Horoskop wird in deinem Browser berechnet, und deine Geburtsdaten verlassen ihn nie. Für eine Deutung wird nur das berechnete Horoskop gesendet, und nichts wird aufbewahrt.' },
 			{ q: 'Welches Ayanamsa und welche Häuser verwendet es?', a: 'Das Lahiri-Ayanamsa, das in Indien am häufigsten verwendet wird, und Ganzzeichen-Häuser wie im klassischen Jyotish.' },
 			{ q: 'Was sind die Perioden (Dashas)?', a: 'Das Vimshottari-Dasha-System teilt ein Leben in Perioden, die jeweils von einem Planeten regiert werden. Die Seite zeigt die Periode, in der du gerade bist, ihre Unterperiode und wann diese Unterperiode endet.' }
+		],
+		astro: [
+			{ q: 'Was ist Astrokartografie?', a: 'Eine Weltkarte deines Geburtshoroskops: die Linien, an denen jeder Planet in der Minute deiner Geburt aufging, unterging, im Zenit oder im Nadir stand. Astrologen nutzen sie, um über Orte zum Leben, Arbeiten oder Reisen nachzudenken.' },
+			{ q: 'Brauche ich meine genaue Geburtszeit?', a: 'Ja. Die Erde dreht sich alle vier Minuten um ein Grad, deshalb verschieben 4 Minuten Abweichung jede Linie am Äquator um etwa 100 km. Ohne Uhrzeit gibt es keine Karte.' },
+			{ q: 'Wie nah muss eine Linie sein?', a: 'Im Umkreis von etwa 300 km gilt eine Linie meist als stark, bis etwa 700 km als noch spürbar. Weiter weg wird sie für eine Stadt nicht aufgeführt.' },
+			{ q: 'Sollte ich wegen einer Linie umziehen?', a: 'Nein. Die Linien beschreiben Tendenzen, die Astrologen an Orten sehen, zur Selbstreflexion. Ein Umzug hängt von weit mehr ab als von einer Karte.' },
+			{ q: 'Wird irgendetwas verschickt?', a: 'Nein. Die Karte wird in deinem Browser aus einem Weltumriss gezeichnet, der zur Website gehört, und deine Geburtsdaten und die Städte, die du prüfst, verlassen ihn nie.' }
 		]
 	}
 };

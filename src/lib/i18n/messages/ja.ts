@@ -525,6 +525,7 @@ const ja: Messages = {
 		timeNote: 'この地図には出生時刻が必要です。時刻が4分ずれるごとに、ラインは約100kmずれます。',
 		needTime: 'この地図には出生時刻が必要です。地球は4分で1度自転するため、時刻がないとラインがどこを通ってもおかしくありません。おおよそでもよいので時刻を入力するか、時刻なしでホロスコープをご覧ください。',
 		seeChart: '時刻なしでホロスコープを見る',
+		showMap: '世界地図を見る',
 		/** The four kinds of line, before the planet in `line`: "昇る金星", "足元の土星". */
 		kinds: { asc: '昇る', dsc: '沈む', mc: '頭上の', ic: '足元の' },
 		kindShort: { asc: 'AS', dsc: 'DS', mc: 'MC', ic: 'IC' },

@@ -525,6 +525,7 @@ const zh: Messages = {
 		timeNote: '地图需要你的出生时间：时间每误差 4 分钟，线就会移动约 100 公里。',
 		needTime: '地图需要出生时间。地球每四分钟自转一度，所以没有出生时间，这些线可能落在任何地方。请添加时间，哪怕只是大概的，或者先看看不含出生时间的星盘。',
 		seeChart: '查看不含出生时间的星盘',
+		showMap: '查看我的占星地图',
 		/** The four kinds of line: "金星上升线", "土星天底线". */
 		kinds: { asc: '上升', dsc: '下降', mc: '天顶', ic: '天底' },
 		kindShort: { asc: 'AS', dsc: 'DS', mc: 'MC', ic: 'IC' },
