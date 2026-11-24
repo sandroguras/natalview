@@ -88,7 +88,7 @@
 		{#snippet more()}
 			<!-- With "Get my reading": the other texts written for the visitor. -->
 			<button class="ask" onclick={(e) => questionView?.show(e.currentTarget)}>
-				<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 5.5h15v10h-8l-4.5 3.5v-3.5h-2.5z" /><path d="M10 9.25a2 2 0 1 1 2.6 1.9c-.4.15-.6.45-.6.85v.25" /><path d="M12 14.1v.01" /></svg>
+				<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.75 3.75h18.5v13h-9.75l-5.25 4v-4h-3.5z" /><path d="M9.6 8.4a2.4 2.4 0 1 1 3.2 2.27c-.48.18-.8.64-.8 1.15v.6" /><path d="M12 14.6v.01" /></svg>
 				<span class="t"><strong>{who ? msg.question.buttonOf(who) : msg.question.button}</strong><small>{questions.left > 0 ? msg.question.left(questions.left) : msg.question.noneLeft}</small></span>
 			</button>
 			<button class="deep" onclick={() => { deepOpen = true; track('click_deep_reading'); }}>

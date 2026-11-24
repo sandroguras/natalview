@@ -23,7 +23,8 @@
 
 <style>
 	.bot { display: flex; align-items: center; gap: 0.625rem; color: var(--ink); text-decoration: none; }
-	svg { width: 1.125rem; height: 1.125rem; flex: none; fill: none; stroke: var(--metal); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+	/* The same box and line as the question's icon above it on the panel. */
+	svg { width: 1.25rem; height: 1.25rem; flex: none; fill: none; stroke: var(--metal); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 	/* On the panel: a row 0.75rem under the one above, like every stacked button there, its text on two lines. */
 	.bot:not(.button) { width: 100%; box-sizing: border-box; margin-top: 0.75rem; padding: 0.625rem 0.75rem; border: 1px solid var(--line); }
 	.bot:not(.button):hover { border-color: var(--metal); }
