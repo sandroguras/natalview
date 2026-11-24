@@ -577,6 +577,57 @@ const en = {
 		readingOn: (date: string) => `for your sky on ${date}`,
 		viewTitle: (date: string) => `Your sky · ${date}`
 	},
+	/** The astrocartography page: the birth chart's planets as lines on a world map. */
+	astro: {
+		head: {
+			title: 'Astrocartography map: where your planets are strongest, free | NatalView',
+			description: 'Your astrocartography map, free and without signup: where each planet of your birth chart was rising, setting or overhead, and which lines run near any city.'
+		},
+		/** The heading: the first line, then the highlighted phrase under it. */
+		titleBefore: 'Your planets,',
+		titleAccent: 'on the world map.',
+		lede: 'Where each planet was rising, setting, overhead or underfoot at the minute you were born, and what astrologers read in the places near those lines.',
+		/** Under the form: why the time matters here. */
+		timeNote: 'The map needs your birth time: every 4 minutes of error move the lines about 100 km.',
+		/** When the birth time is unknown. */
+		needTime: 'The map needs a birth time. The Earth turns one degree every four minutes, so without one the lines could run anywhere. Add the time, even a rough one, or see your chart without it.',
+		seeChart: 'See my chart without a time',
+		/** The four kinds of line, as words and as the short labels on the map. */
+		kinds: { asc: 'rising', dsc: 'setting', mc: 'overhead', ic: 'underfoot' },
+		kindShort: { asc: 'AS', dsc: 'DS', mc: 'MC', ic: 'IC' },
+		/** A line's name: "Venus rising". */
+		line: (planet: string, kind: string) => `${planet} ${kind}`,
+		map: {
+			label: 'World map with your planetary lines',
+			zoomIn: 'Zoom in',
+			zoomOut: 'Zoom out',
+			reset: 'Whole world',
+			/** Over the planet chips: tap one to show only that planet, more to add them. */
+			filter: 'Planets on the map',
+			all: 'All',
+			hint: 'Tap a line to read what it means.',
+			close: 'Close'
+		},
+		city: {
+			label: 'Check a city',
+			placeholder: 'City, e.g. Lisbon or Tokyo',
+			/** The birth place, checked first. */
+			birth: 'Where you were born',
+			near: 'Lines near here',
+			none: 'No lines within 700 km of here.',
+			/** One line near the city: "180 km west". */
+			distance: (km: string, side: 'east' | 'west') => `${km} km ${side}`,
+			strong: 'strong here',
+			felt: 'felt here',
+			/** The chart's angles as they would be in that city (the relocated chart). */
+			angles: (rising: string, mc: string) => `Here your Rising would be ${rising} and your Midheaven ${mc}.`
+		},
+		/** The map's link, copied to share it (the birth goes after the "#", never to the server). */
+		copyLink: 'Copy link to this map',
+		copied: 'Link copied',
+		listTitle: 'All your lines',
+		reflect: 'For self-reflection: the lines describe tendencies astrologers see in places, not advice to move or travel.'
+	},
 	/** "Questions people ask" at the bottom of each chart page, also given to search engines as FAQ markup. */
 	faq: {
 		title: 'Questions people ask',
@@ -620,6 +671,18 @@ const en = {
 					{ value: '1°', label: 'more every 72 years' },
 					{ value: '~80%', label: 'of Suns fall one sign back' }
 				]
+			},
+			astro: {
+				title: 'How the *lines* are drawn',
+				body: [
+					'At the minute you were born, each planet was **rising** somewhere on Earth, **setting** somewhere else, **overhead** along one meridian and **underfoot** along the opposite one. Joining those places gives four lines per planet.',
+					'Astrologers read a place **near a line** as bringing that planet’s themes forward there. The Earth turns one degree every four minutes, so the **birth time** decides where the lines fall.'
+				],
+				facts: [
+					{ value: '40', label: 'lines: four for each of ten planets' },
+					{ value: '~100 km', label: 'a line moves for 4 minutes of time' },
+					{ value: '0', label: 'map services that see where you look' }
+				]
 			}
 		},
 		natal: [
@@ -642,6 +705,13 @@ const en = {
 			{ q: 'Is anything stored?', a: 'No. Your chart is calculated in your browser and your birth details never leave it. A reading sends only the computed chart, and nothing is kept.' },
 			{ q: 'Which ayanamsa and houses does it use?', a: 'The Lahiri ayanamsa, the one most used in India, and whole-sign houses, as in classical Jyotish.' },
 			{ q: 'What are the periods (dashas)?', a: 'The Vimshottari dasha system divides a life into periods, each ruled by a planet. The page shows the period you are in now, its sub-period and when that sub-period ends.' }
+		],
+		astro: [
+			{ q: 'What is astrocartography?', a: 'A world map of your birth chart: the lines where each planet was rising, setting, overhead or underfoot at the minute you were born. Astrologers use it to think about places to live, work or travel.' },
+			{ q: 'Do I need my exact birth time?', a: 'Yes. The Earth turns one degree every four minutes, so 4 minutes of error move every line about 100 km at the equator. Without a time there is no map.' },
+			{ q: 'How close to a line counts?', a: 'Within about 300 km a line is usually read as strong, and up to about 700 km as still felt. Beyond that it is not listed for a city.' },
+			{ q: 'Should I move because of a line?', a: 'No. The lines describe tendencies astrologers see in places, for self-reflection. A move depends on far more than a map.' },
+			{ q: 'Is anything sent anywhere?', a: 'No. The map is drawn in your browser from an outline that comes with the site, and your birth details and the cities you check never leave it.' }
 		]
 	}
 };
