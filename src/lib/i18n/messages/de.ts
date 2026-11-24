@@ -186,7 +186,7 @@ const de: Messages = {
 		label: 'Deine Frage',
 		placeholder: 'Zum Beispiel: Warum fällt es mir schwer, einen Gang zurückzuschalten?',
 		placeholderOther: 'Zum Beispiel: Was hilft dieser Person, zur Ruhe zu kommen?',
-		examplesLabel: 'Oder wähle:',
+		examplesLabel: 'Oder wähle eine:',
 		examples: ['Welche Arbeit passt zu mir?', 'Was brauche ich in der Liebe?', 'Wie tanke ich am besten auf?'],
 		examplesOther: ['Welche Arbeit passt zu dieser Person?', 'Was braucht diese Person in der Liebe?', 'Wie tankt diese Person am besten auf?'],
 		ask: 'Fragen',

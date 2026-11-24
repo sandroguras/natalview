@@ -46,17 +46,22 @@
 			.map((q, i) => ({ q, n: String(i + 1) }))
 			.filter((e) => !session.answers.some((a) => a.question === e.q))
 	);
+	/** The visitor's own words are in the field: the examples step back rather than replace them. */
+	const ownText = $derived(text.trim() !== '' && !(who ? msg.question.examplesOther : msg.question.examples).includes(text));
+	let askButton = $state<HTMLButtonElement>();
 	/** An example fills the field (it doesn't ask): the visitor can still change it, then ask. */
 	function useExample(e: { q: string; n: string }) {
+		if (ownText) return;
 		text = e.q;
 		track('question_example', { n: e.n, mode: who ? 'other' : 'own' });
-		// On a computer the cursor waits at its end; on a phone the keyboard would cover the Ask button.
-		if (matchMedia('(pointer: fine)').matches) {
-			void tick().then(() => {
+		// On a computer the cursor waits at its end; on a phone the keyboard would cover the Ask button, which is
+		// brought into view instead (a phone on its side has little room).
+		void tick().then(() => {
+			if (matchMedia('(pointer: fine)').matches) {
 				field?.focus();
 				field?.setSelectionRange(e.q.length, e.q.length);
-			});
-		}
+			} else askButton?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+		});
 	}
 
 	let opener: HTMLElement | null = null;
@@ -148,15 +153,15 @@
 					<span id="question-left">{left > 0 ? msg.question.left(left) : msg.question.noneLeft}</span>
 					<span class="chars" class:full={chars >= QUESTION_MAX_CHARS} aria-hidden="true">{chars}/{QUESTION_MAX_CHARS}</span>
 				</div>
-				{#if left > 0 && examples.length}
+				{#if left > 0 && !session.writing && examples.length}
 					<div class="examples" role="group" aria-labelledby="question-examples">
 						<span id="question-examples">{msg.question.examplesLabel}</span>
 						{#each examples as e (e.n)}
-							<button type="button" class="ex" onclick={() => useExample(e)}>{e.q}</button>
+							<button type="button" class="ex" disabled={ownText} onclick={() => useExample(e)}>{e.q}</button>
 						{/each}
 					</div>
 				{/if}
-				<button type="submit" class="primary" disabled={!canAsk}>{msg.question.ask}</button>
+				<button type="submit" class="primary" bind:this={askButton} disabled={!canAsk}>{msg.question.ask}</button>
 				<p class="privacy" id="question-privacy">{msg.question.privacy}</p>
 			</form>
 
@@ -226,7 +231,8 @@
 	.examples { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.25rem 0 0.5rem; }
 	.examples span { width: 100%; font-size: 0.75rem; color: var(--dim); }
 	.ex { padding: 0.4375rem 0.875rem; background: none; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); font: 400 0.8125rem/1.35 var(--sans); text-align: left; }
-	@media (hover: hover) { .ex:hover { border-color: var(--metal); color: var(--metal); } }
+	@media (hover: hover) { .ex:hover:not(:disabled) { border-color: var(--metal); color: var(--metal); } }
+	.ex:disabled { opacity: 0.45; cursor: default; }
 	.ex:hover { transform: none; }
 	.ex:focus-visible { outline: 2px solid var(--metal); outline-offset: 2px; }
 	.primary { width: 100%; padding: 0.875rem; background: var(--metal); border: 1px solid var(--metal); color: var(--btn-ink); font: 600 0.875rem var(--sans); }
