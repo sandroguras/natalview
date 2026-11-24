@@ -1,0 +1,427 @@
+{
+	"sun-sun": [
+		"Wspólna natura: podobne cele i podobna iskra sprawiają, że tę więź łatwo rozpoznać, choć miejscem w centrum uwagi być może trzeba się dzielić.",
+		"Słońca łatwo współgrają: więcej tu zwykle wsparcia niż rywalizacji, a pewność siebie może w tej więzi rosnąć.",
+		"Różne sposoby lśnienia mogą się ścierać: charaktery i cele czasem rywalizują, a szacunek dla różnic może przynieść prawdziwy rozwój."
+	],
+	"sun-moon": [
+		"Światło Słońca pada na uczucia Księżyca: klasyczny znak naturalnego dopasowania, ciepła i łatwego porozumienia.",
+		"Słońce zwykle wspiera potrzeby Księżyca, a Księżyc daje Słońcu ukojenie: spokojna, troskliwa wymiana, w której łatwo dawać i brać.",
+		"Dążenia Słońca i potrzeby Księżyca mogą się rozmijać w czasie: cierpliwość wobec różnych rytmów może pogłębić zrozumienie."
+	],
+	"sun-mercury": [
+		"Merkury szybko chwyta, do czego zmierza Słońce: rozmowa płynie łatwo, a pomysły pomagają celom Słońca nabrać kształtu.",
+		"Cele i pomysły dobrze się łączą: Merkury ubiera zamiary Słońca w słowa, a rozmowy są żywe i pożyteczne.",
+		"Merkury może podważać cele Słońca: dyskusje potrafią wyostrzać myślenie, jeśli ciekawość bierze górę nad krytyką."
+	],
+	"sun-venus": [
+		"Wenus ciepło docenia prawdziwą istotę Słońca: sympatia, życzliwość i przyjemna lekkość mogą wypełniać tę więź.",
+		"Czułość Wenus płynie ku Słońcu, a Słońce rozświetla Wenus: życzliwością, zabawą i dobrym gustem łatwo się tu dzielić.",
+		"To, co miłe dla Wenus, i to, co cenne dla Słońca, może się różnić: drobne kompromisy zwykle pomagają zachować ciepło."
+	],
+	"sun-mars": [
+		"Energia Marsa rozpala dążenia Słońca: żywy, motywujący kontakt z dużą dawką zapału, a czasem i żaru.",
+		"Mars zwykle wspiera cele Słońca działaniem: energia i dążenia idą w parze, co sprzyja wspólnym projektom i przygodom.",
+		"Mars może mocno naciskać na wolę Słońca: czasem iskrzy i pojawia się rywalizacja, a wspólne cele dają temu żarowi pożyteczne ujście."
+	],
+	"sun-jupiter": [
+		"Jowisz wierzy w Słońce: hojność, zachęta i optymizm mogą tu rosnąć szczególnie mocno.",
+		"Rozwój przychodzi tu łatwo: Jowisz poszerza horyzonty Słońca, a za tym zwykle idą dobry humor i zaufanie.",
+		"Entuzjazm Jowisza może być dla Słońca przesadny: obietnice czasem wyprzedzają rzeczywistość, a realistyczne plany pomagają."
+	],
+	"sun-saturn": [
+		"Saturn nadaje dążeniom Słońca strukturę: poważny, oddany kontakt o prawdziwej trwałości.",
+		"Saturn stabilizuje cele Słońca, a Słońce ogrzewa ostrożność Saturna: niezawodna więź, która z czasem zwykle się umacnia.",
+		"Saturn może być odczuwany jako ograniczenie ekspresji Słońca: cierpliwość i uczciwe oczekiwania mogą zamienić ten ciężar w szacunek."
+	],
+	"sun-uranus": [
+		"Uran elektryzuje poczucie tożsamości Słońca: ekscytujący, niezwykły kontakt pełen niespodzianek i wolności.",
+		"Przy Uranie Słońce śmiało próbuje nowych rzeczy: świeża, otwarta więź pełna błyskotliwych pomysłów.",
+		"Uran może burzyć plany Słońca nagłymi zmianami: przestrzeń na niezależność pomaga temu żywemu kontaktowi zachować równowagę."
+	],
+	"sun-neptune": [
+		"Neptun otula Słońce marzeniami i ideałami: inspirujące, czułe połączenie, które wymaga też jasnego spojrzenia.",
+		"Wyobraźnia i dążenia łatwo się splatają: Neptun łagodzi Słońce współczuciem, a wspólne ideały mogą inspirować.",
+		"Neptun może zamazywać obraz Słońca: nadzieje mieszają się czasem z rzeczywistością, więc prosta, szczera rozmowa pomaga więzi pozostać prawdziwą."
+	],
+	"sun-pluto": [
+		"Pluton nadaje tożsamości Słońca głębię i intensywność: potężny kontakt, który rzadko zostaje na powierzchni.",
+		"Pluton dodaje Słońcu siły: głębia, lojalność i wspólne pragnienie zmieniania świata na lepsze mogą tu rosnąć.",
+		"Pluton może naciskać na wolę Słońca: czasem pojawiają się kwestie kontroli, a szczerość zwykle zamienia to napięcie w rozwój."
+	],
+	"sun-node": [
+		"Słońce oświetla ścieżkę Węzła: ta więź może wydawać się znacząca, jakby rozświetlała kierunek, w którym warto rosnąć.",
+		"Słońce zwykle wspiera kierunek Węzła: rozwój przychodzi naturalnie, a więź może pomagać celom stawać się jaśniejszymi.",
+		"Wola Słońca i kierunek Węzła mogą się rozchodzić: stare nawyki czasem kuszą, a wybór rozwoju nie pozwala więzi stanąć w miejscu."
+	],
+	"sun-asc": [
+		"Słońce rozświetla ascendent: jasne pierwsze wrażenie i silne poczucie natychmiastowego rozpoznania.",
+		"W świetle Słońca sposób, w jaki ascendent wychodzi do świata, zostaje doceniony: pierwsze wrażenia są ciepłe, a pewność siebie rośnie.",
+		"Wola Słońca i styl ascendentu mogą się ścierać: pierwsze reakcje bywają silne, a cierpliwość pozwala wiele się nauczyć."
+	],
+	"sun-mc": [
+		"Słońce oświetla dążenia MC: ten kontakt zwykle wspiera karierę, reputację i cele publiczne.",
+		"Dążenia Słońca płyną ku MC: Słońce może wspierać ambicje i pomagać zdobyć uznanie w życiu publicznym.",
+		"Osobiste cele Słońca mogą rywalizować z publicznymi celami MC: równowaga między życiem prywatnym a publicznym wymaga uważności."
+	],
+	"moon-moon": [
+		"Podobne potrzeby emocjonalne i nastroje: troskę łatwo dawać i przyjmować, a więź może nabrać domowego ciepła.",
+		"Uczucia brzmią zgodnie: potrzeby są zwykle rozumiane bez wielu słów, co przynosi spokój i stałą troskę.",
+		"Różne rytmy emocjonalne: to, co koi, może się różnić, a poznawanie tych potrzeb może pogłębić bliskość."
+	],
+	"moon-mercury": [
+		"Merkury znajduje słowa dla uczuć Księżyca: rozmowy są bliskie i osobiste, a nastroje łatwo zrozumieć.",
+		"Myśli i uczucia dobrze współgrają: Merkury wsłuchuje się w nastroje Księżyca, a Księżyc ogrzewa pomysły Merkurego.",
+		"Logika Merkurego może pomijać uczucia Księżyca: słowa czasem ranią niechcący, dlatego tak ważne jest łagodne słuchanie."
+	],
+	"moon-venus": [
+		"Czułość Wenus spotyka potrzebę ukojenia Księżyca: tkliwy, troskliwy kontakt, w którym życzliwość przychodzi łatwo.",
+		"Troska i czułość płyną swobodnie: Wenus koi Księżyc, a Księżyc pomaga Wenus poczuć się jak w domu.",
+		"Wenus i Księżyc mogą okazywać troskę na różne sposoby: znaki czułości bywają źle odczytywane, a łagodne pytanie pomaga."
+	],
+	"moon-mars": [
+		"Mars porusza uczucia Księżyca: żywy, pełen temperamentu kontakt z silnymi emocjami i dużą dawką ciepła.",
+		"Mars zwykle odpowiada na potrzeby Księżyca działaniem: energia i emocje dobrze idą w parze, dając troskliwy, opiekuńczy zapał.",
+		"Mars może poganiać nastroje Księżyca: czasem wybuchają irytacja i urazy, a zwolnienie tempa przywraca troskę."
+	],
+	"moon-jupiter": [
+		"Jowisz podnosi Księżyc na duchu: hojność, ciepło i wsparcie emocjonalne zwykle płyną obficie.",
+		"Jowisz dodaje otuchy uczuciom Księżyca: więź jest pełna nadziei, życzliwości i swobodnej otwartości.",
+		"Wielkoduszny styl Jowisza może przeoczać cichsze potrzeby Księżyca: pomaga hojność dopasowana do prawdziwych uczuć."
+	],
+	"moon-saturn": [
+		"Saturn stabilizuje nastroje Księżyca: lojalny, opiekuńczy kontakt, który może też być odczuwany jako powściągliwość.",
+		"Saturn zwykle daje Księżycowi poczucie bezpieczeństwa: troska rośnie stopniowo, a więź z czasem staje się niezawodna.",
+		"Księżycowi, który potrzebuje ciepła, Saturn może wydawać się chłodny: ograniczenia czasem ranią, a cierpliwe zapewnienia budują zaufanie."
+	],
+	"moon-uranus": [
+		"Uran elektryzuje uczucia Księżyca: nieprzewidywalny kontakt, porywający, a czasem wytrącający z równowagi.",
+		"Uran odświeża nastroje Księżyca: otwartość i niespodzianki utrzymują uczucia żywymi, nie odbierając ukojenia.",
+		"Uran może zaburzać potrzebę bezpieczeństwa Księżyca: nagłe zmiany potrafią niepokoić, a jasne zapewnienia pomagają uczuciom się uspokoić."
+	],
+	"moon-neptune": [
+		"Księżyc i Neptun stapiają się w uczuciach: intuicyjna, marzycielska więź, która wymaga też jasnych granic.",
+		"Współczucie płynie łatwo: Neptun wyczuwa nastroje Księżyca, a połączenie jest łagodne i pełne wyobraźni.",
+		"Neptun może zamazywać uczucia Księżyca: nastroje bywają źle odczytywane albo idealizowane, a proste, szczere słowa pomagają."
+	],
+	"moon-pluto": [
+		"Pluton budzi najgłębsze uczucia Księżyca: intensywny, pochłaniający kontakt, w którym emocje są bardzo silne.",
+		"Pluton zwykle pogłębia zaufanie Księżyca: emocjonalna szczerość może leczyć dawne rany, a bliskość z czasem rośnie.",
+		"Pluton może mocno naciskać na uczucia Księżyca: czasem budzi się zaborczość, a otwarta rozmowa o potrzebach zwykle przynosi ulgę."
+	],
+	"moon-node": [
+		"Księżyc czuje się jak w domu na ścieżce Węzła: opiekuńcze połączenie, które może wydawać się jednocześnie znajome i znaczące.",
+		"Księżyc zwykle z troską wspiera rozwój Węzła: emocjonalne ukojenie sprawia, że nowe kroki wydają się bezpieczne.",
+		"Strefa komfortu Księżyca i kierunek Węzła mogą się rozchodzić: znajome nawyki czasem hamują rozwój, a łagodne kroki ułatwiają drogę."
+	],
+	"moon-asc": [
+		"Księżyc stoi na ascendencie: od razu pojawia się poczucie ukojenia, a emocje łatwo odczytać i wyrazić.",
+		"Sposób bycia ascendentu uspokaja Księżyc: bliskość w tym kontakcie zwykle rośnie szybko i naturalnie.",
+		"Nastroje Księżyca i sposób bycia ascendentu mogą na początku nie pasować: cierpliwość pomaga uczuciom i stylowi znaleźć wspólny rytm."
+	],
+	"moon-mc": [
+		"Księżyc troszczy się o cele MC: emocjonalne wsparcie kariery i życia publicznego może być tu silne.",
+		"Księżyc zwykle pielęgnuje ambicje MC: cele zawodowe są otoczone troską, a stałe wsparcie przychodzi naturalnie.",
+		"Księżyc, spragniony domu i ukojenia, może rywalizować z publicznymi celami MC: równowaga między domem a pracą wymaga uważności."
+	],
+	"mercury-mercury": [
+		"Podobny sposób myślenia i mówienia: pomysły szybko się łączą, a rozmowa może płynąć bez wysiłku.",
+		"Umysły pracują zgodnie: zrozumienie przychodzi szybko, dzięki czemu rozmowa, nauka i planowanie są łatwe.",
+		"Różne sposoby myślenia i mówienia: nieporozumienia się zdarzają, a cierpliwość zamienia dyskusję w naukę."
+	],
+	"mercury-venus": [
+		"Wenus lubi sposób myślenia Merkurego: rozmowa jest przyjemna, życzliwa i często żartobliwa, z podobnym upodobaniem do idei.",
+		"Dobre słowa płyną łatwo: Merkury wyraża pomysły, które podobają się Wenus, a Wenus wnosi do rozmowy wdzięk.",
+		"Bezpośredniość Merkurego może zgrzytać w zetknięciu z Wenus, która pragnie harmonii: taktowne słowa pomagają zachować ciepło rozmowy."
+	],
+	"mercury-mars": [
+		"Mars dodaje energii myśleniu Merkurego: szybkie, żywe rozmowy i śmiałe pomysły, a gdy emocje rosną, możliwe są spory.",
+		"Pomysły zamieniają się w działanie: Merkury planuje, a Mars rusza do dzieła, co sprzyja żwawym rozmowom i wspólnym projektom.",
+		"Mars może napierać na pomysły Merkurego: dyskusje czasem stają się ostre, a zwolnienie tempa pomaga zachować konstruktywny ton."
+	],
+	"mercury-jupiter": [
+		"Jowisz poszerza myślenie Merkurego: wielkie idee, nauka i pełne nadziei plany zwykle wypełniają długie rozmowy.",
+		"Dobra rozmowa przychodzi naturalnie: Jowisz dodaje skrzydeł pomysłom Merkurego, a nauka, humor i wspólne plany rozkwitają.",
+		"Szeroka perspektywa Jowisza może pomijać szczegóły Merkurego: plany czasem za bardzo się rozrastają, a sprawdzenie faktów trzyma pomysły przy ziemi."
+	],
+	"mercury-saturn": [
+		"Saturn nadaje pomysłom Merkurego strukturę: poważne, rozważne rozmowy, które mogą zamieniać plany w coś trwałego.",
+		"Saturn ugruntowuje myślenie Merkurego: jasne plany, solidne ustalenia i cierpliwa nauka przychodzą łatwo.",
+		"Saturn może podważać albo spowalniać pomysły Merkurego: rozmowa czasem przypomina ocenianie, a zachęta pomaga myślom płynąć."
+	],
+	"mercury-uranus": [
+		"Uran rozpala umysł Merkurego: błyskotliwe, niezwykłe rozmowy pełne nowych pomysłów i niespodzianek.",
+		"Oryginalne pomysły płyną łatwo: Uran inspiruje Merkurego, a rozmowa bywa szybka, kreatywna i zabawna.",
+		"Uran może wstrząsać myśleniem Merkurego: nagłe opinie lub zmiany planów czasem budzą tarcia, a otwarte umysły pomagają."
+	],
+	"mercury-neptune": [
+		"Neptun barwi słowa Merkurego wyobraźnią: rozmowa bywa poetycka i intuicyjna, choć szczegóły mogą umykać.",
+		"Neptun karmi wyobraźnię Merkurego: twórcze rozmowy, wspólne opowieści i łagodne zrozumienie przychodzą łatwo.",
+		"Neptun może rozmywać słowa Merkurego: zdarzają się mgliste plany lub źle zrozumiane wiadomości, a zapisywanie ustaleń pomaga."
+	],
+	"mercury-pluto": [
+		"Pluton pogłębia myślenie Merkurego: intensywne, dociekliwe rozmowy, które zwykle docierają do sedna.",
+		"Pluton wyostrza przenikliwość Merkurego: szczere, głębokie rozmowy mogą odsłaniać ukryte prawdy i rozwiązywać trudne problemy.",
+		"Pluton może mocno naciskać na poglądy Merkurego: dyskusje czasem zamieniają się w starcie charakterów, a słuchanie utrzymuje rozmowę otwartą."
+	],
+	"mercury-node": [
+		"Merkury przemawia do kierunku Węzła: rozmowy mogą wydawać się znaczące i pomagać, by ścieżka rozwoju stawała się jaśniejsza.",
+		"Merkury zwykle karmi rozwój Węzła pomysłami: rozmowy i nauka wskazują świeże kierunki.",
+		"Stare nawyki myślowe Merkurego mogą kłócić się z kierunkiem Węzła: nowe pytania i nowe sposoby myślenia pomagają w rozwoju."
+	],
+	"mercury-asc": [
+		"Merkury stoi tuż na ascendencie: rozmowa zaczyna się łatwo, a sposób bycia szybko zostaje zrozumiany.",
+		"Rozmowa płynie od pierwszego spotkania: Merkuremu podoba się sposób bycia ascendentu, a kontakt pozostaje swobodny.",
+		"Merkury może źle odczytać sposób bycia ascendentu: pierwsze wrażenia bywają mylące, a pytania wszystko wyjaśniają."
+	],
+	"mercury-mc": [
+		"Merkury podsuwa pomysły dążeniom MC: rozmowy mogą być pożyteczne dla kariery, planów i celów publicznych.",
+		"Merkury zwykle wspiera cele MC radą i planowaniem: produktywne połączenie dla pracy i ambicji.",
+		"Merkury może kwestionować kierunek MC: pomysły na karierę i cele czasem się ścierają, a jasne planowanie prowadzi do porozumienia."
+	],
+	"venus-venus": [
+		"Podobne gusta i sposoby okazywania czułości: sympatia przychodzi łatwo, a o wspólne przyjemności nietrudno.",
+		"Czułość i gust płyną w harmonii: życzliwość, piękno i dobre towarzystwo zwykle przychodzą w tej więzi łatwo.",
+		"Różne gusta i sposoby okazywania czułości: przyjemność może znaczyć co innego, a ciekawość tych różnic buduje ciepło."
+	],
+	"venus-mars": [
+		"Ciepło Wenus spotyka zapał Marsa: silna chemia i iskra, którą łatwo przekuć w działanie.",
+		"Przyciąganie płynie naturalnie: Mars zabiega o to, co cieszy Wenus, a czułość i energia dobrze się równoważą.",
+		"Wenus i Mars ciągną w różne strony: chemia może być silna, lecz niespokojna, a cierpliwość zamienia napięcie w żywą iskrę."
+	],
+	"venus-jupiter": [
+		"Jowisz pomnaża ciepło Wenus: hojność, zabawa i czułość zwykle rosną w radosnym, serdecznym kontakcie.",
+		"Życzliwość płynie swobodnie: Jowisz wnosi hojność, a Wenus urok, dzięki czemu wspólny czas jest przyjemnością.",
+		"Jowisz może rozpieszczać Wenus ponad miarę: dobrego bywa za dużo, a umiar sprawia, że przyjemność pozostaje prawdziwa."
+	],
+	"venus-saturn": [
+		"Saturn wnosi do czułości Wenus zaangażowanie: lojalny, trwały kontakt, czasem powściągliwy, ale głęboko niezawodny.",
+		"Saturn zwykle stabilizuje ciepło Wenus: czułość pogłębia się powoli i staje się spokojna, ufna i niezawodna.",
+		"Saturn może być dla Wenus chłodny lub ograniczający: czułość bywa jakby wstrzymywana, a zapewnienia pozwalają ciepłu rosnąć."
+	],
+	"venus-uranus": [
+		"Uran wnosi do świata Wenus dreszcz ekscytacji: nagłe przyciąganie i niezwykła chemia przy silnej potrzebie wolności.",
+		"Uran utrzymuje czułość Wenus świeżą: niespodzianki, wolność i zabawa podtrzymują sympatię.",
+		"Uran może burzyć harmonię, której pragnie Wenus: zmienne nastroje lub potrzeba przestrzeni wymagają elastyczności."
+	],
+	"venus-neptune": [
+		"Wenus i Neptun stapiają się w marzycielską, idealistyczną czułość: tkliwą i inspirującą, choć może wymagać jasnego spojrzenia.",
+		"Neptun łagodzi Wenus współczuciem: połączenie jest delikatne, życzliwe i pełne artystycznej inspiracji.",
+		"Neptun może idealizować Wenus: oczekiwania czasem oddalają się od rzeczywistości, a szczera rozmowa pomaga zachować jasność uczuć."
+	],
+	"venus-pluto": [
+		"Pluton zamienia czułość Wenus w intensywne przyciąganie: magnetyczny kontakt na zasadzie „wszystko albo nic”.",
+		"Pluton zwykle umacnia to, co ceni Wenus: mogą rosnąć głębia, lojalność i trwałe przywiązanie.",
+		"Pluton może mocno trzymać Wenus w uścisku: czasem budzi się zazdrość lub lęk przed utratą, a otwartość i zaufanie przynoszą ulgę."
+	],
+	"venus-node": [
+		"Wenus ogrzewa ścieżkę Węzła: sympatia może wydawać się znacząca, jakby ta więź należała do kierunku, którym warto podążać.",
+		"Wenus zwykle osładza rozwój Węzła: sympatia i wsparcie sprawiają, że nowe kierunki wydają się mile widziane.",
+		"Wenus może przedkładać łatwe przyjemności nad kierunek Węzła: wygoda czasem odciąga od rozwoju, a łagodne skupienie pomaga."
+	],
+	"venus-asc": [
+		"Wenus stoi na ascendencie: natychmiastowa sympatia, urok i uznanie od pierwszego spotkania.",
+		"Wenus lgnie do stylu ascendentu: wrażenia są przyjemne od początku, a sympatia łatwo rośnie.",
+		"Gust Wenus i sposób bycia ascendentu mogą się rozmijać: pierwsze wrażenia bywają mieszane, a ciepło zwykle rośnie z czasem."
+	],
+	"venus-mc": [
+		"Wenus dodaje wdzięku dążeniom MC: czułość i wsparcie w karierze i życiu publicznym mogą być silne.",
+		"Wenus zwykle wnosi urok do celów MC: przyjemne połączenie dla wspólnej pracy i publicznego wizerunku.",
+		"Wenus może woleć lekkość, gdy MC naciska na cele: przyjemność i obowiązek czasem się ścierają, a rozsądna równowaga pomaga."
+	],
+	"mars-mars": [
+		"Podobny zapał i sposób działania: energia dobrze się zgrywa, choć temperament może wybuchać w tym samym momencie.",
+		"Energia płynie zgodnie: działanie, sport i wspólne projekty zwykle idą gładko, w jednym tempie.",
+		"Różne sposoby działania i okazywania siły: mogą pojawić się tarcia lub rywalizacja, a uczciwe zasady kierują energię we właściwą stronę."
+	],
+	"mars-jupiter": [
+		"Jowisz wzmacnia energię Marsa: śmiałe plany, przygoda i entuzjazm zwykle rozkwitają.",
+		"Energia i optymizm dobrze się łączą: Jowisz kibicuje temu, co zaczyna Mars, co sprzyja sportowi, podróżom i wspólnym przedsięwzięciom.",
+		"Jowisz może popychać Marsa do przesady: zdarza się nadmierna pewność siebie lub pochopne ruchy, a szczypta realizmu utrzymuje plany na właściwym kursie."
+	],
+	"mars-saturn": [
+		"Saturn dyscyplinuje energię Marsa: ciężka praca i wytrwałość mogą wiele osiągnąć, choć wysiłek bywa poważny i wymagający.",
+		"Saturn zwykle ukierunkowuje zapał Marsa: cierpliwość i wysiłek łączą się w stałe, trwałe rezultaty.",
+		"Saturn może blokować lub spowalniać Marsa: frustracja czasem narasta, a jasne ustalenia pomagają energii płynąć."
+	],
+	"mars-uranus": [
+		"Uran ładuje Marsa niespokojnym podekscytowaniem: śmiałe, nieprzewidywalne działania i porywająca, czasem wybuchowa energia.",
+		"Uran inspiruje Marsa do śmiałych kroków: pomysłowe idee i szybkie działanie dobrze się sprawdzają we wspólnych projektach.",
+		"Uran może prowokować Marsa: czasem wybuchają nagłe spięcia lub zniecierpliwienie, a przestrzeń na niezależność uspokaja sytuację."
+	],
+	"mars-neptune": [
+		"Neptun łagodzi Marsa wyobraźnią: działanie może być natchnione, choć motywy czasem wydają się niejasne.",
+		"Z Neptunem jako przewodnikiem energia Marsa może płynąć ku twórczym, opiekuńczym lub idealistycznym celom.",
+		"Neptun może dezorientować Marsa: energia czasem się rozprasza, a motywy bywają źle odczytywane, więc jasne intencje pomagają."
+	],
+	"mars-pluto": [
+		"Pluton wzmacnia zapał Marsa: potężny, zdeterminowany kontakt z ogromną energią, która potrzebuje konstruktywnego ujścia.",
+		"Pluton umacnia determinację Marsa: głęboka stanowczość i skupiony wysiłek mogą wiele zdziałać.",
+		"Mars i Pluton mogą się ścierać jak dwie silne wole: czasem pojawia się walka o kontrolę, a szacunek zamienia tę siłę w rozwój."
+	],
+	"mars-node": [
+		"Mars wprawia kierunek Węzła w ruch: ten kontakt może dodawać odwagi i energii na drodze rozwoju i nowych początków.",
+		"Mars zwykle wspiera ścieżkę Węzła działaniem: wspólny wysiłek i zdrowe wyzwania pomagają stawiać nowe kroki.",
+		"Mars może napierać na kierunek Węzła: niecierpliwość potrafi wykoleić rozwój, a wytrwały wysiłek utrzymuje właściwy kurs."
+	],
+	"mars-asc": [
+		"Mars stoi tuż na ascendencie: silna energia i natychmiastowe reakcje, ekscytujące, a czasem trochę zadziorne.",
+		"Mars dodaje energii sposobowi, w jaki ascendent wychodzi do świata: w tym kontakcie rosną pewność siebie i odwaga.",
+		"Mars może rzucać wyzwanie sposobowi bycia ascendentu: tarcia pojawiają się szybko, a spokojne reakcje pomagają wygładzić ostre krawędzie."
+	],
+	"mars-mc": [
+		"Mars popycha cele MC naprzód: energia i ambicja idą w jednym kierunku, co sprzyja wspólnej pracy.",
+		"Mars napędza ambicje MC: wysiłek i cele zawodowe dobrze współgrają, co pomaga doprowadzać sprawy do końca.",
+		"Mars może napierać na kierunek MC: możliwa jest rywalizacja o cele, a praca zespołowa zamienia to napięcie w postęp."
+	],
+	"jupiter-jupiter": [
+		"Podobne przekonania i nadzieje: wspólne wartości, humor i podobne poczucie tego, co nadaje życiu sens.",
+		"Nadzieje i przekonania dobrze współgrają: nauką, podróżami i hojnymi planami łatwo się dzielić, a optymizm rośnie.",
+		"Różne przekonania lub drogi rozwoju: wartości czasem się ścierają, a otwarte umysły mogą poszerzyć perspektywę."
+	],
+	"jupiter-saturn": [
+		"Nadzieja Jowisza spotyka ostrożność Saturna: wizja i realizm łączą się, co sprzyja budowaniu czegoś trwałego.",
+		"Jowisz wnosi wizję, a Saturn plan: rozwój i struktura dobrze się równoważą, co ułatwia stały postęp.",
+		"Jowisz chce rozmachu, a Saturn hamuje: optymizm i ostrożność mogą się ścierać, a uzgodnione tempo pomaga."
+	],
+	"jupiter-uranus": [
+		"Jowisz i Uran rozpalają ducha przygody: ekscytujące pomysły, szczęśliwe zbiegi okoliczności i wspólna miłość do wolności.",
+		"Jowisz zwykle wita oryginalność Urana z otwartością: rozwój przychodzi przez nowe pomysły i zaskakujące szanse.",
+		"Uran może wywracać plany Jowisza nagłymi zmianami: niepokój czasem rośnie, a elastyczność sprawia, że przygoda pozostaje zabawą."
+	],
+	"jupiter-neptune": [
+		"Jowisz i Neptun łączą się w wierze i wyobraźni: inspirujące ideały, współczucie i wielkie marzenia.",
+		"Jowisz daje wyobraźni Neptuna przestrzeń do wzrostu: życzliwość, twórczość i wspólne ideały przychodzą łatwo.",
+		"Jowisz może nadmuchiwać marzenia Neptuna: nadzieje czasem odrywają się od rzeczywistości, a praktyczne kroki trzymają ideały przy ziemi."
+	],
+	"jupiter-pluto": [
+		"Jowisz i Pluton łączą się w ambicji: potężny kontakt sprzyjający rozwojowi, wpływom i głębokim zmianom.",
+		"Jowisz wnosi nadzieję w głębię Plutona: poważne zmiany zwykle wydają się dobre, a wielkie cele stają się osiągalne.",
+		"Jowisz może rozdmuchiwać ambicje Plutona: apetyt na coraz więcej może obciążać więź, a pokora utrzymuje rozwój w zdrowych granicach."
+	],
+	"jupiter-node": [
+		"Jowisz otwiera ścieżkę Węzła: ta więź może wydawać się szczęśliwa i wspierać rozwój w znaczącym kierunku.",
+		"Jowisz zwykle sprzyja kierunkowi Węzła: optymizm, dobra rada i nowe szanse sprawiają, że rozwój wydaje się możliwy.",
+		"Jowisz może podsuwać łatwe opcje, które odciągają od kierunku Węzła: pomaga skupienie na prawdziwym rozwoju."
+	],
+	"jupiter-asc": [
+		"Jowisz wschodzi razem z ascendentem: ciepło, hojność i dobry humor zwykle widać od pierwszego spotkania.",
+		"Jowisz wzmacnia pewność siebie ascendentu: sposób wychodzenia do świata nabiera śmiałości, a humor przychodzi łatwo.",
+		"Entuzjazm Jowisza może być za duży dla sposobu bycia ascendentu: lżejsze, łagodniejsze podejście pomaga zachować serdeczność."
+	],
+	"jupiter-mc": [
+		"Jowisz poszerza dążenia MC: ten kontakt może przynosić zachętę i nowe możliwości w karierze i życiu publicznym.",
+		"Jowisz otwiera drzwi przed MC: dobra rada i hojne wsparcie mogą pomóc ambicjom rosnąć.",
+		"Jowisz może obiecywać MC więcej, niż to realne: wielkie plany zawodowe czasem wyprzedzają fakty, a kroki stawiane twardo na ziemi pomagają."
+	],
+	"saturn-saturn": [
+		"Podobne poczucie obowiązku i wyczucie czasu: wspólna powaga wobec zobowiązań i spokojne podejście do życia.",
+		"Zaangażowanie płynie zgodnie: granice są zwykle szanowane, a więź z czasem rośnie w siłę.",
+		"Różne wyobrażenia o obowiązku i właściwym czasie: zasady i powinności mogą się ścierać, a cierpliwe rozmowy prowadzą do uczciwych ustaleń."
+	],
+	"saturn-uranus": [
+		"Struktura Saturna spotyka dążenie Urana do zmian: tradycja i nowe idee się mieszają, co bywa twórcze albo napięte.",
+		"Saturn daje śmiałym pomysłom Urana solidne ramy: zmiany zwykle przebiegają spokojnie i realistycznie.",
+		"Zasady Saturna i wolność Urana mogą się zderzać: napięcie między stabilnością a zmianą wymaga kompromisu."
+	],
+	"saturn-neptune": [
+		"Saturn nadaje kształt marzeniom Neptuna: ideały mogą się urzeczywistniać, choć czasem dochodzą do głosu wątpliwości i ostrożność.",
+		"Saturn zwykle ugruntowuje wyobraźnię Neptuna: wizja staje się praktyczna, a troska przybiera stałą, niezawodną formę.",
+		"Realizm Saturna może tłumić marzenia Neptuna: możliwe są rozczarowania, a cierpliwe wsparcie podtrzymuje nadzieję."
+	],
+	"saturn-pluto": [
+		"Saturn i Pluton łączą się w wytrwałości: poważny, potężny kontakt, który może unieść duże ciężary i przetrwać długo.",
+		"Saturn ukierunkowuje intensywność Plutona: z tego kontaktu może wyrosnąć głębokie zaangażowanie i powolna, trwała przemiana.",
+		"Saturn potrzebuje kontroli, a Pluton władzy, i te potrzeby mogą się zderzyć: presja bywa coraz większa, a szczera rozmowa pomaga rozładować napięcie."
+	],
+	"saturn-node": [
+		"Saturn kotwiczy ścieżkę Węzła: ta więź może wydawać się poważna i ważna dla długofalowego rozwoju.",
+		"Saturn zwykle nadaje kierunkowi Węzła strukturę: cierpliwe prowadzenie i stałe wsparcie pomagają rozwojowi zapuścić korzenie.",
+		"Saturn może ciążyć kierunkowi Węzła: obowiązki i ostrożność czasem spowalniają rozwój, a małe, regularne kroki pozwalają iść dalej."
+	],
+	"saturn-asc": [
+		"Saturn stoi na ascendencie: poważna, opiekuńcza obecność od samego początku, która może wydawać się nieco surowa.",
+		"Saturn nadaje ascendentowi aurę niezawodności: zaufanie i szacunek rosną z czasem.",
+		"Saturn może wydawać się krytyczny wobec stylu ascendentu: oceny czasem ciążą, a życzliwe słowa rozładowują atmosferę."
+	],
+	"saturn-mc": [
+		"Saturn wspiera cele MC dyscypliną: poważny, pożyteczny kontakt dla kariery budowanej w długiej perspektywie.",
+		"Saturn daje ambicjom MC plan: solidna rada i stały postęp przychodzą z czasem.",
+		"Saturn może zdawać się blokować cele MC: opóźnienia i ostrożność czasem frustrują, a cierpliwość zwykle się opłaca."
+	],
+	"uranus-node": [
+		"Uran wnosi niespodzianki na ścieżkę Węzła: ta więź może przynosić nagłe zmiany kierunku i świeży rozwój.",
+		"Uran uwalnia kierunek Węzła: nieoczekiwane pomysły i szanse otwierają nowe drogi rozwoju.",
+		"Uran może spychać kierunek Węzła z kursu: nagłe zwroty potrafią zachwiać rozwojem, a otwartość na zmiany pomaga."
+	],
+	"uranus-asc": [
+		"Uran rozpala ascendent: ekscytujące, niezwykłe pierwsze wrażenie i więź, w której zawsze coś się dzieje.",
+		"Uran wnosi świeży powiew w sposób, w jaki ascendent wychodzi do świata: nowy wygląd, nowe pomysły i poczucie zabawy.",
+		"Uran może wstrząsać sposobem bycia ascendentu: nagłe, nieoczekiwane reakcje czasem wytrącają z równowagi, a odrobina cierpliwości przywraca spokój."
+	],
+	"uranus-mc": [
+		"Uran wstrząsa dążeniami MC: ten kontakt może wywoływać nieoczekiwane zmiany w karierze lub śmiałe nowe kierunki.",
+		"Uran zwykle inspiruje cele MC: oryginalne pomysły i świeże podejście mogą pomagać w pracy i życiu publicznym.",
+		"Uran może zakłócać plany MC: nagłe zmiany czasem burzą kroki zawodowe, a elastyczne podejście pozwala pracy iść naprzód."
+	],
+	"neptune-node": [
+		"Neptun inspiruje ścieżkę Węzła: ten kontakt może przynosić marzycielskie, duchowe poczucie kierunku i wspólne ideały.",
+		"Neptun zwykle prowadzi rozwój Węzła ze współczuciem: wyobraźnia i życzliwość wskazują drogę naprzód.",
+		"Neptun może zamazywać kierunek Węzła: cele czasem wydają się mgliste lub niepewne, a jasne, proste drogowskazy pomagają."
+	],
+	"neptune-asc": [
+		"Neptun spowija ascendent mgiełką: marzycielskie, czarujące pierwsze wrażenie, w którym może być nieco myślenia życzeniowego.",
+		"Neptun nadaje sposobowi bycia ascendentu łagodny blask: spotkania są życzliwe i spokojne, z odrobiną magii.",
+		"Neptun może zaciemniać obraz ascendentu: wrażenia bywają źle odczytywane lub idealizowane, a szczerość przywraca ostrość."
+	],
+	"neptune-mc": [
+		"Neptun wnosi wizję w dążenia MC: ten kontakt może inspirować twórcze, opiekuńcze lub idealistyczne cele w życiu publicznym.",
+		"Neptun zwykle inspiruje pracę MC: wyobraźnia i współczucie mogą nadawać celom zawodowym głębszy sens.",
+		"Neptun może sprawiać, że cele MC stają się mgliste: plany zawodowe czasem dryfują lub rozczarowują, a jasne, praktyczne kroki pomagają."
+	],
+	"pluto-node": [
+		"Pluton pogłębia ścieżkę Węzła: przemieniający kontakt, który może wydawać się ważny dla kierunku, jaki obiera życie.",
+		"Pluton zwykle dodaje siły rozwojowi Węzła: głęboka, szczera przemiana może czynić drogę naprzód jaśniejszą i mocniejszą.",
+		"Pluton może mocno naciskać na kierunek Węzła: intensywność czasem zbyt przyspiesza rozwój, a cierpliwość pozwala zmianom się ułożyć."
+	],
+	"pluto-asc": [
+		"Pluton spotyka ascendent z całą intensywnością: magnetyczne, potężne pierwsze wrażenie, które zwykle sięga głęboko.",
+		"Pluton dodaje ascendentowi mocy: sposób wychodzenia do świata zyskuje głębię, siłę i cichą pewność.",
+		"Pluton może przytłaczać sposób bycia ascendentu: intensywność czasem wydaje się zbyt silna, a lżejsze podejście buduje zaufanie."
+	],
+	"pluto-mc": [
+		"Pluton przemienia dążenia MC: ten kontakt może mieć potężny, trwały wpływ na karierę i ambicje.",
+		"Pluton zwykle wzmacnia determinację MC: skupienie i stanowczość mogą pomóc w realizacji celów publicznych.",
+		"Pluton może rzucać wyzwanie kierunkowi MC: czasem pojawia się walka o wpływy lub cele, a szacunek sprawia, że ambicja pozostaje uczciwa."
+	],
+	"node-node": [
+		"Podobny kierunek życia: wspólne poczucie tego, gdzie leży rozwój, co może nadawać tej więzi sens.",
+		"Ścieżki rozwoju dobrze się zgrywają: Węzły zwykle wskazują zgodne kierunki, więc postęp może wydawać się wspólny.",
+		"Węzły wskazują różne kierunki: ścieżki rozwoju mogą się krzyżować, a ten kontrast potrafi wiele nauczyć."
+	],
+	"node-asc": [
+		"Węzeł stoi na ascendencie: pierwsze spotkanie może wydawać się znaczące, jakby wskazywało drogę rozwoju.",
+		"Węzeł dobrze przyjmuje styl ascendentu: sposób wychodzenia do świata może sprzyjać rozwojowi.",
+		"Kierunek Węzła i sposób bycia ascendentu mogą się ścierać: rozwój wymaga nowych sposobów wychodzenia do świata."
+	],
+	"node-mc": [
+		"Węzeł łączy się z MC: kierunek życia i cele zawodowe mogą zejść się w znaczący sposób.",
+		"Węzeł zwykle wspiera cele MC: rozwój osobisty i ambicje publiczne mogą iść w jednym rytmie.",
+		"Kierunek Węzła i cele MC mogą się rozchodzić: kariera i rozwój wewnętrzny czasem walczą o uwagę i wymagają równowagi."
+	],
+	"asc-asc": [
+		"Podobny sposób wychodzenia do świata: maniery i styl są zgodne, więc swoboda zwykle pojawia się od początku.",
+		"Style dobrze się zgrywają: dwa ascendenty są w harmonii, więc codzienny kontakt i wspólne wyjścia są swobodne.",
+		"Różne sposoby wychodzenia do świata: pierwsze wrażenia mogą się ścierać, choć kontrast bywa źródłem zaciekawienia."
+	],
+	"asc-mc": [
+		"Ascendent stoi na MC: osobisty styl i publiczne cele idą w parze, co pomaga we wspólnej pracy na widoku.",
+		"Styl ascendentu pasuje do celów MC: dobra prezencja dla wspólnej pracy i reputacji.",
+		"Sposób bycia ascendentu może nie pasować do celów MC: styl i publiczny wizerunek bywają rozbieżne, dopóki nie znajdzie się wspólny ton."
+	],
+	"mc-mc": [
+		"Podobne cele i podobny kierunek kariery: ambicje łatwo zrozumieć, a wspólny publiczny cel może się rozwijać.",
+		"Ambicje dobrze się zgrywają: dwa MC zwykle wspierają dążenia i reputację, co sprzyja pracy na wspólny rezultat.",
+		"Różne cele lub ścieżki zawodowe: ambicje mogą rywalizować o czas i uwagę, a szacunek dla różnych celów to łagodzi."
+	]
+}
