@@ -17,6 +17,7 @@
 	import WheelSparks from '$lib/wheel/WheelSparks.svelte';
 	import { withoutTelegramParams } from '$lib/share/telegram';
 	import { decodeShare, type ShareState } from '$lib/share/link';
+	import { clearChartLink } from '$lib/ui/chartLink';
 	import { pairFragment, parsePair, parseShort, shareFragment, type PairLink, type ShortLink } from '$lib/share/short';
 	import { resolveSharedPlace } from '$lib/places/sharedPlace';
 	import type { Place } from '$lib/form/types';
@@ -256,6 +257,8 @@
 		// SvelteKit's replaceState throws here (the router is not ready yet), so the history API it is.
 		const clean = withoutTelegramParams(location.hash);
 		if (clean !== location.hash) history.replaceState(history.state, '', location.pathname + location.search + clean);
+		// Nothing to open after all (an unreadable "#"): the empty form's small wheel.
+		if (!location.hash || isTabHash(location.hash) || !(parsePair(location.hash) || parseShort(location.hash) || decodeShare(location.hash))) clearChartLink();
 		if (isTabHash(location.hash)) openTabFromLink();
 		else if (location.hash) openShared();
 		else {
@@ -633,7 +636,7 @@
 	// A link that opens a chart keeps the full-size wheel from the first paint (src/app.html marks it): drop the mark
 	// once the chart is on screen or the link could not open one, so the empty form after it has the small wheel.
 	$effect(() => {
-		if (showResult || engineError || linkNote) document.documentElement.removeAttribute('data-chart-link');
+		if (showResult || engineError || linkNote) clearChartLink();
 	});
 	let pins = $state<{ stage: number; panel: number } | null>(null);
 	// Measured against the row itself, not the window: moving an element to the top for the measurement
@@ -961,9 +964,11 @@
 		.hero { grid-template-columns: minmax(0, 1fr); padding: 0.375rem 1rem 0.875rem; gap: 0.75rem; min-height: 0; flex: none; }
 		.panel { padding: 1.375rem 1.125rem 1.25rem; }
 		/* The empty form's wheel is smaller on phones, so the form starts on the first screen (owner's pick,
-		   2026-11-24); a cast chart grows it back to full size. A link that opens a chart keeps it full size. */
-		.wheel-box, .stage :global(svg) { transition: max-width 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
-		:global(html:not([data-chart-link])) .hero.home .wheel-box, :global(html:not([data-chart-link])) .hero.home .stage :global(svg) { max-width: min(62vw, 15rem); }
+		   2026-11-24): about a third of the screen's height, so a tablet's stays in proportion. A cast chart grows
+		   it back to full size (animated); going back to the form shrinks it at once, so the scroll to the form
+		   lands where it is measured. A link that opens a chart keeps it full size (src/lib/ui/chartLink.ts). */
+		.hero:not(.home) .wheel-box, .hero:not(.home) .stage :global(svg) { transition: max-width 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+		:global(html:not([data-chart-link])) .hero.home .wheel-box, :global(html:not([data-chart-link])) .hero.home .stage :global(svg) { max-width: min(62vw, max(33svh, 12rem)); }
 		.data { width: auto; margin: 0.25rem 0.5rem 2.25rem; padding: 0.875rem 0.75rem 1.25rem; }
 	}
 </style>

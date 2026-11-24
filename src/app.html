@@ -15,9 +15,10 @@
 				t === 'light' || t === 'dark' ? t : matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
 			// A link to the Compatibility tab: the page is built with the Natal chart tab open, so the form card stays
 			// blank until the app has switched tabs (the page removes the mark; the timer is a safety net).
-			// A link with a chart after "#": the page opens it at once, so the phone's first screen keeps the full-size
-			// wheel rather than the empty form's small one (the page removes the mark once the chart is shown).
-			if (location.hash.length > 1 && location.hash !== '#compatibility') document.documentElement.setAttribute('data-chart-link', '');
+			// A link with a chart after "#" (a date first, or an old base64 link; Telegram's own parameters left out):
+			// the page opens it at once, so the phone's first screen keeps the full-size wheel rather than the empty
+			// form's small one. The page removes the mark (src/lib/ui/chartLink.ts).
+			if (/^#(\d{4}-|[A-Za-z0-9_-]{40,}$)/.test(location.hash.split(/[&?]tgWebApp/)[0])) document.documentElement.setAttribute('data-chart-link', '');
 			if (location.hash === '#compatibility') {
 				document.documentElement.setAttribute('data-tab-pending', '');
 				setTimeout(function () { document.documentElement.removeAttribute('data-tab-pending'); }, 3000);
