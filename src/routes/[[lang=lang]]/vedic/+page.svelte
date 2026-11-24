@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { clearChartLink } from '$lib/ui/chartLink';
 	import type { PageData } from './$types';
 	import { onMount, tick } from 'svelte';
 	import { cubicInOut } from 'svelte/easing';
@@ -151,6 +152,12 @@
 		track('vedic_style', { style: next });
 	}
 
+	// A link that opens a chart keeps the full-size square from the first paint (src/app.html marks it): drop the
+	// mark once the chart is on screen or the link could not open one.
+	$effect(() => {
+		if (result || engineError) clearChartLink();
+	});
+
 	onMount(() => {
 		reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 		if (reduced) swap = { duration: 0, easing: cubicInOut };
@@ -163,7 +170,11 @@
 		people.load();
 		initEphemeris().then(() => (engineReady = true), () => (engineError = msg.errors.engine));
 		if (readVedicHash(location.hash)) void openShared();
-		else takeFormDraft();
+		else {
+			// No chart in the address after all: the empty form's small square.
+			clearChartLink();
+			takeFormDraft();
+		}
 		window.addEventListener('hashchange', onHash);
 		return () => {
 			// A cast or link lookup still waiting must not start anything once the page is gone.
@@ -611,6 +622,10 @@
 	}
 	@media (max-width: 53.75em), (pointer: coarse) and (max-height: 32em) {
 		.hero { grid-template-columns: 1fr; padding: 0.375rem 1rem 0.875rem; gap: 0.75rem; min-height: 0; flex: none; }
+		/* As on the home page: the empty form's square is smaller, so the form starts on the first screen; the cast
+		   chart grows it to full size (animated), and a link that opens a chart keeps it full size. */
+		.hero.result .chart-card, .hero.result .square { transition: max-width 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+		:global(html:not([data-chart-link])) .hero:not(.result) .chart-card, :global(html:not([data-chart-link])) .hero:not(.result) .square { max-width: min(62vw, max(33svh, 12rem)); }
 		.panel { padding: 1.375rem 1.125rem 1.25rem; }
 		/* One column: the panel sits under the chart and scrolls with the page. */
 		.hero.result .panel { position: static; }

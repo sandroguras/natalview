@@ -20,8 +20,9 @@ instructions for Claude sessions on top of it.
   deployment reaches Ready before saying it's live.
 - Don't deploy with the Vercel CLI, from plain copies or under another author: if Vercel blocks a deployment, tell the
   owner what its message says.
-- natalview.com can't be opened from a cloud session (the network blocks it): check the live site through the Vercel
-  API (the production deployment for the merged commit) and say that the pages themselves weren't loaded.
+- Check the live site through the Vercel API (the production deployment for the merged commit). Since 2026-11-24 the
+  environment allows natalview.com and has a Vercel token for `api.vercel.com` (it sees the site's project only, not
+  the bot's).
 
 ## Working notes
 
@@ -35,5 +36,3 @@ instructions for Claude sessions on top of it.
 
 - None. The last four (pair summary says "your Venus", a saved person's and two saved people's reading endings and
   titles, long names in the picture chips) were done on 2026-11-24.
-- The phone first-screen options (`?first=small|form|jump`, home page) are temporary: once the owner picks one, make
-  it the layout and remove the switch.

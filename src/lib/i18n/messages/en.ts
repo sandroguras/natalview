@@ -336,7 +336,7 @@ const en = {
 		named: (sign: string, name: string) => `${sign} (${name})`,
 		shared: 'Shared compatibility',
 		counts: (total: number, harmonious: number, tense: number, conjunctions: number) =>
-			`${total} ${total === 1 ? 'aspect' : 'aspects'} between your charts: ${harmonious} harmonious, ${tense} tense, ${conjunctions} ${conjunctions === 1 ? 'conjunction' : 'conjunctions'}.`,
+			`${total} ${total === 1 ? 'aspect' : 'aspects'} between the two charts: ${harmonious} harmonious, ${tense} tense, ${conjunctions} ${conjunctions === 1 ? 'conjunction' : 'conjunctions'}.`,
 		closest: (list: string) => `The closest: ${list}.`,
 		/** `aLabel` / `bLabel`: null for the visitor's own chart, which is "you" here, never its sign. */
 		contact: (aLabel: string | null, aBody: string, aspect: string, bLabel: string | null, bBody: string) =>

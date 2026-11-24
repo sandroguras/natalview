@@ -17,6 +17,7 @@
 	import WheelSparks from '$lib/wheel/WheelSparks.svelte';
 	import { withoutTelegramParams } from '$lib/share/telegram';
 	import { decodeShare, type ShareState } from '$lib/share/link';
+	import { clearChartLink } from '$lib/ui/chartLink';
 	import { pairFragment, parsePair, parseShort, shareFragment, type PairLink, type ShortLink } from '$lib/share/short';
 	import { resolveSharedPlace } from '$lib/places/sharedPlace';
 	import type { Place } from '$lib/form/types';
@@ -256,6 +257,8 @@
 		// SvelteKit's replaceState throws here (the router is not ready yet), so the history API it is.
 		const clean = withoutTelegramParams(location.hash);
 		if (clean !== location.hash) history.replaceState(history.state, '', location.pathname + location.search + clean);
+		// Nothing to open after all (an unreadable "#"): the empty form's small wheel.
+		if (!location.hash || isTabHash(location.hash) || !(parsePair(location.hash) || parseShort(location.hash) || decodeShare(location.hash))) clearChartLink();
 		if (isTabHash(location.hash)) openTabFromLink();
 		else if (location.hash) openShared();
 		else {
@@ -630,21 +633,11 @@
 	}
 	let panelEl = $state<HTMLElement | null>(null);
 
-	/**
-	 * TEMPORARY, until the owner picks one: three layouts of the phone's first screen to compare on a preview, by
-	 * ?first=small (a smaller wheel), ?first=form (the form above the wheel) or ?first=jump (a button under the wheel
-	 * that goes to the form). Only before a chart is cast, only at phone widths, and never on natalview.com.
-	 */
-	type FirstScreen = 'small' | 'form' | 'jump';
-	let firstScreen = $state<FirstScreen | null>(null);
-	onMount(() => {
-		const v = new URLSearchParams(location.search).get('first');
-		if (!/(^|\.)natalview\.com$/.test(location.hostname) && (v === 'small' || v === 'form' || v === 'jump')) firstScreen = v;
+	// A link that opens a chart keeps the full-size wheel from the first paint (src/app.html marks it): drop the mark
+	// once the chart is on screen or the link could not open one, so the empty form after it has the small wheel.
+	$effect(() => {
+		if (showResult || engineError || linkNote) clearChartLink();
 	});
-	function jumpToForm() {
-		panelEl?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-		panelEl?.querySelector<HTMLInputElement>('input')?.focus({ preventScroll: true });
-	}
 	let pins = $state<{ stage: number; panel: number } | null>(null);
 	// Measured against the row itself, not the window: moving an element to the top for the measurement
 	// lets the browser's scroll anchoring shift the page under it, and a window-relative measure then read
@@ -788,7 +781,7 @@
 
 <SiteHeader page={addressPage} />
 
-<section class="hero" class:first-small={firstScreen === 'small' && !showResult} class:first-form={firstScreen === 'form' && !showResult}>
+<section class="hero" class:home={!showResult}>
 	<div class="stage" class:sky-on={!!wheelSky} bind:this={stage} style:align-self={pins && 'start'} style:margin-top={pins && `${pins.stage}px`}>
 		{#if paired}<PairSwitch labels={paired.labels} signA={sunOf(paired.a)} signB={sunOf(paired.b)} bind:show />{/if}
 		<div class="wheel-box">
@@ -801,7 +794,6 @@
 			{/key}
 			<WheelSparks quiet={!!chart && t !== Infinity} view={wheelSky ? SKY_VIEW : PLAIN_VIEW} />
 		</div>
-		{#if firstScreen === 'jump' && !showResult}<button class="jump" onclick={jumpToForm}>{msg.form.cast}<span aria-hidden="true">↓</span></button>{/if}
 		{#if shown}<CastStrip chart={shown} t={wheelT} />{/if}
 		{#if skyHere && sky}<SkyBar {sky} onturnon={playSkyBuild} />{/if}
 	</div>
@@ -964,8 +956,6 @@
 		50% { transform: translateY(0.1875rem) scale(1.06); box-shadow: 0 0 1.125rem 0.125rem color-mix(in srgb, var(--metal) 45%, transparent); }
 	}
 	@keyframes arrive { from { opacity: 0; } to { opacity: 1; } }
-	/* TEMPORARY first-screen option "jump": a button under the empty wheel, on phones only. */
-	.jump { display: none; align-items: center; gap: 0.5rem; margin-top: 0.25rem; padding: 0.75rem 1.5rem; min-height: 2.75rem; background: var(--metal); border: 1px solid var(--metal); border-radius: 62rem; color: var(--btn-ink); font: 600 0.875rem var(--sans); }
 	@media (max-width: 53.75em), (pointer: coarse) and (max-height: 32em) {
 		.stage.sky-on { position: relative; top: auto; }
 		.stage.sky-on :global(svg), .stage.sky-on .wheel-box { max-width: min(80svh, 56.25rem); }
@@ -973,10 +963,12 @@
 		/* minmax(0, …): a long row inside (the saved people's chips) scrolls in its place instead of widening the page. */
 		.hero { grid-template-columns: minmax(0, 1fr); padding: 0.375rem 1rem 0.875rem; gap: 0.75rem; min-height: 0; flex: none; }
 		.panel { padding: 1.375rem 1.125rem 1.25rem; }
-		/* TEMPORARY first-screen options (see firstScreen). */
-		.hero.first-small .wheel-box, .hero.first-small .stage :global(svg) { max-width: min(62vw, 15rem); }
-		.hero.first-form .panel { order: -1; }
-		.jump { display: inline-flex; }
+		/* The empty form's wheel is smaller on phones, so the form starts on the first screen (owner's pick,
+		   2026-11-24): about a third of the screen's height, so a tablet's stays in proportion. A cast chart grows
+		   it back to full size (animated); going back to the form shrinks it at once, so the scroll to the form
+		   lands where it is measured. A link that opens a chart keeps it full size (src/lib/ui/chartLink.ts). */
+		.hero:not(.home) .wheel-box, .hero:not(.home) .stage :global(svg) { transition: max-width 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+		:global(html:not([data-chart-link])) .hero.home .wheel-box, :global(html:not([data-chart-link])) .hero.home .stage :global(svg) { max-width: min(62vw, max(33svh, 12rem)); }
 		.data { width: auto; margin: 0.25rem 0.5rem 2.25rem; padding: 0.875rem 0.75rem 1.25rem; }
 	}
 </style>

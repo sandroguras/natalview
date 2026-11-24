@@ -14,7 +14,7 @@ Live at https://natalview.com, in 13 languages.
 ## What the site does
 
 **The chart**
-- Astrolabe-style wheel that builds itself in a short animation, light and dark theme.
+- Astrolabe-style wheel that builds itself in a short animation, light and dark theme. On phones the empty form's wheel is smaller, so the form starts on the first screen; the cast chart grows it to full size.
 - Full data table: planets, Node, Lilith, Chiron, Fortune, Vertex, ASC and MC, houses, retrograde marks, aspects with orbs (applying or separating), elements and modes. Tap a planet for what its sign and house mean, or an aspect for what the two planets mean together.
 - Settings: tropical or sidereal (Lahiri) zodiac, seven house systems, mean or true node.
 - Unknown birth time: the chart is still cast, without houses and Ascendant.
@@ -77,7 +77,6 @@ Every page names its other language versions (hreflang). `/sitemap.xml` lists ev
 
 **Not yet**
 - The "Deep reading, year ahead" button ($3) only measures interest: nothing is charged.
-- Temporary, until one is picked: three layouts of the phone's first screen to compare on a preview, by adding `?first=small` (a smaller wheel), `?first=form` (the form above the wheel) or `?first=jump` (a button under the wheel that goes to the form) to the address. They never apply on natalview.com.
 
 ## Privacy rules for this repository
 
