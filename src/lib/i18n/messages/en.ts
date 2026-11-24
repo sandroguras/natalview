@@ -343,7 +343,8 @@ const en = {
 		shared: 'Shared compatibility',
 		counts: (total: number, harmonious: number, tense: number, conjunctions: number) =>
 			`${total} ${total === 1 ? 'aspect' : 'aspects'} between the two charts: ${harmonious} harmonious, ${tense} tense, ${conjunctions} ${conjunctions === 1 ? 'conjunction' : 'conjunctions'}.`,
-		closest: (list: string) => `The closest: ${list}.`,
+		/** Over the list of the closest contacts, each with its line. */
+		closestHead: 'The closest aspects',
 		/** `aLabel` / `bLabel`: null for the visitor's own chart, which is "you" here, never its sign. */
 		contact: (aLabel: string | null, aBody: string, aspect: string, bLabel: string | null, bBody: string) =>
 			`${aLabel === null ? 'your' : `${aLabel}’s`} ${aBody} ${aspect} ${bLabel === null ? 'your' : `${bLabel}’s`} ${bBody}`,

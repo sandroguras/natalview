@@ -317,7 +317,7 @@ const zh: Messages = {
 		shared: '分享的合盘',
 		counts: (total: number, harmonious: number, tense: number, conjunctions: number) =>
 			`两张星盘之间共有 ${total} 个相位：${harmonious} 个和谐，${tense} 个紧张，${conjunctions} 个合相。`,
-		closest: (list: string) => `最精确的有：${list}。`,
+		closestHead: '最精确的相位',
 		/** `aLabel` / `bLabel`: null for the visitor's own chart, which is "you" here, never its sign. */
 		contact: (aLabel: string | null, aBody: string, aspect: string, bLabel: string | null, bBody: string) =>
 			`${aLabel ?? '你'}的${aBody}与${bLabel ?? '你'}的${bBody}${aspect}`,

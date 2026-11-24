@@ -78,11 +78,9 @@ export function contactText(c: CrossAspect, labels: PairLabels, m: Messages): st
 	return m.pair.contact(labels.whoA, m.bodies[c.a], m.aspects[c.type], labels.whoB, m.bodies[c.b]);
 }
 
-/** Counts of harmonious, tense and conjunction contacts, then the closest ones for the topic. */
-export function pairSummary(cross: CrossAspect[], topic: PairTopic, labels: PairLabels, m: Messages): string {
+/** How many contacts there are: all, harmonious, tense, conjunctions; or that there are none. */
+export function pairCounts(cross: CrossAspect[], m: Messages): string {
 	if (cross.length === 0) return m.pair.noContacts;
 	const count = (...types: CrossAspect['type'][]) => cross.filter((c) => types.includes(c.type)).length;
-	const counts = m.pair.counts(cross.length, count('trine', 'sextile'), count('square', 'opposition'), count('conjunction'));
-	const list = closestContacts(cross, topic).map((c) => contactText(c, labels, m)).join('; ');
-	return `${counts} ${m.pair.closest(list)}`;
+	return m.pair.counts(cross.length, count('trine', 'sextile'), count('square', 'opposition'), count('conjunction'));
 }

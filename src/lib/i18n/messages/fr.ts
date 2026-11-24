@@ -350,7 +350,7 @@ const fr: Messages = {
 		shared: 'Compatibilité partagée',
 		counts: (total: number, harmonious: number, tense: number, conjunctions: number) =>
 			`${count(total, 'aspect', 'aspects')} entre les deux thèmes : ${count(harmonious, 'harmonieux', 'harmonieux')}, ${count(tense, 'tendu', 'tendus')}, ${count(conjunctions, 'conjonction', 'conjonctions')}.`,
-		closest: (list: string) => `Les plus serrés : ${list}.`,
+		closestHead: 'Les aspects les plus serrés',
 		/** `aLabel` / `bLabel`: null for the visitor's own chart, which is "you" here, never its sign. */
 		contact: (aLabel: string | null, aBody: string, aspect: string, bLabel: string | null, bBody: string) =>
 			`${aBody} (${aLabel ?? 'Vous'}) en ${aspect} avec ${bBody} (${bLabel ?? 'Vous'})`,

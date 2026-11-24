@@ -2,7 +2,7 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { findCrossAspects, type CrossAspect } from '$lib/astro/synastry';
 import { pairFixture, type PairFixture } from '$lib/astro/__fixtures__/pair';
 import en from '$lib/i18n/messages/en';
-import { closestContacts, contactText, PAIR_TOPICS, pairLabels, pairSummary, TOPIC_BODIES } from './pair';
+import { closestContacts, contactText, PAIR_TOPICS, pairCounts, pairLabels, TOPIC_BODIES } from './pair';
 
 let fx: PairFixture;
 beforeAll(async () => {
@@ -77,22 +77,20 @@ describe('TOPIC_BODIES', () => {
 	});
 });
 
-describe('pairSummary', () => {
+describe('pairCounts', () => {
 	it('says so when there are no contacts', () => {
-		expect(pairSummary([], 'love', L, en)).toBe(en.pair.noContacts);
+		expect(pairCounts([], en)).toBe(en.pair.noContacts);
 	});
 	it('counts harmonious, tense and conjunctions', () => {
 		const cross = [
 			c('sun', 'moon', 'trine', 1), c('venus', 'mars', 'sextile', 2), c('sun', 'sun', 'square', 3),
 			c('moon', 'moon', 'opposition', 4), c('mars', 'mars', 'conjunction', 5)
 		];
-		expect(pairSummary(cross, 'love', L, en).startsWith(en.pair.counts(5, 2, 2, 1))).toBe(true);
+		expect(pairCounts(cross, en)).toBe(en.pair.counts(5, 2, 2, 1));
 	});
-	it('is the counts followed by the closest contacts', () => {
-		const cross = [c('sun', 'moon', 'trine', 1), c('venus', 'mars', 'sextile', 2)];
-		const list = closestContacts(cross, 'love').map((x) => contactText(x, L, en)).join('; ');
-		expect(pairSummary(cross, 'love', L, en)).toBe(`${en.pair.counts(2, 2, 0, 0)} ${en.pair.closest(list)}`);
-	});
+});
+
+describe('closestContacts', () => {
 	it('picks the closest three among the topic bodies', () => {
 		const cross = [
 			c('saturn', 'node', 'trine', 0.1), c('sun', 'moon', 'trine', 1), c('venus', 'saturn', 'square', 2),
@@ -111,8 +109,8 @@ describe('pairSummary', () => {
 		expect(contactText(c('moon', 'moon', 'trine', 1.3, true), L, en)).toBe('Virgo’s Moon trine Gemini’s Moon');
 	});
 	it('works on the real test pair', () => {
-		const s = pairSummary(findCrossAspects(fx.pairA, fx.pairB), 'love', pairLabels(fx.pairA, fx.pairB, en), en);
-		expect(s).toContain('aspects between the two charts');
-		expect(s).toContain('The closest:');
+		const cross = findCrossAspects(fx.pairA, fx.pairB);
+		expect(pairCounts(cross, en)).toContain('aspects between the two charts');
+		expect(closestContacts(cross, 'love')).toHaveLength(3);
 	});
 });

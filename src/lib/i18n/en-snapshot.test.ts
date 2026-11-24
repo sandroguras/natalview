@@ -7,7 +7,7 @@ import { initEphemeris } from '$lib/astro/ephemeris';
 import { julianDayUT } from '$lib/astro/julian';
 import { DEFAULT_SETTINGS, type Chart } from '$lib/astro/types';
 import { chartSummary } from '$lib/content/placements';
-import { pairLabels, pairSummary, PAIR_TOPICS } from '$lib/content/pair';
+import { closestContacts, contactText, pairCounts, pairLabels, PAIR_TOPICS } from '$lib/content/pair';
 import { findCrossAspects } from '$lib/astro/synastry';
 import { pairFixture } from '$lib/astro/__fixtures__/pair';
 import textsEn from '$lib/content/texts/en.json';
@@ -52,11 +52,16 @@ describe('English output is unchanged', () => {
 		expect(castBlocker({ date: '1990-03-10', time: '', place: null, settings: DEFAULT_SETTINGS }, en)).toBe(misc.blockTime);
 		expect(castBlocker({ date: '1990-03-10', time: '12:00', place: null, settings: DEFAULT_SETTINGS }, en)).toBe(misc.blockPlace);
 	});
+	// The summary was one sentence when recorded; it is now the counts and a list of the closest contacts (each with
+	// a line of its own), so the recording checks that the counts and the contacts still read the same.
 	it('pair summary', async () => {
 		const { pairA, pairB } = await pairFixture();
 		const recorded = JSON.parse(fixture('pair.en.json'));
 		const cross = findCrossAspects(pairA, pairB);
 		const labels = pairLabels(pairA, pairB, en);
-		for (const topic of PAIR_TOPICS) expect(pairSummary(cross, topic, labels, en)).toBe(recorded[topic]);
+		for (const topic of PAIR_TOPICS) {
+			const list = closestContacts(cross, topic).map((c) => contactText(c, labels, en)).join('; ');
+			expect(`${pairCounts(cross, en)} The closest: ${list}.`).toBe(recorded[topic]);
+		}
 	});
 });

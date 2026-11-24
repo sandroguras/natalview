@@ -5,7 +5,8 @@
 	import { dateEcho } from '$lib/time/dates';
 	import type { Chart } from '$lib/astro/types';
 	import type { CrossAspect } from '$lib/astro/synastry';
-	import { pairSummary, type PairLabels, type PairTopic } from '$lib/content/pair';
+	import { closestContacts, contactText, pairCounts, type PairLabels, type PairTopic } from '$lib/content/pair';
+	import { contactMeaning, loadSynastry, type SynastryTexts } from '$lib/content/synastry';
 	import type { ExportMeta } from '$lib/export/aiText';
 	import type { ShareState } from '$lib/share/link';
 	import BotLink from './BotLink.svelte';
@@ -35,6 +36,22 @@
 	} = $props();
 
 	const msg = $derived(i18n.m);
+	/** The lines under the closest contacts, in the page's language; until they load, the contacts stand alone. */
+	let lines = $state<SynastryTexts | null>(null);
+	$effect(() => {
+		let live = true;
+		void loadSynastry(i18n.locale).then((t) => {
+			if (live) lines = t;
+		});
+		return () => {
+			live = false;
+		};
+	});
+	/** "your Mars sextile Tanya's MC" opens its own line, so it starts with a capital. */
+	const capital = (s: string) => s.charAt(0).toLocaleUpperCase(i18n.locale) + s.slice(1);
+	const closest = $derived(
+		closestContacts(cross, topic).map((c) => ({ key: `${c.a}-${c.b}-${c.type}`, text: capital(contactText(c, labels, msg)), line: contactMeaning(lines, c) }))
+	);
 	const sunOf = (c: Chart) => c.points.find((p) => p.id === 'sun')!.sign;
 	const people = $derived([
 		{ who: 'a' as const, chart: chartA, meta: metaA, label: labels.a, sun: sunOf(chartA) },
@@ -86,7 +103,15 @@
 		{/each}
 	</div>
 
-	<p class="blurb">{pairSummary(cross, topic, labels, msg)}</p>
+	<p class="blurb">{pairCounts(cross, msg)}</p>
+	{#if closest.length}
+		<p class="cap">{msg.pair.closestHead}</p>
+		<ul class="closest">
+			{#each closest as c (c.key)}
+				<li><strong>{c.text}</strong>{#if c.line}<span>{c.line}</span>{/if}</li>
+			{/each}
+		</ul>
+	{/if}
 	{#each people as p (p.who)}
 		{#if !p.chart.input.timeKnown}<p class="note">{msg.pair.unknownTime(p.label)}</p>{/if}
 	{/each}
@@ -145,6 +170,12 @@
 	.big3 small { font: 600 0.625rem var(--sans); letter-spacing: 0.13em; text-transform: uppercase; color: var(--dim); }
 	.unknown { font: italic 400 0.8125rem var(--sans); color: var(--faint); }
 	.blurb { color: var(--dim); margin: 0 0 0.875rem; font-size: 0.875rem; }
+	/* The closest contacts: each named, with its line under it. */
+	p.cap { margin: 0 0 0.5rem; }
+	.closest { list-style: none; margin: 0 0 1rem; padding: 0; display: flex; flex-direction: column; gap: 0.75rem; }
+	.closest li { display: flex; flex-direction: column; gap: 0.1875rem; padding-left: 0.75rem; border-left: 1px solid var(--line); }
+	.closest strong { font: 500 0.875rem/1.4 var(--sans); color: var(--ink); overflow-wrap: anywhere; }
+	.closest span { font-size: 0.8125rem; line-height: 1.5; color: var(--dim); }
 	.note { color: var(--metal); font-size: 0.75rem; margin: 0 0 0.625rem; }
 	.actions { margin-top: 1.25rem; }
 	.own { width: 100%; margin-top: 0.75rem; padding: 0.75rem; background: transparent; border: 1px solid var(--line); color: var(--ink); }

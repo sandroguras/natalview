@@ -317,7 +317,7 @@ const ja: Messages = {
 		shared: '共有された相性',
 		counts: (total: number, harmonious: number, tense: number, conjunctions: number) =>
 			`2つのチャートの間に${total}個のアスペクト：調和 ${harmonious}、緊張 ${tense}、コンジャンクション ${conjunctions}。`,
-		closest: (list: string) => `最も正確なもの：${list}。`,
+		closestHead: '最も正確なアスペクト',
 		/** `aLabel` / `bLabel`: null for the visitor's own chart, which is "you" here, never its sign. */
 		contact: (aLabel: string | null, aBody: string, aspect: string, bLabel: string | null, bBody: string) =>
 			`${aLabel ?? 'あなた'}の${aBody}と${bLabel ?? 'あなた'}の${bBody}の${aspect}`,

@@ -1,0 +1,427 @@
+{
+	"sun-sun": [
+		"A shared core nature: similar aims and a similar spark make this bond easy to recognise, though the spotlight may need sharing.",
+		"The Suns flow easily: identities tend to encourage rather than compete, and confidence can grow in this bond.",
+		"Different ways of shining can clash: wills and aims may compete, and respecting the difference can bring real growth."
+	],
+	"sun-moon": [
+		"The Sun’s light falls on the Moon’s feelings: a classic sign of natural fit, warmth and easy understanding.",
+		"The Sun tends to support the Moon’s needs, and the Moon comforts the Sun: a calm, caring flow of give and take.",
+		"What the Sun aims for and what the Moon needs can be out of step: patience with different rhythms can deepen understanding."
+	],
+	"sun-mercury": [
+		"Mercury readily grasps what the Sun is about: talk comes easily, and ideas help the Sun’s aims take shape.",
+		"Purpose and ideas flow well: Mercury puts the Sun’s aims into words, and conversation feels lively and useful.",
+		"Mercury may question or second-guess the Sun’s aims: debates can sharpen thinking when curiosity outweighs criticism."
+	],
+	"sun-venus": [
+		"Venus warmly appreciates the Sun’s true self: liking, kindness and a pleasant ease can fill this connection.",
+		"Affection flows toward the Sun, and the Sun lights up Venus: kindness, fun and good taste are easy to share.",
+		"What Venus finds pleasant and what the Sun finds worthwhile may differ: small compromises tend to keep the warmth alive."
+	],
+	"sun-mars": [
+		"Mars energy fires up the Sun’s purpose: a lively, motivating contact with plenty of drive and, at times, some heat.",
+		"Mars tends to back the Sun’s aims with action: energy and purpose flow together, good for shared projects and adventures.",
+		"Mars can push hard against the Sun’s will: sparks and rivalry may flare, and shared goals give the heat somewhere useful to go."
+	],
+	"sun-jupiter": [
+		"Jupiter believes in the Sun: generosity, encouragement and optimism can grow strongly in this connection.",
+		"Growth comes easily here: Jupiter widens the Sun’s horizons, and good humour and trust tend to follow.",
+		"Jupiter’s enthusiasm may overdo things for the Sun: promises can run ahead of reality, and keeping plans grounded helps."
+	],
+	"sun-saturn": [
+		"Saturn brings structure to the Sun’s purpose: a serious, committed contact with real staying power.",
+		"Saturn steadies the Sun’s aims, and the Sun warms Saturn’s caution: a reliable bond that tends to strengthen with time.",
+		"Saturn may feel like a limit on the Sun’s self-expression: patience and fair expectations can turn the weight into respect."
+	],
+	"sun-uranus": [
+		"Uranus electrifies the Sun’s sense of self: an exciting, unusual connection full of surprise and freedom.",
+		"With Uranus, the Sun feels free to try new things: the bond is refreshing, open and full of bright ideas.",
+		"Uranus may unsettle the Sun’s plans with sudden changes: room for independence keeps this lively contact steady."
+	],
+	"sun-neptune": [
+		"Neptune wraps the Sun in dreams and ideals: an inspiring, tender connection that also asks for clear eyes.",
+		"Imagination and purpose flow together: Neptune softens the Sun with compassion, and shared ideals can inspire.",
+		"Neptune may blur how the Sun is seen: hopes and reality can mix, so plain, honest talk helps the bond stay true."
+	],
+	"sun-pluto": [
+		"Pluto brings depth and intensity to the Sun’s sense of self: a powerful contact that rarely stays on the surface.",
+		"Pluto lends the Sun strength: depth, loyalty and a shared drive to change things for the better can grow here.",
+		"Pluto may press on the Sun’s will: questions of control can come up, and honesty tends to turn that tension into growth."
+	],
+	"sun-node": [
+		"The Sun shines on the Node’s path: this connection may feel meaningful, as if it lights a direction worth growing into.",
+		"The Sun tends to encourage the Node’s direction: growth feels natural, and the bond can help aims become clearer.",
+		"The Sun’s will and the Node’s direction can pull apart: old habits may tempt, and choosing growth keeps the bond moving."
+	],
+	"sun-asc": [
+		"The Sun lights up the Ascendant: a bright first impression and a strong sense of instant recognition.",
+		"In the Sun’s light, the Ascendant’s way of meeting the world feels valued: early impressions are warm, and confidence grows.",
+		"The Sun’s will and the Ascendant’s style can rub: first reactions may be strong, and patience reveals much to learn."
+	],
+	"sun-mc": [
+		"The Sun shines on the Midheaven’s aims: this contact tends to support career, reputation and public goals.",
+		"Purpose flows toward the Midheaven: the Sun can encourage ambitions and help bring recognition in public life.",
+		"The Sun’s personal aims may compete with the Midheaven’s public goals: balancing private and public life asks for care."
+	],
+	"moon-moon": [
+		"Similar emotional needs and moods: comfort is easy to give and receive, and a home-like ease can grow in this bond.",
+		"Feelings flow in tune: needs tend to be understood without many words, which brings calm and steady care.",
+		"Different emotional rhythms: what brings comfort may not match, and learning those needs can deepen the closeness."
+	],
+	"moon-mercury": [
+		"Mercury finds words for the Moon’s feelings: talk feels close and personal, and moods are easy to understand.",
+		"Thinking and feeling flow well: Mercury listens to the Moon’s moods, and the Moon warms Mercury’s ideas.",
+		"Mercury’s logic may miss the Moon’s feelings: words can sting without meaning to, so gentle listening matters."
+	],
+	"moon-venus": [
+		"Venus affection meets the Moon’s need for comfort: a tender, caring contact where kindness comes easily.",
+		"Care and affection flow freely: Venus soothes the Moon, and the Moon helps Venus feel at home.",
+		"Venus and the Moon may show care in different ways: small misreadings of affection can happen, and asking softly helps."
+	],
+	"moon-mars": [
+		"Mars stirs the Moon’s feelings: a lively, spirited contact with strong emotions and plenty of warmth.",
+		"Mars tends to act on the Moon’s needs: energy and emotion work well side by side, giving a caring, protective drive.",
+		"Mars may rush the Moon’s moods: quick tempers and hurt feelings can flare, and slowing down brings the care back."
+	],
+	"moon-jupiter": [
+		"Jupiter lifts the Moon’s spirits: generosity, warmth and emotional support tend to flow in abundance.",
+		"Jupiter encourages the Moon’s feelings: the bond feels hopeful, kind and comfortably open.",
+		"Jupiter’s big-hearted style may overlook the Moon’s quieter needs: matching generosity to real feelings helps."
+	],
+	"moon-saturn": [
+		"Saturn steadies the Moon’s moods: a loyal, protective contact, which can also feel like restraint.",
+		"Saturn tends to give the Moon a sense of safety: care grows steadily, and the bond becomes dependable over time.",
+		"Saturn may feel cool to the Moon’s need for warmth: limits can hurt, and patient reassurance builds trust."
+	],
+	"moon-uranus": [
+		"Uranus excites the Moon’s feelings: an electric, unpredictable contact, thrilling and sometimes unsettling.",
+		"Uranus refreshes the Moon’s moods: openness and surprise keep feelings lively without losing comfort.",
+		"Uranus may disrupt the Moon’s need for security: sudden shifts can unsettle, and clear reassurance helps feelings settle."
+	],
+	"moon-neptune": [
+		"The Moon and Neptune merge in feeling: an intuitive, dreamy bond that also asks for clear limits.",
+		"Compassion flows easily: Neptune senses the Moon’s moods, and the connection feels gentle and imaginative.",
+		"Neptune may blur the Moon’s feelings: moods can be misread or idealised, and plain, honest words help."
+	],
+	"moon-pluto": [
+		"Pluto stirs the Moon’s deepest feelings: an intense, absorbing contact where emotions run strong.",
+		"Pluto tends to deepen the Moon’s trust: emotional honesty can heal old hurts, and closeness grows over time.",
+		"Pluto may press hard on the Moon’s feelings: possessiveness can arise, and openness about needs tends to ease it."
+	],
+	"moon-node": [
+		"The Moon feels at home with the Node’s direction: a nurturing link that may feel familiar and meaningful at once.",
+		"The Moon tends to support the Node’s growth with care: emotional comfort helps new steps feel safe.",
+		"The Moon’s comfort zone and the Node’s direction can pull apart: familiar habits may hold back growth, and gentle steps ease the way."
+	],
+	"moon-asc": [
+		"The Moon sits on the Ascendant: an instant sense of comfort, with feelings easy to read and to share.",
+		"The Ascendant’s manner puts the Moon at ease: closeness tends to grow quickly and naturally in this contact.",
+		"The Moon’s moods and the Ascendant’s manner may not match at first: patience helps feelings and style find a rhythm."
+	],
+	"moon-mc": [
+		"The Moon cares about the Midheaven’s aims: emotional support for career and public life can be strong here.",
+		"The Moon tends to nurture the Midheaven’s ambitions: career goals feel cared for, and steady encouragement comes naturally.",
+		"The Moon’s need for home and comfort may compete with the Midheaven’s public goals: balancing home and work asks for care."
+	],
+	"mercury-mercury": [
+		"Similar ways of thinking and talking: ideas connect quickly, and conversation can feel effortless.",
+		"Minds work in tune: understanding comes fast, which makes talk, learning and planning easy.",
+		"Different ways of thinking and speaking: misunderstandings can happen, and patience turns debate into learning."
+	],
+	"mercury-venus": [
+		"Venus enjoys the way Mercury thinks: talk is pleasant, kind and often playful, with shared taste in ideas.",
+		"Kind words flow easily: Mercury expresses ideas that Venus likes, and Venus brings grace to the conversation.",
+		"Mercury’s frankness may jar with the Venus wish for harmony: tactful words help keep conversations warm."
+	],
+	"mercury-mars": [
+		"Mars energises Mercury’s thinking: quick, lively talk and bold ideas, with arguments possible when tempers rise.",
+		"Ideas turn into action: Mercury plans and Mars gets going, good for brisk talk and shared projects.",
+		"Mars may push against Mercury’s ideas: debates can turn sharp, and slowing down keeps the talk constructive."
+	],
+	"mercury-jupiter": [
+		"Jupiter widens Mercury’s thinking: big ideas, learning and hopeful plans tend to fill long conversations.",
+		"Good talk comes naturally: Jupiter encourages Mercury’s ideas, and learning, humour and shared plans flourish.",
+		"Jupiter’s big picture may overlook Mercury’s details: plans can grow too large, and a check of the facts keeps ideas realistic."
+	],
+	"mercury-saturn": [
+		"Saturn gives Mercury’s ideas structure: serious, careful talk that can turn plans into something lasting.",
+		"Saturn grounds Mercury’s thinking: clear plans, reliable agreements and patient learning come easily.",
+		"Saturn may doubt or slow down Mercury’s ideas: talk can feel judged at times, and encouragement keeps ideas flowing."
+	],
+	"mercury-uranus": [
+		"Uranus sparks Mercury’s mind: brilliant, unusual conversations full of new ideas and surprises.",
+		"Original ideas flow easily: Uranus inspires Mercury, and talk tends to be quick, inventive and fun.",
+		"Uranus may jolt Mercury’s thinking: sudden opinions or changes of plan can cause friction, and open minds help."
+	],
+	"mercury-neptune": [
+		"Neptune colours Mercury’s words with imagination: talk can be poetic and intuitive, though details may slip.",
+		"Neptune feeds Mercury’s imagination: creative talk, shared stories and gentle understanding come easily.",
+		"Neptune may blur Mercury’s words: vague plans or crossed messages can happen, and writing things down helps."
+	],
+	"mercury-pluto": [
+		"Pluto deepens Mercury’s thinking: intense, probing conversations that tend to get to the heart of things.",
+		"Pluto sharpens Mercury’s insight: honest, deep talk can uncover hidden truths and solve hard problems.",
+		"Pluto may press Mercury’s views hard: debates can turn into battles of will, and listening keeps the talk open."
+	],
+	"mercury-node": [
+		"Mercury speaks to the Node’s direction: conversations may feel meaningful and help a path of growth become clearer.",
+		"Mercury tends to feed the Node’s growth with ideas: talk and learning point toward fresh directions.",
+		"Mercury’s old habits of thought may clash with the Node’s direction: new questions and new ways of thinking help growth along."
+	],
+	"mercury-asc": [
+		"Mercury meets the Ascendant directly: talk starts easily, and the way of coming across is quickly understood.",
+		"Conversation flows from the first meeting: Mercury enjoys the Ascendant’s manner, and talk stays easy.",
+		"Mercury may misread the Ascendant’s manner: first impressions can mislead, and asking questions clears things up."
+	],
+	"mercury-mc": [
+		"Mercury lends ideas to the Midheaven’s aims: talk can be useful for career, plans and public goals.",
+		"Mercury tends to support the Midheaven’s goals with advice and planning: a productive link for work and ambition.",
+		"Mercury may question the Midheaven’s direction: ideas about career and goals can clash, and clear planning brings agreement."
+	],
+	"venus-venus": [
+		"Similar tastes and ways of showing affection: liking comes easily, and shared pleasures are simple to find.",
+		"Affection and taste flow in harmony: kindness, beauty and good company tend to come easily in this bond.",
+		"Different tastes and ways of showing affection: what feels pleasant may differ, and curiosity about it builds warmth."
+	],
+	"venus-mars": [
+		"Venus warmth meets Mars drive: strong chemistry and a spark that is easy to act on.",
+		"Attraction flows naturally: Mars pursues what Venus enjoys, and affection and energy balance well.",
+		"Venus and Mars pull different ways: chemistry can be strong yet restless, and patience turns the tension into a lively spark."
+	],
+	"venus-jupiter": [
+		"Jupiter magnifies Venus warmth: generosity, fun and affection tend to grow in a happy, giving contact.",
+		"Kindness flows freely: Jupiter brings generosity and Venus brings charm, making shared time a pleasure.",
+		"Jupiter may overindulge Venus: too much of a good thing can happen, and moderation keeps the pleasure real."
+	],
+	"venus-saturn": [
+		"Saturn brings commitment to Venus affection: a loyal, lasting contact, sometimes reserved but deeply dependable.",
+		"Saturn tends to steady Venus warmth: affection deepens slowly and becomes calm, trusting and reliable.",
+		"Saturn may feel cool or restrictive to Venus: affection can feel held back, and reassurance helps it grow."
+	],
+	"venus-uranus": [
+		"Uranus brings a jolt of excitement to Venus: sudden attraction and unusual chemistry, with a strong need for freedom.",
+		"Uranus keeps Venus affection fresh: surprise, freedom and fun can keep the liking alive.",
+		"Uranus may unsettle the Venus wish for harmony: changeable moods or a need for space can arise, asking for flexibility."
+	],
+	"venus-neptune": [
+		"Venus and Neptune blend into dreamy, idealistic affection: tender and inspiring, though it may need clear sight.",
+		"Neptune softens Venus with compassion: the connection feels gentle, kind and artistically inspired.",
+		"Neptune may idealise Venus: expectations can drift from reality, and honest talk keeps affection clear."
+	],
+	"venus-pluto": [
+		"Pluto deepens Venus affection into intense attraction: a magnetic, all-or-nothing contact.",
+		"Pluto tends to strengthen what Venus values: depth, loyalty and lasting attachment can grow.",
+		"Pluto may grip Venus tightly: jealousy or a fear of loss can stir, and openness and trust ease it."
+	],
+	"venus-node": [
+		"Venus warms the Node’s path: affection may feel meaningful, as if this bond belongs to a direction worth following.",
+		"Venus tends to sweeten the Node’s growth: liking and support help new directions feel welcome.",
+		"Venus may favour easy pleasures over the Node’s direction: comfort can distract from growth, and gentle focus helps."
+	],
+	"venus-asc": [
+		"Venus falls on the Ascendant: an instant liking, with charm and appreciation from the first meeting.",
+		"Venus is drawn to the Ascendant’s style: impressions are pleasant from the start, and liking grows easily.",
+		"What Venus likes and the Ascendant’s manner may not match: early impressions can be mixed, and warmth tends to grow with time."
+	],
+	"venus-mc": [
+		"Venus graces the Midheaven’s aims: affection and support for career and public life can be strong.",
+		"Venus tends to bring charm to the Midheaven’s goals: a pleasant link for shared work and public image.",
+		"Venus may prefer ease while the Midheaven pushes for goals: pleasure and duty can clash, and a fair balance helps."
+	],
+	"mars-mars": [
+		"Similar drive and ways of acting: energy matches well, though tempers can flare at the same moment.",
+		"Energy works in tune: action, sport and shared projects tend to go smoothly, with a common pace.",
+		"Different ways of acting and asserting: friction or rivalry can arise, and fair play channels the energy."
+	],
+	"mars-jupiter": [
+		"Jupiter boosts Mars energy: bold plans, adventure and enthusiasm tend to flourish.",
+		"Energy and optimism flow well: Jupiter cheers on what Mars starts, good for sport, travel and shared ventures.",
+		"Jupiter may push Mars to overreach: overconfidence or rash moves can happen, and a dose of realism keeps plans on track."
+	],
+	"mars-saturn": [
+		"Saturn disciplines Mars energy: hard work and stamina can achieve much, though effort may feel serious and demanding.",
+		"Saturn tends to channel Mars drive: patience and effort combine into steady, lasting results.",
+		"Saturn may block or slow Mars: frustration can build, and clear agreements help the energy flow."
+	],
+	"mars-uranus": [
+		"Uranus charges Mars with restless excitement: bold, unpredictable action and a thrilling, sometimes volatile energy.",
+		"Uranus inspires Mars to act boldly: inventive ideas and quick action flow well in shared projects.",
+		"Uranus may provoke Mars: sudden clashes or impatience can flare, and room for independence calms things."
+	],
+	"mars-neptune": [
+		"Neptune softens Mars with imagination: action can be inspired, though motives may sometimes feel unclear.",
+		"With Neptune as a guide, Mars energy can flow toward creative, caring or idealistic goals.",
+		"Neptune may confuse Mars: energy can scatter or motives be misread, and clear intentions help."
+	],
+	"mars-pluto": [
+		"Pluto intensifies Mars drive: a powerful, determined contact with great energy that needs a constructive outlet.",
+		"Pluto strengthens Mars resolve: deep determination and focused effort can achieve a great deal.",
+		"Mars and Pluto may clash as strong wills: struggles over control can arise, and respect turns the force into growth."
+	],
+	"mars-node": [
+		"Mars sets the Node’s direction in motion: this contact may bring courage and energy to growth and new beginnings.",
+		"Mars tends to support the Node’s path with action: shared effort and healthy challenge help new steps happen.",
+		"Mars may push against the Node’s direction: impatience can derail growth, while steady effort keeps it on course."
+	],
+	"mars-asc": [
+		"Mars sits right on the Ascendant: strong energy and instant reactions, exciting and sometimes a little combative.",
+		"Mars energises the Ascendant’s way of meeting the world: confidence and courage grow in this contact.",
+		"Mars may challenge the Ascendant’s manner: friction can arise quickly, and calm responses ease it."
+	],
+	"mars-mc": [
+		"Mars drives the Midheaven’s goals forward: energy and ambition line up, strong for shared work.",
+		"Mars fuels the Midheaven’s ambitions: effort and career aims work well, good for getting things done.",
+		"Mars may push against the Midheaven’s direction: competition over goals can arise, and teamwork turns it into progress."
+	],
+	"jupiter-jupiter": [
+		"Similar beliefs and hopes: shared values, humour and a common sense of what makes life meaningful.",
+		"Hopes and beliefs fit well: learning, travel and generous plans are easy to share, and optimism grows.",
+		"Different beliefs or ways of growing: values may clash at times, and open minds can widen the view."
+	],
+	"jupiter-saturn": [
+		"Jupiter’s hope meets Saturn’s caution: vision and realism combine, good for building something lasting.",
+		"Jupiter brings the vision and Saturn the plan: growth and structure balance well, making steady progress easier.",
+		"Jupiter wants to expand while Saturn holds back: optimism and caution may clash, and agreeing on a pace helps."
+	],
+	"jupiter-uranus": [
+		"Jupiter and Uranus spark adventure: exciting ideas, lucky breaks and a shared love of freedom.",
+		"Jupiter tends to welcome the originality of Uranus: growth comes through new ideas and surprising chances.",
+		"Uranus may upend Jupiter’s plans with sudden changes: restlessness can grow, and staying flexible keeps the adventure fun."
+	],
+	"jupiter-neptune": [
+		"Jupiter and Neptune blend in faith and imagination: inspiring ideals, compassion and big dreams.",
+		"Jupiter gives Neptune’s imagination room to grow: kindness, creativity and shared ideals come easily.",
+		"Jupiter may inflate Neptune’s dreams: hopes can drift from reality, and practical steps keep ideals grounded."
+	],
+	"jupiter-pluto": [
+		"Jupiter and Pluto combine in ambition: a powerful contact for growth, influence and deep change.",
+		"Jupiter brings hope to Pluto’s depth: deep changes tend to feel positive, and big goals come within reach.",
+		"Jupiter can inflate Pluto’s ambitions: wanting more and more may strain the bond, and humility keeps growth healthy."
+	],
+	"jupiter-node": [
+		"Jupiter opens up the Node’s path: this connection may feel fortunate, supporting growth in a meaningful direction.",
+		"Jupiter tends to encourage the Node’s direction: optimism, good advice and new chances make growth feel possible.",
+		"Jupiter may offer easy options that lead away from the Node’s direction: staying focused on real growth helps."
+	],
+	"jupiter-asc": [
+		"Jupiter rises with the Ascendant: warmth, generosity and good cheer tend to show from the very first meeting.",
+		"Jupiter boosts the Ascendant’s confidence: the way of meeting the world feels encouraged, and humour comes easily.",
+		"Jupiter’s enthusiasm may feel too big for the Ascendant’s manner: a lighter, gentler touch keeps the welcome warm."
+	],
+	"jupiter-mc": [
+		"Jupiter expands the Midheaven’s aims: this contact can bring encouragement and new openings for career and public life.",
+		"Jupiter opens doors for the Midheaven: good advice and generous backing can help ambitions grow.",
+		"Jupiter may promise the Midheaven more than is realistic: big career plans can outrun the facts, and grounded steps help."
+	],
+	"saturn-saturn": [
+		"Similar sense of duty and timing: shared seriousness about commitments and a steady approach to life.",
+		"Commitment flows in tune: limits tend to be respected, and the bond builds reliably over time.",
+		"Different ideas of duty and timing: rules and responsibilities may clash, and patient talks can lead to fair agreements."
+	],
+	"saturn-uranus": [
+		"Saturn’s structure meets the urge of Uranus to change: tradition and new ideas mix, which can be productive or tense.",
+		"Saturn gives the bold ideas of Uranus a solid frame: change tends to happen in a steady, workable way.",
+		"Saturn’s rules and the freedom of Uranus may clash: tension between stability and change asks for compromise."
+	],
+	"saturn-neptune": [
+		"Saturn gives form to Neptune’s dreams: ideals can become something real, though doubt and caution may also surface.",
+		"Saturn tends to ground Neptune’s imagination: vision becomes practical, and care takes a steady, dependable shape.",
+		"Saturn’s realism may dampen Neptune’s dreams: disappointment can arise, and patient support keeps hope alive."
+	],
+	"saturn-pluto": [
+		"Saturn and Pluto join in endurance: a serious, powerful contact that can carry heavy loads and last.",
+		"Saturn channels Pluto’s intensity: deep commitment and slow, lasting change can grow from this contact.",
+		"Saturn’s need for control and Pluto’s need for power may collide: pressure can build, and honest talk helps release it."
+	],
+	"saturn-node": [
+		"Saturn anchors the Node’s path: this connection may feel serious and important for long-term growth.",
+		"Saturn tends to give structure to the Node’s direction: patient guidance and steady support help growth take root.",
+		"Saturn may weigh on the Node’s direction: duties and caution can slow growth, and small, steady steps keep it going."
+	],
+	"saturn-asc": [
+		"Saturn lands on the Ascendant: a serious, protective presence from the start, which can feel a little stern.",
+		"Saturn lends the Ascendant an air of reliability: trust and respect grow over time.",
+		"Saturn may feel critical of the Ascendant’s style: judgement can weigh heavily, and kind words lighten the mood."
+	],
+	"saturn-mc": [
+		"Saturn backs the Midheaven’s aims with discipline: a serious, useful contact for building a career over the long term.",
+		"Saturn gives the Midheaven’s ambitions a plan: reliable advice and steady progress come with time.",
+		"Saturn may seem to block the Midheaven’s goals: delays and caution can frustrate, and patience tends to pay off."
+	],
+	"uranus-node": [
+		"Uranus surprises the Node’s path: this connection may bring sudden changes of direction and fresh growth.",
+		"Uranus frees the Node’s direction: unexpected ideas and chances open new paths for growth.",
+		"Uranus may knock the Node’s direction off course: sudden shifts can unsettle growth, and staying open to change helps."
+	],
+	"uranus-asc": [
+		"Uranus sparks the Ascendant: an exciting, unusual first impression, and a connection that keeps things lively.",
+		"Uranus brings fresh air to the Ascendant’s way of meeting the world: new looks, new ideas and a sense of fun.",
+		"Uranus may jolt the Ascendant’s manner: sudden, unexpected reactions can unsettle, and a little patience steadies things."
+	],
+	"uranus-mc": [
+		"Uranus shakes up the Midheaven’s aims: this contact may spark unexpected career changes or bold new directions.",
+		"Uranus tends to inspire the Midheaven’s goals: original ideas and fresh approaches can help work and public life.",
+		"Uranus may unsettle the Midheaven’s plans: sudden changes can disrupt career steps, and a flexible approach keeps work moving."
+	],
+	"neptune-node": [
+		"Neptune inspires the Node’s path: this contact may bring a dreamy, spiritual sense of direction and shared ideals.",
+		"Neptune tends to guide the Node’s growth with compassion: imagination and kindness point the way forward.",
+		"Neptune may blur the Node’s direction: goals can feel vague or uncertain, and clear, simple aims help."
+	],
+	"neptune-asc": [
+		"Neptune veils the Ascendant: a dreamy, enchanting first impression that may be partly wishful thinking.",
+		"Neptune gives the Ascendant’s manner a gentle glow: meetings feel kind and calm, with a touch of magic.",
+		"Neptune may cloud the Ascendant’s image: impressions can be misread or idealised, and honesty brings things into focus."
+	],
+	"neptune-mc": [
+		"Neptune brings vision to the Midheaven’s aims: this contact may inspire creative, caring or idealistic goals in public life.",
+		"Neptune tends to inspire the Midheaven’s work: imagination and compassion can give career goals a deeper meaning.",
+		"Neptune may make the Midheaven’s goals hazy: career plans can drift or disappoint, and clear, practical steps help."
+	],
+	"pluto-node": [
+		"Pluto deepens the Node’s path: a transforming contact that may feel important for the direction life takes.",
+		"Pluto tends to empower the Node’s growth: deep, honest change can make the way forward clearer and stronger.",
+		"Pluto may press hard on the Node’s direction: intensity can push growth too fast, and patience lets change settle."
+	],
+	"pluto-asc": [
+		"Pluto meets the Ascendant with intensity: a magnetic, powerful first impression that tends to run deep.",
+		"Pluto empowers the Ascendant: the way of meeting the world gains depth, strength and quiet confidence.",
+		"Pluto may overpower the Ascendant’s manner: intensity can feel too strong, and a lighter touch builds trust."
+	],
+	"pluto-mc": [
+		"Pluto transforms the Midheaven’s aims: this contact can have a powerful, lasting influence on career and ambitions.",
+		"Pluto tends to strengthen the Midheaven’s drive: focus and determination can help public goals succeed.",
+		"Pluto may challenge the Midheaven’s direction: struggles over influence or goals can arise, and respect keeps ambition fair."
+	],
+	"node-node": [
+		"Similar life direction: a shared sense of where growth lies, which can make this bond feel purposeful.",
+		"Paths of growth fit well: the Nodes tend to point in compatible directions, so progress can feel shared.",
+		"The Nodes point in different directions: paths of growth may cross, and the contrast can teach a lot."
+	],
+	"node-asc": [
+		"The Node sits on the Ascendant: the first meeting may feel significant, as if it points toward growth.",
+		"The Node welcomes the Ascendant’s manner: the way of meeting the world can help growth along.",
+		"The Node’s direction and the Ascendant’s manner may clash: growth asks for new ways of meeting the world."
+	],
+	"node-mc": [
+		"The Node aligns with the Midheaven: life direction and career aims may come together in a meaningful way.",
+		"The Node tends to support the Midheaven’s goals: personal growth and public ambitions can move in step.",
+		"The Node’s direction and the Midheaven’s aims may pull apart: career and inner growth can compete for attention and need balance."
+	],
+	"asc-asc": [
+		"A similar way of meeting the world: manners and style match, so ease tends to come from the start.",
+		"Styles fit well: the two Ascendants are in harmony, so everyday contact and shared public moments feel easy.",
+		"Different ways of meeting the world: first impressions may clash, though the contrast can become a source of interest."
+	],
+	"asc-mc": [
+		"The Ascendant falls on the Midheaven: personal style and public aims line up, useful for shared work in public.",
+		"The Ascendant’s style suits the Midheaven’s goals: a good presence for shared work and reputation.",
+		"The Ascendant’s manner may not suit the Midheaven’s aims: style and public image can clash until a shared tone is found."
+	],
+	"mc-mc": [
+		"Similar aims and a similar career direction: ambitions are easy to understand, and a common public purpose can grow.",
+		"Ambitions fit well: the Midheavens tend to support goals and reputations, good for working toward the same ends.",
+		"Different aims or career paths: ambitions may compete for time and attention, and respect for different goals eases that."
+	]
+}

@@ -320,7 +320,7 @@ const tr: Messages = {
 		shared: 'Paylaşılan uyum',
 		counts: (total: number, harmonious: number, tense: number, conjunctions: number) =>
 			`İki harita arasında ${total} açı var: ${harmonious} uyumlu, ${tense} gerilimli, ${conjunctions} kavuşum.`,
-		closest: (list: string) => `En yakın olanlar: ${list}.`,
+		closestHead: 'En yakın açılar',
 		/** `aLabel` / `bLabel`: null for the visitor's own chart, which is "you" here, never its sign. */
 		contact: (aLabel: string | null, aBody: string, aspect: string, bLabel: string | null, bBody: string) =>
 			`${aBody} (${aLabel ?? 'Sen'}) ve ${bBody} (${bLabel ?? 'Sen'}): ${aspect}`,

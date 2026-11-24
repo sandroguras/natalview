@@ -333,7 +333,7 @@ const es: Messages = {
 		shared: 'Compatibilidad compartida',
 		counts: (total: number, harmonious: number, tense: number, conjunctions: number) =>
 			`${total} ${total === 1 ? 'aspecto' : 'aspectos'} entre las dos cartas: ${harmonious} ${harmonious === 1 ? 'armónico' : 'armónicos'}, ${tense} ${tense === 1 ? 'tenso' : 'tensos'}, ${conjunctions} ${conjunctions === 1 ? 'conjunción' : 'conjunciones'}.`,
-		closest: (list: string) => `Los más exactos: ${list}.`,
+		closestHead: 'Los aspectos más exactos',
 		/** `aLabel` / `bLabel`: null for the visitor's own chart, which is "you" here, never its sign. */
 		contact: (aLabel: string | null, aBody: string, aspect: string, bLabel: string | null, bBody: string) =>
 			`${aLabel === null ? `tu ${aBody}` : `${aBody} de ${aLabel}`} en ${aspect} con ${bLabel === null ? `tu ${bBody}` : `${bBody} de ${bLabel}`}`,
