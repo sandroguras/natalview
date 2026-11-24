@@ -188,6 +188,29 @@ const uk: Messages = {
 		body: 'Незабаром. Ми перевіряємо, чи це потрібно людям. Гроші не списано.',
 		hint: 'А поки що кнопка «Отримати мій розбір» безкоштовно напише розбір для тебе просто тут.'
 	},
+	question: {
+		button: 'Поставити запитання своїй карті',
+		buttonOf: (name: string) => `Запитати про карту: ${name}`,
+		left: (n: number) => (n === 1 ? 'Сьогодні лишилося 1 безкоштовне запитання' : `Сьогодні лишилося ${n} безкоштовні запитання`),
+		noneLeft: 'Безкоштовні запитання на сьогодні скінчилися',
+		title: 'Запитання своїй карті',
+		titleOf: (name: string) => `Запитання про карту: ${name}`,
+		label: 'Твоє запитання',
+		placeholder: 'Наприклад: чому мені важко сповільнитися?',
+		placeholderOther: 'Наприклад: що допомагає цій людині почуватися спокійно?',
+		ask: 'Запитати',
+		privacy: 'Твоє запитання і карта (положення планет, але не ім’я) надсилаються до Claude від Anthropic, щоб написати відповідь. Вони не використовуються для навчання, і ми їх не зберігаємо. Не пиши в запитанні того, чим не хочеш ділитися.',
+		notice: 'Ми не зберігаємо відповіді. Скопіюй відповідь, якщо хочеш її зберегти.',
+		asked: 'Запитання',
+		short: 'Якщо коротко',
+		writing: 'Пишемо відповідь…',
+		limit: 'Три безкоштовні запитання на сьогодні вже використано. Кожне повернеться через 24 години після відповіді. А поки можна питати в нашому Telegram-боті.',
+		limitBot: 'Запитати в Telegram'
+	},
+	bot: {
+		title: 'Твоя карта в Telegram',
+		sub: 'Збережи її в нашому боті й став запитання'
+	},
 	/** The on-site reading: the button, the reading view and its messages. */
 	reading: {
 		get: 'Отримати мій розбір',
@@ -320,8 +343,9 @@ const uk: Messages = {
 		counts: (total: number, harmonious: number, tense: number, conjunctions: number) =>
 			`${total} ${forms(total, { one: 'аспект', few: 'аспекти', many: 'аспектів', other: 'аспекту' })} між вашими картами: ${harmonious} ${forms(harmonious, { one: 'гармонійний', few: 'гармонійних', many: 'гармонійних', other: 'гармонійних' })}, ${tense} ${forms(tense, { one: 'напружений', few: 'напружених', many: 'напружених', other: 'напружених' })}, ${conjunctions} ${forms(conjunctions, { one: 'з’єднання', few: 'з’єднання', many: 'з’єднань', other: 'з’єднання' })}.`,
 		closest: (list: string) => `Найточніші: ${list}.`,
-		contact: (aLabel: string, aBody: string, aspect: string, bLabel: string, bBody: string) =>
-			`${aBody} (${aLabel}) і ${bBody} (${bLabel}): ${aspect}`,
+		/** `aLabel` / `bLabel`: null for the visitor's own chart, which is "you" here, never its sign. */
+		contact: (aLabel: string | null, aBody: string, aspect: string, bLabel: string | null, bBody: string) =>
+			`${aBody} (${aLabel ?? 'Ти'}) і ${bBody} (${bLabel ?? 'Ти'}): ${aspect}`,
 		noContacts: 'Між цими картами немає аспектів у межах орбісів.',
 		unknownTime: (label: string) =>
 			`${label}: час народження невідомий, тому Місяць приблизний, а Асцендент і доми не показано.`,
@@ -382,6 +406,10 @@ const uk: Messages = {
 		openReading: (name: string) => `Відкрити розбір: ${name}`,
 		/** The reading view's title for a saved person's chart. */
 		readingTitle: (name: string, topic: string) => `Розбір: ${name} · ${topic}`,
+		/** At the end of a saved person's reading, over the other topics (on your own chart: reading.more). */
+		moreOf: (name: string) => `Прочитати про іншу сторону карти: ${name}`,
+		/** The same at the end of a pair reading of two saved people, neither of them the visitor ("Anna and Tanya"). */
+		morePairOf: (pair: string) => `Інша сторона пари: ${pair}`,
 		rename: 'Перейменувати',
 		forget: 'Забути',
 		forgetAsk: (name: string) => `Забути ${name}?`,

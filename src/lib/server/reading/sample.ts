@@ -35,6 +35,29 @@ const SAMPLE: Reading = {
 	summary: 'A sample summary paragraph. The real one ties the whole reading together.'
 };
 
+/** A question's sample answer: one section and a short summary; about a saved person by `name`, marked as asked. */
+const questionSample = (name: string | null): Reading => {
+	const who = name ? `⟦A:${name}⟧` : 'you';
+	return {
+		sections: [
+			{
+				heading: 'What the chart says about this',
+				basis: [
+					{ body: 'moon', owner: 'none', aspect: 'none', other: 'none' },
+					{ body: 'venus', owner: 'none', aspect: 'none', other: 'none' }
+				],
+				paragraphs: [
+					`This is a sample answer, shown only on a local copy of the site without an API key. On the live site, Claude answers the question from the chart, about ${who}.`,
+					'A second short paragraph, so the length of a real answer can be seen.'
+				],
+				strengths: [],
+				watchOut: []
+			}
+		],
+		summary: `A sample summary: the plain answer in a sentence or two, about ${who}.`
+	};
+};
+
 /**
  * A pair sample with the people's mentions marked, as the site asks the model to (⟦A:…⟧, ⟦B:…⟧), so the names of
  * saved people can be seen in place without an API key. `a` and `b` are the pair's Sun-sign names from the prompt.
@@ -90,7 +113,9 @@ export async function* sampleReadingText(signal: AbortSignal, pace = 1000, promp
 	// A saved person's single chart gets its own, with the name it gives them.
 	const named = /Mark every mention[\s\S]*?"⟦A:(.+?)⟧ and ⟦B:(.+?)⟧"/.exec(prompt);
 	const one = named ? null : /Mark every mention[\s\S]*?"⟦A:(.+?)⟧"/.exec(prompt);
-	const reading = named ? pairSample(named[1], named[2]) : one ? personSample(one[1]) : SAMPLE;
+	// A question (its prompt ends with the visitor's words in a <question> tag) gets a short one-section answer.
+	const question = prompt.includes('\n<question>\n');
+	const reading = question ? questionSample(one?.[1] ?? null) : named ? pairSample(named[1], named[2]) : one ? personSample(one[1]) : SAMPLE;
 	const text = JSON.stringify(reading);
 	const cuts = reading.sections.map((s) => text.indexOf(JSON.stringify(s)) + JSON.stringify(s).length);
 	let from = 0;

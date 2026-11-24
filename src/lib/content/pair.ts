@@ -15,14 +15,14 @@ export const TOPIC_BODIES: Record<PairTopic, BodyId[]> = {
 /**
  * How the two people are named on screen: by their Sun signs, never "A" and "B", with the name of a person saved in
  * My people after it ("Taurus (You)", "Gemini (Tanya)"). `whoA` / `whoB` are the short forms for running text: the
- * name alone when there is one, else the sign.
+ * name alone when there is one, else the sign; null for the visitor's own chart, which running text calls "your".
  */
 export interface PairLabels {
 	a: string;
 	b: string;
 	pair: string;
-	whoA: string;
-	whoB: string;
+	whoA: string | null;
+	whoB: string | null;
 }
 
 /** The two people's names from My people ("You" for the visitor's own chart), or null for someone not saved. */
@@ -57,9 +57,9 @@ export function pairLabels(a: Chart, b: Chart, m: Messages, names?: PairNames | 
 	const { a: na, b: nb } = distinctNames(names, m);
 	const fa = na ? m.pair.named(la, na) : la;
 	const fb = nb ? m.pair.named(lb, nb) : lb;
-	// In running text a saved name stands alone, but not "You": phrases like "Tanya's Venus" or "Venus de Tanya"
-	// don't take a pronoun ("You's Venus", "Venus de Tú"), so the visitor's own chart keeps its sign there.
-	const short = (name: string | null, sign: string) => (name && name !== m.people.you ? name : sign);
+	// In running text a saved name stands alone. The visitor's own chart is null there: each language says "your
+	// Venus" its own way (m.pair.contact), since "You's Venus" or "Venus de Tú" don't work.
+	const short = (name: string | null, sign: string) => (name === m.people.you ? null : (name ?? sign));
 	return { a: fa, b: fb, pair: m.pair.and(fa, fb), whoA: short(na, la), whoB: short(nb, lb) };
 }
 

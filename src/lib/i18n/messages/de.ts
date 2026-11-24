@@ -177,6 +177,29 @@ const de: Messages = {
 		body: 'Kommt bald. Wir prüfen gerade, ob Interesse daran besteht. Es wurde nichts abgebucht.',
 		hint: 'Bis dahin schreibt dir „Meine Deutung erhalten“ kostenlos eine Deutung, direkt hier.'
 	},
+	question: {
+		button: 'Stell deinem Horoskop eine Frage',
+		buttonOf: (name: string) => `Frage zum Horoskop von ${name}`,
+		left: (n: number) => (n === 1 ? 'Heute noch 1 kostenlose Frage' : `Heute noch ${n} kostenlose Fragen`),
+		noneLeft: 'Heute keine kostenlosen Fragen mehr',
+		title: 'Frag dein Horoskop',
+		titleOf: (name: string) => `Frage zum Horoskop von ${name}`,
+		label: 'Deine Frage',
+		placeholder: 'Zum Beispiel: Warum fällt es mir schwer, einen Gang zurückzuschalten?',
+		placeholderOther: 'Zum Beispiel: Was hilft dieser Person, zur Ruhe zu kommen?',
+		ask: 'Fragen',
+		privacy: 'Für die Antwort werden deine Frage und das Horoskop (die Planetenstände, nie ein Name) an Claude von Anthropic geschickt. Sie werden nicht zum Training verwendet, und wir speichern beides nicht. Schreib nichts hinein, was du nicht verschicken willst.',
+		notice: 'Wir speichern keine Antworten. Kopiere eine Antwort, wenn du sie behalten willst.',
+		asked: 'Deine Frage',
+		short: 'Kurz gesagt',
+		writing: 'Die Antwort wird geschrieben…',
+		limit: 'Deine 3 kostenlosen Fragen für heute sind aufgebraucht. Jede kommt 24 Stunden nach ihrer Antwort zurück. Bis dahin kannst du in unserem Telegram-Bot weiterfragen.',
+		limitBot: 'In Telegram fragen'
+	},
+	bot: {
+		title: 'Dein Horoskop in Telegram',
+		sub: 'Speichere es in unserem Bot und stell ihm Fragen'
+	},
 	/** The on-site reading: the button, the reading view and its messages. */
 	reading: {
 		get: 'Meine Deutung erhalten',
@@ -309,8 +332,9 @@ const de: Messages = {
 		counts: (total: number, harmonious: number, tense: number, conjunctions: number) =>
 			`${total} ${total === 1 ? 'Aspekt' : 'Aspekte'} zwischen euren Horoskopen: ${harmonious} ${harmonious === 1 ? 'harmonischer' : 'harmonische'}, ${tense} ${tense === 1 ? 'spannungsreicher' : 'spannungsreiche'}, ${conjunctions} ${conjunctions === 1 ? 'Konjunktion' : 'Konjunktionen'}.`,
 		closest: (list: string) => `Die engsten: ${list}.`,
-		contact: (aLabel: string, aBody: string, aspect: string, bLabel: string, bBody: string) =>
-			`${aBody} (${aLabel}) und ${bBody} (${bLabel}): ${aspect}`,
+		/** `aLabel` / `bLabel`: null for the visitor's own chart, which is "you" here, never its sign. */
+		contact: (aLabel: string | null, aBody: string, aspect: string, bLabel: string | null, bBody: string) =>
+			`${aBody} (${aLabel ?? 'Du'}) und ${bBody} (${bLabel ?? 'Du'}): ${aspect}`,
 		noContacts: 'Keine Aspekte zwischen diesen Horoskopen innerhalb der Orben.',
 		unknownTime: (label: string) =>
 			`${label}: Die Geburtszeit ist unbekannt, daher ist der Mond nur ungefähr bestimmt, und Aszendent und Häuser fehlen.`,
@@ -371,6 +395,10 @@ const de: Messages = {
 		openReading: (name: string) => `Deutung für ${name} öffnen`,
 		/** The reading view's title for a saved person's chart. */
 		readingTitle: (name: string, topic: string) => `Deutung für ${name} · ${topic}`,
+		/** At the end of a saved person's reading, over the other topics (on your own chart: reading.more). */
+		moreOf: (name: string) => `Eine andere Seite des Horoskops von ${name} lesen`,
+		/** The same at the end of a pair reading of two saved people, neither of them the visitor ("Anna and Tanya"). */
+		morePairOf: (pair: string) => `Eine andere Seite: ${pair}`,
 		rename: 'Umbenennen',
 		forget: 'Vergessen',
 		forgetAsk: (name: string) => `${name} vergessen?`,

@@ -19,6 +19,9 @@ const ad = (next: string) => (/^a/i.test(next) ? 'ad' : 'a');
 const il = (day: string) => (/^(1|8|11)(?!\d)/.test(day) ? 'l’' : 'il ');
 const del = (day: string) => (/^(1|8|11)(?!\d)/.test(day) ? 'dell’' : 'del ');
 
+/** "Your" before a body's name, by its gender: la tua Luna, il tuo Sole. */
+const yours = (body: string) => (['Luna', 'Venere', 'Lilith', 'Fortuna'].includes(body) ? 'la tua' : 'il tuo');
+
 const it: Messages = {
 	head: {
 		title: 'NatalView: il tuo tema natale esatto, gratis e pensato per l’IA',
@@ -176,6 +179,29 @@ const it: Messages = {
 		body: 'In arrivo. Stiamo verificando se interessa. Non ti è stato addebitato nulla.',
 		hint: 'Nel frattempo, «Ottieni la tua lettura» scrive per te una lettura gratuita proprio qui.'
 	},
+	question: {
+		button: 'Fai una domanda al tuo tema',
+		buttonOf: (name: string) => `Chiedi del tema di ${name}`,
+		left: (n: number) => (n === 1 ? 'Oggi ti resta 1 domanda gratuita' : `Oggi ti restano ${n} domande gratuite`),
+		noneLeft: 'Per oggi le domande gratuite sono finite',
+		title: 'Chiedi al tuo tema',
+		titleOf: (name: string) => `Una domanda sul tema di ${name}`,
+		label: 'La tua domanda',
+		placeholder: 'Per esempio: perché faccio fatica a rallentare?',
+		placeholderOther: 'Per esempio: che cosa aiuta questa persona a sentirsi in pace?',
+		ask: 'Chiedi',
+		privacy: 'La tua domanda e il tema (le posizioni dei pianeti, mai un nome) vengono inviati a Claude di Anthropic per scrivere la risposta. Non vengono usati per l’addestramento e non conserviamo nessuno dei due. Non scrivere nulla che non vorresti inviare.',
+		notice: 'Non conserviamo le risposte. Copiane una se vuoi tenerla.',
+		asked: 'La tua domanda',
+		short: 'In breve',
+		writing: 'Stiamo scrivendo la risposta…',
+		limit: 'Hai usato le 3 domande gratuite di oggi. Ognuna torna 24 ore dopo la sua risposta. Intanto puoi continuare a chiedere nel nostro bot su Telegram.',
+		limitBot: 'Chiedi su Telegram'
+	},
+	bot: {
+		title: 'Il tuo tema su Telegram',
+		sub: 'Salvalo nel nostro bot e fagli domande'
+	},
 	/** The on-site reading: the button, the reading view and its messages. */
 	reading: {
 		get: 'Ottieni la tua lettura',
@@ -309,8 +335,9 @@ const it: Messages = {
 		counts: (total: number, harmonious: number, tense: number, conjunctions: number) =>
 			`${total} ${total === 1 ? 'aspetto' : 'aspetti'} tra i vostri temi: ${harmonious} ${harmonious === 1 ? 'armonico' : 'armonici'}, ${tense} ${tense === 1 ? 'teso' : 'tesi'}, ${conjunctions} ${conjunctions === 1 ? 'congiunzione' : 'congiunzioni'}.`,
 		closest: (list: string) => `I più stretti: ${list}.`,
-		contact: (aLabel: string, aBody: string, aspect: string, bLabel: string, bBody: string) =>
-			`${aBody} di ${aLabel} in ${aspect} con ${bBody} di ${bLabel}`,
+		/** `aLabel` / `bLabel`: null for the visitor's own chart, which is "you" here, never its sign. */
+		contact: (aLabel: string | null, aBody: string, aspect: string, bLabel: string | null, bBody: string) =>
+			`${aLabel === null ? `${yours(aBody)} ${aBody}` : `${aBody} di ${aLabel}`} in ${aspect} con ${bLabel === null ? `${yours(bBody)} ${bBody}` : `${bBody} di ${bLabel}`}`,
 		noContacts: 'Nessun aspetto tra questi temi entro gli orbi.',
 		unknownTime: (label: string) =>
 			`${label}: l’ora di nascita è sconosciuta, quindi la Luna è approssimativa e l’Ascendente e le case sono omessi.`,
@@ -371,6 +398,10 @@ const it: Messages = {
 		openReading: (name: string) => `Apri la lettura di ${name}`,
 		/** The reading view's title for a saved person's chart. */
 		readingTitle: (name: string, topic: string) => `Lettura di ${name} · ${topic}`,
+		/** At the end of a saved person's reading, over the other topics (on your own chart: reading.more). */
+		moreOf: (name: string) => `Leggi un altro lato del tema di ${name}`,
+		/** The same at the end of a pair reading of two saved people, neither of them the visitor ("Anna and Tanya"). */
+		morePairOf: (pair: string) => `Un altro lato di ${pair}`,
 		rename: 'Rinomina',
 		forget: 'Dimentica',
 		forgetAsk: (name: string) => `Dimenticare ${name}?`,

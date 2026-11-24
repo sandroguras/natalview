@@ -163,6 +163,29 @@ const tr: Messages = {
 		body: 'Çok yakında. İnsanların bunu isteyip istemediğine bakıyoruz. Senden hiçbir ücret alınmadı.',
 		hint: 'O zamana kadar “Yorumunu al” sana burada ücretsiz bir yorum yazar.'
 	},
+	question: {
+		button: 'Haritana bir soru sor',
+		buttonOf: (name: string) => `${name} için haritaya sor`,
+		left: (n: number) => (n === 1 ? 'Bugün 1 ücretsiz sorun kaldı' : `Bugün ${n} ücretsiz sorun kaldı`),
+		noneLeft: 'Bugün ücretsiz sorun kalmadı',
+		title: 'Haritana sor',
+		titleOf: (name: string) => `${name} için harita sorusu`,
+		label: 'Sorun',
+		placeholder: 'Örneğin: Yavaşlamak bana neden zor geliyor?',
+		placeholderOther: 'Örneğin: Bu kişinin huzur bulmasına ne yardımcı olur?',
+		ask: 'Sor',
+		privacy: 'Cevabı yazabilmesi için sorun ve harita (yalnızca gezegen konumları, asla bir ad değil) Anthropic’in Claude modeline gönderilir. Eğitim için kullanılmaz; ikisini de saklamayız. Göndermek istemediğin hiçbir şeyi yazma.',
+		notice: 'Cevapları saklamıyoruz. Saklamak istediğin cevabı kopyala.',
+		asked: 'Sorun',
+		short: 'Kısaca',
+		writing: 'Cevap yazılıyor…',
+		limit: 'Bugünkü 3 ücretsiz sorunu kullandın. Her biri, cevabından 24 saat sonra geri gelir. Bu arada Telegram botumuzda sormaya devam edebilirsin.',
+		limitBot: 'Telegram’da sor'
+	},
+	bot: {
+		title: 'Haritan Telegram’da',
+		sub: 'Botumuza kaydet ve ona sorular sor'
+	},
 	/** The on-site reading: the button, the reading view and its messages. */
 	reading: {
 		get: 'Yorumunu al',
@@ -294,8 +317,9 @@ const tr: Messages = {
 		counts: (total: number, harmonious: number, tense: number, conjunctions: number) =>
 			`Haritalarınız arasında ${total} açı var: ${harmonious} uyumlu, ${tense} gerilimli, ${conjunctions} kavuşum.`,
 		closest: (list: string) => `En yakın olanlar: ${list}.`,
-		contact: (aLabel: string, aBody: string, aspect: string, bLabel: string, bBody: string) =>
-			`${aBody} (${aLabel}) ve ${bBody} (${bLabel}): ${aspect}`,
+		/** `aLabel` / `bLabel`: null for the visitor's own chart, which is "you" here, never its sign. */
+		contact: (aLabel: string | null, aBody: string, aspect: string, bLabel: string | null, bBody: string) =>
+			`${aBody} (${aLabel ?? 'Sen'}) ve ${bBody} (${bLabel ?? 'Sen'}): ${aspect}`,
 		noContacts: 'Bu haritalar arasında orb sınırları içinde açı yok.',
 		unknownTime: (label: string) =>
 			`${label}: doğum saati bilinmiyor, bu yüzden Ay’ın konumu yaklaşık; Yükselen ve evler hesaba katılmadı.`,
@@ -356,6 +380,10 @@ const tr: Messages = {
 		openReading: (name: string) => `${name} için yorumu aç`,
 		/** The reading view's title for a saved person's chart. */
 		readingTitle: (name: string, topic: string) => `${name} için yorum · ${topic}`,
+		/** At the end of a saved person's reading, over the other topics (on your own chart: reading.more). */
+		moreOf: (name: string) => `${name} için haritanın başka bir yönünü oku`,
+		/** The same at the end of a pair reading of two saved people, neither of them the visitor ("Anna and Tanya"). */
+		morePairOf: (pair: string) => `${pair} ilişkisinin başka bir yönü`,
 		rename: 'Yeniden adlandır',
 		forget: 'Unut',
 		forgetAsk: (name: string) => `${name} unutulsun mu?`,

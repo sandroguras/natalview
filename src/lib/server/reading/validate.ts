@@ -1,9 +1,10 @@
-// The reading endpoint takes a chart, never free text: anything that is not exactly the shape the page sends is refused.
+// The reading endpoint takes a chart, and free text only as a question of at most QUESTION_MAX_CHARS: anything that is
+// not exactly the shape the page sends is refused.
 import { SYNASTRY_BODIES, type CrossAspect } from '$lib/astro/synastry';
 import { ROW_ORDER, type Aspect, type AspectType, type BodyId, type ChartSettings, type HouseSystem } from '$lib/astro/types';
 import { PAIR_TOPICS, type PairTopic } from '$lib/content/pair';
 import { isLocale } from '$lib/i18n/locales';
-import { READING_TOPICS, SKY_TOPICS, type ChartPayload, type ReadingRequest, type ReadingTopic, type SkyPayload, type SkyTopic, type VedicPayload } from '$lib/reading/types';
+import { QUESTION_MAX_CHARS, READING_TOPICS, SKY_TOPICS, type ChartPayload, type ReadingRequest, type ReadingTopic, type SkyPayload, type SkyTopic, type VedicPayload } from '$lib/reading/types';
 import { RING_BODIES, SKY_MAX_DAY, SKY_MIN_DAY, TRANSIT_BODIES, TRANSIT_ORBS, type NatalTarget } from '$lib/astro/transits';
 import { nakshatraOf, signOf } from '$lib/vedic/nakshatra';
 import { GRAHA_ORDER } from '$lib/vedic/types';
@@ -159,6 +160,17 @@ function skyPart(v: unknown, timeKnown: boolean): SkyPayload {
 	};
 }
 
+/**
+ * A visitor's question: text of 1 to QUESTION_MAX_CHARS characters once trimmed, with no control characters but
+ * line breaks and tabs (they become spaces). Counted in characters, so whatever the page's field allows passes.
+ */
+function question(v: unknown): string {
+	if (typeof v !== 'string') refuse();
+	const t = (v as string).replace(/\r\n?/g, '\n').replace(/\t/g, ' ').trim();
+	if (t.length === 0 || [...t].length > QUESTION_MAX_CHARS || /[\u0000-\u0009\u000b-\u001f\u007f]/.test(t)) refuse();
+	return t;
+}
+
 function parse(v: unknown): ReadingRequest {
 	const mode = (v as Obj | null)?.mode;
 	if (mode === 'single') {
@@ -187,6 +199,19 @@ function parse(v: unknown): ReadingRequest {
 			a: chart(o.a),
 			b: chart(o.b),
 			cross: list(o.cross, SYNASTRY_BODIES.length ** 2).map(crossAspect)
+		};
+	}
+	if (mode === 'question') {
+		// `marks`: the chart is a saved person's, as for a single reading.
+		const withMarks = typeof v === 'object' && v !== null && 'marks' in v;
+		const o = exact(v, withMarks ? ['mode', 'locale', 'chart', 'question', 'marks'] : ['mode', 'locale', 'chart', 'question']);
+		if (withMarks && o.marks !== true) refuse();
+		return {
+			...(withMarks ? { marks: true as const } : {}),
+			mode,
+			locale: isLocale(o.locale as string) ? (o.locale as ReadingRequest['locale']) : refuse(),
+			chart: chart(o.chart),
+			question: question(o.question)
 		};
 	}
 	if (mode === 'vedic') {

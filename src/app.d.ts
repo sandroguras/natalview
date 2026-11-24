@@ -4,6 +4,9 @@ declare global {
 		interface PageState {
 			/** The reading view is open (set by shallow routing, so Back closes it). */
 			reading?: boolean;
+			/** The question view's own history entry (Back closes it): a number per opening, so an entry left over
+			 * from before a reload is never taken for the current one. */
+			question?: number;
 		}
 	}
 }

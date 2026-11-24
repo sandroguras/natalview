@@ -33,7 +33,7 @@ instructions for Claude sessions on top of it.
 
 ## Open small points (from the owner's review, not yet done)
 
-- Pair summary names you by sign: "The closest: Gemini's Venus square Tanya's Mercury".
-- A saved person's reading ends with "Read another side of your chart".
-- A pair of two saved people (neither is you) is titled "Your compatibility".
-- Long names are cut off in the picture chips.
+- None. The last four (pair summary says "your Venus", a saved person's and two saved people's reading endings and
+  titles, long names in the picture chips) were done on 2026-11-24.
+- The phone first-screen options (`?first=small|form|jump`, home page) are temporary: once the owner picks one, make
+  it the layout and remove the switch.

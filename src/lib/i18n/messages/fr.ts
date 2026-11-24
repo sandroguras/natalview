@@ -193,6 +193,29 @@ const fr: Messages = {
 		body: 'Bientôt disponible. Nous évaluons d’abord l’intérêt pour cette fonction. Rien n’a été débité.',
 		hint: 'En attendant, « Obtenir ma lecture » vous écrit gratuitement une lecture, ici même.'
 	},
+	question: {
+		button: 'Posez une question à votre thème',
+		buttonOf: (name: string) => `Poser une question pour ${name}`,
+		left: (n: number) => (n === 1 ? 'Encore 1 question gratuite aujourd’hui' : `Encore ${n} questions gratuites aujourd’hui`),
+		noneLeft: 'Plus de questions gratuites aujourd’hui',
+		title: 'Interrogez votre thème',
+		titleOf: (name: string) => `Question pour ${name}`,
+		label: 'Votre question',
+		placeholder: 'Par exemple : pourquoi ai-je du mal à ralentir ?',
+		placeholderOther: 'Par exemple : qu’est-ce qui aide cette personne à se sentir en paix ?',
+		ask: 'Demander',
+		privacy: 'Votre question et le thème (les positions des planètes, jamais un nom) sont envoyés à Claude d’Anthropic pour écrire la réponse. Ils ne servent pas à l’entraînement, et nous ne gardons ni l’un ni l’autre. N’y mettez rien que vous ne voudriez pas envoyer.',
+		notice: 'Nous ne gardons pas les réponses. Copiez-en une si vous voulez la garder.',
+		asked: 'Votre question',
+		short: 'En bref',
+		writing: 'Rédaction de la réponse…',
+		limit: 'Vous avez utilisé vos 3 questions gratuites du jour. Chacune revient 24 heures après sa réponse. En attendant, vous pouvez continuer dans notre bot Telegram.',
+		limitBot: 'Demander sur Telegram'
+	},
+	bot: {
+		title: 'Votre thème dans Telegram',
+		sub: 'Gardez-le dans notre bot et posez-lui vos questions'
+	},
 	/** The on-site reading: the button, the reading view and its messages. */
 	reading: {
 		get: 'Obtenir ma lecture',
@@ -324,8 +347,9 @@ const fr: Messages = {
 		counts: (total: number, harmonious: number, tense: number, conjunctions: number) =>
 			`${count(total, 'aspect', 'aspects')} entre vos deux thèmes : ${count(harmonious, 'harmonieux', 'harmonieux')}, ${count(tense, 'tendu', 'tendus')}, ${count(conjunctions, 'conjonction', 'conjonctions')}.`,
 		closest: (list: string) => `Les plus serrés : ${list}.`,
-		contact: (aLabel: string, aBody: string, aspect: string, bLabel: string, bBody: string) =>
-			`${aBody} (${aLabel}) en ${aspect} avec ${bBody} (${bLabel})`,
+		/** `aLabel` / `bLabel`: null for the visitor's own chart, which is "you" here, never its sign. */
+		contact: (aLabel: string | null, aBody: string, aspect: string, bLabel: string | null, bBody: string) =>
+			`${aBody} (${aLabel ?? 'Vous'}) en ${aspect} avec ${bBody} (${bLabel ?? 'Vous'})`,
 		noContacts: 'Aucun aspect entre ces thèmes dans les orbes retenus.',
 		unknownTime: (label: string) =>
 			`${label} : l’heure de naissance est inconnue, donc la Lune est approximative ; l’Ascendant et les maisons sont omis.`,
@@ -386,6 +410,10 @@ const fr: Messages = {
 		openReading: (name: string) => `Ouvrir la lecture pour ${name}`,
 		/** The reading view's title for a saved person's chart. */
 		readingTitle: (name: string, topic: string) => `Lecture pour ${name} · ${topic}`,
+		/** At the end of a saved person's reading, over the other topics (on your own chart: reading.more). */
+		moreOf: (name: string) => `Lire une autre facette du thème pour ${name}`,
+		/** The same at the end of a pair reading of two saved people, neither of them the visitor ("Anna and Tanya"). */
+		morePairOf: (pair: string) => `Une autre facette du duo ${pair}`,
 		rename: 'Renommer',
 		forget: 'Oublier',
 		forgetAsk: (name: string) => `Oublier ${name} ?`,

@@ -177,6 +177,29 @@ const ru: Messages = {
 		body: 'Скоро появится. Мы проверяем, нужно ли это людям. Деньги не списаны.',
 		hint: 'А пока кнопка «Получить мой разбор» бесплатно напишет разбор прямо здесь.'
 	},
+	question: {
+		button: 'Задать вопрос своей карте',
+		buttonOf: (name: string) => `Спросить о карте: ${name}`,
+		left: (n: number) => (n === 1 ? 'Сегодня остался 1 бесплатный вопрос' : `Сегодня осталось ${n} бесплатных вопроса`),
+		noneLeft: 'Бесплатные вопросы на сегодня закончились',
+		title: 'Вопрос своей карте',
+		titleOf: (name: string) => `Вопрос о карте: ${name}`,
+		label: 'Твой вопрос',
+		placeholder: 'Например: почему мне трудно сбавить темп?',
+		placeholderOther: 'Например: что помогает этому человеку почувствовать себя спокойно?',
+		ask: 'Спросить',
+		privacy: 'Твой вопрос и карта (положения планет, но не имя) отправляются в Claude от Anthropic, чтобы написать ответ. Они не используются для обучения, и мы их не храним. Не пиши в вопросе того, чем не хочешь делиться.',
+		notice: 'Мы не храним ответы. Скопируй ответ, если хочешь его сохранить.',
+		asked: 'Вопрос',
+		short: 'Если коротко',
+		writing: 'Пишем ответ…',
+		limit: 'Три бесплатных вопроса на сегодня уже заданы. Каждый вернётся через 24 часа после ответа. А пока можно спрашивать в нашем Telegram-боте.',
+		limitBot: 'Спросить в Telegram'
+	},
+	bot: {
+		title: 'Твоя карта в Telegram',
+		sub: 'Сохрани её в нашем боте и задавай вопросы'
+	},
 	/** The on-site reading: the button, the reading view and its messages. */
 	reading: {
 		get: 'Получить мой разбор',
@@ -309,8 +332,9 @@ const ru: Messages = {
 		counts: (total: number, harmonious: number, tense: number, conjunctions: number) =>
 			`${total} ${forms(total, { one: 'аспект', few: 'аспекта', many: 'аспектов', other: 'аспекта' })} между вашими картами: ${harmonious} ${forms(harmonious, { one: 'гармоничный', few: 'гармоничных', many: 'гармоничных', other: 'гармоничных' })}, ${tense} ${forms(tense, { one: 'напряжённый', few: 'напряжённых', many: 'напряжённых', other: 'напряжённых' })}, ${conjunctions} ${forms(conjunctions, { one: 'соединение', few: 'соединения', many: 'соединений', other: 'соединения' })}.`,
 		closest: (list: string) => `Самые точные: ${list}.`,
-		contact: (aLabel: string, aBody: string, aspect: string, bLabel: string, bBody: string) =>
-			`${aBody} (${aLabel}) и ${bBody} (${bLabel}): ${aspect}`,
+		/** `aLabel` / `bLabel`: null for the visitor's own chart, which is "you" here, never its sign. */
+		contact: (aLabel: string | null, aBody: string, aspect: string, bLabel: string | null, bBody: string) =>
+			`${aBody} (${aLabel ?? 'Ты'}) и ${bBody} (${bLabel ?? 'Ты'}): ${aspect}`,
 		noContacts: 'Между этими картами нет аспектов в пределах орбисов.',
 		unknownTime: (label: string) =>
 			`${label}: время рождения неизвестно, поэтому положение Луны приблизительное, а Асцендент и дома не показаны.`,
@@ -371,6 +395,10 @@ const ru: Messages = {
 		openReading: (name: string) => `Открыть разбор: ${name}`,
 		/** The reading view's title for a saved person's chart. */
 		readingTitle: (name: string, topic: string) => `Разбор: ${name} · ${topic}`,
+		/** At the end of a saved person's reading, over the other topics (on your own chart: reading.more). */
+		moreOf: (name: string) => `Прочитать о другой стороне карты: ${name}`,
+		/** The same at the end of a pair reading of two saved people, neither of them the visitor ("Anna and Tanya"). */
+		morePairOf: (pair: string) => `Другая сторона пары: ${pair}`,
 		rename: 'Переименовать',
 		forget: 'Забыть',
 		forgetAsk: (name: string) => `Забыть ${name}?`,

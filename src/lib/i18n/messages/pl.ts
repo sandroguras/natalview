@@ -174,6 +174,29 @@ const pl: Messages = {
 		body: 'Już wkrótce. Sprawdzamy, czy ludzie tego chcą. Nie pobraliśmy żadnej opłaty.',
 		hint: 'Tymczasem przycisk „Otrzymaj swój odczyt” przygotuje dla ciebie darmowy odczyt od razu tutaj.'
 	},
+	question: {
+		button: 'Zadaj pytanie swojemu horoskopowi',
+		buttonOf: (name: string) => `Zapytaj o horoskop: ${name}`,
+		left: (n: number) => (n === 1 ? 'Dziś zostało 1 darmowe pytanie' : `Dziś zostały ${n} darmowe pytania`),
+		noneLeft: 'Na dziś nie ma już darmowych pytań',
+		title: 'Pytanie do horoskopu',
+		titleOf: (name: string) => `Pytanie o horoskop: ${name}`,
+		label: 'Twoje pytanie',
+		placeholder: 'Na przykład: dlaczego trudno mi zwolnić?',
+		placeholderOther: 'Na przykład: co pomaga tej osobie poczuć spokój?',
+		ask: 'Zapytaj',
+		privacy: 'Twoje pytanie i horoskop (położenia planet, nigdy imię) trafiają do modelu Claude firmy Anthropic, który pisze odpowiedź. Nie są używane do trenowania, a my ich nie przechowujemy. Nie wpisuj niczego, czego nie chcesz wysyłać.',
+		notice: 'Nie przechowujemy odpowiedzi. Skopiuj odpowiedź, jeśli chcesz ją zachować.',
+		asked: 'Pytanie',
+		short: 'W skrócie',
+		writing: 'Piszemy odpowiedź…',
+		limit: 'Dzisiejsze 3 darmowe pytania są już wykorzystane. Każde wraca 24 godziny po odpowiedzi. Tymczasem możesz pytać dalej w naszym bocie na Telegramie.',
+		limitBot: 'Zapytaj na Telegramie'
+	},
+	bot: {
+		title: 'Twój horoskop na Telegramie',
+		sub: 'Zapisz go w naszym bocie i zadawaj pytania'
+	},
 	/** The on-site reading: the button, the reading view and its messages. */
 	reading: {
 		get: 'Otrzymaj swój odczyt',
@@ -307,8 +330,9 @@ const pl: Messages = {
 		counts: (total: number, harmonious: number, tense: number, conjunctions: number) =>
 			`${total} ${ASPECTS[plural.select(total)] ?? ASPECTS.other} między waszymi horoskopami: ${harmonious} ${HARMONIOUS[plural.select(harmonious)] ?? HARMONIOUS.other}, ${tense} ${TENSE[plural.select(tense)] ?? TENSE.other}, ${conjunctions} ${CONJUNCTIONS[plural.select(conjunctions)] ?? CONJUNCTIONS.other}.`,
 		closest: (list: string) => `Najdokładniejsze: ${list}.`,
-		contact: (aLabel: string, aBody: string, aspect: string, bLabel: string, bBody: string) =>
-			`${aBody} (${aLabel}) i ${bBody} (${bLabel}): ${aspect}`,
+		/** `aLabel` / `bLabel`: null for the visitor's own chart, which is "you" here, never its sign. */
+		contact: (aLabel: string | null, aBody: string, aspect: string, bLabel: string | null, bBody: string) =>
+			`${aBody} (${aLabel ?? 'Ty'}) i ${bBody} (${bLabel ?? 'Ty'}): ${aspect}`,
 		noContacts: 'Między tymi horoskopami nie ma aspektów w granicach orbów.',
 		unknownTime: (label: string) =>
 			`${label}: godzina urodzenia jest nieznana, więc Księżyc jest przybliżony, a ascendent i domy pominięto.`,
@@ -369,6 +393,10 @@ const pl: Messages = {
 		openReading: (name: string) => `Otwórz odczyt: ${name}`,
 		/** The reading view's title for a saved person's chart. */
 		readingTitle: (name: string, topic: string) => `Odczyt: ${name} · ${topic}`,
+		/** At the end of a saved person's reading, over the other topics (on your own chart: reading.more). */
+		moreOf: (name: string) => `Przeczytaj o innej stronie horoskopu: ${name}`,
+		/** The same at the end of a pair reading of two saved people, neither of them the visitor ("Anna and Tanya"). */
+		morePairOf: (pair: string) => `Inna strona relacji: ${pair}`,
 		rename: 'Zmień nazwę',
 		forget: 'Usuń',
 		forgetAsk: (name: string) => `Usunąć ${name}?`,

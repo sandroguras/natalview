@@ -160,6 +160,29 @@ const ja: Messages = {
 		body: '近日公開予定です。ニーズがあるかどうかを確かめているところです。料金は一切発生していません。',
 		hint: 'それまでは「リーディングを受け取る」で、ここで無料のリーディングをお届けします。'
 	},
+	question: {
+		button: 'ホロスコープに質問する',
+		buttonOf: (name: string) => `${name}さんのホロスコープについて質問する`,
+		left: (n: number) => `今日はあと ${n} 回、無料で質問できます`,
+		noneLeft: '今日の無料の質問は終わりました',
+		title: 'ホロスコープに質問',
+		titleOf: (name: string) => `${name}さんのホロスコープに質問`,
+		label: 'ご質問',
+		placeholder: '例：なぜペースを落とすのが苦手なのでしょう？',
+		placeholderOther: '例：この方が安心できるのはどんなときでしょう？',
+		ask: '質問する',
+		privacy: 'ご質問とホロスコープ（惑星の位置のみ。お名前は含みません）は、回答作成のために Anthropic の Claude に送信されます。学習には使われず、当サイトでも保存しません。送りたくない内容は書かないでください。',
+		notice: '回答は保存されません。残したい場合はコピーしてください。',
+		asked: 'ご質問',
+		short: 'ひとことで言うと',
+		writing: '回答を作成中…',
+		limit: '今日の無料の質問（3回）を使い切りました。それぞれ回答から24時間後に戻ります。それまでは、Telegram ボットで質問を続けられます。',
+		limitBot: 'Telegram で質問する'
+	},
+	bot: {
+		title: 'Telegram でホロスコープを',
+		sub: 'ボットに保存して、質問できます'
+	},
 	/** The on-site reading: the button, the reading view and its messages. */
 	reading: {
 		get: 'リーディングを受け取る',
@@ -291,8 +314,9 @@ const ja: Messages = {
 		counts: (total: number, harmonious: number, tense: number, conjunctions: number) =>
 			`2つのチャートの間に${total}個のアスペクト：調和 ${harmonious}、緊張 ${tense}、コンジャンクション ${conjunctions}。`,
 		closest: (list: string) => `最も正確なもの：${list}。`,
-		contact: (aLabel: string, aBody: string, aspect: string, bLabel: string, bBody: string) =>
-			`${aLabel}の${aBody}と${bLabel}の${bBody}の${aspect}`,
+		/** `aLabel` / `bLabel`: null for the visitor's own chart, which is "you" here, never its sign. */
+		contact: (aLabel: string | null, aBody: string, aspect: string, bLabel: string | null, bBody: string) =>
+			`${aLabel ?? 'あなた'}の${aBody}と${bLabel ?? 'あなた'}の${bBody}の${aspect}`,
 		noContacts: 'この2つのチャートの間には、オーブ内のアスペクトがありません。',
 		unknownTime: (label: string) =>
 			`${label}：出生時刻が不明のため、月は概算で、アセンダントとハウスは省略しています。`,
@@ -353,6 +377,10 @@ const ja: Messages = {
 		openReading: (name: string) => `${name}さんのリーディングを開く`,
 		/** The reading view's title for a saved person's chart. */
 		readingTitle: (name: string, topic: string) => `${name}さんのリーディング · ${topic}`,
+		/** At the end of a saved person's reading, over the other topics (on your own chart: reading.more). */
+		moreOf: (name: string) => `${name}さんのホロスコープの別の面を読む`,
+		/** The same at the end of a pair reading of two saved people, neither of them the visitor ("Anna and Tanya"). */
+		morePairOf: (pair: string) => `${pair}の別の面`,
 		rename: '名前を変更',
 		forget: '削除',
 		forgetAsk: (name: string) => `「${name}」を削除しますか？`,

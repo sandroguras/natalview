@@ -103,6 +103,42 @@ describe('buildPairSvg', () => {
 			}
 		}
 	});
+	it('shows long saved names whole: the chips shrink first, and a header chip takes the column header\'s room', () => {
+		const cross = findCrossAspects(fx.pairA, fx.pairB);
+		const labels = pairLabels(fx.pairA, fx.pairB, en, { a: 'Alexandra Konstantinova', b: 'Maximilian' });
+		const { svg } = buildPairSvg(fx.pairA, fx.pairB, { a: fx.metaA, b: fx.metaB }, FIX_WHEEL, FIX_WHEEL, cross, labels, LIGHT_COLORS, en, 'en');
+		expect(svg).not.toContain('…');
+		// Under the wheels, the whole label; in the aspects' header, the name alone beside the sign's glyph.
+		expect(svg).toContain(`</tspan> ${labels.a}</text>`);
+		expect(svg).toContain('</tspan> Alexandra Konstantinova</text>');
+		expect(svg).toContain('</tspan> Maximilian</text>');
+		// The long name took the "Aspect" header's place; the short one left "Orb" where it was.
+		expect(svg).not.toContain('>ASPECT<');
+		expect(svg).toContain('>ORB<');
+		const insta = buildPairInstagramSvg(fx.pairA, fx.pairB, FIX_WHEEL, FIX_WHEEL, cross, labels, LIGHT_COLORS, en, 'en').svg;
+		expect(insta).toContain(`>${labels.pair}</text>`);
+		expect(insta).toContain(`</tspan> ${labels.a}</text>`);
+	});
+	it('keeps a long name whole in the Instagram chips in every language, both chips at one size', async () => {
+		const cross = findCrossAspects(fx.pairA, fx.pairB);
+		for (const code of ['en', 'ru', 'de', 'uk', 'pl', 'fr', 'ja'] as const) {
+			const m = (await import(`$lib/i18n/messages/${code}.ts`)).default as typeof en;
+			const labels = pairLabels(fx.pairA, fx.pairB, m, { a: 'Alexandra Konstantinova', b: 'Maximilian' });
+			const insta = buildPairInstagramSvg(fx.pairA, fx.pairB, FIX_WHEEL, FIX_WHEEL, cross, labels, LIGHT_COLORS, m, code).svg;
+			// The whole name in a chip, with or without the sign's name before it; nothing cut.
+			expect(insta, code).toMatch(/<\/tspan> [^<…]*Alexandra Konstantinova[)）]?<\/text>/);
+			const sizes = [...insta.matchAll(/font-size="(\d+)" dominant-baseline="central" text-anchor="middle" fill="[^"]+"><tspan/g)].map((x) => x[1]);
+			expect(new Set(sizes.slice(0, 2)).size, code).toBe(1);
+		}
+	});
+	it('calls the visitor "You" in the aspects\' header', () => {
+		const cross = findCrossAspects(fx.pairA, fx.pairB);
+		const labels = pairLabels(fx.pairA, fx.pairB, en, { a: 'You', b: null });
+		const { svg } = buildPairSvg(fx.pairA, fx.pairB, { a: fx.metaA, b: fx.metaB }, FIX_WHEEL, FIX_WHEEL, cross, labels, LIGHT_COLORS, en, 'en');
+		expect(svg).toContain('</tspan> You</text>');
+		expect(svg).toContain('</tspan> Gemini</text>');
+		expect(svg).toContain('>ASPECT<');
+	});
 	it('matches the English fixture', () => {
 		const { cross, labels } = build();
 		expect(buildPairSvg(fx.pairA, fx.pairB, { a: fx.metaA, b: fx.metaB }, FIX_WHEEL, FIX_WHEEL, cross, labels, LIGHT_COLORS, en, 'en').svg).toBe(fixture('pair-image.en.svg'));

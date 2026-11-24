@@ -29,7 +29,7 @@ export function pairNames(a: ChartPayload, b: ChartPayload, m: Messages): PairNa
 export const personName = (c: ChartPayload, m: Messages): PairNames => ({ a: m.signs[sunSignOf(c)], b: '' });
 
 /** A natal chart or a pair; the Jyotish reading has its own prompt (vedicPrompt.ts). */
-export type WesternRequest = Exclude<ReadingRequest, { mode: 'vedic' } | { mode: 'sky' }>;
+export type WesternRequest = Exclude<ReadingRequest, { mode: 'vedic' } | { mode: 'sky' } | { mode: 'question' }>;
 
 export interface Prompt {
 	system: string;
@@ -106,14 +106,20 @@ export const RULE_NO_LONG_DASHES = '- Never use long dashes (— or –) in any 
 const markRule = (who: string, example: string) =>
 	`- Mark every mention of ${who}, with the name inside exactly as you write it, inflected as the sentence needs, for example "${example}". Only the name goes inside, never other words. Mark them in the paragraphs, the "strengths" and "watchOut" items and the summary; never in headings. The page turns the marks into names, so they are never seen.`;
 
-/** A saved person's chart, read by the visitor who saved it: about that person, by their Sun sign, never "you". */
-function otherRules(req: WesternRequest, n: PairNames): string[] {
-	if (req.mode !== 'single' || !req.marks) return [];
+/**
+ * A saved person's chart, read by the visitor who saved it: about that person, by their Sun sign `name`, never "you".
+ * Shared by the reading and the question about such a chart.
+ */
+export function otherPersonRules(name: string, locale: Locale): string[] {
 	return [
-		`- This chart is not the reader's own: it belongs to someone the reader knows, called "${n.a}" on the site, after their Sun sign. Write about them in the third person and call them only "${n.a}", never "you", "the native", "this person" or any other name. Do not address the reader at all. Inflect "${n.a}" as ${LANGUAGE_NAMES[req.locale]} grammar needs; any agreement follows the sign's name, never a guessed gender, and the gender rules above apply to them as to the reader.`,
-		`- Mention their Sun sign once, naturally, then just use the name; avoid sentences like "${n.a} has the Sun in ${n.a}". The name stands for a person, not the sign: never "${n.a} is an earth sign".`,
-		markRule(`${n.a}: put ⟦A:…⟧ around each mention`, `⟦A:${n.a}⟧`)
+		`- This chart is not the reader's own: it belongs to someone the reader knows, called "${name}" on the site, after their Sun sign. Write about them in the third person and call them only "${name}", never "you", "the native", "this person" or any other name. Do not address the reader at all. Inflect "${name}" as ${LANGUAGE_NAMES[locale]} grammar needs; any agreement follows the sign's name, never a guessed gender, and the gender rules above apply to them as to the reader.`,
+		`- Mention their Sun sign once, naturally, then just use the name; avoid sentences like "${name} has the Sun in ${name}". The name stands for a person, not the sign: never "${name} is an earth sign".`,
+		markRule(`${name}: put ⟦A:…⟧ around each mention`, `⟦A:${name}⟧`)
 	];
+}
+
+function otherRules(req: WesternRequest, n: PairNames): string[] {
+	return req.mode === 'single' && req.marks ? otherPersonRules(n.a, req.locale) : [];
 }
 
 function rules(req: WesternRequest, n: PairNames): string[] {
@@ -218,6 +224,7 @@ export function natalChartText(c: ChartPayload): string {
 export function buildPrompt(req: ReadingRequest, names: PairNames = { a: 'A', b: 'B' }): Prompt {
 	if (req.mode === 'vedic') throw new Error('a Vedic request takes buildVedicPrompt');
 	if (req.mode === 'sky') throw new Error('a sky request takes buildSkyPrompt');
+	if (req.mode === 'question') throw new Error('a question takes buildQuestionPrompt');
 	const focus =
 		req.mode === 'single' ? SINGLE_FOCUS[req.topic].replace('the reader', req.marks ? names.a : 'the reader') : PAIR_FOCUS[req.topic];
 	const system = [...rules(req, names), '', `Focus: ${focus}.`, ...unknownTime(req, names)].join('\n');

@@ -170,6 +170,36 @@ const en = {
 		body: 'Coming soon. We’re checking whether people want this. Nothing was charged.',
 		hint: 'Meanwhile, “Get my reading” writes a free reading for you right here.'
 	},
+	/** "Ask your chart": one question in the visitor's own words, answered on the page; 3 free a day. */
+	question: {
+		/** The button on the result panel, and on a saved person's chart. */
+		button: 'Ask your chart a question',
+		buttonOf: (name: string) => `Ask about ${name}’s chart`,
+		/** How many free questions are left today (1 to 3), under the button and the field. */
+		left: (n: number) => (n === 1 ? '1 free question left today' : `${n} free questions left today`),
+		noneLeft: 'No free questions left today',
+		title: 'Ask your chart',
+		titleOf: (name: string) => `Ask about ${name}’s chart`,
+		label: 'Your question',
+		/** In the empty field: on your own chart, and on a saved person's. */
+		placeholder: 'For example: Why do I find it hard to slow down?',
+		placeholderOther: 'For example: What helps them feel at ease?',
+		ask: 'Ask',
+		privacy: 'Your question and the chart (planet positions, never a name) are sent to Anthropic’s Claude to write the answer. They aren’t used for training, and we keep neither. Leave out anything you wouldn’t want to send.',
+		notice: 'We don’t keep answers. Copy one before you leave if you want it.',
+		/** Over the question above its answer, and the heading of the answer's last line. */
+		asked: 'You asked',
+		short: 'In short',
+		writing: 'Writing the answer…',
+		/** When today's free questions are used: the Telegram bot takes over. */
+		limit: 'You’ve used today’s 3 free questions. Each one comes back 24 hours after its answer. Meanwhile you can keep asking in our Telegram bot.',
+		limitBot: 'Ask in Telegram'
+	},
+	/** The chart bot on Telegram, offered on the result panel. */
+	bot: {
+		title: 'Your chart in Telegram',
+		sub: 'Keep it in our bot and ask it questions'
+	},
 	/** The on-site reading: the button, the reading view and its messages. */
 	reading: {
 		get: 'Get my reading',
@@ -308,8 +338,9 @@ const en = {
 		counts: (total: number, harmonious: number, tense: number, conjunctions: number) =>
 			`${total} ${total === 1 ? 'aspect' : 'aspects'} between your charts: ${harmonious} harmonious, ${tense} tense, ${conjunctions} ${conjunctions === 1 ? 'conjunction' : 'conjunctions'}.`,
 		closest: (list: string) => `The closest: ${list}.`,
-		contact: (aLabel: string, aBody: string, aspect: string, bLabel: string, bBody: string) =>
-			`${aLabel}’s ${aBody} ${aspect} ${bLabel}’s ${bBody}`,
+		/** `aLabel` / `bLabel`: null for the visitor's own chart, which is "you" here, never its sign. */
+		contact: (aLabel: string | null, aBody: string, aspect: string, bLabel: string | null, bBody: string) =>
+			`${aLabel === null ? 'your' : `${aLabel}’s`} ${aBody} ${aspect} ${bLabel === null ? 'your' : `${bLabel}’s`} ${bBody}`,
 		noContacts: 'No aspects between these charts within the orbs.',
 		unknownTime: (label: string) =>
 			`${label}: the birth time is unknown, so the Moon is approximate and the Rising and houses are left out.`,
@@ -375,6 +406,10 @@ const en = {
 		openReading: (name: string) => `Open ${name}’s reading`,
 		/** The reading view's title for a saved person's chart. */
 		readingTitle: (name: string, topic: string) => `${name}’s reading · ${topic}`,
+		/** At the end of a saved person's reading, over the other topics (on your own chart: reading.more). */
+		moreOf: (name: string) => `Read another side of ${name}’s chart`,
+		/** The same at the end of a pair reading of two saved people, neither of them the visitor ("Anna and Tanya"). */
+		morePairOf: (pair: string) => `Another side of ${pair}`,
 		rename: 'Rename',
 		forget: 'Forget',
 		forgetAsk: (name: string) => `Forget ${name}?`,

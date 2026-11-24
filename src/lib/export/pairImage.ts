@@ -15,7 +15,7 @@ import type { Chart } from '$lib/astro/types';
 import type { Locale, Messages } from '$lib/i18n';
 import type { PairLabels } from '$lib/content/pair';
 import type { ExportMeta } from './aiText';
-import { INSTAGRAM_SIZE, IMAGE_WIDTH, WORDMARK_SIZE, chartTable, esc, fitText, fontStacks, humanDate, placeWheel, settingsParts, text, textWidth, wordmark, type PictureOptions, type ThemeColors } from './chartImage';
+import { INSTAGRAM_SIZE, IMAGE_WIDTH, WORDMARK_SIZE, chartTable, esc, fitText, fontStacks, humanDate, placeWheel, settingsParts, shrinkToFit, text, textWidth, wordmark, type PictureOptions, type ThemeColors } from './chartImage';
 
 /** Room the wordmark takes in a page's top-right corner, kept free of the section title. */
 const WORDMARK_ROOM = Math.round(WORDMARK_SIZE * 7.5);
@@ -45,13 +45,31 @@ function cell(chart: Chart, who: Who, x: number, y: number, size: number, maxW: 
 	return text(x, y, `<tspan font-family="${SYM}" fill="${c(elementOf(p.sign))}">${SIGN_GLYPHS[p.sign]}</tspan> ${esc(name)}`, `font-family="${fonts.SERIF}" font-size="${size}" dominant-baseline="central" text-anchor="middle" fill="${c('ink')}"`);
 }
 
-/** A rounded chip around a person's Sun sign label, centred on cx with its top at y. Returns its markup. */
-function chip(cx: number, y: number, h: number, label: string, glyph: string, fill: string, size: number, maxW: number, fonts: ReturnType<typeof fontStacks>, c: (k: string) => string): string {
-	const body = fitText(label, maxW - size * 2.2, size, true);
-	const w = Math.round(textWidth(body, size, true) + size * 2.2);
+/**
+ * The two chips' texts at one size, so they look alike side by side. A long label (a saved name: "Leo (Alexandra
+ * Konstantinova)") shrinks to two thirds of the size; one still too long drops the sign's name, which the glyph beside
+ * it already says ("♌ Alexandra Konstantinova"), and only then is cut.
+ */
+function chipTexts(labels: PairLabels, m: Messages, maxW: number, size: number): { a: string; b: string; size: number } {
+	const min = Math.round(size * 0.66);
+	const pick = (label: string, who: string | null) => {
+		const full = shrinkToFit(label, maxW, size, min, true, 2.2);
+		return full.text === label ? full : shrinkToFit(who ?? m.people.you, maxW, size, min, true, 2.2);
+	};
+	const a = pick(labels.a, labels.whoA);
+	const b = pick(labels.b, labels.whoB);
+	const s = Math.min(a.size, b.size);
+	const at = (t: { text: string; size: number }) => (t.size === s ? t.text : fitText(t.text, maxW - s * 2.2, s, true));
+	return { a: at(a), b: at(b), size: s };
+}
+
+/** A rounded chip around a person's label (from chipTexts), centred on cx with its top at y. Returns its markup. */
+function chip(cx: number, y: number, h: number, label: string, glyph: string, fill: string, size: number, fonts: ReturnType<typeof fontStacks>, c: (k: string) => string): string {
+	const fit = { text: label, size };
+	const w = Math.round(textWidth(fit.text, fit.size, true) + fit.size * 2.2);
 	return (
 		`<rect x="${Math.round(cx - w / 2)}" y="${y}" width="${w}" height="${h}" rx="${h / 2}" fill="${fill}"/>` +
-		text(cx, y + h / 2, `<tspan font-family="${SYM}" fill="${c('ink')}">${glyph}</tspan> ${esc(body)}`, `font-family="${fonts.SERIF}" font-size="${size}" dominant-baseline="central" text-anchor="middle" fill="${c('ink')}"`)
+		text(cx, y + h / 2, `<tspan font-family="${SYM}" fill="${c('ink')}">${glyph}</tspan> ${esc(fit.text)}`, `font-family="${fonts.SERIF}" font-size="${fit.size}" dominant-baseline="central" text-anchor="middle" fill="${c('ink')}"`)
 	);
 }
 
@@ -114,14 +132,20 @@ function crossTable(
 	const rowH = 38;
 	const half = Math.ceil(cross.length / 2);
 	const columns = [cross.slice(0, half), cross.slice(half)];
-	/** A small chip, its left edge at x: the people in the header, in their colours. */
-	const tag = (x: number, mid: number, label: string, sign: number, fill: string) => {
-		const size = 16;
-		const body = fitText(label, whoW - size * 2.4, size, true);
-		const w = Math.round(textWidth(body, size, true) + size * 2.2);
+	/**
+	 * The people in the header, as small chips in their colours. The glyph already says the sign, so a saved person's
+	 * chip holds their name alone ("♊ Tanya"); someone not saved keeps the sign's name.
+	 */
+	const short = (who: string | null) => who ?? m.people.you;
+	const tagText = { a: short(labels.whoA), b: short(labels.whoB) };
+	const fits = (t: string) => textWidth(t, 13, true) <= whoW - 13 * 2.4;
+	/** A chip, its left edge at x, in `room`: it shrinks to 13 px before it is cut. */
+	const tag = (x: number, mid: number, label: string, sign: number, fill: string, room: number) => {
+		const fit = shrinkToFit(label, room, 16, 13, true, 2.4);
+		const w = Math.round(textWidth(fit.text, fit.size, true) + fit.size * 2.2);
 		return (
 			`<rect x="${x}" y="${mid - 14}" width="${w}" height="28" rx="14" fill="${fill}"/>` +
-			text(x + w / 2, mid, `<tspan font-family="${SYM}" fill="${c('ink')}">${SIGN_GLYPHS[sign]}</tspan> ${esc(body)}`, `font-family="${fonts.SERIF}" font-size="${size}" dominant-baseline="central" text-anchor="middle" fill="${c('ink')}"`)
+			text(x + w / 2, mid, `<tspan font-family="${SYM}" fill="${c('ink')}">${SIGN_GLYPHS[sign]}</tspan> ${esc(fit.text)}`, `font-family="${fonts.SERIF}" font-size="${fit.size}" dominant-baseline="central" text-anchor="middle" fill="${c('ink')}"`)
 		);
 	};
 	const head = (t: string, x: number, mid: number, end = false) =>
@@ -140,20 +164,27 @@ function crossTable(
 		const x = g.x + k * (colW + g.gap);
 		const xs = { a: x, asp: x + whoW, b: x + whoW + aspW, orb: x + colW };
 		const hm = g.top + headH / 2;
-		out.push(tag(xs.a, hm, labels.a, signs.a, PAIR_CHIP_A), head(m.pair.aspect, xs.asp + 6, hm), tag(xs.b, hm, labels.b, signs.b, PAIR_CHIP_B), head(m.pair.orb, xs.orb, hm, true));
+		// A name too long for its column takes the room of the column header beside it, which is left out then.
+		const [fitA, fitB] = [fits(tagText.a), fits(tagText.b)];
+		out.push(tag(xs.a, hm, tagText.a, signs.a, PAIR_CHIP_A, fitA ? whoW : whoW + aspW - 8));
+		if (fitA) out.push(head(m.pair.aspect, xs.asp + 6, hm));
+		out.push(tag(xs.b, hm, tagText.b, signs.b, PAIR_CHIP_B, fitB ? whoW : whoW + orbW - 4));
+		if (fitB) out.push(head(m.pair.orb, xs.orb, hm, true));
 		rows.forEach((r, i) => {
 			const y = g.top + headH + i * rowH;
 			const mid = y + rowH / 2;
 			const tone = c(ASPECT_TONE[r.type]);
 			out.push(`<line x1="${x}" y1="${y}" x2="${x + colW}" y2="${y}" stroke="${line}" stroke-width="1"/>`);
 			out.push(who(r.a, xs.a, mid));
-			const aname = esc(fitText(m.aspects[r.type], aspW - 38, 15));
+			// "conjunction" and longer names step down to 12 px before they are cut.
+			const asp = shrinkToFit(m.aspects[r.type], aspW - 38, 15, 12);
+			const aname = esc(asp.text);
 			if (r.orb < 1) {
-				const w = Math.round(32 + textWidth(m.aspects[r.type], 15) + 8);
+				const w = Math.round(32 + textWidth(asp.text, asp.size) + 8);
 				out.push(`<rect x="${xs.asp + 2}" y="${mid - 13}" width="${Math.min(w, aspW - 4)}" height="26" rx="4" fill="none" stroke="${tone}" stroke-width="2"/>`);
 			}
 			out.push(text(xs.asp + 16, mid, ASPECT_GLYPHS[r.type], `font-family="${SYM}" font-size="19" text-anchor="middle" dominant-baseline="central" fill="${tone}"`));
-			out.push(text(xs.asp + 32, mid, aname, `font-family="${fonts.SANS}" font-size="15" dominant-baseline="central" fill="${c('ink')}"`));
+			out.push(text(xs.asp + 32, mid, aname, `font-family="${fonts.SANS}" font-size="${asp.size}" dominant-baseline="central" fill="${c('ink')}"`));
 			out.push(who(r.b, xs.b, mid));
 			out.push(text(xs.orb, mid, esc(`${r.approx ? '≈ ' : ''}${formatOrb(r.orb)}`), `font-family="${fonts.MONO}" font-size="15" text-anchor="end" dominant-baseline="central" fill="${c('dim')}"`));
 		});
@@ -248,8 +279,9 @@ function pairSections(p: PairSheet) {
 
 		// The people and their Big Three, compact: the tables carry the detail.
 		const chipY = wheelTop + wheel + 20;
-		parts.push(chip(xA + wheel / 2, chipY, 36, labels.a, SIGN_GLYPHS[sunSign(a)], PAIR_CHIP_A, 22, wheel, fonts, c));
-		parts.push(chip(xB + wheel / 2, chipY, 36, labels.b, SIGN_GLYPHS[sunSign(b)], PAIR_CHIP_B, 22, wheel, fonts, c));
+		const t = chipTexts(labels, m, wheel, 22);
+		parts.push(chip(xA + wheel / 2, chipY, 36, t.a, SIGN_GLYPHS[sunSign(a)], PAIR_CHIP_A, t.size, fonts, c));
+		parts.push(chip(xB + wheel / 2, chipY, 36, t.b, SIGN_GLYPHS[sunSign(b)], PAIR_CHIP_B, t.size, fonts, c));
 
 		const grid = bigThreeGrid(a, b, labels, { x: pad, top: chipY + 36 + 28, width: W - pad * 2, labelW: 200, rowH: 56, size: 26, chipSize: 22 }, fonts, c, m);
 		parts.push(grid.markup);
@@ -377,7 +409,8 @@ export function buildPairInstagramSvg(
 
 	parts.push(text(mid, 66, esc(fitText(m.pair.imageTitle, W - 80, 46, true)), `font-family="${SERIF}" font-size="46" text-anchor="middle" fill="${c('ink')}"`));
 	parts.push(wordmark(W - 36, 66, colors, fonts, m.image.generatedOn));
-	parts.push(text(mid, 112, esc(fitText(labels.pair, W - 80, 34, true)), `font-family="${SERIF}" font-size="34" text-anchor="middle" fill="${c('dim')}"`));
+	const names = shrinkToFit(labels.pair, W - 80, 34, 24, true);
+	parts.push(text(mid, 112, esc(names.text), `font-family="${SERIF}" font-size="${names.size}" text-anchor="middle" fill="${c('dim')}"`));
 
 	const wheel = 480;
 	const wheelTop = 150;
@@ -386,8 +419,9 @@ export function buildPairInstagramSvg(
 	parts.push(placeWheel(wheelA, colors, xA, wheelTop, wheel));
 	parts.push(placeWheel(wheelB, colors, xB, wheelTop, wheel));
 	const chipY = wheelTop + wheel + 24;
-	parts.push(chip(xA + wheel / 2, chipY, 52, labels.a, SIGN_GLYPHS[sunSign(a)], PAIR_CHIP_A, 30, wheel, fonts, c));
-	parts.push(chip(xB + wheel / 2, chipY, 52, labels.b, SIGN_GLYPHS[sunSign(b)], PAIR_CHIP_B, 30, wheel, fonts, c));
+	const t = chipTexts(labels, m, wheel, 30);
+	parts.push(chip(xA + wheel / 2, chipY, 52, t.a, SIGN_GLYPHS[sunSign(a)], PAIR_CHIP_A, t.size, fonts, c));
+	parts.push(chip(xB + wheel / 2, chipY, 52, t.b, SIGN_GLYPHS[sunSign(b)], PAIR_CHIP_B, t.size, fonts, c));
 
 	const grid = bigThreeGrid(a, b, labels, { x: 40, top: chipY + 52 + 60, width: W - 80, labelW: 190, rowH: 150, size: 44, chipSize: 30 }, fonts, c, m);
 	parts.push(grid.markup);

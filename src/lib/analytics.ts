@@ -30,7 +30,12 @@ export const ANALYTICS_EVENTS = [
 	'sky_move',
 	'sky_pick',
 	'person_save',
-	'person_open'
+	'person_open',
+	'question_open',
+	'question_ask',
+	'question_done',
+	'question_fail',
+	'question_limit'
 ] as const;
 export type AnalyticsEvent = (typeof ANALYTICS_EVENTS)[number];
 

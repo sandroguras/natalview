@@ -174,6 +174,29 @@ const ro: Messages = {
 		body: 'În curând. Verificăm dacă oamenii își doresc asta. Nu ți s-a perceput nicio plată.',
 		hint: 'Până atunci, „Obține interpretarea” îți scrie gratuit o interpretare chiar aici.'
 	},
+	question: {
+		button: 'Pune o întrebare hărții tale',
+		buttonOf: (name: string) => `Întreabă despre harta pentru ${name}`,
+		left: (n: number) => (n === 1 ? 'Azi mai ai 1 întrebare gratuită' : `Azi mai ai ${n} întrebări gratuite`),
+		noneLeft: 'Azi nu mai ai întrebări gratuite',
+		title: 'Întreabă-ți harta',
+		titleOf: (name: string) => `Întrebare despre harta pentru ${name}`,
+		label: 'Întrebarea ta',
+		placeholder: 'De exemplu: de ce îmi vine greu să încetinesc?',
+		placeholderOther: 'De exemplu: ce o ajută pe această persoană să se liniștească?',
+		ask: 'Întreabă',
+		privacy: 'Întrebarea ta și harta (pozițiile planetelor, niciodată un nume) sunt trimise către Claude de la Anthropic, care scrie răspunsul. Nu sunt folosite pentru antrenare, iar noi nu le păstrăm. Nu scrie nimic din ce n-ai vrea să trimiți.',
+		notice: 'Nu păstrăm răspunsurile. Copiază un răspuns dacă vrei să-l păstrezi.',
+		asked: 'Întrebarea',
+		short: 'Pe scurt',
+		writing: 'Scriem răspunsul…',
+		limit: 'Ai folosit cele 3 întrebări gratuite de azi. Fiecare revine la 24 de ore după răspuns. Până atunci, poți întreba în botul nostru de Telegram.',
+		limitBot: 'Întreabă pe Telegram'
+	},
+	bot: {
+		title: 'Harta ta pe Telegram',
+		sub: 'Păstrează-o în botul nostru și pune-i întrebări'
+	},
 	/** The on-site reading: the button, the reading view and its messages. */
 	reading: {
 		get: 'Obține interpretarea',
@@ -307,8 +330,9 @@ const ro: Messages = {
 		counts: (total: number, harmonious: number, tense: number, conjunctions: number) =>
 			`${total} ${ASPECTS[plural.select(total)] ?? ASPECTS.other} între hărțile voastre: ${harmonious} ${HARMONIOUS[plural.select(harmonious)] ?? HARMONIOUS.other}, ${tense} ${TENSE[plural.select(tense)] ?? TENSE.other}, ${conjunctions} ${CONJUNCTIONS[plural.select(conjunctions)] ?? CONJUNCTIONS.other}.`,
 		closest: (list: string) => `Cele mai exacte: ${list}.`,
-		contact: (aLabel: string, aBody: string, aspect: string, bLabel: string, bBody: string) =>
-			`${aBody} (${aLabel}) și ${bBody} (${bLabel}): ${aspect}`,
+		/** `aLabel` / `bLabel`: null for the visitor's own chart, which is "you" here, never its sign. */
+		contact: (aLabel: string | null, aBody: string, aspect: string, bLabel: string | null, bBody: string) =>
+			`${aBody} (${aLabel ?? 'Tu'}) și ${bBody} (${bLabel ?? 'Tu'}): ${aspect}`,
 		noContacts: 'Între aceste hărți nu există aspecte în limitele de orb admise.',
 		unknownTime: (label: string) =>
 			`${label}: ora nașterii nu este cunoscută, așa că Luna este aproximativă, iar Ascendentul și casele sunt omise.`,
@@ -369,6 +393,10 @@ const ro: Messages = {
 		openReading: (name: string) => `Deschide interpretarea pentru ${name}`,
 		/** The reading view's title for a saved person's chart. */
 		readingTitle: (name: string, topic: string) => `Interpretarea pentru ${name} · ${topic}`,
+		/** At the end of a saved person's reading, over the other topics (on your own chart: reading.more). */
+		moreOf: (name: string) => `Citește despre altă latură a hărții pentru ${name}`,
+		/** The same at the end of a pair reading of two saved people, neither of them the visitor ("Anna and Tanya"). */
+		morePairOf: (pair: string) => `O altă latură a relației dintre ${pair}`,
 		rename: 'Redenumește',
 		forget: 'Uită',
 		forgetAsk: (name: string) => `Uiți de ${name}?`,
