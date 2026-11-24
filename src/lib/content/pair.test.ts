@@ -26,8 +26,8 @@ describe('pairLabels', () => {
 	});
 	it('adds the names of people saved in My people after their signs', () => {
 		const l = pairLabels(fx.pairA, fx.pairB, en, { a: 'You', b: 'Tanya' });
-		// "You" stays out of running text ("You's Venus"): the visitor's own chart keeps its sign there.
-		expect(l).toMatchObject({ a: 'Leo (You)', b: 'Gemini (Tanya)', pair: 'Leo (You) and Gemini (Tanya)', whoA: 'Leo', whoB: 'Tanya' });
+		// In running text the visitor's own chart is null: each language says "your" its own way, never "You's Venus".
+		expect(l).toMatchObject({ a: 'Leo (You)', b: 'Gemini (Tanya)', pair: 'Leo (You) and Gemini (Tanya)', whoA: null, whoB: 'Tanya' });
 	});
 	it('keeps the sign alone for someone not saved', () => {
 		expect(pairLabels(fx.pairA, fx.pairB, en, { a: 'You', b: null })).toMatchObject({ a: 'Leo (You)', b: 'Gemini', whoB: 'Gemini' });
@@ -37,9 +37,32 @@ describe('pairLabels', () => {
 	});
 	it('names them alone in the contact phrases', () => {
 		const l = pairLabels(fx.pairA, fx.pairB, en, { a: 'You', b: 'Tanya' });
-		expect(contactText(c('sun', 'moon', 'trine', 1), l, en)).toBe('Leo’s Sun trine Tanya’s Moon');
+		expect(contactText(c('sun', 'moon', 'trine', 1), l, en)).toBe('your Sun trine Tanya’s Moon');
 		const both = pairLabels(fx.pairA, fx.pairB, en, { a: 'Anna', b: 'Tanya' });
 		expect(contactText(c('sun', 'moon', 'trine', 1), both, en)).toBe('Anna’s Sun trine Tanya’s Moon');
+	});
+	it('says "your" for the visitor in every language, never their sign', async () => {
+		const you = (m: typeof en) => pairLabels(fx.pairA, fx.pairB, m, { a: m.people.you, b: 'Tanya' });
+		const sign = en.signs[fx.pairA.points.find((p) => p.id === 'sun')!.sign];
+		expect(contactText(c('venus', 'mercury', 'square', 1), you(en), en)).toBe('your Venus square Tanya’s Mercury');
+		const expected: Record<string, string> = {
+			ru: 'Венера (Ты) и Меркурий (Tanya): квадрат',
+			es: 'tu Venus en cuadratura con Mercurio de Tanya',
+			it: 'la tua Venere in quadratura con Mercurio di Tanya',
+			pt: 'sua Vênus em quadratura com Mercúrio de Tanya',
+			ja: 'あなたの金星とTanyaの水星のスクエア',
+			zh: '你的金星与Tanya的水星四分相'
+		};
+		for (const [locale, text] of Object.entries(expected)) {
+			const m = (await import(`$lib/i18n/messages/${locale}.ts`)).default as typeof en;
+			const got = contactText(c('venus', 'mercury', 'square', 1), you(m), m);
+			expect(got).not.toContain(m.signs[fx.pairA.points.find((p) => p.id === 'sun')!.sign]);
+			expect(got, locale).toBe(text);
+		}
+		// The other way round: the visitor's planet second.
+		const flipped = pairLabels(fx.pairA, fx.pairB, en, { a: 'Tanya', b: en.people.you });
+		expect(contactText(c('sun', 'moon', 'trine', 1), flipped, en)).toBe('Tanya’s Sun trine your Moon');
+		expect(sign).toBe('Leo');
 	});
 });
 

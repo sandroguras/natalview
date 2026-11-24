@@ -5,6 +5,7 @@ import { loadMessages } from '$lib/i18n';
 import { buildPrompt, pairNames, personName, type Prompt } from './prompt';
 import { buildVedicPrompt } from './vedicPrompt';
 import { buildSkyPrompt } from './skyPrompt';
+import { buildQuestionPrompt } from './questionPrompt';
 import { cleanReadingText, cleanSection } from './clean';
 import { SectionScanner } from './scanner';
 import { MAX_BODY_CHARS, parseReadingRequest } from './validate';
@@ -50,10 +51,17 @@ export async function handleReading(raw: string, deps: ReadingDeps): Promise<Res
 	const names =
 		req.mode === 'pair'
 			? pairNames(req.a, req.b, await loadMessages(req.locale))
-			: req.mode === 'single' && req.marks
+			: (req.mode === 'single' || req.mode === 'question') && req.marks
 				? personName(req.chart, await loadMessages(req.locale))
 				: undefined;
-	const prompt = req.mode === 'vedic' ? buildVedicPrompt(req) : req.mode === 'sky' ? buildSkyPrompt(req) : buildPrompt(req, names);
+	const prompt =
+		req.mode === 'vedic'
+			? buildVedicPrompt(req)
+			: req.mode === 'sky'
+				? buildSkyPrompt(req)
+				: req.mode === 'question'
+					? buildQuestionPrompt(req, names?.a ?? null)
+					: buildPrompt(req, names);
 	const chunks = deps.stream(prompt, gone)[Symbol.asyncIterator]();
 	// Wait for the first words before answering 200: a refused key, a spent credit or an outage is a plain 503.
 	let first: IteratorResult<string>;

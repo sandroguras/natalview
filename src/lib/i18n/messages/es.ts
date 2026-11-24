@@ -174,6 +174,29 @@ const es: Messages = {
 		body: 'Próximamente. Estamos viendo si a la gente le interesa. No se te ha cobrado nada.',
 		hint: 'Mientras tanto, “Obtener mi lectura” te escribe gratis una lectura aquí mismo.'
 	},
+	question: {
+		button: 'Hazle una pregunta a tu carta',
+		buttonOf: (name: string) => `Pregunta sobre la carta de ${name}`,
+		left: (n: number) => (n === 1 ? 'Hoy te queda 1 pregunta gratis' : `Hoy te quedan ${n} preguntas gratis`),
+		noneLeft: 'Hoy ya no te quedan preguntas gratis',
+		title: 'Pregúntale a tu carta',
+		titleOf: (name: string) => `Pregunta sobre la carta de ${name}`,
+		label: 'Tu pregunta',
+		placeholder: 'Por ejemplo: ¿por qué me cuesta bajar el ritmo?',
+		placeholderOther: 'Por ejemplo: ¿qué ayuda a esta persona a sentirse en paz?',
+		ask: 'Preguntar',
+		privacy: 'Tu pregunta y la carta (las posiciones de los planetas, nunca un nombre) se envían a Claude de Anthropic para escribir la respuesta. No se usan para entrenar, y no guardamos ninguna de las dos. No escribas nada que no quieras enviar.',
+		notice: 'No guardamos las respuestas. Copia una si quieres conservarla.',
+		asked: 'Tu pregunta',
+		short: 'En pocas palabras',
+		writing: 'Escribiendo la respuesta…',
+		limit: 'Ya usaste las 3 preguntas gratis de hoy. Cada una vuelve 24 horas después de su respuesta. Mientras tanto, puedes seguir preguntando en nuestro bot de Telegram.',
+		limitBot: 'Preguntar en Telegram'
+	},
+	bot: {
+		title: 'Tu carta en Telegram',
+		sub: 'Guárdala en nuestro bot y hazle preguntas'
+	},
 	/** The on-site reading: the button, the reading view and its messages. */
 	reading: {
 		get: 'Obtener mi lectura',
@@ -307,8 +330,9 @@ const es: Messages = {
 		counts: (total: number, harmonious: number, tense: number, conjunctions: number) =>
 			`${total} ${total === 1 ? 'aspecto' : 'aspectos'} entre las dos cartas: ${harmonious} ${harmonious === 1 ? 'armónico' : 'armónicos'}, ${tense} ${tense === 1 ? 'tenso' : 'tensos'}, ${conjunctions} ${conjunctions === 1 ? 'conjunción' : 'conjunciones'}.`,
 		closest: (list: string) => `Los más exactos: ${list}.`,
-		contact: (aLabel: string, aBody: string, aspect: string, bLabel: string, bBody: string) =>
-			`${aBody} de ${aLabel} en ${aspect} con ${bBody} de ${bLabel}`,
+		/** `aLabel` / `bLabel`: null for the visitor's own chart, which is "you" here, never its sign. */
+		contact: (aLabel: string | null, aBody: string, aspect: string, bLabel: string | null, bBody: string) =>
+			`${aLabel === null ? `tu ${aBody}` : `${aBody} de ${aLabel}`} en ${aspect} con ${bLabel === null ? `tu ${bBody}` : `${bBody} de ${bLabel}`}`,
 		noContacts: 'No hay aspectos entre estas cartas dentro de los orbes.',
 		unknownTime: (label: string) =>
 			`${label}: la hora de nacimiento es desconocida, así que la Luna es aproximada y se omiten el Ascendente y las casas.`,
@@ -369,6 +393,10 @@ const es: Messages = {
 		openReading: (name: string) => `Abrir la lectura de ${name}`,
 		/** The reading view's title for a saved person's chart. */
 		readingTitle: (name: string, topic: string) => `Lectura de ${name} · ${topic}`,
+		/** At the end of a saved person's reading, over the other topics (on your own chart: reading.more). */
+		moreOf: (name: string) => `Lee otra faceta de la carta de ${name}`,
+		/** The same at the end of a pair reading of two saved people, neither of them the visitor ("Anna and Tanya"). */
+		morePairOf: (pair: string) => `Otra faceta de la relación entre ${pair}`,
 		rename: 'Renombrar',
 		forget: 'Olvidar',
 		forgetAsk: (name: string) => `¿Olvidar a ${name}?`,

@@ -52,13 +52,23 @@ export interface SkyPayload {
 	coming: { transit: TransitBody; natal: NatalTarget; type: AspectType; monthsToStart: number }[];
 }
 
+/** The longest question a visitor can ask about a chart, in characters (the Telegram bot allows the same). */
+export const QUESTION_MAX_CHARS = 300;
+
 export type ReadingRequest =
 	/** `marks`: the chart is a saved person's, not the visitor's: about them by their Sun sign, each mention marked (⟦A:…⟧). */
 	| { mode: 'single'; topic: ReadingTopic; locale: Locale; chart: ChartPayload; marks?: true }
 	/** `marks`: mark each mention of the two people in the text (⟦A:…⟧, ⟦B:…⟧), for the site to show saved names. */
 	| { mode: 'pair'; topic: PairTopic; locale: Locale; a: ChartPayload; b: ChartPayload; cross: CrossAspect[]; marks?: true }
 	| { mode: 'vedic'; topic: ReadingTopic; locale: Locale; chart: VedicPayload }
-	| { mode: 'sky'; topic: SkyTopic; locale: Locale; chart: ChartPayload; sky: SkyPayload };
+	| { mode: 'sky'; topic: SkyTopic; locale: Locale; chart: ChartPayload; sky: SkyPayload }
+	/**
+	 * One question in the visitor's own words about a natal chart: the only free text the endpoint takes (at most
+	 * QUESTION_MAX_CHARS). `marks`: the chart is a saved person's, as for a single reading.
+	 */
+	| { mode: 'question'; locale: Locale; chart: ChartPayload; question: string; marks?: true };
+
+export type QuestionRequest = Extract<ReadingRequest, { mode: 'question' }>;
 
 /** Whose placement a basis item is: 'none' in a single reading; 'sky' for the chosen day's planets in a sky reading. */
 export type Owner = 'A' | 'B' | 'none' | 'sky';

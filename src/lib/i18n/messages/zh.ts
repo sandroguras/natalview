@@ -160,6 +160,29 @@ const zh: Messages = {
 		body: '即将推出。我们正在了解大家是否需要这项服务。没有产生任何费用。',
 		hint: '在此之前，“获取我的解读”会在这里免费为你写一份解读。'
 	},
+	question: {
+		button: '向你的星盘提一个问题',
+		buttonOf: (name: string) => `关于${name}的星盘提问`,
+		left: (n: number) => (n === 1 ? '今天还剩 1 个免费问题' : `今天还剩 ${n} 个免费问题`),
+		noneLeft: '今天的免费问题已用完',
+		title: '向星盘提问',
+		titleOf: (name: string) => `关于${name}的星盘提问`,
+		label: '你的问题',
+		placeholder: '例如：为什么我很难放慢节奏？',
+		placeholderOther: '例如：什么能让这个人感到安心？',
+		ask: '提问',
+		privacy: '你的问题和星盘（行星位置，绝不包括名字）会发送给 Anthropic 的 Claude，用来撰写回答。这些数据不会用于训练，我们也不会保存。请不要写下你不想发送的内容。',
+		notice: '我们不会保存回答。如果想留着，请先复制。',
+		asked: '你的问题',
+		short: '简而言之',
+		writing: '正在撰写回答…',
+		limit: '今天的 3 个免费问题已用完。每个问题会在回答后 24 小时恢复。在此期间，你可以在我们的 Telegram 机器人里继续提问。',
+		limitBot: '在 Telegram 提问'
+	},
+	bot: {
+		title: '在 Telegram 里查看你的星盘',
+		sub: '保存在我们的机器人里，随时提问'
+	},
 	/** The on-site reading: the button, the reading view and its messages. */
 	reading: {
 		get: '获取我的解读',
@@ -291,8 +314,9 @@ const zh: Messages = {
 		counts: (total: number, harmonious: number, tense: number, conjunctions: number) =>
 			`两张星盘之间共有 ${total} 个相位：${harmonious} 个和谐，${tense} 个紧张，${conjunctions} 个合相。`,
 		closest: (list: string) => `最精确的有：${list}。`,
-		contact: (aLabel: string, aBody: string, aspect: string, bLabel: string, bBody: string) =>
-			`${aLabel}的${aBody}与${bLabel}的${bBody}${aspect}`,
+		/** `aLabel` / `bLabel`: null for the visitor's own chart, which is "you" here, never its sign. */
+		contact: (aLabel: string | null, aBody: string, aspect: string, bLabel: string | null, bBody: string) =>
+			`${aLabel ?? '你'}的${aBody}与${bLabel ?? '你'}的${bBody}${aspect}`,
 		noContacts: '这两张星盘之间在容许度内没有相位。',
 		unknownTime: (label: string) =>
 			`${label}：出生时间未知，所以月亮位置是近似的，上升点和宫位已省略。`,
@@ -353,6 +377,10 @@ const zh: Messages = {
 		openReading: (name: string) => `打开${name}的解读`,
 		/** The reading view's title for a saved person's chart. */
 		readingTitle: (name: string, topic: string) => `${name}的解读 · ${topic}`,
+		/** At the end of a saved person's reading, over the other topics (on your own chart: reading.more). */
+		moreOf: (name: string) => `看看${name}星盘的另一面`,
+		/** The same at the end of a pair reading of two saved people, neither of them the visitor ("Anna and Tanya"). */
+		morePairOf: (pair: string) => `${pair}关系的另一面`,
 		rename: '重命名',
 		forget: '删除',
 		forgetAsk: (name: string) => `删除“${name}”？`,

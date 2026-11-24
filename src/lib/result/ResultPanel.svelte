@@ -16,6 +16,10 @@
 	import type { BirthFormValue } from '$lib/form/types';
 	import YourSky from '$lib/transits/YourSky.svelte';
 	import { useSky } from '$lib/transits/context';
+	import { people } from '$lib/people/store.svelte';
+	import { QuestionSession } from '$lib/question/session.svelte';
+	import BotLink from './BotLink.svelte';
+	import QuestionView from './QuestionView.svelte';
 
 	let {
 		chart, meta, share, mismatch, onedit, onexpand, onnew, onsettle, onpair, form, still = false, shared = false, topic = $bindable()
@@ -50,6 +54,13 @@
 			return { label: id === 'asc' ? msg.result.rising : id === 'sun' ? msg.result.sun : msg.result.moon, sign: p.sign };
 		})
 	);
+	/** A saved person's chart (not the visitor's own): questions are about them, by name, as its readings are. */
+	const who = $derived(people.current && !people.current.me ? people.current.name : null);
+	/** The questions asked about this chart; another chart, language or person starts afresh. */
+	const questions = new QuestionSession();
+	$effect(() => questions.setSource(chart, i18n.locale, !!who));
+	let questionView = $state<ReturnType<typeof QuestionView>>();
+
 	/** "10 March 1990, 09:15 · Kyiv, Ukraine" for the shared-chart caption. */
 	const sharedLine = $derived.by(() => {
 		return `${dateEcho(meta.date, LOCALE_INFO[i18n.locale].intl)}${meta.time ? `, ${meta.time}` : ''} · ${meta.placeLabel}`;
@@ -76,9 +87,14 @@
 	<ResultActions {chart} {meta} {share} bind:topic place="top" {onexpand} {onsettle} />
 	{#if form}<SavePerson {chart} {form} />{/if}
 	{#if onpair}<AddPairButton onclick={onpair} />{/if}
+	<button class="ask" onclick={(e) => questionView?.show(e.currentTarget)}>
+		<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 5.5h15v10h-8l-4.5 3.5v-3.5h-2.5z" /><path d="M10 9.25a2 2 0 1 1 2.6 1.9c-.4.15-.6.45-.6.85v.25" /><path d="M12 14.1v.01" /></svg>
+		<span class="t"><strong>{who ? msg.question.buttonOf(who) : msg.question.button}</strong><small>{questions.left > 0 ? msg.question.left(questions.left) : msg.question.noneLeft}</small></span>
+	</button>
 	<button class="deep" onclick={() => { deepOpen = true; track('click_deep_reading'); }}>
 		<span>{msg.buttons.deep}</span><em>$3</em>
 	</button>
+	<BotLink place="result" />
 	{#if shared && onnew}
 		<button class="own" onclick={onnew}>{msg.buttons.makeOwn}</button>
 	{/if}
@@ -86,6 +102,7 @@
 </div>
 
 <DeepReadingModal bind:open={deepOpen} />
+<QuestionView bind:this={questionView} session={questions} {who} />
 
 <style>
 	/* A slow fade-in that never blocks: the buttons work from the first frame. */
@@ -116,6 +133,13 @@
 	.big3 li { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: baseline; font: 400 clamp(1.6875rem, 2.8vw, 2.25rem)/1.22 var(--serif); }
 	.big3 small { font: 600 0.625rem var(--sans); letter-spacing: 0.13em; text-transform: uppercase; color: var(--dim); min-width: 3.25rem; }
 	.blurb { color: var(--dim); margin: 0 0 0.875rem; max-width: 42ch; font-size: 0.875rem; }
+	/* "Ask your chart a question": outlined like the compatibility button, its free questions left under its name. */
+	.ask { width: 100%; margin-top: 0.75rem; padding: 0.625rem 0.75rem; display: flex; align-items: center; gap: 0.625rem; background: transparent; border: 1px solid var(--line); color: var(--ink); text-align: left; }
+	.ask:hover { border-color: var(--metal); }
+	.ask svg { width: 1.25rem; height: 1.25rem; flex: none; fill: none; stroke: var(--metal); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+	.ask .t { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 0.0625rem; }
+	.ask strong { font: 500 0.875rem var(--sans); }
+	.ask small { color: var(--dim); font-size: 0.75rem; font-weight: 400; }
 	.deep { width: 100%; margin-top: 1.25rem; padding: 0.75rem; background: transparent; border: 1px solid var(--metal); color: var(--metal); display: flex; justify-content: space-between; align-items: center; gap: 0.625rem; text-align: left; }
 	.deep em { font: 500 0.8125rem var(--mono); font-style: normal; }
 	.shared { margin: 0 0 0.875rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--line); font-size: 0.8125rem; color: var(--dim); }
@@ -130,6 +154,6 @@
 	@media (pointer: coarse) {
 		.own { min-height: 2.75rem; }
 		.edit { display: flex; align-items: center; min-height: 2.75rem; padding: 0 1rem; margin-top: 0.75rem; }
-		.deep { min-height: 3rem; }
+		.deep, .ask { min-height: 3rem; }
 	}
 </style>

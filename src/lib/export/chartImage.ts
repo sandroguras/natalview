@@ -108,6 +108,15 @@ export function settingsParts(chart: Chart, m: Messages): string[] {
 export const textWidth = (t: string, size: number, serif = false) =>
 	[...t].reduce((w, ch) => w + (/[\uFE00-\uFE0F\u200B-\u200D]/.test(ch) ? 0 : /[\u2E80-\uFFEF]/.test(ch) ? 1 : serif ? 0.66 : 0.62) * size, 0);
 
+/**
+ * A text and its size: the size steps down from `size` to `min` until the text fits `max` less `pad` times the size
+ * (a chip's ends grow with its text); at `min` it is cut with an ellipsis. Long names shrink a little before they are cut.
+ */
+export function shrinkToFit(t: string, max: number, size: number, min: number, serif = false, pad = 0): { text: string; size: number } {
+	for (let s = size; s >= min; s--) if (textWidth(t, s, serif) <= max - s * pad) return { text: t, size: s };
+	return { text: fitText(t, max - min * pad, min, serif), size: min };
+}
+
 /** The text, cut with an ellipsis where it would run wider than `max`. */
 export function fitText(t: string, max: number, size: number, serif = false): string {
 	if (textWidth(t, size, serif) <= max) return t;

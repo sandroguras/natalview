@@ -17,6 +17,9 @@ export const sameAsEnglish: string[] = [
 /** Portuguese counts: 1 is singular, everything else (including 0) plural. */
 const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 
+/** "Your" before a body's name, by its gender: sua Lua, seu Sol. */
+const yours = (body: string) => (['Lua', 'Vênus', 'Lilith', 'Fortuna'].includes(body) ? 'sua' : 'seu');
+
 const pt: Messages = {
 	head: {
 		title: 'NatalView: seu mapa astral exato, grátis e feito para IA',
@@ -174,6 +177,29 @@ const pt: Messages = {
 		body: 'Em breve. Estamos vendo se as pessoas querem isso. Nada foi cobrado.',
 		hint: 'Enquanto isso, “Receber minha leitura” escreve uma leitura grátis para você aqui mesmo.'
 	},
+	question: {
+		button: 'Faça uma pergunta ao seu mapa',
+		buttonOf: (name: string) => `Pergunte sobre o mapa de ${name}`,
+		left: (n: number) => (n === 1 ? 'Hoje resta 1 pergunta grátis' : `Hoje restam ${n} perguntas grátis`),
+		noneLeft: 'Hoje não restam perguntas grátis',
+		title: 'Pergunte ao seu mapa',
+		titleOf: (name: string) => `Pergunta sobre o mapa de ${name}`,
+		label: 'Sua pergunta',
+		placeholder: 'Por exemplo: por que é difícil para mim desacelerar?',
+		placeholderOther: 'Por exemplo: o que ajuda essa pessoa a se sentir em paz?',
+		ask: 'Perguntar',
+		privacy: 'Sua pergunta e o mapa (as posições dos planetas, nunca um nome) são enviados ao Claude, da Anthropic, para escrever a resposta. Eles não são usados para treinamento, e não guardamos nenhum dos dois. Não escreva nada que você não queira enviar.',
+		notice: 'Não guardamos as respostas. Copie uma se quiser guardá-la.',
+		asked: 'Sua pergunta',
+		short: 'Em poucas palavras',
+		writing: 'Escrevendo a resposta…',
+		limit: 'Você já usou as 3 perguntas grátis de hoje. Cada uma volta 24 horas depois da resposta. Enquanto isso, você pode continuar perguntando no nosso bot do Telegram.',
+		limitBot: 'Perguntar no Telegram'
+	},
+	bot: {
+		title: 'Seu mapa no Telegram',
+		sub: 'Guarde no nosso bot e faça perguntas'
+	},
 	/** The on-site reading: the button, the reading view and its messages. */
 	reading: {
 		get: 'Receber minha leitura',
@@ -305,8 +331,9 @@ const pt: Messages = {
 		counts: (total: number, harmonious: number, tense: number, conjunctions: number) =>
 			`${count(total, 'aspecto', 'aspectos')} entre os dois mapas: ${count(harmonious, 'harmonioso', 'harmoniosos')}, ${count(tense, 'tenso', 'tensos')}, ${count(conjunctions, 'conjunção', 'conjunções')}.`,
 		closest: (list: string) => `Os mais exatos: ${list}.`,
-		contact: (aLabel: string, aBody: string, aspect: string, bLabel: string, bBody: string) =>
-			`${aBody} de ${aLabel} em ${aspect} com ${bBody} de ${bLabel}`,
+		/** `aLabel` / `bLabel`: null for the visitor's own chart, which is "you" here, never its sign. */
+		contact: (aLabel: string | null, aBody: string, aspect: string, bLabel: string | null, bBody: string) =>
+			`${aLabel === null ? `${yours(aBody)} ${aBody}` : `${aBody} de ${aLabel}`} em ${aspect} com ${bLabel === null ? `${yours(bBody)} ${bBody}` : `${bBody} de ${bLabel}`}`,
 		noContacts: 'Nenhum aspecto entre estes mapas dentro dos orbes.',
 		unknownTime: (label: string) =>
 			`${label}: a hora de nascimento é desconhecida, então a Lua é aproximada e o Ascendente e as casas ficam de fora.`,
@@ -367,6 +394,10 @@ const pt: Messages = {
 		openReading: (name: string) => `Abrir a leitura de ${name}`,
 		/** The reading view's title for a saved person's chart. */
 		readingTitle: (name: string, topic: string) => `Leitura de ${name} · ${topic}`,
+		/** At the end of a saved person's reading, over the other topics (on your own chart: reading.more). */
+		moreOf: (name: string) => `Ler outro lado do mapa de ${name}`,
+		/** The same at the end of a pair reading of two saved people, neither of them the visitor ("Anna and Tanya"). */
+		morePairOf: (pair: string) => `Outro lado da relação entre ${pair}`,
 		rename: 'Renomear',
 		forget: 'Esquecer',
 		forgetAsk: (name: string) => `Esquecer ${name}?`,

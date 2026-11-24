@@ -35,13 +35,20 @@
 	const open = $derived(!!page.state.reading && !!entry && !!ctx);
 	/** A saved person's chart (not the visitor's): the title names them. */
 	const about = $derived(reading.mode === 'single' && people.pairNames && !people.pairNames.b ? people.pairNames.a : null);
+	/** Two saved people, neither of them the visitor: not "Your compatibility" but "Anna and Tanya". */
+	const twoOthers = $derived.by(() => {
+		const n = reading.mode === 'pair' ? distinctNames(people.pairNames, msg) : null;
+		return n?.a && n.b && n.a !== msg.people.you && n.b !== msg.people.you ? msg.pair.and(n.a, n.b) : null;
+	});
 	const title = $derived(
 		entry
 			? entry.dateLabel
 				? msg.sky.viewTitle(entry.dateLabel)
 				: reading.mode === 'single' && about
 					? msg.people.readingTitle(about, topicName(entry.topic))
-					: (reading.mode === 'pair' ? msg.reading.titlePair : msg.reading.title)(topicName(entry.topic))
+					: twoOthers
+						? `${twoOthers} · ${topicName(entry.topic)}`
+						: (reading.mode === 'pair' ? msg.reading.titlePair : msg.reading.title)(topicName(entry.topic))
 			: ''
 	);
 	const others = $derived(entry ? topics.filter((t) => t !== entry.topic) : []);
@@ -189,7 +196,7 @@
 
 						{#if others.length}
 							<div class="more">
-								<p>{reading.mode === 'pair' ? msg.reading.morePair : msg.reading.more}</p>
+								<p>{twoOthers ? msg.people.morePairOf(twoOthers) : reading.mode === 'pair' ? msg.reading.morePair : about ? msg.people.moreOf(about) : msg.reading.more}</p>
 								<div class="row">
 									{#each others as t}<button type="button" class="ghost" onclick={() => onpick(t)}>{topicName(t)}</button>{/each}
 								</div>

@@ -629,6 +629,22 @@
 		reading.start(t, 'view');
 	}
 	let panelEl = $state<HTMLElement | null>(null);
+
+	/**
+	 * TEMPORARY, until the owner picks one: three layouts of the phone's first screen to compare on a preview, by
+	 * ?first=small (a smaller wheel), ?first=form (the form above the wheel) or ?first=jump (a button under the wheel
+	 * that goes to the form). Only before a chart is cast, only at phone widths, and never on natalview.com.
+	 */
+	type FirstScreen = 'small' | 'form' | 'jump';
+	let firstScreen = $state<FirstScreen | null>(null);
+	onMount(() => {
+		const v = new URLSearchParams(location.search).get('first');
+		if (!/(^|\.)natalview\.com$/.test(location.hostname) && (v === 'small' || v === 'form' || v === 'jump')) firstScreen = v;
+	});
+	function jumpToForm() {
+		panelEl?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+		panelEl?.querySelector<HTMLInputElement>('input')?.focus({ preventScroll: true });
+	}
 	let pins = $state<{ stage: number; panel: number } | null>(null);
 	// Measured against the row itself, not the window: moving an element to the top for the measurement
 	// lets the browser's scroll anchoring shift the page under it, and a window-relative measure then read
@@ -772,7 +788,7 @@
 
 <SiteHeader page={addressPage} />
 
-<section class="hero">
+<section class="hero" class:first-small={firstScreen === 'small' && !showResult} class:first-form={firstScreen === 'form' && !showResult}>
 	<div class="stage" class:sky-on={!!wheelSky} bind:this={stage} style:align-self={pins && 'start'} style:margin-top={pins && `${pins.stage}px`}>
 		{#if paired}<PairSwitch labels={paired.labels} signA={sunOf(paired.a)} signB={sunOf(paired.b)} bind:show />{/if}
 		<div class="wheel-box">
@@ -785,6 +801,7 @@
 			{/key}
 			<WheelSparks quiet={!!chart && t !== Infinity} view={wheelSky ? SKY_VIEW : PLAIN_VIEW} />
 		</div>
+		{#if firstScreen === 'jump' && !showResult}<button class="jump" onclick={jumpToForm}>{msg.form.cast}<span aria-hidden="true">↓</span></button>{/if}
 		{#if shown}<CastStrip chart={shown} t={wheelT} />{/if}
 		{#if skyHere && sky}<SkyBar {sky} onturnon={playSkyBuild} />{/if}
 	</div>
@@ -947,6 +964,8 @@
 		50% { transform: translateY(0.1875rem) scale(1.06); box-shadow: 0 0 1.125rem 0.125rem color-mix(in srgb, var(--metal) 45%, transparent); }
 	}
 	@keyframes arrive { from { opacity: 0; } to { opacity: 1; } }
+	/* TEMPORARY first-screen option "jump": a button under the empty wheel, on phones only. */
+	.jump { display: none; align-items: center; gap: 0.5rem; margin-top: 0.25rem; padding: 0.75rem 1.5rem; min-height: 2.75rem; background: var(--metal); border: 1px solid var(--metal); border-radius: 62rem; color: var(--btn-ink); font: 600 0.875rem var(--sans); }
 	@media (max-width: 53.75em), (pointer: coarse) and (max-height: 32em) {
 		.stage.sky-on { position: relative; top: auto; }
 		.stage.sky-on :global(svg), .stage.sky-on .wheel-box { max-width: min(80svh, 56.25rem); }
@@ -954,6 +973,10 @@
 		/* minmax(0, …): a long row inside (the saved people's chips) scrolls in its place instead of widening the page. */
 		.hero { grid-template-columns: minmax(0, 1fr); padding: 0.375rem 1rem 0.875rem; gap: 0.75rem; min-height: 0; flex: none; }
 		.panel { padding: 1.375rem 1.125rem 1.25rem; }
+		/* TEMPORARY first-screen options (see firstScreen). */
+		.hero.first-small .wheel-box, .hero.first-small .stage :global(svg) { max-width: min(62vw, 15rem); }
+		.hero.first-form .panel { order: -1; }
+		.jump { display: inline-flex; }
 		.data { width: auto; margin: 0.25rem 0.5rem 2.25rem; padding: 0.875rem 0.75rem 1.25rem; }
 	}
 </style>
