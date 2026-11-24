@@ -1,0 +1,427 @@
+{
+	"sun-sun": [
+		"Ortak bir öz: benzer hedefler ve benzer bir kıvılcım bu bağı hemen tanıdık kılar, ama ilgi odağını paylaşmak gerekebilir.",
+		"İki Güneş arasında rahat bir akış var: kimlikler yarışmaktan çok destek olmaya eğilimlidir ve bu bağda özgüven büyüyebilir.",
+		"Farklı parlama biçimleri çatışabilir: iradeler ve hedefler yarışabilir, farklılığa saygı göstermek ise gerçek bir gelişim getirebilir."
+	],
+	"sun-moon": [
+		"Güneş’in ışığı Ay’ın duygularına düşer: doğal bir uyumun, sıcaklığın ve kolay bir anlayışın klasik işareti.",
+		"Güneş, Ay’ın ihtiyaçlarını desteklemeye eğilimlidir, Ay da Güneş’i rahatlatır: sakin, şefkatli bir verme ve alma dengesi.",
+		"Güneş’in hedeflediği ile Ay’ın ihtiyaç duyduğu aynı tempoda ilerlemeyebilir: farklı ritimlere sabır göstermek anlayışı derinleştirebilir."
+	],
+	"sun-mercury": [
+		"Merkür, Güneş’in neyin peşinde olduğunu hemen kavrar: sohbet kolay akar ve fikirler Güneş’in hedeflerine biçim vermeye yardım eder.",
+		"Amaç ve fikirler iyi akar: Merkür, Güneş’in hedeflerini kelimelere döker, sohbet de canlı ve faydalı geçer.",
+		"Merkür, Güneş’in hedeflerini sorgulayabilir, hatta kuşkuyla karşılayabilir: merak eleştiriden ağır bastığında tartışmalar düşünceyi keskinleştirebilir."
+	],
+	"sun-venus": [
+		"Venüs, Güneş’in gerçek özünü içtenlikle takdir eder: sempati, nezaket ve hoş bir rahatlık bu bağı doldurabilir.",
+		"Sevgi Güneş’e doğru akar, Güneş de Venüs’ü aydınlatır: nezaket, eğlence ve iyi zevk kolayca paylaşılır.",
+		"Venüs’ün hoş bulduğu ile Güneş’in değerli bulduğu farklı olabilir: küçük uzlaşmalar sıcaklığı canlı tutmaya eğilimlidir."
+	],
+	"sun-mars": [
+		"Mars’ın enerjisi Güneş’in amacını ateşler: bolca şevk ve zaman zaman biraz hararet taşıyan canlı, harekete geçiren bir temas.",
+		"Mars, Güneş’in hedeflerini eylemle desteklemeye eğilimlidir: enerji ve amaç birlikte akar, ortak projeler ve maceralar için iyidir.",
+		"Mars, Güneş’in iradesine sertçe yüklenebilir: kıvılcımlar ve rekabet alevlenebilir, ortak hedefler ise bu harareti işe yarar bir yöne akıtır."
+	],
+	"sun-jupiter": [
+		"Jüpiter, Güneş’e inanır: bu bağda cömertlik, yüreklendirme ve iyimserlik güçlü biçimde büyüyebilir.",
+		"Burada büyümek kolay gelir: Jüpiter, Güneş’in ufkunu genişletir, ardından neşe ve güven gelmeye eğilimlidir.",
+		"Jüpiter’in coşkusu Güneş için fazla gelebilir: vaatler gerçekliğin önüne geçebilir, planları sağlam zeminde tutmak yardımcı olur."
+	],
+	"sun-saturn": [
+		"Satürn, Güneş’in amacına yapı kazandırır: ciddi, bağlılık dolu ve gerçekten kalıcı bir temas.",
+		"Satürn, Güneş’in hedeflerini dengeler, Güneş de Satürn’ün temkinini ısıtır: zamanla güçlenmeye eğilimli, güvenilir bir bağ.",
+		"Satürn, Güneş’in kendini ifade etmesine bir sınır gibi gelebilir: sabır ve adil beklentiler bu ağırlığı saygıya dönüştürebilir."
+	],
+	"sun-uranus": [
+		"Uranüs, Güneş’in benlik duygusunu elektriklendirir: sürpriz ve özgürlük dolu, heyecan verici, sıra dışı bir bağ.",
+		"Uranüs’ün yanında Güneş yeni şeyler denemekte özgür hisseder: bu bağ ferahlatıcı, açık ve parlak fikirlerle dolu.",
+		"Uranüs, ani değişikliklerle Güneş’in planlarını sarsabilir: bağımsızlığa alan tanımak bu canlı teması dengede tutar."
+	],
+	"sun-neptune": [
+		"Neptün, Güneş’i hayallere ve ideallere sarar: ilham veren, şefkatli ve aynı zamanda net bir bakış isteyen bir bağ.",
+		"Hayal gücü ve amaç birlikte akar: Neptün şefkatiyle Güneş’i yumuşatır, ortak idealler de ilham verebilir.",
+		"Neptün, Güneş’in nasıl görüldüğünü bulanıklaştırabilir: umut ve gerçek iç içe geçebilir, bu yüzden sade ve dürüst konuşmak bağı sahici tutar."
+	],
+	"sun-pluto": [
+		"Plüton, Güneş’in benlik duygusuna derinlik ve yoğunluk getirir: nadiren yüzeyde kalan güçlü bir temas.",
+		"Plüton, Güneş’e güç verir: derinlik, sadakat ve her şeyi daha iyiye değiştirmek için ortak bir istek burada büyüyebilir.",
+		"Plüton, Güneş’in iradesine baskı yapabilir: kontrol meseleleri gündeme gelebilir, dürüstlük ise bu gerilimi gelişime dönüştürmeye eğilimlidir."
+	],
+	"sun-node": [
+		"Güneş, Ay Düğümü’nün yolunu aydınlatır: bu bağ anlamlı gelebilir, sanki büyümeye değer bir yönü ışıklandırıyormuş gibi.",
+		"Güneş, Ay Düğümü’nün yönünü yüreklendirmeye eğilimlidir: gelişim doğal gelir ve bu bağ hedeflerin netleşmesine yardım edebilir.",
+		"Güneş’in iradesi ile Ay Düğümü’nün yönü ayrı düşebilir: eski alışkanlıklar cezbedebilir, gelişimi seçmek ise bağın ilerlemesini sağlar."
+	],
+	"sun-asc": [
+		"Güneş, Yükselen’i aydınlatır: parlak bir ilk izlenim ve güçlü, anlık bir tanıdıklık hissi.",
+		"Güneş’in ışığında Yükselen’in dünyayla karşılaşma biçimi değer görür: ilk izlenimler sıcaktır ve özgüven büyür.",
+		"Güneş’in iradesi ile Yükselen’in tarzı sürtüşebilir: ilk tepkiler güçlü olabilir, sabır ise öğrenilecek çok şey olduğunu gösterir."
+	],
+	"sun-mc": [
+		"Güneş, MC’nin amaçlarını aydınlatır: bu temas kariyeri, itibarı ve toplum önündeki hedefleri desteklemeye eğilimlidir.",
+		"Amaç MC’ye doğru akar: Güneş yüksek hedefleri yüreklendirebilir ve toplum önündeki hayatta takdir getirmeye yardım edebilir.",
+		"Güneş’in kişisel hedefleri, MC’nin toplum önündeki hedefleriyle yarışabilir: özel hayat ile toplumsal hayatı dengelemek özen ister."
+	],
+	"moon-moon": [
+		"Benzer duygusal ihtiyaçlar ve ruh hâlleri: rahatlatmak da rahatlamak da kolaydır ve bu bağda ev gibi bir huzur büyüyebilir.",
+		"Duygular aynı ahenkte akar: ihtiyaçlar çok söze gerek kalmadan anlaşılmaya eğilimlidir, bu da sakinlik ve istikrarlı bir özen getirir.",
+		"Farklı duygusal ritimler: neyin rahatlattığı uyuşmayabilir, bu ihtiyaçları öğrenmek ise yakınlığı derinleştirebilir."
+	],
+	"moon-mercury": [
+		"Merkür, Ay’ın duygularına kelimeler bulur: sohbet yakın ve içten geçer, ruh hâlleri de kolayca anlaşılır.",
+		"Düşünce ve duygu iyi akar: Merkür, Ay’ın ruh hâllerine kulak verir, Ay da Merkür’ün fikirlerini ısıtır.",
+		"Merkür’ün mantığı Ay’ın duygularını gözden kaçırabilir: sözler istemeden incitebilir, bu yüzden nazikçe dinlemek önemlidir."
+	],
+	"moon-venus": [
+		"Venüs’ün sevgisi Ay’ın rahatlık ihtiyacıyla buluşur: nezaketin kolayca geldiği, yumuşak ve şefkatli bir temas.",
+		"Özen ve sevgi serbestçe akar: Venüs Ay’ı yatıştırır, Ay da Venüs’ün kendini evinde hissetmesine yardım eder.",
+		"Venüs ve Ay özeni farklı biçimlerde gösterebilir: sevgi zaman zaman küçük yanlış anlamalara uğrayabilir, yumuşakça sormak yardımcı olur."
+	],
+	"moon-mars": [
+		"Mars, Ay’ın duygularını kıpırdatır: güçlü duygular ve bolca sıcaklık taşıyan canlı, coşkulu bir temas.",
+		"Mars, Ay’ın ihtiyaçları için harekete geçmeye eğilimlidir: enerji ve duygu yan yana iyi çalışır, şefkatli ve koruyucu bir güç doğar.",
+		"Mars, Ay’ın ruh hâllerini aceleye getirebilir: ani öfkeler ve kırgınlıklar alevlenebilir, yavaşlamak ise özeni geri getirir."
+	],
+	"moon-jupiter": [
+		"Jüpiter, Ay’ın moralini yükseltir: cömertlik, sıcaklık ve duygusal destek bolca akmaya eğilimlidir.",
+		"Jüpiter, Ay’ın duygularını yüreklendirir: bu bağ umutlu, nazik ve rahat bir açıklıkla dolu hissettirir.",
+		"Jüpiter’in geniş yürekli tarzı Ay’ın daha sessiz ihtiyaçlarını gözden kaçırabilir: cömertliği gerçek duygulara göre ayarlamak yardımcı olur."
+	],
+	"moon-saturn": [
+		"Satürn, Ay’ın ruh hâllerini dengeler: sadık, koruyucu ve zaman zaman kısıtlama gibi de gelebilen bir temas.",
+		"Satürn, Ay’a güven duygusu vermeye eğilimlidir: özen istikrarla büyür ve bağ zamanla güvenilir hâle gelir.",
+		"Satürn, sıcaklık isteyen Ay’a soğuk gelebilir: sınırlar incitebilir, sabırlı ve yatıştırıcı sözler ise güveni büyütür."
+	],
+	"moon-uranus": [
+		"Uranüs, Ay’ın duygularını heyecanlandırır: elektrikli, öngörülemez, coşku veren ve bazen tedirgin eden bir temas.",
+		"Uranüs, Ay’ın ruh hâllerini tazeler: açıklık ve sürpriz, rahatlığı kaybetmeden duyguları canlı tutar.",
+		"Uranüs, Ay’ın güvende olma ihtiyacını bozabilir: ani değişimler sarsabilir, açık ve güven veren sözler duyguların yatışmasına yardım eder."
+	],
+	"moon-neptune": [
+		"Ay ve Neptün duyguda kaynaşır: sezgisel, rüya gibi ve aynı zamanda net sınırlar isteyen bir bağ.",
+		"Şefkat kolayca akar: Neptün, Ay’ın ruh hâllerini sezer, bu bağ da yumuşak ve hayal gücüyle dolu hissettirir.",
+		"Neptün, Ay’ın duygularını bulanıklaştırabilir: ruh hâlleri yanlış okunabilir ya da idealleştirilebilir, sade ve dürüst sözler yardımcı olur."
+	],
+	"moon-pluto": [
+		"Plüton, Ay’ın en derin duygularını harekete geçirir: duyguların güçlü aktığı yoğun, içine çeken bir temas.",
+		"Plüton, Ay’ın güvenini derinleştirmeye eğilimlidir: duygusal dürüstlük eski yaraları iyileştirebilir, yakınlık da zamanla büyür.",
+		"Plüton, Ay’ın duyguları üzerinde ağır bir baskı kurabilir: sahiplenicilik doğabilir, ihtiyaçlar konusunda açık olmak bunu hafifletmeye eğilimlidir."
+	],
+	"moon-node": [
+		"Ay, Ay Düğümü’nün yönünde kendini evinde hisseder: hem tanıdık hem anlamlı gelebilen, besleyici bir bağ.",
+		"Ay, Ay Düğümü’nün gelişimini özenle desteklemeye eğilimlidir: duygusal rahatlık yeni adımların güvenli hissettirmesine yardım eder.",
+		"Ay’ın konfor alanı ile Ay Düğümü’nün yönü ayrı düşebilir: tanıdık alışkanlıklar gelişimi geciktirebilir, nazik adımlar ise yolu kolaylaştırır."
+	],
+	"moon-asc": [
+		"Ay, Yükselen’in üzerinde durur: duyguların kolayca okunup paylaşıldığı, anında bir rahatlık hissi.",
+		"Yükselen’in tavrı Ay’ı rahatlatır: bu temasta yakınlık hızla ve doğal biçimde büyümeye eğilimlidir.",
+		"Ay’ın ruh hâlleri ile Yükselen’in tavrı ilk başta uyuşmayabilir: sabır, duyguların ve tarzın ortak bir ritim bulmasına yardım eder."
+	],
+	"moon-mc": [
+		"Ay, MC’nin hedeflerini önemser: burada kariyer ve toplum önündeki hayat için duygusal destek güçlü olabilir.",
+		"Ay, MC’nin büyük hedeflerini beslemeye eğilimlidir: kariyer amaçları özen görür, istikrarlı bir destek de kendiliğinden gelir.",
+		"Ay’ın ev ve rahatlık ihtiyacı, MC’nin toplum önündeki hedefleriyle yarışabilir: ev ile işi dengelemek özen ister."
+	],
+	"mercury-mercury": [
+		"Benzer düşünme ve konuşma biçimleri: fikirler çabucak buluşur, sohbet de zahmetsiz akabilir.",
+		"Zihinler aynı ahenkte çalışır: anlayış hızlı gelir, bu da konuşmayı, öğrenmeyi ve plan yapmayı kolaylaştırır.",
+		"Farklı düşünme ve konuşma biçimleri: yanlış anlamalar olabilir, sabır ise tartışmayı öğrenmeye dönüştürür."
+	],
+	"mercury-venus": [
+		"Venüs, Merkür’ün düşünme biçiminden hoşlanır: sohbet keyifli, nazik ve çoğu zaman oyunbazdır, fikirlerde ortak bir zevk vardır.",
+		"Nazik sözler kolayca akar: Merkür, Venüs’ün sevdiği fikirleri dile getirir, Venüs de sohbete zarafet katar.",
+		"Merkür’ün açık sözlülüğü Venüs’ün uyum isteğiyle çatışabilir: incelikli sözler sohbetleri sıcak tutmaya yardım eder."
+	],
+	"mercury-mars": [
+		"Mars, Merkür’ün düşüncesine enerji verir: hızlı, canlı sohbetler ve cesur fikirler doğar, sinirler gerildiğinde tartışmalar da çıkabilir.",
+		"Fikirler eyleme dönüşür: Merkür plan yapar, Mars harekete geçer; tempolu sohbetler ve ortak projeler için iyidir.",
+		"Mars, Merkür’ün fikirlerine karşı yüklenebilir: tartışmalar sertleşebilir, yavaşlamak ise konuşmayı yapıcı tutar."
+	],
+	"mercury-jupiter": [
+		"Jüpiter, Merkür’ün düşüncesini genişletir: büyük fikirler, öğrenme ve umutlu planlar uzun sohbetleri doldurmaya eğilimlidir.",
+		"İyi sohbet kendiliğinden gelir: Jüpiter, Merkür’ün fikirlerini yüreklendirir; öğrenme, mizah ve ortak planlar da filizlenir.",
+		"Jüpiter’in büyük resmi Merkür’ün ayrıntılarını gözden kaçırabilir: planlar fazla büyüyebilir, olguları kontrol etmek ise fikirleri gerçekçi tutar."
+	],
+	"mercury-saturn": [
+		"Satürn, Merkür’ün fikirlerine yapı verir: planları kalıcı bir şeye dönüştürebilen ciddi, özenli sohbetler.",
+		"Satürn, Merkür’ün düşüncesini sağlam bir zemine oturtur: net planlar, güvenilir anlaşmalar ve sabırlı öğrenme kolay gelir.",
+		"Satürn, Merkür’ün fikirlerini kuşkuyla karşılayabilir ya da yavaşlatabilir: sohbet zaman zaman yargılanmış gibi gelebilir, cesaret vermek akışı sürdürür."
+	],
+	"mercury-uranus": [
+		"Uranüs, Merkür’ün zihnini ateşler: yeni fikirler ve sürprizlerle dolu, parlak ve sıra dışı sohbetler.",
+		"Özgün fikirler kolayca akar: Uranüs, Merkür’e ilham verir, sohbet de hızlı, yaratıcı ve eğlenceli olmaya eğilimlidir.",
+		"Uranüs, Merkür’ün düşüncesini sarsabilir: ani fikirler ya da plan değişiklikleri sürtüşmeye yol açabilir, açık fikirlilik yardımcı olur."
+	],
+	"mercury-neptune": [
+		"Neptün, Merkür’ün sözlerini hayal gücüyle renklendirir: sohbet şiirsel ve sezgisel olabilir, ama ayrıntılar gözden kaçabilir.",
+		"Neptün, Merkür’ün hayal gücünü besler: yaratıcı sohbetler, ortak hikâyeler ve yumuşak bir anlayış kolay gelir.",
+		"Neptün, Merkür’ün sözlerini bulanıklaştırabilir: belirsiz planlar ya da karışan mesajlar olabilir, bir şeyleri yazıya dökmek yardımcı olur."
+	],
+	"mercury-pluto": [
+		"Plüton, Merkür’ün düşüncesini derinleştirir: meselelerin özüne inmeye eğilimli, yoğun ve sorgulayıcı sohbetler.",
+		"Plüton, Merkür’ün içgörüsünü keskinleştirir: dürüst, derin sohbetler gizli gerçekleri açığa çıkarabilir ve zor sorunları çözebilir.",
+		"Plüton, Merkür’ün görüşlerine sert baskı yapabilir: tartışmalar irade savaşına dönebilir, dinlemek ise konuşmayı açık tutar."
+	],
+	"mercury-node": [
+		"Merkür, Ay Düğümü’nün yönüne seslenir: sohbetler anlamlı gelebilir ve bir gelişim yolunun netleşmesine yardım edebilir.",
+		"Merkür, Ay Düğümü’nün gelişimini fikirlerle beslemeye eğilimlidir: sohbet ve öğrenme yeni yönlere işaret eder.",
+		"Merkür’ün eski düşünce alışkanlıkları Ay Düğümü’nün yönüyle çatışabilir: yeni sorular ve yeni düşünme biçimleri gelişimi destekler."
+	],
+	"mercury-asc": [
+		"Merkür, Yükselen’le doğrudan buluşur: sohbet kolayca başlar ve dışa yansıyan tarz çabucak anlaşılır.",
+		"Sohbet ilk karşılaşmadan itibaren akar: Merkür, Yükselen’in tavrından hoşlanır, konuşmak da kolay kalır.",
+		"Merkür, Yükselen’in tavrını yanlış okuyabilir: ilk izlenimler yanıltabilir, soru sormak ise her şeyi netleştirir."
+	],
+	"mercury-mc": [
+		"Merkür, MC’nin amaçlarına fikir katar: sohbetler kariyer, planlar ve toplum önündeki hedefler için faydalı olabilir.",
+		"Merkür, MC’nin hedeflerini tavsiye ve planlamayla desteklemeye eğilimlidir: iş ve kariyer için verimli bir bağ.",
+		"Merkür, MC’nin yönünü sorgulayabilir: kariyer ve hedeflerle ilgili fikirler çatışabilir, net bir planlama ise uzlaşma getirir."
+	],
+	"venus-venus": [
+		"Benzer zevkler ve sevgiyi gösterme biçimleri: sempati kendiliğinden doğar, ortak keyifler de kolayca bulunur.",
+		"Sevgi ve zevk uyum içinde akar: bu bağda nezaket, güzellik ve keyifli anlar kolay gelmeye eğilimlidir.",
+		"Farklı zevkler ve sevgiyi gösterme biçimleri: neyin hoş geldiği farklı olabilir, bunu merak etmek ise sıcaklığı büyütür."
+	],
+	"venus-mars": [
+		"Venüs’ün sıcaklığı Mars’ın tutkusuyla buluşur: güçlü bir kimya ve peşinden gitmesi kolay bir kıvılcım.",
+		"Çekim doğal biçimde akar: Mars, Venüs’ün sevdiği şeylerin peşinden gider, sevgi ve enerji de iyi dengelenir.",
+		"Venüs ve Mars farklı yönlere çeker: kimya güçlü ama huzursuz olabilir, sabır ise bu gerilimi canlı bir kıvılcıma dönüştürür."
+	],
+	"venus-jupiter": [
+		"Jüpiter, Venüs’ün sıcaklığını büyütür: mutlu ve paylaşımcı bir temasta cömertlik, eğlence ve sevgi artmaya eğilimlidir.",
+		"Nezaket serbestçe akar: Jüpiter cömertlik, Venüs de çekicilik getirir ve paylaşılan zaman keyfe dönüşür.",
+		"Jüpiter, Venüs’ü fazla şımartabilir: iyi şeylerin de fazlası olabilir, ölçülü olmak ise keyfi sahici tutar."
+	],
+	"venus-saturn": [
+		"Satürn, Venüs’ün sevgisine bağlılık getirir: sadık, kalıcı, zaman zaman çekingen ama derinden güvenilir bir temas.",
+		"Satürn, Venüs’ün sıcaklığını dengelemeye eğilimlidir: sevgi yavaşça derinleşir, sakin, güven dolu ve sağlam bir hâl alır.",
+		"Satürn, Venüs’e soğuk ya da kısıtlayıcı gelebilir: sevgi geri tutuluyor gibi hissedilebilir, güven veren sözler sevgiyi büyütür."
+	],
+	"venus-uranus": [
+		"Uranüs, Venüs’ü bir heyecan dalgasıyla sarsar: ani bir çekim ve sıra dışı bir kimya, yanında da güçlü bir özgürlük ihtiyacı.",
+		"Uranüs, Venüs’ün sevgisini tazeler: sürpriz, özgürlük ve eğlence ilgiyi canlı tutabilir.",
+		"Uranüs, Venüs’ün uyum isteğini sarsabilir: değişken ruh hâlleri ya da alan ihtiyacı doğabilir, bu da esneklik ister."
+	],
+	"venus-neptune": [
+		"Venüs ve Neptün rüya gibi, idealist bir sevgide harmanlanır: şefkatli ve ilham verici, ama net bir bakışa ihtiyaç duyabilir.",
+		"Neptün şefkatiyle Venüs’ü yumuşatır: bu bağ nazik, sevecen ve sanatsal bir ilhamla dolu hissettirir.",
+		"Neptün, Venüs’ü idealleştirebilir: beklentiler gerçeklikten uzaklaşabilir, dürüst konuşmak ise sevgiyi berrak tutar."
+	],
+	"venus-pluto": [
+		"Plüton, Venüs’ün sevgisini yoğun bir çekime dönüştürür: manyetik, ya hep ya hiç türünden bir temas.",
+		"Plüton, Venüs’ün değer verdiği şeyleri güçlendirmeye eğilimlidir: derinlik, sadakat ve kalıcı bir bağlılık büyüyebilir.",
+		"Plüton, Venüs’ü sıkıca kavrayabilir: kıskançlık ya da kaybetme korkusu kıpırdanabilir, açıklık ve güven bunu yumuşatır."
+	],
+	"venus-node": [
+		"Venüs, Ay Düğümü’nün yolunu ısıtır: sevgi anlamlı gelebilir, sanki bu bağ izlenmeye değer bir yöne aitmiş gibi.",
+		"Venüs, Ay Düğümü’nün gelişimini tatlandırmaya eğilimlidir: sevgi ve destek yeni yönlerin hoş karşılanmasını sağlar.",
+		"Venüs, kolay keyifleri Ay Düğümü’nün yönüne tercih edebilir: rahatlık gelişimden uzaklaştırabilir, nazik bir odak ise yardımcı olur."
+	],
+	"venus-asc": [
+		"Venüs, Yükselen’in üzerine düşer: ilk karşılaşmadan itibaren çekicilik ve takdirle gelen anlık bir sempati.",
+		"Venüs, Yükselen’in tarzına çekilir: izlenimler baştan hoştur, sempati de kolayca büyür.",
+		"Venüs’ün hoşlandığı şeyler ile Yükselen’in tavrı uyuşmayabilir: ilk izlenimler karışık olabilir, sıcaklık ise zamanla büyümeye eğilimlidir."
+	],
+	"venus-mc": [
+		"Venüs, MC’nin hedeflerine zarafet katar: kariyer ve toplum önündeki hayat için sevgi ve destek güçlü olabilir.",
+		"Venüs, MC’nin hedeflerine çekicilik katmaya eğilimlidir: ortak işler ve toplum önündeki imaj için hoş bir bağ.",
+		"Venüs rahatlığı seçebilir, MC ise hedeflere doğru zorlar: keyif ve görev çatışabilir, adil bir denge yardımcı olur."
+	],
+	"mars-mars": [
+		"Benzer azim ve hareket etme biçimleri: enerji iyi eşleşir, ama öfke de aynı anda parlayabilir.",
+		"Enerji uyum içinde çalışır: eylem, spor ve paylaşılan projeler aynı tempoyla sorunsuz ilerlemeye eğilimlidir.",
+		"Farklı hareket etme ve kendini ortaya koyma biçimleri: sürtüşme ya da rekabet doğabilir, dürüst bir oyun anlayışı ise enerjiyi doğru yöne akıtır."
+	],
+	"mars-jupiter": [
+		"Jüpiter, Mars’ın enerjisini yükseltir: cesur planlar, macera ve coşku filizlenmeye eğilimlidir.",
+		"Enerji ve iyimserlik iyi akar: Jüpiter, Mars’ın başlattığı işleri alkışlar; spor, seyahat ve ortak girişimler için iyidir.",
+		"Jüpiter, Mars’ı gücünün ötesine zorlayabilir: aşırı özgüven ya da aceleci hamleler olabilir, biraz gerçekçilik planları yolunda tutar."
+	],
+	"mars-saturn": [
+		"Satürn, Mars’ın enerjisine disiplin getirir: sıkı çalışma ve dayanıklılık çok şey başarabilir, ama çaba ciddi ve zorlu gelebilir.",
+		"Satürn, Mars’ın azmini bir yöne akıtmaya eğilimlidir: sabır ve çaba birleşerek istikrarlı, kalıcı sonuçlar verir.",
+		"Satürn, Mars’ı engelleyebilir ya da yavaşlatabilir: hayal kırıklığı birikebilir, net anlaşmalar ise enerjinin akmasına yardım eder."
+	],
+	"mars-uranus": [
+		"Uranüs, Mars’ı huzursuz bir heyecanla yükler: cesur, öngörülemez hamleler ve coşku veren, bazen de patlayıcı bir enerji.",
+		"Uranüs, Mars’a cesurca harekete geçmesi için ilham verir: ortak projelerde yaratıcı fikirler ve hızlı eylem iyi akar.",
+		"Uranüs, Mars’ı kışkırtabilir: ani çatışmalar ya da sabırsızlık alevlenebilir, bağımsızlığa alan tanımak ise ortalığı yatıştırır."
+	],
+	"mars-neptune": [
+		"Neptün, hayal gücüyle Mars’ı yumuşatır: eylemler ilham dolu olabilir, ama niyetler zaman zaman belirsiz gelebilir.",
+		"Neptün’ün rehberliğinde Mars’ın enerjisi yaratıcı, şefkatli ya da idealist hedeflere doğru akabilir.",
+		"Neptün, Mars’ı şaşırtabilir: enerji dağılabilir ya da güdüler yanlış okunabilir, açık niyetler ise yardımcı olur."
+	],
+	"mars-pluto": [
+		"Plüton, Mars’ın azmini yoğunlaştırır: yapıcı bir çıkış yolu isteyen büyük bir enerjiyle güçlü, kararlı bir temas.",
+		"Plüton, Mars’ın kararlılığını güçlendirir: derin bir azim ve odaklı çaba çok şey başarabilir.",
+		"Mars ve Plüton iki güçlü irade gibi çatışabilir: kontrol mücadeleleri doğabilir, saygı ise bu gücü gelişime dönüştürür."
+	],
+	"mars-node": [
+		"Mars, Ay Düğümü’nün yönünü harekete geçirir: bu temas gelişime ve yeni başlangıçlara cesaret ve enerji getirebilir.",
+		"Mars, Ay Düğümü’nün yolunu eylemle desteklemeye eğilimlidir: ortak çaba ve sağlıklı bir meydan okuma yeni adımları mümkün kılar.",
+		"Mars, Ay Düğümü’nün yönüne karşı yüklenebilir: sabırsızlık yolu saptırabilir, istikrarlı çaba ise gelişimi rotada tutar."
+	],
+	"mars-asc": [
+		"Mars tam Yükselen’in üzerindedir: güçlü bir enerji ve anlık tepkiler, heyecan verici ve bazen biraz çekişmeli.",
+		"Mars, Yükselen’in dünyayla karşılaşma biçimine enerji verir: bu temasta özgüven ve cesaret büyür.",
+		"Mars, Yükselen’in tavrına meydan okuyabilir: sürtüşme çabucak doğabilir, sakin yanıtlar ise bunu yumuşatır."
+	],
+	"mars-mc": [
+		"Mars, MC’nin hedeflerini ileri taşır: enerji ve hırs aynı hizaya gelir, ortak işler için güçlü bir temas.",
+		"Mars, MC’nin büyük hedeflerini besler: çaba ve kariyer amaçları uyumla çalışır, iş bitirmek için iyidir.",
+		"Mars, MC’nin yönüne karşı yüklenebilir: hedefler üzerinde rekabet doğabilir, takım çalışması ise bunu ilerlemeye dönüştürür."
+	],
+	"jupiter-jupiter": [
+		"Benzer inançlar ve umutlar: ortak değerler, mizah ve hayatı neyin anlamlı kıldığına dair ortak bir his.",
+		"Umutlar ve inançlar iyi uyuşur: öğrenme, seyahat ve cömert planlar kolayca paylaşılır, iyimserlik de büyür.",
+		"Farklı inançlar ya da büyüme biçimleri: değerler zaman zaman çatışabilir, açık fikirlilik ise bakış açısını genişletebilir."
+	],
+	"jupiter-saturn": [
+		"Jüpiter’in umudu Satürn’ün temkiniyle buluşur: vizyon ve gerçekçilik birleşir, kalıcı bir şey inşa etmek için iyidir.",
+		"Jüpiter vizyonu, Satürn planı getirir: büyüme ve yapı iyi dengelenir, bu da istikrarlı ilerlemeyi kolaylaştırır.",
+		"Jüpiter genişlemek isterken Satürn geri durur: iyimserlik ve temkin çatışabilir, bir tempo üzerinde anlaşmak yardımcı olur."
+	],
+	"jupiter-uranus": [
+		"Jüpiter ve Uranüs macera ateşini yakar: heyecan verici fikirler, şanslı fırsatlar ve ortak bir özgürlük sevgisi.",
+		"Jüpiter, Uranüs’ün özgünlüğünü hoş karşılamaya eğilimlidir: büyüme yeni fikirler ve şaşırtıcı fırsatlarla gelir.",
+		"Uranüs, ani değişikliklerle Jüpiter’in planlarını altüst edebilir: huzursuzluk artabilir, esnek kalmak ise macerayı eğlenceli tutar."
+	],
+	"jupiter-neptune": [
+		"Jüpiter ve Neptün inanç ve hayal gücünde harmanlanır: ilham veren idealler, şefkat ve büyük hayaller.",
+		"Jüpiter, Neptün’ün hayal gücüne büyüyecek alan açar: nezaket, yaratıcılık ve ortak idealler kolay gelir.",
+		"Jüpiter, Neptün’ün hayallerini şişirebilir: umutlar gerçeklikten uzaklaşabilir, pratik adımlar ise idealleri sağlam bir zemine oturtur."
+	],
+	"jupiter-pluto": [
+		"Jüpiter ile Plüton’un buluşması hırs taşır: büyüme, etki ve derin değişim için güçlü bir temas.",
+		"Jüpiter, Plüton’un derinliğine umut getirir: derin değişimler olumlu hissettirmeye eğilimlidir, büyük hedefler de ulaşılabilir hâle gelir.",
+		"Jüpiter, Plüton’un hırslarını şişirebilir: hep daha fazlasını istemek bağı zorlayabilir, alçakgönüllülük ise büyümeyi sağlıklı tutar."
+	],
+	"jupiter-node": [
+		"Jüpiter, Ay Düğümü’nün yolunu açar: bu bağ şanslı gelebilir ve anlamlı bir yönde gelişimi destekler.",
+		"Jüpiter, Ay Düğümü’nün yönünü yüreklendirmeye eğilimlidir: iyimserlik, iyi tavsiyeler ve yeni fırsatlar gelişimi mümkün kılar.",
+		"Jüpiter, Ay Düğümü’nün yönünden uzaklaştıran kolay seçenekler sunabilir: gerçek gelişime odaklı kalmak yardımcı olur."
+	],
+	"jupiter-asc": [
+		"Jüpiter, Yükselen’le birlikte doğar: sıcaklık, cömertlik ve neşe daha ilk karşılaşmada kendini göstermeye eğilimlidir.",
+		"Jüpiter, Yükselen’in özgüvenini artırır: dünyayla karşılaşma biçimi cesaret bulur, mizah da kolay gelir.",
+		"Jüpiter’in coşkusu Yükselen’in tavrına fazla büyük gelebilir: daha hafif, daha nazik bir dokunuş karşılamayı sıcak tutar."
+	],
+	"jupiter-mc": [
+		"Jüpiter, MC’nin hedeflerini genişletir: bu temas kariyer ve toplum önündeki hayat için cesaret ve yeni açılımlar getirebilir.",
+		"Jüpiter, MC’ye kapılar açar: iyi tavsiyeler ve cömert destek kariyer hedeflerinin gelişmesine yardım edebilir.",
+		"Jüpiter, MC’ye gerçekçi olandan fazlasını vaat edebilir: büyük kariyer planları gerçeklerin önüne geçebilir, sağlam adımlar yardımcı olur."
+	],
+	"saturn-saturn": [
+		"Benzer bir görev ve zamanlama duygusu: sorumluluklar konusunda ortak bir ciddiyet ve hayata istikrarlı bir yaklaşım.",
+		"Bağlılık aynı ahenkte akar: sınırlara saygı gösterilmeye eğilimlidir ve bağ zamanla güvenilir biçimde güçlenir.",
+		"Farklı görev ve zamanlama anlayışları: kurallar ve sorumluluklar çatışabilir, sabırlı konuşmalar ise adil anlaşmalara götürebilir."
+	],
+	"saturn-uranus": [
+		"Satürn’ün yapısı Uranüs’ün değişim isteğiyle buluşur: gelenek ve yeni fikirler karışır, bu da verimli ya da gergin olabilir.",
+		"Satürn, Uranüs’ün cesur fikirlerine sağlam bir çerçeve verir: değişim istikrarlı ve uygulanabilir biçimde gerçekleşmeye eğilimlidir.",
+		"Satürn’ün kuralları ile Uranüs’ün özgürlüğü çatışabilir: istikrar ile değişim arasındaki gerilim uzlaşma ister."
+	],
+	"saturn-neptune": [
+		"Satürn, Neptün’ün hayallerine biçim verir: idealler gerçeğe dönüşebilir, ama şüphe ve temkin de su yüzüne çıkabilir.",
+		"Satürn, Neptün’ün hayal gücünü sağlam bir zemine oturtmaya eğilimlidir: vizyon pratikleşir, özen de istikrarlı ve güvenilir bir biçim alır.",
+		"Satürn’ün gerçekçiliği Neptün’ün düşlerini söndürebilir: hayal kırıklığı doğabilir, sabırlı destek ise umudu canlı tutar."
+	],
+	"saturn-pluto": [
+		"Satürn ve Plüton dayanıklılıkta birleşir: ağır yükler taşıyabilen ve uzun soluklu olabilen ciddi, güçlü bir temas.",
+		"Satürn, Plüton’un yoğunluğunu bir yöne akıtır: bu temastan derin bir bağlılık ve yavaş ama kalıcı bir değişim doğabilir.",
+		"Satürn’ün kontrol ihtiyacı ile Plüton’un güç ihtiyacı çarpışabilir: gerilim birikebilir, dürüst konuşmak ise bu yükü hafifletir."
+	],
+	"saturn-node": [
+		"Satürn, Ay Düğümü’nün yoluna sağlam bir çapa olur: bu bağ uzun vadeli gelişim için ciddi ve önemli gelebilir.",
+		"Satürn, Ay Düğümü’nün yönüne yapı kazandırmaya eğilimlidir: sabırlı rehberlik ve istikrarlı destek gelişimin kök salmasına yardım eder.",
+		"Satürn, Ay Düğümü’nün yönüne ağır gelebilir: görevler ve temkin gelişimi yavaşlatabilir, küçük ve istikrarlı adımlar ise ilerlemeyi sürdürür."
+	],
+	"saturn-asc": [
+		"Satürn, Yükselen’in üzerine konar: baştan ciddi, koruyucu ve biraz sert gelebilen bir varlık.",
+		"Satürn, Yükselen’e güvenilirlik havası katar: güven ve saygı zamanla büyür.",
+		"Satürn, Yükselen’in tarzına eleştirel yaklaşabilir: yargılar ağır gelebilir, nazik sözler ise havayı hafifletir."
+	],
+	"saturn-mc": [
+		"Satürn, MC’nin hedeflerini disiplinle destekler: uzun vadede bir kariyer inşa etmek için ciddi ve faydalı bir temas.",
+		"Satürn, MC’nin büyük hedeflerine bir plan kazandırır: güvenilir tavsiyeler ve istikrarlı ilerleme zamanla gelir.",
+		"Satürn, MC’nin hedeflerini engelliyor gibi görünebilir: gecikmeler ve temkin bunaltabilir, sabır ise karşılığını vermeye eğilimlidir."
+	],
+	"uranus-node": [
+		"Uranüs, Ay Düğümü’nün yoluna sürpriz katar: bu bağ ani yön değişiklikleri ve taze bir gelişim getirebilir.",
+		"Uranüs, Ay Düğümü’nün yönünü özgürleştirir: beklenmedik fikirler ve fırsatlar gelişim için yeni yollar açar.",
+		"Uranüs, Ay Düğümü’nün yönünü rotasından çıkarabilir: ani değişimler gelişimi sarsabilir, değişime açık kalmak yardımcı olur."
+	],
+	"uranus-asc": [
+		"Uranüs, Yükselen’de bir kıvılcım yakar: heyecan verici, sıra dışı bir ilk izlenim ve her şeyi canlı tutan bir bağ.",
+		"Uranüs, Yükselen’in dünyayla karşılaşma biçimine taze bir hava getirir: yeni görünümler, yeni fikirler ve eğlence duygusu.",
+		"Uranüs, Yükselen’in tavrını sarsabilir: ani, beklenmedik tepkiler tedirgin edebilir, biraz sabır ise ortalığı dengeler."
+	],
+	"uranus-mc": [
+		"Uranüs, MC’nin hedeflerini hareketlendirir: bu temas beklenmedik kariyer değişikliklerine ya da cesur yeni yönlere kıvılcım olabilir.",
+		"Uranüs, MC’nin hedeflerine ilham vermeye eğilimlidir: özgün fikirler ve taze yaklaşımlar işe ve toplum önündeki hayata yardım edebilir.",
+		"Uranüs, MC’nin planlarını sarsabilir: ani değişiklikler kariyer adımlarını bozabilir, esnek bir yaklaşım ise işlerin ilerlemesini sağlar."
+	],
+	"neptune-node": [
+		"Neptün, Ay Düğümü’nün yoluna ilham verir: bu temas rüya gibi, manevi bir yön duygusu ve ortak idealler getirebilir.",
+		"Neptün, Ay Düğümü’nün gelişimine şefkatle rehberlik etmeye eğilimlidir: hayal gücü ve nezaket ileriye giden yolu gösterir.",
+		"Neptün, Ay Düğümü’nün yönünü bulanıklaştırabilir: hedefler belirsiz ya da muğlak gelebilir, net ve sade amaçlar yardımcı olur."
+	],
+	"neptune-asc": [
+		"Neptün, Yükselen’i bir tülle örter: rüya gibi, büyüleyici ve kısmen hayal ürünü olabilecek bir ilk izlenim.",
+		"Neptün, Yükselen’in tavrına yumuşak bir ışıltı verir: karşılaşmalar nazik ve sakin, biraz da büyülü hissettirir.",
+		"Neptün, Yükselen’in imajını bulutlandırabilir: izlenimler yanlış okunabilir ya da idealleştirilebilir, dürüstlük ise her şeyi netleştirir."
+	],
+	"neptune-mc": [
+		"Neptün, MC’nin amaçlarına vizyon katar: bu temas toplum önündeki hayatta yaratıcı, şefkatli ya da idealist hedeflere ilham verebilir.",
+		"Neptün, MC’nin işlerine ilham vermeye eğilimlidir: hayal gücü ve şefkat kariyer hedeflerine daha derin bir anlam katabilir.",
+		"Neptün, MC’nin hedeflerini puslu hâle getirebilir: kariyer planları savrulabilir ya da hayal kırıklığı yaratabilir, net ve pratik adımlar yardımcı olur."
+	],
+	"pluto-node": [
+		"Plüton, Ay Düğümü’nün yolunu derinleştirir: hayatın alacağı yön için önemli gelebilecek dönüştürücü bir temas.",
+		"Plüton, Ay Düğümü’nün gelişimini güçlendirmeye eğilimlidir: derin, dürüst bir değişim ileriye giden yolu daha net ve sağlam kılabilir.",
+		"Plüton, Ay Düğümü’nün yönüne sert baskı yapabilir: yoğunluk gelişimi fazla hızlandırabilir, sabır ise değişimin oturmasına izin verir."
+	],
+	"pluto-asc": [
+		"Plüton, Yükselen’le yoğun biçimde buluşur: derinlere işlemeye eğilimli, manyetik ve güçlü bir ilk izlenim.",
+		"Plüton, Yükselen’i güçlendirir: dünyayla karşılaşma biçimi derinlik, güç ve sessiz bir özgüven kazanır.",
+		"Plüton, Yükselen’in tavrını bastırabilir: yoğunluk fazla güçlü gelebilir, daha hafif bir dokunuş ise güven inşa eder."
+	],
+	"pluto-mc": [
+		"Plüton, MC’nin hedeflerini dönüştürür: bu temasın kariyer ve hırslar üzerinde güçlü, kalıcı bir etkisi olabilir.",
+		"Plüton, MC’nin azmini güçlendirmeye eğilimlidir: odak ve kararlılık toplum önündeki hedeflerin başarıya ulaşmasına yardım edebilir.",
+		"Plüton, MC’nin yönüne meydan okuyabilir: etki ya da hedefler üzerine mücadeleler doğabilir, saygı ise hırsı adil tutar."
+	],
+	"node-node": [
+		"Benzer bir hayat yönü: gelişimin nerede yattığına dair ortak bir his, bu da bağı amaç dolu hissettirebilir.",
+		"Gelişim yolları iyi örtüşür: iki Ay Düğümü uyumlu yönleri göstermeye eğilimlidir, bu yüzden ilerleme paylaşılan bir yol gibi gelebilir.",
+		"İki Ay Düğümü farklı yönleri gösterir: gelişim yolları kesişebilir, bu karşıtlık ise çok şey öğretebilir."
+	],
+	"node-asc": [
+		"Ay Düğümü, Yükselen’in üzerinde durur: ilk karşılaşma anlamlı gelebilir, sanki gelişime işaret ediyormuş gibi.",
+		"Ay Düğümü, Yükselen’in tavrını hoş karşılar: dünyayla karşılaşma biçimi gelişime katkı sağlayabilir.",
+		"Ay Düğümü’nün yönü ile Yükselen’in tavrı çatışabilir: gelişim, dünyayla karşılaşmanın yeni yollarını ister."
+	],
+	"node-mc": [
+		"Ay Düğümü, MC’yle aynı hizadadır: hayat yönü ve kariyer hedefleri anlamlı biçimde birleşebilir.",
+		"Ay Düğümü, MC’nin hedeflerini desteklemeye eğilimlidir: kişisel gelişim ve kariyer hırsları uyum içinde ilerleyebilir.",
+		"Ay Düğümü’nün yönü ile MC’nin hedefleri ayrı düşebilir: kariyer ve iç gelişim ilgi için yarışabilir ve denge ister."
+	],
+	"asc-asc": [
+		"Dünyayla benzer bir karşılaşma biçimi: tavırlar ve tarz uyuşur, bu yüzden rahatlık baştan gelmeye eğilimlidir.",
+		"Tarzlar iyi örtüşür: iki Yükselen uyum içindedir, bu yüzden gündelik temas ve ortak sosyal anlar kolay hissettirir.",
+		"Dünyayla farklı karşılaşma biçimleri: ilk izlenimler çatışabilir, ama bu karşıtlık bir ilgi kaynağına dönüşebilir."
+	],
+	"asc-mc": [
+		"Yükselen, MC’nin üzerine düşer: kişisel tarz ve toplum önündeki hedefler aynı hizaya gelir, ortak ve görünür işler için faydalıdır.",
+		"Yükselen’in tarzı MC’nin hedeflerine yakışır: ortak işler ve itibar için iyi bir duruş.",
+		"Yükselen’in tavrı MC’nin hedeflerine uymayabilir: ortak bir ton bulunana dek tarz ve toplum önündeki imaj çatışabilir."
+	],
+	"mc-mc": [
+		"Benzer hedefler ve benzer bir kariyer yönü: hırslar kolayca anlaşılır, toplum önünde ortak bir amaç da büyüyebilir.",
+		"Hırslar iyi uyuşur: iki MC hedefleri ve itibarı desteklemeye eğilimlidir, aynı amaçlara doğru çalışmak için iyidir.",
+		"Farklı hedefler ya da kariyer yolları: hırslar zaman ve ilgi için yarışabilir, farklı hedeflere saygı ise bunu kolaylaştırır."
+	]
+}
