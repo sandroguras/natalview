@@ -24,8 +24,8 @@
 <style>
 	.bot { display: flex; align-items: center; gap: 0.625rem; color: var(--ink); text-decoration: none; }
 	svg { width: 1.125rem; height: 1.125rem; flex: none; fill: none; stroke: var(--metal); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
-	/* On the panel: a row like the Deep reading one, its text on two lines. */
-	.bot:not(.button) { width: 100%; box-sizing: border-box; margin-top: 0.5rem; padding: 0.625rem 0.75rem; border: 1px solid var(--line); }
+	/* On the panel: a row 0.75rem under the one above, like every stacked button there, its text on two lines. */
+	.bot:not(.button) { width: 100%; box-sizing: border-box; margin-top: 0.75rem; padding: 0.625rem 0.75rem; border: 1px solid var(--line); }
 	.bot:not(.button):hover { border-color: var(--metal); }
 	.t { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 0.0625rem; text-align: left; }
 	strong { font: 500 0.875rem var(--sans); }

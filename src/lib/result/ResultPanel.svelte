@@ -84,16 +84,20 @@
 		<p class="note">{msg.result.unknownTime}</p>
 	{/if}
 
-	<ResultActions {chart} {meta} {share} bind:topic place="top" {onexpand} {onsettle} />
+	<ResultActions {chart} {meta} {share} bind:topic place="top" {onexpand} {onsettle}>
+		{#snippet more()}
+			<!-- With "Get my reading": the other texts written for the visitor. -->
+			<button class="ask" onclick={(e) => questionView?.show(e.currentTarget)}>
+				<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 5.5h15v10h-8l-4.5 3.5v-3.5h-2.5z" /><path d="M10 9.25a2 2 0 1 1 2.6 1.9c-.4.15-.6.45-.6.85v.25" /><path d="M12 14.1v.01" /></svg>
+				<span class="t"><strong>{who ? msg.question.buttonOf(who) : msg.question.button}</strong><small>{questions.left > 0 ? msg.question.left(questions.left) : msg.question.noneLeft}</small></span>
+			</button>
+			<button class="deep" onclick={() => { deepOpen = true; track('click_deep_reading'); }}>
+				<span>{msg.buttons.deep}</span><em>$3</em>
+			</button>
+		{/snippet}
+	</ResultActions>
 	{#if form}<SavePerson {chart} {form} />{/if}
 	{#if onpair}<AddPairButton onclick={onpair} />{/if}
-	<button class="ask" onclick={(e) => questionView?.show(e.currentTarget)}>
-		<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 5.5h15v10h-8l-4.5 3.5v-3.5h-2.5z" /><path d="M10 9.25a2 2 0 1 1 2.6 1.9c-.4.15-.6.45-.6.85v.25" /><path d="M12 14.1v.01" /></svg>
-		<span class="t"><strong>{who ? msg.question.buttonOf(who) : msg.question.button}</strong><small>{questions.left > 0 ? msg.question.left(questions.left) : msg.question.noneLeft}</small></span>
-	</button>
-	<button class="deep" onclick={() => { deepOpen = true; track('click_deep_reading'); }}>
-		<span>{msg.buttons.deep}</span><em>$3</em>
-	</button>
 	<BotLink place="result" />
 	{#if shared && onnew}
 		<button class="own" onclick={onnew}>{msg.buttons.makeOwn}</button>
@@ -133,18 +137,19 @@
 	.big3 li { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: baseline; font: 400 clamp(1.6875rem, 2.8vw, 2.25rem)/1.22 var(--serif); }
 	.big3 small { font: 600 0.625rem var(--sans); letter-spacing: 0.13em; text-transform: uppercase; color: var(--dim); min-width: 3.25rem; }
 	.blurb { color: var(--dim); margin: 0 0 0.875rem; max-width: 42ch; font-size: 0.875rem; }
-	/* "Ask your chart a question": outlined like the compatibility button, its free questions left under its name. */
-	.ask { width: 100%; margin-top: 0.75rem; padding: 0.625rem 0.75rem; display: flex; align-items: center; gap: 0.625rem; background: transparent; border: 1px solid var(--line); color: var(--ink); text-align: left; }
+	/* "Ask your chart a question": outlined like the compatibility button, its free questions left under its name.
+	   It and the deep reading sit in the reading's zone (ResultActions spaces them). */
+	.ask { width: 100%; padding: 0.625rem 0.75rem; display: flex; align-items: center; gap: 0.625rem; background: transparent; border: 1px solid var(--line); color: var(--ink); text-align: left; }
 	.ask:hover { border-color: var(--metal); }
 	.ask svg { width: 1.25rem; height: 1.25rem; flex: none; fill: none; stroke: var(--metal); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 	.ask .t { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 0.0625rem; }
 	.ask strong { font: 500 0.875rem var(--sans); }
 	.ask small { color: var(--dim); font-size: 0.75rem; font-weight: 400; }
-	.deep { width: 100%; margin-top: 1.25rem; padding: 0.75rem; background: transparent; border: 1px solid var(--metal); color: var(--metal); display: flex; justify-content: space-between; align-items: center; gap: 0.625rem; text-align: left; }
+	.deep { width: 100%; padding: 0.75rem; background: transparent; border: 1px solid var(--metal); color: var(--metal); display: flex; justify-content: space-between; align-items: center; gap: 0.625rem; text-align: left; }
 	.deep em { font: 500 0.8125rem var(--mono); font-style: normal; }
 	.shared { margin: 0 0 0.875rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--line); font-size: 0.8125rem; color: var(--dim); }
 	.shared span { display: block; margin-bottom: 0.25rem; font: 600 0.625rem var(--sans); letter-spacing: 0.13em; text-transform: uppercase; color: var(--metal); }
-	.own { width: 100%; margin-top: 0.5rem; padding: 0.75rem; background: transparent; border: 1px solid var(--line); color: var(--ink); }
+	.own { width: 100%; margin-top: 0.75rem; padding: 0.75rem; background: transparent; border: 1px solid var(--line); color: var(--ink); }
 	.own:hover { border-color: var(--metal); }
 	.edit { display: block; margin: 1.25rem auto 0; background: none; border: 0; color: var(--dim); font: 400 0.75rem var(--sans); text-decoration: underline; text-underline-offset: 0.1875rem; }
 	.edit:hover { color: var(--metal); transform: none; }

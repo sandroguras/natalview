@@ -55,7 +55,7 @@
 	.primary { width: 100%; padding: 0.9375rem; background: var(--metal); border: 1px solid var(--metal); color: var(--btn-ink); display: flex; flex-direction: column; gap: 2px; align-items: center; font: 600 0.875rem var(--sans); text-align: center; }
 	.primary span { font-weight: 400; font-size: 0.6875rem; opacity: 0.8; }
 	/* What is sent and to whom: quiet, right under the button. More air below, before the next group. */
-	.privacy { margin: 0.5rem 0 1rem; color: var(--faint); font-size: 0.6875rem; line-height: 1.45; text-align: center; }
+	.privacy { margin: 0.5rem 0 0.75rem; color: var(--faint); font-size: 0.6875rem; line-height: 1.45; text-align: center; }
 	@media (pointer: coarse) {
 		.topic select { min-height: 2.75rem; font-size: 1rem; }
 		.privacy { font-size: 0.75rem; }

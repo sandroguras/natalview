@@ -16,15 +16,18 @@
 	import { useSky } from '$lib/transits/context';
 	import { dayMonthYear, jdToDate } from '$lib/transits/text';
 	import { SKY_TOPICS, type SkyTopic } from '$lib/reading/types';
+	import type { Snippet } from 'svelte';
 	/**
 	 * What a visitor can do with a chart: the reading focus and the on-site reading, Download and Share.
 	 * Shown twice on the page: in the result panel and again under the chart data, so nobody has to scroll back
 	 * up. The reading focus is shared between the two (bound from the page).
 	 */
 	let {
-		chart, meta, share, topic = $bindable(), place, onexpand, onsettle
+		chart, meta, share, topic = $bindable(), place, onexpand, onsettle, more
 	}: {
 		chart: Chart; meta: ExportMeta; share: ShareState; topic: ReadingTopic;
+		/** The other texts written for the visitor (a question, the deep reading), in one zone with the reading. */
+		more?: Snippet;
 		/** Which copy this is: ids stay unique on the page, and analytics tell the two apart. */
 		place: 'top' | 'bottom';
 		/** true just before a drawer opens, false once the last one has finished closing. */
@@ -93,9 +96,16 @@
 {:else}
 	<ReadingButton mode="single" topics={READING_TOPICS} bind:topic topicName={(t) => msg.topics[t]} {place} />
 {/if}
+{#if more}<div class="more">{@render more()}</div>{/if}
 <ActionMenus
 	ids="drawer" {place} imageSub={msg.download.imageSub} textSub={msg.download.textSub}
 	onimage={downloadImage} ontext={download}
 	share={{ buildPictures, link: buildShareUrl, nativeTitle: msg.share.nativeTitle, privacy: msg.share.privacy }}
 	{onexpand} {onsettle}
 />
+
+<style>
+	/* The reading's zone: its buttons 0.75rem apart, like every stacked button on the panel, and the panel's wider
+	   gap before Download and Share. */
+	.more { display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 1.25rem; }
+</style>
