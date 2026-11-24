@@ -54,6 +54,7 @@ Live at https://natalview.com, in 13 languages.
 
 **Compatibility**
 - Add a second person to see both wheels, the aspects between the two charts, a short summary and both people's tables.
+- The summary counts the aspects and lists the three closest for the chosen focus, each with a line on what it means between two people (`src/lib/content/synastry/<lang>.json`: 85 pairs of bodies, a line each for joined, flowing and pulling). The lines never name or address the people, since the two may be anyone.
 - A compatibility reading with its own focus: love and romance, friendship, or working together.
 - Its own address, `/compatibility/` (and `/ru/compatibility/` …), so search can find it. Old `/#compatibility` links still open it.
 
