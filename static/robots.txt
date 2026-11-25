@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /api/
 Disallow: /dev/
+Disallow: /lab/
 
 Sitemap: https://natalview.com/sitemap.xml

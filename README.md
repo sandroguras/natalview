@@ -108,6 +108,7 @@ Readings need `ANTHROPIC_API_KEY` in the environment (`.env` locally, project se
 - `npm run build:places` rebuilds the city data in `static/data/places/` from GeoNames (downloads about 220 MB into `.cache/`). The result is committed. `npm run check:places` checks its size.
 - `scripts/fetch-horizons.mjs` refreshes the JPL Horizons test fixtures in `tests/fixtures/`.
 - Reference charts from Astro.com are in `tests/reference/`.
+- `static/lab/map/` is a trial of the astrocartography map on MapLibre, open at `/lab/map/index.html` (not linked, not indexed). MapLibre GL 6.16.0 and pmtiles are vendored; `basemap.pmtiles` is built from Natural Earth (public domain) with tippecanoe, so no map service is asked for anything; `data.js` holds an invented birth's lines and places.
 
 Where things live in `src/lib/`:
 
