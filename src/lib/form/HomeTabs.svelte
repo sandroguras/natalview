@@ -98,14 +98,17 @@
 </div>
 
 <style>
-	/* One segmented control in the pair pills' style: four equal parts, the open one outlined in gold. */
-	.tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.25rem; padding: 0.25rem; margin: 0 0 1.75rem; border: 1px solid var(--line); border-radius: 999px; }
+	/* One segmented control in the pair pills' style: four parts, each as wide as its word needs and sharing what is
+	   left, the open one outlined in gold. */
+	.tabs { display: flex; gap: 0.25rem; padding: 0.25rem; margin: 0 0 1.75rem; border: 1px solid var(--line); border-radius: 999px; }
 	.tabs:focus { outline: none; }
-	.tab { min-width: 0; min-height: 2.75rem; padding: 0 0.375rem; border: 1px solid transparent; border-radius: 999px; background: transparent; font: 500 0.875rem var(--sans); color: var(--dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+	.tab { flex: 1 1 auto; min-width: 0; min-height: 2.75rem; padding: 0 0.5rem; border: 1px solid transparent; border-radius: 999px; background: transparent; font: 500 0.875rem var(--sans); color: var(--dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 	/* A link pill looks like the buttons beside it: text centred in the same 44px pill. */
 	a.tab { display: block; line-height: calc(2.75rem - 2px); text-align: center; text-decoration: none; transition: background 0.2s, color 0.2s, border-color 0.2s; }
 	.tab:hover { color: var(--ink); transform: none; }
 	.tab:focus-visible { outline: 2px solid var(--metal); outline-offset: 2px; }
 	.tabs:not(.animate) .tab { transition: none; }
 	.tab.on { background: color-mix(in srgb, var(--metal) 16%, transparent); border-color: var(--metal); color: var(--ink); }
+	/* Narrow phones: a little smaller, so the longest words (Натальная, Zgodność) still fit. */
+	@media (max-width: 25em) { .tab { padding: 0 0.3125rem; font-size: 0.8125rem; } }
 </style>
