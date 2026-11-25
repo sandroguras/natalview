@@ -46,15 +46,17 @@ function lineSchedule(keys) {
 	curved.forEach((k, i) => starts.set(k, c0 + i * GROUPS.STAGGER));
 	return { starts, end: keys.length ? Math.max(...starts.values()) + T.LINE_DUR : T.LINE_START };
 }
-/** The theme's lines: those within 350 km of its top cities. */
-function themeLines(t) {
+/** How many countries the table lists (fewer on a phone); the map shows only those. */
+const listed = () => (phone() ? 6 : 8);
+/** The theme's lines: those within 350 km of its listed cities. */
+function themeLines(t, n = listed()) {
 	const keys = new Set();
-	for (const c of t.countries.slice(0, 8)) for (const city of c.cities) for (const w of city.why) if (w.km < 350) keys.add(w.key);
+	for (const c of t.countries.slice(0, n)) for (const city of c.cities) for (const w of city.why) if (w.km < 350) keys.add(w.key);
 	return [...keys];
 }
 /** Every fitting city, best first; at rest one star per neighbourhood (`rest`). */
-function themeCities(t) {
-	const all = t.countries.flatMap((c) => c.cities.map((city) => ({ ...city, code: c.code }))).sort((a, b) => b.s - a.s);
+function themeCities(t, n = listed()) {
+	const all = t.countries.slice(0, n).flatMap((c) => c.cities.map((city) => ({ ...city, code: c.code }))).sort((a, b) => b.s - a.s);
 	const kept = [];
 	for (const c of all) {
 		c.rest = !kept.some((k) => Math.hypot((k.lon - c.lon) * Math.cos((c.lat * Math.PI) / 180), k.lat - c.lat) < 1.8);
@@ -75,11 +77,23 @@ function lineCoords(l) {
 			prev.push(...r.slice(1).map(([x, y]) => [x + shift, y]));
 		} else parts.push(r.slice());
 	}
-	// Meridians come as two points: give them one point per degree, so the globe bends them.
+	// Meridians come as two points: give them one point per degree, so the globe bends them. Curves come every half
+	// degree of latitude: a spline through those points keeps them round at city zoom.
 	return parts.map((p) => {
-		if (p.length > 2) return p;
+		if (p.length > 2) return smooth(p, 4);
 		const [[x, y0], [, y1]] = p; const n = Math.ceil(Math.abs(y1 - y0)); return Array.from({ length: n + 1 }, (_, i) => [x, y0 + ((y1 - y0) * i) / n]);
 	});
+}
+function smooth(p, k) {
+	const out = [p[0]];
+	for (let i = 0; i < p.length - 1; i++) {
+		const a = p[Math.max(0, i - 1)], b = p[i], c = p[i + 1], d = p[Math.min(p.length - 1, i + 2)];
+		for (let j = 1; j <= k; j++) {
+			const t = j / k, t2 = t * t, t3 = t2 * t;
+			out.push([0, 1].map((m) => 0.5 * (2 * b[m] + (-a[m] + c[m]) * t + (2 * a[m] - 5 * b[m] + 4 * c[m] - d[m]) * t2 + (-a[m] + 3 * b[m] - 3 * c[m] + d[m]) * t3)));
+		}
+	}
+	return out;
 }
 /** Cumulative length along a path in Mercator units (what MapLibre's line-progress measures). */
 const mercY = (lat) => Math.log(Math.tan(Math.PI / 4 + (Math.max(-85, Math.min(85, lat)) * Math.PI) / 360)) / (2 * Math.PI);
@@ -99,17 +113,21 @@ const placesFilter = ['<=', ['get', 'rank'], ['step', ['zoom'], 1, 4, 3, 5, 5, 6
 /** The basemap's look, in the site's two themes. */
 function styleFor(theme, proj) {
 	const c = theme === 'dark'
-		? { space: '#07060c', sea: '#0f0d18', land: '#26213a', border: '#4a4260', state: '#332d46', river: '#181525', label: '#8f84a3', halo: '#0f0d18', fit: '#cda85f', atmo: '#2a2440' }
-		: { space: '#e6dbc5', sea: '#f3ecdd', land: '#ddd0b6', border: '#bba98a', state: '#cfc0a2', river: '#ebe2cf', label: '#7a6c55', halo: '#f3ecdd', fit: '#b0761f', atmo: '#efe4cf' };
+		? { space: '#060509', sea: '#13101f', land: '#26213a', border: '#4a4260', state: '#332d46', river: '#181525', label: '#8f84a3', halo: '#0f0d18', fit: '#cda85f', atmo: '#2a2440' }
+		: { space: '#e4d8bf', sea: '#f6f0e3', land: '#ddd0b6', border: '#bba98a', state: '#cfc0a2', river: '#ebe2cf', label: '#7a6c55', halo: '#f3ecdd', fit: '#b0761f', atmo: '#efe4cf' };
 	const here = (p) => new URL(p, location.href).href;
 	return {
 		version: 8,
 		glyphs: here('fonts/') + '{fontstack}/{range}.pbf',
 		projection: { type: proj },
 		sky: { 'sky-color': c.space, 'horizon-color': c.atmo, 'fog-color': c.atmo, 'atmosphere-blend': ['interpolate', ['linear'], ['zoom'], 0, 0.9, 4, 0.6, 6, 0] },
-		sources: { base: { type: 'vector', url: 'pmtiles://' + here('basemap.pmtiles'), promoteId: { countries: 'code' }, attribution: 'Natural Earth' } },
+		sources: {
+			base: { type: 'vector', url: 'pmtiles://' + here('basemap.pmtiles'), promoteId: { countries: 'code' }, attribution: 'Natural Earth' },
+			world: { type: 'geojson', data: { type: 'Feature', geometry: { type: 'Polygon', coordinates: [[[-180, -86], [180, -86], [180, 86], [-180, 86], [-180, -86]]] } } }
+		},
 		layers: [
-			{ id: 'sea', type: 'background', paint: { 'background-color': c.sea } },
+			{ id: 'space', type: 'background', paint: { 'background-color': c.space } },
+			{ id: 'sea', type: 'fill', source: 'world', paint: { 'fill-color': c.sea } },
 			{ id: 'land', type: 'fill', source: 'base', 'source-layer': 'land', paint: { 'fill-color': c.land } },
 			{ id: 'islands', type: 'fill', source: 'base', 'source-layer': 'islands', paint: { 'fill-color': c.land } },
 			{ id: 'countries', type: 'fill', source: 'base', 'source-layer': 'countries', paint: { 'fill-color': c.fit, 'fill-opacity': ['coalesce', ['feature-state', 'glow'], 0] } },
@@ -119,7 +137,7 @@ function styleFor(theme, proj) {
 			{ id: 'borders', type: 'line', source: 'base', 'source-layer': 'borders', paint: { 'line-color': c.border, 'line-width': ['interpolate', ['linear'], ['zoom'], 1, 0.5, 8, 1.3] } },
 			{ id: 'places', type: 'symbol', source: 'base', 'source-layer': 'places', minzoom: 3.5,
 				filter: placesFilter,
-				layout: { 'text-field': ['get', 'name'], 'text-font': ['Noto Sans Regular'], 'text-size': ['interpolate', ['linear'], ['zoom'], 3.5, 10, 9, 13], 'text-padding': 4 },
+				layout: { 'symbol-sort-key': ['get', 'rank'], 'text-field': ['get', 'name'], 'text-font': ['Noto Sans Regular'], 'text-size': ['interpolate', ['linear'], ['zoom'], 3.5, 10, 9, 13], 'text-padding': 4 },
 				paint: { 'text-color': c.label, 'text-halo-color': c.halo, 'text-halo-width': 1.2 } }
 		]
 	};
@@ -128,7 +146,7 @@ function styleFor(theme, proj) {
 /** The map: MapLibre for the map and the lines, a canvas over it for what lives in screen pixels. */
 function makeMap(box, opts) {
 	const theme = () => document.documentElement.dataset.theme;
-	let proj = 'globe';
+	let proj = 'mercator';
 	const map = new MLMap({
 		container: box, style: styleFor(theme(), proj), center: [20, 25], zoom: 1.4, minZoom: -1, maxZoom: 13, attributionControl: { compact: true },
 		dragRotate: false, pitchWithRotate: false, touchPitch: false, renderWorldCopies: true
@@ -142,7 +160,7 @@ function makeMap(box, opts) {
 	new ResizeObserver(() => { resize(); map.resize(); }).observe(box); resize();
 
 	let t0 = performance.now(), clock = 0, last = 0;
-	let lines = [], stars = [], countries = [], sparks = [], placed = [], picked = null, lit = null, outline = null, nextSpark = 3, nextGlint = 4, labelsAt = Infinity, ready = false, theme0 = '';
+	let lines = [], stars = [], countries = [], sparks = [], placed = [], picked = null, lit = null, outline = null, nextSpark = 3, nextGlint = 4, labelsAt = Infinity, labelled = false, ready = false, theme0 = '';
 	const now = () => performance.now() - t0;
 	// Paint values as last set, so an unchanged one is not sent again (each change makes MapLibre redraw).
 	let painted = new Map(), flight = 0;
@@ -169,11 +187,30 @@ function makeMap(box, opts) {
 		const p = map.project([lon, lat]); return [p.x, p.y];
 	};
 	const worldPx = () => 512 * 2 ** map.getZoom();
+	/** A smooth zoom-out-and-in flight (van Wijk & Nuij, as MapLibre's flyTo), 1.5–3.4 s like the mockup's. */
+	const RHO = 1.7;
+	function flyTo(center, zoom) {
+		if (reduced) return map.jumpTo({ center, zoom });
+		const c0 = map.getCenter(), z0 = map.getZoom(), ws = 512 * 2 ** z0;
+		const merc = (lon, lat) => [((lon + 180) / 360) * ws, mercY(lat) * -ws];
+		const a = merc(c0.lng, c0.lat), b = merc(center[0] ?? center.lng, center[1] ?? center.lat);
+		let dx = Math.abs(b[0] - a[0]); dx = Math.min(dx, ws - dx);
+		const u1 = Math.hypot(dx, b[1] - a[1]), w0 = Math.max(W, H), w1 = w0 / 2 ** (zoom - z0);
+		let S;
+		if (u1 < 1) S = Math.abs(Math.log(w1 / w0)) / RHO;
+		else {
+			const r = (i) => { const w = i ? w1 : w0, bb = (w1 * w1 - w0 * w0 + (i ? -1 : 1) * RHO ** 4 * u1 * u1) / (2 * w * RHO * RHO * u1); return Math.log(Math.sqrt(bb * bb + 1) - bb); };
+			S = (r(1) - r(0)) / RHO;
+		}
+		const duration = Math.max(1500, Math.min(3400, 1000 * S * 0.85));
+		map.flyTo({ center, zoom, curve: RHO, duration, essential: true });
+	}
 	const worldZoom = () => proj === 'globe' ? Math.log2((0.9 * Math.min(W, H) * Math.PI) / 512) : Math.log2(Math.max(W / 512, H / 400));
 
 	function addLayers() {
 		painted = new Map();
 		for (const L of lines) {
+			L.color = css(`--p-${L.planet}`);
 			map.addSource(`ln-${L.key}`, { type: 'geojson', lineMetrics: true, data: { type: 'Feature', geometry: { type: 'MultiLineString', coordinates: L.paths } } });
 			map.addLayer({ id: `ag-${L.key}`, type: 'line', source: `ln-${L.key}`, layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': L.color, 'line-width': 6, 'line-blur': 5, 'line-opacity': 0 } });
 			map.addLayer({ id: `ln-${L.key}`, type: 'line', source: `ln-${L.key}`, layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-width': 2, 'line-gradient': ['step', ['line-progress'], 'rgba(0,0,0,0)', 0, 'rgba(0,0,0,0)'] } });
@@ -202,7 +239,7 @@ function makeMap(box, opts) {
 		if (ready && map.getSource('outline')) { map.removeSource('outline'); map.removeSource('outline-area'); }
 		if (ready) map.setFilter('places', placesFilter);
 		for (const co of countries) if (ready) map.setFeatureState({ source: 'base', sourceLayer: 'countries', id: co.code }, { glow: 0 });
-		flight++; t0 = performance.now(); clock = 0; picked = null; lit = null; outline = null; sparks = []; nextSpark = 3; nextGlint = 5; placed = [];
+		flight++; t0 = performance.now(); clock = 0; picked = null; lit = null; outline = null; sparks = []; nextSpark = 3; nextGlint = 5; placed = []; labelled = false;
 		lines = keys.map((key) => {
 			const l = LINES.get(key), paths = lineCoords(l);
 			const main = paths.reduce((a, b) => (b.length > a.length ? b : a));
@@ -214,7 +251,7 @@ function makeMap(box, opts) {
 			return { c, sz: 0.75 + 0.55 * Math.min(1, c.s / best), born: c.rest ? sched.cityAt.get(c.name) ?? sched.end + i * 60 : Infinity, glint: -1e9, tw: Math.random() * 6, v: c.rest ? 1 : 0 };
 		});
 		const bestScore = t.countries[0].score;
-		countries = t.countries.map((c, rank) => ({ code: c.code, level: 0.1 + 0.22 * Math.min(1, c.score / bestScore), born: sched.countryAt.get(c.code) ?? sched.end + rank * 60, v: 1, shown: -1 }));
+		countries = t.countries.filter((c) => sched.countryAt.has(c.code)).map((c) => ({ code: c.code, level: 0.1 + 0.22 * Math.min(1, c.score / bestScore), born: sched.countryAt.get(c.code), v: 1, shown: -1 }));
 		labelsAt = sch.end;
 		if (ready) addLayers();
 	}
@@ -225,38 +262,61 @@ function makeMap(box, opts) {
 		const city = (name && c.cities.find((x) => x.name === name)) || c.cities[0];
 		picked = { ...city, code };
 		lit = [...new Set(city.why.filter((w) => w.km < 350).map((w) => w.key))];
+		const R = Math.PI / 180;
 		const ring = URBAN[city.name] ?? Array.from({ length: 49 }, (_, i) => { const a = (i / 48) * 2 * Math.PI; return [city.lon + (0.09 * Math.cos(a)) / Math.cos((city.lat * Math.PI) / 180), city.lat + 0.09 * Math.sin(a)]; });
 		const xs = ring.map((p) => p[0]), ys = ring.map((p) => p[1]);
 		let A = 0, cx = 0, cy = 0;
 		for (let i = 0; i < ring.length - 1; i++) { const [x1, y1] = ring[i], [x2, y2] = ring[i + 1], k = x1 * y2 - x2 * y1; A += k; cx += (x1 + x2) * k; cy += (y1 + y2) * k; }
 		const centre = Math.abs(A) > 1e-12 ? [cx / (3 * A), cy / (3 * A)] : [city.lon, city.lat];
-		const cam = map.cameraForBounds([[Math.min(...xs), Math.min(...ys)], [Math.max(...xs), Math.max(...ys)]], { padding: Math.min(W, H) * 0.25 });
+		const pad = Math.min(W, H) * 0.2, k = Math.cos(city.lat * R);
+		const box = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
+		const fit = (bx) => map.cameraForBounds([[bx[0], bx[1]], [bx[2], bx[3]]], { padding: pad });
+		let cam = fit(box);
+		const zCity = cam.zoom;
+		// Each lit line's nearest point to the city, nearest line first; zoom out for them up to about 6×, for the
+		// nearest one up to 8×.
+		const near = lines.filter((L) => lit.includes(L.key)).map((L) => {
+			let best = null, bd = Infinity;
+			for (const path of L.paths) for (const q of path) { const dd = Math.hypot((q[0] - city.lon) * k, q[1] - city.lat); if (dd < bd) { bd = dd; best = q; } }
+			return { q: best, d: bd };
+		}).filter((x) => x.q).sort((a, b) => a.d - b.d);
+		for (const [i, { q }] of near.entries()) {
+			const bx = [Math.min(box[0], q[0]), Math.min(box[1], q[1]), Math.max(box[2], q[0]), Math.max(box[3], q[1])];
+			const next = fit(bx);
+			if (next.zoom < zCity - (i === 0 ? 3 : 2.5)) break;
+			box.splice(0, 4, ...bx); cam = next;
+		}
 		const geo = { ring: { type: 'Feature', geometry: { type: 'LineString', coordinates: ring } }, area: { type: 'Feature', geometry: { type: 'Polygon', coordinates: [ring] } } };
 		if (ready) {
 			map.getSource('outline').setData(geo.ring); map.getSource('outline-area').setData(geo.area); paint('outline-fill', 'fill-opacity', 0); paint('outline-line', 'line-gradient', ['step', ['line-progress'], 'rgba(0,0,0,0)', 0, 'rgba(0,0,0,0)']);
 			// Our own name goes inside the outline, so the basemap's label for the city steps aside.
 			map.setFilter('places', ['all', placesFilter, ['!=', ['get', 'name'], city.name]]);
 		}
-		placed = []; labelsAt = Infinity;
+		placed = []; labelled = false; labelsAt = Infinity;
 		const at = now(), my = ++flight;
 		outline = { ...geo, centre, name: city.name, win: { start: Infinity, dur: T.OUTLINE_DUR } };
 		// On landing (only if this pick still stands: another pick or "All places" stops the flight midway).
 		map.once('moveend', () => {
 			if (my !== flight) return;
 			const land = now();
-			for (const [i, L] of lines.filter((L) => lit.includes(L.key)).entries()) L.retrace = { start: land - 200 + i * T.RETRACE_GAP, dur: T.RETRACE_DUR };
+			for (const [i, L] of lines.filter((L) => lit.includes(L.key)).entries()) {
+				// The on-screen stretch of the line, as fractions of its length.
+				let f0 = 1, f1 = 0;
+				for (let j = 0; j <= 2000; j++) { const f = j / 2000, q = screen(...along(L.main, L.d, f)); if (q && q[0] >= 0 && q[0] <= W && q[1] >= 0 && q[1] <= H) { f0 = Math.min(f0, f); f1 = Math.max(f1, f); } }
+				L.retrace = f1 > f0 ? { start: land - 200 + i * T.RETRACE_GAP, dur: T.RETRACE_DUR, f0, f1 } : null;
+			}
 			for (const st of stars) if (st.c.code === code && st.c.name === city.name) { if (st.born > at) st.born = land - 300; else st.glint = land; }
 			if (outline) outline.win.start = land - 100;
 			labelsAt = land + 400;
 		});
-		map.flyTo({ center: cam.center, zoom: Math.min(cam.zoom, 12.5), curve: 1.75, speed: 0.85, maxDuration: 3400, essential: true });
+		flyTo(cam.center, Math.min(cam.zoom, 12.5));
 		return city;
 	}
 	function unpick(lon) {
-		flight++; picked = null; lit = null; outline = null; placed = []; labelsAt = now() + 1800;
+		flight++; picked = null; lit = null; outline = null; placed = []; labelled = false; labelsAt = now() + 1800;
 		for (const L of lines) L.retrace = null;
 		if (ready) { for (const id of ['outline', 'outline-area']) map.getSource(id).setData({ type: 'FeatureCollection', features: [] }); map.setFilter('places', placesFilter); }
-		map.flyTo({ center: [lon, 25], zoom: worldZoom(), curve: 1.6, speed: 0.9, essential: true });
+		flyTo([lon, 25], worldZoom());
 	}
 
 	// Taps: the star nearest the finger (16 px), else the lit country under it.
@@ -264,15 +324,21 @@ function makeMap(box, opts) {
 		let best = null, bd = 16;
 		for (const st of stars) if (st.v > 0.5) { const p = screen(st.c.lon, st.c.lat); if (!p) continue; const d = Math.hypot(p[0] - e.point.x, p[1] - e.point.y); if (d < bd) { bd = d; best = st.c; } }
 		if (best) return opts.onPick?.(best.code, best.name);
-		const f = map.queryRenderedFeatures(e.point, { layers: ['countries'] }).find((x) => countries.some((co) => co.code === x.id));
+		if (picked) return;
+		const f = map.queryRenderedFeatures(e.point, { layers: ['countries'] }).find((x) => countries.some((co) => co.code === x.id && co.shown > 0.05));
 		if (f) opts.onPick?.(f.id);
 	});
-	map.on('movestart', () => { placed = []; });
+	map.on('movestart', () => { placed = []; labelled = false; });
 	map.on('moveend', () => { if (now() > labelsAt - 1) placeLabels(); });
+	// Once the map has settled (tiles drawn, its own names placed), place the labels once more against those names.
+	map.on('idle', () => { if (relabel && labelled) placeLabels(true); });
 
 	/** Labels along their lines, clear of the stars, of the other lines and of each other (screen pixels). */
-	function placeLabels() {
+	function placeLabels(settled = false) {
+		relabel = !settled;
 		placed = [];
+		// Wait for the tiles, so the basemap's place names are there to keep clear of.
+		if (!map.areTilesLoaded()) { labelsAt = now() + 150; return; }
 		const segs = new Map();
 		for (const L of lines) {
 			if (picked && !lit.includes(L.key)) continue;
@@ -293,17 +359,32 @@ function makeMap(box, opts) {
 			return true;
 		};
 		const overlap = (A, B) => { for (const ax of [A.t, A.n, B.t, B.n]) { const pa = corners(A).map((q) => q[0] * ax[0] + q[1] * ax[1]), pb = corners(B).map((q) => q[0] * ax[0] + q[1] * ax[1]); if (Math.max(...pa) + 2 < Math.min(...pb) || Math.max(...pb) + 2 < Math.min(...pa)) return false; } return true; };
-		const outside = (b) => corners(b).some(([x, y]) => x < 6 || y < 6 || x > W - 6 || y > H - 6 || (x > W - 58 && y > H - 110));
+		// On the globe: its disc on screen (the view's centre and the farthest point straight up that still shows).
+		let disc = null;
+		if (proj === 'globe' && map.getZoom() < 7) {
+			const c = map.getCenter(), cp = map.project(c);
+			// Along the meridian away from the nearer pole, so the search never runs past it.
+			const dir = c.lat >= 0 ? -1 : 1;
+			let lo = 0, hi = 100;
+			for (let i = 0; i < 16; i++) { const m = (lo + hi) / 2; if (Math.abs(c.lat + dir * m) <= 90 && !hidden(c.lng, c.lat + dir * m)) lo = m; else hi = m; }
+			const top = map.project([c.lng, c.lat + dir * lo]);
+			if (top) disc = { x: cp.x, y: cp.y, r: Math.hypot(top.x - cp.x, top.y - cp.y) };
+		}
+		const outside = (b) => corners(b).some(([x, y]) => x < 6 || y < 6 || x > W - 6 || y > H - 6 || (x > W - 64 && y > H - 130) || (disc && Math.hypot(x - disc.x, y - disc.y) > disc.r - 8));
 		// The basemap's own place names count as obstacles too.
 		ctx.font = `400 12px ${css('--sans')}`;
 		const names = map.getLayer('places') ? map.queryRenderedFeatures({ layers: ['places'] }).flatMap((f) => {
 			const p = screen(...f.geometry.coordinates); if (!p) return [];
 			return [{ c: [p[0], p[1]], t: [1, 0], n: [0, 1], hw: ctx.measureText(f.properties.name).width / 2 + 2, hh: 8 }];
 		}) : [];
-		ctx.font = `600 12px ${css('--sans')}`;
+		// The picked city's outline is an obstacle like a line.
+		const ringSegs = [];
+		if (outline) { let prev = null; for (const [lon, lat] of outline.ring.geometry.coordinates) { const p = screen(lon, lat); if (prev && p) ringSegs.push([prev, p]); prev = p; } }
 		for (const L of lines) {
 			if (!segs.has(L.key)) continue;
-			const hw = ctx.measureText(`${GLYPH[L.planet]}  ${SHORT[L.kind]}`).width / 2 + 3, hh = 9;
+			ctx.font = `600 17px ${css('--sans')}`; const gw = ctx.measureText(GLYPH[L.planet]).width;
+			ctx.font = `600 12px ${css('--sans')}`;
+			const hw = (gw + ctx.measureText(` ${SHORT[L.kind]}`).width) / 2 + 3, hh = 10;
 			const want = L.kind === 'mc' ? 0.22 : L.kind === 'ic' ? 0.82 : 0.45;
 			const cands = [];
 			for (const [a, b] of segs.get(L.key)) {
@@ -318,16 +399,16 @@ function makeMap(box, opts) {
 			}
 			cands.sort((A, B) => Math.abs(A.q[1] / H - want) - Math.abs(B.q[1] / H - want));
 			let best = null, bestScore = Infinity;
-			for (const c of cands.slice(0, 160)) {
+			for (const c of cands.slice(0, 400)) {
 				const room = (side) => { const dx = c.n[0] * side, dy = c.n[1] * side; let m = 80; for (const [key, list] of segs) { if (key === L.key) continue; for (const [a, b] of list) { const ex = b[0] - a[0], ey = b[1] - a[1], den = dx * ey - dy * ex; if (Math.abs(den) < 1e-9) continue; const wx = a[0] - c.q[0], wy = a[1] - c.q[1], tr = (wx * ey - wy * ex) / den, u = (wx * dy - wy * dx) / den; if (tr > 0 && tr < m && u >= 0 && u <= 1) m = tr; } } return m; };
 				for (const { sd, rm } of [1, -1].map((sd) => ({ sd, rm: room(sd) })).sort((x, y) => y.rm - x.rm)) {
 					const box = { c: [c.q[0] + c.n[0] * sd * (hh + 3), c.q[1] + c.n[1] * sd * (hh + 3)], t: c.t, n: c.n, hw, hh };
-					if (outside(box)) continue;
+					if (outside(box) || placed.some((o) => overlap(box, o))) continue;
 					let bad = 0;
 					for (const [x, y, r] of starPx) { const lq = local(box, [x, y]); if (Math.abs(lq[0]) < hw + r && Math.abs(lq[1]) < hh + r) bad += 3; }
 					for (const [key, list] of segs) { if (key === L.key) continue; for (const [a, b] of list) if (hits(box, a, b, 3)) { bad += 4; break; } }
-					for (const o of placed) if (overlap(box, o)) bad += 5;
-					for (const o of names) if (overlap(box, o)) bad += 2;
+					for (const [a, b] of ringSegs) if (hits(box, a, b, 3)) { bad += 3; break; }
+					for (const o of names) if (overlap(box, o)) bad += 6;
 					const score = bad * 1000 + Math.abs(c.q[1] / H - want) * 100 + (rm < 40 ? 20 : 0);
 					if (score < bestScore) { bestScore = score; best = { ...box, L }; }
 					if (!bad && rm >= 40) break;
@@ -337,9 +418,12 @@ function makeMap(box, opts) {
 			if (best) placed.push(best);
 		}
 		labelsAt = Math.min(labelsAt, now());
-		placedAt = now();
+		// Fade in again only if the labels moved.
+		const sig = placed.map((b) => `${b.L.key}${Math.round(b.c[0])},${Math.round(b.c[1])}`).join('|');
+		if (sig !== placedSig) placedAt = now();
+		placedSig = sig; labelled = true;
 	}
-	let placedAt = 0;
+	let placedAt = 0, placedSig = '', relabel = false;
 
 	const spawnSpark = () => {
 		const done = lines.filter((L) => L.v > 0.5 && now() > L.win.start + L.win.dur);
@@ -359,15 +443,17 @@ function makeMap(box, opts) {
 			const p = t === Infinity ? 1 : easeInOutSine(clamp01((t - L.win.start) / L.win.dur));
 			L.v += ((picked ? (lit.includes(L.key) ? 1 : 0) : 1) - L.v) * ease1;
 			const rp = L.retrace ? easeInOutSine(clamp01((t - L.retrace.start) / L.retrace.dur)) : 1;
-			const shownP = Math.round(p * 400) / 400;
+			// While re-tracing, the line shows up to the laser's tip on its on-screen stretch.
+			const reF = L.retrace && rp < 1 ? L.retrace.f0 + (L.retrace.f1 - L.retrace.f0) * rp : null;
+			const shownP = reF !== null ? Math.round(reF * 4000) / 4000 : Math.round(p * 400) / 400;
 			if (shownP !== L.drawn) { L.drawn = shownP; paint(`ln-${L.key}`, 'line-gradient', shownP >= 1 ? ['step', ['line-progress'], L.color, 0, L.color] : ['step', ['line-progress'], L.color, Math.max(1e-4, shownP), 'rgba(0,0,0,0)']); }
 			paint(`ln-${L.key}`, 'line-opacity', Math.round((picked ? 1 : 0.85) * L.v * 100) / 100);
-			const since = Math.min(t - (L.win.start + L.win.dur), L.retrace ? t - (L.retrace.start + L.retrace.dur) : Infinity);
+			const since = L.retrace ? t - (L.retrace.start + L.retrace.dur) : t - (L.win.start + L.win.dur);
 			const glow = t === Infinity || since < 0 || since >= T.AFTERGLOW ? 0 : 1 - since / T.AFTERGLOW;
 			const g = Math.round(glow * 0.8 * L.v * 100) / 100;
 			paint(`ag-${L.key}`, 'line-opacity', g);
 			// The laser's tip while it traces (the build's or a re-trace's).
-			const tracing = p > 0 && p < 1 ? p : rp > 0 && rp < 1 ? rp : null;
+			const tracing = p > 0 && p < 1 ? p : reF !== null && rp > 0 ? reF : null;
 			if (tracing !== null && L.v > 0.05) {
 				const q = screen(...along(L.main, L.d, tracing));
 				if (q) {
@@ -383,12 +469,13 @@ function makeMap(box, opts) {
 			const fit = css('--fit');
 			const opS = Math.round(op * 400) / 400;
 			paint('outline-line', 'line-gradient', opS >= 1 ? ['step', ['line-progress'], fit, 0, fit] : ['step', ['line-progress'], fit, Math.max(1e-4, opS), 'rgba(0,0,0,0)']);
-			const fillIn = easeInOutSine(clamp01((t - outline.win.start - outline.win.dur * 0.6) / 600));
+			const fillIn = t === Infinity ? 1 : easeInOutSine(clamp01((t - outline.win.start - outline.win.dur * 0.6) / 600));
 			paint('outline-fill', 'fill-opacity', Math.round(18 * fillIn) / 100);
 			const since = t - (outline.win.start + outline.win.dur);
 			paint('outline-glow', 'line-opacity', t === Infinity || since < 0 || since >= T.AFTERGLOW ? 0 : Math.round((1 - since / T.AFTERGLOW) * 80) / 100);
 			if (fillIn > 0) {
-				const c = screen(...outline.centre), s = screen(picked.lon, picked.lat);
+				const far = Math.hypot((outline.centre[0] - picked.lon) * Math.cos(picked.lat * Math.PI / 180), outline.centre[1] - picked.lat) * 111 > 25;
+				const s = screen(picked.lon, picked.lat), c = far && s ? [s[0], s[1] - 24] : screen(...outline.centre);
 				if (c) {
 					ctx.font = `600 15px ${css('--sans')}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
 					let y = c[1]; if (s && Math.abs(c[0] - s[0]) < ctx.measureText(outline.name).width / 2 + 10 && Math.abs(c[1] - s[1]) < 20) y = s[1] + (c[1] >= s[1] ? 22 : -22);
@@ -412,15 +499,17 @@ function makeMap(box, opts) {
 			const q = screen(st.c.lon, st.c.lat, 4); if (!q) continue;
 			const g2 = t === Infinity ? 0 : clamp01((t - st.glint) / T.STAR_LIFE);
 			const flare = Math.sin(Math.PI * (p < 1 ? p : g2 > 0 && g2 < 1 ? g2 : 0));
-			const tw = 0.82 + 0.18 * Math.sin(clock * 1.3 + st.tw);
-			const k = 5 * st.sz * easeInOutSine(p) + flare * 9;
+			const tw = reduced ? 1 : 0.82 + 0.18 * Math.sin(clock * 1.3 + st.tw);
+			const big = picked && st.c.name === picked.name ? 1.5 : 1;
+			const k = 5 * st.sz * big * easeInOutSine(p) + flare * 9;
 			ctx.globalAlpha = Math.min(1, p * 4) * (p < 1 ? 1 : tw) * st.v;
 			const halo = ctx.createRadialGradient(q[0], q[1], 0, q[0], q[1], 3.2 * st.sz + flare * 7 + 4);
 			halo.addColorStop(0, fitColor); halo.addColorStop(1, 'transparent');
 			ctx.globalAlpha *= 0.35 + flare * 0.4; ctx.fillStyle = halo; ctx.fillRect(q[0] - 30, q[1] - 30, 60, 60);
 			ctx.globalAlpha = Math.min(1, p * 4) * (p < 1 ? 1 : tw) * st.v;
-			ctx.strokeStyle = fitColor; ctx.lineWidth = 1.1; ctx.beginPath(); ctx.moveTo(q[0] - k, q[1]); ctx.lineTo(q[0] + k, q[1]); ctx.moveTo(q[0], q[1] - k); ctx.lineTo(q[0], q[1] + k); ctx.stroke();
-			ctx.fillStyle = fitColor; ctx.beginPath(); ctx.arc(q[0], q[1], 1.9 * st.sz + flare * 0.8, 0, 7); ctx.fill();
+			ctx.strokeStyle = fitColor; ctx.lineWidth = 1.1 * big; ctx.beginPath(); ctx.moveTo(q[0] - k, q[1]); ctx.lineTo(q[0] + k, q[1]); ctx.moveTo(q[0], q[1] - k); ctx.lineTo(q[0], q[1] + k); ctx.stroke();
+			if (big > 1) { ctx.fillStyle = css('--sea'); ctx.beginPath(); ctx.arc(q[0], q[1], 2.6 * st.sz * big, 0, 7); ctx.fill(); }
+			ctx.fillStyle = fitColor; ctx.beginPath(); ctx.arc(q[0], q[1], 1.9 * st.sz * big + flare * 0.8, 0, 7); ctx.fill();
 		}
 		// Sparks with fading tails along the lines, a few at a time.
 		ctx.lineCap = 'round';
@@ -430,7 +519,7 @@ function makeMap(box, opts) {
 			const total = sp.L.d.at(-1), wpx = worldPx();
 			const headF = sp.s0 + (sp.speed / wpx / total) * (clock - sp.born), tailF = (Math.abs(sp.speed) * 0.75) / wpx / total, dir = Math.sign(sp.speed);
 			const wrap = (f) => ((f % 1) + 1) % 1;
-			let prev = screen(...along(sp.L.main, sp.L.d, wrap(headF)));
+			let prev = screen(...along(sp.L.main, sp.L.d, wrap(headF)), 3);
 			if (!prev) continue;
 			for (let i = 0; i < 14; i++) {
 				const pt = screen(...along(sp.L.main, sp.L.d, wrap(headF - dir * tailF * ((i + 1) / 14))));
@@ -448,16 +537,16 @@ function makeMap(box, opts) {
 		if (!reduced && built && !map.isMoving() && clock >= nextSpark) { if (sparks.length < 4) spawnSpark(); nextSpark = clock + 0.9 + Math.random() * 1.8; }
 		if (!reduced && built && clock >= nextGlint) { const vis = stars.filter((s) => s.v > 0.5); if (vis.length) { const st = vis[Math.floor(Math.random() * vis.length)]; if (t > st.born + T.STAR_LIFE) st.glint = t; } nextGlint = clock + 2.5 + Math.random() * 4; }
 		// Labels: placed once the lines are drawn and the map is still; they fade in.
-		if (!placed.length && t >= labelsAt && !map.isMoving()) placeLabels();
+		if (!labelled && t >= labelsAt && !map.isMoving()) placeLabels();
 		const lf = easeInOutSine(clamp01((t - placedAt) / T.LABEL_FADE));
 		ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
 		for (const b of placed) {
 			ctx.save(); ctx.translate(b.c[0], b.c[1]); ctx.rotate(Math.atan2(b.t[1], b.t[0]));
 			ctx.globalAlpha = lf * b.L.v; ctx.lineWidth = 3; ctx.strokeStyle = css('--sea'); ctx.lineJoin = 'round';
-			ctx.font = `600 15px ${css('--sans')}`; const gw = ctx.measureText(GLYPH[b.L.planet]).width;
+			ctx.font = `600 17px ${css('--sans')}`; const gw = ctx.measureText(GLYPH[b.L.planet]).width;
 			ctx.font = `600 12px ${css('--sans')}`; const tw2 = ctx.measureText(' ' + SHORT[b.L.kind]).width, x0 = -(gw + tw2) / 2;
 			ctx.fillStyle = b.L.color; ctx.textAlign = 'left';
-			ctx.font = `600 15px ${css('--sans')}`; ctx.strokeText(GLYPH[b.L.planet], x0, 1); ctx.fillText(GLYPH[b.L.planet], x0, 1);
+			ctx.font = `600 17px ${css('--sans')}`; ctx.strokeText(GLYPH[b.L.planet], x0, 1); ctx.fillText(GLYPH[b.L.planet], x0, 1);
 			ctx.font = `600 12px ${css('--sans')}`; ctx.strokeText(' ' + SHORT[b.L.kind], x0 + gw, 0); ctx.fillText(' ' + SHORT[b.L.kind], x0 + gw, 0);
 			ctx.restore();
 		}
@@ -465,7 +554,7 @@ function makeMap(box, opts) {
 		requestAnimationFrame(frame);
 	}
 	requestAnimationFrame(frame);
-	function setProj(p) { proj = p; map.setProjection({ type: p }); if (!picked) map.jumpTo({ zoom: worldZoom() }); placed = []; }
+	function setProj(p) { proj = p; map.setProjection({ type: p }); if (!picked) map.jumpTo({ zoom: worldZoom() }); placed = []; labelled = false; }
 	// The compact attribution starts folded.
 	map.once('load', () => box.querySelector('.maplibregl-ctrl-attrib')?.classList.remove('maplibregl-compact-show'));
 	return { show, pick, unpick, map, setProj, get proj() { return proj; }, set view(v) { map.jumpTo({ center: [v.lon, 25], zoom: worldZoom() }); } };
@@ -480,9 +569,9 @@ for (const [key, name] of THEMES) { const b = document.createElement('button'); 
 function setTheme(t) {
 	theme = t; picked = null; whySlot.replaceChildren(); list.parentElement.after(whySlot);
 	themesEl.querySelectorAll('button').forEach((b) => b.classList.toggle('on', b.dataset.t === t));
-	const D = DATA[t], n = themeLines(D).length;
+	const D = DATA[t], n = themeLines(D).length;  // the lines of the listed countries
 	sub.textContent = `${THEMES.find((x) => x[0] === t)[1]}: ${n} ${n === 1 ? 'line' : 'lines'}, and the cities near them.`;
-	const shown = D.countries.slice(0, phone() ? 6 : 8);
+	const shown = D.countries.slice(0, listed());
 	const nRows = shown.reduce((k, c) => k + 1 + c.cities.length, 0);
 	const end = lineSchedule(themeLines(D)).end, rowGap = nRows > 1 ? (end - T.LINE_START - 300) / (nRows - 1) : 0;
 	const sched = { cityAt: new Map(), countryAt: new Map(), end };
@@ -516,12 +605,12 @@ function pick(code, name) {
 	const city = (name && c.cities.find((x) => x.name === name)) || c.cities[0];
 	picked = city;
 	list.querySelectorAll('.trow').forEach((b) => b.classList.toggle('on', b.closest('li').dataset.code === code && b.dataset.name === city.name));
-	const rowEl = list.querySelector('.trow.on'), wrap = list.parentElement;
-	if (rowEl && !phone()) { const r1 = rowEl.getBoundingClientRect(), r2 = wrap.getBoundingClientRect(); if (r1.top < r2.top || r1.bottom > r2.bottom) wrap.scrollBy({ top: r1.top - r2.top - 40, behavior: 'smooth' }); }
 	const rows = city.why.filter((w) => w.km < 350).slice(0, 3).map((w) => { const l = LINES.get(w.key); return `<div class="r p-${l.planet}"><span class="g">${GLYPH[l.planet]}</span><b>${PLANET[l.planet]} ${KIND[l.kind]}, ${where(w, city.name)}</b><span>${GIST[w.key]}</span></div>`; }).join('');
 	const hard = city.hard.length ? `<p class="soft">Also near: ${city.hard.map((h) => { const l = LINES.get(h.key); return `${PLANET[l.planet]} ${KIND[l.kind]} (${GIST[h.key]})`; }).join('; ')}.</p>` : '';
 	whySlot.innerHTML = `<div class="why"><button class="back">← All places</button><h4>${flag(code)} Why ${city.name}<small>${NAMES[code]}</small></h4>${rows}${hard}</div>`;
 	whySlot.querySelector('.back').onclick = unpick;
+	const rowEl = list.querySelector('.trow.on'), wrap = list.parentElement;
+	if (rowEl && !phone()) requestAnimationFrame(() => { const r1 = rowEl.getBoundingClientRect(), r2 = wrap.getBoundingClientRect(); if (r1.top < r2.top + 8 || r1.bottom > r2.bottom - 8) wrap.scrollBy({ top: r1.top - r2.top - Math.max(8, (r2.height - r1.height) / 2), behavior: reduced ? 'auto' : 'smooth' }); });
 	if (phone()) { list.querySelector(`li[data-code="${code}"]`)?.after(whySlot); app.querySelector('.mapbox').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
 	map.pick(theme, code, city.name);
 }
@@ -531,6 +620,7 @@ function unpick() {
 	map.unpick(DATA[theme].countries[0].cities[0].lon - 10);
 }
 document.getElementById('replay').onclick = () => setTheme(theme);
+document.getElementById('proj').textContent = 'Globe';
 document.getElementById('proj').onclick = (e) => { map.setProj(map.proj === 'globe' ? 'mercator' : 'globe'); e.target.textContent = map.proj === 'globe' ? 'Flat map' : 'Globe'; };
 document.getElementById('mode').textContent = document.documentElement.dataset.theme === 'dark' ? 'Light' : 'Dark';
 document.getElementById('mode').onclick = (e) => { const r = document.documentElement; r.dataset.theme = r.dataset.theme === 'dark' ? 'light' : 'dark'; e.target.textContent = r.dataset.theme === 'dark' ? 'Light' : 'Dark'; };

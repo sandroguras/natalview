@@ -67,7 +67,7 @@ html{background:var(--bg)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 @media (max-width:53.75em){
-.app .trow{min-height:40px}
+.app .trow{min-height:44px}
 .app .listwrap{flex:none;min-height:0;overflow:visible}
 .app .whyslot{max-height:none;margin:4px 0 10px}
 .app{padding:14px 14px;gap:10px}
@@ -96,6 +96,10 @@ body{margin:0;color:var(--ink);font:15px/1.5 var(--sans);-webkit-font-smoothing:
 .maplibregl-ctrl-attrib a{color:var(--dim)}
 :root[data-theme="dark"] .maplibregl-ctrl-attrib-button{filter:invert(1) opacity(.7)}
 .list{--k:.6}
+/* Reduced motion: the rows simply show. */
+@media (prefers-reduced-motion:reduce){.tr > *{opacity:1}}
+/* Touch: controls big enough for a finger. */
+@media (pointer:coarse){.maplibregl-ctrl-group button{width:40px!important;height:40px!important}.hbtns button{min-height:44px}}
 @media (max-width:53.75em){
 .app{height:auto;min-height:100dvh}
 .app .body{overflow:visible}
