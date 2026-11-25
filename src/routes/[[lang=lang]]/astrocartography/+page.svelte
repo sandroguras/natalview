@@ -114,7 +114,8 @@
 
 	let mapBox = $state<HTMLElement>();
 	let engine: Engine | null = null;
-	let projection = $state<Projection>('mercator');
+	/** This test branch opens on the globe; the flat map is one tap away. */
+	let projection = $state<Projection>('globe');
 	let phone = $state(false);
 	let reduced = $state(false);
 
@@ -167,7 +168,8 @@
 				short: (k: LineKind) => am.kindShort[k],
 				km: (n: number) => am.places.km(km(n)),
 				reduced,
-				locale: i18n.locale
+				locale: i18n.locale,
+				projection
 			});
 			if (!mapBox) return e.destroy();
 			engine = e;
