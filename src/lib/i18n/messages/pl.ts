@@ -32,13 +32,15 @@ const pl: Messages = {
 		pairLede: 'Ty i ktoś, na kim ci zależy: zobacz, gdzie spotykają się wasze horoskopy.'
 	},
 	home: {
-		tabsLabel: 'Horoskop urodzeniowy, zgodność albo horoskop wedyjski',
+		tabsLabel: 'Horoskop urodzeniowy, zgodność, horoskop wedyjski albo mapa astrokartograficzna',
 		single: 'Horoskop',
 		pair: 'Zgodność',
 		vedic: 'Wedyjski',
+		map: 'Mapa',
 		singleFull: 'Horoskop urodzeniowy',
 		pairFull: 'Zgodność',
-		vedicFull: 'Horoskop wedyjski (Jyotish)'
+		vedicFull: 'Horoskop wedyjski (Jyotish)',
+		mapFull: 'Mapa astrokartograficzna'
 	},
 	header: {
 		themeToggle: 'Przełącz tryb jasny lub ciemny',
@@ -534,7 +536,7 @@ const pl: Messages = {
 		},
 		titleBefore: 'Twoje planety,',
 		titleAccent: 'na mapie świata.',
-		lede: 'Gdzie w minucie twoich narodzin każda planeta wschodziła, zachodziła, stała w zenicie lub w nadirze i co astrologowie odczytują w miejscach blisko tych linii.',
+		lede: 'Gdzie na świecie ożywa twój horoskop: kraje i miasta blisko linii twoich planet, dla miłości, pracy, domu i nie tylko. Linie wyznaczone co do minuty twoich narodzin.',
 		timeNote: 'Mapa wymaga godziny urodzenia: każde 4 minuty błędu przesuwają linie o około 100 km.',
 		needTime: 'Mapa wymaga godziny urodzenia. Ziemia obraca się o jeden stopień co cztery minuty, więc bez niej linie mogłyby przebiegać gdziekolwiek. Dodaj godzinę, nawet przybliżoną, albo zobacz swój horoskop bez niej.',
 		seeChart: 'Zobacz mój horoskop bez godziny',
@@ -543,20 +545,31 @@ const pl: Messages = {
 		kindShort: { asc: 'AS', dsc: 'DS', mc: 'MC', ic: 'IC' },
 		/** „Wenus wschodzi”, „Saturn w nadirze”. */
 		line: (planet: string, kind: string) => `${planet} ${kind}`,
+		/** What the places are ranked for: the pills over the map. */
+		themes: { overall: 'Ogólnie', love: 'Miłość', career: 'Kariera', home: 'Dom i spokój', luck: 'Szczęście i rozwój', creative: 'Kreatywność' },
+		themesLabel: 'Do czego pasują miejsca',
 		map: {
-			label: 'Mapa świata z liniami twoich planet',
+			label: 'Mapa świata z liniami twoich planet i miejscami, które do ciebie pasują',
 			zoomIn: 'Przybliż',
 			zoomOut: 'Oddal',
-			reset: 'Cały świat',
-			filter: 'Planety na mapie',
-			all: 'Wszystkie',
-			hint: 'Dotknij linii, aby przeczytać, co oznacza.',
-			close: 'Zamknij'
+			/** The button that turns the flat map into a globe, and back. */
+			globe: 'Globus',
+			flat: 'Płaska mapa'
+		},
+		places: {
+			title: 'Miejsca, które do ciebie pasują',
+			sub: 'Kraje według ich najlepszego miasta: im bliżej przebiegają twoje linie dla tego tematu, tym wyżej.',
+			onLine: 'na linii',
+			back: 'Wszystkie miejsca',
+			why: (city: string) => `Dlaczego ${city}`,
+			/** The city first, in the nominative: „Kraków: Wenus w zenicie, 60 km na wschód” (no case to decline it into). */
+			near: (line: string, km: string, side: 'east' | 'west', city: string) => `${city}: ${line}, ${km} km na ${side === 'east' ? 'wschód' : 'zachód'}`,
+			through: (line: string, city: string) => `${city}: ${line}, prosto przez miasto`,
+			also: (list: string) => `Także w pobliżu: ${list}.`
 		},
 		city: {
 			label: 'Sprawdź miasto',
 			placeholder: 'Miasto, np. Lizbona lub Tokio',
-			birth: 'Twoje miejsce urodzenia',
 			near: 'Linie w pobliżu',
 			none: 'Brak linii w promieniu 700 km stąd.',
 			distance: (km: string, side: 'east' | 'west') => `${km} km na ${side === 'east' ? 'wschód' : 'zachód'}`,
@@ -567,7 +580,6 @@ const pl: Messages = {
 		},
 		copyLink: 'Kopiuj link do tej mapy',
 		copied: 'Link skopiowany',
-		listTitle: 'Wszystkie twoje linie',
 		reflect: 'Do autorefleksji: linie opisują tendencje, które astrologowie dostrzegają w różnych miejscach. To nie rada, by się przeprowadzać czy podróżować.'
 	},
 	/** "Questions people ask" at the bottom of each chart page, also given to search engines as FAQ markup. */

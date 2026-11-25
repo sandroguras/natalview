@@ -21,13 +21,15 @@ const ja: Messages = {
 		pairLede: 'あなたと、大切な人。ふたりのチャートが重なり合うところを見てみましょう。'
 	},
 	home: {
-		tabsLabel: 'ホロスコープ、相性、インド占星術',
+		tabsLabel: 'ホロスコープ、相性、インド占星術、アストロカートグラフィー',
 		single: 'ネイタル',
 		pair: '相性',
 		vedic: 'インド占星',
+		map: '地図',
 		singleFull: 'ホロスコープ',
 		pairFull: '相性',
-		vedicFull: 'インド占星術（ジョーティシュ）'
+		vedicFull: 'インド占星術（ジョーティシュ）',
+		mapFull: 'アストロカートグラフィーの地図'
 	},
 	header: {
 		themeToggle: 'ライトモードとダークモードを切り替える',
@@ -521,7 +523,7 @@ const ja: Messages = {
 		},
 		titleBefore: 'あなたの惑星を、',
 		titleAccent: '世界地図の上に。',
-		lede: 'あなたが生まれたその瞬間、それぞれの惑星はどこで昇り、どこで沈み、どこで頭上や足元にあったのか。そのラインの近くの場所に、占星術師が何を読み取るのかもわかります。',
+		lede: 'あなたのチャートが世界のどこで息づくのか。恋愛、仕事、家庭などのテーマごとに、生まれた瞬間の惑星のラインに近い国と都市がわかります。',
 		timeNote: 'この地図には出生時刻が必要です。時刻が4分ずれるごとに、ラインは約100kmずれます。',
 		needTime: 'この地図には出生時刻が必要です。地球は4分で1度自転するため、時刻がないとラインがどこを通ってもおかしくありません。おおよそでもよいので時刻を入力するか、時刻なしでホロスコープをご覧ください。',
 		seeChart: '時刻なしでホロスコープを見る',
@@ -530,20 +532,31 @@ const ja: Messages = {
 		kinds: { asc: '昇る', dsc: '沈む', mc: '頭上の', ic: '足元の' },
 		kindShort: { asc: 'AS', dsc: 'DS', mc: 'MC', ic: 'IC' },
 		line: (planet: string, kind: string) => `${kind}${planet}`,
+		/** What the places are ranked for: the pills over the map. */
+		themes: { overall: '総合', love: '恋愛', career: 'キャリア', home: '家庭・安らぎ', luck: '幸運・成長', creative: '創造性' },
+		themesLabel: '場所を選ぶテーマ',
 		map: {
-			label: 'あなたの惑星のラインを描いた世界地図',
+			label: 'あなたの惑星のラインと、あなたに合う場所を描いた世界地図',
 			zoomIn: '拡大',
 			zoomOut: '縮小',
-			reset: '世界全体',
-			filter: '地図に表示する惑星',
-			all: 'すべて',
-			hint: 'ラインをタップすると、その意味が表示されます。',
-			close: '閉じる'
+			/** The button that turns the flat map into a globe, and back. */
+			globe: '地球儀',
+			flat: '平面地図'
+		},
+		places: {
+			title: 'あなたに合う場所',
+			sub: 'いちばん合う都市の順に国を並べています。このテーマのラインが近いほど上位です。',
+			onLine: 'ライン上',
+			back: 'すべての場所',
+			why: (city: string) => `${city}が合う理由`,
+			/** "頭上の金星（モスクワの東60km）". */
+			near: (line: string, km: string, side: 'east' | 'west', city: string) => `${line}（${city}の${side === 'east' ? '東' : '西'}${km}km）`,
+			through: (line: string, city: string) => `${line}（${city}を通る）`,
+			also: (list: string) => `ほかに近くにあるライン：${list}。`
 		},
 		city: {
 			label: '都市を調べる',
 			placeholder: '都市名（例：リスボン、東京）',
-			birth: '生まれた場所',
 			near: 'この近くのライン',
 			none: 'ここから700km以内にラインはありません。',
 			/** One line near the city: "西へ180km". */
@@ -554,7 +567,6 @@ const ja: Messages = {
 		},
 		copyLink: 'この地図のリンクをコピー',
 		copied: 'リンクをコピーしました',
-		listTitle: 'あなたのすべてのライン',
 		reflect: '自分を見つめるためのものです。ラインは占星術師が場所に見いだす傾向を表すもので、引っ越しや旅行をすすめるものではありません。'
 	},
 	/** "Questions people ask" at the bottom of each chart page, also given to search engines as FAQ markup. */

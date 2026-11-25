@@ -38,13 +38,15 @@ const pt: Messages = {
 		pairLede: 'Você e alguém de quem gosta: veja onde os dois mapas se encontram.'
 	},
 	home: {
-		tabsLabel: 'Mapa astral, compatibilidade ou mapa védico',
+		tabsLabel: 'Mapa astral, compatibilidade, mapa védico ou mapa-múndi de astrocartografia',
 		single: 'Astral',
 		pair: 'Casal',
 		vedic: 'Védico',
+		map: 'Mundo',
 		singleFull: 'Mapa astral',
 		pairFull: 'Compatibilidade',
-		vedicFull: 'Mapa védico (Jyotish)'
+		vedicFull: 'Mapa védico (Jyotish)',
+		mapFull: 'Mapa-múndi de astrocartografia'
 	},
 	header: {
 		themeToggle: 'Alternar entre modo claro e escuro',
@@ -538,7 +540,7 @@ const pt: Messages = {
 		},
 		titleBefore: 'Seus planetas,',
 		titleAccent: 'no mapa-múndi.',
-		lede: 'Onde cada planeta estava nascendo, se pondo, no alto do céu ou sob os seus pés no minuto em que você nasceu, e o que os astrólogos leem nos lugares perto dessas linhas.',
+		lede: 'Onde no mundo o seu mapa astral ganha vida: para o amor, o trabalho, o lar e mais, os países e cidades perto das linhas dos seus planetas, calculadas no minuto em que você nasceu.',
 		timeNote: 'O mapa-múndi precisa da sua hora de nascimento: cada 4 minutos de erro deslocam as linhas cerca de 100 km.',
 		needTime: 'O mapa-múndi precisa de uma hora de nascimento. A Terra gira um grau a cada quatro minutos, então, sem ela, as linhas poderiam passar por qualquer lugar. Adicione a hora, mesmo que aproximada, ou veja seu mapa astral sem ela.',
 		seeChart: 'Ver meu mapa astral sem a hora',
@@ -547,20 +549,31 @@ const pt: Messages = {
 		kinds: { asc: 'nascente', dsc: 'poente', mc: 'no alto do céu', ic: 'sob os pés' },
 		kindShort: { asc: 'AS', dsc: 'DS', mc: 'MC', ic: 'IC' },
 		line: (planet: string, kind: string) => `${planet} ${kind}`,
+		/** What the places are ranked for: the pills over the map. */
+		themes: { overall: 'No geral', love: 'Amor', career: 'Carreira', home: 'Lar e calma', luck: 'Sorte e expansão', creative: 'Criatividade' },
+		themesLabel: 'O que os lugares favorecem',
 		map: {
-			label: 'Mapa-múndi com as suas linhas planetárias',
+			label: 'Mapa-múndi com as suas linhas planetárias e os lugares que combinam com você',
 			zoomIn: 'Aproximar',
 			zoomOut: 'Afastar',
-			reset: 'Mundo inteiro',
-			filter: 'Planetas no mapa',
-			all: 'Todos',
-			hint: 'Toque numa linha para ler o que ela significa.',
-			close: 'Fechar'
+			/** The button that turns the flat map into a globe, and back. */
+			globe: 'Globo',
+			flat: 'Mapa plano'
+		},
+		places: {
+			title: 'Lugares que combinam com você',
+			sub: 'Países ordenados pela sua melhor cidade: quanto mais perto passam as suas linhas para este tema, mais alto.',
+			onLine: 'sobre uma linha',
+			back: 'Todos os lugares',
+			why: (city: string) => `Por que ${city}`,
+			/** "Vênus no alto do céu, a 60 km a leste de Moscou". */
+			near: (line: string, km: string, side: 'east' | 'west', city: string) => `${line}, a ${km} km a ${side === 'east' ? 'leste' : 'oeste'} de ${city}`,
+			through: (line: string, city: string) => `${line}, passando por ${city}`,
+			also: (list: string) => `Também por perto: ${list}.`
 		},
 		city: {
 			label: 'Consultar uma cidade',
 			placeholder: 'Cidade, ex.: Lisboa ou Tóquio',
-			birth: 'Onde você nasceu',
 			near: 'Linhas perto daqui',
 			none: 'Nenhuma linha a menos de 700 km daqui.',
 			/** One line near the city: "180 km a oeste". */
@@ -571,7 +584,6 @@ const pt: Messages = {
 		},
 		copyLink: 'Copiar o link deste mapa',
 		copied: 'Link copiado',
-		listTitle: 'Todas as suas linhas',
 		reflect: 'Para autoconhecimento: as linhas descrevem tendências que os astrólogos veem nos lugares, não são conselhos para se mudar ou viajar.'
 	},
 	/** "Questions people ask" at the bottom of each chart page, also given to search engines as FAQ markup. */

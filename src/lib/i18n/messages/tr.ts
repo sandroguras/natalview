@@ -24,13 +24,15 @@ const tr: Messages = {
 		pairLede: 'Sen ve değer verdiğin biri: haritalarınızın nerede buluştuğunu gör.'
 	},
 	home: {
-		tabsLabel: 'Doğum haritası, uyum ya da Vedik harita',
+		tabsLabel: 'Doğum haritası, uyum, Vedik harita ya da astrokartografi haritası',
 		single: 'Doğum',
 		pair: 'Uyum',
 		vedic: 'Vedik',
+		map: 'Harita',
 		singleFull: 'Doğum haritası',
 		pairFull: 'Uyum',
-		vedicFull: 'Vedik harita (Jyotish)'
+		vedicFull: 'Vedik harita (Jyotish)',
+		mapFull: 'Astrokartografi haritası'
 	},
 	header: {
 		themeToggle: 'Açık ya da koyu moda geç',
@@ -524,7 +526,7 @@ const tr: Messages = {
 		},
 		titleBefore: 'Gezegenlerin,',
 		titleAccent: 'dünya haritasında.',
-		lede: 'Doğduğun dakikada her gezegenin nerede doğduğu, battığı, tam tepede ya da yerin tam altında olduğu ve astrologların bu çizgilerin yakınındaki yerlerde ne okuduğu.',
+		lede: 'Doğum haritanın dünyanın neresinde canlandığı: aşk, iş, ev ve daha fazlası için, doğduğun dakikaya göre çizilen gezegen çizgilerine yakın ülkeler ve şehirler.',
 		timeNote: 'Harita için doğum saatin gerekiyor: her 4 dakikalık hata, çizgileri yaklaşık 100 km kaydırır.',
 		needTime: 'Bu harita için doğum saati gerekir. Dünya her dört dakikada bir derece döner; saat olmadan çizgiler herhangi bir yerden geçebilir. Saati, kabaca da olsa ekle ya da doğum haritanı saat olmadan gör.',
 		seeChart: 'Doğum haritamı saat olmadan gör',
@@ -533,20 +535,31 @@ const tr: Messages = {
 		kinds: { asc: 'doğan', dsc: 'batan', mc: 'tepedeki', ic: 'dipteki' },
 		kindShort: { asc: 'AS', dsc: 'DS', mc: 'MC', ic: 'IC' },
 		line: (planet: string, kind: string) => `${kind.charAt(0).toLocaleUpperCase('tr')}${kind.slice(1)} ${planet}`,
+		/** What the places are ranked for: the pills over the map. */
+		themes: { overall: 'Genel olarak', love: 'Aşk', career: 'Kariyer', home: 'Ev ve huzur', luck: 'Şans ve gelişim', creative: 'Yaratıcılık' },
+		themesLabel: 'Yerlerin neye iyi geldiği',
 		map: {
-			label: 'Gezegen çizgilerini gösteren dünya haritası',
+			label: 'Gezegen çizgilerini ve sana uyan yerleri gösteren dünya haritası',
 			zoomIn: 'Yakınlaştır',
 			zoomOut: 'Uzaklaştır',
-			reset: 'Tüm dünya',
-			filter: 'Haritadaki gezegenler',
-			all: 'Tümü',
-			hint: 'Ne anlama geldiğini okumak için bir çizgiye dokun.',
-			close: 'Kapat'
+			/** The button that turns the flat map into a globe, and back. */
+			globe: 'Küre',
+			flat: 'Düz harita'
+		},
+		places: {
+			title: 'Sana uyan yerler',
+			sub: 'Ülkeler en iyi şehirlerine göre sıralanır: bu konudaki çizgilerin ne kadar yakınsa, o kadar üstte.',
+			onLine: 'bir çizgi üstünde',
+			back: 'Tüm yerler',
+			why: (city: string) => `Neden ${city}`,
+			/** The city first, with no suffix to add: "Moskova: Tepedeki Venüs, 60 km doğuda". */
+			near: (line: string, km: string, side: 'east' | 'west', city: string) => `${city}: ${line}, ${km} km ${side === 'east' ? 'doğuda' : 'batıda'}`,
+			through: (line: string, city: string) => `${city}: ${line}, şehrin tam içinden geçiyor`,
+			also: (list: string) => `Ayrıca yakınında: ${list}.`
 		},
 		city: {
 			label: 'Bir şehre bak',
 			placeholder: 'Şehir, ör. Lizbon veya Tokyo',
-			birth: 'Doğduğun yer',
 			near: 'Buraya yakın çizgiler',
 			none: 'Buraya 700 km’den yakın çizgi yok.',
 			/** One line near the city: "180 km batıda". */
@@ -557,7 +570,6 @@ const tr: Messages = {
 		},
 		copyLink: 'Bu haritanın bağlantısını kopyala',
 		copied: 'Bağlantı kopyalandı',
-		listTitle: 'Tüm çizgilerin',
 		reflect: 'Kendini tanımak için: çizgiler astrologların yerlerde gördüğü eğilimleri anlatır; taşınma ya da seyahat tavsiyesi değildir.'
 	},
 	/** "Questions people ask" at the bottom of each chart page, also given to search engines as FAQ markup. */

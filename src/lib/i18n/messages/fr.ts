@@ -28,7 +28,9 @@ export const sameAsEnglish: string[] = [
 	'vedic.d9', 'vedic.table.nakshatra', 'vedic.table.pada',
 	'sky.pause',
 	// "Soleil levant": the planet, then the word for the line, as in English.
-	'astro.line', 'astro.kindShort.asc', 'astro.kindShort.dsc', 'astro.kindShort.mc', 'astro.kindShort.ic'
+	'astro.line', 'astro.kindShort.asc', 'astro.kindShort.dsc', 'astro.kindShort.mc', 'astro.kindShort.ic',
+	// "Globe": the same word in French.
+	'astro.map.globe'
 ];
 
 /** French counts: 0 and 1 are singular, 2 and more plural. */
@@ -36,6 +38,16 @@ const count = (n: number, one: string, many: string) => `${n} ${n < 2 ? one : ma
 
 /** The first of the month is written « 1er » in French ("1 novembre" from Intl becomes "1er novembre"). */
 const first = (date: string) => date.replace(/^1(?=\s)/, '1er');
+
+/** "de" before a city name, elided or joined with an article: « de Moscou », « d’Oslo », « du Caire ». */
+const deCity = (city: string) =>
+	/^Le /.test(city)
+		? `du ${city.slice(3)}`
+		: /^Les /.test(city)
+			? `des ${city.slice(4)}`
+			: /^[AEIOUÀÂÉÈÊËÎÏÔÛÜŒaeiouàâéèêëîïôûüœ]/.test(city)
+				? `d’${city}`
+				: `de ${city}`;
 
 // French typography: no-break space ( ) before a colon and inside « », narrow no-break space ( ) before ? ! ;
 const fr: Messages = {
@@ -53,13 +65,15 @@ const fr: Messages = {
 		pairLede: 'Vous et une personne qui vous est chère : découvrez où vos thèmes se rejoignent.'
 	},
 	home: {
-		tabsLabel: 'Thème astral, compatibilité ou thème védique',
+		tabsLabel: 'Thème astral, compatibilité, thème védique ou carte d’astrocartographie',
 		single: 'Astral',
 		pair: 'Duo',
 		vedic: 'Védique',
+		map: 'Carte',
 		singleFull: 'Thème astral',
 		pairFull: 'Compatibilité',
-		vedicFull: 'Thème védique (Jyotish)'
+		vedicFull: 'Thème védique (Jyotish)',
+		mapFull: 'Carte d’astrocartographie'
 	},
 	header: {
 		themeToggle: 'Basculer entre mode clair et mode sombre',
@@ -553,7 +567,7 @@ const fr: Messages = {
 		},
 		titleBefore: 'Vos planètes,',
 		titleAccent: 'sur la carte du monde.',
-		lede: 'Où chaque planète se levait, se couchait, était au zénith ou au nadir à la minute de votre naissance, et ce que les astrologues lisent dans les lieux proches de ces lignes.',
+		lede: 'Où, dans le monde, votre thème prend vie : pour l’amour, le travail, le foyer et plus encore, les pays et les villes proches des lignes de vos planètes, tracées à la minute de votre naissance.',
 		timeNote: 'La carte a besoin de votre heure de naissance : chaque erreur de 4 minutes déplace les lignes d’environ 100 km.',
 		needTime: 'La carte a besoin d’une heure de naissance. La Terre tourne d’un degré toutes les quatre minutes : sans heure, les lignes pourraient passer n’importe où. Ajoutez l’heure, même approximative, ou consultez votre thème sans elle.',
 		seeChart: 'Voir mon thème sans l’heure',
@@ -563,20 +577,31 @@ const fr: Messages = {
 		kindShort: { asc: 'AS', dsc: 'DS', mc: 'MC', ic: 'IC' },
 		/** "Levant" and "couchant" agree with the planet: "Soleil levant", but "Lune levante", "Vénus couchante". */
 		line: (planet: string, kind: string) => `${planet} ${kind}${/ant$/.test(kind) && ['Lune', 'Vénus'].includes(planet) ? 'e' : ''}`,
+		/** What the places are ranked for: the pills over the map. */
+		themes: { overall: 'Dans l’ensemble', love: 'Amour', career: 'Carrière', home: 'Foyer et calme', luck: 'Chance et essor', creative: 'Créativité' },
+		themesLabel: 'Ce que les lieux favorisent',
 		map: {
-			label: 'Carte du monde avec vos lignes planétaires',
+			label: 'Carte du monde avec vos lignes planétaires et les lieux qui vous correspondent',
 			zoomIn: 'Zoom avant',
 			zoomOut: 'Zoom arrière',
-			reset: 'Monde entier',
-			filter: 'Planètes sur la carte',
-			all: 'Toutes',
-			hint: 'Touchez une ligne pour lire ce qu’elle signifie.',
-			close: 'Fermer'
+			/** The button that turns the flat map into a globe, and back. */
+			globe: 'Globe',
+			flat: 'Carte plane'
+		},
+		places: {
+			title: 'Les lieux qui vous correspondent',
+			sub: 'Pays classés selon leur meilleure ville : plus vos lignes pour ce thème en sont proches, plus le pays est haut placé.',
+			onLine: 'sur une ligne',
+			back: 'Tous les lieux',
+			why: (city: string) => `Pourquoi ${city}`,
+			/** "Vénus au zénith, à 60 km à l’est de Moscou", « d’Oslo », « du Caire » (see deCity). */
+			near: (line: string, km: string, side: 'east' | 'west', city: string) => `${line}, à ${km} km à l’${side === 'east' ? 'est' : 'ouest'} ${deCity(city)}`,
+			through: (line: string, city: string) => `${line}, en plein sur ${city}`,
+			also: (list: string) => `Également à proximité : ${list}.`
 		},
 		city: {
 			label: 'Explorer une ville',
 			placeholder: 'Ville, par ex. Lisbonne ou Tokyo',
-			birth: 'Votre lieu de naissance',
 			near: 'Lignes à proximité',
 			none: 'Aucune ligne à moins de 700 km d’ici.',
 			distance: (km: string, side: 'east' | 'west') => `${km} km à l’${side === 'east' ? 'est' : 'ouest'}`,
@@ -586,7 +611,6 @@ const fr: Messages = {
 		},
 		copyLink: 'Copier le lien de cette carte',
 		copied: 'Lien copié',
-		listTitle: 'Toutes vos lignes',
 		reflect: 'Pour l’introspection : les lignes décrivent des tendances que les astrologues voient dans les lieux, pas un conseil de déménager ou de voyager.'
 	},
 	/** "Questions people ask" at the bottom of each chart page, also given to search engines as FAQ markup. */

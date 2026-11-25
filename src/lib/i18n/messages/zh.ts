@@ -21,13 +21,15 @@ const zh: Messages = {
 		pairLede: '你和你在乎的人：看看你们的星盘在哪里交汇。'
 	},
 	home: {
-		tabsLabel: '本命星盘、合盘或吠陀星盘',
+		tabsLabel: '本命星盘、合盘、吠陀星盘或占星地图',
 		single: '本命盘',
 		pair: '合盘',
 		vedic: '印度占星',
+		map: '地图',
 		singleFull: '本命星盘',
 		pairFull: '合盘',
-		vedicFull: '吠陀星盘（印度占星）'
+		vedicFull: '吠陀星盘（印度占星）',
+		mapFull: '占星地图'
 	},
 	header: {
 		themeToggle: '切换浅色或深色模式',
@@ -521,7 +523,7 @@ const zh: Messages = {
 		},
 		titleBefore: '你的行星，',
 		titleAccent: '落在世界地图上。',
-		lede: '在你出生的那一分钟，每颗行星在哪里升起、落下、高悬头顶或位于脚下，以及占星师如何解读这些线附近的地方。',
+		lede: '你的星盘在世界的哪里焕发活力：爱情、事业、家庭等各个方面，离你的行星线最近的国家和城市，都依据你出生的那一分钟算出。',
 		timeNote: '地图需要你的出生时间：时间每误差 4 分钟，线就会移动约 100 公里。',
 		needTime: '地图需要出生时间。地球每四分钟自转一度，所以没有出生时间，这些线可能落在任何地方。请添加时间，哪怕只是大概的，或者先看看不含出生时间的星盘。',
 		seeChart: '查看不含出生时间的星盘',
@@ -530,20 +532,31 @@ const zh: Messages = {
 		kinds: { asc: '上升', dsc: '下降', mc: '天顶', ic: '天底' },
 		kindShort: { asc: 'AS', dsc: 'DS', mc: 'MC', ic: 'IC' },
 		line: (planet: string, kind: string) => `${planet}${kind}线`,
+		/** What the places are ranked for: the pills over the map. */
+		themes: { overall: '综合最佳', love: '爱情', career: '事业', home: '家庭与安宁', luck: '好运与成长', creative: '创造力' },
+		themesLabel: '这些地方适合什么',
 		map: {
-			label: '标有你的行星线的世界地图',
+			label: '标有你的行星线和适合你的地方的世界地图',
 			zoomIn: '放大',
 			zoomOut: '缩小',
-			reset: '显示全球',
-			filter: '地图上的行星',
-			all: '全部',
-			hint: '点按一条线，查看它的含义。',
-			close: '关闭'
+			/** The button that turns the flat map into a globe, and back. */
+			globe: '地球仪',
+			flat: '平面地图'
+		},
+		places: {
+			title: '适合你的地方',
+			sub: '各国按其最佳城市排名：这一主题的线离得越近，排名越高。',
+			onLine: '就在线上',
+			back: '所有地方',
+			why: (city: string) => `为什么是${city}`,
+			/** "金星天顶线，在莫斯科以东 60 公里". */
+			near: (line: string, km: string, side: 'east' | 'west', city: string) => `${line}，在${city}以${side === 'east' ? '东' : '西'} ${km} 公里`,
+			through: (line: string, city: string) => `${line}，穿过${city}`,
+			also: (list: string) => `附近还有：${list}。`
 		},
 		city: {
 			label: '查看一座城市',
 			placeholder: '城市，例如里斯本或东京',
-			birth: '你的出生地',
 			near: '这里附近的线',
 			none: '这里 700 公里以内没有线。',
 			/** One line near the city: "以西 180 公里". */
@@ -554,7 +567,6 @@ const zh: Messages = {
 		},
 		copyLink: '复制这张地图的链接',
 		copied: '链接已复制',
-		listTitle: '你的所有线',
 		reflect: '仅供自我反思：这些线描述的是占星师在各个地方看到的倾向，而不是让你搬家或旅行的建议。'
 	},
 	/** "Questions people ask" at the bottom of each chart page, also given to search engines as FAQ markup. */

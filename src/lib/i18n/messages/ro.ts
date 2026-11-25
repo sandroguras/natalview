@@ -33,13 +33,15 @@ const ro: Messages = {
 		pairLede: 'Tu și cineva la care ții: vezi unde se întâlnesc hărțile voastre.'
 	},
 	home: {
-		tabsLabel: 'Hartă natală, compatibilitate sau hartă vedică',
+		tabsLabel: 'Hartă natală, compatibilitate, hartă vedică sau hartă astrocartografică',
 		single: 'Natală',
 		pair: 'Cuplu',
 		vedic: 'Vedică',
+		map: 'Hartă',
 		singleFull: 'Hartă natală',
 		pairFull: 'Compatibilitate',
-		vedicFull: 'Hartă vedică (Jyotish)'
+		vedicFull: 'Hartă vedică (Jyotish)',
+		mapFull: 'Hartă astrocartografică'
 	},
 	header: {
 		themeToggle: 'Comută între modul luminos și cel întunecat',
@@ -535,7 +537,7 @@ const ro: Messages = {
 		},
 		titleBefore: 'Planetele tale,',
 		titleAccent: 'pe harta lumii.',
-		lede: 'Unde răsărea, apunea, era la zenit sau la nadir fiecare planetă în minutul în care te-ai născut și ce văd astrologii în locurile din apropierea acestor linii.',
+		lede: 'Unde în lume prinde viață harta ta: pentru iubire, muncă, casă și nu numai, țările și orașele de lângă liniile planetelor tale, calculate la minutul nașterii tale.',
 		timeNote: 'Harta are nevoie de ora nașterii: la fiecare 4 minute de eroare, liniile se mută cu circa 100 km.',
 		needTime: 'Harta are nevoie de ora nașterii. Pământul se rotește cu un grad la fiecare patru minute, așa că fără ea liniile ar putea trece oriunde. Adaugă ora, chiar și aproximativă, sau vezi-ți harta natală fără ea.',
 		seeChart: 'Vezi harta mea natală fără oră',
@@ -544,20 +546,31 @@ const ro: Messages = {
 		kindShort: { asc: 'AS', dsc: 'DS', mc: 'MC', ic: 'IC' },
 		/** „Venus la răsărit”, „Saturn la nadir”. */
 		line: (planet: string, kind: string) => `${planet} ${kind}`,
+		/** What the places are ranked for: the pills over the map. */
+		themes: { overall: 'Per ansamblu', love: 'Iubire', career: 'Carieră', home: 'Casă și liniște', luck: 'Noroc și creștere', creative: 'Creativitate' },
+		themesLabel: 'La ce sunt bune locurile',
 		map: {
-			label: 'Harta lumii cu liniile planetelor tale',
+			label: 'Harta lumii cu liniile planetelor tale și locurile care ți se potrivesc',
 			zoomIn: 'Mărește',
 			zoomOut: 'Micșorează',
-			reset: 'Lumea întreagă',
-			filter: 'Planetele de pe hartă',
-			all: 'Toate',
-			hint: 'Atinge o linie ca să citești ce înseamnă.',
-			close: 'Închide'
+			/** The button that turns the flat map into a globe, and back. */
+			globe: 'Glob',
+			flat: 'Hartă plană'
+		},
+		places: {
+			title: 'Locuri care ți se potrivesc',
+			sub: 'Țări ordonate după cel mai bun oraș al lor: cu cât liniile tale pentru tema aceasta trec mai aproape, cu atât mai sus.',
+			onLine: 'pe o linie',
+			back: 'Toate locurile',
+			why: (city: string) => `De ce ${city}`,
+			/** „Venus la zenit, la 60 km est de Moscova”. */
+			near: (line: string, km: string, side: 'east' | 'west', city: string) => `${line}, la ${km} km ${side === 'east' ? 'est' : 'vest'} de ${city}`,
+			through: (line: string, city: string) => `${line}, chiar prin ${city}`,
+			also: (list: string) => `Tot în apropiere: ${list}.`
 		},
 		city: {
 			label: 'Verifică un oraș',
 			placeholder: 'Oraș, de ex. Lisabona sau Tokyo',
-			birth: 'Locul în care te-ai născut',
 			near: 'Linii în apropiere',
 			none: 'Nicio linie pe o rază de 700 km de aici.',
 			distance: (km: string, side: 'east' | 'west') => `${km} km spre ${side === 'east' ? 'est' : 'vest'}`,
@@ -568,7 +581,6 @@ const ro: Messages = {
 		},
 		copyLink: 'Copiază linkul către această hartă',
 		copied: 'Link copiat',
-		listTitle: 'Toate liniile tale',
 		reflect: 'Pentru autocunoaștere: liniile descriu tendințe pe care astrologii le văd în anumite locuri. Nu sunt sfaturi de a te muta sau de a călători.'
 	},
 	/** "Questions people ask" at the bottom of each chart page, also given to search engines as FAQ markup. */

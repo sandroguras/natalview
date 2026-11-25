@@ -39,13 +39,15 @@ const it: Messages = {
 		pairLede: 'Tu e una persona a cui tieni: scopri dove si incontrano i vostri temi.'
 	},
 	home: {
-		tabsLabel: 'Tema natale, compatibilità o tema vedico',
+		tabsLabel: 'Tema natale, compatibilità, tema vedico o mappa astrocartografica',
 		single: 'Natale',
 		pair: 'Coppia',
 		vedic: 'Vedico',
+		map: 'Mappa',
 		singleFull: 'Tema natale',
 		pairFull: 'Compatibilità',
-		vedicFull: 'Tema vedico (Jyotish)'
+		vedicFull: 'Tema vedico (Jyotish)',
+		mapFull: 'Mappa astrocartografica'
 	},
 	header: {
 		themeToggle: 'Passa alla modalità chiara o scura',
@@ -541,7 +543,7 @@ const it: Messages = {
 		},
 		titleBefore: 'I tuoi pianeti,',
 		titleAccent: 'sulla mappa del mondo.',
-		lede: 'Dove ogni pianeta sorgeva, tramontava, era allo zenit o al nadir nel minuto della tua nascita, e cosa leggono gli astrologi nei luoghi vicini a quelle linee.',
+		lede: 'Dove, nel mondo, il tuo tema prende vita: per l’amore, il lavoro, la casa e altro ancora, i paesi e le città vicini alle linee dei tuoi pianeti, calcolate al minuto della tua nascita.',
 		timeNote: 'La mappa ha bisogno della tua ora di nascita: ogni 4 minuti di errore spostano le linee di circa 100 km.',
 		needTime: 'La mappa ha bisogno di un’ora di nascita. La Terra ruota di un grado ogni quattro minuti, quindi senza l’ora le linee potrebbero passare ovunque. Aggiungi l’ora, anche approssimativa, oppure guarda il tuo tema senza.',
 		seeChart: 'Vedi il mio tema senza l’ora',
@@ -550,20 +552,31 @@ const it: Messages = {
 		kinds: { asc: 'che sorge', dsc: 'che tramonta', mc: 'allo zenit', ic: 'al nadir' },
 		kindShort: { asc: 'AS', dsc: 'DS', mc: 'MC', ic: 'IC' },
 		line: (planet: string, kind: string) => `${planet} ${kind}`,
+		/** What the places are ranked for: the pills over the map. */
+		themes: { overall: 'Nel complesso', love: 'Amore', career: 'Carriera', home: 'Casa e calma', luck: 'Fortuna e crescita', creative: 'Creatività' },
+		themesLabel: 'Per cosa sono adatti i luoghi',
 		map: {
-			label: 'Mappa del mondo con le tue linee planetarie',
+			label: 'Mappa del mondo con le tue linee planetarie e i luoghi adatti a te',
 			zoomIn: 'Ingrandisci',
 			zoomOut: 'Riduci',
-			reset: 'Tutto il mondo',
-			filter: 'Pianeti sulla mappa',
-			all: 'Tutti',
-			hint: 'Tocca una linea per leggere cosa significa.',
-			close: 'Chiudi'
+			/** The button that turns the flat map into a globe, and back. */
+			globe: 'Globo',
+			flat: 'Mappa piana'
+		},
+		places: {
+			title: 'Luoghi adatti a te',
+			sub: 'Paesi ordinati in base alla loro città migliore: più vicine passano le tue linee per questo tema, più in alto.',
+			onLine: 'su una linea',
+			back: 'Tutti i luoghi',
+			why: (city: string) => `Perché ${city}`,
+			/** "Venere allo zenit, 60 km a est di Mosca". */
+			near: (line: string, km: string, side: 'east' | 'west', city: string) => `${line}, ${km} km a ${side === 'east' ? 'est' : 'ovest'} di ${city}`,
+			through: (line: string, city: string) => `${line}, proprio su ${city}`,
+			also: (list: string) => `Anche nelle vicinanze: ${list}.`
 		},
 		city: {
 			label: 'Controlla una città',
 			placeholder: 'Città, es. Lisbona o Tokyo',
-			birth: 'Il tuo luogo di nascita',
 			near: 'Linee qui vicino',
 			none: 'Nessuna linea entro 700 km da qui.',
 			distance: (km: string, side: 'east' | 'west') => `${km} km a ${side === 'east' ? 'est' : 'ovest'}`,
@@ -573,7 +586,6 @@ const it: Messages = {
 		},
 		copyLink: 'Copia il link di questa mappa',
 		copied: 'Link copiato',
-		listTitle: 'Tutte le tue linee',
 		reflect: 'Per riflettere su di te: le linee descrivono tendenze che gli astrologi vedono nei luoghi, non consigli per trasferirti o viaggiare.'
 	},
 	/** "Questions people ask" at the bottom of each chart page, also given to search engines as FAQ markup. */
