@@ -12,7 +12,7 @@ export const sameAsEnglish: string[] = [
 	'footer.source',
 	'vedic.d9', 'vedic.table.nakshatra', 'vedic.table.pada',
 	// "Venere che sorge": the planet, then the words for the line, as in English.
-	'astro.line', 'astro.kindShort.asc', 'astro.kindShort.dsc', 'astro.kindShort.mc', 'astro.kindShort.ic'
+	'astro.line', 'astro.places.km', 'astro.kindShort.asc', 'astro.kindShort.dsc', 'astro.kindShort.mc', 'astro.kindShort.ic'
 ];
 
 /** «a» before a word, «ad» before one starting with a: «fino ad agosto», «a marzo». */
@@ -567,6 +567,7 @@ const it: Messages = {
 			title: 'Luoghi adatti a te',
 			sub: 'Paesi ordinati in base alla loro città migliore: più vicine passano le tue linee per questo tema, più in alto.',
 			onLine: 'su una linea',
+			km: (km: string) => `${km} km`,
 			back: 'Tutti i luoghi',
 			why: (city: string) => `Perché ${city}`,
 			/** "Venere allo zenit, 60 km a est di Mosca". */

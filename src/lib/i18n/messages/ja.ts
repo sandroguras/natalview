@@ -547,6 +547,7 @@ const ja: Messages = {
 			title: 'あなたに合う場所',
 			sub: 'いちばん合う都市の順に国を並べています。このテーマのラインが近いほど上位です。',
 			onLine: 'ライン上',
+			km: (km: string) => `${km}km`,
 			back: 'すべての場所',
 			why: (city: string) => `${city}が合う理由`,
 			/** "頭上の金星（モスクワの東60km）". */

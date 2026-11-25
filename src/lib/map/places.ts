@@ -114,7 +114,8 @@ export function rankPlaces(lines: MapLine[], cities: MapCity[]): Ranking {
 				score += w * (1 - d.km / REACH_KM) ** 1.5;
 				why.push({ key, km: round10(d.km), side: d.side });
 			}
-			if (score <= 0) return;
+			// A city is listed for a line it lies near; lines further out only add to its score.
+			if (score <= 0 || !why.some((w) => w.km < WHY_KM)) return;
 			const hard = HARD.flatMap((key) => {
 				const d = dist.get(key)?.[i];
 				return d && d.km < HARD_KM ? [{ key, km: round10(d.km), side: d.side }] : [];
@@ -156,4 +157,10 @@ export async function loadOutline(id: number, fetchFn: typeof fetch = fetch): Pr
 	if (!res.ok) return null;
 	const shard = (await res.json()) as Record<string, [number, number][]>;
 	return shard[String(id)] ?? null;
+}
+
+/** The cities' names in a language, where they differ from their own (scripts/build-map-names.py). */
+export async function loadCityNames(locale: string, fetchFn: typeof fetch = fetch): Promise<Record<string, string>> {
+	const res = await fetchFn(`/data/map/names/${locale}.json`);
+	return res.ok ? ((await res.json()) as Record<string, string>) : {};
 }

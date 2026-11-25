@@ -57,6 +57,8 @@ export interface EngineOptions {
 	reduced: boolean;
 	/** Where the basemap and its glyphs are served. */
 	data?: string;
+	/** The page's language: the basemap's place names in it where it has them. */
+	locale?: string;
 	projection?: Projection;
 }
 export interface Engine {
@@ -134,14 +136,14 @@ function along(path: LonLat[], d: number[], f: number): LonLat {
 
 /** The basemap's colours in the site's two themes. */
 const PALETTE = {
-	dark: { space: '#060509', sea: '#13101f', land: '#26213a', border: '#4a4260', state: '#332d46', river: '#181525', label: '#8f84a3', halo: '#13101f', fit: '#cda85f', atmo: '#2a2440' },
-	light: { space: '#e4d8bf', sea: '#f6f0e3', land: '#ddd0b6', border: '#bba98a', state: '#cfc0a2', river: '#ebe2cf', label: '#7a6c55', halo: '#f6f0e3', fit: '#b0761f', atmo: '#efe4cf' }
+	dark: { space: '#060509', sea: '#13101f', land: '#26213a', border: '#4a4260', state: '#332d46', river: '#181525', label: '#a59ab8', halo: '#13101f', fit: '#cda85f', atmo: '#2a2440' },
+	light: { space: '#e4d8bf', sea: '#f6f0e3', land: '#ddd0b6', border: '#bba98a', state: '#cfc0a2', river: '#ebe2cf', label: '#5d503d', halo: '#f6f0e3', fit: '#b0761f', atmo: '#efe4cf' }
 };
 type Palette = (typeof PALETTE)['dark'];
 const PLACES: ExpressionSpecification = ['<=', ['get', 'rank'], ['step', ['zoom'], 1, 4, 3, 5, 5, 6, 7, 7, 9]];
 const skyOf = (c: Palette) => ({ 'sky-color': c.space, 'horizon-color': c.atmo, 'fog-color': c.atmo, 'atmosphere-blend': ['interpolate', ['linear'], ['zoom'], 0, 0.9, 4, 0.6, 6, 0] as ExpressionSpecification });
 
-function baseStyle(c: Palette, data: string, projection: Projection): StyleSpecification {
+function baseStyle(c: Palette, data: string, projection: Projection, locale: string): StyleSpecification {
 	return {
 		version: 8,
 		glyphs: `${data}fonts/{fontstack}/{range}.pbf`,
@@ -163,7 +165,7 @@ function baseStyle(c: Palette, data: string, projection: Projection): StyleSpeci
 			{ id: 'borders', type: 'line', source: 'base', 'source-layer': 'borders', paint: { 'line-color': c.border, 'line-width': ['interpolate', ['linear'], ['zoom'], 1, 0.5, 8, 1.3] } },
 			{
 				id: 'places', type: 'symbol', source: 'base', 'source-layer': 'places', minzoom: 3.5, filter: PLACES,
-				layout: { 'symbol-sort-key': ['get', 'rank'], 'text-field': ['get', 'name'], 'text-font': ['Noto Sans Regular'], 'text-size': ['interpolate', ['linear'], ['zoom'], 3.5, 10, 9, 13], 'text-padding': 4 },
+				layout: { 'symbol-sort-key': ['get', 'rank'], 'text-field': ['coalesce', ['get', `name_${locale}`], ['get', 'name']], 'text-font': ['Noto Sans Regular'], 'text-size': ['interpolate', ['linear'], ['zoom'], 3.5, 10, 9, 13], 'text-padding': 4 },
 				paint: { 'text-color': c.label, 'text-halo-color': c.halo, 'text-halo-width': 1.2 }
 			}
 		]
@@ -231,7 +233,7 @@ export async function createEngine(box: HTMLElement, opts: EngineOptions): Promi
 	let pal = PALETTE[theme()];
 
 	const map: MLMap = new ml.Map({
-		container: box, style: baseStyle(pal, data, proj), center: [20, 25], zoom: 1, minZoom: -1, maxZoom: 13,
+		container: box, style: baseStyle(pal, data, proj, opts.locale ?? 'en'), center: [20, 25], zoom: 1, minZoom: -1, maxZoom: 13,
 		attributionControl: { compact: true }, dragRotate: false, pitchWithRotate: false, touchPitch: false, renderWorldCopies: true
 	});
 	map.touchZoomRotate.disableRotation();
@@ -295,6 +297,8 @@ export async function createEngine(box: HTMLElement, opts: EngineOptions): Promi
 		return tr?.isLocationOccluded ? tr.isLocationOccluded({ lng: lon, lat }) : false;
 	};
 	const screen = (lon: number, lat: number, margin = 0): [number, number] | null => {
+		// A line joined across the 180° meridian runs past ±180: take the copy of the point nearest the view's centre.
+		lon -= 360 * Math.round((lon - map.getCenter().lng) / 360);
 		if (proj === 'globe' && map.getZoom() < 7) {
 			if (hidden(lon, lat)) return null;
 			if (margin) {
@@ -338,7 +342,9 @@ export async function createEngine(box: HTMLElement, opts: EngineOptions): Promi
 		map.flyTo({ center, zoom, curve: RHO, duration: Math.max(1500, Math.min(3400, 1000 * S * 0.85)), essential: true });
 	}
 
-	const placesFilter = (): ExpressionSpecification => (picked ? ['all', PLACES, ['!=', ['get', 'name'], picked.name]] : PLACES);
+	// The basemap's names inside the picked city's outline step aside: ours is written there.
+	const placesFilter = (): ExpressionSpecification =>
+		outline && picked ? ['all', PLACES, ['!', ['within', { type: 'Polygon', coordinates: [outline.ring] }]]] : PLACES;
 
 	function addLayers() {
 		painted = new Map();
@@ -475,6 +481,7 @@ export async function createEngine(box: HTMLElement, opts: EngineOptions): Promi
 		stars = [];
 		countries = [];
 		labelsAt = Infinity;
+		map.jumpTo({ center: [20, 25], zoom: worldZoom() });
 	}
 
 	/** A city picked: a flight into it, as from space; on landing its lines re-drawn, its outline traced, its star flaring. */
@@ -493,7 +500,7 @@ export async function createEngine(box: HTMLElement, opts: EngineOptions): Promi
 			cy += (y1 + y2) * c;
 		}
 		const centre: LonLat = Math.abs(A) > 1e-12 ? [cx / (3 * A), cy / (3 * A)] : [p.lon, p.lat];
-		// The view: the outline and, as far as fits, the nearest stretch of each of its lines.
+		// The view: the outline and the nearest stretch of each of its lines, zooming out up to 16 times for them.
 		const pad = Math.min(W, H) * 0.2;
 		const bounds = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
 		const fit = (b: number[]) => map.cameraForBounds([[b[0], b[1]], [b[2], b[3]]], { padding: pad });
@@ -504,18 +511,19 @@ export async function createEngine(box: HTMLElement, opts: EngineOptions): Promi
 			if (!L) return [];
 			let q: LonLat | null = null, bd = Infinity;
 			for (const path of L.paths) for (const pt of path) {
-				const dd = Math.hypot((pt[0] - p.lon) * k, pt[1] - p.lat);
+				const dl = pt[0] - p.lon - 360 * Math.round((pt[0] - p.lon) / 360);
+				const dd = Math.hypot(dl * k, pt[1] - p.lat);
 				if (dd < bd) {
 					bd = dd;
-					q = pt;
+					q = [p.lon + dl, pt[1]];
 				}
 			}
 			return q ? [{ q, d: bd }] : [];
 		}).sort((a, b) => a.d - b.d);
-		for (const [i, { q }] of near.entries()) {
+		for (const { q } of near) {
 			const b = [Math.min(bounds[0], q[0]), Math.min(bounds[1], q[1]), Math.max(bounds[2], q[0]), Math.max(bounds[3], q[1])];
 			const next = fit(b);
-			if (!next || next.zoom === undefined || next.zoom < zCity - (i === 0 ? 3 : 2.5)) break;
+			if (!next || next.zoom === undefined || next.zoom < zCity - 4) break;
 			bounds.splice(0, 4, ...b);
 			cam = next;
 		}

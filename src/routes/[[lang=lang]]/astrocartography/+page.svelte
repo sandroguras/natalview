@@ -17,7 +17,7 @@
 	import type { Engine, Projection } from '$lib/map/engine';
 	import { loadLineTexts, type LineTexts } from '$lib/map/lineTexts';
 	import { mapFragment, mapUrl, readMapHash } from '$lib/map/mapLink';
-	import { lineKey, loadCities, loadOutline, rankPlaces, THEME_KEYS, themeLines, WHY_KM, type LineKey, type MapCity, type RankedCity, type RankedCountry, type Ranking, type ThemeKey } from '$lib/map/places';
+	import { lineKey, loadCities, loadCityNames, loadOutline, rankPlaces, THEME_KEYS, themeLines, WHY_KM, type LineKey, type MapCity, type RankedCity, type RankedCountry, type Ranking, type ThemeKey } from '$lib/map/places';
 	import { lineSchedule, rowTimes } from '$lib/map/timeline';
 	import { countryName } from '$lib/places/countryName';
 	import { resolveSharedPlace } from '$lib/places/sharedPlace';
@@ -51,6 +51,8 @@
 	let error = $state('');
 	let copied = $state(false);
 	let texts = $state<LineTexts | null>(null);
+	/** The cities' names in the page's language (their own name where it has none). */
+	let names = $state<Record<string, string>>({});
 	let seq = 0;
 
 	// The places shown: a theme's countries, each with its cities, timed to land while the lines draw.
@@ -89,6 +91,7 @@
 	$effect(() => {
 		let live = true;
 		loadLineTexts(i18n.locale).then((t) => live && (texts = t), () => {});
+		loadCityNames(i18n.locale).then((n) => live && (names = n), () => {});
 		return () => {
 			live = false;
 		};
@@ -129,7 +132,8 @@
 				onPick: (code, id) => pickCity(code, id),
 				glyph: (p: MapPlanet) => BODY_GLYPHS[p].glyph,
 				short: (k: LineKind) => am.kindShort[k],
-				reduced
+				reduced,
+				locale: i18n.locale
 			});
 			if (!mapBox) return e.destroy();
 			engine = e;
@@ -240,7 +244,7 @@
 		await reveal();
 		const outline = await loadOutline(city.id).catch(() => null);
 		if (n !== seq) return;
-		engine?.pick({ id: city.id, name: city.name, code, lat: city.lat, lon: city.lon, lit: whyLines(city).map((w) => w.key), outline });
+		engine?.pick({ id: city.id, name: cityName(city), code, lat: city.lat, lon: city.lon, lit: whyLines(city).map((w) => w.key), outline });
 	}
 
 	/** A place looked up in "Check a city": the lines near it, drawn on the map, and the chart's angles there. */
@@ -257,7 +261,7 @@
 		// Its lines within reach; if none is that near, the nearest two, so the map shows where they run.
 		const close = near.filter((x) => x.km < WHY_KM);
 		const lit = (close.length ? close : near.slice(0, 2)).map((x) => lineKey(x.line));
-		engine?.pick({ id: city?.id ?? null, name: shortName(place.label), code: null, lat: place.lat, lon: place.lon, lit, outline });
+		engine?.pick({ id: city?.id ?? null, name: placeName(place), code: null, lat: place.lat, lon: place.lon, lit, outline });
 	}
 	$effect(() => {
 		const place = checked;
@@ -290,7 +294,9 @@
 		picked = null;
 		rows = [];
 		engine?.clear();
+		clearCheck();
 		if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
+		window.scrollTo({ top: 0, behavior: 'auto' });
 	}
 
 	/** To another page, the typed birth carried over (that page takes the draft). */
@@ -319,8 +325,10 @@
 	};
 	const km = (n: number) => n.toLocaleString(i18n.locale);
 	const whyLines = (city: RankedCity) => city.why.filter((w) => w.km < WHY_KM);
-	/** A looked-up place's own name, without its region and country. */
-	const shortName = (label: string) => label.split(',')[0].trim();
+	/** A city's name in the page's language. */
+	const cityName = (c: { id: number; name: string }) => names[String(c.id)] ?? c.name;
+	/** A looked-up place's name: the page's language's for a city on the list, else its own, without region and country. */
+	const placeName = (p: Place) => (p.id !== null && names[String(p.id)]) || p.label.split(',')[0].trim();
 	const gist = (key: string) => texts?.[key] ?? '';
 
 	// Tell the language switcher what to take along: the map on screen, or the form being filled in.
@@ -340,12 +348,12 @@
 	<div class="why" aria-live="polite">
 		<button type="button" class="back" onclick={unpick}><span aria-hidden="true">←</span> {am.places.back}</button>
 		{#if p.kind === 'city'}
-			<h4><span class="flag" aria-hidden="true">{flag(p.code)}</span> {am.places.why(p.city.name)}<small>{country(p.code)}</small></h4>
+			<h4><span class="flag" aria-hidden="true">{flag(p.code)}</span> {am.places.why(cityName(p.city))}<small>{country(p.code)}</small></h4>
 			{#each whyLines(p.city).slice(0, 3) as w (w.key)}
 				{@const l = keyLine(w.key)}
 				<div class="r p-{l.planet}">
 					<span class="g" aria-hidden="true">{BODY_GLYPHS[l.planet].glyph}</span>
-					<b>{w.km < 15 ? am.places.through(lineName(l), p.city.name) : am.places.near(lineName(l), km(w.km), w.side, p.city.name)}</b>
+					<b>{w.km < 15 ? am.places.through(lineName(l), cityName(p.city)) : am.places.near(lineName(l), km(w.km), w.side, cityName(p.city))}</b>
 					<span>{gist(w.key)}</span>
 				</div>
 			{/each}
@@ -353,7 +361,7 @@
 				<p class="soft">{am.places.also(p.city.hard.map((h) => `${lineName(keyLine(h.key))} (${gist(h.key)})`).join('; '))}</p>
 			{/if}
 		{:else}
-			<h4>{shortName(p.place.label)}<small>{am.city.near}</small></h4>
+			<h4>{placeName(p.place)}<small>{am.city.near}</small></h4>
 			{#each p.near.slice(0, 4) as n (lineKey(n.line))}
 				<div class="r p-{n.line.planet}">
 					<span class="g" aria-hidden="true">{BODY_GLYPHS[n.line.planet].glyph}</span>
@@ -388,6 +396,10 @@
 	<div class="panel">
 		{#if error}<p class="err">{error}</p>{/if}
 		{#if result}
+			{#if picked?.kind === 'place' && phone}
+				<!-- On a phone, a place looked up gets its reasons right under the map, where the page scrolls to. -->
+				<div class="whyslot top">{@render why(picked)}</div>
+			{/if}
 			<h3>{am.places.title}</h3>
 			<p class="sub">{am.places.sub}</p>
 			<div class="listwrap">
@@ -406,14 +418,14 @@
 										style:--d="{at}ms" onclick={() => pickCity(row.country.code, city.id)}
 									>
 										<span style:--i="0"></span>
-										<span class="nm" style:--i="1">{city.name}</span>
+										<span class="nm" style:--i="1">{cityName(city)}</span>
 										<span class="gl" style:--i="2">
 											{#each near as w (w.key)}
 												{@const l = keyLine(w.key)}
 												<i class="p-{l.planet}" title={lineName(l)}>{BODY_GLYPHS[l.planet].glyph}</i>
 											{/each}
 										</span>
-										<span class="km" style:--i="3">{near.length ? (near[0].km < 15 ? am.places.onLine : `${km(near[0].km)} km`) : ''}</span>
+										<span class="km" style:--i="3">{near.length ? (near[0].km < 15 ? am.places.onLine : am.places.km(km(near[0].km))) : ''}</span>
 									</button>
 								{/each}
 								{#if phone && picked?.kind === 'city' && picked.code === row.country.code}
@@ -433,10 +445,6 @@
 					<PlaceSearch bind:place={checked} idSuffix="-city" label={am.city.label} placeholder={am.city.placeholder} />
 				{/key}
 			</div>
-			{#if picked?.kind === 'place' && phone}
-				<!-- On a phone, a place looked up gets its reasons right under the field. -->
-				<div class="whyslot">{@render why(picked)}</div>
-			{/if}
 			<p class="reflect">{am.reflect}</p>
 			<div class="foot">
 				<button type="button" class="ghost" onclick={copyLink}>{copied ? am.copied : am.copyLink}</button>
@@ -515,10 +523,10 @@
 		box-shadow: 0 1.875rem 5.625rem -1.875rem color-mix(in srgb, var(--bg) 95%, transparent);
 		padding: 1.875rem 1.875rem 1.625rem;
 	}
-	.hero.result .panel { padding: 1.375rem 1.375rem 1.125rem; min-height: 0; overflow: hidden; }
+	.hero.result .panel { padding: 1.375rem 1.375rem 1.125rem; min-height: 0; overflow: auto; scrollbar-width: thin; }
 	.panel h3 { margin: 0; font: 600 0.6875rem var(--sans); letter-spacing: 0.13em; text-transform: uppercase; color: var(--metal); }
 	.sub { margin: 0.375rem 0 0.75rem; color: var(--dim); font-size: 0.8125rem; line-height: 1.45; }
-	.listwrap { flex: 1 1 0; min-height: 9rem; overflow: auto; margin: 0 -0.375rem; padding: 0 0.375rem; scrollbar-width: thin; }
+	.listwrap { flex: 1 1 0; min-height: 7.5rem; overflow: auto; margin: 0 -0.375rem; padding: 0 0.375rem; scrollbar-width: thin; }
 	.list { --k: 0.6; list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
 	.list li { margin: 0 0 0.375rem; }
 	.crow { display: grid; grid-template-columns: 1.625rem 1fr; align-items: center; gap: 0.5rem; padding: 0.375rem 0.5rem 0.1875rem; }
@@ -537,7 +545,8 @@
 	@keyframes row-in { from { opacity: 0; filter: blur(0.25rem); transform: translateY(-0.375rem); } to { opacity: 1; filter: none; transform: none; } }
 	@keyframes flare { 0% { background-color: color-mix(in srgb, var(--laser) 38%, transparent); box-shadow: inset 0 0 1rem color-mix(in srgb, var(--laser) 55%, transparent); text-shadow: 0 0 0.625rem var(--laser); } 100% { box-shadow: inset 0 0 0 transparent; text-shadow: none; } }
 
-	.whyslot { flex: 0 0 auto; max-height: 48%; overflow: auto; margin-top: 0.625rem; }
+	.whyslot { flex: 0 0 auto; max-height: 45%; overflow: auto; margin-top: 0.625rem; }
+	.whyslot.top { margin: 0 0 1rem; }
 	.why { border: 1px solid var(--line); border-left: 3px solid var(--metal); border-radius: 0.5rem; padding: 0.75rem 0.875rem; background: var(--panel); }
 	.list .why { margin: 0.25rem 0 0.625rem; }
 	.back { display: inline-flex; align-items: center; gap: 0.375rem; margin: 0 0 0.5rem; padding: 0; border: 0; background: none; color: var(--metal); font: 500 0.8125rem var(--sans); }

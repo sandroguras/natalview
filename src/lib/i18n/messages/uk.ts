@@ -578,6 +578,7 @@ const uk: Messages = {
 			title: 'Місця, що тобі підходять',
 			sub: 'Країни за їхнім найкращим містом: що ближче до нього твої лінії для цієї теми, то вище.',
 			onLine: 'на лінії',
+			km: (km: string) => `${km} км`,
 			back: 'Усі місця',
 			why: (city: string) => `Чому ${city}`,
 			/** The city first, in the nominative: «Київ: Венера в зеніті, 60 км на схід» (no case to decline it into). */

@@ -564,6 +564,7 @@ const ru: Messages = {
 			title: 'Места, которые тебе подходят',
 			sub: 'Страны по их лучшему городу: чем ближе к нему твои линии для этой темы, тем выше.',
 			onLine: 'на линии',
+			km: (km: string) => `${km} км`,
 			back: 'Все места',
 			why: (city: string) => `Почему ${city}`,
 			/** The city first, in the nominative: «Москва: Венера в зените, 60 км к востоку» (no case to decline it into). */

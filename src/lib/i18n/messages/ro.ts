@@ -7,7 +7,7 @@ export const sameAsEnglish: string[] = [
 	'bodies.lilith', 'bodies.chiron', 'bodies.vertex', 'signs[9]',
 	'form.zodiac', 'form.tropical', 'table.modes.fixed', 'table.modes.mutable', 'table.separatingShort', 'share.incognito',
 	'vedic.d9', 'vedic.table.nakshatra', 'vedic.table.pada',
-	'astro.line', 'astro.kindShort.asc', 'astro.kindShort.dsc', 'astro.kindShort.mc', 'astro.kindShort.ic'
+	'astro.line', 'astro.places.km', 'astro.kindShort.asc', 'astro.kindShort.dsc', 'astro.kindShort.mc', 'astro.kindShort.ic'
 ];
 
 /** Romanian counts: 1 punct, 2–19 puncte, 20 de puncte (Intl: one, few, other). */
@@ -561,6 +561,7 @@ const ro: Messages = {
 			title: 'Locuri care ți se potrivesc',
 			sub: 'Țări ordonate după cel mai bun oraș al lor: cu cât liniile tale pentru tema aceasta trec mai aproape, cu atât mai sus.',
 			onLine: 'pe o linie',
+			km: (km: string) => `${km} km`,
 			back: 'Toate locurile',
 			why: (city: string) => `De ce ${city}`,
 			/** „Venus la zenit, la 60 km est de Moscova”. */

@@ -547,6 +547,7 @@ const zh: Messages = {
 			title: '适合你的地方',
 			sub: '各国按其最佳城市排名：这一主题的线离得越近，排名越高。',
 			onLine: '就在线上',
+			km: (km: string) => `${km} 公里`,
 			back: '所有地方',
 			why: (city: string) => `为什么是${city}`,
 			/** "金星天顶线，在莫斯科以东 60 公里". */

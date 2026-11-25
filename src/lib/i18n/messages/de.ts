@@ -11,7 +11,7 @@ export const sameAsEnglish: string[] = [
 	'table.inSign',
 	'vedic.d9', 'vedic.table.graha', 'vedic.table.nakshatra',
 	// "Venus aufgehend": the planet, then the word for the line, as in English.
-	'astro.line', 'astro.kindShort.asc', 'astro.kindShort.dsc', 'astro.kindShort.mc', 'astro.kindShort.ic'
+	'astro.line', 'astro.places.km', 'astro.kindShort.asc', 'astro.kindShort.dsc', 'astro.kindShort.mc', 'astro.kindShort.ic'
 ];
 
 /** Sign name (nominative) → "in" + dative, as German astrologers write it: "im Widder", "in den Zwillingen". */
@@ -564,6 +564,7 @@ const de: Messages = {
 			title: 'Orte, die zu dir passen',
 			sub: 'Länder nach ihrer besten Stadt: Je näher deine Linien dafür liegen, desto höher.',
 			onLine: 'auf einer Linie',
+			km: (km: string) => `${km} km`,
 			back: 'Alle Orte',
 			why: (city: string) => `Warum ${city}`,
 			/** "Venus im Zenit, 60 km östlich von Moskau". */

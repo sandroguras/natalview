@@ -28,7 +28,7 @@ export const sameAsEnglish: string[] = [
 	'vedic.d9', 'vedic.table.nakshatra', 'vedic.table.pada',
 	'sky.pause',
 	// "Soleil levant": the planet, then the word for the line, as in English.
-	'astro.line', 'astro.kindShort.asc', 'astro.kindShort.dsc', 'astro.kindShort.mc', 'astro.kindShort.ic',
+	'astro.line', 'astro.places.km', 'astro.kindShort.asc', 'astro.kindShort.dsc', 'astro.kindShort.mc', 'astro.kindShort.ic',
 	// "Globe": the same word in French.
 	'astro.map.globe'
 ];
@@ -592,6 +592,7 @@ const fr: Messages = {
 			title: 'Les lieux qui vous correspondent',
 			sub: 'Pays classés selon leur meilleure ville : plus vos lignes pour ce thème en sont proches, plus le pays est haut placé.',
 			onLine: 'sur une ligne',
+			km: (km: string) => `${km} km`,
 			back: 'Tous les lieux',
 			why: (city: string) => `Pourquoi ${city}`,
 			/** "Vénus au zénith, à 60 km à l’est de Moscou", « d’Oslo », « du Caire » (see deCity). */

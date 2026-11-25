@@ -6,7 +6,7 @@ export const checkedOnPhone: string[] = ['buttons.copyLink'];
 /** Key paths that are rightly identical to English in this language (e.g. a planet name). */
 export const sameAsEnglish: string[] = [
 	'pair.numbered', 'pair.orb', 'reading.orb', 'bodies.mars', 'bodies.lilith', 'bodies.vertex',
-	'astro.kindShort.asc', 'astro.kindShort.dsc', 'astro.kindShort.mc', 'astro.kindShort.ic'
+	'astro.kindShort.asc', 'astro.kindShort.dsc', 'astro.kindShort.mc', 'astro.kindShort.ic', 'astro.places.km'
 ];
 
 const tr: Messages = {
@@ -550,6 +550,7 @@ const tr: Messages = {
 			title: 'Sana uyan yerler',
 			sub: 'Ülkeler en iyi şehirlerine göre sıralanır: bu konudaki çizgilerin ne kadar yakınsa, o kadar üstte.',
 			onLine: 'bir çizgi üstünde',
+			km: (km: string) => `${km} km`,
 			back: 'Tüm yerler',
 			why: (city: string) => `Neden ${city}`,
 			/** The city first, with no suffix to add: "Moskova: Tepedeki Venüs, 60 km doğuda". */

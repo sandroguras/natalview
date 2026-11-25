@@ -13,7 +13,7 @@ export const sameAsEnglish: string[] = [
 	'bodies.lilith',
 	'vedic.d9', 'vedic.table.nakshatra', 'vedic.table.pada',
 	// "Vênus nascente": the planet, then the kind, as in English.
-	'astro.line',
+	'astro.line', 'astro.places.km',
 	'astro.kindShort.asc', 'astro.kindShort.dsc', 'astro.kindShort.mc', 'astro.kindShort.ic'
 ];
 
@@ -564,6 +564,7 @@ const pt: Messages = {
 			title: 'Lugares que combinam com você',
 			sub: 'Países ordenados pela sua melhor cidade: quanto mais perto passam as suas linhas para este tema, mais alto.',
 			onLine: 'sobre uma linha',
+			km: (km: string) => `${km} km`,
 			back: 'Todos os lugares',
 			why: (city: string) => `Por que ${city}`,
 			/** "Vênus no alto do céu, a 60 km a leste de Moscou". */

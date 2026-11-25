@@ -110,7 +110,7 @@ Readings need `ANTHROPIC_API_KEY` in the environment (`.env` locally, project se
 - `npm run build:places` rebuilds the city data in `static/data/places/` from GeoNames (downloads about 220 MB into `.cache/`). The result is committed. `npm run check:places` checks its size.
 - `scripts/fetch-horizons.mjs` refreshes the JPL Horizons test fixtures in `tests/fixtures/`.
 - Reference charts from Astro.com are in `tests/reference/`.
-- The astrocartography map's data in `static/data/map/` is built by scripts and committed: `node scripts/build-map-cities.mjs` (the cities it ranks, from the places data), `python3 scripts/build-map-outlines.py` (each city's outline, from Natural Earth's urban areas; needs numpy, pillow, scipy, scikit-image) and `bash scripts/build-basemap.sh` (the basemap, one PMTiles file from Natural Earth, built with tippecanoe and read with range requests: no map service is asked for anything).
+- The astrocartography map's data in `static/data/map/` is built by scripts and committed: `node scripts/build-map-cities.mjs` (the cities it ranks, from the places data), `python3 scripts/build-map-outlines.py` (each city's outline, from Natural Earth's urban areas; needs numpy, pillow, scipy, scikit-image), `python3 scripts/build-map-names.py` (the cities' names in each language, from Natural Earth's places) and `bash scripts/build-basemap.sh` (the basemap, one PMTiles file from Natural Earth, built with tippecanoe and read with range requests: no map service is asked for anything).
 
 Where things live in `src/lib/`:
 

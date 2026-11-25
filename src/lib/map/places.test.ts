@@ -1,9 +1,10 @@
 import { readFileSync } from 'node:fs';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { initEphemeris } from '$lib/astro/ephemeris';
+import { LOCALES } from '$lib/i18n/locales';
 import { julianDayUT } from '$lib/astro/julian';
 import { buildLines, lineDistance, skyAt, type MapLine } from '$lib/astro/lines';
-import { CITIES_PER_COUNTRY, COUNTRIES, HARD_KM, lineDistances, lineKey, loadCities, loadOutline, rankPlaces, REACH_KM, THEME_KEYS, THEMES, themeLines, WHY_KM, type MapCity } from './places';
+import { CITIES_PER_COUNTRY, COUNTRIES, HARD_KM, lineDistances, lineKey, loadCities, loadCityNames, loadOutline, rankPlaces, REACH_KM, THEME_KEYS, THEMES, themeLines, WHY_KM, type MapCity } from './places';
 
 /** The committed files, served as the site serves them. */
 const fromStatic: typeof fetch = async (url) => {
@@ -62,6 +63,8 @@ describe('places that suit a birth', () => {
 						expect(w.km % 10).toBe(0);
 					}
 					for (const h of city.hard) expect(h.km).toBeLessThan(HARD_KM);
+					// Every city listed has a reason to show.
+					expect(city.why.some((w) => w.km < WHY_KM)).toBe(true);
 				}
 			}
 		}
@@ -88,5 +91,21 @@ describe('places that suit a birth', () => {
 		expect(Math.abs(lat - moscow.lat)).toBeLessThan(1);
 		expect(ring!.at(-1)).toEqual(ring![0]);
 		expect(await loadOutline(-1, fromStatic)).toBeNull();
+	});
+
+	it('names the cities in every language, for cities on the list only', async () => {
+		const ids = new Set(cities.map((c) => String(c.id)));
+		for (const locale of LOCALES) {
+			const names = await loadCityNames(locale, fromStatic);
+			for (const [id, name] of Object.entries(names)) {
+				expect(ids.has(id)).toBe(true);
+				expect(name.trim()).toBe(name);
+				expect(name.length).toBeGreaterThan(0);
+			}
+		}
+		const moscow = String(cities.find((c) => c.name === 'Moscow')!.id);
+		expect((await loadCityNames('ru', fromStatic))[moscow]).toBe('Москва');
+		expect((await loadCityNames('de', fromStatic))[moscow]).toBe('Moskau');
+		expect(await loadCityNames('xx', fromStatic)).toEqual({});
 	});
 });

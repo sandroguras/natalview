@@ -16,7 +16,7 @@ export const sameAsEnglish: string[] = [
 	'table.modes.mutable',
 	'home.single', 'vedic.d9', 'vedic.table.nakshatra', 'vedic.table.pada',
 	// "Venus naciente": the planet, then the word for the line, as in English.
-	'astro.line', 'astro.kindShort.asc', 'astro.kindShort.dsc', 'astro.kindShort.mc', 'astro.kindShort.ic'
+	'astro.line', 'astro.places.km', 'astro.kindShort.asc', 'astro.kindShort.dsc', 'astro.kindShort.mc', 'astro.kindShort.ic'
 ];
 
 const es: Messages = {
@@ -562,6 +562,7 @@ const es: Messages = {
 			title: 'Lugares que te sientan bien',
 			sub: 'Países ordenados por su mejor ciudad: cuanto más cerca pasan tus líneas de este tema, más arriba.',
 			onLine: 'sobre una línea',
+			km: (km: string) => `${km} km`,
 			back: 'Todos los lugares',
 			why: (city: string) => `Por qué ${city}`,
 			/** "Venus en el cenit, a 60 km al este de Moscú". */

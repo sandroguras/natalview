@@ -617,6 +617,8 @@ const en = {
 			sub: 'Countries ranked by their best city: the nearer your lines for this, the higher.',
 			/** A city right on a line (in the table's distance column). */
 			onLine: 'on a line',
+			/** A distance in the table's last column. */
+			km: (km: string) => `${km} km`,
 			/** Back from one city to all places. */
 			back: 'All places',
 			/** Over a city's reasons. */
