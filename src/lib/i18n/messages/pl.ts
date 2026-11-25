@@ -579,10 +579,10 @@ const pl: Messages = {
 			/** "X to Waga": the sign names stay in the nominative. */
 			angles: (rising: string, mc: string) => `Tutaj twój ascendent to ${rising}, a Medium Coeli to ${mc}.`
 		},
-		download: { imageSub: 'PNG · mapa i twoje miejsca', textSub: '.txt · twoje miejsca w każdym temacie' },
+		download: { text: 'Miejsca jako tekst', imageSub: 'PNG · mapa i twoje miejsca', textSub: '.txt · twoje miejsca w każdym temacie' },
 		share: { nativeTitle: 'Moja mapa astrokartograficzna' },
 		image: { brand: 'Astrokartografia' },
-		pair: { title: 'Miejsca dla was dwojga', sub: 'Kraje według najlepszego miasta dla was obojga: blisko linii każdego z was.', back: 'Wróć do mojej mapy' },
+		pair: { show: 'Pokaż miejsca dla was dwojga', title: 'Miejsca dla was dwojga', sub: 'Kraje według najlepszego miasta dla was obojga: blisko linii każdego z was.', back: 'Wróć do mojej mapy' },
 		reflect: 'Do autorefleksji: linie opisują tendencje, które astrologowie dostrzegają w różnych miejscach. To nie rada, by się przeprowadzać czy podróżować.'
 	},
 	/** "Questions people ask" at the bottom of each chart page, also given to search engines as FAQ markup. */

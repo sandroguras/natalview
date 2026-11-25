@@ -583,10 +583,10 @@ const ru: Messages = {
 			/** Sign names stay in the nominative after the colons. */
 			angles: (rising: string, mc: string) => `Здесь твой Асцендент: ${rising}, MC: ${mc}.`
 		},
-		download: { imageSub: 'PNG · карта и твои места', textSub: '.txt · твои места по всем темам' },
+		download: { text: 'Места текстом', imageSub: 'PNG · карта и твои места', textSub: '.txt · твои места по всем темам' },
 		share: { nativeTitle: 'Моя астрокарта' },
 		image: { brand: 'Астрокартография' },
-		pair: { title: 'Места для вас двоих', sub: 'Страны по их лучшему городу для вас обоих: рядом с линиями каждого.', back: 'Назад к моей карте' },
+		pair: { show: 'Показать места для вас двоих', title: 'Места для вас двоих', sub: 'Страны по их лучшему городу для вас обоих: рядом с линиями каждого.', back: 'Назад к моей карте' },
 		reflect: 'Для самопознания: линии описывают тенденции, которые астрологи видят в разных местах. Это не совет переезжать или путешествовать.'
 	},
 	/** "Questions people ask" at the bottom of each chart page, also given to search engines as FAQ markup. */

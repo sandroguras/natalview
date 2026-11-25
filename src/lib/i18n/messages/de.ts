@@ -582,10 +582,10 @@ const de: Messages = {
 			felt: 'hier spürbar',
 			angles: (rising: string, mc: string) => `Hier hättest du Aszendent ${rising} und Himmelsmitte ${mc}.`
 		},
-		download: { imageSub: 'PNG · die Karte und deine Orte', textSub: '.txt · deine Orte für jedes Thema' },
+		download: { text: 'Orte als Text', imageSub: 'PNG · die Karte und deine Orte', textSub: '.txt · deine Orte für jedes Thema' },
 		share: { nativeTitle: 'Meine Astrokartografie' },
 		image: { brand: 'Astrokartografie' },
-		pair: { title: 'Orte für euch beide', sub: 'Länder nach ihrer besten Stadt für euch beide: nah an den Linien von jedem.', back: 'Zurück zu meiner Karte' },
+		pair: { show: 'Orte für euch beide zeigen', title: 'Orte für euch beide', sub: 'Länder nach ihrer besten Stadt für euch beide: nah an den Linien von jedem.', back: 'Zurück zu meiner Karte' },
 		reflect: 'Zur Selbstreflexion: Die Linien beschreiben Tendenzen, die Astrologen an Orten sehen, keine Empfehlung, umzuziehen oder zu reisen.'
 	},
 	/** "Questions people ask" at the bottom of each chart page, also given to search engines as FAQ markup. */

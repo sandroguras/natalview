@@ -551,7 +551,7 @@ const zh: Messages = {
 			back: '所有地方',
 			why: (city: string) => `为什么是${city}`,
 			/** "金星天顶线，在莫斯科以东 60 公里". */
-			near: (line: string, km: string, side: 'east' | 'west') => `${line}，以${side === 'east' ? '东' : '西'} ${km} 公里`,
+			near: (line: string, km: string, side: 'east' | 'west') => `${line}，${side === 'east' ? '东' : '西'}边 ${km} 公里`,
 			through: (line: string) => `${line}，穿城而过`,
 			also: (list: string) => `附近还有：${list}。`
 		},
@@ -561,15 +561,15 @@ const zh: Messages = {
 			near: '这里附近的线',
 			none: '这里 700 公里以内没有线。',
 			/** One line near the city: "以西 180 公里". */
-			distance: (km: string, side: 'east' | 'west') => `以${side === 'east' ? '东' : '西'} ${km} 公里`,
+			distance: (km: string, side: 'east' | 'west') => `${side === 'east' ? '东' : '西'}边 ${km} 公里`,
 			strong: '在这里较强',
 			felt: '在这里能感受到',
 			angles: (rising: string, mc: string) => `在这里，你的上升星座会是${rising}，天顶会是${mc}。`
 		},
-		download: { imageSub: 'PNG · 地图和适合你的地方', textSub: '.txt · 每个主题适合你的地方' },
+		download: { text: '地点文本', imageSub: 'PNG · 地图和适合你的地方', textSub: '.txt · 每个主题适合你的地方' },
 		share: { nativeTitle: '我的占星地图' },
 		image: { brand: '占星地图' },
-		pair: { title: '适合你们俩的地方', sub: '按对你们俩最好的城市给国家排序：靠近各自的线。', back: '回到我的地图' },
+		pair: { show: '显示适合你们俩的地方', title: '适合你们俩的地方', sub: '按对你们俩最好的城市给国家排序：靠近各自的线。', back: '回到我的地图' },
 		reflect: '仅供自我反思：这些线描述的是占星师在各个地方看到的倾向，而不是让你搬家或旅行的建议。'
 	},
 	/** "Questions people ask" at the bottom of each chart page, also given to search engines as FAQ markup. */

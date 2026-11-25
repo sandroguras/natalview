@@ -580,10 +580,10 @@ const ro: Messages = {
 			/** "ar fi Balanță": the sign names stay in the nominative. */
 			angles: (rising: string, mc: string) => `Aici Ascendentul tău ar fi ${rising}, iar Mijlocul Cerului, ${mc}.`
 		},
-		download: { imageSub: 'PNG · harta și locurile tale', textSub: '.txt · locurile tale pentru fiecare temă' },
+		download: { text: 'Locurile ca text', imageSub: 'PNG · harta și locurile tale', textSub: '.txt · locurile tale pentru fiecare temă' },
 		share: { nativeTitle: 'Harta mea astrocartografică' },
 		image: { brand: 'Astrocartografie' },
-		pair: { title: 'Locuri pentru voi doi', sub: 'Țări după cel mai bun oraș pentru amândoi: aproape de liniile fiecăruia.', back: 'Înapoi la harta mea' },
+		pair: { show: 'Arată locurile pentru voi doi', title: 'Locuri pentru voi doi', sub: 'Țări după cel mai bun oraș pentru amândoi: aproape de liniile fiecăruia.', back: 'Înapoi la harta mea' },
 		reflect: 'Pentru autocunoaștere: liniile descriu tendințe pe care astrologii le văd în anumite locuri. Nu sunt sfaturi de a te muta sau de a călători.'
 	},
 	/** "Questions people ask" at the bottom of each chart page, also given to search engines as FAQ markup. */

@@ -528,23 +528,30 @@ export async function createEngine(box: HTMLElement, opts: EngineOptions): Promi
 		const near = p.lit.flatMap((key) => {
 			const L = all.get(key);
 			if (!L) return [];
+			// The nearest point of the line: on the segments around its nearest vertex, in a flat frame around the place
+			// (degrees, longitude scaled), each segment taken in the place's copy of the world.
 			let q: LonLat | null = null, bd = Infinity;
-			for (const path of L.paths) for (const pt of path) {
-				const dl = pt[0] - p.lon - 360 * Math.round((pt[0] - p.lon) / 360);
-				const dd = Math.hypot(dl * k, pt[1] - p.lat);
-				if (dd < bd) {
-					bd = dd;
-					q = [p.lon + dl, pt[1]];
+			const local = (pt: LonLat): [number, number] => [(pt[0] - p.lon - 360 * Math.round((pt[0] - p.lon) / 360)) * k, pt[1] - p.lat];
+			for (const path of L.paths) {
+				for (let i = 1; i < path.length; i++) {
+					const [ax, ay] = local(path[i - 1]), [bx, by] = local(path[i]);
+					if (Math.abs(bx - ax) > 90) continue;
+					const dx = bx - ax, dy = by - ay, len2 = dx * dx + dy * dy;
+					const t = len2 === 0 ? 0 : Math.max(0, Math.min(1, -(ax * dx + ay * dy) / len2));
+					const nx = ax + t * dx, ny = ay + t * dy, dd = Math.hypot(nx, ny);
+					if (dd < bd) {
+						bd = dd;
+						q = [p.lon + nx / k, p.lat + ny];
+					}
 				}
 			}
 			return q ? [{ key, q, d: bd }] : [];
 		}).sort((a, b) => a.d - b.d);
-		// Lines further than 700 km are drawn but not fitted (their dotted line isn't shown either).
-		for (const { key, q } of near) {
-			if ((p.dist?.[key] ?? 0) > 700) continue;
+		// The view takes in each line's nearest stretch, nearest first (a far one only as far as a continent's width).
+		for (const { q } of near) {
 			const b = [Math.min(bounds[0], q[0]), Math.min(bounds[1], q[1]), Math.max(bounds[2], q[0]), Math.max(bounds[3], q[1])];
 			const next = fit(b);
-			if (!next || next.zoom === undefined || next.zoom < zCity - 7) break;
+			if (!next || next.zoom === undefined || next.zoom < Math.min(zCity - 7, 3)) break;
 			bounds.splice(0, 4, ...b);
 			cam = next;
 		}
@@ -814,8 +821,11 @@ export async function createEngine(box: HTMLElement, opts: EngineOptions): Promi
 		sparks.push({ L, born: clock, life: 2.5 + Math.random() * 3, speed: (110 + Math.random() * 90) * (Math.random() < 0.5 ? -1 : 1), s0: Math.random() });
 	};
 
+	/** Where the picked city's name is written this frame (drawn over the dotted lines). */
+	let cityName: { x: number; y: number; w: number; a: number } | null = null;
 	function frame() {
 		if (dead) return;
+		cityName = null;
 		raf = requestAnimationFrame(frame);
 		const t = reduced ? Infinity : now();
 		const dt = Math.min(0.1, (performance.now() - (last || performance.now())) / 1000);
@@ -879,17 +889,10 @@ export async function createEngine(box: HTMLElement, opts: EngineOptions): Promi
 				const s = screen(picked.lon, picked.lat), c = far && s ? ([s[0], s[1] - 24] as [number, number]) : screen(...outline.centre);
 				if (c) {
 					ctx.font = `600 15px ${colors.sans}`;
-					ctx.textAlign = 'center';
-					ctx.textBaseline = 'middle';
+					const w = ctx.measureText(outline.name).width;
 					let y = c[1];
-					if (s && Math.abs(c[0] - s[0]) < ctx.measureText(outline.name).width / 2 + 10 && Math.abs(c[1] - s[1]) < 20) y = s[1] + (c[1] >= s[1] ? 22 : -22);
-					ctx.globalAlpha = fillIn;
-					ctx.lineWidth = 4;
-					ctx.strokeStyle = colors.sea;
-					ctx.lineJoin = 'round';
-					ctx.strokeText(outline.name, c[0], y);
-					ctx.fillStyle = colors.ink;
-					ctx.fillText(outline.name, c[0], y);
+					if (s && Math.abs(c[0] - s[0]) < w / 2 + 10 && Math.abs(c[1] - s[1]) < 20) y = s[1] + (c[1] >= s[1] ? 22 : -22);
+					cityName = { x: c[0], y, w, a: fillIn };
 				}
 			}
 		}
@@ -950,6 +953,17 @@ export async function createEngine(box: HTMLElement, opts: EngineOptions): Promi
 			const a = t === Infinity ? 1 : easeInOutSine(clamp01((t - outline.start - T.OUTLINE_DUR * 0.4) / 600));
 			const s0 = screen(picked.lon, picked.lat);
 			if (a > 0 && s0) {
+				// What a distance must keep clear of: the city's name, its star, the line labels, the other distances.
+				type Rect = [number, number, number, number];
+				const taken: Rect[] = [[s0[0] - 12, s0[1] - 12, s0[0] + 12, s0[1] + 12]];
+				if (cityName) taken.push([cityName.x - cityName.w / 2 - 4, cityName.y - 11, cityName.x + cityName.w / 2 + 4, cityName.y + 11]);
+				for (const b of placed) {
+					const xs = [-1, 1].flatMap((u) => [-1, 1].map((v) => b.c[0] + b.t[0] * b.hw * u + b.n[0] * b.hh * v));
+					const ys = [-1, 1].flatMap((u) => [-1, 1].map((v) => b.c[1] + b.t[1] * b.hw * u + b.n[1] * b.hh * v));
+					taken.push([Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)]);
+				}
+				const free = (r: Rect) => r[0] > 4 && r[1] > 4 && r[2] < W - 4 && r[3] < H - 4 && !taken.some((o) => r[0] < o[2] && r[2] > o[0] && r[1] < o[3] && r[3] > o[1]);
+				ctx.font = `600 11.5px ${colors.sans}`;
 				for (const { key, q } of connectors) {
 					const L = all.get(key), km = picked.dist?.[key];
 					const s1 = screen(q[0], q[1]);
@@ -967,24 +981,39 @@ export async function createEngine(box: HTMLElement, opts: EngineOptions): Promi
 					ctx.lineTo(s1[0], s1[1]);
 					ctx.stroke();
 					ctx.setLineDash([]);
-					// The distance beside the dots, at their middle; on a short one just past the line, clear of the city's name.
+					// The distance beside the dots: the first free spot along them, or just past the line.
 					const label = opts.km ? opts.km(km) : `${km} km`;
-					ctx.font = `600 11.5px ${colors.sans}`;
+					const hw = ctx.measureText(label).width / 2 + 3, hh = 8;
 					const u = [(s1[0] - s0[0]) / len, (s1[1] - s0[1]) / len], n = [-u[1], u[0]];
-					const half = ctx.measureText(label).width / 2 + 6;
-					const [mx, my] = len < 110
-						? [s1[0] + u[0] * (half + 4), s1[1] + u[1] * (half + 4)]
-						: [(s0[0] + s1[0]) / 2 + n[0] * 10, (s0[1] + s1[1]) / 2 + n[1] * 10];
+					const spots: [number, number][] = [];
+					for (const f of [0.5, 0.65, 0.35, 0.8, 0.22]) for (const side of [1, -1]) spots.push([s0[0] + u[0] * len * f + n[0] * side * 11, s0[1] + u[1] * len * f + n[1] * side * 11]);
+					spots.splice(len < 110 ? 0 : spots.length, 0, [s1[0] + u[0] * (hw + 8), s1[1] + u[1] * (hw + 8)]);
+					const spot = spots.find(([x, y]) => free([x - hw, y - hh, x + hw, y + hh]));
+					if (!spot) continue;
+					taken.push([spot[0] - hw, spot[1] - hh, spot[0] + hw, spot[1] + hh]);
 					ctx.textAlign = 'center';
 					ctx.textBaseline = 'middle';
 					ctx.lineWidth = 3;
 					ctx.strokeStyle = colors.sea;
 					ctx.lineJoin = 'round';
-					ctx.strokeText(label, mx, my);
+					ctx.strokeText(label, spot[0], spot[1]);
 					ctx.fillStyle = L.color;
-					ctx.fillText(label, mx, my);
+					ctx.fillText(label, spot[0], spot[1]);
 				}
 			}
+		}
+		// The picked city's name, over the dotted lines.
+		if (cityName) {
+			ctx.font = `600 15px ${colors.sans}`;
+			ctx.textAlign = 'center';
+			ctx.textBaseline = 'middle';
+			ctx.globalAlpha = cityName.a;
+			ctx.lineWidth = 4;
+			ctx.strokeStyle = colors.sea;
+			ctx.lineJoin = 'round';
+			ctx.strokeText(outline?.name ?? '', cityName.x, cityName.y);
+			ctx.fillStyle = colors.ink;
+			ctx.fillText(outline?.name ?? '', cityName.x, cityName.y);
 		}
 		// A place that was looked up (not a ranked city) gets a star of its own.
 		if (picked && picked.id === null && outline && outline.start < Infinity) {
