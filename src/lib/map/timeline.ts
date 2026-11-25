@@ -1,4 +1,4 @@
-import type { LineKey } from './places';
+import type { LineId } from './places';
 
 /**
  * The map's build, on the wheel's clock (src/lib/wheel/timeline.ts): each line traced by a laser in the wheel's
@@ -21,15 +21,15 @@ export const T = {
 export const GROUPS = { STAGGER: 90, CURVES_AFTER: 380 } as const;
 
 export interface LineSchedule {
-	starts: Map<LineKey, number>;
+	starts: Map<LineId, number>;
 	/** When the last line is drawn. */
 	end: number;
 }
 
-export function lineSchedule(keys: LineKey[]): LineSchedule {
+export function lineSchedule(keys: LineId[]): LineSchedule {
 	const straight = keys.filter((k) => /-(mc|ic)$/.test(k));
 	const curved = keys.filter((k) => !/-(mc|ic)$/.test(k));
-	const starts = new Map<LineKey, number>();
+	const starts = new Map<LineId, number>();
 	straight.forEach((k, i) => starts.set(k, T.LINE_START + i * GROUPS.STAGGER));
 	const c0 = T.LINE_START + (straight.length ? GROUPS.CURVES_AFTER : 0);
 	curved.forEach((k, i) => starts.set(k, c0 + i * GROUPS.STAGGER));

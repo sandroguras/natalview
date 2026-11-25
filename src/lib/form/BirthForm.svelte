@@ -201,7 +201,7 @@
 
 	<!-- Closed by default (as before eb7ef18): friends testing the site were baffled by zodiac, houses and node, and
 	     most people keep the defaults. The closed row says what is set, so nobody has to open it to know. -->
-	{#if second}
+	{#if second && settingsMode !== 'none'}
 		<p class="fine same">{msg.pair.sameSettings(settingNames(second.settings))}</p>
 	{:else if settingsMode === 'none'}
 		<!-- No settings: the page's result doesn't depend on them (the astrocartography lines). -->

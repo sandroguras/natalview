@@ -566,8 +566,10 @@ const zh: Messages = {
 			felt: '在这里能感受到',
 			angles: (rising: string, mc: string) => `在这里，你的上升星座会是${rising}，天顶会是${mc}。`
 		},
-		copyLink: '复制这张地图的链接',
-		copied: '链接已复制',
+		download: { imageSub: 'PNG · 地图和适合你的地方', textSub: '.txt · 每个主题适合你的地方' },
+		share: { nativeTitle: '我的占星地图' },
+		image: { brand: '占星地图' },
+		pair: { title: '适合你们俩的地方', sub: '按对你们俩最好的城市给国家排序：靠近各自的线。', back: '回到我的地图' },
 		reflect: '仅供自我反思：这些线描述的是占星师在各个地方看到的倾向，而不是让你搬家或旅行的建议。'
 	},
 	/** "Questions people ask" at the bottom of each chart page, also given to search engines as FAQ markup. */

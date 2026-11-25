@@ -3,7 +3,7 @@ import { initEphemeris } from '$lib/astro/ephemeris';
 import { julianDayUT } from '$lib/astro/julian';
 import { buildLines, skyAt } from '$lib/astro/lines';
 import { anglesAt, linesNear, NEAR_KM, STRONG_KM } from './cityCheck';
-import { mapFragment, readMapHash } from './mapLink';
+import { mapFragment, mapPairFragment, readMapHash, readMapPair } from './mapLink';
 
 describe('the city check', () => {
 	beforeAll(initEphemeris);
@@ -40,5 +40,18 @@ describe('map links', () => {
 		expect(readMapHash('#' + frag)?.date).toBe('1991-06-21');
 		expect(readMapHash('#compatibility')).toBeNull();
 		expect(readMapHash('')).toBeNull();
+	});
+
+	it('carry two births for a map for two, the first as the map of one', () => {
+		const a = {
+			v: 1 as const, date: '1991-06-21', time: '14:40', offsetMinutes: 120, offsetSet: false, tz: 'Europe/Berlin', placeId: null,
+			placeLabel: '50.1, 8.7', lat: 50.1, lon: 8.7, settings: { zodiac: 'sidereal-lahiri' as const, houseSystem: 'koch' as const, node: 'mean' as const }
+		};
+		const b = { ...a, date: '1988-03-10', time: '08:15', tz: 'Europe/Lisbon', lat: 38.72, lon: -9.14, placeLabel: '38.72, -9.14' };
+		const frag = mapPairFragment(a, b);
+		expect(frag).toBe('1991-06-21_1440_50.1,8.7,Europe/Berlin~1988-03-10_0815_38.72,-9.14,Europe/Lisbon');
+		expect(readMapPair('#' + frag)?.b.date).toBe('1988-03-10');
+		expect(readMapHash('#' + frag)?.date).toBe('1991-06-21');
+		expect(readMapPair('#' + mapFragment(a))).toBeNull();
 	});
 });

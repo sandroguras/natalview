@@ -566,8 +566,10 @@ const ja: Messages = {
 			felt: 'ここでも感じられる',
 			angles: (rising: string, mc: string) => `ここでは、アセンダントは${rising}、MCは${mc}になります。`
 		},
-		copyLink: 'この地図のリンクをコピー',
-		copied: 'リンクをコピーしました',
+		download: { imageSub: 'PNG · 地図とあなたに合う場所', textSub: '.txt · テーマごとのあなたに合う場所' },
+		share: { nativeTitle: '私のアストロカートグラフィー' },
+		image: { brand: 'アストロカートグラフィー' },
+		pair: { title: 'ふたりに合う場所', sub: 'ふたりにとって最も良い都市で国を並べています。それぞれのラインの近くです。', back: '自分の地図に戻る' },
 		reflect: '自分を見つめるためのものです。ラインは占星術師が場所に見いだす傾向を表すもので、引っ越しや旅行をすすめるものではありません。'
 	},
 	/** "Questions people ask" at the bottom of each chart page, also given to search engines as FAQ markup. */

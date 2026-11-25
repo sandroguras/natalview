@@ -583,8 +583,10 @@ const pt: Messages = {
 			felt: 'sentida aqui',
 			angles: (rising: string, mc: string) => `Aqui, seu Ascendente seria ${rising}, e seu Meio do Céu, ${mc}.`
 		},
-		copyLink: 'Copiar o link deste mapa',
-		copied: 'Link copiado',
+		download: { imageSub: 'PNG · o mapa e os seus lugares', textSub: '.txt · os seus lugares em cada tema' },
+		share: { nativeTitle: 'Meu mapa de astrocartografia' },
+		image: { brand: 'Astrocartografia' },
+		pair: { title: 'Lugares para vocês dois', sub: 'Países pela melhor cidade para os dois: perto das linhas de cada um.', back: 'Voltar ao meu mapa' },
 		reflect: 'Para autoconhecimento: as linhas descrevem tendências que os astrólogos veem nos lugares, não são conselhos para se mudar ou viajar.'
 	},
 	/** "Questions people ask" at the bottom of each chart page, also given to search engines as FAQ markup. */

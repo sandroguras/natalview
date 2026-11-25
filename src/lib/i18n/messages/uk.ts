@@ -597,8 +597,10 @@ const uk: Messages = {
 			/** Sign names stay in the nominative after the colons. */
 			angles: (rising: string, mc: string) => `Тут твій Асцендент: ${rising}, MC: ${mc}.`
 		},
-		copyLink: 'Копіювати посилання на цю мапу',
-		copied: 'Посилання скопійовано',
+		download: { imageSub: 'PNG · мапа і твої місця', textSub: '.txt · твої місця за всіма темами' },
+		share: { nativeTitle: 'Моя астрокарта' },
+		image: { brand: 'Астрокартографія' },
+		pair: { title: 'Місця для вас обох', sub: 'Країни за їхнім найкращим містом для вас обох: поруч із лініями кожного.', back: 'Назад до моєї мапи' },
 		reflect: 'Для самопізнання: лінії описують тенденції, які астрологи бачать у різних місцях. Це не порада переїжджати чи подорожувати.'
 	},
 	/** "Questions people ask" at the bottom of each chart page, also given to search engines as FAQ markup. */

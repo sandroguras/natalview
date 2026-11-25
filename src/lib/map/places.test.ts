@@ -4,7 +4,7 @@ import { initEphemeris } from '$lib/astro/ephemeris';
 import { LOCALES } from '$lib/i18n/locales';
 import { julianDayUT } from '$lib/astro/julian';
 import { buildLines, lineDistance, skyAt, type MapLine } from '$lib/astro/lines';
-import { CITIES_PER_COUNTRY, COUNTRIES, HARD_KM, lineDistances, lineKey, loadCities, loadCityNames, loadOutline, rankPlaces, REACH_KM, THEME_KEYS, THEMES, themeLines, WHY_KM, type MapCity } from './places';
+import { CITIES_PER_COUNTRY, COUNTRIES, HARD_KM, lineDistances, lineId, lineKey, loadCities, loadCityNames, loadOutline, rankPair, rankPlaces, REACH_KM, THEME_KEYS, THEMES, themeLines, WHY_KM, type MapCity } from './places';
 
 /** The committed files, served as the site serves them. */
 const fromStatic: typeof fetch = async (url) => {
@@ -107,5 +107,27 @@ describe('places that suit a birth', () => {
 		expect((await loadCityNames('ru', fromStatic))[moscow]).toBe('Москва');
 		expect((await loadCityNames('de', fromStatic))[moscow]).toBe('Moskau');
 		expect(await loadCityNames('xx', fromStatic)).toEqual({});
+	});
+
+	it('ranks places for two: each city near a line of the theme for both, every reason tagged with its person', () => {
+		// A second invented birth.
+		const linesB = buildLines(skyAt(julianDayUT(1988, 3, 10, 8.25)));
+		const two = rankPair(lines, linesB, cities);
+		const one = rankPlaces(lines, cities);
+		for (const theme of THEME_KEYS) {
+			for (const c of two[theme]) for (const city of c.cities) {
+				const a = city.why.filter((w) => w.who === 0), b = city.why.filter((w) => w.who === 1);
+				expect(a.length).toBeGreaterThan(0);
+				expect(b.length).toBeGreaterThan(0);
+				expect(city.why.some((w) => w.km < WHY_KM)).toBe(true);
+			}
+			// The drawn lines carry whose they are.
+			const ids = themeLines(two[theme], 8);
+			expect(ids.some((id) => id.startsWith('b:'))).toBe(true);
+		}
+		expect(two.overall[0].code).not.toBe(undefined);
+		expect(themeLines(one.overall, 8).every((id) => !id.startsWith('b:'))).toBe(true);
+		expect(lineId('venus-mc', 1)).toBe('b:venus-mc');
+		expect(lineId('venus-mc')).toBe('venus-mc');
 	});
 });

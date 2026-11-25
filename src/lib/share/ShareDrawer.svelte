@@ -35,7 +35,7 @@
 		/** The analytics event for a shared picture. */
 		event?: 'share_image' | 'share_pair';
 		/** Tells another page's chart apart in the events (the Vedic one); none for the Western chart and the pair. */
-		mode?: 'vedic';
+		mode?: 'vedic' | 'map';
 		/** Once the closing animation has ended. */
 		onclosed?: () => void;
 	} = $props();

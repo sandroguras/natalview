@@ -642,9 +642,13 @@ const en = {
 			/** The chart's angles as they would be in that city (the relocated chart). */
 			angles: (rising: string, mc: string) => `Here your Rising would be ${rising} and your Midheaven ${mc}.`
 		},
-		/** The map's link, copied to share it (the birth goes after the "#", never to the server). */
-		copyLink: 'Copy link to this map',
-		copied: 'Link copied',
+		/** Download and Share. */
+		download: { imageSub: 'PNG · the map and your places', textSub: '.txt · your places for every theme' },
+		share: { nativeTitle: 'My astrocartography map' },
+		/** The picture's small capitals over its title. */
+		image: { brand: 'Astrocartography' },
+		/** A map for two: the table's title and line, and the way back to one. */
+		pair: { title: 'Places for you two', sub: 'Countries ranked by their best city for both of you: near lines of each.', back: 'Back to my map' },
 		reflect: 'For self-reflection: the lines describe tendencies astrologers see in places, not advice to move or travel.'
 	},
 	/** "Questions people ask" at the bottom of each chart page, also given to search engines as FAQ markup. */

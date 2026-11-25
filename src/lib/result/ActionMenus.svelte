@@ -31,7 +31,7 @@
 		/** What the Share drawer shows. */
 		share: {
 			buildPictures: () => Promise<Pictures>; link: () => string; nativeTitle: string; privacy: string;
-			warn?: boolean; event?: 'share_image' | 'share_pair'; mode?: 'vedic';
+			warn?: boolean; event?: 'share_image' | 'share_pair'; mode?: 'vedic' | 'map';
 		};
 		/** Room above the picture error. */
 		spaced?: boolean;

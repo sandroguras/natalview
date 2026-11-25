@@ -4,11 +4,13 @@
 	import { BODY_GLYPHS } from '$lib/astro/glyphs';
 	import { initEphemeris } from '$lib/astro/ephemeris';
 	import { buildLines, lineDistance, skyAt, type LineKind, type MapLine, type MapPlanet } from '$lib/astro/lines';
-	import { DEFAULT_SETTINGS, type Zodiac } from '$lib/astro/types';
+	import { DEFAULT_SETTINGS, type Chart, type Zodiac } from '$lib/astro/types';
+	import { pairLabels } from '$lib/content/pair';
 	import BirthForm from '$lib/form/BirthForm.svelte';
 	import { castForm } from '$lib/form/castForm';
-	import { saveDraft, takeDraft, takeOwnLink } from '$lib/form/draft';
+	import { markOwnLink, markPairNextLink, saveDraft, takeDraft, takeOwnLink } from '$lib/form/draft';
 	import HomeTabs from '$lib/form/HomeTabs.svelte';
+	import type { Pill } from '$lib/form/homeTabs';
 	import PlaceSearch from '$lib/form/PlaceSearch.svelte';
 	import type { BirthFormValue, Place } from '$lib/form/types';
 	import { i18n } from '$lib/i18n/locale.svelte';
@@ -16,40 +18,66 @@
 	import { anglesAt, linesNear, type NearLine } from '$lib/map/cityCheck';
 	import type { Engine, Projection } from '$lib/map/engine';
 	import { loadLineTexts, type LineTexts } from '$lib/map/lineTexts';
-	import { mapFragment, mapUrl, readMapHash } from '$lib/map/mapLink';
-	import { lineKey, loadCities, loadCityNames, loadOutline, rankPlaces, THEME_KEYS, themeLines, WHY_KM, type LineKey, type MapCity, type RankedCity, type RankedCountry, type Ranking, type ThemeKey } from '$lib/map/places';
+	import { mapFragment, mapPairFragment, mapUrl, readMapHash, readMapPair } from '$lib/map/mapLink';
+	import {
+		lineId, lineKey, loadCities, loadCityNames, loadOutline, rankPair, rankPlaces, THEME_KEYS, themeLines, WHY_KM,
+		type CityLine, type LineKey, type MapCity, type RankedCity, type RankedCountry, type Ranking, type ThemeKey
+	} from '$lib/map/places';
 	import { lineSchedule, rowTimes } from '$lib/map/timeline';
+	import type { Person } from '$lib/people/people';
+	import PeopleChips from '$lib/people/PeopleChips.svelte';
+	import PeopleSheet from '$lib/people/PeopleSheet.svelte';
+	import SavePerson from '$lib/people/SavePerson.svelte';
+	import { people } from '$lib/people/store.svelte';
 	import { countryName } from '$lib/places/countryName';
 	import { resolveSharedPlace } from '$lib/places/sharedPlace';
+	import ActionMenus from '$lib/result/ActionMenus.svelte';
+	import AddPairButton from '$lib/result/AddPairButton.svelte';
+	import BotLink from '$lib/result/BotLink.svelte';
 	import { onScreen } from '$lib/share/current.svelte';
 	import type { ShareState } from '$lib/share/link';
-	import { copyText } from '$lib/ui/clipboard';
+	import type { Pictures } from '$lib/share/prepared';
+	import { pairFragment, shareFragment } from '$lib/share/short';
 	import { clearChartLink } from '$lib/ui/chartLink';
+	import { downloadBlob, downloadText } from '$lib/ui/download';
 	import Footer from '$lib/ui/Footer.svelte';
 	import { isPhoneLayout } from '$lib/ui/layout';
 	import LearnSection from '$lib/ui/LearnSection.svelte';
 	import SiteHeader from '$lib/ui/SiteHeader.svelte';
+	import { vedicFragment } from '$lib/vedic/vedicLink';
 
 	const msg = $derived(i18n.m);
 	const am = $derived(i18n.m.astro);
 
 	const blankForm = (): BirthFormValue => ({ date: '', time: '12:00', place: null, settings: { ...DEFAULT_SETTINGS } });
+	const clone = (f: BirthFormValue): BirthFormValue => JSON.parse(JSON.stringify(f));
 	let form = $state<BirthFormValue>(blankForm());
+	/** The second person's form, for a map for two. */
+	let formB = $state<BirthFormValue>(blankForm());
+	/** The second person's form is on screen over the map. */
+	let addingSecond = $state(false);
 
-	interface MapResult {
+	interface Birth {
 		lines: MapLine[];
+		chart: Chart;
+		share: ShareState;
+	}
+	interface MapResult extends Birth {
 		jdUT: number;
 		zodiac: Zodiac;
-		share: ShareState;
+		/** Places for this birth alone. */
 		ranking: Ranking;
+		/** A second person on the map: their lines, and the places for the two. */
+		second: (Birth & { form: BirthFormValue; ranking: Ranking }) | null;
 	}
 	let result = $state.raw<MapResult | null>(null);
+	/** The places on screen: for one, or for two. */
+	const ranking = $derived(result ? (result.second?.ranking ?? result.ranking) : null);
 	/** The form was cast with "time unknown": no map, and why. */
 	let needTime = $state(false);
 	/** Someone else's map, opened from a link. */
 	let shared = $state(false);
 	let error = $state('');
-	let copied = $state(false);
 	let texts = $state<LineTexts | null>(null);
 	/** The cities' names in the page's language (their own name where it has none). */
 	let names = $state<Record<string, string>>({});
@@ -69,10 +97,11 @@
 	let rows = $state.raw<Row[]>([]);
 	/** Counts the builds, so the table's rows land again with each one. */
 	let build = $state(0);
-	/** What the "why" panel is about: a city of the table (or the map), or a place looked up. */
+	/** What the "why" panel is about: a city of the table (or the map), or a place looked up (for one or two). */
+	type Angles = { rising: number; mc: number };
 	type Picked =
 		| { kind: 'city'; code: string; city: RankedCity }
-		| { kind: 'place'; place: Place; near: NearLine[]; angles: { rising: number; mc: number } };
+		| { kind: 'place'; place: Place; near: NearLine[][]; angles: Angles[] };
 	let picked = $state.raw<Picked | null>(null);
 	/** The "Check a city" field, and a count that empties it (a new field) when the map moves on to something else. */
 	let checked = $state<Place | null>(null);
@@ -143,7 +172,7 @@
 			if (!mapBox) return e.destroy();
 			engine = e;
 			if (result) {
-				engine.setLines(result.lines);
+				engine.setLines(result.lines, result.second?.lines);
 				showTheme(false);
 			}
 		} catch {
@@ -151,25 +180,44 @@
 		}
 	}
 
-	/** The birth in the address: someone's map, shared. */
+	/** A birth from a link, with its place looked up. */
+	async function formFrom(link: NonNullable<ReturnType<typeof readMapHash>>): Promise<BirthFormValue | null> {
+		const place = await resolveSharedPlace(link.place, i18n.locale);
+		return place ? { date: link.date, time: link.time, place, offsetOverrideMinutes: link.offsetMinutes, settings: { ...DEFAULT_SETTINGS } } : null;
+	}
+
+	/** The birth in the address: someone's map, shared (or two people's). */
 	async function openShared() {
 		const link = readMapHash(location.hash);
 		if (!link) return;
+		const both = readMapPair(location.hash);
 		// The visitor's own map, carried over from another page or a language switch: theirs, not shared.
 		const own = takeOwnLink();
 		const id = ++seq;
-		const place = await resolveSharedPlace(link.place, i18n.locale);
+		const [a, b] = await Promise.all([formFrom(link), both ? formFrom(both.b) : null]);
 		if (id !== seq) return;
-		if (!place) {
+		if (!a || (both && !b)) {
 			error = msg.errors.linkPlace;
 			return;
 		}
-		form = { date: link.date, time: link.time, place, offsetOverrideMinutes: link.offsetMinutes, settings: { ...DEFAULT_SETTINGS } };
+		form = a;
 		if (!own) track('open_shared', { mode: 'map' });
-		await cast(!own);
+		await cast(!own, b);
 	}
 
-	async function cast(fromLink = false) {
+	/** A birth's lines and chart, or why there are none (no time: the map needs one). */
+	function birthOf(f: BirthFormValue): Birth | 'needTime' | 'error' | null {
+		const r = castForm(f, f.settings);
+		if (r.kind === 'incomplete') return null;
+		if (r.kind === 'timeZone' || r.kind === 'calculation') {
+			error = msg.errors[r.kind];
+			return 'error';
+		}
+		if (!r.chart.input.timeKnown) return 'needTime';
+		return { lines: buildLines(skyAt(r.chart.input.jdUT)), chart: r.chart, share: r.share };
+	}
+
+	async function cast(fromLink = false, second: BirthFormValue | null = null) {
 		const id = ++seq;
 		let list: MapCity[];
 		try {
@@ -180,30 +228,75 @@
 			return;
 		}
 		if (id !== seq) return;
-		const r = castForm(form, form.settings);
-		if (r.kind === 'incomplete') return;
-		if (r.kind === 'timeZone' || r.kind === 'calculation') {
-			error = msg.errors[r.kind];
-			return;
-		}
+		const a = birthOf(form);
+		if (!a || a === 'error') return;
 		error = '';
-		const { jdUT, timeKnown } = r.chart.input;
-		needTime = !timeKnown;
-		if (!timeKnown) {
+		needTime = a === 'needTime';
+		if (a === 'needTime') {
 			result = null;
 			return;
 		}
 		shared = fromLink;
 		if (!shared && location.hash) history.replaceState(history.state, '', location.pathname + location.search);
-		const lines = buildLines(skyAt(jdUT));
-		result = { lines, jdUT, zodiac: form.settings.zodiac, share: r.share, ranking: rankPlaces(lines, list) };
+		result = { ...a, jdUT: a.chart.input.jdUT, zodiac: form.settings.zodiac, ranking: rankPlaces(a.lines, list), second: null };
 		theme = 'overall';
+		addingSecond = false;
 		clearCheck();
 		track('cast', { mode: 'map' });
+		if (second) {
+			formB = second;
+			return castB();
+		}
 		await tick();
-		engine?.setLines(lines);
+		engine?.setLines(a.lines);
 		showTheme();
 		if (phone) window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+	}
+
+	/** A second person: both people's lines, and the places that suit the two. */
+	async function castB() {
+		if (!result) return;
+		const b = birthOf(formB);
+		if (!b || b === 'error') return;
+		if (b === 'needTime') {
+			error = am.needTime;
+			return;
+		}
+		error = '';
+		const list = await cities();
+		const r = result;
+		result = { ...r, second: { ...b, form: clone(formB), ranking: rankPair(r.lines, b.lines, list) } };
+		addingSecond = false;
+		clearCheck();
+		track('pair_cast', { mode: 'map' });
+		await tick();
+		engine?.setLines(r.lines, b.lines);
+		showTheme();
+		if (phone) window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+	}
+
+	/** Back to one person's map. */
+	async function backToOne() {
+		if (!result?.second) return;
+		result = { ...result, second: null };
+		formB = blankForm();
+		clearCheck();
+		await tick();
+		engine?.setLines(result.lines);
+		showTheme();
+	}
+
+	function startSecond() {
+		formB = blankForm();
+		addingSecond = true;
+		picked = null;
+		if (phone) void tick().then(() => document.querySelector('.panel')?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' }));
+	}
+	/** Saved people, one tap to the map for two (the person on screen left out). */
+	const secondChoices = $derived(people.people.filter((p) => p.id !== people.find(form)?.id));
+	function pickSecond(p: Person) {
+		formB = clone(p.form);
+		void castB();
 	}
 
 	/** How many countries the table lists: fewer on a phone, where the page runs on under the map. */
@@ -211,9 +304,9 @@
 
 	/** A theme on the map and in the table: the lines drawn by the laser, the rows landing as they draw. */
 	function showTheme(animate = true) {
-		if (!result) return;
+		if (!ranking) return;
 		picked = null;
-		const countries = result.ranking[theme].slice(0, listed());
+		const countries = ranking[theme].slice(0, listed());
 		const keys = themeLines(countries, countries.length);
 		open = new Set(countries.slice(0, 1).map((c) => c.code));
 		// The rows on screen land while the lines draw: every country, and the cities of the open one.
@@ -272,32 +365,36 @@
 		const lines = whyLines(city);
 		engine?.pick({
 			id: city.id, name: cityName(city), code, lat: city.lat, lon: city.lon,
-			lit: lines.map((w) => w.key), dist: Object.fromEntries(lines.map((w) => [w.key, w.km])), outline
+			lit: lines.map(idOf), dist: Object.fromEntries(lines.map((w) => [idOf(w), w.km])), outline
 		});
 	}
 
-	/** A place looked up in "Check a city": the lines near it, drawn on the map, and the chart's angles there. */
+	/** A place looked up in "Check a city": the lines near it (each person's), drawn on the map, and the angles there. */
 	async function pickPlace(place: Place) {
 		if (!result) return;
-		const near = linesNear(result.lines, place);
+		const births = result.second ? [result, result.second] : [result];
+		const near = births.map((b) => linesNear(b.lines, place));
 		const city = rows.flatMap((r) => r.cities).find((c) => c.city.id === place.id)?.city;
-		picked = { kind: 'place', place, near, angles: anglesAt(result.jdUT, place, result.zodiac) };
+		picked = { kind: 'place', place, near, angles: births.map((b) => anglesAt(b.chart.input.jdUT, place, result!.zodiac)) };
 		track('map_city', {});
 		const n = ++seq;
 		await reveal();
 		const outline = place.id === null ? null : await loadOutline(place.id).catch(() => null);
 		if (n !== seq) return;
-		// The lines the panel lists (the nearest four within 700 km), each with a dotted line and its distance; with none
-		// that near, the nearest two, so the map still shows where they run.
-		const drawn = near.length
-			? near.slice(0, 4).map((x) => ({ key: lineKey(x.line), km: x.km }))
-			: result.lines
-					.map((l) => ({ key: lineKey(l), km: Math.round(lineDistance(place, l).km / 10) * 10 }))
-					.sort((a, b) => a.km - b.km)
-					.slice(0, 2);
+		// The lines the panel lists (each person's nearest within 700 km), each with a dotted line and its distance;
+		// with none that near, the nearest two, so the map still shows where they run.
+		const per = result.second ? 3 : 4;
+		const drawn = births.flatMap((b, who) =>
+			near[who].length
+				? near[who].slice(0, per).map((x) => ({ id: lineId(lineKey(x.line), who as 0 | 1), km: x.km }))
+				: b.lines
+						.map((l) => ({ id: lineId(lineKey(l), who as 0 | 1), km: Math.round(lineDistance(place, l).km / 10) * 10 }))
+						.sort((x, y) => x.km - y.km)
+						.slice(0, 2)
+		);
 		engine?.pick({
 			id: city?.id ?? null, name: placeName(place), code: null, lat: place.lat, lon: place.lon,
-			lit: drawn.map((d) => d.key), dist: Object.fromEntries(drawn.map((d) => [d.key, d.km])), outline
+			lit: drawn.map((d) => d.id), dist: Object.fromEntries(drawn.map((d) => [d.id, d.km])), outline
 		});
 	}
 	$effect(() => {
@@ -312,11 +409,12 @@
 		engine?.unpick(worldLon());
 	}
 
-	/** After a pick: on a phone the map comes into view; on a desktop the picked row stays in view over the panel. */
+	/** After a pick: on a phone the map comes into view; on a desktop the panel shows the reasons. */
 	async function reveal() {
 		await tick();
-		if (phone) mapBox?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
-		else requestAnimationFrame(() => document.querySelector('.trow.on')?.scrollIntoView({ block: 'nearest', behavior: reduced ? 'auto' : 'smooth' }));
+		const behavior = reduced ? 'auto' : 'smooth';
+		if (phone) mapBox?.scrollIntoView({ behavior, block: 'start' });
+		else requestAnimationFrame(() => document.querySelector('.panel .why')?.scrollIntoView({ block: 'nearest', behavior }));
 	}
 
 	function toggleProjection() {
@@ -329,6 +427,7 @@
 		result = null;
 		needTime = false;
 		picked = null;
+		addingSecond = false;
 		rows = [];
 		engine?.clear();
 		clearCheck();
@@ -343,13 +442,74 @@
 		} catch {}
 	}
 
-	async function copyLink() {
-		if (!result) return;
-		if (await copyText(mapUrl(location.origin, mapFragment(result.share)))) {
-			copied = true;
-			track('share_link', { mode: 'map' });
-			setTimeout(() => (copied = false), 2200);
+	// The pills over a drawn map: the same birth on the other pages (the pair on Match, for a map for two).
+	const homeHref = $derived(result ? `${pagePath(i18n.locale, 'home')}#${shareFragment({ ...result.share, settings: { ...form.settings } })}` : '');
+	const pairHref = $derived(
+		result?.second ? `${pagePath(i18n.locale, 'compatibility')}#${pairFragment({ ...result.share, settings: { ...form.settings } }, result.second.share)}` : homeHref
+	);
+	const vedicHref = $derived(result ? `${pagePath(i18n.locale, 'vedic')}#${vedicFragment(result.share)}` : '');
+	function leaveResult(key: Pill) {
+		if (!shared) markOwnLink(key === 'vedic' ? vedicHref : key === 'pair' ? pairHref : homeHref);
+		if (key === 'pair' && !result?.second) markPairNextLink(homeHref);
+		leave();
+	}
+
+	/** The map's own link: the birth, or both births for two. */
+	const fragment = () => (result ? (result.second ? mapPairFragment(result.share, result.second.share) : mapFragment(result.share)) : '');
+
+	/** The people on a map for two, as the pair panel names them (a saved name, or the Sun sign). */
+	const savedName = (f: BirthFormValue) => {
+		const p = people.find(f);
+		return p ? (p.me ? msg.people.you : p.name) : null;
+	};
+	const labels = $derived(result?.second ? pairLabels(result.chart, result.second.chart, msg, { a: savedName(form), b: savedName(result.second.form) }) : null);
+
+	// Download and Share: the map as on screen, framed, with the best places; and every theme's places as text.
+	function pictureInfo() {
+		return {
+			theme: am.themes[theme],
+			title: result?.second ? am.pair.title : am.places.title,
+			brand: am.image.brand,
+			places: rows.map((r) => `${country(r.country.code)}: ${r.country.cities.map(cityName).join(', ')}`),
+			legend: labels ? `¹ ${labels.a} · ² ${labels.b}` : undefined,
+			dark: document.documentElement.dataset.theme !== 'light'
+		};
+	}
+	async function pictures(): Promise<{ tall: Blob; instagram: Blob }> {
+		if (!engine) throw new Error('map: no picture without the map');
+		const [{ buildMapPictures }, snap] = await Promise.all([import('$lib/map/picture'), engine.snapshot()]);
+		return buildMapPictures(snap, pictureInfo());
+	}
+	const buildPictures = async (): Promise<Pictures> => {
+		const { tall, instagram } = await pictures();
+		return {
+			tall: new File([tall], 'natalview-map.png', { type: 'image/png' }),
+			instagram: new File([instagram], 'natalview-map-instagram.png', { type: 'image/png' })
+		};
+	};
+	async function downloadImage(close: () => void) {
+		close();
+		await tick();
+		downloadBlob('natalview-map.png', (await pictures()).tall);
+		track('download_png', { place: 'top', mode: 'map' });
+	}
+	function downloadPlaces() {
+		if (!ranking) return;
+		const out = [`NatalView · ${am.image.brand}`, labels ? `${am.pair.title}: ¹ ${labels.a} · ² ${labels.b}` : am.places.title, ''];
+		for (const t of THEME_KEYS) {
+			out.push(am.themes[t].toUpperCase(), '');
+			ranking[t].slice(0, 8).forEach((c, i) => {
+				out.push(`${i + 1}. ${country(c.code)}`);
+				for (const city of c.cities) {
+					const why = whyLines(city).map((w) => `${who(w)}${reason(w)} (${gist(w.key)})`).join('; ');
+					out.push(`   ${cityName(city)}: ${why}`);
+				}
+			});
+			out.push('');
 		}
+		out.push('natalview.com');
+		downloadText('natalview-map.txt', out.join('\n'));
+		track('download_txt', { place: 'top', mode: 'map' });
 	}
 
 	const intl = $derived(LOCALE_INFO[i18n.locale].intl);
@@ -360,6 +520,10 @@
 		const [planet, kind] = key.split('-') as [MapPlanet, LineKind];
 		return { planet, kind };
 	};
+	const idOf = (w: CityLine) => lineId(w.key, w.who);
+	/** On a map for two, whose line it is: ¹ or ². */
+	const who = (w: CityLine) => (result?.second ? (w.who ? '² ' : '¹ ') : '');
+	const reason = (w: CityLine) => (w.km < 15 ? am.places.through(lineName(keyLine(w.key))) : am.places.near(lineName(keyLine(w.key)), km(w.km), w.side));
 	const km = (n: number) => n.toLocaleString(i18n.locale);
 	const whyLines = (city: RankedCity) => city.why.filter((w) => w.km < WHY_KM);
 	/** A city's name in the page's language. */
@@ -371,7 +535,7 @@
 	// Tell the language switcher what to take along: the map on screen, or the form being filled in.
 	$effect(() => {
 		onScreen.mode = result ? 'chart' : 'form';
-		onScreen.fragment = result ? mapFragment(result.share) : null;
+		onScreen.fragment = result ? fragment() : null;
 		onScreen.form = form;
 		onScreen.home = null;
 	});
@@ -379,36 +543,66 @@
 	$effect(() => {
 		if (needTime) void tick().then(() => needEl?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }));
 	});
+
+	/** "Open" in My people: that person's map. */
+	function openPerson(p: Person) {
+		seq++;
+		if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
+		form = clone(p.form);
+		track('person_open', { mode: 'map' });
+		void cast();
+	}
 </script>
+
+{#snippet reasons(list: CityLine[])}
+	{#each list as w (idOf(w))}
+		{@const l = keyLine(w.key)}
+		<div class="r p-{l.planet}">
+			<span class="g" aria-hidden="true">{BODY_GLYPHS[l.planet].glyph}</span>
+			<b>{reason(w)}</b>
+			<span>{gist(w.key)}</span>
+		</div>
+	{/each}
+{/snippet}
+
+{#snippet nearList(list: NearLine[])}
+	{#each list.slice(0, result?.second ? 3 : 4) as n (lineKey(n.line))}
+		<div class="r p-{n.line.planet}">
+			<span class="g" aria-hidden="true">{BODY_GLYPHS[n.line.planet].glyph}</span>
+			<b>{lineName(n.line)} <em class="km">{am.city.distance(km(n.km), n.side)} · <i class:strong={n.strong}>{n.strong ? am.city.strong : am.city.felt}</i></em></b>
+			<span>{gist(lineKey(n.line))}</span>
+		</div>
+	{:else}
+		<p class="soft">{am.city.none}</p>
+	{/each}
+{/snippet}
 
 {#snippet why(p: Picked)}
 	<div class="why" aria-live="polite">
 		<button type="button" class="back" onclick={unpick}><span aria-hidden="true">←</span> {am.places.back}</button>
 		{#if p.kind === 'city'}
 			<h4><span class="flag" aria-hidden="true">{flag(p.code)}</span> {am.places.why(cityName(p.city))}<small>{country(p.code)}</small></h4>
-			{#each whyLines(p.city).slice(0, 3) as w (w.key)}
-				{@const l = keyLine(w.key)}
-				<div class="r p-{l.planet}">
-					<span class="g" aria-hidden="true">{BODY_GLYPHS[l.planet].glyph}</span>
-					<b>{w.km < 15 ? am.places.through(lineName(l)) : am.places.near(lineName(l), km(w.km), w.side)}</b>
-					<span>{gist(w.key)}</span>
-				</div>
-			{/each}
+			{#if labels}
+				{#each [0, 1] as person (person)}
+					{@const mine = whyLines(p.city).filter((w) => (w.who ?? 0) === person)}
+					{#if mine.length}
+						<p class="who"><sup>{person ? '²' : '¹'}</sup> {person ? labels.b : labels.a}</p>
+						{@render reasons(mine.slice(0, 3))}
+					{/if}
+				{/each}
+			{:else}
+				{@render reasons(whyLines(p.city).slice(0, 3))}
+			{/if}
 			{#if p.city.hard.length}
-				<p class="soft">{am.places.also(p.city.hard.map((h) => `${lineName(keyLine(h.key))} (${gist(h.key)})`).join('; '))}</p>
+				<p class="soft">{am.places.also(p.city.hard.map((h) => `${who(h)}${lineName(keyLine(h.key))} (${gist(h.key)})`).join('; '))}</p>
 			{/if}
 		{:else}
 			<h4>{placeName(p.place)}<small>{am.city.near}</small></h4>
-			{#each p.near.slice(0, 4) as n (lineKey(n.line))}
-				<div class="r p-{n.line.planet}">
-					<span class="g" aria-hidden="true">{BODY_GLYPHS[n.line.planet].glyph}</span>
-					<b>{lineName(n.line)} <em class="km">{am.city.distance(km(n.km), n.side)} · <i class:strong={n.strong}>{n.strong ? am.city.strong : am.city.felt}</i></em></b>
-					<span>{gist(lineKey(n.line))}</span>
-				</div>
-			{:else}
-				<p class="soft">{am.city.none}</p>
+			{#each p.near as list, person (person)}
+				{#if labels}<p class="who"><sup>{person ? '²' : '¹'}</sup> {person ? labels.b : labels.a}</p>{/if}
+				{@render nearList(list)}
+				<p class="soft">{am.city.angles(msg.signs[p.angles[person].rising], msg.signs[p.angles[person].mc])}</p>
 			{/each}
-			<p class="soft">{am.city.angles(msg.signs[p.angles.rising], msg.signs[p.angles.mc])}</p>
 		{/if}
 	</div>
 {/snippet}
@@ -427,18 +621,35 @@
 		<div class="mapbox" bind:this={mapBox} role="region" aria-label={am.map.label}>
 			{#if result}
 				<button type="button" class="proj" onclick={toggleProjection}>{projection === 'mercator' ? am.map.globe : am.map.flat}</button>
+				{#if labels}
+					<!-- Whose lines: the first person's single, the second's double. -->
+					<p class="legend"><span class="a"><i></i>¹ {labels.a}</span><span class="b"><i></i>² {labels.b}</span></p>
+				{/if}
 			{/if}
 		</div>
 	</div>
 	<div class="panel">
-		{#if error}<p class="err">{error}</p>{/if}
 		{#if result}
-			{#if picked?.kind === 'place' && phone}
-				<!-- On a phone, a place looked up gets its reasons right under the map, where the page scrolls to. -->
-				<div class="whyslot top">{@render why(picked)}</div>
+			<!-- The switch stays over the map: the same birth on the other pages. -->
+			<HomeTabs page="astrocartography" hrefs={{ single: homeHref, pair: pairHref, vedic: vedicHref }} onleave={leaveResult} />
+		{/if}
+		{#if error}<p class="err">{error}</p>{/if}
+		{#if result && addingSecond}
+			<BirthForm bind:value={formB} oncast={() => castB()} settingsMode="none" second={{ settings: form.settings, oncancel: () => (addingSecond = false) }}>
+				{#snippet above()}
+					{#if secondChoices.length}
+						<PeopleChips people={secondChoices} onpick={pickSecond} onedit={() => people.openSheet(true)} />
+						<p class="or">{msg.people.orSomeoneNew}</p>
+					{/if}
+				{/snippet}
+			</BirthForm>
+		{:else if result}
+			{#if picked?.kind === 'place'}
+				<!-- A place looked up gets its reasons at the top of the panel (on a phone right under the map). -->
+				<div class="whyslot">{@render why(picked)}</div>
 			{/if}
-			<h3>{am.places.title}</h3>
-			<p class="sub">{am.places.sub}</p>
+			<h3>{result.second ? am.pair.title : am.places.title}</h3>
+			<p class="sub">{result.second ? am.pair.sub : am.places.sub}</p>
 			<div class="listwrap">
 				{#key build}
 					<ul class="list" class:go={!reduced}>
@@ -463,17 +674,21 @@
 										<span style:--i="0"></span>
 										<span class="nm" style:--i="1">{cityName(city)}</span>
 										<span class="gl" style:--i="2">
-											{#each near as w (w.key)}
-												{@const l = keyLine(w.key)}
-												<i class="p-{l.planet}" title={lineName(l)}>{BODY_GLYPHS[l.planet].glyph}</i>
+											{#each labels ? [0, 1] : [0] as person (person)}
+												{@const mine = near.filter((w) => (w.who ?? 0) === person)}
+												{#if labels && mine.length}<sup class="who">{person ? '²' : '¹'}</sup>{/if}
+												{#each mine as w (idOf(w))}
+													{@const l = keyLine(w.key)}
+													<i class="p-{l.planet}" title={lineName(l)}>{BODY_GLYPHS[l.planet].glyph}</i>
+												{/each}
 											{/each}
 										</span>
 										<span class="km" style:--i="3">{near.length ? (near[0].km < 15 ? am.places.onLine : am.places.km(km(near[0].km))) : ''}</span>
 									</button>
 								{/each}
 								</div>
-								{#if phone && picked?.kind === 'city' && picked.code === row.country.code}
-									<!-- On a phone the reasons open right under the picked city's country. -->
+								{#if picked?.kind === 'city' && picked.code === row.country.code}
+									<!-- The reasons open right under the picked city's country. -->
 									{@render why(picked)}
 								{/if}
 							</li>
@@ -481,19 +696,27 @@
 					</ul>
 				{/key}
 			</div>
-			{#if picked && !phone}
-				<div class="whyslot">{@render why(picked)}</div>
-			{/if}
 			<div class="check">
 				{#key checkField}
 					<PlaceSearch bind:place={checked} idSuffix="-city" label={am.city.label} placeholder={am.city.placeholder} />
 				{/key}
 			</div>
-			<p class="reflect">{am.reflect}</p>
-			<div class="foot">
-				<button type="button" class="ghost" onclick={copyLink}>{copied ? am.copied : am.copyLink}</button>
-				<button type="button" class="edit" onclick={edit}>{msg.buttons.editDetails}</button>
+			<div class="actions">
+				<ActionMenus
+					ids="map" place="top" imageSub={am.download.imageSub} textSub={am.download.textSub}
+					onimage={downloadImage} ontext={downloadPlaces}
+					share={{ buildPictures, link: () => mapUrl(location.origin, fragment()), nativeTitle: am.share.nativeTitle, privacy: msg.share.privacy, mode: 'map' }}
+				/>
+				{#if result.second}
+					<button type="button" class="ghost one" onclick={backToOne}>{am.pair.back}</button>
+				{:else}
+					<SavePerson chart={result.chart} {form} />
+					<AddPairButton onclick={startSecond} />
+				{/if}
+				<BotLink place="map" />
 			</div>
+			<p class="reflect">{am.reflect}</p>
+			<button type="button" class="edit" onclick={edit}>{msg.buttons.editDetails}</button>
 		{:else}
 			<HomeTabs page="astrocartography" onleave={leave} />
 			<h1>{am.titleBefore}<br /><i>{am.titleAccent}</i></h1>
@@ -513,6 +736,7 @@
 </section>
 
 <LearnSection label={msg.faq.title} intro={msg.faq.intro.astro} items={msg.faq.astro} />
+<PeopleSheet onopen={openPerson} onnew={edit} />
 <Footer />
 
 <style>
@@ -570,7 +794,8 @@
 	.hero.result .panel { padding: 1.375rem 1.375rem 1.125rem; min-height: 0; overflow: auto; scrollbar-width: thin; }
 	.panel h3 { margin: 0; font: 600 0.6875rem var(--sans); letter-spacing: 0.13em; text-transform: uppercase; color: var(--metal); }
 	.sub { margin: 0.375rem 0 0.75rem; color: var(--dim); font-size: 0.8125rem; line-height: 1.45; }
-	.listwrap { flex: 1 1 0; min-height: 7.5rem; overflow: auto; margin: 0 -0.375rem; padding: 0 0.375rem; scrollbar-width: thin; }
+	/* The table runs its full length; the panel scrolls as a whole when it is longer than the window. */
+	.listwrap { flex: none; margin: 0 -0.375rem; padding: 0 0.375rem; }
 	.list { --k: 0.6; list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
 	.list li { margin: 0 0 0.375rem; }
 	/* A country: a row that opens and closes its cities, a caret at the end. */
@@ -595,8 +820,7 @@
 	@keyframes row-in { from { opacity: 0; filter: blur(0.25rem); transform: translateY(-0.375rem); } to { opacity: 1; filter: none; transform: none; } }
 	@keyframes flare { 0% { background-color: color-mix(in srgb, var(--laser) 38%, transparent); box-shadow: inset 0 0 1rem color-mix(in srgb, var(--laser) 55%, transparent); text-shadow: 0 0 0.625rem var(--laser); } 100% { box-shadow: inset 0 0 0 transparent; text-shadow: none; } }
 
-	.whyslot { flex: 0 0 auto; max-height: 45%; overflow: auto; margin-top: 0.625rem; }
-	.whyslot.top { margin: 0 0 1rem; }
+	.whyslot { flex: none; margin: 0 0 1rem; }
 	.why { border: 1px solid var(--line); border-left: 3px solid var(--metal); border-radius: 0.5rem; padding: 0.75rem 0.875rem; background: var(--panel); }
 	.list .why { margin: 0.25rem 0 0.625rem; }
 	.back { display: inline-flex; align-items: center; gap: 0.375rem; margin: 0 0 0.5rem; padding: 0; border: 0; background: none; color: var(--metal); font: 500 0.8125rem var(--sans); }
@@ -611,13 +835,24 @@
 	.r em i { font-style: normal; }
 	.r em i.strong { color: var(--metal); }
 	.soft { margin: 0.625rem 0 0; font-size: 0.78125rem; color: var(--dim); line-height: 1.45; }
+	/* On a map for two: whose lines (¹ the first person, ² the second). */
+	.why .who { margin: 0.75rem 0 -0.125rem; font: 600 0.75rem var(--sans); color: var(--metal); }
+	.gl sup.who { margin-left: 0.25rem; font: 500 0.625rem var(--sans); color: var(--dim); }
+	.gl sup.who:first-child { margin-left: 0; }
+	.legend { position: absolute; top: 0.625rem; left: 0.625rem; z-index: 2; display: flex; flex-wrap: wrap; gap: 0.375rem 0.875rem; max-width: calc(100% - 7rem); margin: 0; padding: 0.375rem 0.75rem; border: 1px solid var(--line); border-radius: 999px; background: color-mix(in srgb, var(--panel) 88%, transparent); font: 500 0.75rem var(--sans); color: var(--ink); pointer-events: none; }
+	.legend span { display: inline-flex; align-items: center; gap: 0.375rem; }
+	.legend i { width: 1.25rem; height: 0; border-top: 2px solid var(--metal); }
+	.legend .b i { height: 4px; border-top: 1px solid var(--metal); border-bottom: 1px solid var(--metal); }
 
 	.check { margin-top: 0.75rem; padding-top: 0.625rem; border-top: 1px solid var(--line); flex: none; }
 	.reflect { margin: 0.625rem 0; color: var(--faint); font-size: 0.71875rem; line-height: 1.5; flex: none; }
-	.foot { flex: none; display: flex; align-items: center; gap: 0.75rem; }
-	.ghost { flex: 1; min-width: 0; padding: 0.625rem; background: transparent; border: 1px solid var(--line); color: var(--ink); font: 500 0.8125rem var(--sans); }
+	/* The chart pages' buttons: Download and Share, My people, a second person, the bot. */
+	.actions { flex: none; margin-top: 1rem; }
+	.actions :global(.save), .actions > :global(*) + :global(*) { margin-top: 0.75rem; }
+	.ghost { width: 100%; padding: 0.75rem; background: transparent; border: 1px solid var(--line); color: var(--ink); font: 500 0.875rem var(--sans); }
 	.ghost:hover { border-color: var(--metal); }
-	.edit { flex: none; padding: 0.5rem 0.25rem; background: none; border: 0; color: var(--dim); font: 400 0.75rem var(--sans); text-decoration: underline; text-underline-offset: 0.1875rem; }
+	.or { margin: 0.75rem 0 0.25rem; color: var(--dim); font-size: 0.75rem; text-align: center; }
+	.edit { flex: none; display: block; margin: 0.25rem auto 0; padding: 0.5rem 0.25rem; background: none; border: 0; color: var(--dim); font: 400 0.75rem var(--sans); text-decoration: underline; text-underline-offset: 0.1875rem; }
 	.edit:hover { color: var(--metal); transform: none; }
 
 	@media (prefers-reduced-motion: reduce) {
@@ -629,6 +864,7 @@
 		.proj { min-height: 2.75rem; }
 		.mapbox :global(.maplibregl-ctrl-group button) { width: 2.5rem; height: 2.5rem; }
 		.ghost, .edit { min-height: 2.75rem; }
+		.edit { display: flex; align-items: center; }
 	}
 	@media (max-width: 53.75em), (pointer: coarse) and (max-height: 32em) {
 		.hero, .hero.result { grid-template-columns: 1fr; grid-template-rows: none; padding: 0.375rem 1rem 0.875rem; gap: 0.75rem; height: auto; min-height: 0; flex: none; }
@@ -639,6 +875,5 @@
 		.hero:not(.result) .mapbox { height: 100%; }
 		.panel, .hero.result .panel { padding: 1.25rem 1rem 1.125rem; overflow: visible; }
 		/* Phones: the table runs its full length; the reasons open under the picked city's country. */
-		.listwrap { flex: none; min-height: 0; overflow: visible; }
 	}
 </style>

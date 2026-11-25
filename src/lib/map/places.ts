@@ -46,7 +46,12 @@ export interface CityLine {
 	/** Rounded to 10 km: the lines move about 28 km for each minute of birth time. */
 	km: number;
 	side: 'east' | 'west';
+	/** Whose line, on a map for two: 0 the first person, 1 the second. */
+	who?: 0 | 1;
 }
+/** A line as the map knows it: its key, the second person's marked "b:". */
+export type LineId = LineKey | `b:${LineKey}`;
+export const lineId = (key: LineKey, who: 0 | 1 = 0): LineId => (who ? `b:${key}` : key);
 export interface RankedCity extends MapCity {
 	score: number;
 	/** The theme's lines within reach, nearest first. */
@@ -91,8 +96,14 @@ export function lineDistances(line: MapLine, places: GeoPoint[]): LineDistance[]
 	});
 }
 
-/** Every theme's countries and cities for a birth's lines. */
-export function rankPlaces(lines: MapLine[], cities: MapCity[]): Ranking {
+interface CityScore {
+	score: number;
+	why: CityLine[];
+	hard: CityLine[];
+}
+
+/** Each theme's score for every city (by index; null where no line of the theme is within reach). */
+function cityScores(lines: MapLine[], cities: MapCity[], who?: 0 | 1): Record<ThemeKey, (CityScore | null)[]> {
 	const byKey = new Map(lines.map((l) => [lineKey(l), l]));
 	// Each line's distance to each city, once: the themes share lines.
 	const needed = new Set<LineKey>([...HARD, ...THEME_KEYS.flatMap((t) => Object.keys(THEMES[t]) as LineKey[])]);
@@ -101,46 +112,82 @@ export function rankPlaces(lines: MapLine[], cities: MapCity[]): Ranking {
 		const line = byKey.get(key);
 		if (line) dist.set(key, lineDistances(line, cities));
 	}
-	const out = {} as Ranking;
+	const tag = who === undefined ? {} : { who };
+	const out = {} as Record<ThemeKey, (CityScore | null)[]>;
 	for (const theme of THEME_KEYS) {
 		const weights = Object.entries(THEMES[theme]) as [LineKey, number][];
-		const scored: RankedCity[] = [];
-		cities.forEach((c, i) => {
+		out[theme] = cities.map((_, i) => {
 			let score = 0;
 			const why: CityLine[] = [];
 			for (const [key, w] of weights) {
 				const d = dist.get(key)?.[i];
 				if (!d || d.km > REACH_KM) continue;
 				score += w * (1 - d.km / REACH_KM) ** 1.5;
-				why.push({ key, km: round10(d.km), side: d.side });
+				why.push({ key, km: round10(d.km), side: d.side, ...tag });
 			}
-			// A city is listed for a line it lies near; lines further out only add to its score.
-			if (score <= 0 || !why.some((w) => w.km < WHY_KM)) return;
+			if (score <= 0) return null;
 			const hard = HARD.flatMap((key) => {
 				const d = dist.get(key)?.[i];
-				return d && d.km < HARD_KM ? [{ key, km: round10(d.km), side: d.side }] : [];
+				return d && d.km < HARD_KM ? [{ key, km: round10(d.km), side: d.side, ...tag }] : [];
 			});
-			scored.push({ ...c, score, why: why.sort((a, b) => a.km - b.km), hard });
+			return { score, why: why.sort((a, b) => a.km - b.km), hard };
 		});
-		const best = new Map<string, RankedCity[]>();
-		for (const c of scored.sort((a, b) => b.score - a.score)) {
-			const list = best.get(c.country) ?? [];
-			if (list.length < CITIES_PER_COUNTRY) list.push(c);
-			best.set(c.country, list);
-		}
-		out[theme] = [...best.entries()]
-			.map(([code, cs]) => ({ code, score: cs[0].score, cities: cs }))
-			.sort((a, b) => b.score - a.score)
-			.slice(0, COUNTRIES);
 	}
 	return out;
 }
 
-/** The lines a theme draws: those within WHY_KM of the cities of its first `n` countries. */
-export function themeLines(countries: RankedCountry[], n: number): LineKey[] {
-	const keys = new Set<LineKey>();
-	for (const c of countries.slice(0, n)) for (const city of c.cities) for (const w of city.why) if (w.km < WHY_KM) keys.add(w.key);
-	return [...keys];
+/** The best countries, each with its best cities. */
+function byCountry(scored: RankedCity[]): RankedCountry[] {
+	const best = new Map<string, RankedCity[]>();
+	for (const c of scored.sort((a, b) => b.score - a.score)) {
+		const list = best.get(c.country) ?? [];
+		if (list.length < CITIES_PER_COUNTRY) list.push(c);
+		best.set(c.country, list);
+	}
+	return [...best.entries()]
+		.map(([code, cs]) => ({ code, score: cs[0].score, cities: cs }))
+		.sort((a, b) => b.score - a.score)
+		.slice(0, COUNTRIES);
+}
+
+const near = (s: CityScore) => s.why.some((w) => w.km < WHY_KM);
+
+/** Every theme's countries and cities for a birth's lines. */
+export function rankPlaces(lines: MapLine[], cities: MapCity[]): Ranking {
+	const scores = cityScores(lines, cities);
+	const out = {} as Ranking;
+	for (const theme of THEME_KEYS) {
+		// A city is listed for a line it lies near; lines further out only add to its score.
+		out[theme] = byCountry(cities.flatMap((c, i) => {
+			const s = scores[theme][i];
+			return s && near(s) ? [{ ...c, ...s }] : [];
+		}));
+	}
+	return out;
+}
+
+/**
+ * Places for two: a city must be within reach of a line of the theme for each of them, and near one (WHY_KM) for at
+ * least one; it scores by both together (the geometric mean, so it suits both rather than one very well).
+ */
+export function rankPair(linesA: MapLine[], linesB: MapLine[], cities: MapCity[]): Ranking {
+	const a = cityScores(linesA, cities, 0), b = cityScores(linesB, cities, 1);
+	const out = {} as Ranking;
+	for (const theme of THEME_KEYS) {
+		out[theme] = byCountry(cities.flatMap((c, i) => {
+			const sa = a[theme][i], sb = b[theme][i];
+			if (!sa || !sb || !(near(sa) || near(sb))) return [];
+			return [{ ...c, score: Math.sqrt(sa.score * sb.score), why: [...sa.why, ...sb.why].sort((x, y) => x.km - y.km), hard: [...sa.hard, ...sb.hard] }];
+		}));
+	}
+	return out;
+}
+
+/** The lines a theme draws: those within WHY_KM of the cities of its first `n` countries (each person's, for two). */
+export function themeLines(countries: RankedCountry[], n: number): LineId[] {
+	const ids = new Set<LineId>();
+	for (const c of countries.slice(0, n)) for (const city of c.cities) for (const w of city.why) if (w.km < WHY_KM) ids.add(lineId(w.key, w.who));
+	return [...ids];
 }
 
 /** The cities ranked (static/data/map/cities.json, built by scripts/build-map-cities.mjs). */

@@ -585,8 +585,10 @@ const it: Messages = {
 			felt: 'si sente qui',
 			angles: (rising: string, mc: string) => `Qui il tuo Ascendente sarebbe in ${rising} e il tuo Medio Cielo in ${mc}.`
 		},
-		copyLink: 'Copia il link di questa mappa',
-		copied: 'Link copiato',
+		download: { imageSub: 'PNG · la mappa e i tuoi luoghi', textSub: '.txt · i tuoi luoghi per ogni tema' },
+		share: { nativeTitle: 'La mia mappa astrocartografica' },
+		image: { brand: 'Astrocartografia' },
+		pair: { title: 'Luoghi per voi due', sub: 'Paesi in ordine di città migliore per entrambi: vicino alle linee di ciascuno.', back: 'Torna alla mia mappa' },
 		reflect: 'Per riflettere su di te: le linee descrivono tendenze che gli astrologi vedono nei luoghi, non consigli per trasferirti o viaggiare.'
 	},
 	/** "Questions people ask" at the bottom of each chart page, also given to search engines as FAQ markup. */

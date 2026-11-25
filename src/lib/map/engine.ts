@@ -1,7 +1,7 @@
 import type { ExpressionSpecification, Map as MLMap, StyleSpecification } from 'maplibre-gl';
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
 import type { LineKind, MapLine, MapPlanet } from '$lib/astro/lines';
-import { lineKey, type LineKey } from './places';
+import { lineId, lineKey, type LineId } from './places';
 import { GROUPS, T } from './timeline';
 
 /**
@@ -30,7 +30,7 @@ export interface ThemeCountry {
 	born: number;
 }
 export interface ThemeShow {
-	keys: LineKey[];
+	keys: LineId[];
 	stars: ThemeStar[];
 	countries: ThemeCountry[];
 	/** The world view's centre longitude. */
@@ -45,9 +45,9 @@ export interface PickShow {
 	lat: number;
 	lon: number;
 	/** The lines drawn for it. */
-	lit: LineKey[];
+	lit: LineId[];
 	/** Each line's distance from it in km, as the panel says it: a dotted line shows it from 20 to 700 km. */
-	dist?: Partial<Record<LineKey, number>>;
+	dist?: Partial<Record<LineId, number>>;
 	/** Its outline as [lon, lat], closed; null draws a small circle. */
 	outline: [number, number][] | null;
 }
@@ -66,7 +66,7 @@ export interface EngineOptions {
 	projection?: Projection;
 }
 export interface Engine {
-	setLines(lines: MapLine[]): void;
+	setLines(lines: MapLine[], second?: MapLine[]): void;
 	show(t: ThemeShow): void;
 	pick(p: PickShow): void;
 	unpick(lon: number): void;
@@ -74,6 +74,8 @@ export interface Engine {
 	clear(): void;
 	setProjection(p: Projection): void;
 	readonly projection: Projection;
+	/** The map as on screen (the world, the lines, the stars and labels), for a picture. */
+	snapshot(): Promise<HTMLCanvasElement>;
 	destroy(): void;
 }
 
@@ -177,7 +179,9 @@ function baseStyle(c: Palette, data: string, projection: Projection, locale: str
 }
 
 interface Line {
-	key: LineKey;
+	key: LineId;
+	/** The second person's line (on a map for two): drawn as a double line, labelled ². */
+	second: boolean;
 	planet: MapPlanet;
 	kind: LineKind;
 	paths: LonLat[][];
@@ -276,12 +280,14 @@ export async function createEngine(box: HTMLElement, opts: EngineOptions): Promi
 	};
 
 	let t0 = performance.now(), clock = 0, last = 0, raf = 0, dead = false;
-	const all = new Map<LineKey, Line>();
+	const all = new Map<LineId, Line>();
+	/** Two people's lines on the map: the labels say whose (¹ ²). */
+	let pair = false;
 	let stars: Star[] = [], countries: Country[] = [], sparks: Spark[] = [], placed: Label[] = [];
 	let picked: PickShow | null = null;
 	let outline: { ring: LonLat[]; centre: LonLat; name: string; start: number } | null = null;
 	/** From the picked place to the nearest point of each of its lines. */
-	let connectors: { key: LineKey; q: LonLat }[] = [];
+	let connectors: { key: LineId; q: LonLat }[] = [];
 	let nextSpark = 3, nextGlint = 4, labelsAt = Infinity, labelled = false, relabel = false, ready = false, flight = 0;
 	let placedAt = 0, placedSig = '';
 	const now = () => performance.now() - t0;
@@ -360,7 +366,9 @@ export async function createEngine(box: HTMLElement, opts: EngineOptions): Promi
 			if (map.getSource(src)) continue;
 			map.addSource(src, { type: 'geojson', lineMetrics: true, data: { type: 'Feature', properties: {}, geometry: { type: 'MultiLineString', coordinates: L.paths } } });
 			map.addLayer({ id: `ag-${L.key}`, type: 'line', source: src, layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': L.color, 'line-width': 6, 'line-blur': 5, 'line-opacity': 0 } });
-			map.addLayer({ id: `ln-${L.key}`, type: 'line', source: src, layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-width': 2, 'line-opacity': 0, 'line-gradient': trace(CLEAR, 1) } });
+			// The second person's line: two thin lines side by side.
+			const width = L.second ? { 'line-width': 1.25, 'line-gap-width': 2.5 } : { 'line-width': 2 };
+			map.addLayer({ id: `ln-${L.key}`, type: 'line', source: src, layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { ...width, 'line-opacity': 0, 'line-gradient': trace(CLEAR, 1) } });
 			L.drawn = -1;
 		}
 		if (!map.getSource('outline')) {
@@ -414,7 +422,8 @@ export async function createEngine(box: HTMLElement, opts: EngineOptions): Promi
 	});
 	themeWatch.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
-	function setLines(lines: MapLine[]) {
+	/** A birth's lines, and a second person's for a map for two. */
+	function setLines(lines: MapLine[], second: MapLine[] = []) {
 		if (ready) {
 			for (const L of all.values()) {
 				map.removeLayer(`ln-${L.key}`);
@@ -423,10 +432,14 @@ export async function createEngine(box: HTMLElement, opts: EngineOptions): Promi
 			}
 		}
 		all.clear();
-		for (const l of lines) {
-			const paths = linePaths(l);
-			const main = paths.reduce((a, b) => (b.length > a.length ? b : a));
-			all.set(lineKey(l), { key: lineKey(l), planet: l.planet, kind: l.kind, paths, main, d: measure(main), color: '', inTheme: false, win: { start: Infinity, dur: T.LINE_DUR }, v: 0, retrace: null, drawn: -1 });
+		pair = second.length > 0;
+		for (const [who, list] of [[0, lines], [1, second]] as const) {
+			for (const l of list) {
+				const paths = linePaths(l);
+				const main = paths.reduce((a, b) => (b.length > a.length ? b : a));
+				const key = lineId(lineKey(l), who);
+				all.set(key, { key, second: who === 1, planet: l.planet, kind: l.kind, paths, main, d: measure(main), color: '', inTheme: false, win: { start: Infinity, dur: T.LINE_DUR }, v: 0, retrace: null, drawn: -1 });
+			}
 		}
 		readColors();
 		if (ready) addLayers();
@@ -452,7 +465,7 @@ export async function createEngine(box: HTMLElement, opts: EngineOptions): Promi
 
 	function show(t: ThemeShow) {
 		reset();
-		const starts = new Map<LineKey, number>();
+		const starts = new Map<LineId, number>();
 		const straight = t.keys.filter((k) => /-(mc|ic)$/.test(k)), curved = t.keys.filter((k) => !/-(mc|ic)$/.test(k));
 		straight.forEach((k, i) => starts.set(k, T.LINE_START + i * GROUPS.STAGGER));
 		curved.forEach((k, i) => starts.set(k, T.LINE_START + (straight.length ? GROUPS.CURVES_AFTER : 0) + i * GROUPS.STAGGER));
@@ -639,7 +652,7 @@ export async function createEngine(box: HTMLElement, opts: EngineOptions): Promi
 			return;
 		}
 		const shown = [...all.values()].filter((L) => (picked ? picked.lit.includes(L.key) : L.inTheme));
-		const segs = new Map<LineKey, [[number, number], [number, number]][]>();
+		const segs = new Map<LineId, [[number, number], [number, number]][]>();
 		for (const L of shown) {
 			const list: [[number, number], [number, number]][] = [];
 			for (const path of L.paths) {
@@ -729,7 +742,7 @@ export async function createEngine(box: HTMLElement, opts: EngineOptions): Promi
 			ctx.font = `600 17px ${colors.sans}`;
 			const gw = ctx.measureText(opts.glyph(L.planet)).width;
 			ctx.font = `600 12px ${colors.sans}`;
-			const hw = (gw + ctx.measureText(` ${opts.short(L.kind)}`).width) / 2 + 3, hh = 10;
+			const hw = (gw + ctx.measureText(` ${opts.short(L.kind)}${pair ? '²' : ''}`).width) / 2 + 3, hh = 10;
 			const want = L.kind === 'mc' ? 0.22 : L.kind === 'ic' ? 0.82 : 0.45;
 			const cands: { q: [number, number]; t: [number, number]; n: [number, number] }[] = [];
 			for (const [a, b] of lineSegs) {
@@ -1047,7 +1060,7 @@ export async function createEngine(box: HTMLElement, opts: EngineOptions): Promi
 			ctx.lineWidth = 3;
 			ctx.strokeStyle = colors.sea;
 			ctx.lineJoin = 'round';
-			const g = opts.glyph(b.L.planet), s = ` ${opts.short(b.L.kind)}`;
+			const g = opts.glyph(b.L.planet), s = ` ${opts.short(b.L.kind)}${pair ? (b.L.second ? '²' : '¹') : ''}`;
 			ctx.font = `600 17px ${colors.sans}`;
 			const gw = ctx.measureText(g).width;
 			ctx.font = `600 12px ${colors.sans}`;
@@ -1075,6 +1088,24 @@ export async function createEngine(box: HTMLElement, opts: EngineOptions): Promi
 		setProjection,
 		get projection() {
 			return proj;
+		},
+		async snapshot() {
+			// MapLibre's canvas keeps its pixels only for the frame being drawn: read it in that frame.
+			const gl = map.getCanvas();
+			const url = await new Promise<string>((resolve) => {
+				map.once('render', () => resolve(gl.toDataURL('image/png')));
+				map.triggerRepaint();
+			});
+			const img = new Image();
+			img.src = url;
+			await img.decode();
+			const out = document.createElement('canvas');
+			out.width = gl.width;
+			out.height = gl.height;
+			const c = out.getContext('2d')!;
+			c.drawImage(img, 0, 0);
+			c.drawImage(canvas, 0, 0, out.width, out.height);
+			return out;
 		},
 		destroy() {
 			dead = true;
