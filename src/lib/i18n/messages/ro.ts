@@ -565,8 +565,8 @@ const ro: Messages = {
 			back: 'Toate locurile',
 			why: (city: string) => `De ce ${city}`,
 			/** „Venus la zenit, la 60 km est de Moscova”. */
-			near: (line: string, km: string, side: 'east' | 'west', city: string) => `${line}, la ${km} km ${side === 'east' ? 'est' : 'vest'} de ${city}`,
-			through: (line: string, city: string) => `${line}, chiar prin ${city}`,
+			near: (line: string, km: string, side: 'east' | 'west') => `${line}, la ${km} km spre ${side === 'east' ? 'est' : 'vest'}`,
+			through: (line: string) => `${line}, chiar prin oraș`,
 			also: (list: string) => `Tot în apropiere: ${list}.`
 		},
 		city: {

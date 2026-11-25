@@ -568,8 +568,8 @@ const ru: Messages = {
 			back: 'Все места',
 			why: (city: string) => `Почему ${city}`,
 			/** The city first, in the nominative: «Москва: Венера в зените, 60 км к востоку» (no case to decline it into). */
-			near: (line: string, km: string, side: 'east' | 'west', city: string) => `${city}: ${line}, ${km} км к ${side === 'east' ? 'востоку' : 'западу'}`,
-			through: (line: string, city: string) => `${city}: ${line}, прямо через город`,
+			near: (line: string, km: string, side: 'east' | 'west') => `${line}, ${km} км к ${side === 'east' ? 'востоку' : 'западу'}`,
+			through: (line: string) => `${line}, прямо через город`,
 			also: (list: string) => `Также рядом: ${list}.`
 		},
 		city: {

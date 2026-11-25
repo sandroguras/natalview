@@ -566,8 +566,8 @@ const es: Messages = {
 			back: 'Todos los lugares',
 			why: (city: string) => `Por qué ${city}`,
 			/** "Venus en el cenit, a 60 km al este de Moscú". */
-			near: (line: string, km: string, side: 'east' | 'west', city: string) => `${line}, a ${km} km al ${side === 'east' ? 'este' : 'oeste'} de ${city}`,
-			through: (line: string, city: string) => `${line}, que pasa por ${city}`,
+			near: (line: string, km: string, side: 'east' | 'west') => `${line}, a ${km} km al ${side === 'east' ? 'este' : 'oeste'}`,
+			through: (line: string) => `${line}, que pasa por la ciudad`,
 			also: (list: string) => `También cerca: ${list}.`
 		},
 		city: {

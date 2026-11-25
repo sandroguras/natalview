@@ -3,7 +3,7 @@
 	import { track } from '$lib/analytics';
 	import { BODY_GLYPHS } from '$lib/astro/glyphs';
 	import { initEphemeris } from '$lib/astro/ephemeris';
-	import { buildLines, skyAt, type LineKind, type MapLine, type MapPlanet } from '$lib/astro/lines';
+	import { buildLines, lineDistance, skyAt, type LineKind, type MapLine, type MapPlanet } from '$lib/astro/lines';
 	import { DEFAULT_SETTINGS, type Zodiac } from '$lib/astro/types';
 	import BirthForm from '$lib/form/BirthForm.svelte';
 	import { castForm } from '$lib/form/castForm';
@@ -59,9 +59,13 @@
 	let theme = $state<ThemeKey>('overall');
 	interface Row {
 		country: RankedCountry;
+		/** When its row lands, ms into the build. */
 		at: number;
-		cities: { city: RankedCity; at: number }[];
+		/** `at`: when the city's row lands if the country is open, else a stagger for when it opens; `star`: its star. */
+		cities: { city: RankedCity; at: number; star: number }[];
 	}
+	/** The countries whose cities are shown (the best one at first). */
+	let open = $state<Set<string>>(new Set());
 	let rows = $state.raw<Row[]>([]);
 	/** Counts the builds, so the table's rows land again with each one. */
 	let build = $state(0);
@@ -132,6 +136,7 @@
 				onPick: (code, id) => pickCity(code, id),
 				glyph: (p: MapPlanet) => BODY_GLYPHS[p].glyph,
 				short: (k: LineKind) => am.kindShort[k],
+				km: (n: number) => am.places.km(km(n)),
 				reduced,
 				locale: i18n.locale
 			});
@@ -210,19 +215,38 @@
 		picked = null;
 		const countries = result.ranking[theme].slice(0, listed());
 		const keys = themeLines(countries, countries.length);
-		const times = rowTimes(countries.reduce((n, c) => n + 1 + c.cities.length, 0), lineSchedule(keys).end);
+		open = new Set(countries.slice(0, 1).map((c) => c.code));
+		// The rows on screen land while the lines draw: every country, and the cities of the open one.
+		const times = rowTimes(countries.length + (countries[0]?.cities.length ?? 0), lineSchedule(keys).end);
 		let i = 0;
-		rows = countries.map((country) => ({ country, at: times[i++], cities: country.cities.map((city) => ({ city, at: times[i++] })) }));
+		rows = countries.map((country) => {
+			const at = times[i++];
+			const shown = open.has(country.code);
+			return {
+				country, at,
+				cities: country.cities.map((city, j) => {
+					const t = shown ? times[i++] : j * 45;
+					return { city, at: t, star: shown ? t : at + j * 60 };
+				})
+			};
+		});
 		if (animate) build++;
 		const best = countries[0]?.score || 1;
 		engine?.show({
 			keys,
-			stars: rows.flatMap((r) => r.cities.map(({ city, at }) => ({ id: city.id, name: city.name, code: r.country.code, lat: city.lat, lon: city.lon, score: city.score, born: at }))),
+			stars: rows.flatMap((r) => r.cities.map(({ city, star }) => ({ id: city.id, name: city.name, code: r.country.code, lat: city.lat, lon: city.lon, score: city.score, born: star }))),
 			countries: rows.map((r) => ({ code: r.country.code, strength: Math.min(1, r.country.score / best), born: r.at })),
 			lon: worldLon()
 		});
 	}
 	const worldLon = () => (rows[0]?.cities[0]?.city.lon ?? 10) - 10;
+
+	/** A country's row opens and closes its cities. */
+	function toggleCountry(code: string) {
+		const next = new Set(open);
+		if (!next.delete(code)) next.add(code);
+		open = next;
+	}
 
 	function setTheme(t: ThemeKey) {
 		if (t === theme && picked) return unpick();
@@ -238,13 +262,18 @@
 		const city = row && (row.cities.find((c) => c.city.id === id)?.city ?? row.cities[0]?.city);
 		if (!city) return;
 		clearCheck();
+		if (!open.has(code)) open = new Set([...open, code]);
 		picked = { kind: 'city', code, city };
 		track('map_pick', { theme });
 		const n = ++seq;
 		await reveal();
 		const outline = await loadOutline(city.id).catch(() => null);
 		if (n !== seq) return;
-		engine?.pick({ id: city.id, name: cityName(city), code, lat: city.lat, lon: city.lon, lit: whyLines(city).map((w) => w.key), outline });
+		const lines = whyLines(city);
+		engine?.pick({
+			id: city.id, name: cityName(city), code, lat: city.lat, lon: city.lon,
+			lit: lines.map((w) => w.key), dist: Object.fromEntries(lines.map((w) => [w.key, w.km])), outline
+		});
 	}
 
 	/** A place looked up in "Check a city": the lines near it, drawn on the map, and the chart's angles there. */
@@ -258,10 +287,18 @@
 		await reveal();
 		const outline = place.id === null ? null : await loadOutline(place.id).catch(() => null);
 		if (n !== seq) return;
-		// Its lines within reach; if none is that near, the nearest two, so the map shows where they run.
-		const close = near.filter((x) => x.km < WHY_KM);
-		const lit = (close.length ? close : near.slice(0, 2)).map((x) => lineKey(x.line));
-		engine?.pick({ id: city?.id ?? null, name: placeName(place), code: null, lat: place.lat, lon: place.lon, lit, outline });
+		// The lines the panel lists (the nearest four within 700 km), each with a dotted line and its distance; with none
+		// that near, the nearest two, so the map still shows where they run.
+		const drawn = near.length
+			? near.slice(0, 4).map((x) => ({ key: lineKey(x.line), km: x.km }))
+			: result.lines
+					.map((l) => ({ key: lineKey(l), km: Math.round(lineDistance(place, l).km / 10) * 10 }))
+					.sort((a, b) => a.km - b.km)
+					.slice(0, 2);
+		engine?.pick({
+			id: city?.id ?? null, name: placeName(place), code: null, lat: place.lat, lon: place.lon,
+			lit: drawn.map((d) => d.key), dist: Object.fromEntries(drawn.map((d) => [d.key, d.km])), outline
+		});
 	}
 	$effect(() => {
 		const place = checked;
@@ -353,7 +390,7 @@
 				{@const l = keyLine(w.key)}
 				<div class="r p-{l.planet}">
 					<span class="g" aria-hidden="true">{BODY_GLYPHS[l.planet].glyph}</span>
-					<b>{w.km < 15 ? am.places.through(lineName(l), cityName(p.city)) : am.places.near(lineName(l), km(w.km), w.side, cityName(p.city))}</b>
+					<b>{w.km < 15 ? am.places.through(lineName(l)) : am.places.near(lineName(l), km(w.km), w.side)}</b>
 					<span>{gist(w.key)}</span>
 				</div>
 			{/each}
@@ -406,12 +443,18 @@
 				{#key build}
 					<ul class="list" class:go={!reduced}>
 						{#each rows as row (row.country.code)}
+							{@const isOpen = open.has(row.country.code)}
 							<li>
-								<div class="crow tr" style:--d="{row.at}ms">
+								<button
+									type="button" class="crow tr" style:--d="{row.at}ms" aria-expanded={isOpen}
+									aria-controls="cities-{row.country.code}" onclick={() => toggleCountry(row.country.code)}
+								>
 									<span class="flag" style:--i="0" aria-hidden="true">{flag(row.country.code)}</span>
 									<span class="cn" style:--i="1">{country(row.country.code)}</span>
-								</div>
-								{#each row.cities as { city, at } (city.id)}
+									<span class="caret" style:--i="2" aria-hidden="true"><i></i></span>
+								</button>
+								<div class="cities" id="cities-{row.country.code}">
+								{#each isOpen ? row.cities : [] as { city, at } (city.id)}
 									{@const near = whyLines(city)}
 									<button
 										type="button" class="trow tr" class:on={picked?.kind === 'city' && picked.city.id === city.id}
@@ -428,6 +471,7 @@
 										<span class="km" style:--i="3">{near.length ? (near[0].km < 15 ? am.places.onLine : am.places.km(km(near[0].km))) : ''}</span>
 									</button>
 								{/each}
+								</div>
 								{#if phone && picked?.kind === 'city' && picked.code === row.country.code}
 									<!-- On a phone the reasons open right under the picked city's country. -->
 									{@render why(picked)}
@@ -529,7 +573,13 @@
 	.listwrap { flex: 1 1 0; min-height: 7.5rem; overflow: auto; margin: 0 -0.375rem; padding: 0 0.375rem; scrollbar-width: thin; }
 	.list { --k: 0.6; list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
 	.list li { margin: 0 0 0.375rem; }
-	.crow { display: grid; grid-template-columns: 1.625rem 1fr; align-items: center; gap: 0.5rem; padding: 0.375rem 0.5rem 0.1875rem; }
+	/* A country: a row that opens and closes its cities, a caret at the end. */
+	.crow { width: 100%; display: grid; grid-template-columns: 1.625rem 1fr auto; align-items: center; gap: 0.5rem; min-height: 2.5rem; padding: 0.375rem 0.5rem; border: 0; border-radius: 0.375rem; background: none; color: var(--ink); text-align: left; }
+	.crow:hover { background: color-mix(in srgb, var(--metal) 7%, transparent); transform: none; }
+	/* The arrow is the caret's child: the row's landing animation sets the caret's own transform. */
+	.crow .caret { display: grid; place-items: center; width: 1rem; height: 1rem; margin-right: 0.125rem; }
+	.crow .caret i { width: 0.4375rem; height: 0.4375rem; border-right: 1.5px solid var(--dim); border-bottom: 1.5px solid var(--dim); transform: translateY(-0.125rem) rotate(45deg); transition: transform 0.24s ease-in-out; }
+	.crow[aria-expanded='true'] .caret i { transform: translateY(0.125rem) rotate(225deg); }
 	.cn { font: 500 0.9375rem var(--sans); }
 	.flag { font-size: 1.25rem; line-height: 1; }
 	.trow { width: 100%; display: grid; grid-template-columns: 1.625rem minmax(0, 1fr) auto auto; align-items: center; gap: 0.5rem; min-height: 2.25rem; padding: 0.3125rem 0.5rem; border: 0; border-top: 1px solid color-mix(in srgb, var(--line) 55%, transparent); border-radius: 0; background: none; color: var(--ink); text-align: left; font: 400 0.84375rem var(--sans); }

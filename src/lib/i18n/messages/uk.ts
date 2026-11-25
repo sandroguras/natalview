@@ -582,8 +582,8 @@ const uk: Messages = {
 			back: 'Усі місця',
 			why: (city: string) => `Чому ${city}`,
 			/** The city first, in the nominative: «Київ: Венера в зеніті, 60 км на схід» (no case to decline it into). */
-			near: (line: string, km: string, side: 'east' | 'west', city: string) => `${city}: ${line}, ${km} км на ${side === 'east' ? 'схід' : 'захід'}`,
-			through: (line: string, city: string) => `${city}: ${line}, просто через місто`,
+			near: (line: string, km: string, side: 'east' | 'west') => `${line}, ${km} км на ${side === 'east' ? 'схід' : 'захід'}`,
+			through: (line: string) => `${line}, просто через місто`,
 			also: (list: string) => `Також поруч: ${list}.`
 		},
 		city: {

@@ -551,8 +551,8 @@ const ja: Messages = {
 			back: 'すべての場所',
 			why: (city: string) => `${city}が合う理由`,
 			/** "頭上の金星（モスクワの東60km）". */
-			near: (line: string, km: string, side: 'east' | 'west', city: string) => `${line}（${city}の${side === 'east' ? '東' : '西'}${km}km）`,
-			through: (line: string, city: string) => `${line}（${city}を通る）`,
+			near: (line: string, km: string, side: 'east' | 'west') => `${line}（${side === 'east' ? '東' : '西'}へ${km}km）`,
+			through: (line: string) => `${line}（街を通る）`,
 			also: (list: string) => `ほかに近くにあるライン：${list}。`
 		},
 		city: {

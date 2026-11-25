@@ -571,8 +571,8 @@ const it: Messages = {
 			back: 'Tutti i luoghi',
 			why: (city: string) => `Perché ${city}`,
 			/** "Venere allo zenit, 60 km a est di Mosca". */
-			near: (line: string, km: string, side: 'east' | 'west', city: string) => `${line}, ${km} km a ${side === 'east' ? 'est' : 'ovest'} di ${city}`,
-			through: (line: string, city: string) => `${line}, proprio su ${city}`,
+			near: (line: string, km: string, side: 'east' | 'west') => `${line}, ${km} km a ${side === 'east' ? 'est' : 'ovest'}`,
+			through: (line: string) => `${line}, proprio sulla città`,
 			also: (list: string) => `Anche nelle vicinanze: ${list}.`
 		},
 		city: {

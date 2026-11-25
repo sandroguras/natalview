@@ -564,8 +564,8 @@ const pl: Messages = {
 			back: 'Wszystkie miejsca',
 			why: (city: string) => `Dlaczego ${city}`,
 			/** The city first, in the nominative: „Kraków: Wenus w zenicie, 60 km na wschód” (no case to decline it into). */
-			near: (line: string, km: string, side: 'east' | 'west', city: string) => `${city}: ${line}, ${km} km na ${side === 'east' ? 'wschód' : 'zachód'}`,
-			through: (line: string, city: string) => `${city}: ${line}, prosto przez miasto`,
+			near: (line: string, km: string, side: 'east' | 'west') => `${line}, ${km} km na ${side === 'east' ? 'wschód' : 'zachód'}`,
+			through: (line: string) => `${line}, prosto przez miasto`,
 			also: (list: string) => `Także w pobliżu: ${list}.`
 		},
 		city: {

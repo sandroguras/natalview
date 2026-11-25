@@ -568,8 +568,8 @@ const de: Messages = {
 			back: 'Alle Orte',
 			why: (city: string) => `Warum ${city}`,
 			/** "Venus im Zenit, 60 km östlich von Moskau". */
-			near: (line: string, km: string, side: 'east' | 'west', city: string) => `${line}, ${km} km ${side === 'east' ? 'östlich' : 'westlich'} von ${city}`,
-			through: (line: string, city: string) => `${line}, mitten durch ${city}`,
+			near: (line: string, km: string, side: 'east' | 'west') => `${line}, ${km} km ${side === 'east' ? 'östlich' : 'westlich'}`,
+			through: (line: string) => `${line}, mitten durch die Stadt`,
 			also: (list: string) => `Auch in der Nähe: ${list}.`
 		},
 		city: {

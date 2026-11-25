@@ -46,6 +46,8 @@ export interface PickShow {
 	lon: number;
 	/** The lines drawn for it. */
 	lit: LineKey[];
+	/** Each line's distance from it in km, as the panel says it: a dotted line shows it from 20 to 700 km. */
+	dist?: Partial<Record<LineKey, number>>;
 	/** Its outline as [lon, lat], closed; null draws a small circle. */
 	outline: [number, number][] | null;
 }
@@ -54,6 +56,8 @@ export interface EngineOptions {
 	onPick: (code: string, id?: number) => void;
 	glyph: (planet: MapPlanet) => string;
 	short: (kind: LineKind) => string;
+	/** A distance as written in the page's language ("120 km"). */
+	km?: (km: number) => string;
 	reduced: boolean;
 	/** Where the basemap and its glyphs are served. */
 	data?: string;
@@ -276,6 +280,8 @@ export async function createEngine(box: HTMLElement, opts: EngineOptions): Promi
 	let stars: Star[] = [], countries: Country[] = [], sparks: Spark[] = [], placed: Label[] = [];
 	let picked: PickShow | null = null;
 	let outline: { ring: LonLat[]; centre: LonLat; name: string; start: number } | null = null;
+	/** From the picked place to the nearest point of each of its lines. */
+	let connectors: { key: LineKey; q: LonLat }[] = [];
 	let nextSpark = 3, nextGlint = 4, labelsAt = Infinity, labelled = false, relabel = false, ready = false, flight = 0;
 	let placedAt = 0, placedSig = '';
 	const now = () => performance.now() - t0;
@@ -518,16 +524,19 @@ export async function createEngine(box: HTMLElement, opts: EngineOptions): Promi
 					q = [p.lon + dl, pt[1]];
 				}
 			}
-			return q ? [{ q, d: bd }] : [];
+			return q ? [{ key, q, d: bd }] : [];
 		}).sort((a, b) => a.d - b.d);
-		for (const { q } of near) {
+		// Lines further than 700 km are drawn but not fitted (their dotted line isn't shown either).
+		for (const { key, q } of near) {
+			if ((p.dist?.[key] ?? 0) > 700) continue;
 			const b = [Math.min(bounds[0], q[0]), Math.min(bounds[1], q[1]), Math.max(bounds[2], q[0]), Math.max(bounds[3], q[1])];
 			const next = fit(b);
-			if (!next || next.zoom === undefined || next.zoom < zCity - 4) break;
+			if (!next || next.zoom === undefined || next.zoom < zCity - 7) break;
 			bounds.splice(0, 4, ...b);
 			cam = next;
 		}
 		picked = p;
+		connectors = near.map(({ key, q }) => ({ key, q }));
 		outline = { ring, centre, name: p.name, start: Infinity };
 		for (const L of all.values()) L.retrace = null;
 		if (ready) {
@@ -921,6 +930,48 @@ export async function createEngine(box: HTMLElement, opts: EngineOptions): Promi
 			const flare = Math.sin(Math.PI * (p < 1 ? p : g2 > 0 && g2 < 1 ? g2 : 0));
 			const tw = reduced ? 1 : 0.82 + 0.18 * Math.sin(clock * 1.3 + st.tw);
 			drawStar(q, st.sz, p, flare, Math.min(1, p * 4) * (p < 1 ? 1 : tw) * st.v, isPicked ? 1.5 : 1);
+		}
+		// Dotted lines from the picked place to each of its lines, with the distance, once the outline is drawn: not
+		// for a line that runs through the place (under 20 km) nor one too far to matter (over 700 km) or off screen.
+		if (picked && outline && outline.start < Infinity) {
+			const a = t === Infinity ? 1 : easeInOutSine(clamp01((t - outline.start - T.OUTLINE_DUR * 0.4) / 600));
+			const s0 = screen(picked.lon, picked.lat);
+			if (a > 0 && s0) {
+				for (const { key, q } of connectors) {
+					const L = all.get(key), km = picked.dist?.[key];
+					const s1 = screen(q[0], q[1]);
+					if (!L || km === undefined || km < 20 || km > 700 || !s1) continue;
+					if (s1[0] < 4 || s1[1] < 4 || s1[0] > W - 4 || s1[1] > H - 4) continue;
+					const len = Math.hypot(s1[0] - s0[0], s1[1] - s0[1]);
+					if (len < 24) continue;
+					ctx.globalAlpha = a * 0.9;
+					ctx.strokeStyle = L.color;
+					ctx.lineWidth = 1.5;
+					ctx.setLineDash([1.5, 5]);
+					ctx.lineCap = 'round';
+					ctx.beginPath();
+					ctx.moveTo(s0[0], s0[1]);
+					ctx.lineTo(s1[0], s1[1]);
+					ctx.stroke();
+					ctx.setLineDash([]);
+					// The distance beside the dots, at their middle; on a short one just past the line, clear of the city's name.
+					const label = opts.km ? opts.km(km) : `${km} km`;
+					ctx.font = `600 11.5px ${colors.sans}`;
+					const u = [(s1[0] - s0[0]) / len, (s1[1] - s0[1]) / len], n = [-u[1], u[0]];
+					const half = ctx.measureText(label).width / 2 + 6;
+					const [mx, my] = len < 110
+						? [s1[0] + u[0] * (half + 4), s1[1] + u[1] * (half + 4)]
+						: [(s0[0] + s1[0]) / 2 + n[0] * 10, (s0[1] + s1[1]) / 2 + n[1] * 10];
+					ctx.textAlign = 'center';
+					ctx.textBaseline = 'middle';
+					ctx.lineWidth = 3;
+					ctx.strokeStyle = colors.sea;
+					ctx.lineJoin = 'round';
+					ctx.strokeText(label, mx, my);
+					ctx.fillStyle = L.color;
+					ctx.fillText(label, mx, my);
+				}
+			}
 		}
 		// A place that was looked up (not a ranked city) gets a star of its own.
 		if (picked && picked.id === null && outline && outline.start < Infinity) {

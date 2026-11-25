@@ -39,16 +39,6 @@ const count = (n: number, one: string, many: string) => `${n} ${n < 2 ? one : ma
 /** The first of the month is written « 1er » in French ("1 novembre" from Intl becomes "1er novembre"). */
 const first = (date: string) => date.replace(/^1(?=\s)/, '1er');
 
-/** "de" before a city name, elided or joined with an article: « de Moscou », « d’Oslo », « du Caire ». */
-const deCity = (city: string) =>
-	/^Le /.test(city)
-		? `du ${city.slice(3)}`
-		: /^Les /.test(city)
-			? `des ${city.slice(4)}`
-			: /^[AEIOUÀÂÉÈÊËÎÏÔÛÜŒaeiouàâéèêëîïôûüœ]/.test(city)
-				? `d’${city}`
-				: `de ${city}`;
-
 // French typography: no-break space ( ) before a colon and inside « », narrow no-break space ( ) before ? ! ;
 const fr: Messages = {
 	head: {
@@ -595,9 +585,8 @@ const fr: Messages = {
 			km: (km: string) => `${km} km`,
 			back: 'Tous les lieux',
 			why: (city: string) => `Pourquoi ${city}`,
-			/** "Vénus au zénith, à 60 km à l’est de Moscou", « d’Oslo », « du Caire » (see deCity). */
-			near: (line: string, km: string, side: 'east' | 'west', city: string) => `${line}, à ${km} km à l’${side === 'east' ? 'est' : 'ouest'} ${deCity(city)}`,
-			through: (line: string, city: string) => `${line}, en plein sur ${city}`,
+			near: (line: string, km: string, side: 'east' | 'west') => `${line}, à ${km} km à l’${side === 'east' ? 'est' : 'ouest'}`,
+			through: (line: string) => `${line}, en plein sur la ville`,
 			also: (list: string) => `Également à proximité : ${list}.`
 		},
 		city: {

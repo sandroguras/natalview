@@ -551,8 +551,8 @@ const zh: Messages = {
 			back: '所有地方',
 			why: (city: string) => `为什么是${city}`,
 			/** "金星天顶线，在莫斯科以东 60 公里". */
-			near: (line: string, km: string, side: 'east' | 'west', city: string) => `${line}，在${city}以${side === 'east' ? '东' : '西'} ${km} 公里`,
-			through: (line: string, city: string) => `${line}，穿过${city}`,
+			near: (line: string, km: string, side: 'east' | 'west') => `${line}，以${side === 'east' ? '东' : '西'} ${km} 公里`,
+			through: (line: string) => `${line}，穿城而过`,
 			also: (list: string) => `附近还有：${list}。`
 		},
 		city: {

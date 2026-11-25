@@ -554,8 +554,8 @@ const tr: Messages = {
 			back: 'Tüm yerler',
 			why: (city: string) => `Neden ${city}`,
 			/** The city first, with no suffix to add: "Moskova: Tepedeki Venüs, 60 km doğuda". */
-			near: (line: string, km: string, side: 'east' | 'west', city: string) => `${city}: ${line}, ${km} km ${side === 'east' ? 'doğuda' : 'batıda'}`,
-			through: (line: string, city: string) => `${city}: ${line}, şehrin tam içinden geçiyor`,
+			near: (line: string, km: string, side: 'east' | 'west') => `${line}, ${km} km ${side === 'east' ? 'doğuda' : 'batıda'}`,
+			through: (line: string) => `${line}, şehrin tam içinden geçiyor`,
 			also: (list: string) => `Ayrıca yakınında: ${list}.`
 		},
 		city: {

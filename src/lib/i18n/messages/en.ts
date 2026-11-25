@@ -623,10 +623,10 @@ const en = {
 			back: 'All places',
 			/** Over a city's reasons. */
 			why: (city: string) => `Why ${city}`,
-			/** One reason: "Venus overhead, 60 km east of Moscow". */
-			near: (line: string, km: string, side: 'east' | 'west', city: string) => `${line}, ${km} km ${side} of ${city}`,
-			/** A line right through the city: "Jupiter overhead, through Orël". */
-			through: (line: string, city: string) => `${line}, through ${city}`,
+			/** One reason, under "Why Moscow": "Venus overhead, 60 km east". */
+			near: (line: string, km: string, side: 'east' | 'west') => `${line}, ${km} km ${side}`,
+			/** A line right through the city. */
+			through: (line: string) => `${line}, right through the city`,
 			/** Hard lines near the city too, with what they bring. */
 			also: (list: string) => `Also near: ${list}.`
 		},

@@ -568,8 +568,8 @@ const pt: Messages = {
 			back: 'Todos os lugares',
 			why: (city: string) => `Por que ${city}`,
 			/** "Vênus no alto do céu, a 60 km a leste de Moscou". */
-			near: (line: string, km: string, side: 'east' | 'west', city: string) => `${line}, a ${km} km a ${side === 'east' ? 'leste' : 'oeste'} de ${city}`,
-			through: (line: string, city: string) => `${line}, passando por ${city}`,
+			near: (line: string, km: string, side: 'east' | 'west') => `${line}, a ${km} km a ${side === 'east' ? 'leste' : 'oeste'}`,
+			through: (line: string) => `${line}, passando pela cidade`,
 			also: (list: string) => `Também por perto: ${list}.`
 		},
 		city: {
