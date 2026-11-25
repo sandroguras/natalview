@@ -1,7 +1,7 @@
 import type { LineKind, MapPlanet } from '$lib/astro/lines';
 import type { Locale } from '$lib/i18n/locales';
 
-/** What each line means, `<planet>-<kind>` → two or three sentences; one file per language in $lib/content/astro. */
+/** What each line brings, `<planet>-<kind>` → a short phrase (under a city's reason); one file per language in $lib/content/astro. */
 export type LineTexts = Record<string, string>;
 
 const files = import.meta.glob<{ default: LineTexts }>('../content/astro/*.json');

@@ -24,16 +24,18 @@ const en = {
 		pairLede: 'You and someone you care about: see where your charts meet.'
 	},
 	home: {
-		/** The three pills over the home form; the label names the list for screen readers. */
-		tabsLabel: 'Natal chart, compatibility or Vedic chart',
-		/** The visible pill texts: one short word each, so all three fit in one row on a phone. */
+		/** The four pills over the home form; the label names the list for screen readers. */
+		tabsLabel: 'Natal chart, compatibility, Vedic chart or astrocartography map',
+		/** The visible pill texts: one short word each, so all four fit in one row on a phone. */
 		single: 'Natal',
 		pair: 'Match',
 		vedic: 'Vedic',
+		map: 'Map',
 		/** Each pill's full name for screen readers. */
 		singleFull: 'Natal chart',
 		pairFull: 'Compatibility',
-		vedicFull: 'Vedic chart (Jyotish)'
+		vedicFull: 'Vedic chart (Jyotish)',
+		mapFull: 'Astrocartography map'
 	},
 	header: {
 		themeToggle: 'Switch between light and dark mode',
@@ -586,7 +588,7 @@ const en = {
 		/** The heading: the first line, then the highlighted phrase under it. */
 		titleBefore: 'Your planets,',
 		titleAccent: 'on the world map.',
-		lede: 'Where each planet was rising, setting, overhead or underfoot at the minute you were born, and what astrologers read in the places near those lines.',
+		lede: 'Where in the world your chart comes alive: for love, work, home and more, the countries and cities near your planets’ lines, from the minute you were born.',
 		/** Under the form: why the time matters here. */
 		timeNote: 'The map needs your birth time: every 4 minutes of error move the lines about 100 km.',
 		/** When the birth time is unknown. */
@@ -599,22 +601,36 @@ const en = {
 		kindShort: { asc: 'AS', dsc: 'DS', mc: 'MC', ic: 'IC' },
 		/** A line's name: "Venus rising". */
 		line: (planet: string, kind: string) => `${planet} ${kind}`,
+		/** What the places are ranked for: the pills over the map. */
+		themes: { overall: 'Best overall', love: 'Love', career: 'Career', home: 'Home & calm', luck: 'Luck & growth', creative: 'Creativity' },
+		themesLabel: 'What the places are for',
 		map: {
-			label: 'World map with your planetary lines',
+			label: 'World map with your planetary lines and the places that suit you',
 			zoomIn: 'Zoom in',
 			zoomOut: 'Zoom out',
-			reset: 'Whole world',
-			/** Over the planet chips: tap one to show only that planet, more to add them. */
-			filter: 'Planets on the map',
-			all: 'All',
-			hint: 'Tap a line to read what it means.',
-			close: 'Close'
+			/** The button that turns the flat map into a globe, and back. */
+			globe: 'Globe',
+			flat: 'Flat map'
+		},
+		places: {
+			title: 'Places that suit you',
+			sub: 'Countries ranked by their best city: the nearer your lines for this, the higher.',
+			/** A city right on a line (in the table's distance column). */
+			onLine: 'on a line',
+			/** Back from one city to all places. */
+			back: 'All places',
+			/** Over a city's reasons. */
+			why: (city: string) => `Why ${city}`,
+			/** One reason: "Venus overhead, 60 km east of Moscow". */
+			near: (line: string, km: string, side: 'east' | 'west', city: string) => `${line}, ${km} km ${side} of ${city}`,
+			/** A line right through the city: "Jupiter overhead, through Orël". */
+			through: (line: string, city: string) => `${line}, through ${city}`,
+			/** Hard lines near the city too, with what they bring. */
+			also: (list: string) => `Also near: ${list}.`
 		},
 		city: {
 			label: 'Check a city',
 			placeholder: 'City, e.g. Lisbon or Tokyo',
-			/** The birth place, checked first. */
-			birth: 'Where you were born',
 			near: 'Lines near here',
 			none: 'No lines within 700 km of here.',
 			/** One line near the city: "180 km west". */
@@ -627,7 +643,6 @@ const en = {
 		/** The map's link, copied to share it (the birth goes after the "#", never to the server). */
 		copyLink: 'Copy link to this map',
 		copied: 'Link copied',
-		listTitle: 'All your lines',
 		reflect: 'For self-reflection: the lines describe tendencies astrologers see in places, not advice to move or travel.'
 	},
 	/** "Questions people ask" at the bottom of each chart page, also given to search engines as FAQ markup. */

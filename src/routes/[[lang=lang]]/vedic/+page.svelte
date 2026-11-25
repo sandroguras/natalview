@@ -14,6 +14,8 @@
 	import type { BirthFormValue } from '$lib/form/types';
 	import { i18n } from '$lib/i18n/locale.svelte';
 	import { pagePath } from '$lib/i18n/locales';
+	import { mapFragment } from '$lib/map/mapLink';
+	import type { Pill } from '$lib/form/homeTabs';
 	import { resolveSharedPlace } from '$lib/places/sharedPlace';
 	import { ReadingSession, type AnyTopic } from '$lib/reading/session.svelte';
 	import { READING_TOPICS, type ReadingTopic } from '$lib/reading/types';
@@ -116,6 +118,8 @@
 	 * changes zodiac and houses), not the sidereal ones it casts with. The birth stays after the '#'.
 	 */
 	const westernHref = $derived(result ? `${pagePath(i18n.locale, 'home')}#${shareFragment({ ...result.share, settings: { ...form.settings } })}` : '');
+	/** The same birth on the map (only the birth travels). */
+	const mapHref = $derived(result ? `${pagePath(i18n.locale, 'astrocartography')}#${mapFragment(result.share)}` : '');
 
 	/** localStorage itself can throw when blocked, before readStyle and saveStyle get to catch anything. */
 	function styleStorage(): Storage | null {
@@ -434,9 +438,9 @@
 		window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
 	}
 
-	/** Natal or Match over a chart: the visitor's own chart is marked as theirs on the way (someone else's stays shared). */
-	function leaveResult(key: 'single' | 'pair' | 'vedic') {
-		if (!shared) markOwnLink(westernHref);
+	/** Natal, Match or Map over a chart: the visitor's own chart is marked as theirs on the way (someone else's stays shared). */
+	function leaveResult(key: Pill) {
+		if (!shared) markOwnLink(key === 'map' ? mapHref : westernHref);
 		if (key === 'pair') markPairNextLink(westernHref);
 	}
 
@@ -512,7 +516,7 @@
 		{#if result}
 			<!-- The switch stays over the chart: Natal is the same birth as a Western chart, Match that chart with a
 			     second person's form after it. -->
-			<HomeTabs page="vedic" hrefs={{ single: westernHref, pair: westernHref }} onleave={leaveResult} />
+			<HomeTabs page="vedic" hrefs={{ single: westernHref, pair: westernHref, map: mapHref }} onleave={leaveResult} />
 			<VedicPanel chart={result.chart} texts={vedicTexts} meta={result.meta} share={result.share} style={shownStyle} {shared} {nowJd} still={quiet} bind:topic onedit={edit} onnew={startOwn} onsettle={finish} />
 		{:else}
 			<HomeTabs page="vedic" onleave={leave} />

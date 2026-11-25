@@ -1,21 +1,25 @@
 <script lang="ts">
-	import { onMount, tick } from 'svelte';
+	import { onMount, tick, untrack } from 'svelte';
 	import { track } from '$lib/analytics';
 	import { BODY_GLYPHS } from '$lib/astro/glyphs';
 	import { initEphemeris } from '$lib/astro/ephemeris';
-	import { buildLines, MAP_PLANETS, skyAt, type GeoPoint, type MapLine, type MapPlanet } from '$lib/astro/lines';
+	import { buildLines, skyAt, type LineKind, type MapLine, type MapPlanet } from '$lib/astro/lines';
 	import { DEFAULT_SETTINGS, type Zodiac } from '$lib/astro/types';
 	import BirthForm from '$lib/form/BirthForm.svelte';
 	import { castForm } from '$lib/form/castForm';
 	import { saveDraft, takeDraft, takeOwnLink } from '$lib/form/draft';
+	import HomeTabs from '$lib/form/HomeTabs.svelte';
 	import PlaceSearch from '$lib/form/PlaceSearch.svelte';
 	import type { BirthFormValue, Place } from '$lib/form/types';
 	import { i18n } from '$lib/i18n/locale.svelte';
-	import { pagePath } from '$lib/i18n/locales';
+	import { LOCALE_INFO, pagePath } from '$lib/i18n/locales';
 	import { anglesAt, linesNear, type NearLine } from '$lib/map/cityCheck';
-	import { lineKey, loadLineTexts, type LineTexts } from '$lib/map/lineTexts';
+	import type { Engine, Projection } from '$lib/map/engine';
+	import { loadLineTexts, type LineTexts } from '$lib/map/lineTexts';
 	import { mapFragment, mapUrl, readMapHash } from '$lib/map/mapLink';
-	import WorldMap from '$lib/map/WorldMap.svelte';
+	import { lineKey, loadCities, loadOutline, rankPlaces, THEME_KEYS, themeLines, WHY_KM, type LineKey, type MapCity, type RankedCity, type RankedCountry, type Ranking, type ThemeKey } from '$lib/map/places';
+	import { lineSchedule, rowTimes } from '$lib/map/timeline';
+	import { countryName } from '$lib/places/countryName';
 	import { resolveSharedPlace } from '$lib/places/sharedPlace';
 	import { onScreen } from '$lib/share/current.svelte';
 	import type { ShareState } from '$lib/share/link';
@@ -36,8 +40,8 @@
 		lines: MapLine[];
 		jdUT: number;
 		zodiac: Zodiac;
-		birth: GeoPoint;
 		share: ShareState;
+		ranking: Ranking;
 	}
 	let result = $state.raw<MapResult | null>(null);
 	/** The form was cast with "time unknown": no map, and why. */
@@ -45,13 +49,42 @@
 	/** Someone else's map, opened from a link. */
 	let shared = $state(false);
 	let error = $state('');
-	let shown = $state<MapPlanet[]>([...MAP_PLANETS]);
-	let selected = $state<MapLine | null>(null);
-	/** The city being checked (the field's place). */
-	let city = $state<Place | null>(null);
-	let texts = $state<LineTexts | null>(null);
 	let copied = $state(false);
+	let texts = $state<LineTexts | null>(null);
 	let seq = 0;
+
+	// The places shown: a theme's countries, each with its cities, timed to land while the lines draw.
+	let theme = $state<ThemeKey>('overall');
+	interface Row {
+		country: RankedCountry;
+		at: number;
+		cities: { city: RankedCity; at: number }[];
+	}
+	let rows = $state.raw<Row[]>([]);
+	/** Counts the builds, so the table's rows land again with each one. */
+	let build = $state(0);
+	/** What the "why" panel is about: a city of the table (or the map), or a place looked up. */
+	type Picked =
+		| { kind: 'city'; code: string; city: RankedCity }
+		| { kind: 'place'; place: Place; near: NearLine[]; angles: { rising: number; mc: number } };
+	let picked = $state.raw<Picked | null>(null);
+	/** The "Check a city" field, and a count that empties it (a new field) when the map moves on to something else. */
+	let checked = $state<Place | null>(null);
+	let checkField = $state(0);
+	function clearCheck() {
+		if (!checked) return;
+		checked = null;
+		checkField++;
+	}
+
+	let mapBox = $state<HTMLElement>();
+	let engine: Engine | null = null;
+	let projection = $state<Projection>('mercator');
+	let phone = $state(false);
+	let reduced = $state(false);
+
+	let citiesLoad: Promise<MapCity[]> | null = null;
+	const cities = () => (citiesLoad ??= loadCities());
 
 	$effect(() => {
 		let live = true;
@@ -62,7 +95,12 @@
 	});
 
 	onMount(() => {
+		reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+		phone = isPhoneLayout();
+		const onResize = () => (phone = isPhoneLayout());
+		window.addEventListener('resize', onResize);
 		initEphemeris().catch(() => (error = msg.errors.engine));
+		void startMap();
 		if (readMapHash(location.hash)) void openShared();
 		else {
 			clearChartLink();
@@ -76,14 +114,39 @@
 		return () => {
 			seq++;
 			window.removeEventListener('hashchange', onHash);
+			window.removeEventListener('resize', onResize);
+			engine?.destroy();
+			engine = null;
 		};
 	});
+
+	/** The map itself loads beside the form (MapLibre and the first tiles), so it is there when the form is cast. */
+	async function startMap() {
+		if (!mapBox) return;
+		try {
+			const { createEngine } = await import('$lib/map/engine');
+			const e = await createEngine(mapBox, {
+				onPick: (code, id) => pickCity(code, id),
+				glyph: (p: MapPlanet) => BODY_GLYPHS[p].glyph,
+				short: (k: LineKind) => am.kindShort[k],
+				reduced
+			});
+			if (!mapBox) return e.destroy();
+			engine = e;
+			if (result) {
+				engine.setLines(result.lines);
+				showTheme(false);
+			}
+		} catch {
+			// No WebGL or no map file: the table still works.
+		}
+	}
 
 	/** The birth in the address: someone's map, shared. */
 	async function openShared() {
 		const link = readMapHash(location.hash);
 		if (!link) return;
-		// The visitor's own map, carried over a language switch: shown as theirs (with the birth place), not as shared.
+		// The visitor's own map, carried over from another page or a language switch: theirs, not shared.
 		const own = takeOwnLink();
 		const id = ++seq;
 		const place = await resolveSharedPlace(link.place, i18n.locale);
@@ -99,9 +162,11 @@
 
 	async function cast(fromLink = false) {
 		const id = ++seq;
+		let list: MapCity[];
 		try {
-			await initEphemeris();
+			[, list] = await Promise.all([initEphemeris(), cities()]);
 		} catch {
+			citiesLoad = null;
 			if (id === seq) error = msg.errors.engine;
 			return;
 		}
@@ -113,7 +178,7 @@
 			return;
 		}
 		error = '';
-		const { jdUT, lat, lon, timeKnown } = r.chart.input;
+		const { jdUT, timeKnown } = r.chart.input;
 		needTime = !timeKnown;
 		if (!timeKnown) {
 			result = null;
@@ -121,45 +186,118 @@
 		}
 		shared = fromLink;
 		if (!shared && location.hash) history.replaceState(history.state, '', location.pathname + location.search);
-		selected = null;
-		city = null;
-		shown = [...MAP_PLANETS];
-		result = { lines: buildLines(skyAt(jdUT)), jdUT, zodiac: form.settings.zodiac, birth: { lat, lon }, share: r.share };
+		const lines = buildLines(skyAt(jdUT));
+		result = { lines, jdUT, zodiac: form.settings.zodiac, share: r.share, ranking: rankPlaces(lines, list) };
+		theme = 'overall';
+		clearCheck();
 		track('cast', { mode: 'map' });
-		if (isPhoneLayout()) window.scrollTo({ top: 0, behavior: 'smooth' });
+		await tick();
+		engine?.setLines(lines);
+		showTheme();
+		if (phone) window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+	}
+
+	/** How many countries the table lists: fewer on a phone, where the page runs on under the map. */
+	const listed = () => (phone ? 6 : 8);
+
+	/** A theme on the map and in the table: the lines drawn by the laser, the rows landing as they draw. */
+	function showTheme(animate = true) {
+		if (!result) return;
+		picked = null;
+		const countries = result.ranking[theme].slice(0, listed());
+		const keys = themeLines(countries, countries.length);
+		const times = rowTimes(countries.reduce((n, c) => n + 1 + c.cities.length, 0), lineSchedule(keys).end);
+		let i = 0;
+		rows = countries.map((country) => ({ country, at: times[i++], cities: country.cities.map((city) => ({ city, at: times[i++] })) }));
+		if (animate) build++;
+		const best = countries[0]?.score || 1;
+		engine?.show({
+			keys,
+			stars: rows.flatMap((r) => r.cities.map(({ city, at }) => ({ id: city.id, name: city.name, code: r.country.code, lat: city.lat, lon: city.lon, score: city.score, born: at }))),
+			countries: rows.map((r) => ({ code: r.country.code, strength: Math.min(1, r.country.score / best), born: r.at })),
+			lon: worldLon()
+		});
+	}
+	const worldLon = () => (rows[0]?.cities[0]?.city.lon ?? 10) - 10;
+
+	function setTheme(t: ThemeKey) {
+		if (t === theme && picked) return unpick();
+		theme = t;
+		clearCheck();
+		showTheme();
+		track('map_theme', { theme: t });
+	}
+
+	/** A city of the table, or tapped on the map (its star, or its country for the country's best city). */
+	async function pickCity(code: string, id?: number) {
+		const row = rows.find((r) => r.country.code === code);
+		const city = row && (row.cities.find((c) => c.city.id === id)?.city ?? row.cities[0]?.city);
+		if (!city) return;
+		clearCheck();
+		picked = { kind: 'city', code, city };
+		track('map_pick', { theme });
+		const n = ++seq;
+		await reveal();
+		const outline = await loadOutline(city.id).catch(() => null);
+		if (n !== seq) return;
+		engine?.pick({ id: city.id, name: city.name, code, lat: city.lat, lon: city.lon, lit: whyLines(city).map((w) => w.key), outline });
+	}
+
+	/** A place looked up in "Check a city": the lines near it, drawn on the map, and the chart's angles there. */
+	async function pickPlace(place: Place) {
+		if (!result) return;
+		const near = linesNear(result.lines, place);
+		const city = rows.flatMap((r) => r.cities).find((c) => c.city.id === place.id)?.city;
+		picked = { kind: 'place', place, near, angles: anglesAt(result.jdUT, place, result.zodiac) };
+		track('map_city', {});
+		const n = ++seq;
+		await reveal();
+		const outline = place.id === null ? null : await loadOutline(place.id).catch(() => null);
+		if (n !== seq) return;
+		// Its lines within reach; if none is that near, the nearest two, so the map shows where they run.
+		const close = near.filter((x) => x.km < WHY_KM);
+		const lit = (close.length ? close : near.slice(0, 2)).map((x) => lineKey(x.line));
+		engine?.pick({ id: city?.id ?? null, name: shortName(place.label), code: null, lat: place.lat, lon: place.lon, lit, outline });
+	}
+	$effect(() => {
+		const place = checked;
+		if (place) untrack(() => void pickPlace(place));
+	});
+
+	function unpick() {
+		picked = null;
+		clearCheck();
+		seq++;
+		engine?.unpick(worldLon());
+	}
+
+	/** After a pick: on a phone the map comes into view; on a desktop the picked row stays in view over the panel. */
+	async function reveal() {
+		await tick();
+		if (phone) mapBox?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+		else requestAnimationFrame(() => document.querySelector('.trow.on')?.scrollIntoView({ block: 'nearest', behavior: reduced ? 'auto' : 'smooth' }));
+	}
+
+	function toggleProjection() {
+		projection = projection === 'mercator' ? 'globe' : 'mercator';
+		engine?.setProjection(projection);
+		track('map_globe', { on: projection === 'globe' ? 'yes' : 'no' });
 	}
 
 	function edit() {
 		result = null;
 		needTime = false;
-		selected = null;
+		picked = null;
+		rows = [];
+		engine?.clear();
 		if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
 	}
 
-	/** To the home chart, the typed birth carried over (the home page takes the draft). */
-	function toChart() {
+	/** To another page, the typed birth carried over (that page takes the draft). */
+	function leave() {
 		try {
 			saveDraft($state.snapshot(form), sessionStorage);
 		} catch {}
-	}
-
-	/** One planet's chip: from all planets, show only it; then add or take away planets; "All" brings all back. */
-	function toggle(p: MapPlanet) {
-		if (shown.length === MAP_PLANETS.length) shown = [p];
-		else if (shown.includes(p)) shown = shown.length === 1 ? [...MAP_PLANETS] : shown.filter((x) => x !== p);
-		else shown = MAP_PLANETS.filter((x) => x === p || shown.includes(x));
-		if (selected && !shown.includes(selected.planet)) selected = null;
-		track('map_filter', { planet: shown.length === MAP_PLANETS.length ? 'all' : p });
-	}
-
-	function showAll() {
-		shown = [...MAP_PLANETS];
-		track('map_filter', { planet: 'all' });
-	}
-
-	function pick(line: MapLine | null) {
-		selected = line;
-		if (line) track('map_line', { planet: line.planet, kind: line.kind });
 	}
 
 	async function copyLink() {
@@ -171,16 +309,20 @@
 		}
 	}
 
-	const lineName = (l: Pick<MapLine, 'planet' | 'kind'>) => am.line(msg.bodies[l.planet], am.kinds[l.kind]);
-	const kmText = (n: NearLine) => am.city.distance(n.km.toLocaleString(i18n.locale), n.side);
+	const intl = $derived(LOCALE_INFO[i18n.locale].intl);
+	const country = (code: string) => countryName(code, intl, code);
+	const flag = (code: string) => (/^[A-Z]{2}$/.test(code) ? String.fromCodePoint(...[...code].map((ch) => 0x1f1e6 + ch.charCodeAt(0) - 65)) : '');
+	const lineName = (l: { planet: MapPlanet; kind: LineKind }) => am.line(msg.bodies[l.planet], am.kinds[l.kind]);
+	const keyLine = (key: LineKey) => {
+		const [planet, kind] = key.split('-') as [MapPlanet, LineKind];
+		return { planet, kind };
+	};
+	const km = (n: number) => n.toLocaleString(i18n.locale);
+	const whyLines = (city: RankedCity) => city.why.filter((w) => w.km < WHY_KM);
+	/** A looked-up place's own name, without its region and country. */
+	const shortName = (label: string) => label.split(',')[0].trim();
+	const gist = (key: string) => texts?.[key] ?? '';
 
-	const birthNear = $derived(result ? linesNear(result.lines, result.birth) : []);
-	const cityPoint = $derived<GeoPoint | null>(city ? { lat: city.lat, lon: city.lon } : null);
-	const cityNear = $derived(result && cityPoint ? linesNear(result.lines, cityPoint) : []);
-	const cityAngles = $derived(result && cityPoint ? anglesAt(result.jdUT, cityPoint, result.zodiac) : null);
-	$effect(() => {
-		if (city) track('map_city', {});
-	});
 	// Tell the language switcher what to take along: the map on screen, or the form being filled in.
 	$effect(() => {
 		onScreen.mode = result ? 'chart' : 'form';
@@ -192,81 +334,116 @@
 	$effect(() => {
 		if (needTime) void tick().then(() => needEl?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }));
 	});
-	let lineCard = $state<HTMLElement>();
-	$effect(() => {
-		if (selected && isPhoneLayout()) void tick().then(() => lineCard?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }));
-	});
 </script>
 
-{#snippet near(list: NearLine[])}
-	{#if list.length}
-		<ul class="near">
-			{#each list as n (lineKey(n.line.planet, n.line.kind))}
-				<li>
-					<button type="button" class="p-{n.line.planet}" onclick={() => pick(n.line)}>
-						<span class="glyph" aria-hidden="true">{BODY_GLYPHS[n.line.planet].glyph}</span>
-						<span class="name">{lineName(n.line)}</span>
-						<span class="km">{kmText(n)}</span>
-						<span class="strength" class:strong={n.strong}>{n.strong ? am.city.strong : am.city.felt}</span>
-					</button>
-				</li>
+{#snippet why(p: Picked)}
+	<div class="why" aria-live="polite">
+		<button type="button" class="back" onclick={unpick}><span aria-hidden="true">←</span> {am.places.back}</button>
+		{#if p.kind === 'city'}
+			<h4><span class="flag" aria-hidden="true">{flag(p.code)}</span> {am.places.why(p.city.name)}<small>{country(p.code)}</small></h4>
+			{#each whyLines(p.city).slice(0, 3) as w (w.key)}
+				{@const l = keyLine(w.key)}
+				<div class="r p-{l.planet}">
+					<span class="g" aria-hidden="true">{BODY_GLYPHS[l.planet].glyph}</span>
+					<b>{w.km < 15 ? am.places.through(lineName(l), p.city.name) : am.places.near(lineName(l), km(w.km), w.side, p.city.name)}</b>
+					<span>{gist(w.key)}</span>
+				</div>
 			{/each}
-		</ul>
-	{:else}
-		<p class="none">{am.city.none}</p>
-	{/if}
+			{#if p.city.hard.length}
+				<p class="soft">{am.places.also(p.city.hard.map((h) => `${lineName(keyLine(h.key))} (${gist(h.key)})`).join('; '))}</p>
+			{/if}
+		{:else}
+			<h4>{shortName(p.place.label)}<small>{am.city.near}</small></h4>
+			{#each p.near.slice(0, 4) as n (lineKey(n.line))}
+				<div class="r p-{n.line.planet}">
+					<span class="g" aria-hidden="true">{BODY_GLYPHS[n.line.planet].glyph}</span>
+					<b>{lineName(n.line)} <em class="km">{am.city.distance(km(n.km), n.side)} · <i class:strong={n.strong}>{n.strong ? am.city.strong : am.city.felt}</i></em></b>
+					<span>{gist(lineKey(n.line))}</span>
+				</div>
+			{:else}
+				<p class="soft">{am.city.none}</p>
+			{/each}
+			<p class="soft">{am.city.angles(msg.signs[p.angles.rising], msg.signs[p.angles.mc])}</p>
+		{/if}
+	</div>
 {/snippet}
 
 <SiteHeader page="astrocartography" />
 
 <section class="hero" class:result={!!result}>
 	<div class="stage">
-		<div class="map-card">
+		{#if result}
+			<div class="themes" role="group" aria-label={am.themesLabel}>
+				{#each THEME_KEYS as t (t)}
+					<button type="button" class:on={t === theme} aria-pressed={t === theme} onclick={() => setTheme(t)}>{am.themes[t]}</button>
+				{/each}
+			</div>
+		{/if}
+		<div class="mapbox" bind:this={mapBox} role="region" aria-label={am.map.label}>
 			{#if result}
-				<div class="chips" role="group" aria-label={am.map.filter}>
-					<button type="button" class="chip all" aria-pressed={shown.length === MAP_PLANETS.length} onclick={showAll}>{am.map.all}</button>
-					{#each MAP_PLANETS as p (p)}
-						<button type="button" class="chip p-{p}" aria-pressed={shown.includes(p) && shown.length < MAP_PLANETS.length} aria-label={msg.bodies[p]} title={msg.bodies[p]} onclick={() => toggle(p)}>
-							<span aria-hidden="true">{BODY_GLYPHS[p].glyph}</span>
-						</button>
-					{/each}
-				</div>
-			{/if}
-			<WorldMap lines={result?.lines ?? []} {shown} {selected} marker={cityPoint} home={result?.birth ?? null} onpick={pick} />
-			{#if result}
-				{#if selected}
-					<div class="line-card p-{selected.planet}" bind:this={lineCard} aria-live="polite">
-						<h2><span aria-hidden="true">{BODY_GLYPHS[selected.planet].glyph}</span> {lineName(selected)}</h2>
-						<p>{texts?.[lineKey(selected.planet, selected.kind)] ?? ''}</p>
-						<button type="button" class="close" aria-label={am.map.close} onclick={() => (selected = null)}>×</button>
-					</div>
-				{:else}
-					<p class="hint">{am.map.hint}</p>
-				{/if}
+				<button type="button" class="proj" onclick={toggleProjection}>{projection === 'mercator' ? am.map.globe : am.map.flat}</button>
 			{/if}
 		</div>
 	</div>
 	<div class="panel">
 		{#if error}<p class="err">{error}</p>{/if}
 		{#if result}
-			<div class="check">
-				<PlaceSearch bind:place={city} idSuffix="-city" label={am.city.label} placeholder={am.city.placeholder} />
-				{#if city && cityAngles}
-					<h3>{am.city.near}</h3>
-					{@render near(cityNear)}
-					<p class="angles">{am.city.angles(msg.signs[cityAngles.rising], msg.signs[cityAngles.mc])}</p>
-				{/if}
+			<h3>{am.places.title}</h3>
+			<p class="sub">{am.places.sub}</p>
+			<div class="listwrap">
+				{#key build}
+					<ul class="list" class:go={!reduced}>
+						{#each rows as row (row.country.code)}
+							<li>
+								<div class="crow tr" style:--d="{row.at}ms">
+									<span class="flag" style:--i="0" aria-hidden="true">{flag(row.country.code)}</span>
+									<span class="cn" style:--i="1">{country(row.country.code)}</span>
+								</div>
+								{#each row.cities as { city, at } (city.id)}
+									{@const near = whyLines(city)}
+									<button
+										type="button" class="trow tr" class:on={picked?.kind === 'city' && picked.city.id === city.id}
+										style:--d="{at}ms" onclick={() => pickCity(row.country.code, city.id)}
+									>
+										<span style:--i="0"></span>
+										<span class="nm" style:--i="1">{city.name}</span>
+										<span class="gl" style:--i="2">
+											{#each near as w (w.key)}
+												{@const l = keyLine(w.key)}
+												<i class="p-{l.planet}" title={lineName(l)}>{BODY_GLYPHS[l.planet].glyph}</i>
+											{/each}
+										</span>
+										<span class="km" style:--i="3">{near.length ? (near[0].km < 15 ? am.places.onLine : `${km(near[0].km)} km`) : ''}</span>
+									</button>
+								{/each}
+								{#if phone && picked?.kind === 'city' && picked.code === row.country.code}
+									<!-- On a phone the reasons open right under the picked city's country. -->
+									{@render why(picked)}
+								{/if}
+							</li>
+						{/each}
+					</ul>
+				{/key}
 			</div>
-			{#if !shared}
-				<div class="birth">
-					<h3>{am.city.birth}</h3>
-					{@render near(birthNear)}
-				</div>
+			{#if picked && !phone}
+				<div class="whyslot">{@render why(picked)}</div>
+			{/if}
+			<div class="check">
+				{#key checkField}
+					<PlaceSearch bind:place={checked} idSuffix="-city" label={am.city.label} placeholder={am.city.placeholder} />
+				{/key}
+			</div>
+			{#if picked?.kind === 'place' && phone}
+				<!-- On a phone, a place looked up gets its reasons right under the field. -->
+				<div class="whyslot">{@render why(picked)}</div>
 			{/if}
 			<p class="reflect">{am.reflect}</p>
-			<button type="button" class="ghost" onclick={copyLink}>{copied ? am.copied : am.copyLink}</button>
-			<button type="button" class="edit" onclick={edit}>{msg.buttons.editDetails}</button>
+			<div class="foot">
+				<button type="button" class="ghost" onclick={copyLink}>{copied ? am.copied : am.copyLink}</button>
+				<button type="button" class="edit" onclick={edit}>{msg.buttons.editDetails}</button>
+			</div>
 		{:else}
+			<HomeTabs page="astrocartography" onleave={leave} />
 			<h1>{am.titleBefore}<br /><i>{am.titleAccent}</i></h1>
 			<p class="lede">{am.lede}</p>
 			<BirthForm bind:value={form} oncast={() => cast()} settingsMode="none" submitLabel={am.showMap} />
@@ -274,7 +451,7 @@
 				<!-- Under the button that was just pressed, where the eye is. -->
 				<div class="need" role="status" bind:this={needEl}>
 					<p>{am.needTime}</p>
-					<a href={pagePath(i18n.locale, 'home')} onclick={toChart} data-sveltekit-reload>{am.seeChart}</a>
+					<a href={pagePath(i18n.locale, 'home')} onclick={leave} data-sveltekit-reload>{am.seeChart}</a>
 				</div>
 			{:else}
 				<p class="note">{am.timeNote}</p>
@@ -283,109 +460,126 @@
 	</div>
 </section>
 
-{#if result}
-	<section class="lines">
-		<h2>{am.listTitle}</h2>
-		<div class="groups">
-			{#each MAP_PLANETS as p (p)}
-				<div class="group p-{p}">
-					<h3><span aria-hidden="true">{BODY_GLYPHS[p].glyph}</span> {msg.bodies[p]}</h3>
-					{#each ['asc', 'dsc', 'mc', 'ic'] as const as kind (kind)}
-						<details>
-							<summary>{lineName({ planet: p, kind })}</summary>
-							<p>{texts?.[lineKey(p, kind)] ?? ''}</p>
-						</details>
-					{/each}
-				</div>
-			{/each}
-		</div>
-	</section>
-{/if}
-
 <LearnSection label={msg.faq.title} intro={msg.faq.intro.astro} items={msg.faq.astro} />
 <Footer />
 
 <style>
-	.hero { flex: 1 0 auto; display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(20rem, 1fr); gap: clamp(1.75rem, 3vw, 3.5rem); align-items: center; width: 100%; max-width: 100rem; min-height: calc(100svh - 4rem); margin: 0 auto; padding: 0.5rem 1.75rem 1.125rem; }
-	/* With a map the page runs on: no full-window hero leaving a gap above the lines. */
-	.hero.result { align-items: start; min-height: 0; flex: none; }
-	.stage { min-width: 0; }
-	.map-card { display: flex; flex-direction: column; gap: 0.75rem; background: var(--bg); border-radius: 0.875rem; box-shadow: 0 0 2rem 0.75rem var(--bg); padding: 0.5rem; }
+	.hero { flex: 1 0 auto; display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(21rem, 1fr); gap: clamp(1.5rem, 2.5vw, 2.5rem); align-items: center; width: 100%; max-width: 100rem; min-height: calc(100svh - 4rem); margin: 0 auto; padding: 0.5rem 1.75rem 1.125rem; }
+	/* With a map: the map and the table fill the window, the table scrolling inside its panel. */
+	.hero.result { align-items: stretch; grid-template-rows: minmax(0, 1fr); height: calc(100svh - 4.5rem); min-height: 36rem; flex: none; }
+	.stage { min-width: 0; display: flex; flex-direction: column; gap: 0.875rem; }
+	.hero:not(.result) .stage { height: min(44rem, calc(100svh - 7rem)); }
 	/* Each planet's colour, as on the map. */
-	.hero, .lines {
+	.hero {
 		--p-sun: #f2c14e; --p-moon: #d9d9e6; --p-mercury: #9fd27f; --p-venus: #f392b4; --p-mars: #ff6b4a;
 		--p-jupiter: #e5a45a; --p-saturn: #bfae8e; --p-uranus: #4fd3db; --p-neptune: #7b97f7; --p-pluto: #c68cf2;
 	}
-	:global(:root[data-theme='light']) .hero, :global(:root[data-theme='light']) .lines {
+	:global(:root[data-theme='light']) .hero {
 		--p-sun: #875a00; --p-moon: #5d5d73; --p-mercury: #336b21; --p-venus: #b8345f; --p-mars: #c0341a;
 		--p-jupiter: #9c5815; --p-saturn: #6f6044; --p-uranus: #0c6a73; --p-neptune: #2b49b8; --p-pluto: #7737a8;
 	}
 	.p-sun { --c: var(--p-sun); } .p-moon { --c: var(--p-moon); } .p-mercury { --c: var(--p-mercury); } .p-venus { --c: var(--p-venus); }
 	.p-mars { --c: var(--p-mars); } .p-jupiter { --c: var(--p-jupiter); } .p-saturn { --c: var(--p-saturn); } .p-uranus { --c: var(--p-uranus); }
 	.p-neptune { --c: var(--p-neptune); } .p-pluto { --c: var(--p-pluto); }
-	.chips { display: flex; flex-wrap: wrap; gap: 0.375rem; }
-	.chip { flex: none; display: inline-grid; place-items: center; min-width: 2.25rem; height: 2.25rem; padding: 0 0.625rem; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--c, var(--ink)); font: 500 1.125rem/1 var(--sans); cursor: pointer; }
-	.chip.all { font-size: 0.8125rem; color: var(--dim); }
-	.chip[aria-pressed='true'] { border-color: var(--c, var(--metal)); background: color-mix(in srgb, var(--c, var(--metal)) 16%, transparent); color: var(--c, var(--ink)); }
-	.chip:hover { border-color: var(--c, var(--metal)); transform: none; }
-	.hint { margin: 0; color: var(--dim); font-size: 0.8125rem; text-align: center; }
-	.line-card { position: relative; padding: 0.875rem 2.75rem 0.875rem 1rem; border: 1px solid var(--line); border-left: 3px solid var(--c); border-radius: 0.5rem; background: var(--panel); }
-	.line-card h2 { margin: 0 0 0.375rem; font: 500 1.125rem/1.25 var(--serif); }
-	.line-card h2 span { color: var(--c); }
-	.line-card p { margin: 0; color: var(--dim); font-size: 0.9375rem; line-height: 1.55; }
-	.close { position: absolute; top: 0.5rem; right: 0.5rem; display: grid; place-items: center; width: 2rem; height: 2rem; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: none; color: var(--ink); font: 400 1.125rem/1 var(--sans); }
-	.close:hover { border-color: var(--metal); color: var(--metal); transform: none; }
+
+	.themes { display: flex; gap: 0.5rem; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; flex: none; }
+	.themes button { flex: none; min-height: 2.5rem; padding: 0 1rem; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--dim); font: 500 0.875rem var(--sans); white-space: nowrap; }
+	.themes button:hover { color: var(--ink); border-color: var(--metal); transform: none; }
+	.themes button.on { border-color: var(--metal); color: var(--ink); background: color-mix(in srgb, var(--metal) 14%, transparent); }
+
+	.mapbox { position: relative; flex: 1; min-height: 0; border: 1px solid var(--line); border-radius: 0.875rem; overflow: hidden; background: var(--bg2); }
+	.mapbox :global(.maplibregl-map) { position: absolute; inset: 0; font: 0.75rem var(--sans); }
+	.mapbox :global(.map-overlay) { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+	.mapbox :global(.maplibregl-ctrl-bottom-right), .mapbox :global(.maplibregl-ctrl-bottom-left) { z-index: 2; }
+	.mapbox :global(.maplibregl-ctrl-group) { background: var(--panel); border: 1px solid var(--line); box-shadow: none; }
+	.mapbox :global(.maplibregl-ctrl-group button + button) { border-top: 1px solid var(--line); }
+	:global(:root[data-theme='dark']) .mapbox :global(.maplibregl-ctrl-icon), :global(:root[data-theme='dark']) .mapbox :global(.maplibregl-ctrl-attrib-button) { filter: invert(1) opacity(0.8); }
+	.mapbox :global(.maplibregl-ctrl-attrib) { background: color-mix(in srgb, var(--panel) 80%, transparent); color: var(--dim); }
+	.mapbox :global(.maplibregl-ctrl-attrib a) { color: var(--dim); }
+	.proj { position: absolute; top: 0.625rem; right: 0.625rem; z-index: 2; min-height: 2.25rem; padding: 0 0.875rem; border: 1px solid var(--line); border-radius: 999px; background: color-mix(in srgb, var(--panel) 88%, transparent); color: var(--ink); font: 500 0.8125rem var(--sans); }
+	.proj:hover { border-color: var(--metal); transform: none; }
+
 	h1 { font: 400 clamp(2.375rem, 4.6vw, 3.625rem)/1.02 var(--serif); margin: 0 0 0.875rem; letter-spacing: -0.01em; }
 	h1 i { color: var(--metal); }
-	.lede { color: var(--dim); margin: 0 0 1.375rem; max-width: 38ch; }
+	.lede { color: var(--dim); margin: 0 0 1.375rem; max-width: 40ch; }
 	.note { margin: 0.75rem 0 0; color: var(--dim); font-size: 0.75rem; }
 	.err { color: var(--hard); font-size: 0.8125rem; }
 	.need { margin: 1rem 0 0; padding: 0.875rem 1rem; border: 1px solid var(--metal); border-radius: 0.375rem; }
 	.need p { margin: 0 0 0.625rem; font-size: 0.875rem; line-height: 1.5; }
 	.need a { color: var(--metal); font-size: 0.875rem; }
-	.panel, .lines {
-		position: relative;
+
+	.panel {
+		position: relative; min-width: 0; display: flex; flex-direction: column;
 		background: linear-gradient(160deg, color-mix(in srgb, var(--bg) 96%, transparent), color-mix(in srgb, var(--bg2) 94%, transparent));
-		border: 1px solid color-mix(in srgb, var(--line) 55%, transparent);
-		border-radius: 1.125rem;
+		border: 1px solid color-mix(in srgb, var(--line) 55%, transparent); border-radius: 1.125rem;
 		box-shadow: 0 1.875rem 5.625rem -1.875rem color-mix(in srgb, var(--bg) 95%, transparent);
+		padding: 1.875rem 1.875rem 1.625rem;
 	}
-	.panel { padding: 1.875rem 1.875rem 1.625rem; }
-	.panel h3 { margin: 1.25rem 0 0.5rem; font: 600 0.625rem var(--sans); letter-spacing: 0.13em; text-transform: uppercase; color: var(--metal); }
-	.near { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.25rem; }
-	.near button { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr) auto; grid-template-rows: auto auto; column-gap: 0.5rem; align-items: baseline; width: 100%; padding: 0.5rem 0.625rem; border: 1px solid transparent; border-radius: 0.375rem; background: none; color: var(--ink); text-align: left; cursor: pointer; }
-	.near button:hover { border-color: var(--line); transform: none; }
-	.glyph { grid-row: 1 / 3; color: var(--c); font-size: 1.125rem; }
-	.name { font-size: 0.875rem; font-weight: 500; }
-	.km { font: 400 0.75rem var(--mono); color: var(--dim); text-align: right; }
-	.strength { grid-column: 2 / 4; font-size: 0.75rem; color: var(--dim); }
-	.strength.strong { color: var(--metal); }
-	.none, .angles { margin: 0.5rem 0 0; color: var(--dim); font-size: 0.8125rem; line-height: 1.5; }
-	.reflect { margin: 1.5rem 0 1rem; color: var(--faint); font-size: 0.75rem; line-height: 1.5; }
-	.ghost { width: 100%; padding: 0.75rem; background: transparent; border: 1px solid var(--line); color: var(--ink); font: 500 0.875rem var(--sans); }
+	.hero.result .panel { padding: 1.375rem 1.375rem 1.125rem; min-height: 0; overflow: hidden; }
+	.panel h3 { margin: 0; font: 600 0.6875rem var(--sans); letter-spacing: 0.13em; text-transform: uppercase; color: var(--metal); }
+	.sub { margin: 0.375rem 0 0.75rem; color: var(--dim); font-size: 0.8125rem; line-height: 1.45; }
+	.listwrap { flex: 1 1 0; min-height: 9rem; overflow: auto; margin: 0 -0.375rem; padding: 0 0.375rem; scrollbar-width: thin; }
+	.list { --k: 0.6; list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+	.list li { margin: 0 0 0.375rem; }
+	.crow { display: grid; grid-template-columns: 1.625rem 1fr; align-items: center; gap: 0.5rem; padding: 0.375rem 0.5rem 0.1875rem; }
+	.cn { font: 500 0.9375rem var(--sans); }
+	.flag { font-size: 1.25rem; line-height: 1; }
+	.trow { width: 100%; display: grid; grid-template-columns: 1.625rem minmax(0, 1fr) auto auto; align-items: center; gap: 0.5rem; min-height: 2.25rem; padding: 0.3125rem 0.5rem; border: 0; border-top: 1px solid color-mix(in srgb, var(--line) 55%, transparent); border-radius: 0; background: none; color: var(--ink); text-align: left; font: 400 0.84375rem var(--sans); }
+	.trow:hover { background: color-mix(in srgb, var(--metal) 7%, transparent); transform: none; }
+	.trow.on { background: color-mix(in srgb, var(--metal) 14%, transparent); box-shadow: inset 2px 0 0 var(--metal); }
+	.nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+	.gl { display: flex; gap: 0.3125rem; font-size: 0.875rem; }
+	.gl i { font-style: normal; color: var(--c); }
+	.trow .km { min-width: 4rem; font: 400 0.75rem var(--mono); color: var(--dim); text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+	/* Rows land as the natal chart's table rows do: top to bottom, out of a soft blur, with a brief flare of laser light. */
+	.go .tr > :global(*) { opacity: 0; animation: row-in calc(0.7s * var(--k)) cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: calc(var(--d) + var(--i, 0) * 40ms * var(--k)); }
+	.go .tr { animation: flare calc(1.3s * var(--k)) ease-out; animation-delay: var(--d); }
+	@keyframes row-in { from { opacity: 0; filter: blur(0.25rem); transform: translateY(-0.375rem); } to { opacity: 1; filter: none; transform: none; } }
+	@keyframes flare { 0% { background-color: color-mix(in srgb, var(--laser) 38%, transparent); box-shadow: inset 0 0 1rem color-mix(in srgb, var(--laser) 55%, transparent); text-shadow: 0 0 0.625rem var(--laser); } 100% { box-shadow: inset 0 0 0 transparent; text-shadow: none; } }
+
+	.whyslot { flex: 0 0 auto; max-height: 48%; overflow: auto; margin-top: 0.625rem; }
+	.why { border: 1px solid var(--line); border-left: 3px solid var(--metal); border-radius: 0.5rem; padding: 0.75rem 0.875rem; background: var(--panel); }
+	.list .why { margin: 0.25rem 0 0.625rem; }
+	.back { display: inline-flex; align-items: center; gap: 0.375rem; margin: 0 0 0.5rem; padding: 0; border: 0; background: none; color: var(--metal); font: 500 0.8125rem var(--sans); }
+	.back:hover { transform: none; text-decoration: underline; }
+	.why h4 { margin: 0 0 0.375rem; font: 500 1.25rem/1.2 var(--serif); }
+	.why h4 small { display: block; font: 400 0.8125rem var(--sans); color: var(--dim); margin-top: 0.125rem; }
+	.r { display: grid; grid-template-columns: 1.25rem 1fr; gap: 0.25rem 0.5rem; margin: 0.5rem 0 0; font-size: 0.84375rem; }
+	.r b { font-weight: 600; }
+	.r .g { grid-row: span 2; font-size: 1rem; color: var(--c); }
+	.r > span:last-child { color: var(--dim); }
+	.r em { font-style: normal; font-weight: 400; color: var(--dim); }
+	.r em i { font-style: normal; }
+	.r em i.strong { color: var(--metal); }
+	.soft { margin: 0.625rem 0 0; font-size: 0.78125rem; color: var(--dim); line-height: 1.45; }
+
+	.check { margin-top: 0.75rem; padding-top: 0.625rem; border-top: 1px solid var(--line); flex: none; }
+	.reflect { margin: 0.625rem 0; color: var(--faint); font-size: 0.71875rem; line-height: 1.5; flex: none; }
+	.foot { flex: none; display: flex; align-items: center; gap: 0.75rem; }
+	.ghost { flex: 1; min-width: 0; padding: 0.625rem; background: transparent; border: 1px solid var(--line); color: var(--ink); font: 500 0.8125rem var(--sans); }
 	.ghost:hover { border-color: var(--metal); }
-	.edit { display: block; margin: 1.25rem auto 0; background: none; border: 0; color: var(--dim); font: 400 0.75rem var(--sans); text-decoration: underline; text-underline-offset: 0.1875rem; }
+	.edit { flex: none; padding: 0.5rem 0.25rem; background: none; border: 0; color: var(--dim); font: 400 0.75rem var(--sans); text-decoration: underline; text-underline-offset: 0.1875rem; }
 	.edit:hover { color: var(--metal); transform: none; }
-	.lines { width: calc(100% - 3.5rem); max-width: 96.5rem; margin: 0.5rem auto 3rem; padding: 1.125rem 1.75rem 1.75rem; }
-	.lines > h2 { margin: 0 0 1rem; padding-top: 0.75rem; border-top: 1px solid var(--line); font: 400 1.625rem/1 var(--serif); }
-	.groups { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 1.25rem 2rem; }
-	.group h3 { margin: 0 0 0.375rem; font: 500 1rem var(--sans); }
-	.group h3 span { color: var(--c); }
-	details { border-top: 1px solid color-mix(in srgb, var(--line) 60%, transparent); }
-	summary { padding: 0.5rem 0; font-size: 0.875rem; cursor: pointer; }
-	details p { margin: 0 0 0.75rem; color: var(--dim); font-size: 0.875rem; line-height: 1.55; }
+
+	@media (prefers-reduced-motion: reduce) {
+		.tr > :global(*) { opacity: 1; }
+	}
 	@media (pointer: coarse) {
-		.chip { min-width: 2.75rem; height: 2.75rem; }
-		.near button, summary { min-height: 2.75rem; }
-		.close { width: 2.75rem; height: 2.75rem; }
-		.edit { display: flex; align-items: center; min-height: 2.75rem; padding: 0 1rem; margin-top: 0.75rem; }
+		.trow { min-height: 2.75rem; }
+		.themes button { min-height: 2.75rem; }
+		.proj { min-height: 2.75rem; }
+		.mapbox :global(.maplibregl-ctrl-group button) { width: 2.5rem; height: 2.5rem; }
+		.ghost, .edit { min-height: 2.75rem; }
 	}
 	@media (max-width: 53.75em), (pointer: coarse) and (max-height: 32em) {
-		.hero { grid-template-columns: 1fr; padding: 0.375rem 1rem 0.875rem; gap: 0.75rem; min-height: 0; flex: none; }
-		.panel { padding: 1.375rem 1.125rem 1.25rem; }
-		.lines { width: auto; margin: 0.5rem 1rem 2.5rem; padding: 1rem 1.125rem 1.25rem; }
-		.map-card { padding: 0; box-shadow: none; }
-		/* One row that scrolls sideways, so the map stays high on the screen. */
-		.chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 0.125rem; }
+		.hero, .hero.result { grid-template-columns: 1fr; grid-template-rows: none; padding: 0.375rem 1rem 0.875rem; gap: 0.75rem; height: auto; min-height: 0; flex: none; }
+		/* The form first on a phone, the empty map under it. */
+		.hero:not(.result) .stage { height: 15rem; order: 1; }
+		.hero.result .stage { gap: 0.625rem; }
+		.mapbox { flex: none; height: 21.25rem; }
+		.hero:not(.result) .mapbox { height: 100%; }
+		.panel, .hero.result .panel { padding: 1.25rem 1rem 1.125rem; overflow: visible; }
+		/* Phones: the table runs its full length; the reasons open under the picked city's country. */
+		.listwrap { flex: none; min-height: 0; overflow: visible; }
 	}
 </style>
