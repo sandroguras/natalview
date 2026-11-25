@@ -569,10 +569,10 @@ const tr: Messages = {
 			felt: 'burada hissedilir',
 			angles: (rising: string, mc: string) => `Burada Yükselen’in ${rising}, MC’n de ${mc} olurdu.`
 		},
-		download: { imageSub: 'PNG · harita ve yerlerin', textSub: '.txt · her tema için yerlerin' },
+		download: { text: 'Yerler metin olarak', imageSub: 'PNG · harita ve yerlerin', textSub: '.txt · her tema için yerlerin' },
 		share: { nativeTitle: 'Astrokartografi haritam' },
 		image: { brand: 'Astrokartografi' },
-		pair: { title: 'İkiniz için yerler', sub: 'Ülkeler ikiniz için en iyi şehirlerine göre: her birinizin çizgilerine yakın.', back: 'Haritama dön' },
+		pair: { show: 'İkiniz için yerleri göster', title: 'İkiniz için yerler', sub: 'Ülkeler ikiniz için en iyi şehirlerine göre: her birinizin çizgilerine yakın.', back: 'Haritama dön' },
 		reflect: 'Kendini tanımak için: çizgiler astrologların yerlerde gördüğü eğilimleri anlatır; taşınma ya da seyahat tavsiyesi değildir.'
 	},
 	/** "Questions people ask" at the bottom of each chart page, also given to search engines as FAQ markup. */

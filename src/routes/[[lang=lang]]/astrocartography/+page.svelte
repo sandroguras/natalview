@@ -135,6 +135,7 @@
 		phone = isPhoneLayout();
 		const onResize = () => (phone = isPhoneLayout());
 		window.addEventListener('resize', onResize);
+		people.load();
 		initEphemeris().catch(() => (error = msg.errors.engine));
 		void startMap();
 		if (readMapHash(location.hash)) void openShared();
@@ -268,6 +269,7 @@
 		result = { ...r, second: { ...b, form: clone(formB), ranking: rankPair(r.lines, b.lines, list) } };
 		addingSecond = false;
 		clearCheck();
+		setAddress();
 		track('pair_cast', { mode: 'map' });
 		await tick();
 		engine?.setLines(r.lines, b.lines);
@@ -281,6 +283,7 @@
 		result = { ...result, second: null };
 		formB = blankForm();
 		clearCheck();
+		setAddress();
 		await tick();
 		engine?.setLines(result.lines);
 		showTheme();
@@ -338,6 +341,7 @@
 	function toggleCountry(code: string) {
 		const next = new Set(open);
 		if (!next.delete(code)) next.add(code);
+		else if (picked?.kind === 'city' && picked.code === code) unpick();
 		open = next;
 	}
 
@@ -456,6 +460,11 @@
 
 	/** The map's own link: the birth, or both births for two. */
 	const fragment = () => (result ? (result.second ? mapPairFragment(result.share, result.second.share) : mapFragment(result.share)) : '');
+	/** A map opened from a link keeps its address in step with what is on screen (one person or two), for a reload. */
+	function setAddress() {
+		if (!shared || !result) return;
+		history.replaceState(history.state, '', `${location.pathname}${location.search}#${fragment()}`);
+	}
 
 	/** The people on a map for two, as the pair panel names them (a saved name, or the Sun sign). */
 	const savedName = (f: BirthFormValue) => {
@@ -569,7 +578,7 @@
 	{#each list.slice(0, result?.second ? 3 : 4) as n (lineKey(n.line))}
 		<div class="r p-{n.line.planet}">
 			<span class="g" aria-hidden="true">{BODY_GLYPHS[n.line.planet].glyph}</span>
-			<b>{lineName(n.line)} <em class="km">{am.city.distance(km(n.km), n.side)} · <i class:strong={n.strong}>{n.strong ? am.city.strong : am.city.felt}</i></em></b>
+			<b>{n.km < 15 ? am.places.through(lineName(n.line)) : lineName(n.line)} <em class="km">{#if n.km >= 15}{am.city.distance(km(n.km), n.side)} · {/if}<i class:strong={n.strong}>{n.strong ? am.city.strong : am.city.felt}</i></em></b>
 			<span>{gist(lineKey(n.line))}</span>
 		</div>
 	{:else}
@@ -635,7 +644,7 @@
 		{/if}
 		{#if error}<p class="err">{error}</p>{/if}
 		{#if result && addingSecond}
-			<BirthForm bind:value={formB} oncast={() => castB()} settingsMode="none" second={{ settings: form.settings, oncancel: () => (addingSecond = false) }}>
+			<BirthForm bind:value={formB} oncast={() => castB()} settingsMode="none" submitLabel={am.pair.show} second={{ settings: form.settings, oncancel: () => (addingSecond = false) }}>
 				{#snippet above()}
 					{#if secondChoices.length}
 						<PeopleChips people={secondChoices} onpick={pickSecond} onedit={() => people.openSheet(true)} />
@@ -703,7 +712,7 @@
 			</div>
 			<div class="actions">
 				<ActionMenus
-					ids="map" place="top" imageSub={am.download.imageSub} textSub={am.download.textSub}
+					ids="map" place="top" imageSub={am.download.imageSub} textSub={am.download.textSub} textLabel={am.download.text}
 					onimage={downloadImage} ontext={downloadPlaces}
 					share={{ buildPictures, link: () => mapUrl(location.origin, fragment()), nativeTitle: am.share.nativeTitle, privacy: msg.share.privacy, mode: 'map' }}
 				/>

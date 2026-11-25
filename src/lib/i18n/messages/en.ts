@@ -643,12 +643,12 @@ const en = {
 			angles: (rising: string, mc: string) => `Here your Rising would be ${rising} and your Midheaven ${mc}.`
 		},
 		/** Download and Share. */
-		download: { imageSub: 'PNG · the map and your places', textSub: '.txt · your places for every theme' },
+		download: { text: 'Places as text', imageSub: 'PNG · the map and your places', textSub: '.txt · your places for every theme' },
 		share: { nativeTitle: 'My astrocartography map' },
 		/** The picture's small capitals over its title. */
 		image: { brand: 'Astrocartography' },
 		/** A map for two: the table's title and line, and the way back to one. */
-		pair: { title: 'Places for you two', sub: 'Countries ranked by their best city for both of you: near lines of each.', back: 'Back to my map' },
+		pair: { show: 'Show places for you two', title: 'Places for you two', sub: 'Countries ranked by their best city for both of you: near lines of each.', back: 'Back to my map' },
 		reflect: 'For self-reflection: the lines describe tendencies astrologers see in places, not advice to move or travel.'
 	},
 	/** "Questions people ask" at the bottom of each chart page, also given to search engines as FAQ markup. */

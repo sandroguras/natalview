@@ -108,7 +108,7 @@ const png = (canvas: HTMLCanvasElement) =>
 /** Both formats, as PNG. */
 export async function buildMapPictures(snap: HTMLCanvasElement, p: MapPicture): Promise<{ tall: Blob; instagram: Blob }> {
 	// The site's fonts are on the page already; wait for them so the canvas draws with them.
-	await Promise.all([`400 40px ${SERIF}`, `italic 400 40px ${SERIF}`, `500 26px ${SANS}`, `600 17px ${SANS}`].map((f) => document.fonts.load(f))).catch(() => {});
+	await Promise.all([`400 40px ${SERIF}`, `italic 400 40px ${SERIF}`, `500 58px ${SERIF}`, `400 24px ${SANS}`, `500 26px ${SANS}`, `600 17px ${SANS}`].map((f) => document.fonts.load(f))).catch(() => {});
 	const [tall, instagram] = await Promise.all([png(draw(snap, p, 1080, 1350, 3)), png(draw(snap, p, 1080, 1080, 2))]);
 	return { tall, instagram };
 }

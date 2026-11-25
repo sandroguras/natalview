@@ -599,10 +599,10 @@ const fr: Messages = {
 			felt: 'ressentie ici',
 			angles: (rising: string, mc: string) => `Ici, votre Ascendant serait en ${rising} et votre Milieu du Ciel en ${mc}.`
 		},
-		download: { imageSub: 'PNG · la carte et vos lieux', textSub: '.txt · vos lieux pour chaque thème' },
+		download: { text: 'Lieux en texte', imageSub: 'PNG · la carte et vos lieux', textSub: '.txt · vos lieux pour chaque thème' },
 		share: { nativeTitle: 'Ma carte d’astrocartographie' },
 		image: { brand: 'Astrocartographie' },
-		pair: { title: 'Des lieux pour vous deux', sub: 'Les pays classés par leur meilleure ville pour vous deux : près des lignes de chacun.', back: 'Retour à ma carte' },
+		pair: { show: 'Voir les lieux pour vous deux', title: 'Des lieux pour vous deux', sub: 'Les pays classés par leur meilleure ville pour vous deux : près des lignes de chacun.', back: 'Retour à ma carte' },
 		reflect: 'Pour l’introspection : les lignes décrivent des tendances que les astrologues voient dans les lieux, pas un conseil de déménager ou de voyager.'
 	},
 	/** "Questions people ask" at the bottom of each chart page, also given to search engines as FAQ markup. */
