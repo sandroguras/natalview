@@ -924,6 +924,7 @@
 
 	@media (prefers-reduced-motion: reduce) {
 		.tr > :global(*) { opacity: 1; }
+		.hero .mapbox { transition: none; }
 	}
 	@media (pointer: coarse) {
 		.trow { min-height: 2.75rem; }
@@ -935,11 +936,16 @@
 	}
 	@media (max-width: 53.75em), (pointer: coarse) and (max-height: 32em) {
 		.hero, .hero.result { grid-template-columns: 1fr; grid-template-rows: none; padding: 0.375rem 1rem 0.875rem; gap: 0.75rem; height: auto; min-height: 0; flex: none; }
-		/* The form first on a phone, the empty map under it. */
-		.hero:not(.result) .stage { height: 15rem; order: 1; }
+		/* The globe stays on top on a phone, as the natal chart's wheel does (owner's pick, 2026-11-26), and is as big:
+		   over the empty form about a third of the screen and unframed, like the wheel there; once the map is drawn, as
+		   wide as the column and square (at most 80% of the screen's height), framed. The growth is the wheel's. */
+		.hero:not(.result) .stage { height: auto; }
 		.hero.result .stage { gap: 0.625rem; }
-		.mapbox { flex: none; height: 21.25rem; }
-		.hero:not(.result) .mapbox { height: 100%; }
+		.mapbox {
+			flex: none; height: min(calc(100vw - 2rem), 80svh);
+			transition: height 0.6s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.6s, background-color 0.6s;
+		}
+		.hero:not(.result) .mapbox { height: min(62vw, max(33svh, 12rem)); border-color: transparent; background: transparent; transition: none; }
 		.panel, .hero.result .panel { padding: 1.25rem 1rem 1.125rem; overflow: visible; }
 		/* Phones: the table runs its full length; the reasons open under the picked city's country. */
 	}
