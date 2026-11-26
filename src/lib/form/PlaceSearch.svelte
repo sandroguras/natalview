@@ -8,7 +8,13 @@
 	import { countryName } from '$lib/places/countryName';
 	import { placeLabel, shownRegion } from '$lib/places/label';
 
-	let { place = $bindable(), idSuffix = '' }: { place: Place | null; idSuffix?: string } = $props();
+	let { place = $bindable(), idSuffix = '', label, placeholder }: {
+		place: Place | null;
+		idSuffix?: string;
+		/** The field's label and hint when it is not the birth place (the map's city check). */
+		label?: string;
+		placeholder?: string;
+	} = $props();
 	const msg = $derived(i18n.m);
 
 	let query = $state(place?.label ?? '');
@@ -100,7 +106,7 @@
 </script>
 
 <div class="field">
-	<label for={`place${idSuffix}`}>{msg.place.label}</label>
+	<label for={`place${idSuffix}`}>{label ?? msg.place.label}</label>
 	{#if !manual}
 		<div class="combo">
 			<input
@@ -108,7 +114,7 @@
 				type="text"
 				autocomplete="off"
 				spellcheck="false"
-				placeholder={msg.place.placeholder}
+				placeholder={placeholder ?? msg.place.placeholder}
 				role="combobox"
 				aria-expanded={open}
 				aria-controls={`place-list${idSuffix}`}

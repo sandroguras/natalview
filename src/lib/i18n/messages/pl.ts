@@ -1,7 +1,7 @@
 import type { Messages } from '../index';
 
 /** Key paths that are rightly identical to English in this language (e.g. a planet name). */
-export const sameAsEnglish: string[] = ['pair.numbered', 'pair.orb', 'reading.orb', 'bodies.mars', 'bodies.saturn', 'bodies.lilith', 'bodies.chiron', 'bodies.vertex', 'share.incognito', 'vedic.d9', 'vedic.table.pada'];
+export const sameAsEnglish: string[] = ['pair.numbered', 'pair.orb', 'reading.orb', 'bodies.mars', 'bodies.saturn', 'bodies.lilith', 'bodies.chiron', 'bodies.vertex', 'share.incognito', 'vedic.d9', 'vedic.table.pada', 'astro.line', 'astro.places.km', 'astro.kindShort.asc', 'astro.kindShort.dsc', 'astro.kindShort.mc', 'astro.kindShort.ic'];
 
 const plural = new Intl.PluralRules('pl');
 const POINTS: Record<string, string> = { one: 'punkt', few: 'punkty', many: 'punktów', other: 'punktu' };
@@ -32,13 +32,15 @@ const pl: Messages = {
 		pairLede: 'Ty i ktoś, na kim ci zależy: zobacz, gdzie spotykają się wasze horoskopy.'
 	},
 	home: {
-		tabsLabel: 'Horoskop urodzeniowy, zgodność albo horoskop wedyjski',
+		tabsLabel: 'Horoskop urodzeniowy, zgodność, horoskop wedyjski albo mapa astrokartograficzna',
 		single: 'Horoskop',
 		pair: 'Zgodność',
 		vedic: 'Wedyjski',
+		map: 'Mapa',
 		singleFull: 'Horoskop urodzeniowy',
 		pairFull: 'Zgodność',
-		vedicFull: 'Horoskop wedyjski (Jyotish)'
+		vedicFull: 'Horoskop wedyjski (Jyotish)',
+		mapFull: 'Mapa astrokartograficzna'
 	},
 	header: {
 		themeToggle: 'Przełącz tryb jasny lub ciemny',
@@ -526,6 +528,69 @@ const pl: Messages = {
 		readingOn: (date: string) => `dla twojego nieba ${date}`,
 		viewTitle: (date: string) => `Twoje niebo · ${date}`
 	},
+	/** The astrocartography page: the birth chart's planets as lines on a world map. */
+	astro: {
+		head: {
+			title: 'Astrokartografia za darmo: gdzie twoje planety są najsilniejsze | NatalView',
+			description: 'Twoja mapa astrokartograficzna za darmo i bez rejestracji: gdzie każda planeta twojego horoskopu urodzeniowego wschodziła, zachodziła lub stała w zenicie i które linie przebiegają blisko dowolnego miasta.'
+		},
+		titleBefore: 'Twoje planety,',
+		titleAccent: 'na mapie świata.',
+		lede: 'Znajdź miasta, które astrologicznie pasują do ciebie najlepiej: dla miłości, kariery, domu i nie tylko. To miejsca blisko linii twoich planet z minuty twoich narodzin.',
+		timeNote: 'Mapa wymaga godziny urodzenia: każde 4 minuty błędu przesuwają linie o około 100 km.',
+		needTime: 'Mapa wymaga godziny urodzenia. Ziemia obraca się o jeden stopień co cztery minuty, więc bez niej linie mogłyby przebiegać gdziekolwiek. Dodaj godzinę, nawet przybliżoną, albo zobacz swój horoskop bez niej.',
+		seeChart: 'Zobacz mój horoskop bez godziny',
+		showMap: 'Pokaż moje najlepsze miasta',
+		kinds: { asc: 'wschodzi', dsc: 'zachodzi', mc: 'w zenicie', ic: 'w nadirze' },
+		kindShort: { asc: 'AS', dsc: 'DS', mc: 'MC', ic: 'IC' },
+		/** „Wenus wschodzi”, „Saturn w nadirze”. */
+		line: (planet: string, kind: string) => `${planet} ${kind}`,
+		/** What the places are ranked for: the pills over the map. */
+		themes: { overall: 'Ogólnie', love: 'Miłość', career: 'Kariera', home: 'Dom i spokój', luck: 'Szczęście i rozwój', creative: 'Kreatywność' },
+		themesLabel: 'Do czego pasują miejsca',
+		map: {
+			label: 'Mapa świata z liniami twoich planet i miejscami, które do ciebie pasują',
+			zoomIn: 'Przybliż',
+			zoomOut: 'Oddal',
+			/** The button that turns the flat map into a globe, and back. */
+			globe: 'Globus',
+			flat: 'Płaska mapa'
+		},
+		places: {
+			title: 'Miejsca, które do ciebie pasują',
+			sub: 'Kraje według ich najlepszego miasta: im bliżej przebiegają twoje linie dla tego tematu, tym wyżej.',
+			onLine: 'na linii',
+			km: (km: string) => `${km} km`,
+			back: 'Wszystkie miejsca',
+			why: (city: string) => `Dlaczego ${city}`,
+			/** The city first, in the nominative: „Kraków: Wenus w zenicie, 60 km na wschód” (no case to decline it into). */
+			near: (line: string, km: string, side: 'east' | 'west') => `${line}, ${km} km na ${side === 'east' ? 'wschód' : 'zachód'}`,
+			through: (line: string) => `${line}, prosto przez miasto`,
+			also: (list: string) => `Także w pobliżu: ${list}.`
+		},
+		city: {
+			label: 'Sprawdź miasto',
+			placeholder: 'Miasto, np. Lizbona lub Tokio',
+			near: 'Linie w pobliżu',
+			none: 'Brak linii w promieniu 700 km stąd.',
+			distance: (km: string, side: 'east' | 'west') => `${km} km na ${side === 'east' ? 'wschód' : 'zachód'}`,
+			strong: 'działa tu silnie',
+			felt: 'wciąż tu działa',
+			/** "X to Waga": the sign names stay in the nominative. */
+			angles: (rising: string, mc: string) => `Tutaj twój ascendent to ${rising}, a Medium Coeli to ${mc}.`
+		},
+		download: { text: 'Miejsca jako tekst', imageSub: 'PNG · mapa i twoje miejsca', textSub: '.txt · twoje miejsca w każdym temacie' },
+		share: { nativeTitle: 'Moja mapa astrokartograficzna' },
+		image: { brand: 'Astrokartografia' },
+		reading: {
+			more: 'To miasto w innym temacie',
+			get: 'Otrzymaj swój odczyt miasta',
+			open: 'Otwórz swój odczyt miasta',
+			privacy: 'Twój horoskop (położenia planet, nigdy twoje imię ani dane urodzenia) i nazwa tego miasta trafiają do modelu Claude firmy Anthropic, który pisze odczyt. Nie są używane do trenowania, a my ich nie przechowujemy.'
+		},
+		pair: { show: 'Pokaż miejsca dla was dwojga', title: 'Miejsca dla was dwojga', sub: 'Kraje według najlepszego miasta dla was obojga: blisko linii każdego z was.', back: 'Wróć do mojej mapy' },
+		reflect: 'Do autorefleksji: linie opisują tendencje, które astrologowie dostrzegają w różnych miejscach. To nie rada, by się przeprowadzać czy podróżować.'
+	},
 	/** "Questions people ask" at the bottom of each chart page, also given to search engines as FAQ markup. */
 	faq: {
 		title: 'Częste pytania',
@@ -569,6 +634,18 @@ const pl: Messages = {
 					{ value: '1°', label: 'więcej co 72 lata' },
 					{ value: '~80%', label: 'znaków Słońca cofa się o jeden' }
 				]
+			},
+			astro: {
+				title: 'Jak powstają *linie*',
+				body: [
+					'W minucie twoich narodzin każda planeta gdzieś na Ziemi **wschodziła**, gdzie indziej **zachodziła**, wzdłuż jednego południka stała **w zenicie**, a wzdłuż przeciwnego **w nadirze**, dokładnie pod stopami. Po połączeniu tych miejsc powstają cztery linie dla każdej planety.',
+					'Astrologowie uważają, że miejsce **blisko linii** wysuwa na pierwszy plan tematy tej planety. Ziemia obraca się o jeden stopień co cztery minuty, więc to **godzina urodzenia** decyduje, gdzie przebiegną linie.'
+				],
+				facts: [
+					{ value: '40', label: 'linii: po cztery dla każdej z dziesięciu planet' },
+					{ value: '~100 km', label: 'przesuwa się linia przy 4 minutach błędu' },
+					{ value: '0', label: 'serwisów mapowych widzi, co oglądasz' }
+				]
 			}
 		},
 		natal: [
@@ -591,6 +668,13 @@ const pl: Messages = {
 			{ q: 'Czy coś jest zapisywane?', a: 'Nie. Horoskop jest obliczany w twojej przeglądarce, a dane urodzenia nigdy jej nie opuszczają. Do odczytu wysyłany jest tylko obliczony horoskop i nic nie zostaje zapisane.' },
 			{ q: 'Jaka ajanamsa i jakie domy są tu używane?', a: 'Ajanamsa Lahiri, najczęściej używana w Indiach, i domy całych znaków, jak w klasycznym Jyotish.' },
 			{ q: 'Czym są okresy (dasze)?', a: 'System dasz Vimshottari dzieli życie na okresy, a każdym rządzi jedna planeta. Strona pokazuje twój obecny okres, jego podokres i to, kiedy ten podokres się kończy.' }
+		],
+		astro: [
+			{ q: 'Czym jest astrokartografia?', a: 'To twój horoskop urodzeniowy przeniesiony na mapę świata: linie, wzdłuż których każda planeta wschodziła, zachodziła, stała w zenicie lub w nadirze w minucie twoich narodzin. Astrologowie korzystają z niej, gdy zastanawiają się, gdzie mieszkać, pracować albo podróżować.' },
+			{ q: 'Czy potrzebuję dokładnej godziny urodzenia?', a: 'Tak. Ziemia obraca się o jeden stopień co cztery minuty, więc 4 minuty błędu przesuwają każdą linię o około 100 km na równiku. Bez godziny nie ma mapy.' },
+			{ q: 'Jak blisko linii trzeba być?', a: 'W promieniu około 300 km linię zwykle uznaje się za silną, a do około 700 km za wciąż odczuwalną. Dalej nie pojawia się już na liście dla miasta.' },
+			{ q: 'Czy warto się przeprowadzić z powodu linii?', a: 'Nie. Linie opisują tendencje, które astrologowie dostrzegają w różnych miejscach, i służą autorefleksji. O przeprowadzce decyduje dużo więcej niż mapa.' },
+			{ q: 'Czy coś jest gdzieś wysyłane?', a: 'Nie, jeśli chodzi o mapę: jest rysowana w twojej przeglądarce na podstawie danych mapy, które przychodzą razem ze stroną, a dane urodzenia i sprawdzane miasta nigdy nie opuszczają przeglądarki. Tylko gdy poprosisz o odczyt miasta, położenia planet z twojego horoskopu i nazwa tego miasta trafiają do modelu Claude firmy Anthropic, który go pisze. Twoje imię i dane urodzenia nie są wysyłane nigdy.' }
 		]
 	}
 };

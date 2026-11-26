@@ -24,16 +24,18 @@ const en = {
 		pairLede: 'You and someone you care about: see where your charts meet.'
 	},
 	home: {
-		/** The three pills over the home form; the label names the list for screen readers. */
-		tabsLabel: 'Natal chart, compatibility or Vedic chart',
-		/** The visible pill texts: one short word each, so all three fit in one row on a phone. */
+		/** The four pills over the home form; the label names the list for screen readers. */
+		tabsLabel: 'Natal chart, compatibility, Vedic chart or astrocartography map',
+		/** The visible pill texts: one short word each, so all four fit in one row on a phone. */
 		single: 'Natal',
 		pair: 'Match',
 		vedic: 'Vedic',
+		map: 'Map',
 		/** Each pill's full name for screen readers. */
 		singleFull: 'Natal chart',
 		pairFull: 'Compatibility',
-		vedicFull: 'Vedic chart (Jyotish)'
+		vedicFull: 'Vedic chart (Jyotish)',
+		mapFull: 'Astrocartography map'
 	},
 	header: {
 		themeToggle: 'Switch between light and dark mode',
@@ -577,6 +579,86 @@ const en = {
 		readingOn: (date: string) => `for your sky on ${date}`,
 		viewTitle: (date: string) => `Your sky · ${date}`
 	},
+	/** The astrocartography page: the birth chart's planets as lines on a world map. */
+	astro: {
+		head: {
+			title: 'Astrocartography map: where your planets are strongest, free | NatalView',
+			description: 'Your astrocartography map, free and without signup: where each planet of your birth chart was rising, setting or overhead, and which lines run near any city.'
+		},
+		/** The heading: the first line, then the highlighted phrase under it. */
+		titleBefore: 'Your planets,',
+		titleAccent: 'on the world map.',
+		lede: 'Find the cities that are astrologically best for you, for love, career, home and more: the places near your planets’ lines at the minute you were born.',
+		/** Under the form: why the time matters here. */
+		timeNote: 'The map needs your birth time: every 4 minutes of error move the lines about 100 km.',
+		/** When the birth time is unknown. */
+		needTime: 'The map needs a birth time. The Earth turns one degree every four minutes, so without one the lines could run anywhere. Add the time, even a rough one, or see your chart without it.',
+		seeChart: 'See my chart without a time',
+		/** The form's button on this page. */
+		showMap: 'Show my best cities',
+		/** The four kinds of line, as words and as the short labels on the map. */
+		kinds: { asc: 'rising', dsc: 'setting', mc: 'overhead', ic: 'underfoot' },
+		kindShort: { asc: 'AS', dsc: 'DS', mc: 'MC', ic: 'IC' },
+		/** A line's name: "Venus rising". */
+		line: (planet: string, kind: string) => `${planet} ${kind}`,
+		/** What the places are ranked for: the pills over the map. */
+		themes: { overall: 'Best overall', love: 'Love', career: 'Career', home: 'Home & calm', luck: 'Luck & growth', creative: 'Creativity' },
+		themesLabel: 'What the places are for',
+		map: {
+			label: 'World map with your planetary lines and the places that suit you',
+			zoomIn: 'Zoom in',
+			zoomOut: 'Zoom out',
+			/** The button that turns the flat map into a globe, and back. */
+			globe: 'Globe',
+			flat: 'Flat map'
+		},
+		places: {
+			title: 'Places that suit you',
+			sub: 'Countries ranked by their best city: the nearer your lines for this, the higher.',
+			/** A city right on a line (in the table's distance column). */
+			onLine: 'on a line',
+			/** A distance in the table's last column. */
+			km: (km: string) => `${km} km`,
+			/** Back from one city to all places. */
+			back: 'All places',
+			/** Over a city's reasons. */
+			why: (city: string) => `Why ${city}`,
+			/** One reason, under "Why Moscow": "Venus overhead, 60 km east". */
+			near: (line: string, km: string, side: 'east' | 'west') => `${line}, ${km} km ${side}`,
+			/** A line right through the city. */
+			through: (line: string) => `${line}, right through the city`,
+			/** Hard lines near the city too, with what they bring. */
+			also: (list: string) => `Also near: ${list}.`
+		},
+		city: {
+			label: 'Check a city',
+			placeholder: 'City, e.g. Lisbon or Tokyo',
+			near: 'Lines near here',
+			none: 'No lines within 700 km of here.',
+			/** One line near the city: "180 km west". */
+			distance: (km: string, side: 'east' | 'west') => `${km} km ${side}`,
+			strong: 'strong here',
+			felt: 'felt here',
+			/** The chart's angles as they would be in that city (the relocated chart). */
+			angles: (rising: string, mc: string) => `Here your Rising would be ${rising} and your Midheaven ${mc}.`
+		},
+		/** Download and Share. */
+		download: { text: 'Places as text', imageSub: 'PNG · the map and your places', textSub: '.txt · your places for every theme' },
+		share: { nativeTitle: 'My astrocartography map' },
+		/** The picture's small capitals over its title. */
+		image: { brand: 'Astrocartography' },
+		/** A map for two: the table's title and line, and the way back to one. */
+		/** The reading of one city, in its "Why" panel: what its lines may bring, tied to the person's own chart. */
+		reading: {
+			/** Over the other themes, inside the reading view. */
+			more: 'This city for another theme',
+			get: 'Get my city reading',
+			open: 'Open my city reading',
+			privacy: 'Your chart (planet positions, never your name or birth details) and this city’s name are sent to Anthropic’s Claude to write the reading. They aren’t used for training, and we keep neither.'
+		},
+		pair: { show: 'Show places for you two', title: 'Places for you two', sub: 'Countries ranked by their best city for both of you: near lines of each.', back: 'Back to my map' },
+		reflect: 'For self-reflection: the lines describe tendencies astrologers see in places, not advice to move or travel.'
+	},
 	/** "Questions people ask" at the bottom of each chart page, also given to search engines as FAQ markup. */
 	faq: {
 		title: 'Questions people ask',
@@ -620,6 +702,18 @@ const en = {
 					{ value: '1°', label: 'more every 72 years' },
 					{ value: '~80%', label: 'of Suns fall one sign back' }
 				]
+			},
+			astro: {
+				title: 'How the *lines* are drawn',
+				body: [
+					'At the minute you were born, each planet was **rising** somewhere on Earth, **setting** somewhere else, **overhead** along one meridian and **underfoot** along the opposite one. Joining those places gives four lines per planet.',
+					'Astrologers read a place **near a line** as bringing that planet’s themes forward there. The Earth turns one degree every four minutes, so the **birth time** decides where the lines fall.'
+				],
+				facts: [
+					{ value: '40', label: 'lines: four for each of ten planets' },
+					{ value: '~100 km', label: 'a line moves for 4 minutes of time' },
+					{ value: '0', label: 'map services that see where you look' }
+				]
 			}
 		},
 		natal: [
@@ -642,6 +736,13 @@ const en = {
 			{ q: 'Is anything stored?', a: 'No. Your chart is calculated in your browser and your birth details never leave it. A reading sends only the computed chart, and nothing is kept.' },
 			{ q: 'Which ayanamsa and houses does it use?', a: 'The Lahiri ayanamsa, the one most used in India, and whole-sign houses, as in classical Jyotish.' },
 			{ q: 'What are the periods (dashas)?', a: 'The Vimshottari dasha system divides a life into periods, each ruled by a planet. The page shows the period you are in now, its sub-period and when that sub-period ends.' }
+		],
+		astro: [
+			{ q: 'What is astrocartography?', a: 'A world map of your birth chart: the lines where each planet was rising, setting, overhead or underfoot at the minute you were born. Astrologers use it to think about places to live, work or travel.' },
+			{ q: 'Do I need my exact birth time?', a: 'Yes. The Earth turns one degree every four minutes, so 4 minutes of error move every line about 100 km at the equator. Without a time there is no map.' },
+			{ q: 'How close to a line counts?', a: 'Within about 300 km a line is usually read as strong, and up to about 700 km as still felt. Beyond that it is not listed for a city.' },
+			{ q: 'Should I move because of a line?', a: 'No. The lines describe tendencies astrologers see in places, for self-reflection. A move depends on far more than a map.' },
+			{ q: 'Is anything sent anywhere?', a: 'Not for the map: it is drawn in your browser from a map that comes with the site, and your birth details and the cities you check never leave it. Only when you ask for a city reading, your chart’s planet positions and that city’s name go to Anthropic’s Claude to write it, never your name or birth details.' }
 		]
 	}
 };

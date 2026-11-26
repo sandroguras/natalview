@@ -6,7 +6,8 @@ export const sameAsEnglish: string[] = [
 	'bodies.venus', 'bodies.jupiter', 'bodies.saturn', 'bodies.uranus', 'bodies.pluto',
 	'bodies.lilith', 'bodies.chiron', 'bodies.vertex', 'signs[9]',
 	'form.zodiac', 'form.tropical', 'table.modes.fixed', 'table.modes.mutable', 'table.separatingShort', 'share.incognito',
-	'vedic.d9', 'vedic.table.nakshatra', 'vedic.table.pada'
+	'vedic.d9', 'vedic.table.nakshatra', 'vedic.table.pada',
+	'astro.line', 'astro.places.km', 'astro.kindShort.asc', 'astro.kindShort.dsc', 'astro.kindShort.mc', 'astro.kindShort.ic'
 ];
 
 /** Romanian counts: 1 punct, 2–19 puncte, 20 de puncte (Intl: one, few, other). */
@@ -32,13 +33,15 @@ const ro: Messages = {
 		pairLede: 'Tu și cineva la care ții: vezi unde se întâlnesc hărțile voastre.'
 	},
 	home: {
-		tabsLabel: 'Hartă natală, compatibilitate sau hartă vedică',
+		tabsLabel: 'Hartă natală, compatibilitate, hartă vedică sau hartă astrocartografică',
 		single: 'Natală',
 		pair: 'Cuplu',
 		vedic: 'Vedică',
+		map: 'Hartă',
 		singleFull: 'Hartă natală',
 		pairFull: 'Compatibilitate',
-		vedicFull: 'Hartă vedică (Jyotish)'
+		vedicFull: 'Hartă vedică (Jyotish)',
+		mapFull: 'Hartă astrocartografică'
 	},
 	header: {
 		themeToggle: 'Comută între modul luminos și cel întunecat',
@@ -526,6 +529,69 @@ const ro: Messages = {
 		readingOn: (date: string) => `pentru cerul tău din ${date}`,
 		viewTitle: (date: string) => `Cerul tău · ${date}`
 	},
+	/** The astrocartography page: the birth chart's planets as lines on a world map. */
+	astro: {
+		head: {
+			title: 'Astrocartografie gratuită: unde sunt planetele tale cele mai puternice | NatalView',
+			description: 'Harta ta astrocartografică, gratuit și fără cont: unde răsărea, apunea sau era la zenit fiecare planetă din harta ta natală și ce linii trec aproape de orice oraș.'
+		},
+		titleBefore: 'Planetele tale,',
+		titleAccent: 'pe harta lumii.',
+		lede: 'Află orașele care ți se potrivesc cel mai bine din punct de vedere astrologic: pentru iubire, carieră, casă și nu numai. Sunt locurile de lângă liniile planetelor tale din minutul nașterii tale.',
+		timeNote: 'Harta are nevoie de ora nașterii: la fiecare 4 minute de eroare, liniile se mută cu circa 100 km.',
+		needTime: 'Harta are nevoie de ora nașterii. Pământul se rotește cu un grad la fiecare patru minute, așa că fără ea liniile ar putea trece oriunde. Adaugă ora, chiar și aproximativă, sau vezi-ți harta natală fără ea.',
+		seeChart: 'Vezi harta mea natală fără oră',
+		showMap: 'Arată-mi cele mai bune orașe',
+		kinds: { asc: 'la răsărit', dsc: 'la apus', mc: 'la zenit', ic: 'la nadir' },
+		kindShort: { asc: 'AS', dsc: 'DS', mc: 'MC', ic: 'IC' },
+		/** „Venus la răsărit”, „Saturn la nadir”. */
+		line: (planet: string, kind: string) => `${planet} ${kind}`,
+		/** What the places are ranked for: the pills over the map. */
+		themes: { overall: 'Per ansamblu', love: 'Iubire', career: 'Carieră', home: 'Casă și liniște', luck: 'Noroc și creștere', creative: 'Creativitate' },
+		themesLabel: 'La ce sunt bune locurile',
+		map: {
+			label: 'Harta lumii cu liniile planetelor tale și locurile care ți se potrivesc',
+			zoomIn: 'Mărește',
+			zoomOut: 'Micșorează',
+			/** The button that turns the flat map into a globe, and back. */
+			globe: 'Glob',
+			flat: 'Hartă plană'
+		},
+		places: {
+			title: 'Locuri care ți se potrivesc',
+			sub: 'Țări ordonate după cel mai bun oraș al lor: cu cât liniile tale pentru tema aceasta trec mai aproape, cu atât mai sus.',
+			onLine: 'pe o linie',
+			km: (km: string) => `${km} km`,
+			back: 'Toate locurile',
+			why: (city: string) => `De ce ${city}`,
+			/** „Venus la zenit, la 60 km est de Moscova”. */
+			near: (line: string, km: string, side: 'east' | 'west') => `${line}, la ${km} km spre ${side === 'east' ? 'est' : 'vest'}`,
+			through: (line: string) => `${line}, chiar prin oraș`,
+			also: (list: string) => `Tot în apropiere: ${list}.`
+		},
+		city: {
+			label: 'Verifică un oraș',
+			placeholder: 'Oraș, de ex. Lisabona sau Tokyo',
+			near: 'Linii în apropiere',
+			none: 'Nicio linie pe o rază de 700 km de aici.',
+			distance: (km: string, side: 'east' | 'west') => `${km} km spre ${side === 'east' ? 'est' : 'vest'}`,
+			strong: 'se simte puternic aici',
+			felt: 'se mai simte aici',
+			/** "ar fi Balanță": the sign names stay in the nominative. */
+			angles: (rising: string, mc: string) => `Aici Ascendentul tău ar fi ${rising}, iar Mijlocul Cerului, ${mc}.`
+		},
+		download: { text: 'Locurile ca text', imageSub: 'PNG · harta și locurile tale', textSub: '.txt · locurile tale pentru fiecare temă' },
+		share: { nativeTitle: 'Harta mea astrocartografică' },
+		image: { brand: 'Astrocartografie' },
+		reading: {
+			more: 'Acest oraș pentru altă temă',
+			get: 'Obține interpretarea orașului',
+			open: 'Deschide interpretarea orașului',
+			privacy: 'Harta ta (pozițiile planetelor, niciodată numele tău sau datele de naștere) și numele acestui oraș sunt trimise către Claude de la Anthropic, care scrie interpretarea. Nu sunt folosite pentru antrenare, iar noi nu le păstrăm.'
+		},
+		pair: { show: 'Arată locurile pentru voi doi', title: 'Locuri pentru voi doi', sub: 'Țări după cel mai bun oraș pentru amândoi: aproape de liniile fiecăruia.', back: 'Înapoi la harta mea' },
+		reflect: 'Pentru autocunoaștere: liniile descriu tendințe pe care astrologii le văd în anumite locuri. Nu sunt sfaturi de a te muta sau de a călători.'
+	},
 	/** "Questions people ask" at the bottom of each chart page, also given to search engines as FAQ markup. */
 	faq: {
 		title: 'Întrebări frecvente',
@@ -569,6 +635,18 @@ const ro: Messages = {
 					{ value: '1°', label: 'în plus la fiecare 72 de ani' },
 					{ value: '~80%', label: 'dintre semnele solare se mută cu unul înapoi' }
 				]
+			},
+			astro: {
+				title: 'Cum se trasează *liniile*',
+				body: [
+					'În minutul în care te-ai născut, fiecare planetă **răsărea** undeva pe Pământ, **apunea** în altă parte, era **la zenit** de-a lungul unui meridian și **la nadir**, chiar sub picioarele tale, de-a lungul meridianului opus. Unind aceste locuri, obții patru linii pentru fiecare planetă.',
+					'Astrologii consideră că un loc **aproape de o linie** aduce în prim-plan temele acelei planete. Pământul se rotește cu un grad la fiecare patru minute, așa că **ora nașterii** hotărăște pe unde trec liniile.'
+				],
+				facts: [
+					{ value: '40', label: 'de linii: câte patru pentru fiecare dintre cele zece planete' },
+					{ value: '~100 km', label: 'se mută o linie la o eroare de 4 minute' },
+					{ value: '0', label: 'servicii de hărți care văd unde te uiți' }
+				]
 			}
 		},
 		natal: [
@@ -591,6 +669,13 @@ const ro: Messages = {
 			{ q: 'Se stochează ceva?', a: 'Nu. Harta ta se calculează în browserul tău, iar datele tale de naștere nu ies niciodată din el. O interpretare trimite doar harta calculată și nu se păstrează nimic.' },
 			{ q: 'Ce ayanamsa și ce case folosește?', a: 'Ayanamsa Lahiri, cea mai folosită în India, și casele pe semne întregi, ca în Jyotish-ul clasic.' },
 			{ q: 'Ce sunt perioadele (dasha)?', a: 'Sistemul Vimshottari dasha împarte viața în perioade, fiecare guvernată de o planetă. Pagina arată perioada în care te afli acum, subperioada ei și când se încheie acea subperioadă.' }
+		],
+		astro: [
+			{ q: 'Ce este astrocartografia?', a: 'Este harta ta natală așezată pe harta lumii: liniile de-a lungul cărora fiecare planetă răsărea, apunea, era la zenit sau la nadir în minutul nașterii tale. Astrologii o folosesc când se gândesc unde să locuiască, să lucreze sau să călătorească.' },
+			{ q: 'Am nevoie de ora exactă a nașterii?', a: 'Da. Pământul se rotește cu un grad la fiecare patru minute, așa că o eroare de 4 minute mută fiecare linie cu circa 100 km la ecuator. Fără oră nu există hartă.' },
+			{ q: 'Cât de aproape trebuie să fie o linie ca să conteze?', a: 'Până la circa 300 km, o linie este de obicei considerată puternică, iar până la circa 700 km se mai simte. Mai departe de atât nu mai apare în lista unui oraș.' },
+			{ q: 'Ar trebui să mă mut din cauza unei linii?', a: 'Nu. Liniile descriu tendințe pe care astrologii le văd în anumite locuri și sunt pentru autocunoaștere. O mutare depinde de mult mai multe lucruri decât o hartă.' },
+			{ q: 'Se trimite ceva undeva?', a: 'Pentru harta lumii nu se trimite nimic: este desenată în browserul tău pe baza unor date cartografice care vin odată cu site-ul, iar datele tale de naștere și orașele pe care le verifici nu ies niciodată din browser. Doar când ceri interpretarea unui oraș, pozițiile planetelor din harta ta natală și numele acelui oraș sunt trimise către Claude de la Anthropic, care scrie interpretarea. Numele tău și datele de naștere nu sunt trimise niciodată.' }
 		]
 	}
 };

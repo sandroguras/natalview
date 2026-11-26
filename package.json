@@ -45,6 +45,8 @@
     "@resvg/resvg-js": "2.6.2",
     "@vercel/analytics": "2.0.1",
     "astronomy-engine": "2.1.19",
+    "maplibre-gl": "6.16.0",
+    "pmtiles": "4.5.0",
     "simple-icons": "^16.36.0",
     "swisseph-wasm": "0.1.0",
     "upng-js": "^2.1.0"

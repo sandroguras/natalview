@@ -68,5 +68,14 @@ export function readingText(r: Reading, ctx: BasisContext, title: string, m: Mes
 	return blocks.join('\n\n') + '\n';
 }
 
-export const readingFilename = (mode: 'single' | 'pair' | 'vedic' | 'sky', topic: string) =>
-	mode === 'sky' ? `natal-sky-reading-${topic}.txt` : mode === 'pair' ? `natal-pair-reading-${topic}.txt` : mode === 'vedic' ? `vedic-reading-${topic}.txt` : `natal-reading-${topic}.txt`;
+/**
+ * A city's name for a file name: Latin letters and digits, accents dropped ("lisbon-", "sao-paulo-"), or nothing.
+ * Browsers may turn a name in other letters into "download", so the page passes the city's English name.
+ */
+const citySlug = (city: string) => {
+	const slug = city.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+	return slug ? `${slug}-` : '';
+};
+
+export const readingFilename = (mode: 'single' | 'pair' | 'vedic' | 'sky' | 'city', topic: string, city = '') =>
+	mode === 'city' ? `city-reading-${citySlug(city)}${topic}.txt` : mode === 'sky' ? `natal-sky-reading-${topic}.txt` : mode === 'pair' ? `natal-pair-reading-${topic}.txt` : mode === 'vedic' ? `vedic-reading-${topic}.txt` : `natal-reading-${topic}.txt`;

@@ -1,7 +1,10 @@
 import type { Messages } from '../index';
 
 /** Key paths that are rightly identical to English in this language (e.g. a planet name). */
-export const sameAsEnglish: string[] = ['pair.numbered'];
+export const sameAsEnglish: string[] = [
+	'pair.numbered',
+	'astro.kindShort.asc', 'astro.kindShort.dsc', 'astro.kindShort.mc', 'astro.kindShort.ic'
+];
 
 const zh: Messages = {
 	head: {
@@ -18,13 +21,15 @@ const zh: Messages = {
 		pairLede: '你和你在乎的人：看看你们的星盘在哪里交汇。'
 	},
 	home: {
-		tabsLabel: '本命星盘、合盘或吠陀星盘',
+		tabsLabel: '本命星盘、合盘、吠陀星盘或占星地图',
 		single: '本命盘',
 		pair: '合盘',
 		vedic: '印度占星',
+		map: '地图',
 		singleFull: '本命星盘',
 		pairFull: '合盘',
-		vedicFull: '吠陀星盘（印度占星）'
+		vedicFull: '吠陀星盘（印度占星）',
+		mapFull: '占星地图'
 	},
 	header: {
 		themeToggle: '切换浅色或深色模式',
@@ -510,6 +515,69 @@ const zh: Messages = {
 		readingOn: (date: string) => `为你${date}的天象而写`,
 		viewTitle: (date: string) => `你的天象 · ${date}`
 	},
+	/** The astrocartography page: the birth chart's planets as lines on a world map. */
+	astro: {
+		head: {
+			title: '占星地图：免费查看你的行星在世界哪里最强 | NatalView',
+			description: '免费、无需注册，生成你的占星地图：你本命星盘里的每颗行星在哪里升起、落下或高悬头顶，以及哪些线经过任意一座城市附近。'
+		},
+		titleBefore: '你的行星，',
+		titleAccent: '落在世界地图上。',
+		lede: '找到在占星上最适合你的城市：爱情、事业、家庭等各个方面，都是靠近你出生那一分钟行星线的地方。',
+		timeNote: '地图需要你的出生时间：时间每误差 4 分钟，线就会移动约 100 公里。',
+		needTime: '地图需要出生时间。地球每四分钟自转一度，所以没有出生时间，这些线可能落在任何地方。请添加时间，哪怕只是大概的，或者先看看不含出生时间的星盘。',
+		seeChart: '查看不含出生时间的星盘',
+		showMap: '查看我的最佳城市',
+		/** The four kinds of line: "金星上升线", "土星天底线". */
+		kinds: { asc: '上升', dsc: '下降', mc: '天顶', ic: '天底' },
+		kindShort: { asc: 'AS', dsc: 'DS', mc: 'MC', ic: 'IC' },
+		line: (planet: string, kind: string) => `${planet}${kind}线`,
+		/** What the places are ranked for: the pills over the map. */
+		themes: { overall: '综合最佳', love: '爱情', career: '事业', home: '家庭与安宁', luck: '好运与成长', creative: '创造力' },
+		themesLabel: '这些地方适合什么',
+		map: {
+			label: '标有你的行星线和适合你的地方的世界地图',
+			zoomIn: '放大',
+			zoomOut: '缩小',
+			/** The button that turns the flat map into a globe, and back. */
+			globe: '地球仪',
+			flat: '平面地图'
+		},
+		places: {
+			title: '适合你的地方',
+			sub: '各国按其最佳城市排名：这一主题的线离得越近，排名越高。',
+			onLine: '就在线上',
+			km: (km: string) => `${km} 公里`,
+			back: '所有地方',
+			why: (city: string) => `为什么是${city}`,
+			/** "金星天顶线，在莫斯科以东 60 公里". */
+			near: (line: string, km: string, side: 'east' | 'west') => `${line}，${side === 'east' ? '东' : '西'}边 ${km} 公里`,
+			through: (line: string) => `${line}，穿城而过`,
+			also: (list: string) => `附近还有：${list}。`
+		},
+		city: {
+			label: '查看一座城市',
+			placeholder: '城市，例如里斯本或东京',
+			near: '这里附近的线',
+			none: '这里 700 公里以内没有线。',
+			/** One line near the city: "以西 180 公里". */
+			distance: (km: string, side: 'east' | 'west') => `${side === 'east' ? '东' : '西'}边 ${km} 公里`,
+			strong: '在这里较强',
+			felt: '在这里能感受到',
+			angles: (rising: string, mc: string) => `在这里，你的上升星座会是${rising}，天顶会是${mc}。`
+		},
+		download: { text: '地点文本', imageSub: 'PNG · 地图和适合你的地方', textSub: '.txt · 每个主题适合你的地方' },
+		share: { nativeTitle: '我的占星地图' },
+		image: { brand: '占星地图' },
+		reading: {
+			more: '这座城市的其他主题',
+			get: '获取我的城市解读',
+			open: '打开我的城市解读',
+			privacy: '你的星盘（行星位置，绝不包括你的名字或出生信息）和这座城市的名称会发送给 Anthropic 的 Claude，用来撰写解读。这些数据不会用于训练，我们也不会保存它们。'
+		},
+		pair: { show: '显示适合你们俩的地方', title: '适合你们俩的地方', sub: '按对你们俩最好的城市给国家排序：靠近各自的线。', back: '回到我的地图' },
+		reflect: '仅供自我反思：这些线描述的是占星师在各个地方看到的倾向，而不是让你搬家或旅行的建议。'
+	},
 	/** "Questions people ask" at the bottom of each chart page, also given to search engines as FAQ markup. */
 	faq: {
 		title: '常见问题',
@@ -553,6 +621,18 @@ const zh: Messages = {
 					{ value: '1°', label: '每 72 年再多一度' },
 					{ value: '~80%', label: '的太阳会退回前一个星座' }
 				]
+			},
+			astro: {
+				title: '这些*线*是怎么画出来的',
+				body: [
+					'在你出生的那一分钟，每颗行星都在地球上的某处**升起**，在另一处**落下**，沿着一条经线**高悬头顶**，并沿着相对的另一条经线**位于脚下**。把这些地方连起来，每颗行星就有四条线。',
+					'占星师认为，在**靠近一条线**的地方，那颗行星的主题会更加突出。地球每四分钟自转一度，所以**出生时间**决定了这些线落在哪里。'
+				],
+				facts: [
+					{ value: '40', label: '条线：十颗行星各四条' },
+					{ value: '~100 公里', label: '4 分钟的时间差让一条线移动的距离' },
+					{ value: '0', label: '个能看到你在看哪里的地图服务' }
+				]
 			}
 		},
 		natal: [
@@ -575,6 +655,13 @@ const zh: Messages = {
 			{ q: '会保存任何信息吗？', a: '不会。你的星盘在你的浏览器中计算，你的出生信息不会离开浏览器。获取解读时只发送计算好的星盘，而且不会保留任何内容。' },
 			{ q: '使用哪种岁差和宫位制？', a: '使用 Lahiri 岁差（Ayanamsa），这是印度最常用的一种；宫位采用整宫制，与古典印度占星相同。' },
 			{ q: '什么是大运（Dasha）？', a: 'Vimshottari 大运体系把人的一生分成若干时期，每个时期由一颗行星主管。页面会显示你当前所处的大运、其中的小运，以及这个小运何时结束。' }
+		],
+		astro: [
+			{ q: '什么是占星地图？', a: '就是把你的本命星盘画在世界地图上：在你出生的那一分钟，每颗行星在哪里升起、落下、高悬头顶或位于脚下，连成一条条线。占星师用它来思考适合居住、工作或旅行的地方。' },
+			{ q: '我需要准确的出生时间吗？', a: '需要。地球每四分钟自转一度，所以 4 分钟的误差会让每条线在赤道上移动约 100 公里。没有出生时间，就画不出地图。' },
+			{ q: '离一条线多近才算数？', a: '大约 300 公里以内，通常认为这条线的影响较强；大约 700 公里以内，仍然能感受到。超出这个范围，就不会列在城市的结果里。' },
+			{ q: '我应该因为一条线而搬家吗？', a: '不应该。这些线描述的是占星师在各个地方看到的倾向，用于自我反思。搬家要考虑的远不止一张地图。' },
+			{ q: '会把任何信息发送到别处吗？', a: '绘制地图时不会：地图是在你的浏览器里，用网站自带的地图数据绘制的，你的出生信息和你查看的城市都不会离开浏览器。只有当你获取城市解读时，你星盘中的行星位置和那座城市的名称才会发送给 Anthropic 的 Claude，用来撰写解读，绝不包括你的名字或出生信息。' }
 		]
 	}
 };

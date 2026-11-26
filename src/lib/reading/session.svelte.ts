@@ -9,19 +9,22 @@ import type { Chart } from '$lib/astro/types';
 import { fetchReading, type ReadingOutcome } from './client';
 import { jdNow } from '$lib/vedic/dashaView';
 import { vedicRequest } from '$lib/vedic/vedicPayload';
-import { chartPayload, pairRequest, singleRequest } from './payload';
-import type { ReadingSection, ReadingTopic, SkyPayload, SkyTopic } from './types';
+import type { ThemeKey } from '$lib/map/places';
+import { chartPayload, cityRequest, pairRequest, singleRequest } from './payload';
+import type { CityPayload, ReadingSection, ReadingTopic, SkyPayload, SkyTopic } from './types';
 
 export type ReadingPlace = 'top' | 'bottom' | 'view';
-export type AnyTopic = ReadingTopic | PairTopic | SkyTopic;
+export type AnyTopic = ReadingTopic | PairTopic | SkyTopic | ThemeKey;
 
 /**
  * What readings are about. A sky source names its day and builds the day's sky only when a reading is asked for
  * (the date slider moves it many times a second); the entry keeps the sky that was sent, for its basis chips.
  */
 export type ReadingSource =
-	| Exclude<BasisContext, { mode: 'sky' }>
-	| { mode: 'sky'; chart: Chart; day: number; dateLabel: string; payload: () => SkyPayload };
+	| Exclude<BasisContext, { mode: 'sky' } | { mode: 'city' }>
+	| { mode: 'sky'; chart: Chart; day: number; dateLabel: string; payload: () => SkyPayload }
+	/** A city of the map: what is sent about it, its name as the page writes it (the view's title) and in English (the file). */
+	| { mode: 'city'; chart: Chart; city: CityPayload; cityLabel: string; fileLabel: string };
 
 export interface ReadingEntry {
 	topic: AnyTopic;
@@ -33,6 +36,9 @@ export interface ReadingEntry {
 	ctx: BasisContext;
 	/** A sky reading's day, as the page writes it (shown in the view's title, never sent). */
 	dateLabel?: string;
+	/** A city reading's city, as the page writes it (shown in the view's title) and in English (its file's name). */
+	cityLabel?: string;
+	fileLabel?: string;
 }
 
 type Fetcher = typeof fetchReading;
@@ -44,7 +50,8 @@ type Fetcher = typeof fetchReading;
 function sameSource(x: ReadingSource | null, y: ReadingSource | null): boolean {
 	if (x === y) return true;
 	if (!x || !y) return false;
-	const natal = (s: ReadingSource) => (s.mode === 'single' || s.mode === 'sky' ? s.chart : null);
+	// A city reading belongs to the map's chart: another city keeps the readings already written (each has its own key).
+	const natal = (s: ReadingSource) => (s.mode === 'single' || s.mode === 'sky' || s.mode === 'city' ? s.chart : null);
 	if (natal(x) && natal(y)) return natal(x) === natal(y);
 	if (x.mode === 'pair' && y.mode === 'pair') return x.a === y.a && x.b === y.b;
 	return x.mode === 'vedic' && y.mode === 'vedic' && x.chart === y.chart;
@@ -53,6 +60,7 @@ function sameSource(x: ReadingSource | null, y: ReadingSource | null): boolean {
 /** The same mode and, for a sky source, the same day: nothing for the buttons or the view to change. */
 function sameView(x: ReadingSource | null, y: ReadingSource | null): boolean {
 	if (!x || !y || x.mode !== y.mode) return x === y;
+	if (x.mode === 'city' && y.mode === 'city') return x.city.name === y.city.name && x.cityLabel === y.cityLabel;
 	return x.mode === 'sky' && y.mode === 'sky' ? x.day === y.day && x.dateLabel === y.dateLabel : true;
 }
 
@@ -73,7 +81,7 @@ export class ReadingSession {
 	}
 
 	/** A Vedic reading is about one chart: anything not 'pair' takes the single-chart wording. */
-	get mode(): 'single' | 'pair' | 'vedic' | 'sky' {
+	get mode(): 'single' | 'pair' | 'vedic' | 'sky' | 'city' {
 		return this.context?.mode ?? 'single';
 	}
 
@@ -96,6 +104,7 @@ export class ReadingSession {
 	/** A topic's reading in the current source: a sky reading belongs to its day. */
 	private key(topic: AnyTopic, ctx: ReadingSource | null = this.context): string {
 		if (ctx?.mode === 'sky') return `sky|${ctx.day}|${topic}`;
+		if (ctx?.mode === 'city') return `city|${ctx.city.name}|${ctx.city.country}|${topic}`;
 		return ctx?.mode === 'pair' ? `pair|${topic}` : `chart${ctx?.mode === 'single' && this.other ? '|other' : ''}|${topic}`;
 	}
 
@@ -115,10 +124,13 @@ export class ReadingSession {
 
 		// A sky reading's sky is built now, when it is asked for, and kept with the entry.
 		const sky = ctx.mode === 'sky' ? ctx.payload() : null;
-		const entryCtx: BasisContext = ctx.mode === 'sky' ? { mode: 'sky', chart: ctx.chart, sky: sky! } : ctx;
+		const entryCtx: BasisContext =
+			ctx.mode === 'sky' ? { mode: 'sky', chart: ctx.chart, sky: sky! } : ctx.mode === 'city' ? { mode: 'city', chart: ctx.chart } : ctx;
 		const entry = $state<ReadingEntry>({
 			topic, status: 'writing', sections: [], summary: null, reason: null, ctx: entryCtx,
-			dateLabel: ctx.mode === 'sky' ? ctx.dateLabel : undefined
+			dateLabel: ctx.mode === 'sky' ? ctx.dateLabel : undefined,
+			cityLabel: ctx.mode === 'city' ? ctx.cityLabel : undefined,
+			fileLabel: ctx.mode === 'city' ? ctx.fileLabel : undefined
 		});
 		this.entries.set(key, entry);
 		this.controllers.get(key)?.abort();
@@ -134,7 +146,9 @@ export class ReadingSession {
 					? vedicRequest(ctx.chart, topic as ReadingTopic, this.locale, jdNow())
 					: ctx.mode === 'sky'
 						? { mode: 'sky' as const, topic: topic as SkyTopic, locale: this.locale, chart: chartPayload(ctx.chart), sky: sky! }
-						: pairRequest(ctx.a, ctx.b, ctx.cross, topic as PairTopic, this.locale, true);
+						: ctx.mode === 'city'
+							? cityRequest(ctx.chart, topic as ThemeKey, this.locale, ctx.city)
+							: pairRequest(ctx.a, ctx.b, ctx.cross, topic as PairTopic, this.locale, true);
 		track('reading_request', { topic, place, mode });
 
 		void this.fetcher(

@@ -4,14 +4,14 @@
 	import { pagePath, type SitePage } from '$lib/i18n/locales';
 	import { tabSwitchProps } from '$lib/share/pairState';
 	import { warmLink } from '$lib/ui/warm';
-	import type { HomeTab } from './homeTabs';
+	import type { HomeTab, Pill } from './homeTabs';
 
 	/**
-	 * The switch at the top of the form: one chart, two people for compatibility, or the Vedic chart. On the home
-	 * page the first two switch in place and Vedic is a link to its page; on the Vedic page the first two are links
-	 * back home. `onpick` hears clicks and keys on the in-page tabs only; `onleave` runs before a link pill leaves
-	 * the page, so the page can save the form. Over a chart the switch stays, and `hrefs` points a pill at that
-	 * same chart on the other page instead of at an empty form.
+	 * The switch at the top of the form: one chart, two people for compatibility, the Vedic chart, or the
+	 * astrocartography map. On the home page the first two switch in place and Vedic and Map are links to their pages;
+	 * on those pages the others are links. `onpick` hears clicks and keys on the in-page tabs only; `onleave` runs
+	 * before a link pill leaves the page, so the page can save the form. Over a chart the switch stays, and `hrefs`
+	 * points a pill at that same chart on the other page instead of at an empty form.
 	 */
 	let {
 		tab = $bindable(),
@@ -22,25 +22,26 @@
 	}: {
 		tab?: HomeTab; onpick?: (tab: HomeTab) => void; page?: SitePage;
 		/** Before a link pill leaves the page, with the pill being followed. */
-		onleave?: (key: 'single' | 'pair' | 'vedic') => void;
+		onleave?: (key: Pill) => void;
 		/** Where a pill leads instead of the other page's empty form; such a pill is always a link. */
-		hrefs?: Partial<Record<'single' | 'pair' | 'vedic', string>>;
+		hrefs?: Partial<Record<Pill, string>>;
 	} = $props();
 	const m = $derived(i18n.m);
-	type Pill = HomeTab | 'vedic';
-	const PILLS: Pill[] = ['single', 'pair', 'vedic'];
+	const PILLS: Pill[] = ['single', 'pair', 'vedic', 'map'];
+	/** The page each pill belongs to. */
+	const PAGE: Record<Pill, SitePage> = { single: 'home', pair: 'compatibility', vedic: 'vedic', map: 'astrocartography' };
 	const id = $props.id();
 	/** Colours fade only after a tap or key: a page opened on the Compatibility tab shows it lit at once. */
 	let animate = $state(false);
 
-	const current = $derived<Pill>(page === 'vedic' ? 'vedic' : (tab ?? 'single'));
+	const current = $derived<Pill>(page === 'vedic' ? 'vedic' : page === 'astrocartography' ? 'map' : (tab ?? 'single'));
+	/** The pills that switch in place: Natal and Match on the home page, none elsewhere. */
+	const inPage = (key: Pill) => (page === 'home' || page === 'compatibility') && (key === 'single' || key === 'pair');
 	/** A pill that opens another page rather than a tab on this one. */
-	const isLink = (key: Pill) => hrefs?.[key] !== undefined || (page === 'vedic' ? key !== 'vedic' : key === 'vedic');
-	const href = (key: Pill) =>
-		hrefs?.[key] ??
-		pagePath(i18n.locale, key === 'vedic' ? 'vedic' : key === 'pair' ? 'compatibility' : 'home');
-	const label = (key: Pill) => (key === 'single' ? m.home.single : key === 'pair' ? m.home.pair : m.home.vedic);
-	const fullLabel = (key: Pill) => (key === 'single' ? m.home.singleFull : key === 'pair' ? m.home.pairFull : m.home.vedicFull);
+	const isLink = (key: Pill) => hrefs?.[key] !== undefined || (key !== current && !inPage(key));
+	const href = (key: Pill) => hrefs?.[key] ?? pagePath(i18n.locale, PAGE[key]);
+	const label = (key: Pill) => m.home[key];
+	const fullLabel = (key: Pill) => m.home[`${key}Full`];
 
 	function pick(next: HomeTab) {
 		if (next === tab) return;
@@ -73,7 +74,7 @@
 		const next = PILLS[e.key === 'Home' ? 0 : e.key === 'End' ? n - 1 : (i + (e.key === 'ArrowRight' ? 1 : -1) + n) % n];
 		// Over a chart (hrefs set) an arrow only moves the focus, Enter or Space opens: an arrow must not drop the
 		// pair or a half-typed second person.
-		if (!hrefs && !isLink(next) && next !== 'vedic') pick(next);
+		if (!hrefs && !isLink(next) && inPage(next)) pick(next as HomeTab);
 		document.getElementById(`${id}-${next}`)?.focus();
 	}
 </script>
@@ -90,21 +91,24 @@
 		{:else}
 			<button
 				type="button" class="tab" class:on={current === key} id="{id}-{key}" role="tab" aria-label={fullLabel(key)}
-				aria-selected={current === key} tabindex={current === key ? 0 : -1} onclick={() => key !== 'vedic' && pick(key)}
+				aria-selected={current === key} tabindex={current === key ? 0 : -1} onclick={() => inPage(key) && pick(key as HomeTab)}
 			>{label(key)}</button>
 		{/if}
 	{/each}
 </div>
 
 <style>
-	/* One segmented control in the pair pills' style: three equal parts, the open one outlined in gold. */
-	.tabs { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.25rem; padding: 0.25rem; margin: 0 0 1.75rem; border: 1px solid var(--line); border-radius: 999px; }
+	/* One segmented control in the pair pills' style: four parts, each as wide as its word needs and sharing what is
+	   left, the open one outlined in gold. */
+	.tabs { display: flex; gap: 0.25rem; padding: 0.25rem; margin: 0 0 1.75rem; border: 1px solid var(--line); border-radius: 999px; }
 	.tabs:focus { outline: none; }
-	.tab { min-width: 0; min-height: 2.75rem; padding: 0 0.375rem; border: 1px solid transparent; border-radius: 999px; background: transparent; font: 500 0.875rem var(--sans); color: var(--dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+	.tab { flex: 1 1 auto; min-width: 0; min-height: 2.75rem; padding: 0 0.5rem; border: 1px solid transparent; border-radius: 999px; background: transparent; font: 500 0.875rem var(--sans); color: var(--dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 	/* A link pill looks like the buttons beside it: text centred in the same 44px pill. */
 	a.tab { display: block; line-height: calc(2.75rem - 2px); text-align: center; text-decoration: none; transition: background 0.2s, color 0.2s, border-color 0.2s; }
 	.tab:hover { color: var(--ink); transform: none; }
 	.tab:focus-visible { outline: 2px solid var(--metal); outline-offset: 2px; }
 	.tabs:not(.animate) .tab { transition: none; }
 	.tab.on { background: color-mix(in srgb, var(--metal) 16%, transparent); border-color: var(--metal); color: var(--ink); }
+	/* Narrow phones: a little smaller, so the longest words (Натальная, Zgodność) still fit. */
+	@media (max-width: 25em) { .tab { padding: 0 0.3125rem; font-size: 0.8125rem; } }
 </style>

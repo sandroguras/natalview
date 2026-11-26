@@ -1,4 +1,5 @@
 // The shape the model must answer in (structured output). 'none' stands in for null, so every field is a plain enum.
+import { MAP_PLANETS } from '$lib/astro/lines';
 import { ROW_ORDER } from '$lib/astro/types';
 import type { ReadingSection } from '$lib/reading/types';
 import { GRAHA_ORDER } from '$lib/vedic/types';
@@ -48,6 +49,9 @@ export const READING_SCHEMA = readingSchema([...ROW_ORDER], ['A', 'B', 'none'], 
 
 /** A Jyotish reading: a basis item is a graha or the lagna, a sign aspect (drishti) or the current period. */
 export const VEDIC_READING_SCHEMA = readingSchema([...GRAHA_ORDER, 'lagna'], ['none'], ['none', 'drishti', 'period'], [...GRAHA_ORDER, 'none']);
+
+/** A city reading: a basis item is the natal placement of a planet whose line runs near the city. */
+export const CITY_READING_SCHEMA = readingSchema([...MAP_PLANETS], ['none'], ['none'], ['none']);
 
 /** A sky reading: a natal placement or aspect ("none"), a planet of the day ("sky", aspect "none") or a transit ("sky", its aspect, the natal point). */
 export const SKY_READING_SCHEMA = readingSchema([...ROW_ORDER], ['sky', 'none'], [...ASPECTS, 'none'], [...ROW_ORDER, 'none']);

@@ -14,7 +14,9 @@ export const sameAsEnglish: string[] = [
 	'table.separatingShort',
 	'table.modes.cardinal',
 	'table.modes.mutable',
-	'home.single', 'vedic.d9', 'vedic.table.nakshatra', 'vedic.table.pada'
+	'home.single', 'vedic.d9', 'vedic.table.nakshatra', 'vedic.table.pada',
+	// "Venus naciente": the planet, then the word for the line, as in English.
+	'astro.line', 'astro.places.km', 'astro.kindShort.asc', 'astro.kindShort.dsc', 'astro.kindShort.mc', 'astro.kindShort.ic'
 ];
 
 const es: Messages = {
@@ -32,13 +34,15 @@ const es: Messages = {
 		pairLede: 'Tú y alguien que te importa: mira dónde se encuentran las dos cartas.'
 	},
 	home: {
-		tabsLabel: 'Carta natal, compatibilidad o carta védica',
+		tabsLabel: 'Carta natal, compatibilidad, carta védica o mapa de astrocartografía',
 		single: 'Natal',
 		pair: 'Pareja',
 		vedic: 'Védica',
+		map: 'Mapa',
 		singleFull: 'Carta natal',
 		pairFull: 'Compatibilidad',
-		vedicFull: 'Carta védica (Jyotish)'
+		vedicFull: 'Carta védica (Jyotish)',
+		mapFull: 'Mapa de astrocartografía'
 	},
 	header: {
 		themeToggle: 'Cambiar entre modo claro y oscuro',
@@ -526,6 +530,68 @@ const es: Messages = {
 		readingOn: (date: string) => `para tu cielo del ${date}`,
 		viewTitle: (date: string) => `Tu cielo · ${date}`
 	},
+	/** The astrocartography page: the birth chart's planets as lines on a world map. */
+	astro: {
+		head: {
+			title: 'Astrocartografía gratis: dónde son más fuertes tus planetas | NatalView',
+			description: 'Tu mapa de astrocartografía, gratis y sin registro: dónde salía, se ponía o estaba en el cenit cada planeta de tu carta natal, y qué líneas pasan cerca de cualquier ciudad.'
+		},
+		titleBefore: 'Tus planetas,',
+		titleAccent: 'en el mapa del mundo.',
+		lede: 'Descubre las ciudades que mejor te van según la astrología: para el amor, la carrera, el hogar y más. Son los lugares cerca de las líneas de tus planetas en el minuto de tu nacimiento.',
+		timeNote: 'El mapa necesita tu hora de nacimiento: cada 4 minutos de error mueven las líneas unos 100 km.',
+		needTime: 'El mapa necesita una hora de nacimiento. La Tierra gira un grado cada cuatro minutos, así que sin ella las líneas podrían pasar por cualquier sitio. Añade la hora, aunque sea aproximada, o mira tu carta sin ella.',
+		seeChart: 'Ver mi carta sin la hora',
+		showMap: 'Ver mis mejores ciudades',
+		/** Read after the planet's name: "Venus naciente", "Saturno en el nadir". */
+		kinds: { asc: 'naciente', dsc: 'poniente', mc: 'en el cenit', ic: 'en el nadir' },
+		kindShort: { asc: 'AS', dsc: 'DS', mc: 'MC', ic: 'IC' },
+		line: (planet: string, kind: string) => `${planet} ${kind}`,
+		/** What the places are ranked for: the pills over the map. */
+		themes: { overall: 'En general', love: 'Amor', career: 'Carrera', home: 'Hogar y calma', luck: 'Suerte y expansión', creative: 'Creatividad' },
+		themesLabel: 'Para qué son los lugares',
+		map: {
+			label: 'Mapa del mundo con tus líneas planetarias y los lugares que te sientan bien',
+			zoomIn: 'Acercar',
+			zoomOut: 'Alejar',
+			/** The button that turns the flat map into a globe, and back. */
+			globe: 'Globo',
+			flat: 'Mapa plano'
+		},
+		places: {
+			title: 'Lugares que te sientan bien',
+			sub: 'Países ordenados por su mejor ciudad: cuanto más cerca pasan tus líneas de este tema, más arriba.',
+			onLine: 'sobre una línea',
+			km: (km: string) => `${km} km`,
+			back: 'Todos los lugares',
+			why: (city: string) => `Por qué ${city}`,
+			/** "Venus en el cenit, a 60 km al este de Moscú". */
+			near: (line: string, km: string, side: 'east' | 'west') => `${line}, a ${km} km al ${side === 'east' ? 'este' : 'oeste'}`,
+			through: (line: string) => `${line}, que pasa por la ciudad`,
+			also: (list: string) => `También cerca: ${list}.`
+		},
+		city: {
+			label: 'Consultar una ciudad',
+			placeholder: 'Ciudad, p. ej. Lisboa o Tokio',
+			near: 'Líneas cerca de aquí',
+			none: 'No hay líneas a menos de 700 km de aquí.',
+			distance: (km: string, side: 'east' | 'west') => `${km} km al ${side === 'east' ? 'este' : 'oeste'}`,
+			strong: 'fuerte aquí',
+			felt: 'se nota aquí',
+			angles: (rising: string, mc: string) => `Aquí tu Ascendente estaría en ${rising} y tu Medio Cielo en ${mc}.`
+		},
+		download: { text: 'Lugares como texto', imageSub: 'PNG · el mapa y tus lugares', textSub: '.txt · tus lugares para cada tema' },
+		share: { nativeTitle: 'Mi mapa de astrocartografía' },
+		image: { brand: 'Astrocartografía' },
+		reading: {
+			more: 'Esta ciudad para otro tema',
+			get: 'Obtener mi lectura de la ciudad',
+			open: 'Abrir mi lectura de la ciudad',
+			privacy: 'Tu carta (las posiciones de los planetas, nunca tu nombre ni tus datos de nacimiento) y el nombre de esta ciudad se envían a Claude de Anthropic para escribir la lectura. No se usan para entrenar, y no guardamos ninguno de los dos.'
+		},
+		pair: { show: 'Ver lugares para los dos', title: 'Lugares para los dos', sub: 'Países según su mejor ciudad para ambos: cerca de las líneas de cada uno.', back: 'Volver a mi mapa' },
+		reflect: 'Para el autoconocimiento: las líneas describen tendencias que los astrólogos ven en los lugares, no un consejo para mudarte o viajar.'
+	},
 	/** "Questions people ask" at the bottom of each chart page, also given to search engines as FAQ markup. */
 	faq: {
 		title: 'Preguntas frecuentes',
@@ -569,6 +635,18 @@ const es: Messages = {
 					{ value: '1°', label: 'más cada 72 años' },
 					{ value: '~80%', label: 'de los Soles retroceden un signo' }
 				]
+			},
+			astro: {
+				title: 'Cómo se trazan las *líneas*',
+				body: [
+					'En el minuto en que naciste, cada planeta **salía** en algún lugar de la Tierra, **se ponía** en otro, estaba **en el cenit** a lo largo de un meridiano y **en el nadir** a lo largo del meridiano opuesto. Al unir esos lugares salen cuatro líneas por planeta.',
+					'Los astrólogos leen un lugar **cerca de una línea** como un sitio donde los temas de ese planeta pasan a primer plano. La Tierra gira un grado cada cuatro minutos, así que la **hora de nacimiento** decide por dónde pasan las líneas.'
+				],
+				facts: [
+					{ value: '40', label: 'líneas: cuatro por cada uno de los diez planetas' },
+					{ value: '~100 km', label: 'se desplaza una línea con 4 minutos de diferencia' },
+					{ value: '0', label: 'servicios de mapas que ven dónde miras' }
+				]
 			}
 		},
 		natal: [
@@ -591,6 +669,13 @@ const es: Messages = {
 			{ q: '¿Se guarda algo?', a: 'No. Tu carta se calcula en tu navegador y tus datos de nacimiento nunca salen de él. Una lectura envía solo la carta calculada, y no se guarda nada.' },
 			{ q: '¿Qué ayanamsa y qué casas usa?', a: 'La ayanamsa Lahiri, la más usada en la India, y casas de signos enteros, como en el Jyotish clásico.' },
 			{ q: '¿Qué son los periodos (dashas)?', a: 'El sistema de dashas Vimshottari divide la vida en periodos, cada uno regido por un planeta. La página muestra el periodo en el que estás ahora, su subperiodo y cuándo termina ese subperiodo.' }
+		],
+		astro: [
+			{ q: '¿Qué es la astrocartografía?', a: 'Un mapa del mundo de tu carta natal: las líneas donde cada planeta salía, se ponía, estaba en el cenit o en el nadir en el minuto en que naciste. Los astrólogos lo usan para pensar en lugares donde vivir, trabajar o viajar.' },
+			{ q: '¿Necesito mi hora exacta de nacimiento?', a: 'Sí. La Tierra gira un grado cada cuatro minutos, así que 4 minutos de error mueven cada línea unos 100 km en el ecuador. Sin la hora no hay mapa.' },
+			{ q: '¿A qué distancia de una línea cuenta?', a: 'A menos de unos 300 km una línea suele considerarse fuerte, y hasta unos 700 km todavía se nota. Más allá no aparece en la lista de una ciudad.' },
+			{ q: '¿Debería mudarme por una línea?', a: 'No. Las líneas describen tendencias que los astrólogos ven en los lugares, para el autoconocimiento. Una mudanza depende de mucho más que de un mapa.' },
+			{ q: '¿Se envía algo a algún sitio?', a: 'Para el mapa, no: se dibuja en tu navegador a partir de datos cartográficos que vienen con la web, y tus datos de nacimiento y las ciudades que consultas nunca salen de él. Solo cuando pides la lectura de una ciudad, las posiciones de los planetas de tu carta y el nombre de esa ciudad se envían a Claude de Anthropic para escribirla, nunca tu nombre ni tus datos de nacimiento.' }
 		]
 	}
 };

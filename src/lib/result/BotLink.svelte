@@ -5,10 +5,10 @@
 
 	/**
 	 * The chart bot on Telegram, where readings are sold for Stars. On the result panels (the chart, the pair, the
-	 * Vedic chart) a quiet row with a line under its name, the pair's about the bot's compatibility reading; where the
+	 * Vedic chart, the map) a quiet row with a line under its name, the pair's about the bot's compatibility reading; where the
 	 * free questions run out, an outlined button with `label`. Counted as click_bot by `place`.
 	 */
-	let { place, label }: { place: 'result' | 'pair' | 'vedic' | 'question'; label?: string } = $props();
+	let { place, label }: { place: 'result' | 'pair' | 'vedic' | 'question' | 'map'; label?: string } = $props();
 	const m = $derived(i18n.m);
 	const title = $derived(place === 'pair' ? m.bot.pairTitle : m.bot.title);
 	const sub = $derived(place === 'pair' ? m.bot.pairSub : m.bot.sub);

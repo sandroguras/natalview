@@ -15,6 +15,7 @@ const HOUSE_LETTER: Record<HouseSystem, string> = {
 const SEFLG_SWIEPH = 2;
 const SEFLG_SPEED = 256;
 const SEFLG_SIDEREAL = 65536;
+const SEFLG_EQUATORIAL = 2048;
 const SE_SIDM_LAHIRI = 1;
 /** Placidus and Koch are undefined near the poles; above this latitude we use Porphyry. */
 const POLAR_LATITUDE = 66.5;
@@ -49,6 +50,20 @@ const norm = (x: number) => ((x % 360) + 360) % 360;
 export function bodyPosition(jdUT: number, body: SweBody, zodiac: Zodiac): { lon: number; speed: number } {
 	const r = engine().calc_ut(jdUT, SWE_ID[body], SEFLG_SWIEPH | SEFLG_SPEED | flags(zodiac));
 	return { lon: norm(r[0]), speed: r[3] };
+}
+
+/**
+ * Where a body is on the sky's equator: right ascension and declination in degrees, apparent, of date. Independent
+ * of the zodiac: these are the body's real place in the sky, which is what the astrocartography lines follow.
+ */
+export function equatorialPosition(jdUT: number, body: SweBody): { ra: number; dec: number } {
+	const r = engine().calc_ut(jdUT, SWE_ID[body], SEFLG_SWIEPH | SEFLG_EQUATORIAL);
+	return { ra: norm(r[0]), dec: r[1] };
+}
+
+/** Greenwich apparent sidereal time, in degrees. */
+export function siderealTimeDeg(jdUT: number): number {
+	return norm(engine().sidtime(jdUT) * 15);
 }
 
 /** ΔT (TT − UT) in seconds, as Swiss Ephemeris models it. */

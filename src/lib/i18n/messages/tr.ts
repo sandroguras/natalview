@@ -4,7 +4,10 @@ import type { Messages } from '../index';
 export const checkedOnPhone: string[] = ['buttons.copyLink'];
 
 /** Key paths that are rightly identical to English in this language (e.g. a planet name). */
-export const sameAsEnglish: string[] = ['pair.numbered', 'pair.orb', 'reading.orb', 'bodies.mars', 'bodies.lilith', 'bodies.vertex'];
+export const sameAsEnglish: string[] = [
+	'pair.numbered', 'pair.orb', 'reading.orb', 'bodies.mars', 'bodies.lilith', 'bodies.vertex',
+	'astro.kindShort.asc', 'astro.kindShort.dsc', 'astro.kindShort.mc', 'astro.kindShort.ic', 'astro.places.km'
+];
 
 const tr: Messages = {
 	head: {
@@ -21,13 +24,15 @@ const tr: Messages = {
 		pairLede: 'Sen ve değer verdiğin biri: haritalarınızın nerede buluştuğunu gör.'
 	},
 	home: {
-		tabsLabel: 'Doğum haritası, uyum ya da Vedik harita',
+		tabsLabel: 'Doğum haritası, uyum, Vedik harita ya da astrokartografi haritası',
 		single: 'Doğum',
 		pair: 'Uyum',
 		vedic: 'Vedik',
+		map: 'Harita',
 		singleFull: 'Doğum haritası',
 		pairFull: 'Uyum',
-		vedicFull: 'Vedik harita (Jyotish)'
+		vedicFull: 'Vedik harita (Jyotish)',
+		mapFull: 'Astrokartografi haritası'
 	},
 	header: {
 		themeToggle: 'Açık ya da koyu moda geç',
@@ -513,6 +518,69 @@ const tr: Messages = {
 		readingOn: (date: string) => `${date} tarihindeki gökyüzün için`,
 		viewTitle: (date: string) => `Gökyüzün · ${date}`
 	},
+	/** The astrocartography page: the birth chart's planets as lines on a world map. */
+	astro: {
+		head: {
+			title: 'Astrokartografi haritası: gezegenlerin nerede en güçlü, ücretsiz | NatalView',
+			description: 'Astrokartografi haritan, ücretsiz ve üyelik gerektirmeden: doğum haritandaki her gezegenin nerede doğduğu, battığı ya da tam tepede olduğu ve herhangi bir şehrin yakınından hangi çizgilerin geçtiği.'
+		},
+		titleBefore: 'Gezegenlerin,',
+		titleAccent: 'dünya haritasında.',
+		lede: 'Astrolojik olarak sana en uygun şehirleri bul: aşk, kariyer, ev ve daha fazlası için. Bunlar, doğduğun dakikadaki gezegen çizgilerine yakın yerler.',
+		timeNote: 'Harita için doğum saatin gerekiyor: her 4 dakikalık hata, çizgileri yaklaşık 100 km kaydırır.',
+		needTime: 'Bu harita için doğum saati gerekir. Dünya her dört dakikada bir derece döner; saat olmadan çizgiler herhangi bir yerden geçebilir. Saati, kabaca da olsa ekle ya da doğum haritanı saat olmadan gör.',
+		seeChart: 'Doğum haritamı saat olmadan gör',
+		showMap: 'En iyi şehirlerimi göster',
+		/** The four kinds of line, before the planet in `line`: "Doğan Venüs", "Dipteki Satürn". */
+		kinds: { asc: 'doğan', dsc: 'batan', mc: 'tepedeki', ic: 'dipteki' },
+		kindShort: { asc: 'AS', dsc: 'DS', mc: 'MC', ic: 'IC' },
+		line: (planet: string, kind: string) => `${kind.charAt(0).toLocaleUpperCase('tr')}${kind.slice(1)} ${planet}`,
+		/** What the places are ranked for: the pills over the map. */
+		themes: { overall: 'Genel olarak', love: 'Aşk', career: 'Kariyer', home: 'Ev ve huzur', luck: 'Şans ve gelişim', creative: 'Yaratıcılık' },
+		themesLabel: 'Yerlerin neye iyi geldiği',
+		map: {
+			label: 'Gezegen çizgilerini ve sana uyan yerleri gösteren dünya haritası',
+			zoomIn: 'Yakınlaştır',
+			zoomOut: 'Uzaklaştır',
+			/** The button that turns the flat map into a globe, and back. */
+			globe: 'Küre',
+			flat: 'Düz harita'
+		},
+		places: {
+			title: 'Sana uyan yerler',
+			sub: 'Ülkeler en iyi şehirlerine göre sıralanır: bu konudaki çizgilerin ne kadar yakınsa, o kadar üstte.',
+			onLine: 'bir çizgi üstünde',
+			km: (km: string) => `${km} km`,
+			back: 'Tüm yerler',
+			why: (city: string) => `Neden ${city}`,
+			/** The city first, with no suffix to add: "Moskova: Tepedeki Venüs, 60 km doğuda". */
+			near: (line: string, km: string, side: 'east' | 'west') => `${line}, ${km} km ${side === 'east' ? 'doğuda' : 'batıda'}`,
+			through: (line: string) => `${line}, şehrin tam içinden geçiyor`,
+			also: (list: string) => `Ayrıca yakınında: ${list}.`
+		},
+		city: {
+			label: 'Bir şehre bak',
+			placeholder: 'Şehir, ör. Lizbon veya Tokyo',
+			near: 'Buraya yakın çizgiler',
+			none: 'Buraya 700 km’den yakın çizgi yok.',
+			/** One line near the city: "180 km batıda". */
+			distance: (km: string, side: 'east' | 'west') => `${km} km ${side === 'east' ? 'doğuda' : 'batıda'}`,
+			strong: 'burada güçlü',
+			felt: 'burada hissedilir',
+			angles: (rising: string, mc: string) => `Burada Yükselen’in ${rising}, MC’n de ${mc} olurdu.`
+		},
+		download: { text: 'Yerler metin olarak', imageSub: 'PNG · harita ve yerlerin', textSub: '.txt · her tema için yerlerin' },
+		share: { nativeTitle: 'Astrokartografi haritam' },
+		image: { brand: 'Astrokartografi' },
+		reading: {
+			more: 'Bu şehir başka bir tema için',
+			get: 'Şehir yorumunu al',
+			open: 'Şehir yorumunu aç',
+			privacy: 'Yorumu yazabilmesi için haritan (adın ve doğum bilgilerin değil, yalnızca gezegen konumları) ve bu şehrin adı Anthropic’in Claude modeline gönderilir. Eğitim için kullanılmaz; ikisini de saklamayız.'
+		},
+		pair: { show: 'İkiniz için yerleri göster', title: 'İkiniz için yerler', sub: 'Ülkeler ikiniz için en iyi şehirlerine göre: her birinizin çizgilerine yakın.', back: 'Haritama dön' },
+		reflect: 'Kendini tanımak için: çizgiler astrologların yerlerde gördüğü eğilimleri anlatır; taşınma ya da seyahat tavsiyesi değildir.'
+	},
 	/** "Questions people ask" at the bottom of each chart page, also given to search engines as FAQ markup. */
 	faq: {
 		title: 'Sık sorulan sorular',
@@ -556,6 +624,18 @@ const tr: Messages = {
 					{ value: '1°', label: 'her 72 yılda bir daha' },
 					{ value: '~80%', label: 'kişinin Güneş’i bir burç geriye düşer' }
 				]
+			},
+			astro: {
+				title: '*Çizgiler* nasıl çizilir',
+				body: [
+					'Doğduğun dakikada her gezegen Dünya’nın bir yerinde **doğuyor**, başka bir yerinde **batıyor**, bir meridyen boyunca **tam tepede**, karşı meridyen boyunca da **tam dipte**, yani yerin tam altında duruyordu. Bu yerleri birleştirince her gezegen için dört çizgi çıkar.',
+					'Astrologlar **bir çizginin yakınındaki** bir yeri, o gezegenin temalarının orada öne çıktığı bir yer olarak okur. Dünya her dört dakikada bir derece döner, bu yüzden çizgilerin nereye düşeceğini **doğum saati** belirler.'
+				],
+				facts: [
+					{ value: '40', label: 'çizgi: on gezegenin her biri için dört' },
+					{ value: '~100 km', label: '4 dakikalık farkla bir çizginin kaydığı mesafe' },
+					{ value: '0', label: 'nereye baktığını gören harita servisi' }
+				]
 			}
 		},
 		natal: [
@@ -578,6 +658,13 @@ const tr: Messages = {
 			{ q: 'Bir şey saklanıyor mu?', a: 'Hayır. Haritan tarayıcında hesaplanır ve doğum bilgilerin tarayıcından hiç çıkmaz. Yorum için yalnızca hesaplanmış harita gönderilir ve hiçbir şey saklanmaz.' },
 			{ q: 'Hangi ayanamşa ve evler kullanılıyor?', a: 'Hindistan’da en çok kullanılan Lahiri ayanamşası ve klasik Jyotish’teki gibi tam burç evleri.' },
 			{ q: 'Dönemler (daşalar) nedir?', a: 'Vimşottari daşa sistemi hayatı, her biri bir gezegenin yönettiği dönemlere ayırır. Sayfa, şu an içinde bulunduğun dönemi, alt dönemini ve bu alt dönemin ne zaman bittiğini gösterir.' }
+		],
+		astro: [
+			{ q: 'Astrokartografi nedir?', a: 'Doğum haritanın dünya haritası üzerindeki hâli: doğduğun dakikada her gezegenin doğduğu, battığı, tam tepede ya da yerin tam altında olduğu yerlerin çizgileri. Astrologlar bunu yaşamak, çalışmak ya da seyahat etmek için yerler düşünürken kullanır.' },
+			{ q: 'Kesin doğum saatime ihtiyacım var mı?', a: 'Evet. Dünya her dört dakikada bir derece döner, bu yüzden 4 dakikalık bir hata ekvatorda her çizgiyi yaklaşık 100 km kaydırır. Saat olmadan harita çıkmaz.' },
+			{ q: 'Bir çizgiye ne kadar yakın olmak gerekir?', a: 'Yaklaşık 300 km içindeki bir çizgi genellikle güçlü, yaklaşık 700 km’ye kadar olanı da hâlâ hissedilir diye okunur. Daha uzaktaki çizgiler bir şehir için listelenmez.' },
+			{ q: 'Bir çizgi yüzünden taşınmalı mıyım?', a: 'Hayır. Çizgiler, kendini tanıman için astrologların yerlerde gördüğü eğilimleri anlatır. Taşınma kararı bir haritadan çok daha fazlasına bağlıdır.' },
+			{ q: 'Bir yere bir şey gönderiliyor mu?', a: 'Harita için hiçbir şey gönderilmez: siteyle birlikte gelen harita verilerinden tarayıcında oluşturulur; doğum bilgilerin ve baktığın şehirler tarayıcından hiç çıkmaz. Yalnızca bir şehir yorumu istediğinde, yorumu yazabilmesi için doğum haritandaki gezegen konumları ve o şehrin adı Anthropic’in Claude modeline gönderilir; adın ve doğum bilgilerin asla gönderilmez.' }
 		]
 	}
 };

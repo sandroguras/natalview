@@ -35,6 +35,7 @@ class PeopleStore {
 	}
 
 	load() {
+		if (this.ready) return;
 		// Blocked site data makes even reading `localStorage` throw: then nobody is saved, and the page still works.
 		const storage = local();
 		this.list = storage ? readPeople(storage) : [];
@@ -59,6 +60,8 @@ class PeopleStore {
 	}
 	/** The new (or renamed) person's id; null when the browser refused to store it. */
 	add(p: Omit<Person, 'id'>): string | null {
+		// A page that never read the list must not write a list of one over everyone saved.
+		this.load();
 		const r = addPerson(this.list, p);
 		return this.commit(r.people) ? r.id : null;
 	}

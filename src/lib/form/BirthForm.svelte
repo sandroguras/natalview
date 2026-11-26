@@ -20,8 +20,8 @@
 		chip?: Chip;
 		/** The button's text, when it is not "Cast my chart" or "Show compatibility". */
 		submitLabel?: string;
-		/** 'node': the settings block holds only the node (the Vedic page fixes zodiac and houses itself). */
-		settingsMode?: 'full' | 'node';
+		/** 'node': the settings block holds only the node (the Vedic page fixes zodiac and houses itself); 'none': no settings. */
+		settingsMode?: 'full' | 'node' | 'none';
 		/** Under the heading, before the fields: the saved people to pick from instead of typing. */
 		above?: Snippet;
 	} = $props();
@@ -201,8 +201,10 @@
 
 	<!-- Closed by default (as before eb7ef18): friends testing the site were baffled by zodiac, houses and node, and
 	     most people keep the defaults. The closed row says what is set, so nobody has to open it to know. -->
-	{#if second}
+	{#if second && settingsMode !== 'none'}
 		<p class="fine same">{msg.pair.sameSettings(settingNames(second.settings))}</p>
+	{:else if settingsMode === 'none'}
+		<!-- No settings: the page's result doesn't depend on them (the astrocartography lines). -->
 	{:else}
 	<details class="settings">
 		<summary>

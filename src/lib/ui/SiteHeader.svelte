@@ -22,7 +22,7 @@
 
 <header class="top">
 	<!-- Elsewhere than the home page, the logo leads back to it (the Western chart). -->
-	{#if page === 'vedic'}
+	{#if page === 'vedic' || page === 'astrocartography'}
 		<a class="word home" href={pagePath(i18n.locale, 'home')} data-sveltekit-reload data-warm {@attach warmLink}>{@render logo()}</a>
 	{:else}
 		<div class="word">{@render logo()}</div>

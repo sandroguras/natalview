@@ -32,6 +32,15 @@ Live at https://natalview.com, in 13 languages.
 - A Jyotish chart at `/vedic`: the square chart in North or South Indian style, sidereal (Lahiri) with whole-sign houses, nakshatras and padas, the navamsa (D9), and sign aspects.
 - The Vimshottari periods: the period running now and the timeline of all nine, and a Jyotish reading with a focus on personality, love and relationships, or work and purpose.
 
+**The world map (astrocartography)**
+- At `/astrocartography` (the Map pill over every form): where each of the ten planets was rising, setting, overhead (MC) or underfoot (IC) at the birth minute, as 40 lines (`src/lib/astro/lines.ts`, checked against Astronomy Engine to about 1 km). Needs a birth time: 4 minutes move the lines about 100 km.
+- Places first: pick what they're for (best overall, love, career, home, luck, creativity) and the countries are ranked by their best city, each city scored by how near it lies to that theme's lines (`src/lib/map/places.ts`, 1,600 cities of 300,000 people or more). The map draws only those lines, traced by a laser like the wheel's aspects while the table's rows land, and lights the fitting countries and cities.
+- Picking a city flies into it, lights its built-up area, re-draws its lines with a dotted line and the distance to each, and says why, with what each line brings (`src/lib/content/astro/<lang>.json`) and any hard line near it. Globe or flat map.
+- "Get my city reading": Claude writes what the city may bring, tied to the reader's own chart (one person's map).
+- The map is MapLibre on a basemap that ships with the site (`static/data/map/basemap.pmtiles`, Natural Earth), never a map service (`src/lib/map/engine.ts`).
+- Check a city: the lines within 700 km with distance and side (strong under 300 km), and the Rising and Midheaven there. Cities checked or picked are never sent anywhere, analytics included.
+- A link carries the birth after the `#` like the other pages.
+
 **Reading**
 - "Get my reading" writes a free reading on the page with Anthropic's Claude (Haiku), in the page's language, streamed as it's written.
 - Pick a focus: personality, love and relationships, work and purpose, or the year ahead.
@@ -83,6 +92,7 @@ Every page names its other language versions (hreflang). `/sitemap.xml` lists ev
 
 - No real birth data anywhere in the repository, including tests and fixtures.
 - Names never go to the server: reading requests carry only `marks: true`, and the server makes stand-in names from Sun signs. A question is the visitor's own text: the view says what is sent and asks them to leave out what they wouldn't send. It is never logged.
+- A city reading (on the map) sends the computed chart, the city's name and country and the reader's lines near it (`src/lib/server/reading/cityPrompt.ts`): never the birth date, time or place, nor a name.
 - Analytics (Vercel Web Analytics) gets event names, settings and the page language only. `src/lib/analytics.ts` drops anything that looks like a date or time and cuts the `#` part off every URL.
 
 ## Develop
@@ -102,6 +112,7 @@ Readings need `ANTHROPIC_API_KEY` in the environment (`.env` locally, project se
 - `npm run build:places` rebuilds the city data in `static/data/places/` from GeoNames (downloads about 220 MB into `.cache/`). The result is committed. `npm run check:places` checks its size.
 - `scripts/fetch-horizons.mjs` refreshes the JPL Horizons test fixtures in `tests/fixtures/`.
 - Reference charts from Astro.com are in `tests/reference/`.
+- The astrocartography map's data in `static/data/map/` is built by scripts and committed: `node scripts/build-map-cities.mjs` (the cities it ranks, from the places data), `python3 scripts/build-map-outlines.py` (each city's outline, from Natural Earth's urban areas; needs numpy, pillow, scipy, scikit-image), `python3 scripts/build-map-names.py` (the cities' names in each language, from Natural Earth's places) and `bash scripts/build-basemap.sh` (the basemap, one PMTiles file from Natural Earth, built with tippecanoe and read with range requests: no map service is asked for anything).
 
 Where things live in `src/lib/`:
 
@@ -112,6 +123,7 @@ Where things live in `src/lib/`:
 | `form/` | Birth data form and settings |
 | `wheel/`, `sky/` | The wheel and the background sky |
 | `table/` | Chart and pair data tables |
+| `map/` | The astrocartography map: places ranked by theme, the MapLibre engine, the city check and map links |
 | `result/` | The result page: actions, reading button and view, pair view |
 | `reading/` | What a reading sends (computed chart only) and the client that streams it |
 | `server/reading/` | The one server route (`src/routes/api/reading/`): prompt, Claude call, checks on the output |

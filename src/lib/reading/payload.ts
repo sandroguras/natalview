@@ -2,7 +2,8 @@ import type { CrossAspect } from '$lib/astro/synastry';
 import type { Chart } from '$lib/astro/types';
 import type { PairTopic } from '$lib/content/pair';
 import type { Locale } from '$lib/i18n/locales';
-import type { ChartPayload, QuestionRequest, ReadingRequest, ReadingTopic } from './types';
+import type { ThemeKey } from '$lib/map/places';
+import type { ChartPayload, CityPayload, QuestionRequest, ReadingRequest, ReadingTopic } from './types';
 
 /** The computed chart only: no birth moment, coordinates or name ever leave the browser. */
 export function chartPayload(c: Chart): ChartPayload {
@@ -29,4 +30,9 @@ export const pairRequest = (a: Chart, b: Chart, cross: CrossAspect[], topic: Pai
 /** A question in the visitor's own words about a chart; `marks` as for a single reading (a saved person's chart). */
 export const questionRequest = (c: Chart, question: string, locale: Locale, marks = false): QuestionRequest => ({
 	mode: 'question', locale, chart: chartPayload(c), question, ...(marks ? { marks: true as const } : {})
+});
+
+/** A city of the map, for the theme on screen: the chart, the city's name and country, its lines (never the birth). */
+export const cityRequest = (c: Chart, topic: ThemeKey, locale: Locale, city: CityPayload): ReadingRequest => ({
+	mode: 'city', topic, locale, chart: chartPayload(c), city
 });

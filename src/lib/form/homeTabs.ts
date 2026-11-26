@@ -9,6 +9,8 @@ import type { BirthFormValue } from './types';
 
 /** The two tabs over the home form: one chart, or two people for compatibility. */
 export type HomeTab = 'single' | 'pair';
+/** A pill over the form: the two home tabs, and the Vedic and Map pages. */
+export type Pill = HomeTab | 'vedic' | 'map';
 /** Compatibility asks for the first person, then the second. */
 export type PairStep = 1 | 2;
 

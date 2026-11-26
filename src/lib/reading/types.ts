@@ -5,6 +5,8 @@ import type { PairTopic } from '$lib/content/pair';
 import type { Locale } from '$lib/i18n/locales';
 import type { GrahaId } from '$lib/vedic/types';
 import type { NatalTarget, RingBody, TransitBody } from '$lib/astro/transits';
+import type { LineKind, MapPlanet } from '$lib/astro/lines';
+import type { ThemeKey } from '$lib/map/places';
 
 /** The single-chart topics a reading can have. The .txt export's "year ahead" is not one (owner, 2026-11-09). */
 export type ReadingTopic = 'personality' | 'love' | 'work';
@@ -52,6 +54,21 @@ export interface SkyPayload {
 	coming: { transit: TransitBody; natal: NatalTarget; type: AspectType; monthsToStart: number }[];
 }
 
+/**
+ * A city as sent for a city reading: its name (as the map lists it, never the birth place), its country's ISO code
+ * (empty for a looked-up place, whose name then carries its region and country), and the reader's lines within
+ * 700 km of it, nearest first.
+ */
+export interface CityPayload {
+	name: string;
+	country: string;
+	lines: { planet: MapPlanet; kind: LineKind; km: number; side: 'east' | 'west' }[];
+}
+/** The longest city name a city reading takes, in characters. */
+export const CITY_NAME_MAX_CHARS = 60;
+/** At most this many of the city's lines are sent. */
+export const CITY_MAX_LINES = 8;
+
 /** The longest question a visitor can ask about a chart, in characters (the Telegram bot allows the same). */
 export const QUESTION_MAX_CHARS = 300;
 
@@ -62,6 +79,8 @@ export type ReadingRequest =
 	| { mode: 'pair'; topic: PairTopic; locale: Locale; a: ChartPayload; b: ChartPayload; cross: CrossAspect[]; marks?: true }
 	| { mode: 'vedic'; topic: ReadingTopic; locale: Locale; chart: VedicPayload }
 	| { mode: 'sky'; topic: SkyTopic; locale: Locale; chart: ChartPayload; sky: SkyPayload }
+	/** One city of the map, for the theme the map shows: what its lines may bring, tied to the natal chart. */
+	| { mode: 'city'; topic: ThemeKey; locale: Locale; chart: ChartPayload; city: CityPayload }
 	/**
 	 * One question in the visitor's own words about a natal chart: the only free text the endpoint takes (at most
 	 * QUESTION_MAX_CHARS). `marks`: the chart is a saved person's, as for a single reading.

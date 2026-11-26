@@ -11,7 +11,7 @@
 	 * downloads make and the Share drawer's pictures and link. Only one menu is open at a time.
 	 */
 	let {
-		ids, place, open = $bindable(null), imageSub, textSub, onimage, ontext, share, spaced = false, onexpand, onsettle
+		ids, place, open = $bindable(null), imageSub, textSub, textLabel, onimage, ontext, share, spaced = false, onexpand, onsettle
 	}: {
 		/** Prefix of the two drawers' ids, so the four on a page stay unique. */
 		ids: string;
@@ -21,6 +21,8 @@
 		/** The lines under "Picture" and "Text" in the Download menu. */
 		imageSub: string;
 		textSub: string;
+		/** The Text download's name, where it is not the text for AI. */
+		textLabel?: string;
 		/**
 		 * Makes and downloads the picture. Gets `close` to shut the menu at the right moment; a throw shows the
 		 * picture error.
@@ -31,7 +33,7 @@
 		/** What the Share drawer shows. */
 		share: {
 			buildPictures: () => Promise<Pictures>; link: () => string; nativeTitle: string; privacy: string;
-			warn?: boolean; event?: 'share_image' | 'share_pair'; mode?: 'vedic';
+			warn?: boolean; event?: 'share_image' | 'share_pair'; mode?: 'vedic' | 'map';
 		};
 		/** Room above the picture error. */
 		spaced?: boolean;
@@ -87,7 +89,7 @@
 		<IncognitoTick />
 		<div class="choices">
 			<button onclick={downloadImage}><b>{msg.download.image}</b><span>{imageSub}</span></button>
-			<button onclick={download}><b>{msg.download.text}</b><span>{textSub}</span></button>
+			<button onclick={download}><b>{textLabel ?? msg.download.text}</b><span>{textSub}</span></button>
 		</div>
 	</Drawer>
 {/if}

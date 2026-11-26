@@ -44,9 +44,10 @@
 	import { markBuiltHere, markOwnLink, saveDraft, takeDraft, takeHomeDraft, takeOwnLink, takePairNextLink, wasBuiltHere } from '$lib/form/draft';
 	import { pagePath, type SitePage } from '$lib/i18n/locales';
 	import { vedicFragment } from '$lib/vedic/vedicLink';
+	import { mapFragment } from '$lib/map/mapLink';
 	import HomeTabs from '$lib/form/HomeTabs.svelte';
 	import PersonLine from '$lib/form/PersonLine.svelte';
-	import { chipLabels, formSunSign, isTabHash, pairStepFor, precheckPair, type HomeTab, type PairStep } from '$lib/form/homeTabs';
+	import { chipLabels, formSunSign, isTabHash, pairStepFor, precheckPair, type HomeTab, type PairStep, type Pill } from '$lib/form/homeTabs';
 	import { castForm } from '$lib/form/castForm';
 	import { findCrossAspects, type CrossAspect } from '$lib/astro/synastry';
 	import { pairLabels, PAIR_TOPICS, type PairTopic } from '$lib/content/pair';
@@ -475,6 +476,8 @@
 	}
 	/** The same birth on the Vedic page (its own sidereal settings; only the node travels). */
 	const vedicHref = $derived(share ? `${pagePath(i18n.locale, 'vedic')}#${vedicFragment(share)}` : '');
+	/** The same birth on the map (only the birth travels: the lines don't depend on the settings). */
+	const mapHref = $derived(share ? `${pagePath(i18n.locale, 'astrocartography')}#${mapFragment(share)}` : '');
 
 	/** The switch over a chart: Natal back to the one chart, Match to the second person's form. */
 	function pickResultTab(tab: HomeTab) {
@@ -482,10 +485,11 @@
 		if (tab === 'pair') startPair('top');
 		else backToOne(view === 'second' ? 'cancel' : 'back');
 	}
-	/** Vedic over a chart: the visitor's own chart is marked as theirs on the way; someone else's stays shared. */
-	function leaveResult(key: 'single' | 'pair' | 'vedic') {
-		if (key !== 'vedic' || instant) return;
-		markOwnLink(vedicHref);
+	/** Vedic or Map over a chart: the visitor's own chart is marked as theirs on the way; someone else's stays shared. */
+	function leaveResult(key: Pill) {
+		if ((key !== 'vedic' && key !== 'map') || instant) return;
+		markOwnLink(key === 'map' ? mapHref : vedicHref);
+		if (key === 'map') return;
 		// The Vedic link carries only the node: the zodiac and houses go along here, for the way back.
 		try {
 			saveDraft($state.snapshot(form), sessionStorage);
@@ -806,7 +810,7 @@
 		{#if linkNote}<p class="link-note">{linkNote}</p>{/if}
 		{#if showResult && chart && meta && share}
 			<!-- The switch stays over a chart: the same birth as a Vedic chart, or a second person for Match. -->
-			<HomeTabs tab={view === 'single' ? 'single' : 'pair'} onpick={pickResultTab} hrefs={{ vedic: vedicHref }} onleave={leaveResult} />
+			<HomeTabs tab={view === 'single' ? 'single' : 'pair'} onpick={pickResultTab} hrefs={{ vedic: vedicHref, map: mapHref }} onleave={leaveResult} />
 			{#if view === 'second'}
 				<BirthForm bind:value={formB} oncast={() => castB()} second={{ settings: chart.input.settings, oncancel: cancelSecond }}>
 					{#snippet above()}

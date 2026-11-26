@@ -36,7 +36,11 @@ export const ANALYTICS_EVENTS = [
 	'question_ask',
 	'question_done',
 	'question_fail',
-	'question_limit'
+	'question_limit',
+	'map_theme',
+	'map_pick',
+	'map_city',
+	'map_globe'
 ] as const;
 export type AnalyticsEvent = (typeof ANALYTICS_EVENTS)[number];
 

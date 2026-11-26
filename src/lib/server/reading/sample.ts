@@ -98,6 +98,30 @@ const personSample = (a: string): Reading => ({
 	summary: `A sample summary: ⟦A:${a}⟧ is steady and warm.`
 });
 
+/** A city reading's sample: the city as the prompt names it, its basis the natal planets of its lines. */
+const citySample = (city: string): Reading => ({
+	sections: [
+		{
+			heading: 'What this city brings forward',
+			basis: [{ body: 'venus', owner: 'none', aspect: 'none', other: 'none' }],
+			paragraphs: [
+				`This is a sample city reading of ${city}, shown only on a local copy of the site without an API key. On the live site, Claude writes it from the lines near the city and the visitor's own chart.`,
+				'A second short paragraph, so the length of a real section can be seen.'
+			],
+			strengths: ['Ease with people', 'A warmer pace'],
+			watchOut: []
+		},
+		{
+			heading: 'The quieter background',
+			basis: [{ body: 'jupiter', owner: 'none', aspect: 'none', other: 'none' }],
+			paragraphs: ['A second sample section, for a line further away.'],
+			strengths: [],
+			watchOut: ['Expecting too much at once']
+		}
+	],
+	summary: `A sample summary of ${city}: what the lines there bring together.`
+});
+
 const wait = (ms: number, signal: AbortSignal) =>
 	new Promise<void>((resolve) => {
 		const t = setTimeout(resolve, ms);
@@ -115,7 +139,9 @@ export async function* sampleReadingText(signal: AbortSignal, pace = 1000, promp
 	const one = named ? null : /Mark every mention[\s\S]*?"⟦A:(.+?)⟧"/.exec(prompt);
 	// A question (its prompt ends with the visitor's words in a <question> tag) gets a short one-section answer.
 	const question = prompt.includes('\n<question>\n');
-	const reading = question ? questionSample(one?.[1] ?? null) : named ? pairSample(named[1], named[2]) : one ? personSample(one[1]) : SAMPLE;
+	// A city reading names its city under THE CITY.
+	const city = /\nTHE CITY\n([^,\n]+)/.exec(prompt);
+	const reading = city ? citySample(city[1]) : question ? questionSample(one?.[1] ?? null) : named ? pairSample(named[1], named[2]) : one ? personSample(one[1]) : SAMPLE;
 	const text = JSON.stringify(reading);
 	const cuts = reading.sections.map((s) => text.indexOf(JSON.stringify(s)) + JSON.stringify(s).length);
 	let from = 0;
