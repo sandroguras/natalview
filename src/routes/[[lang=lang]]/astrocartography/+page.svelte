@@ -208,11 +208,13 @@
 		if (id !== seq) return;
 		if (!a || (both && !b)) {
 			error = msg.errors.linkPlace;
+			clearChartLink();
 			return;
 		}
 		form = a;
 		if (!own) track('open_shared', { mode: 'map' });
 		await cast(!own, b);
+		clearChartLink();
 	}
 
 	/** A birth's lines and chart, or why there are none (no time: the map needs one). */
@@ -443,6 +445,10 @@
 		addingSecond = false;
 		rows = [];
 		engine?.clear();
+		if (projection !== 'globe') {
+			projection = 'globe';
+			engine?.setProjection('globe');
+		}
 		clearCheck();
 		if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
 		window.scrollTo({ top: 0, behavior: 'auto' });
@@ -941,11 +947,17 @@
 		   wide as the column and square (at most 80% of the screen's height), framed. The growth is the wheel's. */
 		.hero:not(.result) .stage { height: auto; }
 		.hero.result .stage { gap: 0.625rem; }
+		/* Drawn: the column's width, square, short enough to sit whole under the header and the theme pills. */
 		.mapbox {
-			flex: none; height: min(calc(100vw - 2rem), 80svh);
-			transition: height 0.6s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.6s, background-color 0.6s;
+			flex: none; width: 100%; height: min(calc(100vw - 2rem), calc(100svh - 8rem));
+			transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1), height 0.6s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.6s, background-color 0.6s;
 		}
-		.hero:not(.result) .mapbox { height: min(62vw, max(33svh, 12rem)); border-color: transparent; background: transparent; transition: none; }
+		/* Empty: a square the wheel's size, centred, so a swipe beside it scrolls the page as beside the wheel. An
+		   address that holds a map keeps the full size from the first frame (src/lib/ui/chartLink.ts). */
+		:global(html:not([data-chart-link])) .hero:not(.result) .mapbox {
+			align-self: center; width: min(62vw, max(33svh, 12rem)); height: min(62vw, max(33svh, 12rem));
+			border-color: transparent; background: transparent; transition: none;
+		}
 		.panel, .hero.result .panel { padding: 1.25rem 1rem 1.125rem; overflow: visible; }
 		/* Phones: the table runs its full length; the reasons open under the picked city's country. */
 	}

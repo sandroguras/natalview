@@ -251,6 +251,17 @@ export async function createEngine(box: HTMLElement, opts: EngineOptions): Promi
 	});
 	map.touchZoomRotate.disableRotation();
 	map.keyboard.disableRotation();
+	/**
+	 * The map moves under a finger or the mouse only while it shows lines. Before that it is the empty form's picture,
+	 * as the natal wheel is: a swipe or the mouse wheel over it scrolls the page instead of turning the globe.
+	 */
+	const interactive = (on: boolean) => {
+		for (const h of [map.dragPan, map.scrollZoom, map.touchZoomRotate, map.doubleClickZoom, map.keyboard, map.boxZoom]) {
+			if (on) h.enable();
+			else h.disable();
+		}
+	};
+	interactive(false);
 	map.addControl(new ml.NavigationControl({ showCompass: false }), 'bottom-right');
 	const canvas = document.createElement('canvas');
 	canvas.className = 'map-overlay';
@@ -437,6 +448,7 @@ export async function createEngine(box: HTMLElement, opts: EngineOptions): Promi
 
 	/** A birth's lines, and a second person's for a map for two. */
 	function setLines(lines: MapLine[], second: MapLine[] = []) {
+		interactive(true);
 		if (ready) {
 			for (const L of all.values()) {
 				map.removeLayer(`ln-${L.key}`);
@@ -505,6 +517,7 @@ export async function createEngine(box: HTMLElement, opts: EngineOptions): Promi
 	}
 
 	function clear() {
+		interactive(false);
 		reset();
 		for (const L of all.values()) {
 			L.inTheme = false;
