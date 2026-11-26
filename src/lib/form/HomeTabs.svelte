@@ -4,6 +4,7 @@
 	import { pagePath, type SitePage } from '$lib/i18n/locales';
 	import { tabSwitchProps } from '$lib/share/pairState';
 	import { warmLink } from '$lib/ui/warm';
+	import { warmMap } from '$lib/map/warmMap';
 	import type { HomeTab, Pill } from './homeTabs';
 
 	/**
@@ -77,6 +78,21 @@
 		if (!hrefs && !isLink(next) && inPage(next)) pick(next as HomeTab);
 		document.getElementById(`${id}-${next}`)?.focus();
 	}
+	/**
+	 * The Map pill also fetches the map's own code ahead (src/lib/map/warmMap.ts): when the pointer, a finger or the
+	 * keyboard reaches it, and over a chart (where the map is one tap away) once the page has been idle a moment.
+	 */
+	function warmMapPill(node: HTMLAnchorElement): () => void {
+		const events = ['pointerenter', 'pointerdown', 'focus'] as const;
+		for (const e of events) node.addEventListener(e, warmMap, { passive: true });
+		let idle = 0;
+		const timer = hrefs?.map ? setTimeout(() => (idle = 'requestIdleCallback' in window ? requestIdleCallback(warmMap, { timeout: 4000 }) : (setTimeout(warmMap, 0) as unknown as number)), 2500) : 0;
+		return () => {
+			for (const e of events) node.removeEventListener(e, warmMap);
+			clearTimeout(timer);
+			if (idle && 'cancelIdleCallback' in window) cancelIdleCallback(idle);
+		};
+	}
 </script>
 
 <div class="tabs" class:animate role="tablist" aria-label={m.home.tabsLabel} tabindex="-1" onkeydown={onkey}>
@@ -86,7 +102,7 @@
 			     page and code are fetched ahead (data-warm: the speculation rules in app.html; warmLink: the code). -->
 			<a
 				class="tab" id="{id}-{key}" role="tab" href={href(key)} data-sveltekit-reload data-warm aria-selected="false"
-				aria-label={fullLabel(key)} tabindex="-1" onclick={(e) => leave(e, key)} {@attach warmLink}
+				aria-label={fullLabel(key)} tabindex="-1" onclick={(e) => leave(e, key)} {@attach warmLink} {@attach key === 'map' ? warmMapPill : undefined}
 			>{label(key)}</a>
 		{:else}
 			<button

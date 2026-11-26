@@ -232,6 +232,11 @@ interface Spark {
 export async function createEngine(box: HTMLElement, opts: EngineOptions): Promise<Engine> {
 	const [ml, { Protocol }] = await Promise.all([import('maplibre-gl'), import('pmtiles')]);
 	ml.setWorkerUrl(workerUrl);
+	// One worker reads the tiles: the basemap is small, and a second one would be a second download and more memory
+	// on a phone. Only before the first map is made (a later engine finds the pool already there).
+	try {
+		if (ml.getWorkerCount() !== 1) ml.setWorkerCount(1);
+	} catch {}
 	const protocol = new Protocol();
 	ml.addProtocol('pmtiles', protocol.tile);
 	const data = new URL(opts.data ?? '/data/map/', location.href).href;
@@ -246,6 +251,17 @@ export async function createEngine(box: HTMLElement, opts: EngineOptions): Promi
 	});
 	map.touchZoomRotate.disableRotation();
 	map.keyboard.disableRotation();
+	/**
+	 * The map moves under a finger or the mouse only while it shows lines. Before that it is the empty form's picture,
+	 * as the natal wheel is: a swipe or the mouse wheel over it scrolls the page instead of turning the globe.
+	 */
+	const interactive = (on: boolean) => {
+		for (const h of [map.dragPan, map.scrollZoom, map.touchZoomRotate, map.doubleClickZoom, map.keyboard, map.boxZoom]) {
+			if (on) h.enable();
+			else h.disable();
+		}
+	};
+	interactive(false);
 	map.addControl(new ml.NavigationControl({ showCompass: false }), 'bottom-right');
 	const canvas = document.createElement('canvas');
 	canvas.className = 'map-overlay';
@@ -282,6 +298,10 @@ export async function createEngine(box: HTMLElement, opts: EngineOptions): Promi
 	};
 
 	let t0 = performance.now(), clock = 0, last = 0, raf = 0, dead = false;
+	/** Whether any of the map is on screen: the overlay's animation (stars, sparks) only runs while it is. */
+	let onScreen = true;
+	/** One frame drawn as if every animation had finished (lines drawn, labels faded in): a resting map's picture. */
+	let settledFrame = false;
 	const all = new Map<LineId, Line>();
 	/** Two people's lines on the map: the labels say whose (¹ ²). */
 	let pair = false;
@@ -428,6 +448,7 @@ export async function createEngine(box: HTMLElement, opts: EngineOptions): Promi
 
 	/** A birth's lines, and a second person's for a map for two. */
 	function setLines(lines: MapLine[], second: MapLine[] = []) {
+		interactive(true);
 		if (ready) {
 			for (const L of all.values()) {
 				map.removeLayer(`ln-${L.key}`);
@@ -496,6 +517,7 @@ export async function createEngine(box: HTMLElement, opts: EngineOptions): Promi
 	}
 
 	function clear() {
+		interactive(false);
 		reset();
 		for (const L of all.values()) {
 			L.inTheme = false;
@@ -834,12 +856,13 @@ export async function createEngine(box: HTMLElement, opts: EngineOptions): Promi
 	function frame() {
 		if (dead) return;
 		cityName = null;
-		raf = requestAnimationFrame(frame);
-		const t = reduced ? Infinity : now();
+		// Off screen (a phone scrolled down to the table) the loop rests until the map comes back into view.
+		raf = onScreen ? requestAnimationFrame(frame) : 0;
+		const t = reduced || settledFrame ? Infinity : now();
 		const dt = Math.min(0.1, (performance.now() - (last || performance.now())) / 1000);
 		last = performance.now();
 		clock += dt;
-		const ease1 = reduced ? 1 : Math.min(1, dt * 5);
+		const ease1 = reduced || settledFrame ? 1 : Math.min(1, dt * 5);
 		ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 		ctx.clearRect(0, 0, W, H);
 		if (!ready) return;
@@ -1127,6 +1150,14 @@ export async function createEngine(box: HTMLElement, opts: EngineOptions): Promi
 		ctx.globalAlpha = 1;
 	}
 	raf = requestAnimationFrame(frame);
+	const seen = new IntersectionObserver(([e]) => {
+		onScreen = e.isIntersecting;
+		if (onScreen && !raf && !dead) {
+			last = 0;
+			raf = requestAnimationFrame(frame);
+		}
+	});
+	seen.observe(box);
 
 	return {
 		setLines,
@@ -1139,6 +1170,12 @@ export async function createEngine(box: HTMLElement, opts: EngineOptions): Promi
 			return proj;
 		},
 		async snapshot() {
+			// A resting overlay (the map off screen, its labels perhaps not yet faded in) is drawn once more, finished.
+			if (!raf) {
+				settledFrame = true;
+				frame();
+				settledFrame = false;
+			}
 			// MapLibre's canvas keeps its pixels only for the frame being drawn: read it in that frame.
 			const gl = map.getCanvas();
 			const url = await new Promise<string>((resolve) => {
@@ -1159,6 +1196,7 @@ export async function createEngine(box: HTMLElement, opts: EngineOptions): Promi
 		destroy() {
 			dead = true;
 			cancelAnimationFrame(raf);
+			seen.disconnect();
 			sizer.disconnect();
 			themeWatch.disconnect();
 			ml.removeProtocol('pmtiles');
