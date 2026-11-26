@@ -267,6 +267,8 @@ export async function createEngine(box: HTMLElement, opts: EngineOptions): Promi
 		resize();
 		map.resize();
 		labelled = false;
+		// At the world view the world fits the new box (a phone's map is shorter on the form than over the places).
+		if (!picked && !map.isMoving()) map.jumpTo({ zoom: worldZoom() });
 	});
 	sizer.observe(box);
 	resize();
@@ -329,7 +331,7 @@ export async function createEngine(box: HTMLElement, opts: EngineOptions): Promi
 		return [p.x, p.y];
 	};
 	const worldPx = () => 512 * 2 ** map.getZoom();
-	const worldZoom = () => (proj === 'globe' ? Math.log2((0.9 * Math.min(W, H) * Math.PI) / 512) : Math.log2(Math.max(W / 512, H / 400)));
+	const worldZoom = () => (proj === 'globe' ? Math.log2((1.04 * Math.min(W, H) * Math.PI) / 512) : Math.log2(Math.max(W / 512, H / 400)));
 	// The whole world to begin with (the globe filling the box), now that its size is known.
 	map.jumpTo({ zoom: worldZoom() });
 
@@ -712,19 +714,7 @@ export async function createEngine(box: HTMLElement, opts: EngineOptions): Promi
 			}
 			return true;
 		};
-		// On the globe: its disc on screen (the centre, and the farthest point along the meridian that still shows).
-		let disc: { x: number; y: number; r: number } | null = null;
-		if (proj === 'globe' && map.getZoom() < 7) {
-			const c = map.getCenter(), cp = map.project(c), dir = c.lat >= 0 ? -1 : 1;
-			let lo = 0, hi = 100;
-			for (let i = 0; i < 16; i++) {
-				const m = (lo + hi) / 2;
-				if (Math.abs(c.lat + dir * m) <= 90 && !hidden(c.lng, c.lat + dir * m)) lo = m;
-				else hi = m;
-			}
-			const top = map.project([c.lng, c.lat + dir * lo]);
-			disc = { x: cp.x, y: cp.y, r: Math.hypot(top.x - cp.x, top.y - cp.y) };
-		}
+		const disc = globeDisc();
 		const outside = (b: Box) =>
 			corners(b).some(([x, y]) => x < 6 || y < 6 || x > W - 6 || y > H - 6 || (x > W - 64 && y > H - 130) || (disc && Math.hypot(x - disc.x, y - disc.y) > disc.r - 8));
 		// The basemap's own place names.
@@ -823,6 +813,19 @@ export async function createEngine(box: HTMLElement, opts: EngineOptions): Promi
 		sparks.push({ L, born: clock, life: 2.5 + Math.random() * 3, speed: (110 + Math.random() * 90) * (Math.random() < 0.5 ? -1 : 1), s0: Math.random() });
 	};
 
+	/** On the globe: its disc on screen (the centre, and the farthest point along the meridian that still shows). */
+	function globeDisc(): { x: number; y: number; r: number } | null {
+		if (proj !== 'globe' || map.getZoom() >= 7) return null;
+		const c = map.getCenter(), cp = map.project(c), dir = c.lat >= 0 ? -1 : 1;
+		let lo = 0, hi = 100;
+		for (let i = 0; i < 16; i++) {
+			const m = (lo + hi) / 2;
+			if (Math.abs(c.lat + dir * m) <= 90 && !hidden(c.lng, c.lat + dir * m)) lo = m;
+			else hi = m;
+		}
+		const top = map.project([c.lng, c.lat + dir * lo]);
+		return { x: cp.x, y: cp.y, r: Math.hypot(top.x - cp.x, top.y - cp.y) };
+	}
 	/** Where the picked city's name is written this frame (drawn over the dotted lines). */
 	let cityName: { x: number; y: number; w: number; a: number } | null = null;
 	function frame() {
@@ -897,6 +900,17 @@ export async function createEngine(box: HTMLElement, opts: EngineOptions): Promi
 					cityName = { x: c[0], y, w, a: fillIn };
 				}
 			}
+		}
+		// The globe's rim, faint: its night side would otherwise fade into the dark around it.
+		const rim = globeDisc();
+		if (rim && rim.r > 20) {
+			ctx.globalAlpha = 0.55;
+			ctx.strokeStyle = pal.border;
+			ctx.lineWidth = 1;
+			ctx.beginPath();
+			ctx.arc(rim.x, rim.y, rim.r - 0.5, 0, Math.PI * 2);
+			ctx.stroke();
+			ctx.globalAlpha = 1;
 		}
 		// Countries: lit as their first row lands; a picked city's country stays softly lit, the others fade.
 		for (const co of countries) {

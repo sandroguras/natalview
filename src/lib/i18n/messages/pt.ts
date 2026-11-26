@@ -540,7 +540,7 @@ const pt: Messages = {
 		},
 		titleBefore: 'Seus planetas,',
 		titleAccent: 'no mapa-múndi.',
-		lede: 'Descubra as cidades astrologicamente melhores para você: para o amor, a carreira, o lar e mais. São os lugares perto das linhas dos seus planetas no minuto em que você nasceu.',
+		lede: 'Descubra as cidades que mais combinam com você segundo a astrologia: para o amor, a carreira, o lar e mais. São os lugares perto das linhas dos seus planetas no minuto em que você nasceu.',
 		timeNote: 'O mapa-múndi precisa da sua hora de nascimento: cada 4 minutos de erro deslocam as linhas cerca de 100 km.',
 		needTime: 'O mapa-múndi precisa de uma hora de nascimento. A Terra gira um grau a cada quatro minutos, então, sem ela, as linhas poderiam passar por qualquer lugar. Adicione a hora, mesmo que aproximada, ou veja seu mapa astral sem ela.',
 		seeChart: 'Ver meu mapa astral sem a hora',

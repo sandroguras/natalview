@@ -789,7 +789,8 @@
 
 	h1 { font: 400 clamp(2.375rem, 4.6vw, 3.625rem)/1.02 var(--serif); margin: 0 0 0.875rem; letter-spacing: -0.01em; }
 	h1 i { color: var(--metal); }
-	.lede { color: var(--dim); margin: 0 0 1.375rem; max-width: 40ch; }
+	/* strict: no small kana starting a Japanese line. */
+	.lede { color: var(--dim); margin: 0 0 1.375rem; max-width: 40ch; line-break: strict; }
 	.note { margin: 0.75rem 0 0; color: var(--dim); font-size: 0.75rem; }
 	.err { color: var(--hard); font-size: 0.8125rem; }
 	.need { margin: 1rem 0 0; padding: 0.875rem 1rem; border: 1px solid var(--metal); border-radius: 0.375rem; }

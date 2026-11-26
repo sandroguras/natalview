@@ -538,7 +538,7 @@ const es: Messages = {
 		},
 		titleBefore: 'Tus planetas,',
 		titleAccent: 'en el mapa del mundo.',
-		lede: 'Descubre las ciudades astrológicamente mejores para ti: para el amor, la carrera, el hogar y más. Son los lugares cerca de las líneas de tus planetas en el minuto de tu nacimiento.',
+		lede: 'Descubre las ciudades que mejor te van según la astrología: para el amor, la carrera, el hogar y más. Son los lugares cerca de las líneas de tus planetas en el minuto de tu nacimiento.',
 		timeNote: 'El mapa necesita tu hora de nacimiento: cada 4 minutos de error mueven las líneas unos 100 km.',
 		needTime: 'El mapa necesita una hora de nacimiento. La Tierra gira un grado cada cuatro minutos, así que sin ella las líneas podrían pasar por cualquier sitio. Añade la hora, aunque sea aproximada, o mira tu carta sin ella.',
 		seeChart: 'Ver mi carta sin la hora',

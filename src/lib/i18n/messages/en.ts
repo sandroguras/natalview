@@ -588,7 +588,7 @@ const en = {
 		/** The heading: the first line, then the highlighted phrase under it. */
 		titleBefore: 'Your planets,',
 		titleAccent: 'on the world map.',
-		lede: 'Find the cities that are astrologically best for you: for love, career, home and more, the places near your planets’ lines at the minute you were born.',
+		lede: 'Find the cities that are astrologically best for you, for love, career, home and more: the places near your planets’ lines at the minute you were born.',
 		/** Under the form: why the time matters here. */
 		timeNote: 'The map needs your birth time: every 4 minutes of error move the lines about 100 km.',
 		/** When the birth time is unknown. */
