@@ -4,7 +4,9 @@ import { SYNASTRY_BODIES, type CrossAspect } from '$lib/astro/synastry';
 import { ROW_ORDER, type Aspect, type AspectType, type BodyId, type ChartSettings, type HouseSystem } from '$lib/astro/types';
 import { PAIR_TOPICS, type PairTopic } from '$lib/content/pair';
 import { isLocale } from '$lib/i18n/locales';
-import { QUESTION_MAX_CHARS, READING_TOPICS, SKY_TOPICS, type ChartPayload, type ReadingRequest, type ReadingTopic, type SkyPayload, type SkyTopic, type VedicPayload } from '$lib/reading/types';
+import { CITY_MAX_LINES, CITY_NAME_MAX_CHARS, QUESTION_MAX_CHARS, READING_TOPICS, SKY_TOPICS, type ChartPayload, type CityPayload, type ReadingRequest, type ReadingTopic, type SkyPayload, type SkyTopic, type VedicPayload } from '$lib/reading/types';
+import { LINE_KINDS, MAP_PLANETS } from '$lib/astro/lines';
+import { THEME_KEYS, type ThemeKey } from '$lib/map/places';
 import { RING_BODIES, SKY_MAX_DAY, SKY_MIN_DAY, TRANSIT_BODIES, TRANSIT_ORBS, type NatalTarget } from '$lib/astro/transits';
 import { nakshatraOf, signOf } from '$lib/vedic/nakshatra';
 import { GRAHA_ORDER } from '$lib/vedic/types';
@@ -171,6 +173,25 @@ function question(v: unknown): string {
 	return t;
 }
 
+/**
+ * A city as the map sends it: a place name (letters, marks, spaces and the punctuation names have), an ISO country
+ * code, and at most CITY_MAX_LINES of the reader's lines within 700 km. Nothing else gets into the prompt.
+ */
+function city(v: unknown): CityPayload {
+	const o = exact(v, ['name', 'country', 'lines']);
+	const name = typeof o.name === 'string' ? o.name.trim() : refuse();
+	if (!name || [...name].length > CITY_NAME_MAX_CHARS || !/^[\p{L}\p{M}][\p{L}\p{M}\p{N} '’.,()/&-]*$/u.test(name)) refuse();
+	// An ISO code, or empty for a looked-up place whose name already carries its country.
+	const country = typeof o.country === 'string' && /^([A-Z]{2})?$/.test(o.country) ? o.country : refuse();
+	const lines = list(o.lines, CITY_MAX_LINES).map((x) => {
+		const l = exact(x, ['planet', 'kind', 'km', 'side']);
+		const km = num(l.km, 0, 700);
+		if (!Number.isInteger(km)) refuse();
+		return { planet: oneOf(l.planet, MAP_PLANETS), kind: oneOf(l.kind, LINE_KINDS), km, side: oneOf(l.side, ['east', 'west'] as const) };
+	});
+	return { name, country, lines };
+}
+
 function parse(v: unknown): ReadingRequest {
 	const mode = (v as Obj | null)?.mode;
 	if (mode === 'single') {
@@ -217,6 +238,10 @@ function parse(v: unknown): ReadingRequest {
 	if (mode === 'vedic') {
 		const o = exact(v, ['mode', 'topic', 'locale', 'chart']);
 		return { mode, topic: oneOf<ReadingTopic>(o.topic, READING_TOPICS), locale: isLocale(o.locale as string) ? (o.locale as ReadingRequest['locale']) : refuse(), chart: vedicChart(o.chart) };
+	}
+	if (mode === 'city') {
+		const o = exact(v, ['mode', 'topic', 'locale', 'chart', 'city']);
+		return { mode, topic: oneOf<ThemeKey>(o.topic, THEME_KEYS), locale: isLocale(o.locale as string) ? (o.locale as ReadingRequest['locale']) : refuse(), chart: chart(o.chart), city: city(o.city) };
 	}
 	if (mode === 'sky') {
 		const o = exact(v, ['mode', 'topic', 'locale', 'chart', 'sky']);

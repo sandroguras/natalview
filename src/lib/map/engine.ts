@@ -380,8 +380,8 @@ export async function createEngine(box: HTMLElement, opts: EngineOptions): Promi
 			map.addSource('outline', { type: 'geojson', lineMetrics: true, data: none });
 			map.addSource('outline-area', { type: 'geojson', data: none });
 			map.addLayer({ id: 'outline-fill', type: 'fill', source: 'outline-area', paint: { 'fill-color': pal.fit, 'fill-opacity': 0 } });
-			map.addLayer({ id: 'outline-glow', type: 'line', source: 'outline', paint: { 'line-color': pal.fit, 'line-width': 6, 'line-blur': 5, 'line-opacity': 0 } });
-			map.addLayer({ id: 'outline-line', type: 'line', source: 'outline', layout: { 'line-join': 'round' }, paint: { 'line-width': 2, 'line-gradient': trace(CLEAR, 1) } });
+			map.addLayer({ id: 'outline-glow', type: 'line', source: 'outline', paint: { 'line-color': pal.fit, 'line-width': 10, 'line-blur': 8, 'line-opacity': 0 } });
+			map.addLayer({ id: 'outline-line', type: 'line', source: 'outline', layout: { 'line-join': 'round' }, paint: { 'line-width': 1.25, 'line-opacity': 0, 'line-gradient': trace(CLEAR, 1) } });
 		}
 		setOutlineData();
 		map.setFilter('places', placesFilter());
@@ -566,7 +566,8 @@ export async function createEngine(box: HTMLElement, opts: EngineOptions): Promi
 		if (ready) {
 			setOutlineData();
 			paint('outline-fill', 'fill-opacity', 0);
-			paint('outline-line', 'line-gradient', trace(CLEAR, 1));
+			paint('outline-line', 'line-opacity', 0);
+			paint('outline-glow', 'line-opacity', 0);
 			// Our own name goes inside the outline, so the basemap's label for the city steps aside.
 			map.setFilter('places', placesFilter());
 		}
@@ -880,14 +881,15 @@ export async function createEngine(box: HTMLElement, opts: EngineOptions): Promi
 				}
 			}
 		}
-		// The picked city's outline: traced like a line, then softly filled; its name inside.
+		// The picked city: its built-up area lit softly, as a map lights a place (a soft fill, a faint glowing edge),
+		// fading in on landing; its name inside.
 		if (outline && picked) {
-			const op = t === Infinity ? 1 : easeInOutSine(clamp01((t - outline.start) / T.OUTLINE_DUR));
-			paint('outline-line', 'line-gradient', trace(pal.fit, Math.round(op * 400) / 400));
-			const fillIn = t === Infinity ? 1 : easeInOutSine(clamp01((t - outline.start - T.OUTLINE_DUR * 0.6) / 600));
-			paint('outline-fill', 'fill-opacity', Math.round(18 * fillIn) / 100);
-			const since = t - (outline.start + T.OUTLINE_DUR);
-			paint('outline-glow', 'line-opacity', t === Infinity || since < 0 || since >= T.AFTERGLOW ? 0 : Math.round((1 - since / T.AFTERGLOW) * 80) / 100);
+			const fillIn = t === Infinity ? 1 : easeInOutSine(clamp01((t - outline.start) / 700));
+			const f = Math.round(fillIn * 100) / 100;
+			paint('outline-line', 'line-gradient', trace(pal.fit, 1));
+			paint('outline-line', 'line-opacity', Math.round(f * 55) / 100);
+			paint('outline-glow', 'line-opacity', Math.round(f * 35) / 100);
+			paint('outline-fill', 'fill-opacity', Math.round(f * 22) / 100);
 			if (fillIn > 0) {
 				// Inside the outline, unless it is a much bigger area than the city: then just above its star.
 				const far = Math.hypot((outline.centre[0] - picked.lon) * Math.cos(picked.lat * R), outline.centre[1] - picked.lat) * 111 > 25;

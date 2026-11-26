@@ -5,6 +5,7 @@ import { loadMessages } from '$lib/i18n';
 import { buildPrompt, pairNames, personName, type Prompt } from './prompt';
 import { buildVedicPrompt } from './vedicPrompt';
 import { buildSkyPrompt } from './skyPrompt';
+import { buildCityPrompt } from './cityPrompt';
 import { buildQuestionPrompt } from './questionPrompt';
 import { cleanReadingText, cleanSection } from './clean';
 import { SectionScanner } from './scanner';
@@ -59,6 +60,8 @@ export async function handleReading(raw: string, deps: ReadingDeps): Promise<Res
 			? buildVedicPrompt(req)
 			: req.mode === 'sky'
 				? buildSkyPrompt(req)
+				: req.mode === 'city'
+					? buildCityPrompt(req)
 				: req.mode === 'question'
 					? buildQuestionPrompt(req, names?.a ?? null)
 					: buildPrompt(req, names);

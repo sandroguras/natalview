@@ -13,7 +13,9 @@ export type BasisContext =
 	| { mode: 'pair'; a: Chart; b: Chart; cross: CrossAspect[] }
 	| { mode: 'vedic'; chart: VedicChart }
 	/** A sky reading: the natal chart and the day's sky exactly as the request sent it. */
-	| { mode: 'sky'; chart: Chart; sky: SkyPayload };
+	| { mode: 'sky'; chart: Chart; sky: SkyPayload }
+	/** A city reading: its basis items are natal placements of the planets whose lines run near the city. */
+	| { mode: 'city'; chart: Chart };
 
 export type ResolvedBasis =
 	| { kind: 'placement'; owner: 'A' | 'B' | null; point: Point }
@@ -28,7 +30,7 @@ export type ResolvedBasis =
 export function resolveBasis(ref: BasisRef, ctx: BasisContext): ResolvedBasis | null {
 	if (ctx.mode === 'vedic') return resolveVedic(ref, ctx.chart);
 	if (ctx.mode === 'sky' && ref.owner === 'sky') return resolveSky(ref, ctx.sky);
-	if (ctx.mode === 'sky') return resolveBasis(ref, { mode: 'single', chart: ctx.chart });
+	if (ctx.mode === 'sky' || ctx.mode === 'city') return resolveBasis(ref, { mode: 'single', chart: ctx.chart });
 	if (ref.aspect === 'drishti' || ref.aspect === 'period') return null;
 	if (ref.aspect === 'none') {
 		const chart = ctx.mode === 'single' ? ctx.chart : ref.owner === 'A' ? ctx.a : ref.owner === 'B' ? ctx.b : null;

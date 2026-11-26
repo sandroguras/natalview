@@ -12,7 +12,7 @@ export const T = {
 	LABEL_FADE: 400,
 	/** A star's ignition (the wheel's glint). */
 	STAR_LIFE: 1100,
-	/** After a flight into a city: its lines re-drawn a beat apart, its outline traced. */
+	/** After a flight into a city: its lines re-drawn a beat apart, its area lit (OUTLINE_DUR paces the dotted lines). */
 	RETRACE_DUR: 700,
 	RETRACE_GAP: 140,
 	OUTLINE_DUR: 900

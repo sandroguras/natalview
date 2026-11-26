@@ -68,5 +68,5 @@ export function readingText(r: Reading, ctx: BasisContext, title: string, m: Mes
 	return blocks.join('\n\n') + '\n';
 }
 
-export const readingFilename = (mode: 'single' | 'pair' | 'vedic' | 'sky', topic: string) =>
-	mode === 'sky' ? `natal-sky-reading-${topic}.txt` : mode === 'pair' ? `natal-pair-reading-${topic}.txt` : mode === 'vedic' ? `vedic-reading-${topic}.txt` : `natal-reading-${topic}.txt`;
+export const readingFilename = (mode: 'single' | 'pair' | 'vedic' | 'sky' | 'city', topic: string) =>
+	mode === 'city' ? `city-reading-${topic}.txt` : mode === 'sky' ? `natal-sky-reading-${topic}.txt` : mode === 'pair' ? `natal-pair-reading-${topic}.txt` : mode === 'vedic' ? `vedic-reading-${topic}.txt` : `natal-reading-${topic}.txt`;

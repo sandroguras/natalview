@@ -42,7 +42,9 @@
 	});
 	const title = $derived(
 		entry
-			? entry.dateLabel
+			? entry.cityLabel
+				? `${entry.cityLabel} · ${topicName(entry.topic)}`
+				: entry.dateLabel
 				? msg.sky.viewTitle(entry.dateLabel)
 				: reading.mode === 'single' && about
 					? msg.people.readingTitle(about, topicName(entry.topic))
