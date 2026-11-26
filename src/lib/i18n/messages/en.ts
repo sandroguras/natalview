@@ -588,14 +588,14 @@ const en = {
 		/** The heading: the first line, then the highlighted phrase under it. */
 		titleBefore: 'Your planets,',
 		titleAccent: 'on the world map.',
-		lede: 'Where in the world your chart comes alive: for love, work, home and more, the countries and cities near your planets’ lines, from the minute you were born.',
+		lede: 'Find the cities that are astrologically best for you: for love, career, home and more, the places near your planets’ lines at the minute you were born.',
 		/** Under the form: why the time matters here. */
 		timeNote: 'The map needs your birth time: every 4 minutes of error move the lines about 100 km.',
 		/** When the birth time is unknown. */
 		needTime: 'The map needs a birth time. The Earth turns one degree every four minutes, so without one the lines could run anywhere. Add the time, even a rough one, or see your chart without it.',
 		seeChart: 'See my chart without a time',
 		/** The form's button on this page. */
-		showMap: 'Show my map',
+		showMap: 'Show my best cities',
 		/** The four kinds of line, as words and as the short labels on the map. */
 		kinds: { asc: 'rising', dsc: 'setting', mc: 'overhead', ic: 'underfoot' },
 		kindShort: { asc: 'AS', dsc: 'DS', mc: 'MC', ic: 'IC' },

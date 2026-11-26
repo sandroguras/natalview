@@ -536,11 +536,11 @@ const pl: Messages = {
 		},
 		titleBefore: 'Twoje planety,',
 		titleAccent: 'na mapie świata.',
-		lede: 'Gdzie na świecie ożywa twój horoskop: kraje i miasta blisko linii twoich planet, dla miłości, pracy, domu i nie tylko. Linie wyznaczone co do minuty twoich narodzin.',
+		lede: 'Znajdź miasta, które astrologicznie pasują do ciebie najlepiej: dla miłości, kariery, domu i nie tylko. To miejsca blisko linii twoich planet z minuty twoich narodzin.',
 		timeNote: 'Mapa wymaga godziny urodzenia: każde 4 minuty błędu przesuwają linie o około 100 km.',
 		needTime: 'Mapa wymaga godziny urodzenia. Ziemia obraca się o jeden stopień co cztery minuty, więc bez niej linie mogłyby przebiegać gdziekolwiek. Dodaj godzinę, nawet przybliżoną, albo zobacz swój horoskop bez niej.',
 		seeChart: 'Zobacz mój horoskop bez godziny',
-		showMap: 'Pokaż moją mapę',
+		showMap: 'Pokaż moje najlepsze miasta',
 		kinds: { asc: 'wschodzi', dsc: 'zachodzi', mc: 'w zenicie', ic: 'w nadirze' },
 		kindShort: { asc: 'AS', dsc: 'DS', mc: 'MC', ic: 'IC' },
 		/** „Wenus wschodzi”, „Saturn w nadirze”. */

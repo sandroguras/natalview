@@ -540,11 +540,11 @@ const de: Messages = {
 		},
 		titleBefore: 'Deine Planeten,',
 		titleAccent: 'auf der Weltkarte.',
-		lede: 'Wo auf der Welt dein Horoskop lebendig wird: Länder und Städte nahe den Linien deiner Planeten, für Liebe, Beruf, Zuhause und mehr, berechnet auf die Minute deiner Geburt.',
+		lede: 'Finde die Städte, die astrologisch am besten zu dir passen: für Liebe, Beruf, Zuhause und mehr. Es sind die Orte nahe den Linien deiner Planeten, auf die Minute deiner Geburt berechnet.',
 		timeNote: 'Die Karte braucht deine Geburtszeit: Pro 4 Minuten Abweichung verschieben sich die Linien um etwa 100 km.',
 		needTime: 'Die Karte braucht eine Geburtszeit. Die Erde dreht sich alle vier Minuten um ein Grad weiter, deshalb könnten die Linien ohne Uhrzeit überall verlaufen. Gib die Uhrzeit ein, auch eine ungefähre, oder sieh dir dein Horoskop ohne sie an.',
 		seeChart: 'Mein Horoskop ohne Uhrzeit ansehen',
-		showMap: 'Meine Weltkarte zeigen',
+		showMap: 'Meine besten Städte zeigen',
 		/** Read after the planet's name: "Venus aufgehend", "Saturn im Nadir". */
 		kinds: { asc: 'aufgehend', dsc: 'untergehend', mc: 'im Zenit', ic: 'im Nadir' },
 		kindShort: { asc: 'AS', dsc: 'DS', mc: 'MC', ic: 'IC' },

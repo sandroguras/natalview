@@ -330,6 +330,8 @@ export async function createEngine(box: HTMLElement, opts: EngineOptions): Promi
 	};
 	const worldPx = () => 512 * 2 ** map.getZoom();
 	const worldZoom = () => (proj === 'globe' ? Math.log2((0.9 * Math.min(W, H) * Math.PI) / 512) : Math.log2(Math.max(W / 512, H / 400)));
+	// The whole world to begin with (the globe filling the box), now that its size is known.
+	map.jumpTo({ zoom: worldZoom() });
 
 	/** A smooth zoom-out-and-in flight (van Wijk & Nuij, as MapLibre's flyTo), 1.5–3.4 s; none with reduced motion. */
 	const RHO = 1.7;

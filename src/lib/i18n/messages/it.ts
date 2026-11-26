@@ -543,11 +543,11 @@ const it: Messages = {
 		},
 		titleBefore: 'I tuoi pianeti,',
 		titleAccent: 'sulla mappa del mondo.',
-		lede: 'Dove, nel mondo, il tuo tema prende vita: per l’amore, il lavoro, la casa e altro ancora, i paesi e le città vicini alle linee dei tuoi pianeti, calcolate al minuto della tua nascita.',
+		lede: 'Scopri le città astrologicamente migliori per te: per l’amore, la carriera, la casa e altro ancora. Sono i luoghi vicini alle linee dei tuoi pianeti nel minuto della tua nascita.',
 		timeNote: 'La mappa ha bisogno della tua ora di nascita: ogni 4 minuti di errore spostano le linee di circa 100 km.',
 		needTime: 'La mappa ha bisogno di un’ora di nascita. La Terra ruota di un grado ogni quattro minuti, quindi senza l’ora le linee potrebbero passare ovunque. Aggiungi l’ora, anche approssimativa, oppure guarda il tuo tema senza.',
 		seeChart: 'Vedi il mio tema senza l’ora',
-		showMap: 'Mostra la mia mappa',
+		showMap: 'Mostra le mie città migliori',
 		/** Read after the planet's name: "Venere che sorge", "Saturno al nadir". */
 		kinds: { asc: 'che sorge', dsc: 'che tramonta', mc: 'allo zenit', ic: 'al nadir' },
 		kindShort: { asc: 'AS', dsc: 'DS', mc: 'MC', ic: 'IC' },

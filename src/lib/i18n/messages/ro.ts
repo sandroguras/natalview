@@ -537,11 +537,11 @@ const ro: Messages = {
 		},
 		titleBefore: 'Planetele tale,',
 		titleAccent: 'pe harta lumii.',
-		lede: 'Unde în lume prinde viață harta ta: pentru iubire, muncă, casă și nu numai, țările și orașele de lângă liniile planetelor tale, calculate la minutul nașterii tale.',
+		lede: 'Află orașele care ți se potrivesc cel mai bine din punct de vedere astrologic: pentru iubire, carieră, casă și nu numai. Sunt locurile de lângă liniile planetelor tale din minutul nașterii tale.',
 		timeNote: 'Harta are nevoie de ora nașterii: la fiecare 4 minute de eroare, liniile se mută cu circa 100 km.',
 		needTime: 'Harta are nevoie de ora nașterii. Pământul se rotește cu un grad la fiecare patru minute, așa că fără ea liniile ar putea trece oriunde. Adaugă ora, chiar și aproximativă, sau vezi-ți harta natală fără ea.',
 		seeChart: 'Vezi harta mea natală fără oră',
-		showMap: 'Arată-mi harta',
+		showMap: 'Arată-mi cele mai bune orașe',
 		kinds: { asc: 'la răsărit', dsc: 'la apus', mc: 'la zenit', ic: 'la nadir' },
 		kindShort: { asc: 'AS', dsc: 'DS', mc: 'MC', ic: 'IC' },
 		/** „Venus la răsărit”, „Saturn la nadir”. */

@@ -538,11 +538,11 @@ const es: Messages = {
 		},
 		titleBefore: 'Tus planetas,',
 		titleAccent: 'en el mapa del mundo.',
-		lede: 'Dónde cobra vida tu carta en el mundo: para el amor, el trabajo, el hogar y más, los países y ciudades cerca de las líneas de tus planetas, trazadas al minuto de tu nacimiento.',
+		lede: 'Descubre las ciudades astrológicamente mejores para ti: para el amor, la carrera, el hogar y más. Son los lugares cerca de las líneas de tus planetas en el minuto de tu nacimiento.',
 		timeNote: 'El mapa necesita tu hora de nacimiento: cada 4 minutos de error mueven las líneas unos 100 km.',
 		needTime: 'El mapa necesita una hora de nacimiento. La Tierra gira un grado cada cuatro minutos, así que sin ella las líneas podrían pasar por cualquier sitio. Añade la hora, aunque sea aproximada, o mira tu carta sin ella.',
 		seeChart: 'Ver mi carta sin la hora',
-		showMap: 'Ver mi mapa',
+		showMap: 'Ver mis mejores ciudades',
 		/** Read after the planet's name: "Venus naciente", "Saturno en el nadir". */
 		kinds: { asc: 'naciente', dsc: 'poniente', mc: 'en el cenit', ic: 'en el nadir' },
 		kindShort: { asc: 'AS', dsc: 'DS', mc: 'MC', ic: 'IC' },

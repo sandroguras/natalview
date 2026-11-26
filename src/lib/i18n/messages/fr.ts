@@ -557,11 +557,11 @@ const fr: Messages = {
 		},
 		titleBefore: 'Vos planètes,',
 		titleAccent: 'sur la carte du monde.',
-		lede: 'Où, dans le monde, votre thème prend vie : pour l’amour, le travail, le foyer et plus encore, les pays et les villes proches des lignes de vos planètes, tracées à la minute de votre naissance.',
+		lede: 'Découvrez les villes les plus favorables pour vous en astrologie : pour l’amour, la carrière, le foyer et plus encore. Ce sont les lieux proches des lignes de vos planètes à la minute de votre naissance.',
 		timeNote: 'La carte a besoin de votre heure de naissance : chaque erreur de 4 minutes déplace les lignes d’environ 100 km.',
 		needTime: 'La carte a besoin d’une heure de naissance. La Terre tourne d’un degré toutes les quatre minutes : sans heure, les lignes pourraient passer n’importe où. Ajoutez l’heure, même approximative, ou consultez votre thème sans elle.',
 		seeChart: 'Voir mon thème sans l’heure',
-		showMap: 'Afficher ma carte',
+		showMap: 'Voir mes meilleures villes',
 		/** Read after the planet's name: "Soleil levant", "Saturne au nadir". */
 		kinds: { asc: 'levant', dsc: 'couchant', mc: 'au zénith', ic: 'au nadir' },
 		kindShort: { asc: 'AS', dsc: 'DS', mc: 'MC', ic: 'IC' },

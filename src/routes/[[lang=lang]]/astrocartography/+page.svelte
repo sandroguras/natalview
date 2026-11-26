@@ -114,7 +114,8 @@
 
 	let mapBox = $state<HTMLElement>();
 	let engine: Engine | null = null;
-	let projection = $state<Projection>('mercator');
+	/** The globe first: the flat map is one tap away. */
+	let projection = $state<Projection>('globe');
 	let phone = $state(false);
 	let reduced = $state(false);
 
@@ -168,7 +169,8 @@
 				short: (k: LineKind) => am.kindShort[k],
 				km: (n: number) => am.places.km(km(n)),
 				reduced,
-				locale: i18n.locale
+				locale: i18n.locale,
+				projection
 			});
 			if (!mapBox) return e.destroy();
 			engine = e;
@@ -590,7 +592,8 @@
 	<div class="why" aria-live="polite">
 		<button type="button" class="back" onclick={unpick}><span aria-hidden="true">←</span> {am.places.back}</button>
 		{#if p.kind === 'city'}
-			<h4><span class="flag" aria-hidden="true">{flag(p.code)}</span> {am.places.why(cityName(p.city))}<small>{country(p.code)}</small></h4>
+			<!-- The flag says the country (named for screen readers). -->
+			<h4><span class="flag" role="img" aria-label={country(p.code)}>{flag(p.code)}</span> {am.places.why(cityName(p.city))}</h4>
 			{#if labels}
 				{#each [0, 1] as person (person)}
 					{@const mine = whyLines(p.city).filter((w) => (w.who ?? 0) === person)}

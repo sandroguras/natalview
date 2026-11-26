@@ -526,11 +526,11 @@ const tr: Messages = {
 		},
 		titleBefore: 'Gezegenlerin,',
 		titleAccent: 'dünya haritasında.',
-		lede: 'Doğum haritanın dünyanın neresinde canlandığı: aşk, iş, ev ve daha fazlası için, doğduğun dakikaya göre çizilen gezegen çizgilerine yakın ülkeler ve şehirler.',
+		lede: 'Astrolojik olarak sana en uygun şehirleri bul: aşk, kariyer, ev ve daha fazlası için. Bunlar, doğduğun dakikadaki gezegen çizgilerine yakın yerler.',
 		timeNote: 'Harita için doğum saatin gerekiyor: her 4 dakikalık hata, çizgileri yaklaşık 100 km kaydırır.',
 		needTime: 'Bu harita için doğum saati gerekir. Dünya her dört dakikada bir derece döner; saat olmadan çizgiler herhangi bir yerden geçebilir. Saati, kabaca da olsa ekle ya da doğum haritanı saat olmadan gör.',
 		seeChart: 'Doğum haritamı saat olmadan gör',
-		showMap: 'Dünya haritamı göster',
+		showMap: 'En iyi şehirlerimi göster',
 		/** The four kinds of line, before the planet in `line`: "Doğan Venüs", "Dipteki Satürn". */
 		kinds: { asc: 'doğan', dsc: 'batan', mc: 'tepedeki', ic: 'dipteki' },
 		kindShort: { asc: 'AS', dsc: 'DS', mc: 'MC', ic: 'IC' },
