@@ -56,6 +56,38 @@ describe('buildChart', () => {
 		expect(sum(c.modes)).toBe(c.points.length);
 	});
 
+	it('turns the ASC and MC forward with the Earth and never marks the angle points retrograde', () => {
+		for (const hour of [0, 6, 12, 18]) {
+			const c = london(hour);
+			const at = (id: string) => c.points.find((x) => x.id === id)!;
+			expect(at('asc').speed).toBeGreaterThan(100);
+			expect(at('mc').speed).toBeGreaterThan(250);
+			expect(at('mc').speed).toBeLessThan(500);
+			for (const id of ['fortune', 'vertex', 'asc', 'mc']) expect(at(id).retrograde).toBe(false);
+		}
+	});
+
+	it('marks each aspect applying exactly when its orb is smaller a few seconds later', () => {
+		const SECONDS = 10 / 86400;
+		const places = [[51.5074, -0.1278], [47.009, 28.8594], [-33.8688, 151.2093]];
+		let angleAspects = 0;
+		for (const [lat, lon] of places) {
+			for (const hour of [1, 5, 9, 13, 17, 21]) {
+				const input = { jdUT: julianDayUT(1990, 3, 14, hour), lat, lon, timeKnown: true, settings: DEFAULT_SETTINGS };
+				const now = buildChart(input);
+				const later = buildChart({ ...input, jdUT: input.jdUT + SECONDS });
+				for (const a of now.aspects) {
+					if (a.orb < 0.1) continue; // could pass exact within the step
+					const b = later.aspects.find((x) => x.a === a.a && x.b === a.b && x.type === a.type);
+					if (!b) continue; // left its orb within the step
+					if ([a.a, a.b].some((id) => ['asc', 'mc', 'vertex', 'fortune'].includes(id))) angleAspects++;
+					expect(a.applying, `${a.a} ${a.type} ${a.b}`).toBe(b.orb < a.orb);
+				}
+			}
+		}
+		expect(angleAspects).toBeGreaterThan(20);
+	});
+
 	it('uses the node type it is asked for (mean by default)', () => {
 		const t = london(12);
 		expect(DEFAULT_SETTINGS.node).toBe('mean');
