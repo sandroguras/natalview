@@ -572,6 +572,11 @@ const tr: Messages = {
 		download: { text: 'Yerler metin olarak', imageSub: 'PNG · harita ve yerlerin', textSub: '.txt · her tema için yerlerin' },
 		share: { nativeTitle: 'Astrokartografi haritam' },
 		image: { brand: 'Astrokartografi' },
+		reading: {
+			get: 'Şehir yorumunu al',
+			open: 'Şehir yorumunu aç',
+			privacy: 'Yorumu yazabilmesi için haritan (adın ve doğum bilgilerin değil, yalnızca gezegen konumları) ve bu şehrin adı Anthropic’in Claude modeline gönderilir. Eğitim için kullanılmaz; ikisini de saklamayız.'
+		},
 		pair: { show: 'İkiniz için yerleri göster', title: 'İkiniz için yerler', sub: 'Ülkeler ikiniz için en iyi şehirlerine göre: her birinizin çizgilerine yakın.', back: 'Haritama dön' },
 		reflect: 'Kendini tanımak için: çizgiler astrologların yerlerde gördüğü eğilimleri anlatır; taşınma ya da seyahat tavsiyesi değildir.'
 	},
@@ -658,7 +663,7 @@ const tr: Messages = {
 			{ q: 'Kesin doğum saatime ihtiyacım var mı?', a: 'Evet. Dünya her dört dakikada bir derece döner, bu yüzden 4 dakikalık bir hata ekvatorda her çizgiyi yaklaşık 100 km kaydırır. Saat olmadan harita çıkmaz.' },
 			{ q: 'Bir çizgiye ne kadar yakın olmak gerekir?', a: 'Yaklaşık 300 km içindeki bir çizgi genellikle güçlü, yaklaşık 700 km’ye kadar olanı da hâlâ hissedilir diye okunur. Daha uzaktaki çizgiler bir şehir için listelenmez.' },
 			{ q: 'Bir çizgi yüzünden taşınmalı mıyım?', a: 'Hayır. Çizgiler, kendini tanıman için astrologların yerlerde gördüğü eğilimleri anlatır. Taşınma kararı bir haritadan çok daha fazlasına bağlıdır.' },
-			{ q: 'Bir yere bir şey gönderiliyor mu?', a: 'Hayır. Harita, siteyle birlikte gelen bir dünya ana hat çiziminden tarayıcında oluşturulur; doğum bilgilerin ve baktığın şehirler tarayıcından hiç çıkmaz.' }
+			{ q: 'Bir yere bir şey gönderiliyor mu?', a: 'Harita için hiçbir şey gönderilmez: siteyle birlikte gelen harita verilerinden tarayıcında oluşturulur; doğum bilgilerin ve baktığın şehirler tarayıcından hiç çıkmaz. Yalnızca bir şehir yorumu istediğinde, yorumu yazabilmesi için doğum haritandaki gezegen konumları ve o şehrin adı Anthropic’in Claude modeline gönderilir; adın ve doğum bilgilerin asla gönderilmez.' }
 		]
 	}
 };

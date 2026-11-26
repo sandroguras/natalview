@@ -585,6 +585,11 @@ const de: Messages = {
 		download: { text: 'Orte als Text', imageSub: 'PNG · die Karte und deine Orte', textSub: '.txt · deine Orte für jedes Thema' },
 		share: { nativeTitle: 'Meine Astrokartografie' },
 		image: { brand: 'Astrokartografie' },
+		reading: {
+			get: 'Meine Deutung für die Stadt erhalten',
+			open: 'Meine Deutung für die Stadt öffnen',
+			privacy: 'Für die Deutung werden dein Horoskop (die Planetenstände, nie dein Name oder deine Geburtsdaten) und der Name dieser Stadt an Claude von Anthropic geschickt. Sie werden nicht zum Training verwendet, und wir speichern keines von beiden.'
+		},
 		pair: { show: 'Orte für euch beide zeigen', title: 'Orte für euch beide', sub: 'Länder nach ihrer besten Stadt für euch beide: nah an den Linien von jedem.', back: 'Zurück zu meiner Karte' },
 		reflect: 'Zur Selbstreflexion: Die Linien beschreiben Tendenzen, die Astrologen an Orten sehen, keine Empfehlung, umzuziehen oder zu reisen.'
 	},
@@ -671,7 +676,7 @@ const de: Messages = {
 			{ q: 'Brauche ich meine genaue Geburtszeit?', a: 'Ja. Die Erde dreht sich alle vier Minuten um ein Grad, deshalb verschieben 4 Minuten Abweichung jede Linie am Äquator um etwa 100 km. Ohne Uhrzeit gibt es keine Karte.' },
 			{ q: 'Wie nah muss eine Linie sein?', a: 'Im Umkreis von etwa 300 km gilt eine Linie meist als stark, bis etwa 700 km als noch spürbar. Weiter weg wird sie für eine Stadt nicht aufgeführt.' },
 			{ q: 'Sollte ich wegen einer Linie umziehen?', a: 'Nein. Die Linien beschreiben Tendenzen, die Astrologen an Orten sehen, zur Selbstreflexion. Ein Umzug hängt von weit mehr ab als von einer Karte.' },
-			{ q: 'Wird irgendetwas verschickt?', a: 'Nein. Die Karte wird in deinem Browser aus einem Weltumriss gezeichnet, der zur Website gehört, und deine Geburtsdaten und die Städte, die du prüfst, verlassen ihn nie.' }
+			{ q: 'Wird irgendetwas verschickt?', a: 'Für die Karte nicht: Sie wird in deinem Browser aus Kartendaten gezeichnet, die zur Website gehören, und deine Geburtsdaten und die Städte, die du prüfst, verlassen ihn nie. Nur wenn du eine Deutung für eine Stadt anforderst, werden dafür die Planetenstände deines Horoskops und der Name dieser Stadt an Claude von Anthropic geschickt, nie dein Name oder deine Geburtsdaten.' }
 		]
 	}
 };

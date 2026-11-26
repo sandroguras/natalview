@@ -583,6 +583,11 @@ const ro: Messages = {
 		download: { text: 'Locurile ca text', imageSub: 'PNG · harta și locurile tale', textSub: '.txt · locurile tale pentru fiecare temă' },
 		share: { nativeTitle: 'Harta mea astrocartografică' },
 		image: { brand: 'Astrocartografie' },
+		reading: {
+			get: 'Obține interpretarea orașului',
+			open: 'Deschide interpretarea orașului',
+			privacy: 'Harta ta (pozițiile planetelor, niciodată numele tău sau datele de naștere) și numele acestui oraș sunt trimise către Claude de la Anthropic, care scrie interpretarea. Nu sunt folosite pentru antrenare, iar noi nu le păstrăm.'
+		},
 		pair: { show: 'Arată locurile pentru voi doi', title: 'Locuri pentru voi doi', sub: 'Țări după cel mai bun oraș pentru amândoi: aproape de liniile fiecăruia.', back: 'Înapoi la harta mea' },
 		reflect: 'Pentru autocunoaștere: liniile descriu tendințe pe care astrologii le văd în anumite locuri. Nu sunt sfaturi de a te muta sau de a călători.'
 	},
@@ -669,7 +674,7 @@ const ro: Messages = {
 			{ q: 'Am nevoie de ora exactă a nașterii?', a: 'Da. Pământul se rotește cu un grad la fiecare patru minute, așa că o eroare de 4 minute mută fiecare linie cu circa 100 km la ecuator. Fără oră nu există hartă.' },
 			{ q: 'Cât de aproape trebuie să fie o linie ca să conteze?', a: 'Până la circa 300 km, o linie este de obicei considerată puternică, iar până la circa 700 km se mai simte. Mai departe de atât nu mai apare în lista unui oraș.' },
 			{ q: 'Ar trebui să mă mut din cauza unei linii?', a: 'Nu. Liniile descriu tendințe pe care astrologii le văd în anumite locuri și sunt pentru autocunoaștere. O mutare depinde de mult mai multe lucruri decât o hartă.' },
-			{ q: 'Se trimite ceva undeva?', a: 'Nu. Harta este desenată în browserul tău pe baza unui contur care vine odată cu site-ul. Datele tale de naștere și orașele pe care le verifici nu ies niciodată din browser.' }
+			{ q: 'Se trimite ceva undeva?', a: 'Pentru harta lumii nu se trimite nimic: este desenată în browserul tău pe baza unor date cartografice care vin odată cu site-ul, iar datele tale de naștere și orașele pe care le verifici nu ies niciodată din browser. Doar când ceri interpretarea unui oraș, pozițiile planetelor din harta ta natală și numele acelui oraș sunt trimise către Claude de la Anthropic, care scrie interpretarea. Numele tău și datele de naștere nu sunt trimise niciodată.' }
 		]
 	}
 };

@@ -648,6 +648,12 @@ const en = {
 		/** The picture's small capitals over its title. */
 		image: { brand: 'Astrocartography' },
 		/** A map for two: the table's title and line, and the way back to one. */
+		/** The reading of one city, in its "Why" panel: what its lines may bring, tied to the person's own chart. */
+		reading: {
+			get: 'Get my city reading',
+			open: 'Open my city reading',
+			privacy: 'Your chart (planet positions, never your name or birth details) and this city’s name are sent to Anthropic’s Claude to write the reading. They aren’t used for training, and we keep neither.'
+		},
 		pair: { show: 'Show places for you two', title: 'Places for you two', sub: 'Countries ranked by their best city for both of you: near lines of each.', back: 'Back to my map' },
 		reflect: 'For self-reflection: the lines describe tendencies astrologers see in places, not advice to move or travel.'
 	},
@@ -734,7 +740,7 @@ const en = {
 			{ q: 'Do I need my exact birth time?', a: 'Yes. The Earth turns one degree every four minutes, so 4 minutes of error move every line about 100 km at the equator. Without a time there is no map.' },
 			{ q: 'How close to a line counts?', a: 'Within about 300 km a line is usually read as strong, and up to about 700 km as still felt. Beyond that it is not listed for a city.' },
 			{ q: 'Should I move because of a line?', a: 'No. The lines describe tendencies astrologers see in places, for self-reflection. A move depends on far more than a map.' },
-			{ q: 'Is anything sent anywhere?', a: 'No. The map is drawn in your browser from an outline that comes with the site, and your birth details and the cities you check never leave it.' }
+			{ q: 'Is anything sent anywhere?', a: 'Not for the map: it is drawn in your browser from a map that comes with the site, and your birth details and the cities you check never leave it. Only when you ask for a city reading, your chart’s planet positions and that city’s name go to Anthropic’s Claude to write it, never your name or birth details.' }
 		]
 	}
 };

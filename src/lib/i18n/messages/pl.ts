@@ -582,6 +582,11 @@ const pl: Messages = {
 		download: { text: 'Miejsca jako tekst', imageSub: 'PNG · mapa i twoje miejsca', textSub: '.txt · twoje miejsca w każdym temacie' },
 		share: { nativeTitle: 'Moja mapa astrokartograficzna' },
 		image: { brand: 'Astrokartografia' },
+		reading: {
+			get: 'Otrzymaj swój odczyt miasta',
+			open: 'Otwórz swój odczyt miasta',
+			privacy: 'Twój horoskop (położenia planet, nigdy twoje imię ani dane urodzenia) i nazwa tego miasta trafiają do modelu Claude firmy Anthropic, który pisze odczyt. Nie są używane do trenowania, a my ich nie przechowujemy.'
+		},
 		pair: { show: 'Pokaż miejsca dla was dwojga', title: 'Miejsca dla was dwojga', sub: 'Kraje według najlepszego miasta dla was obojga: blisko linii każdego z was.', back: 'Wróć do mojej mapy' },
 		reflect: 'Do autorefleksji: linie opisują tendencje, które astrologowie dostrzegają w różnych miejscach. To nie rada, by się przeprowadzać czy podróżować.'
 	},
@@ -668,7 +673,7 @@ const pl: Messages = {
 			{ q: 'Czy potrzebuję dokładnej godziny urodzenia?', a: 'Tak. Ziemia obraca się o jeden stopień co cztery minuty, więc 4 minuty błędu przesuwają każdą linię o około 100 km na równiku. Bez godziny nie ma mapy.' },
 			{ q: 'Jak blisko linii trzeba być?', a: 'W promieniu około 300 km linię zwykle uznaje się za silną, a do około 700 km za wciąż odczuwalną. Dalej nie pojawia się już na liście dla miasta.' },
 			{ q: 'Czy warto się przeprowadzić z powodu linii?', a: 'Nie. Linie opisują tendencje, które astrologowie dostrzegają w różnych miejscach, i służą autorefleksji. O przeprowadzce decyduje dużo więcej niż mapa.' },
-			{ q: 'Czy coś jest gdzieś wysyłane?', a: 'Nie. Mapa jest rysowana w twojej przeglądarce na podstawie konturów, które przychodzą razem ze stroną. Dane urodzenia i sprawdzane miasta nigdy nie opuszczają przeglądarki.' }
+			{ q: 'Czy coś jest gdzieś wysyłane?', a: 'Nie, jeśli chodzi o mapę: jest rysowana w twojej przeglądarce na podstawie danych mapy, które przychodzą razem ze stroną, a dane urodzenia i sprawdzane miasta nigdy nie opuszczają przeglądarki. Tylko gdy poprosisz o odczyt miasta, położenia planet z twojego horoskopu i nazwa tego miasta trafiają do modelu Claude firmy Anthropic, który go pisze. Twoje imię i dane urodzenia nie są wysyłane nigdy.' }
 		]
 	}
 };

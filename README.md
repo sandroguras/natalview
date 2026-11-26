@@ -35,7 +35,8 @@ Live at https://natalview.com, in 13 languages.
 **The world map (astrocartography)**
 - At `/astrocartography` (the Map pill over every form): where each of the ten planets was rising, setting, overhead (MC) or underfoot (IC) at the birth minute, as 40 lines (`src/lib/astro/lines.ts`, checked against Astronomy Engine to about 1 km). Needs a birth time: 4 minutes move the lines about 100 km.
 - Places first: pick what they're for (best overall, love, career, home, luck, creativity) and the countries are ranked by their best city, each city scored by how near it lies to that theme's lines (`src/lib/map/places.ts`, 1,600 cities of 300,000 people or more). The map draws only those lines, traced by a laser like the wheel's aspects while the table's rows land, and lights the fitting countries and cities.
-- Picking a city flies into it, traces its outline, re-draws its lines and says why, with what each line brings (`src/lib/content/astro/<lang>.json`) and any hard line near it. Flat map or globe.
+- Picking a city flies into it, lights its built-up area, re-draws its lines with a dotted line and the distance to each, and says why, with what each line brings (`src/lib/content/astro/<lang>.json`) and any hard line near it. Globe or flat map.
+- "Get my city reading": Claude writes what the city may bring, tied to the reader's own chart (one person's map).
 - The map is MapLibre on a basemap that ships with the site (`static/data/map/basemap.pmtiles`, Natural Earth), never a map service (`src/lib/map/engine.ts`).
 - Check a city: the lines within 700 km with distance and side (strong under 300 km), and the Rising and Midheaven there. Cities checked or picked are never sent anywhere, analytics included.
 - A link carries the birth after the `#` like the other pages.
@@ -91,6 +92,7 @@ Every page names its other language versions (hreflang). `/sitemap.xml` lists ev
 
 - No real birth data anywhere in the repository, including tests and fixtures.
 - Names never go to the server: reading requests carry only `marks: true`, and the server makes stand-in names from Sun signs. A question is the visitor's own text: the view says what is sent and asks them to leave out what they wouldn't send. It is never logged.
+- A city reading (on the map) sends the computed chart, the city's name and country and the reader's lines near it (`src/lib/server/reading/cityPrompt.ts`): never the birth date, time or place, nor a name.
 - Analytics (Vercel Web Analytics) gets event names, settings and the page language only. `src/lib/analytics.ts` drops anything that looks like a date or time and cuts the `#` part off every URL.
 
 ## Develop

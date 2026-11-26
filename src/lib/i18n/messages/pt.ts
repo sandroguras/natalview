@@ -586,6 +586,11 @@ const pt: Messages = {
 		download: { text: 'Lugares em texto', imageSub: 'PNG · o mapa e os seus lugares', textSub: '.txt · os seus lugares em cada tema' },
 		share: { nativeTitle: 'Meu mapa de astrocartografia' },
 		image: { brand: 'Astrocartografia' },
+		reading: {
+			get: 'Receber minha leitura da cidade',
+			open: 'Abrir minha leitura da cidade',
+			privacy: 'Seu mapa (as posições dos planetas, nunca o seu nome nem seus dados de nascimento) e o nome desta cidade são enviados ao Claude, da Anthropic, para escrever a leitura. Eles não são usados para treinamento, e não guardamos nenhum dos dois.'
+		},
 		pair: { show: 'Ver lugares para vocês dois', title: 'Lugares para vocês dois', sub: 'Países pela melhor cidade para os dois: perto das linhas de cada um.', back: 'Voltar ao meu mapa' },
 		reflect: 'Para autoconhecimento: as linhas descrevem tendências que os astrólogos veem nos lugares, não são conselhos para se mudar ou viajar.'
 	},
@@ -672,7 +677,7 @@ const pt: Messages = {
 			{ q: 'Preciso da hora exata de nascimento?', a: 'Sim. A Terra gira um grau a cada quatro minutos, então 4 minutos de erro deslocam cada linha cerca de 100 km no equador. Sem a hora, não há mapa.' },
 			{ q: 'Até que distância uma linha conta?', a: 'Até cerca de 300 km, uma linha costuma ser lida como forte, e até cerca de 700 km, como ainda sentida. Mais longe que isso, ela não entra na lista de uma cidade.' },
 			{ q: 'Devo me mudar por causa de uma linha?', a: 'Não. As linhas descrevem tendências que os astrólogos veem nos lugares, para o autoconhecimento. Uma mudança depende de muito mais do que um mapa.' },
-			{ q: 'Alguma coisa é enviada para algum lugar?', a: 'Não. O mapa é desenhado no seu navegador a partir de um contorno do mundo que vem com o site, e seus dados de nascimento e as cidades que você consulta nunca saem dele.' }
+			{ q: 'Alguma coisa é enviada para algum lugar?', a: 'Para o mapa-múndi, não: ele é desenhado no seu navegador a partir de dados cartográficos que vêm com o site, e seus dados de nascimento e as cidades que você consulta nunca saem dele. Só quando você pede a leitura de uma cidade, as posições dos planetas do seu mapa natal e o nome dessa cidade são enviados ao Claude, da Anthropic, para escrevê-la, nunca o seu nome nem seus dados de nascimento.' }
 		]
 	}
 };

@@ -602,6 +602,11 @@ const fr: Messages = {
 		download: { text: 'Lieux en texte', imageSub: 'PNG · la carte et vos lieux', textSub: '.txt · vos lieux pour chaque thème' },
 		share: { nativeTitle: 'Ma carte d’astrocartographie' },
 		image: { brand: 'Astrocartographie' },
+		reading: {
+			get: 'Obtenir ma lecture de la ville',
+			open: 'Ouvrir ma lecture de la ville',
+			privacy: 'Votre thème (les positions des planètes, jamais votre nom ni vos données de naissance) et le nom de cette ville sont envoyés à Claude d’Anthropic pour écrire la lecture. Ils ne servent pas à l’entraînement, et nous ne gardons ni l’un ni l’autre.'
+		},
 		pair: { show: 'Voir les lieux pour vous deux', title: 'Des lieux pour vous deux', sub: 'Les pays classés par leur meilleure ville pour vous deux : près des lignes de chacun.', back: 'Retour à ma carte' },
 		reflect: 'Pour l’introspection : les lignes décrivent des tendances que les astrologues voient dans les lieux, pas un conseil de déménager ou de voyager.'
 	},
@@ -688,7 +693,7 @@ const fr: Messages = {
 			{ q: 'Faut-il connaître son heure de naissance exacte ?', a: 'Oui. La Terre tourne d’un degré toutes les quatre minutes : 4 minutes d’erreur déplacent donc chaque ligne d’environ 100 km à l’équateur. Sans heure, pas de carte.' },
 			{ q: 'À quelle distance d’une ligne cela compte-t-il ?', a: 'À moins de 300 km environ, une ligne est généralement lue comme forte, et jusqu’à 700 km environ comme encore ressentie. Au-delà, elle n’est pas indiquée pour une ville.' },
 			{ q: 'Dois-je déménager à cause d’une ligne ?', a: 'Non. Les lignes décrivent des tendances que les astrologues voient dans les lieux, pour l’introspection. Un déménagement dépend de bien plus que d’une carte.' },
-			{ q: 'Quelque chose est-il envoyé quelque part ?', a: 'Non. La carte est dessinée dans votre navigateur à partir d’un fond de carte fourni avec le site, et vos données de naissance comme les villes que vous consultez n’en sortent jamais.' }
+			{ q: 'Quelque chose est-il envoyé quelque part ?', a: 'Pour la carte, non : elle est dessinée dans votre navigateur à partir d’un fond de carte fourni avec le site, et vos données de naissance comme les villes que vous consultez n’en sortent jamais. Ce n’est que lorsque vous demandez la lecture d’une ville que les positions des planètes de votre thème et le nom de cette ville sont envoyés à Claude d’Anthropic pour l’écrire, jamais votre nom ni vos données de naissance.' }
 		]
 	}
 };

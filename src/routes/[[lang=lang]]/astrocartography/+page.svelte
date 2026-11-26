@@ -34,6 +34,10 @@
 	import ActionMenus from '$lib/result/ActionMenus.svelte';
 	import AddPairButton from '$lib/result/AddPairButton.svelte';
 	import BotLink from '$lib/result/BotLink.svelte';
+	import ReadingView from '$lib/result/ReadingView.svelte';
+	import { ReadingSession, type AnyTopic } from '$lib/reading/session.svelte';
+	import type { CityPayload } from '$lib/reading/types';
+	import { openReadingView, setReadingSession } from '$lib/reading/view';
 	import { onScreen } from '$lib/share/current.svelte';
 	import type { ShareState } from '$lib/share/link';
 	import type { Pictures } from '$lib/share/prepared';
@@ -48,6 +52,9 @@
 
 	const msg = $derived(i18n.m);
 	const am = $derived(i18n.m.astro);
+	/** City readings, written on the page (the reading view over the map). */
+	const reading = new ReadingSession();
+	setReadingSession(reading);
 
 	const blankForm = (): BirthFormValue => ({ date: '', time: '12:00', place: null, settings: { ...DEFAULT_SETTINGS } });
 	const clone = (f: BirthFormValue): BirthFormValue => JSON.parse(JSON.stringify(f));
@@ -555,6 +562,39 @@
 		if (needTime) void tick().then(() => needEl?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }));
 	});
 
+	// The city reading: what is sent about the picked place (its name, country and the reader's lines near it).
+	/** A place name for the reading: a city of the list by its own name, a looked-up place with its region and country
+	 * (so Lisbon in Maine isn't read as Lisbon in Portugal), cut at a comma to the length the endpoint takes. */
+	const sentName = (label: string) => {
+		let parts = label.split(',').map((x) => x.trim()).filter(Boolean);
+		while (parts.length > 1 && parts.join(', ').length > 60) parts = parts.slice(0, -1);
+		return parts.join(', ').slice(0, 60);
+	};
+	const cityLines = (near: NearLine[]): CityPayload['lines'] =>
+		near.slice(0, 8).map((n) => ({ planet: n.line.planet, kind: n.line.kind, km: n.km, side: n.side }));
+	const citySource = $derived.by(() => {
+		if (!result || result.second || !picked) return null;
+		const p = picked, r = result;
+		if (p.kind === 'city') {
+			return { mode: 'city' as const, chart: r.chart, cityLabel: cityName(p.city), city: { name: sentName(p.city.name), country: p.code, lines: cityLines(linesNear(r.lines, p.city)) } };
+		}
+		const listed = p.place.id === null ? null : rows.flatMap((x) => x.cities.map((c) => ({ c: c.city, code: x.country.code }))).find((x) => x.c.id === p.place.id);
+		return { mode: 'city' as const, chart: r.chart, cityLabel: placeName(p.place), city: { name: sentName(listed ? listed.c.name : p.place.label), country: listed?.code ?? '', lines: cityLines(p.near[0]) } };
+	});
+	// The reading session follows the picked place (a new birth drops the readings; another city keeps them).
+	$effect(() => {
+		if (citySource) reading.setSource(citySource, i18n.locale);
+	});
+	function readCity(e: MouseEvent) {
+		if (!citySource) return;
+		reading.start(theme, 'top');
+		openReadingView(e.currentTarget as HTMLElement);
+	}
+	/** Another theme picked inside the reading view: that theme's reading of the same city. */
+	function pickReading(t: AnyTopic) {
+		reading.start(t, 'view');
+	}
+
 	/** "Open" in My people: that person's map. */
 	function openPerson(p: Person) {
 		seq++;
@@ -615,6 +655,13 @@
 				{@render nearList(list)}
 				<p class="soft">{am.city.angles(msg.signs[p.angles[person].rising], msg.signs[p.angles[person].mc])}</p>
 			{/each}
+		{/if}
+		{#if citySource}
+			<!-- What the city may bring, written by Claude from its lines and the reader's chart. -->
+			<button type="button" class="read" onclick={readCity}>
+				{reading.has(theme) ? am.reading.open : am.reading.get}<span>{msg.reading.sub(am.themes[theme])}</span>
+			</button>
+			<p class="privacy">{am.reading.privacy}</p>
 		{/if}
 	</div>
 {/snippet}
@@ -749,6 +796,7 @@
 
 <LearnSection label={msg.faq.title} intro={msg.faq.intro.astro} items={msg.faq.astro} />
 <PeopleSheet onopen={openPerson} onnew={edit} />
+<ReadingView topics={THEME_KEYS} topicName={(t) => am.themes[t as ThemeKey]} onpick={pickReading} />
 <Footer />
 
 <style>
@@ -848,6 +896,10 @@
 	.r em i { font-style: normal; }
 	.r em i.strong { color: var(--metal); }
 	.soft { margin: 0.625rem 0 0; font-size: 0.78125rem; color: var(--dim); line-height: 1.45; }
+	/* The city reading: the gold button the chart pages have, under the reasons. */
+	.read { width: 100%; margin-top: 0.875rem; padding: 0.75rem; display: flex; flex-direction: column; align-items: center; gap: 2px; background: var(--metal); border: 1px solid var(--metal); color: var(--btn-ink); font: 600 0.875rem var(--sans); text-align: center; }
+	.read span { font-weight: 400; font-size: 0.6875rem; opacity: 0.8; }
+	.why .privacy { margin: 0.5rem 0 0; color: var(--faint); font-size: 0.6875rem; line-height: 1.45; text-align: center; }
 	/* On a map for two: whose lines (¹ the first person, ² the second). */
 	.why .who { margin: 0.75rem 0 -0.125rem; font: 600 0.75rem var(--sans); color: var(--metal); }
 	.gl sup.who { margin-left: 0.25rem; font: 500 0.625rem var(--sans); color: var(--dim); }

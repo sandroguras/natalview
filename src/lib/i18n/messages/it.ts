@@ -588,6 +588,11 @@ const it: Messages = {
 		download: { text: 'Luoghi come testo', imageSub: 'PNG · la mappa e i tuoi luoghi', textSub: '.txt · i tuoi luoghi per ogni tema' },
 		share: { nativeTitle: 'La mia mappa astrocartografica' },
 		image: { brand: 'Astrocartografia' },
+		reading: {
+			get: 'Ottieni la tua lettura della città',
+			open: 'Apri la tua lettura della città',
+			privacy: 'Il tuo tema natale (le posizioni dei pianeti, mai il tuo nome né i tuoi dati di nascita) e il nome di questa città vengono inviati a Claude di Anthropic per scrivere la lettura. Non vengono usati per l’addestramento e non conserviamo né l’uno né l’altro.'
+		},
 		pair: { show: 'Mostra i luoghi per voi due', title: 'Luoghi per voi due', sub: 'Paesi in ordine di città migliore per entrambi: vicino alle linee di ciascuno.', back: 'Torna alla mia mappa' },
 		reflect: 'Per riflettere su di te: le linee descrivono tendenze che gli astrologi vedono nei luoghi, non consigli per trasferirti o viaggiare.'
 	},
@@ -674,7 +679,7 @@ const it: Messages = {
 			{ q: 'Serve l’ora di nascita esatta?', a: 'Sì. La Terra ruota di un grado ogni quattro minuti, quindi 4 minuti di errore spostano ogni linea di circa 100 km all’equatore. Senza l’ora non c’è mappa.' },
 			{ q: 'Quanto deve essere vicina una linea?', a: 'Entro circa 300 km una linea di solito si considera forte, e fino a circa 700 km si sente ancora. Oltre, per una città non viene elencata.' },
 			{ q: 'Dovrei trasferirmi per via di una linea?', a: 'No. Le linee descrivono tendenze che gli astrologi vedono nei luoghi, per riflettere su di sé. Un trasferimento dipende da molto più che da una mappa.' },
-			{ q: 'Viene inviato qualcosa da qualche parte?', a: 'No. La mappa viene disegnata nel tuo browser a partire da un contorno del mondo incluso nel sito, e i tuoi dati di nascita e le città che controlli non escono mai da lì.' }
+			{ q: 'Viene inviato qualcosa da qualche parte?', a: 'Per la mappa, no: viene disegnata nel tuo browser a partire da dati cartografici inclusi nel sito, e i tuoi dati di nascita e le città che controlli non escono mai da lì. Solo quando chiedi la lettura di una città, le posizioni dei pianeti del tuo tema e il nome di quella città vengono inviati a Claude di Anthropic per scriverla, mai il tuo nome né i tuoi dati di nascita.' }
 		]
 	}
 };

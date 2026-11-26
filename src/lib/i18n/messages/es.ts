@@ -583,6 +583,11 @@ const es: Messages = {
 		download: { text: 'Lugares como texto', imageSub: 'PNG · el mapa y tus lugares', textSub: '.txt · tus lugares para cada tema' },
 		share: { nativeTitle: 'Mi mapa de astrocartografía' },
 		image: { brand: 'Astrocartografía' },
+		reading: {
+			get: 'Obtener mi lectura de la ciudad',
+			open: 'Abrir mi lectura de la ciudad',
+			privacy: 'Tu carta (las posiciones de los planetas, nunca tu nombre ni tus datos de nacimiento) y el nombre de esta ciudad se envían a Claude de Anthropic para escribir la lectura. No se usan para entrenar, y no guardamos ninguno de los dos.'
+		},
 		pair: { show: 'Ver lugares para los dos', title: 'Lugares para los dos', sub: 'Países según su mejor ciudad para ambos: cerca de las líneas de cada uno.', back: 'Volver a mi mapa' },
 		reflect: 'Para el autoconocimiento: las líneas describen tendencias que los astrólogos ven en los lugares, no un consejo para mudarte o viajar.'
 	},
@@ -669,7 +674,7 @@ const es: Messages = {
 			{ q: '¿Necesito mi hora exacta de nacimiento?', a: 'Sí. La Tierra gira un grado cada cuatro minutos, así que 4 minutos de error mueven cada línea unos 100 km en el ecuador. Sin la hora no hay mapa.' },
 			{ q: '¿A qué distancia de una línea cuenta?', a: 'A menos de unos 300 km una línea suele considerarse fuerte, y hasta unos 700 km todavía se nota. Más allá no aparece en la lista de una ciudad.' },
 			{ q: '¿Debería mudarme por una línea?', a: 'No. Las líneas describen tendencias que los astrólogos ven en los lugares, para el autoconocimiento. Una mudanza depende de mucho más que de un mapa.' },
-			{ q: '¿Se envía algo a algún sitio?', a: 'No. El mapa se dibuja en tu navegador a partir de un contorno del mundo que viene con la web, y tus datos de nacimiento y las ciudades que consultas nunca salen de él.' }
+			{ q: '¿Se envía algo a algún sitio?', a: 'Para el mapa, no: se dibuja en tu navegador a partir de datos cartográficos que vienen con la web, y tus datos de nacimiento y las ciudades que consultas nunca salen de él. Solo cuando pides la lectura de una ciudad, las posiciones de los planetas de tu carta y el nombre de esa ciudad se envían a Claude de Anthropic para escribirla, nunca tu nombre ni tus datos de nacimiento.' }
 		]
 	}
 };
