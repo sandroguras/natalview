@@ -19,10 +19,15 @@ export function houseOf(lon: number, cusps: number[]): number {
 	return 1;
 }
 
-const point = (id: BodyId, lon: number, speed: number): Point => {
+const point = (id: BodyId, lon: number, speed: number, retrograde = speed < 0): Point => {
 	const l = norm360(lon);
-	return { id, lon: l, speed, retrograde: speed < 0, sign: Math.floor(l / 30) % 12, house: null };
+	return { id, lon: l, speed, retrograde, sign: Math.floor(l / 30) % 12, house: null };
 };
+
+/** One minute, in days: the step for measuring how fast the ASC, MC and Vertex turn. */
+const ANGLE_STEP = 1 / 1440;
+/** Degrees per day from two longitudes one step apart, across 0° Aries either way. */
+const turnRate = (from: number, to: number) => ((((to - from) % 360) + 540) % 360 - 180) / ANGLE_STEP;
 
 export function buildChart(input: ChartInput): Chart {
 	const { jdUT, lat, lon, timeKnown, settings } = input;
@@ -51,7 +56,17 @@ export function buildChart(input: ChartInput): Chart {
 		// (House numbers only say this when house 1 starts at the ASC, which Whole Sign does not.)
 		const day = norm360(sun.lon - h.asc) > 180;
 		const fortune = day ? h.asc + moon.lon - sun.lon : h.asc + sun.lon - moon.lon;
-		const extra = [point('fortune', fortune, 0), point('vertex', h.vertex, 0), point('asc', h.asc, 0), point('mc', h.mc, 0)];
+		// These four turn with the Earth, so they move faster than anything else and decide whether their aspects are
+		// applying. They are never shown as retrograde.
+		const next = houseData(jdUT + ANGLE_STEP, lat, lon, settings.houseSystem, z);
+		const ascSpeed = turnRate(h.asc, next.asc);
+		const fortuneSpeed = day ? ascSpeed + moon.speed - sun.speed : ascSpeed + sun.speed - moon.speed;
+		const extra = [
+			point('fortune', fortune, fortuneSpeed, false),
+			point('vertex', h.vertex, turnRate(h.vertex, next.vertex), false),
+			point('asc', h.asc, ascSpeed, false),
+			point('mc', h.mc, turnRate(h.mc, next.mc), false)
+		];
 		for (const p of extra) p.house = houseOf(p.lon, cusps);
 		extra[2].house = 1;
 		// Cusp 10 is the MC in quadrant systems; in Whole Sign and Equal the MC can sit in house 9, 10 or 11.

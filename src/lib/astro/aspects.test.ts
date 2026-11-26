@@ -38,6 +38,22 @@ describe('findAspects', () => {
 		expect(a.applying).toBe(false);
 	});
 
+	it('marks a tight aspect to the fast-turning ASC applying when the ASC is closing it', () => {
+		// The ASC turns ~360°/day: a step of minutes would carry it past this 0.65° sextile.
+		const [a] = findAspects([p('lilith', 68.76, 0.11), p('asc', 128.11, 360)]);
+		expect(a).toMatchObject({ type: 'sextile', applying: true });
+	});
+
+	it('marks an opposition applying while the separation grows toward 180°', () => {
+		const [a] = findAspects([p('sun', 2, -1), p('mars', 177, 0)]);
+		expect(a).toMatchObject({ type: 'opposition', applying: true });
+	});
+
+	it('counts an exact aspect as separating', () => {
+		const [a] = findAspects([p('sun', 10, 1), p('mars', 10, 0)]);
+		expect(a.applying).toBe(false);
+	});
+
 	it('orders the pair by row order', () => {
 		const [a] = findAspects([p('venus', 0), p('sun', 120)]);
 		expect(a).toMatchObject({ a: 'sun', b: 'venus', type: 'trine' });

@@ -31,6 +31,17 @@ export const separation = (x: number, y: number) => {
 	return d > 180 ? 360 - d : d;
 };
 
+/**
+ * Whether the orb is shrinking right now, read from the two speeds rather than from a step forward in time: the ASC
+ * and MC turn about 1° every 4 minutes, so any step long enough to matter would carry them past a tight aspect.
+ * An exact aspect counts as separating.
+ */
+function isApplying(p: Point, q: Point, angle: number): boolean {
+	const d = ((p.lon - q.lon) % 360 + 540) % 360 - 180; // signed, -180..180
+	const separationRate = Math.sign(d) * (p.speed - q.speed);
+	return Math.sign(Math.abs(d) - angle) * separationRate < 0;
+}
+
 export function findAspects(points: Point[]): Aspect[] {
 	const ordered = [...points].sort((p, q) => ROW_ORDER.indexOf(p.id) - ROW_ORDER.indexOf(q.id));
 	const out: Aspect[] = [];
@@ -42,8 +53,7 @@ export function findAspects(points: Point[]): Aspect[] {
 			for (const [type, angle] of ASPECT_ANGLES) {
 				const orb = Math.abs(sep - angle);
 				if (orb > orbLimit(p.id, q.id, type)) continue;
-				const later = Math.abs(separation(p.lon + p.speed * 0.01, q.lon + q.speed * 0.01) - angle);
-				out.push({ a: p.id, b: q.id, type, orb, applying: later < orb });
+				out.push({ a: p.id, b: q.id, type, orb, applying: isApplying(p, q, angle) });
 				break;
 			}
 		}
