@@ -583,6 +583,7 @@ const pl: Messages = {
 		share: { nativeTitle: 'Moja mapa astrokartograficzna' },
 		image: { brand: 'Astrokartografia' },
 		reading: {
+			more: 'To miasto w innym temacie',
 			get: 'Otrzymaj swój odczyt miasta',
 			open: 'Otwórz swój odczyt miasta',
 			privacy: 'Twój horoskop (położenia planet, nigdy twoje imię ani dane urodzenia) i nazwa tego miasta trafiają do modelu Claude firmy Anthropic, który pisze odczyt. Nie są używane do trenowania, a my ich nie przechowujemy.'

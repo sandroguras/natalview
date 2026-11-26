@@ -566,7 +566,9 @@
 	/** A place name for the reading: a city of the list by its own name, a looked-up place with its region and country
 	 * (so Lisbon in Maine isn't read as Lisbon in Portugal), cut at a comma to the length the endpoint takes. */
 	const sentName = (label: string) => {
-		let parts = label.split(',').map((x) => x.trim()).filter(Boolean);
+		// Only what the endpoint takes: letters, marks, digits, spaces, punctuation; never markup, quotes or brackets.
+		const clean = label.replace(/[<>{}[\]`"\\|]/g, ' ').replace(/[^\p{L}\p{M}\p{N}\p{Zs}\p{P}]/gu, ' ').replace(/\s+/g, ' ');
+		let parts = clean.split(',').map((x) => x.trim()).filter(Boolean);
 		while (parts.length > 1 && parts.join(', ').length > 60) parts = parts.slice(0, -1);
 		return parts.join(', ').slice(0, 60);
 	};
@@ -576,10 +578,10 @@
 		if (!result || result.second || !picked) return null;
 		const p = picked, r = result;
 		if (p.kind === 'city') {
-			return { mode: 'city' as const, chart: r.chart, cityLabel: cityName(p.city), city: { name: sentName(p.city.name), country: p.code, lines: cityLines(linesNear(r.lines, p.city)) } };
+			return { mode: 'city' as const, chart: r.chart, cityLabel: cityName(p.city), fileLabel: p.city.name, city: { name: sentName(cityName(p.city)), country: p.code, lines: cityLines(linesNear(r.lines, p.city)) } };
 		}
 		const listed = p.place.id === null ? null : rows.flatMap((x) => x.cities.map((c) => ({ c: c.city, code: x.country.code }))).find((x) => x.c.id === p.place.id);
-		return { mode: 'city' as const, chart: r.chart, cityLabel: placeName(p.place), city: { name: sentName(listed ? listed.c.name : p.place.label), country: listed?.code ?? '', lines: cityLines(p.near[0]) } };
+		return { mode: 'city' as const, chart: r.chart, cityLabel: placeName(p.place), fileLabel: listed ? listed.c.name : p.place.label, city: { name: sentName(listed ? cityName(listed.c) : p.place.label), country: listed?.code ?? '', lines: cityLines(p.near[0]) } };
 	});
 	// The reading session follows the picked place (a new birth drops the readings; another city keeps them).
 	$effect(() => {

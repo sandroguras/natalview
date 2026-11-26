@@ -140,7 +140,7 @@ export async function* sampleReadingText(signal: AbortSignal, pace = 1000, promp
 	// A question (its prompt ends with the visitor's words in a <question> tag) gets a short one-section answer.
 	const question = prompt.includes('\n<question>\n');
 	// A city reading names its city under THE CITY.
-	const city = /\nTHE CITY\n(.+?),/.exec(prompt);
+	const city = /\nTHE CITY\n([^,\n]+)/.exec(prompt);
 	const reading = city ? citySample(city[1]) : question ? questionSample(one?.[1] ?? null) : named ? pairSample(named[1], named[2]) : one ? personSample(one[1]) : SAMPLE;
 	const text = JSON.stringify(reading);
 	const cuts = reading.sections.map((s) => text.indexOf(JSON.stringify(s)) + JSON.stringify(s).length);

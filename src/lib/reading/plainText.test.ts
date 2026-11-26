@@ -53,6 +53,10 @@ describe('readingFilename', () => {
 		expect(readingFilename('pair', 'love')).toBe('natal-pair-reading-love.txt');
 		expect(readingFilename('pair', 'friendship')).not.toMatch(/\d/);
 		expect(readingFilename('vedic', 'work')).toBe('vedic-reading-work.txt');
+		expect(readingFilename('city', 'love', 'Lisbon')).toBe('city-reading-lisbon-love.txt');
+		expect(readingFilename('city', 'love', 'São Paulo')).toBe('city-reading-sao-paulo-love.txt');
+		expect(readingFilename('city', 'career', 'Йошкар-Ола')).toBe('city-reading-career.txt');
+		expect(readingFilename('city', 'home', '')).toBe('city-reading-home.txt');
 	});
 });
 

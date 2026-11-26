@@ -23,8 +23,8 @@ export type AnyTopic = ReadingTopic | PairTopic | SkyTopic | ThemeKey;
 export type ReadingSource =
 	| Exclude<BasisContext, { mode: 'sky' } | { mode: 'city' }>
 	| { mode: 'sky'; chart: Chart; day: number; dateLabel: string; payload: () => SkyPayload }
-	/** A city of the map: what is sent about it, and its name as the page writes it (the view's title, never sent). */
-	| { mode: 'city'; chart: Chart; city: CityPayload; cityLabel: string };
+	/** A city of the map: what is sent about it, its name as the page writes it (the view's title) and in English (the file). */
+	| { mode: 'city'; chart: Chart; city: CityPayload; cityLabel: string; fileLabel: string };
 
 export interface ReadingEntry {
 	topic: AnyTopic;
@@ -36,8 +36,9 @@ export interface ReadingEntry {
 	ctx: BasisContext;
 	/** A sky reading's day, as the page writes it (shown in the view's title, never sent). */
 	dateLabel?: string;
-	/** A city reading's city, as the page writes it (shown in the view's title). */
+	/** A city reading's city, as the page writes it (shown in the view's title) and in English (its file's name). */
 	cityLabel?: string;
+	fileLabel?: string;
 }
 
 type Fetcher = typeof fetchReading;
@@ -128,7 +129,8 @@ export class ReadingSession {
 		const entry = $state<ReadingEntry>({
 			topic, status: 'writing', sections: [], summary: null, reason: null, ctx: entryCtx,
 			dateLabel: ctx.mode === 'sky' ? ctx.dateLabel : undefined,
-			cityLabel: ctx.mode === 'city' ? ctx.cityLabel : undefined
+			cityLabel: ctx.mode === 'city' ? ctx.cityLabel : undefined,
+			fileLabel: ctx.mode === 'city' ? ctx.fileLabel : undefined
 		});
 		this.entries.set(key, entry);
 		this.controllers.get(key)?.abort();

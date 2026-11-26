@@ -584,6 +584,7 @@ const es: Messages = {
 		share: { nativeTitle: 'Mi mapa de astrocartografía' },
 		image: { brand: 'Astrocartografía' },
 		reading: {
+			more: 'Esta ciudad para otro tema',
 			get: 'Obtener mi lectura de la ciudad',
 			open: 'Abrir mi lectura de la ciudad',
 			privacy: 'Tu carta (las posiciones de los planetas, nunca tu nombre ni tus datos de nacimiento) y el nombre de esta ciudad se envían a Claude de Anthropic para escribir la lectura. No se usan para entrenar, y no guardamos ninguno de los dos.'

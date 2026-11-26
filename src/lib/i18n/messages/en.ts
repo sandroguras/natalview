@@ -650,6 +650,8 @@ const en = {
 		/** A map for two: the table's title and line, and the way back to one. */
 		/** The reading of one city, in its "Why" panel: what its lines may bring, tied to the person's own chart. */
 		reading: {
+			/** Over the other themes, inside the reading view. */
+			more: 'This city for another theme',
 			get: 'Get my city reading',
 			open: 'Open my city reading',
 			privacy: 'Your chart (planet positions, never your name or birth details) and this city’s name are sent to Anthropic’s Claude to write the reading. They aren’t used for training, and we keep neither.'

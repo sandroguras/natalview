@@ -380,7 +380,7 @@ export async function createEngine(box: HTMLElement, opts: EngineOptions): Promi
 			map.addSource('outline', { type: 'geojson', lineMetrics: true, data: none });
 			map.addSource('outline-area', { type: 'geojson', data: none });
 			map.addLayer({ id: 'outline-fill', type: 'fill', source: 'outline-area', paint: { 'fill-color': pal.fit, 'fill-opacity': 0 } });
-			map.addLayer({ id: 'outline-glow', type: 'line', source: 'outline', paint: { 'line-color': pal.fit, 'line-width': 10, 'line-blur': 8, 'line-opacity': 0 } });
+			map.addLayer({ id: 'outline-glow', type: 'line', source: 'outline', layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': pal.fit, 'line-width': 10, 'line-blur': 8, 'line-opacity': 0 } });
 			map.addLayer({ id: 'outline-line', type: 'line', source: 'outline', layout: { 'line-join': 'round' }, paint: { 'line-width': 1.25, 'line-opacity': 0, 'line-gradient': trace(CLEAR, 1) } });
 		}
 		setOutlineData();
@@ -728,6 +728,8 @@ export async function createEngine(box: HTMLElement, opts: EngineOptions): Promi
 					return q ? [{ c: q, t: [1, 0] as [number, number], n: [0, 1] as [number, number], hw: ctx.measureText(String(f.properties.name)).width / 2 + 2, hh: 8 }] : [];
 				})
 			: [];
+		// The picked city's name (where the last frame wrote it).
+		if (cityName) names.push({ c: [cityName.x, cityName.y], t: [1, 0], n: [0, 1], hw: cityName.w / 2 + 6, hh: 12 });
 		const ringSegs: [[number, number], [number, number]][] = [];
 		if (outline) {
 			let prev: [number, number] | null = null;

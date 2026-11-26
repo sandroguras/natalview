@@ -584,6 +584,7 @@ const ro: Messages = {
 		share: { nativeTitle: 'Harta mea astrocartografică' },
 		image: { brand: 'Astrocartografie' },
 		reading: {
+			more: 'Acest oraș pentru altă temă',
 			get: 'Obține interpretarea orașului',
 			open: 'Deschide interpretarea orașului',
 			privacy: 'Harta ta (pozițiile planetelor, niciodată numele tău sau datele de naștere) și numele acestui oraș sunt trimise către Claude de la Anthropic, care scrie interpretarea. Nu sunt folosite pentru antrenare, iar noi nu le păstrăm.'

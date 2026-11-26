@@ -586,6 +586,7 @@ const de: Messages = {
 		share: { nativeTitle: 'Meine Astrokartografie' },
 		image: { brand: 'Astrokartografie' },
 		reading: {
+			more: 'Diese Stadt für ein anderes Thema',
 			get: 'Meine Deutung für die Stadt erhalten',
 			open: 'Meine Deutung für die Stadt öffnen',
 			privacy: 'Für die Deutung werden dein Horoskop (die Planetenstände, nie dein Name oder deine Geburtsdaten) und der Name dieser Stadt an Claude von Anthropic geschickt. Sie werden nicht zum Training verwendet, und wir speichern keines von beiden.'

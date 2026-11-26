@@ -603,6 +603,7 @@ const fr: Messages = {
 		share: { nativeTitle: 'Ma carte d’astrocartographie' },
 		image: { brand: 'Astrocartographie' },
 		reading: {
+			more: 'Cette ville pour un autre thème',
 			get: 'Obtenir ma lecture de la ville',
 			open: 'Ouvrir ma lecture de la ville',
 			privacy: 'Votre thème (les positions des planètes, jamais votre nom ni vos données de naissance) et le nom de cette ville sont envoyés à Claude d’Anthropic pour écrire la lecture. Ils ne servent pas à l’entraînement, et nous ne gardons ni l’un ni l’autre.'

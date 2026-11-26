@@ -570,6 +570,7 @@ const zh: Messages = {
 		share: { nativeTitle: '我的占星地图' },
 		image: { brand: '占星地图' },
 		reading: {
+			more: '这座城市的其他主题',
 			get: '获取我的城市解读',
 			open: '打开我的城市解读',
 			privacy: '你的星盘（行星位置，绝不包括你的名字或出生信息）和这座城市的名称会发送给 Anthropic 的 Claude，用来撰写解读。这些数据不会用于训练，我们也不会保存它们。'

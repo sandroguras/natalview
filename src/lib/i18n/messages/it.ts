@@ -589,6 +589,7 @@ const it: Messages = {
 		share: { nativeTitle: 'La mia mappa astrocartografica' },
 		image: { brand: 'Astrocartografia' },
 		reading: {
+			more: 'Questa città per un altro tema',
 			get: 'Ottieni la tua lettura della città',
 			open: 'Apri la tua lettura della città',
 			privacy: 'Il tuo tema natale (le posizioni dei pianeti, mai il tuo nome né i tuoi dati di nascita) e il nome di questa città vengono inviati a Claude di Anthropic per scrivere la lettura. Non vengono usati per l’addestramento e non conserviamo né l’uno né l’altro.'

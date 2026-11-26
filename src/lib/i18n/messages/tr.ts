@@ -573,6 +573,7 @@ const tr: Messages = {
 		share: { nativeTitle: 'Astrokartografi haritam' },
 		image: { brand: 'Astrokartografi' },
 		reading: {
+			more: 'Bu şehir başka bir tema için',
 			get: 'Şehir yorumunu al',
 			open: 'Şehir yorumunu aç',
 			privacy: 'Yorumu yazabilmesi için haritan (adın ve doğum bilgilerin değil, yalnızca gezegen konumları) ve bu şehrin adı Anthropic’in Claude modeline gönderilir. Eğitim için kullanılmaz; ikisini de saklamayız.'

@@ -125,7 +125,7 @@
 	}
 	function save() {
 		if (!entry) return;
-		downloadText(readingFilename(reading.mode, entry.topic), plain());
+		downloadText(readingFilename(reading.mode, entry.topic, entry.fileLabel), plain());
 		track('reading_save', { how: 'txt', topic: entry.topic, mode: reading.mode });
 	}
 </script>
@@ -198,7 +198,7 @@
 
 						{#if others.length}
 							<div class="more">
-								<p>{twoOthers ? msg.people.morePairOf(twoOthers) : reading.mode === 'pair' ? msg.reading.morePair : about ? msg.people.moreOf(about) : msg.reading.more}</p>
+								<p>{reading.mode === 'city' ? msg.astro.reading.more : twoOthers ? msg.people.morePairOf(twoOthers) : reading.mode === 'pair' ? msg.reading.morePair : about ? msg.people.moreOf(about) : msg.reading.more}</p>
 								<div class="row">
 									{#each others as t}<button type="button" class="ghost" onclick={() => onpick(t)}>{topicName(t)}</button>{/each}
 								</div>

@@ -180,7 +180,9 @@ function question(v: unknown): string {
 function city(v: unknown): CityPayload {
 	const o = exact(v, ['name', 'country', 'lines']);
 	const name = typeof o.name === 'string' ? o.name.trim() : refuse();
-	if (!name || [...name].length > CITY_NAME_MAX_CHARS || !/^[\p{L}\p{M}][\p{L}\p{M}\p{N} '’.,()/&-]*$/u.test(name)) refuse();
+	// Names carry all sorts of punctuation (Ta‘izz, North Ossetia–Alania, ボスニア・ヘルツェゴビナ): letters, marks, digits,
+	// spaces and punctuation pass; markup, quotes, brackets and backslashes never do, and there must be a letter.
+	if (!name || [...name].length > CITY_NAME_MAX_CHARS || !/^[\p{L}\p{M}\p{N}\p{Zs}\p{P}]+$/u.test(name) || /[<>{}[\]`"\\|]/.test(name) || !/\p{L}/u.test(name)) refuse();
 	// An ISO code, or empty for a looked-up place whose name already carries its country.
 	const country = typeof o.country === 'string' && /^([A-Z]{2})?$/.test(o.country) ? o.country : refuse();
 	const lines = list(o.lines, CITY_MAX_LINES).map((x) => {

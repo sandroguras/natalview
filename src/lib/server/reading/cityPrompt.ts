@@ -59,7 +59,7 @@ const countryName = (code: string): string => {
 /** The city and the reader's lines near it, as the model reads them. */
 export function cityText(city: CityPayload, topic: ThemeKey): string {
 	const weights = THEMES[topic];
-	const out = ['THE CITY', city.country ? `${city.name}, ${countryName(city.country)}` : `${city.name},`, '', 'LINES NEAR THE CITY (the reader\'s planet lines; distance from the city, and which side)'];
+	const out = ['THE CITY', city.country ? `${city.name}, ${countryName(city.country)}` : city.name, '', 'LINES NEAR THE CITY (the reader\'s planet lines; distance from the city, and which side)'];
 	if (!city.lines.length) out.push('none within 700 km: the city is quiet in this chart');
 	for (const l of city.lines) {
 		const key = `${l.planet}-${l.kind}` as LineKey;
