@@ -166,7 +166,8 @@ export class ReadingSession {
 				track('reading_done', { topic, mode });
 			} else {
 				entry.status = 'failed';
-				entry.reason = outcome;
+				// Only \"Your 2027\" months are refused for payment; anything else reads as a plain error.
+				entry.reason = outcome === 'unpaid' || outcome === 'full' ? 'error' : outcome;
 				track('reading_fail', { reason: outcome === 'stopped' ? 'error' : outcome, mode });
 			}
 		});

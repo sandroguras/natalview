@@ -54,6 +54,29 @@ export interface SkyPayload {
 	coming: { transit: TransitBody; natal: NatalTarget; type: AspectType; monthsToStart: number }[];
 }
 
+/** The year "Your 2027" covers: its months are written one chapter each. */
+export const YEAR = 2027;
+
+/**
+ * One month of the year for a "Your 2027" chapter: the ten planets in the middle of the month, the slow transits in
+ * orb at any time in it (tightest orb in the month, and whether it begins, is exact or ends that month), and the
+ * New and Full Moon. Never a day or a date: the page prints the exact dates itself, from its own calculation.
+ */
+export interface YearPayload {
+	/** 1 to 12, the month of YEAR. */
+	month: number;
+	transits: SkyPayload['transits'];
+	contacts: {
+		transit: TransitBody; natal: NatalTarget; type: AspectType; orb: number; applying: boolean;
+		begins: boolean; exact: boolean; ends: boolean;
+	}[];
+	newMoon: { lon: number; house: number | null } | null;
+	fullMoon: { lon: number; house: number | null } | null;
+}
+
+/** A Stripe Checkout session id ("cs_live_…", "cs_test_…"), or the stand-in a local copy without Stripe uses. */
+export const YEAR_SESSION = /^(cs_(live|test)_[A-Za-z0-9]{8,200}|dev_paid)$/;
+
 /**
  * A city as sent for a city reading: its name (as the map lists it, never the birth place), its country's ISO code
  * (empty for a looked-up place, whose name then carries its region and country), and the reader's lines within
@@ -85,7 +108,9 @@ export type ReadingRequest =
 	 * One question in the visitor's own words about a natal chart: the only free text the endpoint takes (at most
 	 * QUESTION_MAX_CHARS). `marks`: the chart is a saved person's, as for a single reading.
 	 */
-	| { mode: 'question'; locale: Locale; chart: ChartPayload; question: string; marks?: true };
+	| { mode: 'question'; locale: Locale; chart: ChartPayload; question: string; marks?: true }
+	/** A month of "Your 2027": January is free, the other months need the paid Checkout session (`session`). */
+	| { mode: 'year'; locale: Locale; chart: ChartPayload; year: YearPayload; session?: string };
 
 export type QuestionRequest = Extract<ReadingRequest, { mode: 'question' }>;
 

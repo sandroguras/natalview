@@ -9,7 +9,6 @@
 	import type { ExportMeta } from '$lib/export/aiText';
 	import type { ReadingTopic } from '$lib/reading/types';
 	import type { ShareState } from '$lib/share/link';
-	import DeepReadingModal from './DeepReadingModal.svelte';
 	import ResultActions from './ResultActions.svelte';
 	import AddPairButton from './AddPairButton.svelte';
 	import SavePerson from '$lib/people/SavePerson.svelte';
@@ -21,6 +20,10 @@
 	import { QUESTIONS_KEY } from '$lib/question/limit';
 	import BotLink from './BotLink.svelte';
 	import QuestionView from './QuestionView.svelte';
+	import { shareFragment } from '$lib/share/short';
+	import { YearSession } from '$lib/year/session.svelte';
+	import { yearRequest } from '$lib/year/purchase.svelte';
+	import YearView from '$lib/year/YearView.svelte';
 
 	let {
 		chart, meta, share, mismatch, onedit, onexpand, onnew, onsettle, onpair, form, still = false, shared = false, topic = $bindable()
@@ -44,7 +47,6 @@
 	} = $props();
 
 	const msg = $derived(i18n.m);
-	let deepOpen = $state(false);
 	const skyOf = useSky();
 	/** With the day's sky on, the Your sky block takes the summary's place; everything else stays. */
 	const skyOn = $derived(!!skyOf()?.on);
@@ -69,6 +71,19 @@
 		return () => removeEventListener('storage', sync);
 	});
 	let questionView = $state<ReturnType<typeof QuestionView>>();
+
+	/** "Your 2027": the months for this chart, in this language. */
+	const year = new YearSession();
+	$effect(() => year.setSource(chart, i18n.locale));
+	let yearView = $state<ReturnType<typeof YearView>>();
+	let yearButton = $state<HTMLButtonElement>();
+	// Back from Stripe's payment page: the year opens over the chart it was bought for.
+	$effect(() => {
+		if (yearRequest.open && yearView) {
+			yearRequest.open = false;
+			yearView.show(yearButton);
+		}
+	});
 
 	/** "10 March 1990, 09:15 · Kyiv, Ukraine" for the shared-chart caption. */
 	const sharedLine = $derived.by(() => {
@@ -100,8 +115,8 @@
 				<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.75 3.75h18.5v13h-9.75l-5.25 4v-4h-3.5z" /><path d="M9.6 8.4a2.4 2.4 0 1 1 3.2 2.27c-.48.18-.8.64-.8 1.15v.6" /><path d="M12 14.6v.01" /></svg>
 				<span class="t"><strong>{who ? msg.question.buttonOf(who) : msg.question.button}</strong><small>{questions.left > 0 ? msg.question.left(questions.left) : msg.question.noneLeft}</small></span>
 			</button>
-			<button class="deep" onclick={() => { deepOpen = true; track('click_deep_reading'); }}>
-				<span>{msg.buttons.deep}</span><em>$3</em>
+			<button class="deep" bind:this={yearButton} onclick={(e) => { track('click_deep_reading', { offer: 'year' }); yearView?.show(e.currentTarget); }}>
+				<span>{msg.year.button}</span><em>{msg.year.price}</em>
 			</button>
 		{/snippet}
 	</ResultActions>
@@ -114,7 +129,7 @@
 	<button class="edit" onclick={onedit}>{msg.buttons.editDetails}</button>
 </div>
 
-<DeepReadingModal bind:open={deepOpen} />
+<YearView bind:this={yearView} session={year} {chart} fragment={shareFragment(share)} {shared} />
 <QuestionView bind:this={questionView} session={questions} {who} />
 
 <style>

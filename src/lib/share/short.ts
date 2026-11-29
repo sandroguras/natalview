@@ -118,8 +118,14 @@ function readShort(raw: string): ShortLink | null {
 	return link;
 }
 
+/**
+ * The tag every shared link carries, so analytics can count the visitors that shares bring (Vercel lists it under
+ * UTM parameters). It sits before the "#", which alone carries the birth data and never reaches the server.
+ */
+export const SHARE_TAG = '?utm_source=share';
+
 /** The full link to a chart. Always the root, never /ru/ or /ja/: whoever opens it sees their own language. */
-export const chartUrl = (origin: string, fragment: string) => `${origin}/#${fragment}`;
+export const chartUrl = (origin: string, fragment: string) => `${origin}/${SHARE_TAG}#${fragment}`;
 
 /** The short "#…" for the chart in a share state (city by GeoNames id, else coordinates and zone). */
 export function shareLink(share: ShareState): ShortLink {

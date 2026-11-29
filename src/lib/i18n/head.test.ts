@@ -64,6 +64,7 @@ describe('sitePageOf', () => {
 		expect(sitePageOf('/[[lang=lang]]')).toBe('home');
 		expect(sitePageOf('/[[lang=lang]]/compatibility')).toBe('compatibility');
 		expect(sitePageOf('/[[lang=lang]]/vedic')).toBe('vedic');
+		expect(sitePageOf('/[[lang=lang]]/about')).toBe('about');
 		expect(sitePageOf(null)).toBe('home');
 	});
 });

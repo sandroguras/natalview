@@ -3,6 +3,7 @@ import { env } from '$env/dynamic/private';
 import { streamReadingText } from '$lib/server/reading/claude';
 import { handleReading } from '$lib/server/reading/handle';
 import { sampleReadingText } from '$lib/server/reading/sample';
+import { chartKey, yearAccess } from '$lib/server/year/stripe';
 import type { RequestHandler } from './$types';
 
 /** Not prerendered: the one piece of the site that runs on the server (a Vercel function). */
@@ -19,6 +20,12 @@ export const POST: RequestHandler = async ({ request }) => {
 	return handleReading(await request.text(), {
 		off: off || (!apiKey && !sample),
 		stream: (prompt, signal) => (sample ? sampleReadingText(signal, 1000, `${prompt.system}\n${prompt.user}`) : streamReadingText(prompt, apiKey, signal)),
-		signal: request.signal
+		signal: request.signal,
+		// "Your 2027": paid months are checked with Stripe. A local copy without a key takes its stand-in session.
+		year: env.STRIPE_SECRET_KEY
+			? (req) => yearAccess(env.STRIPE_SECRET_KEY!, req.session, chartKey(req.chart, env.STRIPE_SECRET_KEY!))
+			: dev
+				? async (req) => (req.session === 'dev_paid' ? 'ok' : 'unpaid')
+				: undefined
 	});
 };

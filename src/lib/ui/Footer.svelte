@@ -1,12 +1,14 @@
 <script lang="ts">
 	import { track } from '$lib/analytics';
 	import { i18n } from '$lib/i18n/locale.svelte';
+	import { pagePath } from '$lib/i18n/locales';
 	import { BOT_URL } from '$lib/site';
 	import TipLink from './TipLink.svelte';
 	const m = $derived(i18n.m);
 </script>
 
 <footer>
+	<a href={pagePath(i18n.locale, 'about')}>{m.footer.about}</a>
 	<a href="https://github.com/sandroguras/natalview" rel="noopener">{m.footer.source}</a>
 	<span>{m.footer.engine}</span>
 	<a href="https://www.geonames.org/" rel="noopener">{m.footer.places}</a>

@@ -33,6 +33,8 @@
 	import Footer from '$lib/ui/Footer.svelte';
 	import LearnSection from '$lib/ui/LearnSection.svelte';
 	import { page } from '$app/state';
+	import { readingCue } from '$lib/result/readingCue.svelte';
+	import { comeBackFromCheckout } from '$lib/year/purchase.svelte';
 	import { headFor, sitePageOf } from '$lib/i18n/head';
 	import SiteHeader from '$lib/ui/SiteHeader.svelte';
 	import { totalDuration } from '$lib/wheel/timeline';
@@ -246,6 +248,9 @@
 		tableRaf = requestAnimationFrame(step);
 	}
 
+	/** The floating "Get my reading": while the panel's reading button is still under the bottom edge. */
+	const cueShown = $derived(!!readingCue.trigger && readingCue.below && !page.state.reading);
+
 	function goToTable() {
 		dataEl?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
 	}
@@ -255,6 +260,9 @@
 		reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 		if (reduced) swap = { duration: 0, easing: cubicInOut };
 		initEphemeris().then(() => (engineReady = true), () => (engineError = msg.errors.engine));
+		// Back from Stripe's page for "Your 2027": the chart goes back after "#" and the year opens over it.
+		const back = comeBackFromCheckout();
+		if (back) track('year_paid', { mode: back });
 		// Telegram adds its launch parameters to the fragment; drop them before anything else reads the address.
 		// SvelteKit's replaceState throws here (the router is not ready yet), so the history API it is.
 		const clean = withoutTelegramParams(location.hash);
@@ -903,7 +911,10 @@
 <Footer />
 <PeopleSheet onopen={openPerson} onnew={newChart} />
 
-{#if tableWaiting}
+{#if cueShown}
+	<!-- Phones: the panel's reading button is still below the screen. This presses it (same topic, same view). -->
+	<button class="reading-cue" onclick={() => { track('reading_cue'); readingCue.trigger?.click(); }}>{readingCue.label}</button>
+{:else if tableWaiting}
 	<!-- Just the chevron: a caption under it got lost over the text and the background. -->
 	<button class="to-table" onclick={goToTable} aria-label={msg.headings.toTable}>
 		<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
@@ -954,7 +965,9 @@
 	.sec h2 { font: 400 1.625rem/1 var(--serif); margin: 0; }
 	.sec span { font: 400 0.75rem var(--mono); color: var(--dim); }
 	/* Hidden while typing: on a phone it would sit on the field just above the keyboard. */
-	:global(body:has(input:focus)) .to-table { display: none; }
+	:global(body:has(input:focus)) .to-table, :global(body:has(input:focus)) .reading-cue { display: none; }
+	.reading-cue { position: fixed; left: 50%; bottom: calc(1.125rem + env(safe-area-inset-bottom)); z-index: 30; transform: translateX(-50%); max-width: calc(100% - 2rem); min-height: 3rem; padding: 0.75rem 1.5rem; border: 1px solid var(--metal); border-radius: 999px; background: var(--metal); color: var(--btn-ink); font: 600 0.9375rem var(--sans); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; box-shadow: 0 0.375rem 1.25rem color-mix(in srgb, var(--ink) 22%, transparent); animation: arrive 0.6s ease both; }
+	.reading-cue:hover { transform: translateX(-50%) translateY(-2px); }
 	.to-table { position: fixed; left: 50%; bottom: 1.375rem; z-index: 30; transform: translateX(-50%); display: flex; background: none; border: 0; padding: 0; color: var(--metal); animation: arrive 0.6s ease both; }
 	.to-table:hover { transform: translateX(-50%) translateY(-2px); }
 	/* The circle itself pulses: a soft glow that breathes with it, so nothing drifts apart. */

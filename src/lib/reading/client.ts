@@ -4,7 +4,9 @@ import type { ReadingEvent, ReadingRequest } from './types';
  * How a reading request ended. 'stopped': it began but did not finish (what arrived stays on screen);
  * 'busy': the site's rate limit (Vercel's firewall answers 429); 'unavailable': readings are off or the AI is down.
  */
-export type ReadingOutcome = 'done' | 'stopped' | 'busy' | 'unavailable' | 'error' | 'aborted';
+export type ReadingOutcome = 'done' | 'stopped' | 'busy' | 'unavailable' | 'error' | 'aborted' | YearRefusal;
+/** "Your 2027" only: a paid month without a paid session ('unpaid'), or a purchase already used for two charts ('full'). */
+export type YearRefusal = 'unpaid' | 'full';
 
 /** Sends the request and hands each line of the reading stream to `onEvent` as it arrives. */
 export async function fetchReading(
@@ -26,6 +28,8 @@ export async function fetchReading(
 	}
 	if (res.status === 429) return 'busy';
 	if (res.status === 503) return 'unavailable';
+	if (res.status === 402) return 'unpaid';
+	if (res.status === 403) return 'full';
 	if (!res.ok || !res.body) return 'error';
 
 	const reader = res.body.pipeThrough(new TextDecoderStream()).getReader();

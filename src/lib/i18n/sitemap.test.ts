@@ -5,8 +5,10 @@ describe('sitemapXml', () => {
 	const xml = sitemapXml();
 	const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
 
-	it('lists the home, compatibility, Vedic and map pages in all 13 languages', () => {
-		expect(locs).toHaveLength(52);
+	it('lists the home, compatibility, Vedic, map and About pages in all 13 languages', () => {
+		expect(locs).toHaveLength(65);
+		expect(locs).toContain('https://natalview.com/about/');
+		expect(locs).toContain('https://natalview.com/ja/about/');
 		expect(locs).toContain('https://natalview.com/');
 		expect(locs).toContain('https://natalview.com/compatibility/');
 		expect(locs).toContain('https://natalview.com/ru/compatibility/');

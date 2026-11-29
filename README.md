@@ -46,6 +46,14 @@ Live at https://natalview.com, in 13 languages.
 - Pick a focus: personality, love and relationships, work and purpose, or the year ahead.
 - The reading isn't saved anywhere: copy it or save it as a `.txt` before leaving the page.
 - Limited to a few readings per visitor in a short time, so the free tier stays free.
+- On phones, while the panel's "Get my reading" is still below the screen, a copy floats at the bottom edge and presses it (`src/lib/result/readingCue.svelte.ts`, counted as `reading_cue`).
+
+**Your 2027 (the paid year)**
+- "Your 2027, month by month" on the result panel ($9, counted as `click_deep_reading` with `offer: year`): twelve chapters, one per month, from the slow transits to the chart. The page works out each month itself (`src/lib/year/months.ts`): the transits in orb with their begin, exact and end dates, the New and Full Moon and their houses. A chapter request sends the chart and the month's planets and contacts, never a date; the page prints the dates, so the text can't get one wrong.
+- January is free on the page. The other months need a paid Stripe Checkout session: `/api/year/checkout` starts one ($9, USD) and Stripe sends the buyer back to the page with `?paid=<session>`. The chart waits in this tab's storage on the way (never in the address Stripe sees), and the session is kept in this browser (`src/lib/year/purchase.svelte.ts`).
+- The reading endpoint checks a paid month with Stripe (`src/lib/server/year/stripe.ts`): the session paid, and the chart one of at most two (the buyer and one more person). Stripe keeps only a keyed hash of each chart on the payment.
+- Chapters are written by Claude Sonnet (the free readings by Haiku), kept in this browser once written, and can be saved as PDF (the browser's print), as text and as a calendar file of the key dates.
+- The Vedic page still has the old "Deep reading, year ahead" button ($3), which only measures interest: nothing is charged there.
 
 **Ask your chart**
 - "Ask your chart a question" on the result panel opens a field for one question in the visitor's own words (up to 300 characters), with three example questions under it that fill the field when tapped (counted as `question_example`). The answer is written on the page from the chart, as one section with the placements it rests on and a short "In short" line, in the page's language. On a saved person's chart the question is about them, by name, as their readings are.
@@ -82,11 +90,12 @@ English, Russian, Ukrainian, Polish, Romanian, German, French, Italian, Spanish,
 Every page names its other language versions (hreflang). `/sitemap.xml` lists every page in every language, and `/robots.txt` points to it. The home, compatibility and Vedic pages end with "Questions people ask", given to search engines as FAQ markup too.
 
 **Support**
-- "Buy me a coffee" at the end of each reading, in the footer and in the Deep reading dialog: [buymeacoffee.com/sandroguras](https://buymeacoffee.com/sandroguras).
+- "Buy me a coffee" at the end of each reading and in the footer: [buymeacoffee.com/sandroguras](https://buymeacoffee.com/sandroguras).
 - The Telegram bot (readings for Stars) on all three result panels, beside Download and Share: the chart's and the Vedic chart's ("Your chart in Telegram") and the pair's, which names the bot's compatibility reading. Also where the free questions run out, and in the footer. Each is counted as `click_bot` with its place: `result`, `vedic`, `pair`, `question`, `footer`.
 
-**Not yet**
-- The "Deep reading, year ahead" button ($3) only measures interest: nothing is charged.
+**About**
+- `/about/` in every language (`src/lib/content/about/<lang>.json`): who makes the site, how the chart is calculated and the reading written, what stays private, how it is paid for. Linked from the footer.
+- Shared links carry `?utm_source=share` before the "#" (`SHARE_TAG` in `src/lib/share/short.ts`), so Vercel Analytics counts the visitors shares bring under UTM parameters.
 
 ## Privacy rules for this repository
 
@@ -108,6 +117,8 @@ npm run build      # Vercel build: prerendered pages plus one function for readi
 ```
 
 Readings need `ANTHROPIC_API_KEY` in the environment (`.env` locally, project settings on Vercel). Without a key, `npm run dev` plays a canned sample reading instead, so the reading view can still be worked on. `READING_OFF=1` turns readings off and shows "Readings are resting right now".
+
+"Your 2027" payments need `STRIPE_SECRET_KEY` (a test key `sk_test_…` for preview deployments, the live key for production). Without it the site says payments are not open yet; `npm run dev` without it pays with a stand-in session (`dev_paid`) so the whole flow can be tried.
 
 - `npm run build:places` rebuilds the city data in `static/data/places/` from GeoNames (downloads about 220 MB into `.cache/`). The result is committed. `npm run check:places` checks its size.
 - `scripts/fetch-horizons.mjs` refreshes the JPL Horizons test fixtures in `tests/fixtures/`.

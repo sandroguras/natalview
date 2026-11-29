@@ -1,6 +1,6 @@
 import { isTabHash } from '$lib/form/homeTabs';
 import type { ShareState } from '$lib/share/link';
-import { encodeShort, LINK_BASE, parseShort, shareLink, type ShortLink } from '$lib/share/short';
+import { encodeShort, LINK_BASE, parseShort, SHARE_TAG, shareLink, type ShortLink } from '$lib/share/short';
 
 /**
  * The Vedic chart's "#…": the home page's short form, with zodiac and houses left at the link base. The page
@@ -11,7 +11,7 @@ export function vedicFragment(share: ShareState): string {
 }
 
 /** The full link to a Vedic chart. Always the English address: the redirect script sends each visitor to their language. */
-export const vedicUrl = (origin: string, fragment: string) => `${origin}/vedic/#${fragment}`;
+export const vedicUrl = (origin: string, fragment: string) => `${origin}/vedic/${SHARE_TAG}#${fragment}`;
 
 /**
  * The chart in a Vedic page's address, or null. Pair links, old long links and the Compatibility tab's hash are

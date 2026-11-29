@@ -17,7 +17,7 @@ describe('switchHref', () => {
 
 describe('chartUrl', () => {
 	it('always points at the root, whatever language the sender is on', () => {
-		expect(chartUrl('https://natalview.com', '1990-03-10_0915_kyiv-703448')).toBe('https://natalview.com/#1990-03-10_0915_kyiv-703448');
+		expect(chartUrl('https://natalview.com', '1990-03-10_0915_kyiv-703448')).toBe('https://natalview.com/?utm_source=share#1990-03-10_0915_kyiv-703448');
 	});
 });
 

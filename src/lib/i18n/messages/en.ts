@@ -8,6 +8,63 @@ const ordinal = (n: number) => {
 };
 
 const en = {
+	/** "Your 2027, month by month": the year ahead from the transits to the chart, January free, the rest paid. */
+	year: {
+		/** The button on the result panel, its price beside it. */
+		button: 'Your 2027, month by month',
+		price: '$9',
+		title: 'Your 2027, month by month',
+		lead: 'Twelve chapters from the exact transits to your own chart, with the dates each one begins, peaks and ends.',
+		/** Over the free month. */
+		free: 'Free',
+		writing: 'Writing this month…',
+		/** A month with no slow transit in orb. */
+		quiet: 'No slow planet touches your chart this month: a quieter month for the long themes.',
+		/** The dates under a transit's name: "begins 3 January", "exact 14 January", "until 9 March 2028". */
+		begins: (date: string) => `begins ${date}`,
+		exact: (date: string) => `exact ${date}`,
+		since: (date: string) => `since ${date}`,
+		until: (date: string) => `until ${date}`,
+		newMoon: (date: string, sign: string, house: number | null) => `New Moon ${date}, in ${sign}${house ? `, your ${ordinal(house)} house` : ''}`,
+		fullMoon: (date: string, sign: string, house: number | null) => `Full Moon ${date}, in ${sign}${house ? `, your ${ordinal(house)} house` : ''}`,
+		inShort: 'In short',
+		offerTitle: 'The whole year',
+		points: [
+			'Twelve chapters, one for each month, written for your chart',
+			'Every transit with its exact dates, so you can check them on any chart site',
+			'A calendar file with your key dates, for your phone',
+			'One more person’s 2027 included, for a partner or a friend',
+			'7-day refund, no questions asked'
+		],
+		buy: 'Get the whole year',
+		buyNote: 'One payment through Stripe: card, Apple Pay or Google Pay. No account, no subscription. You come back here to read it.',
+		opening: 'Opening the payment page…',
+		closed: 'Payments are not open yet. Please try again later.',
+		paidTitle: 'The whole year is yours',
+		paidLead: 'Thank you. The months are written one by one, and you can read them as they arrive. They stay in this browser.',
+		onePlus: 'One more person is included: open their chart (My people, or a new chart) and press “Your 2027” there.',
+		full: 'This purchase already covers two people. Another person’s year is a new purchase.',
+		unpaid: 'The payment could not be confirmed. If you were charged, write to privacy@natalview.com and we will sort it out.',
+		failed: 'This month could not be written just now.',
+		retry: 'Try again',
+		saveCalendar: 'Calendar file',
+		savePdf: 'Save as PDF',
+		saveText: 'Save as text',
+		/** Calendar entries. */
+		calExact: (name: string) => `${name}: exact`,
+		calBegins: (name: string) => `${name}: begins`,
+		/** On Stripe's payment page. */
+		product: 'Your 2027, month by month',
+		productLine: 'Twelve chapters from the exact transits to your birth chart, with their dates, a calendar file, and one more person included.',
+		privacy: 'Your chart (planet positions, never your birth date or name) and each month’s planets are sent to Anthropic’s Claude to write the chapters. We keep neither.'
+	},
+	/** The About page: what the site is, who makes it, how charts and readings are made, what stays private. */
+	about: {
+		head: {
+			title: 'About NatalView: how your chart and reading are made',
+			description: 'Who makes NatalView, how the chart is calculated with Swiss Ephemeris, how the AI reading is written from exact positions, and what never leaves your browser.'
+		}
+	},
 	head: {
 		title: 'NatalView: your exact birth chart, free and made for AI',
 		description: 'Your exact natal chart, free and without signup. Get a free reading right here, or download it for your own AI.'
@@ -284,7 +341,9 @@ const en = {
 		places: 'Places: GeoNames (CC BY 4.0)',
 		purpose: 'For entertainment and self-reflection',
 		/** The site's chart bot on Telegram. */
-		bot: 'Telegram bot'
+		bot: 'Telegram bot',
+		/** Link to the About page. */
+		about: 'About'
 	},
 	/** The instructions part of the AI text. The chart data under it always stays in English. */
 	ai: {

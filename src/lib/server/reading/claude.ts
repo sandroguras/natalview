@@ -12,7 +12,7 @@ export async function* streamReadingText(prompt: Prompt, apiKey: string, signal:
 	const client = new Anthropic({ apiKey, maxRetries: retries, timeout: 55_000 });
 	const stream = client.messages.stream(
 		{
-			model: READING_MODEL,
+			model: prompt.model ?? READING_MODEL,
 			max_tokens: 8000,
 			system: prompt.system,
 			messages: [{ role: 'user', content: prompt.user }],

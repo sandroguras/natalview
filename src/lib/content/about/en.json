@@ -1,0 +1,47 @@
+{
+	"title": "About NatalView",
+	"intro": "NatalView is a free natal chart site. You enter your birth date, time and place, and you get an exact chart in seconds, with a reading written right on the page. There is no signup and there are no ads.",
+	"sections": [
+		{
+			"heading": "Who makes it",
+			"body": [
+				"NatalView is an independent project, not an app company. It is built and run by one person who wanted a chart site that is exact, calm to use and respectful of your privacy.",
+				"Questions, ideas or a chart that looks wrong: write to {contact}. Every message is read."
+			]
+		},
+		{
+			"heading": "How your chart is calculated",
+			"body": [
+				"The planets come from Swiss Ephemeris, the astronomical engine that professional astrology software uses. The site checks itself against NASA's JPL Horizons, Astronomy Engine and charts from Astro.com in its automated tests.",
+				"Time zones are historical: daylight saving time and old local times are taken into account. Places come from GeoNames, with towns from 1,000 people."
+			]
+		},
+		{
+			"heading": "How readings are written",
+			"body": [
+				"The chart is calculated first, on the page. Then Anthropic's Claude writes the reading from those exact positions: the planets, houses and aspects. The AI never works out positions itself, so it can't guess your Moon or your Ascendant wrong.",
+				"Claude gets the computed chart only, never your birth date, time, place or name. Anthropic doesn't use it for training, and NatalView keeps neither your chart nor your reading."
+			]
+		},
+		{
+			"heading": "What stays private",
+			"body": [
+				"Your birth details stay in your browser. A shared link carries them after the \"#\", which browsers never send to a server. People you save under My people are kept in this browser only.",
+				"Analytics count visits and button presses to see what helps. They never receive birth data, places you check on the map or what you ask."
+			]
+		},
+		{
+			"heading": "How it is paid for",
+			"body": [
+				"Charts and readings are free. The AI and the hosting cost money every day, so a few extras are paid, like a full year ahead written for your chart, and you can leave a tip. That is what keeps the rest free and ad-free.",
+				"The code is open source under the AGPL-3.0 licence."
+			]
+		},
+		{
+			"heading": "What it is and isn't",
+			"body": [
+				"Astrology here is a way to reflect on yourself and your time, not a forecast of facts. Readings are not medical, legal, financial or psychological advice. For a decision that matters, talk to a person you trust or a professional."
+			]
+		}
+	]
+}

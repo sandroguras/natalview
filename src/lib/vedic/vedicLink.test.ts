@@ -52,5 +52,5 @@ describe('vedicFragment', () => {
 });
 
 describe('vedicUrl', () => {
-	it('is always the English address', () => expect(vedicUrl('https://natalview.com', 'f')).toBe('https://natalview.com/vedic/#f'));
+	it('is always the English address', () => expect(vedicUrl('https://natalview.com', 'f')).toBe('https://natalview.com/vedic/?utm_source=share#f'));
 });

@@ -7,6 +7,7 @@ import { buildVedicPrompt } from './vedicPrompt';
 import { buildSkyPrompt } from './skyPrompt';
 import { buildCityPrompt } from './cityPrompt';
 import { buildQuestionPrompt } from './questionPrompt';
+import { buildYearPrompt, type YearRequest } from './yearPrompt';
 import { cleanReadingText, cleanSection } from './clean';
 import { SectionScanner } from './scanner';
 import { MAX_BODY_CHARS, parseReadingRequest } from './validate';
@@ -18,6 +19,11 @@ export interface ReadingDeps {
 	stream: (p: Prompt, signal: AbortSignal) => AsyncIterable<string>;
 	/** Aborted when the visitor goes away. */
 	signal: AbortSignal;
+	/**
+	 * Whether a "Your 2027" request may have a paid month: its Checkout session paid and covers this chart. Without
+	 * it (payments not set up), only the free January is written.
+	 */
+	year?: (req: YearRequest & { session: string }) => Promise<'ok' | 'unpaid' | 'full'>;
 }
 
 const json = (status: number, error: string) =>
@@ -38,6 +44,19 @@ export async function handleReading(raw: string, deps: ReadingDeps): Promise<Res
 	const req = parseReadingRequest(body);
 	if (!req) return json(400, 'bad_request');
 	if (deps.off) return json(503, 'unavailable');
+	// "Your 2027": January is the free sample; every other month needs the paid session, for this chart.
+	if (req.mode === 'year' && req.year.month !== 1) {
+		if (!req.session || !deps.year) return json(402, 'payment_required');
+		let access: 'ok' | 'unpaid' | 'full';
+		try {
+			access = await deps.year({ ...req, session: req.session });
+		} catch (err) {
+			logFailure('checking the payment', err);
+			return json(503, 'unavailable');
+		}
+		if (access === 'unpaid') return json(402, 'payment_required');
+		if (access === 'full') return json(403, 'year_full');
+	}
 
 	// Our own abort: the request's signal does not fire once its body was read (SvelteKit on Node), so a visitor who
 	// goes away is noticed by the response stream being cancelled, and that stops the model too.
@@ -64,6 +83,8 @@ export async function handleReading(raw: string, deps: ReadingDeps): Promise<Res
 					? buildCityPrompt(req)
 				: req.mode === 'question'
 					? buildQuestionPrompt(req, names?.a ?? null)
+				: req.mode === 'year'
+					? buildYearPrompt(req)
 					: buildPrompt(req, names);
 	const chunks = deps.stream(prompt, gone)[Symbol.asyncIterator]();
 	// Wait for the first words before answering 200: a refused key, a spent credit or an outage is a plain 503.

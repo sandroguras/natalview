@@ -46,7 +46,7 @@ export const localePath = (l: Locale) => (l === 'en' ? '/' : `/${l}/`);
  * astrocartography map.
  * Every one exists in every language (the sitemap lists them all).
  */
-export const SITE_PAGES = ['home', 'compatibility', 'vedic', 'astrocartography'] as const;
+export const SITE_PAGES = ['home', 'compatibility', 'vedic', 'astrocartography', 'about'] as const;
 export type SitePage = (typeof SITE_PAGES)[number];
 
 /** Path of a page in a language: the other pages are folders under the language's root. */

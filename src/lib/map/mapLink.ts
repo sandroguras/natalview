@@ -1,6 +1,6 @@
 import { isTabHash } from '$lib/form/homeTabs';
 import type { ShareState } from '$lib/share/link';
-import { encodePair, encodeShort, LINK_BASE, parsePair, parseShort, shareLink, type PairLink, type ShortLink } from '$lib/share/short';
+import { encodePair, encodeShort, LINK_BASE, parsePair, parseShort, SHARE_TAG, shareLink, type PairLink, type ShortLink } from '$lib/share/short';
 
 /**
  * The map's "#…": the home page's short form with the settings left at the link base. The lines don't depend on
@@ -11,7 +11,7 @@ export function mapFragment(share: ShareState): string {
 }
 
 /** The full link to a map. Always the English address: the redirect script sends each visitor to their language. */
-export const mapUrl = (origin: string, fragment: string) => `${origin}/astrocartography/#${fragment}`;
+export const mapUrl = (origin: string, fragment: string) => `${origin}/astrocartography/${SHARE_TAG}#${fragment}`;
 
 /** A map for two: both births, as the home page's pair links carry them (the settings left at the link base). */
 export function mapPairFragment(a: ShareState, b: ShareState): string {

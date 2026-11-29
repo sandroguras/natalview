@@ -29,6 +29,9 @@ describe('no long dashes in copy', () => {
 			expect(lines.map((l, i) => `${i + 1}: ${l.trim()}`).filter((l) => DASH.test(l))).toEqual([]);
 		});
 	}
+	for (const file of dir('src/lib/content/about').filter((f) => f.endsWith('.json'))) {
+		it(file, () => expect(readFileSync(file, 'utf8')).not.toMatch(DASH));
+	}
 	it('bot privacy policy and terms', () => {
 		expect(JSON.stringify([BOT_PRIVACY, BOT_TERMS])).not.toMatch(DASH);
 	});

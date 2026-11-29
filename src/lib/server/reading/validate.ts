@@ -4,7 +4,7 @@ import { SYNASTRY_BODIES, type CrossAspect } from '$lib/astro/synastry';
 import { ROW_ORDER, type Aspect, type AspectType, type BodyId, type ChartSettings, type HouseSystem } from '$lib/astro/types';
 import { PAIR_TOPICS, type PairTopic } from '$lib/content/pair';
 import { isLocale } from '$lib/i18n/locales';
-import { CITY_MAX_LINES, CITY_NAME_MAX_CHARS, QUESTION_MAX_CHARS, READING_TOPICS, SKY_TOPICS, type ChartPayload, type CityPayload, type ReadingRequest, type ReadingTopic, type SkyPayload, type SkyTopic, type VedicPayload } from '$lib/reading/types';
+import { CITY_MAX_LINES, CITY_NAME_MAX_CHARS, QUESTION_MAX_CHARS, READING_TOPICS, SKY_TOPICS, YEAR_SESSION, type ChartPayload, type YearPayload, type CityPayload, type ReadingRequest, type ReadingTopic, type SkyPayload, type SkyTopic, type VedicPayload } from '$lib/reading/types';
 import { LINE_KINDS, MAP_PLANETS } from '$lib/astro/lines';
 import { THEME_KEYS, type ThemeKey } from '$lib/map/places';
 import { RING_BODIES, SKY_MAX_DAY, SKY_MIN_DAY, TRANSIT_BODIES, TRANSIT_ORBS, type NatalTarget } from '$lib/astro/transits';
@@ -162,6 +162,40 @@ function skyPart(v: unknown, timeKnown: boolean): SkyPayload {
 	};
 }
 
+/** A month of "Your 2027": the same planets and contacts as a sky day, over a whole month, and its two lunations. */
+function yearPart(v: unknown, timeKnown: boolean): YearPayload {
+	const o = exact(v, ['month', 'transits', 'contacts', 'newMoon', 'fullMoon']);
+	const natal = (x: unknown): NatalTarget => {
+		const n = oneOf(x, TARGETS);
+		return !timeKnown && TIMED_ONLY.includes(n) ? refuse() : n;
+	};
+	const house = (x: unknown) => (timeKnown ? int(x, 1, 12) : x === null ? null : refuse());
+	const transits = list(o.transits, RING_BODIES.length).map((t, i) => {
+		const q = exact(t, ['id', 'lon', 'retrograde', 'house']);
+		if (q.id !== RING_BODIES[i]) refuse();
+		return { id: RING_BODIES[i], lon: lon(q.lon), retrograde: bool(q.retrograde), house: house(q.house) };
+	});
+	if (transits.length !== RING_BODIES.length) refuse();
+	const lunation = (x: unknown) => {
+		if (x === null) return null;
+		const q = exact(x, ['lon', 'house']);
+		return { lon: lon(q.lon), house: house(q.house) };
+	};
+	return {
+		month: int(o.month, 1, 12),
+		transits,
+		contacts: list(o.contacts, TRANSIT_BODIES.length * TARGETS.length).map((c) => {
+			const q = exact(c, ['transit', 'natal', 'type', 'orb', 'applying', 'begins', 'exact', 'ends']);
+			return {
+				transit: oneOf(q.transit, TRANSIT_BODIES), natal: natal(q.natal), type: oneOf(q.type, ASPECT_TYPES), orb: num(q.orb, 0, MAX_ORB_SKY),
+				applying: bool(q.applying), begins: bool(q.begins), exact: bool(q.exact), ends: bool(q.ends)
+			};
+		}),
+		newMoon: lunation(o.newMoon),
+		fullMoon: lunation(o.fullMoon)
+	};
+}
+
 /**
  * A visitor's question: text of 1 to QUESTION_MAX_CHARS characters once trimmed, with no control characters but
  * line breaks and tabs (they become spaces). Counted in characters, so whatever the page's field allows passes.
@@ -249,6 +283,14 @@ function parse(v: unknown): ReadingRequest {
 		const o = exact(v, ['mode', 'topic', 'locale', 'chart', 'sky']);
 		const c = chart(o.chart);
 		return { mode, topic: oneOf<SkyTopic>(o.topic, SKY_TOPICS), locale: isLocale(o.locale as string) ? (o.locale as ReadingRequest['locale']) : refuse(), chart: c, sky: skyPart(o.sky, c.timeKnown) };
+	}
+	if (mode === 'year') {
+		const withSession = Object.prototype.hasOwnProperty.call(v, 'session');
+		const o = exact(v, withSession ? ['mode', 'locale', 'chart', 'year', 'session'] : ['mode', 'locale', 'chart', 'year']);
+		const c = chart(o.chart);
+		const req = { mode: 'year' as const, locale: isLocale(o.locale as string) ? (o.locale as ReadingRequest['locale']) : refuse(), chart: c, year: yearPart(o.year, c.timeKnown) };
+		if (!withSession) return req;
+		return { ...req, session: typeof o.session === 'string' && YEAR_SESSION.test(o.session) ? o.session : refuse() };
 	}
 	return refuse();
 }

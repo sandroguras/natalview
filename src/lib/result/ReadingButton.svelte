@@ -3,6 +3,7 @@
 	import type { AnyTopic } from '$lib/reading/session.svelte';
 	import { getReadingSession, openReadingView } from '$lib/reading/view';
 	import { people } from '$lib/people/store.svelte';
+	import { readingCue, watchReadingButton } from './readingCue.svelte';
 
 	/**
 	 * The reading focus and the button that writes the reading on the site. Shown twice on the page (the panel and
@@ -33,6 +34,15 @@
 			: ready ? msg.reading.open : msg.reading.get
 	);
 
+	let button = $state<HTMLButtonElement>();
+	// The panel's copy (not the one under the chart data) is the one the floating "Get my reading" presses.
+	$effect(() => {
+		if (place === 'top' && button) return watchReadingButton(button);
+	});
+	$effect(() => {
+		if (place === 'top') readingCue.label = label;
+	});
+
 	function read(e: MouseEvent) {
 		reading.start(topic, place);
 		openReadingView(e.currentTarget as HTMLElement);
@@ -44,7 +54,7 @@
 		{#each topics as v}<option value={v}>{topicName(v)}</option>{/each}
 	</select>
 </label>
-<button type="button" class="primary" onclick={read}>
+<button type="button" class="primary" bind:this={button} onclick={read}>
 	{label}<span>{sub ?? msg.reading.sub(topicName(topic))}</span>
 </button>
 <p class="privacy">{msg.reading.privacy}</p>

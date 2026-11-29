@@ -29,13 +29,15 @@ export function pairNames(a: ChartPayload, b: ChartPayload, m: Messages): PairNa
 export const personName = (c: ChartPayload, m: Messages): PairNames => ({ a: m.signs[sunSignOf(c)], b: '' });
 
 /** A natal chart or a pair; the Jyotish reading has its own prompt (vedicPrompt.ts). */
-export type WesternRequest = Exclude<ReadingRequest, { mode: 'vedic' } | { mode: 'sky' } | { mode: 'question' } | { mode: 'city' }>;
+export type WesternRequest = Exclude<ReadingRequest, { mode: 'vedic' } | { mode: 'sky' } | { mode: 'question' } | { mode: 'city' } | { mode: 'year' }>;
 
 export interface Prompt {
 	system: string;
 	user: string;
 	/** The JSON schema the answer must follow. */
 	schema: Record<string, unknown>;
+	/** The model that writes it; the free readings' model when left out. */
+	model?: string;
 }
 
 export const LANGUAGE_NAMES: Record<Locale, string> = {
@@ -226,6 +228,7 @@ export function buildPrompt(req: ReadingRequest, names: PairNames = { a: 'A', b:
 	if (req.mode === 'sky') throw new Error('a sky request takes buildSkyPrompt');
 	if (req.mode === 'question') throw new Error('a question takes buildQuestionPrompt');
 	if (req.mode === 'city') throw new Error('a city request takes buildCityPrompt');
+	if (req.mode === 'year') throw new Error('a year request takes buildYearPrompt');
 	const focus =
 		req.mode === 'single' ? SINGLE_FOCUS[req.topic].replace('the reader', req.marks ? names.a : 'the reader') : PAIR_FOCUS[req.topic];
 	const system = [...rules(req, names), '', `Focus: ${focus}.`, ...unknownTime(req, names)].join('\n');

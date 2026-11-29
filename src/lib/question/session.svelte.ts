@@ -113,7 +113,8 @@ export class QuestionSession {
 				if (this.left === 0) track('question_limit', { mode });
 			} else {
 				entry.status = 'failed';
-				entry.reason = outcome;
+				// Only \"Your 2027\" months are refused for payment; anything else reads as a plain error.
+				entry.reason = outcome === 'unpaid' || outcome === 'full' ? 'error' : outcome;
 				track('question_fail', { reason: outcome === 'stopped' ? 'error' : outcome, mode });
 			}
 		});
