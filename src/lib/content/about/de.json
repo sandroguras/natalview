@@ -1,0 +1,47 @@
+{
+	"title": "Über NatalView",
+	"intro": "NatalView ist eine kostenlose Website für Geburtshoroskope. Du gibst Geburtsdatum, Geburtszeit und Geburtsort ein und bekommst in Sekunden ein genaues Horoskop, mit einer Deutung direkt auf der Seite. Es gibt keine Anmeldung und keine Werbung.",
+	"sections": [
+		{
+			"heading": "Wer dahintersteht",
+			"body": [
+				"NatalView ist ein unabhängiges Projekt, keine App-Firma. Gebaut und betrieben wird es von einer einzelnen Person, die eine Horoskop-Website wollte, die genau ist, sich ruhig benutzen lässt und deine Privatsphäre respektiert.",
+				"Fragen, Ideen oder ein Horoskop, das falsch aussieht: Schreib an {contact}. Jede Nachricht wird gelesen."
+			]
+		},
+		{
+			"heading": "Wie dein Horoskop berechnet wird",
+			"body": [
+				"Die Planeten kommen aus der Swiss Ephemeris, dem astronomischen Rechenmodul, das auch professionelle Astrologie-Software verwendet. In ihren automatischen Tests prüft sich die Website selbst gegen NASA JPL Horizons, Astronomy Engine und Horoskope von Astro.com.",
+				"Die Zeitzonen sind historisch: Sommerzeit und alte Ortszeiten werden berücksichtigt. Die Orte stammen von GeoNames, mit Städten und Gemeinden ab 1.000 Einwohnern."
+			]
+		},
+		{
+			"heading": "Wie die Deutungen geschrieben werden",
+			"body": [
+				"Zuerst wird das Horoskop berechnet, auf der Seite selbst. Dann schreibt Claude von Anthropic die Deutung aus genau diesen Positionen: den Planeten, Häusern und Aspekten. Die KI berechnet selbst keine Positionen, deshalb kann sie deinen Mond oder deinen Aszendenten nicht falsch raten.",
+				"Claude bekommt nur das berechnete Horoskop, nie dein Geburtsdatum, deine Geburtszeit, deinen Geburtsort oder deinen Namen. Anthropic verwendet es nicht zum Training, und NatalView speichert weder dein Horoskop noch deine Deutung."
+			]
+		},
+		{
+			"heading": "Was privat bleibt",
+			"body": [
+				"Deine Geburtsdaten bleiben in deinem Browser. Ein geteilter Link trägt sie hinter dem „#“, und diesen Teil schicken Browser nie an einen Server. Personen, die du unter „Meine Leute“ speicherst, liegen nur in diesem Browser.",
+				"Die Besucherstatistik zählt Besuche und Klicks auf Schaltflächen, um zu sehen, was hilft. Sie bekommt nie Geburtsdaten, Orte, die du auf der Karte prüfst, oder das, was du fragst."
+			]
+		},
+		{
+			"heading": "Wie sich die Seite finanziert",
+			"body": [
+				"Horoskope und Deutungen sind kostenlos. Die KI und das Hosting kosten jeden Tag Geld, deshalb sind ein paar Extras kostenpflichtig, etwa ein ganzes Jahr im Voraus, für dein Horoskop geschrieben, und du kannst ein Trinkgeld geben. Das hält den Rest kostenlos und werbefrei.",
+				"Der Code ist Open Source unter der Lizenz AGPL-3.0."
+			]
+		},
+		{
+			"heading": "Was es ist und was nicht",
+			"body": [
+				"Astrologie ist hier eine Art, über dich und deine Zeit nachzudenken, keine Vorhersage von Tatsachen. Die Deutungen sind keine medizinische, rechtliche, finanzielle oder psychologische Beratung. Sprich bei einer wichtigen Entscheidung mit einem Menschen, dem du vertraust, oder mit einer Fachperson."
+			]
+		}
+	]
+}

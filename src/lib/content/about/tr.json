@@ -1,0 +1,47 @@
+{
+	"title": "NatalView hakkında",
+	"intro": "NatalView ücretsiz bir doğum haritası sitesi. Doğum tarihini, saatini ve yerini girersin, birkaç saniyede kesin bir harita alırsın, yorumun da doğrudan sayfada yazılır. Üyelik yok, reklam yok.",
+	"sections": [
+		{
+			"heading": "Kim yapıyor",
+			"body": [
+				"NatalView bağımsız bir proje, bir uygulama şirketi değil. Kesin, sakin bir şekilde kullanılabilen ve gizliliğine saygı duyan bir harita sitesi isteyen tek bir kişi tarafından yapılıyor ve yürütülüyor.",
+				"Soruların, fikirlerin ya da yanlış görünen bir harita mı var? {contact} adresine yaz. Her mesaj okunur."
+			]
+		},
+		{
+			"heading": "Haritan nasıl hesaplanıyor",
+			"body": [
+				"Gezegenler, profesyonel astroloji yazılımlarının kullandığı astronomik motor Swiss Ephemeris’ten gelir. Site, otomatik testlerinde kendini NASA JPL Horizons, Astronomy Engine ve Astro.com haritalarıyla karşılaştırır.",
+				"Saat dilimleri tarihseldir: yaz saati ve eski yerel saatler hesaba katılır. Yerler GeoNames’ten gelir, nüfusu 1.000 ve üzeri olan yerleşimler dahildir."
+			]
+		},
+		{
+			"heading": "Yorumlar nasıl yazılıyor",
+			"body": [
+				"Önce harita, sayfada hesaplanır. Sonra Anthropic’in Claude modeli yorumu bu kesin konumlardan yazar: gezegenler, evler ve açılar. Yapay zekâ konumları kendisi hesaplamaz, bu yüzden Ay’ını ya da Yükselen’ini yanlış tahmin edemez.",
+				"Claude yalnızca hesaplanmış haritayı alır, doğum tarihini, saatini, yerini ya da adını asla almaz. Anthropic bunu eğitim için kullanmaz, NatalView de ne haritanı ne de yorumunu saklar."
+			]
+		},
+		{
+			"heading": "Neler gizli kalır",
+			"body": [
+				"Doğum bilgilerin tarayıcında kalır. Paylaşılan bir bağlantı onları “#” işaretinden sonra taşır ve tarayıcılar bu kısmı hiçbir zaman sunucuya göndermez. Kişilerim’e kaydettiğin kişiler yalnızca bu tarayıcıda tutulur.",
+				"Analiz araçları, neyin işe yaradığını görmek için ziyaretleri ve düğmelere basılmasını sayar. Doğum verilerini, dünya haritasında baktığın yerleri ya da sorduklarını asla almazlar."
+			]
+		},
+		{
+			"heading": "Masraflar nasıl karşılanıyor",
+			"body": [
+				"Haritalar ve yorumlar ücretsiz. Yapay zekâ ve barındırma her gün para tutuyor, bu yüzden haritana göre yazılmış önümüzdeki bir yılın tamamı gibi birkaç ek hizmet ücretli, istersen bahşiş de bırakabilirsin. Geri kalanını ücretsiz ve reklamsız tutan da bu.",
+				"Kod, AGPL-3.0 lisansıyla açık kaynaktır."
+			]
+		},
+		{
+			"heading": "Ne olduğu ve ne olmadığı",
+			"body": [
+				"Buradaki astroloji, kendin ve içinde bulunduğun dönem üzerine düşünmenin bir yolu, gerçeklerin önceden bildirilmesi değil. Yorumlar tıbbi, hukuki, finansal ya da psikolojik tavsiye değildir. Önemli bir karar için güvendiğin biriyle ya da bir uzmanla konuş."
+			]
+		}
+	]
+}

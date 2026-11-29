@@ -6,10 +6,62 @@ export const checkedOnPhone: string[] = ['buttons.copyLink'];
 /** Key paths that are rightly identical to English in this language (e.g. a planet name). */
 export const sameAsEnglish: string[] = [
 	'pair.numbered', 'pair.orb', 'reading.orb', 'bodies.mars', 'bodies.lilith', 'bodies.vertex',
-	'astro.kindShort.asc', 'astro.kindShort.dsc', 'astro.kindShort.mc', 'astro.kindShort.ic', 'astro.places.km'
+	'astro.kindShort.asc', 'astro.kindShort.dsc', 'astro.kindShort.mc', 'astro.kindShort.ic', 'astro.places.km',
+	// The price is shown as on Stripe's page.
+	'year.price'
 ];
 
 const tr: Messages = {
+	/** "Your 2027, month by month": the year ahead from the transits to the chart, January free, the rest paid. */
+	year: {
+		button: '2027 yılın, ay ay',
+		price: '$9',
+		title: '2027 yılın, ay ay',
+		lead: 'Kendi haritana yapılan kesin transitlerden yazılmış on iki bölüm, her birinin başladığı, en güçlü olduğu ve bittiği tarihlerle.',
+		free: 'Ücretsiz',
+		writing: 'Bu ay yazılıyor…',
+		quiet: 'Bu ay hiçbir yavaş gezegen haritana dokunmuyor: uzun vadeli temalar için daha sakin bir ay.',
+		begins: (date: string) => `${date} tarihinde başlıyor`,
+		exact: (date: string) => `tam açı ${date} tarihinde`,
+		since: (date: string) => `${date} tarihinden beri`,
+		until: (date: string) => `${date} tarihine kadar`,
+		newMoon: (date: string, sign: string, house: number | null) => `Yeni Ay ${date}, ${sign} burcunda${house ? `, ${house}. evinde` : ''}`,
+		fullMoon: (date: string, sign: string, house: number | null) => `Dolunay ${date}, ${sign} burcunda${house ? `, ${house}. evinde` : ''}`,
+		inShort: 'Kısaca',
+		offerTitle: 'Bütün yıl',
+		points: [
+			'On iki bölüm, her ay için bir tane, senin haritana göre yazılmış',
+			'Her transit kesin tarihleriyle, böylece herhangi bir harita sitesinde kontrol edebilirsin',
+			'Önemli tarihlerinle bir takvim dosyası, telefonun için',
+			'Bir kişinin daha 2027’si dahil, partnerin ya da bir arkadaşın için',
+			'7 gün içinde iade, soru sorulmadan'
+		],
+		buy: 'Bütün yılı al',
+		buyNote: 'Stripe üzerinden tek ödeme: kart, Apple Pay ya da Google Pay. Hesap yok, abonelik yok. Okumak için buraya geri dönersin.',
+		opening: 'Ödeme sayfası açılıyor…',
+		closed: 'Ödemeler henüz açık değil. Lütfen daha sonra tekrar dene.',
+		paidTitle: 'Bütün yıl artık senin',
+		paidLead: 'Teşekkürler. Aylar tek tek yazılıyor, geldikçe okuyabilirsin. Bu tarayıcıda kalırlar.',
+		onePlus: 'Bir kişi daha dahil: onun haritasını aç (Kişilerim ya da yeni bir harita) ve orada “2027 yılın” düğmesine bas.',
+		full: 'Bu satın alma zaten iki kişiyi kapsıyor. Başka bir kişinin yılı yeni bir satın alma olur.',
+		unpaid: 'Ödeme doğrulanamadı. Senden ücret alındıysa privacy@natalview.com adresine yaz, sorunu birlikte çözelim.',
+		failed: 'Bu ay şu anda yazılamadı.',
+		retry: 'Tekrar dene',
+		saveCalendar: 'Takvim dosyası',
+		savePdf: 'PDF olarak kaydet',
+		saveText: 'Metin olarak kaydet',
+		calExact: (name: string) => `${name}: tam açı`,
+		calBegins: (name: string) => `${name}: başlıyor`,
+		product: '2027 yılın, ay ay',
+		productLine: 'Doğum haritana yapılan kesin transitlerden on iki bölüm, tarihleriyle birlikte, bir takvim dosyası ve bir kişi daha dahil.',
+		privacy: 'Bölümleri yazabilmesi için haritan (gezegen konumları, asla doğum tarihin ya da adın değil) ve her ayın gezegenleri Anthropic’in Claude modeline gönderilir. İkisini de saklamayız.'
+	},
+	about: {
+		head: {
+			title: 'NatalView hakkında: haritan ve yorumun nasıl hazırlanıyor',
+			description: 'NatalView’u kim yapıyor, harita Swiss Ephemeris ile nasıl hesaplanıyor, yapay zekâ yorumu kesin konumlardan nasıl yazılıyor ve tarayıcından hiç çıkmayan neler var.'
+		}
+	},
 	head: {
 		title: 'NatalView: kesin doğum haritan, ücretsiz ve yapay zekâ için hazır',
 		description: 'Kesin doğum haritan, ücretsiz ve üyelik gerektirmeden. Ücretsiz yorumunu burada al ya da kendi yapay zekân için indir.'
@@ -267,7 +319,8 @@ const tr: Messages = {
 		engine: 'Swiss Ephemeris ile hesaplandı',
 		places: 'Yerler: GeoNames (CC BY 4.0)',
 		purpose: 'Eğlence ve kendini tanıma amaçlıdır',
-		bot: 'Telegram botu'
+		bot: 'Telegram botu',
+		about: 'Hakkında'
 	},
 	ai: {
 		intro: [

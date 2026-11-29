@@ -11,7 +11,9 @@ export const sameAsEnglish: string[] = [
 	'table.inSign',
 	'vedic.d9', 'vedic.table.graha', 'vedic.table.nakshatra',
 	// "Venus aufgehend": the planet, then the word for the line, as in English.
-	'astro.line', 'astro.places.km', 'astro.kindShort.asc', 'astro.kindShort.dsc', 'astro.kindShort.mc', 'astro.kindShort.ic'
+	'astro.line', 'astro.places.km', 'astro.kindShort.asc', 'astro.kindShort.dsc', 'astro.kindShort.mc', 'astro.kindShort.ic',
+	// The price is shown as on Stripe's page.
+	'year.price'
 ];
 
 /** Sign name (nominative) → "in" + dative, as German astrologers write it: "im Widder", "in den Zwillingen". */
@@ -23,6 +25,56 @@ const IN_SIGN: Record<string, string> = {
 const inSign = (sign: string) => IN_SIGN[sign] ?? `in ${sign}`;
 
 const de: Messages = {
+	/** "Your 2027, month by month": the year ahead from the transits to the chart, January free, the rest paid. */
+	year: {
+		button: 'Dein 2027, Monat für Monat',
+		price: '$9',
+		title: 'Dein 2027, Monat für Monat',
+		lead: 'Zwölf Kapitel aus den exakten Transiten zu deinem eigenen Horoskop, mit den Daten, an denen jeder beginnt, am stärksten ist und endet.',
+		free: 'Kostenlos',
+		writing: 'Dieser Monat wird geschrieben…',
+		quiet: 'In diesem Monat berührt kein langsamer Planet dein Horoskop: ein ruhigerer Monat für die großen Themen.',
+		begins: (date: string) => `beginnt am ${date}`,
+		exact: (date: string) => `exakt am ${date}`,
+		since: (date: string) => `seit dem ${date}`,
+		until: (date: string) => `bis zum ${date}`,
+		newMoon: (date: string, sign: string, house: number | null) => `Neumond am ${date}, ${inSign(sign)}${house ? `, in deinem ${house}. Haus` : ''}`,
+		fullMoon: (date: string, sign: string, house: number | null) => `Vollmond am ${date}, ${inSign(sign)}${house ? `, in deinem ${house}. Haus` : ''}`,
+		inShort: 'Kurz gesagt',
+		offerTitle: 'Das ganze Jahr',
+		points: [
+			'Zwölf Kapitel, eins für jeden Monat, für dein Horoskop geschrieben',
+			'Jeder Transit mit seinen genauen Daten, damit du sie auf jeder Horoskop-Website nachprüfen kannst',
+			'Eine Kalenderdatei mit deinen wichtigen Daten, für dein Handy',
+			'Das 2027 einer weiteren Person inklusive, etwa für Partner oder Freunde',
+			'Rückerstattung innerhalb von 7 Tagen, ohne Rückfragen'
+		],
+		buy: 'Das ganze Jahr erhalten',
+		buyNote: 'Eine einzige Zahlung über Stripe: Karte, Apple Pay oder Google Pay. Kein Konto, kein Abo. Zum Lesen kommst du hierher zurück.',
+		opening: 'Die Zahlungsseite wird geöffnet…',
+		closed: 'Zahlungen sind noch nicht möglich. Bitte versuch es später noch einmal.',
+		paidTitle: 'Das ganze Jahr gehört dir',
+		paidLead: 'Danke. Die Monate werden einer nach dem anderen geschrieben, und du kannst sie lesen, sobald sie da sind. Sie bleiben in diesem Browser.',
+		onePlus: 'Eine weitere Person ist inklusive: Öffne ihr Horoskop („Meine Leute“ oder ein neues Horoskop) und drück dort auf „Dein 2027“.',
+		full: 'Dieser Kauf gilt schon für zwei Personen. Das Jahr einer weiteren Person ist ein neuer Kauf.',
+		unpaid: 'Die Zahlung konnte nicht bestätigt werden. Wenn dir etwas abgebucht wurde, schreib an privacy@natalview.com, und wir klären das.',
+		failed: 'Dieser Monat konnte gerade nicht geschrieben werden.',
+		retry: 'Erneut versuchen',
+		saveCalendar: 'Kalenderdatei',
+		savePdf: 'Als PDF speichern',
+		saveText: 'Als Text speichern',
+		calExact: (name: string) => `${name}: exakt`,
+		calBegins: (name: string) => `${name}: beginnt`,
+		product: 'Dein 2027, Monat für Monat',
+		productLine: 'Zwölf Kapitel aus den exakten Transiten zu deinem Geburtshoroskop, mit ihren Daten, einer Kalenderdatei und einer weiteren Person inklusive.',
+		privacy: 'Für die Kapitel werden dein Horoskop (die Planetenstände, nie dein Geburtsdatum oder Name) und die Planeten jedes Monats an Claude von Anthropic geschickt. Wir speichern beides nicht.'
+	},
+	about: {
+		head: {
+			title: 'Über NatalView: wie dein Horoskop und deine Deutung entstehen',
+			description: 'Wer NatalView macht, wie das Horoskop mit Swiss Ephemeris berechnet wird, wie die KI-Deutung aus genauen Positionen entsteht und was deinen Browser nie verlässt.'
+		}
+	},
 	head: {
 		title: 'NatalView: dein genaues Geburtshoroskop, kostenlos und für KI gemacht',
 		description: 'Dein genaues Geburtshoroskop, kostenlos und ohne Anmeldung. Hol dir hier eine kostenlose Deutung oder lade es für deine eigene KI herunter.'
@@ -281,7 +333,8 @@ const de: Messages = {
 		engine: 'Berechnet mit Swiss Ephemeris',
 		places: 'Orte: GeoNames (CC BY 4.0)',
 		purpose: 'Zur Unterhaltung und Selbstreflexion',
-		bot: 'Telegram-Bot'
+		bot: 'Telegram-Bot',
+		about: 'Über NatalView'
 	},
 	ai: {
 		intro: [

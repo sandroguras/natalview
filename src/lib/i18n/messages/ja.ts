@@ -3,10 +3,62 @@ import type { Messages } from '../index';
 /** Key paths that are rightly identical to English in this language (e.g. a planet name). */
 export const sameAsEnglish: string[] = [
 	'pair.numbered',
-	'astro.kindShort.asc', 'astro.kindShort.dsc', 'astro.kindShort.mc', 'astro.kindShort.ic'
+	'astro.kindShort.asc', 'astro.kindShort.dsc', 'astro.kindShort.mc', 'astro.kindShort.ic',
+	// The price is shown as on Stripe's page.
+	'year.price'
 ];
 
 const ja: Messages = {
+	/** "Your 2027, month by month": the year ahead from the transits to the chart, January free, the rest paid. */
+	year: {
+		button: 'あなたの2027年、月ごとに',
+		price: '$9',
+		title: 'あなたの2027年、月ごとに',
+		lead: 'あなた自身のチャートにかかる正確なトランジットをもとにした12の章。それぞれが始まる日、ピークを迎える日、終わる日も載せています。',
+		free: '無料',
+		writing: 'この月を作成中…',
+		quiet: 'この月は、動きの遅い惑星があなたのチャートに触れません。長いテーマにとっては穏やかな月です。',
+		begins: (date: string) => `${date}に始まる`,
+		exact: (date: string) => `${date}に正確な角度`,
+		since: (date: string) => `${date}から`,
+		until: (date: string) => `${date}まで`,
+		newMoon: (date: string, sign: string, house: number | null) => `${date}の新月は${sign}${house ? `、第${house}ハウス` : ''}`,
+		fullMoon: (date: string, sign: string, house: number | null) => `${date}の満月は${sign}${house ? `、第${house}ハウス` : ''}`,
+		inShort: 'ひとことで言うと',
+		offerTitle: '1年まるごと',
+		points: [
+			'毎月1章ずつ、あなたのチャートのために書いた12の章',
+			'すべてのトランジットに正確な日付つき。どのチャートサイトでも確かめられます',
+			'大切な日付を入れたカレンダーファイル。スマートフォンで使えます',
+			'もう1人分の2027年つき。パートナーや友人に',
+			'7日間の返金保証。理由は問いません'
+		],
+		buy: '1年まるごと受け取る',
+		buyNote: 'Stripe での1回払いです：カード、Apple Pay、Google Pay。アカウントもサブスクリプションも不要です。読むときは、このページに戻ってきてください。',
+		opening: '支払いページを開いています…',
+		closed: 'お支払いはまだ受け付けていません。後ほどお試しください。',
+		paidTitle: '1年まるごと、あなたのものです',
+		paidLead: 'ありがとうございます。各月は1つずつ書き上げられ、届いたものから読めます。このブラウザに保存されます。',
+		onePlus: 'もう1人分が含まれています：その人のホロスコープ（保存した人、または新しいホロスコープ）を開き、そこで「あなたの2027年」を押してください。',
+		full: 'このご購入は、すでに2人分に使われています。ほかの人の1年は、新しいご購入になります。',
+		unpaid: 'お支払いを確認できませんでした。料金が請求されている場合は privacy@natalview.com までご連絡ください。対応いたします。',
+		failed: 'この月は、いま作成できませんでした。',
+		retry: 'もう一度試す',
+		saveCalendar: 'カレンダーファイル',
+		savePdf: 'PDF で保存',
+		saveText: 'テキストで保存',
+		calExact: (name: string) => `${name}：正確な角度`,
+		calBegins: (name: string) => `${name}：始まり`,
+		product: 'あなたの2027年、月ごとに',
+		productLine: '出生チャートにかかる正確なトランジットをもとにした12の章。日付、カレンダーファイル、もう1人分つきです。',
+		privacy: '各章の作成のために、ホロスコープ（惑星の位置のみ。生年月日やお名前は含みません）と各月の惑星が Anthropic の Claude に送信されます。どちらも当サイトでは保存しません。'
+	},
+	about: {
+		head: {
+			title: 'NatalViewについて：ホロスコープとリーディングができるまで',
+			description: 'NatalViewを作っている人、Swiss Ephemerisによるホロスコープの計算方法、正確な位置からAIリーディングが書かれる仕組み、そしてブラウザの外に出ないものについて。'
+		}
+	},
 	head: {
 		title: 'NatalView：正確なホロスコープ（ネイタルチャート）を無料で。AIにもそのまま渡せます',
 		description: '登録不要・無料で、正確なホロスコープ（ネイタルチャート）を作成。ここで無料のリーディングを受け取ることも、ダウンロードしてお使いのAIに渡すこともできます。'
@@ -264,7 +316,8 @@ const ja: Messages = {
 		engine: 'Swiss Ephemeris で計算',
 		places: '地名データ：GeoNames（CC BY 4.0）',
 		purpose: '娯楽と自分を見つめるためのものです',
-		bot: 'Telegramボット'
+		bot: 'Telegramボット',
+		about: 'このサイトについて'
 	},
 	ai: {
 		intro: [

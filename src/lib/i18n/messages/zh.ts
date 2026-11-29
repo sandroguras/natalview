@@ -3,10 +3,62 @@ import type { Messages } from '../index';
 /** Key paths that are rightly identical to English in this language (e.g. a planet name). */
 export const sameAsEnglish: string[] = [
 	'pair.numbered',
-	'astro.kindShort.asc', 'astro.kindShort.dsc', 'astro.kindShort.mc', 'astro.kindShort.ic'
+	'astro.kindShort.asc', 'astro.kindShort.dsc', 'astro.kindShort.mc', 'astro.kindShort.ic',
+	// The price is shown as on Stripe's page.
+	'year.price'
 ];
 
 const zh: Messages = {
+	/** "Your 2027, month by month": the year ahead from the transits to the chart, January free, the rest paid. */
+	year: {
+		button: '你的 2027 年，逐月解读',
+		price: '$9',
+		title: '你的 2027 年，逐月解读',
+		lead: '根据行运对你本人星盘的精确相位写成的十二个章节，并标出每个行运开始、达到顶点和结束的日期。',
+		free: '免费',
+		writing: '正在撰写这个月…',
+		quiet: '这个月没有慢速行星触及你的星盘：在长期主题上，这是比较平静的一个月。',
+		begins: (date: string) => `${date}开始`,
+		exact: (date: string) => `${date}精确`,
+		since: (date: string) => `自${date}起`,
+		until: (date: string) => `持续到${date}`,
+		newMoon: (date: string, sign: string, house: number | null) => `${date}新月在${sign}${house ? `，你的第${house}宫` : ''}`,
+		fullMoon: (date: string, sign: string, house: number | null) => `${date}满月在${sign}${house ? `，你的第${house}宫` : ''}`,
+		inShort: '简而言之',
+		offerTitle: '完整的一年',
+		points: [
+			'十二个章节，每月一章，专为你的星盘而写',
+			'每个行运都附上精确日期，你可以在任何星盘网站上核对',
+			'一个包含你重要日期的日历文件，可以放进手机',
+			'另含一个人的 2027 年，送给伴侣或朋友',
+			'7 天内可退款，无需说明理由'
+		],
+		buy: '获取完整的一年',
+		buyNote: '通过 Stripe 一次性付款：银行卡、Apple Pay 或 Google Pay。无需账户，也不是订阅。付款后回到这里阅读。',
+		opening: '正在打开付款页面…',
+		closed: '付款功能尚未开放，请稍后再试。',
+		paidTitle: '完整的一年已经属于你',
+		paidLead: '谢谢你。各个月份会逐一写成，写好一个就能读一个。它们保存在这个浏览器里。',
+		onePlus: '另含一个人：打开对方的星盘（我的亲友，或新建星盘），在那里点“你的 2027 年”。',
+		full: '这次购买已经包含两个人。为其他人购买一年需要另外付款。',
+		unpaid: '无法确认这笔付款。如果你已被扣款，请写信到 privacy@natalview.com，我们会帮你处理。',
+		failed: '这个月暂时没能写出来。',
+		retry: '重试',
+		saveCalendar: '日历文件',
+		savePdf: '保存为 PDF',
+		saveText: '保存为文本',
+		calExact: (name: string) => `${name}：精确`,
+		calBegins: (name: string) => `${name}：开始`,
+		product: '你的 2027 年，逐月解读',
+		productLine: '根据行运对你本命星盘的精确相位写成的十二个章节，附带日期和日历文件，并另含一个人。',
+		privacy: '为了撰写这些章节，你的星盘（行星位置，绝不包括你的出生日期或名字）和每个月的行星会发送给 Anthropic 的 Claude。这两者我们都不保存。'
+	},
+	about: {
+		head: {
+			title: '关于 NatalView：你的星盘和解读是怎样生成的',
+			description: '谁在做 NatalView，星盘如何用 Swiss Ephemeris 计算，AI 解读如何根据精确位置写成，以及哪些内容永远不会离开你的浏览器。'
+		}
+	},
 	head: {
 		title: 'NatalView：免费精准的本命星盘，专为 AI 打造',
 		description: '免费、无需注册，精准排出你的本命星盘。在这里免费获取解读，也可以下载给你自己的 AI。'
@@ -264,7 +316,8 @@ const zh: Messages = {
 		engine: '由 Swiss Ephemeris 计算',
 		places: '地点数据：GeoNames（CC BY 4.0）',
 		purpose: '仅供娱乐与自我探索',
-		bot: 'Telegram 机器人'
+		bot: 'Telegram 机器人',
+		about: '关于本站'
 	},
 	ai: {
 		intro: [
