@@ -11,6 +11,7 @@ import { parseReadingRequest } from '$lib/server/reading/validate';
 import { buildYearPrompt, YEAR_MODEL } from '$lib/server/reading/yearPrompt';
 import { chartKey, createCheckout, yearAccess } from '$lib/server/year/stripe';
 import en from '$lib/i18n/messages/en';
+import ru from '$lib/i18n/messages/ru';
 import { yearIcs } from './export';
 import { yearMonths, type YearMonth } from './months';
 
@@ -164,5 +165,11 @@ describe('calendar file', () => {
 		const n = months.reduce((s, m) => s + m.transits.reduce((k, t) => k + t.exact.length + (t.begins ? 1 : 0), 0) + (m.newMoon ? 1 : 0) + (m.fullMoon ? 1 : 0), 0);
 		expect(ics.match(/BEGIN:VEVENT/g)?.length).toBe(n);
 		expect(ics).toMatch(/DTSTART;VALUE=DATE:2027\d{4}/);
+	});
+	it('folds long lines at 75 bytes (Russian runs past it), and unfolds back to the same text', () => {
+		const ics = yearIcs(months, ru, 'ru', 'Аня');
+		const enc = new TextEncoder();
+		expect(ics.split('\r\n').every((l) => enc.encode(l).length <= 75)).toBe(true);
+		expect(ics.replace(/\r\n /g, '')).toContain('X-WR-CALNAME:' + ru.year.title + ' · Аня');
 	});
 });

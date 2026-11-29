@@ -20,7 +20,7 @@
 	 * Over the page like the question view (a full-screen sheet on phones); Back closes it.
 	 * `fragment`: the chart's link (after "#"), restored when Stripe sends the buyer back. `shared`: someone else's chart.
 	 */
-	let { session, chart, fragment, shared }: { session: YearSession; chart: Chart; fragment: string; shared: boolean } = $props();
+	let { session, chart, fragment, shared, who = null }: { session: YearSession; chart: Chart; fragment: string; shared: boolean; who?: string | null } = $props();
 
 	const msg = $derived(i18n.m);
 	let entry = $state(0);
@@ -105,8 +105,10 @@
 		session.write(month);
 	}
 
-	const saveText = () => downloadText(`your-${YEAR}.txt`, yearText(list, msg));
-	const saveCalendar = () => plan && downloadBlob(`your-${YEAR}.ics`, new Blob([yearIcs(plan, msg, i18n.locale)], { type: 'text/calendar;charset=utf-8' }));
+	/** A saved person's year carries their name in the file names and the calendar's name, so two years stay apart. */
+	const fileName = (ext: string) => `your-${YEAR}${who ? `-${who.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '').toLowerCase()}` : ''}.${ext}`;
+	const saveText = () => downloadText(fileName('txt'), yearText(list, msg));
+	const saveCalendar = () => plan && downloadBlob(fileName('ics'), new Blob([yearIcs(plan, msg, i18n.locale, who)], { type: 'text/calendar;charset=utf-8' }));
 	function savePdf() {
 		const w = window.open('', '_blank');
 		if (!w) return saveText();

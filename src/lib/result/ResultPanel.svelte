@@ -116,7 +116,7 @@
 				<span class="t"><strong>{who ? msg.question.buttonOf(who) : msg.question.button}</strong><small>{questions.left > 0 ? msg.question.left(questions.left) : msg.question.noneLeft}</small></span>
 			</button>
 			<button class="deep" bind:this={yearButton} onclick={(e) => { track('click_deep_reading', { offer: 'year' }); yearView?.show(e.currentTarget); }}>
-				<span>{msg.year.button}</span><em>{msg.year.price}</em>
+				<span>{msg.year.button}</span>{#if !year.paid}<em>{msg.year.price}</em>{/if}
 			</button>
 		{/snippet}
 	</ResultActions>
@@ -129,7 +129,7 @@
 	<button class="edit" onclick={onedit}>{msg.buttons.editDetails}</button>
 </div>
 
-<YearView bind:this={yearView} session={year} {chart} fragment={shareFragment(share)} {shared} />
+<YearView bind:this={yearView} session={year} {chart} fragment={shareFragment(share)} {shared} {who} />
 <QuestionView bind:this={questionView} session={questions} {who} />
 
 <style>

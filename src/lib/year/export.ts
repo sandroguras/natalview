@@ -35,7 +35,28 @@ export function lunationLines(month: YearMonth, m: Messages, locale: Locale): st
 }
 
 /** The year's key dates as an iCalendar file: each exact pass and each beginning, and the New and Full Moons. */
-export function yearIcs(months: YearMonth[], m: Messages, locale: Locale): string {
+/** Folds a calendar line at 75 bytes (RFC 5545): Cyrillic or CJK text runs past it fast. Never splits a letter. */
+function fold(line: string): string {
+	const enc = new TextEncoder();
+	const out: string[] = [];
+	let cur = '';
+	let bytes = 0;
+	for (const ch of line) {
+		const n = enc.encode(ch).length;
+		if (bytes + n > (out.length ? 74 : 75)) {
+			out.push(cur);
+			cur = '';
+			bytes = 0;
+		}
+		cur += ch;
+		bytes += n;
+	}
+	out.push(cur);
+	return out.join('\r\n ');
+}
+
+/** `who`: a saved person's name, added to the calendar's name. */
+export function yearIcs(months: YearMonth[], m: Messages, locale: Locale, who: string | null = null): string {
 	const day = (jd: number) => {
 		const d = jdToDate(jd);
 		return `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;
@@ -55,7 +76,11 @@ export function yearIcs(months: YearMonth[], m: Messages, locale: Locale): strin
 		if (month.newMoon) add(month.newMoon.jd, lunationLines({ ...month, fullMoon: null }, m, locale)[0]);
 		if (month.fullMoon) add(month.fullMoon.jd, lunationLines({ ...month, newMoon: null }, m, locale)[0]);
 	}
-	return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//NatalView//Your 2027//EN', 'CALSCALE:GREGORIAN', `X-WR-CALNAME:${esc(m.year.title)}`, ...events, 'END:VCALENDAR'].join('\r\n') + '\r\n';
+	const name = who ? `${m.year.title} · ${who}` : m.year.title;
+	return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//NatalView//Your 2027//EN', 'CALSCALE:GREGORIAN', `X-WR-CALNAME:${esc(name)}`, ...events, 'END:VCALENDAR']
+		.flatMap((block) => block.split('\r\n'))
+		.map(fold)
+		.join('\r\n') + '\r\n';
 }
 
 interface Chapter {
@@ -112,7 +137,7 @@ export function yearPrintHtml(list: Chapter[], m: Messages, locale: Locale): str
 			return `<section><h2>${html(c.title)}</h2><ul class="dates">${c.dates.map((d) => `<li>${html(d)}</li>`).join('')}</ul>${sections}${short}</section>`;
 		})
 		.join('');
-	return `<!doctype html><html lang="${locale}"><head><meta charset="utf-8"><title>${html(m.year.title)}</title><style>
+	return `<!doctype html><html lang="${locale}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${html(m.year.title)}</title><style>
 body{font:11pt/1.55 Georgia,'Times New Roman',serif;color:#222;max-width:40rem;margin:2rem auto;padding:0 1rem}
 h1{font-size:22pt;font-weight:400;margin:0 0 1.5rem}h2{font-size:16pt;font-weight:400;margin:2rem 0 .5rem;border-top:1px solid #bbb;padding-top:1rem}
 h3{font-size:12pt;margin:1rem 0 .25rem}.dates{font:9.5pt/1.5 system-ui,sans-serif;color:#555;padding-left:1rem}

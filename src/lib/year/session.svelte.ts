@@ -51,6 +51,7 @@ export class YearSession {
 		this.full = false;
 		this.months = Array.from({ length: 12 }, blank);
 		this.key = chart ? localKey(chart, locale) : '';
+		this.session = paidSession();
 		if (chart) this.restore();
 	}
 

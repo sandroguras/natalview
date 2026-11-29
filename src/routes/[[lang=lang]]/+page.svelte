@@ -249,7 +249,9 @@
 	}
 
 	/** The floating "Get my reading": while the panel's reading button is still under the bottom edge. */
-	const cueShown = $derived(!!readingCue.trigger && readingCue.below && !page.state.reading);
+	const cueShown = $derived(!!readingCue.trigger && readingCue.phone && readingCue.where === 'below' && !page.state.reading);
+	/** On phones the chevron would sit right on the panel's reading button while it is on screen: it waits. */
+	const chevronAway = $derived(!!readingCue.trigger && readingCue.phone && readingCue.where === 'visible');
 
 	function goToTable() {
 		dataEl?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
@@ -914,7 +916,7 @@
 {#if cueShown}
 	<!-- Phones: the panel's reading button is still below the screen. This presses it (same topic, same view). -->
 	<button class="reading-cue" onclick={() => { track('reading_cue'); readingCue.trigger?.click(); }}>{readingCue.label}</button>
-{:else if tableWaiting}
+{:else if tableWaiting && !chevronAway}
 	<!-- Just the chevron: a caption under it got lost over the text and the background. -->
 	<button class="to-table" onclick={goToTable} aria-label={msg.headings.toTable}>
 		<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
@@ -966,7 +968,7 @@
 	.sec span { font: 400 0.75rem var(--mono); color: var(--dim); }
 	/* Hidden while typing: on a phone it would sit on the field just above the keyboard. */
 	:global(body:has(input:focus)) .to-table, :global(body:has(input:focus)) .reading-cue { display: none; }
-	.reading-cue { position: fixed; left: 50%; bottom: calc(1.125rem + env(safe-area-inset-bottom)); z-index: 30; transform: translateX(-50%); max-width: calc(100% - 2rem); min-height: 3rem; padding: 0.75rem 1.5rem; border: 1px solid var(--metal); border-radius: 999px; background: var(--metal); color: var(--btn-ink); font: 600 0.9375rem var(--sans); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; box-shadow: 0 0.375rem 1.25rem color-mix(in srgb, var(--ink) 22%, transparent); animation: arrive 0.6s ease both; }
+	.reading-cue { position: fixed; left: 50%; bottom: calc(1.125rem + env(safe-area-inset-bottom)); z-index: 30; transform: translateX(-50%); width: max-content; max-width: min(22rem, calc(100% - 2rem)); min-height: 3rem; padding: 0.75rem 1.5rem; border: 1px solid var(--metal); border-radius: 1.5rem; background: var(--metal); color: var(--btn-ink); font: 600 0.9375rem var(--sans); line-height: 1.25; text-align: center; overflow-wrap: anywhere; box-shadow: 0 0.375rem 1.25rem color-mix(in srgb, var(--ink) 22%, transparent); animation: arrive 0.6s ease both; }
 	.reading-cue:hover { transform: translateX(-50%) translateY(-2px); }
 	.to-table { position: fixed; left: 50%; bottom: 1.375rem; z-index: 30; transform: translateX(-50%); display: flex; background: none; border: 0; padding: 0; color: var(--metal); animation: arrive 0.6s ease both; }
 	.to-table:hover { transform: translateX(-50%) translateY(-2px); }
