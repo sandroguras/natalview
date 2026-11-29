@@ -2,7 +2,7 @@ import type { Messages } from '../index';
 
 /** Key paths that are rightly identical to English in this language (e.g. a planet name). */
 export const sameAsEnglish: string[] = [
-	'pair.numbered', 'pair.aspect', 'pair.orb', 'reading.orb',
+	'year.price', 'pair.numbered', 'pair.aspect', 'pair.orb', 'reading.orb',
 	'bodies.venus', 'bodies.jupiter', 'bodies.saturn', 'bodies.uranus', 'bodies.pluto',
 	'bodies.lilith', 'bodies.chiron', 'bodies.vertex', 'signs[9]',
 	'form.zodiac', 'form.tropical', 'table.modes.fixed', 'table.modes.mutable', 'table.separatingShort', 'share.incognito',
@@ -19,6 +19,56 @@ const TENSE: Record<string, string> = { one: 'tensionat', few: 'tensionate', oth
 const CONJUNCTIONS: Record<string, string> = { one: 'conjuncție', few: 'conjuncții', other: 'de conjuncții' };
 
 const ro: Messages = {
+	/** „Anul tău 2027, lună de lună”: anul din tranzitele la hartă, ianuarie gratuit, restul plătit. */
+	year: {
+		button: 'Anul tău 2027, lună de lună',
+		price: '$9',
+		title: 'Anul tău 2027, lună de lună',
+		lead: 'Douăsprezece capitole din tranzitele exacte la harta ta, cu datele în care fiecare începe, atinge apogeul și se încheie.',
+		free: 'Gratuit',
+		writing: 'Scriem luna aceasta…',
+		quiet: 'Nicio planetă lentă nu îți atinge harta luna aceasta: o lună mai liniștită pentru temele lungi.',
+		begins: (date: string) => `începe pe ${date}`,
+		exact: (date: string) => `exact pe ${date}`,
+		since: (date: string) => `din ${date}`,
+		until: (date: string) => `până la ${date}`,
+		newMoon: (date: string, sign: string, house: number | null) => `Lună nouă pe ${date}, în ${sign}${house ? `, în casa ${house} din harta ta` : ''}`,
+		fullMoon: (date: string, sign: string, house: number | null) => `Lună plină pe ${date}, în ${sign}${house ? `, în casa ${house} din harta ta` : ''}`,
+		inShort: 'Pe scurt',
+		offerTitle: 'Tot anul',
+		points: [
+			'Douăsprezece capitole, câte unul pentru fiecare lună, scrise pentru harta ta',
+			'Fiecare tranzit cu datele lui exacte, ca să le poți verifica pe orice site de astrologie',
+			'Un fișier de calendar cu datele tale cheie, pentru telefon',
+			'Anul 2027 al încă unei persoane inclus, pentru partener sau un prieten',
+			'Rambursare în 7 zile, fără întrebări'
+		],
+		buy: 'Obține tot anul',
+		buyNote: 'O singură plată prin Stripe: card, Apple Pay sau Google Pay. Fără cont, fără abonament. Te întorci aici ca să-l citești.',
+		opening: 'Se deschide pagina de plată…',
+		closed: 'Plățile nu sunt încă deschise. Încearcă din nou mai târziu.',
+		paidTitle: 'Tot anul este al tău',
+		paidLead: 'Mulțumim. Lunile se scriu una câte una și le poți citi pe măsură ce apar. Rămân în acest browser.',
+		onePlus: 'Încă o persoană este inclusă: deschide-i harta (din Oamenii mei sau ca hartă nouă) și apasă acolo „Anul tău 2027”.',
+		full: 'Această achiziție acoperă deja două persoane. Anul altei persoane este o achiziție nouă.',
+		unpaid: 'Plata nu a putut fi confirmată. Dacă ți s-au luat bani, scrie la privacy@natalview.com și rezolvăm.',
+		failed: 'Luna aceasta nu a putut fi scrisă acum.',
+		retry: 'Încearcă din nou',
+		saveCalendar: 'Fișier de calendar',
+		savePdf: 'Salvează ca PDF',
+		saveText: 'Salvează ca text',
+		calExact: (name: string) => `${name}: aspect exact`,
+		calBegins: (name: string) => `${name}: începe`,
+		product: 'Anul tău 2027, lună de lună',
+		productLine: 'Douăsprezece capitole din tranzitele exacte la harta ta natală, cu datele lor, un fișier de calendar și încă o persoană inclusă.',
+		privacy: 'Harta ta (pozițiile planetelor, niciodată data nașterii sau numele) și planetele fiecărei luni sunt trimise către Claude de la Anthropic, care scrie capitolele. Nu păstrăm nici una, nici alta.'
+	},
+	about: {
+		head: {
+			title: 'Despre NatalView: cum se fac harta și interpretarea ta',
+			description: 'Cine face NatalView, cum se calculează harta cu Swiss Ephemeris, cum se scrie interpretarea AI din poziții exacte și ce nu iese niciodată din browserul tău.'
+		}
+	},
 	head: {
 		title: 'NatalView: harta ta natală exactă, gratuită și gata pentru AI',
 		description: 'Harta ta natală exactă, gratuit și fără cont. Primește o interpretare gratuită chiar aici sau descarc-o pentru asistentul tău AI.'
@@ -278,7 +328,8 @@ const ro: Messages = {
 		engine: 'Calculat cu Swiss Ephemeris',
 		places: 'Localități: GeoNames (CC BY 4.0)',
 		purpose: 'Pentru divertisment și autocunoaștere',
-		bot: 'Bot pe Telegram'
+		bot: 'Bot pe Telegram',
+		about: 'Despre'
 	},
 	ai: {
 		intro: [

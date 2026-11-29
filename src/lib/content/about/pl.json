@@ -1,0 +1,47 @@
+{
+	"title": "O NatalView",
+	"intro": "NatalView to darmowa strona z horoskopami urodzeniowymi. Podajesz datę, godzinę i miejsce urodzenia, a w kilka sekund dostajesz dokładny horoskop z odczytem napisanym od razu na stronie. Bez rejestracji i bez reklam.",
+	"sections": [
+		{
+			"heading": "Kto ją tworzy",
+			"body": [
+				"NatalView to niezależny projekt, a nie firma od aplikacji. Tworzy go i prowadzi jedna osoba, która chciała mieć stronę z horoskopami: dokładną, spokojną w obsłudze i szanującą twoją prywatność.",
+				"Pytania, pomysły albo horoskop, który wygląda źle: napisz na {contact}. Każda wiadomość jest czytana."
+			]
+		},
+		{
+			"heading": "Jak obliczany jest horoskop",
+			"body": [
+				"Położenia planet pochodzą ze Swiss Ephemeris, silnika astronomicznego, z którego korzysta profesjonalne oprogramowanie astrologiczne. W testach automatycznych strona porównuje swoje wyniki z NASA JPL Horizons, Astronomy Engine i horoskopami z Astro.com.",
+				"Strefy czasowe są historyczne: uwzględniamy czas letni i dawne czasy lokalne. Miejsca pochodzą z GeoNames, z miejscowościami od 1000 mieszkańców."
+			]
+		},
+		{
+			"heading": "Jak powstają odczyty",
+			"body": [
+				"Najpierw horoskop jest obliczany na stronie. Potem model Claude firmy Anthropic pisze odczyt na podstawie tych dokładnych położeń: planet, domów i aspektów. AI nigdy sama nie wylicza położeń, więc nie może pomylić twojego Księżyca ani ascendentu.",
+				"Claude dostaje tylko obliczony horoskop, nigdy twojej daty, godziny, miejsca urodzenia ani imienia. Anthropic nie używa go do trenowania, a NatalView nie przechowuje ani twojego horoskopu, ani odczytu."
+			]
+		},
+		{
+			"heading": "Co zostaje prywatne",
+			"body": [
+				"Twoje dane urodzenia zostają w twojej przeglądarce. Udostępniony link niesie je po znaku „#”, a tej części przeglądarki nigdy nie wysyłają na serwer. Osoby zapisane w „Moi ludzie” są przechowywane tylko w tej przeglądarce.",
+				"Analityka liczy wizyty i kliknięcia przycisków, żeby sprawdzić, co pomaga. Nigdy nie dostaje danych urodzenia, miejsc, które sprawdzasz na mapie, ani tego, o co pytasz."
+			]
+		},
+		{
+			"heading": "Kto za to płaci",
+			"body": [
+				"Horoskopy i odczyty są darmowe. AI i hosting kosztują codziennie, więc kilka dodatków jest płatnych, na przykład cały rok napisany dla twojego horoskopu. Możesz też zostawić napiwek. To dzięki temu reszta pozostaje darmowa i bez reklam.",
+				"Kod jest otwarty, na licencji AGPL-3.0."
+			]
+		},
+		{
+			"heading": "Czym jest, a czym nie jest",
+			"body": [
+				"Astrologia jest tu sposobem na refleksję nad sobą i swoim czasem, a nie prognozą faktów. Odczyty nie są poradą medyczną, prawną, finansową ani psychologiczną. Przy ważnej decyzji porozmawiaj z kimś, komu ufasz, albo ze specjalistą."
+			]
+		}
+	]
+}

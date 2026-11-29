@@ -1,7 +1,7 @@
 import type { Messages } from '../index';
 
 /** Key paths that are rightly identical to English in this language (e.g. a planet name). */
-export const sameAsEnglish: string[] = ['pair.numbered', 'pair.orb', 'reading.orb', 'bodies.mars', 'bodies.saturn', 'bodies.lilith', 'bodies.chiron', 'bodies.vertex', 'share.incognito', 'vedic.d9', 'vedic.table.pada', 'astro.line', 'astro.places.km', 'astro.kindShort.asc', 'astro.kindShort.dsc', 'astro.kindShort.mc', 'astro.kindShort.ic'];
+export const sameAsEnglish: string[] = ['year.price', 'pair.numbered', 'pair.orb', 'reading.orb', 'bodies.mars', 'bodies.saturn', 'bodies.lilith', 'bodies.chiron', 'bodies.vertex', 'share.incognito', 'vedic.d9', 'vedic.table.pada', 'astro.line', 'astro.places.km', 'astro.kindShort.asc', 'astro.kindShort.dsc', 'astro.kindShort.mc', 'astro.kindShort.ic'];
 
 const plural = new Intl.PluralRules('pl');
 const POINTS: Record<string, string> = { one: 'punkt', few: 'punkty', many: 'punktów', other: 'punktu' };
@@ -18,6 +18,56 @@ const IN_SIGN: Record<string, string> = {
 const inSign = (sign: string) => IN_SIGN[sign] ?? `w znaku ${sign}`;
 
 const pl: Messages = {
+	/** „Twój rok 2027, miesiąc po miesiącu”: rok z tranzytów do horoskopu, styczeń za darmo, reszta płatna. */
+	year: {
+		button: 'Twój rok 2027, miesiąc po miesiącu',
+		price: '$9',
+		title: 'Twój rok 2027, miesiąc po miesiącu',
+		lead: 'Dwanaście rozdziałów z dokładnych tranzytów do twojego horoskopu, z datami, kiedy każdy z nich się zaczyna, osiąga szczyt i kończy.',
+		free: 'Za darmo',
+		writing: 'Piszemy ten miesiąc…',
+		quiet: 'W tym miesiącu żadna wolna planeta nie dotyka twojego horoskopu: spokojniejszy czas dla długich tematów.',
+		begins: (date: string) => `zaczyna się ${date}`,
+		exact: (date: string) => `dokładny ${date}`,
+		since: (date: string) => `od ${date}`,
+		until: (date: string) => `do ${date}`,
+		newMoon: (date: string, sign: string, house: number | null) => `Nów ${date} ${inSign(sign)}${house ? `, w twoim ${house}. domu` : ''}`,
+		fullMoon: (date: string, sign: string, house: number | null) => `Pełnia ${date} ${inSign(sign)}${house ? `, w twoim ${house}. domu` : ''}`,
+		inShort: 'W skrócie',
+		offerTitle: 'Cały rok',
+		points: [
+			'Dwanaście rozdziałów, po jednym na każdy miesiąc, napisanych dla twojego horoskopu',
+			'Każdy tranzyt z dokładnymi datami, które sprawdzisz na dowolnej stronie z horoskopami',
+			'Plik kalendarza z twoimi ważnymi datami, na telefon',
+			'Rok 2027 jeszcze jednej osoby w cenie, dla partnera lub przyjaciela',
+			'Zwrot pieniędzy w ciągu 7 dni, bez pytań'
+		],
+		buy: 'Otrzymaj cały rok',
+		buyNote: 'Jedna płatność przez Stripe: kartą, Apple Pay lub Google Pay. Bez konta i bez subskrypcji. Po płatności wrócisz tutaj, żeby go przeczytać.',
+		opening: 'Otwieramy stronę płatności…',
+		closed: 'Płatności nie są jeszcze otwarte. Spróbuj ponownie później.',
+		paidTitle: 'Cały rok jest twój',
+		paidLead: 'Dziękujemy. Miesiące są pisane jeden po drugim i możesz je czytać, gdy tylko się pojawią. Zostają w tej przeglądarce.',
+		onePlus: 'W cenie jest jeszcze jedna osoba: otwórz jej horoskop („Moi ludzie” albo nowy horoskop) i naciśnij tam „Twój rok 2027”.',
+		full: 'Ten zakup obejmuje już dwie osoby. Rok kolejnej osoby to nowy zakup.',
+		unpaid: 'Nie udało się potwierdzić płatności. Jeśli pobrano opłatę, napisz na privacy@natalview.com, a wszystko wyjaśnimy.',
+		failed: 'Nie udało się teraz napisać tego miesiąca.',
+		retry: 'Spróbuj ponownie',
+		saveCalendar: 'Plik kalendarza',
+		savePdf: 'Zapisz jako PDF',
+		saveText: 'Zapisz jako tekst',
+		calExact: (name: string) => `${name}: dokładny`,
+		calBegins: (name: string) => `${name}: początek`,
+		product: 'Twój rok 2027, miesiąc po miesiącu',
+		productLine: 'Dwanaście rozdziałów z dokładnych tranzytów do twojego horoskopu urodzeniowego, z datami, plikiem kalendarza i jeszcze jedną osobą w cenie.',
+		privacy: 'Twój horoskop (położenia planet, nigdy data urodzenia ani imię) i planety każdego miesiąca trafiają do modelu Claude firmy Anthropic, który pisze rozdziały. Nie przechowujemy ani jednego, ani drugiego.'
+	},
+	about: {
+		head: {
+			title: 'O NatalView: jak powstaje twój horoskop i odczyt',
+			description: 'Kto tworzy NatalView, jak horoskop jest obliczany za pomocą Swiss Ephemeris, jak odczyt AI powstaje z dokładnych położeń i co nigdy nie opuszcza twojej przeglądarki.'
+		}
+	},
 	head: {
 		title: 'NatalView: dokładny horoskop urodzeniowy, darmowy i gotowy dla AI',
 		description: 'Twój dokładny horoskop urodzeniowy, za darmo i bez rejestracji. Otrzymaj darmowy odczyt tutaj albo pobierz horoskop dla własnej AI.'
@@ -277,7 +327,8 @@ const pl: Messages = {
 		engine: 'Obliczono za pomocą Swiss Ephemeris',
 		places: 'Miejsca: GeoNames (CC BY 4.0)',
 		purpose: 'Dla rozrywki i autorefleksji',
-		bot: 'Bot w Telegramie'
+		bot: 'Bot w Telegramie',
+		about: 'O stronie'
 	},
 	ai: {
 		intro: [

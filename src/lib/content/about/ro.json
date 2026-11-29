@@ -1,0 +1,47 @@
+{
+	"title": "Despre NatalView",
+	"intro": "NatalView este un site gratuit de hărți natale. Introduci data, ora și locul nașterii și primești în câteva secunde o hartă exactă, cu o interpretare scrisă chiar pe pagină. Nu ai nevoie de cont și nu există reclame.",
+	"sections": [
+		{
+			"heading": "Cine îl face",
+			"body": [
+				"NatalView este un proiect independent, nu o companie de aplicații. Îl construiește și îl întreține o singură persoană, care și-a dorit un site de hărți exact, liniștit la folosire și care să-ți respecte intimitatea.",
+				"Întrebări, idei sau o hartă care pare greșită: scrie la {contact}. Fiecare mesaj este citit."
+			]
+		},
+		{
+			"heading": "Cum se calculează harta ta",
+			"body": [
+				"Planetele vin din Swiss Ephemeris, motorul astronomic folosit de programele profesionale de astrologie. În testele automate, site-ul își verifică rezultatele cu NASA JPL Horizons, Astronomy Engine și hărți de pe Astro.com.",
+				"Fusurile orare sunt istorice: ora de vară și vechile ore locale sunt luate în calcul. Localitățile vin din GeoNames, de la 1.000 de locuitori în sus."
+			]
+		},
+		{
+			"heading": "Cum se scriu interpretările",
+			"body": [
+				"Harta se calculează mai întâi, pe pagină. Apoi Claude de la Anthropic scrie interpretarea din acele poziții exacte: planetele, casele și aspectele. AI-ul nu calculează niciodată singur pozițiile, așa că nu îți poate greși Luna sau Ascendentul.",
+				"Claude primește doar harta calculată, niciodată data, ora, locul nașterii sau numele tău. Anthropic nu o folosește pentru antrenare, iar NatalView nu păstrează nici harta, nici interpretarea ta."
+			]
+		},
+		{
+			"heading": "Ce rămâne privat",
+			"body": [
+				"Datele tale de naștere rămân în browserul tău. Un link distribuit le poartă după „#”, parte pe care browserele nu o trimit niciodată unui server. Persoanele pe care le salvezi în Oamenii mei sunt păstrate doar în acest browser.",
+				"Statisticile numără vizitele și apăsările de butoane, ca să vedem ce ajută. Nu primesc niciodată date de naștere, locurile pe care le verifici pe harta astrocartografică sau ce întrebi."
+			]
+		},
+		{
+			"heading": "Cum se susține site-ul",
+			"body": [
+				"Hărțile și interpretările sunt gratuite. AI-ul și găzduirea costă bani în fiecare zi, așa că câteva extra sunt plătite, de exemplu un an întreg scris pentru harta ta, și poți lăsa un bacșiș. Asta păstrează restul gratuit și fără reclame.",
+				"Codul este deschis, sub licența AGPL-3.0."
+			]
+		},
+		{
+			"heading": "Ce este și ce nu este",
+			"body": [
+				"Astrologia de aici este un mod de a reflecta la tine și la timpul tău, nu o prognoză de fapte. Interpretările nu sunt sfaturi medicale, juridice, financiare sau psihologice. Pentru o decizie importantă, vorbește cu cineva în care ai încredere sau cu un specialist."
+			]
+		}
+	]
+}

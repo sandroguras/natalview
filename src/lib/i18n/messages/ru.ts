@@ -2,7 +2,7 @@ import type { Messages } from '../index';
 
 /** Key paths that are rightly identical to English in this language (e.g. a planet name). */
 export const sameAsEnglish: string[] = [
-	'pair.numbered', 'astro.line', 'astro.kindShort.asc', 'astro.kindShort.dsc', 'astro.kindShort.mc', 'astro.kindShort.ic'
+	'year.price', 'pair.numbered', 'astro.line', 'astro.kindShort.asc', 'astro.kindShort.dsc', 'astro.kindShort.mc', 'astro.kindShort.ic'
 ];
 
 const plural = new Intl.PluralRules('ru');
@@ -23,6 +23,56 @@ const IN_SIGN: Record<string, string> = {
 const inSign = (body: string, sign: string) => (IN_SIGN[sign] ? `${body} ${IN_SIGN[sign]}` : `${body}, ${sign}`);
 
 const ru: Messages = {
+	/** «Твой 2027 год по месяцам»: год вперёд по транзитам к карте, январь бесплатно, остальное платно. */
+	year: {
+		button: 'Твой 2027 год по месяцам',
+		price: '$9',
+		title: 'Твой 2027 год по месяцам',
+		lead: 'Двенадцать глав по точным транзитам к твоей карте, с датами начала, пика и конца каждого из них.',
+		free: 'Бесплатно',
+		writing: 'Пишем этот месяц…',
+		quiet: 'В этом месяце медленные планеты не задевают твою карту: долгие темы на время затихают.',
+		begins: (date: string) => `начинается ${date}`,
+		exact: (date: string) => `точный аспект ${date}`,
+		since: (date: string) => `с ${date}`,
+		until: (date: string) => `до ${date}`,
+		newMoon: (date: string, sign: string, house: number | null) => `${inSign(`Новолуние ${date}`, sign)}${house ? `, в твоём ${house}-м доме` : ''}`,
+		fullMoon: (date: string, sign: string, house: number | null) => `${inSign(`Полнолуние ${date}`, sign)}${house ? `, в твоём ${house}-м доме` : ''}`,
+		inShort: 'Если коротко',
+		offerTitle: 'Весь год',
+		points: [
+			'Двенадцать глав, по одной на каждый месяц, написанные для твоей карты',
+			'Каждый транзит с точными датами, которые можно проверить на любом астрологическом сайте',
+			'Файл календаря с твоими ключевыми датами для телефона',
+			'В покупку входит 2027 год ещё одного человека, для партнёра или друга',
+			'Возврат денег в течение 7 дней, без вопросов'
+		],
+		buy: 'Получить весь год',
+		buyNote: 'Один платёж через Stripe: картой, Apple Pay или Google Pay. Без аккаунта и без подписки. После оплаты ты вернёшься сюда, чтобы его прочитать.',
+		opening: 'Открываем страницу оплаты…',
+		closed: 'Оплата пока не открыта. Попробуй позже.',
+		paidTitle: 'Весь год твой',
+		paidLead: 'Спасибо. Месяцы пишутся один за другим, и их можно читать по мере появления. Они хранятся в этом браузере.',
+		onePlus: 'В покупку входит ещё один человек: открой его карту (через «Мои люди» или как новую) и нажми там «Твой 2027 год».',
+		full: 'Эта покупка уже покрывает двух человек. Год ещё одного человека оформляется новой покупкой.',
+		unpaid: 'Не удалось подтвердить оплату. Если деньги списались, напиши на privacy@natalview.com, и мы всё уладим.',
+		failed: 'Сейчас не получилось написать этот месяц.',
+		retry: 'Попробовать снова',
+		saveCalendar: 'Файл календаря',
+		savePdf: 'Сохранить в PDF',
+		saveText: 'Сохранить как текст',
+		calExact: (name: string) => `${name}: точный аспект`,
+		calBegins: (name: string) => `${name}: начало`,
+		product: 'Твой 2027 год по месяцам',
+		productLine: 'Двенадцать глав по точным транзитам к твоей натальной карте, с датами, файлом календаря и ещё одним человеком в покупке.',
+		privacy: 'Твоя карта (положения планет, но не дата рождения и не имя) и планеты каждого месяца отправляются в Claude от Anthropic, чтобы написать главы. Мы не храним ни то, ни другое.'
+	},
+	about: {
+		head: {
+			title: 'О NatalView: как рассчитывается карта и пишется разбор',
+			description: 'Кто делает NatalView, как карта рассчитывается с помощью Swiss Ephemeris, как ИИ пишет разбор по точным положениям и что никогда не покидает твой браузер.'
+		}
+	},
 	head: {
 		title: 'NatalView: точная натальная карта онлайн, бесплатно и для ИИ',
 		description: 'Твоя точная натальная карта бесплатно и без регистрации. Получи бесплатный разбор прямо здесь или скачай карту для своего ИИ.'
@@ -281,7 +331,8 @@ const ru: Messages = {
 		engine: 'Рассчитано с помощью Swiss Ephemeris',
 		places: 'Места: GeoNames (CC BY 4.0)',
 		purpose: 'Для развлечения и самопознания',
-		bot: 'Бот в Telegram'
+		bot: 'Бот в Telegram',
+		about: 'О сайте'
 	},
 	ai: {
 		intro: [

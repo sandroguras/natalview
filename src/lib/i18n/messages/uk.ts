@@ -5,7 +5,7 @@ import type { Messages } from '../index';
 export const checkedOnPhone: string[] = ['buttons.copyLink'];
 
 export const sameAsEnglish: string[] = [
-	'pair.numbered', 'astro.line', 'astro.kindShort.asc', 'astro.kindShort.dsc', 'astro.kindShort.mc', 'astro.kindShort.ic'
+	'year.price', 'pair.numbered', 'astro.line', 'astro.kindShort.asc', 'astro.kindShort.dsc', 'astro.kindShort.mc', 'astro.kindShort.ic'
 ];
 
 const plural = new Intl.PluralRules('uk');
@@ -34,6 +34,56 @@ const inSign = (body: string, sign: string) =>
 	LOCATIVE[sign] ? `${body} ${prep(body, LOCATIVE[sign])} ${LOCATIVE[sign]}` : `${body}, ${sign}`;
 
 const uk: Messages = {
+	/** «Твій 2027 рік по місяцях»: рік наперед за транзитами до карти, січень безкоштовно, решта платно. */
+	year: {
+		button: 'Твій 2027 рік по місяцях',
+		price: '$9',
+		title: 'Твій 2027 рік по місяцях',
+		lead: 'Дванадцять розділів за точними транзитами до твоєї карти, з датами початку, піку й завершення кожного з них.',
+		free: 'Безкоштовно',
+		writing: 'Пишемо цей місяць…',
+		quiet: 'Цього місяця повільні планети не зачіпають твою карту: довгі теми на час затихають.',
+		begins: (date: string) => `починається ${date}`,
+		exact: (date: string) => `точно ${date}`,
+		since: (date: string) => `з ${date}`,
+		until: (date: string) => `до ${date}`,
+		newMoon: (date: string, sign: string, house: number | null) => `${inSign(`Молодик ${date}`, sign)}${house ? `, у твоєму ${house}-му домі` : ''}`,
+		fullMoon: (date: string, sign: string, house: number | null) => `${inSign(`Повня ${date}`, sign)}${house ? `, у твоєму ${house}-му домі` : ''}`,
+		inShort: 'Якщо коротко',
+		offerTitle: 'Увесь рік',
+		points: [
+			'Дванадцять розділів, по одному на кожен місяць, написані для твоєї карти',
+			'Кожен транзит із точними датами, які можна перевірити на будь-якому астрологічному сайті',
+			'Файл календаря з твоїми ключовими датами для телефона',
+			'У покупку входить 2027 рік ще однієї людини, для партнера чи друга',
+			'Повернення коштів протягом 7 днів, без запитань'
+		],
+		buy: 'Отримати весь рік',
+		buyNote: 'Один платіж через Stripe: карткою, Apple Pay або Google Pay. Без акаунта й без підписки. Після оплати ти повернешся сюди, щоб його прочитати.',
+		opening: 'Відкриваємо сторінку оплати…',
+		closed: 'Оплата ще не відкрита. Спробуй пізніше.',
+		paidTitle: 'Увесь рік твій',
+		paidLead: 'Дякуємо. Місяці пишуться один за одним, і їх можна читати в міру появи. Вони зберігаються в цьому браузері.',
+		onePlus: 'У покупку входить ще одна людина: відкрий її карту (через «Мої люди» або як нову) і натисни там «Твій 2027 рік».',
+		full: 'Ця покупка вже охоплює двох людей. Рік ще однієї людини оформлюється новою покупкою.',
+		unpaid: 'Не вдалося підтвердити оплату. Якщо гроші списано, напиши на privacy@natalview.com, і ми все владнаємо.',
+		failed: 'Зараз не вдалося написати цей місяць.',
+		retry: 'Спробувати знову',
+		saveCalendar: 'Файл календаря',
+		savePdf: 'Зберегти як PDF',
+		saveText: 'Зберегти як текст',
+		calExact: (name: string) => `${name}: точно`,
+		calBegins: (name: string) => `${name}: початок`,
+		product: 'Твій 2027 рік по місяцях',
+		productLine: 'Дванадцять розділів за точними транзитами до твоєї натальної карти, з датами, файлом календаря і ще однією людиною в покупці.',
+		privacy: 'Твоя карта (положення планет, але не дата народження й не ім’я) і планети кожного місяця надсилаються до Claude від Anthropic, щоб написати розділи. Ми не зберігаємо ні того, ні іншого.'
+	},
+	about: {
+		head: {
+			title: 'Про NatalView: як розраховується карта й пишеться розбір',
+			description: 'Хто робить NatalView, як карта розраховується за допомогою Swiss Ephemeris, як ШІ пише розбір за точними положеннями і що ніколи не залишає твій браузер.'
+		}
+	},
 	head: {
 		title: 'NatalView: точна натальна карта онлайн, безкоштовна й готова для ШІ',
 		description: 'Твоя точна натальна карта безкоштовно й без реєстрації. Отримай безкоштовний розбір просто тут або завантаж карту для свого ШІ.'
@@ -292,7 +342,8 @@ const uk: Messages = {
 		engine: 'Розраховано за допомогою Swiss Ephemeris',
 		places: 'Місця: GeoNames (CC BY 4.0)',
 		purpose: 'Для розваги та самопізнання',
-		bot: 'Бот у Telegram'
+		bot: 'Бот у Telegram',
+		about: 'Про сайт'
 	},
 	ai: {
 		intro: [
