@@ -2,6 +2,8 @@ import type { Messages } from '../index';
 
 /** Key paths that are rightly identical to English in this language (e.g. a planet name). */
 export const sameAsEnglish: string[] = [
+	// The price, as on Stripe's page.
+	'year.price',
 	'pair.numbered',
 	'signs[0]',
 	'signs[4]',
@@ -20,6 +22,57 @@ export const sameAsEnglish: string[] = [
 ];
 
 const es: Messages = {
+	/** "Your 2027, month by month": the year ahead from the transits to the chart, January free, the rest paid. */
+	year: {
+		button: 'Tu 2027, mes a mes',
+		price: '$9',
+		title: 'Tu 2027, mes a mes',
+		lead: 'Doce capítulos a partir de los tránsitos exactos sobre tu propia carta, con las fechas en que cada uno empieza, culmina y termina.',
+		free: 'Gratis',
+		writing: 'Escribiendo este mes…',
+		quiet: 'Este mes ningún planeta lento toca tu carta: un mes más tranquilo para los temas de fondo.',
+		begins: (date: string) => `empieza el ${date}`,
+		exact: (date: string) => `exacto el ${date}`,
+		since: (date: string) => `desde el ${date}`,
+		until: (date: string) => `hasta el ${date}`,
+		newMoon: (date: string, sign: string, house: number | null) => `Luna nueva el ${date}, en ${sign}${house ? `, tu casa ${house}` : ''}`,
+		fullMoon: (date: string, sign: string, house: number | null) => `Luna llena el ${date}, en ${sign}${house ? `, tu casa ${house}` : ''}`,
+		inShort: 'En pocas palabras',
+		offerTitle: 'El año completo',
+		points: [
+			'Doce capítulos, uno por mes, escritos para tu carta',
+			'Cada tránsito con sus fechas exactas, para que puedas comprobarlas en cualquier web de cartas astrales',
+			'Un archivo de calendario con tus fechas clave, para tu teléfono',
+			'Incluye el 2027 de otra persona, para tu pareja o para un amigo',
+			'Reembolso durante 7 días, sin preguntas'
+		],
+		buy: 'Obtener el año completo',
+		buyNote: 'Un solo pago a través de Stripe: tarjeta, Apple Pay o Google Pay. Sin cuenta y sin suscripción. Después vuelves aquí para leerlo.',
+		opening: 'Abriendo la página de pago…',
+		closed: 'Los pagos aún no están abiertos. Inténtalo más tarde.',
+		paidTitle: 'El año completo es tuyo',
+		paidLead: 'Gracias. Los meses se escriben uno a uno y puedes leerlos a medida que llegan. Se quedan en este navegador.',
+		onePlus: 'Incluye una persona más: abre su carta (Mi gente o una carta nueva) y pulsa “Tu 2027” allí.',
+		full: 'Esta compra ya cubre a dos personas. El año de otra persona es una compra nueva.',
+		unpaid: 'No se pudo confirmar el pago. Si se te ha cobrado, escribe a privacy@natalview.com y lo solucionaremos.',
+		failed: 'Ahora mismo no se pudo escribir este mes.',
+		retry: 'Intentar de nuevo',
+		saveCalendar: 'Archivo de calendario',
+		savePdf: 'Guardar como PDF',
+		saveText: 'Guardar como texto',
+		calExact: (name: string) => `${name}: exacto`,
+		calBegins: (name: string) => `${name}: empieza`,
+		product: 'Tu 2027, mes a mes',
+		productLine: 'Doce capítulos a partir de los tránsitos exactos sobre tu carta natal, con sus fechas, un archivo de calendario y una persona más incluida.',
+		privacy: 'Tu carta (las posiciones de los planetas, nunca tu fecha de nacimiento ni tu nombre) y los planetas de cada mes se envían a Claude de Anthropic para escribir los capítulos. No guardamos ni lo uno ni lo otro.'
+	},
+	/** The About page: what the site is, who makes it, how charts and readings are made, what stays private. */
+	about: {
+		head: {
+			title: 'Acerca de NatalView: cómo se hacen tu carta y tu lectura',
+			description: 'Quién hace NatalView, cómo se calcula la carta con Swiss Ephemeris, cómo se escribe la lectura de la IA a partir de posiciones exactas y qué nunca sale de tu navegador.'
+		}
+	},
 	head: {
 		title: 'NatalView: tu carta natal exacta, gratis y hecha para la IA',
 		description: 'Tu carta natal exacta, gratis y sin registro. Recibe una lectura gratuita aquí mismo o descárgala para tu propia IA.'
@@ -279,7 +332,9 @@ const es: Messages = {
 		engine: 'Calculado con Swiss Ephemeris',
 		places: 'Lugares: GeoNames (CC BY 4.0)',
 		purpose: 'Para entretenimiento y autoconocimiento',
-		bot: 'Bot de Telegram'
+		bot: 'Bot de Telegram',
+		/** Link to the About page. */
+		about: 'Acerca de'
 	},
 	ai: {
 		intro: [

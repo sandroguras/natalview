@@ -1,0 +1,47 @@
+{
+	"title": "Informazioni su NatalView",
+	"intro": "NatalView è un sito gratuito di temi natali. Inserisci data, ora e luogo di nascita e in pochi secondi ottieni un tema esatto, con una lettura scritta direttamente sulla pagina. Non serve registrarsi e non c’è pubblicità.",
+	"sections": [
+		{
+			"heading": "Chi c’è dietro",
+			"body": [
+				"NatalView è un progetto indipendente, non un’azienda di app. Lo crea e lo gestisce una sola persona, che voleva un sito di temi natali esatto, tranquillo da usare e rispettoso della tua privacy.",
+				"Domande, idee o un tema che sembra sbagliato: scrivi a {contact}. Ogni messaggio viene letto."
+			]
+		},
+		{
+			"heading": "Come viene calcolato il tuo tema",
+			"body": [
+				"I pianeti vengono dalla Swiss Ephemeris, il motore astronomico usato dai software di astrologia professionali. Nei suoi test automatici il sito si confronta con NASA JPL Horizons, Astronomy Engine e i temi di Astro.com.",
+				"I fusi orari sono storici: si tiene conto dell’ora legale e delle vecchie ore locali. I luoghi vengono da GeoNames, con i centri a partire da 1.000 abitanti."
+			]
+		},
+		{
+			"heading": "Come vengono scritte le letture",
+			"body": [
+				"Prima il tema viene calcolato, sulla pagina. Poi Claude di Anthropic scrive la lettura a partire da quelle posizioni esatte: i pianeti, le case e gli aspetti. L’IA non calcola mai da sé le posizioni, quindi non può sbagliare la tua Luna o il tuo Ascendente.",
+				"Claude riceve solo il tema calcolato, mai la tua data, ora o luogo di nascita né il tuo nome. Anthropic non lo usa per l’addestramento, e NatalView non conserva né il tuo tema né la tua lettura."
+			]
+		},
+		{
+			"heading": "Cosa resta privato",
+			"body": [
+				"I tuoi dati di nascita restano nel tuo browser. Un link condiviso li porta dopo il «#», che i browser non inviano mai a un server. Le persone salvate in «Le mie persone» restano solo in questo browser.",
+				"Le statistiche contano le visite e i pulsanti premuti per capire cosa è utile. Non ricevono mai i dati di nascita, i luoghi che controlli sulla mappa né ciò che chiedi."
+			]
+		},
+		{
+			"heading": "Come si finanzia",
+			"body": [
+				"Temi e letture sono gratuiti. L’IA e l’hosting costano ogni giorno, quindi alcuni extra sono a pagamento, come un anno intero scritto per il tuo tema, e puoi lasciare una mancia. È questo che mantiene tutto il resto gratuito e senza pubblicità.",
+				"Il codice è open source, con licenza AGPL-3.0."
+			]
+		},
+		{
+			"heading": "Cos’è e cosa non è",
+			"body": [
+				"Qui l’astrologia è un modo per riflettere su di te e sul momento che vivi, non una previsione di fatti. Le letture non sono consigli medici, legali, finanziari o psicologici. Per una decisione importante, parlane con una persona di cui ti fidi o con un professionista."
+			]
+		}
+	]
+}

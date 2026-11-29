@@ -2,6 +2,8 @@ import type { Messages } from '../index';
 
 /** Key paths that are rightly identical to English in this language (e.g. a planet name). */
 export const sameAsEnglish: string[] = [
+	// The price, as on Stripe's page.
+	'year.price',
 	'pair.numbered', 'pair.crossCount', 'pair.aspect', 'pair.angles.asc',
 	'share.formatTall', 'share.incognito',
 	'form.date',
@@ -41,6 +43,57 @@ const first = (date: string) => date.replace(/^1(?=\s)/, '1er');
 
 // French typography: no-break space ( ) before a colon and inside « », narrow no-break space ( ) before ? ! ;
 const fr: Messages = {
+	/** "Your 2027, month by month": the year ahead from the transits to the chart, January free, the rest paid. */
+	year: {
+		button: 'Votre 2027, mois par mois',
+		price: '$9',
+		title: 'Votre 2027, mois par mois',
+		lead: 'Douze chapitres tirés des transits exacts sur votre propre thème, avec les dates où chacun commence, culmine et se termine.',
+		free: 'Gratuit',
+		writing: 'Rédaction de ce mois…',
+		quiet: 'Aucune planète lente ne touche votre thème ce mois-ci : un mois plus calme pour les grandes tendances.',
+		begins: (date: string) => `commence le ${first(date)}`,
+		exact: (date: string) => `exact le ${first(date)}`,
+		since: (date: string) => `depuis le ${first(date)}`,
+		until: (date: string) => `jusqu’au ${first(date)}`,
+		newMoon: (date: string, sign: string, house: number | null) => `Nouvelle Lune le ${first(date)}, en ${sign}${house ? `, dans votre maison ${house}` : ''}`,
+		fullMoon: (date: string, sign: string, house: number | null) => `Pleine Lune le ${first(date)}, en ${sign}${house ? `, dans votre maison ${house}` : ''}`,
+		inShort: 'En bref',
+		offerTitle: 'L’année entière',
+		points: [
+			'Douze chapitres, un pour chaque mois, écrits pour votre thème',
+			'Chaque transit avec ses dates exactes, à vérifier sur n’importe quel site d’astrologie',
+			'Un fichier calendrier avec vos dates clés, pour votre téléphone',
+			'L’année 2027 d’une autre personne incluse, pour votre partenaire ou un ami',
+			'Remboursement sous 7 jours, sans justification'
+		],
+		buy: 'Obtenir l’année entière',
+		buyNote: 'Un seul paiement via Stripe : carte, Apple Pay ou Google Pay. Sans compte ni abonnement. Vous revenez ici pour la lire.',
+		opening: 'Ouverture de la page de paiement…',
+		closed: 'Les paiements ne sont pas encore ouverts. Réessayez plus tard.',
+		paidTitle: 'L’année entière est à vous',
+		paidLead: 'Merci. Les mois sont rédigés un par un, et vous pouvez les lire au fur et à mesure. Ils restent dans ce navigateur.',
+		onePlus: 'Une autre personne est incluse : ouvrez son thème (Mes proches ou un nouveau thème), puis appuyez sur « Votre 2027 ».',
+		full: 'Cet achat couvre déjà deux personnes. L’année d’une autre personne est un nouvel achat.',
+		unpaid: 'Le paiement n’a pas pu être confirmé. Si un montant a été débité, écrivez à privacy@natalview.com et nous arrangerons cela.',
+		failed: 'Ce mois n’a pas pu être rédigé pour le moment.',
+		retry: 'Réessayer',
+		saveCalendar: 'Fichier calendrier',
+		savePdf: 'Enregistrer en PDF',
+		saveText: 'Enregistrer en texte',
+		calExact: (name: string) => `${name} : exact`,
+		calBegins: (name: string) => `${name} : début`,
+		product: 'Votre 2027, mois par mois',
+		productLine: 'Douze chapitres tirés des transits exacts sur votre thème astral, avec leurs dates, un fichier calendrier et une autre personne incluse.',
+		privacy: 'Votre thème (les positions des planètes, jamais votre date de naissance ni votre nom) et les planètes de chaque mois sont envoyés à Claude d’Anthropic pour écrire les chapitres. Nous ne gardons ni l’un ni l’autre.'
+	},
+	/** The About page: what the site is, who makes it, how charts and readings are made, what stays private. */
+	about: {
+		head: {
+			title: 'À propos de NatalView : comment naissent votre thème et votre lecture',
+			description: 'Qui fait NatalView, comment le thème est calculé avec Swiss Ephemeris, comment la lecture de l’IA est écrite à partir des positions exactes, et ce qui ne quitte jamais votre navigateur.'
+		}
+	},
 	head: {
 		title: 'NatalView : votre thème astral exact, gratuit et pensé pour l’IA',
 		description: 'Votre thème astral exact, gratuit et sans inscription. Recevez une lecture gratuite ici même, ou téléchargez-le pour votre propre IA.'
@@ -298,7 +351,9 @@ const fr: Messages = {
 		engine: 'Calculé avec Swiss Ephemeris',
 		places: 'Lieux : GeoNames (CC BY 4.0)',
 		purpose: 'À des fins de divertissement et d’introspection',
-		bot: 'Bot Telegram'
+		bot: 'Bot Telegram',
+		/** Link to the About page. */
+		about: 'À propos'
 	},
 	ai: {
 		intro: [

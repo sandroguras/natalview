@@ -1,0 +1,47 @@
+{
+	"title": "Sobre o NatalView",
+	"intro": "O NatalView é um site gratuito de mapa astral. Você informa a data, a hora e o local de nascimento e recebe um mapa exato em segundos, com uma leitura escrita ali mesmo na página. Não é preciso fazer cadastro e não há anúncios.",
+	"sections": [
+		{
+			"heading": "Quem está por trás",
+			"body": [
+				"O NatalView é um projeto independente, não uma empresa de aplicativos. Ele é feito e mantido por uma só pessoa, que queria um site de mapa astral exato, tranquilo de usar e que respeitasse a sua privacidade.",
+				"Dúvidas, ideias ou um mapa que parece errado: escreva para {contact}. Todas as mensagens são lidas."
+			]
+		},
+		{
+			"heading": "Como o seu mapa é calculado",
+			"body": [
+				"Os planetas vêm da Swiss Ephemeris, o motor astronômico usado por softwares profissionais de astrologia. Nos testes automáticos, o site se compara com o NASA JPL Horizons, o Astronomy Engine e mapas do Astro.com.",
+				"Os fusos horários são históricos: o horário de verão e as antigas horas locais são levados em conta. Os locais vêm do GeoNames, com cidades a partir de 1.000 habitantes."
+			]
+		},
+		{
+			"heading": "Como as leituras são escritas",
+			"body": [
+				"Primeiro o mapa é calculado, na própria página. Depois o Claude, da Anthropic, escreve a leitura a partir dessas posições exatas: os planetas, as casas e os aspectos. A IA nunca calcula as posições por conta própria, então não tem como errar a sua Lua ou o seu Ascendente.",
+				"O Claude recebe só o mapa calculado, nunca sua data, hora ou local de nascimento nem seu nome. A Anthropic não o usa para treinamento, e o NatalView não guarda nem o seu mapa nem a sua leitura."
+			]
+		},
+		{
+			"heading": "O que fica privado",
+			"body": [
+				"Seus dados de nascimento ficam no seu navegador. Um link compartilhado os leva depois do “#”, que os navegadores nunca enviam a um servidor. As pessoas que você salva em Minhas pessoas ficam guardadas só neste navegador.",
+				"As estatísticas contam visitas e cliques em botões para ver o que ajuda. Elas nunca recebem dados de nascimento, os lugares que você consulta no mapa-múndi ou o que você pergunta."
+			]
+		},
+		{
+			"heading": "Como o site se mantém",
+			"body": [
+				"Os mapas e as leituras são grátis. A IA e a hospedagem custam dinheiro todos os dias, então alguns extras são pagos, como um ano inteiro escrito para o seu mapa, e você pode deixar uma gorjeta. É isso que mantém o resto grátis e sem anúncios.",
+				"O código é aberto, sob a licença AGPL-3.0."
+			]
+		},
+		{
+			"heading": "O que é e o que não é",
+			"body": [
+				"Aqui a astrologia é uma forma de refletir sobre você e o momento que está vivendo, não uma previsão de fatos. As leituras não são aconselhamento médico, jurídico, financeiro ou psicológico. Para uma decisão importante, converse com alguém de confiança ou com um profissional."
+			]
+		}
+	]
+}

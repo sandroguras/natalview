@@ -1,0 +1,47 @@
+{
+	"title": "Acerca de NatalView",
+	"intro": "NatalView es una web gratuita de cartas natales. Introduces tu fecha, hora y lugar de nacimiento y obtienes una carta exacta en segundos, con una lectura escrita en la misma página. No hay registro ni anuncios.",
+	"sections": [
+		{
+			"heading": "Quién está detrás",
+			"body": [
+				"NatalView es un proyecto independiente, no una empresa de apps. Lo crea y lo mantiene una sola persona que quería una web de cartas astrales exacta, tranquila de usar y respetuosa con tu privacidad.",
+				"Preguntas, ideas o una carta que parece estar mal: escribe a {contact}. Todos los mensajes se leen."
+			]
+		},
+		{
+			"heading": "Cómo se calcula tu carta",
+			"body": [
+				"Los planetas vienen de Swiss Ephemeris, el motor astronómico que usa el software profesional de astrología. En sus pruebas automáticas, la web se compara con NASA JPL Horizons, Astronomy Engine y cartas de Astro.com.",
+				"Los husos horarios son históricos: se tienen en cuenta el horario de verano y las antiguas horas locales. Los lugares vienen de GeoNames, con poblaciones desde 1000 habitantes."
+			]
+		},
+		{
+			"heading": "Cómo se escriben las lecturas",
+			"body": [
+				"Primero se calcula la carta, en la página. Luego Claude de Anthropic escribe la lectura a partir de esas posiciones exactas: los planetas, las casas y los aspectos. La IA nunca calcula posiciones por su cuenta, así que no puede equivocarse con tu Luna o tu Ascendente.",
+				"Claude recibe solo la carta calculada, nunca tu fecha, hora o lugar de nacimiento ni tu nombre. Anthropic no la usa para entrenar, y NatalView no guarda ni tu carta ni tu lectura."
+			]
+		},
+		{
+			"heading": "Qué queda en privado",
+			"body": [
+				"Tus datos de nacimiento se quedan en tu navegador. Un enlace compartido los lleva después del “#”, que los navegadores nunca envían a un servidor. Las personas que guardas en Mi gente se conservan solo en este navegador.",
+				"Las estadísticas cuentan visitas y botones pulsados para ver qué ayuda. Nunca reciben datos de nacimiento, los lugares que consultas en el mapa ni lo que preguntas."
+			]
+		},
+		{
+			"heading": "Cómo se financia",
+			"body": [
+				"Las cartas y las lecturas son gratis. La IA y el alojamiento cuestan dinero cada día, así que algunos extras son de pago, como un año completo escrito para tu carta, y puedes dejar una propina. Eso es lo que mantiene el resto gratis y sin anuncios.",
+				"El código es abierto, con licencia AGPL-3.0."
+			]
+		},
+		{
+			"heading": "Qué es y qué no es",
+			"body": [
+				"Aquí la astrología es una forma de reflexionar sobre ti y el momento que vives, no una previsión de hechos. Las lecturas no son consejo médico, legal, financiero ni psicológico. Para una decisión importante, habla con alguien de confianza o con un profesional."
+			]
+		}
+	]
+}

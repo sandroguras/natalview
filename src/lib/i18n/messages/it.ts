@@ -2,6 +2,8 @@ import type { Messages } from '../index';
 
 /** Key paths that are rightly identical to English in this language (e.g. a planet name). */
 export const sameAsEnglish: string[] = [
+	// The price, as on Stripe's page.
+	'year.price',
 	'pair.numbered',
 	'share.formatTall',
 	'bodies.lilith',
@@ -20,11 +22,65 @@ const ad = (next: string) => (/^a/i.test(next) ? 'ad' : 'a');
 /** The article before a day number, elided before 1, 8 and 11: «il 3 marzo», «l’1 marzo», «l’8 marzo», «l’11 marzo». */
 const il = (day: string) => (/^(1|8|11)(?!\d)/.test(day) ? 'l’' : 'il ');
 const del = (day: string) => (/^(1|8|11)(?!\d)/.test(day) ? 'dell’' : 'del ');
+/** «dal 3 marzo», «dall’8 marzo»; «fino al 9 marzo», «fino all’11 marzo». */
+const dal = (day: string) => (/^(1|8|11)(?!\d)/.test(day) ? 'dall’' : 'dal ');
+const al = (day: string) => (/^(1|8|11)(?!\d)/.test(day) ? 'all’' : 'al ');
 
 /** "Your" before a body's name, by its gender: la tua Luna, il tuo Sole. */
 const yours = (body: string) => (['Luna', 'Venere', 'Lilith', 'Fortuna'].includes(body) ? 'la tua' : 'il tuo');
 
 const it: Messages = {
+	/** "Your 2027, month by month": the year ahead from the transits to the chart, January free, the rest paid. */
+	year: {
+		button: 'Il tuo 2027, mese per mese',
+		price: '$9',
+		title: 'Il tuo 2027, mese per mese',
+		lead: 'Dodici capitoli scritti dai transiti esatti sul tuo tema, con le date in cui ciascuno inizia, culmina e finisce.',
+		free: 'Gratis',
+		writing: 'Stiamo scrivendo questo mese…',
+		quiet: 'Questo mese nessun pianeta lento tocca il tuo tema: un mese più tranquillo per le questioni di lungo periodo.',
+		begins: (date: string) => `inizia ${il(date)}${date}`,
+		exact: (date: string) => `esatto ${il(date)}${date}`,
+		since: (date: string) => `${dal(date)}${date}`,
+		until: (date: string) => `fino ${al(date)}${date}`,
+		newMoon: (date: string, sign: string, house: number | null) => `Luna nuova ${il(date)}${date}, in ${sign}${house ? `, nella tua casa ${house}` : ''}`,
+		fullMoon: (date: string, sign: string, house: number | null) => `Luna piena ${il(date)}${date}, in ${sign}${house ? `, nella tua casa ${house}` : ''}`,
+		inShort: 'In breve',
+		offerTitle: 'L’anno intero',
+		points: [
+			'Dodici capitoli, uno per ogni mese, scritti per il tuo tema',
+			'Ogni transito con le sue date esatte, così puoi verificarle su qualsiasi sito di temi natali',
+			'Un file di calendario con le tue date chiave, per il telefono',
+			'Incluso il 2027 di un’altra persona, per il partner o per un amico',
+			'Rimborso entro 7 giorni, senza domande'
+		],
+		buy: 'Ottieni l’anno intero',
+		buyNote: 'Un unico pagamento tramite Stripe: carta, Apple Pay o Google Pay. Nessun account, nessun abbonamento. Poi torni qui per leggerlo.',
+		opening: 'Apro la pagina di pagamento…',
+		closed: 'I pagamenti non sono ancora aperti. Riprova più tardi.',
+		paidTitle: 'L’anno intero è tuo',
+		paidLead: 'Grazie. I mesi vengono scritti uno alla volta e puoi leggerli man mano che arrivano. Restano in questo browser.',
+		onePlus: 'È inclusa un’altra persona: apri il suo tema (Le mie persone o un nuovo tema) e lì premi «Il tuo 2027».',
+		full: 'Questo acquisto copre già due persone. L’anno di un’altra persona è un nuovo acquisto.',
+		unpaid: 'Non siamo riusciti a confermare il pagamento. Se ti è stato addebitato qualcosa, scrivi a privacy@natalview.com e sistemiamo tutto.',
+		failed: 'Al momento non siamo riusciti a scrivere questo mese.',
+		retry: 'Riprova',
+		saveCalendar: 'File di calendario',
+		savePdf: 'Salva come PDF',
+		saveText: 'Salva come testo',
+		calExact: (name: string) => `${name}: esatto`,
+		calBegins: (name: string) => `${name}: inizia`,
+		product: 'Il tuo 2027, mese per mese',
+		productLine: 'Dodici capitoli scritti dai transiti esatti sul tuo tema natale, con le loro date, un file di calendario e un’altra persona inclusa.',
+		privacy: 'Il tuo tema (le posizioni dei pianeti, mai la tua data di nascita né il tuo nome) e i pianeti di ogni mese vengono inviati a Claude di Anthropic per scrivere i capitoli. Non conserviamo nessuno dei due.'
+	},
+	/** The About page: what the site is, who makes it, how charts and readings are made, what stays private. */
+	about: {
+		head: {
+			title: 'Informazioni su NatalView: come nascono il tuo tema e la tua lettura',
+			description: 'Chi c’è dietro NatalView, come il tema viene calcolato con Swiss Ephemeris, come la lettura dell’IA viene scritta a partire dalle posizioni esatte e cosa non esce mai dal tuo browser.'
+		}
+	},
 	head: {
 		title: 'NatalView: il tuo tema natale esatto, gratis e pensato per l’IA',
 		description: 'Il tuo tema natale esatto, gratis e senza registrazione. Ricevi una lettura gratuita proprio qui o scaricalo per la tua IA.'
@@ -284,7 +340,9 @@ const it: Messages = {
 		engine: 'Calcolato con Swiss Ephemeris',
 		places: 'Luoghi: GeoNames (CC BY 4.0)',
 		purpose: 'Per svago e riflessione personale',
-		bot: 'Bot Telegram'
+		bot: 'Bot Telegram',
+		/** Link to the About page. */
+		about: 'Informazioni'
 	},
 	ai: {
 		intro: [

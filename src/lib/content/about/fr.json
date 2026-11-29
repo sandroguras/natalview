@@ -1,0 +1,47 @@
+{
+	"title": "À propos de NatalView",
+	"intro": "NatalView est un site de thème astral gratuit. Vous saisissez votre date, votre heure et votre lieu de naissance, et vous obtenez un thème exact en quelques secondes, avec une lecture écrite directement sur la page. Il n’y a ni inscription ni publicité.",
+	"sections": [
+		{
+			"heading": "Qui est derrière",
+			"body": [
+				"NatalView est un projet indépendant, pas une entreprise d’applications. Il est conçu et tenu par une seule personne, qui voulait un site de thème astral exact, calme à l’usage et respectueux de votre vie privée.",
+				"Une question, une idée ou un thème qui semble faux : écrivez à {contact}. Chaque message est lu."
+			]
+		},
+		{
+			"heading": "Comment votre thème est calculé",
+			"body": [
+				"Les planètes viennent de la Swiss Ephemeris, le moteur astronomique qu’utilisent les logiciels d’astrologie professionnels. Dans ses tests automatisés, le site se compare à NASA JPL Horizons, à Astronomy Engine et à des thèmes d’Astro.com.",
+				"Les fuseaux horaires sont historiques : l’heure d’été et les anciennes heures locales sont prises en compte. Les lieux viennent de GeoNames, avec les localités à partir de 1 000 habitants."
+			]
+		},
+		{
+			"heading": "Comment les lectures sont écrites",
+			"body": [
+				"Le thème est d’abord calculé, sur la page. Ensuite, Claude d’Anthropic écrit la lecture à partir de ces positions exactes : les planètes, les maisons et les aspects. L’IA ne calcule jamais les positions elle-même, elle ne peut donc pas se tromper sur votre Lune ou votre Ascendant.",
+				"Claude ne reçoit que le thème calculé, jamais votre date, votre heure ou votre lieu de naissance, ni votre nom. Anthropic ne s’en sert pas pour l’entraînement, et NatalView ne garde ni votre thème ni votre lecture."
+			]
+		},
+		{
+			"heading": "Ce qui reste privé",
+			"body": [
+				"Vos données de naissance restent dans votre navigateur. Un lien partagé les transporte après le « # », que les navigateurs n’envoient jamais à un serveur. Les personnes que vous enregistrez dans Mes proches sont gardées uniquement dans ce navigateur.",
+				"Les statistiques comptent les visites et les clics sur les boutons pour voir ce qui aide. Elles ne reçoivent jamais de données de naissance, ni les lieux que vous consultez sur la carte, ni ce que vous demandez."
+			]
+		},
+		{
+			"heading": "Comment le site est financé",
+			"body": [
+				"Les thèmes et les lectures sont gratuits. L’IA et l’hébergement coûtent de l’argent chaque jour, donc quelques extras sont payants, comme une année entière écrite pour votre thème, et vous pouvez laisser un pourboire. C’est ce qui permet au reste de rester gratuit et sans publicité.",
+				"Le code est libre, sous licence AGPL-3.0."
+			]
+		},
+		{
+			"heading": "Ce que c’est, et ce que ce n’est pas",
+			"body": [
+				"Ici, l’astrologie est une façon de réfléchir à vous-même et à ce que vous vivez, pas une prévision de faits. Les lectures ne sont pas des conseils médicaux, juridiques, financiers ou psychologiques. Pour une décision importante, parlez-en à une personne de confiance ou à un professionnel."
+			]
+		}
+	]
+}

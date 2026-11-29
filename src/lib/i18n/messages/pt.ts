@@ -2,6 +2,8 @@ import type { Messages } from '../index';
 
 /** Key paths that are rightly identical to English in this language (e.g. a planet name). */
 export const sameAsEnglish: string[] = [
+	// The price, as on Stripe's page.
+	'year.price',
 	'pair.numbered',
 	'form.tropical',
 	'place.latitude',
@@ -24,6 +26,57 @@ const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : 
 const yours = (body: string) => (['Lua', 'Vênus', 'Lilith', 'Fortuna'].includes(body) ? 'sua' : 'seu');
 
 const pt: Messages = {
+	/** "Your 2027, month by month": the year ahead from the transits to the chart, January free, the rest paid. */
+	year: {
+		button: 'Seu 2027, mês a mês',
+		price: '$9',
+		title: 'Seu 2027, mês a mês',
+		lead: 'Doze capítulos a partir dos trânsitos exatos sobre o seu próprio mapa, com as datas em que cada um começa, chega ao auge e termina.',
+		free: 'Grátis',
+		writing: 'Escrevendo este mês…',
+		quiet: 'Nenhum planeta lento toca o seu mapa neste mês: um mês mais tranquilo para os temas de longo prazo.',
+		begins: (date: string) => `começa em ${date}`,
+		exact: (date: string) => `exato em ${date}`,
+		since: (date: string) => `desde ${date}`,
+		until: (date: string) => `até ${date}`,
+		newMoon: (date: string, sign: string, house: number | null) => `Lua nova em ${date}, em ${sign}${house ? `, na sua casa ${house}` : ''}`,
+		fullMoon: (date: string, sign: string, house: number | null) => `Lua cheia em ${date}, em ${sign}${house ? `, na sua casa ${house}` : ''}`,
+		inShort: 'Em poucas palavras',
+		offerTitle: 'O ano inteiro',
+		points: [
+			'Doze capítulos, um para cada mês, escritos para o seu mapa',
+			'Cada trânsito com as datas exatas, para você conferir em qualquer site de mapa astral',
+			'Um arquivo de calendário com as suas datas-chave, para o celular',
+			'O 2027 de mais uma pessoa incluído, para o seu amor ou um amigo',
+			'Reembolso em até 7 dias, sem perguntas'
+		],
+		buy: 'Receber o ano inteiro',
+		buyNote: 'Um único pagamento pelo Stripe: cartão, Apple Pay ou Google Pay. Sem conta, sem assinatura. Depois você volta aqui para ler.',
+		opening: 'Abrindo a página de pagamento…',
+		closed: 'Os pagamentos ainda não estão abertos. Tente de novo mais tarde.',
+		paidTitle: 'O ano inteiro é seu',
+		paidLead: 'Obrigado. Os meses são escritos um a um, e você pode lê-los conforme chegam. Eles ficam neste navegador.',
+		onePlus: 'Mais uma pessoa está incluída: abra o mapa dela (Minhas pessoas ou um novo mapa) e toque em “Seu 2027” lá.',
+		full: 'Esta compra já cobre duas pessoas. O ano de outra pessoa é uma nova compra.',
+		unpaid: 'Não foi possível confirmar o pagamento. Se houve alguma cobrança, escreva para privacy@natalview.com e vamos resolver isso.',
+		failed: 'Não foi possível escrever este mês agora.',
+		retry: 'Tentar de novo',
+		saveCalendar: 'Arquivo de calendário',
+		savePdf: 'Salvar como PDF',
+		saveText: 'Salvar como texto',
+		calExact: (name: string) => `${name}: exato`,
+		calBegins: (name: string) => `${name}: começa`,
+		product: 'Seu 2027, mês a mês',
+		productLine: 'Doze capítulos a partir dos trânsitos exatos sobre o seu mapa astral, com as datas, um arquivo de calendário e mais uma pessoa incluída.',
+		privacy: 'Seu mapa (as posições dos planetas, nunca sua data de nascimento ou seu nome) e os planetas de cada mês são enviados ao Claude, da Anthropic, para escrever os capítulos. Não guardamos nenhum dos dois.'
+	},
+	/** The About page: what the site is, who makes it, how charts and readings are made, what stays private. */
+	about: {
+		head: {
+			title: 'Sobre o NatalView: como são feitos o seu mapa e a sua leitura',
+			description: 'Quem faz o NatalView, como o mapa é calculado com a Swiss Ephemeris, como a leitura da IA é escrita a partir das posições exatas e o que nunca sai do seu navegador.'
+		}
+	},
 	head: {
 		title: 'NatalView: seu mapa astral exato, grátis e feito para IA',
 		description: 'Seu mapa astral exato, grátis e sem cadastro. Receba uma leitura grátis aqui mesmo ou baixe para a sua própria IA.'
@@ -281,7 +334,9 @@ const pt: Messages = {
 		engine: 'Calculado com Swiss Ephemeris',
 		places: 'Locais: GeoNames (CC BY 4.0)',
 		purpose: 'Para entretenimento e autoconhecimento',
-		bot: 'Bot do Telegram'
+		bot: 'Bot do Telegram',
+		/** Link to the About page. */
+		about: 'Sobre'
 	},
 	ai: {
 		intro: [
