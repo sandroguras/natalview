@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { i18n } from '$lib/i18n/locale.svelte';
+	import { bearing, cuspWindow, glyphRadius, phase, pointFrame, turn } from './build';
 	import WheelCenter, { type Design } from './WheelCenter.svelte';
 	import { onMount } from 'svelte';
 	import { glyphSpots, wheelLines } from './aspectLines';
@@ -10,7 +11,7 @@
 	import { SKY_BUILD, skyBuildFrame } from './skyTimeline';
 	import { axisLabels, axisNameTurn, degreeArc, polar, spreadLabels } from './geometry';
 	import {
-		ASPECT_LINE_OPACITY, TIMELINE, afterglow, aspectWindow, easeInOutSine, easeOutQuint, pointWindow, progress
+		ASPECT_LINE_OPACITY, TIMELINE, afterglow, aspectWindow, easeInOutSine, easeOutQuint, progress
 	} from './timeline';
 
 	let { chart, t, onskip, sky = null, design = 'compass' }: { design?: Design; chart: Chart | null; t: number; onskip?: () => void; sky?: WheelSky | null } = $props();
@@ -45,9 +46,9 @@
 	let hadChart = false;
 	$effect.pre(() => {
 		if (chart && !hadChart) {
-			const m = (a: number) => ((a % 360) + 360) % 360;
-			// A gentle last turn into place: under one revolution, no overshoot.
-			from = { z: m(idle.z) - 360, t: m(idle.t) + 240, i: m(idle.i) - 180, o: m(idle.o) + 90 };
+			// The chart's polar coordinates already include the ascendant. Cancel that
+			// displacement on frame zero so the zodiac and ticks never jump.
+			from = { z: turn(idle.z - asc), t: turn(idle.t - asc), i: idle.i, o: turn(idle.o) };
 			cancelAnimationFrame(raf);
 		}
 		if (!chart && hadChart && !reduced) raf = requestAnimationFrame(spin);
@@ -70,7 +71,7 @@
 			return { a: P(i, 418), b: P(i, 418 - len), major: i % 5 === 0 };
 		})
 	);
-	const rose = $derived(Array.from({ length: 12 }, (_, i) => [P(i * 30, 206), P(i * 30 + 150, 206)]));
+
 	const outerDots = Array.from({ length: 72 }, (_, i) => {
 		const a = (i * 5 * Math.PI) / 180;
 		return { x: 500 + 489.5 * Math.cos(a), y: 500 + 489.5 * Math.sin(a), big: i % 6 === 0 };
@@ -104,7 +105,7 @@
 			const pos = formatLon(p.lon);
 			const glyph = BODY_GLYPHS[p.id];
 			const l0 = P(p.lon, 380);
-			const g = P(s, 357);
+			const g = P(s, glyphRadius);
 			return {
 				p, index: chart!.points.indexOf(p), glyph, pos, el: elementOf(pos.sign),
 				// The dot sits on the degree ring's line itself (r 418, where the ticks start), so it reads as the
@@ -168,19 +169,13 @@
 	/** Only while the build animation runs is there anything to skip. */
 	const skippable = $derived(!!chart && t !== Infinity);
 	const ringZ = $derived(chart ? from.z * (1 - easeInOutSine(progress(T, { start: 0, dur: TIMELINE.RINGS }))) : idle.z);
-	const ringI = $derived(chart ? from.i * (1 - easeInOutSine(progress(T, { start: 150, dur: TIMELINE.RINGS - 150 }))) : idle.i);
+	const ringI = $derived(chart ? from.i : idle.i);
+	const houses = $derived(cusps.map(c => bearing(c.a)).reverse());
+	const destinations = $derived(labels.map(l => ({ index: l.index, angle: bearing(l.g), id: l.p.id })));
 	const ringT = $derived(chart ? from.t * (1 - easeInOutSine(progress(T, { start: 150, dur: TIMELINE.RINGS - 150 }))) : idle.t);
 	const ringO = $derived(chart ? from.o * (1 - easeOutQuint(progress(T, { start: 0, dur: TIMELINE.RINGS + 400 }))) : idle.o);
-	const firstAspect = $derived(chart ? aspectWindow(0, lines.length, chart.points.length).start : Infinity);
-	const roseOpacity = $derived(chart ? 0.55 * (1 - progress(T, { start: firstAspect - 300, dur: 500 })) : 0.55);
 	const houseNumOpacity = $derived(easeInOutSine(progress(T, { start: TIMELINE.CUSPS_START + 500, dur: 900 })));
 	const axesOpacity = $derived(easeInOutSine(progress(T, { start: TIMELINE.CUSPS_START + 900, dur: 700 })));
-	const cuspWindow = (k: number) => ({ start: TIMELINE.CUSPS_START + (k % 3 ? 260 : 0) + k * 40, dur: TIMELINE.CUSPS_DUR });
-	const pointFrame = (index: number) => {
-		const w = pointWindow(index, false);
-		const pe = easeInOutSine(progress(T, w));
-		return { opacity: easeInOutSine(progress(T, { start: w.start, dur: 500 })), spin: (1 - pe) * -120 };
-	};
 	const lineWindow = (k: number) => aspectWindow(k, lines.length, chart?.points.length ?? 0);
 	/** A line being traced: how much is drawn, where the laser tip is, and the glow it leaves behind. */
 	const trace = (a: number[], b: number[], w: { start: number; dur: number }) => {
@@ -223,22 +218,8 @@
 	<!-- An opaque disc with a soft rim: planets in the background pass behind the chart, not over it. -->
 	<circle cx="500" cy="500" r="550" fill="url(#{backdropId})" />
 	<circle cx="500" cy="500" r="470" fill="url(#{glowId})" />
-	<!-- Decorative orbits belong only to the empty preview, never to a birth chart. -->
-	{#if !chart}
-		<g aria-hidden="true" fill="var(--metal)" transform={rot(ringI)}>
-			<g fill="none" stroke="var(--metal)" stroke-width="1.5">
-				<circle cx="500" cy="500" r="334" opacity=".26" stroke-dasharray="2 7" />
-				<circle cx="500" cy="500" r="297" opacity=".22" />
-				<circle cx="500" cy="500" r="449" stroke-width="60" opacity=".055" />
-			</g>
-			{#each [12, 63, 147, 206, 279, 323] as angle, index}
-				<g transform={rot(angle)}>
-					<path transform="translate(500 166)" d="M0-17Q2-2 12 0Q2 2 0 17Q-2 2-12 0Q-2-2 0-17" />
-					<circle cx="500" cy="203" r={index % 2 ? 5 : 8} transform={rot(24)} />
-					<circle cx="500" cy="132" r="2.5" transform={rot(-11)} />
-				</g>
-			{/each}
-		</g>
+	{#if !chart || T < 5200}
+		<WheelCenter {design} angle={ringI} t={T} {houses} {destinations} />
 	{/if}
 	<g transform={rot(ringO)} fill="none" stroke="var(--metal)">
 		<circle cx="500" cy="500" r="493" stroke-width="1" />
@@ -261,17 +242,10 @@
 		{/each}
 	</g>
 
-	<g transform={rot(ringI)} fill="none" stroke="var(--metal)">
+	<g fill="none" stroke="var(--metal)">
 		<circle cx="500" cy="500" r="246" stroke-width="1.2" />
 		<circle cx="500" cy="500" r="206" stroke-width="1" />
 	</g>
-	{#if !chart}
-		<WheelCenter {design} angle={ringI} />
-	{:else}
-		<g transform={rot(-3 * ringI)} stroke="var(--metal)" stroke-width=".6" opacity={roseOpacity}>
-			{#each rose as [a, b]}<line x1={f(a[0])} y1={f(a[1])} x2={f(b[0])} y2={f(b[1])} />{/each}
-		</g>
-	{/if}
 
 	{#if chart}
 		<g fill="var(--dim)" font-family="IBM Plex Mono, monospace" font-size="15" text-anchor="middle" dominant-baseline="central" opacity={houseNumOpacity}>
@@ -335,7 +309,7 @@
 		</g>
 		<g>
 			{#each labels as L (L.p.id)}
-				{@const fr = pointFrame(L.index)}
+				{@const fr = pointFrame(T, L.index)}
 				<!-- svelte-ignore a11y_no_static_element_interactions -->
 				<g class="body" class:lit={lit === L.p.id} opacity={fr.opacity.toFixed(2)} transform={rot(fr.spin)} onmouseenter={() => enter(L.p.id)} onmouseleave={() => leave(L.p.id)}>
 						<!-- An invisible band over the whole label column, so the hover holds between its parts. -->
@@ -355,13 +329,13 @@
 		</g>
 	{/if}
 
-	<!-- Sign glyphs sit above every line; a thin halo in the background colour makes lines pass under them. -->
+	<!-- Keep the hover target transparent on the tinted preview ring. Only cast charts need to mask crossing lines. -->
 	<g transform={rot(ringZ)}>
 		{#each signs as s}
 			<g class="flare">
-			<circle cx={f(s.c[0])} cy={f(s.c[1])} r="19" fill="var(--bg)" />
+			<circle cx={f(s.c[0])} cy={f(s.c[1])} r="19" fill="var(--bg)" opacity={phase(T, 0, 1300)} />
 			<g class="pulse">
-				<text class="sym" x={f(s.c[0])} y={f(s.c[1])} transform={upright(ringZ, s.c)} font-size="40" text-anchor="middle" dominant-baseline="central" fill="var(--{s.el})" paint-order="stroke" stroke="var(--bg)" stroke-width="7" stroke-linejoin="round">{s.glyph}</text>
+				<text class="sym" x={f(s.c[0])} y={f(s.c[1])} transform={upright(ringZ, s.c)} font-size="40" text-anchor="middle" dominant-baseline="central" fill="var(--{s.el})" paint-order="stroke" stroke="var(--bg)" stroke-opacity={phase(T, 0, 1300)} stroke-width="7" stroke-linejoin="round">{s.glyph}</text>
 			</g>
 			</g>
 		{/each}
