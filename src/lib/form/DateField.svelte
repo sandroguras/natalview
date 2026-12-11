@@ -81,13 +81,14 @@
 </script>
 
 <div class="field">
-	<label for={`date${idSuffix}`}>{msg.form.date} <span class="fmt">{msg.form.dateFormatHint}</span></label>
+	<label for={`date${idSuffix}`}>{msg.form.date}</label>
 	<div class="box">
 		<input
 			id={`date${idSuffix}`}
 			inputmode="numeric"
 			autocomplete="off"
 			placeholder={msg.form.datePlaceholder}
+			title={msg.form.dateFormatHint}
 			maxlength="10"
 			value={text}
 			oninput={input}
@@ -106,26 +107,26 @@
 
 <style>
 	.field { min-width: 0; }
-	label { display: block; font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.11em; text-transform: uppercase; color: var(--dim); margin: 0 0 0.375rem; }
-	.fmt { margin-left: 0.25rem; font-weight: 400; letter-spacing: 0.04em; color: var(--faint); }
-	input { width: 100%; background: transparent; border: 0; border-bottom: 1px solid var(--line); color: var(--ink); font: 500 0.9375rem var(--mono); padding: 0.4375rem 0; outline: 0; border-radius: 0; }
+	label { display: block; font-size: 0.8125rem; font-weight: 600; color: var(--ink); margin: 0 0 0.375rem; }
+	input { width: 100%; background: var(--panel); border: 1px solid var(--line); color: var(--ink); font: 500 0.9375rem var(--mono); padding: 0.625rem 0.75rem; outline: 0; border-radius: 0.625rem; }
 	input::placeholder { color: var(--faint); }
 	/* Same fixed height as the time field next to it, whose native controls make it taller. */
-	input { box-sizing: border-box; height: 2.375rem; padding-right: 2rem; }
-	input:focus { border-color: var(--metal); }
+	input { box-sizing: border-box; height: 2.875rem; padding-right: 2.25rem; }
+	input:focus { border-color: var(--metal); box-shadow: 0 0 0 3px color-mix(in srgb, var(--metal) 16%, transparent); }
 	.box { position: relative; }
 	/* Sits where the clock icon sits in the time field next to it. */
-	.cal { position: absolute; right: 0; top: 50%; transform: translateY(-50%); display: grid; place-items: center; width: 1.75rem; height: 1.75rem; padding: 0; background: none; border: 0; border-radius: 0.25rem; color: var(--ink); cursor: pointer; }
+	.cal { position: absolute; right: 0.25rem; top: 50%; transform: translateY(-50%); display: grid; place-items: center; width: 1.75rem; height: 1.75rem; padding: 0; background: none; border: 0; border-radius: 0.25rem; color: var(--ink); cursor: pointer; }
 	.cal:hover, .box:has(.native:hover) .cal { color: var(--metal); transform: translateY(-50%); }
 	.cal svg { width: 1.125rem; height: 1.125rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 	/* The real date input: invisible, exactly over the button so it receives the tap, never focused by Tab. */
-	.native { position: absolute; right: 0; top: 50%; transform: translateY(-50%); width: 1.75rem; height: 1.75rem; min-height: 0; padding: 0; border: 0; opacity: 0; -webkit-appearance: none; appearance: none; cursor: pointer; }
+	.native { position: absolute; right: 0.25rem; top: 50%; transform: translateY(-50%); width: 1.75rem; height: 1.75rem; min-height: 0; padding: 0; border: 0; opacity: 0; -webkit-appearance: none; appearance: none; cursor: pointer; }
 	.echo { margin: 0.3125rem 0 0; min-height: 1.1em; font-size: 0.75rem; color: var(--dim); }
 	.echo.err { color: var(--hard); }
 	/* Touch: same height as the time field, 16px text, and a 44px calendar button. */
 	@media (pointer: coarse) {
-		input { font-size: 1rem; height: 2.75rem; padding-right: 2.75rem; }
-		.cal { width: 2.75rem; height: 2.75rem; right: -0.5rem; }
-		.native { right: -0.5rem; width: 2.75rem; height: 2.75rem; }
+		input { font: 500 1rem var(--sans); padding-inline: 0.5rem 2.375rem; }
+		.cal { width: 2.75rem; height: 2.75rem; right: 0; }
+		.native { right: 0; width: 2.75rem; height: 2.75rem; }
 	}
+	@container (max-width: 18.5rem) { input:not(.native) { padding-inline: 0.375rem 1.875rem; font-family: var(--sans); letter-spacing: -0.05em; } .cal, .native { right: -0.25rem; } }
 </style>

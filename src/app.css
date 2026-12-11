@@ -26,8 +26,8 @@
 
 :root[data-theme="dark"]{
   --laser:#ffe7b0;--laser-core:#ffffff;
-  --bg:#0c0a12;--bg2:#15111d;--panel:#191422;--line:#3a3145;--ink:#efe6d4;--dim:#a2967f;--faint:#6d6456;
-  --metal:#cda85f;--metal2:#8d7238;--glow:rgba(205,168,95,.13);
+  --bg:#0c101d;--bg2:#202639;--panel:#151b2c;--line:#394155;--ink:#faf6f0;--dim:#b8bdce;--faint:#929bb3;
+  --metal:#f1c484;--metal2:#ad895d;--glow:rgba(205,168,95,.13);
   --fire:#e5714c;--earth:#9db368;--air:#e4cf8a;--water:#67b7c2;
   --soft:#6fb4c4;--hard:#e5714c;--btn-ink:#17110a;
   /* The two people of a pair (switch, Big Three heads, cross table): --ink on either is above 9:1. */
@@ -36,10 +36,10 @@
 }
 :root[data-theme="light"]{
   --laser:#d4471c;--laser-core:#fff6e6;
-  --bg:#efe6d3;--bg2:#e7dcc5;--panel:#f6eedd;--line:#c9b99a;--ink:#221a12;--dim:#6b5d49;--faint:#9a8b72;
-  --metal:#7c2d1a;--metal2:#a78a5e;--glow:rgba(124,45,26,.05);
+  --bg:#f8f6f2;--bg2:#f1ede8;--panel:#fff;--line:#dcd6d0;--ink:#25212b;--dim:#615d66;--faint:#746e77;
+  --metal:#a04227;--metal2:#ac7357;--glow:rgba(124,45,26,.05);
   --fire:#b5381d;--earth:#56702a;--air:#a07a12;--water:#1d6a78;
-  --soft:#1d6a78;--hard:#b5381d;--btn-ink:#f6eedd;
+  --soft:#1d6a78;--hard:#b5381d;--btn-ink:#fff;
   --chip-a:#e8c6a6;--chip-b:#bcd8de;
   --sky:none;
 }
@@ -83,3 +83,15 @@ html.fade-in body{animation:page-in .45s ease both}
 	@view-transition{navigation:none}
 	html.fade-out body{transition:none}html.fade-in body{animation:none}
 }
+
+/* Chart entry typography shared by Natal, Match, Vedic and Map. */
+.chart-panel { container-type: inline-size; }
+.chart-panel h1 {
+  font: 600 clamp(1.875rem, 9cqi, 3rem)/1.08 var(--sans);
+  letter-spacing: -0.045em;
+  margin: 0 0 0.75rem;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.chart-panel h1 i { color: var(--metal); font: italic 400 1.15em/0.92 var(--serif); letter-spacing: -0.025em; }
+.chart-panel .lede { color: var(--dim); margin: 0 0 1.25rem; line-break: strict; text-wrap: pretty; }

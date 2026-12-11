@@ -241,7 +241,9 @@
 	</details>
 	{/if}
 
-	<button class="cast" type="submit" disabled={resolved?.status !== 'ok'} aria-describedby={blocker ? `cast-blocker${sx}` : undefined}>{submitLabel ?? (second ? msg.pair.show : msg.form.cast)}</button>
+	<button class="cast" type="submit" disabled={resolved?.status !== 'ok'} aria-describedby={blocker ? `cast-blocker${sx}` : undefined}>{submitLabel ?? (second ? msg.pair.show : msg.form.cast)}
+		<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6" /></svg>
+	</button>
 	{#if blocker}<p class="fine blocker" id="cast-blocker{sx}">{blocker}</p>{/if}
 	{#if second}
 		{#if second.oncancel}<button type="button" class="link cancel" onclick={second.oncancel}>{msg.pair.cancel}</button>{/if}
@@ -251,27 +253,28 @@
 </form>
 
 <style>
-	label { display: block; font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.11em; text-transform: uppercase; color: var(--dim); margin: 0 0 0.375rem; }
+	label { display: block; font-size: 0.8125rem; font-weight: 600; color: var(--ink); margin: 0 0 0.375rem; }
 	.field { margin-bottom: 0.875rem; }
-	.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
-	input, select { width: 100%; background: transparent; border: 0; border-bottom: 1px solid var(--line); color: var(--ink); font: 500 0.9375rem var(--mono); padding: 0.4375rem 0; outline: 0; border-radius: 0; color-scheme: light dark; }
+	.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+	input, select { width: 100%; background: var(--panel); border: 1px solid var(--line); color: var(--ink); font: 500 0.9375rem var(--mono); padding: 0.625rem 0.75rem; outline: 0; border-radius: 0.625rem; color-scheme: light dark; }
 	select { background-color: var(--bg); font-family: var(--sans); }
-	input:focus, select:focus { border-color: var(--metal); }
+	input:focus, select:focus { border-color: var(--metal); box-shadow: 0 0 0 3px color-mix(in srgb, var(--metal) 16%, transparent); }
 	input:disabled { opacity: 0.4; }
 	/* The native time field is taller than a text field (clock icon); pin it to the date field's height. */
-	.time-input { box-sizing: border-box; height: 2.375rem; padding-right: 2rem; cursor: text; }
+	.time-input { box-sizing: border-box; height: 2.875rem; padding-right: 2.25rem; cursor: text; }
 	/* Our own clock instead of the browser's (Chrome only draws one): same size and place as the date's calendar. */
 	.time-input::-webkit-calendar-picker-indicator { display: none; }
 	.time-box { position: relative; }
-	.clock { position: absolute; right: 0.3125rem; top: 50%; transform: translateY(-50%); width: 1.125rem; height: 1.125rem; fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+	.clock { position: absolute; right: 0.625rem; top: 50%; transform: translateY(-50%); width: 1.125rem; height: 1.125rem; fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
 	.time-input:disabled + .clock { opacity: 0.4; }
 	.check { display: flex; align-items: center; gap: 0.5rem; text-transform: none; letter-spacing: 0; font: 400 0.8125rem var(--sans); color: var(--dim); margin: 0; }
 	.when { align-items: start; }
 	.when .field { margin-bottom: 0.25rem; }
 	/* Air between the date (and its spelled-out echo) and the checkbox, and below it before the place. */
-	.unknown { margin: 0.875rem 0 1.375rem; }
+	.unknown { margin: 0.125rem 0 1rem; cursor: pointer; }
 	/* No browser margin: the box lines up with the fields' left edge. */
-	.check input { width: auto; margin: 0; }
+	.check input:focus-visible { outline: 2px solid var(--metal); outline-offset: 2px; }
+	.check input { width: 1rem; height: 1rem; padding: 0; margin: 0; accent-color: var(--metal); cursor: pointer; }
 	.offset { display: flex; flex-wrap: wrap; align-items: center; gap: 0.375rem; font-size: 0.8125rem; color: var(--dim); margin: -0.25rem 0 0.5rem; }
 	.offset .mono { color: var(--ink); }
 	.offset-edit { width: 100%; }
@@ -288,20 +291,20 @@
 	.link:hover { transform: none; }
 	/* Just more fields of the form: no line, no visible title (the legend stays for screen readers). */
 	/* One quiet row like the fields above (label left, hairline under it); opens into the three selects. */
-	.settings { min-width: 0; margin: 0.75rem 0 1.25rem; }
+	.settings { min-width: 0; margin: 0.5rem 0 0.75rem; }
 	.settings summary { display: flex; align-items: center; gap: 0.75rem; min-height: 2.5rem; list-style: none; cursor: pointer; border-bottom: 1px solid var(--line); }
 	.settings summary::-webkit-details-marker { display: none; }
 	.settings summary:focus-visible { outline: 2px solid var(--metal); outline-offset: 2px; }
-	.s-title { flex: none; font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.11em; text-transform: uppercase; color: var(--dim); }
+	.s-title { flex: none; font-size: 0.8125rem; font-weight: 600; color: var(--ink); }
 	/* width 0 + flex-grow: the summary takes what is left and never widens the card (one-line text otherwise sets
 	   the card's minimum width, and on phones the page scrolled sideways). */
-	.s-now { flex: 1 1 0; width: 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: right; font-size: 0.8125rem; color: var(--faint); }
+	.s-now { flex: 1 1 0; width: 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: right; font-size: 0.8125rem; color: var(--dim); }
 	.s-chev { flex: none; width: 1rem; height: 1rem; fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.2s; }
 	.settings[open] .s-chev { transform: rotate(180deg); }
 	.s-body { padding-top: 1rem; }
-	.cast { width: 100%; margin-top: 0.25rem; padding: 0.9375rem; background: var(--metal); border: 1px solid var(--metal); color: var(--btn-ink); letter-spacing: 0.03em; }
-	.cast:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
-	.fine { font-size: 0.75rem; color: var(--faint); margin: 0.75rem 0 0; }
+	.cast { display: flex; align-items: center; justify-content: center; gap: 0.75rem; width: 100%; margin-top: 0.25rem; padding: 0.9375rem; background: var(--metal); border: 1px solid var(--metal); color: var(--btn-ink); border-radius: 0.75rem; font: 600 1rem var(--sans); }
+	.cast:disabled { opacity: 0.7; cursor: not-allowed; transform: none; }
+	.fine { text-align: center; font-size: 0.75rem; color: var(--dim); margin: 0.5rem 0 0; }
 	.blocker { color: var(--metal); }
 	.chip { margin: 0 0 1.125rem; }
 	.second-title { font: 600 1.125rem var(--sans); color: var(--ink); margin: 0 0 0.5rem; }
@@ -311,23 +314,20 @@
 	/* Touch: 44px targets and 16px text in fields (iOS zooms into smaller ones). */
 	@media (pointer: coarse) {
 		input, select { font-size: 1rem; min-height: 2.75rem; }
-		.time-input { height: 2.75rem; padding-right: 2.75rem; }
+		.time-input { padding-inline: 0.5rem 2rem; font-family: var(--sans); }
 		.offset-row input, .save { height: 2.75rem; }
 		.save { padding: 0 1.25rem; font-size: 0.875rem; }
 		.check { min-height: 2.75rem; font-size: 0.875rem; gap: 0.625rem; }
 		.settings summary { min-height: 2.75rem; }
 		.check input { width: 1.25rem; height: 1.25rem; min-height: 0; margin: 0; }
-		.unknown { margin: 0.5rem 0 1rem; }
+		.unknown { margin: 0 0 0.5rem; }
 		.link { display: inline-flex; align-items: center; min-height: 2.75rem; }
 		.cancel { display: flex; justify-content: center; }
 	}
 	/* iOS Safari draws the time field as a centred button that ignores the height above, so its line sat
 	   lower than the date's. A plain field instead: text on the left, centred in the same height. */
 	@supports (-webkit-touch-callout: none) {
-		.time-input { -webkit-appearance: none; appearance: none; display: block; text-align: left; padding: 0; line-height: calc(2.375rem - 1px); }
+		.time-input { -webkit-appearance: none; appearance: none; display: block; text-align: left; padding-block: 0; line-height: calc(2.875rem - 2px); }
 		.time-input::-webkit-date-and-time-value { text-align: left; margin: 0; }
-		@media (pointer: coarse) {
-			.time-input { line-height: calc(2.75rem - 1px); }
-		}
 	}
 </style>

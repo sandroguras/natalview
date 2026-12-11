@@ -805,7 +805,7 @@
 		{#if shown}<CastStrip chart={shown} t={wheelT} />{/if}
 		{#if skyHere && sky}<SkyBar {sky} onturnon={playSkyBuild} />{/if}
 	</div>
-	<div class="panel" bind:this={panelEl} style:align-self={pins && 'start'} style:margin-top={pins && `${pins.panel}px`}>
+	<div class="panel chart-panel" bind:this={panelEl} style:align-self={pins && 'start'} style:margin-top={pins && `${pins.panel}px`}>
 		{#if engineError}<p class="err">{engineError}</p>{/if}
 		{#if linkNote}<p class="link-note">{linkNote}</p>{/if}
 		{#if showResult && chart && meta && share}
@@ -912,7 +912,7 @@
 
 <style>
 	/* The first screen fills the window: wheel and panel centred, the footer (or the table) below. */
-	.hero { flex: 1 0 auto; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(20rem, 1fr); gap: clamp(1.75rem, 3vw, 3.5rem); align-items: center; width: 100%; max-width: 100rem; min-height: calc(100svh - 4rem); margin: 0 auto; padding: 0.5rem 1.75rem 1.125rem; }
+	.hero { flex: 1 0 auto; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(24rem, 1fr); gap: clamp(1.75rem, 3vw, 3.5rem); align-items: center; width: 100%; max-width: 100rem; min-height: calc(100svh - 4.625rem); margin: 0 auto; padding: 0.5rem 1.75rem 1.125rem; }
 	.stage { position: relative; display: flex; flex-direction: column; align-items: center; }
 	.stage :global(svg) { position: relative; max-width: min(80svh, 56.25rem); }
 	.wheel-box { position: relative; display: grid; width: 100%; max-width: min(80svh, 56.25rem); }
@@ -925,9 +925,6 @@
 	.stage.sky-on :global(.bar) { margin-top: calc(0.75rem + 0.006 * (min(80svh, 56.25rem) - min(calc(100svh - 21rem), 56.25rem))); }
 	/* Both wheels share one cell while they cross-fade, so the page does not jump. */
 	.wheel-layer { grid-area: 1 / 1; min-width: 0; }
-	h1 { font: 400 clamp(2.375rem, 4.6vw, 3.625rem)/1.02 var(--serif); margin: 0 0 0.875rem; letter-spacing: -0.01em; }
-	h1 i { color: var(--metal); }
-	.lede { color: var(--dim); margin: 0 0 1.375rem; max-width: 36ch; }
 	.err { color: var(--hard); font-size: 0.8125rem; }
 	/* My people on the home form. */
 	.or { display: flex; align-items: center; gap: 0.625rem; margin: 0 0 1.125rem; color: var(--faint); font-size: 0.75rem; }
@@ -937,10 +934,10 @@
 	.panel, .data {
 		position: relative;
 		/* No backdrop-filter: in Chrome it let the fixed sky canvas show through the plate. */
-		background: linear-gradient(160deg, color-mix(in srgb, var(--bg) 96%, transparent), color-mix(in srgb, var(--bg2) 94%, transparent));
+		background: var(--panel);
 		border: 1px solid color-mix(in srgb, var(--line) 55%, transparent);
 		border-radius: 1.125rem;
-		box-shadow: 0 1.875rem 5.625rem -1.875rem color-mix(in srgb, var(--bg) 95%, transparent);
+		box-shadow: 0 1.25rem 4rem -1rem #24183214;
 	}
 	.panel { padding: 1.875rem 1.875rem 1.625rem; }
 	/* A link to the Compatibility tab: blank card (not the Natal chart tab) until the app has switched tabs. */

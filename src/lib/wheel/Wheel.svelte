@@ -222,6 +222,31 @@
 	<!-- An opaque disc with a soft rim: planets in the background pass behind the chart, not over it. -->
 	<circle cx="500" cy="500" r="550" fill="url(#{backdropId})" />
 	<circle cx="500" cy="500" r="470" fill="url(#{glowId})" />
+	<!-- Decorative orbits belong only to the empty preview, never to a birth chart. -->
+	{#if !chart}
+		<g aria-hidden="true" fill="var(--metal)" transform={rot(ringI)}>
+			<g fill="none" stroke="var(--metal)" stroke-width="1.5">
+				<circle cx="500" cy="500" r="334" opacity=".26" stroke-dasharray="2 7" />
+				<circle cx="500" cy="500" r="297" opacity=".22" />
+				<circle cx="500" cy="500" r="449" stroke-width="60" opacity=".055" />
+			</g>
+			{#each [12, 63, 147, 206, 279, 323] as angle, index}
+				<g transform={rot(angle)}>
+					<path transform="translate(500 166)" d="M0-17Q2-2 12 0Q2 2 0 17Q-2 2-12 0Q-2-2 0-17" />
+					<circle cx="500" cy="203" r={index % 2 ? 5 : 8} transform={rot(24)} />
+					<circle cx="500" cy="132" r="2.5" transform={rot(-11)} />
+				</g>
+			{/each}
+			<g transform="translate(500 500)">
+				<circle r="82" fill="var(--bg)" />
+				{#each Array(48) as _, k}
+					<path d={k % 2 ? 'M0-64V-75' : 'M0-60V-91'} transform="rotate({k * 7.5})" stroke="var(--metal)" stroke-width="2" />
+				{/each}
+				<path d="M-8-49A50 50 0 1 0 49 8A43 43 0 0 1-8-49" />
+				<path d="M24-43Q26-23 42-21Q26-19 24 1Q22-19 6-21Q22-23 24-43" />
+			</g>
+		</g>
+	{/if}
 	<g transform={rot(ringO)} fill="none" stroke="var(--metal)">
 		<circle cx="500" cy="500" r="493" stroke-width="1" />
 		<circle cx="500" cy="500" r="486" stroke-width=".5" opacity=".6" />
