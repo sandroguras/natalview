@@ -14,7 +14,7 @@
 		ASPECT_LINE_OPACITY, TIMELINE, afterglow, aspectWindow, easeInOutSine, easeOutQuint, progress
 	} from './timeline';
 
-	let { chart, t, onskip, sky = null, design = 'compass' }: { design?: Design; chart: Chart | null; t: number; onskip?: () => void; sky?: WheelSky | null } = $props();
+	let { chart, t, onskip, sky = null, design = 'rosette' }: { design?: Design; chart: Chart | null; t: number; onskip?: () => void; sky?: WheelSky | null } = $props();
 	// Ids inside this <svg> carry the instance's id: a pair page has up to three wheels at once, and the pair picture
 	// inlines two of them into one SVG, so plain ids would collide.
 	const uid = $props.id();
