@@ -33,6 +33,10 @@
 	import Footer from '$lib/ui/Footer.svelte';
 	import LearnSection from '$lib/ui/LearnSection.svelte';
 	import { page } from '$app/state';
+	import { dev } from '$app/environment';
+	import { designs } from '$lib/wheel/WheelCenter.svelte';
+
+	const design = $derived(dev ? designs.find(key => key === page.url.searchParams.get('wheel')) : undefined);
 	import { headFor, sitePageOf } from '$lib/i18n/head';
 	import SiteHeader from '$lib/ui/SiteHeader.svelte';
 	import { totalDuration } from '$lib/wheel/timeline';
@@ -797,7 +801,7 @@
 			     A single chart keeps one layer (key 'a'), so casting is unchanged. -->
 			{#key paired ? show : 'a'}
 				<div class="wheel-layer" in:fade={swap} out:fade={swap}>
-					<Wheel chart={shown} t={wheelT} onskip={finish} sky={wheelSky} />
+					<Wheel {design} chart={shown} t={wheelT} onskip={finish} sky={wheelSky} />
 				</div>
 			{/key}
 			<WheelSparks quiet={!!chart && t !== Infinity} view={wheelSky ? SKY_VIEW : PLAIN_VIEW} />

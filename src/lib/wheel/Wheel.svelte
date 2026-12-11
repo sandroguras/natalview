@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { i18n } from '$lib/i18n/locale.svelte';
+	import WheelCenter, { type Design } from './WheelCenter.svelte';
 	import { onMount } from 'svelte';
 	import { glyphSpots, wheelLines } from './aspectLines';
 	import { ASPECT_GLYPHS, BODY_GLYPHS, SIGN_GLYPHS, elementOf } from '$lib/astro/glyphs';
@@ -12,7 +13,7 @@
 		ASPECT_LINE_OPACITY, TIMELINE, afterglow, aspectWindow, easeInOutSine, easeOutQuint, pointWindow, progress
 	} from './timeline';
 
-	let { chart, t, onskip, sky = null }: { chart: Chart | null; t: number; onskip?: () => void; sky?: WheelSky | null } = $props();
+	let { chart, t, onskip, sky = null, design = 'compass' }: { design?: Design; chart: Chart | null; t: number; onskip?: () => void; sky?: WheelSky | null } = $props();
 	// Ids inside this <svg> carry the instance's id: a pair page has up to three wheels at once, and the pair picture
 	// inlines two of them into one SVG, so plain ids would collide.
 	const uid = $props.id();
@@ -237,14 +238,6 @@
 					<circle cx="500" cy="132" r="2.5" transform={rot(-11)} />
 				</g>
 			{/each}
-			<g transform="translate(500 500)">
-				<circle r="82" fill="var(--bg)" />
-				{#each Array(48) as _, k}
-					<path d={k % 2 ? 'M0-64V-75' : 'M0-60V-91'} transform="rotate({k * 7.5})" stroke="var(--metal)" stroke-width="2" />
-				{/each}
-				<path d="M-8-49A50 50 0 1 0 49 8A43 43 0 0 1-8-49" />
-				<path d="M24-43Q26-23 42-21Q26-19 24 1Q22-19 6-21Q22-23 24-43" />
-			</g>
 		</g>
 	{/if}
 	<g transform={rot(ringO)} fill="none" stroke="var(--metal)">
@@ -272,9 +265,13 @@
 		<circle cx="500" cy="500" r="246" stroke-width="1.2" />
 		<circle cx="500" cy="500" r="206" stroke-width="1" />
 	</g>
-	<g transform={rot(-3 * ringI)} stroke="var(--metal)" stroke-width=".6" opacity={roseOpacity}>
-		{#each rose as [a, b]}<line x1={f(a[0])} y1={f(a[1])} x2={f(b[0])} y2={f(b[1])} />{/each}
-	</g>
+	{#if !chart}
+		<WheelCenter {design} angle={ringI} />
+	{:else}
+		<g transform={rot(-3 * ringI)} stroke="var(--metal)" stroke-width=".6" opacity={roseOpacity}>
+			{#each rose as [a, b]}<line x1={f(a[0])} y1={f(a[1])} x2={f(b[0])} y2={f(b[1])} />{/each}
+		</g>
+	{/if}
 
 	{#if chart}
 		<g fill="var(--dim)" font-family="IBM Plex Mono, monospace" font-size="15" text-anchor="middle" dominant-baseline="central" opacity={houseNumOpacity}>
