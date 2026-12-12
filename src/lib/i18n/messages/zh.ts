@@ -11,8 +11,9 @@ export const sameAsEnglish: string[] = [
 
 const zh: Messages = {
 	head: {
-		title: 'NatalView：免费精准的本命星盘，专为 AI 打造',
-		description: '免费、无需注册，精准排出你的本命星盘。在这里免费获取解读，也可以下载给你自己的 AI。'
+		title: '免费本命星盘查询：在线排盘与解读 | NatalView',
+		description:
+			'免费在线查询本命星盘，无需注册：输入出生日期、时间和地点，查看精准星盘和解读，也可以下载给你常用的 AI。'
 	},
 	notFound: {
 		title: '找不到页面',
@@ -27,13 +28,14 @@ const zh: Messages = {
 		titleBefore: '你出生',
 		titleAccent: '那一刻',
 		titleAfter: '的天空。',
-		lede: '生成你的本命盘，免费查看解读，也可以下载星盘，交给你常用的 AI 解读。',
+		lede: '免费在线查询本命星盘，附通俗易懂的解读。也可以下载星盘，交给你常用的 AI 解读。',
 		pairTitleBefore: '两片星空，',
 		pairTitleAccent: '交相辉映。',
-		pairLede: '和你在乎的人一起看合盘，了解彼此的联系。'
+		pairLede: '免费在线合盘：把你的本命星盘和你在乎的人的星盘放在一起比较。'
 	},
 	home: {
 		tabsLabel: '本命星盘、合盘、吠陀星盘或占星地图',
+		otherTools: '其他工具',
 		single: '本命盘',
 		pair: '合盘',
 		vedic: '印度占星',
@@ -362,9 +364,8 @@ const zh: Messages = {
 	pair: {
 		/** Title and description of the page opened on Compatibility (/compatibility/), for search and link previews. */
 		head: {
-			title: '按出生日期测合盘：免费双人星盘配对 | NatalView',
-			description:
-				'免费、无需注册，对比两张本命星盘：两张星盘并排显示，你们之间的相位，以及直接写在页面上的解读。'
+			title: '免费合盘查询：双人星盘配对 | NatalView',
+			description: '免费在线合盘，无需注册：两张本命星盘并排显示，你们之间的相位，以及直接写在页面上的配对解读。'
 		},
 		add: '合盘：添加第二个人',
 		firstPerson: '第一个人',
@@ -469,12 +470,13 @@ const zh: Messages = {
 	/** The Vedic (Jyotish) chart page at /vedic. */
 	vedic: {
 		head: {
-			title: '印度占星（吠陀占星）：免费本命盘，含月宿与大运 | NatalView',
-			description: '免费、无需注册，排出你的吠陀本命盘：方形星盘、月宿、你当前的大运，以及直接写在页面上的解读。'
+			title: '免费吠陀星盘查询：印度占星在线排盘 | NatalView',
+			description:
+				'免费在线查询吠陀星盘（印度占星），无需注册：方形星盘、月宿、你当前的大运，以及通俗易懂的解读。'
 		},
 		titleBefore: '你的星盘，',
 		titleAccent: '以吠陀方式解读。',
-		lede: '印度占星，又称吠陀占星：恒星黄道、方形星盘、月宿，以及你人生的各个大运。',
+		lede: '免费在线查询吠陀星盘（印度占星）：恒星黄道、方形星盘、月宿，以及你人生的各个大运。',
 		style: { label: '星盘样式', north: '北印度式', south: '南印度式' },
 		d1: '本命盘',
 		d9: '九分盘（D9）',
@@ -647,13 +649,13 @@ const zh: Messages = {
 	/** The astrocartography page: the birth chart's planets as lines on a world map. */
 	astro: {
 		head: {
-			title: '占星地图：免费查看你的行星在世界哪里最强 | NatalView',
+			title: '免费占星地图：在线查看你的行星线 | NatalView',
 			description:
-				'免费、无需注册，生成你的占星地图：你本命星盘里的每颗行星在哪里升起、落下或高悬头顶，以及哪些线经过任意一座城市附近。'
+				'免费在线生成占星地图，无需注册：世界地图上你的行星线、最适合你的城市，以及任意一座城市附近的线。'
 		},
 		titleBefore: '你的行星，',
 		titleAccent: '落在世界地图上。',
-		lede: '找到在占星上最适合你的城市：爱情、事业、家庭等各个方面，都是靠近你出生那一分钟行星线的地方。',
+		lede: '免费在线占星地图：在你的行星线附近，找到爱情、事业、家庭等各方面最适合你的城市。',
 		timeNote: '地图需要你的出生时间：时间每误差 4 分钟，线就会移动约 100 公里。',
 		needTime:
 			'地图需要出生时间。地球每四分钟自转一度，所以没有出生时间，这些线可能落在任何地方。请添加时间，哪怕只是大概的，或者先看看不含出生时间的星盘。',

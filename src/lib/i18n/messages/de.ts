@@ -49,9 +49,9 @@ const inSign = (sign: string) => IN_SIGN[sign] ?? `in ${sign}`;
 
 const de: Messages = {
 	head: {
-		title: 'NatalView: dein genaues Geburtshoroskop, kostenlos und für KI gemacht',
+		title: 'Geburtshoroskop kostenlos berechnen, mit Deutung | NatalView',
 		description:
-			'Dein genaues Geburtshoroskop, kostenlos und ohne Anmeldung. Hol dir hier eine kostenlose Deutung oder lade es für deine eigene KI herunter.'
+			'Geburtshoroskop (Radix) kostenlos berechnen, ohne Anmeldung: Geburtsdatum, Uhrzeit und Ort eingeben und dein genaues Horoskop mit Deutung ansehen.'
 	},
 	notFound: {
 		title: 'Seite nicht gefunden',
@@ -66,13 +66,15 @@ const de: Messages = {
 		titleBefore: 'Der Himmel',
 		titleAccent: 'in dem Moment,',
 		titleAfter: 'als du zur Welt kamst.',
-		lede: 'Lass dir dein Geburtshoroskop hier kostenlos deuten oder lade es für deine eigene KI herunter.',
+		lede: 'Geburtshoroskop kostenlos berechnen, mit einer Deutung in einfachen Worten. Du kannst es auch für deine eigene KI herunterladen.',
 		pairTitleBefore: 'Zwei Himmel,',
 		pairTitleAccent: 'Seite an Seite.',
-		pairLede: 'Vergleiche dein Horoskop mit dem eines Menschen, der dir wichtig ist.'
+		pairLede:
+			'Partnerhoroskop kostenlos berechnen: Vergleiche dein Horoskop mit dem eines Menschen, der dir wichtig ist.'
 	},
 	home: {
 		tabsLabel: 'Geburtshoroskop, Kompatibilität, vedisches Horoskop oder Astrokartografie',
+		otherTools: 'Weitere Tools',
 		single: 'Horoskop',
 		pair: 'Paar',
 		vedic: 'Vedisch',
@@ -416,9 +418,9 @@ const de: Messages = {
 	pair: {
 		/** Title and description of the page opened on Compatibility (/compatibility/), for search and link previews. */
 		head: {
-			title: 'Partnerhoroskop nach Geburtsdatum: kostenloser Synastrie-Vergleich für zwei | NatalView',
+			title: 'Partnerhoroskop kostenlos berechnen: Synastrie | NatalView',
 			description:
-				'Vergleiche zwei Geburtshoroskope kostenlos und ohne Anmeldung: beide Horoskope nebeneinander, die Aspekte zwischen euch und eine Deutung direkt auf der Seite.'
+				'Partnerhoroskop (Synastrie) kostenlos berechnen, ohne Anmeldung: zwei Horoskope nebeneinander, die Aspekte zwischen euch und wie gut ihr zusammenpasst.'
 		},
 		add: 'Kompatibilität: zweite Person hinzufügen',
 		firstPerson: 'Erste Person',
@@ -526,13 +528,13 @@ const de: Messages = {
 	/** The Vedic (Jyotish) chart page at /vedic. */
 	vedic: {
 		head: {
-			title: 'Vedische Astrologie (Jyotish): kostenloses Geburtshoroskop mit Nakshatras und Dashas | NatalView',
+			title: 'Vedisches Horoskop (Jyotish) kostenlos berechnen | NatalView',
 			description:
-				'Dein vedisches Geburtshoroskop, kostenlos und ohne Anmeldung: das quadratische Horoskop, Nakshatras, deine aktuelle Periode und eine Deutung direkt auf der Seite.'
+				'Vedisches Geburtshoroskop (Jyotish) kostenlos berechnen, ohne Anmeldung: das quadratische Horoskop, Nakshatras, deine aktuelle Periode (Dasha) und eine Deutung.'
 		},
 		titleBefore: 'Dein Horoskop,',
 		titleAccent: 'auf vedische Art.',
-		lede: 'Jyotish, auch vedische Astrologie genannt: der siderische Tierkreis, das quadratische Horoskop, die Nakshatras und die Perioden deines Lebens.',
+		lede: 'Vedisches Geburtshoroskop (Jyotish) kostenlos berechnen: der siderische Tierkreis, das quadratische Horoskop, die Nakshatras und die Perioden deines Lebens.',
 		style: { label: 'Horoskopstil', north: 'Nordindisch', south: 'Südindisch' },
 		d1: 'Geburtshoroskop',
 		d9: 'Navamsa (D9)',
@@ -712,13 +714,13 @@ const de: Messages = {
 	/** The astrocartography page: the birth chart's planets as lines on a world map. */
 	astro: {
 		head: {
-			title: 'Astrokartografie kostenlos: wo deine Planeten am stärksten wirken | NatalView',
+			title: 'Astrokartografie kostenlos: Karte und Linien | NatalView',
 			description:
-				'Deine Astrokartografie, kostenlos und ohne Anmeldung: wo jeder Planet deines Geburtshoroskops aufging, unterging oder im Zenit stand, und welche Linien in der Nähe einer Stadt verlaufen.'
+				'Astrokartografie kostenlos berechnen, ohne Anmeldung: die Linien deiner Planeten auf der Weltkarte, die besten Städte für dich und die Linien nahe jeder Stadt.'
 		},
 		titleBefore: 'Deine Planeten,',
 		titleAccent: 'auf der Weltkarte.',
-		lede: 'Finde die Städte, die astrologisch am besten zu dir passen: für Liebe, Beruf, Zuhause und mehr. Es sind die Orte nahe den Linien deiner Planeten, auf die Minute deiner Geburt berechnet.',
+		lede: 'Astrokartografie kostenlos berechnen: Finde nahe den Linien deiner Planeten die Städte, die für Liebe, Beruf, Zuhause und mehr am besten zu dir passen.',
 		timeNote:
 			'Die Karte braucht deine Geburtszeit: Pro 4 Minuten Abweichung verschieben sich die Linien um etwa 100 km.',
 		needTime:

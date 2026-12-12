@@ -9,8 +9,17 @@
 	import { DEFAULT_SETTINGS } from '$lib/astro/types';
 	import type { ExportMeta } from '$lib/export/aiText';
 	import BirthForm from '$lib/form/BirthForm.svelte';
-	import { markBuiltHere, markOwnLink, markPairNextLink, saveDraft, takeDraft, takeOwnLink, wasBuiltHere } from '$lib/form/draft';
+	import {
+		markBuiltHere,
+		markOwnLink,
+		markPairNextLink,
+		saveDraft,
+		takeDraft,
+		takeOwnLink,
+		wasBuiltHere
+	} from '$lib/form/draft';
 	import HomeTabs from '$lib/form/HomeTabs.svelte';
+	import ToolLinks from '$lib/form/ToolLinks.svelte';
 	import type { BirthFormValue } from '$lib/form/types';
 	import { i18n } from '$lib/i18n/locale.svelte';
 	import { pagePath } from '$lib/i18n/locales';
@@ -53,7 +62,12 @@
 	const vedicTexts = $derived(data.vedicTexts);
 
 	/** The settings start as the home page's: zodiac and houses are never touched here, so going back keeps them. */
-	const blankForm = (): BirthFormValue => ({ date: '', time: '12:00', place: null, settings: { ...DEFAULT_SETTINGS } });
+	const blankForm = (): BirthFormValue => ({
+		date: '',
+		time: '12:00',
+		place: null,
+		settings: { ...DEFAULT_SETTINGS }
+	});
 	let form = $state<BirthFormValue>(blankForm());
 	let chart = $state.raw<VedicChart | null>(null);
 	let meta = $state.raw<ExportMeta | null>(null);
@@ -117,7 +131,11 @@
 	 * The same birth as a Western chart on the home page, in the visitor's own Western settings (this page never
 	 * changes zodiac and houses), not the sidereal ones it casts with. The birth stays after the '#'.
 	 */
-	const westernHref = $derived(result ? `${pagePath(i18n.locale, 'home')}#${shareFragment({ ...result.share, settings: { ...form.settings } })}` : '');
+	const westernHref = $derived(
+		result
+			? `${pagePath(i18n.locale, 'home')}#${shareFragment({ ...result.share, settings: { ...form.settings } })}`
+			: ''
+	);
 	/** The same birth on the map (only the birth travels). */
 	const mapHref = $derived(result ? `${pagePath(i18n.locale, 'astrocartography')}#${mapFragment(result.share)}` : '');
 
@@ -172,7 +190,10 @@
 		style = readStyle(styleStorage());
 		nowJd = jdNow();
 		people.load();
-		initEphemeris().then(() => (engineReady = true), () => (engineError = msg.errors.engine));
+		initEphemeris().then(
+			() => (engineReady = true),
+			() => (engineError = msg.errors.engine)
+		);
 		if (readVedicHash(location.hash)) void openShared();
 		else {
 			// No chart in the address after all: the empty form's small square.
@@ -207,7 +228,10 @@
 		}
 	}
 	/** This page draws the same chart whatever the Western zodiac and houses: only the node counts as "already built". */
-	const builtForm = (f: BirthFormValue): BirthFormValue => ({ ...f, settings: { ...DEFAULT_SETTINGS, node: f.settings.node } });
+	const builtForm = (f: BirthFormValue): BirthFormValue => ({
+		...f,
+		settings: { ...DEFAULT_SETTINGS, node: f.settings.node }
+	});
 
 	/** A Vedic link pasted into the address of this open page. Anything else in the address is left alone. */
 	function onHash() {
@@ -233,7 +257,10 @@
 		// way back to the Western chart keeps their zodiac and houses.
 		const carried = own ? carriedSettings(link.date) : null;
 		form = {
-			date: link.date, time: link.time, place, offsetOverrideMinutes: link.offsetMinutes,
+			date: link.date,
+			time: link.time,
+			place,
+			offsetOverrideMinutes: link.offsetMinutes,
 			settings: { ...(carried ?? form.settings), node: link.settings.node }
 		};
 		// Back from the Western page with a chart this page has already built: shown finished, not built again.
@@ -478,7 +505,9 @@
 			<p class="d9-note">{msg.vedic.d9Note}</p>
 			<div class="square">
 				{#key shownStyle}
-					<div class="layer" in:fade={styleFade} out:fade={styleFade}><SquareChart chart={c} style={shownStyle} division="d9" t={d9T} onskip={finishD9} /></div>
+					<div class="layer" in:fade={styleFade} out:fade={styleFade}>
+						<SquareChart chart={c} style={shownStyle} division="d9" t={d9T} onskip={finishD9} />
+					</div>
 				{/key}
 			</div>
 		</div>
@@ -503,7 +532,9 @@
 			<!-- A style switch cross-fades the two drawings in one cell, so the page does not jump. -->
 			<div class="square">
 				{#key shownStyle}
-					<div class="layer" in:fade={styleFade} out:fade={styleFade}><SquareChart chart={result?.chart ?? null} style={shownStyle} {t} onskip={finish} idle /></div>
+					<div class="layer" in:fade={styleFade} out:fade={styleFade}>
+						<SquareChart chart={result?.chart ?? null} style={shownStyle} {t} onskip={finish} idle />
+					</div>
 				{/key}
 			</div>
 		</div>
@@ -511,13 +542,34 @@
 	</div>
 	<!-- On two columns the panel follows the visitor down past the birth chart to the navamsa (sticky); a panel
 	     taller than the window scrolls until its bottom shows, then stays (the negative top). -->
-	<div class="panel chart-panel" bind:offsetHeight={panelH} style:top={result ? `${Math.min(STICKY_GAP, innerH - panelH - STICKY_GAP)}px` : null}>
+	<div
+		class="panel chart-panel"
+		bind:offsetHeight={panelH}
+		style:top={result ? `${Math.min(STICKY_GAP, innerH - panelH - STICKY_GAP)}px` : null}
+	>
 		{#if engineError}<p class="err">{engineError}</p>{/if}
 		{#if result}
 			<!-- The switch stays over the chart: Natal is the same birth as a Western chart, Match that chart with a
 			     second person's form after it. -->
-			<HomeTabs page="vedic" hrefs={{ single: westernHref, pair: westernHref, map: mapHref }} onleave={leaveResult} />
-			<VedicPanel chart={result.chart} texts={vedicTexts} meta={result.meta} share={result.share} style={shownStyle} {shared} {nowJd} still={quiet} bind:topic onedit={edit} onnew={startOwn} onsettle={finish} />
+			<HomeTabs
+				page="vedic"
+				hrefs={{ single: westernHref, pair: westernHref, map: mapHref }}
+				onleave={leaveResult}
+			/>
+			<VedicPanel
+				chart={result.chart}
+				texts={vedicTexts}
+				meta={result.meta}
+				share={result.share}
+				style={shownStyle}
+				{shared}
+				{nowJd}
+				still={quiet}
+				bind:topic
+				onedit={edit}
+				onnew={startOwn}
+				onsettle={finish}
+			/>
 		{:else}
 			<HomeTabs page="vedic" onleave={leave} />
 			<h1>{msg.vedic.titleBefore}<br /><i>{msg.vedic.titleAccent}</i></h1>
@@ -536,21 +588,41 @@
 		<!-- The table, and the periods beside it on wide screens (under it otherwise), as the home page's elements grid. -->
 		<div class="body">
 			<VedicTable chart={result.chart} texts={vedicTexts} t={tableT} buildMs={TABLE_BUILD_MS} />
-			<PeriodTimeline chart={result.chart} birthYear={Number(result.meta.date.slice(0, 4))} birthMonth={Number(result.meta.date.slice(5, 7))} {nowJd} t={tableT} />
+			<PeriodTimeline
+				chart={result.chart}
+				birthYear={Number(result.meta.date.slice(0, 4))}
+				birthMonth={Number(result.meta.date.slice(5, 7))}
+				{nowJd}
+				t={tableT}
+			/>
 		</div>
 		{#if result.chart.timeKnown && phone}{@render navamsa(result.chart)}{/if}
 		<!-- The same actions again, so someone who has read down to here can ask, download or share without
 		     scrolling back up. -->
 		<div class="next">
 			<div class="next-in">
-				<VedicActions chart={result.chart} meta={result.meta} share={result.share} style={shownStyle} bind:topic place="bottom" onsettle={finish} />
+				<VedicActions
+					chart={result.chart}
+					meta={result.meta}
+					share={result.share}
+					style={shownStyle}
+					bind:topic
+					place="bottom"
+					onsettle={finish}
+				/>
 			</div>
 		</div>
 	</section>
 {/if}
 
 <ReadingView topics={READING_TOPICS} topicName={(t) => msg.topics[t as ReadingTopic]} onpick={pickReading} />
-<LearnSection label={msg.faq.title} intro={msg.faq.intro.vedic} items={msg.faq.vedic} />
+<LearnSection label={msg.faq.title} intro={msg.faq.intro.vedic} items={msg.faq.vedic}>
+	<ToolLinks
+		page="vedic"
+		hrefs={result ? { single: westernHref, pair: westernHref, map: mapHref } : undefined}
+		onleave={result ? leaveResult : leave}
+	/>
+</LearnSection>
 <PeopleSheet onopen={openPerson} onnew={newChart} {signsOf} />
 
 <Footer />
@@ -558,34 +630,112 @@
 {#if tableWaiting}
 	<!-- Just the chevron, as on the home page: a caption under it got lost over the text and the background. -->
 	<button class="to-table" onclick={goToTable} aria-label={msg.headings.toTable}>
-		<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+		<svg viewBox="0 0 24 24" aria-hidden="true">
+			<path
+				d="M6 9.5l6 6 6-6"
+				fill="none"
+				stroke="currentColor"
+				stroke-width="1.8"
+				stroke-linecap="round"
+				stroke-linejoin="round"
+			/>
+		</svg>
 	</button>
 {/if}
 
 <style>
 	/* The home page's two columns and plates, copied rather than shared so the home page stays as it is. */
-	.hero { flex: 1 0 auto; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(24rem, 1fr); gap: clamp(1.75rem, 3vw, 3.5rem); align-items: center; width: 100%; max-width: 100rem; min-height: calc(100svh - 4.625rem); margin: 0 auto; padding: 0.5rem 1.75rem 1.125rem; }
+	.hero {
+		flex: 1 0 auto;
+		display: grid;
+		grid-template-columns: minmax(0, 1.4fr) minmax(24rem, 1fr);
+		gap: clamp(1.75rem, 3vw, 3.5rem);
+		align-items: center;
+		width: 100%;
+		max-width: 100rem;
+		min-height: calc(100svh - 4.625rem);
+		margin: 0 auto;
+		padding: 0.5rem 1.75rem 1.125rem;
+	}
 	/* With the navamsa under the birth chart the column is taller than the window: both columns start at the top. */
-	.hero.result { align-items: start; }
+	.hero.result {
+		align-items: start;
+	}
 	/* Two columns: the panel stays in view while the chart column (birth chart, then navamsa) scrolls past. */
-	.hero.result .panel { position: sticky; }
-	.stage { position: relative; display: flex; flex-direction: column; align-items: center; }
+	.hero.result .panel {
+		position: sticky;
+	}
+	.stage {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+	}
 	/*
 	 * The wheel's backdrop in square form: the page colour, a faint glow in the middle, and a feathered edge that
 	 * fades into the sky. The card holds the heading and the switch too, so none of them sits on the bare sky.
 	 */
-	.chart-card { width: 100%; max-width: min(72svh, 40rem); display: flex; flex-direction: column; align-items: center; background: var(--bg); border-radius: 0.75rem; box-shadow: 0 0 2rem 0.75rem var(--bg); padding-top: 0.5rem; }
-	.square { display: grid; width: 100%; max-width: min(72svh, 40rem); background: radial-gradient(circle closest-side, var(--glow), transparent 94%), var(--bg); border-radius: 0.375rem; }
-	.layer { grid-area: 1 / 1; min-width: 0; }
-	.style { width: min(100%, 22rem); margin: 0 auto 2rem; }
-	.style .note { margin: 0.625rem 0 0; text-align: center; }
-	.note { color: var(--metal); font-size: 0.75rem; }
-	.d1, .d9 h2 { font: 400 1.625rem/1 var(--serif); margin: 0 0 0.875rem; text-align: center; }
-	.d9 { display: flex; flex-direction: column; align-items: center; width: 100%; margin-top: 2.25rem; }
-	.d9-note { max-width: 36ch; margin: 0 0 1rem; color: var(--dim); font-size: 0.8125rem; text-align: center; }
-	.err { color: var(--hard); font-size: 0.8125rem; }
+	.chart-card {
+		width: 100%;
+		max-width: min(72svh, 40rem);
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		background: var(--bg);
+		border-radius: 0.75rem;
+		box-shadow: 0 0 2rem 0.75rem var(--bg);
+		padding-top: 0.5rem;
+	}
+	.square {
+		display: grid;
+		width: 100%;
+		max-width: min(72svh, 40rem);
+		background: radial-gradient(circle closest-side, var(--glow), transparent 94%), var(--bg);
+		border-radius: 0.375rem;
+	}
+	.layer {
+		grid-area: 1 / 1;
+		min-width: 0;
+	}
+	.style {
+		width: min(100%, 22rem);
+		margin: 0 auto 2rem;
+	}
+	.style .note {
+		margin: 0.625rem 0 0;
+		text-align: center;
+	}
+	.note {
+		color: var(--metal);
+		font-size: 0.75rem;
+	}
+	.d1,
+	.d9 h2 {
+		font: 400 1.625rem/1 var(--serif);
+		margin: 0 0 0.875rem;
+		text-align: center;
+	}
+	.d9 {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		width: 100%;
+		margin-top: 2.25rem;
+	}
+	.d9-note {
+		max-width: 36ch;
+		margin: 0 0 1rem;
+		color: var(--dim);
+		font-size: 0.8125rem;
+		text-align: center;
+	}
+	.err {
+		color: var(--hard);
+		font-size: 0.8125rem;
+	}
 	/* Plates keep the foreground in front of the moving sky: planets pass behind them. */
-	.panel, .data {
+	.panel,
+	.data {
 		position: relative;
 		/* No backdrop-filter: in Chrome it let the fixed sky canvas show through the plate. */
 		background: var(--panel);
@@ -593,48 +743,159 @@
 		border-radius: 1.125rem;
 		box-shadow: 0 1.25rem 4rem -1rem #24183214;
 	}
-	.panel { padding: 1.875rem 1.875rem 1.625rem; }
-	.data { width: 100%; max-width: 96.5rem; margin: 0.5rem auto 3rem; padding: 1.125rem 1.75rem 1.75rem; animation: rise 0.6s ease both; }
-	@keyframes rise { from { opacity: 0; transform: translateY(0.875rem); } to { opacity: 1; transform: none; } }
-	.sec { display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid var(--line); padding-top: 0.75rem; margin-bottom: 0.875rem; gap: 0.75rem; flex-wrap: wrap; }
-	.sec h2 { font: 400 1.625rem/1 var(--serif); margin: 0; }
-	.sec span { font: 400 0.75rem var(--mono); color: var(--dim); }
-	/* The home page's "to table" chevron: fixed at the bottom, pulsing until the table has been seen. */
-	.to-table { position: fixed; left: 50%; bottom: 1.375rem; z-index: 30; transform: translateX(-50%); display: flex; background: none; border: 0; padding: 0; color: var(--metal); animation: arrive 0.6s ease both; }
-	.to-table:hover { transform: translateX(-50%) translateY(-2px); }
-	/* The circle itself pulses: a soft glow that breathes with it, so nothing drifts apart. */
-	.to-table svg { width: 3rem; height: 3rem; padding: 0.75rem; border-radius: 50%; border: 1px solid var(--metal); background: color-mix(in srgb, var(--bg) 88%, transparent); animation: pulse 1.8s ease-in-out infinite; }
-	@keyframes pulse {
-		0%, 100% { transform: translateY(0) scale(1); box-shadow: 0 0 0 0 color-mix(in srgb, var(--metal) 0%, transparent); }
-		50% { transform: translateY(0.1875rem) scale(1.06); box-shadow: 0 0 1.125rem 0.125rem color-mix(in srgb, var(--metal) 45%, transparent); }
+	.panel {
+		padding: 1.875rem 1.875rem 1.625rem;
 	}
-	@keyframes arrive { from { opacity: 0; } to { opacity: 1; } }
+	.data {
+		width: 100%;
+		max-width: 96.5rem;
+		margin: 0.5rem auto 3rem;
+		padding: 1.125rem 1.75rem 1.75rem;
+		animation: rise 0.6s ease both;
+	}
+	@keyframes rise {
+		from {
+			opacity: 0;
+			transform: translateY(0.875rem);
+		}
+		to {
+			opacity: 1;
+			transform: none;
+		}
+	}
+	.sec {
+		display: flex;
+		justify-content: space-between;
+		align-items: baseline;
+		border-top: 1px solid var(--line);
+		padding-top: 0.75rem;
+		margin-bottom: 0.875rem;
+		gap: 0.75rem;
+		flex-wrap: wrap;
+	}
+	.sec h2 {
+		font: 400 1.625rem/1 var(--serif);
+		margin: 0;
+	}
+	.sec span {
+		font: 400 0.75rem var(--mono);
+		color: var(--dim);
+	}
+	/* The home page's "to table" chevron: fixed at the bottom, pulsing until the table has been seen. */
+	.to-table {
+		position: fixed;
+		left: 50%;
+		bottom: 1.375rem;
+		z-index: 30;
+		transform: translateX(-50%);
+		display: flex;
+		background: none;
+		border: 0;
+		padding: 0;
+		color: var(--metal);
+		animation: arrive 0.6s ease both;
+	}
+	.to-table:hover {
+		transform: translateX(-50%) translateY(-2px);
+	}
+	/* The circle itself pulses: a soft glow that breathes with it, so nothing drifts apart. */
+	.to-table svg {
+		width: 3rem;
+		height: 3rem;
+		padding: 0.75rem;
+		border-radius: 50%;
+		border: 1px solid var(--metal);
+		background: color-mix(in srgb, var(--bg) 88%, transparent);
+		animation: pulse 1.8s ease-in-out infinite;
+	}
+	@keyframes pulse {
+		0%,
+		100% {
+			transform: translateY(0) scale(1);
+			box-shadow: 0 0 0 0 color-mix(in srgb, var(--metal) 0%, transparent);
+		}
+		50% {
+			transform: translateY(0.1875rem) scale(1.06);
+			box-shadow: 0 0 1.125rem 0.125rem color-mix(in srgb, var(--metal) 45%, transparent);
+		}
+	}
+	@keyframes arrive {
+		from {
+			opacity: 0;
+		}
+		to {
+			opacity: 1;
+		}
+	}
 	@media (min-width: 70em) {
-		.body { display: grid; grid-template-columns: minmax(0, max-content) minmax(16rem, 24rem); justify-content: space-between; column-gap: 3.5rem; align-items: start; }
+		.body {
+			display: grid;
+			grid-template-columns: minmax(0, max-content) minmax(16rem, 24rem);
+			justify-content: space-between;
+			column-gap: 3.5rem;
+			align-items: start;
+		}
 		/* The table's track may shrink below its natural width: its own scroller takes over, not the page. */
-		.body > :global(:first-child) { min-width: 0; }
+		.body > :global(:first-child) {
+			min-width: 0;
+		}
 	}
 	/* Under the chart data: a hairline, then the reading in the panel's width (as on the home page). */
-	.next { margin-top: 1.75rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
-	.next-in { max-width: 26rem; }
+	.next {
+		margin-top: 1.75rem;
+		padding-top: 1.5rem;
+		border-top: 1px solid var(--line);
+	}
+	.next-in {
+		max-width: 26rem;
+	}
 	/* Phones: clear of the header above, as the home page's pair switch. */
 	@media (pointer: coarse) {
-		.style { margin: 1.25rem auto 1.5rem; }
+		.style {
+			margin: 1.25rem auto 1.5rem;
+		}
 	}
 	@media (max-width: 53.75em), (pointer: coarse) and (max-height: 32em) {
-		.hero { grid-template-columns: 1fr; padding: 0.375rem 1rem 0.875rem; gap: 0.75rem; min-height: 0; flex: none; }
+		.hero {
+			grid-template-columns: 1fr;
+			padding: 0.375rem 1rem 0.875rem;
+			gap: 0.75rem;
+			min-height: 0;
+			flex: none;
+		}
 		/* As on the home page: the empty form's square is smaller, so the form starts on the first screen; the cast
 		   chart grows it to full size (animated), and a link that opens a chart keeps it full size. */
-		.hero.result .chart-card, .hero.result .square { transition: max-width 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
-		:global(html:not([data-chart-link])) .hero:not(.result) .chart-card, :global(html:not([data-chart-link])) .hero:not(.result) .square { max-width: min(62vw, max(33svh, 12rem)); }
-		.panel { padding: 1.375rem 1.125rem 1.25rem; }
+		.hero.result .chart-card,
+		.hero.result .square {
+			transition: max-width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+		}
+		:global(html:not([data-chart-link])) .hero:not(.result) .chart-card,
+		:global(html:not([data-chart-link])) .hero:not(.result) .square {
+			max-width: min(62vw, max(33svh, 12rem));
+		}
+		.panel {
+			padding: 1.375rem 1.125rem 1.25rem;
+		}
 		/* One column: the panel sits under the chart and scrolls with the page. */
-		.hero.result .panel { position: static; }
-		.data { width: auto; margin: 0.25rem 0.5rem 2.25rem; padding: 0.875rem 0.75rem 1.25rem; }
+		.hero.result .panel {
+			position: static;
+		}
+		.data {
+			width: auto;
+			margin: 0.25rem 0.5rem 2.25rem;
+			padding: 0.875rem 0.75rem 1.25rem;
+		}
 		/* After the table, a hairline as between the plate's other parts. */
-		.d9 { margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
+		.d9 {
+			margin-top: 1.5rem;
+			padding-top: 1.25rem;
+			border-top: 1px solid var(--line);
+		}
 	}
 	/* Inside the data plate (phones) the plate already hides the sky: the card would only show as a darker patch
 	   over the hairline, so only the square keeps its own backdrop. */
-	.data .chart-card { background: none; box-shadow: none; }
+	.data .chart-card {
+		background: none;
+		box-shadow: none;
+	}
 </style>

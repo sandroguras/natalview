@@ -9,9 +9,9 @@ const ordinal = (n: number) => {
 
 const en = {
 	head: {
-		title: 'NatalView: your exact birth chart, free and made for AI',
+		title: 'Free birth chart calculator with a reading | NatalView',
 		description:
-			'Your exact natal chart, free and without signup. Get a free reading right here, or download it for your own AI.'
+			'Free natal chart calculator, no signup. Enter your birth date, time and place to see your exact chart with a free reading, or download it for your own AI.'
 	},
 	/** The page for an address that does not exist (404), and for any other error. */
 	notFound: {
@@ -32,15 +32,17 @@ const en = {
 		titleBefore: 'The sky,',
 		titleAccent: 'the moment',
 		titleAfter: 'you arrived.',
-		lede: 'Get your exact birth chart and a free reading, or download your chart for your own AI.',
+		lede: 'A free birth chart calculator with a reading in plain words. You can also download your chart for your own AI.',
 		/** The Compatibility tab's heading: the first line, then the highlighted phrase under it. */
 		pairTitleBefore: 'Two skies,',
 		pairTitleAccent: 'side by side.',
-		pairLede: 'Compare your birth chart with that of someone you care about.'
+		pairLede: 'A free synastry calculator: compare your birth chart with that of someone you care about.'
 	},
 	home: {
 		/** The four pills over the home form; the label names the list for screen readers. */
 		tabsLabel: 'Natal chart, compatibility, Vedic chart or astrocartography map',
+		/** Names the row of links to the three other tools at the bottom of each page, for screen readers. */
+		otherTools: 'Other tools',
 		/** The visible pill texts: one short word each, so all four fit in one row on a phone. */
 		single: 'Natal',
 		pair: 'Match',
@@ -393,9 +395,9 @@ const en = {
 	pair: {
 		/** Title and description of the page opened on Compatibility (/compatibility/), for search and link previews. */
 		head: {
-			title: 'Compatibility by birth date: free synastry chart for two | NatalView',
+			title: 'Synastry calculator: free compatibility chart | NatalView',
 			description:
-				'Compare two birth charts for free, without signup: both wheels side by side, the aspects between you and a reading written right on the page.'
+				'Free synastry chart calculator, no signup. See two birth charts side by side, the aspects between you and a compatibility reading right on the page.'
 		},
 		add: 'Compatibility: add a second person',
 		firstPerson: 'First person',
@@ -510,14 +512,14 @@ const en = {
 	/** The Vedic (Jyotish) chart page at /vedic. */
 	vedic: {
 		head: {
-			title: 'Vedic chart (Jyotish): free birth chart with nakshatras and dashas | NatalView',
+			title: 'Vedic birth chart calculator, free (Jyotish) | NatalView',
 			description:
-				'Your Vedic birth chart, free and without signup: the square chart, nakshatras, your current period and a reading written right on the page.'
+				'Free Vedic birth chart calculator (Jyotish), no signup. See your square chart, nakshatras and current period (dasha), with a reading in plain words.'
 		},
 		/** The heading: the first line, then the highlighted phrase under it. */
 		titleBefore: 'Your chart,',
 		titleAccent: 'the Vedic way.',
-		lede: 'Jyotish, also called Vedic astrology: the sidereal zodiac, the square chart, nakshatras and the periods of your life.',
+		lede: 'A free Vedic birth chart calculator (Jyotish): the sidereal zodiac, the square chart, nakshatras and the periods of your life.',
 		style: { label: 'Chart style', north: 'North Indian', south: 'South Indian' },
 		d1: 'Birth chart',
 		d9: 'Navamsa (D9)',
@@ -718,14 +720,14 @@ const en = {
 	/** The astrocartography page: the birth chart's planets as lines on a world map. */
 	astro: {
 		head: {
-			title: 'Astrocartography map: where your planets are strongest, free | NatalView',
+			title: 'Astrocartography calculator: free map and lines | NatalView',
 			description:
-				'Your astrocartography map, free and without signup: where each planet of your birth chart was rising, setting or overhead, and which lines run near any city.'
+				'Free astrocartography calculator, no signup. See your planets’ lines on the world map, the cities that suit you best and which lines run near any city.'
 		},
 		/** The heading: the first line, then the highlighted phrase under it. */
 		titleBefore: 'Your planets,',
 		titleAccent: 'on the world map.',
-		lede: 'Find the cities that are astrologically best for you, for love, career, home and more: the places near your planets’ lines at the minute you were born.',
+		lede: 'A free astrocartography calculator: find the cities that suit you best for love, career, home and more, near your planets’ lines.',
 		/** Under the form: why the time matters here. */
 		timeNote: 'The map needs your birth time: every 4 minutes of error move the lines about 100 km.',
 		/** When the birth time is unknown. */

@@ -53,9 +53,9 @@ const first = (date: string) => date.replace(/^1(?=\s)/, '1er');
 // French typography: no-break space ( ) before a colon and inside « », narrow no-break space ( ) before ? ! ;
 const fr: Messages = {
 	head: {
-		title: 'NatalView : votre thème astral exact, gratuit et pensé pour l’IA',
+		title: 'Thème astral gratuit : calcul et interprétation | NatalView',
 		description:
-			'Votre thème astral exact, gratuit et sans inscription. Recevez une lecture gratuite ici même, ou téléchargez-le pour votre propre IA.'
+			'Thème astral (carte du ciel) gratuit et sans inscription : entrez vos date, heure et lieu de naissance pour voir votre thème exact et son interprétation.'
 	},
 	notFound: {
 		title: 'Page introuvable',
@@ -70,13 +70,14 @@ const fr: Messages = {
 		titleBefore: 'Le ciel,',
 		titleAccent: 'à l’instant',
 		titleAfter: 'de votre arrivée.',
-		lede: 'Obtenez votre thème natal et son interprétation gratuite ou téléchargez votre thème pour le consulter avec votre IA.',
+		lede: 'Calculez votre thème astral gratuitement, avec une interprétation en mots simples. Vous pouvez aussi le télécharger pour le consulter avec votre IA.',
 		pairTitleBefore: 'Deux ciels,',
 		pairTitleAccent: 'côte à côte.',
-		pairLede: 'Comparez votre thème natal à celui d’une personne qui vous est chère.'
+		pairLede: 'Calcul de synastrie gratuit : comparez votre thème astral à celui d’une personne qui vous est chère.'
 	},
 	home: {
 		tabsLabel: 'Thème astral, compatibilité, thème védique ou carte d’astrocartographie',
+		otherTools: 'Autres outils',
 		single: 'Astral',
 		pair: 'Duo',
 		vedic: 'Védique',
@@ -426,9 +427,9 @@ const fr: Messages = {
 	pair: {
 		/** Title and description of the page opened on Compatibility (/compatibility/), for search and link previews. */
 		head: {
-			title: 'Compatibilité par date de naissance : synastrie gratuite pour deux | NatalView',
+			title: 'Synastrie gratuite : compatibilité astrologique | NatalView',
 			description:
-				'Comparez deux thèmes astraux gratuitement et sans inscription : les deux roues côte à côte, les aspects entre vous et une lecture écrite directement sur la page.'
+				'Calcul de synastrie gratuit et sans inscription : deux thèmes astraux côte à côte, les aspects entre vous et une lecture de votre compatibilité.'
 		},
 		add: 'Compatibilité : ajouter une deuxième personne',
 		firstPerson: 'Première personne',
@@ -536,13 +537,13 @@ const fr: Messages = {
 	/** The Vedic (Jyotish) chart page at /vedic. */
 	vedic: {
 		head: {
-			title: 'Astrologie védique (Jyotish) : thème astral gratuit avec nakshatras et dashas | NatalView',
+			title: 'Thème védique gratuit (Jyotish) : calcul en ligne | NatalView',
 			description:
-				'Votre thème astral védique, gratuit et sans inscription : la carte carrée, les nakshatras, votre période actuelle et une lecture écrite directement sur la page.'
+				'Thème astral védique (Jyotish) gratuit et sans inscription : la carte carrée, les nakshatras, votre période actuelle (dasha) et une lecture en mots simples.'
 		},
 		titleBefore: 'Votre thème,',
 		titleAccent: 'à la manière védique.',
-		lede: 'Le Jyotish, aussi appelé astrologie védique : le zodiaque sidéral, la carte carrée, les nakshatras et les périodes de votre vie.',
+		lede: 'Calcul gratuit de votre thème astral védique (Jyotish) : le zodiaque sidéral, la carte carrée, les nakshatras et les périodes de votre vie.',
 		style: { label: 'Style de carte', north: 'Nord-indien', south: 'Sud-indien' },
 		d1: 'Thème astral',
 		d9: 'Navamsa (D9)',
@@ -719,13 +720,13 @@ const fr: Messages = {
 	/** The astrocartography page: the birth chart's planets as lines on a world map. */
 	astro: {
 		head: {
-			title: 'Astrocartographie gratuite : où vos planètes sont les plus fortes | NatalView',
+			title: 'Astrocartographie gratuite : carte et lignes | NatalView',
 			description:
-				'Votre carte d’astrocartographie, gratuite et sans inscription : où chaque planète de votre thème astral se levait, se couchait ou était au zénith, et quelles lignes passent près d’une ville.'
+				'Astrocartographie gratuite et sans inscription : les lignes de vos planètes sur la carte du monde, vos meilleures villes et les lignes près de toute ville.'
 		},
 		titleBefore: 'Vos planètes,',
 		titleAccent: 'sur la carte du monde.',
-		lede: 'Découvrez les villes les plus favorables pour vous en astrologie : pour l’amour, la carrière, le foyer et plus encore. Ce sont les lieux proches des lignes de vos planètes à la minute de votre naissance.',
+		lede: 'Calcul d’astrocartographie gratuit : trouvez, près des lignes de vos planètes, les villes les plus favorables pour l’amour, la carrière, le foyer et plus encore.',
 		timeNote:
 			'La carte a besoin de votre heure de naissance : chaque erreur de 4 minutes déplace les lignes d’environ 100 km.',
 		needTime:
