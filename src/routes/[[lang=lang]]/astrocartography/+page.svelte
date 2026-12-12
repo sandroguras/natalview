@@ -695,7 +695,7 @@
 			{/if}
 		</div>
 	</div>
-	<div class="panel">
+	<div class="panel chart-panel">
 		{#if result}
 			<!-- The switch stays over the map: the same birth on the other pages. -->
 			<HomeTabs page="astrocartography" hrefs={{ single: homeHref, pair: pairHref, vedic: vedicHref }} onleave={leaveResult} />
@@ -808,7 +808,7 @@
 <Footer />
 
 <style>
-	.hero { flex: 1 0 auto; display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(21rem, 1fr); gap: clamp(1.5rem, 2.5vw, 2.5rem); align-items: center; width: 100%; max-width: 100rem; min-height: calc(100svh - 4rem); margin: 0 auto; padding: 0.5rem 1.75rem 1.125rem; }
+	.hero { flex: 1 0 auto; display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(24rem, 1fr); gap: clamp(1.5rem, 2.5vw, 2.5rem); align-items: center; width: 100%; max-width: 100rem; min-height: calc(100svh - 4.625rem); margin: 0 auto; padding: 0.5rem 1.75rem 1.125rem; }
 	/* With a map: the map and the table fill the window, the table scrolling inside its panel. */
 	.hero.result { align-items: stretch; grid-template-rows: minmax(0, 1fr); height: calc(100svh - 4.5rem); min-height: 36rem; flex: none; }
 	.stage { min-width: 0; display: flex; flex-direction: column; gap: 0.875rem; }
@@ -843,10 +843,6 @@
 	.proj { position: absolute; top: 0.625rem; right: 0.625rem; z-index: 2; min-height: 2.25rem; padding: 0 0.875rem; border: 1px solid var(--line); border-radius: 999px; background: color-mix(in srgb, var(--panel) 88%, transparent); color: var(--ink); font: 500 0.8125rem var(--sans); }
 	.proj:hover { border-color: var(--metal); transform: none; }
 
-	h1 { font: 400 clamp(2.375rem, 4.6vw, 3.625rem)/1.02 var(--serif); margin: 0 0 0.875rem; letter-spacing: -0.01em; }
-	h1 i { color: var(--metal); }
-	/* strict: no small kana starting a Japanese line. */
-	.lede { color: var(--dim); margin: 0 0 1.375rem; max-width: 40ch; line-break: strict; }
 	.note { margin: 0.75rem 0 0; color: var(--dim); font-size: 0.75rem; }
 	.err { color: var(--hard); font-size: 0.8125rem; }
 	.need { margin: 1rem 0 0; padding: 0.875rem 1rem; border: 1px solid var(--metal); border-radius: 0.375rem; }
@@ -855,9 +851,9 @@
 
 	.panel {
 		position: relative; min-width: 0; display: flex; flex-direction: column;
-		background: linear-gradient(160deg, color-mix(in srgb, var(--bg) 96%, transparent), color-mix(in srgb, var(--bg2) 94%, transparent));
+		background: var(--panel);
 		border: 1px solid color-mix(in srgb, var(--line) 55%, transparent); border-radius: 1.125rem;
-		box-shadow: 0 1.875rem 5.625rem -1.875rem color-mix(in srgb, var(--bg) 95%, transparent);
+		box-shadow: 0 1.25rem 4rem -1rem #24183214;
 		padding: 1.875rem 1.875rem 1.625rem;
 	}
 	.hero.result .panel { padding: 1.375rem 1.375rem 1.125rem; min-height: 0; overflow: auto; scrollbar-width: thin; }

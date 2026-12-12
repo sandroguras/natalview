@@ -511,7 +511,7 @@
 	</div>
 	<!-- On two columns the panel follows the visitor down past the birth chart to the navamsa (sticky); a panel
 	     taller than the window scrolls until its bottom shows, then stays (the negative top). -->
-	<div class="panel" bind:offsetHeight={panelH} style:top={result ? `${Math.min(STICKY_GAP, innerH - panelH - STICKY_GAP)}px` : null}>
+	<div class="panel chart-panel" bind:offsetHeight={panelH} style:top={result ? `${Math.min(STICKY_GAP, innerH - panelH - STICKY_GAP)}px` : null}>
 		{#if engineError}<p class="err">{engineError}</p>{/if}
 		{#if result}
 			<!-- The switch stays over the chart: Natal is the same birth as a Western chart, Match that chart with a
@@ -564,7 +564,7 @@
 
 <style>
 	/* The home page's two columns and plates, copied rather than shared so the home page stays as it is. */
-	.hero { flex: 1 0 auto; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(20rem, 1fr); gap: clamp(1.75rem, 3vw, 3.5rem); align-items: center; width: 100%; max-width: 100rem; min-height: calc(100svh - 4rem); margin: 0 auto; padding: 0.5rem 1.75rem 1.125rem; }
+	.hero { flex: 1 0 auto; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(24rem, 1fr); gap: clamp(1.75rem, 3vw, 3.5rem); align-items: center; width: 100%; max-width: 100rem; min-height: calc(100svh - 4.625rem); margin: 0 auto; padding: 0.5rem 1.75rem 1.125rem; }
 	/* With the navamsa under the birth chart the column is taller than the window: both columns start at the top. */
 	.hero.result { align-items: start; }
 	/* Two columns: the panel stays in view while the chart column (birth chart, then navamsa) scrolls past. */
@@ -583,18 +583,15 @@
 	.d1, .d9 h2 { font: 400 1.625rem/1 var(--serif); margin: 0 0 0.875rem; text-align: center; }
 	.d9 { display: flex; flex-direction: column; align-items: center; width: 100%; margin-top: 2.25rem; }
 	.d9-note { max-width: 36ch; margin: 0 0 1rem; color: var(--dim); font-size: 0.8125rem; text-align: center; }
-	h1 { font: 400 clamp(2.375rem, 4.6vw, 3.625rem)/1.02 var(--serif); margin: 0 0 0.875rem; letter-spacing: -0.01em; }
-	h1 i { color: var(--metal); }
-	.lede { color: var(--dim); margin: 0 0 1.375rem; max-width: 36ch; }
 	.err { color: var(--hard); font-size: 0.8125rem; }
 	/* Plates keep the foreground in front of the moving sky: planets pass behind them. */
 	.panel, .data {
 		position: relative;
 		/* No backdrop-filter: in Chrome it let the fixed sky canvas show through the plate. */
-		background: linear-gradient(160deg, color-mix(in srgb, var(--bg) 96%, transparent), color-mix(in srgb, var(--bg2) 94%, transparent));
+		background: var(--panel);
 		border: 1px solid color-mix(in srgb, var(--line) 55%, transparent);
 		border-radius: 1.125rem;
-		box-shadow: 0 1.875rem 5.625rem -1.875rem color-mix(in srgb, var(--bg) 95%, transparent);
+		box-shadow: 0 1.25rem 4rem -1rem #24183214;
 	}
 	.panel { padding: 1.875rem 1.875rem 1.625rem; }
 	.data { width: 100%; max-width: 96.5rem; margin: 0.5rem auto 3rem; padding: 1.125rem 1.75rem 1.75rem; animation: rise 0.6s ease both; }

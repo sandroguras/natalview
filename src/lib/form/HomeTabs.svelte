@@ -114,17 +114,20 @@
 </div>
 
 <style>
-	/* One segmented control in the pair pills' style: four parts, each as wide as its word needs and sharing what is
-	   left, the open one outlined in gold. */
-	.tabs { display: flex; gap: 0.25rem; padding: 0.25rem; margin: 0 0 1.75rem; border: 1px solid var(--line); border-radius: 999px; }
+	/* Give longer translations more of the available width. */
+	.tabs { display: flex; gap: 0.25rem; padding: 0.25rem; margin: 0 0 1.25rem; background: var(--bg2); border-radius: 0.875rem; }
 	.tabs:focus { outline: none; }
-	.tab { flex: 1 1 auto; min-width: 0; min-height: 2.75rem; padding: 0 0.5rem; border: 1px solid transparent; border-radius: 999px; background: transparent; font: 500 0.875rem var(--sans); color: var(--dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+	.tab { flex: 1 1 auto; min-width: 0; min-height: 2.75rem; padding: 0 0.5rem; border: 1px solid transparent; border-radius: 0.625rem; background: transparent; font: 500 0.875rem var(--sans); color: var(--dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 	/* A link pill looks like the buttons beside it: text centred in the same 44px pill. */
 	a.tab { display: block; line-height: calc(2.75rem - 2px); text-align: center; text-decoration: none; transition: background 0.2s, color 0.2s, border-color 0.2s; }
 	.tab:hover { color: var(--ink); transform: none; }
 	.tab:focus-visible { outline: 2px solid var(--metal); outline-offset: 2px; }
 	.tabs:not(.animate) .tab { transition: none; }
-	.tab.on { background: color-mix(in srgb, var(--metal) 16%, transparent); border-color: var(--metal); color: var(--ink); }
+	.tab.on { background: var(--panel); box-shadow: 0 1px 5px #15102121; color: var(--metal); font-weight: 600; }
 	/* Narrow phones: a little smaller, so the longest words (Натальная, Zgodność) still fit. */
 	@media (max-width: 25em) { .tab { padding: 0 0.3125rem; font-size: 0.8125rem; } }
+	@container (max-width: 18.5rem) {
+		.tabs { margin-inline: -0.5rem; gap: 0; padding: 0.1875rem; }
+		.tab { padding-inline: 0.125rem; font-size: 0.75rem; }
+	}
 </style>
