@@ -56,11 +56,11 @@ const de: Messages = {
 	notFound: {
 		title: 'Seite nicht gefunden',
 		heading: 'Diese Seite steht nicht am Himmel',
-		lede: 'Der Link ist vielleicht veraltet oder vertippt. Deine gespeicherten Horoskope sind weiter in diesem Browser.',
+		lede: 'Der Link ist vielleicht veraltet oder enthält einen Tippfehler. Deine Horoskope sind weiterhin in diesem Browser gespeichert.',
 		home: 'Zurück zu deinem Horoskop',
 		or: 'oder öffne',
 		error: 'Etwas ist schiefgelaufen',
-		errorLede: 'Versuch es gleich noch einmal. Deine gespeicherten Horoskope sind weiter in diesem Browser.'
+		errorLede: 'Versuch es gleich noch einmal. Deine Horoskope sind weiterhin in diesem Browser gespeichert.'
 	},
 	hero: {
 		titleBefore: 'Der Himmel',

@@ -50,7 +50,7 @@ const ro: Messages = {
 		title: 'Pagina nu a fost găsită',
 		heading: 'Această pagină nu e pe cer',
 		lede: 'Linkul poate fi vechi sau greșit scris. Hărțile salvate sunt încă în acest browser.',
-		home: 'Înapoi la harta ta',
+		home: 'Înapoi la harta natală',
 		or: 'sau deschide',
 		error: 'Ceva nu a mers bine',
 		errorLede: 'Încearcă din nou peste puțin timp. Hărțile salvate sunt încă în acest browser.'

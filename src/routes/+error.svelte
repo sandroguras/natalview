@@ -5,13 +5,14 @@
 	import { SITE_NAME } from '$lib/site';
 	import Footer from '$lib/ui/Footer.svelte';
 	import SiteHeader from '$lib/ui/SiteHeader.svelte';
+	import { warmLink } from '$lib/ui/warm';
 
 	/** The page for an address that does not exist (404) and for any other error, under the same sky as the rest. */
 	const m = $derived(i18n.m);
 	const missing = $derived(page.status === 404);
 	const heading = $derived(missing ? m.notFound.heading : m.notFound.error);
 
-	/** The four tools, with the home pills' short names. */
+	/** The four tools, with the home pills' short names (and their full names for screen readers). */
 	const TOOLS = [
 		{ key: 'single', page: 'home' },
 		{ key: 'pair', page: 'compatibility' },
@@ -27,17 +28,28 @@
 
 <SiteHeader lost />
 
-<main class="lost">
+<!-- Every link here loads its page afresh: the language of a missing page is read from its address once
+     (src/routes/+layout.ts), so it must not carry over to the next page. -->
+<main class="lost" data-sveltekit-reload>
 	<p class="code" aria-hidden="true">{page.status}</p>
 	<h1>{heading}</h1>
 	<p class="lede">{missing ? m.notFound.lede : m.notFound.errorLede}</p>
-	<a class="home" href={pagePath(i18n.locale, 'home')} data-sveltekit-reload>{m.notFound.home}</a>
+	<a class="home" href={pagePath(i18n.locale, 'home')} data-warm {@attach warmLink}>{m.notFound.home}</a>
 	{#if missing}
 		<nav aria-label={m.home.tabsLabel}>
 			<p class="or">{m.notFound.or}</p>
 			<ul>
 				{#each TOOLS as tool (tool.key)}
-					<li><a href={pagePath(i18n.locale, tool.page)} data-sveltekit-reload>{m.home[tool.key]}</a></li>
+					<li>
+						<a
+							href={pagePath(i18n.locale, tool.page)}
+							aria-label={m.home[`${tool.key}Full`]}
+							data-warm
+							{@attach warmLink}
+						>
+							{m.home[tool.key]}
+						</a>
+					</li>
 				{/each}
 			</ul>
 		</nav>
@@ -77,6 +89,15 @@
 		max-width: 34ch;
 		color: var(--dim);
 		text-wrap: pretty;
+	}
+	/* Chinese and Japanese: 34ch is only about 17 characters, and Japanese breaks between phrases, not mid-word. */
+	.lede:lang(zh),
+	.lede:lang(ja) {
+		max-width: 22em;
+	}
+	h1:lang(ja),
+	.lede:lang(ja) {
+		word-break: auto-phrase;
 	}
 	.home {
 		display: inline-flex;
@@ -132,5 +153,32 @@
 	a:focus-visible {
 		outline: 2px solid var(--metal);
 		outline-offset: 2px;
+	}
+	/* Phones: the four links two by two, so none is left alone on a second row. */
+	@media (max-width: 30em) {
+		nav {
+			width: 100%;
+		}
+		ul {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			width: 100%;
+			max-width: 20rem;
+		}
+		ul a {
+			display: flex;
+			justify-content: center;
+			width: 100%;
+		}
+	}
+	/* A phone on its side: a smaller 404, so the button stays on the first screen. */
+	@media (max-height: 32em) {
+		.lost {
+			gap: 0.625rem;
+			padding-block: 1rem 2rem;
+		}
+		.code {
+			font-size: 4rem;
+		}
 	}
 </style>
