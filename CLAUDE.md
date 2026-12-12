@@ -1,5 +1,9 @@
 # Working on NatalView with Claude
 
+@AGENTS.md
+
+Follow the shared coding, UI and verification rules in AGENTS.md.
+
 The README is the main guide (principles, privacy rules, how to develop and deploy). These are the owner's standing
 instructions for Claude sessions on top of it.
 

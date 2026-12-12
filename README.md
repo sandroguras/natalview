@@ -104,6 +104,9 @@ npm install
 npm run dev        # http://localhost:5173
 npm test           # unit tests, including checks against JPL Horizons, Astronomy Engine and Astro.com
 npm run check      # type check
+npm run lint       # ESLint and Stylelint across the project
+npm run format     # format changed JS, TS, Svelte and CSS files with Prettier
+npm run verify     # lint, check formatting, type check and run tests
 npm run build      # Vercel build: prerendered pages plus one function for readings
 ```
 
@@ -131,11 +134,21 @@ Where things live in `src/lib/`:
 | `content/` | Short meanings of placements (`texts/`), houses and aspects (`meanings/`), and the pair summary |
 | `i18n/` | Languages: `messages/<lang>.ts`, `content/texts/<lang>.json` and `content/meanings/<lang>.json` |
 
+## Code and design rules
+
+Read [AGENTS.md](AGENTS.md) for the shared contributor and AI instructions. The same rules apply to Codex and Claude.
+ESLint checks code and Svelte components. Stylelint checks CSS and component styles, including oversized pill corners.
+Prettier checks the full contents of changed source files so unrelated legacy files stay untouched.
+
+Run `npm run format` before `npm run verify`. Formatting includes staged, unstaged and untracked source files
+relative to the branch point with `origin/main`. Set `FORMAT_BASE` to a Git commit to choose another base.
+Formatting writes to the working tree. Review changes before staging. Use `npm run format:check` for a read-only check.
+
 ## Workflow and deploy
 
 - Every change goes on its own branch with a pull request into `main`.
 - Deploys are Vercel's own: the `project-webway` project is connected to this repository. Every pushed branch gets a preview link (Vercel posts it on the pull request), and every push to `main` goes live on natalview.com. Nothing to run by hand.
-- GitHub Actions only runs the tests and the type check (`.github/workflows/test.yml`), on pull requests and on `main`.
+- GitHub Actions runs linting, formatting checks, type checks and tests (`.github/workflows/test.yml`), on pull requests and on `main`.
 - Vercel deploys a commit only when its author email belongs to the GitHub account linked to the Vercel login (`sandroguras`).
 
 ## Docs
