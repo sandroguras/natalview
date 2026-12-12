@@ -1,6 +1,7 @@
 # Working on NatalView with Claude
 
 @AGENTS.md
+@docs/agent-collaboration.md
 
 Follow the shared coding, UI and verification rules in AGENTS.md.
 
