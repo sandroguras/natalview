@@ -3,7 +3,10 @@ import type { Messages } from '../index';
 /** Key paths that are rightly identical to English in this language (e.g. a planet name). */
 export const sameAsEnglish: string[] = [
 	'pair.numbered',
-	'astro.kindShort.asc', 'astro.kindShort.dsc', 'astro.kindShort.mc', 'astro.kindShort.ic'
+	'astro.kindShort.asc',
+	'astro.kindShort.dsc',
+	'astro.kindShort.mc',
+	'astro.kindShort.ic'
 ];
 
 const zh: Messages = {
@@ -74,8 +77,13 @@ const zh: Messages = {
 		sidereal: '恒星黄道（Lahiri）',
 		houses: '宫位',
 		houseSystems: {
-			placidus: '普拉西度制', 'whole-sign': '整宫制', koch: '科赫制', equal: '等宫制',
-			porphyry: '波菲利制', regiomontanus: '雷格蒙塔努斯制', campanus: '坎帕努斯制'
+			placidus: '普拉西度制',
+			'whole-sign': '整宫制',
+			koch: '科赫制',
+			equal: '等宫制',
+			porphyry: '波菲利制',
+			regiomontanus: '雷格蒙塔努斯制',
+			campanus: '坎帕努斯制'
 		},
 		node: '月交点',
 		meanNode: '平均交点',
@@ -178,7 +186,8 @@ const zh: Messages = {
 		examples: ['什么样的工作适合我？', '在感情里我需要什么？', '我怎样才能最好地恢复精力？'],
 		examplesOther: ['什么样的工作适合这个人？', '在感情里这个人需要什么？', '这个人怎样才能最好地恢复精力？'],
 		ask: '提问',
-		privacy: '你的问题和星盘（行星位置，绝不包括名字）会发送给 Anthropic 的 Claude，用来撰写回答。这些数据不会用于训练，我们也不会保存。请不要写下你不想发送的内容。',
+		privacy:
+			'你的问题和星盘（行星位置，绝不包括名字）会发送给 Anthropic 的 Claude，用来撰写回答。这些数据不会用于训练，我们也不会保存。请不要写下你不想发送的内容。',
 		notice: '我们不会保存回答。如果想留着，请先复制。',
 		asked: '你的问题',
 		short: '简而言之',
@@ -209,14 +218,21 @@ const zh: Messages = {
 		getPair: '获取合盘解读',
 		openPair: '打开合盘解读',
 		sub: (topic: string) => `在这里专门为你撰写：${topic}`,
-		privacy: '你的星盘（行星位置，绝不包括你的名字）会发送给 Anthropic 的 Claude，用来撰写解读。这些数据不会用于训练，我们也不会保存你的星盘或解读。',
+		privacy:
+			'你的星盘（行星位置，绝不包括你的名字）会发送给 Anthropic 的 Claude，用来撰写解读。这些数据不会用于训练，我们也不会保存你的星盘或解读。',
 		title: (topic: string) => `你的解读 · ${topic}`,
 		titlePair: (topic: string) => `你们的合盘 · ${topic}`,
 		close: '关闭',
 		notice: '我们不会保存你的解读。离开或刷新此页面后它就会消失，请在离开前保存。',
 		writing: '正在撰写你的解读…',
 		/** Shown one after another under the turning wheel while the reading is being written. */
-		steps: ['正在查看太阳、月亮和行星…', '正在解读行星之间的相位…', '正在看行星之间如何相互支持…', '正在留意它们彼此拉扯的地方…', '正在寻找最突出的主题…'],
+		steps: [
+			'正在查看太阳、月亮和行星…',
+			'正在解读行星之间的相位…',
+			'正在看行星之间如何相互支持…',
+			'正在留意它们彼此拉扯的地方…',
+			'正在寻找最突出的主题…'
+		],
 		strengths: '优势',
 		watchOut: '需要留意',
 		summary: '一段话总结',
@@ -250,7 +266,8 @@ const zh: Messages = {
 		hint: '点按行星名称或相位，即可查看简短解读。',
 		inSign: (body: string, sign: string) => `${body}落在${sign}`,
 		house: (n: number) => `第${n}宫`,
-		aspectTitle: (aspect: string, orb: string, applying: boolean) => `${aspect}，容许度 ${orb}°，${applying ? '入相位' : '离相位'}`,
+		aspectTitle: (aspect: string, orb: string, applying: boolean) =>
+			`${aspect}，容许度 ${orb}°，${applying ? '入相位' : '离相位'}`,
 		applyingShort: '入',
 		separatingShort: '离',
 		elementsLabel: '元素与模式',
@@ -299,18 +316,46 @@ const zh: Messages = {
 		work: '事业与使命',
 		year: '未来一年'
 	},
-	signs: ['白羊座', '金牛座', '双子座', '巨蟹座', '狮子座', '处女座', '天秤座', '天蝎座', '射手座', '摩羯座', '水瓶座', '双鱼座'],
+	signs: [
+		'白羊座',
+		'金牛座',
+		'双子座',
+		'巨蟹座',
+		'狮子座',
+		'处女座',
+		'天秤座',
+		'天蝎座',
+		'射手座',
+		'摩羯座',
+		'水瓶座',
+		'双鱼座'
+	],
 	bodies: {
-		sun: '太阳', moon: '月亮', mercury: '水星', venus: '金星', mars: '火星', jupiter: '木星', saturn: '土星',
-		uranus: '天王星', neptune: '海王星', pluto: '冥王星', node: '北交点', lilith: '莉莉丝', chiron: '凯龙星',
-		fortune: '福点', vertex: '宿命点', asc: 'ASC', mc: 'MC'
+		sun: '太阳',
+		moon: '月亮',
+		mercury: '水星',
+		venus: '金星',
+		mars: '火星',
+		jupiter: '木星',
+		saturn: '土星',
+		uranus: '天王星',
+		neptune: '海王星',
+		pluto: '冥王星',
+		node: '北交点',
+		lilith: '莉莉丝',
+		chiron: '凯龙星',
+		fortune: '福点',
+		vertex: '宿命点',
+		asc: 'ASC',
+		mc: 'MC'
 	},
 	aspects: { conjunction: '合相', sextile: '六分相', square: '四分相', trine: '三分相', opposition: '对分相' },
 	pair: {
 		/** Title and description of the page opened on Compatibility (/compatibility/), for search and link previews. */
 		head: {
 			title: '按出生日期测合盘：免费双人星盘配对 | NatalView',
-			description: '免费、无需注册，对比两张本命星盘：两张星盘并排显示，你们之间的相位，以及直接写在页面上的解读。'
+			description:
+				'免费、无需注册，对比两张本命星盘：两张星盘并排显示，你们之间的相位，以及直接写在页面上的解读。'
 		},
 		add: '合盘：添加第二个人',
 		firstPerson: '第一个人',
@@ -339,8 +384,7 @@ const zh: Messages = {
 		contact: (aLabel: string | null, aBody: string, aspect: string, bLabel: string | null, bBody: string) =>
 			`${aLabel ?? '你'}的${aBody}与${bLabel ?? '你'}的${bBody}${aspect}`,
 		noContacts: '这两张星盘之间在容许度内没有相位。',
-		unknownTime: (label: string) =>
-			`${label}：出生时间未知，所以月亮位置是近似的，上升点和宫位已省略。`,
+		unknownTime: (label: string) => `${label}：出生时间未知，所以月亮位置是近似的，上升点和宫位已省略。`,
 		timeUnknownCell: '时间未知',
 		change: '更换第二个人',
 		back: '返回单张星盘',
@@ -439,12 +483,57 @@ const zh: Messages = {
 		},
 		lagna: '拉格纳',
 		lagnaPlain: '上升星座',
-		sanskrit: { sun: '苏利耶', moon: '钱德拉', mars: '曼加拉', mercury: '布达', jupiter: '古鲁', venus: '舒克拉', saturn: '沙尼', rahu: '罗睺', ketu: '计都' },
-		abbr: { lagna: 'As', sun: 'Su', moon: 'Mo', mars: 'Ma', mercury: 'Me', jupiter: 'Ju', venus: 'Ve', saturn: 'Sa', rahu: 'Ra', ketu: 'Ke' },
+		sanskrit: {
+			sun: '苏利耶',
+			moon: '钱德拉',
+			mars: '曼加拉',
+			mercury: '布达',
+			jupiter: '古鲁',
+			venus: '舒克拉',
+			saturn: '沙尼',
+			rahu: '罗睺',
+			ketu: '计都'
+		},
+		abbr: {
+			lagna: 'As',
+			sun: 'Su',
+			moon: 'Mo',
+			mars: 'Ma',
+			mercury: 'Me',
+			jupiter: 'Ju',
+			venus: 'Ve',
+			saturn: 'Sa',
+			rahu: 'Ra',
+			ketu: 'Ke'
+		},
 		nakshatras: [
-			'娄宿', '胃宿', '昴宿', '毕宿', '觜宿', '参宿', '井宿', '鬼宿', '柳宿',
-			'星宿', '张宿', '翼宿', '轸宿', '角宿', '亢宿', '氐宿', '房宿', '心宿',
-			'尾宿', '箕宿', '斗宿', '女宿', '虚宿', '危宿', '室宿', '壁宿', '奎宿'
+			'娄宿',
+			'胃宿',
+			'昴宿',
+			'毕宿',
+			'觜宿',
+			'参宿',
+			'井宿',
+			'鬼宿',
+			'柳宿',
+			'星宿',
+			'张宿',
+			'翼宿',
+			'轸宿',
+			'角宿',
+			'亢宿',
+			'氐宿',
+			'房宿',
+			'心宿',
+			'尾宿',
+			'箕宿',
+			'斗宿',
+			'女宿',
+			'虚宿',
+			'危宿',
+			'室宿',
+			'壁宿',
+			'奎宿'
 		],
 		period: {
 			now: '你当前的大运',
@@ -512,13 +601,33 @@ const zh: Messages = {
 			opposition: (t: string, n: string) => `${t}冲${n}`
 		},
 		natal: {
-			sun: '你的太阳', moon: '你的月亮', mercury: '你的水星', venus: '你的金星', mars: '你的火星',
-			jupiter: '你的木星', saturn: '你的土星', asc: '你的上升点', mc: '你的天顶'
+			sun: '你的太阳',
+			moon: '你的月亮',
+			mercury: '你的水星',
+			venus: '你的金星',
+			mars: '你的火星',
+			jupiter: '你的木星',
+			saturn: '你的土星',
+			asc: '你的上升点',
+			mc: '你的天顶'
 		},
-		theme: { jupiter: '成长与好运', saturn: '考验与秩序', uranus: '突然的变化', neptune: '梦想与迷雾', pluto: '深层转变' },
+		theme: {
+			jupiter: '成长与好运',
+			saturn: '考验与秩序',
+			uranus: '突然的变化',
+			neptune: '梦想与迷雾',
+			pluto: '深层转变'
+		},
 		area: {
-			sun: '自我', moon: '情绪', mercury: '思考与表达', venus: '爱情与金钱', mars: '行动力与怒气',
-			jupiter: '希望与信念', saturn: '责任', asc: '给人的印象', mc: '事业与名声'
+			sun: '自我',
+			moon: '情绪',
+			mercury: '思考与表达',
+			venus: '爱情与金钱',
+			mars: '行动力与怒气',
+			jupiter: '希望与信念',
+			saturn: '责任',
+			asc: '给人的印象',
+			mc: '事业与名声'
 		},
 		meaning: (theme: string, area: string) => `${area}方面：${theme}`,
 		overall: '总体',
@@ -530,13 +639,15 @@ const zh: Messages = {
 	astro: {
 		head: {
 			title: '占星地图：免费查看你的行星在世界哪里最强 | NatalView',
-			description: '免费、无需注册，生成你的占星地图：你本命星盘里的每颗行星在哪里升起、落下或高悬头顶，以及哪些线经过任意一座城市附近。'
+			description:
+				'免费、无需注册，生成你的占星地图：你本命星盘里的每颗行星在哪里升起、落下或高悬头顶，以及哪些线经过任意一座城市附近。'
 		},
 		titleBefore: '你的行星，',
 		titleAccent: '落在世界地图上。',
 		lede: '找到在占星上最适合你的城市：爱情、事业、家庭等各个方面，都是靠近你出生那一分钟行星线的地方。',
 		timeNote: '地图需要你的出生时间：时间每误差 4 分钟，线就会移动约 100 公里。',
-		needTime: '地图需要出生时间。地球每四分钟自转一度，所以没有出生时间，这些线可能落在任何地方。请添加时间，哪怕只是大概的，或者先看看不含出生时间的星盘。',
+		needTime:
+			'地图需要出生时间。地球每四分钟自转一度，所以没有出生时间，这些线可能落在任何地方。请添加时间，哪怕只是大概的，或者先看看不含出生时间的星盘。',
 		seeChart: '查看不含出生时间的星盘',
 		showMap: '查看我的最佳城市',
 		/** The four kinds of line: "金星上升线", "土星天底线". */
@@ -544,7 +655,14 @@ const zh: Messages = {
 		kindShort: { asc: 'AS', dsc: 'DS', mc: 'MC', ic: 'IC' },
 		line: (planet: string, kind: string) => `${planet}${kind}线`,
 		/** What the places are ranked for: the pills over the map. */
-		themes: { overall: '综合最佳', love: '爱情', career: '事业', home: '家庭与安宁', luck: '好运与成长', creative: '创造力' },
+		themes: {
+			overall: '综合最佳',
+			love: '爱情',
+			career: '事业',
+			home: '家庭与安宁',
+			luck: '好运与成长',
+			creative: '创造力'
+		},
 		themesLabel: '这些地方适合什么',
 		map: {
 			label: '标有你的行星线和适合你的地方的世界地图',
@@ -562,7 +680,8 @@ const zh: Messages = {
 			back: '所有地方',
 			why: (city: string) => `为什么是${city}`,
 			/** "金星天顶线，在莫斯科以东 60 公里". */
-			near: (line: string, km: string, side: 'east' | 'west') => `${line}，${side === 'east' ? '东' : '西'}边 ${km} 公里`,
+			near: (line: string, km: string, side: 'east' | 'west') =>
+				`${line}，${side === 'east' ? '东' : '西'}边 ${km} 公里`,
 			through: (line: string) => `${line}，穿城而过`,
 			also: (list: string) => `附近还有：${list}。`
 		},
@@ -584,9 +703,15 @@ const zh: Messages = {
 			more: '这座城市的其他主题',
 			get: '获取我的城市解读',
 			open: '打开我的城市解读',
-			privacy: '你的星盘（行星位置，绝不包括你的名字或出生信息）和这座城市的名称会发送给 Anthropic 的 Claude，用来撰写解读。这些数据不会用于训练，我们也不会保存它们。'
+			privacy:
+				'你的星盘（行星位置，绝不包括你的名字或出生信息）和这座城市的名称会发送给 Anthropic 的 Claude，用来撰写解读。这些数据不会用于训练，我们也不会保存它们。'
 		},
-		pair: { show: '显示适合你们俩的地方', title: '适合你们俩的地方', sub: '按对你们俩最好的城市给国家排序：靠近各自的线。', back: '回到我的地图' },
+		pair: {
+			show: '显示适合你们俩的地方',
+			title: '适合你们俩的地方',
+			sub: '按对你们俩最好的城市给国家排序：靠近各自的线。',
+			back: '回到我的地图'
+		},
 		reflect: '仅供自我反思：这些线描述的是占星师在各个地方看到的倾向，而不是让你搬家或旅行的建议。'
 	},
 	/** "Questions people ask" at the bottom of each chart page, also given to search engines as FAQ markup. */
@@ -648,31 +773,85 @@ const zh: Messages = {
 		},
 		natal: [
 			{ q: 'NatalView 免费吗？', a: '是的。本页的星盘、完整的行星位置表和解读都是免费的，也无需注册。' },
-			{ q: '我需要准确的出生时间吗？', a: '要看上升星座和宫位，就需要：上升星座大约每两小时就会换一次。没有出生时间，你仍然能看到每颗行星所在的星座，只需勾选“我不知道出生时间”。' },
-			{ q: '使用哪种黄道和宫位制？', a: '回归黄道和普拉西度制，与大多数西方占星师相同。在“设置”中，你可以改用恒星黄道，或换成其他宫位制，例如整宫制、科赫制或等宫制。' },
-			{ q: '星盘有多准确？', a: '行星位置来自 Swiss Ephemeris，也就是专业占星软件所用的同一套数据，按你出生的精确分钟和地点计算，并考虑当天的时区和夏令时。' },
-			{ q: '我的出生信息会被保存吗？', a: '不会。你的星盘在你的浏览器中计算，你的出生日期、时间、地点和名字都不会离开浏览器。获取解读时只发送计算好的星盘，而且不会保留任何内容。' }
+			{
+				q: '我需要准确的出生时间吗？',
+				a: '要看上升星座和宫位，就需要：上升星座大约每两小时就会换一次。没有出生时间，你仍然能看到每颗行星所在的星座，只需勾选“我不知道出生时间”。'
+			},
+			{
+				q: '使用哪种黄道和宫位制？',
+				a: '回归黄道和普拉西度制，与大多数西方占星师相同。在“设置”中，你可以改用恒星黄道，或换成其他宫位制，例如整宫制、科赫制或等宫制。'
+			},
+			{
+				q: '星盘有多准确？',
+				a: '行星位置来自 Swiss Ephemeris，也就是专业占星软件所用的同一套数据，按你出生的精确分钟和地点计算，并考虑当天的时区和夏令时。'
+			},
+			{
+				q: '我的出生信息会被保存吗？',
+				a: '不会。你的星盘在你的浏览器中计算，你的出生日期、时间、地点和名字都不会离开浏览器。获取解读时只发送计算好的星盘，而且不会保留任何内容。'
+			}
 		],
 		pair: [
-			{ q: '这里的合盘是怎么做的？', a: '两张本命星盘分别计算后并排放在一起。一个人的行星与另一个人的行星之间的相位，显示出你们在哪里相处顺畅、在哪里容易摩擦，这正是占星师解读合盘的方式。' },
-			{ q: '我们两个人都需要准确的出生时间吗？', a: '有会更好，但不是必需的。没有出生时间时，这个人的上升星座和宫位会被省略，行星仍然可以比较。' },
+			{
+				q: '这里的合盘是怎么做的？',
+				a: '两张本命星盘分别计算后并排放在一起。一个人的行星与另一个人的行星之间的相位，显示出你们在哪里相处顺畅、在哪里容易摩擦，这正是占星师解读合盘的方式。'
+			},
+			{
+				q: '我们两个人都需要准确的出生时间吗？',
+				a: '有会更好，但不是必需的。没有出生时间时，这个人的上升星座和宫位会被省略，行星仍然可以比较。'
+			},
 			{ q: '免费吗？', a: '是的。两张星盘、它们之间的相位表和本页的解读都是免费的，无需注册。' },
-			{ q: '会保存任何信息吗？', a: '不会。两张星盘都在你的浏览器中计算，任何一方的信息都不会保存在服务器上。获取解读时只发送计算好的星盘，而且不会保留任何内容。' }
+			{
+				q: '会保存任何信息吗？',
+				a: '不会。两张星盘都在你的浏览器中计算，任何一方的信息都不会保存在服务器上。获取解读时只发送计算好的星盘，而且不会保留任何内容。'
+			}
 		],
 		vedic: [
-			{ q: '哪一个才是对的？', a: '两个都对，各自衡量的东西不同。西方黄道跟随季节，吠陀黄道跟随恒星。西方占星解读前者，印度占星一直解读后者。' },
-			{ q: '我需要出生时间吗？', a: '要看上升星座，就需要：它大约每两小时就会换一次。太阳不需要出生时间，月亮也很少需要，只有在它换星座的那一天才需要。没有出生时间，宫位会从月亮所在的星座起算（Chandra lagna）。' },
-			{ q: '为什么我的太阳换了星座，上升却没有？', a: '每个点只有位于它所在西方星座的前 24° 时才会移动。你的各个点所在度数不同，所以结果也可能不同。' },
-			{ q: '会保存任何信息吗？', a: '不会。你的星盘在你的浏览器中计算，你的出生信息不会离开浏览器。获取解读时只发送计算好的星盘，而且不会保留任何内容。' },
-			{ q: '使用哪种岁差和宫位制？', a: '使用 Lahiri 岁差（Ayanamsa），这是印度最常用的一种；宫位采用整宫制，与古典印度占星相同。' },
-			{ q: '什么是大运（Dasha）？', a: 'Vimshottari 大运体系把人的一生分成若干时期，每个时期由一颗行星主管。页面会显示你当前所处的大运、其中的小运，以及这个小运何时结束。' }
+			{
+				q: '哪一个才是对的？',
+				a: '两个都对，各自衡量的东西不同。西方黄道跟随季节，吠陀黄道跟随恒星。西方占星解读前者，印度占星一直解读后者。'
+			},
+			{
+				q: '我需要出生时间吗？',
+				a: '要看上升星座，就需要：它大约每两小时就会换一次。太阳不需要出生时间，月亮也很少需要，只有在它换星座的那一天才需要。没有出生时间，宫位会从月亮所在的星座起算（Chandra lagna）。'
+			},
+			{
+				q: '为什么我的太阳换了星座，上升却没有？',
+				a: '每个点只有位于它所在西方星座的前 24° 时才会移动。你的各个点所在度数不同，所以结果也可能不同。'
+			},
+			{
+				q: '会保存任何信息吗？',
+				a: '不会。你的星盘在你的浏览器中计算，你的出生信息不会离开浏览器。获取解读时只发送计算好的星盘，而且不会保留任何内容。'
+			},
+			{
+				q: '使用哪种岁差和宫位制？',
+				a: '使用 Lahiri 岁差（Ayanamsa），这是印度最常用的一种；宫位采用整宫制，与古典印度占星相同。'
+			},
+			{
+				q: '什么是大运（Dasha）？',
+				a: 'Vimshottari 大运体系把人的一生分成若干时期，每个时期由一颗行星主管。页面会显示你当前所处的大运、其中的小运，以及这个小运何时结束。'
+			}
 		],
 		astro: [
-			{ q: '什么是占星地图？', a: '就是把你的本命星盘画在世界地图上：在你出生的那一分钟，每颗行星在哪里升起、落下、高悬头顶或位于脚下，连成一条条线。占星师用它来思考适合居住、工作或旅行的地方。' },
-			{ q: '我需要准确的出生时间吗？', a: '需要。地球每四分钟自转一度，所以 4 分钟的误差会让每条线在赤道上移动约 100 公里。没有出生时间，就画不出地图。' },
-			{ q: '离一条线多近才算数？', a: '大约 300 公里以内，通常认为这条线的影响较强；大约 700 公里以内，仍然能感受到。超出这个范围，就不会列在城市的结果里。' },
-			{ q: '我应该因为一条线而搬家吗？', a: '不应该。这些线描述的是占星师在各个地方看到的倾向，用于自我反思。搬家要考虑的远不止一张地图。' },
-			{ q: '会把任何信息发送到别处吗？', a: '绘制地图时不会：地图是在你的浏览器里，用网站自带的地图数据绘制的，你的出生信息和你查看的城市都不会离开浏览器。只有当你获取城市解读时，你星盘中的行星位置和那座城市的名称才会发送给 Anthropic 的 Claude，用来撰写解读，绝不包括你的名字或出生信息。' }
+			{
+				q: '什么是占星地图？',
+				a: '就是把你的本命星盘画在世界地图上：在你出生的那一分钟，每颗行星在哪里升起、落下、高悬头顶或位于脚下，连成一条条线。占星师用它来思考适合居住、工作或旅行的地方。'
+			},
+			{
+				q: '我需要准确的出生时间吗？',
+				a: '需要。地球每四分钟自转一度，所以 4 分钟的误差会让每条线在赤道上移动约 100 公里。没有出生时间，就画不出地图。'
+			},
+			{
+				q: '离一条线多近才算数？',
+				a: '大约 300 公里以内，通常认为这条线的影响较强；大约 700 公里以内，仍然能感受到。超出这个范围，就不会列在城市的结果里。'
+			},
+			{
+				q: '我应该因为一条线而搬家吗？',
+				a: '不应该。这些线描述的是占星师在各个地方看到的倾向，用于自我反思。搬家要考虑的远不止一张地图。'
+			},
+			{
+				q: '会把任何信息发送到别处吗？',
+				a: '绘制地图时不会：地图是在你的浏览器里，用网站自带的地图数据绘制的，你的出生信息和你查看的城市都不会离开浏览器。只有当你获取城市解读时，你星盘中的行星位置和那座城市的名称才会发送给 Anthropic 的 Claude，用来撰写解读，绝不包括你的名字或出生信息。'
+			}
 		]
 	}
 };
