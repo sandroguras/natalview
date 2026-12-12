@@ -4,6 +4,7 @@
 	import { i18n } from '$lib/i18n/locale.svelte';
 	import { isFutureDate, MIN_BIRTH_DATE, todayIso } from '$lib/time/dates';
 	import { formatOffset, formatOffsetSeconds, resolveBirthTime, type BirthTimeResult } from '$lib/time/resolve';
+	import { samePerson } from '$lib/people/people';
 	import { castBlocker } from './blocker';
 	import DateField from './DateField.svelte';
 	import PlaceSearch from './PlaceSearch.svelte';
@@ -15,7 +16,7 @@
 		value: BirthFormValue;
 		oncast: () => void;
 		/** Second-person mode: no settings block, the first chart's settings are used; Cancel only with `oncancel`. */
-		second?: { settings: ChartSettings; oncancel?: () => void };
+		second?: { first: BirthFormValue; settings: ChartSettings; oncancel?: () => void };
 		/** The Compatibility tab's person chip over the fields (it replaces the second form's own heading). */
 		chip?: Chip;
 		/** The button's text, when it is not "Cast my chart" or "Show compatibility". */
@@ -60,7 +61,8 @@
 	const future = $derived(/^\d{4}-\d{2}-\d{2}$/.test(value.date) && isFutureDate(value.date, today));
 	const tooEarly = $derived(/^\d{4}-\d{2}-\d{2}$/.test(value.date) && value.date < MIN_BIRTH_DATE);
 	/** Why "Cast my chart" is disabled, shown under it (future/too-early dates have their own message). */
-	const blocker = $derived(future || tooEarly ? null : castBlocker(value, msg, second ? 'other' : 'own'));
+	const duplicate = $derived(second && samePerson(second.first, value));
+	const blocker = $derived(duplicate ? msg.pair.samePerson : future || tooEarly ? null : castBlocker(value, msg, second ? 'other' : 'own'));
 	let offsetText = $state('');
 	let offsetError = $state('');
 
@@ -101,7 +103,7 @@
 
 	function submit(e: SubmitEvent) {
 		e.preventDefault();
-		if (resolved?.status === 'ok') oncast();
+		if (!duplicate && resolved?.status === 'ok') oncast();
 	}
 </script>
 
@@ -241,7 +243,7 @@
 	</details>
 	{/if}
 
-	<button class="cast" type="submit" disabled={resolved?.status !== 'ok'} aria-describedby={blocker ? `cast-blocker${sx}` : undefined}>{submitLabel ?? (second ? msg.pair.show : msg.form.cast)}
+	<button class="cast" type="submit" disabled={duplicate || resolved?.status !== 'ok'} aria-describedby={blocker ? `cast-blocker${sx}` : undefined}>{submitLabel ?? (second ? msg.pair.show : msg.form.cast)}
 		<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6" /></svg>
 	</button>
 	{#if blocker}<p class="fine blocker" id="cast-blocker{sx}">{blocker}</p>{/if}

@@ -9,6 +9,7 @@
 	import type { Pictures } from '$lib/share/prepared';
 	import { incognito } from '$lib/share/incognito.svelte';
 	import ActionMenus from './ActionMenus.svelte';
+	import ReadingTabs from './ReadingTabs.svelte';
 	import ReadingButton from './ReadingButton.svelte';
 	import { tick } from 'svelte';
 	import { downloadBlob, downloadText } from '$lib/ui/download';
@@ -23,11 +24,11 @@
 	 * up. The reading focus is shared between the two (bound from the page).
 	 */
 	let {
-		chart, meta, share, topic = $bindable(), place, onexpand, onsettle, more
+		chart, meta, share, topic = $bindable(), place, onexpand, onsettle, save
 	}: {
 		chart: Chart; meta: ExportMeta; share: ShareState; topic: ReadingTopic;
-		/** The other texts written for the visitor (a question, the deep reading), in one zone with the reading. */
-		more?: Snippet;
+		/** The panel adds Save alongside Download and Share. */
+		save?: Snippet;
 		/** Which copy this is: ids stay unique on the page, and analytics tell the two apart. */
 		place: 'top' | 'bottom';
 		/** true just before a drawer opens, false once the last one has finished closing. */
@@ -91,21 +92,21 @@
 	const buildShareUrl = () => chartUrl(location.origin, shareFragment(share));
 </script>
 
-{#if sky}
-	<ReadingButton mode="single" topics={SKY_TOPICS} bind:topic={sky.topic} topicName={skyName} {place} sub={skySub} />
+{#snippet reading()}
+	{#if sky}
+		<ReadingButton mode="single" topics={SKY_TOPICS} bind:topic={sky.topic} topicName={skyName} {place} sub={skySub} />
+	{:else}
+		<ReadingButton mode="single" topics={READING_TOPICS} bind:topic topicName={(t) => msg.topics[t]} {place} />
+	{/if}
+{/snippet}
+{#if place === 'top'}
+	<ReadingTabs {chart}>{@render reading()}</ReadingTabs>
 {:else}
-	<ReadingButton mode="single" topics={READING_TOPICS} bind:topic topicName={(t) => msg.topics[t]} {place} />
+	{@render reading()}
 {/if}
-{#if more}<div class="more">{@render more()}</div>{/if}
 <ActionMenus
-	ids="drawer" {place} imageSub={msg.download.imageSub} textSub={msg.download.textSub}
+	ids="drawer" {place} {save} imageSub={msg.download.imageSub} textSub={msg.download.textSub}
 	onimage={downloadImage} ontext={download}
 	share={{ buildPictures, link: buildShareUrl, nativeTitle: msg.share.nativeTitle, privacy: msg.share.privacy }}
 	{onexpand} {onsettle}
 />
-
-<style>
-	/* The reading's zone: its buttons 0.75rem apart, like every stacked button on the panel, and the panel's wider
-	   gap before Download and Share. */
-	.more { display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 1.25rem; }
-</style>

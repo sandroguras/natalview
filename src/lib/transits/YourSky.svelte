@@ -67,7 +67,7 @@
 	ul { list-style: none; margin: 0 -0.375rem; padding: 0; }
 	li { border-top: 1px solid var(--line); }
 	/* The glyph column is the timeline's (4.25rem), so both lists line up. */
-	.row { width: 100%; min-height: 3.5rem; display: grid; grid-template-columns: 4.25rem minmax(0, 1fr) 2.25rem; column-gap: 0.625rem; align-items: center; padding: 0.625rem 0.375rem; background: transparent; border: 0; border-radius: 0.1875rem; text-align: left; color: var(--ink); }
+	.row { width: 100%; min-height: 3.5rem; display: grid; grid-template-columns: 4.25rem minmax(0, 1fr) 2.25rem; column-gap: 0.625rem; align-items: center; padding: 0.625rem 0.375rem; background: transparent; border: 0; border-radius: var(--control-radius); text-align: left; color: var(--ink); }
 	.row:hover { transform: none; background: color-mix(in srgb, var(--metal) 6%, transparent); }
 	.row.sel { background: color-mix(in srgb, var(--metal) 14%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--metal) 60%, transparent); }
 	.row:focus-visible { outline: 2px solid var(--metal); outline-offset: -2px; }

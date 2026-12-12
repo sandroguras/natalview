@@ -121,7 +121,7 @@
 	.failed { margin: 0.75rem 0 0; font-size: 0.8125rem; color: var(--hard); }
 	.forget-all { width: 100%; margin-top: 0.75rem; padding: 0.625rem; background: none; border: 1px solid var(--line); color: var(--hard); }
 	.forget-all:hover { border-color: var(--hard); }
-	.all { margin-top: 0.75rem; padding: 0.75rem; border: 1px solid var(--hard); border-radius: 0.25rem; font-size: 0.875rem; }
+	.all { margin-top: 0.75rem; padding: 0.75rem; border: 1px solid var(--hard); border-radius: var(--control-radius); font-size: 0.875rem; }
 	.two { display: flex; justify-content: flex-end; gap: 1.25rem; margin-top: 0.5rem; }
 	@media (pointer: coarse) {
 		.acts button, .two button { min-height: 2.75rem; }

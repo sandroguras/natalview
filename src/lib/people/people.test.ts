@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { DEFAULT_SETTINGS } from '$lib/astro/types';
 import type { BirthFormValue } from '$lib/form/types';
-import { addPerson, forgetPerson, ordered, PEOPLE_KEY, readPeople, renamePerson, sameBirth, setMe, writePeople, type Person } from './people';
+import { addPerson, forgetPerson, ordered, PEOPLE_KEY, readPeople, renamePerson, sameBirth, samePerson, setMe, writePeople, type Person } from './people';
 
 // Made-up births, as everywhere in the tests.
 const lisbon = { id: 2267057, label: 'Lisbon, Portugal', lat: 38.71667, lon: -9.13333, tz: 'Europe/Lisbon' };
@@ -12,6 +12,22 @@ const memory = () => {
 	const m = new Map<string, string>();
 	return { getItem: (k: string) => m.get(k) ?? null, setItem: (k: string, v: string) => void m.set(k, v), removeItem: (k: string) => void m.delete(k), m };
 };
+
+describe('samePerson', () => {
+	const a = form('1992-06-03', '07:40');
+	it('blocks the same person even with different chart settings or a manual offset', () => {
+		expect(samePerson(a, { ...a, settings: { ...a.settings, houseSystem: 'koch' }, offsetOverrideMinutes: 60 })).toBe(true);
+		expect(samePerson(a, { ...a, place: { ...lisbon, id: null } })).toBe(true);
+	});
+	it('handles unknown times and incomplete forms', () => {
+		expect(samePerson({ ...a, time: null }, { ...a, time: null })).toBe(true);
+		expect(samePerson(a, { ...a, place: null })).toBe(false);
+	});
+	it('allows different births on the same day', () => {
+		expect(samePerson(a, { ...a, time: '07:41' })).toBe(false);
+		expect(samePerson(a, { ...a, place: porto })).toBe(false);
+	});
+});
 
 describe('sameBirth', () => {
 	it('matches the same date, time, place and settings', () => expect(sameBirth(form('1992-06-03', '07:40'), form('1992-06-03', '07:40'))).toBe(true));

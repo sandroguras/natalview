@@ -5,13 +5,12 @@
 
 	/**
 	 * One scrolling row of saved people, each with their Sun sign. `onpick` gets the tapped person (open their chart,
-	 * or fill a place in Match). `tones` colours people already placed in a pair (first and second person).
+	 * or fill a place in Match).
 	 */
-	let { people, onpick, onedit, tones = {} }: {
+	let { people, onpick, onedit }: {
 		people: Person[];
 		onpick: (p: Person) => void;
 		onedit: () => void;
-		tones?: Record<string, 'a' | 'b'>;
 	} = $props();
 	const m = $derived(i18n.m.people);
 </script>
@@ -24,7 +23,7 @@
 	<ul class="chips">
 		{#each people as p (p.id)}
 			<li>
-				<button type="button" class="chip {tones[p.id] ?? ''}" class:me={p.me} aria-pressed={tones[p.id] ? true : undefined} onclick={() => onpick(p)}>
+				<button type="button" class="chip" class:me={p.me} onclick={() => onpick(p)}>
 					<span class="sym {elementOf(p.signs.sun)}" aria-hidden="true">{SIGN_GLYPHS[p.signs.sun]}</span>
 					<span class="name">{p.name}</span>
 					{#if p.me}<span class="star" aria-hidden="true">★</span><span class="sr">({m.meTag})</span>{/if}
@@ -48,14 +47,12 @@
 	   the label's and the form's edge. */
 	.chips { list-style: none; margin: 0 -0.25rem; padding: 0.3125rem 0.25rem 0.25rem; scroll-padding-inline: 0.25rem; display: flex; gap: 0.375rem; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
 	.chips::-webkit-scrollbar { display: none; }
-	/* The pair pills' measures (PersonChip): height, padding, glyph size and gap. */
-	.chip { flex: none; display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.125rem; max-width: 12rem; padding: 0 0.875rem; border: 1px solid var(--line); border-radius: 999px; background: color-mix(in srgb, var(--bg2) 70%, transparent); color: var(--ink); font: 500 0.875rem var(--sans); }
+	/* The pair tabs' measures (PersonChip): height, padding, glyph size and gap. */
+	.chip { flex: none; display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.125rem; max-width: 12rem; padding: 0 0.875rem; border: 1px solid var(--line); border-radius: var(--chip-radius); background: color-mix(in srgb, var(--bg2) 70%, transparent); color: var(--ink); font: 500 0.875rem var(--sans); }
 	.chip:hover { border-color: var(--metal); }
 	.chip:focus-visible { outline: 2px solid var(--metal); outline-offset: 2px; }
 	.chip.me { border-color: var(--metal2); }
-	.chip.a { background: var(--chip-a); border-color: var(--metal); }
-	.chip.b { background: var(--chip-b); border-color: var(--metal); }
-	/* Sign glyphs draw high in the symbol fonts; nudged down as in the pair pills. */
+	/* Sign glyphs draw high in the symbol fonts; nudged down as in the pair tabs. */
 	.chip .sym { font-size: 1.0625rem; line-height: 1; position: relative; top: 0.08em; }
 	.name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 	.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

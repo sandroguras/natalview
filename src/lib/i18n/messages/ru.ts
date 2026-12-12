@@ -209,6 +209,16 @@ const ru: Messages = {
 		pairSub: 'Полный разбор совместимости в нашем боте'
 	},
 	/** The on-site reading: the button, the reading view and its messages. */
+	actions: {
+		reading: 'Разбор',
+		year: 'Год',
+		free: 'Получить бесплатный разбор',
+		privacy: 'Как Claude использует карту',
+		compatibility: 'Проверить совместимость',
+		add: 'Добавить второго человека',
+		telegram: 'Открыть в Telegram',
+		edit: 'Изменить данные рождения'
+	},
 	reading: {
 		get: 'Получить мой разбор',
 		open: 'Открыть мой разбор',
@@ -321,6 +331,7 @@ const ru: Messages = {
 		},
 		add: 'Совместимость: добавить второго человека',
 		firstPerson: 'Первый человек',
+		samePerson: 'Данные рождения совпадают с данными первого человека. Выберите другого.',
 		secondTitle: 'Второй человек',
 		next: 'Далее: второй человек',
 		edit: 'Изменить',

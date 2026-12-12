@@ -209,6 +209,16 @@ const de: Messages = {
 		pairSub: 'Eine ausführliche Kompatibilitätsdeutung in unserem Bot'
 	},
 	/** The on-site reading: the button, the reading view and its messages. */
+	actions: {
+		reading: 'Deutung',
+		year: 'Jahr',
+		free: 'Kostenlose Deutung erhalten',
+		privacy: 'So nutzt Claude dein Horoskop',
+		compatibility: 'Kompatibilität prüfen',
+		add: 'Zweite Person hinzufügen',
+		telegram: 'In Telegram öffnen',
+		edit: 'Geburtsdaten bearbeiten'
+	},
 	reading: {
 		get: 'Meine Deutung erhalten',
 		open: 'Meine Deutung öffnen',
@@ -321,6 +331,7 @@ const de: Messages = {
 		},
 		add: 'Kompatibilität: zweite Person hinzufügen',
 		firstPerson: 'Erste Person',
+		samePerson: 'Diese Geburtsdaten stimmen mit denen der ersten Person überein. Wähle jemand anderen.',
 		secondTitle: 'Zweite Person',
 		next: 'Weiter: zweite Person',
 		edit: 'Ändern',

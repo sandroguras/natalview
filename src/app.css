@@ -53,7 +53,8 @@ body{margin:0;min-height:100svh;padding-left:env(safe-area-inset-left,0);padding
 .serif{font-family:"Cormorant Garamond",Georgia,serif}
 .fire{color:var(--fire)}.earth{color:var(--earth)}.air{color:var(--air)}.water{color:var(--water)}
 .soft{color:var(--soft)}.hard{color:var(--hard)}.neut{color:var(--metal)}
-button{cursor:pointer;font:600 0.875rem "Instrument Sans",sans-serif;border-radius:0.1875rem;transition:transform .15s,background .2s,color .2s,border-color .2s}
+:root { --chip-radius: .5rem; --control-radius: .75rem; --menu-radius: 1rem; }
+button{cursor:pointer;font:600 0.875rem "Instrument Sans",sans-serif;border-radius:var(--control-radius);transition:transform .15s,background .2s,color .2s,border-color .2s}
 button:hover{transform:translateY(-1px)}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
 /* Own chevron with room on the right; the native one sits flush against the border. */
@@ -95,3 +96,5 @@ html.fade-in body{animation:page-in .45s ease both}
 }
 .chart-panel h1 i { color: var(--metal); font: italic 400 1.15em/0.92 var(--serif); letter-spacing: -0.025em; }
 .chart-panel .lede { color: var(--dim); margin: 0 0 1.25rem; line-break: strict; text-wrap: pretty; }
+
+.reading-privacy { color: var(--dim); font: 400 .75rem/1.5 var(--sans); }

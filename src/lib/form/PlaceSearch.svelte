@@ -163,8 +163,8 @@
 	input, select { width: 100%; background: var(--panel); border: 1px solid var(--line); color: var(--ink); font: 500 0.9375rem var(--sans); padding: 0.625rem 0.75rem; outline: 0; border-radius: 0.625rem; }
 	select { background-color: var(--bg); }
 	input:focus, select:focus { border-color: var(--metal); box-shadow: 0 0 0 3px color-mix(in srgb, var(--metal) 16%, transparent); }
-	ul { position: absolute; left: 0; right: 0; top: 100%; z-index: 20; margin: 0.25rem 0 0; padding: 0.25rem; list-style: none; background: var(--panel); border: 1px solid var(--line); border-radius: 0.375rem; box-shadow: 0 0.75rem 2rem #0006; max-height: 20rem; overflow: auto; }
-	li button { display: grid; grid-template-columns: auto 1fr; gap: 0 0.625rem; width: 100%; text-align: left; background: none; border: 0; color: var(--ink); padding: 0.5rem; font: 400 0.875rem var(--sans); border-radius: 0.25rem; }
+	ul { position: absolute; left: 0; right: 0; top: 100%; z-index: 20; margin: 0.25rem 0 0; padding: 0.25rem; list-style: none; background: var(--panel); border: 1px solid var(--line); border-radius: var(--menu-radius); box-shadow: 0 0.75rem 2rem #0006; max-height: 20rem; overflow: auto; }
+	li button { display: grid; grid-template-columns: auto 1fr; gap: 0 0.625rem; width: 100%; text-align: left; background: none; border: 0; color: var(--ink); padding: 0.5rem; font: 400 0.875rem var(--sans); border-radius: var(--control-radius); }
 	li button:hover, li button.active { background: color-mix(in srgb, var(--metal) 14%, transparent); transform: none; }
 	.nm { font-weight: 600; }
 	.rg { color: var(--dim); font-size: 0.8125rem; }

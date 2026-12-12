@@ -220,6 +220,16 @@ const uk: Messages = {
 		pairSub: 'Повний розбір сумісності в нашому боті'
 	},
 	/** The on-site reading: the button, the reading view and its messages. */
+	actions: {
+		reading: 'Розбір',
+		year: 'Рік',
+		free: 'Отримати безкоштовний розбір',
+		privacy: 'Як Claude використовує карту',
+		compatibility: 'Перевірити сумісність',
+		add: 'Додати другу людину',
+		telegram: 'Відкрити в Telegram',
+		edit: 'Змінити дані народження'
+	},
 	reading: {
 		get: 'Отримати мій розбір',
 		open: 'Відкрити мій розбір',
@@ -332,6 +342,7 @@ const uk: Messages = {
 		},
 		add: 'Сумісність: додати другу людину',
 		firstPerson: 'Перша людина',
+		samePerson: 'Дані народження збігаються з даними першої людини. Виберіть іншу.',
 		secondTitle: 'Друга людина',
 		next: 'Далі: друга людина',
 		edit: 'Змінити',

@@ -11,10 +11,11 @@
 	 * downloads make and the Share drawer's pictures and link. Only one menu is open at a time.
 	 */
 	let {
-		ids, place, open = $bindable(null), imageSub, textSub, textLabel, onimage, ontext, share, spaced = false, onexpand, onsettle
+		ids, place, save, open = $bindable(null), imageSub, textSub, textLabel, onimage, ontext, share, spaced = false, onexpand, onsettle
 	}: {
 		/** Prefix of the two drawers' ids, so the four on a page stay unique. */
 		ids: string;
+		save?: import('svelte').Snippet;
 		place: 'top' | 'bottom';
 		/** The open menu. */
 		open?: 'download' | 'share' | null;
@@ -76,12 +77,15 @@
 
 <svelte:window onkeydown={(e) => e.key === 'Escape' && (open = null)} />
 
-<div class="row2">
-	<button class="ghost menu-btn" class:on={open === 'download'} aria-expanded={open === 'download'} aria-controls="{ids}-download-{place}" onclick={() => toggle('download')} disabled={imageBusy}>
-		{imageBusy ? msg.buttons.preparingImage : msg.buttons.download}<span class="caret" aria-hidden="true"></span>
+<div class="tools">
+	{@render save?.()}
+	<button class="menu-btn" class:on={open === 'download'} aria-expanded={open === 'download'} aria-controls="{ids}-download-{place}" onclick={() => toggle('download')} disabled={imageBusy}>
+		<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5" /></svg>
+		{imageBusy ? msg.buttons.preparingImage : msg.buttons.download}
 	</button>
-	<button class="ghost menu-btn" class:on={open === 'share'} aria-expanded={open === 'share'} aria-controls="{ids}-share-{place}" onclick={() => toggle('share')}>
-		{msg.buttons.share}<span class="caret" aria-hidden="true"></span>
+	<button class="menu-btn" class:on={open === 'share'} aria-expanded={open === 'share'} aria-controls="{ids}-share-{place}" onclick={() => toggle('share')}>
+		<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V2m-5 5 5-5 5 5M7 10H4v11h16V10h-3" /></svg>
+		{msg.buttons.share}
 	</button>
 </div>
 {#if open === 'download'}
@@ -101,20 +105,16 @@
 <style>
 	.warn { color: var(--hard); font-size: 0.8125rem; margin: 0 0 0.625rem; }
 	.warn.spaced { margin-top: 0.5rem; }
-	.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
-	.menu-btn { display: flex; align-items: center; justify-content: center; gap: 0.5rem; }
-	.caret { width: 0.4375rem; height: 0.4375rem; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-0.125rem) rotate(45deg); transition: transform 0.24s ease-in-out; }
-	.menu-btn.on { border-color: var(--metal); }
-	.menu-btn.on .caret { transform: translateY(0.125rem) rotate(225deg); }
 	.choices { display: grid; grid-template-columns: 1fr 1fr; gap: 0.25rem; }
 	.choices b { font-weight: 600; }
 	.choices span { font-size: 0.75rem; color: var(--dim); }
-	.ghost { padding: 0.75rem 0.625rem; background: transparent; border: 1px solid var(--line); color: var(--ink); }
-	.ghost:hover { border-color: var(--metal); }
-	/* Touch: 44px targets. */
 	@media (pointer: coarse) {
 		.choices button { min-height: 2.75rem; }
-		.ghost { min-height: 2.75rem; }
-		.row2 .ghost { min-height: 3rem; }
 	}
+	.tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: .75rem 0; margin-top: 1rem; border-block: 1px solid var(--line); }
+	.tools:has(:global(.save)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+	.menu-btn { display: flex; align-items: center; justify-content: center; gap: .5rem; background: transparent; color: var(--ink); min-width: 0; min-height: 3.5rem; flex-direction: column; padding: .25rem; border: 0; border-radius: 0; font: 600 .8125rem var(--sans); overflow-wrap: anywhere; }
+	.menu-btn:not(:first-child) { border-left: 1px solid var(--line); }
+	.tools .menu-btn.on, .tools .menu-btn:hover { color: var(--metal); }
+	.tools svg { width: 1.25rem; height: 1.25rem; stroke: var(--metal); fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 </style>

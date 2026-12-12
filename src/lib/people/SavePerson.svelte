@@ -8,8 +8,8 @@
 	import { focusField } from './focusField';
 
 	/**
-	 * "Save to My people" under Download and Share. It opens in place for a name and "This is me", then reads
-	 * "Saved as Anna · Rename". Only in this browser: the list is in localStorage and never sent anywhere.
+	 * Save alongside Download and Share. It opens in place for a name and "This is me", then reads
+	 * "Rename". Only in this browser: the list is in localStorage and never sent anywhere.
 	 */
 	let { chart, form }: { chart: Chart; form: BirthFormValue } = $props();
 	const m = $derived(i18n.m.people);
@@ -59,7 +59,12 @@
 	}
 </script>
 
-<div bind:this={box}>
+<div bind:this={box} class="compact">
+	<button type="button" class="save" onclick={() => open ? close() : start()} aria-expanded={open}
+		aria-label={saved ? m.savedAs(saved.name) + ' · ' + m.rename : m.save}>
+		<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z" fill={saved ? 'currentColor' : 'none'} /></svg>
+		{saved ? m.rename : m.saveButton}
+	</button>
 {#if open}
 	<!-- No <form>, and no "name" in the field's id or name: iOS reads both as a contact form and offers the visitor's
 	     own contact card (it ignores autocomplete="off"). The data- attributes keep password managers out. -->
@@ -74,24 +79,15 @@
 			<button type="button" class="solid" onclick={save}>{m.saveButton}</button>
 		</div>
 	</div>
-{:else if saved}
-	<p class="done">
-		<span>✓ {m.savedAs(saved.name)}</span>
-		<button type="button" onclick={start}>{m.rename}</button>
-	</p>
-{:else}
-	<button type="button" class="save" onclick={start}>
-		<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5h10v15l-5-3.6-5 3.6z" /></svg>
-		{m.save}
-	</button>
 {/if}
 </div>
 
 <style>
-	.save { width: 100%; margin-top: 0.75rem; padding: 0.75rem; display: flex; align-items: center; justify-content: center; gap: 0.5rem; background: transparent; border: 1px solid var(--line); color: var(--ink); }
-	.save:hover { border-color: var(--metal); }
-	.save svg { width: 1.125rem; height: 1.125rem; fill: none; stroke: var(--metal); stroke-width: 1.5; stroke-linejoin: round; }
-	.ask { margin-top: 0.75rem; padding: 0.875rem; border: 1px solid var(--metal); border-radius: 0.375rem; background: color-mix(in srgb, var(--bg) 50%, transparent); }
+	.compact { display: contents; }
+	.save { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .5rem; min-height: 3.5rem; padding: .25rem; border: 0; background: transparent; color: var(--ink); font: 600 .8125rem var(--sans); overflow-wrap: anywhere; }
+	.save:hover, .save[aria-expanded=true] { color: var(--metal); }
+	.save svg { width: 1.25rem; height: 1.25rem; fill: none; stroke: var(--metal); stroke-width: 1.5; stroke-linejoin: round; }
+	.ask { grid-column: 1 / -1; grid-row: 2; margin-top: .75rem; padding: .875rem; border: 1px solid var(--metal); border-radius: var(--menu-radius); background: color-mix(in srgb, var(--bg) 50%, transparent); }
 	.label { display: block; font: 600 0.6875rem var(--sans); letter-spacing: 0.1em; text-transform: uppercase; color: var(--dim); margin-bottom: 0.25rem; }
 	.ask input:not([type='checkbox']) { width: 100%; padding: 0.5rem 0; border: 0; border-bottom: 1px solid var(--metal2); caret-color: var(--metal); background: none; color: var(--ink); font: 400 1rem var(--sans); outline: none; }
 	/* Focused: a clear gold line (2px, the same height, so nothing moves). */
@@ -102,14 +98,8 @@
 	.two { display: grid; grid-template-columns: 1fr 1.4fr; gap: 0.5rem; margin-top: 0.75rem; }
 	.ghost { padding: 0.625rem; background: transparent; border: 1px solid var(--line); color: var(--ink); }
 	.solid { padding: 0.625rem; background: var(--metal); border: 1px solid var(--metal); color: var(--btn-ink); }
-	.done { margin: 0.75rem 0 0; padding: 0.625rem 0.75rem; display: flex; justify-content: center; align-items: center; gap: 0.5rem; border: 1px solid color-mix(in srgb, var(--metal2) 60%, transparent); border-radius: 0.1875rem; font-size: 0.875rem; color: var(--dim); flex-wrap: wrap; }
-	.done span { color: var(--ink); }
-	.done button { background: none; border: 0; padding: 0; color: var(--dim); font: 400 0.875rem var(--sans); text-decoration: underline dotted; text-underline-offset: 0.1875rem; }
-	.done button:hover { color: var(--metal); transform: none; }
 	.failed { margin: 0.5rem 0 0; font-size: 0.75rem; color: var(--hard); }
 	@media (pointer: coarse) {
-		.save, .ghost, .solid { min-height: 3rem; }
-		.done { min-height: 3rem; }
-		.done button { min-height: 2.75rem; }
+		.ghost, .solid { min-height: 3rem; }
 	}
 </style>

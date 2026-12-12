@@ -10,6 +10,7 @@
 	import { QUESTION_MAX_CHARS } from '$lib/reading/types';
 	import type { Answer, QuestionSession } from '$lib/question/session.svelte';
 	import { copyText } from '$lib/ui/clipboard';
+	import ReadingPrivacy from './ReadingPrivacy.svelte';
 	import BotLink from './BotLink.svelte';
 	import ReadingBlock from './ReadingBlock.svelte';
 	import ReadingLoader from './ReadingLoader.svelte';
@@ -19,7 +20,7 @@
 	 * reading view (a full-screen sheet on phones). Its open state lives in the page's history, so Back closes it.
 	 * `who`: a saved person's name when the chart is theirs, not the visitor's.
 	 */
-	let { session, who }: { session: QuestionSession; who: string | null } = $props();
+	let { session, who, text = $bindable('') }: { text?: string; session: QuestionSession; who: string | null } = $props();
 
 	const msg = $derived(i18n.m);
 	/**
@@ -35,7 +36,6 @@
 
 	let dialog = $state<HTMLDialogElement>();
 	let field = $state<HTMLTextAreaElement>();
-	let text = $state('');
 	let copied = $state<number | null>(null);
 	/** Counted as the field's maxlength counts (UTF-16 units), so the field is full exactly at the limit shown. */
 	const chars = $derived(text.length);
@@ -162,7 +162,7 @@
 					</div>
 				{/if}
 				<button type="submit" class="primary" bind:this={askButton} disabled={!canAsk}>{msg.question.ask}</button>
-				<p class="privacy" id="question-privacy">{msg.question.privacy}</p>
+				<ReadingPrivacy id="question-privacy" text={msg.question.privacy} />
 			</form>
 
 			{#if left === 0 && !session.writing}
@@ -220,24 +220,23 @@
 
 	form { display: flex; flex-direction: column; gap: 0.5rem; }
 	label { font-size: 0.75rem; color: var(--dim); }
-	textarea { box-sizing: border-box; width: 100%; min-height: 5.5rem; resize: vertical; padding: 0.625rem 0.75rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 0.1875rem; font: 400 1rem/1.5 var(--sans); }
+	textarea { box-sizing: border-box; width: 100%; min-height: 5.5rem; resize: vertical; padding: 0.625rem 0.75rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: var(--control-radius); font: 400 1rem/1.5 var(--sans); }
 	textarea:focus { outline: none; border-color: var(--metal); }
 	textarea:disabled { opacity: 0.5; }
 	textarea::placeholder { color: var(--faint); }
 	.meta { display: flex; justify-content: space-between; gap: 1rem; font-size: 0.75rem; color: var(--dim); }
 	.chars { font: 400 0.75rem var(--mono); font-variant-numeric: tabular-nums; color: var(--faint); }
 	.chars.full { color: var(--metal); }
-	/* The examples: quiet pills that wrap, under their own small line. */
+	/* The examples: quiet chips that wrap, under their own small line. */
 	.examples { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.25rem 0 0.5rem; }
 	.examples span { width: 100%; font-size: 0.75rem; color: var(--dim); }
-	.ex { padding: 0.4375rem 0.875rem; background: none; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); font: 400 0.8125rem/1.35 var(--sans); text-align: left; }
+	.ex { padding: 0.4375rem 0.875rem; background: none; border: 1px solid var(--line); border-radius: var(--chip-radius); color: var(--ink); font: 400 0.8125rem/1.35 var(--sans); text-align: left; }
 	@media (hover: hover) { .ex:hover:not(:disabled) { border-color: var(--metal); color: var(--metal); } }
 	.ex:disabled { opacity: 0.45; cursor: default; }
 	.ex:hover { transform: none; }
 	.ex:focus-visible { outline: 2px solid var(--metal); outline-offset: 2px; }
-	.primary { width: 100%; padding: 0.875rem; background: var(--metal); border: 1px solid var(--metal); color: var(--btn-ink); font: 600 0.875rem var(--sans); }
+	.primary { border-radius: var(--control-radius); width: 100%; padding: 0.875rem; background: var(--metal); border: 1px solid var(--metal); color: var(--btn-ink); font: 600 0.875rem var(--sans); }
 	.primary:disabled { opacity: 0.4; cursor: default; transform: none; }
-	.privacy { margin: 0.25rem 0 0; color: var(--faint); font-size: 0.6875rem; line-height: 1.45; }
 
 	.limit { margin-top: 1.5rem; padding: 0.875rem 1rem; border: 1px solid var(--line); border-radius: 0.375rem; }
 	.limit p { margin: 0 0 0.75rem; color: var(--dim); font-size: 0.875rem; line-height: 1.5; }
@@ -252,7 +251,7 @@
 	.short { margin: 1.5rem 0 1rem; }
 	.short h3 { margin: 0 0 0.375rem; font: 500 1.125rem var(--serif); }
 	.short p { margin: 0; font-size: 1rem; line-height: 1.65; }
-	.ghost { padding: 0.625rem 1rem; background: none; border: 1px solid var(--line); color: var(--ink); font: 500 0.875rem var(--sans); }
+	.ghost { border-radius: var(--control-radius); padding: 0.625rem 1rem; background: none; border: 1px solid var(--line); color: var(--ink); font: 500 0.875rem var(--sans); }
 	.ghost:hover:not(:disabled) { border-color: var(--metal); color: var(--metal); }
 	.disclaimer { margin: 2rem 0 0; color: var(--faint); font-size: 0.8125rem; font-style: italic; }
 
@@ -266,6 +265,5 @@
 	@media (pointer: coarse) {
 		.x { width: 2.75rem; height: 2.75rem; }
 		.ghost, .primary, .ex { min-height: 2.75rem; }
-		.privacy { font-size: 0.75rem; }
 	}
 </style>

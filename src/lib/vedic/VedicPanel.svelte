@@ -123,9 +123,9 @@
 	.blurb:empty { display: none; }
 	.note { color: var(--metal); font-size: 0.75rem; margin: 0 0 0.625rem; }
 	/* "Deep reading $3", as on the Western panel. */
-	.deep { width: 100%; margin-top: 1.25rem; padding: 0.75rem; background: transparent; border: 1px solid var(--metal); color: var(--metal); display: flex; justify-content: space-between; align-items: center; gap: 0.625rem; text-align: left; }
+	.deep { border-radius: var(--control-radius); width: 100%; margin-top: 1.25rem; padding: 0.75rem; background: transparent; border: 1px solid var(--metal); color: var(--metal); display: flex; justify-content: space-between; align-items: center; gap: 0.625rem; text-align: left; }
 	.deep em { font: 500 0.8125rem var(--mono); font-style: normal; }
-	.own { width: 100%; margin-top: 0.75rem; padding: 0.75rem; background: transparent; border: 1px solid var(--line); color: var(--ink); }
+	.own { border-radius: var(--control-radius); width: 100%; margin-top: 0.75rem; padding: 0.75rem; background: transparent; border: 1px solid var(--line); color: var(--ink); }
 	.own:hover { border-color: var(--metal); }
 	.edit { display: block; margin: 1.25rem auto 0; background: none; border: 0; color: var(--dim); font: 400 0.75rem var(--sans); text-decoration: underline; text-underline-offset: 0.1875rem; }
 	.edit:hover { color: var(--metal); transform: none; }

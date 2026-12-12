@@ -196,6 +196,16 @@ const tr: Messages = {
 		pairSub: 'Botumuzda ayrıntılı bir uyum yorumu'
 	},
 	/** The on-site reading: the button, the reading view and its messages. */
+	actions: {
+		reading: 'Yorum',
+		year: 'Yıl',
+		free: 'Ücretsiz yorumumu al',
+		privacy: 'Claude haritanı nasıl kullanıyor?',
+		compatibility: 'Uyumu kontrol et',
+		add: 'İkinci kişiyi ekle',
+		telegram: 'Telegram’da aç',
+		edit: 'Doğum bilgilerini düzenle'
+	},
 	reading: {
 		get: 'Yorumunu al',
 		open: 'Yorumunu aç',
@@ -307,6 +317,7 @@ const tr: Messages = {
 		},
 		add: 'Uyum: ikinci bir kişi ekle',
 		firstPerson: 'Birinci kişi',
+		samePerson: 'Doğum bilgileri ilk kişiyle aynı. Başka birini seçin.',
 		secondTitle: 'İkinci kişi',
 		next: 'İleri: ikinci kişi',
 		edit: 'Düzenle',

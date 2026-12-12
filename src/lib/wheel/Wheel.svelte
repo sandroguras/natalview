@@ -7,14 +7,14 @@
 	import { ASPECT_GLYPHS, BODY_GLYPHS, SIGN_GLYPHS, elementOf } from '$lib/astro/glyphs';
 	import { formatLon } from '$lib/astro/format';
 	import type { Chart } from '$lib/astro/types';
-	import { PLAIN_VIEWBOX, RING, SKY_VIEWBOX, ringLayout, ringPath, type WheelSky } from './skyRing';
+	import { skyFrame, viewBox, RING, ringLayout, ringPath, type WheelSky } from './skyRing';
 	import { SKY_BUILD, skyBuildFrame } from './skyTimeline';
 	import { axisLabels, axisNameTurn, degreeArc, polar, spreadLabels } from './geometry';
 	import {
 		ASPECT_LINE_OPACITY, TIMELINE, afterglow, aspectWindow, easeInOutSine, easeOutQuint, progress
 	} from './timeline';
 
-	let { chart, t, onskip, sky = null, design = 'rosette' }: { design?: Design; chart: Chart | null; t: number; onskip?: () => void; sky?: WheelSky | null } = $props();
+	let { chart, t, onskip, sky = null, frame = skyFrame(0), design = 'rosette' }: { frame?: ReturnType<typeof skyFrame>; design?: Design; chart: Chart | null; t: number; onskip?: () => void; sky?: WheelSky | null } = $props();
 	// Ids inside this <svg> carry the instance's id: a pair page has up to three wheels at once, and the pair picture
 	// inlines two of them into one SVG, so plain ids would collide.
 	const uid = $props.id();
@@ -144,7 +144,7 @@
 	const lit = $derived(sky?.selected?.natal ?? null);
 	/** The ring's build: each planet arrives once the tracing laser has passed it (its distance round from the ASC). */
 	const build = $derived(sky ? skyBuildFrame(sky.t, sky.points.map((p) => (((p.lon - asc) % 360) + 360) % 360 / 360)) : null);
-	const tracer = $derived(build && build.band > 0 && build.band < 1 ? [P(asc + build.band * 360, RING.inner), P(asc + build.band * 360, RING.outer)] : []);
+	const tracer = $derived(build && build.band > 0 && build.band < 1 ? [P(asc + build.band * 360, frame.inner), P(asc + build.band * 360, frame.outer)] : []);
 	const laserTip = $derived(
 		skyLaser && build ? [skyLaser.from[0] + (skyLaser.to[0] - skyLaser.from[0]) * build.laser, skyLaser.from[1] + (skyLaser.to[1] - skyLaser.from[1]) * build.laser] : null
 	);
@@ -187,7 +187,7 @@
 
 <!-- svelte-ignore a11y_no_noninteractive_tabindex (tabindex is 0 only while role is "button") -->
 <svg
-	viewBox={sky && chart ? SKY_VIEWBOX : PLAIN_VIEWBOX}
+	viewBox={viewBox(frame.view)}
 	class:sky-dim={!!skyLaser && !!build && build.laser >= 1}
 	role={skippable ? 'button' : 'img'}
 	tabindex={skippable ? 0 : -1}
@@ -353,10 +353,10 @@
 
 	{#if chart && sky && build}
 		<!-- The day's sky: one group, so pictures can drop it whole (plainWheelSvg). -->
-		<g data-sky="">
-			<circle cx="500" cy="500" r={(RING.inner + RING.outer) / 2} fill="none" stroke="var(--metal)" stroke-opacity={(0.07 * build.band).toFixed(3)} stroke-width={RING.outer - RING.inner} />
-			<path d={ringPath(RING.inner, asc)} fill="none" stroke="var(--metal2)" stroke-width=".7" opacity=".7" pathLength="1" stroke-dasharray="1" stroke-dashoffset={(1 - build.band).toFixed(4)} />
-			<path d={ringPath(RING.outer, asc)} fill="none" stroke="var(--metal2)" stroke-width="1" pathLength="1" stroke-dasharray="1" stroke-dashoffset={(1 - build.band).toFixed(4)} />
+		<g data-sky="" opacity={frame.amount}>
+			<circle cx="500" cy="500" r={(frame.inner + frame.outer) / 2} fill="none" stroke="var(--metal)" stroke-opacity=".07" stroke-width={frame.outer - frame.inner} />
+			<path d={ringPath(frame.inner, asc)} fill="none" stroke="var(--metal2)" stroke-width=".7" opacity=".7" pathLength="1" stroke-dasharray="1" stroke-dashoffset={(1 - build.band).toFixed(4)} />
+			<path d={ringPath(frame.outer, asc)} fill="none" stroke="var(--metal2)" stroke-width="1" pathLength="1" stroke-dasharray="1" stroke-dashoffset={(1 - build.band).toFixed(4)} />
 			{#each tracer as tip}
 				<g filter="url(#{laserId})">
 					<circle cx={f(tip[0])} cy={f(tip[1])} r="7" fill="var(--laser)" opacity=".6" />
@@ -374,15 +374,17 @@
 					</g>
 				{/if}
 			{/if}
-			{#each ring as r, i (r.id)}
-				{@const q = build.glyphs[i]}
-				{#if q > 0}
-					{@const g = q < 1 ? P(Math.atan2(500 - r.glyph[1], r.glyph[0] - 500) * 180 / Math.PI + asc - 180, RING.glyph + SKY_BUILD.glyphLift * (1 - q)) : r.glyph}
-					<line x1={f(r.tick[0][0])} y1={f(r.tick[0][1])} x2={f(r.tick[1][0])} y2={f(r.tick[1][1])} stroke="var(--metal)" stroke-width="1.6" />
-					<text class="sym skyg" x={f(g[0])} y={f(g[1])} font-size="36" text-anchor="middle" dominant-baseline="central" fill="var(--metal)" paint-order="stroke" stroke="var(--bg)" stroke-width="5" stroke-linejoin="round" opacity={(q * (skyLaser && build.laser >= 1 && sky.selected?.transit !== r.id ? 0.55 : 1)).toFixed(3)}>{BODY_GLYPHS[r.id].glyph}</text>
-					{#if r.retro}<text class="skyr" x={f(r.retro[0])} y={f(r.retro[1])} font-size="13" font-family="IBM Plex Mono, monospace" text-anchor="middle" dominant-baseline="central" fill="var(--hard)" opacity={q.toFixed(3)}>R</text>{/if}
-				{/if}
-			{/each}
+			<g transform="translate(500 500) scale({frame.scale}) translate(-500 -500)">
+				{#each ring as r, i (r.id)}
+					{@const q = build.glyphs[i]}
+					{#if q > 0}
+						{@const g = q < 1 ? P(Math.atan2(500 - r.glyph[1], r.glyph[0] - 500) * 180 / Math.PI + asc - 180, RING.glyph - SKY_BUILD.glyphLift * (1 - q)) : r.glyph}
+						<line x1={f(r.tick[0][0])} y1={f(r.tick[0][1])} x2={f(r.tick[1][0])} y2={f(r.tick[1][1])} stroke="var(--metal)" stroke-width="1.6" />
+						<text class="sym skyg" x={f(g[0])} y={f(g[1])} font-size="36" text-anchor="middle" dominant-baseline="central" fill="var(--metal)" paint-order="stroke" stroke="var(--bg)" stroke-width="5" stroke-linejoin="round" opacity={(q * (skyLaser && build.laser >= 1 && sky.selected?.transit !== r.id ? 0.55 : 1)).toFixed(3)}>{BODY_GLYPHS[r.id].glyph}</text>
+						{#if r.retro}<text class="skyr" x={f(r.retro[0])} y={f(r.retro[1])} font-size="13" font-family="IBM Plex Mono, monospace" text-anchor="middle" dominant-baseline="central" fill="var(--hard)" opacity={q.toFixed(3)}>R</text>{/if}
+					{/if}
+				{/each}
+			</g>
 		</g>
 	{/if}
 </svg>
