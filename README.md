@@ -136,7 +136,7 @@ Where things live in `src/lib/`:
 
 ## Code and design rules
 
-Read [AGENTS.md](AGENTS.md) for the shared contributor and AI instructions. The same rules apply to Codex and Claude.
+Read [AGENTS.md](AGENTS.md) for the shared contributor and AI instructions. All agents use the [collaboration guide](docs/agent-collaboration.md) to coordinate tasks, reviews and handoffs.
 ESLint checks code and Svelte components. Stylelint checks CSS and component styles, including oversized pill corners.
 Prettier checks the full contents of changed source files so unrelated legacy files stay untouched.
 
