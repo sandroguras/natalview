@@ -57,6 +57,15 @@ const fr: Messages = {
 		description:
 			'Votre thème astral exact, gratuit et sans inscription. Recevez une lecture gratuite ici même, ou téléchargez-le pour votre propre IA.'
 	},
+	notFound: {
+		title: 'Page introuvable',
+		heading: 'Cette page n’est pas dans le ciel',
+		lede: 'Le lien est peut-être ancien ou mal saisi. Vos thèmes enregistrés sont toujours dans ce navigateur.',
+		home: 'Retour à votre thème',
+		or: 'ou ouvrez',
+		error: 'Un problème est survenu',
+		errorLede: 'Réessayez dans un instant. Vos thèmes enregistrés sont toujours dans ce navigateur.'
+	},
 	hero: {
 		titleBefore: 'Le ciel,',
 		titleAccent: 'à l’instant',

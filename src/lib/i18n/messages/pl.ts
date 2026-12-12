@@ -61,6 +61,15 @@ const pl: Messages = {
 		description:
 			'Twój dokładny horoskop urodzeniowy, za darmo i bez rejestracji. Otrzymaj darmowy odczyt tutaj albo pobierz horoskop dla własnej AI.'
 	},
+	notFound: {
+		title: 'Nie znaleziono strony',
+		heading: 'Tej strony nie ma na niebie',
+		lede: 'Link może być nieaktualny albo zawierać literówkę. Zapisane horoskopy nadal są w tej przeglądarce.',
+		home: 'Wróć do horoskopu',
+		or: 'lub otwórz',
+		error: 'Coś poszło nie tak',
+		errorLede: 'Spróbuj ponownie za chwilę. Zapisane horoskopy nadal są w tej przeglądarce.'
+	},
 	hero: {
 		titleBefore: 'Niebo',
 		titleAccent: 'w chwili',

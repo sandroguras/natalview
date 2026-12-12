@@ -53,6 +53,15 @@ const de: Messages = {
 		description:
 			'Dein genaues Geburtshoroskop, kostenlos und ohne Anmeldung. Hol dir hier eine kostenlose Deutung oder lade es für deine eigene KI herunter.'
 	},
+	notFound: {
+		title: 'Seite nicht gefunden',
+		heading: 'Diese Seite steht nicht am Himmel',
+		lede: 'Der Link ist vielleicht veraltet oder enthält einen Tippfehler. Deine Horoskope sind weiterhin in diesem Browser gespeichert.',
+		home: 'Zurück zu deinem Horoskop',
+		or: 'oder öffne',
+		error: 'Etwas ist schiefgelaufen',
+		errorLede: 'Versuch es gleich noch einmal. Deine Horoskope sind weiterhin in diesem Browser gespeichert.'
+	},
 	hero: {
 		titleBefore: 'Der Himmel',
 		titleAccent: 'in dem Moment,',

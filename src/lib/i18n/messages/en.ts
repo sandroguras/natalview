@@ -13,6 +13,20 @@ const en = {
 		description:
 			'Your exact natal chart, free and without signup. Get a free reading right here, or download it for your own AI.'
 	},
+	/** The page for an address that does not exist (404), and for any other error. */
+	notFound: {
+		/** The browser tab’s title. */
+		title: 'Page not found',
+		heading: 'This page isn’t in the sky',
+		lede: 'The link may be old or mistyped. Your saved charts are still in this browser.',
+		/** The button to the home page. */
+		home: 'Back to your chart',
+		/** Over the links to the four tools (Natal, Match, Vedic, Map). */
+		or: 'or open',
+		/** Any other error (the server failed): the title and heading, then the line under it. */
+		error: 'Something went wrong',
+		errorLede: 'Please try again in a moment. Your saved charts are still in this browser.'
+	},
 	hero: {
 		/** The heading is three parts: before, the highlighted phrase, after. */
 		titleBefore: 'The sky,',

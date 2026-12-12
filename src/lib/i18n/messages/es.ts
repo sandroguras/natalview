@@ -33,6 +33,15 @@ const es: Messages = {
 		description:
 			'Tu carta natal exacta, gratis y sin registro. Recibe una lectura gratuita aquí mismo o descárgala para tu propia IA.'
 	},
+	notFound: {
+		title: 'Página no encontrada',
+		heading: 'Esta página no está en el cielo',
+		lede: 'Puede que el enlace sea antiguo o tenga un error. Tus cartas guardadas siguen en este navegador.',
+		home: 'Volver a tu carta',
+		or: 'o abre',
+		error: 'Algo salió mal',
+		errorLede: 'Inténtalo de nuevo en un momento. Tus cartas guardadas siguen en este navegador.'
+	},
 	hero: {
 		titleBefore: 'El cielo,',
 		titleAccent: 'en el momento',

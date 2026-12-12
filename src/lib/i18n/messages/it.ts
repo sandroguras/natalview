@@ -37,6 +37,15 @@ const it: Messages = {
 		description:
 			'Il tuo tema natale esatto, gratis e senza registrazione. Ricevi una lettura gratuita proprio qui o scaricalo per la tua IA.'
 	},
+	notFound: {
+		title: 'Pagina non trovata',
+		heading: 'Questa pagina non è nel cielo',
+		lede: 'Il link potrebbe essere vecchio o scritto male. I tuoi temi salvati sono ancora in questo browser.',
+		home: 'Torna al tuo tema',
+		or: 'oppure apri',
+		error: 'Qualcosa è andato storto',
+		errorLede: 'Riprova tra un momento. I tuoi temi salvati sono ancora in questo browser.'
+	},
 	hero: {
 		titleBefore: 'Il cielo',
 		titleAccent: 'nell’istante',

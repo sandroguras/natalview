@@ -24,6 +24,15 @@ const tr: Messages = {
 		description:
 			'Kesin doğum haritan, ücretsiz ve üyelik gerektirmeden. Ücretsiz yorumunu burada al ya da kendi yapay zekân için indir.'
 	},
+	notFound: {
+		title: 'Sayfa bulunamadı',
+		heading: 'Bu sayfa gökyüzünde yok',
+		lede: 'Bağlantı eski ya da hatalı yazılmış olabilir. Kaydettiğin haritalar hâlâ bu tarayıcıda.',
+		home: 'Doğum haritana dön',
+		or: 'ya da aç',
+		error: 'Bir şeyler ters gitti',
+		errorLede: 'Biraz sonra yeniden dene. Kaydettiğin haritalar hâlâ bu tarayıcıda.'
+	},
 	hero: {
 		titleBefore: 'Gökyüzü,',
 		titleAccent: 'dünyaya geldiğin',

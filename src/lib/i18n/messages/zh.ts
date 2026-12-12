@@ -14,6 +14,15 @@ const zh: Messages = {
 		title: 'NatalView：免费精准的本命星盘，专为 AI 打造',
 		description: '免费、无需注册，精准排出你的本命星盘。在这里免费获取解读，也可以下载给你自己的 AI。'
 	},
+	notFound: {
+		title: '找不到页面',
+		heading: '这个页面不在星空里',
+		lede: '链接可能已过期，或者有拼写错误。你保存的星盘仍在这个浏览器里。',
+		home: '回到你的星盘',
+		or: '或打开',
+		error: '出了点问题',
+		errorLede: '请稍后再试。你保存的星盘仍在这个浏览器里。'
+	},
 	hero: {
 		titleBefore: '你出生',
 		titleAccent: '那一刻',

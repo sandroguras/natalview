@@ -35,6 +35,15 @@ const pt: Messages = {
 		description:
 			'Seu mapa astral exato, grátis e sem cadastro. Receba uma leitura grátis aqui mesmo ou baixe para a sua própria IA.'
 	},
+	notFound: {
+		title: 'Página não encontrada',
+		heading: 'Esta página não está no céu',
+		lede: 'O link pode estar antigo ou com erro de digitação. Seus mapas salvos continuam neste navegador.',
+		home: 'Voltar ao seu mapa',
+		or: 'ou abra',
+		error: 'Algo deu errado',
+		errorLede: 'Tente de novo daqui a pouco. Seus mapas salvos continuam neste navegador.'
+	},
 	hero: {
 		titleBefore: 'O céu,',
 		titleAccent: 'no instante',
