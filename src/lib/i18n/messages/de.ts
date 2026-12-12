@@ -74,6 +74,7 @@ const de: Messages = {
 	},
 	home: {
 		tabsLabel: 'Geburtshoroskop, Kompatibilität, vedisches Horoskop oder Astrokartografie',
+		otherTools: 'Weitere Tools',
 		single: 'Horoskop',
 		pair: 'Paar',
 		vedic: 'Vedisch',
@@ -419,7 +420,7 @@ const de: Messages = {
 		head: {
 			title: 'Partnerhoroskop kostenlos berechnen: Synastrie | NatalView',
 			description:
-				'Partnerhoroskop (Synastrie) kostenlos berechnen, ohne Anmeldung: zwei Geburtshoroskope nebeneinander, die Aspekte zwischen euch und eine Deutung eurer Kompatibilität.'
+				'Partnerhoroskop (Synastrie) kostenlos berechnen, ohne Anmeldung: zwei Horoskope nebeneinander, die Aspekte zwischen euch und wie gut ihr zusammenpasst.'
 		},
 		add: 'Kompatibilität: zweite Person hinzufügen',
 		firstPerson: 'Erste Person',
@@ -529,7 +530,7 @@ const de: Messages = {
 		head: {
 			title: 'Vedisches Horoskop (Jyotish) kostenlos berechnen | NatalView',
 			description:
-				'Vedisches Geburtshoroskop (Jyotish) kostenlos berechnen, ohne Anmeldung: quadratisches Horoskop, Nakshatras, deine aktuelle Dasha und eine Deutung in einfachen Worten.'
+				'Vedisches Geburtshoroskop (Jyotish) kostenlos berechnen, ohne Anmeldung: das quadratische Horoskop, Nakshatras, deine aktuelle Periode (Dasha) und eine Deutung.'
 		},
 		titleBefore: 'Dein Horoskop,',
 		titleAccent: 'auf vedische Art.',
@@ -719,7 +720,7 @@ const de: Messages = {
 		},
 		titleBefore: 'Deine Planeten,',
 		titleAccent: 'auf der Weltkarte.',
-		lede: 'Astrokartografie kostenlos berechnen: Finde die Städte nahe den Linien deiner Planeten, die für Liebe, Beruf, Zuhause und mehr am besten zu dir passen.',
+		lede: 'Astrokartografie kostenlos berechnen: Finde nahe den Linien deiner Planeten die Städte, die für Liebe, Beruf, Zuhause und mehr am besten zu dir passen.',
 		timeNote:
 			'Die Karte braucht deine Geburtszeit: Pro 4 Minuten Abweichung verschieben sich die Linien um etwa 100 km.',
 		needTime:

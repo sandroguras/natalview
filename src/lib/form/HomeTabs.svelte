@@ -4,7 +4,7 @@
 	import { pagePath, type SitePage } from '$lib/i18n/locales';
 	import { tabSwitchProps } from '$lib/share/pairState';
 	import { warmLink } from '$lib/ui/warm';
-	import { warmMap } from '$lib/map/warmMap';
+	import { warmMap, warmMapLink } from '$lib/map/warmMap';
 	import type { HomeTab, Pill } from './homeTabs';
 	import { isInPage, PILL_PAGE, PILLS } from './pills';
 
@@ -86,8 +86,7 @@
 	 * keyboard reaches it, and over a chart (where the map is one tap away) once the page has been idle a moment.
 	 */
 	function warmMapPill(node: HTMLAnchorElement): () => void {
-		const events = ['pointerenter', 'pointerdown', 'focus'] as const;
-		for (const e of events) node.addEventListener(e, warmMap, { passive: true });
+		const unwarm = warmMapLink(node);
 		let idle = 0;
 		const timer = hrefs?.map
 			? setTimeout(
@@ -100,7 +99,7 @@
 				)
 			: 0;
 		return () => {
-			for (const e of events) node.removeEventListener(e, warmMap);
+			unwarm();
 			clearTimeout(timer);
 			if (idle && 'cancelIdleCallback' in window) cancelIdleCallback(idle);
 		};

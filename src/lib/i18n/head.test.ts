@@ -79,7 +79,7 @@ describe.each(LOCALES)('%s titles and descriptions in search results', (locale) 
 		for (const h of heads) {
 			expect(h.title, h.title).toMatch(/ \| NatalView$/);
 			expect(h.title.length, h.title).toBeLessThanOrEqual(wide ? 40 : 61);
-			expect(h.description.length, h.description).toBeLessThanOrEqual(wide ? 95 : 170);
+			expect(h.description.length, h.description).toBeLessThanOrEqual(wide ? 95 : 160);
 		}
 		expect(new Set(heads.map((h) => h.title)).size).toBe(SITE_PAGES.length);
 		expect(new Set(heads.map((h) => h.description)).size).toBe(SITE_PAGES.length);

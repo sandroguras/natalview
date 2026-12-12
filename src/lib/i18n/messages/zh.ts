@@ -13,7 +13,7 @@ const zh: Messages = {
 	head: {
 		title: '免费本命星盘查询：在线排盘与解读 | NatalView',
 		description:
-			'免费在线查询本命星盘，无需注册：输入出生日期、时间和地点，查看精准星盘和解读，也可以下载给你自己的 AI。'
+			'免费在线查询本命星盘，无需注册：输入出生日期、时间和地点，查看精准星盘和解读，也可以下载给你常用的 AI。'
 	},
 	notFound: {
 		title: '找不到页面',
@@ -28,13 +28,14 @@ const zh: Messages = {
 		titleBefore: '你出生',
 		titleAccent: '那一刻',
 		titleAfter: '的天空。',
-		lede: '免费在线查询本命星盘，附通俗易懂的解读。也可以下载星盘，交给你自己的 AI。',
+		lede: '免费在线查询本命星盘，附通俗易懂的解读。也可以下载星盘，交给你常用的 AI 解读。',
 		pairTitleBefore: '两片星空，',
 		pairTitleAccent: '交相辉映。',
 		pairLede: '免费在线合盘：把你的本命星盘和你在乎的人的星盘放在一起比较。'
 	},
 	home: {
 		tabsLabel: '本命星盘、合盘、吠陀星盘或占星地图',
+		otherTools: '其他工具',
 		single: '本命盘',
 		pair: '合盘',
 		vedic: '印度占星',
@@ -471,7 +472,7 @@ const zh: Messages = {
 		head: {
 			title: '免费吠陀星盘查询：印度占星在线排盘 | NatalView',
 			description:
-				'免费在线查询吠陀本命盘（印度占星），无需注册：方形星盘、月宿、你当前的大运，以及通俗易懂的解读。'
+				'免费在线查询吠陀星盘（印度占星），无需注册：方形星盘、月宿、你当前的大运，以及通俗易懂的解读。'
 		},
 		titleBefore: '你的星盘，',
 		titleAccent: '以吠陀方式解读。',

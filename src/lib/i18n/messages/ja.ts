@@ -35,6 +35,7 @@ const ja: Messages = {
 	},
 	home: {
 		tabsLabel: 'ホロスコープ、相性、インド占星術、アストロカートグラフィー',
+		otherTools: 'ほかのツール',
 		single: 'ネイタル',
 		pair: '相性',
 		vedic: 'インド占星',
@@ -482,9 +483,9 @@ const ja: Messages = {
 	/** The Vedic (Jyotish) chart page at /vedic. */
 	vedic: {
 		head: {
-			title: 'インド占星術の無料ホロスコープ（ジョーティシュ） | NatalView',
+			title: 'インド占星術（ジョーティシュ）の無料ホロスコープ | NatalView',
 			description:
-				'登録不要・無料でインド占星術（ジョーティシュ）のホロスコープを作成。四角いチャート、ナクシャトラ、いまのダシャーと、わかりやすいリーディングが見られます。'
+				'登録不要・無料でインド占星術（ジョーティシュ）のホロスコープを作成。四角いチャート、ナクシャトラ、いまの大周期（ダシャー）と、わかりやすいリーディングが見られます。'
 		},
 		titleBefore: 'あなたのチャートを、',
 		titleAccent: 'インド占星術で。',

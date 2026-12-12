@@ -31,9 +31,9 @@ const yours = (body: string) => (['Lua', 'Vênus', 'Lilith', 'Fortuna'].includes
 
 const pt: Messages = {
 	head: {
-		title: 'Mapa astral grátis: calcule com interpretação | NatalView',
+		title: 'Mapa astral grátis online, com interpretação | NatalView',
 		description:
-			'Calcule seu mapa astral grátis e sem cadastro: informe data, hora e local de nascimento e veja seu mapa exato com uma leitura, ou baixe para a sua própria IA.'
+			'Calcule seu mapa astral grátis e sem cadastro: informe data, hora e local de nascimento e veja seu mapa exato com uma leitura, ou baixe para usar com a sua IA.'
 	},
 	notFound: {
 		title: 'Página não encontrada',
@@ -48,13 +48,14 @@ const pt: Messages = {
 		titleBefore: 'O céu,',
 		titleAccent: 'no instante',
 		titleAfter: 'em que você chegou.',
-		lede: 'Calcule seu mapa astral grátis, com uma leitura em palavras simples. Você também pode baixar o mapa para a sua própria IA.',
+		lede: 'Calcule seu mapa astral grátis, com uma leitura em palavras simples. Você também pode baixar o mapa para usar com a sua IA.',
 		pairTitleBefore: 'Dois céus,',
 		pairTitleAccent: 'lado a lado.',
 		pairLede: 'Calculadora de sinastria grátis: compare seu mapa astral com o de alguém especial para você.'
 	},
 	home: {
 		tabsLabel: 'Mapa astral, compatibilidade, mapa védico ou mapa-múndi de astrocartografia',
+		otherTools: 'Outras ferramentas',
 		single: 'Astral',
 		pair: 'Casal',
 		vedic: 'Védico',
@@ -512,7 +513,7 @@ const pt: Messages = {
 		head: {
 			title: 'Mapa astral védico grátis (Jyotish): calculadora | NatalView',
 			description:
-				'Calculadora de mapa astral védico (Jyotish) grátis e sem cadastro: o mapa quadrado, os nakshatras, sua dasha atual e uma leitura em palavras simples.'
+				'Calculadora de mapa astral védico (Jyotish) grátis e sem cadastro: o mapa quadrado, os nakshatras, seu período atual (dasha) e uma leitura em palavras simples.'
 		},
 		titleBefore: 'Seu mapa,',
 		titleAccent: 'do jeito védico.',
@@ -694,11 +695,11 @@ const pt: Messages = {
 		head: {
 			title: 'Astrocartografia grátis: mapa e linhas | NatalView',
 			description:
-				'Calculadora de astrocartografia grátis e sem cadastro: as linhas dos seus planetas no mapa-múndi, as cidades que mais combinam com você e as linhas perto de cada uma.'
+				'Astrocartografia grátis e sem cadastro: as linhas dos seus planetas no mapa, as cidades que mais combinam com você e as linhas perto de qualquer cidade.'
 		},
 		titleBefore: 'Seus planetas,',
 		titleAccent: 'no mapa-múndi.',
-		lede: 'Calculadora de astrocartografia grátis: encontre as cidades perto das linhas dos seus planetas que mais combinam com você para o amor, a carreira, o lar e mais.',
+		lede: 'Calculadora de astrocartografia grátis: encontre, perto das linhas dos seus planetas, as cidades que mais combinam com você para o amor, a carreira, o lar e mais.',
 		timeNote:
 			'O mapa-múndi precisa da sua hora de nascimento: cada 4 minutos de erro deslocam as linhas cerca de 100 km.',
 		needTime:

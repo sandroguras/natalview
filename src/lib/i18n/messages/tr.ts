@@ -22,7 +22,7 @@ const tr: Messages = {
 	head: {
 		title: 'Doğum haritası hesaplama: ücretsiz ve yorumlu | NatalView',
 		description:
-			'Ücretsiz doğum haritası hesaplama, üyelik gerekmez: doğum tarihini, saatini ve yerini gir, kesin doğum haritanı yorumuyla gör ya da kendi yapay zekân için indir.'
+			'Ücretsiz doğum haritası hesaplama, üyelik gerekmez: doğum tarihini, saatini ve yerini gir, kesin doğum haritanı ücretsiz yorumuyla birlikte gör.'
 	},
 	notFound: {
 		title: 'Sayfa bulunamadı',
@@ -37,13 +37,14 @@ const tr: Messages = {
 		titleBefore: 'Gökyüzü,',
 		titleAccent: 'dünyaya geldiğin',
 		titleAfter: 'o an.',
-		lede: 'Ücretsiz doğum haritası hesaplama, sade bir dille yazılmış yorumuyla. Haritanı kendi yapay zekân için de indirebilirsin.',
+		lede: 'Ücretsiz doğum haritası hesaplama, sade bir dille yazılmış yorumuyla. Haritanı kendi yapay zekânla kullanmak için de indirebilirsin.',
 		pairTitleBefore: 'İki gökyüzü,',
 		pairTitleAccent: 'yan yana.',
 		pairLede: 'Ücretsiz sinastri hesaplama: doğum haritanı değer verdiğin birinin haritasıyla karşılaştır.'
 	},
 	home: {
 		tabsLabel: 'Doğum haritası, uyum, Vedik harita ya da astrokartografi haritası',
+		otherTools: 'Diğer araçlar',
 		single: 'Doğum',
 		pair: 'Uyum',
 		vedic: 'Vedik',
@@ -655,7 +656,7 @@ const tr: Messages = {
 		head: {
 			title: 'Astrokartografi haritası: ücretsiz hesaplama | NatalView',
 			description:
-				'Ücretsiz astrokartografi hesaplama, üyelik gerekmez: dünya haritasında gezegen çizgilerin, sana en uygun şehirler ve herhangi bir şehrin yakınından geçen çizgiler.'
+				'Ücretsiz astrokartografi hesaplama, üyelik gerekmez: dünya haritasında gezegen çizgilerin, sana en uygun şehirler ve her şehrin yakınından geçen çizgiler.'
 		},
 		titleBefore: 'Gezegenlerin,',
 		titleAccent: 'dünya haritasında.',

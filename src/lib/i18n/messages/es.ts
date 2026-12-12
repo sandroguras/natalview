@@ -31,7 +31,7 @@ const es: Messages = {
 	head: {
 		title: 'Carta natal gratis: calcula tu carta astral | NatalView',
 		description:
-			'Calcula tu carta natal (carta astral) gratis y sin registro: pon tu fecha, hora y lugar de nacimiento y mira tu carta exacta con una lectura, o descárgala para tu IA.'
+			'Calcula tu carta natal (carta astral) gratis y sin registro: introduce tu fecha, hora y lugar de nacimiento y mira tu carta exacta con una lectura gratuita.'
 	},
 	notFound: {
 		title: 'Página no encontrada',
@@ -46,13 +46,14 @@ const es: Messages = {
 		titleBefore: 'El cielo,',
 		titleAccent: 'en el momento',
 		titleAfter: 'en que llegaste.',
-		lede: 'Calcula gratis tu carta natal, con una lectura en palabras sencillas. También puedes descargarla para tu propia IA.',
+		lede: 'Calcula gratis tu carta natal, con una lectura en palabras sencillas. También puedes descargarla para usarla con tu propia IA.',
 		pairTitleBefore: 'Dos cielos,',
 		pairTitleAccent: 'uno junto al otro.',
 		pairLede: 'Calculadora de sinastría gratis: compara tu carta natal con la de alguien que te importa.'
 	},
 	home: {
 		tabsLabel: 'Carta natal, compatibilidad, carta védica o mapa de astrocartografía',
+		otherTools: 'Otras herramientas',
 		single: 'Natal',
 		pair: 'Pareja',
 		vedic: 'Védica',
@@ -510,7 +511,7 @@ const es: Messages = {
 		head: {
 			title: 'Carta natal védica gratis (Jyotish): calculadora | NatalView',
 			description:
-				'Calculadora de carta natal védica (Jyotish) gratis y sin registro: la carta cuadrada, los nakshatras, tu dasha actual y una lectura en palabras sencillas.'
+				'Carta natal védica (Jyotish) gratis y sin registro: la carta cuadrada, los nakshatras, tu periodo actual (dasha) y una lectura en palabras sencillas.'
 		},
 		titleBefore: 'Tu carta,',
 		titleAccent: 'a la manera védica.',
@@ -692,11 +693,11 @@ const es: Messages = {
 		head: {
 			title: 'Astrocartografía gratis: mapa y líneas | NatalView',
 			description:
-				'Calculadora de astrocartografía gratis y sin registro: las líneas de tus planetas en el mapa del mundo, las ciudades que mejor te van y las líneas cerca de cada una.'
+				'Astrocartografía gratis y sin registro: las líneas de tus planetas en el mapa del mundo, las ciudades que mejor te van y las líneas cerca de cualquier ciudad.'
 		},
 		titleBefore: 'Tus planetas,',
 		titleAccent: 'en el mapa del mundo.',
-		lede: 'Calculadora de astrocartografía gratis: encuentra las ciudades cerca de las líneas de tus planetas que mejor te van para el amor, la carrera, el hogar y más.',
+		lede: 'Calculadora de astrocartografía gratis: encuentra, cerca de las líneas de tus planetas, las ciudades que mejor te van para el amor, la carrera, el hogar y más.',
 		timeNote: 'El mapa necesita tu hora de nacimiento: cada 4 minutos de error mueven las líneas unos 100 km.',
 		needTime:
 			'El mapa necesita una hora de nacimiento. La Tierra gira un grado cada cuatro minutos, así que sin ella las líneas podrían pasar por cualquier sitio. Añade la hora, aunque sea aproximada, o mira tu carta sin ella.',

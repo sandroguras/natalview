@@ -44,7 +44,7 @@ const ro: Messages = {
 	head: {
 		title: 'Hartă natală gratuită: calculator cu interpretare | NatalView',
 		description:
-			'Calculator gratuit de hartă natală (astrogramă), fără cont: introdu data, ora și locul nașterii și vezi harta ta exactă cu interpretare sau descarc-o pentru AI.'
+			'Calculator gratuit de hartă natală (astrogramă), fără cont: introdu data, ora și locul nașterii și vezi harta ta exactă cu interpretare în cuvinte simple.'
 	},
 	notFound: {
 		title: 'Pagina nu a fost găsită',
@@ -66,6 +66,7 @@ const ro: Messages = {
 	},
 	home: {
 		tabsLabel: 'Hartă natală, compatibilitate, hartă vedică sau hartă astrocartografică',
+		otherTools: 'Alte instrumente',
 		single: 'Natală',
 		pair: 'Cuplu',
 		vedic: 'Vedică',
@@ -700,11 +701,11 @@ const ro: Messages = {
 		head: {
 			title: 'Astrocartografie gratuită: harta și liniile tale | NatalView',
 			description:
-				'Calculator gratuit de astrocartografie, fără cont: liniile planetelor tale pe harta lumii, orașele care ți se potrivesc cel mai bine și liniile din jurul oricărui oraș.'
+				'Calculator gratuit de astrocartografie, fără cont: liniile planetelor tale pe harta lumii, cele mai bune orașe pentru tine și liniile din jurul oricărui oraș.'
 		},
 		titleBefore: 'Planetele tale,',
 		titleAccent: 'pe harta lumii.',
-		lede: 'Calculator gratuit de astrocartografie: găsește orașele de lângă liniile planetelor tale care ți se potrivesc cel mai bine pentru iubire, carieră, casă și nu numai.',
+		lede: 'Calculator gratuit de astrocartografie: găsește, lângă liniile planetelor tale, orașele care ți se potrivesc cel mai bine pentru iubire, carieră, casă și nu numai.',
 		timeNote: 'Harta are nevoie de ora nașterii: la fiecare 4 minute de eroare, liniile se mută cu circa 100 km.',
 		needTime:
 			'Harta are nevoie de ora nașterii. Pământul se rotește cu un grad la fiecare patru minute, așa că fără ea liniile ar putea trece oriunde. Adaugă ora, chiar și aproximativă, sau vezi-ți harta natală fără ea.',

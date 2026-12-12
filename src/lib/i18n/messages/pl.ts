@@ -59,7 +59,7 @@ const pl: Messages = {
 	head: {
 		title: 'Horoskop urodzeniowy za darmo: kalkulator online | NatalView',
 		description:
-			'Darmowy kalkulator horoskopu urodzeniowego (kosmogramu), bez rejestracji: podaj datę, godzinę i miejsce urodzenia, a zobaczysz dokładny horoskop z interpretacją.'
+			'Darmowy kalkulator horoskopu urodzeniowego, bez rejestracji: podaj datę, godzinę i miejsce urodzenia, a zobaczysz dokładny kosmogram z interpretacją.'
 	},
 	notFound: {
 		title: 'Nie znaleziono strony',
@@ -81,6 +81,7 @@ const pl: Messages = {
 	},
 	home: {
 		tabsLabel: 'Horoskop urodzeniowy, zgodność, horoskop wedyjski albo mapa astrokartograficzna',
+		otherTools: 'Inne narzędzia',
 		single: 'Horoskop',
 		pair: 'Zgodność',
 		vedic: 'Wedyjski',
@@ -534,7 +535,7 @@ const pl: Messages = {
 		head: {
 			title: 'Horoskop wedyjski (Jyotish) za darmo: kalkulator | NatalView',
 			description:
-				'Darmowy kalkulator wedyjskiego horoskopu urodzeniowego (Jyotish), bez rejestracji: kwadratowy horoskop, nakszatry, obecna dasza i odczyt w prostych słowach.'
+				'Darmowy kalkulator horoskopu wedyjskiego (Jyotish), bez rejestracji: kwadratowy horoskop, nakszatry, obecny okres (dasza) i odczyt w prostych słowach.'
 		},
 		titleBefore: 'Twój horoskop,',
 		titleAccent: 'po wedyjsku.',
@@ -715,11 +716,11 @@ const pl: Messages = {
 		head: {
 			title: 'Astrokartografia online za darmo: mapa i linie | NatalView',
 			description:
-				'Darmowy kalkulator astrokartografii, bez rejestracji: linie twoich planet na mapie świata, miasta, które najlepiej do ciebie pasują, i linie blisko dowolnego miasta.'
+				'Darmowy kalkulator astrokartografii, bez rejestracji: linie twoich planet na mapie świata, najlepsze dla ciebie miasta i linie blisko każdego miasta.'
 		},
 		titleBefore: 'Twoje planety,',
 		titleAccent: 'na mapie świata.',
-		lede: 'Darmowy kalkulator astrokartografii: znajdź miasta blisko linii twoich planet, które najlepiej pasują do ciebie pod względem miłości, kariery, domu i nie tylko.',
+		lede: 'Darmowy kalkulator astrokartografii: znajdź blisko linii twoich planet miasta, które najlepiej pasują do ciebie pod względem miłości, kariery, domu i nie tylko.',
 		timeNote: 'Mapa wymaga godziny urodzenia: każde 4 minuty błędu przesuwają linie o około 100 km.',
 		needTime:
 			'Mapa wymaga godziny urodzenia. Ziemia obraca się o jeden stopień co cztery minuty, więc bez niej linie mogłyby przebiegać gdziekolwiek. Dodaj godzinę, nawet przybliżoną, albo zobacz swój horoskop bez niej.',

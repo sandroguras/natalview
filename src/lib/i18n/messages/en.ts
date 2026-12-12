@@ -41,6 +41,8 @@ const en = {
 	home: {
 		/** The four pills over the home form; the label names the list for screen readers. */
 		tabsLabel: 'Natal chart, compatibility, Vedic chart or astrocartography map',
+		/** Names the row of links to the three other tools at the bottom of each page, for screen readers. */
+		otherTools: 'Other tools',
 		/** The visible pill texts: one short word each, so all four fit in one row on a phone. */
 		single: 'Natal',
 		pair: 'Match',
@@ -512,7 +514,7 @@ const en = {
 		head: {
 			title: 'Vedic birth chart calculator, free (Jyotish) | NatalView',
 			description:
-				'Free Vedic birth chart calculator (Jyotish), no signup. See your square chart, nakshatras and current dasha, with a reading in plain words on the page.'
+				'Free Vedic birth chart calculator (Jyotish), no signup. See your square chart, nakshatras and current period (dasha), with a reading in plain words.'
 		},
 		/** The heading: the first line, then the highlighted phrase under it. */
 		titleBefore: 'Your chart,',

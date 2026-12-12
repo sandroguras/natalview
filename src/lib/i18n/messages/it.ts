@@ -35,7 +35,7 @@ const it: Messages = {
 	head: {
 		title: 'Tema natale gratis: calcolo e interpretazione | NatalView',
 		description:
-			'Calcolo del tema natale gratis e senza registrazione: inserisci data, ora e luogo di nascita e vedi il tuo tema esatto con una lettura, o scaricalo per la tua IA.'
+			'Calcolo del tema natale gratis e senza registrazione: inserisci data, ora e luogo di nascita e vedi il tuo tema esatto con una lettura in parole semplici.'
 	},
 	notFound: {
 		title: 'Pagina non trovata',
@@ -50,13 +50,14 @@ const it: Messages = {
 		titleBefore: 'Il cielo',
 		titleAccent: 'nell’istante',
 		titleAfter: 'del tuo arrivo.',
-		lede: 'Calcola gratis il tuo tema natale, con una lettura in parole semplici. Puoi anche scaricarlo per la tua IA.',
+		lede: 'Calcola gratis il tuo tema natale, con una lettura in parole semplici. Puoi anche scaricarlo per usarlo con la tua IA.',
 		pairTitleBefore: 'Due cieli,',
 		pairTitleAccent: 'fianco a fianco.',
 		pairLede: 'Calcolo della sinastria gratis: confronta il tuo tema natale con quello di una persona a cui tieni.'
 	},
 	home: {
 		tabsLabel: 'Tema natale, compatibilità, tema vedico o mappa astrocartografica',
+		otherTools: 'Altri strumenti',
 		single: 'Natale',
 		pair: 'Coppia',
 		vedic: 'Vedico',
@@ -403,7 +404,7 @@ const it: Messages = {
 		head: {
 			title: 'Sinastria gratis: calcolo della compatibilità | NatalView',
 			description:
-				'Calcolo della sinastria gratis e senza registrazione: due temi natali fianco a fianco, gli aspetti tra voi e una lettura della compatibilità direttamente sulla pagina.'
+				'Calcolo della sinastria gratis e senza registrazione: due temi natali fianco a fianco, gli aspetti tra voi e una lettura della vostra compatibilità.'
 		},
 		add: 'Compatibilità: aggiungi una seconda persona',
 		firstPerson: 'Prima persona',
@@ -512,7 +513,7 @@ const it: Messages = {
 		head: {
 			title: 'Tema natale vedico gratis (Jyotish): calcolo | NatalView',
 			description:
-				'Calcolo del tema natale vedico (Jyotish) gratis e senza registrazione: la carta quadrata, i nakshatra, la tua dasha attuale e una lettura in parole semplici.'
+				'Tema natale vedico (Jyotish) gratis e senza registrazione: la carta quadrata, i nakshatra, il tuo periodo attuale (dasha) e una lettura in parole semplici.'
 		},
 		titleBefore: 'Il tuo tema,',
 		titleAccent: 'alla maniera vedica.',
@@ -697,7 +698,7 @@ const it: Messages = {
 		},
 		titleBefore: 'I tuoi pianeti,',
 		titleAccent: 'sulla mappa del mondo.',
-		lede: 'Astrocartografia gratis: trova le città vicine alle linee dei tuoi pianeti, le più adatte a te per l’amore, la carriera, la casa e altro ancora.',
+		lede: 'Astrocartografia gratis: trova, vicino alle linee dei tuoi pianeti, le città più adatte a te per l’amore, la carriera, la casa e altro ancora.',
 		timeNote:
 			'La mappa ha bisogno della tua ora di nascita: ogni 4 minuti di errore spostano le linee di circa 100 km.',
 		needTime:

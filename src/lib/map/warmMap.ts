@@ -21,3 +21,12 @@ export function warmMap(): void {
 	// The worker is started from its address, not imported: a low-priority fetch puts it in the cache.
 	void fetch(workerUrl, { priority: 'low' } as RequestInit).catch(() => {});
 }
+
+/** An attachment for a link to the Map page: fetches the map's code when the pointer, a finger or the keyboard reaches it. */
+export function warmMapLink(node: HTMLAnchorElement): () => void {
+	const events = ['pointerenter', 'pointerdown', 'focus'] as const;
+	for (const e of events) node.addEventListener(e, warmMap, { passive: true });
+	return () => {
+		for (const e of events) node.removeEventListener(e, warmMap);
+	};
+}

@@ -3,6 +3,7 @@
 	import { i18n } from '$lib/i18n/locale.svelte';
 	import { pagePath, type SitePage } from '$lib/i18n/locales';
 	import { tabSwitchProps } from '$lib/share/pairState';
+	import { warmMapLink } from '$lib/map/warmMap';
 	import { warmLink } from '$lib/ui/warm';
 	import type { HomeTab, Pill } from './homeTabs';
 	import { isInPage, otherPills, PILL_PAGE } from './pills';
@@ -39,7 +40,7 @@
 	}
 </script>
 
-<nav aria-label={m.home.tabsLabel}>
+<nav aria-label={m.home.otherTools}>
 	<ul>
 		{#each otherPills(page) as key (key)}
 			<li>
@@ -50,6 +51,7 @@
 					data-warm
 					onclick={(e) => follow(e, key)}
 					{@attach warmLink}
+					{@attach key === 'map' ? warmMapLink : undefined}
 				>
 					{m.home[`${key}Full`]}
 				</a>
@@ -88,8 +90,8 @@
 		outline: 2px solid var(--metal);
 		outline-offset: 2px;
 	}
-	/* Phones: one under another at full width, so long names never leave a ragged row. */
-	@media (max-width: 30em) {
+	/* Phones: one under another at full width. The longest names need about 40em to stay in one row. */
+	@media (max-width: 40em) {
 		ul {
 			flex-direction: column;
 		}

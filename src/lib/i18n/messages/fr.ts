@@ -55,7 +55,7 @@ const fr: Messages = {
 	head: {
 		title: 'Thème astral gratuit : calcul et interprétation | NatalView',
 		description:
-			'Calcul de thème astral (carte du ciel) gratuit et sans inscription : entrez votre date, heure et lieu de naissance pour voir votre thème exact et son interprétation.'
+			'Thème astral (carte du ciel) gratuit et sans inscription : entrez vos date, heure et lieu de naissance pour voir votre thème exact et son interprétation.'
 	},
 	notFound: {
 		title: 'Page introuvable',
@@ -70,13 +70,14 @@ const fr: Messages = {
 		titleBefore: 'Le ciel,',
 		titleAccent: 'à l’instant',
 		titleAfter: 'de votre arrivée.',
-		lede: 'Calculez votre thème astral gratuitement, avec une interprétation en mots simples. Vous pouvez aussi le télécharger pour votre propre IA.',
+		lede: 'Calculez votre thème astral gratuitement, avec une interprétation en mots simples. Vous pouvez aussi le télécharger pour le consulter avec votre IA.',
 		pairTitleBefore: 'Deux ciels,',
 		pairTitleAccent: 'côte à côte.',
 		pairLede: 'Calcul de synastrie gratuit : comparez votre thème astral à celui d’une personne qui vous est chère.'
 	},
 	home: {
 		tabsLabel: 'Thème astral, compatibilité, thème védique ou carte d’astrocartographie',
+		otherTools: 'Autres outils',
 		single: 'Astral',
 		pair: 'Duo',
 		vedic: 'Védique',
@@ -428,7 +429,7 @@ const fr: Messages = {
 		head: {
 			title: 'Synastrie gratuite : compatibilité astrologique | NatalView',
 			description:
-				'Calcul de synastrie gratuit et sans inscription : deux thèmes astraux côte à côte, les aspects entre vous et une lecture de votre compatibilité directement sur la page.'
+				'Calcul de synastrie gratuit et sans inscription : deux thèmes astraux côte à côte, les aspects entre vous et une lecture de votre compatibilité.'
 		},
 		add: 'Compatibilité : ajouter une deuxième personne',
 		firstPerson: 'Première personne',
@@ -538,7 +539,7 @@ const fr: Messages = {
 		head: {
 			title: 'Thème védique gratuit (Jyotish) : calcul en ligne | NatalView',
 			description:
-				'Calcul de thème astral védique (Jyotish) gratuit et sans inscription : la carte carrée, les nakshatras, votre dasha actuelle et une lecture en mots simples.'
+				'Thème astral védique (Jyotish) gratuit et sans inscription : la carte carrée, les nakshatras, votre période actuelle (dasha) et une lecture en mots simples.'
 		},
 		titleBefore: 'Votre thème,',
 		titleAccent: 'à la manière védique.',
@@ -721,11 +722,11 @@ const fr: Messages = {
 		head: {
 			title: 'Astrocartographie gratuite : carte et lignes | NatalView',
 			description:
-				'Calcul d’astrocartographie gratuit et sans inscription : les lignes de vos planètes sur la carte du monde, les villes faites pour vous et les lignes près de chaque ville.'
+				'Astrocartographie gratuite et sans inscription : les lignes de vos planètes sur la carte du monde, vos meilleures villes et les lignes près de toute ville.'
 		},
 		titleBefore: 'Vos planètes,',
 		titleAccent: 'sur la carte du monde.',
-		lede: 'Calcul d’astrocartographie gratuit : trouvez les villes proches des lignes de vos planètes, les plus favorables pour l’amour, la carrière, le foyer et plus encore.',
+		lede: 'Calcul d’astrocartographie gratuit : trouvez, près des lignes de vos planètes, les villes les plus favorables pour l’amour, la carrière, le foyer et plus encore.',
 		timeNote:
 			'La carte a besoin de votre heure de naissance : chaque erreur de 4 minutes déplace les lignes d’environ 100 km.',
 		needTime:
