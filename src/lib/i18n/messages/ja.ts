@@ -28,10 +28,10 @@ const ja: Messages = {
 		titleBefore: 'あなたが生まれた',
 		titleAccent: 'その瞬間',
 		titleAfter: 'の空。',
-		lede: '正確なチャートを、ここで無料のリーディングとともに。ダウンロードして、お使いのAIに渡すこともできます。',
+		lede: '出生図を作成すると、無料で解説が読めます。出生図をダウンロードして、お使いのAIに渡すこともできます。',
 		pairTitleBefore: 'ふたつの空、',
 		pairTitleAccent: '寄り添って。',
-		pairLede: 'あなたと、大切な人。ふたりのチャートが重なり合うところを見てみましょう。'
+		pairLede: 'あなたと大切な人の出生図を比べてみましょう。'
 	},
 	home: {
 		tabsLabel: 'ホロスコープ、相性、インド占星術、アストロカートグラフィー',
@@ -80,7 +80,7 @@ const ja: Messages = {
 		overlapSecond: (offset: string) => `2回目（${offset}）`,
 		gap: 'この地域では時計が進められたため、この時刻は存在しませんでした。',
 		gapUse: (time: string) => `${time}を使う`,
-		outOfRange: '計算できるのは1800年から2399年までの出生です。',
+		outOfRange: '1900年1月1日から今日までの生年月日を入力してください。',
 		settings: '設定',
 		zodiac: '黄道帯',
 		tropical: 'トロピカル',

@@ -44,7 +44,7 @@ const ro: Messages = {
 	head: {
 		title: 'NatalView: harta ta natală exactă, gratuită și gata pentru AI',
 		description:
-			'Harta ta natală exactă, gratuit și fără cont. Primește o interpretare gratuită chiar aici sau descarc-o pentru asistentul tău AI.'
+			'Harta ta natală exactă, gratuită și fără cont. Primește o interpretare gratuită chiar aici sau descarc-o pentru asistentul tău AI.'
 	},
 	notFound: {
 		title: 'Pagina nu a fost găsită',
@@ -59,10 +59,10 @@ const ro: Messages = {
 		titleBefore: 'Cerul',
 		titleAccent: 'în clipa',
 		titleAfter: 'în care ai venit pe lume.',
-		lede: 'Harta ta exactă, cu o interpretare gratuită chiar aici. Sau descarc-o pentru asistentul tău AI.',
+		lede: 'Descoperă-ți harta natală și citește interpretarea gratuită sau descarcă harta pentru asistentul tău AI.',
 		pairTitleBefore: 'Două ceruri,',
 		pairTitleAccent: 'alături.',
-		pairLede: 'Tu și cineva la care ții: vezi unde se întâlnesc hărțile voastre.'
+		pairLede: 'Compară harta ta natală cu cea a unei persoane dragi.'
 	},
 	home: {
 		tabsLabel: 'Hartă natală, compatibilitate, hartă vedică sau hartă astrocartografică',
@@ -92,8 +92,8 @@ const ro: Messages = {
 		calendarTitle: 'Alege din calendar',
 		time: 'Ora',
 		unknownTime: 'Nu știu ora nașterii',
-		future: 'Data este în viitor. Introdu o dată de naștere până la ziua de azi.',
-		tooEarly: 'Calculăm hărți pentru nașteri începând cu 1900.',
+		future: 'Data nașterii nu poate fi în viitor.',
+		tooEarly: 'Introdu o dată de naștere începând cu 1 ianuarie 1900.',
 		offsetLabel: 'Decalaj față de UTC',
 		offsetSave: 'salvează',
 		offsetCancel: 'anulează',
@@ -113,7 +113,7 @@ const ro: Messages = {
 		overlapSecond: (offset: string) => `A doua (${offset})`,
 		gap: 'Aici ceasurile au fost date înainte, așa că această oră nu a existat.',
 		gapUse: (time: string) => `Folosește ${time}`,
-		outOfRange: 'Putem calcula nașteri între 1800 și 2399.',
+		outOfRange: 'Introdu o dată de naștere între 1 ianuarie 1900 și azi.',
 		settings: 'Setări',
 		zodiac: 'Zodiac',
 		tropical: 'Tropical',
@@ -132,7 +132,7 @@ const ro: Messages = {
 		meanNode: 'Nod mediu',
 		trueNode: 'Nod adevărat',
 		cast: 'Calculează-mi harta',
-		privacy: 'Calculat în browserul tău. Nimic nu se salvează pe un server.'
+		privacy: 'Harta se calculează în browserul tău. Datele nu se salvează pe server.'
 	},
 	place: {
 		label: 'Locul nașterii',
@@ -518,7 +518,7 @@ const ro: Messages = {
 		head: {
 			title: 'Hartă vedică (Jyotish): hartă natală gratuită cu nakshatre și dasha | NatalView',
 			description:
-				'Harta ta natală vedică, gratuit și fără cont: harta pătrată, nakshatrele, perioada ta actuală și o interpretare scrisă chiar pe pagină.'
+				'Harta ta natală vedică, gratuită și fără cont: harta pătrată, nakshatrele, perioada ta actuală și o interpretare scrisă chiar pe pagină.'
 		},
 		titleBefore: 'Harta ta,',
 		titleAccent: 'în stil vedic.',
@@ -700,7 +700,7 @@ const ro: Messages = {
 		head: {
 			title: 'Astrocartografie gratuită: unde sunt planetele tale cele mai puternice | NatalView',
 			description:
-				'Harta ta astrocartografică, gratuit și fără cont: unde răsărea, apunea sau era la zenit fiecare planetă din harta ta natală și ce linii trec aproape de orice oraș.'
+				'Harta ta astrocartografică, gratuită și fără cont: unde răsărea, apunea sau era la zenit fiecare planetă din harta ta natală și ce linii trec aproape de orice oraș.'
 		},
 		titleBefore: 'Planetele tale,',
 		titleAccent: 'pe harta lumii.',

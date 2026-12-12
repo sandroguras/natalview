@@ -74,10 +74,10 @@ const pl: Messages = {
 		titleBefore: 'Niebo',
 		titleAccent: 'w chwili',
 		titleAfter: 'twoich narodzin.',
-		lede: 'Twój dokładny horoskop z darmowym odczytem tutaj. Albo pobierz go dla własnej AI.',
+		lede: 'Przeczytaj bezpłatną interpretację swojego horoskopu urodzeniowego lub pobierz go dla asystenta AI.',
 		pairTitleBefore: 'Dwa nieba,',
 		pairTitleAccent: 'jedno spotkanie.',
-		pairLede: 'Ty i ktoś, na kim ci zależy: zobacz, gdzie spotykają się wasze horoskopy.'
+		pairLede: 'Porównaj swój horoskop urodzeniowy z horoskopem bliskiej ci osoby.'
 	},
 	home: {
 		tabsLabel: 'Horoskop urodzeniowy, zgodność, horoskop wedyjski albo mapa astrokartograficzna',
@@ -127,7 +127,7 @@ const pl: Messages = {
 		overlapSecond: (offset: string) => `Druga (${offset})`,
 		gap: 'Zegary przestawiono tu do przodu, więc ta godzina nie istniała.',
 		gapUse: (time: string) => `Wybierz ${time}`,
-		outOfRange: 'Możemy obliczyć horoskopy dla urodzeń od 1800 do 2399 roku.',
+		outOfRange: 'Podaj datę urodzenia od 1 stycznia 1900 roku do dzisiaj.',
 		settings: 'Ustawienia',
 		zodiac: 'Zodiak',
 		tropical: 'Tropikalny',
