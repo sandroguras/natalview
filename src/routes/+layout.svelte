@@ -29,8 +29,8 @@
 </script>
 
 <svelte:head>
-	<!-- A page with its own head (the bot's privacy policy) is not the home page in every language. -->
-	{#if !page.data.ownHead}
+	<!-- A page with its own head (the bot's privacy policy, the error page) is not the home page in every language. -->
+	{#if !page.data.ownHead && !page.error}
 		<title>{head.title}</title>
 		<meta name="description" content={head.description} />
 		<link rel="canonical" href={head.canonical} />

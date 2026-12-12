@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { LOCALES, LOCALE_INFO, pagePath, pickLocale } from './locales';
+import { addressLocale, LOCALES, LOCALE_INFO, pagePath, pickLocale } from './locales';
 import { loadMessages } from './index';
 
 describe('pickLocale', () => {
@@ -43,13 +43,28 @@ describe('LOCALE_INFO', () => {
 		expect(LOCALE_INFO.zh.intl).toBe('zh-CN');
 	});
 	it('has a short label for the compact switcher; Ukrainian is UA, not UK (United Kingdom)', () => {
-		expect(LOCALES.map((l) => LOCALE_INFO[l].short)).toEqual(['EN', 'RU', 'UA', 'PL', 'RO', 'IT', 'ES', 'PT', 'FR', 'DE', 'TR', '中文', '日本語']);
+		expect(LOCALES.map((l) => LOCALE_INFO[l].short)).toEqual([
+			'EN',
+			'RU',
+			'UA',
+			'PL',
+			'RO',
+			'IT',
+			'ES',
+			'PT',
+			'FR',
+			'DE',
+			'TR',
+			'中文',
+			'日本語'
+		]);
 	});
 });
 
 describe('the paid button', () => {
 	it('no longer promises compatibility (owner, 2026-11-07)', async () => {
-		const words = /compatib|kompatib|kompatyb|zgodno|dopasow|совмест|сумісн|uyum|相性|合盘|配对|Partnerschaft|affinit/i;
+		const words =
+			/compatib|kompatib|kompatyb|zgodno|dopasow|совмест|сумісн|uyum|相性|合盘|配对|Partnerschaft|affinit/i;
 		for (const l of LOCALES) {
 			const m = await loadMessages(l);
 			expect(m.buttons.deep, l).not.toMatch(words);
@@ -66,5 +81,21 @@ describe('pagePath', () => {
 	it('puts the Vedic page in a folder under the language root', () => {
 		expect(pagePath('en', 'vedic')).toBe('/vedic/');
 		expect(pagePath('ru', 'vedic')).toBe('/ru/vedic/');
+	});
+});
+
+describe('addressLocale', () => {
+	it('uses the lang folder of a page that exists', () => {
+		expect(addressLocale('ru', '/[[lang=lang]]/vedic', '/ru/vedic/')).toBe('ru');
+		expect(addressLocale(undefined, '/[[lang=lang]]', '/')).toBe('en');
+	});
+	it('reads the first folder of a missing page, so its 404 page is in that language', () => {
+		expect(addressLocale(undefined, null, '/de/typo/')).toBe('de');
+		expect(addressLocale(undefined, null, '/ja')).toBe('ja');
+		expect(addressLocale(undefined, null, '/typo/')).toBe('en');
+		expect(addressLocale(undefined, null, '/')).toBe('en');
+	});
+	it('never takes the first folder of a page that exists', () => {
+		expect(addressLocale(undefined, '/api/reading', '/ru/x')).toBe('en');
 	});
 });

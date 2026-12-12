@@ -2,12 +2,34 @@ import type { Messages } from '../index';
 
 /** Key paths that are rightly identical to English in this language (e.g. a planet name). */
 export const sameAsEnglish: string[] = [
-	'pair.numbered', 'pair.aspect', 'pair.orb', 'reading.orb',
-	'bodies.venus', 'bodies.jupiter', 'bodies.saturn', 'bodies.uranus', 'bodies.pluto',
-	'bodies.lilith', 'bodies.chiron', 'bodies.vertex', 'signs[9]',
-	'form.zodiac', 'form.tropical', 'table.modes.fixed', 'table.modes.mutable', 'table.separatingShort', 'share.incognito',
-	'vedic.d9', 'vedic.table.nakshatra', 'vedic.table.pada',
-	'astro.line', 'astro.places.km', 'astro.kindShort.asc', 'astro.kindShort.dsc', 'astro.kindShort.mc', 'astro.kindShort.ic'
+	'pair.numbered',
+	'pair.aspect',
+	'pair.orb',
+	'reading.orb',
+	'bodies.venus',
+	'bodies.jupiter',
+	'bodies.saturn',
+	'bodies.uranus',
+	'bodies.pluto',
+	'bodies.lilith',
+	'bodies.chiron',
+	'bodies.vertex',
+	'signs[9]',
+	'form.zodiac',
+	'form.tropical',
+	'table.modes.fixed',
+	'table.modes.mutable',
+	'table.separatingShort',
+	'share.incognito',
+	'vedic.d9',
+	'vedic.table.nakshatra',
+	'vedic.table.pada',
+	'astro.line',
+	'astro.places.km',
+	'astro.kindShort.asc',
+	'astro.kindShort.dsc',
+	'astro.kindShort.mc',
+	'astro.kindShort.ic'
 ];
 
 /** Romanian counts: 1 punct, 2–19 puncte, 20 de puncte (Intl: one, few, other). */
@@ -21,7 +43,17 @@ const CONJUNCTIONS: Record<string, string> = { one: 'conjuncție', few: 'conjunc
 const ro: Messages = {
 	head: {
 		title: 'NatalView: harta ta natală exactă, gratuită și gata pentru AI',
-		description: 'Harta ta natală exactă, gratuit și fără cont. Primește o interpretare gratuită chiar aici sau descarc-o pentru asistentul tău AI.'
+		description:
+			'Harta ta natală exactă, gratuit și fără cont. Primește o interpretare gratuită chiar aici sau descarc-o pentru asistentul tău AI.'
+	},
+	notFound: {
+		title: 'Pagina nu a fost găsită',
+		heading: 'Această pagină nu e pe cer',
+		lede: 'Linkul poate fi vechi sau greșit scris. Hărțile salvate sunt încă în acest browser.',
+		home: 'Înapoi la harta ta',
+		or: 'sau deschide',
+		error: 'Ceva nu a mers bine',
+		errorLede: 'Încearcă din nou peste puțin timp. Hărțile salvate sunt încă în acest browser.'
 	},
 	hero: {
 		titleBefore: 'Cerul',
@@ -72,9 +104,11 @@ const ro: Messages = {
 		offsetLmt: 'timp mediu local',
 		offsetDst: 'ora de vară',
 		pre1970: 'Verifică decalajul UTC pentru nașterile dinainte de 1970',
-		lmtNote: 'Înainte de fusurile orare standard, ceasurile urmau soarele. Pentru acest loc folosim timpul mediu local.',
+		lmtNote:
+			'Înainte de fusurile orare standard, ceasurile urmau soarele. Pentru acest loc folosim timpul mediu local.',
 		limitedTesting: 'Acest an a fost testat mai puțin. Pozițiile ar trebui totuși să fie exacte.',
-		overlap: (tz: string) => `Această oră a existat de două ori în fusul ${tz}, pentru că ceasurile au fost date înapoi. Pe care o alegi?`,
+		overlap: (tz: string) =>
+			`Această oră a existat de două ori în fusul ${tz}, pentru că ceasurile au fost date înapoi. Pe care o alegi?`,
 		overlapFirst: (offset: string) => `Prima (${offset})`,
 		overlapSecond: (offset: string) => `A doua (${offset})`,
 		gap: 'Aici ceasurile au fost date înainte, așa că această oră nu a existat.',
@@ -86,8 +120,13 @@ const ro: Messages = {
 		sidereal: 'Sideral (Lahiri)',
 		houses: 'Case',
 		houseSystems: {
-			placidus: 'Placidus', 'whole-sign': 'Semne întregi', koch: 'Koch', equal: 'Egale',
-			porphyry: 'Porphyry', regiomontanus: 'Regiomontanus', campanus: 'Campanus'
+			placidus: 'Placidus',
+			'whole-sign': 'Semne întregi',
+			koch: 'Koch',
+			equal: 'Egale',
+			porphyry: 'Porphyry',
+			regiomontanus: 'Regiomontanus',
+			campanus: 'Campanus'
 		},
 		node: 'Nod lunar',
 		meanNode: 'Nod mediu',
@@ -130,7 +169,8 @@ const ro: Messages = {
 		sharedChart: 'Hartă distribuită',
 		mismatch: 'Ceva pare în neregulă cu acest calcul',
 		polarHouses: 'Sistemul Placidus nu e definit atât de departe de ecuator, așa că afișăm casele Porphyry.',
-		unknownTime: 'Ora nașterii este necunoscută: poziția Lunii poate varia cu până la 7°, iar casele și Ascendentul sunt ascunse.',
+		unknownTime:
+			'Ora nașterii este necunoscută: poziția Lunii poate varia cu până la 7°, iar casele și Ascendentul sunt ascunse.',
 		readingFocus: 'Tema interpretării',
 		imageError: 'Nu am putut crea imaginea. Încearcă fișierul text.'
 	},
@@ -187,10 +227,19 @@ const ro: Messages = {
 		placeholder: 'De exemplu: de ce îmi vine greu să încetinesc?',
 		placeholderOther: 'De exemplu: ce o ajută pe această persoană să se liniștească?',
 		examplesLabel: 'Sau alege:',
-		examples: ['Ce fel de muncă mi se potrivește?', 'De ce am nevoie în dragoste?', 'Cum îmi refac cel mai bine forțele?'],
-		examplesOther: ['Ce fel de muncă i se potrivește acestei persoane?', 'De ce are nevoie această persoană în dragoste?', 'Cum își reface cel mai bine forțele această persoană?'],
+		examples: [
+			'Ce fel de muncă mi se potrivește?',
+			'De ce am nevoie în dragoste?',
+			'Cum îmi refac cel mai bine forțele?'
+		],
+		examplesOther: [
+			'Ce fel de muncă i se potrivește acestei persoane?',
+			'De ce are nevoie această persoană în dragoste?',
+			'Cum își reface cel mai bine forțele această persoană?'
+		],
 		ask: 'Întreabă',
-		privacy: 'Întrebarea ta și harta (pozițiile planetelor, niciodată un nume) sunt trimise către Claude de la Anthropic, care scrie răspunsul. Nu sunt folosite pentru antrenare, iar noi nu le păstrăm. Nu scrie nimic din ce n-ai vrea să trimiți.',
+		privacy:
+			'Întrebarea ta și harta (pozițiile planetelor, niciodată un nume) sunt trimise către Claude de la Anthropic, care scrie răspunsul. Nu sunt folosite pentru antrenare, iar noi nu le păstrăm. Nu scrie nimic din ce n-ai vrea să trimiți.',
 		notice: 'Nu păstrăm răspunsurile. Copiază un răspuns dacă vrei să-l păstrezi.',
 		asked: 'Întrebarea',
 		short: 'Pe scurt',
@@ -221,14 +270,21 @@ const ro: Messages = {
 		getPair: 'Obține interpretarea compatibilității',
 		openPair: 'Deschide interpretarea compatibilității',
 		sub: (topic: string) => `scrisă aici, doar pentru tine: ${topic}`,
-		privacy: 'Harta ta (pozițiile planetelor, niciodată numele tău) este trimisă către Claude de la Anthropic, care scrie interpretarea. Nu este folosită pentru antrenare, iar noi nu păstrăm nici harta, nici interpretarea.',
+		privacy:
+			'Harta ta (pozițiile planetelor, niciodată numele tău) este trimisă către Claude de la Anthropic, care scrie interpretarea. Nu este folosită pentru antrenare, iar noi nu păstrăm nici harta, nici interpretarea.',
 		title: (topic: string) => `Interpretarea ta · ${topic}`,
 		titlePair: (topic: string) => `Compatibilitatea voastră · ${topic}`,
 		close: 'Închide',
 		notice: 'Nu păstrăm interpretarea ta. Dacă părăsești sau reîncarci pagina, dispare, așa că salveaz-o înainte să pleci.',
 		writing: 'Îți scriem interpretarea…',
 		/** Shown one after another under the turning wheel while the reading is being written. */
-		steps: ['Privim Soarele, Luna și planetele…', 'Citim aspectele dintre planete…', 'Vedem cum se sprijină planetele între ele…', 'Observăm unde trag în direcții diferite…', 'Căutăm temele cele mai puternice…'],
+		steps: [
+			'Privim Soarele, Luna și planetele…',
+			'Citim aspectele dintre planete…',
+			'Vedem cum se sprijină planetele între ele…',
+			'Observăm unde trag în direcții diferite…',
+			'Căutăm temele cele mai puternice…'
+		],
 		strengths: 'Puncte forte',
 		watchOut: 'Puncte de atenție',
 		summary: 'Pe scurt',
@@ -313,18 +369,46 @@ const ro: Messages = {
 		work: 'Carieră și menire',
 		year: 'Anul care vine'
 	},
-	signs: ['Berbec', 'Taur', 'Gemeni', 'Rac', 'Leu', 'Fecioară', 'Balanță', 'Scorpion', 'Săgetător', 'Capricorn', 'Vărsător', 'Pești'],
+	signs: [
+		'Berbec',
+		'Taur',
+		'Gemeni',
+		'Rac',
+		'Leu',
+		'Fecioară',
+		'Balanță',
+		'Scorpion',
+		'Săgetător',
+		'Capricorn',
+		'Vărsător',
+		'Pești'
+	],
 	bodies: {
-		sun: 'Soare', moon: 'Lună', mercury: 'Mercur', venus: 'Venus', mars: 'Marte', jupiter: 'Jupiter', saturn: 'Saturn',
-		uranus: 'Uranus', neptune: 'Neptun', pluto: 'Pluto', node: 'Nod', lilith: 'Lilith', chiron: 'Chiron',
-		fortune: 'Fortuna', vertex: 'Vertex', asc: 'ASC', mc: 'MC'
+		sun: 'Soare',
+		moon: 'Lună',
+		mercury: 'Mercur',
+		venus: 'Venus',
+		mars: 'Marte',
+		jupiter: 'Jupiter',
+		saturn: 'Saturn',
+		uranus: 'Uranus',
+		neptune: 'Neptun',
+		pluto: 'Pluto',
+		node: 'Nod',
+		lilith: 'Lilith',
+		chiron: 'Chiron',
+		fortune: 'Fortuna',
+		vertex: 'Vertex',
+		asc: 'ASC',
+		mc: 'MC'
 	},
 	aspects: { conjunction: 'conjuncție', sextile: 'sextil', square: 'careu', trine: 'trigon', opposition: 'opoziție' },
 	pair: {
 		/** Title and description of the page opened on Compatibility (/compatibility/), for search and link previews. */
 		head: {
 			title: 'Compatibilitate după data nașterii: sinastrie gratuită pentru doi | NatalView',
-			description: 'Compară gratuit două hărți natale, fără cont: ambele roți una lângă alta, aspectele dintre voi și o interpretare scrisă chiar pe pagină.'
+			description:
+				'Compară gratuit două hărți natale, fără cont: ambele roți una lângă alta, aspectele dintre voi și o interpretare scrisă chiar pe pagină.'
 		},
 		add: 'Compatibilitate: adaugă a doua persoană',
 		firstPerson: 'Prima persoană',
@@ -332,7 +416,8 @@ const ro: Messages = {
 		secondTitle: 'A doua persoană',
 		next: 'Continuă: a doua persoană',
 		edit: 'Modifică',
-		secondLocal: 'Harta celei de-a doua persoane se calculează în browserul tău. Nimic nu se salvează pe un server.',
+		secondLocal:
+			'Harta celei de-a doua persoane se calculează în browserul tău. Nimic nu se salvează pe un server.',
 		sameSettings: (s: string) => `Aceleași setări ca la prima hartă: ${s}`,
 		show: 'Arată compatibilitatea',
 		cancel: 'Anulează',
@@ -421,7 +506,8 @@ const ro: Messages = {
 		forgetAsk: (name: string) => `Uiți de ${name}?`,
 		forgetAll: 'Uită toate persoanele',
 		forgetAllAsk: 'Uiți toate persoanele salvate în acest browser?',
-		storage: 'Salvate doar în acest browser, pe acest dispozitiv. Dacă ștergi datele site-ului din browser, dispar și ele.',
+		storage:
+			'Salvate doar în acest browser, pe acest dispozitiv. Dacă ștergi datele site-ului din browser, dispar și ele.',
 		failed: 'Acest browser nu a permis salvarea. Ferestrele private o blochează adesea.',
 		orSomeoneNew: 'sau cineva nou',
 		newChart: 'Hartă nouă',
@@ -431,7 +517,8 @@ const ro: Messages = {
 	vedic: {
 		head: {
 			title: 'Hartă vedică (Jyotish): hartă natală gratuită cu nakshatre și dasha | NatalView',
-			description: 'Harta ta natală vedică, gratuit și fără cont: harta pătrată, nakshatrele, perioada ta actuală și o interpretare scrisă chiar pe pagină.'
+			description:
+				'Harta ta natală vedică, gratuit și fără cont: harta pătrată, nakshatrele, perioada ta actuală și o interpretare scrisă chiar pe pagină.'
 		},
 		titleBefore: 'Harta ta,',
 		titleAccent: 'în stil vedic.',
@@ -453,12 +540,57 @@ const ro: Messages = {
 		},
 		lagna: 'Lagna',
 		lagnaPlain: 'ascendent',
-		sanskrit: { sun: 'Surya', moon: 'Chandra', mars: 'Mangala', mercury: 'Budha', jupiter: 'Guru', venus: 'Shukra', saturn: 'Shani', rahu: 'Rahu', ketu: 'Ketu' },
-		abbr: { lagna: 'As', sun: 'Su', moon: 'Mo', mars: 'Ma', mercury: 'Me', jupiter: 'Ju', venus: 'Ve', saturn: 'Sa', rahu: 'Ra', ketu: 'Ke' },
+		sanskrit: {
+			sun: 'Surya',
+			moon: 'Chandra',
+			mars: 'Mangala',
+			mercury: 'Budha',
+			jupiter: 'Guru',
+			venus: 'Shukra',
+			saturn: 'Shani',
+			rahu: 'Rahu',
+			ketu: 'Ketu'
+		},
+		abbr: {
+			lagna: 'As',
+			sun: 'Su',
+			moon: 'Mo',
+			mars: 'Ma',
+			mercury: 'Me',
+			jupiter: 'Ju',
+			venus: 'Ve',
+			saturn: 'Sa',
+			rahu: 'Ra',
+			ketu: 'Ke'
+		},
 		nakshatras: [
-			'Ashwini', 'Bharani', 'Krittika', 'Rohini', 'Mrigashira', 'Ardra', 'Punarvasu', 'Pushya', 'Ashlesha',
-			'Magha', 'Purva Phalguni', 'Uttara Phalguni', 'Hasta', 'Chitra', 'Swati', 'Vishakha', 'Anuradha', 'Jyeshtha',
-			'Mula', 'Purva Ashadha', 'Uttara Ashadha', 'Shravana', 'Dhanishta', 'Shatabhisha', 'Purva Bhadrapada', 'Uttara Bhadrapada', 'Revati'
+			'Ashwini',
+			'Bharani',
+			'Krittika',
+			'Rohini',
+			'Mrigashira',
+			'Ardra',
+			'Punarvasu',
+			'Pushya',
+			'Ashlesha',
+			'Magha',
+			'Purva Phalguni',
+			'Uttara Phalguni',
+			'Hasta',
+			'Chitra',
+			'Swati',
+			'Vishakha',
+			'Anuradha',
+			'Jyeshtha',
+			'Mula',
+			'Purva Ashadha',
+			'Uttara Ashadha',
+			'Shravana',
+			'Dhanishta',
+			'Shatabhisha',
+			'Purva Bhadrapada',
+			'Uttara Bhadrapada',
+			'Revati'
 		],
 		period: {
 			now: 'Perioada ta acum',
@@ -471,10 +603,12 @@ const ro: Messages = {
 			until: (name: string, date: string) => `${name} până în ${date}`
 		},
 		unknown: {
-			chandra: 'Casele sunt numărate de la semnul Lunii (Chandra lagna), pentru că ora nașterii este necunoscută.',
+			chandra:
+				'Casele sunt numărate de la semnul Lunii (Chandra lagna), pentru că ora nașterii este necunoscută.',
 			noHouses: 'În această zi Luna își schimbă semnul, așa că fără ora nașterii harta nu are case.',
 			southOnly: 'Afișată în stil sud-indian: cel nord-indian are nevoie de casa 1.',
-			noDasha: 'Perioadele și navamsa au nevoie de ora nașterii: o oră mută datele cu luni întregi. Adaugă ora nașterii ca să le vezi.'
+			noDasha:
+				'Perioadele și navamsa au nevoie de ora nașterii: o oră mută datele cu luni întregi. Adaugă ora nașterii ca să le vezi.'
 		},
 		skipLabel: 'Hartă vedică. Apasă pentru a sări peste animație.',
 		sharedChart: 'O hartă vedică distribuită de cineva',
@@ -497,7 +631,8 @@ const ro: Messages = {
 				'- Menționează pozițiile concrete pe care se bazează fiecare idee.',
 				'- La final, invită-mă să pun întrebări suplimentare.'
 			],
-			unknownTime: 'Ora nașterii nu este cunoscută: nu există Lagna și nici perioade. Casele, dacă apar, se numără de la Lună.'
+			unknownTime:
+				'Ora nașterii nu este cunoscută: nu există Lagna și nici perioade. Casele, dacă apar, se numără de la Lună.'
 		}
 	},
 	sky: {
@@ -526,13 +661,33 @@ const ro: Messages = {
 			opposition: (t: string, n: string) => `${t} în opoziție cu ${n}`
 		},
 		natal: {
-			sun: 'Soarele tău', moon: 'Luna ta', mercury: 'Mercurul tău', venus: 'Venus a ta', mars: 'Marte al tău',
-			jupiter: 'Jupiterul tău', saturn: 'Saturnul tău', asc: 'Ascendentul tău', mc: 'Mijlocul Cerului tău'
+			sun: 'Soarele tău',
+			moon: 'Luna ta',
+			mercury: 'Mercurul tău',
+			venus: 'Venus a ta',
+			mars: 'Marte al tău',
+			jupiter: 'Jupiterul tău',
+			saturn: 'Saturnul tău',
+			asc: 'Ascendentul tău',
+			mc: 'Mijlocul Cerului tău'
 		},
-		theme: { jupiter: 'creștere și noroc', saturn: 'încercări și structură', uranus: 'schimbare bruscă', neptune: 'vise și ceață', pluto: 'transformare profundă' },
+		theme: {
+			jupiter: 'creștere și noroc',
+			saturn: 'încercări și structură',
+			uranus: 'schimbare bruscă',
+			neptune: 'vise și ceață',
+			pluto: 'transformare profundă'
+		},
 		area: {
-			sun: 'în identitatea ta', moon: 'în emoțiile tale', mercury: 'în felul în care gândești și vorbești', venus: 'în dragoste și bani', mars: 'în energie și furie',
-			jupiter: 'în speranțele și convingerile tale', saturn: 'în îndatoririle tale', asc: 'în felul în care te văd ceilalți', mc: 'în carieră și reputație'
+			sun: 'în identitatea ta',
+			moon: 'în emoțiile tale',
+			mercury: 'în felul în care gândești și vorbești',
+			venus: 'în dragoste și bani',
+			mars: 'în energie și furie',
+			jupiter: 'în speranțele și convingerile tale',
+			saturn: 'în îndatoririle tale',
+			asc: 'în felul în care te văd ceilalți',
+			mc: 'în carieră și reputație'
 		},
 		meaning: (theme: string, area: string) => `${theme} ${area}`,
 		overall: 'În ansamblu',
@@ -544,13 +699,15 @@ const ro: Messages = {
 	astro: {
 		head: {
 			title: 'Astrocartografie gratuită: unde sunt planetele tale cele mai puternice | NatalView',
-			description: 'Harta ta astrocartografică, gratuit și fără cont: unde răsărea, apunea sau era la zenit fiecare planetă din harta ta natală și ce linii trec aproape de orice oraș.'
+			description:
+				'Harta ta astrocartografică, gratuit și fără cont: unde răsărea, apunea sau era la zenit fiecare planetă din harta ta natală și ce linii trec aproape de orice oraș.'
 		},
 		titleBefore: 'Planetele tale,',
 		titleAccent: 'pe harta lumii.',
 		lede: 'Află orașele care ți se potrivesc cel mai bine din punct de vedere astrologic: pentru iubire, carieră, casă și nu numai. Sunt locurile de lângă liniile planetelor tale din minutul nașterii tale.',
 		timeNote: 'Harta are nevoie de ora nașterii: la fiecare 4 minute de eroare, liniile se mută cu circa 100 km.',
-		needTime: 'Harta are nevoie de ora nașterii. Pământul se rotește cu un grad la fiecare patru minute, așa că fără ea liniile ar putea trece oriunde. Adaugă ora, chiar și aproximativă, sau vezi-ți harta natală fără ea.',
+		needTime:
+			'Harta are nevoie de ora nașterii. Pământul se rotește cu un grad la fiecare patru minute, așa că fără ea liniile ar putea trece oriunde. Adaugă ora, chiar și aproximativă, sau vezi-ți harta natală fără ea.',
 		seeChart: 'Vezi harta mea natală fără oră',
 		showMap: 'Arată-mi cele mai bune orașe',
 		kinds: { asc: 'la răsărit', dsc: 'la apus', mc: 'la zenit', ic: 'la nadir' },
@@ -558,7 +715,14 @@ const ro: Messages = {
 		/** „Venus la răsărit”, „Saturn la nadir”. */
 		line: (planet: string, kind: string) => `${planet} ${kind}`,
 		/** What the places are ranked for: the pills over the map. */
-		themes: { overall: 'Per ansamblu', love: 'Iubire', career: 'Carieră', home: 'Casă și liniște', luck: 'Noroc și creștere', creative: 'Creativitate' },
+		themes: {
+			overall: 'Per ansamblu',
+			love: 'Iubire',
+			career: 'Carieră',
+			home: 'Casă și liniște',
+			luck: 'Noroc și creștere',
+			creative: 'Creativitate'
+		},
 		themesLabel: 'La ce sunt bune locurile',
 		map: {
 			label: 'Harta lumii cu liniile planetelor tale și locurile care ți se potrivesc',
@@ -576,7 +740,8 @@ const ro: Messages = {
 			back: 'Toate locurile',
 			why: (city: string) => `De ce ${city}`,
 			/** „Venus la zenit, la 60 km est de Moscova”. */
-			near: (line: string, km: string, side: 'east' | 'west') => `${line}, la ${km} km spre ${side === 'east' ? 'est' : 'vest'}`,
+			near: (line: string, km: string, side: 'east' | 'west') =>
+				`${line}, la ${km} km spre ${side === 'east' ? 'est' : 'vest'}`,
 			through: (line: string) => `${line}, chiar prin oraș`,
 			also: (list: string) => `Tot în apropiere: ${list}.`
 		},
@@ -591,17 +756,28 @@ const ro: Messages = {
 			/** "ar fi Balanță": the sign names stay in the nominative. */
 			angles: (rising: string, mc: string) => `Aici Ascendentul tău ar fi ${rising}, iar Mijlocul Cerului, ${mc}.`
 		},
-		download: { text: 'Locurile ca text', imageSub: 'PNG · harta și locurile tale', textSub: '.txt · locurile tale pentru fiecare temă' },
+		download: {
+			text: 'Locurile ca text',
+			imageSub: 'PNG · harta și locurile tale',
+			textSub: '.txt · locurile tale pentru fiecare temă'
+		},
 		share: { nativeTitle: 'Harta mea astrocartografică' },
 		image: { brand: 'Astrocartografie' },
 		reading: {
 			more: 'Acest oraș pentru altă temă',
 			get: 'Obține interpretarea orașului',
 			open: 'Deschide interpretarea orașului',
-			privacy: 'Harta ta (pozițiile planetelor, niciodată numele tău sau datele de naștere) și numele acestui oraș sunt trimise către Claude de la Anthropic, care scrie interpretarea. Nu sunt folosite pentru antrenare, iar noi nu le păstrăm.'
+			privacy:
+				'Harta ta (pozițiile planetelor, niciodată numele tău sau datele de naștere) și numele acestui oraș sunt trimise către Claude de la Anthropic, care scrie interpretarea. Nu sunt folosite pentru antrenare, iar noi nu le păstrăm.'
 		},
-		pair: { show: 'Arată locurile pentru voi doi', title: 'Locuri pentru voi doi', sub: 'Țări după cel mai bun oraș pentru amândoi: aproape de liniile fiecăruia.', back: 'Înapoi la harta mea' },
-		reflect: 'Pentru autocunoaștere: liniile descriu tendințe pe care astrologii le văd în anumite locuri. Nu sunt sfaturi de a te muta sau de a călători.'
+		pair: {
+			show: 'Arată locurile pentru voi doi',
+			title: 'Locuri pentru voi doi',
+			sub: 'Țări după cel mai bun oraș pentru amândoi: aproape de liniile fiecăruia.',
+			back: 'Înapoi la harta mea'
+		},
+		reflect:
+			'Pentru autocunoaștere: liniile descriu tendințe pe care astrologii le văd în anumite locuri. Nu sunt sfaturi de a te muta sau de a călători.'
 	},
 	/** "Questions people ask" at the bottom of each chart page, also given to search engines as FAQ markup. */
 	faq: {
@@ -661,32 +837,92 @@ const ro: Messages = {
 			}
 		},
 		natal: [
-			{ q: 'Este NatalView gratuit?', a: 'Da. Harta, tabelul complet al pozițiilor și interpretarea de pe această pagină sunt gratuite și nu e nevoie de cont.' },
-			{ q: 'Am nevoie de ora exactă a nașterii?', a: 'Pentru Ascendent și case, da: Ascendentul se schimbă cam la fiecare două ore. Fără oră primești totuși fiecare planetă în semnul ei; doar bifează „Nu știu ora nașterii”.' },
-			{ q: 'Ce zodiac și ce sistem de case folosește?', a: 'Zodiacul tropical și casele Placidus, ca la majoritatea astrologilor occidentali. În Setări poți trece la zodiacul sideral sau la alt sistem de case, de exemplu semne întregi, Koch sau case egale.' },
-			{ q: 'Cât de exactă este harta?', a: 'Pozițiile provin din Swiss Ephemeris, aceleași date pe care le folosesc programele profesionale de astrologie, pentru minutul și locul exact al nașterii tale, cu fusul orar și ora de vară din acea zi.' },
-			{ q: 'Datele mele de naștere sunt stocate?', a: 'Nu. Harta ta se calculează în browserul tău, iar data, ora, locul nașterii și numele tău nu ies niciodată din el. O interpretare trimite doar harta calculată și nu se păstrează nimic.' }
+			{
+				q: 'Este NatalView gratuit?',
+				a: 'Da. Harta, tabelul complet al pozițiilor și interpretarea de pe această pagină sunt gratuite și nu e nevoie de cont.'
+			},
+			{
+				q: 'Am nevoie de ora exactă a nașterii?',
+				a: 'Pentru Ascendent și case, da: Ascendentul se schimbă cam la fiecare două ore. Fără oră primești totuși fiecare planetă în semnul ei; doar bifează „Nu știu ora nașterii”.'
+			},
+			{
+				q: 'Ce zodiac și ce sistem de case folosește?',
+				a: 'Zodiacul tropical și casele Placidus, ca la majoritatea astrologilor occidentali. În Setări poți trece la zodiacul sideral sau la alt sistem de case, de exemplu semne întregi, Koch sau case egale.'
+			},
+			{
+				q: 'Cât de exactă este harta?',
+				a: 'Pozițiile provin din Swiss Ephemeris, aceleași date pe care le folosesc programele profesionale de astrologie, pentru minutul și locul exact al nașterii tale, cu fusul orar și ora de vară din acea zi.'
+			},
+			{
+				q: 'Datele mele de naștere sunt stocate?',
+				a: 'Nu. Harta ta se calculează în browserul tău, iar data, ora, locul nașterii și numele tău nu ies niciodată din el. O interpretare trimite doar harta calculată și nu se păstrează nimic.'
+			}
 		],
 		pair: [
-			{ q: 'Cum funcționează aici compatibilitatea?', a: 'Ambele hărți natale sunt calculate și puse una lângă alta. Aspectele dintre planetele unei persoane și cele ale celeilalte arată unde vă înțelegeți ușor și unde apar frecări, așa cum citesc astrologii sinastria.' },
-			{ q: 'E nevoie de ora exactă a nașterii pentru ambele persoane?', a: 'Ajută, dar nu e obligatoriu. Fără oră, Ascendentul și casele acelei persoane sunt lăsate deoparte, dar planetele se compară în continuare.' },
-			{ q: 'Este gratuit?', a: 'Da. Ambele hărți, tabelul aspectelor dintre ele și interpretarea de pe această pagină sunt gratuite, fără cont.' },
-			{ q: 'Se stochează ceva?', a: 'Nu. Ambele hărți se calculează în browserul tău și nimic despre vreuna dintre persoane nu se salvează pe un server. O interpretare trimite doar hărțile calculate și nu se păstrează nimic.' }
+			{
+				q: 'Cum funcționează aici compatibilitatea?',
+				a: 'Ambele hărți natale sunt calculate și puse una lângă alta. Aspectele dintre planetele unei persoane și cele ale celeilalte arată unde vă înțelegeți ușor și unde apar frecări, așa cum citesc astrologii sinastria.'
+			},
+			{
+				q: 'E nevoie de ora exactă a nașterii pentru ambele persoane?',
+				a: 'Ajută, dar nu e obligatoriu. Fără oră, Ascendentul și casele acelei persoane sunt lăsate deoparte, dar planetele se compară în continuare.'
+			},
+			{
+				q: 'Este gratuit?',
+				a: 'Da. Ambele hărți, tabelul aspectelor dintre ele și interpretarea de pe această pagină sunt gratuite, fără cont.'
+			},
+			{
+				q: 'Se stochează ceva?',
+				a: 'Nu. Ambele hărți se calculează în browserul tău și nimic despre vreuna dintre persoane nu se salvează pe un server. O interpretare trimite doar hărțile calculate și nu se păstrează nimic.'
+			}
 		],
 		vedic: [
-			{ q: 'Care dintre ele e corect?', a: 'Amândouă, pentru ceea ce măsoară. Zodiacul occidental urmează anotimpurile, cel vedic urmează stelele. Astrologia occidentală îl citește pe primul, Jyotish l-a citit dintotdeauna pe al doilea.' },
-			{ q: 'Am nevoie de ora nașterii?', a: 'Pentru Ascendent, da: se schimbă cam la fiecare două ore. Soarele nu are nevoie de ea, iar Luna doar rareori, în ziua în care își schimbă semnul. Fără oră, casele se numără de la semnul Lunii (Chandra lagna).' },
-			{ q: 'De ce mi se mută Soarele, dar nu și Ascendentul?', a: 'Un punct se mută doar dacă se află în primele 24° ale semnului său occidental. Punctele tale stau la grade diferite, așa că pot ajunge în locuri diferite.' },
-			{ q: 'Se stochează ceva?', a: 'Nu. Harta ta se calculează în browserul tău, iar datele tale de naștere nu ies niciodată din el. O interpretare trimite doar harta calculată și nu se păstrează nimic.' },
-			{ q: 'Ce ayanamsa și ce case folosește?', a: 'Ayanamsa Lahiri, cea mai folosită în India, și casele pe semne întregi, ca în Jyotish-ul clasic.' },
-			{ q: 'Ce sunt perioadele (dasha)?', a: 'Sistemul Vimshottari dasha împarte viața în perioade, fiecare guvernată de o planetă. Pagina arată perioada în care te afli acum, subperioada ei și când se încheie acea subperioadă.' }
+			{
+				q: 'Care dintre ele e corect?',
+				a: 'Amândouă, pentru ceea ce măsoară. Zodiacul occidental urmează anotimpurile, cel vedic urmează stelele. Astrologia occidentală îl citește pe primul, Jyotish l-a citit dintotdeauna pe al doilea.'
+			},
+			{
+				q: 'Am nevoie de ora nașterii?',
+				a: 'Pentru Ascendent, da: se schimbă cam la fiecare două ore. Soarele nu are nevoie de ea, iar Luna doar rareori, în ziua în care își schimbă semnul. Fără oră, casele se numără de la semnul Lunii (Chandra lagna).'
+			},
+			{
+				q: 'De ce mi se mută Soarele, dar nu și Ascendentul?',
+				a: 'Un punct se mută doar dacă se află în primele 24° ale semnului său occidental. Punctele tale stau la grade diferite, așa că pot ajunge în locuri diferite.'
+			},
+			{
+				q: 'Se stochează ceva?',
+				a: 'Nu. Harta ta se calculează în browserul tău, iar datele tale de naștere nu ies niciodată din el. O interpretare trimite doar harta calculată și nu se păstrează nimic.'
+			},
+			{
+				q: 'Ce ayanamsa și ce case folosește?',
+				a: 'Ayanamsa Lahiri, cea mai folosită în India, și casele pe semne întregi, ca în Jyotish-ul clasic.'
+			},
+			{
+				q: 'Ce sunt perioadele (dasha)?',
+				a: 'Sistemul Vimshottari dasha împarte viața în perioade, fiecare guvernată de o planetă. Pagina arată perioada în care te afli acum, subperioada ei și când se încheie acea subperioadă.'
+			}
 		],
 		astro: [
-			{ q: 'Ce este astrocartografia?', a: 'Este harta ta natală așezată pe harta lumii: liniile de-a lungul cărora fiecare planetă răsărea, apunea, era la zenit sau la nadir în minutul nașterii tale. Astrologii o folosesc când se gândesc unde să locuiască, să lucreze sau să călătorească.' },
-			{ q: 'Am nevoie de ora exactă a nașterii?', a: 'Da. Pământul se rotește cu un grad la fiecare patru minute, așa că o eroare de 4 minute mută fiecare linie cu circa 100 km la ecuator. Fără oră nu există hartă.' },
-			{ q: 'Cât de aproape trebuie să fie o linie ca să conteze?', a: 'Până la circa 300 km, o linie este de obicei considerată puternică, iar până la circa 700 km se mai simte. Mai departe de atât nu mai apare în lista unui oraș.' },
-			{ q: 'Ar trebui să mă mut din cauza unei linii?', a: 'Nu. Liniile descriu tendințe pe care astrologii le văd în anumite locuri și sunt pentru autocunoaștere. O mutare depinde de mult mai multe lucruri decât o hartă.' },
-			{ q: 'Se trimite ceva undeva?', a: 'Pentru harta lumii nu se trimite nimic: este desenată în browserul tău pe baza unor date cartografice care vin odată cu site-ul, iar datele tale de naștere și orașele pe care le verifici nu ies niciodată din browser. Doar când ceri interpretarea unui oraș, pozițiile planetelor din harta ta natală și numele acelui oraș sunt trimise către Claude de la Anthropic, care scrie interpretarea. Numele tău și datele de naștere nu sunt trimise niciodată.' }
+			{
+				q: 'Ce este astrocartografia?',
+				a: 'Este harta ta natală așezată pe harta lumii: liniile de-a lungul cărora fiecare planetă răsărea, apunea, era la zenit sau la nadir în minutul nașterii tale. Astrologii o folosesc când se gândesc unde să locuiască, să lucreze sau să călătorească.'
+			},
+			{
+				q: 'Am nevoie de ora exactă a nașterii?',
+				a: 'Da. Pământul se rotește cu un grad la fiecare patru minute, așa că o eroare de 4 minute mută fiecare linie cu circa 100 km la ecuator. Fără oră nu există hartă.'
+			},
+			{
+				q: 'Cât de aproape trebuie să fie o linie ca să conteze?',
+				a: 'Până la circa 300 km, o linie este de obicei considerată puternică, iar până la circa 700 km se mai simte. Mai departe de atât nu mai apare în lista unui oraș.'
+			},
+			{
+				q: 'Ar trebui să mă mut din cauza unei linii?',
+				a: 'Nu. Liniile descriu tendințe pe care astrologii le văd în anumite locuri și sunt pentru autocunoaștere. O mutare depinde de mult mai multe lucruri decât o hartă.'
+			},
+			{
+				q: 'Se trimite ceva undeva?',
+				a: 'Pentru harta lumii nu se trimite nimic: este desenată în browserul tău pe baza unor date cartografice care vin odată cu site-ul, iar datele tale de naștere și orașele pe care le verifici nu ies niciodată din browser. Doar când ceri interpretarea unui oraș, pozițiile planetelor din harta ta natală și numele acelui oraș sunt trimise către Claude de la Anthropic, care scrie interpretarea. Numele tău și datele de naștere nu sunt trimise niciodată.'
+			}
 		]
 	}
 };

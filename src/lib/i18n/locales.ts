@@ -35,7 +35,19 @@ export const STORAGE_KEY = 'natal-lang';
 
 /** Language tag for hreflang: Brazilian Portuguese and Simplified Chinese are named explicitly. */
 export const HREFLANG: Record<Locale, string> = {
-	en: 'en', ru: 'ru', uk: 'uk', pl: 'pl', ro: 'ro', it: 'it', es: 'es', pt: 'pt-BR', fr: 'fr', de: 'de', tr: 'tr', zh: 'zh-Hans', ja: 'ja'
+	en: 'en',
+	ru: 'ru',
+	uk: 'uk',
+	pl: 'pl',
+	ro: 'ro',
+	it: 'it',
+	es: 'es',
+	pt: 'pt-BR',
+	fr: 'fr',
+	de: 'de',
+	tr: 'tr',
+	zh: 'zh-Hans',
+	ja: 'ja'
 };
 
 /** Path of a language's page: English at the root. */
@@ -52,7 +64,17 @@ export type SitePage = (typeof SITE_PAGES)[number];
 /** Path of a page in a language: the other pages are folders under the language's root. */
 export const pagePath = (l: Locale, page: SitePage) => (page === 'home' ? localePath(l) : `${localePath(l)}${page}/`);
 
-export const isLocale = (s: string | null | undefined): s is Locale => !!s && (LOCALES as readonly string[]).includes(s);
+export const isLocale = (s: string | null | undefined): s is Locale =>
+	!!s && (LOCALES as readonly string[]).includes(s);
+
+/**
+ * The language of an address: its `lang` folder, or for an address that matched no page (route id null) its first
+ * folder, so /ru/typo/ gets the 404 page in Russian. Anything else is English.
+ */
+export function addressLocale(lang: string | undefined, routeId: string | null, pathname: string): Locale {
+	const code = lang ?? (routeId === null ? pathname.split('/')[1] : undefined);
+	return isLocale(code) ? code : 'en';
+}
 
 /** Traditional Chinese (Taiwan, Hong Kong, Macau): we only have Simplified, which would be the wrong script. */
 const TRADITIONAL_CHINESE = /^zh-(hant|tw|hk|mo)\b/i;

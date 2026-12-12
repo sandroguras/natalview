@@ -5,14 +5,33 @@ export const checkedOnPhone: string[] = ['buttons.copyLink'];
 
 /** Key paths that are rightly identical to English in this language (e.g. a planet name). */
 export const sameAsEnglish: string[] = [
-	'pair.numbered', 'pair.orb', 'reading.orb', 'bodies.mars', 'bodies.lilith', 'bodies.vertex',
-	'astro.kindShort.asc', 'astro.kindShort.dsc', 'astro.kindShort.mc', 'astro.kindShort.ic', 'astro.places.km'
+	'pair.numbered',
+	'pair.orb',
+	'reading.orb',
+	'bodies.mars',
+	'bodies.lilith',
+	'bodies.vertex',
+	'astro.kindShort.asc',
+	'astro.kindShort.dsc',
+	'astro.kindShort.mc',
+	'astro.kindShort.ic',
+	'astro.places.km'
 ];
 
 const tr: Messages = {
 	head: {
 		title: 'NatalView: kesin doğum haritan, ücretsiz ve yapay zekâ için hazır',
-		description: 'Kesin doğum haritan, ücretsiz ve üyelik gerektirmeden. Ücretsiz yorumunu burada al ya da kendi yapay zekân için indir.'
+		description:
+			'Kesin doğum haritan, ücretsiz ve üyelik gerektirmeden. Ücretsiz yorumunu burada al ya da kendi yapay zekân için indir.'
+	},
+	notFound: {
+		title: 'Sayfa bulunamadı',
+		heading: 'Bu sayfa gökyüzünde yok',
+		lede: 'Bağlantı eski ya da hatalı yazılmış olabilir. Kaydettiğin haritalar hâlâ bu tarayıcıda.',
+		home: 'Haritana dön',
+		or: 'ya da aç',
+		error: 'Bir şeyler ters gitti',
+		errorLede: 'Biraz sonra yeniden dene. Kaydettiğin haritalar hâlâ bu tarayıcıda.'
 	},
 	hero: {
 		titleBefore: 'Gökyüzü,',
@@ -63,7 +82,8 @@ const tr: Messages = {
 		offsetLmt: 'yerel ortalama saat',
 		offsetDst: 'yaz saati',
 		pre1970: '1970 öncesi doğumlarda UTC farkını kontrol et',
-		lmtNote: 'Standart saat dilimlerinden önce saatler güneşe göre ayarlanırdı. Bu yer için yerel ortalama saati kullanıyoruz.',
+		lmtNote:
+			'Standart saat dilimlerinden önce saatler güneşe göre ayarlanırdı. Bu yer için yerel ortalama saati kullanıyoruz.',
 		limitedTesting: 'Bu yıl için az sayıda test yapıldı. Konumlar yine de doğru olmalı.',
 		overlap: (tz: string) => `Saatler geri alındığı için bu saat ${tz} saat diliminde iki kez yaşandı. Hangisi?`,
 		overlapFirst: (offset: string) => `Birincisi (${offset})`,
@@ -77,8 +97,13 @@ const tr: Messages = {
 		sidereal: 'Sideral (Lahiri)',
 		houses: 'Evler',
 		houseSystems: {
-			placidus: 'Placidus', 'whole-sign': 'Tam Burç', koch: 'Koch', equal: 'Eşit',
-			porphyry: 'Porphyry', regiomontanus: 'Regiomontanus', campanus: 'Campanus'
+			placidus: 'Placidus',
+			'whole-sign': 'Tam Burç',
+			koch: 'Koch',
+			equal: 'Eşit',
+			porphyry: 'Porphyry',
+			regiomontanus: 'Regiomontanus',
+			campanus: 'Campanus'
 		},
 		node: 'Ay Düğümü',
 		meanNode: 'Ortalama düğüm',
@@ -179,9 +204,14 @@ const tr: Messages = {
 		placeholderOther: 'Örneğin: Bu kişinin huzur bulmasına ne yardımcı olur?',
 		examplesLabel: 'Ya da birini seç:',
 		examples: ['Bana nasıl bir iş uyar?', 'Aşkta neye ihtiyacım var?', 'En iyi nasıl enerji toplarım?'],
-		examplesOther: ['Bu kişiye nasıl bir iş uyar?', 'Bu kişinin aşkta neye ihtiyacı var?', 'Bu kişi en iyi nasıl enerji toplar?'],
+		examplesOther: [
+			'Bu kişiye nasıl bir iş uyar?',
+			'Bu kişinin aşkta neye ihtiyacı var?',
+			'Bu kişi en iyi nasıl enerji toplar?'
+		],
 		ask: 'Sor',
-		privacy: 'Cevabı yazabilmesi için sorun ve harita (yalnızca gezegen konumları, asla bir ad değil) Anthropic’in Claude modeline gönderilir. Eğitim için kullanılmaz; ikisini de saklamayız. Göndermek istemediğin hiçbir şeyi yazma.',
+		privacy:
+			'Cevabı yazabilmesi için sorun ve harita (yalnızca gezegen konumları, asla bir ad değil) Anthropic’in Claude modeline gönderilir. Eğitim için kullanılmaz; ikisini de saklamayız. Göndermek istemediğin hiçbir şeyi yazma.',
 		notice: 'Cevapları saklamıyoruz. Saklamak istediğin cevabı kopyala.',
 		asked: 'Sorun',
 		short: 'Kısaca',
@@ -212,14 +242,21 @@ const tr: Messages = {
 		getPair: 'Uyum yorumunu al',
 		openPair: 'Uyum yorumunu aç',
 		sub: (topic: string) => `burada, sadece senin için yazılır: ${topic}`,
-		privacy: 'Yorumu yazabilmesi için haritan (adın değil, yalnızca gezegen konumları) Anthropic’in Claude modeline gönderilir. Eğitim için kullanılmaz; haritanı da yorumunu da saklamayız.',
+		privacy:
+			'Yorumu yazabilmesi için haritan (adın değil, yalnızca gezegen konumları) Anthropic’in Claude modeline gönderilir. Eğitim için kullanılmaz; haritanı da yorumunu da saklamayız.',
 		title: (topic: string) => `Yorumun · ${topic}`,
 		titlePair: (topic: string) => `Uyumunuz · ${topic}`,
 		close: 'Kapat',
 		notice: 'Yorumunu saklamıyoruz. Bu sayfadan çıkarsan ya da sayfayı yenilersen kaybolur; gitmeden önce kaydet.',
 		writing: 'Yorumun yazılıyor…',
 		/** Shown one after another under the turning wheel while the reading is being written. */
-		steps: ['Güneş, Ay ve gezegenler inceleniyor…', 'Gezegenler arasındaki açılar okunuyor…', 'Gezegenlerin birbirini nasıl desteklediğine bakılıyor…', 'Birbirleriyle çatıştıkları noktalar bulunuyor…', 'En güçlü temalar aranıyor…'],
+		steps: [
+			'Güneş, Ay ve gezegenler inceleniyor…',
+			'Gezegenler arasındaki açılar okunuyor…',
+			'Gezegenlerin birbirini nasıl desteklediğine bakılıyor…',
+			'Birbirleriyle çatıştıkları noktalar bulunuyor…',
+			'En güçlü temalar aranıyor…'
+		],
 		strengths: 'Güçlü yanlar',
 		watchOut: 'Dikkat edilecekler',
 		summary: 'Tek paragrafta',
@@ -253,7 +290,8 @@ const tr: Messages = {
 		hint: 'Kısa bir açıklama için bir gezegenin adına ya da bir açıya dokun.',
 		inSign: (body: string, sign: string) => `${body} ${sign} burcunda`,
 		house: (n: number) => `${n}. ev`,
-		aspectTitle: (aspect: string, orb: string, applying: boolean) => `${aspect}, orb ${orb}°, ${applying ? 'yaklaşan' : 'ayrılan'}`,
+		aspectTitle: (aspect: string, orb: string, applying: boolean) =>
+			`${aspect}, orb ${orb}°, ${applying ? 'yaklaşan' : 'ayrılan'}`,
 		applyingShort: 'y',
 		separatingShort: 'a',
 		elementsLabel: 'Elementler ve nitelikler',
@@ -304,16 +342,31 @@ const tr: Messages = {
 	},
 	signs: ['Koç', 'Boğa', 'İkizler', 'Yengeç', 'Aslan', 'Başak', 'Terazi', 'Akrep', 'Yay', 'Oğlak', 'Kova', 'Balık'],
 	bodies: {
-		sun: 'Güneş', moon: 'Ay', mercury: 'Merkür', venus: 'Venüs', mars: 'Mars', jupiter: 'Jüpiter', saturn: 'Satürn',
-		uranus: 'Uranüs', neptune: 'Neptün', pluto: 'Plüton', node: 'Ay Düğümü', lilith: 'Lilith', chiron: 'Kiron',
-		fortune: 'Şans Noktası', vertex: 'Vertex', asc: 'ASC', mc: 'MC'
+		sun: 'Güneş',
+		moon: 'Ay',
+		mercury: 'Merkür',
+		venus: 'Venüs',
+		mars: 'Mars',
+		jupiter: 'Jüpiter',
+		saturn: 'Satürn',
+		uranus: 'Uranüs',
+		neptune: 'Neptün',
+		pluto: 'Plüton',
+		node: 'Ay Düğümü',
+		lilith: 'Lilith',
+		chiron: 'Kiron',
+		fortune: 'Şans Noktası',
+		vertex: 'Vertex',
+		asc: 'ASC',
+		mc: 'MC'
 	},
 	aspects: { conjunction: 'kavuşum', sextile: 'altmışlık', square: 'kare', trine: 'üçgen', opposition: 'karşıt' },
 	pair: {
 		/** Title and description of the page opened on Compatibility (/compatibility/), for search and link previews. */
 		head: {
 			title: 'Doğum tarihine göre burç uyumu: iki kişi için ücretsiz sinastri haritası | NatalView',
-			description: 'İki doğum haritasını ücretsiz ve üyelik gerektirmeden karşılaştır: iki harita yan yana, aranızdaki açılar ve sayfada yazılan bir yorum.'
+			description:
+				'İki doğum haritasını ücretsiz ve üyelik gerektirmeden karşılaştır: iki harita yan yana, aranızdaki açılar ve sayfada yazılan bir yorum.'
 		},
 		add: 'Uyum: ikinci bir kişi ekle',
 		firstPerson: 'Birinci kişi',
@@ -410,7 +463,8 @@ const tr: Messages = {
 		forgetAsk: (name: string) => `${name} unutulsun mu?`,
 		forgetAll: 'Hepsini unut',
 		forgetAllAsk: 'Bu tarayıcıda kayıtlı herkes unutulsun mu?',
-		storage: 'Yalnızca bu cihazdaki bu tarayıcıda saklanır. Tarayıcının site verilerini temizlersen bunlar da silinir.',
+		storage:
+			'Yalnızca bu cihazdaki bu tarayıcıda saklanır. Tarayıcının site verilerini temizlersen bunlar da silinir.',
 		failed: 'Bu tarayıcı kaydetmeye izin vermedi. Gizli pencereler bunu genellikle engeller.',
 		orSomeoneNew: 'ya da yeni biri',
 		newChart: 'Yeni harita',
@@ -420,7 +474,8 @@ const tr: Messages = {
 	vedic: {
 		head: {
 			title: 'Vedik astroloji (Jyotish): nakşatralar ve daşalarla ücretsiz doğum haritası | NatalView',
-			description: 'Vedik doğum haritan, ücretsiz ve üyelik gerektirmeden: kare harita, nakşatralar, şu anki dönemin ve sayfada yazılan bir yorum.'
+			description:
+				'Vedik doğum haritan, ücretsiz ve üyelik gerektirmeden: kare harita, nakşatralar, şu anki dönemin ve sayfada yazılan bir yorum.'
 		},
 		titleBefore: 'Haritan,',
 		titleAccent: 'Vedik usulle.',
@@ -442,12 +497,57 @@ const tr: Messages = {
 		},
 		lagna: 'Lagna',
 		lagnaPlain: 'Yükselen',
-		sanskrit: { sun: 'Surya', moon: 'Çandra', mars: 'Mangala', mercury: 'Budha', jupiter: 'Guru', venus: 'Şukra', saturn: 'Şani', rahu: 'Rahu', ketu: 'Ketu' },
-		abbr: { lagna: 'As', sun: 'Su', moon: 'Mo', mars: 'Ma', mercury: 'Me', jupiter: 'Ju', venus: 'Ve', saturn: 'Sa', rahu: 'Ra', ketu: 'Ke' },
+		sanskrit: {
+			sun: 'Surya',
+			moon: 'Çandra',
+			mars: 'Mangala',
+			mercury: 'Budha',
+			jupiter: 'Guru',
+			venus: 'Şukra',
+			saturn: 'Şani',
+			rahu: 'Rahu',
+			ketu: 'Ketu'
+		},
+		abbr: {
+			lagna: 'As',
+			sun: 'Su',
+			moon: 'Mo',
+			mars: 'Ma',
+			mercury: 'Me',
+			jupiter: 'Ju',
+			venus: 'Ve',
+			saturn: 'Sa',
+			rahu: 'Ra',
+			ketu: 'Ke'
+		},
 		nakshatras: [
-			'Aşvini', 'Bharani', 'Krittika', 'Rohini', 'Mrigaşira', 'Ardra', 'Punarvasu', 'Puşya', 'Aşleşa',
-			'Magha', 'Purva Phalguni', 'Uttara Phalguni', 'Hasta', 'Çitra', 'Svati', 'Vişakha', 'Anuradha', 'Jyeştha',
-			'Mula', 'Purva Aşadha', 'Uttara Aşadha', 'Şravana', 'Dhanişta', 'Şatabhişa', 'Purva Bhadrapada', 'Uttara Bhadrapada', 'Revati'
+			'Aşvini',
+			'Bharani',
+			'Krittika',
+			'Rohini',
+			'Mrigaşira',
+			'Ardra',
+			'Punarvasu',
+			'Puşya',
+			'Aşleşa',
+			'Magha',
+			'Purva Phalguni',
+			'Uttara Phalguni',
+			'Hasta',
+			'Çitra',
+			'Svati',
+			'Vişakha',
+			'Anuradha',
+			'Jyeştha',
+			'Mula',
+			'Purva Aşadha',
+			'Uttara Aşadha',
+			'Şravana',
+			'Dhanişta',
+			'Şatabhişa',
+			'Purva Bhadrapada',
+			'Uttara Bhadrapada',
+			'Revati'
 		],
 		period: {
 			now: 'Şu anki dönemin',
@@ -463,7 +563,8 @@ const tr: Messages = {
 			chandra: 'Doğum saati bilinmediği için evler Ay’ın burcundan sayılır (Çandra lagna).',
 			noHouses: 'Ay bu gün burç değiştiriyor, bu yüzden doğum saati olmadan haritada ev yok.',
 			southOnly: 'Güney Hint stilinde gösteriliyor: Kuzey Hint stili için birinci ev gerekir.',
-			noDasha: 'Dönemler ve navamşa için doğum saati gerekir: bir saat, tarihleri aylarca kaydırır. Görmek için doğum saatini ekle.'
+			noDasha:
+				'Dönemler ve navamşa için doğum saati gerekir: bir saat, tarihleri aylarca kaydırır. Görmek için doğum saatini ekle.'
 		},
 		skipLabel: 'Vedik harita. Animasyonu geçmek için bas.',
 		sharedChart: 'Birinin paylaştığı Vedik harita',
@@ -515,13 +616,33 @@ const tr: Messages = {
 			opposition: (t: string, n: string) => `${t}, ${n} karşıt açı yapıyor`
 		},
 		natal: {
-			sun: 'Güneş’inle', moon: 'Ay’ınla', mercury: 'Merkür’ünle', venus: 'Venüs’ünle', mars: 'Mars’ınla',
-			jupiter: 'Jüpiter’inle', saturn: 'Satürn’ünle', asc: 'Yükselen’inle', mc: 'MC’nle'
+			sun: 'Güneş’inle',
+			moon: 'Ay’ınla',
+			mercury: 'Merkür’ünle',
+			venus: 'Venüs’ünle',
+			mars: 'Mars’ınla',
+			jupiter: 'Jüpiter’inle',
+			saturn: 'Satürn’ünle',
+			asc: 'Yükselen’inle',
+			mc: 'MC’nle'
 		},
-		theme: { jupiter: 'büyüme ve şans', saturn: 'sınavlar ve düzen', uranus: 'ani değişim', neptune: 'hayaller ve sis', pluto: 'derin dönüşüm' },
+		theme: {
+			jupiter: 'büyüme ve şans',
+			saturn: 'sınavlar ve düzen',
+			uranus: 'ani değişim',
+			neptune: 'hayaller ve sis',
+			pluto: 'derin dönüşüm'
+		},
 		area: {
-			sun: 'kimliğinde', moon: 'duygularında', mercury: 'düşünme ve konuşma biçiminde', venus: 'aşkta ve parada', mars: 'enerjinde ve öfkende',
-			jupiter: 'umutlarında ve inançlarında', saturn: 'sorumluluklarında', asc: 'nasıl göründüğünde', mc: 'kariyerinde ve itibarında'
+			sun: 'kimliğinde',
+			moon: 'duygularında',
+			mercury: 'düşünme ve konuşma biçiminde',
+			venus: 'aşkta ve parada',
+			mars: 'enerjinde ve öfkende',
+			jupiter: 'umutlarında ve inançlarında',
+			saturn: 'sorumluluklarında',
+			asc: 'nasıl göründüğünde',
+			mc: 'kariyerinde ve itibarında'
 		},
 		meaning: (theme: string, area: string) => `${area} ${theme}`,
 		overall: 'Genel',
@@ -533,13 +654,15 @@ const tr: Messages = {
 	astro: {
 		head: {
 			title: 'Astrokartografi haritası: gezegenlerin nerede en güçlü, ücretsiz | NatalView',
-			description: 'Astrokartografi haritan, ücretsiz ve üyelik gerektirmeden: doğum haritandaki her gezegenin nerede doğduğu, battığı ya da tam tepede olduğu ve herhangi bir şehrin yakınından hangi çizgilerin geçtiği.'
+			description:
+				'Astrokartografi haritan, ücretsiz ve üyelik gerektirmeden: doğum haritandaki her gezegenin nerede doğduğu, battığı ya da tam tepede olduğu ve herhangi bir şehrin yakınından hangi çizgilerin geçtiği.'
 		},
 		titleBefore: 'Gezegenlerin,',
 		titleAccent: 'dünya haritasında.',
 		lede: 'Astrolojik olarak sana en uygun şehirleri bul: aşk, kariyer, ev ve daha fazlası için. Bunlar, doğduğun dakikadaki gezegen çizgilerine yakın yerler.',
 		timeNote: 'Harita için doğum saatin gerekiyor: her 4 dakikalık hata, çizgileri yaklaşık 100 km kaydırır.',
-		needTime: 'Bu harita için doğum saati gerekir. Dünya her dört dakikada bir derece döner; saat olmadan çizgiler herhangi bir yerden geçebilir. Saati, kabaca da olsa ekle ya da doğum haritanı saat olmadan gör.',
+		needTime:
+			'Bu harita için doğum saati gerekir. Dünya her dört dakikada bir derece döner; saat olmadan çizgiler herhangi bir yerden geçebilir. Saati, kabaca da olsa ekle ya da doğum haritanı saat olmadan gör.',
 		seeChart: 'Doğum haritamı saat olmadan gör',
 		showMap: 'En iyi şehirlerimi göster',
 		/** The four kinds of line, before the planet in `line`: "Doğan Venüs", "Dipteki Satürn". */
@@ -547,7 +670,14 @@ const tr: Messages = {
 		kindShort: { asc: 'AS', dsc: 'DS', mc: 'MC', ic: 'IC' },
 		line: (planet: string, kind: string) => `${kind.charAt(0).toLocaleUpperCase('tr')}${kind.slice(1)} ${planet}`,
 		/** What the places are ranked for: the pills over the map. */
-		themes: { overall: 'Genel olarak', love: 'Aşk', career: 'Kariyer', home: 'Ev ve huzur', luck: 'Şans ve gelişim', creative: 'Yaratıcılık' },
+		themes: {
+			overall: 'Genel olarak',
+			love: 'Aşk',
+			career: 'Kariyer',
+			home: 'Ev ve huzur',
+			luck: 'Şans ve gelişim',
+			creative: 'Yaratıcılık'
+		},
 		themesLabel: 'Yerlerin neye iyi geldiği',
 		map: {
 			label: 'Gezegen çizgilerini ve sana uyan yerleri gösteren dünya haritası',
@@ -565,7 +695,8 @@ const tr: Messages = {
 			back: 'Tüm yerler',
 			why: (city: string) => `Neden ${city}`,
 			/** The city first, with no suffix to add: "Moskova: Tepedeki Venüs, 60 km doğuda". */
-			near: (line: string, km: string, side: 'east' | 'west') => `${line}, ${km} km ${side === 'east' ? 'doğuda' : 'batıda'}`,
+			near: (line: string, km: string, side: 'east' | 'west') =>
+				`${line}, ${km} km ${side === 'east' ? 'doğuda' : 'batıda'}`,
 			through: (line: string) => `${line}, şehrin tam içinden geçiyor`,
 			also: (list: string) => `Ayrıca yakınında: ${list}.`
 		},
@@ -580,17 +711,28 @@ const tr: Messages = {
 			felt: 'burada hissedilir',
 			angles: (rising: string, mc: string) => `Burada Yükselen’in ${rising}, MC’n de ${mc} olurdu.`
 		},
-		download: { text: 'Yerler metin olarak', imageSub: 'PNG · harita ve yerlerin', textSub: '.txt · her tema için yerlerin' },
+		download: {
+			text: 'Yerler metin olarak',
+			imageSub: 'PNG · harita ve yerlerin',
+			textSub: '.txt · her tema için yerlerin'
+		},
 		share: { nativeTitle: 'Astrokartografi haritam' },
 		image: { brand: 'Astrokartografi' },
 		reading: {
 			more: 'Bu şehir başka bir tema için',
 			get: 'Şehir yorumunu al',
 			open: 'Şehir yorumunu aç',
-			privacy: 'Yorumu yazabilmesi için haritan (adın ve doğum bilgilerin değil, yalnızca gezegen konumları) ve bu şehrin adı Anthropic’in Claude modeline gönderilir. Eğitim için kullanılmaz; ikisini de saklamayız.'
+			privacy:
+				'Yorumu yazabilmesi için haritan (adın ve doğum bilgilerin değil, yalnızca gezegen konumları) ve bu şehrin adı Anthropic’in Claude modeline gönderilir. Eğitim için kullanılmaz; ikisini de saklamayız.'
 		},
-		pair: { show: 'İkiniz için yerleri göster', title: 'İkiniz için yerler', sub: 'Ülkeler ikiniz için en iyi şehirlerine göre: her birinizin çizgilerine yakın.', back: 'Haritama dön' },
-		reflect: 'Kendini tanımak için: çizgiler astrologların yerlerde gördüğü eğilimleri anlatır; taşınma ya da seyahat tavsiyesi değildir.'
+		pair: {
+			show: 'İkiniz için yerleri göster',
+			title: 'İkiniz için yerler',
+			sub: 'Ülkeler ikiniz için en iyi şehirlerine göre: her birinizin çizgilerine yakın.',
+			back: 'Haritama dön'
+		},
+		reflect:
+			'Kendini tanımak için: çizgiler astrologların yerlerde gördüğü eğilimleri anlatır; taşınma ya da seyahat tavsiyesi değildir.'
 	},
 	/** "Questions people ask" at the bottom of each chart page, also given to search engines as FAQ markup. */
 	faq: {
@@ -650,32 +792,92 @@ const tr: Messages = {
 			}
 		},
 		natal: [
-			{ q: 'NatalView ücretsiz mi?', a: 'Evet. Harita, konumların tam tablosu ve bu sayfadaki yorum ücretsiz; üye olman da gerekmiyor.' },
-			{ q: 'Kesin doğum saatime ihtiyacım var mı?', a: 'Yükselen ve evler için evet: Yükselen burç yaklaşık iki saatte bir değişir. Saat olmadan da her gezegeni burcuyla birlikte görürsün; “Doğum saatimi bilmiyorum” kutusunu işaretlemen yeterli.' },
-			{ q: 'Hangi zodyak ve ev sistemi kullanılıyor?', a: 'Batılı astrologların çoğu gibi tropikal zodyak ve Placidus evleri. Ayarlar’dan sideral zodyağa ya da Tam Burç, Koch veya Eşit gibi başka bir ev sistemine geçebilirsin.' },
-			{ q: 'Harita ne kadar doğru?', a: 'Konumlar, profesyonel astroloji yazılımlarının kullandığı verilerle aynı olan Swiss Ephemeris’ten gelir; doğduğun dakika ve yer için, o tarihin saat dilimi ve yaz saati dikkate alınarak hesaplanır.' },
-			{ q: 'Doğum bilgilerim saklanıyor mu?', a: 'Hayır. Haritan tarayıcında hesaplanır; doğum tarihin, saatin, yerin ve adın tarayıcından hiç çıkmaz. Yorum için yalnızca hesaplanmış harita gönderilir ve hiçbir şey saklanmaz.' }
+			{
+				q: 'NatalView ücretsiz mi?',
+				a: 'Evet. Harita, konumların tam tablosu ve bu sayfadaki yorum ücretsiz; üye olman da gerekmiyor.'
+			},
+			{
+				q: 'Kesin doğum saatime ihtiyacım var mı?',
+				a: 'Yükselen ve evler için evet: Yükselen burç yaklaşık iki saatte bir değişir. Saat olmadan da her gezegeni burcuyla birlikte görürsün; “Doğum saatimi bilmiyorum” kutusunu işaretlemen yeterli.'
+			},
+			{
+				q: 'Hangi zodyak ve ev sistemi kullanılıyor?',
+				a: 'Batılı astrologların çoğu gibi tropikal zodyak ve Placidus evleri. Ayarlar’dan sideral zodyağa ya da Tam Burç, Koch veya Eşit gibi başka bir ev sistemine geçebilirsin.'
+			},
+			{
+				q: 'Harita ne kadar doğru?',
+				a: 'Konumlar, profesyonel astroloji yazılımlarının kullandığı verilerle aynı olan Swiss Ephemeris’ten gelir; doğduğun dakika ve yer için, o tarihin saat dilimi ve yaz saati dikkate alınarak hesaplanır.'
+			},
+			{
+				q: 'Doğum bilgilerim saklanıyor mu?',
+				a: 'Hayır. Haritan tarayıcında hesaplanır; doğum tarihin, saatin, yerin ve adın tarayıcından hiç çıkmaz. Yorum için yalnızca hesaplanmış harita gönderilir ve hiçbir şey saklanmaz.'
+			}
 		],
 		pair: [
-			{ q: 'Uyum burada nasıl çalışıyor?', a: 'İki doğum haritası hesaplanır ve yan yana konur. Bir kişinin gezegenleriyle diğerininkiler arasındaki açılar, astrologların sinastriyi okuduğu gibi, nerede kolayca anlaştığınızı ve nerede sürtüştüğünüzü gösterir.' },
-			{ q: 'İkimizin de kesin doğum saatine ihtiyacı var mı?', a: 'Yardımcı olur ama şart değil. Saat yoksa o kişi için Yükselen ve evler hesaba katılmaz; gezegenler yine de karşılaştırılır.' },
-			{ q: 'Ücretsiz mi?', a: 'Evet. İki harita, aralarındaki açıların tablosu ve bu sayfadaki yorum ücretsiz; üyelik de gerekmiyor.' },
-			{ q: 'Bir şey saklanıyor mu?', a: 'Hayır. İki harita da tarayıcında hesaplanır ve iki kişiyle ilgili hiçbir şey bir sunucuya kaydedilmez. Yorum için yalnızca hesaplanmış haritalar gönderilir ve hiçbir şey saklanmaz.' }
+			{
+				q: 'Uyum burada nasıl çalışıyor?',
+				a: 'İki doğum haritası hesaplanır ve yan yana konur. Bir kişinin gezegenleriyle diğerininkiler arasındaki açılar, astrologların sinastriyi okuduğu gibi, nerede kolayca anlaştığınızı ve nerede sürtüştüğünüzü gösterir.'
+			},
+			{
+				q: 'İkimizin de kesin doğum saatine ihtiyacı var mı?',
+				a: 'Yardımcı olur ama şart değil. Saat yoksa o kişi için Yükselen ve evler hesaba katılmaz; gezegenler yine de karşılaştırılır.'
+			},
+			{
+				q: 'Ücretsiz mi?',
+				a: 'Evet. İki harita, aralarındaki açıların tablosu ve bu sayfadaki yorum ücretsiz; üyelik de gerekmiyor.'
+			},
+			{
+				q: 'Bir şey saklanıyor mu?',
+				a: 'Hayır. İki harita da tarayıcında hesaplanır ve iki kişiyle ilgili hiçbir şey bir sunucuya kaydedilmez. Yorum için yalnızca hesaplanmış haritalar gönderilir ve hiçbir şey saklanmaz.'
+			}
 		],
 		vedic: [
-			{ q: 'Hangisi doğru?', a: 'İkisi de, ölçtükleri şey açısından. Batı zodyağı mevsimleri, Vedik zodyak yıldızları izler. Batı astrolojisi birincisini okur, Jyotish ise her zaman ikincisini okumuştur.' },
-			{ q: 'Doğum saatime ihtiyacım var mı?', a: 'Yükselen için evet: yaklaşık iki saatte bir değişir. Güneş için gerekmez, Ay için de yalnızca nadiren, burç değiştirdiği bir günde gerekir. Saat olmadan evler Ay’ın burcundan sayılır (Çandra lagna).' },
-			{ q: 'Neden Güneş’im kayıyor da Yükselen’im kaymıyor?', a: 'Her nokta yalnızca Batı burcunun ilk 24 derecesindeyse kayar. Noktaların farklı derecelerde durduğu için farklı yerlere düşebilir.' },
-			{ q: 'Bir şey saklanıyor mu?', a: 'Hayır. Haritan tarayıcında hesaplanır ve doğum bilgilerin tarayıcından hiç çıkmaz. Yorum için yalnızca hesaplanmış harita gönderilir ve hiçbir şey saklanmaz.' },
-			{ q: 'Hangi ayanamşa ve evler kullanılıyor?', a: 'Hindistan’da en çok kullanılan Lahiri ayanamşası ve klasik Jyotish’teki gibi tam burç evleri.' },
-			{ q: 'Dönemler (daşalar) nedir?', a: 'Vimşottari daşa sistemi hayatı, her biri bir gezegenin yönettiği dönemlere ayırır. Sayfa, şu an içinde bulunduğun dönemi, alt dönemini ve bu alt dönemin ne zaman bittiğini gösterir.' }
+			{
+				q: 'Hangisi doğru?',
+				a: 'İkisi de, ölçtükleri şey açısından. Batı zodyağı mevsimleri, Vedik zodyak yıldızları izler. Batı astrolojisi birincisini okur, Jyotish ise her zaman ikincisini okumuştur.'
+			},
+			{
+				q: 'Doğum saatime ihtiyacım var mı?',
+				a: 'Yükselen için evet: yaklaşık iki saatte bir değişir. Güneş için gerekmez, Ay için de yalnızca nadiren, burç değiştirdiği bir günde gerekir. Saat olmadan evler Ay’ın burcundan sayılır (Çandra lagna).'
+			},
+			{
+				q: 'Neden Güneş’im kayıyor da Yükselen’im kaymıyor?',
+				a: 'Her nokta yalnızca Batı burcunun ilk 24 derecesindeyse kayar. Noktaların farklı derecelerde durduğu için farklı yerlere düşebilir.'
+			},
+			{
+				q: 'Bir şey saklanıyor mu?',
+				a: 'Hayır. Haritan tarayıcında hesaplanır ve doğum bilgilerin tarayıcından hiç çıkmaz. Yorum için yalnızca hesaplanmış harita gönderilir ve hiçbir şey saklanmaz.'
+			},
+			{
+				q: 'Hangi ayanamşa ve evler kullanılıyor?',
+				a: 'Hindistan’da en çok kullanılan Lahiri ayanamşası ve klasik Jyotish’teki gibi tam burç evleri.'
+			},
+			{
+				q: 'Dönemler (daşalar) nedir?',
+				a: 'Vimşottari daşa sistemi hayatı, her biri bir gezegenin yönettiği dönemlere ayırır. Sayfa, şu an içinde bulunduğun dönemi, alt dönemini ve bu alt dönemin ne zaman bittiğini gösterir.'
+			}
 		],
 		astro: [
-			{ q: 'Astrokartografi nedir?', a: 'Doğum haritanın dünya haritası üzerindeki hâli: doğduğun dakikada her gezegenin doğduğu, battığı, tam tepede ya da yerin tam altında olduğu yerlerin çizgileri. Astrologlar bunu yaşamak, çalışmak ya da seyahat etmek için yerler düşünürken kullanır.' },
-			{ q: 'Kesin doğum saatime ihtiyacım var mı?', a: 'Evet. Dünya her dört dakikada bir derece döner, bu yüzden 4 dakikalık bir hata ekvatorda her çizgiyi yaklaşık 100 km kaydırır. Saat olmadan harita çıkmaz.' },
-			{ q: 'Bir çizgiye ne kadar yakın olmak gerekir?', a: 'Yaklaşık 300 km içindeki bir çizgi genellikle güçlü, yaklaşık 700 km’ye kadar olanı da hâlâ hissedilir diye okunur. Daha uzaktaki çizgiler bir şehir için listelenmez.' },
-			{ q: 'Bir çizgi yüzünden taşınmalı mıyım?', a: 'Hayır. Çizgiler, kendini tanıman için astrologların yerlerde gördüğü eğilimleri anlatır. Taşınma kararı bir haritadan çok daha fazlasına bağlıdır.' },
-			{ q: 'Bir yere bir şey gönderiliyor mu?', a: 'Harita için hiçbir şey gönderilmez: siteyle birlikte gelen harita verilerinden tarayıcında oluşturulur; doğum bilgilerin ve baktığın şehirler tarayıcından hiç çıkmaz. Yalnızca bir şehir yorumu istediğinde, yorumu yazabilmesi için doğum haritandaki gezegen konumları ve o şehrin adı Anthropic’in Claude modeline gönderilir; adın ve doğum bilgilerin asla gönderilmez.' }
+			{
+				q: 'Astrokartografi nedir?',
+				a: 'Doğum haritanın dünya haritası üzerindeki hâli: doğduğun dakikada her gezegenin doğduğu, battığı, tam tepede ya da yerin tam altında olduğu yerlerin çizgileri. Astrologlar bunu yaşamak, çalışmak ya da seyahat etmek için yerler düşünürken kullanır.'
+			},
+			{
+				q: 'Kesin doğum saatime ihtiyacım var mı?',
+				a: 'Evet. Dünya her dört dakikada bir derece döner, bu yüzden 4 dakikalık bir hata ekvatorda her çizgiyi yaklaşık 100 km kaydırır. Saat olmadan harita çıkmaz.'
+			},
+			{
+				q: 'Bir çizgiye ne kadar yakın olmak gerekir?',
+				a: 'Yaklaşık 300 km içindeki bir çizgi genellikle güçlü, yaklaşık 700 km’ye kadar olanı da hâlâ hissedilir diye okunur. Daha uzaktaki çizgiler bir şehir için listelenmez.'
+			},
+			{
+				q: 'Bir çizgi yüzünden taşınmalı mıyım?',
+				a: 'Hayır. Çizgiler, kendini tanıman için astrologların yerlerde gördüğü eğilimleri anlatır. Taşınma kararı bir haritadan çok daha fazlasına bağlıdır.'
+			},
+			{
+				q: 'Bir yere bir şey gönderiliyor mu?',
+				a: 'Harita için hiçbir şey gönderilmez: siteyle birlikte gelen harita verilerinden tarayıcında oluşturulur; doğum bilgilerin ve baktığın şehirler tarayıcından hiç çıkmaz. Yalnızca bir şehir yorumu istediğinde, yorumu yazabilmesi için doğum haritandaki gezegen konumları ve o şehrin adı Anthropic’in Claude modeline gönderilir; adın ve doğum bilgilerin asla gönderilmez.'
+			}
 		]
 	}
 };

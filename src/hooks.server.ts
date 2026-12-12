@@ -1,11 +1,10 @@
 import type { Handle } from '@sveltejs/kit';
-import { isLocale } from '$lib/i18n/locales';
+import { addressLocale } from '$lib/i18n/locales';
 import { pageHtml } from '$lib/i18n/pageHtml';
 
-/** Runs while pages are prerendered: fills the page shell for the page's language (see pageHtml). */
+/** Fills the page shell for the page's language (see pageHtml): while pages are prerendered, and for the 404 page. */
 export const handle: Handle = ({ event, resolve }) => {
-	const lang = event.params.lang;
-	const locale = isLocale(lang) ? lang : 'en';
+	const locale = addressLocale(event.params.lang, event.route.id, event.url.pathname);
 	return resolve(event, {
 		transformPageChunk: ({ html }) => pageHtml(html, locale)
 	});

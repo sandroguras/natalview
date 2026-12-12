@@ -10,7 +10,22 @@ const ordinal = (n: number) => {
 const en = {
 	head: {
 		title: 'NatalView: your exact birth chart, free and made for AI',
-		description: 'Your exact natal chart, free and without signup. Get a free reading right here, or download it for your own AI.'
+		description:
+			'Your exact natal chart, free and without signup. Get a free reading right here, or download it for your own AI.'
+	},
+	/** The page for an address that does not exist (404), and for any other error. */
+	notFound: {
+		/** The browser tab’s title. */
+		title: 'Page not found',
+		heading: 'This page isn’t in the sky',
+		lede: 'The link may be old or mistyped. Your saved charts are still in this browser.',
+		/** The button to the home page. */
+		home: 'Back to your chart',
+		/** Over the links to the four tools (Natal, Match, Vedic, Map). */
+		or: 'or open',
+		/** Any other error (the server failed): the title and heading, then the line under it. */
+		error: 'Something went wrong',
+		errorLede: 'Please try again in a moment. Your saved charts are still in this browser.'
 	},
 	hero: {
 		/** The heading is three parts: before, the highlighted phrase, after. */
@@ -81,8 +96,13 @@ const en = {
 		sidereal: 'Sidereal (Lahiri)',
 		houses: 'Houses',
 		houseSystems: {
-			placidus: 'Placidus', 'whole-sign': 'Whole Sign', koch: 'Koch', equal: 'Equal',
-			porphyry: 'Porphyry', regiomontanus: 'Regiomontanus', campanus: 'Campanus'
+			placidus: 'Placidus',
+			'whole-sign': 'Whole Sign',
+			koch: 'Koch',
+			equal: 'Equal',
+			porphyry: 'Porphyry',
+			regiomontanus: 'Regiomontanus',
+			campanus: 'Campanus'
 		},
 		node: 'Lunar node',
 		meanNode: 'Mean node',
@@ -190,7 +210,8 @@ const en = {
 		examples: ['What kind of work suits me?', 'What do I need in love?', 'How do I recharge best?'],
 		examplesOther: ['What kind of work suits them?', 'What do they need in love?', 'How do they recharge best?'],
 		ask: 'Ask',
-		privacy: 'Your question and the chart (planet positions, never a name) are sent to Anthropic’s Claude to write the answer. They aren’t used for training, and we keep neither. Leave out anything you wouldn’t want to send.',
+		privacy:
+			'Your question and the chart (planet positions, never a name) are sent to Anthropic’s Claude to write the answer. They aren’t used for training, and we keep neither. Leave out anything you wouldn’t want to send.',
 		notice: 'We don’t keep answers. Copy one before you leave if you want it.',
 		/** Over the question above its answer, and the heading of the answer's last line. */
 		asked: 'You asked',
@@ -225,14 +246,21 @@ const en = {
 		getPair: 'Get compatibility reading',
 		openPair: 'Open compatibility reading',
 		sub: (topic: string) => `written here, just for you: ${topic}`,
-		privacy: 'Your chart (planet positions, never your name) is sent to Anthropic’s Claude to write the reading. It isn’t used for training, and we don’t keep your chart or your reading.',
+		privacy:
+			'Your chart (planet positions, never your name) is sent to Anthropic’s Claude to write the reading. It isn’t used for training, and we don’t keep your chart or your reading.',
 		title: (topic: string) => `Your reading · ${topic}`,
 		titlePair: (topic: string) => `Your compatibility · ${topic}`,
 		close: 'Close',
 		notice: 'We don’t keep your reading. If you leave or refresh this page, it’s gone, so save it before you go.',
 		writing: 'Writing your reading…',
 		/** Shown one after another under the turning wheel while the reading is being written. */
-		steps: ['Looking at the Sun, the Moon and the planets…', 'Reading the aspects between the planets…', 'Seeing how the planets support each other…', 'Noticing where they pull against each other…', 'Finding the strongest themes…'],
+		steps: [
+			'Looking at the Sun, the Moon and the planets…',
+			'Reading the aspects between the planets…',
+			'Seeing how the planets support each other…',
+			'Noticing where they pull against each other…',
+			'Finding the strongest themes…'
+		],
 		strengths: 'Strengths',
 		watchOut: 'Watch out for',
 		summary: 'In one paragraph',
@@ -269,7 +297,8 @@ const en = {
 		inSign: (body: string, sign: string) => `${body} in ${sign}`,
 		/** Heading of the house text under a planet's sign text. */
 		house: (n: number) => `${ordinal(n)} house`,
-		aspectTitle: (aspect: string, orb: string, applying: boolean) => `${aspect}, orb ${orb}°, ${applying ? 'applying' : 'separating'}`,
+		aspectTitle: (aspect: string, orb: string, applying: boolean) =>
+			`${aspect}, orb ${orb}°, ${applying ? 'applying' : 'separating'}`,
 		applyingShort: 'a',
 		separatingShort: 's',
 		elementsLabel: 'Elements and modes',
@@ -321,18 +350,52 @@ const en = {
 		work: 'Work & purpose',
 		year: 'The year ahead'
 	},
-	signs: ['Aries', 'Taurus', 'Gemini', 'Cancer', 'Leo', 'Virgo', 'Libra', 'Scorpio', 'Sagittarius', 'Capricorn', 'Aquarius', 'Pisces'],
+	signs: [
+		'Aries',
+		'Taurus',
+		'Gemini',
+		'Cancer',
+		'Leo',
+		'Virgo',
+		'Libra',
+		'Scorpio',
+		'Sagittarius',
+		'Capricorn',
+		'Aquarius',
+		'Pisces'
+	],
 	bodies: {
-		sun: 'Sun', moon: 'Moon', mercury: 'Mercury', venus: 'Venus', mars: 'Mars', jupiter: 'Jupiter', saturn: 'Saturn',
-		uranus: 'Uranus', neptune: 'Neptune', pluto: 'Pluto', node: 'Node', lilith: 'Lilith', chiron: 'Chiron',
-		fortune: 'Fortune', vertex: 'Vertex', asc: 'ASC', mc: 'MC'
+		sun: 'Sun',
+		moon: 'Moon',
+		mercury: 'Mercury',
+		venus: 'Venus',
+		mars: 'Mars',
+		jupiter: 'Jupiter',
+		saturn: 'Saturn',
+		uranus: 'Uranus',
+		neptune: 'Neptune',
+		pluto: 'Pluto',
+		node: 'Node',
+		lilith: 'Lilith',
+		chiron: 'Chiron',
+		fortune: 'Fortune',
+		vertex: 'Vertex',
+		asc: 'ASC',
+		mc: 'MC'
 	},
-	aspects: { conjunction: 'conjunction', sextile: 'sextile', square: 'square', trine: 'trine', opposition: 'opposition' },
+	aspects: {
+		conjunction: 'conjunction',
+		sextile: 'sextile',
+		square: 'square',
+		trine: 'trine',
+		opposition: 'opposition'
+	},
 	pair: {
 		/** Title and description of the page opened on Compatibility (/compatibility/), for search and link previews. */
 		head: {
 			title: 'Compatibility by birth date: free synastry chart for two | NatalView',
-			description: 'Compare two birth charts for free, without signup: both wheels side by side, the aspects between you and a reading written right on the page.'
+			description:
+				'Compare two birth charts for free, without signup: both wheels side by side, the aspects between you and a reading written right on the page.'
 		},
 		add: 'Compatibility: add a second person',
 		firstPerson: 'First person',
@@ -448,7 +511,8 @@ const en = {
 	vedic: {
 		head: {
 			title: 'Vedic chart (Jyotish): free birth chart with nakshatras and dashas | NatalView',
-			description: 'Your Vedic birth chart, free and without signup: the square chart, nakshatras, your current period and a reading written right on the page.'
+			description:
+				'Your Vedic birth chart, free and without signup: the square chart, nakshatras, your current period and a reading written right on the page.'
 		},
 		/** The heading: the first line, then the highlighted phrase under it. */
 		titleBefore: 'Your chart,',
@@ -478,19 +542,58 @@ const en = {
 		lagnaPlain: 'rising sign',
 		/** The grahas' Sanskrit names, in this language's usual spelling. */
 		sanskrit: {
-			sun: 'Surya', moon: 'Chandra', mars: 'Mangala', mercury: 'Budha', jupiter: 'Guru',
-			venus: 'Shukra', saturn: 'Shani', rahu: 'Rahu', ketu: 'Ketu'
+			sun: 'Surya',
+			moon: 'Chandra',
+			mars: 'Mangala',
+			mercury: 'Budha',
+			jupiter: 'Guru',
+			venus: 'Shukra',
+			saturn: 'Shani',
+			rahu: 'Rahu',
+			ketu: 'Ketu'
 		},
 		/** Two-letter labels in the square chart; unique within a language. */
 		abbr: {
-			lagna: 'As', sun: 'Su', moon: 'Mo', mars: 'Ma', mercury: 'Me', jupiter: 'Ju',
-			venus: 'Ve', saturn: 'Sa', rahu: 'Ra', ketu: 'Ke'
+			lagna: 'As',
+			sun: 'Su',
+			moon: 'Mo',
+			mars: 'Ma',
+			mercury: 'Me',
+			jupiter: 'Ju',
+			venus: 'Ve',
+			saturn: 'Sa',
+			rahu: 'Ra',
+			ketu: 'Ke'
 		},
 		/** The 27 nakshatras in order from 0° sidereal Aries, in this language's usual spelling. */
 		nakshatras: [
-			'Ashwini', 'Bharani', 'Krittika', 'Rohini', 'Mrigashira', 'Ardra', 'Punarvasu', 'Pushya', 'Ashlesha',
-			'Magha', 'Purva Phalguni', 'Uttara Phalguni', 'Hasta', 'Chitra', 'Swati', 'Vishakha', 'Anuradha', 'Jyeshtha',
-			'Mula', 'Purva Ashadha', 'Uttara Ashadha', 'Shravana', 'Dhanishta', 'Shatabhisha', 'Purva Bhadrapada', 'Uttara Bhadrapada', 'Revati'
+			'Ashwini',
+			'Bharani',
+			'Krittika',
+			'Rohini',
+			'Mrigashira',
+			'Ardra',
+			'Punarvasu',
+			'Pushya',
+			'Ashlesha',
+			'Magha',
+			'Purva Phalguni',
+			'Uttara Phalguni',
+			'Hasta',
+			'Chitra',
+			'Swati',
+			'Vishakha',
+			'Anuradha',
+			'Jyeshtha',
+			'Mula',
+			'Purva Ashadha',
+			'Uttara Ashadha',
+			'Shravana',
+			'Dhanishta',
+			'Shatabhisha',
+			'Purva Bhadrapada',
+			'Uttara Bhadrapada',
+			'Revati'
 		],
 		/** The Vimshottari periods: mahadasha is "period", antardasha "sub-period". */
 		period: {
@@ -511,7 +614,8 @@ const en = {
 			chandra: 'Houses are counted from the Moon’s sign (Chandra lagna), because the birth time is unknown.',
 			noHouses: 'The Moon changes sign on this day, so without a birth time the chart has no houses.',
 			southOnly: 'Shown in the South Indian style: the North Indian one needs a first house.',
-			noDasha: 'The periods and the navamsa need the birth time: one hour changes the dates by months. Add your birth time to see them.'
+			noDasha:
+				'The periods and the navamsa need the birth time: one hour changes the dates by months. Add your birth time to see them.'
 		},
 		/** The square chart while it is being drawn: a click or Enter skips to the finished chart. */
 		skipLabel: 'Vedic chart. Press to skip the animation.',
@@ -542,7 +646,8 @@ const en = {
 				'- Mention the specific placements you base each point on.',
 				'- End by inviting me to ask follow-up questions.'
 			],
-			unknownTime: 'Birth time is unknown: there is no Lagna and there are no periods. Houses, if given, count from the Moon.'
+			unknownTime:
+				'Birth time is unknown: there is no Lagna and there are no periods. Houses, if given, count from the Moon.'
 		}
 	},
 	/** Transits: the sky of a chosen day over the birth chart (switch, slider, the Your sky block, the timeline). */
@@ -574,15 +679,35 @@ const en = {
 		},
 		/** The natal points as the `name` patterns need them. */
 		natal: {
-			sun: 'your Sun', moon: 'your Moon', mercury: 'your Mercury', venus: 'your Venus', mars: 'your Mars',
-			jupiter: 'your Jupiter', saturn: 'your Saturn', asc: 'your Ascendant', mc: 'your Midheaven'
+			sun: 'your Sun',
+			moon: 'your Moon',
+			mercury: 'your Mercury',
+			venus: 'your Venus',
+			mars: 'your Mars',
+			jupiter: 'your Jupiter',
+			saturn: 'your Saturn',
+			asc: 'your Ascendant',
+			mc: 'your Midheaven'
 		},
 		/** What each slow planet brings. */
-		theme: { jupiter: 'growth and luck', saturn: 'tests and structure', uranus: 'sudden change', neptune: 'dreams and fog', pluto: 'deep change' },
+		theme: {
+			jupiter: 'growth and luck',
+			saturn: 'tests and structure',
+			uranus: 'sudden change',
+			neptune: 'dreams and fog',
+			pluto: 'deep change'
+		},
 		/** The part of life each natal point stands for, as `meaning` needs it. */
 		area: {
-			sun: 'who you are', moon: 'your feelings', mercury: 'how you think and talk', venus: 'love and money', mars: 'drive and anger',
-			jupiter: 'your hopes and beliefs', saturn: 'your duties', asc: 'how you come across', mc: 'career and reputation'
+			sun: 'who you are',
+			moon: 'your feelings',
+			mercury: 'how you think and talk',
+			venus: 'love and money',
+			mars: 'drive and anger',
+			jupiter: 'your hopes and beliefs',
+			saturn: 'your duties',
+			asc: 'how you come across',
+			mc: 'career and reputation'
 		},
 		meaning: (theme: string, area: string) => `${theme} in ${area}`,
 		overall: 'Overall',
@@ -594,7 +719,8 @@ const en = {
 	astro: {
 		head: {
 			title: 'Astrocartography map: where your planets are strongest, free | NatalView',
-			description: 'Your astrocartography map, free and without signup: where each planet of your birth chart was rising, setting or overhead, and which lines run near any city.'
+			description:
+				'Your astrocartography map, free and without signup: where each planet of your birth chart was rising, setting or overhead, and which lines run near any city.'
 		},
 		/** The heading: the first line, then the highlighted phrase under it. */
 		titleBefore: 'Your planets,',
@@ -603,7 +729,8 @@ const en = {
 		/** Under the form: why the time matters here. */
 		timeNote: 'The map needs your birth time: every 4 minutes of error move the lines about 100 km.',
 		/** When the birth time is unknown. */
-		needTime: 'The map needs a birth time. The Earth turns one degree every four minutes, so without one the lines could run anywhere. Add the time, even a rough one, or see your chart without it.',
+		needTime:
+			'The map needs a birth time. The Earth turns one degree every four minutes, so without one the lines could run anywhere. Add the time, even a rough one, or see your chart without it.',
 		seeChart: 'See my chart without a time',
 		/** The form's button on this page. */
 		showMap: 'Show my best cities',
@@ -613,7 +740,14 @@ const en = {
 		/** A line's name: "Venus rising". */
 		line: (planet: string, kind: string) => `${planet} ${kind}`,
 		/** What the places are ranked for: the pills over the map. */
-		themes: { overall: 'Best overall', love: 'Love', career: 'Career', home: 'Home & calm', luck: 'Luck & growth', creative: 'Creativity' },
+		themes: {
+			overall: 'Best overall',
+			love: 'Love',
+			career: 'Career',
+			home: 'Home & calm',
+			luck: 'Luck & growth',
+			creative: 'Creativity'
+		},
 		themesLabel: 'What the places are for',
 		map: {
 			label: 'World map with your planetary lines and the places that suit you',
@@ -654,7 +788,11 @@ const en = {
 			angles: (rising: string, mc: string) => `Here your Rising would be ${rising} and your Midheaven ${mc}.`
 		},
 		/** Download and Share. */
-		download: { text: 'Places as text', imageSub: 'PNG · the map and your places', textSub: '.txt · your places for every theme' },
+		download: {
+			text: 'Places as text',
+			imageSub: 'PNG · the map and your places',
+			textSub: '.txt · your places for every theme'
+		},
 		share: { nativeTitle: 'My astrocartography map' },
 		/** The picture's small capitals over its title. */
 		image: { brand: 'Astrocartography' },
@@ -665,10 +803,17 @@ const en = {
 			more: 'This city for another theme',
 			get: 'Get my city reading',
 			open: 'Open my city reading',
-			privacy: 'Your chart (planet positions, never your name or birth details) and this city’s name are sent to Anthropic’s Claude to write the reading. They aren’t used for training, and we keep neither.'
+			privacy:
+				'Your chart (planet positions, never your name or birth details) and this city’s name are sent to Anthropic’s Claude to write the reading. They aren’t used for training, and we keep neither.'
 		},
-		pair: { show: 'Show places for you two', title: 'Places for you two', sub: 'Countries ranked by their best city for both of you: near lines of each.', back: 'Back to my map' },
-		reflect: 'For self-reflection: the lines describe tendencies astrologers see in places, not advice to move or travel.'
+		pair: {
+			show: 'Show places for you two',
+			title: 'Places for you two',
+			sub: 'Countries ranked by their best city for both of you: near lines of each.',
+			back: 'Back to my map'
+		},
+		reflect:
+			'For self-reflection: the lines describe tendencies astrologers see in places, not advice to move or travel.'
 	},
 	/** "Questions people ask" at the bottom of each chart page, also given to search engines as FAQ markup. */
 	faq: {
@@ -728,32 +873,92 @@ const en = {
 			}
 		},
 		natal: [
-			{ q: 'Is NatalView free?', a: 'Yes. The chart, the full table of positions and the reading on this page are free, and there is nothing to sign up for.' },
-			{ q: 'Do I need my exact birth time?', a: 'For the rising sign and the houses, yes: the rising sign changes about every two hours. Without a time you still get every planet in its sign; just tick the box for an unknown birth time.' },
-			{ q: 'Which zodiac and house system does it use?', a: 'The tropical zodiac and Placidus houses, as most Western astrologers use. Under Settings you can switch to the sidereal zodiac or to another house system, such as Whole Sign, Koch or Equal.' },
-			{ q: 'How accurate is the chart?', a: 'Positions come from the Swiss Ephemeris, the same data professional astrology software uses, for your exact minute and place, with the time zone and daylight saving of that date.' },
-			{ q: 'Is my birth data stored?', a: 'No. Your chart is calculated in your browser, and your birth date, time, place and name never leave it. A reading sends only the computed chart, and nothing is kept.' }
+			{
+				q: 'Is NatalView free?',
+				a: 'Yes. The chart, the full table of positions and the reading on this page are free, and there is nothing to sign up for.'
+			},
+			{
+				q: 'Do I need my exact birth time?',
+				a: 'For the rising sign and the houses, yes: the rising sign changes about every two hours. Without a time you still get every planet in its sign; just tick the box for an unknown birth time.'
+			},
+			{
+				q: 'Which zodiac and house system does it use?',
+				a: 'The tropical zodiac and Placidus houses, as most Western astrologers use. Under Settings you can switch to the sidereal zodiac or to another house system, such as Whole Sign, Koch or Equal.'
+			},
+			{
+				q: 'How accurate is the chart?',
+				a: 'Positions come from the Swiss Ephemeris, the same data professional astrology software uses, for your exact minute and place, with the time zone and daylight saving of that date.'
+			},
+			{
+				q: 'Is my birth data stored?',
+				a: 'No. Your chart is calculated in your browser, and your birth date, time, place and name never leave it. A reading sends only the computed chart, and nothing is kept.'
+			}
 		],
 		pair: [
-			{ q: 'How does compatibility work here?', a: 'Both birth charts are calculated and laid side by side. The aspects between one person’s planets and the other’s show where you flow easily and where you rub, the way astrologers read synastry.' },
-			{ q: 'Do we both need exact birth times?', a: 'It helps but is not required. Without a time the rising sign and houses are left out for that person, while the planets still compare.' },
-			{ q: 'Is it free?', a: 'Yes. Both charts, the table of aspects between them and the reading on this page are free, with no signup.' },
-			{ q: 'Is anything stored?', a: 'No. Both charts are calculated in your browser, and nothing about either person is saved on a server. A reading sends only the computed charts, and nothing is kept.' }
+			{
+				q: 'How does compatibility work here?',
+				a: 'Both birth charts are calculated and laid side by side. The aspects between one person’s planets and the other’s show where you flow easily and where you rub, the way astrologers read synastry.'
+			},
+			{
+				q: 'Do we both need exact birth times?',
+				a: 'It helps but is not required. Without a time the rising sign and houses are left out for that person, while the planets still compare.'
+			},
+			{
+				q: 'Is it free?',
+				a: 'Yes. Both charts, the table of aspects between them and the reading on this page are free, with no signup.'
+			},
+			{
+				q: 'Is anything stored?',
+				a: 'No. Both charts are calculated in your browser, and nothing about either person is saved on a server. A reading sends only the computed charts, and nothing is kept.'
+			}
 		],
 		vedic: [
-			{ q: 'Which one is right?', a: 'Both, for what they measure. The Western zodiac follows the seasons, the Vedic one follows the stars. Western astrology reads the first, Jyotish has always read the second.' },
-			{ q: 'Do I need my birth time?', a: 'For the rising sign, yes: it changes about every two hours. The Sun doesn’t need it, and the Moon only rarely does, on a day it changes sign. Without a time, the houses are counted from the Moon’s sign (Chandra lagna).' },
-			{ q: 'Why does my Sun move but not my rising?', a: 'Each point moves only if it sits in the first 24° of its Western sign. Your points sit at different degrees, so they can land differently.' },
-			{ q: 'Is anything stored?', a: 'No. Your chart is calculated in your browser and your birth details never leave it. A reading sends only the computed chart, and nothing is kept.' },
-			{ q: 'Which ayanamsa and houses does it use?', a: 'The Lahiri ayanamsa, the one most used in India, and whole-sign houses, as in classical Jyotish.' },
-			{ q: 'What are the periods (dashas)?', a: 'The Vimshottari dasha system divides a life into periods, each ruled by a planet. The page shows the period you are in now, its sub-period and when that sub-period ends.' }
+			{
+				q: 'Which one is right?',
+				a: 'Both, for what they measure. The Western zodiac follows the seasons, the Vedic one follows the stars. Western astrology reads the first, Jyotish has always read the second.'
+			},
+			{
+				q: 'Do I need my birth time?',
+				a: 'For the rising sign, yes: it changes about every two hours. The Sun doesn’t need it, and the Moon only rarely does, on a day it changes sign. Without a time, the houses are counted from the Moon’s sign (Chandra lagna).'
+			},
+			{
+				q: 'Why does my Sun move but not my rising?',
+				a: 'Each point moves only if it sits in the first 24° of its Western sign. Your points sit at different degrees, so they can land differently.'
+			},
+			{
+				q: 'Is anything stored?',
+				a: 'No. Your chart is calculated in your browser and your birth details never leave it. A reading sends only the computed chart, and nothing is kept.'
+			},
+			{
+				q: 'Which ayanamsa and houses does it use?',
+				a: 'The Lahiri ayanamsa, the one most used in India, and whole-sign houses, as in classical Jyotish.'
+			},
+			{
+				q: 'What are the periods (dashas)?',
+				a: 'The Vimshottari dasha system divides a life into periods, each ruled by a planet. The page shows the period you are in now, its sub-period and when that sub-period ends.'
+			}
 		],
 		astro: [
-			{ q: 'What is astrocartography?', a: 'A world map of your birth chart: the lines where each planet was rising, setting, overhead or underfoot at the minute you were born. Astrologers use it to think about places to live, work or travel.' },
-			{ q: 'Do I need my exact birth time?', a: 'Yes. The Earth turns one degree every four minutes, so 4 minutes of error move every line about 100 km at the equator. Without a time there is no map.' },
-			{ q: 'How close to a line counts?', a: 'Within about 300 km a line is usually read as strong, and up to about 700 km as still felt. Beyond that it is not listed for a city.' },
-			{ q: 'Should I move because of a line?', a: 'No. The lines describe tendencies astrologers see in places, for self-reflection. A move depends on far more than a map.' },
-			{ q: 'Is anything sent anywhere?', a: 'Not for the map: it is drawn in your browser from a map that comes with the site, and your birth details and the cities you check never leave it. Only when you ask for a city reading, your chart’s planet positions and that city’s name go to Anthropic’s Claude to write it, never your name or birth details.' }
+			{
+				q: 'What is astrocartography?',
+				a: 'A world map of your birth chart: the lines where each planet was rising, setting, overhead or underfoot at the minute you were born. Astrologers use it to think about places to live, work or travel.'
+			},
+			{
+				q: 'Do I need my exact birth time?',
+				a: 'Yes. The Earth turns one degree every four minutes, so 4 minutes of error move every line about 100 km at the equator. Without a time there is no map.'
+			},
+			{
+				q: 'How close to a line counts?',
+				a: 'Within about 300 km a line is usually read as strong, and up to about 700 km as still felt. Beyond that it is not listed for a city.'
+			},
+			{
+				q: 'Should I move because of a line?',
+				a: 'No. The lines describe tendencies astrologers see in places, for self-reflection. A move depends on far more than a map.'
+			},
+			{
+				q: 'Is anything sent anywhere?',
+				a: 'Not for the map: it is drawn in your browser from a map that comes with the site, and your birth details and the cities you check never leave it. Only when you ask for a city reading, your chart’s planet positions and that city’s name go to Anthropic’s Claude to write it, never your name or birth details.'
+			}
 		]
 	}
 };

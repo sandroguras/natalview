@@ -4,28 +4,63 @@ import type { Messages } from '../index';
 export const sameAsEnglish: string[] = [
 	'pair.numbered',
 	'share.formatTall',
-	'bodies.venus', 'bodies.mars', 'bodies.jupiter', 'bodies.saturn', 'bodies.uranus', 'bodies.pluto',
-	'bodies.lilith', 'bodies.chiron', 'bodies.vertex',
-	'table.applyingShort', 'table.separatingShort', 'table.modes.fixed',
+	'bodies.venus',
+	'bodies.mars',
+	'bodies.jupiter',
+	'bodies.saturn',
+	'bodies.uranus',
+	'bodies.pluto',
+	'bodies.lilith',
+	'bodies.chiron',
+	'bodies.vertex',
+	'table.applyingShort',
+	'table.separatingShort',
+	'table.modes.fixed',
 	// Only the fallback for an unknown sign name ("Sonne in X") equals English; real signs get "im Widder" etc.
 	'table.inSign',
-	'vedic.d9', 'vedic.table.graha', 'vedic.table.nakshatra',
+	'vedic.d9',
+	'vedic.table.graha',
+	'vedic.table.nakshatra',
 	// "Venus aufgehend": the planet, then the word for the line, as in English.
-	'astro.line', 'astro.places.km', 'astro.kindShort.asc', 'astro.kindShort.dsc', 'astro.kindShort.mc', 'astro.kindShort.ic'
+	'astro.line',
+	'astro.places.km',
+	'astro.kindShort.asc',
+	'astro.kindShort.dsc',
+	'astro.kindShort.mc',
+	'astro.kindShort.ic'
 ];
 
 /** Sign name (nominative) → "in" + dative, as German astrologers write it: "im Widder", "in den Zwillingen". */
 const IN_SIGN: Record<string, string> = {
-	Widder: 'im Widder', Stier: 'im Stier', Zwillinge: 'in den Zwillingen', Krebs: 'im Krebs',
-	Löwe: 'im Löwen', Jungfrau: 'in der Jungfrau', Waage: 'in der Waage', Skorpion: 'im Skorpion',
-	Schütze: 'im Schützen', Steinbock: 'im Steinbock', Wassermann: 'im Wassermann', Fische: 'in den Fischen'
+	Widder: 'im Widder',
+	Stier: 'im Stier',
+	Zwillinge: 'in den Zwillingen',
+	Krebs: 'im Krebs',
+	Löwe: 'im Löwen',
+	Jungfrau: 'in der Jungfrau',
+	Waage: 'in der Waage',
+	Skorpion: 'im Skorpion',
+	Schütze: 'im Schützen',
+	Steinbock: 'im Steinbock',
+	Wassermann: 'im Wassermann',
+	Fische: 'in den Fischen'
 };
 const inSign = (sign: string) => IN_SIGN[sign] ?? `in ${sign}`;
 
 const de: Messages = {
 	head: {
 		title: 'NatalView: dein genaues Geburtshoroskop, kostenlos und für KI gemacht',
-		description: 'Dein genaues Geburtshoroskop, kostenlos und ohne Anmeldung. Hol dir hier eine kostenlose Deutung oder lade es für deine eigene KI herunter.'
+		description:
+			'Dein genaues Geburtshoroskop, kostenlos und ohne Anmeldung. Hol dir hier eine kostenlose Deutung oder lade es für deine eigene KI herunter.'
+	},
+	notFound: {
+		title: 'Seite nicht gefunden',
+		heading: 'Diese Seite steht nicht am Himmel',
+		lede: 'Der Link ist vielleicht veraltet oder vertippt. Deine gespeicherten Horoskope sind weiter in diesem Browser.',
+		home: 'Zurück zu deinem Horoskop',
+		or: 'oder öffne',
+		error: 'Etwas ist schiefgelaufen',
+		errorLede: 'Versuch es gleich noch einmal. Deine gespeicherten Horoskope sind weiter in diesem Browser.'
 	},
 	hero: {
 		titleBefore: 'Der Himmel',
@@ -76,9 +111,11 @@ const de: Messages = {
 		offsetLmt: 'mittlere Ortszeit',
 		offsetDst: 'Sommerzeit',
 		pre1970: 'Prüfe bei Geburten vor 1970 die UTC-Abweichung',
-		lmtNote: 'Vor den Standardzeitzonen richteten sich die Uhren nach der Sonne. Wir verwenden für diesen Ort die mittlere Ortszeit.',
+		lmtNote:
+			'Vor den Standardzeitzonen richteten sich die Uhren nach der Sonne. Wir verwenden für diesen Ort die mittlere Ortszeit.',
 		limitedTesting: 'Dieses Jahr ist weniger gut getestet. Die Positionen sollten trotzdem stimmen.',
-		overlap: (tz: string) => `Diese Uhrzeit gab es in ${tz} zweimal, weil die Uhren zurückgestellt wurden. Welche meinst du?`,
+		overlap: (tz: string) =>
+			`Diese Uhrzeit gab es in ${tz} zweimal, weil die Uhren zurückgestellt wurden. Welche meinst du?`,
 		overlapFirst: (offset: string) => `Erste (${offset})`,
 		overlapSecond: (offset: string) => `Zweite (${offset})`,
 		gap: 'Hier wurden die Uhren vorgestellt, diese Uhrzeit gab es also nicht.',
@@ -90,8 +127,13 @@ const de: Messages = {
 		sidereal: 'Siderisch (Lahiri)',
 		houses: 'Häuser',
 		houseSystems: {
-			placidus: 'Placidus', 'whole-sign': 'Ganzzeichen', koch: 'Koch', equal: 'Äqual',
-			porphyry: 'Porphyrius', regiomontanus: 'Regiomontanus', campanus: 'Campanus'
+			placidus: 'Placidus',
+			'whole-sign': 'Ganzzeichen',
+			koch: 'Koch',
+			equal: 'Äqual',
+			porphyry: 'Porphyrius',
+			regiomontanus: 'Regiomontanus',
+			campanus: 'Campanus'
 		},
 		node: 'Mondknoten',
 		meanNode: 'Mittlerer Knoten',
@@ -133,8 +175,10 @@ const de: Messages = {
 		rising: 'Aszendent',
 		sharedChart: 'Geteiltes Horoskop',
 		mismatch: 'Mit dieser Berechnung scheint etwas nicht zu stimmen',
-		polarHouses: 'So weit vom Äquator entfernt ist Placidus nicht definiert, daher werden Porphyrius-Häuser gezeigt.',
-		unknownTime: 'Geburtszeit unbekannt: Der Mond kann bis zu 7° abweichen, Häuser und Aszendent sind ausgeblendet.',
+		polarHouses:
+			'So weit vom Äquator entfernt ist Placidus nicht definiert, daher werden Porphyrius-Häuser gezeigt.',
+		unknownTime:
+			'Geburtszeit unbekannt: Der Mond kann bis zu 7° abweichen, Häuser und Aszendent sind ausgeblendet.',
 		readingFocus: 'Schwerpunkt der Deutung',
 		imageError: 'Das Bild konnte nicht erstellt werden. Versuch es stattdessen mit der Textdatei.'
 	},
@@ -192,9 +236,14 @@ const de: Messages = {
 		placeholderOther: 'Zum Beispiel: Was hilft dieser Person, zur Ruhe zu kommen?',
 		examplesLabel: 'Oder wähle eine:',
 		examples: ['Welche Arbeit passt zu mir?', 'Was brauche ich in der Liebe?', 'Wie tanke ich am besten auf?'],
-		examplesOther: ['Welche Arbeit passt zu dieser Person?', 'Was braucht diese Person in der Liebe?', 'Wie tankt diese Person am besten auf?'],
+		examplesOther: [
+			'Welche Arbeit passt zu dieser Person?',
+			'Was braucht diese Person in der Liebe?',
+			'Wie tankt diese Person am besten auf?'
+		],
 		ask: 'Fragen',
-		privacy: 'Für die Antwort werden deine Frage und das Horoskop (die Planetenstände, nie ein Name) an Claude von Anthropic geschickt. Sie werden nicht zum Training verwendet, und wir speichern beides nicht. Schreib nichts hinein, was du nicht verschicken willst.',
+		privacy:
+			'Für die Antwort werden deine Frage und das Horoskop (die Planetenstände, nie ein Name) an Claude von Anthropic geschickt. Sie werden nicht zum Training verwendet, und wir speichern beides nicht. Schreib nichts hinein, was du nicht verschicken willst.',
 		notice: 'Wir speichern keine Antworten. Kopiere eine Antwort, wenn du sie behalten willst.',
 		asked: 'Deine Frage',
 		short: 'Kurz gesagt',
@@ -225,14 +274,21 @@ const de: Messages = {
 		getPair: 'Kompatibilitätsdeutung erhalten',
 		openPair: 'Kompatibilitätsdeutung öffnen',
 		sub: (topic: string) => `hier geschrieben, nur für dich: ${topic}`,
-		privacy: 'Für die Deutung wird dein Horoskop (die Planetenstände, nie dein Name) an Claude von Anthropic geschickt. Es wird nicht zum Training verwendet, und wir speichern weder dein Horoskop noch deine Deutung.',
+		privacy:
+			'Für die Deutung wird dein Horoskop (die Planetenstände, nie dein Name) an Claude von Anthropic geschickt. Es wird nicht zum Training verwendet, und wir speichern weder dein Horoskop noch deine Deutung.',
 		title: (topic: string) => `Deine Deutung · ${topic}`,
 		titlePair: (topic: string) => `Eure Kompatibilität · ${topic}`,
 		close: 'Schließen',
 		notice: 'Wir speichern deine Deutung nicht. Wenn du die Seite verlässt oder neu lädst, ist sie weg. Speichere sie also, bevor du gehst.',
 		writing: 'Deine Deutung wird geschrieben…',
 		/** Shown one after another under the turning wheel while the reading is being written. */
-		steps: ['Wir schauen auf Sonne, Mond und Planeten…', 'Wir lesen die Aspekte zwischen den Planeten…', 'Wir sehen, wie die Planeten einander stützen…', 'Wir bemerken, wo sie sich aneinander reiben…', 'Wir suchen die stärksten Themen…'],
+		steps: [
+			'Wir schauen auf Sonne, Mond und Planeten…',
+			'Wir lesen die Aspekte zwischen den Planeten…',
+			'Wir sehen, wie die Planeten einander stützen…',
+			'Wir bemerken, wo sie sich aneinander reiben…',
+			'Wir suchen die stärksten Themen…'
+		],
 		strengths: 'Stärken',
 		watchOut: 'Worauf du achten solltest',
 		summary: 'In einem Absatz',
@@ -267,7 +323,8 @@ const de: Messages = {
 		hint: 'Tippe auf den Namen eines Planeten oder auf einen Aspekt, um eine kurze Deutung zu sehen.',
 		inSign: (body: string, sign: string) => `${body} ${inSign(sign)}`,
 		house: (n: number) => `${n}. Haus`,
-		aspectTitle: (aspect: string, orb: string, applying: boolean) => `${aspect}, Orbis ${orb}°, ${applying ? 'applikativ' : 'separativ'}`,
+		aspectTitle: (aspect: string, orb: string, applying: boolean) =>
+			`${aspect}, Orbis ${orb}°, ${applying ? 'applikativ' : 'separativ'}`,
 		applyingShort: 'a',
 		separatingShort: 's',
 		elementsLabel: 'Elemente und Qualitäten',
@@ -316,18 +373,52 @@ const de: Messages = {
 		work: 'Beruf & Berufung',
 		year: 'Das kommende Jahr'
 	},
-	signs: ['Widder', 'Stier', 'Zwillinge', 'Krebs', 'Löwe', 'Jungfrau', 'Waage', 'Skorpion', 'Schütze', 'Steinbock', 'Wassermann', 'Fische'],
+	signs: [
+		'Widder',
+		'Stier',
+		'Zwillinge',
+		'Krebs',
+		'Löwe',
+		'Jungfrau',
+		'Waage',
+		'Skorpion',
+		'Schütze',
+		'Steinbock',
+		'Wassermann',
+		'Fische'
+	],
 	bodies: {
-		sun: 'Sonne', moon: 'Mond', mercury: 'Merkur', venus: 'Venus', mars: 'Mars', jupiter: 'Jupiter', saturn: 'Saturn',
-		uranus: 'Uranus', neptune: 'Neptun', pluto: 'Pluto', node: 'Mondknoten', lilith: 'Lilith', chiron: 'Chiron',
-		fortune: 'Glückspunkt', vertex: 'Vertex', asc: 'ASC', mc: 'MC'
+		sun: 'Sonne',
+		moon: 'Mond',
+		mercury: 'Merkur',
+		venus: 'Venus',
+		mars: 'Mars',
+		jupiter: 'Jupiter',
+		saturn: 'Saturn',
+		uranus: 'Uranus',
+		neptune: 'Neptun',
+		pluto: 'Pluto',
+		node: 'Mondknoten',
+		lilith: 'Lilith',
+		chiron: 'Chiron',
+		fortune: 'Glückspunkt',
+		vertex: 'Vertex',
+		asc: 'ASC',
+		mc: 'MC'
 	},
-	aspects: { conjunction: 'Konjunktion', sextile: 'Sextil', square: 'Quadrat', trine: 'Trigon', opposition: 'Opposition' },
+	aspects: {
+		conjunction: 'Konjunktion',
+		sextile: 'Sextil',
+		square: 'Quadrat',
+		trine: 'Trigon',
+		opposition: 'Opposition'
+	},
 	pair: {
 		/** Title and description of the page opened on Compatibility (/compatibility/), for search and link previews. */
 		head: {
 			title: 'Partnerhoroskop nach Geburtsdatum: kostenloser Synastrie-Vergleich für zwei | NatalView',
-			description: 'Vergleiche zwei Geburtshoroskope kostenlos und ohne Anmeldung: beide Horoskope nebeneinander, die Aspekte zwischen euch und eine Deutung direkt auf der Seite.'
+			description:
+				'Vergleiche zwei Geburtshoroskope kostenlos und ohne Anmeldung: beide Horoskope nebeneinander, die Aspekte zwischen euch und eine Deutung direkt auf der Seite.'
 		},
 		add: 'Kompatibilität: zweite Person hinzufügen',
 		firstPerson: 'Erste Person',
@@ -335,7 +426,8 @@ const de: Messages = {
 		secondTitle: 'Zweite Person',
 		next: 'Weiter: zweite Person',
 		edit: 'Ändern',
-		secondLocal: 'Das Horoskop der zweiten Person wird in deinem Browser berechnet. Nichts wird auf einem Server gespeichert.',
+		secondLocal:
+			'Das Horoskop der zweiten Person wird in deinem Browser berechnet. Nichts wird auf einem Server gespeichert.',
 		sameSettings: (s: string) => `Dieselben Einstellungen wie beim ersten Horoskop: ${s}`,
 		show: 'Kompatibilität anzeigen',
 		cancel: 'Abbrechen',
@@ -424,7 +516,8 @@ const de: Messages = {
 		forgetAsk: (name: string) => `${name} vergessen?`,
 		forgetAll: 'Alle vergessen',
 		forgetAllAsk: 'Alle in diesem Browser gespeicherten Personen vergessen?',
-		storage: 'Nur in diesem Browser auf diesem Gerät gespeichert. Wenn du die Websitedaten des Browsers löschst, sind sie auch weg.',
+		storage:
+			'Nur in diesem Browser auf diesem Gerät gespeichert. Wenn du die Websitedaten des Browsers löschst, sind sie auch weg.',
 		failed: 'Dieser Browser hat das Speichern nicht erlaubt. Private Fenster blockieren das oft.',
 		orSomeoneNew: 'oder jemand Neues',
 		newChart: 'Neues Horoskop',
@@ -434,7 +527,8 @@ const de: Messages = {
 	vedic: {
 		head: {
 			title: 'Vedische Astrologie (Jyotish): kostenloses Geburtshoroskop mit Nakshatras und Dashas | NatalView',
-			description: 'Dein vedisches Geburtshoroskop, kostenlos und ohne Anmeldung: das quadratische Horoskop, Nakshatras, deine aktuelle Periode und eine Deutung direkt auf der Seite.'
+			description:
+				'Dein vedisches Geburtshoroskop, kostenlos und ohne Anmeldung: das quadratische Horoskop, Nakshatras, deine aktuelle Periode und eine Deutung direkt auf der Seite.'
 		},
 		titleBefore: 'Dein Horoskop,',
 		titleAccent: 'auf vedische Art.',
@@ -456,12 +550,57 @@ const de: Messages = {
 		},
 		lagna: 'Lagna',
 		lagnaPlain: 'Aszendent',
-		sanskrit: { sun: 'Surya', moon: 'Chandra', mars: 'Mangala', mercury: 'Budha', jupiter: 'Guru', venus: 'Shukra', saturn: 'Shani', rahu: 'Rahu', ketu: 'Ketu' },
-		abbr: { lagna: 'As', sun: 'Su', moon: 'Mo', mars: 'Ma', mercury: 'Me', jupiter: 'Ju', venus: 'Ve', saturn: 'Sa', rahu: 'Ra', ketu: 'Ke' },
+		sanskrit: {
+			sun: 'Surya',
+			moon: 'Chandra',
+			mars: 'Mangala',
+			mercury: 'Budha',
+			jupiter: 'Guru',
+			venus: 'Shukra',
+			saturn: 'Shani',
+			rahu: 'Rahu',
+			ketu: 'Ketu'
+		},
+		abbr: {
+			lagna: 'As',
+			sun: 'Su',
+			moon: 'Mo',
+			mars: 'Ma',
+			mercury: 'Me',
+			jupiter: 'Ju',
+			venus: 'Ve',
+			saturn: 'Sa',
+			rahu: 'Ra',
+			ketu: 'Ke'
+		},
 		nakshatras: [
-			'Ashwini', 'Bharani', 'Krittika', 'Rohini', 'Mrigashira', 'Ardra', 'Punarvasu', 'Pushya', 'Ashlesha',
-			'Magha', 'Purva Phalguni', 'Uttara Phalguni', 'Hasta', 'Chitra', 'Swati', 'Vishakha', 'Anuradha', 'Jyeshtha',
-			'Mula', 'Purva Ashadha', 'Uttara Ashadha', 'Shravana', 'Dhanishta', 'Shatabhisha', 'Purva Bhadrapada', 'Uttara Bhadrapada', 'Revati'
+			'Ashwini',
+			'Bharani',
+			'Krittika',
+			'Rohini',
+			'Mrigashira',
+			'Ardra',
+			'Punarvasu',
+			'Pushya',
+			'Ashlesha',
+			'Magha',
+			'Purva Phalguni',
+			'Uttara Phalguni',
+			'Hasta',
+			'Chitra',
+			'Swati',
+			'Vishakha',
+			'Anuradha',
+			'Jyeshtha',
+			'Mula',
+			'Purva Ashadha',
+			'Uttara Ashadha',
+			'Shravana',
+			'Dhanishta',
+			'Shatabhisha',
+			'Purva Bhadrapada',
+			'Uttara Bhadrapada',
+			'Revati'
 		],
 		period: {
 			now: 'Deine aktuelle Periode',
@@ -474,10 +613,13 @@ const de: Messages = {
 			until: (name: string, date: string) => `${name} bis ${date}`
 		},
 		unknown: {
-			chandra: 'Die Häuser werden vom Zeichen des Mondes aus gezählt (Chandra Lagna), weil die Geburtszeit unbekannt ist.',
-			noHouses: 'An diesem Tag wechselt der Mond das Zeichen, deshalb hat das Horoskop ohne Geburtszeit keine Häuser.',
+			chandra:
+				'Die Häuser werden vom Zeichen des Mondes aus gezählt (Chandra Lagna), weil die Geburtszeit unbekannt ist.',
+			noHouses:
+				'An diesem Tag wechselt der Mond das Zeichen, deshalb hat das Horoskop ohne Geburtszeit keine Häuser.',
 			southOnly: 'Im südindischen Stil gezeigt: Der nordindische braucht ein erstes Haus.',
-			noDasha: 'Die Perioden und das Navamsa brauchen die Geburtszeit: Eine Stunde verschiebt die Daten um Monate. Gib deine Geburtszeit an, um sie zu sehen.'
+			noDasha:
+				'Die Perioden und das Navamsa brauchen die Geburtszeit: Eine Stunde verschiebt die Daten um Monate. Gib deine Geburtszeit an, um sie zu sehen.'
 		},
 		skipLabel: 'Vedisches Horoskop. Drücken, um die Animation zu überspringen.',
 		sharedChart: 'Ein geteiltes vedisches Horoskop',
@@ -485,7 +627,10 @@ const de: Messages = {
 			aspects: (a: string, b: string) => `Aspekt: ${a} auf ${b}`,
 			period: (maha: string, antar: string) => `Periode ${maha} / ${antar}`
 		},
-		download: { imageSub: 'PNG · quadratisches Horoskop und Tabelle', textSub: '.txt · Horoskop, Perioden und Prompt' },
+		download: {
+			imageSub: 'PNG · quadratisches Horoskop und Tabelle',
+			textSub: '.txt · Horoskop, Perioden und Prompt'
+		},
 		share: { nativeTitle: 'Mein vedisches Horoskop' },
 		image: { title: 'Vedisches Horoskop' },
 		ai: {
@@ -500,7 +645,8 @@ const de: Messages = {
 				'- Nenne bei jedem Punkt die konkreten Stellungen, auf die du dich stützt.',
 				'- Lade mich am Ende ein, weitere Fragen zu stellen.'
 			],
-			unknownTime: 'Die Geburtszeit ist unbekannt: Es gibt kein Lagna und keine Perioden. Häuser, falls angegeben, zählen vom Mond aus.'
+			unknownTime:
+				'Die Geburtszeit ist unbekannt: Es gibt kein Lagna und keine Perioden. Häuser, falls angegeben, zählen vom Mond aus.'
 		}
 	},
 	sky: {
@@ -529,13 +675,33 @@ const de: Messages = {
 			opposition: (t: string, n: string) => `${t} in Opposition zu ${n}`
 		},
 		natal: {
-			sun: 'deiner Sonne', moon: 'deinem Mond', mercury: 'deinem Merkur', venus: 'deiner Venus', mars: 'deinem Mars',
-			jupiter: 'deinem Jupiter', saturn: 'deinem Saturn', asc: 'deinem Aszendenten', mc: 'deiner Himmelsmitte'
+			sun: 'deiner Sonne',
+			moon: 'deinem Mond',
+			mercury: 'deinem Merkur',
+			venus: 'deiner Venus',
+			mars: 'deinem Mars',
+			jupiter: 'deinem Jupiter',
+			saturn: 'deinem Saturn',
+			asc: 'deinem Aszendenten',
+			mc: 'deiner Himmelsmitte'
 		},
-		theme: { jupiter: 'Wachstum und Glück', saturn: 'Prüfungen und Struktur', uranus: 'plötzlicher Wandel', neptune: 'Träume und Nebel', pluto: 'tiefer Wandel' },
+		theme: {
+			jupiter: 'Wachstum und Glück',
+			saturn: 'Prüfungen und Struktur',
+			uranus: 'plötzlicher Wandel',
+			neptune: 'Träume und Nebel',
+			pluto: 'tiefer Wandel'
+		},
 		area: {
-			sun: 'in deinem Wesen', moon: 'in deinen Gefühlen', mercury: 'in deinem Denken und Reden', venus: 'in Liebe und Geld', mars: 'in Antrieb und Wut',
-			jupiter: 'in deinen Hoffnungen und Überzeugungen', saturn: 'in deinen Pflichten', asc: 'in deiner Wirkung auf andere', mc: 'in Beruf und Ansehen'
+			sun: 'in deinem Wesen',
+			moon: 'in deinen Gefühlen',
+			mercury: 'in deinem Denken und Reden',
+			venus: 'in Liebe und Geld',
+			mars: 'in Antrieb und Wut',
+			jupiter: 'in deinen Hoffnungen und Überzeugungen',
+			saturn: 'in deinen Pflichten',
+			asc: 'in deiner Wirkung auf andere',
+			mc: 'in Beruf und Ansehen'
 		},
 		meaning: (theme: string, area: string) => `${theme} ${area}`,
 		overall: 'Insgesamt',
@@ -547,13 +713,16 @@ const de: Messages = {
 	astro: {
 		head: {
 			title: 'Astrokartografie kostenlos: wo deine Planeten am stärksten wirken | NatalView',
-			description: 'Deine Astrokartografie, kostenlos und ohne Anmeldung: wo jeder Planet deines Geburtshoroskops aufging, unterging oder im Zenit stand, und welche Linien in der Nähe einer Stadt verlaufen.'
+			description:
+				'Deine Astrokartografie, kostenlos und ohne Anmeldung: wo jeder Planet deines Geburtshoroskops aufging, unterging oder im Zenit stand, und welche Linien in der Nähe einer Stadt verlaufen.'
 		},
 		titleBefore: 'Deine Planeten,',
 		titleAccent: 'auf der Weltkarte.',
 		lede: 'Finde die Städte, die astrologisch am besten zu dir passen: für Liebe, Beruf, Zuhause und mehr. Es sind die Orte nahe den Linien deiner Planeten, auf die Minute deiner Geburt berechnet.',
-		timeNote: 'Die Karte braucht deine Geburtszeit: Pro 4 Minuten Abweichung verschieben sich die Linien um etwa 100 km.',
-		needTime: 'Die Karte braucht eine Geburtszeit. Die Erde dreht sich alle vier Minuten um ein Grad weiter, deshalb könnten die Linien ohne Uhrzeit überall verlaufen. Gib die Uhrzeit ein, auch eine ungefähre, oder sieh dir dein Horoskop ohne sie an.',
+		timeNote:
+			'Die Karte braucht deine Geburtszeit: Pro 4 Minuten Abweichung verschieben sich die Linien um etwa 100 km.',
+		needTime:
+			'Die Karte braucht eine Geburtszeit. Die Erde dreht sich alle vier Minuten um ein Grad weiter, deshalb könnten die Linien ohne Uhrzeit überall verlaufen. Gib die Uhrzeit ein, auch eine ungefähre, oder sieh dir dein Horoskop ohne sie an.',
 		seeChart: 'Mein Horoskop ohne Uhrzeit ansehen',
 		showMap: 'Meine besten Städte zeigen',
 		/** Read after the planet's name: "Venus aufgehend", "Saturn im Nadir". */
@@ -561,7 +730,14 @@ const de: Messages = {
 		kindShort: { asc: 'AS', dsc: 'DS', mc: 'MC', ic: 'IC' },
 		line: (planet: string, kind: string) => `${planet} ${kind}`,
 		/** What the places are ranked for: the pills over the map. */
-		themes: { overall: 'Insgesamt', love: 'Liebe', career: 'Beruf', home: 'Zuhause & Ruhe', luck: 'Glück & Wachstum', creative: 'Kreativität' },
+		themes: {
+			overall: 'Insgesamt',
+			love: 'Liebe',
+			career: 'Beruf',
+			home: 'Zuhause & Ruhe',
+			luck: 'Glück & Wachstum',
+			creative: 'Kreativität'
+		},
 		themesLabel: 'Wofür die Orte passen',
 		map: {
 			label: 'Weltkarte mit deinen Planetenlinien und den Orten, die zu dir passen',
@@ -579,7 +755,8 @@ const de: Messages = {
 			back: 'Alle Orte',
 			why: (city: string) => `Warum ${city}`,
 			/** "Venus im Zenit, 60 km östlich von Moskau". */
-			near: (line: string, km: string, side: 'east' | 'west') => `${line}, ${km} km ${side === 'east' ? 'östlich' : 'westlich'}`,
+			near: (line: string, km: string, side: 'east' | 'west') =>
+				`${line}, ${km} km ${side === 'east' ? 'östlich' : 'westlich'}`,
 			through: (line: string) => `${line}, mitten durch die Stadt`,
 			also: (list: string) => `Auch in der Nähe: ${list}.`
 		},
@@ -593,17 +770,28 @@ const de: Messages = {
 			felt: 'hier spürbar',
 			angles: (rising: string, mc: string) => `Hier hättest du Aszendent ${rising} und Himmelsmitte ${mc}.`
 		},
-		download: { text: 'Orte als Text', imageSub: 'PNG · die Karte und deine Orte', textSub: '.txt · deine Orte für jedes Thema' },
+		download: {
+			text: 'Orte als Text',
+			imageSub: 'PNG · die Karte und deine Orte',
+			textSub: '.txt · deine Orte für jedes Thema'
+		},
 		share: { nativeTitle: 'Meine Astrokartografie' },
 		image: { brand: 'Astrokartografie' },
 		reading: {
 			more: 'Diese Stadt für ein anderes Thema',
 			get: 'Meine Deutung für die Stadt erhalten',
 			open: 'Meine Deutung für die Stadt öffnen',
-			privacy: 'Für die Deutung werden dein Horoskop (die Planetenstände, nie dein Name oder deine Geburtsdaten) und der Name dieser Stadt an Claude von Anthropic geschickt. Sie werden nicht zum Training verwendet, und wir speichern keines von beiden.'
+			privacy:
+				'Für die Deutung werden dein Horoskop (die Planetenstände, nie dein Name oder deine Geburtsdaten) und der Name dieser Stadt an Claude von Anthropic geschickt. Sie werden nicht zum Training verwendet, und wir speichern keines von beiden.'
 		},
-		pair: { show: 'Orte für euch beide zeigen', title: 'Orte für euch beide', sub: 'Länder nach ihrer besten Stadt für euch beide: nah an den Linien von jedem.', back: 'Zurück zu meiner Karte' },
-		reflect: 'Zur Selbstreflexion: Die Linien beschreiben Tendenzen, die Astrologen an Orten sehen, keine Empfehlung, umzuziehen oder zu reisen.'
+		pair: {
+			show: 'Orte für euch beide zeigen',
+			title: 'Orte für euch beide',
+			sub: 'Länder nach ihrer besten Stadt für euch beide: nah an den Linien von jedem.',
+			back: 'Zurück zu meiner Karte'
+		},
+		reflect:
+			'Zur Selbstreflexion: Die Linien beschreiben Tendenzen, die Astrologen an Orten sehen, keine Empfehlung, umzuziehen oder zu reisen.'
 	},
 	/** "Questions people ask" at the bottom of each chart page, also given to search engines as FAQ markup. */
 	faq: {
@@ -663,32 +851,92 @@ const de: Messages = {
 			}
 		},
 		natal: [
-			{ q: 'Ist NatalView kostenlos?', a: 'Ja. Das Horoskop, die vollständige Tabelle der Stellungen und die Deutung auf dieser Seite sind kostenlos, und du musst dich nirgends anmelden.' },
-			{ q: 'Brauche ich meine genaue Geburtszeit?', a: 'Für den Aszendenten und die Häuser ja: Der Aszendent wechselt etwa alle zwei Stunden das Zeichen. Ohne Uhrzeit bekommst du trotzdem jeden Planeten in seinem Zeichen; setz einfach den Haken bei „Ich kenne die Geburtszeit nicht“.' },
-			{ q: 'Welchen Tierkreis und welches Häusersystem verwendet NatalView?', a: 'Den tropischen Tierkreis und Placidus-Häuser, wie die meisten westlichen Astrologen. Unter „Einstellungen“ kannst du auf den siderischen Tierkreis oder ein anderes Häusersystem umstellen, etwa Ganzzeichen, Koch oder Äqual.' },
-			{ q: 'Wie genau ist das Horoskop?', a: 'Die Positionen stammen aus der Swiss Ephemeris, denselben Daten, die professionelle Astrologie-Software nutzt, berechnet für deine genaue Minute und deinen Ort, mit der Zeitzone und Sommerzeit dieses Datums.' },
-			{ q: 'Werden meine Geburtsdaten gespeichert?', a: 'Nein. Dein Horoskop wird in deinem Browser berechnet, und dein Geburtsdatum, deine Geburtszeit, dein Geburtsort und dein Name verlassen ihn nie. Für eine Deutung wird nur das berechnete Horoskop gesendet, und nichts wird aufbewahrt.' }
+			{
+				q: 'Ist NatalView kostenlos?',
+				a: 'Ja. Das Horoskop, die vollständige Tabelle der Stellungen und die Deutung auf dieser Seite sind kostenlos, und du musst dich nirgends anmelden.'
+			},
+			{
+				q: 'Brauche ich meine genaue Geburtszeit?',
+				a: 'Für den Aszendenten und die Häuser ja: Der Aszendent wechselt etwa alle zwei Stunden das Zeichen. Ohne Uhrzeit bekommst du trotzdem jeden Planeten in seinem Zeichen; setz einfach den Haken bei „Ich kenne die Geburtszeit nicht“.'
+			},
+			{
+				q: 'Welchen Tierkreis und welches Häusersystem verwendet NatalView?',
+				a: 'Den tropischen Tierkreis und Placidus-Häuser, wie die meisten westlichen Astrologen. Unter „Einstellungen“ kannst du auf den siderischen Tierkreis oder ein anderes Häusersystem umstellen, etwa Ganzzeichen, Koch oder Äqual.'
+			},
+			{
+				q: 'Wie genau ist das Horoskop?',
+				a: 'Die Positionen stammen aus der Swiss Ephemeris, denselben Daten, die professionelle Astrologie-Software nutzt, berechnet für deine genaue Minute und deinen Ort, mit der Zeitzone und Sommerzeit dieses Datums.'
+			},
+			{
+				q: 'Werden meine Geburtsdaten gespeichert?',
+				a: 'Nein. Dein Horoskop wird in deinem Browser berechnet, und dein Geburtsdatum, deine Geburtszeit, dein Geburtsort und dein Name verlassen ihn nie. Für eine Deutung wird nur das berechnete Horoskop gesendet, und nichts wird aufbewahrt.'
+			}
 		],
 		pair: [
-			{ q: 'Wie funktioniert die Kompatibilität hier?', a: 'Beide Geburtshoroskope werden berechnet und nebeneinandergelegt. Die Aspekte zwischen den Planeten des einen und denen des anderen zeigen, wo es zwischen euch leicht fließt und wo es reibt, so wie Astrologen eine Synastrie lesen.' },
-			{ q: 'Brauchen wir beide die genaue Geburtszeit?', a: 'Sie hilft, ist aber nicht nötig. Ohne Uhrzeit fallen Aszendent und Häuser für diese Person weg, die Planeten werden trotzdem verglichen.' },
-			{ q: 'Ist es kostenlos?', a: 'Ja. Beide Horoskope, die Tabelle der Aspekte zwischen ihnen und die Deutung auf dieser Seite sind kostenlos, ohne Anmeldung.' },
-			{ q: 'Wird etwas gespeichert?', a: 'Nein. Beide Horoskope werden in deinem Browser berechnet, und über keine der beiden Personen wird etwas auf einem Server gespeichert. Für eine Deutung werden nur die berechneten Horoskope gesendet, und nichts wird aufbewahrt.' }
+			{
+				q: 'Wie funktioniert die Kompatibilität hier?',
+				a: 'Beide Geburtshoroskope werden berechnet und nebeneinandergelegt. Die Aspekte zwischen den Planeten des einen und denen des anderen zeigen, wo es zwischen euch leicht fließt und wo es reibt, so wie Astrologen eine Synastrie lesen.'
+			},
+			{
+				q: 'Brauchen wir beide die genaue Geburtszeit?',
+				a: 'Sie hilft, ist aber nicht nötig. Ohne Uhrzeit fallen Aszendent und Häuser für diese Person weg, die Planeten werden trotzdem verglichen.'
+			},
+			{
+				q: 'Ist es kostenlos?',
+				a: 'Ja. Beide Horoskope, die Tabelle der Aspekte zwischen ihnen und die Deutung auf dieser Seite sind kostenlos, ohne Anmeldung.'
+			},
+			{
+				q: 'Wird etwas gespeichert?',
+				a: 'Nein. Beide Horoskope werden in deinem Browser berechnet, und über keine der beiden Personen wird etwas auf einem Server gespeichert. Für eine Deutung werden nur die berechneten Horoskope gesendet, und nichts wird aufbewahrt.'
+			}
 		],
 		vedic: [
-			{ q: 'Welcher Tierkreis stimmt?', a: 'Beide, für das, was sie messen. Der westliche Tierkreis folgt den Jahreszeiten, der vedische den Sternen. Die westliche Astrologie liest den ersten, Jyotish hat schon immer den zweiten gelesen.' },
-			{ q: 'Brauche ich meine Geburtszeit?', a: 'Für den Aszendenten ja: Er wechselt etwa alle zwei Stunden. Die Sonne braucht sie nicht, und der Mond nur selten, an einem Tag, an dem er das Zeichen wechselt. Ohne Uhrzeit werden die Häuser vom Zeichen des Mondes aus gezählt (Chandra Lagna).' },
-			{ q: 'Warum wandert meine Sonne, aber nicht mein Aszendent?', a: 'Jeder Punkt wandert nur, wenn er in den ersten 24° seines westlichen Zeichens steht. Deine Punkte stehen auf unterschiedlichen Graden, deshalb können sie unterschiedlich landen.' },
-			{ q: 'Wird etwas gespeichert?', a: 'Nein. Dein Horoskop wird in deinem Browser berechnet, und deine Geburtsdaten verlassen ihn nie. Für eine Deutung wird nur das berechnete Horoskop gesendet, und nichts wird aufbewahrt.' },
-			{ q: 'Welches Ayanamsa und welche Häuser verwendet es?', a: 'Das Lahiri-Ayanamsa, das in Indien am häufigsten verwendet wird, und Ganzzeichen-Häuser wie im klassischen Jyotish.' },
-			{ q: 'Was sind die Perioden (Dashas)?', a: 'Das Vimshottari-Dasha-System teilt ein Leben in Perioden, die jeweils von einem Planeten regiert werden. Die Seite zeigt die Periode, in der du gerade bist, ihre Unterperiode und wann diese Unterperiode endet.' }
+			{
+				q: 'Welcher Tierkreis stimmt?',
+				a: 'Beide, für das, was sie messen. Der westliche Tierkreis folgt den Jahreszeiten, der vedische den Sternen. Die westliche Astrologie liest den ersten, Jyotish hat schon immer den zweiten gelesen.'
+			},
+			{
+				q: 'Brauche ich meine Geburtszeit?',
+				a: 'Für den Aszendenten ja: Er wechselt etwa alle zwei Stunden. Die Sonne braucht sie nicht, und der Mond nur selten, an einem Tag, an dem er das Zeichen wechselt. Ohne Uhrzeit werden die Häuser vom Zeichen des Mondes aus gezählt (Chandra Lagna).'
+			},
+			{
+				q: 'Warum wandert meine Sonne, aber nicht mein Aszendent?',
+				a: 'Jeder Punkt wandert nur, wenn er in den ersten 24° seines westlichen Zeichens steht. Deine Punkte stehen auf unterschiedlichen Graden, deshalb können sie unterschiedlich landen.'
+			},
+			{
+				q: 'Wird etwas gespeichert?',
+				a: 'Nein. Dein Horoskop wird in deinem Browser berechnet, und deine Geburtsdaten verlassen ihn nie. Für eine Deutung wird nur das berechnete Horoskop gesendet, und nichts wird aufbewahrt.'
+			},
+			{
+				q: 'Welches Ayanamsa und welche Häuser verwendet es?',
+				a: 'Das Lahiri-Ayanamsa, das in Indien am häufigsten verwendet wird, und Ganzzeichen-Häuser wie im klassischen Jyotish.'
+			},
+			{
+				q: 'Was sind die Perioden (Dashas)?',
+				a: 'Das Vimshottari-Dasha-System teilt ein Leben in Perioden, die jeweils von einem Planeten regiert werden. Die Seite zeigt die Periode, in der du gerade bist, ihre Unterperiode und wann diese Unterperiode endet.'
+			}
 		],
 		astro: [
-			{ q: 'Was ist Astrokartografie?', a: 'Eine Weltkarte deines Geburtshoroskops: die Linien, an denen jeder Planet in der Minute deiner Geburt aufging, unterging, im Zenit oder im Nadir stand. Astrologen nutzen sie, um über Orte zum Leben, Arbeiten oder Reisen nachzudenken.' },
-			{ q: 'Brauche ich meine genaue Geburtszeit?', a: 'Ja. Die Erde dreht sich alle vier Minuten um ein Grad, deshalb verschieben 4 Minuten Abweichung jede Linie am Äquator um etwa 100 km. Ohne Uhrzeit gibt es keine Karte.' },
-			{ q: 'Wie nah muss eine Linie sein?', a: 'Im Umkreis von etwa 300 km gilt eine Linie meist als stark, bis etwa 700 km als noch spürbar. Weiter weg wird sie für eine Stadt nicht aufgeführt.' },
-			{ q: 'Sollte ich wegen einer Linie umziehen?', a: 'Nein. Die Linien beschreiben Tendenzen, die Astrologen an Orten sehen, zur Selbstreflexion. Ein Umzug hängt von weit mehr ab als von einer Karte.' },
-			{ q: 'Wird irgendetwas verschickt?', a: 'Für die Karte nicht: Sie wird in deinem Browser aus Kartendaten gezeichnet, die zur Website gehören, und deine Geburtsdaten und die Städte, die du prüfst, verlassen ihn nie. Nur wenn du eine Deutung für eine Stadt anforderst, werden dafür die Planetenstände deines Horoskops und der Name dieser Stadt an Claude von Anthropic geschickt, nie dein Name oder deine Geburtsdaten.' }
+			{
+				q: 'Was ist Astrokartografie?',
+				a: 'Eine Weltkarte deines Geburtshoroskops: die Linien, an denen jeder Planet in der Minute deiner Geburt aufging, unterging, im Zenit oder im Nadir stand. Astrologen nutzen sie, um über Orte zum Leben, Arbeiten oder Reisen nachzudenken.'
+			},
+			{
+				q: 'Brauche ich meine genaue Geburtszeit?',
+				a: 'Ja. Die Erde dreht sich alle vier Minuten um ein Grad, deshalb verschieben 4 Minuten Abweichung jede Linie am Äquator um etwa 100 km. Ohne Uhrzeit gibt es keine Karte.'
+			},
+			{
+				q: 'Wie nah muss eine Linie sein?',
+				a: 'Im Umkreis von etwa 300 km gilt eine Linie meist als stark, bis etwa 700 km als noch spürbar. Weiter weg wird sie für eine Stadt nicht aufgeführt.'
+			},
+			{
+				q: 'Sollte ich wegen einer Linie umziehen?',
+				a: 'Nein. Die Linien beschreiben Tendenzen, die Astrologen an Orten sehen, zur Selbstreflexion. Ein Umzug hängt von weit mehr ab als von einer Karte.'
+			},
+			{
+				q: 'Wird irgendetwas verschickt?',
+				a: 'Für die Karte nicht: Sie wird in deinem Browser aus Kartendaten gezeichnet, die zur Website gehören, und deine Geburtsdaten und die Städte, die du prüfst, verlassen ihn nie. Nur wenn du eine Deutung für eine Stadt anforderst, werden dafür die Planetenstände deines Horoskops und der Name dieser Stadt an Claude von Anthropic geschickt, nie dein Name oder deine Geburtsdaten.'
+			}
 		]
 	}
 };
