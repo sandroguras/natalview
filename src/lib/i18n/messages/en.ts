@@ -18,11 +18,11 @@ const en = {
 		titleBefore: 'The sky,',
 		titleAccent: 'the moment',
 		titleAfter: 'you arrived.',
-		lede: 'Your exact chart, with a free reading right here, or download it for your own AI.',
+		lede: 'Get your exact birth chart and a free reading, or download your chart for your own AI.',
 		/** The Compatibility tab's heading: the first line, then the highlighted phrase under it. */
 		pairTitleBefore: 'Two skies,',
 		pairTitleAccent: 'side by side.',
-		pairLede: 'You and someone you care about: see where your charts meet.'
+		pairLede: 'Compare your birth chart with that of someone you care about.'
 	},
 	home: {
 		/** The four pills over the home form; the label names the list for screen readers. */
@@ -75,7 +75,7 @@ const en = {
 		overlapSecond: (offset: string) => `Second (${offset})`,
 		gap: 'Clocks jumped forward here, so this time didn’t exist.',
 		gapUse: (time: string) => `Use ${time}`,
-		outOfRange: 'We can calculate births between 1800 and 2399.',
+		outOfRange: 'Enter a birth date from January 1, 1900 through today.',
 		settings: 'Settings',
 		zodiac: 'Zodiac',
 		tropical: 'Tropical',

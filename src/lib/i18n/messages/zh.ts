@@ -15,13 +15,13 @@ const zh: Messages = {
 		description: '免费、无需注册，精准排出你的本命星盘。在这里免费获取解读，也可以下载给你自己的 AI。'
 	},
 	hero: {
-		titleBefore: '天空，',
+		titleBefore: '你出生',
 		titleAccent: '那一刻',
-		titleAfter: '你来到世上。',
-		lede: '你的精准星盘，在这里免费解读，也可以下载给你自己的 AI。',
+		titleAfter: '的天空。',
+		lede: '生成你的本命盘，免费查看解读，也可以下载星盘，交给你常用的 AI 解读。',
 		pairTitleBefore: '两片星空，',
 		pairTitleAccent: '交相辉映。',
-		pairLede: '你和你在乎的人：看看你们的星盘在哪里交汇。'
+		pairLede: '和你在乎的人一起看合盘，了解彼此的联系。'
 	},
 	home: {
 		tabsLabel: '本命星盘、合盘、吠陀星盘或占星地图',
@@ -70,7 +70,7 @@ const zh: Messages = {
 		overlapSecond: (offset: string) => `第二次（${offset}）`,
 		gap: '这里的时钟向前拨快了，所以这个时间并不存在。',
 		gapUse: (time: string) => `改用 ${time}`,
-		outOfRange: '我们可以计算 1800 年至 2399 年之间出生的星盘。',
+		outOfRange: '请输入 1900 年 1 月 1 日至今天之间的出生日期。',
 		settings: '设置',
 		zodiac: '黄道',
 		tropical: '回归黄道',

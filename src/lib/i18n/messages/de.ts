@@ -57,10 +57,10 @@ const de: Messages = {
 		titleBefore: 'Der Himmel',
 		titleAccent: 'in dem Moment,',
 		titleAfter: 'als du zur Welt kamst.',
-		lede: 'Dein genaues Horoskop mit einer kostenlosen Deutung direkt hier. Oder lade es für deine eigene KI herunter.',
+		lede: 'Lass dir dein Geburtshoroskop hier kostenlos deuten oder lade es für deine eigene KI herunter.',
 		pairTitleBefore: 'Zwei Himmel,',
 		pairTitleAccent: 'Seite an Seite.',
-		pairLede: 'Du und jemand, der dir wichtig ist: Schau, wo sich eure Horoskope berühren.'
+		pairLede: 'Vergleiche dein Horoskop mit dem eines Menschen, der dir wichtig ist.'
 	},
 	home: {
 		tabsLabel: 'Geburtshoroskop, Kompatibilität, vedisches Horoskop oder Astrokartografie',
@@ -111,7 +111,7 @@ const de: Messages = {
 		overlapSecond: (offset: string) => `Zweite (${offset})`,
 		gap: 'Hier wurden die Uhren vorgestellt, diese Uhrzeit gab es also nicht.',
 		gapUse: (time: string) => `${time} verwenden`,
-		outOfRange: 'Wir können Geburten zwischen 1800 und 2399 berechnen.',
+		outOfRange: 'Gib ein Geburtsdatum zwischen dem 1. Januar 1900 und heute ein.',
 		settings: 'Einstellungen',
 		zodiac: 'Tierkreis',
 		tropical: 'Tropisch',

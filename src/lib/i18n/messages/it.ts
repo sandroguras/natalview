@@ -41,10 +41,10 @@ const it: Messages = {
 		titleBefore: 'Il cielo',
 		titleAccent: 'nell’istante',
 		titleAfter: 'del tuo arrivo.',
-		lede: 'Il tuo tema esatto, con una lettura gratuita proprio qui. Oppure scaricalo per la tua IA.',
+		lede: 'Ottieni il tuo tema natale con una lettura gratuita o scaricalo per usarlo con la tua IA.',
 		pairTitleBefore: 'Due cieli,',
 		pairTitleAccent: 'fianco a fianco.',
-		pairLede: 'Tu e una persona a cui tieni: scopri dove si incontrano i vostri temi.'
+		pairLede: 'Confronta il tuo tema natale con quello di una persona a cui tieni.'
 	},
 	home: {
 		tabsLabel: 'Tema natale, compatibilità, tema vedico o mappa astrocartografica',
@@ -95,7 +95,7 @@ const it: Messages = {
 		overlapSecond: (offset: string) => `La seconda (${offset})`,
 		gap: 'Qui gli orologi sono stati spostati avanti, quindi quest’ora non è mai esistita.',
 		gapUse: (time: string) => `Usa ${time}`,
-		outOfRange: 'Possiamo calcolare nascite tra il 1800 e il 2399.',
+		outOfRange: 'Inserisci una data di nascita compresa tra il 1° gennaio 1900 e oggi.',
 		settings: 'Impostazioni',
 		zodiac: 'Zodiaco',
 		tropical: 'Tropicale',

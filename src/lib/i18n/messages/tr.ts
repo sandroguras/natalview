@@ -28,10 +28,10 @@ const tr: Messages = {
 		titleBefore: 'Gökyüzü,',
 		titleAccent: 'dünyaya geldiğin',
 		titleAfter: 'o an.',
-		lede: 'Kesin doğum haritan ve ücretsiz yorumun burada. Ya da kendi yapay zekân için indir.',
+		lede: 'Doğum haritanı oluşturup ücretsiz yorumunu oku ya da haritanı kendi yapay zekânla kullanmak için indir.',
 		pairTitleBefore: 'İki gökyüzü,',
 		pairTitleAccent: 'yan yana.',
-		pairLede: 'Sen ve değer verdiğin biri: haritalarınızın nerede buluştuğunu gör.'
+		pairLede: 'Doğum haritanı değer verdiğin birinin haritasıyla karşılaştır.'
 	},
 	home: {
 		tabsLabel: 'Doğum haritası, uyum, Vedik harita ya da astrokartografi haritası',
@@ -81,7 +81,7 @@ const tr: Messages = {
 		overlapSecond: (offset: string) => `İkincisi (${offset})`,
 		gap: 'Burada saatler ileri alındı, yani bu saat hiç yaşanmadı.',
 		gapUse: (time: string) => `${time} olarak kullan`,
-		outOfRange: '1800 ile 2399 arasındaki doğumları hesaplayabiliyoruz.',
+		outOfRange: '1 Ocak 1900 ile bugün arasında bir doğum tarihi gir.',
 		settings: 'Ayarlar',
 		zodiac: 'Zodyak',
 		tropical: 'Tropikal',
@@ -186,8 +186,8 @@ const tr: Messages = {
 	question: {
 		button: 'Haritana bir soru sor',
 		buttonOf: (name: string) => `${name} için haritaya sor`,
-		left: (n: number) => (n === 1 ? 'Bugün 1 ücretsiz sorun kaldı' : `Bugün ${n} ücretsiz sorun kaldı`),
-		noneLeft: 'Bugün ücretsiz sorun kalmadı',
+		left: (n: number) => `Bugün ${n} ücretsiz soru hakkın kaldı`,
+		noneLeft: 'Bugün ücretsiz soru hakkın kalmadı',
 		title: 'Haritana sor',
 		titleOf: (name: string) => `${name} için harita sorusu`,
 		label: 'Sorun',
@@ -207,7 +207,7 @@ const tr: Messages = {
 		asked: 'Sorun',
 		short: 'Kısaca',
 		writing: 'Cevap yazılıyor…',
-		limit: 'Bugünkü 3 ücretsiz sorunu kullandın. Her biri, cevabından 24 saat sonra geri gelir. Bu arada Telegram botumuzda sormaya devam edebilirsin.',
+		limit: 'Bugünkü 3 ücretsiz soru hakkını kullandın. Her soru hakkı, yanıtı aldıktan 24 saat sonra yenilenir. Bu arada Telegram botumuzda soru sormaya devam edebilirsin.',
 		limitBot: 'Telegram’da sor'
 	},
 	bot: {

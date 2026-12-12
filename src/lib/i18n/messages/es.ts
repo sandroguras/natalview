@@ -35,12 +35,12 @@ const es: Messages = {
 	},
 	hero: {
 		titleBefore: 'El cielo,',
-		titleAccent: 'el momento',
+		titleAccent: 'en el momento',
 		titleAfter: 'en que llegaste.',
-		lede: 'Tu carta exacta, con una lectura gratuita aquí mismo. O descárgala para tu propia IA.',
+		lede: 'Obtén tu carta natal con una lectura gratuita o descárgala para usarla con tu propia IA.',
 		pairTitleBefore: 'Dos cielos,',
 		pairTitleAccent: 'uno junto al otro.',
-		pairLede: 'Tú y alguien que te importa: mira dónde se encuentran las dos cartas.'
+		pairLede: 'Compara tu carta natal con la de alguien que te importa.'
 	},
 	home: {
 		tabsLabel: 'Carta natal, compatibilidad, carta védica o mapa de astrocartografía',
@@ -90,7 +90,7 @@ const es: Messages = {
 		overlapSecond: (offset: string) => `La segunda (${offset})`,
 		gap: 'Aquí se adelantaron los relojes, así que esta hora no existió.',
 		gapUse: (time: string) => `Usar ${time}`,
-		outOfRange: 'Podemos calcular nacimientos entre 1800 y 2399.',
+		outOfRange: 'Introduce una fecha de nacimiento entre el 1 de enero de 1900 y hoy.',
 		settings: 'Ajustes',
 		zodiac: 'Zodiaco',
 		tropical: 'Tropical',

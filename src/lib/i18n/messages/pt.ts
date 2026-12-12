@@ -39,10 +39,10 @@ const pt: Messages = {
 		titleBefore: 'O céu,',
 		titleAccent: 'no instante',
 		titleAfter: 'em que você chegou.',
-		lede: 'Seu mapa exato, com uma leitura grátis aqui mesmo. Ou baixe para a sua própria IA.',
+		lede: 'Veja seu mapa astral com uma leitura gratuita ou baixe o mapa para usar com a sua IA.',
 		pairTitleBefore: 'Dois céus,',
 		pairTitleAccent: 'lado a lado.',
-		pairLede: 'Você e alguém de quem gosta: veja onde os dois mapas se encontram.'
+		pairLede: 'Compare seu mapa astral com o de alguém especial para você.'
 	},
 	home: {
 		tabsLabel: 'Mapa astral, compatibilidade, mapa védico ou mapa-múndi de astrocartografia',
@@ -93,7 +93,7 @@ const pt: Messages = {
 		overlapSecond: (offset: string) => `Segundo (${offset})`,
 		gap: 'Aqui os relógios foram adiantados, então este horário não existiu.',
 		gapUse: (time: string) => `Usar ${time}`,
-		outOfRange: 'Podemos calcular nascimentos entre 1800 e 2399.',
+		outOfRange: 'Informe uma data de nascimento entre 1º de janeiro de 1900 e hoje.',
 		settings: 'Configurações',
 		zodiac: 'Zodíaco',
 		tropical: 'Tropical',

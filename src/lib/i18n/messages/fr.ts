@@ -61,10 +61,10 @@ const fr: Messages = {
 		titleBefore: 'Le ciel,',
 		titleAccent: 'à l’instant',
 		titleAfter: 'de votre arrivée.',
-		lede: 'Votre thème exact, avec une lecture gratuite ici même. Ou téléchargez-le pour votre propre IA.',
+		lede: 'Obtenez votre thème natal et son interprétation gratuite ou téléchargez votre thème pour le consulter avec votre IA.',
 		pairTitleBefore: 'Deux ciels,',
 		pairTitleAccent: 'côte à côte.',
-		pairLede: 'Vous et une personne qui vous est chère : découvrez où vos thèmes se rejoignent.'
+		pairLede: 'Comparez votre thème natal à celui d’une personne qui vous est chère.'
 	},
 	home: {
 		tabsLabel: 'Thème astral, compatibilité, thème védique ou carte d’astrocartographie',
@@ -115,7 +115,7 @@ const fr: Messages = {
 		overlapSecond: (offset: string) => `Deuxième (${offset})`,
 		gap: 'Ici, les horloges ont avancé, donc cette heure n’a pas existé.',
 		gapUse: (time: string) => `Utiliser ${time}`,
-		outOfRange: 'Nous pouvons calculer les naissances entre 1800 et 2399.',
+		outOfRange: 'Saisissez une date de naissance comprise entre le 1er janvier 1900 et aujourd’hui.',
 		settings: 'Réglages',
 		zodiac: 'Zodiaque',
 		tropical: 'Tropical',
