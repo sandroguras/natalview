@@ -18,7 +18,14 @@
 	import { withoutTelegramParams } from '$lib/share/telegram';
 	import { decodeShare, type ShareState } from '$lib/share/link';
 	import { clearChartLink } from '$lib/ui/chartLink';
-	import { pairFragment, parsePair, parseShort, shareFragment, type PairLink, type ShortLink } from '$lib/share/short';
+	import {
+		pairFragment,
+		parsePair,
+		parseShort,
+		shareFragment,
+		type PairLink,
+		type ShortLink
+	} from '$lib/share/short';
 	import { resolveSharedPlace } from '$lib/places/sharedPlace';
 	import type { Place } from '$lib/form/types';
 	import CastStrip from '$lib/table/CastStrip.svelte';
@@ -37,7 +44,7 @@
 	import { dev } from '$app/environment';
 	import { designs } from '$lib/wheel/WheelCenter.svelte';
 
-	const design = $derived(dev ? designs.find(key => key === page.url.searchParams.get('wheel')) : undefined);
+	const design = $derived(dev ? designs.find((key) => key === page.url.searchParams.get('wheel')) : undefined);
 	import { headFor, sitePageOf } from '$lib/i18n/head';
 	import SiteHeader from '$lib/ui/SiteHeader.svelte';
 	import { totalDuration } from '$lib/wheel/timeline';
@@ -46,18 +53,43 @@
 	import Wheel from '$lib/wheel/Wheel.svelte';
 	import { i18n } from '$lib/i18n/locale.svelte';
 	import { onScreen } from '$lib/share/current.svelte';
-	import { markBuiltHere, markOwnLink, saveDraft, takeDraft, takeHomeDraft, takeOwnLink, takePairNextLink, wasBuiltHere } from '$lib/form/draft';
+	import {
+		markBuiltHere,
+		markOwnLink,
+		saveDraft,
+		takeDraft,
+		takeHomeDraft,
+		takeOwnLink,
+		takePairNextLink,
+		wasBuiltHere
+	} from '$lib/form/draft';
 	import { pagePath, type SitePage } from '$lib/i18n/locales';
 	import { vedicFragment } from '$lib/vedic/vedicLink';
 	import { mapFragment } from '$lib/map/mapLink';
 	import HomeTabs from '$lib/form/HomeTabs.svelte';
 	import PersonLine from '$lib/form/PersonLine.svelte';
-	import { chipLabels, formSunSign, isTabHash, pairStepFor, precheckPair, type HomeTab, type PairStep, type Pill } from '$lib/form/homeTabs';
+	import {
+		chipLabels,
+		formSunSign,
+		isTabHash,
+		pairStepFor,
+		precheckPair,
+		type HomeTab,
+		type PairStep,
+		type Pill
+	} from '$lib/form/homeTabs';
 	import { castForm } from '$lib/form/castForm';
 	import { findCrossAspects, type CrossAspect } from '$lib/astro/synastry';
 	import { pairLabels, PAIR_TOPICS, type PairTopic } from '$lib/content/pair';
 	import { loadSynastry } from '$lib/content/synastry';
-	import { nextView, pairCastProps, pairStartProps, tabSwitchProps, type View, type ViewEvent } from '$lib/share/pairState';
+	import {
+		nextView,
+		pairCastProps,
+		pairStartProps,
+		tabSwitchProps,
+		type View,
+		type ViewEvent
+	} from '$lib/share/pairState';
 	import AddPairButton from '$lib/result/AddPairButton.svelte';
 	import PairActions from '$lib/result/PairActions.svelte';
 	import PairPanel from '$lib/result/PairPanel.svelte';
@@ -106,11 +138,22 @@
 	let quiet = $state(false);
 
 	// Compatibility: the second person's form, then the pair. The first chart stays `chart`, `meta`, `share`.
-	const blankForm = (settings = DEFAULT_SETTINGS): BirthFormValue => ({ date: '', time: '12:00', place: null, settings: { ...settings } });
+	const blankForm = (settings = DEFAULT_SETTINGS): BirthFormValue => ({
+		date: '',
+		time: '12:00',
+		place: null,
+		settings: { ...settings }
+	});
 	let view = $state<View>('single');
 	let formB = $state<BirthFormValue>(blankForm());
 	/** The second person and the aspects between the two charts; kept in memory across result tab switches. */
-	let pair = $state.raw<{ chart: Chart; meta: ExportMeta; share: ShareState; cross: CrossAspect[]; shared: boolean } | null>(null);
+	let pair = $state.raw<{
+		chart: Chart;
+		meta: ExportMeta;
+		share: ShareState;
+		cross: CrossAspect[];
+		shared: boolean;
+	} | null>(null);
 	/** Whose chart the wheel and the chart data table show in pair view. */
 	let show = $state<'a' | 'b'>('a');
 	let pairTopic = $state<PairTopic>('love');
@@ -142,23 +185,34 @@
 		return p && !p.me ? p.name : null;
 	});
 	const pairNames = $derived(
-		view === 'pair' && pair ? { a: savedName(form), b: savedName(formB) } : otherPerson ? { a: otherPerson, b: null } : null
+		view === 'pair' && pair
+			? { a: savedName(form), b: savedName(formB) }
+			: otherPerson
+				? { a: otherPerson, b: null }
+				: null
 	);
 	$effect(() => {
 		people.pairNames = pairNames;
 	});
-	const paired = $derived(view === 'pair' && chart && pair ? { a: chart, b: pair.chart, labels: pairLabels(chart, pair.chart, msg, pairNames) } : null);
+	const paired = $derived(
+		view === 'pair' && chart && pair
+			? { a: chart, b: pair.chart, labels: pairLabels(chart, pair.chart, msg, pairNames) }
+			: null
+	);
 	const shown = $derived(paired && show === 'b' ? paired.b : chart);
 	/**
 	 * The address the screen belongs to: /compatibility/ while the Compatibility tab or a pair is on screen, else the
 	 * home page. The address bar, the language switch and the questions at the bottom follow it.
 	 */
-	const addressPage = $derived<SitePage>((showResult ? !!paired || view === 'second' : homeTab === 'pair') ? 'compatibility' : 'home');
+	const addressPage = $derived<SitePage>(
+		(showResult ? !!paired || view === 'second' : homeTab === 'pair') ? 'compatibility' : 'home'
+	);
 	// The head follows when the address changes in place (it was built for the address the page opened on).
 	$effect(() => {
 		const h = headFor(i18n.locale, msg, addressPage);
 		document.title = h.title;
-		const set = (sel: string, attr: string, value: string) => document.head.querySelector(sel)?.setAttribute(attr, value);
+		const set = (sel: string, attr: string, value: string) =>
+			document.head.querySelector(sel)?.setAttribute(attr, value);
 		set('link[rel="canonical"]', 'href', h.canonical);
 		set('meta[name="description"]', 'content', h.description);
 		set('meta[property="og:url"]', 'content', h.canonical);
@@ -186,7 +240,9 @@
 	let skyT = $state(Infinity);
 	let skyRaf = 0;
 	let run = 0;
-	const wheelSky = $derived(skyHere && sky?.on ? { points: sky.sky, selected: sky.selected, t: skyT } : skyHere ? closing : null);
+	const wheelSky = $derived(
+		skyHere && sky?.on ? { points: sky.sky, selected: sky.selected, t: skyT } : skyHere ? closing : null
+	);
 	const frame = $derived(skyFrame(wheelSky ? expansion.current : 0));
 	function closeSky() {
 		if (!sky?.on) return;
@@ -212,7 +268,7 @@
 		void expansion.set(1, { duration: reduced ? 0 : 620 });
 		if (skyT === Infinity) return;
 		const asc = c.points.find((p) => p.id === 'asc')?.lon ?? 0;
-		const total = skyBuildTotal(s.sky.map((p) => (((p.lon - asc) % 360) + 360) % 360 / 360));
+		const total = skyBuildTotal(s.sky.map((p) => ((((p.lon - asc) % 360) + 360) % 360) / 360));
 		const t0 = performance.now() - start;
 		const step = (now: number) => {
 			skyT = now - t0 >= total ? Infinity : now - t0;
@@ -278,13 +334,22 @@
 		people.load();
 		reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 		if (reduced) swap = { duration: 0, easing: cubicInOut };
-		initEphemeris().then(() => (engineReady = true), () => (engineError = msg.errors.engine));
+		initEphemeris().then(
+			() => (engineReady = true),
+			() => (engineError = msg.errors.engine)
+		);
 		// Telegram adds its launch parameters to the fragment; drop them before anything else reads the address.
 		// SvelteKit's replaceState throws here (the router is not ready yet), so the history API it is.
 		const clean = withoutTelegramParams(location.hash);
-		if (clean !== location.hash) history.replaceState(history.state, '', location.pathname + location.search + clean);
+		if (clean !== location.hash)
+			history.replaceState(history.state, '', location.pathname + location.search + clean);
 		// Nothing to open after all (an unreadable "#"): the empty form's small wheel.
-		if (!location.hash || isTabHash(location.hash) || !(parsePair(location.hash) || parseShort(location.hash) || decodeShare(location.hash))) clearChartLink();
+		if (
+			!location.hash ||
+			isTabHash(location.hash) ||
+			!(parsePair(location.hash) || parseShort(location.hash) || decodeShare(location.hash))
+		)
+			clearChartLink();
 		if (isTabHash(location.hash)) openTabFromLink();
 		else if (location.hash) openShared();
 		else {
@@ -324,7 +389,13 @@
 				engineError = msg.errors.linkPlace;
 				return;
 			}
-			form = { date: short.date, time: short.time, settings: short.settings, offsetOverrideMinutes: short.offsetMinutes, place };
+			form = {
+				date: short.date,
+				time: short.time,
+				settings: short.settings,
+				offsetOverrideMinutes: short.offsetMinutes,
+				place
+			};
 			// Back from the Vedic page with a chart this page has already built: shown finished, not built again.
 			if (own) await cast({ still: wasBuiltHere('home', form) || pairNext, crossed: true });
 			else {
@@ -339,7 +410,9 @@
 		const shared = decodeShare(location.hash);
 		if (!shared) return;
 		form = {
-			date: shared.date, time: shared.time, settings: shared.settings,
+			date: shared.date,
+			time: shared.time,
+			settings: shared.settings,
 			offsetOverrideMinutes: shared.offsetSet ? shared.offsetMinutes : undefined,
 			place: { id: shared.placeId, label: shared.placeLabel, lat: shared.lat, lon: shared.lon, tz: shared.tz }
 		};
@@ -349,7 +422,10 @@
 
 	/** A pair link: both charts at once; if only the second place can't be found, the first chart with a note. */
 	async function openSharedPair(link: PairLink) {
-		const [a, b] = await Promise.all([resolveSharedPlace(link.a.place, i18n.locale), resolveSharedPlace(link.b.place, i18n.locale)]);
+		const [a, b] = await Promise.all([
+			resolveSharedPlace(link.a.place, i18n.locale),
+			resolveSharedPlace(link.b.place, i18n.locale)
+		]);
 		if (!a) {
 			engineError = msg.errors.linkPlace;
 			return;
@@ -374,7 +450,11 @@
 		track('open_shared_pair');
 	}
 	const formFromLink = (l: ShortLink, place: Place): BirthFormValue => ({
-		date: l.date, time: l.time, settings: l.settings, offsetOverrideMinutes: l.offsetMinutes, place
+		date: l.date,
+		time: l.time,
+		settings: l.settings,
+		offsetOverrideMinutes: l.offsetMinutes,
+		place
 	});
 
 	/**
@@ -382,7 +462,9 @@
 	 * from the Compatibility tab, the second right after in the same update (so the single result never shows in
 	 * between); no `cast` event (that counts people who cast their own chart).
 	 */
-	async function cast(opts: { instant?: boolean; still?: boolean; crossed?: boolean; pairWith?: BirthFormValue } = {}) {
+	async function cast(
+		opts: { instant?: boolean; still?: boolean; crossed?: boolean; pairWith?: BirthFormValue } = {}
+	) {
 		// castForm builds the chart synchronously, so the ephemeris loads first.
 		try {
 			await initEphemeris();
@@ -448,7 +530,8 @@
 
 		// Phones: back to the very top, not to the wheel's edge. On an iPhone the page runs under the status bar,
 		// so a wheel scrolled flush to the top was clipped by the notch; the header above it keeps that room.
-		if (isPhoneLayout() && !instant && !opts.pairWith) window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+		if (isPhoneLayout() && !instant && !opts.pairWith)
+			window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
 		const total = totalDuration(chart.points.length, chart.aspects.length);
 		if (!opts.pairWith) markBuiltHere('home', $state.snapshot(form));
 		if (reduced || quiet || opts.pairWith) {
@@ -470,7 +553,8 @@
 		onScreen.mode = showResult && chart ? 'chart' : 'form';
 		// The pair's own link while it is on screen; with the second form open, the first chart's (the half-filled
 		// form is not carried).
-		onScreen.fragment = showResult && share ? (paired && pair ? pairFragment(share, pair.share) : shareFragment(share)) : null;
+		onScreen.fragment =
+			showResult && share ? (paired && pair ? pairFragment(share, pair.share) : shareFragment(share)) : null;
 		onScreen.form = form;
 		onScreen.home = { tab: homeTab, step: pairStep, b: $state.snapshot(tabB) };
 	});
@@ -653,7 +737,13 @@
 				? paired && pair
 					? { mode: 'pair', a: paired.a, b: paired.b, cross: pair.cross }
 					: skyOn && s
-						? { mode: 'sky', chart, day: s.day, dateLabel: dayMonthYear(i18n.locale, jdToDate(s.jd)), payload: () => skyPayload(s.chart, s.spans ?? [], s.jd, s.day) }
+						? {
+								mode: 'sky',
+								chart,
+								day: s.day,
+								dateLabel: dayMonthYear(i18n.locale, jdToDate(s.jd)),
+								payload: () => skyPayload(s.chart, s.spans ?? [], s.jd, s.day)
+							}
 						: { mode: 'single', chart }
 				: null,
 			i18n.locale,
@@ -730,7 +820,8 @@
 	function scrollToPanel(place: 'top' | 'bottom') {
 		if (!panelEl) return;
 		const behavior = reduced ? 'auto' : 'smooth';
-		if (isPhoneLayout()) window.scrollTo({ top: panelEl.getBoundingClientRect().top + window.scrollY - 48, behavior });
+		if (isPhoneLayout())
+			window.scrollTo({ top: panelEl.getBoundingClientRect().top + window.scrollY - 48, behavior });
 		else if (place === 'bottom') window.scrollTo({ top: 0, behavior });
 	}
 
@@ -749,7 +840,13 @@
 		changing = null;
 		finish();
 		pins = null;
-		pair = { chart: r.chart, meta: r.meta, share: r.share, cross: findCrossAspects(chart, r.chart), shared: !!opts.instant };
+		pair = {
+			chart: r.chart,
+			meta: r.meta,
+			share: r.share,
+			cross: findCrossAspects(chart, r.chart),
+			shared: !!opts.instant
+		};
 		pairTableSeen = false;
 		show = 'a';
 		view = nextView(view, 'cast-b');
@@ -821,7 +918,13 @@
 <SiteHeader page={addressPage} />
 
 <section class="hero" class:home={!showResult}>
-	<div class="stage" class:sky-on={!!wheelSky} bind:this={stage} style:align-self={pins && 'start'} style:margin-top={pins && `${pins.stage}px`}>
+	<div
+		class="stage"
+		class:sky-on={!!wheelSky}
+		bind:this={stage}
+		style:align-self={pins && 'start'}
+		style:margin-top={pins && `${pins.stage}px`}
+	>
 		{#if paired}<PairSwitch labels={paired.labels} signA={sunOf(paired.a)} signB={sunOf(paired.b)} bind:show />{/if}
 		<div class="wheel-box">
 			<!-- Switching between the two people cross-fades the wheels instead of swapping them in one frame.
@@ -836,36 +939,84 @@
 		{#if shown}<CastStrip chart={shown} t={wheelT} />{/if}
 		{#if skyHere && sky}<SkyBar {sky} onturnon={playSkyBuild} onturnoff={closeSky} />{/if}
 	</div>
-	<div class="panel chart-panel" bind:this={panelEl} style:align-self={pins && 'start'} style:margin-top={pins && `${pins.panel}px`}>
+	<div
+		class="panel chart-panel"
+		bind:this={panelEl}
+		style:align-self={pins && 'start'}
+		style:margin-top={pins && `${pins.panel}px`}
+	>
 		{#if engineError}<p class="err">{engineError}</p>{/if}
 		{#if linkNote}<p class="link-note">{linkNote}</p>{/if}
 		{#if showResult && chart && meta && share}
 			<!-- The switch stays over a chart: the same birth as a Vedic chart, or a second person for Match. -->
-			<HomeTabs tab={view === 'single' ? 'single' : 'pair'} onpick={pickResultTab} hrefs={{ vedic: vedicHref, map: mapHref }} onleave={leaveResult} />
+			<HomeTabs
+				tab={view === 'single' ? 'single' : 'pair'}
+				onpick={pickResultTab}
+				hrefs={{ vedic: vedicHref, map: mapHref }}
+				onleave={leaveResult}
+			/>
 			{#if view === 'second'}
-				<BirthForm bind:value={formB} oncast={() => castB()} second={{ first: form, settings: chart.input.settings, oncancel: cancelSecond }}>
+				<BirthForm
+					bind:value={formB}
+					oncast={() => castB()}
+					second={{ first: form, settings: chart.input.settings, oncancel: cancelSecond }}
+				>
 					{#snippet above()}
 						<!-- Saved people, one tap to the pair (the person on screen left out). -->
 						{#if secondChoices.length}
-							<PeopleChips people={secondChoices} onpick={pickSecond} onedit={() => people.openSheet(true)} />
+							<PeopleChips
+								people={secondChoices}
+								onpick={pickSecond}
+								onedit={() => people.openSheet(true)}
+							/>
 							<p class="or">{msg.people.orSomeoneNew}</p>
 						{/if}
 					{/snippet}
 				</BirthForm>
 			{:else if paired && pair}
 				<PairPanel
-					chartA={paired.a} chartB={paired.b} metaA={meta} metaB={pair.meta} shareA={share} shareB={pair.share}
-					cross={pair.cross} labels={paired.labels} bind:topic={pairTopic} shared={pair.shared}
-					onchange={() => startPair('top')} onback={() => backToOne('back')} onnew={startOwn} onexpand={pinPanel}
+					chartA={paired.a}
+					chartB={paired.b}
+					metaA={meta}
+					metaB={pair.meta}
+					shareA={share}
+					shareB={pair.share}
+					cross={pair.cross}
+					labels={paired.labels}
+					bind:topic={pairTopic}
+					shared={pair.shared}
+					onchange={() => startPair('top')}
+					onback={() => backToOne('back')}
+					onnew={startOwn}
+					onexpand={pinPanel}
 				/>
 			{:else}
-				<ResultPanel {chart} {meta} {share} {mismatch} {form} bind:topic still={quiet} shared={instant} onedit={edit} onnew={startOwn} onexpand={pinPanel} onsettle={finish} onpair={() => startPair('top')} />
+				<ResultPanel
+					{chart}
+					{meta}
+					{share}
+					{mismatch}
+					{form}
+					bind:topic
+					still={quiet}
+					shared={instant}
+					onedit={edit}
+					onnew={startOwn}
+					onexpand={pinPanel}
+					onsettle={finish}
+					onpair={() => startPair('top')}
+				/>
 			{/if}
 		{:else}
 			<HomeTabs bind:tab={homeTab} onpick={pickTab} onleave={leaveHome} />
 			{#if homeTab === 'single'}
 				<!-- Chinese and Japanese put no space between words. -->
-				<h1>{msg.hero.titleBefore}<br /><i>{msg.hero.titleAccent}</i>{i18n.locale === 'zh' || i18n.locale === 'ja' ? '' : ' '}{msg.hero.titleAfter}</h1>
+				<h1>
+					{msg.hero.titleBefore}<br /><i>{msg.hero.titleAccent}</i>{i18n.locale === 'zh' ||
+					i18n.locale === 'ja'
+						? ''
+						: ' '}{msg.hero.titleAfter}
+				</h1>
 				<p class="lede">{msg.hero.lede}</p>
 			{:else}
 				<h1>{msg.hero.pairTitleBefore}<br /><i>{msg.hero.pairTitleAccent}</i></h1>
@@ -885,7 +1036,12 @@
 				/>
 			{:else}
 				<PersonLine chip={{ label: chips.a, tone: 'a', sign: signA }} {form} onedit={() => (pairStep = 1)} />
-				<BirthForm bind:value={tabB} oncast={castPairFromTab} second={{ first: form, settings: form.settings }} chip={{ label: chips.b, tone: 'b', sign: signB }} />
+				<BirthForm
+					bind:value={tabB}
+					oncast={castPairFromTab}
+					second={{ first: form, settings: form.settings }}
+					chip={{ label: chips.b, tone: 'b', sign: signB }}
+				/>
 			{/if}
 		{/if}
 	</div>
@@ -896,19 +1052,39 @@
 		{#if paired && pair && shown && meta && share}
 			<!-- Pair view: one segmented control over the tables — the aspects between the charts, or either person's
 			     chart data. A person tab is the wheel's switch, so both follow each other. -->
-			<PairTabs a={paired.a} b={paired.b} labels={paired.labels} cross={pair.cross} signA={sunOf(paired.a)} signB={sunOf(paired.b)} bind:show />
+			<PairTabs
+				a={paired.a}
+				b={paired.b}
+				labels={paired.labels}
+				cross={pair.cross}
+				signA={sunOf(paired.a)}
+				signB={sunOf(paired.b)}
+				bind:show
+			/>
 			<div class="next">
 				<div class="next-in">
 					<PairActions
-						chartA={paired.a} chartB={paired.b} metaA={meta} metaB={pair.meta} shareA={share} shareB={pair.share}
-						cross={pair.cross} labels={paired.labels} bind:topic={pairTopic} place="bottom"
+						chartA={paired.a}
+						chartB={paired.b}
+						metaA={meta}
+						metaB={pair.meta}
+						shareA={share}
+						shareB={pair.share}
+						cross={pair.cross}
+						labels={paired.labels}
+						bind:topic={pairTopic}
+						place="bottom"
 					/>
 				</div>
 			</div>
 		{:else}
 			<div class="sec">
 				<h2>{msg.headings.chartData}</h2>
-				<span>{tableT === Infinity ? msg.table.counts(chart.points.length, chart.aspects.length) : msg.table.calculating}</span>
+				<span>
+					{tableT === Infinity
+						? msg.table.counts(chart.points.length, chart.aspects.length)
+						: msg.table.calculating}
+				</span>
 			</div>
 			<ChartTable {chart} t={tableT} buildMs={TABLE_BUILD_MS} />
 			{#if showResult && meta && share}
@@ -927,44 +1103,111 @@
 
 <ReadingView
 	topics={reading.mode === 'pair' ? PAIR_TOPICS : reading.mode === 'sky' ? SKY_TOPICS : READING_TOPICS}
-	topicName={(t) => (reading.mode === 'pair' ? msg.pairTopics[t as PairTopic] : t === 'overall' ? msg.sky.overall : msg.topics[t as ReadingTopic])}
+	topicName={(t) =>
+		reading.mode === 'pair'
+			? msg.pairTopics[t as PairTopic]
+			: t === 'overall'
+				? msg.sky.overall
+				: msg.topics[t as ReadingTopic]}
 	onpick={pickReading}
 />
-<LearnSection label={msg.faq.title} intro={addressPage === 'compatibility' ? msg.faq.intro.pair : msg.faq.intro.natal} items={addressPage === 'compatibility' ? msg.faq.pair : msg.faq.natal} />
+<LearnSection
+	label={msg.faq.title}
+	intro={addressPage === 'compatibility' ? msg.faq.intro.pair : msg.faq.intro.natal}
+	items={addressPage === 'compatibility' ? msg.faq.pair : msg.faq.natal}
+/>
 <Footer />
 <PeopleSheet onopen={openPerson} onnew={newChart} />
 
 {#if tableWaiting}
 	<!-- Just the chevron: a caption under it got lost over the text and the background. -->
 	<button class="to-table" onclick={goToTable} aria-label={msg.headings.toTable}>
-		<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+		<svg viewBox="0 0 24 24" aria-hidden="true">
+			<path
+				d="M6 9.5l6 6 6-6"
+				fill="none"
+				stroke="currentColor"
+				stroke-width="1.8"
+				stroke-linecap="round"
+				stroke-linejoin="round"
+			/>
+		</svg>
 	</button>
 {/if}
 
 <style>
 	/* The panel can grow beyond the first screen without moving the wheel. */
-	.hero { flex: 1 0 auto; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(24rem, 1fr); gap: clamp(1.75rem, 3vw, 3.5rem); align-items: center; width: 100%; max-width: 100rem; min-height: calc(100svh - 4.625rem); margin: 0 auto; padding: 0.5rem 1.75rem 1.125rem; }
+	.hero {
+		flex: 1 0 auto;
+		display: grid;
+		grid-template-columns: minmax(0, 1.4fr) minmax(24rem, 1fr);
+		gap: clamp(1.75rem, 3vw, 3.5rem);
+		align-items: center;
+		width: 100%;
+		max-width: 100rem;
+		min-height: calc(100svh - 4.625rem);
+		margin: 0 auto;
+		padding: 0.5rem 1.75rem 1.125rem;
+	}
 	.stage {
 		--wheel-size: min(80svh, 56.25rem);
-		position: relative; display: flex; flex-direction: column; align-items: center;
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
 		align-self: start;
 		/* Center the wheel alone below the header, excluding controls added after casting.
 		   The percentage in the margin resolves against this grid column's width. */
 		margin-top: max(0px, (100svh - 4.625rem - 1.625rem - min(100%, var(--wheel-size))) / 2);
 	}
-	.stage :global(svg) { position: relative; max-width: var(--wheel-size); }
-	.wheel-box { position: relative; display: grid; width: 100%; max-width: var(--wheel-size); }
+	.stage :global(svg) {
+		position: relative;
+		max-width: var(--wheel-size);
+	}
+	.wheel-box {
+		position: relative;
+		display: grid;
+		width: 100%;
+		max-width: var(--wheel-size);
+	}
 	/* Keep the same footprint in both modes. Let the slider scroll into reach on shorter screens. */
-	.stage.sky-on { position: sticky; top: min(1rem, 100svh - var(--wheel-size) - 17rem); }
+	.stage.sky-on {
+		position: sticky;
+		top: min(1rem, 100svh - var(--wheel-size) - 17rem);
+	}
 	/* Both wheels share one cell while they cross-fade, so the page does not jump. */
-	.wheel-layer { grid-area: 1 / 1; min-width: 0; }
-	.err { color: var(--hard); font-size: 0.8125rem; }
+	.wheel-layer {
+		grid-area: 1 / 1;
+		min-width: 0;
+	}
+	.err {
+		color: var(--hard);
+		font-size: 0.8125rem;
+	}
 	/* My people on the home form. */
-	.or { display: flex; align-items: center; gap: 0.625rem; margin: 0 0 1.125rem; color: var(--faint); font-size: 0.75rem; }
-	.or::before, .or::after { content: ''; flex: 1; height: 1px; background: var(--line); }
-	.link-note { color: var(--metal); font-size: 0.8125rem; margin: 0 0 1rem; }
+	.or {
+		display: flex;
+		align-items: center;
+		gap: 0.625rem;
+		margin: 0 0 1.125rem;
+		color: var(--faint);
+		font-size: 0.75rem;
+	}
+	.or::before,
+	.or::after {
+		content: '';
+		flex: 1;
+		height: 1px;
+		background: var(--line);
+	}
+	.link-note {
+		color: var(--metal);
+		font-size: 0.8125rem;
+		margin: 0 0 1rem;
+	}
 	/* Plates keep the foreground in front of the moving sky: planets pass behind them. */
-	.panel, .data {
+	.panel,
+	.data {
 		position: relative;
 		/* No backdrop-filter: in Chrome it let the fixed sky canvas show through the plate. */
 		background: var(--panel);
@@ -972,40 +1215,141 @@
 		border-radius: 1.125rem;
 		box-shadow: 0 1.25rem 4rem -1rem #24183214;
 	}
-	.panel { padding: 1.875rem 1.875rem 1.625rem; }
-	/* A link to the Compatibility tab: blank card (not the Natal chart tab) until the app has switched tabs. */
-	:global(html[data-tab-pending]) .panel > * { visibility: hidden; }
-	.data { width: 100%; max-width: 96.5rem; margin: 0.5rem auto 3rem; padding: 1.125rem 1.75rem 1.75rem; animation: rise 0.6s ease both; }
-	/* Under the chart data: a hairline, then the actions in the panel's width. */
-	.next { margin-top: 1.75rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
-	.next-in { max-width: 26rem; }
-	@keyframes rise { from { opacity: 0; transform: translateY(0.875rem); } to { opacity: 1; transform: none; } }
-	.sec { display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid var(--line); padding-top: 0.75rem; margin-bottom: 0.875rem; gap: 0.75rem; flex-wrap: wrap; }
-	.sec h2 { font: 400 1.625rem/1 var(--serif); margin: 0; }
-	.sec span { font: 400 0.75rem var(--mono); color: var(--dim); }
-	/* Hidden while typing: on a phone it would sit on the field just above the keyboard. */
-	:global(body:has(input:focus)) .to-table { display: none; }
-	.to-table { position: fixed; left: 50%; bottom: 1.375rem; z-index: 30; transform: translateX(-50%); display: flex; background: none; border: 0; padding: 0; color: var(--metal); animation: arrive 0.6s ease both; }
-	.to-table:hover { transform: translateX(-50%) translateY(-2px); }
-	/* The circle itself pulses: a soft glow that breathes with it, so nothing drifts apart. */
-	.to-table svg { width: 3rem; height: 3rem; padding: 0.75rem; border-radius: 50%; border: 1px solid var(--metal); background: color-mix(in srgb, var(--bg) 88%, transparent); animation: pulse 1.8s ease-in-out infinite; }
-	@keyframes pulse {
-		0%, 100% { transform: translateY(0) scale(1); box-shadow: 0 0 0 0 color-mix(in srgb, var(--metal) 0%, transparent); }
-		50% { transform: translateY(0.1875rem) scale(1.06); box-shadow: 0 0 1.125rem 0.125rem color-mix(in srgb, var(--metal) 45%, transparent); }
+	.panel {
+		padding: 1.875rem 1.875rem 1.625rem;
 	}
-	@keyframes arrive { from { opacity: 0; } to { opacity: 1; } }
+	/* A link to the Compatibility tab: blank card (not the Natal chart tab) until the app has switched tabs. */
+	:global(html[data-tab-pending]) .panel > * {
+		visibility: hidden;
+	}
+	.data {
+		width: 100%;
+		max-width: 96.5rem;
+		margin: 0.5rem auto 3rem;
+		padding: 1.125rem 1.75rem 1.75rem;
+		animation: rise 0.6s ease both;
+	}
+	/* Under the chart data: a hairline, then the actions in the panel's width. */
+	.next {
+		margin-top: 1.75rem;
+		padding-top: 1.5rem;
+		border-top: 1px solid var(--line);
+	}
+	.next-in {
+		max-width: 26rem;
+	}
+	@keyframes rise {
+		from {
+			opacity: 0;
+			transform: translateY(0.875rem);
+		}
+		to {
+			opacity: 1;
+			transform: none;
+		}
+	}
+	.sec {
+		display: flex;
+		justify-content: space-between;
+		align-items: baseline;
+		border-top: 1px solid var(--line);
+		padding-top: 0.75rem;
+		margin-bottom: 0.875rem;
+		gap: 0.75rem;
+		flex-wrap: wrap;
+	}
+	.sec h2 {
+		font: 400 1.625rem/1 var(--serif);
+		margin: 0;
+	}
+	.sec span {
+		font: 400 0.75rem var(--mono);
+		color: var(--dim);
+	}
+	/* Hidden while typing: on a phone it would sit on the field just above the keyboard. */
+	:global(body:has(input:focus)) .to-table {
+		display: none;
+	}
+	.to-table {
+		position: fixed;
+		left: 50%;
+		bottom: 1.375rem;
+		z-index: 30;
+		transform: translateX(-50%);
+		display: flex;
+		background: none;
+		border: 0;
+		padding: 0;
+		color: var(--metal);
+		animation: arrive 0.6s ease both;
+	}
+	.to-table:hover {
+		transform: translateX(-50%) translateY(-2px);
+	}
+	/* The circle itself pulses: a soft glow that breathes with it, so nothing drifts apart. */
+	.to-table svg {
+		width: 3rem;
+		height: 3rem;
+		padding: 0.75rem;
+		border-radius: 50%;
+		border: 1px solid var(--metal);
+		background: color-mix(in srgb, var(--bg) 88%, transparent);
+		animation: pulse 1.8s ease-in-out infinite;
+	}
+	@keyframes pulse {
+		0%,
+		100% {
+			transform: translateY(0) scale(1);
+			box-shadow: 0 0 0 0 color-mix(in srgb, var(--metal) 0%, transparent);
+		}
+		50% {
+			transform: translateY(0.1875rem) scale(1.06);
+			box-shadow: 0 0 1.125rem 0.125rem color-mix(in srgb, var(--metal) 45%, transparent);
+		}
+	}
+	@keyframes arrive {
+		from {
+			opacity: 0;
+		}
+		to {
+			opacity: 1;
+		}
+	}
 	@media (max-width: 53.75em), (pointer: coarse) and (max-height: 32em) {
-		.stage { margin-top: 0; }
-		.stage.sky-on { position: relative; top: auto; }
+		.stage {
+			margin-top: 0;
+		}
+		.stage.sky-on {
+			position: relative;
+			top: auto;
+		}
 		/* minmax(0, …): a long row inside (the saved people's chips) scrolls in its place instead of widening the page. */
-		.hero { grid-template-columns: minmax(0, 1fr); padding: 0.375rem 1rem 0.875rem; gap: 0.75rem; min-height: 0; flex: none; }
-		.panel { padding: 1.375rem 1.125rem 1.25rem; }
+		.hero {
+			grid-template-columns: minmax(0, 1fr);
+			padding: 0.375rem 1rem 0.875rem;
+			gap: 0.75rem;
+			min-height: 0;
+			flex: none;
+		}
+		.panel {
+			padding: 1.375rem 1.125rem 1.25rem;
+		}
 		/* The empty form's wheel is smaller on phones, so the form starts on the first screen (owner's pick,
 		   2026-11-24): about a third of the screen's height, so a tablet's stays in proportion. A cast chart grows
 		   it back to full size (animated); going back to the form shrinks it at once, so the scroll to the form
 		   lands where it is measured. A link that opens a chart keeps it full size (src/lib/ui/chartLink.ts). */
-		.hero:not(.home) .wheel-box, .hero:not(.home) .stage :global(svg) { transition: max-width 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
-		:global(html:not([data-chart-link])) .hero.home .wheel-box, :global(html:not([data-chart-link])) .hero.home .stage :global(svg) { max-width: min(62vw, max(33svh, 12rem)); }
-		.data { width: auto; margin: 0.25rem 0.5rem 2.25rem; padding: 0.875rem 0.75rem 1.25rem; }
+		.hero:not(.home) .wheel-box,
+		.hero:not(.home) .stage :global(svg) {
+			transition: max-width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+		}
+		:global(html:not([data-chart-link])) .hero.home .wheel-box,
+		:global(html:not([data-chart-link])) .hero.home .stage :global(svg) {
+			max-width: min(62vw, max(33svh, 12rem));
+		}
+		.data {
+			width: auto;
+			margin: 0.25rem 0.5rem 2.25rem;
+			padding: 0.875rem 0.75rem 1.25rem;
+		}
 	}
 </style>
