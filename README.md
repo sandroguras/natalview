@@ -79,7 +79,7 @@ English, Russian, Ukrainian, Polish, Romanian, German, French, Italian, Spanish,
 
 **Search**
 
-Every page names its other language versions (hreflang). `/sitemap.xml` lists every page in every language, and `/robots.txt` points to it. The home, compatibility and Vedic pages end with "Questions people ask", given to search engines as FAQ markup too.
+Every page names its other language versions (hreflang). `/sitemap.xml` is a plain list of every page in every language, each with the day of the last deploy as its date, and `/robots.txt` points to it. The home, compatibility and Vedic pages end with "Questions people ask", given to search engines as FAQ markup too.
 
 **Support**
 - "Buy me a coffee" at the end of each reading, in the footer and in the Deep reading dialog: [buymeacoffee.com/sandroguras](https://buymeacoffee.com/sandroguras).
