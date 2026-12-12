@@ -915,14 +915,21 @@
 {/if}
 
 <style>
-	/* The first screen fills the window: wheel and panel centred, the footer (or the table) below. */
+	/* The panel can grow beyond the first screen without moving the wheel. */
 	.hero { flex: 1 0 auto; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(24rem, 1fr); gap: clamp(1.75rem, 3vw, 3.5rem); align-items: center; width: 100%; max-width: 100rem; min-height: calc(100svh - 4.625rem); margin: 0 auto; padding: 0.5rem 1.75rem 1.125rem; }
-	.stage { position: relative; display: flex; flex-direction: column; align-items: center; }
-	.stage :global(svg) { position: relative; max-width: min(80svh, 56.25rem); }
-	.wheel-box { position: relative; display: grid; width: 100%; max-width: min(80svh, 56.25rem); }
+	.stage {
+		--wheel-size: min(80svh, 56.25rem);
+		position: relative; display: flex; flex-direction: column; align-items: center;
+		align-self: start;
+		/* Center the wheel alone below the header, excluding controls added after casting.
+		   The percentage in the margin resolves against this grid column's width. */
+		margin-top: max(0px, (100svh - 4.625rem - 1.625rem - min(100%, var(--wheel-size))) / 2);
+	}
+	.stage :global(svg) { position: relative; max-width: var(--wheel-size); }
+	.wheel-box { position: relative; display: grid; width: 100%; max-width: var(--wheel-size); }
 	/* With the day's sky on, the panel grows: the wheel stays at the top instead of re-centring downwards, and gives up
 	   enough height that the switch, the date and the slider under it stay on screen. */
-	.stage.sky-on { align-self: start; position: sticky; top: 1rem; }
+	.stage.sky-on { margin-top: 0; position: sticky; top: 1rem; }
 	.stage.sky-on :global(svg), .stage.sky-on .wheel-box { max-width: min(calc(100svh - 21rem), 56.25rem); }
 	/* Both wheels keep 0.6% of their size free under the rim; the sky wheel is drawn smaller here, so the switch moves
 	   down by the difference and sits as far below the wheel as it does under the plain one. */
@@ -966,6 +973,7 @@
 	}
 	@keyframes arrive { from { opacity: 0; } to { opacity: 1; } }
 	@media (max-width: 53.75em), (pointer: coarse) and (max-height: 32em) {
+		.stage { margin-top: 0; }
 		.stage.sky-on { position: relative; top: auto; }
 		.stage.sky-on :global(svg), .stage.sky-on .wheel-box { max-width: min(80svh, 56.25rem); }
 		.stage.sky-on :global(.bar) { margin-top: 1rem; }
