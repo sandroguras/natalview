@@ -29,9 +29,9 @@ export const sameAsEnglish: string[] = [
 
 const es: Messages = {
 	head: {
-		title: 'NatalView: tu carta natal exacta, gratis y hecha para la IA',
+		title: 'Carta natal gratis: calcula tu carta astral | NatalView',
 		description:
-			'Tu carta natal exacta, gratis y sin registro. Recibe una lectura gratuita aquí mismo o descárgala para tu propia IA.'
+			'Calcula tu carta natal (carta astral) gratis y sin registro: pon tu fecha, hora y lugar de nacimiento y mira tu carta exacta con una lectura, o descárgala para tu IA.'
 	},
 	notFound: {
 		title: 'Página no encontrada',
@@ -46,10 +46,10 @@ const es: Messages = {
 		titleBefore: 'El cielo,',
 		titleAccent: 'en el momento',
 		titleAfter: 'en que llegaste.',
-		lede: 'Obtén tu carta natal con una lectura gratuita o descárgala para usarla con tu propia IA.',
+		lede: 'Calcula gratis tu carta natal, con una lectura en palabras sencillas. También puedes descargarla para tu propia IA.',
 		pairTitleBefore: 'Dos cielos,',
 		pairTitleAccent: 'uno junto al otro.',
-		pairLede: 'Compara tu carta natal con la de alguien que te importa.'
+		pairLede: 'Calculadora de sinastría gratis: compara tu carta natal con la de alguien que te importa.'
 	},
 	home: {
 		tabsLabel: 'Carta natal, compatibilidad, carta védica o mapa de astrocartografía',
@@ -399,9 +399,9 @@ const es: Messages = {
 	pair: {
 		/** Title and description of the page opened on Compatibility (/compatibility/), for search and link previews. */
 		head: {
-			title: 'Compatibilidad por fecha de nacimiento: carta de sinastría gratis para dos | NatalView',
+			title: 'Sinastría gratis: calcula la compatibilidad | NatalView',
 			description:
-				'Compara dos cartas natales gratis y sin registro: las dos ruedas una junto a la otra, los aspectos entre las dos cartas y una lectura escrita en la página.'
+				'Calculadora de sinastría gratis y sin registro: dos cartas natales una junto a la otra, los aspectos entre ellas y una lectura de compatibilidad en la página.'
 		},
 		add: 'Compatibilidad: añadir a una segunda persona',
 		firstPerson: 'Primera persona',
@@ -508,13 +508,13 @@ const es: Messages = {
 	/** The Vedic (Jyotish) chart page at /vedic. */
 	vedic: {
 		head: {
-			title: 'Carta védica (Jyotish): carta natal gratis con nakshatras y dashas | NatalView',
+			title: 'Carta natal védica gratis (Jyotish): calculadora | NatalView',
 			description:
-				'Tu carta natal védica, gratis y sin registro: la carta cuadrada, los nakshatras, tu periodo actual y una lectura escrita en la página.'
+				'Calculadora de carta natal védica (Jyotish) gratis y sin registro: la carta cuadrada, los nakshatras, tu dasha actual y una lectura en palabras sencillas.'
 		},
 		titleBefore: 'Tu carta,',
 		titleAccent: 'a la manera védica.',
-		lede: 'Jyotish, también conocido como astrología védica: el zodiaco sideral, la carta cuadrada, los nakshatras y los periodos de tu vida.',
+		lede: 'Calculadora de carta natal védica (Jyotish) gratis: el zodiaco sideral, la carta cuadrada, los nakshatras y los periodos de tu vida.',
 		style: { label: 'Estilo de la carta', north: 'Norte de la India', south: 'Sur de la India' },
 		d1: 'Carta natal',
 		d9: 'Navamsa (D9)',
@@ -690,13 +690,13 @@ const es: Messages = {
 	/** The astrocartography page: the birth chart's planets as lines on a world map. */
 	astro: {
 		head: {
-			title: 'Astrocartografía gratis: dónde son más fuertes tus planetas | NatalView',
+			title: 'Astrocartografía gratis: mapa y líneas | NatalView',
 			description:
-				'Tu mapa de astrocartografía, gratis y sin registro: dónde salía, se ponía o estaba en el cenit cada planeta de tu carta natal, y qué líneas pasan cerca de cualquier ciudad.'
+				'Calculadora de astrocartografía gratis y sin registro: las líneas de tus planetas en el mapa del mundo, las ciudades que mejor te van y las líneas cerca de cada una.'
 		},
 		titleBefore: 'Tus planetas,',
 		titleAccent: 'en el mapa del mundo.',
-		lede: 'Descubre las ciudades que mejor te van según la astrología: para el amor, la carrera, el hogar y más. Son los lugares cerca de las líneas de tus planetas en el minuto de tu nacimiento.',
+		lede: 'Calculadora de astrocartografía gratis: encuentra las ciudades cerca de las líneas de tus planetas que mejor te van para el amor, la carrera, el hogar y más.',
 		timeNote: 'El mapa necesita tu hora de nacimiento: cada 4 minutos de error mueven las líneas unos 100 km.',
 		needTime:
 			'El mapa necesita una hora de nacimiento. La Tierra gira un grado cada cuatro minutos, así que sin ella las líneas podrían pasar por cualquier sitio. Añade la hora, aunque sea aproximada, o mira tu carta sin ella.',

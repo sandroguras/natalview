@@ -1,20 +1,23 @@
 <script lang="ts">
+	import type { Snippet } from 'svelte';
 	import { faqJsonLd, type FaqItem } from './faq';
 	import { spans } from './inline';
 
 	/**
 	 * The page's last section, over the footer (as in mockups/big-three.html): a short explainer with three facts on
 	 * the left, "Questions people ask" on the right as rows that open and close. The questions also go into the
-	 * page's FAQPage markup for search engines and answer engines.
+	 * page's FAQPage markup for search engines and answer engines. `children` is the last row, under both columns.
 	 */
 	let {
 		label,
 		intro,
-		items
+		items,
+		children
 	}: {
 		label: string;
 		intro: { title: string; body: string[]; facts: { value: string; label: string }[] };
 		items: FaqItem[];
+		children?: Snippet;
 	} = $props();
 	const id = $props.id();
 	const jsonLd = $derived(faqJsonLd(items));
@@ -48,6 +51,7 @@
 			{/each}
 		</div>
 	</div>
+	{#if children}<div class="more">{@render children()}</div>{/if}
 </section>
 
 <style>
@@ -66,6 +70,9 @@
 	}
 	.intro {
 		max-width: 52rem;
+	}
+	.more {
+		grid-column: 1 / -1;
 	}
 	h2 {
 		margin: 0 0 1rem;

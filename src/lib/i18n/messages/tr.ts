@@ -20,9 +20,9 @@ export const sameAsEnglish: string[] = [
 
 const tr: Messages = {
 	head: {
-		title: 'NatalView: kesin doğum haritan, ücretsiz ve yapay zekâ için hazır',
+		title: 'Doğum haritası hesaplama: ücretsiz ve yorumlu | NatalView',
 		description:
-			'Kesin doğum haritan, ücretsiz ve üyelik gerektirmeden. Ücretsiz yorumunu burada al ya da kendi yapay zekân için indir.'
+			'Ücretsiz doğum haritası hesaplama, üyelik gerekmez: doğum tarihini, saatini ve yerini gir, kesin doğum haritanı yorumuyla gör ya da kendi yapay zekân için indir.'
 	},
 	notFound: {
 		title: 'Sayfa bulunamadı',
@@ -37,10 +37,10 @@ const tr: Messages = {
 		titleBefore: 'Gökyüzü,',
 		titleAccent: 'dünyaya geldiğin',
 		titleAfter: 'o an.',
-		lede: 'Doğum haritanı oluşturup ücretsiz yorumunu oku ya da haritanı kendi yapay zekânla kullanmak için indir.',
+		lede: 'Ücretsiz doğum haritası hesaplama, sade bir dille yazılmış yorumuyla. Haritanı kendi yapay zekân için de indirebilirsin.',
 		pairTitleBefore: 'İki gökyüzü,',
 		pairTitleAccent: 'yan yana.',
-		pairLede: 'Doğum haritanı değer verdiğin birinin haritasıyla karşılaştır.'
+		pairLede: 'Ücretsiz sinastri hesaplama: doğum haritanı değer verdiğin birinin haritasıyla karşılaştır.'
 	},
 	home: {
 		tabsLabel: 'Doğum haritası, uyum, Vedik harita ya da astrokartografi haritası',
@@ -364,9 +364,9 @@ const tr: Messages = {
 	pair: {
 		/** Title and description of the page opened on Compatibility (/compatibility/), for search and link previews. */
 		head: {
-			title: 'Doğum tarihine göre burç uyumu: iki kişi için ücretsiz sinastri haritası | NatalView',
+			title: 'Sinastri hesaplama: ücretsiz uyum haritası | NatalView',
 			description:
-				'İki doğum haritasını ücretsiz ve üyelik gerektirmeden karşılaştır: iki harita yan yana, aranızdaki açılar ve sayfada yazılan bir yorum.'
+				'Ücretsiz sinastri hesaplama, üyelik gerekmez: iki doğum haritası yan yana, aranızdaki açılar ve uyumunuzun doğrudan sayfada yazılan yorumu.'
 		},
 		add: 'Uyum: ikinci bir kişi ekle',
 		firstPerson: 'Birinci kişi',
@@ -473,13 +473,13 @@ const tr: Messages = {
 	/** The Vedic (Jyotish) chart page at /vedic. */
 	vedic: {
 		head: {
-			title: 'Vedik astroloji (Jyotish): nakşatralar ve daşalarla ücretsiz doğum haritası | NatalView',
+			title: 'Vedik doğum haritası hesaplama (Jyotish) | NatalView',
 			description:
-				'Vedik doğum haritan, ücretsiz ve üyelik gerektirmeden: kare harita, nakşatralar, şu anki dönemin ve sayfada yazılan bir yorum.'
+				'Ücretsiz Vedik doğum haritası hesaplama (Jyotish), üyelik gerekmez: kare harita, nakşatralar, şu anki dönemin (daşa) ve sade bir dille yazılmış yorum.'
 		},
 		titleBefore: 'Haritan,',
 		titleAccent: 'Vedik usulle.',
-		lede: 'Jyotish, diğer adıyla Vedik astroloji: sideral zodyak, kare harita, nakşatralar ve hayatının dönemleri.',
+		lede: 'Ücretsiz Vedik doğum haritası hesaplama (Jyotish): sideral zodyak, kare harita, nakşatralar ve hayatının dönemleri.',
 		style: { label: 'Harita stili', north: 'Kuzey Hint', south: 'Güney Hint' },
 		d1: 'Doğum haritası',
 		d9: 'Navamşa (D9)',
@@ -653,13 +653,13 @@ const tr: Messages = {
 	/** The astrocartography page: the birth chart's planets as lines on a world map. */
 	astro: {
 		head: {
-			title: 'Astrokartografi haritası: gezegenlerin nerede en güçlü, ücretsiz | NatalView',
+			title: 'Astrokartografi haritası: ücretsiz hesaplama | NatalView',
 			description:
-				'Astrokartografi haritan, ücretsiz ve üyelik gerektirmeden: doğum haritandaki her gezegenin nerede doğduğu, battığı ya da tam tepede olduğu ve herhangi bir şehrin yakınından hangi çizgilerin geçtiği.'
+				'Ücretsiz astrokartografi hesaplama, üyelik gerekmez: dünya haritasında gezegen çizgilerin, sana en uygun şehirler ve herhangi bir şehrin yakınından geçen çizgiler.'
 		},
 		titleBefore: 'Gezegenlerin,',
 		titleAccent: 'dünya haritasında.',
-		lede: 'Astrolojik olarak sana en uygun şehirleri bul: aşk, kariyer, ev ve daha fazlası için. Bunlar, doğduğun dakikadaki gezegen çizgilerine yakın yerler.',
+		lede: 'Ücretsiz astrokartografi hesaplama: aşk, kariyer, ev ve daha fazlası için sana en uygun şehirleri gezegen çizgilerinin yakınında bul.',
 		timeNote: 'Harita için doğum saatin gerekiyor: her 4 dakikalık hata, çizgileri yaklaşık 100 km kaydırır.',
 		needTime:
 			'Bu harita için doğum saati gerekir. Dünya her dört dakikada bir derece döner; saat olmadan çizgiler herhangi bir yerden geçebilir. Saati, kabaca da olsa ekle ya da doğum haritanı saat olmadan gör.',

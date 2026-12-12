@@ -33,9 +33,9 @@ const yours = (body: string) => (['Luna', 'Venere', 'Lilith', 'Fortuna'].include
 
 const it: Messages = {
 	head: {
-		title: 'NatalView: il tuo tema natale esatto, gratis e pensato per l’IA',
+		title: 'Tema natale gratis: calcolo e interpretazione | NatalView',
 		description:
-			'Il tuo tema natale esatto, gratis e senza registrazione. Ricevi una lettura gratuita proprio qui o scaricalo per la tua IA.'
+			'Calcolo del tema natale gratis e senza registrazione: inserisci data, ora e luogo di nascita e vedi il tuo tema esatto con una lettura, o scaricalo per la tua IA.'
 	},
 	notFound: {
 		title: 'Pagina non trovata',
@@ -50,10 +50,10 @@ const it: Messages = {
 		titleBefore: 'Il cielo',
 		titleAccent: 'nell’istante',
 		titleAfter: 'del tuo arrivo.',
-		lede: 'Ottieni il tuo tema natale con una lettura gratuita o scaricalo per usarlo con la tua IA.',
+		lede: 'Calcola gratis il tuo tema natale, con una lettura in parole semplici. Puoi anche scaricarlo per la tua IA.',
 		pairTitleBefore: 'Due cieli,',
 		pairTitleAccent: 'fianco a fianco.',
-		pairLede: 'Confronta il tuo tema natale con quello di una persona a cui tieni.'
+		pairLede: 'Calcolo della sinastria gratis: confronta il tuo tema natale con quello di una persona a cui tieni.'
 	},
 	home: {
 		tabsLabel: 'Tema natale, compatibilità, tema vedico o mappa astrocartografica',
@@ -401,9 +401,9 @@ const it: Messages = {
 	pair: {
 		/** Title and description of the page opened on Compatibility (/compatibility/), for search and link previews. */
 		head: {
-			title: 'Compatibilità per data di nascita: sinastria di coppia gratis | NatalView',
+			title: 'Sinastria gratis: calcolo della compatibilità | NatalView',
 			description:
-				'Confronta due temi natali gratis e senza registrazione: le due ruote fianco a fianco, gli aspetti tra voi e una lettura scritta direttamente sulla pagina.'
+				'Calcolo della sinastria gratis e senza registrazione: due temi natali fianco a fianco, gli aspetti tra voi e una lettura della compatibilità direttamente sulla pagina.'
 		},
 		add: 'Compatibilità: aggiungi una seconda persona',
 		firstPerson: 'Prima persona',
@@ -510,13 +510,13 @@ const it: Messages = {
 	/** The Vedic (Jyotish) chart page at /vedic. */
 	vedic: {
 		head: {
-			title: 'Astrologia vedica (Jyotish): tema natale gratis con nakshatra e dasha | NatalView',
+			title: 'Tema natale vedico gratis (Jyotish): calcolo | NatalView',
 			description:
-				'Il tuo tema natale vedico, gratis e senza registrazione: la carta quadrata, i nakshatra, il tuo periodo attuale e una lettura scritta direttamente sulla pagina.'
+				'Calcolo del tema natale vedico (Jyotish) gratis e senza registrazione: la carta quadrata, i nakshatra, la tua dasha attuale e una lettura in parole semplici.'
 		},
 		titleBefore: 'Il tuo tema,',
 		titleAccent: 'alla maniera vedica.',
-		lede: 'Jyotish, detta anche astrologia vedica: lo zodiaco siderale, la carta quadrata, i nakshatra e i periodi della tua vita.',
+		lede: 'Calcola gratis il tuo tema natale vedico (Jyotish): lo zodiaco siderale, la carta quadrata, i nakshatra e i periodi della tua vita.',
 		style: { label: 'Stile della carta', north: 'Nord indiano', south: 'Sud indiano' },
 		d1: 'Tema natale',
 		d9: 'Navamsa (D9)',
@@ -691,13 +691,13 @@ const it: Messages = {
 	/** The astrocartography page: the birth chart's planets as lines on a world map. */
 	astro: {
 		head: {
-			title: 'Astrocartografia gratis: dove i tuoi pianeti sono più forti | NatalView',
+			title: 'Astrocartografia gratis: mappa e linee | NatalView',
 			description:
-				'La tua mappa astrocartografica, gratis e senza registrazione: dove ogni pianeta del tuo tema natale sorgeva, tramontava o era allo zenit, e quali linee passano vicino a qualsiasi città.'
+				'Astrocartografia gratis e senza registrazione: le linee dei tuoi pianeti sulla mappa del mondo, le città più adatte a te e le linee vicine a qualsiasi città.'
 		},
 		titleBefore: 'I tuoi pianeti,',
 		titleAccent: 'sulla mappa del mondo.',
-		lede: 'Scopri le città più adatte a te secondo l’astrologia: per l’amore, la carriera, la casa e altro ancora. Sono i luoghi vicini alle linee dei tuoi pianeti nel minuto della tua nascita.',
+		lede: 'Astrocartografia gratis: trova le città vicine alle linee dei tuoi pianeti, le più adatte a te per l’amore, la carriera, la casa e altro ancora.',
 		timeNote:
 			'La mappa ha bisogno della tua ora di nascita: ogni 4 minuti di errore spostano le linee di circa 100 km.',
 		needTime:

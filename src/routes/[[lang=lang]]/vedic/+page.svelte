@@ -19,6 +19,7 @@
 		wasBuiltHere
 	} from '$lib/form/draft';
 	import HomeTabs from '$lib/form/HomeTabs.svelte';
+	import ToolLinks from '$lib/form/ToolLinks.svelte';
 	import type { BirthFormValue } from '$lib/form/types';
 	import { i18n } from '$lib/i18n/locale.svelte';
 	import { pagePath } from '$lib/i18n/locales';
@@ -615,7 +616,13 @@
 {/if}
 
 <ReadingView topics={READING_TOPICS} topicName={(t) => msg.topics[t as ReadingTopic]} onpick={pickReading} />
-<LearnSection label={msg.faq.title} intro={msg.faq.intro.vedic} items={msg.faq.vedic} />
+<LearnSection label={msg.faq.title} intro={msg.faq.intro.vedic} items={msg.faq.vedic}>
+	<ToolLinks
+		page="vedic"
+		hrefs={result ? { single: westernHref, pair: westernHref, map: mapHref } : undefined}
+		onleave={result ? leaveResult : leave}
+	/>
+</LearnSection>
 <PeopleSheet onopen={openPerson} onnew={newChart} {signsOf} />
 
 <Footer />

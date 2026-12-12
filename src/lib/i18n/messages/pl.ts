@@ -57,9 +57,9 @@ const inSign = (sign: string) => IN_SIGN[sign] ?? `w znaku ${sign}`;
 
 const pl: Messages = {
 	head: {
-		title: 'NatalView: dokładny horoskop urodzeniowy, darmowy i gotowy dla AI',
+		title: 'Horoskop urodzeniowy za darmo: kalkulator online | NatalView',
 		description:
-			'Twój dokładny horoskop urodzeniowy, za darmo i bez rejestracji. Otrzymaj darmowy odczyt tutaj albo pobierz horoskop dla własnej AI.'
+			'Darmowy kalkulator horoskopu urodzeniowego (kosmogramu), bez rejestracji: podaj datę, godzinę i miejsce urodzenia, a zobaczysz dokładny horoskop z interpretacją.'
 	},
 	notFound: {
 		title: 'Nie znaleziono strony',
@@ -74,10 +74,10 @@ const pl: Messages = {
 		titleBefore: 'Niebo',
 		titleAccent: 'w chwili',
 		titleAfter: 'twoich narodzin.',
-		lede: 'Przeczytaj bezpłatną interpretację swojego horoskopu urodzeniowego lub pobierz go dla asystenta AI.',
+		lede: 'Darmowy kalkulator horoskopu urodzeniowego z interpretacją w prostych słowach. Horoskop możesz też pobrać dla asystenta AI.',
 		pairTitleBefore: 'Dwa nieba,',
 		pairTitleAccent: 'jedno spotkanie.',
-		pairLede: 'Porównaj swój horoskop urodzeniowy z horoskopem bliskiej ci osoby.'
+		pairLede: 'Darmowy kalkulator synastrii: porównaj swój horoskop urodzeniowy z horoskopem bliskiej ci osoby.'
 	},
 	home: {
 		tabsLabel: 'Horoskop urodzeniowy, zgodność, horoskop wedyjski albo mapa astrokartograficzna',
@@ -422,9 +422,9 @@ const pl: Messages = {
 	pair: {
 		/** Title and description of the page opened on Compatibility (/compatibility/), for search and link previews. */
 		head: {
-			title: 'Zgodność według daty urodzenia: darmowa synastria dla dwojga | NatalView',
+			title: 'Synastria online za darmo: horoskop partnerski | NatalView',
 			description:
-				'Porównaj dwa horoskopy urodzeniowe za darmo i bez rejestracji: oba koła obok siebie, aspekty między wami i odczyt napisany od razu na stronie.'
+				'Darmowy kalkulator synastrii, bez rejestracji: dwa horoskopy urodzeniowe obok siebie, aspekty między wami i odczyt waszej zgodności od razu na stronie.'
 		},
 		add: 'Zgodność: dodaj drugą osobę',
 		firstPerson: 'Pierwsza osoba',
@@ -532,13 +532,13 @@ const pl: Messages = {
 	/** The Vedic (Jyotish) chart page at /vedic. */
 	vedic: {
 		head: {
-			title: 'Astrologia wedyjska (Jyotish): darmowy horoskop urodzeniowy z nakszatrami i daszami | NatalView',
+			title: 'Horoskop wedyjski (Jyotish) za darmo: kalkulator | NatalView',
 			description:
-				'Twój wedyjski horoskop urodzeniowy za darmo i bez rejestracji: kwadratowy horoskop, nakszatry, twój obecny okres i odczyt napisany od razu na stronie.'
+				'Darmowy kalkulator wedyjskiego horoskopu urodzeniowego (Jyotish), bez rejestracji: kwadratowy horoskop, nakszatry, obecna dasza i odczyt w prostych słowach.'
 		},
 		titleBefore: 'Twój horoskop,',
 		titleAccent: 'po wedyjsku.',
-		lede: 'Jyotish, czyli astrologia wedyjska: zodiak syderyczny, kwadratowy horoskop, nakszatry i okresy twojego życia.',
+		lede: 'Darmowy kalkulator wedyjskiego horoskopu urodzeniowego (Jyotish): zodiak syderyczny, kwadratowy horoskop, nakszatry i okresy twojego życia.',
 		style: { label: 'Styl horoskopu', north: 'Północnoindyjski', south: 'Południowoindyjski' },
 		d1: 'Horoskop urodzeniowy',
 		d9: 'Navamsa (D9)',
@@ -713,13 +713,13 @@ const pl: Messages = {
 	/** The astrocartography page: the birth chart's planets as lines on a world map. */
 	astro: {
 		head: {
-			title: 'Astrokartografia za darmo: gdzie twoje planety są najsilniejsze | NatalView',
+			title: 'Astrokartografia online za darmo: mapa i linie | NatalView',
 			description:
-				'Twoja mapa astrokartograficzna za darmo i bez rejestracji: gdzie każda planeta twojego horoskopu urodzeniowego wschodziła, zachodziła lub stała w zenicie i które linie przebiegają blisko dowolnego miasta.'
+				'Darmowy kalkulator astrokartografii, bez rejestracji: linie twoich planet na mapie świata, miasta, które najlepiej do ciebie pasują, i linie blisko dowolnego miasta.'
 		},
 		titleBefore: 'Twoje planety,',
 		titleAccent: 'na mapie świata.',
-		lede: 'Znajdź miasta, które astrologicznie pasują do ciebie najlepiej: dla miłości, kariery, domu i nie tylko. To miejsca blisko linii twoich planet z minuty twoich narodzin.',
+		lede: 'Darmowy kalkulator astrokartografii: znajdź miasta blisko linii twoich planet, które najlepiej pasują do ciebie pod względem miłości, kariery, domu i nie tylko.',
 		timeNote: 'Mapa wymaga godziny urodzenia: każde 4 minuty błędu przesuwają linie o około 100 km.',
 		needTime:
 			'Mapa wymaga godziny urodzenia. Ziemia obraca się o jeden stopień co cztery minuty, więc bez niej linie mogłyby przebiegać gdziekolwiek. Dodaj godzinę, nawet przybliżoną, albo zobacz swój horoskop bez niej.',

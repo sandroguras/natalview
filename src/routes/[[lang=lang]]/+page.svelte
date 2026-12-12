@@ -67,6 +67,7 @@
 	import { vedicFragment } from '$lib/vedic/vedicLink';
 	import { mapFragment } from '$lib/map/mapLink';
 	import HomeTabs from '$lib/form/HomeTabs.svelte';
+	import ToolLinks from '$lib/form/ToolLinks.svelte';
 	import PersonLine from '$lib/form/PersonLine.svelte';
 	import {
 		chipLabels,
@@ -681,6 +682,19 @@
 		track('tab_switch', tabSwitchProps(tab, 'click'));
 		setHomeAddress();
 	}
+	/** Natal or Match from the links at the bottom of the page: the same switch, then back up to it. */
+	function pickFromBottom(tab: HomeTab) {
+		if (showResult) pickResultTab(tab);
+		else {
+			homeTab = tab;
+			pickTab(tab);
+		}
+		void tick().then(() => {
+			scrollToPanel('bottom');
+			// The link just pressed is gone from the row: the focus goes to the open tab instead of getting lost.
+			panelEl?.querySelector<HTMLElement>('[role="tab"][aria-selected="true"]')?.focus({ preventScroll: true });
+		});
+	}
 	/** While the home form is on screen the address names the open tab (no history entry, as everywhere here). */
 	function setHomeAddress() {
 		if (showResult) return;
@@ -1115,7 +1129,15 @@
 	label={msg.faq.title}
 	intro={addressPage === 'compatibility' ? msg.faq.intro.pair : msg.faq.intro.natal}
 	items={addressPage === 'compatibility' ? msg.faq.pair : msg.faq.natal}
-/>
+>
+	<!-- The same choices as the switch over the form: a chart on screen, or the form as typed, goes along. -->
+	<ToolLinks
+		page={addressPage}
+		hrefs={showResult ? { vedic: vedicHref, map: mapHref } : undefined}
+		onleave={showResult ? leaveResult : leaveHome}
+		onpick={pickFromBottom}
+	/>
+</LearnSection>
 <Footer />
 <PeopleSheet onopen={openPerson} onnew={newChart} />
 

@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import en from './messages/en';
 import { headFor, sitePageOf } from './head';
+import { LOCALES, loadMessages } from './index';
+import { SITE_PAGES } from './locales';
 
 describe('headFor', () => {
 	it('gives the page title and description in its language', () => {
@@ -65,5 +67,21 @@ describe('sitePageOf', () => {
 		expect(sitePageOf('/[[lang=lang]]/compatibility')).toBe('compatibility');
 		expect(sitePageOf('/[[lang=lang]]/vedic')).toBe('vedic');
 		expect(sitePageOf(null)).toBe('home');
+	});
+});
+
+// Search results cut a long title or description off, so each page's own words must come early and fit.
+describe.each(LOCALES)('%s titles and descriptions in search results', (locale) => {
+	const wide = locale === 'zh' || locale === 'ja';
+	it('fit, name the site last, and differ from page to page', async () => {
+		const m = await loadMessages(locale);
+		const heads = SITE_PAGES.map((page) => headFor(locale, m, page));
+		for (const h of heads) {
+			expect(h.title, h.title).toMatch(/ \| NatalView$/);
+			expect(h.title.length, h.title).toBeLessThanOrEqual(wide ? 40 : 61);
+			expect(h.description.length, h.description).toBeLessThanOrEqual(wide ? 95 : 170);
+		}
+		expect(new Set(heads.map((h) => h.title)).size).toBe(SITE_PAGES.length);
+		expect(new Set(heads.map((h) => h.description)).size).toBe(SITE_PAGES.length);
 	});
 });

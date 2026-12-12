@@ -6,6 +6,7 @@
 	import { warmLink } from '$lib/ui/warm';
 	import { warmMap } from '$lib/map/warmMap';
 	import type { HomeTab, Pill } from './homeTabs';
+	import { isInPage, PILL_PAGE, PILLS } from './pills';
 
 	/**
 	 * The switch at the top of the form: one chart, two people for compatibility, the Vedic chart, or the
@@ -30,14 +31,6 @@
 		hrefs?: Partial<Record<Pill, string>>;
 	} = $props();
 	const m = $derived(i18n.m);
-	const PILLS: Pill[] = ['single', 'pair', 'vedic', 'map'];
-	/** The page each pill belongs to. */
-	const PAGE: Record<Pill, SitePage> = {
-		single: 'home',
-		pair: 'compatibility',
-		vedic: 'vedic',
-		map: 'astrocartography'
-	};
 	const id = $props.id();
 	/** Colours fade only after a tap or key: a page opened on the Compatibility tab shows it lit at once. */
 	let animate = $state(false);
@@ -46,10 +39,10 @@
 		page === 'vedic' ? 'vedic' : page === 'astrocartography' ? 'map' : (tab ?? 'single')
 	);
 	/** The pills that switch in place: Natal and Match on the home page, none elsewhere. */
-	const inPage = (key: Pill) => (page === 'home' || page === 'compatibility') && (key === 'single' || key === 'pair');
+	const inPage = (key: Pill) => isInPage(page, key);
 	/** A pill that opens another page rather than a tab on this one. */
 	const isLink = (key: Pill) => hrefs?.[key] !== undefined || (key !== current && !inPage(key));
-	const href = (key: Pill) => hrefs?.[key] ?? pagePath(i18n.locale, PAGE[key]);
+	const href = (key: Pill) => hrefs?.[key] ?? pagePath(i18n.locale, PILL_PAGE[key]);
 	const label = (key: Pill) => m.home[key];
 	const fullLabel = (key: Pill) => m.home[`${key}Full`];
 

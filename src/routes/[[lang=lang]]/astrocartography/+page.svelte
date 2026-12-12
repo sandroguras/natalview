@@ -10,6 +10,7 @@
 	import { castForm } from '$lib/form/castForm';
 	import { markOwnLink, markPairNextLink, saveDraft, takeDraft, takeOwnLink } from '$lib/form/draft';
 	import HomeTabs from '$lib/form/HomeTabs.svelte';
+	import ToolLinks from '$lib/form/ToolLinks.svelte';
 	import type { Pill } from '$lib/form/homeTabs';
 	import PlaceSearch from '$lib/form/PlaceSearch.svelte';
 	import type { BirthFormValue, Place } from '$lib/form/types';
@@ -1010,7 +1011,13 @@
 	</div>
 </section>
 
-<LearnSection label={msg.faq.title} intro={msg.faq.intro.astro} items={msg.faq.astro} />
+<LearnSection label={msg.faq.title} intro={msg.faq.intro.astro} items={msg.faq.astro}>
+	<ToolLinks
+		page="astrocartography"
+		hrefs={result ? { single: homeHref, pair: pairHref, vedic: vedicHref } : undefined}
+		onleave={result ? leaveResult : leave}
+	/>
+</LearnSection>
 <PeopleSheet onopen={openPerson} onnew={edit} />
 <ReadingView topics={THEME_KEYS} topicName={(t) => am.themes[t as ThemeKey]} onpick={pickReading} />
 <Footer />

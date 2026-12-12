@@ -42,9 +42,9 @@ const CONJUNCTIONS: Record<string, string> = { one: 'conjuncție', few: 'conjunc
 
 const ro: Messages = {
 	head: {
-		title: 'NatalView: harta ta natală exactă, gratuită și gata pentru AI',
+		title: 'Hartă natală gratuită: calculator cu interpretare | NatalView',
 		description:
-			'Harta ta natală exactă, gratuită și fără cont. Primește o interpretare gratuită chiar aici sau descarc-o pentru asistentul tău AI.'
+			'Calculator gratuit de hartă natală (astrogramă), fără cont: introdu data, ora și locul nașterii și vezi harta ta exactă cu interpretare sau descarc-o pentru AI.'
 	},
 	notFound: {
 		title: 'Pagina nu a fost găsită',
@@ -59,10 +59,10 @@ const ro: Messages = {
 		titleBefore: 'Cerul',
 		titleAccent: 'în clipa',
 		titleAfter: 'în care ai venit pe lume.',
-		lede: 'Descoperă-ți harta natală și citește interpretarea gratuită sau descarcă harta pentru asistentul tău AI.',
+		lede: 'Calculator gratuit de hartă natală, cu interpretare în cuvinte simple. Poți descărca harta și pentru asistentul tău AI.',
 		pairTitleBefore: 'Două ceruri,',
 		pairTitleAccent: 'alături.',
-		pairLede: 'Compară harta ta natală cu cea a unei persoane dragi.'
+		pairLede: 'Calculator gratuit de sinastrie: compară harta ta natală cu cea a unei persoane dragi.'
 	},
 	home: {
 		tabsLabel: 'Hartă natală, compatibilitate, hartă vedică sau hartă astrocartografică',
@@ -406,9 +406,9 @@ const ro: Messages = {
 	pair: {
 		/** Title and description of the page opened on Compatibility (/compatibility/), for search and link previews. */
 		head: {
-			title: 'Compatibilitate după data nașterii: sinastrie gratuită pentru doi | NatalView',
+			title: 'Calculator de sinastrie gratuit: compatibilitate | NatalView',
 			description:
-				'Compară gratuit două hărți natale, fără cont: ambele roți una lângă alta, aspectele dintre voi și o interpretare scrisă chiar pe pagină.'
+				'Calculator gratuit de sinastrie, fără cont: două hărți natale una lângă alta, aspectele dintre voi și o interpretare a compatibilității chiar pe pagină.'
 		},
 		add: 'Compatibilitate: adaugă a doua persoană',
 		firstPerson: 'Prima persoană',
@@ -516,13 +516,13 @@ const ro: Messages = {
 	/** The Vedic (Jyotish) chart page at /vedic. */
 	vedic: {
 		head: {
-			title: 'Hartă vedică (Jyotish): hartă natală gratuită cu nakshatre și dasha | NatalView',
+			title: 'Hartă natală vedică (Jyotish): calculator gratuit | NatalView',
 			description:
-				'Harta ta natală vedică, gratuită și fără cont: harta pătrată, nakshatrele, perioada ta actuală și o interpretare scrisă chiar pe pagină.'
+				'Calculator gratuit de hartă natală vedică (Jyotish), fără cont: harta pătrată, nakshatrele, perioada ta actuală (dasha) și o interpretare în cuvinte simple.'
 		},
 		titleBefore: 'Harta ta,',
 		titleAccent: 'în stil vedic.',
-		lede: 'Jyotish, numită și astrologie vedică: zodiacul sideral, harta pătrată, nakshatrele și perioadele vieții tale.',
+		lede: 'Calculator gratuit de hartă natală vedică (Jyotish): zodiacul sideral, harta pătrată, nakshatrele și perioadele vieții tale.',
 		style: { label: 'Stilul hărții', north: 'Nord-indian', south: 'Sud-indian' },
 		d1: 'Harta natală',
 		d9: 'Navamsa (D9)',
@@ -698,13 +698,13 @@ const ro: Messages = {
 	/** The astrocartography page: the birth chart's planets as lines on a world map. */
 	astro: {
 		head: {
-			title: 'Astrocartografie gratuită: unde sunt planetele tale cele mai puternice | NatalView',
+			title: 'Astrocartografie gratuită: harta și liniile tale | NatalView',
 			description:
-				'Harta ta astrocartografică, gratuită și fără cont: unde răsărea, apunea sau era la zenit fiecare planetă din harta ta natală și ce linii trec aproape de orice oraș.'
+				'Calculator gratuit de astrocartografie, fără cont: liniile planetelor tale pe harta lumii, orașele care ți se potrivesc cel mai bine și liniile din jurul oricărui oraș.'
 		},
 		titleBefore: 'Planetele tale,',
 		titleAccent: 'pe harta lumii.',
-		lede: 'Află orașele care ți se potrivesc cel mai bine din punct de vedere astrologic: pentru iubire, carieră, casă și nu numai. Sunt locurile de lângă liniile planetelor tale din minutul nașterii tale.',
+		lede: 'Calculator gratuit de astrocartografie: găsește orașele de lângă liniile planetelor tale care ți se potrivesc cel mai bine pentru iubire, carieră, casă și nu numai.',
 		timeNote: 'Harta are nevoie de ora nașterii: la fiecare 4 minute de eroare, liniile se mută cu circa 100 km.',
 		needTime:
 			'Harta are nevoie de ora nașterii. Pământul se rotește cu un grad la fiecare patru minute, așa că fără ea liniile ar putea trece oriunde. Adaugă ora, chiar și aproximativă, sau vezi-ți harta natală fără ea.',
