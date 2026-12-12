@@ -2,6 +2,10 @@
 
 Read this file and the relevant sections of README.md before editing. These rules apply to all contributors and AI agents in this repository.
 
+## Collaboration
+
+Read [the agent collaboration guide](docs/agent-collaboration.md) before starting or resuming work. Check existing ownership, coordinate shared files and leave a signed handoff for unfinished work. If you cannot access GitHub, follow the guide’s local fallback.
+
 ## Workflow
 
 - Use a feature branch from the latest `origin/main`. Continue on the current feature branch for related work. Never push directly to `main`.
