@@ -2,8 +2,9 @@ import { describe, expect, it } from 'vitest';
 import { sitemapXml } from './sitemap';
 
 describe('sitemapXml', () => {
-	const xml = sitemapXml();
+	const xml = sitemapXml(new Date('2026-12-01T23:30:00Z'));
 	const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+	const entries = xml.split('<url>').slice(1);
 
 	it('lists the home, compatibility, Vedic and map pages in all 13 languages', () => {
 		expect(locs).toHaveLength(52);
@@ -15,11 +16,19 @@ describe('sitemapXml', () => {
 		expect(locs).toContain('https://natalview.com/uk/astrocartography/');
 		expect(new Set(locs).size).toBe(locs.length);
 	});
-	it('gives each address all its language versions plus x-default', () => {
-		const first = xml.split('</url>')[0];
-		expect(first.match(/xhtml:link/g)).toHaveLength(14);
-		expect(first).toContain('hreflang="pt-BR" href="https://natalview.com/pt/"');
-		expect(first).toContain('hreflang="x-default" href="https://natalview.com/"');
+	it('is a plain list: each address with only its loc and the build day as lastmod', () => {
+		expect(
+			xml.startsWith(
+				'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+			)
+		).toBe(true);
+		expect(entries).toHaveLength(52);
+		expect(entries[0]).toBe(
+			'\n    <loc>https://natalview.com/</loc>\n    <lastmod>2026-12-01</lastmod>\n  </url>\n  '
+		);
+		for (const e of entries)
+			expect(e).toMatch(/^\n {4}<loc>[^<]+<\/loc>\n {4}<lastmod>2026-12-01<\/lastmod>\n {2}<\/url>\n/);
+		expect(xml).not.toContain('xhtml');
 	});
 	it('leaves out the bot pages, the API and dev pages', () => {
 		expect(xml).not.toMatch(/bot-|\/api\/|\/dev\//);

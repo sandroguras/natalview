@@ -1,21 +1,22 @@
 import { SITE_URL } from '$lib/site';
-import { HREFLANG, LOCALES, SITE_PAGES, pagePath } from './locales';
+import { LOCALES, SITE_PAGES, pagePath } from './locales';
 
 /**
- * The sitemap: every page in every language, each with all its language versions (and x-default at the English
- * one), so search engines see them as one page in 13 languages. No lastmod: a made-up date is worse than none.
+ * The sitemap: a plain list of every page in every language. lastmod is the day the site was built: every page is
+ * built from the same code on each deploy, so that is when they last changed. The language versions of each page
+ * are named in its own head (hreflang, see head.ts), so the sitemap doesn't repeat them.
  */
-export function sitemapXml(): string {
-	const urls = SITE_PAGES.flatMap((page) => {
-		const alternates = [
-			...LOCALES.map((l) => `    <xhtml:link rel="alternate" hreflang="${HREFLANG[l]}" href="${SITE_URL}${pagePath(l, page)}"/>`),
-			`    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE_URL}${pagePath('en', page)}"/>`
-		].join('\n');
-		return LOCALES.map((l) => `  <url>\n    <loc>${SITE_URL}${pagePath(l, page)}</loc>\n${alternates}\n  </url>`);
-	});
+export function sitemapXml(built: Date): string {
+	const lastmod = built.toISOString().slice(0, 10);
+	const urls = SITE_PAGES.flatMap((page) =>
+		LOCALES.map(
+			(l) =>
+				`  <url>\n    <loc>${SITE_URL}${pagePath(l, page)}</loc>\n    <lastmod>${lastmod}</lastmod>\n  </url>`
+		)
+	);
 	return (
 		'<?xml version="1.0" encoding="UTF-8"?>\n' +
-		'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' +
+		'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
 		urls.join('\n') +
 		'\n</urlset>\n'
 	);
