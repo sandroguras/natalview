@@ -11,10 +11,16 @@ export const sameAsEnglish: string[] = [
 	'table.modes.mutable',
 	'signs[6]',
 	'bodies.lilith',
-	'vedic.d9', 'vedic.table.nakshatra', 'vedic.table.pada',
+	'vedic.d9',
+	'vedic.table.nakshatra',
+	'vedic.table.pada',
 	// "Vênus nascente": the planet, then the kind, as in English.
-	'astro.line', 'astro.places.km',
-	'astro.kindShort.asc', 'astro.kindShort.dsc', 'astro.kindShort.mc', 'astro.kindShort.ic'
+	'astro.line',
+	'astro.places.km',
+	'astro.kindShort.asc',
+	'astro.kindShort.dsc',
+	'astro.kindShort.mc',
+	'astro.kindShort.ic'
 ];
 
 /** Portuguese counts: 1 is singular, everything else (including 0) plural. */
@@ -26,16 +32,17 @@ const yours = (body: string) => (['Lua', 'Vênus', 'Lilith', 'Fortuna'].includes
 const pt: Messages = {
 	head: {
 		title: 'NatalView: seu mapa astral exato, grátis e feito para IA',
-		description: 'Seu mapa astral exato, grátis e sem cadastro. Receba uma leitura grátis aqui mesmo ou baixe para a sua própria IA.'
+		description:
+			'Seu mapa astral exato, grátis e sem cadastro. Receba uma leitura grátis aqui mesmo ou baixe para a sua própria IA.'
 	},
 	hero: {
 		titleBefore: 'O céu,',
 		titleAccent: 'no instante',
 		titleAfter: 'em que você chegou.',
-		lede: 'Seu mapa exato, com uma leitura grátis aqui mesmo. Ou baixe para a sua própria IA.',
+		lede: 'Veja seu mapa astral com uma leitura gratuita ou baixe o mapa para usar com a sua IA.',
 		pairTitleBefore: 'Dois céus,',
 		pairTitleAccent: 'lado a lado.',
-		pairLede: 'Você e alguém de quem gosta: veja onde os dois mapas se encontram.'
+		pairLede: 'Compare seu mapa astral com o de alguém especial para você.'
 	},
 	home: {
 		tabsLabel: 'Mapa astral, compatibilidade, mapa védico ou mapa-múndi de astrocartografia',
@@ -77,22 +84,29 @@ const pt: Messages = {
 		offsetLmt: 'hora média local',
 		offsetDst: 'horário de verão',
 		pre1970: 'Confira o fuso UTC para nascimentos antes de 1970',
-		lmtNote: 'Antes dos fusos horários padronizados, os relógios seguiam o sol. Usamos a hora média local deste lugar.',
+		lmtNote:
+			'Antes dos fusos horários padronizados, os relógios seguiam o sol. Usamos a hora média local deste lugar.',
 		limitedTesting: 'Este ano foi pouco testado. Ainda assim, as posições devem estar corretas.',
-		overlap: (tz: string) => `Este horário aconteceu duas vezes no fuso ${tz}, porque os relógios foram atrasados. Qual deles?`,
+		overlap: (tz: string) =>
+			`Este horário aconteceu duas vezes no fuso ${tz}, porque os relógios foram atrasados. Qual deles?`,
 		overlapFirst: (offset: string) => `Primeiro (${offset})`,
 		overlapSecond: (offset: string) => `Segundo (${offset})`,
 		gap: 'Aqui os relógios foram adiantados, então este horário não existiu.',
 		gapUse: (time: string) => `Usar ${time}`,
-		outOfRange: 'Podemos calcular nascimentos entre 1800 e 2399.',
+		outOfRange: 'Informe uma data de nascimento entre 1º de janeiro de 1900 e hoje.',
 		settings: 'Configurações',
 		zodiac: 'Zodíaco',
 		tropical: 'Tropical',
 		sidereal: 'Sideral (Lahiri)',
 		houses: 'Casas',
 		houseSystems: {
-			placidus: 'Placidus', 'whole-sign': 'Signos inteiros', koch: 'Koch', equal: 'Casas iguais',
-			porphyry: 'Porfírio', regiomontanus: 'Regiomontanus', campanus: 'Campanus'
+			placidus: 'Placidus',
+			'whole-sign': 'Signos inteiros',
+			koch: 'Koch',
+			equal: 'Casas iguais',
+			porphyry: 'Porfírio',
+			regiomontanus: 'Regiomontanus',
+			campanus: 'Campanus'
 		},
 		node: 'Nodo lunar',
 		meanNode: 'Nodo médio',
@@ -135,7 +149,8 @@ const pt: Messages = {
 		sharedChart: 'Mapa compartilhado',
 		mismatch: 'Algo parece estranho neste cálculo',
 		polarHouses: 'O sistema Placidus não é definido tão longe do equador, então mostramos as casas Porfírio.',
-		unknownTime: 'Hora de nascimento desconhecida: a Lua pode variar até 7°, e as casas e o Ascendente ficam ocultos.',
+		unknownTime:
+			'Hora de nascimento desconhecida: a Lua pode variar até 7°, e as casas e o Ascendente ficam ocultos.',
 		readingFocus: 'Foco da leitura',
 		imageError: 'Não foi possível criar a imagem. Tente o arquivo de texto.'
 	},
@@ -192,10 +207,19 @@ const pt: Messages = {
 		placeholder: 'Por exemplo: por que é difícil para mim desacelerar?',
 		placeholderOther: 'Por exemplo: o que ajuda essa pessoa a se sentir em paz?',
 		examplesLabel: 'Ou escolha uma:',
-		examples: ['Que tipo de trabalho combina comigo?', 'Do que eu preciso no amor?', 'Como eu recarrego melhor as energias?'],
-		examplesOther: ['Que tipo de trabalho combina com essa pessoa?', 'Do que essa pessoa precisa no amor?', 'Como essa pessoa recarrega melhor as energias?'],
+		examples: [
+			'Que tipo de trabalho combina comigo?',
+			'Do que eu preciso no amor?',
+			'Como eu recarrego melhor as energias?'
+		],
+		examplesOther: [
+			'Que tipo de trabalho combina com essa pessoa?',
+			'Do que essa pessoa precisa no amor?',
+			'Como essa pessoa recarrega melhor as energias?'
+		],
 		ask: 'Perguntar',
-		privacy: 'Sua pergunta e o mapa (as posições dos planetas, nunca um nome) são enviados ao Claude, da Anthropic, para escrever a resposta. Eles não são usados para treinamento, e não guardamos nenhum dos dois. Não escreva nada que você não queira enviar.',
+		privacy:
+			'Sua pergunta e o mapa (as posições dos planetas, nunca um nome) são enviados ao Claude, da Anthropic, para escrever a resposta. Eles não são usados para treinamento, e não guardamos nenhum dos dois. Não escreva nada que você não queira enviar.',
 		notice: 'Não guardamos as respostas. Copie uma se quiser guardá-la.',
 		asked: 'Sua pergunta',
 		short: 'Em poucas palavras',
@@ -226,14 +250,21 @@ const pt: Messages = {
 		getPair: 'Receber a leitura de compatibilidade',
 		openPair: 'Abrir a leitura de compatibilidade',
 		sub: (topic: string) => `escrita aqui, só para você: ${topic}`,
-		privacy: 'Seu mapa (as posições dos planetas, nunca o seu nome) é enviado ao Claude, da Anthropic, para escrever a leitura. Ele não é usado para treinamento, e não guardamos nem o mapa nem a leitura.',
+		privacy:
+			'Seu mapa (as posições dos planetas, nunca o seu nome) é enviado ao Claude, da Anthropic, para escrever a leitura. Ele não é usado para treinamento, e não guardamos nem o mapa nem a leitura.',
 		title: (topic: string) => `Sua leitura · ${topic}`,
 		titlePair: (topic: string) => `Compatibilidade · ${topic}`,
 		close: 'Fechar',
 		notice: 'Não guardamos sua leitura. Se você sair ou recarregar esta página, ela some, então salve antes de ir.',
 		writing: 'Escrevendo sua leitura…',
 		/** Shown one after another under the turning wheel while the reading is being written. */
-		steps: ['Olhando o Sol, a Lua e os planetas…', 'Lendo os aspectos entre os planetas…', 'Vendo como os planetas se apoiam…', 'Notando onde eles puxam para lados opostos…', 'Buscando os temas mais fortes…'],
+		steps: [
+			'Olhando o Sol, a Lua e os planetas…',
+			'Lendo os aspectos entre os planetas…',
+			'Vendo como os planetas se apoiam…',
+			'Notando onde eles puxam para lados opostos…',
+			'Buscando os temas mais fortes…'
+		],
 		strengths: 'Pontos fortes',
 		watchOut: 'Pontos de atenção',
 		summary: 'Em um parágrafo',
@@ -263,11 +294,13 @@ const pt: Messages = {
 	table: {
 		calculating: 'calculando…',
 		retrograde: 'retrógrado',
-		counts: (points: number, aspects: number) => `${count(points, 'ponto', 'pontos')} · ${count(aspects, 'aspecto', 'aspectos')}`,
+		counts: (points: number, aspects: number) =>
+			`${count(points, 'ponto', 'pontos')} · ${count(aspects, 'aspecto', 'aspectos')}`,
 		hint: 'Toque no nome de um planeta ou num aspecto para ler um breve significado.',
 		inSign: (body: string, sign: string) => `${body} em ${sign}`,
 		house: (n: number) => `Casa ${n}`,
-		aspectTitle: (aspect: string, orb: string, applying: boolean) => `${aspect}, orbe ${orb}°, ${applying ? 'em aplicação' : 'em separação'}`,
+		aspectTitle: (aspect: string, orb: string, applying: boolean) =>
+			`${aspect}, orbe ${orb}°, ${applying ? 'em aplicação' : 'em separação'}`,
 		applyingShort: 'a',
 		separatingShort: 's',
 		elementsLabel: 'Elementos e modalidades',
@@ -316,18 +349,52 @@ const pt: Messages = {
 		work: 'Trabalho e propósito',
 		year: 'O ano que vem'
 	},
-	signs: ['Áries', 'Touro', 'Gêmeos', 'Câncer', 'Leão', 'Virgem', 'Libra', 'Escorpião', 'Sagitário', 'Capricórnio', 'Aquário', 'Peixes'],
+	signs: [
+		'Áries',
+		'Touro',
+		'Gêmeos',
+		'Câncer',
+		'Leão',
+		'Virgem',
+		'Libra',
+		'Escorpião',
+		'Sagitário',
+		'Capricórnio',
+		'Aquário',
+		'Peixes'
+	],
 	bodies: {
-		sun: 'Sol', moon: 'Lua', mercury: 'Mercúrio', venus: 'Vênus', mars: 'Marte', jupiter: 'Júpiter', saturn: 'Saturno',
-		uranus: 'Urano', neptune: 'Netuno', pluto: 'Plutão', node: 'Nodo', lilith: 'Lilith', chiron: 'Quíron',
-		fortune: 'Fortuna', vertex: 'Vértice', asc: 'ASC', mc: 'MC'
+		sun: 'Sol',
+		moon: 'Lua',
+		mercury: 'Mercúrio',
+		venus: 'Vênus',
+		mars: 'Marte',
+		jupiter: 'Júpiter',
+		saturn: 'Saturno',
+		uranus: 'Urano',
+		neptune: 'Netuno',
+		pluto: 'Plutão',
+		node: 'Nodo',
+		lilith: 'Lilith',
+		chiron: 'Quíron',
+		fortune: 'Fortuna',
+		vertex: 'Vértice',
+		asc: 'ASC',
+		mc: 'MC'
 	},
-	aspects: { conjunction: 'conjunção', sextile: 'sêxtil', square: 'quadratura', trine: 'trígono', opposition: 'oposição' },
+	aspects: {
+		conjunction: 'conjunção',
+		sextile: 'sêxtil',
+		square: 'quadratura',
+		trine: 'trígono',
+		opposition: 'oposição'
+	},
 	pair: {
 		/** Title and description of the page opened on Compatibility (/compatibility/), for search and link previews. */
 		head: {
 			title: 'Compatibilidade por data de nascimento: mapa de sinastria grátis para dois | NatalView',
-			description: 'Compare dois mapas astrais grátis e sem cadastro: as duas mandalas lado a lado, os aspectos entre vocês e uma leitura escrita aqui mesmo na página.'
+			description:
+				'Compare dois mapas astrais grátis e sem cadastro: as duas mandalas lado a lado, os aspectos entre vocês e uma leitura escrita aqui mesmo na página.'
 		},
 		add: 'Compatibilidade: adicionar uma segunda pessoa',
 		firstPerson: 'Primeira pessoa',
@@ -424,7 +491,8 @@ const pt: Messages = {
 		forgetAsk: (name: string) => `Esquecer ${name}?`,
 		forgetAll: 'Esquecer todo mundo',
 		forgetAllAsk: 'Esquecer todas as pessoas salvas neste navegador?',
-		storage: 'Ficam salvas só neste navegador, neste dispositivo. Limpar os dados do site no navegador também as apaga.',
+		storage:
+			'Ficam salvas só neste navegador, neste dispositivo. Limpar os dados do site no navegador também as apaga.',
 		failed: 'Este navegador não permitiu salvar. Janelas anônimas costumam bloquear isso.',
 		orSomeoneNew: 'ou outra pessoa',
 		newChart: 'Novo mapa',
@@ -434,7 +502,8 @@ const pt: Messages = {
 	vedic: {
 		head: {
 			title: 'Mapa astral védico (Jyotish): mapa grátis com nakshatras e dashas | NatalView',
-			description: 'Seu mapa astral védico, grátis e sem cadastro: o mapa quadrado, os nakshatras, seu período atual e uma leitura escrita aqui mesmo na página.'
+			description:
+				'Seu mapa astral védico, grátis e sem cadastro: o mapa quadrado, os nakshatras, seu período atual e uma leitura escrita aqui mesmo na página.'
 		},
 		titleBefore: 'Seu mapa,',
 		titleAccent: 'do jeito védico.',
@@ -456,12 +525,57 @@ const pt: Messages = {
 		},
 		lagna: 'Lagna',
 		lagnaPlain: 'ascendente',
-		sanskrit: { sun: 'Surya', moon: 'Chandra', mars: 'Mangala', mercury: 'Budha', jupiter: 'Guru', venus: 'Shukra', saturn: 'Shani', rahu: 'Rahu', ketu: 'Ketu' },
-		abbr: { lagna: 'As', sun: 'Su', moon: 'Mo', mars: 'Ma', mercury: 'Me', jupiter: 'Ju', venus: 'Ve', saturn: 'Sa', rahu: 'Ra', ketu: 'Ke' },
+		sanskrit: {
+			sun: 'Surya',
+			moon: 'Chandra',
+			mars: 'Mangala',
+			mercury: 'Budha',
+			jupiter: 'Guru',
+			venus: 'Shukra',
+			saturn: 'Shani',
+			rahu: 'Rahu',
+			ketu: 'Ketu'
+		},
+		abbr: {
+			lagna: 'As',
+			sun: 'Su',
+			moon: 'Mo',
+			mars: 'Ma',
+			mercury: 'Me',
+			jupiter: 'Ju',
+			venus: 'Ve',
+			saturn: 'Sa',
+			rahu: 'Ra',
+			ketu: 'Ke'
+		},
 		nakshatras: [
-			'Ashwini', 'Bharani', 'Krittika', 'Rohini', 'Mrigashira', 'Ardra', 'Punarvasu', 'Pushya', 'Ashlesha',
-			'Magha', 'Purva Phalguni', 'Uttara Phalguni', 'Hasta', 'Chitra', 'Swati', 'Vishakha', 'Anuradha', 'Jyeshtha',
-			'Mula', 'Purva Ashadha', 'Uttara Ashadha', 'Shravana', 'Dhanishta', 'Shatabhisha', 'Purva Bhadrapada', 'Uttara Bhadrapada', 'Revati'
+			'Ashwini',
+			'Bharani',
+			'Krittika',
+			'Rohini',
+			'Mrigashira',
+			'Ardra',
+			'Punarvasu',
+			'Pushya',
+			'Ashlesha',
+			'Magha',
+			'Purva Phalguni',
+			'Uttara Phalguni',
+			'Hasta',
+			'Chitra',
+			'Swati',
+			'Vishakha',
+			'Anuradha',
+			'Jyeshtha',
+			'Mula',
+			'Purva Ashadha',
+			'Uttara Ashadha',
+			'Shravana',
+			'Dhanishta',
+			'Shatabhisha',
+			'Purva Bhadrapada',
+			'Uttara Bhadrapada',
+			'Revati'
 		],
 		period: {
 			now: 'Seu período atual',
@@ -474,10 +588,12 @@ const pt: Messages = {
 			until: (name: string, date: string) => `${name} até ${date}`
 		},
 		unknown: {
-			chandra: 'As casas são contadas a partir do signo da Lua (Chandra lagna), porque a hora de nascimento é desconhecida.',
+			chandra:
+				'As casas são contadas a partir do signo da Lua (Chandra lagna), porque a hora de nascimento é desconhecida.',
 			noHouses: 'Neste dia a Lua muda de signo, então sem a hora de nascimento o mapa não tem casas.',
 			southOnly: 'Mostrado no estilo sul-indiano: o norte-indiano precisa de uma primeira casa.',
-			noDasha: 'Os períodos e a navamsa precisam da hora de nascimento: uma hora muda as datas em meses. Adicione sua hora de nascimento para vê-los.'
+			noDasha:
+				'Os períodos e a navamsa precisam da hora de nascimento: uma hora muda as datas em meses. Adicione sua hora de nascimento para vê-los.'
 		},
 		skipLabel: 'Mapa védico. Toque para pular a animação.',
 		sharedChart: 'Um mapa védico que alguém compartilhou',
@@ -500,7 +616,8 @@ const pt: Messages = {
 				'- Cite as posições específicas em que cada ponto se baseia.',
 				'- Termine me convidando a fazer mais perguntas.'
 			],
-			unknownTime: 'A hora de nascimento é desconhecida: não há Lagna nem períodos. As casas, se aparecerem, são contadas a partir da Lua.'
+			unknownTime:
+				'A hora de nascimento é desconhecida: não há Lagna nem períodos. As casas, se aparecerem, são contadas a partir da Lua.'
 		}
 	},
 	sky: {
@@ -529,13 +646,33 @@ const pt: Messages = {
 			opposition: (t: string, n: string) => `${t} em oposição a ${n}`
 		},
 		natal: {
-			sun: 'seu Sol', moon: 'sua Lua', mercury: 'seu Mercúrio', venus: 'sua Vênus', mars: 'seu Marte',
-			jupiter: 'seu Júpiter', saturn: 'seu Saturno', asc: 'seu Ascendente', mc: 'seu Meio do Céu'
+			sun: 'seu Sol',
+			moon: 'sua Lua',
+			mercury: 'seu Mercúrio',
+			venus: 'sua Vênus',
+			mars: 'seu Marte',
+			jupiter: 'seu Júpiter',
+			saturn: 'seu Saturno',
+			asc: 'seu Ascendente',
+			mc: 'seu Meio do Céu'
 		},
-		theme: { jupiter: 'crescimento e sorte', saturn: 'provas e estrutura', uranus: 'mudança repentina', neptune: 'sonhos e névoa', pluto: 'transformação profunda' },
+		theme: {
+			jupiter: 'crescimento e sorte',
+			saturn: 'provas e estrutura',
+			uranus: 'mudança repentina',
+			neptune: 'sonhos e névoa',
+			pluto: 'transformação profunda'
+		},
 		area: {
-			sun: 'em quem você é', moon: 'nas suas emoções', mercury: 'no seu jeito de pensar e falar', venus: 'no amor e no dinheiro', mars: 'na sua garra e na sua raiva',
-			jupiter: 'nas suas esperanças e crenças', saturn: 'nos seus deveres', asc: 'em como os outros veem você', mc: 'na carreira e na reputação'
+			sun: 'em quem você é',
+			moon: 'nas suas emoções',
+			mercury: 'no seu jeito de pensar e falar',
+			venus: 'no amor e no dinheiro',
+			mars: 'na sua garra e na sua raiva',
+			jupiter: 'nas suas esperanças e crenças',
+			saturn: 'nos seus deveres',
+			asc: 'em como os outros veem você',
+			mc: 'na carreira e na reputação'
 		},
 		meaning: (theme: string, area: string) => `${theme} ${area}`,
 		overall: 'Geral',
@@ -547,13 +684,16 @@ const pt: Messages = {
 	astro: {
 		head: {
 			title: 'Astrocartografia: mapa grátis de onde seus planetas são mais fortes | NatalView',
-			description: 'Sua astrocartografia, grátis e sem cadastro: onde cada planeta do seu mapa astral estava nascendo, se pondo ou no alto do céu, e quais linhas passam perto de qualquer cidade.'
+			description:
+				'Sua astrocartografia, grátis e sem cadastro: onde cada planeta do seu mapa astral estava nascendo, se pondo ou no alto do céu, e quais linhas passam perto de qualquer cidade.'
 		},
 		titleBefore: 'Seus planetas,',
 		titleAccent: 'no mapa-múndi.',
 		lede: 'Descubra as cidades que mais combinam com você segundo a astrologia: para o amor, a carreira, o lar e mais. São os lugares perto das linhas dos seus planetas no minuto em que você nasceu.',
-		timeNote: 'O mapa-múndi precisa da sua hora de nascimento: cada 4 minutos de erro deslocam as linhas cerca de 100 km.',
-		needTime: 'O mapa-múndi precisa de uma hora de nascimento. A Terra gira um grau a cada quatro minutos, então, sem ela, as linhas poderiam passar por qualquer lugar. Adicione a hora, mesmo que aproximada, ou veja seu mapa astral sem ela.',
+		timeNote:
+			'O mapa-múndi precisa da sua hora de nascimento: cada 4 minutos de erro deslocam as linhas cerca de 100 km.',
+		needTime:
+			'O mapa-múndi precisa de uma hora de nascimento. A Terra gira um grau a cada quatro minutos, então, sem ela, as linhas poderiam passar por qualquer lugar. Adicione a hora, mesmo que aproximada, ou veja seu mapa astral sem ela.',
 		seeChart: 'Ver meu mapa astral sem a hora',
 		showMap: 'Ver minhas melhores cidades',
 		/** The four kinds of line: "Vênus nascente", "Saturno sob os pés". */
@@ -561,7 +701,14 @@ const pt: Messages = {
 		kindShort: { asc: 'AS', dsc: 'DS', mc: 'MC', ic: 'IC' },
 		line: (planet: string, kind: string) => `${planet} ${kind}`,
 		/** What the places are ranked for: the pills over the map. */
-		themes: { overall: 'No geral', love: 'Amor', career: 'Carreira', home: 'Lar e calma', luck: 'Sorte e expansão', creative: 'Criatividade' },
+		themes: {
+			overall: 'No geral',
+			love: 'Amor',
+			career: 'Carreira',
+			home: 'Lar e calma',
+			luck: 'Sorte e expansão',
+			creative: 'Criatividade'
+		},
 		themesLabel: 'O que os lugares favorecem',
 		map: {
 			label: 'Mapa-múndi com as suas linhas planetárias e os lugares que combinam com você',
@@ -579,7 +726,8 @@ const pt: Messages = {
 			back: 'Todos os lugares',
 			why: (city: string) => `Por que ${city}`,
 			/** "Vênus no alto do céu, a 60 km a leste de Moscou". */
-			near: (line: string, km: string, side: 'east' | 'west') => `${line}, a ${km} km a ${side === 'east' ? 'leste' : 'oeste'}`,
+			near: (line: string, km: string, side: 'east' | 'west') =>
+				`${line}, a ${km} km a ${side === 'east' ? 'leste' : 'oeste'}`,
 			through: (line: string) => `${line}, passando pela cidade`,
 			also: (list: string) => `Também por perto: ${list}.`
 		},
@@ -594,17 +742,28 @@ const pt: Messages = {
 			felt: 'sentida aqui',
 			angles: (rising: string, mc: string) => `Aqui, seu Ascendente seria ${rising}, e seu Meio do Céu, ${mc}.`
 		},
-		download: { text: 'Lugares em texto', imageSub: 'PNG · o mapa e os seus lugares', textSub: '.txt · os seus lugares em cada tema' },
+		download: {
+			text: 'Lugares em texto',
+			imageSub: 'PNG · o mapa e os seus lugares',
+			textSub: '.txt · os seus lugares em cada tema'
+		},
 		share: { nativeTitle: 'Meu mapa de astrocartografia' },
 		image: { brand: 'Astrocartografia' },
 		reading: {
 			more: 'Esta cidade para outro tema',
 			get: 'Receber minha leitura da cidade',
 			open: 'Abrir minha leitura da cidade',
-			privacy: 'Seu mapa (as posições dos planetas, nunca o seu nome nem seus dados de nascimento) e o nome desta cidade são enviados ao Claude, da Anthropic, para escrever a leitura. Eles não são usados para treinamento, e não guardamos nenhum dos dois.'
+			privacy:
+				'Seu mapa (as posições dos planetas, nunca o seu nome nem seus dados de nascimento) e o nome desta cidade são enviados ao Claude, da Anthropic, para escrever a leitura. Eles não são usados para treinamento, e não guardamos nenhum dos dois.'
 		},
-		pair: { show: 'Ver lugares para vocês dois', title: 'Lugares para vocês dois', sub: 'Países pela melhor cidade para os dois: perto das linhas de cada um.', back: 'Voltar ao meu mapa' },
-		reflect: 'Para autoconhecimento: as linhas descrevem tendências que os astrólogos veem nos lugares, não são conselhos para se mudar ou viajar.'
+		pair: {
+			show: 'Ver lugares para vocês dois',
+			title: 'Lugares para vocês dois',
+			sub: 'Países pela melhor cidade para os dois: perto das linhas de cada um.',
+			back: 'Voltar ao meu mapa'
+		},
+		reflect:
+			'Para autoconhecimento: as linhas descrevem tendências que os astrólogos veem nos lugares, não são conselhos para se mudar ou viajar.'
 	},
 	/** "Questions people ask" at the bottom of each chart page, also given to search engines as FAQ markup. */
 	faq: {
@@ -664,32 +823,92 @@ const pt: Messages = {
 			}
 		},
 		natal: [
-			{ q: 'O NatalView é grátis?', a: 'Sim. O mapa, a tabela completa de posições e a leitura nesta página são grátis, e não é preciso fazer cadastro.' },
-			{ q: 'Preciso da hora exata de nascimento?', a: 'Para o Ascendente e as casas, sim: o Ascendente muda mais ou menos a cada duas horas. Sem a hora, você ainda vê cada planeta no seu signo: é só marcar “Não sei a hora de nascimento”.' },
-			{ q: 'Qual zodíaco e qual sistema de casas o site usa?', a: 'O zodíaco tropical e as casas Placidus, como na maior parte da astrologia ocidental. Em Configurações você pode mudar para o zodíaco sideral ou para outro sistema de casas, como Signos inteiros, Koch ou Casas iguais.' },
-			{ q: 'Qual é a precisão do mapa?', a: 'As posições vêm da Swiss Ephemeris, os mesmos dados usados por softwares profissionais de astrologia, para o minuto e o local exatos do seu nascimento, com o fuso horário e o horário de verão daquela data.' },
-			{ q: 'Meus dados de nascimento ficam salvos?', a: 'Não. Seu mapa é calculado no seu navegador, e sua data, hora e local de nascimento e seu nome nunca saem dele. Uma leitura envia só o mapa calculado, e nada é guardado.' }
+			{
+				q: 'O NatalView é grátis?',
+				a: 'Sim. O mapa, a tabela completa de posições e a leitura nesta página são grátis, e não é preciso fazer cadastro.'
+			},
+			{
+				q: 'Preciso da hora exata de nascimento?',
+				a: 'Para o Ascendente e as casas, sim: o Ascendente muda mais ou menos a cada duas horas. Sem a hora, você ainda vê cada planeta no seu signo: é só marcar “Não sei a hora de nascimento”.'
+			},
+			{
+				q: 'Qual zodíaco e qual sistema de casas o site usa?',
+				a: 'O zodíaco tropical e as casas Placidus, como na maior parte da astrologia ocidental. Em Configurações você pode mudar para o zodíaco sideral ou para outro sistema de casas, como Signos inteiros, Koch ou Casas iguais.'
+			},
+			{
+				q: 'Qual é a precisão do mapa?',
+				a: 'As posições vêm da Swiss Ephemeris, os mesmos dados usados por softwares profissionais de astrologia, para o minuto e o local exatos do seu nascimento, com o fuso horário e o horário de verão daquela data.'
+			},
+			{
+				q: 'Meus dados de nascimento ficam salvos?',
+				a: 'Não. Seu mapa é calculado no seu navegador, e sua data, hora e local de nascimento e seu nome nunca saem dele. Uma leitura envia só o mapa calculado, e nada é guardado.'
+			}
 		],
 		pair: [
-			{ q: 'Como funciona a compatibilidade aqui?', a: 'Os dois mapas astrais são calculados e colocados lado a lado. Os aspectos entre os planetas de uma pessoa e os da outra mostram onde vocês fluem com facilidade e onde há atrito, do jeito que a astrologia lê a sinastria.' },
-			{ q: 'Precisa da hora exata de nascimento das duas pessoas?', a: 'Ajuda, mas não é obrigatório. Sem a hora, o Ascendente e as casas dessa pessoa ficam de fora, mas os planetas ainda são comparados.' },
-			{ q: 'É grátis?', a: 'Sim. Os dois mapas, a tabela de aspectos entre eles e a leitura nesta página são grátis, sem cadastro.' },
-			{ q: 'Alguma coisa fica salva?', a: 'Não. Os dois mapas são calculados no seu navegador, e nada sobre nenhuma das duas pessoas fica salvo em servidor. Uma leitura envia só os mapas calculados, e nada é guardado.' }
+			{
+				q: 'Como funciona a compatibilidade aqui?',
+				a: 'Os dois mapas astrais são calculados e colocados lado a lado. Os aspectos entre os planetas de uma pessoa e os da outra mostram onde vocês fluem com facilidade e onde há atrito, do jeito que a astrologia lê a sinastria.'
+			},
+			{
+				q: 'Precisa da hora exata de nascimento das duas pessoas?',
+				a: 'Ajuda, mas não é obrigatório. Sem a hora, o Ascendente e as casas dessa pessoa ficam de fora, mas os planetas ainda são comparados.'
+			},
+			{
+				q: 'É grátis?',
+				a: 'Sim. Os dois mapas, a tabela de aspectos entre eles e a leitura nesta página são grátis, sem cadastro.'
+			},
+			{
+				q: 'Alguma coisa fica salva?',
+				a: 'Não. Os dois mapas são calculados no seu navegador, e nada sobre nenhuma das duas pessoas fica salvo em servidor. Uma leitura envia só os mapas calculados, e nada é guardado.'
+			}
 		],
 		vedic: [
-			{ q: 'Qual dos dois está certo?', a: 'Os dois, para o que medem. O zodíaco ocidental segue as estações, o védico segue as estrelas. A astrologia ocidental lê o primeiro, e a Jyotish sempre leu o segundo.' },
-			{ q: 'Preciso da hora de nascimento?', a: 'Para o Ascendente, sim: ele muda mais ou menos a cada duas horas. O Sol não precisa dela, e a Lua só raramente, no dia em que muda de signo. Sem a hora, as casas são contadas a partir do signo da Lua (Chandra lagna).' },
-			{ q: 'Por que meu Sol muda de signo, mas meu Ascendente não?', a: 'Cada ponto só muda se estiver nos primeiros 24° do seu signo ocidental. Seus pontos estão em graus diferentes, então podem cair de formas diferentes.' },
-			{ q: 'Alguma coisa fica salva?', a: 'Não. Seu mapa é calculado no seu navegador, e seus dados de nascimento nunca saem dele. Uma leitura envia só o mapa calculado, e nada é guardado.' },
-			{ q: 'Qual ayanamsa e quais casas ele usa?', a: 'A ayanamsa Lahiri, a mais usada na Índia, e casas de signos inteiros, como na Jyotish clássica.' },
-			{ q: 'O que são os períodos (dashas)?', a: 'O sistema de dashas Vimshottari divide a vida em períodos, cada um regido por um planeta. A página mostra o período em que você está agora, o subperíodo e quando esse subperíodo termina.' }
+			{
+				q: 'Qual dos dois está certo?',
+				a: 'Os dois, para o que medem. O zodíaco ocidental segue as estações, o védico segue as estrelas. A astrologia ocidental lê o primeiro, e a Jyotish sempre leu o segundo.'
+			},
+			{
+				q: 'Preciso da hora de nascimento?',
+				a: 'Para o Ascendente, sim: ele muda mais ou menos a cada duas horas. O Sol não precisa dela, e a Lua só raramente, no dia em que muda de signo. Sem a hora, as casas são contadas a partir do signo da Lua (Chandra lagna).'
+			},
+			{
+				q: 'Por que meu Sol muda de signo, mas meu Ascendente não?',
+				a: 'Cada ponto só muda se estiver nos primeiros 24° do seu signo ocidental. Seus pontos estão em graus diferentes, então podem cair de formas diferentes.'
+			},
+			{
+				q: 'Alguma coisa fica salva?',
+				a: 'Não. Seu mapa é calculado no seu navegador, e seus dados de nascimento nunca saem dele. Uma leitura envia só o mapa calculado, e nada é guardado.'
+			},
+			{
+				q: 'Qual ayanamsa e quais casas ele usa?',
+				a: 'A ayanamsa Lahiri, a mais usada na Índia, e casas de signos inteiros, como na Jyotish clássica.'
+			},
+			{
+				q: 'O que são os períodos (dashas)?',
+				a: 'O sistema de dashas Vimshottari divide a vida em períodos, cada um regido por um planeta. A página mostra o período em que você está agora, o subperíodo e quando esse subperíodo termina.'
+			}
 		],
 		astro: [
-			{ q: 'O que é astrocartografia?', a: 'É o seu mapa astral sobre o mapa-múndi: as linhas onde cada planeta estava nascendo, se pondo, no alto do céu ou sob os seus pés no minuto em que você nasceu. Os astrólogos a usam para pensar em lugares para morar, trabalhar ou viajar.' },
-			{ q: 'Preciso da hora exata de nascimento?', a: 'Sim. A Terra gira um grau a cada quatro minutos, então 4 minutos de erro deslocam cada linha cerca de 100 km no equador. Sem a hora, não há mapa.' },
-			{ q: 'Até que distância uma linha conta?', a: 'Até cerca de 300 km, uma linha costuma ser lida como forte, e até cerca de 700 km, como ainda sentida. Mais longe que isso, ela não entra na lista de uma cidade.' },
-			{ q: 'Devo me mudar por causa de uma linha?', a: 'Não. As linhas descrevem tendências que os astrólogos veem nos lugares, para o autoconhecimento. Uma mudança depende de muito mais do que um mapa.' },
-			{ q: 'Alguma coisa é enviada para algum lugar?', a: 'Para o mapa-múndi, não: ele é desenhado no seu navegador a partir de dados cartográficos que vêm com o site, e seus dados de nascimento e as cidades que você consulta nunca saem dele. Só quando você pede a leitura de uma cidade, as posições dos planetas do seu mapa natal e o nome dessa cidade são enviados ao Claude, da Anthropic, para escrevê-la, nunca o seu nome nem seus dados de nascimento.' }
+			{
+				q: 'O que é astrocartografia?',
+				a: 'É o seu mapa astral sobre o mapa-múndi: as linhas onde cada planeta estava nascendo, se pondo, no alto do céu ou sob os seus pés no minuto em que você nasceu. Os astrólogos a usam para pensar em lugares para morar, trabalhar ou viajar.'
+			},
+			{
+				q: 'Preciso da hora exata de nascimento?',
+				a: 'Sim. A Terra gira um grau a cada quatro minutos, então 4 minutos de erro deslocam cada linha cerca de 100 km no equador. Sem a hora, não há mapa.'
+			},
+			{
+				q: 'Até que distância uma linha conta?',
+				a: 'Até cerca de 300 km, uma linha costuma ser lida como forte, e até cerca de 700 km, como ainda sentida. Mais longe que isso, ela não entra na lista de uma cidade.'
+			},
+			{
+				q: 'Devo me mudar por causa de uma linha?',
+				a: 'Não. As linhas descrevem tendências que os astrólogos veem nos lugares, para o autoconhecimento. Uma mudança depende de muito mais do que um mapa.'
+			},
+			{
+				q: 'Alguma coisa é enviada para algum lugar?',
+				a: 'Para o mapa-múndi, não: ele é desenhado no seu navegador a partir de dados cartográficos que vêm com o site, e seus dados de nascimento e as cidades que você consulta nunca saem dele. Só quando você pede a leitura de uma cidade, as posições dos planetas do seu mapa natal e o nome dessa cidade são enviados ao Claude, da Anthropic, para escrevê-la, nunca o seu nome nem seus dados de nascimento.'
+			}
 		]
 	}
 };
