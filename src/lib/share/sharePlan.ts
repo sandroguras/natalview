@@ -19,7 +19,16 @@ export interface ShareEnv {
 export type ShareMode = 'sheet' | 'desktop';
 /** The icons in the Share menu: every network people look for, then the system's own list. */
 export type ShareTarget = 'instagram' | NetworkId | 'other';
-export const SHARE_TARGETS: ShareTarget[] = ['instagram', 'telegram', 'whatsapp', 'reddit', 'x', 'facebook', 'threads', 'other'];
+export const SHARE_TARGETS: ShareTarget[] = [
+	'instagram',
+	'telegram',
+	'whatsapp',
+	'reddit',
+	'x',
+	'facebook',
+	'threads',
+	'other'
+];
 
 export type ShareAction =
 	/** The system share sheet (on a phone it lists every app): the picture and, where it helps, the chart link. */
@@ -55,7 +64,13 @@ export const shareMode = (env: ShareEnv): ShareMode => (env.fileSheet && env.tou
  * the post. In incognito no network gets the link (it carries the birth data): the picture alone on a phone, and
  * the network's empty post page on a computer.
  */
-export function planShare(target: ShareTarget, format: Format, mode: ShareMode, url: string, incognito = false): ShareAction {
+export function planShare(
+	target: ShareTarget,
+	format: Format,
+	mode: ShareMode,
+	url: string,
+	incognito = false
+): ShareAction {
 	const picture: Format = target === 'instagram' ? 'instagram' : format;
 	const pictureOnly = incognito || target === 'instagram' || target === 'reddit';
 	if (mode === 'sheet' || target === 'other') return { kind: 'sheet', picture, link: pictureOnly ? null : url };
@@ -75,7 +90,7 @@ function postPage(target: NetworkId, url: string): string {
 /** Browser only; safe to import during prerender, returns "no" answers there. */
 export function shareEnv(): ShareEnv {
 	if (typeof navigator === 'undefined' || typeof window === 'undefined') return { fileSheet: false, touch: false };
-	let fileSheet = false;
+	let fileSheet: boolean;
 	try {
 		fileSheet = navigator.canShare?.({ files: [new File([''], 'x.png', { type: 'image/png' })] }) === true;
 	} catch {

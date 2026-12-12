@@ -6,7 +6,11 @@ import { join } from 'node:path';
 import type { Locale } from '$lib/i18n';
 
 // `?inline` embeds each file in the server bundle as a data URI, so the fonts always travel with the function.
-const embedded = import.meta.glob<string>('../fonts/picture/*.{ttf,otf}', { query: '?inline', import: 'default', eager: true });
+const embedded = import.meta.glob<string>('../fonts/picture/*.{ttf,otf}', {
+	query: '?inline',
+	import: 'default',
+	eager: true
+});
 
 /** The family resvg falls back to when a font-family names nothing it has loaded. */
 export const PICTURE_DEFAULT_FAMILY = 'Instrument Sans';
@@ -51,6 +55,6 @@ function files(): string[] {
  * Font files for resvg in load order (it matters: resvg's fallback takes the first loaded face with the character).
  * Every locale gets the same files: there are no Chinese or Japanese faces, and those pictures are never drawn.
  */
-export function pictureFontFiles(locale: Locale): string[] {
+export function pictureFontFiles(_locale: Locale): string[] {
 	return files();
 }

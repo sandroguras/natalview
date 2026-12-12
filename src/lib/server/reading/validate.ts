@@ -1,13 +1,40 @@
 // The reading endpoint takes a chart, and free text only as a question of at most QUESTION_MAX_CHARS: anything that is
 // not exactly the shape the page sends is refused.
 import { SYNASTRY_BODIES, type CrossAspect } from '$lib/astro/synastry';
-import { ROW_ORDER, type Aspect, type AspectType, type BodyId, type ChartSettings, type HouseSystem } from '$lib/astro/types';
+import {
+	ROW_ORDER,
+	type Aspect,
+	type AspectType,
+	type BodyId,
+	type ChartSettings,
+	type HouseSystem
+} from '$lib/astro/types';
 import { PAIR_TOPICS, type PairTopic } from '$lib/content/pair';
 import { isLocale } from '$lib/i18n/locales';
-import { CITY_MAX_LINES, CITY_NAME_MAX_CHARS, QUESTION_MAX_CHARS, READING_TOPICS, SKY_TOPICS, type ChartPayload, type CityPayload, type ReadingRequest, type ReadingTopic, type SkyPayload, type SkyTopic, type VedicPayload } from '$lib/reading/types';
+import {
+	CITY_MAX_LINES,
+	CITY_NAME_MAX_CHARS,
+	QUESTION_MAX_CHARS,
+	READING_TOPICS,
+	SKY_TOPICS,
+	type ChartPayload,
+	type CityPayload,
+	type ReadingRequest,
+	type ReadingTopic,
+	type SkyPayload,
+	type SkyTopic,
+	type VedicPayload
+} from '$lib/reading/types';
 import { LINE_KINDS, MAP_PLANETS } from '$lib/astro/lines';
 import { THEME_KEYS, type ThemeKey } from '$lib/map/places';
-import { RING_BODIES, SKY_MAX_DAY, SKY_MIN_DAY, TRANSIT_BODIES, TRANSIT_ORBS, type NatalTarget } from '$lib/astro/transits';
+import {
+	RING_BODIES,
+	SKY_MAX_DAY,
+	SKY_MIN_DAY,
+	TRANSIT_BODIES,
+	TRANSIT_ORBS,
+	type NatalTarget
+} from '$lib/astro/transits';
 import { nakshatraOf, signOf } from '$lib/vedic/nakshatra';
 import { GRAHA_ORDER } from '$lib/vedic/types';
 
@@ -15,7 +42,15 @@ import { GRAHA_ORDER } from '$lib/vedic/types';
 export const MAX_BODY_CHARS = 32_000;
 
 const ASPECT_TYPES: readonly AspectType[] = ['conjunction', 'sextile', 'square', 'trine', 'opposition'];
-const HOUSE_SYSTEMS: readonly HouseSystem[] = ['placidus', 'whole-sign', 'koch', 'equal', 'porphyry', 'regiomontanus', 'campanus'];
+const HOUSE_SYSTEMS: readonly HouseSystem[] = [
+	'placidus',
+	'whole-sign',
+	'koch',
+	'equal',
+	'porphyry',
+	'regiomontanus',
+	'campanus'
+];
 const MAX_ORB = 15;
 
 /** Thrown inside the parser to bail out; never leaves this module. */
@@ -45,12 +80,24 @@ const body = (v: unknown): BodyId => oneOf(v, ROW_ORDER);
 
 function aspect(v: unknown): Aspect {
 	const o = exact(v, ['a', 'b', 'type', 'orb', 'applying']);
-	return { a: body(o.a), b: body(o.b), type: oneOf(o.type, ASPECT_TYPES), orb: num(o.orb, 0, MAX_ORB), applying: bool(o.applying) };
+	return {
+		a: body(o.a),
+		b: body(o.b),
+		type: oneOf(o.type, ASPECT_TYPES),
+		orb: num(o.orb, 0, MAX_ORB),
+		applying: bool(o.applying)
+	};
 }
 
 function crossAspect(v: unknown): CrossAspect {
 	const o = exact(v, ['a', 'b', 'type', 'orb', 'approx']);
-	return { a: body(o.a), b: body(o.b), type: oneOf(o.type, ASPECT_TYPES), orb: num(o.orb, 0, MAX_ORB), approx: bool(o.approx) };
+	return {
+		a: body(o.a),
+		b: body(o.b),
+		type: oneOf(o.type, ASPECT_TYPES),
+		orb: num(o.orb, 0, MAX_ORB),
+		approx: bool(o.approx)
+	};
 }
 
 function settings(v: unknown): ChartSettings {
@@ -117,9 +164,15 @@ function vedicChart(v: unknown): VedicPayload {
 	let dasha: VedicPayload['dasha'] = null;
 	if (o.dasha !== null) {
 		const d = exact(o.dasha, ['maha', 'antar', 'mahaYearsLeft', 'antarMonthsLeft']);
-		dasha = { maha: graha(d.maha), antar: graha(d.antar), mahaYearsLeft: int(d.mahaYearsLeft, 0, 20), antarMonthsLeft: int(d.antarMonthsLeft, 0, 40) };
+		dasha = {
+			maha: graha(d.maha),
+			antar: graha(d.antar),
+			mahaYearsLeft: int(d.mahaYearsLeft, 0, 20),
+			antarMonthsLeft: int(d.antarMonthsLeft, 0, 40)
+		};
 	}
-	if (timeKnown ? lagna === null || houseBase !== 'lagna' : lagna !== null || dasha !== null || houseBase === 'lagna') refuse();
+	if (timeKnown ? lagna === null || houseBase !== 'lagna' : lagna !== null || dasha !== null || houseBase === 'lagna')
+		refuse();
 	// Houses from the Moon only make sense when the Moon's sign is certain.
 	if (houseBase === 'moon' && grahas.find((g) => g.id === 'moon')!.signs.length !== 1) refuse();
 	return { timeKnown, houseBase, node: oneOf(o.node, ['true', 'mean'] as const), lagna, grahas, dasha };
@@ -148,16 +201,35 @@ function skyPart(v: unknown, timeKnown: boolean): SkyPayload {
 		daysFromToday: int(o.daysFromToday, SKY_MIN_DAY, SKY_MAX_DAY),
 		transits,
 		contacts: list(o.contacts, TRANSIT_BODIES.length * TARGETS.length).map((c) => {
-			const q = exact(c, ['transit', 'natal', 'type', 'orb', 'applying', 'monthsSinceStart', 'monthsToExact', 'monthsToEnd']);
+			const q = exact(c, [
+				'transit',
+				'natal',
+				'type',
+				'orb',
+				'applying',
+				'monthsSinceStart',
+				'monthsToExact',
+				'monthsToEnd'
+			]);
 			return {
-				transit: oneOf(q.transit, TRANSIT_BODIES), natal: natal(q.natal), type: oneOf(q.type, ASPECT_TYPES), orb: num(q.orb, 0, MAX_ORB_SKY),
-				applying: bool(q.applying), monthsSinceStart: months(q.monthsSinceStart),
-				monthsToExact: q.monthsToExact === null ? null : months(q.monthsToExact), monthsToEnd: months(q.monthsToEnd)
+				transit: oneOf(q.transit, TRANSIT_BODIES),
+				natal: natal(q.natal),
+				type: oneOf(q.type, ASPECT_TYPES),
+				orb: num(q.orb, 0, MAX_ORB_SKY),
+				applying: bool(q.applying),
+				monthsSinceStart: months(q.monthsSinceStart),
+				monthsToExact: q.monthsToExact === null ? null : months(q.monthsToExact),
+				monthsToEnd: months(q.monthsToEnd)
 			};
 		}),
 		coming: list(o.coming, 5).map((c) => {
 			const q = exact(c, ['transit', 'natal', 'type', 'monthsToStart']);
-			return { transit: oneOf(q.transit, TRANSIT_BODIES), natal: natal(q.natal), type: oneOf(q.type, ASPECT_TYPES), monthsToStart: int(q.monthsToStart, 0, 12) };
+			return {
+				transit: oneOf(q.transit, TRANSIT_BODIES),
+				natal: natal(q.natal),
+				type: oneOf(q.type, ASPECT_TYPES),
+				monthsToStart: int(q.monthsToStart, 0, 12)
+			};
 		})
 	};
 }
@@ -169,6 +241,7 @@ function skyPart(v: unknown, timeKnown: boolean): SkyPayload {
 function question(v: unknown): string {
 	if (typeof v !== 'string') refuse();
 	const t = (v as string).replace(/\r\n?/g, '\n').replace(/\t/g, ' ').trim();
+	// eslint-disable-next-line no-control-regex -- Reject control characters in submitted questions.
 	if (t.length === 0 || [...t].length > QUESTION_MAX_CHARS || /[\u0000-\u0009\u000b-\u001f\u007f]/.test(t)) refuse();
 	return t;
 }
@@ -182,14 +255,26 @@ function city(v: unknown): CityPayload {
 	const name = typeof o.name === 'string' ? o.name.trim() : refuse();
 	// Names carry all sorts of punctuation (Ta‘izz, North Ossetia–Alania, ボスニア・ヘルツェゴビナ): letters, marks, digits,
 	// spaces and punctuation pass; markup, quotes, brackets and backslashes never do, and there must be a letter.
-	if (!name || [...name].length > CITY_NAME_MAX_CHARS || !/^[\p{L}\p{M}\p{N}\p{Zs}\p{P}]+$/u.test(name) || /[<>{}[\]`"\\|]/.test(name) || !/\p{L}/u.test(name)) refuse();
+	if (
+		!name ||
+		[...name].length > CITY_NAME_MAX_CHARS ||
+		!/^[\p{L}\p{M}\p{N}\p{Zs}\p{P}]+$/u.test(name) ||
+		/[<>{}[\]`"\\|]/.test(name) ||
+		!/\p{L}/u.test(name)
+	)
+		refuse();
 	// An ISO code, or empty for a looked-up place whose name already carries its country.
 	const country = typeof o.country === 'string' && /^([A-Z]{2})?$/.test(o.country) ? o.country : refuse();
 	const lines = list(o.lines, CITY_MAX_LINES).map((x) => {
 		const l = exact(x, ['planet', 'kind', 'km', 'side']);
 		const km = num(l.km, 0, 700);
 		if (!Number.isInteger(km)) refuse();
-		return { planet: oneOf(l.planet, MAP_PLANETS), kind: oneOf(l.kind, LINE_KINDS), km, side: oneOf(l.side, ['east', 'west'] as const) };
+		return {
+			planet: oneOf(l.planet, MAP_PLANETS),
+			kind: oneOf(l.kind, LINE_KINDS),
+			km,
+			side: oneOf(l.side, ['east', 'west'] as const)
+		};
 	});
 	return { name, country, lines };
 }
@@ -199,7 +284,10 @@ function parse(v: unknown): ReadingRequest {
 	if (mode === 'single') {
 		// `marks`: the chart is a saved person's, and the site shows their name where the text mentions them.
 		const withMarks = typeof v === 'object' && v !== null && 'marks' in v;
-		const o = exact(v, withMarks ? ['mode', 'topic', 'locale', 'chart', 'marks'] : ['mode', 'topic', 'locale', 'chart']);
+		const o = exact(
+			v,
+			withMarks ? ['mode', 'topic', 'locale', 'chart', 'marks'] : ['mode', 'topic', 'locale', 'chart']
+		);
 		if (withMarks && o.marks !== true) refuse();
 		return {
 			...(withMarks ? { marks: true as const } : {}),
@@ -212,7 +300,12 @@ function parse(v: unknown): ReadingRequest {
 	if (mode === 'pair') {
 		// `marks`: the site asks for the two people's names to be marked in the text (it shows saved names there).
 		const withMarks = typeof v === 'object' && v !== null && 'marks' in v;
-		const o = exact(v, withMarks ? ['mode', 'topic', 'locale', 'a', 'b', 'cross', 'marks'] : ['mode', 'topic', 'locale', 'a', 'b', 'cross']);
+		const o = exact(
+			v,
+			withMarks
+				? ['mode', 'topic', 'locale', 'a', 'b', 'cross', 'marks']
+				: ['mode', 'topic', 'locale', 'a', 'b', 'cross']
+		);
 		if (withMarks && o.marks !== true) refuse();
 		return {
 			...(withMarks ? { marks: true as const } : {}),
@@ -227,7 +320,10 @@ function parse(v: unknown): ReadingRequest {
 	if (mode === 'question') {
 		// `marks`: the chart is a saved person's, as for a single reading.
 		const withMarks = typeof v === 'object' && v !== null && 'marks' in v;
-		const o = exact(v, withMarks ? ['mode', 'locale', 'chart', 'question', 'marks'] : ['mode', 'locale', 'chart', 'question']);
+		const o = exact(
+			v,
+			withMarks ? ['mode', 'locale', 'chart', 'question', 'marks'] : ['mode', 'locale', 'chart', 'question']
+		);
 		if (withMarks && o.marks !== true) refuse();
 		return {
 			...(withMarks ? { marks: true as const } : {}),
@@ -239,16 +335,33 @@ function parse(v: unknown): ReadingRequest {
 	}
 	if (mode === 'vedic') {
 		const o = exact(v, ['mode', 'topic', 'locale', 'chart']);
-		return { mode, topic: oneOf<ReadingTopic>(o.topic, READING_TOPICS), locale: isLocale(o.locale as string) ? (o.locale as ReadingRequest['locale']) : refuse(), chart: vedicChart(o.chart) };
+		return {
+			mode,
+			topic: oneOf<ReadingTopic>(o.topic, READING_TOPICS),
+			locale: isLocale(o.locale as string) ? (o.locale as ReadingRequest['locale']) : refuse(),
+			chart: vedicChart(o.chart)
+		};
 	}
 	if (mode === 'city') {
 		const o = exact(v, ['mode', 'topic', 'locale', 'chart', 'city']);
-		return { mode, topic: oneOf<ThemeKey>(o.topic, THEME_KEYS), locale: isLocale(o.locale as string) ? (o.locale as ReadingRequest['locale']) : refuse(), chart: chart(o.chart), city: city(o.city) };
+		return {
+			mode,
+			topic: oneOf<ThemeKey>(o.topic, THEME_KEYS),
+			locale: isLocale(o.locale as string) ? (o.locale as ReadingRequest['locale']) : refuse(),
+			chart: chart(o.chart),
+			city: city(o.city)
+		};
 	}
 	if (mode === 'sky') {
 		const o = exact(v, ['mode', 'topic', 'locale', 'chart', 'sky']);
 		const c = chart(o.chart);
-		return { mode, topic: oneOf<SkyTopic>(o.topic, SKY_TOPICS), locale: isLocale(o.locale as string) ? (o.locale as ReadingRequest['locale']) : refuse(), chart: c, sky: skyPart(o.sky, c.timeKnown) };
+		return {
+			mode,
+			topic: oneOf<SkyTopic>(o.topic, SKY_TOPICS),
+			locale: isLocale(o.locale as string) ? (o.locale as ReadingRequest['locale']) : refuse(),
+			chart: c,
+			sky: skyPart(o.sky, c.timeKnown)
+		};
 	}
 	return refuse();
 }
