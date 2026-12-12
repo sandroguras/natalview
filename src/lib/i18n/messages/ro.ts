@@ -205,6 +205,16 @@ const ro: Messages = {
 		pairSub: 'O interpretare completă a compatibilității în botul nostru'
 	},
 	/** The on-site reading: the button, the reading view and its messages. */
+	actions: {
+		reading: 'Lectură',
+		year: 'An',
+		free: 'Obține lectura gratuită',
+		privacy: 'Cum folosește Claude harta ta',
+		compatibility: 'Verifică compatibilitatea',
+		add: 'Adaugă a doua persoană',
+		telegram: 'Deschide în Telegram',
+		edit: 'Editează datele nașterii'
+	},
 	reading: {
 		get: 'Obține interpretarea',
 		open: 'Deschide interpretarea',
@@ -318,6 +328,7 @@ const ro: Messages = {
 		},
 		add: 'Compatibilitate: adaugă a doua persoană',
 		firstPerson: 'Prima persoană',
+		samePerson: 'Aceste date de naștere sunt identice cu ale primei persoane. Alege altă persoană.',
 		secondTitle: 'A doua persoană',
 		next: 'Continuă: a doua persoană',
 		edit: 'Modifică',

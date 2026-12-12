@@ -9,8 +9,8 @@
 
 <style>
 	/* A long label (a saved name: "Aries (Anna Maria)") wraps onto a second line rather than widening its table or
-	   the page; the pill's ends round off less then. */
-	.chip { display: inline-flex; align-items: center; gap: 0.3125rem; max-width: 100%; padding: 0.125rem 0.625rem; border-radius: 0.875rem; font: 500 0.8125rem/1.35 var(--sans); color: var(--ink); }
+	   the page. */
+	.chip { display: inline-flex; align-items: center; gap: 0.3125rem; max-width: 100%; padding: 0.125rem 0.625rem; border-radius: var(--chip-radius); font: 500 0.8125rem/1.35 var(--sans); color: var(--ink); }
 	.t { min-width: 0; overflow-wrap: anywhere; }
 	.chip.a { background: var(--chip-a); border: 1px solid color-mix(in srgb, var(--chip-a) 65%, var(--ink)); }
 	.chip.b { background: var(--chip-b); border: 1px solid color-mix(in srgb, var(--chip-b) 65%, var(--ink)); }

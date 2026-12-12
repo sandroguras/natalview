@@ -135,7 +135,7 @@
 		<header class="bar">
 			<h2 id="reading-title" title={title}>{title}</h2>
 			<div class="tools">
-				<!-- Copy and Save up here too, like the header's pill buttons; faded until the reading is finished. -->
+				<!-- Copy and Save up here too, like the header's button buttons; faded until the reading is finished. -->
 				<button
 					type="button" class="tool" disabled={entry?.status !== 'done'} onclick={copy}
 					aria-label={copied ? msg.reading.copied : msg.reading.copy} title={msg.reading.copy}
@@ -225,13 +225,13 @@
 	@keyframes rise { from { opacity: 0; transform: translateY(0.75rem); } }
 
 	.bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.625rem 0.75rem 0.625rem 1.5rem; border-bottom: 1px solid var(--line); }
-	/* Up to two lines beside the Copy and Save pills (two saved people's long names and the topic), then cut. */
+	/* Up to two lines beside the Copy and Save buttons (two saved people's long names and the topic), then cut. */
 	h2 { margin: 0; min-width: 0; font: 500 1.125rem/1.2 var(--serif); color: var(--ink); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
 	.x { flex: none; display: grid; place-items: center; width: 2.25rem; height: 2.25rem; padding: 0; background: none; border: 1px solid var(--line); border-radius: 50%; color: var(--ink); font: 400 1.25rem/1 var(--sans); }
 	.x:hover { border-color: var(--metal); color: var(--metal); transform: none; }
 	.tools { flex: none; display: flex; align-items: center; gap: 0.5rem; }
-	/* The same pill as the header's Light / language buttons. */
-	.tool { display: inline-flex; align-items: center; gap: 0.375rem; height: 2.25rem; padding: 0 0.75rem 0 0.625rem; background: transparent; border: 1px solid var(--line); border-radius: 62.4375rem; color: var(--ink); font: 500 0.75rem var(--sans); }
+	/* The same shape as the header's Light / language buttons. */
+	.tool { display: inline-flex; align-items: center; gap: 0.375rem; height: 2.25rem; padding: 0 0.75rem 0 0.625rem; background: transparent; border: 1px solid var(--line); border-radius: var(--control-radius); color: var(--ink); font: 500 0.75rem var(--sans); }
 	.tool svg { width: 1rem; height: 1rem; color: var(--metal); }
 	.tool:hover:not(:disabled) { border-color: var(--metal); transform: none; }
 	.tool:disabled { opacity: 0.35; cursor: default; transform: none; }

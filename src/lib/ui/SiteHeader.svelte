@@ -48,7 +48,7 @@
 	.home { color: inherit; text-decoration: none; border-radius: 0.375rem; }
 	.home:focus-visible { outline: 2px solid var(--metal); outline-offset: 2px; }
 	.right { display: flex; align-items: center; gap: 1rem; }
-	.people { display: inline-flex; align-items: center; gap: 0.375rem; min-height: 2.25rem; padding: 0 0.75rem; border: 1px solid var(--metal); border-radius: 999px; background: color-mix(in srgb, var(--metal) 12%, transparent); color: var(--ink); font: 500 0.8125rem var(--sans); white-space: nowrap; }
+	.people { display: inline-flex; align-items: center; gap: 0.375rem; min-height: 2.25rem; padding: 0 0.75rem; border: 1px solid var(--metal); border-radius: var(--control-radius); background: color-mix(in srgb, var(--metal) 12%, transparent); color: var(--ink); font: 500 0.8125rem var(--sans); white-space: nowrap; }
 	.people .n { font: 500 0.75rem var(--mono); color: var(--metal); }
 	.people svg { width: 1.125rem; height: 1.125rem; fill: none; stroke: var(--metal); stroke-width: 1.5; stroke-linecap: round; }
 	@media (max-width: 53.75em), (pointer: coarse) and (max-height: 32em) {
@@ -57,15 +57,15 @@
 		/* Phones: the icon and the count; the word doesn't fit beside the language and the theme. */
 		.people .label { display: none; }
 		.people { padding: 0 0.75rem; gap: 0.3125rem; }
-		/* The three buttons on one line, one height (44 px touch targets): the People pill was 36 px beside 44 px ones. */
+		/* The three buttons on one line, one height (44 px touch targets): the People button was 36 px beside 44 px ones. */
 		.people, .right :global(.trigger), .right :global(.mode) { box-sizing: border-box; height: 2.75rem; min-height: 2.75rem; }
 		/* With the People button there, the theme switch keeps only its icon (its label stays for screen readers). */
 		.crowded :global(.mode span) { display: none; }
-		/* Icon only: a round button, as wide as it is tall. */
+		/* Icon only: a square button, as wide as it is tall. */
 		.crowded :global(.mode) { width: 2.75rem; padding: 0; justify-content: center; }
 		.logo { height: 2.75rem; }
 	}
-	/* Narrow phones: with the People button there too, the logo gives up some width. The theme button is a round
+	/* Narrow phones: with the People button there too, the logo gives up some width. The theme button is a single
 	   icon on every page here: its word ("Тёмная", "Dunkel") pushed the row past the screen's edge. */
 	@media (max-width: 24em) {
 		.top:has(.crowded) .logo { height: 2.25rem; }
@@ -75,7 +75,7 @@
 	}
 	@media (max-width: 21em) {
 		.top:has(.crowded) .logo { height: 1.875rem; }
-		/* 320 px: the pills keep their 44 px height and give up some padding, so the row stays inside the margin. */
+		/* 320 px: the buttons keep their 44 px height and give up some padding, so the row stays inside the margin. */
 		.crowded .people { padding: 0 0.5rem; }
 		.crowded :global(.trigger) { padding: 0 0.5rem; }
 		/* Japanese and Chinese: the language's name and its caret say what the button is; the globe makes room. */

@@ -24,10 +24,10 @@
 		type CityLine, type LineKey, type MapCity, type RankedCity, type RankedCountry, type Ranking, type ThemeKey
 	} from '$lib/map/places';
 	import { lineSchedule, rowTimes } from '$lib/map/timeline';
-	import type { Person } from '$lib/people/people';
 	import PeopleChips from '$lib/people/PeopleChips.svelte';
 	import PeopleSheet from '$lib/people/PeopleSheet.svelte';
 	import SavePerson from '$lib/people/SavePerson.svelte';
+	import { samePerson, type Person } from '$lib/people/people';
 	import { people } from '$lib/people/store.svelte';
 	import { countryName } from '$lib/places/countryName';
 	import { resolveSharedPlace } from '$lib/places/sharedPlace';
@@ -255,7 +255,10 @@
 		addingSecond = false;
 		clearCheck();
 		track('cast', { mode: 'map' });
-		if (second) {
+		if (second && samePerson(form, second)) {
+			error = msg.pair.samePerson;
+			setAddress();
+		} else if (second) {
 			formB = second;
 			return castB();
 		}
@@ -267,7 +270,7 @@
 
 	/** A second person: both people's lines, and the places that suit the two. */
 	async function castB() {
-		if (!result) return;
+		if (!result || samePerson(form, formB)) return;
 		const b = birthOf(formB);
 		if (!b || b === 'error') return;
 		if (b === 'needTime') {
@@ -301,13 +304,14 @@
 	}
 
 	function startSecond() {
+		error = '';
 		formB = blankForm();
 		addingSecond = true;
 		picked = null;
 		if (phone) void tick().then(() => document.querySelector('.panel')?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' }));
 	}
 	/** Saved people, one tap to the map for two (the person on screen left out). */
-	const secondChoices = $derived(people.people.filter((p) => p.id !== people.find(form)?.id));
+	const secondChoices = $derived(people.people.filter((p) => !samePerson(form, p.form)));
 	function pickSecond(p: Person) {
 		formB = clone(p.form);
 		void castB();
@@ -702,7 +706,7 @@
 		{/if}
 		{#if error}<p class="err">{error}</p>{/if}
 		{#if result && addingSecond}
-			<BirthForm bind:value={formB} oncast={() => castB()} settingsMode="none" submitLabel={am.pair.show} second={{ settings: form.settings, oncancel: () => (addingSecond = false) }}>
+			<BirthForm bind:value={formB} oncast={() => castB()} settingsMode="none" submitLabel={am.pair.show} second={{ first: form, settings: form.settings, oncancel: () => (addingSecond = false) }}>
 				{#snippet above()}
 					{#if secondChoices.length}
 						<PeopleChips people={secondChoices} onpick={pickSecond} onedit={() => people.openSheet(true)} />
@@ -773,11 +777,14 @@
 					ids="map" place="top" imageSub={am.download.imageSub} textSub={am.download.textSub} textLabel={am.download.text}
 					onimage={downloadImage} ontext={downloadPlaces}
 					share={{ buildPictures, link: () => mapUrl(location.origin, fragment()), nativeTitle: am.share.nativeTitle, privacy: msg.share.privacy, mode: 'map' }}
-				/>
+				>
+					{#snippet save()}
+						{#if result && !result.second}<SavePerson chart={result.chart} {form} />{/if}
+					{/snippet}
+				</ActionMenus>
 				{#if result.second}
 					<button type="button" class="ghost one" onclick={backToOne}>{am.pair.back}</button>
 				{:else}
-					<SavePerson chart={result.chart} {form} />
 					<AddPairButton onclick={startSecond} />
 				{/if}
 				<BotLink place="map" />
@@ -827,7 +834,7 @@
 	.p-neptune { --c: var(--p-neptune); } .p-pluto { --c: var(--p-pluto); }
 
 	.themes { display: flex; gap: 0.5rem; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; flex: none; }
-	.themes button { flex: none; min-height: 2.5rem; padding: 0 1rem; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--dim); font: 500 0.875rem var(--sans); white-space: nowrap; }
+	.themes button { flex: none; min-height: 2.5rem; padding: 0 1rem; border: 1px solid var(--line); border-radius: var(--control-radius); background: transparent; color: var(--dim); font: 500 0.875rem var(--sans); white-space: nowrap; }
 	.themes button:hover { color: var(--ink); border-color: var(--metal); transform: none; }
 	.themes button.on { border-color: var(--metal); color: var(--ink); background: color-mix(in srgb, var(--metal) 14%, transparent); }
 
@@ -840,7 +847,7 @@
 	:global(:root[data-theme='dark']) .mapbox :global(.maplibregl-ctrl-icon), :global(:root[data-theme='dark']) .mapbox :global(.maplibregl-ctrl-attrib-button) { filter: invert(1) opacity(0.8); }
 	.mapbox :global(.maplibregl-ctrl-attrib) { background: color-mix(in srgb, var(--panel) 80%, transparent); color: var(--dim); }
 	.mapbox :global(.maplibregl-ctrl-attrib a) { color: var(--dim); }
-	.proj { position: absolute; top: 0.625rem; right: 0.625rem; z-index: 2; min-height: 2.25rem; padding: 0 0.875rem; border: 1px solid var(--line); border-radius: 999px; background: color-mix(in srgb, var(--panel) 88%, transparent); color: var(--ink); font: 500 0.8125rem var(--sans); }
+	.proj { position: absolute; top: 0.625rem; right: 0.625rem; z-index: 2; min-height: 2.25rem; padding: 0 0.875rem; border: 1px solid var(--line); border-radius: var(--control-radius); background: color-mix(in srgb, var(--panel) 88%, transparent); color: var(--ink); font: 500 0.8125rem var(--sans); }
 	.proj:hover { border-color: var(--metal); transform: none; }
 
 	.note { margin: 0.75rem 0 0; color: var(--dim); font-size: 0.75rem; }
@@ -908,7 +915,7 @@
 	.why .who { margin: 0.75rem 0 -0.125rem; font: 600 0.75rem var(--sans); color: var(--metal); }
 	.gl sup.who { margin-left: 0.25rem; font: 500 0.625rem var(--sans); color: var(--dim); }
 	.gl sup.who:first-child { margin-left: 0; }
-	.legend { position: absolute; top: 0.625rem; left: 0.625rem; z-index: 2; display: flex; flex-wrap: wrap; gap: 0.375rem 0.875rem; max-width: calc(100% - 7rem); margin: 0; padding: 0.375rem 0.75rem; border: 1px solid var(--line); border-radius: 999px; background: color-mix(in srgb, var(--panel) 88%, transparent); font: 500 0.75rem var(--sans); color: var(--ink); pointer-events: none; }
+	.legend { position: absolute; top: 0.625rem; left: 0.625rem; z-index: 2; display: flex; flex-wrap: wrap; gap: 0.375rem 0.875rem; max-width: calc(100% - 7rem); margin: 0; padding: 0.375rem 0.75rem; border: 1px solid var(--line); border-radius: var(--control-radius); background: color-mix(in srgb, var(--panel) 88%, transparent); font: 500 0.75rem var(--sans); color: var(--ink); pointer-events: none; }
 	.legend span { display: inline-flex; align-items: center; gap: 0.375rem; }
 	.legend i { width: 1.25rem; height: 0; border-top: 2px solid var(--metal); }
 	.legend .b i { height: 4px; border-top: 1px solid var(--metal); border-bottom: 1px solid var(--metal); }
@@ -917,7 +924,7 @@
 	.reflect { margin: 0.625rem 0; color: var(--faint); font-size: 0.71875rem; line-height: 1.5; flex: none; }
 	/* The chart pages' buttons: Download and Share, My people, a second person, the bot. */
 	.actions { flex: none; margin-top: 1rem; }
-	.actions :global(.save), .actions > :global(*) + :global(*) { margin-top: 0.75rem; }
+	.actions .one { margin-top: .75rem; border-radius: var(--control-radius); }
 	.ghost { width: 100%; padding: 0.75rem; background: transparent; border: 1px solid var(--line); color: var(--ink); font: 500 0.875rem var(--sans); }
 	.ghost:hover { border-color: var(--metal); }
 	.or { margin: 0.75rem 0 0.25rem; color: var(--dim); font-size: 0.75rem; text-align: center; }

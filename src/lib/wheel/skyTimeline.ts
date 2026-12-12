@@ -10,7 +10,7 @@ export const SKY_BUILD = {
 	glyphStartMs: 250,
 	glyphStaggerMs: 70,
 	glyphMs: 450,
-	/** How much further out a glyph starts, in wheel units. */
+	/** How far inside its orbit a glyph starts, in wheel units. */
 	glyphLift: 24,
 	laserDelayMs: 1250,
 	laserMs: 550,

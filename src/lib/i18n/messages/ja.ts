@@ -193,6 +193,16 @@ const ja: Messages = {
 		pairSub: 'ボットで詳しい相性リーディングを受け取れます'
 	},
 	/** The on-site reading: the button, the reading view and its messages. */
+	actions: {
+		reading: '鑑定',
+		year: '年運',
+		free: '無料鑑定を受ける',
+		privacy: 'Claudeによるチャートの利用方法',
+		compatibility: '相性を見る',
+		add: 'もう一人追加する',
+		telegram: 'Telegramで開く',
+		edit: '出生情報を編集'
+	},
 	reading: {
 		get: 'リーディングを受け取る',
 		open: 'リーディングを開く',
@@ -304,6 +314,7 @@ const ja: Messages = {
 		},
 		add: '相性：2人目を追加',
 		firstPerson: '1人目',
+		samePerson: '1人目と出生情報が同じです。別の人を選んでください。',
 		secondTitle: '2人目',
 		next: '次へ：2人目',
 		edit: '編集',

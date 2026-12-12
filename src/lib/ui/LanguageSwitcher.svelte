@@ -117,7 +117,7 @@
 
 <style>
 	.lang { position: relative; }
-	.trigger { display: inline-flex; align-items: center; gap: 0.375rem; background: transparent; border: 1px solid var(--line); border-radius: 62.4375rem; color: var(--ink); padding: 0.375rem 0.625rem 0.375rem 0.5rem; font: 500 0.75rem var(--sans); }
+	.trigger { display: inline-flex; align-items: center; gap: 0.375rem; background: transparent; border: 1px solid var(--line); border-radius: var(--control-radius); min-height: 2.25rem; color: var(--ink); padding: 0.375rem 0.625rem 0.375rem 0.5rem; font: 500 0.8125rem var(--sans); }
 	.trigger:hover, .trigger.on { border-color: var(--metal); transform: none; }
 	.trigger svg { width: 1rem; height: 1rem; color: var(--metal); flex: none; }
 	.code { letter-spacing: 0.04em; white-space: nowrap; }

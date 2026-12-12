@@ -29,7 +29,7 @@
 	.word b { font-style: normal; font-weight: 500; color: var(--metal); }
 	.right { display: flex; align-items: center; gap: 1rem; min-width: 0; }
 	.langs { display: flex; gap: 0.25rem; }
-	.langs a { display: inline-flex; align-items: center; justify-content: center; min-width: 2.25rem; padding: 0.375rem 0.5rem; border: 1px solid transparent; border-radius: 62.4375rem; color: var(--dim); text-decoration: none; font: 500 0.75rem var(--sans); letter-spacing: 0.04em; }
+	.langs a { display: inline-flex; align-items: center; justify-content: center; min-width: 2.25rem; padding: 0.375rem 0.5rem; border: 1px solid transparent; border-radius: var(--control-radius); color: var(--dim); text-decoration: none; font: 500 0.75rem var(--sans); letter-spacing: 0.04em; }
 	.langs a:hover { color: var(--metal); }
 	.langs a[aria-current] { color: var(--ink); border-color: var(--line); }
 	@media (max-width: 53.75em), (pointer: coarse) and (max-height: 32em) {
@@ -39,7 +39,7 @@
 	@media (pointer: coarse) {
 		.langs a { min-width: 2.75rem; min-height: 2.75rem; padding: 0 0.5rem; }
 	}
-	/* Narrow phones: the theme switch keeps only its icon, a round button (its label stays for screen readers), as in
+	/* Narrow phones: the theme switch keeps only its icon, a square button (its label stays for screen readers), as in
 	   the site's own header; its word ("Тёмная", "Світла") pushed the row past the screen's edge. */
 	@media (max-width: 26em) {
 		.right { gap: 0.375rem; }

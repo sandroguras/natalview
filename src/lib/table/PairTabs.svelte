@@ -129,7 +129,7 @@
 	/* One segmented control: the cross aspects, then the two people in their colours. */
 	.tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; padding-top: 1rem; border-top: 1px solid var(--line); }
 	.tabs:focus { outline: none; }
-	.tab { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-width: 0; min-height: 2.5rem; padding: 0 1rem; border: 1px solid var(--line); border-radius: 999px; background: transparent; font: 500 0.875rem var(--sans); color: var(--dim); }
+	.tab { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-width: 0; min-height: 2.5rem; padding: 0 1rem; border: 1px solid var(--line); border-radius: var(--control-radius); background: transparent; font: 500 0.875rem var(--sans); color: var(--dim); }
 	.tab:hover { border-color: var(--metal); color: var(--ink); transform: none; }
 	.tab:focus-visible { outline: 2px solid var(--metal); outline-offset: 2px; }
 	.tab.cross.on { background: color-mix(in srgb, var(--metal) 16%, transparent); }
@@ -147,7 +147,7 @@
 	.meta { margin: 0 0 0.75rem; font: 400 0.75rem var(--mono); color: var(--dim); }
 	/* Phones: the aspects tab on its own row, the two people side by side under it. */
 	@media (max-width: 40em) {
-		/* No rule above the tabs on phones: the pills are their own edge. */
+		/* No rule above the tabs on phones: the tabs are their own edge. */
 		.tabs { display: grid; grid-template-columns: 1fr 1fr; padding-top: 0; border-top: 0; }
 		.tab.cross { grid-column: 1 / -1; }
 		.panel { margin-top: 1.25rem; }

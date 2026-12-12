@@ -38,7 +38,7 @@
 	   page colour, so the sky never shows through its text. */
 	.tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; padding: 0; border: 0; }
 	.tabs:focus { outline: none; }
-	.tab { min-width: 0; min-height: 2.5rem; padding: 0 0.75rem; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); font: 500 0.875rem var(--sans); color: var(--dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+	.tab { min-width: 0; min-height: 2.5rem; padding: 0 0.75rem; border: 1px solid var(--line); border-radius: var(--control-radius); background: var(--bg); font: 500 0.875rem var(--sans); color: var(--dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 	.tab:hover:not(:disabled) { border-color: var(--metal); color: var(--ink); transform: none; }
 	.tab:focus-visible { outline: 2px solid var(--metal); outline-offset: 2px; }
 	.tab:disabled { opacity: 0.4; cursor: not-allowed; }

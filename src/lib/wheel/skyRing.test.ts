@@ -2,7 +2,7 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { initEphemeris } from '$lib/astro/ephemeris';
 import { noonJd } from '$lib/astro/__fixtures__/transitChart';
 import { skyAt } from '$lib/astro/transits';
-import { RING, ringLayout } from './skyRing';
+import { RING, ringLayout, skyFrame, PLAIN_VIEW, SKY_VIEW } from './skyRing';
 
 beforeAll(async () => {
 	await initEphemeris();
@@ -27,6 +27,23 @@ describe('ringLayout', () => {
 		for (const r of ring) {
 			expect(radius(r.tick[0])).toBeCloseTo(RING.tickIn, 6);
 			expect(radius(r.tick[1])).toBeCloseTo(RING.tickOut, 6);
+		}
+	});
+});
+
+describe('skyFrame', () => {
+	it('opens from the natal rim and ends at the exact transit radii', () => {
+		expect(skyFrame(0)).toMatchObject({ view: PLAIN_VIEW, inner: 493, outer: 493 });
+		expect(skyFrame(1)).toMatchObject({ view: SKY_VIEW, inner: RING.inner, outer: RING.outer, scale: 1 });
+	});
+
+	it('keeps the wheel centered and marks aligned with the band in both directions', () => {
+		for (const p of [0, .25, .5, .75, 1, .6, .2, 0]) {
+			const { view, inner, outer, scale } = skyFrame(p);
+			expect(view.x + view.size / 2).toBeCloseTo(500);
+			expect(scale * RING.glyph).toBeCloseTo((inner + outer) / 2);
+			expect(outer).toBeLessThan(view.size / 2);
+			expect(outer - inner).toBeCloseTo(60 * p);
 		}
 	});
 });

@@ -242,7 +242,7 @@
 <style>
 	/* Share menu: format, then the actions, then the links; 8px steps, more room between the groups. */
 	.format { display: flex; gap: 0.5rem; padding: 0.375rem 0.375rem 0.25rem; }
-	.seg { position: relative; flex: 1; display: flex; align-items: center; justify-content: center; min-height: 2.5rem; padding: 0 0.75rem; border: 1px solid var(--line); border-radius: 0.1875rem; font: 500 0.8125rem var(--sans); color: var(--dim); text-align: center; cursor: pointer; }
+	.seg { position: relative; flex: 1; display: flex; align-items: center; justify-content: center; min-height: 2.5rem; padding: 0 0.75rem; border: 1px solid var(--line); border-radius: var(--control-radius); font: 500 0.8125rem var(--sans); color: var(--dim); text-align: center; cursor: pointer; }
 	.seg input { position: absolute; opacity: 0; pointer-events: none; }
 	.seg.on { border-color: var(--metal); color: var(--ink); background: color-mix(in srgb, var(--metal) 12%, transparent); }
 	.seg:has(input:focus-visible) { outline: 2px solid var(--metal); outline-offset: 2px; }

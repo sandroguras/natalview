@@ -209,6 +209,16 @@ const en = {
 		pairSub: 'A full compatibility reading in our bot'
 	},
 	/** The on-site reading: the button, the reading view and its messages. */
+	actions: {
+		reading: 'Reading',
+		year: 'Year',
+		free: 'Get my free reading',
+		privacy: 'How Claude uses your chart',
+		compatibility: 'Check compatibility',
+		add: 'Add a second person',
+		telegram: 'Open in Telegram',
+		edit: 'Edit birth details'
+	},
 	reading: {
 		get: 'Get my reading',
 		open: 'Open my reading',
@@ -326,6 +336,7 @@ const en = {
 		},
 		add: 'Compatibility: add a second person',
 		firstPerson: 'First person',
+		samePerson: 'These birth details match the first person. Choose someone else.',
 		secondTitle: 'Second person',
 		next: 'Next: second person',
 		edit: 'Edit',

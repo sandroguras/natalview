@@ -17,7 +17,7 @@ export const PLAIN_VIEW: WheelView = { x: 0, size: 1000 };
  * switch under the wheel sits the same distance below it either way: (99 − 92) / 1198 ≈ 6 / 1000.
  */
 export const SKY_VIEW: WheelView = { x: -99, size: 1198 };
-const viewBox = (v: WheelView) => `${v.x} ${v.x} ${v.size} ${v.size}`;
+export const viewBox = (v: WheelView) => `${v.x} ${v.x} ${v.size} ${v.size}`;
 export const SKY_VIEWBOX = viewBox(SKY_VIEW);
 export const PLAIN_VIEWBOX = viewBox(PLAIN_VIEW);
 
@@ -38,6 +38,17 @@ export function ringLayout(points: SkyPoint[], asc: number): RingSpot[] {
 		glyph: polar(shown[i], RING.glyph, asc),
 		retro: p.retrograde ? polar(shown[i] - RING.retroShift, RING.retro, asc) : null
 	}));
+}
+
+/** Unfold the band from the natal rim. Keep the centre fixed at (500, 500)
+ * and use the same framing for the SVG and the sparks canvas. */
+export function skyFrame(amount: number) {
+	const rim = 493;
+	const x = SKY_VIEW.x * amount;
+	const view = amount === 0 ? PLAIN_VIEW : amount === 1 ? SKY_VIEW : { x, size: 1000 - 2 * x };
+	const inner = rim + (RING.inner - rim) * amount;
+	const outer = rim + (RING.outer - rim) * amount;
+	return { amount, view, inner, outer, scale: (inner + outer) / (2 * RING.glyph) };
 }
 
 /** A chosen day's sky around the wheel: its planets, the transit lit by a laser line, and how far its build has gone. */

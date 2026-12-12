@@ -211,6 +211,16 @@ const it: Messages = {
 		pairSub: 'Una lettura completa di compatibilità nel nostro bot'
 	},
 	/** The on-site reading: the button, the reading view and its messages. */
+	actions: {
+		reading: 'Lettura',
+		year: 'Anno',
+		free: 'Ottieni la lettura gratuita',
+		privacy: 'Come Claude usa il tuo tema',
+		compatibility: 'Verifica la compatibilità',
+		add: 'Aggiungi una seconda persona',
+		telegram: 'Apri in Telegram',
+		edit: 'Modifica i dati di nascita'
+	},
 	reading: {
 		get: 'Ottieni la tua lettura',
 		open: 'Apri la tua lettura',
@@ -324,6 +334,7 @@ const it: Messages = {
 		},
 		add: 'Compatibilità: aggiungi una seconda persona',
 		firstPerson: 'Prima persona',
+		samePerson: 'Questi dati di nascita coincidono con quelli della prima persona. Scegli un’altra persona.',
 		secondTitle: 'Seconda persona',
 		next: 'Avanti: seconda persona',
 		edit: 'Modifica',

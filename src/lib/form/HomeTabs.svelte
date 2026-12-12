@@ -115,9 +115,9 @@
 
 <style>
 	/* Give longer translations more of the available width. */
-	.tabs { display: flex; gap: 0.25rem; padding: 0.25rem; margin: 0 0 1.25rem; background: var(--bg2); border-radius: 0.875rem; }
+	.tabs { display: flex; gap: 0.25rem; padding: 0.25rem; margin: 0 0 1.25rem; background: var(--bg2); border-radius: var(--menu-radius, .875rem); }
 	.tabs:focus { outline: none; }
-	.tab { flex: 1 1 auto; min-width: 0; min-height: 2.75rem; padding: 0 0.5rem; border: 1px solid transparent; border-radius: 0.625rem; background: transparent; font: 500 0.875rem var(--sans); color: var(--dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+	.tab { flex: 1 1 auto; min-width: 0; min-height: 2.75rem; padding: 0 0.5rem; border: 1px solid transparent; border-radius: var(--control-radius, .625rem); background: transparent; font: 500 0.875rem var(--sans); color: var(--dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 	/* A link pill looks like the buttons beside it: text centred in the same 44px pill. */
 	a.tab { display: block; line-height: calc(2.75rem - 2px); text-align: center; text-decoration: none; transition: background 0.2s, color 0.2s, border-color 0.2s; }
 	.tab:hover { color: var(--ink); transform: none; }

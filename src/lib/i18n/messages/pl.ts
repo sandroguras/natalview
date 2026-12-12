@@ -204,6 +204,16 @@ const pl: Messages = {
 		pairSub: 'Pełny odczyt zgodności w naszym bocie'
 	},
 	/** The on-site reading: the button, the reading view and its messages. */
+	actions: {
+		reading: 'Odczyt',
+		year: 'Rok',
+		free: 'Odbierz bezpłatny odczyt',
+		privacy: 'Jak Claude korzysta z Twojego kosmogramu',
+		compatibility: 'Sprawdź zgodność',
+		add: 'Dodaj drugą osobę',
+		telegram: 'Otwórz w Telegramie',
+		edit: 'Edytuj dane urodzenia'
+	},
 	reading: {
 		get: 'Otrzymaj swój odczyt',
 		open: 'Otwórz swój odczyt',
@@ -317,6 +327,7 @@ const pl: Messages = {
 		},
 		add: 'Zgodność: dodaj drugą osobę',
 		firstPerson: 'Pierwsza osoba',
+		samePerson: 'Dane urodzenia są takie same jak u pierwszej osoby. Wybierz inną osobę.',
 		secondTitle: 'Druga osoba',
 		next: 'Dalej: druga osoba',
 		edit: 'Edytuj',

@@ -45,6 +45,15 @@ export function writePeople(people: Person[], storage: Storage): boolean {
 
 const round = (n: number) => Math.round(n * 1e4) / 1e4;
 
+/** Match uses the first chart's settings for both people. Changing settings cannot create a partner. */
+export function samePerson(a: BirthFormValue, b: BirthFormValue): boolean {
+	return !!a.date && a.date === b.date && (a.time ?? null) === (b.time ?? null) &&
+		!!a.place && !!b.place && (
+			(a.place.id != null && a.place.id === b.place.id) ||
+			(round(a.place.lat) === round(b.place.lat) && round(a.place.lon) === round(b.place.lon))
+		);
+}
+
 /** The same birth: date, time, place and settings (a chart saved once is not offered for saving again). */
 export function sameBirth(a: BirthFormValue, b: BirthFormValue): boolean {
 	return (

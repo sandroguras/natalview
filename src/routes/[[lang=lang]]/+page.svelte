@@ -26,7 +26,8 @@
 	import { SkyState } from '$lib/transits/skyState.svelte';
 	import { setSkyState } from '$lib/transits/context';
 	import { skyBuildTotal } from '$lib/wheel/skyTimeline';
-	import { PLAIN_VIEW, SKY_VIEW } from '$lib/wheel/skyRing';
+	import { skyFrame, type WheelSky } from '$lib/wheel/skyRing';
+	import { Tween } from 'svelte/motion';
 	import { skyPayload } from '$lib/transits/skyPayload';
 	import { dayMonthYear, jdToDate } from '$lib/transits/text';
 	import ChartTable from '$lib/table/ChartTable.svelte';
@@ -62,8 +63,8 @@
 	import PairPanel from '$lib/result/PairPanel.svelte';
 	import PairTabs from '$lib/table/PairTabs.svelte';
 	import PairSwitch from '$lib/wheel/PairSwitch.svelte';
+	import { samePerson, type Person } from '$lib/people/people';
 	import { people } from '$lib/people/store.svelte';
-	import type { Person } from '$lib/people/people';
 	import PeopleChips from '$lib/people/PeopleChips.svelte';
 	import PeopleSheet from '$lib/people/PeopleSheet.svelte';
 
@@ -108,7 +109,7 @@
 	const blankForm = (settings = DEFAULT_SETTINGS): BirthFormValue => ({ date: '', time: '12:00', place: null, settings: { ...settings } });
 	let view = $state<View>('single');
 	let formB = $state<BirthFormValue>(blankForm());
-	/** The second person and the aspects between the two charts; only in memory, gone when the pair is left. */
+	/** The second person and the aspects between the two charts; kept in memory across result tab switches. */
 	let pair = $state.raw<{ chart: Chart; meta: ExportMeta; share: ShareState; cross: CrossAspect[]; shared: boolean } | null>(null);
 	/** Whose chart the wheel and the chart data table show in pair view. */
 	let show = $state<'a' | 'b'>('a');
@@ -179,35 +180,54 @@
 	$effect(() => {
 		if (!skyHere && sky?.on) sky.turnOff();
 	});
-	/** Milliseconds since the sky was turned on, for the ring's build; Infinity once built (or with reduced motion). */
+	// Keep the last computed sky visible until its band has folded back into the rim.
+	const expansion = new Tween(0, { easing: cubicInOut });
+	let closing = $state.raw<WheelSky | null>(null);
 	let skyT = $state(Infinity);
 	let skyRaf = 0;
-	async function playSkyBuild() {
+	let run = 0;
+	const wheelSky = $derived(skyHere && sky?.on ? { points: sky.sky, selected: sky.selected, t: skyT } : skyHere ? closing : null);
+	const frame = $derived(skyFrame(wheelSky ? expansion.current : 0));
+	function closeSky() {
+		if (!sky?.on) return;
+		const id = ++run;
 		cancelAnimationFrame(skyRaf);
+		closing = wheelSky;
+		sky.turnOff();
+		void expansion.set(0, { duration: reduced ? 0 : 480 }).then(() => {
+			if (run === id) closing = null;
+		});
+	}
+	async function playSkyBuild() {
 		const s = sky;
 		const c = chart;
 		if (!s || !c) return;
-		if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-			skyT = Infinity;
-			return s.loadSpans();
-		}
-		// The ring stays hidden while the year's transits are worked out (a moment that holds the main thread), then
-		// builds without a hitch, ending on the laser to the strongest transit.
-		skyT = 0;
+		const id = ++run;
+		cancelAnimationFrame(skyRaf);
+		const start = closing?.t ?? 0;
+		closing = null;
+		skyT = reduced ? Infinity : start;
 		await s.loadSpans();
-		if (sky !== s || !s.on) return;
+		if (id !== run || sky !== s || !s.on) return;
+		void expansion.set(1, { duration: reduced ? 0 : 620 });
+		if (skyT === Infinity) return;
 		const asc = c.points.find((p) => p.id === 'asc')?.lon ?? 0;
 		const total = skyBuildTotal(s.sky.map((p) => (((p.lon - asc) % 360) + 360) % 360 / 360));
-		const t0 = performance.now();
-		skyT = 0;
-		const frame = (now: number) => {
+		const t0 = performance.now() - start;
+		const step = (now: number) => {
 			skyT = now - t0 >= total ? Infinity : now - t0;
-			if (skyT !== Infinity) skyRaf = requestAnimationFrame(frame);
+			if (skyT !== Infinity) skyRaf = requestAnimationFrame(step);
 		};
-		skyRaf = requestAnimationFrame(frame);
+		skyRaf = requestAnimationFrame(step);
 	}
+	$effect(() => {
+		if (skyHere) return;
+		run++;
+		cancelAnimationFrame(skyRaf);
+		closing = null;
+		void expansion.set(0, { duration: 0 });
+	});
 	onMount(() => () => cancelAnimationFrame(skyRaf));
-	const wheelSky = $derived(skyHere && sky?.on ? { points: sky.sky, selected: sky.selected, t: skyT } : null);
 	/** The pair view always shows finished wheels: switching redraws at once. */
 	const wheelT = $derived(paired ? Infinity : t);
 	const sunOf = (c: Chart) => c.points.find((p) => p.id === 'sun')!.sign;
@@ -346,7 +366,8 @@
 		castB({ instant: true });
 		// B's birth time can fall into a DST gap or overlap; then only A shows, with the note.
 		if (view !== 'pair') {
-			linkNote = msg.pair.linkPartial;
+			linkNote = samePerson(form, formB) ? msg.pair.samePerson : msg.pair.linkPartial;
+			setAddress();
 			track('open_shared');
 			return;
 		}
@@ -483,11 +504,21 @@
 	/** The same birth on the map (only the birth travels: the lines don't depend on the settings). */
 	const mapHref = $derived(share ? `${pagePath(i18n.locale, 'astrocartography')}#${mapFragment(share)}` : '');
 
-	/** The switch over a chart: Natal back to the one chart, Match to the second person's form. */
+	// Switching tabs hides Match. Explicitly leaving it or changing the first chart clears it.
+	let pausedMatch: 'pair' | 'second' | null = null;
 	function pickResultTab(tab: HomeTab) {
 		track('tab_switch', tabSwitchProps(tab, 'click'));
-		if (tab === 'pair') startPair('top');
-		else backToOne(view === 'second' ? 'cancel' : 'back');
+		if (tab === 'pair' && !pausedMatch) return startPair('top');
+		if (tab === 'single' && view !== 'single') {
+			pausedMatch = view;
+			view = 'single';
+		} else if (tab === 'pair' && pausedMatch) {
+			view = pausedMatch;
+			pausedMatch = null;
+		}
+		engineError = '';
+		pins = null;
+		setAddress();
 	}
 	/** Vedic or Map over a chart: the visitor's own chart is marked as theirs on the way; someone else's stays shared. */
 	function leaveResult(key: Pill) {
@@ -502,7 +533,6 @@
 
 	// My people: saved charts, in this browser only.
 	const clone = (f: BirthFormValue): BirthFormValue => JSON.parse(JSON.stringify(f));
-	const hasPeople = $derived(people.list.length > 0);
 	// The saved person whose chart is on screen, if any: the reading button says their name.
 	$effect(() => {
 		people.current = showResult && chart && view === 'single' ? people.find(form) : null;
@@ -525,8 +555,6 @@
 	}
 	/** Match: a tapped person fills the first place, then the second, and the pair opens. */
 	function pickForPair(p: Person) {
-		// The person already in the first place can't be their own second person.
-		if (pairTones[p.id] === 'a') return;
 		if (pairStep === 1) {
 			form = clone(p.form);
 			toStep2();
@@ -536,15 +564,12 @@
 		}
 	}
 	/** The second person's form over a chart: everyone saved except the person on screen. */
-	const secondChoices = $derived(people.people.filter((p) => p.id !== people.find(form)?.id));
+	const secondChoices = $derived(people.people.filter((p) => !samePerson(form, p.form)));
+	const matchChoices = $derived(pairStep === 2 ? secondChoices : people.people);
 	function pickSecond(p: Person) {
 		formB = clone(p.form);
 		castB();
 	}
-		const pairTones = $derived.by((): Record<string, 'a' | 'b'> => {
-		const a = pairStep === 2 ? people.find(form) : null;
-		return a ? { [a.id]: 'a' } : {};
-	});
 
 	// Arriving on Match (/compatibility/, an old #compatibility link): "me" fills the empty first place, as when the
 	// tab is picked. Once, when My people has loaded, so clearing the form later leaves it empty.
@@ -593,6 +618,7 @@
 			engineError = msg.errors.engine;
 			return;
 		}
+		if (samePerson(form, tabB)) return;
 		const kind = precheckPair(form, tabB);
 		if (kind === 'incomplete') {
 			// The second form's button is off until it is complete, so this is the first person: back to their form.
@@ -685,6 +711,7 @@
 	/** "Compatibility: add a second person" (top or bottom copy), or "Change second person" with the form filled in. */
 	function startPair(place: 'top' | 'bottom') {
 		if (!chart) return;
+		if (pausedMatch) leavePair('back');
 		changing = view === 'pair' ? $state.snapshot(formB) : null;
 		if (view !== 'pair') formB = blankForm(chart.input.settings);
 		// The partial-link note was about the link; now the visitor is adding someone themselves.
@@ -709,7 +736,7 @@
 
 	/** "Show compatibility": the second chart with the first one's settings, and the aspects between them. */
 	function castB(opts: { instant?: boolean } = {}) {
-		if (!chart) return;
+		if (!chart || samePerson(form, formB)) return;
 		const settings = chart.input.settings;
 		const r = castForm(formB, settings);
 		if (r.kind === 'incomplete') return;
@@ -736,7 +763,7 @@
 	function leavePair(event: ViewEvent) {
 		changing = null;
 		engineError = '';
-		if (view === 'single' && !pair) return;
+		pausedMatch = null;
 		view = nextView(view, event);
 		pair = null;
 		show = 'a';
@@ -801,13 +828,13 @@
 			     A single chart keeps one layer (key 'a'), so casting is unchanged. -->
 			{#key paired ? show : 'a'}
 				<div class="wheel-layer" in:fade={swap} out:fade={swap}>
-					<Wheel {design} chart={shown} t={wheelT} onskip={finish} sky={wheelSky} />
+					<Wheel {design} chart={shown} t={wheelT} onskip={finish} sky={wheelSky} {frame} />
 				</div>
 			{/key}
-			<WheelSparks quiet={!!chart && t !== Infinity} view={wheelSky ? SKY_VIEW : PLAIN_VIEW} />
+			<WheelSparks quiet={!!chart && t !== Infinity} view={frame.view} />
 		</div>
 		{#if shown}<CastStrip chart={shown} t={wheelT} />{/if}
-		{#if skyHere && sky}<SkyBar {sky} onturnon={playSkyBuild} />{/if}
+		{#if skyHere && sky}<SkyBar {sky} onturnon={playSkyBuild} onturnoff={closeSky} />{/if}
 	</div>
 	<div class="panel chart-panel" bind:this={panelEl} style:align-self={pins && 'start'} style:margin-top={pins && `${pins.panel}px`}>
 		{#if engineError}<p class="err">{engineError}</p>{/if}
@@ -816,7 +843,7 @@
 			<!-- The switch stays over a chart: the same birth as a Vedic chart, or a second person for Match. -->
 			<HomeTabs tab={view === 'single' ? 'single' : 'pair'} onpick={pickResultTab} hrefs={{ vedic: vedicHref, map: mapHref }} onleave={leaveResult} />
 			{#if view === 'second'}
-				<BirthForm bind:value={formB} oncast={() => castB()} second={{ settings: chart.input.settings, oncancel: cancelSecond }}>
+				<BirthForm bind:value={formB} oncast={() => castB()} second={{ first: form, settings: chart.input.settings, oncancel: cancelSecond }}>
 					{#snippet above()}
 						<!-- Saved people, one tap to the pair (the person on screen left out). -->
 						{#if secondChoices.length}
@@ -843,8 +870,8 @@
 			{:else}
 				<h1>{msg.hero.pairTitleBefore}<br /><i>{msg.hero.pairTitleAccent}</i></h1>
 				<p class="lede">{msg.hero.pairLede}</p>
-				{#if hasPeople}
-					<PeopleChips people={people.people} onpick={pickForPair} onedit={() => people.openSheet(true)} tones={pairTones} />
+				{#if matchChoices.length}
+					<PeopleChips people={matchChoices} onpick={pickForPair} onedit={() => people.openSheet(true)} />
 					<p class="or">{msg.people.orSomeoneNew}</p>
 				{/if}
 			{/if}
@@ -858,7 +885,7 @@
 				/>
 			{:else}
 				<PersonLine chip={{ label: chips.a, tone: 'a', sign: signA }} {form} onedit={() => (pairStep = 1)} />
-				<BirthForm bind:value={tabB} oncast={castPairFromTab} second={{ settings: form.settings }} chip={{ label: chips.b, tone: 'b', sign: signB }} />
+				<BirthForm bind:value={tabB} oncast={castPairFromTab} second={{ first: form, settings: form.settings }} chip={{ label: chips.b, tone: 'b', sign: signB }} />
 			{/if}
 		{/if}
 	</div>
@@ -927,13 +954,8 @@
 	}
 	.stage :global(svg) { position: relative; max-width: var(--wheel-size); }
 	.wheel-box { position: relative; display: grid; width: 100%; max-width: var(--wheel-size); }
-	/* With the day's sky on, the panel grows: the wheel stays at the top instead of re-centring downwards, and gives up
-	   enough height that the switch, the date and the slider under it stay on screen. */
-	.stage.sky-on { margin-top: 0; position: sticky; top: 1rem; }
-	.stage.sky-on :global(svg), .stage.sky-on .wheel-box { max-width: min(calc(100svh - 21rem), 56.25rem); }
-	/* Both wheels keep 0.6% of their size free under the rim; the sky wheel is drawn smaller here, so the switch moves
-	   down by the difference and sits as far below the wheel as it does under the plain one. */
-	.stage.sky-on :global(.bar) { margin-top: calc(0.75rem + 0.006 * (min(80svh, 56.25rem) - min(calc(100svh - 21rem), 56.25rem))); }
+	/* Keep the same footprint in both modes. Let the slider scroll into reach on shorter screens. */
+	.stage.sky-on { position: sticky; top: min(1rem, 100svh - var(--wheel-size) - 17rem); }
 	/* Both wheels share one cell while they cross-fade, so the page does not jump. */
 	.wheel-layer { grid-area: 1 / 1; min-width: 0; }
 	.err { color: var(--hard); font-size: 0.8125rem; }
@@ -975,8 +997,6 @@
 	@media (max-width: 53.75em), (pointer: coarse) and (max-height: 32em) {
 		.stage { margin-top: 0; }
 		.stage.sky-on { position: relative; top: auto; }
-		.stage.sky-on :global(svg), .stage.sky-on .wheel-box { max-width: min(80svh, 56.25rem); }
-		.stage.sky-on :global(.bar) { margin-top: 1rem; }
 		/* minmax(0, …): a long row inside (the saved people's chips) scrolls in its place instead of widening the page. */
 		.hero { grid-template-columns: minmax(0, 1fr); padding: 0.375rem 1rem 0.875rem; gap: 0.75rem; min-height: 0; flex: none; }
 		.panel { padding: 1.375rem 1.125rem 1.25rem; }

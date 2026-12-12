@@ -193,6 +193,16 @@ const zh: Messages = {
 		pairSub: '在我们的机器人里获取完整的合盘解读'
 	},
 	/** The on-site reading: the button, the reading view and its messages. */
+	actions: {
+		reading: '解读',
+		year: '年运',
+		free: '获取免费解读',
+		privacy: 'Claude 如何使用你的星盘',
+		compatibility: '查看契合度',
+		add: '添加第二个人',
+		telegram: '在 Telegram 中打开',
+		edit: '编辑出生信息'
+	},
 	reading: {
 		get: '获取我的解读',
 		open: '打开我的解读',
@@ -304,6 +314,7 @@ const zh: Messages = {
 		},
 		add: '合盘：添加第二个人',
 		firstPerson: '第一个人',
+		samePerson: '出生信息与第一人相同。请选择其他人。',
 		secondTitle: '第二个人',
 		next: '下一步：第二个人',
 		edit: '修改',

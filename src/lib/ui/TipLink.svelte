@@ -20,7 +20,7 @@
 	.tip { display: inline-flex; align-items: center; gap: 0.4375rem; color: var(--dim); text-decoration: none; }
 	.tip:hover { color: var(--metal); }
 	svg { width: 1rem; height: 1rem; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-	.button { justify-content: center; width: 100%; min-height: 2.75rem; padding: 0.625rem 0.75rem; border: 1px solid var(--line); border-radius: 0.1875rem; font-weight: 600; color: var(--ink); }
+	.button { justify-content: center; width: 100%; min-height: 2.75rem; padding: 0.625rem 0.75rem; border: 1px solid var(--line); border-radius: var(--control-radius); font-weight: 600; color: var(--ink); }
 	.button:hover { border-color: var(--metal); color: var(--ink); }
 	.button svg { width: 1.125rem; height: 1.125rem; color: var(--metal); }
 	.tip:focus-visible { outline: 2px solid var(--metal); outline-offset: 2px; }

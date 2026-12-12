@@ -29,7 +29,7 @@
 </button>
 
 <style>
-	.row { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.125rem 0.75rem; align-items: center; padding: 0.625rem 0.25rem; background: none; border: 0; border-radius: 0.25rem; color: var(--ink); text-align: left; }
+	.row { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.125rem 0.75rem; align-items: center; padding: 0.625rem 0.25rem; background: none; border: 0; border-radius: var(--control-radius); color: var(--ink); text-align: left; }
 	.row:hover { background: color-mix(in srgb, var(--metal) 8%, transparent); transform: none; }
 	.name { font: 500 0.9375rem var(--sans); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 	.me { margin-left: 0.375rem; font: 500 0.6875rem var(--sans); color: var(--metal); }
