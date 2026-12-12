@@ -43,6 +43,8 @@
 		return () => cancelAnimationFrame(raf);
 	});
 
+	// Match mounts a new wheel with its chart already set, so the pre-effect reads asc immediately.
+	const asc = $derived(chart?.points.find((p) => p.id === 'asc')?.lon ?? 0);
 	let hadChart = false;
 	$effect.pre(() => {
 		if (chart && !hadChart) {
@@ -55,7 +57,6 @@
 		hadChart = !!chart;
 	});
 
-	const asc = $derived(chart?.points.find((p) => p.id === 'asc')?.lon ?? 0);
 	const P = (lon: number, r: number) => polar(lon, r, asc);
 
 	const signs = $derived(
