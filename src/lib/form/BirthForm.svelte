@@ -10,6 +10,7 @@
 	import PlaceSearch from './PlaceSearch.svelte';
 	import type { BirthFormValue } from './types';
 	import PersonChip, { type Chip } from './PersonChip.svelte';
+	import { dropPickedHour, hourPicked, pickHour } from './repeatedHour';
 	import { clockOpensPicker } from './timePicker';
 
 	let {
@@ -109,13 +110,11 @@
 		}
 	});
 
-	/** The offset is one of a repeated hour's two: picked below, or in the link that brought this birth here. */
-	const hourPicked = $derived(resolved?.status === 'ok' && resolved.repeated);
-	const offsetTyped = $derived(value.offsetOverrideMinutes !== undefined && !hourPicked);
-	/** Before another time or place: the picked hour was an answer for this one. An offset typed by hand stays. */
-	function dropPickedHour() {
-		if (hourPicked) value.offsetOverrideMinutes = undefined;
-		value.overlap = undefined;
+	const offsetTyped = $derived(value.offsetOverrideMinutes !== undefined && !hourPicked(value, resolved));
+	function pick(hour: 'earlier' | 'later', offsetMinutes: number) {
+		pickHour(value, hour, offsetMinutes);
+		// An offset editor left open over another time would come back with that one's offset.
+		editingOffset = false;
 	}
 
 	/** Zodiac, houses and node of the first chart, named as the settings fields name them. */
@@ -137,6 +136,7 @@
 			offsetError = msg.form.offsetFormatError;
 			return;
 		}
+		value.overlap = undefined;
 		value.offsetOverrideMinutes = (m[1] === '-' ? -1 : 1) * (Number(m[2]) * 60 + Number(m[3] ?? 0));
 		offsetError = '';
 		editingOffset = false;
@@ -176,7 +176,7 @@
 					disabled={value.time === null}
 					value={value.time ?? remembered}
 					oninput={(e) => {
-						dropPickedHour();
+						dropPickedHour(value, resolved);
 						value.time = e.currentTarget.value;
 					}}
 					onpointerdown={(e) => (lastPointer = e.pointerType)}
@@ -195,7 +195,7 @@
 			type="checkbox"
 			checked={value.time === null}
 			onchange={(e) => {
-				dropPickedHour();
+				dropPickedHour(value, resolved);
 				if (e.currentTarget.checked) {
 					remembered = value.time ?? remembered;
 					value.time = null;
@@ -210,7 +210,7 @@
 		bind:place={
 			() => value.place,
 			(place) => {
-				dropPickedHour();
+				dropPickedHour(value, resolved);
 				value.place = place;
 			}
 		}
@@ -280,18 +280,10 @@
 	{:else if resolved?.status === 'overlap'}
 		<p class="note">{msg.form.overlap(value.place?.tz ?? '')}</p>
 		<div class="choices">
-			<button
-				type="button"
-				class="ghost"
-				onclick={() => (value.offsetOverrideMinutes = resolved.earlierOffsetMinutes)}
-			>
+			<button type="button" class="ghost" onclick={() => pick('earlier', resolved.earlierOffsetMinutes)}>
 				{msg.form.overlapFirst(formatOffset(resolved.earlierOffsetMinutes))}
 			</button>
-			<button
-				type="button"
-				class="ghost"
-				onclick={() => (value.offsetOverrideMinutes = resolved.laterOffsetMinutes)}
-			>
+			<button type="button" class="ghost" onclick={() => pick('later', resolved.laterOffsetMinutes)}>
 				{msg.form.overlapSecond(formatOffset(resolved.laterOffsetMinutes))}
 			</button>
 		</div>

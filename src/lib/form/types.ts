@@ -14,8 +14,11 @@ export interface BirthFormValue {
 	time: string | null;
 	place: Place | null;
 	settings: ChartSettings;
-	/** Typed by hand, or that hour's offset when "First" or "Second" was picked for a time that came twice. */
+	/** Typed by hand, or the picked hour's (see `overlap`). */
 	offsetOverrideMinutes?: number;
-	/** That answer in people saved before it was kept as an offset; the form no longer sets it. */
+	/**
+	 * "First" or "Second", picked for a time that came twice. Its offset is kept with it, except in people saved before
+	 * that was so (src/lib/form/repeatedHour.ts).
+	 */
 	overlap?: 'earlier' | 'later';
 }

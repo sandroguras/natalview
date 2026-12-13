@@ -9,6 +9,7 @@ import { castVedic } from '$lib/vedic/castVedic';
 import { readVedicHash, vedicFragment } from '$lib/vedic/vedicLink';
 import { castForm } from './castForm';
 import { markBuilt, wasBuilt } from './draft';
+import { dropPickedHour, hourPicked, offsetFromLink, pickHour } from './repeatedHour';
 import type { BirthFormValue, Place } from './types';
 
 // Made-up births, as everywhere in the tests.
@@ -32,15 +33,17 @@ const resolve = (f: BirthFormValue) =>
 		offsetOverrideMinutes: f.offsetOverrideMinutes,
 		overlap: f.overlap
 	});
-/** "First" or "Second" pressed in the form: the answer is kept as that hour's offset. */
+/** "First" or "Second" pressed in the form. */
 const pick = (form: BirthFormValue, hour: 'earlier' | 'later'): BirthFormValue => {
 	const r = resolve(form);
 	if (r.status !== 'overlap') throw new Error(`expected overlap, got ${r.status}`);
-	return { ...form, offsetOverrideMinutes: hour === 'earlier' ? r.earlierOffsetMinutes : r.laterOffsetMinutes };
+	const picked = { ...form };
+	pickHour(picked, hour, hour === 'earlier' ? r.earlierOffsetMinutes : r.laterOffsetMinutes);
+	return picked;
 };
 const first = pick(night, 'earlier');
 const second = pick(night, 'later');
-/** The same answers in people saved before they were kept as offsets. */
+/** The same answers in people saved before the hour's offset was kept with them. */
 const savedFirst: BirthFormValue = { ...night, overlap: 'earlier' };
 const savedSecond: BirthFormValue = { ...night, overlap: 'later' };
 
@@ -61,13 +64,7 @@ const cast = (form: BirthFormValue) => {
 /** The form a page fills in from a link, with the place it looked up. */
 const opened = (link: ShortLink | null | undefined, place: Place): BirthFormValue => {
 	if (!link) throw new Error('not a link');
-	return {
-		date: link.date,
-		time: link.time,
-		place,
-		settings: link.settings,
-		offsetOverrideMinutes: link.offsetMinutes
-	};
+	return { date: link.date, time: link.time, place, settings: link.settings, ...offsetFromLink(link, place) };
 };
 const jd = (form: BirthFormValue) => cast(form).chart.input.jdUT;
 
@@ -111,30 +108,65 @@ describe.each(HOURS)('a birth in the hour that repeats ($name)', ({ form, jdUT, 
 });
 
 describe('a picked hour is not an offset typed by hand', () => {
-	const repeated = (f: BirthFormValue) => {
-		const r = resolve(f);
-		if (r.status !== 'ok') throw new Error(r.status);
-		return { repeated: r.repeated, dst: r.dst, offsetMinutes: r.offsetMinutes };
+	const link = (f: BirthFormValue) => opened(parseShort(shareFragment(cast(f).share)), wroclaw);
+	const picked = (f: BirthFormValue) => hourPicked(f, resolve(f));
+	/** Another time or place entered in the form. */
+	const change = (f: BirthFormValue, to: Partial<BirthFormValue>) => {
+		const next = { ...f };
+		dropPickedHour(next, resolve(next));
+		return Object.assign(next, to);
 	};
 
-	it('is known by its offset, also in a form filled in from a link', () => {
-		expect(repeated(first)).toEqual({ repeated: true, dst: true, offsetMinutes: 120 });
-		expect(repeated(second)).toEqual({ repeated: true, dst: false, offsetMinutes: 60 });
-		expect(repeated(savedSecond)).toEqual(repeated(second));
-		const link = parseShort(shareFragment(cast(second).share));
-		expect(repeated(opened(link, wroclaw))).toEqual(repeated(second));
+	it('is known as picked, also in a form filled in from a link or saved before', () => {
+		for (const f of [first, second, savedFirst, savedSecond]) {
+			expect(picked(f)).toBe(true);
+			expect(picked(link(f))).toBe(true);
+		}
 	});
 
-	it('any other offset, or any other time, is a typed one', () => {
-		expect(repeated({ ...night, offsetOverrideMinutes: 180 }).repeated).toBe(false);
-		expect(repeated({ ...night, time: '04:30', offsetOverrideMinutes: 60 }).repeated).toBe(false);
-		expect(repeated({ ...ordinary, offsetOverrideMinutes: 0 }).repeated).toBe(false);
-		expect(repeated(ordinary).repeated).toBe(false);
+	it('shows summer time for the first hour only', () => {
+		expect(resolve(first)).toMatchObject({ dst: true, offsetMinutes: 120 });
+		expect(resolve(second)).toMatchObject({ dst: false, offsetMinutes: 60 });
+	});
+
+	it('is dropped with another time or place, and asked for again', () => {
+		for (const f of [first, second, link(first), link(second), savedFirst]) {
+			expect(resolve(change(f, { time: '04:30' }))).toMatchObject({ status: 'ok', offsetMinutes: 60 });
+			expect(resolve(change(f, { time: null }))).toMatchObject({ status: 'ok', offsetMinutes: 60 });
+			expect(resolve(change(f, { place: lisbon }))).toMatchObject({ status: 'ok', offsetMinutes: 0 });
+			expect(resolve(change(change(f, { time: '04:30' }), { time: '02:30' })).status).toBe('overlap');
+		}
+	});
+
+	it('an offset typed by hand stays, also when the time passes through the repeated hour as it is typed', () => {
+		// 12:30 to 22:30: the first "2" makes it 02:30, where the typed offset is also the first hour's.
+		const typed: BirthFormValue = { ...night, time: '12:30', offsetOverrideMinutes: 120 };
+		const passing = change(typed, { time: '02:30' });
+		expect(picked(passing)).toBe(false);
+		const done = change(passing, { time: '22:30' });
+		expect(done.offsetOverrideMinutes).toBe(120);
+		expect(picked(done)).toBe(false);
+	});
+
+	it('a link with any other offset, or for any other time, has one typed by hand', () => {
+		const at = (time: string, offsetMinutes?: number) =>
+			offsetFromLink({ date: night.date, time, offsetMinutes }, wroclaw);
+		expect(at('02:30', 180)).toEqual({ offsetOverrideMinutes: 180 });
+		expect(at('04:30', 60)).toEqual({ offsetOverrideMinutes: 60 });
+		expect(at('02:30')).toEqual({});
+		expect(at('04:30')).toEqual({});
 	});
 
 	it('a typed offset still works where the zone can’t be read', () => {
-		const nowhere = { ...night, place: { ...wroclaw, tz: 'Nowhere/Atlantis' }, offsetOverrideMinutes: 60 };
-		expect(repeated(nowhere)).toEqual({ repeated: false, dst: false, offsetMinutes: 60 });
+		const nowhere = { ...wroclaw, tz: 'Nowhere/Atlantis' };
+		expect(offsetFromLink({ date: night.date, time: night.time, offsetMinutes: 60 }, nowhere)).toEqual({
+			offsetOverrideMinutes: 60
+		});
+		expect(resolve({ ...night, place: nowhere, offsetOverrideMinutes: 60 })).toMatchObject({
+			status: 'ok',
+			repeated: false,
+			offsetMinutes: 60
+		});
 	});
 });
 
@@ -179,14 +211,22 @@ describe('My people and the charts already built', () => {
 	it('a saved person is found again after a link, however the hour was saved', () => {
 		expect(sameBirth(second, fromLink(second))).toBe(true);
 		expect(sameBirth(savedSecond, fromLink(savedSecond))).toBe(true);
+		expect(sameBirth(savedFirst, fromLink(savedFirst))).toBe(true);
+		// The way around the bug: the hour's offset typed by hand.
+		expect(sameBirth({ ...night, offsetOverrideMinutes: 60 }, fromLink(second))).toBe(true);
 	});
 
 	it('the two hours are two people', () => {
 		expect(sameBirth(first, second)).toBe(false);
+		expect(sameBirth(savedFirst, second)).toBe(false);
+		expect(sameBirth(savedSecond, fromLink(first))).toBe(false);
 		const { people } = addPerson([], { name: 'Anna', me: false, form: first, signs });
 		const both = addPerson(people, { name: 'Ben', me: false, form: second, signs }).people;
 		expect(both.map((p) => p.name)).toEqual(['Anna', 'Ben']);
 	});
+
+	it('an answer left over from another place does not make another birth', () =>
+		expect(sameBirth({ ...ordinary, overlap: 'later' }, ordinary)).toBe(true));
 
 	it('a chart built here counts as built after a link, and the other hour does not', () => {
 		const m = new Map<string, string>();
