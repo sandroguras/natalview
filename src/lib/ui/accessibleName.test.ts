@@ -12,6 +12,16 @@ describe('accessibleName', () => {
 	it('puts the word on the button first when the full name is another word', () => {
 		expect(accessibleName('Match', 'Compatibility')).toBe('Match: Compatibility');
 	});
+	it('counts only whole words: a part of a longer one is not what a person says', () => {
+		expect(accessibleName('Horoskop', 'Geburtshoroskop')).toBe('Horoskop: Geburtshoroskop');
+		expect(accessibleName('Hell', 'Zwischen hellem und dunklem Modus')).toBe(
+			'Hell: Zwischen hellem und dunklem Modus'
+		);
+	});
+	it('does not count a word in brackets, which voice control and the WCAG rule may leave out', () => {
+		expect(accessibleName('Джйотиш', 'Ведическая карта (Джйотиш)')).toBe('Джйотиш: Ведическая карта (Джйотиш)');
+		expect(accessibleName('印度占星', '吠陀星盘（印度占星）')).toBe('印度占星: 吠陀星盘（印度占星）');
+	});
 	// "Click Match" in voice control finds a button by its name, so the name has to hold what is written on it.
 	it.each(LOCALES)('holds the visible word for every tool, the language and the theme (%s)', async (locale) => {
 		const m = await loadMessages(locale);
