@@ -31,6 +31,12 @@ beforeAll(async () => {
 });
 
 describe('renderWheel', () => {
+	it('fades the dial’s 360 marks by stroke, not as 360 layers of their own', () => {
+		// `opacity` on each mark made the turning wheel keep the graphics chip fully busy (Lighthouse, 2026-12-13).
+		const marks = renderWheel(chart).match(/<line\b[^>]*stroke-width="(?:0\.6|1\.1)"[^>]*>/g) ?? [];
+		expect(marks).toHaveLength(360);
+		expect(marks.filter((m) => /\sopacity=/.test(m))).toEqual([]);
+	});
 	it('renders the finished wheel without a browser', () => {
 		const svg = renderWheel(chart);
 		expect(svg.startsWith('<svg')).toBe(true);

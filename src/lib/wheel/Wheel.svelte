@@ -324,6 +324,8 @@
 		{/each}
 	</g>
 
+	<!-- `stroke-opacity`, never `opacity`: with `opacity` the browser composites each of the 360 marks as a layer of its
+	     own, on every frame while the wheel turns, which kept the graphics chip fully busy. -->
 	<g transform={rot(ringT)} stroke="var(--metal)">
 		{#each ticks as k}
 			<line
@@ -332,7 +334,7 @@
 				x2={f(k.b[0])}
 				y2={f(k.b[1])}
 				stroke-width={k.major ? 1.1 : 0.6}
-				opacity={k.major ? 0.95 : 0.55}
+				stroke-opacity={k.major ? 0.95 : 0.55}
 			/>
 		{/each}
 	</g>
