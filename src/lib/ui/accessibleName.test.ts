@@ -18,9 +18,10 @@ describe('accessibleName', () => {
 			'Hell: Zwischen hellem und dunklem Modus'
 		);
 	});
-	it('does not count a word in brackets, which voice control and the WCAG rule may leave out', () => {
-		expect(accessibleName('Джйотиш', 'Ведическая карта (Джйотиш)')).toBe('Джйотиш: Ведическая карта (Джйотиш)');
-		expect(accessibleName('印度占星', '吠陀星盘（印度占星）')).toBe('印度占星: 吠陀星盘（印度占星）');
+	it('moves a word out of the brackets, which voice control and the WCAG rule may leave out', () => {
+		expect(accessibleName('Джйотиш', 'Ведическая карта (Джйотиш)')).toBe('Джйотиш: Ведическая карта');
+		expect(accessibleName('印度占星', '吠陀星盘（印度占星）')).toBe('印度占星: 吠陀星盘');
+		expect(accessibleName('Vedisch', 'Vedisches Horoskop (Jyotish)')).toBe('Vedisch: Vedisches Horoskop (Jyotish)');
 	});
 	// "Click Match" in voice control finds a button by its name, so the name has to hold what is written on it.
 	it.each(LOCALES)('holds the visible word for every tool, the language and the theme (%s)', async (locale) => {
