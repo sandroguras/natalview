@@ -39,9 +39,14 @@ describe('buildPairAiText', () => {
 	it('lays out the sections in order with Sun signs', () => {
 		const t = full();
 		const at = (s: string) => t.indexOf(s);
-		const order = ['PERSON A (Sun in Leo)', 'Born: 1979-08-23', 'PERSON B (Sun in Gemini)', 'Born: 1992-06-03',
+		const order = [
+			'PERSON A (Sun in Leo)',
+			'Born: 1979-08-23',
+			'PERSON B (Sun in Gemini)',
+			'Born: 1992-06-03',
 			'Settings (both): tropical zodiac, Placidus houses, mean node',
-			"ASPECTS BETWEEN THE CHARTS (Person A's body first, orb)"].map(at);
+			"ASPECTS BETWEEN THE CHARTS (Person A's body first, orb)"
+		].map(at);
 		expect(order.every((i) => i >= 0)).toBe(true);
 		expect([...order].sort((x, y) => x - y)).toEqual(order);
 	});
@@ -51,7 +56,9 @@ describe('buildPairAiText', () => {
 		expect(t).toMatch(/^Sun .*, in A's house \d+$/m);
 	});
 	it('lists cross-aspects tightest first', () => {
-		const lines = full().split('\n').filter((l) => /^A \w+ \w+ B \w+ \(/.test(l));
+		const lines = full()
+			.split('\n')
+			.filter((l) => /^A \w+ \w+ B \w+ \(/.test(l));
 		expect(lines).toHaveLength(cross.length);
 		const orbs = lines.map((l) => l.match(/\((\d+)°(\d+)'/)!).map((m) => +m[1] * 60 + +m[2]);
 		expect([...orbs].sort((x, y) => x - y)).toEqual(orbs);
@@ -71,8 +78,22 @@ describe('buildPairAiText', () => {
 		expect(t).toMatch(/^Sun .*, in A's house \d+$/m);
 	});
 	it('names the house system from B when only A has no time', () => {
-		const aNoTime = buildChart({ jdUT: julianDayUT(1979, 8, 23, 9), lat: 50.4547, lon: 30.5238, timeKnown: false, settings: DEFAULT_SETTINGS });
-		const t = buildPairAiText(aNoTime, { ...f.metaA, time: null }, f.pairB, f.metaB, findCrossAspects(aNoTime, f.pairB), 'love', en);
+		const aNoTime = buildChart({
+			jdUT: julianDayUT(1979, 8, 23, 9),
+			lat: 50.4547,
+			lon: 30.5238,
+			timeKnown: false,
+			settings: DEFAULT_SETTINGS
+		});
+		const t = buildPairAiText(
+			aNoTime,
+			{ ...f.metaA, time: null },
+			f.pairB,
+			f.metaB,
+			findCrossAspects(aNoTime, f.pairB),
+			'love',
+			en
+		);
 		expect(t).toContain("in B's house");
 		expect(t).toMatch(/Settings \(both\): .*, \w[\w ]* houses, /);
 	});
@@ -84,5 +105,6 @@ describe('buildPairAiText', () => {
 });
 
 describe('pairTxtFilename', () => {
-	it('uses both birth dates', () => expect(pairTxtFilename(f.metaA, f.metaB)).toBe('natal-pair-1979-08-23-1992-06-03.txt'));
+	it('uses both birth dates', () =>
+		expect(pairTxtFilename(f.metaA, f.metaB)).toBe('natal-pair-1979-08-23-1992-06-03.txt'));
 });

@@ -11,7 +11,13 @@ import type { GrahaId, VedicChart, VedicPoint } from './types';
 
 /** The instructions, in the visitor's language, as the Western text has them, but asking for a Vedic reading. */
 function prompt(topic: Topic, timeKnown: boolean, m: Messages): string {
-	const lines = [...m.vedic.ai.intro, '', m.ai.focus(m.topics[topic]), m.ai.guidelinesTitle, ...m.vedic.ai.guidelines];
+	const lines = [
+		...m.vedic.ai.intro,
+		'',
+		m.ai.focus(m.topics[topic]),
+		m.ai.guidelinesTitle,
+		...m.vedic.ai.guidelines
+	];
 	if (!timeKnown) lines.push(m.vedic.ai.unknownTime);
 	if (m.ai.answerIn) lines.push(m.ai.answerIn);
 	return lines.join('\n');
@@ -21,7 +27,8 @@ function prompt(topic: Topic, timeKnown: boolean, m: Messages): string {
 const name = (p: VedicPoint) => (p.id === 'lagna' ? 'Lagna' : grahaName(p.id as GrahaId, en));
 const signs = (list: number[]) => list.map((s) => SIGN_NAMES[s]).join(' or ');
 const nakshatras = (p: VedicPoint) =>
-	p.nakshatras.map((n) => en.vedic.nakshatras[n]).join(' or ') + (p.nakshatras.length === 1 && p.pada !== null ? ` pada ${p.pada}` : '');
+	p.nakshatras.map((n) => en.vedic.nakshatras[n]).join(' or ') +
+	(p.nakshatras.length === 1 && p.pada !== null ? ` pada ${p.pada}` : '');
 
 /**
  * One row: "Sun      19°21' Aquarius     Shatabhisha pada 4        house 7   navamsa Gemini   retrograde". Without a
@@ -29,7 +36,10 @@ const nakshatras = (p: VedicPoint) =>
  * day lists every candidate.
  */
 function pointLine(p: VedicPoint, timeKnown: boolean): string {
-	const where = p.signs.length === 1 ? `${timeKnown ? '' : 'about '}${formatDegMin(p.lon)} ${SIGN_NAMES[p.signs[0]]}` : signs(p.signs);
+	const where =
+		p.signs.length === 1
+			? `${timeKnown ? '' : 'about '}${formatDegMin(p.lon)} ${SIGN_NAMES[p.signs[0]]}`
+			: signs(p.signs);
 	const parts = [name(p).padEnd(8), where.padEnd(timeKnown ? 19 : 25), nakshatras(p).padEnd(26)];
 	if (p.house !== null) parts.push(`house ${p.house}`.padEnd(9));
 	if (p.navamsa !== null) parts.push(`navamsa ${SIGN_NAMES[p.navamsa]}`.padEnd(20));
@@ -43,7 +53,8 @@ const month = (jd: number) => jdToDate(jd).toISOString().slice(0, 7);
 /** Where house 1 is: the lagna, the Moon's sign, or nowhere. */
 function housesLine(c: VedicChart): string {
 	if (c.houseBase === 'lagna') return 'Houses: whole sign, counted from the Lagna';
-	if (c.houseBase === 'moon') return "Houses: whole sign, counted from the Moon's sign (Chandra lagna), as the birth time is unknown";
+	if (c.houseBase === 'moon')
+		return "Houses: whole sign, counted from the Moon's sign (Chandra lagna), as the birth time is unknown";
 	return 'Houses: none, as the birth time is unknown and the Moon changes sign on this day';
 }
 
@@ -52,7 +63,13 @@ function housesLine(c: VedicChart): string {
  * periods carry their dates: this file stays on the visitor's device, unlike the reading request. Never includes
  * a person's name.
  */
-export function buildVedicAiText(chart: VedicChart, meta: ExportMeta, topic: Topic, m: Messages, nowJd: number): string {
+export function buildVedicAiText(
+	chart: VedicChart,
+	meta: ExportMeta,
+	topic: Topic,
+	m: Messages,
+	nowJd: number
+): string {
 	// As the Western text: the time counts when the form gave one and the chart used it.
 	const timeKnown = meta.time !== null && chart.timeKnown;
 	const out = [
@@ -66,7 +83,10 @@ export function buildVedicAiText(chart: VedicChart, meta: ExportMeta, topic: Top
 	];
 	if (chart.lagna) out.push('LAGNA', pointLine(chart.lagna, timeKnown), '');
 	else out.push('LAGNA', 'Unknown: the birth time is not given.', '');
-	out.push(timeKnown ? 'GRAHAS' : 'GRAHAS (at local noon; the birth time is unknown)', ...chart.grahas.map((g) => pointLine(g, timeKnown)));
+	out.push(
+		timeKnown ? 'GRAHAS' : 'GRAHAS (at local noon; the birth time is unknown)',
+		...chart.grahas.map((g) => pointLine(g, timeKnown))
+	);
 	out.push('', 'VIMSHOTTARI DASHA');
 	if (!chart.dasha) {
 		out.push('Not calculated: the periods need the birth time, as one hour moves their dates by months.');
@@ -75,7 +95,9 @@ export function buildVedicAiText(chart: VedicChart, meta: ExportMeta, topic: Top
 		if (now) {
 			const n = (id: GrahaId) => grahaName(id, en);
 			out.push(`Current mahadasha: ${n(now.maha.lord)}, ${month(now.maha.startJd)} to ${month(now.maha.endJd)}`);
-			out.push(`Current antardasha: ${n(now.antar.lord)}, ${month(now.antar.startJd)} to ${month(now.antar.endJd)}`);
+			out.push(
+				`Current antardasha: ${n(now.antar.lord)}, ${month(now.antar.startJd)} to ${month(now.antar.endJd)}`
+			);
 		} else {
 			out.push('Current period: none (the date is outside the 120 years counted from birth)');
 		}

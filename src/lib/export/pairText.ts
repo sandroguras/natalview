@@ -7,9 +7,14 @@ import type { PairTopic } from '$lib/content/pair';
 import type { Messages } from '$lib/i18n';
 import { bornText, settingsText, timeKnownOf, where, type ExportMeta } from './aiText';
 
-
 function prompt(topic: PairTopic, aKnown: boolean, bKnown: boolean, m: Messages): string {
-	const lines = [...m.aiPair.intro, '', m.aiPair.focus(m.pairTopics[topic]), m.aiPair.guidelinesTitle, ...m.aiPair.guidelines];
+	const lines = [
+		...m.aiPair.intro,
+		'',
+		m.aiPair.focus(m.pairTopics[topic]),
+		m.aiPair.guidelinesTitle,
+		...m.aiPair.guidelines
+	];
 	if (!aKnown) lines.push(m.aiPair.unknownTime('Person A'));
 	if (!bKnown) lines.push(m.aiPair.unknownTime('Person B'));
 	if (m.ai.answerIn) lines.push(m.ai.answerIn);
@@ -31,7 +36,9 @@ function person(name: 'A' | 'B', c: Chart, meta: ExportMeta, other: Chart, other
 	const out = [
 		`PERSON ${name}${sun ? ` (Sun in ${SIGN_NAMES[sun.sign]})` : ''}`,
 		`Born: ${bornText(meta, known)}, ${meta.placeLabel}, ${meta.lat}, ${meta.lon}`,
-		...c.points.filter((p) => p.id !== 'asc' && p.id !== 'mc').map((p) => pointLine(p, other, otherKnown, otherName))
+		...c.points
+			.filter((p) => p.id !== 'asc' && p.id !== 'mc')
+			.map((p) => pointLine(p, other, otherKnown, otherName))
 	];
 	const asc = c.points.find((p) => p.id === 'asc');
 	const mc = c.points.find((p) => p.id === 'mc');
@@ -44,7 +51,13 @@ function aspectLine(x: CrossAspect): string {
 }
 
 function build(
-	a: Chart, metaA: ExportMeta, b: Chart, metaB: ExportMeta, cross: CrossAspect[], topic: PairTopic, m: Messages,
+	a: Chart,
+	metaA: ExportMeta,
+	b: Chart,
+	metaB: ExportMeta,
+	cross: CrossAspect[],
+	topic: PairTopic,
+	m: Messages,
 	leftOut: number
 ): string {
 	const aKnown = timeKnownOf(a, metaA);
@@ -67,7 +80,13 @@ function build(
 
 /** The text copied for an AI chat about two charts: prompt (visitor's language), then the data in English. Never cut. */
 export function buildPairAiText(
-	a: Chart, metaA: ExportMeta, b: Chart, metaB: ExportMeta, cross: CrossAspect[], topic: PairTopic, m: Messages
+	a: Chart,
+	metaA: ExportMeta,
+	b: Chart,
+	metaB: ExportMeta,
+	cross: CrossAspect[],
+	topic: PairTopic,
+	m: Messages
 ): string {
 	return build(a, metaA, b, metaB, cross, topic, m, 0);
 }

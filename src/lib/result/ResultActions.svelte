@@ -24,9 +24,19 @@
 	 * up. The reading focus is shared between the two (bound from the page).
 	 */
 	let {
-		chart, meta, share, topic = $bindable(), place, onexpand, onsettle, save
+		chart,
+		meta,
+		share,
+		topic = $bindable(),
+		place,
+		onexpand,
+		onsettle,
+		save
 	}: {
-		chart: Chart; meta: ExportMeta; share: ShareState; topic: ReadingTopic;
+		chart: Chart;
+		meta: ExportMeta;
+		share: ShareState;
+		topic: ReadingTopic;
 		/** The panel adds Save alongside Download and Share. */
 		save?: Snippet;
 		/** Which copy this is: ids stay unique on the page, and analytics tell the two apart. */
@@ -42,8 +52,13 @@
 	/** With the day's sky on, the reading button writes the sky reading of the chosen day. */
 	const sky = $derived(skyOf()?.on ? skyOf() : null);
 	const skyName = (t: SkyTopic) => (t === 'overall' ? msg.sky.overall : msg.topics[t]);
-	const skySub = $derived(sky ? (sky.day === 0 ? msg.sky.readingToday : msg.sky.readingOn(dayMonthYear(i18n.locale, jdToDate(sky.jd)))) : '');
-
+	const skySub = $derived(
+		sky
+			? sky.day === 0
+				? msg.sky.readingToday
+				: msg.sky.readingOn(dayMonthYear(i18n.locale, jdToDate(sky.jd)))
+			: ''
+	);
 
 	/** Both pictures, as files ready to hand to the share sheet or the download. New when the chart or language changes. */
 	const buildPictures = $derived.by(() => {
@@ -57,7 +72,8 @@
 			const wheel = svg && plainWheelSvg(svg);
 			if (!wheel) throw new Error('share: the wheel is not on the page');
 			// Loaded when the menu opens, never on page load.
-			const { buildChartSvg, buildInstagramSvg, imageFilename, LIGHT_COLORS, svgToPng } = await import('$lib/export/chartImage');
+			const { buildChartSvg, buildInstagramSvg, imageFilename, LIGHT_COLORS, svgToPng } =
+				await import('$lib/export/chartImage');
 			const tall = buildChartSvg(c, mt, wheel, LIGHT_COLORS, m, locale, { hidden });
 			const insta = buildInstagramSvg(c, mt, wheel, LIGHT_COLORS, m, locale, { hidden });
 			const [tallPng, instaPng] = await Promise.all([
@@ -66,7 +82,9 @@
 			]);
 			return {
 				tall: new File([tallPng], imageFilename(mt, { hidden }), { type: 'image/png' }),
-				instagram: new File([instaPng], imageFilename(mt, { variant: 'instagram', hidden }), { type: 'image/png' })
+				instagram: new File([instaPng], imageFilename(mt, { variant: 'instagram', hidden }), {
+					type: 'image/png'
+				})
 			};
 		};
 	});
@@ -80,7 +98,15 @@
 		// Loaded on demand so the image code never weighs on the first page load.
 		const { buildChartSvg, LIGHT_COLORS, svgToPng, imageFilename } = await import('$lib/export/chartImage');
 		const hidden = incognito.on;
-		const { svg, width, height } = buildChartSvg(chart, meta, plainWheelSvg(wheel.outerHTML), LIGHT_COLORS, msg, i18n.locale, { hidden });
+		const { svg, width, height } = buildChartSvg(
+			chart,
+			meta,
+			plainWheelSvg(wheel.outerHTML),
+			LIGHT_COLORS,
+			msg,
+			i18n.locale,
+			{ hidden }
+		);
 		downloadBlob(imageFilename(meta, { hidden }), await svgToPng(svg, width, height));
 		track('download_png', { place, incognito: hidden ? 'yes' : 'no' });
 	}
@@ -94,7 +120,14 @@
 
 {#snippet reading()}
 	{#if sky}
-		<ReadingButton mode="single" topics={SKY_TOPICS} bind:topic={sky.topic} topicName={skyName} {place} sub={skySub} />
+		<ReadingButton
+			mode="single"
+			topics={SKY_TOPICS}
+			bind:topic={sky.topic}
+			topicName={skyName}
+			{place}
+			sub={skySub}
+		/>
 	{:else}
 		<ReadingButton mode="single" topics={READING_TOPICS} bind:topic topicName={(t) => msg.topics[t]} {place} />
 	{/if}
@@ -105,8 +138,14 @@
 	{@render reading()}
 {/if}
 <ActionMenus
-	ids="drawer" {place} {save} imageSub={msg.download.imageSub} textSub={msg.download.textSub}
-	onimage={downloadImage} ontext={download}
+	ids="drawer"
+	{place}
+	{save}
+	imageSub={msg.download.imageSub}
+	textSub={msg.download.textSub}
+	onimage={downloadImage}
+	ontext={download}
 	share={{ buildPictures, link: buildShareUrl, nativeTitle: msg.share.nativeTitle, privacy: msg.share.privacy }}
-	{onexpand} {onsettle}
+	{onexpand}
+	{onsettle}
 />

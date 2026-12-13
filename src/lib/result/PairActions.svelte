@@ -21,17 +21,33 @@
 	 * Share. Shown twice, like ResultActions: in the pair panel and under the chart data (the topic is shared).
 	 */
 	let {
-		chartA, chartB, metaA, metaB, shareA, shareB, cross, labels, topic = $bindable(), place, onexpand
+		chartA,
+		chartB,
+		metaA,
+		metaB,
+		shareA,
+		shareB,
+		cross,
+		labels,
+		topic = $bindable(),
+		place,
+		onexpand
 	}: {
-		chartA: Chart; chartB: Chart; metaA: ExportMeta; metaB: ExportMeta; shareA: ShareState; shareB: ShareState;
-		cross: CrossAspect[]; labels: PairLabels; topic: PairTopic;
+		chartA: Chart;
+		chartB: Chart;
+		metaA: ExportMeta;
+		metaB: ExportMeta;
+		shareA: ShareState;
+		shareB: ShareState;
+		cross: CrossAspect[];
+		labels: PairLabels;
+		topic: PairTopic;
 		place: 'top' | 'bottom';
 		/** true just before a drawer opens, false once the last one has finished closing. */
 		onexpand?: (open: boolean) => void;
 	} = $props();
 
 	const msg = $derived(i18n.m);
-
 
 	let openMenu = $state<'download' | 'share' | null>(null);
 
@@ -53,16 +69,25 @@
 	 */
 	const buildPictures = $derived.by(() => {
 		// New pictures when incognito changes too: they hide both people's birth data then.
-		const [a, b, ma, mb, cr, m, locale, hidden] = [chartA, chartB, metaA, metaB, cross, msg, i18n.locale, incognito.on];
+		const [a, b, ma, mb, cr, m, locale, hidden] = [
+			chartA,
+			chartB,
+			metaA,
+			metaB,
+			cross,
+			msg,
+			i18n.locale,
+			incognito.on
+		];
 		// Saved names ("Taurus (Tanya)") go in the pictures too, but not in incognito ones: the signs alone there.
 		const lb = hidden ? pairLabels(a, b, m) : labels;
 		return async (): Promise<Pictures> => {
 			const [wa, wb] = await wheels();
 			// Loaded when the menu opens, never on page load.
-			const [{ LIGHT_COLORS, svgToPng }, { buildPairSvg, buildPairInstagramSvg, buildPairPages, pairImageFilename, pairPageFilename }] = await Promise.all([
-				import('$lib/export/chartImage'),
-				import('$lib/export/pairImage')
-			]);
+			const [
+				{ LIGHT_COLORS, svgToPng },
+				{ buildPairSvg, buildPairInstagramSvg, buildPairPages, pairImageFilename, pairPageFilename }
+			] = await Promise.all([import('$lib/export/chartImage'), import('$lib/export/pairImage')]);
 			const tall = buildPairSvg(a, b, { a: ma, b: mb }, wa, wb, cr, lb, LIGHT_COLORS, m, locale, { hidden });
 			const insta = buildPairInstagramSvg(a, b, wa, wb, cr, lb, LIGHT_COLORS, m, locale);
 			const pages = buildPairPages(a, b, { a: ma, b: mb }, wa, wb, cr, lb, LIGHT_COLORS, m, locale, { hidden });
@@ -90,7 +115,19 @@
 			]);
 			const hidden = incognito.on;
 			const lb = hidden ? pairLabels(chartA, chartB, msg) : labels;
-			const { svg, width, height } = buildPairSvg(chartA, chartB, { a: metaA, b: metaB }, wa, wb, cross, lb, LIGHT_COLORS, msg, i18n.locale, { hidden });
+			const { svg, width, height } = buildPairSvg(
+				chartA,
+				chartB,
+				{ a: metaA, b: metaB },
+				wa,
+				wb,
+				cross,
+				lb,
+				LIGHT_COLORS,
+				msg,
+				i18n.locale,
+				{ hidden }
+			);
 			downloadBlob(pairImageFilename(), await svgToPng(svg, width, height));
 			track('download_png', { place, mode: 'pair', incognito: hidden ? 'yes' : 'no' });
 		} catch (e) {
@@ -108,10 +145,23 @@
 
 <ReadingButton mode="pair" topics={PAIR_TOPICS} bind:topic topicName={(t) => msg.pairTopics[t]} {place} />
 <ActionMenus
-	ids="pair" {place} bind:open={openMenu} imageSub="PNG · {labels.pair}" textSub=".txt · {labels.pair}"
-	onimage={downloadImage} ontext={download}
-	share={{ buildPictures, link: buildShareUrl, nativeTitle: msg.pair.nativeTitle, privacy: msg.pair.privacy, warn: true, event: 'share_pair' }}
-	spaced {onexpand}
+	ids="pair"
+	{place}
+	bind:open={openMenu}
+	imageSub="PNG · {labels.pair}"
+	textSub=".txt · {labels.pair}"
+	onimage={downloadImage}
+	ontext={download}
+	share={{
+		buildPictures,
+		link: buildShareUrl,
+		nativeTitle: msg.pair.nativeTitle,
+		privacy: msg.pair.privacy,
+		warn: true,
+		event: 'share_pair'
+	}}
+	spaced
+	{onexpand}
 />
 {#if openMenu}
 	<!-- Both finished wheels for the picture: off screen, out of the layout and of the accessibility tree. -->
@@ -123,5 +173,13 @@
 
 <style>
 	/* Fixed and moved off to the left: it adds nothing to the page's height or its scroll width. */
-	.offstage { position: fixed; top: 0; left: 0; width: 37.5rem; transform: translateX(-200vw); visibility: hidden; pointer-events: none; }
+	.offstage {
+		position: fixed;
+		top: 0;
+		left: 0;
+		width: 37.5rem;
+		transform: translateX(-200vw);
+		visibility: hidden;
+		pointer-events: none;
+	}
 </style>

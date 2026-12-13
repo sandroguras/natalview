@@ -18,12 +18,18 @@ export interface ExportMeta {
 }
 
 const HOUSE_LABELS: Record<HouseSystem, string> = {
-	placidus: 'Placidus', 'whole-sign': 'Whole Sign', koch: 'Koch', equal: 'Equal', porphyry: 'Porphyry',
-	regiomontanus: 'Regiomontanus', campanus: 'Campanus'
+	placidus: 'Placidus',
+	'whole-sign': 'Whole Sign',
+	koch: 'Koch',
+	equal: 'Equal',
+	porphyry: 'Porphyry',
+	regiomontanus: 'Regiomontanus',
+	campanus: 'Campanus'
 };
 
 /** "12°34' Aries": a longitude as degree and sign. Shared with the pair text. */
-export const where = (lon: number) => `${formatDegMin(lon)} ${SIGN_NAMES[Math.floor((((lon % 360) + 360) % 360) / 30)]}`;
+export const where = (lon: number) =>
+	`${formatDegMin(lon)} ${SIGN_NAMES[Math.floor((((lon % 360) + 360) % 360) / 30)]}`;
 
 /** Whether the birth time counts: given in the form and used by the chart. */
 export const timeKnownOf = (c: Chart, meta: ExportMeta) => meta.time !== null && c.input.timeKnown;
@@ -81,7 +87,9 @@ export function buildAiText(chart: Chart, meta: ExportMeta, topic: Topic, m: Mes
 	if (chart.aspects.length) {
 		out.push('', 'ASPECTS (orb)');
 		for (const a of chart.aspects) {
-			out.push(`${BODY_NAMES[a.a]} ${a.type} ${BODY_NAMES[a.b]} (${formatOrb(a.orb)}, ${a.applying ? 'applying' : 'separating'})`);
+			out.push(
+				`${BODY_NAMES[a.a]} ${a.type} ${BODY_NAMES[a.b]} (${formatOrb(a.orb)}, ${a.applying ? 'applying' : 'separating'})`
+			);
 		}
 	}
 	return out.join('\n') + '\n';
