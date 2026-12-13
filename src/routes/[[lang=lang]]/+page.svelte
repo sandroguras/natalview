@@ -1325,9 +1325,6 @@
 	.counts.building > :not(.now) {
 		visibility: hidden;
 	}
-	.counts .now {
-		justify-self: end;
-	}
 	/* Hidden while typing: on a phone it would sit on the field just above the keyboard. */
 	:global(body:has(input:focus)) .to-table {
 		display: none;

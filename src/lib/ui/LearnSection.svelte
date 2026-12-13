@@ -81,6 +81,9 @@
 		flex: none;
 		margin-bottom: auto;
 	}
+	:global(html[data-page-room] footer) {
+		margin-top: 0;
+	}
 	.intro {
 		max-width: 52rem;
 	}

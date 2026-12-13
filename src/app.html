@@ -20,13 +20,16 @@
 			// form's small one. The page removes the mark (src/lib/ui/chartLink.ts).
 			if (/^#(\d{4}-|[A-Za-z0-9_-]{40,}$)/.test(location.hash.split(/[&?]tgWebApp/)[0])) {
 				document.documentElement.setAttribute('data-chart-link', '');
-				// Reloaded, or come Back to: the page starts as tall as it was left, so the reader's place is there to
-				// return to before the chart is (src/lib/ui/readingPlace.ts keeps the height and takes the room away).
+				// Reloaded, or come Back to (not a link followed here, even to a chart this tab has shown before): the
+				// page starts as tall as it was left, so the reader's place is there to return to before the chart is
+				// (src/lib/ui/readingPlace.ts keeps the height and takes the room away; the timer is a safety net).
 				try {
+					var arrival = performance.getEntriesByType('navigation')[0].type;
 					var left = JSON.parse(sessionStorage.getItem('natal-places') || '{}')[location.pathname + location.hash];
-					if (left && left.height > 0) {
+					if ((arrival === 'reload' || arrival === 'back_forward') && left && left.height > 0) {
 						document.documentElement.style.setProperty('--page-room', left.height + 'px');
 						document.documentElement.setAttribute('data-page-room', '');
+						setTimeout(function () { document.documentElement.removeAttribute('data-page-room'); }, 20000);
 					}
 				} catch (e) {}
 			}

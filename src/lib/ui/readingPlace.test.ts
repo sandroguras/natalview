@@ -79,8 +79,9 @@ describe('the script in app.html', () => {
 	const html = readFileSync('src/app.html', 'utf8');
 	const script = /<script>([\s\S]*?)<\/script>/.exec(html)![1];
 	/** Runs the page's first script on an address, with this tab's storage; returns what it put on <html>. */
-	function open(address: string, storage: ReturnType<typeof memory>) {
+	function open(address: string, storage: ReturnType<typeof memory>, type = 'reload') {
 		const attrs: string[] = [];
+		const timers: (() => void)[] = [];
 		const vars: Record<string, string> = {};
 		const [pathname, hash] = address.split(/(?=#)/);
 		const window = {};
@@ -91,26 +92,44 @@ describe('the script in app.html', () => {
 			sessionStorage: { ...storage, removeItem: () => {} },
 			matchMedia: () => ({ matches: false }),
 			addEventListener: () => {},
-			setTimeout: () => 0,
+			setTimeout: (run: () => void) => timers.push(run),
+			performance: { getEntriesByType: () => [{ type }] },
 			document: {
 				documentElement: {
 					dataset: {},
 					classList: { add() {}, remove() {} },
 					setAttribute: (name: string) => attrs.push(name),
+					removeAttribute: (name: string) => attrs.splice(attrs.indexOf(name), 1),
 					style: { setProperty: (name: string, value: string) => (vars[name] = value) }
 				}
 			}
 		});
-		return { attrs, vars };
+		return { attrs, vars, timers };
 	}
 	const link = '/#1991-11-05_0620_lisbon-2267057';
 
-	it('makes a page with a chart link as tall as it was left', () => {
+	it('makes a page with a chart link as tall as it was left, after a reload or Back', () => {
+		const storage = memory();
+		keepShape(link, shape, storage);
+		for (const type of ['reload', 'back_forward']) {
+			const page = open(link, storage, type);
+			expect(page.attrs).toContain(ROOM_ATTR);
+			expect(page.vars[ROOM_VAR]).toBe('4377px');
+		}
+	});
+	it('holds nothing for a link read before and opened afresh (Match from the Vedic page goes to its form)', () => {
+		const storage = memory();
+		keepShape(link, shape, storage);
+		const page = open(link, storage, 'navigate');
+		expect(page.attrs).not.toContain(ROOM_ATTR);
+		expect(page.vars).toEqual({});
+	});
+	it('lets the room go by itself if the page never gets to it', () => {
 		const storage = memory();
 		keepShape(link, shape, storage);
 		const page = open(link, storage);
-		expect(page.attrs).toContain(ROOM_ATTR);
-		expect(page.vars[ROOM_VAR]).toBe('4377px');
+		page.timers.forEach((run) => run());
+		expect(page.attrs).not.toContain(ROOM_ATTR);
 	});
 	it('leaves a link opened for the first time, and a page without one, as they are', () => {
 		const storage = memory();

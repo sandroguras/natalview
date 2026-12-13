@@ -503,7 +503,7 @@
 </script>
 
 {#snippet navamsa(c: VedicChart)}
-	<section class="d9" aria-labelledby="d9-title" bind:this={d9El}>
+	<section class="d9" data-place="d9" aria-labelledby="d9-title" bind:this={d9El}>
 		<div class="chart-card">
 			<h2 id="d9-title">{msg.vedic.d9}</h2>
 			<p class="d9-note">{msg.vedic.d9Note}</p>
@@ -603,7 +603,7 @@
 		{#if result.chart.timeKnown && phone}{@render navamsa(result.chart)}{/if}
 		<!-- The same actions again, so someone who has read down to here can ask, download or share without
 		     scrolling back up. -->
-		<div class="next">
+		<div class="next" data-place="next">
 			<div class="next-in">
 				<VedicActions
 					chart={result.chart}

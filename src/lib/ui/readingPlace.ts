@@ -11,7 +11,10 @@ export const ROOM_VAR = '--page-room';
 const KEY = 'natal-places';
 const KEEP = 30;
 
-/** How tall the page was, and where the parts marked with `data-place` began: the tables ("data"), the questions ("learn"). */
+/**
+ * How tall the page was, and where the parts marked with `data-place` began: the tables ("data"), the questions
+ * ("learn"), and on the Vedic page the navamsa and the actions under the tables (the open periods above them close).
+ */
 export interface PageShape {
 	height: number;
 	tops: Record<string, number>;
@@ -63,8 +66,12 @@ const address = () => location.pathname + location.hash;
 
 function pageShape(): PageShape {
 	const tops: PageShape['tops'] = {};
-	// offsetTop, not where the part is drawn: the tables rise into place as they come in.
-	for (const el of document.querySelectorAll<HTMLElement>('[data-place]')) tops[el.dataset.place!] = el.offsetTop;
+	for (const part of document.querySelectorAll<HTMLElement>('[data-place]')) {
+		// offsetTop, not where the part is drawn: the tables rise into place as they come in.
+		let top = 0;
+		for (let el: HTMLElement | null = part; el; el = el.offsetParent as HTMLElement | null) top += el.offsetTop;
+		tops[part.dataset.place!] = top;
+	}
 	return { height: document.documentElement.scrollHeight, tops };
 }
 
@@ -104,20 +111,35 @@ export function keepPlace(): () => void {
 	};
 }
 
-/** The chart of the address is on screen, or could not be opened: the held room goes, before the next frame is drawn. */
+/** Scrolls by as much as the part being read has moved since the page had this shape; returns the shape it has now. */
+function follow(before: PageShape | null): PageShape {
+	const y = scrollY;
+	// Measuring lays the page out while the browser's own scroll anchoring is still off (LearnSection.svelte).
+	const now = pageShape();
+	const to = before ? placeAfter(y, before.tops, now.tops, innerHeight) : y;
+	// A pixel or two is rounding: followed, it would add up over several reloads (seen in Safari).
+	if (Math.abs(to - scrollY) > 2) scrollTo({ top: to, behavior: 'instant' });
+	return now;
+}
+
+/**
+ * The chart of the address is on screen, or could not be opened: the held room goes, before the next frame is drawn.
+ * Fonts the browser didn't have at hand still change the lines above the reader: followed once more when they are in.
+ */
 export function settlePlace(): void {
 	if (!holdsPlace()) return;
-	requestAnimationFrame(() => {
+	requestAnimationFrame(async () => {
 		const root = document.documentElement;
-		const y = scrollY;
 		let before: PageShape | null = null;
 		try {
 			before = readShape(address(), sessionStorage);
 		} catch {}
 		root.style.removeProperty(ROOM_VAR);
-		// Measuring lays the page out while the browser's own scroll anchoring is still off (LearnSection.svelte).
-		const to = before ? placeAfter(y, before.tops, pageShape().tops, innerHeight) : y;
-		if (Math.abs(to - scrollY) >= 1) scrollTo({ top: to, behavior: 'instant' });
+		// The tables are simply there again, without rising into place: Safari's scroll anchoring would follow them up.
+		document.querySelector<HTMLElement>('[data-place="data"]')?.style.setProperty('animation', 'none');
+		const settled = follow(before);
+		await document.fonts.ready;
+		if (holdsPlace()) follow(settled);
 		root.removeAttribute(ROOM_ATTR);
 	});
 }
