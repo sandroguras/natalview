@@ -3,6 +3,7 @@
 	import { i18n } from '$lib/i18n/locale.svelte';
 	import { pagePath, type SitePage } from '$lib/i18n/locales';
 	import { SITE_NAME } from '$lib/site';
+	import { accessibleName } from '$lib/ui/accessibleName';
 	import Footer from '$lib/ui/Footer.svelte';
 	import SiteHeader from '$lib/ui/SiteHeader.svelte';
 	import { warmLink } from '$lib/ui/warm';
@@ -43,7 +44,7 @@
 					<li>
 						<a
 							href={pagePath(i18n.locale, tool.page)}
-							aria-label={m.home[`${tool.key}Full`]}
+							aria-label={accessibleName(m.home[tool.key], m.home[`${tool.key}Full`])}
 							data-warm
 							{@attach warmLink}
 						>
