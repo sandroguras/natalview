@@ -28,3 +28,18 @@ export const tabSwitchProps = (tab: HomeTab | 'vedic' | 'map', via: 'click' | 'l
 
 /** Analytics props for a cast pair: the shared settings only, never anything about the two people. */
 export const pairCastProps = (s: ChartSettings) => ({ zodiac: s.zodiac, houseSystem: s.houseSystem });
+
+/**
+ * How a pair link in the address opens. The visitor's own pair, carried over from their map for two, opens finished
+ * but as one made here: not marked as shared, and not counted as an opened link. Someone else's is marked as shared
+ * and counted: as a pair, or as one shared chart when the second could not be opened (`partly`).
+ */
+export const pairLinkOpening = (own: boolean) =>
+	own
+		? ({ first: { still: true, crossed: true }, second: { instant: false }, opened: null, partly: null } as const)
+		: ({
+				first: { instant: true },
+				second: { instant: true },
+				opened: 'open_shared_pair',
+				partly: 'open_shared'
+			} as const);

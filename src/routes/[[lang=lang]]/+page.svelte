@@ -86,6 +86,7 @@
 	import {
 		nextView,
 		pairCastProps,
+		pairLinkOpening,
 		pairStartProps,
 		tabSwitchProps,
 		type View,
@@ -378,7 +379,7 @@
 	async function openShared() {
 		if (isTabHash(location.hash)) return openTabFromLink();
 		const both = parsePair(location.hash);
-		if (both) return openSharedPair(both);
+		if (both) return openPairLink(both, takeOwnLink());
 		const short = parseShort(location.hash);
 		if (short) {
 			// The visitor's own chart, opened from the Vedic page: built as theirs, not shown as shared. Match pressed
@@ -421,8 +422,12 @@
 		cast({ instant: true });
 	}
 
-	/** A pair link: both charts at once; if only the second place can't be found, the first chart with a note. */
-	async function openSharedPair(link: PairLink) {
+	/**
+	 * A pair link: both charts at once; if only the second place can't be found, the first chart with a note. `own`:
+	 * the visitor's own pair, opened from their map for two, shown as theirs.
+	 */
+	async function openPairLink(link: PairLink, own: boolean) {
+		const how = pairLinkOpening(own);
 		const [a, b] = await Promise.all([
 			resolveSharedPlace(link.a.place, i18n.locale),
 			resolveSharedPlace(link.b.place, i18n.locale)
@@ -432,23 +437,25 @@
 			return;
 		}
 		form = formFromLink(link.a, a);
-		await cast({ instant: true });
+		await cast(how.first);
 		if (!chart) return;
 		if (!b) {
 			linkNote = msg.pair.linkPartial;
-			track('open_shared');
+			// The visitor's own chart has no link in the address: it goes back to the home page's own.
+			if (own) setAddress();
+			if (how.partly) track(how.partly);
 			return;
 		}
 		formB = formFromLink(link.b, b);
-		castB({ instant: true });
+		castB(how.second);
 		// B's birth time can fall into a DST gap or overlap; then only A shows, with the note.
 		if (view !== 'pair') {
 			linkNote = samePerson(form, formB) ? msg.pair.samePerson : msg.pair.linkPartial;
 			setAddress();
-			track('open_shared');
+			if (how.partly) track(how.partly);
 			return;
 		}
-		track('open_shared_pair');
+		if (how.opened) track(how.opened);
 	}
 	const formFromLink = (l: ShortLink, place: Place): BirthFormValue => ({
 		date: l.date,
