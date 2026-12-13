@@ -58,7 +58,10 @@ const en = {
 		themeToggle: 'Switch between light and dark mode',
 		light: 'Light',
 		dark: 'Dark',
-		language: 'Language'
+		language: 'Language',
+		/** The link to the blog; `blogFull` says that its articles are in English, where that isn’t the page’s language. */
+		blog: 'Blog',
+		blogFull: 'Blog'
 	},
 	form: {
 		date: 'Date',
@@ -342,7 +345,8 @@ const en = {
 			'- Mention the specific placements you base each point on.',
 			'- End by inviting me to ask follow-up questions.'
 		],
-		unknownTime: 'Birth time is unknown: ignore houses, the Ascendant and the MC.',
+		unknownTime:
+			'Birth time is unknown: ignore houses, the Ascendant and the MC, and treat the Moon as approximate.',
 		/** Empty in English: the prompt already is in English. Other languages ask for an answer in their language. */
 		answerIn: ''
 	},

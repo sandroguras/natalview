@@ -49,7 +49,9 @@ const zh: Messages = {
 		themeToggle: '切换浅色或深色模式',
 		light: '浅色',
 		dark: '深色',
-		language: '语言'
+		language: '语言',
+		blog: '博客',
+		blogFull: '博客（英文）'
 	},
 	form: {
 		date: '日期',
@@ -318,7 +320,7 @@ const zh: Messages = {
 			'- 每一点都注明你所依据的具体星体落点。',
 			'- 最后邀请我继续提问。'
 		],
-		unknownTime: '出生时间未知：请忽略宫位、上升点和天顶（MC）。',
+		unknownTime: '出生时间未知：请忽略宫位、上升点和天顶（MC），并把月亮视为近似值。',
 		answerIn: '请用简体中文回答。'
 	},
 	topics: {

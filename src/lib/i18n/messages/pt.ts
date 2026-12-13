@@ -69,7 +69,9 @@ const pt: Messages = {
 		themeToggle: 'Alternar entre modo claro e escuro',
 		light: 'Claro',
 		dark: 'Escuro',
-		language: 'Idioma'
+		language: 'Idioma',
+		blog: 'Blog',
+		blogFull: 'Blog em inglês'
 	},
 	form: {
 		date: 'Data',
@@ -350,7 +352,8 @@ const pt: Messages = {
 			'- Cite as posições específicas em que cada ponto se baseia.',
 			'- Termine me convidando a fazer mais perguntas.'
 		],
-		unknownTime: 'A hora de nascimento é desconhecida: ignore as casas, o Ascendente e o MC.',
+		unknownTime:
+			'A hora de nascimento é desconhecida: ignore as casas, o Ascendente e o MC, e trate a Lua como aproximada.',
 		answerIn: 'Responda em português do Brasil.'
 	},
 	topics: {

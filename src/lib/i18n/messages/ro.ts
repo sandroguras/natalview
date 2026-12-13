@@ -80,7 +80,9 @@ const ro: Messages = {
 		themeToggle: 'Comută între modul luminos și cel întunecat',
 		light: 'Luminos',
 		dark: 'Întunecat',
-		language: 'Limbă'
+		language: 'Limbă',
+		blog: 'Blog',
+		blogFull: 'Blog în engleză'
 	},
 	form: {
 		date: 'Data',
@@ -361,7 +363,8 @@ const ro: Messages = {
 			'- Menționează pozițiile concrete pe care se bazează fiecare idee.',
 			'- La final, invită-mă să pun întrebări suplimentare.'
 		],
-		unknownTime: 'Ora nașterii nu este cunoscută: ignoră casele, Ascendentul și MC-ul.',
+		unknownTime:
+			'Ora nașterii nu este cunoscută: ignoră casele, Ascendentul și MC-ul, iar Luna consider-o aproximativă.',
 		answerIn: 'Răspunde în limba română.'
 	},
 	topics: {

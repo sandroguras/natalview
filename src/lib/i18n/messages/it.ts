@@ -71,7 +71,9 @@ const it: Messages = {
 		themeToggle: 'Passa alla modalità chiara o scura',
 		light: 'Chiaro',
 		dark: 'Scuro',
-		language: 'Lingua'
+		language: 'Lingua',
+		blog: 'Blog',
+		blogFull: 'Blog in inglese'
 	},
 	form: {
 		date: 'Data',
@@ -350,7 +352,8 @@ const it: Messages = {
 			'- Indica le posizioni precise su cui basi ogni punto.',
 			'- Concludi invitandomi a farti altre domande.'
 		],
-		unknownTime: 'L’ora di nascita è sconosciuta: ignora le case, l’Ascendente e il MC.',
+		unknownTime:
+			'L’ora di nascita è sconosciuta: ignora le case, l’Ascendente e il MC e considera la Luna approssimativa.',
 		answerIn: 'Rispondi in italiano.'
 	},
 	topics: {

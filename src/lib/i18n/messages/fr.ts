@@ -91,7 +91,9 @@ const fr: Messages = {
 		themeToggle: 'Basculer entre mode clair et mode sombre',
 		light: 'Clair',
 		dark: 'Sombre',
-		language: 'Langue'
+		language: 'Langue',
+		blog: 'Blog',
+		blogFull: 'Blog en anglais'
 	},
 	form: {
 		date: 'Date',
@@ -375,7 +377,8 @@ const fr: Messages = {
 			'- Citez les positions précises sur lesquelles repose chaque point.',
 			'- Terminez en m’invitant à poser d’autres questions.'
 		],
-		unknownTime: 'L’heure de naissance est inconnue : ignorez les maisons, l’Ascendant et le MC.',
+		unknownTime:
+			'L’heure de naissance est inconnue : ignorez les maisons, l’Ascendant et le MC, et considérez la Lune comme approximative.',
 		answerIn: 'Répondez en français.'
 	},
 	topics: {

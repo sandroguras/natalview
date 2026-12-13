@@ -67,7 +67,9 @@ const es: Messages = {
 		themeToggle: 'Cambiar entre modo claro y oscuro',
 		light: 'Claro',
 		dark: 'Oscuro',
-		language: 'Idioma'
+		language: 'Idioma',
+		blog: 'Blog',
+		blogFull: 'Blog en inglés'
 	},
 	form: {
 		date: 'Fecha',
@@ -348,7 +350,8 @@ const es: Messages = {
 			'- Menciona las posiciones concretas en las que basas cada punto.',
 			'- Termina invitándome a hacer más preguntas.'
 		],
-		unknownTime: 'La hora de nacimiento es desconocida: ignora las casas, el Ascendente y el MC.',
+		unknownTime:
+			'La hora de nacimiento es desconocida: ignora las casas, el Ascendente y el MC, y trata la Luna como aproximada.',
 		answerIn: 'Responde en español.'
 	},
 	topics: {

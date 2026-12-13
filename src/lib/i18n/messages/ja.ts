@@ -49,7 +49,9 @@ const ja: Messages = {
 		themeToggle: 'ライトモードとダークモードを切り替える',
 		light: 'ライト',
 		dark: 'ダーク',
-		language: '言語'
+		language: '言語',
+		blog: 'ブログ',
+		blogFull: 'ブログ（英語）'
 	},
 	form: {
 		date: '日付',
@@ -323,7 +325,7 @@ const ja: Messages = {
 			'- それぞれの指摘について、根拠となる具体的な配置を挙げてください。',
 			'- 最後に、追加の質問をするよう私に促してください。'
 		],
-		unknownTime: '出生時刻は不明です。ハウス、アセンダント、MCは無視してください。',
+		unknownTime: '出生時刻は不明です。ハウス、アセンダント、MCは無視し、月は概算として扱ってください。',
 		answerIn: '日本語で回答してください。'
 	},
 	topics: {

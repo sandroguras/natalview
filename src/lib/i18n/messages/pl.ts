@@ -95,7 +95,9 @@ const pl: Messages = {
 		themeToggle: 'Przełącz tryb jasny lub ciemny',
 		light: 'Jasny',
 		dark: 'Ciemny',
-		language: 'Język'
+		language: 'Język',
+		blog: 'Blog',
+		blogFull: 'Blog po angielsku'
 	},
 	form: {
 		date: 'Data',
@@ -371,7 +373,7 @@ const pl: Messages = {
 			'- Przy każdej myśli wskaż konkretne położenia, na których się opierasz.',
 			'- Na koniec zaproś mnie do zadawania kolejnych pytań.'
 		],
-		unknownTime: 'Godzina urodzenia jest nieznana: pomiń domy, ascendent i MC.',
+		unknownTime: 'Godzina urodzenia jest nieznana: pomiń domy, ascendent i MC, a Księżyc traktuj jako przybliżony.',
 		answerIn: 'Odpowiadaj po polsku.'
 	},
 	topics: {

@@ -1,0 +1,93 @@
+/**
+ * The site's guides: articles in English only, each at its own address under /guides/. They are not site pages
+ * (SITE_PAGES): no language versions, so no hreflang and no redirect by browser language. Their prose is in the page
+ * itself; here is what other code needs too (the sitemap, the link under the tools, the tests).
+ */
+export interface GuidePage {
+	path: '/guides/' | `/guides/${string}/`;
+	/** The page's own heading, also the text of links to an article. */
+	heading: string;
+	title: string;
+	description: string;
+}
+
+export interface Guide extends GuidePage {
+	/** The day it first went out, YYYY-MM-DD. */
+	published: string;
+}
+
+export const AI_GUIDE: Guide = {
+	path: '/guides/birth-chart-chatgpt/',
+	heading: 'How to give your birth chart to ChatGPT or Claude',
+	title: 'How to give your birth chart to ChatGPT or Claude | NatalView',
+	description:
+		'Get your exact birth chart as text, paste it into ChatGPT or Claude and check the answer. With a real example, questions to ask and what to keep private.',
+	published: '2026-12-13'
+};
+
+/** Newest first: the order of the list. */
+export const GUIDES: readonly Guide[] = [AI_GUIDE];
+
+/** The list of the guides, "Blog" on the site (the link in the header and the footer). */
+export const BLOG: GuidePage = {
+	path: '/guides/',
+	heading: 'Blog',
+	title: 'Blog: guides to your birth chart | NatalView',
+	description:
+		'Plain guides to birth charts: how to get an exact chart, what to ask ChatGPT or Claude about it, and how to check the answer.'
+};
+
+/**
+ * The invented person of the guide (3 June 1992, 07:40, Lisbon): what Claude Sonnet 5.5 gave for the chart from memory,
+ * with no tools, beside the calculated chart. `wrong` marks another sign, not just another degree.
+ */
+export const AI_GUIDE_TEST: readonly { point: string; memory: string; calculated: string; wrong?: boolean }[] = [
+	{ point: 'Sun', memory: '13° Gemini', calculated: '13° Gemini' },
+	{ point: 'Moon', memory: '10° Cancer', calculated: '11° Cancer' },
+	{ point: 'Mercury', memory: '20° Gemini', calculated: '16° Gemini' },
+	{ point: 'Venus', memory: '6° Taurus', calculated: '10° Gemini', wrong: true },
+	{ point: 'Mars', memory: '20° Cancer', calculated: '22° Aries', wrong: true },
+	{ point: 'Jupiter', memory: '22° Leo', calculated: '6° Virgo', wrong: true },
+	{ point: 'Saturn', memory: '14° Aquarius', calculated: '18° Aquarius' },
+	{ point: 'Rising', memory: '18° Gemini', calculated: '3° Cancer', wrong: true },
+	{ point: 'Midheaven', memory: '25° Aquarius', calculated: '11° Pisces', wrong: true }
+];
+
+/**
+ * Part of the same person's "Text for AI" file, shortened ("..." where most of a list is left out). A test keeps it
+ * true to the real one.
+ */
+export const AI_GUIDE_SAMPLE = `NATAL CHART
+Birth time: known
+Settings: tropical zodiac, Placidus houses, mean node
+
+PLANETS AND POINTS
+Sun       12°56' Gemini       house 12
+Moon      11°16' Cancer       house 1
+Mercury   16°09' Gemini       house 12
+Venus     10°06' Gemini       house 12
+Mars      21°32' Aries        house 11
+...
+ASC 2°52' Cancer | MC 11°22' Pisces
+
+ASPECTS (orb)
+Sun conjunction Venus (2°49', applying)
+Moon trine MC (0°05', separating)
+...`;
+
+/** Article structured data (schema.org), ready to sit inside a script tag: "<" is escaped, as in faqJsonLd. */
+export function articleJsonLd(guide: Guide, site: { name: string; url: string }): string {
+	const publisher = { '@type': 'Organization', name: site.name, url: `${site.url}/` };
+	return JSON.stringify({
+		'@context': 'https://schema.org',
+		'@type': 'Article',
+		headline: guide.heading,
+		description: guide.description,
+		image: `${site.url}/brand/og.jpg`,
+		datePublished: guide.published,
+		inLanguage: 'en',
+		mainEntityOfPage: site.url + guide.path,
+		author: publisher,
+		publisher
+	}).replace(/</g, '\\u003c');
+}

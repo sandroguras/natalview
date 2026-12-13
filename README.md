@@ -54,7 +54,7 @@ Live at https://natalview.com, in 13 languages.
 - The question is the one free text the endpoint takes (`mode: 'question'` in `src/lib/server/reading/validate.ts`); its prompt is `questionPrompt.ts`.
 
 **For your own AI**
-- Download "Text for AI": a `.txt` with the full chart and a ready-made prompt for ChatGPT, Claude or any other chat. The prompt follows the page's language; the chart data stays in English.
+- Download "Text for AI": a `.txt` with the full chart and a ready-made prompt for ChatGPT, Claude or any other chat. The prompt follows the page's language; the chart data stays in English. It never holds the birth date, time or place, in the text or the file name: the AI needs only the positions, and the builders are not given the rest (`BirthTimeOnly` in `src/lib/export/aiText.ts`).
 
 **My people**
 - "Save to My people" on a chart keeps it in this browser only (localStorage), with a name and "This is me". A People button in the header lists everyone: open a chart, rename, mark yourself, forget one or all.
@@ -69,6 +69,7 @@ Live at https://natalview.com, in 13 languages.
 
 **Sharing**
 - A link opens the same chart or pair. Birth data sits after the `#`, so it never reaches the server or analytics.
+- The address holds a pair's link while it is on screen, the visitor's own pair included. The tab remembers the pairs made in it (`src/lib/share/ownPairs.ts`, session storage, gone with the tab), so after a reload, a language switch or Back they open as the visitor's own. Any other pair link opens as shared and is counted (`open_shared_pair`).
 - Pictures: a tall PNG with the wheel and the table, a 4:5 picture for Instagram, and a tall sheet for a pair. Telegram and WhatsApp get a pair as four pages, since they shrink tall pictures.
 - On phones the system share menu opens; on a computer the picture is copied and the network's post page opens.
 - Incognito: one tick in the Share and Download menus sends pictures without the link and without the birth date, time and place.
@@ -80,6 +81,10 @@ English, Russian, Ukrainian, Polish, Romanian, German, French, Italian, Spanish,
 **Search**
 
 Every page names its other language versions (hreflang). `/sitemap.xml` is a plain list of every page in every language, each with the day of the last deploy as its date, and `/robots.txt` points to it. The four tool pages end with "Questions people ask", given to search engines as FAQ markup too, and with links to the three other tools (`src/lib/form/ToolLinks.svelte`), which take the chart on screen along as the switch over the form does. Titles and intro lines use the words people search for in each language ("birth chart calculator", "натальная карта онлайн"), not a literal translation; `head.test.ts` keeps titles and descriptions short enough for search results.
+
+**Guides**
+
+Articles for narrower searches, in English only, at `/guides/…/`. The site calls them the blog: "Blog" in the header and the footer, in all 13 languages, leads to the list at `/guides/`, and `/blog/` forwards there. The header has no room for it on phones up to 352 px wide with the People button, and the bot's pages have a header of their own: there only the footer has the link. The blog's links to the tools lead back to the language the visitor came from (`src/lib/i18n/cameFrom.ts`). The first one is how to give a birth chart to ChatGPT or Claude. They are not among the pages with language versions (`SITE_PAGES`): no hreflang, no redirect by browser language. `src/lib/content/guides.ts` lists them, newest first, for the list and the sitemap and holds their titles, and `ToolLinks` links to them on the English pages. The example in the article is checked against the real file the site makes (`guides.test.ts`), so a change to the file's format means a change to the article.
 
 **Support**
 - "Buy me a coffee" at the end of each reading, in the footer and in the Deep reading dialog: [buymeacoffee.com/sandroguras](https://buymeacoffee.com/sandroguras).

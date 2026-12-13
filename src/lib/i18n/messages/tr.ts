@@ -58,7 +58,9 @@ const tr: Messages = {
 		themeToggle: 'Açık ya da koyu moda geç',
 		light: 'Açık',
 		dark: 'Koyu',
-		language: 'Dil'
+		language: 'Dil',
+		blog: 'Blog',
+		blogFull: 'Blog (İngilizce)'
 	},
 	form: {
 		date: 'Tarih',
@@ -332,7 +334,7 @@ const tr: Messages = {
 			'- Her yorumun dayandığı yerleşimleri açıkça belirt.',
 			'- Sonunda beni yeni sorular sormaya davet et.'
 		],
-		unknownTime: 'Doğum saati bilinmiyor: evleri, Yükselen’i ve MC’yi dikkate alma.',
+		unknownTime: 'Doğum saati bilinmiyor: evleri, Yükselen’i ve MC’yi dikkate alma, Ay’ı da yaklaşık kabul et.',
 		answerIn: 'Türkçe cevap ver.'
 	},
 	topics: {
