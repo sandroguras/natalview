@@ -191,7 +191,8 @@
 	}
 	/* Phones: two names, the aspect and the orb fit on a line, the two people's chips beside them don't. So the chips
 	   get a line of their own, each over its person's column, and the aspect goes by its glyph alone (its name stays
-	   for screen readers). Every row is the same grid, so the columns line up. */
+	   for screen readers). Every row is the same grid, so the columns line up: 6.5rem holds the longest planet name
+	   ("Mondknoten"), and the aspect takes room to spare before the names do. */
 	@media (max-width: 30em) {
 		.cross {
 			font-size: 0.8125rem;
@@ -203,7 +204,7 @@
 		}
 		tr {
 			display: grid;
-			grid-template: 'a asp b orb' / minmax(0, 1fr) 1.75rem minmax(0, 1fr) 3.75rem;
+			grid-template: 'a asp b orb' / minmax(6.5rem, 1fr) minmax(1.75rem, 3.5rem) minmax(6.5rem, 1fr) 3.75rem;
 			align-items: center;
 			column-gap: 0.375rem;
 		}
@@ -273,8 +274,9 @@
 			padding: 0.125rem;
 		}
 	}
-	/* The narrowest ones (320px): the names side by side, the aspect (with its name again) and the orb under them. */
-	@media (max-width: 22em) {
+	/* The narrowest ones (up to 358px): the names side by side, the aspect (with its name again) and the orb under
+	   them. */
+	@media (max-width: 22.375em) {
 		tr {
 			grid-template: 'a b' 'asp orb' / minmax(0, 1fr) minmax(0, 1fr);
 			column-gap: 0.5rem;
