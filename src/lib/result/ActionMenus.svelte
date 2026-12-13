@@ -11,7 +11,19 @@
 	 * downloads make and the Share drawer's pictures and link. Only one menu is open at a time.
 	 */
 	let {
-		ids, place, save, open = $bindable(null), imageSub, textSub, textLabel, onimage, ontext, share, spaced = false, onexpand, onsettle
+		ids,
+		place,
+		save,
+		open = $bindable(null),
+		imageSub,
+		textSub,
+		textLabel,
+		onimage,
+		ontext,
+		share,
+		spaced = false,
+		onexpand,
+		onsettle
 	}: {
 		/** Prefix of the two drawers' ids, so the four on a page stay unique. */
 		ids: string;
@@ -33,8 +45,13 @@
 		ontext: () => void;
 		/** What the Share drawer shows. */
 		share: {
-			buildPictures: () => Promise<Pictures>; link: () => string; nativeTitle: string; privacy: string;
-			warn?: boolean; event?: 'share_image' | 'share_pair'; mode?: 'vedic' | 'map';
+			buildPictures: () => Promise<Pictures>;
+			link: () => string;
+			nativeTitle: string;
+			privacy: string;
+			warn?: boolean;
+			event?: 'share_image' | 'share_pair';
+			mode?: 'vedic' | 'map';
 		};
 		/** Room above the picture error. */
 		spaced?: boolean;
@@ -79,11 +96,24 @@
 
 <div class="tools">
 	{@render save?.()}
-	<button class="menu-btn" class:on={open === 'download'} aria-expanded={open === 'download'} aria-controls="{ids}-download-{place}" onclick={() => toggle('download')} disabled={imageBusy}>
+	<button
+		class="menu-btn"
+		class:on={open === 'download'}
+		aria-expanded={open === 'download'}
+		aria-controls="{ids}-download-{place}"
+		onclick={() => toggle('download')}
+		disabled={imageBusy}
+	>
 		<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5" /></svg>
 		{imageBusy ? msg.buttons.preparingImage : msg.buttons.download}
 	</button>
-	<button class="menu-btn" class:on={open === 'share'} aria-expanded={open === 'share'} aria-controls="{ids}-share-{place}" onclick={() => toggle('share')}>
+	<button
+		class="menu-btn"
+		class:on={open === 'share'}
+		aria-expanded={open === 'share'}
+		aria-controls="{ids}-share-{place}"
+		onclick={() => toggle('share')}
+	>
 		<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V2m-5 5 5-5 5 5M7 10H4v11h16V10h-3" /></svg>
 		{msg.buttons.share}
 	</button>
@@ -103,18 +133,71 @@
 {#if imageError}<p class="warn" class:spaced>{imageError}</p>{/if}
 
 <style>
-	.warn { color: var(--hard); font-size: 0.8125rem; margin: 0 0 0.625rem; }
-	.warn.spaced { margin-top: 0.5rem; }
-	.choices { display: grid; grid-template-columns: 1fr 1fr; gap: 0.25rem; }
-	.choices b { font-weight: 600; }
-	.choices span { font-size: 0.75rem; color: var(--dim); }
-	@media (pointer: coarse) {
-		.choices button { min-height: 2.75rem; }
+	.warn {
+		color: var(--hard);
+		font-size: 0.8125rem;
+		margin: 0 0 0.625rem;
 	}
-	.tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: .75rem 0; margin-top: 1rem; border-block: 1px solid var(--line); }
-	.tools:has(:global(.save)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-	.menu-btn { display: flex; align-items: center; justify-content: center; gap: .5rem; background: transparent; color: var(--ink); min-width: 0; min-height: 3.5rem; flex-direction: column; padding: .25rem; border: 0; border-radius: 0; font: 600 .8125rem var(--sans); overflow-wrap: anywhere; }
-	.menu-btn:not(:first-child) { border-left: 1px solid var(--line); }
-	.tools .menu-btn.on, .tools .menu-btn:hover { color: var(--metal); }
-	.tools svg { width: 1.25rem; height: 1.25rem; stroke: var(--metal); fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+	.warn.spaced {
+		margin-top: 0.5rem;
+	}
+	.choices {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 0.25rem;
+	}
+	.choices b {
+		font-weight: 600;
+	}
+	.choices span {
+		font-size: 0.75rem;
+		color: var(--dim);
+	}
+	@media (pointer: coarse) {
+		.choices button {
+			min-height: 2.75rem;
+		}
+	}
+	.tools {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		padding: 0.75rem 0;
+		margin-top: 1rem;
+		border-block: 1px solid var(--line);
+	}
+	.tools:has(:global(.save)) {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+	.menu-btn {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.5rem;
+		background: transparent;
+		color: var(--ink);
+		min-width: 0;
+		min-height: 3.5rem;
+		flex-direction: column;
+		padding: 0.25rem;
+		border: 0;
+		border-radius: 0;
+		font: 600 0.8125rem var(--sans);
+		overflow-wrap: anywhere;
+	}
+	.menu-btn:not(:first-child) {
+		border-left: 1px solid var(--line);
+	}
+	.tools .menu-btn.on,
+	.tools .menu-btn:hover {
+		color: var(--metal);
+	}
+	.tools svg {
+		width: 1.25rem;
+		height: 1.25rem;
+		stroke: var(--metal);
+		fill: none;
+		stroke-width: 1.6;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
 </style>

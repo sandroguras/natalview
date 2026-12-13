@@ -11,7 +11,12 @@
 	 * under the chart data); both open the same reading view.
 	 */
 	let {
-		mode, topics, topic = $bindable(), topicName, place, sub
+		mode,
+		topics,
+		topic = $bindable(),
+		topicName,
+		place,
+		sub
 	}: {
 		mode: 'single' | 'pair';
 		/** Replaces the sub-line under the button (the sky reading names its day there). */
@@ -30,7 +35,10 @@
 
 	function toggle() {
 		open = !open;
-		if (open) tick().then(() => picker?.querySelector<HTMLButtonElement>('[aria-checked="true"]')?.focus({ preventScroll: true }));
+		if (open)
+			tick().then(() =>
+				picker?.querySelector<HTMLButtonElement>('[aria-checked="true"]')?.focus({ preventScroll: true })
+			);
 	}
 	function close() {
 		open = false;
@@ -39,8 +47,10 @@
 	function navigate(e: KeyboardEvent) {
 		const items = Array.from(picker!.querySelectorAll<HTMLButtonElement>('[role="menuitemradio"]'));
 		const i = items.indexOf(document.activeElement as HTMLButtonElement);
-		if (e.key === 'Escape') { e.stopPropagation(); close(); }
-		else if (e.key === 'ArrowDown') items[(i + 1) % items.length].focus();
+		if (e.key === 'Escape') {
+			e.stopPropagation();
+			close();
+		} else if (e.key === 'ArrowDown') items[(i + 1) % items.length].focus();
 		else if (e.key === 'ArrowUp') items[(i + items.length - 1) % items.length].focus();
 		else if (e.key === 'Home') items[0].focus();
 		else if (e.key === 'End') items[items.length - 1].focus();
@@ -51,12 +61,23 @@
 	const ready = $derived(reading.has(topic));
 	/** A saved person's chart (not the visitor's own): the button says whose reading it is. Not a sky reading,
 	 * which is about the visitor's day ("your sky"). */
-	const who = $derived(mode === 'single' && reading.mode === 'single' && people.current && !people.current.me ? people.current.name : null);
+	const who = $derived(
+		mode === 'single' && reading.mode === 'single' && people.current && !people.current.me
+			? people.current.name
+			: null
+	);
 	const label = $derived(
 		mode === 'pair'
-			? ready ? msg.reading.openPair : msg.reading.getPair
-			: who ? (ready ? msg.people.openReading(who) : msg.people.getReading(who))
-			: ready ? msg.reading.open : msg.reading.get
+			? ready
+				? msg.reading.openPair
+				: msg.reading.getPair
+			: who
+				? ready
+					? msg.people.openReading(who)
+					: msg.people.getReading(who)
+				: ready
+					? msg.reading.open
+					: msg.reading.get
 	);
 
 	function read(e: MouseEvent) {
@@ -65,46 +86,176 @@
 	}
 </script>
 
-<svelte:window onpointerdown={(e) => open && !picker?.contains(e.target as Node) && (open = false)}
-	onfocusin={(e) => open && !picker?.contains(e.target as Node) && (open = false)} />
+<svelte:window
+	onpointerdown={(e) => open && !picker?.contains(e.target as Node) && (open = false)}
+	onfocusin={(e) => open && !picker?.contains(e.target as Node) && (open = false)}
+/>
 
 <div class="picker" bind:this={picker}>
 	<span id="{id}-label">{msg.result.readingFocus}</span>
-	<button class="trigger" bind:this={trigger} aria-haspopup="menu" aria-expanded={open}
-		aria-labelledby="{id}-label {id}-value" onclick={toggle}
-		onkeydown={(e) => { if (e.key === 'ArrowDown' && !open) { e.preventDefault(); toggle(); } }}>
+	<button
+		class="trigger"
+		bind:this={trigger}
+		aria-haspopup="menu"
+		aria-expanded={open}
+		aria-labelledby="{id}-label {id}-value"
+		onclick={toggle}
+		onkeydown={(e) => {
+			if (e.key === 'ArrowDown' && !open) {
+				e.preventDefault();
+				toggle();
+			}
+		}}
+	>
 		<span id="{id}-value">{topicName(topic)}</span><span class="caret" aria-hidden="true"></span>
 	</button>
 	{#if open}
 		<div class="menu" role="menu" tabindex="-1" aria-labelledby="{id}-label" onkeydown={navigate}>
 			{#each topics as v}
-				<button role="menuitemradio" aria-checked={topic === v} tabindex="-1" onclick={() => { topic = v; close(); }}>
+				<button
+					role="menuitemradio"
+					aria-checked={topic === v}
+					tabindex="-1"
+					onclick={() => {
+						topic = v;
+						close();
+					}}
+				>
 					{topicName(v)}
-					{#if topic === v}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>{/if}
+					{#if topic === v}<svg viewBox="0 0 24 24" aria-hidden="true">
+							<path d="M5 12.5l4.5 4.5L19 7.5" />
+						</svg>{/if}
 				</button>
 			{/each}
 		</div>
 	{/if}
 </div>
 <button type="button" class="primary" onclick={read}>
-	<span>{mode === 'pair' || ready || who || sub ? label : msg.actions.free}{#if sub}<small>{sub}</small>{/if}</span>
-	<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
+	<span>
+		{mode === 'pair' || ready || who || sub ? label : msg.actions.free}{#if sub}<small>{sub}</small>{/if}
+	</span>
+	<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6" /></svg>
 </button>
 <ReadingPrivacy text={msg.reading.privacy} />
 
 <style>
-	.picker { position: relative; display: flex; justify-content: space-between; align-items: center; gap: .625rem; color: var(--dim); font-size: .875rem; margin-bottom: .875rem; }
-	.trigger { display: flex; align-items: center; gap: .625rem; padding: .5rem 1rem; min-height: 2.75rem; border: 1px solid var(--line); border-radius: var(--control-radius); background: transparent; color: var(--ink); overflow-wrap: anywhere; }
-	.trigger:hover, .trigger[aria-expanded=true] { border-color: var(--metal); transform: none; }
-	.caret { flex: none; width: .4375rem; height: .4375rem; margin-top: -.15rem; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); opacity: .7; transition: transform .2s ease; }
-	.trigger[aria-expanded=true] .caret { transform: translateY(.18rem) rotate(225deg); }
-	.menu { position: absolute; top: calc(100% + .5rem); right: 0; z-index: 5; width: max-content; min-width: min(100%,15rem); max-width: 100%; background: var(--panel); border: 1px solid var(--line); border-radius: var(--menu-radius); padding: .375rem; box-shadow: 0 1.25rem 3rem -.75rem #03061366; }
-	.menu button { display: flex; width: 100%; min-height: 2.75rem; align-items: center; justify-content: space-between; gap: .875rem; background: transparent; border: 0; border-radius: .625rem; text-align: left; padding: .625rem .875rem; font: 400 .9375rem var(--sans); color: var(--ink); }
-	.menu button:hover, .menu button:focus-visible { transform: none; background: color-mix(in srgb, var(--metal) 14%, transparent); }
-	.menu [aria-checked=true] { color: var(--metal); font-weight: 600; }
-	svg { width: 1.125rem; height: 1.125rem; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-	.primary { display: flex; align-items: center; width: 100%; background: var(--metal); border: 1px solid var(--metal); color: var(--btn-ink); justify-content: center; gap: .75rem; min-height: 3.125rem; border-radius: var(--control-radius); padding: .75rem; }
-	.primary span { font: 600 1rem var(--sans); overflow-wrap: anywhere; }
-	small { display: block; font-weight: 400; }
-	@container (max-width: 20rem) { .trigger, .picker { font-size: .8125rem; } .trigger { padding-inline: .75rem; } }
+	.picker {
+		position: relative;
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		gap: 0.625rem;
+		color: var(--dim);
+		font-size: 0.875rem;
+		margin-bottom: 0.875rem;
+	}
+	.trigger {
+		display: flex;
+		align-items: center;
+		gap: 0.625rem;
+		padding: 0.5rem 1rem;
+		min-height: 2.75rem;
+		border: 1px solid var(--line);
+		border-radius: var(--control-radius);
+		background: transparent;
+		color: var(--ink);
+		overflow-wrap: anywhere;
+	}
+	.trigger:hover,
+	.trigger[aria-expanded='true'] {
+		border-color: var(--metal);
+		transform: none;
+	}
+	.caret {
+		flex: none;
+		width: 0.4375rem;
+		height: 0.4375rem;
+		margin-top: -0.15rem;
+		border-right: 1.5px solid currentColor;
+		border-bottom: 1.5px solid currentColor;
+		transform: rotate(45deg);
+		opacity: 0.7;
+		transition: transform 0.2s ease;
+	}
+	.trigger[aria-expanded='true'] .caret {
+		transform: translateY(0.18rem) rotate(225deg);
+	}
+	.menu {
+		position: absolute;
+		top: calc(100% + 0.5rem);
+		right: 0;
+		z-index: 5;
+		width: max-content;
+		min-width: min(100%, 15rem);
+		max-width: 100%;
+		background: var(--panel);
+		border: 1px solid var(--line);
+		border-radius: var(--menu-radius);
+		padding: 0.375rem;
+		box-shadow: 0 1.25rem 3rem -0.75rem #03061366;
+	}
+	.menu button {
+		display: flex;
+		width: 100%;
+		min-height: 2.75rem;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.875rem;
+		background: transparent;
+		border: 0;
+		border-radius: 0.625rem;
+		text-align: left;
+		padding: 0.625rem 0.875rem;
+		font: 400 0.9375rem var(--sans);
+		color: var(--ink);
+	}
+	.menu button:hover,
+	.menu button:focus-visible {
+		transform: none;
+		background: color-mix(in srgb, var(--metal) 14%, transparent);
+	}
+	.menu [aria-checked='true'] {
+		color: var(--metal);
+		font-weight: 600;
+	}
+	svg {
+		width: 1.125rem;
+		height: 1.125rem;
+		flex: none;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 1.8;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+	.primary {
+		display: flex;
+		align-items: center;
+		width: 100%;
+		background: var(--metal);
+		border: 1px solid var(--metal);
+		color: var(--btn-ink);
+		justify-content: center;
+		gap: 0.75rem;
+		min-height: 3.125rem;
+		border-radius: var(--control-radius);
+		padding: 0.75rem;
+	}
+	.primary span {
+		font: 600 1rem var(--sans);
+		overflow-wrap: anywhere;
+	}
+	small {
+		display: block;
+		font-weight: 400;
+	}
+	@container (max-width: 20rem) {
+		.trigger,
+		.picker {
+			font-size: 0.8125rem;
+		}
+		.trigger {
+			padding-inline: 0.75rem;
+		}
+	}
 </style>
