@@ -8,6 +8,7 @@
 	import { pairLabels } from '$lib/content/pair';
 	import BirthForm from '$lib/form/BirthForm.svelte';
 	import { castForm } from '$lib/form/castForm';
+	import { offsetFromLink } from '$lib/form/repeatedHour';
 	import { markOwnLink, markPairNextLink, saveDraft, takeDraft, takeOwnLink } from '$lib/form/draft';
 	import HomeTabs from '$lib/form/HomeTabs.svelte';
 	import ToolLinks from '$lib/form/ToolLinks.svelte';
@@ -225,7 +226,7 @@
 					date: link.date,
 					time: link.time,
 					place,
-					offsetOverrideMinutes: link.offsetMinutes,
+					...offsetFromLink(link, place),
 					settings: { ...DEFAULT_SETTINGS }
 				}
 			: null;

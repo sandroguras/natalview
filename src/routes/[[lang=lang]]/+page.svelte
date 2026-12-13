@@ -80,6 +80,7 @@
 		type Pill
 	} from '$lib/form/homeTabs';
 	import { castForm } from '$lib/form/castForm';
+	import { offsetFromLink } from '$lib/form/repeatedHour';
 	import { findCrossAspects, type CrossAspect } from '$lib/astro/synastry';
 	import { pairLabels, PAIR_TOPICS, type PairTopic } from '$lib/content/pair';
 	import { loadSynastry } from '$lib/content/synastry';
@@ -397,8 +398,8 @@
 				date: short.date,
 				time: short.time,
 				settings: short.settings,
-				offsetOverrideMinutes: short.offsetMinutes,
-				place
+				place,
+				...offsetFromLink(short, place)
 			};
 			// Back from the Vedic page with a chart this page has already built: shown finished, not built again.
 			if (own) await cast({ still: wasBuiltHere('home', form) || pairNext, crossed: true });
@@ -463,8 +464,8 @@
 		date: l.date,
 		time: l.time,
 		settings: l.settings,
-		offsetOverrideMinutes: l.offsetMinutes,
-		place
+		place,
+		...offsetFromLink(l, place)
 	});
 
 	/**

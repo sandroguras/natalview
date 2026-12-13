@@ -10,6 +10,7 @@ export interface BirthTimeInput {
 	/** IANA zone id */
 	tz: string;
 	lon: number;
+	/** An offset to use instead of the zone's. One of a repeated hour's two, to the minute, is that hour. */
 	offsetOverrideMinutes?: number;
 	overlap?: 'earlier' | 'later';
 }
@@ -27,6 +28,8 @@ export type BirthTimeResult =
 			lmt: boolean;
 			pre1970: boolean;
 			timeKnown: boolean;
+			/** The clocks went through this time twice, and the offset is one of the two: the zone can't say which. */
+			repeated: boolean;
 			yearNote: 'none' | 'limited-testing';
 	  }
 	| { status: 'overlap'; earlierOffsetMinutes: number; laterOffsetMinutes: number }
@@ -60,6 +63,34 @@ function lmtEnd(rules: unknown): number | null {
 	return untils[0];
 }
 
+/**
+ * What the zone says about a local time: its offsets (two when the clocks went through it twice, none when they
+ * skipped it), and whether it was still on local mean time.
+ */
+function zoneTime(tz: string, local: LocalDateTime) {
+	const rules = ZoneId.of(tz).rules();
+	const valid = rules.validOffsets(local);
+	const end = lmtEnd(rules);
+	const lmt = end !== null && local.toInstant(valid[0] ?? ZoneOffset.UTC).toEpochMilli() < end;
+	return { rules, valid, lmt };
+}
+
+const toMinutes = (offset: ZoneOffset) => Math.round(offset.totalSeconds() / 60);
+
+/**
+ * The one of a repeated hour's two offsets that `minutes` stands for; null at any other time, or in a zone that can't
+ * be read.
+ */
+function repeatedHour(tz: string, local: LocalDateTime, minutes: number) {
+	try {
+		const { rules, valid, lmt } = zoneTime(tz, local);
+		const offset = !lmt && valid.length === 2 ? valid.find((o) => toMinutes(o) === minutes) : undefined;
+		return offset ? { offset, dst: rules.isDaylightSavings(local.toInstant(offset)) } : null;
+	} catch {
+		return null;
+	}
+}
+
 export function resolveBirthTime(input: BirthTimeInput): BirthTimeResult {
 	const [y, mo, d] = input.date.split('-').map(Number);
 	if (y < 1800 || y > 2399) return { status: 'out-of-range' };
@@ -70,15 +101,16 @@ export function resolveBirthTime(input: BirthTimeInput): BirthTimeResult {
 	let offsetSeconds: number;
 	let dst = false;
 	let lmt = false;
+	let repeated = false;
 
 	if (input.offsetOverrideMinutes !== undefined) {
-		offsetSeconds = input.offsetOverrideMinutes * 60;
+		const hour = repeatedHour(input.tz, local, input.offsetOverrideMinutes);
+		repeated = hour !== null;
+		dst = hour?.dst ?? false;
+		offsetSeconds = hour ? hour.offset.totalSeconds() : input.offsetOverrideMinutes * 60;
 	} else {
-		const rules = ZoneId.of(input.tz).rules();
-		const valid = rules.validOffsets(local);
-		const probe = local.toInstant(valid[0] ?? ZoneOffset.UTC);
-		const end = lmtEnd(rules);
-		if (end !== null && probe.toEpochMilli() < end) {
+		const { rules, valid, lmt: meanTime } = zoneTime(input.tz, local);
+		if (meanTime) {
 			lmt = true;
 			offsetSeconds = Math.round(input.lon * 240);
 		} else if (valid.length === 0) {
@@ -87,12 +119,13 @@ export function resolveBirthTime(input: BirthTimeInput): BirthTimeResult {
 		} else if (valid.length === 2 && !input.overlap) {
 			return {
 				status: 'overlap',
-				earlierOffsetMinutes: valid[0].totalSeconds() / 60,
-				laterOffsetMinutes: valid[1].totalSeconds() / 60
+				earlierOffsetMinutes: toMinutes(valid[0]),
+				laterOffsetMinutes: toMinutes(valid[1])
 			};
 		} else {
 			const chosen = valid.length === 2 && input.overlap === 'later' ? valid[1] : valid[0];
 			offsetSeconds = chosen.totalSeconds();
+			repeated = valid.length === 2;
 			dst = rules.isDaylightSavings(local.toInstant(chosen));
 		}
 	}
@@ -102,7 +135,12 @@ export function resolveBirthTime(input: BirthTimeInput): BirthTimeResult {
 	const utcIso = `${utc.year()}-${pad(utc.monthValue())}-${pad(utc.dayOfMonth())}T${pad(utc.hour())}:${pad(utc.minute())}:${pad(utc.second())}Z`;
 	return {
 		status: 'ok',
-		jdUT: julianDayUT(utc.year(), utc.monthValue(), utc.dayOfMonth(), utc.hour() + utc.minute() / 60 + utc.second() / 3600),
+		jdUT: julianDayUT(
+			utc.year(),
+			utc.monthValue(),
+			utc.dayOfMonth(),
+			utc.hour() + utc.minute() / 60 + utc.second() / 3600
+		),
 		utcIso,
 		offsetSeconds,
 		offsetMinutes: Math.round(offsetSeconds / 60),
@@ -110,6 +148,7 @@ export function resolveBirthTime(input: BirthTimeInput): BirthTimeResult {
 		lmt,
 		pre1970: y < 1970,
 		timeKnown,
+		repeated,
 		yearNote: y < 1900 || y > 2100 ? 'limited-testing' : 'none'
 	};
 }
