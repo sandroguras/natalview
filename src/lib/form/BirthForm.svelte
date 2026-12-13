@@ -384,7 +384,6 @@
 		padding: 0.625rem 0.75rem;
 		outline: 0;
 		border-radius: 0.625rem;
-		color-scheme: light dark;
 	}
 	select {
 		background-color: var(--bg);

@@ -24,7 +24,10 @@
   --cjk-serif: 'Hiragino Mincho ProN', 'Noto Serif CJK JP', 'Yu Mincho';
 }
 
+/* color-scheme: checkboxes, the time field, select lists and scrollbars are drawn by the browser; tied to the theme
+   here, they follow the site's own switch instead of the device. Only these two rules set it. */
 :root[data-theme='dark'] {
+  color-scheme: dark;
   --laser: #ffe7b0;
   --laser-core: #ffffff;
   --bg: #0c101d;
@@ -58,6 +61,7 @@
     radial-gradient(1px 1px at 94% 80%, #efe6d466 50%, transparent 51%);
 }
 :root[data-theme='light'] {
+  color-scheme: light;
   --laser: #d4471c;
   --laser-core: #fff6e6;
   --bg: #f8f6f2;
