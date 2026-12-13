@@ -25,6 +25,7 @@
 	.t {
 		min-width: 0;
 		overflow-wrap: anywhere;
+		word-break: keep-all;
 	}
 	/* In the pair panel on phones the chip shares the row with the other person's: where the sign's name doesn't fit
 	   beside its glyph, the glyph goes above it and the word stays whole. Only a saved name longer than the chip breaks. */
@@ -32,15 +33,11 @@
 		.chip {
 			flex-wrap: wrap;
 			row-gap: 0;
+			padding-inline: 0.375rem;
 		}
 		.t {
 			flex: 1 1 min-content;
 			overflow-wrap: break-word;
-		}
-	}
-	@container (max-width: 20.5rem) {
-		.chip {
-			padding-inline: 0.375rem;
 		}
 	}
 	.chip.a {

@@ -94,29 +94,31 @@
 
 <svelte:window onkeydown={(e) => e.key === 'Escape' && (open = null)} />
 
-<div class="tools">
-	{@render save?.()}
-	<button
-		class="menu-btn"
-		class:on={open === 'download'}
-		aria-expanded={open === 'download'}
-		aria-controls="{ids}-download-{place}"
-		onclick={() => toggle('download')}
-		disabled={imageBusy}
-	>
-		<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5" /></svg>
-		{imageBusy ? msg.buttons.preparingImage : msg.buttons.download}
-	</button>
-	<button
-		class="menu-btn"
-		class:on={open === 'share'}
-		aria-expanded={open === 'share'}
-		aria-controls="{ids}-share-{place}"
-		onclick={() => toggle('share')}
-	>
-		<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V2m-5 5 5-5 5 5M7 10H4v11h16V10h-3" /></svg>
-		{msg.buttons.share}
-	</button>
+<div class="room">
+	<div class="tools">
+		{@render save?.()}
+		<button
+			class="menu-btn"
+			class:on={open === 'download'}
+			aria-expanded={open === 'download'}
+			aria-controls="{ids}-download-{place}"
+			onclick={() => toggle('download')}
+			disabled={imageBusy}
+		>
+			<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5" /></svg>
+			{imageBusy ? msg.buttons.preparingImage : msg.buttons.download}
+		</button>
+		<button
+			class="menu-btn"
+			class:on={open === 'share'}
+			aria-expanded={open === 'share'}
+			aria-controls="{ids}-share-{place}"
+			onclick={() => toggle('share')}
+		>
+			<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V2m-5 5 5-5 5 5M7 10H4v11h16V10h-3" /></svg>
+			{msg.buttons.share}
+		</button>
+	</div>
 </div>
 {#if open === 'download'}
 	<Drawer id="{ids}-download-{place}" onclosed={closed}>
@@ -158,15 +160,21 @@
 			min-height: 2.75rem;
 		}
 	}
-	/* 1fr, not minmax(0, 1fr): equal columns, but none narrower than its longest word. The size and the side padding
+	/* The row measures the room it has itself, in the panel and under the chart data alike. */
+	.room {
+		container-type: inline-size;
+		margin-top: 1rem;
+	}
+	/* 1fr, not minmax(0, 1fr): equal columns, but none narrower than its longest word. The --tool sizes
 	   are shared with Save (SavePerson), so the three stay alike. */
 	.tools {
 		--tool-size: 0.8125rem;
 		--tool-pad: 0.25rem;
+		--tool-height: 3.5rem;
+		--tool-flow: column;
 		display: grid;
 		grid-template-columns: repeat(2, 1fr);
 		padding: 0.75rem 0;
-		margin-top: 1rem;
 		border-block: 1px solid var(--line);
 	}
 	.tools:has(:global(.save)) {
@@ -179,8 +187,8 @@
 		gap: 0.5rem;
 		background: transparent;
 		color: var(--ink);
-		min-height: 3.5rem;
-		flex-direction: column;
+		min-height: var(--tool-height);
+		flex-direction: var(--tool-flow);
 		padding: 0.25rem var(--tool-pad);
 		border: 0;
 		border-radius: 0;
@@ -203,29 +211,62 @@
 		stroke-linecap: round;
 		stroke-linejoin: round;
 	}
-	/* Phones: a long word ("Herunterladen") takes room from the short ones before it comes near the dividers. The
-	   longest three, "Перейменувати", "Завантажити" and "Поділитися", need smaller letters to stay whole. */
+	/* Phones: a long word ("Herunterladen") takes room from the short ones before it comes near the dividers. With
+	   "Rename" in the row, Russian and Ukrainian ("Перейменувати", "Завантажити", "Поділитися") are the longest three:
+	   each gets smaller letters just before they would leave the row. Change a word or a size here, and measure every
+	   width from 320px up: between two steps the row can stick out while every word stays whole. */
 	@container (max-width: 20rem) {
 		.tools {
 			--tool-pad: 0.375rem;
 		}
 	}
-	@container (max-width: 18.5rem) {
-		.tools:has(:global(.save)):lang(uk) {
+	@container (min-width: 15.5rem) and (max-width: 19.5rem) {
+		.tools:has(:global(.saved)):lang(uk) {
 			--tool-size: 0.75rem;
 			--tool-pad: 0.3125rem;
 		}
 	}
-	@container (max-width: 17.5rem) {
-		.tools {
+	@container (min-width: 15.5rem) and (max-width: 18.25rem) {
+		.tools:has(:global(.saved)):lang(ru) {
 			--tool-size: 0.75rem;
 		}
-		.tools:has(:global(.save)):lang(ru) {
+	}
+	@container (min-width: 15.5rem) and (max-width: 17.5rem) {
+		.tools:has(:global(.save)) {
+			--tool-size: 0.75rem;
+		}
+		.tools:has(:global(.saved)):lang(ru) {
 			--tool-size: 0.6875rem;
 		}
-		.tools:has(:global(.save)):lang(uk) {
+		.tools:has(:global(.saved)):lang(uk) {
 			--tool-size: 0.6875rem;
 			--tool-pad: 0.1875rem;
+		}
+	}
+	/* Larger text in the browser, or a screen under 320px: one under another, the icon beside the word, and the same
+	   for the two buttons of the open Save form. */
+	@container (max-width: 15.5rem) {
+		.tools:has(:global(.save)) {
+			--tool-flow: row;
+			--tool-height: 2.75rem;
+			--tool-after: 0.75rem;
+			--tool-two: 1fr;
+			grid-template-columns: minmax(0, 1fr);
+		}
+		.tools:has(:global(.save)) .menu-btn {
+			border-left: 0;
+			border-top: 1px solid var(--line);
+		}
+	}
+	@container (max-width: 12.5rem) {
+		.tools {
+			--tool-flow: row;
+			--tool-height: 2.75rem;
+			grid-template-columns: minmax(0, 1fr);
+		}
+		.menu-btn:not(:first-child) {
+			border-left: 0;
+			border-top: 1px solid var(--line);
 		}
 	}
 </style>

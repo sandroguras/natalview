@@ -144,14 +144,26 @@
 		display: flex;
 		justify-content: space-between;
 		align-items: center;
-		gap: 0.625rem;
+		flex-wrap: wrap;
+		gap: 0.375rem 0.625rem;
 		color: var(--dim);
 		font-size: 0.875rem;
 		margin-bottom: 0.875rem;
 	}
-	/* Words stay whole. The focus is never narrower than its longest word: the title beside it wraps instead.
-	   keep-all is for Chinese and Japanese, which otherwise break anywhere (Japanese marks its breaks, see ja.ts). */
-	.picker {
+	/* Words stay whole. The focus takes the room it needs and the title beside it wraps; where their longest words
+	   don't fit side by side (larger text in the browser), the focus goes under the title. */
+	.picker > span {
+		flex: 1 1 min-content;
+	}
+	.trigger {
+		flex: 999 1 min-content;
+		min-width: 0;
+		max-width: max-content;
+		overflow-wrap: break-word;
+	}
+	/* Chinese and Japanese, which otherwise break anywhere (Japanese marks its breaks, see ja.ts). */
+	.picker,
+	.primary {
 		word-break: keep-all;
 	}
 	.trigger {
@@ -248,9 +260,6 @@
 	.primary span {
 		font: 600 1rem var(--sans);
 		overflow-wrap: anywhere;
-	}
-	.primary:lang(ja) {
-		word-break: keep-all;
 	}
 	small {
 		display: block;

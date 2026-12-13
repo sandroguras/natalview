@@ -323,7 +323,7 @@
 		font: italic 400 0.8125rem var(--sans);
 		color: var(--faint);
 	}
-	@container (max-width: 20.5rem) {
+	@container (max-width: 22rem) {
 		.big3 {
 			column-gap: 0.5rem;
 		}

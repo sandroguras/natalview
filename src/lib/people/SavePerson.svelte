@@ -63,6 +63,7 @@
 	<button
 		type="button"
 		class="save"
+		class:saved
 		onclick={() => (open ? close() : start())}
 		aria-expanded={open}
 		aria-label={saved ? m.savedAs(saved.name) + ' · ' + m.rename : m.save}
@@ -109,11 +110,11 @@
 	}
 	.save {
 		display: flex;
-		flex-direction: column;
+		flex-direction: var(--tool-flow, column);
 		align-items: center;
 		justify-content: center;
 		gap: 0.5rem;
-		min-height: 3.5rem;
+		min-height: var(--tool-height, 3.5rem);
 		padding: 0.25rem var(--tool-pad, 0.25rem);
 		border: 0;
 		background: transparent;
@@ -136,7 +137,7 @@
 	.ask {
 		grid-column: 1 / -1;
 		grid-row: 2;
-		margin-top: 0.75rem;
+		margin: 0.75rem 0 var(--tool-after, 0);
 		padding: 0.875rem;
 		border: 1px solid var(--metal);
 		border-radius: var(--menu-radius);
@@ -185,7 +186,7 @@
 	}
 	.two {
 		display: grid;
-		grid-template-columns: 1fr 1.4fr;
+		grid-template-columns: var(--tool-two, 1fr 1.4fr);
 		gap: 0.5rem;
 		margin-top: 0.75rem;
 		word-break: keep-all;
