@@ -3,6 +3,7 @@
 	import { i18n } from '$lib/i18n/locale.svelte';
 	import { pagePath, type SitePage } from '$lib/i18n/locales';
 	import { tabSwitchProps } from '$lib/share/pairState';
+	import { accessibleName } from '$lib/ui/accessibleName';
 	import { warmLink } from '$lib/ui/warm';
 	import { warmMap, warmMapLink } from '$lib/map/warmMap';
 	import type { HomeTab, Pill } from './homeTabs';
@@ -44,7 +45,7 @@
 	const isLink = (key: Pill) => hrefs?.[key] !== undefined || (key !== current && !inPage(key));
 	const href = (key: Pill) => hrefs?.[key] ?? pagePath(i18n.locale, PILL_PAGE[key]);
 	const label = (key: Pill) => m.home[key];
-	const fullLabel = (key: Pill) => m.home[`${key}Full`];
+	const fullLabel = (key: Pill) => accessibleName(label(key), m.home[`${key}Full`]);
 
 	function pick(next: HomeTab) {
 		if (next === tab) return;
