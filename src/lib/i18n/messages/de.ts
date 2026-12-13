@@ -88,7 +88,9 @@ const de: Messages = {
 		themeToggle: 'Zwischen hellem und dunklem Modus wechseln',
 		light: 'Hell',
 		dark: 'Dunkel',
-		language: 'Sprache'
+		language: 'Sprache',
+		blog: 'Blog',
+		blogFull: 'Blog auf Englisch'
 	},
 	form: {
 		date: 'Datum',

@@ -3,21 +3,22 @@
  *   1992-06-03_0740_lisbon-2267057                  date, time, city slug + GeoNames id
  *   1992-06-03_x_lisbon-2267057                     unknown time
  *   1992-06-03_0740_38.7167,-9.1333,Europe/Lisbon   coordinates and zone instead of a city
- *   …_sidereal_koch_mean-node_utc+0400              settings that differ from LINK_BASE, hand-set offset
+ *   …_sidereal_koch_mean-node_utc+0400              settings that differ from LINK_BASE, the offset if set
  * The slug tells the site which small place shard to load to find the id.
  */
 import type { ChartSettings, HouseSystem } from '$lib/astro/types';
 import { normalize } from '$lib/places/normalize';
 import { validZone, type ShareState } from './link';
 
-export type ShortPlace = { kind: 'id'; id: number; slug: string } | { kind: 'coords'; lat: number; lon: number; tz: string };
+export type ShortPlace =
+	{ kind: 'id'; id: number; slug: string } | { kind: 'coords'; lat: number; lon: number; tz: string };
 
 export interface ShortLink {
 	date: string;
 	time: string | null;
 	place: ShortPlace;
 	settings: ChartSettings;
-	/** Present only when the visitor typed the offset by hand. */
+	/** Present only when the visitor typed the offset by hand, or picked one of a repeated hour's two. */
 	offsetMinutes?: number;
 }
 
@@ -32,13 +33,16 @@ export const LINK_BASE: ChartSettings = { zodiac: 'tropical', houseSystem: 'plac
 
 /** "São Paulo, São Paulo, Brazil" → "sao-paulo". */
 export function placeSlug(label: string): string {
-	const s = normalize(label.split(',')[0]).replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-+|-+$/g, '');
+	const s = normalize(label.split(',')[0])
+		.replace(/[^\p{L}\p{N}]+/gu, '-')
+		.replace(/^-+|-+$/g, '');
 	return s || 'place';
 }
 
 export function encodeShort(l: ShortLink): string {
 	const time = l.time ? l.time.replace(':', '') : 'x';
-	const place = l.place.kind === 'id' ? `${l.place.slug}-${l.place.id}` : `${l.place.lat},${l.place.lon},${l.place.tz}`;
+	const place =
+		l.place.kind === 'id' ? `${l.place.slug}-${l.place.id}` : `${l.place.lat},${l.place.lon},${l.place.tz}`;
 	const parts = [l.date, time, place];
 	if (l.settings.zodiac !== LINK_BASE.zodiac) parts.push('sidereal');
 	if (l.settings.houseSystem !== LINK_BASE.houseSystem) parts.push(l.settings.houseSystem);
@@ -159,7 +163,11 @@ export function parsePair(fragment: string): PairLink | null {
 	const a = readShort(sides[0]);
 	const b = readShort(sides[1]);
 	if (!a || !b) return null;
-	if (b.settings.zodiac !== LINK_BASE.zodiac || b.settings.houseSystem !== LINK_BASE.houseSystem || b.settings.node !== LINK_BASE.node) {
+	if (
+		b.settings.zodiac !== LINK_BASE.zodiac ||
+		b.settings.houseSystem !== LINK_BASE.houseSystem ||
+		b.settings.node !== LINK_BASE.node
+	) {
 		return null;
 	}
 	return { a, b: { ...b, settings: { ...a.settings } } };

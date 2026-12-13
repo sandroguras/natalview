@@ -19,6 +19,7 @@
 		wasBuiltHere
 	} from '$lib/form/draft';
 	import HomeTabs from '$lib/form/HomeTabs.svelte';
+	import { offsetFromLink } from '$lib/form/repeatedHour';
 	import ToolLinks from '$lib/form/ToolLinks.svelte';
 	import type { BirthFormValue } from '$lib/form/types';
 	import { i18n } from '$lib/i18n/locale.svelte';
@@ -260,7 +261,7 @@
 			date: link.date,
 			time: link.time,
 			place,
-			offsetOverrideMinutes: link.offsetMinutes,
+			...offsetFromLink(link, place),
 			settings: { ...(carried ?? form.settings), node: link.settings.node }
 		};
 		// Back from the Western page with a chart this page has already built: shown finished, not built again.
