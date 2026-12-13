@@ -67,13 +67,14 @@ export function samePerson(a: BirthFormValue, b: BirthFormValue): boolean {
 }
 
 /**
- * The same offset, if one was set. The answer for a repeated hour is compared as such where both have it: people saved
- * before its offset was kept with it have only the answer.
+ * The same offset, if one was set. People saved before a picked hour's offset was kept with it have only the answer:
+ * then the answers are compared.
  */
-const sameOffset = (a: BirthFormValue, b: BirthFormValue) =>
-	a.overlap && b.overlap
-		? a.overlap === b.overlap
-		: (a.offsetOverrideMinutes ?? null) === (b.offsetOverrideMinutes ?? null);
+function sameOffset(a: BirthFormValue, b: BirthFormValue): boolean {
+	const [x, y] = [a.offsetOverrideMinutes ?? null, b.offsetOverrideMinutes ?? null];
+	if (a.overlap && b.overlap && (x === null || y === null)) return a.overlap === b.overlap;
+	return x === y;
+}
 
 /**
  * The same birth: date, time, place, settings and an offset that was set (a chart saved once is not offered for saving

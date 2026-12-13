@@ -225,6 +225,14 @@ describe('My people and the charts already built', () => {
 		expect(both.map((p) => p.name)).toEqual(['Anna', 'Ben']);
 	});
 
+	it('a wrong pick corrected by hand, as saved before, is the hour of the typed offset', () => {
+		const corrected: BirthFormValue = { ...savedSecond, offsetOverrideMinutes: 120 };
+		expect(sameBirth(corrected, fromLink(corrected))).toBe(true);
+		expect(sameBirth(corrected, fromLink(first))).toBe(true);
+		expect(sameBirth(corrected, fromLink(second))).toBe(false);
+		expect(sameBirth({ ...savedSecond, offsetOverrideMinutes: 300 }, fromLink(second))).toBe(false);
+	});
+
 	it('an answer left over from another place does not make another birth', () =>
 		expect(sameBirth({ ...ordinary, overlap: 'later' }, ordinary)).toBe(true));
 
