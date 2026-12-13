@@ -1,9 +1,9 @@
-import { GUIDES } from '$lib/content/guides';
+import { BLOG, GUIDES } from '$lib/content/guides';
 import { SITE_URL } from '$lib/site';
 import { LOCALES, SITE_PAGES, pagePath } from './locales';
 
 /**
- * The sitemap: a plain list of every page in every language, then the guides (English only). lastmod is the day the site was built: every page is
+ * The sitemap: a plain list of every page in every language, then the blog and its guides (English only). lastmod is the day the site was built: every page is
  * built from the same code on each deploy, so that is when they last changed. The language versions of each page
  * are named in its own head (hreflang, see head.ts), so the sitemap doesn't repeat them.
  */
@@ -11,6 +11,7 @@ export function sitemapXml(built: Date): string {
 	const lastmod = built.toISOString().slice(0, 10);
 	const paths = [
 		...SITE_PAGES.flatMap((page) => LOCALES.map((l) => pagePath(l, page))),
+		BLOG.path,
 		...GUIDES.map((g) => g.path)
 	];
 	const urls = paths.map(
