@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { nextView, pairStartProps, tabSwitchProps, type View, type ViewEvent } from './pairState';
+import { markOwnChart, takeOwnChart } from '$lib/form/draft';
+import { encodePair, LINK_BASE, type PairLink } from './short';
+import { nextView, pairLinkOpening, pairStartProps, tabSwitchProps, type View, type ViewEvent } from './pairState';
 
 const VIEWS: View[] = ['single', 'second', 'pair'];
 
@@ -36,5 +38,61 @@ describe('analytics props for the home tabs', () => {
 	});
 	it('names the Vedic page as a tab too', () => {
 		expect(tabSwitchProps('vedic', 'click')).toEqual({ tab: 'vedic', via: 'click' });
+	});
+});
+
+describe('a pair link in the address: the visitor’s own, or shared with them', () => {
+	const memory = () => {
+		const m = new Map<string, string>();
+		return {
+			getItem: (k: string) => m.get(k) ?? null,
+			setItem: (k: string, v: string) => void m.set(k, v),
+			removeItem: (k: string) => void m.delete(k)
+		};
+	};
+	const settings = { ...LINK_BASE, node: 'mean' as const };
+	const two: PairLink = {
+		a: { date: '1985-03-10', time: '09:15', place: { kind: 'id', id: 2267057, slug: 'lisbon' }, settings },
+		b: { date: '1988-07-22', time: '18:40', place: { kind: 'id', id: 3081368, slug: 'wrocław' }, settings }
+	};
+	const pair = encodePair(two);
+	/** As the browser reports it: "wrocław" comes back percent-encoded. */
+	const address = `#${encodeURI(pair)}`;
+	const open = (hash: string, s: ReturnType<typeof memory>) => pairLinkOpening(takeOwnChart(hash, s));
+	const asShared = {
+		first: { instant: true },
+		second: { instant: true },
+		opened: 'open_shared_pair',
+		partly: 'open_shared'
+	};
+
+	it('the visitor’s own pair, from their map for two, opens as theirs and is not counted as a shared link', () => {
+		const s = memory();
+		markOwnChart(pair, s);
+		expect(open(address, s)).toEqual({
+			first: { still: true, crossed: true },
+			second: { instant: false },
+			opened: null,
+			partly: null
+		});
+	});
+
+	it('someone else’s pair opens as shared and is counted, whole or with only the first chart', () => {
+		expect(open(address, memory())).toEqual(asShared);
+	});
+
+	it('the note works once: the same link opened later in the tab is a shared one', () => {
+		const s = memory();
+		markOwnChart(pair, s);
+		open(address, s);
+		expect(open(address, s)).toEqual(asShared);
+	});
+
+	it('another pair does not pass for the visitor’s own, and uses the note up', () => {
+		const s = memory();
+		markOwnChart(pair, s);
+		const other = encodePair({ a: two.b, b: two.a });
+		expect(open(`#${encodeURI(other)}`, s)).toEqual(asShared);
+		expect(open(address, s)).toEqual(asShared);
 	});
 });
