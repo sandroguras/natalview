@@ -9,6 +9,7 @@
 	import { carryHash, switchHref } from '$lib/i18n/switch';
 	import { markOwnLink, saveDraft, saveHomeDraft } from '$lib/form/draft';
 	import { onScreen } from '$lib/share/current.svelte';
+	import { accessibleName } from './accessibleName';
 	import { fadeOutThen } from './pageFade';
 
 	/** The page on screen: switching language stays on it. */
@@ -97,7 +98,7 @@
 		bind:this={trigger}
 		aria-haspopup="menu"
 		aria-expanded={open}
-		aria-label={i18n.m.header.language}
+		aria-label={accessibleName(LOCALE_INFO[i18n.locale].short, i18n.m.header.language)}
 		onclick={(e) => toggle(e.detail === 0)}
 		onkeydown={(e) => e.key === 'ArrowDown' && !open && (e.preventDefault(), toggle(true))}
 	>

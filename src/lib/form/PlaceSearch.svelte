@@ -272,7 +272,9 @@
 		color: var(--dim);
 		font-size: 0.8125rem;
 	}
+	/* At least 24px tall for a mouse too (WCAG 2.5.8); touch gets 44px below. */
 	.link {
+		min-height: 1.5rem;
 		background: none;
 		border: 0;
 		padding: 0.375rem 0 0;

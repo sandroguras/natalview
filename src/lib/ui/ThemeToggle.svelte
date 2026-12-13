@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { i18n } from '$lib/i18n/locale.svelte';
 	import { onMount } from 'svelte';
+	import { accessibleName } from './accessibleName';
 	import { applyTheme, nextTheme, type Theme } from './theme';
 	import { track } from '$lib/analytics';
 
@@ -15,9 +16,10 @@
 		track('theme_toggle', { theme });
 	}
 	const m = $derived(i18n.m);
+	const name = $derived(accessibleName(theme === 'dark' ? m.header.light : m.header.dark, m.header.themeToggle));
 </script>
 
-<button class="mode" onclick={toggle} aria-label={m.header.themeToggle}>
+<button class="mode" onclick={toggle} aria-label={name}>
 	{#if theme === 'dark'}
 		<svg
 			viewBox="0 0 24 24"

@@ -223,6 +223,14 @@ html.fade-in body {
   }
 }
 
+/* The page between the header and the footer, laid out as the body lays out its own children. */
+main.page {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
 /* Chart entry typography shared by Natal, Match, Vedic and Map. */
 .chart-panel {
   container-type: inline-size;
