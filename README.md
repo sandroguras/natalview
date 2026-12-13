@@ -81,6 +81,10 @@ English, Russian, Ukrainian, Polish, Romanian, German, French, Italian, Spanish,
 
 Every page names its other language versions (hreflang). `/sitemap.xml` is a plain list of every page in every language, each with the day of the last deploy as its date, and `/robots.txt` points to it. The four tool pages end with "Questions people ask", given to search engines as FAQ markup too, and with links to the three other tools (`src/lib/form/ToolLinks.svelte`), which take the chart on screen along as the switch over the form does. Titles and intro lines use the words people search for in each language ("birth chart calculator", "натальная карта онлайн"), not a literal translation; `head.test.ts` keeps titles and descriptions short enough for search results.
 
+**Guides**
+
+Articles for narrower searches, in English only, at `/guides/…/`. The first one is how to give a birth chart to ChatGPT or Claude. They are not among the pages with language versions (`SITE_PAGES`): no hreflang, no redirect by browser language. `src/lib/content/guides.ts` lists them for the sitemap and holds their titles, and `ToolLinks` links to them on the English pages. The example in the article is checked against the real file the site makes (`guides.test.ts`), so a change to the file's format means a change to the article.
+
 **Support**
 - "Buy me a coffee" at the end of each reading, in the footer and in the Deep reading dialog: [buymeacoffee.com/sandroguras](https://buymeacoffee.com/sandroguras).
 - The Telegram bot (readings for Stars) on all three result panels, beside Download and Share: the chart's and the Vedic chart's ("Your chart in Telegram") and the pair's, which names the bot's compatibility reading. Also where the free questions run out, and in the footer. Each is counted as `click_bot` with its place: `result`, `vedic`, `pair`, `question`, `footer`.
