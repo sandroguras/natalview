@@ -3,10 +3,13 @@
 
 	/** One person of a pair as a chip: their quiet colour around their Sun sign's glyph and label ("Leo", "Gemini 1"). */
 	let { who, sign, label }: { who: 'a' | 'b'; sign: number; label: string } = $props();
+
+	// Safari keeps "山羊座（Anna）" together as one word and then breaks the name: this mark lets the bracket start a line.
+	const text = $derived(label.replace('（', '\u200b（'));
 </script>
 
 <span class="chip {who}">
-	<span class="sym" aria-hidden="true">{SIGN_GLYPHS[sign]}</span><span class="t">{label}</span>
+	<span class="sym" aria-hidden="true">{SIGN_GLYPHS[sign]}</span><span class="t">{text}</span>
 </span>
 
 <style>
