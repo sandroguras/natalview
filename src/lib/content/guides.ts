@@ -3,12 +3,15 @@
  * (SITE_PAGES): no language versions, so no hreflang and no redirect by browser language. Their prose is in the page
  * itself; here is what other code needs too (the sitemap, the link under the tools, the tests).
  */
-export interface Guide {
-	path: `/guides/${string}/`;
-	/** The article's own heading, also the text of links to it. */
+export interface GuidePage {
+	path: '/guides/' | `/guides/${string}/`;
+	/** The page's own heading, also the text of links to an article. */
 	heading: string;
 	title: string;
 	description: string;
+}
+
+export interface Guide extends GuidePage {
 	/** The day it first went out, YYYY-MM-DD. */
 	published: string;
 }
@@ -22,7 +25,17 @@ export const AI_GUIDE: Guide = {
 	published: '2026-12-13'
 };
 
+/** Newest first: the order of the list. */
 export const GUIDES: readonly Guide[] = [AI_GUIDE];
+
+/** The list of the guides, "Blog" on the site (the link in the header and the footer). */
+export const BLOG: GuidePage = {
+	path: '/guides/',
+	heading: 'Blog',
+	title: 'Blog: guides to your birth chart | NatalView',
+	description:
+		'Plain guides to birth charts: how to get an exact chart, what to ask ChatGPT or Claude about it, and how to check the answer.'
+};
 
 /**
  * The invented person of the guide (3 June 1992, 07:40, Lisbon): what Claude Sonnet 5.5 gave for the chart from memory,

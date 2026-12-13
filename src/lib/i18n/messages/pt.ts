@@ -69,7 +69,9 @@ const pt: Messages = {
 		themeToggle: 'Alternar entre modo claro e escuro',
 		light: 'Claro',
 		dark: 'Escuro',
-		language: 'Idioma'
+		language: 'Idioma',
+		blog: 'Blog',
+		blogFull: 'Blog em inglês'
 	},
 	form: {
 		date: 'Data',

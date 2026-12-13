@@ -1,5 +1,6 @@
 import type { ChartSettings } from '$lib/astro/types';
 import type { HomeTab } from '$lib/form/homeTabs';
+import type { PairOrigin } from './ownPairs';
 
 /**
  * What the panel shows: one chart, the second person's form over it, or the pair. Pure, so the page's few
@@ -30,16 +31,22 @@ export const tabSwitchProps = (tab: HomeTab | 'vedic' | 'map', via: 'click' | 'l
 export const pairCastProps = (s: ChartSettings) => ({ zodiac: s.zodiac, houseSystem: s.houseSystem });
 
 /**
- * How a pair link in the address opens. The visitor's own pair, carried over from their map for two, opens finished
- * but as one made here: not marked as shared, and not counted as an opened link. Someone else's is marked as shared
- * and counted: as a pair, or as one shared chart when the second could not be opened (`partly`).
+ * How a pair link in the address opens. A pair the visitor made (here, or on their map for two) opens finished but as
+ * one made here: not marked as shared, and not counted as an opened link; a first chart that was shared with them
+ * stays marked as such. Someone else's pair is marked as shared and counted: as a pair, or as one shared chart when
+ * the second could not be opened (`partly`).
  */
-export const pairLinkOpening = (own: boolean) =>
-	own
-		? ({ first: { still: true, crossed: true }, second: { instant: false }, opened: null, partly: null } as const)
-		: ({
+export const pairLinkOpening = (origin: PairOrigin) =>
+	origin === 'shared'
+		? ({
 				first: { instant: true },
 				second: { instant: true },
 				opened: 'open_shared_pair',
 				partly: 'open_shared'
+			} as const)
+		: ({
+				first: origin === 'own' ? { still: true, crossed: true } : { instant: true, crossed: true },
+				second: { still: true },
+				opened: null,
+				partly: null
 			} as const);

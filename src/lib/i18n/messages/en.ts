@@ -58,7 +58,10 @@ const en = {
 		themeToggle: 'Switch between light and dark mode',
 		light: 'Light',
 		dark: 'Dark',
-		language: 'Language'
+		language: 'Language',
+		/** The link to the blog; `blogFull` says that its articles are in English, where that isn’t the page’s language. */
+		blog: 'Blog',
+		blogFull: 'Blog'
 	},
 	form: {
 		date: 'Date',
