@@ -41,7 +41,9 @@ describe('renderWheel', () => {
 	});
 
 	it('has the same texts as the wheel on the page', () => {
-		expect(svgTexts(renderWheel(chart))).toEqual(svgTexts(readFileSync('src/lib/i18n/__fixtures__/wheel-page.en.svg', 'utf8')));
+		expect(svgTexts(renderWheel(chart))).toEqual(
+			svgTexts(readFileSync('src/lib/i18n/__fixtures__/wheel-page.en.svg', 'utf8'))
+		);
 	});
 
 	it('draws no houses or axes for an unknown time', () => {
