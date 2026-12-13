@@ -9,12 +9,13 @@
 
 	/**
 	 * The bar over every page: the logo, the language and the theme. `page` keeps a language switch on it.
-	 * `lost` is the error page: its logo leads home, and it has no People list to open.
+	 * `lost` is the error page: its logo leads home, and it has no People list to open. `guide` is an article: the
+	 * same, and with no language menu, since it is in English only.
 	 */
-	let { page = 'home', lost = false }: { page?: SitePage; lost?: boolean } = $props();
+	let { page = 'home', lost = false, guide = false }: { page?: SitePage; lost?: boolean; guide?: boolean } = $props();
 	const msg = $derived(i18n.m);
 	/** My people: the button that opens the list, on the home screen (either tab) and the Vedic page once someone is saved. */
-	const peopleButton = $derived(!lost && people.list.length > 0);
+	const peopleButton = $derived(!lost && !guide && people.list.length > 0);
 </script>
 
 <!-- The logo in both themes: the page shows the one that matches (gold on night, rust on paper). -->
@@ -25,7 +26,7 @@
 
 <header class="top">
 	<!-- Elsewhere than the home page, the logo leads back to it (the Western chart). -->
-	{#if lost || page === 'vedic' || page === 'astrocartography'}
+	{#if lost || guide || page === 'vedic' || page === 'astrocartography'}
 		<a class="word home" href={pagePath(i18n.locale, 'home')} data-sveltekit-reload data-warm {@attach warmLink}>
 			{@render logo()}
 		</a>
@@ -53,7 +54,7 @@
 				</span>
 			</button>
 		{/if}
-		<LanguageSwitcher {page} /><ThemeToggle />
+		{#if !guide}<LanguageSwitcher {page} />{/if}<ThemeToggle />
 	</div>
 </header>
 

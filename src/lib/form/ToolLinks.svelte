@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { track } from '$lib/analytics';
+	import { AI_GUIDE } from '$lib/content/guides';
 	import { i18n } from '$lib/i18n/locale.svelte';
 	import { pagePath, type SitePage } from '$lib/i18n/locales';
 	import { tabSwitchProps } from '$lib/share/pairState';
@@ -12,7 +13,7 @@
 	 * Links to the three other tools by their full names, at the bottom of each chart page: for someone who has read
 	 * down to there, and plain links between the pages for search engines. They behave as the switch over the form
 	 * (HomeTabs): `hrefs` takes the chart on screen along, `onleave` runs before the page is left, and on the home
-	 * page `onpick` opens Natal or Match in place.
+	 * page `onpick` opens Natal or Match in place. The English pages also name the guide, which is in English only.
 	 */
 	let {
 		page,
@@ -59,6 +60,9 @@
 		{/each}
 	</ul>
 </nav>
+{#if i18n.locale === 'en'}
+	<p>Guide: <a class="guide" href={AI_GUIDE.path} data-sveltekit-reload>{AI_GUIDE.heading}</a></p>
+{/if}
 
 <style>
 	ul {
@@ -69,7 +73,7 @@
 		padding: 0;
 		list-style: none;
 	}
-	a {
+	li a {
 		display: inline-flex;
 		align-items: center;
 		min-height: 2.75rem;
@@ -83,19 +87,36 @@
 		text-decoration: none;
 		transition: border-color 0.2s;
 	}
-	a:hover {
+	li a:hover {
 		border-color: var(--metal);
 	}
 	a:focus-visible {
 		outline: 2px solid var(--metal);
 		outline-offset: 2px;
 	}
+	p {
+		margin: 1.25rem 0 0;
+		color: var(--dim);
+		font-size: 0.875rem;
+		line-height: 1.5;
+		text-wrap: balance;
+	}
+	.guide {
+		color: var(--metal);
+		text-underline-offset: 0.2em;
+	}
+	/* A finger gets 44 px in the line of text too. */
+	@media (pointer: coarse) {
+		.guide {
+			padding-block: 0.875rem;
+		}
+	}
 	/* Phones: one under another at full width. The longest names need about 40em to stay in one row. */
 	@media (max-width: 40em) {
 		ul {
 			flex-direction: column;
 		}
-		a {
+		li a {
 			display: flex;
 			justify-content: center;
 			text-align: center;

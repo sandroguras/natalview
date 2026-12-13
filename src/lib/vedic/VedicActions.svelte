@@ -14,7 +14,7 @@
 	import SquareChart from './SquareChart.svelte';
 	import { jdNow } from './dashaView';
 	import type { VedicChart } from './types';
-	import { buildVedicAiText, vedicTxtFilename } from './vedicText';
+	import { buildVedicAiText, VEDIC_TEXT_FILENAME } from './vedicText';
 	import { vedicFragment, vedicUrl } from './vedicLink';
 
 	/**
@@ -23,9 +23,17 @@
 	 * is shared between the two (bound from the page).
 	 */
 	let {
-		chart, meta, share, style, topic = $bindable(), place, onsettle
+		chart,
+		meta,
+		share,
+		style,
+		topic = $bindable(),
+		place,
+		onsettle
 	}: {
-		chart: VedicChart; meta: ExportMeta; share: ShareState;
+		chart: VedicChart;
+		meta: ExportMeta;
+		share: ShareState;
 		/** The drawing on screen (North or South): the picture shows the same one. */
 		style: ChartStyle;
 		topic: ReadingTopic;
@@ -61,7 +69,10 @@
 		document.body.append(host);
 		let drawn: ReturnType<typeof mount> | null = null;
 		try {
-			drawn = mount(SquareChart, { target: host, props: { chart: c, style: shown, division: 'd9', t: Infinity } });
+			drawn = mount(SquareChart, {
+				target: host,
+				props: { chart: c, style: shown, division: 'd9', t: Infinity }
+			});
 			flushSync();
 			return host.querySelector('svg[data-division="d9"]')?.outerHTML ?? null;
 		} finally {
@@ -77,11 +88,12 @@
 		return async (): Promise<Pictures> => {
 			const square = await squareMarkup(shown);
 			// Loaded when the menu opens, never on page load.
-			const [{ svgToPng }, { buildVedicSvg, buildVedicInstagramSvg, vedicImageFilename, VEDIC_COLORS }] = await Promise.all([
-				import('$lib/export/chartImage'),
-				import('./vedicImage')
-			]);
-			const tall = buildVedicSvg(c, mt, square, VEDIC_COLORS, m, locale, { hidden, navamsa: navamsaMarkup(c, shown) });
+			const [{ svgToPng }, { buildVedicSvg, buildVedicInstagramSvg, vedicImageFilename, VEDIC_COLORS }] =
+				await Promise.all([import('$lib/export/chartImage'), import('./vedicImage')]);
+			const tall = buildVedicSvg(c, mt, square, VEDIC_COLORS, m, locale, {
+				hidden,
+				navamsa: navamsaMarkup(c, shown)
+			});
 			const insta = buildVedicInstagramSvg(c, mt, square, VEDIC_COLORS, m, locale, { hidden });
 			const [tallPng, instaPng] = await Promise.all([
 				svgToPng(tall.svg, tall.width, tall.height),
@@ -89,7 +101,9 @@
 			]);
 			return {
 				tall: new File([tallPng], vedicImageFilename(mt, { hidden }), { type: 'image/png' }),
-				instagram: new File([instaPng], vedicImageFilename(mt, { variant: 'instagram', hidden }), { type: 'image/png' })
+				instagram: new File([instaPng], vedicImageFilename(mt, { variant: 'instagram', hidden }), {
+					type: 'image/png'
+				})
 			};
 		};
 	});
@@ -104,13 +118,16 @@
 			import('./vedicImage')
 		]);
 		const hidden = incognito.on;
-		const { svg, width, height } = buildVedicSvg(chart, meta, square, VEDIC_COLORS, msg, i18n.locale, { hidden, navamsa: navamsaMarkup(chart, style) });
+		const { svg, width, height } = buildVedicSvg(chart, meta, square, VEDIC_COLORS, msg, i18n.locale, {
+			hidden,
+			navamsa: navamsaMarkup(chart, style)
+		});
 		downloadBlob(vedicImageFilename(meta, { hidden }), await svgToPng(svg, width, height));
 		track('download_png', { place, incognito: hidden ? 'yes' : 'no', mode: 'vedic' });
 	}
 
 	function download() {
-		downloadText(vedicTxtFilename(meta), buildVedicAiText(chart, meta, topic, msg, jdNow()));
+		downloadText(VEDIC_TEXT_FILENAME, buildVedicAiText(chart, meta, topic, msg, jdNow()));
 		track('download_txt', { place, mode: 'vedic' });
 	}
 	const buildShareUrl = () => vedicUrl(location.origin, vedicFragment(share));
@@ -119,8 +136,18 @@
 <!-- The reading works with or without a birth time: without one it rests on what holds all day. -->
 <ReadingButton mode="single" topics={READING_TOPICS} bind:topic topicName={(t) => msg.topics[t]} {place} />
 <ActionMenus
-	ids="vedic" {place} imageSub={msg.vedic.download.imageSub} textSub={msg.vedic.download.textSub}
-	onimage={downloadImage} ontext={download}
-	share={{ buildPictures, link: buildShareUrl, nativeTitle: msg.vedic.share.nativeTitle, privacy: msg.share.privacy, mode: 'vedic' }}
+	ids="vedic"
+	{place}
+	imageSub={msg.vedic.download.imageSub}
+	textSub={msg.vedic.download.textSub}
+	onimage={downloadImage}
+	ontext={download}
+	share={{
+		buildPictures,
+		link: buildShareUrl,
+		nativeTitle: msg.vedic.share.nativeTitle,
+		privacy: msg.share.privacy,
+		mode: 'vedic'
+	}}
 	{onsettle}
 />

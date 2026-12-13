@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { GUIDES } from '$lib/content/guides';
 import { sitemapXml } from './sitemap';
 
 describe('sitemapXml', () => {
@@ -6,8 +7,10 @@ describe('sitemapXml', () => {
 	const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
 	const entries = xml.split('<url>').slice(1);
 
-	it('lists the home, compatibility, Vedic and map pages in all 13 languages', () => {
-		expect(locs).toHaveLength(52);
+	it('lists the home, compatibility, Vedic and map pages in all 13 languages, and each guide once', () => {
+		expect(locs).toHaveLength(52 + GUIDES.length);
+		for (const g of GUIDES)
+			expect(locs.filter((l) => l.endsWith(g.path))).toEqual([`https://natalview.com${g.path}`]);
 		expect(locs).toContain('https://natalview.com/');
 		expect(locs).toContain('https://natalview.com/compatibility/');
 		expect(locs).toContain('https://natalview.com/ru/compatibility/');
@@ -22,7 +25,7 @@ describe('sitemapXml', () => {
 				'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
 			)
 		).toBe(true);
-		expect(entries).toHaveLength(52);
+		expect(entries).toHaveLength(52 + GUIDES.length);
 		expect(entries[0]).toBe(
 			'\n    <loc>https://natalview.com/</loc>\n    <lastmod>2026-12-01</lastmod>\n  </url>\n  '
 		);

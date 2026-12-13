@@ -11,7 +11,7 @@ Guidelines:
 Birth time is unknown: ignore houses, the Ascendant and the MC.
 
 NATAL CHART
-Born: 1992-06-03, time unknown, Lisbon, Portugal, 38.7167, -9.1333
+Birth time: unknown
 Settings: tropical zodiac, mean node
 
 PLANETS AND POINTS

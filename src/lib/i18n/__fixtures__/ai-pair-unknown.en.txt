@@ -12,7 +12,7 @@ Guidelines:
 Person B's birth time is unknown: ignore Person B's houses, Ascendant and MC, and treat Person B's Moon as approximate.
 
 PERSON A (Sun in Leo)
-Born: 1979-08-23 14:30 (UTC+03:00, Europe/Kyiv), Kyiv, Kyiv City, Ukraine, 50.4547, 30.5238
+Birth time: known
 Sun 29°44' Leo, house 9
 Moon 8°00' Virgo, house 9
 Mercury 12°04' Leo, house 8
@@ -31,7 +31,7 @@ Vertex 13°19' Cancer, house 8
 ASC 29°59' Scorpio | MC 23°40' Virgo
 
 PERSON B (Sun in Gemini)
-Born: 1992-06-03, time unknown, Lisbon, Lisbon, Portugal, 38.7167, -9.1333
+Birth time: unknown
 Sun 13°06' Gemini, in A's house 7
 Moon 13°54' Cancer, in A's house 8
 Mercury 16°33' Gemini, in A's house 7
