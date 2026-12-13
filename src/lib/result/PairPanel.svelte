@@ -28,6 +28,7 @@
 		labels,
 		topic = $bindable(),
 		shared = false,
+		still = false,
 		onchange,
 		onback,
 		onnew,
@@ -43,8 +44,10 @@
 		labels: PairLabels;
 		/** The pair's topic, shared with the actions under the chart data. */
 		topic: PairTopic;
-		/** Both people came from a pair link: say so, show both, appear at once, offer a chart of one's own. */
+		/** Both people came from a pair link someone shared: say so, show both, offer a chart of one's own. */
 		shared?: boolean;
+		/** Appear at once, without the entrance: a pair opened from its link, the visitor's own one included. */
+		still?: boolean;
 		/** "Change second person": the second form again, filled in. */
 		onchange: () => void;
 		/** "Back to one chart": drops the second person. */
@@ -96,7 +99,7 @@
 		`${dateEcho(m.date, LOCALE_INFO[i18n.locale].intl)}${m.time ? `, ${m.time}` : ''} · ${m.placeLabel}`;
 </script>
 
-<div class="result" class:still={shared}>
+<div class="result" class:still>
 	{#if shared}
 		<div class="shared">
 			<span class="cap">{msg.pair.shared}</span>

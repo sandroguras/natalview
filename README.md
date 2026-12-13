@@ -69,6 +69,7 @@ Live at https://natalview.com, in 13 languages.
 
 **Sharing**
 - A link opens the same chart or pair. Birth data sits after the `#`, so it never reaches the server or analytics.
+- The address holds a pair's link while it is on screen, the visitor's own pair included. The tab remembers the pairs made in it (`src/lib/share/ownPairs.ts`, session storage, gone with the tab), so after a reload, a language switch or Back they open as the visitor's own. Any other pair link opens as shared and is counted (`open_shared_pair`).
 - Pictures: a tall PNG with the wheel and the table, a 4:5 picture for Instagram, and a tall sheet for a pair. Telegram and WhatsApp get a pair as four pages, since they shrink tall pictures.
 - On phones the system share menu opens; on a computer the picture is copied and the network's post page opens.
 - Incognito: one tick in the Share and Download menus sends pictures without the link and without the birth date, time and place.
