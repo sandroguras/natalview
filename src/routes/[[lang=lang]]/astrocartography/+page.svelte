@@ -1628,6 +1628,7 @@
 		}
 	}
 	@media (pointer: coarse) {
+		.crow,
 		.trow {
 			min-height: 2.75rem;
 		}
