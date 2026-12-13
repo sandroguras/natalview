@@ -6,7 +6,7 @@ import { julianDayUT } from '$lib/astro/julian';
 import { DEFAULT_SETTINGS } from '$lib/astro/types';
 import { buildAiText } from '$lib/export/aiText';
 import en from '$lib/i18n/messages/en';
-import { AI_GUIDE, AI_GUIDE_SAMPLE, AI_GUIDE_TEST, GUIDES, articleJsonLd } from './guides';
+import { AI_GUIDE, AI_GUIDE_SAMPLE, AI_GUIDE_TEST, BLOG, GUIDES, articleJsonLd } from './guides';
 
 /** The file a reader gets for the guide's invented person: Lisbon as picked from the site's own list, default settings. */
 let file: string[];
@@ -22,14 +22,18 @@ beforeAll(async () => {
 });
 
 describe('guides', () => {
-	for (const g of GUIDES) {
+	for (const g of [BLOG, ...GUIDES]) {
 		it(`${g.path} has a page, and a title and description that fit in search results`, () => {
 			expect(existsSync(`src/routes${g.path}+page.svelte`)).toBe(true);
 			expect(g.title.length).toBeLessThanOrEqual(65);
 			expect(g.description.length).toBeLessThanOrEqual(160);
-			expect(g.published).toMatch(/^\d{4}-\d{2}-\d{2}$/);
 		});
 	}
+	it('lists the newest first, each with the day it came out', () => {
+		const days = GUIDES.map((g) => g.published);
+		for (const d of days) expect(d).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+		expect([...days].sort().reverse()).toEqual(days);
+	});
 	it('gives search engines the article, with no text able to close the script tag', () => {
 		const json = articleJsonLd({ ...AI_GUIDE, heading: 'A </script> b' }, { name: 'S', url: 'https://s.test' });
 		expect(json).not.toContain('<');

@@ -4,7 +4,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { BOT_PRIVACY } from '$lib/content/botPrivacy';
 import { BOT_TERMS } from '$lib/content/botTerms';
-import { GUIDES } from '$lib/content/guides';
+import { BLOG, GUIDES } from '$lib/content/guides';
 
 const DASH = /[—–]/;
 
@@ -30,7 +30,10 @@ describe('no long dashes in copy', () => {
 			expect(lines.map((l, i) => `${i + 1}: ${l.trim()}`).filter((l) => DASH.test(l))).toEqual([]);
 		});
 	}
-	for (const file of ['src/lib/content/guides.ts', ...GUIDES.map((g) => `src/routes${g.path}+page.svelte`)]) {
+	for (const file of [
+		'src/lib/content/guides.ts',
+		...[BLOG, ...GUIDES].map((g) => `src/routes${g.path}+page.svelte`)
+	]) {
 		it(file, () => expect(dashedLines(readFileSync(file, 'utf8'))).toEqual([]));
 	}
 	it('bot privacy policy and terms', () => {
