@@ -7,7 +7,10 @@ export interface ShareState {
 	date: string;
 	time: string | null;
 	offsetMinutes: number;
-	/** True only when the sender typed the offset by hand; otherwise the receiver recomputes it from tz. */
+	/**
+	 * True when the zone alone can't give the offset: typed by hand, or one of a repeated hour's two. Otherwise the
+	 * receiver recomputes it from tz.
+	 */
 	offsetSet: boolean;
 	tz: string;
 	placeId: number | null;

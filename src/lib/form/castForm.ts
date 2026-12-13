@@ -62,7 +62,7 @@ export function castForm(form: BirthFormValue, settings: ChartSettings): CastRes
 			date: form.date,
 			time,
 			offsetMinutes: r.offsetMinutes,
-			offsetSet: form.offsetOverrideMinutes !== undefined,
+			offsetSet: form.offsetOverrideMinutes !== undefined || r.repeated,
 			tz: p.tz,
 			placeId: p.id,
 			placeLabel: p.label,

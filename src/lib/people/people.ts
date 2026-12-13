@@ -66,7 +66,16 @@ export function samePerson(a: BirthFormValue, b: BirthFormValue): boolean {
 	);
 }
 
-/** The same birth: date, time, place and settings (a chart saved once is not offered for saving again). */
+/**
+ * The answer for a repeated hour as it was saved before its offset was kept with it. This module doesn't load the time
+ * zone data (it is on every page), so it can't tell which offset that was.
+ */
+const unsureHour = (f: BirthFormValue) => f.offsetOverrideMinutes === undefined && f.overlap !== undefined;
+
+/**
+ * The same birth: date, time, place, settings and an offset that was set (a chart saved once is not offered for saving
+ * again). The two hours of a repeated one are two births.
+ */
 export function sameBirth(a: BirthFormValue, b: BirthFormValue): boolean {
 	return (
 		a.date === b.date &&
@@ -78,7 +87,7 @@ export function sameBirth(a: BirthFormValue, b: BirthFormValue): boolean {
 		a.settings.zodiac === b.settings.zodiac &&
 		a.settings.houseSystem === b.settings.houseSystem &&
 		a.settings.node === b.settings.node &&
-		(a.offsetOverrideMinutes ?? null) === (b.offsetOverrideMinutes ?? null)
+		((a.offsetOverrideMinutes ?? null) === (b.offsetOverrideMinutes ?? null) || unsureHour(a) || unsureHour(b))
 	);
 }
 

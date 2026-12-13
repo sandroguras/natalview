@@ -3,7 +3,7 @@
  *   1992-06-03_0740_lisbon-2267057                  date, time, city slug + GeoNames id
  *   1992-06-03_x_lisbon-2267057                     unknown time
  *   1992-06-03_0740_38.7167,-9.1333,Europe/Lisbon   coordinates and zone instead of a city
- *   …_sidereal_koch_mean-node_utc+0400              settings that differ from LINK_BASE, hand-set offset
+ *   …_sidereal_koch_mean-node_utc+0400              settings that differ from LINK_BASE, the offset if set
  * The slug tells the site which small place shard to load to find the id.
  */
 import type { ChartSettings, HouseSystem } from '$lib/astro/types';
@@ -18,7 +18,7 @@ export interface ShortLink {
 	time: string | null;
 	place: ShortPlace;
 	settings: ChartSettings;
-	/** Present only when the visitor typed the offset by hand. */
+	/** Present only when the visitor typed the offset by hand, or picked one of a repeated hour's two. */
 	offsetMinutes?: number;
 }
 

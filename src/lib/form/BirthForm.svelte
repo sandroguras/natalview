@@ -109,6 +109,15 @@
 		}
 	});
 
+	/** The offset is one of a repeated hour's two: picked below, or in the link that brought this birth here. */
+	const hourPicked = $derived(resolved?.status === 'ok' && resolved.repeated);
+	const offsetTyped = $derived(value.offsetOverrideMinutes !== undefined && !hourPicked);
+	/** Before another time or place: the picked hour was an answer for this one. An offset typed by hand stays. */
+	function dropPickedHour() {
+		if (hourPicked) value.offsetOverrideMinutes = undefined;
+		value.overlap = undefined;
+	}
+
 	/** Zodiac, houses and node of the first chart, named as the settings fields name them. */
 	function settingNames(s: ChartSettings): string {
 		return [
@@ -167,8 +176,8 @@
 					disabled={value.time === null}
 					value={value.time ?? remembered}
 					oninput={(e) => {
+						dropPickedHour();
 						value.time = e.currentTarget.value;
-						value.overlap = undefined;
 					}}
 					onpointerdown={(e) => (lastPointer = e.pointerType)}
 					onclick={clockClick}
@@ -186,6 +195,7 @@
 			type="checkbox"
 			checked={value.time === null}
 			onchange={(e) => {
+				dropPickedHour();
 				if (e.currentTarget.checked) {
 					remembered = value.time ?? remembered;
 					value.time = null;
@@ -195,7 +205,16 @@
 		{msg.form.unknownTime}
 	</label>
 
-	<PlaceSearch idSuffix={sx} bind:place={value.place} />
+	<PlaceSearch
+		idSuffix={sx}
+		bind:place={
+			() => value.place,
+			(place) => {
+				dropPickedHour();
+				value.place = place;
+			}
+		}
+	/>
 
 	{#if resolved?.status === 'ok'}
 		<div class="offset">
@@ -233,11 +252,7 @@
 			{:else}
 				<span class="mono">{formatOffsetSeconds(resolved.offsetSeconds)}</span>
 				<span>
-					· {value.offsetOverrideMinutes !== undefined
-						? msg.form.offsetSetByYou
-						: resolved.lmt
-							? msg.form.offsetLmt
-							: value.place?.tz}
+					· {offsetTyped ? msg.form.offsetSetByYou : resolved.lmt ? msg.form.offsetLmt : value.place?.tz}
 				</span>
 				{#if resolved.dst}<span>· {msg.form.offsetDst}</span>{/if}
 				<button
@@ -250,7 +265,7 @@
 				>
 					{msg.form.offsetEdit}
 				</button>
-				{#if value.offsetOverrideMinutes !== undefined}<button
+				{#if offsetTyped}<button
 						type="button"
 						class="link"
 						onclick={() => (value.offsetOverrideMinutes = undefined)}
@@ -265,10 +280,18 @@
 	{:else if resolved?.status === 'overlap'}
 		<p class="note">{msg.form.overlap(value.place?.tz ?? '')}</p>
 		<div class="choices">
-			<button type="button" class="ghost" onclick={() => (value.overlap = 'earlier')}>
+			<button
+				type="button"
+				class="ghost"
+				onclick={() => (value.offsetOverrideMinutes = resolved.earlierOffsetMinutes)}
+			>
 				{msg.form.overlapFirst(formatOffset(resolved.earlierOffsetMinutes))}
 			</button>
-			<button type="button" class="ghost" onclick={() => (value.overlap = 'later')}>
+			<button
+				type="button"
+				class="ghost"
+				onclick={() => (value.offsetOverrideMinutes = resolved.laterOffsetMinutes)}
+			>
 				{msg.form.overlapSecond(formatOffset(resolved.laterOffsetMinutes))}
 			</button>
 		</div>

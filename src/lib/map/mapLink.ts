@@ -13,7 +13,7 @@ import {
 
 /**
  * The map's "#…": the home page's short form with the settings left at the link base. The lines don't depend on
- * the zodiac, the houses or the node, so only the birth and a hand-set offset travel.
+ * the zodiac, the houses or the node, so only the birth travels, with its offset if that was set.
  */
 export function mapFragment(share: ShareState): string {
 	return encodeShort({ ...shareLink(share), settings: { ...LINK_BASE } });
