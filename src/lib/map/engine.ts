@@ -1,4 +1,5 @@
 import type { ExpressionSpecification, Map as MLMap, StyleSpecification } from 'maplibre-gl';
+import 'maplibre-gl/dist/maplibre-gl.css';
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
 import type { LineKind, MapLine, MapPlanet } from '$lib/astro/lines';
 import { lineId, lineKey, type LineId } from './places';
@@ -63,6 +64,8 @@ export interface EngineOptions {
 	data?: string;
 	/** The page's language: the basemap's place names in it where it has them. */
 	locale?: string;
+	/** The names of the map's own buttons, in the page's language. */
+	controls: { zoomIn: string; zoomOut: string; credit: string };
 	projection?: Projection;
 }
 export interface Engine {
@@ -190,6 +193,9 @@ const skyOf = (c: Palette) => ({
 	'atmosphere-blend': ['interpolate', ['linear'], ['zoom'], 0, 0.9, 4, 0.6, 6, 0] as ExpressionSpecification
 });
 
+/** Who made the map's data. */
+const CREDIT = '<a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>';
+
 function baseStyle(c: Palette, data: string, projection: Projection, locale: string): StyleSpecification {
 	return {
 		version: 8,
@@ -201,8 +207,7 @@ function baseStyle(c: Palette, data: string, projection: Projection, locale: str
 				type: 'vector',
 				url: `pmtiles://${data}basemap.pmtiles`,
 				promoteId: { countries: 'code' },
-				attribution:
-					'<a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>'
+				attribution: CREDIT
 			},
 			world: {
 				type: 'geojson',
@@ -354,7 +359,12 @@ export async function createEngine(box: HTMLElement, opts: EngineOptions): Promi
 		zoom: 1,
 		minZoom: -1,
 		maxZoom: 13,
-		attributionControl: { compact: true },
+		attributionControl: false,
+		locale: {
+			'NavigationControl.ZoomIn': opts.controls.zoomIn,
+			'NavigationControl.ZoomOut': opts.controls.zoomOut,
+			'AttributionControl.ToggleAttribution': opts.controls.credit
+		},
 		dragRotate: false,
 		pitchWithRotate: false,
 		touchPitch: false,
@@ -362,9 +372,16 @@ export async function createEngine(box: HTMLElement, opts: EngineOptions): Promi
 	});
 	map.touchZoomRotate.disableRotation();
 	map.keyboard.disableRotation();
+	map.addControl(new ml.NavigationControl({ showCompass: false }), 'bottom-right');
+	// The credit starts folded. The library opens it once it has something to say: told here it says it at once, where
+	// the map's source speaks up later, and then it stayed open.
+	map.addControl(new ml.AttributionControl({ compact: true, customAttribution: CREDIT }), 'bottom-left');
+	box.querySelector('.maplibregl-ctrl-attrib')?.classList.remove('maplibregl-compact-show');
+	const controls = box.querySelector<HTMLElement>('.maplibregl-control-container');
 	/**
 	 * The map moves under a finger or the mouse only while it shows lines. Before that it is the empty form's picture,
-	 * as the natal wheel is: a swipe or the mouse wheel over it scrolls the page instead of turning the globe.
+	 * as the natal wheel is: a swipe or the mouse wheel over it scrolls the page instead of turning the globe, the
+	 * cursor is not a hand, and there are no buttons on it.
 	 */
 	const interactive = (on: boolean) => {
 		for (const h of [
@@ -378,9 +395,10 @@ export async function createEngine(box: HTMLElement, opts: EngineOptions): Promi
 			if (on) h.enable();
 			else h.disable();
 		}
+		map.getCanvasContainer().classList.toggle('maplibregl-interactive', on);
+		if (controls) controls.hidden = !on;
 	};
 	interactive(false);
-	map.addControl(new ml.NavigationControl({ showCompass: false }), 'bottom-right');
 	const canvas = document.createElement('canvas');
 	canvas.className = 'map-overlay';
 	canvas.setAttribute('aria-hidden', 'true');
@@ -963,7 +981,6 @@ export async function createEngine(box: HTMLElement, opts: EngineOptions): Promi
 	map.on('idle', () => {
 		if (relabel && labelled) placeLabels(true);
 	});
-	map.once('load', () => box.querySelector('.maplibregl-ctrl-attrib')?.classList.remove('maplibregl-compact-show'));
 
 	/** Labels along their lines, clear of the stars, of the other lines, of the outline, of names and of each other. */
 	function placeLabels(settled = false) {
@@ -1055,6 +1072,7 @@ export async function createEngine(box: HTMLElement, opts: EngineOptions): Promi
 					x > W - 6 ||
 					y > H - 6 ||
 					(x > W - 64 && y > H - 130) ||
+					(x < 56 && y > H - 56) ||
 					(disc && Math.hypot(x - disc.x, y - disc.y) > disc.r - 8)
 			);
 		// The basemap's own place names.

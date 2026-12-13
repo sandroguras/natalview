@@ -759,6 +759,8 @@ const en = {
 			label: 'World map with your planetary lines and the places that suit you',
 			zoomIn: 'Zoom in',
 			zoomOut: 'Zoom out',
+			/** The small i in the corner: who made the map's data. */
+			credit: 'Map data',
 			/** The button that turns the flat map into a globe, and back. */
 			globe: 'Globe',
 			flat: 'Flat map'

@@ -748,6 +748,7 @@ const de: Messages = {
 			label: 'Weltkarte mit deinen Planetenlinien und den Orten, die zu dir passen',
 			zoomIn: 'Vergrößern',
 			zoomOut: 'Verkleinern',
+			credit: 'Kartendaten',
 			/** The button that turns the flat map into a globe, and back. */
 			globe: 'Globus',
 			flat: 'Flache Karte'

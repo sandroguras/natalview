@@ -742,6 +742,7 @@ const uk: Messages = {
 			label: 'Мапа світу з лініями твоїх планет і місцями, що тобі підходять',
 			zoomIn: 'Наблизити',
 			zoomOut: 'Віддалити',
+			credit: 'Дані мапи',
 			/** The button that turns the flat map into a globe, and back. */
 			globe: 'Глобус',
 			flat: 'Плоска мапа'

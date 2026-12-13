@@ -746,6 +746,7 @@ const pl: Messages = {
 			label: 'Mapa świata z liniami twoich planet i miejscami, które do ciebie pasują',
 			zoomIn: 'Przybliż',
 			zoomOut: 'Oddal',
+			credit: 'Dane mapy',
 			/** The button that turns the flat map into a globe, and back. */
 			globe: 'Globus',
 			flat: 'Płaska mapa'

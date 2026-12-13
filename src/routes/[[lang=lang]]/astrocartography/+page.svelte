@@ -205,6 +205,7 @@
 				km: (n: number) => am.places.km(km(n)),
 				reduced,
 				locale: i18n.locale,
+				controls: { zoomIn: am.map.zoomIn, zoomOut: am.map.zoomOut, credit: am.map.credit },
 				projection
 			});
 			if (!mapBox) return e.destroy();
@@ -1148,9 +1149,7 @@
 		overflow: hidden;
 		background: var(--bg2);
 	}
-	.mapbox :global(.maplibregl-map) {
-		position: absolute;
-		inset: 0;
+	.mapbox:global(.maplibregl-map) {
 		font: 0.75rem var(--sans);
 	}
 	.mapbox :global(.map-overlay) {
@@ -1159,27 +1158,71 @@
 		pointer-events: none;
 		z-index: 1;
 	}
-	.mapbox :global(.maplibregl-ctrl-bottom-right),
-	.mapbox :global(.maplibregl-ctrl-bottom-left) {
-		z-index: 2;
-	}
+	/* The map library's own buttons (its stylesheet comes with the engine), in the look of the one over them. */
 	.mapbox :global(.maplibregl-ctrl-group) {
-		background: var(--panel);
+		margin: 0 0.625rem 0.625rem 0;
 		border: 1px solid var(--line);
+		border-radius: var(--control-radius);
+		background: color-mix(in srgb, var(--panel) 88%, transparent);
 		box-shadow: none;
 	}
-	.mapbox :global(.maplibregl-ctrl-group button + button) {
+	.mapbox :global(.maplibregl-ctrl-group button) {
+		width: 2.25rem;
+		height: 2.25rem;
+	}
+	.mapbox :global(.maplibregl-ctrl-group button:first-child) {
+		border-radius: calc(var(--control-radius) - 1px) calc(var(--control-radius) - 1px) 0 0;
+	}
+	.mapbox :global(.maplibregl-ctrl-group button:last-child) {
 		border-top: 1px solid var(--line);
+		border-radius: 0 0 calc(var(--control-radius) - 1px) calc(var(--control-radius) - 1px);
+	}
+	.mapbox :global(.maplibregl-ctrl-group button:hover) {
+		transform: none;
+	}
+	.mapbox :global(.maplibregl-ctrl-group button:focus-visible),
+	.mapbox :global(.maplibregl-ctrl-attrib:has(summary:focus-visible)) {
+		box-shadow: none;
+		outline: 2px solid var(--metal);
+		outline-offset: -2px;
+	}
+	@media (hover: hover) {
+		.mapbox :global(.maplibregl-ctrl-group button:not(:disabled):hover) {
+			background: color-mix(in srgb, var(--metal) 14%, transparent);
+		}
 	}
 	:global(:root[data-theme='dark']) .mapbox :global(.maplibregl-ctrl-icon),
 	:global(:root[data-theme='dark']) .mapbox :global(.maplibregl-ctrl-attrib-button) {
-		filter: invert(1) opacity(0.8);
+		filter: invert(1);
 	}
-	.mapbox :global(.maplibregl-ctrl-attrib) {
-		background: color-mix(in srgb, var(--panel) 80%, transparent);
+	/* The credit: a quiet sign in the other corner, the name beside it once pressed. */
+	.mapbox :global(.maplibregl-ctrl-attrib.maplibregl-compact) {
+		min-height: 2.25rem;
+		margin: 0 0 0.625rem 0.625rem;
+		padding: 0 0 0 2.25rem;
+		border-radius: var(--control-radius);
+		background: none;
 		color: var(--dim);
+		line-height: 2.25rem;
+	}
+	.mapbox :global(.maplibregl-ctrl-attrib.maplibregl-compact-show) {
+		padding-right: 0.75rem;
+		background: color-mix(in srgb, var(--panel) 88%, transparent);
+	}
+	.mapbox :global(.maplibregl-ctrl-attrib .maplibregl-ctrl-attrib-button) {
+		width: 2.25rem;
+		height: 2.25rem;
+		background-color: transparent;
+		background-position: center;
+		background-repeat: no-repeat;
+		box-shadow: none;
+		opacity: 0.6;
+	}
+	.mapbox :global(.maplibregl-ctrl-attrib .maplibregl-ctrl-attrib-button:hover) {
+		opacity: 1;
 	}
 	.mapbox :global(.maplibregl-ctrl-attrib a) {
+		display: block;
 		color: var(--dim);
 	}
 	.proj {
@@ -1620,9 +1663,15 @@
 		.proj {
 			min-height: 2.75rem;
 		}
-		.mapbox :global(.maplibregl-ctrl-group button) {
-			width: 2.5rem;
-			height: 2.5rem;
+		.mapbox :global(.maplibregl-ctrl-group button),
+		.mapbox :global(.maplibregl-ctrl-attrib .maplibregl-ctrl-attrib-button) {
+			width: 2.75rem;
+			height: 2.75rem;
+		}
+		.mapbox :global(.maplibregl-ctrl-attrib.maplibregl-compact) {
+			min-height: 2.75rem;
+			padding-left: 2.75rem;
+			line-height: 2.75rem;
 		}
 		.ghost,
 		.edit {

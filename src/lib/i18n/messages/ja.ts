@@ -695,6 +695,7 @@ const ja: Messages = {
 			label: 'あなたの惑星のラインと、あなたに合う場所を描いた世界地図',
 			zoomIn: '拡大',
 			zoomOut: '縮小',
+			credit: '地図データ',
 			/** The button that turns the flat map into a globe, and back. */
 			globe: '地球儀',
 			flat: '平面地図'

@@ -727,6 +727,7 @@ const pt: Messages = {
 			label: 'Mapa-múndi com as suas linhas planetárias e os lugares que combinam com você',
 			zoomIn: 'Aproximar',
 			zoomOut: 'Afastar',
+			credit: 'Dados do mapa',
 			/** The button that turns the flat map into a globe, and back. */
 			globe: 'Globo',
 			flat: 'Mapa plano'

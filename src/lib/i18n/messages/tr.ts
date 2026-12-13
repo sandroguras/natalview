@@ -686,6 +686,7 @@ const tr: Messages = {
 			label: 'Gezegen çizgilerini ve sana uyan yerleri gösteren dünya haritası',
 			zoomIn: 'Yakınlaştır',
 			zoomOut: 'Uzaklaştır',
+			credit: 'Harita verileri',
 			/** The button that turns the flat map into a globe, and back. */
 			globe: 'Küre',
 			flat: 'Düz harita'

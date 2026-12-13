@@ -681,6 +681,7 @@ const zh: Messages = {
 			label: '标有你的行星线和适合你的地方的世界地图',
 			zoomIn: '放大',
 			zoomOut: '缩小',
+			credit: '地图数据',
 			/** The button that turns the flat map into a globe, and back. */
 			globe: '地球仪',
 			flat: '平面地图'
