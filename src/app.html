@@ -18,7 +18,18 @@
 			// A link with a chart after "#" (a date first, or an old base64 link; Telegram's own parameters left out):
 			// the page opens it at once, so the phone's first screen keeps the full-size wheel rather than the empty
 			// form's small one. The page removes the mark (src/lib/ui/chartLink.ts).
-			if (/^#(\d{4}-|[A-Za-z0-9_-]{40,}$)/.test(location.hash.split(/[&?]tgWebApp/)[0])) document.documentElement.setAttribute('data-chart-link', '');
+			if (/^#(\d{4}-|[A-Za-z0-9_-]{40,}$)/.test(location.hash.split(/[&?]tgWebApp/)[0])) {
+				document.documentElement.setAttribute('data-chart-link', '');
+				// Reloaded, or come Back to: the page starts as tall as it was left, so the reader's place is there to
+				// return to before the chart is (src/lib/ui/readingPlace.ts keeps the height and takes the room away).
+				try {
+					var left = JSON.parse(sessionStorage.getItem('natal-places') || '{}')[location.pathname + location.hash];
+					if (left && left.height > 0) {
+						document.documentElement.style.setProperty('--page-room', left.height + 'px');
+						document.documentElement.setAttribute('data-page-room', '');
+					}
+				} catch (e) {}
+			}
 			if (location.hash === '#compatibility') {
 				document.documentElement.setAttribute('data-tab-pending', '');
 				setTimeout(function () { document.documentElement.removeAttribute('data-tab-pending'); }, 3000);

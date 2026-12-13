@@ -18,6 +18,7 @@
 	import { withoutTelegramParams } from '$lib/share/telegram';
 	import { decodeShare, type ShareState } from '$lib/share/link';
 	import { clearChartLink } from '$lib/ui/chartLink';
+	import { holdsPlace, keepPlace, settlePlace } from '$lib/ui/readingPlace';
 	import {
 		pairFragment,
 		parsePair,
@@ -355,7 +356,7 @@
 		)
 			clearChartLink();
 		if (isTabHash(location.hash)) openTabFromLink();
-		else if (location.hash) openShared();
+		else if (location.hash) void openShared().finally(settlePlace);
 		else {
 			// The form typed before switching language comes back here, with the tab, the step and the second person.
 			try {
@@ -371,7 +372,9 @@
 			} catch {}
 		}
 		window.addEventListener('hashchange', openShared);
+		const forgetPlace = keepPlace();
 		return () => {
+			forgetPlace();
 			cancelAnimationFrame(raf);
 			cancelAnimationFrame(tableRaf);
 			window.removeEventListener('hashchange', openShared);
@@ -407,7 +410,7 @@
 				await cast({ instant: true });
 			}
 			// A chart link on /compatibility/ (Match was open over it, then a reload or a shared address): the same.
-			if ((pairNext || sitePageOf(page.route.id) === 'compatibility') && chart) startPair('top');
+			if ((pairNext || sitePageOf(page.route.id) === 'compatibility') && chart) startPair('top', !holdsPlace());
 			return;
 		}
 		// Older long links (base64 JSON) keep working.
@@ -421,7 +424,7 @@
 			place: { id: shared.placeId, label: shared.placeLabel, lat: shared.lat, lon: shared.lon, tz: shared.tz }
 		};
 		track('open_shared');
-		cast({ instant: true });
+		await cast({ instant: true });
 	}
 
 	/**
@@ -432,7 +435,9 @@
 		const how = pairLinkOpening(origin);
 		const [a, b] = await Promise.all([
 			resolveSharedPlace(link.a.place, i18n.locale),
-			resolveSharedPlace(link.b.place, i18n.locale)
+			resolveSharedPlace(link.b.place, i18n.locale),
+			// Back where the reader was: the panel comes in with its lines, so it doesn't grow above the rows being read.
+			holdsPlace() ? loadSynastry(i18n.locale).catch(() => null) : null
 		]);
 		if (!a) {
 			engineError = msg.errors.linkPlace;
@@ -823,8 +828,11 @@
 		void tick().then(() => scrollToPanel('top'));
 	}
 
-	/** "Compatibility: add a second person" (top or bottom copy), or "Change second person" with the form filled in. */
-	function startPair(place: 'top' | 'bottom') {
+	/**
+	 * "Compatibility: add a second person" (top or bottom copy), or "Change second person" with the form filled in.
+	 * `goThere`: not after a reload, which keeps the reader's place.
+	 */
+	function startPair(place: 'top' | 'bottom', goThere = true) {
 		if (!chart) return;
 		if (pausedMatch) leavePair('back');
 		changing = view === 'pair' ? $state.snapshot(formB) : null;
@@ -838,7 +846,7 @@
 		setAddress();
 		if (!changing) track('pair_start', pairStartProps(place));
 		void loadSynastry(i18n.locale).catch(() => {});
-		void tick().then(() => scrollToPanel(place));
+		if (goThere) void tick().then(() => scrollToPanel(place));
 	}
 
 	/** On phones the form opens at its top, under the header's room (the notch would cut a flush top). */
@@ -1081,7 +1089,7 @@
 </section>
 
 {#if chart}
-	<section class="data" bind:this={dataEl}>
+	<section class="data" data-place="data" bind:this={dataEl}>
 		{#if paired && pair && shown && meta && share}
 			<!-- Pair view: one segmented control over the tables — the aspects between the charts, or either person's
 			     chart data. A person tab is the wheel's switch, so both follow each other. -->
@@ -1113,10 +1121,11 @@
 		{:else}
 			<div class="sec">
 				<h2>{msg.headings.chartData}</h2>
-				<span>
-					{tableT === Infinity
-						? msg.table.counts(chart.points.length, chart.aspects.length)
-						: msg.table.calculating}
+				<!-- The counts hold their room while the table builds: on a narrow phone they take a line of their own, and
+				     the rows being read would move down by it when the build ends. -->
+				<span class="counts" class:building={tableT !== Infinity}>
+					<span>{msg.table.counts(chart.points.length, chart.aspects.length)}</span>
+					{#if tableT !== Infinity}<span class="now">{msg.table.calculating}</span>{/if}
 				</span>
 			</div>
 			<ChartTable {chart} t={tableT} buildMs={TABLE_BUILD_MS} />
@@ -1306,6 +1315,18 @@
 	.sec span {
 		font: 400 0.75rem var(--mono);
 		color: var(--dim);
+	}
+	.counts {
+		display: inline-grid;
+	}
+	.counts > span {
+		grid-area: 1 / 1;
+	}
+	.counts.building > :not(.now) {
+		visibility: hidden;
+	}
+	.counts .now {
+		justify-self: end;
 	}
 	/* Hidden while typing: on a phone it would sit on the field just above the keyboard. */
 	:global(body:has(input:focus)) .to-table {
