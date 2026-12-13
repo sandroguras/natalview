@@ -10,7 +10,8 @@ import type { ChartSettings, HouseSystem } from '$lib/astro/types';
 import { normalize } from '$lib/places/normalize';
 import { validZone, type ShareState } from './link';
 
-export type ShortPlace = { kind: 'id'; id: number; slug: string } | { kind: 'coords'; lat: number; lon: number; tz: string };
+export type ShortPlace =
+	{ kind: 'id'; id: number; slug: string } | { kind: 'coords'; lat: number; lon: number; tz: string };
 
 export interface ShortLink {
 	date: string;
@@ -32,13 +33,16 @@ export const LINK_BASE: ChartSettings = { zodiac: 'tropical', houseSystem: 'plac
 
 /** "São Paulo, São Paulo, Brazil" → "sao-paulo". */
 export function placeSlug(label: string): string {
-	const s = normalize(label.split(',')[0]).replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-+|-+$/g, '');
+	const s = normalize(label.split(',')[0])
+		.replace(/[^\p{L}\p{N}]+/gu, '-')
+		.replace(/^-+|-+$/g, '');
 	return s || 'place';
 }
 
 export function encodeShort(l: ShortLink): string {
 	const time = l.time ? l.time.replace(':', '') : 'x';
-	const place = l.place.kind === 'id' ? `${l.place.slug}-${l.place.id}` : `${l.place.lat},${l.place.lon},${l.place.tz}`;
+	const place =
+		l.place.kind === 'id' ? `${l.place.slug}-${l.place.id}` : `${l.place.lat},${l.place.lon},${l.place.tz}`;
 	const parts = [l.date, time, place];
 	if (l.settings.zodiac !== LINK_BASE.zodiac) parts.push('sidereal');
 	if (l.settings.houseSystem !== LINK_BASE.houseSystem) parts.push(l.settings.houseSystem);
@@ -159,7 +163,11 @@ export function parsePair(fragment: string): PairLink | null {
 	const a = readShort(sides[0]);
 	const b = readShort(sides[1]);
 	if (!a || !b) return null;
-	if (b.settings.zodiac !== LINK_BASE.zodiac || b.settings.houseSystem !== LINK_BASE.houseSystem || b.settings.node !== LINK_BASE.node) {
+	if (
+		b.settings.zodiac !== LINK_BASE.zodiac ||
+		b.settings.houseSystem !== LINK_BASE.houseSystem ||
+		b.settings.node !== LINK_BASE.node
+	) {
 		return null;
 	}
 	return { a, b: { ...b, settings: { ...a.settings } } };

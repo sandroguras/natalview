@@ -66,18 +66,30 @@ export function decodeShare(fragment: string): ShareState | null {
 			o?.v === 1 &&
 			validDate(o.date) &&
 			(o.time === null || (typeof o.time === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(o.time))) &&
-			Number.isInteger(o.offsetMinutes) && num(o.offsetMinutes, -840, 840) &&
+			Number.isInteger(o.offsetMinutes) &&
+			num(o.offsetMinutes, -840, 840) &&
 			(o.offsetSet === undefined || typeof o.offsetSet === 'boolean') &&
 			validZone(o.tz) &&
 			(o.placeId === null || (Number.isInteger(o.placeId) && o.placeId > 0)) &&
-			typeof o.placeLabel === 'string' && o.placeLabel.length < 200 &&
+			typeof o.placeLabel === 'string' &&
+			o.placeLabel.length < 200 &&
 			num(o.lat, -90, 90) &&
 			num(o.lon, -180, 180) &&
-			ZODIACS.includes(s?.zodiac) && HOUSES.includes(s?.houseSystem) && NODES.includes(s?.node);
+			ZODIACS.includes(s?.zodiac) &&
+			HOUSES.includes(s?.houseSystem) &&
+			NODES.includes(s?.node);
 		if (!ok) return null;
 		return {
-			v: 1, date: o.date, time: o.time, offsetMinutes: o.offsetMinutes, offsetSet: o.offsetSet === true, tz: o.tz, placeId: o.placeId,
-			placeLabel: o.placeLabel, lat: o.lat, lon: o.lon,
+			v: 1,
+			date: o.date,
+			time: o.time,
+			offsetMinutes: o.offsetMinutes,
+			offsetSet: o.offsetSet === true,
+			tz: o.tz,
+			placeId: o.placeId,
+			placeLabel: o.placeLabel,
+			lat: o.lat,
+			lon: o.lon,
 			settings: { zodiac: s.zodiac, houseSystem: s.houseSystem, node: s.node }
 		};
 	} catch {

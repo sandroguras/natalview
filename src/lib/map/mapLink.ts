@@ -1,6 +1,15 @@
 import { isTabHash } from '$lib/form/homeTabs';
 import type { ShareState } from '$lib/share/link';
-import { encodePair, encodeShort, LINK_BASE, parsePair, parseShort, shareLink, type PairLink, type ShortLink } from '$lib/share/short';
+import {
+	encodePair,
+	encodeShort,
+	LINK_BASE,
+	parsePair,
+	parseShort,
+	shareLink,
+	type PairLink,
+	type ShortLink
+} from '$lib/share/short';
 
 /**
  * The map's "#…": the home page's short form with the settings left at the link base. The lines don't depend on

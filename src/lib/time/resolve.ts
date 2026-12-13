@@ -102,7 +102,12 @@ export function resolveBirthTime(input: BirthTimeInput): BirthTimeResult {
 	const utcIso = `${utc.year()}-${pad(utc.monthValue())}-${pad(utc.dayOfMonth())}T${pad(utc.hour())}:${pad(utc.minute())}:${pad(utc.second())}Z`;
 	return {
 		status: 'ok',
-		jdUT: julianDayUT(utc.year(), utc.monthValue(), utc.dayOfMonth(), utc.hour() + utc.minute() / 60 + utc.second() / 3600),
+		jdUT: julianDayUT(
+			utc.year(),
+			utc.monthValue(),
+			utc.dayOfMonth(),
+			utc.hour() + utc.minute() / 60 + utc.second() / 3600
+		),
 		utcIso,
 		offsetSeconds,
 		offsetMinutes: Math.round(offsetSeconds / 60),

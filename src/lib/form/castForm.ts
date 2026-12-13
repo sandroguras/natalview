@@ -21,12 +21,17 @@ export type CastResult =
  */
 export function castForm(form: BirthFormValue, settings: ChartSettings): CastResult {
 	const p = form.place;
-	if (!p || !/^\d{4}-\d{2}-\d{2}$/.test(form.date) || !isAllowedBirthDate(form.date, todayIso())) return { kind: 'incomplete' };
+	if (!p || !/^\d{4}-\d{2}-\d{2}$/.test(form.date) || !isAllowedBirthDate(form.date, todayIso()))
+		return { kind: 'incomplete' };
 	let r: ReturnType<typeof resolveBirthTime>;
 	try {
 		r = resolveBirthTime({
-			date: form.date, time: form.time, tz: p.tz, lon: p.lon,
-			offsetOverrideMinutes: form.offsetOverrideMinutes, overlap: form.overlap
+			date: form.date,
+			time: form.time,
+			tz: p.tz,
+			lon: p.lon,
+			offsetOverrideMinutes: form.offsetOverrideMinutes,
+			overlap: form.overlap
 		});
 	} catch {
 		return { kind: 'timeZone' };
@@ -43,11 +48,27 @@ export function castForm(form: BirthFormValue, settings: ChartSettings): CastRes
 	return {
 		kind: 'ok',
 		chart,
-		meta: { date: form.date, time, offsetSeconds: r.offsetSeconds, tz: p.tz, placeLabel: p.label, lat: p.lat, lon: p.lon },
+		meta: {
+			date: form.date,
+			time,
+			offsetSeconds: r.offsetSeconds,
+			tz: p.tz,
+			placeLabel: p.label,
+			lat: p.lat,
+			lon: p.lon
+		},
 		share: {
-			v: 1, date: form.date, time, offsetMinutes: r.offsetMinutes,
-			offsetSet: form.offsetOverrideMinutes !== undefined, tz: p.tz,
-			placeId: p.id, placeLabel: p.label, lat: p.lat, lon: p.lon, settings: s
+			v: 1,
+			date: form.date,
+			time,
+			offsetMinutes: r.offsetMinutes,
+			offsetSet: form.offsetOverrideMinutes !== undefined,
+			tz: p.tz,
+			placeId: p.id,
+			placeLabel: p.label,
+			lat: p.lat,
+			lon: p.lon,
+			settings: s
 		}
 	};
 }
