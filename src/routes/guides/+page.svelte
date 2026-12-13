@@ -8,7 +8,7 @@
 <GuideHead guide={BLOG} type="website" />
 
 <h1>{BLOG.heading}</h1>
-<p class="lede">Plain guides to birth charts: how to get yours right, read it and use it. In English for now.</p>
+<p class="lede">Plain guides to birth charts: how to get yours right, read it and use it.</p>
 <ul>
 	{#each GUIDES as g (g.path)}
 		<li>
@@ -55,6 +55,18 @@
 		content: '';
 		position: absolute;
 		inset: 0;
+	}
+	/* So the ring goes around the whole row, not the title's lines alone. */
+	h2 a:focus-visible {
+		outline: none;
+	}
+	h2 a:focus-visible::after {
+		inset: 0.5rem -0.625rem;
+		outline: 2px solid var(--metal);
+		border-radius: var(--control-radius);
+	}
+	li:last-child h2 a:focus-visible::after {
+		bottom: -0.75rem;
 	}
 	li:hover h2 a {
 		text-decoration: underline;

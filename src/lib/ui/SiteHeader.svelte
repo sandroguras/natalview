@@ -3,6 +3,7 @@
 	import { BLOG } from '$lib/content/guides';
 	import { i18n } from '$lib/i18n/locale.svelte';
 	import { pagePath, type SitePage } from '$lib/i18n/locales';
+	import { visitor } from '$lib/i18n/visitor.svelte';
 	import { SITE_NAME } from '$lib/site';
 	import LanguageSwitcher from './LanguageSwitcher.svelte';
 	import ThemeToggle from './ThemeToggle.svelte';
@@ -12,7 +13,7 @@
 	/**
 	 * The bar over every page: the logo, the language and the theme. `page` keeps a language switch on it.
 	 * `lost` is the error page: its logo leads home, and it has no People list to open. `guide` is an article: the
-	 * same, and with no language menu, since it is in English only.
+	 * same, with no language menu, since it is in English only, and a logo that leads to the visitor's own language.
 	 */
 	let { page = 'home', lost = false, guide = false }: { page?: SitePage; lost?: boolean; guide?: boolean } = $props();
 	const msg = $derived(i18n.m);
@@ -29,7 +30,13 @@
 <header class="top">
 	<!-- Elsewhere than the home page, the logo leads back to it (the Western chart). -->
 	{#if lost || guide || page === 'vedic' || page === 'astrocartography'}
-		<a class="word home" href={pagePath(i18n.locale, 'home')} data-sveltekit-reload data-warm {@attach warmLink}>
+		<a
+			class="word home"
+			href={pagePath(guide ? visitor.locale : i18n.locale, 'home')}
+			data-sveltekit-reload
+			data-warm
+			{@attach warmLink}
+		>
 			{@render logo()}
 		</a>
 	{:else}
@@ -225,23 +232,22 @@
 		.crowded :global(.caret) {
 			display: none;
 		}
+		.top:has(.crowded) {
+			gap: 0.5rem;
+		}
+		.crowded .people {
+			padding: 0 0.5rem;
+		}
 		/* The Japanese word is the longest. */
 		.blog:lang(ja) {
 			padding: 0 0.25rem;
 		}
 	}
-	/* Narrow phones: with the People button there too, the logo gives up some width. */
+	/* Narrow phones: the buttons keep their 44 px and give up some padding and air, so the logo stays readable. */
 	@media (max-width: 24em) {
 		.top:has(.crowded) .logo {
 			height: 2.25rem;
 		}
-		.crowded {
-			gap: 0.375rem;
-		}
-	}
-	/* 320 px: the buttons keep their 44 px and give up some padding and air, so the logo stays readable. With the
-	   People button there too, the Blog link is in the footer only. */
-	@media (max-width: 22em) {
 		.top {
 			gap: 0.5rem;
 		}
@@ -251,16 +257,22 @@
 		.right :global(.trigger) {
 			padding: 0 0.5rem;
 		}
-		.crowded .blog {
-			display: none;
-		}
-		.crowded .people {
-			padding: 0 0.5rem;
-		}
 		/* Japanese and Chinese: the language's name and its caret say what the button is; the globe makes room. */
 		:global(:root:lang(ja)) .right :global(.trigger > svg),
 		:global(:root:lang(zh)) .right :global(.trigger > svg) {
 			display: none;
+		}
+	}
+	/* The narrowest phones (320 px): with the People button there too, the Blog link is in the footer only. */
+	@media (max-width: 22em) {
+		.crowded .blog {
+			display: none;
+		}
+	}
+	/* Tablets: the People button is as tall for a finger as its neighbours. */
+	@media (pointer: coarse) {
+		.people {
+			min-height: 2.75rem;
 		}
 	}
 	/* Phones: when iOS Safari draws the page up under the status bar, the header must clear the Dynamic

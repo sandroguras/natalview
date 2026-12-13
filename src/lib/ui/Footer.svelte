@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { page } from '$app/state';
 	import { track } from '$lib/analytics';
 	import { BLOG } from '$lib/content/guides';
 	import { i18n } from '$lib/i18n/locale.svelte';
@@ -8,7 +9,14 @@
 </script>
 
 <footer>
-	<a href={BLOG.path} hreflang="en" data-sveltekit-reload>{m.header.blogFull}</a>
+	<a
+		href={BLOG.path}
+		hreflang="en"
+		aria-current={page.url.pathname === BLOG.path ? 'page' : undefined}
+		data-sveltekit-reload
+	>
+		{m.header.blogFull}
+	</a>
 	<a href="https://github.com/sandroguras/natalview" rel="noopener">{m.footer.source}</a>
 	<span>{m.footer.engine}</span>
 	<a href="https://www.geonames.org/" rel="noopener">{m.footer.places}</a>
@@ -92,6 +100,10 @@
 			display: inline-flex;
 			align-items: center;
 			min-height: 2.75rem;
+		}
+		/* "Blog" alone is narrower than a fingertip. */
+		a {
+			min-width: 2.75rem;
 		}
 	}
 </style>
