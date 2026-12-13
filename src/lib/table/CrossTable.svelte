@@ -99,6 +99,10 @@
 		letter-spacing: 0;
 		text-transform: none;
 	}
+	/* Japanese and Chinese names wrap anywhere here; on phones, where the chips have a line of their own, only whole. */
+	th :global(.t) {
+		word-break: normal;
+	}
 	td {
 		height: var(--row);
 		padding: 0.25rem 0.5rem;
@@ -249,11 +253,11 @@
 			flex-wrap: wrap;
 			row-gap: 0;
 			padding-inline: 0.375rem;
-			word-break: keep-all;
 		}
 		th :global(.t) {
 			flex: 1 1 min-content;
 			overflow-wrap: break-word;
+			word-break: keep-all;
 		}
 		.who,
 		th.asp {
