@@ -57,7 +57,7 @@
 			the chart from memory, with no tools. Then we compared its answer with the calculated chart.
 		</p>
 		<table>
-			<caption>Bold: a different sign</caption>
+			<caption>Rounded to whole degrees. Bold: the AI had a different sign.</caption>
 			<thead>
 				<tr><td></td><th scope="col">From memory</th><th scope="col">Calculated</th></tr>
 			</thead>
@@ -74,8 +74,8 @@
 			</tbody>
 		</table>
 		<p>
-			Five of the twelve signs were wrong, and it said it was fairly sure of three of those. The three not in the
-			table, Uranus, Neptune and Pluto, were right, but they stay in one sign for years.
+			Five of the twelve placements were in the wrong sign, and it said it was fairly sure of three of those. The
+			three not in the table, Uranus, Neptune and Pluto, were right, but they stay in one sign for years.
 		</p>
 		<p>
 			The Rising sign is the interesting one. The math was fine. The clock was wrong: the AI thought Portugal was
@@ -94,8 +94,8 @@
 		<p>This is part of the file for the same person:</p>
 		<pre>{AI_GUIDE_SAMPLE}</pre>
 		<p>
-			Every planet comes with its sign, its house and its angles to the others. The AI has nothing left to
-			calculate. It only has to explain.
+			ASC is the Rising sign and MC is the Midheaven. Every planet comes with its sign, its house and its angles
+			to the others. The AI has nothing left to calculate. It only has to explain.
 		</p>
 	</section>
 
@@ -142,7 +142,7 @@
 			<li><b>Your name.</b> It isn’t in the file. Don’t add it.</li>
 			<li>
 				<b>The chart itself.</b> The positions are exact, so someone who knows astrology could still work out your
-				birth date from them.
+				birth date from them, and come close to the time and place.
 			</li>
 			<li>
 				<b>The chat.</b> ChatGPT has Temporary Chat and Claude has incognito chats. Neither is saved to your history
@@ -159,8 +159,9 @@
 	<section>
 		<h2>If you don’t know your birth time</h2>
 		<p>
-			Tick <b>I don’t know the birth time</b>. You still get every planet in its sign. The Rising sign and the
-			houses are left out, and the file tells the AI not to use them. The Moon can be off by up to 7°.
+			Tick <b>I don’t know the birth time</b>. You still get the planets in their signs. The Rising sign and the
+			houses are left out, and the file tells the AI not to use them. Be careful with the Moon: it can be off by
+			up to 7°, so on some days even its sign may be wrong.
 		</p>
 	</section>
 
@@ -176,8 +177,8 @@
 	<section>
 		<h2>Try it</h2>
 		<p>
-			Make your chart, save the text and start a chat. If you’d rather not use a chatbot, {SITE_NAME} can write a free
-			reading right on the page.
+			Make your chart, save the text and start a chat. If you’d rather skip the chat, {SITE_NAME} can show you a free
+			reading right on the page, also written by Claude.
 		</p>
 		<a class="start" href="/">Make my birth chart</a>
 		<p class="note">Astrology here is for reflection and fun, not for medical, legal or money decisions.</p>
@@ -342,7 +343,9 @@
 		th,
 		td {
 			padding-right: 0.5rem;
-			white-space: nowrap;
+		}
+		thead th {
+			font-size: 0.75rem;
 		}
 		th:last-child,
 		td:last-child {

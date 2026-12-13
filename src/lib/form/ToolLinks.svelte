@@ -108,7 +108,7 @@
 	/* A finger gets 44 px in the line of text too. */
 	@media (pointer: coarse) {
 		.guide {
-			padding-block: 0.75rem;
+			padding-block: 0.875rem;
 		}
 	}
 	/* Phones: one under another at full width. The longest names need about 40em to stay in one row. */

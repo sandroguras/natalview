@@ -18,7 +18,7 @@ export const AI_GUIDE: Guide = {
 	heading: 'How to give your birth chart to ChatGPT or Claude',
 	title: 'How to give your birth chart to ChatGPT or Claude | NatalView',
 	description:
-		'Get your exact birth chart as text, paste it into ChatGPT or Claude and check the answer. With a full example, questions to ask and what to keep private.',
+		'Get your exact birth chart as text, paste it into ChatGPT or Claude and check the answer. With a real example, questions to ask and what to keep private.',
 	published: '2026-12-13'
 };
 
@@ -40,7 +40,10 @@ export const AI_GUIDE_TEST: readonly { point: string; memory: string; calculated
 	{ point: 'Midheaven', memory: '25° Aquarius', calculated: '11° Pisces', wrong: true }
 ];
 
-/** Part of the same person's "Text for AI" file, "..." where lines are left out. A test keeps it true to the real one. */
+/**
+ * Part of the same person's "Text for AI" file, shortened ("..." where most of a list is left out). A test keeps it
+ * true to the real one.
+ */
 export const AI_GUIDE_SAMPLE = `NATAL CHART
 Birth time: known
 Settings: tropical zodiac, Placidus houses, mean node
