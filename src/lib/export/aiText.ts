@@ -2,9 +2,23 @@ import { formatDegMin, formatOrb } from '$lib/astro/format';
 import { BODY_NAMES_EN as BODY_NAMES, SIGN_NAMES_EN as SIGN_NAMES } from '$lib/astro/glyphs';
 import type { Messages } from '$lib/i18n';
 import type { Chart, ChartSettings, HouseSystem, Point } from '$lib/astro/types';
+import type { ReadingTopic, SkyTopic } from '$lib/reading/types';
 
 export type Topic = 'personality' | 'love' | 'work' | 'year';
 export const TOPICS: Topic[] = ['personality', 'love', 'work', 'year'];
+
+/**
+ * The focus the picker shows: the sky's own while the day's sky is on, the chart's otherwise. The text for AI is
+ * written with it, so the file never names another focus than the one on the screen.
+ */
+export const shownFocus = (
+	topic: ReadingTopic,
+	sky: { on: boolean; topic: SkyTopic } | null
+): ReadingTopic | SkyTopic => (sky?.on ? sky.topic : topic);
+
+/** A focus in the visitor's language, the same words on the picker and in the text for AI. */
+export const focusName = (topic: Topic | SkyTopic, m: Messages): string =>
+	topic === 'overall' ? m.sky.overall : m.topics[topic];
 
 export interface ExportMeta {
 	date: string;
@@ -52,8 +66,8 @@ export function settingsText(s: ChartSettings, houseSystem: HouseSystem | null):
 }
 
 /** The instructions, in the visitor's language. Other languages also ask the AI to answer in that language. */
-function prompt(topic: Topic, timeKnown: boolean, m: Messages): string {
-	const lines = [...m.ai.intro, '', m.ai.focus(m.topics[topic]), m.ai.guidelinesTitle, ...m.ai.guidelines];
+function prompt(topic: Topic | SkyTopic, timeKnown: boolean, m: Messages): string {
+	const lines = [...m.ai.intro, '', m.ai.focus(focusName(topic, m)), m.ai.guidelinesTitle, ...m.ai.guidelines];
 	if (!timeKnown) lines.push(m.ai.unknownTime);
 	if (m.ai.answerIn) lines.push(m.ai.answerIn);
 	return lines.join('\n');
@@ -70,7 +84,7 @@ function pointLine(p: Point): string {
  * The text copied for an AI chat: prompt first (visitor's language), then the chart (always English, which AIs
  * read unambiguously). Never includes a person's name, nor the birth date, time or place.
  */
-export function buildAiText(chart: Chart, meta: BirthTimeOnly, topic: Topic, m: Messages): string {
+export function buildAiText(chart: Chart, meta: BirthTimeOnly, topic: Topic | SkyTopic, m: Messages): string {
 	const timeKnown = timeKnownOf(chart, meta);
 	const out = [
 		prompt(topic, timeKnown, m),

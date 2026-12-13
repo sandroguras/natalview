@@ -366,7 +366,8 @@ const de: Messages = {
 			'- Nenne bei jedem Punkt die konkreten Stellungen, auf die du dich stützt.',
 			'- Lade mich am Ende ein, weitere Fragen zu stellen.'
 		],
-		unknownTime: 'Die Geburtszeit ist unbekannt: Lass Häuser, Aszendent und MC außer Acht.',
+		unknownTime:
+			'Die Geburtszeit ist unbekannt: Lass Häuser, Aszendent und MC außer Acht und betrachte die Mondposition nur als ungefähr.',
 		answerIn: 'Antworte auf Deutsch.'
 	},
 	topics: {

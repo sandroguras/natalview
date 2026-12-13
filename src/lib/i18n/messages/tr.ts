@@ -332,7 +332,7 @@ const tr: Messages = {
 			'- Her yorumun dayandığı yerleşimleri açıkça belirt.',
 			'- Sonunda beni yeni sorular sormaya davet et.'
 		],
-		unknownTime: 'Doğum saati bilinmiyor: evleri, Yükselen’i ve MC’yi dikkate alma.',
+		unknownTime: 'Doğum saati bilinmiyor: evleri, Yükselen’i ve MC’yi dikkate alma, Ay’ı da yaklaşık kabul et.',
 		answerIn: 'Türkçe cevap ver.'
 	},
 	topics: {
