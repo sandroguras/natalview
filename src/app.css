@@ -24,8 +24,9 @@
   --cjk-serif: 'Hiragino Mincho ProN', 'Noto Serif CJK JP', 'Yu Mincho';
 }
 
-/* color-scheme: checkboxes, the time field, select lists and scrollbars are drawn by the browser; tied to the theme
-   here, they follow the site's own switch instead of the device. Only these two rules set it. */
+/* color-scheme: checkboxes, the time field and scrollbars are drawn by the browser; tied to the theme here, they follow
+   the site's own switch instead of the device. Only these two rules set it. (What opens over the page on an iPhone, the
+   calendar, the time wheel and the lists, follows the phone whatever the page says.) */
 :root[data-theme='dark'] {
   color-scheme: dark;
   --laser: #ffe7b0;
