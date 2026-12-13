@@ -335,10 +335,23 @@
 		.start {
 			display: flex;
 		}
-		/* Room for the file's longest planet line (37 characters) down to 320 px. */
+		/* Degrees and sign on one line, down to 320 px. */
+		table {
+			font-size: clamp(0.8125rem, 4vw, 0.9375rem);
+		}
+		th,
+		td {
+			padding-right: 0.5rem;
+			white-space: nowrap;
+		}
+		th:last-child,
+		td:last-child {
+			padding-right: 0;
+		}
+		/* Room for the sample's longest lines (39 characters; the settings line wraps), down to 320 px. */
 		pre {
-			margin-inline: -0.5rem;
-			padding: 0.875rem 0.625rem;
+			margin-inline: -0.75rem;
+			padding: 0.875rem 0.5rem;
 			font-size: clamp(0.65rem, 3.3vw, 0.8125rem);
 		}
 	}

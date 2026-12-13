@@ -52,11 +52,11 @@ Mercury   16°09' Gemini       house 12
 Venus     10°06' Gemini       house 12
 Mars      21°32' Aries        house 11
 ...
-ASC 2°53' Cancer | MC 11°23' Pisces
+ASC 2°52' Cancer | MC 11°22' Pisces
 
 ASPECTS (orb)
 Sun conjunction Venus (2°49', applying)
-Moon trine MC (0°06', separating)
+Moon trine MC (0°05', separating)
 ...`;
 
 /** Article structured data (schema.org), ready to sit inside a script tag: "<" is escaped, as in faqJsonLd. */

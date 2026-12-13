@@ -99,6 +99,7 @@
 		color: var(--dim);
 		font-size: 0.875rem;
 		line-height: 1.5;
+		text-wrap: balance;
 	}
 	.guide {
 		color: var(--metal);

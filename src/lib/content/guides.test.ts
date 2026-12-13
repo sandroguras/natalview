@@ -1,9 +1,25 @@
 import { existsSync, readFileSync } from 'node:fs';
-import { describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it } from 'vitest';
+import { buildChart } from '$lib/astro/chart';
+import { initEphemeris } from '$lib/astro/ephemeris';
+import { julianDayUT } from '$lib/astro/julian';
+import { DEFAULT_SETTINGS } from '$lib/astro/types';
+import { buildAiText } from '$lib/export/aiText';
+import en from '$lib/i18n/messages/en';
 import { AI_GUIDE, AI_GUIDE_SAMPLE, AI_GUIDE_TEST, GUIDES, articleJsonLd } from './guides';
 
-/** The file the site really makes for the guide's invented person (recorded, and checked in aiText.test.ts). */
-const file = readFileSync('src/lib/i18n/__fixtures__/ai-personality.en.txt', 'utf8').split('\n');
+/** The file a reader gets for the guide's invented person: Lisbon as picked from the site's own list, default settings. */
+let file: string[];
+beforeAll(async () => {
+	await initEphemeris();
+	const { rows }: { rows: [number, string, string, string, number, number][] } = JSON.parse(
+		readFileSync('static/data/places/006c.json', 'utf8')
+	);
+	const [, , , , lat, lon] = rows.find(([id]) => id === 2267057)!;
+	const jdUT = julianDayUT(1992, 6, 3, 6 + 40 / 60);
+	const chart = buildChart({ jdUT, lat, lon, timeKnown: true, settings: DEFAULT_SETTINGS });
+	file = buildAiText(chart, { time: '07:40' }, 'personality', en).split('\n');
+});
 
 describe('guides', () => {
 	for (const g of GUIDES) {
