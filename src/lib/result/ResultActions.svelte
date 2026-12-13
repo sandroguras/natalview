@@ -2,7 +2,7 @@
 	import { i18n } from '$lib/i18n/locale.svelte';
 	import type { Chart } from '$lib/astro/types';
 	import { track } from '$lib/analytics';
-	import { AI_TEXT_FILENAME, buildAiText, type ExportMeta } from '$lib/export/aiText';
+	import { AI_TEXT_FILENAME, buildAiText, focusName, shownFocus, type ExportMeta } from '$lib/export/aiText';
 	import { READING_TOPICS, type ReadingTopic } from '$lib/reading/types';
 	import type { ShareState } from '$lib/share/link';
 	import { chartUrl, shareFragment } from '$lib/share/short';
@@ -16,7 +16,7 @@
 	import { plainWheelSvg } from '$lib/wheel/plain';
 	import { useSky } from '$lib/transits/context';
 	import { dayMonthYear, jdToDate } from '$lib/transits/text';
-	import { SKY_TOPICS, type SkyTopic } from '$lib/reading/types';
+	import { SKY_TOPICS } from '$lib/reading/types';
 	import type { Snippet } from 'svelte';
 	/**
 	 * What a visitor can do with a chart: the reading focus and the on-site reading, Download and Share.
@@ -51,7 +51,6 @@
 	const skyOf = useSky();
 	/** With the day's sky on, the reading button writes the sky reading of the chosen day. */
 	const sky = $derived(skyOf()?.on ? skyOf() : null);
-	const skyName = (t: SkyTopic) => (t === 'overall' ? msg.sky.overall : msg.topics[t]);
 	const skySub = $derived(
 		sky
 			? sky.day === 0
@@ -112,7 +111,7 @@
 	}
 
 	function download() {
-		downloadText(AI_TEXT_FILENAME, buildAiText(chart, meta, topic, msg));
+		downloadText(AI_TEXT_FILENAME, buildAiText(chart, meta, shownFocus(topic, sky), msg));
 		track('download_txt', { place });
 	}
 	const buildShareUrl = () => chartUrl(location.origin, shareFragment(share));
@@ -124,12 +123,12 @@
 			mode="single"
 			topics={SKY_TOPICS}
 			bind:topic={sky.topic}
-			topicName={skyName}
+			topicName={(t) => focusName(t, msg)}
 			{place}
 			sub={skySub}
 		/>
 	{:else}
-		<ReadingButton mode="single" topics={READING_TOPICS} bind:topic topicName={(t) => msg.topics[t]} {place} />
+		<ReadingButton mode="single" topics={READING_TOPICS} bind:topic topicName={(t) => focusName(t, msg)} {place} />
 	{/if}
 {/snippet}
 {#if place === 'top'}

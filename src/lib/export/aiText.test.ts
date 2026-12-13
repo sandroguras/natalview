@@ -1,7 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import en from '$lib/i18n/messages/en';
+import { LOCALES, loadMessages, type Locale } from '$lib/i18n';
 import { DEFAULT_SETTINGS, type Chart, type Point } from '$lib/astro/types';
-import { AI_TEXT_FILENAME, buildAiText, type ExportMeta } from './aiText';
+import { READING_TOPICS, SKY_TOPICS } from '$lib/reading/types';
+import { SkyState } from '$lib/transits/skyState.svelte';
+import { AI_TEXT_FILENAME, buildAiText, focusName, shownFocus, type ExportMeta } from './aiText';
 
 const pt = (id: Point['id'], lon: number, house: number | null, speed = 1): Point => ({
 	id,
@@ -69,11 +72,67 @@ describe('buildAiText', () => {
 
 	it('tells the AI to ignore houses when the time is unknown', () => {
 		const t = buildAiText(unknownTime, { ...meta, time: null }, 'personality', en);
-		expect(t).toContain('Birth time is unknown: ignore houses, the Ascendant and the MC.');
+		expect(t).toContain(
+			'Birth time is unknown: ignore houses, the Ascendant and the MC, and treat the Moon as approximate.'
+		);
 		expect(t).toContain('NATAL CHART\nBirth time: unknown\n');
 		expect(t).toContain('Focus: Personality.');
 		expect(t).not.toContain('HOUSE CUSPS');
 		expect(t).not.toContain('ASC ');
 		expect(t).toMatch(/^Sun\s+12°24' Gemini$/m);
+	});
+});
+
+/** How the prompt names the Moon, whatever its case ending. */
+const MOON: Record<Locale, string> = {
+	en: 'Moon',
+	de: 'Mond',
+	es: 'Luna',
+	fr: 'Lune',
+	it: 'Luna',
+	ja: '月',
+	pl: 'Księżyc',
+	pt: 'Lua',
+	ro: 'Luna',
+	ru: 'Лун',
+	tr: 'Ay’ı',
+	uk: 'Місяць',
+	zh: '月亮'
+};
+
+describe('the text for AI in every language', () => {
+	for (const locale of LOCALES) {
+		// Without a time the Moon can be off by up to 7°, so its sign may be wrong too.
+		it(`${locale}: says the Moon is approximate only when the time is unknown`, async () => {
+			const m = await loadMessages(locale);
+			expect(m.ai.unknownTime).toContain(MOON[locale]);
+			expect(buildAiText(unknownTime, { time: null }, 'personality', m)).toContain(`\n${m.ai.unknownTime}\n`);
+			expect(buildAiText(full, meta, 'personality', m)).not.toContain(m.ai.unknownTime);
+		});
+		it(`${locale}: writes the focus in the words of the picker, the sky's own included`, async () => {
+			const m = await loadMessages(locale);
+			for (const topic of [...READING_TOPICS, ...SKY_TOPICS])
+				expect(buildAiText(full, meta, topic, m)).toContain(`\n${m.ai.focus(focusName(topic, m))}\n`);
+		});
+	}
+});
+
+describe('the focus on the picker', () => {
+	it('is the chart’s own without the day’s sky', () => {
+		expect(shownFocus('work', null)).toBe('work');
+		expect(shownFocus('work', new SkyState(full))).toBe('work');
+	});
+	it('is the sky’s while it is on, and the chart’s again once it is off', () => {
+		const sky = new SkyState(full, () => 2461000);
+		sky.turnOn();
+		expect(shownFocus('work', sky)).toBe('overall');
+		sky.topic = 'love';
+		expect(shownFocus('work', sky)).toBe('love');
+		sky.turnOff();
+		expect(shownFocus('work', sky)).toBe('work');
+	});
+	it('names the sky’s general focus "Overall", not "Personality"', () => {
+		expect(focusName('overall', en)).toBe('Overall');
+		expect(buildAiText(full, meta, 'overall', en)).toContain('Focus: Overall.');
 	});
 });
