@@ -64,8 +64,8 @@ export interface EngineOptions {
 	data?: string;
 	/** The page's language: the basemap's place names in it where it has them. */
 	locale?: string;
-	/** The names of the map's own buttons, in the page's language. */
-	controls: { zoomIn: string; zoomOut: string; credit: string };
+	/** The names of the map and its own buttons, in the page's language. */
+	controls: { map: string; zoomIn: string; zoomOut: string; credit: string };
 	projection?: Projection;
 }
 export interface Engine {
@@ -361,6 +361,7 @@ export async function createEngine(box: HTMLElement, opts: EngineOptions): Promi
 		maxZoom: 13,
 		attributionControl: false,
 		locale: {
+			'Map.Title': opts.controls.map,
 			'NavigationControl.ZoomIn': opts.controls.zoomIn,
 			'NavigationControl.ZoomOut': opts.controls.zoomOut,
 			'AttributionControl.ToggleAttribution': opts.controls.credit
@@ -373,10 +374,38 @@ export async function createEngine(box: HTMLElement, opts: EngineOptions): Promi
 	map.touchZoomRotate.disableRotation();
 	map.keyboard.disableRotation();
 	map.addControl(new ml.NavigationControl({ showCompass: false }), 'bottom-right');
+	// The library greys "−" out by an exact comparison, which rounding misses on the globe and on a wide flat map.
+	const zoomOut = box.querySelector<HTMLButtonElement>('.maplibregl-ctrl-zoom-out');
+	map.on('zoom', () => {
+		if (!zoomOut) return;
+		zoomOut.disabled = map.getZoom() - map.getMinZoom(true) < 0.001;
+		zoomOut.setAttribute('aria-disabled', String(zoomOut.disabled));
+	});
+	// The buttons hold a picked city where it stands on screen: its view takes in its lines too, so it is off the middle,
+	// and two presses of "+" on the middle lost it. Zooming out past a region, it comes back to the middle.
+	const cityOnScreen = (): [number, number] | undefined => {
+		const q = picked && screen(picked.lon, picked.lat);
+		return picked && q && q[0] > 0 && q[0] < W && q[1] > 0 && q[1] < H ? [picked.lon, picked.lat] : undefined;
+	};
+	const zoomBy =
+		(step: 1 | -1): MLMap['zoomIn'] =>
+		(options, data) => {
+			const zoom = map.getZoom();
+			const around = step > 0 || zoom > 5 ? cityOnScreen() : undefined;
+			return map.easeTo({ ...options, zoom: zoom + step, around }, data);
+		};
+	map.zoomIn = zoomBy(1);
+	map.zoomOut = zoomBy(-1);
 	// The credit starts folded. The library opens it once it has something to say: told here it says it at once, where
-	// the map's source speaks up later, and then it stayed open.
+	// the map's source speaks up later, and then it stayed open. Folding by hand takes "open" away too, which screen
+	// readers go by.
 	map.addControl(new ml.AttributionControl({ compact: true, customAttribution: CREDIT }), 'bottom-left');
-	box.querySelector('.maplibregl-ctrl-attrib')?.classList.remove('maplibregl-compact-show');
+	const credit = box.querySelector('.maplibregl-ctrl-attrib');
+	const foldCredit = () => {
+		credit?.classList.remove('maplibregl-compact-show');
+		credit?.removeAttribute('open');
+	};
+	map.on('drag', foldCredit);
 	const controls = box.querySelector<HTMLElement>('.maplibregl-control-container');
 	/**
 	 * The map moves under a finger or the mouse only while it shows lines. Before that it is the empty form's picture,
@@ -396,7 +425,9 @@ export async function createEngine(box: HTMLElement, opts: EngineOptions): Promi
 			else h.disable();
 		}
 		map.getCanvasContainer().classList.toggle('maplibregl-interactive', on);
+		map.getCanvas().tabIndex = on ? 0 : -1;
 		if (controls) controls.hidden = !on;
+		foldCredit();
 	};
 	interactive(false);
 	const canvas = document.createElement('canvas');

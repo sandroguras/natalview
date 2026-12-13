@@ -205,7 +205,7 @@
 				km: (n: number) => am.places.km(km(n)),
 				reduced,
 				locale: i18n.locale,
-				controls: { zoomIn: am.map.zoomIn, zoomOut: am.map.zoomOut, credit: am.map.credit },
+				controls: { map: msg.home.map, zoomIn: am.map.zoomIn, zoomOut: am.map.zoomOut, credit: am.map.credit },
 				projection
 			});
 			if (!mapBox) return e.destroy();
@@ -1169,6 +1169,8 @@
 	.mapbox :global(.maplibregl-ctrl-group button) {
 		width: 2.25rem;
 		height: 2.25rem;
+		/* Quick taps zoom the map, never the page. */
+		touch-action: manipulation;
 	}
 	.mapbox :global(.maplibregl-ctrl-group button:first-child) {
 		border-radius: calc(var(--control-radius) - 1px) calc(var(--control-radius) - 1px) 0 0;
@@ -1208,6 +1210,7 @@
 	.mapbox :global(.maplibregl-ctrl-attrib.maplibregl-compact-show) {
 		padding-right: 0.75rem;
 		background: color-mix(in srgb, var(--panel) 88%, transparent);
+		box-shadow: inset 0 0 0 1px var(--line);
 	}
 	.mapbox :global(.maplibregl-ctrl-attrib .maplibregl-ctrl-attrib-button) {
 		width: 2.25rem;
