@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import en from '$lib/i18n/messages/en';
 import { DEFAULT_SETTINGS, type Chart, type Point } from '$lib/astro/types';
-import { buildAiText, txtFilename, type ExportMeta } from './aiText';
+import { AI_TEXT_FILENAME, buildAiText, type ExportMeta } from './aiText';
 
 const pt = (id: Point['id'], lon: number, house: number | null, speed = 1): Point => ({
 	id,
@@ -58,27 +58,22 @@ describe('buildAiText', () => {
 	it('lists house cusps', () => expect(text).toContain("HOUSE CUSPS\n1 3°06' Libra | 2 1°00' Scorpio"));
 	it('lists aspects with orb and phase', () => expect(text).toContain("Sun trine Moon (1°18', separating)"));
 	it('names the settings', () => expect(text).toContain('Settings: tropical zodiac, Placidus houses, mean node'));
-	it('gives the birth moment with the UTC offset', () =>
-		expect(text).toContain(
-			'Born: 1992-06-03 07:40 (UTC+01:00, Europe/Lisbon), Lisbon, Portugal, 38.7167, -9.1333'
-		));
-	it('does not mention the unknown-time rule', () => expect(text).not.toContain('Birth time is unknown'));
-	it('keeps the seconds of a historic offset', () => {
-		expect(buildAiText(full, { ...meta, offsetSeconds: 561 }, 'love', en)).toContain(
-			'(UTC+00:09:21, Europe/Lisbon)'
-		);
+	it('says the birth time is known', () => expect(text).toContain('NATAL CHART\nBirth time: known\n'));
+	// The file is made to be handed to someone else's AI, and the Incognito tick over the button promises this.
+	it('never gives the birth date, time, place or zone', () => {
+		for (const t of [text, buildAiText(unknownTime, { ...meta, time: null }, 'love', en)])
+			expect(t).not.toMatch(/Born|1992|07:40|Lisbon|Portugal|38\.7|-9\.1|UTC/);
+		expect(AI_TEXT_FILENAME).toBe('natal-chart.txt');
 	});
+	it('does not mention the unknown-time rule', () => expect(text).not.toContain('Birth time is unknown'));
 
 	it('tells the AI to ignore houses when the time is unknown', () => {
 		const t = buildAiText(unknownTime, { ...meta, time: null }, 'personality', en);
 		expect(t).toContain('Birth time is unknown: ignore houses, the Ascendant and the MC.');
+		expect(t).toContain('NATAL CHART\nBirth time: unknown\n');
 		expect(t).toContain('Focus: Personality.');
 		expect(t).not.toContain('HOUSE CUSPS');
 		expect(t).not.toContain('ASC ');
 		expect(t).toMatch(/^Sun\s+12°24' Gemini$/m);
 	});
-});
-
-describe('txtFilename', () => {
-	it('uses the birth date', () => expect(txtFilename(meta)).toBe('natal-chart-1992-06-03.txt'));
 });

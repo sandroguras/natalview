@@ -14,7 +14,7 @@
 	import SquareChart from './SquareChart.svelte';
 	import { jdNow } from './dashaView';
 	import type { VedicChart } from './types';
-	import { buildVedicAiText, vedicTxtFilename } from './vedicText';
+	import { buildVedicAiText, VEDIC_TEXT_FILENAME } from './vedicText';
 	import { vedicFragment, vedicUrl } from './vedicLink';
 
 	/**
@@ -127,7 +127,7 @@
 	}
 
 	function download() {
-		downloadText(vedicTxtFilename(meta), buildVedicAiText(chart, meta, topic, msg, jdNow()));
+		downloadText(VEDIC_TEXT_FILENAME, buildVedicAiText(chart, meta, topic, msg, jdNow()));
 		track('download_txt', { place, mode: 'vedic' });
 	}
 	const buildShareUrl = () => vedicUrl(location.origin, vedicFragment(share));

@@ -2,7 +2,7 @@
 	import { i18n } from '$lib/i18n/locale.svelte';
 	import type { Chart } from '$lib/astro/types';
 	import { track } from '$lib/analytics';
-	import { buildAiText, txtFilename, type ExportMeta } from '$lib/export/aiText';
+	import { AI_TEXT_FILENAME, buildAiText, type ExportMeta } from '$lib/export/aiText';
 	import { READING_TOPICS, type ReadingTopic } from '$lib/reading/types';
 	import type { ShareState } from '$lib/share/link';
 	import { chartUrl, shareFragment } from '$lib/share/short';
@@ -112,7 +112,7 @@
 	}
 
 	function download() {
-		downloadText(txtFilename(meta), buildAiText(chart, meta, topic, msg));
+		downloadText(AI_TEXT_FILENAME, buildAiText(chart, meta, topic, msg));
 		track('download_txt', { place });
 	}
 	const buildShareUrl = () => chartUrl(location.origin, shareFragment(share));

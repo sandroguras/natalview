@@ -1,6 +1,6 @@
 import { formatDegMin } from '$lib/astro/format';
 import { SIGN_NAMES_EN as SIGN_NAMES } from '$lib/astro/glyphs';
-import { bornText, settingsText, type ExportMeta, type Topic } from '$lib/export/aiText';
+import { birthTimeLine, settingsText, type BirthTimeOnly, type Topic } from '$lib/export/aiText';
 import type { Messages } from '$lib/i18n';
 import en from '$lib/i18n/messages/en';
 import { VEDIC_SETTINGS } from './castVedic';
@@ -60,12 +60,12 @@ function housesLine(c: VedicChart): string {
 
 /**
  * The text for your own AI chat: the prompt first (visitor's language), then the Vedic chart in English. The
- * periods carry their dates: this file stays on the visitor's device, unlike the reading request. Never includes
- * a person's name.
+ * periods carry their dates, which a Vedic reading is about. Never includes a person's name, nor the birth date,
+ * time or place.
  */
 export function buildVedicAiText(
 	chart: VedicChart,
-	meta: ExportMeta,
+	meta: BirthTimeOnly,
 	topic: Topic,
 	m: Messages,
 	nowJd: number
@@ -76,7 +76,7 @@ export function buildVedicAiText(
 		prompt(topic, timeKnown, m),
 		'',
 		'VEDIC CHART (JYOTISH)',
-		`Born: ${bornText(meta, timeKnown)}, ${meta.placeLabel}, ${meta.lat}, ${meta.lon}`,
+		birthTimeLine(timeKnown),
 		`Settings: ${settingsText(VEDIC_SETTINGS(chart.node), chart.houseBase ? 'whole-sign' : null)}`,
 		housesLine(chart),
 		''
@@ -110,4 +110,5 @@ export function buildVedicAiText(
 	return out.join('\n') + '\n';
 }
 
-export const vedicTxtFilename = (meta: ExportMeta) => `vedic-chart-${meta.date}.txt`;
+/** As for the Western chart: no birth date in the name. */
+export const VEDIC_TEXT_FILENAME = 'vedic-chart.txt';

@@ -5,7 +5,7 @@ import type { CrossAspect } from '$lib/astro/synastry';
 import type { Chart, Point } from '$lib/astro/types';
 import type { PairTopic } from '$lib/content/pair';
 import type { Messages } from '$lib/i18n';
-import { bornText, settingsText, timeKnownOf, where, type ExportMeta } from './aiText';
+import { birthTimeLine, settingsText, timeKnownOf, where, type BirthTimeOnly } from './aiText';
 
 function prompt(topic: PairTopic, aKnown: boolean, bKnown: boolean, m: Messages): string {
 	const lines = [
@@ -29,13 +29,13 @@ function pointLine(p: Point, other: Chart, otherKnown: boolean, otherName: strin
 	return s;
 }
 
-function person(name: 'A' | 'B', c: Chart, meta: ExportMeta, other: Chart, otherKnown: boolean): string[] {
+function person(name: 'A' | 'B', c: Chart, meta: BirthTimeOnly, other: Chart, otherKnown: boolean): string[] {
 	const known = timeKnownOf(c, meta);
 	const sun = c.points.find((p) => p.id === 'sun');
 	const otherName = name === 'A' ? 'B' : 'A';
 	const out = [
 		`PERSON ${name}${sun ? ` (Sun in ${SIGN_NAMES[sun.sign]})` : ''}`,
-		`Born: ${bornText(meta, known)}, ${meta.placeLabel}, ${meta.lat}, ${meta.lon}`,
+		birthTimeLine(known),
 		...c.points
 			.filter((p) => p.id !== 'asc' && p.id !== 'mc')
 			.map((p) => pointLine(p, other, otherKnown, otherName))
@@ -52,9 +52,9 @@ function aspectLine(x: CrossAspect): string {
 
 function build(
 	a: Chart,
-	metaA: ExportMeta,
+	metaA: BirthTimeOnly,
 	b: Chart,
-	metaB: ExportMeta,
+	metaB: BirthTimeOnly,
 	cross: CrossAspect[],
 	topic: PairTopic,
 	m: Messages,
@@ -81,9 +81,9 @@ function build(
 /** The text copied for an AI chat about two charts: prompt (visitor's language), then the data in English. Never cut. */
 export function buildPairAiText(
 	a: Chart,
-	metaA: ExportMeta,
+	metaA: BirthTimeOnly,
 	b: Chart,
-	metaB: ExportMeta,
+	metaB: BirthTimeOnly,
 	cross: CrossAspect[],
 	topic: PairTopic,
 	m: Messages
@@ -91,4 +91,5 @@ export function buildPairAiText(
 	return build(a, metaA, b, metaB, cross, topic, m, 0);
 }
 
-export const pairTxtFilename = (metaA: ExportMeta, metaB: ExportMeta) => `natal-pair-${metaA.date}-${metaB.date}.txt`;
+/** As for one chart: no birth dates in the name. */
+export const PAIR_TEXT_FILENAME = 'natal-pair.txt';

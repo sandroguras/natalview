@@ -11,7 +11,7 @@ Guidelines:
 - End by inviting follow-up questions.
 
 PERSON A (Sun in Leo)
-Born: 1979-08-23 14:30 (UTC+03:00, Europe/Kyiv), Kyiv, Kyiv City, Ukraine, 50.4547, 30.5238
+Birth time: known
 Sun 29°44' Leo, house 9, in B's house 3
 Moon 8°00' Virgo, house 9, in B's house 3
 Mercury 12°04' Leo, house 8, in B's house 2
@@ -30,7 +30,7 @@ Vertex 13°19' Cancer, house 8, in B's house 1
 ASC 29°59' Scorpio | MC 23°40' Virgo
 
 PERSON B (Sun in Gemini)
-Born: 1992-06-03 07:40 (UTC+01:00, Europe/Lisbon), Lisbon, Lisbon, Portugal, 38.7167, -9.1333
+Birth time: known
 Sun 12°56' Gemini, house 12, in A's house 7
 Moon 11°16' Cancer, house 1, in A's house 8
 Mercury 16°09' Gemini, house 12, in A's house 7

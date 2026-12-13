@@ -54,7 +54,7 @@ Live at https://natalview.com, in 13 languages.
 - The question is the one free text the endpoint takes (`mode: 'question'` in `src/lib/server/reading/validate.ts`); its prompt is `questionPrompt.ts`.
 
 **For your own AI**
-- Download "Text for AI": a `.txt` with the full chart and a ready-made prompt for ChatGPT, Claude or any other chat. The prompt follows the page's language; the chart data stays in English.
+- Download "Text for AI": a `.txt` with the full chart and a ready-made prompt for ChatGPT, Claude or any other chat. The prompt follows the page's language; the chart data stays in English. It never holds the birth date, time or place, in the text or the file name: the AI needs only the positions, and the builders are not given the rest (`BirthTimeOnly` in `src/lib/export/aiText.ts`).
 
 **My people**
 - "Save to My people" on a chart keeps it in this browser only (localStorage), with a name and "This is me". A People button in the header lists everyone: open a chart, rename, mark yourself, forget one or all.

@@ -4,7 +4,7 @@
 	import type { CrossAspect } from '$lib/astro/synastry';
 	import { track } from '$lib/analytics';
 	import type { ExportMeta } from '$lib/export/aiText';
-	import { buildPairAiText, pairTxtFilename } from '$lib/export/pairText';
+	import { buildPairAiText, PAIR_TEXT_FILENAME } from '$lib/export/pairText';
 	import { PAIR_TOPICS, pairLabels, type PairLabels, type PairTopic } from '$lib/content/pair';
 	import type { ShareState } from '$lib/share/link';
 	import { chartUrl, pairFragment } from '$lib/share/short';
@@ -137,7 +137,7 @@
 	}
 
 	function download() {
-		downloadText(pairTxtFilename(metaA, metaB), buildPairAiText(chartA, metaA, chartB, metaB, cross, topic, msg));
+		downloadText(PAIR_TEXT_FILENAME, buildPairAiText(chartA, metaA, chartB, metaB, cross, topic, msg));
 		track('download_txt', { place, mode: 'pair' });
 	}
 	const buildShareUrl = () => chartUrl(location.origin, pairFragment(shareA, shareB));
