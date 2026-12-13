@@ -12,81 +12,221 @@
 @import '@fontsource/golos-text/cyrillic-600.css';
 
 /* Font stacks. Chinese and Japanese use the system's own fonts (too heavy to ship), Japanese ones first on /ja/. */
-:root{
-  --cjk-sans:'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei','Source Han Sans SC';
-  --cjk-serif:'Songti SC','Noto Serif CJK SC','SimSun','Source Han Serif SC';
-  --sans:'Instrument Sans','Golos Text',var(--cjk-sans),-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;
-  --serif:'Cormorant Garamond',var(--cjk-serif),Georgia,'Times New Roman',serif;
-  --mono:'IBM Plex Mono',var(--cjk-sans),Menlo,Consolas,monospace;
+:root {
+  --cjk-sans: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Source Han Sans SC';
+  --cjk-serif: 'Songti SC', 'Noto Serif CJK SC', 'SimSun', 'Source Han Serif SC';
+  --sans: 'Instrument Sans', 'Golos Text', var(--cjk-sans), -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --serif: 'Cormorant Garamond', var(--cjk-serif), Georgia, 'Times New Roman', serif;
+  --mono: 'IBM Plex Mono', var(--cjk-sans), Menlo, Consolas, monospace;
 }
-:root:lang(ja){
-  --cjk-sans:'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans CJK JP','Yu Gothic','Meiryo';
-  --cjk-serif:'Hiragino Mincho ProN','Noto Serif CJK JP','Yu Mincho';
+:root:lang(ja) {
+  --cjk-sans: 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans CJK JP', 'Yu Gothic', 'Meiryo';
+  --cjk-serif: 'Hiragino Mincho ProN', 'Noto Serif CJK JP', 'Yu Mincho';
 }
 
-:root[data-theme="dark"]{
-  --laser:#ffe7b0;--laser-core:#ffffff;
-  --bg:#0c101d;--bg2:#202639;--panel:#151b2c;--line:#394155;--ink:#faf6f0;--dim:#b8bdce;--faint:#929bb3;
-  --metal:#f1c484;--metal2:#ad895d;--glow:rgba(205,168,95,.13);
-  --fire:#e5714c;--earth:#9db368;--air:#e4cf8a;--water:#67b7c2;
-  --soft:#6fb4c4;--hard:#e5714c;--btn-ink:#17110a;
+:root[data-theme='dark'] {
+  --laser: #ffe7b0;
+  --laser-core: #ffffff;
+  --bg: #0c101d;
+  --bg2: #202639;
+  --panel: #151b2c;
+  --line: #394155;
+  --ink: #faf6f0;
+  --dim: #b8bdce;
+  --faint: #929bb3;
+  --metal: #f1c484;
+  --metal2: #ad895d;
+  --glow: rgba(205, 168, 95, 0.13);
+  --fire: #e5714c;
+  --earth: #9db368;
+  --air: #e4cf8a;
+  --water: #67b7c2;
+  --soft: #6fb4c4;
+  --hard: #e5714c;
+  --btn-ink: #17110a;
   /* The two people of a pair (switch, Big Three heads, cross table): --ink on either is above 9:1. */
-  --chip-a:#4a3426;--chip-b:#1f3e48;
-  --sky:radial-gradient(1px 1px at 12% 22%,#efe6d4aa 50%,transparent 51%),radial-gradient(1px 1px at 72% 12%,#efe6d488 50%,transparent 51%),radial-gradient(1.5px 1.5px at 88% 46%,#cda85f99 50%,transparent 51%),radial-gradient(1px 1px at 34% 8%,#efe6d466 50%,transparent 51%),radial-gradient(1px 1px at 55% 30%,#efe6d455 50%,transparent 51%),radial-gradient(1px 1px at 6% 64%,#efe6d466 50%,transparent 51%),radial-gradient(1.5px 1.5px at 40% 52%,#efe6d433 50%,transparent 51%),radial-gradient(1px 1px at 94% 80%,#efe6d466 50%,transparent 51%);
+  --chip-a: #4a3426;
+  --chip-b: #1f3e48;
+  --sky:
+    radial-gradient(1px 1px at 12% 22%, #efe6d4aa 50%, transparent 51%),
+    radial-gradient(1px 1px at 72% 12%, #efe6d488 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 88% 46%, #cda85f99 50%, transparent 51%),
+    radial-gradient(1px 1px at 34% 8%, #efe6d466 50%, transparent 51%),
+    radial-gradient(1px 1px at 55% 30%, #efe6d455 50%, transparent 51%),
+    radial-gradient(1px 1px at 6% 64%, #efe6d466 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 40% 52%, #efe6d433 50%, transparent 51%),
+    radial-gradient(1px 1px at 94% 80%, #efe6d466 50%, transparent 51%);
 }
-:root[data-theme="light"]{
-  --laser:#d4471c;--laser-core:#fff6e6;
-  --bg:#f8f6f2;--bg2:#f1ede8;--panel:#fff;--line:#dcd6d0;--ink:#25212b;--dim:#615d66;--faint:#746e77;
-  --metal:#a04227;--metal2:#ac7357;--glow:rgba(124,45,26,.05);
-  --fire:#b5381d;--earth:#56702a;--air:#a07a12;--water:#1d6a78;
-  --soft:#1d6a78;--hard:#b5381d;--btn-ink:#fff;
-  --chip-a:#e8c6a6;--chip-b:#bcd8de;
-  --sky:none;
+:root[data-theme='light'] {
+  --laser: #d4471c;
+  --laser-core: #fff6e6;
+  --bg: #f8f6f2;
+  --bg2: #f1ede8;
+  --panel: #fff;
+  --line: #dcd6d0;
+  --ink: #25212b;
+  --dim: #615d66;
+  --faint: #746e77;
+  --metal: #a04227;
+  --metal2: #ac7357;
+  --glow: rgba(124, 45, 26, 0.05);
+  --fire: #b5381d;
+  --earth: #56702a;
+  --air: #a07a12;
+  --water: #1d6a78;
+  --soft: #1d6a78;
+  --hard: #b5381d;
+  --btn-ink: #fff;
+  --chip-a: #e8c6a6;
+  --chip-b: #bcd8de;
+  --sky: none;
 }
-*{box-sizing:border-box}
+* {
+  box-sizing: border-box;
+}
 /* Fluid type scale: 16px up to a 1440px-wide window, rising to 19px at 2560px. Everything else is in rem/em,
    so the whole layout scales with it and with the reader's own browser font size. */
-html{background:var(--bg);font-size:clamp(1rem, 0.759rem + 0.268vw, 1.1875rem)}
-body{margin:0;min-height:100svh;padding-left:env(safe-area-inset-left,0);padding-right:env(safe-area-inset-right,0);display:flex;flex-direction:column;background:transparent;color:var(--ink);font:0.9375rem/1.5 var(--sans);-webkit-font-smoothing:antialiased;transition:background-color .4s,color .4s}
-.sym{font-family:"Apple Symbols","Segoe UI Symbol","Noto Sans Symbols 2",serif;font-variant-emoji:text}
-.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
-.serif{font-family:"Cormorant Garamond",Georgia,serif}
-.fire{color:var(--fire)}.earth{color:var(--earth)}.air{color:var(--air)}.water{color:var(--water)}
-.soft{color:var(--soft)}.hard{color:var(--hard)}.neut{color:var(--metal)}
-:root { --chip-radius: .5rem; --control-radius: .75rem; --menu-radius: 1rem; }
-button{cursor:pointer;font:600 0.875rem "Instrument Sans",sans-serif;border-radius:var(--control-radius);transition:transform .15s,background .2s,color .2s,border-color .2s}
-button:hover{transform:translateY(-1px)}
-@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+html {
+  background: var(--bg);
+  font-size: clamp(1rem, 0.759rem + 0.268vw, 1.1875rem);
+}
+body {
+  margin: 0;
+  min-height: 100svh;
+  padding-left: env(safe-area-inset-left, 0);
+  padding-right: env(safe-area-inset-right, 0);
+  display: flex;
+  flex-direction: column;
+  background: transparent;
+  color: var(--ink);
+  font: 0.9375rem/1.5 var(--sans);
+  -webkit-font-smoothing: antialiased;
+  transition:
+    background-color 0.4s,
+    color 0.4s;
+}
+.sym {
+  font-family: 'Apple Symbols', 'Segoe UI Symbol', 'Noto Sans Symbols 2', serif;
+  font-variant-emoji: text;
+}
+.mono {
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+.serif {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+.fire {
+  color: var(--fire);
+}
+.earth {
+  color: var(--earth);
+}
+.air {
+  color: var(--air);
+}
+.water {
+  color: var(--water);
+}
+.soft {
+  color: var(--soft);
+}
+.hard {
+  color: var(--hard);
+}
+.neut {
+  color: var(--metal);
+}
+:root {
+  --chip-radius: 0.5rem;
+  --control-radius: 0.75rem;
+  --menu-radius: 1rem;
+}
+button {
+  cursor: pointer;
+  font:
+    600 0.875rem 'Instrument Sans',
+    sans-serif;
+  border-radius: var(--control-radius);
+  transition:
+    transform 0.15s,
+    background 0.2s,
+    color 0.2s,
+    border-color 0.2s;
+}
+button:hover {
+  transform: translateY(-1px);
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
 /* Own chevron with room on the right; the native one sits flush against the border. */
 select {
-	-webkit-appearance: none !important;
-	appearance: none !important;
-	padding-right: 2rem !important;
-	background-position: right 0.75rem center !important;
-	background-size: 0.75rem 0.5rem !important;
-	background-repeat: no-repeat !important;
-	cursor: pointer;
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  padding-right: 2rem !important;
+  background-position: right 0.75rem center !important;
+  background-size: 0.75rem 0.5rem !important;
+  background-repeat: no-repeat !important;
+  cursor: pointer;
 }
-:root[data-theme='dark'] select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23a2967f' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important; }
-:root[data-theme='dark'] select:hover, :root[data-theme='dark'] select:focus { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23cda85f' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important; }
-:root[data-theme='light'] select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%236b5d49' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important; }
-:root[data-theme='light'] select:hover, :root[data-theme='light'] select:focus { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%237c2d1a' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important; }
+:root[data-theme='dark'] select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23a2967f' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+}
+:root[data-theme='dark'] select:hover,
+:root[data-theme='dark'] select:focus {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23cda85f' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+}
+:root[data-theme='light'] select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%236b5d49' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+}
+:root[data-theme='light'] select:hover,
+:root[data-theme='light'] select:focus {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%237c2d1a' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+}
 
 /* Language switch (src/lib/ui/pageFade.ts). Where the browser can, the old page melts into the new one:
    what stays the same (wheel, sky, layout) does not move, only the words cross-fade. The head script in
    app.html lets this run only after a language switch. Elsewhere: a slight dim, then a soft rise. */
-@view-transition{navigation:auto}
-::view-transition-old(root),::view-transition-new(root){animation-duration:.6s;animation-timing-function:cubic-bezier(.4,0,.2,1)}
-html.fade-out body{opacity:.25;transition:opacity .24s ease}
-html.fade-in body{animation:page-in .45s ease both}
-@keyframes page-in{from{opacity:.25}}
-@media (prefers-reduced-motion:reduce){
-	@view-transition{navigation:none}
-	html.fade-out body{transition:none}html.fade-in body{animation:none}
+@view-transition {
+  navigation: auto;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.6s;
+  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+html.fade-out body {
+  opacity: 0.25;
+  transition: opacity 0.24s ease;
+}
+html.fade-in body {
+  animation: page-in 0.45s ease both;
+}
+@keyframes page-in {
+  from {
+    opacity: 0.25;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+  html.fade-out body {
+    transition: none;
+  }
+  html.fade-in body {
+    animation: none;
+  }
 }
 
 /* Chart entry typography shared by Natal, Match, Vedic and Map. */
-.chart-panel { container-type: inline-size; }
+.chart-panel {
+  container-type: inline-size;
+}
 .chart-panel h1 {
   font: 600 clamp(1.875rem, 9cqi, 3rem)/1.08 var(--sans);
   letter-spacing: -0.045em;
@@ -94,7 +234,19 @@ html.fade-in body{animation:page-in .45s ease both}
   text-wrap: balance;
   overflow-wrap: anywhere;
 }
-.chart-panel h1 i { color: var(--metal); font: italic 400 1.15em/0.92 var(--serif); letter-spacing: -0.025em; }
-.chart-panel .lede { color: var(--dim); margin: 0 0 1.25rem; line-break: strict; text-wrap: pretty; }
+.chart-panel h1 i {
+  color: var(--metal);
+  font: italic 400 1.15em/0.92 var(--serif);
+  letter-spacing: -0.025em;
+}
+.chart-panel .lede {
+  color: var(--dim);
+  margin: 0 0 1.25rem;
+  line-break: strict;
+  text-wrap: pretty;
+}
 
-.reading-privacy { color: var(--dim); font: 400 .75rem/1.5 var(--sans); }
+.reading-privacy {
+  color: var(--dim);
+  font: 400 0.75rem/1.5 var(--sans);
+}
