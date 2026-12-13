@@ -464,8 +464,8 @@ const ja: Messages = {
 		cancel: 'キャンセル',
 		saveButton: '保存',
 		savedAs: (name: string) => `「${name}」として保存しました`,
-		getReading: (name: string) => `${name}さんの\u200bリーディングを\u200b受け取る`,
-		openReading: (name: string) => `${name}さんの\u200bリーディングを\u200b開く`,
+		getReading: (name: string) => `${name}\u200bさんの\u200bリーディングを\u200b受け取る`,
+		openReading: (name: string) => `${name}\u200bさんの\u200bリーディングを\u200b開く`,
 		/** The reading view's title for a saved person's chart. */
 		readingTitle: (name: string, topic: string) => `${name}さんのリーディング · ${topic}`,
 		/** At the end of a saved person's reading, over the other topics (on your own chart: reading.more). */

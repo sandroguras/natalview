@@ -26,13 +26,18 @@ describe('Japanese reading labels', () => {
 	}
 });
 
-describe('Chinese labels with a name', () => {
+describe('labels with a name', () => {
 	const name = 'Hohenstaufenzollern';
-	for (const key of ['getReading', 'openReading'] as const) {
-		it(`${key} may wrap before and after the name, never inside 解读`, () => {
-			const parts = zh.people[key](name).split(MARK);
-			expect(parts).toContain(name);
-			expect(parts).toContain('解读');
-		});
+	for (const [locale, people, whole] of [
+		['ja', ja.people, 'リーディングを'],
+		['zh', zh.people, '解读']
+	] as const) {
+		for (const key of ['getReading', 'openReading'] as const) {
+			it(`${locale} ${key} may wrap around the name, never inside ${whole}`, () => {
+				const parts = people[key](name).split(MARK);
+				expect(parts).toContain(name);
+				expect(parts).toContain(whole);
+			});
+		}
 	}
 });
