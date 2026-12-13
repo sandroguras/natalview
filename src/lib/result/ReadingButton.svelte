@@ -149,6 +149,11 @@
 		font-size: 0.875rem;
 		margin-bottom: 0.875rem;
 	}
+	/* Words stay whole. The focus is never narrower than its longest word: the title beside it wraps instead.
+	   keep-all is for Chinese and Japanese, which otherwise break anywhere (Japanese marks its breaks, see ja.ts). */
+	.picker {
+		word-break: keep-all;
+	}
 	.trigger {
 		display: flex;
 		align-items: center;
@@ -159,7 +164,6 @@
 		border-radius: var(--control-radius);
 		background: transparent;
 		color: var(--ink);
-		overflow-wrap: anywhere;
 	}
 	.trigger:hover,
 	.trigger[aria-expanded='true'] {
@@ -244,6 +248,9 @@
 	.primary span {
 		font: 600 1rem var(--sans);
 		overflow-wrap: anywhere;
+	}
+	.primary:lang(ja) {
+		word-break: keep-all;
 	}
 	small {
 		display: block;

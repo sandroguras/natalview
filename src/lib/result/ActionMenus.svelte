@@ -158,15 +158,19 @@
 			min-height: 2.75rem;
 		}
 	}
+	/* 1fr, not minmax(0, 1fr): equal columns, but none narrower than its longest word. The size and the side padding
+	   are shared with Save (SavePerson), so the three stay alike. */
 	.tools {
+		--tool-size: 0.8125rem;
+		--tool-pad: 0.25rem;
 		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
+		grid-template-columns: repeat(2, 1fr);
 		padding: 0.75rem 0;
 		margin-top: 1rem;
 		border-block: 1px solid var(--line);
 	}
 	.tools:has(:global(.save)) {
-		grid-template-columns: repeat(3, minmax(0, 1fr));
+		grid-template-columns: repeat(3, 1fr);
 	}
 	.menu-btn {
 		display: flex;
@@ -175,14 +179,13 @@
 		gap: 0.5rem;
 		background: transparent;
 		color: var(--ink);
-		min-width: 0;
 		min-height: 3.5rem;
 		flex-direction: column;
-		padding: 0.25rem;
+		padding: 0.25rem var(--tool-pad);
 		border: 0;
 		border-radius: 0;
-		font: 600 0.8125rem var(--sans);
-		overflow-wrap: anywhere;
+		font: 600 var(--tool-size) var(--sans);
+		word-break: keep-all;
 	}
 	.menu-btn:not(:first-child) {
 		border-left: 1px solid var(--line);
@@ -199,5 +202,30 @@
 		stroke-width: 1.6;
 		stroke-linecap: round;
 		stroke-linejoin: round;
+	}
+	/* Phones: a long word ("Herunterladen") takes room from the short ones before it comes near the dividers. The
+	   longest three, "Перейменувати", "Завантажити" and "Поділитися", need smaller letters to stay whole. */
+	@container (max-width: 20rem) {
+		.tools {
+			--tool-pad: 0.375rem;
+		}
+	}
+	@container (max-width: 18.5rem) {
+		.tools:has(:global(.save)):lang(uk) {
+			--tool-size: 0.75rem;
+			--tool-pad: 0.3125rem;
+		}
+	}
+	@container (max-width: 17.5rem) {
+		.tools {
+			--tool-size: 0.75rem;
+		}
+		.tools:has(:global(.save)):lang(ru) {
+			--tool-size: 0.6875rem;
+		}
+		.tools:has(:global(.save)):lang(uk) {
+			--tool-size: 0.6875rem;
+			--tool-pad: 0.1875rem;
+		}
 	}
 </style>

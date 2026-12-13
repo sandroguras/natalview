@@ -114,12 +114,12 @@
 		justify-content: center;
 		gap: 0.5rem;
 		min-height: 3.5rem;
-		padding: 0.25rem;
+		padding: 0.25rem var(--tool-pad, 0.25rem);
 		border: 0;
 		background: transparent;
 		color: var(--ink);
-		font: 600 0.8125rem var(--sans);
-		overflow-wrap: anywhere;
+		font: 600 var(--tool-size, 0.8125rem) var(--sans);
+		word-break: keep-all;
 	}
 	.save:hover,
 	.save[aria-expanded='true'] {
@@ -188,6 +188,7 @@
 		grid-template-columns: 1fr 1.4fr;
 		gap: 0.5rem;
 		margin-top: 0.75rem;
+		word-break: keep-all;
 	}
 	.ghost {
 		padding: 0.625rem;
