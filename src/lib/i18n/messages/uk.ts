@@ -88,7 +88,9 @@ const uk: Messages = {
 		themeToggle: 'Перемкнути світлу або темну тему',
 		light: 'Світла',
 		dark: 'Темна',
-		language: 'Мова'
+		language: 'Мова',
+		blog: 'Блог',
+		blogFull: 'Блог англійською'
 	},
 	form: {
 		date: 'Дата',

@@ -49,7 +49,9 @@ const zh: Messages = {
 		themeToggle: '切换浅色或深色模式',
 		light: '浅色',
 		dark: '深色',
-		language: '语言'
+		language: '语言',
+		blog: '博客',
+		blogFull: '博客（英文）'
 	},
 	form: {
 		date: '日期',

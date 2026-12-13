@@ -49,7 +49,9 @@ const ja: Messages = {
 		themeToggle: 'ライトモードとダークモードを切り替える',
 		light: 'ライト',
 		dark: 'ダーク',
-		language: '言語'
+		language: '言語',
+		blog: 'ブログ',
+		blogFull: 'ブログ（英語）'
 	},
 	form: {
 		date: '日付',

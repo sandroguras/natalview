@@ -1,36 +1,18 @@
 <script lang="ts">
 	import { AI_GUIDE, AI_GUIDE_SAMPLE, AI_GUIDE_TEST, articleJsonLd } from '$lib/content/guides';
 	import { SITE_NAME, SITE_URL } from '$lib/site';
-	import Footer from '$lib/ui/Footer.svelte';
-	import SiteHeader from '$lib/ui/SiteHeader.svelte';
+	import GuideHead from '$lib/ui/GuideHead.svelte';
 
-	const canonical = SITE_URL + AI_GUIDE.path;
 	const jsonLd = articleJsonLd(AI_GUIDE, { name: SITE_NAME, url: SITE_URL });
 </script>
 
+<GuideHead guide={AI_GUIDE} type="article" />
 <svelte:head>
-	<title>{AI_GUIDE.title}</title>
-	<meta name="description" content={AI_GUIDE.description} />
-	<link rel="canonical" href={canonical} />
-	<meta property="og:site_name" content={SITE_NAME} />
-	<meta property="og:type" content="article" />
-	<meta property="og:title" content={AI_GUIDE.heading} />
-	<meta property="og:description" content={AI_GUIDE.description} />
-	<meta property="og:url" content={canonical} />
-	<meta property="og:locale" content="en_US" />
-	<meta property="og:image" content="{SITE_URL}/brand/og.jpg" />
-	<meta property="og:image:width" content="1200" />
-	<meta property="og:image:height" content="630" />
-	<meta property="og:image:alt" content={SITE_NAME} />
-	<meta name="twitter:card" content="summary_large_image" />
 	<!-- eslint-disable-next-line svelte/no-at-html-tags -- built from our own texts, with "<" escaped -->
 	{@html `<script type="application/ld+json">${jsonLd}</script>`}
 </svelte:head>
 
-<SiteHeader guide />
-
-<!-- Links to the tools load their page afresh, as the switch over the form does: the address alone decides its language. -->
-<main class="guide" data-sveltekit-reload>
+<article>
 	<h1>{AI_GUIDE.heading}</h1>
 	<p class="lede">
 		ChatGPT and Claude can explain a birth chart well. What they can get wrong is the chart itself: where each
@@ -183,33 +165,9 @@
 		<a class="start" href="/">Make my birth chart</a>
 		<p class="note">Astrology here is for reflection and fun, not for medical, legal or money decisions.</p>
 	</section>
-</main>
-
-<Footer />
+</article>
 
 <style>
-	/* A plate like the home page's form card (as the bot's privacy page), so the moving sky never runs through the text. */
-	.guide {
-		position: relative;
-		width: calc(100% - 3.5rem);
-		max-width: 46rem;
-		margin: 2.5rem auto 4rem;
-		padding: 2.75rem 3rem 3rem;
-		background: linear-gradient(
-			160deg,
-			color-mix(in srgb, var(--bg) 96%, transparent),
-			color-mix(in srgb, var(--bg2) 94%, transparent)
-		);
-		border: 1px solid color-mix(in srgb, var(--line) 55%, transparent);
-		border-radius: 1.125rem;
-		box-shadow: 0 1.875rem 5.625rem -1.875rem color-mix(in srgb, var(--bg) 95%, transparent);
-	}
-	h1 {
-		margin: 0 0 1.25rem;
-		font: 400 clamp(2rem, 4vw, 2.75rem)/1.1 var(--serif);
-		letter-spacing: -0.01em;
-		text-wrap: balance;
-	}
 	.lede {
 		font-size: 1.0625rem;
 	}
@@ -242,13 +200,9 @@
 	b {
 		font-weight: 600;
 	}
-	main a:not(.start) {
+	article a:not(.start) {
 		color: var(--metal);
 		text-underline-offset: 0.2em;
-	}
-	a:focus-visible {
-		outline: 2px solid var(--metal);
-		outline-offset: 2px;
 	}
 	table {
 		width: 100%;
@@ -322,12 +276,6 @@
 		font-size: 0.875rem;
 	}
 	@media (max-width: 53.75em), (pointer: coarse) and (max-height: 32em) {
-		/* Edges in line with the header and footer (1rem), as the home page's form card. */
-		.guide {
-			width: auto;
-			margin: 1.5rem 1rem 2.5rem;
-			padding: 1.75rem 1.25rem 2rem;
-		}
 		section {
 			margin-top: 2.25rem;
 		}

@@ -91,7 +91,9 @@ const fr: Messages = {
 		themeToggle: 'Basculer entre mode clair et mode sombre',
 		light: 'Clair',
 		dark: 'Sombre',
-		language: 'Langue'
+		language: 'Langue',
+		blog: 'Blog',
+		blogFull: 'Blog en anglais'
 	},
 	form: {
 		date: 'Date',

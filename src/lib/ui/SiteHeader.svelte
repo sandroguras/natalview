@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { page as current } from '$app/state';
+	import { BLOG } from '$lib/content/guides';
 	import { i18n } from '$lib/i18n/locale.svelte';
 	import { pagePath, type SitePage } from '$lib/i18n/locales';
 	import { SITE_NAME } from '$lib/site';
@@ -34,6 +36,17 @@
 		<div class="word">{@render logo()}</div>
 	{/if}
 	<div class="right" class:crowded={peopleButton}>
+		<!-- In English only, so it loads afresh: the page's language is set with the page (src/hooks.server.ts). -->
+		<a
+			class="blog"
+			href={BLOG.path}
+			hreflang="en"
+			aria-label={msg.header.blogFull}
+			aria-current={current.url.pathname === BLOG.path ? 'page' : undefined}
+			data-sveltekit-reload
+		>
+			{msg.header.blog}
+		</a>
 		{#if peopleButton}
 			<button
 				type="button"
@@ -103,6 +116,29 @@
 		align-items: center;
 		gap: 1rem;
 	}
+	/* A plain word beside the buttons: it leads to a page, they change this one. */
+	.blog {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		box-sizing: border-box;
+		min-width: 2.75rem;
+		min-height: 2.75rem;
+		padding: 0 0.5rem;
+		border-radius: var(--control-radius);
+		color: var(--ink);
+		font: 500 0.875rem var(--sans);
+		text-decoration: none;
+		white-space: nowrap;
+	}
+	.blog:hover,
+	.blog[aria-current] {
+		color: var(--metal);
+	}
+	.blog:focus-visible {
+		outline: 2px solid var(--metal);
+		outline-offset: -2px;
+	}
 	.people {
 		display: inline-flex;
 		align-items: center;
@@ -165,15 +201,10 @@
 			height: 2.75rem;
 		}
 	}
-	/* Narrow phones: with the People button there too, the logo gives up some width. The theme button is a single
-	   icon on every page here: its word ("Тёмная", "Dunkel") pushed the row past the screen's edge. */
-	@media (max-width: 24em) {
-		.top:has(.crowded) .logo {
-			height: 2.25rem;
-		}
-		.crowded {
-			gap: 0.375rem;
-		}
+	/* Phones: beside the Blog link the theme button is a single icon on every page; its word ("Тёмная", "Dunkel")
+	   squeezed the logo. With the People button there too, the language button is its code alone ("EN"): the globe
+	   and the arrow make room. Each still says what it is to screen readers. */
+	@media (max-width: 30em) {
 		.right :global(.mode span) {
 			display: none;
 		}
@@ -185,16 +216,45 @@
 			padding: 0;
 			justify-content: center;
 		}
-	}
-	@media (max-width: 21em) {
-		.top:has(.crowded) .logo {
-			height: 1.875rem;
-		}
-		/* 320 px: the buttons keep their 44 px height and give up some padding, so the row stays inside the margin. */
-		.crowded .people {
+		.crowded :global(.trigger) {
+			justify-content: center;
+			min-width: 2.75rem;
 			padding: 0 0.5rem;
 		}
-		.crowded :global(.trigger) {
+		.crowded :global(.trigger > svg),
+		.crowded :global(.caret) {
+			display: none;
+		}
+		/* The Japanese word is the longest. */
+		.blog:lang(ja) {
+			padding: 0 0.25rem;
+		}
+	}
+	/* Narrow phones: with the People button there too, the logo gives up some width. */
+	@media (max-width: 24em) {
+		.top:has(.crowded) .logo {
+			height: 2.25rem;
+		}
+		.crowded {
+			gap: 0.375rem;
+		}
+	}
+	/* 320 px: the buttons keep their 44 px and give up some padding and air, so the logo stays readable. With the
+	   People button there too, the Blog link is in the footer only. */
+	@media (max-width: 22em) {
+		.top {
+			gap: 0.5rem;
+		}
+		.right {
+			gap: 0.375rem;
+		}
+		.right :global(.trigger) {
+			padding: 0 0.5rem;
+		}
+		.crowded .blog {
+			display: none;
+		}
+		.crowded .people {
 			padding: 0 0.5rem;
 		}
 		/* Japanese and Chinese: the language's name and its caret say what the button is; the globe makes room. */

@@ -58,7 +58,9 @@ const tr: Messages = {
 		themeToggle: 'Açık ya da koyu moda geç',
 		light: 'Açık',
 		dark: 'Koyu',
-		language: 'Dil'
+		language: 'Dil',
+		blog: 'Blog',
+		blogFull: 'Blog (İngilizce)'
 	},
 	form: {
 		date: 'Tarih',

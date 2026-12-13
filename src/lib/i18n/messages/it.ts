@@ -71,7 +71,9 @@ const it: Messages = {
 		themeToggle: 'Passa alla modalità chiara o scura',
 		light: 'Chiaro',
 		dark: 'Scuro',
-		language: 'Lingua'
+		language: 'Lingua',
+		blog: 'Blog',
+		blogFull: 'Blog in inglese'
 	},
 	form: {
 		date: 'Data',

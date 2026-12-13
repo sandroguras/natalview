@@ -67,7 +67,9 @@ const es: Messages = {
 		themeToggle: 'Cambiar entre modo claro y oscuro',
 		light: 'Claro',
 		dark: 'Oscuro',
-		language: 'Idioma'
+		language: 'Idioma',
+		blog: 'Blog',
+		blogFull: 'Blog en inglés'
 	},
 	form: {
 		date: 'Fecha',

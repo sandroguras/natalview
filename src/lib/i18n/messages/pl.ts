@@ -95,7 +95,9 @@ const pl: Messages = {
 		themeToggle: 'Przełącz tryb jasny lub ciemny',
 		light: 'Jasny',
 		dark: 'Ciemny',
-		language: 'Język'
+		language: 'Język',
+		blog: 'Blog',
+		blogFull: 'Blog po angielsku'
 	},
 	form: {
 		date: 'Data',

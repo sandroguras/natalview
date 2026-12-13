@@ -77,7 +77,9 @@ const ru: Messages = {
 		themeToggle: 'Переключить светлую или тёмную тему',
 		light: 'Светлая',
 		dark: 'Тёмная',
-		language: 'Язык'
+		language: 'Язык',
+		blog: 'Блог',
+		blogFull: 'Блог на английском'
 	},
 	form: {
 		date: 'Дата',
