@@ -80,7 +80,9 @@ const ro: Messages = {
 		themeToggle: 'Comută între modul luminos și cel întunecat',
 		light: 'Luminos',
 		dark: 'Întunecat',
-		language: 'Limbă'
+		language: 'Limbă',
+		blog: 'Blog',
+		blogFull: 'Blog în engleză'
 	},
 	form: {
 		date: 'Data',

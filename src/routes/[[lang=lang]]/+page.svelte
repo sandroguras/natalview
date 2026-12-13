@@ -80,6 +80,7 @@
 		type Pill
 	} from '$lib/form/homeTabs';
 	import { castForm } from '$lib/form/castForm';
+	import { offsetFromLink } from '$lib/form/repeatedHour';
 	import { findCrossAspects, type CrossAspect } from '$lib/astro/synastry';
 	import { pairLabels, PAIR_TOPICS, type PairTopic } from '$lib/content/pair';
 	import { loadSynastry } from '$lib/content/synastry';
@@ -92,6 +93,7 @@
 		type View,
 		type ViewEvent
 	} from '$lib/share/pairState';
+	import { markOwnPairHere, pairOriginHere, type PairOrigin } from '$lib/share/ownPairs';
 	import AddPairButton from '$lib/result/AddPairButton.svelte';
 	import PairActions from '$lib/result/PairActions.svelte';
 	import PairPanel from '$lib/result/PairPanel.svelte';
@@ -155,6 +157,7 @@
 		share: ShareState;
 		cross: CrossAspect[];
 		shared: boolean;
+		still: boolean;
 	} | null>(null);
 	/** Whose chart the wheel and the chart data table show in pair view. */
 	let show = $state<'a' | 'b'>('a');
@@ -379,7 +382,7 @@
 	async function openShared() {
 		if (isTabHash(location.hash)) return openTabFromLink();
 		const both = parsePair(location.hash);
-		if (both) return openPairLink(both, takeOwnLink());
+		if (both) return openPairLink(both, pairOriginHere());
 		const short = parseShort(location.hash);
 		if (short) {
 			// The visitor's own chart, opened from the Vedic page: built as theirs, not shown as shared. Match pressed
@@ -395,8 +398,8 @@
 				date: short.date,
 				time: short.time,
 				settings: short.settings,
-				offsetOverrideMinutes: short.offsetMinutes,
-				place
+				place,
+				...offsetFromLink(short, place)
 			};
 			// Back from the Vedic page with a chart this page has already built: shown finished, not built again.
 			if (own) await cast({ still: wasBuiltHere('home', form) || pairNext, crossed: true });
@@ -423,11 +426,11 @@
 	}
 
 	/**
-	 * A pair link: both charts at once; if only the second place can't be found, the first chart with a note. `own`:
-	 * the visitor's own pair, opened from their map for two, shown as theirs.
+	 * A pair link: both charts at once; if only the second place can't be found, the first chart with a note. A pair
+	 * the visitor made (`origin`) has its link in the address too, and opens again as theirs.
 	 */
-	async function openPairLink(link: PairLink, own: boolean) {
-		const how = pairLinkOpening(own);
+	async function openPairLink(link: PairLink, origin: PairOrigin) {
+		const how = pairLinkOpening(origin);
 		const [a, b] = await Promise.all([
 			resolveSharedPlace(link.a.place, i18n.locale),
 			resolveSharedPlace(link.b.place, i18n.locale)
@@ -441,8 +444,8 @@
 		if (!chart) return;
 		if (!b) {
 			linkNote = msg.pair.linkPartial;
-			// The visitor's own chart has no link in the address: it goes back to the home page's own.
-			if (own) setAddress();
+			// Not their pair any more: the address goes back to the home page's own, or to the shared first chart's link.
+			if (origin !== 'shared') setAddress();
 			if (how.partly) track(how.partly);
 			return;
 		}
@@ -461,14 +464,15 @@
 		date: l.date,
 		time: l.time,
 		settings: l.settings,
-		offsetOverrideMinutes: l.offsetMinutes,
-		place
+		place,
+		...offsetFromLink(l, place)
 	});
 
 	/**
-	 * `instant`: a chart from a link (complete wheel, marked as shared). `pairWith`: the first person of a pair cast
-	 * from the Compatibility tab, the second right after in the same update (so the single result never shows in
-	 * between); no `cast` event (that counts people who cast their own chart).
+	 * `instant`: a chart from a link (complete wheel, marked as shared). `crossed`: a chart brought from another page or
+	 * opened again, not a new cast. `pairWith`: the first person of a pair cast from the Compatibility tab, the second
+	 * right after in the same update (so the single result never shows in between). Neither of these two sends `cast`
+	 * (it counts people who cast their own chart).
 	 */
 	async function cast(
 		opts: { instant?: boolean; still?: boolean; crossed?: boolean; pairWith?: BirthFormValue } = {}
@@ -538,7 +542,8 @@
 
 		// Phones: back to the very top, not to the wheel's edge. On an iPhone the page runs under the status bar,
 		// so a wheel scrolled flush to the top was clipped by the notch; the header above it keeps that room.
-		if (isPhoneLayout() && !instant && !opts.pairWith)
+		// A chart opened again keeps the place the reader was at.
+		if (isPhoneLayout() && !instant && !opts.crossed && !opts.pairWith)
 			window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
 		const total = totalDuration(chart.points.length, chart.aspects.length);
 		if (!opts.pairWith) markBuiltHere('home', $state.snapshot(form));
@@ -846,8 +851,11 @@
 		else if (place === 'bottom') window.scrollTo({ top: 0, behavior });
 	}
 
-	/** "Show compatibility": the second chart with the first one's settings, and the aspects between them. */
-	function castB(opts: { instant?: boolean } = {}) {
+	/**
+	 * "Show compatibility": the second chart with the first one's settings, and the aspects between them. `instant`: from
+	 * a pair link someone shared; `still`: the visitor's own pair, opened again from its link.
+	 */
+	function castB(opts: { instant?: boolean; still?: boolean } = {}) {
 		if (!chart || samePerson(form, formB)) return;
 		const settings = chart.input.settings;
 		const r = castForm(formB, settings);
@@ -866,7 +874,9 @@
 			meta: r.meta,
 			share: r.share,
 			cross: findCrossAspects(chart, r.chart),
-			shared: !!opts.instant
+			// "Change second person" sent off with nothing changed is still the pair someone shared.
+			shared: !!opts.instant || (!!pair?.shared && shareFragment(pair.share) === shareFragment(r.share)),
+			still: !!(opts.instant || opts.still)
 		};
 		pairTableSeen = false;
 		show = 'a';
@@ -874,7 +884,7 @@
 		setAddress();
 		track('pair_cast', pairCastProps(settings));
 		// Phones: back to the very top, as after "Cast my chart".
-		if (isPhoneLayout() && !opts.instant) window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+		if (isPhoneLayout() && !pair.still) window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
 	}
 
 	/** Back to one chart: the second person is dropped. */
@@ -908,10 +918,12 @@
 	/**
 	 * The address holds the pair while it is on screen, so a reload or a language switch brings it back.
 	 * Otherwise the first chart's link if it came from one, else nothing (the visitor's own chart).
+	 * A pair made here is remembered by that link (this tab only), so it comes back as theirs, not as a shared one.
 	 */
 	function setAddress() {
 		if (!share) return;
 		const fragment = paired && pair ? pairFragment(share, pair.share) : instant ? shareFragment(share) : '';
+		if (paired && pair && !pair.shared) markOwnPairHere(fragment, instant ? 'added' : 'own');
 		const url = pagePath(i18n.locale, addressPage) + location.search + (fragment ? `#${fragment}` : '');
 		if (url !== location.pathname + location.search + location.hash) history.replaceState(history.state, '', url);
 	}
@@ -1006,6 +1018,7 @@
 					labels={paired.labels}
 					bind:topic={pairTopic}
 					shared={pair.shared}
+					still={pair.still}
 					onchange={() => startPair('top')}
 					onback={() => backToOne('back')}
 					onnew={startOwn}

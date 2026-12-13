@@ -4,7 +4,7 @@ import { encodeShort, LINK_BASE, parseShort, shareLink, type ShortLink } from '$
 
 /**
  * The Vedic chart's "#…": the home page's short form, with zodiac and houses left at the link base. The page
- * always uses sidereal and whole-sign itself, so only the node and a hand-set offset need to travel.
+ * always uses sidereal and whole-sign itself, so only the node and an offset that was set need to travel.
  */
 export function vedicFragment(share: ShareState): string {
 	return encodeShort({ ...shareLink(share), settings: { ...LINK_BASE, node: share.settings.node } });

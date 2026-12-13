@@ -15,12 +15,21 @@ it('has every language of the site (once all translations are in)', () => {
 
 /** Key paths that may stay the same as English in every language (proper names, symbols, abbreviations). */
 const SAME_EVERYWHERE = new Set([
-	'form.houseSystems.placidus', 'form.houseSystems.koch', 'form.houseSystems.porphyry',
-	'form.houseSystems.regiomontanus', 'form.houseSystems.campanus',
-	'bodies.asc', 'bodies.mc', 'form.offsetDst', 'ai.answerIn',
-	'vedic.lagna', 'home.vedic',
+	'form.houseSystems.placidus',
+	'form.houseSystems.koch',
+	'form.houseSystems.porphyry',
+	'form.houseSystems.regiomontanus',
+	'form.houseSystems.campanus',
+	'bodies.asc',
+	'bodies.mc',
+	'form.offsetDst',
+	'ai.answerIn',
+	'vedic.lagna',
+	'home.vedic',
 	// "Taurus (Tanya)": brackets around a name read the same in most languages.
-	'pair.named'
+	'pair.named',
+	// The same word in most languages; `header.blogFull` is translated everywhere.
+	'header.blog'
 ]);
 
 /** Key paths under these may stay the same as English in every language (Sanskrit names and chart abbreviations). */
@@ -28,7 +37,9 @@ const SAME_EVERYWHERE_UNDER = ['vedic.nakshatras', 'vedic.sanskrit', 'vedic.abbr
 /** The explainers' facts are numbers or symbols ("12", "24°"), the same in every language. */
 const FACT_VALUE = /^faq\.intro\.\w+\.facts\[\d+\]\.value$/;
 const sameEverywhere = (path: string) =>
-	SAME_EVERYWHERE.has(path) || FACT_VALUE.test(path) || SAME_EVERYWHERE_UNDER.some((p) => path.startsWith(p + '.') || path.startsWith(p + '['));
+	SAME_EVERYWHERE.has(path) ||
+	FACT_VALUE.test(path) ||
+	SAME_EVERYWHERE_UNDER.some((p) => path.startsWith(p + '.') || path.startsWith(p + '['));
 
 type Leaf = { path: string; value: string };
 
@@ -37,7 +48,9 @@ function leaves(obj: unknown, path = ''): Leaf[] {
 	if (typeof obj === 'string') return [{ path, value: obj }];
 	if (typeof obj === 'function') {
 		const f = obj as (...args: unknown[]) => string;
-		return [{ path: path + '()', value: f(...Array.from({ length: f.length }, (_, i) => (i === 2 ? true : `X${i}`))) }];
+		return [
+			{ path: path + '()', value: f(...Array.from({ length: f.length }, (_, i) => (i === 2 ? true : `X${i}`))) }
+		];
 	}
 	if (Array.isArray(obj)) return obj.flatMap((v, i) => leaves(v, `${path}[${i}]`));
 	return Object.entries(obj as Record<string, unknown>).flatMap(([k, v]) => leaves(v, path ? `${path}.${k}` : k));
@@ -53,7 +66,8 @@ describe.each(READY)('%s', (locale) => {
 
 	it('has no empty text', async () => {
 		const m = await loadMessages(locale);
-		for (const l of leaves(m)) if (l.path !== 'ai.answerIn' || locale !== 'en') expect(l.value.trim(), l.path).not.toBe('');
+		for (const l of leaves(m))
+			if (l.path !== 'ai.answerIn' || locale !== 'en') expect(l.value.trim(), l.path).not.toBe('');
 	});
 
 	it.skipIf(locale === 'en')('leaves nothing in English', async () => {
@@ -87,7 +101,12 @@ describe.each(READY)('%s', (locale) => {
 			pairs: Object.fromEntries(Object.entries(t.pairs).map(([k, v]) => [k, v.length]))
 		});
 		expect(shape(texts)).toEqual(shape(en));
-		const flat = (t: typeof en) => [...Object.values(t.houses).flat(), ...Object.values(t.aspectTypes), ...Object.values(t.pairs).flat()] as string[];
+		const flat = (t: typeof en) =>
+			[
+				...Object.values(t.houses).flat(),
+				...Object.values(t.aspectTypes),
+				...Object.values(t.pairs).flat()
+			] as string[];
 		const english = new Set(flat(en));
 		for (const t of flat(texts)) {
 			expect(t.trim(), t).not.toBe('');
@@ -103,7 +122,11 @@ describe.each(READY)('%s', (locale) => {
 		for (const group of ['buttons', 'headings'] as const) {
 			for (const [key, value] of Object.entries(m[group])) {
 				const english = (en[group] as Record<string, string>)[key];
-				if (value.length > Math.max(english.length * 1.6, english.length + 8) && !checked.has(`${group}.${key}`)) long.push(`${group}.${key}: ${value}`);
+				if (
+					value.length > Math.max(english.length * 1.6, english.length + 8) &&
+					!checked.has(`${group}.${key}`)
+				)
+					long.push(`${group}.${key}: ${value}`);
 			}
 		}
 		expect(long).toEqual([]);

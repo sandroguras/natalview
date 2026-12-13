@@ -17,7 +17,15 @@ const VERSION = 1;
 
 const isPerson = (p: unknown): p is Person => {
 	const x = p as Person;
-	return !!x && typeof x.id === 'string' && typeof x.name === 'string' && typeof x.form?.date === 'string' && !!x.form.settings && !!x.form.place && typeof x.signs?.sun === 'number';
+	return (
+		!!x &&
+		typeof x.id === 'string' &&
+		typeof x.name === 'string' &&
+		typeof x.form?.date === 'string' &&
+		!!x.form.settings &&
+		!!x.form.place &&
+		typeof x.signs?.sun === 'number'
+	);
 };
 
 /** Everyone saved in this browser; an empty list when there is nothing, or storage is blocked or damaged. */
@@ -47,25 +55,43 @@ const round = (n: number) => Math.round(n * 1e4) / 1e4;
 
 /** Match uses the first chart's settings for both people. Changing settings cannot create a partner. */
 export function samePerson(a: BirthFormValue, b: BirthFormValue): boolean {
-	return !!a.date && a.date === b.date && (a.time ?? null) === (b.time ?? null) &&
-		!!a.place && !!b.place && (
-			(a.place.id != null && a.place.id === b.place.id) ||
-			(round(a.place.lat) === round(b.place.lat) && round(a.place.lon) === round(b.place.lon))
-		);
+	return (
+		!!a.date &&
+		a.date === b.date &&
+		(a.time ?? null) === (b.time ?? null) &&
+		!!a.place &&
+		!!b.place &&
+		((a.place.id != null && a.place.id === b.place.id) ||
+			(round(a.place.lat) === round(b.place.lat) && round(a.place.lon) === round(b.place.lon)))
+	);
 }
 
-/** The same birth: date, time, place and settings (a chart saved once is not offered for saving again). */
+/**
+ * The same offset, if one was set. People saved before a picked hour's offset was kept with it have only the answer:
+ * then the answers are compared.
+ */
+function sameOffset(a: BirthFormValue, b: BirthFormValue): boolean {
+	const [x, y] = [a.offsetOverrideMinutes ?? null, b.offsetOverrideMinutes ?? null];
+	if (a.overlap && b.overlap && (x === null || y === null)) return a.overlap === b.overlap;
+	return x === y;
+}
+
+/**
+ * The same birth: date, time, place, settings and an offset that was set (a chart saved once is not offered for saving
+ * again). The two hours of a repeated one are two births.
+ */
 export function sameBirth(a: BirthFormValue, b: BirthFormValue): boolean {
 	return (
 		a.date === b.date &&
 		(a.time ?? null) === (b.time ?? null) &&
-		!!a.place && !!b.place &&
+		!!a.place &&
+		!!b.place &&
 		round(a.place.lat) === round(b.place.lat) &&
 		round(a.place.lon) === round(b.place.lon) &&
 		a.settings.zodiac === b.settings.zodiac &&
 		a.settings.houseSystem === b.settings.houseSystem &&
 		a.settings.node === b.settings.node &&
-		(a.offsetOverrideMinutes ?? null) === (b.offsetOverrideMinutes ?? null)
+		sameOffset(a, b)
 	);
 }
 
@@ -85,11 +111,15 @@ export function addPerson(people: Person[], p: Omit<Person, 'id'>): { people: Pe
 	const same = people.find((x) => sameBirth(x.form, p.form));
 	const id = same?.id ?? newId(people);
 	const rest = people.filter((x) => x.id !== id).map((x) => (p.me ? { ...x, me: false } : x));
-	const next = same ? people.map((x) => (x.id === id ? { ...p, id } : p.me ? { ...x, me: false } : x)) : [...rest, { ...p, id }];
+	const next = same
+		? people.map((x) => (x.id === id ? { ...p, id } : p.me ? { ...x, me: false } : x))
+		: [...rest, { ...p, id }];
 	return { people: next, id };
 }
 
-export const renamePerson = (people: Person[], id: string, name: string) => people.map((x) => (x.id === id ? { ...x, name } : x));
+export const renamePerson = (people: Person[], id: string, name: string) =>
+	people.map((x) => (x.id === id ? { ...x, name } : x));
 /** Marks one person as the visitor (or unmarks them). */
-export const setMe = (people: Person[], id: string, me: boolean) => people.map((x) => ({ ...x, me: x.id === id ? me : me ? false : x.me }));
+export const setMe = (people: Person[], id: string, me: boolean) =>
+	people.map((x) => ({ ...x, me: x.id === id ? me : me ? false : x.me }));
 export const forgetPerson = (people: Person[], id: string) => people.filter((x) => x.id !== id);
