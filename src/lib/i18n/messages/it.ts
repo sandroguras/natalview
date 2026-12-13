@@ -350,7 +350,8 @@ const it: Messages = {
 			'- Indica le posizioni precise su cui basi ogni punto.',
 			'- Concludi invitandomi a farti altre domande.'
 		],
-		unknownTime: 'L’ora di nascita è sconosciuta: ignora le case, l’Ascendente e il MC.',
+		unknownTime:
+			'L’ora di nascita è sconosciuta: ignora le case, l’Ascendente e il MC e considera la Luna approssimativa.',
 		answerIn: 'Rispondi in italiano.'
 	},
 	topics: {

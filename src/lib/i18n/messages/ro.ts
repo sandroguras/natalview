@@ -361,7 +361,8 @@ const ro: Messages = {
 			'- Menționează pozițiile concrete pe care se bazează fiecare idee.',
 			'- La final, invită-mă să pun întrebări suplimentare.'
 		],
-		unknownTime: 'Ora nașterii nu este cunoscută: ignoră casele, Ascendentul și MC-ul.',
+		unknownTime:
+			'Ora nașterii nu este cunoscută: ignoră casele, Ascendentul și MC-ul, iar Luna consider-o aproximativă.',
 		answerIn: 'Răspunde în limba română.'
 	},
 	topics: {

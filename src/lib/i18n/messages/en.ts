@@ -342,7 +342,8 @@ const en = {
 			'- Mention the specific placements you base each point on.',
 			'- End by inviting me to ask follow-up questions.'
 		],
-		unknownTime: 'Birth time is unknown: ignore houses, the Ascendant and the MC.',
+		unknownTime:
+			'Birth time is unknown: ignore houses, the Ascendant and the MC, and treat the Moon as approximate.',
 		/** Empty in English: the prompt already is in English. Other languages ask for an answer in their language. */
 		answerIn: ''
 	},
