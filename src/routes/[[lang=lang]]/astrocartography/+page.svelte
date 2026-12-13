@@ -171,8 +171,12 @@
 		const onResize = () => (phone = isPhoneLayout());
 		window.addEventListener('resize', onResize);
 		people.load();
-		initEphemeris().catch(() => (error = msg.errors.engine));
-		void startMap();
+		// The map first: on a slow connection the ephemeris (2 MB) held it back. Only a cast needs the ephemeris, and it
+		// starts it itself if the map is still loading (a linked chart does so at once).
+		void startMap()
+			.then(() => engine?.drawn)
+			.then(() => initEphemeris())
+			.catch(() => (error = msg.errors.engine));
 		if (readMapHash(location.hash)) void openShared();
 		else {
 			clearChartLink();
