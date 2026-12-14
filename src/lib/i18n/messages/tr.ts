@@ -111,8 +111,7 @@ const tr: Messages = {
 		node: 'Ay Düğümü',
 		meanNode: 'Ortalama düğüm',
 		trueNode: 'Gerçek düğüm',
-		cast: 'Haritamı çıkar',
-		privacy: 'Tarayıcında hesaplanır. Hiçbir şey sunucuda saklanmaz.'
+		cast: 'Haritamı çıkar'
 	},
 	place: {
 		label: 'Doğum yeri',

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { onMount, type Snippet } from 'svelte';
+	import { onDestroy, onMount, type Snippet } from 'svelte';
 	import type { ChartSettings, HouseSystem } from '$lib/astro/types';
 	import { i18n } from '$lib/i18n/locale.svelte';
 	import { isFutureDate, MIN_BIRTH_DATE, todayIso } from '$lib/time/dates';
@@ -69,7 +69,7 @@
 	onMount(() => (today = todayIso()));
 	const future = $derived(/^\d{4}-\d{2}-\d{2}$/.test(value.date) && isFutureDate(value.date, today));
 	const tooEarly = $derived(/^\d{4}-\d{2}-\d{2}$/.test(value.date) && value.date < MIN_BIRTH_DATE);
-	/** Why "Cast my chart" is disabled, shown under it (future/too-early dates have their own message). */
+	/** Why "Cast my chart" is inactive, in its tooltip (future/too-early dates have their own message). */
 	const duplicate = $derived(second && samePerson(second.first, value));
 	const blocker = $derived(
 		duplicate ? msg.pair.samePerson : future || tooEarly ? null : castBlocker(value, msg, second ? 'other' : 'own')
@@ -142,9 +142,27 @@
 		editingOffset = false;
 	}
 
+	/** "Cast my chart" can't run yet: details are missing or wrong (Enter in a field still submits, so it is checked here too). */
+	const blocked = $derived(Boolean(duplicate) || resolved?.status !== 'ok');
+	/** The tooltip that says what is missing, shown for a moment after a tap or click on the inactive button. */
+	let tipShown = $state(false);
+	/** Esc hides the tooltip until the pointer or the focus leaves the button. */
+	let tipDismissed = $state(false);
+	let tipTimer: ReturnType<typeof setTimeout> | undefined;
+	onDestroy(() => clearTimeout(tipTimer));
+	function castClick(e: MouseEvent) {
+		if (!blocked) return;
+		e.preventDefault();
+		if (!blocker) return;
+		tipDismissed = false;
+		tipShown = true;
+		clearTimeout(tipTimer);
+		tipTimer = setTimeout(() => (tipShown = false), 2200);
+	}
+
 	function submit(e: SubmitEvent) {
 		e.preventDefault();
-		if (!duplicate && resolved?.status === 'ok') oncast();
+		if (!blocked) oncast();
 	}
 </script>
 
@@ -342,35 +360,51 @@
 		</details>
 	{/if}
 
-	<button
-		class="cast"
-		type="submit"
-		disabled={duplicate || resolved?.status !== 'ok'}
-		aria-describedby={blocker ? `cast-blocker${sx}` : undefined}
-	>
-		{submitLabel ?? (second ? msg.pair.show : msg.form.cast)}
-		<svg
-			width="20"
-			height="20"
-			viewBox="0 0 24 24"
-			fill="none"
-			stroke="currentColor"
-			stroke-width="1.8"
-			stroke-linecap="round"
-			stroke-linejoin="round"
-			aria-hidden="true"
+	<!-- What is still missing is a tooltip over the button, not a line under it: on hover, on keyboard focus and for a
+	     moment after a tap (phones have no hover). So the button stays focusable while inactive (aria-disabled). -->
+	<div class="cast-wrap">
+		<button
+			class="cast"
+			type="submit"
+			aria-disabled={blocked}
+			aria-describedby={blocker ? `cast-blocker${sx}` : undefined}
+			onclick={castClick}
+			onkeydown={(e) => {
+				if (e.key !== 'Escape' || !blocker) return;
+				tipDismissed = true;
+				tipShown = false;
+			}}
+			onblur={() => (tipDismissed = false)}
+			onpointerleave={() => (tipDismissed = false)}
 		>
-			<path d="M4 12h16m-6-6 6 6-6 6" />
-		</svg>
-	</button>
-	{#if blocker}<p class="fine blocker" id="cast-blocker{sx}">{blocker}</p>{/if}
-	{#if second}
-		{#if second.oncancel}<button type="button" class="link cancel" onclick={second.oncancel}>
-				{msg.pair.cancel}
-			</button>{/if}
-	{:else}
-		<p class="fine">{msg.form.privacy}</p>
-	{/if}
+			{submitLabel ?? (second ? msg.pair.show : msg.form.cast)}
+			<svg
+				width="20"
+				height="20"
+				viewBox="0 0 24 24"
+				fill="none"
+				stroke="currentColor"
+				stroke-width="1.8"
+				stroke-linecap="round"
+				stroke-linejoin="round"
+				aria-hidden="true"
+			>
+				<path d="M4 12h16m-6-6 6 6-6 6" />
+			</svg>
+		</button>
+		{#if blocker}<span
+				class="tip"
+				class:shown={tipShown}
+				class:dismissed={tipDismissed}
+				id="cast-blocker{sx}"
+				role="tooltip"
+			>
+				{blocker}
+			</span>{/if}
+	</div>
+	{#if second?.oncancel}<button type="button" class="link cancel" onclick={second.oncancel}>
+			{msg.pair.cancel}
+		</button>{/if}
 </form>
 
 <style>
@@ -610,33 +644,78 @@
 	.s-body {
 		padding-top: 1rem;
 	}
+	.cast-wrap {
+		position: relative;
+		margin-top: 0.25rem;
+	}
 	.cast {
 		display: flex;
 		align-items: center;
 		justify-content: center;
 		gap: 0.75rem;
 		width: 100%;
-		margin-top: 0.25rem;
 		padding: 0.9375rem;
 		background: var(--metal);
 		border: 1px solid var(--metal);
 		color: var(--btn-ink);
-		border-radius: 0.75rem;
+		border-radius: var(--control-radius);
 		font: 600 1rem var(--sans);
 	}
-	.cast:disabled {
+	.cast[aria-disabled='true'] {
 		opacity: 0.7;
 		cursor: not-allowed;
 		transform: none;
+	}
+	/* The tooltip: centred above the button, wrapping long translations; as "Copy link" in the share menu. */
+	.tip {
+		position: absolute;
+		left: 50%;
+		bottom: calc(100% + 0.5rem);
+		z-index: 2;
+		width: max-content;
+		max-width: min(22rem, 100%);
+		padding: 0.5rem 0.75rem;
+		border-radius: var(--chip-radius);
+		background: var(--ink);
+		color: var(--bg);
+		font: 500 0.8125rem/1.35 var(--sans);
+		text-align: center;
+		pointer-events: none;
+		opacity: 0;
+		transform: translate(-50%, 0.125rem);
+		transition:
+			opacity 0.12s,
+			transform 0.12s;
+	}
+	.tip::after {
+		content: '';
+		position: absolute;
+		top: 100%;
+		left: 50%;
+		margin-left: -0.3125rem;
+		border: 0.3125rem solid transparent;
+		border-top-color: var(--ink);
+	}
+	.cast:focus-visible + .tip,
+	.tip.shown {
+		opacity: 1;
+		transform: translate(-50%, 0);
+	}
+	/* Hover only where there is a real one: a phone's tap would leave it stuck on. */
+	@media (hover: hover) {
+		.cast-wrap:hover .tip {
+			opacity: 1;
+			transform: translate(-50%, 0);
+		}
+	}
+	.cast-wrap .tip.dismissed {
+		opacity: 0;
 	}
 	.fine {
 		text-align: center;
 		font-size: 0.75rem;
 		color: var(--dim);
 		margin: 0.5rem 0 0;
-	}
-	.blocker {
-		color: var(--metal);
 	}
 	.chip {
 		margin: 0 0 1.125rem;

@@ -101,8 +101,7 @@ const ja: Messages = {
 		node: '月のノード',
 		meanNode: 'ミーンノード',
 		trueNode: 'トゥルーノード',
-		cast: 'チャートを作成',
-		privacy: 'ブラウザ内で計算され、サーバーには何も保存されません。'
+		cast: 'チャートを作成'
 	},
 	place: {
 		label: '出生地',
