@@ -89,9 +89,20 @@ Articles for narrower searches, in English only, at `/blog/…/`. "Blog" in the 
 
 - **The list** has one article on top, with its picture, then the tags and the other articles as titles. The one on top is the article marked `pinned`, or the newest when none is. With a single article there is no list and there are no tags to pick. A tag is part of the address (`/blog/#vedic`). On phones the tags are one line that scrolls sideways.
 - **Within the blog** a link changes only the text on the plate, with no page load; an article's code is fetched once its link is in view. Links between the blog and the tools load the page, fetched ahead where the browser can: that is what sets the page's language. In an article such a link is `<a {...toolLink('vedic')}>` (`src/lib/blog/toolLink.ts`).
-- **A new article** is a page in `src/routes/blog/<name>/`, its text inside `ArticleFrame` (title, picture, search data and the way back), and an entry in `ARTICLES` in `src/lib/content/blog.ts`, newest first, with its day, tags and reading time. The list, the sitemap and the tests take it from there.
+- **Two kinds of article** share the list, the tags, the pin, the layout (`ArticleFrame`) and the sitemap. One kind is a page in the code. The other is sent by an external publisher through the blog API and appears without a commit or a deploy.
+- **A new article in the code** is a page in `src/routes/blog/<name>/`, its text inside `ArticleFrame` (title, picture, search data and the way back), and an entry in `ARTICLES` in `src/lib/content/blog.ts`, newest first, with its day, tags and reading time. The list, the sitemap and the tests take it from there.
 - **The picture** is the owner's own, never drawn by the site: a 3:2 JPEG in `static/blog/`, named in the entry as `picture`. It also goes with the link when someone shares the article. Without one, the page has only text and the link shows the site's picture.
 - `/dev/blog/` (in development only) shows the list with made-up articles: `?pinned` pins one, `?picture` adds a picture.
+
+**Blog API**
+
+`/api/blog/articles` creates, pictures, publishes, corrects and takes down articles. [docs/blog-api.md](docs/blog-api.md) describes each call with an example. The code is in `src/lib/server/blog/`.
+
+- **Where articles live:** a private Vercel Blob store, as one JSON file per article with its text in Markdown, and the pictures beside it. The live site and previews have separate folders in it.
+- **The text** is Markdown with a fixed set of elements. The server turns it into a checked tree (`markdown.ts`) and `ArticleBody` draws that, so an article can never put HTML on the page.
+- **How it goes live:** `/blog/`, `/blog/<name>/` and `/sitemap.xml` are saved pages on Vercel (ISR). A change asks Vercel to make them again (`refresh.ts`), and once an hour a visit does too.
+- **When the store is down,** the saved pages stay. Each build also takes a copy of the published articles and their pictures along (`scripts/blog-snapshot.mjs`), for pages that are not saved yet. These go out as a 503, so that Vercel doesn't save them. A build that can't read the store fails, and the live site stays as it is.
+- **The slash:** Vercel asks for a saved page without the slash at the end of its address. So these routes have `trailingSlash = 'ignore'`, `vercel.json` adds the slash, and the pages name their files from the root (`paths.relative` in `svelte.config.js`).
 
 `ToolLinks` links to the first article, how to give a birth chart to ChatGPT or Claude, on the English pages. Its example is checked against the real file the site makes (`blog.test.ts`), so a change to the file's format means a change to the article.
 
@@ -126,6 +137,8 @@ npm run build      # Vercel build: prerendered pages plus one function for readi
 
 Readings need `ANTHROPIC_API_KEY` in the environment (`.env` locally, project settings on Vercel). Without a key, `npm run dev` plays a canned sample reading instead, so the reading view can still be worked on. `READING_OFF=1` turns readings off and shows "Readings are resting right now".
 
+The blog API needs `BLOG_API_KEY` and a Blob store connected to the project (Vercel adds the store's own settings). The pages learn the key when the site is built, so a new key needs a new deploy. Without a store the blog has only the articles in the code. To work on it here, set `BLOG_API_KEY` to anything and `BLOG_STORE_DIR` to a folder such as `.blog-store`, which then is the store.
+
 - `npm run build:places` rebuilds the city data in `static/data/places/` from GeoNames (downloads about 220 MB into `.cache/`). The result is committed. `npm run check:places` checks its size.
 - `scripts/fetch-horizons.mjs` refreshes the JPL Horizons test fixtures in `tests/fixtures/`.
 - Reference charts from Astro.com are in `tests/reference/`.
@@ -145,7 +158,8 @@ Where things live in `src/lib/`:
 | `reading/` | What a reading sends (computed chart only) and the client that streams it |
 | `server/reading/` | The one server route (`src/routes/api/reading/`): prompt, Claude call, checks on the output |
 | `export/`, `share/` | Pictures, text for AI, links and sharing |
-| `blog/` | The blog's list and the frame around each article |
+| `blog/` | The blog's list, the frame around each article, and the text of those from the blog API |
+| `server/blog/` | The blog API: checks, Markdown, the store, the calls and the refresh of the pages |
 | `content/` | Short meanings of placements (`texts/`), houses and aspects (`meanings/`), and the pair summary |
 | `i18n/` | Languages: `messages/<lang>.ts`, `content/texts/<lang>.json` and `content/meanings/<lang>.json` |
 
@@ -168,6 +182,7 @@ Formatting writes to the working tree. Review changes before staging. Use `npm r
 
 ## Docs
 
+- `docs/blog-api.md`: the blog API's calls, for whoever uses them.
 - `docs/superpowers/specs/`: designs of each feature (first launch, languages, share pictures, compatibility, home tabs, on-site reading).
 - `docs/superpowers/plans/`: the implementation plans that went with them.
 - `docs/backlog.md`: noted and postponed items (in Russian).

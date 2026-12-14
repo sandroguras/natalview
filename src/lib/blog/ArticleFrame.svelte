@@ -106,7 +106,7 @@
 	:where(.text) :global(:is(b, strong)) {
 		font-weight: 600;
 	}
-	:where(.text) :global(a:not([class])) {
+	:where(.text) :global(a) {
 		color: var(--metal);
 		text-underline-offset: 0.2em;
 	}

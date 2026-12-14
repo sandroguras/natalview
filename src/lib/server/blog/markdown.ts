@@ -11,7 +11,7 @@ export interface Problem {
 }
 
 /** The owner's rule for all copy (no-long-dashes.test.ts). */
-export const LONG_DASH = /[–—―]/;
+export const LONG_DASH = /[\u2013\u2014\u2015]/;
 export const NO_DASHES = 'No long dashes: use a comma, a colon or a full stop.';
 
 /** A picture the API stored: the start of its SHA-256 and its size. */
@@ -24,14 +24,14 @@ const ENTITIES: Record<string, string> = {
 	gt: '>',
 	quot: '"',
 	apos: "'",
-	nbsp: ' ',
-	ndash: '–',
-	mdash: '—',
-	hellip: '…',
-	lsquo: '‘',
+	nbsp: '\u00a0',
+	ndash: '\u2013',
+	mdash: '\u2014',
+	hellip: '\u2026',
+	lsquo: '\u2018',
 	rsquo: '’',
-	ldquo: '“',
-	rdquo: '”',
+	ldquo: '\u201c',
+	rdquo: '\u201d',
 	deg: '°'
 };
 /** The lexer leaves "&amp;" as written, for a browser to read. Here text is drawn as text, so it is read now. */

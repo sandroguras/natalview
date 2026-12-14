@@ -89,7 +89,11 @@
 <style>
 	/* A table with many columns scrolls on its own. The page never does. */
 	.table {
+		margin: 1.25rem 0 1.5rem;
 		overflow-x: auto;
+	}
+	table {
+		margin: 0;
 	}
 	img {
 		display: block;
