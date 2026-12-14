@@ -732,6 +732,7 @@ const ro: Messages = {
 			label: 'Harta lumii cu liniile planetelor tale și locurile care ți se potrivesc',
 			zoomIn: 'Mărește',
 			zoomOut: 'Micșorează',
+			credit: 'Datele hărții',
 			/** The button that turns the flat map into a globe, and back. */
 			globe: 'Glob',
 			flat: 'Hartă plană'

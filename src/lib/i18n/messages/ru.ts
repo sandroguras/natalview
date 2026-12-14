@@ -727,6 +727,7 @@ const ru: Messages = {
 			label: 'Карта мира с линиями твоих планет и местами, которые тебе подходят',
 			zoomIn: 'Приблизить',
 			zoomOut: 'Отдалить',
+			credit: 'Данные карты',
 			/** The button that turns the flat map into a globe, and back. */
 			globe: 'Глобус',
 			flat: 'Плоская карта'

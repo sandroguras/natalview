@@ -1,4 +1,5 @@
 import type { ExpressionSpecification, Map as MLMap, StyleSpecification } from 'maplibre-gl';
+import 'maplibre-gl/dist/maplibre-gl.css';
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
 import type { LineKind, MapLine, MapPlanet } from '$lib/astro/lines';
 import { lineId, lineKey, type LineId } from './places';
@@ -63,6 +64,8 @@ export interface EngineOptions {
 	data?: string;
 	/** The page's language: the basemap's place names in it where it has them. */
 	locale?: string;
+	/** The names of the map and its own buttons, in the page's language. */
+	controls: { map: string; zoomIn: string; zoomOut: string; credit: string };
 	projection?: Projection;
 }
 export interface Engine {
@@ -192,6 +195,9 @@ const skyOf = (c: Palette) => ({
 	'atmosphere-blend': ['interpolate', ['linear'], ['zoom'], 0, 0.9, 4, 0.6, 6, 0] as ExpressionSpecification
 });
 
+/** Who made the map's data. */
+const CREDIT = '<a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>';
+
 function baseStyle(c: Palette, data: string, projection: Projection, locale: string): StyleSpecification {
 	return {
 		version: 8,
@@ -203,8 +209,7 @@ function baseStyle(c: Palette, data: string, projection: Projection, locale: str
 				type: 'vector',
 				url: `pmtiles://${data}basemap.pmtiles`,
 				promoteId: { countries: 'code' },
-				attribution:
-					'<a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>'
+				attribution: CREDIT
 			},
 			world: {
 				type: 'geojson',
@@ -356,7 +361,13 @@ export async function createEngine(box: HTMLElement, opts: EngineOptions): Promi
 		zoom: 1,
 		minZoom: -1,
 		maxZoom: 13,
-		attributionControl: { compact: true },
+		attributionControl: false,
+		locale: {
+			'Map.Title': opts.controls.map,
+			'NavigationControl.ZoomIn': opts.controls.zoomIn,
+			'NavigationControl.ZoomOut': opts.controls.zoomOut,
+			'AttributionControl.ToggleAttribution': opts.controls.credit
+		},
 		dragRotate: false,
 		pitchWithRotate: false,
 		touchPitch: false,
@@ -364,9 +375,44 @@ export async function createEngine(box: HTMLElement, opts: EngineOptions): Promi
 	});
 	map.touchZoomRotate.disableRotation();
 	map.keyboard.disableRotation();
+	map.addControl(new ml.NavigationControl({ showCompass: false }), 'bottom-right');
+	// The library greys "−" out by an exact comparison, which rounding misses on the globe and on a wide flat map.
+	const zoomOut = box.querySelector<HTMLButtonElement>('.maplibregl-ctrl-zoom-out');
+	map.on('zoom', () => {
+		if (!zoomOut) return;
+		zoomOut.disabled = map.getZoom() - map.getMinZoom(true) < 0.001;
+		zoomOut.setAttribute('aria-disabled', String(zoomOut.disabled));
+	});
+	// The buttons hold a picked city where it stands on screen: its view takes in its lines too, so it is off the middle,
+	// and two presses of "+" on the middle lost it. Zooming out past a region, it comes back to the middle.
+	const cityOnScreen = (): [number, number] | undefined => {
+		const q = picked && screen(picked.lon, picked.lat);
+		return picked && q && q[0] > 0 && q[0] < W && q[1] > 0 && q[1] < H ? [picked.lon, picked.lat] : undefined;
+	};
+	const zoomBy =
+		(step: 1 | -1): MLMap['zoomIn'] =>
+		(options, data) => {
+			const zoom = map.getZoom();
+			const around = step > 0 || zoom > 5 ? cityOnScreen() : undefined;
+			return map.easeTo({ ...options, zoom: zoom + step, around }, data);
+		};
+	map.zoomIn = zoomBy(1);
+	map.zoomOut = zoomBy(-1);
+	// The credit starts folded. The library opens it once it has something to say: told here it says it at once, where
+	// the map's source speaks up later, and then it stayed open. Folding by hand takes "open" away too, which screen
+	// readers go by.
+	map.addControl(new ml.AttributionControl({ compact: true, customAttribution: CREDIT }), 'bottom-left');
+	const credit = box.querySelector('.maplibregl-ctrl-attrib');
+	const foldCredit = () => {
+		credit?.classList.remove('maplibregl-compact-show');
+		credit?.removeAttribute('open');
+	};
+	map.on('drag', foldCredit);
+	const controls = box.querySelector<HTMLElement>('.maplibregl-control-container');
 	/**
 	 * The map moves under a finger or the mouse only while it shows lines. Before that it is the empty form's picture,
-	 * as the natal wheel is: a swipe or the mouse wheel over it scrolls the page instead of turning the globe.
+	 * as the natal wheel is: a swipe or the mouse wheel over it scrolls the page instead of turning the globe, the
+	 * cursor is not a hand, and there are no buttons on it.
 	 */
 	const interactive = (on: boolean) => {
 		for (const h of [
@@ -380,9 +426,12 @@ export async function createEngine(box: HTMLElement, opts: EngineOptions): Promi
 			if (on) h.enable();
 			else h.disable();
 		}
+		map.getCanvasContainer().classList.toggle('maplibregl-interactive', on);
+		map.getCanvas().tabIndex = on ? 0 : -1;
+		if (controls) controls.hidden = !on;
+		foldCredit();
 	};
 	interactive(false);
-	map.addControl(new ml.NavigationControl({ showCompass: false }), 'bottom-right');
 	const canvas = document.createElement('canvas');
 	canvas.className = 'map-overlay';
 	canvas.setAttribute('aria-hidden', 'true');
@@ -969,7 +1018,6 @@ export async function createEngine(box: HTMLElement, opts: EngineOptions): Promi
 		map.once('load', () => done());
 		map.once('remove', () => done());
 	});
-	map.once('load', () => box.querySelector('.maplibregl-ctrl-attrib')?.classList.remove('maplibregl-compact-show'));
 
 	/** Labels along their lines, clear of the stars, of the other lines, of the outline, of names and of each other. */
 	function placeLabels(settled = false) {
@@ -1061,6 +1109,7 @@ export async function createEngine(box: HTMLElement, opts: EngineOptions): Promi
 					x > W - 6 ||
 					y > H - 6 ||
 					(x > W - 64 && y > H - 130) ||
+					(x < 56 && y > H - 56) ||
 					(disc && Math.hypot(x - disc.x, y - disc.y) > disc.r - 8)
 			);
 		// The basemap's own place names.
@@ -1085,6 +1134,18 @@ export async function createEngine(box: HTMLElement, opts: EngineOptions): Promi
 			: [];
 		// The picked city's name (where the last frame wrote it).
 		if (cityName) names.push({ c: [cityName.x, cityName.y], t: [1, 0], n: [0, 1], hw: cityName.w / 2 + 6, hh: 12 });
+		// What the page lays over the map's top edge (the legend, the projection button).
+		const at = box.getBoundingClientRect();
+		for (const el of box.querySelectorAll('.over > *')) {
+			const r = el.getBoundingClientRect();
+			names.push({
+				c: [r.left + r.width / 2 - at.left, r.top + r.height / 2 - at.top],
+				t: [1, 0],
+				n: [0, 1],
+				hw: r.width / 2,
+				hh: r.height / 2
+			});
+		}
 		const ringSegs: [[number, number], [number, number]][] = [];
 		if (outline) {
 			let prev: [number, number] | null = null;

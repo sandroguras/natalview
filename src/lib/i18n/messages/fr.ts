@@ -756,6 +756,7 @@ const fr: Messages = {
 			label: 'Carte du monde avec vos lignes planétaires et les lieux qui vous correspondent',
 			zoomIn: 'Zoom avant',
 			zoomOut: 'Zoom arrière',
+			credit: 'Données de la carte',
 			/** The button that turns the flat map into a globe, and back. */
 			globe: 'Globe',
 			flat: 'Carte plane'

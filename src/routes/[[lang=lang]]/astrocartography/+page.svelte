@@ -209,6 +209,7 @@
 				km: (n: number) => am.places.km(km(n)),
 				reduced,
 				locale: i18n.locale,
+				controls: { map: msg.home.map, zoomIn: am.map.zoomIn, zoomOut: am.map.zoomOut, credit: am.map.credit },
 				projection
 			});
 			if (!mapBox) return e.destroy();
@@ -857,15 +858,18 @@
 			{/if}
 			<div class="mapbox" bind:this={mapBox} role="region" aria-label={am.map.label}>
 				{#if result}
-					<button type="button" class="proj" onclick={toggleProjection}>
-						{projection === 'mercator' ? am.map.globe : am.map.flat}
-					</button>
-					{#if labels}
-						<!-- Whose lines: the first person's single, the second's double. -->
-						<p class="legend">
-							<span class="a"><i></i>¹ {labels.a}</span><span class="b"><i></i>² {labels.b}</span>
-						</p>
-					{/if}
+					<div class="over">
+						{#if labels}
+							<!-- Whose lines: the first person's single, the second's double. -->
+							<p class="legend">
+								<span class="a"><i></i><span>¹ {labels.a}</span></span>
+								<span class="b"><i></i><span>² {labels.b}</span></span>
+							</p>
+						{/if}
+						<button type="button" class="proj" onclick={toggleProjection}>
+							{projection === 'mercator' ? am.map.globe : am.map.flat}
+						</button>
+					</div>
 				{/if}
 			</div>
 		</div>
@@ -1165,9 +1169,7 @@
 		overflow: hidden;
 		background: var(--bg2);
 	}
-	.mapbox :global(.maplibregl-map) {
-		position: absolute;
-		inset: 0;
+	.mapbox:global(.maplibregl-map) {
 		font: 0.75rem var(--sans);
 	}
 	.mapbox :global(.map-overlay) {
@@ -1176,41 +1178,98 @@
 		pointer-events: none;
 		z-index: 1;
 	}
-	.mapbox :global(.maplibregl-ctrl-bottom-right),
-	.mapbox :global(.maplibregl-ctrl-bottom-left) {
-		z-index: 2;
-	}
+	/* The map library's own buttons (its stylesheet comes with the engine), in the look of the one over them. */
 	.mapbox :global(.maplibregl-ctrl-group) {
-		background: var(--panel);
+		margin: 0 0.625rem 0.625rem 0;
 		border: 1px solid var(--line);
+		border-radius: var(--control-radius);
+		background: color-mix(in srgb, var(--panel) 88%, transparent);
 		box-shadow: none;
 	}
-	.mapbox :global(.maplibregl-ctrl-group button + button) {
+	.mapbox :global(.maplibregl-ctrl-group button) {
+		width: 2.25rem;
+		height: 2.25rem;
+		/* Quick taps zoom the map, never the page. */
+		touch-action: manipulation;
+	}
+	.mapbox :global(.maplibregl-ctrl-group button:first-child) {
+		border-radius: calc(var(--control-radius) - 1px) calc(var(--control-radius) - 1px) 0 0;
+	}
+	.mapbox :global(.maplibregl-ctrl-group button:last-child) {
 		border-top: 1px solid var(--line);
+		border-radius: 0 0 calc(var(--control-radius) - 1px) calc(var(--control-radius) - 1px);
+	}
+	.mapbox :global(.maplibregl-ctrl-group button:hover) {
+		transform: none;
+	}
+	.mapbox :global(.maplibregl-ctrl-group button:focus-visible),
+	.mapbox :global(.maplibregl-ctrl-attrib:has(summary:focus-visible)) {
+		box-shadow: none;
+		outline: 2px solid var(--metal);
+		outline-offset: -2px;
+	}
+	@media (hover: hover) {
+		.mapbox :global(.maplibregl-ctrl-group button:not(:disabled):hover) {
+			background: color-mix(in srgb, var(--metal) 14%, transparent);
+		}
 	}
 	:global(:root[data-theme='dark']) .mapbox :global(.maplibregl-ctrl-icon),
 	:global(:root[data-theme='dark']) .mapbox :global(.maplibregl-ctrl-attrib-button) {
-		filter: invert(1) opacity(0.8);
+		filter: invert(1);
 	}
-	.mapbox :global(.maplibregl-ctrl-attrib) {
-		background: color-mix(in srgb, var(--panel) 80%, transparent);
+	/* The credit: a quiet sign in the other corner, the name beside it once pressed. */
+	.mapbox :global(.maplibregl-ctrl-attrib.maplibregl-compact) {
+		min-height: 2.25rem;
+		margin: 0 0 0.625rem 0.625rem;
+		padding: 0 0 0 2.25rem;
+		border-radius: var(--control-radius);
+		background: none;
 		color: var(--dim);
+		line-height: 2.25rem;
+	}
+	.mapbox :global(.maplibregl-ctrl-attrib.maplibregl-compact-show) {
+		padding-right: 0.75rem;
+		background: color-mix(in srgb, var(--panel) 88%, transparent);
+		box-shadow: inset 0 0 0 1px var(--line);
+	}
+	.mapbox :global(.maplibregl-ctrl-attrib .maplibregl-ctrl-attrib-button) {
+		width: 2.25rem;
+		height: 2.25rem;
+		background-color: transparent;
+		background-position: center;
+		background-repeat: no-repeat;
+		box-shadow: none;
+		opacity: 0.6;
+	}
+	.mapbox :global(.maplibregl-ctrl-attrib .maplibregl-ctrl-attrib-button:hover) {
+		opacity: 1;
 	}
 	.mapbox :global(.maplibregl-ctrl-attrib a) {
+		display: block;
 		color: var(--dim);
 	}
-	.proj {
+	/* Over the map's top edge: the legend gets the room the button leaves, whatever its word is in this language. */
+	.over {
 		position: absolute;
-		top: 0.625rem;
-		right: 0.625rem;
+		inset: 0.625rem 0.625rem auto;
 		z-index: 2;
+		display: flex;
+		align-items: flex-start;
+		gap: 0.625rem;
+		container-type: inline-size;
+		pointer-events: none;
+	}
+	.proj {
+		flex: none;
 		min-height: 2.25rem;
+		margin-left: auto;
 		padding: 0 0.875rem;
 		border: 1px solid var(--line);
 		border-radius: var(--control-radius);
 		background: color-mix(in srgb, var(--panel) 88%, transparent);
 		color: var(--ink);
 		font: 500 0.8125rem var(--sans);
+		pointer-events: auto;
 	}
 	.proj:hover {
 		border-color: var(--metal);
@@ -1530,29 +1589,38 @@
 		margin-left: 0;
 	}
 	.legend {
-		position: absolute;
-		top: 0.625rem;
-		left: 0.625rem;
-		z-index: 2;
+		min-width: 0;
 		display: flex;
-		flex-wrap: wrap;
-		gap: 0.375rem 0.875rem;
-		max-width: calc(100% - 7rem);
+		gap: 0.125rem 0.875rem;
 		margin: 0;
 		padding: 0.375rem 0.75rem;
 		border: 1px solid var(--line);
 		border-radius: var(--control-radius);
 		background: color-mix(in srgb, var(--panel) 88%, transparent);
-		font: 500 0.75rem var(--sans);
+		font: 500 0.75rem/1.25 var(--sans);
 		color: var(--ink);
-		pointer-events: none;
 	}
-	.legend span {
-		display: inline-flex;
+	/* On a small map one under the other, as tall as the button: in one row they would cover the top of the globe. */
+	@container (max-width: 30rem) {
+		.legend {
+			flex-direction: column;
+			padding-block: 0.3125rem;
+		}
+	}
+	.legend > span {
+		min-width: 0;
+		display: flex;
 		align-items: center;
 		gap: 0.375rem;
 	}
+	/* A long saved name ends in dots. */
+	.legend span span {
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
 	.legend i {
+		flex: none;
 		width: 1.25rem;
 		height: 0;
 		border-top: 2px solid var(--metal);
@@ -1638,9 +1706,15 @@
 		.proj {
 			min-height: 2.75rem;
 		}
-		.mapbox :global(.maplibregl-ctrl-group button) {
-			width: 2.5rem;
-			height: 2.5rem;
+		.mapbox :global(.maplibregl-ctrl-group button),
+		.mapbox :global(.maplibregl-ctrl-attrib .maplibregl-ctrl-attrib-button) {
+			width: 2.75rem;
+			height: 2.75rem;
+		}
+		.mapbox :global(.maplibregl-ctrl-attrib.maplibregl-compact) {
+			min-height: 2.75rem;
+			padding-left: 2.75rem;
+			line-height: 2.75rem;
 		}
 		.ghost,
 		.edit {
