@@ -1134,6 +1134,18 @@ export async function createEngine(box: HTMLElement, opts: EngineOptions): Promi
 			: [];
 		// The picked city's name (where the last frame wrote it).
 		if (cityName) names.push({ c: [cityName.x, cityName.y], t: [1, 0], n: [0, 1], hw: cityName.w / 2 + 6, hh: 12 });
+		// What the page lays over the map's top edge (the legend, the projection button).
+		const at = box.getBoundingClientRect();
+		for (const el of box.querySelectorAll('.over > *')) {
+			const r = el.getBoundingClientRect();
+			names.push({
+				c: [r.left + r.width / 2 - at.left, r.top + r.height / 2 - at.top],
+				t: [1, 0],
+				n: [0, 1],
+				hw: r.width / 2,
+				hh: r.height / 2
+			});
+		}
 		const ringSegs: [[number, number], [number, number]][] = [];
 		if (outline) {
 			let prev: [number, number] | null = null;

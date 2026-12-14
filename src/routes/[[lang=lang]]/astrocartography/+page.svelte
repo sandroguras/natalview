@@ -858,15 +858,18 @@
 			{/if}
 			<div class="mapbox" bind:this={mapBox} role="region" aria-label={am.map.label}>
 				{#if result}
-					<button type="button" class="proj" onclick={toggleProjection}>
-						{projection === 'mercator' ? am.map.globe : am.map.flat}
-					</button>
-					{#if labels}
-						<!-- Whose lines: the first person's single, the second's double. -->
-						<p class="legend">
-							<span class="a"><i></i>¹ {labels.a}</span><span class="b"><i></i>² {labels.b}</span>
-						</p>
-					{/if}
+					<div class="over">
+						{#if labels}
+							<!-- Whose lines: the first person's single, the second's double. -->
+							<p class="legend">
+								<span class="a"><i></i><span>¹ {labels.a}</span></span>
+								<span class="b"><i></i><span>² {labels.b}</span></span>
+							</p>
+						{/if}
+						<button type="button" class="proj" onclick={toggleProjection}>
+							{projection === 'mercator' ? am.map.globe : am.map.flat}
+						</button>
+					</div>
 				{/if}
 			</div>
 		</div>
@@ -1245,18 +1248,28 @@
 		display: block;
 		color: var(--dim);
 	}
-	.proj {
+	/* Over the map's top edge: the legend gets the room the button leaves, whatever its word is in this language. */
+	.over {
 		position: absolute;
-		top: 0.625rem;
-		right: 0.625rem;
+		inset: 0.625rem 0.625rem auto;
 		z-index: 2;
+		display: flex;
+		align-items: flex-start;
+		gap: 0.625rem;
+		container-type: inline-size;
+		pointer-events: none;
+	}
+	.proj {
+		flex: none;
 		min-height: 2.25rem;
+		margin-left: auto;
 		padding: 0 0.875rem;
 		border: 1px solid var(--line);
 		border-radius: var(--control-radius);
 		background: color-mix(in srgb, var(--panel) 88%, transparent);
 		color: var(--ink);
 		font: 500 0.8125rem var(--sans);
+		pointer-events: auto;
 	}
 	.proj:hover {
 		border-color: var(--metal);
@@ -1576,29 +1589,38 @@
 		margin-left: 0;
 	}
 	.legend {
-		position: absolute;
-		top: 0.625rem;
-		left: 0.625rem;
-		z-index: 2;
+		min-width: 0;
 		display: flex;
-		flex-wrap: wrap;
-		gap: 0.375rem 0.875rem;
-		max-width: calc(100% - 7rem);
+		gap: 0.125rem 0.875rem;
 		margin: 0;
 		padding: 0.375rem 0.75rem;
 		border: 1px solid var(--line);
 		border-radius: var(--control-radius);
 		background: color-mix(in srgb, var(--panel) 88%, transparent);
-		font: 500 0.75rem var(--sans);
+		font: 500 0.75rem/1.25 var(--sans);
 		color: var(--ink);
-		pointer-events: none;
 	}
-	.legend span {
-		display: inline-flex;
+	/* On a small map one under the other, as tall as the button: in one row they would cover the top of the globe. */
+	@container (max-width: 30rem) {
+		.legend {
+			flex-direction: column;
+			padding-block: 0.3125rem;
+		}
+	}
+	.legend > span {
+		min-width: 0;
+		display: flex;
 		align-items: center;
 		gap: 0.375rem;
 	}
+	/* A long saved name ends in dots. */
+	.legend span span {
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
 	.legend i {
+		flex: none;
 		width: 1.25rem;
 		height: 0;
 		border-top: 2px solid var(--metal);
