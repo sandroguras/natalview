@@ -1,6 +1,10 @@
 {
 	"framework": "sveltekit",
 	"buildCommand": "npm run build",
+	"redirects": [
+		{ "source": "/blog", "destination": "/blog/", "permanent": true },
+		{ "source": "/blog/:slug([a-z0-9-]+)", "destination": "/blog/:slug/", "permanent": true }
+	],
 	"headers": [
 		{
 			"source": "/sweph/(.*)",

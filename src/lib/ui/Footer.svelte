@@ -15,7 +15,7 @@
 	<a
 		href={BLOG.path}
 		hreflang="en"
-		aria-current={page.url.pathname === BLOG.path ? 'page' : undefined}
+		aria-current={page.route.id === '/blog' ? 'page' : undefined}
 		data-sveltekit-reload={inBlog ? 'off' : ''}
 		data-warm={inBlog ? undefined : ''}
 		{@attach inBlog ? undefined : warmOnReach}

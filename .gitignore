@@ -9,6 +9,11 @@ build/
 .cache/
 .claude/
 static/sweph/
+# The build's copy of the articles that came through the blog API (scripts/blog-snapshot.mjs).
+src/lib/server/blog/snapshot.json
+static/blog/pictures/
+# Articles of a store on this computer (BLOG_STORE_DIR).
+.blog-store/
 .vercel
 .env*
 # The template with empty values, so everyone knows which settings exist.

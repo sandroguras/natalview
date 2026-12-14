@@ -1,7 +1,8 @@
 /**
  * The site's blog: a list at /blog/ and articles in English only, each at its own address under it. They are not site
- * pages (SITE_PAGES): no language versions, so no hreflang and no redirect by browser language. An article's prose is
- * in its page; here is what other code needs too (the list, the sitemap, the link under the tools, the tests).
+ * pages (SITE_PAGES): no language versions, so no hreflang and no redirect by browser language. There are two kinds of
+ * article. Those in the code have their prose in their page, and here what other code needs too (the list, the sitemap,
+ * the link under the tools, the tests). The others come through the blog API (src/lib/server/blog/).
  */
 export interface BlogPage {
 	path: '/blog/' | `/blog/${string}/`;
@@ -17,7 +18,7 @@ export type Tag = (typeof TAGS)[number];
 
 /** The owner's own picture for an article, 3:2. It also goes with the link when someone shares the article. */
 export interface Picture {
-	/** A JPEG in `static/`, since not every app that shows link previews reads WebP. */
+	/** A JPEG in `static/`, or one that came through the blog API. JPEG, since not every app that shows link previews reads WebP. */
 	src: `/${string}.jpg`;
 	width: number;
 	height: number;
@@ -28,6 +29,8 @@ export interface Picture {
 export interface Article extends BlogPage {
 	/** The day it first went out, YYYY-MM-DD. */
 	published: string;
+	/** The day of the last correction, if there was one. */
+	updated?: string;
 	/** At least one. */
 	tags: readonly [Tag, ...Tag[]];
 	/** Reading time (a test keeps it true to the text). */
@@ -48,7 +51,7 @@ export const AI_GUIDE: Article = {
 	minutes: 5
 };
 
-/** Newest first: the order of the list. */
+/** The articles in the code, newest first: the order of the list. */
 export const ARTICLES: readonly Article[] = [AI_GUIDE];
 
 /** The list of the articles (the link in the header and the footer). */
@@ -80,7 +83,7 @@ export const tagFromHash = (hash: string): Tag | null => TAGS.find((t) => tagHas
 
 const DAY = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 /** "13 December 2026" */
-export const articleDay = (a: Pick<Article, 'published'>): string => DAY.format(new Date(a.published));
+export const articleDay = (day: string): string => DAY.format(new Date(day));
 
 /**
  * The invented person of the guide (3 June 1992, 07:40, Lisbon): what Claude Sonnet 5.5 gave for the chart from memory,
@@ -130,6 +133,7 @@ export function articleJsonLd(article: Article, site: { name: string; url: strin
 		description: article.description,
 		image: site.url + (article.picture?.src ?? '/brand/og.jpg'),
 		datePublished: article.published,
+		dateModified: article.updated,
 		inLanguage: 'en',
 		mainEntityOfPage: site.url + article.path,
 		author: publisher,

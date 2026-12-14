@@ -36,6 +36,14 @@ describe('sitemapXml', () => {
 			expect(e).toMatch(/^\n {4}<loc>[^<]+<\/loc>\n {4}<lastmod>2026-12-01<\/lastmod>\n {2}<\/url>\n/);
 		expect(xml).not.toContain('xhtml');
 	});
+	it('lists the articles from the blog API with the day they last changed', () => {
+		const more = sitemapXml(new Date('2026-12-01T23:30:00Z'), [
+			{ path: '/blog/a/', published: '2026-12-02' },
+			{ path: '/blog/b/', published: '2026-12-02', updated: '2026-12-05' }
+		]);
+		expect(more).toContain('<loc>https://natalview.com/blog/a/</loc>\n    <lastmod>2026-12-02</lastmod>');
+		expect(more).toContain('<loc>https://natalview.com/blog/b/</loc>\n    <lastmod>2026-12-05</lastmod>');
+	});
 	it('leaves out the bot pages, the API and dev pages', () => {
 		expect(xml).not.toMatch(/bot-|\/api\/|\/dev\//);
 	});

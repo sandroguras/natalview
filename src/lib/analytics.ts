@@ -68,7 +68,11 @@ export function scrubUrl(url: string): string {
 	return i < 0 ? url : url.slice(0, i);
 }
 
-/** Passed to Vercel Analytics so every page view and event goes out without the fragment. */
-export function beforeSend<T extends { url: string }>(event: T): T {
+/**
+ * Passed to Vercel Analytics so every page view and event goes out without the fragment. A draft's private preview
+ * (src/routes/blog/preview/) is not counted: its address is a secret.
+ */
+export function beforeSend<T extends { url: string }>(event: T): T | null {
+	if (event.url.includes('/blog/preview/')) return null;
 	return { ...event, url: scrubUrl(event.url) };
 }
