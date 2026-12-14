@@ -69,8 +69,7 @@
 	</button>
 {/snippet}
 
-<h1 class="title">{BLOG.heading}</h1>
-<p class="lede">Plain guides to birth charts: how to get yours right, read it and use it.</p>
+<h1>{BLOG.heading}</h1>
 
 {#if top}
 	<article class="top" class:pictured={top.picture}>
@@ -104,18 +103,10 @@
 {/if}
 
 <style>
-	/* The shell sets the rest of the heading (BlogShell.svelte): this rule has to outweigh its margin. */
-	h1.title {
-		margin-bottom: 0.5rem;
-	}
 	p {
 		margin: 0;
 		line-height: 1.65;
 		text-wrap: pretty;
-	}
-	.lede {
-		color: var(--dim);
-		font-size: 1.0625rem;
 	}
 	h2 {
 		margin: 0;
