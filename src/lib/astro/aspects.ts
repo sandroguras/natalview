@@ -1,24 +1,48 @@
 import { ROW_ORDER, type Aspect, type AspectType, type BodyId, type Point } from './types';
 
 export const ASPECT_ANGLES: [AspectType, number][] = [
-	['conjunction', 0], ['sextile', 60], ['square', 90], ['trine', 120], ['opposition', 180]
+	['conjunction', 0],
+	['sextile', 60],
+	['square', 90],
+	['trine', 120],
+	['opposition', 180]
 ];
 const POINTS = new Set<BodyId>(['node', 'lilith', 'chiron', 'fortune', 'vertex', 'asc', 'mc']);
 const LUMINARIES = new Set<BodyId>(['sun', 'moon']);
 /** Columns: luminary, planet, point. Point wins over luminary. */
 export type OrbTable = Record<AspectType, [number, number, number]>;
 const ORBS: OrbTable = {
-	conjunction: [10, 8, 5], opposition: [10, 8, 5], trine: [8, 7, 5], square: [8, 7, 5], sextile: [6, 5, 3]
+	conjunction: [10, 8, 5],
+	opposition: [10, 8, 5],
+	trine: [8, 7, 5],
+	square: [8, 7, 5],
+	sextile: [6, 5, 3]
 };
 
 /** Tighter orbs for contacts between two people. */
 export const SYNASTRY_ORBS: OrbTable = {
-	conjunction: [6, 5, 3], opposition: [6, 5, 3], trine: [5, 4, 3], square: [5, 4, 3], sextile: [4, 3, 2]
+	conjunction: [6, 5, 3],
+	opposition: [6, 5, 3],
+	trine: [5, 4, 3],
+	square: [5, 4, 3],
+	sextile: [4, 3, 2]
 };
 
 /** Bodies whose aspects are drawn as lines on the wheel. */
 export const WHEEL_ASPECT_BODIES: BodyId[] = [
-	'sun', 'moon', 'mercury', 'venus', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune', 'pluto', 'node', 'lilith', 'chiron'
+	'sun',
+	'moon',
+	'mercury',
+	'venus',
+	'mars',
+	'jupiter',
+	'saturn',
+	'uranus',
+	'neptune',
+	'pluto',
+	'node',
+	'lilith',
+	'chiron'
 ];
 
 export function orbLimit(a: BodyId, b: BodyId, type: AspectType, table: OrbTable = ORBS): number {
@@ -37,7 +61,7 @@ export const separation = (x: number, y: number) => {
  * An exact aspect counts as separating.
  */
 function isApplying(p: Point, q: Point, angle: number): boolean {
-	const d = ((p.lon - q.lon) % 360 + 540) % 360 - 180; // signed, -180..180
+	const d = ((((p.lon - q.lon) % 360) + 540) % 360) - 180; // signed, -180..180
 	const separationRate = Math.sign(d) * (p.speed - q.speed);
 	return Math.sign(Math.abs(d) - angle) * separationRate < 0;
 }
