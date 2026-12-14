@@ -74,8 +74,8 @@ export function parseBody(markdown: string): { blocks: Block[]; problems: Proble
 	};
 	const plain = (raw: string): string => {
 		const text = decode(raw);
-		const code = /&[a-zA-Z]+;/.exec(raw)?.[0];
-		if (code && text.includes(code)) refuse(`Write the character itself instead of ${code}`);
+		for (const [code, name] of raw.matchAll(/&([a-zA-Z]+);/g))
+			if (!Object.hasOwn(ENTITIES, name)) refuse(`Write the character itself instead of ${code}`);
 		if (LONG_DASH.test(text)) refuse(NO_DASHES);
 		return text;
 	};

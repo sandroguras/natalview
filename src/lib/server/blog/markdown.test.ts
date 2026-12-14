@@ -90,6 +90,7 @@ describe('parseBody', () => {
 	it('shows characters as characters', () => {
 		const [p] = ok('Fish &amp; chips, 5 < 6, &#39;so&#x27;, a&nbsp;b, 2 \\* 3');
 		expect(p.t === 'p' && inlineText(p.c)).toBe("Fish & chips, 5 < 6, 'so', a b, 2 * 3");
+		expect(refused('Q&amp;A &copy; &amp;amp;')).toEqual(['1: Write the character itself instead of &copy;']);
 		for (const code of ['&copy;', '&constructor;'])
 			expect(refused(`a ${code}`)).toEqual([`1: Write the character itself instead of ${code}`]);
 	});
