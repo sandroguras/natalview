@@ -10,11 +10,16 @@ instructions for Claude sessions on top of it.
 
 ## After every change
 
-- Once a change the owner asked for is built and checked by you (type check, tests, a look in the browser), run a
-  **QA pass with a separate agent** before handing it back: a fresh agent that did not write the code, briefed on what
-  changed and how to reach it, that tests it at phone (iPhone 13 emulation) and desktop widths in light and dark and
-  reports problems with evidence. It reports only; you decide on and make the fixes.
-- Tell the owner what the QA pass found and what you fixed, then give them the preview link.
+Match the checking to the size of the change (the owner's rule since 2026-12-14).
+
+- **Small change** (styling, wording, one component): check what changed yourself at phone and desktop widths, run
+  `npm run verify` and push. No QA agent.
+- **Big change** (a new feature, calculations, payments, accounts, anything across several pages): check it yourself
+  and push first, so the owner has the preview. Then run a **QA pass with a separate agent**: a fresh one that did not
+  write the code, briefed only on what changed and how to reach it, with **10 minutes at most**. It reports with
+  evidence and changes nothing; you decide on the fixes and push them to the same branch.
+- Old problems found on the way get one line to the owner. Don't look into them unless the owner asks.
+- Tell the owner what you checked, whether QA ran, and what it found.
 
 ## Previews and releases
 
@@ -31,7 +36,7 @@ instructions for Claude sessions on top of it.
 
 ## Working notes
 
-- The owner writes short messages and wants plain answers: what changed, what QA found, the link.
+- The owner writes short messages and wants plain answers: what changed, what was found, the link.
 - With no `ANTHROPIC_API_KEY` here, real AI text can't be checked: dev plays `src/lib/server/reading/sample.ts`. When
   the owner pastes a real reading, check it against the prompt rules (`src/lib/server/reading/prompt.ts`) and the
   marks handling (`src/lib/reading/marks.ts`).
