@@ -146,12 +146,15 @@
 	const blocked = $derived(Boolean(duplicate) || resolved?.status !== 'ok');
 	/** The tooltip that says what is missing, shown for a moment after a tap or click on the inactive button. */
 	let tipShown = $state(false);
+	/** Esc hides the tooltip until the pointer or the focus leaves the button. */
+	let tipDismissed = $state(false);
 	let tipTimer: ReturnType<typeof setTimeout> | undefined;
 	onDestroy(() => clearTimeout(tipTimer));
 	function castClick(e: MouseEvent) {
 		if (!blocked) return;
 		e.preventDefault();
 		if (!blocker) return;
+		tipDismissed = false;
 		tipShown = true;
 		clearTimeout(tipTimer);
 		tipTimer = setTimeout(() => (tipShown = false), 2200);
@@ -359,13 +362,19 @@
 
 	<!-- What is still missing is a tooltip over the button, not a line under it: on hover, on keyboard focus and for a
 	     moment after a tap (phones have no hover). So the button stays focusable while inactive (aria-disabled). -->
-	<div class="cast-wrap">
+	<div class="cast-wrap" onpointerleave={() => (tipDismissed = false)}>
 		<button
 			class="cast"
 			type="submit"
 			aria-disabled={blocked}
 			aria-describedby={blocker ? `cast-blocker${sx}` : undefined}
 			onclick={castClick}
+			onkeydown={(e) => {
+				if (e.key !== 'Escape' || !blocker) return;
+				tipDismissed = true;
+				tipShown = false;
+			}}
+			onblur={() => (tipDismissed = false)}
 		>
 			{submitLabel ?? (second ? msg.pair.show : msg.form.cast)}
 			<svg
@@ -382,7 +391,15 @@
 				<path d="M4 12h16m-6-6 6 6-6 6" />
 			</svg>
 		</button>
-		{#if blocker}<span class="tip" class:shown={tipShown} id="cast-blocker{sx}" role="tooltip">{blocker}</span>{/if}
+		{#if blocker}<span
+				class="tip"
+				class:shown={tipShown}
+				class:dismissed={tipDismissed}
+				id="cast-blocker{sx}"
+				role="tooltip"
+			>
+				{blocker}
+			</span>{/if}
 	</div>
 	{#if second?.oncancel}<button type="button" class="link cancel" onclick={second.oncancel}>
 			{msg.pair.cancel}
@@ -689,6 +706,9 @@
 			opacity: 1;
 			transform: translate(-50%, 0);
 		}
+	}
+	.cast-wrap .tip.dismissed {
+		opacity: 0;
 	}
 	.fine {
 		text-align: center;
