@@ -392,9 +392,19 @@ export async function createEngine(box: HTMLElement, opts: EngineOptions): Promi
 	const zoomBy =
 		(step: 1 | -1): MLMap['zoomIn'] =>
 		(options, data) => {
-			const zoom = map.getZoom();
-			const around = step > 0 || zoom > 5 ? cityOnScreen() : undefined;
-			return map.easeTo({ ...options, zoom: zoom + step, around }, data);
+			const now = map.getZoom(),
+				zoom = now + step;
+			const city = step > 0 || now > 5 ? cityOnScreen() : undefined;
+			// Not `around`: on the globe the library moves the city first and zooms after, so in one step (reduced motion)
+			// the city was lost. The end view is worked out first instead.
+			const view = city
+				? map.calculateAnchoredCameraOptions({
+						anchorLocation: city,
+						anchorScreenPoint: map.project(city),
+						zoom
+					})
+				: { zoom };
+			return map.easeTo({ ...options, ...view }, data);
 		};
 	map.zoomIn = zoomBy(1);
 	map.zoomOut = zoomBy(-1);

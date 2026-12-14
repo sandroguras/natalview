@@ -1590,7 +1590,9 @@
 	}
 	.legend {
 		min-width: 0;
-		display: flex;
+		display: grid;
+		/* Equal shares, and no more than each needs: beside a long name a short one stays whole. */
+		grid-template-columns: repeat(2, minmax(0, max-content));
 		gap: 0.125rem 0.875rem;
 		margin: 0;
 		padding: 0.375rem 0.75rem;
@@ -1603,7 +1605,7 @@
 	/* On a small map one under the other, as tall as the button: in one row they would cover the top of the globe. */
 	@container (max-width: 30rem) {
 		.legend {
-			flex-direction: column;
+			grid-template-columns: minmax(0, max-content);
 			padding-block: 0.3125rem;
 		}
 	}
