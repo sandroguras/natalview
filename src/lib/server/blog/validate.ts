@@ -47,13 +47,18 @@ export function parseArticle(input: unknown, slug?: string): { article: CheckedA
 
 	const known = ['slug', 'title', 'description', 'body', 'tags', 'language', 'pinned'];
 	for (const key of Object.keys(input))
-		if (!known.includes(key)) problems.push({ field: key, message: `Unknown field. An article has: ${known.join(', ')}.` });
+		if (!known.includes(key))
+			problems.push({ field: key, message: `Unknown field. An article has: ${known.join(', ')}.` });
 
 	const address = input.slug ?? slug;
 	if (typeof address !== 'string' || !address) problems.push({ field: 'slug', message: 'Missing.' });
 	else if (!SLUG.test(address) || address.length > MAX_SLUG)
-		problems.push({ field: 'slug', message: `Lower-case letters, digits and single hyphens, at most ${MAX_SLUG} characters.` });
-	else if (slug !== undefined && address !== slug) problems.push({ field: 'slug', message: 'The address of an article can’t change.' });
+		problems.push({
+			field: 'slug',
+			message: `Lower-case letters, digits and single hyphens, at most ${MAX_SLUG} characters.`
+		});
+	else if (slug !== undefined && address !== slug)
+		problems.push({ field: 'slug', message: 'The address of an article can’t change.' });
 
 	const title = checkLine('title', input.title, MAX_TITLE);
 	const description = checkLine('description', input.description, MAX_DESCRIPTION);
@@ -64,12 +69,18 @@ export function parseArticle(input: unknown, slug?: string): { article: CheckedA
 	else if (tags.some((t) => !TAGS.includes(t as Tag)) || new Set(tags).size !== tags.length)
 		problems.push({ field: 'tags', message: `Each tag once, and only these: ${TAGS.join(', ')}.` });
 
-	if (input.language !== 'en') problems.push({ field: 'language', message: input.language ? 'Only "en" for now.' : 'Missing. Only "en" for now.' });
-	if (input.pinned !== undefined && typeof input.pinned !== 'boolean') problems.push({ field: 'pinned', message: 'true or false.' });
+	if (input.language !== 'en')
+		problems.push({
+			field: 'language',
+			message: input.language ? 'Only "en" for now.' : 'Missing. Only "en" for now.'
+		});
+	if (input.pinned !== undefined && typeof input.pinned !== 'boolean')
+		problems.push({ field: 'pinned', message: 'true or false.' });
 
 	const body = typeof input.body === 'string' ? input.body.replace(/\r\n?/g, '\n').trim() : '';
 	if (!body) problems.push({ field: 'body', message: 'Missing.' });
-	else if (body.length > MAX_BODY) problems.push({ field: 'body', message: `At most ${MAX_BODY} characters. This has ${body.length}.` });
+	else if (body.length > MAX_BODY)
+		problems.push({ field: 'body', message: `At most ${MAX_BODY} characters. This has ${body.length}.` });
 	const read = body && body.length <= MAX_BODY ? parseBody(body) : { blocks: [], problems: [] };
 	problems.push(...read.problems);
 

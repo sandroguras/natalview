@@ -65,6 +65,11 @@ describe('the blog', () => {
 			'https://s.test/blog/x.jpg'
 		);
 	});
+	it('tells search engines when an article was corrected, and nothing when it never was', () => {
+		const site = { name: 'S', url: 'https://s.test' };
+		expect(JSON.parse(articleJsonLd({ ...AI_GUIDE, updated: '2026-12-20' }, site)).dateModified).toBe('2026-12-20');
+		expect(articleJsonLd(AI_GUIDE, site)).not.toContain('dateModified');
+	});
 	for (const a of ARTICLES) {
 		it(`${a.path} says how long it takes to read, at 200 words a minute`, () => {
 			const words = readFileSync(`src/routes${a.path}+page.svelte`, 'utf8')
@@ -123,7 +128,7 @@ describe('the list of articles', () => {
 		expect(tagFromHash('#cooking')).toBeNull();
 	});
 	it('writes the day out', () => {
-		expect(articleDay({ published: '2026-12-13' })).toBe('13 December 2026');
+		expect(articleDay('2026-12-13')).toBe('13 December 2026');
 	});
 });
 

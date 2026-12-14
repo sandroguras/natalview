@@ -51,7 +51,9 @@ export function folderStore(dir: string): BlogStore {
 				if (missing(err)) return [];
 				throw err;
 			}
-			const found = await Promise.all(names.filter((n) => n.endsWith('.json')).map((n) => store.read(n.slice(0, -5))));
+			const found = await Promise.all(
+				names.filter((n) => n.endsWith('.json')).map((n) => store.read(n.slice(0, -5)))
+			);
 			return found.flatMap((v) => (v ? [v.record] : []));
 		},
 		async read(slug) {
@@ -99,7 +101,12 @@ export function blobStore(prefix: string): BlogStore {
 	};
 	const read = async (path: string): Promise<Versioned | null> => {
 		const found = await load(path);
-		return found && { record: JSON.parse(new TextDecoder().decode(found.bytes)) as StoredArticle, version: found.version };
+		return (
+			found && {
+				record: JSON.parse(new TextDecoder().decode(found.bytes)) as StoredArticle,
+				version: found.version
+			}
+		);
 	};
 	return {
 		async articles() {
@@ -116,7 +123,11 @@ export function blobStore(prefix: string): BlogStore {
 		read: (slug) => read(file(slug)),
 		async create(record) {
 			try {
-				await put(file(record.slug), write(record), { access, contentType: 'application/json', allowOverwrite: false });
+				await put(file(record.slug), write(record), {
+					access,
+					contentType: 'application/json',
+					allowOverwrite: false
+				});
 				return true;
 			} catch (err) {
 				// The store says "exists already" only in words, so look.
@@ -139,7 +150,11 @@ export function blobStore(prefix: string): BlogStore {
 		picture: async (name) => (await load(`${prefix}/pictures/${name}`))?.bytes ?? null,
 		async addPicture(name, bytes) {
 			// The name is made from the bytes, so writing it again changes nothing.
-			await put(`${prefix}/pictures/${name}`, Buffer.from(bytes), { access, contentType: 'image/jpeg', allowOverwrite: true });
+			await put(`${prefix}/pictures/${name}`, Buffer.from(bytes), {
+				access,
+				contentType: 'image/jpeg',
+				allowOverwrite: true
+			});
 		}
 	};
 }

@@ -52,7 +52,9 @@ describe('parseArticle', () => {
 		expect(refused({ title: 'Moon — signs' })[0]).toMatch(/^title: No long dashes/);
 		expect(refused({ description: 'Moon – signs' })[0]).toMatch(/^description: No long dashes/);
 		expect(refused({ title: 'x'.repeat(54) })).toEqual(['title: At most 53 characters. This has 54.']);
-		expect(refused({ description: 'x'.repeat(161) })).toEqual(['description: At most 160 characters. This has 161.']);
+		expect(refused({ description: 'x'.repeat(161) })).toEqual([
+			'description: At most 160 characters. This has 161.'
+		]);
 		expect(refused({ title: 'a\nb' })).toEqual(['title: One line only.']);
 		expect(refused({ tags: ['Cooking'] })[0]).toMatch(/^tags: Each tag once, and only these: AI, /);
 		expect(refused({ tags: ['Map', 'Map'] })).toHaveLength(1);
@@ -112,7 +114,13 @@ describe('jpegSize', () => {
 		expect(jpegSize(jpeg(0xff, 0xe0, 0, 4, 1, 2, 0xff, ...frame))).toEqual({ width: 1200, height: 800 });
 	});
 	it('says no to anything else', () => {
-		for (const bytes of [new Uint8Array(), new TextEncoder().encode('<svg onload=x>'), jpeg(), jpeg(0xff, 0xe0, 0, 4), jpeg(0xff, 0xda, 0, 2, 0, 0, 0, 0, 0)])
+		for (const bytes of [
+			new Uint8Array(),
+			new TextEncoder().encode('<svg onload=x>'),
+			jpeg(),
+			jpeg(0xff, 0xe0, 0, 4),
+			jpeg(0xff, 0xda, 0, 2, 0, 0, 0, 0, 0)
+		])
 			expect(jpegSize(bytes)).toBeNull();
 	});
 });

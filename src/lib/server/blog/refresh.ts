@@ -17,13 +17,21 @@ export const savedPage = { isr: { expiration: 3600, bypassToken: refreshToken(pr
  * Makes the article's page, the list and the sitemap again. `live` is whether the article should be there now. True
  * when every page came back new and as it should be.
  */
-export async function refreshPages(slug: string, live: boolean, site: { origin: string; key: string; bypass?: string }): Promise<boolean> {
+export async function refreshPages(
+	slug: string,
+	live: boolean,
+	site: { origin: string; key: string; bypass?: string }
+): Promise<boolean> {
 	const headers: Record<string, string> = { 'x-prerender-revalidate': refreshToken(site.key) ?? '' };
 	// Previews are behind Vercel's login, for this call too.
 	if (site.bypass) headers['x-vercel-protection-bypass'] = site.bypass;
 	const refresh = async (path: string, status: number) => {
 		try {
-			const answer = await fetch(site.origin + path, { headers, redirect: 'manual', signal: AbortSignal.timeout(20_000) });
+			const answer = await fetch(site.origin + path, {
+				headers,
+				redirect: 'manual',
+				signal: AbortSignal.timeout(20_000)
+			});
 			await answer.body?.cancel();
 			// An old copy means that Vercel did not take the token.
 			const old = ['HIT', 'STALE', 'PRERENDER'].includes(answer.headers.get('x-vercel-cache') ?? '');

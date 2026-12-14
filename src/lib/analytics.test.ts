@@ -43,7 +43,11 @@ describe('scrubUrl', () => {
 	});
 	it('scrubs the URL of every outgoing analytics event', async () => {
 		const { beforeSend } = await import('./analytics');
-		expect(beforeSend({ type: 'event', url: 'https://x.app/#secret' })).toEqual({ type: 'event', url: 'https://x.app/' });
+		expect(beforeSend({ type: 'event', url: 'https://x.app/#secret' })).toEqual({
+			type: 'event',
+			url: 'https://x.app/'
+		});
+		expect(beforeSend({ type: 'pageview', url: 'https://x.app/blog/preview/moon-signs/secret/' })).toBeNull();
 	});
 });
 
@@ -60,14 +64,16 @@ describe('pair events', () => {
 
 	it('exist', async () => {
 		const { ANALYTICS_EVENTS } = await import('./analytics');
-		for (const e of ['pair_start', 'pair_cast', 'open_shared_pair', 'share_pair', 'tab_switch']) expect(ANALYTICS_EVENTS).toContain(e);
+		for (const e of ['pair_start', 'pair_cast', 'open_shared_pair', 'share_pair', 'tab_switch'])
+			expect(ANALYTICS_EVENTS).toContain(e);
 	});
 
 	it('never carry a date, a time or a sign name', async () => {
 		const { pairFixture } = await import('$lib/astro/__fixtures__/pair');
 		const { pairCastProps, pairStartProps } = await import('$lib/share/pairState');
 		const { pairA } = await pairFixture();
-		const BIRTH_DATA = /\d{4}-\d{2}|\d{2}:\d{2}|Aries|Taurus|Gemini|Cancer|Leo|Virgo|Libra|Scorpio|Sagittarius|Capricorn|Aquarius|Pisces/;
+		const BIRTH_DATA =
+			/\d{4}-\d{2}|\d{2}:\d{2}|Aries|Taurus|Gemini|Cancer|Leo|Virgo|Libra|Scorpio|Sagittarius|Capricorn|Aquarius|Pisces/;
 		// What the page sends for the test pair: B is cast with A's settings.
 		const sent: [Parameters<typeof track>[0], Record<string, string>][] = [
 			['pair_start', pairStartProps('top')],

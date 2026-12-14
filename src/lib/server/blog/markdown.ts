@@ -94,7 +94,10 @@ export function parseBody(markdown: string): { blocks: Block[]; problems: Proble
 				case 'link': {
 					const href = linkTarget(token.href);
 					if (href) add({ t: 'link', href, c: inline(token.tokens) });
-					else refuse(`This link is not allowed: ${token.href}. Use an https:// address, or a page of this site such as /vedic/.`);
+					else
+						refuse(
+							`This link is not allowed: ${token.href}. Use an https:// address, or a page of this site such as /vedic/.`
+						);
 					break;
 				}
 				case 'image':
@@ -142,11 +145,13 @@ export function parseBody(markdown: string): { blocks: Block[]; problems: Proble
 			case 'def':
 				return [];
 			case 'heading':
-				if (token.depth !== 2 && token.depth !== 3) refuse('Headings are ## or ###. The title is sent on its own.');
+				if (token.depth !== 2 && token.depth !== 3)
+					refuse('Headings are ## or ###. The title is sent on its own.');
 				return [{ t: token.depth === 3 ? 'h3' : 'h2', c: inline(token.tokens) }];
 			case 'paragraph': {
 				const tokens = token.tokens ?? [];
-				if (!nested && tokens.length === 1 && tokens[0].type === 'image') return picture(tokens[0] as Tokens.Image);
+				if (!nested && tokens.length === 1 && tokens[0].type === 'image')
+					return picture(tokens[0] as Tokens.Image);
 				return [{ t: 'p', c: inline(tokens) }];
 			}
 			case 'text':
@@ -185,6 +190,7 @@ export function parseBody(markdown: string): { blocks: Block[]; problems: Proble
 		blocks.push(...block(token, false));
 		line += token.raw.split('\n').length - 1;
 	}
-	if (!problems.length && !blocks.some((b) => b.t !== 'img')) problems.push({ field: 'body', message: 'The article has no text.' });
+	if (!problems.length && !blocks.some((b) => b.t !== 'img'))
+		problems.push({ field: 'body', message: 'The article has no text.' });
 	return { blocks, problems };
 }

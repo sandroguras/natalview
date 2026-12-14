@@ -10,6 +10,9 @@ export default {
 	preprocess: vitePreprocess(),
 	kit: {
 		adapter: adapter(),
+		// The blog's saved pages are made without the slash at the end of their address (trailingSlash in
+		// src/routes/blog/+page.server.ts), so a relative address in them would point to the wrong place.
+		paths: { relative: false },
 		prerender: {
 			// "#compatibility" names the home page's Compatibility tab, which the page opens itself (src/lib/form/homeTabs.ts),
 			// so no element carries that id. Any other missing "#…" still fails the build.

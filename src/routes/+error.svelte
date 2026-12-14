@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { afterNavigate } from '$app/navigation';
 	import { page } from '$app/state';
 	import { i18n } from '$lib/i18n/locale.svelte';
 	import { pagePath, type SitePage } from '$lib/i18n/locales';
@@ -12,6 +13,12 @@
 	const m = $derived(i18n.m);
 	const missing = $derived(page.status === 404);
 	const heading = $derived(missing ? m.notFound.heading : m.notFound.error);
+
+	// A page of the blog while the articles' store is down: a visitor who comes from another page gets this error, but
+	// loading the address itself gives the page, from the build's copy (src/hooks.server.ts).
+	afterNavigate(({ type }) => {
+		if (type !== 'enter' && page.status === 503) location.reload();
+	});
 
 	/** The four tools, with the home pills' short names (and their full names for screen readers). */
 	const TOOLS = [

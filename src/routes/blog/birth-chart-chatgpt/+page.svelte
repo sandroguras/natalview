@@ -163,68 +163,6 @@
 </ArticleFrame>
 
 <style>
-	.lede {
-		font-size: 1.0625rem;
-	}
-	section {
-		margin-top: 2.5rem;
-	}
-	h2 {
-		margin: 0 0 0.875rem;
-		font: 500 1.625rem/1.2 var(--serif);
-		text-wrap: balance;
-	}
-	p,
-	li {
-		line-height: 1.65;
-		text-wrap: pretty;
-	}
-	p {
-		margin: 0 0 1rem;
-	}
-	ol,
-	ul {
-		display: grid;
-		gap: 0.625rem;
-		margin: 0 0 1.25rem;
-		padding-left: 1.375rem;
-	}
-	li::marker {
-		color: var(--metal);
-	}
-	b {
-		font-weight: 600;
-	}
-	section a:not(.start) {
-		color: var(--metal);
-		text-underline-offset: 0.2em;
-	}
-	table {
-		width: 100%;
-		margin: 1.25rem 0 1.5rem;
-		border-collapse: collapse;
-		font-size: 0.9375rem;
-		font-variant-numeric: tabular-nums;
-	}
-	caption {
-		caption-side: bottom;
-		padding-top: 0.625rem;
-		text-align: left;
-		color: var(--dim);
-		font-size: 0.8125rem;
-	}
-	th,
-	td {
-		padding: 0.5rem 0.75rem 0.5rem 0;
-		border-bottom: 1px solid var(--line);
-		text-align: left;
-		line-height: 1.35;
-	}
-	thead th {
-		color: var(--dim);
-		font-weight: 500;
-		font-size: 0.8125rem;
-	}
 	tbody th {
 		font-weight: 500;
 	}
@@ -240,15 +178,6 @@
 		background: var(--panel);
 		font: 400 0.8125rem/1.6 var(--mono);
 		white-space: pre-wrap;
-	}
-	blockquote {
-		margin: 0 0 1.25rem;
-		padding: 0.25rem 0 0.25rem 1.125rem;
-		border-left: 2px solid var(--metal);
-		font-size: 1.0625rem;
-	}
-	blockquote p {
-		margin: 0;
 	}
 	/* The primary button, as on the 404 page. */
 	.start {
@@ -270,29 +199,9 @@
 		color: var(--dim);
 		font-size: 0.875rem;
 	}
-	@media (max-width: 53.75em), (pointer: coarse) and (max-height: 32em) {
-		section {
-			margin-top: 2.25rem;
-		}
-	}
 	@media (max-width: 30em) {
 		.start {
 			display: flex;
-		}
-		/* Degrees and sign on one line, down to 320 px. */
-		table {
-			font-size: clamp(0.8125rem, 4vw, 0.9375rem);
-		}
-		th,
-		td {
-			padding-right: 0.5rem;
-		}
-		thead th {
-			font-size: 0.75rem;
-		}
-		th:last-child,
-		td:last-child {
-			padding-right: 0;
 		}
 		/* Room for the sample's longest lines (39 characters; the settings line wraps), down to 320 px. */
 		pre {

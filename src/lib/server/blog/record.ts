@@ -30,6 +30,9 @@ export interface StoredArticle extends ArticleFields {
 	previewToken: string;
 }
 
+/** A published article as the pages and the build's copy have it. */
+export type PublishedArticle = Omit<StoredArticle, 'previewToken'>;
+
 export const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 export const articlePath = (slug: string): Article['path'] => `/blog/${slug}/`;
@@ -37,7 +40,7 @@ export const articlePath = (slug: string): Article['path'] => `/blog/${slug}/`;
 const day = (time: string) => time.slice(0, 10);
 
 /** The article as the pages know it. A draft's preview shows the day it was made. */
-export const toArticle = (record: StoredArticle): Article => ({
+export const toArticle = (record: PublishedArticle): Article => ({
 	path: articlePath(record.slug),
 	heading: record.title,
 	title: `${record.title} | ${SITE_NAME}`,

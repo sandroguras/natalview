@@ -3,7 +3,8 @@ import { refreshPages, refreshToken } from './refresh';
 
 const SITE = { origin: 'https://s.test', key: 'blog-key' };
 const answers = vi.fn<(url: string, init: RequestInit) => Promise<Response>>();
-const page = (status: number, cache = 'REVALIDATED') => new Response('x', { status, headers: { 'x-vercel-cache': cache } });
+const page = (status: number, cache = 'REVALIDATED') =>
+	new Response('x', { status, headers: { 'x-vercel-cache': cache } });
 
 beforeEach(() => {
 	vi.stubGlobal('fetch', answers.mockReset());

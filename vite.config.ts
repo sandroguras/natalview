@@ -15,7 +15,8 @@ function swissEphAssets(): Plugin {
 		transform(code, id) {
 			if (!id.replace(/\\/g, '/').includes('swisseph-wasm/src/swisseph.js')) return null;
 			const from = "new URL('../wasm/' + path, import.meta.url).href";
-			if (!code.includes(from)) this.error('swisseph-assets: expected locateFile code not found; check the swisseph-wasm version');
+			if (!code.includes(from))
+				this.error('swisseph-assets: expected locateFile code not found; check the swisseph-wasm version');
 			return code.replace(from, `${JSON.stringify(base)} + path`);
 		}
 	};
@@ -23,6 +24,7 @@ function swissEphAssets(): Plugin {
 
 export default defineConfig({
 	plugins: [swissEphAssets(), sveltekit()],
+	define: { __BUILT__: JSON.stringify(new Date().toISOString()) },
 	optimizeDeps: { exclude: ['swisseph-wasm'] },
 	test: { environment: 'node', include: ['src/**/*.test.ts', 'tests/**/*.test.ts'] }
 });

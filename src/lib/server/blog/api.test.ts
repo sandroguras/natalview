@@ -2,7 +2,15 @@ import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { addPicture, articleStatus, correctArticle, createArticle, publishArticle, unpublishArticle, type Deps } from './api';
+import {
+	addPicture,
+	articleStatus,
+	correctArticle,
+	createArticle,
+	publishArticle,
+	unpublishArticle,
+	type Deps
+} from './api';
 import { folderStore, type BlogStore } from './store';
 
 const KEY = 'blog-key';
@@ -72,14 +80,18 @@ const status = (slug = 'moon-signs') =>
 
 describe('every call', () => {
 	it('needs the key, and an unset key opens nothing', async () => {
-		for (const auth of [null, 'Bearer wrong', KEY]) expect((await read(createArticle(request(ARTICLE, auth), deps))).status).toBe(401);
+		for (const auth of [null, 'Bearer wrong', KEY])
+			expect((await read(createArticle(request(ARTICLE, auth), deps))).status).toBe(401);
 		expect((await read(createArticle(request(ARTICLE, 'Bearer '), { ...deps, key: '' }))).status).toBe(401);
 		expect(await store.articles()).toEqual([]);
 	});
 	it('says when the body is not JSON, or too long, or there is no storage', async () => {
 		expect(await read(createArticle(request('{'), deps))).toMatchObject({ status: 400, error: 'not_json' });
 		expect(await read(createArticle(request('x'.repeat(700_001)), deps))).toMatchObject({ status: 413 });
-		expect(await read(createArticle(request(ARTICLE), { ...deps, store: null }))).toMatchObject({ status: 503, error: 'no_storage' });
+		expect(await read(createArticle(request(ARTICLE), { ...deps, store: null }))).toMatchObject({
+			status: 503,
+			error: 'no_storage'
+		});
 	});
 	it('says when the storage is down, without the article in the log', async () => {
 		const log = vi.spyOn(console, 'error').mockImplementation(() => {});
@@ -95,7 +107,8 @@ describe('every call', () => {
 		expect(log.mock.calls.flat()).not.toContain('secret text');
 	});
 	it('knows no article at an address that is none', async () => {
-		for (const slug of ['sun-signs', '../moon-signs', 'birth-chart-chatgpt']) expect(await status(slug)).toMatchObject({ status: 404, error: 'not_found' });
+		for (const slug of ['sun-signs', '../moon-signs', 'birth-chart-chatgpt'])
+			expect(await status(slug)).toMatchObject({ status: 404, error: 'not_found' });
 	});
 });
 
@@ -153,7 +166,8 @@ describe('pictures', () => {
 		expect(await store.picture(other.picture.src.slice('/blog/pictures/'.length))).not.toBeNull();
 	});
 	it('refuses what is no JPEG, or the wrong shape, size or weight, or has no alt text', async () => {
-		const problems = async (change: object) => (await picture(change)).problems?.map((p: { message: string }) => p.message);
+		const problems = async (change: object) =>
+			(await picture(change)).problems?.map((p: { message: string }) => p.message);
 		expect(await problems({ alt: ' ' })).toEqual(['Missing.']);
 		expect(await problems({ alt: 'a – b' })).toHaveLength(1);
 		expect(await problems({ jpeg: undefined })).toEqual(['Missing.']);
@@ -176,7 +190,10 @@ describe('publishing', () => {
 		await create();
 		await picture();
 		const first = await publish();
-		expect(first).toMatchObject({ status: 200, article: { status: 'published', address: 'https://s.test/blog/moon-signs/', updated: null } });
+		expect(first).toMatchObject({
+			status: 200,
+			article: { status: 'published', address: 'https://s.test/blog/moon-signs/', updated: null }
+		});
 		expect(await publish()).toEqual(first);
 		expect(refresh.mock.calls).toEqual([
 			['moon-signs', true],
@@ -187,7 +204,11 @@ describe('publishing', () => {
 		await create();
 		await picture();
 		refresh.mockResolvedValueOnce(false);
-		expect(await publish()).toMatchObject({ status: 502, error: 'pages_not_refreshed', article: { status: 'published' } });
+		expect(await publish()).toMatchObject({
+			status: 502,
+			error: 'pages_not_refreshed',
+			article: { status: 'published' }
+		});
 		expect(await publish()).toMatchObject({ status: 200 });
 	});
 });
@@ -195,7 +216,10 @@ describe('publishing', () => {
 describe('correcting', () => {
 	it('changes a draft quietly', async () => {
 		await create();
-		expect(await correct({ title: 'Better' })).toMatchObject({ status: 200, article: { title: 'Better', updated: null } });
+		expect(await correct({ title: 'Better' })).toMatchObject({
+			status: 200,
+			article: { title: 'Better', updated: null }
+		});
 		expect(refresh).not.toHaveBeenCalled();
 	});
 	it('changes a published article at once, with the day, but not for the same text again', async () => {

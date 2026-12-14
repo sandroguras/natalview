@@ -3,10 +3,7 @@
  * makes it from Markdown (src/lib/server/blog/markdown.ts) and ArticleBody.svelte draws it, so no HTML is ever passed on.
  */
 export type Inline =
-	| string
-	| { t: 'strong' | 'em'; c: Inline[] }
-	| { t: 'link'; href: string; c: Inline[] }
-	| { t: 'br' };
+	string | { t: 'strong' | 'em'; c: Inline[] } | { t: 'link'; href: string; c: Inline[] } | { t: 'br' };
 
 export type Align = 'left' | 'center' | 'right' | null;
 

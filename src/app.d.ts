@@ -1,6 +1,12 @@
 // See https://svelte.dev/docs/kit/types#app.d.ts
 declare global {
+	/** When the site was built, as an ISO time (vite.config.ts). */
+	const __BUILT__: string;
 	namespace App {
+		interface Locals {
+			/** The page shows the build's copy of the articles, because the store did not answer. */
+			standIn?: boolean;
+		}
 		interface PageState {
 			/** The reading view is open (set by shallow routing, so Back closes it). */
 			reading?: boolean;

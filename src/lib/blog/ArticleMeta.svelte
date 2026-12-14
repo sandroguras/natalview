@@ -1,14 +1,20 @@
 <script lang="ts">
 	import { articleDay, type Article } from '$lib/content/blog';
 
-	/** The small line of an article: its tags, its day and how long it takes to read. */
-	let { article }: { article: Article } = $props();
+	/**
+	 * The small line of an article: its tags, its day and how long it takes to read. `whole` is the article's own page,
+	 * which also says when it was corrected.
+	 */
+	let { article, whole = false }: { article: Article; whole?: boolean } = $props();
 </script>
 
 <p>
 	<span class="parts">
 		<span class="tags">{article.tags.join(', ')}</span>
-		<time datetime={article.published}>{articleDay(article)}</time>
+		<time datetime={article.published}>{articleDay(article.published)}</time>
+		{#if whole && article.updated && article.updated !== article.published}
+			<span>Updated <time datetime={article.updated}>{articleDay(article.updated)}</time></span>
+		{/if}
 		<span>{article.minutes} min read</span>
 	</span>
 </p>

@@ -23,8 +23,10 @@ export const MAX_PICTURE_BYTES = 400 * 1024;
 /** A picture as base64 is a third longer than its bytes. */
 const MAX_REQUEST = 700_000;
 
-const refuse = (status: number, error: string, message: string, more?: object) => json(status, { error, message, ...more });
-const invalid = (problems: Problem[]) => refuse(422, 'invalid', 'Nothing was saved. Fix the problems and send it again.', { problems });
+const refuse = (status: number, error: string, message: string, more?: object) =>
+	json(status, { error, message, ...more });
+const invalid = (problems: Problem[]) =>
+	refuse(422, 'invalid', 'Nothing was saved. Fix the problems and send it again.', { problems });
 
 /** What every call answers about an article. */
 const view = (record: StoredArticle, { origin }: Deps) => ({
@@ -54,13 +56,18 @@ const fieldsOf = (r: ArticleFields): ArticleFields => ({
 const same = (a: object | null, b: object | null) => JSON.stringify(a) === JSON.stringify(b);
 
 /** What all calls share: the key, the store, the JSON, and an answer when the store fails. */
-async function call(request: Request, deps: Deps, run: (store: BlogStore, input: unknown) => Promise<Response>): Promise<Response> {
+async function call(
+	request: Request,
+	deps: Deps,
+	run: (store: BlogStore, input: unknown) => Promise<Response>
+): Promise<Response> {
 	if (!authorized(request.headers.get('authorization'), deps.key))
 		return refuse(401, 'unauthorized', 'Send the header "Authorization: Bearer" with the blog’s key.');
 	if (!deps.store) return refuse(503, 'no_storage', 'This deployment has no storage for articles.');
 	let input: unknown;
 	const raw = request.method === 'GET' ? '' : await request.text();
-	if (raw.length > MAX_REQUEST) return refuse(413, 'too_large', `At most ${MAX_PICTURE_BYTES / 1024} KB for a picture.`);
+	if (raw.length > MAX_REQUEST)
+		return refuse(413, 'too_large', `At most ${MAX_PICTURE_BYTES / 1024} KB for a picture.`);
 	if (raw) {
 		try {
 			input = JSON.parse(raw);
@@ -71,21 +78,36 @@ async function call(request: Request, deps: Deps, run: (store: BlogStore, input:
 	try {
 		return await run(deps.store, input);
 	} catch (err) {
-		if (err instanceof Conflict) return refuse(409, 'changed_meanwhile', 'Another call changed this article at the same moment. Send it again.');
+		if (err instanceof Conflict)
+			return refuse(
+				409,
+				'changed_meanwhile',
+				'Another call changed this article at the same moment. Send it again.'
+			);
 		// Only the kind of failure: the message could hold the article.
 		console.error('blog api: storage', (err as Error)?.constructor?.name);
-		return refuse(503, 'storage_unavailable', 'The storage did not answer. Published pages stay online. Send it again later.');
+		return refuse(
+			503,
+			'storage_unavailable',
+			'The storage did not answer. Published pages stay online. Send it again later.'
+		);
 	}
 }
 
 const notFound = () => refuse(404, 'not_found', 'The API has no article at this address.');
-const find = async (store: BlogStore, slug: string): Promise<Versioned | null> => (SLUG.test(slug) ? store.read(slug) : null);
+const find = async (store: BlogStore, slug: string): Promise<Versioned | null> =>
+	SLUG.test(slug) ? store.read(slug) : null;
 
 /** After a change that visitors should see. The change is saved by now, so the answer says so even if this fails. */
 async function show(record: StoredArticle, deps: Deps, more?: object): Promise<Response> {
 	const article = view(record, deps);
 	if (await deps.refresh(record.slug, record.status === 'published')) return json(200, { article, ...more });
-	return refuse(502, 'pages_not_refreshed', 'Saved, but some pages still show the old version. Send the same call again.', { article, ...more });
+	return refuse(
+		502,
+		'pages_not_refreshed',
+		'Saved, but some pages still show the old version. Send the same call again.',
+		{ article, ...more }
+	);
 }
 
 /** Pictures in the text that were never sent. */
@@ -93,7 +115,10 @@ async function missingPictures(store: BlogStore, names: string[]): Promise<Probl
 	const found = await Promise.all(names.map((name) => store.picture(name)));
 	return names
 		.filter((_, i) => !found[i])
-		.map((name) => ({ field: 'body', message: `Pictures must be sent through the API first: ${PICTURES}${name} is not one of them.` }));
+		.map((name) => ({
+			field: 'body',
+			message: `Pictures must be sent through the API first: ${PICTURES}${name} is not one of them.`
+		}));
 }
 
 /** POST /api/blog/articles */
@@ -102,7 +127,12 @@ export const createArticle = (request: Request, deps: Deps) =>
 		const read = parseArticle(input);
 		if ('problems' in read) return invalid(read.problems);
 		const { fields, minutes, pictures } = read.article;
-		const inUse = () => refuse(409, 'address_in_use', `Another article has the address ${articlePath(fields.slug)}. Choose another slug, or correct that article with PUT.`);
+		const inUse = () =>
+			refuse(
+				409,
+				'address_in_use',
+				`Another article has the address ${articlePath(fields.slug)}. Choose another slug, or correct that article with PUT.`
+			);
 		if (takenByCode(fields.slug)) return inUse();
 		const missing = await missingPictures(store, pictures);
 		if (missing.length) return invalid(missing);
@@ -119,7 +149,9 @@ export const createArticle = (request: Request, deps: Deps) =>
 		};
 		if (await store.create(record)) return json(201, { article: view(record, deps) });
 		const there = await store.read(fields.slug);
-		return there && same(fieldsOf(there.record), fields) ? json(200, { article: view(there.record, deps) }) : inUse();
+		return there && same(fieldsOf(there.record), fields)
+			? json(200, { article: view(there.record, deps) })
+			: inUse();
 	});
 
 /** GET /api/blog/articles/{slug} */
@@ -169,10 +201,20 @@ export const publishArticle = (request: Request, slug: string, deps: Deps) =>
 		if (!found) return notFound();
 		const { record, version } = found;
 		if (!record.picture)
-			return invalid([{ field: 'picture', message: 'Missing. Send the article’s picture with "top": true before you publish it.' }]);
+			return invalid([
+				{
+					field: 'picture',
+					message: 'Missing. Send the article’s picture with "top": true before you publish it.'
+				}
+			]);
 		if (record.status === 'published') return show(record, deps);
 		const now = deps.now().toISOString();
-		const next: StoredArticle = { ...record, status: 'published', published: record.published ?? now, pinnedAt: record.pinned ? now : null };
+		const next: StoredArticle = {
+			...record,
+			status: 'published',
+			published: record.published ?? now,
+			pinnedAt: record.pinned ? now : null
+		};
 		await store.replace(next, version);
 		return show(next, deps);
 	});
@@ -183,7 +225,8 @@ export const unpublishArticle = (request: Request, slug: string, deps: Deps) =>
 		const found = await find(store, slug);
 		if (!found) return notFound();
 		const { record, version } = found;
-		if (record.status === 'draft') return refuse(409, 'not_published', 'This article is a draft: there is nothing to take down.');
+		if (record.status === 'draft')
+			return refuse(409, 'not_published', 'This article is a draft: there is nothing to take down.');
 		if (record.status === 'unpublished') return show(record, deps);
 		const next: StoredArticle = { ...record, status: 'unpublished', pinnedAt: null };
 		await store.replace(next, version);
@@ -192,7 +235,9 @@ export const unpublishArticle = (request: Request, slug: string, deps: Deps) =>
 
 /** The bytes of a picture that was sent as base64, or null when it is not that. */
 const fromBase64 = (text: unknown): Uint8Array<ArrayBuffer> | null =>
-	typeof text === 'string' && text && /^[A-Za-z0-9+/]+={0,2}$/.test(text) ? new Uint8Array(Buffer.from(text, 'base64')) : null;
+	typeof text === 'string' && text && /^[A-Za-z0-9+/]+={0,2}$/.test(text)
+		? new Uint8Array(Buffer.from(text, 'base64'))
+		: null;
 
 /** So that the description means the same in Markdown: no bold, no link, no end of the brackets. */
 const escaped = (text: string) => text.replace(/[\\[\]*_`<>&~]/g, '\\$&');
@@ -206,19 +251,23 @@ export const addPicture = (request: Request, slug: string, deps: Deps) =>
 		const sent = (typeof input === 'object' && input !== null ? input : {}) as Record<string, unknown>;
 		const alt = checkLine('alt', sent.alt, MAX_ALT);
 		const problems = [...alt.problems];
-		if (sent.top !== undefined && typeof sent.top !== 'boolean') problems.push({ field: 'top', message: 'true or false.' });
+		if (sent.top !== undefined && typeof sent.top !== 'boolean')
+			problems.push({ field: 'top', message: 'true or false.' });
 		const top = sent.top === true;
 
 		const bytes = fromBase64(sent.jpeg);
 		const size = bytes && jpegSize(bytes);
 		const wrong = (message: string) => problems.push({ field: 'jpeg', message });
-		if (!bytes || !size) wrong(sent.jpeg ? 'Not a JPEG. Send the file as base64, with nothing before it.' : 'Missing.');
+		if (!bytes || !size)
+			wrong(sent.jpeg ? 'Not a JPEG. Send the file as base64, with nothing before it.' : 'Missing.');
 		else {
 			const { width, height } = size;
-			if (bytes.length > MAX_PICTURE_BYTES) wrong(`At most ${MAX_PICTURE_BYTES / 1024} KB. This has ${Math.ceil(bytes.length / 1024)}.`);
+			if (bytes.length > MAX_PICTURE_BYTES)
+				wrong(`At most ${MAX_PICTURE_BYTES / 1024} KB. This has ${Math.ceil(bytes.length / 1024)}.`);
 			const least = top ? 1200 : 600;
 			if (width < least || width > 2400) wrong(`From ${least} to 2400 pixels wide. This is ${width}.`);
-			if (top && Math.abs(width / height - 1.5) > 0.02) wrong(`The article’s picture is 3:2, for example 1200 x 800. This is ${width} x ${height}.`);
+			if (top && Math.abs(width / height - 1.5) > 0.02)
+				wrong(`The article’s picture is 3:2, for example 1200 x 800. This is ${width} x ${height}.`);
 		}
 		if (!bytes || !size || problems.length) return invalid(problems);
 
@@ -235,5 +284,7 @@ export const addPicture = (request: Request, slug: string, deps: Deps) =>
 			next = changed(record, { picture }, deps.now().toISOString());
 			await store.replace(next, version);
 		}
-		return next.status === 'published' ? show(next, deps, answer) : json(200, { article: view(next, deps), ...answer });
+		return next.status === 'published'
+			? show(next, deps, answer)
+			: json(200, { article: view(next, deps), ...answer });
 	});

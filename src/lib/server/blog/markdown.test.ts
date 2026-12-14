@@ -12,7 +12,9 @@ const refused = (markdown: string) => parseBody(markdown).problems.map((p) => `$
 
 describe('parseBody', () => {
 	it('reads headings, paragraphs, bold, italic, links and line breaks', () => {
-		expect(ok('First **bold** and *it*.  \nNext [site](https://example.com/a?b=1&c=2 "T").\n\n## Two\n\n### Three')).toEqual([
+		expect(
+			ok('First **bold** and *it*.  \nNext [site](https://example.com/a?b=1&c=2 "T").\n\n## Two\n\n### Three')
+		).toEqual([
 			{
 				t: 'p',
 				c: [
@@ -33,27 +35,56 @@ describe('parseBody', () => {
 	});
 	it('reads lists, also one in another, and where a numbered one starts', () => {
 		expect(ok('- one\n- two\n  - in\n\n3. a\n\n   b')).toEqual([
-			{ t: 'ul', items: [[{ t: 'text', c: ['one'] }], [{ t: 'text', c: ['two'] }, { t: 'ul', items: [[{ t: 'text', c: ['in'] }]] }]] },
-			{ t: 'ol', start: 3, items: [[{ t: 'p', c: ['a'] }, { t: 'p', c: ['b'] }]] }
+			{
+				t: 'ul',
+				items: [
+					[{ t: 'text', c: ['one'] }],
+					[
+						{ t: 'text', c: ['two'] },
+						{ t: 'ul', items: [[{ t: 'text', c: ['in'] }]] }
+					]
+				]
+			},
+			{
+				t: 'ol',
+				start: 3,
+				items: [
+					[
+						{ t: 'p', c: ['a'] },
+						{ t: 'p', c: ['b'] }
+					]
+				]
+			}
 		]);
 	});
 	it('reads tables and quotes', () => {
 		expect(ok('| A | B |\n|:--|--:|\n| 1 | **2** |\n\n> Said\n> so')).toEqual([
-			{ t: 'table', align: ['left', 'right'], head: [['A'], ['B']], rows: [[['1'], [{ t: 'strong', c: ['2'] }]]] },
+			{
+				t: 'table',
+				align: ['left', 'right'],
+				head: [['A'], ['B']],
+				rows: [[['1'], [{ t: 'strong', c: ['2'] }]]]
+			},
 			{ t: 'quote', c: [{ t: 'p', c: ['Said\nso'] }] }
 		]);
 	});
 	it('reads a picture of the API that stands on its own, with its size', () => {
 		const name = `${'a'.repeat(32)}-1200x800.jpg`;
-		expect(ok(`Text.
+		expect(
+			ok(`Text.
 
-![A *birth* chart](/blog/pictures/${name})`)).toEqual([
+![A *birth* chart](/blog/pictures/${name})`)
+		).toEqual([
 			{ t: 'p', c: ['Text.'] },
 			{ t: 'img', src: `/blog/pictures/${name}`, width: 1200, height: 800, alt: 'A birth chart' }
 		]);
-		expect(refused(`![](/blog/pictures/${name})`)).toEqual(['1: A picture needs alt text: ![what it shows](address).']);
+		expect(refused(`![](/blog/pictures/${name})`)).toEqual([
+			'1: A picture needs alt text: ![what it shows](address).'
+		]);
 		expect(refused(`Text ![x](/blog/pictures/${name})`)[0]).toMatch(/^1: A picture needs a paragraph of its own/);
-		expect(refused('a\n\n![x](https://example.com/x.jpg)')[0]).toMatch(/^3: Pictures must be sent through the API first/);
+		expect(refused('a\n\n![x](https://example.com/x.jpg)')[0]).toMatch(
+			/^3: Pictures must be sent through the API first/
+		);
 		expect(refused('![x](/blog/pictures/../../x.jpg)')[0]).toMatch(/^1: Pictures must be sent/);
 	});
 	it('shows characters as characters', () => {
@@ -76,7 +107,16 @@ describe('parseBody', () => {
 		expect(refused('> ## x')[0]).toMatch(/^1: Only paragraphs and lists fit in a quote or a list/);
 	});
 	it('refuses links that lead nowhere good', () => {
-		for (const href of ['http://example.com', 'javascript:alert(1)', 'mailto:a@example.com', '//example.com', '#part', 'vedic/', 'https://', 'java&#115;cript:x'])
+		for (const href of [
+			'http://example.com',
+			'javascript:alert(1)',
+			'mailto:a@example.com',
+			'//example.com',
+			'#part',
+			'vedic/',
+			'https://',
+			'java&#115;cript:x'
+		])
 			expect(refused(`[x](${href})`), href).toHaveLength(1);
 		expect(refused('Write to a@example.com')).toHaveLength(1);
 	});

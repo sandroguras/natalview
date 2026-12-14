@@ -17,7 +17,7 @@
     "check:places": "node scripts/check-places-size.mjs",
     "build:picture-fonts": "node scripts/picture-fonts.mjs .cache/picture-font-src",
     "predev": "node scripts/copy-sweph.mjs",
-    "prebuild": "node scripts/copy-sweph.mjs",
+    "prebuild": "node scripts/copy-sweph.mjs && node scripts/blog-snapshot.mjs",
     "lint": "eslint . --max-warnings 0 && npm run lint:css",
     "lint:css": "stylelint \"src/**/*.{css,svelte}\" --max-warnings 0",
     "format": "node scripts/format-changes.mjs --write",
