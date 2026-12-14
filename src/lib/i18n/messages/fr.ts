@@ -145,8 +145,7 @@ const fr: Messages = {
 		node: 'Nœud lunaire',
 		meanNode: 'Nœud moyen',
 		trueNode: 'Nœud vrai',
-		cast: 'Calculer mon thème',
-		privacy: 'Calculé dans votre navigateur. Rien n’est stocké sur un serveur.'
+		cast: 'Calculer mon thème'
 	},
 	place: {
 		label: 'Lieu de naissance',

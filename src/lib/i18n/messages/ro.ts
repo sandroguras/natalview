@@ -134,8 +134,7 @@ const ro: Messages = {
 		node: 'Nod lunar',
 		meanNode: 'Nod mediu',
 		trueNode: 'Nod adevărat',
-		cast: 'Calculează-mi harta',
-		privacy: 'Harta se calculează în browserul tău. Datele nu se salvează pe server.'
+		cast: 'Calculează-mi harta'
 	},
 	place: {
 		label: 'Locul nașterii',

@@ -120,8 +120,7 @@ const es: Messages = {
 		node: 'Nodo lunar',
 		meanNode: 'Nodo medio',
 		trueNode: 'Nodo verdadero',
-		cast: 'Calcular mi carta',
-		privacy: 'Se calcula en tu navegador. No se guarda nada en ningún servidor.'
+		cast: 'Calcular mi carta'
 	},
 	place: {
 		label: 'Lugar de nacimiento',

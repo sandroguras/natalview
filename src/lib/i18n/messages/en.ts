@@ -112,8 +112,7 @@ const en = {
 		node: 'Lunar node',
 		meanNode: 'Mean node',
 		trueNode: 'True node',
-		cast: 'Cast my chart',
-		privacy: 'Calculated in your browser. Nothing is stored on a server.'
+		cast: 'Cast my chart'
 	},
 	place: {
 		label: 'Place of birth',

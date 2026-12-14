@@ -142,8 +142,7 @@ const de: Messages = {
 		node: 'Mondknoten',
 		meanNode: 'Mittlerer Knoten',
 		trueNode: 'Wahrer Knoten',
-		cast: 'Horoskop berechnen',
-		privacy: 'Wird in deinem Browser berechnet. Nichts wird auf einem Server gespeichert.'
+		cast: 'Horoskop berechnen'
 	},
 	place: {
 		label: 'Geburtsort',

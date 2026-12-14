@@ -123,8 +123,7 @@ const pt: Messages = {
 		node: 'Nodo lunar',
 		meanNode: 'Nodo médio',
 		trueNode: 'Nodo verdadeiro',
-		cast: 'Calcular meu mapa',
-		privacy: 'Calculado no seu navegador. Nada fica salvo em servidor.'
+		cast: 'Calcular meu mapa'
 	},
 	place: {
 		label: 'Local de nascimento',

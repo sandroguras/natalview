@@ -101,8 +101,7 @@ const zh: Messages = {
 		node: '月交点',
 		meanNode: '平均交点',
 		trueNode: '真实交点',
-		cast: '排出我的星盘',
-		privacy: '在你的浏览器中计算，服务器不保存任何数据。'
+		cast: '排出我的星盘'
 	},
 	place: {
 		label: '出生地',
