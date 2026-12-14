@@ -130,7 +130,8 @@ describe('computeEventChart', () => {
 	it('names the person whose birth time was skipped or repeated by the clocks', () => {
 		const born = (date: string, overlap?: 'earlier' | 'later') =>
 			computeEventChart({ ...base, people: [{ ...anna, date, time: '02:30', place: berlin, overlap }] }, NOW);
-		expect(born('2021-03-28')).toEqual({ status: 'gap', person: 'a', suggestedTime: '03:00' });
+		// No suggested time: the first one after the gap can be on the next day, or fall within the gap's last minute.
+		expect(born('2021-03-28')).toEqual({ status: 'gap', person: 'a' });
 		expect(born('2021-10-31')).toEqual({
 			status: 'overlap',
 			person: 'a',
@@ -138,6 +139,24 @@ describe('computeEventChart', () => {
 			laterOffsetMinutes: 60
 		});
 		expect(born('2021-10-31', 'later').status).toBe('ok');
+	});
+
+	it.each([
+		['noon was skipped', '2000-01-15', 'Africa/Khartoum'],
+		['noon came twice', '1969-09-30', 'Pacific/Kwajalein'],
+		['the whole day was skipped', '2011-12-30', 'Pacific/Apia']
+	])('never stops at an unknown birth time, even when %s', (_, date, tz) => {
+		const reply = ok({ ...base, people: [{ ...ben, date, place: { lat: 10, lon: 20, tz } }] });
+		expect(reply.people[0].timeKnown).toBe(false);
+		const [y, m, d] = date.split('-').map(Number);
+		const noon = chartModule.buildChart({
+			jdUT: julianDayUT(y, m, d, 12),
+			lat: 0,
+			lon: 0,
+			timeKnown: false,
+			settings: DEFAULT_SETTINGS
+		});
+		expect(reply.people[0].points[0].lon).toBeCloseTo(noon.points[0].lon, 6);
 	});
 });
 

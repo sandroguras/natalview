@@ -18,6 +18,8 @@ export const MAX_EVENT_BODY_CHARS = 8000;
 const MAX_ID = 64;
 const MAX_DAYS_AHEAD = 366;
 const MS_PER_DAY = 86400000;
+/** Stands in for an unknown birth place: noon UTC, and no houses to cast. */
+const NO_PLACE = { lat: 0, lon: 0, tz: 'UTC' };
 
 const DATE = /^(\d{4})-(\d{2})-(\d{2})$/;
 const MOMENT = /^(\d{4}-\d{2}-\d{2})T([01]\d|2[0-3]):[0-5]\d(:[0-5]\d)?Z$/;
@@ -60,7 +62,8 @@ export type EventReply =
 	  }
 	| { status: 'invalid'; field: 'at' }
 	| { status: 'invalid'; field: 'date'; person: string }
-	| (Extract<BirthTimeResult, { status: 'gap' | 'overlap' }> & { person: string });
+	| { status: 'gap'; person: string }
+	| (Extract<BirthTimeResult, { status: 'overlap' }> & { person: string });
 
 /** Whether a YYYY-MM-DD day exists. */
 function realDate(date: unknown): date is string {
@@ -115,10 +118,15 @@ export function computeEventChart(req: EventRequest, now: Date): EventReply {
 	const people: Extract<EventReply, { status: 'ok' }>['people'] = [];
 	for (const { id, date, time, place, overlap } of req.people) {
 		if (!isAllowedBirthDate(date, todayIso(now))) return { status: 'invalid', field: 'date', person: id };
-		const { lat, lon, tz } = place ?? { lat: 0, lon: 0, tz: 'UTC' };
-		const born = resolveBirthTime({ date, time, tz, lon, overlap });
+		const { lat, lon, tz } = place ?? NO_PLACE;
+		let born = resolveBirthTime({ date, time, tz, lon, overlap });
+		// Where the clocks skipped or repeated noon itself, an unknown time is noon UTC, as without a place.
+		if (time === null && (born.status === 'gap' || born.status === 'overlap')) {
+			born = resolveBirthTime({ date, time, tz: NO_PLACE.tz, lon: NO_PLACE.lon });
+		}
 		if (born.status === 'out-of-range') return { status: 'invalid', field: 'date', person: id };
-		if (born.status !== 'ok') return { ...born, person: id };
+		if (born.status === 'gap') return { status: 'gap', person: id };
+		if (born.status === 'overlap') return { ...born, person: id };
 		const natal = buildChart({ jdUT: born.jdUT, lat, lon, timeKnown: born.timeKnown, settings });
 		people.push({
 			id,

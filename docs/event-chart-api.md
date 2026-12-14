@@ -43,7 +43,8 @@ or logged. Birth details go in the body, never in an address.
 
 The body is at most 8,000 characters.
 
-Without a birth time the chart is cast for noon at the birth place, or noon UTC without a place. It then has no houses
+Without a birth time the chart is cast for noon at the birth place, or noon UTC without a place (and on the rare day the
+clocks skipped or repeated noon there). It then has no houses
 and no angles. The Sun can be off by about half a degree (one degree without a place), the Moon by 7 or more. `speed`
 tells how far any other planet can be off.
 
@@ -76,6 +77,8 @@ The figures above only show the shape.
   (Pisces). `points` has the ten planets, `node`, `lilith` and `chiron`, and with a known time also `fortune`,
   `vertex`, `asc` and `mc`. `cusps` has 12 figures, or is `null` without a birth time.
 - `aspects` are those within the event's own chart, with the orbs of the site's wheel.
+- From 66.5° north or south the houses are Porphyry, as Placidus does not work there, and the Ascendant can jump to the
+  opposite side of the chart. Don't rely on the angles of an event that far north or south.
 - `contacts` go from the event's sky to the birth chart, closest first. On both sides they use the ten planets, `node`,
   `asc` and `mc`. **Every contact within 5° is listed**, so the caller can set its own tighter limits. `applying` is true
   while the sky is still moving towards the exact contact.
@@ -86,11 +89,12 @@ The figures above only show the shape.
 | Answer | Meaning |
 | --- | --- |
 | `401` | The key is missing or wrong. |
+| `403` | The call has no `Content-Type: application/json`. |
 | `400` `{"error":"bad_request"}` | The body is not in the shape above. |
 | `500` `{"error":"unavailable"}` | The calculation failed. Safe to try again. |
 | `200` `{"status":"invalid","field":"at"}` | The moment is outside the allowed dates. |
 | `200` `{"status":"invalid","field":"date","person":"a"}` | That person's birth date is outside the allowed dates. |
-| `200` `{"status":"gap","person":"a","suggestedTime":"03:00"}` | The clocks skipped that birth time. The suggestion is the first time after the gap. |
+| `200` `{"status":"gap","person":"a"}` | The clocks skipped that birth time, so the record is wrong. Correct it, or send `null` as the time. |
 | `200` `{"status":"overlap","person":"a","earlierOffsetMinutes":120,"laterOffsetMinutes":60}` | The clocks went through that birth time twice. Send `overlap`. |
 
 One person who can't be calculated stops the whole call, so an incomplete answer never passes for a complete one.
