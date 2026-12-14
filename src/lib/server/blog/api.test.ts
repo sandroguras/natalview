@@ -11,6 +11,7 @@ import {
 	unpublishArticle,
 	type Deps
 } from './api';
+import { parseBody } from './markdown';
 import { folderStore, type BlogStore } from './store';
 
 const KEY = 'blog-key';
@@ -23,10 +24,12 @@ const ARTICLE = {
 	language: 'en'
 };
 
-/** The first bytes of a JPEG of this size, which is all that is ever read. `fill` makes it another picture. */
+/** A JPEG of this size, as far as it is ever read. `fill` makes it another picture. */
 function jpeg(width: number, height: number, fill = 0, length = 64): string {
 	const bytes = Buffer.alloc(length, fill);
-	bytes.set([0xff, 0xd8, 0xff, 0xc0, 0, 11, 8, height >> 8, height & 255, width >> 8, width & 255, 1]);
+	bytes.set([0xff, 0xd8, 0xff, 0xc0, 0, 11, 8, height >> 8, height & 255, width >> 8, width & 255, 1, 1, 17, 0]);
+	bytes.set([0xff, 0xda], 15);
+	bytes.set([0xff, 0xd9], length - 2);
 	return bytes.toString('base64');
 }
 
@@ -165,14 +168,29 @@ describe('pictures', () => {
 		expect(await correct({ body: `Text.\n\n${other.picture.markdown}` })).toMatchObject({ status: 200 });
 		expect(await store.picture(other.picture.src.slice('/blog/pictures/'.length))).not.toBeNull();
 	});
+	it('gives Markdown that comes back as the same alt text, whatever is in it', async () => {
+		for (const alt of [
+			'see [chart](/x/)',
+			'[x](javascript:1)',
+			'a *b* _c_ <d> &amp; `e` ~~f~~ \\ ![g]',
+			'www.example.com'
+		]) {
+			const { picture: sent } = await picture({ top: false, alt });
+			expect(parseBody(`Text.\n\n${sent.markdown}`), alt).toMatchObject({
+				problems: [],
+				blocks: [{}, { t: 'img', alt }]
+			});
+		}
+	});
 	it('refuses what is no JPEG, or the wrong shape, size or weight, or has no alt text', async () => {
 		const problems = async (change: object) =>
 			(await picture(change)).problems?.map((p: { message: string }) => p.message);
 		expect(await problems({ alt: ' ' })).toEqual(['Missing.']);
+		expect(await problems({ Top: true })).toEqual(['Unknown field. A picture has: alt, jpeg, top.']);
 		expect(await problems({ alt: 'a – b' })).toHaveLength(1);
 		expect(await problems({ jpeg: undefined })).toEqual(['Missing.']);
-		expect((await problems({ jpeg: Buffer.from('<svg/>').toString('base64') }))[0]).toMatch(/^Not a JPEG/);
-		expect((await problems({ jpeg: `data:image/jpeg;base64,${jpeg(1200, 800)}` }))[0]).toMatch(/^Not a JPEG/);
+		expect((await problems({ jpeg: Buffer.from('<svg/>').toString('base64') }))[0]).toMatch(/^Not a whole JPEG/);
+		expect((await problems({ jpeg: `data:image/jpeg;base64,${jpeg(1200, 800)}` }))[0]).toMatch(/^Not a whole JPEG/);
 		expect((await problems({ jpeg: jpeg(1200, 630) }))[0]).toMatch(/3:2/);
 		expect((await problems({ jpeg: jpeg(900, 600) }))[0]).toMatch(/^From 1200 to 2400/);
 		expect((await problems({ jpeg: jpeg(1200, 800, 0, 400 * 1024 + 1) }))[0]).toMatch(/^At most 400 KB/);

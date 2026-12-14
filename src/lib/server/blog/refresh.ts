@@ -34,19 +34,21 @@ export async function refreshPages(
 			});
 			await answer.body?.cancel();
 			// An old copy means that Vercel did not take the token.
-			const old = ['HIT', 'STALE', 'PRERENDER'].includes(answer.headers.get('x-vercel-cache') ?? '');
+			const copy = answer.headers.get('x-vercel-cache') ?? '';
+			const old = ['HIT', 'STALE', 'PRERENDER'].includes(copy);
 			if (answer.status === status && !old) return true;
-			console.error('blog: page not refreshed', path, answer.status, old ? 'old copy' : '');
+			console.error('blog: page not refreshed', path, answer.status, copy);
 		} catch (err) {
 			console.error('blog: page not refreshed', path, (err as Error)?.name);
 		}
 		return false;
 	};
-	// Each page has a second part, the data for a visitor who comes from another page of the blog.
+	// Each page has a second part, the data for a visitor who comes from another page of the blog. SvelteKit sends that
+	// of a missing page as a 200 too, with the 404 inside.
 	const article = articlePath(slug);
 	const done = await Promise.all([
 		refresh(article, live ? 200 : 404),
-		refresh(`${article}__data.json`, live ? 200 : 404),
+		refresh(`${article}__data.json`, 200),
 		refresh(BLOG.path, 200),
 		refresh(`${BLOG.path}__data.json`, 200),
 		refresh('/sitemap.xml', 200)

@@ -251,6 +251,9 @@ export const addPicture = (request: Request, slug: string, deps: Deps) =>
 		const sent = (typeof input === 'object' && input !== null ? input : {}) as Record<string, unknown>;
 		const alt = checkLine('alt', sent.alt, MAX_ALT);
 		const problems = [...alt.problems];
+		for (const field of Object.keys(sent))
+			if (!['alt', 'jpeg', 'top'].includes(field))
+				problems.push({ field, message: 'Unknown field. A picture has: alt, jpeg, top.' });
 		if (sent.top !== undefined && typeof sent.top !== 'boolean')
 			problems.push({ field: 'top', message: 'true or false.' });
 		const top = sent.top === true;
@@ -259,7 +262,7 @@ export const addPicture = (request: Request, slug: string, deps: Deps) =>
 		const size = bytes && jpegSize(bytes);
 		const wrong = (message: string) => problems.push({ field: 'jpeg', message });
 		if (!bytes || !size)
-			wrong(sent.jpeg ? 'Not a JPEG. Send the file as base64, with nothing before it.' : 'Missing.');
+			wrong(sent.jpeg ? 'Not a whole JPEG. Send the file as base64, with nothing before it.' : 'Missing.');
 		else {
 			const { width, height } = size;
 			if (bytes.length > MAX_PICTURE_BYTES)

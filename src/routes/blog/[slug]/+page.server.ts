@@ -14,8 +14,9 @@ export const trailingSlash = 'ignore';
 export const load: PageServerLoad = async ({ params, locals }) => {
 	if (!SLUG.test(params.slug)) error(404);
 	const { record, standIn } = await publishedArticle(blogStore(), params.slug);
+	// Before the error: it makes the hook send this page's data as a 503 too, which would be a 200 with the error inside.
+	locals.standIn = standIn;
 	// Never a 404 while the store is down: Vercel would save it in place of the article.
 	if (!record) error(standIn ? 503 : 404);
-	locals.standIn = standIn;
 	return { article: toArticle(record), blocks: parseBody(record.body).blocks };
 };

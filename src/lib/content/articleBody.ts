@@ -19,7 +19,8 @@ export type Block =
 export const inlineText = (parts: readonly Inline[]): string =>
 	parts.map((p) => (typeof p === 'string' ? p : p.t === 'br' ? ' ' : inlineText(p.c))).join('');
 
-function blockText(block: Block): string {
+/** The words of a piece of the article. A picture has none. */
+export function blockText(block: Block): string {
 	switch (block.t) {
 		case 'ul':
 		case 'ol':

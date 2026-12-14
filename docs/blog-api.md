@@ -14,6 +14,9 @@ Authorization: Bearer <BLOG_API_KEY>
 Content-Type: application/json
 ```
 
+Send that content type with calls that have no body, too. A form's content type (which `curl -d ''` sends by itself) is
+refused with `403`.
+
 ## The order of things
 
 1. **Create** a draft.
@@ -116,7 +119,7 @@ No body. Answers `200` with the article once its page, the list and the sitemap 
 ### 4. Correct: `PUT /api/blog/articles/{slug}`
 
 The whole article again, as in call 1, with the changes in it. `slug` can be left out. It works for drafts too. A published
-article changes at once and shows the day as "Updated". The same text again changes nothing.
+article changes at once. From the next day on its page also shows the day of the correction as "Updated". The same text again changes nothing.
 
 ```json
 {
@@ -149,7 +152,7 @@ curl https://natalview.com/api/blog/articles/moon-signs -H "Authorization: Beare
 Allowed: `##` and `###` headings, paragraphs, lists, tables, quotes, pictures sent with call 2, links, **bold** and
 _italic_. Links go to `https://` addresses or to the site's own pages (`/vedic/`, `/blog/birth-chart-chatgpt/`).
 
-Refused: HTML, code, `#` headings (the title is sent on its own), dividing lines, checkboxes, struck-out text, pictures
+Refused: HTML, code, footnotes, titles on links, character codes other than the usual ones (write © and not `&copy;`), `#` headings (the title is sent on its own), dividing lines, checkboxes, struck-out text, pictures
 from other sites and long dashes (use a comma, a colon or a full stop).
 
 ## When something is wrong
@@ -178,7 +181,7 @@ Every refusal has an `error` for the program and a `message` for a person. Nothi
 | 409 | `address_in_use` | Choose another `slug`, or correct that article with call 4. |
 | 409 | `changed_meanwhile` | Two calls at the same moment. Send it again. |
 | 409 | `not_published` | The article is a draft, so there is nothing to take offline. |
-| 413 | `too_large` | Make the picture smaller. |
+| 413 | `too_large` | Make the picture much smaller. One a little over 400 KB gets `invalid`. |
 | 422 | `invalid` | Fix what `problems` says. |
 | 502 | `pages_not_refreshed` | It is saved, but some pages may show the old version for up to an hour. Send the same call again. |
 | 503 | `storage_unavailable` | Published pages stay online. Send it again later. |

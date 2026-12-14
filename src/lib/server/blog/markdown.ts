@@ -1,5 +1,5 @@
 import { Marked, type Token, type Tokens } from 'marked';
-import { inlineText, type Align, type Block, type Inline } from '$lib/content/articleBody';
+import { blockText, inlineText, type Align, type Block, type Inline } from '$lib/content/articleBody';
 import { SITE_URL } from '$lib/site';
 
 /** What is wrong with an article, for whoever sent it. */
@@ -11,8 +11,9 @@ export interface Problem {
 }
 
 /** The owner's rule for all copy (no-long-dashes.test.ts). */
-export const LONG_DASH = /[\u2013\u2014\u2015]/;
+export const LONG_DASH = /[\u2012-\u2015\u2e3a\u2e3b]/;
 export const NO_DASHES = 'No long dashes: use a comma, a colon or a full stop.';
+const NO_TITLES = 'No titles in links and pictures: leave out the text in quotes after the address.';
 
 /** A picture the API stored: the start of its SHA-256 and its size. */
 export const PICTURE_NAME = /^[0-9a-f]{32}-(\d{2,5})x(\d{2,5})\.jpg$/;
@@ -37,19 +38,26 @@ const ENTITIES: Record<string, string> = {
 /** The lexer leaves "&amp;" as written, for a browser to read. Here text is drawn as text, so it is read now. */
 const decode = (text: string): string =>
 	text.replace(/&(?:#(\d{1,7})|#[xX]([0-9a-fA-F]{1,6})|([a-zA-Z]+));/g, (whole, dec, hex, name) => {
-		if (name) return ENTITIES[name] ?? whole;
+		if (name) return Object.hasOwn(ENTITIES, name) ? ENTITIES[name] : whole;
 		const code = parseInt(dec ?? hex, dec ? 10 : 16);
 		return code > 0 && code <= 0x10ffff ? String.fromCodePoint(code) : whole;
 	});
 
-/** `https://` addresses and the site's own pages, as a path. Null for anything else. */
+/** Something to read: a letter or a digit, not only spaces and marks. */
+export const hasWords = (text: string): boolean => /[\p{L}\p{N}]/u.test(text);
+
+/**
+ * `https://` addresses and the site's own pages, as a path. Null for anything else. The address is read as a browser
+ * does, which drops tabs and takes "//" and a slash with a backslash for the start of another site.
+ */
 function linkTarget(raw: string): string | null {
 	const href = decode(raw).trim();
-	if (/^\/(?![/\\])/.test(href)) return href;
-	if (!/^https:\/\//i.test(href)) return null;
+	if (!/^(https:\/\/|\/)/i.test(href)) return null;
 	try {
-		const url = new URL(href);
-		return url.origin === SITE_URL ? url.pathname + url.search + url.hash : url.href;
+		const url = new URL(href, SITE_URL);
+		if (url.origin !== SITE_URL) return href.startsWith('/') ? null : url.href;
+		const path = url.pathname + url.search + url.hash;
+		return path.startsWith('//') ? null : path;
 	} catch {
 		return null;
 	}
@@ -64,7 +72,10 @@ export function parseBody(markdown: string): { blocks: Block[]; problems: Proble
 		if (!problems.some((p) => p.line === line && p.message === message))
 			problems.push({ field: 'body', line, message });
 	};
-	const plain = (text: string): string => {
+	const plain = (raw: string): string => {
+		const text = decode(raw);
+		const code = /&[a-zA-Z]+;/.exec(raw)?.[0];
+		if (code && text.includes(code)) refuse(`Write the character itself instead of ${code}`);
 		if (LONG_DASH.test(text)) refuse(NO_DASHES);
 		return text;
 	};
@@ -79,7 +90,7 @@ export function parseBody(markdown: string): { blocks: Block[]; problems: Proble
 		for (const token of tokens ?? []) {
 			switch (token.type) {
 				case 'text':
-					add(plain(decode(token.text)));
+					add(plain(token.text));
 					break;
 				case 'escape':
 					add(plain(token.text));
@@ -93,7 +104,10 @@ export function parseBody(markdown: string): { blocks: Block[]; problems: Proble
 					break;
 				case 'link': {
 					const href = linkTarget(token.href);
-					if (href) add({ t: 'link', href, c: inline(token.tokens) });
+					const words = inline(token.tokens);
+					if (!hasWords(inlineText(words))) refuse('A link needs words: [what it leads to](address).');
+					if (token.title) refuse(NO_TITLES);
+					if (href) add({ t: 'link', href, c: words });
 					else
 						refuse(
 							`This link is not allowed: ${token.href}. Use an https:// address, or a page of this site such as /vedic/.`
@@ -122,6 +136,16 @@ export function parseBody(markdown: string): { blocks: Block[]; problems: Proble
 		return out;
 	}
 
+	/** Words only: what is bold or a link in an alt text counts as its words. */
+	const altText = (tokens: Token[]): string =>
+		tokens
+			.map((t) => {
+				if (t.type === 'text' || t.type === 'escape') return plain(t.text);
+				if (t.type === 'strong' || t.type === 'em' || t.type === 'link') return altText(t.tokens ?? []);
+				return inlineText(inline([t]));
+			})
+			.join('');
+
 	function picture(token: Tokens.Image): Block[] {
 		const name = token.href.startsWith(PICTURES) ? token.href.slice(PICTURES.length) : '';
 		const size = PICTURE_NAME.exec(name);
@@ -129,8 +153,11 @@ export function parseBody(markdown: string): { blocks: Block[]; problems: Proble
 			refuse(`Pictures must be sent through the API first: ${token.href} is not one of them.`);
 			return [];
 		}
-		const alt = inlineText(inline(token.tokens)).trim();
-		if (!alt) refuse('A picture needs alt text: ![what it shows](address).');
+		if (token.title) refuse(NO_TITLES);
+		// The lexer's own reading of the alt text has lost its backslashes, so an escaped "[" would start a link in it.
+		const end = token.raw.lastIndexOf('](');
+		const alt = altText(end < 0 ? token.tokens : new Marked().Lexer.lexInline(token.raw.slice(2, end))).trim();
+		if (!hasWords(alt)) refuse('A picture needs alt text: ![what it shows](address).');
 		return [{ t: 'img', src: `/blog/pictures/${name.slice(0, -4)}.jpg`, width: +size[1], height: +size[2], alt }];
 	}
 
@@ -142,12 +169,17 @@ export function parseBody(markdown: string): { blocks: Block[]; problems: Proble
 		}
 		switch (token.type) {
 			case 'space':
-			case 'def':
 				return [];
-			case 'heading':
+			case 'def':
+				refuse('No footnotes or lists of addresses: put the address in the link itself, [text](address).');
+				return [];
+			case 'heading': {
 				if (token.depth !== 2 && token.depth !== 3)
 					refuse('Headings are ## or ###. The title is sent on its own.');
-				return [{ t: token.depth === 3 ? 'h3' : 'h2', c: inline(token.tokens) }];
+				const words = inline(token.tokens);
+				if (!hasWords(inlineText(words))) refuse('A heading needs words.');
+				return [{ t: token.depth === 3 ? 'h3' : 'h2', c: words }];
+			}
 			case 'paragraph': {
 				const tokens = token.tokens ?? [];
 				if (!nested && tokens.length === 1 && tokens[0].type === 'image')
@@ -158,12 +190,24 @@ export function parseBody(markdown: string): { blocks: Block[]; problems: Proble
 				return [{ t: 'text', c: inline(token.tokens ?? [token]) }];
 			case 'list': {
 				const items = (token as Tokens.List).items.map((item) => item.tokens.flatMap((t) => block(t, true)));
-				return [token.ordered ? { t: 'ol', start: +token.start || 1, items } : { t: 'ul', items }];
+				return [token.ordered ? { t: 'ol', start: +token.start, items } : { t: 'ul', items }];
 			}
 			case 'blockquote':
 				return [{ t: 'quote', c: (token.tokens ?? []).flatMap((t) => block(t, true)) }];
 			case 'table': {
-				const { header, rows, align } = token as Tokens.Table;
+				const { header, rows, align, raw } = token as Tokens.Table;
+				// The lexer drops the cells of a row that go beyond the heading.
+				const cells = (row: string) =>
+					row
+						.trim()
+						.replace(/^\||(?<!\\)\|$/g, '')
+						.split(/(?<!\\)\|/).length;
+				const long = raw
+					.trimEnd()
+					.split('\n')
+					.slice(2)
+					.findIndex((row) => cells(row) > header.length);
+				if (long >= 0) refuse(`Row ${long + 1} of the table has more cells than its heading.`);
 				return [
 					{
 						t: 'table',
@@ -190,7 +234,7 @@ export function parseBody(markdown: string): { blocks: Block[]; problems: Proble
 		blocks.push(...block(token, false));
 		line += token.raw.split('\n').length - 1;
 	}
-	if (!problems.length && !blocks.some((b) => b.t !== 'img'))
+	if (!problems.length && !hasWords(blocks.map(blockText).join(' ')))
 		problems.push({ field: 'body', message: 'The article has no text.' });
 	return { blocks, problems };
 }

@@ -38,6 +38,7 @@
 		border: 1px solid color-mix(in srgb, var(--line) 55%, transparent);
 		border-radius: 1.125rem;
 		box-shadow: 0 1.875rem 5.625rem -1.875rem color-mix(in srgb, var(--bg) 95%, transparent);
+		overflow-wrap: break-word;
 	}
 	.wide {
 		max-width: 70rem;

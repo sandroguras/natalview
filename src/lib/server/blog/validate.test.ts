@@ -55,7 +55,9 @@ describe('parseArticle', () => {
 		expect(refused({ description: 'x'.repeat(161) })).toEqual([
 			'description: At most 160 characters. This has 161.'
 		]);
-		expect(refused({ title: 'a\nb' })).toEqual(['title: One line only.']);
+		expect(refused({ title: 'a\nb' })).toEqual(['title: One line only, without invisible characters.']);
+		expect(refused({ title: 'a\u2028b' })).toHaveLength(1);
+		for (const title of ['\u200b', '...', ' ']) expect(refused({ title }), title).toHaveLength(1);
 		expect(refused({ tags: ['Cooking'] })[0]).toMatch(/^tags: Each tag once, and only these: AI, /);
 		expect(refused({ tags: ['Map', 'Map'] })).toHaveLength(1);
 		expect(refused({ language: 'de' })).toEqual(['language: Only "en" for now.']);
@@ -109,9 +111,14 @@ describe('toArticle', () => {
 describe('jpegSize', () => {
 	const jpeg = (...parts: number[]) => new Uint8Array([0xff, 0xd8, ...parts]);
 	const frame = [0xff, 0xc0, 0, 11, 8, 0x03, 0x20, 0x04, 0xb0, 1, 1, 0x11, 0];
+	const scan = [0xff, 0xda, 0, 2, 7, 7, 0xff, 0xd9];
 	it('finds the size behind other parts of the file', () => {
-		expect(jpegSize(jpeg(...frame))).toEqual({ width: 1200, height: 800 });
-		expect(jpegSize(jpeg(0xff, 0xe0, 0, 4, 1, 2, 0xff, ...frame))).toEqual({ width: 1200, height: 800 });
+		expect(jpegSize(jpeg(...frame, ...scan))).toEqual({ width: 1200, height: 800 });
+		expect(jpegSize(jpeg(0xff, 0xe0, 0, 4, 1, 2, 0xff, ...frame, ...scan))).toEqual({ width: 1200, height: 800 });
+	});
+	it('says no to a file that was cut short', () => {
+		expect(jpegSize(jpeg(...frame))).toBeNull();
+		expect(jpegSize(jpeg(...frame, ...scan.slice(0, -1)))).toBeNull();
 	});
 	it('says no to anything else', () => {
 		for (const bytes of [

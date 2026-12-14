@@ -61,9 +61,6 @@
 	}
 
 	/* The text. ":where" so that whatever an article's own page says about its parts wins. */
-	.text {
-		overflow-wrap: break-word;
-	}
 	:where(.text) :global(.lede) {
 		font-size: 1.0625rem;
 	}

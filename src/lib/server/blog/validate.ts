@@ -1,6 +1,6 @@
 import { readingMinutes } from '$lib/content/articleBody';
 import { ARTICLES, TAGS, type Tag } from '$lib/content/blog';
-import { LONG_DASH, NO_DASHES, PICTURE_NAME, PICTURES, parseBody, type Problem } from './markdown';
+import { LONG_DASH, NO_DASHES, PICTURE_NAME, PICTURES, hasWords, parseBody, type Problem } from './markdown';
 import { SLUG, articlePath, type ArticleFields } from './record';
 
 /** With " | NatalView" after it, a title of 53 characters is the longest that search results show whole (65). */
@@ -19,14 +19,17 @@ export const takenByCode = (slug: string): boolean =>
 
 const isObject = (x: unknown): x is Record<string, unknown> => typeof x === 'object' && x !== null && !Array.isArray(x);
 
+/** Line breaks, control characters, spaces of no width, and marks that turn the direction of the text. */
+const INVISIBLE = /[\p{Cc}\u2028\u2029\u200b\u202a-\u202e\u2066-\u2069\ufeff]/u;
+
 /** One line of copy: there, not too long, with no long dash and no line break. */
 export function checkLine(field: string, value: unknown, max: number): { text: string; problems: Problem[] } {
 	const text = typeof value === 'string' ? value.trim() : '';
-	if (!text) return { text, problems: [{ field, message: 'Missing.' }] };
+	if (!hasWords(text)) return { text, problems: [{ field, message: text ? 'Needs words.' : 'Missing.' }] };
 	const problems: Problem[] = [];
 	if (text.length > max) problems.push({ field, message: `At most ${max} characters. This has ${text.length}.` });
 	if (LONG_DASH.test(text)) problems.push({ field, message: NO_DASHES });
-	if (/[\n\r\t]/.test(text)) problems.push({ field, message: 'One line only.' });
+	if (INVISIBLE.test(text)) problems.push({ field, message: 'One line only, without invisible characters.' });
 	return { text, problems };
 }
 

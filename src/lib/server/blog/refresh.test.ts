@@ -30,7 +30,8 @@ describe('refreshPages', () => {
 		expect(JSON.stringify(answers.mock.calls)).not.toContain('blog-key');
 	});
 	it('expects an article that was taken down to be gone', async () => {
-		answers.mockImplementation(async (url) => page(url.includes('moon-signs') ? 404 : 200));
+		// As SvelteKit answers: the data of a missing page is a 200 with the 404 inside.
+		answers.mockImplementation(async (url) => page(url.endsWith('/moon-signs/') ? 404 : 200));
 		expect(await refreshPages('moon-signs', false, SITE)).toBe(true);
 		expect(await refreshPages('moon-signs', true, SITE)).toBe(false);
 	});

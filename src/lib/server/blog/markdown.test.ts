@@ -13,7 +13,7 @@ const refused = (markdown: string) => parseBody(markdown).problems.map((p) => `$
 describe('parseBody', () => {
 	it('reads headings, paragraphs, bold, italic, links and line breaks', () => {
 		expect(
-			ok('First **bold** and *it*.  \nNext [site](https://example.com/a?b=1&c=2 "T").\n\n## Two\n\n### Three')
+			ok('First **bold** and *it*.  \nNext [site](https://example.com/a?b=1&c=2).\n\n## Two\n\n### Three')
 		).toEqual([
 			{
 				t: 'p',
@@ -88,8 +88,10 @@ describe('parseBody', () => {
 		expect(refused('![x](/blog/pictures/../../x.jpg)')[0]).toMatch(/^1: Pictures must be sent/);
 	});
 	it('shows characters as characters', () => {
-		const [p] = ok('Fish &amp; chips, 5 < 6, &#39;so&#x27;, a&nbsp;b, 2 \\* 3, &unknown;');
-		expect(p.t === 'p' && inlineText(p.c)).toBe("Fish & chips, 5 < 6, 'so', a b, 2 * 3, &unknown;");
+		const [p] = ok('Fish &amp; chips, 5 < 6, &#39;so&#x27;, a&nbsp;b, 2 \\* 3');
+		expect(p.t === 'p' && inlineText(p.c)).toBe("Fish & chips, 5 < 6, 'so', a b, 2 * 3");
+		for (const code of ['&copy;', '&constructor;'])
+			expect(refused(`a ${code}`)).toEqual([`1: Write the character itself instead of ${code}`]);
 	});
 	it('refuses HTML of any kind, with its line', () => {
 		expect(refused('Fine.\n\n<script>alert(1)</script>')).toEqual(['3: No HTML: use Markdown only.']);
@@ -115,7 +117,11 @@ describe('parseBody', () => {
 			'#part',
 			'vedic/',
 			'https://',
-			'java&#115;cript:x'
+			'java&#115;cript:x',
+			'https://natalview.com//example.com',
+			'/&#9;/example.com',
+			'/&#10;/example.com',
+			'/&#92;example.com'
 		])
 			expect(refused(`[x](${href})`), href).toHaveLength(1);
 		expect(refused('Write to a@example.com')).toHaveLength(1);
@@ -133,7 +139,19 @@ describe('parseBody', () => {
 		expect(refused(`![a – b](/blog/pictures/${'a'.repeat(32)}-1200x800.jpg)`)).toHaveLength(1);
 		expect(refused('well-known')).toEqual([]);
 	});
+	it('never drops a part of the text without a word', () => {
+		expect(refused('a\n\n| A | B |\n|---|---|\n| 1 | 2 |\n| 1 | 2 | 3 |')).toEqual([
+			'3: Row 2 of the table has more cells than its heading.'
+		]);
+		expect(ok('| A | B |\n|---|---|\n| 1 \\| 2 | 3 |\nx | y')).toHaveLength(1);
+		expect(refused('[x](https://example.com "T")')[0]).toMatch(/^1: No titles/);
+		expect(refused('x\n\n[^1]: https://example.com')[0]).toMatch(/^3: No footnotes/);
+		expect(ok('0. zero\n1. one')[0]).toMatchObject({ t: 'ol', start: 0 });
+	});
 	it('needs some text', () => {
+		expect(refused('a\n\n##')).toEqual(['3: A heading needs words.']);
+		expect(refused('a [](https://example.com)')[0]).toMatch(/^1: A link needs words/);
+		expect(parseBody('&nbsp;').problems).toHaveLength(1);
 		expect(parseBody(' \n\n').problems).toEqual([{ field: 'body', message: 'The article has no text.' }]);
 	});
 	it('counts the reading time at 200 words a minute', () => {
