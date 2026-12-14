@@ -141,7 +141,8 @@ const ja: Messages = {
 		polarHouses:
 			'赤道からこれほど離れた場所ではプラシーダス方式が使えないため、ポルフィリー方式のハウスを表示しています。',
 		unknownTime: '出生時刻が不明です。月の位置は最大7°ずれる可能性があり、ハウスとアセンダントは表示されません。',
-		readingFocus: 'リーディングのテーマ',
+		// \u200b (zero width) marks where a narrow phone may wrap: Japanese has no spaces, and a word must stay whole.
+		readingFocus: 'リーディングの\u200bテーマ',
 		imageError: '画像を作成できませんでした。テキストファイルをお試しください。'
 	},
 	buttons: {
@@ -233,8 +234,8 @@ const ja: Messages = {
 	reading: {
 		get: 'リーディングを受け取る',
 		open: 'リーディングを開く',
-		getPair: '相性リーディングを受け取る',
-		openPair: '相性リーディングを開く',
+		getPair: '相性リーディングを\u200b受け取る',
+		openPair: '相性リーディングを\u200b開く',
 		sub: (topic: string) => `あなただけのために、ここで書き下ろします：${topic}`,
 		privacy:
 			'ホロスコープ（惑星の位置のみ。お名前は含みません）は、リーディング作成のために Anthropic の Claude に送信されます。学習には使われず、ホロスコープもリーディングも当サイトでは保存しません。',
@@ -463,8 +464,8 @@ const ja: Messages = {
 		cancel: 'キャンセル',
 		saveButton: '保存',
 		savedAs: (name: string) => `「${name}」として保存しました`,
-		getReading: (name: string) => `${name}さんのリーディングを受け取る`,
-		openReading: (name: string) => `${name}さんのリーディングを開く`,
+		getReading: (name: string) => `${name}\u200bさんの\u200bリーディングを\u200b受け取る`,
+		openReading: (name: string) => `${name}\u200bさんの\u200bリーディングを\u200b開く`,
 		/** The reading view's title for a saved person's chart. */
 		readingTitle: (name: string, topic: string) => `${name}さんのリーディング · ${topic}`,
 		/** At the end of a saved person's reading, over the other topics (on your own chart: reading.more). */

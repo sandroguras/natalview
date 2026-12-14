@@ -32,7 +32,7 @@
 				{s.text}
 			</em>{:else}{s.text}{/if}{/each}{/snippet}
 
-<section class="learn" aria-labelledby="{id}-title">
+<section class="learn" data-place="learn" aria-labelledby="{id}-title">
 	<div class="intro">
 		<h2 id="{id}-title">{@render marked(intro.title)}</h2>
 		{#each intro.body as p, i (i)}<p>{@render marked(p)}</p>{/each}
@@ -67,6 +67,22 @@
 		gap: 2.5rem clamp(1.75rem, 3vw, 3.5rem);
 		align-items: start;
 		border-top: 1px solid var(--line);
+	}
+	/* A chart page reloaded, or come back to, starts as tall as it was left (src/lib/ui/readingPlace.ts): this section
+	   stays where it was, with the room for the chart above it, and the browser must not follow it as the chart
+	   comes in. */
+	:global(html[data-page-room]) {
+		overflow-anchor: none;
+	}
+	:global(html[data-page-room] body) {
+		min-height: max(100svh, var(--page-room, 0px));
+	}
+	:global(html[data-page-room] .hero) {
+		flex: none;
+		margin-bottom: auto;
+	}
+	:global(html[data-page-room] footer) {
+		margin-top: 0;
 	}
 	.intro {
 		max-width: 52rem;

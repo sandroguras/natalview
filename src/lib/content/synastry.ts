@@ -13,11 +13,18 @@ export type SynastryTexts = Record<string, string[]>;
 
 const files = import.meta.glob<{ default: SynastryTexts }>('./synastry/*.json');
 
+const loaded = new Map<Locale, SynastryTexts>();
+
 /** The lines for a language; English when that language has no file yet. */
 export async function loadSynastry(locale: Locale): Promise<SynastryTexts> {
 	const load = files[`./synastry/${locale}.json`] ?? files['./synastry/en.json'];
-	return (await load()).default;
+	const texts = (await load()).default;
+	loaded.set(locale, texts);
+	return texts;
 }
+
+/** The lines if they are here already, so a panel can be drawn with them at once; null until then. */
+export const loadedSynastry = (locale: Locale): SynastryTexts | null => loaded.get(locale) ?? null;
 
 /** The key for two bodies, whichever chart each is in. */
 export function synastryKey(a: CrossAspect['a'], b: CrossAspect['b']): string {

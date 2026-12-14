@@ -450,8 +450,9 @@ const zh: Messages = {
 		cancel: '取消',
 		saveButton: '保存',
 		savedAs: (name: string) => `已保存为“${name}”`,
-		getReading: (name: string) => `获取${name}的解读`,
-		openReading: (name: string) => `打开${name}的解读`,
+		// \u200b (zero width) marks where the button may wrap, so a long name doesn't split the words around it (see ja.ts).
+		getReading: (name: string) => `获取\u200b${name}\u200b的\u200b解读`,
+		openReading: (name: string) => `打开\u200b${name}\u200b的\u200b解读`,
 		/** The reading view's title for a saved person's chart. */
 		readingTitle: (name: string, topic: string) => `${name}的解读 · ${topic}`,
 		/** At the end of a saved person's reading, over the other topics (on your own chart: reading.more). */

@@ -6,7 +6,7 @@
 	import type { Chart } from '$lib/astro/types';
 	import type { CrossAspect } from '$lib/astro/synastry';
 	import { closestContacts, contactText, pairCounts, type PairLabels, type PairTopic } from '$lib/content/pair';
-	import { contactMeaning, loadSynastry, type SynastryTexts } from '$lib/content/synastry';
+	import { contactMeaning, loadedSynastry, loadSynastry, type SynastryTexts } from '$lib/content/synastry';
 	import type { ExportMeta } from '$lib/export/aiText';
 	import type { ShareState } from '$lib/share/link';
 	import BotLink from './BotLink.svelte';
@@ -58,10 +58,10 @@
 
 	const msg = $derived(i18n.m);
 	/** The lines under the closest contacts, in the page's language; until they load, the contacts stand alone. */
-	let lines = $state<SynastryTexts | null>(null);
+	let lines = $state<SynastryTexts | null>(loadedSynastry(i18n.locale));
 	$effect(() => {
 		let live = true;
-		// Already asked for when the second person's form opened (the page), so usually here at once. If it fails
+		// Already asked for when the second person's form opened (the page), so usually there from the start. If it fails
 		// (an old tab after a deploy), the contacts stand alone.
 		loadSynastry(i18n.locale)
 			.then((t) => {
@@ -279,6 +279,9 @@
 	.shared p:last-child {
 		margin-bottom: 0;
 	}
+	.shared p > :global(.chip) {
+		min-width: 0;
+	}
 
 	/* Two people side by side, smaller than the single Big Three so "Sagittarius" fits twice on a 375px phone.
 	   The label column is as wide as the longest label in this language, shared through subgrid. */
@@ -322,6 +325,20 @@
 	.unknown {
 		font: italic 400 0.8125rem var(--sans);
 		color: var(--faint);
+	}
+	@container (max-width: 22rem) {
+		.big3 {
+			column-gap: 0.5rem;
+		}
+	}
+	/* The narrowest phones: Sun, Moon and Rising go above their two signs, so "Wassermann" or "Capricornio" fits twice. */
+	@container (max-width: 17.5rem) {
+		.big3 {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+		.row > :first-child {
+			grid-column: 1 / -1;
+		}
 	}
 	.blurb {
 		color: var(--dim);
