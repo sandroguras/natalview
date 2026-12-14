@@ -362,7 +362,7 @@
 
 	<!-- What is still missing is a tooltip over the button, not a line under it: on hover, on keyboard focus and for a
 	     moment after a tap (phones have no hover). So the button stays focusable while inactive (aria-disabled). -->
-	<div class="cast-wrap" onpointerleave={() => (tipDismissed = false)}>
+	<div class="cast-wrap">
 		<button
 			class="cast"
 			type="submit"
@@ -375,6 +375,7 @@
 				tipShown = false;
 			}}
 			onblur={() => (tipDismissed = false)}
+			onpointerleave={() => (tipDismissed = false)}
 		>
 			{submitLabel ?? (second ? msg.pair.show : msg.form.cast)}
 			<svg
