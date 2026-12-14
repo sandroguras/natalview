@@ -80,6 +80,7 @@
 		type Pill
 	} from '$lib/form/homeTabs';
 	import { castForm } from '$lib/form/castForm';
+	import { offsetFromLink } from '$lib/form/repeatedHour';
 	import { findCrossAspects, type CrossAspect } from '$lib/astro/synastry';
 	import { pairLabels, PAIR_TOPICS, type PairTopic } from '$lib/content/pair';
 	import { loadSynastry } from '$lib/content/synastry';
@@ -397,8 +398,8 @@
 				date: short.date,
 				time: short.time,
 				settings: short.settings,
-				offsetOverrideMinutes: short.offsetMinutes,
-				place
+				place,
+				...offsetFromLink(short, place)
 			};
 			// Back from the Vedic page with a chart this page has already built: shown finished, not built again.
 			if (own) await cast({ still: wasBuiltHere('home', form) || pairNext, crossed: true });
@@ -463,8 +464,8 @@
 		date: l.date,
 		time: l.time,
 		settings: l.settings,
-		offsetOverrideMinutes: l.offsetMinutes,
-		place
+		place,
+		...offsetFromLink(l, place)
 	});
 
 	/**
@@ -949,154 +950,70 @@
 
 <SiteHeader page={addressPage} />
 
-<section class="hero" class:home={!showResult}>
-	<div
-		class="stage"
-		class:sky-on={!!wheelSky}
-		bind:this={stage}
-		style:align-self={pins && 'start'}
-		style:margin-top={pins && `${pins.stage}px`}
-	>
-		{#if paired}<PairSwitch labels={paired.labels} signA={sunOf(paired.a)} signB={sunOf(paired.b)} bind:show />{/if}
-		<div class="wheel-box">
-			<!-- Switching between the two people cross-fades the wheels instead of swapping them in one frame.
-			     A single chart keeps one layer (key 'a'), so casting is unchanged. -->
-			{#key paired ? show : 'a'}
-				<div class="wheel-layer" in:fade={swap} out:fade={swap}>
-					<Wheel {design} chart={shown} t={wheelT} onskip={finish} sky={wheelSky} {frame} />
-				</div>
-			{/key}
-			<WheelSparks quiet={!!chart && t !== Infinity} view={frame.view} />
-		</div>
-		{#if shown}<CastStrip chart={shown} t={wheelT} />{/if}
-		{#if skyHere && sky}<SkyBar {sky} onturnon={playSkyBuild} onturnoff={closeSky} />{/if}
-	</div>
-	<div
-		class="panel chart-panel"
-		bind:this={panelEl}
-		style:align-self={pins && 'start'}
-		style:margin-top={pins && `${pins.panel}px`}
-	>
-		{#if engineError}<p class="err">{engineError}</p>{/if}
-		{#if linkNote}<p class="link-note">{linkNote}</p>{/if}
-		{#if showResult && chart && meta && share}
-			<!-- The switch stays over a chart: the same birth as a Vedic chart, or a second person for Match. -->
-			<HomeTabs
-				tab={view === 'single' ? 'single' : 'pair'}
-				onpick={pickResultTab}
-				hrefs={{ vedic: vedicHref, map: mapHref }}
-				onleave={leaveResult}
-			/>
-			{#if view === 'second'}
-				<BirthForm
-					bind:value={formB}
-					oncast={() => castB()}
-					second={{ first: form, settings: chart.input.settings, oncancel: cancelSecond }}
-				>
-					{#snippet above()}
-						<!-- Saved people, one tap to the pair (the person on screen left out). -->
-						{#if secondChoices.length}
-							<PeopleChips
-								people={secondChoices}
-								onpick={pickSecond}
-								onedit={() => people.openSheet(true)}
-							/>
-							<p class="or">{msg.people.orSomeoneNew}</p>
-						{/if}
-					{/snippet}
-				</BirthForm>
-			{:else if paired && pair}
-				<PairPanel
-					chartA={paired.a}
-					chartB={paired.b}
-					metaA={meta}
-					metaB={pair.meta}
-					shareA={share}
-					shareB={pair.share}
-					cross={pair.cross}
+<main class="page">
+	<section class="hero" class:home={!showResult}>
+		<div
+			class="stage"
+			class:sky-on={!!wheelSky}
+			bind:this={stage}
+			style:align-self={pins && 'start'}
+			style:margin-top={pins && `${pins.stage}px`}
+		>
+			{#if paired}<PairSwitch
 					labels={paired.labels}
-					bind:topic={pairTopic}
-					shared={pair.shared}
-					still={pair.still}
-					onchange={() => startPair('top')}
-					onback={() => backToOne('back')}
-					onnew={startOwn}
-					onexpand={pinPanel}
+					signA={sunOf(paired.a)}
+					signB={sunOf(paired.b)}
+					bind:show
+				/>{/if}
+			<div class="wheel-box">
+				<!-- Switching between the two people cross-fades the wheels instead of swapping them in one frame.
+			     A single chart keeps one layer (key 'a'), so casting is unchanged. -->
+				{#key paired ? show : 'a'}
+					<div class="wheel-layer" in:fade={swap} out:fade={swap}>
+						<Wheel {design} chart={shown} t={wheelT} onskip={finish} sky={wheelSky} {frame} />
+					</div>
+				{/key}
+				<WheelSparks quiet={!!chart && t !== Infinity} view={frame.view} />
+			</div>
+			{#if shown}<CastStrip chart={shown} t={wheelT} />{/if}
+			{#if skyHere && sky}<SkyBar {sky} onturnon={playSkyBuild} onturnoff={closeSky} />{/if}
+		</div>
+		<div
+			class="panel chart-panel"
+			bind:this={panelEl}
+			style:align-self={pins && 'start'}
+			style:margin-top={pins && `${pins.panel}px`}
+		>
+			{#if engineError}<p class="err">{engineError}</p>{/if}
+			{#if linkNote}<p class="link-note">{linkNote}</p>{/if}
+			{#if showResult && chart && meta && share}
+				<!-- The switch stays over a chart: the same birth as a Vedic chart, or a second person for Match. -->
+				<HomeTabs
+					tab={view === 'single' ? 'single' : 'pair'}
+					onpick={pickResultTab}
+					hrefs={{ vedic: vedicHref, map: mapHref }}
+					onleave={leaveResult}
 				/>
-			{:else}
-				<ResultPanel
-					{chart}
-					{meta}
-					{share}
-					{mismatch}
-					{form}
-					bind:topic
-					still={quiet}
-					shared={instant}
-					onedit={edit}
-					onnew={startOwn}
-					onexpand={pinPanel}
-					onsettle={finish}
-					onpair={() => startPair('top')}
-				/>
-			{/if}
-		{:else}
-			<HomeTabs bind:tab={homeTab} onpick={pickTab} onleave={leaveHome} />
-			{#if homeTab === 'single'}
-				<!-- Chinese and Japanese put no space between words. -->
-				<h1>
-					{msg.hero.titleBefore}<br /><i>{msg.hero.titleAccent}</i>{i18n.locale === 'zh' ||
-					i18n.locale === 'ja'
-						? ''
-						: ' '}{msg.hero.titleAfter}
-				</h1>
-				<p class="lede">{msg.hero.lede}</p>
-			{:else}
-				<h1>{msg.hero.pairTitleBefore}<br /><i>{msg.hero.pairTitleAccent}</i></h1>
-				<p class="lede">{msg.hero.pairLede}</p>
-				{#if matchChoices.length}
-					<PeopleChips people={matchChoices} onpick={pickForPair} onedit={() => people.openSheet(true)} />
-					<p class="or">{msg.people.orSomeoneNew}</p>
-				{/if}
-			{/if}
-			<!-- One form for Natal chart and Compatibility's first person, so switching tabs keeps every field as typed. -->
-			{#if homeTab === 'single' || pairStep === 1}
-				<BirthForm
-					bind:value={form}
-					oncast={homeTab === 'single' ? cast : toStep2}
-					chip={homeTab === 'pair' ? { label: chips.a, tone: 'a', sign: signA } : undefined}
-					submitLabel={homeTab === 'pair' ? msg.pair.next : undefined}
-				/>
-			{:else}
-				<PersonLine chip={{ label: chips.a, tone: 'a', sign: signA }} {form} onedit={() => (pairStep = 1)} />
-				<BirthForm
-					bind:value={tabB}
-					oncast={castPairFromTab}
-					second={{ first: form, settings: form.settings }}
-					chip={{ label: chips.b, tone: 'b', sign: signB }}
-				/>
-			{/if}
-		{/if}
-	</div>
-</section>
-
-{#if chart}
-	<section class="data" bind:this={dataEl}>
-		{#if paired && pair && shown && meta && share}
-			<!-- Pair view: one segmented control over the tables — the aspects between the charts, or either person's
-			     chart data. A person tab is the wheel's switch, so both follow each other. -->
-			<PairTabs
-				a={paired.a}
-				b={paired.b}
-				labels={paired.labels}
-				cross={pair.cross}
-				signA={sunOf(paired.a)}
-				signB={sunOf(paired.b)}
-				bind:show
-			/>
-			<div class="next">
-				<div class="next-in">
-					<PairActions
+				{#if view === 'second'}
+					<BirthForm
+						bind:value={formB}
+						oncast={() => castB()}
+						second={{ first: form, settings: chart.input.settings, oncancel: cancelSecond }}
+					>
+						{#snippet above()}
+							<!-- Saved people, one tap to the pair (the person on screen left out). -->
+							{#if secondChoices.length}
+								<PeopleChips
+									people={secondChoices}
+									onpick={pickSecond}
+									onedit={() => people.openSheet(true)}
+								/>
+								<p class="or">{msg.people.orSomeoneNew}</p>
+							{/if}
+						{/snippet}
+					</BirthForm>
+				{:else if paired && pair}
+					<PairPanel
 						chartA={paired.a}
 						chartB={paired.b}
 						metaA={meta}
@@ -1106,57 +1023,152 @@
 						cross={pair.cross}
 						labels={paired.labels}
 						bind:topic={pairTopic}
-						place="bottom"
+						shared={pair.shared}
+						still={pair.still}
+						onchange={() => startPair('top')}
+						onback={() => backToOne('back')}
+						onnew={startOwn}
+						onexpand={pinPanel}
 					/>
-				</div>
-			</div>
-		{:else}
-			<div class="sec">
-				<h2>{msg.headings.chartData}</h2>
-				<span>
-					{tableT === Infinity
-						? msg.table.counts(chart.points.length, chart.aspects.length)
-						: msg.table.calculating}
-				</span>
-			</div>
-			<ChartTable {chart} t={tableT} buildMs={TABLE_BUILD_MS} />
-			{#if showResult && meta && share}
-				<!-- The same actions again, so someone who has read down to here can ask, download or share without
-				     scrolling back up. -->
+				{:else}
+					<ResultPanel
+						{chart}
+						{meta}
+						{share}
+						{mismatch}
+						{form}
+						bind:topic
+						still={quiet}
+						shared={instant}
+						onedit={edit}
+						onnew={startOwn}
+						onexpand={pinPanel}
+						onsettle={finish}
+						onpair={() => startPair('top')}
+					/>
+				{/if}
+			{:else}
+				<HomeTabs bind:tab={homeTab} onpick={pickTab} onleave={leaveHome} />
+				{#if homeTab === 'single'}
+					<!-- Chinese and Japanese put no space between words. -->
+					<h1>
+						{msg.hero.titleBefore}<br /><i>{msg.hero.titleAccent}</i>{i18n.locale === 'zh' ||
+						i18n.locale === 'ja'
+							? ''
+							: ' '}{msg.hero.titleAfter}
+					</h1>
+					<p class="lede">{msg.hero.lede}</p>
+				{:else}
+					<h1>{msg.hero.pairTitleBefore}<br /><i>{msg.hero.pairTitleAccent}</i></h1>
+					<p class="lede">{msg.hero.pairLede}</p>
+					{#if matchChoices.length}
+						<PeopleChips people={matchChoices} onpick={pickForPair} onedit={() => people.openSheet(true)} />
+						<p class="or">{msg.people.orSomeoneNew}</p>
+					{/if}
+				{/if}
+				<!-- One form for Natal chart and Compatibility's first person, so switching tabs keeps every field as typed. -->
+				{#if homeTab === 'single' || pairStep === 1}
+					<BirthForm
+						bind:value={form}
+						oncast={homeTab === 'single' ? cast : toStep2}
+						chip={homeTab === 'pair' ? { label: chips.a, tone: 'a', sign: signA } : undefined}
+						submitLabel={homeTab === 'pair' ? msg.pair.next : undefined}
+					/>
+				{:else}
+					<PersonLine
+						chip={{ label: chips.a, tone: 'a', sign: signA }}
+						{form}
+						onedit={() => (pairStep = 1)}
+					/>
+					<BirthForm
+						bind:value={tabB}
+						oncast={castPairFromTab}
+						second={{ first: form, settings: form.settings }}
+						chip={{ label: chips.b, tone: 'b', sign: signB }}
+					/>
+				{/if}
+			{/if}
+		</div>
+	</section>
+
+	{#if chart}
+		<section class="data" bind:this={dataEl}>
+			{#if paired && pair && shown && meta && share}
+				<!-- Pair view: one segmented control over the tables — the aspects between the charts, or either person's
+			     chart data. A person tab is the wheel's switch, so both follow each other. -->
+				<PairTabs
+					a={paired.a}
+					b={paired.b}
+					labels={paired.labels}
+					cross={pair.cross}
+					signA={sunOf(paired.a)}
+					signB={sunOf(paired.b)}
+					bind:show
+				/>
 				<div class="next">
 					<div class="next-in">
-						<ResultActions {chart} {meta} {share} bind:topic place="bottom" onsettle={finish} />
-						{#if view === 'single'}<AddPairButton onclick={() => startPair('bottom')} />{/if}
+						<PairActions
+							chartA={paired.a}
+							chartB={paired.b}
+							metaA={meta}
+							metaB={pair.meta}
+							shareA={share}
+							shareB={pair.share}
+							cross={pair.cross}
+							labels={paired.labels}
+							bind:topic={pairTopic}
+							place="bottom"
+						/>
 					</div>
 				</div>
+			{:else}
+				<div class="sec">
+					<h2>{msg.headings.chartData}</h2>
+					<span>
+						{tableT === Infinity
+							? msg.table.counts(chart.points.length, chart.aspects.length)
+							: msg.table.calculating}
+					</span>
+				</div>
+				<ChartTable {chart} t={tableT} buildMs={TABLE_BUILD_MS} />
+				{#if showResult && meta && share}
+					<!-- The same actions again, so someone who has read down to here can ask, download or share without
+				     scrolling back up. -->
+					<div class="next">
+						<div class="next-in">
+							<ResultActions {chart} {meta} {share} bind:topic place="bottom" onsettle={finish} />
+							{#if view === 'single'}<AddPairButton onclick={() => startPair('bottom')} />{/if}
+						</div>
+					</div>
+				{/if}
 			{/if}
-		{/if}
-	</section>
-{/if}
+		</section>
+	{/if}
 
-<ReadingView
-	topics={reading.mode === 'pair' ? PAIR_TOPICS : reading.mode === 'sky' ? SKY_TOPICS : READING_TOPICS}
-	topicName={(t) =>
-		reading.mode === 'pair'
-			? msg.pairTopics[t as PairTopic]
-			: t === 'overall'
-				? msg.sky.overall
-				: msg.topics[t as ReadingTopic]}
-	onpick={pickReading}
-/>
-<LearnSection
-	label={msg.faq.title}
-	intro={addressPage === 'compatibility' ? msg.faq.intro.pair : msg.faq.intro.natal}
-	items={addressPage === 'compatibility' ? msg.faq.pair : msg.faq.natal}
->
-	<!-- The same choices as the switch over the form: a chart on screen, or the form as typed, goes along. -->
-	<ToolLinks
-		page={addressPage}
-		hrefs={showResult ? { vedic: vedicHref, map: mapHref } : undefined}
-		onleave={showResult ? leaveResult : leaveHome}
-		onpick={pickFromBottom}
+	<ReadingView
+		topics={reading.mode === 'pair' ? PAIR_TOPICS : reading.mode === 'sky' ? SKY_TOPICS : READING_TOPICS}
+		topicName={(t) =>
+			reading.mode === 'pair'
+				? msg.pairTopics[t as PairTopic]
+				: t === 'overall'
+					? msg.sky.overall
+					: msg.topics[t as ReadingTopic]}
+		onpick={pickReading}
 	/>
-</LearnSection>
+	<LearnSection
+		label={msg.faq.title}
+		intro={addressPage === 'compatibility' ? msg.faq.intro.pair : msg.faq.intro.natal}
+		items={addressPage === 'compatibility' ? msg.faq.pair : msg.faq.natal}
+	>
+		<!-- The same choices as the switch over the form: a chart on screen, or the form as typed, goes along. -->
+		<ToolLinks
+			page={addressPage}
+			hrefs={showResult ? { vedic: vedicHref, map: mapHref } : undefined}
+			onleave={showResult ? leaveResult : leaveHome}
+			onpick={pickFromBottom}
+		/>
+	</LearnSection>
+</main>
 <Footer />
 <PeopleSheet onopen={openPerson} onnew={newChart} />
 

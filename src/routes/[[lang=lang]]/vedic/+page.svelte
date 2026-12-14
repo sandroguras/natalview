@@ -19,6 +19,7 @@
 		wasBuiltHere
 	} from '$lib/form/draft';
 	import HomeTabs from '$lib/form/HomeTabs.svelte';
+	import { offsetFromLink } from '$lib/form/repeatedHour';
 	import ToolLinks from '$lib/form/ToolLinks.svelte';
 	import type { BirthFormValue } from '$lib/form/types';
 	import { i18n } from '$lib/i18n/locale.svelte';
@@ -260,7 +261,7 @@
 			date: link.date,
 			time: link.time,
 			place,
-			offsetOverrideMinutes: link.offsetMinutes,
+			...offsetFromLink(link, place),
 			settings: { ...(carried ?? form.settings), node: link.settings.node }
 		};
 		// Back from the Western page with a chart this page has already built: shown finished, not built again.
@@ -518,111 +519,113 @@
 
 <svelte:window bind:innerHeight={innerH} />
 
-<section class="hero" class:result={!!result}>
-	<div class="stage">
-		<!-- The chart, its switch and its heading on one dark backdrop, so the moving sky never shows through. -->
-		<div class="chart-card">
-			{#if result}
-				<div class="style">
-					<StyleSwitch bind:style={() => shownStyle, pickStyle} locked={southOnly} />
-					{#if southOnly}<p class="note">{msg.vedic.unknown.southOnly}</p>{/if}
-				</div>
-				{#if result.chart.timeKnown}<h2 class="d1">{msg.vedic.d1}</h2>{/if}
-			{/if}
-			<!-- A style switch cross-fades the two drawings in one cell, so the page does not jump. -->
-			<div class="square">
-				{#key shownStyle}
-					<div class="layer" in:fade={styleFade} out:fade={styleFade}>
-						<SquareChart chart={result?.chart ?? null} style={shownStyle} {t} onskip={finish} idle />
+<main class="page">
+	<section class="hero" class:result={!!result}>
+		<div class="stage">
+			<!-- The chart, its switch and its heading on one dark backdrop, so the moving sky never shows through. -->
+			<div class="chart-card">
+				{#if result}
+					<div class="style">
+						<StyleSwitch bind:style={() => shownStyle, pickStyle} locked={southOnly} />
+						{#if southOnly}<p class="note">{msg.vedic.unknown.southOnly}</p>{/if}
 					</div>
-				{/key}
+					{#if result.chart.timeKnown}<h2 class="d1">{msg.vedic.d1}</h2>{/if}
+				{/if}
+				<!-- A style switch cross-fades the two drawings in one cell, so the page does not jump. -->
+				<div class="square">
+					{#key shownStyle}
+						<div class="layer" in:fade={styleFade} out:fade={styleFade}>
+							<SquareChart chart={result?.chart ?? null} style={shownStyle} {t} onskip={finish} idle />
+						</div>
+					{/key}
+				</div>
 			</div>
+			{#if result?.chart.timeKnown && !phone}{@render navamsa(result.chart)}{/if}
 		</div>
-		{#if result?.chart.timeKnown && !phone}{@render navamsa(result.chart)}{/if}
-	</div>
-	<!-- On two columns the panel follows the visitor down past the birth chart to the navamsa (sticky); a panel
+		<!-- On two columns the panel follows the visitor down past the birth chart to the navamsa (sticky); a panel
 	     taller than the window scrolls until its bottom shows, then stays (the negative top). -->
-	<div
-		class="panel chart-panel"
-		bind:offsetHeight={panelH}
-		style:top={result ? `${Math.min(STICKY_GAP, innerH - panelH - STICKY_GAP)}px` : null}
-	>
-		{#if engineError}<p class="err">{engineError}</p>{/if}
-		{#if result}
-			<!-- The switch stays over the chart: Natal is the same birth as a Western chart, Match that chart with a
+		<div
+			class="panel chart-panel"
+			bind:offsetHeight={panelH}
+			style:top={result ? `${Math.min(STICKY_GAP, innerH - panelH - STICKY_GAP)}px` : null}
+		>
+			{#if engineError}<p class="err">{engineError}</p>{/if}
+			{#if result}
+				<!-- The switch stays over the chart: Natal is the same birth as a Western chart, Match that chart with a
 			     second person's form after it. -->
-			<HomeTabs
-				page="vedic"
-				hrefs={{ single: westernHref, pair: westernHref, map: mapHref }}
-				onleave={leaveResult}
-			/>
-			<VedicPanel
-				chart={result.chart}
-				texts={vedicTexts}
-				meta={result.meta}
-				share={result.share}
-				style={shownStyle}
-				{shared}
-				{nowJd}
-				still={quiet}
-				bind:topic
-				onedit={edit}
-				onnew={startOwn}
-				onsettle={finish}
-			/>
-		{:else}
-			<HomeTabs page="vedic" onleave={leave} />
-			<h1>{msg.vedic.titleBefore}<br /><i>{msg.vedic.titleAccent}</i></h1>
-			<p class="lede">{msg.vedic.lede}</p>
-			<BirthForm bind:value={form} oncast={cast} settingsMode="node" />
-		{/if}
-	</div>
-</section>
-
-{#if result}
-	<section class="data" bind:this={dataEl}>
-		<div class="sec">
-			<h2>{msg.headings.chartData}</h2>
-			{#if tableT !== Infinity}<span>{msg.table.calculating}</span>{/if}
-		</div>
-		<!-- The table, and the periods beside it on wide screens (under it otherwise), as the home page's elements grid. -->
-		<div class="body">
-			<VedicTable chart={result.chart} texts={vedicTexts} t={tableT} buildMs={TABLE_BUILD_MS} />
-			<PeriodTimeline
-				chart={result.chart}
-				birthYear={Number(result.meta.date.slice(0, 4))}
-				birthMonth={Number(result.meta.date.slice(5, 7))}
-				{nowJd}
-				t={tableT}
-			/>
-		</div>
-		{#if result.chart.timeKnown && phone}{@render navamsa(result.chart)}{/if}
-		<!-- The same actions again, so someone who has read down to here can ask, download or share without
-		     scrolling back up. -->
-		<div class="next">
-			<div class="next-in">
-				<VedicActions
+				<HomeTabs
+					page="vedic"
+					hrefs={{ single: westernHref, pair: westernHref, map: mapHref }}
+					onleave={leaveResult}
+				/>
+				<VedicPanel
 					chart={result.chart}
+					texts={vedicTexts}
 					meta={result.meta}
 					share={result.share}
 					style={shownStyle}
+					{shared}
+					{nowJd}
+					still={quiet}
 					bind:topic
-					place="bottom"
+					onedit={edit}
+					onnew={startOwn}
 					onsettle={finish}
 				/>
-			</div>
+			{:else}
+				<HomeTabs page="vedic" onleave={leave} />
+				<h1>{msg.vedic.titleBefore}<br /><i>{msg.vedic.titleAccent}</i></h1>
+				<p class="lede">{msg.vedic.lede}</p>
+				<BirthForm bind:value={form} oncast={cast} settingsMode="node" />
+			{/if}
 		</div>
 	</section>
-{/if}
 
-<ReadingView topics={READING_TOPICS} topicName={(t) => msg.topics[t as ReadingTopic]} onpick={pickReading} />
-<LearnSection label={msg.faq.title} intro={msg.faq.intro.vedic} items={msg.faq.vedic}>
-	<ToolLinks
-		page="vedic"
-		hrefs={result ? { single: westernHref, pair: westernHref, map: mapHref } : undefined}
-		onleave={result ? leaveResult : leave}
-	/>
-</LearnSection>
+	{#if result}
+		<section class="data" bind:this={dataEl}>
+			<div class="sec">
+				<h2>{msg.headings.chartData}</h2>
+				{#if tableT !== Infinity}<span>{msg.table.calculating}</span>{/if}
+			</div>
+			<!-- The table, and the periods beside it on wide screens (under it otherwise), as the home page's elements grid. -->
+			<div class="body">
+				<VedicTable chart={result.chart} texts={vedicTexts} t={tableT} buildMs={TABLE_BUILD_MS} />
+				<PeriodTimeline
+					chart={result.chart}
+					birthYear={Number(result.meta.date.slice(0, 4))}
+					birthMonth={Number(result.meta.date.slice(5, 7))}
+					{nowJd}
+					t={tableT}
+				/>
+			</div>
+			{#if result.chart.timeKnown && phone}{@render navamsa(result.chart)}{/if}
+			<!-- The same actions again, so someone who has read down to here can ask, download or share without
+		     scrolling back up. -->
+			<div class="next">
+				<div class="next-in">
+					<VedicActions
+						chart={result.chart}
+						meta={result.meta}
+						share={result.share}
+						style={shownStyle}
+						bind:topic
+						place="bottom"
+						onsettle={finish}
+					/>
+				</div>
+			</div>
+		</section>
+	{/if}
+
+	<ReadingView topics={READING_TOPICS} topicName={(t) => msg.topics[t as ReadingTopic]} onpick={pickReading} />
+	<LearnSection label={msg.faq.title} intro={msg.faq.intro.vedic} items={msg.faq.vedic}>
+		<ToolLinks
+			page="vedic"
+			hrefs={result ? { single: westernHref, pair: westernHref, map: mapHref } : undefined}
+			onleave={result ? leaveResult : leave}
+		/>
+	</LearnSection>
+</main>
 <PeopleSheet onopen={openPerson} onnew={newChart} {signsOf} />
 
 <Footer />

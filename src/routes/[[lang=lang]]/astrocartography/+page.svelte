@@ -8,6 +8,7 @@
 	import { pairLabels } from '$lib/content/pair';
 	import BirthForm from '$lib/form/BirthForm.svelte';
 	import { castForm } from '$lib/form/castForm';
+	import { offsetFromLink } from '$lib/form/repeatedHour';
 	import { markOwnLink, markPairNextLink, saveDraft, takeDraft, takeOwnLink } from '$lib/form/draft';
 	import HomeTabs from '$lib/form/HomeTabs.svelte';
 	import ToolLinks from '$lib/form/ToolLinks.svelte';
@@ -171,8 +172,12 @@
 		const onResize = () => (phone = isPhoneLayout());
 		window.addEventListener('resize', onResize);
 		people.load();
-		initEphemeris().catch(() => (error = msg.errors.engine));
-		void startMap();
+		// The map first: on a slow connection the ephemeris (2 MB) held it back. Only a cast needs the ephemeris, and it
+		// starts it itself if the map is still loading (a linked chart does so at once).
+		void startMap()
+			.then(() => engine?.drawn)
+			.then(() => initEphemeris())
+			.catch(() => (error = msg.errors.engine));
 		if (readMapHash(location.hash)) void openShared();
 		else {
 			clearChartLink();
@@ -225,7 +230,7 @@
 					date: link.date,
 					time: link.time,
 					place,
-					offsetOverrideMinutes: link.offsetMinutes,
+					...offsetFromLink(link, place),
 					settings: { ...DEFAULT_SETTINGS }
 				}
 			: null;
@@ -833,191 +838,204 @@
 
 <SiteHeader page="astrocartography" />
 
-<section class="hero" class:result={!!result}>
-	<div class="stage">
-		{#if result}
-			<div class="themes" role="group" aria-label={am.themesLabel}>
-				{#each THEME_KEYS as t (t)}
-					<button type="button" class:on={t === theme} aria-pressed={t === theme} onclick={() => setTheme(t)}>
-						{am.themes[t]}
-					</button>
-				{/each}
-			</div>
-		{/if}
-		<div class="mapbox" bind:this={mapBox} role="region" aria-label={am.map.label}>
+<main class="page">
+	<section class="hero" class:result={!!result}>
+		<div class="stage">
 			{#if result}
-				<button type="button" class="proj" onclick={toggleProjection}>
-					{projection === 'mercator' ? am.map.globe : am.map.flat}
-				</button>
-				{#if labels}
-					<!-- Whose lines: the first person's single, the second's double. -->
-					<p class="legend">
-						<span class="a"><i></i>¹ {labels.a}</span><span class="b"><i></i>² {labels.b}</span>
-					</p>
+				<div class="themes" role="group" aria-label={am.themesLabel}>
+					{#each THEME_KEYS as t (t)}
+						<button
+							type="button"
+							class:on={t === theme}
+							aria-pressed={t === theme}
+							onclick={() => setTheme(t)}
+						>
+							{am.themes[t]}
+						</button>
+					{/each}
+				</div>
+			{/if}
+			<div class="mapbox" bind:this={mapBox} role="region" aria-label={am.map.label}>
+				{#if result}
+					<button type="button" class="proj" onclick={toggleProjection}>
+						{projection === 'mercator' ? am.map.globe : am.map.flat}
+					</button>
+					{#if labels}
+						<!-- Whose lines: the first person's single, the second's double. -->
+						<p class="legend">
+							<span class="a"><i></i>¹ {labels.a}</span><span class="b"><i></i>² {labels.b}</span>
+						</p>
+					{/if}
+				{/if}
+			</div>
+		</div>
+		<div class="panel chart-panel">
+			{#if result}
+				<!-- The switch stays over the map: the same birth on the other pages. -->
+				<HomeTabs
+					page="astrocartography"
+					hrefs={{ single: homeHref, pair: pairHref, vedic: vedicHref }}
+					onleave={leaveResult}
+				/>
+			{/if}
+			{#if error}<p class="err">{error}</p>{/if}
+			{#if result && addingSecond}
+				<BirthForm
+					bind:value={formB}
+					oncast={() => castB()}
+					settingsMode="none"
+					submitLabel={am.pair.show}
+					second={{ first: form, settings: form.settings, oncancel: () => (addingSecond = false) }}
+				>
+					{#snippet above()}
+						{#if secondChoices.length}
+							<PeopleChips
+								people={secondChoices}
+								onpick={pickSecond}
+								onedit={() => people.openSheet(true)}
+							/>
+							<p class="or">{msg.people.orSomeoneNew}</p>
+						{/if}
+					{/snippet}
+				</BirthForm>
+			{:else if result}
+				{#if picked?.kind === 'place'}
+					<!-- A place looked up gets its reasons at the top of the panel (on a phone right under the map). -->
+					<div class="whyslot">{@render why(picked)}</div>
+				{/if}
+				<h3>{result.second ? am.pair.title : am.places.title}</h3>
+				<p class="sub">{result.second ? am.pair.sub : am.places.sub}</p>
+				<div class="listwrap">
+					{#key build}
+						<ul class="list" class:go={!reduced}>
+							{#each rows as row (row.country.code)}
+								{@const isOpen = open.has(row.country.code)}
+								<li>
+									<button
+										type="button"
+										class="crow tr"
+										style:--d="{row.at}ms"
+										aria-expanded={isOpen}
+										aria-controls="cities-{row.country.code}"
+										onclick={() => toggleCountry(row.country.code)}
+									>
+										<span class="flag" style:--i="0" aria-hidden="true">
+											{flag(row.country.code)}
+										</span>
+										<span class="cn" style:--i="1">{country(row.country.code)}</span>
+										<span class="caret" style:--i="2" aria-hidden="true"><i></i></span>
+									</button>
+									<div class="cities" id="cities-{row.country.code}">
+										{#each isOpen ? row.cities : [] as { city, at } (city.id)}
+											{@const near = whyLines(city)}
+											<button
+												type="button"
+												class="trow tr"
+												class:on={picked?.kind === 'city' && picked.city.id === city.id}
+												style:--d="{at}ms"
+												onclick={() => pickCity(row.country.code, city.id)}
+											>
+												<span style:--i="0"></span>
+												<span class="nm" style:--i="1">{cityName(city)}</span>
+												<span class="gl" style:--i="2">
+													{#each labels ? [0, 1] : [0] as person (person)}
+														{@const mine = near.filter((w) => (w.who ?? 0) === person)}
+														{#if labels && mine.length}<sup class="who">
+																{person ? '²' : '¹'}
+															</sup>{/if}
+														{#each mine as w (idOf(w))}
+															{@const l = keyLine(w.key)}
+															<i class="p-{l.planet}" title={lineName(l)}>
+																{BODY_GLYPHS[l.planet].glyph}
+															</i>
+														{/each}
+													{/each}
+												</span>
+												<span class="km" style:--i="3">
+													{near.length
+														? near[0].km < 15
+															? am.places.onLine
+															: am.places.km(km(near[0].km))
+														: ''}
+												</span>
+											</button>
+										{/each}
+									</div>
+									{#if picked?.kind === 'city' && picked.code === row.country.code}
+										<!-- The reasons open right under the picked city's country. -->
+										{@render why(picked)}
+									{/if}
+								</li>
+							{/each}
+						</ul>
+					{/key}
+				</div>
+				<div class="check">
+					{#key checkField}
+						<PlaceSearch
+							bind:place={checked}
+							idSuffix="-city"
+							label={am.city.label}
+							placeholder={am.city.placeholder}
+						/>
+					{/key}
+				</div>
+				<div class="actions">
+					<ActionMenus
+						ids="map"
+						place="top"
+						imageSub={am.download.imageSub}
+						textSub={am.download.textSub}
+						textLabel={am.download.text}
+						onimage={downloadImage}
+						ontext={downloadPlaces}
+						share={{
+							buildPictures,
+							link: () => mapUrl(location.origin, fragment()),
+							nativeTitle: am.share.nativeTitle,
+							privacy: msg.share.privacy,
+							mode: 'map'
+						}}
+					>
+						{#snippet save()}
+							{#if result && !result.second}<SavePerson chart={result.chart} {form} />{/if}
+						{/snippet}
+					</ActionMenus>
+					{#if result.second}
+						<button type="button" class="ghost one" onclick={backToOne}>{am.pair.back}</button>
+					{:else}
+						<AddPairButton onclick={startSecond} />
+					{/if}
+					<BotLink place="map" />
+				</div>
+				<p class="reflect">{am.reflect}</p>
+				<button type="button" class="edit" onclick={edit}>{msg.buttons.editDetails}</button>
+			{:else}
+				<HomeTabs page="astrocartography" onleave={leave} />
+				<h1>{am.titleBefore}<br /><i>{am.titleAccent}</i></h1>
+				<p class="lede">{am.lede}</p>
+				<BirthForm bind:value={form} oncast={() => cast()} settingsMode="none" submitLabel={am.showMap} />
+				{#if needTime}
+					<!-- Under the button that was just pressed, where the eye is. -->
+					<div class="need" role="status" bind:this={needEl}>
+						<p>{am.needTime}</p>
+						<a href={pagePath(i18n.locale, 'home')} onclick={leave} data-sveltekit-reload>{am.seeChart}</a>
+					</div>
+				{:else}
+					<p class="note">{am.timeNote}</p>
 				{/if}
 			{/if}
 		</div>
-	</div>
-	<div class="panel chart-panel">
-		{#if result}
-			<!-- The switch stays over the map: the same birth on the other pages. -->
-			<HomeTabs
-				page="astrocartography"
-				hrefs={{ single: homeHref, pair: pairHref, vedic: vedicHref }}
-				onleave={leaveResult}
-			/>
-		{/if}
-		{#if error}<p class="err">{error}</p>{/if}
-		{#if result && addingSecond}
-			<BirthForm
-				bind:value={formB}
-				oncast={() => castB()}
-				settingsMode="none"
-				submitLabel={am.pair.show}
-				second={{ first: form, settings: form.settings, oncancel: () => (addingSecond = false) }}
-			>
-				{#snippet above()}
-					{#if secondChoices.length}
-						<PeopleChips people={secondChoices} onpick={pickSecond} onedit={() => people.openSheet(true)} />
-						<p class="or">{msg.people.orSomeoneNew}</p>
-					{/if}
-				{/snippet}
-			</BirthForm>
-		{:else if result}
-			{#if picked?.kind === 'place'}
-				<!-- A place looked up gets its reasons at the top of the panel (on a phone right under the map). -->
-				<div class="whyslot">{@render why(picked)}</div>
-			{/if}
-			<h3>{result.second ? am.pair.title : am.places.title}</h3>
-			<p class="sub">{result.second ? am.pair.sub : am.places.sub}</p>
-			<div class="listwrap">
-				{#key build}
-					<ul class="list" class:go={!reduced}>
-						{#each rows as row (row.country.code)}
-							{@const isOpen = open.has(row.country.code)}
-							<li>
-								<button
-									type="button"
-									class="crow tr"
-									style:--d="{row.at}ms"
-									aria-expanded={isOpen}
-									aria-controls="cities-{row.country.code}"
-									onclick={() => toggleCountry(row.country.code)}
-								>
-									<span class="flag" style:--i="0" aria-hidden="true">{flag(row.country.code)}</span>
-									<span class="cn" style:--i="1">{country(row.country.code)}</span>
-									<span class="caret" style:--i="2" aria-hidden="true"><i></i></span>
-								</button>
-								<div class="cities" id="cities-{row.country.code}">
-									{#each isOpen ? row.cities : [] as { city, at } (city.id)}
-										{@const near = whyLines(city)}
-										<button
-											type="button"
-											class="trow tr"
-											class:on={picked?.kind === 'city' && picked.city.id === city.id}
-											style:--d="{at}ms"
-											onclick={() => pickCity(row.country.code, city.id)}
-										>
-											<span style:--i="0"></span>
-											<span class="nm" style:--i="1">{cityName(city)}</span>
-											<span class="gl" style:--i="2">
-												{#each labels ? [0, 1] : [0] as person (person)}
-													{@const mine = near.filter((w) => (w.who ?? 0) === person)}
-													{#if labels && mine.length}<sup class="who">
-															{person ? '²' : '¹'}
-														</sup>{/if}
-													{#each mine as w (idOf(w))}
-														{@const l = keyLine(w.key)}
-														<i class="p-{l.planet}" title={lineName(l)}>
-															{BODY_GLYPHS[l.planet].glyph}
-														</i>
-													{/each}
-												{/each}
-											</span>
-											<span class="km" style:--i="3">
-												{near.length
-													? near[0].km < 15
-														? am.places.onLine
-														: am.places.km(km(near[0].km))
-													: ''}
-											</span>
-										</button>
-									{/each}
-								</div>
-								{#if picked?.kind === 'city' && picked.code === row.country.code}
-									<!-- The reasons open right under the picked city's country. -->
-									{@render why(picked)}
-								{/if}
-							</li>
-						{/each}
-					</ul>
-				{/key}
-			</div>
-			<div class="check">
-				{#key checkField}
-					<PlaceSearch
-						bind:place={checked}
-						idSuffix="-city"
-						label={am.city.label}
-						placeholder={am.city.placeholder}
-					/>
-				{/key}
-			</div>
-			<div class="actions">
-				<ActionMenus
-					ids="map"
-					place="top"
-					imageSub={am.download.imageSub}
-					textSub={am.download.textSub}
-					textLabel={am.download.text}
-					onimage={downloadImage}
-					ontext={downloadPlaces}
-					share={{
-						buildPictures,
-						link: () => mapUrl(location.origin, fragment()),
-						nativeTitle: am.share.nativeTitle,
-						privacy: msg.share.privacy,
-						mode: 'map'
-					}}
-				>
-					{#snippet save()}
-						{#if result && !result.second}<SavePerson chart={result.chart} {form} />{/if}
-					{/snippet}
-				</ActionMenus>
-				{#if result.second}
-					<button type="button" class="ghost one" onclick={backToOne}>{am.pair.back}</button>
-				{:else}
-					<AddPairButton onclick={startSecond} />
-				{/if}
-				<BotLink place="map" />
-			</div>
-			<p class="reflect">{am.reflect}</p>
-			<button type="button" class="edit" onclick={edit}>{msg.buttons.editDetails}</button>
-		{:else}
-			<HomeTabs page="astrocartography" onleave={leave} />
-			<h1>{am.titleBefore}<br /><i>{am.titleAccent}</i></h1>
-			<p class="lede">{am.lede}</p>
-			<BirthForm bind:value={form} oncast={() => cast()} settingsMode="none" submitLabel={am.showMap} />
-			{#if needTime}
-				<!-- Under the button that was just pressed, where the eye is. -->
-				<div class="need" role="status" bind:this={needEl}>
-					<p>{am.needTime}</p>
-					<a href={pagePath(i18n.locale, 'home')} onclick={leave} data-sveltekit-reload>{am.seeChart}</a>
-				</div>
-			{:else}
-				<p class="note">{am.timeNote}</p>
-			{/if}
-		{/if}
-	</div>
-</section>
+	</section>
 
-<LearnSection label={msg.faq.title} intro={msg.faq.intro.astro} items={msg.faq.astro}>
-	<ToolLinks
-		page="astrocartography"
-		hrefs={result ? { single: homeHref, pair: pairHref, vedic: vedicHref } : undefined}
-		onleave={result ? leaveResult : leave}
-	/>
-</LearnSection>
+	<LearnSection label={msg.faq.title} intro={msg.faq.intro.astro} items={msg.faq.astro}>
+		<ToolLinks
+			page="astrocartography"
+			hrefs={result ? { single: homeHref, pair: pairHref, vedic: vedicHref } : undefined}
+			onleave={result ? leaveResult : leave}
+		/>
+	</LearnSection>
+</main>
 <PeopleSheet onopen={openPerson} onnew={edit} />
 <ReadingView topics={THEME_KEYS} topicName={(t) => am.themes[t as ThemeKey]} onpick={pickReading} />
 <Footer />
