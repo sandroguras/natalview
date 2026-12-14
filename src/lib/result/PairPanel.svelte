@@ -6,7 +6,7 @@
 	import type { Chart } from '$lib/astro/types';
 	import type { CrossAspect } from '$lib/astro/synastry';
 	import { closestContacts, contactText, pairCounts, type PairLabels, type PairTopic } from '$lib/content/pair';
-	import { contactMeaning, loadSynastry, type SynastryTexts } from '$lib/content/synastry';
+	import { contactMeaning, loadedSynastry, loadSynastry, type SynastryTexts } from '$lib/content/synastry';
 	import type { ExportMeta } from '$lib/export/aiText';
 	import type { ShareState } from '$lib/share/link';
 	import BotLink from './BotLink.svelte';
@@ -58,10 +58,10 @@
 
 	const msg = $derived(i18n.m);
 	/** The lines under the closest contacts, in the page's language; until they load, the contacts stand alone. */
-	let lines = $state<SynastryTexts | null>(null);
+	let lines = $state<SynastryTexts | null>(loadedSynastry(i18n.locale));
 	$effect(() => {
 		let live = true;
-		// Already asked for when the second person's form opened (the page), so usually here at once. If it fails
+		// Already asked for when the second person's form opened (the page), so usually there from the start. If it fails
 		// (an old tab after a deploy), the contacts stand alone.
 		loadSynastry(i18n.locale)
 			.then((t) => {
