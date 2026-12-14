@@ -111,12 +111,14 @@ const published = await call('POST', `/${slug}/publish`);
 check('answer', published.status === 200, published);
 await look(true, article.title);
 check('the picture opens', (await page(pictured.picture.src)).status === 200);
-const bare = await page(at.slice(0, -1));
-check(
-	'the address without its last slash leads to the one with it',
-	bare.status === 308 && bare.to?.endsWith(at),
-	bare.to
-);
+// The redirect is in vercel.json, so a local server does not have it.
+if (!base.includes('localhost')) {
+	const bare = await page(at.slice(0, -1));
+	check('the address without its last slash leads to the one with it', bare.status === 308 && bare.to?.endsWith(at), {
+		status: bare.status,
+		to: bare.to
+	});
+}
 
 console.log('Correct');
 const title = 'A corrected check of the blog API';
