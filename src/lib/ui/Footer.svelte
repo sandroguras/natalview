@@ -1,11 +1,14 @@
 <script lang="ts">
 	import { page } from '$app/state';
 	import { track } from '$lib/analytics';
-	import { BLOG } from '$lib/content/guides';
+	import { BLOG } from '$lib/content/blog';
 	import { i18n } from '$lib/i18n/locale.svelte';
 	import { BOT_URL } from '$lib/site';
 	import TipLink from './TipLink.svelte';
+	import { warmOnReach } from './warm';
 	const m = $derived(i18n.m);
+	/** Within the blog the link changes only the text; from elsewhere it loads the page, as the header's does. */
+	const inBlog = $derived(!!page.route.id?.startsWith('/blog'));
 </script>
 
 <footer>
@@ -13,7 +16,9 @@
 		href={BLOG.path}
 		hreflang="en"
 		aria-current={page.url.pathname === BLOG.path ? 'page' : undefined}
-		data-sveltekit-reload
+		data-sveltekit-reload={inBlog ? 'off' : ''}
+		data-warm={inBlog ? undefined : ''}
+		{@attach inBlog ? undefined : warmOnReach}
 	>
 		{m.header.blogFull}
 	</a>

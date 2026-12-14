@@ -1,18 +1,22 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
+	import { onMount, type Snippet } from 'svelte';
 	import { recallVisitor } from '$lib/i18n/visitor.svelte';
 	import Footer from '$lib/ui/Footer.svelte';
 	import SiteHeader from '$lib/ui/SiteHeader.svelte';
 
-	/** The blog's list and its guides: the site's header without the language menu, and the text on one plate. */
-	let { children } = $props();
+	/**
+	 * Around the blog's list and its articles: the site's header without the language menu, and the text on one plate.
+	 * `wide` is the list, where a picture stands beside the words; an article is one column of text.
+	 */
+	let { wide = false, children }: { wide?: boolean; children: Snippet } = $props();
 	onMount(recallVisitor);
 </script>
 
 <SiteHeader guide />
 
-<!-- Links to the tools load their page afresh, as the switch over the form does: the address alone decides its language. -->
-<main data-sveltekit-reload>
+<!-- From the list to an article and back, only the text on the plate changes: no page load, and an article's code is
+     there as soon as its link is in view. Links to the tools load their page (toolLink.ts). -->
+<main class:wide data-sveltekit-preload-code="viewport">
 	{@render children()}
 </main>
 
@@ -34,6 +38,9 @@
 		border: 1px solid color-mix(in srgb, var(--line) 55%, transparent);
 		border-radius: 1.125rem;
 		box-shadow: 0 1.875rem 5.625rem -1.875rem color-mix(in srgb, var(--bg) 95%, transparent);
+	}
+	.wide {
+		max-width: 70rem;
 	}
 	main :global(h1) {
 		margin: 0 0 1.25rem;

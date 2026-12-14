@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { BLOG, GUIDES } from '$lib/content/guides';
+import { ARTICLES, BLOG } from '$lib/content/blog';
 
-/** English only: the blog's list and its guides. */
-const ENGLISH = [BLOG, ...GUIDES];
+/** English only: the blog's list and its articles. */
+const ENGLISH = [BLOG, ...ARTICLES];
 import { sitemapXml } from './sitemap';
 
 describe('sitemapXml', () => {
@@ -10,7 +10,7 @@ describe('sitemapXml', () => {
 	const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
 	const entries = xml.split('<url>').slice(1);
 
-	it('lists the home, compatibility, Vedic and map pages in all 13 languages, the blog and each guide once', () => {
+	it('lists the home, compatibility, Vedic and map pages in all 13 languages, the blog and each article once', () => {
 		expect(locs).toHaveLength(52 + ENGLISH.length);
 		for (const g of ENGLISH)
 			expect(locs.filter((l) => l.endsWith(g.path))).toEqual([`https://natalview.com${g.path}`]);

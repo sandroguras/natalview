@@ -14,9 +14,9 @@ describe('the language a visitor of the English-only pages came from', () => {
 		expect(cameFrom(`${ORIGIN}/compatibility/`, ORIGIN, 'ru')).toBe('en');
 	});
 
-	it('stays as remembered from one guide to the next', () => {
-		expect(cameFrom(`${ORIGIN}/guides/`, ORIGIN, 'ru')).toBe('ru');
-		expect(cameFrom(`${ORIGIN}/guides/birth-chart-chatgpt/`, ORIGIN, 'ja')).toBe('ja');
+	it('stays as remembered from one article to the next', () => {
+		expect(cameFrom(`${ORIGIN}/blog/`, ORIGIN, 'ru')).toBe('ru');
+		expect(cameFrom(`${ORIGIN}/blog/birth-chart-chatgpt/`, ORIGIN, 'ja')).toBe('ja');
 	});
 
 	it('is English for a visit from elsewhere, with nothing or nonsense remembered', () => {

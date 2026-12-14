@@ -4,7 +4,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { BOT_PRIVACY } from '$lib/content/botPrivacy';
 import { BOT_TERMS } from '$lib/content/botTerms';
-import { BLOG, GUIDES } from '$lib/content/guides';
+import { ARTICLES, BLOG } from '$lib/content/blog';
 
 const DASH = /[—–]/;
 
@@ -31,8 +31,8 @@ describe('no long dashes in copy', () => {
 		});
 	}
 	for (const file of [
-		'src/lib/content/guides.ts',
-		...[BLOG, ...GUIDES].map((g) => `src/routes${g.path}+page.svelte`)
+		'src/lib/content/blog.ts',
+		...[BLOG, ...ARTICLES].map((g) => `src/routes${g.path}+page.svelte`)
 	]) {
 		it(file, () => expect(dashedLines(readFileSync(file, 'utf8'))).toEqual([]));
 	}

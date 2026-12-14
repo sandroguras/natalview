@@ -1,6 +1,5 @@
 <script lang="ts">
-	import { page as current } from '$app/state';
-	import { BLOG } from '$lib/content/guides';
+	import { BLOG } from '$lib/content/blog';
 	import { i18n } from '$lib/i18n/locale.svelte';
 	import { pagePath, type SitePage } from '$lib/i18n/locales';
 	import { visitor } from '$lib/i18n/visitor.svelte';
@@ -14,6 +13,7 @@
 	 * The bar over every page: the logo, the language and the theme. `page` keeps a language switch on it.
 	 * `lost` is the error page: its logo leads home, and it has no People list to open. `guide` is an article: the
 	 * same, with no language menu, since it is in English only, and a logo that leads to the visitor's own language.
+	 * There the link to the blog gives way to one back to the charts.
 	 */
 	let { page = 'home', lost = false, guide = false }: { page?: SitePage; lost?: boolean; guide?: boolean } = $props();
 	const msg = $derived(i18n.m);
@@ -43,17 +43,25 @@
 		<div class="word">{@render logo()}</div>
 	{/if}
 	<div class="right" class:crowded={peopleButton}>
-		<!-- In English only, so it loads afresh: the page's language is set with the page (src/hooks.server.ts). -->
-		<a
-			class="blog"
-			href={BLOG.path}
-			hreflang="en"
-			aria-label={msg.header.blogFull}
-			aria-current={current.url.pathname === BLOG.path ? 'page' : undefined}
-			data-sveltekit-reload
-		>
-			{msg.header.blog}
-		</a>
+		{#if guide}
+			<!-- Not in the messages: the blog is in English only. -->
+			<a class="link" href={pagePath(visitor.locale, 'home')} data-sveltekit-reload data-warm {@attach warmLink}>
+				Astrology
+			</a>
+		{:else}
+			<!-- In English only, so it loads afresh: the page's language is set with the page (src/hooks.server.ts). -->
+			<a
+				class="link"
+				href={BLOG.path}
+				hreflang="en"
+				aria-label={msg.header.blogFull}
+				data-sveltekit-reload
+				data-warm
+				{@attach warmLink}
+			>
+				{msg.header.blog}
+			</a>
+		{/if}
 		{#if peopleButton}
 			<button
 				type="button"
@@ -124,7 +132,7 @@
 		gap: 1rem;
 	}
 	/* A plain word beside the buttons: it leads to a page, they change this one. */
-	.blog {
+	.link {
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
@@ -138,11 +146,10 @@
 		text-decoration: none;
 		white-space: nowrap;
 	}
-	.blog:hover,
-	.blog[aria-current] {
+	.link:hover {
 		color: var(--metal);
 	}
-	.blog:focus-visible {
+	.link:focus-visible {
 		outline: 2px solid var(--metal);
 		outline-offset: -2px;
 	}
@@ -239,7 +246,7 @@
 			padding: 0 0.5rem;
 		}
 		/* The Japanese word is the longest. */
-		.blog:lang(ja) {
+		.link:lang(ja) {
 			padding: 0 0.25rem;
 		}
 	}
@@ -265,7 +272,7 @@
 	}
 	/* The narrowest phones (320 px): with the People button there too, the Blog link is in the footer only. */
 	@media (max-width: 22em) {
-		.crowded .blog {
+		.crowded .link {
 			display: none;
 		}
 	}
