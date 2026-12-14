@@ -33,38 +33,45 @@
 	}
 
 	// Phones: the tags are one line that scrolls sideways. An edge fades while there is more behind it.
+	let line = $state<HTMLElement>();
 	let before = $state(false);
 	let after = $state(false);
+	/** Brings a tag to the middle, clear of the fades. Sideways only: the page itself stays where it is. */
+	function center(button: HTMLElement | null | undefined) {
+		if (!line || !button) return;
+		line.scrollTo({ left: button.offsetLeft - (line.clientWidth - button.offsetWidth) / 2 });
+	}
+	const centerChosen = () => center(line?.querySelector<HTMLElement>('[aria-pressed="true"]'));
+	$effect(() => {
+		void chosen;
+		centerChosen();
+	});
 	function scroller(node: HTMLElement) {
 		const measure = () => {
 			before = node.scrollLeft > 1;
 			after = node.scrollLeft + node.clientWidth < node.scrollWidth - 1;
 		};
-		const resized = new ResizeObserver(measure);
+		// The tags grow when the site's font arrives, after a tag in the address was already brought into view.
+		const resized = new ResizeObserver(() => {
+			centerChosen();
+			measure();
+		});
 		resized.observe(node);
+		for (const button of node.children) resized.observe(button);
 		node.addEventListener('scroll', measure, { passive: true });
 		return () => {
 			resized.disconnect();
 			node.removeEventListener('scroll', measure);
 		};
 	}
-	/** The chosen tag comes into view, sideways only: the page itself stays where it is. */
-	function keepInView(on: boolean) {
-		return (node: HTMLElement) => {
-			const line = node.parentElement;
-			if (!on || !line) return;
-			line.scrollTo({ left: node.offsetLeft - (line.clientWidth - node.offsetWidth) / 2 });
-		};
+	/** Keyboard only: moving the line under a mouse or a finger that is pressing a tag would make it miss. */
+	function focused(event: FocusEvent & { currentTarget: HTMLElement }) {
+		if (event.currentTarget.matches(':focus-visible')) center(event.currentTarget);
 	}
 </script>
 
 {#snippet option(tag: Tag | null, label: string)}
-	<button
-		type="button"
-		aria-pressed={chosen === tag}
-		onclick={() => choose(tag)}
-		{@attach keepInView(chosen === tag)}
-	>
+	<button type="button" aria-pressed={chosen === tag} onclick={() => choose(tag)} onfocus={focused}>
 		{label}
 	</button>
 {/snippet}
@@ -87,7 +94,15 @@
 <!-- With a single article there is nothing to list or to sort. -->
 {#if articles.length > 1}
 	<div class="tags">
-		<div class="line" class:before class:after role="group" aria-label="Show articles about" {@attach scroller}>
+		<div
+			class="line"
+			class:before
+			class:after
+			role="group"
+			aria-label="Show articles about"
+			bind:this={line}
+			{@attach scroller}
+		>
 			{@render option(null, 'All')}
 			{#each tags as tag (tag)}{@render option(tag, tag)}{/each}
 		</div>
@@ -129,7 +144,8 @@
 		inset: 0;
 	}
 	/* So the ring goes around the whole block, not the title's lines alone. */
-	h2 a:focus-visible {
+	.top h2 a:focus-visible,
+	li h2 a:focus-visible {
 		outline: none;
 	}
 	h2 a:focus-visible::after {
@@ -140,6 +156,10 @@
 	li h2 a:focus-visible::after {
 		inset: 0.5rem 0;
 		outline-offset: 0.25rem;
+	}
+	/* The last one has no space of its own below it. */
+	li:last-child h2 a:focus-visible::after {
+		bottom: -0.5rem;
 	}
 	.top:hover h2 a,
 	li:hover h2 a {
