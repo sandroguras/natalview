@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { page as current } from '$app/state';
-	import { BLOG } from '$lib/content/guides';
+	import { BLOG } from '$lib/content/blog';
 	import { i18n } from '$lib/i18n/locale.svelte';
 	import { pagePath, type SitePage } from '$lib/i18n/locales';
 	import { visitor } from '$lib/i18n/visitor.svelte';

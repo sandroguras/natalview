@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { track } from '$lib/analytics';
-	import { AI_GUIDE } from '$lib/content/guides';
+	import { AI_GUIDE } from '$lib/content/blog';
 	import { i18n } from '$lib/i18n/locale.svelte';
 	import { pagePath, type SitePage } from '$lib/i18n/locales';
 	import { tabSwitchProps } from '$lib/share/pairState';

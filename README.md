@@ -83,9 +83,16 @@ English, Russian, Ukrainian, Polish, Romanian, German, French, Italian, Spanish,
 
 Every page names its other language versions (hreflang). `/sitemap.xml` is a plain list of every page in every language, each with the day of the last deploy as its date, and `/robots.txt` points to it. The four tool pages end with "Questions people ask", given to search engines as FAQ markup too, and with links to the three other tools (`src/lib/form/ToolLinks.svelte`), which take the chart on screen along as the switch over the form does. Titles and intro lines use the words people search for in each language ("birth chart calculator", "натальная карта онлайн"), not a literal translation; `head.test.ts` keeps titles and descriptions short enough for search results.
 
-**Guides**
+**Blog**
 
-Articles for narrower searches, in English only, at `/guides/…/`. The site calls them the blog: "Blog" in the header and the footer, in all 13 languages, leads to the list at `/guides/`, and `/blog/` forwards there. The header has no room for it on phones up to 352 px wide with the People button, and the bot's pages have a header of their own: there only the footer has the link. The blog's links to the tools lead back to the language the visitor came from (`src/lib/i18n/cameFrom.ts`). The first one is how to give a birth chart to ChatGPT or Claude. They are not among the pages with language versions (`SITE_PAGES`): no hreflang, no redirect by browser language. `src/lib/content/guides.ts` lists them, newest first, for the list and the sitemap and holds their titles, and `ToolLinks` links to them on the English pages. The example in the article is checked against the real file the site makes (`guides.test.ts`), so a change to the file's format means a change to the article.
+Articles for narrower searches, in English only, at `/blog/…/`. "Blog" in the header and the footer, in all 13 languages, leads to the list at `/blog/`. The header has no room for it on phones up to 352 px wide with the People button, and the bot's pages have a header of their own: there only the footer has the link. The blog's links to the tools lead back to the language the visitor came from (`src/lib/i18n/cameFrom.ts`). Articles are not among the pages with language versions (`SITE_PAGES`): no hreflang, no redirect by browser language. Until 14 December 2026 the blog was at `/guides/`: the two addresses it had there forward to the new ones.
+
+- **The list** has one article on top, with its picture, then the tags and the other articles as titles. The one on top is the article marked `pinned`, or the newest when none is. With a single article there is no list and there are no tags to pick. A tag is part of the address (`/blog/#vedic`). On phones the tags are one line that scrolls sideways.
+- **A new article** is a page in `src/routes/blog/<name>/`, its text inside `ArticleFrame` (title, picture, search data and the way back), and an entry in `ARTICLES` in `src/lib/content/blog.ts`, newest first, with its day, tags and reading time. The list, the sitemap and the tests take it from there.
+- **The picture** is the owner's own, never drawn by the site: a 3:2 JPEG in `static/blog/`, named in the entry as `picture`. It also goes with the link when someone shares the article. Without one, the page has only text and the link shows the site's picture.
+- `/dev/blog/` (in development only) shows the list with made-up articles: `?pinned` pins one, `?picture` adds a picture.
+
+`ToolLinks` links to the first article, how to give a birth chart to ChatGPT or Claude, on the English pages. Its example is checked against the real file the site makes (`blog.test.ts`), so a change to the file's format means a change to the article.
 
 **Support**
 - "Buy me a coffee" at the end of each reading, in the footer and in the Deep reading dialog: [buymeacoffee.com/sandroguras](https://buymeacoffee.com/sandroguras).
@@ -137,6 +144,7 @@ Where things live in `src/lib/`:
 | `reading/` | What a reading sends (computed chart only) and the client that streams it |
 | `server/reading/` | The one server route (`src/routes/api/reading/`): prompt, Claude call, checks on the output |
 | `export/`, `share/` | Pictures, text for AI, links and sharing |
+| `blog/` | The blog's list and the frame around each article |
 | `content/` | Short meanings of placements (`texts/`), houses and aspects (`meanings/`), and the pair summary |
 | `i18n/` | Languages: `messages/<lang>.ts`, `content/texts/<lang>.json` and `content/meanings/<lang>.json` |
 
