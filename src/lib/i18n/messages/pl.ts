@@ -148,8 +148,7 @@ const pl: Messages = {
 		node: 'Węzeł księżycowy',
 		meanNode: 'Węzeł średni',
 		trueNode: 'Węzeł prawdziwy',
-		cast: 'Oblicz mój horoskop',
-		privacy: 'Obliczane w twojej przeglądarce. Nic nie jest zapisywane na serwerze.'
+		cast: 'Oblicz mój horoskop'
 	},
 	place: {
 		label: 'Miejsce urodzenia',

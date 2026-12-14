@@ -125,8 +125,7 @@ const it: Messages = {
 		node: 'Nodo lunare',
 		meanNode: 'Nodo medio',
 		trueNode: 'Nodo vero',
-		cast: 'Calcola il mio tema',
-		privacy: 'Calcolato nel tuo browser. Nulla viene salvato su un server.'
+		cast: 'Calcola il mio tema'
 	},
 	place: {
 		label: 'Luogo di nascita',
