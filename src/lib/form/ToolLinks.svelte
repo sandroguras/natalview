@@ -5,7 +5,7 @@
 	import { pagePath, type SitePage } from '$lib/i18n/locales';
 	import { tabSwitchProps } from '$lib/share/pairState';
 	import { warmMapLink } from '$lib/map/warmMap';
-	import { warmLink } from '$lib/ui/warm';
+	import { warmLink, warmOnReach } from '$lib/ui/warm';
 	import type { HomeTab, Pill } from './homeTabs';
 	import { isInPage, otherPills, PILL_PAGE } from './pills';
 
@@ -61,7 +61,11 @@
 	</ul>
 </nav>
 {#if i18n.locale === 'en'}
-	<p>Guide: <a class="guide" href={AI_GUIDE.path} data-sveltekit-reload>{AI_GUIDE.heading}</a></p>
+	<p>
+		Guide: <a class="guide" href={AI_GUIDE.path} data-sveltekit-reload data-warm {@attach warmOnReach}>
+			{AI_GUIDE.heading}
+		</a>
+	</p>
 {/if}
 
 <style>

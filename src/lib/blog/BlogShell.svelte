@@ -14,8 +14,9 @@
 
 <SiteHeader guide />
 
-<!-- Links to the tools load their page afresh, as the switch over the form does: the address alone decides its language. -->
-<main class:wide data-sveltekit-reload>
+<!-- From the list to an article and back, only the text on the plate changes: no page load, and an article's code is
+     there as soon as its link is in view. Links to the tools load their page (toolLink.ts). -->
+<main class:wide data-sveltekit-preload-code="viewport">
 	{@render children()}
 </main>
 

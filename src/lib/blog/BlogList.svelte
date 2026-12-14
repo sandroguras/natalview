@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
+	import { afterNavigate } from '$app/navigation';
 	import { BLOG, rowsFor, tagFromHash, tagHash, tagsOf, topArticle, type Article, type Tag } from '$lib/content/blog';
 	import ArticleMeta from './ArticleMeta.svelte';
 
@@ -11,15 +11,11 @@
 	const rows = $derived(rowsFor(articles, chosen));
 
 	// The address keeps the tag ("/blog/#vedic"): an article's tags lead to it, and Back from an article returns to it.
-	onMount(() => {
-		const read = () => {
-			const tag = tagFromHash(location.hash);
-			chosen = tag && tags.includes(tag) ? tag : null;
-		};
-		read();
-		addEventListener('hashchange', read);
-		return () => removeEventListener('hashchange', read);
-	});
+	function readTag() {
+		const tag = tagFromHash(location.hash);
+		chosen = tag && tags.includes(tag) ? tag : null;
+	}
+	afterNavigate(readTag);
 	// A tag with few articles must not pull the page up under the finger: the list keeps the height it had, until its
 	// width changes (a turned phone) and that height no longer means anything.
 	let list = $state<HTMLElement>();
@@ -69,6 +65,8 @@
 		if (event.currentTarget.matches(':focus-visible')) center(event.currentTarget);
 	}
 </script>
+
+<svelte:window onhashchange={readTag} />
 
 {#snippet option(tag: Tag | null, label: string)}
 	<button type="button" aria-pressed={chosen === tag} onclick={() => choose(tag)} onfocus={focused}>

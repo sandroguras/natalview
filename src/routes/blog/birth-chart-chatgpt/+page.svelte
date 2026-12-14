@@ -1,8 +1,7 @@
 <script lang="ts">
 	import ArticleFrame from '$lib/blog/ArticleFrame.svelte';
+	import { toolLink } from '$lib/blog/toolLink';
 	import { AI_GUIDE, AI_GUIDE_SAMPLE, AI_GUIDE_TEST } from '$lib/content/blog';
-	import { pagePath } from '$lib/i18n/locales';
-	import { visitor } from '$lib/i18n/visitor.svelte';
 	import { SITE_NAME } from '$lib/site';
 </script>
 
@@ -17,7 +16,7 @@
 		<h2>The short version</h2>
 		<ol>
 			<li>
-				<a href={pagePath(visitor.locale, 'home')}>Make your chart</a> from your birth date, time and place. No signup.
+				<a {...toolLink('home')}>Make your chart</a> from your birth date, time and place. No signup.
 			</li>
 			<li>Pick a reading focus: personality, love or work.</li>
 			<li>Press <b>Download</b>, then <b>Text for AI</b>.</li>
@@ -145,10 +144,10 @@
 	<section>
 		<h2>For two people, or a Vedic chart</h2>
 		<p>
-			<a href={pagePath(visitor.locale, 'compatibility')}>Match</a> has a Text for AI with both charts and the
-			angles between them. Ask the other person before you share theirs. The
-			<a href={pagePath(visitor.locale, 'vedic')}>Vedic chart</a> has one too, with your nakshatras and, if you know
-			your birth time, the periods of your life.
+			<a {...toolLink('compatibility')}>Match</a> has a Text for AI with both charts and the angles between them.
+			Ask the other person before you share theirs. The
+			<a {...toolLink('vedic')}>Vedic chart</a> has one too, with your nakshatras and, if you know your birth time,
+			the periods of your life.
 		</p>
 	</section>
 
@@ -158,7 +157,7 @@
 			Make your chart, save the text and start a chat. If you’d rather skip the chat, {SITE_NAME} can show you a free
 			reading right on the page, also written by Claude.
 		</p>
-		<a class="start" href={pagePath(visitor.locale, 'home')}>Make my birth chart</a>
+		<a class="start" {...toolLink('home')}>Make my birth chart</a>
 		<p class="note">Astrology here is for reflection and fun, not for medical, legal or money decisions.</p>
 	</section>
 </ArticleFrame>

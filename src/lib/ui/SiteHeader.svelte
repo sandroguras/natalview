@@ -50,7 +50,15 @@
 			</a>
 		{:else}
 			<!-- In English only, so it loads afresh: the page's language is set with the page (src/hooks.server.ts). -->
-			<a class="link" href={BLOG.path} hreflang="en" aria-label={msg.header.blogFull} data-sveltekit-reload>
+			<a
+				class="link"
+				href={BLOG.path}
+				hreflang="en"
+				aria-label={msg.header.blogFull}
+				data-sveltekit-reload
+				data-warm
+				{@attach warmLink}
+			>
 				{msg.header.blog}
 			</a>
 		{/if}
