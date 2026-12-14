@@ -77,6 +77,8 @@ export interface Engine {
 	clear(): void;
 	setProjection(p: Projection): void;
 	readonly projection: Projection;
+	/** Settles once the first world is drawn (or the map is gone), so other big downloads can wait their turn. */
+	readonly drawn: Promise<void>;
 	/** The map as on screen (the world, the lines, the stars and labels), for a picture. */
 	snapshot(): Promise<HTMLCanvasElement>;
 	destroy(): void;
@@ -1012,6 +1014,10 @@ export async function createEngine(box: HTMLElement, opts: EngineOptions): Promi
 	map.on('idle', () => {
 		if (relabel && labelled) placeLabels(true);
 	});
+	const drawn = new Promise<void>((done) => {
+		map.once('load', () => done());
+		map.once('remove', () => done());
+	});
 
 	/** Labels along their lines, clear of the stars, of the other lines, of the outline, of names and of each other. */
 	function placeLabels(settled = false) {
@@ -1608,6 +1614,7 @@ export async function createEngine(box: HTMLElement, opts: EngineOptions): Promi
 		unpick,
 		clear,
 		setProjection,
+		drawn,
 		get projection() {
 			return proj;
 		},
