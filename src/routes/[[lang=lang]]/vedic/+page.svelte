@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { clearChartLink } from '$lib/ui/chartLink';
+	import { keepPlace, settlePlace } from '$lib/ui/readingPlace';
 	import type { PageData } from './$types';
 	import { onMount, tick } from 'svelte';
 	import { cubicInOut } from 'svelte/easing';
@@ -195,14 +196,17 @@
 			() => (engineReady = true),
 			() => (engineError = msg.errors.engine)
 		);
-		if (readVedicHash(location.hash)) void openShared();
+		if (readVedicHash(location.hash)) void openShared().finally(settlePlace);
 		else {
 			// No chart in the address after all: the empty form's small square.
 			clearChartLink();
+			settlePlace();
 			takeFormDraft();
 		}
 		window.addEventListener('hashchange', onHash);
+		const forgetPlace = keepPlace();
 		return () => {
+			forgetPlace();
 			// A cast or link lookup still waiting must not start anything once the page is gone.
 			seq++;
 			stopClocks();
@@ -500,7 +504,7 @@
 </script>
 
 {#snippet navamsa(c: VedicChart)}
-	<section class="d9" aria-labelledby="d9-title" bind:this={d9El}>
+	<section class="d9" data-place="d9" aria-labelledby="d9-title" bind:this={d9El}>
 		<div class="chart-card">
 			<h2 id="d9-title">{msg.vedic.d9}</h2>
 			<p class="d9-note">{msg.vedic.d9Note}</p>
@@ -582,7 +586,7 @@
 	</section>
 
 	{#if result}
-		<section class="data" bind:this={dataEl}>
+		<section class="data" data-place="data" bind:this={dataEl}>
 			<div class="sec">
 				<h2>{msg.headings.chartData}</h2>
 				{#if tableT !== Infinity}<span>{msg.table.calculating}</span>{/if}
@@ -601,7 +605,7 @@
 			{#if result.chart.timeKnown && phone}{@render navamsa(result.chart)}{/if}
 			<!-- The same actions again, so someone who has read down to here can ask, download or share without
 		     scrolling back up. -->
-			<div class="next">
+			<div class="next" data-place="next">
 				<div class="next-in">
 					<VedicActions
 						chart={result.chart}
@@ -773,14 +777,17 @@
 		border-top: 1px solid var(--line);
 		padding-top: 0.75rem;
 		margin-bottom: 0.875rem;
-		gap: 0.75rem;
+		gap: 0 0.75rem;
 		flex-wrap: wrap;
 	}
 	.sec h2 {
 		font: 400 1.625rem/1 var(--serif);
 		margin: 0;
 	}
+	/* Here only while the table builds. Where it goes under the heading (French at 320px) it takes no height, so the
+	   rows being read don't move up when it leaves. */
 	.sec span {
+		height: 0;
 		font: 400 0.75rem var(--mono);
 		color: var(--dim);
 	}

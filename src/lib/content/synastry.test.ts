@@ -1,12 +1,16 @@
 import { describe, expect, it } from 'vitest';
 import { SYNASTRY_BODIES } from '$lib/astro/synastry';
 import { LOCALES } from '$lib/i18n/locales';
-import { contactMeaning, loadSynastry, synastryKey, type SynastryTexts } from './synastry';
+import { contactMeaning, loadedSynastry, loadSynastry, synastryKey, type SynastryTexts } from './synastry';
 
 const files = import.meta.glob<SynastryTexts>('./synastry/*.json', { eager: true, import: 'default' });
 const OUTER = ['uranus', 'neptune', 'pluto'];
 /** Every pair of bodies the pair view can find an aspect between (two outer planets it skips). */
-const KEYS = SYNASTRY_BODIES.flatMap((a, i) => SYNASTRY_BODIES.slice(i).filter((b) => !(OUTER.includes(a) && OUTER.includes(b))).map((b) => `${a}-${b}`));
+const KEYS = SYNASTRY_BODIES.flatMap((a, i) =>
+	SYNASTRY_BODIES.slice(i)
+		.filter((b) => !(OUTER.includes(a) && OUTER.includes(b)))
+		.map((b) => `${a}-${b}`)
+);
 const en = files['./synastry/en.json'];
 
 describe('synastry lines', () => {
@@ -57,5 +61,11 @@ describe('contactMeaning', () => {
 
 	it('loads a language, and English for one without a file', async () => {
 		expect(Object.keys(await loadSynastry('en'))).toEqual(KEYS);
+	});
+
+	it('has a language at hand once it has loaded', async () => {
+		expect(loadedSynastry('pl')).toBeNull();
+		const lines = await loadSynastry('pl');
+		expect(loadedSynastry('pl')).toBe(lines);
 	});
 });
