@@ -60,7 +60,7 @@ export const separation = (x: number, y: number) => {
  * and MC turn about 1° every 4 minutes, so any step long enough to matter would carry them past a tight aspect.
  * An exact aspect counts as separating.
  */
-function isApplying(p: Point, q: Point, angle: number): boolean {
+export function isApplying(p: Point, q: Point, angle: number): boolean {
 	const d = ((((p.lon - q.lon) % 360) + 540) % 360) - 180; // signed, -180..180
 	const separationRate = Math.sign(d) * (p.speed - q.speed);
 	return Math.sign(Math.abs(d) - angle) * separationRate < 0;

@@ -9,11 +9,11 @@ import { wheelLines } from '$lib/wheel/aspectLines';
 import type { ChartReply, ChartRequest } from './types';
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
-const TIME = /^([01]\d|2[0-3]):[0-5]\d$/;
+export const TIME = /^([01]\d|2[0-3]):[0-5]\d$/;
 
 export const isObject = (x: unknown): x is Record<string, unknown> =>
 	typeof x === 'object' && x !== null && !Array.isArray(x);
-const inRange = (x: unknown, lo: number, hi: number): x is number =>
+export const inRange = (x: unknown, lo: number, hi: number): x is number =>
 	typeof x === 'number' && Number.isFinite(x) && x >= lo && x <= hi;
 
 /** Shape check only; null when the body is not a ChartRequest. */
