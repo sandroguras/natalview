@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { StoredArticle } from './record';
-import { blobStore, folderStore, storeFrom } from './store';
+import { Conflict, blobStore, folderStore, storeFrom } from './store';
 
 const RECORD: StoredArticle = {
 	slug: 'moon-signs',
@@ -24,7 +24,8 @@ const RECORD: StoredArticle = {
 };
 
 const blob = vi.hoisted(() => ({ get: vi.fn(), list: vi.fn(), put: vi.fn() }));
-vi.mock('@vercel/blob', () => blob);
+const Changed = vi.hoisted(() => class extends Error {});
+vi.mock('@vercel/blob', () => ({ ...blob, BlobPreconditionFailedError: Changed }));
 
 describe('folderStore', () => {
 	let dir: string;
@@ -49,7 +50,7 @@ describe('folderStore', () => {
 		await store.create(RECORD);
 		const { version } = (await store.read('moon-signs'))!;
 		await store.replace({ ...RECORD, title: 'Second' }, version);
-		await expect(store.replace({ ...RECORD, title: 'Third' }, version)).rejects.toThrow();
+		await expect(store.replace({ ...RECORD, title: 'Third' }, version)).rejects.toThrow(Conflict);
 		expect((await store.read('moon-signs'))?.record.title).toBe('Second');
 		expect(readdirSync(join(dir, 'articles'))).toEqual(['moon-signs.json']);
 	});
@@ -101,6 +102,10 @@ describe('blobStore', () => {
 		blob.put.mockResolvedValueOnce({});
 		await blobStore('production').replace(RECORD, '"1"');
 		expect(blob.put.mock.calls[0][2]).toMatchObject({ ifMatch: '"1"' });
+		blob.put.mockRejectedValueOnce(new Changed());
+		await expect(blobStore('production').replace(RECORD, '"1"')).rejects.toThrow(Conflict);
+		blob.put.mockRejectedValueOnce(new Error('down'));
+		await expect(blobStore('production').replace(RECORD, '"1"')).rejects.toThrow('down');
 	});
 });
 

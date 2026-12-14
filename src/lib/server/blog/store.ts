@@ -3,7 +3,7 @@
 import { mkdir, readFile, readdir, rename, writeFile } from 'node:fs/promises';
 import { createHash, randomUUID } from 'node:crypto';
 import { join } from 'node:path';
-import { get, list, put } from '@vercel/blob';
+import { BlobPreconditionFailedError, get, list, put } from '@vercel/blob';
 import type { StoredArticle } from './record.ts';
 
 export interface Versioned {
@@ -12,6 +12,9 @@ export interface Versioned {
 	version: string;
 }
 
+/** Someone else changed the article between reading it and writing it. */
+export class Conflict extends Error {}
+
 /** Anything that fails throws: "not there" is only ever said by a store that answered. */
 export interface BlogStore {
 	/** Every article, drafts too. */
@@ -19,7 +22,7 @@ export interface BlogStore {
 	read(slug: string): Promise<Versioned | null>;
 	/** False when the address has an article already. */
 	create(record: StoredArticle): Promise<boolean>;
-	/** Throws when the article changed since `version` was read. */
+	/** Throws a `Conflict` when the article changed since `version` was read. */
 	replace(record: StoredArticle, version: string): Promise<void>;
 	picture(name: string): Promise<Uint8Array<ArrayBuffer> | null>;
 	addPicture(name: string, bytes: Uint8Array<ArrayBuffer>): Promise<void>;
@@ -66,7 +69,7 @@ export function folderStore(dir: string): BlogStore {
 			}
 		},
 		async replace(record, version) {
-			if ((await store.read(record.slug))?.version !== version) throw new Error('changed meanwhile');
+			if ((await store.read(record.slug))?.version !== version) throw new Conflict();
 			const next = `${file(record.slug)}.${randomUUID()}`;
 			await writeFile(next, write(record));
 			await rename(next, file(record.slug));
@@ -122,12 +125,16 @@ export function blobStore(prefix: string): BlogStore {
 			}
 		},
 		async replace(record, version) {
-			await put(file(record.slug), write(record), {
-				access,
-				contentType: 'application/json',
-				allowOverwrite: true,
-				ifMatch: version
-			});
+			try {
+				await put(file(record.slug), write(record), {
+					access,
+					contentType: 'application/json',
+					allowOverwrite: true,
+					ifMatch: version
+				});
+			} catch (err) {
+				throw err instanceof BlobPreconditionFailedError ? new Conflict() : err;
+			}
 		},
 		picture: async (name) => (await load(`${prefix}/pictures/${name}`))?.bytes ?? null,
 		async addPicture(name, bytes) {
