@@ -357,7 +357,6 @@ const fr: Messages = {
 	},
 	footer: {
 		source: 'Logiciel libre (AGPL-3.0)',
-		engine: 'Calculé avec Swiss Ephemeris',
 		places: 'Lieux : GeoNames (CC BY 4.0)',
 		siteBy: 'Site créé par',
 		bot: 'Bot Telegram'

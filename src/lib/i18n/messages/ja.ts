@@ -306,7 +306,6 @@ const ja: Messages = {
 	},
 	footer: {
 		source: 'オープンソース（AGPL-3.0）',
-		engine: 'Swiss Ephemeris で計算',
 		places: '地名データ：GeoNames（CC BY 4.0）',
 		siteBy: 'サイト制作：',
 		bot: 'Telegramボット'

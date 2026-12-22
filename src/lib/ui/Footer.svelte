@@ -1,7 +1,5 @@
 <script lang="ts">
-	import { page } from '$app/state';
 	import { track } from '$lib/analytics';
-	import { BLOG } from '$lib/content/guides';
 	import { i18n } from '$lib/i18n/locale.svelte';
 	import { BOT_URL } from '$lib/site';
 	import TipLink from './TipLink.svelte';
@@ -9,22 +7,8 @@
 </script>
 
 <footer>
-	<a
-		href={BLOG.path}
-		hreflang="en"
-		aria-current={page.url.pathname === BLOG.path ? 'page' : undefined}
-		data-sveltekit-reload
-	>
-		{m.header.blogFull}
-	</a>
 	<a href="https://github.com/sandroguras/natalview" rel="noopener">{m.footer.source}</a>
-	<span>{m.footer.engine}</span>
 	<a href="https://www.geonames.org/" rel="noopener">{m.footer.places}</a>
-	<span class="credit">
-		{m.footer.siteBy}
-		<a href="https://github.com/sandroguras" rel="noopener"><strong>Sandro Guras</strong></a>
-	</span>
-	<!-- Bottom-right corner: pushed to the end of the last row, the bot first. -->
 	<span class="end">
 		<a
 			class="bot"
@@ -37,6 +21,10 @@
 				.footer.bot}
 		</a>
 		<TipLink place="footer" />
+		<span class="credit">
+			{m.footer.siteBy}
+			<a href="https://github.com/sandroguras" rel="noopener"><strong>Sandro Guras</strong></a>
+		</span>
 	</span>
 </footer>
 
@@ -67,6 +55,7 @@
 	}
 	.end {
 		margin-left: auto;
+		justify-content: flex-end;
 		display: inline-flex;
 		flex-wrap: wrap;
 		gap: 0.5rem 1.375rem;
@@ -102,15 +91,10 @@
 		.end {
 			gap: 0 1.375rem;
 		}
-		/* Links get 44px tap targets; the plain lines get the same height, so each row lines up. */
-		a,
-		span {
+		a {
 			display: inline-flex;
 			align-items: center;
 			min-height: 2.75rem;
-		}
-		/* "Blog" alone is narrower than a fingertip. */
-		a {
 			min-width: 2.75rem;
 		}
 	}

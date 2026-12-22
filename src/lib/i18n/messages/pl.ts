@@ -353,7 +353,6 @@ const pl: Messages = {
 	},
 	footer: {
 		source: 'Otwarty kod (AGPL-3.0)',
-		engine: 'Obliczono za pomocą Swiss Ephemeris',
 		places: 'Miejsca: GeoNames (CC BY 4.0)',
 		siteBy: 'Autor strony:',
 		bot: 'Bot w Telegramie'
