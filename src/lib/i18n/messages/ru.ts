@@ -337,6 +337,7 @@ const ru: Messages = {
 		source: 'Открытый код (AGPL-3.0)',
 		engine: 'Рассчитано с помощью Swiss Ephemeris',
 		places: 'Места: GeoNames (CC BY 4.0)',
+		siteBy: 'Автор сайта:',
 		purpose: 'Для развлечения и самопознания',
 		bot: 'Бот в Telegram'
 	},

@@ -345,6 +345,7 @@ const ro: Messages = {
 		source: 'Cod deschis (AGPL-3.0)',
 		engine: 'Calculat cu Swiss Ephemeris',
 		places: 'Localități: GeoNames (CC BY 4.0)',
+		siteBy: 'Site creat de',
 		purpose: 'Pentru divertisment și autocunoaștere',
 		bot: 'Bot pe Telegram'
 	},

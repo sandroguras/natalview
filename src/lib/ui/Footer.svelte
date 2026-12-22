@@ -21,6 +21,10 @@
 	<span>{m.footer.engine}</span>
 	<a href="https://www.geonames.org/" rel="noopener">{m.footer.places}</a>
 	<span>{m.footer.purpose}</span>
+	<span class="credit">
+		{m.footer.siteBy}
+		<a href="https://github.com/sandroguras" rel="noopener"><strong>Sandro Guras</strong></a>
+	</span>
 	<!-- Bottom-right corner: pushed to the end of the last row, the bot first. -->
 	<span class="end">
 		<a
@@ -56,6 +60,11 @@
 	}
 	a:hover {
 		color: var(--metal);
+	}
+	.credit {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.3em;
 	}
 	.end {
 		margin-left: auto;

@@ -325,6 +325,7 @@ const en = {
 		source: 'Open source (AGPL-3.0)',
 		engine: 'Calculated with Swiss Ephemeris',
 		places: 'Places: GeoNames (CC BY 4.0)',
+		siteBy: 'Site by',
 		purpose: 'For entertainment and self-reflection',
 		/** The site's chart bot on Telegram. */
 		bot: 'Telegram bot'

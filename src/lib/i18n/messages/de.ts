@@ -350,6 +350,7 @@ const de: Messages = {
 		source: 'Open Source (AGPL-3.0)',
 		engine: 'Berechnet mit Swiss Ephemeris',
 		places: 'Orte: GeoNames (CC BY 4.0)',
+		siteBy: 'Website von',
 		purpose: 'Zur Unterhaltung und Selbstreflexion',
 		bot: 'Telegram-Bot'
 	},

@@ -349,6 +349,7 @@ const uk: Messages = {
 		source: 'Відкритий код (AGPL-3.0)',
 		engine: 'Розраховано за допомогою Swiss Ephemeris',
 		places: 'Місця: GeoNames (CC BY 4.0)',
+		siteBy: 'Автор сайту:',
 		purpose: 'Для розваги та самопізнання',
 		bot: 'Бот у Telegram'
 	},
