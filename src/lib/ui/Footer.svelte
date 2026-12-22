@@ -109,6 +109,11 @@
 			align-items: center;
 			text-wrap: balance;
 		}
+		footer > a + a,
+		.end > :global(.tip) {
+			justify-content: flex-end;
+			text-align: end;
+		}
 		.credit a {
 			display: inline-flex;
 			align-items: center;
