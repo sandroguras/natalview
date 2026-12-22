@@ -79,11 +79,6 @@
 		outline: 2px solid var(--metal);
 		outline-offset: 2px;
 	}
-	@media (max-width: 53.75em), (pointer: coarse) and (max-height: 32em) {
-		footer {
-			padding: 1.375rem 1rem 2rem;
-		}
-	}
 	@media (pointer: coarse) {
 		footer {
 			gap: 0 1.375rem;
@@ -96,6 +91,35 @@
 			align-items: center;
 			min-height: 2.75rem;
 			min-width: 2.75rem;
+		}
+	}
+	@media (max-width: 53.75em), (pointer: coarse) and (max-height: 32em) {
+		footer {
+			display: grid;
+			grid-template-columns: 0.9fr 1.1fr;
+			gap: 0 0.75rem;
+			padding: 0.625rem 1rem 0.75rem;
+			grid-auto-rows: minmax(2.75rem, auto);
+		}
+		.end {
+			display: contents;
+		}
+		footer > a {
+			display: flex;
+			align-items: center;
+			text-wrap: balance;
+		}
+		.credit a {
+			display: inline-flex;
+			align-items: center;
+			min-height: 2.75rem;
+		}
+		.credit {
+			grid-column: 1 / -1;
+			justify-content: flex-end;
+			border-top: 1px solid var(--line);
+			margin-top: 0.375rem;
+			padding-top: 0.25rem;
 		}
 	}
 </style>
