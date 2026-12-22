@@ -20,7 +20,6 @@
 	<a href="https://github.com/sandroguras/natalview" rel="noopener">{m.footer.source}</a>
 	<span>{m.footer.engine}</span>
 	<a href="https://www.geonames.org/" rel="noopener">{m.footer.places}</a>
-	<span>{m.footer.purpose}</span>
 	<span class="credit">
 		{m.footer.siteBy}
 		<a href="https://github.com/sandroguras" rel="noopener"><strong>Sandro Guras</strong></a>

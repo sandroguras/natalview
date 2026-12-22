@@ -317,7 +317,6 @@ const tr: Messages = {
 		engine: 'Swiss Ephemeris ile hesaplandı',
 		places: 'Yerler: GeoNames (CC BY 4.0)',
 		siteBy: 'Siteyi hazırlayan:',
-		purpose: 'Eğlence ve kendini tanıma amaçlıdır',
 		bot: 'Telegram botu'
 	},
 	ai: {

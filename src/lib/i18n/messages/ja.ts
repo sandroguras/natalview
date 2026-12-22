@@ -309,7 +309,6 @@ const ja: Messages = {
 		engine: 'Swiss Ephemeris で計算',
 		places: '地名データ：GeoNames（CC BY 4.0）',
 		siteBy: 'サイト制作：',
-		purpose: '娯楽と自分を見つめるためのものです',
 		bot: 'Telegramボット'
 	},
 	ai: {

@@ -346,7 +346,6 @@ const ro: Messages = {
 		engine: 'Calculat cu Swiss Ephemeris',
 		places: 'Localități: GeoNames (CC BY 4.0)',
 		siteBy: 'Site creat de',
-		purpose: 'Pentru divertisment și autocunoaștere',
 		bot: 'Bot pe Telegram'
 	},
 	ai: {

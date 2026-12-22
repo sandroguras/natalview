@@ -333,7 +333,6 @@ const es: Messages = {
 		engine: 'Calculado con Swiss Ephemeris',
 		places: 'Lugares: GeoNames (CC BY 4.0)',
 		siteBy: 'Sitio creado por',
-		purpose: 'Para entretenimiento y autoconocimiento',
 		bot: 'Bot de Telegram'
 	},
 	ai: {

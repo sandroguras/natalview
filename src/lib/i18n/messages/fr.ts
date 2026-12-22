@@ -360,7 +360,6 @@ const fr: Messages = {
 		engine: 'Calculé avec Swiss Ephemeris',
 		places: 'Lieux : GeoNames (CC BY 4.0)',
 		siteBy: 'Site créé par',
-		purpose: 'À des fins de divertissement et d’introspection',
 		bot: 'Bot Telegram'
 	},
 	ai: {

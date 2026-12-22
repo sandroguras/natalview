@@ -338,7 +338,6 @@ const ru: Messages = {
 		engine: 'Рассчитано с помощью Swiss Ephemeris',
 		places: 'Места: GeoNames (CC BY 4.0)',
 		siteBy: 'Автор сайта:',
-		purpose: 'Для развлечения и самопознания',
 		bot: 'Бот в Telegram'
 	},
 	ai: {

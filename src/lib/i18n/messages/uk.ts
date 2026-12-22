@@ -350,7 +350,6 @@ const uk: Messages = {
 		engine: 'Розраховано за допомогою Swiss Ephemeris',
 		places: 'Місця: GeoNames (CC BY 4.0)',
 		siteBy: 'Автор сайту:',
-		purpose: 'Для розваги та самопізнання',
 		bot: 'Бот у Telegram'
 	},
 	ai: {
