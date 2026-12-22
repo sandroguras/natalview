@@ -300,9 +300,8 @@ const zh: Messages = {
 	},
 	footer: {
 		source: '开源（AGPL-3.0）',
-		engine: '由 Swiss Ephemeris 计算',
 		places: '地点数据：GeoNames（CC BY 4.0）',
-		purpose: '仅供娱乐与自我探索',
+		siteBy: '网站制作：',
 		bot: 'Telegram 机器人'
 	},
 	ai: {

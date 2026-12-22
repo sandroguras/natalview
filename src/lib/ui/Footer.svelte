@@ -1,7 +1,5 @@
 <script lang="ts">
-	import { page } from '$app/state';
 	import { track } from '$lib/analytics';
-	import { BLOG } from '$lib/content/guides';
 	import { i18n } from '$lib/i18n/locale.svelte';
 	import { BOT_URL } from '$lib/site';
 	import TipLink from './TipLink.svelte';
@@ -9,19 +7,8 @@
 </script>
 
 <footer>
-	<a
-		href={BLOG.path}
-		hreflang="en"
-		aria-current={page.url.pathname === BLOG.path ? 'page' : undefined}
-		data-sveltekit-reload
-	>
-		{m.header.blogFull}
-	</a>
 	<a href="https://github.com/sandroguras/natalview" rel="noopener">{m.footer.source}</a>
-	<span>{m.footer.engine}</span>
 	<a href="https://www.geonames.org/" rel="noopener">{m.footer.places}</a>
-	<span>{m.footer.purpose}</span>
-	<!-- Bottom-right corner: pushed to the end of the last row, the bot first. -->
 	<span class="end">
 		<a
 			class="bot"
@@ -34,6 +21,10 @@
 				.footer.bot}
 		</a>
 		<TipLink place="footer" />
+		<span class="credit">
+			{m.footer.siteBy}
+			<a href="https://github.com/sandroguras" rel="noopener"><strong>Sandro Guras</strong></a>
+		</span>
 	</span>
 </footer>
 
@@ -57,8 +48,14 @@
 	a:hover {
 		color: var(--metal);
 	}
+	.credit {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.3em;
+	}
 	.end {
 		margin-left: auto;
+		justify-content: flex-end;
 		display: inline-flex;
 		flex-wrap: wrap;
 		gap: 0.5rem 1.375rem;
@@ -82,11 +79,6 @@
 		outline: 2px solid var(--metal);
 		outline-offset: 2px;
 	}
-	@media (max-width: 53.75em), (pointer: coarse) and (max-height: 32em) {
-		footer {
-			padding: 1.375rem 1rem 2rem;
-		}
-	}
 	@media (pointer: coarse) {
 		footer {
 			gap: 0 1.375rem;
@@ -94,16 +86,45 @@
 		.end {
 			gap: 0 1.375rem;
 		}
-		/* Links get 44px tap targets; the plain lines get the same height, so each row lines up. */
-		a,
-		span {
+		a {
+			display: inline-flex;
+			align-items: center;
+			min-height: 2.75rem;
+			min-width: 2.75rem;
+		}
+	}
+	@media (max-width: 53.75em), (pointer: coarse) and (max-height: 32em) {
+		footer {
+			display: grid;
+			grid-template-columns: 0.9fr 1.1fr;
+			gap: 0 0.75rem;
+			padding: 0.625rem 1rem 0.75rem;
+			grid-auto-rows: minmax(2.75rem, auto);
+		}
+		.end {
+			display: contents;
+		}
+		footer > a {
+			display: flex;
+			align-items: center;
+			text-wrap: balance;
+		}
+		footer > a + a,
+		.end > :global(.tip) {
+			justify-content: flex-end;
+			text-align: end;
+		}
+		.credit a {
 			display: inline-flex;
 			align-items: center;
 			min-height: 2.75rem;
 		}
-		/* "Blog" alone is narrower than a fingertip. */
-		a {
-			min-width: 2.75rem;
+		.credit {
+			grid-column: 1 / -1;
+			justify-content: flex-end;
+			border-top: 1px solid var(--line);
+			margin-top: 0.375rem;
+			padding-top: 0.25rem;
 		}
 	}
 </style>

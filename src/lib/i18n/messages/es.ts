@@ -330,9 +330,8 @@ const es: Messages = {
 	},
 	footer: {
 		source: 'Código abierto (AGPL-3.0)',
-		engine: 'Calculado con Swiss Ephemeris',
 		places: 'Lugares: GeoNames (CC BY 4.0)',
-		purpose: 'Para entretenimiento y autoconocimiento',
+		siteBy: 'Sitio creado por',
 		bot: 'Bot de Telegram'
 	},
 	ai: {
