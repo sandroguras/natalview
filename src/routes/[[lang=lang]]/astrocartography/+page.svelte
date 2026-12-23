@@ -177,7 +177,7 @@
 		void startMap()
 			.then(() => engine?.drawn)
 			.then(() => initEphemeris())
-			.catch(() => (error = msg.errors.engine));
+			.catch(() => {});
 		if (readMapHash(location.hash)) void openShared();
 		else {
 			clearChartLink();
@@ -882,7 +882,7 @@
 					onleave={leaveResult}
 				/>
 			{/if}
-			{#if error}<p class="err">{error}</p>{/if}
+			{#if error}<p class="err" role="alert"><span data-nosnippet>{error}</span></p>{/if}
 			{#if result && addingSecond}
 				<BirthForm
 					bind:value={formB}

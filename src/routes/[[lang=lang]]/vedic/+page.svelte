@@ -194,7 +194,7 @@
 		people.load();
 		initEphemeris().then(
 			() => (engineReady = true),
-			() => (engineError = msg.errors.engine)
+			() => {}
 		);
 		if (readVedicHash(location.hash)) void openShared().finally(settlePlace);
 		else {
@@ -280,6 +280,7 @@
 		// castVedic works synchronously, so the ephemeris loads first.
 		try {
 			await initEphemeris();
+			engineReady = true;
 		} catch {
 			if (id === seq) engineError = msg.errors.engine;
 			return;
@@ -553,7 +554,7 @@
 			bind:offsetHeight={panelH}
 			style:top={result ? `${Math.min(STICKY_GAP, innerH - panelH - STICKY_GAP)}px` : null}
 		>
-			{#if engineError}<p class="err">{engineError}</p>{/if}
+			{#if engineError}<p class="err" role="alert"><span data-nosnippet>{engineError}</span></p>{/if}
 			{#if result}
 				<!-- The switch stays over the chart: Natal is the same birth as a Western chart, Match that chart with a
 			     second person's form after it. -->

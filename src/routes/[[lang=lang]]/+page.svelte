@@ -342,7 +342,7 @@
 		if (reduced) swap = { duration: 0, easing: cubicInOut };
 		initEphemeris().then(
 			() => (engineReady = true),
-			() => (engineError = msg.errors.engine)
+			() => {}
 		);
 		// Telegram adds its launch parameters to the fragment; drop them before anything else reads the address.
 		// SvelteKit's replaceState throws here (the router is not ready yet), so the history API it is.
@@ -485,6 +485,7 @@
 		// castForm builds the chart synchronously, so the ephemeris loads first.
 		try {
 			await initEphemeris();
+			engineReady = true;
 		} catch {
 			engineError = msg.errors.engine;
 			return;
@@ -729,6 +730,7 @@
 	async function castPairFromTab() {
 		try {
 			await initEphemeris();
+			engineReady = true;
 		} catch {
 			engineError = msg.errors.engine;
 			return;
@@ -992,7 +994,7 @@
 			style:align-self={pins && 'start'}
 			style:margin-top={pins && `${pins.panel}px`}
 		>
-			{#if engineError}<p class="err">{engineError}</p>{/if}
+			{#if engineError}<p class="err" role="alert"><span data-nosnippet>{engineError}</span></p>{/if}
 			{#if linkNote}<p class="link-note">{linkNote}</p>{/if}
 			{#if showResult && chart && meta && share}
 				<!-- The switch stays over a chart: the same birth as a Vedic chart, or a second person for Match. -->
