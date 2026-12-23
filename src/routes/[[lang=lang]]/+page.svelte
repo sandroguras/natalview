@@ -1228,7 +1228,7 @@
 		   The percentage in the margin resolves against this grid column's width. */
 		margin-top: max(0px, (100svh - 4.625rem - 1.625rem - min(100%, var(--wheel-size))) / 2);
 	}
-	@media (min-width: 256em) and (min-height: 144em) {
+	@media (min-width: 108em) and (min-height: 60em) {
 		.stage {
 			--wheel-size: min(85svh, 56.25rem);
 		}
