@@ -2,8 +2,6 @@
 	// The site's own dropdown: a panel that opens below the button, in the page's style. Every language is a
 	// real link to its page, so nothing depends on a hidden <select> keeping its state (which went stale after
 	// the browser's Back button and stopped the same language from being chosen again).
-	import { fly } from 'svelte/transition';
-	import { cubicOut } from 'svelte/easing';
 	import { LOCALES, LOCALE_INFO, STORAGE_KEY, pagePath, type Locale, type SitePage } from '$lib/i18n/locales';
 	import { i18n } from '$lib/i18n/locale.svelte';
 	import { carryHash, switchHref } from '$lib/i18n/switch';
@@ -117,35 +115,28 @@
 		<span class="code">{LOCALE_INFO[i18n.locale].short}</span>
 		<span class="caret" aria-hidden="true"></span>
 	</button>
-	{#if open}
-		<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
-		<ul
-			class="menu"
-			role="menu"
-			bind:this={list}
-			onkeydown={onListKey}
-			transition:fly={{ y: -6, duration: 180, easing: cubicOut }}
-		>
-			{#each LOCALES as l (l)}
-				<li role="none">
-					<a
-						role="menuitem"
-						href={pagePath(l, page)}
-						lang={l}
-						hreflang={l}
-						aria-current={l === i18n.locale ? 'true' : undefined}
-						class:current={l === i18n.locale}
-						onclick={(e) => go(e, l)}
-					>
-						<span>{LOCALE_INFO[l].native}</span>
-						{#if l === i18n.locale}<svg class="check" viewBox="0 0 24 24" aria-hidden="true">
-								<path d="M5 12.5l4.5 4.5L19 7.5" />
-							</svg>{/if}
-					</a>
-				</li>
-			{/each}
-		</ul>
-	{/if}
+	<!-- Keep real links in the prerendered page so discovery requires no interaction. -->
+	<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
+	<ul class="menu" role="menu" bind:this={list} onkeydown={onListKey} hidden={!open}>
+		{#each LOCALES as l (l)}
+			<li role="none">
+				<a
+					role="menuitem"
+					href={pagePath(l, page)}
+					lang={l}
+					hreflang={l}
+					aria-current={l === i18n.locale ? 'true' : undefined}
+					class:current={l === i18n.locale}
+					onclick={(e) => go(e, l)}
+				>
+					<span>{LOCALE_INFO[l].native}</span>
+					{#if l === i18n.locale}<svg class="check" viewBox="0 0 24 24" aria-hidden="true">
+							<path d="M5 12.5l4.5 4.5L19 7.5" />
+						</svg>{/if}
+				</a>
+			</li>
+		{/each}
+	</ul>
 </div>
 
 <style>
@@ -208,6 +199,17 @@
 		border: 1px solid var(--line);
 		border-radius: 0.875rem;
 		box-shadow: 0 1.25rem 3rem -0.75rem color-mix(in srgb, var(--bg) 85%, transparent);
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		.menu:not([hidden]) {
+			animation: reveal 180ms ease-out;
+		}
+	}
+	@keyframes reveal {
+		from {
+			opacity: 0;
+			transform: translateY(-0.375rem);
+		}
 	}
 	.menu a {
 		display: flex;
