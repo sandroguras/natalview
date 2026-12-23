@@ -33,6 +33,7 @@ const yours = (body: string) => (['Luna', 'Venere', 'Lilith', 'Fortuna'].include
 
 const it: Messages = {
 	head: {
+		social: 'Calcola gratis il tuo tema natale e scopri il significato del Sole, della Luna e del tuo ascendente.',
 		title: 'Tema natale gratis: calcolo e interpretazione | NatalView',
 		description:
 			'Calcolo del tema natale gratis e senza registrazione: inserisci data, ora e luogo di nascita e vedi il tuo tema esatto con una lettura in parole semplici.'
@@ -403,6 +404,7 @@ const it: Messages = {
 	pair: {
 		/** Title and description of the page opened on Compatibility (/compatibility/), for search and link previews. */
 		head: {
+			social: 'Calcolo della sinastria gratis: confronta il tuo tema natale con quello di una persona a cui tieni.',
 			title: 'Sinastria gratis: calcolo della compatibilità | NatalView',
 			description:
 				'Calcolo della sinastria gratis e senza registrazione: due temi natali fianco a fianco, gli aspetti tra voi e una lettura della vostra compatibilità.'
@@ -512,6 +514,7 @@ const it: Messages = {
 	/** The Vedic (Jyotish) chart page at /vedic. */
 	vedic: {
 		head: {
+			social: 'Calcola il tuo tema natale vedico e scopri la tua nakshatra e il periodo dasha attuale.',
 			title: 'Tema natale vedico gratis (Jyotish): calcolo | NatalView',
 			description:
 				'Tema natale vedico (Jyotish) gratis e senza registrazione: la carta quadrata, i nakshatra, il tuo periodo attuale (dasha) e una lettura in parole semplici.'
@@ -693,6 +696,7 @@ const it: Messages = {
 	/** The astrocartography page: the birth chart's planets as lines on a world map. */
 	astro: {
 		head: {
+			social: 'Esplora le tue linee planetarie e trova le città più adatte a te per amore, lavoro o un nuovo inizio.',
 			title: 'Astrocartografia gratis: mappa e linee | NatalView',
 			description:
 				'Astrocartografia gratis e senza registrazione: le linee dei tuoi pianeti sulla mappa del mondo, le città più adatte a te e le linee vicine a qualsiasi città.'

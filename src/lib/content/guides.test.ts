@@ -26,6 +26,8 @@ describe('guides', () => {
 		it(`${g.path} has a page, and a title and description that fit in search results`, () => {
 			expect(existsSync(`src/routes${g.path}+page.svelte`)).toBe(true);
 			expect(g.title.length).toBeLessThanOrEqual(65);
+			expect(g.social.length).toBeLessThanOrEqual(125);
+			expect(existsSync('static' + g.image)).toBe(true);
 			expect(g.description.length).toBeLessThanOrEqual(160);
 		});
 	}

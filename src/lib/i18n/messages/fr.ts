@@ -53,6 +53,7 @@ const first = (date: string) => date.replace(/^1(?=\s)/, '1er');
 // French typography: no-break space ( ) before a colon and inside « », narrow no-break space ( ) before ? ! ;
 const fr: Messages = {
 	head: {
+		social: 'Calculez votre thème astral gratuit et découvrez ce que révèlent votre Soleil, votre Lune et votre ascendant.',
 		title: 'Thème astral gratuit : calcul et interprétation | NatalView',
 		description:
 			'Thème astral (carte du ciel) gratuit et sans inscription : entrez vos date, heure et lieu de naissance pour voir votre thème exact et son interprétation.'
@@ -428,6 +429,7 @@ const fr: Messages = {
 	pair: {
 		/** Title and description of the page opened on Compatibility (/compatibility/), for search and link previews. */
 		head: {
+			social: 'Calcul de synastrie gratuit : comparez votre thème astral à celui d’une personne qui vous est chère.',
 			title: 'Synastrie gratuite : compatibilité astrologique | NatalView',
 			description:
 				'Calcul de synastrie gratuit et sans inscription : deux thèmes astraux côte à côte, les aspects entre vous et une lecture de votre compatibilité.'
@@ -538,6 +540,7 @@ const fr: Messages = {
 	/** The Vedic (Jyotish) chart page at /vedic. */
 	vedic: {
 		head: {
+			social: 'Calculez votre thème védique et découvrez votre nakshatra ainsi que votre période dasha actuelle.',
 			title: 'Thème védique gratuit (Jyotish) : calcul en ligne | NatalView',
 			description:
 				'Thème astral védique (Jyotish) gratuit et sans inscription : la carte carrée, les nakshatras, votre période actuelle (dasha) et une lecture en mots simples.'
@@ -721,6 +724,7 @@ const fr: Messages = {
 	/** The astrocartography page: the birth chart's planets as lines on a world map. */
 	astro: {
 		head: {
+			social: 'Explorez vos lignes planétaires et trouvez des villes propices à l’amour, au travail ou à un nouveau départ.',
 			title: 'Astrocartographie gratuite : carte et lignes | NatalView',
 			description:
 				'Astrocartographie gratuite et sans inscription : les lignes de vos planètes sur la carte du monde, vos meilleures villes et les lignes près de toute ville.'

@@ -11,6 +11,7 @@ export const sameAsEnglish: string[] = [
 
 const ja: Messages = {
 	head: {
+		social: '無料でホロスコープ（出生図）を作成し、わかりやすい解説が読めます。ダウンロードして、お使いのAIに渡すこともできます。',
 		title: '無料ホロスコープ作成：ネイタルチャートと解説 | NatalView',
 		description:
 			'登録不要・無料でホロスコープ（ネイタルチャート）を作成。生年月日、出生時刻、出生地を入れるだけで、正確な出生図と解説が見られます。お使いのAIに渡すこともできます。'
@@ -376,6 +377,7 @@ const ja: Messages = {
 	pair: {
 		/** Title and description of the page opened on Compatibility (/compatibility/), for search and link previews. */
 		head: {
+			social: '無料のシナストリー（相性図）で、あなたと大切な人の出生図を比べてみましょう。',
 			title: '無料の相性占い：ふたりのシナストリーチャート | NatalView',
 			description:
 				'登録不要・無料でシナストリー（相性図）を作成。ふたりのホロスコープを並べて表示し、ふたりの間のアスペクトと相性のリーディングがページ上で見られます。'
@@ -484,6 +486,7 @@ const ja: Messages = {
 	/** The Vedic (Jyotish) chart page at /vedic. */
 	vedic: {
 		head: {
+			social: '無料でインド占星術（ジョーティシュ）のホロスコープを作成。サイデリアル方式の黄道、四角いチャート、ナクシャトラ、人生の大周期がわかります。',
 			title: 'インド占星術（ジョーティシュ）の無料ホロスコープ | NatalView',
 			description:
 				'登録不要・無料でインド占星術（ジョーティシュ）のホロスコープを作成。四角いチャート、ナクシャトラ、いまの大周期（ダシャー）と、わかりやすいリーディングが見られます。'
@@ -664,6 +667,7 @@ const ja: Messages = {
 	/** The astrocartography page: the birth chart's planets as lines on a world map. */
 	astro: {
 		head: {
+			social: '無料のアストロカートグラフィーで、恋愛、仕事、家庭などのテーマごとに、惑星のラインに近く、あなたに最も合う都市を見つけましょう。',
 			title: 'アストロカートグラフィー無料作成：惑星ラインの地図 | NatalView',
 			description:
 				'登録不要・無料でアストロカートグラフィーの地図を作成。世界地図の上の惑星のライン、あなたに合う都市、どの都市の近くをどのラインが通るかがわかります。'

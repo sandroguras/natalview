@@ -42,6 +42,7 @@ const CONJUNCTIONS: Record<string, string> = { one: 'conjuncție', few: 'conjunc
 
 const ro: Messages = {
 	head: {
+		social: 'Calculează gratuit harta natală și află ce înseamnă pozițiile Soarelui, Lunii și ascendentului tău.',
 		title: 'Hartă natală gratuită: calculator cu interpretare | NatalView',
 		description:
 			'Calculator gratuit de hartă natală (astrogramă), fără cont: introdu data, ora și locul nașterii și vezi harta ta exactă cu interpretare în cuvinte simple.'
@@ -408,6 +409,7 @@ const ro: Messages = {
 	pair: {
 		/** Title and description of the page opened on Compatibility (/compatibility/), for search and link previews. */
 		head: {
+			social: 'Calculator gratuit de sinastrie: compară harta ta natală cu cea a unei persoane dragi.',
 			title: 'Calculator de sinastrie gratuit: compatibilitate | NatalView',
 			description:
 				'Calculator gratuit de sinastrie, fără cont: două hărți natale una lângă alta, aspectele dintre voi și o interpretare a compatibilității chiar pe pagină.'
@@ -518,6 +520,7 @@ const ro: Messages = {
 	/** The Vedic (Jyotish) chart page at /vedic. */
 	vedic: {
 		head: {
+			social: 'Descoperă harta ta natală vedică, nakshatra Lunii și perioada dasha prin care treci acum.',
 			title: 'Hartă natală vedică (Jyotish): calculator gratuit | NatalView',
 			description:
 				'Calculator gratuit de hartă natală vedică (Jyotish), fără cont: harta pătrată, nakshatrele, perioada ta actuală (dasha) și o interpretare în cuvinte simple.'
@@ -700,6 +703,7 @@ const ro: Messages = {
 	/** The astrocartography page: the birth chart's planets as lines on a world map. */
 	astro: {
 		head: {
+			social: 'Vezi liniile planetelor tale pe hartă și găsește orașe potrivite pentru dragoste, carieră sau o nouă casă.',
 			title: 'Astrocartografie gratuită: harta și liniile tale | NatalView',
 			description:
 				'Calculator gratuit de astrocartografie, fără cont: liniile planetelor tale pe harta lumii, cele mai bune orașe pentru tine și liniile din jurul oricărui oraș.'

@@ -2,6 +2,8 @@
 	import { onMount, tick, untrack } from 'svelte';
 	import { track } from '$lib/analytics';
 	import { BODY_GLYPHS } from '$lib/astro/glyphs';
+	import GlobePreview from '$lib/map/GlobePreview.svelte';
+	import { warmChart } from '$lib/form/warmChart';
 	import { initEphemeris } from '$lib/astro/ephemeris';
 	import { buildLines, lineDistance, skyAt, type LineKind, type MapLine, type MapPlanet } from '$lib/astro/lines';
 	import { DEFAULT_SETTINGS, type Chart, type Zodiac } from '$lib/astro/types';
@@ -143,6 +145,9 @@
 
 	let mapBox = $state<HTMLElement>();
 	let engine: Engine | null = null;
+	let mapStarting = false;
+	let mapDrawn = $state(false);
+	const prepareChart = warmChart(undefined, startMap);
 	/** The globe first: the flat map is one tap away. */
 	let projection = $state<Projection>('globe');
 	let phone = $state(false);
@@ -172,12 +177,6 @@
 		const onResize = () => (phone = isPhoneLayout());
 		window.addEventListener('resize', onResize);
 		people.load();
-		// The map first: on a slow connection the ephemeris (2 MB) held it back. Only a cast needs the ephemeris, and it
-		// starts it itself if the map is still loading (a linked chart does so at once).
-		void startMap()
-			.then(() => engine?.drawn)
-			.then(() => initEphemeris())
-			.catch(() => {});
 		if (readMapHash(location.hash)) void openShared();
 		else {
 			clearChartLink();
@@ -199,7 +198,8 @@
 
 	/** The map itself loads beside the form (MapLibre and the first tiles), so it is there when the form is cast. */
 	async function startMap() {
-		if (!mapBox) return;
+		if (!mapBox || mapStarting || engine) return;
+		mapStarting = true;
 		try {
 			const { createEngine } = await import('$lib/map/engine');
 			const e = await createEngine(mapBox, {
@@ -214,12 +214,17 @@
 			});
 			if (!mapBox) return e.destroy();
 			engine = e;
+			void e.drawn.then(() => {
+				if (engine === e) mapDrawn = true;
+			});
 			if (result) {
 				engine.setLines(result.lines, result.second?.lines);
 				showTheme(false);
 			}
 		} catch {
 			// No WebGL or no map file: the table still works.
+		} finally {
+			mapStarting = false;
 		}
 	}
 
@@ -272,6 +277,7 @@
 
 	async function cast(fromLink = false, second: BirthFormValue | null = null) {
 		const id = ++seq;
+		void startMap();
 		let list: MapCity[];
 		try {
 			[, list] = await Promise.all([initEphemeris(), cities()]);
@@ -857,6 +863,7 @@
 				</div>
 			{/if}
 			<div class="mapbox" bind:this={mapBox} role="region" aria-label={am.map.label}>
+				{#if !mapDrawn && !result}<GlobePreview />{/if}
 				{#if result}
 					<div class="over">
 						{#if labels}
@@ -873,7 +880,7 @@
 				{/if}
 			</div>
 		</div>
-		<div class="panel chart-panel">
+		<div class="panel chart-panel" {@attach prepareChart}>
 			{#if result}
 				<!-- The switch stays over the map: the same birth on the other pages. -->
 				<HomeTabs

@@ -9,6 +9,7 @@ const ordinal = (n: number) => {
 
 const en = {
 	head: {
+		social: 'Calculate your free birth chart and read what your Sun, Moon and rising signs mean. No signup needed.',
 		title: 'Free birth chart calculator with a reading | NatalView',
 		description:
 			'Free natal chart calculator, no signup. Enter your birth date, time and place to see your exact chart with a free reading, or download it for your own AI.'
@@ -397,6 +398,7 @@ const en = {
 	pair: {
 		/** Title and description of the page opened on Compatibility (/compatibility/), for search and link previews. */
 		head: {
+			social: 'Compare two birth charts and get a free reading for love, friendship or work.',
 			title: 'Synastry calculator: free compatibility chart | NatalView',
 			description:
 				'Free synastry chart calculator, no signup. See two birth charts side by side, the aspects between you and a compatibility reading right on the page.'
@@ -514,6 +516,7 @@ const en = {
 	/** The Vedic (Jyotish) chart page at /vedic. */
 	vedic: {
 		head: {
+			social: 'Explore your sidereal chart, nakshatras and current dasha with a free Jyotish reading.',
 			title: 'Vedic birth chart calculator, free (Jyotish) | NatalView',
 			description:
 				'Free Vedic birth chart calculator (Jyotish), no signup. See your square chart, nakshatras and current period (dasha), with a reading in plain words.'
@@ -722,6 +725,7 @@ const en = {
 	/** The astrocartography page: the birth chart's planets as lines on a world map. */
 	astro: {
 		head: {
+			social: 'Find cities near your planetary lines and explore what each place could mean for home, work or love.',
 			title: 'Astrocartography calculator: free map and lines | NatalView',
 			description:
 				'Free astrocartography calculator, no signup. See your planets’ lines on the world map, the cities that suit you best and which lines run near any city.'

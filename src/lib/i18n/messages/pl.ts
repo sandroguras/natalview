@@ -57,6 +57,7 @@ const inSign = (sign: string) => IN_SIGN[sign] ?? `w znaku ${sign}`;
 
 const pl: Messages = {
 	head: {
+		social: 'Oblicz swój horoskop urodzeniowy i sprawdź, co oznaczają pozycje Słońca, Księżyca i ascendentu.',
 		title: 'Horoskop urodzeniowy za darmo: kalkulator online | NatalView',
 		description:
 			'Darmowy kalkulator horoskopu urodzeniowego, bez rejestracji: podaj datę, godzinę i miejsce urodzenia, a zobaczysz dokładny kosmogram z interpretacją.'
@@ -423,6 +424,7 @@ const pl: Messages = {
 	pair: {
 		/** Title and description of the page opened on Compatibility (/compatibility/), for search and link previews. */
 		head: {
+			social: 'Darmowy kalkulator synastrii: porównaj swój horoskop urodzeniowy z horoskopem bliskiej ci osoby.',
 			title: 'Synastria online za darmo: horoskop partnerski | NatalView',
 			description:
 				'Darmowy kalkulator synastrii, bez rejestracji: dwa horoskopy urodzeniowe obok siebie, aspekty między wami i odczyt waszej zgodności od razu na stronie.'
@@ -533,6 +535,7 @@ const pl: Messages = {
 	/** The Vedic (Jyotish) chart page at /vedic. */
 	vedic: {
 		head: {
+			social: 'Oblicz swój horoskop wedyjski. Poznaj swoją nakszatrę i sprawdź, jaki okres życia teraz trwa.',
 			title: 'Horoskop wedyjski (Jyotish) za darmo: kalkulator | NatalView',
 			description:
 				'Darmowy kalkulator horoskopu wedyjskiego (Jyotish), bez rejestracji: kwadratowy horoskop, nakszatry, obecny okres (dasza) i odczyt w prostych słowach.'
@@ -714,6 +717,7 @@ const pl: Messages = {
 	/** The astrocartography page: the birth chart's planets as lines on a world map. */
 	astro: {
 		head: {
+			social: 'Zobacz linie planet na mapie świata i odkryj miasta, które sprzyjają miłości, pracy lub przeprowadzce.',
 			title: 'Astrokartografia online za darmo: mapa i linie | NatalView',
 			description:
 				'Darmowy kalkulator astrokartografii, bez rejestracji: linie twoich planet na mapie świata, najlepsze dla ciebie miasta i linie blisko każdego miasta.'

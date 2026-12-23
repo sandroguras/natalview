@@ -10,6 +10,8 @@ export default {
 	preprocess: vitePreprocess(),
 	kit: {
 		adapter: adapter(),
+		// Inline small component styles to avoid a separate blocking request for each on first paint.
+		inlineStyleThreshold: 6000,
 		prerender: {
 			// "#compatibility" names the home page's Compatibility tab, which the page opens itself (src/lib/form/homeTabs.ts),
 			// so no element carries that id. Any other missing "#…" still fails the build.

@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import en from './messages/en';
 import { headFor, sitePageOf } from './head';
@@ -24,7 +25,12 @@ describe('headFor', () => {
 		expect(headFor('en', en).canonical).toBe('https://natalview.com/');
 	});
 	it('names the site NatalView for link previews, with the page language', () => {
-		expect(headFor('en', en).og).toEqual({ siteName: 'NatalView', locale: 'en_US' });
+		expect(headFor('en', en).og).toEqual({
+			siteName: 'NatalView',
+			locale: 'en_US',
+			image: 'https://natalview.com/brand/og/home-en.jpg',
+			description: en.head.social
+		});
 		expect(headFor('pt', en).og.locale).toBe('pt_BR');
 	});
 	it('keeps the home page as it was when no page is named', () => {
@@ -77,10 +83,13 @@ describe.each(LOCALES)('%s titles and descriptions in search results', (locale) 
 		const m = await loadMessages(locale);
 		const heads = SITE_PAGES.map((page) => headFor(locale, m, page));
 		for (const h of heads) {
+			expect(h.og.description.length).toBeLessThanOrEqual(125);
+			expect(existsSync('static' + new URL(h.og.image).pathname)).toBe(true);
 			expect(h.title, h.title).toMatch(/ \| NatalView$/);
 			expect(h.title.length, h.title).toBeLessThanOrEqual(wide ? 40 : 61);
 			expect(h.description.length, h.description).toBeLessThanOrEqual(wide ? 95 : 160);
 		}
+		expect(new Set(heads.map((h) => h.og.image)).size).toBe(SITE_PAGES.length);
 		expect(new Set(heads.map((h) => h.title)).size).toBe(SITE_PAGES.length);
 		expect(new Set(heads.map((h) => h.description)).size).toBe(SITE_PAGES.length);
 	});
