@@ -1,5 +1,6 @@
 <script lang="ts">
 	import '../app.css';
+	import { retryStartup } from '$lib/ui/retryStartup';
 	import { onMount } from 'svelte';
 	import { inject } from '@vercel/analytics';
 	import { dev } from '$app/environment';
@@ -22,6 +23,7 @@
 	let sky = $state<'astrolabe' | 'stars' | 'off' | null>(null);
 
 	onMount(() => {
+		window.removeEventListener('vite:preloadError', retryStartup);
 		const bg = new URLSearchParams(location.search).get('bg');
 		sky = bg === 'stars' || bg === 'off' ? bg : 'astrolabe';
 		// Local production previews and independent hosts don't serve Vercel's analytics script.

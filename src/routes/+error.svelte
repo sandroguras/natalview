@@ -24,14 +24,15 @@
 
 <svelte:head>
 	<title>{missing ? m.notFound.title : m.notFound.error} · {SITE_NAME}</title>
-	<meta name="robots" content="noindex" />
+	<!-- A transient client error must not deindex a successfully served page. -->
+	{#if missing}<meta name="robots" content="noindex" />{/if}
 </svelte:head>
 
 <SiteHeader lost />
 
 <!-- Every link here loads its page afresh: the language of a missing page is read from its address once
      (src/routes/+layout.ts), so it must not carry over to the next page. -->
-<main class="lost" data-sveltekit-reload>
+<main class="lost" data-sveltekit-reload data-nosnippet>
 	<p class="code" aria-hidden="true">{page.status}</p>
 	<h1>{heading}</h1>
 	<p class="lede">{missing ? m.notFound.lede : m.notFound.errorLede}</p>
