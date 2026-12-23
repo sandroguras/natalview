@@ -158,7 +158,12 @@
    both dimensions so an ultrawide window with little height stays comfortable. */
 html {
   background: var(--bg);
-  font-size: max(clamp(1rem, 0.759rem + 0.268vw, 1.1875rem), min(4rem, 0.25rem + 0.78vw, 0.25rem + 1.39svh));
+  /* Above 4K, let the 100rem layout grow to about 94% of an 8K screen. */
+  font-size: max(
+    clamp(1rem, 0.759rem + 0.268vw, 1.1875rem),
+    min(4rem, 0.25rem + 0.78vw, 0.25rem + 1.39svh),
+    min(4.5rem, 1vw - 0.25rem, 1.78svh - 0.25rem)
+  );
 }
 body {
   margin: 0;
