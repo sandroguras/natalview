@@ -29,6 +29,7 @@ export const sameAsEnglish: string[] = [
 
 const es: Messages = {
 	head: {
+		social: 'Calcula tu carta natal gratis y descubre qué significan tu signo solar, tu Luna y tu ascendente.',
 		title: 'Carta natal gratis: calcula tu carta astral | NatalView',
 		description:
 			'Calcula tu carta natal (carta astral) gratis y sin registro: introduce tu fecha, hora y lugar de nacimiento y mira tu carta exacta con una lectura gratuita.'
@@ -401,6 +402,7 @@ const es: Messages = {
 	pair: {
 		/** Title and description of the page opened on Compatibility (/compatibility/), for search and link previews. */
 		head: {
+			social: 'Calculadora de sinastría gratis: compara tu carta natal con la de alguien que te importa.',
 			title: 'Sinastría gratis: calcula la compatibilidad | NatalView',
 			description:
 				'Calculadora de sinastría gratis y sin registro: dos cartas natales una junto a la otra, los aspectos entre ellas y una lectura de compatibilidad en la página.'
@@ -510,6 +512,7 @@ const es: Messages = {
 	/** The Vedic (Jyotish) chart page at /vedic. */
 	vedic: {
 		head: {
+			social: 'Calcula tu carta natal védica y descubre tu nakshatra y el período dasha que estás viviendo.',
 			title: 'Carta natal védica gratis (Jyotish): calculadora | NatalView',
 			description:
 				'Carta natal védica (Jyotish) gratis y sin registro: la carta cuadrada, los nakshatras, tu periodo actual (dasha) y una lectura en palabras sencillas.'
@@ -692,6 +695,7 @@ const es: Messages = {
 	/** The astrocartography page: the birth chart's planets as lines on a world map. */
 	astro: {
 		head: {
+			social: 'Explora tus líneas planetarias y encuentra ciudades que favorezcan el amor, el trabajo o una mudanza.',
 			title: 'Astrocartografía gratis: mapa y líneas | NatalView',
 			description:
 				'Astrocartografía gratis y sin registro: las líneas de tus planetas en el mapa del mundo, las ciudades que mejor te van y las líneas cerca de cualquier ciudad.'

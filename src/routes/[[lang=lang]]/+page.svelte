@@ -2,6 +2,7 @@
 	import { onMount, tick, untrack } from 'svelte';
 	import { fade } from 'svelte/transition';
 	import { cubicInOut } from 'svelte/easing';
+	import { warmChart } from '$lib/form/warmChart';
 	import { initEphemeris } from '$lib/astro/ephemeris';
 	import { DEFAULT_SETTINGS, type Chart } from '$lib/astro/types';
 	import { track } from '$lib/analytics';
@@ -176,6 +177,8 @@
 	let tabB = $state<BirthFormValue>(blankForm());
 	/** The chips need the ephemeris; until it loads they read "First person" / "Second person". */
 	let engineReady = $state(false);
+	const markReady = () => (engineReady = true);
+	const prepareChart = warmChart(markReady);
 	const signA = $derived(engineReady ? formSunSign(form, form.settings.zodiac) : null);
 	const signB = $derived(engineReady ? formSunSign(tabB, form.settings.zodiac) : null);
 	const chips = $derived(chipLabels(signA, signB, msg));
@@ -223,7 +226,9 @@
 		set('meta[name="description"]', 'content', h.description);
 		set('meta[property="og:url"]', 'content', h.canonical);
 		set('meta[property="og:title"]', 'content', h.title);
-		set('meta[property="og:description"]', 'content', h.description);
+		set('meta[property="og:description"]', 'content', h.og.description);
+		set('meta[property="og:image"]', 'content', h.og.image);
+		set('meta[property="og:image:alt"]', 'content', h.title);
 	});
 
 	// Transits: one sky state per chart (off, today); a new chart, a link or a language switch starts over.
@@ -340,10 +345,6 @@
 		people.load();
 		reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 		if (reduced) swap = { duration: 0, easing: cubicInOut };
-		initEphemeris().then(
-			() => (engineReady = true),
-			() => (engineError = msg.errors.engine)
-		);
 		// Telegram adds its launch parameters to the fragment; drop them before anything else reads the address.
 		// SvelteKit's replaceState throws here (the router is not ready yet), so the history API it is.
 		const clean = withoutTelegramParams(location.hash);
@@ -373,6 +374,8 @@
 			} catch {}
 		}
 		window.addEventListener('hashchange', openShared);
+		// Saved people and restored forms can show sign chips before the first interaction.
+		if (people.list.length || form.date || tabB.date) void initEphemeris().then(markReady, () => {});
 		const forgetPlace = keepPlace();
 		return () => {
 			forgetPlace();
@@ -485,6 +488,7 @@
 		// castForm builds the chart synchronously, so the ephemeris loads first.
 		try {
 			await initEphemeris();
+			engineReady = true;
 		} catch {
 			engineError = msg.errors.engine;
 			return;
@@ -729,6 +733,7 @@
 	async function castPairFromTab() {
 		try {
 			await initEphemeris();
+			engineReady = true;
 		} catch {
 			engineError = msg.errors.engine;
 			return;
@@ -988,11 +993,12 @@
 		</div>
 		<div
 			class="panel chart-panel"
+			{@attach prepareChart}
 			bind:this={panelEl}
 			style:align-self={pins && 'start'}
 			style:margin-top={pins && `${pins.panel}px`}
 		>
-			{#if engineError}<p class="err">{engineError}</p>{/if}
+			{#if engineError}<p class="err" role="alert"><span data-nosnippet>{engineError}</span></p>{/if}
 			{#if linkNote}<p class="link-note">{linkNote}</p>{/if}
 			{#if showResult && chart && meta && share}
 				<!-- The switch stays over a chart: the same birth as a Vedic chart, or a second person for Match. -->
@@ -1221,6 +1227,11 @@
 		/* Center the wheel alone below the header, excluding controls added after casting.
 		   The percentage in the margin resolves against this grid column's width. */
 		margin-top: max(0px, (100svh - 4.625rem - 1.625rem - min(100%, var(--wheel-size))) / 2);
+	}
+	@media (min-width: 108em) and (min-height: 60em) {
+		.stage {
+			--wheel-size: min(85svh, 56.25rem);
+		}
 	}
 	.stage :global(svg) {
 		position: relative;

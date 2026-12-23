@@ -188,6 +188,15 @@ const PALETTE = {
 };
 type Palette = (typeof PALETTE)['dark'];
 const PLACES: ExpressionSpecification = ['<=', ['get', 'rank'], ['step', ['zoom'], 1, 4, 3, 5, 5, 6, 7, 7, 9]];
+const placeSize = (scale: number): ExpressionSpecification => [
+	'interpolate',
+	['linear'],
+	['zoom'],
+	3.5,
+	10 * scale,
+	9,
+	13 * scale
+];
 const skyOf = (c: Palette) => ({
 	'sky-color': c.space,
 	'horizon-color': c.atmo,
@@ -278,7 +287,7 @@ function baseStyle(c: Palette, data: string, projection: Projection, locale: str
 					'symbol-sort-key': ['get', 'rank'],
 					'text-field': ['coalesce', ['get', `name_${locale}`], ['get', 'name']],
 					'text-font': ['Noto Sans Regular'],
-					'text-size': ['interpolate', ['linear'], ['zoom'], 3.5, 10, 9, 13],
+					'text-size': placeSize(1),
 					'text-padding': 4
 				},
 				paint: { 'text-color': c.label, 'text-halo-color': c.halo, 'text-halo-width': 1.2 }
@@ -447,22 +456,34 @@ export async function createEngine(box: HTMLElement, opts: EngineOptions): Promi
 	canvas.setAttribute('aria-hidden', 'true');
 	box.appendChild(canvas);
 	const ctx = canvas.getContext('2d')!;
+	// Overlay coordinates use sixteenths of a rem, keeping the labels, collision boxes and
+	// touch targets together. Only MapLibre and the canvas backing store use screen pixels.
+	let scale = 1;
 	let W = 1,
 		H = 1,
 		dpr = 1;
 	const resize = () => {
 		const r = box.getBoundingClientRect();
-		dpr = Math.min(2, devicePixelRatio || 1);
-		W = r.width;
-		H = r.height;
+		scale = parseFloat(getComputedStyle(document.documentElement).fontSize) / 16;
+		dpr = Math.min(2, devicePixelRatio || 1) * scale;
+		W = r.width / scale;
+		H = r.height / scale;
 		canvas.width = Math.round(W * dpr);
 		canvas.height = Math.round(H * dpr);
-		canvas.style.width = `${W}px`;
-		canvas.style.height = `${H}px`;
+		canvas.style.width = `${r.width}px`;
+		canvas.style.height = `${r.height}px`;
 	};
 	const sizer = new ResizeObserver(() => {
+		const previousScale = scale;
 		resize();
 		map.resize();
+		if (ready && previousScale !== scale) {
+			map.setLayoutProperty('places', 'text-size', placeSize(scale));
+			for (const L of all.values()) {
+				map.setPaintProperty(`ln-${L.key}`, 'line-width', (L.second ? 1.25 : 2) * scale);
+				if (L.second) map.setPaintProperty(`ln-${L.key}`, 'line-gap-width', 2.5 * scale);
+			}
+		}
 		labelled = false;
 		// At the world view the world fits the new box (a phone's map is shorter on the form than over the places).
 		if (!picked && !map.isMoving()) map.jumpTo({ zoom: worldZoom() });
@@ -562,11 +583,11 @@ export async function createEngine(box: HTMLElement, opts: EngineOptions): Promi
 			}
 		}
 		const p = map.project([lon, lat]);
-		return [p.x, p.y];
+		return [p.x / scale, p.y / scale];
 	};
-	const worldPx = () => 512 * 2 ** map.getZoom();
+	const worldPx = () => (512 * 2 ** map.getZoom()) / scale;
 	const worldZoom = () =>
-		proj === 'globe' ? Math.log2((1.04 * Math.min(W, H) * Math.PI) / 512) : Math.log2(Math.max(W / 512, H / 400));
+		Math.log2(scale * (proj === 'globe' ? (1.04 * Math.min(W, H) * Math.PI) / 512 : Math.max(W / 512, H / 400)));
 	// The whole world to begin with (the globe filling the box), now that its size is known.
 	map.jumpTo({ zoom: worldZoom() });
 
@@ -583,7 +604,7 @@ export async function createEngine(box: HTMLElement, opts: EngineOptions): Promi
 		let dx = Math.abs(b[0] - a[0]);
 		dx = Math.min(dx, ws - dx);
 		const u1 = Math.hypot(dx, b[1] - a[1]),
-			w0 = Math.max(W, H),
+			w0 = Math.max(W, H) * scale,
 			w1 = w0 / 2 ** (zoom - z0);
 		let S: number;
 		if (u1 < 1) S = Math.abs(Math.log(w1 / w0)) / RHO;
@@ -629,7 +650,9 @@ export async function createEngine(box: HTMLElement, opts: EngineOptions): Promi
 				paint: { 'line-color': L.color, 'line-width': 6, 'line-blur': 5, 'line-opacity': 0 }
 			});
 			// The second person's line: two thin lines side by side.
-			const width = L.second ? { 'line-width': 1.25, 'line-gap-width': 2.5 } : { 'line-width': 2 };
+			const width = L.second
+				? { 'line-width': 1.25 * scale, 'line-gap-width': 2.5 * scale }
+				: { 'line-width': 2 * scale };
 			map.addLayer({
 				id: `ln-${L.key}`,
 				type: 'line',
@@ -681,6 +704,7 @@ export async function createEngine(box: HTMLElement, opts: EngineOptions): Promi
 	}
 	map.on('style.load', () => {
 		ready = true;
+		if (scale !== 1) map.setLayoutProperty('places', 'text-size', placeSize(scale));
 		addLayers();
 	});
 
@@ -862,7 +886,7 @@ export async function createEngine(box: HTMLElement, opts: EngineOptions): Promi
 		}
 		const centre: LonLat = Math.abs(A) > 1e-12 ? [cx / (3 * A), cy / (3 * A)] : [p.lon, p.lat];
 		// The view: the outline and the nearest stretch of each of its lines, zooming out up to 16 times for them.
-		const pad = Math.min(W, H) * 0.2;
+		const pad = Math.min(W, H) * scale * 0.2;
 		const bounds = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
 		const fit = (b: number[]) =>
 			map.cameraForBounds(
@@ -1000,7 +1024,7 @@ export async function createEngine(box: HTMLElement, opts: EngineOptions): Promi
 			if (st.v > 0.5) {
 				const q = screen(st.c.lon, st.c.lat);
 				if (!q) continue;
-				const d = Math.hypot(q[0] - e.point.x, q[1] - e.point.y);
+				const d = Math.hypot(q[0] - e.point.x / scale, q[1] - e.point.y / scale);
 				if (d < bd) {
 					bd = d;
 					best = st.c;
@@ -1277,7 +1301,7 @@ export async function createEngine(box: HTMLElement, opts: EngineOptions): Promi
 			else hi = m;
 		}
 		const top = map.project([c.lng, c.lat + dir * lo]);
-		return { x: cp.x, y: cp.y, r: Math.hypot(top.x - cp.x, top.y - cp.y) };
+		return { x: cp.x / scale, y: cp.y / scale, r: Math.hypot(top.x - cp.x, top.y - cp.y) / scale };
 	}
 	/** Where the picked city's name is written this frame (drawn over the dotted lines). */
 	let cityName: { x: number; y: number; w: number; a: number } | null = null;

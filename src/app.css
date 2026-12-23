@@ -154,11 +154,13 @@
 * {
   box-sizing: border-box;
 }
-/* Fluid type scale: 16px up to a 1440px-wide window, rising to 19px at 2560px. Everything else is in rem/em,
-   so the whole layout scales with it and with the reader's own browser font size. */
+/* Keep the compact scale on laptops. On large screens scale the rem-based layout with
+   both dimensions so an ultrawide window with little height stays comfortable. */
 html {
   background: var(--bg);
-  font-size: clamp(1rem, 0.759rem + 0.268vw, 1.1875rem);
+  /* At 16:9, fit 60rem vertically so the 100rem layout occupies 93.75% of the width.
+     Limit growth by the shorter dimension and keep the reader's minimum font size. */
+  font-size: max(clamp(1rem, 0.759rem + 0.268vw, 1.1875rem), min(4.5rem, 0.9375vw, 100svh / 60));
 }
 body {
   margin: 0;

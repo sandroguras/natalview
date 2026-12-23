@@ -2,7 +2,19 @@
 	import { onMount } from 'svelte';
 	import { BODY_GLYPHS } from '$lib/astro/glyphs';
 	import { drawPlanet, drawPlanetGlyph } from './drawPlanet';
-	import { createStars, easeToward, flybyFrame, mulberry32, parallaxShift, PLANETS, project, stepStars, wrapY, type Flyby, type Star } from './starfield';
+	import {
+		createStars,
+		easeToward,
+		flybyFrame,
+		mulberry32,
+		parallaxShift,
+		PLANETS,
+		project,
+		stepStars,
+		wrapY,
+		type Flyby,
+		type Star
+	} from './starfield';
 
 	let { mode }: { mode: 'astrolabe' | 'stars' } = $props();
 	let canvas: HTMLCanvasElement;
@@ -38,9 +50,10 @@
 		};
 
 		function resize() {
-			const dpr = Math.min(2, window.devicePixelRatio || 1);
 			w = window.innerWidth;
 			h = window.innerHeight;
+			// Bound the decorative canvas to a 4K backing store even on 8K and high-DPI displays.
+			const dpr = Math.min(2, window.devicePixelRatio || 1, Math.sqrt((3840 * 2160) / Math.max(1, w * h)));
 			canvas.width = Math.round(w * dpr);
 			canvas.height = Math.round(h * dpr);
 			ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -93,7 +106,16 @@
 					drawPlanet(ctx!, flyby.planet, f.x, y, f.r, colors.metal, colors.bg, alpha);
 					ctx!.filter = 'none';
 					// Its glyph in focus on top, so you can tell which planet is passing.
-					drawPlanetGlyph(ctx!, BODY_GLYPHS[flyby.planet].glyph, f.x, y, f.r, colors.metal, colors.bg, alpha * 1.6);
+					drawPlanetGlyph(
+						ctx!,
+						BODY_GLYPHS[flyby.planet].glyph,
+						f.x,
+						y,
+						f.r,
+						colors.metal,
+						colors.bg,
+						alpha * 1.6
+					);
 				}
 			}
 			ctx!.globalAlpha = 1;
@@ -139,5 +161,13 @@
 <canvas bind:this={canvas} class="sky" aria-hidden="true"></canvas>
 
 <style>
-	.sky { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: -1; pointer-events: none; display: block; }
+	.sky {
+		position: fixed;
+		inset: 0;
+		width: 100vw;
+		height: 100vh;
+		z-index: -1;
+		pointer-events: none;
+		display: block;
+	}
 </style>

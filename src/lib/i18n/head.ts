@@ -8,7 +8,7 @@ export interface Head {
 	canonical: string;
 	alternates: { hreflang: string; href: string }[];
 	/** Open Graph: what link previews (Telegram, iMessage, Facebook, Threads…) show. */
-	og: { siteName: string; locale: string };
+	og: { siteName: string; locale: string; image: string; description: string };
 }
 
 /**
@@ -16,7 +16,19 @@ export interface Head {
  * ("Natalview"), next to "NatalView" in the title.
  */
 const OG_LOCALE: Record<Locale, string> = {
-	en: 'en_US', ru: 'ru_RU', uk: 'uk_UA', pl: 'pl_PL', ro: 'ro_RO', it: 'it_IT', es: 'es_ES', pt: 'pt_BR', fr: 'fr_FR', de: 'de_DE', tr: 'tr_TR', zh: 'zh_CN', ja: 'ja_JP'
+	en: 'en_US',
+	ru: 'ru_RU',
+	uk: 'uk_UA',
+	pl: 'pl_PL',
+	ro: 'ro_RO',
+	it: 'it_IT',
+	es: 'es_ES',
+	pt: 'pt_BR',
+	fr: 'fr_FR',
+	de: 'de_DE',
+	tr: 'tr_TR',
+	zh: 'zh_CN',
+	ja: 'ja_JP'
 };
 
 /**
@@ -26,13 +38,25 @@ const OG_LOCALE: Record<Locale, string> = {
 export function headFor(locale: Locale, m: Messages, page: SitePage = 'home'): Head {
 	const alternates = LOCALES.map((l) => ({ hreflang: HREFLANG[l], href: SITE_URL + pagePath(l, page) }));
 	alternates.push({ hreflang: 'x-default', href: SITE_URL + pagePath('en', page) });
-	const text = page === 'vedic' ? m.vedic.head : page === 'astrocartography' ? m.astro.head : page === 'compatibility' ? m.pair.head : m.head;
+	const text =
+		page === 'vedic'
+			? m.vedic.head
+			: page === 'astrocartography'
+				? m.astro.head
+				: page === 'compatibility'
+					? m.pair.head
+					: m.head;
 	return {
 		title: text.title,
 		description: text.description,
 		canonical: SITE_URL + pagePath(locale, page),
 		alternates,
-		og: { siteName: SITE_NAME, locale: OG_LOCALE[locale] }
+		og: {
+			siteName: SITE_NAME,
+			locale: OG_LOCALE[locale],
+			image: `${SITE_URL}/brand/og/${page}-${locale}.jpg`,
+			description: text.social
+		}
 	};
 }
 

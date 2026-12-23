@@ -4,7 +4,7 @@
 	import { i18n } from '$lib/i18n/locale.svelte';
 	import { pagePath, type SitePage } from '$lib/i18n/locales';
 	import { visitor } from '$lib/i18n/visitor.svelte';
-	import { SITE_NAME } from '$lib/site';
+	import Wordmark from './Wordmark.svelte';
 	import LanguageSwitcher from './LanguageSwitcher.svelte';
 	import ThemeToggle from './ThemeToggle.svelte';
 	import { people } from '$lib/people/store.svelte';
@@ -21,12 +21,6 @@
 	const peopleButton = $derived(!lost && !guide && people.list.length > 0);
 </script>
 
-<!-- The logo in both themes: the page shows the one that matches (gold on night, rust on paper). -->
-{#snippet logo()}
-	<img class="logo dark" src="/brand/logo-dark.webp" alt={SITE_NAME} width="510" height="160" />
-	<img class="logo light" src="/brand/logo-light.webp" alt={SITE_NAME} width="513" height="160" />
-{/snippet}
-
 <header class="top">
 	<!-- Elsewhere than the home page, the logo leads back to it (the Western chart). -->
 	{#if lost || guide || page === 'vedic' || page === 'astrocartography'}
@@ -37,10 +31,10 @@
 			data-warm
 			{@attach warmLink}
 		>
-			{@render logo()}
+			<span class="logo"><Wordmark /></span>
 		</a>
 	{:else}
-		<div class="word">{@render logo()}</div>
+		<div class="word"><span class="logo"><Wordmark /></span></div>
 	{/if}
 	<div class="right" class:crowded={peopleButton}>
 		<!-- In English only, so it loads afresh: the page's language is set with the page (src/hooks.server.ts). -->
@@ -99,15 +93,9 @@
 	   way: its box narrows and the picture scales down inside it, never the buttons below 44 px. */
 	.logo {
 		display: block;
-		height: 3.25rem;
-		width: auto;
+		height: 2.625rem;
+		width: 11.75rem;
 		max-width: 100%;
-		object-fit: contain;
-		object-position: left center;
-	}
-	:global(:root[data-theme='light']) .logo.dark,
-	:global(:root:not([data-theme='light'])) .logo.light {
-		display: none;
 	}
 	.home {
 		color: inherit;
@@ -205,6 +193,7 @@
 			justify-content: center;
 		}
 		.logo {
+			width: 9.5rem;
 			height: 2.75rem;
 		}
 	}

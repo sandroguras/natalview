@@ -31,6 +31,7 @@ const yours = (body: string) => (['Lua', 'Vênus', 'Lilith', 'Fortuna'].includes
 
 const pt: Messages = {
 	head: {
+		social: 'Calcule seu mapa astral grátis e entenda o significado do seu signo solar, da Lua e do ascendente.',
 		title: 'Mapa astral grátis online, com interpretação | NatalView',
 		description:
 			'Calcule seu mapa astral grátis e sem cadastro: informe data, hora e local de nascimento e veja seu mapa exato com uma leitura, ou baixe para usar com a sua IA.'
@@ -403,6 +404,7 @@ const pt: Messages = {
 	pair: {
 		/** Title and description of the page opened on Compatibility (/compatibility/), for search and link previews. */
 		head: {
+			social: 'Calculadora de sinastria grátis: compare seu mapa astral com o de alguém especial para você.',
 			title: 'Sinastria grátis: calcule a compatibilidade | NatalView',
 			description:
 				'Calculadora de sinastria grátis e sem cadastro: dois mapas astrais lado a lado, os aspectos entre vocês e uma leitura da compatibilidade aqui mesmo na página.'
@@ -512,6 +514,7 @@ const pt: Messages = {
 	/** The Vedic (Jyotish) chart page at /vedic. */
 	vedic: {
 		head: {
+			social: 'Calcule seu mapa védico e descubra sua nakshatra e o período dasha atual.',
 			title: 'Mapa astral védico grátis (Jyotish): calculadora | NatalView',
 			description:
 				'Calculadora de mapa astral védico (Jyotish) grátis e sem cadastro: o mapa quadrado, os nakshatras, seu período atual (dasha) e uma leitura em palavras simples.'
@@ -694,6 +697,7 @@ const pt: Messages = {
 	/** The astrocartography page: the birth chart's planets as lines on a world map. */
 	astro: {
 		head: {
+			social: 'Veja suas linhas planetárias e encontre cidades favoráveis para o amor, a carreira ou uma mudança.',
 			title: 'Astrocartografia grátis: mapa e linhas | NatalView',
 			description:
 				'Astrocartografia grátis e sem cadastro: as linhas dos seus planetas no mapa, as cidades que mais combinam com você e as linhas perto de qualquer cidade.'

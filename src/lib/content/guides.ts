@@ -9,6 +9,8 @@ export interface GuidePage {
 	heading: string;
 	title: string;
 	description: string;
+	social: string;
+	image: string;
 }
 
 export interface Guide extends GuidePage {
@@ -18,6 +20,8 @@ export interface Guide extends GuidePage {
 
 export const AI_GUIDE: Guide = {
 	path: '/guides/birth-chart-chatgpt/',
+	social: 'Copy your chart into ChatGPT or Claude, ask better questions and check the answers with a worked example.',
+	image: '/brand/og/birth-chart-chatgpt-en.jpg',
 	heading: 'How to give your birth chart to ChatGPT or Claude',
 	title: 'How to give your birth chart to ChatGPT or Claude | NatalView',
 	description:
@@ -31,6 +35,8 @@ export const GUIDES: readonly Guide[] = [AI_GUIDE];
 /** The list of the guides, "Blog" on the site (the link in the header and the footer). */
 export const BLOG: GuidePage = {
 	path: '/guides/',
+	social: 'Learn how to calculate your birth chart, understand placements and check an AI reading.',
+	image: '/brand/og/guides-en.jpg',
 	heading: 'Blog',
 	title: 'Blog: guides to your birth chart | NatalView',
 	description:
@@ -83,7 +89,7 @@ export function articleJsonLd(guide: Guide, site: { name: string; url: string })
 		'@type': 'Article',
 		headline: guide.heading,
 		description: guide.description,
-		image: `${site.url}/brand/og.jpg`,
+		image: site.url + guide.image,
 		datePublished: guide.published,
 		inLanguage: 'en',
 		mainEntityOfPage: site.url + guide.path,

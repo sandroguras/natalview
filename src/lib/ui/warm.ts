@@ -26,24 +26,12 @@ export function warm(href: string): void {
 	}
 }
 
-/** How long after the page settles the pills' pages are fetched anyway (phones have no hover to go by). */
-const IDLE_AFTER_MS = 1500;
-
-/**
- * An attachment for a link that leaves with a full page load: its page's code is fetched when the pointer comes
- * over it, a finger or the keyboard reaches it, or the page has been idle for a moment, whichever comes first.
- */
+/** Load the destination only on intent. An idle form or article may never need any of the other calculators. */
 export function warmLink(node: HTMLAnchorElement): () => void {
 	const go = () => warm(node.href);
 	const events = ['pointerenter', 'pointerdown', 'focus'] as const;
 	for (const e of events) node.addEventListener(e, go, { passive: true });
-	let idle = 0;
-	const timer = setTimeout(() => {
-		idle = 'requestIdleCallback' in window ? requestIdleCallback(go, { timeout: 2000 }) : (setTimeout(go, 0) as unknown as number);
-	}, IDLE_AFTER_MS);
 	return () => {
 		for (const e of events) node.removeEventListener(e, go);
-		clearTimeout(timer);
-		if (idle && 'cancelIdleCallback' in window) cancelIdleCallback(idle);
 	};
 }

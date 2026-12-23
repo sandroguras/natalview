@@ -20,6 +20,7 @@ export const sameAsEnglish: string[] = [
 
 const tr: Messages = {
 	head: {
+		social: 'Doğum haritanı ücretsiz hesapla. Güneş, Ay ve yükselen burcunun ne anlama geldiğini öğren.',
 		title: 'Doğum haritası hesaplama: ücretsiz ve yorumlu | NatalView',
 		description:
 			'Ücretsiz doğum haritası hesaplama, üyelik gerekmez: doğum tarihini, saatini ve yerini gir, kesin doğum haritanı ücretsiz yorumuyla birlikte gör.'
@@ -365,6 +366,7 @@ const tr: Messages = {
 	pair: {
 		/** Title and description of the page opened on Compatibility (/compatibility/), for search and link previews. */
 		head: {
+			social: 'Ücretsiz sinastri hesaplama: doğum haritanı değer verdiğin birinin haritasıyla karşılaştır.',
 			title: 'Sinastri hesaplama: ücretsiz uyum haritası | NatalView',
 			description:
 				'Ücretsiz sinastri hesaplama, üyelik gerekmez: iki doğum haritası yan yana, aranızdaki açılar ve uyumunuzun doğrudan sayfada yazılan yorumu.'
@@ -474,6 +476,7 @@ const tr: Messages = {
 	/** The Vedic (Jyotish) chart page at /vedic. */
 	vedic: {
 		head: {
+			social: 'Vedik doğum haritanı hesapla, nakşatranı ve şu anki daşa dönemini öğren.',
 			title: 'Vedik doğum haritası hesaplama (Jyotish) | NatalView',
 			description:
 				'Ücretsiz Vedik doğum haritası hesaplama (Jyotish), üyelik gerekmez: kare harita, nakşatralar, şu anki dönemin (daşa) ve sade bir dille yazılmış yorum.'
@@ -654,6 +657,7 @@ const tr: Messages = {
 	/** The astrocartography page: the birth chart's planets as lines on a world map. */
 	astro: {
 		head: {
+			social: 'Gezegen çizgilerini dünya haritasında gör. Aşk, kariyer veya yeni bir ev için sana uygun şehirleri bul.',
 			title: 'Astrokartografi haritası: ücretsiz hesaplama | NatalView',
 			description:
 				'Ücretsiz astrokartografi hesaplama, üyelik gerekmez: dünya haritasında gezegen çizgilerin, sana en uygun şehirler ve her şehrin yakınından geçen çizgiler.'

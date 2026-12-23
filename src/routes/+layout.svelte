@@ -7,7 +7,7 @@
 	import { beforeSend } from '$lib/analytics';
 	import SkyBackground from '$lib/sky/SkyBackground.svelte';
 	import { headFor, sitePageOf } from '$lib/i18n/head';
-	import { SITE_NAME, SITE_URL } from '$lib/site';
+	import { SITE_URL } from '$lib/site';
 	import { setLocale } from '$lib/i18n/locale.svelte';
 
 	let { data, children } = $props();
@@ -24,7 +24,10 @@
 	onMount(() => {
 		const bg = new URLSearchParams(location.search).get('bg');
 		sky = bg === 'stars' || bg === 'off' ? bg : 'astrolabe';
-		if (!dev) inject({ mode: 'production', beforeSend });
+		// Local production previews and independent hosts don't serve Vercel's analytics script.
+		if (!dev && (location.origin === SITE_URL || location.hostname.endsWith('.vercel.app'))) {
+			inject({ mode: 'production', beforeSend });
+		}
 	});
 </script>
 
@@ -38,13 +41,13 @@
 		<meta property="og:site_name" content={head.og.siteName} />
 		<meta property="og:type" content="website" />
 		<meta property="og:title" content={head.title} />
-		<meta property="og:description" content={head.description} />
+		<meta property="og:description" content={head.og.description} />
 		<meta property="og:url" content={head.canonical} />
 		<meta property="og:locale" content={head.og.locale} />
-		<meta property="og:image" content={`${SITE_URL}/brand/og.jpg`} />
+		<meta property="og:image" content={head.og.image} />
 		<meta property="og:image:width" content="1200" />
 		<meta property="og:image:height" content="630" />
-		<meta property="og:image:alt" content={SITE_NAME} />
+		<meta property="og:image:alt" content={head.title} />
 		<meta name="twitter:card" content="summary_large_image" />
 	{/if}
 </svelte:head>

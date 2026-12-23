@@ -14,12 +14,12 @@
 	<meta property="og:site_name" content={SITE_NAME} />
 	<meta property="og:type" content={type} />
 	<meta property="og:title" content={type === 'article' ? guide.heading : guide.title} />
-	<meta property="og:description" content={guide.description} />
+	<meta property="og:description" content={guide.social} />
 	<meta property="og:url" content={canonical} />
 	<meta property="og:locale" content="en_US" />
-	<meta property="og:image" content="{SITE_URL}/brand/og.jpg" />
+	<meta property="og:image" content={SITE_URL + guide.image} />
 	<meta property="og:image:width" content="1200" />
 	<meta property="og:image:height" content="630" />
-	<meta property="og:image:alt" content={SITE_NAME} />
+	<meta property="og:image:alt" content={guide.heading} />
 	<meta name="twitter:card" content="summary_large_image" />
 </svelte:head>

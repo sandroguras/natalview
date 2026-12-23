@@ -6,6 +6,7 @@
 	import { cubicInOut } from 'svelte/easing';
 	import { fade } from 'svelte/transition';
 	import { track } from '$lib/analytics';
+	import { warmChart } from '$lib/form/warmChart';
 	import { initEphemeris } from '$lib/astro/ephemeris';
 	import { DEFAULT_SETTINGS } from '$lib/astro/types';
 	import type { ExportMeta } from '$lib/export/aiText';
@@ -192,10 +193,6 @@
 		style = readStyle(styleStorage());
 		nowJd = jdNow();
 		people.load();
-		initEphemeris().then(
-			() => (engineReady = true),
-			() => (engineError = msg.errors.engine)
-		);
 		if (readVedicHash(location.hash)) void openShared().finally(settlePlace);
 		else {
 			// No chart in the address after all: the empty form's small square.
@@ -204,6 +201,8 @@
 			takeFormDraft();
 		}
 		window.addEventListener('hashchange', onHash);
+		// Saved people and restored forms can show sign chips before the first interaction.
+		if (people.list.length || form.date) void initEphemeris().then(markReady, () => {});
 		const forgetPlace = keepPlace();
 		return () => {
 			forgetPlace();
@@ -280,6 +279,7 @@
 		// castVedic works synchronously, so the ephemeris loads first.
 		try {
 			await initEphemeris();
+			engineReady = true;
 		} catch {
 			if (id === seq) engineError = msg.errors.engine;
 			return;
@@ -436,6 +436,8 @@
 	// My people, as on the home page: the list shows each person's Vedic Sun, Moon and Lagna here (worked out once the
 	// ephemeris is in; until then the row leaves them out rather than show the Western ones).
 	let engineReady = $state(false);
+	const markReady = () => (engineReady = true);
+	const prepareChart = warmChart(markReady);
 	const vedicBig3 = $derived(engineReady ? new Map(people.list.map((p) => [p.id, vedicSigns(p.form)])) : null);
 	const signsOf = (p: Person) => vedicBig3?.get(p.id) ?? null;
 	/** A saved person's Vedic chart, built as the visitor's own. */
@@ -550,10 +552,11 @@
 	     taller than the window scrolls until its bottom shows, then stays (the negative top). -->
 		<div
 			class="panel chart-panel"
+			{@attach prepareChart}
 			bind:offsetHeight={panelH}
 			style:top={result ? `${Math.min(STICKY_GAP, innerH - panelH - STICKY_GAP)}px` : null}
 		>
-			{#if engineError}<p class="err">{engineError}</p>{/if}
+			{#if engineError}<p class="err" role="alert"><span data-nosnippet>{engineError}</span></p>{/if}
 			{#if result}
 				<!-- The switch stays over the chart: Natal is the same birth as a Western chart, Match that chart with a
 			     second person's form after it. -->

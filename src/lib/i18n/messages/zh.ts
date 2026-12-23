@@ -11,6 +11,7 @@ export const sameAsEnglish: string[] = [
 
 const zh: Messages = {
 	head: {
+		social: '免费在线查询本命星盘，附通俗易懂的解读。也可以下载星盘，交给你常用的 AI 解读。',
 		title: '免费本命星盘查询：在线排盘与解读 | NatalView',
 		description:
 			'免费在线查询本命星盘，无需注册：输入出生日期、时间和地点，查看精准星盘和解读，也可以下载给你常用的 AI。'
@@ -364,6 +365,7 @@ const zh: Messages = {
 	pair: {
 		/** Title and description of the page opened on Compatibility (/compatibility/), for search and link previews. */
 		head: {
+			social: '免费在线合盘：把你的本命星盘和你在乎的人的星盘放在一起比较。',
 			title: '免费合盘查询：双人星盘配对 | NatalView',
 			description: '免费在线合盘，无需注册：两张本命星盘并排显示，你们之间的相位，以及直接写在页面上的配对解读。'
 		},
@@ -471,6 +473,7 @@ const zh: Messages = {
 	/** The Vedic (Jyotish) chart page at /vedic. */
 	vedic: {
 		head: {
+			social: '免费在线查询吠陀星盘（印度占星）：恒星黄道、方形星盘、月宿，以及你人生的各个大运。',
 			title: '免费吠陀星盘查询：印度占星在线排盘 | NatalView',
 			description:
 				'免费在线查询吠陀星盘（印度占星），无需注册：方形星盘、月宿、你当前的大运，以及通俗易懂的解读。'
@@ -650,6 +653,7 @@ const zh: Messages = {
 	/** The astrocartography page: the birth chart's planets as lines on a world map. */
 	astro: {
 		head: {
+			social: '免费在线占星地图：在你的行星线附近，找到爱情、事业、家庭等各方面最适合你的城市。',
 			title: '免费占星地图：在线查看你的行星线 | NatalView',
 			description:
 				'免费在线生成占星地图，无需注册：世界地图上你的行星线、最适合你的城市，以及任意一座城市附近的线。'

@@ -47,13 +47,12 @@
 	 * field (iOS opens its time wheel only for a tap on the input itself); a click on it elsewhere opens the
 	 * browser's time picker where there is one.
 	 */
-	const CLOCK_HIT = 28; // px from the right edge: the clock's area
 	/** What pressed the time field last: Safari does not say on the click itself whether it was a finger. */
 	let lastPointer = 'mouse';
 	function clockClick(e: MouseEvent & { currentTarget: HTMLInputElement }) {
 		if (!clockOpensPicker(lastPointer)) return;
-		const r = e.currentTarget.getBoundingClientRect();
-		if (r.right - e.clientX > CLOCK_HIT) return;
+		const clock = e.currentTarget.nextElementSibling;
+		if (!clock || e.clientX < clock.getBoundingClientRect().left) return;
 		// Mac Safari has no time picker, and a click on the field's empty right edge does not enter it: focus
 		// puts the caret on the hours, ready for digits or the arrow keys. Then the picker, where there is one.
 		e.currentTarget.focus();
@@ -379,8 +378,8 @@
 		>
 			{submitLabel ?? (second ? msg.pair.show : msg.form.cast)}
 			<svg
-				width="20"
-				height="20"
+				width="1.25em"
+				height="1.25em"
 				viewBox="0 0 24 24"
 				fill="none"
 				stroke="currentColor"
