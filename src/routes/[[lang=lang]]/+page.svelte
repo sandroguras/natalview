@@ -119,6 +119,27 @@
 	let sample = $state.raw<Chart | null>(null);
 	let sampleTime = $state(0);
 	let wheelReady = $state(false);
+	const wheelModeKey = 'natalview-wheel-mode';
+	let wheelMode = $state<'3D' | '2D'>('3D');
+	let modeLoaded = $state(false);
+	const use3D = $derived(modeLoaded && !design && wheelMode === '3D');
+	onMount(() => {
+		try {
+			if (localStorage.getItem(wheelModeKey) === '2D') wheelMode = '2D';
+		} catch {
+			/* Storage is optional in private browsing. */
+		}
+		modeLoaded = true;
+	});
+	function toggleWheel() {
+		replay?.stop();
+		wheelMode = wheelMode === '3D' ? '2D' : '3D';
+		try {
+			localStorage.setItem(wheelModeKey, wheelMode);
+		} catch {
+			/* The selection still applies to this page. */
+		}
+	}
 	let meta = $state<ExportMeta | null>(null);
 	let share = $state<ShareState | null>(null);
 	let t = $state(0);
@@ -974,7 +995,7 @@
 	}
 </script>
 
-<SiteHeader page={addressPage} />
+<SiteHeader page={addressPage} wheelMode={!shown && !design ? wheelMode : undefined} onWheelMode={toggleWheel} />
 
 <main class="page">
 	<section class="hero" class:home={!showResult}>
@@ -996,17 +1017,19 @@
 			     A single chart keeps one layer (key 'a'), so casting is unchanged. -->
 				{#key paired ? show : 'a'}
 					<div class="wheel-layer" in:fade={swap} out:fade={swap}>
-						<Wheel
-							instrument={!design}
-							zodiac={form.settings.zodiac}
-							{design}
-							bind:ready={wheelReady}
-							chart={shown ?? sample}
-							t={sample && !shown ? sampleTime : wheelT}
-							onskip={sample && !shown ? () => replay?.stop() : finish}
-							sky={wheelSky}
-							{frame}
-						/>
+						{#key use3D}
+							<Wheel
+								instrument={use3D}
+								zodiac={form.settings.zodiac}
+								{design}
+								bind:ready={wheelReady}
+								chart={shown ?? sample}
+								t={sample && !shown ? sampleTime : wheelT}
+								onskip={sample && !shown ? () => replay?.stop() : finish}
+								sky={wheelSky}
+								{frame}
+							/>
+						{/key}
 					</div>
 				{/key}
 				<WheelSparks quiet={!!sample || (!!chart && t !== Infinity)} view={frame.view} />
@@ -1016,7 +1039,7 @@
 					bind:this={replay}
 					bind:sample
 					bind:elapsed={sampleTime}
-					ready={wheelReady}
+					ready={!use3D || wheelReady}
 					settings={form.settings}
 				/>
 			{/if}
