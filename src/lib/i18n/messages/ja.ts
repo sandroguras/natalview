@@ -9,6 +9,12 @@ export const sameAsEnglish: string[] = [
 	'astro.kindShort.ic'
 ];
 
+const chartPrivacy =
+	'チャートはお使いのブラウザで計算されます。AIリーディングでは、計算済みのチャートデータを、名前や出生情報を含めずにClaudeへ送信します。チャートやリーディングをサイトのサーバーに保存することはありません。チャートのリンクを知っている人は誰でも、そこに含まれる出生情報を見ることができます。質問する場合は、入力した内容もすべて Claude に送信されます。';
+
+const cityDistance = (km: string, side: 'east' | 'west') =>
+	side === 'east' ? `都市の東 ${km} km` : `都市の西 ${km} km`;
+
 const ja: Messages = {
 	head: {
 		social: '生年月日、出生時刻、出生地を入力して、無料でホロスコープを作成。太陽星座や月星座、アセンダントの意味をわかりやすく解説します。登録は不要で、出生図のダウンロードもできます。',
@@ -177,10 +183,10 @@ const ja: Messages = {
 		downloadImage: '画像をダウンロード',
 		nativeTitle: '私のホロスコープ',
 		/** The tick that shares and downloads pictures without the link and the birth data. */
-		incognito: 'シークレット',
+		incognito: '出生情報を隠す',
 		incognitoHint: 'リンク、出生日時、出生地なし',
 		/** Over "Copy link" while incognito is on. */
-		incognitoOn: 'シークレットモードがオンです'
+		incognitoOn: '出生情報は非表示です'
 	},
 	deep: {
 		title: '詳しいリーディング',
@@ -211,7 +217,7 @@ const ja: Messages = {
 		asked: 'ご質問',
 		short: 'ひとことで言うと',
 		writing: '回答を作成中…',
-		limit: '今日の無料の質問（3回）を使い切りました。それぞれ回答から24時間後に戻ります。それまでは、Telegram ボットで質問を続けられます。',
+		limit: '無料の質問を3回すべて使いました。各回答の24時間後に1回分が回復します。その間も、Telegramボットには引き続き質問できます。',
 		limitBot: 'Telegram で質問する'
 	},
 	bot: {
@@ -711,8 +717,7 @@ const ja: Messages = {
 			back: 'すべての場所',
 			why: (city: string) => `${city}が合う理由`,
 			/** "頭上の金星（モスクワの東60km）". */
-			near: (line: string, km: string, side: 'east' | 'west') =>
-				`${line}（${side === 'east' ? '東' : '西'}へ${km}km）`,
+			near: (line: string, km: string, side: 'east' | 'west') => `${line}、${cityDistance(km, side)}`,
 			through: (line: string) => `${line}（街を通る）`,
 			also: (list: string) => `ほかに近くにあるライン：${list}。`
 		},
@@ -722,7 +727,7 @@ const ja: Messages = {
 			near: 'この近くのライン',
 			none: 'ここから700km以内にラインはありません。',
 			/** One line near the city: "西へ180km". */
-			distance: (km: string, side: 'east' | 'west') => `${side === 'east' ? '東' : '西'}へ${km}km`,
+			distance: cityDistance,
 			strong: 'ここで強く働く',
 			felt: 'ここでも感じられる',
 			angles: (rising: string, mc: string) => `ここでは、アセンダントは${rising}、MCは${mc}になります。`
@@ -739,7 +744,7 @@ const ja: Messages = {
 			get: '都市のリーディングを受け取る',
 			open: '都市のリーディングを開く',
 			privacy:
-				'ホロスコープ（惑星の位置のみ。お名前や出生データは含みません）とこの都市の名前は、リーディング作成のために Anthropic の Claude に送信されます。学習には使われず、どちらも当サイトでは保存しません。'
+				'ホロスコープ（惑星の位置のみ。お名前や出生データは含みません）と都市名、国名（分かる場合）、近くのラインは、リーディング作成のために Anthropic の Claude に送信されます。学習には使われず、当サイトでは保存しません。'
 		},
 		pair: {
 			show: 'ふたりに合う場所を見る',
@@ -826,7 +831,7 @@ const ja: Messages = {
 			},
 			{
 				q: '出生データは保存されますか？',
-				a: 'いいえ。チャートはお使いのブラウザ内で計算され、生年月日、出生時刻、出生地、名前がブラウザの外に出ることはありません。リーディングでは計算済みのチャートだけを送信し、何も保存しません。'
+				a: chartPrivacy
 			}
 		],
 		pair: [
@@ -844,7 +849,7 @@ const ja: Messages = {
 			},
 			{
 				q: '何か保存されますか？',
-				a: 'いいえ。2つのチャートはどちらもお使いのブラウザ内で計算され、どちらの人の情報もサーバーには保存されません。リーディングでは計算済みのチャートだけを送信し、何も保存しません。'
+				a: chartPrivacy
 			}
 		],
 		vedic: [
@@ -862,7 +867,7 @@ const ja: Messages = {
 			},
 			{
 				q: '何か保存されますか？',
-				a: 'いいえ。チャートはお使いのブラウザ内で計算され、出生データがブラウザの外に出ることはありません。リーディングでは計算済みのチャートだけを送信し、何も保存しません。'
+				a: chartPrivacy
 			},
 			{
 				q: 'アヤナムシャとハウスは何を使っていますか？',
@@ -892,7 +897,7 @@ const ja: Messages = {
 			},
 			{
 				q: '何かがどこかに送信されますか？',
-				a: '地図については何も送信されません。地図はサイトに含まれる地図データをもとに、お使いのブラウザ内で描かれ、出生データも、調べた都市も、ブラウザの外に出ることはありません。都市のリーディングを依頼したときだけ、ホロスコープの惑星の位置とその都市の名前が、リーディング作成のために Anthropic の Claude に送信されます。お名前や出生データが送信されることはありません。'
+				a: '都市のリーディングでは、選択した都市、国名（分かる場合）、近くのライン、計算済みのチャートの天体位置を、名前や出生情報を含めずにClaudeへ送信します。地図はお使いのブラウザで描画されます。共有された地図のリンクを知っている人は誰でも、そこに含まれる出生情報を見ることができます。'
 			}
 		]
 	}

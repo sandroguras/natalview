@@ -6,6 +6,7 @@
 	import { i18n } from '$lib/i18n/locale.svelte';
 	import { LOCALE_INFO } from '$lib/i18n/locales';
 	import { countryName } from '$lib/places/countryName';
+	import { cityNames, localizedPlace } from '$lib/places/localized';
 	import { placeLabel, shownRegion } from '$lib/places/label';
 
 	let {
@@ -24,6 +25,7 @@
 
 	let query = $state(place?.label ?? '');
 	let hits = $state<PlaceHit[]>([]);
+	let names = $state.raw<Record<string, string>>({});
 	let active = $state(0);
 	let open = $state(false);
 	let error = $state('');
@@ -69,6 +71,7 @@
 		try {
 			const idx = await loadPlaces(q);
 			if (my !== seq) return;
+
 			hits = searchPlaces(idx, q);
 			active = 0;
 			open = true;
@@ -79,10 +82,17 @@
 
 	/** The country in the visitor's language. */
 	const country = (h: PlaceHit) => countryName(h.countryCode, LOCALE_INFO[i18n.locale].intl, h.country);
-	const labelOf = (h: PlaceHit) => placeLabel(h, country(h));
+	const display = (h: PlaceHit) => localizedPlace(h, h.countryCode, i18n.locale, names);
 
 	function choose(h: PlaceHit) {
-		place = { id: h.id, label: labelOf(h), lat: h.lat, lon: h.lon, tz: h.tz };
+		place = {
+			id: h.id,
+			lookupName: display(h).lookupName,
+			label: placeLabel(display(h), country(h)),
+			lat: h.lat,
+			lon: h.lon,
+			tz: h.tz
+		};
 		shownPlace = place;
 		query = place.label;
 		open = false;
@@ -131,6 +141,12 @@
 				aria-controls={`place-list${idSuffix}`}
 				aria-autocomplete="list"
 				value={query}
+				onfocus={() => {
+					const locale = i18n.locale;
+					void cityNames(locale).then((translations) => {
+						if (i18n.locale === locale) names = translations;
+					});
+				}}
 				oninput={onInput}
 				onkeydown={onKey}
 				onblur={() => setTimeout(() => (open = false), 150)}
@@ -138,6 +154,7 @@
 			{#if open && query.trim()}
 				<ul id={`place-list${idSuffix}`} role="listbox">
 					{#each hits as h, i (h.id)}
+						{@const local = display(h)}
 						<li role="option" aria-selected={i === active}>
 							<button
 								type="button"
@@ -145,11 +162,13 @@
 								onmousedown={(e) => e.preventDefault()}
 								onclick={() => choose(h)}
 							>
-								<span class="nm">{h.name}</span>
-								<span class="rg">{[shownRegion(h), country(h)].filter(Boolean).join(', ')}</span>
+								<span class="nm">{local.name}</span>
+								<span class="rg">{[shownRegion(local), country(h)].filter(Boolean).join(', ')}</span>
 								{#if h.formerly}<span class="fm">
 										{msg.place.formerly(h.formerly)}
-									</span>{:else if h.alsoKnownAs}<span class="fm">
+									</span>{:else if h.alsoKnownAs && !sameText(h.alsoKnownAs, local.name)}<span
+										class="fm"
+									>
 										{msg.place.also(h.alsoKnownAs)}
 									</span>{/if}
 							</button>

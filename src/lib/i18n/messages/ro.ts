@@ -20,7 +20,6 @@ export const sameAsEnglish: string[] = [
 	'table.modes.fixed',
 	'table.modes.mutable',
 	'table.separatingShort',
-	'share.incognito',
 	'vedic.d9',
 	'vedic.table.nakshatra',
 	'vedic.table.pada',
@@ -39,6 +38,12 @@ const ASPECTS: Record<string, string> = { one: 'aspect', few: 'aspecte', other: 
 const HARMONIOUS: Record<string, string> = { one: 'armonios', few: 'armonioase', other: 'de armonioase' };
 const TENSE: Record<string, string> = { one: 'tensionat', few: 'tensionate', other: 'de tensionate' };
 const CONJUNCTIONS: Record<string, string> = { one: 'conjuncție', few: 'conjuncții', other: 'de conjuncții' };
+
+const chartPrivacy =
+	'Hărțile sunt calculate în browserul tău. Pentru o interpretare AI, îi trimitem lui Claude datele calculate ale hărții, fără nume sau date de naștere. Nu stocăm hărți sau interpretări pe serverele noastre. Oricine are linkul unei hărți poate vedea datele nașterii pe care le conține. Dacă pui o întrebare, Claude primește și tot textul pe care îl scrii.';
+
+const cityDistance = (km: string, side: 'east' | 'west') =>
+	side === 'east' ? `${km} km la est de oraș` : `${km} km la vest de oraș`;
 
 const ro: Messages = {
 	head: {
@@ -209,10 +214,10 @@ const ro: Messages = {
 		downloadImage: 'Descarcă imaginea',
 		nativeTitle: 'Harta mea natală',
 		/** The tick that shares and downloads pictures without the link and the birth data. */
-		incognito: 'Incognito',
+		incognito: 'Ascunde datele nașterii',
 		incognitoHint: 'Fără link, fără data, ora și locul nașterii',
 		/** Over "Copy link" while incognito is on. */
-		incognitoOn: 'Modul incognito este activ'
+		incognitoOn: 'Datele nașterii sunt ascunse'
 	},
 	deep: {
 		title: 'Interpretare amplă',
@@ -247,7 +252,7 @@ const ro: Messages = {
 		asked: 'Întrebarea',
 		short: 'Pe scurt',
 		writing: 'Scriem răspunsul…',
-		limit: 'Ai folosit cele 3 întrebări gratuite de azi. Fiecare revine la 24 de ore după răspuns. Până atunci, poți întreba în botul nostru de Telegram.',
+		limit: 'Ai folosit toate cele 3 întrebări gratuite. La 24 de ore după fiecare răspuns, poți pune încă o întrebare gratuită. Între timp, poți continua să întrebi botul nostru de Telegram.',
 		limitBot: 'Întreabă pe Telegram'
 	},
 	bot: {
@@ -747,8 +752,7 @@ const ro: Messages = {
 			back: 'Toate locurile',
 			why: (city: string) => `De ce ${city}`,
 			/** „Venus la zenit, la 60 km est de Moscova”. */
-			near: (line: string, km: string, side: 'east' | 'west') =>
-				`${line}, la ${km} km spre ${side === 'east' ? 'est' : 'vest'}`,
+			near: (line: string, km: string, side: 'east' | 'west') => `${line}, la ${cityDistance(km, side)}`,
 			through: (line: string) => `${line}, chiar prin oraș`,
 			also: (list: string) => `Tot în apropiere: ${list}.`
 		},
@@ -757,7 +761,7 @@ const ro: Messages = {
 			placeholder: 'Oraș, de ex. Lisabona sau Tokyo',
 			near: 'Linii în apropiere',
 			none: 'Nicio linie pe o rază de 700 km de aici.',
-			distance: (km: string, side: 'east' | 'west') => `${km} km spre ${side === 'east' ? 'est' : 'vest'}`,
+			distance: cityDistance,
 			strong: 'se simte puternic aici',
 			felt: 'se mai simte aici',
 			/** "ar fi Balanță": the sign names stay in the nominative. */
@@ -775,7 +779,7 @@ const ro: Messages = {
 			get: 'Obține interpretarea orașului',
 			open: 'Deschide interpretarea orașului',
 			privacy:
-				'Harta ta (pozițiile planetelor, niciodată numele tău sau datele de naștere) și numele acestui oraș sunt trimise către Claude de la Anthropic, care scrie interpretarea. Nu sunt folosite pentru antrenare, iar noi nu le păstrăm.'
+				'Harta ta (pozițiile planetelor, niciodată numele tău sau datele de naștere), numele orașului, țara (dacă este cunoscută) și liniile din apropiere sunt trimise către Claude de la Anthropic, care scrie interpretarea. Nu sunt folosite pentru antrenare, iar noi nu le păstrăm.'
 		},
 		pair: {
 			show: 'Arată locurile pentru voi doi',
@@ -862,7 +866,7 @@ const ro: Messages = {
 			},
 			{
 				q: 'Datele mele de naștere sunt stocate?',
-				a: 'Nu. Harta ta se calculează în browserul tău, iar data, ora, locul nașterii și numele tău nu ies niciodată din el. O interpretare trimite doar harta calculată și nu se păstrează nimic.'
+				a: chartPrivacy
 			}
 		],
 		pair: [
@@ -880,7 +884,7 @@ const ro: Messages = {
 			},
 			{
 				q: 'Se stochează ceva?',
-				a: 'Nu. Ambele hărți se calculează în browserul tău și nimic despre vreuna dintre persoane nu se salvează pe un server. O interpretare trimite doar hărțile calculate și nu se păstrează nimic.'
+				a: chartPrivacy
 			}
 		],
 		vedic: [
@@ -898,7 +902,7 @@ const ro: Messages = {
 			},
 			{
 				q: 'Se stochează ceva?',
-				a: 'Nu. Harta ta se calculează în browserul tău, iar datele tale de naștere nu ies niciodată din el. O interpretare trimite doar harta calculată și nu se păstrează nimic.'
+				a: chartPrivacy
 			},
 			{
 				q: 'Ce ayanamsa și ce case folosește?',
@@ -928,7 +932,7 @@ const ro: Messages = {
 			},
 			{
 				q: 'Se trimite ceva undeva?',
-				a: 'Pentru harta lumii nu se trimite nimic: este desenată în browserul tău pe baza unor date cartografice care vin odată cu site-ul, iar datele tale de naștere și orașele pe care le verifici nu ies niciodată din browser. Doar când ceri interpretarea unui oraș, pozițiile planetelor din harta ta natală și numele acelui oraș sunt trimise către Claude de la Anthropic, care scrie interpretarea. Numele tău și datele de naștere nu sunt trimise niciodată.'
+				a: 'Pentru interpretarea unui oraș, îi trimitem lui Claude orașul ales, țara (dacă este cunoscută), liniile din apropiere și pozițiile calculate din harta ta astrală, fără numele sau datele nașterii tale. Harta lumii este desenată în browserul tău. Oricine are linkul unei hărți distribuite poate vedea datele nașterii pe care le conține.'
 			}
 		]
 	}

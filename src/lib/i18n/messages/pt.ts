@@ -29,6 +29,12 @@ const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : 
 /** "Your" before a body's name, by its gender: sua Lua, seu Sol. */
 const yours = (body: string) => (['Lua', 'Vênus', 'Lilith', 'Fortuna'].includes(body) ? 'sua' : 'seu');
 
+const chartPrivacy =
+	'Os mapas são calculados no seu navegador. Para uma leitura com IA, enviamos ao Claude os dados calculados do mapa, sem nomes nem dados de nascimento. Não armazenamos mapas nem leituras em nossos servidores. Qualquer pessoa com o link de um mapa pode ver os dados de nascimento que ele contém. Se fizer uma pergunta, o Claude também receberá tudo o que você escrever.';
+
+const cityDistance = (km: string, side: 'east' | 'west') =>
+	side === 'east' ? `${km} km a leste da cidade` : `${km} km a oeste da cidade`;
+
 const pt: Messages = {
 	head: {
 		social: 'Calcule seu mapa astral grátis e entenda o significado do seu signo solar, da Lua e do ascendente.',
@@ -198,10 +204,10 @@ const pt: Messages = {
 		downloadImage: 'Baixar imagem',
 		nativeTitle: 'Meu mapa astral',
 		/** The tick that shares and downloads pictures without the link and the birth data. */
-		incognito: 'Anônimo',
+		incognito: 'Ocultar dados de nascimento',
 		incognitoHint: 'Sem link, data, hora ou local de nascimento',
 		/** Over "Copy link" while incognito is on. */
-		incognitoOn: 'Modo anônimo ativado'
+		incognitoOn: 'Dados de nascimento ocultos'
 	},
 	deep: {
 		title: 'Leitura profunda',
@@ -236,7 +242,7 @@ const pt: Messages = {
 		asked: 'Sua pergunta',
 		short: 'Em poucas palavras',
 		writing: 'Escrevendo a resposta…',
-		limit: 'Você já usou as 3 perguntas grátis de hoje. Cada uma volta 24 horas depois da resposta. Enquanto isso, você pode continuar perguntando no nosso bot do Telegram.',
+		limit: 'Você já usou as 3 perguntas grátis. Você pode fazer mais uma pergunta grátis 24 horas após cada resposta. Enquanto isso, você pode continuar perguntando ao nosso bot no Telegram.',
 		limitBot: 'Perguntar no Telegram'
 	},
 	bot: {
@@ -742,8 +748,7 @@ const pt: Messages = {
 			back: 'Todos os lugares',
 			why: (city: string) => `Por que ${city}`,
 			/** "Vênus no alto do céu, a 60 km a leste de Moscou". */
-			near: (line: string, km: string, side: 'east' | 'west') =>
-				`${line}, a ${km} km a ${side === 'east' ? 'leste' : 'oeste'}`,
+			near: (line: string, km: string, side: 'east' | 'west') => `${line}, a ${cityDistance(km, side)}`,
 			through: (line: string) => `${line}, passando pela cidade`,
 			also: (list: string) => `Também por perto: ${list}.`
 		},
@@ -753,7 +758,7 @@ const pt: Messages = {
 			near: 'Linhas perto daqui',
 			none: 'Nenhuma linha a menos de 700 km daqui.',
 			/** One line near the city: "180 km a oeste". */
-			distance: (km: string, side: 'east' | 'west') => `${km} km a ${side === 'east' ? 'leste' : 'oeste'}`,
+			distance: cityDistance,
 			strong: 'forte aqui',
 			felt: 'sentida aqui',
 			angles: (rising: string, mc: string) => `Aqui, seu Ascendente seria ${rising}, e seu Meio do Céu, ${mc}.`
@@ -770,7 +775,7 @@ const pt: Messages = {
 			get: 'Receber minha leitura da cidade',
 			open: 'Abrir minha leitura da cidade',
 			privacy:
-				'Seu mapa (as posições dos planetas, nunca o seu nome nem seus dados de nascimento) e o nome desta cidade são enviados ao Claude, da Anthropic, para escrever a leitura. Eles não são usados para treinamento, e não guardamos nenhum dos dois.'
+				'Seu mapa (as posições dos planetas, nunca o seu nome nem seus dados de nascimento), o nome da cidade, o país se disponível e as linhas próximas são enviados ao Claude, da Anthropic, para escrever a leitura. Eles não são usados para treinamento, e não guardamos esses dados.'
 		},
 		pair: {
 			show: 'Ver lugares para vocês dois',
@@ -857,7 +862,7 @@ const pt: Messages = {
 			},
 			{
 				q: 'Meus dados de nascimento ficam salvos?',
-				a: 'Não. Seu mapa é calculado no seu navegador, e sua data, hora e local de nascimento e seu nome nunca saem dele. Uma leitura envia só o mapa calculado, e nada é guardado.'
+				a: chartPrivacy
 			}
 		],
 		pair: [
@@ -875,7 +880,7 @@ const pt: Messages = {
 			},
 			{
 				q: 'Alguma coisa fica salva?',
-				a: 'Não. Os dois mapas são calculados no seu navegador, e nada sobre nenhuma das duas pessoas fica salvo em servidor. Uma leitura envia só os mapas calculados, e nada é guardado.'
+				a: chartPrivacy
 			}
 		],
 		vedic: [
@@ -893,7 +898,7 @@ const pt: Messages = {
 			},
 			{
 				q: 'Alguma coisa fica salva?',
-				a: 'Não. Seu mapa é calculado no seu navegador, e seus dados de nascimento nunca saem dele. Uma leitura envia só o mapa calculado, e nada é guardado.'
+				a: chartPrivacy
 			},
 			{
 				q: 'Qual ayanamsa e quais casas ele usa?',
@@ -923,7 +928,7 @@ const pt: Messages = {
 			},
 			{
 				q: 'Alguma coisa é enviada para algum lugar?',
-				a: 'Para o mapa-múndi, não: ele é desenhado no seu navegador a partir de dados cartográficos que vêm com o site, e seus dados de nascimento e as cidades que você consulta nunca saem dele. Só quando você pede a leitura de uma cidade, as posições dos planetas do seu mapa natal e o nome dessa cidade são enviados ao Claude, da Anthropic, para escrevê-la, nunca o seu nome nem seus dados de nascimento.'
+				a: 'Para a leitura de uma cidade, enviamos ao Claude a cidade escolhida, o país se disponível, as linhas próximas e as posições calculadas do mapa astral, sem seu nome nem seus dados de nascimento. O mapa-múndi é desenhado no seu navegador. Qualquer pessoa com o link de um mapa compartilhado pode ver os dados de nascimento que ele contém.'
 			}
 		]
 	}

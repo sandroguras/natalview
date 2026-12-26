@@ -425,7 +425,14 @@
 			time: shared.time,
 			settings: shared.settings,
 			offsetOverrideMinutes: shared.offsetSet ? shared.offsetMinutes : undefined,
-			place: { id: shared.placeId, label: shared.placeLabel, lat: shared.lat, lon: shared.lon, tz: shared.tz }
+			place: {
+				id: shared.placeId,
+				label: shared.placeLabel,
+				lookupName: shared.lookupName,
+				lat: shared.lat,
+				lon: shared.lon,
+				tz: shared.tz
+			}
 		};
 		track('open_shared');
 		await cast({ instant: true });

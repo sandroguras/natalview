@@ -66,6 +66,7 @@ export function castForm(form: BirthFormValue, settings: ChartSettings): CastRes
 			tz: p.tz,
 			placeId: p.id,
 			placeLabel: p.label,
+			...(p.lookupName ? { lookupName: p.lookupName } : {}),
 			lat: p.lat,
 			lon: p.lon,
 			settings: s

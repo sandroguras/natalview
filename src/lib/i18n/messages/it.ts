@@ -31,6 +31,12 @@ const del = (day: string) => (/^(1|8|11)(?!\d)/.test(day) ? 'dell’' : 'del ');
 /** "Your" before a body's name, by its gender: la tua Luna, il tuo Sole. */
 const yours = (body: string) => (['Luna', 'Venere', 'Lilith', 'Fortuna'].includes(body) ? 'la tua' : 'il tuo');
 
+const chartPrivacy =
+	'I temi sono calcolati nel tuo browser. Per una lettura AI inviamo a Claude i dati calcolati del tema, senza nomi né dati di nascita. Non conserviamo temi o letture sui nostri server. Chiunque abbia il link di un tema può vedere i dati di nascita che contiene. Se fai una domanda, Claude riceve anche tutto il testo che scrivi.';
+
+const cityDistance = (km: string, side: 'east' | 'west') =>
+	side === 'east' ? `${km} km a est della città` : `${km} km a ovest della città`;
+
 const it: Messages = {
 	head: {
 		social: 'Calcola gratis il tuo tema natale e scopri il significato del Sole, della Luna e del tuo ascendente.',
@@ -202,10 +208,10 @@ const it: Messages = {
 		downloadImage: 'Scarica l’immagine',
 		nativeTitle: 'Il mio tema natale',
 		/** The tick that shares and downloads pictures without the link and the birth data. */
-		incognito: 'In incognito',
+		incognito: 'Nascondi i dati di nascita',
 		incognitoHint: 'Senza link, data, ora e luogo di nascita',
 		/** Over "Copy link" while incognito is on. */
-		incognitoOn: 'Modalità in incognito attiva'
+		incognitoOn: 'Dati di nascita nascosti'
 	},
 	deep: {
 		title: 'Lettura approfondita',
@@ -236,7 +242,7 @@ const it: Messages = {
 		asked: 'La tua domanda',
 		short: 'In breve',
 		writing: 'Stiamo scrivendo la risposta…',
-		limit: 'Hai usato le 3 domande gratuite di oggi. Ognuna torna 24 ore dopo la sua risposta. Intanto puoi continuare a chiedere nel nostro bot su Telegram.',
+		limit: 'Hai usato tutte e 3 le domande gratuite. A 24 ore da ogni risposta puoi fare un’altra domanda gratuita. Nel frattempo puoi continuare a fare domande al nostro bot Telegram.',
 		limitBot: 'Chiedi su Telegram'
 	},
 	bot: {
@@ -741,8 +747,7 @@ const it: Messages = {
 			back: 'Tutti i luoghi',
 			why: (city: string) => `Perché ${city}`,
 			/** "Venere allo zenit, 60 km a est di Mosca". */
-			near: (line: string, km: string, side: 'east' | 'west') =>
-				`${line}, ${km} km a ${side === 'east' ? 'est' : 'ovest'}`,
+			near: (line: string, km: string, side: 'east' | 'west') => `${line}, ${cityDistance(km, side)}`,
 			through: (line: string) => `${line}, proprio sulla città`,
 			also: (list: string) => `Anche nelle vicinanze: ${list}.`
 		},
@@ -751,7 +756,7 @@ const it: Messages = {
 			placeholder: 'Città, es. Lisbona o Tokyo',
 			near: 'Linee qui vicino',
 			none: 'Nessuna linea entro 700 km da qui.',
-			distance: (km: string, side: 'east' | 'west') => `${km} km a ${side === 'east' ? 'est' : 'ovest'}`,
+			distance: cityDistance,
 			strong: 'forte qui',
 			felt: 'si sente qui',
 			angles: (rising: string, mc: string) =>
@@ -769,7 +774,7 @@ const it: Messages = {
 			get: 'Ottieni la tua lettura della città',
 			open: 'Apri la tua lettura della città',
 			privacy:
-				'Il tuo tema natale (le posizioni dei pianeti, mai il tuo nome né i tuoi dati di nascita) e il nome di questa città vengono inviati a Claude di Anthropic per scrivere la lettura. Non vengono usati per l’addestramento e non conserviamo né l’uno né l’altro.'
+				'Il tuo tema natale (le posizioni dei pianeti, mai il tuo nome né i tuoi dati di nascita), il nome della città, il paese se disponibile e le linee vicine vengono inviati a Claude di Anthropic per scrivere la lettura. Non vengono usati per l’addestramento e non conserviamo questi dati.'
 		},
 		pair: {
 			show: 'Mostra i luoghi per voi due',
@@ -856,7 +861,7 @@ const it: Messages = {
 			},
 			{
 				q: 'I miei dati di nascita vengono salvati?',
-				a: 'No. Il tuo tema viene calcolato nel tuo browser, e data, ora e luogo di nascita e nome non escono mai da lì. Una lettura invia solo il tema calcolato, e non viene conservato nulla.'
+				a: chartPrivacy
 			}
 		],
 		pair: [
@@ -874,7 +879,7 @@ const it: Messages = {
 			},
 			{
 				q: 'Viene salvato qualcosa?',
-				a: 'No. I due temi vengono calcolati nel tuo browser, e nulla di nessuna delle due persone viene salvato su un server. Una lettura invia solo i temi calcolati, e non viene conservato nulla.'
+				a: chartPrivacy
 			}
 		],
 		vedic: [
@@ -892,7 +897,7 @@ const it: Messages = {
 			},
 			{
 				q: 'Viene salvato qualcosa?',
-				a: 'No. Il tuo tema viene calcolato nel tuo browser e i tuoi dati di nascita non escono mai da lì. Una lettura invia solo il tema calcolato, e non viene conservato nulla.'
+				a: chartPrivacy
 			},
 			{
 				q: 'Quale ayanamsa e quali case usa?',
@@ -922,7 +927,7 @@ const it: Messages = {
 			},
 			{
 				q: 'Viene inviato qualcosa da qualche parte?',
-				a: 'Per la mappa, no: viene disegnata nel tuo browser a partire da dati cartografici inclusi nel sito, e i tuoi dati di nascita e le città che controlli non escono mai da lì. Solo quando chiedi la lettura di una città, le posizioni dei pianeti del tuo tema e il nome di quella città vengono inviati a Claude di Anthropic per scriverla, mai il tuo nome né i tuoi dati di nascita.'
+				a: 'Per la lettura di una città inviamo a Claude la città scelta, il paese se disponibile, le linee vicine e le posizioni calcolate del tema, senza il tuo nome né i tuoi dati di nascita. La mappa è disegnata nel tuo browser. Chiunque abbia il link di una mappa condivisa può vedere i dati di nascita che contiene.'
 			}
 		]
 	}
