@@ -12,7 +12,14 @@ export function earthMaterial(invalidate: () => void) {
 	const clouds = loader.load(cloudMap, invalidate);
 	clouds.wrapS = surface.wrapS = THREE.RepeatWrapping;
 	const material = new THREE.ShaderMaterial({
-		uniforms: { surface: { value: surface }, clouds: { value: clouds }, drift: { value: 0 } },
+		transparent: true,
+		depthWrite: false,
+		uniforms: {
+			opacity: { value: 1 },
+			surface: { value: surface },
+			clouds: { value: clouds },
+			drift: { value: 0 }
+		},
 		vertexShader: `
  varying vec2 coord;
  varying vec3 facing;
@@ -25,6 +32,7 @@ export function earthMaterial(invalidate: () => void) {
  uniform sampler2D surface;
  uniform sampler2D clouds;
  uniform float drift;
+ uniform float opacity;
  varying vec2 coord;
  varying vec3 facing;
  void main(){
@@ -44,7 +52,7 @@ export function earthMaterial(invalidate: () => void) {
    color*=.16+1.05*daylight;
    float rim=pow(1.-clamp(n.z,0.,1.),2.6);
    color+=vec3(.13,.48,1.)*rim*(.42+daylight);
-   gl_FragColor=vec4(color,1.);
+   gl_FragColor=vec4(color,opacity);
    #include <colorspace_fragment>
  }`
 	});

@@ -10,10 +10,7 @@ export function coastSeconds(t: number) {
 	return (coast / 1000) * u * (1 - u / 2);
 }
 
-// A compressed rewind, synchronized with the two clockwork dials.
-export function earthSpin(idleSeconds: number, t: number) {
-	return -1.75 + 0.12 * idleSeconds - 2 * Math.PI * phase(t, 0, 2920);
-}
+export const earthOpacity = (t: number) => 1 - phase(t, 2300, 1550);
 
 type Position = { x: number; y: number; z: number };
 
