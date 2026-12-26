@@ -483,12 +483,13 @@
 		<g>
 			{#each labels as L (L.p.id)}
 				{@const fr = pointFrame(T, L.index)}
+				{@const rotation = ready ? 0 : fr.spin}
 				<!-- svelte-ignore a11y_no_static_element_interactions -->
 				<g
 					class="body"
 					class:lit={lit === L.p.id}
 					opacity={fr.opacity.toFixed(2)}
-					transform={rot(fr.spin)}
+					transform={rot(rotation)}
 					onmouseenter={() => enter(L.p.id)}
 					onmouseleave={() => leave(L.p.id)}
 				>
@@ -516,7 +517,7 @@
 						<text
 							x={f(L.g[0])}
 							y={f(L.g[1])}
-							transform={upright(fr.spin, L.g)}
+							transform={upright(rotation, L.g)}
 							font-size="24"
 							font-family="Instrument Sans, sans-serif"
 							font-weight="600"
@@ -535,7 +536,7 @@
 							class="sym"
 							x={f(L.g[0])}
 							y={f(L.g[1])}
-							transform={upright(fr.spin, L.g)}
+							transform={upright(rotation, L.g)}
 							font-size="36"
 							text-anchor="middle"
 							dominant-baseline="central"
@@ -551,7 +552,7 @@
 					<text
 						x={f(L.deg[0])}
 						y={f(L.deg[1])}
-						transform={upright(fr.spin, L.deg)}
+						transform={upright(rotation, L.deg)}
 						font-size="19"
 						font-family="IBM Plex Mono, monospace"
 						font-weight="500"
@@ -569,7 +570,7 @@
 						class="sym"
 						x={f(L.sign[0])}
 						y={f(L.sign[1])}
-						transform={upright(fr.spin, L.sign)}
+						transform={upright(rotation, L.sign)}
 						font-size="24"
 						text-anchor="middle"
 						dominant-baseline="central"
@@ -584,7 +585,7 @@
 					<text
 						x={f(L.min[0])}
 						y={f(L.min[1])}
-						transform={upright(fr.spin, L.min)}
+						transform={upright(rotation, L.min)}
 						font-size="14"
 						font-family="IBM Plex Mono, monospace"
 						text-anchor="middle"
@@ -781,7 +782,7 @@
 		</g>
 	{/if}
 </svg>
-{#if instrument && (!chart || (ready && T < 5200))}
+{#if instrument && (!chart || (ready && T < 6000))}
 	<Armillary t={T} targets={destinations} bind:ready />
 {/if}
 

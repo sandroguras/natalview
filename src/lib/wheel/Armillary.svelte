@@ -7,7 +7,7 @@
 	let pointer: PointerEvent | undefined;
 	const pose = { x: 0, y: 0, z: 0 };
 	function drag(e: PointerEvent) {
-		if (pointer?.pointerId !== e.pointerId) return;
+		if (targets.length || pointer?.pointerId !== e.pointerId) return;
 		const dx = ((e.clientX - pointer.clientX) * 5) / canvas.clientWidth;
 		const dy = ((e.clientY - pointer.clientY) * 5) / canvas.clientWidth;
 		if (e.shiftKey) pose.z -= dx;
@@ -18,6 +18,7 @@
 		pointer = e;
 	}
 	function key(e: KeyboardEvent) {
+		if (targets.length) return;
 		const step = Math.PI / 12;
 		switch (e.key) {
 			case 'ArrowLeft':

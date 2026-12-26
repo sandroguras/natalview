@@ -1,14 +1,14 @@
 import * as THREE from 'three';
-import { blend, phase, pointFrame, glyphRadius, type Destination } from './build';
-import { pointWindow } from './timeline';
+import { blend, phase, pointFrame, type Destination } from './build';
+import { coast, coastSeconds, distance, orbitFlight } from './orbitFlight';
 import type { BodyId } from '$lib/astro/types';
 
 const tau = Math.PI * 2;
 const bodies = [
-	['sun', 80, 0xffb52d],
-	['moon', 24, 0xfff4dd],
+	['sun', 62, 0xffb52d],
 	['mercury', 10, 0xb3c0ce],
 	['venus', 19, 0xf2bf75],
+	['moon', 15, 0xfff4dd],
 	['mars', 16, 0xc64d2d],
 	['jupiter', 28, 0xe1a574],
 	['saturn', 21, 0xe7c384],
@@ -18,6 +18,30 @@ const bodies = [
 ] as const;
 export type Target = Destination & { id: BodyId };
 export type Pose = { x: number; y: number; z: number };
+
+// Small, seamless procedural textures keep the gas bands and rocky faces legible at wheel scale.
+function surface(id: BodyId) {
+	const pixels = new Uint8Array(128 * 64 * 4);
+	const gas = ['jupiter', 'saturn', 'neptune', 'uranus', 'venus'].includes(id);
+	for (let y = 0; y < 64; y++) {
+		for (let x = 0; x < 128; x++) {
+			const a = (x * tau) / 128;
+			const latitude = y + 0.65 * Math.sin(3 * a + y * 0.31) + 0.35 * Math.cos(7 * a - y * 0.23);
+			const bands = Math.sin(latitude * 0.6) + 0.6 * Math.cos(latitude * 1.7);
+			const terrain =
+				Math.sin(y * 0.6 + Math.cos(a * 5) * 3) * Math.cos(a * 9 + y * 0.3) + 0.5 * Math.sin(y * 2 + a * 21);
+			const shade = gas ? 0.79 + bands * (id === 'jupiter' ? 0.24 : 0.11) : 0.81 + terrain * 0.22;
+			const light = Math.min(255, Math.round(255 * shade));
+			pixels.set([light, light, light, 255], (y * 128 + x) * 4);
+		}
+	}
+	const map = new THREE.DataTexture(pixels, 128, 64);
+	map.magFilter = THREE.LinearFilter;
+	map.minFilter = THREE.LinearMipmapLinearFilter;
+	map.generateMipmaps = true;
+	map.needsUpdate = true;
+	return map;
+}
 
 function corona() {
 	const c = document.createElement('canvas');
@@ -41,8 +65,8 @@ export function createOrrery(canvas: HTMLCanvasElement) {
 	const renderer = new THREE.WebGLRenderer({ canvas, context, alpha: true, antialias: true });
 	const scene = new THREE.Scene();
 	// The focal plane spans the same 1000 units as the SVG wheel.
-	const camera = new THREE.PerspectiveCamera((2 * Math.atan(500 / 1450) * 180) / Math.PI, 1, 10, 2500);
-	camera.position.z = 1450;
+	const camera = new THREE.PerspectiveCamera((2 * Math.atan(500 / distance) * 180) / Math.PI, 1, 10, 2500);
+	camera.position.z = distance;
 	const light = new THREE.DirectionalLight(0xffedcf, 2.4);
 	light.position.set(-3, 5, 3);
 	const rim = new THREE.DirectionalLight(0xffdda5, 2);
@@ -50,37 +74,24 @@ export function createOrrery(canvas: HTMLCanvasElement) {
 	scene.add(light, rim, new THREE.HemisphereLight(0xfff2df, 0x514567, 1.2));
 	const glow = new THREE.PointLight(0xffad45, 85000, 800);
 	scene.add(glow);
-	const brass = new THREE.MeshPhongMaterial({ color: 0xc28940, specular: 0xfff5cf, shininess: 21 });
-	const trim = new THREE.MeshPhongMaterial({ color: 0xffd998, specular: 0xffffff, shininess: 36 });
-	const ink = new THREE.MeshPhongMaterial({ color: 0x19243b, specular: 0x777580, shininess: 20 });
-	const dummy = new THREE.Object3D();
-	const tickGeometry = new THREE.BoxGeometry();
-	const rings = [206, 246, 418].map((end, i) => {
-		const root = new THREE.Group();
-		scene.add(root);
-		const radius = 225 + i * 62;
-		const rails = [0, -1, 1].map((side) => {
-			const geometry = new THREE.TorusGeometry(radius, side ? 2.4 : 7, 12, 160);
-			// Collapse each tube onto its centreline before handing it to the SVG dial.
-			const wire = new THREE.TorusGeometry(radius, 0.32, 12, 160);
-			geometry.morphAttributes.position = [wire.attributes.position];
-			const rail = new THREE.Mesh(geometry, side ? trim : brass);
-			root.add(rail);
-			return { rail, side };
-		});
-		const ticks = new THREE.InstancedMesh(tickGeometry, ink, 120);
-		for (let j = 0; j < 120; j++) {
-			const a = (j * tau) / 120;
-			dummy.position.set(radius * Math.cos(a), radius * Math.sin(a), 6.9);
-			dummy.rotation.z = a;
-			dummy.scale.set(j % 5 ? 5 : 11, j % 5 ? 1.6 : 3, 1);
-			dummy.updateMatrix();
-			ticks.setMatrixAt(j, dummy.matrix);
-		}
-		root.add(ticks);
-		return { root, radius, rails, ticks, end, rest: new THREE.Quaternion() };
+	// Stylised layout, with an independent track for the Moon as well as the planets.
+	const front = new THREE.Vector3(0, 0, 1);
+	const normal = new THREE.Vector3();
+	const level = new THREE.Quaternion();
+	const rings = bodies.slice(1).map((_, i) => {
+		const radius = 95 + 35 * i;
+		const end = [206, 206, 206, 246, 246, 246, 418, 418, 418][i];
+		const line = new THREE.Mesh(
+			new THREE.TorusGeometry(radius, 1.05, 8, 224),
+			new THREE.MeshBasicMaterial({ color: 0xd7a356, transparent: true, opacity: 0.83, depthWrite: false })
+		);
+		scene.add(line);
+		const tilt = new THREE.Quaternion().setFromEuler(
+			new THREE.Euler(0.032 * Math.sin(i * 1.1), 0.032 * Math.cos(i * 1.1), 0)
+		);
+		return { line, radius, end, tilt, launch: new THREE.Quaternion(), speed: 0.75 * Math.pow(95 / radius, 1.34) };
 	});
-	// One point per degree. The star field winds onto the dial as the rings straighten.
+	// One point per degree. The star field gathers on the dial as the rings straighten.
 	const dust = new THREE.BufferAttribute(new Float32Array(360 * 3), 3);
 	const sky = new THREE.Points(
 		new THREE.BufferGeometry().setAttribute('position', dust),
@@ -109,7 +120,7 @@ export function createOrrery(canvas: HTMLCanvasElement) {
  #include <colorspace_fragment>
  }`
 					})
-				: new THREE.MeshPhongMaterial({ color, shininess: 12, specular: 0x484030 });
+				: new THREE.MeshPhongMaterial({ color, map: surface(id), shininess: 12, specular: 0x484030 });
 		const mesh = new THREE.Mesh(sphere, material);
 		if (id === 'saturn') {
 			const belt = new THREE.Mesh(
@@ -120,7 +131,7 @@ export function createOrrery(canvas: HTMLCanvasElement) {
 			mesh.add(belt);
 		}
 		scene.add(mesh);
-		return { mesh, size, id, ring: rings[(i + 2) % 3] };
+		return { mesh, size, id, ring: rings[i - 1] };
 	});
 	const axis = new THREE.Quaternion();
 	const spin = new THREE.Euler();
@@ -129,10 +140,17 @@ export function createOrrery(canvas: HTMLCanvasElement) {
 		if (width < 1) return;
 		if (width !== canvas.width) renderer.setSize(width, width, false);
 
-		spin.set(pose.x + 0.36 * Math.sin(seconds * 0.47), pose.y + seconds * 0.29, pose.z + seconds * 0.17, 'YXZ');
+		const time = seconds + coastSeconds(t);
+		spin.set(
+			pose.x + 0.7 + 0.24 * Math.sin(time * 0.31),
+			pose.y + 0.48 * Math.sin(time * 0.24),
+			pose.z + 0.13 * time,
+			'ZXY'
+		);
 		axis.setFromEuler(spin);
-		const gather = phase(t, 150, 2500);
+		const gather = phase(t, coast, 2300);
 		sky.visible = gather < 1;
+		sky.material.opacity = 0.62 * (1 - gather);
 		if (sky.visible) {
 			const star = new THREE.Vector3();
 			for (let j = 0; j < 360; j++) {
@@ -142,57 +160,42 @@ export function createOrrery(canvas: HTMLCanvasElement) {
 				star.set(Math.cos(a) * r, Math.sin(a) * r, z)
 					.multiplyScalar(380)
 					.applyQuaternion(axis);
-				const sweep = a + gather * tau;
+
 				const radius = j % 5 === 0 ? 399 : 411;
 				dust.setXYZ(
 					j,
-					blend(star.x, radius * Math.cos(sweep), gather),
-					blend(star.y, radius * Math.sin(sweep), gather),
+					blend(star.x, radius * Math.cos(a), gather),
+					blend(star.y, radius * Math.sin(a), gather),
 					star.z * (1 - gather)
 				);
 			}
 			dust.needsUpdate = true;
 		}
 
-		rings.forEach(({ root, radius, rails, ticks, end, rest }, i) => {
-			const lock = phase(t, i * 180, 1950);
-			root.rotation.set(
-				[1.1, -0.58, 0.84][i] + seconds * (i - 1) * 0.16,
-				[0.42, 0.74, -0.35][i],
-				i * 1.02 + seconds * 0.12
-			);
-			root.quaternion.premultiply(axis).slerp(rest, lock);
-			// Stagger yaw, pitch and the final turn of the dial.
-			root.rotateY(1.45 * Math.sin(Math.PI * phase(t, 0, 1450)));
-			root.rotateX(-1.2 * Math.sin(Math.PI * phase(t, 400, 1600)));
-			root.rotateZ((i === 1 ? -1 : 1) * Math.PI * phase(t, 530, 1900));
-			root.scale.setScalar(blend(1, end / radius, lock));
-			const thin = 1 - phase(t, 1400 + i * 180, 1100);
-			for (const { rail, side } of rails) {
-				rail.scale.setScalar(1 + (side * 9 * thin) / radius);
-				if (rail.morphTargetInfluences) rail.morphTargetInfluences[0] = 1 - thin;
-			}
-			root.scale.z *= Math.max(0.01, thin);
-			ticks.visible = thin > 0.3;
-			root.visible = thin > 0;
+		const align = phase(t, coast, 1550);
+		const settle = phase(t, 1000, 1900);
+		rings.forEach(({ line, radius, end, tilt, launch }) => {
+			launch.copy(axis).multiply(tilt);
+			// A circle looks the same from either side. Level the nearer face without a full flip.
+			normal.copy(front).applyQuaternion(launch);
+			if (normal.z < 0) normal.negate();
+			level.setFromUnitVectors(normal, front);
+			line.quaternion.copy(launch).slerp(level.multiply(launch), align);
+			line.scale.setScalar(blend(1, end / radius, settle));
+			line.material.opacity = 0.84 * (1 - phase(t, 2050, 900));
+			line.visible = line.material.opacity > 0;
 		});
 		planets.forEach(({ mesh, size, ring, id }, i) => {
-			const angle = seconds * (0.16 + 0.026 * i) + i * 2.31;
-			mesh.position
-				.set(Math.cos(angle), Math.sin(angle), 0)
-				.multiplyScalar(i ? ring.radius : 0)
-				.applyQuaternion(ring.root.quaternion);
+			if (ring) {
+				const a = time * ring.speed + i * 2.4;
+				mesh.position.set(Math.cos(a), Math.sin(a), 0).multiplyScalar(ring.radius).applyQuaternion(ring.launch);
+			} else mesh.position.set(0, 0, 0);
 			const target = targets.find((d) => d.id === id);
 			let scale = size;
 			if (target) {
-				const { start } = pointWindow(target.index, false);
-				const u = phase(t, 600 + i * 78, start - 600 - i * 78);
-				const frame = pointFrame(t, target.index);
-				const theta = ((target.angle + frame.spin) * Math.PI) / 180;
-				mesh.position.x = blend(mesh.position.x, glyphRadius * Math.sin(theta), u);
-				mesh.position.y = blend(mesh.position.y, glyphRadius * Math.cos(theta), u);
-				mesh.position.z = mesh.position.z * (1 - u) + 170 * Math.sin(Math.PI * u);
-				scale = blend(size, 7, u) * (1 - frame.opacity);
+				const flight = orbitFlight(mesh.position, target, t);
+				mesh.position.set(flight.x, flight.y, flight.z);
+				scale = blend(size, 8, flight.p) * (1 - pointFrame(t, target.index).opacity);
 			} else if (targets.length) scale *= 1 - phase(t, 0, 1900);
 			mesh.scale.setScalar(scale);
 			mesh.visible = scale > 0.01;
@@ -208,8 +211,8 @@ export function createOrrery(canvas: HTMLCanvasElement) {
 	}
 	function dispose() {
 		scene.traverse((obj) => {
-			if (obj instanceof THREE.InstancedMesh) obj.dispose();
 			if (obj instanceof THREE.Mesh || obj instanceof THREE.Sprite || obj instanceof THREE.Points) {
+				if (obj.material instanceof THREE.MeshPhongMaterial) obj.material.map?.dispose();
 				obj.geometry.dispose();
 				obj.material.dispose();
 			}
