@@ -1,7 +1,16 @@
 import { earthMaterial } from './earthMaterial';
 import * as THREE from 'three';
 import { blend, phase, pointFrame, type Destination } from './build';
-import { coast, coastSeconds, distance, earthOpacity, orbitFlight, homeTilt, skyPosition } from './orbitFlight';
+import {
+	coast,
+	coastSeconds,
+	distance,
+	earthAngle,
+	earthOpacity,
+	orbitFlight,
+	homeTilt,
+	skyPosition
+} from './orbitFlight';
 import type { SkyPoint } from '$lib/astro/transits';
 import type { BodyId } from '$lib/astro/types';
 
@@ -131,7 +140,7 @@ export function createOrrery(canvas: HTMLCanvasElement, invalidate: () => void) 
 							specular: 0x484030
 						});
 		const mesh = new THREE.Mesh(sphere, material);
-		if (id === 'earth') mesh.rotation.set(0.08, -1.75, -0.28, 'ZXY');
+		if (id === 'earth') mesh.rotation.set(0.08, earthAngle(0), -0.28, 'ZXY');
 		if (id === 'saturn') {
 			for (const [inner, outer, color] of [
 				[1.22, 1.57, 0xe9cb91],
@@ -193,7 +202,9 @@ export function createOrrery(canvas: HTMLCanvasElement, invalidate: () => void) 
 			const target = targets.find((d) => d.id === id);
 			let scale = size;
 			if (id === 'earth') {
-				earth.uniforms.drift.value = (seconds + t / 1000) * 0.002;
+				const elapsed = seconds + t / 1000;
+				mesh.rotation.y = earthAngle(elapsed);
+				earth.uniforms.drift.value = elapsed * 0.002;
 				earth.uniforms.opacity.value = earthOpacity(t);
 			} else if (target) {
 				const flight = orbitFlight(mesh.position, target, t);

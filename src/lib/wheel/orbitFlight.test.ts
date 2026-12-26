@@ -1,10 +1,22 @@
 import { polar } from './geometry';
 import { describe, it, expect } from 'vitest';
-import { distance, earthOpacity, coast, coastSeconds, orbitFlight, skyPosition, homeTilt } from './orbitFlight';
+import {
+	distance,
+	earthAngle,
+	earthOpacity,
+	coast,
+	coastSeconds,
+	orbitFlight,
+	skyPosition,
+	homeTilt
+} from './orbitFlight';
 import { glyphRadius } from './build';
 import { pointWindow } from './timeline';
 
 describe('orbital handoff', () => {
+	it('turns Earth only six degrees over three seconds', () => {
+		expect(earthAngle(20) - earthAngle(17)).toBeCloseTo(Math.PI / 30, 10);
+	});
 	it('holds Earth until the first glyph and fades it before aspects draw', () => {
 		expect(earthOpacity(0)).toBe(1);
 		expect(earthOpacity(2300)).toBe(1);

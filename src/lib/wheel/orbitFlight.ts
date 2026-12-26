@@ -10,6 +10,9 @@ export function coastSeconds(t: number) {
 	return (coast / 1000) * u * (1 - u / 2);
 }
 
+// One unhurried axial turn every three minutes, including during the cast.
+export const earthAngle = (seconds: number) => -1.75 + (seconds * 2 * Math.PI) / 180;
+
 export const earthOpacity = (t: number) => 1 - phase(t, 2300, 1550);
 
 type Position = { x: number; y: number; z: number };
