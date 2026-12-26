@@ -992,6 +992,7 @@
 					<div class="wheel-layer" in:fade={swap} out:fade={swap}>
 						<Wheel
 							instrument={!design}
+							zodiac={form.settings.zodiac}
 							{design}
 							chart={shown}
 							t={wheelT}

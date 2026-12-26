@@ -1,7 +1,16 @@
 <script lang="ts">
+	import { initEphemeris } from '$lib/astro/ephemeris';
+	import { skyAt, type SkyPoint } from '$lib/astro/transits';
+	import { jdNow } from '$lib/vedic/dashaView';
+	import type { Zodiac } from '$lib/astro/types';
 	import { onMount } from 'svelte';
 	import type { Target } from './orrery';
-	let { t, targets, ready = $bindable(false) }: { t: number; targets: Target[]; ready: boolean } = $props();
+	let {
+		t,
+		targets,
+		zodiac,
+		ready = $bindable(false)
+	}: { zodiac: Zodiac; t: number; targets: Target[]; ready: boolean } = $props();
 	let canvas: HTMLCanvasElement;
 	onMount(() => {
 		const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -12,10 +21,20 @@
 		let last = 0;
 		let visible = false;
 		let previous = '';
+		let points: SkyPoint[] = [];
+		let minute = -1;
+		let mode: Zodiac | undefined;
 		function frame(now: number) {
 			if (!scene || !visible) return;
 			if (!targets.length && !reduced.matches) elapsed += Math.min(50, now - last) / 1000;
 			last = now;
+			const current = Math.floor(Date.now() / 60000);
+			if (!targets.length && (minute !== current || mode !== zodiac)) {
+				points = skyAt(jdNow(), zodiac);
+				mode = zodiac;
+				minute = current;
+				previous = '';
+			}
 			if (reduced.matches) {
 				const key = [canvas.clientWidth, t].join(',');
 				if (key === previous) {
@@ -24,7 +43,7 @@
 				}
 				previous = key;
 			}
-			scene.draw(elapsed, t, targets);
+			scene.draw(elapsed, t, targets, points);
 			ready = true;
 			raf = requestAnimationFrame(frame);
 		}
@@ -33,8 +52,8 @@
 			cancelAnimationFrame(raf);
 			if (visible) raf = requestAnimationFrame(frame);
 		});
-		void import('./orrery')
-			.then(({ createOrrery }) => {
+		void Promise.all([import('./orrery'), initEphemeris()])
+			.then(([{ createOrrery }]) => {
 				if (stopped || targets.length) return;
 				// A reduced-motion frame must redraw once the Earth texture arrives.
 				scene = createOrrery(canvas, () => {

@@ -1,5 +1,6 @@
+import { polar } from './geometry';
 import { describe, it, expect } from 'vitest';
-import { distance, coast, coastSeconds, orbitFlight, earthFlight, lunarOffset, homeTilt } from './orbitFlight';
+import { distance, coast, coastSeconds, orbitFlight, skyPosition, homeTilt } from './orbitFlight';
 import { glyphRadius } from './build';
 import { pointWindow } from './timeline';
 
@@ -41,19 +42,18 @@ describe('orbital handoff', () => {
 	});
 });
 
-describe('observer transition', () => {
-	it('keeps the Moon on a local orbit and the idle view near overhead', () => {
-		for (let time = 0; time < 32; time += 0.5) {
-			const offset = lunarOffset(time);
-			expect(Math.hypot(offset.x, offset.y)).toBeCloseTo(33);
-			expect((homeTilt(time) * 180) / Math.PI).toBeGreaterThanOrEqual(7);
-			expect((homeTilt(time) * 180) / Math.PI).toBeLessThanOrEqual(13);
+describe('current sky', () => {
+	it('keeps planets on their own tilted track and aligned with the same zodiac as the chart', () => {
+		for (const tilt of [homeTilt(0), homeTilt(5), homeTilt(16)]) {
+			const n = { x: 0, y: -Math.sin(tilt), z: Math.cos(tilt) };
+			for (const lon of [0, 30, 77.2, 90, 180, 270, 359.9]) {
+				const { x, y, z } = skyPosition(lon, 380, n);
+				expect(Math.hypot(x, y, z)).toBeCloseTo(380);
+				expect(y * n.y + z * n.z).toBeCloseTo(0);
+				const [sx, sy] = polar(lon, 1, 0);
+				expect(x / Math.hypot(x, y)).toBeCloseTo(sx - 500);
+				expect(y / Math.hypot(x, y)).toBeCloseTo(500 - sy);
+			}
 		}
-	});
-	it('holds Earth until the Sun departs, then lands it at the origin', () => {
-		const start = { x: 170, y: 0, z: 5 };
-		expect(earthFlight(start, 1200)).toEqual(start);
-		const p = earthFlight(start, 3000);
-		expect(Math.hypot(p.x, p.y, p.z)).toBe(0);
 	});
 });

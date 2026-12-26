@@ -7,7 +7,7 @@
 	import { glyphSpots, wheelLines } from './aspectLines';
 	import { ASPECT_GLYPHS, BODY_GLYPHS, SIGN_GLYPHS, elementOf } from '$lib/astro/glyphs';
 	import { formatLon } from '$lib/astro/format';
-	import type { Chart } from '$lib/astro/types';
+	import type { Chart, Zodiac } from '$lib/astro/types';
 	import { skyFrame, viewBox, RING, ringLayout, ringPath, type WheelSky } from './skyRing';
 	import { SKY_BUILD, skyBuildFrame } from './skyTimeline';
 	import { axisLabels, axisNameTurn, degreeArc, polar, spreadLabels } from './geometry';
@@ -28,10 +28,12 @@
 		sky = null,
 		frame = skyFrame(0),
 		instrument = false,
+		zodiac = 'tropical',
 		design = 'rosette'
 	}: {
 		frame?: ReturnType<typeof skyFrame>;
 		instrument?: boolean;
+		zodiac?: Zodiac;
 		design?: Design;
 		chart: Chart | null;
 		t: number;
@@ -63,7 +65,7 @@
 	}
 	onMount(() => {
 		reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-		if (!reduced && !chart) raf = requestAnimationFrame(spin);
+		if (!instrument && !reduced && !chart) raf = requestAnimationFrame(spin);
 		return () => cancelAnimationFrame(raf);
 	});
 
@@ -77,7 +79,7 @@
 			from = { z: turn(idle.z - asc), t: turn(idle.t - asc), i: idle.i, o: turn(idle.o) };
 			cancelAnimationFrame(raf);
 		}
-		if (!chart && hadChart && !reduced) raf = requestAnimationFrame(spin);
+		if (!instrument && !chart && hadChart && !reduced) raf = requestAnimationFrame(spin);
 		hadChart = !!chart;
 	});
 
@@ -781,7 +783,7 @@
 	{/if}
 </svg>
 {#if instrument && (!chart || (ready && T < 6000))}
-	<Armillary t={T} targets={destinations} bind:ready />
+	<Armillary {zodiac} t={T} targets={destinations} bind:ready />
 {/if}
 
 <style>

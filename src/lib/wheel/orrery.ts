@@ -1,22 +1,24 @@
 import earthMap from './earth.png';
 import * as THREE from 'three';
 import { blend, phase, pointFrame, type Destination } from './build';
-import { coast, coastSeconds, distance, orbitFlight, homeTilt, lunarOffset, earthFlight } from './orbitFlight';
+import { coast, coastSeconds, distance, orbitFlight, homeTilt, skyPosition } from './orbitFlight';
+import type { SkyPoint } from '$lib/astro/transits';
 import type { BodyId } from '$lib/astro/types';
 
 const tau = Math.PI * 2;
+// Sizes and ring spacing are illustrative. The only angular data comes from skyAt.
 const bodies = [
-	['sun', 62, 0xffb52d],
-	['mercury', 10, 0xb3c0ce],
-	['venus', 19, 0xf8ce89],
-	['earth', 21, 0xffffff],
-	['mars', 16, 0xd0502a],
-	['jupiter', 28, 0xe1a574],
-	['saturn', 21, 0xe7c384],
-	['uranus', 17, 0x82e4ef],
-	['neptune', 17, 0x3978ff],
-	['pluto', 10, 0xceaa91],
-	['moon', 7, 0xe2e0d9]
+	['earth', 39, 0xffffff, 0],
+	['moon', 12, 0xe2e0d9, 66],
+	['mercury', 10, 0xb3c0ce, 96],
+	['venus', 15, 0xf8ce89, 129],
+	['sun', 26, 0xffb52d, 176],
+	['mars', 14, 0xd0502a, 220],
+	['jupiter', 22, 0xe1a574, 260],
+	['saturn', 16, 0xe7c384, 310],
+	['uranus', 13, 0x82e4ef, 348],
+	['neptune', 12, 0x3978ff, 374],
+	['pluto', 8, 0xceaa91, 396]
 ] as const;
 export type Target = Destination & { id: BodyId };
 
@@ -92,25 +94,10 @@ export function createOrrery(canvas: HTMLCanvasElement, invalidate: () => void) 
 	const rim = new THREE.DirectionalLight(0xffdda5, 2);
 	rim.position.set(2, -1, -2);
 	scene.add(light, rim, new THREE.HemisphereLight(0xfff2df, 0x514567, 1.2));
-	const glow = new THREE.PointLight(0xffe7c9, 43000, 800);
+	const glow = new THREE.PointLight(0xffe7c9, 9000, 800);
 	scene.add(glow);
-	// Compressed distances leave extra room around Earth for the lunar orbit.
 	const front = new THREE.Vector3(0, 0, 1);
 	const normal = new THREE.Vector3();
-	const level = new THREE.Quaternion();
-	const rings = bodies.slice(1, -1).map((_, i) => {
-		const radius = [89, 121, 170, 219, 256, 295, 329, 359, 389][i];
-		const end = [206, 206, 206, 246, 246, 246, 418, 418, 418][i];
-		const line = new THREE.Mesh(
-			new THREE.TorusGeometry(radius, 1.05, 8, 224),
-			new THREE.MeshBasicMaterial({ color: 0xd7a356, transparent: true, opacity: 0.83, depthWrite: false })
-		);
-		scene.add(line);
-		const tilt = new THREE.Quaternion().setFromEuler(
-			new THREE.Euler(0.032 * Math.sin(i * 1.1), 0.032 * Math.cos(i * 1.1), 0)
-		);
-		return { line, radius, end, tilt, launch: new THREE.Quaternion(), speed: 0.75 * Math.pow(95 / radius, 1.34) };
-	});
 	// One point per degree. The star field gathers on the dial as the rings straighten.
 	const dust = new THREE.BufferAttribute(new Float32Array(360 * 3), 3);
 	const sky = new THREE.Points(
@@ -123,9 +110,9 @@ export function createOrrery(canvas: HTMLCanvasElement, invalidate: () => void) 
 	const haloTexture = corona();
 	const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: haloTexture, depthWrite: false }));
 	scene.add(halo);
-	const planets = bodies.map(([id, size, color], i) => {
+	const planets = bodies.map(([id, size, color, radius]) => {
 		const material =
-			i === 0
+			id === 'sun'
 				? new THREE.ShaderMaterial({
 						vertexShader: `varying vec3 v; varying vec3 n;
  void main(){v=position;n=normalMatrix*normal;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
@@ -162,17 +149,11 @@ export function createOrrery(canvas: HTMLCanvasElement, invalidate: () => void) 
 			}
 		}
 		scene.add(mesh);
-		return { mesh, size, id, ring: rings[i - 1] };
+		return { mesh, size, id, radius };
 	});
-	const earthStart = new THREE.Vector3();
-	const lunarTrack = new THREE.Mesh(
-		new THREE.TorusGeometry(33, 0.8, 6, 96),
-		new THREE.MeshBasicMaterial({ color: 0x94b6d0, transparent: true, depthWrite: false })
-	);
-	scene.add(lunarTrack);
 	const axis = new THREE.Quaternion();
 	const spin = new THREE.Euler();
-	function draw(seconds: number, t: number, targets: Target[]) {
+	function draw(seconds: number, t: number, targets: Target[], skyPoints: SkyPoint[]) {
 		const width = Math.min(1600, Math.round(canvas.clientWidth * Math.min(devicePixelRatio, 2)));
 		if (width < 1) return;
 		if (width !== canvas.width) renderer.setSize(width, width, false);
@@ -204,37 +185,18 @@ export function createOrrery(canvas: HTMLCanvasElement, invalidate: () => void) 
 			dust.needsUpdate = true;
 		}
 
-		const align = phase(t, coast, 1550);
-		const settle = phase(t, 1000, 1900);
-		rings.forEach(({ line, radius, end, tilt, launch }) => {
-			launch.copy(axis).multiply(tilt);
-			// A circle looks the same from either side. Level the nearer face without a full flip.
-			normal.copy(front).applyQuaternion(launch);
-			if (normal.z < 0) normal.negate();
-			level.setFromUnitVectors(normal, front);
-			line.quaternion.copy(launch).slerp(level.multiply(launch), align);
-			line.scale.setScalar(blend(1, end / radius, settle));
-			line.material.opacity = 0.84 * (1 - phase(t, 2050, 900));
-			line.visible = line.material.opacity > 0;
-		});
-		planets.forEach(({ mesh, size, ring, id }, i) => {
-			if (id === 'moon') {
-				const offset = lunarOffset(time);
-				mesh.position.set(offset.x, offset.y, 0).applyQuaternion(axis).add(earthStart);
-				lunarTrack.position.copy(earthStart);
-				lunarTrack.quaternion.copy(axis);
-				lunarTrack.material.opacity = 0.65 * (1 - phase(t, coast, 500));
-			} else if (ring) {
-				const a = time * ring.speed + i * 2.4;
-				mesh.position.set(Math.cos(a), Math.sin(a), 0).multiplyScalar(ring.radius).applyQuaternion(ring.launch);
-			} else mesh.position.set(0, 0, 0);
+		normal.copy(front).applyQuaternion(axis);
+		planets.forEach(({ mesh, size, id, radius }) => {
+			if (id !== 'earth') {
+				const point = skyPoints.find((p) => p.id === id)!;
+				const start = skyPosition(point.lon, radius, normal);
+				mesh.position.set(start.x, start.y, start.z);
+			}
 			const target = targets.find((d) => d.id === id);
 			let scale = size;
 			if (id === 'earth') {
-				earthStart.copy(mesh.position);
 				mesh.rotation.set(0.08, -1.75 + 0.12 * time, -0.28);
-				const flight = earthFlight(earthStart, t);
-				mesh.position.set(flight.x, flight.y, flight.z);
+
 				scale *= 1 - phase(t, 3200, 1200);
 			} else if (target) {
 				const flight = orbitFlight(mesh.position, target, t);
@@ -243,12 +205,12 @@ export function createOrrery(canvas: HTMLCanvasElement, invalidate: () => void) 
 			} else if (targets.length) scale *= 1 - phase(t, 0, 1900);
 			mesh.scale.setScalar(scale);
 			mesh.visible = scale > 0.01;
-			if (i === 0) {
+			if (id === 'sun') {
 				mesh.rotation.y = seconds * 0.26 + t * 0.0007;
 				halo.position.copy(mesh.position);
 				halo.scale.setScalar(scale * 5.3);
 				glow.position.copy(mesh.position);
-				glow.intensity = (43000 * scale) / size;
+				glow.intensity = (9000 * scale) / size;
 			}
 		});
 		renderer.render(scene, camera);
