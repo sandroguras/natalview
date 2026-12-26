@@ -17,6 +17,7 @@ export function cameFrom(referrer: string, origin: string, remembered: string | 
 	} catch {
 		return known;
 	}
-	if (from.origin !== origin || from.pathname.startsWith(BLOG.path)) return known;
+	if (from.origin !== origin || from.pathname === BLOG.path || from.pathname.startsWith(BLOG.path + '/'))
+		return known;
 	return addressLocale(undefined, null, from.pathname);
 }

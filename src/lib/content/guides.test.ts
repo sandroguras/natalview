@@ -24,7 +24,7 @@ beforeAll(async () => {
 describe('guides', () => {
 	for (const g of [BLOG, ...GUIDES]) {
 		it(`${g.path} has a page, and a title and description that fit in search results`, () => {
-			expect(existsSync(`src/routes${g.path}+page.svelte`)).toBe(true);
+			expect(existsSync(`src/routes${g.path}/+page.svelte`)).toBe(true);
 			expect(g.title.length).toBeGreaterThanOrEqual(50);
 			expect(g.title.length).toBeLessThanOrEqual(60);
 			expect(g.social.length).toBeGreaterThanOrEqual(80);
@@ -45,7 +45,7 @@ describe('guides', () => {
 		expect(JSON.parse(json)).toMatchObject({
 			'@type': 'Article',
 			headline: 'A </script> b',
-			mainEntityOfPage: 'https://s.test/guides/birth-chart-chatgpt/'
+			mainEntityOfPage: 'https://s.test/blog/birth-chart-chatgpt'
 		});
 	});
 });
