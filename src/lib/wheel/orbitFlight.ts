@@ -27,3 +27,17 @@ export function orbitFlight(start: Position, target: Destination, t: number) {
 	const inverse = (distance - z) / distance;
 	return { x: (x0 + p * dx - bend * dy) * inverse, y: (y0 + p * dy + bend * dx) * inverse, z, p };
 }
+
+export const homeTilt = (seconds: number) => ((10 + 3 * Math.sin(seconds * 0.28)) * Math.PI) / 180;
+
+export function lunarOffset(seconds: number) {
+	const a = seconds * 1.04 + 0.8;
+	return { x: 33 * Math.cos(a), y: 33 * Math.sin(a) };
+}
+
+// Delay the observer's move until the Sun has cleared the centre.
+export function earthFlight(start: Position, t: number) {
+	const p = phase(t, 1250, 1600);
+	const bend = 0.72 * p * (1 - p);
+	return { x: start.x * (1 - p) + start.y * bend, y: start.y * (1 - p) - start.x * bend, z: start.z * (1 - p) };
+}

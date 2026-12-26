@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { distance, coast, coastSeconds, orbitFlight } from './orbitFlight';
+import { distance, coast, coastSeconds, orbitFlight, earthFlight, lunarOffset, homeTilt } from './orbitFlight';
 import { glyphRadius } from './build';
 import { pointWindow } from './timeline';
 
@@ -38,5 +38,22 @@ describe('orbital handoff', () => {
 				expect(end.z).toBeCloseTo(0);
 			}
 		}
+	});
+});
+
+describe('observer transition', () => {
+	it('keeps the Moon on a local orbit and the idle view near overhead', () => {
+		for (let time = 0; time < 32; time += 0.5) {
+			const offset = lunarOffset(time);
+			expect(Math.hypot(offset.x, offset.y)).toBeCloseTo(33);
+			expect((homeTilt(time) * 180) / Math.PI).toBeGreaterThanOrEqual(7);
+			expect((homeTilt(time) * 180) / Math.PI).toBeLessThanOrEqual(13);
+		}
+	});
+	it('holds Earth until the Sun departs, then lands it at the origin', () => {
+		const start = { x: 170, y: 0, z: 5 };
+		expect(earthFlight(start, 1200)).toEqual(start);
+		const p = earthFlight(start, 3000);
+		expect(Math.hypot(p.x, p.y, p.z)).toBe(0);
 	});
 });

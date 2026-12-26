@@ -1,26 +1,33 @@
+import earthMap from './earth.png';
 import * as THREE from 'three';
 import { blend, phase, pointFrame, type Destination } from './build';
-import { coast, coastSeconds, distance, orbitFlight } from './orbitFlight';
+import { coast, coastSeconds, distance, orbitFlight, homeTilt, lunarOffset, earthFlight } from './orbitFlight';
 import type { BodyId } from '$lib/astro/types';
 
 const tau = Math.PI * 2;
 const bodies = [
 	['sun', 62, 0xffb52d],
 	['mercury', 10, 0xb3c0ce],
-	['venus', 19, 0xf2bf75],
-	['moon', 15, 0xfff4dd],
-	['mars', 16, 0xc64d2d],
+	['venus', 19, 0xf8ce89],
+	['earth', 21, 0xffffff],
+	['mars', 16, 0xd0502a],
 	['jupiter', 28, 0xe1a574],
 	['saturn', 21, 0xe7c384],
-	['uranus', 15, 0x82dfd7],
-	['neptune', 17, 0x437acc],
-	['pluto', 9, 0xceaa91]
+	['uranus', 17, 0x82e4ef],
+	['neptune', 17, 0x3978ff],
+	['pluto', 10, 0xceaa91],
+	['moon', 7, 0xe2e0d9]
 ] as const;
 export type Target = Destination & { id: BodyId };
-export type Pose = { x: number; y: number; z: number };
 
 // Small, seamless procedural textures keep the gas bands and rocky faces legible at wheel scale.
-function surface(id: BodyId) {
+function surface(id: BodyId | 'earth', invalidate: () => void) {
+	if (id === 'earth') {
+		// Equirectangular coastlines from our Natural Earth basemap at zoom zero.
+		const map = new THREE.TextureLoader().load(earthMap, invalidate);
+		map.colorSpace = THREE.SRGBColorSpace;
+		return map;
+	}
 	const pixels = new Uint8Array(128 * 64 * 4);
 	const gas = ['jupiter', 'saturn', 'neptune', 'uranus', 'venus'].includes(id);
 	for (let y = 0; y < 64; y++) {
@@ -32,7 +39,20 @@ function surface(id: BodyId) {
 				Math.sin(y * 0.6 + Math.cos(a * 5) * 3) * Math.cos(a * 9 + y * 0.3) + 0.5 * Math.sin(y * 2 + a * 21);
 			const shade = gas ? 0.79 + bands * (id === 'jupiter' ? 0.24 : 0.11) : 0.81 + terrain * 0.22;
 			const light = Math.min(255, Math.round(255 * shade));
-			pixels.set([light, light, light, 255], (y * 128 + x) * 4);
+			let rgb = [light, light, light];
+			const u = x - 32;
+			if (id === 'jupiter' && (u / 7) ** 2 + ((y - 25) / 3) ** 2 < 1) rgb = [241, 65, 36];
+			if (id === 'mars')
+				rgb =
+					y < 7 + terrain || y > 57 + terrain ? [255, 245, 223] : [light * 0.82, light * 0.11, light * 0.036];
+			if (id === 'pluto' && Math.hypot(Math.abs(u) - 4, y - 34 - Math.abs(u) * 0.52) < 6) rgb = [255, 255, 255];
+			if (id === 'moon' || id === 'mercury') {
+				for (let k = 1; k <= 18; k++) {
+					const d = Math.hypot(x - ((k * 47) % 128), y - ((k * 23) % 52) - 6) / (2 + (k % 5));
+					if (d < 1.2) rgb = rgb.map((c) => Math.min(255, c * (d < 1 ? 0.56 : 1.24)));
+				}
+			}
+			pixels.set([...rgb, 255], (y * 128 + x) * 4);
 		}
 	}
 	const map = new THREE.DataTexture(pixels, 128, 64);
@@ -59,7 +79,7 @@ function corona() {
 	return map;
 }
 
-export function createOrrery(canvas: HTMLCanvasElement) {
+export function createOrrery(canvas: HTMLCanvasElement, invalidate: () => void) {
 	const context = canvas.getContext('webgl2', { alpha: true, antialias: true });
 	if (!context) return;
 	const renderer = new THREE.WebGLRenderer({ canvas, context, alpha: true, antialias: true });
@@ -72,14 +92,14 @@ export function createOrrery(canvas: HTMLCanvasElement) {
 	const rim = new THREE.DirectionalLight(0xffdda5, 2);
 	rim.position.set(2, -1, -2);
 	scene.add(light, rim, new THREE.HemisphereLight(0xfff2df, 0x514567, 1.2));
-	const glow = new THREE.PointLight(0xffad45, 85000, 800);
+	const glow = new THREE.PointLight(0xffe7c9, 43000, 800);
 	scene.add(glow);
-	// Stylised layout, with an independent track for the Moon as well as the planets.
+	// Compressed distances leave extra room around Earth for the lunar orbit.
 	const front = new THREE.Vector3(0, 0, 1);
 	const normal = new THREE.Vector3();
 	const level = new THREE.Quaternion();
-	const rings = bodies.slice(1).map((_, i) => {
-		const radius = 95 + 35 * i;
+	const rings = bodies.slice(1, -1).map((_, i) => {
+		const radius = [89, 121, 170, 219, 256, 295, 329, 359, 389][i];
 		const end = [206, 206, 206, 246, 246, 246, 418, 418, 418][i];
 		const line = new THREE.Mesh(
 			new THREE.TorusGeometry(radius, 1.05, 8, 224),
@@ -120,33 +140,45 @@ export function createOrrery(canvas: HTMLCanvasElement) {
  #include <colorspace_fragment>
  }`
 					})
-				: new THREE.MeshPhongMaterial({ color, map: surface(id), shininess: 12, specular: 0x484030 });
+				: new THREE.MeshPhongMaterial({
+						color: id === 'mars' ? 0xffffff : color,
+						map: surface(id, invalidate),
+						shininess: 12,
+						specular: 0x484030
+					});
 		const mesh = new THREE.Mesh(sphere, material);
 		if (id === 'saturn') {
-			const belt = new THREE.Mesh(
-				new THREE.RingGeometry(1.28, 1.92, 64),
-				new THREE.MeshBasicMaterial({ color: 0xe2bf88, side: THREE.DoubleSide })
-			);
-			belt.rotation.set(1.22, -0.32, 0);
-			mesh.add(belt);
+			for (const [inner, outer, color] of [
+				[1.22, 1.57, 0xe9cb91],
+				[1.63, 1.83, 0xc39e64],
+				[1.86, 1.91, 0xffe3a8]
+			]) {
+				const belt = new THREE.Mesh(
+					new THREE.RingGeometry(inner, outer, 96),
+					new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide })
+				);
+				belt.rotation.set(1.22, -0.32, 0);
+				mesh.add(belt);
+			}
 		}
 		scene.add(mesh);
 		return { mesh, size, id, ring: rings[i - 1] };
 	});
+	const earthStart = new THREE.Vector3();
+	const lunarTrack = new THREE.Mesh(
+		new THREE.TorusGeometry(33, 0.8, 6, 96),
+		new THREE.MeshBasicMaterial({ color: 0x94b6d0, transparent: true, depthWrite: false })
+	);
+	scene.add(lunarTrack);
 	const axis = new THREE.Quaternion();
 	const spin = new THREE.Euler();
-	function draw(seconds: number, pose: Pose, t: number, targets: Target[]) {
+	function draw(seconds: number, t: number, targets: Target[]) {
 		const width = Math.min(1600, Math.round(canvas.clientWidth * Math.min(devicePixelRatio, 2)));
 		if (width < 1) return;
 		if (width !== canvas.width) renderer.setSize(width, width, false);
 
 		const time = seconds + coastSeconds(t);
-		spin.set(
-			pose.x + 0.7 + 0.24 * Math.sin(time * 0.31),
-			pose.y + 0.48 * Math.sin(time * 0.24),
-			pose.z + 0.13 * time,
-			'ZXY'
-		);
+		spin.set(homeTilt(time), 0, 0);
 		axis.setFromEuler(spin);
 		const gather = phase(t, coast, 2300);
 		sky.visible = gather < 1;
@@ -186,13 +218,25 @@ export function createOrrery(canvas: HTMLCanvasElement) {
 			line.visible = line.material.opacity > 0;
 		});
 		planets.forEach(({ mesh, size, ring, id }, i) => {
-			if (ring) {
+			if (id === 'moon') {
+				const offset = lunarOffset(time);
+				mesh.position.set(offset.x, offset.y, 0).applyQuaternion(axis).add(earthStart);
+				lunarTrack.position.copy(earthStart);
+				lunarTrack.quaternion.copy(axis);
+				lunarTrack.material.opacity = 0.65 * (1 - phase(t, coast, 500));
+			} else if (ring) {
 				const a = time * ring.speed + i * 2.4;
 				mesh.position.set(Math.cos(a), Math.sin(a), 0).multiplyScalar(ring.radius).applyQuaternion(ring.launch);
 			} else mesh.position.set(0, 0, 0);
 			const target = targets.find((d) => d.id === id);
 			let scale = size;
-			if (target) {
+			if (id === 'earth') {
+				earthStart.copy(mesh.position);
+				mesh.rotation.set(0.08, -1.75 + 0.12 * time, -0.28);
+				const flight = earthFlight(earthStart, t);
+				mesh.position.set(flight.x, flight.y, flight.z);
+				scale *= 1 - phase(t, 3200, 1200);
+			} else if (target) {
 				const flight = orbitFlight(mesh.position, target, t);
 				mesh.position.set(flight.x, flight.y, flight.z);
 				scale = blend(size, 8, flight.p) * (1 - pointFrame(t, target.index).opacity);
@@ -204,7 +248,7 @@ export function createOrrery(canvas: HTMLCanvasElement) {
 				halo.position.copy(mesh.position);
 				halo.scale.setScalar(scale * 5.3);
 				glow.position.copy(mesh.position);
-				glow.intensity = (85000 * scale) / size;
+				glow.intensity = (43000 * scale) / size;
 			}
 		});
 		renderer.render(scene, camera);

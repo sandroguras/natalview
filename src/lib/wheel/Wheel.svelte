@@ -304,9 +304,7 @@
 	<!-- An opaque disc with a soft rim: planets in the background pass behind the chart, not over it. -->
 	<circle cx="500" cy="500" r="550" fill="url(#{backdropId})" />
 	<circle cx="500" cy="500" r="470" fill="url(#{glowId})" />
-	{#if ready}
-		<circle cx="500" cy="500" r="392" fill="var(--bg2)" opacity={1 - phase(T, 500, 1900)} />
-	{:else if !chart || T < 5200}
+	{#if !ready && (!chart || T < 5200)}
 		<WheelCenter {design} angle={ringI} t={T} {houses} {destinations} />
 	{/if}
 	<g transform={rot(ringO)} fill="none" stroke="var(--metal)">
