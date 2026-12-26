@@ -29,11 +29,13 @@
 		sky = null,
 		frame = skyFrame(0),
 		instrument = false,
+		ready = $bindable(false),
 		zodiac = 'tropical',
 		design = 'rosette'
 	}: {
 		frame?: ReturnType<typeof skyFrame>;
 		instrument?: boolean;
+		ready?: boolean;
 		zodiac?: Zodiac;
 		design?: Design;
 		chart: Chart | null;
@@ -43,7 +45,7 @@
 	} = $props();
 	// Ids inside this <svg> carry the instance's id: a pair page has up to three wheels at once, and the pair picture
 	// inlines two of them into one SVG, so plain ids would collide.
-	let ready = $state(false);
+
 	const uid = $props.id();
 	const backdropId = `wheel-backdrop-${uid}`;
 	const glowId = `wheel-glow-${uid}`;

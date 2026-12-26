@@ -15,6 +15,7 @@
 	import { ReadingSession, type AnyTopic } from '$lib/reading/session.svelte';
 	import { setReadingSession } from '$lib/reading/view';
 	import ReadingView from '$lib/result/ReadingView.svelte';
+	import Replay from '$lib/wheel/Replay.svelte';
 	import WheelSparks from '$lib/wheel/WheelSparks.svelte';
 	import { withoutTelegramParams } from '$lib/share/telegram';
 	import { decodeShare, type ShareState } from '$lib/share/link';
@@ -114,6 +115,10 @@
 
 	let form = $state<BirthFormValue>({ date: '', time: '12:00', place: null, settings: { ...DEFAULT_SETTINGS } });
 	let chart = $state<Chart | null>(null);
+	let replay = $state<Replay>();
+	let sample = $state.raw<Chart | null>(null);
+	let sampleTime = $state(0);
+	let wheelReady = $state(false);
 	let meta = $state<ExportMeta | null>(null);
 	let share = $state<ShareState | null>(null);
 	let t = $state(0);
@@ -492,6 +497,7 @@
 	async function cast(
 		opts: { instant?: boolean; still?: boolean; crossed?: boolean; pairWith?: BirthFormValue } = {}
 	) {
+		replay?.stop();
 		// castForm builds the chart synchronously, so the ephemeris loads first.
 		try {
 			await initEphemeris();
@@ -994,16 +1000,26 @@
 							instrument={!design}
 							zodiac={form.settings.zodiac}
 							{design}
-							chart={shown}
-							t={wheelT}
-							onskip={finish}
+							bind:ready={wheelReady}
+							chart={shown ?? sample}
+							t={sample && !shown ? sampleTime : wheelT}
+							onskip={sample && !shown ? () => replay?.stop() : finish}
 							sky={wheelSky}
 							{frame}
 						/>
 					</div>
 				{/key}
-				<WheelSparks quiet={!!chart && t !== Infinity} view={frame.view} />
+				<WheelSparks quiet={!!sample || (!!chart && t !== Infinity)} view={frame.view} />
 			</div>
+			{#if dev && !shown && !design}
+				<Replay
+					bind:this={replay}
+					bind:sample
+					bind:elapsed={sampleTime}
+					ready={wheelReady}
+					settings={form.settings}
+				/>
+			{/if}
 			{#if shown}<CastStrip chart={shown} t={wheelT} />{/if}
 			{#if skyHere && sky}<SkyBar {sky} onturnon={playSkyBuild} onturnoff={closeSky} />{/if}
 		</div>
