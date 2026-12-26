@@ -10,6 +10,11 @@ export function coastSeconds(t: number) {
 	return (coast / 1000) * u * (1 - u / 2);
 }
 
+// A compressed rewind, synchronized with the two clockwork dials.
+export function earthSpin(idleSeconds: number, t: number) {
+	return -1.75 + 0.12 * (idleSeconds + coastSeconds(t)) - 4.5 * Math.PI * phase(t, 80, 2840);
+}
+
 type Position = { x: number; y: number; z: number };
 
 // Each pinion starts with the same clockwise drive. The second movement

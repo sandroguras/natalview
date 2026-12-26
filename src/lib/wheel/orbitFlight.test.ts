@@ -1,10 +1,16 @@
 import { polar } from './geometry';
 import { describe, it, expect } from 'vitest';
-import { distance, coast, coastSeconds, orbitFlight, skyPosition, homeTilt } from './orbitFlight';
+import { distance, earthSpin, coast, coastSeconds, orbitFlight, skyPosition, homeTilt } from './orbitFlight';
 import { glyphRadius } from './build';
 import { pointWindow } from './timeline';
 
 describe('orbital handoff', () => {
+	it('rewinds from the current idle orientation and stops when the dials settle', () => {
+		const idle = 17;
+		expect(earthSpin(idle, 0)).toBeCloseTo(-1.75 + 0.12 * idle);
+		for (let t = 150; t <= 2900; t += 50) expect(earthSpin(idle, t)).toBeLessThan(earthSpin(idle, t - 50));
+		expect(earthSpin(idle, 2920)).toEqual(earthSpin(idle, Infinity));
+	});
 	it('brakes once and holds the launch pose', () => {
 		expect(coastSeconds(0)).toBe(0);
 		expect(coastSeconds(coast)).toBeCloseTo(coastSeconds(Infinity));
