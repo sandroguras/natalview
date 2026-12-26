@@ -118,6 +118,8 @@ npm run build      # Vercel build: prerendered pages plus one function for readi
 
 Readings need `ANTHROPIC_API_KEY` in the environment (`.env` locally, project settings on Vercel). Without a key, `npm run dev` plays a canned sample reading instead, so the reading view can still be worked on. `READING_OFF=1` turns readings off and shows "Readings are resting right now".
 
+`POST /api/event-chart` gives an external publisher the chart of a moment, past or up to a year ahead, and its contacts to a few birth charts. [docs/event-chart-api.md](docs/event-chart-api.md) describes it. It needs `EVENT_API_KEY` in the environment; without one it refuses every call.
+
 - `npm run build:places` rebuilds the city data in `static/data/places/` from GeoNames (downloads about 220 MB into `.cache/`). The result is committed. `npm run check:places` checks its size.
 - `scripts/fetch-horizons.mjs` refreshes the JPL Horizons test fixtures in `tests/fixtures/`.
 - Reference charts from Astro.com are in `tests/reference/`.
