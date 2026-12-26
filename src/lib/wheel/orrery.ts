@@ -1,4 +1,4 @@
-import earthMap from './earth.png';
+import { earthMaterial } from './earthMaterial';
 import * as THREE from 'three';
 import { blend, phase, pointFrame, type Destination } from './build';
 import { coast, coastSeconds, distance, earthSpin, orbitFlight, homeTilt, skyPosition } from './orbitFlight';
@@ -23,13 +23,7 @@ const bodies = [
 export type Target = Destination & { id: BodyId };
 
 // Small, seamless procedural textures keep the gas bands and rocky faces legible at wheel scale.
-function surface(id: BodyId | 'earth', invalidate: () => void) {
-	if (id === 'earth') {
-		// Equirectangular coastlines from our Natural Earth basemap at zoom zero.
-		const map = new THREE.TextureLoader().load(earthMap, invalidate);
-		map.colorSpace = THREE.SRGBColorSpace;
-		return map;
-	}
+function surface(id: BodyId) {
 	const pixels = new Uint8Array(128 * 64 * 4);
 	const gas = ['jupiter', 'saturn', 'neptune', 'uranus', 'venus'].includes(id);
 	for (let y = 0; y < 64; y++) {
@@ -110,13 +104,16 @@ export function createOrrery(canvas: HTMLCanvasElement, invalidate: () => void) 
 	const haloTexture = corona();
 	const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: haloTexture, depthWrite: false }));
 	scene.add(halo);
+	const earth = earthMaterial(invalidate);
 	const planets = bodies.map(([id, size, color, radius]) => {
 		const material =
-			id === 'sun'
-				? new THREE.ShaderMaterial({
-						vertexShader: `varying vec3 v; varying vec3 n;
+			id === 'earth'
+				? earth
+				: id === 'sun'
+					? new THREE.ShaderMaterial({
+							vertexShader: `varying vec3 v; varying vec3 n;
  void main(){v=position;n=normalMatrix*normal;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
-						fragmentShader: `varying vec3 v; varying vec3 n;
+							fragmentShader: `varying vec3 v; varying vec3 n;
  void main(){
  vec3 p=v*7.;
  float f=0.;
@@ -126,13 +123,13 @@ export function createOrrery(canvas: HTMLCanvasElement, invalidate: () => void) 
  gl_FragColor=vec4(mix(gold,vec3(1.,.91,.45),edge),1.);
  #include <colorspace_fragment>
  }`
-					})
-				: new THREE.MeshPhongMaterial({
-						color: id === 'mars' ? 0xffffff : color,
-						map: surface(id, invalidate),
-						shininess: 12,
-						specular: 0x484030
-					});
+						})
+					: new THREE.MeshPhongMaterial({
+							color: id === 'mars' ? 0xffffff : color,
+							map: surface(id),
+							shininess: 12,
+							specular: 0x484030
+						});
 		const mesh = new THREE.Mesh(sphere, material);
 		if (id === 'saturn') {
 			for (const [inner, outer, color] of [
@@ -196,6 +193,7 @@ export function createOrrery(canvas: HTMLCanvasElement, invalidate: () => void) 
 			let scale = size;
 			if (id === 'earth') {
 				// Spin about local north while keeping the axial tilt fixed in screen space.
+				earth.uniforms.drift.value = time * 0.002;
 				mesh.rotation.set(0.08, earthSpin(seconds, t), -0.28, 'ZXY');
 
 				scale *= 1 - phase(t, 2300, 1550);
