@@ -55,7 +55,7 @@ const IN_SIGN: Record<string, string> = {
 const inSign = (sign: string) => IN_SIGN[sign] ?? `w znaku ${sign}`;
 
 const chartPrivacy =
-	'Horoskopy są obliczane w twojej przeglądarce. Aby przygotować odczyt AI, wysyłamy do Claude obliczone dane horoskopu bez imion i danych urodzenia. Nie przechowujemy horoskopów ani odczytów na naszych serwerach. Każdy, kto ma link do horoskopu, zobaczy zawarte w nim dane urodzenia. Jeśli zadasz pytanie, Claude otrzyma też całą jego treść.';
+	'Horoskopy są obliczane w twojej przeglądarce. Aby przygotować odczyt AI, wysyłamy do Claude obliczone dane horoskopu bez imion i danych urodzenia. Treść pytania Claude otrzymuje w całości i tylko wtedy, gdy je zadasz. Nie przechowujemy horoskopów ani odczytów na naszych serwerach. Każdy, kto ma link do horoskopu, zobaczy zawarte w nim dane urodzenia.';
 
 const cityDistance = (km: string, side: 'east' | 'west') =>
 	side === 'east' ? `${km} km na wschód od miasta` : `${km} km na zachód od miasta`;
@@ -158,7 +158,7 @@ const pl: Messages = {
 	},
 	place: {
 		label: 'Miejsce urodzenia',
-		placeholder: 'Miasto, np. Kraków lub Gdańsk',
+		placeholder: 'Kraków lub Gdańsk',
 		formerly: (name: string) => `dawniej ${name}`,
 		also: (name: string) => `inaczej ${name}`,
 		noMatch: 'Brak wyników. Spróbuj innej pisowni albo podaj współrzędne.',
@@ -241,8 +241,8 @@ const pl: Messages = {
 	question: {
 		button: 'Zadaj pytanie swojemu horoskopowi',
 		buttonOf: (name: string) => `Zapytaj o horoskop: ${name}`,
-		left: (n: number) => (n === 1 ? 'Dziś zostało 1 darmowe pytanie' : `Dziś zostały ${n} darmowe pytania`),
-		noneLeft: 'Na dziś nie ma już darmowych pytań',
+		left: (n: number) => (n === 1 ? 'Zostało 1 darmowe pytanie' : `Zostały ${n} darmowe pytania`),
+		noneLeft: 'Na razie nie ma darmowych pytań',
 		title: 'Pytanie do horoskopu',
 		titleOf: (name: string) => `Pytanie o horoskop: ${name}`,
 		label: 'Twoje pytanie',
@@ -276,7 +276,7 @@ const pl: Messages = {
 		reading: 'Odczyt',
 		year: 'Rok',
 		free: 'Odbierz bezpłatny odczyt',
-		privacy: 'Jak Claude korzysta z Twojego kosmogramu',
+		privacy: 'Jak Claude korzysta z twojego horoskopu',
 		compatibility: 'Sprawdź zgodność',
 		add: 'Dodaj drugą osobę',
 		telegram: 'Otwórz w Telegramie',
@@ -513,7 +513,7 @@ const pl: Messages = {
 		thisIsMe: 'To ja',
 		notMe: 'To nie ja',
 		meTag: 'ja',
-		local: 'Zapisane tylko w tej przeglądarce. Nic nie trafia na serwer.',
+		local: 'Ta lista jest zapisana tylko w tej przeglądarce.',
 		cancel: 'Anuluj',
 		saveButton: 'Zapisz',
 		savedAs: (name: string) => `Zapisano jako ${name}`,
@@ -527,8 +527,8 @@ const pl: Messages = {
 		morePairOf: (pair: string) => `Inna strona relacji: ${pair}`,
 		rename: 'Zmień nazwę',
 		forget: 'Usuń',
-		forgetAsk: (name: string) => `Usunąć ${name}?`,
-		forgetAll: 'Usuń wszystko',
+		forgetAsk: (name: string) => `Usunąć z listy wpis „${name}”?`,
+		forgetAll: 'Usuń wszystkie osoby',
 		forgetAllAsk: 'Usunąć wszystkie osoby zapisane w tej przeglądarce?',
 		storage:
 			'Zapisane tylko w tej przeglądarce na tym urządzeniu. Wyczyszczenie danych witryny w przeglądarce też je usunie.',
@@ -735,7 +735,7 @@ const pl: Messages = {
 			'Mapa wymaga godziny urodzenia. Ziemia obraca się o jeden stopień co cztery minuty, więc bez niej linie mogłyby przebiegać gdziekolwiek. Dodaj godzinę, nawet przybliżoną, albo zobacz swój horoskop bez niej.',
 		seeChart: 'Zobacz mój horoskop bez godziny',
 		showMap: 'Pokaż moje najlepsze miasta',
-		kinds: { asc: 'wschodzi', dsc: 'zachodzi', mc: 'w zenicie', ic: 'w nadirze' },
+		kinds: { asc: 'wschodzi', dsc: 'zachodzi', mc: 'na MC', ic: 'na IC' },
 		kindShort: { asc: 'AS', dsc: 'DS', mc: 'MC', ic: 'IC' },
 		/** „Wenus wschodzi”, „Saturn w nadirze”. */
 		line: (planet: string, kind: string) => `${planet} ${kind}`,
@@ -772,7 +772,7 @@ const pl: Messages = {
 		},
 		city: {
 			label: 'Sprawdź miasto',
-			placeholder: 'Miasto, np. Lizbona lub Tokio',
+			placeholder: 'Miasto, np. Lizbona',
 			near: 'Linie w pobliżu',
 			none: 'Brak linii w promieniu 700 km stąd.',
 			distance: cityDistance,
@@ -851,7 +851,7 @@ const pl: Messages = {
 			astro: {
 				title: 'Jak powstają *linie*',
 				body: [
-					'W minucie twoich narodzin każda planeta gdzieś na Ziemi **wschodziła**, gdzie indziej **zachodziła**, wzdłuż jednego południka stała **w zenicie**, a wzdłuż przeciwnego **w nadirze**, dokładnie pod stopami. Po połączeniu tych miejsc powstają cztery linie dla każdej planety.',
+					'W minucie twoich narodzin każda planeta gdzieś na Ziemi **wschodziła**, a gdzie indziej **zachodziła**. Wzdłuż jednego południka była **na Medium Coeli (MC)**, w najwyższym punkcie swojej dobowej drogi, a wzdłuż przeciwnego, po drugiej stronie Ziemi, **na Imum Coeli (IC)**, w najniższym. Po połączeniu tych miejsc powstają cztery linie dla każdej planety.',
 					'Astrologowie uważają, że miejsce **blisko linii** wysuwa na pierwszy plan tematy tej planety. Ziemia obraca się o jeden stopień co cztery minuty, więc to **godzina urodzenia** decyduje, gdzie przebiegną linie.'
 				],
 				facts: [
@@ -903,12 +903,12 @@ const pl: Messages = {
 		],
 		vedic: [
 			{
-				q: 'Który jest właściwy?',
+				q: 'Który zodiak jest właściwy, zachodni czy wedyjski?',
 				a: 'Oba, każdy w tym, co mierzy. Zodiak zachodni podąża za porami roku, wedyjski za gwiazdami. Astrologia zachodnia czyta pierwszy, a Jyotish od zawsze czyta drugi.'
 			},
 			{
 				q: 'Czy potrzebuję godziny urodzenia?',
-				a: 'Do ascendentu tak: zmienia się mniej więcej co dwie godziny. Słońce jej nie potrzebuje, a Księżyc tylko rzadko, w dniu, w którym zmienia znak. Bez godziny domy liczy się od znaku Księżyca (Chandra lagna).'
+				a: 'Tak, godzina jest potrzebna do ascendentu, nawamśy i okresów daśa. Bez niej pokazujemy możliwe znaki, jeśli planeta tego dnia przechodzi z jednego znaku do drugiego. Przy nieznanej godzinie urodzenia domy liczymy od Księżyca (Chandra lagna) tylko wtedy, gdy Księżyc przez cały dzień pozostaje w jednym znaku.'
 			},
 			{
 				q: 'Dlaczego moje Słońce się przesuwa, a ascendent nie?',
@@ -930,7 +930,7 @@ const pl: Messages = {
 		astro: [
 			{
 				q: 'Czym jest astrokartografia?',
-				a: 'To twój horoskop urodzeniowy przeniesiony na mapę świata: linie, wzdłuż których każda planeta wschodziła, zachodziła, stała w zenicie lub w nadirze w minucie twoich narodzin. Astrologowie korzystają z niej, gdy zastanawiają się, gdzie mieszkać, pracować albo podróżować.'
+				a: 'To twój horoskop urodzeniowy przeniesiony na mapę świata. Linie pokazują, gdzie w minucie twoich narodzin każda planeta wschodziła, zachodziła, była na Medium Coeli (MC) lub na Imum Coeli (IC). Linie MC i IC tej samej planety biegną po przeciwnych południkach. Astrologowie korzystają z takiej mapy, gdy zastanawiają się, gdzie mieszkać, pracować albo podróżować.'
 			},
 			{
 				q: 'Czy potrzebuję dokładnej godziny urodzenia?',

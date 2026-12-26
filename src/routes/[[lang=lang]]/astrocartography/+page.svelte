@@ -1425,9 +1425,9 @@
 		box-shadow: inset 2px 0 0 var(--metal);
 	}
 	.nm {
-		overflow: hidden;
-		text-overflow: ellipsis;
-		white-space: nowrap;
+		min-width: 0;
+		overflow-wrap: anywhere;
+		white-space: normal;
 	}
 	.gl {
 		display: flex;

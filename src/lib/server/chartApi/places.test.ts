@@ -15,7 +15,8 @@ describe('findPlaces', () => {
 	it('finds Kyiv in Ukrainian', async () => {
 		const [first] = await findPlaces('Київ', 'uk', diskFetch);
 		expect(first.id).toBe(703448);
-		expect(first.label).toBe('Kyiv, Україна');
+		expect(first.label).toBe('Київ, Україна');
+		expect(first.lookupName).toBe('Kyiv');
 	});
 	it('finds Moscow in Russian', async () => {
 		const [first] = await findPlaces('Москва', 'ru', diskFetch);

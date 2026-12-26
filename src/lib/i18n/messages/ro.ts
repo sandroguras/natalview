@@ -35,12 +35,12 @@ export const sameAsEnglish: string[] = [
 const plural = new Intl.PluralRules('ro');
 const POINTS: Record<string, string> = { one: 'punct', few: 'puncte', other: 'de puncte' };
 const ASPECTS: Record<string, string> = { one: 'aspect', few: 'aspecte', other: 'de aspecte' };
-const HARMONIOUS: Record<string, string> = { one: 'armonios', few: 'armonioase', other: 'de armonioase' };
-const TENSE: Record<string, string> = { one: 'tensionat', few: 'tensionate', other: 'de tensionate' };
+const HARMONIOUS: Record<string, string> = { one: 'armonios', few: 'armonioase', other: 'armonioase' };
+const TENSE: Record<string, string> = { one: 'tensionat', few: 'tensionate', other: 'tensionate' };
 const CONJUNCTIONS: Record<string, string> = { one: 'conjuncție', few: 'conjuncții', other: 'de conjuncții' };
 
 const chartPrivacy =
-	'Hărțile sunt calculate în browserul tău. Pentru o interpretare AI, îi trimitem lui Claude datele calculate ale hărții, fără nume sau date de naștere. Nu stocăm hărți sau interpretări pe serverele noastre. Oricine are linkul unei hărți poate vedea datele nașterii pe care le conține. Dacă pui o întrebare, Claude primește și tot textul pe care îl scrii.';
+	'Hărțile sunt calculate în browserul tău. Pentru o interpretare AI, îi trimitem lui Claude datele calculate ale hărții, fără nume sau date de naștere. Nu stocăm hărți sau interpretări pe serverele noastre. Oricine are linkul unei hărți poate vedea datele nașterii pe care le conține. Doar dacă pui o întrebare, Claude primește și tot textul întrebării pe care o scrii.';
 
 const cityDistance = (km: string, side: 'east' | 'west') =>
 	side === 'east' ? `${km} km la est de oraș` : `${km} km la vest de oraș`;
@@ -144,7 +144,7 @@ const ro: Messages = {
 	},
 	place: {
 		label: 'Locul nașterii',
-		placeholder: 'Oraș, de ex. Cluj sau Chișinău',
+		placeholder: 'Cluj sau Chișinău',
 		formerly: (name: string) => `odinioară ${name}`,
 		also: (name: string) => `sau ${name}`,
 		noMatch: 'Niciun rezultat. Încearcă altă grafie sau introdu coordonatele.',
@@ -227,8 +227,8 @@ const ro: Messages = {
 	question: {
 		button: 'Pune o întrebare hărții tale',
 		buttonOf: (name: string) => `Întreabă despre harta pentru ${name}`,
-		left: (n: number) => (n === 1 ? 'Azi mai ai 1 întrebare gratuită' : `Azi mai ai ${n} întrebări gratuite`),
-		noneLeft: 'Azi nu mai ai întrebări gratuite',
+		left: (n: number) => (n === 1 ? 'Mai ai 1 întrebare gratuită' : `Mai ai ${n} întrebări gratuite`),
+		noneLeft: 'Momentan nu mai ai întrebări gratuite',
 		title: 'Întreabă-ți harta',
 		titleOf: (name: string) => `Întrebare despre harta pentru ${name}`,
 		label: 'Întrebarea ta',
@@ -263,9 +263,9 @@ const ro: Messages = {
 	},
 	/** The on-site reading: the button, the reading view and its messages. */
 	actions: {
-		reading: 'Lectură',
+		reading: 'Interpretare',
 		year: 'An',
-		free: 'Obține lectura gratuită',
+		free: 'Obține interpretarea gratuită',
 		privacy: 'Cum folosește Claude harta ta',
 		compatibility: 'Verifică compatibilitatea',
 		add: 'Adaugă a doua persoană',
@@ -498,7 +498,7 @@ const ro: Messages = {
 		thisIsMe: 'Sunt eu',
 		notMe: 'Nu sunt eu',
 		meTag: 'eu',
-		local: 'Salvat doar în acest browser. Nimic nu ajunge pe un server.',
+		local: 'Lista aceasta este salvată doar în acest browser.',
 		cancel: 'Anulează',
 		saveButton: 'Salvează',
 		savedAs: (name: string) => `S-a salvat ca ${name}`,
@@ -511,10 +511,10 @@ const ro: Messages = {
 		/** The same at the end of a pair reading of two saved people, neither of them the visitor ("Anna and Tanya"). */
 		morePairOf: (pair: string) => `O altă latură a relației dintre ${pair}`,
 		rename: 'Redenumește',
-		forget: 'Uită',
-		forgetAsk: (name: string) => `Uiți de ${name}?`,
-		forgetAll: 'Uită toate persoanele',
-		forgetAllAsk: 'Uiți toate persoanele salvate în acest browser?',
+		forget: 'Șterge',
+		forgetAsk: (name: string) => `Ștergi „${name}” din lista salvată?`,
+		forgetAll: 'Șterge toate persoanele',
+		forgetAllAsk: 'Ștergi toate persoanele salvate în acest browser?',
 		storage:
 			'Salvate doar în acest browser, pe acest dispozitiv. Dacă ștergi datele site-ului din browser, dispar și ele.',
 		failed: 'Acest browser nu a permis salvarea. Ferestrele private o blochează adesea.',
@@ -721,7 +721,7 @@ const ro: Messages = {
 			'Harta are nevoie de ora nașterii. Pământul se rotește cu un grad la fiecare patru minute, așa că fără ea liniile ar putea trece oriunde. Adaugă ora, chiar și aproximativă, sau vezi-ți harta natală fără ea.',
 		seeChart: 'Vezi harta mea natală fără oră',
 		showMap: 'Arată-mi cele mai bune orașe',
-		kinds: { asc: 'la răsărit', dsc: 'la apus', mc: 'la zenit', ic: 'la nadir' },
+		kinds: { asc: 'la răsărit', dsc: 'la apus', mc: 'la MC', ic: 'la IC' },
 		kindShort: { asc: 'AS', dsc: 'DS', mc: 'MC', ic: 'IC' },
 		/** „Venus la răsărit”, „Saturn la nadir”. */
 		line: (planet: string, kind: string) => `${planet} ${kind}`,
@@ -758,7 +758,7 @@ const ro: Messages = {
 		},
 		city: {
 			label: 'Verifică un oraș',
-			placeholder: 'Oraș, de ex. Lisabona sau Tokyo',
+			placeholder: 'Oraș, de ex. Lisabona',
 			near: 'Linii în apropiere',
 			none: 'Nicio linie pe o rază de 700 km de aici.',
 			distance: cityDistance,
@@ -837,7 +837,7 @@ const ro: Messages = {
 			astro: {
 				title: 'Cum se trasează *liniile*',
 				body: [
-					'În minutul în care te-ai născut, fiecare planetă **răsărea** undeva pe Pământ, **apunea** în altă parte, era **la zenit** de-a lungul unui meridian și **la nadir**, chiar sub picioarele tale, de-a lungul meridianului opus. Unind aceste locuri, obții patru linii pentru fiecare planetă.',
+					'În minutul în care te-ai născut, fiecare planetă **răsărea** în unele locuri de pe Pământ și **apunea** în altele. De-a lungul unui meridian era la **Mijlocul Cerului (MC)**, punctul cel mai înalt al drumului ei zilnic, iar de-a lungul meridianului opus era la **Fundul Cerului (IC)**, punctul cel mai de jos. Unind aceste locuri, obții patru linii pentru fiecare planetă.',
 					'Astrologii consideră că un loc **aproape de o linie** aduce în prim-plan temele acelei planete. Pământul se rotește cu un grad la fiecare patru minute, așa că **ora nașterii** hotărăște pe unde trec liniile.'
 				],
 				facts: [
@@ -894,7 +894,7 @@ const ro: Messages = {
 			},
 			{
 				q: 'Am nevoie de ora nașterii?',
-				a: 'Pentru Ascendent, da: se schimbă cam la fiecare două ore. Soarele nu are nevoie de ea, iar Luna doar rareori, în ziua în care își schimbă semnul. Fără oră, casele se numără de la semnul Lunii (Chandra lagna).'
+				a: 'Da, pentru Ascendent, navamsa și perioadele dasha ai nevoie de oră. Fără oră, dacă o planetă își schimbă semnul în ziua aceea, îți arătăm semnele posibile. Când ora nașterii nu se cunoaște, casele se numără de la semnul Lunii (Chandra lagna) doar dacă Luna rămâne în același semn toată ziua.'
 			},
 			{
 				q: 'De ce mi se mută Soarele, dar nu și Ascendentul?',
@@ -916,7 +916,7 @@ const ro: Messages = {
 		astro: [
 			{
 				q: 'Ce este astrocartografia?',
-				a: 'Este harta ta natală așezată pe harta lumii: liniile de-a lungul cărora fiecare planetă răsărea, apunea, era la zenit sau la nadir în minutul nașterii tale. Astrologii o folosesc când se gândesc unde să locuiască, să lucreze sau să călătorească.'
+				a: 'Este harta ta natală așezată pe harta lumii. Liniile arată unde fiecare planetă răsărea, apunea, era la Mijlocul Cerului (MC) sau, de-a lungul meridianului opus, la Fundul Cerului (IC) în minutul nașterii tale. Astrologii o folosesc când se gândesc unde să locuiască, să lucreze sau să călătorească.'
 			},
 			{
 				q: 'Am nevoie de ora exactă a nașterii?',

@@ -27,10 +27,9 @@ export const sameAsEnglish: string[] = [
 const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 
 /** "Your" before a body's name, by its gender: sua Lua, seu Sol. */
-const yours = (body: string) => (['Lua', 'Vênus', 'Lilith', 'Fortuna'].includes(body) ? 'sua' : 'seu');
 
 const chartPrivacy =
-	'Os mapas são calculados no seu navegador. Para uma leitura com IA, enviamos ao Claude os dados calculados do mapa, sem nomes nem dados de nascimento. Não armazenamos mapas nem leituras em nossos servidores. Qualquer pessoa com o link de um mapa pode ver os dados de nascimento que ele contém. Se fizer uma pergunta, o Claude também receberá tudo o que você escrever.';
+	'Os mapas são calculados no seu navegador. Para uma leitura com IA, enviamos ao Claude os dados calculados do mapa, sem nomes nem dados de nascimento. Se você fizer uma pergunta, o Claude também recebe o texto completo da pergunta. Não armazenamos mapas nem leituras em nossos servidores. Qualquer pessoa com o link de um mapa pode ver os dados de nascimento que ele contém.';
 
 const cityDistance = (km: string, side: 'east' | 'west') =>
 	side === 'east' ? `${km} km a leste da cidade` : `${km} km a oeste da cidade`;
@@ -64,7 +63,7 @@ const pt: Messages = {
 		tabsLabel: 'Mapa astral, compatibilidade, mapa védico ou mapa-múndi de astrocartografia',
 		otherTools: 'Outras ferramentas',
 		single: 'Astral',
-		pair: 'Casal',
+		pair: 'Dupla',
 		vedic: 'Védico',
 		map: 'Mundo',
 		singleFull: 'Mapa astral',
@@ -134,7 +133,7 @@ const pt: Messages = {
 	},
 	place: {
 		label: 'Local de nascimento',
-		placeholder: 'Cidade, ex.: São Paulo ou Lisboa',
+		placeholder: 'São Paulo ou Lisboa',
 		formerly: (name: string) => `antiga ${name}`,
 		also: (name: string) => `também ${name}`,
 		noMatch: 'Nada encontrado. Tente outra grafia ou informe as coordenadas.',
@@ -178,7 +177,7 @@ const pt: Messages = {
 		share: 'Compartilhar',
 		copyLink: 'Copiar link',
 		copied: 'Copiado',
-		deep: 'Leitura profunda, próximo ano',
+		deep: 'Leitura profunda, próximos 12 meses',
 		makeOwn: 'Faça o seu mapa',
 		editDetails: 'Editar dados',
 		gotIt: 'Entendi'
@@ -217,8 +216,8 @@ const pt: Messages = {
 	question: {
 		button: 'Faça uma pergunta ao seu mapa',
 		buttonOf: (name: string) => `Pergunte sobre o mapa de ${name}`,
-		left: (n: number) => (n === 1 ? 'Hoje resta 1 pergunta grátis' : `Hoje restam ${n} perguntas grátis`),
-		noneLeft: 'Hoje não restam perguntas grátis',
+		left: (n: number) => (n === 1 ? 'Resta 1 pergunta grátis' : `Restam ${n} perguntas grátis`),
+		noneLeft: 'Por enquanto, não restam perguntas grátis',
 		title: 'Pergunte ao seu mapa',
 		titleOf: (name: string) => `Pergunta sobre o mapa de ${name}`,
 		label: 'Sua pergunta',
@@ -365,7 +364,7 @@ const pt: Messages = {
 		personality: 'Personalidade',
 		love: 'Amor e relacionamentos',
 		work: 'Trabalho e propósito',
-		year: 'O ano que vem'
+		year: 'Os próximos 12 meses'
 	},
 	signs: [
 		'Áries',
@@ -440,7 +439,7 @@ const pt: Messages = {
 		angles: { asc: 'Ascendente', mc: 'Meio do Céu' },
 		/** `aLabel` / `bLabel`: null for the visitor's own chart, which is "you" here, never its sign. */
 		contact: (aLabel: string | null, aBody: string, aspect: string, bLabel: string | null, bBody: string) =>
-			`${aLabel === null ? `${yours(aBody)} ${aBody}` : `${aBody} de ${aLabel}`} em ${aspect} com ${bLabel === null ? `${yours(bBody)} ${bBody}` : `${bBody} de ${bLabel}`}`,
+			`${aBody} (${aLabel ?? 'você'}) · ${aspect} · ${bBody} (${bLabel ?? 'você'})`,
 		noContacts: 'Nenhum aspecto entre estes mapas dentro dos orbes.',
 		unknownTime: (label: string) =>
 			`${label}: a hora de nascimento é desconhecida, então a Lua é aproximada e o Ascendente e as casas ficam de fora.`,
@@ -493,7 +492,7 @@ const pt: Messages = {
 		thisIsMe: 'Sou eu',
 		notMe: 'Não sou eu',
 		meTag: 'eu',
-		local: 'Salvo só neste navegador. Nada vai para um servidor.',
+		local: 'A lista salva neste navegador fica só aqui. Ela não é enviada a nenhum servidor.',
 		cancel: 'Cancelar',
 		saveButton: 'Salvar',
 		savedAs: (name: string) => `Salvo como ${name}`,
@@ -520,7 +519,7 @@ const pt: Messages = {
 	/** The Vedic (Jyotish) chart page at /vedic. */
 	vedic: {
 		head: {
-			social: 'Calcule seu mapa védico grátis, descubra a nakshatra da Lua e veja qual período dasha você está vivendo.',
+			social: 'Calcule seu mapa védico grátis, descubra o nakshatra da Lua e veja qual período dasha você está vivendo.',
 			title: 'Mapa astral védico grátis (Jyotish): calculadora | NatalView',
 			description:
 				'Calculadora de mapa astral védico (Jyotish) grátis e sem cadastro: o mapa quadrado, os nakshatras, seu período atual (dasha) e uma leitura em palavras simples.'
@@ -608,8 +607,7 @@ const pt: Messages = {
 			until: (name: string, date: string) => `${name} até ${date}`
 		},
 		unknown: {
-			chandra:
-				'As casas são contadas a partir do signo da Lua (Chandra lagna), porque a hora de nascimento é desconhecida.',
+			chandra: 'Sem a hora de nascimento, as casas são contadas a partir do signo da Lua (Chandra lagna).',
 			noHouses: 'Neste dia a Lua muda de signo, então sem a hora de nascimento o mapa não tem casas.',
 			southOnly: 'Mostrado no estilo sul-indiano: o norte-indiano precisa de uma primeira casa.',
 			noDasha:
@@ -660,7 +658,7 @@ const pt: Messages = {
 		wasExact: (day: string) => `foi exato em ${day}`,
 		name: {
 			conjunction: (t: string, n: string) => `${t} sobre ${n}`,
-			sextile: (t: string, n: string) => `${t} em sextil com ${n}`,
+			sextile: (t: string, n: string) => `${t} em sêxtil com ${n}`,
 			square: (t: string, n: string) => `${t} em quadratura com ${n}`,
 			trine: (t: string, n: string) => `${t} em trígono com ${n}`,
 			opposition: (t: string, n: string) => `${t} em oposição a ${n}`
@@ -718,7 +716,7 @@ const pt: Messages = {
 		seeChart: 'Ver meu mapa astral sem a hora',
 		showMap: 'Ver minhas melhores cidades',
 		/** The four kinds of line: "Vênus nascente", "Saturno sob os pés". */
-		kinds: { asc: 'nascente', dsc: 'poente', mc: 'no alto do céu', ic: 'sob os pés' },
+		kinds: { asc: 'nascente', dsc: 'poente', mc: 'no MC', ic: 'no IC' },
 		kindShort: { asc: 'AS', dsc: 'DS', mc: 'MC', ic: 'IC' },
 		line: (planet: string, kind: string) => `${planet} ${kind}`,
 		/** What the places are ranked for: the pills over the map. */
@@ -754,7 +752,7 @@ const pt: Messages = {
 		},
 		city: {
 			label: 'Consultar uma cidade',
-			placeholder: 'Cidade, ex.: Lisboa ou Tóquio',
+			placeholder: 'Cidade, ex.: Lisboa',
 			near: 'Linhas perto daqui',
 			none: 'Nenhuma linha a menos de 700 km daqui.',
 			/** One line near the city: "180 km a oeste". */
@@ -833,7 +831,7 @@ const pt: Messages = {
 			astro: {
 				title: 'Como as *linhas* são traçadas',
 				body: [
-					'No minuto em que você nasceu, cada planeta estava **nascendo** em algum lugar da Terra, **se pondo** em outro, **no alto do céu** ao longo de um meridiano e **sob os pés** ao longo do meridiano oposto. Ligar esses lugares dá quatro linhas por planeta.',
+					'No minuto em que você nasceu, cada planeta estava **nascendo** em algum lugar da Terra, **se pondo** em outro, **no Meio do Céu (MC)** ao longo de um meridiano e **no Fundo do Céu (IC)** ao longo do meridiano oposto, do outro lado do globo. Ligar esses lugares dá quatro linhas por planeta.',
 					'Os astrólogos leem um lugar **perto de uma linha** como um lugar onde os temas daquele planeta ganham destaque. A Terra gira um grau a cada quatro minutos, então é a **hora de nascimento** que decide por onde passam as linhas.'
 				],
 				facts: [
@@ -890,7 +888,7 @@ const pt: Messages = {
 			},
 			{
 				q: 'Preciso da hora de nascimento?',
-				a: 'Para o Ascendente, sim: ele muda mais ou menos a cada duas horas. O Sol não precisa dela, e a Lua só raramente, no dia em que muda de signo. Sem a hora, as casas são contadas a partir do signo da Lua (Chandra lagna).'
+				a: 'O Ascendente, o navamsa e os dashas precisam da hora de nascimento. Sem ela, se um planeta muda de signo naquele dia, mostramos os signos possíveis. Sem a hora de nascimento, as casas são contadas a partir da Lua (Chandra lagna) só se ela ficar em um único signo o dia todo.'
 			},
 			{
 				q: 'Por que meu Sol muda de signo, mas meu Ascendente não?',
@@ -912,7 +910,7 @@ const pt: Messages = {
 		astro: [
 			{
 				q: 'O que é astrocartografia?',
-				a: 'É o seu mapa astral sobre o mapa-múndi: as linhas onde cada planeta estava nascendo, se pondo, no alto do céu ou sob os seus pés no minuto em que você nasceu. Os astrólogos a usam para pensar em lugares para morar, trabalhar ou viajar.'
+				a: 'É o seu mapa astral sobre o mapa-múndi, com as linhas onde cada planeta estava nascendo, se pondo, no Meio do Céu (MC) ou no Fundo do Céu (IC) no minuto em que você nasceu. As linhas MC e IC de um planeta seguem dois meridianos opostos. Os astrólogos usam esse mapa para pensar em lugares para morar, trabalhar ou viajar.'
 			},
 			{
 				q: 'Preciso da hora exata de nascimento?',

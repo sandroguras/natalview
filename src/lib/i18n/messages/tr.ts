@@ -19,7 +19,7 @@ export const sameAsEnglish: string[] = [
 ];
 
 const chartPrivacy =
-	'Haritalar tarayıcında hesaplanır. Yapay zekâ yorumu için Claude’a hesaplanan harita verilerini isim veya doğum bilgisi olmadan göndeririz. Haritaları veya yorumları sunucularımızda saklamayız. Harita bağlantısına sahip olan herkes içindeki doğum bilgilerini görebilir. Soru sorarsan yazdığın metnin tamamı da Claude’a gönderilir.';
+	'Haritalar tarayıcında hesaplanır. Yapay zekâ yorumu için Claude’a hesaplanan harita verilerini isim veya doğum bilgisi olmadan göndeririz. Soru metni Claude’a yalnızca soru sorarsan gider ve o zaman yazdığın metnin tamamı gönderilir. Haritaları veya yorumları sunucularımızda saklamayız. Harita bağlantısına sahip olan herkes içindeki doğum bilgilerini görebilir.';
 
 const cityDistance = (km: string, side: 'east' | 'west') =>
 	side === 'east' ? `şehrin ${km} km doğusunda` : `şehrin ${km} km batısında`;
@@ -79,7 +79,7 @@ const tr: Messages = {
 		calendar: 'Tarihi takvimden seç',
 		calendarTitle: 'Takvimden seç',
 		time: 'Saat',
-		unknownTime: 'Doğum saatimi bilmiyorum',
+		unknownTime: 'Doğum saatini bilmiyorum',
 		future: 'Bu tarih gelecekte. Bugüne kadar olan bir doğum tarihi gir.',
 		tooEarly: '1900 ve sonrasındaki doğumlar için harita hesaplıyoruz.',
 		offsetLabel: 'UTC farkı',
@@ -122,7 +122,7 @@ const tr: Messages = {
 	},
 	place: {
 		label: 'Doğum yeri',
-		placeholder: 'Şehir, ör. İzmir veya Ankara',
+		placeholder: 'İzmir veya Ankara',
 		formerly: (name: string) => `eski adı ${name}`,
 		also: (name: string) => `diğer adı ${name}`,
 		noMatch: 'Sonuç yok. Başka bir yazımı dene ya da koordinat gir.',
@@ -139,7 +139,7 @@ const tr: Messages = {
 	},
 	blocker: {
 		date: 'Doğum tarihini gir.',
-		time: 'Doğum saatini gir ya da “Doğum saatimi bilmiyorum” kutusunu işaretle.',
+		time: 'Doğum saatini gir ya da “Doğum saatini bilmiyorum” kutusunu işaretle.',
 		place: 'Doğum yerini önerilerden seç.'
 	},
 	errors: {
@@ -204,8 +204,8 @@ const tr: Messages = {
 	question: {
 		button: 'Haritana bir soru sor',
 		buttonOf: (name: string) => `${name} için haritaya sor`,
-		left: (n: number) => `Bugün ${n} ücretsiz soru hakkın kaldı`,
-		noneLeft: 'Bugün ücretsiz soru hakkın kalmadı',
+		left: (n: number) => `${n} ücretsiz soru hakkın kaldı`,
+		noneLeft: 'Şu anda ücretsiz soru hakkın yok',
 		title: 'Haritana sor',
 		titleOf: (name: string) => `${name} için harita sorusu`,
 		label: 'Sorun',
@@ -379,7 +379,7 @@ const tr: Messages = {
 		},
 		add: 'Uyum: ikinci bir kişi ekle',
 		firstPerson: 'Birinci kişi',
-		samePerson: 'Doğum bilgileri ilk kişiyle aynı. Başka birini seçin.',
+		samePerson: 'Doğum bilgileri ilk kişiyle aynı. Başka birini seç.',
 		secondTitle: 'İkinci kişi',
 		next: 'İleri: ikinci kişi',
 		edit: 'Düzenle',
@@ -389,7 +389,7 @@ const tr: Messages = {
 		cancel: 'Vazgeç',
 		blocker: {
 			date: 'İkinci kişinin doğum tarihini gir.',
-			time: 'İkinci kişinin doğum saatini gir ya da “Doğum saatimi bilmiyorum” kutusunu işaretle.',
+			time: 'İkinci kişinin doğum saatini gir ya da “Doğum saatini bilmiyorum” kutusunu işaretle.',
 			place: 'İkinci kişinin doğum yerini önerilerden seç.'
 		},
 		and: (a: string, b: string) => `${a} ve ${b}`,
@@ -455,7 +455,7 @@ const tr: Messages = {
 		thisIsMe: 'Bu benim',
 		notMe: 'Ben değilim',
 		meTag: 'ben',
-		local: 'Yalnızca bu tarayıcıda saklanır. Hiçbir şey sunucuya gitmez.',
+		local: 'Bu liste yalnızca bu tarayıcıda saklanır.',
 		cancel: 'Vazgeç',
 		saveButton: 'Kaydet',
 		savedAs: (name: string) => `${name} olarak kaydedildi`,
@@ -677,7 +677,7 @@ const tr: Messages = {
 		seeChart: 'Doğum haritamı saat olmadan gör',
 		showMap: 'En iyi şehirlerimi göster',
 		/** The four kinds of line, before the planet in `line`: "Doğan Venüs", "Dipteki Satürn". */
-		kinds: { asc: 'doğan', dsc: 'batan', mc: 'tepedeki', ic: 'dipteki' },
+		kinds: { asc: 'doğan', dsc: 'batan', mc: 'MC’deki', ic: 'IC’deki' },
 		kindShort: { asc: 'AS', dsc: 'DS', mc: 'MC', ic: 'IC' },
 		line: (planet: string, kind: string) => `${kind.charAt(0).toLocaleUpperCase('tr')}${kind.slice(1)} ${planet}`,
 		/** What the places are ranked for: the pills over the map. */
@@ -713,7 +713,7 @@ const tr: Messages = {
 		},
 		city: {
 			label: 'Bir şehre bak',
-			placeholder: 'Şehir, ör. Lizbon veya Tokyo',
+			placeholder: 'Şehir, ör. Lizbon',
 			near: 'Buraya yakın çizgiler',
 			none: 'Buraya 700 km’den yakın çizgi yok.',
 			/** One line near the city: "180 km batıda". */
@@ -785,14 +785,14 @@ const tr: Messages = {
 				],
 				facts: [
 					{ value: '24°', label: 'bugün iki zodyak arasında' },
-					{ value: '1°', label: 'her 72 yılda bir daha' },
-					{ value: '~80%', label: 'kişinin Güneş’i bir burç geriye düşer' }
+					{ value: '1°', label: 'her 72 yılda eklenen fark' },
+					{ value: '~%80', label: 'kişinin Güneş’i bir burç geriye düşer' }
 				]
 			},
 			astro: {
 				title: '*Çizgiler* nasıl çizilir',
 				body: [
-					'Doğduğun dakikada her gezegen Dünya’nın bir yerinde **doğuyor**, başka bir yerinde **batıyor**, bir meridyen boyunca **tam tepede**, karşı meridyen boyunca da **tam dipte**, yani yerin tam altında duruyordu. Bu yerleri birleştirince her gezegen için dört çizgi çıkar.',
+					'Doğduğun dakikada her gezegen Dünya’nın bazı yerlerinde **doğuyor**, bazı yerlerinde **batıyordu**. Bir meridyen boyunca günlük yolunun en yüksek noktası olan **Gökyüzü Ortası’ndaydı (MC)**. Dünya’nın öbür tarafındaki karşı meridyen boyunca ise bu yolun en alçak noktası olan **alt meridyendeydi (IC)**. Bu yerleri birleştirince her gezegen için dört çizgi çıkar.',
 					'Astrologlar **bir çizginin yakınındaki** bir yeri, o gezegenin temalarının orada öne çıktığı bir yer olarak okur. Dünya her dört dakikada bir derece döner, bu yüzden çizgilerin nereye düşeceğini **doğum saati** belirler.'
 				],
 				facts: [
@@ -809,7 +809,7 @@ const tr: Messages = {
 			},
 			{
 				q: 'Kesin doğum saatime ihtiyacım var mı?',
-				a: 'Yükselen ve evler için evet: Yükselen burç yaklaşık iki saatte bir değişir. Saat olmadan da her gezegeni burcuyla birlikte görürsün; “Doğum saatimi bilmiyorum” kutusunu işaretlemen yeterli.'
+				a: 'Yükselen ve evler için evet: Yükselen burç yaklaşık iki saatte bir değişir. Saat olmadan da her gezegeni burcuyla birlikte görürsün; “Doğum saatini bilmiyorum” kutusunu işaretlemen yeterli.'
 			},
 			{
 				q: 'Hangi zodyak ve ev sistemi kullanılıyor?',
@@ -849,7 +849,7 @@ const tr: Messages = {
 			},
 			{
 				q: 'Doğum saatime ihtiyacım var mı?',
-				a: 'Yükselen için evet: yaklaşık iki saatte bir değişir. Güneş için gerekmez, Ay için de yalnızca nadiren, burç değiştirdiği bir günde gerekir. Saat olmadan evler Ay’ın burcundan sayılır (Çandra lagna).'
+				a: 'Yükselen burç, navamşa ve daşa dönemleri için evet. Yükselen burç yaklaşık iki saatte bir değişir. Saat yoksa ve bir gezegen o gün burç değiştiriyorsa, bulunabileceği burçları gösteririz. Doğum saati bilinmiyorsa evler Ay’ın burcundan sayılır (Çandra lagna), ama yalnızca Ay bütün gün aynı burçta kalıyorsa.'
 			},
 			{
 				q: 'Neden Güneş’im kayıyor da Yükselen’im kaymıyor?',
@@ -871,7 +871,7 @@ const tr: Messages = {
 		astro: [
 			{
 				q: 'Astrokartografi nedir?',
-				a: 'Doğum haritanın dünya haritası üzerindeki hâli: doğduğun dakikada her gezegenin doğduğu, battığı, tam tepede ya da yerin tam altında olduğu yerlerin çizgileri. Astrologlar bunu yaşamak, çalışmak ya da seyahat etmek için yerler düşünürken kullanır.'
+				a: 'Doğum haritanın dünya haritası üzerindeki hâli. Çizgiler, doğduğun dakikada her gezegenin nerede doğduğunu, battığını, Gökyüzü Ortası’nda (MC) ya da alt meridyende (IC) olduğunu gösterir. Bir gezegenin MC ve IC çizgileri karşılıklı meridyenlerden geçer. Astrologlar bu haritayı yaşamak, çalışmak ya da seyahat etmek için yerler düşünürken kullanır.'
 			},
 			{
 				q: 'Kesin doğum saatime ihtiyacım var mı?',

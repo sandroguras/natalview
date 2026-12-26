@@ -8,7 +8,7 @@ const ordinal = (n: number) => {
 };
 
 const chartPrivacy =
-	'Charts are calculated in your browser. For an AI reading we send Claude the calculated chart data without names or birth details. We don’t store charts or readings on our servers. Anyone with a chart link can see the birth details it contains. If you ask a question, Claude also receives everything you type.';
+	'Charts are calculated in your browser. For an AI reading we send Claude the calculated chart data without names or birth details. If you ask a question, Claude also receives the full text of that question. We don’t store charts or readings on our servers. Anyone with a chart link can see the birth details it contains.';
 
 const cityDistance = (km: string, side: 'east' | 'west') =>
 	side === 'east' ? `${km} km east of the city` : `${km} km west of the city`;
@@ -123,7 +123,7 @@ const en = {
 	},
 	place: {
 		label: 'Place of birth',
-		placeholder: 'City, e.g. London or New York',
+		placeholder: 'London or New York',
 		formerly: (name: string) => `formerly ${name}`,
 		also: (name: string) => `also ${name}`,
 		noMatch: 'No match. Try another spelling, or enter coordinates.',
@@ -208,8 +208,8 @@ const en = {
 		button: 'Ask your chart a question',
 		buttonOf: (name: string) => `Ask about ${name}’s chart`,
 		/** How many free questions are left today (1 to 3), under the button and the field. */
-		left: (n: number) => (n === 1 ? '1 free question left today' : `${n} free questions left today`),
-		noneLeft: 'No free questions left today',
+		left: (n: number) => (n === 1 ? '1 free question left' : `${n} free questions left`),
+		noneLeft: 'No free questions available right now',
 		title: 'Ask your chart',
 		titleOf: (name: string) => `Ask about ${name}’s chart`,
 		label: 'Your question',
@@ -437,7 +437,7 @@ const en = {
 		angles: { asc: 'Ascendant', mc: 'Midheaven' },
 		/** `aLabel` / `bLabel`: null for the visitor's own chart, which is "you" here, never its sign. */
 		contact: (aLabel: string | null, aBody: string, aspect: string, bLabel: string | null, bBody: string) =>
-			`${aLabel === null ? 'your' : `${aLabel}’s`} ${aBody} ${aspect} ${bLabel === null ? 'your' : `${bLabel}’s`} ${bBody}`,
+			`${aLabel === null ? 'your' : `${aLabel}’s`} ${aBody} ${aspect === 'opposition' ? 'opposite' : aspect === 'conjunction' ? 'conjunct' : aspect} ${bLabel === null ? 'your' : `${bLabel}’s`} ${bBody}`,
 		noContacts: 'No aspects between these charts within the orbs.',
 		unknownTime: (label: string) =>
 			`${label}: the birth time is unknown, so the Moon is approximate and the Rising and houses are left out.`,
@@ -494,7 +494,7 @@ const en = {
 		thisIsMe: 'This is me',
 		notMe: 'Not me',
 		meTag: 'me',
-		local: 'Saved only in this browser. Nothing goes to a server.',
+		local: 'This list is saved only in this browser.',
 		cancel: 'Cancel',
 		saveButton: 'Save',
 		savedAs: (name: string) => `Saved as ${name}`,
@@ -749,7 +749,7 @@ const en = {
 		/** The form's button on this page. */
 		showMap: 'Show my best cities',
 		/** The four kinds of line, as words and as the short labels on the map. */
-		kinds: { asc: 'rising', dsc: 'setting', mc: 'overhead', ic: 'underfoot' },
+		kinds: { asc: 'rising', dsc: 'setting', mc: 'on the MC', ic: 'on the IC' },
 		kindShort: { asc: 'AS', dsc: 'DS', mc: 'MC', ic: 'IC' },
 		/** A line's name: "Venus rising". */
 		line: (planet: string, kind: string) => `${planet} ${kind}`,
@@ -793,7 +793,7 @@ const en = {
 		},
 		city: {
 			label: 'Check a city',
-			placeholder: 'City, e.g. Lisbon or Tokyo',
+			placeholder: 'City, e.g. Lisbon',
 			near: 'Lines near here',
 			none: 'No lines within 700 km of here.',
 			/** One line near the city: "180 km west". */
@@ -878,7 +878,7 @@ const en = {
 			astro: {
 				title: 'How the *lines* are drawn',
 				body: [
-					'At the minute you were born, each planet was **rising** somewhere on Earth, **setting** somewhere else, **overhead** along one meridian and **underfoot** along the opposite one. Joining those places gives four lines per planet.',
+					'At the minute you were born, each planet was **rising** in some places on Earth and **setting** in others. Along one meridian it was at the **Midheaven (MC)**, the highest point of its daily path. Along the opposite meridian, on the other side of the globe, it was at the **Imum Coeli (IC)**, the lowest point of that path. Joining those places gives four lines per planet.',
 					'Astrologers read a place **near a line** as bringing that planet’s themes forward there. The Earth turns one degree every four minutes, so the **birth time** decides where the lines fall.'
 				],
 				facts: [
@@ -935,7 +935,7 @@ const en = {
 			},
 			{
 				q: 'Do I need my birth time?',
-				a: 'For the rising sign, yes: it changes about every two hours. The Sun doesn’t need it, and the Moon only rarely does, on a day it changes sign. Without a time, the houses are counted from the Moon’s sign (Chandra lagna).'
+				a: 'For the rising sign, the navamsa and the dasha periods, yes. The rising sign changes about every two hours. Without a time, if a planet changes sign that day, we show the signs it could be in. Without a birth time, we count houses from the Moon’s sign (Chandra lagna), but only if the Moon stays in one sign all day.'
 			},
 			{
 				q: 'Why does my Sun move but not my rising?',
@@ -957,7 +957,7 @@ const en = {
 		astro: [
 			{
 				q: 'What is astrocartography?',
-				a: 'A world map of your birth chart: the lines where each planet was rising, setting, overhead or underfoot at the minute you were born. Astrologers use it to think about places to live, work or travel.'
+				a: 'A world map of your birth chart. Its lines show where each planet was rising, setting, at the Midheaven (MC) or at the Imum Coeli (IC) at the minute you were born. The MC and IC lines of a planet run along opposite meridians. Astrologers use the map to think about places to live, work or travel.'
 			},
 			{
 				q: 'Do I need my exact birth time?',

@@ -28,7 +28,7 @@ export const sameAsEnglish: string[] = [
 ];
 
 const chartPrivacy =
-	'Las cartas se calculan en tu navegador. Para una lectura con IA, enviamos a Claude los datos calculados de la carta, sin nombres ni datos de nacimiento. No guardamos cartas ni lecturas en nuestros servidores. Cualquiera que tenga el enlace de una carta puede ver los datos de nacimiento que contiene. Si haces una pregunta, Claude también recibe todo lo que escribes.';
+	'Las cartas se calculan en tu navegador. Para una lectura con IA, enviamos a Claude los datos calculados de la carta, sin nombres ni datos de nacimiento. Si haces una pregunta, solo se añade el texto completo de esa pregunta. No guardamos cartas ni lecturas en nuestros servidores. Cualquiera que tenga el enlace de una carta puede ver los datos de nacimiento que contiene.';
 
 const cityDistance = (km: string, side: 'east' | 'west') =>
 	side === 'east' ? `${km} km al este de la ciudad` : `${km} km al oeste de la ciudad`;
@@ -131,7 +131,7 @@ const es: Messages = {
 	},
 	place: {
 		label: 'Lugar de nacimiento',
-		placeholder: 'Ciudad, p. ej. Sevilla o Buenos Aires',
+		placeholder: 'Sevilla o Buenos Aires',
 		formerly: (name: string) => `antes ${name}`,
 		also: (name: string) => `también ${name}`,
 		noMatch: 'Sin resultados. Prueba otra forma de escribirlo o introduce coordenadas.',
@@ -176,7 +176,7 @@ const es: Messages = {
 		share: 'Compartir',
 		copyLink: 'Copiar enlace',
 		copied: 'Copiado',
-		deep: 'Lectura profunda y el año que viene',
+		deep: 'Lectura profunda, próximos 12 meses',
 		makeOwn: 'Haz tu propia carta',
 		editDetails: 'Editar datos',
 		gotIt: 'Entendido'
@@ -215,8 +215,8 @@ const es: Messages = {
 	question: {
 		button: 'Hazle una pregunta a tu carta',
 		buttonOf: (name: string) => `Pregunta sobre la carta de ${name}`,
-		left: (n: number) => (n === 1 ? 'Hoy te queda 1 pregunta gratis' : `Hoy te quedan ${n} preguntas gratis`),
-		noneLeft: 'Hoy ya no te quedan preguntas gratis',
+		left: (n: number) => (n === 1 ? 'Te queda 1 pregunta gratis' : `Te quedan ${n} preguntas gratis`),
+		noneLeft: 'Por ahora no te quedan preguntas gratis',
 		title: 'Pregúntale a tu carta',
 		titleOf: (name: string) => `Pregunta sobre la carta de ${name}`,
 		label: 'Tu pregunta',
@@ -363,7 +363,7 @@ const es: Messages = {
 		personality: 'Personalidad',
 		love: 'Amor y relaciones',
 		work: 'Trabajo y propósito',
-		year: 'El año que viene'
+		year: 'Los próximos 12 meses'
 	},
 	signs: [
 		'Aries',
@@ -438,7 +438,7 @@ const es: Messages = {
 		angles: { asc: 'Ascendente', mc: 'Medio Cielo' },
 		/** `aLabel` / `bLabel`: null for the visitor's own chart, which is "you" here, never its sign. */
 		contact: (aLabel: string | null, aBody: string, aspect: string, bLabel: string | null, bBody: string) =>
-			`${aLabel === null ? `tu ${aBody}` : `${aBody} de ${aLabel}`} en ${aspect} con ${bLabel === null ? `tu ${bBody}` : `${bBody} de ${bLabel}`}`,
+			`${aBody} (${aLabel ?? 'tú'}) · ${aspect} · ${bBody} (${bLabel ?? 'tú'})`,
 		noContacts: 'No hay aspectos entre estas cartas dentro de los orbes.',
 		unknownTime: (label: string) =>
 			`${label}: la hora de nacimiento es desconocida, así que la Luna es aproximada y se omiten el Ascendente y las casas.`,
@@ -491,7 +491,7 @@ const es: Messages = {
 		thisIsMe: 'Soy yo',
 		notMe: 'No soy yo',
 		meTag: 'yo',
-		local: 'Se guarda solo en este navegador. Nada va a ningún servidor.',
+		local: 'La lista guardada en este navegador se queda aquí. No se envía a ningún servidor.',
 		cancel: 'Cancelar',
 		saveButton: 'Guardar',
 		savedAs: (name: string) => `Se guardó como ${name}`,
@@ -606,8 +606,7 @@ const es: Messages = {
 			until: (name: string, date: string) => `${name} hasta ${date}`
 		},
 		unknown: {
-			chandra:
-				'Las casas se cuentan desde el signo de la Luna (Chandra lagna), porque la hora de nacimiento es desconocida.',
+			chandra: 'Sin hora de nacimiento, las casas se cuentan desde el signo de la Luna (Chandra lagna).',
 			noHouses: 'Este día la Luna cambia de signo, así que sin la hora de nacimiento la carta no tiene casas.',
 			southOnly: 'Se muestra en el estilo del sur de la India: el del norte necesita una primera casa.',
 			noDasha:
@@ -715,7 +714,7 @@ const es: Messages = {
 		seeChart: 'Ver mi carta sin la hora',
 		showMap: 'Ver mis mejores ciudades',
 		/** Read after the planet's name: "Venus naciente", "Saturno en el nadir". */
-		kinds: { asc: 'naciente', dsc: 'poniente', mc: 'en el cenit', ic: 'en el nadir' },
+		kinds: { asc: 'naciente', dsc: 'poniente', mc: 'en el MC', ic: 'en el IC' },
 		kindShort: { asc: 'AS', dsc: 'DS', mc: 'MC', ic: 'IC' },
 		line: (planet: string, kind: string) => `${planet} ${kind}`,
 		/** What the places are ranked for: the pills over the map. */
@@ -727,7 +726,7 @@ const es: Messages = {
 			luck: 'Suerte y expansión',
 			creative: 'Creatividad'
 		},
-		themesLabel: 'Para qué son los lugares',
+		themesLabel: 'Qué favorecen los lugares',
 		map: {
 			label: 'Mapa del mundo con tus líneas planetarias y los lugares que te sientan bien',
 			zoomIn: 'Acercar',
@@ -751,7 +750,7 @@ const es: Messages = {
 		},
 		city: {
 			label: 'Consultar una ciudad',
-			placeholder: 'Ciudad, p. ej. Lisboa o Tokio',
+			placeholder: 'Ciudad, p. ej. Lisboa',
 			near: 'Líneas cerca de aquí',
 			none: 'No hay líneas a menos de 700 km de aquí.',
 			distance: cityDistance,
@@ -829,7 +828,7 @@ const es: Messages = {
 			astro: {
 				title: 'Cómo se trazan las *líneas*',
 				body: [
-					'En el minuto en que naciste, cada planeta **salía** en algún lugar de la Tierra, **se ponía** en otro, estaba **en el cenit** a lo largo de un meridiano y **en el nadir** a lo largo del meridiano opuesto. Al unir esos lugares salen cuatro líneas por planeta.',
+					'En el minuto en que naciste, cada planeta **salía** en algún lugar de la Tierra, **se ponía** en otro, estaba **en el Medio Cielo (MC)** a lo largo de un meridiano y **en el Fondo del Cielo (IC)** a lo largo del meridiano opuesto, al otro lado del globo. Al unir esos lugares salen cuatro líneas por planeta.',
 					'Los astrólogos leen un lugar **cerca de una línea** como un sitio donde los temas de ese planeta pasan a primer plano. La Tierra gira un grado cada cuatro minutos, así que la **hora de nacimiento** decide por dónde pasan las líneas.'
 				],
 				facts: [
@@ -886,7 +885,7 @@ const es: Messages = {
 			},
 			{
 				q: '¿Necesito mi hora de nacimiento?',
-				a: 'Para el Ascendente, sí: cambia más o menos cada dos horas. El Sol no la necesita, y la Luna solo rara vez, el día en que cambia de signo. Sin la hora, las casas se cuentan desde el signo de la Luna (Chandra lagna).'
+				a: 'El Ascendente, el navamsa y los dashas necesitan la hora de nacimiento. Sin ella, si un planeta cambia de signo ese día, te mostramos los signos posibles. Sin hora de nacimiento, las casas se cuentan desde la Luna (Chandra lagna) solo si permanece en un mismo signo todo el día.'
 			},
 			{
 				q: '¿Por qué mi Sol se mueve y mi Ascendente no?',
@@ -908,7 +907,7 @@ const es: Messages = {
 		astro: [
 			{
 				q: '¿Qué es la astrocartografía?',
-				a: 'Un mapa del mundo de tu carta natal: las líneas donde cada planeta salía, se ponía, estaba en el cenit o en el nadir en el minuto en que naciste. Los astrólogos lo usan para pensar en lugares donde vivir, trabajar o viajar.'
+				a: 'Un mapa del mundo de tu carta natal, con las líneas donde cada planeta salía, se ponía, estaba en el Medio Cielo (MC) o en el Fondo del Cielo (IC) en el minuto en que naciste. Las líneas MC e IC de un planeta siguen dos meridianos opuestos. Los astrólogos lo usan para pensar en lugares donde vivir, trabajar o viajar.'
 			},
 			{
 				q: '¿Necesito mi hora exacta de nacimiento?',

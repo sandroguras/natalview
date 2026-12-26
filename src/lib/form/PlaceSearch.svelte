@@ -62,19 +62,20 @@
 		if (place && sameText(query, place.label)) return;
 		place = null;
 		error = '';
+		const field = e.currentTarget;
 		const q = query;
 		const my = ++seq;
-		if (!q.trim()) {
-			hits = [];
-			return;
-		}
+		hits = [];
+		open = false;
+		if (!q.trim()) return;
 		try {
-			const idx = await loadPlaces(q);
+			const [idx, translations] = await Promise.all([loadPlaces(q), cityNames(i18n.locale)]);
 			if (my !== seq) return;
 
+			names = translations;
 			hits = searchPlaces(idx, q);
 			active = 0;
-			open = true;
+			open = document.activeElement === field;
 		} catch {
 			if (my === seq) error = msg.place.loadError;
 		}
@@ -85,10 +86,12 @@
 	const display = (h: PlaceHit) => localizedPlace(h, h.countryCode, i18n.locale, names);
 
 	function choose(h: PlaceHit) {
+		++seq;
+		const local = display(h);
 		place = {
 			id: h.id,
-			lookupName: display(h).lookupName,
-			label: placeLabel(display(h), country(h)),
+			lookupName: local.lookupName,
+			label: placeLabel(local, country(h)),
 			lat: h.lat,
 			lon: h.lon,
 			tz: h.tz
@@ -149,7 +152,12 @@
 				}}
 				oninput={onInput}
 				onkeydown={onKey}
-				onblur={() => setTimeout(() => (open = false), 150)}
+				onblur={(e) => {
+					const field = e.currentTarget;
+					setTimeout(() => {
+						if (document.activeElement !== field) open = false;
+					}, 150);
+				}}
 			/>
 			{#if open && query.trim()}
 				<ul id={`place-list${idSuffix}`} role="listbox">
@@ -164,7 +172,7 @@
 							>
 								<span class="nm">{local.name}</span>
 								<span class="rg">{[shownRegion(local), country(h)].filter(Boolean).join(', ')}</span>
-								{#if h.formerly}<span class="fm">
+								{#if h.formerly && !sameText(h.formerly, local.name)}<span class="fm">
 										{msg.place.formerly(h.formerly)}
 									</span>{:else if h.alsoKnownAs && !sameText(h.alsoKnownAs, local.name)}<span
 										class="fm"

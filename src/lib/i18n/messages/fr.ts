@@ -51,7 +51,7 @@ const first = (date: string) => date.replace(/^1(?=\s)/, '1er');
 
 // French typography: no-break space ( ) before a colon and inside « », narrow no-break space ( ) before ? ! ;
 const chartPrivacy =
-	'Les thèmes sont calculés dans votre navigateur. Pour une lecture par IA, nous envoyons à Claude les données calculées du thème, sans noms ni données de naissance. Nous ne conservons ni thèmes ni lectures sur nos serveurs. Toute personne disposant du lien d’un thème peut voir les données de naissance qu’il contient. Si vous posez une question, Claude reçoit aussi tout ce que vous saisissez.';
+	'Les thèmes sont calculés dans votre navigateur. Pour une lecture par IA, nous envoyons à Claude les données calculées du thème, sans noms ni données de naissance. Si vous posez une question, seul le texte intégral de cette question s’y ajoute. Nous ne conservons ni thèmes ni lectures sur nos serveurs. Toute personne disposant du lien d’un thème peut voir les données de naissance qu’il contient.';
 
 const cityDistance = (km: string, side: 'east' | 'west') =>
 	side === 'east' ? `${km} km à l’est de la ville` : `${km} km à l’ouest de la ville`;
@@ -155,7 +155,7 @@ const fr: Messages = {
 	},
 	place: {
 		label: 'Lieu de naissance',
-		placeholder: 'Ville, par ex. Lyon ou Montréal',
+		placeholder: 'Lyon ou Montréal',
 		formerly: (name: string) => `anciennement ${name}`,
 		also: (name: string) => `aussi ${name}`,
 		noMatch: 'Aucun résultat. Essayez une autre orthographe ou saisissez des coordonnées.',
@@ -240,9 +240,8 @@ const fr: Messages = {
 	question: {
 		button: 'Posez une question à votre thème',
 		buttonOf: (name: string) => `Poser une question pour ${name}`,
-		left: (n: number) =>
-			n === 1 ? 'Encore 1 question gratuite aujourd’hui' : `Encore ${n} questions gratuites aujourd’hui`,
-		noneLeft: 'Plus de questions gratuites aujourd’hui',
+		left: (n: number) => (n === 1 ? 'Encore 1 question gratuite' : `Encore ${n} questions gratuites`),
+		noneLeft: 'Vous n’avez plus de questions gratuites pour le moment',
 		title: 'Interrogez votre thème',
 		titleOf: (name: string) => `Question pour ${name}`,
 		label: 'Votre question',
@@ -465,7 +464,7 @@ const fr: Messages = {
 		angles: { asc: 'Ascendant', mc: 'Milieu du Ciel' },
 		/** `aLabel` / `bLabel`: null for the visitor's own chart, which is "you" here, never its sign. */
 		contact: (aLabel: string | null, aBody: string, aspect: string, bLabel: string | null, bBody: string) =>
-			`${aBody} (${aLabel ?? 'Vous'}) en ${aspect} avec ${bBody} (${bLabel ?? 'Vous'})`,
+			`${aBody} (${aLabel ?? 'vous'}) · ${aspect} · ${bBody} (${bLabel ?? 'vous'})`,
 		noContacts: 'Aucun aspect entre ces thèmes dans les orbes retenus.',
 		unknownTime: (label: string) =>
 			`${label} : l’heure de naissance est inconnue, donc la Lune est approximative ; l’Ascendant et les maisons sont omis.`,
@@ -518,7 +517,7 @@ const fr: Messages = {
 		thisIsMe: 'C’est moi',
 		notMe: 'Ce n’est pas moi',
 		meTag: 'moi',
-		local: 'Enregistré uniquement dans ce navigateur. Rien n’est envoyé à un serveur.',
+		local: 'La liste enregistrée dans ce navigateur reste ici. Elle n’est pas envoyée à un serveur.',
 		cancel: 'Annuler',
 		saveButton: 'Enregistrer',
 		savedAs: (name: string) => `Enregistré sous ${name}`,
@@ -633,8 +632,7 @@ const fr: Messages = {
 			until: (name: string, date: string) => `${name} jusqu’en ${date}`
 		},
 		unknown: {
-			chandra:
-				'Les maisons sont comptées depuis le signe de la Lune (Chandra lagna), car l’heure de naissance est inconnue.',
+			chandra: 'Sans heure de naissance, les maisons sont comptées depuis le signe de la Lune (Chandra lagna).',
 			noHouses:
 				'Ce jour-là, la Lune change de signe : sans heure de naissance, le thème n’a donc pas de maisons.',
 			southOnly: 'Affichage en style sud-indien : le style nord-indien a besoin d’une première maison.',
@@ -744,7 +742,7 @@ const fr: Messages = {
 		seeChart: 'Voir mon thème sans l’heure',
 		showMap: 'Voir mes meilleures villes',
 		/** Read after the planet's name: "Soleil levant", "Saturne au nadir". */
-		kinds: { asc: 'levant', dsc: 'couchant', mc: 'au zénith', ic: 'au nadir' },
+		kinds: { asc: 'au lever', dsc: 'au coucher', mc: 'au MC', ic: 'à l’IC' },
 		kindShort: { asc: 'AS', dsc: 'DS', mc: 'MC', ic: 'IC' },
 		/** "Levant" and "couchant" agree with the planet: "Soleil levant", but "Lune levante", "Vénus couchante". */
 		line: (planet: string, kind: string) =>
@@ -770,7 +768,7 @@ const fr: Messages = {
 		},
 		places: {
 			title: 'Les lieux qui vous correspondent',
-			sub: 'Pays classés selon leur meilleure ville : plus vos lignes pour ce thème en sont proches, plus le pays est haut placé.',
+			sub: 'Pays classés selon leur meilleure ville : plus vos lignes pour ce domaine en sont proches, plus le pays est haut placé.',
 			onLine: 'sur une ligne',
 			km: (km: string) => `${km} km`,
 			back: 'Tous les lieux',
@@ -781,7 +779,7 @@ const fr: Messages = {
 		},
 		city: {
 			label: 'Explorer une ville',
-			placeholder: 'Ville, par ex. Lisbonne ou Tokyo',
+			placeholder: 'Ville, par ex. Lisbonne',
 			near: 'Lignes à proximité',
 			none: 'Aucune ligne à moins de 700 km d’ici.',
 			distance: cityDistance,
@@ -793,12 +791,12 @@ const fr: Messages = {
 		download: {
 			text: 'Lieux en texte',
 			imageSub: 'PNG · la carte et vos lieux',
-			textSub: '.txt · vos lieux pour chaque thème'
+			textSub: '.txt · vos lieux pour chaque domaine'
 		},
 		share: { nativeTitle: 'Ma carte d’astrocartographie' },
 		image: { brand: 'Astrocartographie' },
 		reading: {
-			more: 'Cette ville pour un autre thème',
+			more: 'Cette ville pour un autre domaine de vie',
 			get: 'Obtenir ma lecture de la ville',
 			open: 'Ouvrir ma lecture de la ville',
 			privacy:
@@ -860,7 +858,7 @@ const fr: Messages = {
 			astro: {
 				title: 'Comment les *lignes* sont tracées',
 				body: [
-					'À la minute de votre naissance, chaque planète **se levait** quelque part sur Terre, **se couchait** ailleurs, était **au zénith** le long d’un méridien et **au nadir** le long du méridien opposé. En reliant ces lieux, on obtient quatre lignes par planète.',
+					'À la minute de votre naissance, chaque planète **se levait** quelque part sur Terre, **se couchait** ailleurs, était **au Milieu du Ciel (MC)** le long d’un méridien et **au Fond du Ciel (IC)** le long du méridien opposé, de l’autre côté du globe. En reliant ces lieux, on obtient quatre lignes par planète.',
 					'Pour les astrologues, un lieu **proche d’une ligne** met en avant les thèmes de cette planète. La Terre tourne d’un degré toutes les quatre minutes : c’est donc l’**heure de naissance** qui décide où passent les lignes.'
 				],
 				facts: [
@@ -917,7 +915,7 @@ const fr: Messages = {
 			},
 			{
 				q: 'Ai-je besoin de mon heure de naissance ?',
-				a: 'Pour l’Ascendant, oui : il change environ toutes les deux heures. Le Soleil n’en a pas besoin, et la Lune rarement, le jour où elle change de signe. Sans heure, les maisons sont comptées depuis le signe de la Lune (Chandra lagna).'
+				a: 'L’Ascendant, le navamsa et les dashas demandent une heure de naissance. Sans elle, si une planète change de signe ce jour-là, nous indiquons les signes possibles. Sans heure de naissance, les maisons sont comptées depuis la Lune (Chandra lagna) seulement si elle reste dans un seul signe toute la journée.'
 			},
 			{
 				q: 'Pourquoi mon Soleil change-t-il de signe, mais pas mon Ascendant ?',
@@ -939,7 +937,7 @@ const fr: Messages = {
 		astro: [
 			{
 				q: 'Qu’est-ce que l’astrocartographie ?',
-				a: 'Une carte du monde de votre thème astral : les lignes où chaque planète se levait, se couchait, était au zénith ou au nadir à la minute de votre naissance. Les astrologues s’en servent pour réfléchir aux lieux où vivre, travailler ou voyager.'
+				a: 'Une carte du monde de votre thème astral, avec les lignes où chaque planète se levait, se couchait, était au Milieu du Ciel (MC) ou au Fond du Ciel (IC) à la minute de votre naissance. Les lignes MC et IC d’une planète suivent deux méridiens opposés. Les astrologues s’en servent pour réfléchir aux lieux où vivre, travailler ou voyager.'
 			},
 			{
 				q: 'Faut-il connaître son heure de naissance exacte ?',
