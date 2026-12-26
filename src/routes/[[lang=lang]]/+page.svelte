@@ -115,16 +115,14 @@
 	let form = $state<BirthFormValue>({ date: '', time: '12:00', place: null, settings: { ...DEFAULT_SETTINGS } });
 	let chart = $state<Chart | null>(null);
 	const wheelModeKey = 'natalview-wheel-mode';
-	let wheelMode = $state<'3D' | '2D'>('3D');
-	let modeLoaded = $state(false);
-	const use3D = $derived(modeLoaded && !design && wheelMode === '3D');
+	let wheelMode = $state<'3D' | '2D'>('2D');
+	const use3D = $derived(!design && wheelMode === '3D');
 	onMount(() => {
 		try {
-			if (localStorage.getItem(wheelModeKey) === '2D') wheelMode = '2D';
+			if (localStorage.getItem(wheelModeKey) === '3D') wheelMode = '3D';
 		} catch {
 			/* Storage is optional in private browsing. */
 		}
-		modeLoaded = true;
 	});
 	function toggleWheel() {
 		wheelMode = wheelMode === '3D' ? '2D' : '3D';
