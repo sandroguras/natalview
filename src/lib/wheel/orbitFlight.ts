@@ -12,20 +12,24 @@ export function coastSeconds(t: number) {
 
 type Position = { x: number; y: number; z: number };
 
-// Work in projected wheel coordinates. The bend is perpendicular to the chord,
-// so progress toward the glyph cannot reverse, even when starting behind the sun.
+// Each pinion starts with the same clockwise drive. The second movement
+// indexes each body to its own bearing, with no reversal at the zero seam.
+export const driveDegrees = 105;
+export const drive = (t: number) => phase(t, 80, 1550);
+
 export function orbitFlight(start: Position, target: Destination, t: number) {
-	const p = phase(t, coast, pointWindow(target.index, false).start - coast);
-	const angle = (target.angle * Math.PI) / 180;
-	const zoom = distance / (distance - start.z);
-	const x0 = start.x * zoom,
-		y0 = start.y * zoom;
-	const dx = glyphRadius * Math.sin(angle) - x0,
-		dy = glyphRadius * Math.cos(angle) - y0;
-	const bend = 0.44 * p * (1 - p);
-	const z = blend(start.z, 0, p) + 85 * Math.sin(Math.PI * p);
-	const inverse = (distance - z) / distance;
-	return { x: (x0 + p * dx - bend * dy) * inverse, y: (y0 + p * dy + bend * dx) * inverse, z, p };
+	const arrival = pointWindow(target.index, false).start;
+	const initial = (Math.atan2(start.x, start.y) * 180) / Math.PI;
+	const extra = (target.angle - initial - driveDegrees + 720) % 360;
+	const degrees = initial + driveDegrees * drive(t) + extra * phase(t, 520, arrival - 520);
+	const angle = (degrees * Math.PI) / 180;
+	// Keep the separate radii through the first turn, then slide the bodies
+	// out to the glyph band as the dial locks. Compensate for perspective.
+	const p = phase(t, arrival * 0.48, arrival * 0.52);
+	const radius = blend((Math.hypot(start.x, start.y) * distance) / (distance - start.z), glyphRadius, p);
+	const z = start.z * (1 - phase(t, 80, 1450));
+	const r = (radius * (distance - z)) / distance;
+	return { x: r * Math.sin(angle), y: r * Math.cos(angle), z, p };
 }
 
 export const homeTilt = (seconds: number) => ((10 + 3 * Math.sin(seconds * 0.28)) * Math.PI) / 180;

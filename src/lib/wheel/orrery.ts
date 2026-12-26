@@ -8,13 +8,13 @@ import type { BodyId } from '$lib/astro/types';
 const tau = Math.PI * 2;
 // Sizes and ring spacing are illustrative. The only angular data comes from skyAt.
 const bodies = [
-	['earth', 39, 0xffffff, 0],
-	['moon', 12, 0xe2e0d9, 66],
-	['mercury', 10, 0xb3c0ce, 96],
-	['venus', 15, 0xf8ce89, 129],
-	['sun', 26, 0xffb52d, 176],
-	['mars', 14, 0xd0502a, 220],
-	['jupiter', 22, 0xe1a574, 260],
+	['earth', 62, 0xffffff, 0],
+	['moon', 12, 0xe2e0d9, 88],
+	['mercury', 10, 0xb3c0ce, 113],
+	['venus', 15, 0xf8ce89, 141],
+	['sun', 26, 0xffb52d, 184],
+	['mars', 14, 0xd0502a, 226],
+	['jupiter', 22, 0xe1a574, 264],
 	['saturn', 16, 0xe7c384, 310],
 	['uranus', 13, 0x82e4ef, 348],
 	['neptune', 12, 0x3978ff, 374],
@@ -197,7 +197,7 @@ export function createOrrery(canvas: HTMLCanvasElement, invalidate: () => void) 
 			if (id === 'earth') {
 				mesh.rotation.set(0.08, -1.75 + 0.12 * time, -0.28);
 
-				scale *= 1 - phase(t, 3200, 1200);
+				scale *= 1 - phase(t, 2300, 1550);
 			} else if (target) {
 				const flight = orbitFlight(mesh.position, target, t);
 				mesh.position.set(flight.x, flight.y, flight.z);

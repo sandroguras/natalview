@@ -10,33 +10,30 @@ describe('orbital handoff', () => {
 		expect(coastSeconds(coast)).toBeCloseTo(coastSeconds(Infinity));
 		expect(coastSeconds(coast) - coastSeconds(coast - 1)).toBeLessThan(0.00001);
 	});
-	it('travels only forward in screen space and meets each glyph at its reveal', () => {
-		for (const from of [
-			{ x: 0, y: 0, z: 0 },
-			{ x: 12, y: 0, z: 370 },
-			{ x: 0, y: 15, z: -360 },
-			{ x: -330, y: 72, z: 33 }
-		]) {
+	it('turns clockwise around Earth without cutting across it, then stops at the glyph', () => {
+		for (const start of [-179, -90, 0, 99, 179]) {
+			const from = skyPosition(start, 130, { x: 0, y: -0.2, z: 1 });
+			const radius = (Math.hypot(from.x, from.y) * distance) / (distance - from.z);
 			for (const angle of [-179, -90, 0, 36, 90, 179]) {
-				const target = { angle, index: 9 };
+				const target = { angle, index: angle > 0 ? 9 : 0 };
 				const arrival = pointWindow(target.index, false).start;
-				const x0 = (from.x * distance) / (distance - from.z),
-					y0 = (from.y * distance) / (distance - from.z);
-				const x1 = glyphRadius * Math.sin((angle * Math.PI) / 180),
-					y1 = glyphRadius * Math.cos((angle * Math.PI) / 180);
-				let last = -1e-7;
-				for (let i = 0; i <= 50; i++) {
-					const { x, y, z } = orbitFlight(from, target, coast + ((arrival - coast) * i) / 50);
-					const dot =
-						((x * distance) / (distance - z) - x0) * (x1 - x0) +
-						((y * distance) / (distance - z) - y0) * (y1 - y0);
-					expect(dot).toBeGreaterThanOrEqual(last);
-					last = dot;
+				let last = Math.atan2(from.x, from.y);
+				let travel = 0;
+				for (let i = 1; i <= 100; i++) {
+					const { x, y, z } = orbitFlight(from, target, (arrival * i) / 100);
+					const now = Math.atan2(x, y);
+					const delta = Math.atan2(Math.sin(now - last), Math.cos(now - last));
+					expect(delta).toBeGreaterThanOrEqual(-1e-10);
+					expect((Math.hypot(x, y) * distance) / (distance - z)).toBeGreaterThanOrEqual(radius - 1e-8);
+					travel += delta;
+					last = now;
 				}
+				expect(travel).toBeGreaterThan(Math.PI / 2);
 				const end = orbitFlight(from, target, arrival);
-				expect(end.x).toBeCloseTo(x1);
-				expect(end.y).toBeCloseTo(y1);
+				expect(end.x).toBeCloseTo(glyphRadius * Math.sin((angle * Math.PI) / 180));
+				expect(end.y).toBeCloseTo(glyphRadius * Math.cos((angle * Math.PI) / 180));
 				expect(end.z).toBeCloseTo(0);
+				expect(orbitFlight(from, target, arrival + 500)).toEqual(end);
 			}
 		}
 	});

@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { i18n } from '$lib/i18n/locale.svelte';
 	import { bearing, cuspWindow, glyphRadius, phase, pointFrame, turn } from './build';
+	import Clockwork from './Clockwork.svelte';
 	import Armillary from './Armillary.svelte';
 	import WheelCenter, { type Design } from './WheelCenter.svelte';
 	import { onMount } from 'svelte';
@@ -345,10 +346,14 @@
 		{/each}
 	</g>
 
-	<g fill="none" stroke="var(--metal)" opacity={ready ? phase(T, 1800, 800) : 1}>
-		<circle cx="500" cy="500" r="246" stroke-width="1.2" />
-		<circle cx="500" cy="500" r="206" stroke-width="1" />
-	</g>
+	{#if ready && chart && T < 2950}
+		<Clockwork t={T} />
+	{:else if !ready || chart}
+		<g fill="none" stroke="var(--metal)">
+			<circle cx="500" cy="500" r="246" stroke-width="1.2" />
+			<circle cx="500" cy="500" r="206" stroke-width="1" />
+		</g>
+	{/if}
 
 	{#if chart}
 		<g
