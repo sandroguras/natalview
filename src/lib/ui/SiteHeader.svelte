@@ -15,7 +15,19 @@
 	 * `lost` is the error page: its logo leads home, and it has no People list to open. `guide` is an article: the
 	 * same, with no language menu, since it is in English only, and a logo that leads to the visitor's own language.
 	 */
-	let { page = 'home', lost = false, guide = false }: { page?: SitePage; lost?: boolean; guide?: boolean } = $props();
+	let {
+		page = 'home',
+		lost = false,
+		guide = false,
+		wheelMode,
+		onWheelMode
+	}: {
+		page?: SitePage;
+		lost?: boolean;
+		guide?: boolean;
+		wheelMode?: '2D' | '3D';
+		onWheelMode?: () => void;
+	} = $props();
 	const msg = $derived(i18n.m);
 	/** My people: the button that opens the list, on the home screen (either tab) and the Vedic page once someone is saved. */
 	const peopleButton = $derived(!lost && !guide && people.list.length > 0);
@@ -36,7 +48,7 @@
 	{:else}
 		<div class="word"><span class="logo"><Wordmark /></span></div>
 	{/if}
-	<div class="right" class:crowded={peopleButton}>
+	<div class="right" class:crowded={peopleButton} class:with-wheel={!!wheelMode}>
 		<!-- In English only, so it loads afresh: the page's language is set with the page (src/hooks.server.ts). -->
 		<a
 			class="blog"
@@ -66,6 +78,23 @@
 				<span class="label" aria-hidden="true">{msg.people.header}</span><span class="n" aria-hidden="true">
 					{people.list.length}
 				</span>
+			</button>
+		{/if}
+		{#if wheelMode && onWheelMode}
+			<button
+				type="button"
+				class="dimension"
+				onclick={onWheelMode}
+				aria-label="{msg.wheel.label} · {wheelMode} → {wheelMode === '3D' ? '2D' : '3D'}"
+			>
+				<svg viewBox="0 0 20 20" aria-hidden="true">
+					{#if wheelMode === '3D'}
+						<path d="M10 1.5 18 6v8l-8 4.5L2 14V6Z M2 6l8 4.5L18 6 M10 10.5v8" />
+					{:else}
+						<circle cx="10" cy="10" r="8" /><circle cx="10" cy="10" r="5" />
+					{/if}
+				</svg>
+				{wheelMode}
 			</button>
 		{/if}
 		{#if !guide}<LanguageSwitcher {page} />{/if}<ThemeToggle />
@@ -134,6 +163,35 @@
 		outline: 2px solid var(--metal);
 		outline-offset: -2px;
 	}
+	.dimension {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.4rem;
+		min-width: 2.75rem;
+		min-height: 2.25rem;
+		padding: 0 0.65rem;
+		font: 500 0.8125rem var(--sans);
+		border: 1px solid var(--line);
+		border-radius: var(--control-radius);
+		color: var(--ink);
+		background: transparent;
+	}
+	.dimension svg {
+		width: 1rem;
+		height: 1rem;
+		stroke: var(--metal);
+		fill: none;
+		stroke-width: 1.5;
+		stroke-linejoin: round;
+	}
+	.dimension:hover {
+		border-color: var(--metal);
+	}
+	.dimension:focus-visible {
+		outline: 2px solid var(--metal);
+		outline-offset: 2px;
+	}
 	.people {
 		display: inline-flex;
 		align-items: center;
@@ -175,6 +233,7 @@
 			gap: 0.3125rem;
 		}
 		/* The three buttons on one line, one height (44 px touch targets): the People button was 36 px beside 44 px ones. */
+		.dimension,
 		.people,
 		.right :global(.trigger),
 		.right :global(.mode) {
@@ -260,6 +319,7 @@
 	}
 	/* Tablets: the People button is as tall for a finger as its neighbours. */
 	@media (pointer: coarse) {
+		.dimension,
 		.people {
 			min-height: 2.75rem;
 		}
@@ -271,6 +331,33 @@
 	@media (max-width: 53.75em), (pointer: coarse) and (max-height: 32em) {
 		.top {
 			padding-top: max(1rem, calc(env(safe-area-inset-top, 0px) + 0.75rem));
+		}
+	}
+	@media (max-width: 30em) {
+		.dimension svg,
+		.with-wheel :global(.trigger > svg),
+		.with-wheel :global(.caret) {
+			display: none;
+		}
+		.dimension,
+		.with-wheel :global(.trigger) {
+			padding: 0 0.375rem;
+			min-width: 2.75rem;
+			justify-content: center;
+		}
+		.top:has(.with-wheel) {
+			gap: 0.5rem;
+		}
+		.with-wheel.crowded .blog {
+			display: none;
+		}
+	}
+	@media (max-width: 22em) {
+		.with-wheel .blog {
+			display: none;
+		}
+		.with-wheel.crowded .people {
+			padding: 0 0.25rem;
 		}
 	}
 </style>

@@ -1,10 +1,10 @@
 /**
- * The site's guides: articles in English only, each at its own address under /guides/. They are not site pages
+ * The site's guides: articles in English only, each at its own address under /blog. They are not site pages
  * (SITE_PAGES): no language versions, so no hreflang and no redirect by browser language. Their prose is in the page
  * itself; here is what other code needs too (the sitemap, the link under the tools, the tests).
  */
 export interface GuidePage {
-	path: '/guides/' | `/guides/${string}/`;
+	path: '/blog' | `/blog/${string}`;
 	/** The page's own heading, also the text of links to an article. */
 	heading: string;
 	title: string;
@@ -19,7 +19,7 @@ export interface Guide extends GuidePage {
 }
 
 export const AI_GUIDE: Guide = {
-	path: '/guides/birth-chart-chatgpt/',
+	path: '/blog/birth-chart-chatgpt',
 	social: 'Copy your chart into ChatGPT or Claude, ask better questions and check the answers with a worked example.',
 	image: '/brand/og/birth-chart-chatgpt-en.jpg',
 	heading: 'How to give your birth chart to ChatGPT or Claude',
@@ -34,7 +34,7 @@ export const GUIDES: readonly Guide[] = [AI_GUIDE];
 
 /** The list of the guides, "Blog" on the site (the link in the header and the footer). */
 export const BLOG: GuidePage = {
-	path: '/guides/',
+	path: '/blog',
 	social: 'Learn how to calculate your birth chart, understand placements and check an AI reading.',
 	image: '/brand/og/guides-en.jpg',
 	heading: 'Blog',

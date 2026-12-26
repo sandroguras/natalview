@@ -1,12 +1,14 @@
 <script lang="ts">
 	import { i18n } from '$lib/i18n/locale.svelte';
 	import { bearing, cuspWindow, glyphRadius, phase, pointFrame, turn } from './build';
+	import Clockwork from './Clockwork.svelte';
+	import Armillary from './Armillary.svelte';
 	import WheelCenter, { type Design } from './WheelCenter.svelte';
 	import { onMount } from 'svelte';
 	import { glyphSpots, wheelLines } from './aspectLines';
 	import { ASPECT_GLYPHS, BODY_GLYPHS, SIGN_GLYPHS, elementOf } from '$lib/astro/glyphs';
 	import { formatLon } from '$lib/astro/format';
-	import type { Chart } from '$lib/astro/types';
+	import type { Chart, Zodiac } from '$lib/astro/types';
 	import { skyFrame, viewBox, RING, ringLayout, ringPath, type WheelSky } from './skyRing';
 	import { SKY_BUILD, skyBuildFrame } from './skyTimeline';
 	import { axisLabels, axisNameTurn, degreeArc, polar, spreadLabels } from './geometry';
@@ -26,15 +28,20 @@
 		onskip,
 		sky = null,
 		frame = skyFrame(0),
+		instrument = false,
+		zodiac = 'tropical',
 		design = 'rosette'
 	}: {
 		frame?: ReturnType<typeof skyFrame>;
+		instrument?: boolean;
+		zodiac?: Zodiac;
 		design?: Design;
 		chart: Chart | null;
 		t: number;
 		onskip?: () => void;
 		sky?: WheelSky | null;
 	} = $props();
+	let ready = $state(false);
 	// Ids inside this <svg> carry the instance's id: a pair page has up to three wheels at once, and the pair picture
 	// inlines two of them into one SVG, so plain ids would collide.
 	const uid = $props.id();
@@ -59,7 +66,7 @@
 	}
 	onMount(() => {
 		reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-		if (!reduced && !chart) raf = requestAnimationFrame(spin);
+		if (!instrument && !reduced && !chart) raf = requestAnimationFrame(spin);
 		return () => cancelAnimationFrame(raf);
 	});
 
@@ -73,7 +80,7 @@
 			from = { z: turn(idle.z - asc), t: turn(idle.t - asc), i: idle.i, o: turn(idle.o) };
 			cancelAnimationFrame(raf);
 		}
-		if (!chart && hadChart && !reduced) raf = requestAnimationFrame(spin);
+		if (!instrument && !chart && hadChart && !reduced) raf = requestAnimationFrame(spin);
 		hadChart = !!chart;
 	});
 
@@ -300,7 +307,7 @@
 	<!-- An opaque disc with a soft rim: planets in the background pass behind the chart, not over it. -->
 	<circle cx="500" cy="500" r="550" fill="url(#{backdropId})" />
 	<circle cx="500" cy="500" r="470" fill="url(#{glowId})" />
-	{#if !chart || T < 5200}
+	{#if !ready && (!chart || T < 5200)}
 		<WheelCenter {design} angle={ringI} t={T} {houses} {destinations} />
 	{/if}
 	<g transform={rot(ringO)} fill="none" stroke="var(--metal)">
@@ -339,10 +346,14 @@
 		{/each}
 	</g>
 
-	<g fill="none" stroke="var(--metal)">
-		<circle cx="500" cy="500" r="246" stroke-width="1.2" />
-		<circle cx="500" cy="500" r="206" stroke-width="1" />
-	</g>
+	{#if ready && chart && T < 2950}
+		<Clockwork t={T} />
+	{:else if !ready || chart}
+		<g fill="none" stroke="var(--metal)">
+			<circle cx="500" cy="500" r="246" stroke-width="1.2" />
+			<circle cx="500" cy="500" r="206" stroke-width="1" />
+		</g>
+	{/if}
 
 	{#if chart}
 		<g
@@ -477,12 +488,13 @@
 		<g>
 			{#each labels as L (L.p.id)}
 				{@const fr = pointFrame(T, L.index)}
+				{@const rotation = ready ? 0 : fr.spin}
 				<!-- svelte-ignore a11y_no_static_element_interactions -->
 				<g
 					class="body"
 					class:lit={lit === L.p.id}
 					opacity={fr.opacity.toFixed(2)}
-					transform={rot(fr.spin)}
+					transform={rot(rotation)}
 					onmouseenter={() => enter(L.p.id)}
 					onmouseleave={() => leave(L.p.id)}
 				>
@@ -510,7 +522,7 @@
 						<text
 							x={f(L.g[0])}
 							y={f(L.g[1])}
-							transform={upright(fr.spin, L.g)}
+							transform={upright(rotation, L.g)}
 							font-size="24"
 							font-family="Instrument Sans, sans-serif"
 							font-weight="600"
@@ -529,7 +541,7 @@
 							class="sym"
 							x={f(L.g[0])}
 							y={f(L.g[1])}
-							transform={upright(fr.spin, L.g)}
+							transform={upright(rotation, L.g)}
 							font-size="36"
 							text-anchor="middle"
 							dominant-baseline="central"
@@ -545,7 +557,7 @@
 					<text
 						x={f(L.deg[0])}
 						y={f(L.deg[1])}
-						transform={upright(fr.spin, L.deg)}
+						transform={upright(rotation, L.deg)}
 						font-size="19"
 						font-family="IBM Plex Mono, monospace"
 						font-weight="500"
@@ -563,7 +575,7 @@
 						class="sym"
 						x={f(L.sign[0])}
 						y={f(L.sign[1])}
-						transform={upright(fr.spin, L.sign)}
+						transform={upright(rotation, L.sign)}
 						font-size="24"
 						text-anchor="middle"
 						dominant-baseline="central"
@@ -578,7 +590,7 @@
 					<text
 						x={f(L.min[0])}
 						y={f(L.min[1])}
-						transform={upright(fr.spin, L.min)}
+						transform={upright(rotation, L.min)}
 						font-size="14"
 						font-family="IBM Plex Mono, monospace"
 						text-anchor="middle"
@@ -775,6 +787,9 @@
 		</g>
 	{/if}
 </svg>
+{#if instrument && (!chart || (ready && T < 6000))}
+	<Armillary {zodiac} t={T} targets={destinations} bind:ready />
+{/if}
 
 <style>
 	svg {
