@@ -40,6 +40,7 @@
 	} = $props();
 	// Ids inside this <svg> carry the instance's id: a pair page has up to three wheels at once, and the pair picture
 	// inlines two of them into one SVG, so plain ids would collide.
+	let ready = $state(false);
 	const uid = $props.id();
 	const backdropId = `wheel-backdrop-${uid}`;
 	const glowId = `wheel-glow-${uid}`;
@@ -303,13 +304,10 @@
 	<!-- An opaque disc with a soft rim: planets in the background pass behind the chart, not over it. -->
 	<circle cx="500" cy="500" r="550" fill="url(#{backdropId})" />
 	<circle cx="500" cy="500" r="470" fill="url(#{glowId})" />
-	{#if instrument && T < 1400}
-		<g opacity={1 - phase(T, 0, 1400)}><Armillary /></g>
-	{/if}
-	{#if (!chart || T < 5200) && (!instrument || chart)}
-		<g opacity={instrument ? phase(T, 0, 1400) : 1}>
-			<WheelCenter {design} angle={ringI} t={T} {houses} {destinations} />
-		</g>
+	{#if ready}
+		<circle cx="500" cy="500" r="392" fill="var(--bg2)" opacity={1 - phase(T, 500, 1900)} />
+	{:else if !chart || T < 5200}
+		<WheelCenter {design} angle={ringI} t={T} {houses} {destinations} />
 	{/if}
 	<g transform={rot(ringO)} fill="none" stroke="var(--metal)">
 		<circle cx="500" cy="500" r="493" stroke-width="1" />
@@ -347,7 +345,7 @@
 		{/each}
 	</g>
 
-	<g fill="none" stroke="var(--metal)" opacity={instrument ? phase(T, 0, 1400) : 1}>
+	<g fill="none" stroke="var(--metal)" opacity={ready ? phase(T, 1800, 800) : 1}>
 		<circle cx="500" cy="500" r="246" stroke-width="1.2" />
 		<circle cx="500" cy="500" r="206" stroke-width="1" />
 	</g>
@@ -783,6 +781,9 @@
 		</g>
 	{/if}
 </svg>
+{#if instrument && (!chart || (ready && T < 5200))}
+	<Armillary t={T} targets={destinations} bind:ready />
+{/if}
 
 <style>
 	svg {
