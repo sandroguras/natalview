@@ -541,7 +541,7 @@ const fr: Messages = {
 	vedic: {
 		head: {
 			social: 'Calculez votre thème védique et découvrez votre nakshatra ainsi que votre période dasha actuelle.',
-			title: 'Thème védique gratuit (Jyotish) : calcul en ligne | NatalView',
+			title: 'Calcul gratuit du thème védique (Jyotish) | NatalView',
 			description:
 				'Thème astral védique (Jyotish) gratuit et sans inscription : la carte carrée, les nakshatras, votre période actuelle (dasha) et une lecture en mots simples.'
 		},

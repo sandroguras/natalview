@@ -76,19 +76,22 @@ describe('sitePageOf', () => {
 	});
 });
 
-// Search results cut a long title or description off, so each page's own words must come early and fit.
+// Keep the same editorial ranges across locales for search and social previews.
 describe.each(LOCALES)('%s titles and descriptions in search results', (locale) => {
-	const wide = locale === 'zh' || locale === 'ja';
 	it('fit, name the site last, and differ from page to page', async () => {
 		const m = await loadMessages(locale);
 		const heads = SITE_PAGES.map((page) => headFor(locale, m, page));
 		for (const h of heads) {
+			expect(h.og.description.length).toBeGreaterThanOrEqual(80);
 			expect(h.og.description.length).toBeLessThanOrEqual(125);
 			expect(existsSync('static' + new URL(h.og.image).pathname)).toBe(true);
 			expect(h.title, h.title).toMatch(/ \| NatalView$/);
-			expect(h.title.length, h.title).toBeLessThanOrEqual(wide ? 40 : 61);
-			expect(h.description.length, h.description).toBeLessThanOrEqual(wide ? 95 : 160);
+			expect(h.title.length, h.title).toBeGreaterThanOrEqual(50);
+			expect(h.title.length, h.title).toBeLessThanOrEqual(60);
+			expect(h.description.length, h.description).toBeGreaterThanOrEqual(120);
+			expect(h.description.length, h.description).toBeLessThanOrEqual(160);
 		}
+		expect(new Set(heads.map((h) => h.og.description)).size).toBe(SITE_PAGES.length);
 		expect(new Set(heads.map((h) => h.og.image)).size).toBe(SITE_PAGES.length);
 		expect(new Set(heads.map((h) => h.title)).size).toBe(SITE_PAGES.length);
 		expect(new Set(heads.map((h) => h.description)).size).toBe(SITE_PAGES.length);

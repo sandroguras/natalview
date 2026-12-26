@@ -23,7 +23,7 @@ export const AI_GUIDE: Guide = {
 	social: 'Copy your chart into ChatGPT or Claude, ask better questions and check the answers with a worked example.',
 	image: '/brand/og/birth-chart-chatgpt-en.jpg',
 	heading: 'How to give your birth chart to ChatGPT or Claude',
-	title: 'How to give your birth chart to ChatGPT or Claude | NatalView',
+	title: 'Share your birth chart with ChatGPT or Claude | NatalView',
 	description:
 		'Get your exact birth chart as text, paste it into ChatGPT or Claude and check the answer. With a real example, questions to ask and what to keep private.',
 	published: '2026-12-13'
@@ -38,7 +38,7 @@ export const BLOG: GuidePage = {
 	social: 'Learn how to calculate your birth chart, understand placements and check an AI reading.',
 	image: '/brand/og/guides-en.jpg',
 	heading: 'Blog',
-	title: 'Blog: guides to your birth chart | NatalView',
+	title: 'Guides to reading your birth chart with AI | NatalView',
 	description:
 		'Plain guides to birth charts: how to get an exact chart, what to ask ChatGPT or Claude about it, and how to check the answer.'
 };

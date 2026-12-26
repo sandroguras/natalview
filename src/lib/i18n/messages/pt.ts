@@ -514,7 +514,7 @@ const pt: Messages = {
 	/** The Vedic (Jyotish) chart page at /vedic. */
 	vedic: {
 		head: {
-			social: 'Calcule seu mapa védico e descubra sua nakshatra e o período dasha atual.',
+			social: 'Calcule seu mapa védico grátis, descubra a nakshatra da Lua e veja qual período dasha você está vivendo.',
 			title: 'Mapa astral védico grátis (Jyotish): calculadora | NatalView',
 			description:
 				'Calculadora de mapa astral védico (Jyotish) grátis e sem cadastro: o mapa quadrado, os nakshatras, seu período atual (dasha) e uma leitura em palavras simples.'
