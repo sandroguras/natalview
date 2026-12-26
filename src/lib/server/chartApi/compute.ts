@@ -11,8 +11,10 @@ import type { ChartReply, ChartRequest } from './types';
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const TIME = /^([01]\d|2[0-3]):[0-5]\d$/;
 
-export const isObject = (x: unknown): x is Record<string, unknown> => typeof x === 'object' && x !== null && !Array.isArray(x);
-const inRange = (x: unknown, lo: number, hi: number): x is number => typeof x === 'number' && Number.isFinite(x) && x >= lo && x <= hi;
+export const isObject = (x: unknown): x is Record<string, unknown> =>
+	typeof x === 'object' && x !== null && !Array.isArray(x);
+const inRange = (x: unknown, lo: number, hi: number): x is number =>
+	typeof x === 'number' && Number.isFinite(x) && x >= lo && x <= hi;
 
 /** Shape check only; null when the body is not a ChartRequest. */
 export function parseChartRequest(body: unknown): ChartRequest | null {
@@ -23,11 +25,13 @@ export function parseChartRequest(body: unknown): ChartRequest | null {
 	if (overlap !== undefined && overlap !== 'earlier' && overlap !== 'later') return null;
 	if (typeof lang !== 'string' || !isLocale(lang)) return null;
 	if (!isObject(place)) return null;
-	const { id, name, lat, lon, tz } = place;
+	const { id, name, lat, lon, tz, lookupName } = place;
+	if (lookupName !== undefined && (typeof lookupName !== 'string' || !lookupName.trim() || lookupName.length > 200))
+		return null;
 	if (id !== null && !(Number.isInteger(id) && (id as number) > 0)) return null;
 	if (typeof name !== 'string' || name.length > 200) return null;
 	if (!inRange(lat, -90, 90) || !inRange(lon, -180, 180) || !validZone(tz)) return null;
-	return { date, time, place: { id: id as number | null, name, lat, lon, tz }, overlap, lang };
+	return { date, time, place: { id: id as number | null, name, lookupName, lat, lon, tz }, overlap, lang };
 }
 
 /**
@@ -47,7 +51,13 @@ export function castRequest(
 	}
 	if (r.status === 'out-of-range') return { ok: false, reply: { status: 'invalid', field: 'date' } };
 	if (r.status !== 'ok') return { ok: false, reply: r };
-	const chart = buildChart({ jdUT: r.jdUT, lat: place.lat, lon: place.lon, timeKnown: r.timeKnown, settings: { ...DEFAULT_SETTINGS } });
+	const chart = buildChart({
+		jdUT: r.jdUT,
+		lat: place.lat,
+		lon: place.lon,
+		timeKnown: r.timeKnown,
+		settings: { ...DEFAULT_SETTINGS }
+	});
 	return { ok: true, chart, offsetMinutes: r.offsetMinutes };
 }
 
@@ -65,7 +75,7 @@ export function computeChart(req: ChartRequest, origin: string): ChartReply {
 		offsetMinutes: req.overlap ? offsetMinutes : undefined,
 		place:
 			place.id !== null
-				? { kind: 'id', id: place.id, slug: placeSlug(place.name) }
+				? { kind: 'id', id: place.id, slug: placeSlug(place.lookupName ?? place.name) }
 				: { kind: 'coords', lat: place.lat, lon: place.lon, tz: place.tz }
 	});
 	return {

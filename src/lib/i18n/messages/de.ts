@@ -48,7 +48,7 @@ const IN_SIGN: Record<string, string> = {
 const inSign = (sign: string) => IN_SIGN[sign] ?? `in ${sign}`;
 
 const chartPrivacy =
-	'Horoskope werden in deinem Browser berechnet. Für eine KI-Deutung senden wir Claude die berechneten Horoskopdaten ohne Namen oder Geburtsdaten. Wir speichern keine Horoskope oder Deutungen auf unseren Servern. Wer einen Horoskop-Link hat, kann die darin enthaltenen Geburtsdaten sehen. Wenn du eine Frage stellst, erhält Claude auch den vollständigen Text deiner Frage.';
+	'Horoskope werden in deinem Browser berechnet. Für eine KI-Deutung senden wir Claude die berechneten Horoskopdaten ohne Namen oder Geburtsdaten. Den Text einer Frage erhält Claude nur, wenn du eine stellst, dann aber vollständig. Wir speichern keine Horoskope oder Deutungen auf unseren Servern. Wer einen Horoskop-Link hat, kann die darin enthaltenen Geburtsdaten sehen.';
 
 const cityDistance = (km: string, side: 'east' | 'west') =>
 	side === 'east' ? `${km} km östlich der Stadt` : `${km} km westlich der Stadt`;
@@ -153,7 +153,7 @@ const de: Messages = {
 	},
 	place: {
 		label: 'Geburtsort',
-		placeholder: 'Stadt, z. B. Hamburg oder Wien',
+		placeholder: 'Hamburg oder Wien',
 		formerly: (name: string) => `früher ${name}`,
 		also: (name: string) => `auch ${name}`,
 		noMatch: 'Kein Treffer. Versuch eine andere Schreibweise oder gib Koordinaten ein.',
@@ -237,8 +237,8 @@ const de: Messages = {
 	question: {
 		button: 'Stell deinem Horoskop eine Frage',
 		buttonOf: (name: string) => `Frage zum Horoskop von ${name}`,
-		left: (n: number) => (n === 1 ? 'Heute noch 1 kostenlose Frage' : `Heute noch ${n} kostenlose Fragen`),
-		noneLeft: 'Heute keine kostenlosen Fragen mehr',
+		left: (n: number) => (n === 1 ? 'Noch 1 kostenlose Frage' : `Noch ${n} kostenlose Fragen`),
+		noneLeft: 'Momentan sind keine kostenlosen Fragen mehr verfügbar',
 		title: 'Frag dein Horoskop',
 		titleOf: (name: string) => `Frage zum Horoskop von ${name}`,
 		label: 'Deine Frage',
@@ -510,7 +510,7 @@ const de: Messages = {
 		thisIsMe: 'Das bin ich',
 		notMe: 'Nicht ich',
 		meTag: 'ich',
-		local: 'Nur in diesem Browser gespeichert. Nichts geht an einen Server.',
+		local: 'Diese Liste wird nur in diesem Browser gespeichert.',
 		cancel: 'Abbrechen',
 		saveButton: 'Speichern',
 		savedAs: (name: string) => `Als ${name} gespeichert`,
@@ -739,7 +739,7 @@ const de: Messages = {
 		seeChart: 'Mein Horoskop ohne Uhrzeit ansehen',
 		showMap: 'Meine besten Städte zeigen',
 		/** Read after the planet's name: "Venus aufgehend", "Saturn im Nadir". */
-		kinds: { asc: 'aufgehend', dsc: 'untergehend', mc: 'im Zenit', ic: 'im Nadir' },
+		kinds: { asc: 'aufgehend', dsc: 'untergehend', mc: 'am MC', ic: 'am IC' },
 		kindShort: { asc: 'AS', dsc: 'DS', mc: 'MC', ic: 'IC' },
 		line: (planet: string, kind: string) => `${planet} ${kind}`,
 		/** What the places are ranked for: the pills over the map. */
@@ -775,7 +775,7 @@ const de: Messages = {
 		},
 		city: {
 			label: 'Eine Stadt prüfen',
-			placeholder: 'Stadt, z. B. Lissabon oder Tokio',
+			placeholder: 'Stadt, z. B. Lissabon',
 			near: 'Linien in der Nähe',
 			none: 'Keine Linien im Umkreis von 700 km.',
 			distance: cityDistance,
@@ -800,7 +800,7 @@ const de: Messages = {
 		pair: {
 			show: 'Orte für euch beide zeigen',
 			title: 'Orte für euch beide',
-			sub: 'Länder nach ihrer besten Stadt für euch beide: nah an den Linien von jedem.',
+			sub: 'Länder nach ihrer besten Stadt für euch beide: nah an den Linien von euch beiden.',
 			back: 'Zurück zu meiner Karte'
 		},
 		reflect:
@@ -853,7 +853,7 @@ const de: Messages = {
 			astro: {
 				title: 'Wie die *Linien* entstehen',
 				body: [
-					'In der Minute deiner Geburt gab es für jeden Planeten Orte auf der Erde, an denen er **aufging**, und andere, an denen er **unterging**; entlang eines Meridians stand er **im Zenit**, entlang des gegenüberliegenden **im Nadir**. Verbindet man diese Orte, ergeben sich vier Linien pro Planet.',
+					'In der Minute deiner Geburt gab es für jeden Planeten Orte auf der Erde, an denen er **aufging**, und andere, an denen er **unterging**. Entlang eines Meridians stand er an der **Himmelsmitte (MC)**, dem höchsten Punkt seiner täglichen Bahn. Entlang des gegenüberliegenden Meridians, auf der anderen Seite der Erde, stand er an der **Himmelstiefe (IC)**, dem tiefsten Punkt dieser Bahn. Verbindet man diese Orte, ergeben sich vier Linien pro Planet.',
 					'Für Astrologen rücken an einem Ort **nahe einer Linie** die Themen dieses Planeten in den Vordergrund. Die Erde dreht sich alle vier Minuten um ein Grad, deshalb entscheidet die **Geburtszeit**, wo die Linien verlaufen.'
 				],
 				facts: [
@@ -910,7 +910,7 @@ const de: Messages = {
 			},
 			{
 				q: 'Brauche ich meine Geburtszeit?',
-				a: 'Für den Aszendenten ja: Er wechselt etwa alle zwei Stunden. Die Sonne braucht sie nicht, und der Mond nur selten, an einem Tag, an dem er das Zeichen wechselt. Ohne Uhrzeit werden die Häuser vom Zeichen des Mondes aus gezählt (Chandra Lagna).'
+				a: 'Für den Aszendenten, das Navamsa und die Dasha-Perioden ja. Allein der Aszendent wechselt etwa alle zwei Stunden das Zeichen. Wenn ein Planet an diesem Tag das Zeichen wechselt, zeigen wir ohne Uhrzeit die möglichen Zeichen. Die Häuser werden dann vom Zeichen des Mondes aus gezählt (Chandra Lagna), aber nur, wenn der Mond den ganzen Tag in einem Zeichen bleibt.'
 			},
 			{
 				q: 'Warum wandert meine Sonne, aber nicht mein Aszendent?',
@@ -932,7 +932,7 @@ const de: Messages = {
 		astro: [
 			{
 				q: 'Was ist Astrokartografie?',
-				a: 'Eine Weltkarte deines Geburtshoroskops: die Linien, an denen jeder Planet in der Minute deiner Geburt aufging, unterging, im Zenit oder im Nadir stand. Astrologen nutzen sie, um über Orte zum Leben, Arbeiten oder Reisen nachzudenken.'
+				a: 'Eine Weltkarte deines Geburtshoroskops. Ihre Linien zeigen, wo jeder Planet in der Minute deiner Geburt aufging, unterging, an der Himmelsmitte (MC) oder an der Himmelstiefe (IC) stand. Die MC-Linie und die IC-Linie eines Planeten verlaufen auf gegenüberliegenden Meridianen. Astrologen nutzen die Karte, um über Orte zum Leben, Arbeiten oder Reisen nachzudenken.'
 			},
 			{
 				q: 'Brauche ich meine genaue Geburtszeit?',

@@ -73,6 +73,8 @@ describe('pairLabels', () => {
 	it('names them alone in the contact phrases', () => {
 		const l = pairLabels(fx.pairA, fx.pairB, en, { a: 'You', b: 'Tanya' });
 		expect(contactText(c('sun', 'moon', 'trine', 1), l, en)).toBe('your Sun trine Tanya’s Moon');
+		expect(contactText(c('sun', 'moon', 'opposition', 1), l, en)).toBe('your Sun opposite Tanya’s Moon');
+		expect(contactText(c('sun', 'moon', 'conjunction', 1), l, en)).toBe('your Sun conjunct Tanya’s Moon');
 		const both = pairLabels(fx.pairA, fx.pairB, en, { a: 'Anna', b: 'Tanya' });
 		expect(contactText(c('sun', 'moon', 'trine', 1), both, en)).toBe('Anna’s Sun trine Tanya’s Moon');
 	});
@@ -82,9 +84,9 @@ describe('pairLabels', () => {
 		expect(contactText(c('venus', 'mercury', 'square', 1), you(en), en)).toBe('your Venus square Tanya’s Mercury');
 		const expected: Record<string, string> = {
 			ru: 'Венера (Ты) и Меркурий (Tanya): квадрат',
-			es: 'tu Venus en cuadratura con Mercurio de Tanya',
+			es: 'Venus (tú) · cuadratura · Mercurio (Tanya)',
 			it: 'la tua Venere in quadratura con Mercurio di Tanya',
-			pt: 'sua Vênus em quadratura com Mercúrio de Tanya',
+			pt: 'Vênus (você) · quadratura · Mercúrio (Tanya)',
 			ja: 'あなたの金星とTanyaの水星のスクエア',
 			zh: '你的金星与Tanya的水星形成四分相'
 		};

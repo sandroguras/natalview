@@ -8,11 +8,12 @@ import type { WheelLine } from '$lib/wheel/aspectLines';
  */
 /**
  * The API computes from the given lat/lon/tz. When `id` is set, `name` must be the `label` that /api/places
- * returned for it: the site derives the place shard from that name.
+ * returned for it. Echo lookupName when available so links use the canonical shard.
  */
 export interface ApiPlace {
 	id: number | null;
 	name: string;
+	lookupName?: string;
 	lat: number;
 	lon: number;
 	tz: string;

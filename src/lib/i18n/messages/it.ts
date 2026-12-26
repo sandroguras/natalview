@@ -32,7 +32,7 @@ const del = (day: string) => (/^(1|8|11)(?!\d)/.test(day) ? 'dell’' : 'del ');
 const yours = (body: string) => (['Luna', 'Venere', 'Lilith', 'Fortuna'].includes(body) ? 'la tua' : 'il tuo');
 
 const chartPrivacy =
-	'I temi sono calcolati nel tuo browser. Per una lettura AI inviamo a Claude i dati calcolati del tema, senza nomi né dati di nascita. Non conserviamo temi o letture sui nostri server. Chiunque abbia il link di un tema può vedere i dati di nascita che contiene. Se fai una domanda, Claude riceve anche tutto il testo che scrivi.';
+	'I temi sono calcolati nel tuo browser. Per una lettura con l’IA inviamo a Claude i dati calcolati del tema, senza nomi né dati di nascita. Non conserviamo temi o letture sui nostri server. Chiunque abbia il link di un tema può vedere i dati di nascita che contiene. Solo se fai una domanda, Claude riceve anche tutto il testo della domanda che scrivi.';
 
 const cityDistance = (km: string, side: 'east' | 'west') =>
 	side === 'east' ? `${km} km a est della città` : `${km} km a ovest della città`;
@@ -136,7 +136,7 @@ const it: Messages = {
 	},
 	place: {
 		label: 'Luogo di nascita',
-		placeholder: 'Città, es. Napoli o Milano',
+		placeholder: 'Napoli o Milano',
 		formerly: (name: string) => `già ${name}`,
 		also: (name: string) => `anche ${name}`,
 		noMatch: 'Nessun risultato. Prova un’altra grafia o inserisci le coordinate.',
@@ -221,8 +221,8 @@ const it: Messages = {
 	question: {
 		button: 'Fai una domanda al tuo tema',
 		buttonOf: (name: string) => `Chiedi del tema di ${name}`,
-		left: (n: number) => (n === 1 ? 'Oggi ti resta 1 domanda gratuita' : `Oggi ti restano ${n} domande gratuite`),
-		noneLeft: 'Per oggi le domande gratuite sono finite',
+		left: (n: number) => (n === 1 ? 'Ti resta 1 domanda gratuita' : `Ti restano ${n} domande gratuite`),
+		noneLeft: 'Al momento non hai più domande gratuite',
 		title: 'Chiedi al tuo tema',
 		titleOf: (name: string) => `Una domanda sul tema di ${name}`,
 		label: 'La tua domanda',
@@ -493,7 +493,7 @@ const it: Messages = {
 		thisIsMe: 'Sono io',
 		notMe: 'Non sono io',
 		meTag: 'io',
-		local: 'Salvato solo in questo browser. Nulla va su un server.',
+		local: 'Questo elenco è salvato solo in questo browser.',
 		cancel: 'Annulla',
 		saveButton: 'Salva',
 		savedAs: (name: string) => `Salvato come ${name}`,
@@ -520,7 +520,7 @@ const it: Messages = {
 	/** The Vedic (Jyotish) chart page at /vedic. */
 	vedic: {
 		head: {
-			social: 'Calcola il tuo tema natale vedico e scopri la tua nakshatra e il periodo dasha attuale.',
+			social: 'Calcola il tuo tema natale vedico e scopri il tuo nakshatra e il periodo dasha attuale.',
 			title: 'Tema natale vedico gratis (Jyotish): calcolo | NatalView',
 			description:
 				'Tema natale vedico (Jyotish) gratis e senza registrazione: la carta quadrata, i nakshatra, il tuo periodo attuale (dasha) e una lettura in parole semplici.'
@@ -717,7 +717,7 @@ const it: Messages = {
 		seeChart: 'Vedi il mio tema senza l’ora',
 		showMap: 'Mostra le mie città migliori',
 		/** Read after the planet's name: "Venere che sorge", "Saturno al nadir". */
-		kinds: { asc: 'che sorge', dsc: 'che tramonta', mc: 'allo zenit', ic: 'al nadir' },
+		kinds: { asc: 'che sorge', dsc: 'che tramonta', mc: 'al Medio Cielo', ic: 'al Fondo Cielo' },
 		kindShort: { asc: 'AS', dsc: 'DS', mc: 'MC', ic: 'IC' },
 		line: (planet: string, kind: string) => `${planet} ${kind}`,
 		/** What the places are ranked for: the pills over the map. */
@@ -741,7 +741,7 @@ const it: Messages = {
 		},
 		places: {
 			title: 'Luoghi adatti a te',
-			sub: 'Paesi ordinati in base alla loro città migliore: più vicine passano le tue linee per questo tema, più in alto.',
+			sub: 'Paesi ordinati in base alla loro città migliore: più le tue linee per questo ambito passano vicine, più il Paese è in alto.',
 			onLine: 'su una linea',
 			km: (km: string) => `${km} km`,
 			back: 'Tutti i luoghi',
@@ -753,7 +753,7 @@ const it: Messages = {
 		},
 		city: {
 			label: 'Controlla una città',
-			placeholder: 'Città, es. Lisbona o Tokyo',
+			placeholder: 'Città, es. Lisbona',
 			near: 'Linee qui vicino',
 			none: 'Nessuna linea entro 700 km da qui.',
 			distance: cityDistance,
@@ -765,12 +765,12 @@ const it: Messages = {
 		download: {
 			text: 'Luoghi come testo',
 			imageSub: 'PNG · la mappa e i tuoi luoghi',
-			textSub: '.txt · i tuoi luoghi per ogni tema'
+			textSub: '.txt · i tuoi luoghi per ogni ambito'
 		},
 		share: { nativeTitle: 'La mia mappa astrocartografica' },
 		image: { brand: 'Astrocartografia' },
 		reading: {
-			more: 'Questa città per un altro tema',
+			more: 'Questa città per un altro ambito',
 			get: 'Ottieni la tua lettura della città',
 			open: 'Apri la tua lettura della città',
 			privacy:
@@ -832,7 +832,7 @@ const it: Messages = {
 			astro: {
 				title: 'Come si tracciano le *linee*',
 				body: [
-					'Nel minuto della tua nascita, ogni pianeta **sorgeva** in qualche punto della Terra, **tramontava** altrove, era **allo zenit** lungo un meridiano e **al nadir** lungo quello opposto. Unendo quei luoghi si ottengono quattro linee per pianeta.',
+					'Nel minuto della tua nascita, ogni pianeta **sorgeva** in alcuni luoghi della Terra e **tramontava** in altri. Lungo un meridiano era al **Medio Cielo (MC)**, il punto più alto del suo percorso quotidiano, e lungo il meridiano opposto era al **Fondo Cielo (IC)**, il punto più basso. Unendo quei luoghi si ottengono quattro linee per pianeta.',
 					'Gli astrologi leggono un luogo **vicino a una linea** come un posto in cui i temi di quel pianeta passano in primo piano. La Terra ruota di un grado ogni quattro minuti, quindi è l’**ora di nascita** a decidere dove cadono le linee.'
 				],
 				facts: [
@@ -889,7 +889,7 @@ const it: Messages = {
 			},
 			{
 				q: 'Serve l’ora di nascita?',
-				a: 'Per l’Ascendente sì: cambia circa ogni due ore. Al Sole non serve, e alla Luna solo di rado, nel giorno in cui cambia segno. Senza l’ora, le case si contano dal segno della Luna (Chandra lagna).'
+				a: 'Sì, per l’Ascendente, il navamsa e i periodi dasha l’ora serve. Senza l’ora, se quel giorno un pianeta cambia segno, mostriamo i segni possibili. Senza l’ora di nascita, le case si contano dal segno della Luna (Chandra lagna) solo se la Luna resta nello stesso segno per tutto il giorno.'
 			},
 			{
 				q: 'Perché il mio Sole si sposta ma il mio Ascendente no?',
@@ -911,7 +911,7 @@ const it: Messages = {
 		astro: [
 			{
 				q: 'Cos’è l’astrocartografia?',
-				a: 'Una mappa del mondo del tuo tema natale: le linee dove ogni pianeta sorgeva, tramontava, era allo zenit o al nadir nel minuto della tua nascita. Gli astrologi la usano per riflettere sui luoghi in cui vivere, lavorare o viaggiare.'
+				a: 'È il tuo tema natale su una mappa del mondo. Le linee mostrano dove ogni pianeta sorgeva, tramontava, era al Medio Cielo (MC) o, lungo il meridiano opposto, al Fondo Cielo (IC) nel minuto della tua nascita. Gli astrologi la usano per riflettere sui luoghi in cui vivere, lavorare o viaggiare.'
 			},
 			{
 				q: 'Serve l’ora di nascita esatta?',
