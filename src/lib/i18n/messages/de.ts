@@ -47,6 +47,12 @@ const IN_SIGN: Record<string, string> = {
 };
 const inSign = (sign: string) => IN_SIGN[sign] ?? `in ${sign}`;
 
+const chartPrivacy =
+	'Horoskope werden in deinem Browser berechnet. Für eine KI-Deutung senden wir Claude die berechneten Horoskopdaten ohne Namen oder Geburtsdaten. Wir speichern keine Horoskope oder Deutungen auf unseren Servern. Wer einen Horoskop-Link hat, kann die darin enthaltenen Geburtsdaten sehen. Wenn du eine Frage stellst, erhält Claude auch den vollständigen Text deiner Frage.';
+
+const cityDistance = (km: string, side: 'east' | 'west') =>
+	side === 'east' ? `${km} km östlich der Stadt` : `${km} km westlich der Stadt`;
+
 const de: Messages = {
 	head: {
 		social: 'Berechne dein Geburtshoroskop und erfahre, was dein Sonnenzeichen, dein Mondzeichen und dein Aszendent bedeuten.',
@@ -218,10 +224,10 @@ const de: Messages = {
 		downloadImage: 'Bild herunterladen',
 		nativeTitle: 'Mein Geburtshoroskop',
 		/** The tick that shares and downloads pictures without the link and the birth data. */
-		incognito: 'Inkognito',
+		incognito: 'Geburtsdaten ausblenden',
 		incognitoHint: 'Ohne Link, Geburtsdatum, -zeit und -ort',
 		/** Over "Copy link" while incognito is on. */
-		incognitoOn: 'Inkognito-Modus ist an'
+		incognitoOn: 'Geburtsdaten ausgeblendet'
 	},
 	deep: {
 		title: 'Ausführliche Deutung',
@@ -252,7 +258,7 @@ const de: Messages = {
 		asked: 'Deine Frage',
 		short: 'Kurz gesagt',
 		writing: 'Die Antwort wird geschrieben…',
-		limit: 'Deine 3 kostenlosen Fragen für heute sind aufgebraucht. Jede kommt 24 Stunden nach ihrer Antwort zurück. Bis dahin kannst du in unserem Telegram-Bot weiterfragen.',
+		limit: 'Du hast alle 3 kostenlosen Fragen genutzt. 24 Stunden nach jeder Antwort kannst du wieder eine Frage kostenlos stellen. Bis dahin kannst du weiter unseren Telegram-Bot fragen.',
 		limitBot: 'In Telegram fragen'
 	},
 	bot: {
@@ -763,8 +769,7 @@ const de: Messages = {
 			back: 'Alle Orte',
 			why: (city: string) => `Warum ${city}`,
 			/** "Venus im Zenit, 60 km östlich von Moskau". */
-			near: (line: string, km: string, side: 'east' | 'west') =>
-				`${line}, ${km} km ${side === 'east' ? 'östlich' : 'westlich'}`,
+			near: (line: string, km: string, side: 'east' | 'west') => `${line}, ${cityDistance(km, side)}`,
 			through: (line: string) => `${line}, mitten durch die Stadt`,
 			also: (list: string) => `Auch in der Nähe: ${list}.`
 		},
@@ -773,7 +778,7 @@ const de: Messages = {
 			placeholder: 'Stadt, z. B. Lissabon oder Tokio',
 			near: 'Linien in der Nähe',
 			none: 'Keine Linien im Umkreis von 700 km.',
-			distance: (km: string, side: 'east' | 'west') => `${km} km ${side === 'east' ? 'östlich' : 'westlich'}`,
+			distance: cityDistance,
 			strong: 'hier stark',
 			felt: 'hier spürbar',
 			angles: (rising: string, mc: string) => `Hier hättest du Aszendent ${rising} und Himmelsmitte ${mc}.`
@@ -790,7 +795,7 @@ const de: Messages = {
 			get: 'Meine Deutung für die Stadt erhalten',
 			open: 'Meine Deutung für die Stadt öffnen',
 			privacy:
-				'Für die Deutung werden dein Horoskop (die Planetenstände, nie dein Name oder deine Geburtsdaten) und der Name dieser Stadt an Claude von Anthropic geschickt. Sie werden nicht zum Training verwendet, und wir speichern keines von beiden.'
+				'Für die Deutung werden dein Horoskop (die Planetenstände, nie dein Name oder deine Geburtsdaten), der Stadtname, das Land (falls bekannt) und nahe Linien an Claude von Anthropic geschickt. Sie werden nicht zum Training verwendet, und wir speichern diese Daten nicht.'
 		},
 		pair: {
 			show: 'Orte für euch beide zeigen',
@@ -877,7 +882,7 @@ const de: Messages = {
 			},
 			{
 				q: 'Werden meine Geburtsdaten gespeichert?',
-				a: 'Nein. Dein Horoskop wird in deinem Browser berechnet, und dein Geburtsdatum, deine Geburtszeit, dein Geburtsort und dein Name verlassen ihn nie. Für eine Deutung wird nur das berechnete Horoskop gesendet, und nichts wird aufbewahrt.'
+				a: chartPrivacy
 			}
 		],
 		pair: [
@@ -895,7 +900,7 @@ const de: Messages = {
 			},
 			{
 				q: 'Wird etwas gespeichert?',
-				a: 'Nein. Beide Horoskope werden in deinem Browser berechnet, und über keine der beiden Personen wird etwas auf einem Server gespeichert. Für eine Deutung werden nur die berechneten Horoskope gesendet, und nichts wird aufbewahrt.'
+				a: chartPrivacy
 			}
 		],
 		vedic: [
@@ -913,7 +918,7 @@ const de: Messages = {
 			},
 			{
 				q: 'Wird etwas gespeichert?',
-				a: 'Nein. Dein Horoskop wird in deinem Browser berechnet, und deine Geburtsdaten verlassen ihn nie. Für eine Deutung wird nur das berechnete Horoskop gesendet, und nichts wird aufbewahrt.'
+				a: chartPrivacy
 			},
 			{
 				q: 'Welches Ayanamsa und welche Häuser verwendet es?',
@@ -943,7 +948,7 @@ const de: Messages = {
 			},
 			{
 				q: 'Wird irgendetwas verschickt?',
-				a: 'Für die Karte nicht: Sie wird in deinem Browser aus Kartendaten gezeichnet, die zur Website gehören, und deine Geburtsdaten und die Städte, die du prüfst, verlassen ihn nie. Nur wenn du eine Deutung für eine Stadt anforderst, werden dafür die Planetenstände deines Horoskops und der Name dieser Stadt an Claude von Anthropic geschickt, nie dein Name oder deine Geburtsdaten.'
+				a: 'Für eine Städtedeutung senden wir Claude die gewählte Stadt, das Land (falls bekannt), nahe Linien und berechnete Horoskoppositionen, ohne deinen Namen oder deine Geburtsdaten. Die Karte wird in deinem Browser gezeichnet. Wer einen geteilten Kartenlink hat, kann die darin enthaltenen Geburtsdaten sehen.'
 			}
 		]
 	}

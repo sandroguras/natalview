@@ -10,7 +10,6 @@ export const sameAsEnglish: string[] = [
 	'bodies.lilith',
 	'bodies.chiron',
 	'bodies.vertex',
-	'share.incognito',
 	'vedic.d9',
 	'vedic.table.pada',
 	'astro.line',
@@ -54,6 +53,12 @@ const IN_SIGN: Record<string, string> = {
 	Ryby: 'w Rybach'
 };
 const inSign = (sign: string) => IN_SIGN[sign] ?? `w znaku ${sign}`;
+
+const chartPrivacy =
+	'Horoskopy są obliczane w twojej przeglądarce. Aby przygotować odczyt AI, wysyłamy do Claude obliczone dane horoskopu bez imion i danych urodzenia. Nie przechowujemy horoskopów ani odczytów na naszych serwerach. Każdy, kto ma link do horoskopu, zobaczy zawarte w nim dane urodzenia. Jeśli zadasz pytanie, Claude otrzyma też całą jego treść.';
+
+const cityDistance = (km: string, side: 'east' | 'west') =>
+	side === 'east' ? `${km} km na wschód od miasta` : `${km} km na zachód od miasta`;
 
 const pl: Messages = {
 	head: {
@@ -223,10 +228,10 @@ const pl: Messages = {
 		downloadImage: 'Pobierz obraz',
 		nativeTitle: 'Mój horoskop urodzeniowy',
 		/** The tick that shares and downloads pictures without the link and the birth data. */
-		incognito: 'Incognito',
+		incognito: 'Ukryj dane urodzenia',
 		incognitoHint: 'Bez linku, daty, godziny i miejsca urodzenia',
 		/** Over "Copy link" while incognito is on. */
-		incognitoOn: 'Tryb incognito jest włączony'
+		incognitoOn: 'Dane urodzenia ukryte'
 	},
 	deep: {
 		title: 'Pełny odczyt',
@@ -257,7 +262,7 @@ const pl: Messages = {
 		asked: 'Pytanie',
 		short: 'W skrócie',
 		writing: 'Piszemy odpowiedź…',
-		limit: 'Dzisiejsze 3 darmowe pytania są już wykorzystane. Każde wraca 24 godziny po odpowiedzi. Tymczasem możesz pytać dalej w naszym bocie na Telegramie.',
+		limit: 'Wszystkie 3 darmowe pytania zostały wykorzystane. Po 24 godzinach od każdej odpowiedzi możesz bezpłatnie zadać kolejne pytanie. W międzyczasie możesz dalej pytać naszego bota na Telegramie.',
 		limitBot: 'Zapytaj na Telegramie'
 	},
 	bot: {
@@ -761,8 +766,7 @@ const pl: Messages = {
 			back: 'Wszystkie miejsca',
 			why: (city: string) => `Dlaczego ${city}`,
 			/** The city first, in the nominative: „Kraków: Wenus w zenicie, 60 km na wschód” (no case to decline it into). */
-			near: (line: string, km: string, side: 'east' | 'west') =>
-				`${line}, ${km} km na ${side === 'east' ? 'wschód' : 'zachód'}`,
+			near: (line: string, km: string, side: 'east' | 'west') => `${line}, ${cityDistance(km, side)}`,
 			through: (line: string) => `${line}, prosto przez miasto`,
 			also: (list: string) => `Także w pobliżu: ${list}.`
 		},
@@ -771,7 +775,7 @@ const pl: Messages = {
 			placeholder: 'Miasto, np. Lizbona lub Tokio',
 			near: 'Linie w pobliżu',
 			none: 'Brak linii w promieniu 700 km stąd.',
-			distance: (km: string, side: 'east' | 'west') => `${km} km na ${side === 'east' ? 'wschód' : 'zachód'}`,
+			distance: cityDistance,
 			strong: 'działa tu silnie',
 			felt: 'wciąż tu działa',
 			/** "X to Waga": the sign names stay in the nominative. */
@@ -789,7 +793,7 @@ const pl: Messages = {
 			get: 'Otrzymaj swój odczyt miasta',
 			open: 'Otwórz swój odczyt miasta',
 			privacy:
-				'Twój horoskop (położenia planet, nigdy twoje imię ani dane urodzenia) i nazwa tego miasta trafiają do modelu Claude firmy Anthropic, który pisze odczyt. Nie są używane do trenowania, a my ich nie przechowujemy.'
+				'Twój horoskop (położenia planet, nigdy twoje imię ani dane urodzenia), nazwa miasta, kraj (jeśli jest znany) i pobliskie linie trafiają do modelu Claude firmy Anthropic, który pisze odczyt. Nie są używane do trenowania, a my ich nie przechowujemy.'
 		},
 		pair: {
 			show: 'Pokaż miejsca dla was dwojga',
@@ -876,7 +880,7 @@ const pl: Messages = {
 			},
 			{
 				q: 'Czy moje dane urodzenia są zapisywane?',
-				a: 'Nie. Horoskop jest obliczany w twojej przeglądarce, a data, godzina, miejsce urodzenia i imię nigdy jej nie opuszczają. Do odczytu wysyłany jest tylko obliczony horoskop i nic nie zostaje zapisane.'
+				a: chartPrivacy
 			}
 		],
 		pair: [
@@ -894,7 +898,7 @@ const pl: Messages = {
 			},
 			{
 				q: 'Czy coś jest zapisywane?',
-				a: 'Nie. Oba horoskopy są obliczane w twojej przeglądarce i nic o żadnej z tych osób nie jest zapisywane na serwerze. Do odczytu wysyłane są tylko obliczone horoskopy i nic nie zostaje zapisane.'
+				a: chartPrivacy
 			}
 		],
 		vedic: [
@@ -912,7 +916,7 @@ const pl: Messages = {
 			},
 			{
 				q: 'Czy coś jest zapisywane?',
-				a: 'Nie. Horoskop jest obliczany w twojej przeglądarce, a dane urodzenia nigdy jej nie opuszczają. Do odczytu wysyłany jest tylko obliczony horoskop i nic nie zostaje zapisane.'
+				a: chartPrivacy
 			},
 			{
 				q: 'Jaka ajanamsa i jakie domy są tu używane?',
@@ -942,7 +946,7 @@ const pl: Messages = {
 			},
 			{
 				q: 'Czy coś jest gdzieś wysyłane?',
-				a: 'Nie, jeśli chodzi o mapę: jest rysowana w twojej przeglądarce na podstawie danych mapy, które przychodzą razem ze stroną, a dane urodzenia i sprawdzane miasta nigdy nie opuszczają przeglądarki. Tylko gdy poprosisz o odczyt miasta, położenia planet z twojego horoskopu i nazwa tego miasta trafiają do modelu Claude firmy Anthropic, który go pisze. Twoje imię i dane urodzenia nie są wysyłane nigdy.'
+				a: 'Aby przygotować odczyt dla miasta, wysyłamy do Claude wybrane miasto, kraj (jeśli jest znany), pobliskie linie i obliczone pozycje z horoskopu, bez twojego imienia i danych urodzenia. Mapa jest rysowana w twojej przeglądarce. Każdy, kto ma link do udostępnionej mapy, zobaczy zawarte w nim dane urodzenia.'
 			}
 		]
 	}

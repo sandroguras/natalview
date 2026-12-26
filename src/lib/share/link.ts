@@ -15,6 +15,8 @@ export interface ShareState {
 	tz: string;
 	placeId: number | null;
 	placeLabel: string;
+	/** The name used for short links when the displayed label is translated. */
+	lookupName?: string;
 	lat: number;
 	lon: number;
 	settings: ChartSettings;
@@ -91,6 +93,7 @@ export function decodeShare(fragment: string): ShareState | null {
 			tz: o.tz,
 			placeId: o.placeId,
 			placeLabel: o.placeLabel,
+			...(typeof o.lookupName === 'string' && o.lookupName.length < 200 ? { lookupName: o.lookupName } : {}),
 			lat: o.lat,
 			lon: o.lon,
 			settings: { zodiac: s.zodiac, houseSystem: s.houseSystem, node: s.node }

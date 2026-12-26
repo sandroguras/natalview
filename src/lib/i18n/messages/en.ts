@@ -7,6 +7,12 @@ const ordinal = (n: number) => {
 	return n + (t >= 11 && t <= 13 ? 'th' : (['th', 'st', 'nd', 'rd'][n % 10] ?? 'th'));
 };
 
+const chartPrivacy =
+	'Charts are calculated in your browser. For an AI reading we send Claude the calculated chart data without names or birth details. We don’t store charts or readings on our servers. Anyone with a chart link can see the birth details it contains. If you ask a question, Claude also receives everything you type.';
+
+const cityDistance = (km: string, side: 'east' | 'west') =>
+	side === 'east' ? `${km} km east of the city` : `${km} km west of the city`;
+
 const en = {
 	head: {
 		social: 'Calculate your free birth chart and read what your Sun, Moon and rising signs mean. No signup needed.',
@@ -186,10 +192,10 @@ const en = {
 		downloadImage: 'Download image',
 		nativeTitle: 'My natal chart',
 		/** The tick that shares and downloads pictures without the link and the birth data. */
-		incognito: 'Incognito',
+		incognito: 'Hide birth details',
 		incognitoHint: 'No link, no birth date, time or place',
 		/** Over "Copy link" while incognito is on. */
-		incognitoOn: 'Incognito is on'
+		incognitoOn: 'Birth details hidden'
 	},
 	deep: {
 		title: 'Deep reading',
@@ -223,7 +229,7 @@ const en = {
 		short: 'In short',
 		writing: 'Writing the answer…',
 		/** When today's free questions are used: the Telegram bot takes over. */
-		limit: 'You’ve used today’s 3 free questions. Each one comes back 24 hours after its answer. Meanwhile you can keep asking in our Telegram bot.',
+		limit: 'You’ve used all 3 free questions. You can ask another free question 24 hours after each answer. Meanwhile you can keep asking our Telegram bot.',
 		limitBot: 'Ask in Telegram'
 	},
 	/** The chart bot on Telegram, offered on the result panel. */
@@ -779,7 +785,7 @@ const en = {
 			/** Over a city's reasons. */
 			why: (city: string) => `Why ${city}`,
 			/** One reason, under "Why Moscow": "Venus overhead, 60 km east". */
-			near: (line: string, km: string, side: 'east' | 'west') => `${line}, ${km} km ${side}`,
+			near: (line: string, km: string, side: 'east' | 'west') => `${line}, ${cityDistance(km, side)}`,
 			/** A line right through the city. */
 			through: (line: string) => `${line}, right through the city`,
 			/** Hard lines near the city too, with what they bring. */
@@ -791,7 +797,7 @@ const en = {
 			near: 'Lines near here',
 			none: 'No lines within 700 km of here.',
 			/** One line near the city: "180 km west". */
-			distance: (km: string, side: 'east' | 'west') => `${km} km ${side}`,
+			distance: cityDistance,
 			strong: 'strong here',
 			felt: 'felt here',
 			/** The chart's angles as they would be in that city (the relocated chart). */
@@ -814,7 +820,7 @@ const en = {
 			get: 'Get my city reading',
 			open: 'Open my city reading',
 			privacy:
-				'Your chart (planet positions, never your name or birth details) and this city’s name are sent to Anthropic’s Claude to write the reading. They aren’t used for training, and we keep neither.'
+				'Your chart (planet positions, never your name or birth details) and the city name, country when available and nearby lines are sent to Anthropic’s Claude to write the reading. This information isn’t used for training, and we don’t store it.'
 		},
 		pair: {
 			show: 'Show places for you two',
@@ -901,7 +907,7 @@ const en = {
 			},
 			{
 				q: 'Is my birth data stored?',
-				a: 'No. Your chart is calculated in your browser, and your birth date, time, place and name never leave it. A reading sends only the computed chart, and nothing is kept.'
+				a: chartPrivacy
 			}
 		],
 		pair: [
@@ -919,7 +925,7 @@ const en = {
 			},
 			{
 				q: 'Is anything stored?',
-				a: 'No. Both charts are calculated in your browser, and nothing about either person is saved on a server. A reading sends only the computed charts, and nothing is kept.'
+				a: chartPrivacy
 			}
 		],
 		vedic: [
@@ -937,7 +943,7 @@ const en = {
 			},
 			{
 				q: 'Is anything stored?',
-				a: 'No. Your chart is calculated in your browser and your birth details never leave it. A reading sends only the computed chart, and nothing is kept.'
+				a: chartPrivacy
 			},
 			{
 				q: 'Which ayanamsa and houses does it use?',
@@ -967,7 +973,7 @@ const en = {
 			},
 			{
 				q: 'Is anything sent anywhere?',
-				a: 'Not for the map: it is drawn in your browser from a map that comes with the site, and your birth details and the cities you check never leave it. Only when you ask for a city reading, your chart’s planet positions and that city’s name go to Anthropic’s Claude to write it, never your name or birth details.'
+				a: 'We draw the map in your browser. If you request a city reading, we send Claude the selected city and its country when available, nearby lines and calculated planetary positions without your name or birth details. Anyone with a shared map link can see the birth details it contains.'
 			}
 		]
 	}

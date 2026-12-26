@@ -27,6 +27,12 @@ export const sameAsEnglish: string[] = [
 	'astro.kindShort.ic'
 ];
 
+const chartPrivacy =
+	'Las cartas se calculan en tu navegador. Para una lectura con IA, enviamos a Claude los datos calculados de la carta, sin nombres ni datos de nacimiento. No guardamos cartas ni lecturas en nuestros servidores. Cualquiera que tenga el enlace de una carta puede ver los datos de nacimiento que contiene. Si haces una pregunta, Claude también recibe todo lo que escribes.';
+
+const cityDistance = (km: string, side: 'east' | 'west') =>
+	side === 'east' ? `${km} km al este de la ciudad` : `${km} km al oeste de la ciudad`;
+
 const es: Messages = {
 	head: {
 		social: 'Calcula tu carta natal gratis y descubre qué significan tu signo solar, tu Luna y tu ascendente.',
@@ -196,10 +202,10 @@ const es: Messages = {
 		downloadImage: 'Descargar imagen',
 		nativeTitle: 'Mi carta natal',
 		/** The tick that shares and downloads pictures without the link and the birth data. */
-		incognito: 'Incógnito',
+		incognito: 'Ocultar datos de nacimiento',
 		incognitoHint: 'Sin enlace, fecha, hora ni lugar de nacimiento',
 		/** Over "Copy link" while incognito is on. */
-		incognitoOn: 'Modo incógnito activado'
+		incognitoOn: 'Datos de nacimiento ocultos'
 	},
 	deep: {
 		title: 'Lectura profunda',
@@ -234,7 +240,7 @@ const es: Messages = {
 		asked: 'Tu pregunta',
 		short: 'En pocas palabras',
 		writing: 'Escribiendo la respuesta…',
-		limit: 'Ya usaste las 3 preguntas gratis de hoy. Cada una vuelve 24 horas después de su respuesta. Mientras tanto, puedes seguir preguntando en nuestro bot de Telegram.',
+		limit: 'Ya usaste las 3 preguntas gratis. Puedes hacer otra pregunta gratis 24 horas después de cada respuesta. Mientras tanto, puedes seguir preguntando a nuestro bot de Telegram.',
 		limitBot: 'Preguntar en Telegram'
 	},
 	bot: {
@@ -739,8 +745,7 @@ const es: Messages = {
 			back: 'Todos los lugares',
 			why: (city: string) => `Por qué ${city}`,
 			/** "Venus en el cenit, a 60 km al este de Moscú". */
-			near: (line: string, km: string, side: 'east' | 'west') =>
-				`${line}, a ${km} km al ${side === 'east' ? 'este' : 'oeste'}`,
+			near: (line: string, km: string, side: 'east' | 'west') => `${line}, a ${cityDistance(km, side)}`,
 			through: (line: string) => `${line}, que pasa por la ciudad`,
 			also: (list: string) => `También cerca: ${list}.`
 		},
@@ -749,7 +754,7 @@ const es: Messages = {
 			placeholder: 'Ciudad, p. ej. Lisboa o Tokio',
 			near: 'Líneas cerca de aquí',
 			none: 'No hay líneas a menos de 700 km de aquí.',
-			distance: (km: string, side: 'east' | 'west') => `${km} km al ${side === 'east' ? 'este' : 'oeste'}`,
+			distance: cityDistance,
 			strong: 'fuerte aquí',
 			felt: 'se nota aquí',
 			angles: (rising: string, mc: string) => `Aquí tu Ascendente estaría en ${rising} y tu Medio Cielo en ${mc}.`
@@ -766,7 +771,7 @@ const es: Messages = {
 			get: 'Obtener mi lectura de la ciudad',
 			open: 'Abrir mi lectura de la ciudad',
 			privacy:
-				'Tu carta (las posiciones de los planetas, nunca tu nombre ni tus datos de nacimiento) y el nombre de esta ciudad se envían a Claude de Anthropic para escribir la lectura. No se usan para entrenar, y no guardamos ninguno de los dos.'
+				'Tu carta (las posiciones de los planetas, nunca tu nombre ni tus datos de nacimiento), el nombre de la ciudad, el país si se conoce y las líneas cercanas se envían a Claude de Anthropic para escribir la lectura. No se usan para entrenar, y no guardamos estos datos.'
 		},
 		pair: {
 			show: 'Ver lugares para los dos',
@@ -853,7 +858,7 @@ const es: Messages = {
 			},
 			{
 				q: '¿Se guardan mis datos de nacimiento?',
-				a: 'No. Tu carta se calcula en tu navegador, y tu fecha, hora y lugar de nacimiento y tu nombre nunca salen de él. Una lectura envía solo la carta calculada, y no se guarda nada.'
+				a: chartPrivacy
 			}
 		],
 		pair: [
@@ -871,7 +876,7 @@ const es: Messages = {
 			},
 			{
 				q: '¿Se guarda algo?',
-				a: 'No. Las dos cartas se calculan en tu navegador, y no se guarda nada de ninguna de las dos personas en ningún servidor. Una lectura envía solo las cartas calculadas, y no se guarda nada.'
+				a: chartPrivacy
 			}
 		],
 		vedic: [
@@ -889,7 +894,7 @@ const es: Messages = {
 			},
 			{
 				q: '¿Se guarda algo?',
-				a: 'No. Tu carta se calcula en tu navegador y tus datos de nacimiento nunca salen de él. Una lectura envía solo la carta calculada, y no se guarda nada.'
+				a: chartPrivacy
 			},
 			{
 				q: '¿Qué ayanamsa y qué casas usa?',
@@ -919,7 +924,7 @@ const es: Messages = {
 			},
 			{
 				q: '¿Se envía algo a algún sitio?',
-				a: 'Para el mapa, no: se dibuja en tu navegador a partir de datos cartográficos que vienen con la web, y tus datos de nacimiento y las ciudades que consultas nunca salen de él. Solo cuando pides la lectura de una ciudad, las posiciones de los planetas de tu carta y el nombre de esa ciudad se envían a Claude de Anthropic para escribirla, nunca tu nombre ni tus datos de nacimiento.'
+				a: 'Para la lectura de una ciudad, enviamos a Claude la ciudad que elegiste, el país si se conoce, las líneas cercanas y las posiciones calculadas de la carta, sin tu nombre ni tus datos de nacimiento. El mapa se dibuja en tu navegador. Cualquiera que tenga el enlace de un mapa compartido puede ver los datos de nacimiento que contiene.'
 			}
 		]
 	}

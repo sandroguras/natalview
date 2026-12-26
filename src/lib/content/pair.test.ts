@@ -9,8 +9,18 @@ beforeAll(async () => {
 	fx = await pairFixture();
 });
 
-const c = (a: CrossAspect['a'], b: CrossAspect['b'], type: CrossAspect['type'], orb: number, approx = false): CrossAspect => ({
-	a, b, type, orb, approx
+const c = (
+	a: CrossAspect['a'],
+	b: CrossAspect['b'],
+	type: CrossAspect['type'],
+	orb: number,
+	approx = false
+): CrossAspect => ({
+	a,
+	b,
+	type,
+	orb,
+	approx
 });
 const L = { a: 'Virgo', b: 'Gemini', pair: 'Virgo and Gemini', whoA: 'Virgo', whoB: 'Gemini' };
 
@@ -18,22 +28,47 @@ describe('pairLabels', () => {
 	it('names people by their Sun signs', () => {
 		const sun = (ch: PairFixture['pairA']) => en.signs[ch.points.find((p) => p.id === 'sun')!.sign];
 		const l = pairLabels(fx.pairA, fx.pairB, en);
-		expect(l).toEqual({ a: sun(fx.pairA), b: sun(fx.pairB), pair: `${sun(fx.pairA)} and ${sun(fx.pairB)}`, whoA: sun(fx.pairA), whoB: sun(fx.pairB) });
+		expect(l).toEqual({
+			a: sun(fx.pairA),
+			b: sun(fx.pairB),
+			pair: `${sun(fx.pairA)} and ${sun(fx.pairB)}`,
+			whoA: sun(fx.pairA),
+			whoB: sun(fx.pairB)
+		});
 		expect([l.a, l.b]).toEqual(['Leo', 'Gemini']);
 	});
 	it('numbers them when the signs are the same', () => {
-		expect(pairLabels(fx.pairB, fx.pairB, en)).toEqual({ a: 'Gemini 1', b: 'Gemini 2', pair: 'Gemini 1 and Gemini 2', whoA: 'Gemini 1', whoB: 'Gemini 2' });
+		expect(pairLabels(fx.pairB, fx.pairB, en)).toEqual({
+			a: 'Gemini 1',
+			b: 'Gemini 2',
+			pair: 'Gemini 1 and Gemini 2',
+			whoA: 'Gemini 1',
+			whoB: 'Gemini 2'
+		});
 	});
 	it('adds the names of people saved in My people after their signs', () => {
 		const l = pairLabels(fx.pairA, fx.pairB, en, { a: 'You', b: 'Tanya' });
 		// In running text the visitor's own chart is null: each language says "your" its own way, never "You's Venus".
-		expect(l).toMatchObject({ a: 'Leo (You)', b: 'Gemini (Tanya)', pair: 'Leo (You) and Gemini (Tanya)', whoA: null, whoB: 'Tanya' });
+		expect(l).toMatchObject({
+			a: 'Leo (You)',
+			b: 'Gemini (Tanya)',
+			pair: 'Leo (You) and Gemini (Tanya)',
+			whoA: null,
+			whoB: 'Tanya'
+		});
 	});
 	it('keeps the sign alone for someone not saved', () => {
-		expect(pairLabels(fx.pairA, fx.pairB, en, { a: 'You', b: null })).toMatchObject({ a: 'Leo (You)', b: 'Gemini', whoB: 'Gemini' });
+		expect(pairLabels(fx.pairA, fx.pairB, en, { a: 'You', b: null })).toMatchObject({
+			a: 'Leo (You)',
+			b: 'Gemini',
+			whoB: 'Gemini'
+		});
 	});
 	it('numbers two saved people with the same name', () => {
-		expect(pairLabels(fx.pairA, fx.pairB, en, { a: 'Anna', b: 'Anna' })).toMatchObject({ a: 'Leo (Anna 1)', b: 'Gemini (Anna 2)' });
+		expect(pairLabels(fx.pairA, fx.pairB, en, { a: 'Anna', b: 'Anna' })).toMatchObject({
+			a: 'Leo (Anna 1)',
+			b: 'Gemini (Anna 2)'
+		});
 	});
 	it('names them alone in the contact phrases', () => {
 		const l = pairLabels(fx.pairA, fx.pairB, en, { a: 'You', b: 'Tanya' });
@@ -51,7 +86,7 @@ describe('pairLabels', () => {
 			it: 'la tua Venere in quadratura con Mercurio di Tanya',
 			pt: 'sua Vênus em quadratura com Mercúrio de Tanya',
 			ja: 'あなたの金星とTanyaの水星のスクエア',
-			zh: '你的金星与Tanya的水星四分相'
+			zh: '你的金星与Tanya的水星形成四分相'
 		};
 		for (const [locale, text] of Object.entries(expected)) {
 			const m = (await import(`$lib/i18n/messages/${locale}.ts`)).default as typeof en;
@@ -83,8 +118,11 @@ describe('pairCounts', () => {
 	});
 	it('counts harmonious, tense and conjunctions', () => {
 		const cross = [
-			c('sun', 'moon', 'trine', 1), c('venus', 'mars', 'sextile', 2), c('sun', 'sun', 'square', 3),
-			c('moon', 'moon', 'opposition', 4), c('mars', 'mars', 'conjunction', 5)
+			c('sun', 'moon', 'trine', 1),
+			c('venus', 'mars', 'sextile', 2),
+			c('sun', 'sun', 'square', 3),
+			c('moon', 'moon', 'opposition', 4),
+			c('mars', 'mars', 'conjunction', 5)
 		];
 		expect(pairCounts(cross, en)).toBe(en.pair.counts(5, 2, 2, 1));
 	});
@@ -93,15 +131,29 @@ describe('pairCounts', () => {
 describe('closestContacts', () => {
 	it('picks the closest three among the topic bodies', () => {
 		const cross = [
-			c('saturn', 'node', 'trine', 0.1), c('sun', 'moon', 'trine', 1), c('venus', 'saturn', 'square', 2),
-			c('pluto', 'asc', 'sextile', 3), c('moon', 'sun', 'square', 4), c('mars', 'mars', 'conjunction', 5)
+			c('saturn', 'node', 'trine', 0.1),
+			c('sun', 'moon', 'trine', 1),
+			c('venus', 'saturn', 'square', 2),
+			c('pluto', 'asc', 'sextile', 3),
+			c('moon', 'sun', 'square', 4),
+			c('mars', 'mars', 'conjunction', 5)
 		];
 		expect(closestContacts(cross, 'love').map((x) => x.orb)).toEqual([1, 2, 3]);
 	});
 	it('fills from the closest overall when fewer than three are key', () => {
-		const cross = [c('saturn', 'node', 'trine', 0.1), c('sun', 'moon', 'trine', 1), c('venus', 'saturn', 'square', 2), c('jupiter', 'node', 'sextile', 3)];
+		const cross = [
+			c('saturn', 'node', 'trine', 0.1),
+			c('sun', 'moon', 'trine', 1),
+			c('venus', 'saturn', 'square', 2),
+			c('jupiter', 'node', 'sextile', 3)
+		];
 		expect(closestContacts(cross, 'love').map((x) => x.orb)).toEqual([0.1, 1, 2]);
-		const two = [c('saturn', 'node', 'trine', 0.1), c('sun', 'moon', 'trine', 1), c('jupiter', 'node', 'sextile', 3), c('venus', 'saturn', 'square', 4)];
+		const two = [
+			c('saturn', 'node', 'trine', 0.1),
+			c('sun', 'moon', 'trine', 1),
+			c('jupiter', 'node', 'sextile', 3),
+			c('venus', 'saturn', 'square', 4)
+		];
 		expect(closestContacts(two, 'love').map((x) => x.orb)).toEqual([0.1, 1, 4].sort((x, y) => x - y));
 	});
 	it('names the bodies and the aspect, with no orb', () => {

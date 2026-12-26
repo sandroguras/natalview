@@ -18,6 +18,12 @@ export const sameAsEnglish: string[] = [
 	'astro.places.km'
 ];
 
+const chartPrivacy =
+	'Haritalar tarayıcında hesaplanır. Yapay zekâ yorumu için Claude’a hesaplanan harita verilerini isim veya doğum bilgisi olmadan göndeririz. Haritaları veya yorumları sunucularımızda saklamayız. Harita bağlantısına sahip olan herkes içindeki doğum bilgilerini görebilir. Soru sorarsan yazdığın metnin tamamı da Claude’a gönderilir.';
+
+const cityDistance = (km: string, side: 'east' | 'west') =>
+	side === 'east' ? `şehrin ${km} km doğusunda` : `şehrin ${km} km batısında`;
+
 const tr: Messages = {
 	head: {
 		social: 'Doğum haritanı ücretsiz hesapla. Güneş, Ay ve yükselen burcunun ne anlama geldiğini öğren.',
@@ -185,10 +191,10 @@ const tr: Messages = {
 		downloadImage: 'Görseli indir',
 		nativeTitle: 'Doğum haritam',
 		/** The tick that shares and downloads pictures without the link and the birth data. */
-		incognito: 'Gizli mod',
+		incognito: 'Doğum bilgilerini gizle',
 		incognitoHint: 'Bağlantı, doğum tarihi, saati ve yeri olmadan',
 		/** Over "Copy link" while incognito is on. */
-		incognitoOn: 'Gizli mod açık'
+		incognitoOn: 'Doğum bilgileri gizlendi'
 	},
 	deep: {
 		title: 'Detaylı yorum',
@@ -219,7 +225,7 @@ const tr: Messages = {
 		asked: 'Sorun',
 		short: 'Kısaca',
 		writing: 'Cevap yazılıyor…',
-		limit: 'Bugünkü 3 ücretsiz soru hakkını kullandın. Her soru hakkı, yanıtı aldıktan 24 saat sonra yenilenir. Bu arada Telegram botumuzda soru sormaya devam edebilirsin.',
+		limit: '3 ücretsiz soru hakkını kullandın. Her yanıtı aldıktan 24 saat sonra bir soru hakkın yenilenir. Bu arada Telegram botumuza soru sormaya devam edebilirsin.',
 		limitBot: 'Telegram’da sor'
 	},
 	bot: {
@@ -701,8 +707,7 @@ const tr: Messages = {
 			back: 'Tüm yerler',
 			why: (city: string) => `Neden ${city}`,
 			/** The city first, with no suffix to add: "Moskova: Tepedeki Venüs, 60 km doğuda". */
-			near: (line: string, km: string, side: 'east' | 'west') =>
-				`${line}, ${km} km ${side === 'east' ? 'doğuda' : 'batıda'}`,
+			near: (line: string, km: string, side: 'east' | 'west') => `${line}, ${cityDistance(km, side)}`,
 			through: (line: string) => `${line}, şehrin tam içinden geçiyor`,
 			also: (list: string) => `Ayrıca yakınında: ${list}.`
 		},
@@ -712,7 +717,7 @@ const tr: Messages = {
 			near: 'Buraya yakın çizgiler',
 			none: 'Buraya 700 km’den yakın çizgi yok.',
 			/** One line near the city: "180 km batıda". */
-			distance: (km: string, side: 'east' | 'west') => `${km} km ${side === 'east' ? 'doğuda' : 'batıda'}`,
+			distance: cityDistance,
 			strong: 'burada güçlü',
 			felt: 'burada hissedilir',
 			angles: (rising: string, mc: string) => `Burada Yükselen’in ${rising}, MC’n de ${mc} olurdu.`
@@ -729,7 +734,7 @@ const tr: Messages = {
 			get: 'Şehir yorumunu al',
 			open: 'Şehir yorumunu aç',
 			privacy:
-				'Yorumu yazabilmesi için haritan (adın ve doğum bilgilerin değil, yalnızca gezegen konumları) ve bu şehrin adı Anthropic’in Claude modeline gönderilir. Eğitim için kullanılmaz; ikisini de saklamayız.'
+				'Yorumu yazabilmesi için haritan (adın ve doğum bilgilerin değil, yalnızca gezegen konumları), şehrin adı, biliniyorsa ülke ve yakındaki çizgiler Anthropic’in Claude modeline gönderilir. Eğitim için kullanılmaz; bu bilgileri saklamayız.'
 		},
 		pair: {
 			show: 'İkiniz için yerleri göster',
@@ -816,7 +821,7 @@ const tr: Messages = {
 			},
 			{
 				q: 'Doğum bilgilerim saklanıyor mu?',
-				a: 'Hayır. Haritan tarayıcında hesaplanır; doğum tarihin, saatin, yerin ve adın tarayıcından hiç çıkmaz. Yorum için yalnızca hesaplanmış harita gönderilir ve hiçbir şey saklanmaz.'
+				a: chartPrivacy
 			}
 		],
 		pair: [
@@ -834,7 +839,7 @@ const tr: Messages = {
 			},
 			{
 				q: 'Bir şey saklanıyor mu?',
-				a: 'Hayır. İki harita da tarayıcında hesaplanır ve iki kişiyle ilgili hiçbir şey bir sunucuya kaydedilmez. Yorum için yalnızca hesaplanmış haritalar gönderilir ve hiçbir şey saklanmaz.'
+				a: chartPrivacy
 			}
 		],
 		vedic: [
@@ -852,7 +857,7 @@ const tr: Messages = {
 			},
 			{
 				q: 'Bir şey saklanıyor mu?',
-				a: 'Hayır. Haritan tarayıcında hesaplanır ve doğum bilgilerin tarayıcından hiç çıkmaz. Yorum için yalnızca hesaplanmış harita gönderilir ve hiçbir şey saklanmaz.'
+				a: chartPrivacy
 			},
 			{
 				q: 'Hangi ayanamşa ve evler kullanılıyor?',
@@ -882,7 +887,7 @@ const tr: Messages = {
 			},
 			{
 				q: 'Bir yere bir şey gönderiliyor mu?',
-				a: 'Harita için hiçbir şey gönderilmez: siteyle birlikte gelen harita verilerinden tarayıcında oluşturulur; doğum bilgilerin ve baktığın şehirler tarayıcından hiç çıkmaz. Yalnızca bir şehir yorumu istediğinde, yorumu yazabilmesi için doğum haritandaki gezegen konumları ve o şehrin adı Anthropic’in Claude modeline gönderilir; adın ve doğum bilgilerin asla gönderilmez.'
+				a: 'Şehir yorumu için Claude’a seçtiğin şehri, biliniyorsa ülkeyi, yakındaki çizgileri ve hesaplanan harita konumlarını, adın veya doğum bilgilerin olmadan göndeririz. Dünya haritası tarayıcında çizilir. Paylaşılan harita bağlantısına sahip olan herkes içindeki doğum bilgilerini görebilir.'
 			}
 		]
 	}

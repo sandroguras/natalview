@@ -9,6 +9,12 @@ export const sameAsEnglish: string[] = [
 	'astro.kindShort.ic'
 ];
 
+const chartPrivacy =
+	'星盘在你的浏览器中计算。生成 AI 解读时，我们会将计算出的星盘数据发送给 Claude，不包含姓名或出生信息。我们不会在服务器上存储星盘或解读。任何拥有星盘链接的人都能看到其中包含的出生信息。如果你提问，问题全文也会发送给 Claude。';
+
+const cityDistance = (km: string, side: 'east' | 'west') =>
+	side === 'east' ? `位于该市以东 ${km} 公里` : `位于该市以西 ${km} 公里`;
+
 const zh: Messages = {
 	head: {
 		social: '输入出生日期、时间和地点，免费生成你的本命星盘。查看太阳、月亮和上升星座，了解行星落在哪些宫位，以及它们之间的相位有什么含义。无需注册，还可以下载星盘，交给常用的 AI 解读。',
@@ -175,10 +181,10 @@ const zh: Messages = {
 		downloadImage: '下载图片',
 		nativeTitle: '我的本命星盘',
 		/** The tick that shares and downloads pictures without the link and the birth data. */
-		incognito: '无痕',
+		incognito: '隐藏出生信息',
 		incognitoHint: '不含链接、出生日期、时间和地点',
 		/** Over "Copy link" while incognito is on. */
-		incognitoOn: '无痕模式已开启'
+		incognitoOn: '出生信息已隐藏'
 	},
 	deep: {
 		title: '深度解读',
@@ -205,7 +211,7 @@ const zh: Messages = {
 		asked: '你的问题',
 		short: '简而言之',
 		writing: '正在撰写回答…',
-		limit: '今天的 3 个免费问题已用完。每个问题会在回答后 24 小时恢复。在此期间，你可以在我们的 Telegram 机器人里继续提问。',
+		limit: '你已用完 3 次免费提问机会。每收到一次回答，24 小时后就会恢复一次免费提问机会。在此期间，你可以继续向我们的 Telegram 机器人提问。',
 		limitBot: '在 Telegram 提问'
 	},
 	bot: {
@@ -395,7 +401,7 @@ const zh: Messages = {
 		angles: { asc: '上升点', mc: '天顶' },
 		/** `aLabel` / `bLabel`: null for the visitor's own chart, which is "you" here, never its sign. */
 		contact: (aLabel: string | null, aBody: string, aspect: string, bLabel: string | null, bBody: string) =>
-			`${aLabel ?? '你'}的${aBody}与${bLabel ?? '你'}的${bBody}${aspect}`,
+			`${aLabel ?? '你'}的${aBody}与${bLabel ?? '你'}的${bBody}形成${aspect}`,
 		noContacts: '这两张星盘之间在容许度内没有相位。',
 		unknownTime: (label: string) => `${label}：出生时间未知，所以月亮位置是近似的，上升点和宫位已省略。`,
 		timeUnknownCell: '时间未知',
@@ -698,8 +704,7 @@ const zh: Messages = {
 			back: '所有地方',
 			why: (city: string) => `为什么是${city}`,
 			/** "金星天顶线，在莫斯科以东 60 公里". */
-			near: (line: string, km: string, side: 'east' | 'west') =>
-				`${line}，${side === 'east' ? '东' : '西'}边 ${km} 公里`,
+			near: (line: string, km: string, side: 'east' | 'west') => `${line}，${cityDistance(km, side)}`,
 			through: (line: string) => `${line}，穿城而过`,
 			also: (list: string) => `附近还有：${list}。`
 		},
@@ -709,7 +714,7 @@ const zh: Messages = {
 			near: '这里附近的线',
 			none: '这里 700 公里以内没有线。',
 			/** One line near the city: "以西 180 公里". */
-			distance: (km: string, side: 'east' | 'west') => `${side === 'east' ? '东' : '西'}边 ${km} 公里`,
+			distance: cityDistance,
 			strong: '在这里较强',
 			felt: '在这里能感受到',
 			angles: (rising: string, mc: string) => `在这里，你的上升星座会是${rising}，天顶会是${mc}。`
@@ -722,7 +727,7 @@ const zh: Messages = {
 			get: '获取我的城市解读',
 			open: '打开我的城市解读',
 			privacy:
-				'你的星盘（行星位置，绝不包括你的名字或出生信息）和这座城市的名称会发送给 Anthropic 的 Claude，用来撰写解读。这些数据不会用于训练，我们也不会保存它们。'
+				'你的星盘（行星位置，绝不包括你的名字或出生信息）和城市名称、所在国家（如有）及附近的行星线会发送给 Anthropic 的 Claude，用来撰写解读。这些数据不会用于训练，我们也不会保存它们。'
 		},
 		pair: {
 			show: '显示适合你们俩的地方',
@@ -805,7 +810,7 @@ const zh: Messages = {
 			},
 			{
 				q: '我的出生信息会被保存吗？',
-				a: '不会。你的星盘在你的浏览器中计算，你的出生日期、时间、地点和名字都不会离开浏览器。获取解读时只发送计算好的星盘，而且不会保留任何内容。'
+				a: chartPrivacy
 			}
 		],
 		pair: [
@@ -820,7 +825,7 @@ const zh: Messages = {
 			{ q: '免费吗？', a: '是的。两张星盘、它们之间的相位表和本页的解读都是免费的，无需注册。' },
 			{
 				q: '会保存任何信息吗？',
-				a: '不会。两张星盘都在你的浏览器中计算，任何一方的信息都不会保存在服务器上。获取解读时只发送计算好的星盘，而且不会保留任何内容。'
+				a: chartPrivacy
 			}
 		],
 		vedic: [
@@ -838,7 +843,7 @@ const zh: Messages = {
 			},
 			{
 				q: '会保存任何信息吗？',
-				a: '不会。你的星盘在你的浏览器中计算，你的出生信息不会离开浏览器。获取解读时只发送计算好的星盘，而且不会保留任何内容。'
+				a: chartPrivacy
 			},
 			{
 				q: '使用哪种岁差和宫位制？',
@@ -868,7 +873,7 @@ const zh: Messages = {
 			},
 			{
 				q: '会把任何信息发送到别处吗？',
-				a: '绘制地图时不会：地图是在你的浏览器里，用网站自带的地图数据绘制的，你的出生信息和你查看的城市都不会离开浏览器。只有当你获取城市解读时，你星盘中的行星位置和那座城市的名称才会发送给 Anthropic 的 Claude，用来撰写解读，绝不包括你的名字或出生信息。'
+				a: '生成城市解读时，我们会将你选择的城市、所在国家（如有）、附近的行星线和星盘中的行星位置发送给 Claude，不包含你的姓名或出生信息。地图在你的浏览器中绘制。任何拥有地图分享链接的人都能看到其中包含的出生信息。'
 			}
 		]
 	}

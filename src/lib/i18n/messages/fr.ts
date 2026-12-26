@@ -7,7 +7,6 @@ export const sameAsEnglish: string[] = [
 	'pair.aspect',
 	'pair.angles.asc',
 	'share.formatTall',
-	'share.incognito',
 	'form.date',
 	'form.tropical',
 	'place.latitude',
@@ -51,6 +50,12 @@ const count = (n: number, one: string, many: string) => `${n} ${n < 2 ? one : ma
 const first = (date: string) => date.replace(/^1(?=\s)/, '1er');
 
 // French typography: no-break space ( ) before a colon and inside « », narrow no-break space ( ) before ? ! ;
+const chartPrivacy =
+	'Les thèmes sont calculés dans votre navigateur. Pour une lecture par IA, nous envoyons à Claude les données calculées du thème, sans noms ni données de naissance. Nous ne conservons ni thèmes ni lectures sur nos serveurs. Toute personne disposant du lien d’un thème peut voir les données de naissance qu’il contient. Si vous posez une question, Claude reçoit aussi tout ce que vous saisissez.';
+
+const cityDistance = (km: string, side: 'east' | 'west') =>
+	side === 'east' ? `${km} km à l’est de la ville` : `${km} km à l’ouest de la ville`;
+
 const fr: Messages = {
 	head: {
 		social: 'Calculez votre thème astral gratuit et découvrez ce que révèlent votre Soleil, votre Lune et votre ascendant.',
@@ -222,10 +227,10 @@ const fr: Messages = {
 		downloadImage: 'Télécharger l’image',
 		nativeTitle: 'Mon thème astral',
 		/** The tick that shares and downloads pictures without the link and the birth data. */
-		incognito: 'Incognito',
+		incognito: 'Masquer les données de naissance',
 		incognitoHint: 'Sans lien ni date, heure ou lieu de naissance',
 		/** Over "Copy link" while incognito is on. */
-		incognitoOn: 'Mode incognito activé'
+		incognitoOn: 'Données de naissance masquées'
 	},
 	deep: {
 		title: 'Lecture approfondie',
@@ -261,7 +266,7 @@ const fr: Messages = {
 		asked: 'Votre question',
 		short: 'En bref',
 		writing: 'Rédaction de la réponse…',
-		limit: 'Vous avez utilisé vos 3 questions gratuites du jour. Chacune revient 24 heures après sa réponse. En attendant, vous pouvez continuer dans notre bot Telegram.',
+		limit: 'Vous avez utilisé vos 3 questions gratuites. Vous pouvez poser une nouvelle question gratuite 24 heures après chaque réponse. En attendant, vous pouvez continuer à interroger notre bot Telegram.',
 		limitBot: 'Demander sur Telegram'
 	},
 	bot: {
@@ -770,8 +775,7 @@ const fr: Messages = {
 			km: (km: string) => `${km} km`,
 			back: 'Tous les lieux',
 			why: (city: string) => `Pourquoi ${city}`,
-			near: (line: string, km: string, side: 'east' | 'west') =>
-				`${line}, à ${km} km à l’${side === 'east' ? 'est' : 'ouest'}`,
+			near: (line: string, km: string, side: 'east' | 'west') => `${line}, à ${cityDistance(km, side)}`,
 			through: (line: string) => `${line}, en plein sur la ville`,
 			also: (list: string) => `Également à proximité : ${list}.`
 		},
@@ -780,7 +784,7 @@ const fr: Messages = {
 			placeholder: 'Ville, par ex. Lisbonne ou Tokyo',
 			near: 'Lignes à proximité',
 			none: 'Aucune ligne à moins de 700 km d’ici.',
-			distance: (km: string, side: 'east' | 'west') => `${km} km à l’${side === 'east' ? 'est' : 'ouest'}`,
+			distance: cityDistance,
 			strong: 'forte ici',
 			felt: 'ressentie ici',
 			angles: (rising: string, mc: string) =>
@@ -798,7 +802,7 @@ const fr: Messages = {
 			get: 'Obtenir ma lecture de la ville',
 			open: 'Ouvrir ma lecture de la ville',
 			privacy:
-				'Votre thème (les positions des planètes, jamais votre nom ni vos données de naissance) et le nom de cette ville sont envoyés à Claude d’Anthropic pour écrire la lecture. Ils ne servent pas à l’entraînement, et nous ne gardons ni l’un ni l’autre.'
+				'Votre thème (les positions des planètes, jamais votre nom ni vos données de naissance), le nom de la ville, son pays si disponible et les lignes proches sont envoyés à Claude d’Anthropic pour écrire la lecture. Ils ne servent pas à l’entraînement, et nous ne gardons aucune de ces données.'
 		},
 		pair: {
 			show: 'Voir les lieux pour vous deux',
@@ -885,7 +889,7 @@ const fr: Messages = {
 			},
 			{
 				q: 'Mes données de naissance sont-elles stockées ?',
-				a: 'Non. Votre thème est calculé dans votre navigateur, et vos date, heure et lieu de naissance ainsi que votre nom n’en sortent jamais. Une lecture n’envoie que le thème calculé, et rien n’est conservé.'
+				a: chartPrivacy
 			}
 		],
 		pair: [
@@ -903,7 +907,7 @@ const fr: Messages = {
 			},
 			{
 				q: 'Quelque chose est-il stocké ?',
-				a: 'Non. Les deux thèmes sont calculés dans votre navigateur, et rien sur l’une ou l’autre personne n’est enregistré sur un serveur. Une lecture n’envoie que les thèmes calculés, et rien n’est conservé.'
+				a: chartPrivacy
 			}
 		],
 		vedic: [
@@ -921,7 +925,7 @@ const fr: Messages = {
 			},
 			{
 				q: 'Quelque chose est-il stocké ?',
-				a: 'Non. Votre thème est calculé dans votre navigateur et vos données de naissance n’en sortent jamais. Une lecture n’envoie que le thème calculé, et rien n’est conservé.'
+				a: chartPrivacy
 			},
 			{
 				q: 'Quel ayanamsa et quelles maisons sont utilisés ?',
@@ -951,7 +955,7 @@ const fr: Messages = {
 			},
 			{
 				q: 'Quelque chose est-il envoyé quelque part ?',
-				a: 'Pour la carte, non : elle est dessinée dans votre navigateur à partir d’un fond de carte fourni avec le site, et vos données de naissance comme les villes que vous consultez n’en sortent jamais. Ce n’est que lorsque vous demandez la lecture d’une ville que les positions des planètes de votre thème et le nom de cette ville sont envoyés à Claude d’Anthropic pour l’écrire, jamais votre nom ni vos données de naissance.'
+				a: 'Pour la lecture d’une ville, nous envoyons à Claude la ville choisie, son pays si disponible, les lignes proches et les positions calculées du thème, sans votre nom ni vos données de naissance. La carte est dessinée dans votre navigateur. Toute personne disposant du lien d’une carte partagée peut voir les données de naissance qu’il contient.'
 			}
 		]
 	}

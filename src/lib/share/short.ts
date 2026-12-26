@@ -134,7 +134,7 @@ export function shareLink(share: ShareState): ShortLink {
 		offsetMinutes: share.offsetSet ? share.offsetMinutes : undefined,
 		place:
 			share.placeId !== null
-				? { kind: 'id', id: share.placeId, slug: placeSlug(share.placeLabel) }
+				? { kind: 'id', id: share.placeId, slug: placeSlug(share.lookupName ?? share.placeLabel) }
 				: { kind: 'coords', lat: share.lat, lon: share.lon, tz: share.tz }
 	};
 }

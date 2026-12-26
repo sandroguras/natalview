@@ -3,6 +3,8 @@ import type { ChartSettings } from '$lib/astro/types';
 export interface Place {
 	id: number | null;
 	label: string;
+	/** GeoNames spelling for the share link's shard, independent of display language. */
+	lookupName?: string;
 	lat: number;
 	lon: number;
 	tz: string;
