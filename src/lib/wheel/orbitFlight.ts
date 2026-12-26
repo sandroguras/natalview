@@ -12,7 +12,7 @@ export function coastSeconds(t: number) {
 
 // A compressed rewind, synchronized with the two clockwork dials.
 export function earthSpin(idleSeconds: number, t: number) {
-	return -1.75 + 0.12 * idleSeconds - 4 * Math.PI * phase(t, 0, 2920);
+	return -1.75 + 0.12 * idleSeconds - 2 * Math.PI * phase(t, 0, 2920);
 }
 
 type Position = { x: number; y: number; z: number };

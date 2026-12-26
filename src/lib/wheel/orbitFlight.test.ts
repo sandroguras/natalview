@@ -5,10 +5,10 @@ import { glyphRadius } from './build';
 import { pointWindow } from './timeline';
 
 describe('orbital handoff', () => {
-	it('rewinds exactly twice from the current idle orientation and stops when the dials settle', () => {
+	it('rewinds exactly once from the current idle orientation and stops when the dials settle', () => {
 		const idle = 17;
 		expect(earthSpin(idle, 0)).toBeCloseTo(-1.75 + 0.12 * idle);
-		expect(earthSpin(idle, 0) - earthSpin(idle, 2920)).toBeCloseTo(4 * Math.PI, 10);
+		expect(earthSpin(idle, 0) - earthSpin(idle, 2920)).toBeCloseTo(2 * Math.PI, 10);
 		for (let t = 50; t <= 2900; t += 50) expect(earthSpin(idle, t)).toBeLessThan(earthSpin(idle, t - 50));
 		expect(earthSpin(idle, 2920)).toEqual(earthSpin(idle, Infinity));
 	});
