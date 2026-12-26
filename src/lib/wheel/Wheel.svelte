@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { i18n } from '$lib/i18n/locale.svelte';
 	import { bearing, cuspWindow, glyphRadius, phase, pointFrame, turn } from './build';
+	import Armillary from './Armillary.svelte';
 	import WheelCenter, { type Design } from './WheelCenter.svelte';
 	import { onMount } from 'svelte';
 	import { glyphSpots, wheelLines } from './aspectLines';
@@ -26,9 +27,11 @@
 		onskip,
 		sky = null,
 		frame = skyFrame(0),
+		instrument = false,
 		design = 'rosette'
 	}: {
 		frame?: ReturnType<typeof skyFrame>;
+		instrument?: boolean;
 		design?: Design;
 		chart: Chart | null;
 		t: number;
@@ -300,8 +303,13 @@
 	<!-- An opaque disc with a soft rim: planets in the background pass behind the chart, not over it. -->
 	<circle cx="500" cy="500" r="550" fill="url(#{backdropId})" />
 	<circle cx="500" cy="500" r="470" fill="url(#{glowId})" />
-	{#if !chart || T < 5200}
-		<WheelCenter {design} angle={ringI} t={T} {houses} {destinations} />
+	{#if instrument && T < 1400}
+		<g opacity={1 - phase(T, 0, 1400)}><Armillary /></g>
+	{/if}
+	{#if (!chart || T < 5200) && (!instrument || chart)}
+		<g opacity={instrument ? phase(T, 0, 1400) : 1}>
+			<WheelCenter {design} angle={ringI} t={T} {houses} {destinations} />
+		</g>
 	{/if}
 	<g transform={rot(ringO)} fill="none" stroke="var(--metal)">
 		<circle cx="500" cy="500" r="493" stroke-width="1" />
@@ -339,7 +347,7 @@
 		{/each}
 	</g>
 
-	<g fill="none" stroke="var(--metal)">
+	<g fill="none" stroke="var(--metal)" opacity={instrument ? phase(T, 0, 1400) : 1}>
 		<circle cx="500" cy="500" r="246" stroke-width="1.2" />
 		<circle cx="500" cy="500" r="206" stroke-width="1" />
 	</g>

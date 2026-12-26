@@ -989,8 +989,22 @@
 				<!-- Switching between the two people cross-fades the wheels instead of swapping them in one frame.
 			     A single chart keeps one layer (key 'a'), so casting is unchanged. -->
 				{#key paired ? show : 'a'}
-					<div class="wheel-layer" in:fade={swap} out:fade={swap}>
-						<Wheel {design} chart={shown} t={wheelT} onskip={finish} sky={wheelSky} {frame} />
+					<div
+						class="wheel-layer"
+						class:instrument={!shown && !design}
+						class:casting={!!shown && wheelT !== Infinity && !design}
+						in:fade={swap}
+						out:fade={swap}
+					>
+						<Wheel
+							instrument={!design}
+							{design}
+							chart={shown}
+							t={wheelT}
+							onskip={finish}
+							sky={wheelSky}
+							{frame}
+						/>
 					</div>
 				{/key}
 				<WheelSparks quiet={!!chart && t !== Infinity} view={frame.view} />
@@ -1259,6 +1273,28 @@
 	.wheel-layer {
 		grid-area: 1 / 1;
 		min-width: 0;
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		.instrument {
+			transform: perspective(70rem) rotateX(13deg) rotateY(-9deg) scale(0.97);
+			transition: transform 0.7s ease;
+		}
+		@media (hover: hover) {
+			.instrument:hover {
+				transform: perspective(70rem) rotateX(4deg) rotateY(7deg) scale(0.98);
+			}
+		}
+		.casting {
+			transition: transform 1.4s ease-in-out;
+		}
+	}
+	.instrument :global(svg:first-child) {
+		border-radius: 50%;
+		box-shadow:
+			0 2px 0 #f6d294,
+			0 5px 0 #87512b,
+			0 8px 0 #452b1e,
+			0 20px 32px #07091555;
 	}
 	.err {
 		color: var(--hard);
