@@ -1,8 +1,7 @@
 <script lang="ts">
 	import { blend, phase } from './build';
-	import { drive, driveDegrees } from './orbitFlight';
 	let { t }: { t: number } = $props();
-	const turn = $derived(driveDegrees * drive(t) + 75 * phase(t, 520, 2400));
+	const turn = $derived(40 * phase(t, 80, 2400));
 	const open = $derived(phase(t, 500, 2350));
 	const engage = $derived(phase(t, 0, 350));
 	const release = $derived(phase(t, 2000, 950));
@@ -15,7 +14,7 @@
 	{#each [inner, outer] as r, i (i)}
 		{@const count = i ? 60 : 48}
 		{@const pitch = (2 * Math.PI * r) / count}
-		<g transform="rotate({i ? -turn * 0.8 : turn})">
+		<g transform="rotate({i ? -turn : turn})">
 			<circle {r} stroke-width={blend(3, 1, release)} />
 			<g opacity={1 - release}>
 				<circle r={r - 6} stroke-width="1.3" />
