@@ -398,7 +398,7 @@ const en = {
 	pair: {
 		/** Title and description of the page opened on Compatibility (/compatibility/), for search and link previews. */
 		head: {
-			social: 'Compare two birth charts and get a free reading for love, friendship or work.',
+			social: 'Compare two birth charts and get a free synastry reading for a romantic relationship, friendship or work partnership.',
 			title: 'Synastry calculator: free compatibility chart | NatalView',
 			description:
 				'Free synastry chart calculator, no signup. See two birth charts side by side, the aspects between you and a compatibility reading right on the page.'

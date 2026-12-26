@@ -476,7 +476,7 @@ const tr: Messages = {
 	/** The Vedic (Jyotish) chart page at /vedic. */
 	vedic: {
 		head: {
-			social: 'Vedik doğum haritanı hesapla, nakşatranı ve şu anki daşa dönemini öğren.',
+			social: 'Vedik doğum haritanı ücretsiz hesapla. Ay’ın doğduğun anda hangi nakşatrada olduğunu ve şu anki daşa dönemini öğren.',
 			title: 'Vedik doğum haritası hesaplama (Jyotish) | NatalView',
 			description:
 				'Ücretsiz Vedik doğum haritası hesaplama (Jyotish), üyelik gerekmez: kare harita, nakşatralar, şu anki dönemin (daşa) ve sade bir dille yazılmış yorum.'

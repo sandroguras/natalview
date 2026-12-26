@@ -43,7 +43,7 @@ const CONJUNCTIONS: Record<string, string> = { one: 'conjuncție', few: 'conjunc
 const ro: Messages = {
 	head: {
 		social: 'Calculează gratuit harta natală și află ce înseamnă pozițiile Soarelui, Lunii și ascendentului tău.',
-		title: 'Hartă natală gratuită: calculator cu interpretare | NatalView',
+		title: 'Hartă natală gratuită cu interpretare online | NatalView',
 		description:
 			'Calculator gratuit de hartă natală (astrogramă), fără cont: introdu data, ora și locul nașterii și vezi harta ta exactă cu interpretare în cuvinte simple.'
 	},
@@ -521,7 +521,7 @@ const ro: Messages = {
 	vedic: {
 		head: {
 			social: 'Descoperă harta ta natală vedică, nakshatra Lunii și perioada dasha prin care treci acum.',
-			title: 'Hartă natală vedică (Jyotish): calculator gratuit | NatalView',
+			title: 'Hartă vedică gratuită cu interpretare (Jyotish) | NatalView',
 			description:
 				'Calculator gratuit de hartă natală vedică (Jyotish), fără cont: harta pătrată, nakshatrele, perioada ta actuală (dasha) și o interpretare în cuvinte simple.'
 		},
