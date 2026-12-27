@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { readingAccess } from '$lib/reading/access.svelte';
 	import { i18n } from '$lib/i18n/locale.svelte';
 	import type { Chart } from '$lib/astro/types';
 	import type { CrossAspect } from '$lib/astro/synastry';
@@ -143,7 +144,9 @@
 	const buildShareUrl = () => chartUrl(location.origin, pairFragment(shareA, shareB));
 </script>
 
-<ReadingButton mode="pair" topics={PAIR_TOPICS} bind:topic topicName={(t) => msg.pairTopics[t]} {place} />
+{#if readingAccess.available}
+	<ReadingButton mode="pair" topics={PAIR_TOPICS} bind:topic topicName={(t) => msg.pairTopics[t]} {place} />
+{/if}
 <ActionMenus
 	ids="pair"
 	{place}

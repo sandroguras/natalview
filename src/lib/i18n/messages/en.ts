@@ -8,7 +8,7 @@ const ordinal = (n: number) => {
 };
 
 const chartPrivacy =
-	'Charts are calculated in your browser. For an AI reading we send Claude the calculated chart data without names or birth details. If you ask a question, Claude also receives the full text of that question. We don’t store charts or readings on our servers. Anyone with a chart link can see the birth details it contains.';
+	'Charts are calculated in your browser. For an AI reading we send DeepSeek the calculated chart data without names or birth details. If you ask a question, DeepSeek also receives the full text of that question. We don’t store charts or readings on our servers. Anyone with a chart link can see the birth details it contains.';
 
 const cityDistance = (km: string, side: 'east' | 'west') =>
 	side === 'east' ? `${km} km east of the city` : `${km} km west of the city`;
@@ -222,7 +222,7 @@ const en = {
 		examplesOther: ['What kind of work suits them?', 'What do they need in love?', 'How do they recharge best?'],
 		ask: 'Ask',
 		privacy:
-			'Your question and the chart (planet positions, never a name) are sent to Anthropic’s Claude to write the answer. They aren’t used for training, and we keep neither. Leave out anything you wouldn’t want to send.',
+			'Your question and the chart (planet positions, never a name) are sent to DeepSeek to write the answer. DeepSeek may process this data in China. NatalView does not store it. Leave out anything you wouldn’t want to send.',
 		notice: 'We don’t keep answers. Copy one before you leave if you want it.',
 		/** Over the question above its answer, and the heading of the answer's last line. */
 		asked: 'You asked',
@@ -245,7 +245,7 @@ const en = {
 		reading: 'Reading',
 		year: 'Year',
 		free: 'Get my free reading',
-		privacy: 'How Claude uses your chart',
+		privacy: 'How DeepSeek uses your chart',
 		compatibility: 'Check compatibility',
 		add: 'Add a second person',
 		telegram: 'Open in Telegram',
@@ -258,7 +258,7 @@ const en = {
 		openPair: 'Open compatibility reading',
 		sub: (topic: string) => `written here, just for you: ${topic}`,
 		privacy:
-			'Your chart (planet positions, never your name) is sent to Anthropic’s Claude to write the reading. It isn’t used for training, and we don’t keep your chart or your reading.',
+			'Your chart (planet positions, never your name) is sent to DeepSeek to write the reading. DeepSeek may process this data in China. NatalView does not store it.',
 		title: (topic: string) => `Your reading · ${topic}`,
 		titlePair: (topic: string) => `Your compatibility · ${topic}`,
 		close: 'Close',
@@ -276,7 +276,7 @@ const en = {
 		watchOut: 'Watch out for',
 		summary: 'In one paragraph',
 		disclaimer: 'A chart is a symbolic language for reflection, not fate.',
-		keep: 'This reading isn’t saved anywhere. Keep it:',
+		keep: 'Save a copy before leaving this page.',
 		copy: 'Copy text',
 		copied: 'Copied',
 		save: 'Save as .txt',
@@ -820,7 +820,7 @@ const en = {
 			get: 'Get my city reading',
 			open: 'Open my city reading',
 			privacy:
-				'Your chart (planet positions, never your name or birth details) and the city name, country when available and nearby lines are sent to Anthropic’s Claude to write the reading. This information isn’t used for training, and we don’t store it.'
+				'Your chart (planet positions, never your name or birth details) and the city name, country when available and nearby lines are sent to DeepSeek to write the reading. DeepSeek may process this data in China. NatalView does not store it.'
 		},
 		pair: {
 			show: 'Show places for you two',
@@ -973,7 +973,7 @@ const en = {
 			},
 			{
 				q: 'Is anything sent anywhere?',
-				a: 'We draw the map in your browser. If you request a city reading, we send Claude the selected city and its country when available, nearby lines and calculated planetary positions without your name or birth details. Anyone with a shared map link can see the birth details it contains.'
+				a: 'We draw the map in your browser. If you request a city reading, we send DeepSeek the selected city and its country when available, nearby lines and calculated planetary positions without your name or birth details. Anyone with a shared map link can see the birth details it contains.'
 			}
 		]
 	}

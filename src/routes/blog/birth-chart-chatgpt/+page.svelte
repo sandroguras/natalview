@@ -164,8 +164,8 @@
 	<section>
 		<h2>Try it</h2>
 		<p>
-			Make your chart, save the text and start a chat. If you’d rather skip the chat, {SITE_NAME} can show you a free
-			reading right on the page, also written by Claude.
+			Make your chart, save the text and start a chat. In supported locations, {SITE_NAME} also offers a free reading
+			written by DeepSeek.
 		</p>
 		<a class="start" href={pagePath(visitor.locale, 'home')}>Make my birth chart</a>
 		<p class="note">Astrology here is for reflection and fun, not for medical, legal or money decisions.</p>

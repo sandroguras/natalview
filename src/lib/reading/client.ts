@@ -25,7 +25,7 @@ export async function fetchReading(
 		return signal.aborted ? 'aborted' : 'error';
 	}
 	if (res.status === 429) return 'busy';
-	if (res.status === 503) return 'unavailable';
+	if (res.status === 403 || res.status === 503) return 'unavailable';
 	if (!res.ok || !res.body) return 'error';
 
 	const reader = res.body.pipeThrough(new TextDecoderStream()).getReader();

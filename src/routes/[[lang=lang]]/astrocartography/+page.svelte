@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { readingAccess } from '$lib/reading/access.svelte';
 	import { onMount, tick, untrack } from 'svelte';
 	import { track } from '$lib/analytics';
 	import { BODY_GLYPHS } from '$lib/astro/glyphs';
@@ -833,8 +834,8 @@
 				<p class="soft">{am.city.angles(msg.signs[p.angles[person].rising], msg.signs[p.angles[person].mc])}</p>
 			{/each}
 		{/if}
-		{#if citySource}
-			<!-- What the city may bring, written by Claude from its lines and the reader's chart. -->
+		{#if readingAccess.available && citySource}
+			<!-- What the city may bring, written by DeepSeek from its lines and the reader's chart. -->
 			<button type="button" class="read" onclick={readCity}>
 				{reading.has(theme) ? am.reading.open : am.reading.get}<span>{msg.reading.sub(am.themes[theme])}</span>
 			</button>

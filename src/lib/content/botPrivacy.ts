@@ -70,7 +70,7 @@ export const BOT_PRIVACY: Record<BotPrivacyLocale, BotPrivacy> = {
 				body: [
 					'To make a chart, the bot sends the details to the servers of natalview.com. They compute the chart and keep nothing.',
 					'The “Full chart” button opens natalview.com, which works as the site itself describes.',
-					'If you ask for the AI reading there, your chart is sent to Anthropic’s API to write it. It is not stored.'
+					'If you ask for the AI reading there, your chart is sent to DeepSeek to write it. DeepSeek may process this data in China. NatalView does not store it.'
 				]
 			},
 			{
@@ -146,7 +146,7 @@ export const BOT_PRIVACY: Record<BotPrivacyLocale, BotPrivacy> = {
 				body: [
 					'Чтобы построить карту, бот отправляет данные на серверы natalview.com. Они рассчитывают карту и ничего не хранят.',
 					'Кнопка «Полная карта» открывает natalview.com, а там всё работает так, как описано на самом сайте.',
-					'Если ты попросишь там разбор от ИИ, для него карта отправится в API Anthropic. Она не сохраняется.'
+					'Если ты попросишь там разбор от ИИ, для него карта отправится в DeepSeek. DeepSeek может обрабатывать эти данные в Китае. NatalView их не хранит.'
 				]
 			},
 			{
@@ -222,7 +222,7 @@ export const BOT_PRIVACY: Record<BotPrivacyLocale, BotPrivacy> = {
 				body: [
 					'Щоб побудувати карту, бот надсилає дані на сервери natalview.com. Вони розраховують карту й нічого не зберігають.',
 					'Кнопка «Повна карта» відкриває natalview.com, а там усе працює так, як описано на самому сайті.',
-					'Якщо ти попросиш там розбір від ШІ, для нього карту надішлють до API Anthropic. Вона не зберігається.'
+					'Якщо ти попросиш там розбір від ШІ, для нього карту надішлють до DeepSeek. DeepSeek може обробляти ці дані в Китаї. NatalView їх не зберігає.'
 				]
 			},
 			{

@@ -1,11 +1,13 @@
 import type { Reading, ReadingSection } from '$lib/reading/types';
-import { isSection } from './schema';
+import { isSection, READING_SCHEMA } from './schema';
 
 /**
  * Picks finished sections out of the model's JSON while it is still arriving, so the page can show each one as soon
  * as it is complete. It only counts brackets outside strings: the text inside a section can hold anything.
  */
 export class SectionScanner {
+	constructor(private readonly schema = READING_SCHEMA) {}
+
 	private text = '';
 	private depth = 0;
 	private inString = false;
@@ -43,7 +45,7 @@ export class SectionScanner {
 				this.depth--;
 				if (ch === '}' && this.depth === this.arrayDepth && this.start >= 0) {
 					const s = this.parse(this.text.slice(this.start, i + 1));
-					if (isSection(s)) found.push(s);
+					if (isSection(s, this.schema)) found.push(s);
 					this.start = -1;
 				}
 				if (ch === ']' && this.depth < this.arrayDepth) this.arrayDepth = -1;
@@ -55,7 +57,14 @@ export class SectionScanner {
 	/** The whole reading once the stream has ended, or null when it is cut off or malformed. */
 	finish(): Reading | null {
 		const r = this.parse(this.text) as Partial<Reading> | null;
-		if (!r || typeof r.summary !== 'string' || !Array.isArray(r.sections) || !r.sections.every(isSection)) return null;
+		if (
+			!r ||
+			typeof r.summary !== 'string' ||
+			!Array.isArray(r.sections) ||
+			!r.sections.length ||
+			!r.sections.every((s) => isSection(s, this.schema))
+		)
+			return null;
 		return { sections: r.sections, summary: r.summary };
 	}
 

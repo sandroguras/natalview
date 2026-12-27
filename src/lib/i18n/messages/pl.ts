@@ -55,7 +55,7 @@ const IN_SIGN: Record<string, string> = {
 const inSign = (sign: string) => IN_SIGN[sign] ?? `w znaku ${sign}`;
 
 const chartPrivacy =
-	'Horoskopy są obliczane w twojej przeglądarce. Aby przygotować odczyt AI, wysyłamy do Claude obliczone dane horoskopu bez imion i danych urodzenia. Treść pytania Claude otrzymuje w całości i tylko wtedy, gdy je zadasz. Nie przechowujemy horoskopów ani odczytów na naszych serwerach. Każdy, kto ma link do horoskopu, zobaczy zawarte w nim dane urodzenia.';
+	'Horoskopy są obliczane w twojej przeglądarce. Aby przygotować odczyt AI, wysyłamy do DeepSeek obliczone dane horoskopu bez imion i danych urodzenia. Treść pytania DeepSeek otrzymuje w całości i tylko wtedy, gdy je zadasz. Nie przechowujemy horoskopów ani odczytów na naszych serwerach. Każdy, kto ma link do horoskopu, zobaczy zawarte w nim dane urodzenia.';
 
 const cityDistance = (km: string, side: 'east' | 'west') =>
 	side === 'east' ? `${km} km na wschód od miasta` : `${km} km na zachód od miasta`;
@@ -257,7 +257,7 @@ const pl: Messages = {
 		],
 		ask: 'Zapytaj',
 		privacy:
-			'Twoje pytanie i horoskop (położenia planet, nigdy imię) trafiają do modelu Claude firmy Anthropic, który pisze odpowiedź. Nie są używane do trenowania, a my ich nie przechowujemy. Nie wpisuj niczego, czego nie chcesz wysyłać.',
+			'Twoje pytanie i horoskop (położenia planet, nigdy imię) trafiają do modelu DeepSeek, który pisze odpowiedź. DeepSeek może przetwarzać te dane w Chinach. NatalView ich nie przechowuje. Nie wpisuj niczego, czego nie chcesz wysyłać.',
 		notice: 'Nie przechowujemy odpowiedzi. Skopiuj odpowiedź, jeśli chcesz ją zachować.',
 		asked: 'Pytanie',
 		short: 'W skrócie',
@@ -276,7 +276,7 @@ const pl: Messages = {
 		reading: 'Odczyt',
 		year: 'Rok',
 		free: 'Odbierz bezpłatny odczyt',
-		privacy: 'Jak Claude korzysta z twojego horoskopu',
+		privacy: 'Jak DeepSeek korzysta z twojego horoskopu',
 		compatibility: 'Sprawdź zgodność',
 		add: 'Dodaj drugą osobę',
 		telegram: 'Otwórz w Telegramie',
@@ -289,7 +289,7 @@ const pl: Messages = {
 		openPair: 'Otwórz odczyt zgodności',
 		sub: (topic: string) => `pisany tutaj, tylko dla ciebie: ${topic}`,
 		privacy:
-			'Twój horoskop (położenia planet, nigdy twoje imię) trafia do modelu Claude firmy Anthropic, który pisze odczyt. Nie jest używany do trenowania, a my nie przechowujemy ani horoskopu, ani odczytu.',
+			'Twój horoskop (położenia planet, nigdy twoje imię) trafia do modelu DeepSeek, który pisze odczyt. DeepSeek może przetwarzać te dane w Chinach. NatalView ich nie przechowuje.',
 		title: (topic: string) => `Twój odczyt · ${topic}`,
 		titlePair: (topic: string) => `Wasza zgodność · ${topic}`,
 		close: 'Zamknij',
@@ -307,7 +307,7 @@ const pl: Messages = {
 		watchOut: 'Na co uważać',
 		summary: 'W jednym akapicie',
 		disclaimer: 'Horoskop to symboliczny język do refleksji, a nie wyrok losu.',
-		keep: 'Ten odczyt nie jest nigdzie zapisywany. Zachowaj go:',
+		keep: 'Zapisz kopię przed opuszczeniem strony.',
 		copy: 'Kopiuj tekst',
 		copied: 'Skopiowano',
 		save: 'Zapisz jako .txt',
@@ -793,7 +793,7 @@ const pl: Messages = {
 			get: 'Otrzymaj swój odczyt miasta',
 			open: 'Otwórz swój odczyt miasta',
 			privacy:
-				'Twój horoskop (położenia planet, nigdy twoje imię ani dane urodzenia), nazwa miasta, kraj (jeśli jest znany) i pobliskie linie trafiają do modelu Claude firmy Anthropic, który pisze odczyt. Nie są używane do trenowania, a my ich nie przechowujemy.'
+				'Twój horoskop (położenia planet, nigdy twoje imię ani dane urodzenia), nazwa miasta, kraj (jeśli jest znany) i pobliskie linie trafiają do modelu DeepSeek, który pisze odczyt. DeepSeek może przetwarzać te dane w Chinach. NatalView ich nie przechowuje.'
 		},
 		pair: {
 			show: 'Pokaż miejsca dla was dwojga',
@@ -946,7 +946,7 @@ const pl: Messages = {
 			},
 			{
 				q: 'Czy coś jest gdzieś wysyłane?',
-				a: 'Aby przygotować odczyt dla miasta, wysyłamy do Claude wybrane miasto, kraj (jeśli jest znany), pobliskie linie i obliczone pozycje z horoskopu, bez twojego imienia i danych urodzenia. Mapa jest rysowana w twojej przeglądarce. Każdy, kto ma link do udostępnionej mapy, zobaczy zawarte w nim dane urodzenia.'
+				a: 'Aby przygotować odczyt dla miasta, wysyłamy do DeepSeek wybrane miasto, kraj (jeśli jest znany), pobliskie linie i obliczone pozycje z horoskopu, bez twojego imienia i danych urodzenia. Mapa jest rysowana w twojej przeglądarce. Każdy, kto ma link do udostępnionej mapy, zobaczy zawarte w nim dane urodzenia.'
 			}
 		]
 	}

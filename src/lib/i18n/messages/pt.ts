@@ -29,7 +29,7 @@ const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : 
 /** "Your" before a body's name, by its gender: sua Lua, seu Sol. */
 
 const chartPrivacy =
-	'Os mapas são calculados no seu navegador. Para uma leitura com IA, enviamos ao Claude os dados calculados do mapa, sem nomes nem dados de nascimento. Se você fizer uma pergunta, o Claude também recebe o texto completo da pergunta. Não armazenamos mapas nem leituras em nossos servidores. Qualquer pessoa com o link de um mapa pode ver os dados de nascimento que ele contém.';
+	'Os mapas são calculados no seu navegador. Para uma leitura com IA, enviamos ao DeepSeek os dados calculados do mapa, sem nomes nem dados de nascimento. Se você fizer uma pergunta, o DeepSeek também recebe o texto completo da pergunta. Não armazenamos mapas nem leituras em nossos servidores. Qualquer pessoa com o link de um mapa pode ver os dados de nascimento que ele contém.';
 
 const cityDistance = (km: string, side: 'east' | 'west') =>
 	side === 'east' ? `${km} km a leste da cidade` : `${km} km a oeste da cidade`;
@@ -236,7 +236,7 @@ const pt: Messages = {
 		],
 		ask: 'Perguntar',
 		privacy:
-			'Sua pergunta e o mapa (as posições dos planetas, nunca um nome) são enviados ao Claude, da Anthropic, para escrever a resposta. Eles não são usados para treinamento, e não guardamos nenhum dos dois. Não escreva nada que você não queira enviar.',
+			'Sua pergunta e o mapa (as posições dos planetas, nunca um nome) são enviados ao DeepSeek, para escrever a resposta. O DeepSeek pode processar esses dados na China. O NatalView não os armazena. Não escreva nada que você não queira enviar.',
 		notice: 'Não guardamos as respostas. Copie uma se quiser guardá-la.',
 		asked: 'Sua pergunta',
 		short: 'Em poucas palavras',
@@ -255,7 +255,7 @@ const pt: Messages = {
 		reading: 'Leitura',
 		year: 'Ano',
 		free: 'Receber minha leitura grátis',
-		privacy: 'Como o Claude usa seu mapa',
+		privacy: 'Como o DeepSeek usa seu mapa',
 		compatibility: 'Ver compatibilidade',
 		add: 'Adicionar outra pessoa',
 		telegram: 'Abrir no Telegram',
@@ -268,7 +268,7 @@ const pt: Messages = {
 		openPair: 'Abrir a leitura de compatibilidade',
 		sub: (topic: string) => `escrita aqui, só para você: ${topic}`,
 		privacy:
-			'Seu mapa (as posições dos planetas, nunca o seu nome) é enviado ao Claude, da Anthropic, para escrever a leitura. Ele não é usado para treinamento, e não guardamos nem o mapa nem a leitura.',
+			'Seu mapa (as posições dos planetas, nunca o seu nome) é enviado ao DeepSeek, para escrever a leitura. O DeepSeek pode processar esses dados na China. O NatalView não os armazena.',
 		title: (topic: string) => `Sua leitura · ${topic}`,
 		titlePair: (topic: string) => `Compatibilidade · ${topic}`,
 		close: 'Fechar',
@@ -286,7 +286,7 @@ const pt: Messages = {
 		watchOut: 'Pontos de atenção',
 		summary: 'Em um parágrafo',
 		disclaimer: 'Um mapa natal é uma linguagem simbólica para reflexão, não um destino traçado.',
-		keep: 'Esta leitura não fica salva em lugar nenhum. Guarde-a:',
+		keep: 'Salve uma cópia antes de sair da página.',
 		copy: 'Copiar texto',
 		copied: 'Copiado',
 		save: 'Salvar como .txt',
@@ -773,7 +773,7 @@ const pt: Messages = {
 			get: 'Receber minha leitura da cidade',
 			open: 'Abrir minha leitura da cidade',
 			privacy:
-				'Seu mapa (as posições dos planetas, nunca o seu nome nem seus dados de nascimento), o nome da cidade, o país se disponível e as linhas próximas são enviados ao Claude, da Anthropic, para escrever a leitura. Eles não são usados para treinamento, e não guardamos esses dados.'
+				'Seu mapa (as posições dos planetas, nunca o seu nome nem seus dados de nascimento), o nome da cidade, o país se disponível e as linhas próximas são enviados ao DeepSeek, para escrever a leitura. O DeepSeek pode processar esses dados na China. O NatalView não os armazena.'
 		},
 		pair: {
 			show: 'Ver lugares para vocês dois',
@@ -926,7 +926,7 @@ const pt: Messages = {
 			},
 			{
 				q: 'Alguma coisa é enviada para algum lugar?',
-				a: 'Para a leitura de uma cidade, enviamos ao Claude a cidade escolhida, o país se disponível, as linhas próximas e as posições calculadas do mapa astral, sem seu nome nem seus dados de nascimento. O mapa-múndi é desenhado no seu navegador. Qualquer pessoa com o link de um mapa compartilhado pode ver os dados de nascimento que ele contém.'
+				a: 'Para a leitura de uma cidade, enviamos ao DeepSeek a cidade escolhida, o país se disponível, as linhas próximas e as posições calculadas do mapa astral, sem seu nome nem seus dados de nascimento. O mapa-múndi é desenhado no seu navegador. Qualquer pessoa com o link de um mapa compartilhado pode ver os dados de nascimento que ele contém.'
 			}
 		]
 	}

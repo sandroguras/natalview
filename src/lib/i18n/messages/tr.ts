@@ -19,7 +19,7 @@ export const sameAsEnglish: string[] = [
 ];
 
 const chartPrivacy =
-	'Haritalar tarayıcında hesaplanır. Yapay zekâ yorumu için Claude’a hesaplanan harita verilerini isim veya doğum bilgisi olmadan göndeririz. Soru metni Claude’a yalnızca soru sorarsan gider ve o zaman yazdığın metnin tamamı gönderilir. Haritaları veya yorumları sunucularımızda saklamayız. Harita bağlantısına sahip olan herkes içindeki doğum bilgilerini görebilir.';
+	'Haritalar tarayıcında hesaplanır. Yapay zekâ yorumu için DeepSeek’e hesaplanan harita verilerini isim veya doğum bilgisi olmadan göndeririz. Soru metni DeepSeek’e yalnızca soru sorarsan gider ve o zaman yazdığın metnin tamamı gönderilir. Haritaları veya yorumları sunucularımızda saklamayız. Harita bağlantısına sahip olan herkes içindeki doğum bilgilerini görebilir.';
 
 const cityDistance = (km: string, side: 'east' | 'west') =>
 	side === 'east' ? `şehrin ${km} km doğusunda` : `şehrin ${km} km batısında`;
@@ -220,7 +220,7 @@ const tr: Messages = {
 		],
 		ask: 'Sor',
 		privacy:
-			'Cevabı yazabilmesi için sorun ve harita (yalnızca gezegen konumları, asla bir ad değil) Anthropic’in Claude modeline gönderilir. Eğitim için kullanılmaz; ikisini de saklamayız. Göndermek istemediğin hiçbir şeyi yazma.',
+			'Cevabı yazabilmesi için sorun ve harita (yalnızca gezegen konumları, asla bir ad değil) DeepSeek modeline gönderilir. DeepSeek bu verileri Çin’de işleyebilir. NatalView bu verileri saklamaz. Göndermek istemediğin hiçbir şeyi yazma.',
 		notice: 'Cevapları saklamıyoruz. Saklamak istediğin cevabı kopyala.',
 		asked: 'Sorun',
 		short: 'Kısaca',
@@ -239,7 +239,7 @@ const tr: Messages = {
 		reading: 'Yorum',
 		year: 'Yıl',
 		free: 'Ücretsiz yorumumu al',
-		privacy: 'Claude haritanı nasıl kullanıyor?',
+		privacy: 'DeepSeek haritanı nasıl kullanıyor?',
 		compatibility: 'Uyumu kontrol et',
 		add: 'İkinci kişiyi ekle',
 		telegram: 'Telegram’da aç',
@@ -252,7 +252,7 @@ const tr: Messages = {
 		openPair: 'Uyum yorumunu aç',
 		sub: (topic: string) => `burada, sadece senin için yazılır: ${topic}`,
 		privacy:
-			'Yorumu yazabilmesi için haritan (adın değil, yalnızca gezegen konumları) Anthropic’in Claude modeline gönderilir. Eğitim için kullanılmaz; haritanı da yorumunu da saklamayız.',
+			'Yorumu yazabilmesi için haritan (adın değil, yalnızca gezegen konumları) DeepSeek modeline gönderilir. DeepSeek bu verileri Çin’de işleyebilir. NatalView bu verileri saklamaz.',
 		title: (topic: string) => `Yorumun · ${topic}`,
 		titlePair: (topic: string) => `Uyumunuz · ${topic}`,
 		close: 'Kapat',
@@ -270,7 +270,7 @@ const tr: Messages = {
 		watchOut: 'Dikkat edilecekler',
 		summary: 'Tek paragrafta',
 		disclaimer: 'Doğum haritası kaderin hükmü değil, düşünmek için sembolik bir dildir.',
-		keep: 'Bu yorum hiçbir yerde saklanmaz. Kaybetmemek için:',
+		keep: 'Sayfadan ayrılmadan önce bir kopyasını kaydet.',
 		copy: 'Metni kopyala',
 		copied: 'Kopyalandı',
 		save: '.txt olarak kaydet',
@@ -734,7 +734,7 @@ const tr: Messages = {
 			get: 'Şehir yorumunu al',
 			open: 'Şehir yorumunu aç',
 			privacy:
-				'Yorumu yazabilmesi için haritan (adın ve doğum bilgilerin değil, yalnızca gezegen konumları), şehrin adı, biliniyorsa ülke ve yakındaki çizgiler Anthropic’in Claude modeline gönderilir. Eğitim için kullanılmaz; bu bilgileri saklamayız.'
+				'Yorumu yazabilmesi için haritan (adın ve doğum bilgilerin değil, yalnızca gezegen konumları), şehrin adı, biliniyorsa ülke ve yakındaki çizgiler DeepSeek modeline gönderilir. DeepSeek bu verileri Çin’de işleyebilir. NatalView bu verileri saklamaz.'
 		},
 		pair: {
 			show: 'İkiniz için yerleri göster',
@@ -887,7 +887,7 @@ const tr: Messages = {
 			},
 			{
 				q: 'Bir yere bir şey gönderiliyor mu?',
-				a: 'Şehir yorumu için Claude’a seçtiğin şehri, biliniyorsa ülkeyi, yakındaki çizgileri ve hesaplanan harita konumlarını, adın veya doğum bilgilerin olmadan göndeririz. Dünya haritası tarayıcında çizilir. Paylaşılan harita bağlantısına sahip olan herkes içindeki doğum bilgilerini görebilir.'
+				a: 'Şehir yorumu için DeepSeek’e seçtiğin şehri, biliniyorsa ülkeyi, yakındaki çizgileri ve hesaplanan harita konumlarını, adın veya doğum bilgilerin olmadan göndeririz. Dünya haritası tarayıcında çizilir. Paylaşılan harita bağlantısına sahip olan herkes içindeki doğum bilgilerini görebilir.'
 			}
 		]
 	}

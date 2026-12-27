@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { readingAccess } from '$lib/reading/access.svelte';
 	import { i18n } from '$lib/i18n/locale.svelte';
 	import type { Chart } from '$lib/astro/types';
 	import { track } from '$lib/analytics';
@@ -131,10 +132,12 @@
 		<ReadingButton mode="single" topics={READING_TOPICS} bind:topic topicName={(t) => focusName(t, msg)} {place} />
 	{/if}
 {/snippet}
-{#if place === 'top'}
-	<ReadingTabs {chart}>{@render reading()}</ReadingTabs>
-{:else}
-	{@render reading()}
+{#if readingAccess.available}
+	{#if place === 'top'}
+		<ReadingTabs {chart}>{@render reading()}</ReadingTabs>
+	{:else}
+		{@render reading()}
+	{/if}
 {/if}
 <ActionMenus
 	ids="drawer"

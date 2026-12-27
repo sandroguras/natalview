@@ -40,7 +40,7 @@ const TENSE: Record<string, string> = { one: 'tensionat', few: 'tensionate', oth
 const CONJUNCTIONS: Record<string, string> = { one: 'conjuncție', few: 'conjuncții', other: 'de conjuncții' };
 
 const chartPrivacy =
-	'Hărțile sunt calculate în browserul tău. Pentru o interpretare AI, îi trimitem lui Claude datele calculate ale hărții, fără nume sau date de naștere. Nu stocăm hărți sau interpretări pe serverele noastre. Oricine are linkul unei hărți poate vedea datele nașterii pe care le conține. Doar dacă pui o întrebare, Claude primește și tot textul întrebării pe care o scrii.';
+	'Hărțile sunt calculate în browserul tău. Pentru o interpretare AI, îi trimitem lui DeepSeek datele calculate ale hărții, fără nume sau date de naștere. Nu stocăm hărți sau interpretări pe serverele noastre. Oricine are linkul unei hărți poate vedea datele nașterii pe care le conține. Doar dacă pui o întrebare, DeepSeek primește și tot textul întrebării pe care o scrii.';
 
 const cityDistance = (km: string, side: 'east' | 'west') =>
 	side === 'east' ? `${km} km la est de oraș` : `${km} km la vest de oraș`;
@@ -247,7 +247,7 @@ const ro: Messages = {
 		],
 		ask: 'Întreabă',
 		privacy:
-			'Întrebarea ta și harta (pozițiile planetelor, niciodată un nume) sunt trimise către Claude de la Anthropic, care scrie răspunsul. Nu sunt folosite pentru antrenare, iar noi nu le păstrăm. Nu scrie nimic din ce n-ai vrea să trimiți.',
+			'Întrebarea ta și harta (pozițiile planetelor, niciodată un nume) sunt trimise către DeepSeek, care scrie răspunsul. DeepSeek poate prelucra aceste date în China. NatalView nu le stochează. Nu scrie nimic din ce n-ai vrea să trimiți.',
 		notice: 'Nu păstrăm răspunsurile. Copiază un răspuns dacă vrei să-l păstrezi.',
 		asked: 'Întrebarea',
 		short: 'Pe scurt',
@@ -266,7 +266,7 @@ const ro: Messages = {
 		reading: 'Interpretare',
 		year: 'An',
 		free: 'Obține interpretarea gratuită',
-		privacy: 'Cum folosește Claude harta ta',
+		privacy: 'Cum folosește DeepSeek harta ta',
 		compatibility: 'Verifică compatibilitatea',
 		add: 'Adaugă a doua persoană',
 		telegram: 'Deschide în Telegram',
@@ -279,7 +279,7 @@ const ro: Messages = {
 		openPair: 'Deschide interpretarea compatibilității',
 		sub: (topic: string) => `scrisă aici, doar pentru tine: ${topic}`,
 		privacy:
-			'Harta ta (pozițiile planetelor, niciodată numele tău) este trimisă către Claude de la Anthropic, care scrie interpretarea. Nu este folosită pentru antrenare, iar noi nu păstrăm nici harta, nici interpretarea.',
+			'Harta ta (pozițiile planetelor, niciodată numele tău) este trimisă către DeepSeek, care scrie interpretarea. DeepSeek poate prelucra aceste date în China. NatalView nu le stochează.',
 		title: (topic: string) => `Interpretarea ta · ${topic}`,
 		titlePair: (topic: string) => `Compatibilitatea voastră · ${topic}`,
 		close: 'Închide',
@@ -297,7 +297,7 @@ const ro: Messages = {
 		watchOut: 'Puncte de atenție',
 		summary: 'Pe scurt',
 		disclaimer: 'O hartă natală este un limbaj simbolic pentru reflecție, nu o sentință a destinului.',
-		keep: 'Interpretarea aceasta nu este salvată nicăieri. Păstreaz-o:',
+		keep: 'Salvează o copie înainte de a părăsi pagina.',
 		copy: 'Copiază textul',
 		copied: 'Copiat',
 		save: 'Salvează ca .txt',
@@ -779,7 +779,7 @@ const ro: Messages = {
 			get: 'Obține interpretarea orașului',
 			open: 'Deschide interpretarea orașului',
 			privacy:
-				'Harta ta (pozițiile planetelor, niciodată numele tău sau datele de naștere), numele orașului, țara (dacă este cunoscută) și liniile din apropiere sunt trimise către Claude de la Anthropic, care scrie interpretarea. Nu sunt folosite pentru antrenare, iar noi nu le păstrăm.'
+				'Harta ta (pozițiile planetelor, niciodată numele tău sau datele de naștere), numele orașului, țara (dacă este cunoscută) și liniile din apropiere sunt trimise către DeepSeek, care scrie interpretarea. DeepSeek poate prelucra aceste date în China. NatalView nu le stochează.'
 		},
 		pair: {
 			show: 'Arată locurile pentru voi doi',
@@ -932,7 +932,7 @@ const ro: Messages = {
 			},
 			{
 				q: 'Se trimite ceva undeva?',
-				a: 'Pentru interpretarea unui oraș, îi trimitem lui Claude orașul ales, țara (dacă este cunoscută), liniile din apropiere și pozițiile calculate din harta ta astrală, fără numele sau datele nașterii tale. Harta lumii este desenată în browserul tău. Oricine are linkul unei hărți distribuite poate vedea datele nașterii pe care le conține.'
+				a: 'Pentru interpretarea unui oraș, îi trimitem lui DeepSeek orașul ales, țara (dacă este cunoscută), liniile din apropiere și pozițiile calculate din harta ta astrală, fără numele sau datele nașterii tale. Harta lumii este desenată în browserul tău. Oricine are linkul unei hărți distribuite poate vedea datele nașterii pe care le conține.'
 			}
 		]
 	}

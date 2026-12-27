@@ -21,7 +21,10 @@ export interface ReadingDeps {
 }
 
 const json = (status: number, error: string) =>
-	new Response(JSON.stringify({ error }), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
+	new Response(JSON.stringify({ error }), {
+		status,
+		headers: { 'content-type': 'application/json', 'cache-control': 'no-store' }
+	});
 
 /** Only the kind of failure: an error's message could echo the request. */
 const logFailure = (where: string, err: unknown) =>
@@ -62,9 +65,9 @@ export async function handleReading(raw: string, deps: ReadingDeps): Promise<Res
 				? buildSkyPrompt(req)
 				: req.mode === 'city'
 					? buildCityPrompt(req)
-				: req.mode === 'question'
-					? buildQuestionPrompt(req, names?.a ?? null)
-					: buildPrompt(req, names);
+					: req.mode === 'question'
+						? buildQuestionPrompt(req, names?.a ?? null)
+						: buildPrompt(req, names);
 	const chunks = deps.stream(prompt, gone)[Symbol.asyncIterator]();
 	// Wait for the first words before answering 200: a refused key, a spent credit or an outage is a plain 503.
 	let first: IteratorResult<string>;
@@ -82,12 +85,13 @@ export async function handleReading(raw: string, deps: ReadingDeps): Promise<Res
 			const send = (e: ReadingEvent) => {
 				if (!gone.aborted) controller.enqueue(encoder.encode(JSON.stringify(e) + '\n'));
 			};
-			const scanner = new SectionScanner();
+			const scanner = new SectionScanner(prompt.schema);
 			try {
 				for (const s of scanner.push(first.value)) send({ t: 'section', section: cleanSection(s, req.locale) });
 				for (let next = await chunks.next(); !next.done; next = await chunks.next()) {
 					if (gone.aborted) break;
-					for (const s of scanner.push(next.value)) send({ t: 'section', section: cleanSection(s, req.locale) });
+					for (const s of scanner.push(next.value))
+						send({ t: 'section', section: cleanSection(s, req.locale) });
 				}
 				if (!gone.aborted) {
 					const reading = scanner.finish();
@@ -108,5 +112,7 @@ export async function handleReading(raw: string, deps: ReadingDeps): Promise<Res
 			stop();
 		}
 	});
-	return new Response(body$, { headers: { 'content-type': 'application/x-ndjson; charset=utf-8', 'cache-control': 'no-store' } });
+	return new Response(body$, {
+		headers: { 'content-type': 'application/x-ndjson; charset=utf-8', 'cache-control': 'no-store' }
+	});
 }

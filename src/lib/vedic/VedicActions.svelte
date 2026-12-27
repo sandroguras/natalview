@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { readingAccess } from '$lib/reading/access.svelte';
 	import { flushSync, mount, tick, unmount } from 'svelte';
 	import { track } from '$lib/analytics';
 	import type { ExportMeta } from '$lib/export/aiText';
@@ -134,7 +135,9 @@
 </script>
 
 <!-- The reading works with or without a birth time: without one it rests on what holds all day. -->
-<ReadingButton mode="single" topics={READING_TOPICS} bind:topic topicName={(t) => msg.topics[t]} {place} />
+{#if readingAccess.available}
+	<ReadingButton mode="single" topics={READING_TOPICS} bind:topic topicName={(t) => msg.topics[t]} {place} />
+{/if}
 <ActionMenus
 	ids="vedic"
 	{place}

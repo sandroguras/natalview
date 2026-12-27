@@ -37,7 +37,7 @@ Match the checking to the size of the change (the owner's rule since 2026-12-14)
 ## Working notes
 
 - The owner writes short messages and wants plain answers: what changed, what was found, the link.
-- With no `ANTHROPIC_API_KEY` here, real AI text can't be checked: dev plays `src/lib/server/reading/sample.ts`. When
+- With no `DEEPSEEK_API_KEY` here, real AI text can't be checked: dev plays `src/lib/server/reading/sample.ts`. When
   the owner pastes a real reading, check it against the prompt rules (`src/lib/server/reading/prompt.ts`) and the
   marks handling (`src/lib/reading/marks.ts`).
 - The `vedicPrompt.test.ts` pair prompt is a literal: a change to the pair rules needs the same line added there.
