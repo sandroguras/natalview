@@ -62,6 +62,15 @@ describe('Chinese website readings', () => {
 		expect(result[0]).not.toContain('watchOutNote');
 		expect(fetch).toHaveBeenCalledTimes(2);
 	});
+	it('adds an uncertainty note only when the chart lacks a birth time', async () => {
+		const chart = unknownTime(null, 'zh');
+		mock(answer(), answer('sun', '出生时间不详。'), answer());
+		const [unknown] = await Array.fromAsync(
+			websiteReading(buildVedicPrompt(chart), 'fake', new AbortController().signal, chart, null)
+		);
+		expect(unknown).toContain('缺少准确的出生时间');
+		expect((await read())[0]).not.toContain('出生时间');
+	});
 	it('rejects Mandarin twice in Cantonese mode and then stops', async () => {
 		const fetch = mock(answer(), answer());
 		await expect(read('yue')).rejects.toThrow('Invalid reading');

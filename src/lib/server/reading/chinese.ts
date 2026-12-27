@@ -89,6 +89,15 @@ export function labelPeople(text: string, names: PairNames, marks: boolean) {
 		}
 	);
 }
+function timeKnown(req: ReadingRequest) {
+	return req.mode === 'pair' ? req.a.timeKnown && req.b.timeKnown : req.chart.timeKnown;
+}
+const timeNote = {
+	'zh-Hans': '缺少准确的出生时间，这份解读只涵盖较确定的部分。',
+	'zh-Hant': '缺少準確的出生時間，這份解讀只涵蓋較確定的部分。',
+	yue: '因為未有準確嘅出世時間，呢份解讀只會講比較肯定嘅部分。'
+};
+class InvalidOutput extends Error {}
 function checked(
 	raw: string,
 	req: ReadingRequest,
@@ -110,7 +119,10 @@ function checked(
 	if (value.sections.length < n || value.sections.length > n + Number(req.mode !== 'question')) throw new Error();
 	const convert = converter(style);
 	function prose(v: unknown) {
-		if (typeof v !== 'string' || !/[\p{Script=Han}]/u.test(v) || technical.test(v)) throw new Error();
+		if (typeof v !== 'string' || !/[\p{Script=Han}]/u.test(v) || technical.test(v))
+			throw new InvalidOutput('只写中文生活场景，删去所有星盘术语、数字和外文。');
+		if (/(?:出生|出世)(?:的|嘅)?(?:时|時|時間|时间)|时辰|時辰/.test(v))
+			throw new InvalidOutput('网页另行说明时间限制，不要提及出生时间。');
 		const text = v.trim();
 		const labelled = names ? labelPeople(text, names, 'marks' in req && !!req.marks) : text;
 		// OpenCC treats 吓 as simplified 嚇 and can read 意面 in 意面對 as pasta.
@@ -123,16 +135,13 @@ function checked(
 	const sections = value.sections.map((s: unknown) => {
 		if (!s || typeof s !== 'object' || !('basis' in s) || !Array.isArray(s.basis)) throw new Error();
 		const basis = [...new Set(s.basis)].map((id) => (typeof id === 'string' ? refs.get(id) : undefined));
+		if (basis.includes(undefined) || (!basis.length && refs.size))
+			throw new InvalidOutput('依据编号无效。每节从列表中逐字复制一个字符串作为依据，大小写和顺序不变。');
 		const section = { strengths: [], watchOut: [], ...s, basis };
-		if (
-			!isSection(section, prompt.schema) ||
-			!section.paragraphs.length ||
-			(!basis.length && refs.size) ||
-			basis.length > 4
-		)
-			throw new Error();
+		if (!isSection(section, prompt.schema) || !section.paragraphs.length || basis.length > 4) throw new Error();
 		const paragraphs = section.paragraphs.map(prose);
-		if (style === 'yue' && !cantonese.test(paragraphs.join(''))) throw new Error();
+		if (style === 'yue' && !cantonese.test(paragraphs.join('')))
+			throw new InvalidOutput('每一节都要用地道粤语口语，如「你可能會諗」「唔使急住」。');
 		return {
 			heading: prose(section.heading),
 			basis,
@@ -141,6 +150,7 @@ function checked(
 			watchOut: req.mode === 'question' ? [] : section.watchOut.map(prose)
 		};
 	});
+	if (!timeKnown(req)) sections[0].paragraphs.unshift(timeNote[style]);
 	return JSON.stringify({ sections, summary: prose(value.summary) });
 }
 
@@ -194,7 +204,7 @@ export async function* websiteReading(
 		...prompt.system
 			.split('\n')
 			.filter((line) => line.startsWith('Focus:') || line.includes('birth time is unknown')),
-		'面向不懂占星的读者，亲切、具体、克制。不要命令、诊断、保证结果或邀请追问。未知出生时间时说明局限，不推断不确定的位置。',
+		'面向不懂占星的读者，亲切、具体、克制。不要命令、诊断、保证结果或邀请追问。网页另行说明出生时间，正文不要提及。不要推断不确定的位置。避免生硬套话或断言读者经历过某件事。',
 		'每节约两百字，用短标题，紧扣所选依据，用两到三段描述具体情境、内心动机和可观察的反应。不同节不要重复。可选的优点和提醒各用短句列表，没有就填空数组。最后用一小段总结。',
 		'图表数据由网页在每节单独展示。正文、标题、列表和总结都只写生活体验，不要写任何星体名、星座名、宫位、星盘术语、时间跨度、数字或外文。每节的 basis 数组只能原样复制枚举中的字符串，选最相关的一到两项，不要拼接或更改编号，没有可选项则留空。',
 		names && req.mode !== 'pair' ? '这是他人的星盘，只用【甲】称呼当事人，不要称为你。' : '',
@@ -202,16 +212,19 @@ export async function* websiteReading(
 	].join('\n');
 	// Hold the first attempt until validated so a retry cannot duplicate sections or leak rejected prose.
 	const deadline = AbortSignal.any([signal, AbortSignal.timeout(54000)]);
+	let correction = '';
 	for (let attempt = 0; attempt < 2; attempt++) {
 		let raw = '';
 		try {
 			for await (const chunk of streamReadingText(
 				{
-					system:
-						system +
-						(attempt
-							? '\n重新生成，每节只用一个枚举内的简单依据编号，严格核对节数和语言，文字不含任何星盘术语或外文。'
-							: ''),
+					system: attempt
+						? system +
+							'\n' +
+							correction +
+							'重新生成简洁版，每节两段共约一百字，每节只用一个枚举内的依据编号，两个可选列表留空。' +
+							styles[style]
+						: system,
 					user:
 						req.mode === 'sky'
 							? prompt.user.split('\nCOMING IN THE NEXT 12 MONTHS')[0]
@@ -232,8 +245,10 @@ export async function* websiteReading(
 		try {
 			yield checked(raw, req, style, prompt, refs, names);
 			return;
-		} catch {
-			if (attempt || deadline.aborted) throw new Error('Invalid reading');
+		} catch (error) {
+			correction = error instanceof InvalidOutput ? error.message : '严格遵守JSON格式和节数。';
+			if (deadline.aborted) break;
 		}
 	}
+	throw new Error('Invalid reading');
 }
