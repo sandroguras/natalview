@@ -19,7 +19,15 @@ export const POST: RequestHandler = async ({ request }) => {
 		stream: (prompt, signal, req, names) =>
 			sample
 				? sampleReadingText(signal, 1000, `${prompt.system}\n${prompt.user}`)
-				: websiteReading(prompt, apiKey, signal, req, request.headers.get('x-reading-language'), names),
+				: websiteReading(
+						prompt,
+						apiKey,
+						signal,
+						req,
+						request.headers.get('x-reading-language'),
+						names,
+						req.locale === 'zh' ? 'deepseek-v4-pro' : undefined
+					),
 		signal: request.signal
 	});
 };
