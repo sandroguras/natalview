@@ -125,10 +125,10 @@ function checked(
 			throw new InvalidOutput('网页另行说明时间限制，不要提及出生时间。');
 		const text = v.trim();
 		const labelled = names ? labelPeople(text, names, 'marks' in req && !!req.marks) : text;
-		// OpenCC treats 吓 as simplified 嚇 and can read 意面 in 意面對 as pasta.
+		// Keep Cantonese 吓, 面對 after 意, and adverbial 只 after 是 intact across conversion.
 		if (style === 'zh-Hans') return convert(labelled);
 		return labelled
-			.split(/(吓|面對)/u)
+			.split(/(吓|面對|(?<=是)只)/u)
 			.map((part, i) => (i % 2 ? part : convert(part)))
 			.join('');
 	}

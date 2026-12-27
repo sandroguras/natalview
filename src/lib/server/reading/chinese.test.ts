@@ -76,6 +76,10 @@ describe('Chinese website readings', () => {
 		await expect(read('yue')).rejects.toThrow('Invalid reading');
 		expect(fetch).toHaveBeenCalledTimes(2);
 	});
+	it('preserves adverbial 只 rather than converting it to a classifier', async () => {
+		mock(answer('sun', '而不是只說好聽的話，還是只是怕被討厭？'));
+		expect((await read('zh-Hant'))[0]).toContain('而不是只說好聽的話，還是只是怕被討厭？');
+	});
 	it('normalizes Traditional Chinese and preserves Cantonese', async () => {
 		mock(answer(), answer('sun', '你唔願意面對，試吓講嘢。'));
 		expect((await read('zh-Hant'))[0]).toContain('你不愛張揚');
