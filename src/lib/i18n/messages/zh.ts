@@ -10,7 +10,7 @@ export const sameAsEnglish: string[] = [
 ];
 
 const chartPrivacy =
-	'星盘在你的浏览器中计算。生成 AI 解读时，我们会将计算出的星盘数据发送给 Claude，不包含姓名或出生信息。只有在你提问时，问题全文才会发送给 Claude。我们不会在服务器上存储星盘或解读。任何拥有星盘链接的人都能看到其中包含的出生信息。';
+	'星盘在你的浏览器中计算。生成 AI 解读时，我们会将计算出的星盘数据发送给 DeepSeek，不包含姓名或出生信息。只有在你提问时，问题全文才会发送给 DeepSeek。我们不会在服务器上存储星盘或解读。任何拥有星盘链接的人都能看到其中包含的出生信息。';
 
 const cityDistance = (km: string, side: 'east' | 'west') =>
 	side === 'east' ? `位于该市以东 ${km} 公里` : `位于该市以西 ${km} 公里`;
@@ -206,7 +206,7 @@ const zh: Messages = {
 		examplesOther: ['什么样的工作适合这个人？', '在感情里这个人需要什么？', '这个人怎样才能最好地恢复精力？'],
 		ask: '提问',
 		privacy:
-			'你的问题和星盘（行星位置，绝不包括名字）会发送给 Anthropic 的 Claude，用来撰写回答。这些数据不会用于训练，我们也不会保存。请不要写下你不想发送的内容。',
+			'你的问题和星盘（行星位置，绝不包括名字）会发送给 DeepSeek，用来撰写回答。DeepSeek 可能会在中国处理这些数据。NatalView 不会保存这些数据。请不要写下你不想发送的内容。',
 		notice: '我们不会保存回答。如果想留着，请先复制。',
 		asked: '你的问题',
 		short: '简而言之',
@@ -225,7 +225,7 @@ const zh: Messages = {
 		reading: '解读',
 		year: '年运',
 		free: '获取免费解读',
-		privacy: 'Claude 如何使用你的星盘',
+		privacy: 'DeepSeek 如何使用你的星盘',
 		compatibility: '查看契合度',
 		add: '添加第二个人',
 		telegram: '在 Telegram 中打开',
@@ -238,7 +238,7 @@ const zh: Messages = {
 		openPair: '打开合盘解读',
 		sub: (topic: string) => `在这里专门为你撰写：${topic}`,
 		privacy:
-			'你的星盘（行星位置，绝不包括你的名字）会发送给 Anthropic 的 Claude，用来撰写解读。这些数据不会用于训练，我们也不会保存你的星盘或解读。',
+			'你的星盘（行星位置，绝不包括你的名字）会发送给 DeepSeek，用来撰写解读。DeepSeek 可能会在中国处理这些数据。NatalView 不会保存这些数据。',
 		title: (topic: string) => `你的解读 · ${topic}`,
 		titlePair: (topic: string) => `你们的合盘 · ${topic}`,
 		close: '关闭',
@@ -256,7 +256,7 @@ const zh: Messages = {
 		watchOut: '需要留意',
 		summary: '一段话总结',
 		disclaimer: '星盘是一种用于自我反思的象征语言，而非命运的定论。',
-		keep: '这份解读不会保存在任何地方。请自行保存：',
+		keep: '请在离开此页面前保存一份解读。',
 		copy: '复制文本',
 		copied: '已复制',
 		save: '保存为 .txt',
@@ -727,7 +727,7 @@ const zh: Messages = {
 			get: '获取我的城市解读',
 			open: '打开我的城市解读',
 			privacy:
-				'你的星盘（行星位置，绝不包括你的名字或出生信息）和城市名称、所在国家（如有）及附近的行星线会发送给 Anthropic 的 Claude，用来撰写解读。这些数据不会用于训练，我们也不会保存它们。'
+				'你的星盘（行星位置，绝不包括你的名字或出生信息）和城市名称、所在国家（如有）及附近的行星线会发送给 DeepSeek，用来撰写解读。DeepSeek 可能会在中国处理这些数据。NatalView 不会保存这些数据。'
 		},
 		pair: {
 			show: '显示适合你们俩的地方',
@@ -873,7 +873,7 @@ const zh: Messages = {
 			},
 			{
 				q: '会把任何信息发送到别处吗？',
-				a: '生成城市解读时，我们会将你选择的城市、所在国家（如有）、附近的行星线和星盘中的行星位置发送给 Claude，不包含你的姓名或出生信息。地图在你的浏览器中绘制。任何拥有地图分享链接的人都能看到其中包含的出生信息。'
+				a: '生成城市解读时，我们会将你选择的城市、所在国家（如有）、附近的行星线和星盘中的行星位置发送给 DeepSeek，不包含你的姓名或出生信息。地图在你的浏览器中绘制。任何拥有地图分享链接的人都能看到其中包含的出生信息。'
 			}
 		]
 	}

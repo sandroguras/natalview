@@ -1,5 +1,5 @@
 // A canned reading for local development without an API key, so the reading view (loader, sections, end) can be
-// seen and tested without calling Claude. Used only by the endpoint in dev mode; never on Vercel.
+// seen and tested without calling DeepSeek. Used only by the endpoint in dev mode; never on Vercel.
 import type { Reading } from '$lib/reading/types';
 
 const SAMPLE: Reading = {
@@ -12,7 +12,7 @@ const SAMPLE: Reading = {
 			],
 			paragraphs: [
 				'This is a sample reading, shown only on a local copy of the site without an API key. It lets you see how a reading arrives, section by section.',
-				'On the live site, Claude writes this part from the visitor’s own chart.'
+				'On the live site, DeepSeek writes this part from the visitor’s own chart.'
 			],
 			strengths: ['Curious and quick', 'Warm with the people close to you'],
 			watchOut: ['Keeping feelings to yourself']
@@ -20,14 +20,18 @@ const SAMPLE: Reading = {
 		{
 			heading: 'How you meet the world',
 			basis: [{ body: 'mercury', owner: 'none', aspect: 'none', other: 'none' }],
-			paragraphs: ['A second sample section, to show the gap between sections and the small turning wheel underneath.'],
+			paragraphs: [
+				'A second sample section, to show the gap between sections and the small turning wheel underneath.'
+			],
 			strengths: [],
 			watchOut: []
 		},
 		{
 			heading: 'What keeps you going',
 			basis: [{ body: 'mars', owner: 'none', aspect: 'none', other: 'none' }],
-			paragraphs: ['A third sample section. After it comes the summary, then Copy text, Save as .txt and the other topics.'],
+			paragraphs: [
+				'A third sample section. After it comes the summary, then Copy text, Save as .txt and the other topics.'
+			],
 			strengths: [],
 			watchOut: []
 		}
@@ -47,7 +51,7 @@ const questionSample = (name: string | null): Reading => {
 					{ body: 'venus', owner: 'none', aspect: 'none', other: 'none' }
 				],
 				paragraphs: [
-					`This is a sample answer, shown only on a local copy of the site without an API key. On the live site, Claude answers the question from the chart, about ${who}.`,
+					`This is a sample answer, shown only on a local copy of the site without an API key. On the live site, DeepSeek answers the question from the chart, about ${who}.`,
 					'A second short paragraph, so the length of a real answer can be seen.'
 				],
 				strengths: [],
@@ -105,7 +109,7 @@ const citySample = (city: string): Reading => ({
 			heading: 'What this city brings forward',
 			basis: [{ body: 'venus', owner: 'none', aspect: 'none', other: 'none' }],
 			paragraphs: [
-				`This is a sample city reading of ${city}, shown only on a local copy of the site without an API key. On the live site, Claude writes it from the lines near the city and the visitor's own chart.`,
+				`This is a sample city reading of ${city}, shown only on a local copy of the site without an API key. On the live site, DeepSeek writes it from the lines near the city and the visitor's own chart.`,
 				'A second short paragraph, so the length of a real section can be seen.'
 			],
 			strengths: ['Ease with people', 'A warmer pace'],
@@ -141,7 +145,15 @@ export async function* sampleReadingText(signal: AbortSignal, pace = 1000, promp
 	const question = prompt.includes('\n<question>\n');
 	// A city reading names its city under THE CITY.
 	const city = /\nTHE CITY\n([^,\n]+)/.exec(prompt);
-	const reading = city ? citySample(city[1]) : question ? questionSample(one?.[1] ?? null) : named ? pairSample(named[1], named[2]) : one ? personSample(one[1]) : SAMPLE;
+	const reading = city
+		? citySample(city[1])
+		: question
+			? questionSample(one?.[1] ?? null)
+			: named
+				? pairSample(named[1], named[2])
+				: one
+					? personSample(one[1])
+					: SAMPLE;
 	const text = JSON.stringify(reading);
 	const cuts = reading.sections.map((s) => text.indexOf(JSON.stringify(s)) + JSON.stringify(s).length);
 	let from = 0;

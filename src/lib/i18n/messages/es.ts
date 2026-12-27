@@ -28,7 +28,7 @@ export const sameAsEnglish: string[] = [
 ];
 
 const chartPrivacy =
-	'Las cartas se calculan en tu navegador. Para una lectura con IA, enviamos a Claude los datos calculados de la carta, sin nombres ni datos de nacimiento. Si haces una pregunta, solo se añade el texto completo de esa pregunta. No guardamos cartas ni lecturas en nuestros servidores. Cualquiera que tenga el enlace de una carta puede ver los datos de nacimiento que contiene.';
+	'Las cartas se calculan en tu navegador. Para una lectura con IA, enviamos a DeepSeek los datos calculados de la carta, sin nombres ni datos de nacimiento. Si haces una pregunta, solo se añade el texto completo de esa pregunta. No guardamos cartas ni lecturas en nuestros servidores. Cualquiera que tenga el enlace de una carta puede ver los datos de nacimiento que contiene.';
 
 const cityDistance = (km: string, side: 'east' | 'west') =>
 	side === 'east' ? `${km} km al este de la ciudad` : `${km} km al oeste de la ciudad`;
@@ -235,7 +235,7 @@ const es: Messages = {
 		],
 		ask: 'Preguntar',
 		privacy:
-			'Tu pregunta y la carta (las posiciones de los planetas, nunca un nombre) se envían a Claude de Anthropic para escribir la respuesta. No se usan para entrenar, y no guardamos ninguna de las dos. No escribas nada que no quieras enviar.',
+			'Tu pregunta y la carta (las posiciones de los planetas, nunca un nombre) se envían a DeepSeek para escribir la respuesta. DeepSeek puede procesar estos datos en China. NatalView no los guarda. No escribas nada que no quieras enviar.',
 		notice: 'No guardamos las respuestas. Copia una si quieres conservarla.',
 		asked: 'Tu pregunta',
 		short: 'En pocas palabras',
@@ -254,7 +254,7 @@ const es: Messages = {
 		reading: 'Lectura',
 		year: 'Año',
 		free: 'Obtener mi lectura gratis',
-		privacy: 'Cómo usa Claude tu carta',
+		privacy: 'Cómo usa DeepSeek tu carta',
 		compatibility: 'Ver compatibilidad',
 		add: 'Añadir a otra persona',
 		telegram: 'Abrir en Telegram',
@@ -267,7 +267,7 @@ const es: Messages = {
 		openPair: 'Abrir la lectura de compatibilidad',
 		sub: (topic: string) => `escrita aquí, solo para ti: ${topic}`,
 		privacy:
-			'Tu carta (las posiciones de los planetas, nunca tu nombre) se envía a Claude de Anthropic para escribir la lectura. No se usa para entrenar, y no guardamos ni tu carta ni tu lectura.',
+			'Tu carta (las posiciones de los planetas, nunca tu nombre) se envía a DeepSeek para escribir la lectura. DeepSeek puede procesar estos datos en China. NatalView no los guarda.',
 		title: (topic: string) => `Tu lectura · ${topic}`,
 		titlePair: (topic: string) => `Compatibilidad · ${topic}`,
 		close: 'Cerrar',
@@ -285,7 +285,7 @@ const es: Messages = {
 		watchOut: 'A tener en cuenta',
 		summary: 'En un párrafo',
 		disclaimer: 'Una carta natal es un lenguaje simbólico para reflexionar, no un destino escrito.',
-		keep: 'Esta lectura no se guarda en ningún sitio. Consérvala:',
+		keep: 'Guarda una copia antes de salir de la página.',
 		copy: 'Copiar texto',
 		copied: 'Copiado',
 		save: 'Guardar como .txt',
@@ -770,7 +770,7 @@ const es: Messages = {
 			get: 'Obtener mi lectura de la ciudad',
 			open: 'Abrir mi lectura de la ciudad',
 			privacy:
-				'Tu carta (las posiciones de los planetas, nunca tu nombre ni tus datos de nacimiento), el nombre de la ciudad, el país si se conoce y las líneas cercanas se envían a Claude de Anthropic para escribir la lectura. No se usan para entrenar, y no guardamos estos datos.'
+				'Tu carta (las posiciones de los planetas, nunca tu nombre ni tus datos de nacimiento), el nombre de la ciudad, el país si se conoce y las líneas cercanas se envían a DeepSeek para escribir la lectura. DeepSeek puede procesar estos datos en China. NatalView no los guarda.'
 		},
 		pair: {
 			show: 'Ver lugares para los dos',
@@ -923,7 +923,7 @@ const es: Messages = {
 			},
 			{
 				q: '¿Se envía algo a algún sitio?',
-				a: 'Para la lectura de una ciudad, enviamos a Claude la ciudad que elegiste, el país si se conoce, las líneas cercanas y las posiciones calculadas de la carta, sin tu nombre ni tus datos de nacimiento. El mapa se dibuja en tu navegador. Cualquiera que tenga el enlace de un mapa compartido puede ver los datos de nacimiento que contiene.'
+				a: 'Para la lectura de una ciudad, enviamos a DeepSeek la ciudad que elegiste, el país si se conoce, las líneas cercanas y las posiciones calculadas de la carta, sin tu nombre ni tus datos de nacimiento. El mapa se dibuja en tu navegador. Cualquiera que tenga el enlace de un mapa compartido puede ver los datos de nacimiento que contiene.'
 			}
 		]
 	}

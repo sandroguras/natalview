@@ -3,7 +3,7 @@
 	import Wheel from '$lib/wheel/Wheel.svelte';
 
 	/**
-	 * What the reading view shows while Claude writes: the home screen's empty wheel, its rings turning like a clock
+	 * What the reading view shows while the model writes: the home screen's empty wheel, its rings turning like a clock
 	 * with the signs kept upright (the wheel's own idle motion; still under reduced motion). The big one comes with
 	 * progress lines that change every few seconds and start over after the last, so something keeps moving on a slow connection; the small one sits beside "Writing…".
 	 */
@@ -30,9 +30,27 @@
 {/if}
 
 <style>
-	.loader { display: grid; justify-items: center; gap: 1.5rem; padding: 2.5rem 0 1rem; text-align: center; }
-	.wheel { display: block; }
-	.wheel.big { width: min(15rem, 62vw); }
-	.wheel.small { flex: none; width: 1.75rem; }
-	.step { margin: 0; min-height: 1.5em; color: var(--dim); font-size: 0.9375rem; }
+	.loader {
+		display: grid;
+		justify-items: center;
+		gap: 1.5rem;
+		padding: 2.5rem 0 1rem;
+		text-align: center;
+	}
+	.wheel {
+		display: block;
+	}
+	.wheel.big {
+		width: min(15rem, 62vw);
+	}
+	.wheel.small {
+		flex: none;
+		width: 1.75rem;
+	}
+	.step {
+		margin: 0;
+		min-height: 1.5em;
+		color: var(--dim);
+		font-size: 0.9375rem;
+	}
 </style>

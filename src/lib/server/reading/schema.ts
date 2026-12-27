@@ -45,27 +45,49 @@ const readingSchema = (body: string[], owner: string[], aspect: string[], other:
 	}
 });
 
-export const READING_SCHEMA = readingSchema([...ROW_ORDER], ['A', 'B', 'none'], [...ASPECTS, 'none'], [...ROW_ORDER, 'none']);
+export const READING_SCHEMA = readingSchema(
+	[...ROW_ORDER],
+	['A', 'B', 'none'],
+	[...ASPECTS, 'none'],
+	[...ROW_ORDER, 'none']
+);
 
 /** A Jyotish reading: a basis item is a graha or the lagna, a sign aspect (drishti) or the current period. */
-export const VEDIC_READING_SCHEMA = readingSchema([...GRAHA_ORDER, 'lagna'], ['none'], ['none', 'drishti', 'period'], [...GRAHA_ORDER, 'none']);
+export const VEDIC_READING_SCHEMA = readingSchema(
+	[...GRAHA_ORDER, 'lagna'],
+	['none'],
+	['none', 'drishti', 'period'],
+	[...GRAHA_ORDER, 'none']
+);
 
 /** A city reading: a basis item is the natal placement of a planet whose line runs near the city. */
 export const CITY_READING_SCHEMA = readingSchema([...MAP_PLANETS], ['none'], ['none'], ['none']);
 
 /** A sky reading: a natal placement or aspect ("none"), a planet of the day ("sky", aspect "none") or a transit ("sky", its aspect, the natal point). */
-export const SKY_READING_SCHEMA = readingSchema([...ROW_ORDER], ['sky', 'none'], [...ASPECTS, 'none'], [...ROW_ORDER, 'none']);
+export const SKY_READING_SCHEMA = readingSchema(
+	[...ROW_ORDER],
+	['sky', 'none'],
+	[...ASPECTS, 'none'],
+	[...ROW_ORDER, 'none']
+);
 
 const isStrings = (v: unknown): v is string[] => Array.isArray(v) && v.every((x) => typeof x === 'string');
 
-/** A section with every field present and of the right kind (values are held to the schema by the API). */
-export function isSection(x: unknown): x is ReadingSection {
+/** A section with every field present and of the right kind. */
+export function isSection(x: unknown, schema = READING_SCHEMA): x is ReadingSection {
+	const fields = schema.properties.sections.items.properties.basis.items.properties;
 	if (typeof x !== 'object' || x === null) return false;
 	const s = x as Record<string, unknown>;
 	return (
 		typeof s.heading === 'string' &&
 		Array.isArray(s.basis) &&
-		s.basis.every((b) => typeof b === 'object' && b !== null && ['body', 'owner', 'aspect', 'other'].every((k) => typeof (b as Record<string, unknown>)[k] === 'string')) &&
+		s.basis.every((b) => {
+			if (typeof b !== 'object' || b === null) return false;
+			return Object.entries(fields).every(([key, field]) => {
+				const value = (b as Record<string, unknown>)[key];
+				return typeof value === 'string' && field.enum.includes(value);
+			});
+		}) &&
 		isStrings(s.paragraphs) &&
 		isStrings(s.strengths) &&
 		isStrings(s.watchOut)

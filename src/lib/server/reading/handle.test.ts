@@ -27,7 +27,13 @@ const text = JSON.stringify(reading);
 
 beforeAll(async () => {
 	await initEphemeris();
-	const chart = buildChart({ jdUT: julianDayUT(...FIX_DATE), lat: FIX_META.lat, lon: FIX_META.lon, timeKnown: true, settings: DEFAULT_SETTINGS });
+	const chart = buildChart({
+		jdUT: julianDayUT(...FIX_DATE),
+		lat: FIX_META.lat,
+		lon: FIX_META.lon,
+		timeKnown: true,
+		settings: DEFAULT_SETTINGS
+	});
 	body = JSON.stringify(singleRequest(chart, 'love', 'en'));
 });
 afterEach(() => vi.restoreAllMocks());
@@ -42,11 +48,37 @@ function fake(chunks: string[], fail?: Error) {
 	};
 	return { stream, calls };
 }
-const pieces = (s: string, n: number) => Array.from({ length: n }, (_, i) => s.slice((i * s.length) / n, ((i + 1) * s.length) / n));
-const deps = (stream: (p: Prompt, s: AbortSignal) => AsyncIterable<string>, off = false) => ({ off, stream, signal: new AbortController().signal });
-const events = async (r: Response): Promise<ReadingEvent[]> => (await r.text()).trim().split('\n').map((l) => JSON.parse(l));
+const pieces = (s: string, n: number) =>
+	Array.from({ length: n }, (_, i) => s.slice((i * s.length) / n, ((i + 1) * s.length) / n));
+const deps = (stream: (p: Prompt, s: AbortSignal) => AsyncIterable<string>, off = false) => ({
+	off,
+	stream,
+	signal: new AbortController().signal
+});
+const events = async (r: Response): Promise<ReadingEvent[]> =>
+	(await r.text())
+		.trim()
+		.split('\n')
+		.map((l) => JSON.parse(l));
 
 describe('handleReading', () => {
+	it.each([
+		['zh-TW', 'zh-Hant'],
+		['zh-HK', 'zh-Hant'],
+		['zh-Hant', 'zh-Hant'],
+		['zh-CN', 'zh-Hans'],
+		['yue', 'yue']
+	])('routes %s to Chinese reading output', async (locale, style) => {
+		const r = await handleReading(JSON.stringify({ ...knownTime(), locale }), {
+			...deps(fake([]).stream),
+			stream: (p, _signal, req, _names, language) => {
+				expect(req.locale).toBe('zh');
+				expect(language).toBe(style);
+				return fake([text]).stream(p);
+			}
+		});
+		expect(r.status).toBe(200);
+	});
 	it('refuses a body that is not JSON', async () => {
 		const r = await handleReading('{oops', deps(fake([]).stream));
 		expect(r.status).toBe(400);
@@ -122,7 +154,7 @@ describe('handleReading', () => {
 		expect(spy).not.toHaveBeenCalled();
 	});
 
-	it('gives Claude the pair\'s sign names in the visitor\'s language', async () => {
+	it("gives the model the pair's sign names in the visitor's language", async () => {
 		const { pairA, pairB } = await pairFixture();
 		const f = fake([text]);
 		const pairBody = JSON.stringify(pairRequest(pairA, pairB, findCrossAspects(pairA, pairB), 'love', 'ru'));
@@ -131,7 +163,7 @@ describe('handleReading', () => {
 		expect(f.calls[0].system).toContain(`"${names.a}" and "${names.b}"`);
 	});
 
-	it('gives Claude the Western schema for a natal chart', async () => {
+	it('gives the model the Western schema for a natal chart', async () => {
 		const f = fake([text]);
 		await (await handleReading(body, deps(f.stream))).text();
 		expect(f.calls[0].schema).toBe(READING_SCHEMA);
@@ -174,7 +206,9 @@ describe('handleReading', () => {
 
 	it('removes Chinese or Japanese characters that slipped into a reading in another language', async () => {
 		const slipped: Reading = {
-			sections: [{ heading: 'Сила', basis: [], paragraphs: ['Для одного是 простая мысль'], strengths: [], watchOut: [] }],
+			sections: [
+				{ heading: 'Сила', basis: [], paragraphs: ['Для одного是 простая мысль'], strengths: [], watchOut: [] }
+			],
 			summary: 'Итог的 здесь'
 		};
 		const r = await handleReading(body, deps(fake([JSON.stringify(slipped)]).stream));
@@ -182,10 +216,15 @@ describe('handleReading', () => {
 	});
 
 	it('never logs the chart or the reading', async () => {
-		const spies = (['log', 'info', 'warn', 'error', 'debug'] as const).map((k) => vi.spyOn(console, k).mockImplementation(() => {}));
+		const spies = (['log', 'info', 'warn', 'error', 'debug'] as const).map((k) =>
+			vi.spyOn(console, k).mockImplementation(() => {})
+		);
 		await (await handleReading(body, deps(fake([text.slice(0, 80)], new Error('boom')).stream))).text();
 		await (await handleReading(body, deps(fake([], new Error('early')).stream))).text();
-		const printed = spies.flatMap((s) => s.mock.calls.flat()).map(String).join('\n');
+		const printed = spies
+			.flatMap((s) => s.mock.calls.flat())
+			.map(String)
+			.join('\n');
 		expect(printed).not.toMatch(/Strong outside|PLANETS|Gemini|boom|early/);
 	});
 });

@@ -7,7 +7,7 @@ Live at https://natalview.com, in 13 languages.
 ## Principles
 
 - **Free, no signup, no ads.**
-- **Private.** The chart is calculated in the browser. The birth date, time, place and name never leave it. A reading sends only the computed chart (planet positions, houses, aspects), and nothing is stored. A Vedic reading also sends the rulers of the current period and the rounded time left in it, never a date. A question sends the visitor's own words with the chart, and is not stored either.
+- **Private.** The chart is calculated in the browser. The birth date, time, place and name never leave it. A reading sends only the computed chart (planet positions, houses, aspects), and NatalView does not store it. DeepSeek may process requests in China. A Vedic reading also sends the rulers of the current period and the rounded time left in it, never a date. A question sends the visitor's own words with the chart, and NatalView does not store it either.
 - **Accurate.** Swiss Ephemeris, checked in the tests against NASA JPL Horizons, Astronomy Engine and Astro.com charts. AI chats often guess a Moon or Ascendant; here the AI only ever writes from exact positions.
 - **Open source.** AGPL-3.0, as Swiss Ephemeris requires.
 
@@ -36,15 +36,15 @@ Live at https://natalview.com, in 13 languages.
 - At `/astrocartography` (the Map pill over every form): where each of the ten planets was rising, setting, overhead (MC) or underfoot (IC) at the birth minute, as 40 lines (`src/lib/astro/lines.ts`, checked against Astronomy Engine to about 1 km). Needs a birth time: 4 minutes move the lines about 100 km.
 - Places first: pick what they're for (best overall, love, career, home, luck, creativity) and the countries are ranked by their best city, each city scored by how near it lies to that theme's lines (`src/lib/map/places.ts`, 1,600 cities of 300,000 people or more). The map draws only those lines, traced by a laser like the wheel's aspects while the table's rows land, and lights the fitting countries and cities.
 - Picking a city flies into it, lights its built-up area, re-draws its lines with a dotted line and the distance to each, and says why, with what each line brings (`src/lib/content/astro/<lang>.json`) and any hard line near it. Globe or flat map.
-- "Get my city reading": Claude writes what the city may bring, tied to the reader's own chart (one person's map).
+- "Get my city reading": DeepSeek writes what the city may bring, tied to the reader's own chart (one person's map).
 - The map is MapLibre on a basemap that ships with the site (`static/data/map/basemap.pmtiles`, Natural Earth), never a map service (`src/lib/map/engine.ts`).
 - Check a city: the lines within 700 km with distance and side (strong under 300 km), and the Rising and Midheaven there. Cities checked or picked are never sent anywhere, analytics included.
 - A link carries the birth after the `#` like the other pages.
 
 **Reading**
-- "Get my reading" writes a free reading on the page with Anthropic's Claude (Haiku), in the page's language, streamed as it's written.
+- "Get my reading" writes a free reading on the page with DeepSeek Flash, in the page's language. On Chinese pages, readers can select Simplified Chinese, Traditional Chinese or Cantonese. Automatic mode uses Simplified Chinese for charts and follows the language of a question when recognized. The server checks Chinese readings against the chart before display and retries invalid output once. Other languages stream as they are written.
 - Pick a focus: personality, love and relationships, work and purpose, or the year ahead.
-- The reading isn't saved anywhere: copy it or save it as a `.txt` before leaving the page.
+- NatalView doesn't save the reading: copy it or save it as a `.txt` before leaving the page.
 - Limited to a few readings per visitor in a short time, so the free tier stays free.
 
 **Ask your chart**
@@ -113,10 +113,14 @@ npm run check      # type check
 npm run lint       # ESLint and Stylelint across the project
 npm run format     # format changed JS, TS, Svelte and CSS files with Prettier
 npm run verify     # lint, check formatting, type check and run tests
-npm run build      # Vercel build: prerendered pages plus one function for readings
+npm run build      # Vercel build: prerendered pages plus server functions
 ```
 
-Readings need `ANTHROPIC_API_KEY` in the environment (`.env` locally, project settings on Vercel). Without a key, `npm run dev` plays a canned sample reading instead, so the reading view can still be worked on. `READING_OFF=1` turns readings off and shows "Readings are resting right now".
+Website readings and questions use `DEEPSEEK_API_KEY` on Vercel (Preview and Production). Use a funded API account. The OpenAI-compatible SDK connects directly to DeepSeek. There is no provider fallback. Local development without a key uses canned samples. Set `READING_OFF=1` to stop new readings.
+
+The website follows [Anthropic's supported locations](https://www.anthropic.com/legal/supported-regions) as a separate product policy. Review `src/lib/server/reading/regions.ts` when this list changes. The uncached `/api/reading-access` response controls visibility. The POST rechecks Vercel IP geolocation before reading the request. Missing or unknown locations, including unknown Ukrainian regions, fail closed. IP location is approximate. Language and chart birthplaces are irrelevant. Independent hosts need a trusted equivalent before enabling live calls.
+
+The separately authenticated Telegram integration at `/api/chart-reading` uses `ANTHROPIC_API_KEY`. Its server IP cannot identify a Telegram user's location.
 
 - `npm run build:places` rebuilds the city data in `static/data/places/` from GeoNames (downloads about 220 MB into `.cache/`). The result is committed. `npm run check:places` checks its size.
 - `scripts/fetch-horizons.mjs` refreshes the JPL Horizons test fixtures in `tests/fixtures/`.
@@ -135,7 +139,7 @@ Where things live in `src/lib/`:
 | `map/` | The astrocartography map: places ranked by theme, the MapLibre engine, the city check and map links |
 | `result/` | The result page: actions, reading button and view, pair view |
 | `reading/` | What a reading sends (computed chart only) and the client that streams it |
-| `server/reading/` | The one server route (`src/routes/api/reading/`): prompt, Claude call, checks on the output |
+| `server/reading/` | Website reading access policy, prompts, DeepSeek stream and output checks |
 | `export/`, `share/` | Pictures, text for AI, links and sharing |
 | `content/` | Short meanings of placements (`texts/`), houses and aspects (`meanings/`), and the pair summary |
 | `i18n/` | Languages: `messages/<lang>.ts`, `content/texts/<lang>.json` and `content/meanings/<lang>.json` |

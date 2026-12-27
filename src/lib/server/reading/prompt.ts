@@ -29,18 +29,32 @@ export function pairNames(a: ChartPayload, b: ChartPayload, m: Messages): PairNa
 export const personName = (c: ChartPayload, m: Messages): PairNames => ({ a: m.signs[sunSignOf(c)], b: '' });
 
 /** A natal chart or a pair; the Jyotish reading has its own prompt (vedicPrompt.ts). */
-export type WesternRequest = Exclude<ReadingRequest, { mode: 'vedic' } | { mode: 'sky' } | { mode: 'question' } | { mode: 'city' }>;
+export type WesternRequest = Exclude<
+	ReadingRequest,
+	{ mode: 'vedic' } | { mode: 'sky' } | { mode: 'question' } | { mode: 'city' }
+>;
 
 export interface Prompt {
 	system: string;
 	user: string;
 	/** The JSON schema the answer must follow. */
-	schema: Record<string, unknown>;
+	schema: typeof READING_SCHEMA;
 }
 
 export const LANGUAGE_NAMES: Record<Locale, string> = {
-	en: 'English', ru: 'Russian', uk: 'Ukrainian', pl: 'Polish', ro: 'Romanian', it: 'Italian', es: 'Spanish',
-	pt: 'Portuguese (Brazil)', fr: 'French', de: 'German', tr: 'Turkish', zh: 'Simplified Chinese', ja: 'Japanese'
+	en: 'English',
+	ru: 'Russian',
+	uk: 'Ukrainian',
+	pl: 'Polish',
+	ro: 'Romanian',
+	it: 'Italian',
+	es: 'Spanish',
+	pt: 'Portuguese (Brazil)',
+	fr: 'French',
+	de: 'German',
+	tr: 'Turkish',
+	zh: 'Simplified Chinese',
+	ja: 'Japanese'
 };
 
 /** How the site itself speaks to the visitor in each language, so the reading sounds like the rest of the page. */
@@ -65,11 +79,11 @@ export const GENDER_NOTES: Partial<Record<Locale, string>> = {
 	ru: 'In Russian, avoid gendered past tense, short adjectives and participles about the reader: write «тебе важно», «для тебя», «ты умеешь», never «ты сильный/сильная», «ты готов/готова», «ты понял/поняла» or «ты сделал/сделала»; for a partner write «близкий человек» or «человек рядом».',
 	uk: 'In Ukrainian, avoid gendered past tense and adjectives about the reader: write «тобі важливо», «для тебе», «ти вмієш», never «ти сильний/сильна» or «ти зробив/зробила» (write «тобі вдалося»); for a partner write «близька людина».',
 	pl: 'In Polish, avoid gendered past tense and adjectives about the reader: write «jest dla ciebie ważne», «potrafisz», never «jesteś silny/silna» or «zrobiłeś/zrobiłaś»; for a partner write «bliska osoba».',
-	ro: 'In Romanian, avoid adjectives that agree with the reader\'s gender: write «pentru tine contează», «știi să», never «ești puternic/puternică», «ai fost rănit/rănită» or «singur/singură»; for a partner write «persoana iubită».',
-	it: 'In Italian, avoid adjectives and participles that agree with the reader\'s gender: write «per te conta», «sai», never «sei deciso/decisa» or «ti senti amato/amata»; for a partner write «la persona amata» or «chi ti sta accanto», not «il partner».',
-	es: 'In Spanish, avoid adjectives and participles that agree with the reader\'s gender: write «para ti es importante», «sabes», never «eres fuerte y decidido/decidida»; for a partner write «la persona que amas».',
-	pt: 'In Portuguese, avoid adjectives and participles that agree with the reader\'s gender: write «para você é importante», «você sabe», never «você é forte e decidido/decidida»; for a partner write «a pessoa amada» or «quem está ao seu lado».',
-	fr: 'In French, avoid adjectives and participles that agree with the reader\'s gender: write «pour vous, il est important de», «vous savez», never «vous êtes fort/forte» or «déterminé/déterminée»; for a partner write «la personne qui partage votre vie».',
+	ro: "In Romanian, avoid adjectives that agree with the reader's gender: write «pentru tine contează», «știi să», never «ești puternic/puternică», «ai fost rănit/rănită» or «singur/singură»; for a partner write «persoana iubită».",
+	it: "In Italian, avoid adjectives and participles that agree with the reader's gender: write «per te conta», «sai», never «sei deciso/decisa» or «ti senti amato/amata»; for a partner write «la persona amata» or «chi ti sta accanto», not «il partner».",
+	es: "In Spanish, avoid adjectives and participles that agree with the reader's gender: write «para ti es importante», «sabes», never «eres fuerte y decidido/decidida»; for a partner write «la persona que amas».",
+	pt: "In Portuguese, avoid adjectives and participles that agree with the reader's gender: write «para você é importante», «você sabe», never «você é forte e decidido/decidida»; for a partner write «a pessoa amada» or «quem está ao seu lado».",
+	fr: "In French, avoid adjectives and participles that agree with the reader's gender: write «pour vous, il est important de», «vous savez», never «vous êtes fort/forte» or «déterminé/déterminée»; for a partner write «la personne qui partage votre vie».",
 	de: 'In German, avoid gendered role nouns for the reader or a partner: for the reader write «du hast Führungsqualitäten», never «du bist ein geborener Anführer» or «eine Kämpferin»; for a partner write «der Mensch an deiner Seite» or «die Person, die du liebst», never «Partner/Partnerin» («Partnerschaft» is fine).'
 };
 
@@ -91,16 +105,20 @@ export const languageLine = (locale: Locale): string =>
 	(GENDER_NOTES[locale] ? ` ${GENDER_NOTES[locale]}` : '');
 
 // The rules that hold whatever the tradition: shared word for word by the Western and the Jyotish prompt.
-export const RULE_REFLECTION = '- Astrology is a tool for self-reflection here, not a prediction of fate. Never claim certainty about events.';
+export const RULE_REFLECTION =
+	'- Astrology is a tool for self-reflection here, not a prediction of fate. Never claim certainty about events.';
 export const RULE_NO_ADVICE = '- No medical, legal or financial advice. No predictions of death, illness or disaster.';
-export const RULE_NO_GENDER = "- Never assume the reader's gender or the gender of any partner. Speak of \"a partner\", \"someone\", \"the person you love\".";
-export const RULE_LENGTH = '- 5 or 6 sections and a closing summary, about 800 to 1,000 words in all. In languages that need more words or characters, aim for the same reading time.';
+export const RULE_NO_GENDER =
+	'- Never assume the reader\'s gender or the gender of any partner. Speak of "a partner", "someone", "the person you love".';
+export const RULE_LENGTH =
+	'- 5 or 6 sections and a closing summary, about 800 to 1,000 words in all. In languages that need more words or characters, aim for the same reading time.';
 export const RULE_SECTIONS =
 	'- Each section: a short plain-language heading (not just a planet\'s name) and 2 to 4 short paragraphs. In at most two sections, add "strengths" and "watchOut" lists of 2 to 4 short items; leave both empty elsewhere.';
 export const RULE_SUMMARY = '- The summary is one paragraph that ties the reading together.';
 export const RULE_COMPLETE = '- The reading is complete on its own: do not invite questions.';
 export const RULE_PLAIN = '- Warm, concrete, plain language; explain any astrology term in a few words.';
-export const RULE_NO_LONG_DASHES = '- Never use long dashes (— or –) in any language: write a comma, a colon or a new sentence instead. They read as machine-written.';
+export const RULE_NO_LONG_DASHES =
+	'- Never use long dashes (— or –) in any language: write a comma, a colon or a new sentence instead. They read as machine-written.';
 
 /** The rule asking for each mention of the people to be marked, for one person or two. */
 const markRule = (who: string, example: string) =>
@@ -156,7 +174,10 @@ function rules(req: WesternRequest, n: PairNames): string[] {
 					'- Give strengths and frictions both, and how to work with the frictions. Never call a relationship doomed or destined.',
 					...(req.marks
 						? [
-								markRule(`the two people: put ⟦A:…⟧ around each mention of ${n.a} and ⟦B:…⟧ around each mention of ${n.b}`, `⟦A:${n.a}⟧ and ⟦B:${n.b}⟧`)
+								markRule(
+									`the two people: put ⟦A:…⟧ around each mention of ${n.a} and ⟦B:…⟧ around each mention of ${n.b}`,
+									`⟦A:${n.a}⟧ and ⟦B:${n.b}⟧`
+								)
 							]
 						: [])
 				]
@@ -171,19 +192,34 @@ function rules(req: WesternRequest, n: PairNames): string[] {
 
 function unknownTime(req: WesternRequest, n: PairNames): string[] {
 	if (req.mode === 'single') {
-		return req.chart.timeKnown ? [] : ["The birth time is unknown: do not use houses, the Ascendant or the MC, and treat the Moon's sign as approximate."];
+		return req.chart.timeKnown
+			? []
+			: [
+					"The birth time is unknown: do not use houses, the Ascendant or the MC, and treat the Moon's sign as approximate."
+				];
 	}
 	return (['A', 'B'] as const)
 		.filter((who) => !(who === 'A' ? req.a : req.b).timeKnown)
 		.map((who) => (who === 'A' ? n.a : n.b))
-		.map((name) => `${name}'s birth time is unknown: do not use ${name}'s houses, Ascendant or MC, and treat ${name}'s Moon as approximate.`);
+		.map(
+			(name) =>
+				`${name}'s birth time is unknown: do not use ${name}'s houses, Ascendant or MC, and treat ${name}'s Moon as approximate.`
+		);
 }
 
 /** The positions of one chart, in the same line formats as the .txt export, without any birth data. */
 function chartLines(c: ChartPayload): string[] {
 	const out = c.points
 		.filter((p) => p.id !== 'asc' && p.id !== 'mc')
-		.map((p) => [`${BODY[p.id]} ${where(p.lon)}`, p.house !== null ? `house ${p.house}` : '', p.retrograde ? 'retrograde' : ''].filter(Boolean).join(', '));
+		.map((p) =>
+			[
+				`${BODY[p.id]} ${where(p.lon)}`,
+				p.house !== null ? `house ${p.house}` : '',
+				p.retrograde ? 'retrograde' : ''
+			]
+				.filter(Boolean)
+				.join(', ')
+		);
 	const asc = c.points.find((p) => p.id === 'asc');
 	const mc = c.points.find((p) => p.id === 'mc');
 	if (asc && mc) out.push(`ASC ${where(asc.lon)} | MC ${where(mc.lon)}`);
@@ -195,24 +231,45 @@ const signOf = (c: ChartPayload) => {
 	return sun ? ` (Sun in ${SIGN[Math.floor(sun.lon / 30)]})` : '';
 };
 
-const crossLine = (x: CrossAspect) => `A ${BODY[x.a]} ${x.type} B ${BODY[x.b]} (${formatOrb(x.orb)}${x.approx ? ', approximate' : ''})`;
+const crossLine = (x: CrossAspect) =>
+	`A ${BODY[x.a]} ${x.type} B ${BODY[x.b]} (${formatOrb(x.orb)}${x.approx ? ', approximate' : ''})`;
 
 function data(req: WesternRequest, n: PairNames): string {
 	if (req.mode === 'single') return natalChartText(req.chart);
 	return [
-		`PERSON A, called "${n.a}"${signOf(req.a)}`, ...chartLines(req.a), '',
-		`PERSON B, called "${n.b}"${signOf(req.b)}`, ...chartLines(req.b), '',
-		`Settings (both): ${settingsText(req.a.settings, req.a.houseSystemUsed ?? req.b.houseSystemUsed)}`, '',
-		"ASPECTS BETWEEN THE CHARTS (A's body first, orb)", ...req.cross.map(crossLine)
+		`PERSON A, called "${n.a}"${signOf(req.a)}`,
+		...chartLines(req.a),
+		'',
+		`PERSON B, called "${n.b}"${signOf(req.b)}`,
+		...chartLines(req.b),
+		'',
+		`Settings (both): ${settingsText(req.a.settings, req.a.houseSystemUsed ?? req.b.houseSystemUsed)}`,
+		'',
+		"ASPECTS BETWEEN THE CHARTS (A's body first, orb)",
+		...req.cross.map(crossLine)
 	].join('\n');
 }
 
 /** One natal chart as the model reads it: settings, positions, cusps and aspects (shared with the sky prompt). */
 export function natalChartText(c: ChartPayload): string {
-	const out = ['NATAL CHART', `Settings: ${settingsText(c.settings, c.houseSystemUsed)}`, `Birth time: ${c.timeKnown ? 'known' : 'unknown'}`, '', 'PLANETS AND POINTS', ...chartLines(c)];
+	const out = [
+		'NATAL CHART',
+		`Settings: ${settingsText(c.settings, c.houseSystemUsed)}`,
+		`Birth time: ${c.timeKnown ? 'known' : 'unknown'}`,
+		'',
+		'PLANETS AND POINTS',
+		...chartLines(c)
+	];
 	if (c.cusps) out.push('', 'HOUSE CUSPS', c.cusps.map((x, i) => `${i + 1} ${where(x)}`).join(' | '));
 	if (c.aspects.length) {
-		out.push('', 'ASPECTS (orb)', ...c.aspects.map((a) => `${BODY[a.a]} ${a.type} ${BODY[a.b]} (${formatOrb(a.orb)}, ${a.applying ? 'applying' : 'separating'})`));
+		out.push(
+			'',
+			'ASPECTS (orb)',
+			...c.aspects.map(
+				(a) =>
+					`${BODY[a.a]} ${a.type} ${BODY[a.b]} (${formatOrb(a.orb)}, ${a.applying ? 'applying' : 'separating'})`
+			)
+		);
 	}
 	return out.join('\n');
 }
@@ -227,7 +284,9 @@ export function buildPrompt(req: ReadingRequest, names: PairNames = { a: 'A', b:
 	if (req.mode === 'question') throw new Error('a question takes buildQuestionPrompt');
 	if (req.mode === 'city') throw new Error('a city request takes buildCityPrompt');
 	const focus =
-		req.mode === 'single' ? SINGLE_FOCUS[req.topic].replace('the reader', req.marks ? names.a : 'the reader') : PAIR_FOCUS[req.topic];
+		req.mode === 'single'
+			? SINGLE_FOCUS[req.topic].replace('the reader', req.marks ? names.a : 'the reader')
+			: PAIR_FOCUS[req.topic];
 	const system = [...rules(req, names), '', `Focus: ${focus}.`, ...unknownTime(req, names)].join('\n');
 	return { system, user: data(req, names), schema: READING_SCHEMA };
 }

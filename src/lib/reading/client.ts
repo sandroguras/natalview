@@ -1,3 +1,4 @@
+import { chinese } from '$lib/reading/chinese.svelte';
 import type { ReadingEvent, ReadingRequest } from './types';
 
 /**
@@ -17,7 +18,10 @@ export async function fetchReading(
 	try {
 		res = await fetchImpl('/api/reading', {
 			method: 'POST',
-			headers: { 'content-type': 'application/json' },
+			headers: {
+				'content-type': 'application/json',
+				...(req.locale === 'zh' ? { 'x-reading-language': chinese.style } : {})
+			},
 			body: JSON.stringify(req),
 			signal
 		});
@@ -25,7 +29,7 @@ export async function fetchReading(
 		return signal.aborted ? 'aborted' : 'error';
 	}
 	if (res.status === 429) return 'busy';
-	if (res.status === 503) return 'unavailable';
+	if (res.status === 403 || res.status === 503) return 'unavailable';
 	if (!res.ok || !res.body) return 'error';
 
 	const reader = res.body.pipeThrough(new TextDecoderStream()).getReader();

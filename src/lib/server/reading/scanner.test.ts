@@ -12,7 +12,10 @@ const section = (heading: string, extra: Partial<ReadingSection> = {}): ReadingS
 });
 
 const reading: Reading = {
-	sections: [section('Strong outside, sensitive inside', { strengths: ['Steady'], watchOut: ['Hiding hurt'] }), section('A builder')],
+	sections: [
+		section('Strong outside, sensitive inside', { strengths: ['Steady'], watchOut: ['Hiding hurt'] }),
+		section('A builder')
+	],
 	summary: 'All of it, in one paragraph.'
 };
 const text = JSON.stringify(reading);
@@ -36,14 +39,19 @@ describe('SectionScanner', () => {
 		const seen: { at: number; s: ReadingSection }[] = [];
 		for (let i = 0; i < text.length; i++) for (const s of sc.push(text[i])) seen.push({ at: i, s });
 		expect(seen.map((x) => x.s)).toEqual(reading.sections);
-		const firstEnd = text.indexOf(JSON.stringify(reading.sections[0])) + JSON.stringify(reading.sections[0]).length - 1;
+		const firstEnd =
+			text.indexOf(JSON.stringify(reading.sections[0])) + JSON.stringify(reading.sections[0]).length - 1;
 		expect(seen[0].at).toBe(firstEnd);
 		expect(sc.finish()).toEqual(reading);
 	});
 
 	it('is not fooled by braces, brackets, quotes and backslashes inside the text', () => {
 		const tricky: Reading = {
-			sections: [section('Сила «внутри» {не} [снаружи] "quoted" \\ end', { paragraphs: ['a } b ] c { d [', '„Zitat“ \\" still text'] })],
+			sections: [
+				section('Сила «внутри» {не} [снаружи] "quoted" \\ end', {
+					paragraphs: ['a } b ] c { d [', '„Zitat“ \\" still text']
+				})
+			],
 			summary: 'ok'
 		};
 		const sc = new SectionScanner();
@@ -58,8 +66,17 @@ describe('SectionScanner', () => {
 		expect(sc.finish()).toBeNull();
 	});
 
+	it('rejects unknown model values before streaming them', () => {
+		const scanner = new SectionScanner();
+		expect(scanner.push(text.replaceAll('"sun"', '"invented"'))).toEqual([]);
+		expect(scanner.finish()).toBeNull();
+	});
+
 	it('skips a section that is missing a field', () => {
-		const broken = JSON.stringify({ sections: [{ heading: 'x', basis: [], paragraphs: [], strengths: [] }, section('Good')], summary: 's' });
+		const broken = JSON.stringify({
+			sections: [{ heading: 'x', basis: [], paragraphs: [], strengths: [] }, section('Good')],
+			summary: 's'
+		});
 		const sc = new SectionScanner();
 		expect(sc.push(broken)).toEqual([section('Good')]);
 		expect(sc.finish()).toBeNull();
