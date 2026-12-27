@@ -15,7 +15,13 @@ export interface ReadingDeps {
 	/** True when readings are switched off (READING_OFF, or no API key). */
 	off: boolean;
 	/** The model's answer as text chunks; throws on any API failure. */
-	stream: (p: Prompt, signal: AbortSignal, req: ReadingRequest, names?: PairNames) => AsyncIterable<string>;
+	stream: (
+		p: Prompt,
+		signal: AbortSignal,
+		req: ReadingRequest,
+		names?: PairNames,
+		language?: string
+	) => AsyncIterable<string>;
 	/** Aborted when the visitor goes away. */
 	signal: AbortSignal;
 }
@@ -37,6 +43,26 @@ export async function handleReading(raw: string, deps: ReadingDeps): Promise<Res
 		body = JSON.parse(raw);
 	} catch {
 		return json(400, 'bad_request');
+	}
+	// Reading-only language tags do not create site locales or determine regional access.
+	let language: string | undefined;
+	if (body && typeof body === 'object' && 'locale' in body && typeof body.locale === 'string') {
+		switch (body.locale) {
+			case 'zh-Hans':
+			case 'zh-CN':
+				language = 'zh-Hans';
+				break;
+			case 'zh-Hant':
+			case 'zh-TW':
+			case 'zh-HK':
+				language = 'zh-Hant';
+				break;
+			case 'yue':
+			case 'yue-HK':
+				language = 'yue';
+				break;
+		}
+		if (language) body.locale = 'zh';
 	}
 	const req = parseReadingRequest(body);
 	if (!req) return json(400, 'bad_request');
@@ -68,7 +94,7 @@ export async function handleReading(raw: string, deps: ReadingDeps): Promise<Res
 					: req.mode === 'question'
 						? buildQuestionPrompt(req, names?.a ?? null)
 						: buildPrompt(req, names);
-	const chunks = deps.stream(prompt, gone, req, names)[Symbol.asyncIterator]();
+	const chunks = deps.stream(prompt, gone, req, names, language)[Symbol.asyncIterator]();
 	// Wait for the first words before answering 200: a refused key, a spent credit or an outage is a plain 503.
 	let first: IteratorResult<string>;
 	try {

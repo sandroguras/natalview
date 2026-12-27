@@ -42,7 +42,7 @@ Live at https://natalview.com, in 13 languages.
 - A link carries the birth after the `#` like the other pages.
 
 **Reading**
-- "Get my reading" writes a free reading on the page with DeepSeek Flash, in the page's language, streamed as it's written.
+- "Get my reading" writes a free reading on the page with DeepSeek Flash, in the page's language. On Chinese pages, readers can select Simplified Chinese, Traditional Chinese or Cantonese. Automatic mode uses Simplified Chinese for charts and follows the language of a question when recognized. The server checks Chinese readings against the chart before display and retries invalid output once. Other languages stream as they are written.
 - Pick a focus: personality, love and relationships, work and purpose, or the year ahead.
 - NatalView doesn't save the reading: copy it or save it as a `.txt` before leaving the page.
 - Limited to a few readings per visitor in a short time, so the free tier stays free.

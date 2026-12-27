@@ -62,6 +62,23 @@ const events = async (r: Response): Promise<ReadingEvent[]> =>
 		.map((l) => JSON.parse(l));
 
 describe('handleReading', () => {
+	it.each([
+		['zh-TW', 'zh-Hant'],
+		['zh-HK', 'zh-Hant'],
+		['zh-Hant', 'zh-Hant'],
+		['zh-CN', 'zh-Hans'],
+		['yue', 'yue']
+	])('routes %s to Chinese reading output', async (locale, style) => {
+		const r = await handleReading(JSON.stringify({ ...knownTime(), locale }), {
+			...deps(fake([]).stream),
+			stream: (p, _signal, req, _names, language) => {
+				expect(req.locale).toBe('zh');
+				expect(language).toBe(style);
+				return fake([text]).stream(p);
+			}
+		});
+		expect(r.status).toBe(200);
+	});
 	it('refuses a body that is not JSON', async () => {
 		const r = await handleReading('{oops', deps(fake([]).stream));
 		expect(r.status).toBe(400);

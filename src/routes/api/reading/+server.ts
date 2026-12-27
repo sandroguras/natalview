@@ -7,7 +7,7 @@ import type { RequestHandler } from './$types';
 /** Not prerendered: the part of the site that runs on the server (a Vercel function). */
 export const prerender = false;
 
-/** A reading takes up to about a minute to write; the function streams it as it goes. */
+/** A reading takes up to about a minute to write; Chinese output is checked before sending. */
 export const config = { maxDuration: 60 };
 
 export const POST: RequestHandler = async ({ request }) => {
@@ -16,7 +16,7 @@ export const POST: RequestHandler = async ({ request }) => {
 		return new Response(null, { status: allowed ? 503 : 403, headers: { 'cache-control': 'private, no-store' } });
 	return handleReading(await request.text(), {
 		off: false,
-		stream: (prompt, signal, req, names) =>
+		stream: (prompt, signal, req, names, language) =>
 			sample
 				? sampleReadingText(signal, 1000, `${prompt.system}\n${prompt.user}`)
 				: websiteReading(
@@ -24,9 +24,8 @@ export const POST: RequestHandler = async ({ request }) => {
 						apiKey,
 						signal,
 						req,
-						request.headers.get('x-reading-language'),
-						names,
-						req.locale === 'zh' ? 'deepseek-v4-pro' : undefined
+						language ?? request.headers.get('x-reading-language'),
+						names
 					),
 		signal: request.signal
 	});

@@ -28,12 +28,13 @@ describe('production reading access', () => {
 		expect(await available('TW')).toBe(true);
 		expect(await available('US')).toBe(true);
 	});
-	it.each(['CN', 'RU', undefined])(
+	it.each(['CN', 'HK', 'MO', 'RU', undefined])(
 		'blocks %s before reading the body, even after an allowed lookup',
 		async (country) => {
 			expect(await available('US')).toBe(true);
 			expect(await available(country)).toBe(false);
 			const blocked = event(country);
+			blocked.request.headers.set('x-reading-language', 'yue');
 			const response = await POST(blocked as Parameters<typeof POST>[0]);
 			expect(response.status).toBe(403);
 			expect(blocked.request.bodyUsed).toBe(false);

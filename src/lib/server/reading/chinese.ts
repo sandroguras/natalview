@@ -8,7 +8,7 @@ import { isSection } from './schema';
 const styles = {
 	'zh-Hans': '用自然的简体中文写作。',
 	'zh-Hant': '全篇使用自然流暢的繁體中文。',
-	yue: '全篇用香港人日常講嘅廣東話，繁體字，標題同總結都要用地道口語。用「你哋、唔、嘅、喺、畀、諗」，唔好用普通話書面語。'
+	yue: '全篇用香港人日常講嘅廣東話，繁體字，標題同總結都要用地道口語。用「你、唔、嘅、喺、畀、諗」，唔好用普通話書面語。對一個人講「你」，合盤先用「你哋」。'
 };
 type Style = keyof typeof styles;
 export function readingStyle(preference: string | null, question = ''): Style {
@@ -23,9 +23,7 @@ const converters = new Map<Style, ReturnType<typeof Converter>>();
 function converter(style: Style) {
 	let convert = converters.get(style);
 	if (!convert) {
-		convert = Converter(
-			style === 'zh-Hans' ? { from: 'tw', to: 'cn' } : { from: 'cn', to: style === 'yue' ? 'hk' : 'tw' }
-		);
+		convert = Converter(style === 'zh-Hans' ? { from: 'tw', to: 'cn' } : { from: 'cn', to: 'tw' });
 		converters.set(style, convert);
 	}
 	return convert;
@@ -79,6 +77,18 @@ const counts = { single: 5, pair: 5, vedic: 5, sky: 4, city: 3, question: 1 };
 const cantonese = /[嘅喺唔佢咗冇哋嗌乜諗畀啲咁嚟嘢攰]/;
 const technical =
 	/[a-z0-9]|太[阳陽]|月亮|[金木水火土天海冥]王?星|上升点|上升點|天顶|天頂|[一二三四五六七八九十]+(宫|宮|个?月|個月|年後|天后|日後|公里)|相位|合相|四分相|三分相|星座|[羊牛子蟹獅狮女秤蝎蠍手羯瓶魚鱼]座|注定|必然会|必然會/iu;
+// Models sometimes omit the brackets on later mentions. Preserve everyday words such as 指甲.
+export function labelPeople(text: string, names: PairNames, marks: boolean) {
+	return text.replace(
+		/【[甲乙]】|(?<![指盔铠鎧马馬装裝美花护護])[甲乙](?![板虫蟲方级級醇烷状狀类類骨])/gu,
+		(token) => {
+			const a = token.includes('甲');
+			const name = a ? names.a : names.b;
+			if (!name) return token;
+			return marks ? '⟦' + (a ? 'A' : 'B') + ':' + name + '⟧' : name;
+		}
+	);
+}
 function checked(
 	raw: string,
 	req: ReadingRequest,
@@ -101,18 +111,19 @@ function checked(
 	const convert = converter(style);
 	function prose(v: unknown) {
 		if (typeof v !== 'string' || !/[\p{Script=Han}]/u.test(v) || technical.test(v)) throw new Error();
-		return convert(
-			v.trim().replace(/【([甲乙])】/g, (_, id: string) => {
-				const name = id === '甲' ? names?.a : names?.b;
-				if (!name) throw new Error();
-				return 'marks' in req && req.marks ? '⟦' + (id === '甲' ? 'A' : 'B') + ':' + name + '⟧' : name;
-			})
-		);
+		const text = v.trim();
+		const labelled = names ? labelPeople(text, names, 'marks' in req && !!req.marks) : text;
+		// OpenCC treats 吓 as simplified 嚇 and can read 意面 in 意面對 as pasta.
+		if (style === 'zh-Hans') return convert(labelled);
+		return labelled
+			.split(/(吓|面對)/u)
+			.map((part, i) => (i % 2 ? part : convert(part)))
+			.join('');
 	}
 	const sections = value.sections.map((s: unknown) => {
 		if (!s || typeof s !== 'object' || !('basis' in s) || !Array.isArray(s.basis)) throw new Error();
 		const basis = [...new Set(s.basis)].map((id) => (typeof id === 'string' ? refs.get(id) : undefined));
-		const section = { ...s, basis };
+		const section = { strengths: [], watchOut: [], ...s, basis };
 		if (
 			!isSection(section, prompt.schema) ||
 			!section.paragraphs.length ||
@@ -184,8 +195,8 @@ export async function* websiteReading(
 			.split('\n')
 			.filter((line) => line.startsWith('Focus:') || line.includes('birth time is unknown')),
 		'面向不懂占星的读者，亲切、具体、克制。不要命令、诊断、保证结果或邀请追问。未知出生时间时说明局限，不推断不确定的位置。',
-		'每节用短标题，紧扣所选依据，用两到三段描述具体情境、内心动机和可观察的反应。不同节不要重复。可选的优点和提醒各用短句列表，没有就填空数组。最后用一小段总结。',
-		'图表数据由网页在每节单独展示。正文、标题、列表和总结都只写生活体验，不要写任何星体名、星座名、宫位、星盘术语、时间跨度、数字或外文。每节的 basis 数组只能原样复制枚举中的字符串，选最相关的一到四项，没有可选项则留空。',
+		'每节约两百字，用短标题，紧扣所选依据，用两到三段描述具体情境、内心动机和可观察的反应。不同节不要重复。可选的优点和提醒各用短句列表，没有就填空数组。最后用一小段总结。',
+		'图表数据由网页在每节单独展示。正文、标题、列表和总结都只写生活体验，不要写任何星体名、星座名、宫位、星盘术语、时间跨度、数字或外文。每节的 basis 数组只能原样复制枚举中的字符串，选最相关的一到两项，不要拼接或更改编号，没有可选项则留空。',
 		names && req.mode !== 'pair' ? '这是他人的星盘，只用【甲】称呼当事人，不要称为你。' : '',
 		'Exactly ' + n + ' sections. ' + styles[style]
 	].join('\n');
@@ -198,7 +209,9 @@ export async function* websiteReading(
 				{
 					system:
 						system +
-						(attempt ? '\n重新生成，严格核对节数、依据编号和语言，文字不含任何星盘术语或外文。' : ''),
+						(attempt
+							? '\n重新生成，每节只用一个枚举内的简单依据编号，严格核对节数和语言，文字不含任何星盘术语或外文。'
+							: ''),
 					user:
 						req.mode === 'sky'
 							? prompt.user.split('\nCOMING IN THE NEXT 12 MONTHS')[0]

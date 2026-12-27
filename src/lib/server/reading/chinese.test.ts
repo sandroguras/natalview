@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, afterEach } from 'vitest';
-import { readingStyle, references, websiteReading } from './chinese';
+import { labelPeople, readingStyle, references, websiteReading } from './chinese';
 import { knownTime, unknownTime } from './vedicFixture';
 import { buildVedicPrompt } from './vedicPrompt';
 
@@ -37,6 +37,11 @@ describe('Chinese website readings', () => {
 		expect(readingStyle('zh-Hans', '廣東話')).toBe('zh-Hans');
 		expect(readingStyle('arbitrary', '为什么？')).toBe('zh-Hans');
 	});
+	it('uses consistent chart labels with or without brackets', () => {
+		expect(labelPeople('【甲】和乙，甲的指甲。', { a: '狮子座', b: '双子座' }, true)).toBe(
+			'⟦A:狮子座⟧和⟦B:双子座⟧，⟦A:狮子座⟧的指甲。'
+		);
+	});
 	it('excludes unknown lagna and nonexistent periods', () => {
 		const refs = references(unknownTime(null));
 		expect(refs.has('lagna')).toBe(false);
@@ -63,8 +68,8 @@ describe('Chinese website readings', () => {
 		expect(fetch).toHaveBeenCalledTimes(2);
 	});
 	it('normalizes Traditional Chinese and preserves Cantonese', async () => {
-		mock(answer(), answer('sun', '你唔钟意讲嘢。'));
+		mock(answer(), answer('sun', '你唔願意面對，試吓講嘢。'));
 		expect((await read('zh-Hant'))[0]).toContain('你不愛張揚');
-		expect((await read('yue'))[0]).toContain('唔');
+		expect((await read('yue'))[0]).toContain('你唔願意面對，試吓講嘢。');
 	});
 });
