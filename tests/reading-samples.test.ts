@@ -14,7 +14,7 @@ import { LOCALES, type Locale } from '$lib/i18n/locales';
 import { resolveBasis, type BasisContext } from '$lib/reading/basis';
 import { pairRequest, singleRequest } from '$lib/reading/payload';
 import type { ReadingEvent, ReadingRequest, ReadingSection } from '$lib/reading/types';
-import { streamReadingText } from '$lib/server/reading/deepseek';
+import { websiteReading } from '$lib/server/reading/chinese';
 import { handleReading } from '$lib/server/reading/handle';
 
 const OUT = '.cache/readings';
@@ -34,7 +34,8 @@ beforeAll(async () => {
 async function sample(name: string, req: ReadingRequest, ctx: BasisContext) {
 	const res = await handleReading(JSON.stringify(req), {
 		off: false,
-		stream: (p, signal) => streamReadingText(p, process.env.DEEPSEEK_API_KEY ?? '', signal),
+		stream: (p, signal, req, names) =>
+			websiteReading(p, process.env.DEEPSEEK_API_KEY ?? '', signal, req, null, names),
 		signal: new AbortController().signal
 	});
 	expect(res.status, name).toBe(200);

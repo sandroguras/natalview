@@ -1,4 +1,5 @@
 <script lang="ts">
+	import ChineseStyle from '$lib/result/ChineseStyle.svelte';
 	import { readingAccess } from '$lib/reading/access.svelte';
 	import { i18n } from '$lib/i18n/locale.svelte';
 	import type { Chart } from '$lib/astro/types';
@@ -145,6 +146,7 @@
 </script>
 
 {#if readingAccess.available}
+	<ChineseStyle />
 	<ReadingButton mode="pair" topics={PAIR_TOPICS} bind:topic topicName={(t) => msg.pairTopics[t]} {place} />
 {/if}
 <ActionMenus

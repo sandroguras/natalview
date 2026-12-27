@@ -1,5 +1,5 @@
 import { readingAccess } from '$lib/server/reading/access';
-import { streamReadingText } from '$lib/server/reading/deepseek';
+import { websiteReading } from '$lib/server/reading/chinese';
 import { handleReading } from '$lib/server/reading/handle';
 import { sampleReadingText } from '$lib/server/reading/sample';
 import type { RequestHandler } from './$types';
@@ -16,10 +16,10 @@ export const POST: RequestHandler = async ({ request }) => {
 		return new Response(null, { status: allowed ? 503 : 403, headers: { 'cache-control': 'private, no-store' } });
 	return handleReading(await request.text(), {
 		off: false,
-		stream: (prompt, signal) =>
+		stream: (prompt, signal, req, names) =>
 			sample
 				? sampleReadingText(signal, 1000, `${prompt.system}\n${prompt.user}`)
-				: streamReadingText(prompt, apiKey, signal),
+				: websiteReading(prompt, apiKey, signal, req, request.headers.get('x-reading-language'), names),
 		signal: request.signal
 	});
 };

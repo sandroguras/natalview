@@ -1,3 +1,4 @@
+import { chinese } from '$lib/reading/chinese.svelte';
 // The readings written during one page visit. In memory only: a refresh or a new chart loses them (owner's decision).
 import { untrack } from 'svelte';
 import { SvelteMap } from 'svelte/reactivity';
@@ -69,6 +70,7 @@ export class ReadingSession {
 	private current = $state<string | null>(null);
 	private entries = new SvelteMap<string, ReadingEntry>();
 	private controllers = new Map<string, AbortController>();
+	private lastStyle = '';
 	private locale: Locale = 'en';
 	/** The single chart is a saved person's, not the visitor's: its readings are about them, by name (see marks.ts). */
 	private other = $state(false);
@@ -93,10 +95,12 @@ export class ReadingSession {
 		// Read without tracking and write only on a real change: the page calls this from an effect with a new object
 		// each time, and writing the same thing back would make that effect run again, endlessly.
 		const prev = untrack(() => this.context);
-		const same = sameSource(prev, ctx) && locale === this.locale;
+		const style = locale === 'zh' ? chinese.style : '';
+		const same = sameSource(prev, ctx) && locale === this.locale && style === this.lastStyle;
 		if (!same) this.reset();
 		if (!same || !sameView(prev, ctx)) this.context = ctx;
 		this.locale = locale;
+		this.lastStyle = style;
 		// Saving the chart, or marking it as one's own, keeps the readings already written: each kind has its own.
 		if (untrack(() => this.other) !== other) this.other = other;
 	}
@@ -105,7 +109,9 @@ export class ReadingSession {
 	private key(topic: AnyTopic, ctx: ReadingSource | null = this.context): string {
 		if (ctx?.mode === 'sky') return `sky|${ctx.day}|${topic}`;
 		if (ctx?.mode === 'city') return `city|${ctx.city.name}|${ctx.city.country}|${topic}`;
-		return ctx?.mode === 'pair' ? `pair|${topic}` : `chart${ctx?.mode === 'single' && this.other ? '|other' : ''}|${topic}`;
+		return ctx?.mode === 'pair'
+			? `pair|${topic}`
+			: `chart${ctx?.mode === 'single' && this.other ? '|other' : ''}|${topic}`;
 	}
 
 	/** Whether this topic has a reading being written or finished (the button then says "Open"). */
@@ -125,9 +131,18 @@ export class ReadingSession {
 		// A sky reading's sky is built now, when it is asked for, and kept with the entry.
 		const sky = ctx.mode === 'sky' ? ctx.payload() : null;
 		const entryCtx: BasisContext =
-			ctx.mode === 'sky' ? { mode: 'sky', chart: ctx.chart, sky: sky! } : ctx.mode === 'city' ? { mode: 'city', chart: ctx.chart } : ctx;
+			ctx.mode === 'sky'
+				? { mode: 'sky', chart: ctx.chart, sky: sky! }
+				: ctx.mode === 'city'
+					? { mode: 'city', chart: ctx.chart }
+					: ctx;
 		const entry = $state<ReadingEntry>({
-			topic, status: 'writing', sections: [], summary: null, reason: null, ctx: entryCtx,
+			topic,
+			status: 'writing',
+			sections: [],
+			summary: null,
+			reason: null,
+			ctx: entryCtx,
 			dateLabel: ctx.mode === 'sky' ? ctx.dateLabel : undefined,
 			cityLabel: ctx.mode === 'city' ? ctx.cityLabel : undefined,
 			fileLabel: ctx.mode === 'city' ? ctx.fileLabel : undefined
@@ -145,7 +160,13 @@ export class ReadingSession {
 				: ctx.mode === 'vedic'
 					? vedicRequest(ctx.chart, topic as ReadingTopic, this.locale, jdNow())
 					: ctx.mode === 'sky'
-						? { mode: 'sky' as const, topic: topic as SkyTopic, locale: this.locale, chart: chartPayload(ctx.chart), sky: sky! }
+						? {
+								mode: 'sky' as const,
+								topic: topic as SkyTopic,
+								locale: this.locale,
+								chart: chartPayload(ctx.chart),
+								sky: sky!
+							}
 						: ctx.mode === 'city'
 							? cityRequest(ctx.chart, topic as ThemeKey, this.locale, ctx.city)
 							: pairRequest(ctx.a, ctx.b, ctx.cross, topic as PairTopic, this.locale, true);

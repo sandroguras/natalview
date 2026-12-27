@@ -1,3 +1,4 @@
+import { chinese } from '$lib/reading/chinese.svelte';
 // The questions asked about the chart on screen during one page visit. In memory only, like the readings: another
 // chart, another language or a refresh starts afresh. Only the times of finished answers are kept (limit.ts).
 import { track } from '$lib/analytics';
@@ -36,6 +37,7 @@ export class QuestionSession {
 	/** When this browser's recent answers were written (ms), for the free questions left. */
 	times = $state<number[]>([]);
 	private chart: Chart | null = null;
+	private lastStyle = '';
 	private locale: Locale = 'en';
 	private other = false;
 	private controllers = new Set<AbortController>();
@@ -55,9 +57,11 @@ export class QuestionSession {
 	 * (as the readings are kept) and only changes how the next question is asked.
 	 */
 	setSource(chart: Chart | null, locale: Locale, other: boolean): void {
-		if (chart !== this.chart || locale !== this.locale) this.reset();
+		const style = locale === 'zh' ? chinese.style : '';
+		if (chart !== this.chart || locale !== this.locale || style !== this.lastStyle) this.reset();
 		this.chart = chart;
 		this.locale = locale;
+		this.lastStyle = style;
 		this.other = other;
 	}
 
@@ -86,7 +90,15 @@ export class QuestionSession {
 			track('question_limit', { mode });
 			return false;
 		}
-		this.answers.unshift({ id: this.next++, question, status: 'writing', sections: [], summary: null, reason: null, chart });
+		this.answers.unshift({
+			id: this.next++,
+			question,
+			status: 'writing',
+			sections: [],
+			summary: null,
+			reason: null,
+			chart
+		});
 		// The proxied entry, so the stream's writes show on the page.
 		const entry = this.answers[0];
 		const ac = new AbortController();

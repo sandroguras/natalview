@@ -1,19 +1,26 @@
 import OpenAI from 'openai';
 import type { Prompt } from './prompt';
 
+export type DeepSeekModel = 'deepseek-flash' | 'deepseek-v4-pro';
+export class TruncatedReading extends Error {}
 export const READING_MODEL = 'deepseek-flash';
 
 /** DeepSeek's OpenAI-compatible JSON stream. JSON mode alone doesn't enforce the schema. */
-export async function* streamReadingText(prompt: Prompt, apiKey: string, signal: AbortSignal): AsyncIterable<string> {
+export async function* streamReadingText(
+	prompt: Omit<Prompt, 'schema'> & { schema: object },
+	apiKey: string,
+	signal: AbortSignal,
+	model: DeepSeekModel = READING_MODEL
+): AsyncIterable<string> {
 	const client = new OpenAI({
 		apiKey,
 		baseURL: 'https://api.deepseek.com',
 		timeout: 55_000,
-		maxRetries: 1,
+		maxRetries: 0,
 		logLevel: 'off'
 	});
 	const params = {
-		model: READING_MODEL,
+		model,
 		stream: true,
 		thinking: { type: 'disabled' },
 		max_tokens: 8000,
@@ -36,6 +43,7 @@ export async function* streamReadingText(prompt: Prompt, apiKey: string, signal:
 	for await (const chunk of stream) {
 		const choice = chunk.choices[0];
 		if (choice?.delta.content) yield choice.delta.content;
+		if (choice?.finish_reason === 'length') throw new TruncatedReading('Incomplete reading');
 		if (choice?.finish_reason) finished = choice.finish_reason === 'stop';
 	}
 	if (!finished) throw new Error('Incomplete reading');

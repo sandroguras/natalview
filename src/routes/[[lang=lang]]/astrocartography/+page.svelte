@@ -1,4 +1,5 @@
 <script lang="ts">
+	import ChineseStyle from '$lib/result/ChineseStyle.svelte';
 	import { readingAccess } from '$lib/reading/access.svelte';
 	import { onMount, tick, untrack } from 'svelte';
 	import { track } from '$lib/analytics';
@@ -835,6 +836,7 @@
 			{/each}
 		{/if}
 		{#if readingAccess.available && citySource}
+			<ChineseStyle />
 			<!-- What the city may bring, written by DeepSeek from its lines and the reader's chart. -->
 			<button type="button" class="read" onclick={readCity}>
 				{reading.has(theme) ? am.reading.open : am.reading.get}<span>{msg.reading.sub(am.themes[theme])}</span>

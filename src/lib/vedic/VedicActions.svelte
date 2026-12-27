@@ -1,4 +1,5 @@
 <script lang="ts">
+	import ChineseStyle from '$lib/result/ChineseStyle.svelte';
 	import { readingAccess } from '$lib/reading/access.svelte';
 	import { flushSync, mount, tick, unmount } from 'svelte';
 	import { track } from '$lib/analytics';
@@ -136,6 +137,7 @@
 
 <!-- The reading works with or without a birth time: without one it rests on what holds all day. -->
 {#if readingAccess.available}
+	<ChineseStyle />
 	<ReadingButton mode="single" topics={READING_TOPICS} bind:topic topicName={(t) => msg.topics[t]} {place} />
 {/if}
 <ActionMenus

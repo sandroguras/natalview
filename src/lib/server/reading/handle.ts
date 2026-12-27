@@ -1,8 +1,8 @@
 // The reading endpoint's logic, apart from SvelteKit and the SDK so it can be tested with a fake model.
 // Nothing is stored, and nothing about the chart or the reading is logged.
-import type { ReadingEvent } from '$lib/reading/types';
+import type { ReadingEvent, ReadingRequest } from '$lib/reading/types';
 import { loadMessages } from '$lib/i18n';
-import { buildPrompt, pairNames, personName, type Prompt } from './prompt';
+import { buildPrompt, pairNames, personName, type Prompt, type PairNames } from './prompt';
 import { buildVedicPrompt } from './vedicPrompt';
 import { buildSkyPrompt } from './skyPrompt';
 import { buildCityPrompt } from './cityPrompt';
@@ -15,7 +15,7 @@ export interface ReadingDeps {
 	/** True when readings are switched off (READING_OFF, or no API key). */
 	off: boolean;
 	/** The model's answer as text chunks; throws on any API failure. */
-	stream: (p: Prompt, signal: AbortSignal) => AsyncIterable<string>;
+	stream: (p: Prompt, signal: AbortSignal, req: ReadingRequest, names?: PairNames) => AsyncIterable<string>;
 	/** Aborted when the visitor goes away. */
 	signal: AbortSignal;
 }
@@ -68,7 +68,7 @@ export async function handleReading(raw: string, deps: ReadingDeps): Promise<Res
 					: req.mode === 'question'
 						? buildQuestionPrompt(req, names?.a ?? null)
 						: buildPrompt(req, names);
-	const chunks = deps.stream(prompt, gone)[Symbol.asyncIterator]();
+	const chunks = deps.stream(prompt, gone, req, names)[Symbol.asyncIterator]();
 	// Wait for the first words before answering 200: a refused key, a spent credit or an outage is a plain 503.
 	let first: IteratorResult<string>;
 	try {
