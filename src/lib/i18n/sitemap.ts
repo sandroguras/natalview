@@ -1,4 +1,4 @@
-import { BLOG, GUIDES } from '$lib/content/guides';
+import { BLOG, GUIDES, guidePath } from '$lib/content/guides';
 import { SITE_URL } from '$lib/site';
 import { LOCALES, SITE_PAGES, pagePath } from './locales';
 
@@ -8,7 +8,7 @@ export function sitemapXml(): string {
 	const paths = [
 		...SITE_PAGES.flatMap((page) => LOCALES.map((l) => pagePath(l, page))),
 		BLOG.path,
-		...GUIDES.map((g) => g.path)
+		...GUIDES.flatMap((g) => (g.translated ? LOCALES.map((l) => guidePath(g, l)) : [g.path]))
 	];
 	const urls = paths.map((path) => `  <url>\n    <loc>${SITE_URL}${path}</loc>\n  </url>`);
 	return (

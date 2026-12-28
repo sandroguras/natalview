@@ -15,7 +15,7 @@ export interface Head {
  * Open Graph locale per language. Without og:site_name a preview makes the name up from the domain
  * ("Natalview"), next to "NatalView" in the title.
  */
-const OG_LOCALE: Record<Locale, string> = {
+export const OG_LOCALE: Record<Locale, string> = {
 	en: 'en_US',
 	ru: 'ru_RU',
 	uk: 'uk_UA',

@@ -6,7 +6,7 @@ import { julianDayUT } from '$lib/astro/julian';
 import { DEFAULT_SETTINGS } from '$lib/astro/types';
 import { buildAiText } from '$lib/export/aiText';
 import en from '$lib/i18n/messages/en';
-import { AI_GUIDE, AI_GUIDE_SAMPLE, AI_GUIDE_TEST, BLOG, GUIDES, articleJsonLd } from './guides';
+import { AI_GUIDE, AI_GUIDE_SAMPLE, AI_GUIDE_TEST, BLOG, GUIDES, guideSource, articleJsonLd } from './guides';
 
 /** The file a reader gets for the guide's invented person: Lisbon as picked from the site's own list, default settings. */
 let file: string[];
@@ -24,7 +24,7 @@ beforeAll(async () => {
 describe('guides', () => {
 	for (const g of [BLOG, ...GUIDES]) {
 		it(`${g.path} has a page, and a title and description that fit in search results`, () => {
-			expect(existsSync(`src/routes${g.path}/+page.svelte`)).toBe(true);
+			expect(existsSync(guideSource(g))).toBe(true);
 			expect(g.title.length).toBeGreaterThanOrEqual(50);
 			expect(g.title.length).toBeLessThanOrEqual(60);
 			expect(g.social.length).toBeGreaterThanOrEqual(80);

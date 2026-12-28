@@ -1,6 +1,6 @@
+import { HREFLANG, type Locale } from '$lib/i18n/locales';
 /**
- * The site's guides: articles in English only, each at its own address under /blog. They are not site pages
- * (SITE_PAGES): no language versions, so no hreflang and no redirect by browser language. Their prose is in the page
+ * The site's articles live under /blog. Translations append the locale to the article path. Their prose is in the page
  * itself; here is what other code needs too (the sitemap, the link under the tools, the tests).
  */
 export interface GuidePage {
@@ -16,6 +16,7 @@ export interface GuidePage {
 export interface Guide extends GuidePage {
 	/** The day it first went out, YYYY-MM-DD. */
 	published: string;
+	translated?: boolean;
 }
 
 export const AI_GUIDE: Guide = {
@@ -29,8 +30,33 @@ export const AI_GUIDE: Guide = {
 	published: '2026-12-13'
 };
 
+export const ADVANCED_GUIDE: Guide = {
+	path: '/blog/advanced-settings',
+	translated: true,
+	heading: 'Custom orbs, aspect toggles and four new asteroids',
+	title: 'Custom aspect orbs and four new asteroids | NatalView',
+	description:
+		'Choose which aspects appear in Natal and Match, set your own orbs and add Ceres, Pallas, Juno or Vesta. See when a 95° angle counts as a square.',
+	social: 'Explore custom orbs, choose the aspects in your chart and add Ceres, Pallas, Juno and Vesta.',
+	image: '/brand/og/advanced-settings-en.jpg',
+	published: '2026-12-28'
+};
+
+export function guideSource(guide: GuidePage) {
+	return (
+		'src/routes' +
+		guide.path +
+		('translated' in guide && guide.translated ? '/[[lang=lang]]' : '') +
+		'/+page.svelte'
+	);
+}
+
+export function guidePath(guide: Guide, locale: Locale): GuidePage['path'] {
+	return guide.translated && locale !== 'en' ? `${guide.path}/${locale}` : guide.path;
+}
+
 /** Newest first: the order of the list. */
-export const GUIDES: readonly Guide[] = [AI_GUIDE];
+export const GUIDES: readonly Guide[] = [ADVANCED_GUIDE, AI_GUIDE];
 
 /** The list of the guides, "Blog" on the site (the link in the header and the footer). */
 export const BLOG: GuidePage = {
@@ -38,9 +64,9 @@ export const BLOG: GuidePage = {
 	social: 'Learn how to calculate your birth chart, understand placements and check an AI reading.',
 	image: '/brand/og/guides-en.jpg',
 	heading: 'Blog',
-	title: 'Guides to reading your birth chart with AI | NatalView',
+	title: 'Birth chart guides, settings and AI readings | NatalView',
 	description:
-		'Plain guides to birth charts: how to get an exact chart, what to ask ChatGPT or Claude about it, and how to check the answer.'
+		'Learn how to read a birth chart, choose aspects and asteroids, adjust orbs, and check what ChatGPT or Claude says about your chart.'
 };
 
 /**
@@ -82,7 +108,7 @@ Moon trine MC (0°05', separating)
 ...`;
 
 /** Article structured data (schema.org), ready to sit inside a script tag: "<" is escaped, as in faqJsonLd. */
-export function articleJsonLd(guide: Guide, site: { name: string; url: string }): string {
+export function articleJsonLd(guide: Guide, site: { name: string; url: string }, locale: Locale = 'en'): string {
 	const publisher = { '@type': 'Organization', name: site.name, url: `${site.url}/` };
 	return JSON.stringify({
 		'@context': 'https://schema.org',
@@ -91,7 +117,7 @@ export function articleJsonLd(guide: Guide, site: { name: string; url: string })
 		description: guide.description,
 		image: site.url + guide.image,
 		datePublished: guide.published,
-		inLanguage: 'en',
+		inLanguage: HREFLANG[locale],
 		mainEntityOfPage: site.url + guide.path,
 		author: publisher,
 		publisher

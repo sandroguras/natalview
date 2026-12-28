@@ -1,8 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { BLOG, GUIDES } from '$lib/content/guides';
+import { LOCALES } from './locales';
+import { BLOG, GUIDES, ADVANCED_GUIDE, guidePath } from '$lib/content/guides';
 
-/** English only: the blog's list and its guides. */
-const ENGLISH = [BLOG, ...GUIDES];
+const paths = [
+	BLOG.path,
+	...GUIDES.map((g) => g.path),
+	...LOCALES.filter((l) => l !== 'en').map((l) => guidePath(ADVANCED_GUIDE, l))
+];
 import { sitemapXml } from './sitemap';
 
 describe('sitemapXml', () => {
@@ -11,9 +15,9 @@ describe('sitemapXml', () => {
 	const entries = xml.split('<url>').slice(1);
 
 	it('lists the home, compatibility, Vedic and map pages in all 13 languages, the blog and each guide once', () => {
-		expect(locs).toHaveLength(52 + ENGLISH.length);
-		for (const g of ENGLISH)
-			expect(locs.filter((l) => l.endsWith(g.path))).toEqual([`https://natalview.com${g.path}`]);
+		expect(locs).toHaveLength(52 + paths.length);
+		for (const path of paths)
+			expect(locs.filter((l) => l.endsWith(path))).toEqual([`https://natalview.com${path}`]);
 		expect(locs).toContain('https://natalview.com/');
 		expect(locs).toContain('https://natalview.com/compatibility/');
 		expect(locs).toContain('https://natalview.com/ru/compatibility/');
@@ -28,7 +32,7 @@ describe('sitemapXml', () => {
 				'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
 			)
 		).toBe(true);
-		expect(entries).toHaveLength(52 + ENGLISH.length);
+		expect(entries).toHaveLength(52 + paths.length);
 		expect(xml).not.toContain('<lastmod>');
 		for (const e of entries) expect(e).toMatch(/^\n {4}<loc>[^<]+<\/loc>\n {2}<\/url>\n/);
 		expect(xml).not.toContain('xhtml');
