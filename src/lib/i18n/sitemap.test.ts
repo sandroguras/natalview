@@ -5,7 +5,7 @@ import { LOCALES } from './locales';
 const paths = [
 	...LOCALES.flatMap((l) => {
 		const base = l === 'en' ? '/blog/' : `/${l}/blog/`;
-		return [base, base + 'advanced-settings/', base + 'birth-chart-chatgpt/'];
+		return [base, base + 'birth-chart-aspects-orbs-and-asteroids/', base + 'birth-chart-chatgpt/'];
 	})
 ];
 
@@ -43,13 +43,16 @@ describe('sitemapXml', () => {
 });
 
 describe('legacy blog URLs', () => {
-	it('keeps the Vercel 301 language pattern in sync with the translated routes', async () => {
+	it('redirects both old language positions and English directly to the new article', async () => {
 		const { redirects } = await import('../../../vercel.json');
-		const rule = redirects.find((r) => r.source.startsWith('/blog/advanced-settings/:lang'));
-		expect(rule).toEqual({
-			source: `/blog/advanced-settings/:lang(${LOCALES.filter((l) => l !== 'en').join('|')})(/)?`,
-			destination: '/:lang/blog/advanced-settings/',
-			statusCode: 301
-		});
+		const lang = `:lang(${LOCALES.filter((l) => l !== 'en').join('|')})`;
+		const path = '/blog/birth-chart-aspects-orbs-and-asteroids/';
+		for (const [source, destination] of [
+			['/blog/advanced-settings', path],
+			[`/${lang}/blog/advanced-settings`, '/:lang' + path],
+			[`/blog/advanced-settings/${lang}`, '/:lang' + path]
+		]) {
+			expect(redirects).toContainEqual({ source: source + '(/)?', destination, statusCode: 308 });
+		}
 	});
 });

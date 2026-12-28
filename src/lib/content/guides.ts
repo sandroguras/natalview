@@ -48,7 +48,7 @@ export const aiHeadings: Record<Locale, string> = {
 };
 
 export const ADVANCED_GUIDE: Guide = {
-	path: '/blog/advanced-settings/',
+	path: '/blog/birth-chart-aspects-orbs-and-asteroids/',
 	translated: true,
 	heading: 'Custom orbs, aspect toggles and four new asteroids',
 	title: 'Custom orbs, aspects and four asteroids | NatalView',

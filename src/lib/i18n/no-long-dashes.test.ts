@@ -34,7 +34,7 @@ describe('no long dashes in copy', () => {
 		'src/lib/content/guides.ts',
 		'src/routes/(blog)/[[lang=lang]]/blog/indexCopy.ts',
 		'src/routes/(blog)/[[lang=lang]]/blog/birth-chart-chatgpt/article.ts',
-		'src/routes/(blog)/[[lang=lang]]/blog/advanced-settings/article.ts',
+		'src/routes/(blog)/[[lang=lang]]/blog/birth-chart-aspects-orbs-and-asteroids/article.ts',
 		...[BLOG, ...GUIDES].map((g) => guideSource(g))
 	]) {
 		it(file, () => expect(dashedLines(readFileSync(file, 'utf8'))).toEqual([]));
