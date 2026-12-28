@@ -17,6 +17,7 @@ Live at https://natalview.com, in 13 languages.
 - Astrolabe-style wheel that builds itself in a short animation, light and dark theme. On phones the empty form's wheel is smaller, so the form starts on the first screen; the cast chart grows it to full size.
 - Full data table: planets, Node, Lilith, Chiron, Fortune, Vertex, ASC and MC, houses, retrograde marks, aspects with orbs (applying or separating), elements and modes. Tap a planet for what its sign and house mean, or an aspect for what the two planets mean together.
 - Settings: tropical or sidereal (Lahiri) zodiac, seven house systems, mean or true node.
+- Advanced settings for Natal and Match: turn each of the five major aspects on or off, set its orb from 0° (exact only) to 15° in half-degree steps or keep the automatic limits, and optionally add Ceres, Pallas, Juno and Vesta. Both people use the first chart’s settings. Choices are remembered in this browser. Reset restores the defaults.
 - Unknown birth time: the chart is still cast, without houses and Ascendant.
 - Births from 1800 to 2399, with historical time zones, daylight-saving gaps and overlaps.
 - Places from GeoNames (towns of 1,000+ people, with former names), or coordinates by hand.

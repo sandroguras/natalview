@@ -5,6 +5,10 @@ export const checkedOnPhone: string[] = ['buttons.copyLink'];
 
 /** Key paths that are rightly identical to English in this language (e.g. a planet name). */
 export const sameAsEnglish: string[] = [
+	'bodies.vesta',
+	'bodies.juno',
+	'bodies.pallas',
+	'bodies.ceres',
 	'pair.numbered',
 	'pair.orb',
 	'reading.orb',
@@ -102,6 +106,14 @@ const tr: Messages = {
 		gapUse: (time: string) => `${time} olarak kullan`,
 		outOfRange: '1 Ocak 1900 ile bugün arasında bir doğum tarihi gir.',
 		settings: 'Ayarlar',
+		advanced: 'Gelişmiş ayarlar',
+		resetAdvanced: 'Sıfırla',
+		orbs: 'Açılar ve orblar',
+		orbHint:
+			'Orb, tam açıdan izin verilen sapmadır. Otomatik mod her gök cismi çifti için standart sınırları kullanır.',
+		autoOrb: 'Oto',
+		asteroids: 'Asteroitler',
+		customAdvanced: 'Özel',
 		zodiac: 'Zodyak',
 		tropical: 'Tropikal',
 		sidereal: 'Sideral (Lahiri)',
@@ -363,6 +375,10 @@ const tr: Messages = {
 		node: 'Ay Düğümü',
 		lilith: 'Lilith',
 		chiron: 'Kiron',
+		ceres: 'Ceres',
+		pallas: 'Pallas',
+		juno: 'Juno',
+		vesta: 'Vesta',
 		fortune: 'Şans Noktası',
 		vertex: 'Vertex',
 		asc: 'ASC',

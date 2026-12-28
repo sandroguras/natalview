@@ -1,22 +1,46 @@
 import { describe, expect, it } from 'vitest';
 import { DEFAULT_SETTINGS } from '$lib/astro/types';
 import type { BirthFormValue } from '$lib/form/types';
-import { addPerson, forgetPerson, ordered, PEOPLE_KEY, readPeople, renamePerson, sameBirth, samePerson, setMe, writePeople, type Person } from './people';
+import {
+	addPerson,
+	forgetPerson,
+	ordered,
+	PEOPLE_KEY,
+	readPeople,
+	renamePerson,
+	sameBirth,
+	samePerson,
+	setMe,
+	writePeople,
+	type Person
+} from './people';
 
 // Made-up births, as everywhere in the tests.
 const lisbon = { id: 2267057, label: 'Lisbon, Portugal', lat: 38.71667, lon: -9.13333, tz: 'Europe/Lisbon' };
 const porto = { id: 2735943, label: 'Porto, Portugal', lat: 41.14961, lon: -8.61099, tz: 'Europe/Lisbon' };
-const form = (date: string, time: string | null, place = lisbon): BirthFormValue => ({ date, time, place, settings: { ...DEFAULT_SETTINGS } });
+const form = (date: string, time: string | null, place = lisbon): BirthFormValue => ({
+	date,
+	time,
+	place,
+	settings: { ...DEFAULT_SETTINGS }
+});
 const signs = { sun: 2, moon: 3, asc: null };
 const memory = () => {
 	const m = new Map<string, string>();
-	return { getItem: (k: string) => m.get(k) ?? null, setItem: (k: string, v: string) => void m.set(k, v), removeItem: (k: string) => void m.delete(k), m };
+	return {
+		getItem: (k: string) => m.get(k) ?? null,
+		setItem: (k: string, v: string) => void m.set(k, v),
+		removeItem: (k: string) => void m.delete(k),
+		m
+	};
 };
 
 describe('samePerson', () => {
 	const a = form('1992-06-03', '07:40');
 	it('blocks the same person even with different chart settings or a manual offset', () => {
-		expect(samePerson(a, { ...a, settings: { ...a.settings, houseSystem: 'koch' }, offsetOverrideMinutes: 60 })).toBe(true);
+		expect(
+			samePerson(a, { ...a, settings: { ...a.settings, houseSystem: 'koch' }, offsetOverrideMinutes: 60 })
+		).toBe(true);
 		expect(samePerson(a, { ...a, place: { ...lisbon, id: null } })).toBe(true);
 	});
 	it('handles unknown times and incomplete forms', () => {
@@ -30,10 +54,21 @@ describe('samePerson', () => {
 });
 
 describe('sameBirth', () => {
-	it('matches the same date, time, place and settings', () => expect(sameBirth(form('1992-06-03', '07:40'), form('1992-06-03', '07:40'))).toBe(true));
-	it('tells another time apart', () => expect(sameBirth(form('1992-06-03', '07:40'), form('1992-06-03', '07:41'))).toBe(false));
-	it('tells an unknown time apart', () => expect(sameBirth(form('1992-06-03', null), form('1992-06-03', '12:00'))).toBe(false));
-	it('tells another place apart', () => expect(sameBirth(form('1992-06-03', '07:40'), form('1992-06-03', '07:40', porto))).toBe(false));
+	it('matches the same date, time, place and settings', () =>
+		expect(sameBirth(form('1992-06-03', '07:40'), form('1992-06-03', '07:40'))).toBe(true));
+	it('tells another time apart', () =>
+		expect(sameBirth(form('1992-06-03', '07:40'), form('1992-06-03', '07:41'))).toBe(false));
+	it('tells an unknown time apart', () =>
+		expect(sameBirth(form('1992-06-03', null), form('1992-06-03', '12:00'))).toBe(false));
+	it('tells another place apart', () =>
+		expect(sameBirth(form('1992-06-03', '07:40'), form('1992-06-03', '07:40', porto))).toBe(false));
+	it('distinguishes advanced chart settings without treating them as a new partner', () => {
+		const a = form('1992-06-03', '07:40');
+		const b = form('1992-06-03', '07:40');
+		b.settings.advanced = { disabled: [], orbs: { trine: 2 }, asteroids: ['ceres'] };
+		expect(sameBirth(a, b)).toBe(false);
+		expect(samePerson(a, b)).toBe(true);
+	});
 	it('tells other settings apart', () => {
 		const b = form('1992-06-03', '07:40');
 		b.settings.houseSystem = 'koch';
@@ -92,7 +127,14 @@ describe('storage', () => {
 		expect(readPeople(s)).toEqual([]);
 	});
 	it('reports a refused write', () => {
-		const s = { ...memory(), setItem: () => { throw new Error('quota'); } };
-		expect(writePeople(addPerson([], { name: 'Me', me: true, form: form('1992-06-03', '07:40'), signs }).people, s)).toBe(false);
+		const s = {
+			...memory(),
+			setItem: () => {
+				throw new Error('quota');
+			}
+		};
+		expect(
+			writePeople(addPerson([], { name: 'Me', me: true, form: form('1992-06-03', '07:40'), signs }).people, s)
+		).toBe(false);
 	});
 });

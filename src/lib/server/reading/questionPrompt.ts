@@ -13,14 +13,18 @@ import {
 	otherPersonRules,
 	type Prompt
 } from './prompt';
-import { READING_SCHEMA } from './schema';
+import { readingSchemaFor } from './schema';
 
 /**
  * The question as it goes into the prompt: angle brackets out, so it can never close its own <question> tag, and
  * runs of blank lines and spaces closed up. The endpoint has already held it to QUESTION_MAX_CHARS.
  */
 export const questionText = (q: string) =>
-	q.replace(/[<>]/g, ' ').replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim();
+	q
+		.replace(/[<>]/g, ' ')
+		.replace(/[ \t]+/g, ' ')
+		.replace(/\n{3,}/g, '\n\n')
+		.trim();
 
 function rules(locale: Locale, name: string | null): string[] {
 	return [
@@ -51,8 +55,12 @@ function rules(locale: Locale, name: string | null): string[] {
 /** The prompt for a question; a saved person's chart also needs their name (personName in prompt.ts). */
 export function buildQuestionPrompt(req: QuestionRequest, name: string | null = null): Prompt {
 	const named = req.marks ? name : null;
-	const time = req.chart.timeKnown ? [] : ["The birth time is unknown: do not use houses, the Ascendant or the MC, and treat the Moon's sign as approximate."];
+	const time = req.chart.timeKnown
+		? []
+		: [
+				"The birth time is unknown: do not use houses, the Ascendant or the MC, and treat the Moon's sign as approximate."
+			];
 	const system = [...rules(req.locale, named), ...(time.length ? ['', ...time] : [])].join('\n');
 	const user = `${natalChartText(req.chart)}\n\n<question>\n${questionText(req.question)}\n</question>`;
-	return { system, user, schema: READING_SCHEMA };
+	return { system, user, schema: readingSchemaFor(req.chart) };
 }

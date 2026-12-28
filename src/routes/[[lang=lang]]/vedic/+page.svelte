@@ -8,11 +8,13 @@
 	import { track } from '$lib/analytics';
 	import { warmChart } from '$lib/form/warmChart';
 	import { initEphemeris } from '$lib/astro/ephemeris';
+	import { newChartSettings } from '$lib/form/advancedPreferences';
 	import { DEFAULT_SETTINGS } from '$lib/astro/types';
 	import type { ExportMeta } from '$lib/export/aiText';
 	import BirthForm from '$lib/form/BirthForm.svelte';
 	import {
 		markBuiltHere,
+		carriedSettings,
 		markOwnLink,
 		markPairNextLink,
 		saveDraft,
@@ -69,7 +71,7 @@
 		date: '',
 		time: '12:00',
 		place: null,
-		settings: { ...DEFAULT_SETTINGS }
+		settings: newChartSettings()
 	});
 	let form = $state<BirthFormValue>(blankForm());
 	let chart = $state.raw<VedicChart | null>(null);
@@ -222,15 +224,6 @@
 		} catch {}
 	}
 
-	/** The Western page's settings handed over with the visitor's own chart, if they belong to this birth. */
-	function carriedSettings(date: string) {
-		try {
-			const draft = takeDraft(sessionStorage);
-			return draft && draft.date === date ? draft.settings : null;
-		} catch {
-			return null;
-		}
-	}
 	/** This page draws the same chart whatever the Western zodiac and houses: only the node counts as "already built". */
 	const builtForm = (f: BirthFormValue): BirthFormValue => ({
 		...f,
@@ -265,7 +258,7 @@
 			time: link.time,
 			place,
 			...offsetFromLink(link, place),
-			settings: { ...(carried ?? form.settings), node: link.settings.node }
+			settings: { ...(carried ?? DEFAULT_SETTINGS), node: link.settings.node }
 		};
 		// Back from the Western page with a chart this page has already built: shown finished, not built again.
 		if (own) return cast({ still: wasBuiltHere('vedic', builtForm(form)), crossed: true });
@@ -474,7 +467,10 @@
 
 	/** Natal, Match or Map over a chart: the visitor's own chart is marked as theirs on the way (someone else's stays shared). */
 	function leaveResult(key: Pill) {
-		if (!shared) markOwnLink(key === 'map' ? mapHref : westernHref);
+		if (!shared) {
+			markOwnLink(key === 'map' ? mapHref : westernHref);
+			if (key === 'map') leave();
+		}
 		if (key === 'pair') markPairNextLink(westernHref);
 	}
 

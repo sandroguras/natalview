@@ -1,3 +1,4 @@
+import { parseAdvanced } from '$lib/astro/advanced';
 import type { HomeTab, PairStep } from './homeTabs';
 import type { BirthFormValue } from './types';
 
@@ -21,7 +22,19 @@ export function takeDraft(storage: Storage): BirthFormValue | null {
 		storage.removeItem(KEY);
 		if (!raw) return null;
 		const v = JSON.parse(raw) as BirthFormValue;
-		return typeof v?.date === 'string' && v.settings ? v : null;
+		if (typeof v?.date !== 'string' || !v.settings) return null;
+		if (v.settings.advanced !== undefined) v.settings.advanced = parseAdvanced(v.settings.advanced);
+		return v;
+	} catch {
+		return null;
+	}
+}
+
+/** The Western page's settings handed over with the visitor's own chart, if they belong to this birth. */
+export function carriedSettings(date: string) {
+	try {
+		const draft = takeDraft(sessionStorage);
+		return draft && draft.date === date ? draft.settings : null;
 	} catch {
 		return null;
 	}
@@ -167,7 +180,14 @@ const BUILT_KEEP = 30;
  * a place typed as coordinates, by those.
  */
 const builtId = (page: 'home' | 'vedic', f: BirthFormValue) =>
-	JSON.stringify([page, f.date, f.time, f.place?.id || [f.place?.lat, f.place?.lon], f.offsetOverrideMinutes ?? null, f.settings]);
+	JSON.stringify([
+		page,
+		f.date,
+		f.time,
+		f.place?.id || [f.place?.lat, f.place?.lon],
+		f.offsetOverrideMinutes ?? null,
+		f.settings
+	]);
 
 function builtList(storage: Storage): string[] {
 	try {

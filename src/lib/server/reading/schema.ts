@@ -1,7 +1,8 @@
 // The shape the model must answer in (structured output). 'none' stands in for null, so every field is a plain enum.
 import { MAP_PLANETS } from '$lib/astro/lines';
-import { ROW_ORDER } from '$lib/astro/types';
-import type { ReadingSection } from '$lib/reading/types';
+import { isAsteroid } from '$lib/astro/advanced';
+import { ALL_BODIES, ROW_ORDER } from '$lib/astro/types';
+import type { ChartPayload, ReadingSection } from '$lib/reading/types';
 import { GRAHA_ORDER } from '$lib/vedic/types';
 
 const ASPECTS = ['conjunction', 'sextile', 'square', 'trine', 'opposition'];
@@ -70,6 +71,20 @@ export const SKY_READING_SCHEMA = readingSchema(
 	[...ASPECTS, 'none'],
 	[...ROW_ORDER, 'none']
 );
+
+/** `standard`, or the same with just the asteroids these charts have among the bodies. */
+function withAsteroids(standard: typeof READING_SCHEMA, owner: string[], charts: ChartPayload[]) {
+	const present = new Set(charts.flatMap((c) => c.points.map((p) => p.id)).filter(isAsteroid));
+	if (!present.size) return standard;
+	const bodies = ALL_BODIES.filter((id) => !isAsteroid(id) || present.has(id));
+	return readingSchema(bodies, owner, [...ASPECTS, 'none'], [...bodies, 'none']);
+}
+
+/** The schema for a reading of these natal charts. */
+export const readingSchemaFor = (...charts: ChartPayload[]) =>
+	withAsteroids(READING_SCHEMA, ['A', 'B', 'none'], charts);
+/** The schema for a sky reading over this natal chart. */
+export const skySchemaFor = (chart: ChartPayload) => withAsteroids(SKY_READING_SCHEMA, ['sky', 'none'], [chart]);
 
 const isStrings = (v: unknown): v is string[] => Array.isArray(v) && v.every((x) => typeof x === 'string');
 

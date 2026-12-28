@@ -1,14 +1,9 @@
 // The reading endpoint takes a chart, and free text only as a question of at most QUESTION_MAX_CHARS: anything that is
 // not exactly the shape the page sends is refused.
-import { SYNASTRY_BODIES, type CrossAspect } from '$lib/astro/synastry';
-import {
-	ROW_ORDER,
-	type Aspect,
-	type AspectType,
-	type BodyId,
-	type ChartSettings,
-	type HouseSystem
-} from '$lib/astro/types';
+import { ASPECT_TYPES, isAsteroid, parseAdvanced } from '$lib/astro/advanced';
+import { orbLimit, SYNASTRY_ORBS } from '$lib/astro/aspects';
+import { CROSS_BODIES, type CrossAspect } from '$lib/astro/synastry';
+import { ALL_BODIES, type Aspect, type BodyId, type ChartSettings, type HouseSystem } from '$lib/astro/types';
 import { PAIR_TOPICS, type PairTopic } from '$lib/content/pair';
 import { isLocale } from '$lib/i18n/locales';
 import {
@@ -38,10 +33,12 @@ import {
 import { nakshatraOf, signOf } from '$lib/vedic/nakshatra';
 import { GRAHA_ORDER } from '$lib/vedic/types';
 
-/** A request body longer than this is refused before parsing (a pair is about 15 000 characters). */
-export const MAX_BODY_CHARS = 32_000;
+/**
+ * A request body longer than this is refused before parsing. A standard pair is about 15 000 characters; one with all
+ * four asteroids and every orb at 15° can hold up to 210 aspects a chart and 280 between them, about 73 000.
+ */
+export const MAX_BODY_CHARS = 80_000;
 
-const ASPECT_TYPES: readonly AspectType[] = ['conjunction', 'sextile', 'square', 'trine', 'opposition'];
 const HOUSE_SYSTEMS: readonly HouseSystem[] = [
 	'placidus',
 	'whole-sign',
@@ -51,7 +48,6 @@ const HOUSE_SYSTEMS: readonly HouseSystem[] = [
 	'regiomontanus',
 	'campanus'
 ];
-const MAX_ORB = 15;
 
 /** Thrown inside the parser to bail out; never leaves this module. */
 class Refused extends Error {}
@@ -76,33 +72,35 @@ const num = (v: unknown, min: number, max: number, maxInclusive = true): number 
 	typeof v === 'number' && Number.isFinite(v) && v >= min && (maxInclusive ? v <= max : v < max) ? v : refuse();
 const lon = (v: unknown) => num(v, 0, 360, false);
 const list = (v: unknown, maxLen: number): unknown[] => (Array.isArray(v) && v.length <= maxLen ? v : refuse());
-const body = (v: unknown): BodyId => oneOf(v, ROW_ORDER);
+/** The bodies a chart with these settings can name: an asteroid only when it was asked for. */
+const bodiesOf = (s: ChartSettings): BodyId[] =>
+	ALL_BODIES.filter((id) => !isAsteroid(id) || !!s.advanced?.asteroids.includes(id));
 
-function aspect(v: unknown): Aspect {
+/** An aspect these settings can give: its type is on and its orb is within the limit the chart was calculated with. */
+function aspect(v: unknown, s: ChartSettings, bodies: BodyId[]): Aspect {
 	const o = exact(v, ['a', 'b', 'type', 'orb', 'applying']);
-	return {
-		a: body(o.a),
-		b: body(o.b),
-		type: oneOf(o.type, ASPECT_TYPES),
-		orb: num(o.orb, 0, MAX_ORB),
-		applying: bool(o.applying)
-	};
+	const [a, b, type] = [oneOf(o.a, bodies), oneOf(o.b, bodies), oneOf(o.type, ASPECT_TYPES)];
+	// A disabled aspect has a limit of -1, so no orb passes.
+	const orb = num(o.orb, 0, orbLimit(a, b, type, undefined, s.advanced));
+	return { a, b, type, orb, applying: bool(o.applying) };
 }
 
-function crossAspect(v: unknown): CrossAspect {
+/** The same between two charts, with the synastry orbs; as in findCrossAspects, A's advanced settings govern. */
+function crossAspect(v: unknown, sa: ChartSettings, from: BodyId[], to: BodyId[]): CrossAspect {
 	const o = exact(v, ['a', 'b', 'type', 'orb', 'approx']);
-	return {
-		a: body(o.a),
-		b: body(o.b),
-		type: oneOf(o.type, ASPECT_TYPES),
-		orb: num(o.orb, 0, MAX_ORB),
-		approx: bool(o.approx)
-	};
+	const [a, b, type] = [oneOf(o.a, from), oneOf(o.b, to), oneOf(o.type, ASPECT_TYPES)];
+	const orb = num(o.orb, 0, orbLimit(a, b, type, SYNASTRY_ORBS, sa.advanced));
+	return { a, b, type, orb, approx: bool(o.approx) };
 }
 
 function settings(v: unknown): ChartSettings {
-	const o = exact(v, ['zodiac', 'houseSystem', 'node']);
+	const withAdvanced = typeof v === 'object' && v !== null && 'advanced' in v;
+	const o = exact(
+		v,
+		withAdvanced ? ['zodiac', 'houseSystem', 'node', 'advanced'] : ['zodiac', 'houseSystem', 'node']
+	);
 	return {
+		...(withAdvanced ? { advanced: parseAdvanced(o.advanced) ?? refuse() } : {}),
 		zodiac: oneOf(o.zodiac, ['tropical', 'sidereal-lahiri'] as const),
 		houseSystem: oneOf(o.houseSystem, HOUSE_SYSTEMS),
 		node: oneOf(o.node, ['true', 'mean'] as const)
@@ -111,20 +109,29 @@ function settings(v: unknown): ChartSettings {
 
 function chart(v: unknown): ChartPayload {
 	const o = exact(v, ['points', 'cusps', 'aspects', 'settings', 'houseSystemUsed', 'timeKnown']);
-	const points = list(o.points, ROW_ORDER.length).map((p) => {
+	const s = settings(o.settings);
+	const bodies = bodiesOf(s);
+	const points = list(o.points, bodies.length).map((p) => {
 		const q = exact(p, ['id', 'lon', 'house', 'retrograde']);
 		const house = q.house === null ? null : Number.isInteger(q.house) ? num(q.house, 1, 12) : refuse();
-		return { id: body(q.id), lon: lon(q.lon), house, retrograde: bool(q.retrograde) };
+		return { id: oneOf(q.id, bodies), lon: lon(q.lon), house, retrograde: bool(q.retrograde) };
 	});
-	if (points.length === 0 || new Set(points.map((p) => p.id)).size !== points.length) refuse();
+	const ids = points.map((p) => p.id);
+	if (ids.length === 0 || new Set(ids).size !== ids.length) refuse();
 	const cusps = o.cusps === null ? null : list(o.cusps, 12).map(lon);
 	if (cusps && cusps.length !== 12) refuse();
-	const n = ROW_ORDER.length;
+	const n = ids.length;
+	const aspects = list(o.aspects, (n * (n - 1)) / 2).map((x) => aspect(x, s, ids));
+	if (
+		aspects.some((x) => x.a === x.b) ||
+		new Set(aspects.map((x) => [x.a, x.b].sort().join('|'))).size !== aspects.length
+	)
+		refuse();
 	return {
 		points,
 		cusps,
-		aspects: list(o.aspects, (n * (n - 1)) / 2).map(aspect),
-		settings: settings(o.settings),
+		aspects,
+		settings: s,
 		houseSystemUsed: o.houseSystemUsed === null ? null : oneOf(o.houseSystemUsed, HOUSE_SYSTEMS),
 		timeKnown: bool(o.timeKnown)
 	};
@@ -307,14 +314,22 @@ function parse(v: unknown): ReadingRequest {
 				: ['mode', 'topic', 'locale', 'a', 'b', 'cross']
 		);
 		if (withMarks && o.marks !== true) refuse();
+		const a = chart(o.a);
+		const b = chart(o.b);
+		// Each directional contact joins one eligible point on A to one on B, at most once.
+		const eligible = (c: ChartPayload) => c.points.map((p) => p.id).filter((id) => CROSS_BODIES.includes(id));
+		const from = eligible(a);
+		const to = eligible(b);
+		const cross = list(o.cross, from.length * to.length).map((x) => crossAspect(x, a.settings, from, to));
+		if (new Set(cross.map((x) => x.a + '|' + x.b)).size !== cross.length) refuse();
 		return {
 			...(withMarks ? { marks: true as const } : {}),
 			mode,
 			topic: oneOf<PairTopic>(o.topic, PAIR_TOPICS),
 			locale: isLocale(o.locale as string) ? (o.locale as ReadingRequest['locale']) : refuse(),
-			a: chart(o.a),
-			b: chart(o.b),
-			cross: list(o.cross, SYNASTRY_BODIES.length ** 2).map(crossAspect)
+			a,
+			b,
+			cross
 		};
 	}
 	if (mode === 'question') {

@@ -2,11 +2,19 @@ import { findAspects } from './aspects';
 import { bodyPosition, houseData, type SweBody } from './ephemeris';
 import { norm360 } from './format';
 import { elementOf, modeOf } from './glyphs';
-import type { BodyId, Chart, ChartInput, Element, Mode, Point } from './types';
+import { ASTEROIDS, type BodyId, type Chart, type ChartInput, type Element, type Mode, type Point } from './types';
 
 const PLANETS: [BodyId, SweBody][] = [
-	['sun', 'sun'], ['moon', 'moon'], ['mercury', 'mercury'], ['venus', 'venus'], ['mars', 'mars'],
-	['jupiter', 'jupiter'], ['saturn', 'saturn'], ['uranus', 'uranus'], ['neptune', 'neptune'], ['pluto', 'pluto']
+	['sun', 'sun'],
+	['moon', 'moon'],
+	['mercury', 'mercury'],
+	['venus', 'venus'],
+	['mars', 'mars'],
+	['jupiter', 'jupiter'],
+	['saturn', 'saturn'],
+	['uranus', 'uranus'],
+	['neptune', 'neptune'],
+	['pluto', 'pluto']
 ];
 
 /** The house (1 to 12) a longitude falls in, given the 12 cusps. */
@@ -27,7 +35,7 @@ const point = (id: BodyId, lon: number, speed: number, retrograde = speed < 0): 
 /** One minute, in days: the step for measuring how fast the ASC, MC and Vertex turn. */
 const ANGLE_STEP = 1 / 1440;
 /** Degrees per day from two longitudes one step apart, across 0° Aries either way. */
-const turnRate = (from: number, to: number) => ((((to - from) % 360) + 540) % 360 - 180) / ANGLE_STEP;
+const turnRate = (from: number, to: number) => (((((to - from) % 360) + 540) % 360) - 180) / ANGLE_STEP;
 
 export function buildChart(input: ChartInput): Chart {
 	const { jdUT, lat, lon, timeKnown, settings } = input;
@@ -41,7 +49,16 @@ export function buildChart(input: ChartInput): Chart {
 	const node = at(settings.node === 'true' ? 'true-node' : 'mean-node');
 	const lilith = at('mean-lilith');
 	const chiron = at('chiron');
-	points.push(point('node', node.lon, node.speed), point('lilith', lilith.lon, lilith.speed), point('chiron', chiron.lon, chiron.speed));
+	points.push(
+		point('node', node.lon, node.speed),
+		point('lilith', lilith.lon, lilith.speed),
+		point('chiron', chiron.lon, chiron.speed)
+	);
+	for (const id of ASTEROIDS) {
+		if (!settings.advanced?.asteroids.includes(id)) continue;
+		const r = at(id);
+		points.push(point(id, r.lon, r.speed));
+	}
 
 	let cusps: number[] | null = null;
 	let houseSystemUsed: Chart['houseSystemUsed'] = null;
@@ -81,5 +98,6 @@ export function buildChart(input: ChartInput): Chart {
 		modes[modeOf(p.sign)].push(p.id);
 	}
 
-	return { input, points, cusps, houseSystemUsed, aspects: findAspects(points), elements, modes, moonUncertain: !timeKnown };
+	const aspects = findAspects(points, settings.advanced);
+	return { input, points, cusps, houseSystemUsed, aspects, elements, modes, moonUncertain: !timeKnown };
 }

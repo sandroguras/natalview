@@ -8,7 +8,7 @@ import { settingsText, where } from '$lib/export/aiText';
 import type { Messages } from '$lib/i18n';
 import type { Locale } from '$lib/i18n/locales';
 import type { ChartPayload, ReadingRequest, ReadingTopic } from '$lib/reading/types';
-import { READING_SCHEMA } from './schema';
+import { readingSchemaFor, type READING_SCHEMA } from './schema';
 
 /** How the two people of a pair are called: their Sun signs in the visitor's language, as on the pair page. */
 export interface PairNames {
@@ -288,5 +288,6 @@ export function buildPrompt(req: ReadingRequest, names: PairNames = { a: 'A', b:
 			? SINGLE_FOCUS[req.topic].replace('the reader', req.marks ? names.a : 'the reader')
 			: PAIR_FOCUS[req.topic];
 	const system = [...rules(req, names), '', `Focus: ${focus}.`, ...unknownTime(req, names)].join('\n');
-	return { system, user: data(req, names), schema: READING_SCHEMA };
+	const schema = req.mode === 'single' ? readingSchemaFor(req.chart) : readingSchemaFor(req.a, req.b);
+	return { system, user: data(req, names), schema };
 }

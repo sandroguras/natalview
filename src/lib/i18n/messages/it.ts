@@ -2,6 +2,8 @@ import type { Messages } from '../index';
 
 /** Key paths that are rightly identical to English in this language (e.g. a planet name). */
 export const sameAsEnglish: string[] = [
+	'bodies.vesta',
+	'form.autoOrb',
 	'pair.numbered',
 	'share.formatTall',
 	'bodies.lilith',
@@ -116,6 +118,14 @@ const it: Messages = {
 		gapUse: (time: string) => `Usa ${time}`,
 		outOfRange: 'Inserisci una data di nascita compresa tra il 1° gennaio 1900 e oggi.',
 		settings: 'Impostazioni',
+		advanced: 'Impostazioni avanzate',
+		resetAdvanced: 'Ripristina',
+		orbs: 'Aspetti e orbi',
+		orbHint:
+			'L’orbe è lo scarto ammesso dall’angolo esatto. In automatico si usano i limiti abituali per ogni coppia di corpi.',
+		autoOrb: 'Auto',
+		asteroids: 'Asteroidi',
+		customAdvanced: 'Modificate',
 		zodiac: 'Zodiaco',
 		tropical: 'Tropicale',
 		sidereal: 'Siderale (Lahiri)',
@@ -395,6 +405,10 @@ const it: Messages = {
 		node: 'Nodo',
 		lilith: 'Lilith',
 		chiron: 'Chirone',
+		ceres: 'Cerere',
+		pallas: 'Pallade',
+		juno: 'Giunone',
+		vesta: 'Vesta',
 		fortune: 'Fortuna',
 		vertex: 'Vertice',
 		asc: 'ASC',

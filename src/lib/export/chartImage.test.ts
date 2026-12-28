@@ -5,22 +5,65 @@ import { initEphemeris } from '$lib/astro/ephemeris';
 import { julianDayUT } from '$lib/astro/julian';
 import { DEFAULT_SETTINGS, type Chart } from '$lib/astro/types';
 import type { ExportMeta } from './aiText';
-import { buildChartSvg, buildInstagramSvg, fitText, IMAGE_WIDTH, imageFilename, LIGHT_COLORS, resolveCssVars, settingsParts, textWidth } from './chartImage';
+import {
+	buildChartSvg,
+	buildInstagramSvg,
+	fitText,
+	IMAGE_WIDTH,
+	imageFilename,
+	LIGHT_COLORS,
+	resolveCssVars,
+	settingsParts,
+	textWidth
+} from './chartImage';
 import { ASPECT_LINE_OPACITY } from '$lib/wheel/timeline';
 
-const colors = { bg: '#0c0a12', bg2: '#15111d', panel: '#191422', line: '#3a3145', ink: '#efe6d4', dim: '#a2967f', faint: '#6d6456', metal: '#cda85f', fire: '#e5714c', earth: '#9db368', air: '#e4cf8a', water: '#67b7c2', soft: '#6fb4c4', hard: '#e5714c', glow: 'rgba(205,168,95,.13)' };
-const meta: ExportMeta = { date: '1992-06-03', time: '07:40', offsetSeconds: 3600, tz: 'Europe/Lisbon', placeLabel: 'Lisbon, Portugal', lat: 38.7167, lon: -9.1333 };
-const wheel = '<svg viewBox="0 0 1000 1000"><circle r="10" fill="var(--metal)" stroke="var(--line)"/><text class="sym" fill="var(--fire)">♈</text></svg>';
+const colors = {
+	bg: '#0c0a12',
+	bg2: '#15111d',
+	panel: '#191422',
+	line: '#3a3145',
+	ink: '#efe6d4',
+	dim: '#a2967f',
+	faint: '#6d6456',
+	metal: '#cda85f',
+	fire: '#e5714c',
+	earth: '#9db368',
+	air: '#e4cf8a',
+	water: '#67b7c2',
+	soft: '#6fb4c4',
+	hard: '#e5714c',
+	glow: 'rgba(205,168,95,.13)'
+};
+const meta: ExportMeta = {
+	date: '1992-06-03',
+	time: '07:40',
+	offsetSeconds: 3600,
+	tz: 'Europe/Lisbon',
+	placeLabel: 'Lisbon, Portugal',
+	lat: 38.7167,
+	lon: -9.1333
+};
+const wheel =
+	'<svg viewBox="0 0 1000 1000"><circle r="10" fill="var(--metal)" stroke="var(--line)"/><text class="sym" fill="var(--fire)">♈</text></svg>';
 let chart: Chart;
 
 beforeAll(async () => {
 	await initEphemeris();
-	chart = buildChart({ jdUT: julianDayUT(1992, 6, 3, 6 + 40 / 60), lat: 38.7167, lon: -9.1333, timeKnown: true, settings: DEFAULT_SETTINGS });
+	chart = buildChart({
+		jdUT: julianDayUT(1992, 6, 3, 6 + 40 / 60),
+		lat: 38.7167,
+		lon: -9.1333,
+		timeKnown: true,
+		settings: DEFAULT_SETTINGS
+	});
 });
 
 describe('resolveCssVars', () => {
 	it('replaces theme variables with their colours', () => {
-		expect(resolveCssVars('fill="var(--metal)" stroke="var(--line)"', colors)).toBe('fill="#cda85f" stroke="#3a3145"');
+		expect(resolveCssVars('fill="var(--metal)" stroke="var(--line)"', colors)).toBe(
+			'fill="#cda85f" stroke="#3a3145"'
+		);
 	});
 	it('leaves unknown variables visible as currentColor rather than breaking the image', () => {
 		expect(resolveCssVars('fill="var(--nope)"', colors)).toBe('fill="currentColor"');
@@ -68,22 +111,34 @@ describe('hover on the wheel', () => {
 		// The aspect glyphs on the lines dim with them.
 		'<g class="aglyph svelte-1x2y3z" opacity="0.16"><text>△</text></g>' +
 		'</g><circle r="1.6" opacity=".55"></circle><line x1="4" opacity="0.55"></line></svg>';
-	const alineOpacities = (svg: string) => [...svg.matchAll(/<line\b[^>]*class="[^"]*\baline\b[^"]*"[^>]*>/g)].map((t) => t[0].match(/\sopacity="([^"]*)"/)?.[1]);
+	const alineOpacities = (svg: string) =>
+		[...svg.matchAll(/<line\b[^>]*class="[^"]*\baline\b[^"]*"[^>]*>/g)].map(
+			(t) => t[0].match(/\sopacity="([^"]*)"/)?.[1]
+		);
 	it('leaves no dimmed or highlighted aspect line in the tall picture', () => {
 		const { svg } = buildChartSvg(chart, meta, hovered, LIGHT_COLORS, en, 'en');
-		expect(alineOpacities(svg)).toEqual([String(ASPECT_LINE_OPACITY.rest), String(ASPECT_LINE_OPACITY.rest), String(ASPECT_LINE_OPACITY.rest)]);
+		expect(alineOpacities(svg)).toEqual([
+			String(ASPECT_LINE_OPACITY.rest),
+			String(ASPECT_LINE_OPACITY.rest),
+			String(ASPECT_LINE_OPACITY.rest)
+		]);
 		expect(svg).toContain('<circle r="1.6" opacity=".55">');
 		expect(svg).toContain('<line x1="4" opacity="0.55">');
 		expect(svg).toContain(`<g class="aglyph svelte-1x2y3z" opacity="${ASPECT_LINE_OPACITY.rest}">`);
 	});
 	it('leaves no dimmed or highlighted aspect line in the Instagram picture', () => {
 		const { svg } = buildInstagramSvg(chart, meta, hovered, LIGHT_COLORS, en, 'en');
-		expect(alineOpacities(svg)).toEqual([String(ASPECT_LINE_OPACITY.rest), String(ASPECT_LINE_OPACITY.rest), String(ASPECT_LINE_OPACITY.rest)]);
+		expect(alineOpacities(svg)).toEqual([
+			String(ASPECT_LINE_OPACITY.rest),
+			String(ASPECT_LINE_OPACITY.rest),
+			String(ASPECT_LINE_OPACITY.rest)
+		]);
 	});
 });
 
 describe('imageFilename', () => {
-	it('uses the birth date and a .png extension', () => expect(imageFilename(meta)).toBe('natal-chart-1992-06-03.png'));
+	it('uses the birth date and a .png extension', () =>
+		expect(imageFilename(meta)).toBe('natal-chart-1992-06-03.png'));
 	it('drops the date in incognito', () => {
 		expect(imageFilename(meta, { hidden: true })).toBe('natal-chart.png');
 		expect(imageFilename(meta, { hidden: true, variant: 'instagram' })).toBe('natal-chart-instagram.png');
@@ -108,7 +163,9 @@ describe('incognito pictures', () => {
 		for (const b of birthBits) expect(words(svg)).not.toContain(b);
 	});
 	it('a normal picture is unchanged by the option being off', () => {
-		expect(buildChartSvg(chart, meta, wheel, LIGHT_COLORS, en, 'en', { hidden: false }).svg).toBe(buildChartSvg(chart, meta, wheel, LIGHT_COLORS, en, 'en').svg);
+		expect(buildChartSvg(chart, meta, wheel, LIGHT_COLORS, en, 'en', { hidden: false }).svg).toBe(
+			buildChartSvg(chart, meta, wheel, LIGHT_COLORS, en, 'en').svg
+		);
 	});
 });
 
@@ -119,11 +176,27 @@ describe('fontStacks', () => {
 		expect(fontStacks('zh').SANS).toContain("'PingFang SC'");
 		const ja = fontStacks('ja').SANS;
 		expect(ja.indexOf("'Hiragino Sans'")).toBeGreaterThan(-1);
-		expect(ja.indexOf("'Hiragino Sans'")).toBeLessThan(ja.indexOf("'PingFang SC'") === -1 ? Infinity : ja.indexOf("'PingFang SC'"));
+		expect(ja.indexOf("'Hiragino Sans'")).toBeLessThan(
+			ja.indexOf("'PingFang SC'") === -1 ? Infinity : ja.indexOf("'PingFang SC'")
+		);
 	});
 	// Inside a rasterised SVG the web fonts are missing, so the next family draws the text. A CJK font there draws
 	// Cyrillic as full-width cells ("С о л н ц е") and lacks і/ї/є/ґ, so Latin and Cyrillic locales reach the system fonts first.
-	const CJK = ['PingFang SC', 'Hiragino Sans GB', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans CJK', 'Microsoft YaHei', 'Yu Gothic', 'Meiryo', 'Songti SC', 'Noto Serif CJK', 'SimSun', 'Hiragino Mincho', 'Yu Mincho'];
+	const CJK = [
+		'PingFang SC',
+		'Hiragino Sans GB',
+		'Hiragino Sans',
+		'Hiragino Kaku Gothic ProN',
+		'Noto Sans CJK',
+		'Microsoft YaHei',
+		'Yu Gothic',
+		'Meiryo',
+		'Songti SC',
+		'Noto Serif CJK',
+		'SimSun',
+		'Hiragino Mincho',
+		'Yu Mincho'
+	];
 	const firstCjk = (stack: string) => Math.min(...CJK.map((f) => stack.indexOf(f)).filter((i) => i >= 0));
 	it.each(['en', 'ru', 'uk', 'de'] as const)('puts no CJK font before the system fonts for %s', async (locale) => {
 		const { fontStacks } = await import('./chartImage');
@@ -143,7 +216,9 @@ describe('fontStacks', () => {
 			expect(firstCjk(SERIF)).toBeLessThan(SERIF.indexOf('Georgia'));
 		}
 		expect(fontStacks('zh').SANS.indexOf("'PingFang SC'")).toBeLessThan(fontStacks('zh').SANS.indexOf('Helvetica'));
-		expect(fontStacks('ja').SANS.indexOf("'Hiragino Sans'")).toBeLessThan(fontStacks('ja').SANS.indexOf('Helvetica'));
+		expect(fontStacks('ja').SANS.indexOf("'Hiragino Sans'")).toBeLessThan(
+			fontStacks('ja').SANS.indexOf('Helvetica')
+		);
 	});
 });
 
@@ -155,7 +230,8 @@ describe('light picture', () => {
 		expect(svg).toContain('07:40');
 	});
 	it('paints the wheel with the light palette', () => {
-		const dark = '<svg viewBox="0 0 1000 1000"><circle fill="var(--bg)" stroke="var(--ink)"/><stop style="stop-color: var(--bg)"/></svg>';
+		const dark =
+			'<svg viewBox="0 0 1000 1000"><circle fill="var(--bg)" stroke="var(--ink)"/><stop style="stop-color: var(--bg)"/></svg>';
 		const { svg } = buildChartSvg(chart, meta, dark, LIGHT_COLORS, en, 'en');
 		expect(svg).toContain('<rect width="1200"');
 		expect(svg).toContain('fill="#ffffff"');
@@ -178,7 +254,13 @@ describe('buildInstagramSvg', () => {
 		expect(svg).not.toContain('var(--');
 	});
 	it('drops Rising when the time is unknown', async () => {
-		const noTime = buildChart({ jdUT: julianDayUT(1992, 6, 3, 12), lat: 38.7167, lon: -9.1333, timeKnown: false, settings: DEFAULT_SETTINGS });
+		const noTime = buildChart({
+			jdUT: julianDayUT(1992, 6, 3, 12),
+			lat: 38.7167,
+			lon: -9.1333,
+			timeKnown: false,
+			settings: DEFAULT_SETTINGS
+		});
 		const { svg } = buildInstagramSvg(noTime, { ...meta, time: null }, wheel, LIGHT_COLORS, en, 'en');
 		expect(svg).not.toContain(en.result.rising);
 	});
@@ -199,8 +281,16 @@ describe('header', () => {
 		({ houseSystemUsed, input: { settings } }) as unknown as Chart;
 	it('says how the chart was calculated: zodiac, houses, node', () => {
 		expect(settingsParts(chartWith('placidus'), en)).toEqual(['Zodiac: Tropical', 'Houses: Placidus', 'Mean node']);
-		expect(settingsParts(chartWith('whole-sign', { ...DEFAULT_SETTINGS, zodiac: 'sidereal-lahiri', node: 'true' }), en)).toEqual([
-			'Zodiac: Sidereal (Lahiri)', 'Houses: Whole Sign', 'True node'
+		expect(
+			settingsParts(chartWith('whole-sign', { ...DEFAULT_SETTINGS, zodiac: 'sidereal-lahiri', node: 'true' }), en)
+		).toEqual(['Zodiac: Sidereal (Lahiri)', 'Houses: Whole Sign', 'True node']);
+	});
+	it('marks pictures of charts with adjusted aspects or bodies', () => {
+		const settings = { ...DEFAULT_SETTINGS, advanced: { disabled: [], orbs: { square: 0 }, asteroids: [] } };
+		expect(settingsParts(chartWith('placidus', settings), en)).toEqual([
+			'Zodiac: Tropical',
+			'Houses: Placidus',
+			'Mean node · Custom'
 		]);
 	});
 	it('leaves the houses out without a birth time', () => {
@@ -218,9 +308,14 @@ describe('header', () => {
 describe('top-right corner', () => {
 	const address = /<tspan[^>]*>natal<\/tspan><tspan[^>]*>view<\/tspan><tspan[^>]*>\.com<\/tspan>/;
 	it('says "Generated on" over natalview.com, right-aligned, on the tall and the 4:5 picture', () => {
-		for (const { svg, width } of [buildChartSvg(chart, meta, wheel, LIGHT_COLORS, en, 'en'), buildInstagramSvg(chart, meta, wheel, LIGHT_COLORS, en, 'en')]) {
+		for (const { svg, width } of [
+			buildChartSvg(chart, meta, wheel, LIGHT_COLORS, en, 'en'),
+			buildInstagramSvg(chart, meta, wheel, LIGHT_COLORS, en, 'en')
+		]) {
 			expect(svg).toMatch(address);
-			const label = svg.match(/<text x="(\d+)" y="(\d+)"[^>]*text-anchor="end"[^>]*>Generated on<\/text><text x="(\d+)" y="(\d+)"/);
+			const label = svg.match(
+				/<text x="(\d+)" y="(\d+)"[^>]*text-anchor="end"[^>]*>Generated on<\/text><text x="(\d+)" y="(\d+)"/
+			);
 			expect(label).not.toBeNull();
 			const [, lx, ly, ax, ay] = label!.map(Number);
 			expect(lx).toBe(ax);

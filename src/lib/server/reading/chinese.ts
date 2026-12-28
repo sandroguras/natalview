@@ -76,7 +76,7 @@ const focus = {
 const counts = { single: 5, pair: 5, vedic: 5, sky: 4, city: 3, question: 1 };
 const cantonese = /[嘅喺唔佢咗冇哋嗌乜諗畀啲咁嚟嘢攰]/;
 const technical =
-	/[a-z0-9]|太[阳陽]|月亮|[金木水火土天海冥]王?星|上升点|上升點|天顶|天頂|[一二三四五六七八九十]+(宫|宮|个?月|個月|年後|天后|日後|公里)|相位|合相|四分相|三分相|星座|[羊牛子蟹獅狮女秤蝎蠍手羯瓶魚鱼]座|注定|必然会|必然會/iu;
+	/[a-z0-9]|太[阳陽]|月亮|[金木水火土天海冥]王?星|[谷穀智婚灶]神星|上升点|上升點|天顶|天頂|[一二三四五六七八九十]+(宫|宮|个?月|個月|年後|天后|日後|公里)|相位|合相|四分相|三分相|星座|[羊牛子蟹獅狮女秤蝎蠍手羯瓶魚鱼]座|注定|必然会|必然會/iu;
 // Models sometimes omit the brackets on later mentions. Preserve everyday words such as 指甲.
 export function labelPeople(text: string, names: PairNames, marks: boolean) {
 	return text.replace(

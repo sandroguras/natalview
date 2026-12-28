@@ -1,3 +1,4 @@
+import { parseAdvanced } from '$lib/astro/advanced';
 import type { BirthFormValue } from '$lib/form/types';
 
 /** Someone saved in "My people": their birth details as typed, a name, and their Sun, Moon and Rising for the list. */
@@ -34,7 +35,12 @@ export function readPeople(storage: Storage): Person[] {
 		const raw = storage.getItem(PEOPLE_KEY);
 		if (!raw) return [];
 		const v = JSON.parse(raw) as { v?: number; people?: unknown[] };
-		return v?.v === VERSION && Array.isArray(v.people) ? v.people.filter(isPerson) : [];
+		if (v?.v !== VERSION || !Array.isArray(v.people)) return [];
+		const people = v.people.filter(isPerson);
+		for (const { form } of people) {
+			if (form.settings.advanced !== undefined) form.settings.advanced = parseAdvanced(form.settings.advanced);
+		}
+		return people;
 	} catch {
 		return [];
 	}
@@ -91,6 +97,7 @@ export function sameBirth(a: BirthFormValue, b: BirthFormValue): boolean {
 		a.settings.zodiac === b.settings.zodiac &&
 		a.settings.houseSystem === b.settings.houseSystem &&
 		a.settings.node === b.settings.node &&
+		JSON.stringify(parseAdvanced(a.settings.advanced)) === JSON.stringify(parseAdvanced(b.settings.advanced)) &&
 		sameOffset(a, b)
 	);
 }

@@ -2,6 +2,10 @@ import type { Messages } from '../index';
 
 /** Key paths that are rightly identical to English in this language (e.g. a planet name). */
 export const sameAsEnglish: string[] = [
+	'bodies.vesta',
+	'bodies.juno',
+	'bodies.ceres',
+	'form.autoOrb',
 	'pair.numbered',
 	'form.tropical',
 	'place.latitude',
@@ -113,6 +117,14 @@ const pt: Messages = {
 		gapUse: (time: string) => `Usar ${time}`,
 		outOfRange: 'Informe uma data de nascimento entre 1º de janeiro de 1900 e hoje.',
 		settings: 'Configurações',
+		advanced: 'Configurações avançadas',
+		resetAdvanced: 'Redefinir',
+		orbs: 'Aspectos e orbes',
+		orbHint:
+			'O orbe é a distância permitida em relação ao ângulo exato. O modo automático usa os limites habituais de cada par de astros.',
+		autoOrb: 'Auto',
+		asteroids: 'Asteroides',
+		customAdvanced: 'Personalizado',
 		zodiac: 'Zodíaco',
 		tropical: 'Tropical',
 		sidereal: 'Sideral (Lahiri)',
@@ -394,6 +406,10 @@ const pt: Messages = {
 		node: 'Nodo',
 		lilith: 'Lilith',
 		chiron: 'Quíron',
+		ceres: 'Ceres',
+		pallas: 'Palas',
+		juno: 'Juno',
+		vesta: 'Vesta',
 		fortune: 'Fortuna',
 		vertex: 'Vértice',
 		asc: 'ASC',

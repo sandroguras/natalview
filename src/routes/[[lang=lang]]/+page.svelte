@@ -4,6 +4,7 @@
 	import { cubicInOut } from 'svelte/easing';
 	import { warmChart } from '$lib/form/warmChart';
 	import { initEphemeris } from '$lib/astro/ephemeris';
+	import { newChartSettings } from '$lib/form/advancedPreferences';
 	import { DEFAULT_SETTINGS, type Chart } from '$lib/astro/types';
 	import { track } from '$lib/analytics';
 	import type { ExportMeta } from '$lib/export/aiText';
@@ -361,6 +362,7 @@
 
 	onMount(() => {
 		people.load();
+		form.settings = newChartSettings();
 		reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 		if (reduced) swap = { duration: 0, easing: cubicInOut };
 		// Telegram adds its launch parameters to the fragment; drop them before anything else reads the address.
@@ -655,8 +657,7 @@
 	function leaveResult(key: Pill) {
 		if ((key !== 'vedic' && key !== 'map') || instant) return;
 		markOwnLink(key === 'map' ? mapHref : vedicHref);
-		if (key === 'map') return;
-		// The Vedic link carries only the node: the zodiac and houses go along here, for the way back.
+		// Map and Vedic links omit Western options. Keep them in this tab for the way back.
 		try {
 			saveDraft($state.snapshot(form), sessionStorage);
 		} catch {}
@@ -679,7 +680,7 @@
 	/** "New chart" from the people sheet: the empty form. */
 	function newChart() {
 		if (showResult) return startOwn();
-		form = blankForm();
+		form = blankForm(newChartSettings());
 		homeTab = 'single';
 		setHomeAddress();
 		window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
@@ -973,7 +974,7 @@
 		if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
 		leavePair('make-own');
 		linkNote = '';
-		form = { date: '', time: '12:00', place: null, settings: { ...DEFAULT_SETTINGS } };
+		form = blankForm(newChartSettings());
 		chart = null;
 		meta = null;
 		share = null;
