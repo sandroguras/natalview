@@ -86,7 +86,7 @@ Every page names its other language versions (hreflang). `/sitemap.xml` is a pla
 
 **Guides**
 
-The blog index and Advanced settings article use the same language prefixes and trailing slashes as the tools. English uses `/blog/` and `/blog/advanced-settings/`. Russian uses `/ru/blog/` and `/ru/blog/advanced-settings/`. Each translation has a canonical URL, language links and a sitemap entry. The article also has a share image in each language. Vercel redirects the original slashless English paths and `/blog/advanced-settings/<lang>` with HTTP 301. The older `/guides/` URLs redirect directly to the canonical blog pages. The blog does not redirect by browser language. The ChatGPT and Claude guide is available in all 13 languages. Its sample chart data stays in English to match the actual export. The example in the article is checked against the real file the site makes (`guides.test.ts`), so a change to the file's format means a change to the article.
+The blog index and Advanced settings article use the same language prefixes and trailing slashes as the tools. English uses `/blog/` and `/blog/advanced-settings/`. Russian uses `/ru/blog/` and `/ru/blog/advanced-settings/`. Each translation has a canonical URL, language links and a sitemap entry. Each blog index uses its own localized `guides-<locale>.jpg` card, separate from the article cards. Vercel redirects the original slashless English paths and `/blog/advanced-settings/<lang>` with HTTP 301. The older `/guides/` URLs redirect directly to the canonical blog pages. The blog does not redirect by browser language. The ChatGPT and Claude guide is available in all 13 languages. Its sample chart data stays in English to match the actual export. The example in the article is checked against the real file the site makes (`guides.test.ts`), so a change to the file's format means a change to the article.
 
 ### Open Graph and search
 
@@ -101,7 +101,7 @@ These are NatalView editorial limits for public sitemap pages. Count the complet
 | `og:image` | Absolute HTTPS URL to a 1200 × 630 JPEG. Include dimensions and descriptive localized alt text. |
 | Identity | Use NatalView, the correct locale and page type, and the same canonical URL in the sitemap, HTML, Open Graph, sharing links and article structured data. |
 
-Use `GuideHead` for blog pages. Keep the X large card fields in sync with Open Graph. For translated articles, provide a card in each language, matching language links and an English x-default. Use the site wordmark, readable type and generous margins. Check spelling, special characters, line breaks and cropping at phone size. Calls to action are optional. Use fictional chart data only.
+Use `GuideHead` for blog pages. Keep the X large card fields in sync with Open Graph. For the blog index and translated articles, provide a card in each language, matching language links and an English x-default. Use the site wordmark, readable type and generous margins. Check spelling, special characters, line breaks and cropping at phone size. Calls to action are optional. Use fictional chart data only.
 
 Run `npm run verify`, then `npm run build` and `python3 scripts/check-open-graph.py`. CI checks the rendered HTML for every sitemap entry, including tag lengths, canonical URLs, image references and declared dimensions. Review the actual images separately. After deployment, check public URLs and share previews, including the longest translation.
 

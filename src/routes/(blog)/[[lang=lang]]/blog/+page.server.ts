@@ -9,11 +9,11 @@ export const entries = () => LOCALES.map((locale) => ({ lang: locale === 'en' ? 
 
 export const load: PageServerLoad = ({ params }) => {
 	const locale = isLocale(params.lang) ? params.lang : 'en';
-	const copy = locale === 'en' ? null : indexCopy[locale];
+	const { intro, cardTitle } = indexCopy[locale];
 	const guides = GUIDES.map((g) => {
 		const { path, published, heading, description } =
 			g === ADVANCED_GUIDE ? advancedGuide(locale) : g === AI_GUIDE ? aiGuide(locale) : g;
 		return { path, published, heading, description, language: g.translated ? locale : 'en' };
 	});
-	return { guides, intro: copy?.intro, translatedGuide: BLOG };
+	return { guides, intro, cardTitle, translatedGuide: BLOG };
 };
