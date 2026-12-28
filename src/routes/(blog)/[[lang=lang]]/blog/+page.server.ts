@@ -1,6 +1,6 @@
 import { ADVANCED_GUIDE, AI_GUIDE, BLOG, GUIDES } from '$lib/content/guides';
 import { isLocale, LOCALES } from '$lib/i18n/locales';
-import { advancedGuide } from './advanced-settings/article';
+import { advancedGuide } from './birth-chart-aspects-orbs-and-asteroids/article';
 import { aiGuide } from './birth-chart-chatgpt/article';
 import { indexCopy } from './indexCopy';
 import type { PageServerLoad } from './$types';

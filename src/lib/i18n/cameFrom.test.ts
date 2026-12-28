@@ -15,9 +15,11 @@ describe('the language a visitor of the English-only pages came from', () => {
 	});
 
 	it('follows the language of the localized blog into the English-only guide', () => {
-		expect(cameFrom(ORIGIN + '/uk/blog/advanced-settings/', ORIGIN, 'fr')).toBe('uk');
-		expect(cameFrom(ORIGIN + '/blog/advanced-settings/', ORIGIN, 'uk')).toBe('en');
-		expect(cameFrom('https://example.com/fr/blog/advanced-settings/', ORIGIN, 'uk')).toBe('uk');
+		expect(cameFrom(ORIGIN + '/uk/blog/birth-chart-aspects-orbs-and-asteroids/', ORIGIN, 'fr')).toBe('uk');
+		expect(cameFrom(ORIGIN + '/blog/birth-chart-aspects-orbs-and-asteroids/', ORIGIN, 'uk')).toBe('en');
+		expect(cameFrom('https://example.com/fr/blog/birth-chart-aspects-orbs-and-asteroids/', ORIGIN, 'uk')).toBe(
+			'uk'
+		);
 	});
 	it('stays as remembered from one guide to the next', () => {
 		expect(cameFrom(`${ORIGIN}/blog/`, ORIGIN, 'ru')).toBe('en');

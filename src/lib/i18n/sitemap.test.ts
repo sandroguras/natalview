@@ -5,7 +5,7 @@ import { LOCALES } from './locales';
 const paths = [
 	...LOCALES.flatMap((l) => {
 		const base = l === 'en' ? '/blog/' : `/${l}/blog/`;
-		return [base, base + 'advanced-settings/', base + 'birth-chart-chatgpt/'];
+		return [base, base + 'birth-chart-aspects-orbs-and-asteroids/', base + 'birth-chart-chatgpt/'];
 	})
 ];
 
@@ -42,14 +42,28 @@ describe('sitemapXml', () => {
 	});
 });
 
-describe('legacy blog URLs', () => {
-	it('keeps the Vercel 301 language pattern in sync with the translated routes', async () => {
+describe('blog redirects', () => {
+	it('adds a trailing slash to the English blog index and articles', async () => {
 		const { redirects } = await import('../../../vercel.json');
-		const rule = redirects.find((r) => r.source.startsWith('/blog/advanced-settings/:lang'));
-		expect(rule).toEqual({
-			source: `/blog/advanced-settings/:lang(${LOCALES.filter((l) => l !== 'en').join('|')})(/)?`,
-			destination: '/:lang/blog/advanced-settings/',
+		expect(redirects).toContainEqual({
+			source: '/:path(blog(?:/(?:birth-chart-aspects-orbs-and-asteroids|birth-chart-chatgpt))?)',
+			destination: '/:path/',
 			statusCode: 301
+		});
+	});
+
+	it('redirects both old language positions and English directly to the new article', async () => {
+		const { redirects } = await import('../../../vercel.json');
+		const languages = LOCALES.filter((l) => l !== 'en').join('|');
+		expect(redirects).toContainEqual({
+			source: `/:base(blog|(?:${languages})/blog)/advanced-settings(/)?`,
+			destination: '/:base/birth-chart-aspects-orbs-and-asteroids/',
+			statusCode: 308
+		});
+		expect(redirects).toContainEqual({
+			source: `/blog/advanced-settings/:lang(${languages})(/)?`,
+			destination: '/:lang/blog/birth-chart-aspects-orbs-and-asteroids/',
+			statusCode: 308
 		});
 	});
 });
