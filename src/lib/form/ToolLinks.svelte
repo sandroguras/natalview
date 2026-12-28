@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { track } from '$lib/analytics';
-	import { AI_GUIDE } from '$lib/content/guides';
+	import { AI_GUIDE, aiHeadings, guidePath } from '$lib/content/guides';
 	import { i18n } from '$lib/i18n/locale.svelte';
 	import { pagePath, type SitePage } from '$lib/i18n/locales';
 	import { tabSwitchProps } from '$lib/share/pairState';
@@ -13,7 +13,7 @@
 	 * Links to the three other tools by their full names, at the bottom of each chart page: for someone who has read
 	 * down to there, and plain links between the pages for search engines. They behave as the switch over the form
 	 * (HomeTabs): `hrefs` takes the chart on screen along, `onleave` runs before the page is left, and on the home
-	 * page `onpick` opens Natal or Match in place. The English pages also name the guide, which is in English only.
+	 * page `onpick` opens Natal or Match in place.
 	 */
 	let {
 		page,
@@ -60,9 +60,7 @@
 		{/each}
 	</ul>
 </nav>
-{#if i18n.locale === 'en'}
-	<p>Guide: <a class="guide" href={AI_GUIDE.path} data-sveltekit-reload>{AI_GUIDE.heading}</a></p>
-{/if}
+<p><a class="guide" href={guidePath(AI_GUIDE, i18n.locale)} data-sveltekit-reload>{aiHeadings[i18n.locale]}</a></p>
 
 <style>
 	ul {

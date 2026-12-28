@@ -31,3 +31,5 @@ jobs:
           FORMAT_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
       - run: npm run check
       - run: npm test
+      - run: npm run build
+      - run: python3 scripts/check-open-graph.py

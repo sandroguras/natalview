@@ -1,9 +1,11 @@
-import { ADVANCED_GUIDE } from '$lib/content/guides';
+import { ADVANCED_GUIDE, guidePath, type Guide } from '$lib/content/guides';
 import type { Locale } from '$lib/i18n/locales';
 
 interface Article {
 	heading: string;
 	cardTitle: string;
+	title: string;
+	social: string;
 	description: string;
 	lede: string;
 	open: string;
@@ -26,6 +28,8 @@ interface Article {
 
 export const articles: Record<Locale, Article> = {
 	en: {
+		title: ADVANCED_GUIDE.title,
+		social: ADVANCED_GUIDE.social,
 		cardTitle: 'Aspects, orbs and asteroids',
 		heading: ADVANCED_GUIDE.heading,
 		description: ADVANCED_GUIDE.description,
@@ -50,6 +54,8 @@ export const articles: Record<Locale, Article> = {
 		cta: 'Try it on my chart'
 	},
 	ru: {
+		title: 'Настройка орбисов, аспекты и астероиды | NatalView',
+		social: 'Выберите аспекты, настройте орбисы и добавьте в натальную карту Цереру, Палладу, Юнону и Весту.',
 		cardTitle: 'Аспекты, орбисы и астероиды',
 		heading: 'Как настроить орбисы, выбрать аспекты и добавить четыре астероида',
 		description:
@@ -75,6 +81,8 @@ export const articles: Record<Locale, Article> = {
 		cta: 'Попробовать на своей карте'
 	},
 	uk: {
+		title: 'Налаштування орбісів, аспекти й астероїди | NatalView',
+		social: 'Виберіть аспекти, налаштуйте орбіси й додайте до натальної карти Цереру, Палладу, Юнону та Весту.',
 		cardTitle: 'Аспекти, орбіси й астероїди',
 		heading: 'Як налаштувати орбіси, вибрати аспекти й додати чотири астероїди',
 		description:
@@ -100,6 +108,8 @@ export const articles: Record<Locale, Article> = {
 		cta: 'Спробувати на своїй карті'
 	},
 	pl: {
+		title: 'Orby, aspekty i cztery planetoidy | NatalView',
+		social: 'Wybierz aspekty, ustaw orby i dodaj do horoskopu urodzeniowego Ceres, Pallas, Juno i Westę.',
 		cardTitle: 'Aspekty, orby i planetoidy',
 		heading: 'Jak ustawić orby, wybrać aspekty i dodać cztery planetoidy',
 		description:
@@ -125,6 +135,8 @@ export const articles: Record<Locale, Article> = {
 		cta: 'Wypróbuj w swoim horoskopie'
 	},
 	ro: {
+		title: 'Orburi, aspecte și patru asteroizi | NatalView',
+		social: 'Alege aspectele, reglează orburile și adaugă Ceres, Pallas, Juno și Vesta în harta ta natală.',
 		cardTitle: 'Aspecte, orburi și asteroizi',
 		heading: 'Cum alegi aspectele, reglezi orburile și adaugi patru asteroizi',
 		description:
@@ -150,6 +162,8 @@ export const articles: Record<Locale, Article> = {
 		cta: 'Încearcă pe harta mea'
 	},
 	it: {
+		title: 'Orbi, aspetti e quattro asteroidi | NatalView',
+		social: 'Scegli gli aspetti, regola gli orbi e aggiungi Cerere, Pallade, Giunone e Vesta al tuo tema natale.',
 		cardTitle: 'Aspetti, orbi e asteroidi',
 		heading: 'Come scegliere gli aspetti, regolare gli orbi e aggiungere quattro asteroidi',
 		description:
@@ -175,6 +189,8 @@ export const articles: Record<Locale, Article> = {
 		cta: 'Prova sul mio tema natale'
 	},
 	es: {
+		title: 'Orbes, aspectos y cuatro asteroides | NatalView',
+		social: 'Elige los aspectos, ajusta los orbes y añade Ceres, Palas, Juno y Vesta a tu carta natal.',
 		cardTitle: 'Aspectos, orbes y asteroides',
 		heading: 'Cómo elegir aspectos, ajustar orbes y añadir cuatro asteroides',
 		description:
@@ -200,6 +216,8 @@ export const articles: Record<Locale, Article> = {
 		cta: 'Probar en mi carta natal'
 	},
 	pt: {
+		title: 'Orbes, aspectos e quatro asteroides | NatalView',
+		social: 'Escolha os aspectos, ajuste os orbes e inclua Ceres, Palas, Juno e Vesta no seu mapa astral.',
 		cardTitle: 'Aspectos, orbes e asteroides',
 		heading: 'Como escolher aspectos, ajustar orbes e incluir quatro asteroides',
 		description:
@@ -225,6 +243,8 @@ export const articles: Record<Locale, Article> = {
 		cta: 'Testar no meu mapa'
 	},
 	fr: {
+		title: 'Orbes, aspects et quatre astéroïdes | NatalView',
+		social: 'Choisissez les aspects, réglez les orbes et ajoutez Cérès, Pallas, Junon et Vesta à votre thème natal.',
 		cardTitle: 'Aspects, orbes et astéroïdes',
 		heading: 'Comment choisir les aspects, régler les orbes et ajouter quatre astéroïdes',
 		description:
@@ -250,6 +270,8 @@ export const articles: Record<Locale, Article> = {
 		cta: 'Essayer sur mon thème'
 	},
 	de: {
+		title: 'Orben, Aspekte und vier Asteroiden | NatalView',
+		social: 'Wähle Aspekte aus, passe die Orben an und füge Ceres, Pallas, Juno und Vesta zu deinem Geburtshoroskop hinzu.',
 		cardTitle: 'Aspekte, Orben und Asteroiden',
 		heading: 'Orben anpassen, Aspekte auswählen und vier Asteroiden hinzufügen',
 		description:
@@ -275,6 +297,8 @@ export const articles: Record<Locale, Article> = {
 		cta: 'Am eigenen Horoskop testen'
 	},
 	tr: {
+		title: 'Orblar, açılar ve dört asteroit | NatalView',
+		social: 'Açıları seçin, orbları ayarlayın ve doğum haritanıza Ceres, Pallas, Juno ve Vesta’yı ekleyin.',
 		cardTitle: 'Açılar, orblar ve asteroitler',
 		heading: 'Açıları seçin, orbları ayarlayın ve dört asteroit ekleyin',
 		description:
@@ -300,6 +324,8 @@ export const articles: Record<Locale, Article> = {
 		cta: 'Kendi haritanızda deneyin'
 	},
 	zh: {
+		title: '自定义容许度、筛选相位，加入四颗小行星 | NatalView',
+		social: '选择本命盘中的相位，调整容许度，并添加谷神星、智神星、婚神星和灶神星。',
 		cardTitle: '相位、容许度与小行星',
 		heading: '自定义容许度、筛选相位，加入四颗小行星',
 		description:
@@ -325,6 +351,8 @@ export const articles: Record<Locale, Article> = {
 		cta: '用我的星盘试试'
 	},
 	ja: {
+		title: 'アスペクト・オーブの設定と4つの小惑星 | NatalView',
+		social: '出生図に表示するアスペクトを選び、オーブを調整して、セレス、パラス、ジュノー、ベスタを追加する方法を紹介します。',
 		cardTitle: 'アスペクト、オーブ、小惑星',
 		heading: 'アスペクトとオーブを調整し、4つの小惑星を追加する方法',
 		description:
@@ -350,3 +378,17 @@ export const articles: Record<Locale, Article> = {
 		cta: '自分の出生図で試す'
 	}
 };
+
+/** Keep search titles and social summaries independent of the longer article heading and description. */
+export function advancedGuide(locale: Locale): Guide {
+	const { heading, title, description, social } = articles[locale];
+	return {
+		...ADVANCED_GUIDE,
+		path: guidePath(ADVANCED_GUIDE, locale),
+		heading,
+		title,
+		description,
+		social,
+		image: '/brand/og/advanced-settings-' + locale + '.jpg'
+	};
+}

@@ -82,11 +82,28 @@ English, Russian, Ukrainian, Polish, Romanian, German, French, Italian, Spanish,
 
 **Search**
 
-Every page names its other language versions (hreflang). `/sitemap.xml` is a plain list of every page in every language, each with the day of the last deploy as its date, and `/robots.txt` points to it. The four tool pages end with "Questions people ask", given to search engines as FAQ markup too, and with links to the three other tools (`src/lib/form/ToolLinks.svelte`), which take the chart on screen along as the switch over the form does. Titles and intro lines use the words people search for in each language ("birth chart calculator", "натальная карта онлайн"), not a literal translation; `head.test.ts` keeps titles and descriptions short enough for search results.
+Every page names its other language versions (hreflang). `/sitemap.xml` is a plain list of every page in every language, without synthetic modification dates, and `/robots.txt` points to it. The four tool pages end with "Questions people ask", given to search engines as FAQ markup too, and with links to the three other tools (`src/lib/form/ToolLinks.svelte`), which take the chart on screen along as the switch over the form does. Titles and intro lines use the words people search for in each language ("birth chart calculator", "натальная карта онлайн"), not a literal translation; `head.test.ts` keeps titles and descriptions short enough for search results.
 
 **Guides**
 
-The blog index and Advanced settings article use the same language prefixes and trailing slashes as the tools. English uses `/blog/` and `/blog/advanced-settings/`. Russian uses `/ru/blog/` and `/ru/blog/advanced-settings/`. Each translation has a canonical URL, language links and a sitemap entry. The article also has a share image in each language. Vercel redirects the original slashless English paths and `/blog/advanced-settings/<lang>` with HTTP 301. The older `/guides/` URLs redirect directly to the canonical blog pages. The blog does not redirect by browser language. The ChatGPT and Claude guide remains English only and links back to the visitor's language. The example in the article is checked against the real file the site makes (`guides.test.ts`), so a change to the file's format means a change to the article.
+The blog index and Advanced settings article use the same language prefixes and trailing slashes as the tools. English uses `/blog/` and `/blog/advanced-settings/`. Russian uses `/ru/blog/` and `/ru/blog/advanced-settings/`. Each translation has a canonical URL, language links and a sitemap entry. The article also has a share image in each language. Vercel redirects the original slashless English paths and `/blog/advanced-settings/<lang>` with HTTP 301. The older `/guides/` URLs redirect directly to the canonical blog pages. The blog does not redirect by browser language. The ChatGPT and Claude guide is available in all 13 languages. Its sample chart data stays in English to match the actual export. The example in the article is checked against the real file the site makes (`guides.test.ts`), so a change to the file's format means a change to the article.
+
+### Open Graph and search
+
+These are NatalView editorial limits for public sitemap pages. Count the complete localized value, including spaces and branding. Shorter copy is fine for compact languages.
+
+| Field | Standard |
+| --- | --- |
+| HTML title | At most 60 characters including the NatalView suffix. Keep the visible heading independent. |
+| Search description | Up to 160 characters. Describe the content accurately. |
+| `og:title` | Up to 60 characters. Use a short localized headline. |
+| `og:description` | Up to 125 characters. Write a complete thought that works on its own. |
+| `og:image` | Absolute HTTPS URL to a 1200 × 630 JPEG. Include dimensions and descriptive localized alt text. |
+| Identity | Use NatalView, the correct locale and page type, and the same canonical URL in the sitemap, HTML, Open Graph, sharing links and article structured data. |
+
+Use `GuideHead` for blog pages. Keep the X large card fields in sync with Open Graph. For translated articles, provide a card in each language, matching language links and an English x-default. Use the site wordmark, readable type and generous margins. Check spelling, special characters, line breaks and cropping at phone size. Calls to action are optional. Use fictional chart data only.
+
+Run `npm run verify`, then `npm run build` and `python3 scripts/check-open-graph.py`. CI checks the rendered HTML for every sitemap entry, including tag lengths, canonical URLs, image references and declared dimensions. Review the actual images separately. After deployment, check public URLs and share previews, including the longest translation.
 
 **Support**
 - "Buy me a coffee" at the end of each reading, in the footer and in the Deep reading dialog: [buymeacoffee.com/sandroguras](https://buymeacoffee.com/sandroguras).

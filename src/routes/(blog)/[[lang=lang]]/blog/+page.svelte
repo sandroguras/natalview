@@ -24,7 +24,7 @@
 	{#each data.guides as g (g.path)}
 		<li>
 			<h2><a href={g.path} hreflang={g.language}>{g.heading}</a></h2>
-			{#if g.description}<p>{g.description}</p>{/if}
+			<p>{g.description}</p>
 			<time datetime={g.published}>{day.format(new Date(g.published))}</time>
 		</li>
 	{/each}
