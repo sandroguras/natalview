@@ -28,7 +28,7 @@ const SAME_EVERYWHERE = new Set([
 	'home.vedic',
 	// "Taurus (Tanya)": brackets around a name read the same in most languages.
 	'pair.named',
-	// The same word in most languages; `header.blogFull` is translated everywhere.
+	// The same word in most languages.
 	'header.blog'
 ]);
 

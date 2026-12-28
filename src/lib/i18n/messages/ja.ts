@@ -57,8 +57,7 @@ const ja: Messages = {
 		light: 'ライト',
 		dark: 'ダーク',
 		language: '言語',
-		blog: 'ブログ',
-		blogFull: 'ブログ（英語）'
+		blog: 'ブログ'
 	},
 	form: {
 		date: '日付',

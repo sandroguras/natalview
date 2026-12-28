@@ -7,7 +7,7 @@ import { LOCALES, SITE_PAGES, pagePath } from './locales';
 export function sitemapXml(): string {
 	const paths = [
 		...SITE_PAGES.flatMap((page) => LOCALES.map((l) => pagePath(l, page))),
-		BLOG.path,
+		...LOCALES.map((locale) => guidePath(BLOG, locale)),
 		...GUIDES.flatMap((g) => (g.translated ? LOCALES.map((l) => guidePath(g, l)) : [g.path]))
 	];
 	const urls = paths.map((path) => `  <url>\n    <loc>${SITE_URL}${path}</loc>\n  </url>`);

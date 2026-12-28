@@ -1,20 +1,30 @@
 <script lang="ts">
-	import { visitor } from '$lib/i18n/visitor.svelte';
-	import { BLOG, GUIDES, guidePath } from '$lib/content/guides';
+	import { BLOG, guidePath } from '$lib/content/guides';
+	import { LOCALE_INFO } from '$lib/i18n/locales';
 	import GuideHead from '$lib/ui/GuideHead.svelte';
-
-	const day = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+	import type { PageData } from './$types';
+	let { data }: { data: PageData } = $props();
+	const { locale, intro, messages } = $derived(data);
+	const guide = $derived({
+		...BLOG,
+		path: guidePath(BLOG, locale),
+		heading: messages.header.blog,
+		title: intro ? messages.header.blog + ' | NatalView' : BLOG.title,
+		description: intro ?? BLOG.description,
+		social: intro ?? BLOG.social
+	});
+	const day = $derived(new Intl.DateTimeFormat(LOCALE_INFO[locale].intl, { dateStyle: 'long', timeZone: 'UTC' }));
 </script>
 
-<GuideHead guide={BLOG} type="website" />
+<GuideHead {guide} original={BLOG} {locale} type="website" />
 
-<h1>{BLOG.heading}</h1>
-<p class="lede">Learn how to read your birth chart and try the latest NatalView features.</p>
+<h1>{guide.heading}</h1>
+<p class="lede">{intro ?? 'Learn how to read your birth chart and try the latest NatalView features.'}</p>
 <ul>
-	{#each GUIDES as g (g.path)}
+	{#each data.guides as g (g.path)}
 		<li>
-			<h2><a href={guidePath(g, visitor.locale)}>{g.heading}</a></h2>
-			<p>{g.description}</p>
+			<h2><a href={g.path} hreflang={g.language}>{g.heading}</a></h2>
+			{#if g.description}<p>{g.description}</p>{/if}
 			<time datetime={g.published}>{day.format(new Date(g.published))}</time>
 		</li>
 	{/each}

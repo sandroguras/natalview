@@ -1,6 +1,7 @@
 <script lang="ts">
-	import { siTelegram, siWhatsapp, siX } from 'simple-icons';
-	import { onDestroy } from 'svelte';
+	import { NETS, MORE_ICON } from '$lib/share/networkIcons';
+	import { SHARE_TARGETS, DESKTOP_PAGES, shareEnv, shareMode } from '$lib/share/sharePlan';
+	import { onDestroy, onMount } from 'svelte';
 	import type { Guide } from '$lib/content/guides';
 	import type { Messages } from '$lib/i18n';
 	import { LOCALE_INFO, type Locale } from '$lib/i18n/locales';
@@ -15,33 +16,108 @@
 			new Date(guide.published)
 		)
 	);
-	const networks = [
-		['x', siX],
-		['whatsapp', siWhatsapp],
-		['telegram', siTelegram]
-	] as const;
-	let state = $state<'idle' | 'copied' | 'manual'>('idle');
+	let nativeShare = $state(false);
+	let card = $state<File>();
+	onMount(() => {
+		nativeShare = typeof navigator.share === 'function';
+		if (!nativeShare || shareMode(shareEnv()) !== 'sheet') return;
+		const controller = new AbortController();
+		// Prepare the card before a tap. Instagram accepts pictures instead of article links.
+		fetch(guide.image, { signal: controller.signal })
+			.then(async (response) => {
+				if (!response.ok) return;
+				const file = new File([await response.blob()], 'NatalView.jpg', { type: 'image/jpeg' });
+				if (navigator.canShare?.({ files: [file] })) card = file;
+			})
+			.catch(() => {
+				/* The image download remains available. */
+			});
+		return () => controller.abort();
+	});
+	async function share(files?: File[]) {
+		try {
+			await navigator.share(files ? { files } : { title: guide.heading, url });
+		} catch (error) {
+			if (error instanceof DOMException && error.name === 'AbortError') return;
+			if (files) downloadCard();
+			else await copy();
+		}
+	}
+	function downloadCard() {
+		const a = document.createElement('a');
+		a.href = guide.image;
+		a.download = 'NatalView.jpg';
+		a.click();
+	}
+	let copyState = $state<'idle' | 'copied' | 'manual'>('idle');
 	let timer: ReturnType<typeof setTimeout> | undefined;
 	onDestroy(() => clearTimeout(timer));
 	async function copy() {
 		clearTimeout(timer);
 		const ok = await copyText(url).catch(() => false);
-		state = ok ? 'copied' : 'manual';
+		copyState = ok ? 'copied' : 'manual';
 		if (ok)
 			timer = setTimeout(() => {
-				state = 'idle';
+				copyState = 'idle';
 			}, 2500);
 	}
 </script>
 
 <div class="meta">
-	<time datetime={guide.published}>{date}</time>
+	<div class="date">
+		<time datetime={guide.published}>{date}</time>
+		{#if nativeShare}
+			<button type="button" onclick={() => share()} aria-label={m.share.moreApps} title={m.share.moreApps}>
+				<svg
+					viewBox="0 0 24 24"
+					aria-hidden="true"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="2"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+				>
+					<path d={MORE_ICON} />
+				</svg>
+			</button>
+		{/if}
+	</div>
 	<div role="group" aria-label={m.buttons.share}>
-		{#each networks as [id, icon] (id)}
-			{@const label = m.share.on(icon.title)}
-			<a href={networkUrl(id, url)} target="_blank" rel="noopener noreferrer" aria-label={label} title={label}>
-				<svg viewBox="0 0 24 24" aria-hidden="true"><path d={icon.path} /></svg>
-			</a>
+		{#each SHARE_TARGETS as id (id)}
+			{#if id !== 'other'}
+				{@const label = m.share.on(NETS[id].name)}
+				{#if id === 'instagram'}
+					{#if card}
+						<button type="button" aria-label={label} title={label} onclick={() => card && share([card])}>
+							<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+								<path d={NETS[id].icon} />
+							</svg>
+						</button>
+					{:else}
+						{@const hint = label + ' · ' + m.share.downloadImage}
+						<a
+							href={DESKTOP_PAGES.instagram}
+							onclick={downloadCard}
+							target="_blank"
+							rel="noopener noreferrer"
+							aria-label={hint}
+							title={hint}
+						>
+							<svg viewBox="0 0 24 24" aria-hidden="true"><path d={NETS[id].icon} /></svg>
+						</a>
+					{/if}
+				{:else}
+					<a
+						href={networkUrl(id, url)}
+						target="_blank"
+						rel="noopener noreferrer"
+						aria-label={label}
+						title={label}
+					>
+						<svg viewBox="0 0 24 24" aria-hidden="true"><path d={NETS[id].icon} /></svg>
+					</a>
+				{/if}
+			{/if}
 		{/each}
 		<button type="button" onclick={copy} aria-label={m.buttons.copyLink} title={m.buttons.copyLink}>
 			<svg
@@ -53,14 +129,14 @@
 				stroke-linecap="round"
 				stroke-linejoin="round"
 			>
-				{#if state === 'copied'}<path d="m4 12 5 5L20 6" />{:else}<path
+				{#if copyState === 'copied'}<path d="m4 12 5 5L20 6" />{:else}<path
 						d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7L12 5M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7L12 19"
 					/>{/if}
 			</svg>
 		</button>
-		<span role="status">{state === 'copied' ? m.buttons.copied : ''}</span>
+		<span role="status">{copyState === 'copied' ? m.buttons.copied : ''}</span>
 	</div>
-	{#if state === 'manual'}<input
+	{#if copyState === 'manual'}<input
 			readonly
 			value={url}
 			aria-label={m.buttons.copyLink}
@@ -81,9 +157,26 @@
 		padding-bottom: 0.5rem;
 		border-bottom: 1px solid var(--line);
 	}
-	[role='group'] {
+	.date {
 		display: flex;
+		align-items: center;
+		gap: 0.375rem;
+	}
+	[role='group'] {
+		display: grid;
+		grid-template-columns: repeat(8, 44px);
 		position: relative;
+	}
+	@media (max-width: 27em) {
+		.date {
+			width: 100%;
+			justify-content: space-between;
+		}
+		[role='group'] {
+			width: 100%;
+			grid-template-columns: repeat(4, 1fr);
+			justify-items: center;
+		}
 	}
 	a,
 	button {

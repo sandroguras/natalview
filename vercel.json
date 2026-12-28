@@ -1,6 +1,19 @@
 {
 	"framework": "sveltekit",
 	"buildCommand": "npm run build",
+	"redirects": [
+		{ "source": "/blog", "destination": "/blog/", "statusCode": 301 },
+		{
+			"source": "/blog/:slug(advanced-settings|birth-chart-chatgpt)",
+			"destination": "/blog/:slug/",
+			"statusCode": 301
+		},
+		{
+			"source": "/blog/advanced-settings/:lang(ru|uk|pl|ro|it|es|pt|fr|de|tr|zh|ja)(/)?",
+			"destination": "/:lang/blog/advanced-settings/",
+			"statusCode": 301
+		}
+	],
 	"headers": [
 		{
 			"source": "/sweph/(.*)",

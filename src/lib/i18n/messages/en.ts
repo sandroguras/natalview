@@ -66,9 +66,7 @@ const en = {
 		light: 'Light',
 		dark: 'Dark',
 		language: 'Language',
-		/** The link to the blog; `blogFull` says that its articles are in English, where that isn’t the page’s language. */
-		blog: 'Blog',
-		blogFull: 'Blog'
+		blog: 'Blog'
 	},
 	form: {
 		date: 'Date',

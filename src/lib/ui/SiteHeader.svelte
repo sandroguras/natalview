@@ -29,6 +29,8 @@
 		onWheelMode?: () => void;
 	} = $props();
 	const msg = $derived(i18n.m);
+	const linkLocale = $derived(guide && !current.data.translatedGuide ? visitor.locale : i18n.locale);
+	const blogPath = $derived(guidePath(BLOG, linkLocale));
 	/** My people: the button that opens the list, on the home screen (either tab) and the Vedic page once someone is saved. */
 	const peopleButton = $derived(!lost && !guide && people.list.length > 0);
 </script>
@@ -36,26 +38,18 @@
 <header class="top">
 	<!-- Elsewhere than the home page, the logo leads back to it (the Western chart). -->
 	{#if lost || guide || page === 'vedic' || page === 'astrocartography'}
-		<a
-			class="word home"
-			href={pagePath(guide && !current.data.translatedGuide ? visitor.locale : i18n.locale, 'home')}
-			data-sveltekit-reload
-			data-warm
-			{@attach warmLink}
-		>
+		<a class="word home" href={pagePath(linkLocale, 'home')} data-sveltekit-reload data-warm {@attach warmLink}>
 			<span class="logo"><Wordmark /></span>
 		</a>
 	{:else}
 		<div class="word"><span class="logo"><Wordmark /></span></div>
 	{/if}
 	<div class="right" class:crowded={peopleButton} class:with-wheel={!!wheelMode}>
-		<!-- In English only, so it loads afresh: the page's language is set with the page (src/hooks.server.ts). -->
 		<a
 			class="blog"
-			href={BLOG.path}
-			hreflang="en"
-			aria-label={msg.header.blogFull}
-			aria-current={current.url.pathname === BLOG.path ? 'page' : undefined}
+			href={blogPath}
+			hreflang={linkLocale}
+			aria-current={current.url.pathname === blogPath ? 'page' : undefined}
 			data-sveltekit-reload
 		>
 			{msg.header.blog}

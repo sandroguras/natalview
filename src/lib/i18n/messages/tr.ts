@@ -70,8 +70,7 @@ const tr: Messages = {
 		light: 'Açık',
 		dark: 'Koyu',
 		language: 'Dil',
-		blog: 'Blog',
-		blogFull: 'Blog (İngilizce)'
+		blog: 'Blog'
 	},
 	form: {
 		date: 'Tarih',

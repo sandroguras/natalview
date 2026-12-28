@@ -4,7 +4,7 @@
 	import Footer from '$lib/ui/Footer.svelte';
 	import SiteHeader from '$lib/ui/SiteHeader.svelte';
 
-	/** The blog's list and its guides: the site's header without the language menu, and the text on one plate. */
+	/** The blog's list and its guides: the site's header, and the text on one plate. */
 	let { children } = $props();
 	onMount(recallVisitor);
 </script>

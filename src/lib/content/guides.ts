@@ -1,10 +1,11 @@
 import { HREFLANG, type Locale } from '$lib/i18n/locales';
 /**
- * The site's articles live under /blog. Translations append the locale to the article path. Their prose is in the page
+ * The site's articles live under /blog. Translations use the same locale prefix as the chart pages. Their prose is in the page
  * itself; here is what other code needs too (the sitemap, the link under the tools, the tests).
  */
 export interface GuidePage {
-	path: '/blog' | `/blog/${string}`;
+	translated?: boolean;
+	path: `/blog/${string}` | `/${Exclude<Locale, 'en'>}/blog/${string}`;
 	/** The page's own heading, also the text of links to an article. */
 	heading: string;
 	title: string;
@@ -16,11 +17,10 @@ export interface GuidePage {
 export interface Guide extends GuidePage {
 	/** The day it first went out, YYYY-MM-DD. */
 	published: string;
-	translated?: boolean;
 }
 
 export const AI_GUIDE: Guide = {
-	path: '/blog/birth-chart-chatgpt',
+	path: '/blog/birth-chart-chatgpt/',
 	social: 'Copy your chart into ChatGPT or Claude, ask better questions and check the answers with a worked example.',
 	image: '/brand/og/birth-chart-chatgpt-en.jpg',
 	heading: 'How to give your birth chart to ChatGPT or Claude',
@@ -31,7 +31,7 @@ export const AI_GUIDE: Guide = {
 };
 
 export const ADVANCED_GUIDE: Guide = {
-	path: '/blog/advanced-settings',
+	path: '/blog/advanced-settings/',
 	translated: true,
 	heading: 'Custom orbs, aspect toggles and four new asteroids',
 	title: 'Custom aspect orbs and four new asteroids | NatalView',
@@ -43,24 +43,22 @@ export const ADVANCED_GUIDE: Guide = {
 };
 
 export function guideSource(guide: GuidePage) {
-	return (
-		'src/routes' +
-		guide.path +
-		('translated' in guide && guide.translated ? '/[[lang=lang]]' : '') +
-		'/+page.svelte'
-	);
+	return 'src/routes/(blog)' + (guide.translated ? '/[[lang=lang]]' : '') + guide.path + '+page.svelte';
 }
 
-export function guidePath(guide: Guide, locale: Locale): GuidePage['path'] {
-	return guide.translated && locale !== 'en' ? `${guide.path}/${locale}` : guide.path;
+export function guidePath(guide: GuidePage, locale: Locale): GuidePage['path'] {
+	if (!guide.translated) return guide.path;
+	const slug = guide.path.slice(guide.path.indexOf('/blog/') + '/blog/'.length);
+	return locale === 'en' ? `/blog/${slug}` : `/${locale}/blog/${slug}`;
 }
 
 /** Newest first: the order of the list. */
 export const GUIDES: readonly Guide[] = [ADVANCED_GUIDE, AI_GUIDE];
 
-/** The list of the guides, "Blog" on the site (the link in the header and the footer). */
+/** The list of the guides, "Blog" on the site (the link in the header). */
 export const BLOG: GuidePage = {
-	path: '/blog',
+	path: '/blog/',
+	translated: true,
 	social: 'Learn how to calculate your birth chart, understand placements and check an AI reading.',
 	image: '/brand/og/guides-en.jpg',
 	heading: 'Blog',

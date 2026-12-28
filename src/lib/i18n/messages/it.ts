@@ -81,8 +81,7 @@ const it: Messages = {
 		light: 'Chiaro',
 		dark: 'Scuro',
 		language: 'Lingua',
-		blog: 'Blog',
-		blogFull: 'Blog in inglese'
+		blog: 'Blog'
 	},
 	form: {
 		date: 'Data',
