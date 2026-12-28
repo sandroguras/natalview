@@ -3,10 +3,9 @@ import { sitemapXml } from './sitemap';
 import { LOCALES } from './locales';
 
 const paths = [
-	'/blog/birth-chart-chatgpt/',
 	...LOCALES.flatMap((l) => {
 		const base = l === 'en' ? '/blog/' : `/${l}/blog/`;
-		return [base, base + 'advanced-settings/'];
+		return [base, base + 'advanced-settings/', base + 'birth-chart-chatgpt/'];
 	})
 ];
 

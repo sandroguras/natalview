@@ -21,6 +21,7 @@ export interface Guide extends GuidePage {
 
 export const AI_GUIDE: Guide = {
 	path: '/blog/birth-chart-chatgpt/',
+	translated: true,
 	social: 'Copy your chart into ChatGPT or Claude, ask better questions and check the answers with a worked example.',
 	image: '/brand/og/birth-chart-chatgpt-en.jpg',
 	heading: 'How to give your birth chart to ChatGPT or Claude',
@@ -30,11 +31,27 @@ export const AI_GUIDE: Guide = {
 	published: '2026-12-13'
 };
 
+export const aiHeadings: Record<Locale, string> = {
+	en: AI_GUIDE.heading,
+	ru: 'Как передать свою натальную карту в ChatGPT или Claude',
+	uk: 'Як передати натальну карту в ChatGPT або Claude',
+	pl: 'Jak przekazać swój kosmogram ChatGPT lub Claude',
+	ro: 'Cum îi dai harta ta natală lui ChatGPT sau Claude',
+	it: 'Come dare il tuo tema natale a ChatGPT o Claude',
+	es: 'Cómo pasarle tu carta natal a ChatGPT o Claude',
+	pt: 'Como levar seu mapa astral para o ChatGPT ou o Claude',
+	fr: 'Comment donner votre thème astral à ChatGPT ou Claude',
+	de: 'So gibst du dein Geburtshoroskop an ChatGPT oder Claude',
+	tr: 'Doğum haritanızı ChatGPT veya Claude’a nasıl verirsiniz?',
+	zh: '如何把本命星盘交给 ChatGPT 或 Claude 解读',
+	ja: '出生図をChatGPTやClaudeに読んでもらう方法'
+};
+
 export const ADVANCED_GUIDE: Guide = {
 	path: '/blog/advanced-settings/',
 	translated: true,
 	heading: 'Custom orbs, aspect toggles and four new asteroids',
-	title: 'Custom aspect orbs and four new asteroids | NatalView',
+	title: 'Custom orbs, aspects and four asteroids | NatalView',
 	description:
 		'Choose which aspects appear in Natal and Match, set your own orbs and add Ceres, Pallas, Juno or Vesta. See when a 95° angle counts as a square.',
 	social: 'Explore custom orbs, choose the aspects in your chart and add Ceres, Pallas, Juno and Vesta.',
@@ -71,7 +88,12 @@ export const BLOG: GuidePage = {
  * The invented person of the guide (3 June 1992, 07:40, Lisbon): what Claude Sonnet 5.5 gave for the chart from memory,
  * with no tools, beside the calculated chart. `wrong` marks another sign, not just another degree.
  */
-export const AI_GUIDE_TEST: readonly { point: string; memory: string; calculated: string; wrong?: boolean }[] = [
+export const AI_GUIDE_TEST: readonly {
+	point: 'Sun' | 'Moon' | 'Mercury' | 'Venus' | 'Mars' | 'Jupiter' | 'Saturn' | 'Rising' | 'Midheaven';
+	memory: string;
+	calculated: string;
+	wrong?: boolean;
+}[] = [
 	{ point: 'Sun', memory: '13° Gemini', calculated: '13° Gemini' },
 	{ point: 'Moon', memory: '10° Cancer', calculated: '11° Cancer' },
 	{ point: 'Mercury', memory: '20° Gemini', calculated: '16° Gemini' },

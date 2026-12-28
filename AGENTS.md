@@ -23,6 +23,11 @@ Read [the agent collaboration guide](docs/agent-collaboration.md) before startin
 - Preserve the privacy boundaries in README.md. Keep raw birth details and names on the device. Never log chart data, questions, URL fragments or secrets. Use synthetic data in tests.
 - Add regression tests for bug fixes where possible. Keep calculation and validation logic in testable TypeScript modules.
 
+## Open Graph and search
+
+- Follow [the preview standards](README.md#open-graph-and-search) for every published language. Keep the full page title and OG title within 60 characters, social descriptions within 125 and search descriptions within 160. Use separate copy when the heading is longer.
+- For article changes, check localized cards, links and sitemap entries. After building, run `python3 scripts/check-open-graph.py`. Review the rendered card text in every affected language and preserve existing artwork unless a redesign is requested.
+
 ## Interface
 
 - Reuse the tokens in `src/app.css` for colors, typography and corners. Use `--chip-radius` for small labels, `--control-radius` for buttons and fields, and `--menu-radius` for menus and segmented containers. Keep header controls aligned. Reserve circles for genuinely circular elements such as the wheel and slider thumb.
