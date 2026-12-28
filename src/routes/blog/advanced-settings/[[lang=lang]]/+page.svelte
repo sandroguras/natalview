@@ -3,6 +3,7 @@
 	import { articleJsonLd } from '$lib/content/guides';
 	import { pagePath } from '$lib/i18n/locales';
 	import { SITE_NAME, SITE_URL } from '$lib/site';
+	import ArticleMeta from '$lib/ui/ArticleMeta.svelte';
 	import GuideHead from '$lib/ui/GuideHead.svelte';
 	import type { PageData } from './$types';
 
@@ -16,7 +17,7 @@
 	] as const;
 </script>
 
-<GuideHead {guide} {locale} original={data.translatedGuide} type="article" />
+<GuideHead {guide} cardTitle={copy.cardTitle} {locale} original={data.translatedGuide} type="article" />
 <svelte:head>
 	<!-- eslint-disable-next-line svelte/no-at-html-tags -- articleJsonLd escapes "<" in the site's own text -->
 	{@html `<script type="application/ld+json">${jsonLd}</script>`}
@@ -24,6 +25,7 @@
 
 <article>
 	<h1>{guide.heading}</h1>
+	<ArticleMeta {guide} {locale} messages={m} />
 	<p class="lede">{copy.lede}</p>
 	<p>{copy.open}</p>
 	<section>

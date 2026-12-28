@@ -122,7 +122,7 @@ const es: Messages = {
 			'El orbe es el margen permitido respecto al ángulo exacto. En modo automático se usan los límites habituales para cada par de cuerpos.',
 		autoOrb: 'Auto',
 		asteroids: 'Asteroides',
-		customAdvanced: 'Personalizado',
+		customAdvanced: 'Personalizados',
 		zodiac: 'Zodiaco',
 		tropical: 'Tropical',
 		sidereal: 'Sideral (Lahiri)',

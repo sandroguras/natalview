@@ -9,9 +9,18 @@
 		guide,
 		type,
 		original,
+		cardTitle,
 		locale = 'en'
-	}: { guide: GuidePage; original?: Guide; locale?: Locale; type: 'website' | 'article' } = $props();
+	}: {
+		guide: GuidePage | Guide;
+		cardTitle?: string;
+		original?: Guide;
+		locale?: Locale;
+		type: 'website' | 'article';
+	} = $props();
 	const canonical = $derived(SITE_URL + guide.path);
+	const title = $derived(cardTitle ?? (type === 'article' ? guide.heading : guide.title));
+	const alt = $derived(cardTitle ? SITE_NAME + ' · ' + cardTitle : guide.heading);
 </script>
 
 <svelte:head>
@@ -26,13 +35,21 @@
 	{/if}
 	<meta property="og:site_name" content={SITE_NAME} />
 	<meta property="og:type" content={type} />
-	<meta property="og:title" content={type === 'article' ? guide.heading : guide.title} />
+	<meta property="og:title" content={title} />
 	<meta property="og:description" content={guide.social} />
 	<meta property="og:url" content={canonical} />
 	<meta property="og:locale" content={OG_LOCALE[locale]} />
 	<meta property="og:image" content={SITE_URL + guide.image} />
+	<meta property="og:image:type" content="image/jpeg" />
 	<meta property="og:image:width" content="1200" />
 	<meta property="og:image:height" content="630" />
-	<meta property="og:image:alt" content={guide.heading} />
+	<meta property="og:image:alt" content={alt} />
 	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:title" content={title} />
+	<meta name="twitter:description" content={guide.social} />
+	<meta name="twitter:image" content={SITE_URL + guide.image} />
+	<meta name="twitter:image:alt" content={alt} />
+	{#if type === 'article' && 'published' in guide}
+		<meta property="article:published_time" content={guide.published} />
+	{/if}
 </svelte:head>

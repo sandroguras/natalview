@@ -110,8 +110,8 @@ const tr: Messages = {
 		resetAdvanced: 'Sıfırla',
 		orbs: 'Açılar ve orblar',
 		orbHint:
-			'Orb, tam açıdan izin verilen sapmadır. Otomatik mod her gök cismi çifti için standart sınırları kullanır.',
-		autoOrb: 'Oto',
+			'Orb, kesin açıdan sapmanın izin verilen üst sınırıdır. Otomatik mod her gök cismi çifti için standart sınırları kullanır.',
+		autoOrb: 'Otomatik',
 		asteroids: 'Asteroitler',
 		customAdvanced: 'Özel',
 		zodiac: 'Zodyak',

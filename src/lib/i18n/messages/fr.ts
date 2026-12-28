@@ -145,7 +145,7 @@ const fr: Messages = {
 			'L’orbe est l’écart admis par rapport à l’angle exact. Le mode automatique utilise les limites habituelles pour chaque paire d’astres.',
 		autoOrb: 'Auto',
 		asteroids: 'Astéroïdes',
-		customAdvanced: 'Personnalisé',
+		customAdvanced: 'Personnalisés',
 		zodiac: 'Zodiaque',
 		tropical: 'Tropical',
 		sidereal: 'Sidéral (Lahiri)',

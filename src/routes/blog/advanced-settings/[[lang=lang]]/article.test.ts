@@ -13,6 +13,8 @@ describe('Advanced settings article', () => {
 	it.each(LOCALES)('has a complete article, share card and localized metadata in %s', (locale) => {
 		const copy = articles[locale];
 		for (const value of Object.values(copy)) expect(value.trim().length).toBeGreaterThan(0);
+		expect(copy.cardTitle.length).toBeLessThanOrEqual(60);
+		expect(copy.description.length).toBeLessThanOrEqual(160);
 		expect(copy.auto).toContain('7°');
 		expect(copy.auto).toContain('4°');
 		expect(copy.limits).toContain('15°');
@@ -24,6 +26,7 @@ describe('Advanced settings article', () => {
 		expect(JSON.parse(articleJsonLd(guide, { name: 'Test', url: 'https://s.test' }, locale))).toMatchObject({
 			inLanguage: HREFLANG[locale],
 			headline: copy.heading,
+			datePublished: guide.published,
 			mainEntityOfPage: 'https://s.test' + path,
 			image: 'https://s.test' + image
 		});

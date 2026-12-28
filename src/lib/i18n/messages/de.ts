@@ -142,7 +142,7 @@ const de: Messages = {
 		resetAdvanced: 'Zurücksetzen',
 		orbs: 'Aspekte und Orben',
 		orbHint:
-			'Der Orbis ist die erlaubte Abweichung vom exakten Winkel. Automatisch gelten die üblichen Werte für jedes Paar.',
+			'Der Orbis ist die erlaubte Abweichung vom exakten Winkel. Automatisch gelten die üblichen Werte für jedes Paar von Himmelskörpern.',
 		autoOrb: 'Auto',
 		asteroids: 'Asteroiden',
 		customAdvanced: 'Angepasst',

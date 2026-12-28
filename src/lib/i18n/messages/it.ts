@@ -122,7 +122,7 @@ const it: Messages = {
 		resetAdvanced: 'Ripristina',
 		orbs: 'Aspetti e orbi',
 		orbHint:
-			'L’orbe è lo scarto ammesso dall’angolo esatto. In automatico si usano i limiti abituali per ogni coppia di corpi.',
+			'L’orbe è lo scarto ammesso rispetto all’angolo esatto. In automatico si usano i limiti abituali per ogni coppia di corpi.',
 		autoOrb: 'Auto',
 		asteroids: 'Asteroidi',
 		customAdvanced: 'Modificate',

@@ -124,7 +124,7 @@ const pt: Messages = {
 			'O orbe é a distância permitida em relação ao ângulo exato. O modo automático usa os limites habituais de cada par de astros.',
 		autoOrb: 'Auto',
 		asteroids: 'Asteroides',
-		customAdvanced: 'Personalizado',
+		customAdvanced: 'Personalizadas',
 		zodiac: 'Zodíaco',
 		tropical: 'Tropical',
 		sidereal: 'Sideral (Lahiri)',
