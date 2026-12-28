@@ -8,12 +8,13 @@
 	import { warmChart } from '$lib/form/warmChart';
 	import { initEphemeris } from '$lib/astro/ephemeris';
 	import { buildLines, lineDistance, skyAt, type LineKind, type MapLine, type MapPlanet } from '$lib/astro/lines';
+	import { newChartSettings } from '$lib/form/advancedPreferences';
 	import { DEFAULT_SETTINGS, type Chart, type Zodiac } from '$lib/astro/types';
 	import { pairLabels } from '$lib/content/pair';
 	import BirthForm from '$lib/form/BirthForm.svelte';
 	import { castForm } from '$lib/form/castForm';
 	import { offsetFromLink } from '$lib/form/repeatedHour';
-	import { markOwnLink, markPairNextLink, saveDraft, takeDraft, takeOwnLink } from '$lib/form/draft';
+	import { carriedSettings, markOwnLink, markPairNextLink, saveDraft, takeDraft, takeOwnLink } from '$lib/form/draft';
 	import HomeTabs from '$lib/form/HomeTabs.svelte';
 	import ToolLinks from '$lib/form/ToolLinks.svelte';
 	import type { Pill } from '$lib/form/homeTabs';
@@ -81,7 +82,7 @@
 		date: '',
 		time: '12:00',
 		place: null,
-		settings: { ...DEFAULT_SETTINGS }
+		settings: newChartSettings()
 	});
 	const clone = (f: BirthFormValue): BirthFormValue => JSON.parse(JSON.stringify(f));
 	let form = $state<BirthFormValue>(blankForm());
@@ -259,6 +260,7 @@
 			clearChartLink();
 			return;
 		}
+		if (own) a.settings = carriedSettings(link.date) ?? newChartSettings();
 		form = a;
 		if (!own) track('open_shared', { mode: 'map' });
 		await cast(!own, b);
@@ -267,7 +269,9 @@
 
 	/** A birth's lines and chart, or why there are none (no time: the map needs one). */
 	function birthOf(f: BirthFormValue): Birth | 'needTime' | 'error' | null {
-		const r = castForm(f, f.settings);
+		// Keep Western preferences on the form for the trip back. Map readings only use the standard bodies.
+		const { zodiac, houseSystem, node } = f.settings;
+		const r = castForm(f, { zodiac, houseSystem, node });
 		if (r.kind === 'incomplete') return null;
 		if (r.kind === 'timeZone' || r.kind === 'calculation') {
 			error = msg.errors[r.kind];

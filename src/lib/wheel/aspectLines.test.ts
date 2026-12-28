@@ -50,6 +50,26 @@ describe('wheelLines', () => {
 			for (const id of [l.a, l.b]) expect(['asc', 'mc', 'fortune', 'vertex']).not.toContain(id);
 		}
 	});
+	it('uses the user’s limit for thickness, including exact-only aspects', async () => {
+		const { pairA } = await pairFixture();
+		const input = {
+			...pairA.input,
+			settings: {
+				...pairA.input.settings,
+				advanced: { orbs: { square: 2, trine: 0 }, disabled: [], asteroids: [] }
+			}
+		};
+		const lines = wheelLines({
+			...pairA,
+			input,
+			aspects: [
+				{ a: 'sun', b: 'moon', type: 'square', orb: 1.8, applying: true },
+				{ a: 'mars', b: 'venus', type: 'trine', orb: 0, applying: false }
+			]
+		});
+		expect(lines[0].dotted).toBe(true);
+		expect(lines[1].width).toBe(aspectStroke(0, 7).width);
+	});
 	it('matches aspectStroke', async () => {
 		const { pairA } = await pairFixture();
 		for (const l of wheelLines(pairA)) {

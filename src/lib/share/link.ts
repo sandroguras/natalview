@@ -1,5 +1,6 @@
 import { ZoneId } from '@js-joda/core';
 import '@js-joda/timezone';
+import { cleanSettings, parseAdvanced } from '$lib/astro/advanced';
 import type { ChartSettings } from '$lib/astro/types';
 
 export interface ShareState {
@@ -40,7 +41,7 @@ function fromBase64Url(s: string): string {
 
 /** Encodes chart inputs for the part of a URL after `#` (never sent to the server). */
 export function encodeShare(s: ShareState): string {
-	return toBase64Url(JSON.stringify(s));
+	return toBase64Url(JSON.stringify({ ...s, settings: cleanSettings(s.settings) }));
 }
 
 const validDate = (d: unknown) => {
@@ -67,6 +68,7 @@ export function decodeShare(fragment: string): ShareState | null {
 		if (!raw) return null;
 		const o = JSON.parse(fromBase64Url(raw));
 		const s = o?.settings;
+		const advanced = parseAdvanced(s?.advanced);
 		const ok =
 			o?.v === 1 &&
 			validDate(o.date) &&
@@ -82,7 +84,8 @@ export function decodeShare(fragment: string): ShareState | null {
 			num(o.lon, -180, 180) &&
 			ZODIACS.includes(s?.zodiac) &&
 			HOUSES.includes(s?.houseSystem) &&
-			NODES.includes(s?.node);
+			NODES.includes(s?.node) &&
+			(s.advanced === undefined || advanced !== undefined);
 		if (!ok) return null;
 		return {
 			v: 1,
@@ -96,7 +99,7 @@ export function decodeShare(fragment: string): ShareState | null {
 			...(typeof o.lookupName === 'string' && o.lookupName.length < 200 ? { lookupName: o.lookupName } : {}),
 			lat: o.lat,
 			lon: o.lon,
-			settings: { zodiac: s.zodiac, houseSystem: s.houseSystem, node: s.node }
+			settings: { zodiac: s.zodiac, houseSystem: s.houseSystem, node: s.node, ...(advanced ? { advanced } : {}) }
 		};
 	} catch {
 		return null;

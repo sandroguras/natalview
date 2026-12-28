@@ -1,3 +1,4 @@
+import { ASPECT_TYPES, parseAdvanced } from '$lib/astro/advanced';
 import { formatDegMin, formatOrb } from '$lib/astro/format';
 import { BODY_NAMES_EN as BODY_NAMES, SIGN_NAMES_EN as SIGN_NAMES } from '$lib/astro/glyphs';
 import type { Messages } from '$lib/i18n';
@@ -56,13 +57,27 @@ export const timeKnownOf = (c: Chart, meta: BirthTimeOnly) => meta.time !== null
 /** All a text for AI says about the birth: whether the time is known (as the site's own reading request does). */
 export const birthTimeLine = (timeKnown: boolean) => `Birth time: ${timeKnown ? 'known' : 'unknown'}`;
 
-/** The "Settings:" value: zodiac, house system (when houses were drawn) and node. */
-export function settingsText(s: ChartSettings, houseSystem: HouseSystem | null): string {
+/** What differs from the standard aspects and bodies, so an AI doesn't read a missing aspect as an absent contact. */
+function advancedText(s: ChartSettings): string[] {
+	const advanced = parseAdvanced(s.advanced);
+	if (!advanced) return [];
+	const { disabled, orbs, asteroids } = advanced;
+	const own = ASPECT_TYPES.filter((t) => orbs[t] !== undefined && !disabled.includes(t));
 	return [
+		...(asteroids.length ? [`asteroids included: ${asteroids.map((id) => BODY_NAMES[id]).join(', ')}`] : []),
+		...(disabled.length ? [`aspects left out: ${disabled.join(', ')}`] : []),
+		...(own.length ? [`custom maximum orbs: ${own.map((t) => `${t} ${orbs[t]}°`).join(', ')}`] : [])
+	];
+}
+
+/** The "Settings:" value: zodiac, house system (when houses were drawn), node and any advanced settings. */
+export function settingsText(s: ChartSettings, houseSystem: HouseSystem | null): string {
+	const standard = [
 		s.zodiac === 'tropical' ? 'tropical zodiac' : 'sidereal zodiac (Lahiri)',
 		...(houseSystem ? [`${HOUSE_LABELS[houseSystem]} houses`] : []),
 		`${s.node} node`
 	].join(', ');
+	return [standard, ...advancedText(s)].join('; ');
 }
 
 /** The instructions, in the visitor's language. Other languages also ask the AI to answer in that language. */

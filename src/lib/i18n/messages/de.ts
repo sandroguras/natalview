@@ -2,6 +2,11 @@ import type { Messages } from '../index';
 
 /** Key paths that are rightly identical to English in this language (e.g. a planet name). */
 export const sameAsEnglish: string[] = [
+	'bodies.vesta',
+	'bodies.juno',
+	'bodies.pallas',
+	'bodies.ceres',
+	'form.autoOrb',
 	'pair.numbered',
 	'share.formatTall',
 	'bodies.venus',
@@ -133,6 +138,14 @@ const de: Messages = {
 		gapUse: (time: string) => `${time} verwenden`,
 		outOfRange: 'Gib ein Geburtsdatum zwischen dem 1. Januar 1900 und heute ein.',
 		settings: 'Einstellungen',
+		advanced: 'Erweiterte Einstellungen',
+		resetAdvanced: 'Zurücksetzen',
+		orbs: 'Aspekte und Orben',
+		orbHint:
+			'Der Orbis ist die erlaubte Abweichung vom exakten Winkel. Automatisch gelten die üblichen Werte für jedes Paar von Himmelskörpern.',
+		autoOrb: 'Auto',
+		asteroids: 'Asteroiden',
+		customAdvanced: 'Angepasst',
 		zodiac: 'Tierkreis',
 		tropical: 'Tropisch',
 		sidereal: 'Siderisch (Lahiri)',
@@ -411,6 +424,10 @@ const de: Messages = {
 		node: 'Mondknoten',
 		lilith: 'Lilith',
 		chiron: 'Chiron',
+		ceres: 'Ceres',
+		pallas: 'Pallas',
+		juno: 'Juno',
+		vesta: 'Vesta',
 		fortune: 'Glückspunkt',
 		vertex: 'Vertex',
 		asc: 'ASC',

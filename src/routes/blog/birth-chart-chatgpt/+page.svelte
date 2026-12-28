@@ -3,8 +3,11 @@
 	import { pagePath } from '$lib/i18n/locales';
 	import { visitor } from '$lib/i18n/visitor.svelte';
 	import { SITE_NAME, SITE_URL } from '$lib/site';
+	import ArticleMeta from '$lib/ui/ArticleMeta.svelte';
 	import GuideHead from '$lib/ui/GuideHead.svelte';
 
+	import type { PageData } from './$types';
+	let { data }: { data: PageData } = $props();
 	const jsonLd = articleJsonLd(AI_GUIDE, { name: SITE_NAME, url: SITE_URL });
 </script>
 
@@ -16,6 +19,7 @@
 
 <article>
 	<h1>{AI_GUIDE.heading}</h1>
+	<ArticleMeta guide={AI_GUIDE} locale={data.locale} messages={data.messages} />
 	<p class="lede">
 		ChatGPT and Claude can explain a birth chart well. What they can get wrong is the chart itself: where each
 		planet was when you were born. So split the job. Let a calculator work out the chart, then give the chat the

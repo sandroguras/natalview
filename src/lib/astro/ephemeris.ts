@@ -1,16 +1,51 @@
 import SwissEph from 'swisseph-wasm';
-import type { HouseSystem, Zodiac } from './types';
+import type { AsteroidId, HouseSystem, Zodiac } from './types';
 
 export type SweBody =
-	| 'sun' | 'moon' | 'mercury' | 'venus' | 'mars' | 'jupiter' | 'saturn' | 'uranus' | 'neptune' | 'pluto'
-	| 'true-node' | 'mean-node' | 'mean-lilith' | 'chiron';
+	| 'sun'
+	| 'moon'
+	| 'mercury'
+	| 'venus'
+	| 'mars'
+	| 'jupiter'
+	| 'saturn'
+	| 'uranus'
+	| 'neptune'
+	| 'pluto'
+	| 'true-node'
+	| 'mean-node'
+	| 'mean-lilith'
+	| 'chiron'
+	| AsteroidId;
 
 const SWE_ID: Record<SweBody, number> = {
-	sun: 0, moon: 1, mercury: 2, venus: 3, mars: 4, jupiter: 5, saturn: 6, uranus: 7, neptune: 8, pluto: 9,
-	'mean-node': 10, 'true-node': 11, 'mean-lilith': 12, chiron: 15
+	sun: 0,
+	moon: 1,
+	mercury: 2,
+	venus: 3,
+	mars: 4,
+	jupiter: 5,
+	saturn: 6,
+	uranus: 7,
+	neptune: 8,
+	pluto: 9,
+	'mean-node': 10,
+	'true-node': 11,
+	'mean-lilith': 12,
+	chiron: 15,
+	ceres: 17,
+	pallas: 18,
+	juno: 19,
+	vesta: 20
 };
 const HOUSE_LETTER: Record<HouseSystem, string> = {
-	placidus: 'P', 'whole-sign': 'W', koch: 'K', equal: 'E', porphyry: 'O', regiomontanus: 'R', campanus: 'C'
+	placidus: 'P',
+	'whole-sign': 'W',
+	koch: 'K',
+	equal: 'E',
+	porphyry: 'O',
+	regiomontanus: 'R',
+	campanus: 'C'
 };
 const SEFLG_SWIEPH = 2;
 const SEFLG_SPEED = 256;

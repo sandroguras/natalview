@@ -2,6 +2,11 @@ import type { Messages } from '../index';
 
 /** Key paths that are rightly identical to English in this language (e.g. a planet name). */
 export const sameAsEnglish: string[] = [
+	'bodies.vesta',
+	'bodies.juno',
+	'bodies.pallas',
+	'bodies.ceres',
+	'form.autoOrb',
 	'pair.numbered',
 	'pair.aspect',
 	'pair.orb',
@@ -124,6 +129,14 @@ const ro: Messages = {
 		gapUse: (time: string) => `Folosește ${time}`,
 		outOfRange: 'Introdu o dată de naștere între 1 ianuarie 1900 și azi.',
 		settings: 'Setări',
+		advanced: 'Setări avansate',
+		resetAdvanced: 'Resetează',
+		orbs: 'Aspecte și orburi',
+		orbHint:
+			'Orbul este abaterea admisă de la unghiul exact. Modul automat folosește limitele obișnuite pentru fiecare pereche de corpuri.',
+		autoOrb: 'Auto',
+		asteroids: 'Asteroizi',
+		customAdvanced: 'Modificate',
 		zodiac: 'Zodiac',
 		tropical: 'Tropical',
 		sidereal: 'Sideral (Lahiri)',
@@ -405,6 +418,10 @@ const ro: Messages = {
 		node: 'Nod',
 		lilith: 'Lilith',
 		chiron: 'Chiron',
+		ceres: 'Ceres',
+		pallas: 'Pallas',
+		juno: 'Juno',
+		vesta: 'Vesta',
 		fortune: 'Fortuna',
 		vertex: 'Vertex',
 		asc: 'ASC',

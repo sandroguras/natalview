@@ -4,9 +4,18 @@
  *   1992-06-03_x_lisbon-2267057                     unknown time
  *   1992-06-03_0740_38.7167,-9.1333,Europe/Lisbon   coordinates and zone instead of a city
  *   …_sidereal_koch_mean-node_utc+0400              settings that differ from LINK_BASE, the offset if set
+ *   …_no-sextile_orb-trine-7.5_ceres                advanced settings: an aspect off, an orb set by hand, an asteroid
  * The slug tells the site which small place shard to load to find the id.
  */
-import type { ChartSettings, HouseSystem } from '$lib/astro/types';
+import { ASPECT_TYPES, parseAdvanced } from '$lib/astro/advanced';
+import {
+	ASTEROIDS,
+	type AdvancedSettings,
+	type AspectType,
+	type AsteroidId,
+	type ChartSettings,
+	type HouseSystem
+} from '$lib/astro/types';
 import { normalize } from '$lib/places/normalize';
 import { validZone, type ShareState } from './link';
 
@@ -39,6 +48,17 @@ export function placeSlug(label: string): string {
 	return s || 'place';
 }
 
+/** The tokens for the advanced settings, always in the same order; none when everything is standard. */
+function advancedTokens(s: ChartSettings): string[] {
+	const advanced = parseAdvanced(s.advanced);
+	if (!advanced) return [];
+	return [
+		...advanced.disabled.map((t) => `no-${t}`),
+		...ASPECT_TYPES.filter((t) => advanced.orbs[t] !== undefined).map((t) => `orb-${t}-${advanced.orbs[t]}`),
+		...advanced.asteroids
+	];
+}
+
 export function encodeShort(l: ShortLink): string {
 	const time = l.time ? l.time.replace(':', '') : 'x';
 	const place =
@@ -47,6 +67,7 @@ export function encodeShort(l: ShortLink): string {
 	if (l.settings.zodiac !== LINK_BASE.zodiac) parts.push('sidereal');
 	if (l.settings.houseSystem !== LINK_BASE.houseSystem) parts.push(l.settings.houseSystem);
 	if (l.settings.node !== LINK_BASE.node) parts.push('mean-node');
+	parts.push(...advancedTokens(l.settings));
 	if (l.offsetMinutes !== undefined) {
 		const m = Math.abs(l.offsetMinutes);
 		parts.push(`utc${l.offsetMinutes < 0 ? '-' : '+'}${pad(Math.floor(m / 60))}${pad(m % 60)}`);
@@ -54,7 +75,9 @@ export function encodeShort(l: ShortLink): string {
 	return parts.join('_');
 }
 
-const TOKEN = `(?:sidereal|mean-node|${HOUSES.join('|')}|utc[+-]\\d{4})`;
+const ASPECT = `(?:${ASPECT_TYPES.join('|')})`;
+const ADVANCED = `no-${ASPECT}|orb-${ASPECT}-(?:\\d|1\\d)(?:\\.5)?|${ASTEROIDS.join('|')}`;
+const TOKEN = `(?:sidereal|mean-node|${HOUSES.join('|')}|${ADVANCED}|utc[+-]\\d{4})`;
 const SHAPE = new RegExp(`^(\\d{4}-\\d{2}-\\d{2})_(\\d{4}|x)_(.+?)((?:_${TOKEN})*)$`);
 
 const validDate = (d: string) => {
@@ -109,8 +132,19 @@ function readShort(raw: string): ShortLink | null {
 	if (!place) return null;
 	const settings: ChartSettings = { ...LINK_BASE };
 	const link: ShortLink = { date: m[1], time, place, settings };
+	const advanced: AdvancedSettings = { disabled: [], orbs: {}, asteroids: [] };
+	let hasAdvanced = false;
 	for (const t of m[4].split('_').filter(Boolean)) {
-		if (t === 'sidereal') settings.zodiac = 'sidereal-lahiri';
+		const orb = t.match(/^orb-([a-z]+)-([\d.]+)$/);
+		if (orb || t.startsWith('no-') || (ASTEROIDS as readonly string[]).includes(t)) {
+			hasAdvanced = true;
+			if (orb) {
+				const type = orb[1] as AspectType;
+				if (advanced.orbs[type] !== undefined) return null;
+				advanced.orbs[type] = Number(orb[2]);
+			} else if (t.startsWith('no-')) advanced.disabled.push(t.slice(3) as AspectType);
+			else advanced.asteroids.push(t as AsteroidId);
+		} else if (t === 'sidereal') settings.zodiac = 'sidereal-lahiri';
 		else if (t === 'mean-node') settings.node = 'mean';
 		else if ((HOUSES as string[]).includes(t)) settings.houseSystem = t as HouseSystem;
 		else {
@@ -118,6 +152,12 @@ function readShort(raw: string): ShortLink | null {
 			if (!o || Number(o[2]) > 14 || Number(o[3]) > 59) return null;
 			link.offsetMinutes = (o[1] === '-' ? -1 : 1) * (Number(o[2]) * 60 + Number(o[3]));
 		}
+	}
+	if (hasAdvanced) {
+		// Refuses an orb over the limit and a token given twice.
+		const parsed = parseAdvanced(advanced);
+		if (!parsed) return null;
+		settings.advanced = parsed;
 	}
 	return link;
 }
@@ -166,7 +206,8 @@ export function parsePair(fragment: string): PairLink | null {
 	if (
 		b.settings.zodiac !== LINK_BASE.zodiac ||
 		b.settings.houseSystem !== LINK_BASE.houseSystem ||
-		b.settings.node !== LINK_BASE.node
+		b.settings.node !== LINK_BASE.node ||
+		b.settings.advanced !== undefined
 	) {
 		return null;
 	}

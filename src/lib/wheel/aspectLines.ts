@@ -21,7 +21,7 @@ const TIERS: { below: number; width: number }[] = [
 const WEAK: AspectStroke = { width: 2.6, dotted: true };
 
 export function aspectStroke(orb: number, limit: number): AspectStroke {
-	const share = limit > 0 ? orb / limit : 1;
+	const share = orb === 0 ? 0 : limit > 0 ? orb / limit : 1;
 	const tier = TIERS.find((t) => share < t.below);
 	return tier ? { width: tier.width, dotted: false } : WEAK;
 }
@@ -58,10 +58,18 @@ export interface WheelLine {
 export function wheelLines(chart: Chart): WheelLine[] {
 	const lines: WheelLine[] = [];
 	for (const x of chart.aspects) {
-		if (x.type === 'conjunction' || !WHEEL_ASPECT_BODIES.includes(x.a) || !WHEEL_ASPECT_BODIES.includes(x.b)) continue;
+		if (x.type === 'conjunction' || !WHEEL_ASPECT_BODIES.includes(x.a) || !WHEEL_ASPECT_BODIES.includes(x.b))
+			continue;
 		// Thick when nearly exact, dotted when barely in orb.
-		const stroke = aspectStroke(x.orb, orbLimit(x.a, x.b, x.type));
-		lines.push({ a: x.a, b: x.b, type: x.type, orb: x.orb, tone: ASPECT_TONE[x.type] as 'soft' | 'hard', ...stroke });
+		const stroke = aspectStroke(x.orb, orbLimit(x.a, x.b, x.type, undefined, chart.input.settings.advanced));
+		lines.push({
+			a: x.a,
+			b: x.b,
+			type: x.type,
+			orb: x.orb,
+			tone: ASPECT_TONE[x.type] as 'soft' | 'hard',
+			...stroke
+		});
 	}
 	return lines;
 }

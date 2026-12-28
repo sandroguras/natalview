@@ -13,6 +13,7 @@ import type { Reading, ReadingEvent } from '$lib/reading/types';
 import { handleReading } from './handle';
 import type { Prompt } from './prompt';
 import { READING_SCHEMA, VEDIC_READING_SCHEMA } from './schema';
+import { MAX_BODY_CHARS } from './validate';
 import { knownTime, unknownTime } from './vedicFixture';
 
 let body: string;
@@ -91,7 +92,9 @@ describe('handleReading', () => {
 	});
 
 	it('refuses an oversize body without parsing it', async () => {
-		const r = await handleReading('x'.repeat(40_000), deps(fake([]).stream));
+		const parse = vi.spyOn(JSON, 'parse');
+		const r = await handleReading('x'.repeat(MAX_BODY_CHARS + 1), deps(fake([]).stream));
+		expect(parse).not.toHaveBeenCalled();
 		expect(r.status).toBe(400);
 	});
 

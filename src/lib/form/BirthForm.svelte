@@ -6,6 +6,7 @@
 	import { formatOffset, formatOffsetSeconds, resolveBirthTime, type BirthTimeResult } from '$lib/time/resolve';
 	import { samePerson } from '$lib/people/people';
 	import { castBlocker } from './blocker';
+	import AdvancedSettings from './AdvancedSettings.svelte';
 	import DateField from './DateField.svelte';
 	import PlaceSearch from './PlaceSearch.svelte';
 	import type { BirthFormValue } from './types';
@@ -121,7 +122,8 @@
 		return [
 			s.zodiac === 'tropical' ? msg.form.tropical : msg.form.sidereal,
 			msg.form.houseSystems[s.houseSystem],
-			nodeName(s)
+			nodeName(s),
+			...(second && s.advanced ? [msg.form.customAdvanced] : [])
 		].join(', ');
 	}
 	const nodeName = (s: ChartSettings) => (s.node === 'mean' ? msg.form.meanNode : msg.form.trueNode);
@@ -357,6 +359,16 @@
 				</div>
 			</div>
 		</details>
+		{#if settingsMode === 'full'}
+			<details class="settings advanced">
+				<summary>
+					<span class="s-title">{msg.form.advanced}</span>
+					<span class="s-now">{value.settings.advanced ? msg.form.customAdvanced : ''}</span>
+					<svg class="s-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+				</summary>
+				<AdvancedSettings bind:value={value.settings.advanced} />
+			</details>
+		{/if}
 	{/if}
 
 	<!-- What is still missing is a tooltip over the button, not a line under it: on hover, on keyboard focus and for a
@@ -590,6 +602,20 @@
 	.settings {
 		min-width: 0;
 		margin: 0.5rem 0 0.75rem;
+	}
+	.settings.advanced {
+		margin-top: -0.75rem;
+	}
+	.settings.advanced summary {
+		min-height: 2.75rem;
+		display: grid;
+		grid-template-columns: 1fr auto 1rem;
+		gap: 0.5rem;
+	}
+	.advanced .s-now {
+		width: auto;
+		white-space: normal;
+		color: var(--metal);
 	}
 	.settings summary {
 		display: flex;

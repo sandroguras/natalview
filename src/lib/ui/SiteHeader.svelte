@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { page as current } from '$app/state';
-	import { BLOG } from '$lib/content/guides';
+	import { BLOG, guidePath } from '$lib/content/guides';
 	import { i18n } from '$lib/i18n/locale.svelte';
 	import { pagePath, type SitePage } from '$lib/i18n/locales';
 	import { visitor } from '$lib/i18n/visitor.svelte';
@@ -13,7 +13,7 @@
 	/**
 	 * The bar over every page: the logo, the language and the theme. `page` keeps a language switch on it.
 	 * `lost` is the error page: its logo leads home, and it has no People list to open. `guide` is an article: the
-	 * same, with no language menu, since it is in English only, and a logo that leads to the visitor's own language.
+	 * same, with a language menu for translated articles and a logo that leads back to the chart.
 	 */
 	let {
 		page = 'home',
@@ -38,7 +38,7 @@
 	{#if lost || guide || page === 'vedic' || page === 'astrocartography'}
 		<a
 			class="word home"
-			href={pagePath(guide ? visitor.locale : i18n.locale, 'home')}
+			href={pagePath(guide && !current.data.translatedGuide ? visitor.locale : i18n.locale, 'home')}
 			data-sveltekit-reload
 			data-warm
 			{@attach warmLink}
@@ -97,7 +97,9 @@
 				{wheelMode}
 			</button>
 		{/if}
-		{#if !guide}<LanguageSwitcher {page} />{/if}<ThemeToggle />
+		{#if current.data.translatedGuide}
+			<LanguageSwitcher articleHref={(l) => guidePath(current.data.translatedGuide, l)} />
+		{:else if !guide}<LanguageSwitcher {page} />{/if}<ThemeToggle />
 	</div>
 </header>
 

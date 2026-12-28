@@ -11,7 +11,7 @@
 	import { fadeOutThen } from './pageFade';
 
 	/** The page on screen: switching language stays on it. */
-	let { page = 'home' }: { page?: SitePage } = $props();
+	let { page = 'home', articleHref }: { page?: SitePage; articleHref?: (locale: Locale) => string } = $props();
 
 	let open = $state(false);
 	let wrap = $state<HTMLElement | null>(null);
@@ -55,7 +55,7 @@
 			if (onScreen.home) saveHomeDraft($state.snapshot(onScreen.home), sessionStorage);
 			hash = '';
 		}
-		const href = switchHref(target, hash, location.search, page);
+		const href = articleHref?.(target) ?? switchHref(target, hash, location.search, page);
 		fadeOutThen(() => location.assign(href), {
 			reduced: matchMedia('(prefers-reduced-motion: reduce)').matches,
 			crossDocument: 'onpageswap' in window,
@@ -122,7 +122,7 @@
 			<li role="none">
 				<a
 					role="menuitem"
-					href={pagePath(l, page)}
+					href={articleHref?.(l) ?? pagePath(l, page)}
 					lang={l}
 					hreflang={l}
 					aria-current={l === i18n.locale ? 'true' : undefined}

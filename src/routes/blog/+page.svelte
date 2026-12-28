@@ -1,5 +1,6 @@
 <script lang="ts">
-	import { BLOG, GUIDES } from '$lib/content/guides';
+	import { visitor } from '$lib/i18n/visitor.svelte';
+	import { BLOG, GUIDES, guidePath } from '$lib/content/guides';
 	import GuideHead from '$lib/ui/GuideHead.svelte';
 
 	const day = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
@@ -8,11 +9,11 @@
 <GuideHead guide={BLOG} type="website" />
 
 <h1>{BLOG.heading}</h1>
-<p class="lede">Plain guides to birth charts: how to get yours right, read it and use it.</p>
+<p class="lede">Learn how to read your birth chart and try the latest NatalView features.</p>
 <ul>
 	{#each GUIDES as g (g.path)}
 		<li>
-			<h2><a href={g.path}>{g.heading}</a></h2>
+			<h2><a href={guidePath(g, visitor.locale)}>{g.heading}</a></h2>
 			<p>{g.description}</p>
 			<time datetime={g.published}>{day.format(new Date(g.published))}</time>
 		</li>
