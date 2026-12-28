@@ -68,7 +68,11 @@ def check_page(url, source):
     if not image.startswith(ORIGIN + "/") or not (ROOT / "static" / urlsplit(image).path.lstrip("/")).is_file():
         raise ValueError(f"missing or noncanonical image {image}")
     tag("twitter:card", expected="summary_large_image")
-    if "/blog/" in urlsplit(url).path:
+    path = urlsplit(url).path
+    if path.endswith("/blog/"):
+        locale = path.removesuffix("blog/").strip("/") or "en"
+        tag("og:image", expected=f"{ORIGIN}/brand/og/guides-{locale}.jpg")
+    if "/blog/" in path:
         for field in ("title", "description", "image", "image:alt"):
             tag("twitter:" + field, expected=tag("og:" + field))
 

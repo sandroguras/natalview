@@ -7,6 +7,7 @@
 	const { locale, intro, messages } = $derived(data);
 	const guide = $derived({
 		...BLOG,
+		image: `/brand/og/guides-${locale}.jpg`,
 		path: guidePath(BLOG, locale),
 		heading: messages.header.blog,
 		title: intro ? messages.header.blog + ' | NatalView' : BLOG.title,
@@ -16,7 +17,7 @@
 	const day = $derived(new Intl.DateTimeFormat(LOCALE_INFO[locale].intl, { dateStyle: 'long', timeZone: 'UTC' }));
 </script>
 
-<GuideHead {guide} original={BLOG} {locale} type="website" />
+<GuideHead {guide} cardTitle={data.cardTitle} original={BLOG} {locale} type="website" />
 
 <h1>{guide.heading}</h1>
 <p class="lede">{intro ?? 'Learn how to read your birth chart and try the latest NatalView features.'}</p>
