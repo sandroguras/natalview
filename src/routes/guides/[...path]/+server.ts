@@ -6,6 +6,6 @@ export const prerender = false;
 export const trailingSlash = 'ignore';
 
 export const GET: RequestHandler = ({ url }) => {
-	const suffix = url.pathname.slice('/guides'.length).replace(/\/$/, '');
-	redirect(308, BLOG.path + suffix + url.search);
+	const slug = url.pathname.slice('/guides/'.length).replace(/\/$/, '');
+	redirect(301, BLOG.path + (slug ? slug + '/' : '') + url.search);
 };

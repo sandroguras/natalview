@@ -1,13 +1,14 @@
 import { describe, expect, it } from 'vitest';
+import { sitemapXml } from './sitemap';
 import { LOCALES } from './locales';
-import { BLOG, GUIDES, ADVANCED_GUIDE, guidePath } from '$lib/content/guides';
 
 const paths = [
-	BLOG.path,
-	...GUIDES.map((g) => g.path),
-	...LOCALES.filter((l) => l !== 'en').map((l) => guidePath(ADVANCED_GUIDE, l))
+	'/blog/birth-chart-chatgpt/',
+	...LOCALES.flatMap((l) => {
+		const base = l === 'en' ? '/blog/' : `/${l}/blog/`;
+		return [base, base + 'advanced-settings/'];
+	})
 ];
-import { sitemapXml } from './sitemap';
 
 describe('sitemapXml', () => {
 	const xml = sitemapXml();
@@ -17,7 +18,7 @@ describe('sitemapXml', () => {
 	it('lists the home, compatibility, Vedic and map pages in all 13 languages, the blog and each guide once', () => {
 		expect(locs).toHaveLength(52 + paths.length);
 		for (const path of paths)
-			expect(locs.filter((l) => l.endsWith(path))).toEqual([`https://natalview.com${path}`]);
+			expect(locs.filter((l) => l === 'https://natalview.com' + path)).toEqual([`https://natalview.com${path}`]);
 		expect(locs).toContain('https://natalview.com/');
 		expect(locs).toContain('https://natalview.com/compatibility/');
 		expect(locs).toContain('https://natalview.com/ru/compatibility/');
@@ -39,5 +40,17 @@ describe('sitemapXml', () => {
 	});
 	it('leaves out the bot pages, the API and dev pages', () => {
 		expect(xml).not.toMatch(/bot-|\/api\/|\/dev\//);
+	});
+});
+
+describe('legacy blog URLs', () => {
+	it('keeps the Vercel 301 language pattern in sync with the translated routes', async () => {
+		const { redirects } = await import('../../../vercel.json');
+		const rule = redirects.find((r) => r.source.startsWith('/blog/advanced-settings/:lang'));
+		expect(rule).toEqual({
+			source: `/blog/advanced-settings/:lang(${LOCALES.filter((l) => l !== 'en').join('|')})(/)?`,
+			destination: '/:lang/blog/advanced-settings/',
+			statusCode: 301
+		});
 	});
 });

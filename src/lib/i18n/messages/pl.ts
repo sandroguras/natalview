@@ -106,8 +106,7 @@ const pl: Messages = {
 		light: 'Jasny',
 		dark: 'Ciemny',
 		language: 'Język',
-		blog: 'Blog',
-		blogFull: 'Blog po angielsku'
+		blog: 'Blog'
 	},
 	form: {
 		date: 'Data',

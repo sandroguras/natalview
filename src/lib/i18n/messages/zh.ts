@@ -57,8 +57,7 @@ const zh: Messages = {
 		light: '浅色',
 		dark: '深色',
 		language: '语言',
-		blog: '博客',
-		blogFull: '博客（英文）'
+		blog: '博客'
 	},
 	form: {
 		date: '日期',

@@ -101,8 +101,7 @@ const de: Messages = {
 		light: 'Hell',
 		dark: 'Dunkel',
 		language: 'Sprache',
-		blog: 'Blog',
-		blogFull: 'Blog auf Englisch'
+		blog: 'Blog'
 	},
 	form: {
 		date: 'Datum',

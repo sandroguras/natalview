@@ -32,7 +32,8 @@ describe('no long dashes in copy', () => {
 	}
 	for (const file of [
 		'src/lib/content/guides.ts',
-		'src/routes/blog/advanced-settings/[[lang=lang]]/article.ts',
+		'src/routes/(blog)/[[lang=lang]]/blog/indexCopy.ts',
+		'src/routes/(blog)/[[lang=lang]]/blog/advanced-settings/article.ts',
 		...[BLOG, ...GUIDES].map((g) => guideSource(g))
 	]) {
 		it(file, () => expect(dashedLines(readFileSync(file, 'utf8'))).toEqual([]));

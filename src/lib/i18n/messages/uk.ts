@@ -96,8 +96,7 @@ const uk: Messages = {
 		light: 'Світла',
 		dark: 'Темна',
 		language: 'Мова',
-		blog: 'Блог',
-		blogFull: 'Блог англійською'
+		blog: 'Блог'
 	},
 	form: {
 		date: 'Дата',

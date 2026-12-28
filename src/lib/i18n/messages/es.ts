@@ -79,8 +79,7 @@ const es: Messages = {
 		light: 'Claro',
 		dark: 'Oscuro',
 		language: 'Idioma',
-		blog: 'Blog',
-		blogFull: 'Blog en inglés'
+		blog: 'Blog'
 	},
 	form: {
 		date: 'Fecha',

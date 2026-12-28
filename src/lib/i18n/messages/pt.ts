@@ -80,8 +80,7 @@ const pt: Messages = {
 		light: 'Claro',
 		dark: 'Escuro',
 		language: 'Idioma',
-		blog: 'Blog',
-		blogFull: 'Blog em inglês'
+		blog: 'Blog'
 	},
 	form: {
 		date: 'Data',

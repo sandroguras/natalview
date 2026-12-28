@@ -92,8 +92,7 @@ const ro: Messages = {
 		light: 'Luminos',
 		dark: 'Întunecat',
 		language: 'Limbă',
-		blog: 'Blog',
-		blogFull: 'Blog în engleză'
+		blog: 'Blog'
 	},
 	form: {
 		date: 'Data',

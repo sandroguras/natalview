@@ -14,7 +14,7 @@
 	}: {
 		guide: GuidePage | Guide;
 		cardTitle?: string;
-		original?: Guide;
+		original?: GuidePage;
 		locale?: Locale;
 		type: 'website' | 'article';
 	} = $props();

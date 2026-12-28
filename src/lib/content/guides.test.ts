@@ -45,7 +45,7 @@ describe('guides', () => {
 		expect(JSON.parse(json)).toMatchObject({
 			'@type': 'Article',
 			headline: 'A </script> b',
-			mainEntityOfPage: 'https://s.test/blog/birth-chart-chatgpt'
+			mainEntityOfPage: 'https://s.test/blog/birth-chart-chatgpt/'
 		});
 	});
 });

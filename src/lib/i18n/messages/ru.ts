@@ -85,8 +85,7 @@ const ru: Messages = {
 		light: 'Светлая',
 		dark: 'Тёмная',
 		language: 'Язык',
-		blog: 'Блог',
-		blogFull: 'Блог на английском'
+		blog: 'Блог'
 	},
 	form: {
 		date: 'Дата',
