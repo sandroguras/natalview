@@ -3,12 +3,17 @@
 	import { track } from '$lib/analytics';
 	import { PreparedPictures, type Pictures } from '$lib/share/prepared';
 	import {
-		SHARE_TARGETS, pagesFor, planShare, shareEnv, shareMode,
-		type Format, type ShareTarget
+		SHARE_TARGETS,
+		pagesFor,
+		planShare,
+		shareEnv,
+		shareMode,
+		type Format,
+		type ShareTarget
 	} from '$lib/share/sharePlan';
 	import { copyImage, copyText } from '$lib/ui/clipboard';
 	import { downloadBlob } from '$lib/ui/download';
-	import { siFacebook, siInstagram, siReddit, siTelegram, siThreads, siWhatsapp, siX } from 'simple-icons';
+	import { NETS, MORE_ICON } from './networkIcons';
 	import Drawer from '$lib/ui/Drawer.svelte';
 	import IncognitoTick from './IncognitoTick.svelte';
 	import { incognito } from './incognito.svelte';
@@ -21,7 +26,16 @@
 	 * what they show changes, which makes new pictures while the drawer is open.
 	 */
 	let {
-		id, place, buildPictures, link, nativeTitle, privacy, warn = false, event = 'share_image', mode: chartMode, onclosed
+		id,
+		place,
+		buildPictures,
+		link,
+		nativeTitle,
+		privacy,
+		warn = false,
+		event = 'share_image',
+		mode: chartMode,
+		onclosed
 	}: {
 		id: string;
 		place: 'top' | 'bottom';
@@ -42,20 +56,10 @@
 
 	const msg = $derived(i18n.m);
 
-	/** Every network people look for, by its own logo: they recognise their network, not a generic button. */
-	const NETS: Record<Exclude<ShareTarget, 'other'>, { name: string; icon: string }> = {
-		instagram: { name: 'Instagram', icon: siInstagram.path },
-		telegram: { name: 'Telegram', icon: siTelegram.path },
-		whatsapp: { name: 'WhatsApp', icon: siWhatsapp.path },
-		reddit: { name: 'Reddit', icon: siReddit.path },
-		x: { name: 'X', icon: siX.path },
-		facebook: { name: 'Facebook', icon: siFacebook.path },
-		threads: { name: 'Threads', icon: siThreads.path }
-	};
 	const FORMATS: Format[] = ['tall', 'instagram'];
 	// Line icons, drawn with a stroke (geometry after Feather Icons, MIT).
-	const LINK_ICON = 'M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71';
-	const MORE_ICON = 'M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M16 6l-4-4-4 4M12 2v13';
+	const LINK_ICON =
+		'M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71';
 	const DOWNLOAD_ICON = 'M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3';
 	const shareUrl = $derived(link());
 
@@ -97,7 +101,13 @@
 		noteTimer = setTimeout(() => (note = ''), 4000);
 	}
 
-	const shareProps = (network: string) => ({ network, format, place, incognito: incognito.on ? 'yes' : 'no', ...(chartMode ? { mode: chartMode } : {}) });
+	const shareProps = (network: string) => ({
+		network,
+		format,
+		place,
+		incognito: incognito.on ? 'yes' : 'no',
+		...(chartMode ? { mode: chartMode } : {})
+	});
 
 	/*
 	 * The share buttons are synchronous on purpose, with the pictures prepared beforehand: browsers (iPhone Safari
@@ -106,7 +116,10 @@
 	 */
 
 	/** What to press to paste, in the note after a picture is copied. */
-	const pasteKeys = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent) ? '⌘V' : 'Ctrl+V';
+	const pasteKeys =
+		typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)
+			? '⌘V'
+			: 'Ctrl+V';
 
 	/** One network icon: see planShare for what it does on this device. */
 	async function shareTo(target: ShareTarget) {
@@ -200,7 +213,9 @@
 				disabled={waiting}
 				onclick={() => shareTo(t)}
 			>
-				<svg class:line={t === 'other'} viewBox="0 0 24 24" aria-hidden="true"><path d={t === 'other' ? MORE_ICON : NETS[t].icon} /></svg>
+				<svg class:line={t === 'other'} viewBox="0 0 24 24" aria-hidden="true">
+					<path d={t === 'other' ? MORE_ICON : NETS[t].icon} />
+				</svg>
 			</button>
 		{/each}
 	</div>
@@ -217,18 +232,26 @@
 	<div class="links">
 		<span class="tipwrap">
 			<button
-				class="copy" class:off={incognito.on} onclick={copyLink}
-				aria-disabled={incognito.on} aria-describedby={incognito.on ? `${id}-incognito-tip` : undefined}
+				class="copy"
+				class:off={incognito.on}
+				onclick={copyLink}
+				aria-disabled={incognito.on}
+				aria-describedby={incognito.on ? `${id}-incognito-tip` : undefined}
 			>
-				<svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d={LINK_ICON} /></svg>{copiedLink ? msg.buttons.copied : msg.buttons.copyLink}
+				<svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d={LINK_ICON} /></svg>{copiedLink
+					? msg.buttons.copied
+					: msg.buttons.copyLink}
 			</button>
 			{#if incognito.on}
-				<span class="tip" class:shown={tipShown} id="{id}-incognito-tip" role="tooltip">{msg.share.incognitoOn}</span>
+				<span class="tip" class:shown={tipShown} id="{id}-incognito-tip" role="tooltip">
+					{msg.share.incognitoOn}
+				</span>
 			{/if}
 		</span>
 		{#if mode === 'desktop'}
 			<button class="copy" disabled={waiting} onclick={downloadPicture}>
-				<svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d={DOWNLOAD_ICON} /></svg>{msg.share.downloadImage}
+				<svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d={DOWNLOAD_ICON} /></svg>{msg.share
+					.downloadImage}
 			</button>
 		{/if}
 	</div>
@@ -241,43 +264,203 @@
 
 <style>
 	/* Share menu: format, then the actions, then the links; 8px steps, more room between the groups. */
-	.format { display: flex; gap: 0.5rem; padding: 0.375rem 0.375rem 0.25rem; }
-	.seg { position: relative; flex: 1; display: flex; align-items: center; justify-content: center; min-height: 2.5rem; padding: 0 0.75rem; border: 1px solid var(--line); border-radius: var(--control-radius); font: 500 0.8125rem var(--sans); color: var(--dim); text-align: center; cursor: pointer; }
-	.seg input { position: absolute; opacity: 0; pointer-events: none; }
-	.seg.on { border-color: var(--metal); color: var(--ink); background: color-mix(in srgb, var(--metal) 12%, transparent); }
-	.seg:has(input:focus-visible) { outline: 2px solid var(--metal); outline-offset: 2px; }
+	.format {
+		display: flex;
+		gap: 0.5rem;
+		padding: 0.375rem 0.375rem 0.25rem;
+	}
+	.seg {
+		position: relative;
+		flex: 1;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		min-height: 2.5rem;
+		padding: 0 0.75rem;
+		border: 1px solid var(--line);
+		border-radius: var(--control-radius);
+		font: 500 0.8125rem var(--sans);
+		color: var(--dim);
+		text-align: center;
+		cursor: pointer;
+	}
+	.seg input {
+		position: absolute;
+		opacity: 0;
+		pointer-events: none;
+	}
+	.seg.on {
+		border-color: var(--metal);
+		color: var(--ink);
+		background: color-mix(in srgb, var(--metal) 12%, transparent);
+	}
+	.seg:has(input:focus-visible) {
+		outline: 2px solid var(--metal);
+		outline-offset: 2px;
+	}
 	/* The network logos: one row on a computer; on a phone two rows of four, so each is a full 44px target. */
-	.nets { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 0.375rem; padding: 0.625rem 0.375rem 0.125rem; }
-	.nets .net { display: grid; place-items: center; height: 2.5rem; padding: 0; border: 1px solid var(--line); color: var(--ink); }
-	.nets .net:hover { border-color: var(--metal); }
-	.nets .net svg { width: 1.25rem; height: 1.25rem; }
-	.nets .net:disabled { opacity: 0.4; cursor: default; }
-	.nets .net:disabled:hover { border-color: var(--line); background: none; }
-	.hint { margin: 0.375rem 0.75rem 0; font-size: 0.75rem; line-height: 1.4; color: var(--dim); }
-	.hint kbd { display: inline-block; padding: 0 0.3125rem; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 0.25rem; font: 600 0.6875rem/1.45 var(--sans); color: var(--ink); }
-	.links .copy:disabled { opacity: 0.5; cursor: default; }
+	.nets {
+		display: grid;
+		grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+		gap: 0.375rem;
+		padding: 0.625rem 0.375rem 0.125rem;
+	}
+	.nets .net {
+		display: grid;
+		place-items: center;
+		height: 2.5rem;
+		padding: 0;
+		border: 1px solid var(--line);
+		color: var(--ink);
+	}
+	.nets .net:hover {
+		border-color: var(--metal);
+	}
+	.nets .net svg {
+		width: 1.25rem;
+		height: 1.25rem;
+	}
+	.nets .net:disabled {
+		opacity: 0.4;
+		cursor: default;
+	}
+	.nets .net:disabled:hover {
+		border-color: var(--line);
+		background: none;
+	}
+	.hint {
+		margin: 0.375rem 0.75rem 0;
+		font-size: 0.75rem;
+		line-height: 1.4;
+		color: var(--dim);
+	}
+	.hint kbd {
+		display: inline-block;
+		padding: 0 0.3125rem;
+		border: 1px solid var(--line);
+		border-bottom-width: 2px;
+		border-radius: 0.25rem;
+		font: 600 0.6875rem/1.45 var(--sans);
+		color: var(--ink);
+	}
+	.links .copy:disabled {
+		opacity: 0.5;
+		cursor: default;
+	}
 	/* Incognito: "Copy link" stays in place but inactive; a tooltip above it says why, at once on hover. */
-	.links .copy.off { opacity: 0.4; cursor: not-allowed; }
-	.links .copy.off:hover { background: none; }
-	.tipwrap { position: relative; display: flex; }
-	.tip { position: absolute; left: 0.5rem; bottom: calc(100% + 0.375rem); z-index: 2; padding: 0.375rem 0.625rem; border-radius: 0.25rem; background: var(--ink); color: var(--bg); font: 500 0.75rem/1.3 var(--sans); white-space: nowrap; pointer-events: none; opacity: 0; transform: translateY(0.125rem); transition: opacity 0.12s, transform 0.12s; }
-	.tip::after { content: ''; position: absolute; top: 100%; left: 1rem; border: 0.3125rem solid transparent; border-top-color: var(--ink); }
-	.tipwrap:hover .tip, .copy:focus-visible + .tip, .tip.shown { opacity: 1; transform: none; }
-	@media (prefers-reduced-motion: reduce) { .tip { transition: none; } }
-	.links { display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0.375rem 0.375rem 0; }
-	.links .copy { display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 0.75rem; font-weight: 600; }
-	.nets svg, .links svg { width: 1.125rem; height: 1.125rem; fill: currentColor; flex: none; }
-	.links .copy svg { width: 1rem; height: 1rem; }
-	.nets svg.line, .links svg.line { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-	.status { margin: 0.125rem 0.75rem 0.25rem; font-size: 0.75rem; line-height: 1.4; color: var(--metal); }
-	.status:empty { margin: 0; }
-	.privacy { margin: 0.125rem 0.75rem 0.375rem; font-size: 0.6875rem; line-height: 1.4; color: var(--faint); }
-	.privacy.warn { color: var(--hard); }
+	.links .copy.off {
+		opacity: 0.4;
+		cursor: not-allowed;
+	}
+	.links .copy.off:hover {
+		background: none;
+	}
+	.tipwrap {
+		position: relative;
+		display: flex;
+	}
+	.tip {
+		position: absolute;
+		left: 0.5rem;
+		bottom: calc(100% + 0.375rem);
+		z-index: 2;
+		padding: 0.375rem 0.625rem;
+		border-radius: 0.25rem;
+		background: var(--ink);
+		color: var(--bg);
+		font: 500 0.75rem/1.3 var(--sans);
+		white-space: nowrap;
+		pointer-events: none;
+		opacity: 0;
+		transform: translateY(0.125rem);
+		transition:
+			opacity 0.12s,
+			transform 0.12s;
+	}
+	.tip::after {
+		content: '';
+		position: absolute;
+		top: 100%;
+		left: 1rem;
+		border: 0.3125rem solid transparent;
+		border-top-color: var(--ink);
+	}
+	.tipwrap:hover .tip,
+	.copy:focus-visible + .tip,
+	.tip.shown {
+		opacity: 1;
+		transform: none;
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.tip {
+			transition: none;
+		}
+	}
+	.links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+		padding: 0.375rem 0.375rem 0;
+	}
+	.links .copy {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		padding: 0.5rem 0.75rem;
+		font-weight: 600;
+	}
+	.nets svg,
+	.links svg {
+		width: 1.125rem;
+		height: 1.125rem;
+		fill: currentColor;
+		flex: none;
+	}
+	.links .copy svg {
+		width: 1rem;
+		height: 1rem;
+	}
+	.nets svg.line,
+	.links svg.line {
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 2;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+	.status {
+		margin: 0.125rem 0.75rem 0.25rem;
+		font-size: 0.75rem;
+		line-height: 1.4;
+		color: var(--metal);
+	}
+	.status:empty {
+		margin: 0;
+	}
+	.privacy {
+		margin: 0.125rem 0.75rem 0.375rem;
+		font-size: 0.6875rem;
+		line-height: 1.4;
+		color: var(--faint);
+	}
+	.privacy.warn {
+		color: var(--hard);
+	}
 	/* Touch: 44px targets. */
 	@media (pointer: coarse) {
-		.seg, .links .copy { min-height: 2.75rem; }
-		.nets .net { height: 2.75rem; }
-		.nets { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem; }
-		.seg { font-size: 0.875rem; }
+		.seg,
+		.links .copy {
+			min-height: 2.75rem;
+		}
+		.nets .net {
+			height: 2.75rem;
+		}
+		.nets {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+			gap: 0.5rem;
+		}
+		.seg {
+			font-size: 0.875rem;
+		}
 	}
 </style>
