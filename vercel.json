@@ -17,71 +17,19 @@
 	"headers": [
 		{
 			"source": "/sweph/(.*)",
-			"redirects": [
-		{ "source": "/blog", "destination": "/blog/", "statusCode": 301 },
-		{
-			"source": "/blog/:slug(advanced-settings|birth-chart-chatgpt)",
-			"destination": "/blog/:slug/",
-			"statusCode": 301
-		},
-		{
-			"source": "/blog/advanced-settings/:lang(ru|uk|pl|ro|it|es|pt|fr|de|tr|zh|ja)(/)?",
-			"destination": "/:lang/blog/advanced-settings/",
-			"statusCode": 301
-		}
-	],
-	"headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+			"headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
 		},
 		{
 			"source": "/data/map/(.*)",
-			"redirects": [
-		{ "source": "/blog", "destination": "/blog/", "statusCode": 301 },
-		{
-			"source": "/blog/:slug(advanced-settings|birth-chart-chatgpt)",
-			"destination": "/blog/:slug/",
-			"statusCode": 301
-		},
-		{
-			"source": "/blog/advanced-settings/:lang(ru|uk|pl|ro|it|es|pt|fr|de|tr|zh|ja)(/)?",
-			"destination": "/:lang/blog/advanced-settings/",
-			"statusCode": 301
-		}
-	],
-	"headers": [{ "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800" }]
+			"headers": [{ "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800" }]
 		},
 		{
 			"source": "/brand/(.*)",
-			"redirects": [
-		{ "source": "/blog", "destination": "/blog/", "statusCode": 301 },
-		{
-			"source": "/blog/:slug(advanced-settings|birth-chart-chatgpt)",
-			"destination": "/blog/:slug/",
-			"statusCode": 301
-		},
-		{
-			"source": "/blog/advanced-settings/:lang(ru|uk|pl|ro|it|es|pt|fr|de|tr|zh|ja)(/)?",
-			"destination": "/:lang/blog/advanced-settings/",
-			"statusCode": 301
-		}
-	],
-	"headers": [{ "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800" }]
+			"headers": [{ "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800" }]
 		},
 		{
 			"source": "/(favicon.ico|apple-touch-icon.png)",
-			"redirects": [
-		{ "source": "/blog", "destination": "/blog/", "statusCode": 301 },
-		{
-			"source": "/blog/:slug(advanced-settings|birth-chart-chatgpt)",
-			"destination": "/blog/:slug/",
-			"statusCode": 301
-		},
-		{
-			"source": "/blog/advanced-settings/:lang(ru|uk|pl|ro|it|es|pt|fr|de|tr|zh|ja)(/)?",
-			"destination": "/:lang/blog/advanced-settings/",
-			"statusCode": 301
-		}
-	],
-	"headers": [{ "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800" }]
+			"headers": [{ "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800" }]
 		}
 	]
 }
