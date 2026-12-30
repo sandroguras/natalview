@@ -15,10 +15,10 @@ const cityDistance = (km: string, side: 'east' | 'west') =>
 
 const en = {
 	head: {
-		social: 'Calculate your free birth chart and read what your Sun, Moon and rising signs mean. No signup needed.',
+		social: 'What’s your rising sign? Get a free birth chart and see how your Sun, Moon and rising signs fit together.',
 		title: 'Free birth chart calculator with a reading | NatalView',
 		description:
-			'Free natal chart calculator, no signup. Enter your birth date, time and place to see your exact chart with a free reading, or download it for your own AI.'
+			'Use the free birth chart calculator to find your Sun, Moon and rising signs. Read your natal chart interpretation or download your chart without signing up.'
 	},
 	/** The page for an address that does not exist (404), and for any other error. */
 	notFound: {
@@ -413,10 +413,10 @@ const en = {
 	pair: {
 		/** Title and description of the page opened on Compatibility (/compatibility/), for search and link previews. */
 		head: {
-			social: 'Compare two birth charts and get a free synastry reading for a romantic relationship, friendship or work partnership.',
+			social: 'Compare two birth charts side by side. See what the planets suggest about how you communicate in love, friendship or work.',
 			title: 'Synastry calculator: free compatibility chart | NatalView',
 			description:
-				'Free synastry chart calculator, no signup. See two birth charts side by side, the aspects between you and a compatibility reading right on the page.'
+				'Use the free birth chart compatibility calculator to compare two charts. Explore the aspects between them and read your synastry interpretation.'
 		},
 		add: 'Compatibility: add a second person',
 		firstPerson: 'First person',
@@ -531,7 +531,7 @@ const en = {
 	/** The Vedic (Jyotish) chart page at /vedic. */
 	vedic: {
 		head: {
-			social: 'Explore your sidereal chart, nakshatras and current dasha with a free Jyotish reading.',
+			social: 'Find the Moon’s nakshatra at your birth and see which planet rules your current dasha in your free Vedic chart.',
 			title: 'Vedic birth chart calculator, free (Jyotish) | NatalView',
 			description:
 				'Free Vedic birth chart calculator (Jyotish), no signup. See your square chart, nakshatras and current period (dasha), with a reading in plain words.'
@@ -740,7 +740,7 @@ const en = {
 	/** The astrocartography page: the birth chart's planets as lines on a world map. */
 	astro: {
 		head: {
-			social: 'Find cities near your planetary lines and explore what each place could mean for home, work or love.',
+			social: 'Which planetary lines run near your city? Explore your astrocartography map and compare places to live, work or visit.',
 			title: 'Astrocartography calculator: free map and lines | NatalView',
 			description:
 				'Free astrocartography calculator, no signup. See your planets’ lines on the world map, the cities that suit you best and which lines run near any city.'

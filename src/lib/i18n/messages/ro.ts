@@ -52,10 +52,10 @@ const cityDistance = (km: string, side: 'east' | 'west') =>
 
 const ro: Messages = {
 	head: {
-		social: 'Calculează gratuit harta natală și află ce înseamnă pozițiile Soarelui, Lunii și ascendentului tău.',
+		social: 'Creează-ți gratuit harta natală și descoperă Soarele, Luna, ascendentul, casele și aspectele, fără înregistrare.',
 		title: 'Hartă natală gratuită cu interpretare online | NatalView',
 		description:
-			'Calculator gratuit de hartă natală (astrogramă), fără cont: introdu data, ora și locul nașterii și vezi harta ta exactă cu interpretare în cuvinte simple.'
+			'Calculează gratuit harta natală pe baza datei, orei și locului nașterii. Descoperă ce înseamnă Soarele, Luna și ascendentul în astrograma ta.'
 	},
 	notFound: {
 		title: 'Pagina nu a fost găsită',
@@ -430,7 +430,7 @@ const ro: Messages = {
 	pair: {
 		/** Title and description of the page opened on Compatibility (/compatibility/), for search and link previews. */
 		head: {
-			social: 'Calculator gratuit de sinastrie: compară harta ta natală cu cea a unei persoane dragi.',
+			social: 'Compară gratuit două hărți natale și vezi ce vă apropie sau vă pune la încercare în iubire, prietenie ori la muncă.',
 			title: 'Calculator de sinastrie gratuit: compatibilitate | NatalView',
 			description:
 				'Calculator gratuit de sinastrie, fără cont: două hărți natale una lângă alta, aspectele dintre voi și o interpretare a compatibilității chiar pe pagină.'
@@ -541,7 +541,7 @@ const ro: Messages = {
 	/** The Vedic (Jyotish) chart page at /vedic. */
 	vedic: {
 		head: {
-			social: 'Descoperă harta ta natală vedică, nakshatra Lunii și perioada dasha prin care treci acum.',
+			social: 'Descoperă în harta vedică în ce nakshatra se afla Luna la naștere și ce planetă guvernează perioada dasha de acum.',
 			title: 'Hartă vedică gratuită cu interpretare (Jyotish) | NatalView',
 			description:
 				'Calculator gratuit de hartă natală vedică (Jyotish), fără cont: harta pătrată, nakshatrele, perioada ta actuală (dasha) și o interpretare în cuvinte simple.'
@@ -724,7 +724,7 @@ const ro: Messages = {
 	/** The astrocartography page: the birth chart's planets as lines on a world map. */
 	astro: {
 		head: {
-			social: 'Vezi liniile planetelor tale pe hartă și găsește orașe potrivite pentru dragoste, carieră sau o nouă casă.',
+			social: 'Ce linii planetare trec pe lângă orașul tău? Compară locurile care te atrag pe harta ta de astrocartografie.',
 			title: 'Astrocartografie gratuită: harta și liniile tale | NatalView',
 			description:
 				'Calculator gratuit de astrocartografie, fără cont: liniile planetelor tale pe harta lumii, cele mai bune orașe pentru tine și liniile din jurul oricărui oraș.'

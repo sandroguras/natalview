@@ -39,10 +39,10 @@ const cityDistance = (km: string, side: 'east' | 'west') =>
 
 const es: Messages = {
 	head: {
-		social: 'Calcula tu carta natal gratis y descubre qué significan tu signo solar, tu Luna y tu ascendente.',
+		social: '¿En qué signo estaba la Luna cuando naciste? Calcula tu carta natal gratis y descubre también tu ascendente.',
 		title: 'Carta natal gratis: calcula tu carta astral | NatalView',
 		description:
-			'Calcula tu carta natal (carta astral) gratis y sin registro: introduce tu fecha, hora y lugar de nacimiento y mira tu carta exacta con una lectura gratuita.'
+			'Calcula tu carta natal gratis con tu fecha, hora y lugar de nacimiento. Descubre cómo se interpretan el Sol, la Luna y el ascendente en tu carta astral.'
 	},
 	notFound: {
 		title: 'Página no encontrada',
@@ -423,7 +423,7 @@ const es: Messages = {
 	pair: {
 		/** Title and description of the page opened on Compatibility (/compatibility/), for search and link previews. */
 		head: {
-			social: 'Calculadora de sinastría gratis: compara tu carta natal con la de alguien que te importa.',
+			social: 'Compara dos cartas natales y descubre qué sugiere la sinastría sobre la comunicación en pareja o como amigos.',
 			title: 'Sinastría gratis: calcula la compatibilidad | NatalView',
 			description:
 				'Calculadora de sinastría gratis y sin registro: dos cartas natales una junto a la otra, los aspectos entre ellas y una lectura de compatibilidad en la página.'
@@ -533,7 +533,7 @@ const es: Messages = {
 	/** The Vedic (Jyotish) chart page at /vedic. */
 	vedic: {
 		head: {
-			social: 'Calcula tu carta natal védica y descubre tu nakshatra y el período dasha que estás viviendo.',
+			social: 'Explora tu carta natal védica para conocer el nakshatra de la Luna al nacer y el planeta que rige tu dasha actual.',
 			title: 'Carta natal védica gratis (Jyotish): calculadora | NatalView',
 			description:
 				'Carta natal védica (Jyotish) gratis y sin registro: la carta cuadrada, los nakshatras, tu periodo actual (dasha) y una lectura en palabras sencillas.'
@@ -715,7 +715,7 @@ const es: Messages = {
 	/** The astrocartography page: the birth chart's planets as lines on a world map. */
 	astro: {
 		head: {
-			social: 'Explora tus líneas planetarias y encuentra ciudades que favorezcan el amor, el trabajo o una mudanza.',
+			social: '¿Qué líneas planetarias pasan cerca de tu ciudad? Explora tu mapa de astrocartografía y compara lugares para vivir o viajar.',
 			title: 'Astrocartografía gratis: mapa y líneas | NatalView',
 			description:
 				'Astrocartografía gratis y sin registro: las líneas de tus planetas en el mapa del mundo, las ciudades que mejor te van y las líneas cerca de cualquier ciudad.'

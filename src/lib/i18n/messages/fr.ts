@@ -61,10 +61,10 @@ const cityDistance = (km: string, side: 'east' | 'west') =>
 
 const fr: Messages = {
 	head: {
-		social: 'Calculez votre thème astral gratuit et découvrez ce que révèlent votre Soleil, votre Lune et votre ascendant.',
+		social: 'Où était la Lune à votre naissance ? Découvrez votre signe lunaire et votre ascendant dans votre thème astral gratuit.',
 		title: 'Thème astral gratuit : calcul et interprétation | NatalView',
 		description:
-			'Thème astral (carte du ciel) gratuit et sans inscription : entrez vos date, heure et lieu de naissance pour voir votre thème exact et son interprétation.'
+			'Calculez gratuitement votre thème astral avec votre date, votre heure et votre lieu de naissance. Découvrez le rôle du Soleil, de la Lune et de l’ascendant.'
 	},
 	notFound: {
 		title: 'Page introuvable',
@@ -447,7 +447,7 @@ const fr: Messages = {
 	pair: {
 		/** Title and description of the page opened on Compatibility (/compatibility/), for search and link previews. */
 		head: {
-			social: 'Calcul de synastrie gratuit : comparez votre thème astral à celui d’une personne qui vous est chère.',
+			social: 'Comparez deux thèmes astraux et découvrez ce que la synastrie révèle sur votre façon de communiquer en couple ou entre amis.',
 			title: 'Synastrie gratuite : compatibilité astrologique | NatalView',
 			description:
 				'Calcul de synastrie gratuit et sans inscription : deux thèmes astraux côte à côte, les aspects entre vous et une lecture de votre compatibilité.'
@@ -558,7 +558,7 @@ const fr: Messages = {
 	/** The Vedic (Jyotish) chart page at /vedic. */
 	vedic: {
 		head: {
-			social: 'Calculez votre thème védique et découvrez votre nakshatra ainsi que votre période dasha actuelle.',
+			social: 'Explorez votre thème védique pour découvrir le nakshatra de la Lune à votre naissance et la planète qui régit votre dasha.',
 			title: 'Calcul gratuit du thème védique (Jyotish) | NatalView',
 			description:
 				'Thème astral védique (Jyotish) gratuit et sans inscription : la carte carrée, les nakshatras, votre période actuelle (dasha) et une lecture en mots simples.'
@@ -741,7 +741,7 @@ const fr: Messages = {
 	/** The astrocartography page: the birth chart's planets as lines on a world map. */
 	astro: {
 		head: {
-			social: 'Explorez vos lignes planétaires et trouvez des villes propices à l’amour, au travail ou à un nouveau départ.',
+			social: 'Quelles lignes planétaires passent près de chez vous ? Comparez plusieurs villes sur votre carte d’astrocartographie.',
 			title: 'Astrocartographie gratuite : carte et lignes | NatalView',
 			description:
 				'Astrocartographie gratuite et sans inscription : les lignes de vos planètes sur la carte du monde, vos meilleures villes et les lignes près de toute ville.'
