@@ -44,7 +44,7 @@ const it: Messages = {
 		social: 'Calcola gratis il tuo tema natale e scopri il significato del Sole, della Luna e del tuo ascendente.',
 		title: 'Tema natale gratis: calcolo e interpretazione | NatalView',
 		description:
-			'Calcolo del tema natale gratis e senza registrazione: inserisci data, ora e luogo di nascita e vedi il tuo tema esatto con una lettura in parole semplici.'
+			'Calcola il tuo tema natale gratis con data, ora e luogo di nascita. Scopri il significato del Sole, della Luna e dell’ascendente nella tua carta natale.'
 	},
 	notFound: {
 		title: 'Pagina non trovata',

@@ -33,7 +33,7 @@ const tr: Messages = {
 		social: 'Doğum haritanı ücretsiz hesapla. Güneş, Ay ve yükselen burcunun ne anlama geldiğini öğren.',
 		title: 'Doğum haritası hesaplama: ücretsiz ve yorumlu | NatalView',
 		description:
-			'Ücretsiz doğum haritası hesaplama, üyelik gerekmez: doğum tarihini, saatini ve yerini gir, kesin doğum haritanı ücretsiz yorumuyla birlikte gör.'
+			'Doğum haritanı ücretsiz hesaplamak için doğum tarihini, saatini ve yerini gir. Güneş, Ay ve yükselen burçlarının yorumlarını üyelik olmadan oku.'
 	},
 	notFound: {
 		title: 'Sayfa bulunamadı',

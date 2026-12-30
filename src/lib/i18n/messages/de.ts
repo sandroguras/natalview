@@ -63,7 +63,7 @@ const de: Messages = {
 		social: 'Berechne dein Geburtshoroskop und erfahre, was dein Sonnenzeichen, dein Mondzeichen und dein Aszendent bedeuten.',
 		title: 'Geburtshoroskop kostenlos berechnen, mit Deutung | NatalView',
 		description:
-			'Geburtshoroskop (Radix) kostenlos berechnen, ohne Anmeldung: Geburtsdatum, Uhrzeit und Ort eingeben und dein genaues Horoskop mit Deutung ansehen.'
+			'Berechne dein Geburtshoroskop kostenlos mit Geburtsdatum, Uhrzeit und Ort. Erfahre, was Sonne, Mond und Aszendent in deiner Radix bedeuten.'
 	},
 	notFound: {
 		title: 'Seite nicht gefunden',
@@ -743,7 +743,7 @@ const de: Messages = {
 			social: 'Sieh dir deine Planetenlinien an und finde passende Städte für die Liebe, den Beruf oder einen Umzug.',
 			title: 'Astrokartografie kostenlos: Karte und Linien | NatalView',
 			description:
-				'Astrokartografie kostenlos berechnen, ohne Anmeldung: die Linien deiner Planeten auf der Weltkarte, die besten Städte für dich und die Linien nahe jeder Stadt.'
+				'Mit dem Astrokartographie-Rechner siehst du deine Planetenlinien auf der Weltkarte. Wähle eine Stadt und erfahre, welche Linien in ihrer Nähe verlaufen.'
 		},
 		titleBefore: 'Deine Planeten,',
 		titleAccent: 'auf der Weltkarte.',

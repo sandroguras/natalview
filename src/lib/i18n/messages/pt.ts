@@ -43,7 +43,7 @@ const pt: Messages = {
 		social: 'Calcule seu mapa astral grátis e entenda o significado do seu signo solar, da Lua e do ascendente.',
 		title: 'Mapa astral grátis online, com interpretação | NatalView',
 		description:
-			'Calcule seu mapa astral grátis e sem cadastro: informe data, hora e local de nascimento e veja seu mapa exato com uma leitura, ou baixe para usar com a sua IA.'
+			'Faça seu mapa astral grátis com a data, a hora e o local de nascimento. Descubra o significado do Sol, da Lua e do ascendente no seu mapa natal.'
 	},
 	notFound: {
 		title: 'Página não encontrada',

@@ -42,7 +42,7 @@ const es: Messages = {
 		social: 'Calcula tu carta natal gratis y descubre qué significan tu signo solar, tu Luna y tu ascendente.',
 		title: 'Carta natal gratis: calcula tu carta astral | NatalView',
 		description:
-			'Calcula tu carta natal (carta astral) gratis y sin registro: introduce tu fecha, hora y lugar de nacimiento y mira tu carta exacta con una lectura gratuita.'
+			'Calcula tu carta natal gratis con tu fecha, hora y lugar de nacimiento. Descubre cómo se interpretan el Sol, la Luna y el ascendente en tu carta astral.'
 	},
 	notFound: {
 		title: 'Página no encontrada',

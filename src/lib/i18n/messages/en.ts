@@ -18,7 +18,7 @@ const en = {
 		social: 'Calculate your free birth chart and read what your Sun, Moon and rising signs mean. No signup needed.',
 		title: 'Free birth chart calculator with a reading | NatalView',
 		description:
-			'Free natal chart calculator, no signup. Enter your birth date, time and place to see your exact chart with a free reading, or download it for your own AI.'
+			'Use the free birth chart calculator to find your Sun, Moon and rising signs. Read your natal chart interpretation or download your chart without signing up.'
 	},
 	/** The page for an address that does not exist (404), and for any other error. */
 	notFound: {
@@ -416,7 +416,7 @@ const en = {
 			social: 'Compare two birth charts and get a free synastry reading for a romantic relationship, friendship or work partnership.',
 			title: 'Synastry calculator: free compatibility chart | NatalView',
 			description:
-				'Free synastry chart calculator, no signup. See two birth charts side by side, the aspects between you and a compatibility reading right on the page.'
+				'Use the free birth chart compatibility calculator to compare two charts. Explore the aspects between them and read your synastry interpretation.'
 		},
 		add: 'Compatibility: add a second person',
 		firstPerson: 'First person',

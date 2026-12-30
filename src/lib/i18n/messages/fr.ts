@@ -64,7 +64,7 @@ const fr: Messages = {
 		social: 'Calculez votre thème astral gratuit et découvrez ce que révèlent votre Soleil, votre Lune et votre ascendant.',
 		title: 'Thème astral gratuit : calcul et interprétation | NatalView',
 		description:
-			'Thème astral (carte du ciel) gratuit et sans inscription : entrez vos date, heure et lieu de naissance pour voir votre thème exact et son interprétation.'
+			'Calculez gratuitement votre thème astral avec votre date, votre heure et votre lieu de naissance. Découvrez le rôle du Soleil, de la Lune et de l’ascendant.'
 	},
 	notFound: {
 		title: 'Page introuvable',

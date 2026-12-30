@@ -55,7 +55,7 @@ const ro: Messages = {
 		social: 'Calculează gratuit harta natală și află ce înseamnă pozițiile Soarelui, Lunii și ascendentului tău.',
 		title: 'Hartă natală gratuită cu interpretare online | NatalView',
 		description:
-			'Calculator gratuit de hartă natală (astrogramă), fără cont: introdu data, ora și locul nașterii și vezi harta ta exactă cu interpretare în cuvinte simple.'
+			'Calculează gratuit harta natală pe baza datei, orei și locului nașterii. Descoperă ce înseamnă Soarele, Luna și ascendentul în astrograma ta.'
 	},
 	notFound: {
 		title: 'Pagina nu a fost găsită',

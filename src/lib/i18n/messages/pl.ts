@@ -67,9 +67,9 @@ const cityDistance = (km: string, side: 'east' | 'west') =>
 const pl: Messages = {
 	head: {
 		social: 'Oblicz swój horoskop urodzeniowy i sprawdź, co oznaczają pozycje Słońca, Księżyca i ascendentu.',
-		title: 'Horoskop urodzeniowy za darmo: kalkulator online | NatalView',
+		title: 'Kosmogram za darmo: horoskop urodzeniowy online | NatalView',
 		description:
-			'Darmowy kalkulator horoskopu urodzeniowego, bez rejestracji: podaj datę, godzinę i miejsce urodzenia, a zobaczysz dokładny kosmogram z interpretacją.'
+			'Oblicz swój kosmogram za darmo. Podaj datę, godzinę i miejsce urodzenia, aby poznać znaczenie Słońca, Księżyca i ascendentu w horoskopie urodzeniowym.'
 	},
 	notFound: {
 		title: 'Nie znaleziono strony',
