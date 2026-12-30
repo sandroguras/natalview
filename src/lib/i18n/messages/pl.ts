@@ -66,7 +66,7 @@ const cityDistance = (km: string, side: 'east' | 'west') =>
 
 const pl: Messages = {
 	head: {
-		social: 'Oblicz swój horoskop urodzeniowy i sprawdź, co oznaczają pozycje Słońca, Księżyca i ascendentu.',
+		social: 'W jakim znaku był Księżyc w chwili twoich narodzin? Oblicz kosmogram za darmo i poznaj też swój ascendent.',
 		title: 'Kosmogram za darmo: horoskop urodzeniowy online | NatalView',
 		description:
 			'Oblicz swój kosmogram za darmo. Podaj datę, godzinę i miejsce urodzenia, aby poznać znaczenie Słońca, Księżyca i ascendentu w horoskopie urodzeniowym.'
@@ -444,7 +444,7 @@ const pl: Messages = {
 	pair: {
 		/** Title and description of the page opened on Compatibility (/compatibility/), for search and link previews. */
 		head: {
-			social: 'Darmowy kalkulator synastrii: porównaj swój horoskop urodzeniowy z horoskopem bliskiej ci osoby.',
+			social: 'Porównaj za darmo dwa kosmogramy i sprawdź, co was łączy, a co bywa wyzwaniem w miłości, przyjaźni lub pracy.',
 			title: 'Synastria online za darmo: horoskop partnerski | NatalView',
 			description:
 				'Darmowy kalkulator synastrii, bez rejestracji: dwa horoskopy urodzeniowe obok siebie, aspekty między wami i odczyt waszej zgodności od razu na stronie.'
@@ -555,7 +555,7 @@ const pl: Messages = {
 	/** The Vedic (Jyotish) chart page at /vedic. */
 	vedic: {
 		head: {
-			social: 'Oblicz swój horoskop wedyjski. Poznaj swoją nakszatrę i sprawdź, jaki okres życia teraz trwa.',
+			social: 'Oblicz za darmo horoskop wedyjski. Sprawdź nakszatrę Księżyca, położenie planet i okres daszy, który teraz trwa.',
 			title: 'Horoskop wedyjski (Jyotish) za darmo: kalkulator | NatalView',
 			description:
 				'Darmowy kalkulator horoskopu wedyjskiego (Jyotish), bez rejestracji: kwadratowy horoskop, nakszatry, obecny okres (dasza) i odczyt w prostych słowach.'
@@ -737,7 +737,7 @@ const pl: Messages = {
 	/** The astrocartography page: the birth chart's planets as lines on a world map. */
 	astro: {
 		head: {
-			social: 'Zobacz linie planet na mapie świata i odkryj miasta, które sprzyjają miłości, pracy lub przeprowadzce.',
+			social: 'Zobacz na darmowej mapie, przez jakie miasta biegną linie twoich planet i co mówią o miłości, karierze i domu.',
 			title: 'Astrokartografia online za darmo: mapa i linie | NatalView',
 			description:
 				'Darmowy kalkulator astrokartografii, bez rejestracji: linie twoich planet na mapie świata, najlepsze dla ciebie miasta i linie blisko każdego miasta.'

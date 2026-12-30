@@ -60,7 +60,7 @@ const cityDistance = (km: string, side: 'east' | 'west') =>
 
 const de: Messages = {
 	head: {
-		social: 'Berechne dein Geburtshoroskop und erfahre, was dein Sonnenzeichen, dein Mondzeichen und dein Aszendent bedeuten.',
+		social: 'In welchem Zeichen stand der Mond bei deiner Geburt? Entdecke dein Mondzeichen und deinen Aszendenten im Geburtshoroskop.',
 		title: 'Geburtshoroskop kostenlos berechnen, mit Deutung | NatalView',
 		description:
 			'Berechne dein Geburtshoroskop kostenlos mit Geburtsdatum, Uhrzeit und Ort. Erfahre, was Sonne, Mond und Aszendent in deiner Radix bedeuten.'
@@ -442,7 +442,7 @@ const de: Messages = {
 	pair: {
 		/** Title and description of the page opened on Compatibility (/compatibility/), for search and link previews. */
 		head: {
-			social: 'Partnerhoroskop kostenlos berechnen: Vergleiche dein Horoskop mit dem eines Menschen, der dir wichtig ist.',
+			social: 'Was verraten eure Geburtshoroskope über eure Kommunikation? Vergleicht eure Planeten in einer kostenlosen Synastrie.',
 			title: 'Partnerhoroskop kostenlos berechnen: Synastrie | NatalView',
 			description:
 				'Partnerhoroskop (Synastrie) kostenlos berechnen, ohne Anmeldung: zwei Horoskope nebeneinander, die Aspekte zwischen euch und wie gut ihr zusammenpasst.'
@@ -553,7 +553,7 @@ const de: Messages = {
 	/** The Vedic (Jyotish) chart page at /vedic. */
 	vedic: {
 		head: {
-			social: 'Berechne dein vedisches Horoskop und entdecke dein Nakshatra und deine aktuelle Dasha-Phase.',
+			social: 'Entdecke in deinem vedischen Horoskop das Nakshatra des Mondes bei deiner Geburt und den Planeten deiner aktuellen Dasha.',
 			title: 'Vedisches Horoskop (Jyotish) kostenlos berechnen | NatalView',
 			description:
 				'Vedisches Geburtshoroskop (Jyotish) kostenlos berechnen, ohne Anmeldung: das quadratische Horoskop, Nakshatras, deine aktuelle Periode (Dasha) und eine Deutung.'
@@ -740,7 +740,7 @@ const de: Messages = {
 	/** The astrocartography page: the birth chart's planets as lines on a world map. */
 	astro: {
 		head: {
-			social: 'Sieh dir deine Planetenlinien an und finde passende Städte für die Liebe, den Beruf oder einen Umzug.',
+			social: 'Welche Planetenlinien verlaufen nahe deiner Stadt? Vergleiche Orte auf deiner persönlichen Astrokartografie-Karte.',
 			title: 'Astrokartografie kostenlos: Karte und Linien | NatalView',
 			description:
 				'Mit dem Astrokartographie-Rechner siehst du deine Planetenlinien auf der Weltkarte. Wähle eine Stadt und erfahre, welche Linien in ihrer Nähe verlaufen.'
