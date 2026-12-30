@@ -1,0 +1,68 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { buildSync } from 'esbuild';
+const read = (f) => fs.readFileSync(f, 'utf8'),
+	b = (f) => fs.readFileSync(f).toString('base64'),
+	src = (f) => read(path.join(import.meta.dirname, f));
+let tokens = read('src/app.css').split(":root[data-theme='dark'] {")[1].split('\n* {')[0];
+tokens = ":root[data-theme='dark'] {" + tokens;
+for (let [name, f, w] of [
+	['Cormorant', 'cormorant-garamond', 500],
+	['Instrument', 'instrument-sans', 400],
+	['Plex', 'ibm-plex-mono', 400]
+])
+	tokens +=
+		'@font-face{font-family:' +
+		name +
+		';font-weight:' +
+		w +
+		';src:url(data:font/woff2;base64,' +
+		b('node_modules/@fontsource/' + f + '/files/' + f + '-latin-' + w + '-normal.woff2') +
+		')}';
+const root = 'node_modules/swisseph-wasm/',
+	p = root + 'wasm/swisseph.';
+const engine =
+	read(p + 'js').replace('export default Swisseph;', '') +
+	'\nconst bytes=s=>Uint8Array.from(atob(s),x=>x.charCodeAt(0));const WasmSwissEph=cfg=>Swisseph({locateFile:p=>p,instantiateWasm:(info,done)=>WebAssembly.instantiate(bytes("' +
+	b(p + 'wasm') +
+	'"),info).then(r=>done(r.instance)),getPreloadedPackage:()=>bytes("' +
+	b(p + 'data') +
+	'").buffer});\n' +
+	read(root + 'src/swisseph.js')
+		.replace(/^import WasmSwissEph.*$/m, '')
+		.replace('export default SwissEph;', '');
+
+const three = buildSync({
+	stdin: { contents: "import * as THREE from 'three';globalThis.THREE=THREE;", resolveDir: process.cwd() },
+	bundle: true,
+	write: false,
+	format: 'iife',
+	minify: true
+}).outputFiles[0].text;
+const html = src('explorer.html').replace(/\/\*([\w.-]+)\*\//g, (tag, key) => {
+	if (key === 'TOKENS') return tokens;
+	if (key === 'ENGINE') return engine;
+	if (key === 'THREE') return three;
+	if (!key.endsWith('.mjs')) return tag;
+	return src(key).replaceAll('export ', '');
+});
+const out = process.argv[2] || '.cache/Time-Explorer.html';
+fs.mkdirSync(path.dirname(out), { recursive: true });
+fs.writeFileSync(out, html);
+const licenses = [
+	'LICENSE',
+	'node_modules/three/LICENSE',
+	'node_modules/swisseph-wasm/LICENSE',
+	...['instrument-sans', 'ibm-plex-mono', 'cormorant-garamond'].map(
+		(n) => 'node_modules/@fontsource/' + n + '/LICENSE'
+	)
+];
+fs.appendFileSync(
+	out,
+	'\n<!--\n' +
+		licenses
+			.map((f) => f + '\n' + read(f))
+			.join('\n')
+			.replaceAll('--', '—') +
+		'\n-->'
+);
