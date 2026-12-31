@@ -1,4 +1,4 @@
-# NatalView Time Explorer V75
+# NatalView Time Explorer V76
 
 Standalone English prototype. It is outside the SvelteKit application and its deployment routes. From the repository root with the locked npm dependencies installed, run
 
@@ -8,6 +8,12 @@ node --test mockups/time-explorer/*.test.mjs
 ```
 
 Open `.cache/Time-Explorer.html` locally. An optional first argument to the build script changes the output path. Edit `explorer.html` and the calculation modules here. The builder substitutes the marked comments with the modules, NatalView tokens, fonts, Three.js and the bundled Swiss Ephemeris engine and data. The generated file works offline.
+
+## V76 Local panorama
+
+**Around you** pairs a first-person sky with Sky Dome. Follow a moving body or one of twelve fixed natal degrees at the chart location. Drag or use arrows to pan freely. Change the magnification, grid, labels and layers independently. CSV includes both layers in degrees with azimuth measured eastward from north.
+
+Crossings use geocentric body centres or fixed tropical degrees at zero ecliptic latitude, with no terrain, parallax or refraction. The next crossing and the one after it each use a 26-hour search. Select a crossing to preview it in one pane or move linked panes.
 
 ## V75 Family charts
 
