@@ -3238,7 +3238,7 @@
 			header button {
 				min-height: 44px;
 			}
-			.rail13 .pin13 {
+			#undo8, #redo8, .rail13 .pin13 {
 				min-width: 44px;
 			}
 			.rail13 .edge13 {
@@ -3478,6 +3478,17 @@
 			color: var(--metal);
 		}
 		@media (max-width: 480px) {
+			#layouts {width:100%}
+			#layouts > * {padding:3px 5px;flex:1 1 auto}
+			#layouts #layout7 {flex:1 1 60%;min-width:0}
+			#layouts #count7 {flex:1 1 30%;min-width:0}
+			#layouts :is(#save7,#gallery8,#library8) {
+				flex:1 1 0;
+				min-width:58px;
+				white-space:normal;
+				padding-inline:1px;
+			}
+			#layouts :is(#undo8,#redo8) {flex:0 0 44px}
 			#palette14 {
 				width: calc(100vw - 12px);
 				height: calc(100vh - 12px);
