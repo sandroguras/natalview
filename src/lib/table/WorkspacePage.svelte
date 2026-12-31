@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { goto } from '$app/navigation';
+	import { goto, replaceState } from '$app/navigation';
 	import { page } from '$app/state';
 	import { initEphemeris } from '$lib/astro/ephemeris';
 	import { DEFAULT_SETTINGS, type BodyId, type Chart } from '$lib/astro/types';
@@ -38,8 +38,18 @@
 	/**
 	 * The Explorer's view that came with this history entry. An address typed over the open page has no state of its own,
 	 * though SvelteKit's page.state still holds the previous entry's: it counts as a new visit.
+	 *
+	 * After a reload page.state stays empty until the next navigation, while the browser keeps the entry's own state.
+	 * SvelteKit has no public way to read it, so the fallback uses its internal 'sveltekit:states' key. Should that key
+	 * ever change, a reload only opens the default view. Both sources pass the same validation.
 	 */
-	const carriedView = () => (history.state === null ? {} : carryExplorerView(page.state));
+	function carriedView(): ReturnType<typeof carryExplorerView> {
+		const entry: unknown = history.state;
+		if (typeof entry !== 'object' || entry === null) return {};
+		const current = carryExplorerView(page.state);
+		if (current.explorerView || !('sveltekit:states' in entry)) return current;
+		return carryExplorerView(entry['sveltekit:states']);
+	}
 
 	function go(destination: Tool, minute?: number, planet?: BodyId, key?: string) {
 		void goto(localePath(i18n.locale) + paths[destination] + toolHash(fragment, { minute, planet, key }), {
@@ -64,9 +74,11 @@
 		const next = explorerExit(event.data, view.share, fragment);
 		invalid = !next;
 		if (next) {
-			void goto(localePath(i18n.locale) + paths[next.tool] + toolHash(next.fragment, next.cursor), {
-				state: carryExplorerView(event.data)
-			});
+			const hash = toolHash(next.fragment, next.cursor);
+			const state = carryExplorerView(event.data);
+			// The Explorer's own history entry keeps what it showed, so the browser's Back returns to it.
+			replaceState(location.pathname + location.search + hash, state);
+			void goto(localePath(i18n.locale) + paths[next.tool] + hash, { state });
 		}
 	}
 

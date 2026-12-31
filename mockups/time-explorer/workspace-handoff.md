@@ -28,10 +28,11 @@ Finish when the agreed workflows have reproducible evidence of SkyStudio parity,
 
 ## Current handoff
 
-Codex and Claude · V122 · local only
+Codex and Claude · V123 · local only
 
 - V121 reset the main view on return. In Chrome, choose light Side, 90 days, Venus and Natal off. Visit Dashboard, then Advanced Timing, then Time Explorer. All settings now survive. Also checked the Hour range, keyboard controls, dragged camera, zoom, leaving during a Wheel turn and a fresh visit with defaults. Only eight display fields travel in the new history state. Studio pane cameras remain independent.
-- Rechecked the layout and companion flows below. Local verification passed 2,893 tests with 45 skipped, 1,427 offline checks and the production build. Next check browser Back and calculator continuity separately from the in-app return buttons.
+- Rechecked the layout and companion flows below. Local verification passed 2,893 tests with 45 skipped, 1,427 offline checks and the production build. Next check calculator continuity.
+- Chrome Back previously lost the view. Set Side, Venus and a different date, open a companion tool, go Back, Forward, Back and reload. The Explorer retained the selected minute and view with both the sample and an edited German test chart. Only one history entry was added. Reload depends on SvelteKit’s internal history key, so retest after framework updates. Forward restores the original companion entry, with later edits there unverified.
 
 - Keep the V89 main window as the visual reference. Serve it through `/workspace/`. Its left menu opens `/dashboard/` and `/workspace/timing/`. The chart's Dashboard button also opens the separate dashboard. The timing workspace contains the newer controls described in the [wheel review](wheel-review.md).
 - The original English interface runs from the same prototype sources. New navigation labels and both companion pages use the site's locale. The generated explorer HTML is ignored by Git and rebuilt before development and production builds. Restart dev after editing the prototype.
