@@ -1,4 +1,4 @@
-# NatalView Time Explorer V74
+# NatalView Time Explorer V75
 
 Standalone English prototype. It is outside the SvelteKit application and its deployment routes. From the repository root with the locked npm dependencies installed, run
 
@@ -8,6 +8,12 @@ node --test mockups/time-explorer/*.test.mjs
 ```
 
 Open `.cache/Time-Explorer.html` locally. An optional first argument to the build script changes the output path. Edit `explorer.html` and the calculation modules here. The builder substitutes the marked comments with the modules, NatalView tokens, fonts, Three.js and the bundled Swiss Ephemeris engine and data. The generated file works offline.
+
+## V75 Family charts
+
+**Runs in the family** pairs the current natal chart with up to three other charts in this session. Assign a parent, partner or child from Charts or add a chart directly in the selector. Roles are temporary and never saved in layouts. The sample replaces all four slots with synthetic examples until you leave it. Clearing roles leaves session charts intact.
+
+Shared placements match the same planet and tropical sign across charts. The heading counts distinct shared placements. The diagram shows up to 36 closest pairs and the list and CSV include all matches. Major aspects compares all ten bodies across each pair using conjunctions, sextiles, squares, trines and oppositions with a configurable orb. Select a planet to limit results to matches involving it.
 
 ## V74 Planetary descent
 
