@@ -34,6 +34,9 @@ export function scene11(
 	{
 		pass12,
 		footprint12,
+		clip13,
+		split13,
+		distance13,
 		hover7,
 		pinned,
 		local12,
@@ -92,6 +95,9 @@ export function scene11(
 		muted = ink + '42',
 		rose = dark ? '#ef9fbc' : '#ad3860';
 	const cartesian = [2, 4, 6, 7].includes(m);
+	const panX = p.flat12 ? (p.panX || 0) * w : 0,
+		panY = p.flat12 ? (p.panY || 0) * h : 0;
+	if (panX || panY) c.translate(panX, panY);
 	if (cartesian) {
 		c.translate(x, y);
 		c.scale(p.zoom, p.zoom);
@@ -128,8 +134,8 @@ export function scene11(
 	const mark = (pt, item, r = 12) =>
 		p.hits.unshift({
 			...item,
-			x: cartesian ? x + (pt[0] - x) * p.zoom : pt[0],
-			y: cartesian ? y + (pt[1] - y) * p.zoom : pt[1],
+			x: panX + (cartesian ? x + (pt[0] - x) * p.zoom : pt[0]),
+			y: panY + (cartesian ? y + (pt[1] - y) * p.zoom : pt[1]),
 			r
 		});
 	function dot(pt, col, size = 4, item) {
@@ -195,17 +201,26 @@ export function scene11(
 		jan = Date.UTC(year, 0, 1) / dayMs + epoch,
 		dec = Date.UTC(year + 1, 0, 1) / dayMs + epoch;
 	const aTime = (t) => ((t - jan) * 360) / (dec - jan) - 90 + p.roll;
-	const calendar = () => {
-		ring(1, gold + 'bb');
-		ring(0.93);
-		for (let j = 0; j < 12; j++) {
-			const t = Date.UTC(year, j, 1) / dayMs + epoch,
-				a = aTime(t);
-			line([polar(a, 0.27), polar(a, 1)], muted);
-			text(polar(a + 15, 1.09), fmt(t, { month: 'short' }), gold, r < 135 ? 10 : 12);
-			mark(polar(a + 15, 1.09), { t, text: iso(t) });
-		}
-		line([polar(aTime(moment), 0.25), polar(aTime(moment), 1)], gold, 1.8, 6);
+	const shade = (col, k) =>
+		'#' +
+		[1, 3, 5]
+			.map((j) =>
+				clamp(Math.round(parseInt(col.slice(j, j + 2), 16) * k), 0, 255)
+					.toString(16)
+					.padStart(2, '0')
+			)
+			.join('');
+	const disc = (q, s, col, shift = 0) => {
+		c.beginPath();
+		c.arc(q[0] - shift, q[1] - shift, s, 0, Math.PI * 2);
+		c.fillStyle = col;
+		c.fill();
+	};
+	const sphere = (q, s, col) => {
+		disc(q, s, shade(col, 0.45));
+		disc(q, s * 0.84, shade(col, 0.75), s * 0.13);
+		disc(q, s * 0.6, col, s * 0.24);
+		disc(q, s * 0.22, '#ffffffb0', s * 0.36);
 	};
 	const axis = (a, k, z = 0) => {
 		const [u, v] = projected11(k, a + p.roll, z, clamp(p.yaw, 8, 85));
@@ -351,18 +366,51 @@ export function scene11(
 				})
 		);
 		if (m === 2 && !p.flat12) {
-			const tilt = clamp(Math.sin(p.yaw * rad), 0.22, 0.7),
-				base = y + h * 0.13;
-			const loom = (lon, k) => [
-				x + w * 0.36 * k * Math.cos((180 - lon + p.roll) * rad),
-				base + h * 0.33 * k * Math.sin((180 - lon + p.roll) * rad) * tilt
-			];
-			for (const k of [0.73, 1, 1.18])
+			// Loom. Azimuth follows p.roll, elevation follows p.yaw, plus a slight fixed camera roll.
+			const elev = clamp(p.yaw, 14, 80) * rad,
+				se = Math.sin(elev),
+				ce = Math.cos(elev),
+				cl = Math.cos(-0.05),
+				sl = Math.sin(-0.05),
+				size = Math.min(w * 0.38, (h * 0.82) / (2.4 * se + 0.95 * ce)),
+				base = h * 0.54 + size * 0.47 * ce;
+			const world = (lon, k, z = 0) => {
+				const a = (180 - lon + p.roll) * rad;
+				return [k * Math.cos(a), k * Math.sin(a), z];
+			};
+			// Returns screen x, screen y and depth. Larger depth is nearer.
+			const view = ([u, v, z]) => {
+				const s = v * se - z * ce;
+				return [x + size * (u * cl - s * sl), base + size * (u * sl + s * cl), v * ce + z * se];
+			};
+			const at = (lon, k, z) => view(world(lon, k, z)),
+				flat = (q) => [q[0], q[1]],
+				tier = (i) => 0.35 + 0.13 * (i - 5);
+			const paint = [],
+				push = (d, draw) => paint.push({ d, draw });
+
+			const layers = dark ? ['#0b1020', '#141a30', '#1a2039'] : ['#cdbb9c', '#dccdb2', '#f4ecdd'];
+			layers.forEach((col, j) => {
+				const edge = count(121, (k) => at(k * 3, 1.18, (j - 2) * 0.04));
+				line(edge, col, 1, 0, true);
+				line(edge, gold + (j === 2 ? 'aa' : '55'));
+			});
+			for (let j = 0; j < 12; j++) {
 				line(
-					count(181, (j) => loom(j * 2, k)),
+					[...count(11, (k) => at(j * 30 + k * 3, 1.18)), ...count(11, (k) => at(j * 30 + 30 - k * 3, 1))],
+					(j % 2 ? blue : gold) + '24',
+					1,
+					0,
+					true
+				);
+				line([at(j * 30, 0.73), at(j * 30, 1.18)], muted);
+			}
+			for (const k of [0.73, 1])
+				line(
+					count(121, (j) => at(j * 3, k)),
 					k === 1 ? gold : muted
 				);
-			for (let j = 0; j < 12; j++) text(loom(15 + 30 * j, 1.1), sign[j], gold, 14);
+			for (let j = 0; j < 12; j++) text(at(15 + 30 * j, 1.09), sign[j], gold, 14);
 			for (let j = 0; j < 5; j++)
 				text(
 					[x + (j - 2) * w * 0.16, h * 0.07],
@@ -370,26 +418,93 @@ export function scene11(
 					colors[j + 5],
 					12
 				);
+
+			// Each planet's path for the year, on its own level.
+			const loomKey = [year, methodVersion].join('/');
+			if (p.loom13?.key !== loomKey)
+				p.loom13 = {
+					key: loomKey,
+					data: count(5, (j) => count(25, (k) => position(jan + ((dec - jan) * k) / 24, j + 5).lon))
+				};
+			p.loom13.data.forEach((track, j) => {
+				const pts = track.map((lon) => at(lon, 1, tier(j + 5)));
+				for (let k = 1; k < pts.length; k++)
+					push((pts[k - 1][2] + pts[k][2]) / 2, () => line([pts[k - 1], pts[k]], colors[j + 5] + '90', 1.6));
+			});
+
 			for (const e of hits) {
-				const start = loom(natal[e.target], 0.73),
-					end = loom(position(e.jd, e.planet).lon, 1),
-					f = (e.jd - jan) / (dec - jan);
-				const arc = count(41, (k) => {
-					const t = k / 40,
-						lift = 4 * t * (1 - t);
-					return [
-						start[0] * (1 - t) + end[0] * t + lift * (f - 0.5) * w * 0.16,
-						start[1] * (1 - t) + end[1] * t - lift * h * (0.22 + 0.12 * f)
-					];
+				const col = colors[e.planet],
+					active = emphasized(e),
+					f = (e.jd - jan) / (dec - jan),
+					top = tier(e.planet),
+					a = world(natal[e.target], 0.73),
+					b = world(position(e.jd, e.planet).lon, 1, top),
+					dx = b[0] - a[0],
+					dy = b[1] - a[1],
+					len = Math.hypot(dx, dy) || 1,
+					nx = -dy / len,
+					ny = dx / len,
+					half = active ? 0.032 : 0.016;
+				// The date bows the ribbon sideways, so repeated passes stay apart.
+				const point = (t) => {
+					const bow = 4 * t * (1 - t) * (f - 0.5) * 0.34;
+					return [a[0] + dx * t + nx * bow, a[1] + dy * t + ny * bow, top * t + 0.12 * Math.sin(Math.PI * t)];
+				};
+				const edges = count(19, (k) => {
+					const t = k / 18,
+						q = point(t),
+						cw = Math.cos((t * Math.PI) / 2),
+						sn = Math.sin((t * Math.PI) / 2),
+						side = [nx * cw * half, ny * cw * half, sn * half],
+						normal = [dy * sn - top * ny * cw, top * nx * cw - dx * sn, len * cw];
+					const lit =
+						Math.abs(normal[0] * -0.45 + normal[1] * 0.35 + normal[2] * 0.82) /
+						(Math.hypot(...normal) || 1);
+					return [view(q.map((n, j) => n - side[j])), view(q.map((n, j) => n + side[j])), 0.5 + 0.62 * lit];
 				});
-				const col = colors[e.planet];
-				if (emphasized(e)) line(arc, gold + 'a8', 9, 8);
-				line(arc, col + '35', 6, 5);
-				line(arc, col + 'cf', 1.3);
-				dot(end, col, 2);
-				text(start, glyph[e.target], ink, 15);
-				dated(arc[20], e.jd, describe(e), col, 4, e);
-				for (let n = 3; n < 39; n += 3) mark(arc[n], p.list.at(-1), 6);
+				const extend = (from, to) => [to[0] + (to[0] - from[0]) * 0.15, to[1] + (to[1] - from[1]) * 0.15];
+				for (let k = 0; k < 18; k++) {
+					const [a0, a1, light] = edges[k],
+						[b0, b1] = edges[k + 1];
+					push((a0[2] + a1[2] + b0[2] + b1[2]) / 4, () => {
+						line([a0, a1, extend(a1, b1), extend(a0, b0)], shade(col, light), 1, 0, true);
+						if (active) {
+							line([a0, b0], gold, 1.4, 6);
+							line([a1, b1], gold, 1.4, 6);
+						}
+					});
+				}
+				const end = view(b),
+					mid = view(point(0.5));
+				push(end[2] + 0.01, () => dot(flat(end), col, 2));
+				push(mid[2] + 0.04, () => {
+					dated(flat(mid), e.jd, describe(e), col, active ? 6 : 4, e);
+					const item = p.list.at(-1);
+					for (let n = 3; n < 39; n += 3) mark(view(point(n / 40)), item, 6);
+				});
+			}
+
+			for (let i = 5; i < 10; i++) {
+				const lon = position(moment, i).lon,
+					top = at(lon, 1, tier(i)),
+					foot = at(lon, 1),
+					s = Math.max(5, size * 0.045);
+				push((top[2] + foot[2]) / 2, () => {
+					disc(foot, 3, dark ? '#00000088' : '#24233544');
+					line([foot, top], colors[i] + 'a0', 1.2);
+				});
+				push(top[2] + 0.05, () => {
+					sphere(top, s, colors[i]);
+					text([top[0], top[1] - s - 9], glyph[i], colors[i], 15);
+					mark(top, { t: moment, text: names[i] + ' · ' + degrees(lon % 30) + ' ' + zodiac(lon) }, s + 3);
+				});
+			}
+			paint.sort((a, b) => a.d - b.d).forEach((q) => q.draw());
+			for (const j of focus < 0 ? count(7, (n) => n) : [target]) {
+				const pt = at(natal[j], 0.64);
+				disc(pt, 9, dark ? '#101527d0' : '#fffaf0d0');
+				line([pt, at(natal[j], 0.73)], ink + '80');
+				text(pt, glyph[j], ink, 15);
 			}
 			p.detail = year + ' · ' + hits.length + ' contacts · natal glyph to transit · select a ribbon';
 		} else if (m === 2) {
@@ -463,11 +578,45 @@ export function scene11(
 				' exact contacts · ' +
 				(focus < 0 ? 'natal Sun through Saturn' : 'natal ' + names[target]);
 		} else {
-			calendar();
+			// Year ring. aTime already includes p.roll as the azimuth. Elevation follows p.yaw.
+			const elev = clamp(p.yaw, 25, 85) * rad,
+				se = Math.sin(elev),
+				ce = Math.cos(elev),
+				cl = Math.cos(-0.04),
+				sl = Math.sin(-0.04),
+				base = y + r * 0.1 * ce;
+			// Returns screen x, screen y and depth. Larger depth is nearer.
+			const at = (a, k, z = 0) => {
+				const u = k * Math.cos(a * rad),
+					v = k * Math.sin(a * rad),
+					s = v * se - z * ce;
+				return [x + r * (u * cl - s * sl), base + r * (u * sl + s * cl), v * ce + z * se];
+			};
+			const flat = (q) => [q[0], q[1]],
+				loop = (k, z = 0) => count(121, (j) => at(j * 3, k, z));
+			const paint = [],
+				push = (d, draw) => paint.push({ d, draw });
 			const planets = [0, 2, 3, 4, 5, 6, 7, 8, 9],
 				radius = (lon) => 0.3 + (0.6 * lon) / 360,
-				at = (t, lon) => polar(aTime(t), radius(lon)),
+				tier = (n) => 0.03 + 0.028 * n,
+				place = (t, lon, z = 0) => at(aTime(t), radius(lon), z),
 				chosen = planets.includes(emphasis) ? emphasis : -1;
+
+			const layers = dark ? ['#0b1020', '#141a30', '#1a2039'] : ['#cdbb9c', '#dccdb2', '#f4ecdd'];
+			layers.forEach((col, j) => {
+				const edge = loop(1, (j - 2) * 0.03);
+				line(edge, col, 1, 0, true);
+				line(edge, gold + (j === 2 ? 'bb' : '55'));
+			});
+			line(loop(0.93), muted);
+			for (let j = 0; j < 12; j++) {
+				const t = Date.UTC(year, j, 1) / dayMs + epoch,
+					a = aTime(t),
+					pt = at(a + 15, 1.1);
+				line([at(a, 0.27), at(a, 1)], muted);
+				text(pt, fmt(t, { month: 'short' }), gold, r < 135 ? 10 : 12);
+				mark(pt, { t, text: iso(t) });
+			}
 			const key = [year, methodVersion].join('/');
 			if (p.trajectories12?.key !== key)
 				p.trajectories12 = {
@@ -494,59 +643,115 @@ export function scene11(
 					})
 				};
 			for (let j = 0; j <= 4; j++) {
-				ring(radius(j * 90));
-				if (j < 4) text(polar(aTime(jan), radius(j * 90 + 8)), sign[j * 3], gold, 11);
+				line(loop(radius(j * 90)), muted);
+				if (j < 4) text(at(aTime(jan), radius(j * 90 + 8)), sign[j * 3], gold, 11);
 			}
-			planets.forEach((i, n) => {
-				const active = chosen < 0 || chosen === i;
-				for (const run of p.trajectories12.data[n])
-					line(
-						run.map(([t, lon]) => at(t, lon)),
-						colors[i] + (active ? 'dd' : '38'),
-						chosen === i ? 2.6 : 1.4,
-						chosen === i ? 5 : 0
-					);
+
+			// Miniature natal wheel in the hub.
+			line(loop(0.25), dark ? '#0f1528' : '#fffaf0', 1, 0, true);
+			line(loop(0.25), gold + 'cc', 1.2);
+			line(loop(0.2), muted);
+			for (let j = 0; j < 12; j++) {
+				const a = 180 - j * 30 + p.roll;
+				line([at(a, 0.2), at(a, 0.25)], gold + '99');
+				if (r > 170) text(at(a - 15, 0.225), sign[j], gold, 9);
+			}
+			const seeds = natal.slice(0, 10).map((lon) => at(180 - lon + p.roll, 0.17));
+			seeds.forEach((pt, i) => {
+				for (let j = 0; j < i; j++) {
+					const a = hitAngle(Math.abs(difference(natal[i], natal[j])));
+					if (a !== undefined) line([pt, seeds[j]], ([90, 180].includes(a) ? rose : blue) + '70', 0.7);
+				}
 			});
-			for (const q of phases(jan, dec, position))
-				dated(polar(aTime(q.jd), 0.965), q.jd, lunarNames[q.angle / 90], q.angle === 180 ? ink : blue, 2.8);
-			for (const e of hits)
-				dated(
-					at(e.jd, position(e.jd, e.planet).lon),
-					e.jd,
-					describe(e),
-					colors[e.planet],
-					emphasized(e) ? 7 : 4,
-					e
+			seeds.forEach((pt, i) => sphere(pt, clamp(r * 0.014, 2, 4), colors[i]));
+
+			// The selected day stands as a thin gate across the ring.
+			const day = aTime(moment);
+			line([at(day, 0.25), at(day, 1)], gold, 1.8, 6);
+			push(at(day, 0.63, 0.13)[2], () => {
+				const gate = [at(day, 0.27), at(day, 1), at(day, 1, 0.27), at(day, 0.27, 0.27)];
+				line(gate, gold + '1c', 1, 0, true);
+				line([...gate, gate[0]], gold + '70', 0.8);
+			});
+
+			planets.forEach((i, n) => {
+				const active = chosen < 0 || chosen === i,
+					low = tier(n),
+					high = low + (chosen === i ? 0.05 : 0.026);
+				for (const run of p.trajectories12.data[n])
+					for (let k = 0; k < run.length - 1; k += 2) {
+						const [t0, l0] = run[k],
+							[t1, l1] = run[Math.min(k + 2, run.length - 1)],
+							a = place(t0, l0, low),
+							b = place(t1, l1, low),
+							u = place(t0, l0, high),
+							v = place(t1, l1, high);
+						// A strip facing the light from the upper left is brighter.
+						const dx = v[0] - u[0],
+							dy = v[1] - u[1],
+							lit = Math.abs(dx * 0.8 - dy * 0.6) / (Math.hypot(dx, dy) || 1);
+						push((a[2] + v[2]) / 2, () => {
+							if (active) line([a, b, v, u], shade(colors[i], 0.42 + 0.45 * lit), 1, 0, true);
+							line(
+								[u, v],
+								colors[i] + (active ? 'dd' : '38'),
+								chosen === i ? 2.6 : 1.4,
+								chosen === i ? 5 : 0
+							);
+						});
+					}
+			});
+			for (const q of phases(jan, dec, position)) {
+				const pt = at(aTime(q.jd), 0.965);
+				push(pt[2], () => dated(flat(pt), q.jd, lunarNames[q.angle / 90], q.angle === 180 ? ink : blue, 2.8));
+			}
+			for (const e of hits) {
+				const pt = place(e.jd, position(e.jd, e.planet).lon, tier(planets.indexOf(e.planet)) + 0.026);
+				push(pt[2] + 0.03, () =>
+					dated(flat(pt), e.jd, describe(e), colors[e.planet], emphasized(e) ? 7 : 4, e)
 				);
+			}
 
 			const side = x - r * 1.17 > 100,
 				gap = Math.min(36, (w - 24) / planets.length);
 			planets.forEach((i, n) => {
 				const lon = position(moment, i).lon,
-					item = { i, text: names[i] + ' · ' + degrees(lon % 30) + ' ' + zodiac(lon) };
-				dot(at(moment, lon), colors[i], chosen === i ? 5 : 3, item);
+					item = { i, text: names[i] + ' · ' + degrees(lon % 30) + ' ' + zodiac(lon) },
+					now = place(moment, lon, tier(n) + 0.026),
+					foot = place(moment, lon),
+					s = chosen === i ? 6.5 : 4.5;
+				push(now[2] + 0.05, () => {
+					line([foot, now], colors[i] + 'a0');
+					sphere(now, s, colors[i]);
+					mark(now, item, s + 6);
+				});
 				p.list.push(item);
 				const pt = side ? [58, y + (n - 4) * 22] : [x + (n - 4) * gap, h - 13],
 					half = side ? 38 : gap * 0.3,
 					under = pt[1] + 9;
-				text(pt, side ? glyph[i] + ' ' + names[i] : glyph[i], colors[i], side ? 12 : 15);
-				line(
-					[
-						[pt[0] - half, under],
-						[pt[0] + half, under]
-					],
-					colors[i],
-					chosen === i ? 3 : 1.5
-				);
-				for (const dx of side ? [-28, 0, 28] : [0])
-					mark([pt[0] + dx, pt[1]], item, side ? 11 : Math.min(14, gap / 2));
+				push(9, () => {
+					text(pt, side ? glyph[i] + ' ' + names[i] : glyph[i], colors[i], side ? 12 : 15);
+					line(
+						[
+							[pt[0] - half, under],
+							[pt[0] + half, under]
+						],
+						colors[i],
+						chosen === i ? 3 : 1.5
+					);
+					for (const dx of side ? [-28, 0, 28] : [0])
+						mark([pt[0] + dx, pt[1]], item, side ? 11 : Math.min(14, gap / 2));
+				});
 			});
-			text([x, y], year, ink, 18);
+			paint.sort((a, b) => a.d - b.d).forEach((q) => q.draw());
+			const hub = at(0, 0);
+			disc(hub, r < 135 ? 13 : 17, dark ? '#101527d8' : '#fffaf0d8');
+			text(hub, year, ink, r < 135 ? 11 : 14);
 			p.detail =
 				year +
 				' · radius shows longitude from 0° Aries outward · ' +
 				hits.length +
-				' outer-planet contacts · lunar quarters';
+				' outer-planet contacts · lunar quarters · natal wheel at center';
 		}
 	} else if (m === 3) {
 		for (const k of [0.46, 0.78, 0.96, 1]) ring(k, k === 1 ? gold : muted);
@@ -650,52 +855,139 @@ export function scene11(
 		const event = data.find((e) => e.end >= moment) ?? data.at(-1);
 		if (event) {
 			const { start, end, pts } = event;
-			const mapper = (k, margin, len) => {
-				const vs = pts.map((p) => p[k]),
-					a = Math.min(...vs),
-					b = Math.max(...vs);
-				return (z) => margin + (len * (z - a)) / Math.max(1e-8, b - a);
+			const longs = pts.map((q) => q[1]),
+				lats = pts.map((q) => q[2]),
+				lo = Math.min(...longs),
+				hi = Math.max(...longs),
+				south = Math.min(...lats),
+				north = Math.max(...lats);
+			const norm = (v, a, b) => (2 * (v - a)) / Math.max(1e-8, b - a) - 1,
+				across = (v) => norm(v, lo, hi),
+				up = (v) => norm(v, south, north),
+				deep = (t) => norm(t, pts[0][0], pts.at(-1)[0]);
+			// Longitude runs across, latitude up and time toward the viewer. The swing is bounded so the loop never mirrors.
+			const turn = (14 + 24 * Math.sin(p.roll * rad)) * rad,
+				elev = (8 + clamp(p.yaw, 0, 90) * 0.3) * rad,
+				ct = Math.cos(turn),
+				st = Math.sin(turn),
+				ce = Math.cos(elev),
+				se = Math.sin(elev),
+				cl = Math.cos(-0.03),
+				sl = Math.sin(-0.03),
+				A = w * 0.34,
+				B = h * 0.25,
+				D = Math.min(w, h) * 0.27;
+			const raw = (u, q, d) => {
+				const a = u * A * ct + d * D * st,
+					b = d * D * ct - u * A * st,
+					s = b * se - q * B * ce;
+				return [a * cl - s * sl, a * sl + s * cl, b * ce + q * B * se];
 			};
-			const px = mapper(1, w * 0.13, w * 0.74),
-				py = mapper(2, h * 0.8, -h * 0.6);
-			const track = pts.map(([, a, b]) => [px(a), py(b)]);
-			const longs = pts.map((q) => q[1]);
-			for (const v of [Math.min(...longs), Math.max(...longs)]) {
-				const lon = (v + 360) % 360;
-				text([clamp(px(v), 57, w - 57), h * 0.94], degrees(lon % 30) + ' ' + zodiac(lon), ink, 11);
+			const box = [-1, 1].flatMap((u) => [-1, 1].flatMap((q) => [-1, 1].map((d) => raw(u, q, d)))),
+				xs = box.map((q) => q[0]),
+				ys = box.map((q) => q[1]),
+				left = Math.min(...xs),
+				right = Math.max(...xs),
+				top = Math.min(...ys),
+				bottom = Math.max(...ys),
+				fit = Math.min(1.2, (w * 0.8) / (right - left), (h * 0.68) / (bottom - top));
+			// Returns screen x, screen y and depth. Larger depth is nearer.
+			const at = (u, q, d) => {
+				const v = raw(u, q, d);
+				return [x + (v[0] - (left + right) / 2) * fit, h * 0.51 + (v[1] - (top + bottom) / 2) * fit, v[2]];
+			};
+			const flat = (q) => [q[0], q[1]];
+			const quad = (a, b, d0, d1) => [at(a, -1, d0), at(b, -1, d0), at(b, -1, d1), at(a, -1, d1)];
+
+			// Floor: sign sectors, then the retrograde interval across the time axis.
+			line(quad(-1, 1, -1, 1), dark ? '#141a30' : '#f4ecdd', 1, 0, true);
+			for (let s = Math.floor(lo / 30); s * 30 < hi; s++) {
+				const a = across(Math.max(lo, s * 30)),
+					b = across(Math.min(hi, s * 30 + 30));
+				line(quad(a, b, -1, 1), (s % 2 ? blue : gold) + '26', 1, 0, true);
+				line([at(a, 1, -1), at(a, -1, -1), at(a, -1, 1)], gold + '88');
+				if (b - a > 0.12) text(at((a + b) / 2, -1, 0.84), sign[((s % 12) + 12) % 12], gold, 16);
 			}
-			for (const v of [Math.min(...pts.map((q) => q[2])), Math.max(...pts.map((q) => q[2]))])
-				text([w * 0.06, py(v)], v.toFixed(1) + '°', blue, 10);
-			text([x, h * 0.055], names[i] + ' · ecliptic latitude ↑', ink, 12);
-			for (let j = 0; j <= 6; j++)
-				line(
-					[
-						[w * 0.1, h * (0.2 + j * 0.1)],
-						[w * 0.9, h * (0.2 + j * 0.1)]
-					],
-					muted
-				);
+			const shaded = quad(-1, 1, deep(start), deep(end));
+			line(shaded, rose + '2c', 1, 0, true);
+			line([shaded[0], shaded[1]], rose + 'a0');
+			line([shaded[3], shaded[2]], rose + 'a0');
+			line([...quad(-1, 1, -1, 1), at(-1, -1, -1)], muted);
+			for (let j = 0; j <= 4; j++) line([at(-1, j / 2 - 1, -1), at(1, j / 2 - 1, -1)], muted);
+			line([at(1, 1, -1), at(1, -1, -1)], muted);
+
+			const col = colors[i],
+				track = pts.map(([t, a, b]) => at(across(a), up(b), deep(t))),
+				band = pts.map(([t, a, b]) => [-0.07, 0.07].map((o) => at(across(a), up(b), deep(t) + o))),
+				foot = pts.map(([t, a]) => at(across(a), -1, deep(t))),
+				paint = [];
 			for (let j = 1; j < pts.length; j++) {
-				const t = pts[j][0];
-				line([track[j - 1], track[j]], t >= start && t <= end ? rose : colors[i], 2.6, 5);
-				mark(track[j], { t, text: stamp(t) }, 7);
+				const t = pts[j][0],
+					back = t >= start && t <= end,
+					hue = back ? rose : col,
+					dx = (across(pts[j][1]) - across(pts[j - 1][1])) * A,
+					dy = (up(pts[j][2]) - up(pts[j - 1][2])) * B,
+					lit = Math.abs(dx * 0.9 + dy * 0.4) / (Math.hypot(dx, dy) || 1);
+				if (back)
+					paint.push({
+						d: (track[j][2] + foot[j][2]) / 2,
+						draw: () => line([track[j - 1], track[j], foot[j], foot[j - 1]], rose + '24', 1, 0, true)
+					});
+				paint.push({
+					d: track[j][2],
+					draw: () => {
+						line(
+							[band[j - 1][0], band[j][0], band[j][1], band[j - 1][1]],
+							shade(hue, 0.48 + 0.5 * lit),
+							1,
+							0,
+							true
+						);
+						line([band[j - 1][1], band[j][1]], hue, 1.8, 4);
+						mark(track[j], { t, text: stamp(t) }, 7);
+					}
+				});
 			}
+			paint.sort((a, b) => a.d - b.d).forEach((q) => q.draw());
+
+			for (const v of [lo, hi]) {
+				const lon = ((v % 360) + 360) % 360;
+				text(
+					[clamp(at(across(v), -1, 1)[0], 57, w - 57), h * 0.94],
+					degrees(lon % 30) + ' ' + zodiac(lon),
+					ink,
+					11
+				);
+			}
+			for (const v of [south, north]) text([w * 0.06, at(-1, up(v), -1)[1]], v.toFixed(1) + '°', blue, 10);
+			const span = (end - start).toFixed(1) + ' days';
+			text([x, h * 0.045], names[i] + ' · ecliptic latitude ↑ · time toward you', ink, 12);
+			text([x, h * 0.045 + 16], 'Retrograde for ' + span, rose, 11);
+
+			let previous;
 			for (const [t, label] of [
 				[start, 'Retrograde'],
 				[end, 'Direct']
 			]) {
 				const q = sw.calc_ut(t, i, 2),
-					pt = [px(q[0] + 360 * Math.round((pts[90][1] - q[0]) / 360)), py(q[1])];
-				const title = 'Turns ' + label.toLowerCase();
-				dated(pt, t, title + ' · ' + degrees(q[0] % 30) + ' ' + zodiac(q[0]), gold, 6);
-				const tx = clamp(pt[0], 64, w - 64),
-					dy = pt[1] > y ? -1 : 1;
+					u = across(q[0] + 360 * Math.round((pts[90][1] - q[0]) / 360)),
+					pt = at(u, up(q[1]), deep(t)),
+					title = 'Turns ' + label.toLowerCase();
+				line([pt, at(u, -1, deep(t))], gold + 'b0', 1.2);
+				dated(flat(pt), t, title + ' · ' + degrees(q[0] % 30) + ' ' + zodiac(q[0]), gold, 6);
+				const tx = clamp(pt[0], 64, w - 64);
+				let dy = pt[1] > y ? -1 : 1;
+				// Two stations close together take opposite sides.
+				if (previous && Math.abs(tx - previous[0]) < 100 && Math.abs(pt[1] + dy * 26 - previous[1]) < 34)
+					dy = -dy;
+				previous = [tx, pt[1] + dy * 26];
 				text([tx, pt[1] + dy * 19], title, gold, 11);
 				text([tx, pt[1] + dy * 34], md(t) + ' · ' + degrees(q[0] % 30), ink, 11);
 			}
 			const now = pts.findIndex((q) => q[0] >= moment);
-			if (now > 0) dot(track[now], ink, 5);
-			p.detail = names[i] + ' · ' + iso(start) + ' – ' + iso(end) + ' · longitude × latitude';
+			if (now > 0) dot(flat(track[now]), ink, 5);
+			p.detail =
+				names[i] + ' · ' + iso(start) + ' – ' + iso(end) + ' · ' + span + ' · longitude × latitude × time';
 		} else p.detail = 'No reversal found';
 	} else if (m === 8) {
 		const planets = [2, 3, -1, 4, 5, 6, 7, 8, 9];
@@ -738,20 +1030,47 @@ export function scene11(
 					: 'Outside the visible region at chart location';
 		const scale = Math.min(w * 0.9, h * 1.65) * p.zoom;
 		const center = (q?.geopos[0] ?? 0) - p.roll,
-			pitch = (q?.geopos[1] ?? 0) * rad;
-		const globe = (a, b) => {
+			pitch = clamp((q?.geopos[1] ?? 0) + (p.yaw - 32) * 2, -90, 90) * rad;
+		const project = (a, b) => {
 			const d = (a - center) * rad,
 				v = b * rad,
 				u = Math.cos(v) * Math.cos(d);
-			if (Math.sin(v) * Math.sin(pitch) + u * Math.cos(pitch) < 0) return null;
-			return [x + r * Math.cos(v) * Math.sin(d), y - r * (Math.sin(v) * Math.cos(pitch) - u * Math.sin(pitch))];
+			const depth = Math.sin(v) * Math.sin(pitch) + u * Math.cos(pitch);
+			return [
+				x + r * Math.cos(v) * Math.sin(d),
+				y - r * (Math.sin(v) * Math.cos(pitch) - u * Math.sin(pitch)),
+				depth
+			];
 		};
+		const globe = (a, b) => {
+			const [X, Y, z] = project(a, b);
+			return z < 0 ? null : [X, Y];
+		};
+		function path13(points, col, thick = 0.7, glow = 0) {
+			let run = [];
+			for (const pt of [...points, null]) {
+				if (pt) run.push(pt);
+				else {
+					if (run.length > 1) line(run, col, thick, glow);
+					run = [];
+				}
+			}
+		}
 		const map = p.flat12 ? (lon, lat) => [x + (scale * lon) / 360, y - (scale * lat) / 360] : globe;
 		if (!p.flat12) {
 			ring(1, blue);
-			for (let a = -180; a < 180; a += 30) line(count(91, (j) => map(a, j * 2 - 90)).filter(Boolean), muted, 0.6);
+			for (let a = -180; a < 180; a += 30)
+				path13(
+					count(91, (j) => map(a, j * 2 - 90)),
+					muted,
+					0.6
+				);
 			for (let b = -60; b <= 60; b += 30)
-				line(count(181, (j) => map(center - 180 + j * 2, b)).filter(Boolean), muted, 0.6);
+				path13(
+					count(181, (j) => map(center - 180 + j * 2, b)),
+					muted,
+					0.6
+				);
 			for (const poly of land11) {
 				const pts = poly.map(([a, b]) => map(a, b));
 				if (pts.every(Boolean)) line(pts, blue + '48', 1, 0, true);
@@ -781,37 +1100,93 @@ export function scene11(
 		}
 		if (track) {
 			for (const path of track.paths) {
-				line(path.map(([, a, b]) => map(a, b)).filter(Boolean), gold, 2.4, 7);
+				path13(
+					path.map(([, a, b]) => map(a, b)),
+					gold,
+					2.4,
+					7
+				);
 				path.forEach(([t, a, b], i) => {
 					if (i % 10 === 0 && map(a, b))
 						dated(map(a, b), t, 'Center · ' + b.toFixed(1) + '°, ' + a.toFixed(1) + '°', gold, 2.5);
 				});
 			}
-			const near = track.paths
-				.flat()
-				.reduce((a, b) => (Math.abs(a[0] - moment) < Math.abs(b[0] - moment) ? a : b));
-			const sample = Math.abs(near[0] - moment) < 0.003 ? near : [track.peak, q.geopos[0], q.geopos[1]];
+			if (p.track13 !== track || p.time13 !== moment) {
+				p.track13 = track;
+				p.time13 = moment;
+				p.path13 = track.paths.flat();
+				const t = Math.abs(moment - track.peak) < 0.12 ? moment : track.peak;
+				p.index13 = p.path13.reduce(
+					(idx, v, i, arr) => (Math.abs(v[0] - t) < Math.abs(arr[idx][0] - t) ? i : idx),
+					0
+				);
+			}
+			if (home) {
+				const distance = Math.min(
+					...p.path13.map(([, a, b]) => distance13(a, b, +chartData.lng, +chartData.lat))
+				);
+				p.visibility12 += ' · ≈' + Math.round(distance).toLocaleString('en') + ' km to sampled center line';
+			}
+			const sample = p.path13[p.index13];
 			if (p.shadow12?.at !== sample[0]) p.shadow12 = { at: sample[0], points: footprint12(sw, sample) };
-			const outline = p.shadow12.points.map(([a, b]) => map(a, b));
-			if (
-				outline.every(Boolean) &&
-				outline.every((pt, i) => !i || Math.abs(pt[0] - outline[i - 1][0]) < scale / 2)
-			) {
-				line(outline, rose + '24', 1, 0, true);
-				line(outline, rose + 'b0', 1);
+			const outline = p.shadow12.points;
+			if (p.flat12) {
+				for (const part of split13(outline)) {
+					const pts = part.map((v) => map(...v));
+					line(pts, rose + '32', 1, 0, true);
+					line(pts, rose, 1.2);
+				}
+			} else {
+				// Tessellate along radial bearings so the visible portion survives limb crossings.
+				const spherical = ([a, b]) => [
+					Math.cos(a * rad) * Math.cos(b * rad),
+					Math.sin(a * rad) * Math.cos(b * rad),
+					Math.sin(b * rad)
+				];
+				const origin = spherical(sample.slice(1));
+				let inner = outline.map(() => project(sample[1], sample[2]));
+				const vectors = outline.map(spherical);
+				for (let step = 1; step <= 8; step++) {
+					const outer = vectors.map((vec) => {
+						const [u, v, z] = vec.map((n, i) => origin[i] + ((n - origin[i]) * step) / 8);
+						return project(Math.atan2(v, u) / rad, Math.atan2(z, Math.hypot(u, v)) / rad);
+					});
+					for (let i = 1; i < outer.length; i++) {
+						const pts = clip13([inner[i - 1], inner[i], outer[i], outer[i - 1]], 2, 0);
+						if (pts.length > 2) line(pts, rose + '31', 1, 0, true);
+					}
+					inner = outer;
+				}
+				path13(
+					outline.map((pt) => map(...pt)),
+					rose,
+					1.4,
+					3
+				);
 			}
 			text([x, 12], 'Penumbra · ' + stamp(sample[0]), ink, 11);
-			const shadow = map(near[1], near[2]);
-			if (shadow && Math.abs(near[0] - moment) < 0.003) {
-				dot(shadow, gold + '43', 13);
-				dot(shadow, ink, 4);
+			const shadow = map(sample[1], sample[2]);
+			if (shadow) {
+				dot(shadow, rose + '47', 14);
+				dot(shadow, gold, 5);
+				dot(shadow, ink, 2);
+			}
+			for (const [v, label] of [
+				[p.path13[0], 'Start'],
+				[p.path13.at(-1), 'End']
+			]) {
+				const pt = map(v[1], v[2]);
+				if (pt && w > 400) text([pt[0], pt[1] + 14], label, gold, 10);
 			}
 			if (map(q.geopos[0], q.geopos[1]))
 				dated(map(q.geopos[0], q.geopos[1]), track.peak, 'Greatest eclipse', rose, 6);
 			else p.list.push({ t: track.peak, text: 'Greatest eclipse · ' + stamp(track.peak) });
 			if (obs?.visible) p.list.unshift({ t: obs.peak, text: 'Local maximum · ' + stamp(obs.peak) });
 			p.detail = (p.flat12 ? 'Map' : 'Globe') + ' · ' + stamp(track.peak) + ' · ' + p.visibility12;
-		} else p.detail = 'No central track available';
+		} else {
+			p.path13 = null;
+			p.detail = 'No central track available';
+		}
 	}
 	if (p.mode === 27) p.list.unshift({ i: 0, text: 'Sun · center' });
 	p.list.sort((a, b) => (a.t ?? 0) - (b.t ?? 0));

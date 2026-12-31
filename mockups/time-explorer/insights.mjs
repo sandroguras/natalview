@@ -26,7 +26,8 @@ export function rank12(rows, limits) {
 			const reasons = [];
 			const tight = 1 - e.orb / Math.max(0.001, limits[e.angle] ?? 3);
 			if (e.orb < 1) reasons.push('within one degree');
-			if ([0, 1, 14, 15].includes(e.target) || (e.natal && [0, 1, 14, 15].includes(e.planet)))
+			const angles = e.extended || e.natal ? [14, 15] : [7, 8];
+			if ([0, 1, ...angles].includes(e.target) || (e.natal && [0, 1, 14, 15].includes(e.planet)))
 				reasons.push('involves a luminary or chart angle');
 			if (!e.natal && e.planet >= 5 && e.planet <= 9) reasons.push('slow-moving transit');
 			if (!e.natal && e.status === 'Applying') reasons.push('approaching exact');

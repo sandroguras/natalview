@@ -1,4 +1,4 @@
-# NatalView Time Explorer V12
+# NatalView Time Explorer V13
 
 Standalone English prototype. It is outside the SvelteKit application and its deployment routes. From the repository root with the locked npm dependencies installed, run
 
@@ -23,12 +23,18 @@ Open `.cache/Time-Explorer.html` locally. An optional first argument to the buil
 - Right-click a scene for point actions. Use the Wheel gear for a minimal display or toggle individual rings. Threads offers 10, 30 and 100 years. The transport includes UTC time, hour and day windows and minute and hour playback speeds.
 - Readings combine conventional astrological themes with measured angles and calculated events. The sign-change scan samples every day (six hours for the Moon) and may miss a very brief reversal near a boundary.
 
-## V12 interactions
+## V13 interactions
+
+- The left rail opens views, pins favorites, and switches chart techniques with keys 1–7. W opens Wheel, V opens 3D Chart and 0 returns home. The right rail targets the selected pane. On narrow screens the header opens one drawer at a time.
+- Choose **30 hours** for AC and MC sign tracks using the chart location. The bands approximate boundaries with 240 samples. Click or drag to seek. **Local** changes the ruler clock to the chart zone. The date editor and event times remain in UTC.
+- Undo and redo also cover event previews. Preview here isolates both the instant and selection. Drag a zoomed flat instrument to pan and Shift-drag to scrub time.
+- Open the daily dashboard for ranked contacts, house rulers and grouped upcoming dates. The duration plot lets you visit points within a contact window.
+
 
 - Each pane shows its clock and UTC date. Select the date to follow the timeline, lock the current time or return to natal positions. Dated markers open an event preview. Preview here locks the chosen pane. Move linked timeline moves the shared clock and includes that pane. Either action switches a natal event pane to Transits. Independent planet filters remain local.
 - The Coming up, Retrograde and Eclipses cards open four related views. Select a ribbon or Year Ring contact to carry the planet and aspect into the Wheel and Aspect Timeline. Switch the Loom or globe projection beside the caption. Open the caption for keyboard event navigation and expand Show more for the complete list.
 - The Wheel inspector ranks contacts by closeness relative to the configured orb. Each listed factor adds 0.18 to the score. Factors include a gap under one degree, involvement of the Sun, Moon or an angle, a slow transit and applying motion. These are interpretive weights. Entry and exit times use a bounded sampled search and may miss brief reversals or very long windows.
-- Eclipse Path uses the selected chart coordinates, with zero elevation, for Swiss Ephemeris local circumstances. The shaded region estimates the penumbra from 48 bearings at the indicated time. The outline is omitted when it crosses the projection seam or globe edge. The map is an overview. Use the inspector for local visibility.
+- Eclipse Path uses the selected chart coordinates, with zero elevation, for Swiss Ephemeris local circumstances. The shaded region estimates the penumbra from 48 bearings at the indicated time. The shadow is clipped at the globe edge and split across the map seam. Play shadow advances along the sampled path. Distances refer to the nearest sampled central point. The map is an overview. Use the inspector for local visibility.
 
 ## Instruments
 

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" data-theme="dark">
 	<meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>
-		Time Explorer V12 · NatalView
+		Time Explorer V13 · NatalView
 	</title>
 	<style>
 		/*TOKENS*/
@@ -2684,8 +2684,327 @@
 				min-height: 44px;
 			}
 		}
+		.rail13 {
+			display: none;
+			position: fixed;
+			top: 62px;
+			bottom: 9px;
+			overflow: auto;
+			overscroll-behavior: contain;
+			scrollbar-width: thin;
+			scrollbar-color: var(--line) transparent;
+			z-index: 15;
+			border: 1px solid var(--line);
+			background: var(--panel);
+			border-radius: var(--menu-radius);
+			padding: 8px;
+			font: 14px var(--sans);
+		}
+		#left13 {
+			left: 9px;
+			width: 192px;
+		}
+		#right13 {
+			right: 9px;
+			width: 168px;
+		}
+		body.left13:not(.focus) #left13,
+		body.right13:not(.focus) #right13 {
+			display: block;
+		}
+		.rail13 button,
+		.rail13 summary {
+			background: transparent;
+			display: flex;
+			align-items: center;
+			padding: 5px 7px;
+			gap: 9px;
+			min-width: 0;
+			min-height: 35px;
+			flex: 1;
+			border: 0;
+			color: var(--dim);
+			font: inherit;
+			cursor: pointer;
+			text-align: left;
+		}
+		.rail13 > button,
+		.rail13 summary {
+			width: 100%;
+		}
+		.rail13 summary:after {
+			content: '›';
+			margin-left: auto;
+			color: var(--metal);
+		}
+		.rail13 details[open] summary:after {
+			content: '⌄';
+		}
+		.rail13 button:hover,
+		.rail13 .current13,
+		.rail13 summary:hover,
+		header button[aria-expanded='true'] {
+			color: var(--metal);
+			background: color-mix(in srgb, var(--metal) 10%, transparent);
+		}
+		.rail13 button span:first-child {
+			width: 18px;
+			text-align: center;
+			font: 18px Arial;
+			color: var(--metal);
+		}
+		.rail13 button span:nth-child(2) {
+			flex: 1;
+		}
+		.rail13 kbd {
+			font: 11px var(--mono);
+			opacity: 0.7;
+		}
+		.rail13 section > div {
+			display: flex;
+			align-items: center;
+		}
+		.rail13 .pin13 {
+			flex: 0;
+			padding: 3px;
+			min-width: 22px;
+			justify-content: center;
+		}
+		.rail13 h3 {
+			margin: 14px 6px 4px;
+			border-top: 1px solid var(--line);
+			padding-top: 13px;
+			letter-spacing: 0.1em;
+			text-transform: uppercase;
+			font: 11px var(--mono);
+			color: var(--metal);
+		}
+		.rail13 .edge13 {
+			position: sticky;
+			bottom: -8px;
+			background: var(--panel);
+			border-top: 1px solid var(--line);
+		}
+		#left13.mini13 {
+			width: 61px;
+		}
+		.mini13 :is(kbd, h3, details, button span:nth-child(2), .pin13) {
+			display: none;
+		}
+		.mini13 button {
+			justify-content: center;
+		}
+		#time13 {
+			display: flex;
+			align-items: center;
+			gap: 6px;
+			flex-wrap: wrap;
+			margin-bottom: 5px;
+		}
+		#time13 b {
+			margin-right: auto;
+			color: var(--metal);
+			font: 14px var(--sans);
+		}
+		#time13 button {
+			min-height: 32px;
+			font-size: 13px;
+			padding: 4px 10px;
+		}
+		#angles13 {
+			position: relative;
+			height: 52px;
+			cursor: ew-resize;
+			touch-action: none;
+			margin-bottom: 5px;
+			overflow: hidden;
+		}
+		#angles13:after {
+			content: '';
+			position: absolute;
+			left: 50%;
+			top: 0;
+			bottom: 0;
+			width: 2px;
+			background: var(--metal);
+		}
+		#angles13 span {
+			position: absolute;
+			height: 24px;
+			text-align: center;
+			background: color-mix(in srgb, var(--metal) 9%, var(--bg));
+			border-right: 1px solid var(--line);
+			color: var(--ink);
+			font: 15px/24px Arial;
+			overflow: hidden;
+		}
+		#angles13 strong {
+			position: absolute;
+			left: 0;
+			padding: 0 5px;
+			background: var(--panel);
+			color: var(--metal);
+			font: 12px/24px var(--mono);
+		}
+		#dock.fold13 > :not(#time13) {
+			display: none;
+		}
+		#time13 button[aria-pressed='true'] {
+			color: var(--metal);
+			border-color: var(--metal);
+		}
+		.duration13 {
+			display: flex;
+			height: 94px;
+			overflow-x: auto;
+		}
+		.duration13 .bar13 {
+			display: flex;
+			align-items: flex-end;
+			padding: 0 1px;
+			flex: 1;
+			min-width: 13px;
+			border: 0;
+			background: transparent;
+		}
+		.bar13 i {
+			width: 100%;
+			background: var(--metal);
+			border-radius: 4px 4px 0 0;
+		}
+		.bar13:hover i {
+			background: var(--ink);
+		}
+		header {
+			height: 55px;
+		}
+		header .brand {
+			font-size: 26px;
+		}
+		header button {
+			min-height: 36px;
+		}
+		body:not(.focus) .heading {
+			flex-wrap: wrap;
+			gap: 5px;
+			margin: 8px 0;
+		}
+		body:not(.focus) h1 {
+			font-size: 26px;
+			margin: 0;
+		}
+		#layouts {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 4px;
+		}
+		#layouts > * {
+			min-height: 35px;
+			padding: 4px 9px;
+			font-size: 13px;
+		}
+		@media (min-width: 1150px) {
+			body.left13:not(.focus) {
+				--l13: 212px;
+			}
+			body.left13:has(.mini13):not(.focus) {
+				--l13: 80px;
+			}
+			body.right13:not(.focus) {
+				--r13: 188px;
+			}
+			body:not(.focus) main {
+				margin-left: var(--l13, 16px);
+				margin-right: var(--r13, 16px);
+				width: auto;
+			}
+			body.studioOn #studio7 {
+				height: max(465px, calc(100dvh - 356px));
+			}
+			body.studioOn:has(.fold13) #studio7 {
+				height: max(495px, calc(100dvh - 176px));
+			}
+			body.studioOn .rail {
+				padding: 6px 10px;
+			}
+			body.studioOn .jumps {
+				margin: 0;
+				gap: 5px;
+			}
+			body.studioOn .transport {
+				margin: 3px auto;
+				gap: 4px;
+				justify-content: center;
+			}
+			body.studioOn .track > * {
+				min-height: 34px;
+				font-size: 13px;
+				padding: 4px 7px;
+			}
+			body.studioOn .track .icon {
+				width: 34px;
+			}
+			body.studioOn .track {
+				gap: 4px;
+			}
+		}
+		@media (max-width: 1149px) {
+			.rail13 {
+				top: 60px;
+				box-shadow: 0 0 0 100vmax #03061666;
+			}
+			#left13,
+			#right13 {
+				width: min(280px, 90vw);
+			}
+			.rail13 button,
+			.rail13 summary,
+			#time13 button,
+			#layouts > *,
+			header button {
+				min-height: 44px;
+			}
+			.rail13 .pin13 {
+				min-width: 44px;
+			}
+			.rail13 .edge13 {
+				display: none;
+			}
+		}
+		@media (max-width: 700px) {
+			header .brand {
+				font-size: 19px;
+				gap: 4px;
+			}
+			header .brand svg {
+				width: 22px;
+			}
+			header nav {
+				gap: 3px;
+			}
+			header nav button {
+				padding: 0 6px;
+			}
+			header #edit {
+				display: none;
+			}
+			#time13 b {
+				width: 100%;
+			}
+			#time13 {
+				justify-content: center;
+			}
+			#layouts {
+				justify-content: center;
+			}
+			#angles13 {
+				height: 54px;
+			}
+		}
 	</style>
-	<header>
+	<section class="rail13" aria-label="View navigation" id="left13"></section>
+<section class="rail13" aria-label="Chart tools" id="right13"></section>
+<header><button id="left13Toggle" aria-controls="left13" class="icon" aria-label="Toggle navigation">☰</button>
 		<div class="brand">
 			<svg viewBox="0 0 40 40" fill="none" stroke="currentColor">
 				<circle cx="20" cy="20" r="18" />
@@ -2697,13 +3016,13 @@
 			<button id="edit"><span class="wide">Birth chart</span><span class="compact">Chart</span></button
 			><button class="icon" id="theme" aria-label="Switch theme">☼</button
 			><button class="icon" id="help" aria-label="How to explore">?</button>
-		</nav>
+		<button id="right13Toggle" aria-controls="right13" aria-label="Toggle chart tools">Tools</button></nav>
 	</header>
 	<div id="peek10" class="peek10" hidden></div>
 	<div id="quick10" hidden></div>
 	<main>
 		<div class="heading">
-			<h1>Time Explorer <small class="micro">V12</small></h1>
+			<h1>Time Explorer <small class="micro">V13</small></h1>
 			<div id="layouts">
 				<button id="browse9" aria-expanded="false">☰ Library</button><button id="charts10">Charts</button
 				><button id="export9">Export</button>
@@ -2770,6 +3089,7 @@
 					<div id="studio7" hidden></div>
 					<div id="dock9"></div>
 					<div class="rail" id="dock">
+<div id="time13"><b id="now13"></b><button id="local13" title="Show ruler times in the chart time zone" aria-pressed="false">Local</button><button id="less13" aria-label="Zoom timeline out">−</button><button id="hour13" title="View the Ascendant and Midheaven over 30 hours">30 hours</button><button id="more13" aria-label="Zoom timeline in">+</button><button id="fold13">Collapse</button></div>
 						<div
 							id="seek"
 							role="slider"
@@ -2778,7 +3098,7 @@
 						>
 							<div class="ticks" id="ticks"></div>
 						</div>
-						<div class="row jumps">
+						<div id="angles13" hidden aria-label="Ascendant and Midheaven sign tracks"></div><div class="row jumps">
 							<button id="join">Split view</button><button id="finder">Events</button
 							><button id="method">Settings</button><button id="prior">‹ Previous transit</button
 							><label><input id="pauseAt" type="checkbox" />Pause at transits</label
@@ -2814,7 +3134,7 @@
 									Today</button
 								><select id="span" aria-label="Visible time span">
 									<option value=".041666666666666664">Hour</option>
-									<option value="1">24 hours</option>
+									<option value="1">24 hours</option><option value="1.25">30 hours</option>
 									<option value="7">Week</option>
 									<option value="30">30 days</option>
 									<option value="90">90 days</option>
@@ -3297,8 +3617,8 @@
 					c.globalAlpha = 1 - u * 0.75;
 					if (yaw > 32 && x - lastX > 48 && x > x0 + R * cos * 0.85 + 20 && x < W - 21) {
 						label(
-							span <= 1
-								? date(j).toISOString().slice(11, 16)
+							span <= 1.25
+								? label13(j)
 								: fmt(
 										j,
 										span < 180
@@ -3848,8 +4168,18 @@
 				items: panes.map((p) => ({ ...settings8(p), kind: p.kind, roll: p.roll, yaw: p.yaw, zoom: p.zoom }))
 			};
 		}
-		function remember8() {
+		// Only undo snapshots hold the live clock and contact. Saved layouts use state8.
+		function snapshot13() {
 			const s = state8();
+			s.live = { moment, selected, pinned, focusPoint, focusEvent, showNatal, active8 };
+			s.items.forEach((item, i) => {
+				const p = panes[i];
+				Object.assign(item, { flat12: p.flat12, panX: p.panX, panY: p.panY });
+			});
+			return s;
+		}
+		function remember8() {
+			const s = snapshot13();
 			s.name = s.items.length ? 'Custom' : 'Explorer';
 			past8.push(s);
 			if (past8.length > 40) past8.shift();
@@ -3865,6 +4195,7 @@
 					s.items.map((p) => p.kind)
 				);
 				panes.forEach((p, i) => Object.assign(p, settings8(s.items[i]), s.items[i]));
+				if (s.live) ({ moment, selected, pinned, focusPoint, focusEvent, showNatal, active8 } = s.live);
 				render();
 			} finally {
 				restoring8 = false;
@@ -3872,7 +4203,7 @@
 		}
 		function history8(a, b) {
 			if (a.length) {
-				b.push(state8());
+				b.push(snapshot13());
 				restore8(a.pop());
 			}
 		}
@@ -3912,7 +4243,9 @@
 					chartData = second8.data;
 					refreshChart();
 				}
-				const natalClock = p.natalOnly || [9, 14].includes(p.mode) ||
+				const natalClock =
+					p.natalOnly ||
+					[9, 14].includes(p.mode) ||
 					(p.mode === 15 && (!p.tech || ['Natal', 'Transits'].includes(p.tech)));
 				moment = p.at = natalClock ? birth : (p.fixed ?? moment);
 				if (p.natalOnly && p.mode === 3) showNatal = true;
@@ -3980,26 +4313,22 @@
 				' → ' +
 				stamp(t) +
 				(p.natalOnly ? '. This switches the pane to Transits.' : '.') +
-				' Preview locks this pane to the event. Linked panes follow the timeline.';
+				' Preview here keeps the date and contact in this pane. Move linked timeline shares them with linked panes.';
 			$('back12').onclick = () => $('lab').close();
 			function apply(shared) {
+				remember8();
 				$('lab').close();
 				if (p.natalOnly) {
 					p.tech = 'Transits';
 					p.natalOnly = false;
 				}
 				p.fixed = shared ? null : clamp(t, lo, hi);
-				if (contact) {
-					if (p.soloPlanet) {
-						p.localPin = contact;
-						p.localPlanet = contact.planet;
-					} else {
-						selected = contact.planet;
-						pinned = contact;
-						focusPoint = -1;
-						focusEvent = null;
-						showNatal = true;
-					}
+				if (preview13(p, contact, shared).pin) {
+					selected = contact.planet;
+					pinned = contact;
+					focusPoint = -1;
+					focusEvent = null;
+					showNatal = true;
 				}
 				time8(p, t);
 			}
@@ -4007,22 +4336,61 @@
 			$('all12').onclick = () => apply(true);
 		}
 		function projection12(p) {
+			remember8();
+			p.panX = p.panY = 0;
+			if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+				const cover = document.createElement('canvas');
+				cover.width = p.cv.width;
+				cover.height = p.cv.height;
+				cover.getContext('2d').drawImage(p.cv, 0, 0);
+				cover.style.cssText =
+					'position:absolute;inset:0;width:100%;height:100%;pointer-events:none;background:var(--bg)';
+				p.cv.parentNode.append(cover);
+				const fade = cover.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, easing: 'ease-out' });
+				fade.onfinish = fade.oncancel = () => cover.remove();
+			}
 			p.flat12 = !p.flat12;
 			render();
 		}
 		function clock12(p) {
 			panel5(
 				'Pane time',
-				'<p id="status12"></p><div class="row"><button id="link12">Follow timeline</button><button id="lock12">Lock this time</button><button id="natal12">Return to natal</button></div>'
+				'<p id="status12"></p><div class="row"><button id="link12">Follow timeline</button><button id="lock12">Lock this time</button><button id="natal12">Return to natal</button></div><h3>Planet selection</h3><div class="row"><button id="sync13">Follow shared selection</button><button id="solo13">Independent selection</button><button id="clear13">Clear selection</button></div>'
 			);
 			$('status12').textContent = p.kind + ' · ' + stamp(p.at) + ' · Timeline ' + stamp(moment);
 			$('natal12').disabled = !compatible10(p.mode, 'Natal');
 			$('link12').disabled = !compatible10(p.mode, 'Transits');
 			$('lock12').disabled = p.method.value === 'Natal';
+			$('solo13').disabled = !!p.soloPlanet;
+			$('sync13').disabled = !p.soloPlanet;
+			for (const id of ['sync13', 'solo13', 'clear13'])
+				$(id).onclick = () => {
+					remember8();
+					if (id === 'clear13') {
+						if (!p.soloPlanet) {
+							pinned = focusEvent = null;
+							selected = focusPoint = -1;
+						}
+						p.localPin = null;
+						p.localPlanet = -1;
+					} else {
+						p.soloPlanet = id === 'solo13';
+						p.localPin = p.soloPlanet ? pinned : null;
+						p.localPlanet = p.soloPlanet ? selected : -1;
+					}
+					$('lab').close();
+					render();
+				};
 			for (const id of ['natal12', 'link12', 'lock12'])
 				$(id).onclick = () => {
 					$('lab').close();
+					if (id === 'lock12' || (id === 'link12' && !p.natalOnly)) remember8();
 					p.fixed = id === 'lock12' ? p.at : null;
+					if (id === 'link12') {
+						p.soloPlanet = false;
+						p.localPin = null;
+						p.localPlanet = -1;
+					}
 					if (id === 'natal12' || (p.natalOnly && id === 'link12'))
 						changeMethod9(p, id === 'natal12' ? 'Natal' : 'Transits');
 					else render();
@@ -4063,6 +4431,13 @@
 			return false;
 		}
 		function scrub8(p, d, e) {
+			if ([21, 28].includes(p.mode) && p.flat12 && !e.shiftKey) {
+				p.panX = pan13(d[6], e.offsetX - d[0], p.cv.clientWidth, p.zoom);
+				p.panY = pan13(d[7], e.offsetY - d[1], p.cv.clientHeight, p.zoom);
+				render();
+				return true;
+			}
+			if (p.mode === 26 && !e.shiftKey) return false;
 			if ([21, 28].includes(p.mode) && !p.flat12 && !e.shiftKey) return false;
 			if ([21, 23, 25, 26, 28].includes(p.mode) && (p.mode === 28 || !e.shiftKey)) {
 				const dx = (e.offsetX - d[0]) / p.cv.clientWidth,
@@ -4112,7 +4487,7 @@
 		function setup8(p, i, picker) {
 			const bar = p.el.firstChild;
 			p.el.addEventListener('pointerdown', () => (active8 = i));
-			p.el.onfocusin = () => (active8 = i);
+			p.el.onfocusin = () => {active8 = i;rail13()};
 			bar.ondblclick = (e) => {
 				if (e.target === bar) maximize8(p);
 			};
@@ -5112,13 +5487,12 @@
 			const source = p.method.value === 'Natal' ? 'Natal' : p.fixed != null ? 'Locked' : 'Linked';
 			p.config.title = 'Pane settings · ' + source + ' · ' + stamp(moment);
 			p.caption.title = p.caption.textContent;
-			p.clock.textContent = source + ' · ' + iso(moment);
+			p.clock.textContent = source + ' · ' + iso(moment) + (p.soloPlanet ? ' · Solo' : '');
 			p.clock.title = p.config.title;
 			p.projection.hidden = ![21, 28].includes(p.mode);
 			if (!p.projection.hidden) {
-				p.projection.textContent = p.mode === 21
-					? (p.flat12 ? 'Ribbons' : 'Timeline')
-					: (p.flat12 ? 'Globe' : 'Flat map');
+				p.projection.textContent =
+					p.mode === 21 ? (p.flat12 ? 'Ribbons' : 'Timeline') : p.flat12 ? 'Globe' : 'Flat map';
 				p.projection.setAttribute('aria-label', 'Switch to ' + p.projection.textContent);
 			}
 			p.clock.setAttribute('aria-label', 'Pane time · ' + p.clock.textContent);
@@ -5684,7 +6058,7 @@
 			$('proof9').src = image;
 			function download(url, ext) {
 				const a = document.createElement('a');
-				a.download = 'NatalView-V12.' + ext;
+				a.download = 'NatalView-V13.' + ext;
 				a.href = url;
 				a.click();
 			}
@@ -5710,6 +6084,7 @@
 		}
 		$('export9').onclick = savePane9;
 		function camera9(p) {
+ p.panX=p.panY=0;
 			cancelAnimationFrame(p.flight);
 			const from = [p.roll, p.yaw, p.zoom],
 				start = performance.now(),
@@ -6175,10 +6550,47 @@
 							'The curve covers ten years. Its peaks near 180° mark opposition and its valleys near 0° mark conjunction.'
 						);
 					if (p.mode === 23 && !p.other9) on('Add a second chart', charts10);
-					if (!p.projection.hidden)
-						on(p.projection.textContent, () => projection12(p));
+					if (!p.projection.hidden) on(p.projection.textContent, () => projection12(p));
 					if (p.mode === 28) {
 						para(p.visibility12);
+						if (p.path13?.length) {
+							const rail = document.createElement('input');
+							rail.type = 'range';
+							rail.min = 0;
+							rail.max = p.path13.length - 1;
+							rail.value = p.index13;
+							rail.setAttribute('aria-label', 'Solar shadow along central line');
+							rail.style.width = '100%';
+							const time = document.createElement('p');
+							const seek = (idx) => {
+								p.index13 = +idx;
+								rail.value = idx;
+								time.textContent = stamp(p.path13[idx][0]);
+								render();
+							};
+							time.textContent = stamp(p.path13[p.index13][0]);
+							rail.oninput = () => {
+								cancelAnimationFrame(p.play13);
+								seek(rail.value);
+							};
+							target.append(rail, time);
+							on('Play shadow', () => {
+								cancelAnimationFrame(p.play13);
+								const start = performance.now();
+								const step = (t) => {
+									if (!rail.isConnected || document.hidden) return;
+									const k = Math.min(+rail.max, Math.floor((t - start) / 80));
+									if (k !== p.index13) seek(k);
+									if (k < +rail.max) p.play13 = requestAnimationFrame(step);
+								};
+								p.play13 = requestAnimationFrame(step);
+							});
+							on('Pause shadow', () => cancelAnimationFrame(p.play13));
+							on('Preview shadow time', () => {
+								cancelAnimationFrame(p.play13);
+								preview12(p, { t: p.path13[p.index13][0], text: 'Central solar shadow' });
+							});
+						}
 						const next = p.list.find((e) => e.text.startsWith('Greatest'));
 						if (next) jump9(next);
 						const local = p.list.find((e) => e.text.startsWith('Local maximum'));
@@ -6205,11 +6617,21 @@
 						legend.className = 'inline9';
 						target.append(legend);
 						for (const h of list.filter((q) => q.i != null))
-							on(names[h.i], () => { if (!activate8(p, h)) select7(h.i); }, legend);
+							on(
+								names[h.i],
+								() => {
+									if (!activate8(p, h)) select7(h.i);
+								},
+								legend
+							);
 						list = list.filter((q) => q.t != null);
 					}
 					tag(
-						p.mode === 15 ? 'Select a connection' : list.length && list.every((item) => item.i != null) ? 'Positions' : 'Upcoming'
+						p.mode === 15
+							? 'Select a connection'
+							: list.length && list.every((item) => item.i != null)
+								? 'Positions'
+								: 'Upcoming'
 					);
 					function overflow(items, limit) {
 						if (items.length <= limit) return;
@@ -6218,7 +6640,13 @@
 						summary.textContent = 'Show ' + (items.length - limit) + ' more';
 						more.append(summary);
 						for (const h of items.slice(limit))
-							on(h.text, () => { if (!activate8(p, h)) select7(h.i); }, more);
+							on(
+								h.text,
+								() => {
+									if (!activate8(p, h)) select7(h.i);
+								},
+								more
+							);
 						target.append(more);
 					}
 					for (const h of list.slice(0, 18))
@@ -6301,6 +6729,14 @@
 									180: 'Give each side time before choosing a compromise.'
 								}[pair.angle] || 'Notice how the themes interact.')
 						);
+					if (houses) {
+						const k = houseAt(pointsNatal[j].lon),
+							r = analyze7(natal, houses.cusps).rulers[k - 1];
+						on(
+							'House ' + k + ' ruler · ' + names[r] + ' in House ' + houseAt(natal[r]),
+							() => selectHouse10(p, k) || p.switchView('House Tower')
+						);
+					}
 					if (houses)
 						para(
 							pointNames[j] +
@@ -6359,6 +6795,7 @@
 				if (!pairs.length) para('No contacts within the current orbs.');
 				for (const e of pairs.slice(0, 8))
 					on(relation(e) + ' · ' + degrees(e.orb) + (natalView ? '' : ' · ' + e.status), () => {
+						remember8();
 						if (p.soloPlanet) {
 							p.localPin = e;
 							p.localPlanet = e.planet;
@@ -6382,7 +6819,8 @@
 			frame7 = 0,
 			hover7 = -1;
 		const land11 = JSON.parse('/*LAND*/');
-		/*insights.mjs*/
+		/*exploration.mjs*/
+        /*insights.mjs*/
 		/*instruments.mjs*/
 		/*scenes.mjs*/
 		const layouts7 = {
@@ -6664,6 +7102,7 @@
 						p.roll = 0;
 						p.zoom = 1;
 						p.mode = types7.indexOf(p.kind);
+						p.panX = p.panY = 0;
 						p.flat12 = false;
 						p.list = [];
 						p.detail = '';
@@ -6706,7 +7145,11 @@
 							(b.onclick = () => {
 								remember8();
 								if (j === 2) camera9(p);
-								else p.zoom = clamp(p.zoom * (j ? 1.14 : 0.88), 0.48, 2.8);
+								else {
+									p.zoom = clamp(p.zoom * (j ? 1.14 : 0.88), 0.48, 2.8);
+									p.panX = pan13(p.panX || 0, 0, 1, p.zoom);
+									p.panY = pan13(p.panY || 0, 0, 1, p.zoom);
+								}
 								render();
 							})
 					);
@@ -6719,7 +7162,7 @@
 						cancelAnimationFrame(p.spin);
 						cancelAnimationFrame(p.flight);
 						p.velocity = 0;
-						drag = [e.offsetX, e.offsetY, p.roll, p.yaw, hit(e), p.at];
+						drag = [e.offsetX, e.offsetY, p.roll, p.yaw, hit(e), p.at, p.panX || 0, p.panY || 0];
 					};
 					const hit = (e) => p.hits?.find((h) => Math.hypot(h.x - e.offsetX, h.y - e.offsetY) < (h.r || 15));
 					cv.onpointermove = (e) => {
@@ -6757,8 +7200,7 @@
 
 							if (h?.text) p.caption.textContent = h.text;
 							else if (p.detail) p.caption.textContent = p.detail;
-							cv.title =
-								h?.text || (h?.e ? describe(h.e) + ' · ' + stamp(h.e.jd) : pointNames[h?.i] || '');
+							cv.title = h?.text || (h?.e ? describe(h.e) + ' · ' + stamp(h.e.jd) : pointNames[h?.i] || '');
 							return;
 						}
 						if (Math.hypot(e.offsetX - drag[0], e.offsetY - drag[1]) < 4) return;
@@ -6789,6 +7231,13 @@
 					cv.onpointerup = (e) => {
 						let h = hit(e);
 						if (drag && h && Math.hypot(e.offsetX - drag[0], e.offsetY - drag[1]) < 5) {
+							if (h.i != null && !h.t && !h.e && !h.house) {
+								remember8();
+								if (!activate8(p, h)) select7(h.i);
+								if (h.i < 10) inspect8(p);
+								drag = null;
+								return;
+							}
 							if (activate8(p, h)) return void (drag = null);
 							if (h.e) jump(h.e);
 							else if (h.t) go(h.t);
@@ -6801,6 +7250,23 @@
 					cv.onkeydown = (e) => {
 						if (e.key.startsWith('Arrow')) {
 							e.preventDefault();
+							remember8();
+							if ([21, 28].includes(p.mode) && p.flat12 && p.zoom > 1 && !e.shiftKey) {
+								p.panX = pan13(
+									p.panX || 0,
+									e.key === 'ArrowLeft' ? 36 : e.key === 'ArrowRight' ? -36 : 0,
+									p.cv.clientWidth,
+									p.zoom
+								);
+								p.panY = pan13(
+									p.panY || 0,
+									e.key === 'ArrowUp' ? 36 : e.key === 'ArrowDown' ? -36 : 0,
+									p.cv.clientHeight,
+									p.zoom
+								);
+								render();
+								return;
+							}
 							if ([21, 23, 25, 26, 28].includes(p.mode)) {
 								time8(
 									p,
@@ -6875,17 +7341,13 @@
 					d.onpointermove = (e) => {
 						if (d.hasPointerCapture(e.pointerId)) {
 							let r = board7.getBoundingClientRect();
-							change(
-								100 * (axis === 'x' ? (e.clientX - r.left) / r.width : (e.clientY - r.top) / r.height)
-							);
+							change(100 * (axis === 'x' ? (e.clientX - r.left) / r.width : (e.clientY - r.top) / r.height));
 						}
 					};
 					d.onkeydown = (e) => {
 						if (e.key.startsWith('Arrow')) {
 							e.preventDefault();
-							change(
-								(axis === 'x' ? ratioX : ratioY) + (['ArrowLeft', 'ArrowUp'].includes(e.key) ? -3 : 3)
-							);
+							change((axis === 'x' ? ratioX : ratioY) + (['ArrowLeft', 'ArrowUp'].includes(e.key) ? -3 : 3));
 						}
 					};
 				}
@@ -6943,7 +7405,7 @@
 			if (mode >= 19)
 				scene11(p, ctx, W, H, sky, colors, {
 					chartData, orbs, houses,
-					pass12, local12, footprint12, pinned, hover7,
+					pass12, local12, footprint12, pinned, hover7,clip13,split13,distance13,
 					birth,
 					clamp,
 					dark,
@@ -8641,7 +9103,7 @@
 							});
 					}
 				}
-			active.sort((a, b) => a.orb - b.orb);
+			active=rank12(active,orbs);
 			currentContacts = active;
 			if (birthdayMode) {
 				const pairs = natalPairs(),
@@ -8808,6 +9270,53 @@
 					'entry',
 					linkData(e)
 				);
+			function rulership13(j) {
+				if (!houses) return '';
+				const k = houseAt(pointsNatal[j].lon),
+					r = analyze7(natal, houses.cusps).rulers[k - 1],
+					h = houseAt(natal[r]);
+				return (
+					'<p>' +
+					pointNames[j] +
+					' · House ' +
+					k +
+					' · ' +
+					topics9[k - 1] +
+					'. ' +
+					names[r] +
+					' rules this house from House ' +
+					h +
+					' · ' +
+					topics9[h - 1] +
+					'.</p>'
+				);
+			}
+			function duration13(e, button) {
+				const dev = (t) => Math.abs(Math.abs(difference(position(t, e.planet).lon, targets()[e.target])) - e.angle);
+				const orb = orbs[e.angle],
+					[a, b] = pass12(moment, dev, orb, e.planet === 1 ? 0.05 : e.planet < 5 ? 0.25 : 1);
+				if (!a || !b) return '';
+				const bars = Array.from({ length: 28 }, (_, i) => {
+					const t = a + ((b - a) * i) / 27;
+					return button(
+						'<i style="height:' + Math.max(3, 100 * (1 - dev(t) / orb)) + '%"></i>',
+						() => go(t),
+						'bar13',
+						'aria-label="' + stamp(t) + '" title="' + stamp(t) + ' · ' + degrees(dev(t)) + '"'
+					);
+				}).join('');
+				return (
+					'<h3>Time in orb · ' +
+					((b - a) * 24 < 48 ? ((b - a) * 24).toFixed(1) + ' hours' : (b - a).toFixed(1) + ' days') +
+					'</h3><p>Higher bars are closer to exact. Choose a time to visit it.</p><div class="duration13">' +
+					bars +
+					'</div><small>' +
+					stamp(a) +
+					' – ' +
+					stamp(b) +
+					'</small>'
+				);
+			}
 			const activeRow = (e) =>
 				btn(
 					`${symbols(e)}<span>${transit(e)}<small>${e.status}</small></span><span class="meter"><i style="width:${100 - (e.orb * 100) / orbs[e.angle]}%;background:${tint(e.angle)}"></i></span><small class="orb">${degrees(e.orb)}</small>`,
@@ -8835,7 +9344,9 @@
 						detail(
 							describe(e),
 							`<p>${stamp(moment)}</p><p>${e.status} · ${degrees(e.orb)} from ${e.angle}°. The bar fills as the planets approach the exact angle.</p>` +
-								btn('Transit window ↗', () => window7(e), 'link') +
+								'<h3>Why this ranks here</h3><p>'+[degrees(e.orb)+' from exact',...e.reasons].join(' · ')+'</p>'+
+ rulership13(target8(e)) + duration13(e,btn) +
+ btn('Transit window ↗', () => window7(e), 'link') +
 								btn('Show aspect on wheel ↗', () => pin(e), 'link') +
 								btn('Follow ' + names[e.planet] + ' ↗', () => showPlanet(e.planet), 'link') +
 								near.map((x) => btn('Exact · ' + stamp(x.jd), () => exact(x))).join('')
@@ -8846,7 +9357,7 @@
 				);
 			let html = card(
 				'Active transits',
-				'<small>Configured orbs · Natal points · ' +
+				'<small>Ranked by closeness and chart factors · ' +
 					active.length +
 					' contacts</small><div class="list">' +
 					(active.slice(0, 6).map(activeRow).join('') || 'No close contacts') +
@@ -8859,8 +9370,9 @@
 				'double tall'
 			);
 			const future = events.filter((e) => e.jd > moment + 0.00002 && e.jd <= Math.min(hi, moment + 365));
-			let groups = [];
-			for (const e of future) {
+			const periods=clusters13(future);
+ let groups = [];
+ for (const e of future) {
 				const x = ((e.jd - moment) / 365) * 100;
 				const last = groups.at(-1);
 				if (last && x - last.x < 18) last.items.push(e);
@@ -8891,6 +9403,7 @@
 				.join('');
 			html += card(
 				'Coming up',
+ (periods.length?btn('Busy periods · '+periods.length+' ↗',()=>detail('Multiple contacts within 14 days',periods.map(g=>'<h3>'+md(g[0].jd)+' – '+md(g.at(-1).jd)+'</h3>'+g.map(eventRow).join('')).join('')),'link'):'')+
 				`<small>Jupiter to Pluto · Next 365 days</small><div class="timeline">${timeline}</div><div class="months">${[0, 91, 182, 273, 365].map((t) => '<small>' + md(moment + t) + '</small>').join('')}</div>` +
 					(future.slice(0, 5).map(eventRow).join('') || 'No exact transits') +
 					btn(
@@ -9387,13 +9900,14 @@
 				if (!nexts.length)
 					$('events').innerHTML = '<p>No exact transits in this span. Try a longer span or Show all.</p>';
 			}
-			ruler();
+            rail13();
+            ruler();
 		}
 		const fullSigns =
 			'Aries Taurus Gemini Cancer Leo Virgo Libra Scorpio Sagittarius Capricorn Aquarius Pisces'.split(' ');
 		function divisions(a, b) {
-			if (span <= 1) {
-				const step = span < 1 ? 5 : 120,
+			if (span <= 1.25) {
+				const step = span < 1 ? 5 : span===1.25?180:120,
 					out = [];
 				for (let k = Math.ceil((a * 1440) / step); k <= (b * 1440) / step; k++) out.push((k * step) / 1440);
 				return out;
@@ -9426,7 +9940,7 @@
 			const w = $('seek').clientWidth,
 				unit = w / span;
 			let anchor = Math.floor(moment / (span / 3)) * (span / 3);
-			let key = [w, span, anchor, calStart, selected, preview?.jd, focusEvent?.jd, pinned?.planet].join('/');
+			let key = [zone13(),w, span, anchor, calStart, selected, preview?.jd, focusEvent?.jd, pinned?.planet].join('/');
 			if (tickKey !== key) {
 				tickKey = key;
 				let html = '',
@@ -9451,7 +9965,7 @@
 													? 2
 													: 4) ===
 									0
-								: span <= 1
+								: span <= 1.25
 									? x - lastX > 54
 									: Math.floor(j) % Math.ceil(74 / unit) === 0
 					) {
@@ -9459,8 +9973,8 @@
 							'<span style="left:' +
 							x +
 							'px">' +
-							(span <= 1
-								? date(j).toISOString().slice(11, 16)
+							(span <= 1.25
+								? label13(j)
 								: fmt(
 										j,
 										span > 730
@@ -9828,6 +10342,137 @@
 			c.setTransform(d, 0, 0, d, 0, 0);
 			render();
 		}
+		/*controls.mjs*/
+		const current13 = () => (studioOn ? panes[active8] || panes[0] : null);
+		function open13(name) {
+			if (!studioOn && types7.indexOf(name) < 4) camera(types7.indexOf(name));
+			else chooseView9(name);
+			window.scrollTo(0, 0);
+		}
+		function technique13(index) {
+			const tech = ['Natal', 'Synastry', 'Composite', 'Transits', 'Progressions', 'Solar arc', 'Solar return'][index];
+			if (!studioOn || !compatible10(current13().mode, tech)) chooseView9('Wheel');
+			const p = current13();
+			p.method.value = tech;
+			p.method.onchange();
+			window.scrollTo(0, 0);
+		}
+		const refresh13 = controls13({
+			get: $,
+			views: types7,
+			open: open13,
+			method: technique13,
+			recent: () => prefs9.recent,
+			clock: () => ({ view: current13()?.kind ?? types7[mode], tech: current13()?.method.value ?? 'Transits' }),
+			tools: {
+				home: () => {
+					layout7('Explorer');
+					window.scrollTo(0, 0);
+				},
+				charts: charts10,
+				dashboard: () => {
+					if (studioOn) layout7('Explorer');
+					$('dashboard').click();
+				},
+				rings: () => {
+					if (current13()?.mode !== 3) chooseView9('Wheel');
+					config8(current13());
+				},
+				options: () => (current13() ? config8(current13()) : settings()),
+				read: () => {
+					if (!studioOn) chooseView9('Wheel');
+					inspect8(current13());
+				},
+				time: () => (current13() ? clock12(current13()) : $('day').focus())
+			}
+		});
+		function range13(n) {
+			const el = $('span');
+			el.selectedIndex = clamp(n, 0, el.options.length - 1);
+			el.dispatchEvent(new Event('change'));
+		}
+		$('less13').onclick = () => range13($('span').selectedIndex + 1);
+		$('more13').onclick = () => range13($('span').selectedIndex - 1);
+		$('hour13').onclick = () => range13(2);
+		$('fold13').onclick = () => {
+			const folded = $('dock').classList.toggle('fold13');
+			$('fold13').textContent = folded ? 'Expand' : 'Collapse';
+			resize();
+		};
+		let angleKey13 = '',
+			local13 = false;
+		$('local13').onclick = () => {
+			local13 = !local13;
+			$('local13').setAttribute('aria-pressed', String(local13));
+			render();
+		};
+		function zone13() {
+			const p = current13();
+			return local13 ? people10[p?.person]?.data?.zone || chartData.zone || 'UTC' : 'UTC';
+		}
+		function label13(j, full = false) {
+			if (!local13) return full ? stamp(j) : date(j).toISOString().slice(11, 16);
+			return date(j).toLocaleString('en-GB', {
+				timeZone: zone13(),
+				hour: '2-digit',
+				minute: '2-digit',
+				...(full ? { day: 'numeric', month: 'short', year: 'numeric', timeZoneName: 'short' } : {})
+			});
+		}
+
+		function rail13() {
+			refresh13();
+			const p = current13(),
+				data = (p?.person && people10[p.person]?.data) || chartData;
+			$('now13').textContent = (p?.kind ?? types7[mode]) + ' · ' + label13(moment, true);
+			$('hour13').setAttribute('aria-pressed', span === 1.25);
+			const root = $('angles13');
+			root.hidden = span > 1.25 || data.lat === '' || data.lng === '';
+			if (root.hidden) return;
+			const key = [zone13(), Math.floor(moment * 1440), data.lat, data.lng, span, root.clientWidth].join('/');
+			if (key === angleKey13) return;
+			angleKey13 = key;
+			const rows = [[], []],
+				N = 240;
+			for (let i = 0; i < N; i++) {
+				const t = moment + span * ((i + 0.5) / N - 0.5);
+				const pos = sw.houses_ex(t, 2, +data.lat, +data.lng, 'E').ascmc;
+				for (let k = 0; k < 2; k++) {
+					const j = Math.floor(pos[k] / 30) % 12;
+					if (rows[k].at(-1)?.j !== j) rows[k].push({ j, i });
+				}
+			}
+			root.replaceChildren();
+			rows.forEach((row, k) => {
+				row.forEach(({ i, j }, n) => {
+					const el = document.createElement('span'),
+						size = ((row[n + 1]?.i ?? N) - i) / N;
+					el.style.cssText = 'top:' + k * 26 + 'px;left:' + (i / N) * 100 + '%;width:' + size * 100 + '%';
+					el.textContent = size * root.clientWidth > 14 ? sign[j] : '';
+					el.title = fullSigns[j] + ' · ' + label13(moment + span * (i / N - 0.5), true);
+					root.append(el);
+				});
+				const tag = document.createElement('strong');
+				tag.style.top = k * 26 + 'px';
+				tag.textContent = k ? 'MC' : 'AC';
+				root.append(tag);
+			});
+		}
+		const track13 = $('angles13');
+		track13.onpointerdown = (e) => {
+			if (e.button !== 0 || !e.isPrimary) return;
+			stop();
+			remember8();
+			const start = moment,
+				a = track13.getBoundingClientRect();
+			track13.setPointerCapture(e.pointerId);
+			const move = (ev) => go(start + span * (clamp((ev.clientX - a.left) / a.width, 0, 1) - 0.5));
+			track13.onpointermove = move;
+			track13.onlostpointercapture = () => {
+				track13.onpointermove = null;
+			};
+			move(e);
+		};
 		new ResizeObserver(resize).observe(canvas);
 		try {
 			await sw.initSwissEph();

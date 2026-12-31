@@ -36,3 +36,12 @@ test('penumbra crosses date line and closes', () => {
 	assert.ok(Math.abs(pts[12][0] + 151) < 0.2);
 	assert.deepEqual(pts[0], pts.at(-1));
 });
+
+test('angle ranking respects compact and extended target indices', () => {
+	const contact = { target: 7, planet: 4, orb: 2, angle: 90 };
+	const rows = rank12([{ ...contact, extended: true }, contact], { 90: 3 });
+	assert.deepEqual(
+		rows.map((e) => e.reasons.length),
+		[1, 0]
+	);
+});
