@@ -1,4 +1,4 @@
-# NatalView Time Explorer V45
+# NatalView Time Explorer V46
 
 Standalone English prototype. It is outside the SvelteKit application and its deployment routes. From the repository root with the locked npm dependencies installed, run
 
@@ -8,6 +8,12 @@ node --test mockups/time-explorer/*.test.mjs
 ```
 
 Open `.cache/Time-Explorer.html` locally. An optional first argument to the build script changes the output path. Edit `explorer.html` and the calculation modules here. The builder substitutes the marked comments with the modules, NatalView tokens, fonts, Three.js and the bundled Swiss Ephemeris engine and data. The generated file works offline.
+
+## V46 Shared journey
+
+**Two lives** compares chart A with another session chart. The sample offers a synthetic chart B. Each strand starts at birth, with one dot per tropical solar return through the next return after today or the selected date. The connecting lines pair equal return numbers. Select a dot and choose **Same return** to visit its counterpart when available.
+
+**The road between you** interpolates between the birthplaces along a great circle on a sphere of radius 6,371 km. Each percentage step moves the linked clock by the same fraction of the time between births. The midpoint uses the existing Davison convention. Outside the interval, the globe highlights the closer endpoint. The route is illustrative and says nothing about travel history. Missing or ambiguous locations leave the timeline available. CSV lists distances and interpolated times without location coordinates.
 
 ## V45 Life journey
 
