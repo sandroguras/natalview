@@ -12,17 +12,27 @@
 		body: BodyId | null;
 		onPick?: (id: BodyId) => void;
 		returnedLabel?: string;
-		/** Wheels first, and one at a time where two do not fit side by side. For the timing panel's narrow column. */
+		/** Timing panel layout with a view switcher in narrow columns. */
 		compact?: boolean;
+		paired?: boolean;
 		method?: 'sky' | DirectionMode;
 	}
-	let { natal, returned, body: focusBody, onPick, returnedLabel, method, compact = false }: Props = $props();
+	let {
+		natal,
+		returned,
+		body: focusBody,
+		onPick,
+		returnedLabel,
+		method,
+		paired = $bindable(false),
+		compact = false
+	}: Props = $props();
 
 	type View = 'natal' | 'returned';
 	/** The wheel a narrow compact layout shows. The other one stays in the page, hidden by the stylesheet. */
 	// Switching technique reveals the new wheel while preserving the selected planet.
 	let choice = $derived({ method, view: 'returned' as View });
-	const view = $derived(choice.view);
+	const view = $derived(paired ? 'both' : choice.view);
 
 	/** The square viewBox: the 1000-unit wheel of polar(), with room around it for the names of the angles. */
 	const VIEW = { min: -60, size: 1120 };
@@ -137,7 +147,7 @@
 
 {#snippet readout(key: View, label: string, points: Point[])}
 	{@const point = points.find((p) => p.id === selected)}
-	<div class="readout" class:inactive={compact && key !== view}>
+	<div class="readout" class:inactive={compact && !paired && key !== view}>
 		<span class="label">{label}</span>
 		{#if point}
 			<strong>
@@ -159,7 +169,7 @@
 
 {#snippet wheelFigure(key: View, label: string, wheel: Layout)}
 	{@const point = wheel.points.find((p) => p.id === selected)}
-	<figure class:inactive={compact && key !== view}>
+	<figure class:inactive={compact && !paired && key !== view}>
 		<figcaption id="{id}-{key}">{label}</figcaption>
 		<!-- The body buttons do the same for the keyboard and screen readers. -->
 		<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions -->
@@ -217,7 +227,11 @@
 
 			{#each wheel.bodies as body (body.id)}
 				{@const glyph = BODY_GLYPHS[body.id]}
-				<g class="body" class:selected={body.id === selected}>
+				<g
+					class="body"
+					style:--planet-color={compact ? `var(--p-${body.id}, var(--ink))` : undefined}
+					class:selected={body.id === selected}
+				>
 					<line x1={f(body.dot[0])} y1={f(body.dot[1])} x2={f(body.lead[0])} y2={f(body.lead[1])} />
 					<circle class="dot" cx={f(body.dot[0])} cy={f(body.dot[1])} r="7" />
 					<circle class="halo" cx={f(body.spot[0])} cy={f(body.spot[1])} r="41" />
@@ -238,7 +252,16 @@
 {/snippet}
 
 {#snippet viewButton(key: View, label: string)}
-	<button type="button" aria-pressed={view === key} onclick={() => (choice = { method, view: key })}>{label}</button>
+	<button
+		type="button"
+		aria-pressed={view === key}
+		onclick={() => {
+			paired = false;
+			choice = { method, view: key };
+		}}
+	>
+		{label}
+	</button>
 {/snippet}
 
 {#snippet bodyPicker()}
@@ -276,11 +299,12 @@
 	</div>
 {/snippet}
 
-<div class="returns" class:compact>
+<div class="returns" class:compact class:paired>
 	{#if compact}
 		<div class="views" role="group" aria-label="{comparisonLabel} · {m.returns.natal}">
 			{@render viewButton('returned', comparisonLabel)}
 			{@render viewButton('natal', m.returns.natal)}
+			<button type="button" aria-pressed={paired} onclick={() => (paired = true)}>{m.returns.both}</button>
 		</div>
 		{@render wheels()}
 		{@render bodyPicker()}
@@ -429,7 +453,7 @@
 	}
 	.planet,
 	.letters {
-		fill: var(--ink);
+		fill: var(--planet-color, var(--ink));
 	}
 	.planet,
 	.letters,
@@ -474,10 +498,10 @@
 		font-size: 60px;
 		font-weight: 500;
 	}
-	/* Only where a single wheel is shown, below. */
+	/* Wide columns already display both charts side by side. */
 	.views {
 		display: none;
-		grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+		grid-template-columns: repeat(3, minmax(0, 1fr));
 		gap: 0.375rem;
 	}
 	.compact .wheels,
@@ -499,6 +523,17 @@
 		.compact .columns {
 			grid-template-columns: minmax(0, 1fr);
 		}
+		.compact.paired .wheels {
+			gap: 0.5rem;
+		}
+		.compact.paired figcaption {
+			color: var(--metal);
+			font-size: 0.875rem;
+			margin-bottom: 0;
+		}
+		.compact.paired svg {
+			max-width: clamp(15rem, calc((var(--wheel-room, 100svh - 20rem) - 5rem) / 2), 30rem);
+		}
 		.compact .inactive {
 			display: none;
 		}
@@ -510,7 +545,7 @@
 			position: relative;
 		}
 		/* The pressed button already names the wheel. Screen readers still get these. */
-		.compact :is(figcaption, .label) {
+		.compact:not(.paired) :is(figcaption, .label) {
 			position: absolute;
 			width: 1px;
 			height: 1px;
@@ -525,16 +560,33 @@
 			grid-template-columns: minmax(0, 1fr);
 		}
 	}
+	/* Short desktop windows have room across the pane for two previews. */
+	@media (max-height: 68em) {
+		@container (min-width: 26rem) and (max-width: 40rem) {
+			.compact.paired .wheels {
+				grid-template-columns: repeat(2, minmax(0, 1fr));
+			}
+		}
+	}
 	/* Keep the selected chart and its name together in the smaller workspace pane. */
 	@container mini-wheel (min-width: 16rem) {
-		.returns.compact {
+		.returns.compact:not(.paired) {
 			display: grid;
 			grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
 			gap: 0.5rem;
 		}
-		.compact .views {
+		.compact:not(.paired) .views {
 			grid-template-columns: minmax(0, 1fr);
 			align-self: center;
+		}
+		.compact.paired .wheels {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+		.compact.paired svg {
+			max-width: max(9rem, calc(var(--wheel-preview) - 5rem));
+		}
+		.compact.paired .views {
+			margin-bottom: 0.5rem;
 		}
 		.compact .wheels {
 			margin: 0;

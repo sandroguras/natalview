@@ -41,6 +41,7 @@
 	const m = $derived(i18n.m);
 
 	let open = $state(false);
+	let paired = $state(false);
 	let panel: HTMLDetailsElement;
 	export function expand() {
 		open = true;
@@ -63,7 +64,10 @@
 	$effect(() => {
 		if (!active || decided) return;
 		decided = true;
-		if (matchMedia(ROOMY).matches) open = true;
+		if (matchMedia(ROOMY).matches) {
+			open = true;
+			paired = true;
+		}
 	});
 	let ReturnCharts = $state.raw<typeof ReturnChartsComponent | null>(null);
 	let loadFailed = $state(false);
@@ -166,6 +170,7 @@
 						onPick={(id) => (planet = id)}
 						returnedLabel={m.directions[mode]}
 						method={mode}
+						bind:paired
 						compact
 					/>
 				{/if}

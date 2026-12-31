@@ -386,6 +386,7 @@ const fr: Messages = {
 		direct: 'Mouvement direct',
 		retrograde: 'Mouvement rétrograde',
 		natal: 'Thème natal',
+		both: 'Les deux',
 		returned: 'Thème de retour'
 	},
 	releasing: {

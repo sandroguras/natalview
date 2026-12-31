@@ -361,6 +361,7 @@ const es: Messages = {
 		direct: 'Movimiento directo',
 		retrograde: 'Movimiento retrógrado',
 		natal: 'Carta natal',
+		both: 'Ambas',
 		returned: 'Carta de retorno'
 	},
 	releasing: {

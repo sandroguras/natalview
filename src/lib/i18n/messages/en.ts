@@ -335,6 +335,7 @@ const en = {
 		direct: 'Direct motion',
 		retrograde: 'Retrograde motion',
 		natal: 'Birth chart',
+		both: 'Both',
 		returned: 'Return chart'
 	},
 	releasing: {

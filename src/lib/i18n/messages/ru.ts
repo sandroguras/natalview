@@ -350,6 +350,7 @@ const ru: Messages = {
 		direct: 'Директное движение',
 		retrograde: 'Ретроградное движение',
 		natal: 'Натальная карта',
+		both: 'Обе карты',
 		returned: 'Карта возвращения'
 	},
 	releasing: {

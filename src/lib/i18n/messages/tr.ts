@@ -341,6 +341,7 @@ const tr: Messages = {
 		direct: 'İleri hareket',
 		retrograde: 'Geri hareket',
 		natal: 'Doğum haritası',
+		both: 'Her ikisi',
 		returned: 'Dönüş haritası'
 	},
 	releasing: {

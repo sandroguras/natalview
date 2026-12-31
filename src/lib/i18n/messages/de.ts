@@ -378,6 +378,7 @@ const de: Messages = {
 		direct: 'Direktläufig',
 		retrograde: 'Rückläufig',
 		natal: 'Geburtshoroskop',
+		both: 'Beide',
 		returned: 'Rückkehrhoroskop'
 	},
 	releasing: {

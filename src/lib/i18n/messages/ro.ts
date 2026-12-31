@@ -373,6 +373,7 @@ const ro: Messages = {
 		direct: 'Mișcare directă',
 		retrograde: 'Mișcare retrogradă',
 		natal: 'Harta natală',
+		both: 'Ambele',
 		returned: 'Harta revenirii'
 	},
 	releasing: {

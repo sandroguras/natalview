@@ -324,3 +324,11 @@ Next priorities
 3. Make labelled tools easier to discover. Group chart, reading and time actions and show their keyboard shortcuts when rails are expanded. Verify access with both rails pinned.
 
 Local handoff from Codex. Claude Code contributed to V112. Both V113 requests reached the five-hour usage limit before returning work.
+
+## V114 · Linked wheel pair
+
+The desktop timing panel opens with both wheels visible. A narrow column offers the moving chart, birth chart or both, with a stacked pair in a tall overview and side-by-side previews in the compact split pane. The standalone Planetary returns layout is unchanged. Shared planet colours follow the timing palette.
+
+Chrome at 1605 × 1260 initially showed the second wheel below the mini pane. After correction the pair ends at y=980 inside the pane ending at y=1067. Dual-wheel and split tests each passed 14 flows including 13 locales and an unknown-time chart. Checks covered pointer and keyboard controls, 320px layouts, both themes, switching techniques, highlighting the same planet and advancing only the moving wheel. Verification and build passed. Very small panes may require scrolling. Native Safari remains unverified.
+
+Local handoff from Codex. Claude Code was still quota-limited.

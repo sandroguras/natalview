@@ -380,6 +380,7 @@ const pl: Messages = {
 		direct: 'Ruch prosty',
 		retrograde: 'Ruch wsteczny',
 		natal: 'Horoskop urodzeniowy',
+		both: 'Oba',
 		returned: 'Horoskop powrotu'
 	},
 	releasing: {

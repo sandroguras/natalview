@@ -322,6 +322,7 @@ const ja: Messages = {
 		direct: '順行',
 		retrograde: '逆行',
 		natal: '出生図',
+		both: '両方',
 		returned: '回帰図'
 	},
 	releasing: {

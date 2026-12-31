@@ -360,6 +360,7 @@ const pt: Messages = {
 		direct: 'Movimento direto',
 		retrograde: 'Movimento retrógrado',
 		natal: 'Mapa natal',
+		both: 'Ambos',
 		returned: 'Mapa de retorno'
 	},
 	releasing: {

@@ -359,6 +359,7 @@ const it: Messages = {
 		direct: 'Moto diretto',
 		retrograde: 'Moto retrogrado',
 		natal: 'Tema natale',
+		both: 'Entrambe',
 		returned: 'Carta del ritorno'
 	},
 	releasing: {

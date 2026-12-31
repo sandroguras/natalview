@@ -362,6 +362,7 @@ const uk: Messages = {
 		direct: 'Директний рух',
 		retrograde: 'Ретроградний рух',
 		natal: 'Натальна карта',
+		both: 'Обидві карти',
 		returned: 'Карта повернення'
 	},
 	releasing: {

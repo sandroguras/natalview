@@ -316,6 +316,7 @@ const zh: Messages = {
 		direct: '顺行',
 		retrograde: '逆行',
 		natal: '本命盘',
+		both: '双盘',
 		returned: '回归盘'
 	},
 	releasing: {
