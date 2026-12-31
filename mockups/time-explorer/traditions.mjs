@@ -202,6 +202,10 @@ export function supports16(p) {
 		!!p &&
 		(traditions16.includes(p.kind) ||
 			[
+				'Cylinder',
+				'Daily ephemeris',
+				'Eye',
+				'Chart waves',
 				'Hour check',
 				'Your clockwork',
 				'Sign drum',

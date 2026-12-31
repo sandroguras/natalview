@@ -9,6 +9,8 @@ test('sidereal views require a valid ayanamsa and physical projections stay inde
 		assert.equal(zodiac16({ kind, zodiac16: 'Tropical' }), 'Lahiri');
 		assert.equal(zodiac16({ kind, zodiac16: 'Raman' }), 'Raman');
 	}
+	for (const kind of ['Cylinder', 'Daily ephemeris', 'Eye', 'Chart waves'])
+		assert.equal(zodiac16({ kind, zodiac16: 'Lahiri' }), 'Lahiri');
 	assert.equal(zodiac16({ kind: 'Wheel', zodiac16: 'constructor' }), 'Tropical');
 	assert.equal(zodiac16({ kind: 'Horizon', zodiac16: 'Raman' }), 'Tropical');
 	assert.equal(zodiac16({ kind: 'Wheel', zodiac16: 'Fagan-Bradley' }), 'Fagan-Bradley');

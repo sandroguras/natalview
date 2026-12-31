@@ -1,4 +1,4 @@
-# NatalView Time Explorer V48
+# NatalView Time Explorer V49
 
 Standalone English prototype. It is outside the SvelteKit application and its deployment routes. From the repository root with the locked npm dependencies installed, run
 
@@ -8,6 +8,12 @@ node --test mockups/time-explorer/*.test.mjs
 ```
 
 Open `.cache/Time-Explorer.html` locally. An optional first argument to the build script changes the output path. Edit `explorer.html` and the calculation modules here. The builder substitutes the marked comments with the modules, NatalView tokens, fonts, Three.js and the bundled Swiss Ephemeris engine and data. The generated file works offline.
+
+## V49 Planet calendar
+
+**Cylinder** traces ten planetary longitudes from the first midnight UTC of the selected calendar month to the next. The base is the natal chart. Rotate with the arrow keys or drag, select a planet to highlight it, or select a day to move the clock while keeping the UTC time. The month arrows clamp the date to the last available day.
+
+**Daily ephemeris** follows the highlighted body, defaulting to the Sun. Each row navigates to midnight UTC. Both panes offer exact-time navigation for new moons, full moons, planetary stations and sign changes. The calculations sample every six hours and refine detected crossings. Intervals containing a station are split at the reversal to catch brief sign visits. The CSV includes the event list and positions at six-hour intervals for the cylinder or daily intervals for the ephemeris.
 
 ## V48 Chart portraits
 
