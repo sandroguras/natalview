@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" data-theme="dark">
 	<meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>
-		Time Explorer V80 · NatalView
+		Time Explorer V81 · NatalView
 	</title>
 	<style>
 		/*TOKENS*/
@@ -2125,6 +2125,7 @@
 		.elect80 input[type=date] {flex-basis:142px}
 		.elect80 input[type=number] {flex:0 1 70px}
 		.elect80 [data-rules] .row {padding:10px;border:1px solid var(--line);border-radius:var(--menu-radius);background:var(--bg2)}
+		.elect80 [data-location] {font-size:14px;color:var(--dim);line-height:1.45;margin:12px 0}
 		.elect80 output {display:block;color:var(--dim);margin:15px 0;font-size:14px}
 		.elect80 progress {width:100%;accent-color:var(--metal)}
 		.elect80 .range80 {position:relative;background:var(--line);height:14px;overflow:hidden;border-radius:var(--chip-radius);margin-bottom:10px}
@@ -4063,7 +4064,7 @@
 	<div id="quick10" hidden></div>
 	<main>
 		<div class="heading">
-			<h1>Time Explorer <small class="micro">V80</small></h1>
+			<h1>Time Explorer <small class="micro">V81</small></h1>
 			<div id="layouts">
 				<button id="browse9" aria-expanded="false">☰ Library</button><button id="charts10">Charts</button
 				><button id="export9">Export</button>
@@ -7821,7 +7822,7 @@
 			}
 			function download(url, ext) {
 				const a = document.createElement('a');
-				a.download = 'NatalView-V80.' + ext;
+				a.download = 'NatalView-V81.' + ext;
 				a.href = url;
 				a.click();
 			}
@@ -14820,14 +14821,25 @@
 			/*search80.mjs*/
 			return {election80,tropical80,describe80,interval80};
 		})();
+		const local81=(()=>{ /*local81.mjs*/ return local81;})();
+		const {observer81,constraint81,search81}=(()=>{ /*observer81.mjs*/ return {observer81,constraint81,search81};})();
 		function electionPane80(p){
 			const data=p.data,get=q=>data.querySelector(q);
-			if(p.elect80&&get('.elect80')){p.elect80.now=moment;return}
-			const s=p.elect80={now:moment,cells:[],job:0};
+			const geo=observer81(chartData.lat,chartData.lng);
+			if(p.elect80&&get('.elect80')){
+				const s=p.elect80;
+				s.now=moment;
+				if(String(geo)!==String(s.geo)){
+					s.geo=geo;
+					s.refreshLocation();
+				}
+				return;
+			}
+			const s=p.elect80={geo,now:moment,cells:[],job:0};
 			data.innerHTML='<section class="elect80"><div class="micro">All conditions · Tropical · Geocentric · UTC</div>'+
 				'<div class="row"><input aria-label="Search start UTC" type="date" min="1801-01-01" max="2397-12-30"><button data-sync>Pane date</button><select aria-label="Search span">'+
 				[7,30,90,365].map(n=>'<option value="'+n+'">'+n+' days</option>').join('')+'</select></div>'+
-				'<div data-rules></div><div class="row"><button data-add>+ Condition</button><button class="primary" data-run>Search</button><button data-stop hidden>Cancel</button></div>'+
+				'<div data-rules></div><p data-location hidden></p><div class="row"><button data-add>+ Condition</button><button class="primary" data-run>Search</button><button data-stop hidden>Cancel</button></div>'+
 				'<progress max="1" hidden aria-label="Search progress"></progress><output></output><div data-results></div></section>';
 			const root=get('.elect80'),rules=get('[data-rules]'),startField=get('input'),span=get('select'),add=get('[data-add]'),run=get('[data-run]'),stop=get('[data-stop]'),bar=get('progress'),out=get('output'),results=get('[data-results]');
 			span.value='90';
@@ -14838,7 +14850,20 @@
 				bar.hidden=stop.hidden=true;run.disabled=false;
 			}
 			get('[data-sync]').onclick=()=>{sync();reset()};
-			root.oninput=()=>reset();
+			root.oninput=e=>{if(!results.contains(e.target))reset()};
+			const kinds=['phase','motion','sign','aspect','horizon','house'];
+			function locationNote(){
+				const note=get('[data-location]'),types=Array.from(rules.querySelectorAll('[name=kind]'),el=>kinds[el.selectedIndex]);
+				const local=types.includes('horizon')||types.includes('house');
+				note.hidden=!local;
+				if(!local)return;
+				note.textContent=constraint81(types.map(kind=>({kind})),s.geo)||[
+					'Pane location · '+s.geo[1].toFixed(2)+'° latitude, '+s.geo[0].toFixed(2)+'° longitude.',
+					types.includes('horizon')?'Geometric altitude of the centre, without refraction.':'',
+					types.includes('house')?'Whole-sign houses at each instant, independent of wheel settings.':''
+				].join(' ');
+			}
+			s.refreshLocation=()=>{locationNote();if(!get('[data-location]').hidden)reset('Location changed. Search again.')};
 			function insert(kind){
 				const row=document.createElement('div');
 				row.className='row';
@@ -14849,13 +14874,14 @@
 					items.forEach((value,i)=>select.add(new Option(value,i)));
 					select.selectedIndex=initial;row.append(select);return select;
 				}
-				const kinds=['phase','motion','sign','aspect'];
-				const which=pick('kind','Condition',['Moon phase','Motion','Sign','Aspect'],kinds.indexOf(kind));
+				const which=pick('kind','Condition',['Moon phase','Motion','Sign','Aspect','Horizon','House'],kinds.indexOf(kind));
 				function fields(){
 					row.replaceChildren(which);
 					const type=kinds[which.selectedIndex];
 					if(type==='phase')pick('waxing','Moon phase',['Waxing','Waning']);
 					else pick('body','Planet',names,type==='motion'?3:1);
+					if(type==='horizon')pick('above','Horizon side',['Above','Below']);
+					if(type==='house')pick('house','Whole-sign house',Array.from({length:12},(_,i)=>'House '+(i+1)));
 					if(type==='sign')pick('sign','Zodiac sign',fullSigns);
 					if(type==='motion')pick('retro','Motion',['Direct','Retrograde']);
 					if(type==='aspect'){
@@ -14873,6 +14899,7 @@
 				which.onchange=()=>{fields();reset()};fields();return which;
 			}
 			function limits(){
+				locationNote();
 				add.disabled=rules.children.length>=8;
 				for(const b of rules.querySelectorAll('button'))b.disabled=rules.children.length<=1;
 			}
@@ -14889,23 +14916,43 @@
 					for(const el of row.querySelectorAll('select,input')){
 						if(!el.reportValidity())return reset('Choose an orb from 0.1° to 10°.');
 						const n=Number(el.value);
-						c[el.name]=el.name==='kind'?['phase','motion','sign','aspect'][n]:el.name==='angle'?[0,60,90,120,180][n]:el.name==='waxing'?!n:el.name==='retro'?!!n:n;
+						c[el.name]=el.name==='kind'?kinds[n]:el.name==='house'?n+1:el.name==='above'?!n:el.name==='angle'?[0,60,90,120,180][n]:el.name==='waxing'?!n:el.name==='retro'?!!n:n;
 					}
 					if(c.body!=null&&c.body===c.other)return reset('Choose two different planets.');
 					conditions.push(c);
 				}
+				const issue=constraint81(conditions,s.geo);
+				if(issue)return reset(issue);
 				run.disabled=true;bar.value=0;bar.hidden=stop.hidden=false;
 				const job=s.job,active=()=>root.isConnected&&p.mode===115&&p.elect80===s&&s.job===job;
 				try{
 					await new Promise(resolve=>setTimeout(resolve,25));
 					if(!active())return;
-					const hits=await election80({start,end,conditions,position:(t,id)=>tropical80(sw,t,id),cancelled:()=>!active(),progress:f=>{if(active())bar.value=f}});
+					const hits=await search81({sw,geo:s.geo,election:election80,localSearch:local81,start,end,conditions,position:(t,id)=>tropical80(sw,t,id),cancelled:()=>!active(),progress:f=>{if(active())bar.value=f}});
 					if(!active())return;
 					const label=conditions.map(c=>describe80(c,names,fullSigns)).join(' · ');
 					out.textContent=hits.length?hits.length+' matching window'+(hits.length===1?'':'s')+' · Preview midpoint':'No matching windows in this range.';
 					if(!hits.length)return;
 					s.cells=[['From UTC','Until UTC','Duration','Tropical conditions'],...hits.map(w=>[...interval80(w),label])];
 					const track=document.createElement('div');track.className='range80';results.append(track);
+					const months=new Map();
+					for(let i=1;i<s.cells.length;i++){
+						const key=s.cells[i][0].slice(0,7);
+						if(!months.has(key))months.set(key,i-1);
+					}
+					if(months.size>1){
+						const jump=document.createElement('select');
+						jump.setAttribute('aria-label','Jump to first window in month');
+						jump.add(new Option('Jump to month…',''));
+						for(const [key,index] of months)jump.add(new Option(key,index));
+						jump.onchange=()=>{
+							if(jump.value==='')return;
+							const target=results.querySelectorAll('button')[Number(jump.value)];
+							target.focus();target.scrollIntoView({block:'nearest'});
+							jump.value='';
+						};
+						results.append(jump);
+					}
 					for(const w of hits){
 						const mark=document.createElement('i');
 						mark.style.left=100*(w.start-start)/(end-start)+'%';

@@ -5,6 +5,8 @@ export function tropical80(sw, t, id) {
 export function describe80(c, names, signs) {
 	if (c.kind === 'phase') return c.waxing ? 'Waxing Moon' : 'Waning Moon';
 	const body = names[c.body];
+	if (c.kind === 'horizon') return body + (c.above ? ' above horizon' : ' below horizon');
+	if (c.kind === 'house') return body + ' in whole-sign house ' + c.house;
 	if (c.kind === 'motion') return body + (c.retro ? ' retrograde' : ' direct');
 	if (c.kind === 'aspect') return body + ' ' + c.angle + '° ' + names[c.other] + ' ±' + c.orb + '°';
 	return body + ' in ' + signs[c.sign];

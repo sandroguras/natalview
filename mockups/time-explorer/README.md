@@ -1,4 +1,4 @@
-# NatalView Time Explorer V80
+# NatalView Time Explorer V81
 
 Standalone English prototype. It is outside the SvelteKit application and its deployment routes. From the repository root with the locked npm dependencies installed, run
 
@@ -10,6 +10,12 @@ node --test mockups/time-explorer/*.test.mjs
 Open `.cache/Time-Explorer.html` locally. An optional first argument to the build script changes the output path. Edit `explorer.html` and the calculation modules here. The builder substitutes the marked comments with the modules, NatalView tokens, fonts, Three.js and the bundled Swiss Ephemeris engine and data. The generated file works offline.
 
 [Competitive review and design backlog](competition.md)
+
+## V81 Local electional conditions
+
+In **Electional search → Match windows**, choose **Horizon** or **House** on any condition. For example, set the Sun above the horizon and the Moon in House 10. Results use the location of the pane chart and the search dates in UTC. Changing location invalidates local results. Coordinates stay on the device and are omitted from the window CSV.
+
+Horizon uses the geometric altitude of the planet’s centre without refraction, terrain or parallax corrections. Whole-sign houses are calculated at the search instant from the tropical Ascendant. Changing the wheel’s house system has no effect on this search. House filters are limited to latitudes from 60° south to 60° north. Horizon filters remain available outside that range.
 
 ## V80 Electional search
 
