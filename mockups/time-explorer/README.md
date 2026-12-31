@@ -1,4 +1,4 @@
-# NatalView Time Explorer V36
+# NatalView Time Explorer V37
 
 Standalone English prototype. It is outside the SvelteKit application and its deployment routes. From the repository root with the locked npm dependencies installed, run
 
@@ -8,6 +8,12 @@ node --test mockups/time-explorer/*.test.mjs
 ```
 
 Open `.cache/Time-Explorer.html` locally. An optional first argument to the build script changes the output path. Edit `explorer.html` and the calculation modules here. The builder substitutes the marked comments with the modules, NatalView tokens, fonts, Three.js and the bundled Swiss Ephemeris engine and data. The generated file works offline.
+
+## V37 Chart studio
+
+**Chart studio** gives the Wheel two thirds of the workspace and stacks Connections above Tunnel. Drag a divider to change the proportions. **AC/MC** pins a 30-hour scale above the main date ruler for ranges longer than 30 hours. This is the default in Chart studio until you choose a preference, which is remembered locally across workspaces. Shorter timelines always show matching angle tracks.
+
+Click or drag the signs to adjust the active clock without changing the long range. With the tracks focused, left and right step one minute, or one hour with Shift. Choose AC or MC and use the double arrows to reach a sign boundary. **Local** uses the active chart’s time zone. The tracks require coordinates and respect read-only natal clocks.
 
 ## V36 Sky instruments
 

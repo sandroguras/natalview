@@ -93,7 +93,12 @@ export function angleDisplay20($, signs, symbols, label, seek) {
 					'%;width:' +
 					100 * size +
 					'%';
-				el.textContent = size * root.clientWidth > 14 ? symbols[b.sign] : '';
+				// Reserve space under the fixed row heading without shifting the time boundaries.
+				const obscured = Math.max(0, 29 - (root.clientWidth * (b.start - start)) / (end - start));
+				if (size * root.clientWidth - obscured > 14) {
+					el.style.paddingLeft = obscured + 'px';
+					el.textContent = symbols[b.sign];
+				}
 				el.title = signs[b.sign] + ' · ' + label(b.start) + ' – ' + label(b.end);
 				root.append(el);
 			}

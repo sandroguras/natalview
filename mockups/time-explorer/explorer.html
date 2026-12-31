@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" data-theme="dark">
 	<meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>
-		Time Explorer V36 · NatalView
+		Time Explorer V37 · NatalView
 	</title>
 	<style>
 		/*TOKENS*/
@@ -2965,6 +2965,15 @@
 			font-size: 13px;
 			padding: 4px 10px;
 		}
+		#close37 {position:relative;isolation:isolate}
+		#hours37 {pointer-events:none;overflow:hidden;position:absolute;inset:0;height:100%;z-index:-1}
+		#hours37 i {position:absolute;top:17px;bottom:0;border-left:1px solid var(--line);opacity:.45}
+		#hours37 .major37 {opacity:1}
+		#hours37 span {position:absolute;top:-17px;color:var(--dim);font:11px var(--mono);white-space:nowrap}
+		#close37.detail37 {padding-top:21px}
+		#close37.detail37::after {content:'';position:absolute;left:50%;top:16px;bottom:2px;width:2px;background:var(--metal);pointer-events:none}
+		#close37.detail37 #angles13:after {display:none}
+		#angles13:focus-visible {outline:2px solid var(--metal);outline-offset:1px}
 		#angles13 {
 			position: relative;
 			height: 52px;
@@ -2983,10 +2992,11 @@
 			background: var(--metal);
 		}
 		#angles13 span {
+			box-sizing:border-box;
 			position: absolute;
 			height: 24px;
 			text-align: center;
-			background: color-mix(in srgb, var(--metal) 9%, var(--bg));
+			background: color-mix(in srgb, var(--metal) 10%, transparent);
 			border-right: 1px solid var(--line);
 			color: var(--ink);
 			font: 15px/24px Arial;
@@ -3886,13 +3896,13 @@
 	<div id="quick10" hidden></div>
 	<main>
 		<div class="heading">
-			<h1>Time Explorer <small class="micro">V36</small></h1>
+			<h1>Time Explorer <small class="micro">V37</small></h1>
 			<div id="layouts">
 				<button id="browse9" aria-expanded="false">☰ Library</button><button id="charts10">Charts</button
 				><button id="export9">Export</button>
 				<select id="layout7" aria-label="Workspace">
 					<option>Explorer</option>
-					<option>Analyst</option>
+					<option>Chart studio</option><option>Analyst</option>
 					<option>Transits</option>
 					<option>Observatory</option>
 					<option>Research</option>
@@ -3959,7 +3969,7 @@
 								><button id="later14" aria-label="One hour later">›</button>
 							</div>
 							<select id="jump15" aria-label="Jump to next event"><option value="">Jump to…</option><option>Moon sign</option><option>Sun sign</option><option>New moon</option><option>Full moon</option><option>Solar return</option><option>Planet station</option></select>
-<button id="notes19" title="Journal" aria-label="Journal entries">✎</button><button id="local13"  title="Show ruler times in the chart time zone" aria-pressed="false">Local</button
+<button id="notes19" title="Journal" aria-label="Journal entries">✎</button><button id="pin37" aria-pressed="false" title="Keep 30-hour angle tracks above longer timelines">AC/MC</button><button id="local13"  title="Show ruler times in the chart time zone" aria-pressed="false">Local</button
 							><button id="less13" aria-label="Zoom timeline out">−</button
 							><button id="hour13" title="View the Ascendant and Midheaven over 30 hours">30 hours</button
 							><button id="more13" aria-label="Zoom timeline in">+</button><button id="controls20" aria-expanded="false" title="Show or hide playback speed, dates and transit controls">More</button><button id="fold13" aria-expanded="true">Collapse</button>
@@ -3972,7 +3982,10 @@
 						>
 							<div class="ticks" id="ticks"></div>
 						</div>
-						<button id="missing15" hidden>Add a birthplace for AC and MC</button><div id="angles13" hidden aria-label="Ascendant and Midheaven sign tracks"></div>
+						<button id="missing15" hidden>Add a birthplace for AC and MC</button><div id="close37" hidden>
+							<div id="hours37" aria-hidden="true"></div>
+							<div id="angles13" tabindex="0" role="slider" aria-label="Ascendant and Midheaven time. Arrows step minutes, Shift steps hours."></div>
+						</div>
 						<div id="angleNav20" hidden>
 							<select id="angle20" aria-label="Angle for sign changes"><option>AC</option><option>MC</option></select>
 							<button id="prev20" aria-label="Previous angle sign change">«</button>
@@ -7544,7 +7557,7 @@
 			}
 			function download(url, ext) {
 				const a = document.createElement('a');
-				a.download = 'NatalView-V36.' + ext;
+				a.download = 'NatalView-V37.' + ext;
 				a.href = url;
 				a.click();
 			}
@@ -8405,6 +8418,7 @@
 			'World sky': ['Cartography', 'Local Space', 'Rise and set'],
 			Instruments: ['3D Chart', 'Retrograde Loop', 'Year Ring', 'Solar System'],
 			Cycles: ['Life Tunnel', 'Birthday Stairs', 'Aspect Loom', 'Eclipse Path'],
+			'Chart studio': ['Wheel','Connections','Tunnel'],
 			Analyst: ['Wheel', 'Positions', 'Matrix'],
 			Transits: ['Orbit', 'Side', 'Transits'],
 			Observatory: ['Sky', 'Moon', 'Hours', 'Declination'],
@@ -8695,7 +8709,7 @@
 					saved7.views.every((x) => types7.includes(x));
 				const kinds7 = kinds || (restore ? saved7.views : layouts7[name]);
 				if (!kinds) {
-					ratioX = restore ? clamp(+saved7.ratioX || 56, 30, 70) : name === 'Analyst' ? 52 : 56;
+					ratioX = restore ? clamp(+saved7.ratioX || 56, 30, 70) : name === 'Chart studio' ? 67 : name === 'Analyst' ? 52 : 56;
 					ratioY = restore ? clamp(+saved7.ratioY || 50, 30, 70) : 50;
 				}
 				board7.dataset.count = kinds7.length;
@@ -13301,6 +13315,22 @@
    if (studioOn && innerWidth >= 1150) window.scrollTo(0, 0);
 			resize();
 		};
+		const {hours37,angleSpan37,angleSeek37,drawHours37}=(()=>{
+			/*hours37.mjs*/
+			/*strip37.mjs*/
+			return {hours37,angleSpan37,angleSeek37,drawHours37};
+		})();
+		let pin37;
+		try {
+			const saved=localStorage.getItem('nv-angles37');
+			if(saved!==null)pin37=saved==='on';
+		}catch{}
+		const pinned37=()=>pin37??($('layout7').value==='Chart studio');
+		$('pin37').onclick=()=>{
+			pin37=!pinned37();
+			try{localStorage.setItem('nv-angles37',pin37?'on':'off')}catch{}
+			rail13();
+		};
 		let angleKey13 = '',
 			local13 = false;
 		$('local13').onclick = () => {
@@ -13361,8 +13391,22 @@
 			$('now13').textContent = scope.label + ' · ' + label13(moment, true);
 			$('hour13').setAttribute('aria-pressed', span === 1.25);
 			const root = $('angles13');
-			root.hidden = span > 1.25 || data.lat === '' || data.lng === '';
-			$('missing15').hidden = span > 1.25 || !root.hidden;
+			const windowDays=angleSpan37(span,pinned37()), detail=span>1.25;
+			$('pin37').setAttribute('aria-pressed',String(pinned37()));
+			$('pin37').title=pinned37()?'Unpin angle tracks on longer timelines':'Keep 30-hour angle tracks above longer timelines';
+			$('close37').hidden=root.hidden=!windowDays||data.lat===''||data.lng==='';
+			const strip=$('close37'), ruler37=$('seek');
+			if(detail && strip.nextElementSibling!==ruler37)ruler37.before(strip);
+			if(!detail && strip.nextElementSibling!==$('angleNav20'))$('angleNav20').before(strip);
+			strip.classList.toggle('detail37',detail);
+			$('hours37').hidden=!detail;
+			$('missing15').hidden=!windowDays||!root.hidden;
+			root.tabIndex=scope.readonly?-1:0;
+			root.setAttribute('aria-disabled',String(scope.readonly));
+			root.setAttribute('aria-valuemin',lo);
+			root.setAttribute('aria-valuemax',hi);
+			root.setAttribute('aria-valuenow',moment);
+			root.setAttribute('aria-valuetext',label13(moment,true));
 			$('angleNav20').hidden = root.hidden;
 			if (root.hidden || !root.clientWidth) {
 				angleKey13 = '';
@@ -13380,7 +13424,8 @@
 					useFrame16(previous);
 				}
 			};
-			const bands = calculate(angles => window20([frame, data.lat, data.lng].join('/'), moment, span, angles));
+			if(detail)drawHours37($('hours37'),hours37(moment,windowDays,root.clientWidth,zone13()));
+			const bands = calculate(angles => window20([frame, data.lat, data.lng].join('/'), moment, windowDays, angles));
 			drawAngles20(bands, (row, dir) => calculate(angles => {
 				stop();
 				const hit = crossing20(scope15().time, row, dir, angles);
@@ -13405,14 +13450,21 @@
 			document.body.style.setProperty('--dock', $('dock').offsetHeight + 'px');
 		}).observe($('dock'));
 		const track13 = $('angles13');
+		track13.onkeydown=e=>{
+			if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)||scope15().readonly)return;
+			e.preventDefault();e.stopPropagation();
+			stop();if(!e.repeat)remember8();
+			seek15(scope15().time+(['ArrowRight','ArrowUp'].includes(e.key)?1:-1)/(e.shiftKey?24:1440));
+		};
 		track13.onpointerdown = (e) => {
-			if (e.button !== 0 || !e.isPrimary) return;
+			if (e.button !== 0 || !e.isPrimary || scope15().readonly) return;
+			const width=angleSpan37(span,pinned37());
 			stop();
 			remember8();
 			const start = scope15().time,
 				a = track13.getBoundingClientRect();
 			track13.setPointerCapture(e.pointerId);
-			const move = (ev) => seek15(start + span * (clamp((ev.clientX - a.left) / a.width, 0, 1) - 0.5));
+			const move = (ev) => seek15(angleSeek37(start,width,(ev.clientX-a.left)/a.width));
 			track13.onpointermove = move;
 			track13.onlostpointercapture = () => {
 				track13.onpointermove = null;
