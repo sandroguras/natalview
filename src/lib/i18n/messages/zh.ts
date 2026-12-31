@@ -346,6 +346,17 @@ const zh: Messages = {
 		north: '北交点',
 		south: '南交点'
 	},
+	directions: {
+		sky: '天空',
+		progressed: '次限推运',
+		arc: '太阳弧',
+		method: '星盘方法',
+		progressedInfo: '出生后的一天代表人生中的 365.2422 天。四轴按出生地的推运时间计算。',
+		arcInfo: '每个本命点和宫头都按推运期间太阳黄经的变化量移动。',
+		epoch: '推运时间',
+		amount: '太阳弧',
+		unknown: '出生时间未知。位置按估算时间计算。月亮可能换座。四轴和宫位已省略。'
+	},
 	profections: {
 		overview: '时期概览',
 		zoom: '时间尺度',

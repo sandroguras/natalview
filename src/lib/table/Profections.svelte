@@ -55,13 +55,13 @@
 	const cursor = $derived(cursorAt(birth, minute));
 	const age = $derived(cursor.age);
 	const year = $derived(profectionYear(birth, rising, age));
-	const yearFirst = $derived(year ? monthStart(year.start) : first);
-	const yearLast = $derived(year ? Math.min(last, monthStart(year.end) - MINUTE) : last);
+	const yearFirst = $derived(monthStart(birthday(birth, age)));
+	const yearLast = $derived(Math.min(last, monthStart(birthday(birth, age + 1)) - MINUTE));
 	const elapsed = $derived(minutesBetween(yearFirst, minute));
 	const value = $derived(toMinute(minute));
 	// Follows the clock from one UTC minute to the next, until a moment is pinned.
 	$effect(() => {
-		if (typeof selected === 'number' || rising === null) return;
+		if (typeof selected === 'number' || !open) return;
 		let timer: number | undefined;
 		const arm = () => {
 			window.clearTimeout(timer);
@@ -142,18 +142,17 @@
 >
 	<summary>
 		<span>
-			<span>{copy.title}</span>
 			{#if rising !== null}
-				· {m.firdaria.title} · {m.releasing.title}{/if}
+				<span>{copy.title}</span> · {m.firdaria.title} · {m.releasing.title} ·
+			{/if}
+			{m.directions.progressed} · {m.directions.arc}
 		</span>
 		{#if year && moment >= birth}
 			<span class="summary-value">{copy.age} {age} · {m.signs[year.sign]} · {m.bodies[year.ruler]}</span>
 		{/if}
 		<span class="chevron" aria-hidden="true">⌄</span>
 	</summary>
-	{#if !year || !month}
-		<p>{m.releasing.unknown}</p>
-	{:else if clock < birth && moment < birth}
+	{#if clock < birth && moment < birth}
 		<p>{copy.before}</p>
 	{:else}
 		<div class="toolbar" bind:offsetHeight={toolbarHeight}>
@@ -207,74 +206,79 @@
 					<time class="mobile-time" datetime={instant(minute).toISOString()}>
 						{format.format(instant(minute))} UTC
 					</time>
-					<div class="signs" aria-hidden="true">
-						{#each year.months as span, i (span.start)}
-							<span class="sym" class:active={cursor.part === i}>{SIGN_GLYPHS[span.sign]}</span>
-						{/each}
-					</div>
-					<TimelineRange
+					{#if year}<div class="signs" aria-hidden="true">
+							{#each year.months as span, i (span.start)}
+								<span class="sym" class:active={cursor.part === i}>{SIGN_GLYPHS[span.sign]}</span>
+							{/each}
+						</div>
+					{/if}<TimelineRange
 						min={0}
 						max={minutesBetween(yearFirst, yearLast)}
 						value={elapsed}
-						label={copy.months}
-						valueText={format.format(instant(minute)) + ' UTC · ' + m.signs[month.sign]}
+						label={year ? copy.months : m.form.date}
+						valueText={format.format(instant(minute)) + ' UTC' + (month ? ' · ' + m.signs[month.sign] : '')}
 						oninput={(minutes) => pin(yearFirst + minutes / 1440)}
 					/>
 				</div>
 			</div>
 		</div>
-		<div class="workspace">
-			<div class="overview">
-				<TimingOverview {chart} moment={minute} choose={pin} {lot} {yearDays} nodeOrder={nodes} />
-			</div>
-
-			<div class="sky">
-				<TimingSky {chart} moment={minute} active={open} />
-			</div>
-			<div class="main">
-				<div class="columns">
-					<section>
-						<h3>{copy.cycle}</h3>
-						<div class="grid">
-							{#each cycle as n (n)}
-								{@const sign = ((rising ?? 0) + n) % 12}
-								<button
-									type="button"
-									aria-pressed={n === age}
-									aria-label={copy.age + ' ' + n + ' · ' + m.signs[sign]}
-									onclick={() => choose(n)}
-								>
-									<span class="sym" aria-hidden="true">{SIGN_GLYPHS[sign]}</span>{n}
-								</button>
-							{/each}
-						</div>
-						<div aria-live="polite">{@render period(year, copy.ruler)}</div>
-					</section>
-					<section>
-						<h3>{copy.months}</h3>
-						<div class="grid">
-							{#each year.months as segment, i (segment.start)}
-								<button
-									type="button"
-									aria-pressed={month === segment}
-									aria-label={copy.months + ' ' + (i + 1) + ' · ' + m.signs[segment.sign]}
-									onclick={() => pin(segment.start)}
-								>
-									<span class="sym" aria-hidden="true">{SIGN_GLYPHS[segment.sign]}</span>{i + 1}
-								</button>
-							{/each}
-						</div>
-						<div aria-live="polite">{@render period(month, copy.monthRuler)}</div>
-					</section>
+		{#if year && month}
+			<div class="workspace">
+				<div class="overview">
+					<TimingOverview {chart} moment={minute} choose={pin} {lot} {yearDays} nodeOrder={nodes} />
 				</div>
-				<p>
-					{copy.method}{#if leap}
-						{copy.leap}{/if}
-				</p>
-				<Firdaria {chart} moment={minute} choose={pin} bind:nodes />
-				<Releasing {chart} moment={minute} choose={pin} bind:lot bind:yearDays />
+
+				<div class="sky">
+					<TimingSky {chart} moment={minute} active={open} />
+				</div>
+				<div class="main">
+					<div class="columns">
+						<section>
+							<h3>{copy.cycle}</h3>
+							<div class="grid">
+								{#each cycle as n (n)}
+									{@const sign = ((rising ?? 0) + n) % 12}
+									<button
+										type="button"
+										aria-pressed={n === age}
+										aria-label={copy.age + ' ' + n + ' · ' + m.signs[sign]}
+										onclick={() => choose(n)}
+									>
+										<span class="sym" aria-hidden="true">{SIGN_GLYPHS[sign]}</span>{n}
+									</button>
+								{/each}
+							</div>
+							<div aria-live="polite">{@render period(year, copy.ruler)}</div>
+						</section>
+						<section>
+							<h3>{copy.months}</h3>
+							<div class="grid">
+								{#each year.months as segment, i (segment.start)}
+									<button
+										type="button"
+										aria-pressed={month === segment}
+										aria-label={copy.months + ' ' + (i + 1) + ' · ' + m.signs[segment.sign]}
+										onclick={() => pin(segment.start)}
+									>
+										<span class="sym" aria-hidden="true">{SIGN_GLYPHS[segment.sign]}</span>{i + 1}
+									</button>
+								{/each}
+							</div>
+							<div aria-live="polite">{@render period(month, copy.monthRuler)}</div>
+						</section>
+					</div>
+					<p>
+						{copy.method}{#if leap}
+							{copy.leap}{/if}
+					</p>
+					<Firdaria {chart} moment={minute} choose={pin} bind:nodes />
+					<Releasing {chart} moment={minute} choose={pin} bind:lot bind:yearDays />
+				</div>
 			</div>
-		</div>
+		{:else}
+			<p>{m.directions.unknown}</p>
+			<TimingSky {chart} moment={minute} active={open} />
+		{/if}
 	{/if}
 </details>
 

@@ -136,3 +136,11 @@ The app now aligns eight rows on a single UTC cursor beside the live wheel. The 
 On desktop the date controls and comparison panel stay within reach while scrolling. The narrower comparison uses a sky and natal switch. Phones keep a compact date and slider above the single column. The separate Returns view retains its paired wheels.
 
 Local checks covered a synthetic night chart with both node orders, a jump to the opposite sign, both year lengths, wheel switching, mouse dragging, emulated phone taps and keyboard input. Chrome passed the timing and return suites across 13 locales and an unknown birth time. Physical phone gestures remain unverified. The app still lacks the reference's simultaneous tunnel pane and bottom AC/MC tracks. Next integrate progressions and solar arcs with the same selected time.
+
+## V96 secondary progressions and true solar arc
+
+The chart method selector shares the timing panel's UTC minute. Switching methods brings the comparison wheel forward and keeps the selected body. On narrow screens the birth chart is one button away. With unknown birth time the panel still offers the date, slider and wheels, excludes houses, angles and time-dependent timing bands, and flags uncertainty in the Moon.
+
+Secondary progressions use one ephemeris day per 365.2422 elapsed days. Angles and cusps come from the progressed instant at the birthplace (quotidian). Solar arc uses the change in solar longitude in the selected zodiac and rotates every natal point and cusp by the same amount. Method notes and the progressed instant appear below the chart. The true arc is shown as a full angle.
+
+The regression test uses the committed JPL Horizons fixtures for 11 August 1999 and 1 January 2000. These corroborate ten planetary longitudes at two epochs. They do not independently validate the house convention or show which convention SkyStudio uses. Check the method before comparing angles across apps.

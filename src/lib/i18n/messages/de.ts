@@ -402,6 +402,20 @@ const de: Messages = {
 		north: 'Nördlicher Mondknoten',
 		south: 'Südlicher Mondknoten'
 	},
+	directions: {
+		sky: 'Himmel',
+		progressed: 'Sekundärprogressionen',
+		arc: 'Sonnenbogen',
+		method: 'Horoskopmethode',
+		progressedInfo:
+			'Ein Tag nach der Geburt entspricht 365,2422 Lebenstagen. Die Achsen werden für die progressive Zeit am Geburtsort berechnet.',
+		arcInfo:
+			'Jeder Geburtspunkt und jede Häuserspitze rückt um die Änderung der Sonnenlänge im progressiven Zeitraum vor.',
+		epoch: 'Progressive Zeit',
+		amount: 'Sonnenbogen',
+		unknown:
+			'Geburtszeit unbekannt. Die Positionen beruhen auf einer geschätzten Zeit. Der Mond kann das Zeichen wechseln. Achsen und Häuser entfallen.'
+	},
 	profections: {
 		overview: 'Zeitübersicht',
 		zoom: 'Zeitskala',

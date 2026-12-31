@@ -1,6 +1,8 @@
 <script lang="ts">
 	import type ReturnChartsComponent from './ReturnCharts.svelte';
 	import { buildChart } from '$lib/astro/chart';
+	import { directionsAt, progressedInstant, type DirectionMode } from '$lib/astro/directions';
+	import { formatOrb } from '$lib/astro/format';
 	import { julianDayUT } from '$lib/astro/julian';
 	import type { Chart } from '$lib/astro/types';
 	import { i18n } from '$lib/i18n/locale.svelte';
@@ -21,7 +23,11 @@
 	/** Where the chart opens by itself: wide enough for the side column, high enough for the whole wheel. */
 	const ROOMY = '(min-width: 80em) and (min-height: 45em)';
 
+	type Mode = 'sky' | DirectionMode;
+	const MODES: readonly Mode[] = ['sky', 'progressed', 'arc'];
+
 	const m = $derived(i18n.m);
+	let mode = $state<Mode>('sky');
 	let open = $state(false);
 	/** Set the first time the panel around this one opens. After that only the reader opens or closes the chart. */
 	let decided = false;
@@ -33,10 +39,22 @@
 	let ReturnCharts = $state.raw<typeof ReturnChartsComponent | null>(null);
 	let loadFailed = $state(false);
 
-	const inside = $derived(moment >= FROM && moment < UNTIL);
-	/** The sky over the birthplace, worked out on the device and only while the panel is open. */
+	const covered = (jd: number) => jd >= FROM && jd < UNTIL;
+	// Check the actual ephemeris date before asking the engine for a chart.
+	const inside = $derived(covered(mode === 'sky' ? moment : progressedInstant(chart.input.jdUT, moment)));
+	/** The progressed or directed chart, worked out on the device and only while the panel is open. */
+	const direction = $derived.by(() => {
+		if (!active || !open || !inside || mode === 'sky') return null;
+		try {
+			return directionsAt(chart, moment, mode);
+		} catch {
+			return null;
+		}
+	});
+	/** The chart of the chosen method. The sky is the one over the birthplace. */
 	const selected = $derived.by(() => {
 		if (!active || !open || !inside) return null;
+		if (mode !== 'sky') return direction?.chart ?? null;
 		try {
 			return buildChart({ ...chart.input, jdUT: moment });
 		} catch {
@@ -44,7 +62,8 @@
 		}
 	});
 
-	const instant = $derived(new Date(Math.round((moment - 2440587.5) * 86400000)));
+	const dateOf = (jd: number) => new Date(Math.round((jd - 2440587.5) * 86400000));
+	const instant = $derived(dateOf(moment));
 	const format = $derived(
 		new Intl.DateTimeFormat(LOCALE_INFO[i18n.locale].intl, {
 			timeZone: 'UTC',
@@ -75,6 +94,13 @@
 		<span class="chevron" aria-hidden="true">⌄</span>
 	</summary>
 	{#if active && open}
+		<div class="methods" role="group" aria-label={m.directions.method}>
+			{#each MODES as value (value)}
+				<button type="button" aria-pressed={mode === value} onclick={() => (mode = value)}>
+					{m.directions[value]}
+				</button>
+			{/each}
+		</div>
 		{#if !inside}
 			<p role="status">{m.releasing.outside}</p>
 		{:else if loadFailed}
@@ -83,8 +109,35 @@
 			<p role="alert">{m.errors.calculation}</p>
 		{:else if ReturnCharts}
 			<div class="charts">
-				<ReturnCharts natal={chart} returned={selected} body="sun" returnedLabel={m.releasing.chart} compact />
+				<!-- One instance for every method, so the chosen planet stays. The method brings the changed wheel forward. -->
+				<ReturnCharts
+					natal={chart}
+					returned={selected}
+					body="sun"
+					returnedLabel={m.directions[mode]}
+					method={mode}
+					compact
+				/>
 			</div>
+			{#if mode !== 'sky' && direction && inside}
+				{@const epoch = dateOf(direction.progressedJD)}
+				<div class="about">
+					<p>{mode === 'progressed' ? m.directions.progressedInfo : m.directions.arcInfo}</p>
+					<dl>
+						<div>
+							<dt>{m.directions.epoch}</dt>
+							<dd><time datetime={epoch.toISOString()}>{format.format(epoch)} UTC</time></dd>
+						</div>
+						{#if mode === 'arc'}
+							<div>
+								<dt>{m.directions.amount}</dt>
+								<!-- Not formatDegMin: that gives the degree within a sign, so an arc of 35° would read 5°. -->
+								<dd>{formatOrb(direction.arc)}</dd>
+							</div>
+						{/if}
+					</dl>
+				</div>
+			{/if}
 		{:else}
 			<p role="status">{m.table.calculating}</p>
 		{/if}
@@ -133,12 +186,68 @@
 	[open] .chevron {
 		transform: rotate(180deg);
 	}
+	/* Buttons take the width of their names and wrap, so long translations fit a 320px screen. */
+	.methods {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.25rem;
+		margin-top: 0.25rem;
+		padding: 0.25rem;
+		border: 1px solid var(--line);
+		border-radius: var(--menu-radius);
+	}
+	button {
+		flex: 1 1 auto;
+		min-width: 2.75rem;
+		max-width: 100%;
+		min-height: 2.75rem;
+		padding: 0.25rem 0.625rem;
+		color: var(--ink);
+		background: transparent;
+		border: 1px solid transparent;
+	}
+	button[aria-pressed='true'],
+	button:hover {
+		color: var(--metal);
+		background: var(--glow);
+		border-color: var(--metal);
+	}
+	button:hover {
+		transform: none;
+	}
+	button:focus-visible {
+		outline: 2px solid var(--metal);
+		outline-offset: 2px;
+	}
+	.about {
+		margin-top: 0.75rem;
+		font-size: 0.875rem;
+	}
+	dl,
+	dl div {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.125rem 0.5rem;
+	}
+	dl {
+		column-gap: 1.25rem;
+		margin: 0;
+	}
+	dt {
+		color: var(--dim);
+	}
+	dd {
+		margin: 0;
+		color: var(--metal);
+		font-weight: 500;
+		font-variant-numeric: tabular-nums;
+	}
 	.charts {
 		min-width: 0;
 		padding-block: 0.5rem 0.75rem;
 	}
 	p {
-		margin: 0.25rem 0 0.75rem;
+		margin: 0.5rem 0;
 		color: var(--dim);
 		font-size: 0.875rem;
 	}

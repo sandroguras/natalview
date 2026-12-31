@@ -1,4 +1,5 @@
 <script lang="ts">
+	import type { DirectionMode } from '$lib/astro/directions';
 	import { formatDegMin, norm360 } from '$lib/astro/format';
 	import { BODY_GLYPHS, SIGN_GLYPHS, elementOf } from '$lib/astro/glyphs';
 	import { ALL_BODIES, type BodyId, type Chart, type Point } from '$lib/astro/types';
@@ -12,12 +13,15 @@
 		returnedLabel?: string;
 		/** Wheels first, and one at a time where two do not fit side by side. For the timing panel's narrow column. */
 		compact?: boolean;
+		method?: 'sky' | DirectionMode;
 	}
-	let { natal, returned, body: focusBody, returnedLabel, compact = false }: Props = $props();
+	let { natal, returned, body: focusBody, returnedLabel, method, compact = false }: Props = $props();
 
 	type View = 'natal' | 'returned';
 	/** The wheel a narrow compact layout shows. The other one stays in the page, hidden by the stylesheet. */
-	let view = $state<View>('returned');
+	// Switching technique reveals the new wheel while preserving the selected planet.
+	let choice = $derived({ method, view: 'returned' as View });
+	const view = $derived(choice.view);
 
 	/** The square viewBox: the 1000-unit wheel of polar(), with room around it for the names of the angles. */
 	const VIEW = { min: -60, size: 1120 };
@@ -227,7 +231,7 @@
 {/snippet}
 
 {#snippet viewButton(key: View, label: string)}
-	<button type="button" aria-pressed={view === key} onclick={() => (view = key)}>{label}</button>
+	<button type="button" aria-pressed={view === key} onclick={() => (choice = { method, view: key })}>{label}</button>
 {/snippet}
 
 {#snippet bodyPicker()}
@@ -465,7 +469,7 @@
 	/* Only where a single wheel is shown, below. */
 	.views {
 		display: none;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
 		gap: 0.375rem;
 	}
 	.compact .wheels,

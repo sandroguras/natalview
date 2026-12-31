@@ -410,6 +410,20 @@ const fr: Messages = {
 		north: 'Nœud Nord',
 		south: 'Nœud Sud'
 	},
+	directions: {
+		sky: 'Ciel',
+		progressed: 'Progressions secondaires',
+		arc: 'Arc solaire',
+		method: 'Méthode du thème',
+		progressedInfo:
+			'Un jour après la naissance représente 365,2422 jours de vie. Les angles utilisent l’heure progressée au lieu de naissance.',
+		arcInfo:
+			'Chaque point natal et chaque cuspide avance selon la variation de longitude du Soleil sur l’intervalle progressé.',
+		epoch: 'Moment progressé',
+		amount: 'Arc solaire',
+		unknown:
+			'Heure de naissance inconnue. Les positions reposent sur une heure estimée. La Lune peut changer de signe. Les angles et les maisons sont omis.'
+	},
 	profections: {
 		overview: 'Vue chronologique',
 		zoom: 'Échelle de temps',

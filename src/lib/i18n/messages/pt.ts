@@ -385,6 +385,20 @@ const pt: Messages = {
 		north: 'Nodo Norte',
 		south: 'Nodo Sul'
 	},
+	directions: {
+		sky: 'Céu',
+		progressed: 'Progressões secundárias',
+		arc: 'Arco solar',
+		method: 'Método do mapa',
+		progressedInfo:
+			'Um dia após o nascimento representa 365,2422 dias de vida. Os ângulos usam a hora progredida no local de nascimento.',
+		arcInfo:
+			'Cada ponto natal e cada cúspide avança conforme a variação da longitude do Sol no intervalo progredido.',
+		epoch: 'Momento progredido',
+		amount: 'Arco solar',
+		unknown:
+			'Hora de nascimento desconhecida. As posições usam uma hora estimada. A Lua pode mudar de signo. Os ângulos e as casas são omitidos.'
+	},
 	profections: {
 		overview: 'Visão geral dos períodos',
 		zoom: 'Escala de tempo',

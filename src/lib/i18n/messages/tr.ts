@@ -370,6 +370,19 @@ const tr: Messages = {
 		north: 'Kuzey Düğümü',
 		south: 'Güney Düğümü'
 	},
+	directions: {
+		sky: 'Gökyüzü',
+		progressed: 'İkincil progresyonlar',
+		arc: 'Güneş arkı',
+		method: 'Harita yöntemi',
+		progressedInfo:
+			'Doğumdan sonraki bir gün, yaşamın 365,2422 gününü temsil eder. Açısal noktalar doğum yerindeki progres zamana göre hesaplanır.',
+		arcInfo: 'Her natal nokta ve ev başlangıcı, progres aralıkta Güneş’in boylamındaki değişim kadar ilerler.',
+		epoch: 'Progres zaman',
+		amount: 'Güneş arkı',
+		unknown:
+			'Doğum saati bilinmiyor. Konumlar tahmini bir saate göre hesaplanır. Ay burç değiştirebilir. Açısal noktalar ve evler gösterilmez.'
+	},
 	profections: {
 		overview: 'Dönemlere genel bakış',
 		zoom: 'Zaman ölçeği',

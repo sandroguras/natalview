@@ -365,6 +365,20 @@ const en = {
 		north: 'North Node',
 		south: 'South Node'
 	},
+	directions: {
+		sky: 'Sky',
+		progressed: 'Secondary progressions',
+		arc: 'Solar arc',
+		method: 'Chart method',
+		progressedInfo:
+			'One day after birth represents 365.2422 days of life. Angles use the progressed time at the birthplace.',
+		arcInfo:
+			'Every natal point and house cusp moves by the change in the Sun’s longitude over the progressed interval.',
+		epoch: 'Progressed time',
+		amount: 'Solar arc',
+		unknown:
+			'Birth time unknown. Positions use an estimated time. The Moon may change signs. Angles and houses are omitted.'
+	},
 	profections: {
 		overview: 'Timing overview',
 		zoom: 'Time scale',

@@ -399,6 +399,20 @@ const ro: Messages = {
 		north: 'Nodul Nord',
 		south: 'Nodul Sud'
 	},
+	directions: {
+		sky: 'Cer',
+		progressed: 'Progresii secundare',
+		arc: 'Arc solar',
+		method: 'Metoda hărții',
+		progressedInfo:
+			'O zi după naștere reprezintă 365,2422 de zile de viață. Unghiurile folosesc ora progresată la locul nașterii.',
+		arcInfo:
+			'Fiecare punct natal și fiecare cuspidă avansează cu variația longitudinii Soarelui în intervalul progresat.',
+		epoch: 'Moment progresat',
+		amount: 'Arc solar',
+		unknown:
+			'Ora nașterii este necunoscută. Pozițiile folosesc o oră estimată. Luna poate schimba semnul. Unghiurile și casele sunt omise.'
+	},
 	profections: {
 		overview: 'Privire de ansamblu asupra perioadelor',
 		zoom: 'Scară de timp',

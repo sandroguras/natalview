@@ -405,6 +405,19 @@ const pl: Messages = {
 		north: 'Węzeł Północny',
 		south: 'Węzeł Południowy'
 	},
+	directions: {
+		sky: 'Niebo',
+		progressed: 'Progresje wtórne',
+		arc: 'Łuk słoneczny',
+		method: 'Metoda horoskopu',
+		progressedInfo:
+			'Jeden dzień po urodzeniu odpowiada 365,2422 dnia życia. Osie są obliczane dla czasu progresywnego w miejscu urodzenia.',
+		arcInfo: 'Każdy punkt natalny i wierzchołek domu przesuwa się o zmianę długości Słońca w okresie progresji.',
+		epoch: 'Czas progresywny',
+		amount: 'Łuk słoneczny',
+		unknown:
+			'Godzina urodzenia nieznana. Pozycje obliczono dla szacunkowej godziny. Księżyc może zmienić znak. Osie i domy pominięto.'
+	},
 	profections: {
 		overview: 'Przegląd okresów',
 		zoom: 'Skala czasu',
