@@ -1,4 +1,4 @@
-# NatalView Time Explorer V67
+# NatalView Time Explorer V68
 
 Standalone English prototype. It is outside the SvelteKit application and its deployment routes. From the repository root with the locked npm dependencies installed, run
 
@@ -8,6 +8,12 @@ node --test mockups/time-explorer/*.test.mjs
 ```
 
 Open `.cache/Time-Explorer.html` locally. An optional first argument to the build script changes the output path. Edit `explorer.html` and the calculation modules here. The builder substitutes the marked comments with the modules, NatalView tokens, fonts, Three.js and the bundled Swiss Ephemeris engine and data. The generated file works offline.
+
+## V68 Zodiac knots
+
+**Zodiac knots** pairs Knots of time with Connections on the natal chart. The centre of each sign advances 90° around a torus and 120° around its cross-section. These two cycles trace a single (3,4) torus knot, meeting the four element hoops and three quality hoops. Planet markers follow longitude continuously. Group membership uses half-open 30° signs.
+
+Drag or use arrow keys to rotate. Choose a planet, sign or hoop in the diagram or selector. The element and quality buttons count the ten displayed bodies. CSV records each planet’s longitude, sign, element and quality.
 
 ## V67 Aspect strip
 
