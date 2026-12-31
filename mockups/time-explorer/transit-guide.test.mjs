@@ -241,7 +241,12 @@ test('only a jump from the time on screen keeps the original time', () => {
 test('timeline taps select the nearest displayed transit and preserve journal, date and drag gestures', () => {
 	const html = readFileSync(new URL('./explorer.html', import.meta.url), 'utf8');
 	const handler = html.slice(html.indexOf('rail.onpointerup ='), html.indexOf('rail.onpointercancel ='));
-	const tap = new Function('x', 'y', 'journal', 'drag', `
+	const tap = new Function(
+		'x',
+		'y',
+		'journal',
+		'drag',
+		`
 		const rail = { clientWidth: 100, getBoundingClientRect: () => ({left: 0, top: 0}) };
 		const span = 100, studioOn = false, dayMs = 86400000, date = t => t * dayMs;
 		const rulerEvents = [{jd: 54}, {jd: 57}], dates19 = [], nearby19 = () => journal ? [1] : [];
@@ -250,7 +255,8 @@ test('timeline taps select the nearest displayed transit and preserve journal, d
 		${handler}
 		rail.onpointerup({clientX: x, clientY: y});
 		return result;
-	`);
+	`
+	);
 	assert.equal(tap(56, 14, false, 0), 57);
 	assert.equal(tap(54, 14, true, 0), 'journal');
 	assert.equal(tap(54, 32, false, 0), 'date');

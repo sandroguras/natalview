@@ -24,14 +24,21 @@ Keep one short handoff linking to feature reviews. Record what changed, decision
 
 For main-window changes, compare against the original V89 prototype at the same viewport, theme and chart settings. Check the menus, chart, playback controls and interactions at 320, 390, 1280 and 1605 CSS pixels. Verify that the dashboard opens independently and that a round trip through the companion tools preserves the chart and selected minute.
 
-Finish when the agreed workflows have reproducible evidence of SkyStudio parity, the V89 design and navigation checks pass, newer functionality remains accessible, the tools stay separate and no critical issues remain. Keep unverified claims open.
+The final delivery plan freezes features at 02c23fa. Stop after a verified local candidate with reproducible core workflow evidence, passing required checks and no unresolved blockers. Record gaps in competitor evidence and defer scope expansion.
 
 ## Current handoff
 
-Codex and Claude · final feature freeze · local only
+Codex and Claude · final quality audit · local only
+
+Can a reader move from a placement to the right dates and back on a small screen? Use the synthetic examples below and [the timing comparison](transit-review.md). Chrome checked the following on the frozen feature set and targeted fixes.
+
+- Rebuilt the V89 prototype from ee4985d. The eight default regions matched at 320, 390, 768, 1280 and 1605 CSS pixels. Both themes and all four chart modes opened. After selecting Saturn on a 320px Wheel, the guide covered the chart. The wrapped actions now sit below it, clear of layers and playback. Keyboard selection, focus return and the dialog name were checked. Emulated touch at 844 × 390 scrolled in Scroll mode and moved the chart without scrolling in Move mode.
+- Round trips through Dashboard and Timing passed in 13 locales with synthetic data. On Russian at 320px a wrapped return button moved repeatedly under the pointer. The button now highlights in place. Compare other exact passes keeps the selected tolerance, checked with Jupiter square Midheaven on 7 October 2028. Chrome request checks found no sample date, place or fragment in the tested requests. The private fragment can still be exposed by copying a link or sharing browser history.
+- Timing, Electional search, Derived charts, Planet returns, Lunar cycle, Relationship charts with sample B, Calendar wheel, Jyotish, Releasing studio, Transits and Fixed stars opened with their panes and returned to Explorer. This checks access only. A local Chrome run took about one second to ready the chart including a 300ms test delay, then 124ms from exact selection to results. These are single-run observations.
+- The supplied SkyStudio wheel and dashboard show comparable Sun and Moon placements, chart modes, transit marks and active rows. Visual coverage is partial. Identical inputs, calculations, interactive paths and practical comprehension in SkyStudio remain unverified. No accessible comparison tab, human usability session, physical touch device or Safari run was available. Claude reviewed source. Codex ran synthetic tests. The V89 prototype still uses English. Native-language review, broader devices, reader feedback and additional charts belong in the future roadmap.
 
 - What does my natal placement show, and when can I inspect a contact? In the synthetic sample on 15 March 2026 UTC, select Sun, Explain natal placement. Compare 10°22′ Capricorn, house 10 at birth with Pisces on the timeline. Open the upcoming contact, inspect the explanation and return. All ten sample longitudes and houses matched the Swiss calculation. Astronomy Engine differed by at most 11 arcseconds rounded for those longitudes. For an unknown London time on 2 January 2000 the Moon crossed signs, so the guide withheld sign meaning, house and transit jump. The Sun retained a qualified comparison. High latitude Lahiri showed the Porphyry fallback.
-- [Transit evidence](transit-review.md) covers chart, timeline and the separate tools. Chrome verified desktop and phone guide navigation, keyboard focus, Back, reload and the German calculator edit. Verification passed with 2,945 app tests, 45 skipped, 1,476 offline tests and a production build. Feature work is frozen. Only quality checks and release blockers remain.
+- Chrome verified desktop and phone guide navigation, keyboard focus, Back, reload and the German calculator edit. Verification passed with 2,945 app tests, 45 skipped, 1,476 offline tests and a production build.
 
 - Calculator continuity landed in 75df3f9 and the [main calendar correction](wheel-review.md) in 7c24e67. Production build and verification passed with 2,927 tests, 45 skipped and 1,460 offline tests. Chrome matched all eight V89 layout regions at all four widths.
 

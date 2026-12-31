@@ -4217,10 +4217,23 @@
 			cursor: pointer;
 			color: var(--metal);
 		}
-		@media (max-width: 1050px) {
+		@media (min-width: 691px) and (max-width: 1050px) {
 			/* The Wheel's layer switches use this strip. */
 			#layers:not([hidden]) ~ .guide #guideActions123 {
 				margin-bottom: 54px;
+			}
+		}
+		@media (max-width: 690px) {
+			/* Let wrapped actions extend below the chart without covering the wheel or its switches. */
+			.stage:has(#guideActions123:not([hidden])) {
+				margin-bottom: calc(var(--action-height, 44px) + 16px);
+			}
+			.stage .guide #guideActions123 {
+				position: absolute;
+				inset: calc(100% + 17px) 0 auto;
+			}
+			.stage:has(#guideActions123:not([hidden])) #layers {
+				bottom: 45px;
 			}
 		}
 
@@ -4508,7 +4521,7 @@
 			><button data-go="today">Today</button><button data-go="finder">Events</button
 			><button data-go="back">↑ Chart</button>
 		</div>
-		<dialog id="lab">
+		<dialog id="lab" aria-labelledby="labtitle">
 			<div class="row">
 				<h2 id="labtitle"></h2>
 				<button id="labclose" aria-label="Close panel" class="icon">×</button>
@@ -4710,13 +4723,17 @@
 			trip123 = null;
 			if (($('transit123') || $('natal124')) && $('lab').open) $('lab').close();
 		}
-		function jump(e, back = back123()) {
+		function jump(e, back = back123(), comparison) {
 			if (!e) return;
 			stop();
 			// Studio panes can show another person, zodiac or date, so only the main chart starts an explanation.
 			trip123 = studioOn
 				? null
 				: { key: chartKey123(), event: e, shown: e, at: clamp(e.jd, lo, hi), kind: 'exact', back };
+			if (trip123 && comparison?.timingOrb !== undefined) {
+				trip123.timingOrb = comparison.timingOrb;
+				trip123.useTimingOrb = comparison.useTimingOrb;
+			}
 			if (selected >= 0 && selected !== e.planet) selected = -1;
 			focusPoint = -1;
 			pinned = null;
@@ -10589,7 +10606,7 @@ ${comparison.length ? `<details id="compare123" ${series.rows.length ? '' : 'ope
 			for (const button of $('transit123').querySelectorAll('[data-compare123]')) {
 				button.onclick = () => {
 					$('lab').close();
-					if (active123() && trip123 === trip) jump(comparison[+button.dataset.compare123], trip.back);
+					if (active123() && trip123 === trip) jump(comparison[+button.dataset.compare123], trip.back, trip);
 				};
 			}
 			if (compare) $('compareOrb').onclick = () => {
@@ -19068,6 +19085,10 @@ ${step}
 			};
 			move(e);
 		};
+		new ResizeObserver(([entry]) => {
+			if (entry.contentRect.height)
+				canvas.parentElement.style.setProperty('--action-height', entry.contentRect.height + 'px');
+		}).observe($('guideActions123'));
 		new ResizeObserver(resize).observe(canvas);
 		// Chart details pass only between this window and its same-origin parent. Nothing here stores or logs them.
 		function inside121(kind) {

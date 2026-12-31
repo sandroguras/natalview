@@ -44,3 +44,9 @@ On 2 May, open Dashboard, select the active Saturn square MC row, then return fr
 | 4 Jan 2027 21:48 | 22 Jan 01:01 | 3 Feb 13:12 |
 
 Chrome matched all nine displayed minutes. Switching back restored all seven original rows. With a custom 5° square on 1 April 2026 at noon the contact is outside 3°. Opening it from Timing now starts at 5° with seven rows and Next exact available. Switching to 3° explains why this moment falls outside the interval.
+
+### Accuracy audit
+
+For the synthetic noon UTC sample on 1 January 2000, hold the tropical natal Midheaven fixed and repeat the 13 distinct crossings at 87°, 89°, 90°, 91° and 93°. With the same Midheaven, swe3wasm 3.2.0 and swisseph-wasm 0.1.0 agreed within 0.81 seconds. They share the Swiss calculation family. The app suite also compares positions with 108 stored JPL Horizons fixtures, which do not directly cover these crossing times.
+
+For a separate model, use Astronomy Engine 2.1.19 apparent sidereal time plus sample longitude and true obliquity to derive the Midheaven. Its longitude differed by 0.094 arcseconds or less. Convert the aberration-corrected geocentric Saturn vector to ecliptic longitude, then bisect each bracket within one day either side of the Swiss crossing. Absolute time differences ranged from about 25 to 93 minutes. Slow motion amplifies small position differences. The displayed minutes reproduce the configured Swiss method. Independent minute-level agreement remains unverified.

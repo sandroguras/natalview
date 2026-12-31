@@ -308,6 +308,12 @@
 		border: 1px solid var(--line);
 		background: var(--panel);
 		cursor: pointer;
+		/* The previous tool can leave the pointer on a wrapped button's edge.
+		   Moving the button on hover would repeatedly toggle its hit area. */
+		transform: none;
+	}
+	button.edit:hover {
+		border-color: var(--metal);
 	}
 	/* Nothing here sticks or clips: the workspace's own toolbar sticks to the top of the window. */
 	.workspace-page {
