@@ -1,4 +1,4 @@
-// Offline research prototype: exact transits of Jupiter..Pluto to natal Sun..Saturn. Not used by the app.
+// Offline research prototype: exact planetary transits. Not used by the app.
 
 const PLANETS = [5, 6, 7, 8, 9];
 const ASPECTS = [0, 60, 90, 120, 180];
@@ -38,14 +38,14 @@ function bisect(f, a, b, fa) {
  * Exact aspects between start and end, both inclusive, sorted by time.
  * @param {number} start Julian day
  * @param {number} end Julian day
- * @param {number[]} natal seven tropical longitudes, Sun..Saturn with optional AC and MC
+ * @param {number[]} natal seven natal longitudes with optional AC and MC, or all ten planets
  * @param {(jd: number, planetIndex: number) => { lon: number, speed: number }} position
  * @returns {{ jd: number, planet: number, target: number, angle: number }[]}
  */
 export function findEvents(start, end, natal, position, planets = PLANETS, aspects = ASPECTS, step = STEP_DAYS) {
 	if (!Number.isFinite(start) || !Number.isFinite(end) || end < start) throw new RangeError('Invalid date range');
-	if (![7, 9].includes(natal.length) || !natal.every(Number.isFinite))
-		throw new TypeError('Expected seven natal longitudes with optional Ascendant and Midheaven');
+	if (![7, 9, 10].includes(natal.length) || !natal.every(Number.isFinite))
+		throw new TypeError('Expected seven natal longitudes with optional Ascendant and Midheaven, or ten planets');
 
 	const levels = natal.flatMap((lon, target) =>
 		aspects.flatMap((angle) => {

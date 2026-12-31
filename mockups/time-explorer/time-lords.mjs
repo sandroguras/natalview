@@ -16,11 +16,11 @@ function dayNumber(y, m, d) {
 	return date.getTime() / 864e5 + UNIX_DAY;
 }
 // Adding whole days keeps the birth time exact, so boundaries need no rounding.
-function birthday(birth, age) {
+export function birthday(birth, age) {
 	const b = civil(birth);
 	return birth + (dayNumber(b.y + age, b.m, b.d) - dayNumber(b.y, b.m, b.d));
 }
-function ageAt(birth, moment) {
+export function ageAt(birth, moment) {
 	const age = civil(moment).y - civil(birth).y;
 	return moment < birthday(birth, age) ? age - 1 : age;
 }

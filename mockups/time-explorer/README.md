@@ -1,4 +1,4 @@
-# NatalView Time Explorer V58
+# NatalView Time Explorer V59
 
 Standalone English prototype. It is outside the SvelteKit application and its deployment routes. From the repository root with the locked npm dependencies installed, run
 
@@ -8,6 +8,12 @@ node --test mockups/time-explorer/*.test.mjs
 ```
 
 Open `.cache/Time-Explorer.html` locally. An optional first argument to the build script changes the output path. Edit `explorer.html` and the calculation modules here. The builder substitutes the marked comments with the modules, NatalView tokens, fonts, Three.js and the bundled Swiss Ephemeris engine and data. The generated file works offline.
+
+## V59 Chart mind
+
+**Your chart as a mind** pairs a rotating network with the wheel. Switch between nerve cells and galaxies. Select a natal planet or a day, play the year, step through exact hits, or move the chart clock with **Go to hit**. The local preview leaves the chart clock unchanged until you jump. CSV export follows the selected natal planet.
+
+Each pulse represents one exact crossing of an enabled aspect to one natal planet. The moving Moon is optional. Natal links use configured orbs. Birthday years use UTC birth time, with 29 February falling on 28 February in common years. The opening instant counts and the next anniversary belongs to the next year. The busiest week uses seven consecutive birthday-relative days. The longest pause counts consecutive days with no hits. Ties use the earliest interval. This visual metaphor uses NatalView’s own counting method.
 
 ## V58 Magnetic field
 
