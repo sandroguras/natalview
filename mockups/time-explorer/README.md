@@ -1,4 +1,4 @@
-# NatalView Time Explorer V20
+# NatalView Time Explorer V21
 
 Standalone English prototype. It is outside the SvelteKit application and its deployment routes. From the repository root with the locked npm dependencies installed, run
 
@@ -22,6 +22,12 @@ Open `.cache/Time-Explorer.html` locally. An optional first argument to the buil
 - **Charts** creates up to 26 lettered charts in this tab. In the gear menu for A, select the other chart to compare. For B onward the other chart is A. Saved layouts retain letter assignments where available. Reloading clears the lettered slots.
 - Right-click a scene for point actions. Use the Wheel gear for a minimal display or toggle individual rings. Threads offers 10, 30 and 100 years. The transport includes UTC time, hour and day windows and minute and hour playback speeds.
 - Readings combine conventional astrological themes with measured angles and calculated events. The sign-change scan samples every day (six hours for the Moon) and may miss a very brief reversal near a boundary.
+
+## V21 derived charts
+
+Open **Read → Derived charts** or select the workspace of that name. The wheel and Connections compare the outer derived positions with the natal chart inside. Positions shows the signed shortest shift for each planet. Select a planet to highlight it across the three panes. The linked workspace shares chart type, birth chart and zodiac for derived views. Save layout retains this link in Custom. In other arrangements you can select a derived method independently on Wheel, Connections or Positions.
+
+Draconic subtracts the true north node. Antiscia reflects longitudes across the Cancer–Capricorn axis and Contra-antiscia across Aries–Libra. Harmonics 2 through 12 multiply each birth longitude by the selected integer and wrap at 360°. These are transformations of birth positions. Playback uses **Use shared timeline** and leaves them fixed. The summary counts major contacts within 3° including same-planet pairs. The diagram and inspector follow configured orbs and aspect choices.
 
 ## V20 timeline
 

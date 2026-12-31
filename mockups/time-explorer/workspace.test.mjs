@@ -23,3 +23,8 @@ test('event jumps advance past an exact boundary and respect the search end', ()
 	);
 	assert.ok(Math.abs(nextChange15(0, 2, (x) => x < 0.25) - 0.25) < 1e-7);
 });
+test('derived charts use a read-only birth clock even after switching from a locked pane', () => {
+	const p = { kind: 'Wheel', method: { value: 'Draconic' }, derived21: true, at: 10, fixed: 20 };
+	assert.deepEqual(clock15(p, 30), { time: 10, label: 'Wheel · Birth', local: true, readonly: true });
+	assert.equal(clock15(p, 30, true).time, 30);
+});

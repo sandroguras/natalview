@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" data-theme="dark">
 	<meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>
-		Time Explorer V20 · NatalView
+		Time Explorer V21 · NatalView
 	</title>
 	<style>
 		/*TOKENS*/
@@ -2013,6 +2013,11 @@
 			padding: 8px 13px;
 			scrollbar-width: thin;
 		}
+		.data7 .offset21 {
+			text-align: right;
+			line-height: 1.45;
+			font-variant-numeric: tabular-nums;
+		}
 		.data7 h3,
 		.list7 h3 {
 			font: 24px var(--serif);
@@ -3736,7 +3741,7 @@
 	<div id="quick10" hidden></div>
 	<main>
 		<div class="heading">
-			<h1>Time Explorer <small class="micro">V20</small></h1>
+			<h1>Time Explorer <small class="micro">V21</small></h1>
 			<div id="layouts">
 				<button id="browse9" aria-expanded="false">☰ Library</button><button id="charts10">Charts</button
 				><button id="export9">Export</button>
@@ -3747,7 +3752,7 @@
 					<option>Observatory</option>
 					<option>Research</option>
 					<option>Instruments</option>
-					<option>Cycles</option><option>Zodiac comparison</option><option>Jyotish</option><option>Horizon atlas</option><option>World sky</option><option>Timing</option><option>Birth time study</option>
+					<option>Cycles</option><option>Zodiac comparison</option><option>Jyotish</option><option>Horizon atlas</option><option>World sky</option><option>Timing</option><option>Birth time study</option><option>Derived charts</option>
 					<option>Custom</option></select
 				><select id="count7" aria-label="Panel count" hidden>
 					<option value="2">2 panes</option>
@@ -4879,7 +4884,7 @@
 					'orbital',
 					'compare10',
 					'years10',
-					'strip18', 'trial17', 'minutes17', 'overlay16', 'points16', 'zodiac16', 'rings10', 'glow15', 'size15', 'weight15',
+					'linked21', 'strip18', 'trial17', 'minutes17', 'overlay16', 'points16', 'zodiac16', 'rings10', 'glow15', 'size15', 'weight15',
 					'clean10',
 					'person',
 					'soloPlanet',
@@ -4981,7 +4986,9 @@
 				if (shifted17) birth += shifted17 / 1440;
 				if (p.person || shifted17 || previous16 !== frame16) refreshChart();
 				if (shifted17 || frame16 !== 'Tropical') pinned = focusEvent = preview = null;
+				p.derived21 = !p.natalOnly && methods21.includes(p.tech) && compatible10(p.mode, p.tech);
 				const natalClock =
+					p.derived21 ||
 					p.natalOnly ||
 					[9, 14, 36, 37, 39, 40, 41].includes(p.mode) ||
 					(p.mode === 15 && (!p.tech || ['Natal', 'Transits'].includes(p.tech)));
@@ -5102,7 +5109,7 @@
 			$('status12').textContent = p.kind + ' · ' + stamp(p.at) + ' · Timeline ' + stamp(moment);
 			$('natal12').disabled = !compatible10(p.mode, 'Natal');
 			$('link12').disabled = !compatible10(p.mode, 'Transits');
-			$('lock12').disabled = p.method.value === 'Natal';
+			$('lock12').disabled = p.derived21 || p.method.value === 'Natal';
 			$('solo13').disabled = !!p.soloPlanet;
 			$('sync13').disabled = !p.soloPlanet;
 			for (const id of ['sync13', 'solo13', 'clear13'])
@@ -5133,13 +5140,14 @@
 						p.localPin = null;
 						p.localPlanet = -1;
 					}
-					if (id === 'natal12' || (p.natalOnly && id === 'link12'))
+					if (id === 'natal12' || ((p.natalOnly || p.derived21) && id === 'link12'))
 						changeMethod9(p, id === 'natal12' ? 'Natal' : 'Transits');
 					else render();
 				};
 		}
 		function time8(p, t) {
 			stop();
+			if (p.derived21) return;
 			if (p.natalOnly) {
 				p.tech = 'Transits';
 				p.natalOnly = false;
@@ -5307,6 +5315,10 @@
  ${p.mode === 18 ? `<label>Cycle planet<select id="basis8">${options(names, p.basis ?? 5)}</select></label><label>Compare with<select id="partner8"><option value="-1">Natal return</option>${options(names, p.partner ?? 6)}</select></label>` : ''}
  <p>Shift-drag to scrub time. Double-click a scene to expand. Drag the grip to swap panes.</p><button class="primary" id="apply8">Apply to pane</button>`
 			);
+			if (p.derived21) {
+				$('clock8').value = '2';
+				$('clock8').disabled = $('lock8').disabled = true;
+			}
 			if ($('rose8')) for (let i of [0, 1]) $('rose8').options[i].disabled = true;
 			$('lock8').oninput = () => ($('clock8').value = '1');
 			$('editB8').onclick = () => {
@@ -5337,10 +5349,10 @@
 			$('apply8').onclick = () => {
 				if (!$('lock8').value || !$('lock8').reportValidity()) return;
 				remember8();
-				p.person = +$('person8').value;
+				if ((p.person || 0) !== +$('person8').value) person21(p, +$('person8').value);
 				if ($('compare10')) p.compare10 = +$('compare10').value;
 				if ($('years10')) p.years10 = +$('years10').value;
-				p.natalOnly = $('clock8').value === '2';
+				p.natalOnly = !p.derived21 && $('clock8').value === '2';
 				if (p.natalOnly || p.tech === 'Natal') p.tech = 'Transits';
 				p.fixed =
 					$('clock8').value === '1'
@@ -6354,7 +6366,7 @@
 			p.zodiacBadge.setAttribute('aria-label', 'Pane ' + (panes.indexOf(p) + 1) + ' zodiac · ' + frame16);
 			p.orbitButton.hidden = p.mode !== 5;
 			p.orbitButton.setAttribute('aria-pressed', !!p.orbital);
-			const source = p.method.value === 'Natal' ? 'Natal' : p.fixed != null ? 'Locked' : 'Linked';
+			const source = p.derived21 ? 'Birth' : p.method.value === 'Natal' ? 'Natal' : p.fixed != null ? 'Locked' : 'Linked';
 			p.config.title = 'Pane settings · ' + source + ' · ' + stamp(p.at);
 			p.caption.title = p.caption.textContent;
 			p.clock.textContent = source + ' · ' + iso(p.at) + (p.soloPlanet ? ' · Solo' : '');
@@ -6455,12 +6467,7 @@
 					if (!studioOn) layout7('Custom', ['Wheel', 'Positions']);
 					remember8();
 					const p = panes[active8] || panes[0];
-					p.person = index;
-					p.key = '';
-					p.cache = null;
-					p.localPin = null;
-					p.minutes17 = 0;
-					p.trial17 = false;
+					person21(p, index);
 					render();
 				}
 			});
@@ -6489,6 +6496,7 @@
 		}
 		$('charts10').onclick = charts10;
 		function compatible10(mode, tech) {
+			if (methods21.includes(tech)) return [3, 9, 15].includes(mode);
 			if (tech === 'Natal') return true;
 			if (tech === 'Transits') return ![9, 14, 15, 36, 37, 39, 40, 41].includes(mode);
 			if (mode === 4) return tech !== 'Composite';
@@ -6659,7 +6667,17 @@
 					});
 		}
 
-		const methods9 = ['Transits', 'Natal', 'Synastry', 'Composite', 'Progressions', 'Solar arc', 'Solar return'];
+		const { methods21, compare21 } = (() => {
+			/*derived21.mjs*/
+			return { methods21, compare21 };
+		})();
+		const methods9 = ['Transits', 'Natal', 'Synastry', 'Composite', 'Progressions', 'Solar arc', 'Solar return', ...methods21];
+		function describe21(kind) {
+			if (kind === 'Draconic') return 'Subtract the true north node from every birth longitude to place the node at 0° Aries.';
+			if (kind === 'Antiscia') return 'Reflect each birth longitude across the Cancer–Capricorn axis.';
+			if (kind === 'Contra-antiscia') return 'Reflect each birth longitude across the Aries–Libra axis.';
+			return 'Multiply each birth longitude by ' + kind.split(' ')[1] + ' and reduce it to one turn.';
+		}
 		const inspectors9 = new Map(),
 			libraryKey9 = 'nv-nine-views';
 		let prefs9 = { recent: [], stars: [] };
@@ -6760,6 +6778,7 @@
 			picker.after(p.method, p.who);
 			p.method.onchange = () => {
 				const method = p.method.value;
+				activateClock15(i);
 				if (['Synastry', 'Composite'].includes(method) && !second8) {
 					p.pending9 = method;
 					config8(p);
@@ -6780,10 +6799,7 @@
 					return;
 				}
 				remember8();
-				p.person = p.who.value.charCodeAt(0) - 65;
-				p.minutes17 = 0;
-				p.trial17 = false;
-				p.key = '';
+				person21(p, p.who.value.charCodeAt(0) - 65);
 				render();
 			};
 			p.el.ondragover = (e) => {
@@ -6805,11 +6821,41 @@
 				else swap(e);
 			};
 		}
+		function related21(p) {
+			return p.linked21 && p.derived21
+				? panes.filter(q => q.linked21 && methods21.includes(q.tech))
+				: [p];
+		}
+		function person21(p, index) {
+			for (const q of related21(p)) {
+				q.person = index;
+				q.key = '';
+				q.cache = q.localPin = null;
+				q.minutes17 = 0;
+				q.trial17 = false;
+			}
+		}
 		function changeMethod9(p, method) {
 			if (!methods9.includes(method)) return;
 			if (!compatible10(p.mode, method)) return;
 			remember8();
-			p.tech = method;shared15=false;
+			shared15 = false;
+			if (methods21.includes(method)) {
+				const group = p.linked21 ? panes.filter(q => q.linked21) : [p];
+				for (const q of group) {
+					if (!compatible10(q.mode, method)) continue;
+					q.tech = method;
+					q.person = p.person;
+					q.zodiac16 = p.zodiac16;
+					q.fixed = null;
+					q.natalOnly = false;
+					q.key = '';
+					q.cache = null;
+				}
+				render();
+				return;
+			}
+			p.tech = method;
 			p.natalOnly = method === 'Natal';
 			p.key = '';
 			p.cache = null;
@@ -6834,7 +6880,7 @@
 			}
 			p.method.title = 'Chart type · unavailable techniques require another view such as Wheel';
 
-			p.method.value =
+			p.method.value = p.derived21 ? p.tech :
 				p.natalOnly || [9, 14, 36, 37, 39, 40, 41].includes(p.mode) || (p.mode === 15 && !p.report9)
 					? 'Natal'
 					: p.tech || 'Transits';
@@ -6851,7 +6897,13 @@
 			let outer,
 				info,
 				paired = true;
-			if (kind === 'Synastry' || kind === 'Composite') {
+			if (p.derived21) {
+				const node = kind === 'Draconic' ? position(birth, 11).lon : 0;
+				const comparison = compare21(kind, natal, node, 3);
+				outer = comparison.positions.map(({ lon, offset }) => ({ lon, offset, speed: 0 }));
+				info = (kind === 'Draconic' ? '☊ ' + degrees(node % 30) + ' ' + zodiac(node) + ' · ' : '') +
+					comparison.contacts.length + ' major contacts within 3°';
+			} else if (kind === 'Synastry' || kind === 'Composite') {
 				if (!Number.isFinite(other)) {
 					p.tech = 'Transits';
 					return sky;
@@ -6974,7 +7026,7 @@
     : stamp(p.at) + ' · ' + p.caption.textContent;
 			const cells = p.cv.hidden
 				? rows18(p.data)
-				: planetRows18(p.sky10, p.cusps10, names, fullSigns, ['Composite', 'Solar arc'].includes(p.method.value));
+				: planetRows18(p.sky10, p.cusps10, names, fullSigns, p.derived21 || ['Composite', 'Solar arc'].includes(p.method.value));
 			return {
 				title,
 				caption,
@@ -7052,7 +7104,7 @@
 			}
 			function download(url, ext) {
 				const a = document.createElement('a');
-				a.download = 'NatalView-V20.' + ext;
+				a.download = 'NatalView-V21.' + ext;
 				a.href = url;
 				a.click();
 			}
@@ -7383,7 +7435,7 @@
 							'Every natal planet moves by the same angle as the progressed Sun. The inner ring stays fixed.',
 						'Solar return':
 							'The Sun has reached its birth longitude. Houses are recalculated at the birth location for this instant.'
-					}[p.tech]
+					}[p.tech] ?? (describe21(p.tech) + ' The outer positions are compared with the natal chart inside. The count uses five major aspects within 3°. The list uses your configured aspects and orbs.')
 				);
 				const filtered = links.filter((l) => selected < 0 || l.i === selected || (!paired && l.j === selected));
 				tag('Closest contacts');
@@ -7838,7 +7890,8 @@
 			const choices = Object.keys(zodiacModes16).filter((k) => k !== 'Tropical' || !traditions16.includes(p.kind));
 			panel5(
 				'Zodiac · ' + p.kind,
-				'<p>Only this pane changes. Sidereal positions use the selected ayanamsa.</p><div class="list7">' +
+				'<p>' + (related21(p).length > 1 ? 'All derived panes change together.' : 'Only this pane changes.') +
+				' Sidereal positions use the selected ayanamsa.</p><div class="list7">' +
 					choices
 						.map(
 							(k) =>
@@ -7850,9 +7903,11 @@
 			for (const b of $('labcontent').querySelectorAll('[data-zodiac]'))
 				b.onclick = () => {
 					remember8();
-					p.zodiac16 = b.dataset.zodiac;
-					p.key = '';
-					p.cache = p.localPin = null;
+					for (const q of related21(p)) {
+						q.zodiac16 = b.dataset.zodiac;
+						q.key = '';
+						q.cache = q.localPin = null;
+					}
 					$('lab').close();
 					render();
 				};
@@ -7877,6 +7932,7 @@
 		];
 		const layouts7 = {
 			Timing: ['Wheel', 'Time lords', 'Directions'],
+			'Derived charts': ['Wheel', 'Connections', 'Positions'],
 			'Birth time study': ['Wheel', 'Wheel', 'Rectification'],
 			'Zodiac comparison': ['Wheel', 'Wheel', 'Positions', 'Positions'],
 			Jyotish: ['Rashi', 'Navamsa', 'Nakshatras', 'Vimshottari'],
@@ -8209,6 +8265,10 @@
 						p.zodiac16 = i % 2 ? 'Lahiri' : 'Tropical';
 						p.natalOnly = true;
 					}
+					if (!kinds && name === 'Derived charts') {
+						p.tech = 'Draconic';
+						p.linked21 = true;
+					}
 					if (!kinds && name === 'Timing' && i === 0) p.tech = 'Solar arc';
 					if (!kinds && name === 'Birth time study' && i < 2) {
 						p.natalOnly = true;
@@ -8226,7 +8286,10 @@
 						p.minutes17 = 0;
  if(+$('wheel15').dataset.index===i)$('wheel15').close();
 						if (inspectors9.has(p)) closeFloat8(p);
-						if (!compatible10(types7.indexOf(p.kind), p.tech)) p.tech = 'Transits';
+						if (!compatible10(types7.indexOf(p.kind), p.tech)) {
+							p.tech = 'Transits';
+							p.linked21 = false;
+						}
 						p.anchor = null;
 						p.cache = null;
 						$('layout7').value = 'Custom';
@@ -8985,6 +9048,7 @@
 			const { data, mode } = p;
 			const linked17 = mode === 44 && panes.some((q) => trialMatch17(p, q));
 			const key = [
+				p.tech,
 				linked17,
 				p.minutes17,
 				frame16,
@@ -9087,6 +9151,14 @@
 					selected: focusPoint >= 0 ? focusPoint : selected,
 					degrees
 				});
+			} else if (mode === 9 && p.derived21) {
+				body = '<h3>' + p.tech + '</h3><p>' + describe21(p.tech) + '</p>' +
+					sky.map(({ lon, offset }, i) => button(i,
+						'<small class="offset21">Natal ' + degrees(natal[i] % 30) + ' ' + zodiac(natal[i]) +
+						'<br> Derived ' + degrees(lon % 30) + ' ' + zodiac(lon) +
+						'<br> Shift ' + (offset < 0 ? '−' : '+') + degrees(Math.abs(offset)) + '</small>'
+					)).join('');
+				caption = p.tech;
 			} else if (mode === 9) {
 				const points = pointsNatal.concat(
 					houses ? pointsNatal.slice(14).map((p) => ({ lon: (p.lon + 180) % 360, speed: 0 })) : []
@@ -11796,6 +11868,7 @@
 				charts: charts10,
 				saved: savedCharts18,
 				journal: () => openJournal19(),
+				derived: () => layout7('Derived charts'),
 				zodiac: () => chooseZodiac16(current13()),
 				dashboard: () => {
 					if (studioOn) open13('Dashboard');
@@ -11867,7 +11940,7 @@
 			const moment = scope.time;
 			const pane = current13();
 			for (const item of panes) item.el.classList.toggle('active15', item === pane);
-			$('jump15').disabled = scope.local && scope.readonly && !compatible10(pane.mode, 'Transits');
+			$('jump15').disabled = scope.local && scope.readonly && (pane.derived21 || !compatible10(pane.mode, 'Transits'));
 			const detached = scope.local || !!pane?.person || zodiac16(pane) !== 'Tropical';
 			$('scope15').hidden = !scope.local && !shared15;
 			$('scope15').textContent = shared15 ? 'Use pane clock' : 'Use shared timeline';

@@ -190,6 +190,7 @@ export function controls13({ get, views, open, method, tools, recent, clock }) {
 			['◫', 'Aspects', 10],
 			['◈', 'Analysis', 14],
 			['⌘', 'Connections', 15],
+			['◎', 'Derived charts', 'derived'],
 			['▤', 'Reading', 'read']
 		],
 		Time: [
