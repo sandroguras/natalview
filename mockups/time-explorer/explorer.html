@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" data-theme="dark">
 	<meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>
-		Time Explorer V24 · NatalView
+		Time Explorer V25 · NatalView
 	</title>
 	<style>
 		/*TOKENS*/
@@ -3607,6 +3607,26 @@
 				min-width: 44px;
 			}
 		}
+		.card25 {
+			display: flex;
+			align-items: center;
+			gap: 16px;
+			padding: 16px 10px;
+			background: radial-gradient(ellipse at left, color-mix(in srgb,var(--metal) 13%,transparent),transparent 80%);
+		}
+		.card25 > span {
+			font: 25px Cormorant;
+			color: var(--metal);
+			border: 1px solid currentColor;
+			border-radius: var(--control-radius);
+			outline: 1px solid var(--line);
+			outline-offset: -5px;
+			padding: 22px 12px;
+		}
+		.tarot25 .card25 h3 {font: 26px Cormorant; margin: 4px 0;}
+		.tarot25 small {display:block; margin-top:4px; color:var(--metal)}
+		.tarot25 time {font: 11px Plex; text-align:right; max-width:45%}
+		.tarot25 .list7 button {min-height:52px; white-space:normal}
 		#reading24 summary, #reading24 div {
 			padding: 12px;
 			border-bottom: 1px solid var(--line);
@@ -3832,7 +3852,7 @@
 	<div id="quick10" hidden></div>
 	<main>
 		<div class="heading">
-			<h1>Time Explorer <small class="micro">V24</small></h1>
+			<h1>Time Explorer <small class="micro">V25</small></h1>
 			<div id="layouts">
 				<button id="browse9" aria-expanded="false">☰ Library</button><button id="charts10">Charts</button
 				><button id="export9">Export</button>
@@ -3843,7 +3863,7 @@
 					<option>Observatory</option>
 					<option>Research</option>
 					<option>Instruments</option>
-					<option>Cycles</option><option>Zodiac comparison</option><option>Jyotish</option><option>Horizon atlas</option><option>World sky</option><option>Timing</option><option>Birth time study</option><option>Derived charts</option><option>Almanac</option><option>Fixed stars</option><option>Calendar wheel</option>
+					<option>Cycles</option><option>Zodiac comparison</option><option>Jyotish</option><option>Horizon atlas</option><option>World sky</option><option>Timing</option><option>Birth time study</option><option>Derived charts</option><option>Almanac</option><option>Fixed stars</option><option>Calendar wheel</option><option>Tarot wheel</option>
 					<option>Custom</option></select
 				><select id="count7" aria-label="Panel count" hidden>
 					<option value="2">2 panes</option>
@@ -4310,6 +4330,10 @@
 		function draw(sky, colors) {
 			({ spots, marks } = drawScene(sky, colors, { W, H, c, mode, yaw, roll, zoom }));
 		}
+		const { tarot25, nextDecan25 } = (() => {
+			/*tarot25.mjs*/
+			return { tarot25, nextDecan25 };
+		})();
 		const bands24 = (() => {
 			/*rings24.mjs*/
 			return bands24;
@@ -4332,7 +4356,7 @@
 			for (const key of keys) {
 				if (!Object.hasOwn(extraLabels24,key)) continue;
 				try {
-					rings.set(key,bands24(key,{ms,birth:+date(birth),zone:chartData.zone || 'UTC',
+					rings.set(key,key === "tarot" ? tarot25() : bands24(key,{ms,birth:+date(birth),zone:chartData.zone || 'UTC',
 						shift,vedic,mansions:mansions16,month22,sun:sun24}));
 				} catch (error) {
 					if (!(error instanceof RangeError)) throw error;
@@ -4343,7 +4367,13 @@
 		}
 		function inspect24(p, selected) {
 			$('peek10').hidden = true;
-			panel5('Wheel rings','<p>Gold marks the Sun. Blue gates contain natal planets, rose gates contain moving planets and violet gates contain both. Month boundaries use solar longitude at local civil dates. The last month closes the circle. Vedic mansions use Lahiri on tropical wheels and the chosen frame on sidereal wheels.</p><div id="reading24"></div>');
+			const notes = ['Gold marks the Sun.'];
+			const rings = p.readings24;
+			if (rings?.has('tarot')) notes.push('Book T assigns a card to every 10°. W stands for Wands, P for Pentacles, S for Swords and C for Cups.');
+			if (rings?.has('gates')) notes.push('Blue gates contain natal planets, rose gates contain moving planets and violet gates contain both.');
+			if (rings?.has('hebrew') || rings?.has('numerology')) notes.push('Month boundaries use solar longitude at local civil dates. The last month closes the circle.');
+			if (rings?.has('vedic')) notes.push('Vedic mansions use Lahiri on tropical wheels and the chosen frame on sidereal wheels.');
+			panel5('Wheel rings','<p>'+notes.join(' ')+'</p><div id="reading24"></div>');
 			const root = $('reading24');
 			for (const [key,rows] of p.readings24 || []) {
 				const group = document.createElement('details');
@@ -4674,6 +4704,7 @@
 					const fontSize = clamp(R*0.044,9,15);
 					if (rows) {
 						const occupants = [];
+						if (key === 'tarot') occupants.push(rows[i].ruler + ' in ' + rows[i].sign);
 						if (birthGate) occupants.push('Natal '+names.filter((_,j)=>inside(natal[j])).join(', '));
 						if (movingGate) occupants.push('Moving '+names.filter((_,j)=>inside(sky[j].lon)).join(', '));
 						const row = {...rows[i], key, active, range:a.toFixed(2)+'° – '+(b%360).toFixed(2)+'° · '+frame16+(occupants.length?' · '+occupants.join(' · '):'')};
@@ -4685,7 +4716,7 @@
 							return radius>=inner && radius<inner+0.122 &&
 								((Math.atan2(dy,dx)/rad-base-a)%360+360)%360 < b-a;
 						}});
-						txt = String(row.label);
+						txt = String(key === 'tarot' ? row.short : row.label);
 						if (txt.length*fontSize*0.62>width-3) txt=String(row.short);
 						if (txt.length*fontSize*0.5>width-1) continue;
 					}
@@ -4698,7 +4729,7 @@
 						txt,
 						0,
 						0,
-						key === 'elements' ? elements[i % 4] : ink,
+						key === 'elements' ? elements[i % 4] : key === 'tarot' && !active ? elements[Math.floor(i/3)%4] : ink,
 						clamp(R * 0.044, 9, 15) + 'px Instrument'
 					);
 					c.restore();
@@ -7296,7 +7327,7 @@
 			}
 			function download(url, ext) {
 				const a = document.createElement('a');
-				a.download = 'NatalView-V24.' + ext;
+				a.download = 'NatalView-V25.' + ext;
 				a.href = url;
 				a.click();
 			}
@@ -7602,7 +7633,7 @@
 			target.replaceChildren();
 			if (p.mode >= 30) {
 				tag(p.kind);
-				para(p.mode === 46 ? 'Search names, aliases or designations. Each gap is the shortest difference in ecliptic longitude from a natal planet or angle. A longitude conjunction can be far apart in the sky. Select a star to mark matching wheels.' : p.mode === 45 ? 'Dates follow the selected civil time zone and browser calendar conventions. Days start at midnight. Choose a day for local noon or a lunar phase for its calculated instant.' : p.mode >= 42 ? guides17[p.mode - 42] : guide16[p.mode - 30]);
+				para(p.mode === 47 ? 'Book T pairs 36 numbered cards with the three ten-degree divisions of each sign. Choose a date to move to solar ingress in the selected zodiac.' : p.mode === 46 ? 'Search names, aliases or designations. Each gap is the shortest difference in ecliptic longitude from a natal planet or angle. A longitude conjunction can be far apart in the sky. Select a star to mark matching wheels.' : p.mode === 45 ? 'Dates follow the selected civil time zone and browser calendar conventions. Days start at midnight. Choose a day for local noon or a lunar phase for its calculated instant.' : p.mode >= 42 ? guides17[p.mode - 42] : guide16[p.mode - 30]);
 				para(p.caption.textContent);
 				for (const item of p.list || [])
 					on(item.text, () => {
@@ -8126,6 +8157,7 @@
 			Timing: ['Wheel', 'Time lords', 'Directions'],
 			'Fixed stars': ['Wheel', 'Stars'],
 			'Calendar wheel': ['Wheel', 'Calendars'],
+			'Tarot wheel': ['Wheel', 'Tarot decans'],
 			Almanac: ['Calendars', 'Wheel', 'Moon'],
 			'Derived charts': ['Wheel', 'Connections', 'Positions'],
 			'Birth time study': ['Wheel', 'Wheel', 'Rectification'],
@@ -8161,7 +8193,8 @@
 			...traditions16,
 			...timing17,
 			'Calendars',
-			'Stars'
+			'Stars',
+			'Tarot decans'
 		];
 		let saved7 = {},
 			cardPrefs = {},
@@ -8462,6 +8495,7 @@
 						p.zodiac16 = i % 2 ? 'Lahiri' : 'Tropical';
 						p.natalOnly = true;
 					}
+					if (!kinds && name === 'Tarot wheel' && i === 0) p.rings10 = ['decans','tarot'];
 					if (!kinds && name === 'Calendar wheel') {
 						if (i === 0) p.rings10 = ['gates','numerology','chinese','hebrew'];
 						else p.calendar22 = 'hebrew';
@@ -8677,6 +8711,13 @@
 						const b = e.target.closest('button');
 						if (!b) return;
 						stop();
+						if (p.mode === 47 && b.dataset.ingress25) {
+							remember8();
+							time8(p,Number(b.dataset.ingress25));
+							data.scrollTop = 0;
+							data.querySelector('[data-next25]')?.focus({preventScroll:true});
+							return;
+						}
 						if (p.mode === 45 && (b.dataset.visit22 || b.dataset.cycle22)) {
 							remember8();
 							if (b.dataset.visit22) time8(p, Number(b.dataset.visit22) / dayMs + epoch);
@@ -9354,7 +9395,47 @@
 			p.caption.textContent = day + ' · ' + zone;
 			p.key = key;
 		}
+		function tarotPane25(p,sky) {
+			const index = Math.floor(sky[0].lon / 10) % 36;
+			// A click lands exactly on the threshold. Once time advances, the previous
+			// crossing becomes the start of this decan instead of the one before it.
+			const nearStart = sky[0].lon%10 < 0.00002 && Math.floor(position(moment-1/86400,0).lon/10)!==index;
+			const key = ['tarot',frame16,index,Math.floor(moment),nearStart,p.natalOnly].join('/');
+			if (p.key === key) return;
+			const cards = tarot25();
+			const current = cards[index];
+			const solar = t => position(t,0).lon;
+			// Reuse the crossing list during playback within one solar decan.
+			const cacheKey = [frame16,index,Math.floor(moment/365)].join('/');
+			if (p.crossings25?.key !== cacheKey) {
+				const entries = [];
+				let t = moment;
+				for (let i=0;i<36;i++) {
+					const event = nextDecan25(t,solar);
+					if (!event || event.jd>hi) break;
+					entries.push(event);
+					t = event.jd;
+				}
+				p.crossings25 = {key:cacheKey,entries};
+			}
+			const { entries } = p.crossings25;
+			const previous = nextDecan25(moment,solar,-1);
+			const jump = (entry,label,next=false) => {
+				if (!entry || entry.jd<lo || entry.jd>hi) return '';
+				const card = cards[entry.index];
+				return '<button '+(next?'data-next25 ':'')+'data-ingress25="'+entry.jd+'"><span><strong>'+
+					label+card.label+'</strong><small>'+card.ruler+' in '+card.sign+' · '+(card.a%30)+'°</small></span><time>'+
+					stamp(entry.jd)+'</time></button>';
+			};
+			p.data.innerHTML = '<section class="tarot25"><div class="card25"><span>'+current.short+'</span><div><small>BOOK T · SUN</small><h3>'+
+				current.label+'</h3>'+current.ruler+' in '+current.sign+' · '+current.a%30+'° – '+((current.a%30)+10)+'°</div></div>'+
+				'<div class="list7">'+jump(previous,'‹ Previous · ')+
+				'<h3>Upcoming solar entries · UTC</h3>'+entries.map((entry,i)=>jump(entry,i===0?'Next · ':'',i===0)).join('')+'</div></section>';
+			p.caption.textContent = frame16 + ' · Select a date to move the clock';
+			p.key = key;
+		}
 		function dataPane7(p, sky, colors) {
+			if (p.mode === 47) return tarotPane25(p,sky);
 			if (p.mode === 46) return fixedStars23(p);
 			if (p.mode === 45) return calendarPane22(p);
 			const { data, mode } = p;

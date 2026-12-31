@@ -22,7 +22,8 @@ export const extraLabels24 = {
 	numerology: 'Numerology',
 	chinese: 'Chinese solar months',
 	hebrew: 'Hebrew months',
-	vedic: 'Vedic mansions'
+	vedic: 'Vedic mansions',
+	tarot: 'Tarot'
 };
 const wheelLabels24 = {
 	houses: 'Houses',
@@ -45,6 +46,7 @@ export function wheelEditor15(panel, p, remember, render, hasHouses) {
 	};
 	const presets = {
 		Minimal: [],
+		Tarot: ['decans', 'tarot'],
 		Classical: ['houses', 'rulers'],
 		Elements: ['elements', 'modalities'],
 		Calendars: ['gates', 'numerology', 'chinese', 'hebrew'],

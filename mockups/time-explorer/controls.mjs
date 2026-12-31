@@ -205,6 +205,7 @@ export function controls13({ get, views, open, method, tools, recent, clock }) {
 		],
 		Traditions: [
 			['▦', 'Calendars', 45],
+			['◇', 'Tarot decans', 47],
 			['✧', 'Nakshatras', 36],
 			['◫', 'Navamsa', 37],
 			['◷', 'Vimshottari', 38],

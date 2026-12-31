@@ -1,4 +1,4 @@
-# NatalView Time Explorer V24
+# NatalView Time Explorer V25
 
 Standalone English prototype. It is outside the SvelteKit application and its deployment routes. From the repository root with the locked npm dependencies installed, run
 
@@ -9,13 +9,17 @@ node --test mockups/time-explorer/*.test.mjs
 
 Open `.cache/Time-Explorer.html` locally. An optional first argument to the build script changes the output path. Edit `explorer.html` and the calculation modules here. The builder substitutes the marked comments with the modules, NatalView tokens, fonts, Three.js and the bundled Swiss Ephemeris engine and data. The generated file works offline.
 
+## V25 Tarot wheel
+
+Choose **Tarot wheel** for a paired wheel and solar timetable, or add **Tarot** in Layers. Each 10° decan has a numbered card and a planetary ruler following [Book T](https://benebellwen.com/wp-content/uploads/2013/02/mathers-and-felkin-golden-dawn-book-t-the-tarot-1888.pdf#page=24). Select a sector for its full name and range. Use **Traditions → Tarot decans** for the current card and up to 36 upcoming solar entries. Selecting a date moves the pane clock. Each pane uses its own zodiac, so choose the same zodiac in both for comparison.
+
 ## V24 Calendar wheel
 
 Choose **Calendar wheel** to compare the linked Hebrew calendar with a wheel. Use **Layers** to switch bands and **Inspect rings** to read every sector, including labels hidden when space is tight. Select a sector on the wheel to open its entry. The wheel editor supports reordering the bands.
 
 - The reference gate sequence starts with 41 at 302° tropical. Chinese solar months use twelve equal sectors starting with Tiger at 315°. These are separate from Chinese calendar dates.
 - Numerology uses the digital root of birth day, birth month, displayed year and Gregorian month added together. Hebrew and Gregorian month starts are projected using the Sun in the chart zone. The final sector closes at the first longitude, so the Hebrew band is a visual year cycle. Use Calendars for civil dates.
-- Vedic mansions use the selected sidereal frame, defaulting to Lahiri for tropical wheels. These are overlays, without a Tarot correspondence or a Human Design bodygraph.
+- Vedic mansions use the selected sidereal frame, defaulting to Lahiri for tropical wheels. These are overlays, without a Human Design bodygraph.
 
 ## Exploring the workspace
 
