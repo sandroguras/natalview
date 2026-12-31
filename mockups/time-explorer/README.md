@@ -1,4 +1,4 @@
-# NatalView Time Explorer V71
+# NatalView Time Explorer V72
 
 Standalone English prototype. It is outside the SvelteKit application and its deployment routes. From the repository root with the locked npm dependencies installed, run
 
@@ -8,6 +8,12 @@ node --test mockups/time-explorer/*.test.mjs
 ```
 
 Open `.cache/Time-Explorer.html` locally. An optional first argument to the build script changes the output path. Edit `explorer.html` and the calculation modules here. The builder substitutes the marked comments with the modules, NatalView tokens, fonts, Three.js and the bundled Swiss Ephemeris engine and data. The generated file works offline.
+
+## V72 Celestial circles
+
+**Wheels within wheels** pairs four concentric rings with the Milky Way view. The local geometric horizon, celestial equator of date, ecliptic of date and Galactic plane share the same centre. Radius is a visual aid. Astronomy Engine supplies the rotations. Swiss Ephemeris supplies tropical positions for the ten planets and named Bayer stars brighter than visual magnitude 5.
+
+Each star appears once on its nearest great circle if within the selected angular distance (5° by default). The planets always project to the ecliptic. Rotate by dragging or using arrow keys, zoom, choose a marker or isolate its circle. Hiding a circle removes its markers from the selector and CSV. The exported circle angles are azimuth east of north, right ascension in degrees, tropical longitude and Galactic longitude respectively. Distances are unsigned.
 
 ## V71 Solar activity
 
