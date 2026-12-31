@@ -1,4 +1,4 @@
-# NatalView Time Explorer V76
+# NatalView Time Explorer V77
 
 Standalone English prototype. It is outside the SvelteKit application and its deployment routes. From the repository root with the locked npm dependencies installed, run
 
@@ -8,6 +8,14 @@ node --test mockups/time-explorer/*.test.mjs
 ```
 
 Open `.cache/Time-Explorer.html` locally. An optional first argument to the build script changes the output path. Edit `explorer.html` and the calculation modules here. The builder substitutes the marked comments with the modules, NatalView tokens, fonts, Three.js and the bundled Swiss Ephemeris engine and data. The generated file works offline.
+
+## V77 Timing studio
+
+**Timeline** shares the clock with Connections and Tunnel. Select a band to read its interval and preview the start or end. Drag to seek, use up and down to change tracks and left and right to step across boundaries. Enter previews the start. CSV includes the full boundaries of all periods intersecting the viewport.
+
+Profections advance from the rising sign at UTC birthdays with twelve equal subdivisions. Firdaria uses birthdays and seven equal planetary sub-periods. The two nodes are undivided and come last unless the night option puts them after Mars. See [Firdaria](https://www.astro.com/astrowiki/en/Firdaria).
+
+[Zodiacal releasing](https://www.projecthindsight.com/articles/Zodiacal%20Releasing%20-%20John%20Kerry.pdf) uses the tropical lots of Spirit and Fortune, reversed by night. A complete minor circuit continues from the opposite sign. [Decennials](https://horoscopes.astro-seek.com/decennials-traditional-astrology-calculator) begin with the sect light and follow natal zodiac order in 129-month periods. The day track advances the opening lord every 129 days. Both techniques use 360-day years by default. Choosing 365.25 days scales all their subdivisions proportionally.
 
 ## V76 Local panorama
 
