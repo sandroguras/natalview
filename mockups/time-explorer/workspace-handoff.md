@@ -1,6 +1,14 @@
 # NatalView workspace goal
 
-Match Astrocogy SkyStudio across the agreed workflows in visual quality, functionality, interaction, accuracy and ease of use. Keep NatalView’s design and preserve three distinct surfaces — the main calculator, the standalone workspace and the separate detailed dashboard.
+Improve NatalView Time Explorer until it matches Astrocogy SkyStudio across the agreed workflows in visual quality, functionality, interaction, accuracy and ease of use. **V89 is the design and navigation reference for the main window.** Use SkyStudio to identify gaps and benchmark results. Preserve NatalView’s visual identity and all functionality added since V89.
+
+## Design and navigation
+
+- Keep the main calculator separate. Its Time Explorer link opens `/workspace/`, the V89 main window restored in commit `4540980`.
+- Preserve the left navigation and its groups, the top toolbar, the central Orbit, Tunnel, Side and Wheel controls, the large chart, the planet and transit list, the right chart tools and the bottom timeline and playback controls. Keep their order, proportions and responsive behavior unless the owner explicitly requests a redesign.
+- Keep the detailed dashboard at `/dashboard/`. Both Dashboard controls open that page. Never embed its cards or run its calculations behind the main chart.
+- Keep advanced timing tools at `/workspace/timing/`, reachable from the left menu. Preserve newer features such as wheel zoom, layer ordering and appearance presets. Carry the active chart and selected time between tools while keeping birth details on the device.
+- Fit new features into the existing controls or the relevant companion tool. If a proposed improvement would displace V89 navigation or shrink the main chart, preserve the layout and record the design decision for review.
 
 ## How we work
 
@@ -14,7 +22,9 @@ Match Astrocogy SkyStudio across the agreed workflows in visual quality, functio
 
 Keep one short handoff linking to feature reviews. Record what changed, decisions, open issues and the next priority. For each agreed workflow, compare equivalent inputs and settings in both tools. Record the NatalView revision, SkyStudio observation date or version, steps, expected and observed results, and supporting evidence. Mark each dimension matched, partial, missing or unverified. A visual match alone establishes only appearance.
 
-Finish when all agreed workflows have reproducible evidence of parity across applicable dimensions, the experience is consistent with NatalView and no critical issues remain. Keep unverified claims open.
+For main-window changes, compare against the original V89 prototype at the same viewport, theme and chart settings. Check the menus, chart, playback controls and interactions at 320, 390, 1280 and 1605 CSS pixels. Verify that the dashboard opens independently and that a round trip through the companion tools preserves the chart and selected minute.
+
+Finish when the agreed workflows have reproducible evidence of SkyStudio parity, the V89 design and navigation checks pass, newer functionality remains accessible, the tools stay separate and no critical issues remain. Keep unverified claims open.
 
 ## Current handoff
 
