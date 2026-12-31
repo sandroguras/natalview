@@ -411,6 +411,10 @@ const pl: Messages = {
 		pinPanel: 'Przypnij panel',
 		unpinPanel: 'Odepnij panel',
 		iconsOnly: 'Tylko ikony',
+		paneWidth: 'Szerokość głównego obszaru',
+		paneHeight: 'Wysokość górnego podglądu',
+		paneReset:
+			'Przeciągnij lub użyj klawiszy strzałek, aby zmienić rozmiar. Kliknij dwukrotnie lub naciśnij Enter, aby go zresetować.',
 		showLabels: 'Pokaż etykiety',
 		tools: 'Narzędzia czasu',
 		settings: 'Ustawienia horoskopu',

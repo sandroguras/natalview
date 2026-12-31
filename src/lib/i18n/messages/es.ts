@@ -390,6 +390,10 @@ const es: Messages = {
 		pinPanel: 'Fijar panel',
 		unpinPanel: 'Desfijar panel',
 		iconsOnly: 'Solo iconos',
+		paneWidth: 'Ancho del panel principal',
+		paneHeight: 'Altura de la vista previa superior',
+		paneReset:
+			'Arrastra o usa las teclas de flecha para cambiar el tamaño. Haz doble clic o pulsa Intro para restablecerlo.',
 		showLabels: 'Mostrar etiquetas',
 		tools: 'Herramientas de tiempo',
 		settings: 'Ajustes de la carta',

@@ -232,3 +232,15 @@ The keyboard and resize checks exercise label changes, focus retention, restored
 Next, let people resize the boundary between the main plot and its previews, including a keyboard reset. Test dense contact lists and short desktop windows before adding more controls.
 
 Local handoff from Codex and Claude Code on codex/time-explorer-milestones. Claude implemented rail controls, compact actions and translations. Codex integrated layout and preferences, active navigation, the shared aspect control and browser checks.
+
+## V105 · Resizable chart panes
+
+Focused layouts with at least 52rem of chart space now support dragging the vertical divider to resize the main pane and the horizontal divider to balance the two previews. Two-pane layouts omit the second handle. Tab focuses a divider, arrows adjust one percentage point, Shift plus arrows adjust five, Home and End use the current limits, and Enter or double-click resets that axis. Escape cancels a drag.
+
+The browser stores only two percentages for this feature. If opening a panel limits the preferred width, cancelling a drag preserves the original preference. Narrow screens retain the single focused chart. This is a NatalView layout choice. We have not verified equivalent gestures in SkyStudio.
+
+Chrome checks covered pointer capture, keyboard and mouse changes, a saved split across reloads, 320px fallback, German and English emulated touch with cancellation and forced colours, plus 14 flows per suite for resizing, compact panels, pinning and the linked wheel. Physical tablet and Safari checks remain outstanding.
+
+For the next comparison, inspect the selected-day dashboard against the app. Verify which cards exist outside the standalone prototype and whether a selected transit can move the shared clock to its exact minute.
+
+Local handoff from Codex with Claude Code for the separator and translations.

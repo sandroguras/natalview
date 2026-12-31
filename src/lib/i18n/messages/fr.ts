@@ -416,6 +416,10 @@ const fr: Messages = {
 		pinPanel: 'Épingler le panneau',
 		unpinPanel: 'Désépingler le panneau',
 		iconsOnly: 'Icônes seules',
+		paneWidth: 'Largeur du volet principal',
+		paneHeight: 'Hauteur de l’aperçu supérieur',
+		paneReset:
+			'Faites glisser ou utilisez les touches fléchées pour redimensionner. Double-cliquez ou appuyez sur Entrée pour réinitialiser.',
 		showLabels: 'Afficher les libellés',
 		tools: 'Outils temporels',
 		settings: 'Réglages du thème',

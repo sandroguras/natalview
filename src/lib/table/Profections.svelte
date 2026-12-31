@@ -1,6 +1,8 @@
 <script lang="ts">
 	import { type TunnelSpan, type ComparisonMode } from './timingOptions';
 	import { onMount, tick, type ComponentProps } from 'svelte';
+	import TimingDivider from './TimingDivider.svelte';
+	import { paneRange, readSplit, saveSplit } from './timingSplit';
 	import TimingLayout from './TimingLayout.svelte';
 	import TimingTools from './TimingTools.svelte';
 	import TimingSettings from './TimingSettings.svelte';
@@ -47,6 +49,8 @@
 	let pins = $state<TimingTool[]>([]);
 	onMount(() => {
 		pins = savedPins();
+		preferredWidth = readSplit('width');
+		preferredHeight = readSplit('height');
 	});
 	let dock = $state<AngleDock>();
 	let search = $state<ElectionSearch>();
@@ -123,6 +127,13 @@
 	const hasBands = $derived(!!year && !!month);
 	const focus = $derived((chosen === 'bands' && !hasBands) || (chosen === 'tunnel' && !covered) ? 'all' : chosen);
 
+	let preferredWidth = $state(60);
+	let preferredHeight = $state(50);
+	let spanX = $state(0);
+	let spanY = $state(0);
+	let scale = $state(0);
+	const columns = $derived(paneRange('width', preferredWidth, spanX, scale / 10));
+	const rows = $derived(paneRange('height', preferredHeight, spanY, scale / 10));
 	let workspace = $state<HTMLDivElement>();
 	let switchHeight = $state(0);
 	async function arrange(next: Focus) {
@@ -374,11 +385,38 @@
 			{/snippet}
 			<div
 				class="workspace"
+				style:--split-x={columns.value / 100}
+				style:--split-y={rows.value / 100}
 				bind:this={workspace}
 				class:focused={focus !== 'all'}
 				data-focus={focus}
 				class:pair={!hasBands || !covered}
 			>
+				{#if focus !== 'all'}
+					<div class="measure" aria-hidden="true" bind:offsetWidth={spanX} bind:offsetHeight={spanY}>
+						<span bind:offsetWidth={scale}></span>
+					</div>
+					<div class="divider vertical">
+						<TimingDivider
+							{...columns}
+							change={(value, commit) => {
+								preferredWidth = value;
+								if (commit) saveSplit('width', value);
+							}}
+						/>
+					</div>
+					{#if hasBands && covered}
+						<div class="divider horizontal">
+							<TimingDivider
+								{...rows}
+								change={(value, commit) => {
+									preferredHeight = value;
+									if (commit) saveSplit('height', value);
+								}}
+							/>
+						</div>
+					{/if}
+				{/if}
 				<div class="overview">
 					<div class="finder">
 						<ElectionSearch
@@ -832,6 +870,10 @@
 		margin: 0;
 		grid-area: 1 / 1;
 	}
+	.measure,
+	.divider {
+		display: none;
+	}
 	@container (width < 52rem) {
 		.focused [data-pane]:not(.primary) {
 			display: none;
@@ -840,9 +882,38 @@
 	@container (min-width: 52rem) {
 		.workspace.focused {
 			--room: max(32rem, calc(100svh - var(--bar) - var(--switch) - var(--dock) - 1rem));
-			grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-			grid-template-rows: repeat(2, calc((var(--room) - 0.75rem) / 2)) auto auto;
+			--usable: calc(var(--room) - 0.75rem);
+			--lower: calc(var(--usable) * (1 - var(--split-y)));
+			grid-template-columns: calc((100% - 0.75rem) * var(--split-x)) minmax(0, 1fr);
+			grid-template-rows: calc(var(--usable) * var(--split-y)) var(--lower) auto auto;
 			gap: 0.75rem;
+		}
+		.measure {
+			display: block;
+			grid-area: 1 / 1 / 3 / 3;
+			visibility: hidden;
+			width: calc(100% - 0.75rem);
+			height: var(--usable);
+		}
+		.measure span {
+			display: block;
+			width: 10rem;
+		}
+		.divider {
+			display: grid;
+			z-index: 1;
+		}
+		.vertical {
+			grid-area: 1 / 1 / 3 / 2;
+			justify-self: end;
+			width: 0.75rem;
+			margin-right: -0.75rem;
+		}
+		.horizontal {
+			grid-area: 1 / 2;
+			align-self: end;
+			height: 0.75rem;
+			margin-bottom: -0.75rem;
 		}
 		.focused .finder {
 			grid-row: 3;
@@ -885,10 +956,10 @@
 		}
 		.focused:not(.pair) .sky:not(.primary) {
 			container: mini-wheel / inline-size;
-			--wheel-preview: calc(var(--room) / 2 - 5.5rem);
+			--wheel-preview: calc(var(--lower) - 5.125rem);
 		}
 		.focused .transit-tunnel:not(.primary) {
-			--tunnel-height: clamp(9rem, calc(var(--room) / 2 - 6rem), 14rem);
+			--tunnel-height: clamp(9rem, calc(var(--lower) - 5.625rem), 14rem);
 		}
 	}
 	[data-pane]:focus-visible {

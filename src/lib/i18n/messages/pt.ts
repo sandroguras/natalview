@@ -391,6 +391,10 @@ const pt: Messages = {
 		pinPanel: 'Fixar painel',
 		unpinPanel: 'Desafixar painel',
 		iconsOnly: 'Só ícones',
+		paneWidth: 'Largura do painel principal',
+		paneHeight: 'Altura da prévia superior',
+		paneReset:
+			'Arraste ou use as teclas de seta para redimensionar. Clique duas vezes ou pressione Enter para redefinir.',
 		showLabels: 'Mostrar rótulos',
 		tools: 'Ferramentas de tempo',
 		settings: 'Configurações do mapa',

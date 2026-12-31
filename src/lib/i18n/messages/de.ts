@@ -408,6 +408,10 @@ const de: Messages = {
 		pinPanel: 'Panel anheften',
 		unpinPanel: 'Panel lösen',
 		iconsOnly: 'Nur Symbole',
+		paneWidth: 'Breite des Hauptbereichs',
+		paneHeight: 'Höhe der oberen Vorschau',
+		paneReset:
+			'Zieh oder nutze die Pfeiltasten, um die Größe zu ändern. Doppelklicke oder drücke die Eingabetaste, um sie zurückzusetzen.',
 		showLabels: 'Beschriftungen anzeigen',
 		tools: 'Zeitwerkzeuge',
 		settings: 'Horoskopeinstellungen',

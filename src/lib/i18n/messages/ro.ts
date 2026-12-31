@@ -405,6 +405,10 @@ const ro: Messages = {
 		pinPanel: 'Fixează panoul',
 		unpinPanel: 'Anulează fixarea panoului',
 		iconsOnly: 'Doar pictograme',
+		paneWidth: 'Lățimea panoului principal',
+		paneHeight: 'Înălțimea previzualizării de sus',
+		paneReset:
+			'Trage sau folosește tastele săgeți pentru a redimensiona. Dă dublu clic sau apasă Enter pentru a reseta.',
 		showLabels: 'Afișează etichetele',
 		tools: 'Instrumente de timp',
 		settings: 'Setările hărții',

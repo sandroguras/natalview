@@ -376,6 +376,10 @@ const tr: Messages = {
 		pinPanel: 'Paneli sabitle',
 		unpinPanel: 'Panel sabitlemesini kaldır',
 		iconsOnly: 'Yalnızca simgeler',
+		paneWidth: 'Ana bölme genişliği',
+		paneHeight: 'Üst önizleme yüksekliği',
+		paneReset:
+			'Yeniden boyutlandırmak için sürükle veya ok tuşlarını kullan. Sıfırlamak için çift tıkla veya Enter’a bas.',
 		showLabels: 'Etiketleri göster',
 		tools: 'Zamanlama araçları',
 		settings: 'Harita ayarları',
