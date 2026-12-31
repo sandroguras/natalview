@@ -1,4 +1,4 @@
-# NatalView Time Explorer V15
+# NatalView Time Explorer V16
 
 Standalone English prototype. It is outside the SvelteKit application and its deployment routes. From the repository root with the locked npm dependencies installed, run
 
@@ -22,6 +22,14 @@ Open `.cache/Time-Explorer.html` locally. An optional first argument to the buil
 - **Charts** creates up to 26 lettered charts in this tab. In the gear menu for A, select the other chart to compare. For B onward the other chart is A. Saved layouts retain letter assignments where available. Reloading clears chart details.
 - Right-click a scene for point actions. Use the Wheel gear for a minimal display or toggle individual rings. Threads offers 10, 30 and 100 years. The transport includes UTC time, hour and day windows and minute and hour playback speeds.
 - Readings combine conventional astrological themes with measured angles and calculated events. The sign-change scan samples every day (six hours for the Moon) and may miss a very brief reversal near a boundary.
+
+## V16 workspaces
+
+- Open **Layers** inside a Wheel, Orbit, Tunnel or Side pane to change the natal overlay where available. The Wheel also has independent point and ring switches. Escape closes the picker. Save the layout to keep these settings.
+
+- **Zodiac comparison** pairs two natal wheels with their position tables. Each pane has its own zodiac button. Choose Tropical, Lahiri, Raman or Fagan-Bradley. The AC and MC ruler and sign jumps use the selected pane’s zodiac. Shared tropical transit markers are disabled for sidereal panes.
+- **Jyotish** opens Rashi, Navamsa, Nakshatras and Vimshottari. Use the Traditions sidebar for Drishti or Dignities. These views default to Lahiri, use the true lunar node and share NatalView’s Vedic calculations. Select a major or minor period to preview its start.
+- **Horizon atlas** compares four projections of the local sky. Their geometry uses true altitude and north-based azimuth. **World sky** combines natal cartography, local directions and a rolling 24-hour event list. Rise and set times include the Swiss Ephemeris standard refraction model, so they can differ from geometric horizon crossings. Events use UTC.
 
 ## V15 interactions
 

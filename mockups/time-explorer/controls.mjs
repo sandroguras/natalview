@@ -155,6 +155,8 @@ export function controls13({ get, views, open, method, tools, recent, clock }) {
 		'Chart views': [0, 1, 2, 3, 4, 9, 10, 14, 15, 19, 22],
 		'Life & time': [6, 11, 13, 16, 20, 23, 24, 25],
 		'Sky & planets': [5, 7, 8, 18, 21, 26, 27],
+		'Local sky': [30, 31, 32, 33, 34, 35],
+		Jyotish: [36, 37, 38, 39, 40, 41],
 		'Moon & eclipses': [12, 17, 28]
 	})) {
 		const d = document.createElement('details'),
@@ -176,6 +178,7 @@ export function controls13({ get, views, open, method, tools, recent, clock }) {
 		Chart: [
 			['♙', 'Birth data', 'edit'],
 			['△', 'Method', 'method'],
+			['☉', 'Zodiac', 'zodiac'],
 			['◎', 'Rings', 'rings'],
 			['⚙', 'View options', 'options'],
 			['◐', 'Light / dark', 'theme']
@@ -193,6 +196,14 @@ export function controls13({ get, views, open, method, tools, recent, clock }) {
 			['☽', 'Moon calendar', 'cal'],
 			['◒', 'Eclipses', 'eclipses'],
 			['⌕', 'Find a moment', 'finder']
+		],
+		Traditions: [
+			['✧', 'Nakshatras', 36],
+			['◫', 'Navamsa', 37],
+			['◷', 'Vimshottari', 38],
+			['◇', 'Drishti', 39],
+			['♛', 'Dignities', 40],
+			['▦', 'Rashi', 41]
 		],
 		Workspace: [
 			['♙', 'Charts', 'charts'],

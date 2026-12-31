@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { buildSync } from 'esbuild';
+import en from '../../src/lib/i18n/messages/en.ts';
 const read = (f) => fs.readFileSync(f, 'utf8'),
 	b = (f) => fs.readFileSync(f).toString('base64'),
 	src = (f) => read(path.join(import.meta.dirname, f));
@@ -39,7 +40,29 @@ const three = buildSync({
 	format: 'iife',
 	minify: true
 }).outputFiles[0].text;
+// Bundle the same pure chart routines used by the main application. The
+// prototype passes in its own ephemeris results to avoid loading a second WASM.
+// The server ephemeris loader imports node:module. Tree shaking removes the unused loader from the browser bundle.
+const core16 = buildSync({
+	stdin: {
+		contents: `
+ export {buildDasha,currentPeriod} from './src/lib/vedic/dasha';
+ export {nakshatraOf,nakshatraLord,navamsaSign,signOf} from './src/lib/vedic/nakshatra';
+ export {findDrishti} from './src/lib/vedic/drishti';
+ export {dignityOf} from './src/lib/vedic/dignity';
+ export {buildLines,lineDistance,MAP_PLANETS} from './src/lib/astro/lines';
+ `,
+		resolveDir: process.cwd()
+	},
+	bundle: true,
+	write: false,
+	format: 'iife',
+	globalName: 'core16',
+	external: ['node:module'],
+	minify: true
+}).outputFiles[0].text;
 const html = src('explorer.html').replace(/\/\*([\w.-]+)\*\//g, (tag, key) => {
+	if (key === 'CORE16') return core16 + '\nconst mansions16=' + JSON.stringify(en.vedic.nakshatras) + ';';
 	if (key === 'LAND') return src('land.json').trim();
 	if (key === 'TOKENS') return tokens;
 	if (key === 'ENGINE') return engine;

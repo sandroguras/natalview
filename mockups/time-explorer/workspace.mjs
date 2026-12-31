@@ -165,3 +165,72 @@ export function nextChange15(start, end, state) {
 	}
 	return null;
 }
+
+// A compact layer picker stays attached to the pane while its camera changes.
+export function layers16(p, number, remember, render) {
+	const root = document.createElement('details');
+	root.className = 'layers16';
+	const title = document.createElement('summary');
+	title.textContent = 'Layers';
+	title.setAttribute('aria-label', 'Pane ' + number + ' layers');
+	root.append(title);
+	p.cv.parentElement.append(root);
+	const entries = [];
+	const keys = () => rings15(p.clean10 ? [] : (p.rings10 ?? ['houses']), !!p.cusps10);
+	for (const [id, label] of Object.entries({
+		natal: 'Natal chart',
+		points: 'Extra points',
+		houses: 'Houses',
+		decans: 'Decans',
+		elements: 'Elements',
+		modalities: 'Modalities',
+		rulers: 'Sign rulers'
+	})) {
+		const b = document.createElement('button');
+		b.textContent = label;
+		b.onclick = () => {
+			remember();
+			const next = b.getAttribute('aria-pressed') !== 'true';
+			if (id === 'natal') p.overlay16 = next;
+			else if (id === 'points') p.points16 = next;
+			else {
+				p.rings10 = next ? [...keys(), id] : keys().filter((k) => k !== id);
+				p.clean10 = !p.rings10.length;
+			}
+			render();
+		};
+		entries.push({ id, b });
+		root.append(b);
+	}
+	root.onkeydown = (e) => {
+		if (e.key === 'Escape') {
+			e.stopPropagation();
+			root.open = false;
+			title.focus();
+		}
+	};
+	root.onfocusout = (e) => {
+		if (!root.contains(e.relatedTarget)) root.open = false;
+	};
+	return (natal, points) => {
+		root.hidden = p.mode > 3;
+		if (root.hidden) {
+			root.open = false;
+			return;
+		}
+		for (const { id, b } of entries) {
+			const single = p.natalOnly || p.report9?.paired === false;
+			b.hidden =
+				id === 'natal'
+					? !!single
+					: id === 'points'
+						? p.mode !== 3 || !!single || !!p.clean10 || !!p.report9
+						: p.mode !== 3 || (id === 'houses' && !p.cusps10);
+			b.setAttribute(
+				'aria-pressed',
+				String(id === 'natal' ? natal : id === 'points' ? points : keys().includes(id))
+			);
+		}
+		root.hidden = entries.every(({ b }) => b.hidden);
+	};
+}
