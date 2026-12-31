@@ -1,4 +1,4 @@
-# NatalView Time Explorer V68
+# NatalView Time Explorer V69
 
 Standalone English prototype. It is outside the SvelteKit application and its deployment routes. From the repository root with the locked npm dependencies installed, run
 
@@ -8,6 +8,12 @@ node --test mockups/time-explorer/*.test.mjs
 ```
 
 Open `.cache/Time-Explorer.html` locally. An optional first argument to the build script changes the output path. Edit `explorer.html` and the calculation modules here. The builder substitutes the marked comments with the modules, NatalView tokens, fonts, Three.js and the bundled Swiss Ephemeris engine and data. The generated file works offline.
+
+## V69 World horizons
+
+**World horizons** pairs Every horizon with The light over you. The local horizon is a unit circle. Each named city is mapped to its own stereographically projected Hopf fibre relative to the chart location. The drawing samples city centres, with coincident locations merged and the exact antipodal projection singularity omitted. The rings show relationships between locations. Their sizes are not geographic distances.
+
+Pick a city or a planet, rotate the view or change the zoom. Planet positions above the home ring use the chart location. The readout and CSV compare geometric altitudes at the chart time using Swiss Ephemeris. The Sun is labelled on the edge within 1.5° of the horizon, in twilight below that band down to −18°, and otherwise in day or night. This visual classification does not model atmospheric refraction or terrain.
 
 ## V68 Zodiac knots
 

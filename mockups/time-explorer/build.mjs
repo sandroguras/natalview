@@ -66,6 +66,10 @@ const core16 = buildSync({
 }).outputFiles[0].text;
 const html = src('explorer.html').replace(/\/\*([\w.-]+)\*\//g, (tag, key) => {
 	if (key === 'CORE16') return core16 + '\nconst mansions16=' + JSON.stringify(en.vedic.nakshatras) + ';';
+	if (key === 'CITIES69')
+		return JSON.stringify(
+			JSON.parse(read('static/data/map/cities.json')).cities.map((row) => row.slice(0, 5))
+		).replaceAll('<', '\\u003c');
 	if (key === 'BORDERS50')
 		return JSON.stringify(boundaries50(read('node_modules/astronomy-engine/esm/astronomy.js')));
 	if (key === 'GW61') return JSON.stringify(src('gwtc61.csv'));
