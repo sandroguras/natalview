@@ -410,6 +410,8 @@ const pl: Messages = {
 		pinned: 'Przypięte',
 		pinPanel: 'Przypnij panel',
 		unpinPanel: 'Odepnij panel',
+		iconsOnly: 'Tylko ikony',
+		showLabels: 'Pokaż etykiety',
 		tools: 'Narzędzia czasu',
 		settings: 'Ustawienia horoskopu',
 		periods: 'Okresy',

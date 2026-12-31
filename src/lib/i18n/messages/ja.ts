@@ -357,6 +357,8 @@ const ja: Messages = {
 		pinned: '固定済み',
 		pinPanel: 'パネルを固定',
 		unpinPanel: 'パネルの固定を解除',
+		iconsOnly: 'アイコンのみ',
+		showLabels: 'ラベルを表示',
 		tools: '時期ツール',
 		settings: 'チャート設定',
 		periods: '期間',

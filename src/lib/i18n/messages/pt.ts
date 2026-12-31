@@ -390,6 +390,8 @@ const pt: Messages = {
 		pinned: 'Fixados',
 		pinPanel: 'Fixar painel',
 		unpinPanel: 'Desafixar painel',
+		iconsOnly: 'Só ícones',
+		showLabels: 'Mostrar rótulos',
 		tools: 'Ferramentas de tempo',
 		settings: 'Configurações do mapa',
 		periods: 'Períodos',

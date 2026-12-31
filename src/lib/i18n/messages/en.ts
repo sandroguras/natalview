@@ -370,6 +370,8 @@ const en = {
 		pinned: 'Pinned',
 		pinPanel: 'Pin panel',
 		unpinPanel: 'Unpin panel',
+		iconsOnly: 'Icons only',
+		showLabels: 'Show labels',
 		tools: 'Timing tools',
 		settings: 'Chart settings',
 		periods: 'Periods',

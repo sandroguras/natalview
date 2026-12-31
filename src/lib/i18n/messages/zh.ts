@@ -351,6 +351,8 @@ const zh: Messages = {
 		pinned: '已固定',
 		pinPanel: '固定面板',
 		unpinPanel: '取消固定面板',
+		iconsOnly: '仅显示图标',
+		showLabels: '显示文字',
 		tools: '时间工具',
 		settings: '星盘设置',
 		periods: '时期',

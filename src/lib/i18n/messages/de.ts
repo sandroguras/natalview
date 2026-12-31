@@ -407,6 +407,8 @@ const de: Messages = {
 		pinned: 'Angeheftet',
 		pinPanel: 'Panel anheften',
 		unpinPanel: 'Panel lösen',
+		iconsOnly: 'Nur Symbole',
+		showLabels: 'Beschriftungen anzeigen',
 		tools: 'Zeitwerkzeuge',
 		settings: 'Horoskopeinstellungen',
 		periods: 'Perioden',

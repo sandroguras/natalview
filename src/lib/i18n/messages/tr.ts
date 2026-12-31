@@ -375,6 +375,8 @@ const tr: Messages = {
 		pinned: 'Sabitlenenler',
 		pinPanel: 'Paneli sabitle',
 		unpinPanel: 'Panel sabitlemesini kaldır',
+		iconsOnly: 'Yalnızca simgeler',
+		showLabels: 'Etiketleri göster',
 		tools: 'Zamanlama araçları',
 		settings: 'Harita ayarları',
 		periods: 'Dönemler',

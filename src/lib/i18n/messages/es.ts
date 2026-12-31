@@ -389,6 +389,8 @@ const es: Messages = {
 		pinned: 'Fijados',
 		pinPanel: 'Fijar panel',
 		unpinPanel: 'Desfijar panel',
+		iconsOnly: 'Solo iconos',
+		showLabels: 'Mostrar etiquetas',
 		tools: 'Herramientas de tiempo',
 		settings: 'Ajustes de la carta',
 		periods: 'Períodos',

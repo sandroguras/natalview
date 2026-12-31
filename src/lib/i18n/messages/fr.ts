@@ -415,6 +415,8 @@ const fr: Messages = {
 		pinned: 'Épinglés',
 		pinPanel: 'Épingler le panneau',
 		unpinPanel: 'Désépingler le panneau',
+		iconsOnly: 'Icônes seules',
+		showLabels: 'Afficher les libellés',
 		tools: 'Outils temporels',
 		settings: 'Réglages du thème',
 		periods: 'Périodes',

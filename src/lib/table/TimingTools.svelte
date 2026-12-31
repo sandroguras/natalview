@@ -6,13 +6,18 @@
 		tunnel,
 		hasFirdaria,
 		pins = $bindable(),
-		choose
+		choose,
+		current,
+		compact = false
 	}: {
 		bands: boolean;
 		tunnel: boolean;
 		hasFirdaria: boolean;
 		pins: TimingTool[];
 		choose: (tool: TimingTool) => void;
+		/** One column of icons for the collapsed rail. */
+		compact?: boolean;
+		current?: TimingTool;
 	} = $props();
 	const m = $derived(i18n.m);
 	const labels = $derived({
@@ -47,12 +52,22 @@
 		})
 	);
 	const shortcuts = $derived(pins.filter((id) => available.includes(id)));
+	/** Pinned tools lead and every tool appears once. */
+	const ordered = $derived([...shortcuts, ...available.filter((id) => !shortcuts.includes(id))]);
 </script>
 
 {#snippet launch(id: TimingTool)}
-	<button class="launch" type="button" data-tool={id} onclick={() => choose(id)}>
+	<button
+		class="launch"
+		type="button"
+		data-tool={id}
+		aria-current={current === id ? 'true' : undefined}
+		aria-label={compact ? labels[id] : undefined}
+		title={compact ? labels[id] : undefined}
+		onclick={() => choose(id)}
+	>
 		<svg viewBox="0 0 24 24" aria-hidden="true"><path d={icons[id]} /></svg>
-		{labels[id]}
+		{#if !compact}{labels[id]}{/if}
 	</button>
 {/snippet}
 {#snippet group(title: string, items: TimingTool[])}
@@ -79,19 +94,23 @@
 	{/if}
 {/snippet}
 
-<nav aria-label={m.timingTools.tools}>
-	{#if shortcuts.length}
-		<h3>{m.timingTools.pinned}</h3>
-		{#each shortcuts as tool (tool)}{@render launch(tool)}{/each}
+<nav class:compact aria-label={m.timingTools.tools}>
+	{#if compact}
+		{#each ordered as tool (tool)}{@render launch(tool)}{/each}
+	{:else}
+		{#if shortcuts.length}
+			<h3>{m.timingTools.pinned}</h3>
+			{#each shortcuts as tool (tool)}{@render launch(tool)}{/each}
+		{/if}
+		{@render group(
+			m.timingTools.explore,
+			available.filter((id) => ['search', 'bands', 'tunnel', 'wheel', 'angles'].includes(id))
+		)}
+		{@render group(
+			m.timingTools.periods,
+			available.filter((id) => ['cycle', 'months', 'firdaria', 'releasing'].includes(id))
+		)}
 	{/if}
-	{@render group(
-		m.timingTools.explore,
-		available.filter((id) => ['search', 'bands', 'tunnel', 'wheel', 'angles'].includes(id))
-	)}
-	{@render group(
-		m.timingTools.periods,
-		available.filter((id) => ['cycle', 'months', 'firdaria', 'releasing'].includes(id))
-	)}
 </nav>
 
 <style>
@@ -140,6 +159,7 @@
 		width: 1rem;
 		height: 1rem;
 	}
+	button[aria-current='true'],
 	button:hover,
 	button[aria-pressed='true'] {
 		background: var(--glow);
@@ -149,5 +169,17 @@
 	button:focus-visible {
 		outline: 2px solid var(--metal);
 		outline-offset: -2px;
+	}
+	.compact {
+		display: grid;
+		justify-items: center;
+		gap: 0.25rem;
+	}
+	.compact .launch {
+		box-sizing: border-box;
+		justify-content: center;
+		width: 2.75rem;
+		height: 2.75rem;
+		padding: 0;
 	}
 </style>

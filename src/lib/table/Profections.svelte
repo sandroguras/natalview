@@ -340,8 +340,10 @@
 		</div>
 		{#if !year || !month}<p>{m.directions.unknown}</p>{/if}
 		<TimingLayout bind:this={layout} bind:switchHeight>
-			{#snippet tools()}
+			{#snippet tools(compact: boolean)}
 				<TimingTools
+					{compact}
+					current={focus === 'all' ? undefined : focus}
 					bind:pins
 					bands={hasBands}
 					tunnel={covered}
@@ -352,8 +354,9 @@
 			{#snippet switcher()}
 				<TimingFocus value={focus} bands={hasBands} tunnel={covered} choose={arrange} />
 			{/snippet}
-			{#snippet settings()}
+			{#snippet settings(compact: boolean)}
 				<TimingSettings
+					{compact}
 					{chart}
 					{covered}
 					{hasBands}

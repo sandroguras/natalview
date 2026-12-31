@@ -220,3 +220,15 @@ At 1605 × 1260 the focused Chrome view with drawers closed displayed a 512px wh
 The pinned layout gives the main pane 517px versus 786px measured for the large SkyStudio canvas at this desktop width. Next, give the sidebars an icon-only state and use the freed space for the chart. Extra points in the separate wheels still have no matching moving track. SkyStudio's exact connection gestures and orb rules remain unverified.
 
 Local handoff from Codex and Claude Code.
+
+## V104 · Icon-only sidebars
+
+Both pinned panels can now hide or restore their labels independently. Each side remembers its display preference on this device. The left panel lists each available tool once, puts pinned tools first and marks the focused chart. The right panel retains the wheel, aspect overlay, ten planets and all three chart methods. Expand it for the time zone, range and period settings. Phone drawers always keep labels.
+
+At 1605 × 1260 in Chrome, switching both pinned panels to icons grew the primary pane from 519 to 785 CSS pixels. SkyStudio's large canvas measured 786px. This compares layout widths only. The two apps still allocate space differently inside each chart. NatalView keeps more room for its preview panes.
+
+The keyboard and resize checks exercise label changes, focus retention, restored preferences, full drawers at 320px and shared planet, aspect, method and clock state. The live clock advances at minute boundaries, so the focus regression selects a fixed time first. Physical touch, Safari and native review of translated controls remain outstanding.
+
+Next, let people resize the boundary between the main plot and its previews, including a keyboard reset. Test dense contact lists and short desktop windows before adding more controls.
+
+Local handoff from Codex and Claude Code on codex/time-explorer-milestones. Claude implemented rail controls, compact actions and translations. Codex integrated layout and preferences, active navigation, the shared aspect control and browser checks.

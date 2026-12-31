@@ -404,6 +404,8 @@ const ro: Messages = {
 		pinned: 'Fixate',
 		pinPanel: 'Fixează panoul',
 		unpinPanel: 'Anulează fixarea panoului',
+		iconsOnly: 'Doar pictograme',
+		showLabels: 'Afișează etichetele',
 		tools: 'Instrumente de timp',
 		settings: 'Setările hărții',
 		periods: 'Perioade',

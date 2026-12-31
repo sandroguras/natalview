@@ -397,6 +397,8 @@ const uk: Messages = {
 		pinned: 'Закріплені',
 		pinPanel: 'Закріпити панель',
 		unpinPanel: 'Відкріпити панель',
+		iconsOnly: 'Лише значки',
+		showLabels: 'Показати підписи',
 		tools: 'Інструменти часу',
 		settings: 'Налаштування карти',
 		periods: 'Періоди',

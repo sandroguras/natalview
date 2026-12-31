@@ -3,11 +3,11 @@
 	import { i18n } from '$lib/i18n/locale.svelte';
 	import TimingTray from './TimingTray.svelte';
 	import TimingRail from './TimingRail.svelte';
-	import { changeRails, readRails, type Side } from './timingRails';
+	import { changeRails, readRails, visibleRails, type Side } from './timingRails';
 
 	interface Props {
-		tools: Snippet;
-		settings: Snippet;
+		tools: Snippet<[boolean]>;
+		settings: Snippet<[boolean]>;
 		switcher: Snippet;
 		children: Snippet;
 		switchHeight: number;
@@ -21,10 +21,24 @@
 	let grid = $state<HTMLDivElement>();
 	let capacity = $state(0);
 	let priority = $state<Side[]>([]);
+	let compact = $state<Side[]>([]);
+	const leftIcons = $derived(compact.includes('left'));
+	const rightIcons = $derived(compact.includes('right'));
+	async function toggleLabels(side: Side) {
+		// Expanding the older side may leave room for just that panel.
+		priority = changeRails(priority, side, true);
+		compact = changeRails(compact, side, !compact.includes(side), 'compact');
+		await tick();
+		// Align a partially visible chart, leaving readers who scrolled down to the tables in place.
+		if (grid && grid.getBoundingClientRect().top > parseFloat(getComputedStyle(grid).scrollMarginTop) + 1) {
+			grid.scrollIntoView({ block: 'start', behavior: 'instant' });
+		}
+	}
 	onMount(() => {
+		compact = readRails('compact');
 		priority = readRails();
 	});
-	const sides = $derived(priority.slice(0, capacity));
+	const sides = $derived(visibleRails(priority, compact, capacity));
 	const showLeft = $derived(sides.includes('left'));
 	const showRight = $derived(sides.includes('right'));
 	export function close() {
@@ -65,8 +79,9 @@
 		docked={showLeft}
 		canPin={capacity > 0}
 		toggle={() => toggle('left')}
-		children={tools}
-	/>
+	>
+		{@render tools(false)}
+	</TimingTray>
 	<div class="switcher">{@render switcher()}</div>
 	<TimingTray
 		bind:this={right}
@@ -75,12 +90,22 @@
 		docked={showRight}
 		canPin={capacity > 0}
 		toggle={() => toggle('right')}
-		children={settings}
-	/>
+	>
+		{@render settings(false)}
+	</TimingTray>
 </div>
-<div class="layout" class:left={showLeft} class:right={showRight} bind:this={grid}>
+<div class="layout" class:leftIcons class:rightIcons class:left={showLeft} class:right={showRight} bind:this={grid}>
 	{#if showLeft}
-		<TimingRail bind:this={leftRail} side="left" title={copy.tools} unpin={() => toggle('left')} children={tools} />
+		<TimingRail
+			bind:this={leftRail}
+			side="left"
+			title={copy.tools}
+			unpin={() => toggle('left')}
+			compact={leftIcons}
+			onCompact={() => toggleLabels('left')}
+		>
+			{@render tools(leftIcons)}
+		</TimingRail>
 	{/if}
 	<div class="center">{@render children()}</div>
 	{#if showRight}
@@ -89,8 +114,11 @@
 			side="right"
 			title={copy.settings}
 			unpin={() => toggle('right')}
-			children={settings}
-		/>
+			compact={rightIcons}
+			onCompact={() => toggleLabels('right')}
+		>
+			{@render settings(rightIcons)}
+		</TimingRail>
 	{/if}
 </div>
 
@@ -105,6 +133,12 @@
 	}
 	.right {
 		--right: 18rem;
+	}
+	.left.leftIcons {
+		--left: 4.5rem;
+	}
+	.right.rightIcons {
+		--right: 4.5rem;
 	}
 	.center {
 		grid-column: 2;
@@ -130,7 +164,8 @@
 		scroll-margin-top: var(--bar);
 	}
 	/* Measure the actual workspace in rem, including browser zoom and user font size.
-    Reserve 52rem for the plots and 18.75rem per panel including its gutter. */
+    Reserve 52rem for plots. Each rail needs 18.75rem or 5.25rem with its gutter.
+    Keep enough room to expand at least one rail even when both use icons. */
 	.capacity {
 		position: absolute;
 		width: 0;
@@ -147,9 +182,14 @@
 				width: 1px;
 			}
 		}
-		@container (min-width:89.5rem) {
+		@container (min-width:76rem) {
 			.capacity {
 				width: 2px;
+			}
+		}
+		@container (min-width:89.5rem) {
+			.capacity {
+				width: 3px;
 			}
 		}
 	}

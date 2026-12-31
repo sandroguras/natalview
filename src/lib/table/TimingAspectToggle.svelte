@@ -4,20 +4,32 @@
 	import { timingLimits } from './timingContacts';
 	import { formatOrb } from '$lib/astro/format';
 	import { ASPECT_GLYPHS } from '$lib/astro/glyphs';
-	let { connections = $bindable(), advanced }: { connections: boolean; advanced?: AdvancedSettings } = $props();
+	let {
+		connections = $bindable(),
+		advanced,
+		compact = false
+	}: { compact?: boolean; connections: boolean; advanced?: AdvancedSettings } = $props();
 	const limits = $derived(timingLimits(advanced));
 	const m = $derived(i18n.m);
 </script>
 
-<button type="button" class="aspect-toggle" aria-pressed={connections} onclick={() => (connections = !connections)}>
+<button
+	type="button"
+	class="aspect-toggle"
+	class:compact
+	aria-label={compact ? m.pair.crossTitle : undefined}
+	title={compact ? m.pair.crossTitle : undefined}
+	aria-pressed={connections}
+	onclick={() => (connections = !connections)}
+>
 	<svg viewBox="0 0 24 24" aria-hidden="true">
 		<circle cx="12" cy="12" r="10" />
 		<path d="M5 5 9 21 21 9Z" />
 	</svg>
-	{m.pair.crossTitle}
+	{#if !compact}{m.pair.crossTitle}{/if}
 </button>
 
-{#if connections}
+{#if connections && !compact}
 	<div class="limits">
 		{m.pair.orb}
 		{#each limits as { type, limit } (type)}
@@ -87,5 +99,13 @@
 		stroke: currentColor;
 		fill: none;
 		stroke-width: 1.5;
+	}
+	button.compact {
+		width: 2.75rem;
+		margin: 0;
+		padding: 0;
+	}
+	button.compact:focus-visible {
+		outline-offset: -3px;
 	}
 </style>

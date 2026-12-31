@@ -390,6 +390,8 @@ const it: Messages = {
 		pinned: 'In evidenza',
 		pinPanel: 'Fissa pannello',
 		unpinPanel: 'Sblocca pannello',
+		iconsOnly: 'Solo icone',
+		showLabels: 'Mostra etichette',
 		tools: 'Strumenti temporali',
 		settings: 'Impostazioni del tema',
 		periods: 'Periodi',

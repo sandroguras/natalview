@@ -385,6 +385,8 @@ const ru: Messages = {
 		pinned: 'Закреплённые',
 		pinPanel: 'Закрепить панель',
 		unpinPanel: 'Открепить панель',
+		iconsOnly: 'Только значки',
+		showLabels: 'Показать подписи',
 		tools: 'Инструменты времени',
 		settings: 'Настройки карты',
 		periods: 'Периоды',
