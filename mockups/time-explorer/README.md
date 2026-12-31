@@ -1,4 +1,4 @@
-# NatalView Time Explorer V62
+# NatalView Time Explorer V63
 
 Standalone English prototype. It is outside the SvelteKit application and its deployment routes. From the repository root with the locked npm dependencies installed, run
 
@@ -8,6 +8,12 @@ node --test mockups/time-explorer/*.test.mjs
 ```
 
 Open `.cache/Time-Explorer.html` locally. An optional first argument to the build script changes the output path. Edit `explorer.html` and the calculation modules here. The builder substitutes the marked comments with the modules, NatalView tokens, fonts, Three.js and the bundled Swiss Ephemeris engine and data. The generated file works offline.
+
+## V63 Orbital geometry
+
+Open **Orbital geometry** to pair Kepler’s nest with Why retrograde. Drag or use arrow keys to rotate the nest, step inward through the five solids, and inspect a planet by clicking it or using the orbit picker. Mercury, Venus, Mars, Jupiter and Saturn can also be selected in the adjacent pane. Earth is the observer there.
+
+The [historical nesting order](https://online-exhibitions.library.columbia.edu/exhibits/show/political_ecologies/item/4759) sets five ratios of circumradius to inradius. The reconstruction uses concentric spheres with zero thickness and defaults to Earth at 1 AU. The scale menu fits a sphere to a selected planet at the chart instant. Compare shows dashed circles for instantaneous Swiss Ephemeris heliocentric distances, projected into the orbital diagram. The planet markers use heliocentric longitudes on the model rings. The signed percentage is the model radius minus the chart distance, divided by that distance. CSV includes the model and chart distances, longitude, percentage and reference for all six bodies.
 
 ## V62 Cosmic scale
 
