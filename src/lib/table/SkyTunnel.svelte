@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { SPANS } from './timingOptions';
 	import { PLANETS, type Planet } from '$lib/astro/electionTypes';
 	import { BODY_GLYPHS, SIGN_GLYPHS, elementOf } from '$lib/astro/glyphs';
 	import { createTunnelTracks } from '$lib/astro/tunnelTracks';
@@ -8,6 +9,7 @@
 
 	interface Props {
 		zone: string;
+		days: (typeof SPANS)[number];
 		planet: BodyId | null;
 		chart: Chart;
 		/** Selected UTC minute, as a Julian day. It is the near rim of the tunnel. */
@@ -17,7 +19,7 @@
 		max: number;
 		choose: (jd: number) => void;
 	}
-	let { zone, planet = $bindable(), chart, moment, min, max, choose }: Props = $props();
+	let { days = $bindable(), zone, planet = $bindable(), chart, moment, min, max, choose }: Props = $props();
 
 	interface Spot {
 		/** Depth from 0 at the near rim to 1 at the far end. */
@@ -37,7 +39,6 @@
 		scale: number;
 	}
 
-	const SPANS = [30, 90, 365] as const;
 	const SIGNS = Array.from({ length: 12 }, (_, sign) => sign);
 	const EPOCH_JD = 2440587.5;
 	const DAY = 1440;
@@ -68,7 +69,6 @@
 	const m = $derived(i18n.m);
 	const intl = $derived(LOCALE_INFO[i18n.locale].intl);
 
-	let days = $state<(typeof SPANS)[number]>(90);
 	let rotation = $state(0);
 	let width = $state(0);
 	let height = $state(0);

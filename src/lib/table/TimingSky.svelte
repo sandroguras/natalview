@@ -1,8 +1,9 @@
 <script lang="ts">
+	import { MODES, type ComparisonMode } from './timingOptions';
 	import TimelineChevron from '$lib/transits/TimelineChevron.svelte';
 	import type ReturnChartsComponent from './ReturnCharts.svelte';
 	import { buildChart } from '$lib/astro/chart';
-	import { directionsAt, progressedInstant, type DirectionMode } from '$lib/astro/directions';
+	import { directionsAt, progressedInstant } from '$lib/astro/directions';
 	import { formatOrb } from '$lib/astro/format';
 	import { SKY_FROM, SKY_UNTIL } from '$lib/astro/electionMinutes';
 	import { tick } from 'svelte';
@@ -12,6 +13,7 @@
 
 	interface Props {
 		zone: string;
+		mode: ComparisonMode;
 		planet: BodyId | null;
 		chart: Chart;
 		/** Selected UTC minute, as a Julian day. */
@@ -19,16 +21,13 @@
 		/** Whether the panel around this one is open. Closed, nothing is calculated. */
 		active: boolean;
 	}
-	let { zone, planet = $bindable(), chart, moment, active }: Props = $props();
+	let { mode = $bindable(), zone, planet = $bindable(), chart, moment, active }: Props = $props();
 
 	/** Where the chart opens by itself: wide enough for the side column, high enough for the whole wheel. */
 	const ROOMY = '(min-width: 80em) and (min-height: 45em)';
 
-	type Mode = 'sky' | DirectionMode;
-	const MODES: readonly Mode[] = ['sky', 'progressed', 'arc'];
-
 	const m = $derived(i18n.m);
-	let mode = $state<Mode>('sky');
+
 	let open = $state(false);
 	let panel: HTMLDetailsElement;
 	export function expand() {

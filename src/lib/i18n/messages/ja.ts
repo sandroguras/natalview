@@ -352,6 +352,16 @@ const ja: Messages = {
 		north: 'ノースノード',
 		south: 'サウスノード'
 	},
+	timingTools: {
+		pin: '固定する',
+		pinned: '固定済み',
+		tools: '時期ツール',
+		settings: 'チャート設定',
+		periods: '期間',
+		explore: '探索',
+		display: '表示',
+		planet: '選択中の惑星'
+	},
 	timingFocus: {
 		title: 'メイン表示',
 		all: '全体',

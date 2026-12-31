@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
+	import { onMount, tick } from 'svelte';
 	import { createAngleTracks, type Angle } from '$lib/astro/angleTracks';
 	import { MINUTE } from '$lib/astro/electionMinutes';
 	import type { Chart } from '$lib/astro/types';
@@ -28,6 +28,13 @@
 	let speed = $state(10);
 	let angle = $state<Angle>('asc');
 	let expanded = $state(false);
+	let toggle = $state<HTMLButtonElement>();
+	export async function reveal() {
+		expanded = true;
+		await tick();
+		toggle?.focus({ preventScroll: true });
+		toggle?.scrollIntoView({ block: 'nearest' });
+	}
 
 	let playing = $state(false);
 	let previous = $state(0);
@@ -118,6 +125,7 @@
 	<div class="tools">
 		<button
 			class="toggle"
+			bind:this={toggle}
 			aria-controls={id}
 			aria-expanded={expanded}
 			title={expanded ? copy.hide : copy.show}

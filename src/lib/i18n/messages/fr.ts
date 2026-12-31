@@ -410,6 +410,16 @@ const fr: Messages = {
 		north: 'Nœud Nord',
 		south: 'Nœud Sud'
 	},
+	timingTools: {
+		pin: 'Épingler',
+		pinned: 'Épinglés',
+		tools: 'Outils temporels',
+		settings: 'Réglages du thème',
+		periods: 'Périodes',
+		explore: 'Explorer',
+		display: 'Affichage',
+		planet: 'Planète sélectionnée'
+	},
 	timingFocus: {
 		title: 'Vue principale',
 		all: 'Vue d’ensemble',

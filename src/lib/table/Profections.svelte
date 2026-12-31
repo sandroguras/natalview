@@ -1,5 +1,10 @@
 <script lang="ts">
+	import { type TunnelSpan, type ComparisonMode } from './timingOptions';
 	import { tick, type ComponentProps } from 'svelte';
+	import TimingTray from './TimingTray.svelte';
+	import TimingTools from './TimingTools.svelte';
+	import TimingSettings from './TimingSettings.svelte';
+	import type { TimingTool } from './timingPins';
 	import TimingFocus from './TimingFocus.svelte';
 	import AngleDock from './AngleDock.svelte';
 	import { SKY_FROM, SKY_UNTIL } from '$lib/astro/electionMinutes';
@@ -14,7 +19,7 @@
 	import TimelineRange from '$lib/transits/TimelineRange.svelte';
 	import { cursorAt, fromMinute, monthStart, toMinute } from '$lib/astro/profectionCursor';
 	import { birthday, MAX_PROFECTION_AGE, profectionYear, type ProfectionPeriod } from '$lib/astro/profections';
-	import type { NodeOrder } from '$lib/astro/firdaria';
+	import { isDayChart, type NodeOrder } from '$lib/astro/firdaria';
 	import type { Lot } from '$lib/astro/releasing';
 	import type { BodyId, Chart } from '$lib/astro/types';
 	import { i18n } from '$lib/i18n/locale.svelte';
@@ -38,6 +43,12 @@
 	const leap = $derived(instant(birth).getUTCMonth() === 1 && instant(birth).getUTCDate() === 29);
 	let open = $state(false);
 	let planet = $state<BodyId | null>(null);
+	let tools = $state<TimingTray>();
+	let settings = $state<TimingTray>();
+	let dock = $state<AngleDock>();
+	let search = $state<ElectionSearch>();
+	let mode = $state<ComparisonMode>('sky');
+	let days = $state<TunnelSpan>(90);
 	let comparison = $state<TimingSky>();
 	function showMatch(jd: number) {
 		pin(jd);
@@ -119,6 +130,31 @@
 		for (const pane of workspace.querySelectorAll<HTMLElement>('[data-pane]')) pane.scrollTop = 0;
 		workspace.scrollIntoView({ block: 'start', behavior: 'instant' });
 	}
+	async function navigate(tool: TimingTool) {
+		tools?.close();
+		settings?.close();
+		if (tool === 'angles') {
+			dock?.reveal();
+			return;
+		}
+		if (tool === 'tunnel' || tool === 'bands' || tool === 'wheel') {
+			await arrange(tool);
+			workspace?.querySelector<HTMLElement>('.primary')?.focus({ preventScroll: true });
+			return;
+		}
+		if (tool === 'search') search?.expand();
+		await tick();
+		const selector = {
+			search: '.finder summary',
+			cycle: '.cycle h3',
+			months: '.months h3',
+			firdaria: '.firdaria h3',
+			releasing: '.releasing h3'
+		}[tool];
+		const destination = workspace?.querySelector<HTMLElement>(selector);
+		destination?.focus({ preventScroll: true });
+		destination?.scrollIntoView({ block: 'start', behavior: 'instant' });
+	}
 	const cycle = $derived(
 		Array.from({ length: 12 }, (_, i) => age - (age % 12) + i).filter((n) => n <= MAX_PROFECTION_AGE)
 	);
@@ -175,11 +211,19 @@
 
 {#snippet transitTunnel()}
 	{#if loadTunnel}
-		<div class="transit-tunnel" data-pane="tunnel" class:primary={focus === 'tunnel'}>
+		<div
+			class="transit-tunnel"
+			tabindex="-1"
+			role="region"
+			aria-label={m.tunnel.title}
+			data-pane="tunnel"
+			class:primary={focus === 'tunnel'}
+		>
 			{#await loadTunnel}
 				<p role="status">{m.table.calculating}</p>
 			{:then module}
 				<module.default
+					bind:days
 					bind:planet
 					{zone}
 					{chart}
@@ -292,8 +336,34 @@
 			</div>
 		</div>
 		{#if !year || !month}<p>{m.directions.unknown}</p>{/if}
-		<div class="switcher" bind:offsetHeight={switchHeight}>
-			<TimingFocus value={focus} bands={hasBands} tunnel={covered} choose={arrange} />
+		<div class="instruments" bind:offsetHeight={switchHeight}>
+			<TimingTray bind:this={tools} side="left" title={m.timingTools.tools}>
+				<TimingTools
+					bands={hasBands}
+					tunnel={covered}
+					hasFirdaria={isDayChart(chart) !== null}
+					choose={navigate}
+				/>
+			</TimingTray>
+			<div class="switcher">
+				<TimingFocus value={focus} bands={hasBands} tunnel={covered} choose={arrange} />
+			</div>
+			<TimingTray bind:this={settings} side="right" title={m.timingTools.settings}>
+				<TimingSettings
+					{chart}
+					{covered}
+					{hasBands}
+					{placeZone}
+					bind:mode
+					bind:planet
+					bind:local
+					bind:lot
+					bind:yearDays
+					bind:nodes
+					bind:days
+					showWheel={() => navigate('wheel')}
+				/>
+			</TimingTray>
 		</div>
 		<div
 			class="workspace"
@@ -304,10 +374,24 @@
 		>
 			<div class="overview">
 				<div class="finder">
-					<ElectionSearch {chart} {first} {last} moment={minute} active={open} choose={showMatch} />
+					<ElectionSearch
+						bind:this={search}
+						{chart}
+						{first}
+						{last}
+						moment={minute}
+						active={open}
+						choose={showMatch}
+					/>
 				</div>
 				{#if year && month}
-					<div data-pane="bands" class:primary={focus === 'bands'}>
+					<div
+						tabindex="-1"
+						role="region"
+						aria-label={copy.overview}
+						data-pane="bands"
+						class:primary={focus === 'bands'}
+					>
 						<TimingOverview
 							{zone}
 							{chart}
@@ -322,13 +406,20 @@
 				{@render transitTunnel()}
 			</div>
 
-			<div class="sky" data-pane="wheel" class:primary={focus === 'wheel'}>
-				<TimingSky bind:planet {zone} bind:this={comparison} {chart} moment={minute} active={open} />
+			<div
+				class="sky"
+				tabindex="-1"
+				role="region"
+				aria-label={m.timingFocus.wheel}
+				data-pane="wheel"
+				class:primary={focus === 'wheel'}
+			>
+				<TimingSky bind:mode bind:planet {zone} bind:this={comparison} {chart} moment={minute} active={open} />
 			</div>
 			{#if year && month}<div class="main">
 					<div class="columns">
-						<section>
-							<h3>{copy.cycle}</h3>
+						<section class="cycle">
+							<h3 tabindex="-1">{copy.cycle}</h3>
 							<div class="grid">
 								{#each cycle as n (n)}
 									{@const sign = ((rising ?? 0) + n) % 12}
@@ -344,8 +435,8 @@
 							</div>
 							<div aria-live="polite">{@render period(year, copy.ruler)}</div>
 						</section>
-						<section>
-							<h3>{copy.months}</h3>
+						<section class="months">
+							<h3 tabindex="-1">{copy.months}</h3>
 							<div class="grid">
 								{#each year.months as segment, i (segment.start)}
 									<button
@@ -372,6 +463,7 @@
 		{#if covered && year && month}
 			<div class="dock" bind:offsetHeight={dockHeight}>
 				<AngleDock
+					bind:this={dock}
 					{chart}
 					{placeZone}
 					bind:local
@@ -705,7 +797,11 @@
 			}
 		}
 	}
-	.switcher {
+	.instruments {
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr) auto;
+		align-items: center;
+		gap: 0.375rem;
 		position: relative;
 		z-index: 2;
 		background: var(--panel);
@@ -713,7 +809,7 @@
 		scroll-margin-top: var(--bar);
 	}
 	@media (min-height: 40em) {
-		.switcher {
+		.instruments {
 			position: sticky;
 			top: var(--bar);
 		}
@@ -793,6 +889,16 @@
 		.focused .transit-tunnel:not(.primary) {
 			--tunnel-height: clamp(9rem, calc(var(--room) / 2 - 6rem), 14rem);
 		}
+	}
+	@container (max-width: 19rem) {
+		.instruments {
+			margin-inline: -1rem;
+			gap: 0;
+		}
+	}
+	[data-pane]:focus-visible {
+		outline: 2px solid var(--metal);
+		outline-offset: -2px;
 	}
 	/* Two grids of six 2.75rem buttons need this much. */
 	@container (max-width: 38.5rem) {

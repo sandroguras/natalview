@@ -380,6 +380,16 @@ const ru: Messages = {
 		north: 'Северный узел',
 		south: 'Южный узел'
 	},
+	timingTools: {
+		pin: 'Закрепить',
+		pinned: 'Закреплённые',
+		tools: 'Инструменты времени',
+		settings: 'Настройки карты',
+		periods: 'Периоды',
+		explore: 'Исследовать',
+		display: 'Отображение',
+		planet: 'Выбранная планета'
+	},
 	timingFocus: {
 		title: 'Основной вид',
 		all: 'Обзор',

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { NODE_ORDERS } from './timingOptions';
 	import { firdariaAt, firdariaLimit, isDayChart, type FirdariaRuler, type NodeOrder } from '$lib/astro/firdaria';
 	import { BODY_GLYPHS } from '$lib/astro/glyphs';
 	import { cursorAt, monthStart } from '$lib/astro/profectionCursor';
@@ -71,19 +72,18 @@
 {#if now}
 	<section class="firdaria" aria-labelledby="{id}-title">
 		<div class="head">
-			<h3 id="{id}-title">{copy.title}</h3>
+			<h3 tabindex="-1" id="{id}-title">{copy.title}</h3>
 			<span class="sect">{day ? copy.day : copy.night}</span>
 		</div>
 
 		{#if !day}
 			<div class="order" role="group" aria-labelledby="{id}-order">
 				<span id="{id}-order">{copy.order}</span>
-				<button type="button" aria-pressed={nodes === 'late'} onclick={() => (nodes = 'late')}>
-					{copy.late}
-				</button>
-				<button type="button" aria-pressed={nodes === 'early'} onclick={() => (nodes = 'early')}>
-					{copy.early}
-				</button>
+				{#each NODE_ORDERS as order (order)}
+					<button type="button" aria-pressed={nodes === order} onclick={() => (nodes = order)}>
+						{copy[order]}
+					</button>
+				{/each}
 			</div>
 		{/if}
 

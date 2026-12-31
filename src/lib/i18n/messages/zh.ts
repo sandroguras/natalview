@@ -346,6 +346,16 @@ const zh: Messages = {
 		north: '北交点',
 		south: '南交点'
 	},
+	timingTools: {
+		pin: '固定',
+		pinned: '已固定',
+		tools: '时间工具',
+		settings: '星盘设置',
+		periods: '时期',
+		explore: '探索',
+		display: '显示',
+		planet: '所选行星'
+	},
 	timingFocus: {
 		title: '主视图',
 		all: '概览',

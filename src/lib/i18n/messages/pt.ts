@@ -385,6 +385,16 @@ const pt: Messages = {
 		north: 'Nodo Norte',
 		south: 'Nodo Sul'
 	},
+	timingTools: {
+		pin: 'Fixar',
+		pinned: 'Fixados',
+		tools: 'Ferramentas de tempo',
+		settings: 'Configurações do mapa',
+		periods: 'Períodos',
+		explore: 'Explorar',
+		display: 'Exibição',
+		planet: 'Planeta selecionado'
+	},
 	timingFocus: {
 		title: 'Visualização principal',
 		all: 'Visão geral',

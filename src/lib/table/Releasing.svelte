@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { LOTS, YEAR_LENGTHS } from './timingOptions';
 	import { BODY_GLYPHS, SIGN_GLYPHS } from '$lib/astro/glyphs';
 	import { cursorAt, monthStart } from '$lib/astro/profectionCursor';
 	import { birthday, MAX_PROFECTION_AGE } from '$lib/astro/profections';
@@ -20,8 +21,6 @@
 	}
 	let { zone, chart, moment, choose, lot = $bindable(), yearDays = $bindable() }: Props = $props();
 
-	const LOTS: readonly Lot[] = ['spirit', 'fortune'];
-	const YEAR_LENGTHS = [360, 365.25] as const;
 	/** Start captions grow finer with each level, as the periods get shorter. */
 	const CAPTIONS: readonly Intl.DateTimeFormatOptions[] = [
 		{ year: 'numeric' },
@@ -136,7 +135,7 @@
 {/snippet}
 
 <section class="releasing" aria-labelledby="{id}-title">
-	<h3 id="{id}-title">{copy.title}</h3>
+	<h3 tabindex="-1" id="{id}-title">{copy.title}</h3>
 
 	{#if !levels.length}
 		<p>{copy.unknown}</p>

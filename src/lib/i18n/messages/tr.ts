@@ -370,6 +370,16 @@ const tr: Messages = {
 		north: 'Kuzey Düğümü',
 		south: 'Güney Düğümü'
 	},
+	timingTools: {
+		pin: 'Sabitle',
+		pinned: 'Sabitlenenler',
+		tools: 'Zamanlama araçları',
+		settings: 'Harita ayarları',
+		periods: 'Dönemler',
+		explore: 'Keşfet',
+		display: 'Görünüm',
+		planet: 'Seçili gezegen'
+	},
 	timingFocus: {
 		title: 'Ana görünüm',
 		all: 'Genel bakış',

@@ -186,3 +186,15 @@ Chrome checks covered all 13 locales, unknown time, light and dark themes, keybo
 Next, provide persistent access to grouped workspace tools and comparison settings. Preserve NatalView typography and control sizing, and keep the focus switcher reachable on phones.
 
 Local handoff from Codex with Claude Code for the focus control and translations.
+
+## V101 timing tools and chart settings
+
+The sticky workspace row now opens a tool list from the left and chart settings from the right. The left panel groups chart exploration and timing periods. It opens search, promotes an instrument, expands the angle tracks or moves keyboard focus to the chosen period heading. Pinning a tool adds a shortcut. Only the ordered tool identifiers are stored in this browser. A blocked store leaves the choices available during the current session.
+
+The right panel edits the same comparison method, planet, tunnel range, time display, lot, year length and night node order as the instruments. The available options follow the chart and date. Both panels are temporary dialogs. They preserve room for the linked charts when closed, but cannot yet stay open while interacting with the plots.
+
+Chrome checks covered six sets of 14 synthetic flows, with 13 locales and an unknown birth time. Extra checks covered day and night births, UTC, Tab, Escape, backdrop dismissal and a drag ending outside the panel. Tests used emulated touch and desktop Chrome. Native Safari focus restoration remains unverified.
+
+Next, give desktop users the option to keep a side panel open while editing and watching the charts. Check that resizing, pinning and unpinning retain the current selection and keep all active controls accessible. Retain temporary drawers on narrow screens.
+
+Local handoff from Codex with Claude Code for the tray, settings and translations.

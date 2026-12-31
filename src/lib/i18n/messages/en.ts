@@ -365,6 +365,16 @@ const en = {
 		north: 'North Node',
 		south: 'South Node'
 	},
+	timingTools: {
+		pin: 'Pin',
+		pinned: 'Pinned',
+		tools: 'Timing tools',
+		settings: 'Chart settings',
+		periods: 'Periods',
+		explore: 'Explore',
+		display: 'Display',
+		planet: 'Selected planet'
+	},
 	timingFocus: {
 		title: 'Focus view',
 		all: 'Overview',

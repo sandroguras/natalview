@@ -33,6 +33,9 @@
 	const min = $derived(Math.max(first, SKY_FROM));
 	const max = $derived(Math.min(last, SKY_UNTIL - MINUTE));
 	let open = $state(false);
+	export function expand() {
+		open = true;
+	}
 	let pinned = $state<string | null>(null);
 	const value = $derived(pinned ?? toMinute(Math.max(min, Math.min(moment, max))));
 	let days = $state(30);

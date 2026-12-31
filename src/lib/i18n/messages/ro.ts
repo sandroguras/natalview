@@ -399,6 +399,16 @@ const ro: Messages = {
 		north: 'Nodul Nord',
 		south: 'Nodul Sud'
 	},
+	timingTools: {
+		pin: 'Fixează',
+		pinned: 'Fixate',
+		tools: 'Instrumente de timp',
+		settings: 'Setările hărții',
+		periods: 'Perioade',
+		explore: 'Explorează',
+		display: 'Afișare',
+		planet: 'Planeta selectată'
+	},
 	timingFocus: {
 		title: 'Vizualizare principală',
 		all: 'Ansamblu',

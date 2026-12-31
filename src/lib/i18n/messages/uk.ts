@@ -392,6 +392,16 @@ const uk: Messages = {
 		north: 'Північний вузол',
 		south: 'Південний вузол'
 	},
+	timingTools: {
+		pin: 'Закріпити',
+		pinned: 'Закріплені',
+		tools: 'Інструменти часу',
+		settings: 'Налаштування карти',
+		periods: 'Періоди',
+		explore: 'Досліджувати',
+		display: 'Відображення',
+		planet: 'Вибрана планета'
+	},
 	timingFocus: {
 		title: 'Основний вигляд',
 		all: 'Огляд',

@@ -402,6 +402,16 @@ const de: Messages = {
 		north: 'Nördlicher Mondknoten',
 		south: 'Südlicher Mondknoten'
 	},
+	timingTools: {
+		pin: 'Anheften',
+		pinned: 'Angeheftet',
+		tools: 'Zeitwerkzeuge',
+		settings: 'Horoskopeinstellungen',
+		periods: 'Perioden',
+		explore: 'Erkunden',
+		display: 'Anzeige',
+		planet: 'Ausgewählter Planet'
+	},
 	timingFocus: {
 		title: 'Fokusansicht',
 		all: 'Übersicht',

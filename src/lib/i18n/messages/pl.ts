@@ -405,6 +405,16 @@ const pl: Messages = {
 		north: 'Węzeł Północny',
 		south: 'Węzeł Południowy'
 	},
+	timingTools: {
+		pin: 'Przypnij',
+		pinned: 'Przypięte',
+		tools: 'Narzędzia czasu',
+		settings: 'Ustawienia horoskopu',
+		periods: 'Okresy',
+		explore: 'Odkrywaj',
+		display: 'Wyświetlanie',
+		planet: 'Wybrana planeta'
+	},
 	timingFocus: {
 		title: 'Widok główny',
 		all: 'Przegląd',
