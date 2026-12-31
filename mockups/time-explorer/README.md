@@ -1,4 +1,4 @@
-# NatalView Time Explorer V42
+# NatalView Time Explorer V43
 
 Standalone English prototype. It is outside the SvelteKit application and its deployment routes. From the repository root with the locked npm dependencies installed, run
 
@@ -8,6 +8,12 @@ node --test mockups/time-explorer/*.test.mjs
 ```
 
 Open `.cache/Time-Explorer.html` locally. An optional first argument to the build script changes the output path. Edit `explorer.html` and the calculation modules here. The builder substitutes the marked comments with the modules, NatalView tokens, fonts, Three.js and the bundled Swiss Ephemeris engine and data. The generated file works offline.
+
+## V43 Chart clocks
+
+Choose **Birth** to inspect the recorded instant. **Hour check** shows the current rising interval in local time. Set uncertainty from zero to three hours either side. The rose arc covers that range and the highlighted bands show which signs can rise. Select the ring or jump to the current or next ingress. Each dial covers one Aries-to-Aries cycle, so its duration differs slightly from a civil day. Continuous rising intervals require a location below 66.5° absolute latitude.
+
+**Your clockwork** uses Swiss Ephemeris positions and speeds. The gearing is decorative. Drag around the centre to change the active instant by one, 30 or 365 days per turn. Select a planet to inspect its speed. Both panes support left and right arrows to step a minute or Shift with an arrow to step an hour. These adjustments leave birth data unchanged. CSV includes rising intervals or planetary speeds.
 
 ## V42 Chart patterns
 
