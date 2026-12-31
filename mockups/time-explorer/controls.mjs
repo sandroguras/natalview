@@ -164,7 +164,7 @@ export function controls13({ get, views, open, method, tools, recent, clock }) {
 	for (const [name, ids] of Object.entries({
 		'Chart views': [0, 1, 2, 3, 4, 9, 10, 14, 15, 19, 22, 65, 66, 67, 68, 77, 78],
 		'Life & time': [6, 11, 13, 16, 20, 23, 24, 25, 71, 72, 73, 74],
-		'Sky & planets': [5, 7, 8, 18, 21, 26, 27, 46, 57, 58, 59, 60, 69, 70, 79, 80, 85, 86],
+		'Sky & planets': [5, 7, 8, 18, 21, 26, 27, 46, 57, 58, 59, 60, 69, 70, 79, 80, 85, 86, 87, 88],
 		'Local sky': [30, 31, 32, 33, 34, 35, 49, 50, 51, 52, 53, 54, 55, 56],
 		Timing: [42, 43, 44, 45],
 		Jyotish: [36, 37, 38, 39, 40, 41],

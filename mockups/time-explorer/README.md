@@ -1,4 +1,4 @@
-# NatalView Time Explorer V52
+# NatalView Time Explorer V53
 
 Standalone English prototype. It is outside the SvelteKit application and its deployment routes. From the repository root with the locked npm dependencies installed, run
 
@@ -8,6 +8,14 @@ node --test mockups/time-explorer/*.test.mjs
 ```
 
 Open `.cache/Time-Explorer.html` locally. An optional first argument to the build script changes the output path. Edit `explorer.html` and the calculation modules here. The builder substitutes the marked comments with the modules, NatalView tokens, fonts, Three.js and the bundled Swiss Ephemeris engine and data. The generated file works offline.
+
+## V53 Twilight
+
+**Heliacal rising** estimates first morning or last evening visibility from the selected local mean solar date. Select a star on the dome or by name. Go to peak targets the current window and Next event advances to the following season. Swiss Ephemeris uses a standard unaided observer at sea level, 15 °C and 40% humidity. Visibility varies with weather, terrain and light pollution. Some stars have no event at the given latitude.
+
+**Zodiacal light** plots a schematic plume along 60° of ecliptic longitude from the Sun at −18° or −12° altitude. Compare morning and evening or jump to the 15th of any available month. Gold marks the steepest mid-month sample with the plume tip above the horizon. The Moon button finds the next such twilight within 31 days with the geocentric Moon below −1°. Times are displayed in UTC.
+
+**Voyage** eases between named distances and frames selections with a short rotation. The slider and reduced-motion preference bypass interpolation.
 
 ## V52 Light travel
 
