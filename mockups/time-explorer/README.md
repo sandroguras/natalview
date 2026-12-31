@@ -1,4 +1,4 @@
-# NatalView Time Explorer V18
+# NatalView Time Explorer V19
 
 Standalone English prototype. It is outside the SvelteKit application and its deployment routes. From the repository root with the locked npm dependencies installed, run
 
@@ -22,6 +22,12 @@ Open `.cache/Time-Explorer.html` locally. An optional first argument to the buil
 - **Charts** creates up to 26 lettered charts in this tab. In the gear menu for A, select the other chart to compare. For B onward the other chart is A. Saved layouts retain letter assignments where available. Reloading clears the lettered slots.
 - Right-click a scene for point actions. Use the Wheel gear for a minimal display or toggle individual rings. Threads offers 10, 30 and 100 years. The transport includes UTC time, hour and day windows and minute and hour playback speeds.
 - Readings combine conventional astrological themes with measured angles and calculated events. The sign-change scan samples every day (six hours for the Moon) and may miss a very brief reversal near a boundary.
+
+## V19 journal
+
+Open **Workspace → Journal** or the pencil on the timeline. Choose **New entry** to record the current clock time or enter another UTC instant. Save explicitly to keep a title, category, time and optional note in this browser profile. The journal is unencrypted and shared across charts on this origin. It does not store a chart reference. Deleting a saved chart leaves journal entries intact.
+
+Search by title or note and filter by category. Click a diamond on the ruler to find entries near that time. **Go to time** follows the active clock. A locked pane moves independently. For a natal pane, the shared timeline moves and the birth time remains fixed. Times are editable to the second. Close or cancel to discard unsaved changes.
 
 ## V18 chart library and reports
 

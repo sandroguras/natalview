@@ -212,6 +212,7 @@ export function controls13({ get, views, open, method, tools, recent, clock }) {
 		Workspace: [
 			['♙', 'Charts', 'charts'],
 			['▧', 'Saved charts', 'saved'],
+			['✎', 'Journal', 'journal'],
 			['▦', 'Layouts', 'library8'],
 			['⇩', 'Export', 'export9'],
 			['?', 'Learn', 'help'],

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" data-theme="dark">
 	<meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>
-		Time Explorer V18 · NatalView
+		Time Explorer V19 · NatalView
 	</title>
 	<style>
 		/*TOKENS*/
@@ -517,6 +517,47 @@
 			user-select: none;
 			background: linear-gradient(90deg, transparent, var(--bg2), transparent);
 		}
+		.ticks .event19 {
+			background: var(--ink);
+			transform: translateX(-50%) rotate(45deg);
+			width: 8px;
+			height: 8px;
+			top: 5px;
+			box-shadow: 0 0 6px var(--metal);
+		}
+		#journal19 :is(.actions19, .search19) {
+			display: flex;
+			gap: 8px;
+			flex-wrap: wrap;
+		}
+		#journal19 .search19 input {flex: 1 1 160px}
+		#journal19 .search19 select {width:auto}
+		#journal19 .search19[hidden] {display:none}
+		#journal19 form, #journal19 label {display:grid;gap:8px;min-width:0}
+		#journal19 form {gap:14px}
+		@media (max-width: 600px) {
+			#journal19 form {gap:10px}
+			#journal19 textarea {height: 90px}
+		}
+		#journal19 :is(button,input,select,textarea) {
+			min-height:44px;
+			min-width:0;
+			max-width:100%;
+			font:16px var(--sans);
+		}
+		#journal19 textarea {
+			resize:vertical;
+			padding:10px;
+			background:var(--bg2);
+			color:var(--ink);
+			border:1px solid var(--line);
+			border-radius:var(--control-radius);
+		}
+		#journal19 article {border-top:1px solid var(--line);padding:16px 0;overflow-wrap:anywhere}
+		#journal19 small {color:var(--metal)}
+		#journal19 h3 {margin:8px 0;font: 24px var(--serif)}
+		#journal19 article p {white-space:pre-wrap}
+		#journal19 button:is([type=submit], #new19) {background:var(--metal);color:var(--bg)}
 		#seek:after {
 			content: '';
 			position: absolute;
@@ -3668,7 +3709,7 @@
 	<div id="quick10" hidden></div>
 	<main>
 		<div class="heading">
-			<h1>Time Explorer <small class="micro">V18</small></h1>
+			<h1>Time Explorer <small class="micro">V19</small></h1>
 			<div id="layouts">
 				<button id="browse9" aria-expanded="false">☰ Library</button><button id="charts10">Charts</button
 				><button id="export9">Export</button>
@@ -3741,7 +3782,7 @@
 								><button id="later14" aria-label="One hour later">›</button>
 							</div>
 							<select id="jump15" aria-label="Jump to next event"><option value="">Jump to…</option><option>Moon sign</option><option>Sun sign</option><option>New moon</option><option>Full moon</option><option>Solar return</option><option>Planet station</option></select>
-<button id="local13"  title="Show ruler times in the chart time zone" aria-pressed="false">Local</button
+<button id="notes19" title="Journal" aria-label="Journal entries">✎</button><button id="local13"  title="Show ruler times in the chart time zone" aria-pressed="false">Local</button
 							><button id="less13" aria-label="Zoom timeline out">−</button
 							><button id="hour13" title="View the Ascendant and Midheaven over 30 hours">30 hours</button
 							><button id="more13" aria-label="Zoom timeline in">+</button><button id="fold13" aria-expanded="true">Collapse</button>
@@ -6977,7 +7018,7 @@
 			}
 			function download(url, ext) {
 				const a = document.createElement('a');
-				a.download = 'NatalView-V18.' + ext;
+				a.download = 'NatalView-V19.' + ext;
 				a.href = url;
 				a.click();
 			}
@@ -9664,6 +9705,7 @@
 		}
 		$('labclose').onclick = () => $('lab').close();
 		$('lab').onclose = () => {
+			if (!$('lab').open) $('journal19')?.remove();
 			clearPreview();
 			render();
 		};
@@ -11146,6 +11188,50 @@
 			}
 			return out;
 		}
+		const { journal19, journalPanel19, nearby19, JOURNAL_TAGS } = (() => {
+			/*journal19.mjs*/
+			/*journalPanel19.mjs*/
+			return { journal19, journalPanel19, nearby19, JOURNAL_TAGS };
+		})();
+		const journalStore19 = journal19({
+			getItem: (key) => localStorage.getItem(key),
+			setItem: (key, value) => localStorage.setItem(key, value)
+		});
+		let dates19 = [];
+		function refreshJournal19() {
+			try {
+				dates19 = journalStore19.list().map(({ time }) => ({ time }));
+			} catch {
+				// Keep the clock usable if browser storage is blocked. Opening Journal shows the error.
+				dates19 = [];
+			}
+			tickKey = '';
+			$('notes19').title = 'Journal · ' + dates19.length;
+		}
+		refreshJournal19();
+		window.addEventListener('storage', (event) => {
+			if (!event.key || event.key === 'nv-journal19') {
+				refreshJournal19();
+				rail13();
+			}
+		});
+		function openJournal19(near = null) {
+			panel5('Journal', '<div id="journal19"></div>');
+			const scope = scope15();
+			journalPanel19($('journal19'), journalStore19, {
+				tags: JOURNAL_TAGS,
+				time: +date(scope.time),
+				clock: scope.label + (scope.readonly ? ' · Visits use shared timeline' : ''),
+				near,
+				refresh: refreshJournal19,
+				visit(time) {
+					$('lab').close();
+					if (scope.readonly) shared15 = true;
+					seek15(time / dayMs + epoch);
+				}
+			});
+		}
+		$('notes19').onclick = () => openJournal19();
 		function ruler(moment, hideEvents) {
 			const w = $('seek').clientWidth,
 				unit = w / span;
@@ -11220,6 +11306,11 @@
 				let marker = preview || pinned || focusEvent;
 				if (!hideEvents && marker && !marker.natal)
 					html += '<b class="linked" style="left:' + ((marker.jd || moment) - anchor) * unit + 'px"></b>';
+				for (const { time } of dates19) {
+					const delta = time / dayMs + epoch - anchor;
+					if (Math.abs(delta) < span)
+						html += '<b class="event19" style="left:' + delta * unit + 'px"></b>';
+				}
 				$('ticks').innerHTML = html;
 			}
 			$('ticks').style.transform = 'translateX(' + (w / 2 - (moment - anchor) * unit) + 'px)';
@@ -11314,11 +11405,15 @@
 				seek15(scrub[0] + ((scrub[1] - e.clientX) * span) / rail.clientWidth);
 		};
 		rail.onpointerup = (e) => {
-			if (scrub && Math.abs(e.clientX - scrub[1]) <= 3)
-				seek15(
-					scrub[0] +
-						((e.clientX - rail.getBoundingClientRect().left - rail.clientWidth / 2) * span) / rail.clientWidth
-				);
+			if (scrub && Math.abs(e.clientX - scrub[1]) <= 3) {
+				const rect = rail.getBoundingClientRect();
+				const at = scrub[0] + ((e.clientX - rect.left - rail.clientWidth / 2) * span) / rail.clientWidth;
+				const time = +date(at);
+				const radius = (span * dayMs * 10) / rail.clientWidth;
+				if (e.clientY - rect.top <= 18 && nearby19(dates19, time, radius).length)
+					openJournal19({ time, radius });
+				else seek15(at);
+			}
 			scrub = null;
 		};
 		rail.onpointercancel = () => (scrub = null);
@@ -11664,7 +11759,9 @@
 					layout7('Explorer');
 					window.scrollTo(0, 0);
 				},
-				charts: charts10,saved:savedCharts18,
+				charts: charts10,
+				saved: savedCharts18,
+				journal: () => openJournal19(),
 				zodiac: () => chooseZodiac16(current13()),
 				dashboard: () => {
 					if (studioOn) open13('Dashboard');
