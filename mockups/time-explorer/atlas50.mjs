@@ -7,7 +7,7 @@ function xyz(lon, lat) {
 function spherical([x, y, z]) {
 	return { lon: wrap(Math.atan2(y, x) / rad), lat: Math.atan2(z, Math.hypot(x, y)) / rad };
 }
-function transform(matrix, lon, lat) {
+export function transform(matrix, lon, lat) {
 	const [x, y, z] = xyz(lon, lat);
 	return spherical([0, 1, 2].map((k) => x * matrix.rot[0][k] + y * matrix.rot[1][k] + z * matrix.rot[2][k]));
 }

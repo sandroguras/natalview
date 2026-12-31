@@ -1,4 +1,4 @@
-# NatalView Time Explorer V54
+# NatalView Time Explorer V55
 
 Standalone English prototype. It is outside the SvelteKit application and its deployment routes. From the repository root with the locked npm dependencies installed, run
 
@@ -8,6 +8,14 @@ node --test mockups/time-explorer/*.test.mjs
 ```
 
 Open `.cache/Time-Explorer.html` locally. An optional first argument to the build script changes the output path. Edit `explorer.html` and the calculation modules here. The builder substitutes the marked comments with the modules, NatalView tokens, fonts, Three.js and the bundled Swiss Ephemeris engine and data. The generated file works offline.
+
+## V55 Particles
+
+**The Sun through you** illustrates the direction of solar neutrinos at the chart location. Advance by one hour or jump to the next upper or lower solar meridian crossing. The geometric chord through a spherical Earth uses a mean radius of 6,371 km. Relative flux shows inverse-square distance scaling for constant emission. Particle speed and density are illustrative. Animation starts only on request.
+
+**Neutrinos in your chart** compares 348 candidate tracks with the natal Sun, Moon or a planet. The sky angle uses the birth-date ecliptic for both vectors. The longitude comparison uses the tropical ecliptic of each respective date. Directions have measurement uncertainty. A close longitude is a coordinate comparison and carries no implication of causation. Go to alert moves both clocks in the paired workspace. The IceCube catalog and the solar illustration represent separate phenomena.
+
+Data attribution for `icecat55.csv` — IceCube Collaboration, [ICECAT-1](https://doi.org/10.7910/DVN/SCRUCD), via [Julien Simon’s IceCube alert dataset](https://huggingface.co/datasets/juliensimon/icecat-neutrino-alerts), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The offline CSV retains 11 columns of the 2011–2023 mirror in source order. Coordinates, ranking and UTC display are computed locally. The catalog ends in October 2023.
 
 ## V54 Eclipse journey
 
