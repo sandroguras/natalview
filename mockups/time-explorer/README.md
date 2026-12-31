@@ -1,4 +1,4 @@
-# NatalView Time Explorer V56
+# NatalView Time Explorer V57
 
 Standalone English prototype. It is outside the SvelteKit application and its deployment routes. From the repository root with the locked npm dependencies installed, run
 
@@ -8,6 +8,12 @@ node --test mockups/time-explorer/*.test.mjs
 ```
 
 Open `.cache/Time-Explorer.html` locally. An optional first argument to the build script changes the output path. Edit `explorer.html` and the calculation modules here. The builder substitutes the marked comments with the modules, NatalView tokens, fonts, Three.js and the bundled Swiss Ephemeris engine and data. The generated file works offline.
+
+## V57 Wave arrival
+
+**The wave through you** pairs a replay of GW150914 with the solar neutrino view. Drag the Earth, scrub or replay the crossing, compare sites, align traces and explore the ring of directions consistent with the 6.9 ms delay. Go to event sets the chart clock. Export lists modeled site delays.
+
+The traces use [LIGO Scientific Collaboration and Virgo Collaboration, Figure 1 data](https://dcc.ligo.org/LIGO-G1600204-v6/public), filtered observations H and L from Fig1_Data.zip. Take every fourth row starting at the first, convert seconds to milliseconds and round time and both strain columns to six decimals. Alignment linearly interpolates and inverts Livingston after delaying it 6.9 ms. The globe anchors the strongest displayed Hanford excursion to the simulated Hanford crossing. The simulated centre time varies with direction. The calculation assumes a spherical Earth of radius 21.25 light-ms and ignores measurement uncertainty. These directions illustrate timing alone.
 
 ## V56 IceCube
 
