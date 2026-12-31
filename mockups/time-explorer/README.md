@@ -1,4 +1,4 @@
-# NatalView Time Explorer V53
+# NatalView Time Explorer V54
 
 Standalone English prototype. It is outside the SvelteKit application and its deployment routes. From the repository root with the locked npm dependencies installed, run
 
@@ -8,6 +8,12 @@ node --test mockups/time-explorer/*.test.mjs
 ```
 
 Open `.cache/Time-Explorer.html` locally. An optional first argument to the build script changes the output path. Edit `explorer.html` and the calculation modules here. The builder substitutes the marked comments with the modules, NatalView tokens, fonts, Three.js and the bundled Swiss Ephemeris engine and data. The generated file works offline.
+
+## V54 Eclipse journey
+
+**Your eclipses** traces 10, 30, 80 or 100 Julian years from birth, capped at the end of the chart range. Each point is a global maximum. Choose one to move the clock and inspect the corresponding season. Drag or use the arrow keys to turn the globe. Birthplace restores the camera.
+
+Filter by eclipse type, visibility at the chart location and conjunctions within 3° of the natal Sun, Moon, Ascendant or Midheaven. Local circumstances use Swiss Ephemeris at sea level. **Nearest path** compares the central lines of solar eclipses in the filtered list. The reported distance uses a spherical Earth with a 6,371 km radius and a refined search along the Swiss central line. A path can pass far away while a partial eclipse is visible locally. The table export includes global and local maxima and solar obscuration as a fraction.
 
 ## V53 Twilight
 

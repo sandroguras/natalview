@@ -6,7 +6,7 @@ const month41 = 29.530588853,
 export function phase41(t) {
 	return (t - epoch41) / month41 + 0.25;
 }
-function next41(sw, jd, lunar) {
+export function next41(sw, jd, lunar) {
 	const data = lunar ? sw.lun_eclipse_when(jd, 2, 0, 0) : sw.sol_eclipse_when_glob(jd, 2, 0, 0);
 	if (!data) return null;
 	const { retFlag, tret } = data,
@@ -27,7 +27,15 @@ function next41(sw, jd, lunar) {
 		const lng = ((ra - sw.sidtime(t) * 15 + 540) % 360) - 180;
 		attr = sw.lun_eclipse_how(t, 2, [lng, dec, 0])?.attr;
 	} else attr = sw.sol_eclipse_where(t, 2)?.attr;
-	return { jd: t, lunar, kind, series: attr?.[9], member: attr?.[10], lon: sw.calc_ut(t, lunar ? 1 : 0, 2)[0] };
+	return {
+		jd: t,
+		lunar,
+		kind,
+		central: !lunar && retFlag & 1 && tret[6] < tret[7] ? [tret[6], tret[7]] : null,
+		series: attr?.[9],
+		member: attr?.[10],
+		lon: sw.calc_ut(t, lunar ? 1 : 0, 2)[0]
+	};
 }
 export function catalog41(sw, t, lo, hi) {
 	const base = Math.floor(phase41(t)) - 111;
