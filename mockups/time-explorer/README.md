@@ -1,4 +1,4 @@
-# NatalView Time Explorer V72
+# NatalView Time Explorer V73
 
 Standalone English prototype. It is outside the SvelteKit application and its deployment routes. From the repository root with the locked npm dependencies installed, run
 
@@ -8,6 +8,12 @@ node --test mockups/time-explorer/*.test.mjs
 ```
 
 Open `.cache/Time-Explorer.html` locally. An optional first argument to the build script changes the output path. Edit `explorer.html` and the calculation modules here. The builder substitutes the marked comments with the modules, NatalView tokens, fonts, Three.js and the bundled Swiss Ephemeris engine and data. The generated file works offline.
+
+## V73 Sign rooms
+
+**The endless room** represents the 1,728 combinations of tropical Sun, Moon and Ascendant signs. Room numbers follow Sun, then Moon, then Ascendant in Aries-first order. Rotate or zoom the lattice, choose another sign on any axis, or restore Chart signs to follow the pane date.
+
+Visit search intersects successive Sun, Moon and Ascendant sign intervals at the chart location over 400 days on each side of the pane date within the supported range. Results use Swiss Ephemeris and export UTC intervals. Preview opens the midpoint of the selected interval. Search is disabled at absolute latitudes of 66.5° and above where the rising sign can jump.
 
 ## V72 Celestial circles
 
