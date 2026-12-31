@@ -332,3 +332,11 @@ The desktop timing panel opens with both wheels visible. A narrow column offers 
 Chrome at 1605 × 1260 initially showed the second wheel below the mini pane. After correction the pair ends at y=980 inside the pane ending at y=1067. Dual-wheel and split tests each passed 14 flows including 13 locales and an unknown-time chart. Checks covered pointer and keyboard controls, 320px layouts, both themes, switching techniques, highlighting the same planet and advancing only the moving wheel. Verification and build passed. Very small panes may require scrolling. Native Safari remains unverified.
 
 Local handoff from Codex. Claude Code was still quota-limited.
+
+## V115 · Year and month rulers
+
+The timing overview now shows the current annual and monthly profection rulers. Each button displays the first selectable minute of the next period in the workspace zone and jumps the linked panes to that instant. The mini preview omits these controls. A chart without a birth time omits profections.
+
+Chrome checks passed for 13 locales plus an unknown-time chart, keyboard focus, touch navigation, exact agreement between displayed targets and selected timestamps, linked wheels and method switches. The narrow Russian layout now wraps the timestamp as a unit. Verify passed with 2705 tests and 45 skipped. Build and diff checks passed.
+
+Local handoff from Codex. Next check expanded rail navigation and shortcuts with pinned tools and focus in fields.

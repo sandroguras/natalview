@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { firdariaLimit, type FirdariaRuler, type NodeOrder } from '$lib/astro/firdaria';
 	import { BODY_GLYPHS, SIGN_GLYPHS, elementOf } from '$lib/astro/glyphs';
-	import { cursorAt } from '$lib/astro/profectionCursor';
+	import { cursorAt, monthStart } from '$lib/astro/profectionCursor';
 	import type { Lot } from '$lib/astro/releasing';
 	import {
 		clampToView,
@@ -212,6 +212,26 @@
 	<div class="caption">{text}</div>
 {/snippet}
 
+{#snippet rulerChange(label: string, period: TimingPeriod)}
+	{@const next = monthStart(period.end)}
+	{@const available = period.end < limit && next > cursor}
+	<button class="change" type="button" aria-disabled={!available} onclick={() => available && select(next)}>
+		<span class="sym" aria-hidden="true" style:color="var(--p-{period.ruler}, var(--metal))">
+			{rulerGlyph(period.ruler)}
+		</span>
+		<span>
+			{label} · <strong>{rulerName(period.ruler)}</strong>
+			{#if available}
+				<span class="boundary">
+					<span>{m.releasing.later}</span>
+					<time datetime={instant(next).toISOString()}>{format.format(instant(next))} {zone}</time>
+				</span>
+			{/if}
+		</span>
+		{#if available}<TimelineChevron to="later" />{/if}
+	</button>
+{/snippet}
+
 {#if Object.keys(current).length}
 	<section class="overview" aria-labelledby="{id}-heading">
 		<div class="head">
@@ -227,6 +247,12 @@
 				{/each}
 			</div>
 		</div>
+		{#if current.year && current.month}
+			<div class="rulers">
+				{@render rulerChange(m.profections.ruler, current.year)}
+				{@render rulerChange(m.profections.monthRuler, current.month)}
+			</div>
+		{/if}
 		<div class="pager">
 			<!-- aria-disabled rather than disabled, so reaching either end does not drop keyboard focus. -->
 			<button
@@ -395,6 +421,35 @@
 		background: var(--panel);
 		border: 1px solid var(--line);
 		font-size: 0.875rem;
+	}
+	.rulers {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+		gap: 0.5rem;
+		margin-top: 0.625rem;
+	}
+	.change {
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr) auto;
+		align-items: center;
+		gap: 0.5rem;
+		text-align: start;
+		overflow-wrap: anywhere;
+	}
+	.change .sym {
+		font-size: 1.375rem;
+	}
+	.boundary {
+		display: flex;
+		flex-wrap: wrap;
+		column-gap: 0.375rem;
+		font-size: 0.8125rem;
+		color: var(--dim);
+		font-variant-numeric: tabular-nums;
+	}
+	.boundary time {
+		font: inherit;
+		text-wrap: balance;
 	}
 	.step {
 		display: grid;
@@ -635,6 +690,7 @@
 	/* In a secondary desktop pane, keep all eight tracks and the shared draggable cursor. */
 	@container mini-bands (min-width: 16rem) {
 		.head,
+		.rulers,
 		.caption,
 		.pager,
 		.label strong {
