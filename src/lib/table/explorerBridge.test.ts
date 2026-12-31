@@ -202,6 +202,49 @@ describe('the selected contact', () => {
 		expect(init({ planet: 'saturn', key: 'saturn-mc-sextile' })).not.toHaveProperty('contact');
 	});
 
+	describe('and its timing orb', () => {
+		const trine: Cursor = { planet: 'saturn', key: 'saturn-mc-trine' };
+		const square: Cursor = { planet: 'saturn', key: 'saturn-mc-square' };
+		const withOrb = (orb: unknown): ShareState => ({
+			...share,
+			settings: { ...settings, advanced: { disabled: [], orbs: { trine: orb as number }, asteroids: [] } }
+		});
+
+		it('is one degree by default, beside the contact and not in it', () => {
+			const standard: ShareState = { ...share, settings: { ...settings, advanced: undefined } };
+			const opened = init(square, standard);
+			expect(opened.timingOrb).toBe(1);
+			expect(opened.contact).toEqual({ planet: 6, target: 8, angle: 90 });
+		});
+		it('is the default for an aspect without its own orb', () => {
+			expect(init(square).timingOrb).toBe(1);
+		});
+		it.each([0, 0.5, 7.5, 15])('is the orb set by hand: %s', (orb) => {
+			expect(init(trine, withOrb(orb)).timingOrb).toBe(orb);
+		});
+		it('is left out for an aspect that is turned off, even with an orb of its own', () => {
+			const advanced = { disabled: ['trine' as const], orbs: { trine: 5 }, asteroids: [] };
+			const opened = init(trine, { ...share, settings: { ...settings, advanced } });
+			expect(opened).not.toHaveProperty('contact');
+			expect(opened).not.toHaveProperty('timingOrb');
+		});
+		it.each<[string, Cursor]>([
+			['no selection', {}],
+			['a planet alone', { planet: 'saturn' }],
+			['a contact the Explorer does not follow', { planet: 'mars', key: 'mars-mc-square' }]
+		])('is left out for %s', (_, c) => {
+			expect(init(c)).not.toHaveProperty('timingOrb');
+		});
+		it('is left out with the contact when the birth time is unknown', () => {
+			expect(init(square, untimed)).not.toHaveProperty('timingOrb');
+		});
+		it.each([-1, -0.5, 15.5, 1.25, NaN, Infinity, '5'])('is left out when it is not valid: %s', (orb) => {
+			const opened = init(trine, withOrb(orb));
+			expect(opened.contact).toEqual({ planet: 6, target: 8, angle: 120 });
+			expect(opened).not.toHaveProperty('timingOrb');
+		});
+	});
+
 	const inOrb: TimingContact[] = [
 		{ moving: 'saturn', natal: 'mc', type: 'square', orb: 0.2 },
 		{ moving: 'jupiter', natal: 'sun', type: 'trine', orb: 0.6 }

@@ -79,6 +79,20 @@ export function contactState(moving, natal, angle, orb) {
 	};
 }
 
+/** Whether a contact from Timing should open with Timing's tolerance, because Explorer's own would leave it out. */
+export function opensWithTimingOrb(distance, explorerOrb, timingOrb) {
+	return distance <= timingOrb && distance > explorerOrb;
+}
+
+/** What to say when the selected time has no interval to list. `passes` counts the exact passes offered below. */
+export function emptySeriesText({ orb, inside, passes }) {
+	if (inside && !passes) return 'No crossings found in this search.';
+	const reason = inside
+		? 'No crossings were found for this interval.'
+		: `The selected time is outside the ${orb}° tolerance, so it has no interval here.`;
+	return reason + (passes ? ' Exact passes at other times are listed below.' : '');
+}
+
 /**
  * The selected exact contact with its retrograde repeats, and the times it enters and leaves tolerance.
  * Consecutive contacts at one longitude belong together when the planet turned between them. Two in the

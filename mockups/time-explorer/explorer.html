@@ -4201,8 +4201,12 @@
 		}
 		.transit123 .row button,
 		.transit123 #results button,
-		.transit123 summary {
+		.transit123 summary,
+		.transit123 select {
 			min-height: 44px;
+		}
+		.transit123 select {
+			font-size: 16px;
 		}
 		.transit123 #results button[aria-current] {
 			color: var(--metal);
@@ -4354,7 +4358,8 @@
 							<div id="guideText123" role="status">Drag to rotate · Select a planet to follow its path</div>
 							<div id="guideActions123" hidden>
 								<button id="explain123" aria-haspopup="dialog">Explain transit</button
-								><button id="return123" hidden></button>
+								><button id="return123" hidden></button
+								><button id="explainNatal124" aria-haspopup="dialog" hidden>Explain natal placement</button>
 							</div>
 						</div>
 						<div id="notice">Loading Swiss Ephemeris…</div>
@@ -4676,11 +4681,17 @@
 				arcText,
 				contactState,
 				continuesFrom,
+				emptySeriesText,
 				exactNeighbours,
+				opensWithTimingOrb,
 				signPosition,
 				transitReading,
 				transitSeries
 			};
+		})();
+		const { natalGuide } = (() => {
+			/*natal-guide.mjs*/
+			return { natalGuide };
 		})();
 		// The transit last selected on the main chart: the contact, the crossing on screen and the time before the jump.
 		let trip123 = null;
@@ -4697,7 +4708,7 @@
 				: { jd: moment, selected, showNatal, focusPoint, pinned };
 		function end123() {
 			trip123 = null;
-			if ($('transit123') && $('lab').open) $('lab').close();
+			if (($('transit123') || $('natal124')) && $('lab').open) $('lab').close();
 		}
 		function jump(e, back = back123()) {
 			if (!e) return;
@@ -4796,7 +4807,10 @@
 				let b = document.createElement('button');
 				b.className = 'body';
 				b.innerHTML = '<span class="sym">' + glyph[i] + '</span>' + name + '<span class="pos"></span>';
-				b.onclick = () => choose(i);
+				b.onclick = () => {
+					choose(i);
+					if (selected === i) revealGuideAction($('explainNatal124'));
+				};
 				$('planets').append(b);
 			});
 			$('modes').replaceChildren();
@@ -10440,13 +10454,12 @@
 				);
 		};
 		/** Exact and tolerance crossings of one natal point, searched a fixed distance either side of a time. */
-		function scan7(e, around) {
+		function scan7(e, around, orb = orbs[e.angle]) {
 			const { planet: i, angle, target } = e,
-				orb = orbs[angle],
 				reach = i === 1 ? 60 : i < 5 ? 800 : 3700,
 				lower = Math.max(lo, around - reach),
 				upper = Math.min(hi, around + reach);
-			const levels = [angle, angle - orb, angle + orb].filter((v) => v >= 0 && v <= 180);
+			const levels = orb === 0 ? [angle] : [angle, angle - orb, angle + orb].filter((v) => v >= 0 && v <= 180);
 			const list = findEvents(lower, upper, targets(), position, [i], levels).filter((x) => x.target === target);
 			return { orb, reach, lower, upper, list };
 		}
@@ -10458,7 +10471,11 @@
 				text = (trip.kind === 'entry' ? 'Entry' : 'Exit') + ' · ' + describe(trip.event) + ' · ' + stamp(moment);
 			if ($('guideText123').textContent !== text) $('guideText123').textContent = text;
 			const away = !!trip && Math.abs(trip.back.jd - moment) >= 1 / 1440;
-			$('guideActions123').hidden = !trip;
+			const chosen = !studioOn && selected >= 0 && selected < 10;
+			$('guideActions123').hidden = !trip && !chosen;
+			$('explain123').hidden = !trip;
+			$('explainNatal124').hidden = !chosen;
+			if (chosen) $('explainNatal124').setAttribute('aria-label', 'Explain natal placement of ' + names[selected]);
 			$('return123').hidden = !away;
 			if (!away) return;
 			const label = 'Return to ' + fmt(trip.back.jd, { day: 'numeric', month: 'short', year: 'numeric' });
@@ -10498,8 +10515,11 @@
 				{ planet: i, target, angle } = e,
 				natalLon = targets()[target],
 				timeKnown = !!chartData.bt;
-			const { arcText, contactState, exactNeighbours, signPosition, transitReading, transitSeries } = transit123;
-			const { orb, reach, lower, upper, list } = scan7(e, e.jd ?? trip.back.jd);
+			const { arcText, contactState, emptySeriesText, exactNeighbours, signPosition, transitReading, transitSeries } = transit123;
+			// Compare the two display rules for this contact only. Never change global chart settings.
+			const compare = trip.timingOrb !== undefined && trip.timingOrb !== orbs[angle];
+			const timing = compare && trip.useTimingOrb;
+			const { orb, reach, lower, upper, list } = scan7(e, e.jd ?? trip.back.jd, timing ? trip.timingOrb : orbs[angle]);
 			// A near miss at a station can be within tolerance without ever becoming exact.
 			const exact = list.filter((row) => row.angle === angle);
 			const closest = exact.reduce((best, row) =>
@@ -10512,6 +10532,7 @@
 			const otherPasses = exact.filter((row) => !series.rows.some((r) => r.jd === row.jd));
 			const adjacent = exactNeighbours(otherPasses.map((row) => ({ ...row, kind: 'exact' })), anchor ?? trip.back.jd);
 			const comparison = [adjacent.previous, adjacent.next].filter(Boolean);
+			const { inside } = contactState(position(anchor ?? trip.back.jd, i), natalLon, angle, orb);
 			const reading = transitReading(e, timeKnown);
 			const showing = (t) => transit123.continuesFrom(t, moment);
 			const away = Math.abs(trip.back.jd - moment) >= 1 / 1440;
@@ -10529,8 +10550,8 @@
 						? 'Enters tolerance'
 						: 'Leaves tolerance';
 			const limits = [
-				series.entryMissing && 'The entry falls before this search or was not found.',
-				series.exitMissing && 'The exit falls after this search or was not found.',
+				orb > 0 && inside && series.entryMissing && 'The entry falls before this search or was not found.',
+				orb > 0 && inside && series.exitMissing && 'The exit falls after this search or was not found.',
 				(lower === lo || upper === hi) && 'The search stops at the edge of the available dates.'
 			].filter(Boolean);
 			panel5(
@@ -10549,11 +10570,13 @@ ${
 <div class="moments123">${facts('current123', 'Showing now', moment)}${away ? facts('original123', 'Before the jump', trip.back.jd) : ''}</div>
 ${away ? `<div class="row"><button id="restore123">Return to ${stamp(trip.back.jd)}</button></div>` : ''}
 <h3>When is it active?</h3>
-<p>Each interval starts when the angle comes within ${orb}° of ${angle}° and ends when it moves beyond that range. Select a time to preview it.</p>
+${compare ? `<p id="orbNote">The dashboard and Advanced Timing use ${trip.timingOrb}°. Time Explorer uses ${orbs[angle]}°. A wider tolerance can extend or join intervals. The exact times stay the same.</p>
+<div class="row"><button id="compareOrb" aria-describedby="orbNote">Show ${timing ? 'Explorer' : 'Timing'} dates · ${timing ? orbs[angle] : trip.timingOrb}°</button></div>` : ''}
+<p aria-live="polite" id="intervalRule">${orb === 0 ? 'Only exact contacts are shown.' : `Each interval starts when the angle comes within ${orb}° of ${angle}° and ends when it moves beyond that range.`} Select a time to preview it.</p>
 <div class="row"><button id="previousExact123" ${previous ? '' : 'disabled'}>‹ Previous exact</button><button id="nextExact123" ${next ? '' : 'disabled'}>Next exact ›</button></div>
-<div id="results">${series.rows.map((row, k) => `<button data-crossing123="${k}" data-kind123="${row.kind}" ${showing(row.jd) ? 'aria-current="true"' : ''}><span>${title(row)}${showing(row.jd) ? ' · Showing' : ''}</span><small>${stamp(row.jd)}</small></button>`).join('') || '<p>No crossings found in this search.</p>'}</div>
+<div id="results">${series.rows.map((row, k) => `<button data-crossing123="${k}" data-kind123="${row.kind}" ${showing(row.jd) ? 'aria-current="true"' : ''}><span>${title(row)}${showing(row.jd) ? ' · Showing' : ''}</span><small>${stamp(row.jd)}</small></button>`).join('') || `<p>${emptySeriesText({ orb, inside, passes: comparison.length })}</p>`}</div>
 <p id="limits123">Searched ${iso(lower)} to ${iso(upper)}, up to ${reach} days either side of the selected contact. ${limits.join(' ')} Retrograde motion can produce repeated passes.</p>
-${comparison.length ? `<details id="compare123"><summary>Compare other exact passes</summary>
+${comparison.length ? `<details id="compare123" ${series.rows.length ? '' : 'open'}><summary>Compare other exact passes</summary>
 <p>Nearest earlier or later ${angle}° contact of moving ${names[i]} with the same natal ${targetName(target)}, outside the passes above and within the search dates.</p>
 <div class="row">${comparison.map((row, index) => `<button data-compare123="${index}">${stamp(row.jd)}</button>`).join('')}</div></details>` : ''}
 
@@ -10569,12 +10592,128 @@ ${comparison.length ? `<details id="compare123"><summary>Compare other exact pas
 					if (active123() && trip123 === trip) jump(comparison[+button.dataset.compare123], trip.back);
 				};
 			}
+			if (compare) $('compareOrb').onclick = () => {
+				// A crossing selected with the other tolerance remains the same instant, but is no longer its boundary.
+				if (trip.kind === 'entry' || trip.kind === 'exit') trip.kind = 'timing';
+				trip.useTimingOrb = !timing;
+				explain123();
+				$('compareOrb').focus();
+				$('compareOrb').scrollIntoView({block: 'center'});
+			};
 			$('previousExact123').onclick = () => visit123(trip, previous);
 			$('nextExact123').onclick = () => visit123(trip, next);
 			if (away) $('restore123').onclick = return123;
 		}
 		$('explain123').onclick = explain123;
 		$('return123').onclick = return123;
+		// In the single-column layout both lists sit below the chart, sometimes a full screen from the guide.
+		function revealGuideAction(button) {
+			if (button.hidden || !matchMedia('(max-width: 970px)').matches) return;
+			const rect = button.getBoundingClientRect();
+			if (rect.height && (rect.top < 0 || rect.bottom > innerHeight)) {
+				button.scrollIntoView({ block: 'center' });
+				button.focus({ preventScroll: true });
+			}
+		}
+		/** Where a natal planet can stand. Without a birth time that is anywhere it passed on the birth date. */
+		function natalRange124(i) {
+			if (chartData.bt) return { first: natal[i], last: natal[i], stable: true };
+			// Used when the zone skipped midnight or the date is outside the supported years.
+			let from = birth - 13 / 24,
+				to = birth + 13 / 24;
+			try {
+				const opens = utcForLocal(chartData.bd + 'T00:00', chartData.zone),
+					closes = utcForLocal(chartData.bd + 'T23:59', chartData.zone);
+				if (opens.length) from = opens[0] / dayMs + epoch;
+				if (closes.length) to = (closes.at(-1) + 60000) / dayMs + epoch;
+			} catch {
+				// Keep the wider range.
+			}
+			const lons = Array.from({ length: 53 }, (_, k) => position(from + ((to - from) * k) / 52, i).lon),
+				own = Math.floor(natal[i] / 30);
+			return { first: lons[0], last: lons.at(-1), stable: lons.every((lon) => Math.floor(lon / 30) === own) };
+		}
+		/** The natal place of the selected planet, its place at the time on screen, and a symbolic reading. */
+		function explainNatal124() {
+			if (studioOn || selected < 0 || selected > 9) return render();
+			const i = selected,
+				name = names[i],
+				{ signPosition } = transit123,
+				timeKnown = !!chartData.bt,
+				{ first, last, stable } = natalRange124(i),
+				house = timeKnown ? (houseAt(natal[i]) ?? null) : null,
+				guide = natalGuide({ planet: i, longitude: natal[i], house, timeKnown, stableSign: stable }),
+				sky = position(moment, i),
+				separation = Math.abs(difference(sky.lon, natal[i])),
+				system = effectiveSystem();
+			const motion = (speed) => (speed < 0 ? 'Retrograde' : 'Direct');
+			const place = timeKnown
+				? signPosition(natal[i]) + ' · ' + motion(position(birth, i).speed)
+				: signPosition(first) === signPosition(last)
+					? 'About ' + signPosition(first)
+					: `Between ${signPosition(first)} and ${signPosition(last)}, depending on the birth time`;
+			const houseText = house
+				? `House ${house} · ${systems[system]}${system === houseSystem ? '' : ` (used instead of ${systems[houseSystem]} at this latitude)`}`
+				: 'Add birth coordinates to see the house.';
+			const changes = [];
+			if (timeKnown && Math.abs(moment - birth) < 1 / 1440)
+				changes.push('The timeline shows the birth moment, so both positions match.');
+			else {
+				if (!stable) changes.push('The natal sign is uncertain, so the signs are not compared.');
+				else if (zodiac(sky.lon) === zodiac(natal[i]))
+					changes.push(`${name} is in ${zodiac(sky.lon)} at both times.`);
+				else changes.push(`${name} was in ${zodiac(natal[i])} at birth and is in ${zodiac(sky.lon)} at the time shown.`);
+				// The Moon can move about 15° in a day, too far to quote one distance.
+				if (timeKnown) changes.push(`The two positions are ${degrees(separation)} apart.`);
+				else if (i !== 1) changes.push(`The two positions are about ${Math.round(separation)}° apart.`);
+			}
+			// The main chart times transits to Sun through Saturn. An unknown birth time leaves the Moon too vague.
+			const next =
+				i < 7 && stable && (timeKnown || i !== 1)
+					? events.find((e) => e.target === i && e.jd >= moment + 1 / 1440 && e.jd <= hi)
+					: undefined;
+			const step = next
+				? `<p id="next124">The next exact transit to this point is ${describe(next)}, ${timeKnown ? '' : 'around '}${stamp(next.jd)}. Show it on the timeline, then use Return to go back to ${stamp(back123().jd)}.</p><div class="row"><button id="compare124">Show this transit</button></div>`
+				: `<p id="next124">${
+						i > 6
+							? 'Exact transits on this chart cover natal Sun through Saturn. Choose one of those planets to compare a transit.'
+							: !stable || (!timeKnown && i === 1)
+								? 'Enter a birth time to compare a transit to this point, or choose another planet.'
+								: 'No exact transit to this point was found in the dates loaded around the time shown. Choose another planet or move the timeline.'
+					}</p>`;
+			panel5(
+				'Natal ' + name,
+				`<div id="natal124" class="transit123">
+<p id="settings124">${custom ? '' : 'Sample chart · '}${frame16 === 'Tropical' ? 'Tropical' : 'Sidereal · ' + frame16} zodiac · Seen from Earth · Times in UTC</p>
+${timeKnown ? '' : '<p id="unknown124">Birth time unknown. The natal position is approximate. Houses and angles are not used.</p>'}
+<label>Planet<select id="planet124">${names.map((n, k) => `<option value="${k}" ${k === i ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
+<div class="moments123"><section id="birth124"><h3>At birth</h3><dl><dt>${timeKnown ? 'Date and time' : 'Date'}</dt><dd>${timeKnown ? stamp(birth) : fmt(jd(chartData.bd + 'T00:00'), { day: 'numeric', month: 'short', year: 'numeric' }) + ' · Time unknown'}</dd><dt>Natal ${name}</dt><dd>${place}</dd>${timeKnown ? `<dt>House</dt><dd id="house124">${houseText}</dd>` : ''}</dl></section><section id="now124"><h3>Showing now</h3><dl><dt>Date and time</dt><dd>${stamp(moment)}</dd><dt>Moving ${name}</dt><dd>${signPosition(sky.lon)} · ${motion(sky.speed)}</dd></dl></section></div>
+<h3>How is it different now?</h3>
+<p id="change124">${changes.join(' ')}</p>
+<h3>Symbolic interpretation</h3>
+<p id="meaning124">${[guide.theme, guide.expression, guide.area].filter(Boolean).join(' ')}</p>
+${stable ? '' : `<p id="uncertain124">${name} may have changed sign on the birth date, so no sign meaning is shown.</p>`}
+<p>This is astrological symbolism, separate from the calculated positions above.</p>
+<details id="reflect124"><summary>Optional reflection</summary><p>${guide.question}</p></details>
+<h3>Next step</h3>
+${step}
+</div>`
+			);
+			$('planet124').onchange = (ev) => {
+				const k = +ev.target.value;
+				// Selecting the same planet twice would clear it.
+				if (k !== selected) choose(k);
+				explainNatal124();
+				$('planet124')?.focus({ preventScroll: true });
+			};
+			if (next)
+				$('compare124').onclick = () => {
+					$('lab').close();
+					jump(next);
+					$('explain123').focus({ preventScroll: true });
+				};
+		}
+		$('explainNatal124').onclick = explainNatal124;
 		function window7(e, pane) {
 			const { planet: i, angle, target } = e,
 				{ orb, lower, upper, list } = scan7(e, moment);
@@ -16625,7 +16764,7 @@ ${comparison.length ? `<details id="compare123"><summary>Compare other exact pas
 		}
 		$('labclose').onclick = () => $('lab').close();
 		$('lab').onclose = () => {
-			if (!$('lab').open) { $('journal19')?.remove(); $('exchange79')?.remove(); $('transit123')?.remove() }
+			if (!$('lab').open) { $('journal19')?.remove(); $('exchange79')?.remove(); $('transit123')?.remove(); $('natal124')?.remove() }
 			clearPreview();
 			render();
 		};
@@ -18087,7 +18226,10 @@ ${comparison.length ? `<details id="compare123"><summary>Compare other exact pas
 							e.target === focusEvent.target
 					);
 					b.title = date(e.jd).toISOString().slice(0, 16).replace('T', ' ') + ' UTC';
-					b.onclick = () => jump(e);
+					b.onclick = () => {
+						jump(e);
+						revealGuideAction($('explain123'));
+					};
 					$('events').append(b);
 				}
 				if (!nexts.length)
@@ -18172,6 +18314,8 @@ ${comparison.length ? `<details id="compare123"><summary>Compare other exact pas
 			});
 		}
 		$('notes19').onclick = () => openJournal19();
+		// Keep hit testing aligned with the dots that survived filtering and long-range sampling.
+		const rulerEvents = [];
 		function ruler(moment, hideEvents) {
 			const w = $('seek').clientWidth,
 				unit = w / span;
@@ -18235,14 +18379,17 @@ ${comparison.length ? `<details id="compare123"><summary>Compare other exact pas
 					}
 				}
 				let lastMark = -Infinity;
+				rulerEvents.length = 0;
 				for (let e of hideEvents ? [] : events)
 					if (
 						matches(e) &&
 						Math.abs(e.jd - anchor) < span &&
 						(span <= 730 || (e.jd - lastMark) * unit > 3) &&
 						(lastMark = e.jd)
-					)
+					) {
+						rulerEvents.push(e);
 						html += '<b style="left:' + (e.jd - anchor) * unit + 'px"></b>';
+					}
 				let marker = preview || pinned || focusEvent;
 				if (!hideEvents && marker && !marker.natal)
 					html += '<b class="linked" style="left:' + ((marker.jd || moment) - anchor) * unit + 'px"></b>';
@@ -18350,8 +18497,12 @@ ${comparison.length ? `<details id="compare123"><summary>Compare other exact pas
 				const at = scrub[0] + ((e.clientX - rect.left - rail.clientWidth / 2) * span) / rail.clientWidth;
 				const time = +date(at);
 				const radius = (span * dayMs * 10) / rail.clientWidth;
-				if (e.clientY - rect.top <= 18 && nearby19(dates19, time, radius).length)
+				const y = e.clientY - rect.top;
+				const contact = !studioOn && Math.abs(y - 14) <= 8 && rulerEvents.reduce((best, row) =>
+					Math.abs(row.jd - at) < (best ? Math.abs(best.jd - at) : radius / dayMs) ? row : best, null);
+				if (y <= 18 && nearby19(dates19, time, radius).length)
 					openJournal19({ time, radius });
+				else if (contact) jump(contact);
 				else seek15(at);
 			}
 			scrub = null;
@@ -19008,7 +19159,7 @@ ${comparison.length ? `<details id="compare123"><summary>Compare other exact pas
 			);
 		}
 		// A timing selection describes the contact at the displayed minute, not necessarily an exact hit.
-		function receiveContact(contact) {
+		function receiveContact(contact, timingOrb) {
 			if (!contact) return;
 			const { planet, target, angle } = contact;
 			if (!PLANETS.includes(planet) || !ASPECTS.includes(angle) || !Number.isInteger(target) ||
@@ -19018,6 +19169,12 @@ ${comparison.length ? `<details id="compare123"><summary>Compare other exact pas
 			showNatal = true;
 			selected = -1;
 			trip123 = { key: chartKey123(), event: pinned, shown: pinned, at: moment, kind: 'timing', back };
+			if (Number.isFinite(timingOrb) && timingOrb >= 0 && timingOrb <= 15 && Number.isInteger(timingOrb * 2)) {
+				trip123.timingOrb = timingOrb;
+				// Open with the tolerance that includes this contact. The panel can still switch between the two.
+				const { distance } = transit123.contactState(position(moment, planet), targets()[target], angle, timingOrb);
+				trip123.useTimingOrb = transit123.opensWithTimingOrb(distance, orbs[angle], timingOrb);
+			}
 		}
 		function open121(m) {
 			stop();
@@ -19062,7 +19219,7 @@ ${comparison.length ? `<details id="compare123"><summary>Compare other exact pas
 			$('frame121').textContent = (m.sidereal ? 'Sidereal · Lahiri' : 'Tropical') + ' · UTC';
 			refreshChart();
 			schedule();
-			receiveContact(m.contact);
+			receiveContact(m.contact, m.timingOrb);
 			opened121 = ready = true;
 			resize();
 			$('notice').hidden = true;

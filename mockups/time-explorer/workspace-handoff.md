@@ -28,9 +28,11 @@ Finish when the agreed workflows have reproducible evidence of SkyStudio parity,
 
 ## Current handoff
 
-Codex and Claude · local only
+Codex and Claude · final feature freeze · local only
 
-- [Personal transits](transit-review.md) now have an explanation, a symbolic reflection, measured positions, crossings, comparisons and a way back. Dashboard users reach the same supported contact through Advanced Timing. Next verify how easily a new reader can find this path and understand different orbs. Apply the same practical questions to natal placements. English prototype copy, actual SkyStudio interactions and reader comprehension remain open.
+- What does my natal placement show, and when can I inspect a contact? In the synthetic sample on 15 March 2026 UTC, select Sun, Explain natal placement. Compare 10°22′ Capricorn, house 10 at birth with Pisces on the timeline. Open the upcoming contact, inspect the explanation and return. All ten sample longitudes and houses matched the Swiss calculation. Astronomy Engine differed by at most 11 arcseconds rounded for those longitudes. For an unknown London time on 2 January 2000 the Moon crossed signs, so the guide withheld sign meaning, house and transit jump. The Sun retained a qualified comparison. High latitude Lahiri showed the Porphyry fallback.
+- [Transit evidence](transit-review.md) covers chart, timeline and the separate tools. Chrome verified desktop and phone guide navigation, keyboard focus, Back, reload and the German calculator edit. Verification passed with 2,945 app tests, 45 skipped, 1,476 offline tests and a production build. Feature work is frozen. Only quality checks and release blockers remain.
+
 - Calculator continuity landed in 75df3f9 and the [main calendar correction](wheel-review.md) in 7c24e67. Production build and verification passed with 2,927 tests, 45 skipped and 1,460 offline tests. Chrome matched all eight V89 layout regions at all four widths.
 
 - Can I edit a chart and return to the date I was studying? From Time Explorer choose Side, light, Venus, Natal off, 90 days and a different date and minute. Open Dashboard or Timing, edit in the calculator and follow Time Explorer. English and German Chrome runs retained the chart, view and minute. Dashboard Back and Forward passed. This applies to same-tab navigation, matching birth date and place, including a corrected time. Reloading the calculator or opening a new tab starts fresh. The additional state is a trip token and display preferences. Matching and the minute stay in memory.

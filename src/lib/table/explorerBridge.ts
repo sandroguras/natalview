@@ -3,6 +3,7 @@
  * travel only after '#' or in a window message, never in a query string, and nothing here is logged or stored.
  * The parent checks a message's origin and source before it calls explorerExit.
  */
+import { parseAdvanced } from '$lib/astro/advanced';
 import { ASPECT_ANGLES } from '$lib/astro/aspects';
 import { PLANETS } from '$lib/astro/electionTypes';
 import { julianDayUT } from '$lib/astro/julian';
@@ -10,7 +11,7 @@ import { ALL_BODIES, type BodyId, type HouseSystem } from '$lib/astro/types';
 import { decodeShare, encodeShare, type ShareState } from '$lib/share/link';
 import { isAllowedBirthDate, todayIso } from '$lib/time/dates';
 import { resolveBirthTime, type BirthTimeResult } from '$lib/time/resolve';
-import type { TimingContact } from './timingContacts';
+import { timingLimits, type TimingContact } from './timingContacts';
 
 export type Tool = 'explorer' | 'dashboard' | 'timing';
 
@@ -55,6 +56,8 @@ export interface ExplorerInit {
 	minute?: number;
 	/** The transit selected in timing. Absent when there is none, or none that the Explorer follows. */
 	contact?: ExplorerContact;
+	/** The orb in degrees that timing and the dashboard use for the contact's aspect. Only ever sent with a contact. */
+	timingOrb?: number;
 	/** Swiss Ephemeris letter. */
 	houseSystem: string;
 	sidereal: boolean;
@@ -174,6 +177,13 @@ function explorerContact(share: ShareState, { planet, key }: Cursor): ExplorerCo
 	return { planet: mover, target, angle: aspect[1] };
 }
 
+/** The timing limit for a contact's aspect. Undefined when it is not an orb the settings can hold. */
+function contactOrb(share: ShareState, { angle }: ExplorerContact): number | undefined {
+	const found = timingLimits(share.settings.advanced).find((l) => l.angle === angle);
+	if (!found) return undefined;
+	return parseAdvanced({ disabled: [], orbs: { [found.type]: found.limit }, asteroids: [] })?.orbs[found.type];
+}
+
 /** The message that opens a chart in the Explorer. Plain values only, so it can be posted to another window. */
 export function explorerInit(
 	share: ShareState,
@@ -184,6 +194,7 @@ export function explorerInit(
 ): ExplorerInit {
 	const minute = cleanMinute(cursor.minute);
 	const contact = explorerContact(share, cursor);
+	const timingOrb = contact && contactOrb(share, contact);
 	return {
 		type: 'nv-init',
 		chart: {
@@ -197,6 +208,7 @@ export function explorerInit(
 		sample,
 		...(minute === undefined ? {} : { minute }),
 		...(contact === undefined ? {} : { contact }),
+		...(timingOrb === undefined ? {} : { timingOrb }),
 		houseSystem: HOUSE_LETTER[share.settings.houseSystem],
 		sidereal: share.settings.zodiac === 'sidereal-lahiri',
 		labels: { dashboard: labels.dashboard, timing: labels.timing, explorer: labels.explorer }

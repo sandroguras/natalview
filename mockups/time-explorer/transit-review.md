@@ -30,3 +30,17 @@ Chrome on the production build showed all seven reference times above and restor
 A Jupiter square in the same one-year list exercised comparison with another cycle and return. A synthetic chart without a birth time omitted angles and withheld the Moon interpretation. A Lahiri chart identified the active zodiac. The English guide was tested at 320 and 1605 CSS pixels, including Wheel in light focus mode on the phone. No real-device or reader testing is implied.
 
 Timing hands off selected, in-range contacts supported by the main chart. The main list follows Jupiter through Pluto against Sun through Saturn and the two angles. Each tool still applies its own tolerances. A selected contact can fall outside the Explorer tolerance. Other planets, non-transit methods and unsupported points do not receive this explanation through that route.
+
+## Frozen workflow checks
+
+In Chrome, hover over a Side chart dot for Saturn square natal Midheaven and select it. Repeat with the May dot on the timeline and the keyboard-accessible exact list. Each opens the same contact via Explain transit. Next exact reaches 28 October from 4 May. Previous exact goes back to May. Return restores 15 March.
+
+On 2 May, open Dashboard, select the active Saturn square MC row, then return from Advanced Timing to Time Explorer. Compare the 3° Explorer window above with the 1° Timing window. The same independent six-hour bracketing and bisection at 89° and 91° gives these UTC intervals. The comparison is temporary.
+
+| Enters | Exact | Leaves |
+| --- | --- | --- |
+| 25 Apr 2026 07:02 | 4 May 02:27 | 13 May 10:26 |
+| 14 Oct 2026 21:38 | 28 Oct 19:16 | 15 Nov 18:50 |
+| 4 Jan 2027 21:48 | 22 Jan 01:01 | 3 Feb 13:12 |
+
+Chrome matched all nine displayed minutes. Switching back restored all seven original rows. With a custom 5° square on 1 April 2026 at noon the contact is outside 3°. Opening it from Timing now starts at 5° with seven rows and Next exact available. Switching to 3° explains why this moment falls outside the interval.
