@@ -1,4 +1,4 @@
-# NatalView Time Explorer V35
+# NatalView Time Explorer V36
 
 Standalone English prototype. It is outside the SvelteKit application and its deployment routes. From the repository root with the locked npm dependencies installed, run
 
@@ -8,6 +8,12 @@ node --test mockups/time-explorer/*.test.mjs
 ```
 
 Open `.cache/Time-Explorer.html` locally. An optional first argument to the build script changes the output path. Edit `explorer.html` and the calculation modules here. The builder substitutes the marked comments with the modules, NatalView tokens, fonts, Three.js and the bundled Swiss Ephemeris engine and data. The generated file works offline.
+
+## V36 Sky instruments
+
+Open **Sky instruments** to pair **Earth in the zodiac** with **Astrolabe**. Choose **Birth** or step five minutes at a time. Select planets on the drawings or below them. Drag or use left and right arrows to turn the instruments. Reset view restores their orientation. Both views need a location and support CSV export.
+
+The Earth ring shows zodiac longitudes. The astrolabe uses a stereographic projection centred on the local celestial pole and ends at the opposite tropic. The Sun’s hour angle gives local apparent solar time, which can differ from civil time. Bright star coordinates refresh daily. Planet positions and the eastern crossing follow the selected instant.
 
 ## V35 Birth sky
 

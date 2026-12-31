@@ -205,6 +205,8 @@ export function supports16(p) {
 				'European square',
 				'Rising times',
 				'East horizon',
+				'Earth in the zodiac',
+				'Astrolabe',
 				'Tarot decans',
 				'Stars',
 				'Wheel',
