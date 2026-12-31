@@ -1,4 +1,4 @@
-# NatalView Time Explorer V66
+# NatalView Time Explorer V67
 
 Standalone English prototype. It is outside the SvelteKit application and its deployment routes. From the repository root with the locked npm dependencies installed, run
 
@@ -8,6 +8,12 @@ node --test mockups/time-explorer/*.test.mjs
 ```
 
 Open `.cache/Time-Explorer.html` locally. An optional first argument to the build script changes the output path. Edit `explorer.html` and the calculation modules here. The builder substitutes the marked comments with the modules, NatalView tokens, fonts, Three.js and the bundled Swiss Ephemeris engine and data. The generated file works offline.
+
+## V67 Aspect strip
+
+**Aspect strip** opens The strip of aspects and Connections on the natal chart. The ten bodies make 45 unordered pairs. The strip doubles the midpoint longitude and maps the shorter angular separation to distance from its centre. The width coordinate flips sign at the seam so swapping two planets leaves the point unchanged. Conjunctions fall on the single continuous edge and oppositions on the centreline. Sextiles, squares and trines follow paired tracks between them.
+
+Rotate by dragging or using arrow keys. Select a crossing or use the ranked pair menu to inspect a separation and its gap from the nearest major aspect. Choose a planet to browse its nine pairs. The local orb defaults to 5° and is adjustable independently of the wheel. Each angle button shows its count within the orb and jumps to the nearest pair on that track. All pairs reveals the remaining points. CSV includes all 45 pairs in order of increasing gap.
 
 ## V66 Sky twins
 
