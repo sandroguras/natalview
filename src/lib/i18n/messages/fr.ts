@@ -6,6 +6,7 @@ export const sameAsEnglish: string[] = [
 	'patterns.aspect',
 	'patterns.yod',
 	'patterns.boomerang',
+	'dayDashboard.calendar.maya',
 	'dayDashboard.direct',
 	'dayDashboard.observer.north',
 	'dayDashboard.observer.south',
@@ -415,6 +416,17 @@ const fr: Messages = {
 		south: 'Nœud Sud'
 	},
 	dayDashboard: {
+		calendar: {
+			title: 'Calendriers',
+			maya: 'Maya',
+			more: 'Autres calendriers',
+			personal: 'Jour personnel',
+			method: 'Mode de calcul',
+			explain:
+				'Ajoutez les chiffres du mois et du jour de votre naissance à ceux de la date choisie. Recommencez jusqu’à obtenir un seul chiffre.',
+			numerology: 'Numérologie',
+			civil: 'Changement de date à minuit · Calendrier islamique civil'
+		},
 		differentHouse: 'Planètes dans une autre maison',
 		birthDate: 'Date de naissance',
 		title: 'Tableau de bord du jour',

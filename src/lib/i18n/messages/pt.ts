@@ -391,6 +391,17 @@ const pt: Messages = {
 		south: 'Nodo Sul'
 	},
 	dayDashboard: {
+		calendar: {
+			title: 'Calendários',
+			maya: 'Maia',
+			more: 'Mais calendários',
+			personal: 'Dia pessoal',
+			method: 'Como é calculado',
+			explain:
+				'Some os algarismos do seu mês e dia de nascimento aos da data selecionada. Repita até restar um só algarismo.',
+			numerology: 'Numerologia',
+			civil: 'Mudança de data à meia-noite · Calendário islâmico civil'
+		},
 		differentHouse: 'Planetas noutra casa',
 		birthDate: 'Data de nascimento',
 		title: 'Painel do dia',

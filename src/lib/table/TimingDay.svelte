@@ -9,6 +9,7 @@
 	import DayDashboard from './DayDashboard.svelte';
 	let {
 		chart,
+		birthDate,
 		moment,
 		zone,
 		first,
@@ -21,6 +22,7 @@
 		select
 	}: {
 		chart: Chart;
+		birthDate?: string;
 		moment: number;
 		zone: string;
 		first: number;
@@ -71,6 +73,7 @@
 		<p role="alert">{i18n.m.errors.calculation}</p>
 	{:else if visible && passes}
 		<DayDashboard
+			{birthDate}
 			{first}
 			{last}
 			{placeZone}

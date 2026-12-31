@@ -9,6 +9,7 @@ export const sameAsEnglish: string[] = [
 	'patterns.orb',
 	'patterns.yod',
 	'patterns.pentagram',
+	'dayDashboard.calendar.maya',
 
 	'bodies.vesta',
 	'bodies.juno',
@@ -371,6 +372,17 @@ const tr: Messages = {
 		south: 'Güney Düğümü'
 	},
 	dayDashboard: {
+		calendar: {
+			title: 'Takvimler',
+			maya: 'Maya',
+			more: 'Diğer takvimler',
+			personal: 'Kişisel gün',
+			method: 'Nasıl hesaplanır?',
+			explain:
+				'Doğduğunuz ayın ve günün rakamlarını seçilen tarihin rakamlarıyla toplayın. Tek rakam kalana kadar tekrarlayın.',
+			numerology: 'Numeroloji',
+			civil: 'Tarih gece yarısı değişir · Sivil İslami takvim'
+		},
 		differentHouse: 'Farklı evdeki gezegenler',
 		birthDate: 'Doğum tarihi',
 		title: 'Günün özeti',

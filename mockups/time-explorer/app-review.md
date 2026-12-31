@@ -292,3 +292,13 @@ The birth chart card shows the Sun, Moon and Ascendant, their signs, degrees and
 Chrome checks across thirteen locales and one unknown-time case included sidereal, Whole Sign, a polar location, both themes, keyboard expansion, 320px layout and a jump to the birth date and back. The number of highlighted rows matched the displayed count. Rechecked the observer controls after adding the two cards. Thirteen cards fit between the pinned compact sidebars in the existing tab. The reference still has separate calendars, personal day, Threads of Time and Planet Rose. No physical mobile or Safari test.
 
 Local handoff from Codex with Claude Code for the natal dials and house table.
+
+## V111 · Calendar dates and personal day
+
+The selected minute is converted to a civil day in the displayed zone. The original birth date comes from the cast form, including when an offset was entered manually. The personal day card shows the successive sums and lets the visitor inspect them. These calculations stay on the device.
+
+The calendar card leads with Chinese, Hebrew, Islamic civil, Persian and Maya dates. More calendars expands the browser-supported list. This implements civil midnight conventions. Calendar names and leap-month wording depend on browser support. The comparison screenshot advertises 25 calendars, more than the 15 available here with full support.
+
+Chrome checks exercised both cards, date changes and a zone switch across midnight in all 13 languages plus an unknown-time chart, desktop and 320px. The example for 30 December 2026 matched the Maya count 13.0.14.4.2 and personal day 9 for the synthetic 1 January birth. No native speaker or Safari verification.
+
+Local handoff from Codex with Claude Code for the cards, calculations, tests and translations.

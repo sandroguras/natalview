@@ -2,6 +2,8 @@
 	import type { SkyEclipse } from './skyEclipses';
 	import DayHorizon from './DayHorizon.svelte';
 	import DayHours from './DayHours.svelte';
+	import DayCalendars from './DayCalendars.svelte';
+	import { civilDate } from './dayCalendars';
 	import DayNatal from './DayNatal.svelte';
 	import DayChanges from './DayChanges.svelte';
 	import type { SkyChange } from './skyChanges';
@@ -23,6 +25,7 @@
 
 	interface Props {
 		chart: Chart;
+		birthDate?: string;
 		/** Selected UTC minute, as a Julian day. */
 		moment: number;
 		zone: string;
@@ -41,6 +44,7 @@
 	}
 	let {
 		chart,
+		birthDate,
 		moment,
 		zone,
 		first,
@@ -56,6 +60,9 @@
 		select
 	}: Props = $props();
 
+	// Keep an explicitly entered local date even when the user overrode the UTC offset.
+	const birthISO = $derived(birthDate ?? civilDate(chart.input.jdUT, placeZone));
+	const selectedISO = $derived(civilDate(moment, zone));
 	const SPAN = 365;
 	/** How far from a mark, in CSS pixels, a tap still picks it. The nearest one wins. */
 	const REACH = 28;
@@ -369,6 +376,7 @@
 		{/if}
 	</section>
 	<div class="changes"><DayNatal {chart} /></div>
+	<div class="changes"><DayCalendars iso={selectedISO} birth={birthISO} {zone} /></div>
 	{#if moving && changes}
 		<div class="changes">
 			<DayChanges {chart} {moving} {changes} {visit} {minute} {zone} />

@@ -33,7 +33,7 @@
 	/** One minute, in days. */
 	const MINUTE = 1 / 1440;
 
-	let { chart, timezone }: { chart: Chart; timezone: string } = $props();
+	let { chart, timezone, birthDate }: { chart: Chart; birthDate?: string; timezone: string } = $props();
 	const m = $derived(i18n.m);
 	const copy = $derived(m.profections);
 	const birth = $derived(chart.input.jdUT);
@@ -515,6 +515,7 @@
 									{planet}
 									{first}
 									{placeZone}
+									{birthDate}
 									setMinute={pin}
 									choose={visitPass}
 									visit={visitChange}

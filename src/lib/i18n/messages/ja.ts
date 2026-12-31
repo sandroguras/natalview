@@ -353,6 +353,16 @@ const ja: Messages = {
 		south: 'サウスノード'
 	},
 	dayDashboard: {
+		calendar: {
+			title: '暦',
+			maya: 'マヤ暦',
+			more: 'その他の暦',
+			personal: 'パーソナルデー',
+			method: '計算方法',
+			explain: '生まれた月と日の各桁の数字を、選択した日付の各桁の数字に足します。1桁になるまで繰り返します。',
+			numerology: '数秘術',
+			civil: '日付は午前0時に切り替え · イスラム暦（公民暦）'
+		},
 		differentHouse: 'ハウスが変わる天体',
 		birthDate: '生年月日',
 		title: 'この日のダッシュボード',

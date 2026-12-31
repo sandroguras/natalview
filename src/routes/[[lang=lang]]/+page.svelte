@@ -1189,7 +1189,7 @@
 				{#if showResult && view === 'single'}
 					{#key chart}
 						<Patterns {chart} />
-						<Profections {chart} timezone={meta?.tz ?? 'UTC'} />
+						<Profections {chart} birthDate={meta?.date} timezone={meta?.tz ?? 'UTC'} />
 						<Returns {chart} />
 					{/key}
 				{/if}

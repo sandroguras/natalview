@@ -36,6 +36,7 @@ export const sameAsEnglish: string[] = [
 	'astro.kindShort.dsc',
 	'astro.kindShort.mc',
 	'astro.kindShort.ic',
+	'dayDashboard.calendar.maya',
 	'dayDashboard.eclipses.total',
 	'dayDashboard.eclipses.hybrid',
 	'dayDashboard.observer.north',
@@ -408,6 +409,17 @@ const de: Messages = {
 		south: 'Südlicher Mondknoten'
 	},
 	dayDashboard: {
+		calendar: {
+			title: 'Kalender',
+			maya: 'Maya',
+			more: 'Weitere Kalender',
+			personal: 'Persönlicher Tag',
+			method: 'So wird gerechnet',
+			explain:
+				'Addiere die Ziffern deines Geburtsmonats und Geburtstags zu denen des gewählten Datums. Bilde so lange die Quersumme, bis eine Ziffer übrig bleibt.',
+			numerology: 'Numerologie',
+			civil: 'Datumswechsel um Mitternacht · Bürgerlicher islamischer Kalender'
+		},
 		differentHouse: 'Planeten in einem anderen Haus',
 		birthDate: 'Geburtsdatum',
 		title: 'Tagesübersicht',

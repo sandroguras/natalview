@@ -32,6 +32,7 @@ export const sameAsEnglish: string[] = [
 	'astro.kindShort.dsc',
 	'astro.kindShort.mc',
 	'astro.kindShort.ic',
+	'dayDashboard.calendar.maya',
 	'dayDashboard.eclipses.title',
 	'dayDashboard.eclipses.total',
 	'dayDashboard.eclipses.penumbral',
@@ -391,6 +392,17 @@ const es: Messages = {
 		south: 'Nodo Sur'
 	},
 	dayDashboard: {
+		calendar: {
+			title: 'Calendarios',
+			maya: 'Maya',
+			more: 'Más calendarios',
+			personal: 'Día personal',
+			method: 'Cómo se calcula',
+			explain:
+				'Suma las cifras de tu mes y día de nacimiento a las de la fecha elegida. Repite la suma hasta que quede una sola cifra.',
+			numerology: 'Numerología',
+			civil: 'Cambio de fecha a medianoche · Calendario islámico civil'
+		},
 		differentHouse: 'Planetas en otra casa',
 		birthDate: 'Fecha de nacimiento',
 		title: 'Panel del día',

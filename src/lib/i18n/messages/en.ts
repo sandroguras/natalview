@@ -366,6 +366,17 @@ const en = {
 		south: 'South Node'
 	},
 	dayDashboard: {
+		calendar: {
+			title: 'Calendars',
+			maya: 'Maya',
+			more: 'More calendars',
+			personal: 'Personal day',
+			method: 'How it’s calculated',
+			explain:
+				'Add the digits of your birth month and day to those of the selected date. Repeat until one digit remains.',
+			numerology: 'Numerology',
+			civil: 'Civil dates at midnight · Islamic civil calendar'
+		},
 		differentHouse: 'Planets in a different house',
 		birthDate: 'Date of birth',
 		title: 'Day dashboard',

@@ -347,6 +347,16 @@ const zh: Messages = {
 		south: '南交点'
 	},
 	dayDashboard: {
+		calendar: {
+			title: '历法',
+			maya: '玛雅历',
+			more: '更多历法',
+			personal: '个人流日',
+			method: '计算方法',
+			explain: '将出生月、日的各位数字与所选日期的各位数字相加，重复相加，直到只剩一位数。',
+			numerology: '数字命理',
+			civil: '日期在午夜更替 · 伊斯兰民用历'
+		},
 		differentHouse: '宫位不同的行星',
 		birthDate: '出生日期',
 		title: '当日概览',

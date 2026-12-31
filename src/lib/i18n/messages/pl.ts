@@ -411,6 +411,17 @@ const pl: Messages = {
 		south: 'Węzeł Południowy'
 	},
 	dayDashboard: {
+		calendar: {
+			title: 'Kalendarze',
+			maya: 'Kalendarz Majów',
+			more: 'Więcej kalendarzy',
+			personal: 'Dzień osobisty',
+			method: 'Sposób obliczania',
+			explain:
+				'Dodaj cyfry miesiąca i dnia swojego urodzenia do cyfr wybranej daty. Powtarzaj, aż zostanie jedna cyfra.',
+			numerology: 'Numerologia',
+			civil: 'Zmiana daty o północy · Cywilny kalendarz islamski'
+		},
 		differentHouse: 'Planety w innym domu',
 		birthDate: 'Data urodzenia',
 		title: 'Panel dnia',

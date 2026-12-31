@@ -404,6 +404,17 @@ const ro: Messages = {
 		south: 'Nodul Sud'
 	},
 	dayDashboard: {
+		calendar: {
+			title: 'Calendare',
+			maya: 'Mayaș',
+			more: 'Mai multe calendare',
+			personal: 'Ziua personală',
+			method: 'Cum se calculează',
+			explain:
+				'Adună cifrele lunii și zilei tale de naștere cu cele ale datei selectate. Repetă până rămâne o singură cifră.',
+			numerology: 'Numerologie',
+			civil: 'Data se schimbă la miezul nopții · Calendar islamic civil'
+		},
 		differentHouse: 'Planete în altă casă',
 		birthDate: 'Data nașterii',
 		title: 'Panoul zilei',

@@ -26,6 +26,7 @@ export const sameAsEnglish: string[] = [
 	'astro.kindShort.dsc',
 	'astro.kindShort.mc',
 	'astro.kindShort.ic',
+	'dayDashboard.calendar.maya',
 	'dayDashboard.observer.north',
 	'dayDashboard.observer.south',
 	'dayDashboard.observer.east'
@@ -389,6 +390,17 @@ const it: Messages = {
 		south: 'Nodo Sud'
 	},
 	dayDashboard: {
+		calendar: {
+			title: 'Calendari',
+			maya: 'Maya',
+			more: 'Altri calendari',
+			personal: 'Giorno personale',
+			method: 'Come si calcola',
+			explain:
+				'Somma le cifre del tuo mese e giorno di nascita a quelle della data scelta. Ripeti finché resta una sola cifra.',
+			numerology: 'Numerologia',
+			civil: 'Cambio di data a mezzanotte · Calendario islamico civile'
+		},
 		differentHouse: 'Pianeti in una casa diversa',
 		birthDate: 'Data di nascita',
 		title: 'Quadro del giorno',
