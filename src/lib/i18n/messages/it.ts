@@ -25,7 +25,10 @@ export const sameAsEnglish: string[] = [
 	'astro.kindShort.asc',
 	'astro.kindShort.dsc',
 	'astro.kindShort.mc',
-	'astro.kindShort.ic'
+	'astro.kindShort.ic',
+	'dayDashboard.observer.north',
+	'dayDashboard.observer.south',
+	'dayDashboard.observer.east'
 ];
 
 /** «a» before a word, «ad» before one starting with a: «fino ad agosto», «a marzo». */
@@ -386,6 +389,7 @@ const it: Messages = {
 		south: 'Nodo Sud'
 	},
 	dayDashboard: {
+		birthDate: 'Data di nascita',
 		title: 'Quadro del giorno',
 		active: 'Aspetti attivi',
 		upcoming: 'Transiti esatti · da Giove a Plutone',
@@ -412,6 +416,25 @@ const it: Messages = {
 			hybrid: 'Ibrida',
 			penumbral: 'Penombrale',
 			empty: 'Nessuna eclissi in questo periodo'
+		},
+		observer: {
+			sky: 'Cielo locale',
+			place: 'Luogo del tema',
+			hour: 'Ora planetaria',
+			rise: 'Alba',
+			set: 'Tramonto',
+			day: 'Giorno',
+			night: 'Notte',
+			above: 'Sopra l’orizzonte',
+			below: 'Sotto l’orizzonte',
+			altitude: 'Altezza',
+			azimuth: 'Azimut',
+			north: 'N',
+			south: 'S',
+			east: 'E',
+			west: 'O',
+			unavailable: 'Per calcolare le ore planetarie, il Sole deve sorgere e tramontare nel ciclo giornaliero.',
+			note: 'Orizzonte geometrico · Senza rifrazione né rilievi'
 		}
 	},
 	timingTools: {

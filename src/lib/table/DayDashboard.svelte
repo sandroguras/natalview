@@ -1,9 +1,14 @@
 <script lang="ts">
 	import type { SkyEclipse } from './skyEclipses';
+	import DayHorizon from './DayHorizon.svelte';
+	import DayHours from './DayHours.svelte';
 	import DayChanges from './DayChanges.svelte';
 	import type { SkyChange } from './skyChanges';
+	import { lunarIllumination } from '$lib/astro/ephemeris';
 	import { moonDisc, MOON_RADIUS } from './moonDisc';
 	import { type DayTarget, passMinute } from './dayWindow';
+	import { ageAt } from '$lib/astro/profections';
+	import { SKY_FROM } from '$lib/astro/electionMinutes';
 	import { buildChart } from '$lib/astro/chart';
 	import { PLANETS } from '$lib/astro/electionTypes';
 	import { formatDegMin, formatLon, formatOrb } from '$lib/astro/format';
@@ -20,6 +25,10 @@
 		/** Selected UTC minute, as a Julian day. */
 		moment: number;
 		zone: string;
+		first: number;
+		last: number;
+		placeZone: string;
+		setMinute: (jd: number) => void;
 		/** Exact aspects of Jupiter to Pluto over the next 365 days, in order. */
 		passes: SkyPass[];
 		changes: SkyChange[] | null;
@@ -29,7 +38,22 @@
 		choose: (pass: DayTarget) => void;
 		select: (body: BodyId, key?: string) => void;
 	}
-	let { chart, moment, zone, passes, changes, eclipses, visit, planet, choose, select }: Props = $props();
+	let {
+		chart,
+		moment,
+		zone,
+		first,
+		last,
+		placeZone,
+		setMinute,
+		passes,
+		changes,
+		eclipses,
+		visit,
+		planet,
+		choose,
+		select
+	}: Props = $props();
 
 	const SPAN = 365;
 	/** How far from a mark, in CSS pixels, a tap still picks it. The nearest one wins. */
@@ -86,13 +110,24 @@
 		}))
 	);
 	const retrogrades = $derived(moving?.points.filter((p) => p.retrograde && PLANETS.some((id) => id === p.id)) ?? []);
+	const atBirth = $derived(Math.abs(moment - first) < 1e-8);
+	let saved = $state<{ birth: number; instant: number } | null>(null);
+	const returnTo = $derived(atBirth && saved?.birth === first ? saved.instant : null);
+	function jumpToBirth() {
+		saved = { birth: first, instant: moment };
+		setMinute(first);
+	}
 	const life = $derived(Math.max(0, Math.floor(moment - chart.input.jdUT + 1e-6)));
 
 	const moon = $derived.by(() => {
 		const body = moving?.points.find((p) => p.id === 'moon');
 		const sun = moving?.points.find((p) => p.id === 'sun');
 		if (!body || !sun) return null;
-		return { lon: body.lon, sign: body.sign, ...moonDisc(body.lon, sun.lon) };
+		try {
+			return { lon: body.lon, sign: body.sign, ...moonDisc(body.lon, sun.lon, lunarIllumination(moment)) };
+		} catch {
+			return null;
+		}
 	});
 
 	const keyOf = (pass: SkyPass) => `${pass.moving}-${pass.natal}-${pass.type}-${pass.jd}`;
@@ -157,6 +192,21 @@
 		<section class="card">
 			<h4>{copy.life}</h4>
 			<p class="figure">{chart.input.timeKnown ? '' : '≈'}{number.format(life)}</p>
+			<p class="age">{m.profections.age} · {number.format(ageAt(chart.input.jdUT, moment))}</p>
+			{#if first >= SKY_FROM}
+				<div class="dates">
+					<button type="button" class="birth" aria-pressed={atBirth} disabled={atBirth} onclick={jumpToBirth}>
+						{copy.birthDate}
+					</button>
+					{#if returnTo !== null}
+						{@const target = returnTo}
+						<button type="button" class="resume" onclick={() => setMinute(target)}>
+							{minute.format(instant(target))}
+							{zone}
+						</button>
+					{/if}
+				</div>
+			{/if}
 		</section>
 
 		<section class="card">
@@ -379,6 +429,10 @@
 			</ul>
 		{/if}
 	</section>
+	<div class="changes">
+		<DayHorizon {planet} {chart} {moment} {placeZone} {select} />
+		<DayHours {planet} {chart} {moment} {zone} {placeZone} {first} {last} {setMinute} {select} />
+	</div>
 </div>
 
 <style>
@@ -433,6 +487,18 @@
 	p {
 		margin: 0;
 		color: var(--dim);
+		font-size: 0.875rem;
+	}
+	.age {
+		margin-top: 0.25rem;
+	}
+	.dates {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.375rem;
+		margin-top: 0.625rem;
+	}
+	.dates button {
 		font-size: 0.875rem;
 	}
 	.figure {

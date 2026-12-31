@@ -37,7 +37,10 @@ export const sameAsEnglish: string[] = [
 	'astro.kindShort.mc',
 	'astro.kindShort.ic',
 	'dayDashboard.eclipses.total',
-	'dayDashboard.eclipses.hybrid'
+	'dayDashboard.eclipses.hybrid',
+	'dayDashboard.observer.north',
+	'dayDashboard.observer.south',
+	'dayDashboard.observer.west'
 ];
 
 /** Sign name (nominative) → "in" + dative, as German astrologers write it: "im Widder", "in den Zwillingen". */
@@ -405,6 +408,7 @@ const de: Messages = {
 		south: 'Südlicher Mondknoten'
 	},
 	dayDashboard: {
+		birthDate: 'Geburtsdatum',
 		title: 'Tagesübersicht',
 		active: 'Aktive Aspekte',
 		upcoming: 'Exakte Transite · Jupiter bis Pluto',
@@ -431,6 +435,25 @@ const de: Messages = {
 			hybrid: 'Hybrid',
 			penumbral: 'Halbschatten',
 			empty: 'Keine Finsternisse in diesem Zeitraum'
+		},
+		observer: {
+			sky: 'Himmel vor Ort',
+			place: 'Ort des Horoskops',
+			hour: 'Planetenstunde',
+			rise: 'Sonnenaufgang',
+			set: 'Sonnenuntergang',
+			day: 'Tag',
+			night: 'Nacht',
+			above: 'Über dem Horizont',
+			below: 'Unter dem Horizont',
+			altitude: 'Höhe',
+			azimuth: 'Azimut',
+			north: 'N',
+			south: 'S',
+			east: 'O',
+			west: 'W',
+			unavailable: 'Für Planetenstunden muss die Sonne im Tageslauf auf- und untergehen.',
+			note: 'Geometrischer Horizont · Ohne Refraktion und Gelände'
 		}
 	},
 	timingTools: {

@@ -30,7 +30,9 @@ export const sameAsEnglish: string[] = [
 	'astro.kindShort.ic',
 	'dayDashboard.eclipses.title',
 	'dayDashboard.eclipses.total',
-	'dayDashboard.eclipses.penumbral'
+	'dayDashboard.eclipses.penumbral',
+	'dayDashboard.observer.north',
+	'dayDashboard.observer.south'
 ];
 
 /** Portuguese counts: 1 is singular, everything else (including 0) plural. */
@@ -389,6 +391,7 @@ const pt: Messages = {
 		south: 'Nodo Sul'
 	},
 	dayDashboard: {
+		birthDate: 'Data de nascimento',
 		title: 'Painel do dia',
 		active: 'Aspectos ativos',
 		upcoming: 'Trânsitos exatos · de Júpiter a Plutão',
@@ -415,6 +418,25 @@ const pt: Messages = {
 			hybrid: 'Híbrido',
 			penumbral: 'Penumbral',
 			empty: 'Nenhum eclipse neste período'
+		},
+		observer: {
+			sky: 'Céu local',
+			place: 'Local do mapa',
+			hour: 'Hora planetária',
+			rise: 'Nascer do sol',
+			set: 'Pôr do sol',
+			day: 'Dia',
+			night: 'Noite',
+			above: 'Acima do horizonte',
+			below: 'Abaixo do horizonte',
+			altitude: 'Altura',
+			azimuth: 'Azimute',
+			north: 'N',
+			south: 'S',
+			east: 'L',
+			west: 'O',
+			unavailable: 'Para calcular as horas planetárias, o sol precisa nascer e se pôr no ciclo diário.',
+			note: 'Horizonte geométrico · Sem refração nem relevo'
 		}
 	},
 	timingTools: {

@@ -366,6 +366,7 @@ const en = {
 		south: 'South Node'
 	},
 	dayDashboard: {
+		birthDate: 'Date of birth',
 		title: 'Day dashboard',
 		active: 'Active aspects',
 		upcoming: 'Exact transits · Jupiter to Pluto',
@@ -392,6 +393,25 @@ const en = {
 			hybrid: 'Hybrid',
 			penumbral: 'Penumbral',
 			empty: 'No eclipses in this period'
+		},
+		observer: {
+			sky: 'Local sky',
+			place: 'Chart location',
+			hour: 'Planetary hour',
+			rise: 'Sunrise',
+			set: 'Sunset',
+			day: 'Day',
+			night: 'Night',
+			above: 'Above horizon',
+			below: 'Below horizon',
+			altitude: 'Altitude',
+			azimuth: 'Azimuth',
+			north: 'N',
+			south: 'S',
+			east: 'E',
+			west: 'W',
+			unavailable: 'Planetary hours need a sunrise and sunset in the daily cycle.',
+			note: 'Geometric horizon · No refraction or terrain'
 		}
 	},
 	timingTools: {

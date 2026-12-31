@@ -353,6 +353,7 @@ const ja: Messages = {
 		south: 'サウスノード'
 	},
 	dayDashboard: {
+		birthDate: '生年月日',
 		title: 'この日のダッシュボード',
 		active: '有効なアスペクト',
 		upcoming: '正確なトランジット · 木星から冥王星まで',
@@ -379,6 +380,25 @@ const ja: Messages = {
 			hybrid: '金環皆既',
 			penumbral: '半影',
 			empty: 'この期間に日食・月食はありません'
+		},
+		observer: {
+			sky: '現地の空',
+			place: 'チャートの場所',
+			hour: '惑星時間',
+			rise: '日の出',
+			set: '日の入り',
+			day: '昼',
+			night: '夜',
+			above: '地平線上',
+			below: '地平線下',
+			altitude: '高度',
+			azimuth: '方位角',
+			north: '北',
+			south: '南',
+			east: '東',
+			west: '西',
+			unavailable: '惑星時間の計算には、1日の周期の中に日の出と日の入りが必要です。',
+			note: '幾何学的地平線 · 大気差と地形は含みません'
 		}
 	},
 	timingTools: {

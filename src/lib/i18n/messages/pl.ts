@@ -24,7 +24,12 @@ export const sameAsEnglish: string[] = [
 	'astro.kindShort.asc',
 	'astro.kindShort.dsc',
 	'astro.kindShort.mc',
-	'astro.kindShort.ic'
+	'astro.kindShort.ic',
+	// Polish uses the international compass letters.
+	'dayDashboard.observer.north',
+	'dayDashboard.observer.south',
+	'dayDashboard.observer.east',
+	'dayDashboard.observer.west'
 ];
 
 const plural = new Intl.PluralRules('pl');
@@ -406,6 +411,7 @@ const pl: Messages = {
 		south: 'Węzeł Południowy'
 	},
 	dayDashboard: {
+		birthDate: 'Data urodzenia',
 		title: 'Panel dnia',
 		active: 'Aktywne aspekty',
 		upcoming: 'Dokładne tranzyty · od Jowisza do Plutona',
@@ -432,6 +438,25 @@ const pl: Messages = {
 			hybrid: 'Hybrydowe',
 			penumbral: 'Półcieniowe',
 			empty: 'Brak zaćmień w tym okresie'
+		},
+		observer: {
+			sky: 'Lokalne niebo',
+			place: 'Miejsce horoskopu',
+			hour: 'Godzina planetarna',
+			rise: 'Wschód słońca',
+			set: 'Zachód słońca',
+			day: 'Dzień',
+			night: 'Noc',
+			above: 'Nad horyzontem',
+			below: 'Pod horyzontem',
+			altitude: 'Wysokość',
+			azimuth: 'Azymut',
+			north: 'N',
+			south: 'S',
+			east: 'E',
+			west: 'W',
+			unavailable: 'Godziny planetarne wymagają wschodu i zachodu słońca w cyklu dobowym.',
+			note: 'Horyzont geometryczny · Bez refrakcji i rzeźby terenu'
 		}
 	},
 	timingTools: {

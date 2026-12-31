@@ -347,6 +347,7 @@ const zh: Messages = {
 		south: '南交点'
 	},
 	dayDashboard: {
+		birthDate: '出生日期',
 		title: '当日概览',
 		active: '活跃相位',
 		upcoming: '精确行运 · 木星至冥王星',
@@ -373,6 +374,25 @@ const zh: Messages = {
 			hybrid: '全环食',
 			penumbral: '半影食',
 			empty: '此期间没有日食或月食'
+		},
+		observer: {
+			sky: '当地天空',
+			place: '星盘地点',
+			hour: '行星时',
+			rise: '日出',
+			set: '日落',
+			day: '白天',
+			night: '夜晚',
+			above: '地平线上',
+			below: '地平线下',
+			altitude: '高度角',
+			azimuth: '方位角',
+			north: '北',
+			south: '南',
+			east: '东',
+			west: '西',
+			unavailable: '一天的周期内需有日出和日落，才能计算行星时。',
+			note: '几何地平线 · 不计大气折射和地形'
 		}
 	},
 	timingTools: {

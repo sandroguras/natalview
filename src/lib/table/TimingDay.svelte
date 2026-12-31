@@ -11,6 +11,9 @@
 		chart,
 		moment,
 		zone,
+		first,
+		placeZone,
+		setMinute,
 		last,
 		planet,
 		choose,
@@ -20,6 +23,9 @@
 		chart: Chart;
 		moment: number;
 		zone: string;
+		first: number;
+		placeZone: string;
+		setMinute: (jd: number) => void;
 		last: number;
 		planet: BodyId | null;
 		visit: (change: SkyChange) => void;
@@ -64,6 +70,21 @@
 	{#if visible && !passes}
 		<p role="alert">{i18n.m.errors.calculation}</p>
 	{:else if visible && passes}
-		<DayDashboard {chart} {moment} {zone} {planet} {passes} {changes} {eclipses} {visit} {choose} {select} />
+		<DayDashboard
+			{first}
+			{last}
+			{placeZone}
+			{setMinute}
+			{chart}
+			{moment}
+			{zone}
+			{planet}
+			{passes}
+			{changes}
+			{eclipses}
+			{visit}
+			{choose}
+			{select}
+		/>
 	{/if}
 </div>

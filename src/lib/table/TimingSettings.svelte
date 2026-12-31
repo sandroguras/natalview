@@ -163,7 +163,7 @@
 						{/each}
 					</div>
 				</div>
-				{#if hasBands && placeZone !== 'UTC'}
+				{#if placeZone !== 'UTC'}
 					<button type="button" class="local" aria-pressed={local} onclick={() => (local = !local)}>
 						<span>{m.angleTracks.local}</span>
 						<span class="zone">{placeZone}</span>

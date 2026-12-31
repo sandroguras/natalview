@@ -34,7 +34,10 @@ export const sameAsEnglish: string[] = [
 	'astro.kindShort.ic',
 	'dayDashboard.eclipses.title',
 	'dayDashboard.eclipses.total',
-	'dayDashboard.eclipses.penumbral'
+	'dayDashboard.eclipses.penumbral',
+	'dayDashboard.observer.north',
+	'dayDashboard.observer.south',
+	'dayDashboard.observer.east'
 ];
 
 const chartPrivacy =
@@ -388,6 +391,7 @@ const es: Messages = {
 		south: 'Nodo Sur'
 	},
 	dayDashboard: {
+		birthDate: 'Fecha de nacimiento',
 		title: 'Panel del día',
 		active: 'Aspectos activos',
 		upcoming: 'Tránsitos exactos · de Júpiter a Plutón',
@@ -414,6 +418,25 @@ const es: Messages = {
 			hybrid: 'Híbrido',
 			penumbral: 'Penumbral',
 			empty: 'Sin eclipses en este período'
+		},
+		observer: {
+			sky: 'Cielo local',
+			place: 'Lugar de la carta',
+			hour: 'Hora planetaria',
+			rise: 'Salida del sol',
+			set: 'Puesta del sol',
+			day: 'Día',
+			night: 'Noche',
+			above: 'Sobre el horizonte',
+			below: 'Bajo el horizonte',
+			altitude: 'Altura',
+			azimuth: 'Acimut',
+			north: 'N',
+			south: 'S',
+			east: 'E',
+			west: 'O',
+			unavailable: 'Para calcular las horas planetarias, el sol debe salir y ponerse en el ciclo diario.',
+			note: 'Horizonte geométrico · Sin refracción ni relieve'
 		}
 	},
 	timingTools: {

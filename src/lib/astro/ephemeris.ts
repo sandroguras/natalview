@@ -96,6 +96,13 @@ export function equatorialPosition(jdUT: number, body: SweBody): { ra: number; d
 	return { ra: norm(r[0]), dec: r[1] };
 }
 
+// Swiss pheno_ut attribute 1 is the illuminated fraction of the apparent disc.
+export function lunarIllumination(jdUT: number): number {
+	const fraction = engine().pheno_ut(jdUT, SWE_ID.moon, SEFLG_SWIEPH)?.[1];
+	if (fraction === undefined || !(fraction >= 0 && fraction <= 1)) throw new Error('No lunar illumination');
+	return fraction;
+}
+
 export type EclipseKind = 'partial' | 'total' | 'annular' | 'hybrid' | 'penumbral';
 
 /** Swiss Ephemeris' eclipse type bits. Hybrid (annular-total) comes first, so it wins over the two it is made of. */

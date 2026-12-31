@@ -100,7 +100,7 @@
 	let dayOpen = $state(true);
 	const dayModule = $derived(covered && dayOpen ? import('./TimingDay.svelte') : null);
 	const loadTunnel = $derived(covered ? import('./SkyTunnel.svelte') : null);
-	const zone = $derived(local && rising !== null && covered ? placeZone : 'UTC');
+	const zone = $derived(local && covered ? placeZone : 'UTC');
 	const cursor = $derived(cursorAt(birth, minute));
 	const age = $derived(cursor.age);
 	const year = $derived(profectionYear(birth, rising, age));
@@ -513,6 +513,9 @@
 									{zone}
 									{last}
 									{planet}
+									{first}
+									{placeZone}
+									setMinute={pin}
 									choose={visitPass}
 									visit={visitChange}
 									select={selectTransit}

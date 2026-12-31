@@ -7,6 +7,9 @@ export const sameAsEnglish: string[] = [
 	'patterns.yod',
 	'patterns.boomerang',
 	'dayDashboard.direct',
+	'dayDashboard.observer.north',
+	'dayDashboard.observer.south',
+	'dayDashboard.observer.east',
 
 	'bodies.vesta',
 	'bodies.pallas',
@@ -412,6 +415,7 @@ const fr: Messages = {
 		south: 'Nœud Sud'
 	},
 	dayDashboard: {
+		birthDate: 'Date de naissance',
 		title: 'Tableau de bord du jour',
 		active: 'Aspects actifs',
 		upcoming: 'Transits exacts · de Jupiter à Pluton',
@@ -438,6 +442,26 @@ const fr: Messages = {
 			hybrid: 'Hybride',
 			penumbral: 'Pénombrale',
 			empty: 'Aucune éclipse sur cette période'
+		},
+		observer: {
+			sky: 'Ciel local',
+			place: 'Lieu du thème',
+			hour: 'Heure planétaire',
+			rise: 'Lever du soleil',
+			set: 'Coucher du soleil',
+			day: 'Jour',
+			night: 'Nuit',
+			above: 'Au-dessus de l’horizon',
+			below: 'Sous l’horizon',
+			altitude: 'Hauteur',
+			azimuth: 'Azimut',
+			north: 'N',
+			south: 'S',
+			east: 'E',
+			west: 'O',
+			unavailable:
+				'Pour calculer les heures planétaires, le soleil doit se lever et se coucher dans le cycle quotidien.',
+			note: 'Horizon géométrique · Sans réfraction ni relief'
 		}
 	},
 	timingTools: {

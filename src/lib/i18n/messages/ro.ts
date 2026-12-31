@@ -7,6 +7,9 @@ export const sameAsEnglish: string[] = [
 	'patterns.aspect',
 	'patterns.yod',
 	'dayDashboard.direct',
+	'dayDashboard.observer.north',
+	'dayDashboard.observer.south',
+	'dayDashboard.observer.east',
 
 	'bodies.vesta',
 	'bodies.juno',
@@ -401,6 +404,7 @@ const ro: Messages = {
 		south: 'Nodul Sud'
 	},
 	dayDashboard: {
+		birthDate: 'Data nașterii',
 		title: 'Panoul zilei',
 		active: 'Aspecte active',
 		upcoming: 'Tranzite exacte · de la Jupiter la Pluto',
@@ -427,6 +431,25 @@ const ro: Messages = {
 			hybrid: 'Hibridă',
 			penumbral: 'Penumbrală',
 			empty: 'Nicio eclipsă în această perioadă'
+		},
+		observer: {
+			sky: 'Cerul local',
+			place: 'Locul hărții',
+			hour: 'Oră planetară',
+			rise: 'Răsărit',
+			set: 'Apus',
+			day: 'Zi',
+			night: 'Noapte',
+			above: 'Deasupra orizontului',
+			below: 'Sub orizont',
+			altitude: 'Înălțime',
+			azimuth: 'Azimut',
+			north: 'N',
+			south: 'S',
+			east: 'E',
+			west: 'V',
+			unavailable: 'Pentru orele planetare, soarele trebuie să răsară și să apună în ciclul zilnic.',
+			note: 'Orizont geometric · Fără refracție sau relief'
 		}
 	},
 	timingTools: {

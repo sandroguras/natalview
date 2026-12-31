@@ -371,6 +371,7 @@ const tr: Messages = {
 		south: 'Güney Düğümü'
 	},
 	dayDashboard: {
+		birthDate: 'Doğum tarihi',
 		title: 'Günün özeti',
 		active: 'Etkin açılar',
 		upcoming: 'Kesin transitler · Jüpiter’den Plüton’a',
@@ -397,6 +398,25 @@ const tr: Messages = {
 			hybrid: 'Hibrit',
 			penumbral: 'Yarı gölge',
 			empty: 'Bu dönemde tutulma yok'
+		},
+		observer: {
+			sky: 'Yerel gökyüzü',
+			place: 'Harita konumu',
+			hour: 'Gezegen saati',
+			rise: 'Gün doğumu',
+			set: 'Gün batımı',
+			day: 'Gündüz',
+			night: 'Gece',
+			above: 'Ufkun üstünde',
+			below: 'Ufkun altında',
+			altitude: 'Yükseklik',
+			azimuth: 'Azimut',
+			north: 'K',
+			south: 'G',
+			east: 'D',
+			west: 'B',
+			unavailable: 'Gezegen saatleri için günlük döngüde gün doğumu ve gün batımı gerekir.',
+			note: 'Geometrik ufuk · Kırılma ve arazi hesaba katılmaz'
 		}
 	},
 	timingTools: {

@@ -274,3 +274,13 @@ Next, connect the local sky and planetary hour to the same minute. Include an ex
 Local handoff from Codex with Claude Code for the ephemeris, calculations, station and house cards, tests and translations.
 
 One parallel run timed out waiting for the dashboard to become visible. An isolated rerun of all fourteen cases passed. The cause remains unconfirmed. All nine cards fit the compact pinned layout in the existing Chrome tab.
+
+## V109 · Local sky and planetary hours
+
+Both cards use the chart location. The horizon projects geocentric altitudes and azimuths. Its list includes all ten planets. The planetary day starts on the local civil weekday at sunrise, regardless of display zone. Sunrise and sunset use the Sun’s centre at −0.833°. Selecting an hour moves the shared clock to its first selectable minute. Selecting the ruler or a sky position opens the wheel. A missing daily cycle displays an explanation.
+
+The chart settings now allow local time even without a birth time. Selected planets and hours have persistent highlights. The dashboard shows age and can visit the birth date and return to the previously selected instant. Swiss Ephemeris now provides the Moon’s illuminated fraction. Its values were within 0.05 percentage points of Astronomy Engine over 61 half-day samples.
+
+The localSky module is present and verified after Claude’s preliminary observer-review.md audit. Chrome checks covered the hour buttons, date jump and return, horizon list and planetary ruler in thirteen languages and an unknown-time chart, down to 320px. Additional checks covered polar night, tapping a horizon marker and switching between UTC and summer time, including without a birth time. Eleven cards fit between the compact rails. Small marker shortcuts have equivalent full-size list controls. The diagram uses the chart location and does not request the device’s location. Physical mobile testing and Safari remain outstanding.
+
+Local handoff from Codex with Claude Code for local positions, independent checks, horizon design, translations and the design audit.
