@@ -1,4 +1,4 @@
-# NatalView Time Explorer V77
+# NatalView Time Explorer V78
 
 Standalone English prototype. It is outside the SvelteKit application and its deployment routes. From the repository root with the locked npm dependencies installed, run
 
@@ -10,6 +10,12 @@ node --test mockups/time-explorer/*.test.mjs
 Open `.cache/Time-Explorer.html` locally. An optional first argument to the build script changes the output path. Edit `explorer.html` and the calculation modules here. The builder substitutes the marked comments with the modules, NatalView tokens, fonts, Three.js and the bundled Swiss Ephemeris engine and data. The generated file works offline.
 
 [Competitive review and design backlog](competition.md)
+
+## V78 Releasing studio
+
+**Zodiacal releasing** pairs the wheel with four nested timing levels for each of Spirit and Fortune. The active sign buttons select a track and set the scale to twelve years, one year, three months or thirty days. The buttons describe the pane clock. Selecting a different band inspects it without moving the clock. Drag across the plot to seek or use the arrow keys to change tracks and periods. CSV includes all eight rows and the full boundaries of every visible period.
+
+The default units are 360 days, 30 days, 60 hours and 5 hours. Each sign uses its own count of units. Child periods start at the parent sign and stop at the parent boundary. After twelve signs, any remaining interval continues from the opposite sign. A diamond identifies this jump, called loosing of the bond. **Next bond** previews the next jump for the selected level and lot. Level 1 has no jump and previews level 2. The alternative 365.25-day setting scales all four units.
 
 ## V77 Timing studio
 

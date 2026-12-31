@@ -11,6 +11,7 @@ tokens = ":root[data-theme='dark'] {" + tokens;
 for (let [name, f, w] of [
 	['Cormorant', 'cormorant-garamond', 500],
 	['Instrument', 'instrument-sans', 400],
+	['Instrument', 'instrument-sans', 600],
 	['Plex', 'ibm-plex-mono', 400]
 ])
 	tokens +=
@@ -79,6 +80,14 @@ const html = src('explorer.html').replace(/\/\*([\w.-]+)\*\//g, (tag, key) => {
 	if (key === 'ICE55') return JSON.stringify(src('icecat55.csv'));
 	if (key === 'LAND') return src('land.json').trim();
 	if (key === 'TOKENS') return tokens;
+	if (key === 'PERIODS78')
+		return buildSync({
+			entryPoints: [path.join(import.meta.dirname, 'periods77.mjs')],
+			bundle: true,
+			write: false,
+			format: 'iife',
+			globalName: 'timing78'
+		}).outputFiles[0].text;
 	if (key === 'ENGINE') return engine;
 	if (key === 'THREE') return three;
 	if (!key.endsWith('.mjs')) return tag;

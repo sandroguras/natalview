@@ -284,3 +284,12 @@ test('Timeline labels select rows outside the seekable plot', () => {
 		rowCentres(api, width).forEach((y, i) => assert.equal(api.rowAt(y), i));
 	}
 });
+
+test('Timeline honours the supplied theme and keeps all captions at 11px or larger', () => {
+	for (const width of WIDTHS) {
+		const { log } = draw(width, { palette: { text: '#909abc', soft: '#778899' } });
+		assert.ok(log.styles.includes('#909abc'));
+		assert.ok(log.styles.includes('#778899'));
+		assert.ok(log.texts.every((t) => t.size >= 11));
+	}
+});

@@ -1,7 +1,9 @@
+import { release78 } from './release78.mjs';
+export { release78, active78, nextBond78 } from './release78.mjs';
 // All intervals are half-open. Use one UTC birthday policy with the Time lords pane.
 const rulers = [4, 3, 2, 1, 0, 2, 3, 4, 5, 6, 6, 5];
 const minorYears = [19, 25, 20, 8, 15, 12, 30];
-const releasingYears = rulers.map((id, i) => (i === 9 ? 27 : minorYears[id]));
+
 const signOf = (lon) => Math.floor((((lon % 360) + 360) % 360) / 30);
 const chaldean = [0, 3, 2, 1, 6, 5, 4];
 const firdar = [10, 9, 13, 8, 7, 12, 11, 3, 2];
@@ -42,25 +44,11 @@ export function periods77({ birth, start, end, chart, birthday, monthDays = 30, 
 			}
 		a = b;
 	}
-	function release(lot, first) {
-		const major = row('Releasing', lot),
-			minor = row('Months', lot, true);
-		for (let a = birth, s = first; a < end; s = (s + 1) % 12) {
-			const b = a + releasingYears[s] * monthDays * 12;
-			major(a, b, rulers[s], s);
-			// After a full circuit, resume opposite the major sign (loosing of the bond).
-			if (b > start)
-				for (let t = a, j = 0; t < b; j++) {
-					const n = (s + j + (j >= 12 ? 6 : 0)) % 12;
-					const next = Math.min(b, t + releasingYears[n] * monthDays);
-					minor(t, next, rulers[n], n, j === 12);
-					t = next;
-				}
-			a = b;
-		}
+	for (const { name, sub, segments } of release78({ birth, start, end, chart, monthDays, levels: 2 })) {
+		const major = name === 'Level 1';
+		const add = row(major ? 'Releasing' : 'Months', sub, !major);
+		for (const a of segments) add(a.start, a.end, a.planet, a.sign, a.bond);
 	}
-	release('Spirit', chart.spirit);
-	release('Fortune', chart.fortune);
 	const major = row('Firdaria', chart.day ? 'Day' : 'Night'),
 		minor = row('Sub-period', 'Firdaria', true);
 	const sequence = chart.day ? [...chaldean, 7, 8] : [1, 6, 5, 4, 0, 3, 2];

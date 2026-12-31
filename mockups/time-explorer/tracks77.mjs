@@ -1,7 +1,7 @@
 // tracks77.mjs
 // Canvas2D planetary timeline. Pure drawing: all times are numeric Julian dates.
 const TAU = Math.PI * 2;
-const SERIF = 'Georgia, "Iowan Old Style", "Times New Roman", serif';
+const FACE = 'Instrument, system-ui, sans-serif';
 const SYMBOL = '"Apple Symbols", "Segoe UI Symbol", "Noto Sans Symbols 2", "Noto Sans Symbols", serif';
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 
@@ -405,7 +405,7 @@ function write(c, text, x, y, font, color) {
 // Shrinks first, then shortens with an ellipsis.
 function writeFitted(c, text, x, y, width, size, least, weight, color) {
 	let s = size;
-	const font = () => `${weight} ${s}px ${SERIF}`;
+	const font = () => `${weight} ${s}px ${FACE}`;
 	while (s > least && measure(c, text, font()) > width) s -= 0.5;
 	let out = text;
 	if (measure(c, out, font()) > width) {
@@ -473,7 +473,7 @@ function drawTicks(c, L, th, ticks) {
 		for (let j = 1; j < parts; j++) line(k.x + (step * j) / parts, L.top, 0.1);
 		if (k.x < L.left || k.x > L.right) return;
 		line(k.x, L.top - 11, 0.32);
-		const font = `500 11px ${SERIF}`;
+		const font = `500 11px ${FACE}`;
 		const w = measure(c, k.label, font);
 		const x = clamp(k.x - w / 2, L.left, Math.max(L.left, L.right - w));
 		if (!k.label || x < edge + 8 || x + w > L.right + 0.01) return;
@@ -544,10 +544,10 @@ function drawContent(c, s, th, dark, nowX) {
 	const R = Math.min(h * 0.36, 20);
 	const half = R * bodyOf(seg.planet).wide;
 	const size = s.minor ? 11.5 : 13;
-	const labelFont = `600 ${size}px ${SERIF}`;
-	const detailFont = `400 ${s.minor ? 9.5 : 10.5}px ${SERIF}`;
+	const labelFont = `600 ${size}px ${FACE}`;
+	const detailFont = `400 11px ${FACE}`;
 	const glyphFont = `${s.minor ? 13 : 16}px ${SYMBOL}`;
-	const label = String(seg.label ?? '');
+	const label = (seg.bond ? '◆ ' : '') + String(seg.label ?? '');
 	const detail = String(seg.detail ?? '');
 	const glyph = seg.glyph ? `${seg.glyph}\uFE0E` : ''; // text style, never emoji
 	const labelW = measure(c, label, labelFont);
@@ -572,7 +572,7 @@ function drawContent(c, s, th, dark, nowX) {
 		const x = place(ball + 7 + (two ? Math.max(labelW, detailW) : labelW), x0 + pad);
 		drawPlanet(c, seg.planet, x + half, cy, R, dark);
 		write(c, label, x + ball + 7, two ? cy - 6.5 : cy, labelFont, th.text);
-		if (two) write(c, detail, x + ball + 7, cy + 7.5, detailFont, dark ? '#ddd3e6' : '#4d3921');
+		if (two) write(c, detail, x + ball + 7, cy + 7.5, detailFont, th.soft);
 	} else if (fits(ball + (glyph ? 5 + glyphW : 0) - 6)) {
 		const inner = ball + (glyph ? 5 + glyphW : 0);
 		const x = place(inner, x0 + (w - inner) / 2);
@@ -605,11 +605,11 @@ function drawHeaders(c, L, H, th) {
 			two ? cy - 6 : cy,
 			width,
 			row.minor ? 11.5 : 13.5,
-			9,
+			11,
 			600,
 			row.minor ? th.soft : th.text
 		);
-		if (two) writeFitted(c, String(row.sub), x, cy + 7, width, row.minor ? 9.5 : 10.5, 8.5, 'italic 400', th.soft);
+		if (two) writeFitted(c, String(row.sub), x, cy + 7, width, 11, 11, '400', th.soft);
 	}
 }
 
@@ -641,7 +641,7 @@ export function tracks77(canvas, options) {
 	const c = canvas.getContext('2d');
 	if (!c || !W || !H) return api;
 
-	const th = dark ? THEMES.dark : THEMES.light;
+	const th = { ...(dark ? THEMES.dark : THEMES.light), ...options.palette };
 	c.setTransform(dpr, 0, 0, dpr, 0, 0);
 	c.clearRect(0, 0, W, H);
 	c.textAlign = 'left';
