@@ -1,4 +1,4 @@
-# NatalView Time Explorer V49
+# NatalView Time Explorer V50
 
 Standalone English prototype. It is outside the SvelteKit application and its deployment routes. From the repository root with the locked npm dependencies installed, run
 
@@ -8,6 +8,14 @@ node --test mockups/time-explorer/*.test.mjs
 ```
 
 Open `.cache/Time-Explorer.html` locally. An optional first argument to the build script changes the output path. Edit `explorer.html` and the calculation modules here. The builder substitutes the marked comments with the modules, NatalView tokens, fonts, Three.js and the bundled Swiss Ephemeris engine and data. The generated file works offline.
+
+## V50 Star atlas
+
+**13 constellations** compares equal tropical signs to the unequal arcs crossed by the ecliptic. Select a planet in either pane to center the sky map. Select a sector or use its menu to examine the angular width. The two views default to the natal instant. Switch the pane method to Transits to follow the clock.
+
+**Constellations** shows a stereographic map. Choose a catalog star or select its dot to center it. Drag or use arrows to pan, choose a zoom level, and use Recenter to follow the planet again. The blue band is a schematic of the galactic equator. The star layer is limited to Bayer entries in the bundled Swiss file. Planet classifications use instantaneous apparent coordinates including latitude. Stars, ecliptic arcs and map geometry use the nearest UTC noon within the same calendar day.
+
+The offline builder extracts the B1875 boundaries from the locked MIT-licensed Astronomy Engine package. The same library supplies frame rotations and constellation lookup. Boundary tests check both sides of each rendered segment against that lookup.
 
 ## V49 Planet calendar
 

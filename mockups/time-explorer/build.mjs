@@ -1,3 +1,4 @@
+import { boundaries50 } from './boundaries50.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { buildSync } from 'esbuild';
@@ -46,6 +47,7 @@ const three = buildSync({
 const core16 = buildSync({
 	stdin: {
 		contents: `
+ export {Constellation,Rotation_EQD_EQJ,Rotation_EQJ_ECT,Rotation_ECT_EQJ,Rotation_GAL_EQJ,CombineRotation} from 'astronomy-engine';
  export {NORTH_HOUSES,SOUTH_CELLS,labelRows} from './src/lib/vedic/squareLayout';
  export {buildDasha,currentPeriod} from './src/lib/vedic/dasha';
  export {nakshatraOf,nakshatraLord,navamsaSign,signOf} from './src/lib/vedic/nakshatra';
@@ -64,6 +66,8 @@ const core16 = buildSync({
 }).outputFiles[0].text;
 const html = src('explorer.html').replace(/\/\*([\w.-]+)\*\//g, (tag, key) => {
 	if (key === 'CORE16') return core16 + '\nconst mansions16=' + JSON.stringify(en.vedic.nakshatras) + ';';
+	if (key === 'BORDERS50')
+		return JSON.stringify(boundaries50(read('node_modules/astronomy-engine/esm/astronomy.js')));
 	if (key === 'LAND') return src('land.json').trim();
 	if (key === 'TOKENS') return tokens;
 	if (key === 'ENGINE') return engine;
