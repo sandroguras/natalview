@@ -366,6 +366,7 @@ const en = {
 		south: 'South Node'
 	},
 	dayDashboard: {
+		differentHouse: 'Planets in a different house',
 		birthDate: 'Date of birth',
 		title: 'Day dashboard',
 		active: 'Active aspects',

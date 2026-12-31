@@ -393,6 +393,7 @@ const uk: Messages = {
 		south: 'Південний вузол'
 	},
 	dayDashboard: {
+		differentHouse: 'Планети в іншому домі',
 		birthDate: 'Дата народження',
 		title: 'Огляд дня',
 		active: 'Активні аспекти',

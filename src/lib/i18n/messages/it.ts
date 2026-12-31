@@ -389,6 +389,7 @@ const it: Messages = {
 		south: 'Nodo Sud'
 	},
 	dayDashboard: {
+		differentHouse: 'Pianeti in una casa diversa',
 		birthDate: 'Data di nascita',
 		title: 'Quadro del giorno',
 		active: 'Aspetti attivi',

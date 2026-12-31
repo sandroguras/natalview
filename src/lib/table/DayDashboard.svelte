@@ -2,6 +2,7 @@
 	import type { SkyEclipse } from './skyEclipses';
 	import DayHorizon from './DayHorizon.svelte';
 	import DayHours from './DayHours.svelte';
+	import DayNatal from './DayNatal.svelte';
 	import DayChanges from './DayChanges.svelte';
 	import type { SkyChange } from './skyChanges';
 	import { lunarIllumination } from '$lib/astro/ephemeris';
@@ -367,6 +368,7 @@
 			<p>{copy.empty}</p>
 		{/if}
 	</section>
+	<div class="changes"><DayNatal {chart} /></div>
 	{#if moving && changes}
 		<div class="changes">
 			<DayChanges {chart} {moving} {changes} {visit} {minute} {zone} />

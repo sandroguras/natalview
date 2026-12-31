@@ -347,6 +347,7 @@ const zh: Messages = {
 		south: '南交点'
 	},
 	dayDashboard: {
+		differentHouse: '宫位不同的行星',
 		birthDate: '出生日期',
 		title: '当日概览',
 		active: '活跃相位',

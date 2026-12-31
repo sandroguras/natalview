@@ -353,6 +353,7 @@ const ja: Messages = {
 		south: 'サウスノード'
 	},
 	dayDashboard: {
+		differentHouse: 'ハウスが変わる天体',
 		birthDate: '生年月日',
 		title: 'この日のダッシュボード',
 		active: '有効なアスペクト',

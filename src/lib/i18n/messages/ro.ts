@@ -404,6 +404,7 @@ const ro: Messages = {
 		south: 'Nodul Sud'
 	},
 	dayDashboard: {
+		differentHouse: 'Planete în altă casă',
 		birthDate: 'Data nașterii',
 		title: 'Panoul zilei',
 		active: 'Aspecte active',

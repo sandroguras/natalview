@@ -391,6 +391,7 @@ const es: Messages = {
 		south: 'Nodo Sur'
 	},
 	dayDashboard: {
+		differentHouse: 'Planetas en otra casa',
 		birthDate: 'Fecha de nacimiento',
 		title: 'Panel del día',
 		active: 'Aspectos activos',

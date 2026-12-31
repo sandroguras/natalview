@@ -371,6 +371,7 @@ const tr: Messages = {
 		south: 'Güney Düğümü'
 	},
 	dayDashboard: {
+		differentHouse: 'Farklı evdeki gezegenler',
 		birthDate: 'Doğum tarihi',
 		title: 'Günün özeti',
 		active: 'Etkin açılar',

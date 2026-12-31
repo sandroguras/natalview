@@ -284,3 +284,11 @@ The chart settings now allow local time even without a birth time. Selected plan
 The localSky module is present and verified after Claude’s preliminary observer-review.md audit. Chrome checks covered the hour buttons, date jump and return, horizon list and planetary ruler in thirteen languages and an unknown-time chart, down to 320px. Additional checks covered polar night, tapping a horizon marker and switching between UTC and summer time, including without a birth time. Eleven cards fit between the compact rails. Small marker shortcuts have equivalent full-size list controls. The diagram uses the chart location and does not request the device’s location. Physical mobile testing and Safari remain outstanding.
 
 Local handoff from Codex with Claude Code for local positions, independent checks, horizon design, translations and the design audit.
+
+## V110 · Natal summary and house comparison
+
+The birth chart card shows the Sun, Moon and Ascendant, their signs, degrees and houses. The method card names the zodiac and house system actually used. Expand Houses to inspect all ten planet placements and compare them with Whole Sign. For Whole Sign itself the table has just one house column. Unknown birth time leaves two dials, an approximate Moon and no house table.
+
+Chrome checks across thirteen locales and one unknown-time case included sidereal, Whole Sign, a polar location, both themes, keyboard expansion, 320px layout and a jump to the birth date and back. The number of highlighted rows matched the displayed count. Rechecked the observer controls after adding the two cards. Thirteen cards fit between the pinned compact sidebars in the existing tab. The reference still has separate calendars, personal day, Threads of Time and Planet Rose. No physical mobile or Safari test.
+
+Local handoff from Codex with Claude Code for the natal dials and house table.

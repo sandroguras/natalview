@@ -411,6 +411,7 @@ const pl: Messages = {
 		south: 'Węzeł Południowy'
 	},
 	dayDashboard: {
+		differentHouse: 'Planety w innym domu',
 		birthDate: 'Data urodzenia',
 		title: 'Panel dnia',
 		active: 'Aktywne aspekty',

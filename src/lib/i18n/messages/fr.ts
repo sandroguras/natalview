@@ -415,6 +415,7 @@ const fr: Messages = {
 		south: 'Nœud Sud'
 	},
 	dayDashboard: {
+		differentHouse: 'Planètes dans une autre maison',
 		birthDate: 'Date de naissance',
 		title: 'Tableau de bord du jour',
 		active: 'Aspects actifs',

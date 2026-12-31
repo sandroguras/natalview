@@ -381,6 +381,7 @@ const ru: Messages = {
 		south: 'Южный узел'
 	},
 	dayDashboard: {
+		differentHouse: 'Планеты в другом доме',
 		birthDate: 'Дата рождения',
 		title: 'Обзор дня',
 		active: 'Активные аспекты',

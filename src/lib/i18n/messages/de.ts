@@ -408,6 +408,7 @@ const de: Messages = {
 		south: 'Südlicher Mondknoten'
 	},
 	dayDashboard: {
+		differentHouse: 'Planeten in einem anderen Haus',
 		birthDate: 'Geburtsdatum',
 		title: 'Tagesübersicht',
 		active: 'Aktive Aspekte',
