@@ -1,4 +1,4 @@
-# NatalView Time Explorer V69
+# NatalView Time Explorer V70
 
 Standalone English prototype. It is outside the SvelteKit application and its deployment routes. From the repository root with the locked npm dependencies installed, run
 
@@ -8,6 +8,12 @@ node --test mockups/time-explorer/*.test.mjs
 ```
 
 Open `.cache/Time-Explorer.html` locally. An optional first argument to the build script changes the output path. Edit `explorer.html` and the calculation modules here. The builder substitutes the marked comments with the modules, NatalView tokens, fonts, Three.js and the bundled Swiss Ephemeris engine and data. The generated file works offline.
+
+## V70 Rainbow sky
+
+**Rainbow sky** pairs Your rainbow with Every horizon at the chart location. The model centres the primary bow on the point opposite the Sun. It intersects a 42° circle with the astronomical horizon and converts each marked direction to tropical ecliptic longitude using Swiss Ephemeris. The secondary bow is illustrative. The display models geometry only and has no weather or terrain input.
+
+Pick a direction on the chart or in the selector, centre it, pan with the pointer or arrow keys and toggle the secondary bow or the part below the horizon. CSV includes azimuth from north, geometric altitude and tropical longitude. Every horizon exports the altitude of each planet for each displayed city.
 
 ## V69 World horizons
 

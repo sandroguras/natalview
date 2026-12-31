@@ -112,3 +112,35 @@ test('invalid input is rejected', () => {
 	assert.throws(() => render([{ ...chart(10, 10), rows: ['x'] }]), TypeError);
 	assert.throws(() => render([list(null)]), TypeError);
 });
+
+test('report export keeps the current horizon or rainbow table after switching views', async () => {
+	const { readFileSync } = await import('node:fs');
+	const { runInNewContext } = await import('node:vm');
+	const html = readFileSync(new URL('./explorer.html', import.meta.url), 'utf8');
+	const code = html.slice(html.indexOf('function item18('), html.indexOf('function exportSquare27('));
+	const item = runInNewContext(code + '\nitem18', {
+		supports16: () => false,
+		letter10: () => 'A',
+		stamp: () => 'noon'
+	});
+	const p = {
+		method: { value: 'Natal' },
+		caption: { textContent: 'noon' },
+		cv: { hidden: true },
+		world69: {
+			cells: [
+				['City', 'Sun state'],
+				['Delhi', 'Sun on edge']
+			]
+		},
+		arc70: { cells: [['Direction'], ['Crown']] }
+	};
+	for (const [mode, key] of [
+		[105, 'world69'],
+		[106, 'arc70']
+	]) {
+		const exported = item({ ...p, mode });
+		assert.equal(exported.cells, p[key].cells);
+		assert.equal(exported.rows[1], p[key].cells[1].join(' · '));
+	}
+});
