@@ -405,6 +405,17 @@ const pl: Messages = {
 		north: 'Węzeł Północny',
 		south: 'Węzeł Południowy'
 	},
+	dayDashboard: {
+		title: 'Panel dnia',
+		active: 'Aktywne aspekty',
+		upcoming: 'Dokładne tranzyty · od Jowisza do Plutona',
+		empty: 'Brak dokładnych tranzytów w ciągu najbliższych 365 dni.',
+		life: 'Dni od narodzin',
+		illuminated: 'Oświetlenie',
+		balance: 'Równowaga aspektów',
+		none: 'Brak',
+		nextYear: 'Najbliższe 365 dni'
+	},
 	timingTools: {
 		pin: 'Przypnij',
 		pinned: 'Przypięte',

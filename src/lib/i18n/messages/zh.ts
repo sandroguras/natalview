@@ -346,6 +346,17 @@ const zh: Messages = {
 		north: '北交点',
 		south: '南交点'
 	},
+	dayDashboard: {
+		title: '当日概览',
+		active: '活跃相位',
+		upcoming: '精确行运 · 木星至冥王星',
+		empty: '未来 365 天内没有精确行运。',
+		life: '出生至今天数',
+		illuminated: '月面照亮比例',
+		balance: '相位平衡',
+		none: '无',
+		nextYear: '未来 365 天'
+	},
 	timingTools: {
 		pin: '固定',
 		pinned: '已固定',

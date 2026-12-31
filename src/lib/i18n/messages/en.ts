@@ -365,6 +365,17 @@ const en = {
 		north: 'North Node',
 		south: 'South Node'
 	},
+	dayDashboard: {
+		title: 'Day dashboard',
+		active: 'Active aspects',
+		upcoming: 'Exact transits · Jupiter to Pluto',
+		empty: 'No exact transits in the next 365 days.',
+		life: 'Days since birth',
+		illuminated: 'Illuminated',
+		balance: 'Aspect balance',
+		none: 'None',
+		nextYear: 'Next 365 days'
+	},
 	timingTools: {
 		pin: 'Pin',
 		pinned: 'Pinned',

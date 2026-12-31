@@ -13,10 +13,11 @@
 		/** Names the moving chart: the sky, the progressed or the directed one. */
 		label: string;
 		planet: BodyId | null;
+		chosenKey: string | null;
 		/** Always a planet of the moving chart. */
 		onPick: (id: BodyId) => void;
 	}
-	let { natal, moving, label, planet, onPick }: Props = $props();
+	let { natal, moving, label, planet, chosenKey = $bindable(), onPick }: Props = $props();
 
 	type Spot = [number, number];
 
@@ -110,7 +111,7 @@
 	/** A body without a place on the moving ring (a node, an angle) emphasizes nothing. */
 	const active = $derived(movingRing.some((b) => b.id === planet) ? planet : null);
 	/** The one contact picked here. It counts only while its planet is the chosen one and the aspect holds. */
-	let chosenKey = $state<string | null>(null);
+
 	const chosen = $derived(contacts.find((c) => c.key === chosenKey && c.moving === active) ?? null);
 	let previewKey = $state<string | null>(null);
 	const preview = $derived(contacts.find((c) => c.key === previewKey));

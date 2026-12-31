@@ -352,6 +352,17 @@ const ja: Messages = {
 		north: 'ノースノード',
 		south: 'サウスノード'
 	},
+	dayDashboard: {
+		title: 'この日のダッシュボード',
+		active: '有効なアスペクト',
+		upcoming: '正確なトランジット · 木星から冥王星まで',
+		empty: '今後365日間に正確なトランジットはありません。',
+		life: '生まれてからの日数',
+		illuminated: '輝面比',
+		balance: 'アスペクトのバランス',
+		none: 'なし',
+		nextYear: '今後365日間'
+	},
 	timingTools: {
 		pin: '固定する',
 		pinned: '固定済み',

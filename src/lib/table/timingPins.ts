@@ -1,6 +1,7 @@
 /** Only navigation shortcuts are saved, never the chart, time, or method. */
 export const TIMING_TOOLS = [
 	'search',
+	'dashboard',
 	'bands',
 	'tunnel',
 	'wheel',

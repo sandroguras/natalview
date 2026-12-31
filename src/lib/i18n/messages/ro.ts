@@ -399,6 +399,17 @@ const ro: Messages = {
 		north: 'Nodul Nord',
 		south: 'Nodul Sud'
 	},
+	dayDashboard: {
+		title: 'Panoul zilei',
+		active: 'Aspecte active',
+		upcoming: 'Tranzite exacte · de la Jupiter la Pluto',
+		empty: 'Niciun tranzit exact în următoarele 365 de zile.',
+		life: 'Zile de la naștere',
+		illuminated: 'Iluminată',
+		balance: 'Echilibrul aspectelor',
+		none: 'Niciunul',
+		nextYear: 'Următoarele 365 de zile'
+	},
 	timingTools: {
 		pin: 'Fixează',
 		pinned: 'Fixate',

@@ -15,6 +15,7 @@
 	interface Props {
 		zone: string;
 		connections: boolean;
+		chosenKey: string | null;
 		mode: ComparisonMode;
 		planet: BodyId | null;
 		chart: Chart;
@@ -25,6 +26,7 @@
 	}
 	let {
 		connections = $bindable(),
+		chosenKey = $bindable(),
 		mode = $bindable(),
 		zone,
 		planet = $bindable(),
@@ -145,6 +147,7 @@
 						<p role="status">{m.table.calculating}</p>
 					{:then module}
 						<module.default
+							bind:chosenKey
 							natal={chart}
 							moving={selected}
 							label={m.directions[mode]}

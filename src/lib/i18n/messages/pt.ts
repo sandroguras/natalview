@@ -385,6 +385,17 @@ const pt: Messages = {
 		north: 'Nodo Norte',
 		south: 'Nodo Sul'
 	},
+	dayDashboard: {
+		title: 'Painel do dia',
+		active: 'Aspectos ativos',
+		upcoming: 'Trânsitos exatos · de Júpiter a Plutão',
+		empty: 'Nenhum trânsito exato nos próximos 365 dias.',
+		life: 'Dias desde o nascimento',
+		illuminated: 'Iluminada',
+		balance: 'Equilíbrio dos aspectos',
+		none: 'Nenhum',
+		nextYear: 'Próximos 365 dias'
+	},
 	timingTools: {
 		pin: 'Fixar',
 		pinned: 'Fixados',

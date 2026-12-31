@@ -402,6 +402,17 @@ const de: Messages = {
 		north: 'Nördlicher Mondknoten',
 		south: 'Südlicher Mondknoten'
 	},
+	dayDashboard: {
+		title: 'Tagesübersicht',
+		active: 'Aktive Aspekte',
+		upcoming: 'Exakte Transite · Jupiter bis Pluto',
+		empty: 'Keine exakten Transite in den nächsten 365 Tagen.',
+		life: 'Tage seit der Geburt',
+		illuminated: 'Beleuchtet',
+		balance: 'Aspektverteilung',
+		none: 'Keine',
+		nextYear: 'Nächste 365 Tage'
+	},
 	timingTools: {
 		pin: 'Anheften',
 		pinned: 'Angeheftet',

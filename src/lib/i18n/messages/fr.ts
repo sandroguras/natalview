@@ -410,6 +410,17 @@ const fr: Messages = {
 		north: 'Nœud Nord',
 		south: 'Nœud Sud'
 	},
+	dayDashboard: {
+		title: 'Tableau de bord du jour',
+		active: 'Aspects actifs',
+		upcoming: 'Transits exacts · de Jupiter à Pluton',
+		empty: 'Aucun transit exact dans les 365 prochains jours.',
+		life: 'Jours depuis la naissance',
+		illuminated: 'Éclairée',
+		balance: 'Équilibre des aspects',
+		none: 'Aucun',
+		nextYear: '365 prochains jours'
+	},
 	timingTools: {
 		pin: 'Épingler',
 		pinned: 'Épinglés',

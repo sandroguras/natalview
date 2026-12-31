@@ -244,3 +244,15 @@ Chrome checks covered pointer capture, keyboard and mouse changes, a saved split
 For the next comparison, inspect the selected-day dashboard against the app. Verify which cards exist outside the standalone prototype and whether a selected transit can move the shared clock to its exact minute.
 
 Local handoff from Codex with Claude Code for the separator and translations.
+
+## V106 · Selected day
+
+At 1605 × 1260 in both Chrome tabs, the NatalView dashboard fits four summary cards and two wider lists between the compact rails, with the AC/MC controller below. All six cards fit their columns without horizontal overflow. The SkyStudio tab confirmed Moon, Aspects and Retrograde. The supplied screenshot is the source for the wider sixteen-card comparison. Canvas content and gestures in the other ten cards remain unverified.
+
+The event list and five tracks use the same nearest UTC minute. Selecting a pass moves the clock and highlights the corresponding wheel contact, including when rounding up. Upcoming events cover Jupiter through Pluto for up to 365 days. The Moon disc estimates illumination from longitude separation. Days since birth counts elapsed days. Keep these details on the device.
+
+Chrome checks covered all thirteen locales and an unknown birth time, keyboard navigation, 320px layout, light and dark themes, active contacts, exact jumps, timeline dots, retrograde selection, panel sizing and playback. Physical Safari remains untested.
+
+Next, add dated house changes and retrograde stations. Validate eclipse contacts against an independent catalogue before adding them. See day-review.md for Claude’s source audit.
+
+Local handoff from Codex with Claude Code for calculations, cards, translations and review.

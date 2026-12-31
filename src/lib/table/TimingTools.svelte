@@ -22,6 +22,7 @@
 	const m = $derived(i18n.m);
 	const labels = $derived({
 		search: m.election.title,
+		dashboard: m.dayDashboard.title,
 		bands: m.profections.overview,
 		tunnel: m.tunnel.title,
 		wheel: m.timingFocus.wheel,
@@ -32,6 +33,7 @@
 		releasing: m.releasing.title
 	});
 	const icons: Record<TimingTool, string> = {
+		dashboard: 'M3 3h8v10H3zM15 3h6v6h-6zM3 17h8v4H3zM15 13h6v8h-6z',
 		search: 'M17 10a7 7 0 1 1-14 0a7 7 0 1 1 14 0M15 15l6 6',
 		bands: 'M3 5h12M5 12h16M3 19h10M11 2v20',
 		tunnel: 'M2 4h20v16H2zM8 9h8v6H8zM2 4l6 5m8 0 6-5M2 20l6-5m8 0 6 5',
@@ -45,7 +47,7 @@
 	const available = $derived(
 		TIMING_TOOLS.filter((id) => {
 			if (id === 'wheel' || id === 'search') return true;
-			if (id === 'tunnel') return tunnel;
+			if (id === 'tunnel' || id === 'dashboard') return tunnel;
 			if (id === 'angles') return bands && tunnel;
 			if (id === 'firdaria') return bands && hasFirdaria;
 			return bands;
@@ -104,7 +106,7 @@
 		{/if}
 		{@render group(
 			m.timingTools.explore,
-			available.filter((id) => ['search', 'bands', 'tunnel', 'wheel', 'angles'].includes(id))
+			available.filter((id) => ['search', 'dashboard', 'bands', 'tunnel', 'wheel', 'angles'].includes(id))
 		)}
 		{@render group(
 			m.timingTools.periods,

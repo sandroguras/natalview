@@ -370,6 +370,17 @@ const tr: Messages = {
 		north: 'Kuzey Düğümü',
 		south: 'Güney Düğümü'
 	},
+	dayDashboard: {
+		title: 'Günün özeti',
+		active: 'Etkin açılar',
+		upcoming: 'Kesin transitler · Jüpiter’den Plüton’a',
+		empty: 'Önümüzdeki 365 günde kesin transit yok.',
+		life: 'Doğumdan bu yana geçen gün',
+		illuminated: 'Aydınlık oranı',
+		balance: 'Açı dengesi',
+		none: 'Yok',
+		nextYear: 'Önümüzdeki 365 gün'
+	},
 	timingTools: {
 		pin: 'Sabitle',
 		pinned: 'Sabitlenenler',

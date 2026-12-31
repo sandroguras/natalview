@@ -1,6 +1,8 @@
 <script lang="ts">
 	import { type TunnelSpan, type ComparisonMode } from './timingOptions';
 	import { onMount, tick, type ComponentProps } from 'svelte';
+	import { passMinute } from './dayWindow';
+	import type { SkyPass } from './skyPasses';
 	import TimingDivider from './TimingDivider.svelte';
 	import { paneRange, readSplit, saveSplit } from './timingSplit';
 	import TimingLayout from './TimingLayout.svelte';
@@ -55,6 +57,7 @@
 	let dock = $state<AngleDock>();
 	let search = $state<ElectionSearch>();
 	let connections = $state(false);
+	let chosenKey = $state<string | null>(null);
 	let mode = $state<ComparisonMode>('sky');
 	let days = $state<TunnelSpan>(90);
 	let comparison = $state<TimingSky>();
@@ -93,6 +96,8 @@
 	/** The one selected UTC minute. The field, slider, profections, Firdaria, releasing and sky wheel all use it. */
 	const minute = $derived(Math.min(last, Math.max(first, minuteOf(moment))));
 	const covered = $derived(open && minute >= SKY_FROM && minute < SKY_UNTIL);
+	let dayOpen = $state(true);
+	const dayModule = $derived(covered && dayOpen ? import('./TimingDay.svelte') : null);
 	const loadTunnel = $derived(covered ? import('./SkyTunnel.svelte') : null);
 	const zone = $derived(local && rising !== null && covered ? placeZone : 'UTC');
 	const cursor = $derived(cursorAt(birth, minute));
@@ -157,9 +162,11 @@
 			return;
 		}
 		if (tool === 'search') search?.expand();
+		if (tool === 'dashboard') dayOpen = true;
 		await tick();
 		const selector = {
 			search: '.finder summary',
+			dashboard: '.day-dashboard summary',
 			cycle: '.cycle h3',
 			months: '.months h3',
 			firdaria: '.firdaria h3',
@@ -189,6 +196,17 @@
 		selected = monthStart(jd);
 	}
 
+	function selectTransit(id: BodyId, key?: string) {
+		chosenKey = key ?? null;
+		planet = id;
+		mode = 'sky';
+		connections = true;
+		void navigate('wheel');
+	}
+	function visitPass(pass: SkyPass) {
+		pin(passMinute(pass.jd));
+		selectTransit(pass.moving, [pass.moving, pass.natal, pass.type].join('-'));
+	}
 	function choose(n: number | null) {
 		clock = now();
 		if (n === null) selected = sky?.on ? 'today' : null;
@@ -460,6 +478,7 @@
 					class:primary={focus === 'wheel'}
 				>
 					<TimingSky
+						bind:chosenKey
 						bind:connections
 						bind:mode
 						bind:planet
@@ -470,6 +489,34 @@
 						active={open}
 					/>
 				</div>
+				{#if covered}
+					<details class="day-dashboard" bind:open={dayOpen}>
+						<summary>
+							<h3>{m.dayDashboard.title}</h3>
+							<time datetime={instant(minute).toISOString()}>
+								{format.format(instant(minute))}
+								{zone}
+							</time><span aria-hidden="true" class="day-chevron"><TimelineChevron to="later" /></span>
+						</summary>
+						{#if dayModule}
+							{#await dayModule}
+								<p role="status">{m.table.calculating}</p>
+							{:then module}
+								<module.default
+									{chart}
+									moment={minute}
+									{zone}
+									{last}
+									{planet}
+									choose={visitPass}
+									select={selectTransit}
+								/>
+							{:catch}
+								<p role="alert">{m.errors.engine}</p>
+							{/await}
+						{/if}
+					</details>
+				{/if}
 				{#if year && month}<div class="main">
 						<div class="columns">
 							<section class="cycle">
@@ -856,14 +903,54 @@
 	.focused .overview {
 		display: contents;
 	}
-	.focused .finder {
+	.day-dashboard {
+		container-type: inline-size;
+		grid-column: 1/-1;
+		min-width: 0;
+		margin-block: 0.75rem;
+	}
+	.day-dashboard summary {
+		display: flex;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: 0.25rem 0.75rem;
+		min-height: 2.75rem;
+		list-style: none;
+		font: 500 1.25rem/1.25 var(--serif);
+		cursor: pointer;
+		overflow-wrap: anywhere;
+		margin-bottom: 0.5rem;
+	}
+	.day-dashboard summary::-webkit-details-marker {
+		display: none;
+	}
+	.day-dashboard h3 {
+		font: inherit;
+		margin: 0;
+	}
+	.day-dashboard time {
+		color: var(--metal);
+		font: 500 0.875rem/1.4 var(--sans);
+		margin-left: auto;
+	}
+	.day-chevron {
+		color: var(--metal);
+		transform: rotate(90deg);
+	}
+	.day-dashboard[open] .day-chevron {
+		transform: rotate(-90deg);
+	}
+	.focused .day-dashboard {
 		grid-row: 2;
+	}
+	.focused .finder {
+		grid-row: 3;
 		grid-column: 1 / -1;
 		margin-top: 1rem;
 	}
 	.focused .main {
 		grid-column: 1 / -1;
-		grid-row: 3;
+		grid-row: 4;
 	}
 	.focused [data-pane] {
 		min-width: 0;
@@ -915,11 +1002,14 @@
 			height: 0.75rem;
 			margin-bottom: -0.75rem;
 		}
-		.focused .finder {
+		.focused .day-dashboard {
 			grid-row: 3;
 		}
-		.workspace.focused .main {
+		.focused .finder {
 			grid-row: 4;
+		}
+		.workspace.focused .main {
+			grid-row: 5;
 		}
 		.workspace.focused [data-pane] {
 			grid-column: 2;

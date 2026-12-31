@@ -385,6 +385,17 @@ const it: Messages = {
 		north: 'Nodo Nord',
 		south: 'Nodo Sud'
 	},
+	dayDashboard: {
+		title: 'Quadro del giorno',
+		active: 'Aspetti attivi',
+		upcoming: 'Transiti esatti · da Giove a Plutone',
+		empty: 'Nessun transito esatto nei prossimi 365 giorni.',
+		life: 'Giorni dalla nascita',
+		illuminated: 'Illuminata',
+		balance: 'Equilibrio degli aspetti',
+		none: 'Nessuno',
+		nextYear: 'Prossimi 365 giorni'
+	},
 	timingTools: {
 		pin: 'Fissa',
 		pinned: 'In evidenza',
