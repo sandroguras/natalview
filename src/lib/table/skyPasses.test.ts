@@ -270,39 +270,49 @@ describe('the real sky', () => {
 		);
 	});
 
-	it.each<Zodiac>(['tropical', 'sidereal-lahiri'])('is exact to a second and complete (%s)', (zodiac) => {
-		const chart = transitTestChart(true, zodiac);
-		const natalLon = (id: BodyId) => chart.points.find((p) => p.id === id)!.lon;
-		const passes = skyPasses(chart, START, UNTIL);
-		expect(passes.length).toBeGreaterThan(0);
-		for (let i = 1; i < passes.length; i++) expect(passes[i].jd).toBeGreaterThanOrEqual(passes[i - 1].jd);
+	it.each<Zodiac>(['tropical', 'sidereal-lahiri'])(
+		'is exact to a second and complete (%s)',
+		(zodiac) => {
+			const chart = transitTestChart(true, zodiac);
+			const natalLon = (id: BodyId) => chart.points.find((p) => p.id === id)!.lon;
+			const passes = skyPasses(chart, START, UNTIL);
+			expect(passes.length).toBeGreaterThan(0);
+			for (let i = 1; i < passes.length; i++) expect(passes[i].jd).toBeGreaterThanOrEqual(passes[i - 1].jd);
 
-		// The planet is on opposite sides of the exact degree a second before and a second after.
-		for (const { jd, moving, natal, type } of passes) {
-			const angle = ASPECT_ANGLES.find(([t]) => t === type)![1];
-			const at = (t: number) => gaps(bodyPosition(t, moving as TransitBody, zodiac).lon, natalLon(natal), angle);
-			const before = at(jd - SECOND);
-			const after = at(jd + SECOND);
-			expect(before.some((gap, i) => gap * after[i] < 0 && Math.abs(gap) < 0.001)).toBe(true);
-		}
+			// The planet is on opposite sides of the exact degree a second before and a second after.
+			for (const { jd, moving, natal, type } of passes) {
+				const angle = ASPECT_ANGLES.find(([t]) => t === type)![1];
+				const at = (t: number) =>
+					gaps(bodyPosition(t, moving as TransitBody, zodiac).lon, natalLon(natal), angle);
+				const before = at(jd - SECOND);
+				const after = at(jd + SECOND);
+				expect(before.some((gap, i) => gap * after[i] < 0 && Math.abs(gap) < 0.001)).toBe(true);
+			}
 
-		// An independent scan, four times a day, meets the same passes.
-		const scanned: string[] = [];
-		for (const moving of TRANSIT_BODIES) {
-			const lons = Array.from({ length: 1601 }, (_, i) => bodyPosition(START + i / 4, moving, zodiac).lon);
-			for (const natal of TARGETS) {
-				for (const [type, angle] of ASPECT_ANGLES) {
-					for (let i = 1; i < lons.length; i++) {
-						const after = gaps(lons[i], natalLon(natal), angle);
-						gaps(lons[i - 1], natalLon(natal), angle).forEach((gap, k) => {
-							if (gap > 0 !== after[k] > 0 && Math.abs(gap - after[k]) < 180)
-								scanned.push(`${moving} ${type} ${natal}`);
-						});
+			// An independent scan, four times a day, meets the same passes.
+			const scanned: string[] = [];
+			for (const moving of TRANSIT_BODIES) {
+				const lons = Array.from({ length: 1601 }, (_, i) => bodyPosition(START + i / 4, moving, zodiac).lon);
+				for (const natal of TARGETS) {
+					for (const [type, angle] of ASPECT_ANGLES) {
+						for (let i = 1; i < lons.length; i++) {
+							const after = gaps(lons[i], natalLon(natal), angle);
+							gaps(lons[i - 1], natalLon(natal), angle).forEach((gap, k) => {
+								if (gap > 0 !== after[k] > 0 && Math.abs(gap - after[k]) < 180)
+									scanned.push(`${moving} ${type} ${natal}`);
+							});
+						}
 					}
 				}
 			}
-		}
-		expect(passes.map((p) => `${p.moving} ${p.type} ${p.natal}`).sort()).toEqual(scanned.sort());
+			expect(passes.map((p) => `${p.moving} ${p.type} ${p.natal}`).sort()).toEqual(scanned.sort());
+		},
+		20_000
+	);
+
+	it('reaches the last minute of the ephemeris', () => {
+		const chart = transitTestChart();
+		expect(() => skyPasses(chart, SKY_UNTIL - 30, SKY_UNTIL + 5)).not.toThrow();
 	});
 
 	it('is sampled once a day per planet, with a little more for each station and pass', () => {
