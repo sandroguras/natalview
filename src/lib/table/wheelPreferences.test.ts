@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { LAYERS, type Layer } from './wheelLayers';
-import { readWheelLayers, saveWheelLayers } from './wheelPreferences';
+import { moveLayer, readWheelLayers, saveWheelLayers, toggleLayer } from './wheelPreferences';
 
 const KEY = 'natalview.timing.layers';
 
@@ -25,17 +25,23 @@ describe('wheel ring preferences', () => {
 		expect(readWheelLayers()).toEqual([...LAYERS]);
 	});
 
-	it('restores only known rings, once each, in the fixed order', () => {
+	it('restores only known rings, once each, in the saved order', () => {
 		stubStorage('["tarot",2,"gates","tarot","bogus",null,["vedic"]]');
-		expect(readWheelLayers()).toEqual(['gates', 'tarot']);
+		expect(readWheelLayers()).toEqual(['tarot', 'gates']);
 	});
 
-	it('saves only known ring names, once each, in the fixed order', () => {
+	it('saves only known ring names, once each, in the chosen order', () => {
 		const data = stubStorage();
 		const layers = ['vedic', 'gates', 'vedic', '1990-01-01'] as Layer[];
 		saveWheelLayers(layers);
-		expect([...data]).toEqual([[KEY, '["gates","vedic"]']]);
+		expect([...data]).toEqual([[KEY, '["vedic","gates"]']]);
 		expect(layers).toEqual(['vedic', 'gates', 'vedic', '1990-01-01']);
+	});
+
+	it('restores a rearranged set as it was left', () => {
+		stubStorage();
+		saveWheelLayers(moveLayer(['gates', 'hebrew', 'tarot'], 'tarot', -1));
+		expect(readWheelLayers()).toEqual(['gates', 'tarot', 'hebrew']);
 	});
 
 	it('removes the entry when every ring is off', () => {
@@ -60,5 +66,32 @@ describe('wheel ring preferences', () => {
 			expect(() => saveWheelLayers(['gates'])).not.toThrow();
 			expect(() => saveWheelLayers([])).not.toThrow();
 		}
+	});
+});
+
+describe('wheel ring order', () => {
+	const layers: readonly Layer[] = ['tarot', 'gates', 'vedic'];
+
+	it('adds a ring outside the others and keeps the rest in place when one goes', () => {
+		expect(toggleLayer(layers, 'chinese', true)).toEqual(['tarot', 'gates', 'vedic', 'chinese']);
+		expect(toggleLayer(layers, 'gates', false)).toEqual(['tarot', 'vedic']);
+		expect(toggleLayer(layers, 'hebrew', false)).toEqual(['tarot', 'gates', 'vedic']);
+	});
+
+	it('leaves a ring that is already on where it was', () => {
+		expect(toggleLayer(layers, 'tarot', true)).toEqual(['tarot', 'gates', 'vedic']);
+	});
+
+	it('moves a ring one place inward or outward', () => {
+		expect(moveLayer(layers, 'vedic', -1)).toEqual(['tarot', 'vedic', 'gates']);
+		expect(moveLayer(layers, 'tarot', 1)).toEqual(['gates', 'tarot', 'vedic']);
+		expect(layers).toEqual(['tarot', 'gates', 'vedic']);
+	});
+
+	it('changes nothing at either end or for a ring that is off', () => {
+		expect(moveLayer(layers, 'tarot', -1)).toEqual(['tarot', 'gates', 'vedic']);
+		expect(moveLayer(layers, 'vedic', 1)).toEqual(['tarot', 'gates', 'vedic']);
+		expect(moveLayer(layers, 'hebrew', 1)).toEqual(['tarot', 'gates', 'vedic']);
+		expect(moveLayer(layers, 'hebrew', -1)).toEqual(['tarot', 'gates', 'vedic']);
 	});
 });

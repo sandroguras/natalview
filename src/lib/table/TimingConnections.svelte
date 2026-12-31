@@ -7,8 +7,9 @@
 	import { LOCALE_INFO } from '$lib/i18n/locales';
 	import { polar, spreadLabels } from '$lib/wheel/geometry';
 	import { timingContacts } from './timingContacts';
-	import { LAYERS, layerSectors, type Layer } from './wheelLayers';
+	import { layerSectors, type Layer } from './wheelLayers';
 	import WheelLayers from './WheelLayers.svelte';
+	import { FIT, LEVELS, arrowPan, isDrag, panBy, reveal, toWheel, viewOf, zoomBy, type Zoom } from './wheelZoom';
 
 	interface Props {
 		natal: Chart;
@@ -19,7 +20,7 @@
 		chosenKey: string | null;
 		/** Always a planet of the moving chart. */
 		onPick: (id: BodyId) => void;
-		/** Rings around the wheel, in any order. None leaves the wheel as it is. */
+		/** Rings around the wheel, each once, from the innermost outwards. None leaves the wheel as it is. */
 		layers: Layer[];
 		/** Selected UTC minute, as a Julian day. */
 		moment: number;
@@ -40,6 +41,8 @@
 		birthDate
 	}: Props = $props();
 
+	const id = $props.id();
+
 	type Spot = [number, number];
 
 	/** The moving ring holds PLANETS alone: the moving chart's own angles are not part of this comparison. */
@@ -54,6 +57,8 @@
 	const GAP = { moving: 11.5, natal: 14 };
 	/** How far from a glyph or a line, in CSS pixels, a tap still picks it. The nearest one wins. */
 	const REACH = { glyph: 28, line: 14 };
+	/** Radii of the discs behind the glyphs. Enlarged, a disc can be wider than the reach and still counts whole. */
+	const DISC = { moving: 36, natal: 32 };
 	/** The space between the wheel and its first layer. It holds the followed planet's pointer. */
 	const MOAT = 14;
 	const TONES: Record<Layer, string> = {
@@ -154,7 +159,7 @@
 	/** Kept apart from the planet and the size of the wheel: neither changes the sectors. */
 	const divisions = $derived.by(() => {
 		const locale = LOCALE_INFO[i18n.locale].intl;
-		return LAYERS.filter((layer) => layers.includes(layer)).map((layer) => ({
+		return layers.map((layer) => ({
 			layer,
 			sectors: layerSectors(layer, natal, moment, zone, locale, birthDate)
 		}));
@@ -164,8 +169,10 @@
 	const followed = $derived<BodyId>(active ?? 'sun');
 	const pointer = $derived(moving.points.find((p) => p.id === followed)?.lon ?? null);
 
-	/** Scrubbing keeps a manual selection. A different planet or ring set starts a fresh inspection. */
-	let inspection = $derived({ planet: followed, layers, picks: {} as Partial<Record<Layer, string>> });
+	/** The same rings in another order are the same set. */
+	const ringSet = $derived([...layers].sort().join());
+	/** Scrubbing or reordering keeps a manual selection. A different planet or ring set starts a fresh inspection. */
+	let inspection = $derived({ planet: followed, ringSet, picks: {} as Partial<Record<Layer, string>> });
 
 	const details = $derived(
 		divisions.map(({ layer, sectors }) => {
@@ -200,7 +207,87 @@
 			}))
 	);
 	let dialWidth = $state(0);
-	const unit = $derived((2 * half) / (dialWidth || 480));
+
+	let zoom = $state.raw<Zoom>(FIT);
+	/** Zero where the controls are hidden, as in the small pane. The wheel is whole there, and the zoom waits. */
+	let controlsWidth = $state(0);
+	const shown = $derived(controlsWidth ? zoom : FIT);
+	const zoomed = $derived(shown.step > 0);
+	/** The visible part of the drawing. The drawing itself, the hit testing and the lettering all go by it. */
+	const view = $derived(viewOf(shown, half));
+	const unit = $derived(view.size / (dialWidth || 480));
+	const percent = $derived(new Intl.NumberFormat(LOCALE_INFO[i18n.locale].intl, { style: 'percent' }));
+
+	type WheelPointer = PointerEvent & { currentTarget: SVGSVGElement };
+	let press: { id: number; x: number; y: number; from: Zoom } | null = null;
+	let dragging = $state(false);
+	/** The click that ends a drag is not a choice. */
+	let dragged = false;
+
+	function changeZoom(steps: number) {
+		press = null;
+		dragging = false;
+		zoom = zoomBy(shown, half, steps);
+	}
+	function fit() {
+		press = null;
+		dragging = false;
+		zoom = FIT;
+	}
+
+	/** At fit nothing is captured or prevented, so a swipe over the wheel scrolls the page. */
+	function down(event: WheelPointer) {
+		if (!event.isPrimary) return;
+		dragged = false;
+		press =
+			zoomed && event.button === 0
+				? { id: event.pointerId, x: event.clientX, y: event.clientY, from: shown }
+				: null;
+	}
+	function move(event: WheelPointer) {
+		if (press?.id !== event.pointerId) return;
+		// Released outside the wheel before it became a drag.
+		if (!event.buttons) {
+			press = null;
+			dragging = false;
+			return;
+		}
+		if (!dragging) {
+			if (!isDrag(event.clientX - press.x, event.clientY - press.y, event.pointerType)) return;
+			// Only now: capturing on the press would take the click away from the planets.
+			event.currentTarget.setPointerCapture(event.pointerId);
+			dragging = true;
+			dragged = true;
+			// From here on, so that the wheel doesn't jump by the distance that made it a drag.
+			press = { ...press, x: event.clientX, y: event.clientY };
+			return;
+		}
+		zoom = panBy(press.from, half, (press.x - event.clientX) * unit, (press.y - event.clientY) * unit);
+	}
+	function release(event: WheelPointer) {
+		if (press?.id !== event.pointerId) return;
+		press = null;
+		dragging = false;
+	}
+	/** Runs before the handlers of the wheel and of its planets. */
+	function afterDrag(event: MouseEvent) {
+		if (!dragged) return;
+		dragged = false;
+		// A click without a pointer, from a screen reader, never ends a drag.
+		if (event.detail > 0) event.stopPropagation();
+	}
+	function panKey(event: KeyboardEvent) {
+		if (!zoomed || event.defaultPrevented) return;
+		if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+		const by = arrowPan(event.key, view);
+		if (!by) return;
+		event.preventDefault();
+		zoom = panBy(shown, half, ...by);
+	}
+	/** Tabbing to a planet outside the view brings it in. */
+	function focusGlyph(event: FocusEvent & { currentTarget: SVGGElement }, spot: Spot) {
+		if (zoomed && event.currentTarget.matches(':focus-visible')) zoom = reveal(shown, half, spot, DISC.moving + 8);
+	}
 
 	/** Picking the followed planet's own sector makes the layer follow it again. */
 	function pickSector(layer: Layer, index: number) {
@@ -252,9 +339,8 @@
 	function pickAt(event: MouseEvent & { currentTarget: SVGSVGElement }) {
 		const box = event.currentTarget.getBoundingClientRect();
 		if (!box.width) return;
-		const unit = (2 * half) / box.width;
-		const x = 500 - half + (event.clientX - box.left) * unit;
-		const y = 500 - half + (event.clientY - box.top) * unit;
+		const unit = view.size / box.width;
+		const [x, y] = toWheel(view, box, event.clientX, event.clientY);
 		const radius = Math.hypot(x - 500, y - 500);
 		// Before the glyphs: on a small wheel their reach would extend over the layers.
 		if (rings.length && radius > R.outer) {
@@ -276,7 +362,7 @@
 				...natalRing.map((b) => ({ id: b.id, spot: b.spot, pick: pickNatal }))
 			],
 			(b) => Math.hypot(b.spot[0] - x, b.spot[1] - y),
-			REACH.glyph * unit
+			Math.max(REACH.glyph * unit, DISC.natal)
 		);
 		glyph?.pick(glyph.id);
 	}
@@ -309,12 +395,22 @@
 			</figcaption>
 			<div class="dial" bind:clientWidth={dialWidth}>
 				<!-- For the keyboard, the moving planets are buttons, every contact is in the list and each layer has a menu. -->
-				<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions -->
+				<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
 				<svg
-					viewBox="{500 - half} {500 - half} {2 * half} {2 * half}"
+					class="wheel"
+					class:zoomed
+					class:dragging
+					viewBox="{view.x} {view.y} {view.size} {view.size}"
 					role="group"
 					aria-label="{label} · {m.returns.natal}"
+					aria-describedby={zoomed ? `${id}-pan` : undefined}
+					onclickcapture={afterDrag}
 					onclick={pickAt}
+					onkeydown={panKey}
+					onpointerdown={down}
+					onpointermove={move}
+					onpointerup={release}
+					onpointercancel={release}
 				>
 					{#if rings.length}
 						<WheelLayers {rings} {asc} {unit} {pointer} edge={R.outer} />
@@ -382,7 +478,7 @@
 									y2={f(body.lead[1])}
 								/>
 								<circle class="dot" cx={f(body.dot[0])} cy={f(body.dot[1])} r="6" />
-								<circle class="halo" cx={f(body.spot[0])} cy={f(body.spot[1])} r="32" />
+								<circle class="halo" cx={f(body.spot[0])} cy={f(body.spot[1])} r={DISC.natal} />
 								<text
 									class={glyph.isText ? 'letters' : 'sym glyph'}
 									x={f(body.spot[0])}
@@ -416,14 +512,53 @@
 							aria-pressed={body.id === active}
 							onclick={(event) => pressGlyph(event, body.id)}
 							onkeydown={(event) => keyGlyph(event, body.id)}
+							onfocus={(event) => focusGlyph(event, body.spot)}
 						>
-							<circle class="halo" cx={f(body.spot[0])} cy={f(body.spot[1])} r="36" />
+							<circle class="halo" cx={f(body.spot[0])} cy={f(body.spot[1])} r={DISC.moving} />
 							<text class="sym glyph" x={f(body.spot[0])} y={f(body.spot[1])}>
 								{BODY_GLYPHS[body.id].glyph}
 							</text>
 						</g>
 					{/each}
 				</svg>
+			</div>
+			<!-- Buttons at their limit stay focusable, so that the arrow keys and the next Tab keep their place. -->
+			<!-- svelte-ignore a11y_no_static_element_interactions -->
+			<div class="zoom" bind:clientWidth={controlsWidth} onkeydown={panKey}>
+				<button
+					class="tool"
+					type="button"
+					aria-label={m.wheelView.zoomOut}
+					title={m.wheelView.zoomOut}
+					aria-disabled={!zoomed}
+					onclick={() => changeZoom(-1)}
+				>
+					<svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12" /></svg>
+				</button>
+				<output>{percent.format(LEVELS[shown.step])}</output>
+				<button
+					class="tool"
+					type="button"
+					aria-label={m.wheelView.zoomIn}
+					title={m.wheelView.zoomIn}
+					aria-disabled={shown.step === LEVELS.length - 1}
+					onclick={() => changeZoom(1)}
+				>
+					<svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M10 4v12" /></svg>
+				</button>
+				<button
+					class="tool"
+					type="button"
+					aria-label={m.wheelView.fit}
+					title={m.wheelView.fit}
+					aria-disabled={!zoomed}
+					onclick={fit}
+				>
+					<svg class="icon" viewBox="0 0 20 20" aria-hidden="true">
+						<path d="M3 7.5V3h4.5M12.5 3H17v4.5M17 12.5V17h-4.5M7.5 17H3v-4.5" />
+					</svg>
+				</button>
+				<span class="hint" class:idle={!zoomed} id="{id}-pan">{m.wheelView.pan}</span>
 			</div>
 			{#if details.length}
 				<div class="layers" role="group" aria-label={m.wheelLayers.title}>
@@ -469,6 +604,7 @@
 				{#each contacts as contact (contact.key)}
 					<li>
 						<button
+							class="contact"
 							type="button"
 							class:related={contact.moving === active}
 							onfocus={(e) => {
@@ -552,20 +688,80 @@
 	.inside .swatch {
 		background: radial-gradient(circle, currentcolor 45%, transparent 50%);
 	}
-	/* With layers the drawing may grow, so that the wheel inside keeps its size where the page has room. */
+	/* With layers the drawing may grow, so that the wheel inside keeps its size where the page has room.
+	   3.25rem of that room is for the zoom controls. */
 	.dial {
 		max-width: var(
 			--wheel-preview,
-			max(17rem * var(--growth), min(40rem * var(--growth), var(--wheel-room, 100svh - 16rem)))
+			max(17rem * var(--growth), min(40rem * var(--growth), var(--wheel-room, 100svh - 16rem) - 3.25rem))
 		);
 		margin-inline: auto;
 	}
-	svg {
+	.wheel {
 		display: block;
 		width: 100%;
 		height: auto;
 		aspect-ratio: 1;
+		overflow: hidden;
 		cursor: pointer;
+	}
+	/* One finger moves the enlarged wheel. Two still zoom the page. At fit, touch scrolls as anywhere else. */
+	.zoomed {
+		cursor: grab;
+		touch-action: pinch-zoom;
+		user-select: none;
+		-webkit-user-select: none;
+	}
+	.dragging {
+		cursor: grabbing;
+	}
+	.zoom {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: center;
+		gap: 0.25rem;
+		margin-top: 0.5rem;
+	}
+	.tool {
+		display: grid;
+		flex: none;
+		place-items: center;
+		width: 2.75rem;
+		height: 2.75rem;
+		padding: 0;
+		color: var(--ink);
+		background: var(--panel);
+		border: 1px solid var(--line);
+	}
+	.tool[aria-disabled='true'] {
+		color: var(--dim);
+		border: 1px dashed var(--line);
+		cursor: default;
+	}
+	.icon {
+		width: 1.25rem;
+		height: 1.25rem;
+		fill: none;
+		stroke: currentcolor;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+		stroke-width: 1.75px;
+	}
+	output {
+		min-width: 3.25rem;
+		font-size: 0.875rem;
+		font-variant-numeric: tabular-nums;
+		text-align: center;
+	}
+	.hint {
+		flex: 1 1 100%;
+		color: var(--dim);
+		font-size: 0.8125rem;
+		text-align: center;
+	}
+	.idle {
+		display: none;
 	}
 	text {
 		text-anchor: middle;
@@ -765,7 +961,7 @@
 	li {
 		min-width: 0;
 	}
-	button {
+	.contact {
 		display: flex;
 		align-items: center;
 		gap: 0.625rem;
@@ -833,6 +1029,11 @@
 			grid-template-columns: minmax(0, 1.6fr) minmax(13rem, 1fr);
 			align-items: center;
 		}
+		/* Its line is kept free beside the list, so that the centred wheel stays where it is when the hint appears. */
+		.idle {
+			display: block;
+			visibility: hidden;
+		}
 		/* The menus make the wheel's column taller, so the list lines up with the wheel instead. */
 		.layout.layered {
 			align-items: start;
@@ -846,8 +1047,10 @@
 			scrollbar-width: thin;
 		}
 	}
-	/* The small workspace pane shows the rings alone, as it does without its other controls. */
+	/* The small workspace pane shows the rings alone, as it does without its other controls. Hiding the zoom
+	   controls also shows the whole wheel: see controlsWidth. */
 	@container mini-wheel (min-width: 0) {
+		.zoom,
 		.layers {
 			display: none;
 		}

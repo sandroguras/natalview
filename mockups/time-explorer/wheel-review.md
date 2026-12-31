@@ -21,3 +21,11 @@ Research and implementation by Claude Code with Codex integration and QA. Local 
 ## Local verification
 
 Chrome passed 14 layer and 14 workspace flows across 13 languages and an unknown birth time. Checks included phone taps, keyboard changes, native selectors, switching methods, clearing, reloading and switching planets. Nisan remained selected across a Hebrew leap year. Direct workspace smoke tests ran at 320 to 1605px. Verify passed with 2766 tests and 45 skipped. Build passed.
+
+## V119 wheel controls · 31 December 2026
+
+In the standalone workspace, open Chart settings, enable three layers, then move the first layer outward. The first entry is the innermost ring. Classic, Luminous and Contrast apply to both wheel layouts. The focused aspect wheel has five zoom levels from 1× to 4×. Drag or use arrow keys to pan, then reset to fit. Reopening the wheel after reload restores appearance and layer order. Magnification is temporary.
+
+Chrome checks used a synthetic London chart for 1 January 2000 at 16:00 UTC. With the clock fixed at noon UTC on 30 December 2026, move Human Design outside Numerology, switch presets, zoom to 2×, pan, reset, zoom again and select the outer Chinese zodiac ring. Four desktop and emulated phone flows passed in light and dark at 1605 and 320 CSS pixels. The separate workspace and six-layer suites passed 28 flows across 13 languages and unknown birth time.
+
+The supplied SkyStudio Flat reference shows layer switches. Reordering, zoom gestures and equivalent appearance settings remain unverified there. Physical touch, Safari and same-input calculation comparisons remain open.

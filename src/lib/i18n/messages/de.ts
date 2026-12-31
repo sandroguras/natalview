@@ -488,6 +488,19 @@ const de: Messages = {
 			note: 'Geometrischer Horizont · Ohne Refraktion und Gelände'
 		}
 	},
+	wheelView: {
+		zoomIn: 'Vergrößern',
+		zoomOut: 'Verkleinern',
+		fit: 'Ansicht zurücksetzen',
+		pan: 'Zum Verschieben ziehen oder Pfeiltasten verwenden.',
+		inward: 'Nach innen',
+		outward: 'Nach außen',
+		order: 'Ebenenfolge',
+		appearance: 'Darstellung',
+		classic: 'Klassisch',
+		luminous: 'Leuchtend',
+		contrast: 'Kontrast'
+	},
 	wheelLayers: {
 		title: 'Radebenen',
 		gates: 'Human Design',

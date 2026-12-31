@@ -19,6 +19,7 @@
 	import ElectionSearch from './ElectionSearch.svelte';
 	import TimingSky from './TimingSky.svelte';
 	import type { Layer } from './wheelLayers';
+	import { readAppearance, saveAppearance, type WheelAppearance } from './wheelAppearance';
 	import { readWheelLayers, saveWheelLayers } from './wheelPreferences';
 	import { BODY_GLYPHS, SIGN_GLYPHS } from '$lib/astro/glyphs';
 	import { useSky } from '$lib/transits/context';
@@ -62,6 +63,7 @@
 	let pins = $state<TimingTool[]>([]);
 	onMount(() => {
 		pins = savedPins();
+		appearance = readAppearance();
 		layers = readWheelLayers();
 		if (layers.length) connections = true;
 		preferredWidth = readSplit('width');
@@ -70,6 +72,12 @@
 	let dock = $state<AngleDock>();
 	let search = $state<ElectionSearch>();
 	let connections = $state(false);
+	let appearance = $state<WheelAppearance>('classic');
+	function setAppearance(next: WheelAppearance) {
+		appearance = next;
+		saveAppearance(next);
+	}
+
 	let layers = $state<Layer[]>([]);
 	function setLayers(next: Layer[]) {
 		layers = next;
@@ -443,6 +451,7 @@
 					{covered}
 					{hasBands}
 					{placeZone}
+					bind:appearance={() => appearance, setAppearance}
 					bind:layers={() => layers, setLayers}
 					bind:connections
 					bind:mode
@@ -534,6 +543,7 @@
 					<TimingSky
 						{birthDate}
 						bind:chosenKey
+						bind:appearance={() => appearance, setAppearance}
 						bind:layers={() => layers, setLayers}
 						bind:connections
 						bind:mode

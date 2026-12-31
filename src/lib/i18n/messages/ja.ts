@@ -428,6 +428,19 @@ const ja: Messages = {
 			note: '幾何学的地平線 · 大気差と地形は含みません'
 		}
 	},
+	wheelView: {
+		zoomIn: '拡大',
+		zoomOut: '縮小',
+		fit: '表示をリセット',
+		pan: 'ドラッグまたは矢印キーで移動できます。',
+		inward: '内側へ移動',
+		outward: '外側へ移動',
+		order: 'レイヤーの順序',
+		appearance: '外観',
+		classic: 'クラシック',
+		luminous: '発光',
+		contrast: 'コントラスト'
+	},
 	wheelLayers: {
 		title: 'ホイールのレイヤー',
 		gates: 'ヒューマンデザイン',

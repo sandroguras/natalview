@@ -422,6 +422,19 @@ const zh: Messages = {
 			note: '几何地平线 · 不计大气折射和地形'
 		}
 	},
+	wheelView: {
+		zoomIn: '放大',
+		zoomOut: '缩小',
+		fit: '重置视图',
+		pan: '拖动或使用方向键平移。',
+		inward: '向内移动',
+		outward: '向外移动',
+		order: '图层顺序',
+		appearance: '外观',
+		classic: '经典',
+		luminous: '发光',
+		contrast: '高对比度'
+	},
 	wheelLayers: {
 		title: '星盘图层',
 		gates: '人类图',

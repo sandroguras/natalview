@@ -1,5 +1,7 @@
 <script lang="ts">
+	import { tick } from 'svelte';
 	import { LAYERS, type Layer } from './wheelLayers';
+	import { moveLayer, toggleLayer } from './wheelPreferences';
 
 	import { i18n } from '$lib/i18n/locale.svelte';
 	import { LOCALE_INFO } from '$lib/i18n/locales';
@@ -7,7 +9,10 @@
 
 	/** Switches for the optional rings around the aspect wheel. The parent owns both values. */
 	interface Props {
-		/** The chosen rings. They stay chosen while the aspect wheel is off, so turning it on brings them back. */
+		/**
+		 * The chosen rings, innermost first. They stay chosen while the aspect wheel is off, so turning it on brings them
+		 * back.
+		 */
 		layers: Layer[];
 		/** Whether the aspect wheel is on. Without it no ring is drawn, so every switch shows as off. */
 		connections: boolean;
@@ -37,11 +42,26 @@
 		paused ? m.patterns.off : layers.length ? `${number.format(layers.length)}/${number.format(LAYERS.length)}` : ''
 	);
 
+	/** Spoken after a move: the ring's name and its new place, counted from the centre. */
+	let moved = $state('');
+
 	function toggle(layer: Layer, on: boolean) {
-		layers = LAYERS.filter((value) => (value === layer ? on : layers.includes(value)));
+		layers = toggleLayer(layers, layer, on);
+		moved = '';
 		if (!on) return;
 		connections = true;
 		onActivate?.();
+	}
+
+	async function move(layer: Layer, step: -1 | 1, button: HTMLButtonElement) {
+		const next = moveLayer(layers, layer, step);
+		const place = next.indexOf(layer);
+		if (place === layers.indexOf(layer)) return;
+		layers = next;
+		moved = `${m.wheelLayers[layer]}: ${number.format(place + 1)}/${number.format(next.length)}`;
+		// The row moves in the page, which can drop the focus from the button inside it.
+		await tick();
+		button.focus();
 	}
 </script>
 
@@ -59,6 +79,44 @@
 			</label>
 		{/each}
 	</div>
+	{#if connections && layers.length > 1}
+		<div class="order">
+			<p id="{id}-order">{m.wheelView.order}</p>
+			<!-- The role keeps the list a list in Safari, which drops it with the markers. -->
+			<ol role="list" aria-labelledby="{id}-order">
+				{#each layers as layer, i (layer)}
+					<li style:--accent={ACCENTS[layer]}>
+						<span class="place" aria-hidden="true">{number.format(i + 1)}</span>
+						<span class="name">{m.wheelLayers[layer]}</span>
+						<!-- aria-disabled at the ends, so that a ring arriving there keeps the focus. -->
+						<span class="moves">
+							<button
+								type="button"
+								class="move"
+								aria-label="{m.wheelLayers[layer]}: {m.wheelView.inward}"
+								title={m.wheelView.inward}
+								aria-disabled={i === 0}
+								onclick={(event) => move(layer, -1, event.currentTarget)}
+							>
+								<span class="up"><TimelineChevron to="later" /></span>
+							</button>
+							<button
+								type="button"
+								class="move"
+								aria-label="{m.wheelLayers[layer]}: {m.wheelView.outward}"
+								title={m.wheelView.outward}
+								aria-disabled={i === layers.length - 1}
+								onclick={(event) => move(layer, 1, event.currentTarget)}
+							>
+								<span class="down"><TimelineChevron to="later" /></span>
+							</button>
+						</span>
+					</li>
+				{/each}
+			</ol>
+			<p class="spoken" role="status">{moved}</p>
+		</div>
+	{/if}
 	<!-- aria-disabled, not disabled: clearing the last ring must not drop the keyboard focus. -->
 	<button
 		type="button"
@@ -66,6 +124,7 @@
 		aria-disabled={layers.length === 0}
 		onclick={() => {
 			if (layers.length) layers = [];
+			moved = '';
 		}}
 	>
 		{m.wheelLayers.reset}
@@ -239,10 +298,80 @@
 		outline: 2px solid var(--metal);
 		outline-offset: 2px;
 	}
+	.order {
+		position: relative;
+		margin-top: 0.75rem;
+	}
+	.order p {
+		margin: 0 0 0.375rem;
+		color: var(--dim);
+		font: 500 0.8125rem/1.3 var(--sans);
+	}
+	ol {
+		display: grid;
+		gap: 0.375rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	/* The buttons go under a long name when the row has no room for both. */
+	li {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.25rem 0.5rem;
+		min-width: 0;
+		box-sizing: border-box;
+		margin: 0;
+		padding: 0.25rem 0.25rem 0.25rem 0.625rem;
+		color: var(--ink);
+		border: 1px solid var(--line);
+		border-inline-start: 3px solid var(--accent);
+		border-radius: var(--control-radius);
+		font: 500 0.875rem/1.25 var(--sans);
+	}
+	li .name {
+		flex: 1 1 7rem;
+		hyphens: auto;
+	}
+	.place {
+		flex: none;
+		min-width: 1ch;
+		color: var(--dim);
+		font-variant-numeric: tabular-nums;
+	}
+	.moves {
+		display: flex;
+		flex: none;
+		gap: 0.25rem;
+		margin-inline-start: auto;
+	}
+	.move {
+		display: grid;
+		place-items: center;
+		width: 2.75rem;
+		padding: 0;
+	}
+	.up {
+		transform: rotate(-90deg);
+	}
+	.down {
+		transform: rotate(90deg);
+	}
+	.order .spoken {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		margin: 0;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
 	.reset {
 		width: 100%;
 		margin-top: 0.375rem;
 	}
+	.move[aria-disabled='true'],
 	.reset[aria-disabled='true'] {
 		color: var(--faint);
 		background: transparent;

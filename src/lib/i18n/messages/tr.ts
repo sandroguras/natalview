@@ -449,6 +449,19 @@ const tr: Messages = {
 			note: 'Geometrik ufuk · Kırılma ve arazi hesaba katılmaz'
 		}
 	},
+	wheelView: {
+		zoomIn: 'Yakınlaştır',
+		zoomOut: 'Uzaklaştır',
+		fit: 'Görünümü sıfırla',
+		pan: 'Kaydırmak için sürükleyin veya ok tuşlarını kullanın.',
+		inward: 'İçe taşı',
+		outward: 'Dışa taşı',
+		order: 'Katman sırası',
+		appearance: 'Görünüm',
+		classic: 'Klasik',
+		luminous: 'Işıltılı',
+		contrast: 'Kontrast'
+	},
 	wheelLayers: {
 		title: 'Çark katmanları',
 		gates: 'Human Design',

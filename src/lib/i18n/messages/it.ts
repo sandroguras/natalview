@@ -467,6 +467,19 @@ const it: Messages = {
 			note: 'Orizzonte geometrico · Senza rifrazione né rilievi'
 		}
 	},
+	wheelView: {
+		zoomIn: 'Ingrandisci',
+		zoomOut: 'Riduci',
+		fit: 'Reimposta vista',
+		pan: 'Trascina o usa i tasti freccia per spostarti.',
+		inward: 'Sposta verso l’interno',
+		outward: 'Sposta verso l’esterno',
+		order: 'Ordine dei livelli',
+		appearance: 'Aspetto grafico',
+		classic: 'Classico',
+		luminous: 'Luminoso',
+		contrast: 'Contrasto'
+	},
 	wheelLayers: {
 		title: 'Livelli della ruota',
 		gates: 'Human Design',

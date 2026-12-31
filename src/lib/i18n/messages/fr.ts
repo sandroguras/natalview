@@ -499,6 +499,19 @@ const fr: Messages = {
 			note: 'Horizon géométrique · Sans réfraction ni relief'
 		}
 	},
+	wheelView: {
+		zoomIn: 'Zoom avant',
+		zoomOut: 'Zoom arrière',
+		fit: 'Réinitialiser la vue',
+		pan: 'Faites glisser ou utilisez les flèches du clavier pour vous déplacer.',
+		inward: 'Vers l’intérieur',
+		outward: 'Vers l’extérieur',
+		order: 'Ordre des couches',
+		appearance: 'Apparence',
+		classic: 'Classique',
+		luminous: 'Lumineux',
+		contrast: 'Contraste'
+	},
 	wheelLayers: {
 		title: 'Couches de la roue',
 		gates: 'Design humain',

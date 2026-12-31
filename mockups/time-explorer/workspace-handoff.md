@@ -18,7 +18,7 @@ Finish when all agreed workflows have reproducible evidence of parity across app
 
 ## Current handoff
 
-V118 added six selectable wheel layers. See [wheel review](wheel-review.md) for verification and outstanding questions. Next, assess zoom, ring order and appearance controls together on desktop and phone.
+V118 added six selectable wheel layers. See [wheel review](wheel-review.md) for verification and outstanding questions. V119 adds focused wheel zoom, ring ordering and appearance controls. Next, compare the same synthetic chart and settings against the reference and record discrepancies.
 
 ## V117 baseline
 

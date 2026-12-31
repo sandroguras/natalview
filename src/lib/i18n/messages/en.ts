@@ -442,6 +442,21 @@ const en = {
 			note: 'Geometric horizon · No refraction or terrain'
 		}
 	},
+	wheelView: {
+		zoomIn: 'Zoom in',
+		zoomOut: 'Zoom out',
+		/** Resets both zoom and pan. */
+		fit: 'Reset view',
+		pan: 'Drag or use arrow keys to pan.',
+		/** Moves a layer toward or away from the center of the wheel. */
+		inward: 'Move inward',
+		outward: 'Move outward',
+		order: 'Layer order',
+		appearance: 'Appearance',
+		classic: 'Classic',
+		luminous: 'Luminous',
+		contrast: 'Contrast'
+	},
 	wheelLayers: {
 		title: 'Wheel layers',
 		gates: 'Human Design',

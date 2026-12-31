@@ -468,6 +468,19 @@ const pt: Messages = {
 			note: 'Horizonte geométrico · Sem refração nem relevo'
 		}
 	},
+	wheelView: {
+		zoomIn: 'Ampliar',
+		zoomOut: 'Reduzir',
+		fit: 'Redefinir visualização',
+		pan: 'Arraste ou use as setas do teclado para mover.',
+		inward: 'Mover para dentro',
+		outward: 'Mover para fora',
+		order: 'Ordem das camadas',
+		appearance: 'Aparência',
+		classic: 'Clássico',
+		luminous: 'Luminoso',
+		contrast: 'Contraste'
+	},
 	wheelLayers: {
 		title: 'Camadas da mandala',
 		gates: 'Desenho Humano',

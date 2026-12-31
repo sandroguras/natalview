@@ -469,6 +469,19 @@ const es: Messages = {
 			note: 'Horizonte geométrico · Sin refracción ni relieve'
 		}
 	},
+	wheelView: {
+		zoomIn: 'Acercar',
+		zoomOut: 'Alejar',
+		fit: 'Restablecer vista',
+		pan: 'Arrastra o usa las flechas del teclado para desplazarte.',
+		inward: 'Mover hacia dentro',
+		outward: 'Mover hacia fuera',
+		order: 'Orden de capas',
+		appearance: 'Apariencia',
+		classic: 'Clásico',
+		luminous: 'Luminoso',
+		contrast: 'Contraste'
+	},
 	wheelLayers: {
 		title: 'Capas de la rueda',
 		gates: 'Diseño Humano',

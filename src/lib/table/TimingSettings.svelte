@@ -1,6 +1,8 @@
 <script lang="ts">
 	import TimingAspectToggle from './TimingAspectToggle.svelte';
 	import WheelLayerControls from './WheelLayerControls.svelte';
+	import WheelAppearanceControls from './WheelAppearanceControls.svelte';
+	import type { WheelAppearance } from './wheelAppearance';
 	import type { Layer } from './wheelLayers';
 	import {
 		MODES,
@@ -31,6 +33,8 @@
 		connections: boolean;
 		/** Optional rings around the aspect wheel. */
 		layers: Layer[];
+		/** The look of both kinds of timing wheel. */
+		appearance: WheelAppearance;
 		mode: ComparisonMode;
 		planet: BodyId | null;
 		local: boolean;
@@ -49,6 +53,7 @@
 		placeZone,
 		connections = $bindable(),
 		layers = $bindable(),
+		appearance = $bindable(),
 		mode = $bindable(),
 		planet = $bindable(),
 		local = $bindable(),
@@ -151,6 +156,7 @@
 
 			<TimingAspectToggle advanced={chart.input.settings.advanced} bind:connections />
 			<WheelLayerControls bind:layers bind:connections onActivate={showWheel} />
+			<WheelAppearanceControls bind:appearance />
 			{@render wheelButton()}
 
 			{#if covered}

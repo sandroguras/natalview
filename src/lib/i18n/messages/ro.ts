@@ -43,6 +43,8 @@ export const sameAsEnglish: string[] = [
 	'astro.kindShort.dsc',
 	'astro.kindShort.mc',
 	'astro.kindShort.ic',
+	// "Contrast": the same word in Romanian.
+	'wheelView.contrast',
 	'wheelLayers.gates',
 	// "Dragon": the same word in Romanian.
 	'wheelLayers.animals[2]'
@@ -482,6 +484,19 @@ const ro: Messages = {
 			unavailable: 'Pentru orele planetare, soarele trebuie să răsară și să apună în ciclul zilnic.',
 			note: 'Orizont geometric · Fără refracție sau relief'
 		}
+	},
+	wheelView: {
+		zoomIn: 'Mărește',
+		zoomOut: 'Micșorează',
+		fit: 'Resetează vizualizarea',
+		pan: 'Trage sau folosește tastele săgeți pentru a deplasa vizualizarea.',
+		inward: 'Mută spre interior',
+		outward: 'Mută spre exterior',
+		order: 'Ordinea straturilor',
+		appearance: 'Aspect vizual',
+		classic: 'Clasic',
+		luminous: 'Luminos',
+		contrast: 'Contrast'
 	},
 	wheelLayers: {
 		title: 'Straturile roții',

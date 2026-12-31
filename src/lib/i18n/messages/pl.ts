@@ -488,6 +488,19 @@ const pl: Messages = {
 			note: 'Horyzont geometryczny · Bez refrakcji i rzeźby terenu'
 		}
 	},
+	wheelView: {
+		zoomIn: 'Powiększ',
+		zoomOut: 'Pomniejsz',
+		fit: 'Resetuj widok',
+		pan: 'Przeciągnij lub użyj klawiszy strzałek, aby przesunąć widok.',
+		inward: 'Przesuń do środka',
+		outward: 'Przesuń na zewnątrz',
+		order: 'Kolejność warstw',
+		appearance: 'Wygląd',
+		classic: 'Klasyczny',
+		luminous: 'Świetlisty',
+		contrast: 'Kontrastowy'
+	},
 	wheelLayers: {
 		title: 'Warstwy koła',
 		gates: 'Human Design',
