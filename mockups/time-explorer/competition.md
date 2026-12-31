@@ -49,6 +49,10 @@ Claude reviewed Astrocogy's public pages, the prototype documentation and the ap
 
 7. **Annual profections pilot, V85.** Claude implemented the TypeScript logic, unit tests and translations. Codex integrated the single-chart Svelte view, shared birthday functions and ruler table with Time Explorer, and checked the interactive flow in Chrome. All 13 locales exercised. Synthetic leap-day, unknown time, keyboard, both themes, 320px and network checks passed locally. No deployment.
 
+8. **Linked profection timeline, V87.** The app’s single-chart panel follows the active transit date within the supported lifetime. Entering a UTC moment, dragging within the year, or picking a period pins a separate selection. “Your sky” resumes following. “Current year” returns to the current moment. The sky wheel keeps its own day and range. Claude wrote the cursor and date conversion functions and their tests. Codex connected the timeline, sky controls and period grids using existing translations. The standalone prototype remains V86.
+
+   To reproduce, use a synthetic 29 February 2000, 12:00 UTC chart. Compare 28 February 2025 at 11:59 and 12:00 UTC. Age should change from 24 to 25. End on the slider should select 28 February 2026 at 11:59 UTC. Enable the transit wheel and select “Your sky”. Change the transit day, pin a month, change the transit day again and resume following. Confirm the pinned date only changes after relinking.
+
 ## Claude design review
 
 Static findings refer to the V77 source at 6d2b507. Runtime checks below were performed separately by Codex. P1 affects interaction, P2 affects consistency and access, and P3 covers polish.
@@ -63,3 +67,9 @@ Static findings refer to the V77 source at 6d2b507. Runtime checks below were pe
 | P2 addressed in V78 | Timeline type and palette in `tracks77.mjs` | The renderer now uses embedded Instrument Sans, theme tokens and a tested 11px text minimum. Optional detail is omitted when space runs out. |
 | P3 open | Shipping select chevrons in `src/app.css` around line 246 | Embedded SVG strokes use older colours. Compare against current dim and metal tokens at rest, on hover and with keyboard focus in both themes. |
 | P3 open | Shipping Map city reading around line 845 | Compare custom text and action against ReadingPrivacy and ReadingButton in Natal, Match and Vedic. Reuse shared disclosure behaviour while preserving city-specific wording. Verify keyboard access and what information leaves the browser. |
+
+### V86 follow-up from Claude
+
+- **Landscape scrolling.** The 710px studio can exceed the viewport and a canvas captures touch gestures for rotation. Check vertical scrolling from the centre and edge at 844 × 390. Keep rotation usable.
+- **Narrow panes.** Test two through four panes at a 67/33 split, including Planet Rose. Inspect toolbar wrapping, the planet strip over the canvas, footer buttons and the 11px divider. Consider accessible split presets.
+- **Tablet controls.** Measure layout, time and angle controls with coarse input above 1150px. Check focus zoom on small selects in mobile Safari. These remain review findings pending device checks.

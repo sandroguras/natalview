@@ -1,6 +1,8 @@
 <script lang="ts">
 	import { BODY_GLYPHS, SIGN_GLYPHS } from '$lib/astro/glyphs';
-	import { ageAt, MAX_PROFECTION_AGE, profectionYear, type ProfectionPeriod } from '$lib/astro/profections';
+	import { useSky } from '$lib/transits/context';
+	import { cursorAt, fromMinute, monthStart, toMinute } from '$lib/astro/profectionCursor';
+	import { birthday, MAX_PROFECTION_AGE, profectionYear, type ProfectionPeriod } from '$lib/astro/profections';
 	import type { Chart } from '$lib/astro/types';
 	import { i18n } from '$lib/i18n/locale.svelte';
 	import { LOCALE_INFO } from '$lib/i18n/locales';
@@ -16,12 +18,21 @@
 	const instant = (jd: number) => new Date(Math.round((jd - 2440587.5) * 86400000));
 	const leap = $derived(instant(birth).getUTCMonth() === 1 && instant(birth).getUTCDate() === 29);
 	let clock = $state(now());
-	let selected = $state<number | null>(null);
-	let part = $state<number | null>(null);
-	const current = $derived(ageAt(birth, clock));
-	const age = $derived(selected ?? Math.min(MAX_PROFECTION_AGE, Math.max(0, current)));
+	const getSky = useSky();
+	const sky = $derived(getSky());
+	let selected = $state<number | 'today' | null>(null);
+	const skyAvailable = $derived(!!sky?.on && sky.jd >= birth && sky.jd < birthday(birth, MAX_PROFECTION_AGE + 1));
+	const following = $derived(selected === null && skyAvailable);
+	const moment = $derived(typeof selected === 'number' ? selected : following && sky ? sky.jd : clock);
+	const cursor = $derived(cursorAt(birth, moment));
+	const age = $derived(cursor.age);
+	const year = $derived(profectionYear(birth, rising, age));
+	const first = $derived(toMinute(birth));
+	const last = $derived(toMinute(birthday(birth, MAX_PROFECTION_AGE + 1) - 1 / 1440));
+	const elapsed = $derived(year ? Math.max(0, Math.floor((cursor.jd - year.start) * 1440 + 0.000001)) : 0);
+	const value = $derived(toMinute(year ? year.start + elapsed / 1440 : birth));
 	$effect(() => {
-		if (selected !== null || rising === null) return;
+		if (typeof selected === 'number' || rising === null) return;
 		const refresh = () => {
 			clock = now();
 		};
@@ -32,16 +43,7 @@
 			document.removeEventListener('visibilitychange', refresh);
 		};
 	});
-	const year = $derived(profectionYear(birth, rising, age));
-	const month = $derived(
-		year?.months[
-			part ??
-				Math.max(
-					0,
-					year.months.findIndex((p) => p.start <= clock && p.end > clock)
-				)
-		]
-	);
+	const month = $derived(year?.months[cursor.part]);
 	const cycle = $derived(
 		Array.from({ length: 12 }, (_, i) => age - (age % 12) + i).filter((n) => n <= MAX_PROFECTION_AGE)
 	);
@@ -56,10 +58,19 @@
 		})
 	);
 
-	function choose(value: number | null) {
+	function choose(n: number | null) {
 		clock = now();
-		selected = value;
-		part = null;
+		selected = n === null ? (sky?.on ? 'today' : null) : birthday(birth, n);
+	}
+
+	function enter(field: HTMLInputElement) {
+		const jd = fromMinute(field.value);
+		if (field.value === value) return;
+		if (jd === null || !field.validity.valid) {
+			field.value = value;
+			return;
+		}
+		selected = jd;
 	}
 </script>
 
@@ -83,14 +94,14 @@
 <details class="profections" ontoggle={() => (clock = now())}>
 	<summary>
 		<span>{copy.title}</span>
-		{#if year && current >= 0}
+		{#if year && moment >= birth}
 			<span class="summary-value">{copy.age} {age} · {m.signs[year.sign]} · {m.bodies[year.ruler]}</span>
 		{/if}
 		<span class="chevron" aria-hidden="true">⌄</span>
 	</summary>
 	{#if !year || !month}
 		<p>{copy.unknown}</p>
-	{:else if current < 0}
+	{:else if clock < birth && moment < birth}
 		<p>{copy.before}</p>
 	{:else}
 		<div class="nav">
@@ -106,6 +117,47 @@
 			>
 				›
 			</button>
+		</div>
+		<div class="scrub">
+			<label>
+				{m.form.date} · {m.form.time} (UTC)
+				<input
+					type="datetime-local"
+					min={first}
+					max={last}
+					{value}
+					onchange={(e) => {
+						if (e.currentTarget.validity.valid && e.currentTarget.value) enter(e.currentTarget);
+					}}
+					onblur={(e) => enter(e.currentTarget)}
+					onkeydown={(e) => {
+						if (e.key === 'Enter') enter(e.currentTarget);
+					}}
+				/>
+			</label>
+			{#if skyAvailable}
+				<button type="button" aria-pressed={following} onclick={() => (selected = null)}>
+					{m.sky.yourSky}
+				</button>
+			{/if}
+			<div class="track">
+				<div class="signs" aria-hidden="true">
+					{#each year.months as span, i (span.start)}
+						<span class="sym" class:active={cursor.part === i}>{SIGN_GLYPHS[span.sign]}</span>
+					{/each}
+				</div>
+				<input
+					type="range"
+					min="0"
+					max={(year.end - year.start) * 1440 - 1}
+					value={elapsed}
+					aria-label={copy.months}
+					aria-valuetext={format.format(instant(year.start + elapsed / 1440)) +
+						' UTC · ' +
+						m.signs[month.sign]}
+					oninput={(e) => (selected = year.start + e.currentTarget.valueAsNumber / 1440)}
+				/>
+			</div>
 		</div>
 		<div class="columns">
 			<section>
@@ -133,10 +185,7 @@
 							type="button"
 							aria-pressed={month === segment}
 							aria-label={copy.months + ' ' + (i + 1) + ' · ' + m.signs[segment.sign]}
-							onclick={() => {
-								selected = age;
-								part = i;
-							}}
+							onclick={() => (selected = monthStart(segment.start))}
 						>
 							<span class="sym" aria-hidden="true">{SIGN_GLYPHS[segment.sign]}</span>{i + 1}
 						</button>
@@ -221,9 +270,60 @@
 		opacity: 0.5;
 		cursor: default;
 	}
-	:is(summary, button):focus-visible {
+	:is(summary, button, input):focus-visible {
 		outline: 2px solid var(--metal);
 		outline-offset: 2px;
+	}
+	.scrub {
+		display: flex;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: 0.625rem 1rem;
+		padding-block: 0.875rem;
+		margin-bottom: 1rem;
+		border-block: 1px solid var(--line);
+	}
+	.scrub label {
+		display: grid;
+		gap: 0.375rem;
+		min-width: 0;
+		color: var(--dim);
+		font: 500 0.875rem var(--sans);
+	}
+	input {
+		min-height: 2.75rem;
+		min-width: 0;
+		width: 100%;
+		box-sizing: border-box;
+		accent-color: var(--metal);
+		margin: 0;
+		cursor: pointer;
+	}
+	input[type='datetime-local'] {
+		color: var(--ink);
+		background: var(--panel);
+		border: 1px solid var(--line);
+		border-radius: var(--control-radius);
+		padding: 0.375rem;
+		font: 1rem var(--sans);
+	}
+	.track {
+		flex: 1 1 22rem;
+		min-width: 0;
+	}
+	.signs {
+		display: grid;
+		grid-template-columns: repeat(12, 1fr);
+		color: var(--dim);
+		text-align: center;
+	}
+	.signs .sym {
+		font-size: clamp(0.875rem, 6cqw, 1.25rem);
+	}
+	.signs .active {
+		color: var(--metal);
+		background: var(--glow);
+		border-radius: var(--chip-radius);
 	}
 	.columns {
 		display: grid;
