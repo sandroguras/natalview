@@ -45,7 +45,9 @@
 	import ChartTable from '$lib/table/ChartTable.svelte';
 	import Footer from '$lib/ui/Footer.svelte';
 	import LearnSection from '$lib/ui/LearnSection.svelte';
+	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
+	import { crossesTools, explorerReturn, isPlainClick } from '$lib/table/calculatorReturn';
 	import { dev } from '$app/environment';
 	import { designs } from '$lib/wheel/WheelCenter.svelte';
 
@@ -143,6 +145,8 @@
 	let engineError = $state('');
 	let raf = 0;
 	let casts = 0;
+	/** The page was left without a page load: a cast still on its way must not touch the next page's address. */
+	let left = false;
 	let reduced = false;
 	/** The cross-fade between the two people's wheels; none with reduced motion. */
 	let swap = $state({ duration: 320, easing: cubicInOut });
@@ -395,15 +399,19 @@
 				}
 			} catch {}
 		}
-		window.addEventListener('hashchange', openShared);
+		const onHash = (e: HashChangeEvent) => {
+			if (!crossesTools(e)) void openShared();
+		};
+		window.addEventListener('hashchange', onHash);
 		// Saved people and restored forms can show sign chips before the first interaction.
 		if (people.list.length || form.date || tabB.date) void initEphemeris().then(markReady, () => {});
 		const forgetPlace = keepPlace();
 		return () => {
+			left = true;
 			forgetPlace();
 			cancelAnimationFrame(raf);
 			cancelAnimationFrame(tableRaf);
-			window.removeEventListener('hashchange', openShared);
+			window.removeEventListener('hashchange', onHash);
 		};
 	});
 
@@ -522,6 +530,7 @@
 			engineError = msg.errors.engine;
 			return;
 		}
+		if (left) return;
 		const r = castForm(form, form.settings);
 		if (r.kind === 'incomplete') return;
 		if (r.kind === 'timeZone') {
@@ -643,8 +652,15 @@
 	/** The return fragment already carries all chart settings, so no form draft is needed. */
 	function leaveForWorkspace(e: MouseEvent) {
 		// A modified click (new tab, new window) just follows the plain link.
-		if (instant || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-		markOwnLink(workspaceHref);
+		if (!share || !isPlainClick(e)) return;
+		if (!instant) markOwnLink(workspaceHref);
+		// Here from the timing or dashboard page: back to the same minute and view, without a page load.
+		const back = explorerReturn(workspaceHref, page.state, share);
+		if (!back) return;
+		e.preventDefault();
+		// The visitor's own chart is not in the address: put there, the browser's Back finds it again.
+		history.replaceState(history.state, '', `${localePath(i18n.locale)}${location.search}#${shareFragment(share)}`);
+		void goto(back.href, { state: back.state });
 	}
 
 	// Switching tabs hides Match. Explicitly leaving it or changing the first chart clears it.

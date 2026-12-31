@@ -16,7 +16,9 @@
 	import Profections from '$lib/table/Profections.svelte';
 	import { setSkyState } from '$lib/transits/context';
 	import { SkyState } from '$lib/transits/skyState.svelte';
+	import { CHART_LINK_ATTR } from '$lib/ui/chartLink';
 
+	import { isPlainClick, startCalculatorTrip } from './calculatorReturn';
 	import { explorerExit, explorerInit, parseCursor, toolHash, type Cursor, type Tool } from './explorerBridge';
 	import { carryExplorerView } from './explorerView';
 
@@ -111,6 +113,19 @@
 	 * (markOwnLink) is left unread here, so it still holds on the way back.
 	 */
 	const editHref = $derived(localePath(i18n.locale) + fragment);
+	/** A real chart opens in the calculator without a page load, so its link back to the Explorer keeps this place. */
+	function editChart(event: MouseEvent) {
+		if (view.kind !== 'ready' || view.sample || !isPlainClick(event)) return;
+		event.preventDefault();
+		const minute = timing?.currentMinute() ?? cursor.minute;
+		const state = { ...carriedView(), ...startCalculatorTrip(view.share, minute) };
+		// Back returns to this minute. Not SvelteKit's replaceState: it copies the page's address into the entry's state.
+		const hash = toolHash(fragment, { ...cursor, minute });
+		history.replaceState(history.state, '', location.pathname + location.search + hash);
+		// As src/app.html does when a chart link loads: the wheel keeps its full size until the chart is in.
+		document.documentElement.setAttribute(CHART_LINK_ATTR, '');
+		void goto(editHref, { state });
+	}
 
 	const chart = $derived(view.kind === 'ready' ? view.chart : null);
 	let sky = $state.raw<SkyState | null>(null);
@@ -213,7 +228,7 @@
 </svelte:head>
 
 {#snippet edit()}
-	<a class="edit" href={editHref} data-sveltekit-reload>{m.workspace.edit}</a>
+	<a class="edit" href={editHref} data-sveltekit-reload onclick={editChart}>{m.workspace.edit}</a>
 {/snippet}
 
 {#if tool === 'explorer' && view.kind === 'ready'}

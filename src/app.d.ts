@@ -12,6 +12,9 @@ declare global {
 			/** How the Time Explorer looked when it was left, kept while the timing and dashboard pages are open. Never
 			 * chart data or a time. */
 			explorerView?: ExplorerView;
+			/** Marks a calculator visit that came from the timing or dashboard page: a random token, never the birth or
+			 * the selected minute. They stay in memory (src/lib/table/calculatorReturn.ts). */
+			calculatorTrip?: string;
 		}
 	}
 }
