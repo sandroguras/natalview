@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" data-theme="dark">
 	<meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>
-		Time Explorer V10 · NatalView
+		Time Explorer V11 · NatalView
 	</title>
 	<style>
 		/*TOKENS*/
@@ -2668,7 +2668,7 @@
 	<div id="quick10" hidden></div>
 	<main>
 		<div class="heading">
-			<h1>Time Explorer <small class="micro">V10</small></h1>
+			<h1>Time Explorer <small class="micro">V11</small></h1>
 			<div id="layouts">
 				<button id="browse9" aria-expanded="false">☰ Library</button><button id="charts10">Charts</button
 				><button id="export9">Export</button>
@@ -2678,6 +2678,8 @@
 					<option>Transits</option>
 					<option>Observatory</option>
 					<option>Research</option>
+					<option>Instruments</option>
+					<option>Cycles</option>
 					<option>Custom</option></select
 				><select id="count7" aria-label="Panel count" hidden>
 					<option value="2">2 panes</option>
@@ -3866,6 +3868,7 @@
 			];
 			try {
 				if (p.person && !people10[p.person]) p.person = 0;
+				if (p.compare10 && !people10[p.compare10]) p.compare10 = 1;
 				p.other9 = p.person ? birth : people10[p.compare10 || 1]?.birth;
 				p.sharedAt = moment;
 				if (p.person && people10[p.person]) {
@@ -3927,10 +3930,10 @@
 			if (p.natalOnly) {
 				p.tech = 'Transits';
 				p.natalOnly = false;
-				p.fixed = t;
+				p.fixed = clamp(t, lo, hi);
 			}
 			if (p.fixed != null) {
-				p.fixed = t;
+				p.fixed = clamp(t, lo, hi);
 				render();
 			} else go(t);
 		}
@@ -3957,6 +3960,18 @@
 			return false;
 		}
 		function scrub8(p, d, e) {
+			if ([21, 23, 25, 26, 28].includes(p.mode) && !e.shiftKey) {
+				const dx = (e.offsetX - d[0]) / p.cv.clientWidth,
+					dy = (e.offsetY - d[1]) / p.cv.clientHeight;
+				const delta =
+					p.mode === 23
+						? -dy * 60 * 365.25
+						: p.mode === 25
+							? -dy * 9 * 365.25
+							: dx * (p.mode === 28 ? 0.18 : p.mode === 26 ? 100 : 365);
+				time8(p, d[5] + delta);
+				return true;
+			}
 			if (p.mode === 6 && (d[4]?.scrub || Math.abs(e.offsetY - d[1]) > Math.abs(e.offsetX - d[0]))) {
 				const t = clamp(
 					clamp(d[5], p.origin, p.origin + 36525) -
@@ -5020,7 +5035,7 @@
 				'Global eclipses over three years, ordered outward by date. Chords show natal contacts within 3°. Local visibility varies.',
 				'Separation runs from 0° to 180°. Use pane settings to compare a pair or find natal returns over ten years.'
 			];
-			reading9(p, sky, target, notes[p.mode]);
+			reading9(p, sky, target, notes[p.mode] ?? guide11[p.mode - 19]);
 		}
 		const { midpoint9, progressed9, arc9, return9 } = (() => {
 			/*techniques.mjs*/
@@ -5063,7 +5078,7 @@
 			for (const other of panes)
 				if (
 					other === p ||
-					(!other.soloPlanet && !p.soloPlanet && other.person === p.person && other.mode === 4)
+					(!other.soloPlanet && !p.soloPlanet && (other.person || 0) === (p.person || 0) && other.mode === 4)
 				)
 					other.house = k;
 			render();
@@ -5406,6 +5421,7 @@
 		function derived9(p, sky, other) {
 			const kind = p.tech;
 			p.report9 = null;
+			p.skyAt11 = moment;
 			if (!compatible10(p.mode, kind) || p.natalOnly || !kind || kind === 'Transits' || kind === 'Natal')
 				return sky;
 			const t = moment;
@@ -5417,6 +5433,7 @@
 					p.tech = 'Transits';
 					return sky;
 				}
+				p.skyAt11 = other;
 				outer = names.map((_, i) => position(other, i));
 				if (kind === 'Composite') {
 					outer = outer.map((v, i) => ({ lon: midpoint9(natal[i], v.lon), speed: 0 }));
@@ -5432,6 +5449,7 @@
 				info = degrees(a) + ' directed · ' + iso(t);
 			} else {
 				const when = kind === 'Progressions' ? progressed9(birth, t) : return9(birth, t, position);
+				p.skyAt11 = when;
 				outer = names.map((_, i) => position(when, i));
 				info = (kind === 'Progressions' ? 'Progressed to ' : 'Sun returned ') + stamp(when);
 				if (kind === 'Solar return') {
@@ -5541,7 +5559,7 @@
 			ctx.font = '18px Plex';
 			ctx.fillText(p?.caption.textContent || stamp(moment), 18, out.height - 19, out.width - 36);
 			const image = out.toDataURL();
-			const vector = !p || p.mode < 4 || p.mode === 8 || [15, 16, 17, 18].includes(p.mode);
+			const vector = !p || p.mode < 4 || p.mode === 8 || p.mode >= 15;
 			panel5(
 				'Export · ' + (p?.kind ?? 'Explorer'),
 				'<img id="proof9" alt="Export preview"><div class="row"><button id="png9">PNG</button><button id="svg9">SVG</button><button id="pdf9">Print / PDF</button></div><p>' +
@@ -5553,7 +5571,7 @@
 			$('proof9').src = image;
 			function download(url, ext) {
 				const a = document.createElement('a');
-				a.download = 'NatalView-V10.' + ext;
+				a.download = 'NatalView-V11.' + ext;
 				a.href = url;
 				a.click();
 			}
@@ -5854,7 +5872,7 @@
 				on(e.text + ' · ' + stamp(e.t), () => time8(p, e.t));
 			}
 			target.replaceChildren();
-			if (p.mode !== 4) story10(p, sky, tag, para, on, jump9);
+			if (p.mode !== 4 && ![27, 28].includes(p.mode)) story10(p, sky, tag, para, on, jump9);
 			if (p.report9) {
 				const { info, links, paired } = p.report9;
 				tag(p.tech);
@@ -6043,8 +6061,33 @@
 						para(
 							'The curve covers ten years. Its peaks near 180° mark opposition and its valleys near 0° mark conjunction.'
 						);
+					if (p.mode === 23 && !p.other9) on('Add a second chart', charts10);
+					if (p.mode === 28) {
+						const next = p.list.find((e) => e.text.startsWith('Greatest'));
+						if (next) jump9(next);
+					}
+					if ([21, 23, 26].includes(p.mode)) {
+						tag('Change planet');
+						const row = document.createElement('div');
+						row.className = 'inline9';
+						target.append(row);
+						for (let i = p.mode === 23 ? 5 : p.mode === 26 ? 2 : 0; i < 10; i++)
+							on(
+								glyph[i] + ' ' + names[i],
+								() => {
+									if (!activate8(p, { i })) select7(i);
+								},
+								row
+							);
+					}
 					const list = p.list.filter((h) => h.t == null || h.t >= moment - 0.0001);
-					tag(p.mode === 15 ? 'Select a connection' : 'Upcoming');
+					tag(
+						p.mode === 15
+							? 'Select a connection'
+							: list.some((item) => item.i != null)
+								? 'Positions'
+								: 'Upcoming'
+					);
 					for (const h of list.slice(0, 18))
 						on(h.text, () => {
 							if (!activate8(p, h)) select7(h.i);
@@ -6154,7 +6197,12 @@
 			panes = [],
 			frame7 = 0,
 			hover7 = -1;
+		const land11 = JSON.parse('/*LAND*/');
+		/*instruments.mjs*/
+		/*scenes.mjs*/
 		const layouts7 = {
+			Instruments: ['3D Chart', 'Retrograde Loop', 'Year Ring', 'Solar System'],
+			Cycles: ['Life Tunnel', 'Birthday Stairs', 'Aspect Loom', 'Eclipse Path'],
 			Analyst: ['Wheel', 'Positions', 'Matrix'],
 			Transits: ['Orbit', 'Side', 'Transits'],
 			Observatory: ['Sky', 'Moon', 'Hours', 'Declination'],
@@ -6174,7 +6222,8 @@
 			'Moon',
 			'Hours',
 			'Analysis',
-			...layouts7.Research
+			...layouts7.Research,
+			...instruments11
 		];
 		let saved7 = {},
 			cardPrefs = {},
@@ -6426,7 +6475,15 @@
 						p.detail = '';
 						p.anchor = null;
 						p.cache = null;
+						p.instrument11 = null;
 						p.yaw = presets[p.mode]?.[1] ?? (p.mode === 5 ? 76 : 32);
+						p.cv.setAttribute(
+							'aria-label',
+							p.kind +
+								([21, 23, 25, 26, 28].includes(p.mode)
+									? ' · drag or use arrow keys to change time'
+									: ' · drag or use arrow keys to rotate')
+						);
 						p.cv.hidden = p.mode > 8 && p.mode < 15;
 						data.hidden = !cv.hidden;
 						for (let b of buttons) b.hidden = cv.hidden;
@@ -6483,15 +6540,18 @@
 								v = p.sky10?.[h?.i];
 							peek.hidden = !h;
 							if (h) {
-								peek.textContent = v
-									? names[h.i] +
-										' · ' +
-										degrees(v.lon % 30) +
-										' ' +
-										zodiac(v.lon) +
-										(v.speed < 0 ? ' ℞' : '') +
-										(p.cusps10 ? ' · H' + p.cusps10[h.i] : '')
-									: h.text || (h.e ? describe(h.e) + ' · ' + stamp(h.e.jd) : 'Drag to scrub');
+								peek.textContent =
+									p.mode === 27
+										? h.text
+										: v
+											? names[h.i] +
+												' · ' +
+												degrees(v.lon % 30) +
+												' ' +
+												zodiac(v.lon) +
+												(v.speed < 0 ? ' ℞' : '') +
+												(p.cusps10 ? ' · H' + p.cusps10[h.i] : '')
+											: h.text || (h.e ? describe(h.e) + ' · ' + stamp(h.e.jd) : 'Drag to scrub');
 								peek.style.left =
 									Math.max(3, Math.min(innerWidth - peek.offsetWidth - 5, e.clientX + 16)) + 'px';
 								peek.style.top = Math.max(4, e.clientY - peek.offsetHeight - 14) + 'px';
@@ -6543,6 +6603,15 @@
 					cv.onkeydown = (e) => {
 						if (e.key.startsWith('Arrow')) {
 							e.preventDefault();
+							if ([21, 23, 25, 26, 28].includes(p.mode)) {
+								time8(
+									p,
+									p.at +
+										(['ArrowDown', 'ArrowLeft'].includes(e.key) ? -1 : 1) *
+											(p.mode === 28 ? 1 / 1440 : [23, 25].includes(p.mode) ? 365.2422 : 1)
+								);
+								return;
+							}
 							if (p.mode === 6 && ['ArrowUp', 'ArrowDown'].includes(e.key)) {
 								time8(p, p.at + (e.key === 'ArrowUp' ? 365.25 : -365.25));
 								return;
@@ -6650,7 +6719,7 @@
 						p.cusps10 = houses ? computed.map((v) => houseAt(v.lon)) : null;
 						p.palette10 = colors;
 						paint8(p, computed, colors);
-						if (p.report9 && p.mode === 6) p.detail = p.tech + ' · ' + p.report9.info;
+						if (p.report9) p.detail = p.tech + ' · ' + p.report9.info;
 						if (p.report9) p.caption.textContent = p.tech + ' · ' + p.report9.info;
 						explain8(p, computed);
 					});
@@ -6673,7 +6742,48 @@
 			if (!vector) ctx.setTransform(d, 0, 0, d, 0, 0);
 			ctx.save();
 			ctx.clearRect(0, 0, W, H);
-			if (mode >= 15) analysis8(p, ctx, W, H, sky, colors);
+			if (mode >= 19)
+				scene11(p, ctx, W, H, sky, colors, {
+					aspectNames,
+					birth,
+					clamp,
+					dark,
+					date,
+					dayMs,
+					degrees,
+					describe,
+					difference,
+					epoch,
+					findEvents,
+					fmt,
+					foldDial,
+					glyph,
+					hitAngle,
+					iso,
+					land11,
+					letter10,
+					lunarNames,
+					md,
+					methodVersion,
+					moment,
+					names,
+					natal,
+					phases,
+					position,
+					projected11,
+					rad,
+					retroCycles,
+					return9,
+					selected,
+					sign,
+					solarTrack,
+					stamp,
+					sw,
+					unwrapTrack,
+					yearReturns,
+					zodiac
+				});
+			else if (mode >= 15) analysis8(p, ctx, W, H, sky, colors);
 			else if (mode < 4) {
 				if (mode === 3 && !vector) glass8(p, ctx, W, H, sky, colors);
 				const result = drawScene(sky, colors, {

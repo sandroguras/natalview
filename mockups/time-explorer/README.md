@@ -1,4 +1,4 @@
-# NatalView Time Explorer V10
+# NatalView Time Explorer V11
 
 Standalone English prototype. It is outside the SvelteKit application and its deployment routes. From the repository root with the locked npm dependencies installed, run
 
@@ -22,6 +22,25 @@ Open `.cache/Time-Explorer.html` locally. An optional first argument to the buil
 - **Charts** creates up to 26 lettered charts in this tab. In the gear menu for A, select the other chart to compare. For B onward the other chart is A. Saved layouts retain letter assignments where available. Reloading clears chart details.
 - Right-click a scene for point actions. Use the Wheel gear for a minimal display or toggle individual rings. Threads offers 10, 30 and 100 years. The transport includes UTC time, hour and day windows and minute and hour playback speeds.
 - Readings combine conventional astrological themes with measured angles and calculated events. The sign-change scan samples every day (six hours for the Moon) and may miss a very brief reversal near a boundary.
+
+## V11 instruments
+
+**Instruments** and **Cycles** are four-pane presets. Use the view selector for all 29 views, including Double Helix and 90° Dial. Hover over a marker for its value. Click dated markers to move the clock, or open the caption to navigate by keyboard.
+
+| View | What it shows |
+| --- | --- |
+| 3D Chart | A tilted projection of zodiac longitude with magnified ecliptic latitude. Composite and solar arc use a common plane. |
+| Life Tunnel | A century of sampled outer-planet longitudes, with decade markers. |
+| Aspect Loom | Exact major contacts of moving Jupiter through Pluto with natal Sun through Saturn. Choose a single natal planet to filter. Thread widths are decorative. |
+| 90° Dial | Fourth harmonic with a 2° highlight threshold in the original longitude. |
+| Double Helix | A shared outer planet at equal ages in two charts. Add the second chart via Charts. |
+| Year Ring | Lunar quarters and major outer-planet contacts in the selected UTC year. |
+| Birthday Stairs | Nine consecutive solar returns with Moon signs. Returns can fall in the same calendar year. |
+| Retrograde Loop | Apparent longitude and latitude through an upcoming or current reversal. Select Mercury through Pluto. |
+| Solar System | Heliocentric longitudes with compressed distances. Each guide represents the current radius. |
+| Eclipse Path | Sampled central line of a solar eclipse, including the point of greatest eclipse. This is a global overview. |
+
+The ten instruments use Canvas projections with SVG export. Eclipse Path uses Swiss Ephemeris and a simplified equirectangular background. The local land.json contains exterior rings from the zoom-zero land layer of the project's Natural Earth basemap (public domain), thinned to roughly 0.66° point spacing. Small islands and polar regions can be missing.
 
 ## Chart techniques
 

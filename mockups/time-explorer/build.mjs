@@ -40,6 +40,7 @@ const three = buildSync({
 	minify: true
 }).outputFiles[0].text;
 const html = src('explorer.html').replace(/\/\*([\w.-]+)\*\//g, (tag, key) => {
+	if (key === 'LAND') return src('land.json').trim();
 	if (key === 'TOKENS') return tokens;
 	if (key === 'ENGINE') return engine;
 	if (key === 'THREE') return three;
