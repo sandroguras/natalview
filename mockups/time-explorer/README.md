@@ -1,4 +1,4 @@
-# NatalView Time Explorer V38
+# NatalView Time Explorer V39
 
 Standalone English prototype. It is outside the SvelteKit application and its deployment routes. From the repository root with the locked npm dependencies installed, run
 
@@ -8,6 +8,12 @@ node --test mockups/time-explorer/*.test.mjs
 ```
 
 Open `.cache/Time-Explorer.html` locally. An optional first argument to the build script changes the output path. Edit `explorer.html` and the calculation modules here. The builder substitutes the marked comments with the modules, NatalView tokens, fonts, Three.js and the bundled Swiss Ephemeris engine and data. The generated file works offline.
+
+## V39 Planet meetings
+
+Choose **Planet meetings** to compare Jupiter–Saturn conjunctions as seen from Earth with the seven-planet alignment around the Sun. Both panes follow the clock. **Birth** returns to the chart instant. Rotate either diagram by dragging or using the arrow keys. Select a date, a path or an individual planet for details. CSV exports conjunctions in the displayed group or current heliocentric coordinates.
+
+**Conjunction** plots the year around the nearest group of apparent tropical longitude crossings. Previous and Next visit individual passes, including repeated crossings within a year. **Alignment** excludes Earth and Pluto. The highlighted arc contains Mercury through Neptune around the Sun. The optional search estimates the narrowest arc in the first century after birth, limited by the supported date range. It uses the slower planets to prune intervals, samples promising intervals every six hours, then refines the best sample. It can miss a narrower minimum between samples.
 
 ## V38 Planet motion
 
