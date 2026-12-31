@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" data-theme="dark">
 	<meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>
-		Time Explorer V13 · NatalView
+		Time Explorer V14 · NatalView
 	</title>
 	<style>
 		/*TOKENS*/
@@ -3001,6 +3001,255 @@
 				height: 54px;
 			}
 		}
+		@media (min-width: 701px) {
+			@container (min-width:462px) and (max-width:650px) {
+				.bar7 {
+					flex-wrap: nowrap;
+				}
+				.bar7 > select:first-of-type {
+					flex: 1 1 120px;
+					font-size: clamp(14px, 3cqw, 18px);
+					padding-inline: 2px;
+					min-width: 95px;
+				}
+				.bar7 .selector9 {
+					flex: 0 0 98px;
+				}
+				.bar7 .who9 {
+					flex: 0 0 48px;
+				}
+				.bar7 button {
+					flex: 0 0 27px;
+					min-width: 27px;
+					padding-inline: 2px;
+				}
+			}
+		}
+		#palette14 {
+			box-sizing: border-box;
+			position: fixed;
+			inset: 0;
+			width: min(600px, calc(100vw - 24px));
+			max-width: none;
+			height: min(640px, calc(100vh - 24px));
+			height: min(640px, calc(100dvh - 24px));
+			max-height: none;
+			margin: auto;
+			padding: 0;
+			overflow: hidden;
+			border: 1px solid var(--line);
+			border-radius: var(--menu-radius);
+			background: var(--panel);
+			color: var(--ink);
+			font: 15px/1.35 var(--sans);
+		}
+		#palette14::backdrop {
+			background: rgb(0 0 0 / 55%);
+		}
+		#palette14 *,
+		#quick14 * {
+			box-sizing: border-box;
+		}
+		#palette14 .panel14 {
+			display: flex;
+			flex-direction: column;
+			height: 100%;
+			padding: 12px;
+		}
+		#palette14 .head14 {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+		}
+		#palette14 h2 {
+			margin: 0;
+			color: var(--ink);
+			font: 600 18px/1.3 var(--sans);
+		}
+		#palette14 button {
+			min-width: 44px;
+			min-height: 44px;
+			margin: 0;
+			border: 1px solid transparent;
+			border-radius: var(--control-radius, 9px);
+			background: transparent;
+			color: var(--ink);
+			font: inherit;
+			cursor: pointer;
+		}
+		#palette14 .shut14 {
+			padding: 0;
+			font-size: 24px;
+		}
+		#palette14 input {
+			flex: none;
+			width: 100%;
+			height: 46px;
+			margin: 6px 0 0;
+			padding: 0 12px;
+			border: 1px solid var(--line);
+			border-radius: var(--control-radius, 9px);
+			background: var(--bg);
+			color: var(--ink);
+			font: 16px var(--sans);
+		}
+		#palette14 .status14 {
+			margin: 8px 4px;
+			color: var(--ink);
+			font-size: 12px;
+			opacity: 0.75;
+		}
+		#palette14 .list14 {
+			flex: 1;
+			min-height: 0;
+			padding: 3px;
+			overflow-y: auto;
+			overscroll-behavior: contain;
+		}
+		#palette14 h3 {
+			margin: 12px 8px 4px;
+			color: var(--metal);
+			font: 600 12px/1.3 var(--sans);
+		}
+		#palette14 .row14 {
+			display: flex;
+			gap: 4px;
+		}
+		#palette14 .run14 {
+			display: flex;
+			flex: 1;
+			align-items: center;
+			gap: 10px;
+			min-width: 0;
+			padding: 6px 8px;
+			text-align: left;
+		}
+		#palette14 .icon14 {
+			flex: 0 0 22px;
+			color: var(--metal);
+			text-align: center;
+		}
+		#palette14 .label14 {
+			flex: 1;
+			min-width: 0;
+			overflow-wrap: anywhere;
+		}
+		#palette14 small {
+			font-size: 12px;
+			opacity: 0.7;
+		}
+		#palette14 kbd {
+			padding: 2px 7px;
+			border: 1px solid var(--line);
+			border-radius: 5px;
+			font: 12px var(--sans);
+		}
+		#palette14 .star14 {
+			flex: 0 0 44px;
+			padding: 0;
+			color: var(--metal);
+			font-size: 19px;
+		}
+		#palette14 .best14 {
+			border-color: var(--line);
+			background: var(--bg);
+		}
+		#palette14 button:hover {
+			background: var(--bg);
+		}
+		#palette14 :is(button, input):focus-visible,
+		#quick14 button:focus-visible {
+			outline: 2px solid var(--metal);
+			outline-offset: -2px;
+		}
+		#quick14 {
+			display: flex;
+			gap: 6px;
+			width: 100%;
+			min-width: 0;
+			padding: 6px 0;
+			overflow-x: auto;
+			overscroll-behavior-x: contain;
+			scrollbar-width: thin;
+		}
+		#quick14[hidden] {
+			display: none;
+		}
+		#quick14 button {
+			display: inline-flex;
+			flex: none;
+			align-items: center;
+			gap: 6px;
+			width: auto;
+			min-width: 44px;
+			min-height: 44px;
+			margin: 0;
+			padding: 0 12px;
+			border: 1px solid var(--line);
+			border-radius: var(--control-radius, 9px);
+			background: var(--bg);
+			color: var(--ink);
+			font: 13px var(--sans);
+			white-space: nowrap;
+			cursor: pointer;
+		}
+		#quick14 button:hover {
+			border-color: var(--metal);
+		}
+		#quick14 span {
+			display: inline;
+			width: auto;
+		}
+		#quick14 span:first-child {
+			color: var(--metal);
+		}
+		@media (max-width: 480px) {
+			#palette14 {
+				width: calc(100vw - 12px);
+				height: calc(100vh - 12px);
+				height: calc(100dvh - 12px);
+			}
+			#palette14 .panel14 {
+				padding: 8px;
+			}
+			#palette14 kbd {
+				display: none;
+			}
+		}
+
+		#clock14 {
+			display: flex;
+			align-items: center;
+			gap: 5px;
+			margin-right: auto;
+		}
+		#clock14 button {
+			min-width: 36px;
+		}
+		@media (max-width: 700px) {
+			#help {
+				display: none;
+			}
+			#clock14 {
+				width: 100%;
+				justify-content: center;
+			}
+			#clock14 button {
+				min-width: 44px;
+			}
+			#clock14 b {
+				width: auto;
+				margin: 0;
+				text-align: center;
+			}
+			#time13 {
+				gap: 3px;
+			}
+			#time13 button {
+				padding-inline: 7px;
+				min-width: 44px;
+			}
+		}
 	</style>
 	<section class="rail13" aria-label="View navigation" id="left13"></section>
 <section class="rail13" aria-label="Chart tools" id="right13"></section>
@@ -3016,13 +3265,14 @@
 			<button id="edit"><span class="wide">Birth chart</span><span class="compact">Chart</span></button
 			><button class="icon" id="theme" aria-label="Switch theme">☼</button
 			><button class="icon" id="help" aria-label="How to explore">?</button>
-		<button id="right13Toggle" aria-controls="right13" aria-label="Toggle chart tools">Tools</button></nav>
+		<button class="icon" id="commands14" aria-label="Search commands" title="Commands · Ctrl or ⌘ Shift P"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></button>
+<button id="right13Toggle" aria-controls="right13" aria-label="Toggle chart tools">Tools</button></nav>
 	</header>
 	<div id="peek10" class="peek10" hidden></div>
 	<div id="quick10" hidden></div>
 	<main>
 		<div class="heading">
-			<h1>Time Explorer <small class="micro">V13</small></h1>
+			<h1>Time Explorer <small class="micro">V14</small></h1>
 			<div id="layouts">
 				<button id="browse9" aria-expanded="false">☰ Library</button><button id="charts10">Charts</button
 				><button id="export9">Export</button>
@@ -3089,7 +3339,16 @@
 					<div id="studio7" hidden></div>
 					<div id="dock9"></div>
 					<div class="rail" id="dock">
-<div id="time13"><b id="now13"></b><button id="local13" title="Show ruler times in the chart time zone" aria-pressed="false">Local</button><button id="less13" aria-label="Zoom timeline out">−</button><button id="hour13" title="View the Ascendant and Midheaven over 30 hours">30 hours</button><button id="more13" aria-label="Zoom timeline in">+</button><button id="fold13">Collapse</button></div>
+						<div id="time13">
+							<div id="clock14">
+								<button id="earlier14" aria-label="One hour earlier">‹</button><b id="now13"></b
+								><button id="later14" aria-label="One hour later">›</button>
+							</div>
+							<button id="local13" title="Show ruler times in the chart time zone" aria-pressed="false">Local</button
+							><button id="less13" aria-label="Zoom timeline out">−</button
+							><button id="hour13" title="View the Ascendant and Midheaven over 30 hours">30 hours</button
+							><button id="more13" aria-label="Zoom timeline in">+</button><button id="fold13">Collapse</button>
+						</div>
 						<div
 							id="seek"
 							role="slider"
@@ -6058,7 +6317,7 @@
 			$('proof9').src = image;
 			function download(url, ext) {
 				const a = document.createElement('a');
-				a.download = 'NatalView-V13.' + ext;
+				a.download = 'NatalView-V14.' + ext;
 				a.href = url;
 				a.click();
 			}
@@ -7109,6 +7368,7 @@
 						p.anchor = null;
 						p.cache = null;
 						p.instrument11 = null;
+						picker.title = p.kind;
 						p.yaw = presets[p.mode]?.[1] ?? (p.mode === 5 ? 76 : 32);
 						p.cv.setAttribute(
 							'aria-label',
@@ -10386,6 +10646,18 @@
 				time: () => (current13() ? clock12(current13()) : $('day').focus())
 			}
 		});
+		/*palette.mjs*/
+		palette14({ left: $('left13'), right: $('right13'), trigger: $('commands14') });
+		for (const [name, step] of [
+			['earlier14', -1],
+			['later14', 1]
+		]) {
+			$(name).onclick = () => {
+				stop();
+				remember8();
+				go(moment + step / 24);
+			};
+		}
 		function range13(n) {
 			const el = $('span');
 			el.selectedIndex = clamp(n, 0, el.options.length - 1);

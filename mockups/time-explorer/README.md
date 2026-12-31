@@ -1,4 +1,4 @@
-# NatalView Time Explorer V13
+# NatalView Time Explorer V14
 
 Standalone English prototype. It is outside the SvelteKit application and its deployment routes. From the repository root with the locked npm dependencies installed, run
 
@@ -23,7 +23,11 @@ Open `.cache/Time-Explorer.html` locally. An optional first argument to the buil
 - Right-click a scene for point actions. Use the Wheel gear for a minimal display or toggle individual rings. Threads offers 10, 30 and 100 years. The transport includes UTC time, hour and day windows and minute and hour playback speeds.
 - Readings combine conventional astrological themes with measured angles and calculated events. The sign-change scan samples every day (six hours for the Moon) and may miss a very brief reversal near a boundary.
 
-## V13 interactions
+## V14 interactions
+
+- The header search button or Ctrl/⌘ Shift P opens Commands. Type to filter by group or action. Use arrows and Enter to run a command or Escape to close. Star commands to add them to Quick access in the right rail. Only command labels are stored for these shortcuts.
+- Step an hour in either direction beside the ruler clock, even when the rest of the timeline is collapsed. The larger controls below still step by day and month.
+
 
 - The left rail opens views, pins favorites, and switches chart techniques with keys 1–7. W opens Wheel, V opens 3D Chart and 0 returns home. The right rail targets the selected pane. On narrow screens the header opens one drawer at a time.
 - Choose **30 hours** for AC and MC sign tracks using the chart location. The bands approximate boundaries with 240 samples. Click or drag to seek. **Local** changes the ruler clock to the chart zone. The date editor and event times remain in UTC.

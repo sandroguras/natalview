@@ -88,7 +88,12 @@ export function scene11(
 		r =
 			(m === 0 || m === 8
 				? Math.min(w * 0.394, (h * 0.39) / Math.max(0.57, Math.sin(p.yaw * rad)))
-				: Math.min(w * 0.415, h * 0.397)) * p.zoom;
+				: m === 5
+					? Math.min(
+							w * 0.394,
+							(Math.max(1, h - 30) * 0.41) / Math.max(0.62, Math.sin(clamp(p.yaw, 25, 85) * rad))
+						)
+					: Math.min(w * 0.415, h * 0.397)) * p.zoom;
 	const ink = dark ? '#f6f0e6' : '#242335',
 		gold = dark ? '#edc487' : '#8a551d',
 		blue = dark ? '#8fd7f1' : '#26638a',
@@ -712,7 +717,7 @@ export function scene11(
 				);
 			}
 
-			const side = x - r * 1.17 > 100,
+			const side = x - r * 1.17 > 97 && h >= 206,
 				gap = Math.min(36, (w - 24) / planets.length);
 			planets.forEach((i, n) => {
 				const lon = position(moment, i).lon,
