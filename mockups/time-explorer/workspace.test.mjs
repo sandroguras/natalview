@@ -32,3 +32,12 @@ test('calendar wheel keeps the selected order without houses or inherited keys',
 	const layers = ['gates', 'numerology', 'chinese', 'hebrew', 'vedic'];
 	assert.deepEqual(rings15([...layers, 'constructor', 'houses', 'vedic'], false), layers);
 });
+test('chart rings keep distinct valid slot letters in order without requiring houses', () => {
+	assert.deepEqual(
+		rings15(
+			['slotA', 'slotC', 'slotC', 'progressed26', 'sky26', 'slotZ', 'slotAA', 'slot1', 'slotz', '__proto__'],
+			false
+		),
+		['slotA', 'slotC', 'progressed26', 'sky26', 'slotZ']
+	);
+});

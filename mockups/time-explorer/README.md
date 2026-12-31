@@ -1,4 +1,4 @@
-# NatalView Time Explorer V25
+# NatalView Time Explorer V26
 
 Standalone English prototype. It is outside the SvelteKit application and its deployment routes. From the repository root with the locked npm dependencies installed, run
 
@@ -8,6 +8,12 @@ node --test mockups/time-explorer/*.test.mjs
 ```
 
 Open `.cache/Time-Explorer.html` locally. An optional first argument to the build script changes the output path. Edit `explorer.html` and the calculation modules here. The builder substitutes the marked comments with the modules, NatalView tokens, fonts, Three.js and the bundled Swiss Ephemeris engine and data. The generated file works offline.
+
+## V26 Planet rings
+
+**Planet rings** opens a natal wheel with a shared timeline for the sky and secondary progressions. A locked pane uses its own reference date. **Rings → Chart rings** adds the natal planets from any chart loaded in the current session. Select **Charts** to load another chart. Order the bands with the arrows or by dragging. Layouts remember chart letters only. On reload, add the matching chart again before interpreting a slot.
+
+Pins indicate exact longitude when symbols move apart. Hover a planet to highlight major contacts with the natal wheel, or select it to inspect its longitude and contacts within 3°. **Layers → Inspect rings** also provides keyboard access. The comparison always uses the pane’s natal positions, including when a derived wheel replaces the center and contact lines are hidden.
 
 ## V25 Tarot wheel
 

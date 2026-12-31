@@ -17,7 +17,16 @@ export function clock15(pane, shared, override = false) {
 	};
 }
 
+export const slotLabels26 = Object.fromEntries(
+	Array.from({ length: 26 }, (_, i) => {
+		const letter = String.fromCharCode(65 + i);
+		return ['slot' + letter, 'Chart ' + letter];
+	})
+);
+export const planetLabels26 = { sky26: 'Sky at clock', progressed26: 'Progressed planets', ...slotLabels26 };
 export const extraLabels24 = {
+	sky26: planetLabels26.sky26,
+	progressed26: planetLabels26.progressed26,
 	gates: 'Human Design gates',
 	numerology: 'Numerology',
 	chinese: 'Chinese solar months',
@@ -36,16 +45,21 @@ const wheelLabels24 = {
 
 export function rings15(keys, hasHouses) {
 	return [...new Set(keys)].filter(
-		(k) => typeof k === 'string' && Object.hasOwn(wheelLabels24, k) && (k !== 'houses' || hasHouses)
+		(k) =>
+			typeof k === 'string' &&
+			(Object.hasOwn(wheelLabels24, k) || Object.hasOwn(slotLabels26, k)) &&
+			(k !== 'houses' || hasHouses)
 	);
 }
 
-export function wheelEditor15(panel, p, remember, render, hasHouses) {
+export function wheelEditor15(panel, p, remember, render, hasHouses, slots = 1, charts) {
 	const labels = {
-		...wheelLabels24
+		...wheelLabels24,
+		...Object.fromEntries(Object.entries(slotLabels26).slice(0, slots))
 	};
 	const presets = {
 		Minimal: [],
+		Comparison: ['houses', 'progressed26', 'sky26'],
 		Tarot: ['decans', 'tarot'],
 		Classical: ['houses', 'rulers'],
 		Elements: ['elements', 'modalities'],
@@ -53,7 +67,7 @@ export function wheelEditor15(panel, p, remember, render, hasHouses) {
 		Detailed: ['houses', 'decans', 'rulers', 'elements']
 	};
 	panel.innerHTML =
-		'<div class="top15"><strong>Wheel layers</strong><button aria-label="Close wheel layers">×</button></div><div class="presets15"></div><h3>Inside to outside</h3><div class="order15"></div><h3>Style</h3><div class="style15"></div><button class="reset15">Reset wheel</button>';
+		'<div class="top15"><strong>Wheel layers</strong><button aria-label="Close wheel layers">×</button></div><div class="presets15"></div><h3>Chart rings</h3><div class="slot26"><select aria-label="Chart to add"></select><button type="button">Add ring</button><button type="button">Charts</button></div><h3>Inside to outside</h3><div class="order15"></div><h3>Style</h3><div class="style15"></div><button class="reset15">Reset wheel</button>';
 	const close = panel.querySelector('button');
 	close.onclick = () => panel.close();
 	panel.onkeydown = (e) => {
@@ -63,6 +77,15 @@ export function wheelEditor15(panel, p, remember, render, hasHouses) {
 		}
 	};
 	const order = panel.querySelector('.order15');
+	const slot = panel.querySelector('.slot26 select');
+	const [add, manage] = panel.querySelectorAll('.slot26 button');
+	manage.onclick = () => {
+		panel.close();
+		charts();
+	};
+	add.onclick = () => {
+		if (slot.value) apply([...chosen(), slot.value]);
+	};
 	let drag;
 	const chosen = () => rings15(p.clean10 ? [] : (p.rings10 ?? ['houses']), hasHouses);
 	function apply(keys) {
@@ -80,10 +103,16 @@ export function wheelEditor15(panel, p, remember, render, hasHouses) {
 	}
 	function refresh() {
 		const keys = chosen();
+		const available = Object.keys(slotLabels26)
+			.slice(0, slots)
+			.filter((k) => !keys.includes(k));
+		slot.replaceChildren(...available.map((k) => new Option(labels[k], k)));
+		slot.disabled = add.disabled = !available.length;
 		order.replaceChildren();
-		for (const k of new Set([...keys, ...Object.keys(labels)])) {
+		for (const k of new Set([...keys, ...Object.keys(wheelLabels24)])) {
 			const row = document.createElement('div'),
 				i = keys.indexOf(k);
+			labels[k] ??= slotLabels26[k] + ' · reload via Charts';
 			row.innerHTML = '<label><input type="checkbox">' + labels[k] + '</label>';
 			const check = row.querySelector('input');
 			check.checked = i >= 0;
@@ -250,7 +279,8 @@ export function layers16(p, number, remember, render, inspect) {
 				String(id === 'natal' ? natal : id === 'points' ? points : keys().includes(id))
 			);
 		}
-		read.hidden = p.mode !== 3 || !keys().some((k) => Object.hasOwn(extraLabels24, k));
+		read.hidden =
+			p.mode !== 3 || !keys().some((k) => Object.hasOwn(extraLabels24, k) || Object.hasOwn(slotLabels26, k));
 		root.hidden = entries.every(({ b }) => b.hidden);
 	};
 }

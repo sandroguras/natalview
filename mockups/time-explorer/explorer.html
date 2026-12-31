@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" data-theme="dark">
 	<meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>
-		Time Explorer V25 · NatalView
+		Time Explorer V26 · NatalView
 	</title>
 	<style>
 		/*TOKENS*/
@@ -3433,7 +3433,7 @@
 			position: fixed;
 			inset: 65px 10px auto auto;
 			z-index: 40;
-			width: min(285px, calc(100vw - 20px));
+			width: min(322px, calc(100vw - 20px));
 			max-height: calc(100dvh - 80px);
 			overflow: auto;
 			margin: 0;
@@ -3476,6 +3476,12 @@
 			min-width: 32px;
 			min-height: 32px;
 		}
+		#wheel15 .slot26 {
+			display: flex;
+			gap: 4px;
+			flex-wrap: wrap;
+		}
+		#wheel15 .slot26 select { flex: 1; min-width: 80px; padding: 4px; }
 		#wheel15 .presets15 {
 			display: grid;
 			grid-template-columns: 1fr 1fr;
@@ -3852,7 +3858,7 @@
 	<div id="quick10" hidden></div>
 	<main>
 		<div class="heading">
-			<h1>Time Explorer <small class="micro">V25</small></h1>
+			<h1>Time Explorer <small class="micro">V26</small></h1>
 			<div id="layouts">
 				<button id="browse9" aria-expanded="false">☰ Library</button><button id="charts10">Charts</button
 				><button id="export9">Export</button>
@@ -3863,7 +3869,7 @@
 					<option>Observatory</option>
 					<option>Research</option>
 					<option>Instruments</option>
-					<option>Cycles</option><option>Zodiac comparison</option><option>Jyotish</option><option>Horizon atlas</option><option>World sky</option><option>Timing</option><option>Birth time study</option><option>Derived charts</option><option>Almanac</option><option>Fixed stars</option><option>Calendar wheel</option><option>Tarot wheel</option>
+					<option>Cycles</option><option>Zodiac comparison</option><option>Jyotish</option><option>Horizon atlas</option><option>World sky</option><option>Timing</option><option>Birth time study</option><option>Derived charts</option><option>Almanac</option><option>Fixed stars</option><option>Calendar wheel</option><option>Tarot wheel</option><option>Planet rings</option>
 					<option>Custom</option></select
 				><select id="count7" aria-label="Panel count" hidden>
 					<option value="2">2 panes</option>
@@ -4334,6 +4340,10 @@
 			/*tarot25.mjs*/
 			return { tarot25, nextDecan25 };
 		})();
+		const { spread26, contacts26 } = (() => {
+			/*compare26.mjs*/
+			return {spread26,contacts26};
+		})();
 		const bands24 = (() => {
 			/*rings24.mjs*/
 			return bands24;
@@ -4354,7 +4364,7 @@
 				}
 			}
 			for (const key of keys) {
-				if (!Object.hasOwn(extraLabels24,key)) continue;
+				if (!Object.hasOwn(extraLabels24,key) || Object.hasOwn(planetLabels26,key)) continue;
 				try {
 					rings.set(key,key === "tarot" ? tarot25() : bands24(key,{ms,birth:+date(birth),zone:chartData.zone || 'UTC',
 						shift,vedic,mansions:mansions16,month22,sun:sun24}));
@@ -4367,7 +4377,10 @@
 		}
 		function inspect24(p, selected) {
 			$('peek10').hidden = true;
-			const notes = ['Gold marks the Sun.'];
+			const notes = [];
+			if ([...p.readings24.keys()].some(k=>Object.hasOwn(planetLabels26,k)))
+				notes.push('Pins mark exact positions. Aspects compare each ring to the natal chart within 3°. Progressions use one day per year.');
+			else notes.push('Gold marks the Sun.');
 			const rings = p.readings24;
 			if (rings?.has('tarot')) notes.push('Book T assigns a card to every 10°. W stands for Wands, P for Pentacles, S for Swords and C for Cups.');
 			if (rings?.has('gates')) notes.push('Blue gates contain natal planets, rose gates contain moving planets and violet gates contain both.');
@@ -4378,12 +4391,21 @@
 			for (const [key,rows] of p.readings24 || []) {
 				const group = document.createElement('details');
 				const heading = document.createElement('summary');
-				heading.textContent = extraLabels24[key] + ' · ' + (rows.find(r=>r.active)?.label ?? 'Unavailable');
+				const first = rows[0];
+				if (Object.hasOwn(planetLabels26,key))
+					heading.textContent = planetLabels26[key] + (first ? ' · '+first.frame+' · '+stamp(first.when)+' · Natal '+letter10(first.person) : ' · Add via Charts');
+				else heading.textContent = extraLabels24[key] + ' · ' + (rows.find(r=>r.active)?.label ?? 'Unavailable');
 				group.open = selected?.key === key;
 				group.append(heading);
 				for (const row of rows) {
 					const line = document.createElement('div');
 					line.textContent = (row.active ? '☉ ' : '') + row.label + ' · ' + row.range;
+					if (row.hits) {
+						const detail = document.createElement('small');
+						detail.style.display='block';
+						detail.textContent = row.hits.join(' / ') || 'No major contacts';
+						line.append(detail);
+					}
 					if (row.active) line.style.color='var(--metal)';
 					if (row === selected) line.id='selected24';
 					group.append(line);
@@ -4408,7 +4430,7 @@
 				marker23 = null,
 				report9 = null,
 				clean10 = false,
-				rings10 = null,glow15=1,size15=1,weight15=1
+				hover26 = null, primary26 = birth, sharedAt = moment, fixed = null, person = 0, rings10 = null,glow15=1,size15=1,weight15=1
 			}
 		) {
 			let spots = [],
@@ -4434,7 +4456,8 @@
 							? $('dock').offsetHeight + 12
 							: 0);
 			const layers=wheel&&!clean10?rings15(pane?rings10??['houses']:[...$('layers').querySelectorAll('input:checked')].map(el=>el.value),!!houses):[];
- const limit = 1.1 + layers.length * 0.122;
+			const thickness26 = key => Object.hasOwn(planetLabels26,key) ? 0.205 : 0.122;
+			const limit = layers.reduce((total,k)=>total+thickness26(k),1.1);
 			const R =
 				Math.max(
 					38,
@@ -4658,10 +4681,63 @@
 				);
 			line([proj(sky[0].lon, 1.074), proj(sky[0].lon, 1.124)], gold, clamp(R * 0.009, 2, 4));
 			const readings24 = wheelBands24(layers);
-			layers.forEach((key, n) => {
+			let edge26 = 1.09;
+			const source26 = layers.some(k=>Object.hasOwn(planetLabels26,k))
+				? names.map((_,i)=>position(birth,i).lon) : [];
+			let focus26;
+			function planetBand26(key,inner) {
+				const clock = fixed ?? sharedAt;
+				const slot = key.charCodeAt(4)-65;
+				const when = key==='sky26' ? clock : key==='progressed26' ? progressed9(birth,clock)
+					: slot===0 ? primary26 : people10[slot]?.birth;
+				const title = planetLabels26[key];
+				const rows = [];
+				readings24.set(key,rows);
+				const center = inner+0.1025;
+				const tint = key==='sky26' ? elements[2] : key==='progressed26' ? elements[0] : elements[3];
+				for (let i=0;i<12;i++) sector(i*30,(i+1)*30,inner,inner+0.205,tint+(i%2?'12':'21'));
+				if (!Number.isFinite(when)) {
+					label(title+' unavailable',x0,y0-R*center,ink,'11px Instrument');
+					return;
+				}
+				const planets = names.map((_,i)=>position(when,i));
+				const lons = planets.map(v=>v.lon);
+				const contacts = contacts26(lons,source26,3);
+				const size = clamp(R*0.068,5,16);
+				const angles = spread26(lons,Math.min(32,(size*2+3)/(R*center*rad)));
+				const tag = key==='sky26'?'Sky':key==='progressed26'?'Prog':key.slice(-1);
+				let gap=0,anchor=0;
+				for(const a of angles) {
+					const next = Math.min(...angles.filter(b=>b!==a).map(b=>(b-a+360)%360));
+					if(next>gap) {gap=next;anchor=a+next/2;}
+				}
+				const at=proj(anchor,center);
+				label(tag,at[0],at[1],tint,'12px Instrument');
+				for(const [i,lon] of lons.entries()) {
+					const [x,y]=proj(angles[i],center);
+					const col=colors[i];
+					const pin=proj(lon,inner+0.012);
+					line([pin,[x,y]],col,1);
+					dot(pin[0],pin[1],1.6,col);
+					dot(x,y,size+1,col);
+					dot(x,y,size,bg);
+					glyphText(glyph[i],[x,y],size*1.27,col);
+					const range=degrees(lon%30)+' '+zodiac(lon)+(planets[i].speed<0?' ℞':'');
+					const aspects = contacts.filter(h=>h.i===i);
+					const token = key+'-'+i;
+					if (hover26===token) focus26={x,y,size,aspects};
+					const hits=aspects.map(h=>h.angle+'° to '+names[h.j]+' · '+h.orb.toFixed(2)+'° orb');
+					const row={key,label:names[i],range,hits,frame:frame16,when,person,token};
+					rows.push(row);
+					marks.push({ring24:row,text:title+' · '+names[i]+' · '+range,x,y,r:size+3});
+				}
+			}
+			layers.forEach((key) => {
+				const inner = edge26;
+				edge26 += thickness26(key);
+				if (Object.hasOwn(planetLabels26,key)) return planetBand26(key,inner);
 				const rows = readings24.get(key);
-				let inner = 1.09 + n * 0.122,
-					count = rows ? rows.length : key === 'decans' ? 36 : 12;
+				const count = rows ? rows.length : key === 'decans' ? 36 : 12;
 				for (let i = 0; i < count; i++) {
 					let a = rows ? rows[i].a : key === 'houses' ? houses.cusps[i + 1] : (i * 360) / count;
 					let b = rows ? rows[i].b : key === 'houses' ? houses.cusps[((i + 1) % 12) + 1] : ((i + 1) * 360) / count;
@@ -5055,6 +5131,22 @@
 					}
 				}
 			}
+			if (wheel && focus26) {
+				const {x,y,size,aspects} = focus26;
+				c.beginPath();
+				c.arc(x,y,size+3,0,Math.PI*2);
+				c.strokeStyle=gold;
+				c.lineWidth=1.6;
+				c.stroke();
+				if ((showNatal || single9) && report9?.paired!==false) {
+					for (const contact of aspects) {
+						const target=face(source26[contact.j],0.65);
+						const col=accent(contact.angle);
+						line([[x,y],target],col+'b0',1.4);
+						dot(target[0],target[1],3,col);
+					}
+				}
+			}
 			if (wheel && marker23) {
 				spots.unshift(mark23(marker23,{proj,line,label,dot,ink,gold,bg,W,H,radius:limit-0.025}));
 			}
@@ -5182,6 +5274,7 @@
 				if (p.compare10 && !people10[p.compare10]) p.compare10 = 1;
 				p.other9 = p.person ? birth : people10[p.compare10 || 1]?.birth;
 				p.sharedAt = moment;
+				p.primary26 = birth;
 				if (p.person && people10[p.person]) {
 					const second8 = people10[p.person];
 					birth = second8.birth;
@@ -7327,7 +7420,7 @@
 			}
 			function download(url, ext) {
 				const a = document.createElement('a');
-				a.download = 'NatalView-V25.' + ext;
+				a.download = 'NatalView-V26.' + ext;
 				a.href = url;
 				a.click();
 			}
@@ -8158,6 +8251,7 @@
 			'Fixed stars': ['Wheel', 'Stars'],
 			'Calendar wheel': ['Wheel', 'Calendars'],
 			'Tarot wheel': ['Wheel', 'Tarot decans'],
+			'Planet rings': ['Wheel','Positions'],
 			Almanac: ['Calendars', 'Wheel', 'Moon'],
 			'Derived charts': ['Wheel', 'Connections', 'Positions'],
 			'Birth time study': ['Wheel', 'Wheel', 'Rectification'],
@@ -8400,7 +8494,7 @@
 			if (!restoring8) remember8();
 			board7.classList.remove('solo8');
 			closeFloat8();
-			active8 = 0;shared15=false;
+			active8 = 0;shared15=name==='Planet rings';
 			stop();
 			hover7 = -1;
 			if (splitOn) split(false);
@@ -8495,6 +8589,10 @@
 						p.zodiac16 = i % 2 ? 'Lahiri' : 'Tropical';
 						p.natalOnly = true;
 					}
+					if (!kinds && name === 'Planet rings' && i === 0) {
+						p.natalOnly = true;
+						p.rings10 = ['progressed26','sky26'];
+					}
 					if (!kinds && name === 'Tarot wheel' && i === 0) p.rings10 = ['decans','tarot'];
 					if (!kinds && name === 'Calendar wheel') {
 						if (i === 0) p.rings10 = ['gates','numerology','chinese','hebrew'];
@@ -8563,6 +8661,10 @@
 					cv.onpointermove = (e) => {
 						if (!drag) {
 							const h = hit(e);
+							if (p.mode===3 && p.hover26!==h?.ring24?.token) {
+								p.hover26=h?.ring24?.token;
+								render();
+							}
 							if (p.mode === 4 && p.hoverHouse !== h?.house) {
 								p.hoverHouse = h?.house;
 								render();
@@ -8616,7 +8718,8 @@
 					};
 					cv.onpointerleave = () => {
 						$('peek10').hidden = true;
-						if (p.hoverHouse) {
+						if (p.hoverHouse || p.hover26) {
+							p.hover26 = undefined;
 							p.hoverHouse = null;
 							render();
 						}
@@ -8923,10 +9026,11 @@
 					marker23: mode === 3 && p.star23 ? markerFor23(p) : null,
 					single9: p.natalOnly || p.report9?.paired === false
 				});
-				p.hits = result.spots.concat(result.marks);
+				p.hits = result.marks.filter(h=>h.ring24?.hits).concat(result.spots,result.marks.filter(h=>!h.ring24?.hits));
 				p.readings24 = result.readings24;
-				p.caption.textContent =
-					stamp(moment) +
+				p.caption.textContent = result.readings24.has('sky26') || result.readings24.has('progressed26')
+					? 'Outer clock · '+stamp(p.fixed ?? p.sharedAt)
+					: stamp(moment) +
 					' · ' +
 					(pinned ? relation(pinned) : selected >= 0 ? names[selected] : 'Drag to rotate');
 			} else if (!glass8(p, ctx, W, H, sky, colors)) scene7(p, ctx, W, H, sky, colors);
@@ -12287,7 +12391,7 @@
 					if (current13()?.mode !== 3) chooseView9('Wheel');
 					const p = current13();
 					$('wheel15').dataset.index = panes.indexOf(p);
-					wheelEditor15($('wheel15'), p, remember8, render, !!p.cusps10);
+					wheelEditor15($('wheel15'), p, remember8, render, !!p.cusps10, people10.length, charts10);
 				},
 				options: () => (current13() ? config8(current13()) : settings()),
 				read: () => {
