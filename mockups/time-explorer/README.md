@@ -1,4 +1,4 @@
-# NatalView Time Explorer V43
+# NatalView Time Explorer V44
 
 Standalone English prototype. It is outside the SvelteKit application and its deployment routes. From the repository root with the locked npm dependencies installed, run
 
@@ -8,6 +8,12 @@ node --test mockups/time-explorer/*.test.mjs
 ```
 
 Open `.cache/Time-Explorer.html` locally. An optional first argument to the build script changes the output path. Edit `explorer.html` and the calculation modules here. The builder substitutes the marked comments with the modules, NatalView tokens, fonts, Three.js and the bundled Swiss Ephemeris engine and data. The generated file works offline.
+
+## V44 Solar light
+
+**The Sun’s dance** traces the geometric J2000 ecliptic position of the Sun around the solar system barycentre. The cross marks the origin. The distance readout is three-dimensional. Crossings use a nominal radius of 695,700 km. A 7-day or 14-day scan checks radial velocity reversals for grazing passages, then bisection refines each crossing. Select a sampled point to move the clock, or choose a refined crossing directly. The trace recentres near its ends. CSV lists the crossings in view.
+
+**The planets’ light** shows apparent magnitude, illuminated fraction and angular diameter computed using [Swiss Ephemeris](https://www.astro.com/swisseph/swephprg.htm). Select a body and open the prism for a schematic of shared [solar Fraunhofer lines](https://www.eureca.de/index.php?article_id=4914&clang=1+). The illustration omits object-specific absorption and does not represent a measured spectrum. CSV includes all ten bodies.
 
 ## V43 Chart clocks
 
