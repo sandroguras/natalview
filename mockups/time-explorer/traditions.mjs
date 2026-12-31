@@ -29,7 +29,23 @@ export function rise16(sw, t, geo) {
 }
 export function traditionPanel16(
 	p,
-	{ core, points, asc, stamp, colors, glyph, names, signNames, mansions, birth, moment, selected, degrees }
+	{
+		core,
+		points,
+		asc,
+		stamp,
+		colors,
+		glyph,
+		names,
+		signNames,
+		mansions,
+		birth,
+		moment,
+		selected,
+		degrees,
+		square,
+		theme
+	}
 ) {
 	const { signOf, navamsaSign, nakshatraOf, nakshatraLord, findDrishti, dignityOf, currentPeriod, buildDasha } = core;
 	const cap = (s) => s[0].toUpperCase() + s.slice(1);
@@ -140,48 +156,44 @@ export function traditionPanel16(
 	const nav = p.kind === 'Navamsa',
 		index = nav ? navamsaSign : signOf;
 	const lagna = asc == null ? null : index(asc);
-	const grid = [11, 0, 1, 2, 10, 3, 9, 4, 8, 7, 6, 5]
-		.map((j) => {
-			const planets = table.filter((q) => index(q.lon) === j);
-			return (
-				'<div class="cell16"><small>' +
-				signNames[j] +
-				(lagna === j ? ' · AC' : '') +
-				'</small>' +
-				planets
-					.map(
-						(q) =>
-							'<button data-index="' +
-							q.i +
-							'" title="' +
-							label(q.i) +
-							'" aria-label="' +
-							label(q.i) +
-							' in ' +
-							signNames[j] +
-							'" aria-pressed="' +
-							(selected === q.i) +
-							'" style="color:' +
-							(colors[q.i] || 'var(--metal)') +
-							'">' +
-							(glyph[q.i] || (q.i === 11 ? '☊' : '☋')) +
-							'</button>'
-					)
-					.join('') +
-				'</div>'
-			);
-		})
-		.join('');
+	const north = !!p.north27 && lagna != null;
+	const activeSign = Number.isInteger(p.sign27) && p.sign27 >= 0 && p.sign27 < 12 ? p.sign27 : -1;
+	const division = nav ? 'D9' : 'D1';
+	const planets = table.map(({ i, lon }) => ({
+		i,
+		sign: index(lon),
+		name: label(i),
+		glyph: glyph[i],
+		color: colors[i] || theme.metal,
+		retro: points[i].speed < 0
+	}));
+	const svg = square({ north, lagna, division, signs: signNames, planets, selected, activeSign, theme, core });
+	const focus = activeSign < 0 ? lagna : activeSign;
+	const members = planets.filter((q) => q.sign === focus).map((q) => q.name);
+	const house = lagna == null || focus == null ? '' : ' · House ' + (((focus - lagna + 12) % 12) + 1);
+	const detail =
+		focus == null
+			? 'Select a sign to inspect its planets'
+			: signNames[focus] + house + ' · ' + (members.join(', ') || 'No planets');
 	return (
-		'<div class="square16"><div class="hub16"><strong>' +
-		(nav ? 'D9' : 'D1') +
-		'</strong>' +
-		p.kind +
-		'<small>' +
-		(lagna == null ? 'No ascendant' : signNames[lagna] + ' rising') +
-		'</small></div>' +
-		grid +
-		'</div>' +
+		'<div class="square16"><div class="switch27">' +
+		'<button data-style27="north" aria-pressed="' +
+		north +
+		'" ' +
+		(lagna == null ? 'disabled' : '') +
+		'>North Indian</button>' +
+		'<button data-style27="south" aria-pressed="' +
+		!north +
+		'">South Indian</button>' +
+		'<button data-save27 aria-label="Download ' +
+		division +
+		' SVG">SVG ↓</button></div>' +
+		(lagna == null ? '<small>Add a location in Birth data for North Indian houses.</small>' : '') +
+		'<div class="chart27">' +
+		svg +
+		'</div><p role="status">' +
+		detail +
+		'</p></div>' +
 		table.map((q) => row(q.i, signNames[index(q.lon)] + ' · ' + degrees((q.lon * (nav ? 9 : 1)) % 30))).join('')
 	);
 }

@@ -46,6 +46,7 @@ const three = buildSync({
 const core16 = buildSync({
 	stdin: {
 		contents: `
+ export {NORTH_HOUSES,SOUTH_CELLS,labelRows} from './src/lib/vedic/squareLayout';
  export {buildDasha,currentPeriod} from './src/lib/vedic/dasha';
  export {nakshatraOf,nakshatraLord,navamsaSign,signOf} from './src/lib/vedic/nakshatra';
  export {findDrishti} from './src/lib/vedic/drishti';

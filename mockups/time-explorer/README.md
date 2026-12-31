@@ -1,4 +1,4 @@
-# NatalView Time Explorer V26
+# NatalView Time Explorer V27
 
 Standalone English prototype. It is outside the SvelteKit application and its deployment routes. From the repository root with the locked npm dependencies installed, run
 
@@ -8,6 +8,12 @@ node --test mockups/time-explorer/*.test.mjs
 ```
 
 Open `.cache/Time-Explorer.html` locally. An optional first argument to the build script changes the output path. Edit `explorer.html` and the calculation modules here. The builder substitutes the marked comments with the modules, NatalView tokens, fonts, Three.js and the bundled Swiss Ephemeris engine and data. The generated file works offline.
+
+## V27 Indian charts
+
+**Indian charts** pairs the Rashi (D1) and Navamsa (D9) charts. Each pane can switch between North Indian fixed houses and South Indian fixed signs. North Indian houses require an ascendant. When no location is available, the fixed sign grid remains usable. Choose a sign to read its occupants or use arrow keys and Enter. Select a planetary abbreviation or table row to highlight that planet across panes. A raised R indicates retrograde motion.
+
+Use **SVG ↓** or **Export → Chart SVG** to download a standalone diagram. The diagram includes the current selections. Workspace reports still use the position tables. Each pane remembers its layout and selected sign when saved.
 
 ## V26 Planet rings
 

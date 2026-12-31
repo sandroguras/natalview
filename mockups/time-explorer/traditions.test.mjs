@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import SwissEph from 'swisseph-wasm';
-import { horizontal16, rise16, zodiac16, zodiacModes16, traditions16 } from './traditions.mjs';
+import { traditionPanel16, horizontal16, rise16, zodiac16, zodiacModes16, traditions16 } from './traditions.mjs';
 const sw = new SwissEph();
 await sw.initSwissEph();
 test('sidereal views require a valid ayanamsa and physical projections stay independent', () => {
@@ -36,5 +36,42 @@ test('horizon events are chronological and omit circumpolar crossings', () => {
 			events.filter((e) => !e.i).map((e) => e.action),
 			lat ? ['culminates'] : ['rises', 'culminates', 'sets']
 		);
+	}
+});
+
+test('Indian chart layouts retain the division and use a fixed sign grid without a location', () => {
+	const index = (x) => Math.floor((x % 360) / 30);
+	const env = {
+		core: { signOf: index, navamsaSign: (x) => index(9 * x) },
+		points: Array.from({ length: 13 }, (_, i) => ({ lon: 40 + i, speed: -1 })),
+		names: ['Sun', 'Moon', 'Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn'],
+		colors: [],
+		glyph: [],
+		theme: { metal: '#123456' },
+		degrees: String,
+		signNames: Array.from({ length: 12 }, (_, i) => 'Sign ' + i)
+	};
+	for (const kind of ['Rashi', 'Navamsa']) {
+		for (const asc of [null, 0, 40]) {
+			let input;
+			const html = traditionPanel16(
+				{ kind, north27: true },
+				{
+					...env,
+					asc,
+					square: (args) => {
+						input = args;
+						return '';
+					}
+				}
+			);
+			assert.equal(input.north, asc !== null);
+			assert.equal(input.division, kind === 'Rashi' ? 'D1' : 'D9');
+			assert.equal(input.lagna, asc === null ? null : index(asc * (kind === 'Rashi' ? 1 : 9)));
+			assert.equal(input.planets.length, 9);
+			assert.equal(input.planets[0].sign, kind === 'Rashi' ? 1 : 0);
+			assert.equal(input.planets[0].retro, true);
+			assert.equal(html.includes('Add a location'), asc === null);
+		}
 	}
 });

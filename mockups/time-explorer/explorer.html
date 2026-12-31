@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" data-theme="dark">
 	<meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>
-		Time Explorer V26 · NatalView
+		Time Explorer V27 · NatalView
 	</title>
 	<style>
 		/*TOKENS*/
@@ -3557,42 +3557,33 @@
 		.pane7.active15 {
 			border-color: var(--metal);
 		}
-		.square16 {
-			display: grid;
-			grid-template-columns: repeat(4, minmax(0, 1fr));
-			grid-template-rows: repeat(4, minmax(52px, auto));
-			gap: 1px;
-			margin-bottom: 12px;
+		.switch27 {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 5px;
+			margin: 4px auto 10px;
 		}
-		.hub16 {
-			grid-column: 2/4;
-			grid-row: 2/4;
-			display: grid;
-			place-content: center;
-			text-align: center;
-			color: var(--metal);
-			gap: 4px;
+		.switch27 button {
+			flex: 1 0 auto;
+			font-size: 13px;
+			min-height: 38px;
+			padding: 4px 8px;
 		}
-		.hub16 strong {
-			font:
-				36px Cormorant,
-				serif;
+		.square16 .chart27 {
+			max-width: 590px;
+			margin: auto;
 		}
-		.cell16 {
-			border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
-			padding: 4px;
+		.chart27 svg { display:block; width:100%; height:auto; aspect-ratio:1; }
+		.chart27 [data-sign27] {cursor:pointer}
+		.chart27 [data-sign27]:is(:focus-visible,:hover) polygon {
+			stroke: var(--metal);
+			stroke-width: 1.75px;
 		}
-		.cell16 small {
-			display: block;
-			font-size: clamp(10px, 1vw, 13px);
-			overflow-wrap: anywhere;
-		}
-		.cell16 button {
-			min-height: 26px;
-			height: auto;
-			padding: 2px;
-			min-width: 28px;
-			font-size: 17px;
+		.square16 p {
+			border-left: 2px solid var(--metal);
+			margin: 12px 0;
+			padding: 6px 10px;
+			line-height: 1.45;
 		}
 		.antar16 {
 			margin-left: 12px;
@@ -3606,7 +3597,7 @@
 			flex-wrap: wrap;
 		}
 		@media (max-width: 640px) {
-			.cell16 button,
+			.switch27 button,
 			.antar16 button,
 			.footer12 button {
 				min-height: 44px;
@@ -3858,7 +3849,7 @@
 	<div id="quick10" hidden></div>
 	<main>
 		<div class="heading">
-			<h1>Time Explorer <small class="micro">V26</small></h1>
+			<h1>Time Explorer <small class="micro">V27</small></h1>
 			<div id="layouts">
 				<button id="browse9" aria-expanded="false">☰ Library</button><button id="charts10">Charts</button
 				><button id="export9">Export</button>
@@ -3869,7 +3860,7 @@
 					<option>Observatory</option>
 					<option>Research</option>
 					<option>Instruments</option>
-					<option>Cycles</option><option>Zodiac comparison</option><option>Jyotish</option><option>Horizon atlas</option><option>World sky</option><option>Timing</option><option>Birth time study</option><option>Derived charts</option><option>Almanac</option><option>Fixed stars</option><option>Calendar wheel</option><option>Tarot wheel</option><option>Planet rings</option>
+					<option>Cycles</option><option>Zodiac comparison</option><option>Jyotish</option><option>Horizon atlas</option><option>World sky</option><option>Timing</option><option>Birth time study</option><option>Derived charts</option><option>Almanac</option><option>Fixed stars</option><option>Calendar wheel</option><option>Tarot wheel</option><option>Planet rings</option><option>Indian charts</option>
 					<option>Custom</option></select
 				><select id="count7" aria-label="Panel count" hidden>
 					<option value="2">2 panes</option>
@@ -5181,7 +5172,7 @@
 					'orbital',
 					'compare10',
 					'years10',
-					'star23', 'sort23', 'orb23', 'only23', 'calendar22', 'utc22', 'linked21', 'strip18', 'trial17', 'minutes17', 'overlay16', 'points16', 'zodiac16', 'rings10', 'glow15', 'size15', 'weight15',
+					'north27', 'sign27', 'star23', 'sort23', 'orb23', 'only23', 'calendar22', 'utc22', 'linked21', 'strip18', 'trial17', 'minutes17', 'overlay16', 'points16', 'zodiac16', 'rings10', 'glow15', 'size15', 'weight15',
 					'clean10',
 					'person',
 					'soloPlanet',
@@ -7351,6 +7342,14 @@
 				cells
 			};
 		}
+		function exportSquare27(p) {
+			const svg = p.data.querySelector('.chart27 svg').cloneNode(true);
+			svg.removeAttribute('style');
+			svg.setAttribute('width','1200');
+			svg.setAttribute('height','1200');
+			const text = new XMLSerializer().serializeToString(svg);
+			download18(new Blob([text],{type:'image/svg+xml;charset=utf-8'}),'svg');
+		}
 		function reportPanel18(p, all) {
 			stop();
 			const visible = panes.filter((q) => q.el.offsetWidth);
@@ -7361,6 +7360,12 @@
 				'<div class="row"><button id="scope18"></button><button id="png18">PNG</button><button id="csv18">CSV</button><button id="print18">Print / PDF</button></div><p>PNG shows a summary. Print includes the full tables. CSV includes table rows and the planetary positions for chart panes. Files may include dates and chart details.</p><img id="proof9" alt="Report preview">'
 			);
 			$('proof9').src = sheet.toDataURL();
+			if (!all && p.data.querySelector('.chart27 svg')) {
+				const save = document.createElement('button');
+				save.textContent = 'Chart SVG';
+				save.onclick = () => exportSquare27(p);
+				$('scope18').parentElement.append(save);
+			}
 			$('scope18').textContent = all ? 'Active pane' : 'All visible panes';
 			$('scope18').hidden = visible.length < 2;
 			$('scope18').onclick = () => (all ? savePane9() : reportPanel18(p, true));
@@ -7420,7 +7425,7 @@
 			}
 			function download(url, ext) {
 				const a = document.createElement('a');
-				a.download = 'NatalView-V26.' + ext;
+				a.download = 'NatalView-V27.' + ext;
 				a.href = url;
 				a.click();
 			}
@@ -8195,6 +8200,10 @@
         /*insights.mjs*/
 		/*instruments.mjs*/
 		/*scenes.mjs*/
+		const square27 = (() => {
+			/*squares27.mjs*/
+			return square27;
+		})();
 		/*traditions.mjs*/
 		/*sky.mjs*/
 		/*cartography.mjs*/
@@ -8252,6 +8261,7 @@
 			'Calendar wheel': ['Wheel', 'Calendars'],
 			'Tarot wheel': ['Wheel', 'Tarot decans'],
 			'Planet rings': ['Wheel','Positions'],
+			'Indian charts': ['Rashi','Navamsa'],
 			Almanac: ['Calendars', 'Wheel', 'Moon'],
 			'Derived charts': ['Wheel', 'Connections', 'Positions'],
 			'Birth time study': ['Wheel', 'Wheel', 'Rectification'],
@@ -8589,6 +8599,7 @@
 						p.zodiac16 = i % 2 ? 'Lahiri' : 'Tropical';
 						p.natalOnly = true;
 					}
+					if (!kinds && name === 'Indian charts') p.north27 = i===0;
 					if (!kinds && name === 'Planet rings' && i === 0) {
 						p.natalOnly = true;
 						p.rings10 = ['progressed26','sky26'];
@@ -8810,10 +8821,45 @@
 						render();
 						data.querySelector('[data-pref22="' + pref + '"]')?.focus({preventScroll:true});
 					};
+					const inspectSign27 = (el) => {
+						const sign = Number(el.dataset.sign27);
+						remember8();
+						p.sign27 = sign === p.sign27 ? -1 : sign;
+						render();
+						data.querySelector('[data-sign27="'+sign+'"]')?.focus({preventScroll:true});
+					};
+					data.onkeydown = (e) => {
+						const sign = e.target.closest('[data-sign27]');
+						if (!sign) return;
+						const step = {ArrowLeft:-1, ArrowRight:1, ArrowDown:1, ArrowUp:-1}[e.key];
+						if (!step && e.key!=='Enter' && e.key!==' ') return;
+						e.preventDefault();
+						e.stopPropagation();
+						if (step) data.querySelector('[data-sign27="'+((Number(sign.dataset.sign27)+step+12)%12)+'"]')?.focus();
+						else if (!e.repeat) inspectSign27(sign);
+					};
 					data.onclick = (e) => {
+						const sign = e.target.closest('[data-sign27]');
+						const planet = e.target.closest('[data-planet27]');
+						if (sign && planet) {
+							remember8();
+							p.sign27 = Number(sign.dataset.sign27);
+							const i = Number(planet.dataset.planet27);
+							if (p.soloPlanet && i<10) activate8(p,{i});
+							else select7(i);
+							return;
+						}
+						if (sign) return inspectSign27(sign);
 						const b = e.target.closest('button');
 						if (!b) return;
 						stop();
+						if (b.dataset.style27) {
+							remember8();
+							p.north27 = b.dataset.style27 === 'north';
+							render();
+							return;
+						}
+						if (b.hasAttribute('data-save27')) return exportSquare27(p);
 						if (p.mode === 47 && b.dataset.ingress25) {
 							remember8();
 							time8(p,Number(b.dataset.ingress25));
@@ -9547,6 +9593,7 @@
 			const key = [
 				p.tech,
 				linked17,
+				p.north27, p.sign27, p.kind,
 				p.minutes17,
 				frame16,
 				moment,
@@ -9635,6 +9682,10 @@
 				caption = frame16 + ' · ' + p.kind;
 				body = traditionPanel16(p, {
 					core: core16,
+					square: square27,
+					theme: dark
+						? {bg:'#111624',line:'#53586b',metal:'#efc486',ink:'#f1eff7'}
+						: {bg:'#fffaf4',line:'#c6b9ac',metal:'#86481f',ink:'#322a27'},
 					points: pointsNatal,
 					asc: houses?.ascmc[0],
 					stamp,
