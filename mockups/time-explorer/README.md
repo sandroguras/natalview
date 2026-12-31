@@ -1,4 +1,4 @@
-# NatalView Time Explorer V37
+# NatalView Time Explorer V38
 
 Standalone English prototype. It is outside the SvelteKit application and its deployment routes. From the repository root with the locked npm dependencies installed, run
 
@@ -8,6 +8,12 @@ node --test mockups/time-explorer/*.test.mjs
 ```
 
 Open `.cache/Time-Explorer.html` locally. An optional first argument to the build script changes the output path. Edit `explorer.html` and the calculation modules here. The builder substitutes the marked comments with the modules, NatalView tokens, fonts, Three.js and the bundled Swiss Ephemeris engine and data. The generated file works offline.
+
+## V38 Planet motion
+
+Choose **Planet motion** to compare **Why retrograde** and **Graph**. Select Mercury through Pluto in either pane. Drag or rotate the orbit with the arrow keys and select a sampled position to jump in time. **Rx** and **Direct** jump just past stations. **Birth** restores the chart instant. Choose 30, 90 or 365 days on the graph and select a curve or a gold conjunction. The graph arrow keys step days. CSV exports the selected planet’s samples.
+
+The orbit is a projection onto the ecliptic. The reference ellipses are two-body approximations at the current instant. The sightlines use geometric Swiss Ephemeris positions. The speed, longitude, stations and graph use apparent tropical positions. Graph conjunctions cover natal Sun through Saturn and the two angles when available. The graph uses samples up to one day apart and refines conjunction times separately.
 
 ## V37 Chart studio
 
