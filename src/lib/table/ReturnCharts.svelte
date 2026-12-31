@@ -9,7 +9,7 @@
 	interface Props {
 		natal: Chart;
 		returned: Chart;
-		body: BodyId;
+		body: BodyId | null;
 		onPick?: (id: BodyId) => void;
 		returnedLabel?: string;
 		/** Wheels first, and one at a time where two do not fit side by side. For the timing panel's narrow column. */
@@ -107,13 +107,13 @@
 	const ids = $derived(
 		ALL_BODIES.filter((body) => [natal, returned].some((chart) => chart.points.some((p) => p.id === body)))
 	);
-	let picked = $derived<BodyId>(focusBody);
+	let picked = $derived(focusBody);
 	function pick(body: BodyId) {
 		picked = body;
 		onPick?.(body);
 	}
 	/** A body that new charts no longer hold (an asteroid switched off, an angle without a time) gives way to the first. */
-	const selected = $derived(ids.includes(picked) ? picked : (ids[0] ?? 'sun'));
+	const selected = $derived(picked === null || ids.includes(picked) ? picked : (ids[0] ?? 'sun'));
 
 	/** A shortcut for the pointer: picks the glyph nearest to the tap. The buttons offer every body to everyone. */
 	function pickNearest(event: MouseEvent & { currentTarget: SVGSVGElement }, wheel: Layout) {
@@ -260,11 +260,12 @@
 
 {#snippet selection()}
 	<div class="selection" aria-live="polite" aria-atomic="true">
-		<div class="name">{m.bodies[selected]}</div>
-		<div class="columns">
-			{@render readout('natal', m.returns.natal, natal.points)}
-			{@render readout('returned', comparisonLabel, returned.points)}
-		</div>
+		{#if selected}<div class="name">{m.bodies[selected]}</div>
+			<div class="columns">
+				{@render readout('natal', m.returns.natal, natal.points)}
+				{@render readout('returned', comparisonLabel, returned.points)}
+			</div>
+		{/if}
 	</div>
 {/snippet}
 

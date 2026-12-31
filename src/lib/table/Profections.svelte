@@ -50,6 +50,7 @@
 	});
 	let dock = $state<AngleDock>();
 	let search = $state<ElectionSearch>();
+	let connections = $state(false);
 	let mode = $state<ComparisonMode>('sky');
 	let days = $state<TunnelSpan>(90);
 	let comparison = $state<TimingSky>();
@@ -357,6 +358,7 @@
 					{covered}
 					{hasBands}
 					{placeZone}
+					bind:connections
 					bind:mode
 					bind:planet
 					bind:local
@@ -417,6 +419,7 @@
 					class:primary={focus === 'wheel'}
 				>
 					<TimingSky
+						bind:connections
 						bind:mode
 						bind:planet
 						{zone}

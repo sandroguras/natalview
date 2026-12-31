@@ -1,4 +1,5 @@
 <script lang="ts">
+	import TimingAspectToggle from './TimingAspectToggle.svelte';
 	import {
 		MODES,
 		SPANS,
@@ -25,6 +26,7 @@
 		/** Whether the timing periods exist. They need a birth time. */
 		hasBands: boolean;
 		placeZone: string;
+		connections: boolean;
 		mode: ComparisonMode;
 		planet: BodyId | null;
 		local: boolean;
@@ -39,6 +41,7 @@
 		covered,
 		hasBands,
 		placeZone,
+		connections = $bindable(),
 		mode = $bindable(),
 		planet = $bindable(),
 		local = $bindable(),
@@ -91,6 +94,7 @@
 			</div>
 		</div>
 
+		<TimingAspectToggle advanced={chart.input.settings.advanced} bind:connections />
 		<button type="button" class="wheel" onclick={showWheel}>
 			<svg viewBox="0 0 24 24" aria-hidden="true">
 				<circle cx="12" cy="12" r="9" />

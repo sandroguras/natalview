@@ -1,0 +1,632 @@
+<script lang="ts">
+	import { formatDegMin, formatOrb } from '$lib/astro/format';
+	import { ASPECT_GLYPHS, ASPECT_TONE, BODY_GLYPHS, SIGN_GLYPHS, elementOf } from '$lib/astro/glyphs';
+	import { PLANETS } from '$lib/astro/electionTypes';
+	import type { BodyId, Chart } from '$lib/astro/types';
+	import { i18n } from '$lib/i18n/locale.svelte';
+	import { polar, spreadLabels } from '$lib/wheel/geometry';
+	import { timingContacts } from './timingContacts';
+
+	interface Props {
+		natal: Chart;
+		moving: Chart;
+		/** Names the moving chart: the sky, the progressed or the directed one. */
+		label: string;
+		planet: BodyId | null;
+		/** Always a planet of the moving chart. */
+		onPick: (id: BodyId) => void;
+	}
+	let { natal, moving, label, planet, onPick }: Props = $props();
+
+	type Spot = [number, number];
+
+	/** The moving ring holds PLANETS alone: the moving chart's own angles are not part of this comparison. */
+	const NATAL_IDS: BodyId[] = [...PLANETS, 'asc', 'mc'];
+
+	/**
+	 * Radii in the 1000-unit wheel of polar(). Aspect lines run from the hub (moving) to a circle just inside it
+	 * (natal), so that even an exact conjunction has a line to see and to tap.
+	 */
+	const R = { outer: 490, sign: 457, dial: 424, moving: 368, divider: 322, natal: 274, hub: 226, inner: 190 };
+	/** Degrees between neighbouring glyphs: their discs stay apart on each ring. */
+	const GAP = { moving: 11.5, natal: 14 };
+	/** How far from a glyph or a line, in CSS pixels, a tap still picks it. The nearest one wins. */
+	const REACH = { glyph: 28, line: 14 };
+
+	const m = $derived(i18n.m);
+	const f = (n: number) => n.toFixed(1);
+
+	/** Both rings share the birth chart's orientation. Without a birth time, 0° Aries is on the left. */
+	const asc = $derived(natal.points.find((p) => p.id === 'asc')?.lon ?? 0);
+	const at = $derived((lon: number, r: number): Spot => polar(lon, r, asc));
+
+	const signs = $derived(
+		SIGN_GLYPHS.map((glyph, i) => ({
+			glyph,
+			element: elementOf(i),
+			from: at(i * 30, R.dial),
+			to: at(i * 30, R.outer),
+			mid: at(i * 30 + 15, R.sign)
+		}))
+	);
+	const ticks = $derived(
+		Array.from({ length: 72 }, (_, i) => ({
+			from: at(i * 5, R.dial),
+			to: at(i * 5, R.dial - (i % 2 ? 7 : 13))
+		}))
+	);
+
+	/** Glyphs give way to their neighbours. The mark, the lead's start and the dot keep the true longitude. */
+	function ring(chart: Chart, ids: readonly BodyId[], key: 'moving' | 'natal') {
+		const points = ids.flatMap((id) => chart.points.find((p) => p.id === id) ?? []);
+		const spots = spreadLabels(
+			points.map((p) => p.lon),
+			GAP[key]
+		);
+		const [edge, lead, dot] = key === 'moving' ? [R.dial, R.moving + 36, R.hub] : [R.hub, R.natal - 33, R.inner];
+		return points.map((p, i) => ({
+			id: p.id,
+			mark: at(p.lon, edge),
+			lead: at(spots[i], lead),
+			spot: at(spots[i], R[key]),
+			dot: at(p.lon, dot),
+			name: `${m.bodies[p.id]}, ${formatDegMin(p.lon)} ${m.signs[p.sign]}`
+		}));
+	}
+	const movingRing = $derived(ring(moving, PLANETS, 'moving'));
+	const natalRing = $derived(ring(natal, NATAL_IDS, 'natal'));
+
+	const axes = $derived(
+		natal.points
+			.filter((p) => p.id === 'asc' || p.id === 'mc')
+			.map((p) => ({
+				id: p.id,
+				ends: [p.lon, p.lon + 180].map((lon) => ({ from: at(lon, R.hub), to: at(lon, R.dial) }))
+			}))
+	);
+
+	/** Closest first. The lines and the list hold the same contacts: those with both ends on the wheel. */
+	const contacts = $derived(
+		timingContacts(natal, moving).flatMap((contact) => {
+			const from = movingRing.find((b) => b.id === contact.moving)?.dot;
+			const to = natalRing.find((b) => b.id === contact.natal)?.dot;
+			if (!from || !to) return [];
+			// The Moon moves up to 15° in a day, so without a birth time its orb is only approximate.
+			const approx = contact.natal === 'moon' && !natal.input.timeKnown ? '≈' : '';
+			return [
+				{
+					...contact,
+					key: `${contact.moving}-${contact.natal}-${contact.type}`,
+					tone: ASPECT_TONE[contact.type],
+					from,
+					to,
+					orbText: m.reading.orb(`${approx}${formatOrb(contact.orb)}`)
+				}
+			];
+		})
+	);
+	type Line = (typeof contacts)[number];
+
+	/** A body without a place on the moving ring (a node, an angle) emphasizes nothing. */
+	const active = $derived(movingRing.some((b) => b.id === planet) ? planet : null);
+	/** The one contact picked here. It counts only while its planet is the chosen one and the aspect holds. */
+	let chosenKey = $state<string | null>(null);
+	const chosen = $derived(contacts.find((c) => c.key === chosenKey && c.moving === active) ?? null);
+	let previewKey = $state<string | null>(null);
+	const preview = $derived(contacts.find((c) => c.key === previewKey));
+	const strong = $derived(preview ? [preview] : chosen ? [chosen] : contacts.filter((c) => c.moving === active));
+	const partners = $derived(new Set(strong.map((c) => c.natal)));
+
+	function pickPlanet(id: BodyId) {
+		chosenKey = null;
+		onPick(id);
+	}
+	function pickContact(contact: Line) {
+		chosenKey = contact.key;
+		onPick(contact.moving);
+	}
+	/** A natal point leads to its contact with the chosen planet, or else to its closest one. */
+	function pickNatal(id: BodyId) {
+		const own = contacts.filter((c) => c.natal === id);
+		const contact = own.find((c) => c.moving === active) ?? own[0];
+		if (contact) pickContact(contact);
+	}
+
+	function nearest<T>(items: T[], distance: (item: T) => number, reach: number): T | undefined {
+		let best = reach;
+		let found: T | undefined;
+		for (const item of items) {
+			const d = distance(item);
+			if (d <= best) {
+				best = d;
+				found = item;
+			}
+		}
+		return found;
+	}
+	function toSegment(x: number, y: number, [ax, ay]: Spot, [bx, by]: Spot) {
+		const dx = bx - ax;
+		const dy = by - ay;
+		const length = dx * dx + dy * dy;
+		const t = length ? Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / length)) : 0;
+		return Math.hypot(x - ax - t * dx, y - ay - t * dy);
+	}
+
+	/** One handler for the whole wheel, so that on a small one the nearest target wins, not the last one drawn. */
+	function pickAt(event: MouseEvent & { currentTarget: SVGSVGElement }) {
+		const box = event.currentTarget.getBoundingClientRect();
+		if (!box.width) return;
+		const unit = 1000 / box.width;
+		const x = (event.clientX - box.left) * unit;
+		const y = (event.clientY - box.top) * unit;
+		if (Math.hypot(x - 500, y - 500) <= R.hub) {
+			const line = nearest(contacts, (c) => toSegment(x, y, c.from, c.to), REACH.line * unit);
+			if (line) pickContact(line);
+			return;
+		}
+		const glyph = nearest(
+			[
+				...movingRing.map((b) => ({ id: b.id, spot: b.spot, pick: pickPlanet })),
+				...natalRing.map((b) => ({ id: b.id, spot: b.spot, pick: pickNatal }))
+			],
+			(b) => Math.hypot(b.spot[0] - x, b.spot[1] - y),
+			REACH.glyph * unit
+		);
+		glyph?.pick(glyph.id);
+	}
+	/** A click on the glyph itself, also from a screen reader, needs no search. The discs never overlap. */
+	function pressGlyph(event: MouseEvent, id: BodyId) {
+		event.stopPropagation();
+		pickPlanet(id);
+	}
+	function keyGlyph(event: KeyboardEvent, id: BodyId) {
+		if (event.key !== 'Enter' && event.key !== ' ') return;
+		event.preventDefault();
+		pickPlanet(id);
+	}
+</script>
+
+{#snippet stroke(line: Line, layer: string)}
+	<line class={layer} x1={f(line.from[0])} y1={f(line.from[1])} x2={f(line.to[0])} y2={f(line.to[1])} />
+	{#if line.type === 'conjunction'}
+		<!-- A conjunction's line is very short, so a ring marks it too. -->
+		<circle class={layer} cx={f((line.from[0] + line.to[0]) / 2)} cy={f((line.from[1] + line.to[1]) / 2)} r="24" />
+	{/if}
+{/snippet}
+
+<div class="connections">
+	<div class="layout">
+		<figure>
+			<figcaption>
+				<span class="key outside"><span class="swatch" aria-hidden="true"></span>{label}</span>
+				<span class="key inside"><span class="swatch" aria-hidden="true"></span>{m.returns.natal}</span>
+			</figcaption>
+			<!-- For the keyboard, the moving planets are buttons and every contact is in the list. -->
+			<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions -->
+			<svg viewBox="0 0 1000 1000" role="group" aria-label="{label} · {m.returns.natal}" onclick={pickAt}>
+				<g aria-hidden="true">
+					<circle class="face" cx="500" cy="500" r={R.outer} />
+					<circle
+						class="band"
+						cx="500"
+						cy="500"
+						r={(R.divider + R.hub) / 2}
+						stroke-width={R.divider - R.hub}
+					/>
+					<g class="rings">
+						{#each [R.dial, R.divider, R.hub] as r (r)}
+							<circle cx="500" cy="500" {r} />
+						{/each}
+						<circle class="inner" cx="500" cy="500" r={R.inner} />
+						{#each ticks as tick}
+							<line x1={f(tick.from[0])} y1={f(tick.from[1])} x2={f(tick.to[0])} y2={f(tick.to[1])} />
+						{/each}
+						{#each signs as sign}
+							<line x1={f(sign.from[0])} y1={f(sign.from[1])} x2={f(sign.to[0])} y2={f(sign.to[1])} />
+						{/each}
+					</g>
+					{#each axes as axis (axis.id)}
+						{#each axis.ends as end}
+							<line
+								class="axis"
+								x1={f(end.from[0])}
+								y1={f(end.from[1])}
+								x2={f(end.to[0])}
+								y2={f(end.to[1])}
+							/>
+						{/each}
+					{/each}
+					{#each signs as sign}
+						<text class="sym sign" x={f(sign.mid[0])} y={f(sign.mid[1])} fill="var(--{sign.element})">
+							{sign.glyph}
+						</text>
+					{/each}
+
+					<g class="lines" class:quiet={strong.length > 0}>
+						{#each contacts as line (line.key)}
+							<g class={line.tone}>{@render stroke(line, 'thin')}</g>
+						{/each}
+					</g>
+					<!-- Drawn again over the others, so that no crossing line cuts them. -->
+					<g class="lines">
+						{#each strong as line (line.key)}
+							<g class={line.tone}>
+								{#if line === (preview ?? chosen)}{@render stroke(line, 'glow')}{/if}
+								{@render stroke(line, 'core')}
+							</g>
+						{/each}
+					</g>
+
+					{#each natalRing as body (body.id)}
+						{@const glyph = BODY_GLYPHS[body.id]}
+						<g class="natal" class:partner={partners.has(body.id)}>
+							<line x1={f(body.mark[0])} y1={f(body.mark[1])} x2={f(body.lead[0])} y2={f(body.lead[1])} />
+							<circle class="dot" cx={f(body.dot[0])} cy={f(body.dot[1])} r="6" />
+							<circle class="halo" cx={f(body.spot[0])} cy={f(body.spot[1])} r="32" />
+							<text
+								class={glyph.isText ? 'letters' : 'sym glyph'}
+								x={f(body.spot[0])}
+								y={f(body.spot[1])}
+							>
+								{glyph.glyph}
+							</text>
+						</g>
+					{/each}
+					{#each movingRing as body (body.id)}
+						<g class="lead" class:selected={body.id === active}>
+							<line x1={f(body.mark[0])} y1={f(body.mark[1])} x2={f(body.lead[0])} y2={f(body.lead[1])} />
+							<circle class="dot" cx={f(body.mark[0])} cy={f(body.mark[1])} r="7" />
+							<circle class="dot" cx={f(body.dot[0])} cy={f(body.dot[1])} r="6" />
+						</g>
+					{/each}
+				</g>
+
+				{#each movingRing as body (body.id)}
+					<g
+						class="moving"
+						class:selected={body.id === active}
+						role="button"
+						tabindex="0"
+						aria-label={body.name}
+						aria-pressed={body.id === active}
+						onclick={(event) => pressGlyph(event, body.id)}
+						onkeydown={(event) => keyGlyph(event, body.id)}
+					>
+						<circle class="halo" cx={f(body.spot[0])} cy={f(body.spot[1])} r="36" />
+						<text class="sym glyph" x={f(body.spot[0])} y={f(body.spot[1])}>
+							{BODY_GLYPHS[body.id].glyph}
+						</text>
+					</g>
+				{/each}
+			</svg>
+		</figure>
+
+		{#if contacts.length}
+			<ul aria-label="{label} · {m.returns.natal}">
+				{#each contacts as contact (contact.key)}
+					<li>
+						<button
+							type="button"
+							class:related={contact.moving === active}
+							onfocus={(e) => {
+								if (e.currentTarget.matches(':focus-visible')) previewKey = contact.key;
+							}}
+							onblur={() => (previewKey = null)}
+							aria-pressed={contact === chosen}
+							onclick={() => pickContact(contact)}
+						>
+							<span class="trio" aria-hidden="true">
+								<span class="from" class:sym={!BODY_GLYPHS[contact.moving].isText}>
+									{BODY_GLYPHS[contact.moving].glyph}
+								</span>
+								<span class="sym {contact.tone}">{ASPECT_GLYPHS[contact.type]}</span>
+								<span class:sym={!BODY_GLYPHS[contact.natal].isText}>
+									{BODY_GLYPHS[contact.natal].glyph}
+								</span>
+							</span>
+							<span class="words">
+								<span>
+									{m.bodies[contact.moving]}
+									{m.aspects[contact.type]}
+									{m.bodies[contact.natal]}
+								</span>
+								<span class="orb">{contact.orbText}</span>
+							</span>
+						</button>
+					</li>
+				{/each}
+			</ul>
+		{:else}
+			<p role="status">{m.pair.noContacts}</p>
+		{/if}
+	</div>
+</div>
+
+<style>
+	.connections {
+		container-type: inline-size;
+		min-width: 0;
+		overflow-wrap: anywhere;
+	}
+	.layout {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: 0.75rem;
+	}
+	figure {
+		min-width: 0;
+		margin: 0;
+	}
+	figcaption {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 0.125rem 1rem;
+		margin-bottom: 0.5rem;
+		font-size: 0.875rem;
+		font-weight: 600;
+	}
+	.key {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.375rem;
+		min-width: 0;
+	}
+	.outside {
+		color: var(--metal);
+	}
+	/* A small wheel: the outer ring filled for the moving chart, the middle for the birth chart. */
+	.swatch {
+		flex: none;
+		width: 0.875rem;
+		height: 0.875rem;
+		border: 1px solid currentcolor;
+		border-radius: 50%;
+	}
+	.outside .swatch {
+		border-width: 0.25rem;
+	}
+	.inside .swatch {
+		background: radial-gradient(circle, currentcolor 45%, transparent 50%);
+	}
+	svg {
+		display: block;
+		width: 100%;
+		max-width: var(--wheel-preview, max(17rem, min(40rem, var(--wheel-room, 100svh - 16rem))));
+		height: auto;
+		aspect-ratio: 1;
+		margin-inline: auto;
+		cursor: pointer;
+	}
+	text {
+		text-anchor: middle;
+		dominant-baseline: central;
+	}
+	/* Line widths are in CSS pixels, so that a small wheel keeps them readable. */
+	line,
+	circle:not(.band) {
+		vector-effect: non-scaling-stroke;
+	}
+	.face {
+		fill: var(--bg);
+		stroke: var(--metal);
+		stroke-width: 1.25px;
+	}
+	/* Its width comes from the radii, in wheel units. */
+	.band {
+		fill: none;
+		stroke: var(--panel);
+	}
+	.rings {
+		fill: none;
+		stroke: var(--metal);
+		stroke-opacity: 0.55;
+		stroke-width: 0.75px;
+	}
+	.inner {
+		stroke-opacity: 0.25;
+	}
+	.axis {
+		stroke: var(--ink);
+		stroke-opacity: 0.4;
+		stroke-width: 1.25px;
+	}
+	.sign {
+		font-size: 46px;
+	}
+	.lines {
+		fill: none;
+		stroke-linecap: round;
+		transition: opacity 0.15s;
+	}
+	.lines :is(line, circle) {
+		stroke: currentcolor;
+	}
+	.quiet {
+		opacity: 0.25;
+	}
+	/* Hard aspects are heavier as well as warmer: never colour alone. */
+	.thin {
+		stroke-width: 1.25px;
+	}
+	.hard .thin {
+		stroke-width: 1.75px;
+	}
+	.core {
+		stroke-width: 2.25px;
+	}
+	.hard .core {
+		stroke-width: 3px;
+	}
+	.glow {
+		stroke-opacity: 0.25;
+		stroke-width: 9px;
+	}
+	.natal line,
+	.lead line {
+		stroke: currentcolor;
+		stroke-opacity: 0.7;
+		stroke-width: 1.25px;
+	}
+	.natal {
+		color: var(--ink);
+	}
+	.lead,
+	.moving {
+		color: var(--metal);
+	}
+	.moving {
+		outline: none;
+	}
+	.dot {
+		fill: currentcolor;
+	}
+	.halo {
+		fill: transparent;
+	}
+	.glyph,
+	.letters {
+		fill: currentcolor;
+		stroke: var(--bg);
+		stroke-width: 8px;
+		stroke-linejoin: round;
+		paint-order: stroke;
+	}
+	.natal :is(.glyph, .letters) {
+		stroke: var(--panel);
+	}
+	.moving .glyph {
+		font-size: 62px;
+	}
+	.natal .glyph {
+		font-size: 56px;
+	}
+	.letters {
+		font-family: var(--sans);
+		font-size: 36px;
+		font-weight: 600;
+	}
+	/* The chosen planet is a filled disc, as in the other wheels. The natal points it meets get a ring. */
+	.selected .halo {
+		fill: var(--metal);
+	}
+	.selected .glyph {
+		fill: var(--btn-ink);
+		stroke: none;
+	}
+	.selected line {
+		stroke-opacity: 1;
+		stroke-width: 2.25px;
+	}
+	.partner .halo {
+		stroke: var(--metal);
+		stroke-width: 2px;
+	}
+	.moving:hover .halo {
+		stroke: var(--metal);
+		stroke-width: 1.25px;
+	}
+	.moving:focus-visible .halo {
+		stroke: var(--ink);
+		stroke-width: 3px;
+	}
+	/* The padding leaves room for focus rings where the list scrolls. */
+	ul {
+		display: grid;
+		align-content: start;
+		gap: 0.375rem;
+		min-width: 0;
+		margin: 0;
+		padding: 0.25rem;
+		list-style: none;
+	}
+	li {
+		min-width: 0;
+	}
+	button {
+		display: flex;
+		align-items: center;
+		gap: 0.625rem;
+		width: 100%;
+		min-height: 2.75rem;
+		padding: 0.375rem 0.625rem;
+		color: var(--ink);
+		text-align: start;
+		background: var(--panel);
+		border: 1px solid var(--line);
+	}
+	button:hover {
+		border-color: var(--metal);
+		transform: none;
+	}
+	.related {
+		background: var(--glow);
+		border-color: var(--metal);
+	}
+	button[aria-pressed='true'] {
+		color: var(--btn-ink);
+		background: var(--metal);
+		border-color: var(--metal);
+	}
+	button:focus-visible {
+		outline: 2px solid var(--metal);
+		outline-offset: 2px;
+	}
+	.trio {
+		display: grid;
+		flex: none;
+		grid-template-columns: repeat(3, 1.375rem);
+		place-items: center;
+		line-height: 1;
+	}
+	.trio .sym {
+		font-size: 1.25rem;
+	}
+	.from {
+		color: var(--metal);
+	}
+	button[aria-pressed='true'] .trio > span {
+		color: inherit;
+	}
+	.words {
+		display: grid;
+		min-width: 0;
+		line-height: 1.3;
+	}
+	.orb {
+		color: var(--dim);
+		font-weight: 400;
+		font-variant-numeric: tabular-nums;
+	}
+	button[aria-pressed='true'] .orb {
+		color: inherit;
+	}
+	p {
+		margin: 0;
+		color: var(--dim);
+		font-size: 0.875rem;
+	}
+	@container (min-width: 36rem) {
+		.layout {
+			grid-template-columns: minmax(0, 1.6fr) minmax(13rem, 1fr);
+			align-items: center;
+		}
+		ul {
+			max-height: var(--wheel-preview, max(17rem, min(40rem, var(--wheel-room, 100svh - 16rem))));
+			overflow-y: auto;
+			scrollbar-width: thin;
+		}
+	}
+	/* The small workspace pane is wide and low: the list goes beside the wheel sooner. */
+	@container mini-wheel (min-width: 26rem) {
+		.layout {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+			align-items: center;
+		}
+		ul {
+			max-height: var(--wheel-preview, 17rem);
+			overflow-y: auto;
+			scrollbar-width: thin;
+		}
+	}
+</style>

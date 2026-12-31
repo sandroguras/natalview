@@ -208,3 +208,15 @@ At 1605 × 1260 the local Chrome tab fit both panels, the three linked chart pan
 Next, test a single circular view of moving-to-natal aspects against SkyStudio Connections. Preserve the selected planet and minute and make each line reachable through a keyboard-accessible list.
 
 Local handoff from Codex with Claude Code for the rail component and translations.
+
+## V103 · Aspects between the charts
+
+The Wheel and Chart settings share an aspect toggle. The moving planets use the outer ring, with natal planets and known natal angles inside. Sky, secondary progressions and solar arc use the same selected minute and planet. The list orders contacts by distance from exact. Tab previews a contact and Enter selects it. The five orb limits default to one degree and reflect advanced overrides. An approximate sign identifies contacts to an uncertain natal Moon.
+
+Claude Code wrote the wheel, calculations, tests and [source review](connections-review.md). Codex integrated both controls, removed the unrequested Sun highlight on cleared selections, connected keyboard preview and shared the displayed limits with the calculations. The review records the earlier design state. Its orb and keyboard recommendations are now implemented.
+
+At 1605 × 1260 the focused Chrome view with drawers closed displayed a 512px wheel beside a 320px list, above the clock. Five suites each passed 14 synthetic flows in desktop and emulated mobile Chrome. These covered the aspect toggle, methods, selections, list preview, resize, focus, drawers and pinned panels. Safari and physical touch remain unverified.
+
+The pinned layout gives the main pane 517px versus 786px measured for the large SkyStudio canvas at this desktop width. Next, give the sidebars an icon-only state and use the freed space for the chart. Extra points in the separate wheels still have no matching moving track. SkyStudio's exact connection gestures and orb rules remain unverified.
+
+Local handoff from Codex and Claude Code.

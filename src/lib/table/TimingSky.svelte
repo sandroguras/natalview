@@ -1,4 +1,5 @@
 <script lang="ts">
+	import TimingAspectToggle from './TimingAspectToggle.svelte';
 	import { MODES, type ComparisonMode } from './timingOptions';
 	import TimelineChevron from '$lib/transits/TimelineChevron.svelte';
 	import type ReturnChartsComponent from './ReturnCharts.svelte';
@@ -13,6 +14,7 @@
 
 	interface Props {
 		zone: string;
+		connections: boolean;
 		mode: ComparisonMode;
 		planet: BodyId | null;
 		chart: Chart;
@@ -21,7 +23,15 @@
 		/** Whether the panel around this one is open. Closed, nothing is calculated. */
 		active: boolean;
 	}
-	let { mode = $bindable(), zone, planet = $bindable(), chart, moment, active }: Props = $props();
+	let {
+		connections = $bindable(),
+		mode = $bindable(),
+		zone,
+		planet = $bindable(),
+		chart,
+		moment,
+		active
+	}: Props = $props();
 
 	/** Where the chart opens by itself: wide enough for the side column, high enough for the whole wheel. */
 	const ROOMY = '(min-width: 80em) and (min-height: 45em)';
@@ -126,17 +136,36 @@
 		{:else if !selected}
 			<p role="alert">{m.errors.calculation}</p>
 		{:else if ReturnCharts}
+			<div class="connection-control">
+				<TimingAspectToggle advanced={chart.input.settings.advanced} bind:connections />
+			</div>
 			<div class="charts">
-				<!-- One instance for every method, so the chosen planet stays. The method brings the changed wheel forward. -->
-				<ReturnCharts
-					natal={chart}
-					returned={selected}
-					body={planet ?? 'sun'}
-					onPick={(id) => (planet = id)}
-					returnedLabel={m.directions[mode]}
-					method={mode}
-					compact
-				/>
+				{#if connections}
+					{#await import('./TimingConnections.svelte')}
+						<p role="status">{m.table.calculating}</p>
+					{:then module}
+						<module.default
+							natal={chart}
+							moving={selected}
+							label={m.directions[mode]}
+							{planet}
+							onPick={(id) => (planet = id)}
+						/>
+					{:catch}
+						<p role="alert">{m.errors.engine}</p>
+					{/await}
+				{:else}
+					<!-- One instance for every method, so the chosen planet stays. The method brings the changed wheel forward. -->
+					<ReturnCharts
+						natal={chart}
+						returned={selected}
+						body={planet}
+						onPick={(id) => (planet = id)}
+						returnedLabel={m.directions[mode]}
+						method={mode}
+						compact
+					/>
+				{/if}
 			</div>
 			{#if mode !== 'sky' && direction && inside}
 				{@const epoch = dateOf(direction.progressedJD)}
@@ -285,6 +314,7 @@
 		}
 	}
 	@container mini-wheel (min-width: 16rem) {
+		.connection-control,
 		.methods {
 			display: none;
 		}
