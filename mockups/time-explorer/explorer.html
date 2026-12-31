@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" data-theme="dark">
 	<meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>
-		Time Explorer V11 · NatalView
+		Time Explorer V12 · NatalView
 	</title>
 	<style>
 		/*TOKENS*/
@@ -2649,6 +2649,33 @@
 			font: 13px var(--sans);
 			max-width: 260px;
 		}
+		.footer12 {
+			display: flex;
+			align-items: center;
+			gap: 4px;
+			min-width: 0;
+			padding: 0 6px;
+			border-top: 1px solid var(--line);
+		}
+		.footer12 button {
+			min-height: 32px;
+			font: 11px var(--mono);
+			padding: 4px 7px;
+			color: var(--metal);
+			white-space: nowrap;
+		}
+		.footer12 .caption7 {
+			flex: 1;
+			min-width: 0;
+			padding: 7px 3px;
+			white-space: nowrap;
+		}
+		@media (max-width: 650px) {
+			.footer12 button,
+			.footer12 .caption7 {
+				min-height: 44px;
+			}
+		}
 	</style>
 	<header>
 		<div class="brand">
@@ -2668,7 +2695,7 @@
 	<div id="quick10" hidden></div>
 	<main>
 		<div class="heading">
-			<h1>Time Explorer <small class="micro">V11</small></h1>
+			<h1>Time Explorer <small class="micro">V12</small></h1>
 			<div id="layouts">
 				<button id="browse9" aria-expanded="false">☰ Library</button><button id="charts10">Charts</button
 				><button id="export9">Export</button>
@@ -3165,7 +3192,7 @@
 				wheel && !clean10 && (!pane || (W > 560 && H > 400))
 					? [...$('layers').querySelectorAll('input:checked')]
 							.map((el) => el.value)
-							.filter((k) => (!rings10 || rings10.includes(k)) && (k !== 'houses' || houses))
+							.filter((k) => (rings10 ? rings10.includes(k) : !pane || k==='houses') && (k !== 'houses' || houses))
 					: [];
 			const limit = 1.1 + layers.length * 0.122;
 			const R =
@@ -3486,9 +3513,9 @@
 							k % 3 === 1 ? 1.1 : 0.7
 						);
 						let [x, y] = face(l + delta / 2, 0.404);
-						if (single9 && R * cos > 225)
-							label(String(k), ...face(l + delta / 2, 0.315), gold, 'bold 15px Plex');
-						if ((!single9 || R * cos <= 225) && R * cos > 125 && delta * R * rad * 0.4 > 14)
+						if (single9 && R * cos > 175)
+							label(String(k), ...face(l + delta / 2, 0.29), gold, 'bold '+clamp(R*0.04,10,15)+'px Plex');
+						if ((!single9 || R * cos <= 175) && R * cos > 125 && delta * R * rad * 0.4 > 14)
 							label(String(k), x, y, ink + '9a', clamp(R * 0.038, 10, 15) + 'px Plex');
 					}
 				}
@@ -3537,7 +3564,7 @@
 					.forEach((s) => s.paint());
 				let detailed = R * cos > 125 && through < 0.4,
 					sz = clamp(R * (single9 ? 0.077 : 0.061), 12, 29);
-				let layout = dialLayout(natal, clamp((sz + 3) / (R * 0.535 * cos * rad), 7, 20));
+				let layout = dialLayout(natal, clamp((single9 ? Math.max(29,sz+4) : sz + 3) / (R * 0.535 * cos * rad), 7, 20));
 				for (let i = 0; i < 10; i++) {
 					let l = layout[i],
 						p = face(l, 0.533),
@@ -3553,10 +3580,10 @@
 						let [x, y] = face(l, 0.458);
 						const arc = Math.floor(natal[i] * 60) % 1800;
 						label(Math.floor(arc / 60) + '°', x, y, ink + 'ee', clamp(R * 0.038, 10, 16) + 'px Plex');
-						if (single9 && R * cos > 225)
+						if (single9 && R * cos > 175)
 							label(
 								String(arc % 60).padStart(2, '0') + '′' + (sky[i].speed < 0 ? ' ℞' : ''),
-								...face(l, 0.415),
+								...face(l, 0.395),
 								ink + 'bd',
 								'11px Plex'
 							);
@@ -3877,7 +3904,9 @@
 					chartData = second8.data;
 					refreshChart();
 				}
-				moment = p.at = p.natalOnly ? birth : (p.fixed ?? moment);
+				const natalClock = p.natalOnly || [9, 14].includes(p.mode) ||
+					(p.mode === 15 && (!p.tech || ['Natal', 'Transits'].includes(p.tech)));
+				moment = p.at = natalClock ? birth : (p.fixed ?? moment);
 				if (p.natalOnly && p.mode === 3) showNatal = true;
 				if (p.mode < 3 && (p.person || moment !== p.sharedAt)) {
 					const key = [birth, houses?.ascmc[0], span, Math.floor(moment / 15)].join('/');
@@ -3925,6 +3954,68 @@
 				] = save;
 			}
 		}
+		function preview12(p, h) {
+			const t = h.t ?? h.e?.jd,
+				contact = h.contact ?? h.e;
+			if (!Number.isFinite(t)) return;
+			panel5(
+				'Event preview',
+				'<p id="event12"></p><p id="origin12"></p><div class="row"><button id="here12">Preview here</button><button id="all12">Move linked timeline</button><button id="back12">Cancel</button></div>'
+			);
+			$('event12').textContent = h.text || (contact ? relation(contact) + ' · ' : '') + stamp(t);
+			$('origin12').textContent =
+				p.kind +
+				' · ' +
+				(p.natalOnly ? 'Natal' : p.fixed != null ? 'Locked' : 'Linked') +
+				' · ' +
+				stamp(p.at) +
+				' → ' +
+				stamp(t) +
+				(p.natalOnly ? '. This switches the pane to Transits.' : '.') +
+				' Preview locks this pane to the event. Linked panes follow the timeline.';
+			$('back12').onclick = () => $('lab').close();
+			function apply(shared) {
+				$('lab').close();
+				if (p.natalOnly) {
+					p.tech = 'Transits';
+					p.natalOnly = false;
+				}
+				p.fixed = shared ? null : clamp(t, lo, hi);
+				if (contact) {
+					if (p.soloPlanet) {
+						p.localPin = contact;
+						p.localPlanet = contact.planet;
+					} else {
+						selected = contact.planet;
+						pinned = contact;
+						focusPoint = -1;
+						focusEvent = null;
+						showNatal = true;
+					}
+				}
+				time8(p, t);
+			}
+			$('here12').onclick = () => apply(false);
+			$('all12').onclick = () => apply(true);
+		}
+		function clock12(p) {
+			panel5(
+				'Pane time',
+				'<p id="status12"></p><div class="row"><button id="link12">Follow timeline</button><button id="lock12">Lock this time</button><button id="natal12">Return to natal</button></div>'
+			);
+			$('status12').textContent = p.kind + ' · ' + stamp(p.at) + ' · Timeline ' + stamp(moment);
+			$('natal12').disabled = !compatible10(p.mode, 'Natal');
+			$('link12').disabled = !compatible10(p.mode, 'Transits');
+			$('lock12').disabled = p.method.value === 'Natal';
+			for (const id of ['natal12', 'link12', 'lock12'])
+				$(id).onclick = () => {
+					$('lab').close();
+					p.fixed = id === 'lock12' ? p.at : null;
+					if (id === 'natal12' || (p.natalOnly && id === 'link12'))
+						changeMethod9(p, id === 'natal12' ? 'Natal' : 'Transits');
+					else render();
+				};
+		}
 		function time8(p, t) {
 			stop();
 			if (p.natalOnly) {
@@ -3938,8 +4029,8 @@
 			} else go(t);
 		}
 		function activate8(p, h) {
-			if (h.e && (p.fixed != null || p.natalOnly || p.person)) {
-				time8(p, h.e.jd);
+			if (h.e?.jd) {
+				preview12(p, h);
 				return true;
 			}
 			if (h.scrub) return true;
@@ -3948,7 +4039,7 @@
 				return true;
 			}
 			if (h.t) {
-				time8(p, h.t);
+				preview12(p, h);
 				return true;
 			}
 			if (h.i != null && p.soloPlanet) {
@@ -3960,7 +4051,8 @@
 			return false;
 		}
 		function scrub8(p, d, e) {
-			if ([21, 23, 25, 26, 28].includes(p.mode) && !e.shiftKey) {
+			if ([21, 28].includes(p.mode) && !p.flat12 && !e.shiftKey) return false;
+			if ([21, 23, 25, 26, 28].includes(p.mode) && (p.mode === 28 || !e.shiftKey)) {
 				const dx = (e.offsetX - d[0]) / p.cv.clientWidth,
 					dy = (e.offsetY - d[1]) / p.cv.clientHeight;
 				const delta =
@@ -4079,7 +4171,7 @@
  )}</select></label>
  ${!p.person && people10.length > 2 ? `<label>Compare A with<select id="compare10">${people10.map((_, i) => (i ? '<option value="' + i + '" ' + (i === (p.compare10 || 1) ? 'selected' : '') + '>' + letter10(i) + '</option>' : '')).join('')}</select></label>` : ''}
  ${p.mode === 6 ? `<label>Years in view<select id="years10">${[10, 30, 100].map((n) => '<option ' + ((p.years10 || 100) === n ? 'selected' : '') + '>' + n + '</option>').join('')}</select></label>` : ''}
- ${p.mode === 3 ? `<label><input id="clean10" type="checkbox" ${p.clean10 ? 'checked' : ''}/> Minimal wheel</label><div class="row">${['decans', 'elements', 'houses'].map((k) => '<label><input type="checkbox" name="ring10" value="' + k + '" ' + ((p.rings10 || ['decans', 'elements', 'houses']).includes(k) ? 'checked' : '') + '/>' + k + '</label>').join('')}</div>` : ''}
+ ${p.mode === 3 ? `<label><input id="clean10" type="checkbox" ${p.clean10 ? 'checked' : ''}/> Minimal wheel</label><div class="row">${['decans', 'elements', 'houses'].map((k) => '<label><input type="checkbox" name="ring10" value="' + k + '" ' + ((p.rings10 || ['houses']).includes(k) ? 'checked' : '') + '/>' + k + '</label>').join('')}</div>` : ''}
  <label>Time<select id="clock8">${options(['Follow timeline', 'Lock to date', 'Birth moment'], p.natalOnly ? 2 : p.fixed != null ? 1 : 0)}</select></label>
  <label>Locked date · UTC<input type="date" id="lock8" min="1801-01-01" max="2397-12-31" value="${iso(p.at)}"></label>
  <label>Planet<select id="body8"><option value="-2">Follow selection</option><option value="-1" ${p.soloPlanet && !(p.localPlanet >= 0) ? 'selected' : ''}>Independent · All</option>${options(names, p.soloPlanet ? p.localPlanet : -1)}</select></label>
@@ -5005,12 +5097,12 @@
 			sync9(p);
 			p.orbitButton.hidden = p.mode !== 5;
 			p.orbitButton.setAttribute('aria-pressed', !!p.orbital);
-			p.config.title =
-				'Pane settings · ' +
-				(p.natalOnly ? 'Natal' : p.fixed != null ? 'Locked' : 'Linked') +
-				' · ' +
-				stamp(moment);
+			const source = p.method.value === 'Natal' ? 'Natal' : p.fixed != null ? 'Locked' : 'Linked';
+			p.config.title = 'Pane settings · ' + source + ' · ' + stamp(moment);
 			p.caption.title = p.caption.textContent;
+			p.clock.textContent = source + ' · ' + iso(moment);
+			p.clock.title = p.config.title;
+			p.clock.setAttribute('aria-label', 'Pane time · ' + p.clock.textContent);
 			if (!inspectors9.has(p)) return;
 			const floating8 = inspectors9.get(p);
 			const target = floating8.el.lastChild;
@@ -5018,7 +5110,9 @@
 				'The rings trace future longitudes. Select a planet to isolate its path.',
 				'Look down the time axis. Loops mark reversals in apparent motion.',
 				'Time runs across the scene. Select a gold dot to visit an exact contact.',
-				'The inner dial holds birth positions. Select a moving planet to compare its longitude.',
+				p.natalOnly
+					? 'Select a natal planet to explore its sign, house and aspects.'
+					: 'The inner dial holds birth positions. Select a moving planet to compare its longitude.',
 				'Sector width follows the natal cusps. Select a house number to see its traditional ruler and current occupants.',
 				'Each diamond marks a minimum in geocentric distance. The chord pattern joins successive approaches. Change the planet in pane settings.',
 				'The base marks birth. Each ring spans ten years. Drag vertically to move the bright date ring.',
@@ -5571,7 +5665,7 @@
 			$('proof9').src = image;
 			function download(url, ext) {
 				const a = document.createElement('a');
-				a.download = 'NatalView-V11.' + ext;
+				a.download = 'NatalView-V12.' + ext;
 				a.href = url;
 				a.click();
 			}
@@ -5832,6 +5926,8 @@
 				methodVersion,
 				selected,
 				p.orbital,
+				p.flat12,
+				p.visibility12,
 				p.detail,
 				p.caption.textContent,
 				focusPoint,
@@ -5869,7 +5965,7 @@
 				target.append(el);
 			}
 			function jump9(e) {
-				on(e.text + ' · ' + stamp(e.t), () => time8(p, e.t));
+				on(e.text.includes(stamp(e.t)) ? e.text : e.text + ' · ' + stamp(e.t), () => preview12(p, e));
 			}
 			target.replaceChildren();
 			if (p.mode !== 4 && ![27, 28].includes(p.mode)) story10(p, sky, tag, para, on, jump9);
@@ -5911,9 +6007,7 @@
 			}
 			if (!houses && [4, 7, 13].includes(p.mode)) {
 				tag(p.kind);
-				para(
-					'This view needs a birth time and location. Add them to calculate the local horizon and house cusps.'
-				);
+				para('This view needs a birth time and location. Add them to calculate the local horizon and house cusps.');
 				on('Edit chart', () => {
 					if (p.person) {
 						config8(p);
@@ -5964,10 +6058,10 @@
 					target.append(rail);
 					for (const e of crossings) {
 						const b = document.createElement('button');
-						b.title = e.text + ' · ' + stamp(e.t);
+						b.title = e.text.includes(stamp(e.t)) ? e.text : e.text + ' · ' + stamp(e.t);
 						b.setAttribute('aria-label', b.title);
 						b.style.left = (100 * (e.t - moment)) / Math.max(1, crossings.at(-1).t - moment) + '%';
-						b.onclick = () => time8(p, e.t);
+						b.onclick = () => preview12(p, e);
 						rail.append(b);
 					}
 				}
@@ -6062,9 +6156,21 @@
 							'The curve covers ten years. Its peaks near 180° mark opposition and its valleys near 0° mark conjunction.'
 						);
 					if (p.mode === 23 && !p.other9) on('Add a second chart', charts10);
+					if (p.mode === 21 || p.mode === 28) {
+						on(
+							p.mode === 21 ? (p.flat12 ? 'Spatial ribbons' : 'Timeline') : p.flat12 ? 'Globe' : 'Flat map',
+							() => {
+								p.flat12 = !p.flat12;
+								render();
+							}
+						);
+					}
 					if (p.mode === 28) {
+						para(p.visibility12);
 						const next = p.list.find((e) => e.text.startsWith('Greatest'));
 						if (next) jump9(next);
+						const local = p.list.find((e) => e.text.startsWith('Local maximum'));
+						if (local) jump9(local);
 					}
 					if ([21, 23, 26].includes(p.mode)) {
 						tag('Change planet');
@@ -6080,13 +6186,18 @@
 								row
 							);
 					}
-					const list = p.list.filter((h) => h.t == null || h.t >= moment - 0.0001);
+					let list = p.list.filter((h) => h.t == null || h.t >= moment - 0.0001);
+					if (p.mode === 24) {
+						tag('Trajectory legend');
+						const legend = document.createElement('div');
+						legend.className = 'inline9';
+						target.append(legend);
+						for (const h of list.filter((q) => q.i != null))
+							on(names[h.i], () => { if (!activate8(p, h)) select7(h.i); }, legend);
+						list = list.filter((q) => q.t != null);
+					}
 					tag(
-						p.mode === 15
-							? 'Select a connection'
-							: list.some((item) => item.i != null)
-								? 'Positions'
-								: 'Upcoming'
+						p.mode === 15 ? 'Select a connection' : list.length && list.every((item) => item.i != null) ? 'Positions' : 'Upcoming'
 					);
 					for (const h of list.slice(0, 18))
 						on(h.text, () => {
@@ -6096,7 +6207,7 @@
 					const prior = p.list.filter((h) => h.t < moment - 0.0001).slice(-8);
 					if (prior.length) {
 						tag('Earlier');
-						for (const h of prior.reverse()) on(h.text, () => time8(p, h.t));
+						for (const h of prior.reverse()) on(h.text, () => preview12(p, h));
 					}
 				}
 				return true;
@@ -6119,9 +6230,7 @@
 					jump9({ t: hour.end, text: 'Next planetary hour' });
 				} else para('No planetary hour at this location and time.');
 			} else if (p.mode === 8) {
-				const values = sky
-					.map((_, i) => ({ i, dec: sw.calc_ut(moment, i, 2050)[1] }))
-					.sort((a, b) => b.dec - a.dec);
+				const values = sky.map((_, i) => ({ i, dec: sw.calc_ut(moment, i, 2050)[1] })).sort((a, b) => b.dec - a.dec);
 				tag('North to south');
 				for (const { i, dec } of values)
 					on(names[i] + ' · ' + Math.abs(dec).toFixed(2) + '° ' + (dec < 0 ? 'S' : 'N'), () => {
@@ -6129,11 +6238,8 @@
 					});
 			} else {
 				const natalView = p.natalOnly || [9, 14].includes(p.mode);
-				const i =
-					natalView && pinned
-						? target8(pinned)
-						: (pinned?.planet ?? (focusPoint >= 0 ? focusPoint : selected));
-				const pairs = extendedPairs(natalView).filter(
+				const i = natalView && pinned ? target8(pinned) : (pinned?.planet ?? (focusPoint >= 0 ? focusPoint : selected));
+				const pairs = rank12(extendedPairs(natalView), orbs).filter(
 					(e) => i < 0 || e.planet === i || (natalView && e.target === i)
 				);
 				if (i >= 0 && i < 10) {
@@ -6149,7 +6255,62 @@
 							(houses ? ' · House ' + houseAt(lon) + ' · ' + topics9[houseAt(lon) - 1] : '')
 					);
 				}
-				const pair = !natalView && pinned && !pinned.natal ? pinned : pairs[0];
+				const pair =
+					pairs.find(
+						(e) => e.planet === pinned?.planet && e.target === target8(pinned) && e.angle === pinned.angle
+					) ?? pairs[0];
+				if (pair) {
+					tag('Why this stands out · ' + relation(pair));
+					para([degrees(pair.orb) + ' from exact', ...pair.reasons, natalView ? 'Natal' : pair.status].join(' · '));
+					const j = pair.target;
+					if (pair.planet < 10 && j < 10)
+						para(
+							themes9[pair.planet] +
+								' and ' +
+								themes9[j] +
+								' · ' +
+								({
+									0: 'Consider how both needs can share one goal.',
+									60: 'A small deliberate step can bring these themes together.',
+									90: 'Decide which demand needs attention first.',
+									120: 'Look for a strength you can use in both areas.',
+									180: 'Give each side time before choosing a compromise.'
+								}[pair.angle] || 'Notice how the themes interact.')
+						);
+					if (houses)
+						para(
+							pointNames[j] +
+								' in House ' +
+								houseAt(pointsNatal[j].lon) +
+								' · ' +
+								topics9[houseAt(pointsNatal[j].lon) - 1]
+						);
+					if (!natalView && pair.planet < 10) {
+						const dev = (t) =>
+							Math.abs(Math.abs(difference(position(t, pair.planet).lon, pointsNatal[j].lon)) - pair.angle);
+						const [start, end] = pass12(
+							moment,
+							dev,
+							orbs[pair.angle],
+							pair.planet === 1 ? 0.05 : pair.planet < 5 ? 0.25 : 1
+						);
+						if (start && end) {
+							para(
+								'Inside ' +
+									orbs[pair.angle] +
+									'° · ' +
+									((end - start) * 24 < 48
+										? ((end - start) * 24).toFixed(1) + ' hours'
+										: (end - start).toFixed(1) + ' days')
+							);
+							for (const [t, text] of [
+								[start, 'Entry'],
+								[end, 'Exit']
+							])
+								jump9({ t, text, contact: pair });
+						}
+					}
+				}
 				if (!natalView && pair && pair.planet < 10) {
 					const l = pointsNatal[target8(pair)].lon,
 						start = Math.floor(moment / 30) * 30;
@@ -6167,7 +6328,7 @@
 					}
 					tag(relation(pair));
 					const next = p.upcoming.find((e) => e.jd > moment + 0.00002);
-					if (next) jump9({ t: next.jd, text: 'Next exact pass' });
+					if (next) jump9({ t: next.jd, text: 'Next exact pass', contact: pair });
 					else para('No repeat in the next year.');
 				}
 				tag(natalView ? 'Natal connections' : 'Contacts within orb');
@@ -6190,7 +6351,6 @@
 			}
 			return true;
 		}
-
 		let studioOn = false,
 			arranging = false,
 			dragCard = '',
@@ -6198,6 +6358,7 @@
 			frame7 = 0,
 			hover7 = -1;
 		const land11 = JSON.parse('/*LAND*/');
+		/*insights.mjs*/
 		/*instruments.mjs*/
 		/*scenes.mjs*/
 		const layouts7 = {
@@ -6466,11 +6627,18 @@
 						picker = el.querySelector('select'),
 						buttons = el.querySelectorAll('button');
 					const p = { el, cv, data, kind, caption: el.lastChild };
+					const footer = document.createElement('div');
+					footer.className = 'footer12';
+					p.caption.replaceWith(footer);
+					p.clock = document.createElement('button');
+					p.clock.onclick = () => clock12(p);
+					footer.append(p.clock, p.caption);
 					panes.push(p);
 					function reset() {
 						p.roll = 0;
 						p.zoom = 1;
 						p.mode = types7.indexOf(p.kind);
+						p.flat12 = false;
 						p.list = [];
 						p.detail = '';
 						p.anchor = null;
@@ -6480,9 +6648,11 @@
 						p.cv.setAttribute(
 							'aria-label',
 							p.kind +
-								([21, 23, 25, 26, 28].includes(p.mode)
-									? ' · drag or use arrow keys to change time'
-									: ' · drag or use arrow keys to rotate')
+								([21, 28].includes(p.mode)
+									? ' · drag to rotate the spatial view, arrow keys to change time'
+									: [23, 25, 26].includes(p.mode)
+										? ' · drag or use arrow keys to change time'
+										: ' · drag or use arrow keys to rotate')
 						);
 						p.cv.hidden = p.mode > 8 && p.mode < 15;
 						data.hidden = !cv.hidden;
@@ -6492,8 +6662,7 @@
 					}
 					reset();
 					if (restore && saved7.settings?.[i]) Object.assign(p, settings8(saved7.settings[i]));
-					if (restore && saved7.cameras?.[i]?.every(Number.isFinite))
-						[p.roll, p.yaw, p.zoom] = saved7.cameras[i];
+					if (restore && saved7.cameras?.[i]?.every(Number.isFinite)) [p.roll, p.yaw, p.zoom] = saved7.cameras[i];
 					if (kinds && old[i]?.kind === kind) for (let k of ['roll', 'yaw', 'zoom']) p[k] = old[i][k];
 					picker.onchange = () => {
 						remember8();
@@ -6646,7 +6815,7 @@
 							p.localPin = unpack(b);
 							render();
 						} else if (b.dataset.index && p.soloPlanet) activate8(p, { i: +b.dataset.index });
-						else if (b.dataset.time) time8(p, +b.dataset.time);
+						else if (b.dataset.time) preview12(p, { t: +b.dataset.time, text: b.innerText });
 						else if (b.dataset.link) pin(unpack(b));
 						else if (b.dataset.index) select7(+b.dataset.index);
 						else if (b.dataset.event) context8(p, () => window7(p.contacts[+b.dataset.event], p));
@@ -6744,7 +6913,8 @@
 			ctx.clearRect(0, 0, W, H);
 			if (mode >= 19)
 				scene11(p, ctx, W, H, sky, colors, {
-					aspectNames,
+					chartData, orbs, houses,
+					pass12, local12, footprint12, pinned,
 					birth,
 					clamp,
 					dark,
@@ -7171,7 +7341,7 @@
 					(b) =>
 						(b.onclick = () => {
 							$('lab').close();
-							if (pane) time8(pane, +b.dataset.time);
+							if (pane) preview12(pane, { t: +b.dataset.time, contact: e });
 							else {
 								pin(e);
 								go(+b.dataset.time);
@@ -7300,7 +7470,7 @@
 				cells = [];
 			rows.forEach((p, i) =>
 				pointsNatal.forEach((q, j) => {
-					if (isNatal && j >= i) return;
+					if (isNatal && (j >= i || (i===12 && j===11))) return;
 					let d = difference(p.lon, q.lon),
 						a = hitAngle(Math.abs(d));
 					if (a === undefined) return;
@@ -8275,6 +8445,19 @@
 			actions = [];
 			const btn = (text, fn, cls = 'entry', attrs = '') =>
 				`<button class="${cls}" data-act="${actions.push(fn) - 1}" ${attrs}>${text}</button>`;
+			const instrument12 = (name, i = -1) =>
+				btn(
+					'Explore ' + name + ' ↗',
+					() => {
+						stop();
+						pinned = focusEvent = null;
+						focusPoint = -1;
+						selected = i;
+						layout7('Custom', [name, 'Wheel', 'Aspect Timeline', 'Year Ring']);
+						window.scrollTo(0, 0);
+					},
+					'link'
+				);
 			const card = (title, content, cls = '') => `<article class="${cls}"><h3>${title}</h3>${content}</article>`;
 			const art = (body) =>
 				`<svg class="art" aria-hidden="true" viewBox="-100 -65 200 130" fill="none" stroke="currentColor">${body}</svg>`;
@@ -8690,7 +8873,7 @@
 									future.map(eventRow).join('')
 							),
 						'link'
-					),
+					) + instrument12('Aspect Loom'),
 				'double tall'
 			);
 			const a = (sky[1].lon - sky[0].lon + 360) % 360,
@@ -8853,7 +9036,7 @@
 						'tile center'
 					) +
 					'<div>' +
-					cycles.slice(0, 4).map(cycleRow).join('') +
+					cycles.slice(0, 4).map(cycleRow).join('') + instrument12('Retrograde Loop',cycles[0]?.i ?? 2) +
 					'</div></div>',
 				'double'
 			);
@@ -9025,7 +9208,7 @@
 					.join('') || '<p>No contacts within 3° in the next three years.</p>';
 			html += card(
 				'Eclipses near natal points',
-				nearEclipses + btn('Three-year timeline ↗', eclipses, 'link'),
+				nearEclipses + btn('Three-year timeline ↗', eclipses, 'link') + instrument12('Eclipse Path'),
 				'double'
 			);
 			if (!returnCache || returnCache.birth !== birth || moment < returnCache.from || moment >= returnCache.t)

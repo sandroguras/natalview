@@ -1,4 +1,4 @@
-# NatalView Time Explorer V11
+# NatalView Time Explorer V12
 
 Standalone English prototype. It is outside the SvelteKit application and its deployment routes. From the repository root with the locked npm dependencies installed, run
 
@@ -23,18 +23,25 @@ Open `.cache/Time-Explorer.html` locally. An optional first argument to the buil
 - Right-click a scene for point actions. Use the Wheel gear for a minimal display or toggle individual rings. Threads offers 10, 30 and 100 years. The transport includes UTC time, hour and day windows and minute and hour playback speeds.
 - Readings combine conventional astrological themes with measured angles and calculated events. The sign-change scan samples every day (six hours for the Moon) and may miss a very brief reversal near a boundary.
 
-## V11 instruments
+## V12 interactions
 
-**Instruments** and **Cycles** are four-pane presets. Use the view selector for all 29 views, including Double Helix and 90° Dial. Hover over a marker for its value. Click dated markers to move the clock, or open the caption to navigate by keyboard.
+- Each pane shows its clock and UTC date. Select the date to follow the timeline, lock the current time or return to natal positions. Dated markers open an event preview. Preview here locks the chosen pane. Move linked timeline moves the shared clock and includes that pane. Either action switches a natal event pane to Transits. Independent planet filters remain local.
+- The Coming up, Retrograde and Eclipses cards open four related views. Select a ribbon or Year Ring contact to carry the planet and aspect into the Wheel and Aspect Timeline. Open the caption for the Loom timeline, globe projection switch and keyboard event navigation.
+- The Wheel inspector ranks contacts by closeness relative to the configured orb. Each listed factor adds 0.18 to the score. Factors include a gap under one degree, involvement of the Sun, Moon or an angle, a slow transit and applying motion. These are interpretive weights. Entry and exit times use a bounded sampled search and may miss brief reversals or very long windows.
+- Eclipse Path uses the selected chart coordinates, with zero elevation, for Swiss Ephemeris local circumstances. The shaded region estimates the penumbra from 48 bearings at the indicated time. The outline is omitted when it crosses the projection seam or globe edge. The map is an overview. Use the inspector for local visibility.
+
+## Instruments
+
+**Instruments** and **Cycles** are four-pane presets. Use the view selector for all 29 views, including Double Helix and 90° Dial. Hover over a marker for its value. Click dated markers to preview a time, or open the caption to navigate by keyboard.
 
 | View | What it shows |
 | --- | --- |
 | 3D Chart | A tilted projection of zodiac longitude with magnified ecliptic latitude. Composite and solar arc use a common plane. |
 | Life Tunnel | A century of sampled outer-planet longitudes, with decade markers. |
-| Aspect Loom | Exact major contacts of moving Jupiter through Pluto with natal Sun through Saturn. Choose a single natal planet to filter. Thread widths are decorative. |
+| Aspect Loom | Exact major contacts of moving Jupiter through Pluto with natal Sun through Saturn. Choose a single natal planet to filter. The timeline spans the configured orb around each exact contact. In spatial mode the height separates ribbons by date. |
 | 90° Dial | Fourth harmonic with a 2° highlight threshold in the original longitude. |
 | Double Helix | A shared outer planet at equal ages in two charts. Add the second chart via Charts. |
-| Year Ring | Lunar quarters and major outer-planet contacts in the selected UTC year. |
+| Year Ring | Lunar quarters and major outer-planet contacts with sampled longitude trajectories in the selected UTC year. |
 | Birthday Stairs | Nine consecutive solar returns with Moon signs. Returns can fall in the same calendar year. |
 | Retrograde Loop | Apparent longitude and latitude through an upcoming or current reversal. Select Mercury through Pluto. |
 | Solar System | Heliocentric longitudes with compressed distances. Each guide represents the current radius. |
@@ -50,6 +57,6 @@ Secondary progressions advance one day per 365.2422 days of life. Solar arc appl
 
 ## Interpretation and scope
 
-The Rose projects geocentric Cartesian vectors in AU and joins successive local minima. Its heliocentric mode plots the orbits of Earth and the selected planet with chords between simultaneous positions. Threads uses sampled outer-planet tracks and 365.25-day years. House widths follow the selected cusp system. The timeline plots absolute deviation from the aspect, capped at three orb widths. Eclipse times are global maxima, not local visibility forecasts. Cycles uses a ten-year window and may have no crossings for a slow pair. Timings are numerical estimates for smooth planetary ephemerides.
+The Rose projects geocentric Cartesian vectors in AU and joins successive local minima. Its heliocentric mode plots the orbits of Earth and the selected planet with chords between simultaneous positions. Threads uses sampled outer-planet tracks and 365.25-day years. House widths follow the selected cusp system. The timeline plots absolute deviation from the aspect, capped at three orb widths. Eclipse Atlas times are global maxima. Eclipse Path reports local visibility separately. Cycles uses a ten-year window and may have no crossings for a slow pair. Timings are numerical estimates for smooth planetary ephemerides.
 
 WebGL2 supplies the solid geometry in the workspace. Canvas draws labels and analytical plots and provides line projections when WebGL2 is unavailable. The standalone prototype uses synthetic sample data and English labels. It has no server-side chart storage.
