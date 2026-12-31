@@ -353,6 +353,8 @@ const ja: Messages = {
 		south: 'サウスノード'
 	},
 	profections: {
+		overview: '時期の概要',
+		zoom: '時間スケール',
 		title: '年プロフェクション',
 		age: '年齢',
 		ruler: '年の支配星',

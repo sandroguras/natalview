@@ -393,6 +393,8 @@ const uk: Messages = {
 		south: 'Південний вузол'
 	},
 	profections: {
+		overview: 'Огляд періодів',
+		zoom: 'Масштаб часу',
 		title: 'Річні профекції',
 		age: 'Вік',
 		ruler: 'Управитель року',

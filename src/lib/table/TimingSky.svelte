@@ -18,9 +18,18 @@
 	/** The ephemeris range offered here: 2 January 1800 through the end of 31 December 2399, UTC. */
 	const FROM = julianDayUT(1800, 1, 2, 0);
 	const UNTIL = julianDayUT(2400, 1, 1, 0);
+	/** Where the chart opens by itself: wide enough for the side column, high enough for the whole wheel. */
+	const ROOMY = '(min-width: 80em) and (min-height: 45em)';
 
 	const m = $derived(i18n.m);
 	let open = $state(false);
+	/** Set the first time the panel around this one opens. After that only the reader opens or closes the chart. */
+	let decided = false;
+	$effect(() => {
+		if (!active || decided) return;
+		decided = true;
+		if (matchMedia(ROOMY).matches) open = true;
+	});
 	let ReturnCharts = $state.raw<typeof ReturnChartsComponent | null>(null);
 	let loadFailed = $state(false);
 
@@ -47,8 +56,8 @@
 		})
 	);
 
-	async function toggle(isOpen: boolean) {
-		open = isOpen;
+	/** Runs on the toggle event, which the browser also sends when the chart opens by itself. */
+	async function load(isOpen: boolean) {
 		if (!isOpen || ReturnCharts) return;
 		loadFailed = false;
 		try {
@@ -59,7 +68,7 @@
 	}
 </script>
 
-<details class="timing-sky" ontoggle={(e) => toggle(e.currentTarget.open)}>
+<details class="timing-sky" bind:open ontoggle={(e) => load(e.currentTarget.open)}>
 	<summary>
 		<span class="title">{m.releasing.chart}</span>
 		<time datetime={instant.toISOString()}>{format.format(instant)} UTC</time>
@@ -74,7 +83,7 @@
 			<p role="alert">{m.errors.calculation}</p>
 		{:else if ReturnCharts}
 			<div class="charts">
-				<ReturnCharts natal={chart} returned={selected} body="sun" returnedLabel={m.releasing.chart} />
+				<ReturnCharts natal={chart} returned={selected} body="sun" returnedLabel={m.releasing.chart} compact />
 			</div>
 		{:else}
 			<p role="status">{m.table.calculating}</p>

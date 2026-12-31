@@ -128,3 +128,11 @@ The SvelteKit timing panel now links annual and monthly profections, Firdaria, f
 Synthetic tests cover the Capricorn subdivisions and Virgo to Pisces jump in [two published examples](https://www.astro.com/astrology/tma_article190314_e.htm). Chrome checks covered 13 languages plus unknown time, both themes, desktop and 320px. The two live tabs used different examples. This was a layout and controls comparison, with no numerical parity claim.
 
 SkyStudio keeps a vertical cursor across its timing rows, two other visualizations, tool rails and AC/MC tracks visible at once. The app stacks sections vertically and each releasing row expands its own parent period. Keep that drill-down for phones. Prioritize a synchronized desktop overview with a persistent time control, then linked progression and solar arc comparisons and condition search. Preserve the navy and gold palette. Use one chevron style and keep focus on the boundary controls.
+
+## V95 synchronized desktop timing workspace
+
+The app now aligns eight rows on a single UTC cursor beside the live wheel. The five scales run from ten years to one day. Arrow keys step, Page Up and Page Down move farther, and Home and End select the edges of the visible interval. Tap or drag across the bands. Changing the night order, lot or year length updates the overview at the same minute. Dense rows show the current period over hatching until you zoom in. Lunar node periods have no subperiod.
+
+On desktop the date controls and comparison panel stay within reach while scrolling. The narrower comparison uses a sky and natal switch. Phones keep a compact date and slider above the single column. The separate Returns view retains its paired wheels.
+
+Local checks covered a synthetic night chart with both node orders, a jump to the opposite sign, both year lengths, wheel switching, mouse dragging, emulated phone taps and keyboard input. Chrome passed the timing and return suites across 13 locales and an unknown birth time. Physical phone gestures remain unverified. The app still lacks the reference's simultaneous tunnel pane and bottom AC/MC tracks. Next integrate progressions and solar arcs with the same selected time.

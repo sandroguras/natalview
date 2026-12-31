@@ -366,6 +366,8 @@ const en = {
 		south: 'South Node'
 	},
 	profections: {
+		overview: 'Timing overview',
+		zoom: 'Time scale',
 		title: 'Annual profections',
 		age: 'Age',
 		ruler: 'Ruler of the year',

@@ -411,6 +411,8 @@ const fr: Messages = {
 		south: 'Nœud Sud'
 	},
 	profections: {
+		overview: 'Vue chronologique',
+		zoom: 'Échelle de temps',
 		title: 'Profections annuelles',
 		age: 'Âge',
 		ruler: 'Maître de l’année',

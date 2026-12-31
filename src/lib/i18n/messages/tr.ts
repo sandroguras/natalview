@@ -371,6 +371,8 @@ const tr: Messages = {
 		south: 'Güney Düğümü'
 	},
 	profections: {
+		overview: 'Dönemlere genel bakış',
+		zoom: 'Zaman ölçeği',
 		title: 'Yıllık profeksiyonlar',
 		age: 'Yaş',
 		ruler: 'Yılın yöneticisi',

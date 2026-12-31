@@ -403,6 +403,8 @@ const de: Messages = {
 		south: 'Südlicher Mondknoten'
 	},
 	profections: {
+		overview: 'Zeitübersicht',
+		zoom: 'Zeitskala',
 		title: 'Jahresprofektionen',
 		age: 'Alter',
 		ruler: 'Jahresherrscher',

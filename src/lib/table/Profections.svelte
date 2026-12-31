@@ -1,6 +1,7 @@
 <script lang="ts">
 	import Firdaria from './Firdaria.svelte';
 	import Releasing from './Releasing.svelte';
+	import TimingOverview from './TimingOverview.svelte';
 	import TimingSky from './TimingSky.svelte';
 	import { BODY_GLYPHS, SIGN_GLYPHS } from '$lib/astro/glyphs';
 	import { useSky } from '$lib/transits/context';
@@ -8,6 +9,8 @@
 	import TimelineRange from '$lib/transits/TimelineRange.svelte';
 	import { cursorAt, fromMinute, monthStart, toMinute } from '$lib/astro/profectionCursor';
 	import { birthday, MAX_PROFECTION_AGE, profectionYear, type ProfectionPeriod } from '$lib/astro/profections';
+	import type { NodeOrder } from '$lib/astro/firdaria';
+	import type { Lot } from '$lib/astro/releasing';
 	import type { Chart } from '$lib/astro/types';
 	import { i18n } from '$lib/i18n/locale.svelte';
 	import { LOCALE_INFO } from '$lib/i18n/locales';
@@ -30,6 +33,14 @@
 	const leap = $derived(instant(birth).getUTCMonth() === 1 && instant(birth).getUTCDate() === 29);
 	let open = $state(false);
 	let clock = $state(now());
+	/** Method choices, set in Firdaria and Releasing and followed by the overview. */
+	let nodes = $state<NodeOrder>('late');
+	let lot = $state<Lot>('spirit');
+	let yearDays = $state<360 | 365.25>(360);
+	/** Measured, as both change with wrapping and language. On narrow panels only the track and its timestamp stick (see the styles). */
+	let toolbarHeight = $state(0);
+	let trackHeight = $state(0);
+	const barHeight = $derived(Math.max(toolbarHeight, trackHeight));
 	const getSky = useSky();
 	const sky = $derived(getSky());
 	let selected = $state<number | 'today' | null>(null);
@@ -123,6 +134,7 @@
 
 <details
 	class="profections"
+	style:--bar="{barHeight}px"
 	ontoggle={(e) => {
 		open = e.currentTarget.open;
 		clock = now();
@@ -144,106 +156,133 @@
 	{:else if clock < birth && moment < birth}
 		<p>{copy.before}</p>
 	{:else}
-		<div class="nav">
-			<button type="button" aria-label={copy.previous} disabled={age === 0} onclick={() => choose(age - 1)}>
-				<TimelineChevron to="earlier" />
-			</button>
-			<button type="button" onclick={() => choose(null)}>{copy.current}</button>
-			<button
-				type="button"
-				aria-label={copy.next}
-				disabled={age === MAX_PROFECTION_AGE}
-				onclick={() => choose(age + 1)}
-			>
-				<TimelineChevron to="later" />
-			</button>
-		</div>
-		<div class="scrub">
-			<label>
-				{m.form.date} · {m.form.time} (UTC)
-				<input
-					type="datetime-local"
-					min={toMinute(first)}
-					max={toMinute(last)}
-					{value}
-					onchange={(e) => {
-						if (e.currentTarget.validity.valid && e.currentTarget.value) enter(e.currentTarget);
+		<div class="toolbar" bind:offsetHeight={toolbarHeight}>
+			<!-- aria-disabled, not disabled: reaching the first or last year must not drop the keyboard focus. -->
+			<div class="nav">
+				<button
+					type="button"
+					aria-label={copy.previous}
+					aria-disabled={age === 0}
+					onclick={() => {
+						if (age > 0) choose(age - 1);
 					}}
-					onblur={(e) => enter(e.currentTarget)}
-					onkeydown={(e) => {
-						if (e.key === 'Enter') enter(e.currentTarget);
-					}}
-				/>
-			</label>
-			{#if skyAvailable}
-				<button type="button" aria-pressed={following} onclick={() => (selected = null)}>
-					{m.sky.yourSky}
+				>
+					<TimelineChevron to="earlier" />
 				</button>
-			{/if}
-			<div class="track">
-				<div class="signs" aria-hidden="true">
-					{#each year.months as span, i (span.start)}
-						<span class="sym" class:active={cursor.part === i}>{SIGN_GLYPHS[span.sign]}</span>
-					{/each}
+				<button type="button" onclick={() => choose(null)}>{copy.current}</button>
+				<button
+					type="button"
+					aria-label={copy.next}
+					aria-disabled={age === MAX_PROFECTION_AGE}
+					onclick={() => {
+						if (age < MAX_PROFECTION_AGE) choose(age + 1);
+					}}
+				>
+					<TimelineChevron to="later" />
+				</button>
+			</div>
+			<div class="scrub">
+				<label>
+					{m.form.date} · {m.form.time} (UTC)
+					<input
+						type="datetime-local"
+						min={toMinute(first)}
+						max={toMinute(last)}
+						{value}
+						onchange={(e) => {
+							if (e.currentTarget.validity.valid && e.currentTarget.value) enter(e.currentTarget);
+						}}
+						onblur={(e) => enter(e.currentTarget)}
+						onkeydown={(e) => {
+							if (e.key === 'Enter') enter(e.currentTarget);
+						}}
+					/>
+				</label>
+				{#if skyAvailable}
+					<button type="button" aria-pressed={following} onclick={() => (selected = null)}>
+						{m.sky.yourSky}
+					</button>
+				{/if}
+				<div class="track" bind:offsetHeight={trackHeight}>
+					<time class="mobile-time" datetime={instant(minute).toISOString()}>
+						{format.format(instant(minute))} UTC
+					</time>
+					<div class="signs" aria-hidden="true">
+						{#each year.months as span, i (span.start)}
+							<span class="sym" class:active={cursor.part === i}>{SIGN_GLYPHS[span.sign]}</span>
+						{/each}
+					</div>
+					<TimelineRange
+						min={0}
+						max={minutesBetween(yearFirst, yearLast)}
+						value={elapsed}
+						label={copy.months}
+						valueText={format.format(instant(minute)) + ' UTC · ' + m.signs[month.sign]}
+						oninput={(minutes) => pin(yearFirst + minutes / 1440)}
+					/>
 				</div>
-				<TimelineRange
-					min={0}
-					max={minutesBetween(yearFirst, yearLast)}
-					value={elapsed}
-					label={copy.months}
-					valueText={format.format(instant(minute)) + ' UTC · ' + m.signs[month.sign]}
-					oninput={(minutes) => pin(yearFirst + minutes / 1440)}
-				/>
 			</div>
 		</div>
-		<TimingSky {chart} moment={minute} active={open} />
-		<div class="columns">
-			<section>
-				<h3>{copy.cycle}</h3>
-				<div class="grid">
-					{#each cycle as n (n)}
-						{@const sign = ((rising ?? 0) + n) % 12}
-						<button
-							type="button"
-							aria-pressed={n === age}
-							aria-label={copy.age + ' ' + n + ' · ' + m.signs[sign]}
-							onclick={() => choose(n)}
-						>
-							<span class="sym" aria-hidden="true">{SIGN_GLYPHS[sign]}</span>{n}
-						</button>
-					{/each}
+		<div class="workspace">
+			<div class="overview">
+				<TimingOverview {chart} moment={minute} choose={pin} {lot} {yearDays} nodeOrder={nodes} />
+			</div>
+
+			<div class="sky">
+				<TimingSky {chart} moment={minute} active={open} />
+			</div>
+			<div class="main">
+				<div class="columns">
+					<section>
+						<h3>{copy.cycle}</h3>
+						<div class="grid">
+							{#each cycle as n (n)}
+								{@const sign = ((rising ?? 0) + n) % 12}
+								<button
+									type="button"
+									aria-pressed={n === age}
+									aria-label={copy.age + ' ' + n + ' · ' + m.signs[sign]}
+									onclick={() => choose(n)}
+								>
+									<span class="sym" aria-hidden="true">{SIGN_GLYPHS[sign]}</span>{n}
+								</button>
+							{/each}
+						</div>
+						<div aria-live="polite">{@render period(year, copy.ruler)}</div>
+					</section>
+					<section>
+						<h3>{copy.months}</h3>
+						<div class="grid">
+							{#each year.months as segment, i (segment.start)}
+								<button
+									type="button"
+									aria-pressed={month === segment}
+									aria-label={copy.months + ' ' + (i + 1) + ' · ' + m.signs[segment.sign]}
+									onclick={() => pin(segment.start)}
+								>
+									<span class="sym" aria-hidden="true">{SIGN_GLYPHS[segment.sign]}</span>{i + 1}
+								</button>
+							{/each}
+						</div>
+						<div aria-live="polite">{@render period(month, copy.monthRuler)}</div>
+					</section>
 				</div>
-				<div aria-live="polite">{@render period(year, copy.ruler)}</div>
-			</section>
-			<section>
-				<h3>{copy.months}</h3>
-				<div class="grid">
-					{#each year.months as segment, i (segment.start)}
-						<button
-							type="button"
-							aria-pressed={month === segment}
-							aria-label={copy.months + ' ' + (i + 1) + ' · ' + m.signs[segment.sign]}
-							onclick={() => pin(segment.start)}
-						>
-							<span class="sym" aria-hidden="true">{SIGN_GLYPHS[segment.sign]}</span>{i + 1}
-						</button>
-					{/each}
-				</div>
-				<div aria-live="polite">{@render period(month, copy.monthRuler)}</div>
-			</section>
+				<p>
+					{copy.method}{#if leap}
+						{copy.leap}{/if}
+				</p>
+				<Firdaria {chart} moment={minute} choose={pin} bind:nodes />
+				<Releasing {chart} moment={minute} choose={pin} bind:lot bind:yearDays />
+			</div>
 		</div>
-		<p>
-			{copy.method}{#if leap}
-				{copy.leap}{/if}
-		</p>
-		<Firdaria {chart} moment={minute} choose={pin} />
-		<Releasing {chart} moment={minute} choose={pin} />
 	{/if}
 </details>
 
 <style>
 	.profections {
 		container-type: inline-size;
+		/* Keeps the toolbar's z-index inside this panel. */
+		isolation: isolate;
 		margin-top: 1.5rem;
 		border: 1px solid var(--line);
 		border-radius: var(--menu-radius);
@@ -280,9 +319,20 @@
 	[open] .chevron {
 		transform: rotate(180deg);
 	}
+	/* Opaque and as wide as the panel, so nothing shows through or beside it while it sticks. */
+	.toolbar {
+		z-index: 3;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: end;
+		gap: 0.5rem 1.25rem;
+		margin: 0.5rem -1rem 1rem;
+		padding: 0.5rem 1rem;
+		background: var(--panel);
+		border-block: 1px solid var(--line);
+	}
 	.nav {
 		justify-content: center;
-		margin: 0.75rem 0;
 		gap: 0.5rem;
 		flex-wrap: nowrap;
 	}
@@ -305,12 +355,12 @@
 		transform: none;
 	}
 	button[aria-pressed='true'],
-	button:enabled:hover {
+	button:not([aria-disabled='true']):hover {
 		color: var(--metal);
 		background: var(--glow);
 		border-color: var(--metal);
 	}
-	button:disabled {
+	button[aria-disabled='true'] {
 		opacity: 0.5;
 		cursor: default;
 	}
@@ -320,12 +370,14 @@
 	}
 	.scrub {
 		display: flex;
-		align-items: center;
+		flex: 1 1 44rem;
+		align-items: end;
 		flex-wrap: wrap;
-		gap: 0.625rem 1rem;
-		padding-block: 0.875rem;
-		margin-bottom: 1rem;
-		border-block: 1px solid var(--line);
+		gap: 0.5rem 1rem;
+		min-width: 0;
+	}
+	.scrub > button {
+		padding-inline: 0.75rem;
 	}
 	.scrub label {
 		display: grid;
@@ -353,8 +405,11 @@
 	}
 	.track {
 		--range-surface: var(--panel);
-		flex: 1 1 22rem;
+		flex: 1 1 16rem;
 		min-width: 0;
+	}
+	.mobile-time {
+		display: none;
 	}
 	.signs {
 		display: grid;
@@ -369,6 +424,21 @@
 		color: var(--metal);
 		background: var(--glow);
 		border-radius: var(--chip-radius);
+	}
+	.overview {
+		min-width: 0;
+	}
+	.workspace {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.sky {
+		min-width: 0;
+	}
+	/* Its own container: the year and month grids follow this column's width, not the whole panel's. */
+	.main {
+		container-type: inline-size;
+		min-width: 0;
 	}
 	.columns {
 		display: grid;
@@ -411,10 +481,110 @@
 		font-size: 0.875rem;
 		margin: 1rem 0 0.5rem;
 	}
-	@container (max-width: 42rem) {
+	/* Narrow panels: the toolbar's boxes dissolve, so the buttons and the date scroll away and only the track and its timestamp stick.
+	   The whole toolbar would cover about a third of a phone. */
+	@container (max-width: 48rem) {
+		.mobile-time {
+			display: block;
+			text-align: center;
+			font: 500 0.8125rem/1.5 var(--sans);
+			font-variant-numeric: tabular-nums;
+			color: var(--metal);
+			margin-bottom: 0.25rem;
+		}
+		.toolbar,
+		.scrub {
+			display: contents;
+		}
+		.nav {
+			margin-block: 0.75rem;
+		}
+		.scrub > button {
+			display: block;
+			width: 100%;
+			margin-top: 0.625rem;
+		}
+		.track {
+			z-index: 3;
+			margin: 0.625rem -1rem 1rem;
+			padding: 0.375rem 1rem 0;
+			background: var(--panel);
+			border-block: 1px solid var(--line);
+		}
+	}
+	@container (min-width: 64rem) {
+		.workspace {
+			grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+			column-gap: 1.5rem;
+		}
+		.overview {
+			grid-area: 1 / 1;
+		}
+		.main {
+			grid-area: 2 / 1;
+		}
+		.sky {
+			grid-row: 1 / span 2;
+			grid-column: 2;
+			align-self: start;
+		}
+	}
+	@container (min-width: 64rem) {
+		.workspace:has(.sky :global(details:not([open]))) .sky {
+			grid-row: 1;
+		}
+		.workspace:has(.sky :global(details:not([open]))) .main {
+			grid-column: 1 / -1;
+		}
+	}
+	/* Room for both wheels side by side (ReturnCharts needs 40rem inside), with Firdaria still at its wide layout. */
+	@container (min-width: 87rem) {
+		.workspace {
+			grid-template-columns: minmax(0, 1fr) 43rem;
+		}
+	}
+	/* Nothing sticks on short screens (a phone on its side, a zoomed page). */
+	@media (min-height: 30em) {
+		.overview :global(:is(a, button, input, select, summary, [tabindex])),
+		.workspace :global(:is(a, button, input, select, summary, [tabindex])) {
+			/* Focus moving backwards must not land under the bar. */
+			scroll-margin-top: calc(var(--bar) + 0.5rem);
+		}
+		@container (max-width: 48rem) {
+			.track {
+				position: sticky;
+				top: 0;
+			}
+		}
+	}
+	@media (min-height: 40em) {
+		.toolbar {
+			position: sticky;
+			top: 0;
+		}
+		@container (min-width: 64rem) {
+			/* Scrolls by itself when the open wheels are taller than the screen. The padding leaves room for focus rings. */
+			.sky {
+				position: sticky;
+				top: calc(var(--bar) + 0.5rem);
+				max-height: calc(100svh - var(--bar) - 1rem);
+				margin: -0.25rem;
+				padding: 0.25rem;
+				overflow-y: auto;
+				scrollbar-width: thin;
+			}
+			.sky :global(:is(a, button, input, select, summary, [tabindex])) {
+				scroll-margin-top: 0.5rem;
+			}
+		}
+	}
+	/* Two grids of six 2.75rem buttons need this much. */
+	@container (max-width: 38.5rem) {
 		.columns {
 			grid-template-columns: minmax(0, 1fr);
 		}
+	}
+	@container (max-width: 42rem) {
 		summary {
 			display: grid;
 			grid-template-columns: 1fr auto;

@@ -9,20 +9,20 @@
 	import { GRAHA_GLYPHS } from '$lib/vedic/glyphs';
 
 	interface Props {
+		nodes: NodeOrder;
 		chart: Chart;
 		/** Selected UTC Julian day. */
 		moment: number;
 		/** Pins the shared cursor to a UTC Julian day. */
 		choose: (jd: number) => void;
 	}
-	let { chart, moment, choose }: Props = $props();
+	let { chart, moment, choose, nodes = $bindable() }: Props = $props();
 
 	const id = $props.id();
 	const m = $derived(i18n.m);
 	const copy = $derived(m.firdaria);
 	const birth = $derived(chart.input.jdUT);
 	const day = $derived(isDayChart(chart));
-	let nodes = $state<NodeOrder>('late');
 
 	const cursor = $derived(cursorAt(birth, moment).jd);
 	const now = $derived(day === null ? null : firdariaAt(birth, day, nodes, cursor));

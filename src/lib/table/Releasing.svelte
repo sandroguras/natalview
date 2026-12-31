@@ -9,13 +9,15 @@
 	import TimelineChevron from '$lib/transits/TimelineChevron.svelte';
 
 	interface Props {
+		yearDays: (typeof YEAR_LENGTHS)[number];
+		lot: Lot;
 		chart: Chart;
 		/** Selected UTC Julian day. */
 		moment: number;
 		/** Pins the shared cursor to a UTC Julian day. */
 		choose: (jd: number) => void;
 	}
-	let { chart, moment, choose }: Props = $props();
+	let { chart, moment, choose, lot = $bindable(), yearDays = $bindable() }: Props = $props();
 
 	const LOTS: readonly Lot[] = ['spirit', 'fortune'];
 	const YEAR_LENGTHS = [360, 365.25] as const;
@@ -32,8 +34,6 @@
 	const copy = $derived(m.releasing);
 	const intl = $derived(LOCALE_INFO[i18n.locale].intl);
 	const birth = $derived(chart.input.jdUT);
-	let lot = $state<Lot>('spirit');
-	let yearDays = $state<(typeof YEAR_LENGTHS)[number]>(360);
 
 	const cursor = $derived(cursorAt(birth, moment).jd);
 	// The shared cursor stops at age 201: offer only the periods it can reach.

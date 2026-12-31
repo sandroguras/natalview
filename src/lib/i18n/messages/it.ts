@@ -386,6 +386,8 @@ const it: Messages = {
 		south: 'Nodo Sud'
 	},
 	profections: {
+		overview: 'Panoramica temporale',
+		zoom: 'Scala temporale',
 		title: 'Profezioni annuali',
 		age: 'Età',
 		ruler: 'Signore dell’anno',

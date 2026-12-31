@@ -10,8 +10,14 @@
 		returned: Chart;
 		body: BodyId;
 		returnedLabel?: string;
+		/** Wheels first, and one at a time where two do not fit side by side. For the timing panel's narrow column. */
+		compact?: boolean;
 	}
-	let { natal, returned, body: focusBody, returnedLabel }: Props = $props();
+	let { natal, returned, body: focusBody, returnedLabel, compact = false }: Props = $props();
+
+	type View = 'natal' | 'returned';
+	/** The wheel a narrow compact layout shows. The other one stays in the page, hidden by the stylesheet. */
+	let view = $state<View>('returned');
 
 	/** The square viewBox: the 1000-unit wheel of polar(), with room around it for the names of the angles. */
 	const VIEW = { min: -60, size: 1120 };
@@ -118,9 +124,9 @@
 	}
 </script>
 
-{#snippet readout(label: string, points: Point[])}
+{#snippet readout(key: View, label: string, points: Point[])}
 	{@const point = points.find((p) => p.id === selected)}
-	<div class="readout">
+	<div class="readout" class:inactive={compact && key !== view}>
 		<span class="label">{label}</span>
 		{#if point}
 			<strong>
@@ -128,7 +134,7 @@
 				<span class="sym {elementOf(point.sign)}" aria-hidden="true">{SIGN_GLYPHS[point.sign]}</span>
 				{m.signs[point.sign]}
 			</strong>
-			{#if point.house !== null || point.retrograde}
+			{#if compact || point.house !== null || point.retrograde}
 				<span class="more">
 					{#if point.house !== null}<span>{m.table.house(point.house)}</span>{/if}
 					{#if point.retrograde}<span>{m.table.retrograde}</span>{/if}
@@ -140,11 +146,11 @@
 	</div>
 {/snippet}
 
-{#snippet wheelFigure(key: string, label: string, wheel: Layout)}
+{#snippet wheelFigure(key: View, label: string, wheel: Layout)}
 	{@const point = wheel.points.find((p) => p.id === selected)}
-	<figure>
+	<figure class:inactive={compact && key !== view}>
 		<figcaption id="{id}-{key}">{label}</figcaption>
-		<!-- The buttons above do the same for the keyboard and screen readers. -->
+		<!-- The body buttons do the same for the keyboard and screen readers. -->
 		<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions -->
 		<svg
 			viewBox="{VIEW.min} {VIEW.min} {VIEW.size} {VIEW.size}"
@@ -220,7 +226,11 @@
 	</figure>
 {/snippet}
 
-<div class="returns">
+{#snippet viewButton(key: View, label: string)}
+	<button type="button" aria-pressed={view === key} onclick={() => (view = key)}>{label}</button>
+{/snippet}
+
+{#snippet bodyPicker()}
 	<div class="bodies" role="group" aria-label="{m.returns.natal} · {comparisonLabel}">
 		{#each ids as body (body)}
 			{@const glyph = BODY_GLYPHS[body]}
@@ -235,19 +245,39 @@
 			</button>
 		{/each}
 	</div>
+{/snippet}
 
+{#snippet selection()}
 	<div class="selection" aria-live="polite" aria-atomic="true">
 		<div class="name">{m.bodies[selected]}</div>
 		<div class="columns">
-			{@render readout(m.returns.natal, natal.points)}
-			{@render readout(comparisonLabel, returned.points)}
+			{@render readout('natal', m.returns.natal, natal.points)}
+			{@render readout('returned', comparisonLabel, returned.points)}
 		</div>
 	</div>
+{/snippet}
 
-	<div class="columns wheels">
+{#snippet wheels()}
+	<div class="columns wheels" data-view={compact ? view : undefined}>
 		{@render wheelFigure('natal', m.returns.natal, natalWheel)}
 		{@render wheelFigure('returned', comparisonLabel, returnedWheel)}
 	</div>
+{/snippet}
+
+<div class="returns" class:compact>
+	{#if compact}
+		<div class="views" role="group" aria-label="{comparisonLabel} · {m.returns.natal}">
+			{@render viewButton('returned', comparisonLabel)}
+			{@render viewButton('natal', m.returns.natal)}
+		</div>
+		{@render wheels()}
+		{@render bodyPicker()}
+		{@render selection()}
+	{:else}
+		{@render bodyPicker()}
+		{@render selection()}
+		{@render wheels()}
+	{/if}
 </div>
 
 <style>
@@ -432,9 +462,50 @@
 		font-size: 60px;
 		font-weight: 500;
 	}
+	/* Only where a single wheel is shown, below. */
+	.views {
+		display: none;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 0.375rem;
+	}
+	.compact .wheels,
+	.compact .bodies,
+	.compact .selection {
+		margin-top: 0.75rem;
+	}
+	/* Kept when empty, so that choosing another body does not change the height. */
+	.compact .more {
+		min-height: 1.5em;
+	}
 	@container (max-width: 40rem) {
 		.wheels {
 			grid-template-columns: minmax(0, 1fr);
+		}
+		.views {
+			display: grid;
+		}
+		.compact .columns {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		.compact .inactive {
+			display: none;
+		}
+		/* Leaves room in the window for the buttons and the position around the wheel. */
+		.compact svg {
+			max-width: max(18rem, min(36rem, 100svh - 26rem));
+		}
+		.compact :is(figure, .readout) {
+			position: relative;
+		}
+		/* The pressed button already names the wheel. Screen readers still get these. */
+		.compact :is(figcaption, .label) {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			margin: 0;
+			overflow: hidden;
+			clip-path: inset(50%);
+			white-space: nowrap;
 		}
 	}
 	@container (max-width: 24rem) {

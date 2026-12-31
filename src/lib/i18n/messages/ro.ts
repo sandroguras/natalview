@@ -400,6 +400,8 @@ const ro: Messages = {
 		south: 'Nodul Sud'
 	},
 	profections: {
+		overview: 'Privire de ansamblu asupra perioadelor',
+		zoom: 'Scară de timp',
 		title: 'Profecții anuale',
 		age: 'Vârstă',
 		ruler: 'Guvernatorul anului',

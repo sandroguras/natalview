@@ -406,6 +406,8 @@ const pl: Messages = {
 		south: 'Węzeł Południowy'
 	},
 	profections: {
+		overview: 'Przegląd okresów',
+		zoom: 'Skala czasu',
 		title: 'Profekcje roczne',
 		age: 'Wiek',
 		ruler: 'Władca roku',

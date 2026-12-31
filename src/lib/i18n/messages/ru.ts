@@ -381,6 +381,8 @@ const ru: Messages = {
 		south: 'Южный узел'
 	},
 	profections: {
+		overview: 'Обзор периодов',
+		zoom: 'Масштаб времени',
 		title: 'Годовые профекции',
 		age: 'Возраст',
 		ruler: 'Управитель года',

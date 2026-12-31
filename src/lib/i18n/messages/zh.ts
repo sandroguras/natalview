@@ -347,6 +347,8 @@ const zh: Messages = {
 		south: '南交点'
 	},
 	profections: {
+		overview: '时期概览',
+		zoom: '时间尺度',
 		title: '年小限',
 		age: '年龄',
 		ruler: '年主星',
