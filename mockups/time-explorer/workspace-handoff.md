@@ -1,4 +1,26 @@
-# V117 standalone workspace handoff
+# NatalView workspace goal
+
+Match Astrocogy SkyStudio across the agreed workflows in visual quality, functionality, interaction, accuracy and ease of use. Keep NatalView’s design and preserve three distinct surfaces — the main calculator, the standalone workspace and the separate detailed dashboard.
+
+## How we work
+
+1. Codex owns priorities, architecture, integration and final review. Pick the most important unresolved user workflow from the comparison. Define the expected outcome and a reproducible check before coding. Group related fixes into one milestone.
+2. Claude leads research, design audits, implementation, debugging, testing and documentation. Divide independent tasks by file ownership and work in parallel. Use available weekly quota information to balance work. Prioritize Claude when it has more capacity. If Claude runs out, record the next action and pause development until its quota resets.
+3. Share only relevant files, changes and test results. Run focused checks during development and full repository verification at milestone close. Keep passing logs quiet. Reuse evidence while it still applies. Repeat screenshots and browser checks when a change or an unresolved question warrants them.
+4. Codex reviews the diff and verifies the affected workflows on desktop and phone, including keyboard, touch, accessibility, themes, localization and calculation checks where relevant. Preserve existing behavior and privacy. Use synthetic charts and exclude private data from logs and evidence.
+5. Commit verified milestones locally. Never push, deploy or publish without explicit authorization. Continue autonomously between milestones. Report significant decisions, verified outcomes and blockers.
+
+## Evidence and completion
+
+Keep one short handoff linking to feature reviews. Record what changed, decisions, open issues and the next priority. For each agreed workflow, compare equivalent inputs and settings in both tools. Record the NatalView revision, SkyStudio observation date or version, steps, expected and observed results, and supporting evidence. Mark each dimension matched, partial, missing or unverified. A visual match alone establishes only appearance.
+
+Finish when all agreed workflows have reproducible evidence of parity across applicable dimensions, the experience is consistent with NatalView and no critical issues remain. Keep unverified claims open.
+
+## Current handoff
+
+V118 added six selectable wheel layers. See [wheel review](wheel-review.md) for verification and outstanding questions. Next, assess zoom, ring order and appearance controls together on desktop and phone.
+
+## V117 baseline
 
 `/workspace/` runs independently. The main calculator links to it with a private chart fragment. Astrocogy evidence comes from the V113 layout comparison at 1605 × 1260 and [earlier notes](competition.md). It doesn't establish matching dates.
 
