@@ -368,6 +368,8 @@ const en = {
 	timingTools: {
 		pin: 'Pin',
 		pinned: 'Pinned',
+		pinPanel: 'Pin panel',
+		unpinPanel: 'Unpin panel',
 		tools: 'Timing tools',
 		settings: 'Chart settings',
 		periods: 'Periods',

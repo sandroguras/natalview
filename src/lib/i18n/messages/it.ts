@@ -388,6 +388,8 @@ const it: Messages = {
 	timingTools: {
 		pin: 'Fissa',
 		pinned: 'In evidenza',
+		pinPanel: 'Fissa pannello',
+		unpinPanel: 'Sblocca pannello',
 		tools: 'Strumenti temporali',
 		settings: 'Impostazioni del tema',
 		periods: 'Periodi',

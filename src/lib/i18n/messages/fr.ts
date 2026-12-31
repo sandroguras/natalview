@@ -413,6 +413,8 @@ const fr: Messages = {
 	timingTools: {
 		pin: 'Épingler',
 		pinned: 'Épinglés',
+		pinPanel: 'Épingler le panneau',
+		unpinPanel: 'Désépingler le panneau',
 		tools: 'Outils temporels',
 		settings: 'Réglages du thème',
 		periods: 'Périodes',

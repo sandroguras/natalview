@@ -284,7 +284,7 @@
 			grid-column: 2;
 		}
 	}
-	@container mini-wheel (min-width: 20rem) {
+	@container mini-wheel (min-width: 16rem) {
 		.methods {
 			display: none;
 		}

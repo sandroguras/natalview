@@ -395,6 +395,8 @@ const uk: Messages = {
 	timingTools: {
 		pin: 'Закріпити',
 		pinned: 'Закріплені',
+		pinPanel: 'Закріпити панель',
+		unpinPanel: 'Відкріпити панель',
 		tools: 'Інструменти часу',
 		settings: 'Налаштування карти',
 		periods: 'Періоди',

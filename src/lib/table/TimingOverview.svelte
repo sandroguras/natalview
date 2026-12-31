@@ -615,7 +615,7 @@
 		}
 	}
 	/* In a secondary desktop pane, keep all eight tracks and the shared draggable cursor. */
-	@container mini-bands (min-width: 20rem) {
+	@container mini-bands (min-width: 16rem) {
 		.head,
 		.caption,
 		.pager,

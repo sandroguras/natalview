@@ -402,6 +402,8 @@ const ro: Messages = {
 	timingTools: {
 		pin: 'Fixează',
 		pinned: 'Fixate',
+		pinPanel: 'Fixează panoul',
+		unpinPanel: 'Anulează fixarea panoului',
 		tools: 'Instrumente de timp',
 		settings: 'Setările hărții',
 		periods: 'Perioade',

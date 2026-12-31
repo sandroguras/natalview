@@ -405,6 +405,8 @@ const de: Messages = {
 	timingTools: {
 		pin: 'Anheften',
 		pinned: 'Angeheftet',
+		pinPanel: 'Panel anheften',
+		unpinPanel: 'Panel lösen',
 		tools: 'Zeitwerkzeuge',
 		settings: 'Horoskopeinstellungen',
 		periods: 'Perioden',

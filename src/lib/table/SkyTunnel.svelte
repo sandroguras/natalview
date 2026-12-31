@@ -123,7 +123,7 @@
 	const view = $derived.by(() => {
 		const r = Math.max(0, Math.min((height - LABEL_ROOM) / 2 - 3, width * 0.3));
 		const x = r + 3;
-		const y = r + 3;
+		const y = (height - LABEL_ROOM) / 2;
 		const farX = width - r * FAR - 6;
 		return { r, x, y, vanishX: (farX - x * FAR) / (1 - FAR) };
 	});

@@ -198,3 +198,13 @@ Chrome checks covered six sets of 14 synthetic flows, with 13 locales and an unk
 Next, give desktop users the option to keep a side panel open while editing and watching the charts. Check that resizing, pinning and unpinning retain the current selection and keep all active controls accessible. Retain temporary drawers on narrow screens.
 
 Local handoff from Codex with Claude Code for the tray, settings and translations.
+
+## V102 · Pinned timing panels
+
+Timing tools and chart settings can stay open while the charts change. A narrow workspace keeps the most recently pinned panel when one fits and uses drawers when neither fits. Widening restores the pins. Only panel order is stored for this preference.
+
+At 1605 × 1260 the local Chrome tab fit both panels, the three linked chart panes and the angle tracks without horizontal overflow. Seven suites of 14 synthetic flows covered all 13 locales and unknown birth time. The resize test selects a time before checking that it survives layout changes because the live clock can advance during the test. Additional interaction checks covered keyboard focus and dismissal. Physical phones, Safari and native translation review remain outstanding.
+
+Next, test a single circular view of moving-to-natal aspects against SkyStudio Connections. Preserve the selected planet and minute and make each line reachable through a keyboard-accessible list.
+
+Local handoff from Codex with Claude Code for the rail component and translations.

@@ -387,6 +387,8 @@ const es: Messages = {
 	timingTools: {
 		pin: 'Fijar',
 		pinned: 'Fijados',
+		pinPanel: 'Fijar panel',
+		unpinPanel: 'Desfijar panel',
 		tools: 'Herramientas de tiempo',
 		settings: 'Ajustes de la carta',
 		periods: 'Períodos',

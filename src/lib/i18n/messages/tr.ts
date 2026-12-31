@@ -373,6 +373,8 @@ const tr: Messages = {
 	timingTools: {
 		pin: 'Sabitle',
 		pinned: 'Sabitlenenler',
+		pinPanel: 'Paneli sabitle',
+		unpinPanel: 'Panel sabitlemesini kaldır',
 		tools: 'Zamanlama araçları',
 		settings: 'Harita ayarları',
 		periods: 'Dönemler',

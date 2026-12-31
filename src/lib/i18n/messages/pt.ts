@@ -388,6 +388,8 @@ const pt: Messages = {
 	timingTools: {
 		pin: 'Fixar',
 		pinned: 'Fixados',
+		pinPanel: 'Fixar painel',
+		unpinPanel: 'Desafixar painel',
 		tools: 'Ferramentas de tempo',
 		settings: 'Configurações do mapa',
 		periods: 'Períodos',

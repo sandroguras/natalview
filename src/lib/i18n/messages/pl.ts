@@ -408,6 +408,8 @@ const pl: Messages = {
 	timingTools: {
 		pin: 'Przypnij',
 		pinned: 'Przypięte',
+		pinPanel: 'Przypnij panel',
+		unpinPanel: 'Odepnij panel',
 		tools: 'Narzędzia czasu',
 		settings: 'Ustawienia horoskopu',
 		periods: 'Okresy',

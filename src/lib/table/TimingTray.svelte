@@ -7,8 +7,11 @@
 		side: 'left' | 'right';
 		title: string;
 		children: Snippet;
+		docked: boolean;
+		canPin: boolean;
+		toggle: () => void;
 	}
-	let { side, title, children }: Props = $props();
+	let { side, title, children, docked, canPin, toggle }: Props = $props();
 
 	const id = $props.id();
 	let trigger = $state<HTMLButtonElement>();
@@ -16,7 +19,14 @@
 	/** The press began on the backdrop. A slider dragged out of the panel and released there must not close it. */
 	let pressedOutside = false;
 
+	export function focus() {
+		trigger?.focus({ preventScroll: true });
+	}
 	function show() {
+		if (docked) {
+			toggle();
+			return;
+		}
 		if (!dialog || dialog.open) return;
 		// Safari does not focus a clicked button, and the dialog returns focus to whatever had it before opening.
 		trigger?.focus({ preventScroll: true });
@@ -34,8 +44,10 @@
 	type="button"
 	class="trigger"
 	bind:this={trigger}
-	aria-label={title}
-	aria-haspopup="dialog"
+	aria-label={docked ? title + ' · ' + i18n.m.timingTools.unpinPanel : title}
+	aria-haspopup={docked ? undefined : 'dialog'}
+	class:docked
+	aria-pressed={docked ? true : undefined}
 	{title}
 	onclick={show}
 >
@@ -66,11 +78,26 @@
 	<div class="panel">
 		<header class="head">
 			<h2 class="title" id="{id}-title">{title}</h2>
+			{#if canPin}
+				<button
+					type="button"
+					class="dismiss pin-panel"
+					aria-label={i18n.m.timingTools.pinPanel}
+					title={i18n.m.timingTools.pinPanel}
+					onclick={toggle}
+				>
+					<svg viewBox="0 0 24 24" aria-hidden="true">
+						<path d="M8 3h8v2l-1 1v5l3 3v1H6v-1l3-3V6L8 5zM12 15v6" />
+					</svg>
+				</button>
+			{/if}
 			<button type="button" class="dismiss" aria-label={i18n.m.reading.close} onclick={close}>
 				<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15" /></svg>
 			</button>
 		</header>
-		<div class="body">{@render children()}</div>
+		<div class="body">
+			{#if !docked}{@render children()}{/if}
+		</div>
 	</div>
 </dialog>
 
@@ -95,6 +122,7 @@
 		padding-inline: 0.75rem;
 		font: 500 0.875rem/1.2 var(--sans);
 	}
+	.trigger.docked,
 	.trigger:hover,
 	.dismiss:hover {
 		color: var(--metal);
@@ -174,6 +202,7 @@
 		border-bottom: 1px solid var(--line);
 	}
 	.title {
+		flex: 1;
 		min-width: 0;
 		margin: 0;
 		font: 500 1.25rem/1.2 var(--serif);

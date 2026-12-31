@@ -355,6 +355,8 @@ const ja: Messages = {
 	timingTools: {
 		pin: '固定する',
 		pinned: '固定済み',
+		pinPanel: 'パネルを固定',
+		unpinPanel: 'パネルの固定を解除',
 		tools: '時期ツール',
 		settings: 'チャート設定',
 		periods: '期間',

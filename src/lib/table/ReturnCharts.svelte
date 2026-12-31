@@ -525,7 +525,7 @@
 		}
 	}
 	/* Keep the selected chart and its name together in the smaller workspace pane. */
-	@container mini-wheel (min-width: 20rem) {
+	@container mini-wheel (min-width: 16rem) {
 		.returns.compact {
 			display: grid;
 			grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);

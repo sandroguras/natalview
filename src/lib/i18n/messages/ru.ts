@@ -383,6 +383,8 @@ const ru: Messages = {
 	timingTools: {
 		pin: 'Закрепить',
 		pinned: 'Закреплённые',
+		pinPanel: 'Закрепить панель',
+		unpinPanel: 'Открепить панель',
 		tools: 'Инструменты времени',
 		settings: 'Настройки карты',
 		periods: 'Периоды',

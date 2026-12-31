@@ -1,17 +1,19 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
 	import { i18n } from '$lib/i18n/locale.svelte';
-	import { savedPins, togglePin, TIMING_TOOLS, type TimingTool } from './timingPins';
+	import { togglePin, TIMING_TOOLS, type TimingTool } from './timingPins';
 	let {
 		bands,
 		tunnel,
 		hasFirdaria,
+		pins = $bindable(),
 		choose
-	}: { bands: boolean; tunnel: boolean; hasFirdaria: boolean; choose: (tool: TimingTool) => void } = $props();
-	let pins = $state<TimingTool[]>([]);
-	onMount(() => {
-		pins = savedPins();
-	});
+	}: {
+		bands: boolean;
+		tunnel: boolean;
+		hasFirdaria: boolean;
+		pins: TimingTool[];
+		choose: (tool: TimingTool) => void;
+	} = $props();
 	const m = $derived(i18n.m);
 	const labels = $derived({
 		search: m.election.title,
