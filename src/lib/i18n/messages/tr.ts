@@ -25,7 +25,8 @@ export const sameAsEnglish: string[] = [
 	'astro.kindShort.dsc',
 	'astro.kindShort.mc',
 	'astro.kindShort.ic',
-	'astro.places.km'
+	'astro.places.km',
+	'wheelLayers.gates'
 ];
 
 const chartPrivacy =
@@ -447,6 +448,32 @@ const tr: Messages = {
 			unavailable: 'Gezegen saatleri için günlük döngüde gün doğumu ve gün batımı gerekir.',
 			note: 'Geometrik ufuk · Kırılma ve arazi hesaba katılmaz'
 		}
+	},
+	wheelLayers: {
+		title: 'Çark katmanları',
+		gates: 'Human Design',
+		numerology: 'Numeroloji',
+		chinese: 'Çin zodyağı',
+		hebrew: 'İbrani ayları',
+		vedic: 'Nakşatralar',
+		tarot: 'Tarot dekanları',
+		reset: 'Katmanları temizle',
+		unavailable: 'Kullanılamıyor',
+		animals: [
+			'Kaplan',
+			'Tavşan',
+			'Ejderha',
+			'Yılan',
+			'At',
+			'Keçi',
+			'Maymun',
+			'Horoz',
+			'Köpek',
+			'Domuz',
+			'Sıçan',
+			'Öküz'
+		],
+		suits: ['Asalar', 'Tılsımlar', 'Kılıçlar', 'Kupalar']
 	},
 	timingTools: {
 		pin: 'Sabitle',

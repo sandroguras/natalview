@@ -442,6 +442,34 @@ const en = {
 			note: 'Geometric horizon · No refraction or terrain'
 		}
 	},
+	wheelLayers: {
+		title: 'Wheel layers',
+		gates: 'Human Design',
+		numerology: 'Numerology',
+		chinese: 'Chinese zodiac',
+		hebrew: 'Hebrew months',
+		vedic: 'Nakshatras',
+		tarot: 'Tarot decans',
+		reset: 'Clear layers',
+		unavailable: 'Unavailable',
+		/** The 12 animals by solar month, Tiger first (315° tropical). Every language keeps this order. */
+		animals: [
+			'Tiger',
+			'Rabbit',
+			'Dragon',
+			'Snake',
+			'Horse',
+			'Goat',
+			'Monkey',
+			'Rooster',
+			'Dog',
+			'Pig',
+			'Rat',
+			'Ox'
+		],
+		/** Wands, Pentacles, Swords, Cups. Every language keeps this order. */
+		suits: ['Wands', 'Pentacles', 'Swords', 'Cups']
+	},
 	timingTools: {
 		pin: 'Pin',
 		pinned: 'Pinned',

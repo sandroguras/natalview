@@ -41,7 +41,10 @@ export const sameAsEnglish: string[] = [
 	'dayDashboard.eclipses.hybrid',
 	'dayDashboard.observer.north',
 	'dayDashboard.observer.south',
-	'dayDashboard.observer.west'
+	'dayDashboard.observer.west',
+	'wheelLayers.gates',
+	'wheelLayers.vedic',
+	'wheelLayers.animals[0]'
 ];
 
 /** Sign name (nominative) → "in" + dative, as German astrologers write it: "im Widder", "in den Zwillingen". */
@@ -484,6 +487,32 @@ const de: Messages = {
 			unavailable: 'Für Planetenstunden muss die Sonne im Tageslauf auf- und untergehen.',
 			note: 'Geometrischer Horizont · Ohne Refraktion und Gelände'
 		}
+	},
+	wheelLayers: {
+		title: 'Radebenen',
+		gates: 'Human Design',
+		numerology: 'Numerologie',
+		chinese: 'Chinesische Tierkreiszeichen',
+		hebrew: 'Hebräische Monate',
+		vedic: 'Nakshatras',
+		tarot: 'Tarot-Dekane',
+		reset: 'Ebenen ausblenden',
+		unavailable: 'Nicht verfügbar',
+		animals: [
+			'Tiger',
+			'Hase',
+			'Drache',
+			'Schlange',
+			'Pferd',
+			'Ziege',
+			'Affe',
+			'Hahn',
+			'Hund',
+			'Schwein',
+			'Ratte',
+			'Büffel'
+		],
+		suits: ['Stäbe', 'Münzen', 'Schwerter', 'Kelche']
 	},
 	timingTools: {
 		pin: 'Anheften',

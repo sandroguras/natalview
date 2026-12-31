@@ -32,7 +32,8 @@ export const sameAsEnglish: string[] = [
 	'dayDashboard.eclipses.total',
 	'dayDashboard.eclipses.penumbral',
 	'dayDashboard.observer.north',
-	'dayDashboard.observer.south'
+	'dayDashboard.observer.south',
+	'wheelLayers.vedic'
 ];
 
 /** Portuguese counts: 1 is singular, everything else (including 0) plural. */
@@ -466,6 +467,32 @@ const pt: Messages = {
 			unavailable: 'Para calcular as horas planetárias, o sol precisa nascer e se pôr no ciclo diário.',
 			note: 'Horizonte geométrico · Sem refração nem relevo'
 		}
+	},
+	wheelLayers: {
+		title: 'Camadas da mandala',
+		gates: 'Desenho Humano',
+		numerology: 'Numerologia',
+		chinese: 'Zodíaco chinês',
+		hebrew: 'Meses hebraicos',
+		vedic: 'Nakshatras',
+		tarot: 'Decanatos do tarô',
+		reset: 'Limpar camadas',
+		unavailable: 'Indisponível',
+		animals: [
+			'Tigre',
+			'Coelho',
+			'Dragão',
+			'Serpente',
+			'Cavalo',
+			'Cabra',
+			'Macaco',
+			'Galo',
+			'Cão',
+			'Porco',
+			'Rato',
+			'Boi'
+		],
+		suits: ['Paus', 'Ouros', 'Espadas', 'Copas']
 	},
 	timingTools: {
 		pin: 'Fixar',

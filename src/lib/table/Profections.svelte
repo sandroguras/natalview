@@ -18,6 +18,8 @@
 	import TimingOverview from './TimingOverview.svelte';
 	import ElectionSearch from './ElectionSearch.svelte';
 	import TimingSky from './TimingSky.svelte';
+	import type { Layer } from './wheelLayers';
+	import { readWheelLayers, saveWheelLayers } from './wheelPreferences';
 	import { BODY_GLYPHS, SIGN_GLYPHS } from '$lib/astro/glyphs';
 	import { useSky } from '$lib/transits/context';
 	import TimelineChevron from '$lib/transits/TimelineChevron.svelte';
@@ -60,12 +62,19 @@
 	let pins = $state<TimingTool[]>([]);
 	onMount(() => {
 		pins = savedPins();
+		layers = readWheelLayers();
+		if (layers.length) connections = true;
 		preferredWidth = readSplit('width');
 		preferredHeight = readSplit('height');
 	});
 	let dock = $state<AngleDock>();
 	let search = $state<ElectionSearch>();
 	let connections = $state(false);
+	let layers = $state<Layer[]>([]);
+	function setLayers(next: Layer[]) {
+		layers = next;
+		saveWheelLayers(next);
+	}
 	let chosenKey = $state<string | null>(null);
 	let mode = $state<ComparisonMode>('sky');
 	let days = $state<TunnelSpan>(90);
@@ -434,6 +443,7 @@
 					{covered}
 					{hasBands}
 					{placeZone}
+					bind:layers={() => layers, setLayers}
 					bind:connections
 					bind:mode
 					bind:planet
@@ -522,7 +532,9 @@
 					class:primary={focus === 'wheel'}
 				>
 					<TimingSky
+						{birthDate}
 						bind:chosenKey
+						bind:layers={() => layers, setLayers}
 						bind:connections
 						bind:mode
 						bind:planet

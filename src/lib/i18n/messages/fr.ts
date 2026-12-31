@@ -54,7 +54,11 @@ export const sameAsEnglish: string[] = [
 	'astro.kindShort.mc',
 	'astro.kindShort.ic',
 	// "Globe": the same word in French.
-	'astro.map.globe'
+	'astro.map.globe',
+	'wheelLayers.vedic',
+	// "Dragon" and "Rat": the same words in French.
+	'wheelLayers.animals[2]',
+	'wheelLayers.animals[10]'
 ];
 
 /** French counts: 0 and 1 are singular, 2 and more plural. */
@@ -494,6 +498,32 @@ const fr: Messages = {
 				'Pour calculer les heures planétaires, le soleil doit se lever et se coucher dans le cycle quotidien.',
 			note: 'Horizon géométrique · Sans réfraction ni relief'
 		}
+	},
+	wheelLayers: {
+		title: 'Couches de la roue',
+		gates: 'Design humain',
+		numerology: 'Numérologie',
+		chinese: 'Zodiaque chinois',
+		hebrew: 'Mois hébraïques',
+		vedic: 'Nakshatras',
+		tarot: 'Décans du tarot',
+		reset: 'Effacer les couches',
+		unavailable: 'Indisponible',
+		animals: [
+			'Tigre',
+			'Lapin',
+			'Dragon',
+			'Serpent',
+			'Cheval',
+			'Chèvre',
+			'Singe',
+			'Coq',
+			'Chien',
+			'Cochon',
+			'Rat',
+			'Bœuf'
+		],
+		suits: ['Bâtons', 'Deniers', 'Épées', 'Coupes']
 	},
 	timingTools: {
 		pin: 'Épingler',

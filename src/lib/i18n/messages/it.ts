@@ -29,7 +29,8 @@ export const sameAsEnglish: string[] = [
 	'dayDashboard.calendar.maya',
 	'dayDashboard.observer.north',
 	'dayDashboard.observer.south',
-	'dayDashboard.observer.east'
+	'dayDashboard.observer.east',
+	'wheelLayers.gates'
 ];
 
 /** «a» before a word, «ad» before one starting with a: «fino ad agosto», «a marzo». */
@@ -465,6 +466,32 @@ const it: Messages = {
 			unavailable: 'Per calcolare le ore planetarie, il Sole deve sorgere e tramontare nel ciclo giornaliero.',
 			note: 'Orizzonte geometrico · Senza rifrazione né rilievi'
 		}
+	},
+	wheelLayers: {
+		title: 'Livelli della ruota',
+		gates: 'Human Design',
+		numerology: 'Numerologia',
+		chinese: 'Zodiaco cinese',
+		hebrew: 'Mesi ebraici',
+		vedic: 'Nakshatra',
+		tarot: 'Decani dei tarocchi',
+		reset: 'Rimuovi livelli',
+		unavailable: 'Non disponibile',
+		animals: [
+			'Tigre',
+			'Coniglio',
+			'Drago',
+			'Serpente',
+			'Cavallo',
+			'Capra',
+			'Scimmia',
+			'Gallo',
+			'Cane',
+			'Maiale',
+			'Topo',
+			'Bue'
+		],
+		suits: ['Bastoni', 'Denari', 'Spade', 'Coppe']
 	},
 	timingTools: {
 		pin: 'Fissa',

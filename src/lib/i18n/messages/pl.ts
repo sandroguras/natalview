@@ -29,7 +29,8 @@ export const sameAsEnglish: string[] = [
 	'dayDashboard.observer.north',
 	'dayDashboard.observer.south',
 	'dayDashboard.observer.east',
-	'dayDashboard.observer.west'
+	'dayDashboard.observer.west',
+	'wheelLayers.gates'
 ];
 
 const plural = new Intl.PluralRules('pl');
@@ -486,6 +487,32 @@ const pl: Messages = {
 			unavailable: 'Godziny planetarne wymagają wschodu i zachodu słońca w cyklu dobowym.',
 			note: 'Horyzont geometryczny · Bez refrakcji i rzeźby terenu'
 		}
+	},
+	wheelLayers: {
+		title: 'Warstwy koła',
+		gates: 'Human Design',
+		numerology: 'Numerologia',
+		chinese: 'Chiński zodiak',
+		hebrew: 'Miesiące hebrajskie',
+		vedic: 'Nakszatry',
+		tarot: 'Dekany tarota',
+		reset: 'Wyczyść warstwy',
+		unavailable: 'Niedostępne',
+		animals: [
+			'Tygrys',
+			'Królik',
+			'Smok',
+			'Wąż',
+			'Koń',
+			'Koza',
+			'Małpa',
+			'Kogut',
+			'Pies',
+			'Świnia',
+			'Szczur',
+			'Bawół'
+		],
+		suits: ['Buławy', 'Denary', 'Miecze', 'Kielichy']
 	},
 	timingTools: {
 		pin: 'Przypnij',

@@ -1,11 +1,14 @@
 <script lang="ts">
-	import { formatDegMin, formatOrb } from '$lib/astro/format';
+	import { formatDegMin, formatLon, formatOrb } from '$lib/astro/format';
 	import { ASPECT_GLYPHS, ASPECT_TONE, BODY_GLYPHS, SIGN_GLYPHS, elementOf } from '$lib/astro/glyphs';
 	import { PLANETS } from '$lib/astro/electionTypes';
 	import type { BodyId, Chart } from '$lib/astro/types';
 	import { i18n } from '$lib/i18n/locale.svelte';
+	import { LOCALE_INFO } from '$lib/i18n/locales';
 	import { polar, spreadLabels } from '$lib/wheel/geometry';
 	import { timingContacts } from './timingContacts';
+	import { LAYERS, layerSectors, type Layer } from './wheelLayers';
+	import WheelLayers from './WheelLayers.svelte';
 
 	interface Props {
 		natal: Chart;
@@ -16,8 +19,26 @@
 		chosenKey: string | null;
 		/** Always a planet of the moving chart. */
 		onPick: (id: BodyId) => void;
+		/** Rings around the wheel, in any order. None leaves the wheel as it is. */
+		layers: Layer[];
+		/** Selected UTC minute, as a Julian day. */
+		moment: number;
+		/** IANA time zone. */
+		zone: string;
+		birthDate?: string;
 	}
-	let { natal, moving, label, planet, chosenKey = $bindable(), onPick }: Props = $props();
+	let {
+		natal,
+		moving,
+		label,
+		planet,
+		chosenKey = $bindable(),
+		onPick,
+		layers,
+		moment,
+		zone,
+		birthDate
+	}: Props = $props();
 
 	type Spot = [number, number];
 
@@ -33,6 +54,16 @@
 	const GAP = { moving: 11.5, natal: 14 };
 	/** How far from a glyph or a line, in CSS pixels, a tap still picks it. The nearest one wins. */
 	const REACH = { glyph: 28, line: 14 };
+	/** The space between the wheel and its first layer. It holds the followed planet's pointer. */
+	const MOAT = 14;
+	const TONES: Record<Layer, string> = {
+		gates: 'var(--metal)',
+		numerology: 'var(--dim)',
+		chinese: 'var(--fire)',
+		hebrew: 'var(--water)',
+		vedic: 'var(--earth)',
+		tarot: 'var(--air)'
+	};
 
 	const m = $derived(i18n.m);
 	const f = (n: number) => n.toFixed(1);
@@ -118,6 +149,70 @@
 	const strong = $derived(preview ? [preview] : chosen ? [chosen] : contacts.filter((c) => c.moving === active));
 	const partners = $derived(new Set(strong.map((c) => c.natal)));
 
+	const norm = (lon: number) => ((lon % 360) + 360) % 360;
+
+	/** Kept apart from the planet and the size of the wheel: neither changes the sectors. */
+	const divisions = $derived.by(() => {
+		const locale = LOCALE_INFO[i18n.locale].intl;
+		return LAYERS.filter((layer) => layers.includes(layer)).map((layer) => ({
+			layer,
+			sectors: layerSectors(layer, natal, moment, zone, locale, birthDate)
+		}));
+	});
+
+	/** The layers follow the chosen moving planet, or else the Sun. */
+	const followed = $derived<BodyId>(active ?? 'sun');
+	const pointer = $derived(moving.points.find((p) => p.id === followed)?.lon ?? null);
+
+	/** Scrubbing keeps a manual selection. A different planet or ring set starts a fresh inspection. */
+	let inspection = $derived({ planet: followed, layers, picks: {} as Partial<Record<Layer, string>> });
+
+	const details = $derived(
+		divisions.map(({ layer, sectors }) => {
+			const current = pointer === null ? -1 : sectors.findIndex((s) => norm(pointer - s.start) < s.span);
+			// A leap month can move every later month to a different slot.
+			const pick = sectors.findIndex((sector) => sector.label === inspection.picks[layer]);
+			const picked = pick === current ? -1 : pick;
+			const index = picked < 0 ? current : picked;
+			return {
+				layer,
+				tone: TONES[layer],
+				sectors,
+				current,
+				picked,
+				index,
+				sector: index < 0 ? null : sectors[index]
+			};
+		})
+	);
+
+	const available = $derived(divisions.filter((d) => d.sectors.length).length);
+	const band = $derived(available > 3 ? 38 : 44);
+	/** Half the side of the drawing. The centre stays at 500, so the wheel itself keeps its coordinates. */
+	const half = $derived(available ? R.outer + MOAT + band * available + 4 : 500);
+	const rings = $derived(
+		details
+			.filter((d) => d.sectors.length)
+			.map((d, i) => ({
+				...d,
+				inner: R.outer + MOAT + band * i,
+				outer: R.outer + MOAT + band * (i + 1)
+			}))
+	);
+	let dialWidth = $state(0);
+	const unit = $derived((2 * half) / (dialWidth || 480));
+
+	/** Picking the followed planet's own sector makes the layer follow it again. */
+	function pickSector(layer: Layer, index: number) {
+		const at = { ...inspection.picks };
+		const row = details.find((d) => d.layer === layer);
+		if (!row?.sectors[index]) return;
+		if (index === row.current) delete at[layer];
+		else at[layer] = row.sectors[index].label;
+		inspection = { ...inspection, picks: at };
+	}
+	const degree = (lon: number) => `${formatDegMin(lon)} ${m.signs[formatLon(lon).sign]}`;
+
 	function pickPlanet(id: BodyId) {
 		chosenKey = null;
 		onPick(id);
@@ -157,10 +252,20 @@
 	function pickAt(event: MouseEvent & { currentTarget: SVGSVGElement }) {
 		const box = event.currentTarget.getBoundingClientRect();
 		if (!box.width) return;
-		const unit = 1000 / box.width;
-		const x = (event.clientX - box.left) * unit;
-		const y = (event.clientY - box.top) * unit;
-		if (Math.hypot(x - 500, y - 500) <= R.hub) {
+		const unit = (2 * half) / box.width;
+		const x = 500 - half + (event.clientX - box.left) * unit;
+		const y = 500 - half + (event.clientY - box.top) * unit;
+		const radius = Math.hypot(x - 500, y - 500);
+		// Before the glyphs: on a small wheel their reach would extend over the layers.
+		if (rings.length && radius > R.outer) {
+			const ring = rings.find((r) => radius <= r.outer);
+			// The inverse of polar().
+			const lon = asc - 180 + (Math.atan2(500 - y, x - 500) * 180) / Math.PI;
+			const index = ring?.sectors.findIndex((s) => norm(lon - s.start) < s.span) ?? -1;
+			if (ring && index >= 0) pickSector(ring.layer, index);
+			return;
+		}
+		if (radius <= R.hub) {
 			const line = nearest(contacts, (c) => toSegment(x, y, c.from, c.to), REACH.line * unit);
 			if (line) pickContact(line);
 			return;
@@ -195,111 +300,168 @@
 	{/if}
 {/snippet}
 
-<div class="connections">
-	<div class="layout">
+<div class="connections" style:--growth={(half / 500).toFixed(3)}>
+	<div class="layout" class:layered={details.length > 0}>
 		<figure>
 			<figcaption>
 				<span class="key outside"><span class="swatch" aria-hidden="true"></span>{label}</span>
 				<span class="key inside"><span class="swatch" aria-hidden="true"></span>{m.returns.natal}</span>
 			</figcaption>
-			<!-- For the keyboard, the moving planets are buttons and every contact is in the list. -->
-			<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions -->
-			<svg viewBox="0 0 1000 1000" role="group" aria-label="{label} · {m.returns.natal}" onclick={pickAt}>
-				<g aria-hidden="true">
-					<circle class="face" cx="500" cy="500" r={R.outer} />
-					<circle
-						class="band"
-						cx="500"
-						cy="500"
-						r={(R.divider + R.hub) / 2}
-						stroke-width={R.divider - R.hub}
-					/>
-					<g class="rings">
-						{#each [R.dial, R.divider, R.hub] as r (r)}
-							<circle cx="500" cy="500" {r} />
-						{/each}
-						<circle class="inner" cx="500" cy="500" r={R.inner} />
-						{#each ticks as tick}
-							<line x1={f(tick.from[0])} y1={f(tick.from[1])} x2={f(tick.to[0])} y2={f(tick.to[1])} />
+			<div class="dial" bind:clientWidth={dialWidth}>
+				<!-- For the keyboard, the moving planets are buttons, every contact is in the list and each layer has a menu. -->
+				<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions -->
+				<svg
+					viewBox="{500 - half} {500 - half} {2 * half} {2 * half}"
+					role="group"
+					aria-label="{label} · {m.returns.natal}"
+					onclick={pickAt}
+				>
+					{#if rings.length}
+						<WheelLayers {rings} {asc} {unit} {pointer} edge={R.outer} />
+					{/if}
+					<g aria-hidden="true">
+						<circle class="face" cx="500" cy="500" r={R.outer} />
+						<circle
+							class="band"
+							cx="500"
+							cy="500"
+							r={(R.divider + R.hub) / 2}
+							stroke-width={R.divider - R.hub}
+						/>
+						<g class="rings">
+							{#each [R.dial, R.divider, R.hub] as r (r)}
+								<circle cx="500" cy="500" {r} />
+							{/each}
+							<circle class="inner" cx="500" cy="500" r={R.inner} />
+							{#each ticks as tick}
+								<line x1={f(tick.from[0])} y1={f(tick.from[1])} x2={f(tick.to[0])} y2={f(tick.to[1])} />
+							{/each}
+							{#each signs as sign}
+								<line x1={f(sign.from[0])} y1={f(sign.from[1])} x2={f(sign.to[0])} y2={f(sign.to[1])} />
+							{/each}
+						</g>
+						{#each axes as axis (axis.id)}
+							{#each axis.ends as end}
+								<line
+									class="axis"
+									x1={f(end.from[0])}
+									y1={f(end.from[1])}
+									x2={f(end.to[0])}
+									y2={f(end.to[1])}
+								/>
+							{/each}
 						{/each}
 						{#each signs as sign}
-							<line x1={f(sign.from[0])} y1={f(sign.from[1])} x2={f(sign.to[0])} y2={f(sign.to[1])} />
+							<text class="sym sign" x={f(sign.mid[0])} y={f(sign.mid[1])} fill="var(--{sign.element})">
+								{sign.glyph}
+							</text>
 						{/each}
-					</g>
-					{#each axes as axis (axis.id)}
-						{#each axis.ends as end}
-							<line
-								class="axis"
-								x1={f(end.from[0])}
-								y1={f(end.from[1])}
-								x2={f(end.to[0])}
-								y2={f(end.to[1])}
-							/>
-						{/each}
-					{/each}
-					{#each signs as sign}
-						<text class="sym sign" x={f(sign.mid[0])} y={f(sign.mid[1])} fill="var(--{sign.element})">
-							{sign.glyph}
-						</text>
-					{/each}
 
-					<g class="lines" class:quiet={strong.length > 0}>
-						{#each contacts as line (line.key)}
-							<g class={line.tone}>{@render stroke(line, 'thin')}</g>
+						<g class="lines" class:quiet={strong.length > 0}>
+							{#each contacts as line (line.key)}
+								<g class={line.tone}>{@render stroke(line, 'thin')}</g>
+							{/each}
+						</g>
+						<!-- Drawn again over the others, so that no crossing line cuts them. -->
+						<g class="lines">
+							{#each strong as line (line.key)}
+								<g class={line.tone}>
+									{#if line === (preview ?? chosen)}{@render stroke(line, 'glow')}{/if}
+									{@render stroke(line, 'core')}
+								</g>
+							{/each}
+						</g>
+
+						{#each natalRing as body (body.id)}
+							{@const glyph = BODY_GLYPHS[body.id]}
+							<g class="natal" class:partner={partners.has(body.id)}>
+								<line
+									x1={f(body.mark[0])}
+									y1={f(body.mark[1])}
+									x2={f(body.lead[0])}
+									y2={f(body.lead[1])}
+								/>
+								<circle class="dot" cx={f(body.dot[0])} cy={f(body.dot[1])} r="6" />
+								<circle class="halo" cx={f(body.spot[0])} cy={f(body.spot[1])} r="32" />
+								<text
+									class={glyph.isText ? 'letters' : 'sym glyph'}
+									x={f(body.spot[0])}
+									y={f(body.spot[1])}
+								>
+									{glyph.glyph}
+								</text>
+							</g>
 						{/each}
-					</g>
-					<!-- Drawn again over the others, so that no crossing line cuts them. -->
-					<g class="lines">
-						{#each strong as line (line.key)}
-							<g class={line.tone}>
-								{#if line === (preview ?? chosen)}{@render stroke(line, 'glow')}{/if}
-								{@render stroke(line, 'core')}
+						{#each movingRing as body (body.id)}
+							<g class="lead" class:selected={body.id === active}>
+								<line
+									x1={f(body.mark[0])}
+									y1={f(body.mark[1])}
+									x2={f(body.lead[0])}
+									y2={f(body.lead[1])}
+								/>
+								<circle class="dot" cx={f(body.mark[0])} cy={f(body.mark[1])} r="7" />
+								<circle class="dot" cx={f(body.dot[0])} cy={f(body.dot[1])} r="6" />
 							</g>
 						{/each}
 					</g>
 
-					{#each natalRing as body (body.id)}
-						{@const glyph = BODY_GLYPHS[body.id]}
-						<g class="natal" class:partner={partners.has(body.id)}>
-							<line x1={f(body.mark[0])} y1={f(body.mark[1])} x2={f(body.lead[0])} y2={f(body.lead[1])} />
-							<circle class="dot" cx={f(body.dot[0])} cy={f(body.dot[1])} r="6" />
-							<circle class="halo" cx={f(body.spot[0])} cy={f(body.spot[1])} r="32" />
-							<text
-								class={glyph.isText ? 'letters' : 'sym glyph'}
-								x={f(body.spot[0])}
-								y={f(body.spot[1])}
-							>
-								{glyph.glyph}
+					{#each movingRing as body (body.id)}
+						<g
+							class="moving"
+							class:selected={body.id === active}
+							role="button"
+							tabindex="0"
+							aria-label={body.name}
+							aria-pressed={body.id === active}
+							onclick={(event) => pressGlyph(event, body.id)}
+							onkeydown={(event) => keyGlyph(event, body.id)}
+						>
+							<circle class="halo" cx={f(body.spot[0])} cy={f(body.spot[1])} r="36" />
+							<text class="sym glyph" x={f(body.spot[0])} y={f(body.spot[1])}>
+								{BODY_GLYPHS[body.id].glyph}
 							</text>
 						</g>
 					{/each}
-					{#each movingRing as body (body.id)}
-						<g class="lead" class:selected={body.id === active}>
-							<line x1={f(body.mark[0])} y1={f(body.mark[1])} x2={f(body.lead[0])} y2={f(body.lead[1])} />
-							<circle class="dot" cx={f(body.mark[0])} cy={f(body.mark[1])} r="7" />
-							<circle class="dot" cx={f(body.dot[0])} cy={f(body.dot[1])} r="6" />
-						</g>
+				</svg>
+			</div>
+			{#if details.length}
+				<div class="layers" role="group" aria-label={m.wheelLayers.title}>
+					{#each details as row (row.layer)}
+						<div class="layer" class:changed={row.picked >= 0}>
+							{#if row.sectors.length}
+								<label>
+									<span class="name">
+										<span class="tone" style:background={row.tone} aria-hidden="true"></span>
+										{m.wheelLayers[row.layer]}
+									</span>
+									<select
+										value={row.index}
+										onchange={(event) => pickSector(row.layer, Number(event.currentTarget.value))}
+									>
+										{#each row.sectors as sector, i (i)}
+											<option value={i}>
+												{sector.label}{i === row.current ? ` · ${m.bodies[followed]}` : ''}
+											</option>
+										{/each}
+									</select>
+								</label>
+								{#if row.sector}
+									<span class="range">
+										{degree(row.sector.start)} – {degree(row.sector.start + row.sector.span)}
+									</span>
+								{/if}
+							{:else}
+								<span class="name">
+									<span class="tone" style:background={row.tone} aria-hidden="true"></span>
+									{m.wheelLayers[row.layer]}
+								</span>
+								<span class="range">{m.wheelLayers.unavailable}</span>
+							{/if}
+						</div>
 					{/each}
-				</g>
-
-				{#each movingRing as body (body.id)}
-					<g
-						class="moving"
-						class:selected={body.id === active}
-						role="button"
-						tabindex="0"
-						aria-label={body.name}
-						aria-pressed={body.id === active}
-						onclick={(event) => pressGlyph(event, body.id)}
-						onkeydown={(event) => keyGlyph(event, body.id)}
-					>
-						<circle class="halo" cx={f(body.spot[0])} cy={f(body.spot[1])} r="36" />
-						<text class="sym glyph" x={f(body.spot[0])} y={f(body.spot[1])}>
-							{BODY_GLYPHS[body.id].glyph}
-						</text>
-					</g>
-				{/each}
-			</svg>
+				</div>
+			{/if}
 		</figure>
 
 		{#if contacts.length}
@@ -390,13 +552,19 @@
 	.inside .swatch {
 		background: radial-gradient(circle, currentcolor 45%, transparent 50%);
 	}
+	/* With layers the drawing may grow, so that the wheel inside keeps its size where the page has room. */
+	.dial {
+		max-width: var(
+			--wheel-preview,
+			max(17rem * var(--growth), min(40rem * var(--growth), var(--wheel-room, 100svh - 16rem)))
+		);
+		margin-inline: auto;
+	}
 	svg {
 		display: block;
 		width: 100%;
-		max-width: var(--wheel-preview, max(17rem, min(40rem, var(--wheel-room, 100svh - 16rem))));
 		height: auto;
 		aspect-ratio: 1;
-		margin-inline: auto;
 		cursor: pointer;
 	}
 	text {
@@ -531,6 +699,59 @@
 		stroke: var(--ink);
 		stroke-width: 3px;
 	}
+	.layers {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+		gap: 0.5rem 0.75rem;
+		margin-top: 0.5rem;
+		padding: 0.25rem;
+	}
+	.layer,
+	label {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		align-content: start;
+		gap: 0.125rem;
+		min-width: 0;
+	}
+	.name {
+		display: flex;
+		align-items: center;
+		gap: 0.375rem;
+		font-size: 0.875rem;
+		font-weight: 600;
+	}
+	.tone {
+		flex: none;
+		width: 0.75rem;
+		height: 0.75rem;
+		border-radius: 0.1875rem;
+	}
+	select {
+		width: 100%;
+		min-width: 0;
+		min-height: 2.75rem;
+		padding: 0.375rem 0.625rem;
+		padding-inline-end: 2rem;
+		color: var(--ink);
+		font: 500 0.875rem var(--sans);
+		text-overflow: ellipsis;
+		background-color: var(--panel);
+		border: 1px solid var(--line);
+		border-radius: var(--control-radius);
+	}
+	.changed select {
+		border-color: var(--metal);
+	}
+	select:focus-visible {
+		outline: 2px solid var(--metal);
+		outline-offset: 2px;
+	}
+	.range {
+		color: var(--dim);
+		font-size: 0.8125rem;
+		font-variant-numeric: tabular-nums;
+	}
 	/* The padding leaves room for focus rings where the list scrolls. */
 	ul {
 		display: grid;
@@ -612,15 +833,29 @@
 			grid-template-columns: minmax(0, 1.6fr) minmax(13rem, 1fr);
 			align-items: center;
 		}
+		/* The menus make the wheel's column taller, so the list lines up with the wheel instead. */
+		.layout.layered {
+			align-items: start;
+		}
 		ul {
-			max-height: var(--wheel-preview, max(17rem, min(40rem, var(--wheel-room, 100svh - 16rem))));
+			max-height: var(
+				--wheel-preview,
+				max(17rem * var(--growth), min(40rem * var(--growth), var(--wheel-room, 100svh - 16rem)))
+			);
 			overflow-y: auto;
 			scrollbar-width: thin;
 		}
 	}
-	/* The small workspace pane is wide and low: the list goes beside the wheel sooner. */
+	/* The small workspace pane shows the rings alone, as it does without its other controls. */
+	@container mini-wheel (min-width: 0) {
+		.layers {
+			display: none;
+		}
+	}
+	/* That pane is wide and low: the list goes beside the wheel sooner. */
 	@container mini-wheel (min-width: 26rem) {
-		.layout {
+		.layout,
+		.layout.layered {
 			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 			align-items: center;
 		}

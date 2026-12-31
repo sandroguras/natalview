@@ -1,5 +1,7 @@
 <script lang="ts">
 	import TimingAspectToggle from './TimingAspectToggle.svelte';
+	import WheelLayerControls from './WheelLayerControls.svelte';
+	import type { Layer } from './wheelLayers';
 	import { MODES, type ComparisonMode } from './timingOptions';
 	import TimelineChevron from '$lib/transits/TimelineChevron.svelte';
 	import type ReturnChartsComponent from './ReturnCharts.svelte';
@@ -14,7 +16,10 @@
 
 	interface Props {
 		zone: string;
+		birthDate?: string;
 		connections: boolean;
+		/** Optional rings around the aspect wheel. Kept while the aspect wheel is off. */
+		layers: Layer[];
 		chosenKey: string | null;
 		mode: ComparisonMode;
 		planet: BodyId | null;
@@ -26,6 +31,8 @@
 	}
 	let {
 		connections = $bindable(),
+		layers = $bindable(),
+		birthDate,
 		chosenKey = $bindable(),
 		mode = $bindable(),
 		zone,
@@ -144,6 +151,7 @@
 		{:else if ReturnCharts}
 			<div class="connection-control">
 				<TimingAspectToggle advanced={chart.input.settings.advanced} bind:connections />
+				<WheelLayerControls collapsible bind:layers bind:connections />
 			</div>
 			<div class="charts">
 				{#if connections}
@@ -155,6 +163,10 @@
 							natal={chart}
 							moving={selected}
 							label={m.directions[mode]}
+							{layers}
+							{birthDate}
+							{moment}
+							{zone}
 							{planet}
 							onPick={(id) => (planet = id)}
 						/>

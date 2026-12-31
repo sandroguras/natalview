@@ -428,6 +428,19 @@ const ja: Messages = {
 			note: '幾何学的地平線 · 大気差と地形は含みません'
 		}
 	},
+	wheelLayers: {
+		title: 'ホイールのレイヤー',
+		gates: 'ヒューマンデザイン',
+		numerology: '数秘術',
+		chinese: '十二支',
+		hebrew: 'ヘブライ暦の月',
+		vedic: 'ナクシャトラ',
+		tarot: 'タロットのデーカン',
+		reset: 'レイヤーを消去',
+		unavailable: '利用できません',
+		animals: ['寅', '卯', '辰', '巳', '午', '未', '申', '酉', '戌', '亥', '子', '丑'],
+		suits: ['ワンド', 'ペンタクル', 'ソード', 'カップ']
+	},
 	timingTools: {
 		pin: '固定する',
 		pinned: '固定済み',

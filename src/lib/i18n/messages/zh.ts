@@ -422,6 +422,19 @@ const zh: Messages = {
 			note: '几何地平线 · 不计大气折射和地形'
 		}
 	},
+	wheelLayers: {
+		title: '星盘图层',
+		gates: '人类图',
+		numerology: '数字命理',
+		chinese: '十二生肖',
+		hebrew: '希伯来月份',
+		vedic: '月宿',
+		tarot: '塔罗旬星',
+		reset: '清除图层',
+		unavailable: '不可用',
+		animals: ['虎', '兔', '龙', '蛇', '马', '羊', '猴', '鸡', '狗', '猪', '鼠', '牛'],
+		suits: ['权杖', '星币', '宝剑', '圣杯']
+	},
 	timingTools: {
 		pin: '固定',
 		pinned: '已固定',

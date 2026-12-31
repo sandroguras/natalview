@@ -38,7 +38,8 @@ export const sameAsEnglish: string[] = [
 	'dayDashboard.eclipses.penumbral',
 	'dayDashboard.observer.north',
 	'dayDashboard.observer.south',
-	'dayDashboard.observer.east'
+	'dayDashboard.observer.east',
+	'wheelLayers.vedic'
 ];
 
 const chartPrivacy =
@@ -467,6 +468,32 @@ const es: Messages = {
 			unavailable: 'Para calcular las horas planetarias, el sol debe salir y ponerse en el ciclo diario.',
 			note: 'Horizonte geométrico · Sin refracción ni relieve'
 		}
+	},
+	wheelLayers: {
+		title: 'Capas de la rueda',
+		gates: 'Diseño Humano',
+		numerology: 'Numerología',
+		chinese: 'Zodiaco chino',
+		hebrew: 'Meses hebreos',
+		vedic: 'Nakshatras',
+		tarot: 'Decanatos del tarot',
+		reset: 'Quitar capas',
+		unavailable: 'No disponible',
+		animals: [
+			'Tigre',
+			'Conejo',
+			'Dragón',
+			'Serpiente',
+			'Caballo',
+			'Cabra',
+			'Mono',
+			'Gallo',
+			'Perro',
+			'Cerdo',
+			'Rata',
+			'Buey'
+		],
+		suits: ['Bastos', 'Oros', 'Espadas', 'Copas']
 	},
 	timingTools: {
 		pin: 'Fijar',

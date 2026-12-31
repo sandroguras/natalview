@@ -42,7 +42,10 @@ export const sameAsEnglish: string[] = [
 	'astro.kindShort.asc',
 	'astro.kindShort.dsc',
 	'astro.kindShort.mc',
-	'astro.kindShort.ic'
+	'astro.kindShort.ic',
+	'wheelLayers.gates',
+	// "Dragon": the same word in Romanian.
+	'wheelLayers.animals[2]'
 ];
 
 /** Romanian counts: 1 punct, 2–19 puncte, 20 de puncte (Intl: one, few, other). */
@@ -479,6 +482,32 @@ const ro: Messages = {
 			unavailable: 'Pentru orele planetare, soarele trebuie să răsară și să apună în ciclul zilnic.',
 			note: 'Orizont geometric · Fără refracție sau relief'
 		}
+	},
+	wheelLayers: {
+		title: 'Straturile roții',
+		gates: 'Human Design',
+		numerology: 'Numerologie',
+		chinese: 'Zodiac chinezesc',
+		hebrew: 'Luni ebraice',
+		vedic: 'Nakshatre',
+		tarot: 'Decanii tarotului',
+		reset: 'Șterge straturile',
+		unavailable: 'Indisponibil',
+		animals: [
+			'Tigru',
+			'Iepure',
+			'Dragon',
+			'Șarpe',
+			'Cal',
+			'Capră',
+			'Maimuță',
+			'Cocoș',
+			'Câine',
+			'Porc',
+			'Șobolan',
+			'Bivol'
+		],
+		suits: ['Bâte', 'Monede', 'Spade', 'Cupe']
 	},
 	timingTools: {
 		pin: 'Fixează',
