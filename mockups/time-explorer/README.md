@@ -1,4 +1,4 @@
-# NatalView Time Explorer V79
+# NatalView Time Explorer V80
 
 Standalone English prototype. It is outside the SvelteKit application and its deployment routes. From the repository root with the locked npm dependencies installed, run
 
@@ -10,6 +10,12 @@ node --test mockups/time-explorer/*.test.mjs
 Open `.cache/Time-Explorer.html` locally. An optional first argument to the build script changes the output path. Edit `explorer.html` and the calculation modules here. The builder substitutes the marked comments with the modules, NatalView tokens, fonts, Three.js and the bundled Swiss Ephemeris engine and data. The generated file works offline.
 
 [Competitive review and design backlog](competition.md)
+
+## V80 Electional search
+
+Choose **Electional search** to pair **Match windows** with the wheel. Set a UTC start date and a 7, 30, 90 or 365 day span. **Pane date** copies the pane’s current UTC day. Combine up to eight conditions. A window must satisfy every condition simultaneously. The calculation uses tropical geocentric positions even if the wheel uses a different reference frame. Phase splits at new and full Moon. Aspects use unsigned separation with an inclusive tolerance of 0.1° to 10°.
+
+Select Search to calculate, then select a window to preview its midpoint or move the linked timeline. Results are clipped to the search range and displayed to the nearest second. Export the pane as CSV to keep the times and conditions. Changing a condition or cancelling clears results. Searches use adaptive sampling and numerical refinement. Very short events near stationary points may be sensitive to numerical precision.
 
 ## V79 Chart exchange
 
