@@ -1,4 +1,4 @@
-# NatalView Time Explorer V44
+# NatalView Time Explorer V45
 
 Standalone English prototype. It is outside the SvelteKit application and its deployment routes. From the repository root with the locked npm dependencies installed, run
 
@@ -8,6 +8,12 @@ node --test mockups/time-explorer/*.test.mjs
 ```
 
 Open `.cache/Time-Explorer.html` locally. An optional first argument to the build script changes the output path. Edit `explorer.html` and the calculation modules here. The builder substitutes the marked comments with the modules, NatalView tokens, fonts, Three.js and the bundled Swiss Ephemeris engine and data. The generated file works offline.
+
+## V45 Life journey
+
+**Every day you have lived** counts the birth instant as day one and advances in 24-hour steps. Drag the slider or select a ring to move the linked clock. The milestone menu uses UTC birthdays and counts elapsed days from zero. Leap day birthdays fall on 28 February in non-leap years. The series extends through today or the latest selected future day. Before birth the chart previews day one. Daylight uses the birth latitude, interpolated solar declination and a standard −0.833° solar altitude. Terrain, weather and relocation are omitted. Longest and Shortest search the visible range. Long histories thin the rendered rings while keeping every day available.
+
+**Your road** separates Earth’s orbits along an illustrative time axis. Distance around the Sun integrates Swiss Ephemeris heliocentric speed sampled every four days. Galactic travel assumes [NASA’s approximate solar system speed](https://science.nasa.gov/sun/facts/) of 720,000 km/h. Both panes export daily values for the visible range.
 
 ## V44 Solar light
 

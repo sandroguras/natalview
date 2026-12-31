@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" data-theme="dark">
 	<meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>
-		Time Explorer V44 · NatalView
+		Time Explorer V45 · NatalView
 	</title>
 	<style>
 		/*TOKENS*/
@@ -2018,13 +2018,16 @@
 		.asc32 canvas {display:block;position:relative;height:clamp(210px,69cqw,43vh);margin:4px auto}
 		.asc32 canvas:focus-visible {outline:2px solid var(--metal)}
 		.asc32 button {min-height:44px}
-		.east33 canvas,.sectors34 canvas,.globe35 canvas,.instrument36 canvas,.motion38 canvas,.meet39 canvas,.moon40 canvas,.eclipse41 canvas,.pattern42 canvas,.study43 canvas,.sun44 canvas {height:clamp(225px,82cqw,49vh)}
+		.east33 canvas,.sectors34 canvas,.globe35 canvas,.instrument36 canvas,.motion38 canvas,.meet39 canvas,.moon40 canvas,.eclipse41 canvas,.pattern42 canvas,.study43 canvas,.sun44 canvas,.life45 canvas {height:clamp(225px,82cqw,49vh)}
 		[data-margin43] {display:block;width:96%;margin:auto;min-height:44px;accent-color:var(--metal)}
 		.study43 .switch27 button {min-width:44px;min-height:44px}
 		.study43 [role=status] {font-variant-numeric:tabular-nums}
 		[data-cross44] {width:100%;margin-bottom:6px}
 		.sun44 button {white-space:normal;max-width:100%}
-		.sun44 select,.study43 select,.pattern42 select {min-height:44px;max-width:100%}
+		[data-mark45] {width:100%;margin:6px auto}
+		[data-day45] {display:block;width:96%;margin:auto;min-height:44px;accent-color:var(--metal)}
+		.life45 button {white-space:normal;max-width:100%}
+		.life45 select,.sun44 select,.study43 select,.pattern42 select {min-height:44px;max-width:100%}
 		[data-menu41] {width:100%;max-width:100%;min-height:44px;margin-bottom:6px}
 		.eclipse41 button {max-width:100%;white-space:normal}
 		[data-slider40] {width:95%;height:44px;accent-color:var(--metal);cursor:ew-resize}
@@ -3909,13 +3912,13 @@
 	<div id="quick10" hidden></div>
 	<main>
 		<div class="heading">
-			<h1>Time Explorer <small class="micro">V44</small></h1>
+			<h1>Time Explorer <small class="micro">V45</small></h1>
 			<div id="layouts">
 				<button id="browse9" aria-expanded="false">☰ Library</button><button id="charts10">Charts</button
 				><button id="export9">Export</button>
 				<select id="layout7" aria-label="Workspace">
 					<option>Explorer</option>
-					<option>Chart studio</option><option>Planet motion</option><option>Planet meetings</option><option>Lunar cycle</option><option>Eclipse cycles</option><option>Chart patterns</option><option>Chart clocks</option><option>Solar light</option><option>Analyst</option>
+					<option>Chart studio</option><option>Planet motion</option><option>Planet meetings</option><option>Lunar cycle</option><option>Eclipse cycles</option><option>Chart patterns</option><option>Chart clocks</option><option>Solar light</option><option>Life journey</option><option>Analyst</option>
 					<option>Transits</option>
 					<option>Observatory</option>
 					<option>Research</option>
@@ -5235,7 +5238,7 @@
 					'orbital',
 					'compare10','geo29','pair29','returns30','link33',
 					'years10',
-					'open44', 'span44', 'scale43', 'margin43', 'order42', 'north27', 'sign27', 'star23', 'sort23', 'orb23', 'only23', 'calendar22', 'utc22', 'linked21', 'strip18', 'trial17', 'minutes17', 'overlay16', 'points16', 'zodiac16', 'rings10', 'glow15', 'size15', 'weight15',
+					'range45', 'galaxy45', 'open44', 'span44', 'scale43', 'margin43', 'order42', 'north27', 'sign27', 'star23', 'sort23', 'orb23', 'only23', 'calendar22', 'utc22', 'linked21', 'strip18', 'trial17', 'minutes17', 'overlay16', 'points16', 'zodiac16', 'rings10', 'glow15', 'size15', 'weight15',
 					'clean10',
 					'person',
 					'soloPlanet',
@@ -7236,7 +7239,7 @@
 			};
 		}
 		function related21(p) {
-			if(p.motionPair38&&[57,58,59,60,61,62,63,64,65,66,67,68,69,70].includes(p.mode))return panes.filter(q=>q.motionPair38&&[57,58,59,60,61,62,63,64,65,66,67,68,69,70].includes(q.mode));
+			if(p.motionPair38&&[57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72].includes(p.mode))return panes.filter(q=>q.motionPair38&&[57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72].includes(q.mode));
 			if(p.link33 && [50,51,52,53,54,55,56].includes(p.mode)) return panes.filter(q=>q.link33 && [50,51,52,53,54,55,56].includes(q.mode));
 			if (p.returns30 && returnTypes30.includes(p.tech)) return panes.filter(q=>q.returns30 && returnTypes30.includes(q.tech));
 			if (p.pair29 && ['Davison','Composite'].includes(p.tech)) return panes.filter(q=>q.pair29 && ['Davison','Composite'].includes(q.tech));
@@ -7477,7 +7480,7 @@
 			const caption = p.caption.textContent.includes(stamp(p.at))
     ? p.caption.textContent
     : stamp(p.at) + ' · ' + p.caption.textContent;
-			const cells = p.mode===69||p.mode===70 ? (p.sun44?.cells??[]) : p.mode===67||p.mode===68 ? (p.study43?.cells??[]) : p.mode===65||p.mode===66 ? (p.pattern42?.cells??[]) : p.mode===63||p.mode===64 ? (p.eclipse41?.cells??[]) : p.mode===61||p.mode===62 ? (p.moon40?.cells??[]) : p.mode===59||p.mode===60 ? (p.meeting39?.cells??[]) : p.mode===57||p.mode===58 ? (p.motion38?.cells??[]) : p.mode===55||p.mode===56 ? (p.instrument36?.cells??[]) : p.mode===53||p.mode===54 ? (p.globe35?.cells??[]) : p.mode===52 ? (p.sectors34?.cells??[]) : p.mode===51 ? (p.east33?.cells??[]) : p.mode===50 ? (p.dial32?.cells??[]) : p.mode===49 ? (p.year31?p.rows31:[]) : p.mode === 46 ? (p.rows23 ?? []) : p.cv.hidden
+			const cells = p.mode===71||p.mode===72 ? (p.life45?.exportRows()??[]) : p.mode===69||p.mode===70 ? (p.sun44?.cells??[]) : p.mode===67||p.mode===68 ? (p.study43?.cells??[]) : p.mode===65||p.mode===66 ? (p.pattern42?.cells??[]) : p.mode===63||p.mode===64 ? (p.eclipse41?.cells??[]) : p.mode===61||p.mode===62 ? (p.moon40?.cells??[]) : p.mode===59||p.mode===60 ? (p.meeting39?.cells??[]) : p.mode===57||p.mode===58 ? (p.motion38?.cells??[]) : p.mode===55||p.mode===56 ? (p.instrument36?.cells??[]) : p.mode===53||p.mode===54 ? (p.globe35?.cells??[]) : p.mode===52 ? (p.sectors34?.cells??[]) : p.mode===51 ? (p.east33?.cells??[]) : p.mode===50 ? (p.dial32?.cells??[]) : p.mode===49 ? (p.year31?p.rows31:[]) : p.mode === 46 ? (p.rows23 ?? []) : p.cv.hidden
 				? rows18(p.data)
 				: planetRows18(p.sky10, p.cusps10, names, fullSigns, p.derived21 || ['Composite', 'Solar arc'].includes(p.method.value));
 			return {
@@ -7571,7 +7574,7 @@
 			}
 			function download(url, ext) {
 				const a = document.createElement('a');
-				a.download = 'NatalView-V44.' + ext;
+				a.download = 'NatalView-V45.' + ext;
 				a.href = url;
 				a.click();
 			}
@@ -7877,7 +7880,7 @@
 			target.replaceChildren();
 			if (p.mode >= 30) {
 				tag(p.kind);
-				para(p.mode===69 ? 'The cross marks the solar system centre of mass. Each guide ring adds one solar radius. The projected path can overlap the Sun even when the true distance exceeds its radius.' : p.mode===70 ? 'The prism illustrates solar absorption lines shared by reflected sunlight. The brightness and phase values use Swiss Ephemeris.' : p.mode===67 ? 'The gold hand marks the active time within a rising cycle. The rose arc shows the selected uncertainty. Choose Birth to return to your recorded instant.' : p.mode===68 ? 'Turn the clock by dragging around its centre. The hands use Swiss Ephemeris longitudes. The gears illustrate motion.' : p.mode===65 ? 'The angle around the drum is longitude. The length separates planets for readability.' : p.mode===66 ? 'Multiply each longitude by the harmonic order. Concentration is the length of the average unit vector across the ten resulting positions.' : p.mode===63 ? 'Eclipses occur near the two intersections of the lunar orbit and the ecliptic. The diagram exaggerates the inclination.' : p.mode===64 ? 'A Saros lasts about 223 lunar months. Adjacent members are verified by their series and member numbers.' : p.mode===61 ? 'The lit fraction depends on the angle between the Sun and Earth seen from the Moon. The four markers jump to the major phases.' : p.mode===62 ? 'The diagram shows the nearest global lunar eclipse. Local altitude depends on the active chart location.' : p.mode===59 ? 'Jupiter and Saturn occasionally meet three times in one cycle as their apparent motion reverses.' : p.mode===60 ? 'The highlighted arc is the smallest span of heliocentric longitude containing all seven planets.' : p.mode===57 ? 'The orbit paths approximate the current ellipses. Each ray follows a geometric line from Earth to the planet. The readout uses apparent tropical longitude.' : p.mode===58 ? 'The vertical scale runs from Aries to Pisces. Dotted lines show natal positions. Gold dots mark exact conjunctions.' : p.mode===55 ? 'Earth rotates inside the zodiac. The marker shows the eastern crossing for this location.' : p.mode===56 ? 'The astrolabe projects the sky from the opposite pole. Compare the Sun with the hour ring for local apparent solar time.' : p.mode === 53 ? 'The day–night boundary is the great circle where the centre of the Sun crosses the geometric horizon. Shadow length assumes a vertical metre on level ground.' : p.mode === 54 ? 'The rays point toward bodies above the geometric horizon. Select a body to jump to its next horizon crossing. This does not predict naked-eye visibility.' : p.mode === 52 ? 'The dial groups 36 geometric Gauquelin sectors into 12. Rise, upper culmination, set and lower culmination begin sectors 1, 4, 7 and 10. Select a planet and step to an adjacent sector. A body without a rising cycle has no sector.' : p.mode === 51 ? 'The Ascendant is the point on the ecliptic at the eastern horizon. The gold marker follows it as Earth turns. Select a planet to inspect its geometric altitude and azimuth.' : p.mode === 50 ? 'Each sector measures how long a sign crosses the eastern horizon during one rotation. Choose a sign to inspect its interval, then go to the instant it starts rising.' : p.mode === 49 ? 'Sunrise and sunset use the chart location and time zone. Choose a date on the year strip, then select a rise or set to move linked views to that instant.' : p.mode === 48 ? 'The twelve triangles follow the natal cusps, with House 1 on the left. Select a house to inspect its occupants. Transits move the planets through the natal houses.' : p.mode === 47 ? 'Book T pairs 36 numbered cards with the three ten-degree divisions of each sign. Choose a date to move to solar ingress in the selected zodiac.' : p.mode === 46 ? 'Search names, aliases or designations. Each gap is the shortest difference in ecliptic longitude from a natal planet or angle. A longitude conjunction can be far apart in the sky. Select a star to mark matching wheels.' : p.mode === 45 ? 'Dates follow the selected civil time zone and browser calendar conventions. Days start at midnight. Choose a day for local noon or a lunar phase for its calculated instant.' : p.mode >= 42 ? guides17[p.mode - 42] : guide16[p.mode - 30]);
+				para(p.mode===71 ? 'Each ring represents a day. Its width follows estimated daylight at your birth latitude. Zoom to a year for finer detail.' : p.mode===72 ? 'The blue path follows Earth around the Sun. The time axis separates the orbits. Select the path to revisit a day.' : p.mode===69 ? 'The cross marks the solar system centre of mass. Each guide ring adds one solar radius. The projected path can overlap the Sun even when the true distance exceeds its radius.' : p.mode===70 ? 'The prism illustrates solar absorption lines shared by reflected sunlight. The brightness and phase values use Swiss Ephemeris.' : p.mode===67 ? 'The gold hand marks the active time within a rising cycle. The rose arc shows the selected uncertainty. Choose Birth to return to your recorded instant.' : p.mode===68 ? 'Turn the clock by dragging around its centre. The hands use Swiss Ephemeris longitudes. The gears illustrate motion.' : p.mode===65 ? 'The angle around the drum is longitude. The length separates planets for readability.' : p.mode===66 ? 'Multiply each longitude by the harmonic order. Concentration is the length of the average unit vector across the ten resulting positions.' : p.mode===63 ? 'Eclipses occur near the two intersections of the lunar orbit and the ecliptic. The diagram exaggerates the inclination.' : p.mode===64 ? 'A Saros lasts about 223 lunar months. Adjacent members are verified by their series and member numbers.' : p.mode===61 ? 'The lit fraction depends on the angle between the Sun and Earth seen from the Moon. The four markers jump to the major phases.' : p.mode===62 ? 'The diagram shows the nearest global lunar eclipse. Local altitude depends on the active chart location.' : p.mode===59 ? 'Jupiter and Saturn occasionally meet three times in one cycle as their apparent motion reverses.' : p.mode===60 ? 'The highlighted arc is the smallest span of heliocentric longitude containing all seven planets.' : p.mode===57 ? 'The orbit paths approximate the current ellipses. Each ray follows a geometric line from Earth to the planet. The readout uses apparent tropical longitude.' : p.mode===58 ? 'The vertical scale runs from Aries to Pisces. Dotted lines show natal positions. Gold dots mark exact conjunctions.' : p.mode===55 ? 'Earth rotates inside the zodiac. The marker shows the eastern crossing for this location.' : p.mode===56 ? 'The astrolabe projects the sky from the opposite pole. Compare the Sun with the hour ring for local apparent solar time.' : p.mode === 53 ? 'The day–night boundary is the great circle where the centre of the Sun crosses the geometric horizon. Shadow length assumes a vertical metre on level ground.' : p.mode === 54 ? 'The rays point toward bodies above the geometric horizon. Select a body to jump to its next horizon crossing. This does not predict naked-eye visibility.' : p.mode === 52 ? 'The dial groups 36 geometric Gauquelin sectors into 12. Rise, upper culmination, set and lower culmination begin sectors 1, 4, 7 and 10. Select a planet and step to an adjacent sector. A body without a rising cycle has no sector.' : p.mode === 51 ? 'The Ascendant is the point on the ecliptic at the eastern horizon. The gold marker follows it as Earth turns. Select a planet to inspect its geometric altitude and azimuth.' : p.mode === 50 ? 'Each sector measures how long a sign crosses the eastern horizon during one rotation. Choose a sign to inspect its interval, then go to the instant it starts rising.' : p.mode === 49 ? 'Sunrise and sunset use the chart location and time zone. Choose a date on the year strip, then select a rise or set to move linked views to that instant.' : p.mode === 48 ? 'The twelve triangles follow the natal cusps, with House 1 on the left. Select a house to inspect its occupants. Transits move the planets through the natal houses.' : p.mode === 47 ? 'Book T pairs 36 numbered cards with the three ten-degree divisions of each sign. Choose a date to move to solar ingress in the selected zodiac.' : p.mode === 46 ? 'Search names, aliases or designations. Each gap is the shortest difference in ecliptic longitude from a natal planet or angle. A longitude conjunction can be far apart in the sky. Select a star to mark matching wheels.' : p.mode === 45 ? 'Dates follow the selected civil time zone and browser calendar conventions. Days start at midnight. Choose a day for local noon or a lunar phase for its calculated instant.' : p.mode >= 42 ? guides17[p.mode - 42] : guide16[p.mode - 30]);
 				para(p.caption.textContent);
 				for (const item of p.list || [])
 					on(item.text, () => {
@@ -8432,6 +8435,7 @@
 			'World sky': ['Cartography', 'Local Space', 'Rise and set'],
 			Instruments: ['3D Chart', 'Retrograde Loop', 'Year Ring', 'Solar System'],
 			Cycles: ['Life Tunnel', 'Birthday Stairs', 'Aspect Loom', 'Eclipse Path'],
+			'Life journey': ['Every day you have lived','Your road'],
 			'Solar light': ['The Sun’s dance','The planets’ light'],
 			'Chart clocks': ['Hour check','Your clockwork'],
 			'Chart patterns': ['Sign drum','Harmonic bloom'],
@@ -8490,7 +8494,9 @@
 			'Hour check',
 			'Your clockwork',
 			'The Sun’s dance',
-			'The planets’ light'
+			'The planets’ light',
+			'Every day you have lived',
+			'Your road'
 		];
 		let saved7 = {},
 			cardPrefs = {},
@@ -8803,6 +8809,7 @@
 						if(p.mode===57){p.roll=0;p.yaw=32}
 						if(p.mode===59||p.mode===60){p.roll=0;p.yaw=30}
 						if(p.mode===61||p.mode===62){p.roll=0;p.yaw=p.mode===61?22:30}
+						if(p.mode===71||p.mode===72){p.roll=p.mode===71?0:-26;p.yaw=p.mode===71?20:48}
 						if(p.mode===69||p.mode===70){p.roll=0;p.yaw=55}
 						if(p.mode===65||p.mode===66){p.roll=0;p.yaw=35}
 						if(p.mode===63||p.mode===64){p.roll=0;p.yaw=p.mode===63?34:65}
@@ -8824,7 +8831,7 @@
 					}
 					reset();
 					if (!kinds && ['East horizon','Sectors of the day','Birth sky','Sky instruments'].includes(name)) p.link33=true;
-					if(!kinds && ['Planet motion','Planet meetings','Lunar cycle','Eclipse cycles','Chart patterns','Chart clocks','Solar light'].includes(name))p.motionPair38=true;
+					if(!kinds && ['Planet motion','Planet meetings','Lunar cycle','Eclipse cycles','Chart patterns','Chart clocks','Solar light','Life journey'].includes(name))p.motionPair38=true;
 					if (!kinds && name==='Rising times') p.natalOnly=true;
 					if (!kinds && name === 'Zodiac comparison') {
 						p.zodiac16 = i % 2 ? 'Lahiri' : 'Tropical';
@@ -11189,7 +11196,115 @@
 			}
 			s.paint();
 		}
+		const {lifetime45,road45,milestones45}=(()=>{
+			/*journey45.mjs*/
+			return {lifetime45,road45,milestones45};
+		})();
+		const rings45=(()=>{
+			/*tower45.mjs*/
+			return tower45;
+		})();
+		let cached45;
+		function lifePane45(p){
+			const road=p.mode===72,data=p.data;
+			const lat=chartData.lat===''?null:+chartData.lat,lng=chartData.lng===''?null:+chartData.lng;
+			const key=[birth,lat,lng].join('/');
+			if(!road&&(lat==null||lng==null)){
+				data.textContent=p.caption.textContent='Add a location in Birth data for daylight estimates.';
+				p.life45=null;
+				return;
+			}
+			let s=p.life45;
+			if(!s||s.road!==road||s.key!==key||!data.querySelector('.life45')){
+				if(cached45?.key!==key)cached45={key,through:lifetime45(sw,birth,lat)};
+				s=p.life45={road,key,through:cached45.through,hover:-1,limit:-1};
+				data.innerHTML='<div class="asc32 life45"><h3></h3><small></small>'+
+					'<canvas tabindex="0" aria-label="'+p.kind+'. Drag or use arrows to rotate. Select a day with the slider."></canvas>'+
+					'<p role="status"></p><input type="range" min="0" step="1" data-day45 aria-label="Day since birth in '+p.kind+'">'+
+					'<div class="switch27"><button data-move45="first">Birth</button><button data-move45="prev">−1 day</button><button data-move45="next">+1 day</button><button data-move45="today">Today</button></div>'+
+					'<div class="switch27"><select data-view45 aria-label="Visible span in '+p.kind+'"><option value="0">All years</option><option value="3653">10 years</option><option value="366">1 year</option></select>'+
+					(road?'<button data-distance45></button>':'<button data-move45="long">Longest</button><button data-move45="short">Shortest</button>')+
+					'<button data-reset45>Reset view</button></div><select data-mark45 aria-label="Milestones in '+p.kind+'"></select><p class="note45"></p></div>';
+				const canvas=data.querySelector('canvas');
+				s.slider=data.querySelector('[data-day45]');s.span=data.querySelector('[data-view45]');
+				s.note=data.querySelector('.note45');s.hint=data.querySelector('[role=status]');
+				const jump=(i,save=true)=>{
+					if(i<0||i>s.limit)return;
+					if(save)remember8();s.hover=-1;time8(p,s.days[i].jd);
+				};
+				s.marks=data.querySelector('[data-mark45]');
+				s.marks.onchange=()=>jump(Number(s.marks.value));
+				s.slider.onpointerdown=()=>remember8();
+				s.slider.oninput=()=>jump(Number(s.slider.value),false);
+				s.span.onchange=()=>{remember8();p.range45=Number(s.span.value);s.hover=-1;render()};
+				data.querySelector('[data-reset45]').onclick=()=>{p.roll=road?-26:0;p.yaw=road?48:20;s.hover=-1;s.paint()};
+				s.metric=data.querySelector('[data-distance45]');
+				if(road)s.metric.onclick=()=>{remember8();p.galaxy45=!p.galaxy45;render()};
+				s.move={};
+				for(const btn of data.querySelectorAll('[data-move45]')){
+					const action=btn.dataset.move45;
+					s.move[action]=btn;
+					btn.onclick=()=>{
+						if(action==='today'){remember8();time8(p,now());return}
+						jump(({first:0,prev:s.index-1,next:s.index+1,long:s.long,short:s.short})[action]);
+					};
+				}
+				const light=q=>timeLabel32(q.minutes)+' of daylight';
+				s.paint=()=>{
+					const selected=s.index-s.start;
+					s.hit=(road?road45:rings45)(canvas,{days:s.window,lat,lng,land:land11,dark,roll:p.roll,tilt:p.yaw,selected,hover:s.hover});
+					const i=s.hover>=0?s.start+s.hover:s.index,q=s.days[i];
+					s.hint.textContent='Day '+(i+1).toLocaleString('en-GB')+' · '+fmt(q.jd,{day:'numeric',month:'short',year:'numeric'})+' · '+(road?q.turns.toFixed(3)+' orbits':light(q));
+				};
+				rotateDial33(canvas,p,s,i=>{if(i>=0)jump(s.start+i)});
+				s.exportRows=()=>[['Day','UTC',...(road?['Earth orbits','Heliocentric km','Estimated galactic km']:['Estimated daylight minutes'])],...s.window.map((q,i)=>[String(s.start+i+1),stamp(q.jd),...(road?[q.turns.toFixed(6),String(Math.round(q.km)),String((s.start+i)*17280000)]:[q.minutes.toFixed(2)])])];
+			}
+			const index=Math.max(0,Math.floor(moment-birth)),limit=Math.max(index,Math.floor(now()-birth),s.limit);
+			const range=[366,3653].includes(p.range45)?p.range45:0;
+			const revision=[moment<birth,index,limit,range,p.galaxy45,dark,p.roll,p.yaw,data.clientWidth,data.clientHeight,devicePixelRatio].join('/');
+			if(s.revision===revision)return;
+			s.revision=revision;s.index=index;
+			const start=range?clamp(index-Math.floor(range/2),0,Math.max(0,limit+1-range)):0;
+			if(limit!==s.limit||range!==s.range||start!==s.start){
+				if(s.limit!==limit){
+					s.marks.replaceChildren(new Option('Jump to a milestone…',''));
+					s.marks.firstChild.disabled=true;
+					for(const q of milestones45(birth,limit))s.marks.add(new Option(q.label+' · '+iso(birth+q.index),String(q.index)));
+					s.marks.hidden=s.marks.options.length===1;
+				}
+				s.days=s.through(birth+limit);
+				s.limit=limit;s.start=start;s.range=range;s.hover=-1;
+				s.window=s.days.slice(start,Math.min(limit+1,start+(range||limit+1)));
+				s.long=s.short=start;
+				for(let k=start;k<start+s.window.length;k++){
+					if(s.days[k].minutes>s.days[s.long].minutes)s.long=k;
+					if(s.days[k].minutes<s.days[s.short].minutes)s.short=k;
+				}
+				s.slider.max=String(limit);s.span.value=String(range);
+				if(!road){
+					s.move.long.title=stamp(s.days[s.long].jd);s.move.short.title=stamp(s.days[s.short].jd);
+				}
+			}
+			s.marks.value=String(index);
+			if(s.marks.selectedIndex<0)s.marks.value='';
+			s.move.prev.disabled=index===0;s.move.next.disabled=index===limit;
+			s.slider.value=String(index);s.slider.disabled=limit===0;
+			const q=s.days[index],title=data.querySelector('h3');
+			s.slider.setAttribute('aria-valuetext','Day '+(index+1)+' · '+stamp(q.jd));
+			p.caption.textContent=data.querySelector('small').textContent=moment<birth?'Before birth · Showing day one':stamp(q.jd);
+			if(road){
+				const distance=p.galaxy45?index*17280000:q.km;
+				title.textContent='≈ '+Math.round(distance).toLocaleString('en-GB')+' km';
+				s.metric.textContent=p.galaxy45?'Show Earth orbit':'Show galactic travel';
+				s.note.textContent=(p.galaxy45?'Solar system travel at an assumed 720,000 km/h.':'Earth’s path around the Sun since birth.')+' The spiral separates orbits by time. Its length is illustrative.';
+			}else{
+				title.textContent=index===0?'Birth · Day one':(index+1).toLocaleString('en-GB')+' days including birth';
+				s.note.textContent='Estimated at the birth latitude. '+timeLabel32(s.days[s.short].minutes)+' to '+timeLabel32(s.days[s.long].minutes)+' in view. Each step is 24 hours.';
+			}
+			s.paint();
+		}
 		function dataPane7(p, sky, colors) {
+			if(p.mode===71||p.mode===72)return lifePane45(p);
 			if(p.mode===69||p.mode===70)return sunPane44(p,sky,colors);
 			if(p.mode===67||p.mode===68)return timeStudy43(p,sky,colors);
 			if(p.mode===65||p.mode===66)return patternPane42(p,sky,colors);
@@ -12612,7 +12727,7 @@
 						ring(0, 44, 61, 12, 0.4) +
 						ring(0, -51, 39, 8, 0.95) +
 						ring(0, 43, 39, 8, 0.9) +
-						`<path d="M-35 -50 C-35 -22 -9 -8 0 -4 C14 5 34 14 34 42 M35 -50 C35 -22 9 -8 0 -4 C-14 5 -34 14 -34 42 M-38 -50V44 M38 -50V44" opacity=".9"/>
+						`<path d="M-35 -50 C-35 -22 -9 -8 0 -4 C14 5 34 14 34 42 M35 -50 C35 -22 9 -8 0 -4 C-14 5 -34 14 -34 42 M-38 -50V45 M38 -50V45" opacity=".9"/>
  <g fill="${col}" stroke="none">${repeat(135, (k) => {
 		let top = k >= progress * 135,
 			a = (k * 0.618) % 1,
