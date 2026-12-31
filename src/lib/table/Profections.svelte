@@ -2,6 +2,7 @@
 	import Firdaria from './Firdaria.svelte';
 	import Releasing from './Releasing.svelte';
 	import TimingOverview from './TimingOverview.svelte';
+	import ElectionSearch from './ElectionSearch.svelte';
 	import TimingSky from './TimingSky.svelte';
 	import { BODY_GLYPHS, SIGN_GLYPHS } from '$lib/astro/glyphs';
 	import { useSky } from '$lib/transits/context';
@@ -32,6 +33,11 @@
 	const minutesBetween = (from: number, to: number) => Math.round((to - from) * 1440);
 	const leap = $derived(instant(birth).getUTCMonth() === 1 && instant(birth).getUTCDate() === 29);
 	let open = $state(false);
+	let comparison = $state<TimingSky>();
+	function showMatch(jd: number) {
+		pin(jd);
+		void comparison?.showSky();
+	}
 	let clock = $state(now());
 	/** Method choices, set in Firdaria and Releasing and followed by the overview. */
 	let nodes = $state<NodeOrder>('late');
@@ -225,11 +231,12 @@
 		{#if year && month}
 			<div class="workspace">
 				<div class="overview">
+					<ElectionSearch {chart} {first} {last} moment={minute} active={open} choose={showMatch} />
 					<TimingOverview {chart} moment={minute} choose={pin} {lot} {yearDays} nodeOrder={nodes} />
 				</div>
 
 				<div class="sky">
-					<TimingSky {chart} moment={minute} active={open} />
+					<TimingSky bind:this={comparison} {chart} moment={minute} active={open} />
 				</div>
 				<div class="main">
 					<div class="columns">
@@ -277,7 +284,8 @@
 			</div>
 		{:else}
 			<p>{m.directions.unknown}</p>
-			<TimingSky {chart} moment={minute} active={open} />
+			<ElectionSearch {chart} {first} {last} moment={minute} active={open} choose={showMatch} />
+			<TimingSky bind:this={comparison} {chart} moment={minute} active={open} />
 		{/if}
 	{/if}
 </details>

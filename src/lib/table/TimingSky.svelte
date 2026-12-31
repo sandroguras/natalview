@@ -3,7 +3,8 @@
 	import { buildChart } from '$lib/astro/chart';
 	import { directionsAt, progressedInstant, type DirectionMode } from '$lib/astro/directions';
 	import { formatOrb } from '$lib/astro/format';
-	import { julianDayUT } from '$lib/astro/julian';
+	import { SKY_FROM, SKY_UNTIL } from '$lib/astro/electionMinutes';
+	import { tick } from 'svelte';
 	import type { Chart } from '$lib/astro/types';
 	import { i18n } from '$lib/i18n/locale.svelte';
 	import { LOCALE_INFO } from '$lib/i18n/locales';
@@ -17,9 +18,6 @@
 	}
 	let { chart, moment, active }: Props = $props();
 
-	/** The ephemeris range offered here: 2 January 1800 through the end of 31 December 2399, UTC. */
-	const FROM = julianDayUT(1800, 1, 2, 0);
-	const UNTIL = julianDayUT(2400, 1, 1, 0);
 	/** Where the chart opens by itself: wide enough for the side column, high enough for the whole wheel. */
 	const ROOMY = '(min-width: 80em) and (min-height: 45em)';
 
@@ -29,6 +27,20 @@
 	const m = $derived(i18n.m);
 	let mode = $state<Mode>('sky');
 	let open = $state(false);
+	let panel: HTMLDetailsElement;
+	export async function showSky() {
+		mode = 'sky';
+		open = true;
+		await tick();
+		const summary = panel.querySelector('summary');
+		summary?.focus({ preventScroll: true });
+		if (
+			summary &&
+			(summary.getBoundingClientRect().top < 0 || summary.getBoundingClientRect().top > window.innerHeight / 3)
+		) {
+			summary.scrollIntoView({ block: 'start' });
+		} else summary?.scrollIntoView({ block: 'nearest' });
+	}
 	/** Set the first time the panel around this one opens. After that only the reader opens or closes the chart. */
 	let decided = false;
 	$effect(() => {
@@ -39,7 +51,7 @@
 	let ReturnCharts = $state.raw<typeof ReturnChartsComponent | null>(null);
 	let loadFailed = $state(false);
 
-	const covered = (jd: number) => jd >= FROM && jd < UNTIL;
+	const covered = (jd: number) => jd >= SKY_FROM && jd < SKY_UNTIL;
 	// Check the actual ephemeris date before asking the engine for a chart.
 	const inside = $derived(covered(mode === 'sky' ? moment : progressedInstant(chart.input.jdUT, moment)));
 	/** The progressed or directed chart, worked out on the device and only while the panel is open. */
@@ -87,7 +99,7 @@
 	}
 </script>
 
-<details class="timing-sky" bind:open ontoggle={(e) => load(e.currentTarget.open)}>
+<details class="timing-sky" bind:this={panel} bind:open ontoggle={(e) => load(e.currentTarget.open)}>
 	<summary>
 		<span class="title">{m.releasing.chart}</span>
 		<time datetime={instant.toISOString()}>{format.format(instant)} UTC</time>

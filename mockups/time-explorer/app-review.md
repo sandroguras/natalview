@@ -144,3 +144,11 @@ The chart method selector shares the timing panel's UTC minute. Switching method
 Secondary progressions use one ephemeris day per 365.2422 elapsed days. Angles and cusps come from the progressed instant at the birthplace (quotidian). Solar arc uses the change in solar longitude in the selected zodiac and rotates every natal point and cusp by the same amount. Method notes and the progressed instant appear below the chart. The true arc is shown as a full angle.
 
 The regression test uses the committed JPL Horizons fixtures for 11 August 1999 and 1 January 2000. These corroborate ten planetary longitudes at two epochs. They do not independently validate the house convention or show which convention SkyStudio uses. Check the method before comparing angles across apps.
+
+## V97 Find a moment
+
+The timing workspace combines up to eight conditions over a maximum of 365 days. Sign, major aspect with orb, apparent motion and waxing or waning Moon can be combined with horizon and whole-sign house conditions. All use the birthplace, with no location request. Horizon uses geometric altitude of the geocentric body centre, without atmospheric refraction. The whole-sign filter is independent of the natal house setting and is available through 60° latitude north or south. Search ends at the earlier of the supported lifetime and the ephemeris limit.
+
+Search intersects continuous intervals and shows the first and last selectable UTC minute in each. A match shorter than a minute appears only if it contains a whole-minute timestamp. Choose a list row or click near a gold interval to open its first minute in Sky. On the strip, Left and Right move the preview, Home and End jump to the first or last match, and Enter opens the preview. Edits invalidate results. Closing the search or parent cancels active computation.
+
+Local verification included synthetic tropical and Lahiri minute scans, thin overlaps, cancellation, all six filter kinds, eight conditions, unknown time, polar limits, keyboard navigation and Chrome in all 13 locales. The public Astrocogy listing describes condition search. Its boundary precision and exact filter options have not been compared.
