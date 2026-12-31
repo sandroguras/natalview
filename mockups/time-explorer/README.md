@@ -1,4 +1,4 @@
-# NatalView Time Explorer V86
+# NatalView Time Explorer V88
 
 Standalone English prototype. It is outside the SvelteKit application and its deployment routes. From the repository root with the locked npm dependencies installed, run
 
@@ -10,6 +10,12 @@ node --test mockups/time-explorer/*.test.mjs
 Open `.cache/Time-Explorer.html` locally. An optional first argument to the build script changes the output path. Edit `explorer.html` and the calculation modules here. The builder substitutes the marked comments with the modules, NatalView tokens, fonts, Three.js and the bundled Swiss Ephemeris engine and data. The generated file works offline.
 
 [Competitive review and design backlog](competition.md)
+
+## V88 Pane sizes
+
+Open a studio above 700px wide and use the split selector beside the pane count. Choose equal widths or give either side 67% of the space. Three and four panes also offer taller top and bottom rows. Each preset resets the other axis to equal shares. Drag a divider for a custom split, or focus it and press the matching arrow keys in 3 percentage point increments. Home and End select 30% and 70%. Undo and Redo include these changes. Save layout retains the split. Stacked phone layouts and expanded single panes hide the selector.
+
+V87 added the [linked profection timeline](competition.md#shipping-app) in the local SvelteKit app.
 
 ## V86 Touch controls
 

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" data-theme="dark">
 	<meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>
-		Time Explorer V86 · NatalView
+		Time Explorer V88 · NatalView
 	</title>
 	<style>
 		/*TOKENS*/
@@ -4040,7 +4040,22 @@
 				min-height: 44px;
 			}
 		}
+		@media (max-width: 700px) {
+			#layouts #preset88 { display:none }
+		}
+		@media (min-width:701px) and (any-pointer:coarse) {
+			#studio7:is([data-count="3"],[data-count="4"]):not(.solo8) {
+				min-height:calc(400px * var(--row-scale,2));
+			}
+		}
+		body:has(#studio7.solo8) #preset88 { display:none }
 		@media (any-pointer: coarse) {
+			#studio7 .bar7 { flex-wrap:wrap }
+			#studio7 .bar7 select { font-size:16px }
+			.layers16 { overscroll-behavior:contain }
+			#layouts > *,
+			.footer12 button,
+			.switch27 button,
 			.bar7 button,
 			.bar7 select,
 			.bar7 .selector9,
@@ -4124,7 +4139,7 @@
 	<div id="quick10" hidden></div>
 	<main>
 		<div class="heading">
-			<h1>Time Explorer <small class="micro">V86</small></h1>
+			<h1>Time Explorer <small class="micro">V88</small></h1>
 			<div id="layouts">
 				<button id="browse9" aria-expanded="false">☰ Library</button><button id="charts10">Charts</button
 				><button id="export9">Export</button>
@@ -4141,6 +4156,7 @@
 					<option value="2">2 panes</option>
 					<option value="3">3 panes</option>
 					<option value="4">4 panes</option></select
+				><select id="preset88" aria-label="Pane sizes" hidden></select
 				><button id="save7">Save layout</button><button id="gallery8">Views ⌘K</button
 				><button id="library8">Layouts</button><button id="undo8" aria-label="Undo layout">↶</button
 				><button id="redo8" aria-label="Redo layout">↷</button>
@@ -7882,7 +7898,7 @@
 			}
 			function download(url, ext) {
 				const a = document.createElement('a');
-				a.download = 'NatalView-V86.' + ext;
+				a.download = 'NatalView-V88.' + ext;
 				a.href = url;
 				a.click();
 			}
@@ -9041,9 +9057,24 @@
 			layout7('Custom', kinds.slice(0, +e.target.value));
 		};
 		const board7 = $('studio7');
+		const {splitPresets,splitStep}=(()=>{ /*split88.mjs*/ return {splitPresets,splitStep}; })();
+		const preset88 = $('preset88');
+		preset88.onchange = () => {
+			const preset = splitPresets(panes.length)[preset88.selectedIndex - 1];
+			if (!preset) return;
+			remember8();
+			ratioX = preset.x;
+			ratioY = preset.y;
+			ratios7();
+			render();
+		};
 		function ratios7() {
+			const presets = splitPresets(panes.length);
+			preset88.selectedIndex = 1 + presets.findIndex(({ x, y }) => x === ratioX && (panes.length === 2 || y === ratioY));
+			preset88.options[0].text = 'Split ' + Math.round(ratioX) + '%' + (panes.length > 2 ? ' × ' + Math.round(ratioY) + '%' : '');
 			board7.style.setProperty('--x7', ratioX + '%');
 			board7.style.setProperty('--y7', ratioY + '%');
+			board7.style.setProperty('--row-scale', 100 / Math.min(ratioY, 100 - ratioY));
 			for (const d of board7.querySelectorAll('.divider7'))
 				d.setAttribute('aria-valuenow', d.dataset.axis === 'x' ? ratioX : ratioY);
 		}
@@ -9086,7 +9117,7 @@
 			board7.hidden = !studioOn;
 			document.body.classList.toggle('studioOn', studioOn);
 			$('layout7').value = name;
-			$('count7').hidden = !studioOn;
+			$('count7').hidden = preset88.hidden = !studioOn;
 			board7.replaceChildren();
 			const old = panes;
 			panes = [];
@@ -9103,6 +9134,9 @@
 					ratioX = restore ? clamp(+saved7.ratioX || 56, 30, 70) : ['Sky twins','Magnetic field'].includes(name) ? 50 : ['Chart studio','Timing studio'].includes(name) ? 67 : name === 'Analyst' ? 52 : 56;
 					ratioY = restore ? clamp(+saved7.ratioY || 50, 30, 70) : 50;
 				}
+				const custom = new Option('Custom split');
+				custom.disabled = true;
+				preset88.replaceChildren(custom, ...splitPresets(kinds7.length).map(({label}) => new Option(label)));
 				board7.dataset.count = kinds7.length;
 				$('count7').value = kinds7.length;
 				kinds7.forEach((kind, i) => {
@@ -9614,6 +9648,8 @@
 					d.className = 'divider7';
 					d.tabIndex = 0;
 					d.setAttribute('role', 'separator');
+					d.setAttribute('aria-valuemin', '30');
+					d.setAttribute('aria-valuemax', '70');
 					d.setAttribute('aria-label', axis === 'x' ? 'Pane width' : 'Pane height');
 					d.setAttribute('aria-orientation', axis === 'x' ? 'vertical' : 'horizontal');
 					const change = (v) => {
@@ -9622,20 +9658,27 @@
 						ratios7();
 						render();
 					};
+					// The board can grow while a short row is resized. Measure against the original drag surface.
+					let dragBounds;
 					d.onpointerdown = (e) => {
+						dragBounds = board7.getBoundingClientRect();
 						remember8();
 						d.setPointerCapture(e.pointerId);
 					};
 					d.onpointermove = (e) => {
 						if (d.hasPointerCapture(e.pointerId)) {
-							let r = board7.getBoundingClientRect();
+							const r = dragBounds;
 							change(100 * (axis === 'x' ? (e.clientX - r.left) / r.width : (e.clientY - r.top) / r.height));
 						}
 					};
 					d.onkeydown = (e) => {
-						if (e.key.startsWith('Arrow')) {
-							e.preventDefault();
-							change((axis === 'x' ? ratioX : ratioY) + (['ArrowLeft', 'ArrowUp'].includes(e.key) ? -3 : 3));
+						const current = axis === 'x' ? ratioX : ratioY;
+						const next = splitStep(axis,e.key,current);
+						if (next === null) return;
+						e.preventDefault();
+						if (next !== current) {
+							if (!e.repeat) remember8();
+							change(next);
 						}
 					};
 				}
