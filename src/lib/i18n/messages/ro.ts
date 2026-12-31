@@ -592,6 +592,13 @@ const ro: Messages = {
 		monthRuler: 'Guvernatorul lunii',
 		before: 'Profecțiile încep la naștere.'
 	},
+	workspace: {
+		invalidLink: 'Linkul către hartă nu a putut fi deschis. Introdu din nou datele nașterii.',
+		title: 'Spațiul de lucru pentru perioade',
+		sample: 'Hartă exemplu',
+		edit: 'Editează datele nașterii',
+		open: 'Deschide spațiul pentru perioade'
+	},
 	headings: {
 		chartData: 'Datele hărții',
 		toTable: 'Derulează la tabelul cu datele hărții'

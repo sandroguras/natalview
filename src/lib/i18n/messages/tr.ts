@@ -559,6 +559,13 @@ const tr: Messages = {
 		monthRuler: 'Ayın yöneticisi',
 		before: 'Profeksiyonlar doğumla başlar.'
 	},
+	workspace: {
+		invalidLink: 'Harita bağlantısı açılamadı. Doğum bilgilerini yeniden girin.',
+		title: 'Dönem çalışma alanı',
+		sample: 'Örnek harita',
+		edit: 'Doğum bilgilerini düzenle',
+		open: 'Dönem çalışma alanını aç'
+	},
 	headings: {
 		chartData: 'Harita verileri',
 		toTable: 'Harita verileri tablosuna kaydır'

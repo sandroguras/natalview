@@ -530,6 +530,13 @@ const zh: Messages = {
 		monthRuler: '月主星',
 		before: '小限从出生时开始。'
 	},
+	workspace: {
+		invalidLink: '无法打开此星盘链接。请重新输入出生信息。',
+		title: '推运工作台',
+		sample: '示例星盘',
+		edit: '编辑出生信息',
+		open: '打开推运工作台'
+	},
 	headings: {
 		chartData: '星盘数据',
 		toTable: '滚动到星盘数据表'

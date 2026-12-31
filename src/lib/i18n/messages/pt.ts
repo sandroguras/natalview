@@ -579,6 +579,13 @@ const pt: Messages = {
 		monthRuler: 'Regente do mês',
 		before: 'As profecções começam no nascimento.'
 	},
+	workspace: {
+		invalidLink: 'Não foi possível abrir o link do mapa. Insira novamente os dados de nascimento.',
+		title: 'Área de trabalho de períodos',
+		sample: 'Mapa de exemplo',
+		edit: 'Editar dados de nascimento',
+		open: 'Abrir a área de períodos'
+	},
 	headings: {
 		chartData: 'Dados do mapa',
 		toTable: 'Ir para a tabela de dados do mapa'

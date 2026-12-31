@@ -597,6 +597,13 @@ const de: Messages = {
 		monthRuler: 'Monatsherrscher',
 		before: 'Profektionen beginnen mit der Geburt.'
 	},
+	workspace: {
+		invalidLink: 'Dieser Horoskoplink konnte nicht geöffnet werden. Gib die Geburtsdaten erneut ein.',
+		title: 'Arbeitsbereich für Zeitphasen',
+		sample: 'Beispielhoroskop',
+		edit: 'Geburtsdaten bearbeiten',
+		open: 'Arbeitsbereich für Zeitphasen öffnen'
+	},
 	headings: {
 		chartData: 'Horoskopdaten',
 		toTable: 'Zur Tabelle der Horoskopdaten scrollen'

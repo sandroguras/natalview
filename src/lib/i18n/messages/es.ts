@@ -580,6 +580,13 @@ const es: Messages = {
 		monthRuler: 'Regente del mes',
 		before: 'Las profecciones empiezan en el nacimiento.'
 	},
+	workspace: {
+		invalidLink: 'No se pudo abrir el enlace de la carta. Vuelve a introducir los datos de nacimiento.',
+		title: 'Espacio de trabajo de períodos',
+		sample: 'Carta de ejemplo',
+		edit: 'Editar datos de nacimiento',
+		open: 'Abrir el espacio de períodos'
+	},
 	headings: {
 		chartData: 'Datos de la carta',
 		toTable: 'Ir a la tabla de datos de la carta'

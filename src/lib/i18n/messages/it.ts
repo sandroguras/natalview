@@ -577,6 +577,13 @@ const it: Messages = {
 		monthRuler: 'Signore del mese',
 		before: 'Le profezioni iniziano alla nascita.'
 	},
+	workspace: {
+		invalidLink: 'Impossibile aprire il link al tema. Inserisci di nuovo i dati di nascita.',
+		title: 'Area di lavoro dei periodi',
+		sample: 'Tema di esempio',
+		edit: 'Modifica i dati di nascita',
+		open: 'Apri l’area di lavoro dei periodi'
+	},
 	headings: {
 		chartData: 'Dati del tema',
 		toTable: 'Vai alla tabella dei dati del tema'

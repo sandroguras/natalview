@@ -537,6 +537,13 @@ const ja: Messages = {
 		monthRuler: '月の支配星',
 		before: 'プロフェクションは出生時から始まります。'
 	},
+	workspace: {
+		invalidLink: 'リンクからチャートを開けませんでした。出生データをもう一度入力してください。',
+		title: '時期分析ワークスペース',
+		sample: 'サンプルチャート',
+		edit: '出生情報を編集',
+		open: '時期分析ワークスペースを開く'
+	},
 	headings: {
 		chartData: 'チャートデータ',
 		toTable: 'チャートデータの表へ移動'

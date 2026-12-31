@@ -10,15 +10,17 @@ export function visibleRails(priority: Side[], compact: Side[], capacity: number
 }
 
 /** Most recently pinned first. A smaller viewport temporarily hides the older panel. */
-export function readRails(preference: Preference = 'pinned'): Side[] {
+export function readRails(preference: Preference = 'pinned', fallback: Side[] = []): Side[] {
 	try {
-		const saved: unknown = JSON.parse(localStorage.getItem(keys[preference]) ?? '[]');
+		const raw = localStorage.getItem(keys[preference]);
+		if (raw == null) return fallback;
+		const saved: unknown = JSON.parse(raw);
 		if (Array.isArray(saved))
 			return [...new Set(saved.filter((s: unknown): s is Side => s === 'left' || s === 'right'))];
 	} catch {
 		/* Private browsing may block storage. */
 	}
-	return [];
+	return fallback;
 }
 
 export function changeRails(previous: Side[], side: Side, pin: boolean, preference: Preference = 'pinned'): Side[] {

@@ -3,6 +3,17 @@ import { changeRails, readRails, visibleRails } from './timingRails';
 
 describe('timing rail preferences', () => {
 	afterEach(() => vi.unstubAllGlobals());
+	it('opens both workspace rails on first visit but respects an explicit unpin', () => {
+		const defaults = ['left', 'right'] as const;
+		let value: string | null = null;
+		vi.stubGlobal('localStorage', { getItem: () => value });
+		expect(readRails('pinned', [...defaults])).toEqual(defaults);
+		expect(readRails()).toEqual([]);
+		value = '[]';
+		expect(readRails('pinned', [...defaults])).toEqual([]);
+		value = '["right"]';
+		expect(readRails('pinned', [...defaults])).toEqual(['right']);
+	});
 	it('keeps the most recent side first without duplicates or unrelated stored data', () => {
 		let stored = '["right",null,"left","left","other"]';
 		vi.stubGlobal('localStorage', { getItem: () => stored, setItem: (_: string, data: string) => (stored = data) });

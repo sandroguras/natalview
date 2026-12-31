@@ -33,7 +33,14 @@
 	/** One minute, in days. */
 	const MINUTE = 1 / 1440;
 
-	let { chart, timezone, birthDate }: { chart: Chart; birthDate?: string; timezone: string } = $props();
+	interface Props {
+		chart: Chart;
+		birthDate?: string;
+		timezone: string;
+		/** The panel is the page itself: always open, without its summary, and starting on the tunnel. */
+		standalone?: boolean;
+	}
+	let { chart, timezone, birthDate, standalone = false }: Props = $props();
 	const m = $derived(i18n.m);
 	const copy = $derived(m.profections);
 	const birth = $derived(chart.input.jdUT);
@@ -47,6 +54,7 @@
 	const minutesBetween = (from: number, to: number) => Math.round((to - from) * 1440);
 	const leap = $derived(instant(birth).getUTCMonth() === 1 && instant(birth).getUTCDate() === 29);
 	let open = $state(false);
+	const active = $derived(standalone || open);
 	let planet = $state<BodyId | null>(null);
 	let layout = $state<TimingLayout>();
 	let pins = $state<TimingTool[]>([]);
@@ -96,7 +104,7 @@
 	const last = $derived(minuteOf(birthday(birth, MAX_PROFECTION_AGE + 1) - MINUTE));
 	/** The one selected UTC minute. The field, slider, profections, Firdaria, releasing and sky wheel all use it. */
 	const minute = $derived(Math.min(last, Math.max(first, minuteOf(moment))));
-	const covered = $derived(open && minute >= SKY_FROM && minute < SKY_UNTIL);
+	const covered = $derived(active && minute >= SKY_FROM && minute < SKY_UNTIL);
 	let dayOpen = $state(true);
 	const dayModule = $derived(covered && dayOpen ? import('./TimingDay.svelte') : null);
 	const loadTunnel = $derived(covered ? import('./SkyTunnel.svelte') : null);
@@ -110,7 +118,7 @@
 	const value = $derived(toMinute(minute));
 	// Follows the clock from one UTC minute to the next, until a moment is pinned.
 	$effect(() => {
-		if (typeof selected === 'number' || !open) return;
+		if (typeof selected === 'number' || !active) return;
 		let timer: number | undefined;
 		const arm = () => {
 			window.clearTimeout(timer);
@@ -129,9 +137,24 @@
 	});
 	const month = $derived(year?.months[cursor.part]);
 	type Focus = ComponentProps<typeof TimingFocus>['value'];
-	let chosen = $state<Focus>('all');
+	/** Null until the reader or a tool picks a pane. */
+	let chosen = $state<Focus | null>(null);
+	const wanted = $derived<Focus>(chosen ?? (standalone ? 'tunnel' : 'all'));
 	const hasBands = $derived(!!year && !!month);
-	const focus = $derived((chosen === 'bands' && !hasBands) || (chosen === 'tunnel' && !covered) ? 'all' : chosen);
+	const focus = $derived((wanted === 'bands' && !hasBands) || (wanted === 'tunnel' && !covered) ? 'all' : wanted);
+	// The standalone page starts focused without arrange(), which would scroll. The wheel pane still has to open.
+	// Once only, so a wheel the reader closes stays closed.
+	let started = false;
+	$effect(() => {
+		if (started || !standalone || focus === 'all' || !comparison) return;
+		started = true;
+		comparison.expand();
+	});
+	let panel = $state<HTMLDetailsElement>();
+	// Not an open attribute: on the result page nothing but the reader may open or close the panel.
+	$effect(() => {
+		if (standalone && panel) panel.open = true;
+	});
 
 	let preferredWidth = $state(60);
 	let preferredHeight = $state(50);
@@ -142,6 +165,19 @@
 	const rows = $derived(paneRange('height', preferredHeight, spanY, scale / 10));
 	let workspace = $state<HTMLDivElement>();
 	let switchHeight = $state(0);
+	/** Standalone only: the page's own title and the gaps above the panes, so the first screen fits without scrolling. */
+	let lead = $state(0);
+	$effect(() => {
+		if (!standalone || !workspace) return;
+		const element = workspace;
+		const bars = barHeight + switchHeight;
+		const measure = () => {
+			lead = Math.max(0, Math.round(element.getBoundingClientRect().top + window.scrollY - bars));
+		};
+		measure();
+		window.addEventListener('resize', measure);
+		return () => window.removeEventListener('resize', measure);
+	});
 	async function arrange(next: Focus) {
 		chosen = next;
 		if (next !== 'all') comparison?.expand();
@@ -278,6 +314,9 @@
 
 <details
 	class="profections"
+	class:standalone
+	bind:this={panel}
+	style:--lead="{lead}px"
 	style:--dock={covered && rising !== null ? dockHeight + 'px' : '0px'}
 	style:--switch="{switchHeight}px"
 	style:--bar="{barHeight}px"
@@ -373,7 +412,7 @@
 			</div>
 		</div>
 		{#if !year || !month}<p>{m.directions.unknown}</p>{/if}
-		<TimingLayout bind:this={layout} bind:switchHeight>
+		<TimingLayout bind:this={layout} bind:switchHeight {standalone}>
 			{#snippet tools(compact: boolean)}
 				<TimingTools
 					{compact}
@@ -448,7 +487,7 @@
 							{first}
 							{last}
 							moment={minute}
-							active={open}
+							{active}
 							choose={showMatch}
 						/>
 					</div>
@@ -491,7 +530,7 @@
 						bind:this={comparison}
 						{chart}
 						moment={minute}
-						active={open}
+						{active}
 					/>
 				</div>
 				{#if covered}
@@ -1008,7 +1047,10 @@
 	}
 	@container (min-width: 52rem) {
 		.workspace.focused {
-			--room: max(32rem, calc(100svh - var(--bar) - var(--switch) - var(--dock) - 1rem));
+			--room: max(
+				var(--room-floor, 32rem),
+				calc(100svh - var(--lead) - var(--bar) - var(--switch) - var(--dock) - 1rem)
+			);
 			--usable: calc(var(--room) - 0.75rem);
 			--lower: calc(var(--usable) * (1 - var(--split-y)));
 			grid-template-columns: calc((100% - 0.75rem) * var(--split-x)) minmax(0, 1fr);
@@ -1123,5 +1165,21 @@
 		.grid {
 			grid-template-columns: repeat(4, minmax(0, 1fr));
 		}
+	}
+	/* The panel as a page of its own: no card around it, and less space above the panes. */
+	.profections.standalone {
+		/* Two 14rem panes, the least the divider allows. */
+		--room-floor: 28.75rem;
+		margin-top: 0;
+		padding-block: 0;
+		border: 0;
+		border-radius: 0;
+	}
+	/* Hidden, not removed: without a summary the browser adds its own "Details" label. */
+	.profections.standalone > summary {
+		display: none;
+	}
+	.profections.standalone > .toolbar {
+		margin-block: 0 0.25rem;
 	}
 </style>

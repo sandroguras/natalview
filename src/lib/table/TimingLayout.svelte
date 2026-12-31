@@ -6,13 +6,14 @@
 	import { changeRails, readRails, visibleRails, type Side } from './timingRails';
 
 	interface Props {
+		standalone?: boolean;
 		tools: Snippet<[boolean]>;
 		settings: Snippet<[boolean]>;
 		switcher: Snippet;
 		children: Snippet;
 		switchHeight: number;
 	}
-	let { tools, settings, switcher, children, switchHeight = $bindable() }: Props = $props();
+	let { standalone = false, tools, settings, switcher, children, switchHeight = $bindable() }: Props = $props();
 	const copy = $derived(i18n.m.timingTools);
 	let left = $state<TimingTray>();
 	let right = $state<TimingTray>();
@@ -36,7 +37,7 @@
 	}
 	onMount(() => {
 		compact = readRails('compact');
-		priority = readRails();
+		priority = readRails('pinned', standalone ? ['left', 'right'] : []);
 	});
 	const sides = $derived(visibleRails(priority, compact, capacity));
 	const showLeft = $derived(sides.includes('left'));

@@ -598,6 +598,13 @@ const pl: Messages = {
 		monthRuler: 'Władca miesiąca',
 		before: 'Profekcje zaczynają się w chwili urodzenia.'
 	},
+	workspace: {
+		invalidLink: 'Nie udało się otworzyć linku do horoskopu. Wprowadź ponownie dane urodzenia.',
+		title: 'Panel okresów',
+		sample: 'Przykładowy horoskop',
+		edit: 'Edytuj dane urodzenia',
+		open: 'Otwórz panel okresów'
+	},
 	headings: {
 		chartData: 'Dane horoskopu',
 		toTable: 'Przewiń do tabeli danych horoskopu'

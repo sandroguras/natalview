@@ -553,6 +553,13 @@ const en = {
 		monthRuler: 'Ruler of the month',
 		before: 'Profections begin at birth.'
 	},
+	workspace: {
+		invalidLink: 'This chart link could not be opened. Enter the birth data to start again.',
+		title: 'Timing workspace',
+		sample: 'Sample chart',
+		edit: 'Edit birth data',
+		open: 'Open timing workspace'
+	},
 	headings: {
 		chartData: 'Chart data',
 		toTable: 'Scroll to the chart data table'

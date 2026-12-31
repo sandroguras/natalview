@@ -607,6 +607,13 @@ const fr: Messages = {
 		monthRuler: 'Maître du mois',
 		before: 'Les profections commencent à la naissance.'
 	},
+	workspace: {
+		invalidLink: 'Impossible d’ouvrir ce lien. Saisissez à nouveau les données de naissance.',
+		title: 'Espace de travail des périodes',
+		sample: 'Thème d’exemple',
+		edit: 'Modifier les données de naissance',
+		open: 'Ouvrir l’espace des périodes'
+	},
 	headings: {
 		chartData: 'Données du thème',
 		toTable: 'Aller au tableau des données du thème'

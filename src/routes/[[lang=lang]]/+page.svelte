@@ -42,7 +42,6 @@
 	import { dayMonthYear, jdToDate } from '$lib/transits/text';
 	import Patterns from '$lib/table/Patterns.svelte';
 	import Returns from '$lib/table/Returns.svelte';
-	import Profections from '$lib/table/Profections.svelte';
 	import ChartTable from '$lib/table/ChartTable.svelte';
 	import Footer from '$lib/ui/Footer.svelte';
 	import LearnSection from '$lib/ui/LearnSection.svelte';
@@ -69,7 +68,7 @@
 		takePairNextLink,
 		wasBuiltHere
 	} from '$lib/form/draft';
-	import { pagePath, type SitePage } from '$lib/i18n/locales';
+	import { localePath, pagePath, type SitePage } from '$lib/i18n/locales';
 	import { vedicFragment } from '$lib/vedic/vedicLink';
 	import { mapFragment } from '$lib/map/mapLink';
 	import HomeTabs from '$lib/form/HomeTabs.svelte';
@@ -639,6 +638,14 @@
 	const vedicHref = $derived(share ? `${pagePath(i18n.locale, 'vedic')}#${vedicFragment(share)}` : '');
 	/** The same birth on the map (only the birth travels: the lines don't depend on the settings). */
 	const mapHref = $derived(share ? `${pagePath(i18n.locale, 'astrocartography')}#${mapFragment(share)}` : '');
+	/** The same chart, with all its settings, in the timing workspace. The birth stays after '#', on this device. */
+	const workspaceHref = $derived(share ? `${localePath(i18n.locale)}workspace/#${shareFragment(share)}` : '');
+	/** The return fragment already carries all chart settings, so no form draft is needed. */
+	function leaveForWorkspace(e: MouseEvent) {
+		// A modified click (new tab, new window) just follows the plain link.
+		if (instant || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+		markOwnLink(workspaceHref);
+	}
 
 	// Switching tabs hides Match. Explicitly leaving it or changing the first chart clears it.
 	let pausedMatch: 'pair' | 'second' | null = null;
@@ -1085,6 +1092,15 @@
 						onexpand={pinPanel}
 					/>
 				{:else}
+					<!-- Full page load, as for the other tools. Not fetched ahead: the page is asked for only on a click. -->
+					<a class="workspace-link" href={workspaceHref} data-sveltekit-reload onclick={leaveForWorkspace}>
+						<svg viewBox="0 0 24 24" aria-hidden="true">
+							<circle cx="12" cy="12" r="8.5" />
+							<path d="M12 7v5l3.5 2" />
+						</svg>
+						<span>{msg.workspace.open}</span>
+						<span class="go" aria-hidden="true"></span>
+					</a>
 					<ResultPanel
 						{chart}
 						{meta}
@@ -1189,7 +1205,6 @@
 				{#if showResult && view === 'single'}
 					{#key chart}
 						<Patterns {chart} />
-						<Profections {chart} birthDate={meta?.date} timezone={meta?.tz ?? 'UTC'} />
 						<Returns {chart} />
 					{/key}
 				{/if}
@@ -1325,6 +1340,46 @@
 		color: var(--metal);
 		font-size: 0.8125rem;
 		margin: 0 0 1rem;
+	}
+	.workspace-link {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		min-height: 2.75rem;
+		margin: 0 0 1.25rem;
+		padding: 0.625rem 0.875rem;
+		border: 1px solid var(--line);
+		border-radius: var(--control-radius);
+		color: var(--ink);
+		font: 600 0.9375rem/1.3 var(--sans);
+		text-decoration: none;
+	}
+	.workspace-link:hover {
+		border-color: var(--metal);
+		color: var(--metal);
+	}
+	.workspace-link:focus-visible {
+		outline: 2px solid var(--metal);
+		outline-offset: 2px;
+	}
+	.workspace-link svg {
+		flex: none;
+		width: 1.25rem;
+		height: 1.25rem;
+		fill: none;
+		stroke: var(--metal);
+		stroke-width: 1.5;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+	.workspace-link .go {
+		flex: none;
+		width: 0.45rem;
+		height: 0.45rem;
+		margin: 0 0.25rem 0 auto;
+		transform: rotate(45deg);
+		border-top: 1.5px solid var(--dim);
+		border-right: 1.5px solid var(--dim);
 	}
 	/* Plates keep the foreground in front of the moving sky: planets pass behind them. */
 	.panel,
