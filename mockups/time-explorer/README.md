@@ -1,4 +1,4 @@
-# NatalView Time Explorer V64
+# NatalView Time Explorer V65
 
 Standalone English prototype. It is outside the SvelteKit application and its deployment routes. From the repository root with the locked npm dependencies installed, run
 
@@ -8,6 +8,12 @@ node --test mockups/time-explorer/*.test.mjs
 ```
 
 Open `.cache/Time-Explorer.html` locally. An optional first argument to the build script changes the output path. Edit `explorer.html` and the calculation modules here. The builder substitutes the marked comments with the modules, NatalView tokens, fonts, Three.js and the bundled Swiss Ephemeris engine and data. The generated file works offline.
+
+## V65 Planetary seals
+
+**Planetary seals** pairs The seals with Correspondences. Choose one of seven traditional planets, or use Chart ruler with a known Ascendant. Drag or use the arrow keys to rotate the raised square. Flat removes perspective. Inspect tiles on the canvas or by number to see row and column arithmetic. Totals toggles edge labels. CSV includes one row per tile.
+
+Trace follows a schematic grid adaptation of [Agrippa’s planetary characters, Book II, chapter 22](https://esotericarchives.com/agrippa/op2.htm). Number path follows the sequence used by Correspondences instead. Scrub either trace with the slider. Reduced motion advances one eighth per press. On-path flags count sampled points within 0.39 cell widths of the centre on both axes. This is a geometric convention for these drawings.
 
 ## V64 Planet symbols
 
