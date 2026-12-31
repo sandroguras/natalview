@@ -1,6 +1,6 @@
 # NatalView Time Explorer V89
 
-Standalone English prototype. It is outside the SvelteKit application and its deployment routes. From the repository root with the locked npm dependencies installed, run
+The English V89 prototype supplies the main interface at `/workspace/`. The hosted version opens the dashboard and the newer timing workspace as separate tools. The offline build keeps the original dashboard behaviour. From the repository root with the locked npm dependencies installed, run
 
 ```sh
 node mockups/time-explorer/build.mjs

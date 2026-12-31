@@ -601,7 +601,10 @@ const en = {
 		title: 'Timing workspace',
 		sample: 'Sample chart',
 		edit: 'Edit birth data',
-		open: 'Open timing workspace'
+		open: 'Open timing workspace',
+		explorer: 'Time Explorer',
+		openExplorer: 'Open Time Explorer',
+		frameError: 'The explorer could not load. Try reloading or open the timing workspace.'
 	},
 	headings: {
 		chartData: 'Chart data',

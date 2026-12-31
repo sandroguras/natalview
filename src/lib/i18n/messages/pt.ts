@@ -624,7 +624,10 @@ const pt: Messages = {
 		title: 'Área de trabalho de períodos',
 		sample: 'Mapa de exemplo',
 		edit: 'Editar dados de nascimento',
-		open: 'Abrir a área de períodos'
+		open: 'Abrir a área de períodos',
+		explorer: 'Explorador do tempo',
+		openExplorer: 'Abrir o explorador do tempo',
+		frameError: 'Não foi possível carregar o explorador. Recarregue a página ou abra a área de períodos.'
 	},
 	headings: {
 		chartData: 'Dados do mapa',

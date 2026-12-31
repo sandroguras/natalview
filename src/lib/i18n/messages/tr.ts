@@ -604,7 +604,10 @@ const tr: Messages = {
 		title: 'Dönem çalışma alanı',
 		sample: 'Örnek harita',
 		edit: 'Doğum bilgilerini düzenle',
-		open: 'Dönem çalışma alanını aç'
+		open: 'Dönem çalışma alanını aç',
+		explorer: 'Zaman Kaşifi',
+		openExplorer: 'Zaman Kaşifi’ni aç',
+		frameError: 'Zaman Kaşifi yüklenemedi. Sayfayı yeniden yükleyin veya dönem çalışma alanını açın.'
 	},
 	headings: {
 		chartData: 'Harita verileri',

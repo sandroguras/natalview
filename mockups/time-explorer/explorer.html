@@ -4145,6 +4145,11 @@
 		@media (max-width: 480px) {
 			#touch89 span { display:none }
 		}
+		/* On the website the dashboard and the timing workspace are separate tools. */
+		.hosted121 :is(#report, #splitter, #floating, #join) {
+			display: none !important;
+		}
+
 		@media print {
 			body:has(#reportPrint18) > *:not(#reportPrint18) {
 				display: none !important;
@@ -4257,7 +4262,7 @@
 							aria-label="Planet paths. Drag to rotate, use left and right arrows to change date."
 						></canvas>
 						<div class="overlay">
-							<div class="micro">Tropical · UTC</div>
+							<div class="micro" id="frame121">Tropical · UTC</div>
 							<div class="date" id="display"></div>
 							<small id="clock"></small>
 						</div>
@@ -4561,6 +4566,17 @@
 			marks = [],
 			direction = 1,
 			custom = false;
+		// Inside the website the same-origin parent supplies the chart and opens Dashboard and Timing as separate tools.
+		const hosted121 = (() => {
+			try {
+				return window.parent !== window && window.parent.location.origin === location.origin && location.origin !== 'null';
+			} catch {
+				return false;
+			}
+		})();
+		let opened121 = false,
+			zodiac121 = 'Tropical';
+		if (hosted121) document.body.classList.add('hosted121');
 		let chartData = {
 			bd: '2000-01-01',
 			bt: '12:00',
@@ -4599,7 +4615,9 @@
 		function refreshChart() {
 			natal = names.map((_, i) => position(birth, i).lon);
 			houses =
-				chartData.lat === '' ? null : sw.houses_ex(birth, 2 | flags16(), +chartData.lat, +chartData.lng, effectiveSystem());
+				chartData.lat === '' || !chartData.bt
+					? null
+					: sw.houses_ex(birth, 2 | flags16(), +chartData.lat, +chartData.lng, effectiveSystem());
 			pointsNatal = chartPoints(birth, houses);
 		}
 		let moment = now(),
@@ -4641,14 +4659,16 @@
 			return { lon: v[0], speed: v[3] };
 		};
 		function sample(n) {
-			if (!cache.has(n)) {
+			// Views that stay tropical can share the page with a sidereal chart.
+			const key = frame16 === 'Tropical' ? n : frame16 + n;
+			if (!cache.has(key)) {
 				if (cache.size > 3500) cache.clear();
 				cache.set(
-					n,
+					key,
 					names.map((_, i) => position(n, i).lon)
 				);
 			}
-			return cache.get(n);
+			return cache.get(key);
 		}
 		function schedule() {
 			calStart = Math.max(lo - 1, moment - Math.max(850, span * 0.65));
@@ -5558,7 +5578,8 @@
 					'anchor',
 					'basis',
 					'partner'
-				].map((k) => [k, p[k]])
+					// A zodiac that only follows the website's chart is not saved with a layout.
+				].map((k) => [k, k === 'zodiac16' && p.follows121 && p[k] === zodiac121 ? undefined : p[k]])
 			);
 		function state8() {
 			return {
@@ -5594,7 +5615,7 @@
 					s.items.length ? 'Custom' : 'Explorer',
 					s.items.map((p) => p.kind)
 				);
-				panes.forEach((p, i) => Object.assign(p, settings8(s.items[i]), s.items[i]));
+				panes.forEach((p, i) => Object.assign(p, settings8(s.items[i]), s.items[i], { kind: inside121(s.items[i].kind) }));
 				if (s.live) ({ moment, selected, pinned, focusPoint, focusEvent, showNatal, active8 } = s.live);
 				render();
 			} finally {
@@ -5655,7 +5676,7 @@
 				const shifted17 = p.trial17 && p.mode === 3 && p.natalOnly && offset17(p.minutes17);
 				if (shifted17) birth += shifted17 / 1440;
 				if (p.person || shifted17 || previous16 !== frame16) refreshChart();
-				if (shifted17 || frame16 !== 'Tropical') pinned = focusEvent = preview = null;
+				if (shifted17 || frame16 !== zodiac121) pinned = focusEvent = preview = null;
 				p.isReturn30 = !p.natalOnly && returnTypes30.includes(p.tech) && compatible10(p.mode,p.tech);
 				p.derived21 = !p.natalOnly && methods21.includes(p.tech) && compatible10(p.mode, p.tech);
 				const natalClock = !p.isReturn30 && (
@@ -5669,7 +5690,7 @@
 					showNatal = p.natalOnly || (p.overlay16 ?? showNatal);
 					showPoints = p.points16 ?? showPoints;
 				}
-				if (p.mode < 3 && (p.person || moment !== p.sharedAt)) {
+				if (p.mode < 3 && (p.person || moment !== p.sharedAt || frame16 !== zodiac121)) {
 					const key = [birth, houses?.ascmc[0], span, Math.floor(moment / 15)].join('/');
 					if (key !== p.eventKey) {
 						p.localEvents = findEvents(
@@ -7512,6 +7533,7 @@
 		}
 		function chooseView9(k) {
 			if (!types7.includes(k)) return;
+			if (hosted121 && k === 'Dashboard') return exit121('dashboard');
 			prefs9.recent = [k, ...prefs9.recent.filter((n) => n !== k)].slice(0, 5);
 			store9();
 			if (!studioOn) layout7('Custom', [k, k === 'Wheel' ? 'Positions' : 'Wheel']);
@@ -7566,6 +7588,7 @@
 		};
 		$('hide9').onclick = () => $('browse9').click();
 		function split9(p, k, edge) {
+			if (hosted121 && k === 'Dashboard') return exit121('dashboard');
 			if (panes.length >= 4) {
 				p.switchView(k);
 				return;
@@ -7742,7 +7765,7 @@
 				outer=names.map((_,i)=>position(jd,i));
 				p.shifts29=compare29(midpoint,outer.map(v=>v.lon));
 				chartData={...chartData,lat:lat??'',lng:lng??'',zone:'UTC'};
-				houses=lat==null ? null : sw.houses_ex(jd,2|flags16(),lat,lng,effectiveSystem());
+				houses=lat==null || !chartData.bt ? null : sw.houses_ex(jd,2|flags16(),lat,lng,effectiveSystem());
 				pointsNatal=chartPoints(jd,houses);
 				paired=false;
 				info='A + '+partnerLabel29(p)+' · '+stamp(jd)+' · '+
@@ -9257,7 +9280,7 @@
 					saved7.views.length >= 2 &&
 					saved7.views.length <= 4 &&
 					saved7.views.every((x) => types7.includes(x));
-				const kinds7 = kinds || (restore ? saved7.views : layouts7[name]);
+				const kinds7 = (kinds || (restore ? saved7.views : layouts7[name])).map(inside121);
 				if (!kinds) {
 					ratioX = restore ? clamp(+saved7.ratioX || 56, 30, 70) : ['Sky twins','Magnetic field'].includes(name) ? 50 : ['Chart studio','Timing studio'].includes(name) ? 67 : name === 'Analyst' ? 52 : 56;
 					ratioY = restore ? clamp(+saved7.ratioY || 50, 30, 70) : 50;
@@ -9427,6 +9450,10 @@
 					if (restore && saved7.cameras?.[i]?.every(Number.isFinite)) [p.roll, p.yaw, p.zoom] = saved7.cameras[i];
 					if (kinds && old[i]?.kind === kind) for (let k of ['roll', 'yaw', 'zoom']) p[k] = old[i][k];
 					picker.onchange = () => {
+						if (hosted121 && picker.value === 'Dashboard') {
+							picker.value = p.kind;
+							return exit121('dashboard');
+						}
 						remember8();
 						p.kind = picker.value;
 						shared15 = false;
@@ -9829,10 +9856,15 @@
 			if (studioOn) render();
 		}).observe(board7);
 		function paintPanes(sky, colors) {
-			for (const p of panes)
+			for (const p of panes) {
+				// A sidereal chart opens every pane that supports it in the same zodiac. A pane's own choice wins.
+				if (zodiac121 !== 'Tropical' && !p.zodiac16 && supports16(p)) {
+					p.zodiac16 = zodiac121;
+					p.follows121 = true;
+				}
 				if (p.el.offsetWidth)
 					context8(p, () => {
-						const local = moment === p.sharedAt && !flags16() ? sky : names.map((_, i) => position(moment, i));
+						const local = moment === p.sharedAt && frame16 === zodiac121 ? sky : names.map((_, i) => position(moment, i));
 						const computed = derived9(p, local, p.other9);
 						p.sky10 = computed;
 						p.cusps10 = houses ? computed.map((v) => houseAt(v.lon)) : null;
@@ -9843,13 +9875,26 @@
 						p.updateProbe18(selected);
 						explain8(p, computed);
 					});
+			}
 		}
+		// Views built from the birth angles, and local skies drawn for the birth itself, need a birth time.
+		const always121 = [44, 113, 114, 116, 117, 118],
+			local121 = [30, 31, 32, 33, 34, 35, 50, 51, 52, 53, 54, 55, 56, 67, 68, 83, 90, 92, 96, 105, 106, 108, 109, 112];
+		const untimed121 = (mode) =>
+			!chartData.bt && (always121.includes(mode) || (moment === birth && local121.includes(mode)));
+		// Without a birth time there are no houses, but the local sky at any other moment still has a horizon.
+		const placed121 = () => !chartData.bt && chartData.lat !== '';
+		const missing121 = () =>
+			chartData.bt ? 'Add a location in Birth data' : 'Add a birth time and location in Birth data';
 		function paint8(p, sky, colors, vector = null) {
 			const { cv, data, mode } = p,
 				W = cv.clientWidth,
 				H = cv.clientHeight;
 			if (cv.hidden) {
-				dataPane7(p, sky, colors);
+				if (untimed121(mode)) {
+					p.key = '';
+					data.textContent = p.caption.textContent = missing121();
+				} else dataPane7(p, sky, colors);
 				return;
 			}
 			if (!W || !H) return;
@@ -9866,10 +9911,10 @@
 				const env = { dark, glyph, names, selected, hover7, rad, clamp, core: core16, land: land11, sw, moment, chartData };
 				p.hits = [];
 				p.list = [];
-				if (mode === 34) map16(p, ctx, W, H, colors, env);
-				else if (houses) sky16(p, ctx, W, H, horizontal16(sw, moment, [+chartData.lng, +chartData.lat, 0]), colors, env);
+				if (mode === 34 && !untimed121(mode)) map16(p, ctx, W, H, colors, env);
+				else if (houses || (placed121() && !untimed121(mode))) sky16(p, ctx, W, H, horizontal16(sw, moment, [+chartData.lng, +chartData.lat, 0]), colors, env);
 				else {
-					p.detail = 'Add a location in Birth data';
+					p.detail = missing121();
 					ctx.fillStyle = colors[0];
 					ctx.textAlign = 'center';
 					ctx.fillText(p.detail, W / 2, H / 2);
@@ -10250,6 +10295,7 @@
 			return `<svg class="art luna7" viewBox="-65 -65 130 130" aria-hidden="true"><defs><radialGradient id="shade7" cx=".47" cy=".42" r=".56"><stop stop-color="#fff2df" stop-opacity=".04"/><stop offset=".72" stop-color="#87745c" stop-opacity=".12"/><stop offset="1" stop-color="#0f0b2b" stop-opacity=".69"/></radialGradient></defs><circle r="58" stroke="currentColor" stroke-dasharray="1 5" opacity=".42" fill="none"/><circle r="50" fill="#171d33"/><path fill="#f6e4c3" d="M0 -50 A50 50 0 0 ${+right} 0 50 A${Math.abs(cos) * 50} 50 0 0 ${+(cos < 0 === right)} 0 -50Z"/>${texture}<circle r="50" fill="url(#shade7)" stroke="#a8aac177"/></svg>`;
 		}
 		function digest7(sky) {
+			if (hosted121) return;
 			let pair = natalPairs().sort((a, b) => a.orb - b.orb)[0];
 			const next = events.filter((e) => e.jd > moment && e.jd < moment + 30).length;
 			$('digest7').textContent =
@@ -15578,7 +15624,7 @@
 				`<button data-index="${i}" aria-pressed="${id === i}"><b style="color:${colors[i] || 'var(--metal)'}">${pointGlyph[i]} ${pointNames[i]}</b>${content}</button>`;
 			if (mode === 35) {
 				caption = 'Next 24 hours · UTC';
-				if (!houses) body = '<p>Add a chart location to calculate rise and set.</p>';
+				if (!houses && !placed121()) body = '<p>Add a chart location to calculate rise and set.</p>';
 				else {
 					const geo = [+chartData.lng, +chartData.lat, 0],
 						bucket = Math.floor(moment * 4) / 4;
@@ -15893,6 +15939,7 @@
 					floating();
 				};
 		function floating() {
+			if (hosted121) return;
 			const r = $('report').getBoundingClientRect();
 			$('floating').hidden =
 				(splitOn && !vertical()) || !r.height || (!splitOn && r.top > innerHeight * 0.45) || r.bottom < 100;
@@ -15935,6 +15982,7 @@
 			$('splitter').setAttribute('aria-orientation', vertical() ? 'horizontal' : 'vertical');
 		}
 		function split(v) {
+			if (hosted121 && v) return exit121('dashboard');
 			if (studioOn && v) layout7('Explorer');
 			stop();
 			splitOn = v;
@@ -16088,7 +16136,7 @@
 		function showPointList() {
 			panel5(
 				'Chart points',
-				`<p>True lunar nodes · Mean Black Moon Lilith · Tropical zodiac</p><button id="togglePoints">${showPoints ? 'Hide' : 'Show'} extra points on wheel</button><div id="results">${chartPoints(
+				`<p>True lunar nodes · Mean Black Moon Lilith · ${frame16} zodiac</p><button id="togglePoints">${showPoints ? 'Hide' : 'Show'} extra points on wheel</button><div id="results">${chartPoints(
 					moment
 				)
 					.map(
@@ -16123,8 +16171,8 @@
 				$('edit').click();
 				return;
 			}
-			const keys = Object.keys(systems).filter((k) => Math.abs(+chartData.lat) <= 66 || !['P', 'K'].includes(k));
-			const sets = keys.map((k) => sw.houses_ex(birth, 2, +chartData.lat, +chartData.lng, k).cusps);
+			const keys = Object.keys(systems).filter((k) => Math.abs(+chartData.lat) < 66.5 || !['P', 'K'].includes(k));
+			const sets = keys.map((k) => sw.houses_ex(birth, 2 | flags16(), +chartData.lat, +chartData.lng, k).cusps);
 			panel5(
 				'Natal house comparison',
 				`<p>Gold marks a different house from ${systems[effectiveSystem()]}. Choose a column to apply it.</p><div class="tablebox"><table class="compare"><thead><tr><th>Planet</th>${keys.map((k) => `<th><button data-system="${k}">${systems[k]}</button></th>`).join('')}</tr></thead><tbody>${natal.map((l, i) => `<tr><th>${glyph[i]} ${names[i]}</th>${sets.map((c) => `<td class="${houseOf(l, c) !== houseAt(l) ? 'changed' : ''}">${houseOf(l, c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`
@@ -16271,7 +16319,7 @@
 			methodVersion = 0;
 		const systems = { P: 'Placidus', W: 'Whole sign', E: 'Equal', O: 'Porphyry', K: 'Koch', R: 'Regiomontanus' };
 		const effectiveSystem = () =>
-			Math.abs(+chartData.lat) > 66 && ['P', 'K'].includes(houseSystem) ? 'O' : houseSystem;
+			Math.abs(+chartData.lat) >= 66.5 && ['P', 'K'].includes(houseSystem) ? 'O' : houseSystem;
 		Object.assign(aspectNames, {
 			30: 'semisextile',
 			45: 'semisquare',
@@ -16346,7 +16394,7 @@
 				`<form id="config"><label>House system<select id="system">${Object.entries(systems)
 					.map(([k, v]) => `<option value="${k}" ${k === houseSystem ? 'selected' : ''}>${v}</option>`)
 					.join('')}</select></label>
- <p>Tropical zodiac · ${houses ? systems[effectiveSystem()] + ' · ' + natal.filter((l) => houseAt(l) !== 1 + ((Math.floor(l / 30) - Math.floor(houses.ascmc[0] / 30) + 12) % 12)).length + ' of 10 planets change house in whole sign.' : 'Add coordinates for houses.'} Placidus and Koch use Porphyry beyond 66° latitude.</p>
+ <p>${frame16} zodiac · ${houses ? systems[effectiveSystem()] + ' · ' + natal.filter((l) => houseAt(l) !== 1 + ((Math.floor(l / 30) - Math.floor(houses.ascmc[0] / 30) + 12) % 12)).length + ' of 10 planets change house in whole sign.' : chartData.bt ? 'Add coordinates for houses.' : 'Add a birth time for houses.'} Placidus and Koch use Porphyry beyond 66° latitude.</p>
  <div class="row"><h3>Aspects & orbs</h3><button type="button" id="major">Major five</button><button type="button" id="every">All eleven</button></div>
  <div class="configgrid">${allAngles.map((a) => `<div><label><input type="checkbox" value="${a}" ${ASPECTS.includes(a) ? 'checked' : ''}> ${a}° ${aspectNames[a]}</label><input aria-label="${aspectNames[a]} orb" type="number" min="0.1" max="10" step=".1" required value="${orbs[a]}"></div>`).join('')}</div><p id="validation">Orb in degrees · Applies to the wheel, matrix and active contacts. Exact dates use enabled aspects.</p><button class="primary">Apply settings</button></form>`
 			);
@@ -16764,6 +16812,7 @@
 			window.scrollTo(0, 0);
 		}
 		$('dashboard').onclick = () => {
+			if (hosted121) return exit121('dashboard');
 			stop();
 			document.body.classList.add('expanded');
 			render();
@@ -16802,6 +16851,7 @@
 		$('cards').onclick = runAction;
 		$('more').onclick = runAction;
 		function report(sky, colors) {
+			if (hosted121) return;
 			if (document.body.classList.contains('focus') && !document.body.classList.contains('expanded')) return;
 			const key = [
 				birthdayMode,
@@ -18197,9 +18247,12 @@
 			let data = Object.fromEntries(Object.keys(chartData).map((k) => [k, $(k).value.trim()]));
 			if ((data.lat === '') !== (data.lng === ''))
 				return ($('error').textContent = 'Enter both coordinates or clear both.');
+			if (!data.bt && (!hosted121 || editing8)) return ($('error').textContent = 'Enter a birth time.');
+
 			let times;
 			try {
-				times = utcForLocal(data.bd + 'T' + data.bt, data.zone);
+				// Like the website, an unknown birth time is cast for noon and shows no houses.
+				times = utcForLocal(data.bd + 'T' + (data.bt || '12:00'), data.zone);
 			} catch {
 				return ($('error').textContent = 'Choose a valid time zone, such as Europe/London.');
 			}
@@ -18320,7 +18373,7 @@
 				title = which;
 			const old16 = frame16;
 			try {
-				useFrame16(zodiac16(p));
+				useFrame16(paneZodiac121(p));
 				if (which === 'Solar return') {
 					const born = people10[p?.person]?.birth ?? birth;
 					at = solarReturn(start + 1 / 86400, position(born, 0).lon, position);
@@ -18416,8 +18469,10 @@
 				journal: () => openJournal19(),
 				derived: () => layout7('Derived charts'),
 				zodiac: () => chooseZodiac16(current13()),
+				timing: hosted121 ? () => exit121('timing') : null,
 				dashboard: () => {
-					if (studioOn) open13('Dashboard');
+					if (hosted121) exit121('dashboard');
+					else if (studioOn) open13('Dashboard');
 					else $('dashboard').click();
 				},
 				rings: () => {
@@ -18503,7 +18558,7 @@
 			const pane = current13();
 			for (const item of panes) item.el.classList.toggle('active15', item === pane);
 			$('jump15').disabled = scope.local && scope.readonly && (pane.derived21 || !compatible10(pane.mode, 'Transits'));
-			const detached = scope.local || !!pane?.person || zodiac16(pane) !== 'Tropical';
+			const detached = scope.local || !!pane?.person || paneZodiac121(pane) !== zodiac121;
 			$('scope15').hidden = !scope.local && !shared15;
 			$('scope15').textContent = shared15 ? 'Use pane clock' : 'Use shared timeline';
 			for (const id of ['prior', 'after', 'pauseAt'])
@@ -18558,7 +18613,7 @@
 				angleKey13 = '';
 				return;
 			}
-			const frame = zodiac16(pane);
+			const frame = paneZodiac121(pane);
 			const key = [frame, zone13(), Math.floor(moment * 86400), data.lat, data.lng, span, root.clientWidth, scope.readonly].join('/');
 			if (key === angleKey13) return;
 			const calculate = (fn) => {
@@ -18618,15 +18673,126 @@
 			move(e);
 		};
 		new ResizeObserver(resize).observe(canvas);
+		// Chart details pass only between this window and its same-origin parent. Nothing here stores or logs them.
+		function inside121(kind) {
+			return hosted121 && kind === 'Dashboard' ? 'Positions' : kind;
+		}
+		function paneZodiac121(p) {
+			return p ? zodiac16(p) : zodiac121;
+		}
+		function exit121(tool) {
+			if (!opened121) return;
+			stop();
+			// Keep the Explorer's full date range. Only the companion tools require a recent birth and a place.
+			const today = new Date();
+			const latest = [today.getFullYear(), today.getMonth() + 1, today.getDate()]
+				.map((v) => String(v).padStart(2, '0'))
+				.join('-');
+			if (chartData.lat === '' || chartData.bd < '1900-01-01' || chartData.bd > latest) {
+				$('edit').click();
+				$('error').textContent = 'Dashboard and timing require a birthplace and a birth date from 1900 to today.';
+				return;
+			}
+			window.parent.postMessage(
+				{
+					type: 'nv-open',
+					tool,
+					minute: moment,
+					chart: chartData,
+					birth,
+					houseSystem,
+					sidereal: Boolean(flags16())
+				},
+				location.origin
+			);
+		}
+		function valid121(m) {
+			const q = m.chart;
+			return (
+				!!q &&
+				['bd', 'bt', 'zone', 'lat', 'lng'].every((k) => typeof q[k] === 'string') &&
+				(q.lat === '') === (q.lng === '') &&
+				Math.abs(+q.lat) <= 90 &&
+				Math.abs(+q.lng) <= 180 &&
+				Number.isFinite(m.birth) &&
+				(m.minute === undefined || Number.isFinite(m.minute)) &&
+				typeof m.sample === 'boolean' &&
+				typeof m.sidereal === 'boolean' &&
+				Object.hasOwn(systems, m.houseSystem)
+			);
+		}
+		function open121(m) {
+			stop();
+			const { bd, bt, zone, lat, lng } = m.chart;
+			chartData = { bd, bt, zone, lat, lng };
+			birth = m.birth;
+			custom = !m.sample;
+			houseSystem = m.houseSystem;
+			methodVersion++;
+			const previous = zodiac121;
+			zodiac121 = m.sidereal ? 'Lahiri' : 'Tropical';
+			useFrame16(zodiac121);
+			if (m.minute !== undefined) moment = clamp(m.minute, lo, hi);
+			birthdayMode = false;
+			pinned = focusEvent = preview = null;
+			selected = focusPoint = -1;
+			showNatal = true;
+			eventKey = tickKey = '';
+			cache.clear();
+			past8.length = future8.length = 0;
+			for (const p of panes) {
+				if (p.follows121 && p.zodiac16 === previous) p.zodiac16 = undefined;
+				p.follows121 = false;
+				p.key = p.eventKey = '';
+				p.cache = p.localPin = null;
+				p.minutes17 = 0;
+			}
+			for (const [key, label] of Object.entries(m.labels ?? {})) {
+				if (typeof label !== 'string' || !label) continue;
+				if (key === 'dashboard') $('dashboard').setAttribute('aria-label', label);
+				if (key === 'explorer') document.querySelector('.heading h1').firstChild.textContent = label + ' ';
+				for (const b of document.querySelectorAll('[data-exit121]')) {
+					if (b.dataset.exit121 !== key) continue;
+					if (b.closest('.rail13')) {
+						b.children[1].textContent = b.title = label;
+						b.setAttribute('aria-label', label);
+					} else b.textContent = label;
+				}
+			}
+			$('frame121').textContent = (m.sidereal ? 'Sidereal · Lahiri' : 'Tropical') + ' · UTC';
+			refreshChart();
+			schedule();
+			opened121 = ready = true;
+			resize();
+			$('notice').hidden = true;
+		}
+		if (hosted121) {
+			systems.C = 'Campanus';
+			$('bt').required = false;
+			$('form').querySelector('p').textContent =
+				'Enter local birth time and its time zone. Leave the time blank if you do not know it. Houses and angles need a time and coordinates.';
+			// Keep the original chart toolbar and use the left menu for the additional timing workspace.
+			$('dashboard').removeAttribute('aria-controls');
+		}
 		try {
 			await sw.initSwissEph();
 			await document.fonts.ready;
 			panel();
-			refreshChart();
-			schedule();
-			ready = true;
-			resize();
-			$('notice').hidden = true;
+			if (hosted121) {
+				// The first paint waits for the parent's chart, so the sample never flashes.
+				window.addEventListener('message', (e) => {
+					if (e.source !== window.parent || e.origin !== location.origin || e.data?.type !== 'nv-init') return;
+					if (valid121(e.data)) open121(e.data);
+					else if (!opened121) $('notice').textContent = 'This chart could not be opened.';
+				});
+				window.parent.postMessage({ type: 'nv-ready' }, location.origin);
+			} else {
+				refreshChart();
+				schedule();
+				ready = true;
+				resize();
+				$('notice').hidden = true;
+			}
 		} catch (error) {
 			$('notice').textContent = 'Could not load Swiss Ephemeris. Open the HTML file in Chrome.';
 			throw error;

@@ -18,7 +18,12 @@ Finish when all agreed workflows have reproducible evidence of parity across app
 
 ## Current handoff
 
-V118 added six selectable wheel layers. See [wheel review](wheel-review.md) for verification and outstanding questions. V119 adds focused wheel zoom, ring ordering and appearance controls. Next, compare the same synthetic chart and settings against the reference and record discrepancies.
+Codex and Claude · V121 · local only
+
+- Keep the V89 main window as the visual reference. Serve it through `/workspace/`. Its left menu opens `/dashboard/` and `/workspace/timing/`. The chart's Dashboard button also opens the separate dashboard. The timing workspace contains the newer controls described in the [wheel review](wheel-review.md).
+- The original English interface runs from the same prototype sources. New navigation labels and both companion pages use the site's locale. The generated explorer HTML is ignored by Git and rebuilt before development and production builds. Restart dev after editing the prototype.
+- In Chrome at 320, 390, 1280 and 1605 CSS pixels, compare the original and hosted header, sidebars, heading, view switcher, canvas, playback and planet panel. All eight rectangles matched at each size. The left menu has one additional timing entry. The right menu retains the extra chart actions at the end.
+- Verified an edited synthetic chart and saved custom layout on the separate dashboard round trip. Checked the dashboard's 17 cards, planet to wheel and back with the same clock, unknown birth time, both themes and all four original view controls. The [calendar](wheel-review.md) regression is fixed. Physical-device gestures, translation of the English prototype itself and direct SkyStudio parity remain unverified.
 
 ## V117 baseline
 

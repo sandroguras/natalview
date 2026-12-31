@@ -625,7 +625,10 @@ const es: Messages = {
 		title: 'Espacio de trabajo de períodos',
 		sample: 'Carta de ejemplo',
 		edit: 'Editar datos de nacimiento',
-		open: 'Abrir el espacio de períodos'
+		open: 'Abrir el espacio de períodos',
+		explorer: 'Explorador del tiempo',
+		openExplorer: 'Abrir el explorador del tiempo',
+		frameError: 'No se pudo cargar el explorador. Vuelve a cargar la página o abre el espacio de períodos.'
 	},
 	headings: {
 		chartData: 'Datos de la carta',

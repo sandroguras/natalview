@@ -644,7 +644,11 @@ const de: Messages = {
 		title: 'Arbeitsbereich für Zeitphasen',
 		sample: 'Beispielhoroskop',
 		edit: 'Geburtsdaten bearbeiten',
-		open: 'Arbeitsbereich für Zeitphasen öffnen'
+		open: 'Arbeitsbereich für Zeitphasen öffnen',
+		explorer: 'Zeit-Explorer',
+		openExplorer: 'Zeit-Explorer öffnen',
+		frameError:
+			'Der Zeit-Explorer konnte nicht geladen werden. Lade die Seite neu oder öffne den Arbeitsbereich für Zeitphasen.'
 	},
 	headings: {
 		chartData: 'Horoskopdaten',

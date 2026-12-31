@@ -643,7 +643,10 @@ const pl: Messages = {
 		title: 'Panel okresów',
 		sample: 'Przykładowy horoskop',
 		edit: 'Edytuj dane urodzenia',
-		open: 'Otwórz panel okresów'
+		open: 'Otwórz panel okresów',
+		explorer: 'Eksplorator czasu',
+		openExplorer: 'Otwórz eksplorator czasu',
+		frameError: 'Nie udało się wczytać eksploratora. Odśwież stronę lub otwórz panel okresów.'
 	},
 	headings: {
 		chartData: 'Dane horoskopu',

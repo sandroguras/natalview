@@ -638,7 +638,7 @@
 	const vedicHref = $derived(share ? `${pagePath(i18n.locale, 'vedic')}#${vedicFragment(share)}` : '');
 	/** The same birth on the map (only the birth travels: the lines don't depend on the settings). */
 	const mapHref = $derived(share ? `${pagePath(i18n.locale, 'astrocartography')}#${mapFragment(share)}` : '');
-	/** The same chart, with all its settings, in the timing workspace. The birth stays after '#', on this device. */
+	/** The same chart, with all its settings, in Time Explorer. The birth stays after '#', on this device. */
 	const workspaceHref = $derived(share ? `${localePath(i18n.locale)}workspace/#${shareFragment(share)}` : '');
 	/** The return fragment already carries all chart settings, so no form draft is needed. */
 	function leaveForWorkspace(e: MouseEvent) {
@@ -1098,7 +1098,7 @@
 							<circle cx="12" cy="12" r="8.5" />
 							<path d="M12 7v5l3.5 2" />
 						</svg>
-						<span>{msg.workspace.open}</span>
+						<span>{msg.workspace.openExplorer}</span>
 						<span class="go" aria-hidden="true"></span>
 					</a>
 					<ResultPanel

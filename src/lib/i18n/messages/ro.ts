@@ -641,7 +641,10 @@ const ro: Messages = {
 		title: 'Spațiul de lucru pentru perioade',
 		sample: 'Hartă exemplu',
 		edit: 'Editează datele nașterii',
-		open: 'Deschide spațiul pentru perioade'
+		open: 'Deschide spațiul pentru perioade',
+		explorer: 'Exploratorul timpului',
+		openExplorer: 'Deschide exploratorul timpului',
+		frameError: 'Exploratorul nu a putut fi încărcat. Reîncarcă pagina sau deschide spațiul pentru perioade.'
 	},
 	headings: {
 		chartData: 'Datele hărții',

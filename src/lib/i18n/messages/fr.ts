@@ -655,7 +655,10 @@ const fr: Messages = {
 		title: 'Espace de travail des périodes',
 		sample: 'Thème d’exemple',
 		edit: 'Modifier les données de naissance',
-		open: 'Ouvrir l’espace des périodes'
+		open: 'Ouvrir l’espace des périodes',
+		explorer: 'Explorateur du temps',
+		openExplorer: 'Ouvrir l’explorateur du temps',
+		frameError: 'Impossible de charger l’explorateur. Rechargez la page ou ouvrez l’espace des périodes.'
 	},
 	headings: {
 		chartData: 'Données du thème',

@@ -1,6 +1,22 @@
+<script module lang="ts">
+	import type { NodeOrder } from '$lib/astro/firdaria';
+	import type { Lot } from '$lib/astro/releasing';
+	import type { TunnelSpan } from './timingOptions';
+
+	interface Choices {
+		local: boolean;
+		nodes: NodeOrder;
+		lot: Lot;
+		yearDays: 360 | 365.25;
+		days: TunnelSpan;
+	}
+	/** The clock and method choices, kept in memory while the reader moves between timing and the dashboard. */
+	let choices: Choices = { local: false, nodes: 'late', lot: 'spirit', yearDays: 360, days: 90 };
+</script>
+
 <script lang="ts">
-	import { type TunnelSpan, type ComparisonMode } from './timingOptions';
-	import { onMount, tick, type ComponentProps } from 'svelte';
+	import type { ComparisonMode } from './timingOptions';
+	import { onMount, tick, untrack, type ComponentProps } from 'svelte';
 	import type { SkyChange } from './skyChanges';
 	import { changeMinute, passMinute } from './dayWindow';
 	import type { DayTarget } from './dayWindow';
@@ -27,8 +43,7 @@
 	import TimelineRange from '$lib/transits/TimelineRange.svelte';
 	import { cursorAt, fromMinute, monthStart, toMinute } from '$lib/astro/profectionCursor';
 	import { birthday, MAX_PROFECTION_AGE, profectionYear, type ProfectionPeriod } from '$lib/astro/profections';
-	import { isDayChart, type NodeOrder } from '$lib/astro/firdaria';
-	import type { Lot } from '$lib/astro/releasing';
+	import { isDayChart } from '$lib/astro/firdaria';
 	import type { BodyId, Chart } from '$lib/astro/types';
 	import { i18n } from '$lib/i18n/locale.svelte';
 	import { LOCALE_INFO } from '$lib/i18n/locales';
@@ -42,8 +57,28 @@
 		timezone: string;
 		/** The panel is the page itself: always open, without its summary, and starting on the tunnel. */
 		standalone?: boolean;
+		/** Only the day dashboard and its date controls, without the timing workspace. */
+		dashboard?: boolean;
+		/** Where to start, read once when the component mounts: a Julian day, a planet and its contact. */
+		initialMinute?: number;
+		initialPlanet?: BodyId;
+		initialKey?: string;
+		/** Asks the page for another surface at the selected minute. */
+		onTool?: (tool: 'dashboard' | 'timing' | 'explorer', minute: number, planet?: BodyId, key?: string) => void;
 	}
-	let { chart, timezone, birthDate, standalone = false }: Props = $props();
+	let {
+		chart,
+		timezone,
+		birthDate,
+		standalone = false,
+		dashboard = false,
+		initialMinute,
+		initialPlanet,
+		initialKey,
+		onTool
+	}: Props = $props();
+	/** A planet handed to the timing workspace opens its wheel. */
+	const opensWheel = untrack(() => !dashboard && initialPlanet !== undefined);
 	const m = $derived(i18n.m);
 	const copy = $derived(m.profections);
 	const birth = $derived(chart.input.jdUT);
@@ -57,8 +92,8 @@
 	const minutesBetween = (from: number, to: number) => Math.round((to - from) * 1440);
 	const leap = $derived(instant(birth).getUTCMonth() === 1 && instant(birth).getUTCDate() === 29);
 	let open = $state(false);
-	const active = $derived(standalone || open);
-	let planet = $state<BodyId | null>(null);
+	const active = $derived(dashboard || standalone || open);
+	let planet = $state<BodyId | null>(untrack(() => initialPlanet ?? null));
 	let layout = $state<TimingLayout>();
 	let pins = $state<TimingTool[]>([]);
 	onMount(() => {
@@ -68,10 +103,13 @@
 		if (layers.length) connections = true;
 		preferredWidth = readSplit('width');
 		preferredHeight = readSplit('height');
+		// Coming from another surface, the control that had the focus is gone.
+		if (initialMinute !== undefined) dayHeading?.focus({ preventScroll: true });
 	});
+	let dayHeading = $state<HTMLHeadingElement>();
 	let dock = $state<AngleDock>();
 	let search = $state<ElectionSearch>();
-	let connections = $state(false);
+	let connections = $state(opensWheel);
 	let appearance = $state<WheelAppearance>('classic');
 	function setAppearance(next: WheelAppearance) {
 		appearance = next;
@@ -83,9 +121,9 @@
 		layers = next;
 		saveWheelLayers(next);
 	}
-	let chosenKey = $state<string | null>(null);
+	let chosenKey = $state<string | null>(untrack(() => initialKey ?? null));
 	let mode = $state<ComparisonMode>('sky');
-	let days = $state<TunnelSpan>(90);
+	let days = $state<TunnelSpan>(choices.days);
 	let comparison = $state<TimingSky>();
 	function showMatch(jd: number) {
 		pin(jd);
@@ -94,10 +132,13 @@
 	}
 	let clock = $state(now());
 	/** Method choices, set in Firdaria and Releasing and followed by the overview. */
-	let nodes = $state<NodeOrder>('late');
-	let lot = $state<Lot>('spirit');
-	let yearDays = $state<360 | 365.25>(360);
-	let local = $state(false);
+	let nodes = $state<NodeOrder>(choices.nodes);
+	let lot = $state<Lot>(choices.lot);
+	let yearDays = $state<360 | 365.25>(choices.yearDays);
+	let local = $state(choices.local);
+	$effect(() => {
+		choices = { local, nodes, lot, yearDays, days };
+	});
 	const placeZone = $derived.by(() => {
 		try {
 			return new Intl.DateTimeFormat('en', { timeZone: timezone }).resolvedOptions().timeZone;
@@ -112,7 +153,11 @@
 	const barHeight = $derived(Math.max(toolbarHeight, trackHeight));
 	const getSky = useSky();
 	const sky = $derived(getSky());
-	let selected = $state<number | 'today' | null>(null);
+	let selected = $state<number | 'today' | null>(
+		untrack(() =>
+			initialMinute !== undefined && Number.isFinite(initialMinute) ? monthStart(initialMinute) : null
+		)
+	);
 	const skyAvailable = $derived(!!sky?.on && sky.jd >= birth && sky.jd < birthday(birth, MAX_PROFECTION_AGE + 1));
 	const following = $derived(selected === null && skyAvailable);
 	const moment = $derived(typeof selected === 'number' ? selected : following && sky ? sky.jd : clock);
@@ -121,10 +166,13 @@
 	const last = $derived(minuteOf(birthday(birth, MAX_PROFECTION_AGE + 1) - MINUTE));
 	/** The one selected UTC minute. The field, slider, profections, Firdaria, releasing and sky wheel all use it. */
 	const minute = $derived(Math.min(last, Math.max(first, minuteOf(moment))));
+	/** The selected UTC minute as a Julian day, for the page's links to its other surfaces. */
+	export function currentMinute(): number {
+		return minute;
+	}
 	const covered = $derived(active && minute >= SKY_FROM && minute < SKY_UNTIL);
-	let dayOpen = $state(true);
-	const dayModule = $derived(covered && dayOpen ? import('./TimingDay.svelte') : null);
-	const loadTunnel = $derived(covered ? import('./SkyTunnel.svelte') : null);
+	const dayModule = $derived(dashboard && covered ? import('./TimingDay.svelte') : null);
+	const loadTunnel = $derived(!dashboard && covered ? import('./SkyTunnel.svelte') : null);
 	const zone = $derived(local && covered ? placeZone : 'UTC');
 	const cursor = $derived(cursorAt(birth, minute));
 	const age = $derived(cursor.age);
@@ -155,7 +203,7 @@
 	const month = $derived(year?.months[cursor.part]);
 	type Focus = ComponentProps<typeof TimingFocus>['value'];
 	/** Null until the reader or a tool picks a pane. */
-	let chosen = $state<Focus | null>(null);
+	let chosen = $state<Focus | null>(opensWheel ? 'wheel' : null);
 	const wanted = $derived<Focus>(chosen ?? (standalone ? 'tunnel' : 'all'));
 	const hasBands = $derived(!!year && !!month);
 	const focus = $derived((wanted === 'bands' && !hasBands) || (wanted === 'tunnel' && !covered) ? 'all' : wanted);
@@ -166,6 +214,7 @@
 		if (started || !standalone || focus === 'all' || !comparison) return;
 		started = true;
 		comparison.expand();
+		if (opensWheel) workspace?.querySelector<HTMLElement>('.primary')?.focus({ preventScroll: true });
 	});
 	let panel = $state<HTMLDetailsElement>();
 	// Not an open attribute: on the result page nothing but the reader may open or close the panel.
@@ -206,6 +255,10 @@
 	}
 	async function navigate(tool: TimingTool) {
 		layout?.close();
+		if (tool === 'dashboard') {
+			onTool?.('dashboard', minute, planet ?? undefined, chosenKey ?? undefined);
+			return;
+		}
 		if (tool === 'angles') {
 			dock?.reveal();
 			return;
@@ -216,11 +269,9 @@
 			return;
 		}
 		if (tool === 'search') search?.expand();
-		if (tool === 'dashboard') dayOpen = true;
 		await tick();
 		const selector = {
 			search: '.finder summary',
-			dashboard: '.day-dashboard summary',
 			cycle: '.cycle h3',
 			months: '.months h3',
 			firdaria: '.firdaria h3',
@@ -250,12 +301,11 @@
 		selected = monthStart(jd);
 	}
 
+	/** From the dashboard: the page reopens the timing workspace on the wheel, at this minute and contact. */
 	function selectTransit(id: BodyId, key?: string) {
 		chosenKey = key ?? null;
 		planet = id;
-		mode = 'sky';
-		connections = true;
-		void navigate('wheel');
+		onTool?.('timing', minute, id, key);
 	}
 	function visitChange(change: SkyChange) {
 		pin(changeMinute(change.jd));
@@ -329,331 +379,348 @@
 	{/if}
 {/snippet}
 
-<details
-	class="profections"
-	class:standalone
-	bind:this={panel}
-	style:--lead="{lead}px"
-	style:--dock={covered && rising !== null ? dockHeight + 'px' : '0px'}
-	style:--switch="{switchHeight}px"
-	style:--bar="{barHeight}px"
-	ontoggle={(e) => {
-		open = e.currentTarget.open;
-		clock = now();
-	}}
->
-	<summary>
-		<span>
-			{#if rising !== null}
-				<span>{copy.title}</span> · {m.firdaria.title} · {m.releasing.title} ·
+{#snippet toolbar()}
+	<div class="toolbar" bind:offsetHeight={toolbarHeight}>
+		<!-- aria-disabled, not disabled: reaching the first or last year must not drop the keyboard focus. -->
+		<div class="nav">
+			<button
+				type="button"
+				aria-label={copy.previous}
+				aria-disabled={age === 0}
+				onclick={() => {
+					if (age > 0) choose(age - 1);
+				}}
+			>
+				<TimelineChevron to="earlier" />
+			</button>
+			<button type="button" onclick={() => choose(null)}>{copy.current}</button>
+			<button
+				type="button"
+				aria-label={copy.next}
+				aria-disabled={age === MAX_PROFECTION_AGE}
+				onclick={() => {
+					if (age < MAX_PROFECTION_AGE) choose(age + 1);
+				}}
+			>
+				<TimelineChevron to="later" />
+			</button>
+		</div>
+		<div class="scrub">
+			<label>
+				{m.form.date} · {m.form.time} (UTC)
+				<input
+					type="datetime-local"
+					min={toMinute(first)}
+					max={toMinute(last)}
+					{value}
+					onchange={(e) => {
+						if (e.currentTarget.validity.valid && e.currentTarget.value) enter(e.currentTarget);
+					}}
+					onblur={(e) => enter(e.currentTarget)}
+					onkeydown={(e) => {
+						if (e.key === 'Enter') enter(e.currentTarget);
+					}}
+				/>
+			</label>
+			{#if skyAvailable}
+				<button type="button" aria-pressed={following} onclick={() => (selected = null)}>
+					{m.sky.yourSky}
+				</button>
 			{/if}
-			{m.directions.progressed} · {m.directions.arc}
-		</span>
-		{#if year && moment >= birth}
-			<span class="summary-value">{copy.age} {age} · {m.signs[year.sign]} · {m.bodies[year.ruler]}</span>
-		{/if}
-		<span class="chevron" aria-hidden="true"><TimelineChevron to="later" /></span>
-	</summary>
-	{#if clock < birth && moment < birth}
-		<p>{copy.before}</p>
-	{:else}
-		<div class="toolbar" bind:offsetHeight={toolbarHeight}>
-			<!-- aria-disabled, not disabled: reaching the first or last year must not drop the keyboard focus. -->
-			<div class="nav">
-				<button
-					type="button"
-					aria-label={copy.previous}
-					aria-disabled={age === 0}
-					onclick={() => {
-						if (age > 0) choose(age - 1);
-					}}
-				>
-					<TimelineChevron to="earlier" />
-				</button>
-				<button type="button" onclick={() => choose(null)}>{copy.current}</button>
-				<button
-					type="button"
-					aria-label={copy.next}
-					aria-disabled={age === MAX_PROFECTION_AGE}
-					onclick={() => {
-						if (age < MAX_PROFECTION_AGE) choose(age + 1);
-					}}
-				>
-					<TimelineChevron to="later" />
-				</button>
+			<div class="track" bind:offsetHeight={trackHeight}>
+				<time class="mobile-time" datetime={instant(minute).toISOString()}>
+					{format.format(instant(minute))}
+					{zone}
+				</time>
+				{#if year}<div class="signs" aria-hidden="true">
+						{#each year.months as span, i (span.start)}
+							<span class="sym" class:active={cursor.part === i}>{SIGN_GLYPHS[span.sign]}</span>
+						{/each}
+					</div>
+				{/if}<TimelineRange
+					min={0}
+					max={minutesBetween(yearFirst, yearLast)}
+					value={elapsed}
+					label={year ? copy.months : m.form.date}
+					valueText={format.format(instant(minute)) + ' ' + zone + (month ? ' · ' + m.signs[month.sign] : '')}
+					oninput={(minutes) => pin(yearFirst + minutes / 1440)}
+				/>
 			</div>
-			<div class="scrub">
-				<label>
-					{m.form.date} · {m.form.time} (UTC)
-					<input
-						type="datetime-local"
-						min={toMinute(first)}
-						max={toMinute(last)}
-						{value}
-						onchange={(e) => {
-							if (e.currentTarget.validity.valid && e.currentTarget.value) enter(e.currentTarget);
-						}}
-						onblur={(e) => enter(e.currentTarget)}
-						onkeydown={(e) => {
-							if (e.key === 'Enter') enter(e.currentTarget);
-						}}
-					/>
-				</label>
-				{#if skyAvailable}
-					<button type="button" aria-pressed={following} onclick={() => (selected = null)}>
-						{m.sky.yourSky}
-					</button>
-				{/if}
-				<div class="track" bind:offsetHeight={trackHeight}>
-					<time class="mobile-time" datetime={instant(minute).toISOString()}>
+		</div>
+	</div>
+{/snippet}
+
+{#if dashboard}
+	<div class="profections standalone" style:--dock="0px" style:--switch="0px" style:--bar="{barHeight}px">
+		{#if clock < birth && moment < birth}
+			<p>{copy.before}</p>
+		{:else}
+			{@render toolbar()}
+			<div class="day">
+				<div class="day-heading">
+					<h2 tabindex="-1" bind:this={dayHeading}>{m.dayDashboard.title}</h2>
+					<time datetime={instant(minute).toISOString()}>
 						{format.format(instant(minute))}
 						{zone}
 					</time>
-					{#if year}<div class="signs" aria-hidden="true">
-							{#each year.months as span, i (span.start)}
-								<span class="sym" class:active={cursor.part === i}>{SIGN_GLYPHS[span.sign]}</span>
-							{/each}
-						</div>
-					{/if}<TimelineRange
-						min={0}
-						max={minutesBetween(yearFirst, yearLast)}
-						value={elapsed}
-						label={year ? copy.months : m.form.date}
-						valueText={format.format(instant(minute)) +
-							' ' +
-							zone +
-							(month ? ' · ' + m.signs[month.sign] : '')}
-						oninput={(minutes) => pin(yearFirst + minutes / 1440)}
-					/>
-				</div>
-			</div>
-		</div>
-		{#if !year || !month}<p>{m.directions.unknown}</p>{/if}
-		<TimingLayout bind:this={layout} bind:switchHeight {standalone}>
-			{#snippet tools(compact: boolean)}
-				<TimingTools
-					{compact}
-					current={focus === 'all' ? undefined : focus}
-					bind:pins
-					bands={hasBands}
-					tunnel={covered}
-					hasFirdaria={isDayChart(chart) !== null}
-					choose={navigate}
-				/>
-			{/snippet}
-			{#snippet switcher()}
-				<TimingFocus value={focus} bands={hasBands} tunnel={covered} choose={arrange} />
-			{/snippet}
-			{#snippet settings(compact: boolean)}
-				<TimingSettings
-					{compact}
-					{chart}
-					{covered}
-					{hasBands}
-					{placeZone}
-					bind:appearance={() => appearance, setAppearance}
-					bind:layers={() => layers, setLayers}
-					bind:connections
-					bind:mode
-					bind:planet
-					bind:local
-					bind:lot
-					bind:yearDays
-					bind:nodes
-					bind:days
-					showWheel={() => navigate('wheel')}
-				/>
-			{/snippet}
-			<div
-				class="workspace"
-				style:--split-x={columns.value / 100}
-				style:--split-y={rows.value / 100}
-				bind:this={workspace}
-				class:focused={focus !== 'all'}
-				data-focus={focus}
-				class:pair={!hasBands || !covered}
-			>
-				{#if focus !== 'all'}
-					<div class="measure" aria-hidden="true" bind:offsetWidth={spanX} bind:offsetHeight={spanY}>
-						<span bind:offsetWidth={scale}></span>
-					</div>
-					<div class="divider vertical">
-						<TimingDivider
-							{...columns}
-							change={(value, commit) => {
-								preferredWidth = value;
-								if (commit) saveSplit('width', value);
-							}}
-						/>
-					</div>
-					{#if hasBands && covered}
-						<div class="divider horizontal">
-							<TimingDivider
-								{...rows}
-								change={(value, commit) => {
-									preferredHeight = value;
-									if (commit) saveSplit('height', value);
-								}}
-							/>
-						</div>
+					{#if covered && placeZone !== 'UTC'}
+						<button type="button" aria-pressed={local} onclick={() => (local = !local)}>
+							{m.angleTracks.local} · {placeZone}
+						</button>
 					{/if}
-				{/if}
-				<div class="overview">
-					<div class="finder">
-						<ElectionSearch
-							bind:this={search}
+				</div>
+				{#if dayModule}
+					{#await dayModule}
+						<p role="status">{m.table.calculating}</p>
+					{:then module}
+						<module.default
 							{chart}
-							{first}
-							{last}
 							moment={minute}
-							{active}
-							choose={showMatch}
+							{zone}
+							{last}
+							{planet}
+							{first}
+							{placeZone}
+							{birthDate}
+							setMinute={pin}
+							focusPlanet={(id) => {
+								chosenKey = null;
+								planet = id;
+							}}
+							choose={visitPass}
+							visit={visitChange}
+							select={selectTransit}
 						/>
-					</div>
-					{#if year && month}
-						<div
-							tabindex="-1"
-							role="region"
-							aria-label={copy.overview}
-							data-pane="bands"
-							class:primary={focus === 'bands'}
-						>
-							<TimingOverview
-								{zone}
-								{chart}
-								moment={minute}
-								choose={pin}
-								{lot}
-								{yearDays}
-								nodeOrder={nodes}
-							/>
-						</div>
-					{/if}
-					{@render transitTunnel()}
-				</div>
-
-				<div
-					class="sky"
-					tabindex="-1"
-					role="region"
-					aria-label={m.timingFocus.wheel}
-					data-pane="wheel"
-					class:primary={focus === 'wheel'}
-				>
-					<TimingSky
-						{birthDate}
-						bind:chosenKey
+					{:catch}
+						<p role="alert">{m.errors.engine}</p>
+					{/await}
+				{:else}
+					<p role="status">{m.releasing.outside}</p>
+				{/if}
+			</div>
+		{/if}
+	</div>
+{:else}
+	<details
+		class="profections"
+		class:standalone
+		bind:this={panel}
+		style:--lead="{lead}px"
+		style:--dock={covered && rising !== null ? dockHeight + 'px' : '0px'}
+		style:--switch="{switchHeight}px"
+		style:--bar="{barHeight}px"
+		ontoggle={(e) => {
+			open = e.currentTarget.open;
+			clock = now();
+		}}
+	>
+		<summary>
+			<span>
+				{#if rising !== null}
+					<span>{copy.title}</span> · {m.firdaria.title} · {m.releasing.title} ·
+				{/if}
+				{m.directions.progressed} · {m.directions.arc}
+			</span>
+			{#if year && moment >= birth}
+				<span class="summary-value">{copy.age} {age} · {m.signs[year.sign]} · {m.bodies[year.ruler]}</span>
+			{/if}
+			<span class="chevron" aria-hidden="true"><TimelineChevron to="later" /></span>
+		</summary>
+		{#if clock < birth && moment < birth}
+			<p>{copy.before}</p>
+		{:else}
+			{@render toolbar()}
+			{#if !year || !month}<p>{m.directions.unknown}</p>{/if}
+			<TimingLayout bind:this={layout} bind:switchHeight {standalone}>
+				{#snippet tools(compact: boolean)}
+					<TimingTools
+						{compact}
+						current={focus === 'all' ? undefined : focus}
+						bind:pins
+						bands={hasBands}
+						tunnel={covered}
+						hasFirdaria={isDayChart(chart) !== null}
+						choose={navigate}
+					/>
+				{/snippet}
+				{#snippet switcher()}
+					<TimingFocus value={focus} bands={hasBands} tunnel={covered} choose={arrange} />
+				{/snippet}
+				{#snippet settings(compact: boolean)}
+					<TimingSettings
+						{compact}
+						{chart}
+						{covered}
+						{hasBands}
+						{placeZone}
 						bind:appearance={() => appearance, setAppearance}
 						bind:layers={() => layers, setLayers}
 						bind:connections
 						bind:mode
 						bind:planet
-						{zone}
-						bind:this={comparison}
-						{chart}
-						moment={minute}
-						{active}
+						bind:local
+						bind:lot
+						bind:yearDays
+						bind:nodes
+						bind:days
+						showWheel={() => navigate('wheel')}
 					/>
-				</div>
-				{#if covered}
-					<details class="day-dashboard" bind:open={dayOpen}>
-						<summary>
-							<h3>{m.dayDashboard.title}</h3>
-							<time datetime={instant(minute).toISOString()}>
-								{format.format(instant(minute))}
-								{zone}
-							</time><span aria-hidden="true" class="day-chevron"><TimelineChevron to="later" /></span>
-						</summary>
-						{#if dayModule}
-							{#await dayModule}
-								<p role="status">{m.table.calculating}</p>
-							{:then module}
-								<module.default
+				{/snippet}
+				<div
+					class="workspace"
+					style:--split-x={columns.value / 100}
+					style:--split-y={rows.value / 100}
+					bind:this={workspace}
+					class:focused={focus !== 'all'}
+					data-focus={focus}
+					class:pair={!hasBands || !covered}
+				>
+					{#if focus !== 'all'}
+						<div class="measure" aria-hidden="true" bind:offsetWidth={spanX} bind:offsetHeight={spanY}>
+							<span bind:offsetWidth={scale}></span>
+						</div>
+						<div class="divider vertical">
+							<TimingDivider
+								{...columns}
+								change={(value, commit) => {
+									preferredWidth = value;
+									if (commit) saveSplit('width', value);
+								}}
+							/>
+						</div>
+						{#if hasBands && covered}
+							<div class="divider horizontal">
+								<TimingDivider
+									{...rows}
+									change={(value, commit) => {
+										preferredHeight = value;
+										if (commit) saveSplit('height', value);
+									}}
+								/>
+							</div>
+						{/if}
+					{/if}
+					<div class="overview">
+						<div class="finder">
+							<ElectionSearch
+								bind:this={search}
+								{chart}
+								{first}
+								{last}
+								moment={minute}
+								{active}
+								choose={showMatch}
+							/>
+						</div>
+						{#if year && month}
+							<div
+								tabindex="-1"
+								role="region"
+								aria-label={copy.overview}
+								data-pane="bands"
+								class:primary={focus === 'bands'}
+							>
+								<TimingOverview
+									{zone}
 									{chart}
 									moment={minute}
-									{zone}
-									{last}
-									{planet}
-									{first}
-									{placeZone}
-									{birthDate}
-									setMinute={pin}
-									focusPlanet={(id) => {
-										chosenKey = null;
-										planet = id;
-									}}
-									choose={visitPass}
-									visit={visitChange}
-									select={selectTransit}
+									choose={pin}
+									{lot}
+									{yearDays}
+									nodeOrder={nodes}
 								/>
-							{:catch}
-								<p role="alert">{m.errors.engine}</p>
-							{/await}
+							</div>
 						{/if}
-					</details>
-				{/if}
-				{#if year && month}<div class="main">
-						<div class="columns">
-							<section class="cycle">
-								<h3 tabindex="-1">{copy.cycle}</h3>
-								<div class="grid">
-									{#each cycle as n (n)}
-										{@const sign = ((rising ?? 0) + n) % 12}
-										<button
-											type="button"
-											aria-pressed={n === age}
-											aria-label={copy.age + ' ' + n + ' · ' + m.signs[sign]}
-											onclick={() => choose(n)}
-										>
-											<span class="sym" aria-hidden="true">{SIGN_GLYPHS[sign]}</span>{n}
-										</button>
-									{/each}
-								</div>
-								<div aria-live="polite">{@render period(year, copy.ruler)}</div>
-							</section>
-							<section class="months">
-								<h3 tabindex="-1">{copy.months}</h3>
-								<div class="grid">
-									{#each year.months as segment, i (segment.start)}
-										<button
-											type="button"
-											aria-pressed={month === segment}
-											aria-label={copy.months + ' ' + (i + 1) + ' · ' + m.signs[segment.sign]}
-											onclick={() => pin(segment.start)}
-										>
-											<span class="sym" aria-hidden="true">{SIGN_GLYPHS[segment.sign]}</span>{i +
-												1}
-										</button>
-									{/each}
-								</div>
-								<div aria-live="polite">{@render period(month, copy.monthRuler)}</div>
-							</section>
-						</div>
-						<p>
-							{copy.method}{#if leap}
-								{copy.leap}{/if}
-						</p>
-						<Firdaria {zone} {chart} moment={minute} choose={pin} bind:nodes />
-						<Releasing {zone} {chart} moment={minute} choose={pin} bind:lot bind:yearDays />
-					</div>{/if}
-			</div>
-		</TimingLayout>
-		{#if covered && year && month}
-			<div class="dock" bind:offsetHeight={dockHeight}>
-				<AngleDock
-					bind:this={dock}
-					{chart}
-					{placeZone}
-					bind:local
-					moment={minute}
-					min={Math.max(first, SKY_FROM)}
-					max={Math.min(last, SKY_UNTIL - MINUTE)}
-					choose={pin}
-				/>
-			</div>
+						{@render transitTunnel()}
+					</div>
+
+					<div
+						class="sky"
+						tabindex="-1"
+						role="region"
+						aria-label={m.timingFocus.wheel}
+						data-pane="wheel"
+						class:primary={focus === 'wheel'}
+					>
+						<TimingSky
+							{birthDate}
+							bind:chosenKey
+							bind:appearance={() => appearance, setAppearance}
+							bind:layers={() => layers, setLayers}
+							bind:connections
+							bind:mode
+							bind:planet
+							{zone}
+							bind:this={comparison}
+							{chart}
+							moment={minute}
+							{active}
+						/>
+					</div>
+					{#if year && month}<div class="main">
+							<div class="columns">
+								<section class="cycle">
+									<h3 tabindex="-1">{copy.cycle}</h3>
+									<div class="grid">
+										{#each cycle as n (n)}
+											{@const sign = ((rising ?? 0) + n) % 12}
+											<button
+												type="button"
+												aria-pressed={n === age}
+												aria-label={copy.age + ' ' + n + ' · ' + m.signs[sign]}
+												onclick={() => choose(n)}
+											>
+												<span class="sym" aria-hidden="true">{SIGN_GLYPHS[sign]}</span>{n}
+											</button>
+										{/each}
+									</div>
+									<div aria-live="polite">{@render period(year, copy.ruler)}</div>
+								</section>
+								<section class="months">
+									<h3 tabindex="-1">{copy.months}</h3>
+									<div class="grid">
+										{#each year.months as segment, i (segment.start)}
+											<button
+												type="button"
+												aria-pressed={month === segment}
+												aria-label={copy.months + ' ' + (i + 1) + ' · ' + m.signs[segment.sign]}
+												onclick={() => pin(segment.start)}
+											>
+												<span class="sym" aria-hidden="true">
+													{SIGN_GLYPHS[segment.sign]}
+												</span>{i + 1}
+											</button>
+										{/each}
+									</div>
+									<div aria-live="polite">{@render period(month, copy.monthRuler)}</div>
+								</section>
+							</div>
+							<p>
+								{copy.method}{#if leap}
+									{copy.leap}{/if}
+							</p>
+							<Firdaria {zone} {chart} moment={minute} choose={pin} bind:nodes />
+							<Releasing {zone} {chart} moment={minute} choose={pin} bind:lot bind:yearDays />
+						</div>{/if}
+				</div>
+			</TimingLayout>
+			{#if covered && year && month}
+				<div class="dock" bind:offsetHeight={dockHeight}>
+					<AngleDock
+						bind:this={dock}
+						{chart}
+						{placeZone}
+						bind:local
+						moment={minute}
+						min={Math.max(first, SKY_FROM)}
+						max={Math.min(last, SKY_UNTIL - MINUTE)}
+						choose={pin}
+					/>
+				</div>
+			{/if}
 		{/if}
-	{/if}
-</details>
+	</details>
+{/if}
 
 <style>
 	/* Each planet's colour, as on the astrocartography map. */
@@ -966,7 +1033,8 @@
 	/* Nothing sticks on short screens (a phone on its side, a zoomed page). */
 	@media (min-height: 30em) {
 		.overview :global(:is(a, button, input, select, summary, [tabindex])),
-		.workspace :global(:is(a, button, input, select, summary, [tabindex])) {
+		.workspace :global(:is(a, button, input, select, summary, [tabindex])),
+		.day :global(:is(a, button, input, select, summary, [tabindex])) {
 			/* Focus moving backwards must not land under the bar. */
 			scroll-margin-top: calc(var(--bar) + var(--switch) + 0.5rem);
 			scroll-margin-bottom: calc(var(--dock) + 0.5rem);
@@ -1004,54 +1072,44 @@
 	.focused .overview {
 		display: contents;
 	}
-	.day-dashboard {
-		container-type: inline-size;
-		grid-column: 1/-1;
+	.day {
 		min-width: 0;
 		margin-block: 0.75rem;
 	}
-	.day-dashboard summary {
+	.day-heading {
 		display: flex;
 		align-items: center;
 		flex-wrap: wrap;
 		gap: 0.25rem 0.75rem;
 		min-height: 2.75rem;
-		list-style: none;
-		font: 500 1.25rem/1.25 var(--serif);
-		cursor: pointer;
-		overflow-wrap: anywhere;
 		margin-bottom: 0.5rem;
 	}
-	.day-dashboard summary::-webkit-details-marker {
-		display: none;
-	}
-	.day-dashboard h3 {
-		font: inherit;
+	.day-heading h2 {
 		margin: 0;
+		font: 500 1.25rem/1.25 var(--serif);
 	}
-	.day-dashboard time {
+	.day-heading h2:focus-visible {
+		outline: 2px solid var(--metal);
+		outline-offset: 2px;
+	}
+	.day-heading time {
+		margin-inline-start: auto;
 		color: var(--metal);
 		font: 500 0.875rem/1.4 var(--sans);
-		margin-left: auto;
+		font-variant-numeric: tabular-nums;
 	}
-	.day-chevron {
-		color: var(--metal);
-		transform: rotate(90deg);
-	}
-	.day-dashboard[open] .day-chevron {
-		transform: rotate(-90deg);
-	}
-	.focused .day-dashboard {
-		grid-row: 2;
+	.day-heading button {
+		max-width: 100%;
+		padding-inline: 0.75rem;
 	}
 	.focused .finder {
-		grid-row: 3;
+		grid-row: 2;
 		grid-column: 1 / -1;
 		margin-top: 1rem;
 	}
 	.focused .main {
 		grid-column: 1 / -1;
-		grid-row: 4;
+		grid-row: 3;
 	}
 	.focused [data-pane] {
 		min-width: 0;
@@ -1106,14 +1164,11 @@
 			height: 0.75rem;
 			margin-bottom: -0.75rem;
 		}
-		.focused .day-dashboard {
+		.focused .finder {
 			grid-row: 3;
 		}
-		.focused .finder {
-			grid-row: 4;
-		}
 		.workspace.focused .main {
-			grid-row: 5;
+			grid-row: 4;
 		}
 		.workspace.focused [data-pane] {
 			grid-column: 2;

@@ -561,7 +561,10 @@ const zh: Messages = {
 		title: '推运工作台',
 		sample: '示例星盘',
 		edit: '编辑出生信息',
-		open: '打开推运工作台'
+		open: '打开推运工作台',
+		explorer: '时间探索器',
+		openExplorer: '打开时间探索器',
+		frameError: '无法加载探索器。请重新加载页面，或打开推运工作台。'
 	},
 	headings: {
 		chartData: '星盘数据',

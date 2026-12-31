@@ -137,7 +137,12 @@ export function controls13({ get, views, open, method, tools, recent, clock }) {
 	}
 	row(left, '◉', 'My charts', tools.charts, '⌄');
 	row(left, '⌂', 'Home', tools.home, '0');
-	row(left, '▦', 'Dashboard', tools.dashboard);
+	const dashboard = row(left, '▦', 'Dashboard', tools.dashboard);
+	// Present only inside the website, where both open as separate tools.
+	if (tools.timing) {
+		dashboard.dataset.exit121 = 'dashboard';
+		row(left, '◷', 'Timing workspace', tools.timing).dataset.exit121 = 'timing';
+	}
 	section(left, 'Pinned');
 	const starred = document.createElement('section');
 	left.append(starred);
@@ -238,7 +243,16 @@ export function controls13({ get, views, open, method, tools, recent, clock }) {
 			['▦', 'Layouts', 'library8'],
 			['⇩', 'Export', 'export9'],
 			['?', 'Learn', 'help'],
-			['☰', 'All views', 'browse9']
+			['☰', 'All views', 'browse9'],
+			// Offline, these sit in the dashboard header, which the website does not show.
+			...(tools.timing
+				? [
+						['⊞', 'Aspect matrix', 'matrix'],
+						['◈', 'Chart analysis', 'analysis7'],
+						['⌂', 'Compare houses', 'compare'],
+						['☊', 'Chart points', 'points']
+					]
+				: [])
 		]
 	})) {
 		const group = document.createElement('details'),

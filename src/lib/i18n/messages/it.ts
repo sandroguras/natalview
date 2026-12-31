@@ -622,7 +622,10 @@ const it: Messages = {
 		title: 'Area di lavoro dei periodi',
 		sample: 'Tema di esempio',
 		edit: 'Modifica i dati di nascita',
-		open: 'Apri l’area di lavoro dei periodi'
+		open: 'Apri l’area di lavoro dei periodi',
+		explorer: 'Esploratore del tempo',
+		openExplorer: 'Apri l’esploratore del tempo',
+		frameError: 'Impossibile caricare l’esploratore. Ricarica la pagina o apri l’area di lavoro dei periodi.'
 	},
 	headings: {
 		chartData: 'Dati del tema',
