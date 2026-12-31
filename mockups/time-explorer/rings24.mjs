@@ -71,7 +71,24 @@ function fields(ms, zone, calendar) {
 	};
 }
 
-/** First-day instants of every month in the selected calendar year. */
+/** First instant of the civil day that holds `ms`. Zone offsets are whole seconds, so the result is exact. */
+function civilStart(ms, zone) {
+	const civil = (seconds) => {
+		const { year, month, day } = fields(seconds * 1000, zone, 'gregory');
+		return year * 10_000 + month * 100 + day;
+	};
+	let after = Math.floor(ms / 1000);
+	const target = civil(after);
+	let before = after - 28 * 3600;
+	while (after - before > 1) {
+		const middle = Math.floor((before + after) / 2);
+		if (civil(middle) >= target) after = middle;
+		else before = middle;
+	}
+	return after * 1000;
+}
+
+/** Local midnights that begin every month of the selected calendar year, and the one that begins the next year. */
 function monthStarts(ms, zone, calendar, year, month22) {
 	const inYear = (month) => fields(month.days[0].ms, zone, calendar).year === year;
 	let current = month22(ms, zone, calendar);
@@ -80,23 +97,44 @@ function monthStarts(ms, zone, calendar, year, month22) {
 		if (!inYear(previous)) break;
 		current = previous;
 	}
-	const starts = [current.days[0].ms];
+	// month22 gives local noon for each day.
+	const starts = [civilStart(current.days[0].ms, zone)];
 	while (starts.length < 13) {
-		current = month22(current.next, zone, calendar);
-		if (!inYear(current)) break;
-		starts.push(current.days[0].ms);
+		const following = month22(current.next, zone, calendar);
+		if (!inYear(following)) break;
+		current = following;
+		starts.push(civilStart(current.days[0].ms, zone));
 	}
-	return starts;
+	return { starts, next: civilStart(current.next, zone) };
 }
 
 function annualBoundaries(calendar, year, { ms, zone, month22, sun }) {
 	if (!boundaryCaches.has(sun)) boundaryCaches.set(sun, new Map());
 	return remember(boundaryCaches.get(sun), `${calendar}|${zone}|${year}`, () => {
-		const starts = monthStarts(ms, zone, calendar, year, month22);
+		const { starts, next } = monthStarts(ms, zone, calendar, year, month22);
 		const complete = starts.length === 12 || (calendar === 'hebrew' && starts.length === 13);
-		const longitudes = starts.map((start) => sun(start));
-		return complete && longitudes.every(Number.isFinite) ? longitudes : null;
+		const open = starts.map((start) => sun(start));
+		if (!complete || !open.every(Number.isFinite)) return null;
+		return { open, closing: null, last: starts[starts.length - 1], next };
 	});
+}
+
+/**
+ * Boundaries for a moment in the year. In a long year (366 days or thirteen Hebrew months) the Sun is back in the
+ * first month's degrees before the last month ends. During that month only, the first band begins where the following
+ * year does, and the last band reaches up to it. Both versions stay cached with the year.
+ */
+function boundariesAt(annual, ms, sun) {
+	if (ms < annual.last) return annual.open;
+	if (!annual.closing) {
+		const boundary = sun(annual.next);
+		if (!Number.isFinite(boundary)) return null;
+		const [first, second] = annual.open;
+		// A short year ends before the Sun returns: the boundary then falls outside the first month.
+		const long = mod(boundary - first) < mod(second - first);
+		annual.closing = long ? [boundary, ...annual.open.slice(1)] : annual.open;
+	}
+	return annual.closing;
 }
 
 function equalBands(start, names) {
@@ -152,7 +190,8 @@ export function bands24(key, options = {}) {
 
 	const calendar = key === 'hebrew' ? 'hebrew' : 'gregory';
 	const { year } = fields(ms, zone, calendar);
-	const longitudes = annualBoundaries(calendar, year, { ms, zone, month22, sun });
+	const annual = annualBoundaries(calendar, year, { ms, zone, month22, sun });
+	const longitudes = annual && boundariesAt(annual, ms, sun);
 	if (!longitudes) return [];
 	if (key === 'hebrew') return solarBands(longitudes, shift, hebrewNames(longitudes.length));
 

@@ -41,3 +41,9 @@ In NatalView 3254643, use a synthetic London chart for 1 January 2000 at 16:00 U
 At noon UTC on 26 September 2027, the Hebrew ring showed Tishri during Elul. At noon UTC on 31 December 2028, the personal month ring showed January 2028 during December. Chrome reproduced both. Checking each noon from 2025 through 2028 against the civil month with Intl in both tropical and Lahiri charts produced 42 mismatches in 5,844 comparisons. The final month of a long year overlaps the beginning of the same year in solar longitude.
 
 The V120 correction uses the following year's solar boundary during the closing month when the first and last sectors overlap. Repeating the four-year comparison gave zero mismatches. All 55 wheel layer tests passed, including local midnight and cache checks.
+
+### Main Explorer follow-up · 1 January 2027
+
+The earlier correction applied to Advanced Timing. The original V89 wheel still showed Tishri for 26 September 2027. To check the main window, choose Rings, Calendars, then Layers and Inspect rings. Its calendar now uses local midnight and the closing boundary described above. Chrome showed Elul for 26 September 2027, Tishri for 2 October and December for 31 December 2028.
+
+For each noon UTC from 2000 through 2039, compare the sector containing the Sun against Intl's Hebrew and Gregorian month names. With the test mean Sun, the previous closing rule missed 289 Hebrew dates and 10 Gregorian dates. All 29,220 checks passed after the change, both with the mean Sun and in a second run using Swiss Ephemeris. This checks civil calendar agreement. Equivalent SkyStudio dates remain unverified.
