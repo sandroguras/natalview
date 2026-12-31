@@ -41,7 +41,7 @@ Claude reviewed Astrocogy's public pages, the prototype documentation and the ap
 
 ### P2 · Prototype
 
-4. **Primary directions.** Start with directions to angles using Ptolemy and Naibod keys. Keep existing solar arcs separate. Verify arcs against a published example, confirm that changing the key changes dates alone and surface unavailable polar cases.
+4. **Primary directions.** V82 adds direct and converse directions to the four angles. Claude implemented the arithmetic and synthetic tests. Codex added the UI, Swiss integration, polar warnings, CSV and independent checks against [Houlding’s example](https://www.skyscript.co.uk/easy_directions.pdf#page=13). The time key changes dates while retaining the arc for shared events. Secondary motion and intermediate cusps remain open.
 5. **Distribution through bounds.** Reuse the ascension calculations for an additional track. [Astrocogy lists Egyptian and Ptolemaic tables](https://astrocogy.com/astrology/distribution-bounds). Source and test each table, checking 30° totals for every sign. Compare transition dates independently and include the table name in CSV.
 6. **Birth time study.** [Astrocogy describes a random-date comparison](https://astrocogy.com/astrology/rectification). Extend the single-event prototype to several session-only events with explicit scoring. Test event order independence and a reproducible seeded baseline. Report weak evidence as inconclusive. Check that events stay out of saved layouts.
 

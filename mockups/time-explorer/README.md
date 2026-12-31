@@ -1,4 +1,4 @@
-# NatalView Time Explorer V81
+# NatalView Time Explorer V82
 
 Standalone English prototype. It is outside the SvelteKit application and its deployment routes. From the repository root with the locked npm dependencies installed, run
 
@@ -10,6 +10,16 @@ node --test mockups/time-explorer/*.test.mjs
 Open `.cache/Time-Explorer.html` locally. An optional first argument to the build script changes the output path. Edit `explorer.html` and the calculation modules here. The builder substitutes the marked comments with the modules, NatalView tokens, fonts, Three.js and the bundled Swiss Ephemeris engine and data. The generated file works offline.
 
 [Competitive review and design backlog](competition.md)
+
+## V82 Primary directions
+
+Choose **Primary directions** to pair the new timing pane with the wheel. Select a planet, angle or rotation direction. A row shows the rotation needed for a natal planet to reach the eastern horizon (AC), western horizon (DC), upper meridian (MC) or lower meridian (IC). The dial measures this rotation from zero. Use **Next from pane date** to inspect the next event or **Preview date** to change a clock. The paired wheel displays the chart at that symbolic date according to its own settings. The existing **Directions** view still calculates solar arcs.
+
+**Mundane** uses fixed equatorial positions from Swiss Ephemeris. **Zodiacal** projects the tropical longitude onto the ecliptic before conversion to equatorial coordinates. Direct rotation increases the right ascension of the local meridian. Converse decreases it. Bodies that never cross the horizon retain their meridian events. Neither mode includes secondary motion or aspects to intermediate house cusps.
+
+The Ptolemy key advances 1° per year and Naibod advances 0.98564736°. Dates use 365.2422 days per year. The list and CSV stop at age 120, so changing keys can move an event outside the list. The preview is disabled beyond the workspace timeline. These are symbolic dates, with precision limited by the recorded birth time.
+
+The numerical tests compare the rounded intermediate angles and historical timing table in [Houlding’s worked example, pp. 12–14](https://www.skyscript.co.uk/easy_directions.pdf#page=13) using a synthetic epoch. Separate tests rotate the observer’s longitude and check altitude and azimuth independently.
 
 ## V81 Local electional conditions
 
