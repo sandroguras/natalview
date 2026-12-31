@@ -1,4 +1,4 @@
-# NatalView Time Explorer V33
+# NatalView Time Explorer V34
 
 Standalone English prototype. It is outside the SvelteKit application and its deployment routes. From the repository root with the locked npm dependencies installed, run
 
@@ -8,6 +8,12 @@ node --test mockups/time-explorer/*.test.mjs
 ```
 
 Open `.cache/Time-Explorer.html` locally. An optional first argument to the build script changes the output path. Edit `explorer.html` and the calculation modules here. The builder substitutes the marked comments with the modules, NatalView tokens, fonts, Three.js and the bundled Swiss Ephemeris engine and data. The generated file works offline.
+
+## V34 Sectors of the day
+
+Choose **Sectors of the day** to compare a planet’s progress through its daily cycle with the linked East horizon. **Birth** moves both linked panes to the selected birth instant. Select a planet on the dial or in the list. Drag or use arrow keys to rotate. Previous and next move one second across the selected planet’s sector boundary. The CSV reports both the twelve-part grouping and the underlying Swiss sector for each planet.
+
+Three geometric Gauquelin sectors (Swiss method 0, including ecliptic latitude) make one dial sector. Each planet has its own horizon crossings. Rise, upper culmination, set and lower culmination start sectors 1, 4, 7 and 10 respectively. Sectors 1 and 4 are highlighted for visual comparison. These crossings use the geometric horizon, so times can differ from observed rise and set. Without a complete rising cycle, the affected body is marked unavailable. A boundary that cannot be established disables the corresponding jump.
 
 ## V33 East horizon
 
