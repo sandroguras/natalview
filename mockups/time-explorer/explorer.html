@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" data-theme="dark">
 	<meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>
-		Time Explorer V17 · NatalView
+		Time Explorer V18 · NatalView
 	</title>
 	<style>
 		/*TOKENS*/
@@ -3559,6 +3559,92 @@
 				padding-block: 4px;
 			}
 		}
+		.probe18 {
+			position: absolute;
+			inset: auto 6px 6px;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			gap: 3px;
+			margin: auto;
+			width: fit-content;
+			max-width: calc(100% - 12px);
+			background: var(--panel);
+			border: 1px solid var(--line);
+			border-radius: var(--menu-radius);
+			padding: 3px;
+		}
+		.probe18 button {
+			padding: 3px 7px;
+			min-width: 30px;
+			min-height: 32px;
+			background: none;
+			font-size: 13px;
+			border-color: transparent;
+		}
+		.probe18 .read18 {
+			min-width: 0;
+			overflow-wrap: anywhere;
+			height: auto;
+			white-space: normal;
+		}
+		.probe18 button:is(:hover, [aria-pressed='true']) {
+			border-color: var(--metal);
+		}
+		#savedOpen18 {
+			margin-top: 15px;
+		}
+		#reportPrint18 {
+			display: none;
+		}
+		@media (max-width: 650px) {
+			.probe18 button {
+				min-width: 44px;
+				min-height: 44px;
+			}
+		}
+		@media print {
+			body:has(#reportPrint18) > *:not(#reportPrint18) {
+				display: none !important;
+			}
+			body:has(#reportPrint18) {
+				background: white;
+				color: black;
+				height: auto;
+				overflow: visible;
+				margin: 0;
+				padding: 0;
+			}
+			#reportPrint18 {
+				display: block;
+				font: 11pt/1.4 sans-serif;
+			}
+			#reportPrint18 section {
+				break-before: page;
+			}
+			#reportPrint18 section:first-child {
+				break-before: auto;
+			}
+			#reportPrint18 canvas {
+				max-width: 100%;
+				max-height: 80vh;
+				object-fit: contain;
+				background: var(--panel);
+				print-color-adjust: exact;
+			}
+			#reportPrint18 table {
+				width: 100%;
+				border-collapse: collapse;
+			}
+			#reportPrint18 td {
+				padding: 6pt;
+				border-bottom: 1px solid #999;
+				overflow-wrap: anywhere;
+			}
+			#reportPrint18 tr {
+				break-inside: avoid;
+			}
+		}
 	</style>
 <dialog id="wheel15" aria-label="Wheel layers and style"></dialog>
 	<section class="rail13" aria-label="View navigation" id="left13"></section>
@@ -3582,7 +3668,7 @@
 	<div id="quick10" hidden></div>
 	<main>
 		<div class="heading">
-			<h1>Time Explorer <small class="micro">V17</small></h1>
+			<h1>Time Explorer <small class="micro">V18</small></h1>
 			<div id="layouts">
 				<button id="browse9" aria-expanded="false">☰ Library</button><button id="charts10">Charts</button
 				><button id="export9">Export</button>
@@ -3828,7 +3914,7 @@
 			<small>Use negative values for south and west. Clear both for no houses.</small
 			><label hidden id="foldLabel">Repeated hour<select id="fold"></select></label>
 			<p id="error" role="alert"></p>
-			<p>Kept in this tab until you close or refresh it.</p>
+			<p>Kept in this tab unless you save a copy under Saved charts.</p>
 			<div class="row">
 				<button type="button" id="cancel">Cancel</button><button class="primary">Use chart</button>
 			</div>
@@ -4718,7 +4804,7 @@
 					'orbital',
 					'compare10',
 					'years10',
-					'trial17', 'minutes17', 'overlay16', 'points16', 'zodiac16', 'rings10', 'glow15', 'size15', 'weight15',
+					'strip18', 'trial17', 'minutes17', 'overlay16', 'points16', 'zodiac16', 'rings10', 'glow15', 'size15', 'weight15',
 					'clean10',
 					'person',
 					'soloPlanet',
@@ -6252,11 +6338,64 @@
 		const people10 = [null],
 			letter10 = (i) => String.fromCharCode(65 + i);
 		let editSlot10 = 1;
+		const { library18, libraryCss18 } = (() => {
+			/*library18.mjs*/
+			return { library18, libraryCss18 };
+		})();
+		const style18 = document.createElement('style');
+		style18.textContent = libraryCss18;
+		document.head.append(style18);
+		function validBirth18(birth, data) {
+			try {
+				if (data.bd < '1800-01-01' || data.bd > '2399-12-31' || Math.abs(Number(data.lat)) > 89.99) return false;
+				return utcForLocal(data.bd + 'T' + data.bt, data.zone).some((t) => Math.abs(t / dayMs + epoch - birth) < 1e-8);
+			} catch {
+				return false;
+			}
+		}
+		function savedCharts18() {
+			panel5(
+				'Saved charts',
+				'<div id="saved18"></div><p id="error18" role="alert"></p><button id="session18">Charts in this tab</button>'
+			);
+			$('session18').onclick = charts10;
+			const charts = people10.map((item, i) => ({ letter: letter10(i), ...(i ? item : { birth, data: chartData }) }));
+			const selected = studioOn ? panes[active8]?.person : 0;
+			if (selected > 0 && charts[selected]) charts.unshift(...charts.splice(selected, 1));
+			const storage = { getItem: (k) => localStorage.getItem(k), setItem: (k, v) => localStorage.setItem(k, v) };
+			library18({
+				root: $('saved18'),
+				charts,
+				storage,
+				validBirth: validBirth18,
+				onOpen(record) {
+					if (people10.length >= 26) {
+						$('error18').textContent = 'All 26 chart slots are in use.';
+						return;
+					}
+					const index = people10.length;
+					people10.push({ birth: record.birth, data: { ...record.data } });
+					second8 = people10[1];
+					$('lab').close();
+					if (!studioOn) layout7('Custom', ['Wheel', 'Positions']);
+					remember8();
+					const p = panes[active8] || panes[0];
+					p.person = index;
+					p.key = '';
+					p.cache = null;
+					p.localPin = null;
+					p.minutes17 = 0;
+					p.trial17 = false;
+					render();
+				}
+			});
+		}
 		function charts10() {
 			panel5(
 				'Charts on this device',
-				'<p>Use a letter in any pane. Birth details stay in this tab and clear on reload.</p><div id="slots10" class="row"></div>'
+				'<p>Use a letter in any pane. Session charts clear on reload. Save a copy only if you want this browser to remember it.</p><div id="slots10" class="row"></div><button id="savedOpen18">Saved charts</button>'
 			);
+			$('savedOpen18').onclick = savedCharts18;
 			for (let i = 0; i <= Math.min(people10.length, 25); i++) {
 				const b = document.createElement('button');
 				b.textContent = (i === people10.length ? 'Add ' : 'Edit ') + letter10(i);
@@ -6747,16 +6886,64 @@
 			}
 		}
 		let palette10;
+		/*publishing.mjs*/
+		const report18 = (() => {
+			/*report18.mjs*/
+			return report18;
+		})();
+		function item18(p) {
+			const title =
+				p.kind + ' · ' + p.method.value + ' · ' + letter10(p.person || 0) + (supports16(p) ? ' · ' + zodiac16(p) : '');
+			const caption = p.caption.textContent.includes(stamp(p.at))
+    ? p.caption.textContent
+    : stamp(p.at) + ' · ' + p.caption.textContent;
+			const cells = p.cv.hidden
+				? rows18(p.data)
+				: planetRows18(p.sky10, p.cusps10, names, fullSigns, ['Composite', 'Solar arc'].includes(p.method.value));
+			return {
+				title,
+				caption,
+				canvas: p.cv.hidden ? null : p.cv,
+				rows: p.cv.hidden ? cells.map((values) => values.join(' · ')) : [],
+				cells
+			};
+		}
+		function reportPanel18(p, all) {
+			stop();
+			const visible = panes.filter((q) => q.el.offsetWidth);
+			const items = (all ? visible : [p]).map(item18);
+			const sheet = report18(items, { document, dark });
+			panel5(
+				all ? 'Workspace report' : p.kind + ' report',
+				'<div class="row"><button id="scope18"></button><button id="png18">PNG</button><button id="csv18">CSV</button><button id="print18">Print / PDF</button></div><p>PNG shows a summary. Print includes the full tables. CSV includes table rows and the planetary positions for chart panes. Files may include dates and chart details.</p><img id="proof9" alt="Report preview">'
+			);
+			$('proof9').src = sheet.toDataURL();
+			$('scope18').textContent = all ? 'Active pane' : 'All visible panes';
+			$('scope18').hidden = visible.length < 2;
+			$('scope18').onclick = () => (all ? savePane9() : reportPanel18(p, true));
+			$('png18').onclick = () =>
+				sheet.toBlob((blob) => {
+					if (blob) download18(blob, 'png');
+				});
+			$('csv18').onclick = () => download18(new Blob([csv18(items)], { type: 'text/csv;charset=utf-8' }), 'csv');
+			$('print18').onclick = () => {
+				$('lab').close();
+				print18(items);
+			};
+		}
 		function savePane9() {
 			const p = panes[active8],
 				cv = p?.cv ?? canvas;
+			if (p && p.cv.hidden) return reportPanel18(p, false);
 			if (cv.hidden || !cv.clientWidth) {
 				panel5('Export', '<p>Choose a visible chart or graph to export.</p>');
 				return;
 			}
 			const out = document.createElement('canvas'),
 				ctx = out.getContext('2d');
-			const title = 'NatalView · ' + (p ? p.kind + ' · ' + p.method.value + (supports16(p)?' · '+zodiac16(p):'') : 'Time Explorer');
+			const title =
+				'NatalView · ' +
+				(p ? p.kind + ' · ' + p.method.value + (supports16(p) ? ' · ' + zodiac16(p) : '') : 'Time Explorer');
 			out.width = cv.width;
 			out.height = cv.height + 116;
 			ctx.fillStyle = dark ? '#0c1123' : '#fffaf3';
@@ -6778,9 +6965,19 @@
 					' Choose Save as PDF in the print dialog.</p>'
 			);
 			$('proof9').src = image;
+			if (p) {
+				const report = document.createElement('button');
+				report.id = 'workspace18';
+				report.textContent = panes.filter((q) => q.el.offsetWidth).length > 1 ? 'Workspace report' : 'Pane report';
+				report.onclick = () => reportPanel18(p, true);
+				const csv = document.createElement('button');
+				csv.textContent = 'Positions CSV';
+				csv.onclick = () => download18(new Blob([csv18([item18(p)])], { type: 'text/csv;charset=utf-8' }), 'csv');
+				$('png9').parentElement.append(csv, report);
+			}
 			function download(url, ext) {
 				const a = document.createElement('a');
-				a.download = 'NatalView-V17.' + ext;
+				a.download = 'NatalView-V18.' + ext;
 				a.href = url;
 				a.click();
 			}
@@ -7892,6 +8089,17 @@
 					p.zodiacBadge = document.createElement('button');
 					p.zodiacBadge.onclick = () => chooseZodiac16(p);
 					footer.append(p.clock, p.zodiacBadge, p.caption, p.projection);
+					p.updateProbe18 = probe18(p, i + 1, {
+						names,
+						glyph,
+						signs: fullSigns,
+						degrees,
+						remember: remember8,
+						render,
+						choose: (k) => {
+							if (!activate8(p, { i: k })) select7(k);
+						}
+					});
 					panes.push(p);
 					function reset() {
 						p.roll = 0;
@@ -8222,6 +8430,7 @@
 						paint8(p, computed, colors);
 						if (p.report9) p.detail = p.tech + ' · ' + p.report9.info;
 						if (p.report9) p.caption.textContent = p.tech + ' · ' + p.report9.info;
+						p.updateProbe18(selected);
 						explain8(p, computed);
 					});
 		}
@@ -11455,7 +11664,7 @@
 					layout7('Explorer');
 					window.scrollTo(0, 0);
 				},
-				charts: charts10,
+				charts: charts10,saved:savedCharts18,
 				zodiac: () => chooseZodiac16(current13()),
 				dashboard: () => {
 					if (studioOn) open13('Dashboard');

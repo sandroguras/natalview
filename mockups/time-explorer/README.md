@@ -1,4 +1,4 @@
-# NatalView Time Explorer V17
+# NatalView Time Explorer V18
 
 Standalone English prototype. It is outside the SvelteKit application and its deployment routes. From the repository root with the locked npm dependencies installed, run
 
@@ -17,11 +17,17 @@ Open `.cache/Time-Explorer.html` locally. An optional first argument to the buil
 - Use each pane’s person selector to add or edit comparison chart B. The gear controls the time source, planet lock and view settings. Choose a pair or a natal return in Planetary Cycles. Use **◎** in Planet Rose to switch projections.
 - Open **ⓘ** or click a caption to inspect a pane. Drag the inspector by its heading or dock it alongside other readings. Select a house number for its ruler, occupants and upcoming crossings. Exact dates adjust the linked clock or the pane’s independent time.
 - **Export** previews the active canvas and its caption. Wheels, the Explorer, declination plots and research charts export SVG paths and text with simplified lighting. The four spatial scenes use an embedded snapshot. Use **Print / PDF** to save through the browser. Table views do not have canvas exports.
-- **Save layout** updates Custom. **Layouts** stores named arrangements. Chart inputs and locked dates are session-only. Layout names are stored in local browser storage, so avoid putting personal details in them.
+- **Save layout** updates Custom. **Layouts** stores named arrangements. Layouts exclude birth data and locked dates. Layout names are stored in local browser storage, so avoid putting personal details in them.
 
-- **Charts** creates up to 26 lettered charts in this tab. In the gear menu for A, select the other chart to compare. For B onward the other chart is A. Saved layouts retain letter assignments where available. Reloading clears chart details.
+- **Charts** creates up to 26 lettered charts in this tab. In the gear menu for A, select the other chart to compare. For B onward the other chart is A. Saved layouts retain letter assignments where available. Reloading clears the lettered slots.
 - Right-click a scene for point actions. Use the Wheel gear for a minimal display or toggle individual rings. Threads offers 10, 30 and 100 years. The transport includes UTC time, hour and day windows and minute and hour playback speeds.
 - Readings combine conventional astrological themes with measured angles and calculated events. The sign-change scan samples every day (six hours for the Moon) and may miss a very brief reversal near a boundary.
+
+## V18 chart library and reports
+
+- **Charts → Saved charts** starts with the selected pane’s chart. Enter a label and explicitly opt in to save an unencrypted copy in this browser profile. Anyone with access to the profile can read it. Storage belongs to the current origin and can differ between local files and preview ports. Search, favorite, rename or delete saved copies here. Opening a copy adds a new lettered slot and assigns it to the selected pane. Deleting a copy leaves open slots intact.
+- The **Planet strip** button beside a canvas caption shows one planet at a time. Step with the arrows, click the readout to toggle highlighting or press Escape inside the strip to close it.
+- **Export** on a table opens its report directly. For multiple panes choose **All visible panes** or **Workspace report**. PNG summarizes long tables. Print / PDF includes full table rows. CSV includes table rows and positions for canvas panes. Reports omit saved labels but may include dates and other chart details. Treat downloads as private.
 
 ## V17 timing workspaces
 
