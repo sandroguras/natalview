@@ -1,4 +1,4 @@
-# NatalView Time Explorer V61
+# NatalView Time Explorer V62
 
 Standalone English prototype. It is outside the SvelteKit application and its deployment routes. From the repository root with the locked npm dependencies installed, run
 
@@ -8,6 +8,12 @@ node --test mockups/time-explorer/*.test.mjs
 ```
 
 Open `.cache/Time-Explorer.html` locally. An optional first argument to the build script changes the output path. Edit `explorer.html` and the calculation modules here. The builder substitutes the marked comments with the modules, NatalView tokens, fonts, Three.js and the bundled Swiss Ephemeris engine and data. The generated file works offline.
+
+## V62 Cosmic scale
+
+Select **Cosmic scale** to open Universe to atom beside Voyage. Drag or use arrow keys on the canvas to rotate, tap to step inward, or play the ten stops. The slider interpolates logarithmically within each interval. Earth returns to the comparison diameter. CSV exports the reference sizes in metres. Reduced motion uses discrete stops during playback.
+
+The scenes are schematic. Sizes refer to different landmarks, including an illustrative human height, cell and nucleus. The distance across Neptune’s orbit is a planetary reference, not the outer limit of the solar system. See [NASA on the observable universe and galaxy](https://www.nasa.gov/science-research/astrophysics/how-big-is-space-we-asked-a-nasa-expert-episode-61/), [Sun facts](https://science.nasa.gov/sun/facts/) and [NHGRI on DNA width](https://www.genome.gov/2007-national-dna-day-online-chatroom-transcript).
 
 ## V61 Cosmic rain
 
