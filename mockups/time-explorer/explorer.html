@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" data-theme="dark">
 	<meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>
-		Time Explorer V85 · NatalView
+		Time Explorer V86 · NatalView
 	</title>
 	<style>
 		/*TOKENS*/
@@ -4040,6 +4040,25 @@
 				min-height: 44px;
 			}
 		}
+		@media (any-pointer: coarse) {
+			.bar7 button,
+			.bar7 select,
+			.bar7 .selector9,
+			.layers16 summary,
+			.layers16 button,
+			.probe18 button,
+			.probe18 .read18 {
+				box-sizing: border-box;
+				min-width: 44px;
+				min-height: 44px;
+			}
+
+			.layers16 summary {
+				padding-block: 13px;
+				font-size: 12px;
+				line-height: 18px;
+			}
+		}
 		@media print {
 			body:has(#reportPrint18) > *:not(#reportPrint18) {
 				display: none !important;
@@ -4105,7 +4124,7 @@
 	<div id="quick10" hidden></div>
 	<main>
 		<div class="heading">
-			<h1>Time Explorer <small class="micro">V85</small></h1>
+			<h1>Time Explorer <small class="micro">V86</small></h1>
 			<div id="layouts">
 				<button id="browse9" aria-expanded="false">☰ Library</button><button id="charts10">Charts</button
 				><button id="export9">Export</button>
@@ -7863,7 +7882,7 @@
 			}
 			function download(url, ext) {
 				const a = document.createElement('a');
-				a.download = 'NatalView-V85.' + ext;
+				a.download = 'NatalView-V86.' + ext;
 				a.href = url;
 				a.click();
 			}

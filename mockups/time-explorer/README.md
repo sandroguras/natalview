@@ -1,4 +1,4 @@
-# NatalView Time Explorer V85
+# NatalView Time Explorer V86
 
 Standalone English prototype. It is outside the SvelteKit application and its deployment routes. From the repository root with the locked npm dependencies installed, run
 
@@ -10,6 +10,10 @@ node --test mockups/time-explorer/*.test.mjs
 Open `.cache/Time-Explorer.html` locally. An optional first argument to the build script changes the output path. Edit `explorer.html` and the calculation modules here. The builder substitutes the marked comments with the modules, NatalView tokens, fonts, Three.js and the bundled Swiss Ephemeris engine and data. The generated file works offline.
 
 [Competitive review and design backlog](competition.md)
+
+## V86 Touch controls
+
+Pane headers, Layers and the planet strip now keep 44px touch targets on landscape phones and tablets. The local app also increases the Map back button’s touch area in city details.
 
 ## V85 Annual profections in the local app
 

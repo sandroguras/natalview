@@ -1712,6 +1712,10 @@
 		}
 	}
 	@media (pointer: coarse) {
+		.back {
+			min-width: 2.75rem;
+			min-height: 2.75rem;
+		}
 		.crow,
 		.trow {
 			min-height: 2.75rem;
