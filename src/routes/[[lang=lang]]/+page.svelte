@@ -40,6 +40,7 @@
 	import { Tween } from 'svelte/motion';
 	import { skyPayload } from '$lib/transits/skyPayload';
 	import { dayMonthYear, jdToDate } from '$lib/transits/text';
+	import Profections from '$lib/table/Profections.svelte';
 	import ChartTable from '$lib/table/ChartTable.svelte';
 	import Footer from '$lib/ui/Footer.svelte';
 	import LearnSection from '$lib/ui/LearnSection.svelte';
@@ -1183,6 +1184,11 @@
 					</span>
 				</div>
 				<ChartTable {chart} t={tableT} buildMs={TABLE_BUILD_MS} />
+				{#if showResult && view === 'single'}
+					{#key chart}
+						<Profections {chart} />
+					{/key}
+				{/if}
 				{#if showResult && meta && share}
 					<!-- The same actions again, so someone who has read down to here can ask, download or share without
 				     scrolling back up. -->

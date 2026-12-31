@@ -299,6 +299,21 @@ const en = {
 		orb: (orb: string) => `orb ${orb}`,
 		house: (n: number) => `house ${n}`
 	},
+	profections: {
+		title: 'Annual profections',
+		age: 'Age',
+		ruler: 'Ruler of the year',
+		months: 'Monthly profections',
+		cycle: '12-year cycle',
+		previous: 'Previous year',
+		next: 'Next year',
+		current: 'Current year',
+		unknown: 'Enter a birth time to calculate annual profections.',
+		method: 'Each birthday advances one whole sign from the Ascendant. The year starts at the birth time in UTC. Monthly periods divide it into twelve equal parts.',
+		leap: 'In years without 29 February, the period starts on 28 February.',
+		monthRuler: 'Ruler of the month',
+		before: 'Profections begin at birth.'
+	},
 	headings: {
 		chartData: 'Chart data',
 		toTable: 'Scroll to the chart data table'

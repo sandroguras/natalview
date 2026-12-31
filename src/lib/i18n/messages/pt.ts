@@ -315,6 +315,21 @@ const pt: Messages = {
 		orb: (orb: string) => `orbe ${orb}`,
 		house: (n: number) => `casa ${n}`
 	},
+	profections: {
+		title: 'Profecções anuais',
+		age: 'Idade',
+		ruler: 'Regente do ano',
+		months: 'Profecções mensais',
+		cycle: 'Ciclo de 12 anos',
+		previous: 'Ano anterior',
+		next: 'Próximo ano',
+		current: 'Ano atual',
+		unknown: 'Insira uma hora de nascimento para calcular as profecções anuais.',
+		method: 'Cada aniversário avança um signo inteiro a partir do Ascendente. O ano começa na hora de nascimento em UTC. Os períodos mensais dividem o ano em doze partes iguais.',
+		leap: 'Em anos sem 29 de fevereiro, o período começa em 28 de fevereiro.',
+		monthRuler: 'Regente do mês',
+		before: 'As profecções começam no nascimento.'
+	},
 	headings: {
 		chartData: 'Dados do mapa',
 		toTable: 'Ir para a tabela de dados do mapa'

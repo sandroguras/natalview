@@ -280,6 +280,21 @@ const zh: Messages = {
 		orb: (orb: string) => `容许度 ${orb}`,
 		house: (n: number) => `第${n}宫`
 	},
+	profections: {
+		title: '年小限',
+		age: '年龄',
+		ruler: '年主星',
+		months: '月小限',
+		cycle: '12年周期',
+		previous: '上一年',
+		next: '下一年',
+		current: '当前年份',
+		unknown: '请输入出生时间以计算年小限。',
+		method: '从上升星座起，每过一个生日推进一个完整星座。每年从UTC出生时刻开始。月小限将一年分为十二等份。',
+		leap: '在没有2月29日的年份，周期从2月28日开始。',
+		monthRuler: '月主星',
+		before: '小限从出生时开始。'
+	},
 	headings: {
 		chartData: '星盘数据',
 		toTable: '滚动到星盘数据表'

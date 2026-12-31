@@ -336,6 +336,21 @@ const pl: Messages = {
 		orb: (orb: string) => `orb ${orb}`,
 		house: (n: number) => `dom ${n}`
 	},
+	profections: {
+		title: 'Profekcje roczne',
+		age: 'Wiek',
+		ruler: 'Władca roku',
+		months: 'Profekcje miesięczne',
+		cycle: 'Cykl 12-letni',
+		previous: 'Poprzedni rok',
+		next: 'Następny rok',
+		current: 'Bieżący rok',
+		unknown: 'Podaj godzinę urodzenia, aby obliczyć profekcje roczne.',
+		method: 'Każde urodziny przesuwają profekcję o jeden cały znak, licząc od Ascendentu. Rok zaczyna się o godzinie urodzenia w UTC. Okresy miesięczne dzielą go na dwanaście równych części.',
+		leap: 'W latach bez 29 lutego okres zaczyna się 28 lutego.',
+		monthRuler: 'Władca miesiąca',
+		before: 'Profekcje zaczynają się w chwili urodzenia.'
+	},
 	headings: {
 		chartData: 'Dane horoskopu',
 		toTable: 'Przewiń do tabeli danych horoskopu'

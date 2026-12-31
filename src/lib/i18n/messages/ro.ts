@@ -327,6 +327,21 @@ const ro: Messages = {
 		orb: (orb: string) => `orb ${orb}`,
 		house: (n: number) => `casa ${n}`
 	},
+	profections: {
+		title: 'Profecții anuale',
+		age: 'Vârstă',
+		ruler: 'Guvernatorul anului',
+		months: 'Profecții lunare',
+		cycle: 'Ciclu de 12 ani',
+		previous: 'Anul anterior',
+		next: 'Anul următor',
+		current: 'Anul curent',
+		unknown: 'Introdu o oră a nașterii pentru a calcula profecțiile anuale.',
+		method: 'La fiecare zi de naștere se avansează cu un semn întreg, pornind de la Ascendent. Anul începe la ora nașterii în UTC. Perioadele lunare îl împart în douăsprezece părți egale.',
+		leap: 'În anii fără 29 februarie, perioada începe pe 28 februarie.',
+		monthRuler: 'Guvernatorul lunii',
+		before: 'Profecțiile încep la naștere.'
+	},
 	headings: {
 		chartData: 'Datele hărții',
 		toTable: 'Derulează la tabelul cu datele hărții'

@@ -80,13 +80,13 @@ const html = src('explorer.html').replace(/\/\*([\w.-]+)\*\//g, (tag, key) => {
 	if (key === 'ICE55') return JSON.stringify(src('icecat55.csv'));
 	if (key === 'LAND') return src('land.json').trim();
 	if (key === 'TOKENS') return tokens;
-	if (key === 'PERIODS78')
+	if (key === 'PERIODS78' || key === 'LORDS85')
 		return buildSync({
-			entryPoints: [path.join(import.meta.dirname, 'periods77.mjs')],
+			entryPoints: [path.join(import.meta.dirname, key === 'LORDS85' ? 'time-lords.mjs' : 'periods77.mjs')],
 			bundle: true,
 			write: false,
 			format: 'iife',
-			globalName: 'timing78'
+			globalName: key === 'LORDS85' ? 'timing85' : 'timing78'
 		}).outputFiles[0].text;
 	if (key === 'ENGINE') return engine;
 	if (key === 'THREE') return three;

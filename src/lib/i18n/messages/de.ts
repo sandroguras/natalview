@@ -333,6 +333,21 @@ const de: Messages = {
 		orb: (orb: string) => `Orbis ${orb}`,
 		house: (n: number) => `Haus ${n}`
 	},
+	profections: {
+		title: 'Jahresprofektionen',
+		age: 'Alter',
+		ruler: 'Jahresherrscher',
+		months: 'Monatsprofektionen',
+		cycle: '12-Jahres-Zyklus',
+		previous: 'Vorheriges Jahr',
+		next: 'Nächstes Jahr',
+		current: 'Aktuelles Jahr',
+		unknown: 'Gib eine Geburtszeit ein, um die Jahresprofektionen zu berechnen.',
+		method: 'Mit jedem Geburtstag rückt die Profektion vom Aszendenten aus um ein ganzes Zeichen weiter. Das Jahr beginnt zur Geburtszeit in UTC. Die Monatsabschnitte teilen es in zwölf gleiche Teile.',
+		leap: 'In Jahren ohne 29. Februar beginnt der Zeitraum am 28. Februar.',
+		monthRuler: 'Monatsherrscher',
+		before: 'Profektionen beginnen mit der Geburt.'
+	},
 	headings: {
 		chartData: 'Horoskopdaten',
 		toTable: 'Zur Tabelle der Horoskopdaten scrollen'

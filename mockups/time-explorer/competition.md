@@ -47,7 +47,7 @@ Claude reviewed Astrocogy's public pages, the prototype documentation and the ap
 
 ### Shipping app
 
-7. **Annual profections pilot.** Move the birthday logic into a tested TypeScript module and expose it through a localized app view. Check unknown times, leap days, 13 locales, both themes, keyboard access, 320px and local-only calculation. Keep deployment separate. Avoid account sync or broad accuracy claims based solely on competitor marketing.
+7. **Annual profections pilot, V85.** Claude implemented the TypeScript logic, unit tests and translations. Codex integrated the single-chart Svelte view, shared birthday functions and ruler table with Time Explorer, and checked the interactive flow in Chrome. All 13 locales exercised. Synthetic leap-day, unknown time, keyboard, both themes, 320px and network checks passed locally. No deployment.
 
 ## Claude design review
 

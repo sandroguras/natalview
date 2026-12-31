@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" data-theme="dark">
 	<meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>
-		Time Explorer V84 · NatalView
+		Time Explorer V85 · NatalView
 	</title>
 	<style>
 		/*TOKENS*/
@@ -4105,7 +4105,7 @@
 	<div id="quick10" hidden></div>
 	<main>
 		<div class="heading">
-			<h1>Time Explorer <small class="micro">V84</small></h1>
+			<h1>Time Explorer <small class="micro">V85</small></h1>
 			<div id="layouts">
 				<button id="browse9" aria-expanded="false">☰ Library</button><button id="charts10">Charts</button
 				><button id="export9">Export</button>
@@ -7863,7 +7863,7 @@
 			}
 			function download(url, ext) {
 				const a = document.createElement('a');
-				a.download = 'NatalView-V84.' + ext;
+				a.download = 'NatalView-V85.' + ext;
 				a.href = url;
 				a.click();
 			}
@@ -8681,10 +8681,8 @@
 					render();
 				};
 		}
-		const { lords17, lordStyle17, birthday59, ageAt59 } = (() => {
-			/*time-lords.mjs*/
-			return { lords17, lordStyle17, birthday59:birthday, ageAt59:ageAt };
-		})();
+		/*LORDS85*/
+		const { lords17, lordStyle17, birthday:birthday59, ageAt:ageAt59 } = timing85;
 		const { directions17, arcLabel17 } = (() => {
 			/*directions.mjs*/
 			return { directions17, arcLabel17: degrees };
@@ -13092,7 +13090,9 @@
 		})();
 		function mindPane59(p,colors){
 			const data=p.data,get=q=>data.querySelector(q);
-			const age=ageAt59(birth,moment),start=birthday59(birth,age),end=birthday59(birth,age+1),days=Math.round(end-start);
+			const age=ageAt59(birth,moment);
+			if(age<0){p.mind59=null;data.textContent=p.caption.textContent='Choose a date on or after birth.';return}
+			const start=birthday59(birth,age),end=birthday59(birth,age+1),days=Math.round(end-start);
 			if(start<lo||end>hi){
 				p.mind59=null;data.textContent=p.caption.textContent='Choose a full birthday year inside the chart range.';return;
 			}

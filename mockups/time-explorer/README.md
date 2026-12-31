@@ -1,4 +1,4 @@
-# NatalView Time Explorer V84
+# NatalView Time Explorer V85
 
 Standalone English prototype. It is outside the SvelteKit application and its deployment routes. From the repository root with the locked npm dependencies installed, run
 
@@ -10,6 +10,12 @@ node --test mockups/time-explorer/*.test.mjs
 Open `.cache/Time-Explorer.html` locally. An optional first argument to the build script changes the output path. Edit `explorer.html` and the calculation modules here. The builder substitutes the marked comments with the modules, NatalView tokens, fonts, Three.js and the bundled Swiss Ephemeris engine and data. The generated file works offline.
 
 [Competitive review and design backlog](competition.md)
+
+## V85 Annual profections in the local app
+
+The single natal result in the SvelteKit app now includes **Annual profections** below the chart data table. Open it to select an age or one of twelve equal monthly periods. The chart’s Ascendant determines the whole-sign sequence. Age zero begins in the first house. Birthdays use the UTC birth moment, with 29 February mapped to 28 February in non-leap years. The visitor can inspect ages 0–200 and return to the current year. Unknown birth times display a localized explanation.
+
+The app and standalone **Time lords** pane share the tested TypeScript birthday functions and traditional rulers. The explorer build bundles them locally. Neither view requires a calculation service. The app controls are available in all 13 locales. This is a local pilot and has not been deployed.
 
 ## V84 Multi-event study
 

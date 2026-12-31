@@ -299,6 +299,21 @@ const tr: Messages = {
 		orb: (orb: string) => `orb ${orb}`,
 		house: (n: number) => `${n}. ev`
 	},
+	profections: {
+		title: 'Yıllık profeksiyonlar',
+		age: 'Yaş',
+		ruler: 'Yılın yöneticisi',
+		months: 'Aylık profeksiyonlar',
+		cycle: '12 yıllık döngü',
+		previous: 'Önceki yıl',
+		next: 'Sonraki yıl',
+		current: 'Geçerli yıl',
+		unknown: 'Yıllık profeksiyonları hesaplamak için doğum saatini girin.',
+		method: 'Her doğum gününde Yükselen’den başlayarak bir tam burç ilerlenir. Yıl, UTC’ye göre doğum saatinde başlar. Aylık dönemler yılı on iki eşit parçaya böler.',
+		leap: '29 Şubat olmayan yıllarda dönem 28 Şubat’ta başlar.',
+		monthRuler: 'Ayın yöneticisi',
+		before: 'Profeksiyonlar doğumla başlar.'
+	},
 	headings: {
 		chartData: 'Harita verileri',
 		toTable: 'Harita verileri tablosuna kaydır'

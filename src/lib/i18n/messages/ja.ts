@@ -286,6 +286,21 @@ const ja: Messages = {
 		orb: (orb: string) => `オーブ ${orb}`,
 		house: (n: number) => `第${n}ハウス`
 	},
+	profections: {
+		title: '年プロフェクション',
+		age: '年齢',
+		ruler: '年の支配星',
+		months: '月プロフェクション',
+		cycle: '12年周期',
+		previous: '前の年',
+		next: '次の年',
+		current: '現在の年',
+		unknown: '年プロフェクションを計算するには出生時刻を入力してください。',
+		method: '誕生日ごとに、アセンダントから1サインずつ進みます。1年はUTCでの出生時刻に始まります。月の期間は1年を12等分したものです。',
+		leap: '2月29日がない年は、期間が2月28日に始まります。',
+		monthRuler: '月の支配星',
+		before: 'プロフェクションは出生時から始まります。'
+	},
 	headings: {
 		chartData: 'チャートデータ',
 		toTable: 'チャートデータの表へ移動'

@@ -1,29 +1,10 @@
-// time-lords.mjs
-const RULERS = [4, 3, 2, 1, 0, 2, 3, 4, 5, 6, 6, 5]; // Aries..Pisces, as Swiss planet numbers
-const UNIX_DAY = 2440588; // Julian day number of 1970-01-01
+import { ageAt, birthday, TRADITIONAL_RULERS } from '../../src/lib/astro/profections.ts';
+export { ageAt, birthday };
+const planets = ['sun', 'moon', 'mercury', 'venus', 'mars', 'jupiter', 'saturn'];
+const RULERS = TRADITIONAL_RULERS.map((id) => planets.indexOf(id));
 const norm = (x) => ((x % 360) + 360) % 360;
 const esc = (x) => String(x ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
-function civil(jd) {
-	const d = new Date((Math.floor(jd + 0.5) - UNIX_DAY) * 864e5);
-	return { y: d.getUTCFullYear(), m: d.getUTCMonth(), d: d.getUTCDate() };
-}
-function dayNumber(y, m, d) {
-	const last = new Date(0);
-	last.setUTCFullYear(y, m + 1, 0);
-	const date = new Date(0);
-	date.setUTCFullYear(y, m, Math.min(d, last.getUTCDate())); // Feb 29 clamps to Feb 28
-	return date.getTime() / 864e5 + UNIX_DAY;
-}
-// Adding whole days keeps the birth time exact, so boundaries need no rounding.
-export function birthday(birth, age) {
-	const b = civil(birth);
-	return birth + (dayNumber(b.y + age, b.m, b.d) - dayNumber(b.y, b.m, b.d));
-}
-export function ageAt(birth, moment) {
-	const age = civil(moment).y - civil(birth).y;
-	return moment < birthday(birth, age) ? age - 1 : age;
-}
 const shell = (body, data = '') => `<section class="lord17"${data} aria-label="Annual profections">${body}</section>`;
 const empty = (text) => shell(`<h3 class="lord17-title">Time lords</h3><p class="lord17-note">${text}</p>`);
 
