@@ -162,7 +162,7 @@ export function controls13({ get, views, open, method, tools, recent, clock }) {
 	section(left, 'Explore');
 	const groups = [];
 	for (const [name, ids] of Object.entries({
-		'Chart views': [0, 1, 2, 3, 4, 9, 10, 14, 15, 19, 22],
+		'Chart views': [0, 1, 2, 3, 4, 9, 10, 14, 15, 19, 22, 65, 66],
 		'Life & time': [6, 11, 13, 16, 20, 23, 24, 25],
 		'Sky & planets': [5, 7, 8, 18, 21, 26, 27, 46, 57, 58, 59, 60],
 		'Local sky': [30, 31, 32, 33, 34, 35, 49, 50, 51, 52, 53, 54, 55, 56],

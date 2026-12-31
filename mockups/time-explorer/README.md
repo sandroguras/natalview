@@ -1,4 +1,4 @@
-# NatalView Time Explorer V41
+# NatalView Time Explorer V42
 
 Standalone English prototype. It is outside the SvelteKit application and its deployment routes. From the repository root with the locked npm dependencies installed, run
 
@@ -8,6 +8,12 @@ node --test mockups/time-explorer/*.test.mjs
 ```
 
 Open `.cache/Time-Explorer.html` locally. An optional first argument to the build script changes the output path. Edit `explorer.html` and the calculation modules here. The builder substitutes the marked comments with the modules, NatalView tokens, fonts, Three.js and the bundled Swiss Ephemeris engine and data. The generated file works offline.
+
+## V42 Chart patterns
+
+**Sign drum** puts the selected planet at the front of a twelve-sided zodiac. The position along its length separates planets for readability. Rotate by dragging or using the arrow keys. Select a planet on either diagram or from the menu to inspect it in both panes.
+
+**Harmonic bloom** multiplies each longitude by an order from 1 through 24 and wraps it at 360°. The score is the length of the mean of ten unit vectors, expressed as a percentage. Opposing directions cancel. **Strongest** selects the highest score at the current instant. CSV includes all 24 scores as fractions and each folded longitude. The score describes angular clustering and has no predictive interpretation.
 
 ## V41 Eclipse cycles
 

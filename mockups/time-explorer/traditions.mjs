@@ -202,6 +202,8 @@ export function supports16(p) {
 		!!p &&
 		(traditions16.includes(p.kind) ||
 			[
+				'Sign drum',
+				'Harmonic bloom',
 				'European square',
 				'Rising times',
 				'East horizon',
