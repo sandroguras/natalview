@@ -189,7 +189,9 @@ export function supports16(p) {
 	return (
 		!!p &&
 		(traditions16.includes(p.kind) ||
-			['Wheel', 'Positions', 'Connections', 'Matrix', 'Transits', '3D Chart', '90° Dial'].includes(p.kind))
+			['Stars', 'Wheel', 'Positions', 'Connections', 'Matrix', 'Transits', '3D Chart', '90° Dial'].includes(
+				p.kind
+			))
 	);
 }
 export const guide16 = [

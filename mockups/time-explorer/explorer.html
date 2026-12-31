@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" data-theme="dark">
 	<meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>
-		Time Explorer V22 · NatalView
+		Time Explorer V23 · NatalView
 	</title>
 	<style>
 		/*TOKENS*/
@@ -2013,6 +2013,49 @@
 			padding: 8px 13px;
 			scrollbar-width: thin;
 		}
+		.filters23 {
+			display:grid;
+			grid-template-columns:1fr 1fr;
+			gap:6px;
+		}
+		.filters23 input[type=search],.filters23 label {grid-column:1/-1}
+		.filters23 :is(select,input,label) {min-width:0;min-height:44px}
+		.filters23 input[type=checkbox] {min-height:auto}
+		.filters23 label {display:flex;align-items:center;gap:8px}
+		.chosen23:not([hidden]) {
+			display:grid;
+			grid-template-columns:1fr 44px;
+			gap:4px;
+			background:color-mix(in srgb,var(--metal) 9%,var(--panel));
+			border:1px solid var(--line);
+			border-radius:var(--control-radius);
+			padding:12px;
+		}
+		.chosen23 b {color:var(--metal)}
+		.chosen23 small {grid-column:1}
+		.chosen23 button {grid-column:2;grid-row:1/4;min-height:44px;align-self:center}
+		.summary23 {font:12px var(--mono);color:var(--metal);margin:8px 0}
+		.stars23 button {
+			display:grid;
+			grid-template-columns:26px minmax(0,1fr) minmax(0,1fr);
+			width:100%;
+			height:auto;
+			min-height:56px;
+			align-items:center;
+			text-align:left;
+			gap:3px;
+			padding:9px 6px;
+			background:transparent;
+			border:1px solid transparent;
+			border-bottom-color:var(--line);
+			overflow-wrap:anywhere;
+		}
+		.stars23 button:not([data-star23]) {display:block;text-align:center}
+		.stars23 span {grid-row:1/3;text-align:center;color:var(--dim)}
+		.stars23 .hit23 :is(span,small:last-child) {color:var(--metal)}
+		.stars23 strong {grid-column:3;grid-row:1;font-weight:500}
+		.stars23 small {font:11px var(--mono);color:var(--dim)}
+		.stars23 strong,.stars23 small:last-child {text-align:right}
 		.prefs22, .head22, .events22 button {
 			display:flex;
 			align-items:center;
@@ -3783,7 +3826,7 @@
 	<div id="quick10" hidden></div>
 	<main>
 		<div class="heading">
-			<h1>Time Explorer <small class="micro">V22</small></h1>
+			<h1>Time Explorer <small class="micro">V23</small></h1>
 			<div id="layouts">
 				<button id="browse9" aria-expanded="false">☰ Library</button><button id="charts10">Charts</button
 				><button id="export9">Export</button>
@@ -3794,7 +3837,7 @@
 					<option>Observatory</option>
 					<option>Research</option>
 					<option>Instruments</option>
-					<option>Cycles</option><option>Zodiac comparison</option><option>Jyotish</option><option>Horizon atlas</option><option>World sky</option><option>Timing</option><option>Birth time study</option><option>Derived charts</option><option>Almanac</option>
+					<option>Cycles</option><option>Zodiac comparison</option><option>Jyotish</option><option>Horizon atlas</option><option>World sky</option><option>Timing</option><option>Birth time study</option><option>Derived charts</option><option>Almanac</option><option>Fixed stars</option>
 					<option>Custom</option></select
 				><select id="count7" aria-label="Panel count" hidden>
 					<option value="2">2 panes</option>
@@ -4274,6 +4317,7 @@
 				zoom,
 				pane = false,
 				single9 = false,
+				marker23 = null,
 				report9 = null,
 				clean10 = false,
 				rings10 = null,glow15=1,size15=1,weight15=1
@@ -4895,6 +4939,9 @@
 					}
 				}
 			}
+			if (wheel && marker23) {
+				spots.unshift(mark23(marker23,{proj,line,label,dot,ink,gold,bg,W,H,radius:limit-0.025}));
+			}
 			return { spots, marks };
 		}
 
@@ -4926,7 +4973,7 @@
 					'orbital',
 					'compare10',
 					'years10',
-					'calendar22', 'utc22', 'linked21', 'strip18', 'trial17', 'minutes17', 'overlay16', 'points16', 'zodiac16', 'rings10', 'glow15', 'size15', 'weight15',
+					'star23', 'sort23', 'orb23', 'only23', 'calendar22', 'utc22', 'linked21', 'strip18', 'trial17', 'minutes17', 'overlay16', 'points16', 'zodiac16', 'rings10', 'glow15', 'size15', 'weight15',
 					'clean10',
 					'person',
 					'soloPlanet',
@@ -5032,7 +5079,7 @@
 				const natalClock =
 					p.derived21 ||
 					p.natalOnly ||
-					[9, 14, 36, 37, 39, 40, 41].includes(p.mode) ||
+					[9, 14, 36, 37, 39, 40, 41, 46].includes(p.mode) ||
 					(p.mode === 15 && (!p.tech || ['Natal', 'Transits'].includes(p.tech)));
 				moment = p.at = natalClock ? birth : (p.fixed ?? moment);
 				if (p.mode < 4) {
@@ -5201,6 +5248,20 @@
 			} else go(t);
 		}
 		function activate8(p, h) {
+			if (h.star23) {
+				const star = p.markerCache23?.star;
+				if (star) {
+					panel5('Fixed star', '<h3 id="name23"></h3><p id="detail23"></p><button id="clear23">Clear marker</button>');
+					$('name23').textContent = star.name + ' · ' + star.id;
+					$('detail23').textContent = degrees(star.lon % 30) + ' ' + zodiac(star.lon) +
+						' · Ecliptic latitude ' + star.lat.toFixed(2) + '° · Magnitude ' + star.mag;
+					$('clear23').onclick = () => {
+						$('lab').close();
+						selectStar23(p,null);
+					};
+				}
+				return true;
+			}
 			if (h.e?.jd) {
 				preview12(p, h);
 				return true;
@@ -6540,7 +6601,7 @@
 		function compatible10(mode, tech) {
 			if (methods21.includes(tech)) return [3, 9, 15].includes(mode);
 			if (tech === 'Natal') return true;
-			if (tech === 'Transits') return ![9, 14, 15, 36, 37, 39, 40, 41].includes(mode);
+			if (tech === 'Transits') return ![9, 14, 15, 36, 37, 39, 40, 41, 46].includes(mode);
 			if (mode === 4) return tech !== 'Composite';
 			if (mode === 6) return tech === 'Solar return';
 			return [3, 15, 19, 22].includes(mode);
@@ -6644,7 +6705,7 @@
 										? 0
 										: undefined));
 			if (i == null || i >= 10) return;
-			const v = [9, 14, 15, 36, 37, 39, 40, 41].includes(p.mode) && !p.report9 ? pointsNatal[i] : sky[i],
+			const v = [9, 14, 15, 36, 37, 39, 40, 41, 46].includes(p.mode) && !p.report9 ? pointsNatal[i] : sky[i],
 				k = houses && houseAt(v.lon);
 			const expression = [
 				'taking the initiative',
@@ -6671,7 +6732,7 @@
 					(k ? ' with ' + topics9[k - 1] : ' with that theme') +
 					'.'
 			);
-			const natalOnly = p.natalOnly || [9, 14, 15, 36, 37, 39, 40, 41].includes(p.mode);
+			const natalOnly = p.natalOnly || [9, 14, 15, 36, 37, 39, 40, 41, 46].includes(p.mode);
 			if (!p.report9) {
 				const close = extendedPairs(natalOnly).find((e) => e.planet === i || (natalOnly && e.target === i));
 				if (close) {
@@ -6923,7 +6984,7 @@
 			p.method.title = 'Chart type · unavailable techniques require another view such as Wheel';
 
 			p.method.value = p.derived21 ? p.tech :
-				p.natalOnly || [9, 14, 36, 37, 39, 40, 41].includes(p.mode) || (p.mode === 15 && !p.report9)
+				p.natalOnly || [9, 14, 36, 37, 39, 40, 41, 46].includes(p.mode) || (p.mode === 15 && !p.report9)
 					? 'Natal'
 					: p.tech || 'Transits';
 			p.config.textContent = p.fixed != null && !p.natalOnly ? '◷' : '⚙';
@@ -7066,7 +7127,7 @@
 			const caption = p.caption.textContent.includes(stamp(p.at))
     ? p.caption.textContent
     : stamp(p.at) + ' · ' + p.caption.textContent;
-			const cells = p.cv.hidden
+			const cells = p.mode === 46 ? (p.rows23 ?? []) : p.cv.hidden
 				? rows18(p.data)
 				: planetRows18(p.sky10, p.cusps10, names, fullSigns, p.derived21 || ['Composite', 'Solar arc'].includes(p.method.value));
 			return {
@@ -7146,7 +7207,7 @@
 			}
 			function download(url, ext) {
 				const a = document.createElement('a');
-				a.download = 'NatalView-V22.' + ext;
+				a.download = 'NatalView-V23.' + ext;
 				a.href = url;
 				a.click();
 			}
@@ -7452,7 +7513,7 @@
 			target.replaceChildren();
 			if (p.mode >= 30) {
 				tag(p.kind);
-				para(p.mode === 45 ? 'Dates follow the selected civil time zone and browser calendar conventions. Days start at midnight. Choose a day for local noon or a lunar phase for its calculated instant.' : p.mode >= 42 ? guides17[p.mode - 42] : guide16[p.mode - 30]);
+				para(p.mode === 46 ? 'Search names, aliases or designations. Each gap is the shortest difference in ecliptic longitude from a natal planet or angle. A longitude conjunction can be far apart in the sky. Select a star to mark matching wheels.' : p.mode === 45 ? 'Dates follow the selected civil time zone and browser calendar conventions. Days start at midnight. Choose a day for local noon or a lunar phase for its calculated instant.' : p.mode >= 42 ? guides17[p.mode - 42] : guide16[p.mode - 30]);
 				para(p.caption.textContent);
 				for (const item of p.list || [])
 					on(item.text, () => {
@@ -7787,7 +7848,7 @@
 						if (!activate8(p, { i })) select7(i);
 					});
 			} else {
-				const natalView = p.natalOnly || [9, 14, 36, 37, 39, 40, 41].includes(p.mode);
+				const natalView = p.natalOnly || [9, 14, 36, 37, 39, 40, 41, 46].includes(p.mode);
 				const i = natalView && pinned ? target8(pinned) : (pinned?.planet ?? (focusPoint >= 0 ? focusPoint : selected));
 				const pairs = rank12(extendedPairs(natalView), orbs).filter(
 					(e) => i < 0 || e.planet === i || (natalView && e.target === i)
@@ -7974,6 +8035,7 @@
 		];
 		const layouts7 = {
 			Timing: ['Wheel', 'Time lords', 'Directions'],
+			'Fixed stars': ['Wheel', 'Stars'],
 			Almanac: ['Calendars', 'Wheel', 'Moon'],
 			'Derived charts': ['Wheel', 'Connections', 'Positions'],
 			'Birth time study': ['Wheel', 'Wheel', 'Rectification'],
@@ -8008,7 +8070,8 @@
 			...skyViews16,
 			...traditions16,
 			...timing17,
-			'Calendars'
+			'Calendars',
+			'Stars'
 		];
 		let saved7 = {},
 			cardPrefs = {},
@@ -8308,6 +8371,10 @@
 					if (!kinds && name === 'Zodiac comparison') {
 						p.zodiac16 = i % 2 ? 'Lahiri' : 'Tropical';
 						p.natalOnly = true;
+					}
+					if (!kinds && name === 'Fixed stars') {
+						p.natalOnly = true;
+						p.star23 = 'alCMa';
 					}
 					if (!kinds && name === 'Derived charts') {
 						p.tech = 'Draconic';
@@ -8718,6 +8785,7 @@
 					H,
 					c: ctx,
 					pane: true,
+					marker23: mode === 3 && p.star23 ? markerFor23(p) : null,
 					single9: p.natalOnly || p.report9?.paired === false
 				});
 				p.hits = result.spots.concat(result.marks);
@@ -9113,6 +9181,47 @@
 			return { calendars22, dates22, month22 };
 		})();
 		/*almanac22.mjs*/
+		const { catalog23, rank23 } = (() => {
+			/*stars23.mjs*/
+			return { catalog23, rank23 };
+		})();
+		/*starPanel23.mjs*/
+		let fixedCatalog23;
+		function stars23() {
+			return fixedCatalog23 ??= catalog23(sw.SweModule.FS.readFile('/sweph/sefstars.txt', {encoding:'utf8'}));
+		}
+		function markerFor23(p) {
+			const key = [birth,frame16,p.star23].join('/');
+			if (p.markerCache23?.key !== key) {
+				const entry = stars23().find(s=>s.id===p.star23);
+				p.markerCache23 = {key,star:entry && locate23(sw,entry,birth,2|flags16())};
+			}
+			return p.markerCache23.star;
+		}
+		function selectStar23(p,row) {
+			remember8();
+			for (const q of panes) {
+				if (![3,46].includes(q.mode) || (q.person||0)!==(p.person||0)) continue;
+				q.star23 = row?.id;
+				if (q!==p && q.mode===46) q.key='';
+			}
+			render();
+		}
+		function fixedStars23(p) {
+			const key = ['stars',birth,frame16,houses?.ascmc[0],houses?.ascmc[1]].join('/');
+			if (key!==p.key) {
+				const stars = stars23().map(star=>locate23(sw,star,birth,2|flags16())).filter(Boolean);
+				const points = houses ? [...natal,houses.ascmc[0],houses.ascmc[1]] : natal;
+				starPanel23(p,{
+					stars,points,names:[...names,'Ascendant','Midheaven'],rank:rank23,
+					format:lon=>degrees(lon%30)+' '+zodiac(lon),
+					choose:row=>selectStar23(p,row)
+				});
+				p.key = key;
+			}
+			const current = p.star23 && markerFor23(p);
+			p.caption.textContent = current ? current.name + ' · Latitude ' + current.lat.toFixed(2) + '° · ' + frame16 : 'Natal longitude contacts · '+frame16;
+		}
 		function calendarPane22(p) {
 			const zone = p.utc22 ? 'UTC' : chartData.zone || 'UTC';
 			const ms = +date(moment);
@@ -9151,6 +9260,7 @@
 			p.key = key;
 		}
 		function dataPane7(p, sky, colors) {
+			if (p.mode === 46) return fixedStars23(p);
 			if (p.mode === 45) return calendarPane22(p);
 			const { data, mode } = p;
 			const linked17 = mode === 44 && panes.some((q) => trialMatch17(p, q));
