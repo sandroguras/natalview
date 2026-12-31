@@ -286,6 +286,19 @@ const ja: Messages = {
 		orb: (orb: string) => `オーブ ${orb}`,
 		house: (n: number) => `第${n}ハウス`
 	},
+	firdaria: {
+		title: 'フィルダリア',
+		day: '昼生まれ',
+		night: '夜生まれ',
+		order: '夜生まれの順序',
+		early: '火星の後にノード',
+		late: '水星の後にノード',
+		major: '主要期間',
+		minor: '副期間',
+		method: '周期は75年ごとに繰り返されます。各惑星の期間は7等分されます。月のノードには副期間がありません。',
+		north: 'ノースノード',
+		south: 'サウスノード'
+	},
 	profections: {
 		title: '年プロフェクション',
 		age: '年齢',

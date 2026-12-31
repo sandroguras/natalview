@@ -299,6 +299,19 @@ const en = {
 		orb: (orb: string) => `orb ${orb}`,
 		house: (n: number) => `house ${n}`
 	},
+	firdaria: {
+		title: 'Firdaria periods',
+		day: 'Day birth',
+		night: 'Night birth',
+		order: 'Night order',
+		early: 'Nodes after Mars',
+		late: 'Nodes after Mercury',
+		major: 'Major period',
+		minor: 'Subperiod',
+		method: 'The cycle repeats every 75 years. Each planetary period has seven equal parts. The lunar nodes have no subperiods.',
+		north: 'North Node',
+		south: 'South Node'
+	},
 	profections: {
 		title: 'Annual profections',
 		age: 'Age',

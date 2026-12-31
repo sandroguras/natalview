@@ -336,6 +336,19 @@ const pl: Messages = {
 		orb: (orb: string) => `orb ${orb}`,
 		house: (n: number) => `dom ${n}`
 	},
+	firdaria: {
+		title: 'Firdaria',
+		day: 'Urodzenie dzienne',
+		night: 'Urodzenie nocne',
+		order: 'Kolejność nocna',
+		early: 'Węzły po Marsie',
+		late: 'Węzły po Merkurym',
+		major: 'Okres główny',
+		minor: 'Podokres',
+		method: 'Cykl powtarza się co 75 lat. Każdy okres planetarny ma siedem równych części. Węzły księżycowe nie mają podokresów.',
+		north: 'Węzeł Północny',
+		south: 'Węzeł Południowy'
+	},
 	profections: {
 		title: 'Profekcje roczne',
 		age: 'Wiek',

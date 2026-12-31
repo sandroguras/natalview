@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Firdaria from './Firdaria.svelte';
 	import { BODY_GLYPHS, SIGN_GLYPHS } from '$lib/astro/glyphs';
 	import { useSky } from '$lib/transits/context';
 	import { cursorAt, fromMinute, monthStart, toMinute } from '$lib/astro/profectionCursor';
@@ -93,7 +94,10 @@
 
 <details class="profections" ontoggle={() => (clock = now())}>
 	<summary>
-		<span>{copy.title}</span>
+		<span>
+			<span>{copy.title}</span>{#if rising !== null}
+				· {m.firdaria.title}{/if}
+		</span>
 		{#if year && moment >= birth}
 			<span class="summary-value">{copy.age} {age} · {m.signs[year.sign]} · {m.bodies[year.ruler]}</span>
 		{/if}
@@ -198,6 +202,7 @@
 			{copy.method}{#if leap}
 				{copy.leap}{/if}
 		</p>
+		<Firdaria {chart} moment={cursor.jd} choose={(jd) => (selected = jd)} />
 	{/if}
 </details>
 

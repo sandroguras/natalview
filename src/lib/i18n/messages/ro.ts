@@ -327,6 +327,19 @@ const ro: Messages = {
 		orb: (orb: string) => `orb ${orb}`,
 		house: (n: number) => `casa ${n}`
 	},
+	firdaria: {
+		title: 'Firdaria',
+		day: 'Naștere diurnă',
+		night: 'Naștere nocturnă',
+		order: 'Ordine nocturnă',
+		early: 'Nodurile după Marte',
+		late: 'Nodurile după Mercur',
+		major: 'Perioadă majoră',
+		minor: 'Subperioadă',
+		method: 'Ciclul se repetă la fiecare 75 de ani. Fiecare perioadă planetară are șapte părți egale. Nodurile lunare nu au subperioade.',
+		north: 'Nodul Nord',
+		south: 'Nodul Sud'
+	},
 	profections: {
 		title: 'Profecții anuale',
 		age: 'Vârstă',

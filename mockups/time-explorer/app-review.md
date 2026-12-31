@@ -56,3 +56,11 @@ The homepage listing describes SkyStudio as a browser instrument. No result conf
 | P3 | Map hard-codes radii at `:1182`, `:1306`, `:1325`, `:1375`, `:1497` | Map each to a shared radius token |
 
 **Next step** Build Firdaria as a sibling of Profections, sharing one cursor and slider. That also resolves the first design fix.
+
+## V90 local implementation
+
+Claude wrote the Firdaria engine, tests, Svelte panel and translations. Codex connected the app’s UTC cursor, the transit date and the profection selectors. Open the annual profections panel below a single chart with a known birth time. Choose a major period or subperiod to pin its first selectable minute. The Firdaria slider moves by day inside a cycle. The UTC field supports minute precision through age 200. The node order is session-only and defaults to nodes after Mercury for night births.
+
+The [Morphemeris sequence table](https://docs.morphemeris.com/docs/reference/firdaria) gives the order and duration of the rulers. The [nocturnal variants](https://en.wikipedia.org/wiki/Firdaria) diverge at age 39. The app uses UTC birthdays for year boundaries, matching the local prototype. Equal subperiods divide the actual elapsed days in each major period. Other year conventions can shift the dates.
+
+For a synthetic night chart at midnight UTC on 29 February 2000 in London, check the minute before 28 February 2039 and the first minute of that day. Both orders leave Mars. The early order enters the North Node while the late order enters the Sun. On 28 February 2070 the late order enters the North Node. Node periods have no minor ruler. For a noon birth on the same date check the change from Sun to Venus at noon UTC on 28 February 2010.

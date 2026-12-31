@@ -314,6 +314,19 @@ const it: Messages = {
 		orb: (orb: string) => `orbe ${orb}`,
 		house: (n: number) => `casa ${n}`
 	},
+	firdaria: {
+		title: 'Firdaria',
+		day: 'Nascita diurna',
+		night: 'Nascita notturna',
+		order: 'Ordine notturno',
+		early: 'Nodi dopo Marte',
+		late: 'Nodi dopo Mercurio',
+		major: 'Periodo maggiore',
+		minor: 'Sottoperiodo',
+		method: 'Il ciclo si ripete ogni 75 anni. Ogni periodo planetario è diviso in sette parti uguali. I nodi lunari non hanno sottoperiodi.',
+		north: 'Nodo Nord',
+		south: 'Nodo Sud'
+	},
 	profections: {
 		title: 'Profezioni annuali',
 		age: 'Età',

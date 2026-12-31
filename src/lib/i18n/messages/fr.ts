@@ -338,6 +338,19 @@ const fr: Messages = {
 		orb: (orb: string) => `orbe ${orb}`,
 		house: (n: number) => `maison ${n}`
 	},
+	firdaria: {
+		title: 'Firdaria',
+		day: 'Naissance diurne',
+		night: 'Naissance nocturne',
+		order: 'Ordre nocturne',
+		early: 'Nœuds après Mars',
+		late: 'Nœuds après Mercure',
+		major: 'Période majeure',
+		minor: 'Sous-période',
+		method: 'Le cycle se répète tous les 75 ans. Chaque période planétaire comporte sept parties égales. Les nœuds lunaires n’ont pas de sous-périodes.',
+		north: 'Nœud Nord',
+		south: 'Nœud Sud'
+	},
 	profections: {
 		title: 'Profections annuelles',
 		age: 'Âge',

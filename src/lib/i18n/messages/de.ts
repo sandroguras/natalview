@@ -333,6 +333,19 @@ const de: Messages = {
 		orb: (orb: string) => `Orbis ${orb}`,
 		house: (n: number) => `Haus ${n}`
 	},
+	firdaria: {
+		title: 'Firdaria',
+		day: 'Taggeburt',
+		night: 'Nachtgeburt',
+		order: 'Nachtreihenfolge',
+		early: 'Mondknoten nach Mars',
+		late: 'Mondknoten nach Merkur',
+		major: 'Hauptperiode',
+		minor: 'Unterperiode',
+		method: 'Der Zyklus wiederholt sich alle 75 Jahre. Jede Planetenperiode hat sieben gleiche Teile. Die Mondknoten haben keine Unterperioden.',
+		north: 'Nördlicher Mondknoten',
+		south: 'Südlicher Mondknoten'
+	},
 	profections: {
 		title: 'Jahresprofektionen',
 		age: 'Alter',

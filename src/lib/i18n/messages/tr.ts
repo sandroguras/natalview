@@ -299,6 +299,19 @@ const tr: Messages = {
 		orb: (orb: string) => `orb ${orb}`,
 		house: (n: number) => `${n}. ev`
 	},
+	firdaria: {
+		title: 'Firdaria',
+		day: 'Gündüz doğumu',
+		night: 'Gece doğumu',
+		order: 'Gece sıralaması',
+		early: 'Düğümler Mars’tan sonra',
+		late: 'Düğümler Merkür’den sonra',
+		major: 'Ana dönem',
+		minor: 'Alt dönem',
+		method: 'Döngü her 75 yılda bir tekrarlanır. Her gezegen dönemi yedi eşit bölümden oluşur. Ay düğümlerinin alt dönemleri yoktur.',
+		north: 'Kuzey Düğümü',
+		south: 'Güney Düğümü'
+	},
 	profections: {
 		title: 'Yıllık profeksiyonlar',
 		age: 'Yaş',

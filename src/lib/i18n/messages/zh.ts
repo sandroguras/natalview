@@ -280,6 +280,19 @@ const zh: Messages = {
 		orb: (orb: string) => `容许度 ${orb}`,
 		house: (n: number) => `第${n}宫`
 	},
+	firdaria: {
+		title: '法达星限',
+		day: '日间出生',
+		night: '夜间出生',
+		order: '夜间顺序',
+		early: '交点位于火星之后',
+		late: '交点位于水星之后',
+		major: '主限',
+		minor: '子限',
+		method: '周期每75年重复一次。每个行星主限分为七个等份。月交点没有子限。',
+		north: '北交点',
+		south: '南交点'
+	},
 	profections: {
 		title: '年小限',
 		age: '年龄',
