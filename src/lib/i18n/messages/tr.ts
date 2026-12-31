@@ -342,6 +342,21 @@ const tr: Messages = {
 		natal: 'Doğum haritası',
 		returned: 'Dönüş haritası'
 	},
+	releasing: {
+		earlier: 'Önceki dönem',
+		later: 'Sonraki dönem',
+		title: 'Zodyakal salıverme',
+		spirit: 'Ruh Noktası',
+		fortune: 'Talih Noktası',
+		level: 'Seviye',
+		bond: 'Bağın çözülmesi',
+		year: 'Yıl uzunluğu',
+		days: 'gün',
+		method: 'Her satır, üstünde seçilen dönemi böler. İlk dakikasına gitmek için bir burç seçin.',
+		chart: 'Seçilen andaki gökyüzü',
+		outside: 'Seçilen an efemeris aralığının dışında.',
+		unknown: 'Zamanlama dönemlerini ve seçilen andaki gökyüzünü görmek için doğum saatini girin.'
+	},
 	firdaria: {
 		title: 'Firdaria',
 		day: 'Gündüz doğumu',

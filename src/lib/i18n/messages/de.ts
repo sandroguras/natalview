@@ -374,6 +374,21 @@ const de: Messages = {
 		natal: 'Geburtshoroskop',
 		returned: 'Rückkehrhoroskop'
 	},
+	releasing: {
+		earlier: 'Vorherige Periode',
+		later: 'Nächste Periode',
+		title: 'Zodiacal Releasing',
+		spirit: 'Los des Geistes',
+		fortune: 'Los des Glücks',
+		level: 'Ebene',
+		bond: 'Lösung des Bandes',
+		year: 'Jahreslänge',
+		days: 'Tage',
+		method: 'Jede Zeile unterteilt den darüber ausgewählten Zeitraum. Wähle ein Zeichen, um zu seiner ersten Minute zu springen.',
+		chart: 'Himmel zum gewählten Zeitpunkt',
+		outside: 'Der gewählte Zeitpunkt liegt außerhalb des Ephemeridenbereichs.',
+		unknown: 'Gib eine Geburtszeit ein, um die Zeitperioden und den Himmel zu einem gewählten Zeitpunkt zu sehen.'
+	},
 	firdaria: {
 		title: 'Firdaria',
 		day: 'Taggeburt',

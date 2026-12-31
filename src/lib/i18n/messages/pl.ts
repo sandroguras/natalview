@@ -377,6 +377,21 @@ const pl: Messages = {
 		natal: 'Horoskop urodzeniowy',
 		returned: 'Horoskop powrotu'
 	},
+	releasing: {
+		earlier: 'Poprzedni okres',
+		later: 'Następny okres',
+		title: 'Uwalnianie zodiakalne',
+		spirit: 'Los Ducha',
+		fortune: 'Los Fortuny',
+		level: 'Poziom',
+		bond: 'Rozwiązanie więzi',
+		year: 'Długość roku',
+		days: 'dni',
+		method: 'Każdy wiersz dzieli okres wybrany powyżej. Wybierz znak, aby przejść do jego pierwszej minuty.',
+		chart: 'Niebo w wybranym czasie',
+		outside: 'Wybrany czas wykracza poza zakres efemeryd.',
+		unknown: 'Podaj godzinę urodzenia, aby zobaczyć okresy i niebo w wybranym czasie.'
+	},
 	firdaria: {
 		title: 'Firdaria',
 		day: 'Urodzenie dzienne',

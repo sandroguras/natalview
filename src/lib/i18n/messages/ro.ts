@@ -371,6 +371,21 @@ const ro: Messages = {
 		natal: 'Harta natală',
 		returned: 'Harta revenirii'
 	},
+	releasing: {
+		earlier: 'Perioada anterioară',
+		later: 'Perioada următoare',
+		title: 'Eliberare zodiacală',
+		spirit: 'Lotul Spiritului',
+		fortune: 'Lotul Fortunei',
+		level: 'Nivel',
+		bond: 'Desfacerea legăturii',
+		year: 'Durata anului',
+		days: 'zile',
+		method: 'Fiecare rând împarte perioada selectată de deasupra. Alege un semn pentru a trece la primul său minut.',
+		chart: 'Cerul la momentul selectat',
+		outside: 'Momentul selectat este în afara intervalului efemeridelor.',
+		unknown: 'Introdu ora nașterii pentru a vedea perioadele și cerul la un moment selectat.'
+	},
 	firdaria: {
 		title: 'Firdaria',
 		day: 'Naștere diurnă',

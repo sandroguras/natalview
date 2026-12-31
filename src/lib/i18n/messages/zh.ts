@@ -318,6 +318,21 @@ const zh: Messages = {
 		natal: '本命盘',
 		returned: '回归盘'
 	},
+	releasing: {
+		earlier: '上一时段',
+		later: '下一时段',
+		title: '黄道释放法',
+		spirit: '精神点',
+		fortune: '福点',
+		level: '层级',
+		bond: '纽带松解',
+		year: '年长度',
+		days: '天',
+		method: '每一行划分其上方所选的时期。选择一个星座即可跳转到该时期的第一分钟。',
+		chart: '所选时刻的天象',
+		outside: '所选时刻超出星历表范围。',
+		unknown: '请输入出生时间，以查看时期划分和所选时刻的天象。'
+	},
 	firdaria: {
 		title: '法达星限',
 		day: '日间出生',

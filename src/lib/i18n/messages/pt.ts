@@ -357,6 +357,21 @@ const pt: Messages = {
 		natal: 'Mapa natal',
 		returned: 'Mapa de retorno'
 	},
+	releasing: {
+		earlier: 'Período anterior',
+		later: 'Próximo período',
+		title: 'Liberação zodiacal',
+		spirit: 'Lote do Espírito',
+		fortune: 'Lote da Fortuna',
+		level: 'Nível',
+		bond: 'Liberação do vínculo',
+		year: 'Duração do ano',
+		days: 'dias',
+		method: 'Cada linha divide o período selecionado acima dela. Escolha um signo para ir ao seu primeiro minuto.',
+		chart: 'Céu no momento selecionado',
+		outside: 'O momento selecionado está fora do intervalo das efemérides.',
+		unknown: 'Informe a hora de nascimento para ver os períodos e o céu em um momento selecionado.'
+	},
 	firdaria: {
 		title: 'Firdaria',
 		day: 'Nascimento diurno',

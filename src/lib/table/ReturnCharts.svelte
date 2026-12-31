@@ -9,8 +9,9 @@
 		natal: Chart;
 		returned: Chart;
 		body: BodyId;
+		returnedLabel?: string;
 	}
-	let { natal, returned, body: focusBody }: Props = $props();
+	let { natal, returned, body: focusBody, returnedLabel }: Props = $props();
 
 	/** The square viewBox: the 1000-unit wheel of polar(), with room around it for the names of the angles. */
 	const VIEW = { min: -60, size: 1120 };
@@ -33,6 +34,7 @@
 
 	const id = $props.id();
 	const m = $derived(i18n.m);
+	const comparisonLabel = $derived(returnedLabel ?? m.returns.returned);
 	const f = (n: number) => n.toFixed(1);
 	const isAngle = (p: Point) => p.id === 'asc' || p.id === 'mc';
 
@@ -219,7 +221,7 @@
 {/snippet}
 
 <div class="returns">
-	<div class="bodies" role="group" aria-label="{m.returns.natal} · {m.returns.returned}">
+	<div class="bodies" role="group" aria-label="{m.returns.natal} · {comparisonLabel}">
 		{#each ids as body (body)}
 			{@const glyph = BODY_GLYPHS[body]}
 			<button
@@ -238,13 +240,13 @@
 		<div class="name">{m.bodies[selected]}</div>
 		<div class="columns">
 			{@render readout(m.returns.natal, natal.points)}
-			{@render readout(m.returns.returned, returned.points)}
+			{@render readout(comparisonLabel, returned.points)}
 		</div>
 	</div>
 
 	<div class="columns wheels">
 		{@render wheelFigure('natal', m.returns.natal, natalWheel)}
-		{@render wheelFigure('returned', m.returns.returned, returnedWheel)}
+		{@render wheelFigure('returned', comparisonLabel, returnedWheel)}
 	</div>
 </div>
 

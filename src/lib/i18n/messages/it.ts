@@ -357,6 +357,21 @@ const it: Messages = {
 		natal: 'Tema natale',
 		returned: 'Carta del ritorno'
 	},
+	releasing: {
+		earlier: 'Periodo precedente',
+		later: 'Periodo successivo',
+		title: 'Rilascio zodiacale',
+		spirit: 'Lotto dello Spirito',
+		fortune: 'Lotto della Fortuna',
+		level: 'Livello',
+		bond: 'Scioglimento del vincolo',
+		year: 'Durata dell’anno',
+		days: 'giorni',
+		method: 'Ogni riga divide il periodo selezionato in quella superiore. Scegli un segno per passare al suo primo minuto.',
+		chart: 'Cielo al momento selezionato',
+		outside: 'Il momento selezionato è fuori dall’intervallo delle effemeridi.',
+		unknown: 'Inserisci un’ora di nascita per vedere i periodi e il cielo in un momento selezionato.'
+	},
 	firdaria: {
 		title: 'Firdaria',
 		day: 'Nascita diurna',

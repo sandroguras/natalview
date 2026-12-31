@@ -120,3 +120,11 @@ All three must run locally and support 13 locales, keyboard use, both themes and
 - Patterns, Profections and Returns use a text `⌄` beside SVG timeline chevrons.
 
 Start with the shared clock so progressions and search can reuse it.
+
+## V94 local Chrome comparison
+
+The SvelteKit timing panel now links annual and monthly profections, Firdaria, four levels of zodiacal releasing and a pair of natal and selected-time wheels at the birthplace. Select Spirit or Fortune, switch between 360 and 365.25 days, and use arrow keys then Enter to pin a period. The timing panel shares one UTC minute. Returns and the main transit bar still have separate clocks.
+
+Synthetic tests cover the Capricorn subdivisions and Virgo to Pisces jump in [two published examples](https://www.astro.com/astrology/tma_article190314_e.htm). Chrome checks covered 13 languages plus unknown time, both themes, desktop and 320px. The two live tabs used different examples. This was a layout and controls comparison, with no numerical parity claim.
+
+SkyStudio keeps a vertical cursor across its timing rows, two other visualizations, tool rails and AC/MC tracks visible at once. The app stacks sections vertically and each releasing row expands its own parent period. Keep that drill-down for phones. Prioritize a synchronized desktop overview with a persistent time control, then linked progression and solar arc comparisons and condition search. Preserve the navy and gold palette. Use one chevron style and keep focus on the boundary controls.

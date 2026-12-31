@@ -337,6 +337,21 @@ const en = {
 		natal: 'Birth chart',
 		returned: 'Return chart'
 	},
+	releasing: {
+		earlier: 'Previous period',
+		later: 'Next period',
+		title: 'Zodiacal releasing',
+		spirit: 'Lot of Spirit',
+		fortune: 'Lot of Fortune',
+		level: 'Level',
+		bond: 'Loosing of the bond',
+		year: 'Year length',
+		days: 'days',
+		method: 'Each row divides the selected period above it. Choose a sign to move to its first minute.',
+		chart: 'Sky at the selected time',
+		outside: 'The selected time is outside the ephemeris range.',
+		unknown: 'Enter a birth time to see timing periods and the sky at a selected time.'
+	},
 	firdaria: {
 		title: 'Firdaria periods',
 		day: 'Day birth',

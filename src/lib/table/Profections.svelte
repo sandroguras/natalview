@@ -1,5 +1,7 @@
 <script lang="ts">
 	import Firdaria from './Firdaria.svelte';
+	import Releasing from './Releasing.svelte';
+	import TimingSky from './TimingSky.svelte';
 	import { BODY_GLYPHS, SIGN_GLYPHS } from '$lib/astro/glyphs';
 	import { useSky } from '$lib/transits/context';
 	import TimelineChevron from '$lib/transits/TimelineChevron.svelte';
@@ -10,6 +12,9 @@
 	import { i18n } from '$lib/i18n/locale.svelte';
 	import { LOCALE_INFO } from '$lib/i18n/locales';
 
+	/** One minute, in days. */
+	const MINUTE = 1 / 1440;
+
 	let { chart }: { chart: Chart } = $props();
 	const m = $derived(i18n.m);
 	const copy = $derived(m.profections);
@@ -19,7 +24,11 @@
 	);
 	const now = () => Date.now() / 86400000 + 2440587.5;
 	const instant = (jd: number) => new Date(Math.round((jd - 2440587.5) * 86400000));
+	/** The whole UTC minute a moment falls in. The small allowance absorbs Julian day rounding, as in monthStart. */
+	const minuteOf = (jd: number) => 2440587.5 + Math.floor((jd - 2440587.5) * 1440 + 0.0001) / 1440;
+	const minutesBetween = (from: number, to: number) => Math.round((to - from) * 1440);
 	const leap = $derived(instant(birth).getUTCMonth() === 1 && instant(birth).getUTCDate() === 29);
+	let open = $state(false);
 	let clock = $state(now());
 	const getSky = useSky();
 	const sky = $derived(getSky());
@@ -27,22 +36,34 @@
 	const skyAvailable = $derived(!!sky?.on && sky.jd >= birth && sky.jd < birthday(birth, MAX_PROFECTION_AGE + 1));
 	const following = $derived(selected === null && skyAvailable);
 	const moment = $derived(typeof selected === 'number' ? selected : following && sky ? sky.jd : clock);
-	const cursor = $derived(cursorAt(birth, moment));
+	/** The first and last whole minutes the cursor can hold. A birth time can carry seconds (local mean time). */
+	const first = $derived(monthStart(birth));
+	const last = $derived(minuteOf(birthday(birth, MAX_PROFECTION_AGE + 1) - MINUTE));
+	/** The one selected UTC minute. The field, slider, profections, Firdaria, releasing and sky wheel all use it. */
+	const minute = $derived(Math.min(last, Math.max(first, minuteOf(moment))));
+	const cursor = $derived(cursorAt(birth, minute));
 	const age = $derived(cursor.age);
 	const year = $derived(profectionYear(birth, rising, age));
-	const first = $derived(toMinute(birth));
-	const last = $derived(toMinute(birthday(birth, MAX_PROFECTION_AGE + 1) - 1 / 1440));
-	const elapsed = $derived(year ? Math.max(0, Math.floor((cursor.jd - year.start) * 1440 + 0.000001)) : 0);
-	const value = $derived(toMinute(year ? year.start + elapsed / 1440 : birth));
+	const yearFirst = $derived(year ? monthStart(year.start) : first);
+	const yearLast = $derived(year ? Math.min(last, monthStart(year.end) - MINUTE) : last);
+	const elapsed = $derived(minutesBetween(yearFirst, minute));
+	const value = $derived(toMinute(minute));
+	// Follows the clock from one UTC minute to the next, until a moment is pinned.
 	$effect(() => {
 		if (typeof selected === 'number' || rising === null) return;
+		let timer: number | undefined;
+		const arm = () => {
+			window.clearTimeout(timer);
+			timer = window.setTimeout(refresh, 60_000 - (Date.now() % 60_000) + 20);
+		};
 		const refresh = () => {
 			clock = now();
+			arm();
 		};
-		const timer = window.setInterval(refresh, 60_000);
+		arm();
 		document.addEventListener('visibilitychange', refresh);
 		return () => {
-			window.clearInterval(timer);
+			window.clearTimeout(timer);
 			document.removeEventListener('visibilitychange', refresh);
 		};
 	});
@@ -61,9 +82,15 @@
 		})
 	);
 
+	/** Pins the first whole minute at or after a moment, so a period's start lands inside that period. */
+	function pin(jd: number) {
+		selected = monthStart(jd);
+	}
+
 	function choose(n: number | null) {
 		clock = now();
-		selected = n === null ? (sky?.on ? 'today' : null) : birthday(birth, n);
+		if (n === null) selected = sky?.on ? 'today' : null;
+		else pin(birthday(birth, n));
 	}
 
 	function enter(field: HTMLInputElement) {
@@ -73,7 +100,7 @@
 			field.value = value;
 			return;
 		}
-		selected = jd;
+		pin(jd);
 	}
 </script>
 
@@ -94,11 +121,18 @@
 	</div>
 {/snippet}
 
-<details class="profections" ontoggle={() => (clock = now())}>
+<details
+	class="profections"
+	ontoggle={(e) => {
+		open = e.currentTarget.open;
+		clock = now();
+	}}
+>
 	<summary>
 		<span>
-			<span>{copy.title}</span>{#if rising !== null}
-				· {m.firdaria.title}{/if}
+			<span>{copy.title}</span>
+			{#if rising !== null}
+				· {m.firdaria.title} · {m.releasing.title}{/if}
 		</span>
 		{#if year && moment >= birth}
 			<span class="summary-value">{copy.age} {age} · {m.signs[year.sign]} · {m.bodies[year.ruler]}</span>
@@ -106,7 +140,7 @@
 		<span class="chevron" aria-hidden="true">⌄</span>
 	</summary>
 	{#if !year || !month}
-		<p>{copy.unknown}</p>
+		<p>{m.releasing.unknown}</p>
 	{:else if clock < birth && moment < birth}
 		<p>{copy.before}</p>
 	{:else}
@@ -129,8 +163,8 @@
 				{m.form.date} · {m.form.time} (UTC)
 				<input
 					type="datetime-local"
-					min={first}
-					max={last}
+					min={toMinute(first)}
+					max={toMinute(last)}
 					{value}
 					onchange={(e) => {
 						if (e.currentTarget.validity.valid && e.currentTarget.value) enter(e.currentTarget);
@@ -154,14 +188,15 @@
 				</div>
 				<TimelineRange
 					min={0}
-					max={(year.end - year.start) * 1440 - 1}
+					max={minutesBetween(yearFirst, yearLast)}
 					value={elapsed}
 					label={copy.months}
-					valueText={format.format(instant(year.start + elapsed / 1440)) + ' UTC · ' + m.signs[month.sign]}
-					oninput={(minutes) => (selected = year.start + minutes / 1440)}
+					valueText={format.format(instant(minute)) + ' UTC · ' + m.signs[month.sign]}
+					oninput={(minutes) => pin(yearFirst + minutes / 1440)}
 				/>
 			</div>
 		</div>
+		<TimingSky {chart} moment={minute} active={open} />
 		<div class="columns">
 			<section>
 				<h3>{copy.cycle}</h3>
@@ -188,7 +223,7 @@
 							type="button"
 							aria-pressed={month === segment}
 							aria-label={copy.months + ' ' + (i + 1) + ' · ' + m.signs[segment.sign]}
-							onclick={() => (selected = monthStart(segment.start))}
+							onclick={() => pin(segment.start)}
 						>
 							<span class="sym" aria-hidden="true">{SIGN_GLYPHS[segment.sign]}</span>{i + 1}
 						</button>
@@ -201,7 +236,8 @@
 			{copy.method}{#if leap}
 				{copy.leap}{/if}
 		</p>
-		<Firdaria {chart} moment={cursor.jd} choose={(jd) => (selected = jd)} />
+		<Firdaria {chart} moment={minute} choose={pin} />
+		<Releasing {chart} moment={minute} choose={pin} />
 	{/if}
 </details>
 
@@ -384,6 +420,7 @@
 			grid-template-columns: 1fr auto;
 			gap: 0.25rem;
 			padding-block: 0.375rem;
+			font-size: 1.25rem;
 		}
 		.summary-value {
 			grid-column: 1;
