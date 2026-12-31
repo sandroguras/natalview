@@ -17,24 +17,37 @@ export function clock15(pane, shared, override = false) {
 	};
 }
 
+export const extraLabels24 = {
+	gates: 'Human Design gates',
+	numerology: 'Numerology',
+	chinese: 'Chinese solar months',
+	hebrew: 'Hebrew months',
+	vedic: 'Vedic mansions'
+};
+const wheelLabels24 = {
+	houses: 'Houses',
+	decans: 'Decans',
+	elements: 'Elements',
+	modalities: 'Modalities',
+	rulers: 'Sign rulers',
+	...extraLabels24
+};
+
 export function rings15(keys, hasHouses) {
 	return [...new Set(keys)].filter(
-		(k) => ['elements', 'decans', 'modalities', 'rulers'].includes(k) || (hasHouses && k === 'houses')
+		(k) => typeof k === 'string' && Object.hasOwn(wheelLabels24, k) && (k !== 'houses' || hasHouses)
 	);
 }
 
 export function wheelEditor15(panel, p, remember, render, hasHouses) {
 	const labels = {
-		houses: 'Houses',
-		decans: 'Decans',
-		elements: 'Elements',
-		modalities: 'Modalities',
-		rulers: 'Sign rulers'
+		...wheelLabels24
 	};
 	const presets = {
 		Minimal: [],
 		Classical: ['houses', 'rulers'],
 		Elements: ['elements', 'modalities'],
+		Calendars: ['gates', 'numerology', 'chinese', 'hebrew'],
 		Detailed: ['houses', 'decans', 'rulers', 'elements']
 	};
 	panel.innerHTML =
@@ -167,7 +180,7 @@ export function nextChange15(start, end, state) {
 }
 
 // A compact layer picker stays attached to the pane while its camera changes.
-export function layers16(p, number, remember, render) {
+export function layers16(p, number, remember, render, inspect) {
 	const root = document.createElement('details');
 	root.className = 'layers16';
 	const title = document.createElement('summary');
@@ -180,11 +193,7 @@ export function layers16(p, number, remember, render) {
 	for (const [id, label] of Object.entries({
 		natal: 'Natal chart',
 		points: 'Extra points',
-		houses: 'Houses',
-		decans: 'Decans',
-		elements: 'Elements',
-		modalities: 'Modalities',
-		rulers: 'Sign rulers'
+		...wheelLabels24
 	})) {
 		const b = document.createElement('button');
 		b.textContent = label;
@@ -202,6 +211,14 @@ export function layers16(p, number, remember, render) {
 		entries.push({ id, b });
 		root.append(b);
 	}
+	const read = document.createElement('button');
+	read.textContent = 'Inspect rings';
+	read.onclick = () => {
+		root.open = false;
+		title.focus();
+		inspect(p);
+	};
+	root.append(read);
 	root.onkeydown = (e) => {
 		if (e.key === 'Escape') {
 			e.stopPropagation();
@@ -231,6 +248,7 @@ export function layers16(p, number, remember, render) {
 				String(id === 'natal' ? natal : id === 'points' ? points : keys().includes(id))
 			);
 		}
+		read.hidden = p.mode !== 3 || !keys().some((k) => Object.hasOwn(extraLabels24, k));
 		root.hidden = entries.every(({ b }) => b.hidden);
 	};
 }

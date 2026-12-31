@@ -28,3 +28,7 @@ test('derived charts use a read-only birth clock even after switching from a loc
 	assert.deepEqual(clock15(p, 30), { time: 10, label: 'Wheel · Birth', local: true, readonly: true });
 	assert.equal(clock15(p, 30, true).time, 30);
 });
+test('calendar wheel keeps the selected order without houses or inherited keys', () => {
+	const layers = ['gates', 'numerology', 'chinese', 'hebrew', 'vedic'];
+	assert.deepEqual(rings15([...layers, 'constructor', 'houses', 'vedic'], false), layers);
+});
