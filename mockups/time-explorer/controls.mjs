@@ -168,7 +168,7 @@ export function controls13({ get, views, open, method, tools, recent, clock }) {
 		'Local sky': [30, 31, 32, 33, 34, 35, 49, 50, 51, 52, 53, 54, 55, 56],
 		Timing: [42, 43, 44, 45],
 		Jyotish: [36, 37, 38, 39, 40, 41],
-		'Moon & eclipses': [12, 17, 28, 61, 62]
+		'Moon & eclipses': [12, 17, 28, 61, 62, 63, 64]
 	})) {
 		const d = document.createElement('details'),
 			summary = document.createElement('summary'),

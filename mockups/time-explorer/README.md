@@ -1,4 +1,4 @@
-# NatalView Time Explorer V40
+# NatalView Time Explorer V41
 
 Standalone English prototype. It is outside the SvelteKit application and its deployment routes. From the repository root with the locked npm dependencies installed, run
 
@@ -8,6 +8,12 @@ node --test mockups/time-explorer/*.test.mjs
 ```
 
 Open `.cache/Time-Explorer.html` locally. An optional first argument to the build script changes the output path. Edit `explorer.html` and the calculation modules here. The builder substitutes the marked comments with the modules, NatalView tokens, fonts, Three.js and the bundled Swiss Ephemeris engine and data. The generated file works offline.
+
+## V41 Eclipse cycles
+
+**Eclipse seasons** marks global maxima within 186 days either side of the active instant. The orbital tilt is exaggerated and the two 17° sectors around the true lunar nodes are illustrative. **Saros dial** displays 223 mean lunar months. Each cell begins a quarter month before the mean new Moon. Gears illustrate the cycle. The dial recentres near either end of its window.
+
+Select a marker or a date to jump to global maximum. Previous and Next follow chronological order within the selected solar or lunar filter. **Previous in series** and **Next in series** follow the nearest eclipse’s Swiss Ephemeris series and member number, when available. Drag or use arrow keys to rotate. CSV includes the filtered events. Global maxima do not establish visibility from a specific location.
 
 ## V40 Lunar cycle
 
