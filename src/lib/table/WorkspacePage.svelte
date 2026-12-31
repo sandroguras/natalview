@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { goto } from '$app/navigation';
+	import { page } from '$app/state';
 	import { initEphemeris } from '$lib/astro/ephemeris';
 	import { DEFAULT_SETTINGS, type BodyId, type Chart } from '$lib/astro/types';
 	import { castForm } from '$lib/form/castForm';
@@ -17,6 +18,7 @@
 	import { SkyState } from '$lib/transits/skyState.svelte';
 
 	import { explorerExit, explorerInit, parseCursor, toolHash, type Cursor, type Tool } from './explorerBridge';
+	import { carryExplorerView } from './explorerView';
 
 	const { tool }: { tool: Tool } = $props();
 	let timing = $state<Profections>();
@@ -33,8 +35,16 @@
 	});
 	const paths = { explorer: 'workspace/', timing: 'workspace/timing/', dashboard: 'dashboard/' };
 
+	/**
+	 * The Explorer's view that came with this history entry. An address typed over the open page has no state of its own,
+	 * though SvelteKit's page.state still holds the previous entry's: it counts as a new visit.
+	 */
+	const carriedView = () => (history.state === null ? {} : carryExplorerView(page.state));
+
 	function go(destination: Tool, minute?: number, planet?: BodyId, key?: string) {
-		void goto(localePath(i18n.locale) + paths[destination] + toolHash(fragment, { minute, planet, key }));
+		void goto(localePath(i18n.locale) + paths[destination] + toolHash(fragment, { minute, planet, key }), {
+			state: carriedView()
+		});
 	}
 
 	/** Keep chart inputs local to the two windows. Neither URLs sent over HTTP nor browser storage carry them. */
@@ -43,7 +53,7 @@
 			return;
 		if (event.data && typeof event.data === 'object' && 'type' in event.data && event.data.type === 'nv-ready') {
 			frame.contentWindow?.postMessage(
-				explorerInit(view.share, view.chart.input.jdUT, view.sample, cursor, titles),
+				{ ...explorerInit(view.share, view.chart.input.jdUT, view.sample, cursor, titles), ...carriedView() },
 				location.origin
 			);
 			ready = true;
@@ -53,7 +63,11 @@
 			return;
 		const next = explorerExit(event.data, view.share, fragment);
 		invalid = !next;
-		if (next) void goto(localePath(i18n.locale) + paths[next.tool] + toolHash(next.fragment, next.cursor));
+		if (next) {
+			void goto(localePath(i18n.locale) + paths[next.tool] + toolHash(next.fragment, next.cursor), {
+				state: carryExplorerView(event.data)
+			});
+		}
 	}
 
 	$effect(() => {

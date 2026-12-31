@@ -4641,6 +4641,7 @@
 			drag = null,
 			last = 0,
 			anim = 0,
+			turning122 = 0,
 			ready = false;
 		const presets = [
 			['Orbit', 42],
@@ -4714,7 +4715,8 @@
 				yaw = a + (presets[i][1] - a) * k;
 				roll = b * (1 - k);
 				render();
-				if (f < 1) anim = requestAnimationFrame(step);
+				// The frame of an unfinished turn, so leaving halfway keeps the angle it was heading for.
+				turning122 = f < 1 ? (anim = requestAnimationFrame(step)) : 0;
 			}
 			step(t0);
 		}
@@ -18300,6 +18302,7 @@
 		canvas.onpointerleave = () => ($('tip').hidden = true);
 		canvas.onpointerdown = (e) => {
 			cancelAnimationFrame(anim);
+			turning122 = 0;
 			canvas.setPointerCapture(e.pointerId);
 			drag = [e.offsetX, e.offsetY, yaw, roll];
 		};
@@ -18680,6 +18683,46 @@
 		function paneZodiac121(p) {
 			return p ? zodiac16(p) : zodiac121;
 		}
+		// How the main Explorer looks, without the chart or the time. Studio panes keep their own cameras.
+		function view122() {
+			const turning = turning122 !== 0 && turning122 === anim;
+			return {
+				mode,
+				zoom,
+				yaw: turning ? presets[mode][1] : clamp(yaw, 0, 85),
+				roll: turning ? 0 : roll % 360,
+				span,
+				selected: selected < names.length ? selected : -1,
+				showNatal,
+				dark
+			};
+		}
+		// A missing or malformed view leaves the V89 defaults alone.
+		function restoreView122(v) {
+			if (!v || typeof v !== 'object') return;
+			const range = [...$('span').options].findIndex((o) => +o.value === v.span);
+			if (
+				!Number.isInteger(v.mode) ||
+				!presets[v.mode] ||
+				!(v.zoom >= 0.55 && v.zoom <= 2) ||
+				!(v.yaw >= 0 && v.yaw <= 85) ||
+				!['zoom', 'yaw', 'roll'].every((k) => Number.isFinite(v[k])) ||
+				range < 0 ||
+				!Number.isInteger(v.selected) ||
+				v.selected < -1 ||
+				v.selected >= names.length ||
+				typeof v.showNatal !== 'boolean' ||
+				typeof v.dark !== 'boolean'
+			)
+				return;
+			cancelAnimationFrame(anim);
+			turning122 = 0;
+			drag = null;
+			({ mode, zoom, yaw, roll, span, selected, showNatal, dark } = v);
+			$('span').selectedIndex = range;
+			document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+			$('theme').textContent = dark ? '☼' : '☾';
+		}
 		function exit121(tool) {
 			if (!opened121) return;
 			stop();
@@ -18701,7 +18744,8 @@
 					chart: chartData,
 					birth,
 					houseSystem,
-					sidereal: Boolean(flags16())
+					sidereal: Boolean(flags16()),
+					explorerView: view122()
 				},
 				location.origin
 			);
@@ -18737,6 +18781,7 @@
 			pinned = focusEvent = preview = null;
 			selected = focusPoint = -1;
 			showNatal = true;
+			restoreView122(m.explorerView);
 			eventKey = tickKey = '';
 			cache.clear();
 			past8.length = future8.length = 0;
