@@ -2,6 +2,9 @@ import type { Messages } from '../index';
 
 /** Key paths that are rightly identical to English in this language (e.g. a planet name). */
 export const sameAsEnglish: string[] = [
+	// These aspect names and terms have the same spelling in both languages.
+	'patterns.yod',
+
 	'bodies.vesta',
 	'bodies.juno',
 	'bodies.pallas',
@@ -332,6 +335,28 @@ const de: Messages = {
 		retry: 'Erneut versuchen',
 		orb: (orb: string) => `Orbis ${orb}`,
 		house: (n: number) => `Haus ${n}`
+	},
+	patterns: {
+		title: 'Aspektfiguren',
+		empty: 'Mit diesen Einstellungen keine Figuren gefunden.',
+		minor: 'Orbis für Nebenaspekte',
+		off: 'Aus',
+		method: 'Sonne bis Pluto. Für Hauptaspekte gelten deine Horoskop-Einstellungen. Die zusätzlichen Winkel sind 72°, 135°, 144° und 150°.',
+		orb: 'Orbis',
+		aspect: 'Aspekt',
+		grandTrine: 'Großes Trigon',
+		tSquare: 'T-Quadrat',
+		grandCross: 'Großes Kreuz',
+		yod: 'Yod',
+		kite: 'Drachen',
+		mysticRectangle: 'Mystisches Rechteck',
+		pentagram: 'Pentagramm',
+		hexagram: 'Hexagramm',
+		minorTrine: 'Kleines Trigon',
+		cradle: 'Wiege',
+		hammer: 'Thors Hammer',
+		boomerang: 'Bumerang',
+		wedge: 'Keil'
 	},
 	returns: {
 		title: 'Planetenrückkehr',

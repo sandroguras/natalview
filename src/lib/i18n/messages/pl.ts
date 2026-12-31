@@ -2,6 +2,9 @@ import type { Messages } from '../index';
 
 /** Key paths that are rightly identical to English in this language (e.g. a planet name). */
 export const sameAsEnglish: string[] = [
+	// These aspect names and terms have the same spelling in both languages.
+	'patterns.pentagram',
+
 	'bodies.juno',
 	'bodies.pallas',
 	'bodies.ceres',
@@ -335,6 +338,28 @@ const pl: Messages = {
 		retry: 'Spróbuj ponownie',
 		orb: (orb: string) => `orb ${orb}`,
 		house: (n: number) => `dom ${n}`
+	},
+	patterns: {
+		title: 'Konfiguracje aspektów',
+		empty: 'Nie znaleziono konfiguracji przy tych ustawieniach.',
+		minor: 'Orb aspektów mniejszych',
+		off: 'Wył.',
+		method: 'Od Słońca do Plutona. Aspekty główne korzystają z ustawień horoskopu. Dodatkowe kąty to 72°, 135°, 144° i 150°.',
+		orb: 'Orbis',
+		aspect: 'Aspekt',
+		grandTrine: 'Wielki trygon',
+		tSquare: 'Półkrzyż',
+		grandCross: 'Wielki krzyż',
+		yod: 'Jod',
+		kite: 'Latawiec',
+		mysticRectangle: 'Mistyczny prostokąt',
+		pentagram: 'Pentagram',
+		hexagram: 'Heksagram',
+		minorTrine: 'Mały trygon',
+		cradle: 'Kołyska',
+		hammer: 'Młot Thora',
+		boomerang: 'Bumerang',
+		wedge: 'Klin'
 	},
 	returns: {
 		title: 'Powroty planet',

@@ -286,6 +286,28 @@ const ja: Messages = {
 		orb: (orb: string) => `オーブ ${orb}`,
 		house: (n: number) => `第${n}ハウス`
 	},
+	patterns: {
+		title: '複合アスペクト',
+		empty: 'この設定では該当するパターンがありません。',
+		minor: 'マイナーアスペクトのオーブ',
+		off: 'オフ',
+		method: '太陽から冥王星までが対象です。メジャーアスペクトにはチャートの設定を使用します。追加の角度は72°、135°、144°、150°です。',
+		orb: 'オーブ',
+		aspect: 'アスペクト',
+		grandTrine: 'グランドトライン',
+		tSquare: 'Tスクエア',
+		grandCross: 'グランドクロス',
+		yod: 'ヨッド',
+		kite: 'カイト',
+		mysticRectangle: 'ミスティックレクタングル',
+		pentagram: 'ペンタグラム',
+		hexagram: 'ヘキサグラム',
+		minorTrine: '小三角',
+		cradle: 'クレイドル',
+		hammer: 'トールハンマー',
+		boomerang: 'ブーメラン',
+		wedge: 'ウェッジ'
+	},
 	returns: {
 		title: '惑星回帰',
 		planet: '惑星',

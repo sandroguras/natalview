@@ -299,6 +299,28 @@ const en = {
 		orb: (orb: string) => `orb ${orb}`,
 		house: (n: number) => `house ${n}`
 	},
+	patterns: {
+		title: 'Aspect patterns',
+		empty: 'No patterns found with these settings.',
+		minor: 'Minor aspect orb',
+		off: 'Off',
+		method: 'Sun through Pluto. Major aspects use your chart settings. The extra angles are 72°, 135°, 144° and 150°.',
+		orb: 'Orb',
+		aspect: 'Aspect',
+		grandTrine: 'Grand trine',
+		tSquare: 'T-square',
+		grandCross: 'Grand cross',
+		yod: 'Yod',
+		kite: 'Kite',
+		mysticRectangle: 'Mystic rectangle',
+		pentagram: 'Pentagram',
+		hexagram: 'Hexagram',
+		minorTrine: 'Minor grand trine',
+		cradle: 'Cradle',
+		hammer: 'Thor’s hammer',
+		boomerang: 'Boomerang',
+		wedge: 'Wedge'
+	},
 	returns: {
 		title: 'Planetary returns',
 		planet: 'Planet',

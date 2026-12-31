@@ -5,6 +5,11 @@ export const checkedOnPhone: string[] = ['buttons.copyLink'];
 
 /** Key paths that are rightly identical to English in this language (e.g. a planet name). */
 export const sameAsEnglish: string[] = [
+	// These aspect names and terms have the same spelling in both languages.
+	'patterns.orb',
+	'patterns.yod',
+	'patterns.pentagram',
+
 	'bodies.vesta',
 	'bodies.juno',
 	'bodies.pallas',
@@ -298,6 +303,28 @@ const tr: Messages = {
 		retry: 'Tekrar dene',
 		orb: (orb: string) => `orb ${orb}`,
 		house: (n: number) => `${n}. ev`
+	},
+	patterns: {
+		title: 'Açı kalıpları',
+		empty: 'Bu ayarlarla açı kalıbı bulunamadı.',
+		minor: 'Minör açı orbu',
+		off: 'Kapalı',
+		method: 'Güneş’ten Plüton’a kadar. Majör açılar harita ayarlarını kullanır. Ek açılar 72°, 135°, 144° ve 150°’dir.',
+		orb: 'Orb',
+		aspect: 'Açı',
+		grandTrine: 'Büyük üçgen',
+		tSquare: 'T-kare',
+		grandCross: 'Büyük haç',
+		yod: 'Yod',
+		kite: 'Uçurtma',
+		mysticRectangle: 'Mistik dikdörtgen',
+		pentagram: 'Pentagram',
+		hexagram: 'Heksagram',
+		minorTrine: 'Küçük üçgen',
+		cradle: 'Beşik',
+		hammer: 'Thor’un çekici',
+		boomerang: 'Bumerang',
+		wedge: 'Kama'
 	},
 	returns: {
 		title: 'Gezegen dönüşleri',

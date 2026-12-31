@@ -280,6 +280,28 @@ const zh: Messages = {
 		orb: (orb: string) => `容许度 ${orb}`,
 		house: (n: number) => `第${n}宫`
 	},
+	patterns: {
+		title: '相位格局',
+		empty: '当前设置下未发现格局。',
+		minor: '次要相位容许度',
+		off: '关闭',
+		method: '范围为太阳至冥王星。主要相位采用星盘设置。额外角度为72°、135°、144°和150°。',
+		orb: '容许度',
+		aspect: '相位',
+		grandTrine: '大三角',
+		tSquare: 'T三角',
+		grandCross: '大十字',
+		yod: '上帝之指',
+		kite: '风筝',
+		mysticRectangle: '神秘矩形',
+		pentagram: '五角星',
+		hexagram: '六芒星',
+		minorTrine: '小三角',
+		cradle: '摇篮',
+		hammer: '雷神之锤',
+		boomerang: '回力镖',
+		wedge: '楔形'
+	},
 	returns: {
 		title: '行星回归',
 		planet: '行星',

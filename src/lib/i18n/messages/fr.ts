@@ -2,6 +2,11 @@ import type { Messages } from '../index';
 
 /** Key paths that are rightly identical to English in this language (e.g. a planet name). */
 export const sameAsEnglish: string[] = [
+	// These aspect names and terms have the same spelling in both languages.
+	'patterns.aspect',
+	'patterns.yod',
+	'patterns.boomerang',
+
 	'bodies.vesta',
 	'bodies.pallas',
 	'form.autoOrb',
@@ -337,6 +342,28 @@ const fr: Messages = {
 		retry: 'Réessayer',
 		orb: (orb: string) => `orbe ${orb}`,
 		house: (n: number) => `maison ${n}`
+	},
+	patterns: {
+		title: 'Figures d’aspects',
+		empty: 'Aucune figure trouvée avec ces réglages.',
+		minor: 'Orbe des aspects mineurs',
+		off: 'Non',
+		method: 'Du Soleil à Pluton. Les aspects majeurs suivent les réglages de votre thème. Les angles supplémentaires sont 72°, 135°, 144° et 150°.',
+		orb: 'Orbe',
+		aspect: 'Aspect',
+		grandTrine: 'Grand trigone',
+		tSquare: 'Carré en T',
+		grandCross: 'Grande croix',
+		yod: 'Yod',
+		kite: 'Cerf-volant',
+		mysticRectangle: 'Rectangle mystique',
+		pentagram: 'Pentagramme',
+		hexagram: 'Hexagramme',
+		minorTrine: 'Petit trigone',
+		cradle: 'Berceau',
+		hammer: 'Marteau de Thor',
+		boomerang: 'Boomerang',
+		wedge: 'Coin'
 	},
 	returns: {
 		title: 'Retours planétaires',

@@ -2,6 +2,9 @@ import type { Messages } from '../index';
 
 /** Key paths that are rightly identical to English in this language (e.g. a planet name). */
 export const sameAsEnglish: string[] = [
+	// These aspect names and terms have the same spelling in both languages.
+	'patterns.yod',
+
 	'bodies.vesta',
 	'bodies.juno',
 	'bodies.ceres',
@@ -314,6 +317,28 @@ const pt: Messages = {
 		retry: 'Tentar de novo',
 		orb: (orb: string) => `orbe ${orb}`,
 		house: (n: number) => `casa ${n}`
+	},
+	patterns: {
+		title: 'Padrões de aspectos',
+		empty: 'Nenhum padrão encontrado com estas configurações.',
+		minor: 'Orbe de aspectos menores',
+		off: 'Não',
+		method: 'Do Sol a Plutão. Os aspectos maiores usam as configurações do seu mapa. Os ângulos adicionais são 72°, 135°, 144° e 150°.',
+		orb: 'Orbe',
+		aspect: 'Aspecto',
+		grandTrine: 'Grande trígono',
+		tSquare: 'Quadratura T',
+		grandCross: 'Grande cruz',
+		yod: 'Yod',
+		kite: 'Pipa',
+		mysticRectangle: 'Retângulo místico',
+		pentagram: 'Pentagrama',
+		hexagram: 'Hexagrama',
+		minorTrine: 'Pequeno trígono',
+		cradle: 'Berço',
+		hammer: 'Martelo de Thor',
+		boomerang: 'Bumerangue',
+		wedge: 'Cunha'
 	},
 	returns: {
 		title: 'Retornos planetários',

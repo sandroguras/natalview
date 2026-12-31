@@ -2,6 +2,11 @@ import type { Messages } from '../index';
 
 /** Key paths that are rightly identical to English in this language (e.g. a planet name). */
 export const sameAsEnglish: string[] = [
+	// These aspect names and terms have the same spelling in both languages.
+	'patterns.orb',
+	'patterns.aspect',
+	'patterns.yod',
+
 	'bodies.vesta',
 	'bodies.juno',
 	'bodies.pallas',
@@ -326,6 +331,28 @@ const ro: Messages = {
 		retry: 'Încearcă din nou',
 		orb: (orb: string) => `orb ${orb}`,
 		house: (n: number) => `casa ${n}`
+	},
+	patterns: {
+		title: 'Configurații de aspecte',
+		empty: 'Nicio configurație găsită cu aceste setări.',
+		minor: 'Orb aspecte minore',
+		off: 'Oprit',
+		method: 'De la Soare la Pluto. Aspectele majore folosesc setările hărții tale. Unghiurile suplimentare sunt 72°, 135°, 144° și 150°.',
+		orb: 'Orb',
+		aspect: 'Aspect',
+		grandTrine: 'Marele trigon',
+		tSquare: 'Careu în T',
+		grandCross: 'Marea cruce',
+		yod: 'Yod',
+		kite: 'Zmeu',
+		mysticRectangle: 'Dreptunghi mistic',
+		pentagram: 'Pentagramă',
+		hexagram: 'Hexagramă',
+		minorTrine: 'Trigon mic',
+		cradle: 'Leagăn',
+		hammer: 'Ciocanul lui Thor',
+		boomerang: 'Bumerang',
+		wedge: 'Pană'
 	},
 	returns: {
 		title: 'Reveniri planetare',

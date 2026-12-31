@@ -40,6 +40,7 @@
 	import { Tween } from 'svelte/motion';
 	import { skyPayload } from '$lib/transits/skyPayload';
 	import { dayMonthYear, jdToDate } from '$lib/transits/text';
+	import Patterns from '$lib/table/Patterns.svelte';
 	import Returns from '$lib/table/Returns.svelte';
 	import Profections from '$lib/table/Profections.svelte';
 	import ChartTable from '$lib/table/ChartTable.svelte';
@@ -1187,6 +1188,7 @@
 				<ChartTable {chart} t={tableT} buildMs={TABLE_BUILD_MS} />
 				{#if showResult && view === 'single'}
 					{#key chart}
+						<Patterns {chart} />
 						<Profections {chart} />
 						<Returns {chart} />
 					{/key}

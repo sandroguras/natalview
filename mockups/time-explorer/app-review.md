@@ -74,3 +74,11 @@ Choose a pass to compare the return at the birthplace with the birth chart. The 
 Claude implemented the numerical search, test suite, localized controls and two-chart comparison. Codex integrated the panel, linked the initial highlight to the search and checked the dates against a separate daily Swiss Ephemeris scan with 25 bisections per crossing. This checks the algorithm using the same underlying ephemeris. For synthetic noon UTC on 1 January 2000, the three tropical Saturn crossings fall on 21 July and 24 September 2028 and 1 April 2029. The Lahiri sidereal crossings fall on 29 July and 16 September 2028 and 5 April 2029. The regression test requires agreement within two seconds.
 
 Chrome checks covered all 13 languages, both themes, 320px, desktop, unknown time, keyboard selection, rapid planet changes, navigating return groups and reopening the panel. The browser loaded a local font during the Polish flow. No chart requests were observed.
+
+## V92 local implementation
+
+The [Astrocogy pattern listing](https://astrocogy.com/astrology/aspect-patterns) advertises 13 figures and names eight. NatalView now covers the eight named figures, including the pentagram and hexagram. The five additional choices here are minor grand trine, cradle, Thor’s hammer, boomerang and wedge. The public listing leaves the identity of the other five unconfirmed.
+
+Open **Aspect patterns** below a single chart. The panel uses the Sun through Pluto. Major links come from the natal chart and respect its settings. The separate orb control applies to 72°, 135°, 144° and 150° links. Off removes these links without changing the birth chart. A grand cross suppresses its component T-squares. Select a figure to isolate it, focus an aspect to highlight its endpoints, or tap to pin it.
+
+Claude implemented the detector, figure tests, translations, panel and SVG wheel. Codex integrated them and checked a synthetic 18 November 2000 noon UTC chart. Mars, Jupiter and Neptune form a grand trine. Mercury, Venus and Jupiter form a Yod at 2°. Turning the extra angles off removes the Yod and preserves the trine. Chart-level tests cover disabled aspects and unknown birth time. Chrome checks covered all 13 locales, unknown time, keyboard selection, edge counts and touch controls at 320px.
