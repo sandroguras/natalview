@@ -1,22 +1,25 @@
 <script lang="ts">
+	import TimelineChevron from '$lib/transits/TimelineChevron.svelte';
 	import type ReturnChartsComponent from './ReturnCharts.svelte';
 	import { buildChart } from '$lib/astro/chart';
 	import { directionsAt, progressedInstant, type DirectionMode } from '$lib/astro/directions';
 	import { formatOrb } from '$lib/astro/format';
 	import { SKY_FROM, SKY_UNTIL } from '$lib/astro/electionMinutes';
 	import { tick } from 'svelte';
-	import type { Chart } from '$lib/astro/types';
+	import type { BodyId, Chart } from '$lib/astro/types';
 	import { i18n } from '$lib/i18n/locale.svelte';
 	import { LOCALE_INFO } from '$lib/i18n/locales';
 
 	interface Props {
+		zone: string;
+		planet: BodyId | null;
 		chart: Chart;
 		/** Selected UTC minute, as a Julian day. */
 		moment: number;
 		/** Whether the panel around this one is open. Closed, nothing is calculated. */
 		active: boolean;
 	}
-	let { chart, moment, active }: Props = $props();
+	let { zone, planet = $bindable(), chart, moment, active }: Props = $props();
 
 	/** Where the chart opens by itself: wide enough for the side column, high enough for the whole wheel. */
 	const ROOMY = '(min-width: 80em) and (min-height: 45em)';
@@ -78,7 +81,7 @@
 	const instant = $derived(dateOf(moment));
 	const format = $derived(
 		new Intl.DateTimeFormat(LOCALE_INFO[i18n.locale].intl, {
-			timeZone: 'UTC',
+			timeZone: zone,
 			year: 'numeric',
 			month: 'short',
 			day: 'numeric',
@@ -103,8 +106,8 @@
 <details class="timing-sky" bind:this={panel} bind:open ontoggle={(e) => load(e.currentTarget.open)}>
 	<summary>
 		<span class="title">{m.releasing.chart}</span>
-		<time datetime={instant.toISOString()}>{format.format(instant)} UTC</time>
-		<span class="chevron" aria-hidden="true">⌄</span>
+		<time datetime={instant.toISOString()}>{format.format(instant)} {zone}</time>
+		<span class="chevron" aria-hidden="true"><TimelineChevron to="later" /></span>
 	</summary>
 	{#if active && open}
 		<div class="methods" role="group" aria-label={m.directions.method}>
@@ -126,7 +129,8 @@
 				<ReturnCharts
 					natal={chart}
 					returned={selected}
-					body="sun"
+					body={planet ?? 'sun'}
+					onPick={(id) => (planet = id)}
 					returnedLabel={m.directions[mode]}
 					method={mode}
 					compact
@@ -139,7 +143,7 @@
 					<dl>
 						<div>
 							<dt>{m.directions.epoch}</dt>
-							<dd><time datetime={epoch.toISOString()}>{format.format(epoch)} UTC</time></dd>
+							<dd><time datetime={epoch.toISOString()}>{format.format(epoch)} {zone}</time></dd>
 						</div>
 						{#if mode === 'arc'}
 							<div>
@@ -193,11 +197,12 @@
 		font-variant-numeric: tabular-nums;
 	}
 	.chevron {
+		transform: rotate(90deg);
 		color: var(--metal);
 		font: 1.25rem var(--sans);
 	}
 	[open] .chevron {
-		transform: rotate(180deg);
+		transform: rotate(-90deg);
 	}
 	/* Buttons take the width of their names and wrap, so long translations fit a 320px screen. */
 	.methods {

@@ -9,6 +9,7 @@
 	import { GRAHA_GLYPHS } from '$lib/vedic/glyphs';
 
 	interface Props {
+		zone: string;
 		nodes: NodeOrder;
 		chart: Chart;
 		/** Selected UTC Julian day. */
@@ -16,7 +17,7 @@
 		/** Pins the shared cursor to a UTC Julian day. */
 		choose: (jd: number) => void;
 	}
-	let { chart, moment, choose, nodes = $bindable() }: Props = $props();
+	let { zone, chart, moment, choose, nodes = $bindable() }: Props = $props();
 
 	const id = $props.id();
 	const m = $derived(i18n.m);
@@ -37,7 +38,7 @@
 	const instant = (jd: number) => new Date(Math.round((jd - 2440587.5) * 86400000));
 	const format = $derived(
 		new Intl.DateTimeFormat(LOCALE_INFO[i18n.locale].intl, {
-			timeZone: 'UTC',
+			timeZone: zone,
 			year: 'numeric',
 			month: 'short',
 			day: 'numeric',
@@ -63,7 +64,7 @@
 {#snippet detail(ruler: FirdariaRuler, from: number, to: number)}
 	<div class="period" aria-live="polite">
 		<strong><span class="sym" aria-hidden="true">{glyph(ruler)}</span> {name(ruler)}</strong>
-		<div class="dates">{format.formatRange(instant(from), instant(to))} UTC</div>
+		<div class="dates">{format.formatRange(instant(from), instant(to))} {zone}</div>
 	</div>
 {/snippet}
 
@@ -105,7 +106,9 @@
 				value={elapsed}
 				label={copy.title}
 				valueText={format.format(instant(cursor)) +
-					' UTC · ' +
+					' ' +
+					zone +
+					' · ' +
 					name(now.major.ruler) +
 					(now.minor ? ' · ' + name(now.minor.ruler) : '')}
 				oninput={(day) => choose(monthStart(start + day))}

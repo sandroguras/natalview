@@ -399,6 +399,14 @@ const ro: Messages = {
 		north: 'Nodul Nord',
 		south: 'Nodul Sud'
 	},
+	tunnel: {
+		title: 'Tunelul tranzitelor',
+		rotate: 'Rotește tunelul',
+		reset: 'Resetează rotația',
+		span: 'Interval de timp',
+		help: 'Trage pentru a roti. Selectează un inel pentru a schimba data.',
+		unavailable: 'Tunelul nu este disponibil pentru această dată.'
+	},
 	angleTracks: {
 		title: 'Unghiuri la locul nașterii',
 		earlier: 'Schimbarea de semn anterioară',

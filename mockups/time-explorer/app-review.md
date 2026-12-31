@@ -162,3 +162,17 @@ Claude flagged mixed clock formats, hard-coded playback units, inconsistent disc
 Historical V14 comparison at 1605 × 1260 in Chrome found a single canvas in the default view. SkyStudio displayed one large and two smaller panes above a common timeline. V14 already supported multiple panes, grouped rails, saved arrangements and hourly navigation. Claude’s suggested interaction checks apply to those tools. Preserve selection across pane swaps, update every linked pane while scrubbing and expose active states to keyboard users.
 
 Local handoff from Codex with Claude Code. Chrome checks passed in 13 locales plus unknown birth time for the dock, directions and search.
+
+## V99 linked transit tunnel
+
+The annual profections workspace now pairs a perspective transit tunnel with the comparison wheel. Its ten paths follow the moving sky for 30, 90 or 365 days from the selected minute. Changes of wheel method retain the planet selection. The tunnel always shows transits, including when the other pane shows progressions or solar arc. The birth location and zodiac come from the chart. Unknown birth times keep the tunnel and wheel without showing birth-dependent timing bands or the angle dock.
+
+The angle clock switches the tunnel, wheel and timing readouts between UTC and the chart zone. Editor and election search inputs remain explicitly UTC. Daily steps are elapsed 24-hour intervals, including across daylight saving changes. The tunnel caches whole Julian days locally and samples both endpoints during playback.
+
+Chrome testing with synthetic charts covered 13 locales and unknown time, including 320px emulation, both themes, 20 linked keyboard steps and pointer rotation during 365-day playback. Physical Safari gestures and native-speaker translation review remain unverified.
+
+### Claude design audit and next milestone
+
+The desktop wheel stays visible while the tunnel scrolls away. Phones still require vertical travel between instruments. Add a focus switch for timing bands, tunnel and wheel. Keep the selected minute, zone, planet, keyboard focus and rotation on swaps. Recheck 1440 × 900 with all three charts and the dock on screen, and 320 × 780 with the chosen chart and scrubber together. SkyStudio’s three-pane layout was observed in Chrome. Its exact swapping gestures remain unverified.
+
+Local handoff from Codex with Claude Code for calculations, rendering, localization and design review.

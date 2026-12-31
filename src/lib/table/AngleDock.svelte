@@ -13,10 +13,11 @@
 		moment: number;
 		min: number;
 		max: number;
-		timezone: string;
+		placeZone: string;
+		local: boolean;
 		choose: (jd: number) => void;
 	}
-	let { chart, moment, min, max, timezone, choose }: Props = $props();
+	let { chart, moment, min, max, placeZone, local = $bindable(), choose }: Props = $props();
 	const id = $props.id();
 	const copy = $derived(i18n.m.angleTracks);
 	const locale = $derived(LOCALE_INFO[i18n.locale].intl);
@@ -27,16 +28,9 @@
 	let speed = $state(10);
 	let angle = $state<Angle>('asc');
 	let expanded = $state(false);
-	let local = $state(false);
+
 	let playing = $state(false);
 	let previous = $state(0);
-	const placeZone = $derived.by(() => {
-		try {
-			return new Intl.DateTimeFormat('en', { timeZone: timezone }).resolvedOptions().timeZone;
-		} catch {
-			return 'UTC';
-		}
-	});
 	const zone = $derived(local ? placeZone : 'UTC');
 	const format = $derived(
 		new Intl.DateTimeFormat(locale, {

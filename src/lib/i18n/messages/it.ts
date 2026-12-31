@@ -385,6 +385,14 @@ const it: Messages = {
 		north: 'Nodo Nord',
 		south: 'Nodo Sud'
 	},
+	tunnel: {
+		title: 'Tunnel dei transiti',
+		rotate: 'Ruota il tunnel',
+		reset: 'Reimposta la rotazione',
+		span: 'Intervallo di tempo',
+		help: 'Trascina per ruotare. Seleziona un anello per cambiare la data.',
+		unavailable: 'Il tunnel non è disponibile per questa data.'
+	},
 	angleTracks: {
 		title: 'Angoli nel luogo di nascita',
 		earlier: 'Cambio di segno precedente',

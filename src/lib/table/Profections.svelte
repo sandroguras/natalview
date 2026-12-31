@@ -14,7 +14,7 @@
 	import { birthday, MAX_PROFECTION_AGE, profectionYear, type ProfectionPeriod } from '$lib/astro/profections';
 	import type { NodeOrder } from '$lib/astro/firdaria';
 	import type { Lot } from '$lib/astro/releasing';
-	import type { Chart } from '$lib/astro/types';
+	import type { BodyId, Chart } from '$lib/astro/types';
 	import { i18n } from '$lib/i18n/locale.svelte';
 	import { LOCALE_INFO } from '$lib/i18n/locales';
 
@@ -35,6 +35,7 @@
 	const minutesBetween = (from: number, to: number) => Math.round((to - from) * 1440);
 	const leap = $derived(instant(birth).getUTCMonth() === 1 && instant(birth).getUTCDate() === 29);
 	let open = $state(false);
+	let planet = $state<BodyId | null>(null);
 	let comparison = $state<TimingSky>();
 	function showMatch(jd: number) {
 		pin(jd);
@@ -45,6 +46,14 @@
 	let nodes = $state<NodeOrder>('late');
 	let lot = $state<Lot>('spirit');
 	let yearDays = $state<360 | 365.25>(360);
+	let local = $state(false);
+	const placeZone = $derived.by(() => {
+		try {
+			return new Intl.DateTimeFormat('en', { timeZone: timezone }).resolvedOptions().timeZone;
+		} catch {
+			return 'UTC';
+		}
+	});
 	/** Measured, as both change with wrapping and language. On narrow panels only the track and its timestamp stick (see the styles). */
 	let dockHeight = $state(0);
 	let toolbarHeight = $state(0);
@@ -61,6 +70,9 @@
 	const last = $derived(minuteOf(birthday(birth, MAX_PROFECTION_AGE + 1) - MINUTE));
 	/** The one selected UTC minute. The field, slider, profections, Firdaria, releasing and sky wheel all use it. */
 	const minute = $derived(Math.min(last, Math.max(first, minuteOf(moment))));
+	const covered = $derived(open && minute >= SKY_FROM && minute < SKY_UNTIL);
+	const loadTunnel = $derived(covered ? import('./SkyTunnel.svelte') : null);
+	const zone = $derived(local && rising !== null && covered ? placeZone : 'UTC');
 	const cursor = $derived(cursorAt(birth, minute));
 	const age = $derived(cursor.age);
 	const year = $derived(profectionYear(birth, rising, age));
@@ -93,7 +105,7 @@
 	);
 	const format = $derived(
 		new Intl.DateTimeFormat(LOCALE_INFO[i18n.locale].intl, {
-			timeZone: 'UTC',
+			timeZone: zone,
 			year: 'numeric',
 			month: 'short',
 			day: 'numeric',
@@ -138,13 +150,35 @@
 				{m.bodies[value.ruler]}
 			</strong>
 		</div>
-		<div class="dates">{format.formatRange(instant(value.start), instant(value.end))} UTC</div>
+		<div class="dates">{format.formatRange(instant(value.start), instant(value.end))} {zone}</div>
 	</div>
+{/snippet}
+
+{#snippet transitTunnel()}
+	{#if loadTunnel}
+		<div class="transit-tunnel">
+			{#await loadTunnel}
+				<p role="status">{m.table.calculating}</p>
+			{:then module}
+				<module.default
+					bind:planet
+					{zone}
+					{chart}
+					moment={minute}
+					min={Math.max(first, SKY_FROM)}
+					max={Math.min(last, SKY_UNTIL - MINUTE)}
+					choose={pin}
+				/>
+			{:catch}
+				<p role="alert">{m.tunnel.unavailable}</p>
+			{/await}
+		</div>
+	{/if}
 {/snippet}
 
 <details
 	class="profections"
-	style:--dock={open && rising !== null && minute >= SKY_FROM && minute < SKY_UNTIL ? dockHeight + 'px' : '0px'}
+	style:--dock={covered && rising !== null ? dockHeight + 'px' : '0px'}
 	style:--bar="{barHeight}px"
 	ontoggle={(e) => {
 		open = e.currentTarget.open;
@@ -161,7 +195,7 @@
 		{#if year && moment >= birth}
 			<span class="summary-value">{copy.age} {age} · {m.signs[year.sign]} · {m.bodies[year.ruler]}</span>
 		{/if}
-		<span class="chevron" aria-hidden="true">⌄</span>
+		<span class="chevron" aria-hidden="true"><TimelineChevron to="later" /></span>
 	</summary>
 	{#if clock < birth && moment < birth}
 		<p>{copy.before}</p>
@@ -215,7 +249,8 @@
 				{/if}
 				<div class="track" bind:offsetHeight={trackHeight}>
 					<time class="mobile-time" datetime={instant(minute).toISOString()}>
-						{format.format(instant(minute))} UTC
+						{format.format(instant(minute))}
+						{zone}
 					</time>
 					{#if year}<div class="signs" aria-hidden="true">
 							{#each year.months as span, i (span.start)}
@@ -227,23 +262,35 @@
 						max={minutesBetween(yearFirst, yearLast)}
 						value={elapsed}
 						label={year ? copy.months : m.form.date}
-						valueText={format.format(instant(minute)) + ' UTC' + (month ? ' · ' + m.signs[month.sign] : '')}
+						valueText={format.format(instant(minute)) +
+							' ' +
+							zone +
+							(month ? ' · ' + m.signs[month.sign] : '')}
 						oninput={(minutes) => pin(yearFirst + minutes / 1440)}
 					/>
 				</div>
 			</div>
 		</div>
-		{#if year && month}
-			<div class="workspace">
-				<div class="overview">
-					<ElectionSearch {chart} {first} {last} moment={minute} active={open} choose={showMatch} />
-					<TimingOverview {chart} moment={minute} choose={pin} {lot} {yearDays} nodeOrder={nodes} />
-				</div>
+		{#if !year || !month}<p>{m.directions.unknown}</p>{/if}
+		<div class="workspace">
+			<div class="overview">
+				<ElectionSearch {chart} {first} {last} moment={minute} active={open} choose={showMatch} />
+				{#if year && month}<TimingOverview
+						{zone}
+						{chart}
+						moment={minute}
+						choose={pin}
+						{lot}
+						{yearDays}
+						nodeOrder={nodes}
+					/>{/if}
+				{@render transitTunnel()}
+			</div>
 
-				<div class="sky">
-					<TimingSky bind:this={comparison} {chart} moment={minute} active={open} />
-				</div>
-				<div class="main">
+			<div class="sky">
+				<TimingSky bind:planet {zone} bind:this={comparison} {chart} moment={minute} active={open} />
+			</div>
+			{#if year && month}<div class="main">
 					<div class="columns">
 						<section>
 							<h3>{copy.cycle}</h3>
@@ -283,26 +330,22 @@
 						{copy.method}{#if leap}
 							{copy.leap}{/if}
 					</p>
-					<Firdaria {chart} moment={minute} choose={pin} bind:nodes />
-					<Releasing {chart} moment={minute} choose={pin} bind:lot bind:yearDays />
-				</div>
+					<Firdaria {zone} {chart} moment={minute} choose={pin} bind:nodes />
+					<Releasing {zone} {chart} moment={minute} choose={pin} bind:lot bind:yearDays />
+				</div>{/if}
+		</div>
+		{#if covered && year && month}
+			<div class="dock" bind:offsetHeight={dockHeight}>
+				<AngleDock
+					{chart}
+					{placeZone}
+					bind:local
+					moment={minute}
+					min={Math.max(first, SKY_FROM)}
+					max={Math.min(last, SKY_UNTIL - MINUTE)}
+					choose={pin}
+				/>
 			</div>
-			{#if open && minute >= SKY_FROM && minute < SKY_UNTIL}
-				<div class="dock" bind:offsetHeight={dockHeight}>
-					<AngleDock
-						{chart}
-						{timezone}
-						moment={minute}
-						min={Math.max(first, SKY_FROM)}
-						max={Math.min(last, SKY_UNTIL - MINUTE)}
-						choose={pin}
-					/>
-				</div>
-			{/if}
-		{:else}
-			<p>{m.directions.unknown}</p>
-			<ElectionSearch {chart} {first} {last} moment={minute} active={open} choose={showMatch} />
-			<TimingSky bind:this={comparison} {chart} moment={minute} active={open} />
 		{/if}
 	{/if}
 </details>
@@ -342,11 +385,12 @@
 		color: var(--metal);
 	}
 	.chevron {
+		transform: rotate(90deg);
 		color: var(--metal);
 		font: 1.25rem var(--sans);
 	}
 	[open] .chevron {
-		transform: rotate(180deg);
+		transform: rotate(-90deg);
 	}
 	/* Opaque and as wide as the panel, so nothing shows through or beside it while it sticks. */
 	.toolbar {
@@ -453,6 +497,10 @@
 		color: var(--metal);
 		background: var(--glow);
 		border-radius: var(--chip-radius);
+	}
+	.transit-tunnel {
+		margin-block: 0.75rem 1rem;
+		min-width: 0;
 	}
 	.overview {
 		min-width: 0;

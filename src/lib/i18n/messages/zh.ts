@@ -346,6 +346,14 @@ const zh: Messages = {
 		north: '北交点',
 		south: '南交点'
 	},
+	tunnel: {
+		title: '行运隧道',
+		rotate: '旋转隧道',
+		reset: '重置旋转',
+		span: '时间范围',
+		help: '拖动即可旋转。选择一个圆环可更改日期。',
+		unavailable: '该日期无法显示隧道。'
+	},
 	angleTracks: {
 		title: '出生地四轴',
 		earlier: '上次换座',

@@ -9,6 +9,7 @@
 	import TimelineChevron from '$lib/transits/TimelineChevron.svelte';
 
 	interface Props {
+		zone: string;
 		yearDays: (typeof YEAR_LENGTHS)[number];
 		lot: Lot;
 		chart: Chart;
@@ -17,7 +18,7 @@
 		/** Pins the shared cursor to a UTC Julian day. */
 		choose: (jd: number) => void;
 	}
-	let { chart, moment, choose, lot = $bindable(), yearDays = $bindable() }: Props = $props();
+	let { zone, chart, moment, choose, lot = $bindable(), yearDays = $bindable() }: Props = $props();
 
 	const LOTS: readonly Lot[] = ['spirit', 'fortune'];
 	const YEAR_LENGTHS = [360, 365.25] as const;
@@ -50,7 +51,7 @@
 	const instant = (jd: number) => new Date(Math.round((jd - 2440587.5) * 86400000));
 	const format = $derived(
 		new Intl.DateTimeFormat(intl, {
-			timeZone: 'UTC',
+			timeZone: zone,
 			year: 'numeric',
 			month: 'short',
 			day: 'numeric',
@@ -59,12 +60,11 @@
 			minute: '2-digit'
 		})
 	);
-	const captions = $derived(
-		CAPTIONS.map((options) => new Intl.DateTimeFormat(intl, { timeZone: 'UTC', ...options }))
-	);
+	const captions = $derived(CAPTIONS.map((options) => new Intl.DateTimeFormat(intl, { timeZone: zone, ...options })));
 	const number = $derived(new Intl.NumberFormat(intl));
 
-	const range = (period: ReleasePeriod) => format.formatRange(instant(period.start), instant(period.end)) + ' UTC';
+	const range = (period: ReleasePeriod) =>
+		format.formatRange(instant(period.start), instant(period.end)) + ' ' + zone;
 
 	function describe(period: ReleasePeriod): string {
 		const parts = [m.signs[period.sign], m.bodies[period.ruler], range(period)];

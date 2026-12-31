@@ -28,6 +28,7 @@
 	import { GRAHA_GLYPHS } from '$lib/vedic/glyphs';
 
 	interface Props {
+		zone: string;
 		chart: Chart;
 		/** Selected UTC Julian day. */
 		moment: number;
@@ -40,7 +41,7 @@
 		/** Place of the lunar nodes in a night birth. */
 		nodeOrder?: NodeOrder;
 	}
-	let { chart, moment, choose, lot = 'spirit', yearDays = 360, nodeOrder = 'late' }: Props = $props();
+	let { zone, chart, moment, choose, lot = 'spirit', yearDays = 360, nodeOrder = 'late' }: Props = $props();
 
 	const UNITS: Readonly<Record<TimingScale, { count: number; unit: string }>> = {
 		decade: { count: 10, unit: 'year' },
@@ -93,7 +94,7 @@
 	const instant = (jd: number) => new Date(Math.round((jd - 2440587.5) * 86400000));
 	const format = $derived(
 		new Intl.DateTimeFormat(intl, {
-			timeZone: 'UTC',
+			timeZone: zone,
 			year: 'numeric',
 			month: 'short',
 			day: 'numeric',
@@ -103,9 +104,9 @@
 		})
 	);
 	const dates = $derived(
-		new Intl.DateTimeFormat(intl, { timeZone: 'UTC', year: 'numeric', month: 'short', day: 'numeric' })
+		new Intl.DateTimeFormat(intl, { timeZone: zone, year: 'numeric', month: 'short', day: 'numeric' })
 	);
-	const tickFormat = $derived(new Intl.DateTimeFormat(intl, { timeZone: 'UTC', ...TICK_FORMATS[scale] }));
+	const tickFormat = $derived(new Intl.DateTimeFormat(intl, { timeZone: zone, ...TICK_FORMATS[scale] }));
 	const number = $derived(new Intl.NumberFormat(intl));
 
 	function scaleName(value: TimingScale): string {
@@ -216,7 +217,7 @@
 		<div class="head">
 			<div>
 				<h3 id="{id}-heading">{m.profections.overview}</h3>
-				<time datetime={instant(cursor).toISOString()}>{format.format(instant(cursor))} UTC</time>
+				<time datetime={instant(cursor).toISOString()}>{format.format(instant(cursor))} {zone}</time>
 			</div>
 			<div class="scales" role="group" aria-label={m.profections.zoom}>
 				{#each TIMING_SCALES as value (value)}
@@ -326,11 +327,11 @@
 				class="surface"
 				role="slider"
 				tabindex="0"
-				aria-label="{m.form.date} · {m.form.time} (UTC)"
+				aria-label="{m.form.date} · {m.form.time} ({zone})"
 				aria-valuemin={0}
 				aria-valuemax={Math.round(span * 1440)}
 				aria-valuenow={Math.round((cursor - view.from) * 1440)}
-				aria-valuetext={format.format(instant(cursor)) + ' UTC'}
+				aria-valuetext={format.format(instant(cursor)) + ' ' + zone}
 				bind:clientWidth={width}
 				onpointerdown={down}
 				onpointermove={drag}

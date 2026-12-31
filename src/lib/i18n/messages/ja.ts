@@ -352,6 +352,14 @@ const ja: Messages = {
 		north: 'ノースノード',
 		south: 'サウスノード'
 	},
+	tunnel: {
+		title: 'トランジットトンネル',
+		rotate: 'トンネルを回転',
+		reset: '回転をリセット',
+		span: '表示期間',
+		help: 'ドラッグで回転します。リングを選ぶと日付が変わります。',
+		unavailable: 'この日付ではトンネルを表示できません。'
+	},
 	angleTracks: {
 		title: '出生地のアングル',
 		earlier: '前のサイン移動',

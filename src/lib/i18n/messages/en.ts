@@ -365,6 +365,14 @@ const en = {
 		north: 'North Node',
 		south: 'South Node'
 	},
+	tunnel: {
+		title: 'Transit tunnel',
+		rotate: 'Rotate tunnel',
+		reset: 'Reset rotation',
+		span: 'Time range',
+		help: 'Drag to rotate. Select a ring to change the date.',
+		unavailable: 'The tunnel is unavailable for this date.'
+	},
 	angleTracks: {
 		title: 'Angles at the birthplace',
 		earlier: 'Previous sign change',

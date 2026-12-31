@@ -370,6 +370,14 @@ const tr: Messages = {
 		north: 'Kuzey Düğümü',
 		south: 'Güney Düğümü'
 	},
+	tunnel: {
+		title: 'Transit tüneli',
+		rotate: 'Tüneli döndür',
+		reset: 'Döndürmeyi sıfırla',
+		span: 'Zaman aralığı',
+		help: 'Döndürmek için sürükle. Tarihi değiştirmek için bir halka seç.',
+		unavailable: 'Tünel bu tarih için kullanılamıyor.'
+	},
 	angleTracks: {
 		title: 'Doğum yerindeki açısal noktalar',
 		earlier: 'Önceki burç değişimi',

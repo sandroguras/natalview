@@ -10,12 +10,13 @@
 		natal: Chart;
 		returned: Chart;
 		body: BodyId;
+		onPick?: (id: BodyId) => void;
 		returnedLabel?: string;
 		/** Wheels first, and one at a time where two do not fit side by side. For the timing panel's narrow column. */
 		compact?: boolean;
 		method?: 'sky' | DirectionMode;
 	}
-	let { natal, returned, body: focusBody, returnedLabel, method, compact = false }: Props = $props();
+	let { natal, returned, body: focusBody, onPick, returnedLabel, method, compact = false }: Props = $props();
 
 	type View = 'natal' | 'returned';
 	/** The wheel a narrow compact layout shows. The other one stays in the page, hidden by the stylesheet. */
@@ -107,6 +108,10 @@
 		ALL_BODIES.filter((body) => [natal, returned].some((chart) => chart.points.some((p) => p.id === body)))
 	);
 	let picked = $derived<BodyId>(focusBody);
+	function pick(body: BodyId) {
+		picked = body;
+		onPick?.(body);
+	}
 	/** A body that new charts no longer hold (an asteroid switched off, an angle without a time) gives way to the first. */
 	const selected = $derived(ids.includes(picked) ? picked : (ids[0] ?? 'sun'));
 
@@ -118,13 +123,15 @@
 		const x = VIEW.min + (event.clientX - box.left) * unit;
 		const y = VIEW.min + (event.clientY - box.top) * unit;
 		let best = REACH * unit;
+		let closest: BodyId | undefined;
 		for (const { id: body, spot } of [...wheel.bodies, ...wheel.angles]) {
 			const distance = Math.hypot(spot[0] - x, spot[1] - y);
 			if (distance <= best) {
 				best = distance;
-				picked = body;
+				closest = body;
 			}
 		}
+		if (closest) pick(closest);
 	}
 </script>
 
@@ -243,7 +250,7 @@
 				title={m.bodies[body]}
 				aria-label={m.bodies[body]}
 				aria-pressed={body === selected}
-				onclick={() => (picked = body)}
+				onclick={() => pick(body)}
 			>
 				<span class:sym={!glyph.isText} aria-hidden="true">{glyph.glyph}</span>
 			</button>

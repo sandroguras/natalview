@@ -405,6 +405,14 @@ const pl: Messages = {
 		north: 'Węzeł Północny',
 		south: 'Węzeł Południowy'
 	},
+	tunnel: {
+		title: 'Tunel tranzytów',
+		rotate: 'Obróć tunel',
+		reset: 'Zresetuj obrót',
+		span: 'Zakres czasu',
+		help: 'Przeciągnij, aby obrócić. Wybierz pierścień, aby zmienić datę.',
+		unavailable: 'Tunel jest niedostępny dla tej daty.'
+	},
 	angleTracks: {
 		title: 'Osie w miejscu urodzenia',
 		earlier: 'Poprzednia zmiana znaku',

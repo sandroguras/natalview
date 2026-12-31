@@ -410,6 +410,14 @@ const fr: Messages = {
 		north: 'Nœud Nord',
 		south: 'Nœud Sud'
 	},
+	tunnel: {
+		title: 'Tunnel des transits',
+		rotate: 'Faire pivoter le tunnel',
+		reset: 'Réinitialiser la rotation',
+		span: 'Période',
+		help: 'Faites glisser pour pivoter. Sélectionnez un anneau pour changer la date.',
+		unavailable: 'Le tunnel n’est pas disponible pour cette date.'
+	},
 	angleTracks: {
 		title: 'Angles au lieu de naissance',
 		earlier: 'Changement de signe précédent',

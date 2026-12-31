@@ -402,6 +402,14 @@ const de: Messages = {
 		north: 'Nördlicher Mondknoten',
 		south: 'Südlicher Mondknoten'
 	},
+	tunnel: {
+		title: 'Transittunnel',
+		rotate: 'Tunnel drehen',
+		reset: 'Drehung zurücksetzen',
+		span: 'Zeitspanne',
+		help: 'Zieh, um den Tunnel zu drehen. Wähle einen Ring, um das Datum zu ändern.',
+		unavailable: 'Der Tunnel ist für dieses Datum nicht verfügbar.'
+	},
 	angleTracks: {
 		title: 'Achsen am Geburtsort',
 		earlier: 'Vorheriger Zeichenwechsel',
