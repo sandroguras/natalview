@@ -1,4 +1,4 @@
-# NatalView Time Explorer V31
+# NatalView Time Explorer V32
 
 Standalone English prototype. It is outside the SvelteKit application and its deployment routes. From the repository root with the locked npm dependencies installed, run
 
@@ -8,6 +8,12 @@ node --test mockups/time-explorer/*.test.mjs
 ```
 
 Open `.cache/Time-Explorer.html` locally. An optional first argument to the build script changes the output path. Edit `explorer.html` and the calculation modules here. The builder substitutes the marked comments with the modules, NatalView tokens, fonts, Three.js and the bundled Swiss Ephemeris engine and data. The generated file works offline.
+
+## V32 Rising times
+
+Open **Rising times** in the workspace menu to compare one Ascendant rotation with the natal wheel. The first view starts at birth. Select a sign on the dial or in the list to preview its start and end in the chart time zone. **Go to** moves to one second after ingress and switches a natal dial to an independent clock. The natal wheel stays at birth. Select **AC** to follow the rising sign again. Drag the dial or focus it and press the arrow keys to rotate.
+
+The twelve sectors have equal angular widths. Height measures elapsed minutes between consecutive Ascendant sign changes. The cycle starts at Aries and contains the pane instant. The zodiac selector supports tropical and sidereal calculations. CSV includes unrounded UTC instants and durations to two decimal places. Continuous cycles require coordinates and a latitude strictly between 66.5° south and 66.5° north. This conservative cutoff avoids interpreting polar Ascendant reversals as ordinary ingresses.
 
 ## V31 Sunrise year
 

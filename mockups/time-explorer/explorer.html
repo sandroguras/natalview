@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" data-theme="dark">
 	<meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>
-		Time Explorer V31 · NatalView
+		Time Explorer V32 · NatalView
 	</title>
 	<style>
 		/*TOKENS*/
@@ -2013,6 +2013,17 @@
 			padding: 8px 13px;
 			scrollbar-width: thin;
 		}
+		.asc32 {text-align:center;container-type:inline-size}
+		.asc32 small,.asc32 p {font-size:13px;opacity:.88}
+		.asc32 canvas {display:block;position:relative;height:clamp(210px,69cqw,43vh);margin:4px auto}
+		.asc32 canvas:focus-visible {outline:2px solid var(--metal)}
+		.asc32 button {min-height:44px}
+		.signs32 {display:grid;grid-template-columns:repeat(2,1fr);gap:5px}
+		@container (min-width:330px){.signs32 {grid-template-columns:repeat(3,1fr)}}
+		@container (min-width:445px){.signs32 {grid-template-columns:repeat(4,1fr)}}
+		@container (min-width:665px){.signs32 {grid-template-columns:repeat(6,1fr)}}
+		.signs32 button {font-size:13px;font-variant-numeric:tabular-nums;padding:6px 2px}
+		.signs32 button[aria-pressed=true] {color:var(--metal);border-color:currentColor}
 		.sun31 {text-align:center;container-type:inline-size}
 		.sun31 small {font-size:13px;opacity:.86}
 		.sun31 .dome31 {display:block;position:relative;height:clamp(195px,68cqw,40vh);margin:4px auto}
@@ -3872,7 +3883,7 @@
 	<div id="quick10" hidden></div>
 	<main>
 		<div class="heading">
-			<h1>Time Explorer <small class="micro">V31</small></h1>
+			<h1>Time Explorer <small class="micro">V32</small></h1>
 			<div id="layouts">
 				<button id="browse9" aria-expanded="false">☰ Library</button><button id="charts10">Charts</button
 				><button id="export9">Export</button>
@@ -3883,7 +3894,7 @@
 					<option>Observatory</option>
 					<option>Research</option>
 					<option>Instruments</option>
-					<option>Cycles</option><option>Zodiac comparison</option><option>Jyotish</option><option>Horizon atlas</option><option>Daylight</option><option>World sky</option><option>Timing</option><option>Birth time study</option><option>Derived charts</option><option>Almanac</option><option>Fixed stars</option><option>Calendar wheel</option><option>Tarot wheel</option><option>Planet rings</option><option>Indian charts</option><option>Square comparison</option><option>Relationship charts</option><option>Planet returns</option>
+					<option>Cycles</option><option>Zodiac comparison</option><option>Jyotish</option><option>Horizon atlas</option><option>Daylight</option><option>Rising times</option><option>World sky</option><option>Timing</option><option>Birth time study</option><option>Derived charts</option><option>Almanac</option><option>Fixed stars</option><option>Calendar wheel</option><option>Tarot wheel</option><option>Planet rings</option><option>Indian charts</option><option>Square comparison</option><option>Relationship charts</option><option>Planet returns</option>
 					<option>Custom</option></select
 				><select id="count7" aria-label="Panel count" hidden>
 					<option value="2">2 panes</option>
@@ -7435,7 +7446,7 @@
 			const caption = p.caption.textContent.includes(stamp(p.at))
     ? p.caption.textContent
     : stamp(p.at) + ' · ' + p.caption.textContent;
-			const cells = p.mode===49 ? (p.year31?p.rows31:[]) : p.mode === 46 ? (p.rows23 ?? []) : p.cv.hidden
+			const cells = p.mode===50 ? (p.dial32?.cells??[]) : p.mode===49 ? (p.year31?p.rows31:[]) : p.mode === 46 ? (p.rows23 ?? []) : p.cv.hidden
 				? rows18(p.data)
 				: planetRows18(p.sky10, p.cusps10, names, fullSigns, p.derived21 || ['Composite', 'Solar arc'].includes(p.method.value));
 			return {
@@ -7529,7 +7540,7 @@
 			}
 			function download(url, ext) {
 				const a = document.createElement('a');
-				a.download = 'NatalView-V31.' + ext;
+				a.download = 'NatalView-V32.' + ext;
 				a.href = url;
 				a.click();
 			}
@@ -7835,7 +7846,7 @@
 			target.replaceChildren();
 			if (p.mode >= 30) {
 				tag(p.kind);
-				para(p.mode === 49 ? 'Sunrise and sunset use the chart location and time zone. Choose a date on the year strip, then select a rise or set to move linked views to that instant.' : p.mode === 48 ? 'The twelve triangles follow the natal cusps, with House 1 on the left. Select a house to inspect its occupants. Transits move the planets through the natal houses.' : p.mode === 47 ? 'Book T pairs 36 numbered cards with the three ten-degree divisions of each sign. Choose a date to move to solar ingress in the selected zodiac.' : p.mode === 46 ? 'Search names, aliases or designations. Each gap is the shortest difference in ecliptic longitude from a natal planet or angle. A longitude conjunction can be far apart in the sky. Select a star to mark matching wheels.' : p.mode === 45 ? 'Dates follow the selected civil time zone and browser calendar conventions. Days start at midnight. Choose a day for local noon or a lunar phase for its calculated instant.' : p.mode >= 42 ? guides17[p.mode - 42] : guide16[p.mode - 30]);
+				para(p.mode === 50 ? 'Each sector measures how long a sign crosses the eastern horizon during one rotation. Choose a sign to inspect its interval, then go to the instant it starts rising.' : p.mode === 49 ? 'Sunrise and sunset use the chart location and time zone. Choose a date on the year strip, then select a rise or set to move linked views to that instant.' : p.mode === 48 ? 'The twelve triangles follow the natal cusps, with House 1 on the left. Select a house to inspect its occupants. Transits move the planets through the natal houses.' : p.mode === 47 ? 'Book T pairs 36 numbered cards with the three ten-degree divisions of each sign. Choose a date to move to solar ingress in the selected zodiac.' : p.mode === 46 ? 'Search names, aliases or designations. Each gap is the shortest difference in ecliptic longitude from a natal planet or angle. A longitude conjunction can be far apart in the sky. Select a star to mark matching wheels.' : p.mode === 45 ? 'Dates follow the selected civil time zone and browser calendar conventions. Days start at midnight. Choose a day for local noon or a lunar phase for its calculated instant.' : p.mode >= 42 ? guides17[p.mode - 42] : guide16[p.mode - 30]);
 				para(p.caption.textContent);
 				for (const item of p.list || [])
 					on(item.text, () => {
@@ -8380,6 +8391,7 @@
 			'Birth time study': ['Wheel', 'Wheel', 'Rectification'],
 			'Zodiac comparison': ['Wheel', 'Wheel', 'Positions', 'Positions'],
 			Jyotish: ['Rashi', 'Navamsa', 'Nakshatras', 'Vimshottari'],
+			'Rising times': ['Rising times','Wheel'],
 			Daylight: ['Sunrise year','Sky Dome'],
 			'Horizon atlas': ['Sky Dome', 'Sky Sphere', 'Horizon', 'Local Space'],
 			'World sky': ['Cartography', 'Local Space', 'Rise and set'],
@@ -8414,7 +8426,8 @@
 			'Stars',
 			'Tarot decans',
 			'European square',
-			'Sunrise year'
+			'Sunrise year',
+			'Rising times'
 		];
 		let saved7 = {},
 			cardPrefs = {},
@@ -8737,6 +8750,7 @@
 						p.hits = [];
 					}
 					reset();
+					if (!kinds && name==='Rising times') p.natalOnly=true;
 					if (!kinds && name === 'Zodiac comparison') {
 						p.zodiac16 = i % 2 ? 'Lahiri' : 'Tropical';
 						p.natalOnly = true;
@@ -9927,7 +9941,99 @@
 			strip31(data.querySelector('.strip31 canvas'),state.days,index,dark);
 			p.caption.textContent=year+' · '+zone+' · '+len(d.daylight);
 		}
+		const {rising32,timeLabel32}=(()=>{
+			/*rising32.mjs*/
+			return {rising32,timeLabel32};
+		})();
+		const drawRising32=(()=>{
+			/*risingDial32.mjs*/
+			return risingDial32;
+		})();
+		function risingPane32(p){
+			const data=p.data,zone=chartData.zone||'UTC',lat=+chartData.lat,lng=+chartData.lng;
+			const key=[zone,chartData.lat,chartData.lng,frame16].join('/');
+			let s=p.dial32;
+			if(!s||s.key!==key||moment<s.rows[0].at||moment>=s.rows[11].end||!data.querySelector('.asc32')){
+				const missing=chartData.lat===''||chartData.lng==='';
+				const rows=missing?null:rising32(moment,lat,t=>sw.houses_ex(t,2|flags16(),lat,lng,'E').ascmc[0]);
+				if(!rows){
+					p.dial32=null;
+					data.textContent=p.caption.textContent=missing?'Add a location in Birth data.':'A continuous rising cycle requires a latitude below 66.5° north or south.';
+					return;
+				}
+				const fmt=new Intl.DateTimeFormat('en-GB',{timeZone:zone,day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+				for(const r of rows){
+					r.name=fullSigns[r.index];r.glyph=sign[r.index];
+					r.startLabel=fmt.format(date(r.at));
+					r.endLabel=fmt.format(date(r.end));
+				}
+				const cells=[['Sign','Starts UTC','Ends UTC','Minutes'],...rows.map(r=>[r.name,date(r.at).toISOString(),date(r.end).toISOString(),r.minutes.toFixed(2)])];
+				s=p.dial32={key,rows,cells,selected:-1,hover:-1};
+				data.innerHTML='<div class="asc32"><h3></h3><small role="status"></small>'+
+					'<canvas tabindex="0" aria-label="Rising times dial. Use arrow keys to rotate and the sign buttons below to explore."></canvas>'+
+					'<div class="switch27"><button data-move32>Go to start</button><button data-current32>Rising now</button><button data-reset32>Reset view</button></div>'+
+					'<div class="signs32">'+rows.map(r=>'<button data-pick32="'+r.index+'" title="'+r.startLabel+' – '+r.endLabel+'"><b>'+r.glyph+' '+r.name+'</b><br>'+timeLabel32(r.minutes)+'</button>').join('')+'</div>'+
+					'<p>Height shows time on the eastern horizon. Drag to rotate. Select a sign to see its local times.</p></div>';
+				const canvas=data.querySelector('canvas');
+				s.paint=()=>{
+					const {rows,active,selected,hover}=s;
+					const i=hover>=0?hover:selected>=0?selected:active;
+					const row=rows[i];
+					s.hit=drawRising32(canvas,rows,{roll:p.roll,tilt:p.yaw,dark,active,selected:selected>=0?selected:active,hover});
+					data.querySelector('h3').textContent=row.name+' · '+timeLabel32(row.minutes);
+					data.querySelector('small').textContent=row.startLabel+' – '+row.endLabel+' · '+zone;
+					const chosen=rows[selected>=0?selected:active];
+					const move=data.querySelector('[data-move32]');
+					move.textContent='Go to '+chosen.name;
+					move.disabled=chosen.at<lo||chosen.at>hi;
+					data.querySelector('[data-current32]').textContent='AC · '+rows[active].name;
+					for(const b of data.querySelectorAll('[data-pick32]'))b.setAttribute('aria-pressed',String(+b.dataset.pick32===(selected>=0?selected:active)));
+				};
+				const pick=i=>{s.hover=-1;s.selected=i;s.paint()};
+				for(const b of data.querySelectorAll('[data-pick32]'))b.onclick=()=>pick(+b.dataset.pick32);
+				data.querySelector('[data-current32]').onclick=()=>pick(-1);
+				data.querySelector('[data-reset32]').onclick=()=>{p.roll=0;p.yaw=34;pick(-1)};
+				data.querySelector('[data-move32]').onclick=()=>{
+					remember8();
+					const row=rows[s.selected>=0?s.selected:s.active];
+					s.selected=-1;
+					time8(p,row.at+1/86400);
+				};
+				let drag;
+				canvas.onpointerdown=e=>{
+					stop();canvas.setPointerCapture(e.pointerId);
+					drag={x:e.clientX,y:e.clientY,roll:p.roll,yaw:p.yaw};
+				};
+				canvas.onpointermove=e=>{
+					if(drag){
+						p.roll=drag.roll+(e.clientX-drag.x)*.65;
+						p.yaw=clamp(drag.yaw-(e.clientY-drag.y)*.4,15,80);
+						s.hover=-1;s.paint();
+					}else{
+						const i=s.hit(e.offsetX,e.offsetY);
+						if(s.hover!==i){s.hover=i;s.paint()}
+					}
+				};
+				canvas.onpointerup=e=>{
+					if(drag&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<5)pick(s.hit(e.offsetX,e.offsetY));
+					drag=null;
+				};
+				canvas.onlostpointercapture=()=>{drag=null};
+				canvas.onpointerleave=()=>{if(s.hover>=0){s.hover=-1;s.paint()}};
+				canvas.onkeydown=e=>{
+					if(!e.key.startsWith('Arrow'))return;
+					e.preventDefault();e.stopPropagation();
+					p.roll+=e.key==='ArrowRight'?10:e.key==='ArrowLeft'?-10:0;
+					p.yaw=clamp(p.yaw+(e.key==='ArrowUp'?5:e.key==='ArrowDown'?-5:0),15,80);s.paint();
+				};
+			}
+			s.active=s.rows.findIndex(r=>moment>=r.at&&moment<r.end);
+			const cache=[s.active,data.clientWidth,data.clientHeight,dark,devicePixelRatio,p.roll,p.yaw].join('/');
+			if(cache!==s.cache){s.cache=cache;s.paint()}
+			p.caption.textContent=frame16+' · '+s.rows[s.active].name+' rising · '+(p.natalOnly?'Birth':stamp(moment));
+		}
 		function dataPane7(p, sky, colors) {
+			if (p.mode===50) return risingPane32(p);
 			if (p.mode === 49) return sunrisePane31(p);
 			if (p.mode === 48) return europeanPane28(p,sky,colors);
 			if (p.mode === 47) return tarotPane25(p,sky);

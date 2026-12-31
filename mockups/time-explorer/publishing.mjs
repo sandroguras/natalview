@@ -69,7 +69,7 @@ export function planetRows18(points, houses, names, signs, derived) {
 export function download18(blob, extension) {
 	const url = URL.createObjectURL(blob);
 	const a = document.createElement('a');
-	a.download = 'NatalView-V31.' + extension;
+	a.download = 'NatalView-V32.' + extension;
 	a.href = url;
 	a.click();
 	setTimeout(() => URL.revokeObjectURL(url), 30000);

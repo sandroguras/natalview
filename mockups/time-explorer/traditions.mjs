@@ -203,6 +203,7 @@ export function supports16(p) {
 		(traditions16.includes(p.kind) ||
 			[
 				'European square',
+				'Rising times',
 				'Tarot decans',
 				'Stars',
 				'Wheel',
