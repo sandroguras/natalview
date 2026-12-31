@@ -1,4 +1,4 @@
-# NatalView Time Explorer V60
+# NatalView Time Explorer V61
 
 Standalone English prototype. It is outside the SvelteKit application and its deployment routes. From the repository root with the locked npm dependencies installed, run
 
@@ -8,6 +8,12 @@ node --test mockups/time-explorer/*.test.mjs
 ```
 
 Open `.cache/Time-Explorer.html` locally. An optional first argument to the build script changes the output path. Edit `explorer.html` and the calculation modules here. The builder substitutes the marked comments with the modules, NatalView tokens, fonts, Three.js and the bundled Swiss Ephemeris engine and data. The generated file works offline.
+
+## V61 Cosmic rain
+
+**Rain on your life** plots gravitational-wave candidates between birth and today. The catalog covers September 2015 to November 2025. Switch to O1 + O2 for the original eleven events, filter by network signal-to-noise ratio, or zoom to the observed years. Rotate the timeline, play arrivals in chronological order, select an event and set the chart clock. Export includes the filtered rows. Ages use Julian years of 365.25 days.
+
+Data from the [Gravitational Wave Open Science Center](https://gwosc.org/eventapi/html/GWTC/) and [GWTC-6.0](https://gwosc.org/eventapi/html/GWTC-6.0/) via [Cardiff Gravity](https://data.cardiffgravity.org/gwcat-data/data/data.json), snapshot dated 17 December 2026. Credit LIGO Scientific Collaboration, Virgo Collaboration and KAGRA, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The offline extract retains the 492 GWTC rows, excluding GraceDB alerts. It groups GWTC-6.0 under O4c according to its release and uses GPS arrival times converted to UTC. Heights use the median redshift in a flat matter and cosmological constant model with H₀ = 67.7 km/s/Mpc and Ωₘ = 0.31. These are approximate travel times. The 142 events lacking redshift appear on the floor only.
 
 ## V60 Earth tides
 
