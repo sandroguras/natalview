@@ -5,6 +5,7 @@
 	import type { Chart } from '$lib/astro/types';
 	import { i18n } from '$lib/i18n/locale.svelte';
 	import { LOCALE_INFO } from '$lib/i18n/locales';
+	import TimelineRange from '$lib/transits/TimelineRange.svelte';
 	import { GRAHA_GLYPHS } from '$lib/vedic/glyphs';
 
 	interface Props {
@@ -97,18 +98,16 @@
 					</span>
 				{/each}
 			</div>
-			<input
-				type="range"
-				min="0"
+			<TimelineRange
+				min={0}
 				max={days - 1}
-				step="1"
 				value={elapsed}
-				aria-label={copy.title}
-				aria-valuetext={format.format(instant(cursor)) +
+				label={copy.title}
+				valueText={format.format(instant(cursor)) +
 					' UTC · ' +
 					name(now.major.ruler) +
 					(now.minor ? ' · ' + name(now.minor.ruler) : '')}
-				oninput={(e) => choose(monthStart(start + e.currentTarget.valueAsNumber))}
+				oninput={(day) => choose(monthStart(start + day))}
 			/>
 		</div>
 
@@ -206,11 +205,15 @@
 		background: var(--glow);
 		border-color: var(--metal);
 	}
-	:is(button, input):focus-visible {
+	button:hover {
+		transform: none;
+	}
+	button:focus-visible {
 		outline: 2px solid var(--metal);
 		outline-offset: 2px;
 	}
 	.track {
+		--range-surface: var(--panel);
 		margin-block: 1rem;
 	}
 	.bar {
@@ -229,21 +232,12 @@
 		text-align: center;
 	}
 	.bar span + span {
-		border-left: 1px solid var(--line);
+		border-inline-start: 1px solid var(--line);
 	}
 	.bar .active {
 		color: var(--metal);
 		background: var(--glow);
 		box-shadow: inset 0 -0.1875rem var(--metal);
-	}
-	input {
-		display: block;
-		width: 100%;
-		min-width: 0;
-		min-height: 2.75rem;
-		margin: 0;
-		accent-color: var(--metal);
-		cursor: pointer;
 	}
 	.columns {
 		display: grid;

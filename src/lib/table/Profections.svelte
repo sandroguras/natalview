@@ -2,6 +2,8 @@
 	import Firdaria from './Firdaria.svelte';
 	import { BODY_GLYPHS, SIGN_GLYPHS } from '$lib/astro/glyphs';
 	import { useSky } from '$lib/transits/context';
+	import TimelineChevron from '$lib/transits/TimelineChevron.svelte';
+	import TimelineRange from '$lib/transits/TimelineRange.svelte';
 	import { cursorAt, fromMinute, monthStart, toMinute } from '$lib/astro/profectionCursor';
 	import { birthday, MAX_PROFECTION_AGE, profectionYear, type ProfectionPeriod } from '$lib/astro/profections';
 	import type { Chart } from '$lib/astro/types';
@@ -110,7 +112,7 @@
 	{:else}
 		<div class="nav">
 			<button type="button" aria-label={copy.previous} disabled={age === 0} onclick={() => choose(age - 1)}>
-				‹
+				<TimelineChevron to="earlier" />
 			</button>
 			<button type="button" onclick={() => choose(null)}>{copy.current}</button>
 			<button
@@ -119,7 +121,7 @@
 				disabled={age === MAX_PROFECTION_AGE}
 				onclick={() => choose(age + 1)}
 			>
-				›
+				<TimelineChevron to="later" />
 			</button>
 		</div>
 		<div class="scrub">
@@ -150,16 +152,13 @@
 						<span class="sym" class:active={cursor.part === i}>{SIGN_GLYPHS[span.sign]}</span>
 					{/each}
 				</div>
-				<input
-					type="range"
-					min="0"
+				<TimelineRange
+					min={0}
 					max={(year.end - year.start) * 1440 - 1}
 					value={elapsed}
-					aria-label={copy.months}
-					aria-valuetext={format.format(instant(year.start + elapsed / 1440)) +
-						' UTC · ' +
-						m.signs[month.sign]}
-					oninput={(e) => (selected = year.start + e.currentTarget.valueAsNumber / 1440)}
+					label={copy.months}
+					valueText={format.format(instant(year.start + elapsed / 1440)) + ' UTC · ' + m.signs[month.sign]}
+					oninput={(minutes) => (selected = year.start + minutes / 1440)}
 				/>
 			</div>
 		</div>
@@ -234,7 +233,7 @@
 		display: none;
 	}
 	.summary-value {
-		margin-left: auto;
+		margin-inline-start: auto;
 		font: 500 0.9375rem var(--sans);
 		color: var(--metal);
 	}
@@ -263,7 +262,11 @@
 		padding-inline: 0.75rem;
 	}
 	.nav button[aria-label] {
-		font-size: 1.375rem;
+		display: grid;
+		place-items: center;
+	}
+	button:hover {
+		transform: none;
 	}
 	button[aria-pressed='true'],
 	button:enabled:hover {
@@ -313,6 +316,7 @@
 		font: 1rem var(--sans);
 	}
 	.track {
+		--range-surface: var(--panel);
 		flex: 1 1 22rem;
 		min-width: 0;
 	}
@@ -383,7 +387,7 @@
 		}
 		.summary-value {
 			grid-column: 1;
-			margin-left: 0;
+			margin-inline-start: 0;
 		}
 		.chevron {
 			grid-column: 2;

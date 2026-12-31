@@ -43,19 +43,19 @@ The homepage listing describes SkyStudio as a browser instrument. No result conf
 
 **For all three:** calculate locally, send no birth data, translate all 13 locales, and check keyboard use, both themes and 320px.
 
-## Design fixes
+## Design findings from V87, addressed locally in V93
 
 | Priority | Inconsistency | Fix |
 | --- | --- | --- |
 | P2 | `Profections.svelte:149` uses a native slider; `SkyBar.svelte:194` has a custom one | Share SkyBar's track, thumb and focus styles |
-| P2 | Map city reading (`+page.svelte:845`) has a custom button and static 0.6875rem privacy text | Reuse `ReadingPrivacy`; match `ReadingButton`'s 1rem label and 3.125rem height. Already open |
+| P2 | Map city reading (`+page.svelte:845`) has a custom button and static 0.6875rem privacy text | Reuse `ReadingPrivacy`; match `ReadingButton`'s 1rem label and 3.125rem height. |
 | P2 | `SkyBar.svelte:70` has an unnamed `role="group"` | Add a localized accessible name |
 | P3 | Profections uses text arrows (`:108–119`); SkyBar draws SVG chevrons | Share the SVG chevron |
 | P3 | Profections buttons inherit the 1px hover lift (`app.css:227`); SkyBar cancels it | Set `transform: none` |
-| P3 | Select chevrons (`app.css:247–258`) use old colours. Already open | Dark: `#b8bdce`, active `#f1c484`. Light: `#615d66`, active `#a04227` |
+| P3 | Select chevrons (`app.css:247–258`) use old colours. | Dark: `#b8bdce`, active `#f1c484`. Light: `#615d66`, active `#a04227` |
 | P3 | Map hard-codes radii at `:1182`, `:1306`, `:1325`, `:1375`, `:1497` | Map each to a shared radius token |
 
-**Next step** Build Firdaria as a sibling of Profections, sharing one cursor and slider. That also resolves the first design fix.
+The V90 panel shares its cursor with profections. V93 unified the slider styling.
 
 ## V90 local implementation
 
@@ -82,3 +82,9 @@ The [Astrocogy pattern listing](https://astrocogy.com/astrology/aspect-patterns)
 Open **Aspect patterns** below a single chart. The panel uses the Sun through Pluto. Major links come from the natal chart and respect its settings. The separate orb control applies to 72°, 135°, 144° and 150° links. Off removes these links without changing the birth chart. A grand cross suppresses its component T-squares. Select a figure to isolate it, focus an aspect to highlight its endpoints, or tap to pin it.
 
 Claude implemented the detector, figure tests, translations, panel and SVG wheel. Codex integrated them and checked a synthetic 18 November 2000 noon UTC chart. Mars, Jupiter and Neptune form a grand trine. Mercury, Venus and Jupiter form a Yod at 2°. Turning the extra angles off removes the Yod and preserves the trine. Chart-level tests cover disabled aspects and unknown birth time. Chrome checks covered all 13 locales, unknown time, keyboard selection, edge counts and touch controls at 320px.
+
+## V93 local design review
+
+Claude extracted TimelineRange and TimelineChevron, named the sky switch group and stabilized hover behavior. The sky date, profection and Firdaria ranges share the same keyboard-accessible input. Date step buttons for transits, profections and returns use the same chevrons. Codex aligned the select icons with each theme’s dim and metal colours.
+
+Claude integrated ReadingButton and ReadingPrivacy in Map city details. Map themes still select the topic. Map controls and panels use the shared radius tokens. Chrome checks covered Natal, Match, Vedic and Map with German text, light and dark themes and widths of 320, 768, 844 and 1450 pixels. The local browser test simulated reading availability and intercepted the city request before transmission. It checked the request mode, topic, chart, city fields and absence of the synthetic birth date and birthplace. No live reading was requested.

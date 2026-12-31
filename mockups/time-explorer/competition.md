@@ -65,8 +65,8 @@ Static findings refer to the V77 source at 6d2b507. Runtime checks below were pe
 | P2 addressed in V86 | Prototype pane headers, layer and probe controls | Chrome measured 36px headers and a 29px Layers summary before the change. Touch controls now reach 44px at 844 × 390, 768 × 1024 and 320 × 780. Timing retained a visible canvas and all three headers fit. |
 | P2 addressed in V86 | Map city back control | Chrome measured 20px height before the change and 44px on touch after it. English and German city details opened and closed by keyboard on all three touch sizes and desktop. |
 | P2 addressed in V78 | Timeline type and palette in `tracks77.mjs` | The renderer now uses embedded Instrument Sans, theme tokens and a tested 11px text minimum. Optional detail is omitted when space runs out. |
-| P3 open | Shipping select chevrons in `src/app.css` around line 246 | Embedded SVG strokes use older colours. Compare against current dim and metal tokens at rest, on hover and with keyboard focus in both themes. |
-| P3 open | Shipping Map city reading around line 845 | Compare custom text and action against ReadingPrivacy and ReadingButton in Natal, Match and Vedic. Reuse shared disclosure behaviour while preserving city-specific wording. Verify keyboard access and what information leaves the browser. |
+| P3 addressed in V93 | Shipping select chevrons in `src/app.css` around line 246 | Embedded SVG strokes use older colours. Compare against current dim and metal tokens at rest, on hover and with keyboard focus in both themes. |
+| P3 addressed in V93 | Shipping Map city reading around line 845 | Compare custom text and action against ReadingPrivacy and ReadingButton in Natal, Match and Vedic. Reuse shared disclosure behaviour while preserving city-specific wording. Verify keyboard access and what information leaves the browser. |
 
 ### V86 follow-up from Claude
 

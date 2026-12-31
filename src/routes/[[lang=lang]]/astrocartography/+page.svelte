@@ -56,10 +56,11 @@
 	import ActionMenus from '$lib/result/ActionMenus.svelte';
 	import AddPairButton from '$lib/result/AddPairButton.svelte';
 	import BotLink from '$lib/result/BotLink.svelte';
+	import ReadingButton from '$lib/result/ReadingButton.svelte';
 	import ReadingView from '$lib/result/ReadingView.svelte';
 	import { ReadingSession, type AnyTopic } from '$lib/reading/session.svelte';
 	import type { CityPayload } from '$lib/reading/types';
-	import { openReadingView, setReadingSession } from '$lib/reading/view';
+	import { setReadingSession } from '$lib/reading/view';
 	import { onScreen } from '$lib/share/current.svelte';
 	import type { ShareState } from '$lib/share/link';
 	import type { Pictures } from '$lib/share/prepared';
@@ -755,11 +756,6 @@
 	$effect(() => {
 		if (citySource) reading.setSource(citySource, i18n.locale);
 	});
-	function readCity(e: MouseEvent) {
-		if (!citySource) return;
-		reading.start(theme, 'top');
-		openReadingView(e.currentTarget as HTMLElement);
-	}
 	/** Another theme picked inside the reading view: that theme's reading of the same city. */
 	function pickReading(t: AnyTopic) {
 		reading.start(t, 'view');
@@ -842,10 +838,20 @@
 		{#if readingAccess.available && citySource}
 			<ChineseStyle />
 			<!-- What the city may bring, written by DeepSeek from its lines and the reader's chart. -->
-			<button type="button" class="read" onclick={readCity}>
-				{reading.has(theme) ? am.reading.open : am.reading.get}<span>{msg.reading.sub(am.themes[theme])}</span>
-			</button>
-			<p class="privacy">{am.reading.privacy}</p>
+			<div class="read">
+				<!-- No focus picker: the theme pills over the map choose the topic. -->
+				<ReadingButton
+					mode="single"
+					topics={THEME_KEYS}
+					topic={theme}
+					topicName={(t) => am.themes[t]}
+					place="top"
+					focus={false}
+					labels={am.reading}
+					sub={msg.reading.sub(am.themes[theme])}
+					privacy={am.reading.privacy}
+				/>
+			</div>
 		{/if}
 	</div>
 {/snippet}
@@ -1179,7 +1185,7 @@
 		flex: 1;
 		min-height: 0;
 		border: 1px solid var(--line);
-		border-radius: 0.875rem;
+		border-radius: var(--menu-radius);
 		overflow: hidden;
 		background: var(--bg2);
 	}
@@ -1303,7 +1309,7 @@
 		margin: 1rem 0 0;
 		padding: 0.875rem 1rem;
 		border: 1px solid var(--metal);
-		border-radius: 0.375rem;
+		border-radius: var(--menu-radius);
 	}
 	.need p {
 		margin: 0 0 0.625rem;
@@ -1322,7 +1328,7 @@
 		flex-direction: column;
 		background: var(--panel);
 		border: 1px solid color-mix(in srgb, var(--line) 55%, transparent);
-		border-radius: 1.125rem;
+		border-radius: var(--menu-radius);
 		box-shadow: 0 1.25rem 4rem -1rem #24183214;
 		padding: 1.875rem 1.875rem 1.625rem;
 	}
@@ -1372,7 +1378,7 @@
 		min-height: 2.5rem;
 		padding: 0.375rem 0.5rem;
 		border: 0;
-		border-radius: 0.375rem;
+		border-radius: var(--control-radius);
 		background: none;
 		color: var(--ink);
 		text-align: left;
@@ -1494,7 +1500,7 @@
 	.why {
 		border: 1px solid var(--line);
 		border-left: 3px solid var(--metal);
-		border-radius: 0.5rem;
+		border-radius: var(--menu-radius);
 		padding: 0.75rem 0.875rem;
 		background: var(--panel);
 	}
@@ -1561,32 +1567,9 @@
 		color: var(--dim);
 		line-height: 1.45;
 	}
-	/* The city reading: the gold button the chart pages have, under the reasons. */
+	/* The city reading: the chart pages' reading button, under the reasons. */
 	.read {
-		width: 100%;
 		margin-top: 0.875rem;
-		padding: 0.75rem;
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		gap: 2px;
-		background: var(--metal);
-		border: 1px solid var(--metal);
-		color: var(--btn-ink);
-		font: 600 0.875rem var(--sans);
-		text-align: center;
-	}
-	.read span {
-		font-weight: 400;
-		font-size: 0.6875rem;
-		opacity: 0.8;
-	}
-	.why .privacy {
-		margin: 0.5rem 0 0;
-		color: var(--faint);
-		font-size: 0.6875rem;
-		line-height: 1.45;
-		text-align: center;
 	}
 	/* On a map for two: whose lines (¹ the first person, ² the second). */
 	.why .who {

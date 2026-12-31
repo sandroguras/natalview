@@ -10,6 +10,8 @@
 	import { i18n } from '$lib/i18n/locale.svelte';
 	import { SKY_MAX_DAY, SKY_MIN_DAY, type SkyState } from './skyState.svelte';
 	import { fullDate, jdToDate, monthYear, relativeDay } from './text';
+	import TimelineChevron from './TimelineChevron.svelte';
+	import TimelineRange from './TimelineRange.svelte';
 
 	/**
 	 * Under the wheel: the switch between the plain birth chart and the chart with a day's sky around it, and while the
@@ -56,18 +58,11 @@
 	}
 </script>
 
-<!-- The same drawn chevron as the page's "to the table" button, so it sits in the middle of its box (a ‹ glyph sits low). -->
-{#snippet chevron(d: string)}
-	<svg viewBox="0 0 24 24" aria-hidden="true">
-		<path {d} fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-	</svg>
-{/snippet}
-
 <svelte:document onvisibilitychange={refresh} />
 <svelte:window onpageshow={refresh} onfocus={refresh} />
 
 <div class="bar">
-	<div class="switch" role="group">
+	<div class="switch" role="group" aria-label={m.sky.yourSky}>
 		<button type="button" class:on={!sky.on} aria-pressed={!sky.on} onclick={onturnoff}>{m.sky.birthChart}</button>
 		<button type="button" class:on={sky.on} aria-pressed={sky.on} onclick={turnOn}>{m.sky.withSky}</button>
 	</div>
@@ -81,18 +76,15 @@
 					aria-label={m.sky.prevDay}
 					onclick={() => setDay(sky.day - 1, 'step')}
 				>
-					{@render chevron('M15 6l-6 6 6 6')}
+					<TimelineChevron to="earlier" />
 				</button>
-				<input
-					type="range"
+				<TimelineRange
 					min={SKY_MIN_DAY}
 					max={SKY_MAX_DAY}
-					step="1"
 					value={sky.day}
-					aria-label={m.sky.date}
-					aria-valuetext={date}
-					style:--fill="{((sky.day - SKY_MIN_DAY) / (SKY_MAX_DAY - SKY_MIN_DAY)) * 100}%"
-					oninput={(e) => setDay(+e.currentTarget.value, 'slider')}
+					label={m.sky.date}
+					valueText={date}
+					oninput={(day) => setDay(day, 'slider')}
 					onkeydown={onKey}
 				/>
 				<button
@@ -101,7 +93,7 @@
 					aria-label={m.sky.nextDay}
 					onclick={() => setDay(sky.day + 1, 'step')}
 				>
-					{@render chevron('M9 6l6 6-6 6')}
+					<TimelineChevron to="later" />
 				</button>
 			</div>
 			<p class="ends" aria-hidden="true">
@@ -185,68 +177,6 @@
 		border-radius: var(--control-radius);
 		background: transparent;
 		color: var(--ink);
-	}
-	.step svg {
-		width: 1.125rem;
-		height: 1.125rem;
-	}
-	/* The site's own slider, the same in every browser and theme: a hairline track, gold up to the thumb. */
-	input[type='range'] {
-		-webkit-appearance: none;
-		appearance: none;
-		width: 100%;
-		height: 2.75rem;
-		margin: 0;
-		background: transparent;
-		cursor: pointer;
-	}
-	input[type='range']::-webkit-slider-runnable-track {
-		height: 0.25rem;
-		border-radius: 0.125rem;
-		background:
-			linear-gradient(var(--metal), var(--metal)) 0 / var(--fill, 0%) 100% no-repeat,
-			var(--line);
-	}
-	input[type='range']::-webkit-slider-thumb {
-		-webkit-appearance: none;
-		width: 1.125rem;
-		height: 1.125rem;
-		margin-top: -0.4375rem;
-		border-radius: 50%;
-		background: var(--metal);
-		border: 2px solid var(--bg);
-		box-shadow: 0 0 0 1px var(--metal);
-	}
-	input[type='range']::-moz-range-track {
-		height: 0.25rem;
-		border-radius: 0.125rem;
-		background: var(--line);
-	}
-	input[type='range']::-moz-range-progress {
-		height: 0.25rem;
-		border-radius: 0.125rem;
-		background: var(--metal);
-	}
-	input[type='range']::-moz-range-thumb {
-		width: 1.125rem;
-		height: 1.125rem;
-		border-radius: 50%;
-		background: var(--metal);
-		border: 2px solid var(--bg);
-		box-shadow: 0 0 0 1px var(--metal);
-	}
-	input[type='range']:focus-visible {
-		outline: none;
-	}
-	input[type='range']:focus-visible::-webkit-slider-thumb {
-		box-shadow:
-			0 0 0 1px var(--metal),
-			0 0 0 0.3125rem color-mix(in srgb, var(--metal) 30%, transparent);
-	}
-	input[type='range']:focus-visible::-moz-range-thumb {
-		box-shadow:
-			0 0 0 1px var(--metal),
-			0 0 0 0.3125rem color-mix(in srgb, var(--metal) 30%, transparent);
 	}
 	.ends {
 		display: flex;

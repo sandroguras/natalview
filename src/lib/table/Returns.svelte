@@ -8,6 +8,7 @@
 	import type { Chart } from '$lib/astro/types';
 	import { i18n } from '$lib/i18n/locale.svelte';
 	import { LOCALE_INFO } from '$lib/i18n/locales';
+	import TimelineChevron from '$lib/transits/TimelineChevron.svelte';
 
 	interface Request {
 		body: ReturnBody;
@@ -175,10 +176,12 @@
 			<!-- aria-disabled rather than disabled: a button that switches off under the finger keeps keyboard focus. -->
 			<div class="nav">
 				<button type="button" aria-label={copy.earlier} aria-disabled={!before.length} onclick={earlier}>
-					‹
+					<TimelineChevron to="earlier" />
 				</button>
 				<button type="button" onclick={today}>{m.sky.today}</button>
-				<button type="button" aria-label={copy.later} aria-disabled={!after.length} onclick={later}>›</button>
+				<button type="button" aria-label={copy.later} aria-disabled={!after.length} onclick={later}>
+					<TimelineChevron to="later" />
+				</button>
 			</div>
 		</div>
 
@@ -300,7 +303,11 @@
 		border: 1px solid var(--line);
 	}
 	.nav button[aria-label] {
-		font-size: 1.375rem;
+		display: grid;
+		place-items: center;
+	}
+	button:hover {
+		transform: none;
 	}
 	button[aria-pressed='true'],
 	button:not([aria-disabled='true']):hover {
@@ -311,7 +318,6 @@
 	button[aria-disabled='true'] {
 		opacity: 0.5;
 		cursor: default;
-		transform: none;
 	}
 	:is(summary, button, select, input):focus-visible {
 		outline: 2px solid var(--metal);
