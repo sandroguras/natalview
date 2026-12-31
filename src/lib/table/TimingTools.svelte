@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { TOOL_KEYS } from './timingShortcuts';
 	import { i18n } from '$lib/i18n/locale.svelte';
 	import { togglePin, TIMING_TOOLS, type TimingTool } from './timingPins';
 	let {
@@ -63,13 +64,17 @@
 		class="launch"
 		type="button"
 		data-tool={id}
+		aria-keyshortcuts={TOOL_KEYS[id]}
 		aria-current={current === id ? 'true' : undefined}
 		aria-label={compact ? labels[id] : undefined}
-		title={compact ? labels[id] : undefined}
+		title={labels[id] + ' · ' + TOOL_KEYS[id]}
 		onclick={() => choose(id)}
 	>
 		<svg viewBox="0 0 24 24" aria-hidden="true"><path d={icons[id]} /></svg>
-		{#if !compact}{labels[id]}{/if}
+		{#if !compact}
+			<span>{labels[id]}</span>
+			<kbd aria-hidden="true">{TOOL_KEYS[id]}</kbd>
+		{/if}
 	</button>
 {/snippet}
 {#snippet group(title: string, items: TimingTool[])}
@@ -142,6 +147,18 @@
 	}
 	.launch {
 		width: 100%;
+		gap: 0.5rem;
+	}
+	.launch span {
+		min-width: 0;
+	}
+	kbd {
+		margin-inline-start: auto;
+		color: var(--dim);
+		font: 500 0.8125rem var(--mono);
+	}
+	.launch:is(:hover, :focus-visible, [aria-current='true']) kbd {
+		color: var(--metal);
 	}
 	.pin {
 		justify-content: center;

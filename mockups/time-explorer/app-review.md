@@ -340,3 +340,9 @@ The timing overview now shows the current annual and monthly profection rulers. 
 Chrome checks passed for 13 locales plus an unknown-time chart, keyboard focus, touch navigation, exact agreement between displayed targets and selected timestamps, linked wheels and method switches. The narrow Russian layout now wraps the timestamp as a unit. Verify passed with 2705 tests and 45 skipped. Build and diff checks passed.
 
 Local handoff from Codex. Next check expanded rail navigation and shortcuts with pinned tools and focus in fields.
+
+## V116 · Tool shortcuts
+
+The left timing tray and pinned rail accept digits 1–9 and 0 while their buttons have focus. Arrow keys, Home and End move between tools. Digits stay stable across pins and unavailable tools. Inputs and unrelated panes keep their native keys. Chrome passed 14 shortcut and 14 rail flows. Verify passed with 2708 tests and 45 skipped. Build passed.
+
+Local handoff from Codex. The next milestone moves the timing workspace out of the calculator.

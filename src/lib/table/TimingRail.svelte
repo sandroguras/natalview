@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { toolKeydown } from './timingShortcuts';
 	import type { Snippet } from 'svelte';
 	import { i18n } from '$lib/i18n/locale.svelte';
 
@@ -26,6 +27,7 @@
 	}
 
 	function onkeydown(e: KeyboardEvent) {
+		if (side === 'left') toolKeydown(e);
 		if (e.key !== 'Escape' || e.defaultPrevented) return;
 		e.preventDefault();
 		unpin();

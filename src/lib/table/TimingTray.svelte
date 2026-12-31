@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { toolKeydown } from './timingShortcuts';
 	import type { Snippet } from 'svelte';
 	import { i18n } from '$lib/i18n/locale.svelte';
 
@@ -68,6 +69,7 @@
 <dialog
 	bind:this={dialog}
 	class="tray"
+	onkeydown={side === 'left' ? toolKeydown : undefined}
 	class:right={side === 'right'}
 	aria-labelledby="{id}-title"
 	onpointerdown={(e) => (pressedOutside = e.target === e.currentTarget)}
