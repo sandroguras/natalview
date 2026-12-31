@@ -181,6 +181,7 @@ export function controls13({ get, views, open, method, tools, recent, clock }) {
 			['△', 'Method', 'method'],
 			['☉', 'Zodiac', 'zodiac'],
 			['◎', 'Rings', 'rings'],
+			['◇', 'European square', 48],
 			['⚙', 'View options', 'options'],
 			['◐', 'Light / dark', 'theme']
 		],

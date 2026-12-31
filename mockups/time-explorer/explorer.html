@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" data-theme="dark">
 	<meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>
-		Time Explorer V27 · NatalView
+		Time Explorer V28 · NatalView
 	</title>
 	<style>
 		/*TOKENS*/
@@ -3557,6 +3557,20 @@
 		.pane7.active15 {
 			border-color: var(--metal);
 		}
+		#wheel15 .shape28 {width:100%;margin-top:8px}
+		.chart27 [data-house28]:is(:focus-visible,:hover) :is(polygon,path) {
+			stroke: var(--metal);
+			stroke-width: 2;
+		}
+		.chart27 [data-house28] {cursor:pointer}
+		.square16 .chart27.zoom28 {
+			overflow:auto;
+			max-height: min(70dvh, 600px);
+			overscroll-behavior: contain;
+		}
+		.chart27.zoom28 svg {min-width: max(160%, 640px)}
+		.chart27 [data-planet28]:focus-visible rect {stroke: var(--metal)}
+		.chart27 [data-planet28]:hover {text-decoration:underline}
 		.switch27 {
 			display: flex;
 			flex-wrap: wrap;
@@ -3849,7 +3863,7 @@
 	<div id="quick10" hidden></div>
 	<main>
 		<div class="heading">
-			<h1>Time Explorer <small class="micro">V27</small></h1>
+			<h1>Time Explorer <small class="micro">V28</small></h1>
 			<div id="layouts">
 				<button id="browse9" aria-expanded="false">☰ Library</button><button id="charts10">Charts</button
 				><button id="export9">Export</button>
@@ -3860,7 +3874,7 @@
 					<option>Observatory</option>
 					<option>Research</option>
 					<option>Instruments</option>
-					<option>Cycles</option><option>Zodiac comparison</option><option>Jyotish</option><option>Horizon atlas</option><option>World sky</option><option>Timing</option><option>Birth time study</option><option>Derived charts</option><option>Almanac</option><option>Fixed stars</option><option>Calendar wheel</option><option>Tarot wheel</option><option>Planet rings</option><option>Indian charts</option>
+					<option>Cycles</option><option>Zodiac comparison</option><option>Jyotish</option><option>Horizon atlas</option><option>World sky</option><option>Timing</option><option>Birth time study</option><option>Derived charts</option><option>Almanac</option><option>Fixed stars</option><option>Calendar wheel</option><option>Tarot wheel</option><option>Planet rings</option><option>Indian charts</option><option>Square comparison</option>
 					<option>Custom</option></select
 				><select id="count7" aria-label="Panel count" hidden>
 					<option value="2">2 panes</option>
@@ -6814,7 +6828,7 @@
 			for (const other of panes)
 				if (
 					other === p ||
-					(!other.soloPlanet && !p.soloPlanet && (other.person || 0) === (p.person || 0) && other.mode === 4)
+					(!other.soloPlanet && !p.soloPlanet && (other.person || 0) === (p.person || 0) && [4,48].includes(other.mode))
 				)
 					other.house = k;
 			render();
@@ -7425,7 +7439,7 @@
 			}
 			function download(url, ext) {
 				const a = document.createElement('a');
-				a.download = 'NatalView-V27.' + ext;
+				a.download = 'NatalView-V28.' + ext;
 				a.href = url;
 				a.click();
 			}
@@ -7731,7 +7745,7 @@
 			target.replaceChildren();
 			if (p.mode >= 30) {
 				tag(p.kind);
-				para(p.mode === 47 ? 'Book T pairs 36 numbered cards with the three ten-degree divisions of each sign. Choose a date to move to solar ingress in the selected zodiac.' : p.mode === 46 ? 'Search names, aliases or designations. Each gap is the shortest difference in ecliptic longitude from a natal planet or angle. A longitude conjunction can be far apart in the sky. Select a star to mark matching wheels.' : p.mode === 45 ? 'Dates follow the selected civil time zone and browser calendar conventions. Days start at midnight. Choose a day for local noon or a lunar phase for its calculated instant.' : p.mode >= 42 ? guides17[p.mode - 42] : guide16[p.mode - 30]);
+				para(p.mode === 48 ? 'The twelve triangles follow the natal cusps, with House 1 on the left. Select a house to inspect its occupants. Transits move the planets through the natal houses.' : p.mode === 47 ? 'Book T pairs 36 numbered cards with the three ten-degree divisions of each sign. Choose a date to move to solar ingress in the selected zodiac.' : p.mode === 46 ? 'Search names, aliases or designations. Each gap is the shortest difference in ecliptic longitude from a natal planet or angle. A longitude conjunction can be far apart in the sky. Select a star to mark matching wheels.' : p.mode === 45 ? 'Dates follow the selected civil time zone and browser calendar conventions. Days start at midnight. Choose a day for local noon or a lunar phase for its calculated instant.' : p.mode >= 42 ? guides17[p.mode - 42] : guide16[p.mode - 30]);
 				para(p.caption.textContent);
 				for (const item of p.list || [])
 					on(item.text, () => {
@@ -8200,6 +8214,10 @@
         /*insights.mjs*/
 		/*instruments.mjs*/
 		/*scenes.mjs*/
+		const european28 = (() => {
+			/*european28.mjs*/
+			return european28;
+		})();
 		const square27 = (() => {
 			/*squares27.mjs*/
 			return square27;
@@ -8262,6 +8280,7 @@
 			'Tarot wheel': ['Wheel', 'Tarot decans'],
 			'Planet rings': ['Wheel','Positions'],
 			'Indian charts': ['Rashi','Navamsa'],
+			'Square comparison': ['European square','Wheel'],
 			Almanac: ['Calendars', 'Wheel', 'Moon'],
 			'Derived charts': ['Wheel', 'Connections', 'Positions'],
 			'Birth time study': ['Wheel', 'Wheel', 'Rectification'],
@@ -8298,7 +8317,8 @@
 			...timing17,
 			'Calendars',
 			'Stars',
-			'Tarot decans'
+			'Tarot decans',
+			'European square'
 		];
 		let saved7 = {},
 			cardPrefs = {},
@@ -8590,6 +8610,7 @@
 						);
 						p.cv.hidden = (p.mode > 8 && p.mode < 15)||p.mode===29||p.mode>=35;
 						data.hidden = !cv.hidden;
+						if (data.hidden) data.replaceChildren();
 						for (let b of buttons) b.hidden = cv.hidden;
 						p.key = '';
 						p.hits = [];
@@ -8598,6 +8619,10 @@
 					if (!kinds && name === 'Zodiac comparison') {
 						p.zodiac16 = i % 2 ? 'Lahiri' : 'Tropical';
 						p.natalOnly = true;
+					}
+					if (!kinds && name === 'Square comparison') {
+						p.natalOnly = true;
+						p.rings10 = ['houses'];
 					}
 					if (!kinds && name === 'Indian charts') p.north27 = i===0;
 					if (!kinds && name === 'Planet rings' && i === 0) {
@@ -8828,7 +8853,30 @@
 						render();
 						data.querySelector('[data-sign27="'+sign+'"]')?.focus({preventScroll:true});
 					};
+					const focusHouse28 = (cell) => {
+						stop();
+						remember8();
+						const planet = cell.hasAttribute('data-planet28');
+						const n = Number(cell.dataset.house28 ?? cell.dataset.inHouse28);
+						selectHouse10(p,n);
+						if (planet) {
+							const i=Number(cell.dataset.planet28);
+							if (p.soloPlanet) activate8(p,{i});
+							else select7(i);
+						}
+						data.querySelector(planet?'[data-planet28="'+cell.dataset.planet28+'"]':'[data-house28="'+n+'"]')?.focus({preventScroll:true});
+					};
 					data.onkeydown = (e) => {
+						const house = e.target.closest('[data-house28],[data-planet28]');
+						if (house) {
+							const step = {ArrowLeft:-1,ArrowRight:1,ArrowDown:1,ArrowUp:-1}[e.key];
+							if (!step && !['Enter',' '].includes(e.key)) return;
+							e.preventDefault();
+							e.stopPropagation();
+							if (step) data.querySelector('[data-house28="'+((Number(house.dataset.house28 ?? house.dataset.inHouse28)+step+11)%12+1)+'"]')?.focus();
+							else if (!e.repeat) focusHouse28(house);
+							return;
+						}
 						const sign = e.target.closest('[data-sign27]');
 						if (!sign) return;
 						const step = {ArrowLeft:-1, ArrowRight:1, ArrowDown:1, ArrowUp:-1}[e.key];
@@ -8839,6 +8887,17 @@
 						else if (!e.repeat) inspectSign27(sign);
 					};
 					data.onclick = (e) => {
+						const house = e.target.closest('[data-house28],[data-planet28]');
+						if (house) return focusHouse28(house);
+						if (e.target.closest('[data-round28]')) return p.switchView('Wheel');
+						const zoom=e.target.closest('[data-zoom28]');
+						if (zoom) {
+							p.zoom28=!p.zoom28;
+							data.querySelector('.chart27').classList.toggle('zoom28',p.zoom28);
+							zoom.setAttribute('aria-pressed',String(p.zoom28));
+							zoom.textContent=p.zoom28?'Fit':'Zoom';
+							return;
+						}
 						const sign = e.target.closest('[data-sign27]');
 						const planet = e.target.closest('[data-planet27]');
 						if (sign && planet) {
@@ -9584,7 +9643,55 @@
 			p.caption.textContent = frame16 + ' · Select a date to move the clock';
 			p.key = key;
 		}
+		function squareTheme28() {
+			return dark
+				? {bg:'#111624',line:'#53586b',metal:'#efc486',ink:'#f1eff7'}
+				: {bg:'#fffaf4',line:'#c6b9ac',metal:'#86481f',ink:'#322a27'};
+		}
+		function europeanPane28(p,sky,colors) {
+			const active = Number.isInteger(p.house) && p.house>=1 && p.house<=12 ? p.house : 1;
+			const system = systems[effectiveSystem()];
+			const controls = '<button data-round28>Round wheel</button>';
+			if (!houses) {
+				p.key = '';
+				p.data.innerHTML = '<div class="square16"><div class="switch27">'+controls+'</div><p>Add a location in Birth data to calculate houses.</p></div>';
+				p.caption.textContent = 'Location required';
+				return;
+			}
+			const planets = sky.map(({lon,speed},i)=>({
+				i,glyph:glyph[i],name:names[i],color:colors[i],retro:speed<0,
+				house:houseAt(lon),position:degrees(lon%30)+' '+zodiac(lon)
+			}));
+			const id = p.soloPlanet ? p.localPlanet : selected;
+			const title = p.natalOnly ? 'Natal' : 'Transits';
+			const subtitle=frame16+' · '+system;
+			p.caption.textContent=stamp(moment)+' · '+subtitle;
+			const key = ['square',active,id,subtitle,title,dark,...houses.cusps,...planets.map(v=>v.position+v.house+v.retro)].join('/');
+			if (p.key===key) return;
+			p.key=key;
+			const cells = Array.from({length:12},(_,i)=>{
+				const cusp = houses.cusps[i+1];
+				return {n:i+1,cusp:sign[Math.floor(cusp/30)]+ ' '+degrees(cusp%30),planets:planets.filter(v=>v.house===i+1)};
+			});
+			const svg = european28({houses:cells,active,selected:id,theme:squareTheme28(),title,subtitle});
+			const cell=cells[active-1];
+			const details='House '+active+' · '+cell.cusp+' · '+(cell.planets.map(v=>v.name).join(', ')||'No planets');
+			const old=p.data.contains(document.activeElement) ? document.activeElement.dataset : null;
+			const box = p.data.querySelector('.zoom28');
+			const scroll = box && {left:box.scrollLeft, top:box.scrollTop};
+			p.data.innerHTML = '<div class="square16"><div class="switch27">'+controls+
+				'<button data-zoom28 aria-pressed="'+!!p.zoom28+'">'+(p.zoom28?'Fit':'Zoom')+'</button>'+
+				'<button data-save27 aria-label="Download square SVG">SVG ↓</button></div><div class="chart27'+(p.zoom28?' zoom28':'')+'">'+svg+
+				'</div><p role="status">'+details+'</p></div>'+
+				planets.map(v=>'<button data-index="'+v.i+'" aria-pressed="'+(id===v.i)+'"><b style="color:'+v.color+'">'+
+					v.glyph+' '+v.name+(v.retro?' ℞':'')+'</b><small>'+v.position+' · H'+v.house+'</small></button>').join('');
+			if (scroll && p.zoom28) p.data.querySelector('.chart27').scrollTo(scroll.left,scroll.top);
+			if (old?.planet28) p.data.querySelector('[data-planet28="'+old.planet28+'"]')?.focus({preventScroll:true});
+			else if (old?.house28) p.data.querySelector('[data-house28="'+old.house28+'"]')?.focus({preventScroll:true});
+			else if (old?.index) p.data.querySelector('[data-index="'+old.index+'"]')?.focus({preventScroll:true});
+		}
 		function dataPane7(p, sky, colors) {
+			if (p.mode === 48) return europeanPane28(p,sky,colors);
 			if (p.mode === 47) return tarotPane25(p,sky);
 			if (p.mode === 46) return fixedStars23(p);
 			if (p.mode === 45) return calendarPane22(p);
@@ -9683,9 +9790,7 @@
 				body = traditionPanel16(p, {
 					core: core16,
 					square: square27,
-					theme: dark
-						? {bg:'#111624',line:'#53586b',metal:'#efc486',ink:'#f1eff7'}
-						: {bg:'#fffaf4',line:'#c6b9ac',metal:'#86481f',ink:'#322a27'},
+					theme: squareTheme28(),
 					points: pointsNatal,
 					asc: houses?.ascmc[0],
 					stamp,

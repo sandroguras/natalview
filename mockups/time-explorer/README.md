@@ -1,4 +1,4 @@
-# NatalView Time Explorer V27
+# NatalView Time Explorer V28
 
 Standalone English prototype. It is outside the SvelteKit application and its deployment routes. From the repository root with the locked npm dependencies installed, run
 
@@ -8,6 +8,12 @@ node --test mockups/time-explorer/*.test.mjs
 ```
 
 Open `.cache/Time-Explorer.html` locally. An optional first argument to the build script changes the output path. Edit `explorer.html` and the calculation modules here. The builder substitutes the marked comments with the modules, NatalView tokens, fonts, Three.js and the bundled Swiss Ephemeris engine and data. The generated file works offline.
+
+## V28 European square
+
+**Square comparison** opens a European square and round wheel side by side. From a natal or transit wheel with a location, use **Rings → European square**. **Round wheel** restores the circular layout with its saved rings. Square houses follow the natal cusps in the pane’s zodiac and house system. Transits move the planets through those natal houses. Without a chart location, the square prompts for one.
+
+Choose a triangle to see its cusp and occupants, or use the arrow keys and Enter. Select a planet to highlight it across linked panes. Use **SVG ↓** for a standalone vector chart. A saved layout remembers the selected house.
 
 ## V27 Indian charts
 

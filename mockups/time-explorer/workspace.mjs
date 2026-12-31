@@ -67,7 +67,14 @@ export function wheelEditor15(panel, p, remember, render, hasHouses, slots = 1, 
 		Detailed: ['houses', 'decans', 'rulers', 'elements']
 	};
 	panel.innerHTML =
-		'<div class="top15"><strong>Wheel layers</strong><button aria-label="Close wheel layers">×</button></div><div class="presets15"></div><h3>Chart rings</h3><div class="slot26"><select aria-label="Chart to add"></select><button type="button">Add ring</button><button type="button">Charts</button></div><h3>Inside to outside</h3><div class="order15"></div><h3>Style</h3><div class="style15"></div><button class="reset15">Reset wheel</button>';
+		'<div class="top15"><strong>Wheel layers</strong><button aria-label="Close wheel layers">×</button></div><div class="presets15"></div><button class="shape28">◇ European square</button><h3>Chart rings</h3><div class="slot26"><select aria-label="Chart to add"></select><button type="button">Add ring</button><button type="button">Charts</button></div><h3>Inside to outside</h3><div class="order15"></div><h3>Style</h3><div class="style15"></div><button class="reset15">Reset wheel</button>';
+	const shape = panel.querySelector('.shape28');
+	shape.disabled = !hasHouses || !['Natal', 'Transits'].includes(p.method.value);
+	shape.title = shape.disabled ? 'Requires a location and Natal or Transits' : 'Show twelve houses in a square';
+	shape.onclick = () => {
+		panel.close();
+		p.switchView('European square');
+	};
 	const close = panel.querySelector('button');
 	close.onclick = () => panel.close();
 	panel.onkeydown = (e) => {
