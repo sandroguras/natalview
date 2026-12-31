@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" data-theme="dark">
 	<meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>
-		Time Explorer V29 · NatalView
+		Time Explorer V30 · NatalView
 	</title>
 	<style>
 		/*TOKENS*/
@@ -3863,7 +3863,7 @@
 	<div id="quick10" hidden></div>
 	<main>
 		<div class="heading">
-			<h1>Time Explorer <small class="micro">V29</small></h1>
+			<h1>Time Explorer <small class="micro">V30</small></h1>
 			<div id="layouts">
 				<button id="browse9" aria-expanded="false">☰ Library</button><button id="charts10">Charts</button
 				><button id="export9">Export</button>
@@ -3874,7 +3874,7 @@
 					<option>Observatory</option>
 					<option>Research</option>
 					<option>Instruments</option>
-					<option>Cycles</option><option>Zodiac comparison</option><option>Jyotish</option><option>Horizon atlas</option><option>World sky</option><option>Timing</option><option>Birth time study</option><option>Derived charts</option><option>Almanac</option><option>Fixed stars</option><option>Calendar wheel</option><option>Tarot wheel</option><option>Planet rings</option><option>Indian charts</option><option>Square comparison</option><option>Relationship charts</option>
+					<option>Cycles</option><option>Zodiac comparison</option><option>Jyotish</option><option>Horizon atlas</option><option>World sky</option><option>Timing</option><option>Birth time study</option><option>Derived charts</option><option>Almanac</option><option>Fixed stars</option><option>Calendar wheel</option><option>Tarot wheel</option><option>Planet rings</option><option>Indian charts</option><option>Square comparison</option><option>Relationship charts</option><option>Planet returns</option>
 					<option>Custom</option></select
 				><select id="count7" aria-label="Panel count" hidden>
 					<option value="2">2 panes</option>
@@ -5184,7 +5184,7 @@
 					'natalOnly',
 					'tech',
 					'orbital',
-					'compare10','geo29','pair29',
+					'compare10','geo29','pair29','returns30',
 					'years10',
 					'north27', 'sign27', 'star23', 'sort23', 'orb23', 'only23', 'calendar22', 'utc22', 'linked21', 'strip18', 'trial17', 'minutes17', 'overlay16', 'points16', 'zodiac16', 'rings10', 'glow15', 'size15', 'weight15',
 					'clean10',
@@ -5295,12 +5295,13 @@
 				if (shifted17) birth += shifted17 / 1440;
 				if (p.person || shifted17 || previous16 !== frame16) refreshChart();
 				if (shifted17 || frame16 !== 'Tropical') pinned = focusEvent = preview = null;
+				p.isReturn30 = !p.natalOnly && returnTypes30.includes(p.tech) && compatible10(p.mode,p.tech);
 				p.derived21 = !p.natalOnly && methods21.includes(p.tech) && compatible10(p.mode, p.tech);
-				const natalClock =
+				const natalClock = !p.isReturn30 && (
 					p.derived21 ||
 					p.natalOnly ||
 					[9, 14, 36, 37, 39, 40, 41, 46].includes(p.mode) ||
-					(p.mode === 15 && (!p.tech || ['Natal', 'Transits'].includes(p.tech)));
+					(p.mode === 15 && (!p.tech || ['Natal', 'Transits'].includes(p.tech))));
 				moment = p.at = p.midpoint29?.jd ?? (natalClock ? birth : (p.fixed ?? moment));
 				if (p.midpoint29) pinned = focusEvent = preview = null;
 				if (p.mode < 4) {
@@ -6708,7 +6709,7 @@
 				p.clock.textContent = 'Trial · ' + (p.minutes17 > 0 ? '+' : '') + offset17(p.minutes17) + ' min';
 				p.clock.title = 'Trial · ' + stamp(p.at);
 			} else p.clock.title = p.config.title;
-			if (p.tech === 'Solar return') p.clock.title += ' · Solar return ' + stamp(moment);
+			if (p.isReturn30) p.clock.title += ' · ' + p.tech + ' ' + stamp(moment);
 			p.projection.hidden = ![21, 28].includes(p.mode);
 			if (!p.projection.hidden) {
 				p.projection.textContent =
@@ -6834,6 +6835,7 @@
 		}
 		$('charts10').onclick = charts10;
 		function compatible10(mode, tech) {
+			if (returnTypes30.includes(tech) && mode===9) return true;
 			if (tech==='Davison') return [3,9,15].includes(mode);
 			if (methods21.includes(tech)) return [3, 9, 15].includes(mode);
 			if (tech === 'Natal') return true;
@@ -7014,7 +7016,27 @@
 			/*davison29.mjs*/
 			return { davison29, compare29 };
 		})();
-		const methods9 = ['Transits', 'Natal', 'Synastry', 'Composite', 'Progressions', 'Solar arc', 'Solar return', 'Davison', ...methods21];
+		const findReturn30 = (() => {
+			/*returns30.mjs*/
+			return return30;
+		})();
+		const returnTypes30 = ['Solar return','Lunar return','Mercury return','Venus return','Mars return','Jupiter return','Saturn return'];
+		const returnWindows30 = new Map();
+		function window30(t, index) {
+			const target = natal[index];
+			const key = [frame16,index,target].join('/');
+			const saved = returnWindows30.get(key);
+			if (saved && t >= saved.at && t < saved.next) return saved;
+			const at = findReturn30(t,index,target,position,-1);
+			if (at == null) return null;
+			const next = findReturn30(at+1/86400,index,target,position,1);
+			const prev = findReturn30(at-1/86400,index,target,position,-1);
+			const interval = {at,prev,next};
+			if (returnWindows30.size >= 32) returnWindows30.clear();
+			returnWindows30.set(key,interval);
+			return interval;
+		}
+		const methods9 = ['Transits', 'Natal', 'Synastry', 'Composite', 'Progressions', 'Solar arc', ...returnTypes30, 'Davison', ...methods21];
 		function describe21(kind) {
 			if (kind === 'Draconic') return 'Subtract the true north node from every birth longitude to place the node at 0° Aries.';
 			if (kind === 'Antiscia') return 'Reflect each birth longitude across the Cancer–Capricorn axis.';
@@ -7165,6 +7187,7 @@
 			};
 		}
 		function related21(p) {
+			if (p.returns30 && returnTypes30.includes(p.tech)) return panes.filter(q=>q.returns30 && returnTypes30.includes(q.tech));
 			if (p.pair29 && ['Davison','Composite'].includes(p.tech)) return panes.filter(q=>q.pair29 && ['Davison','Composite'].includes(q.tech));
 			return p.linked21 && p.derived21
 				? panes.filter(q => q.linked21 && methods21.includes(q.tech))
@@ -7184,6 +7207,16 @@
 			if (!compatible10(p.mode, method)) return;
 			remember8();
 			shared15 = false;
+			if (p.returns30 && returnTypes30.includes(method)) {
+				for (const q of panes) if (q.returns30 && compatible10(q.mode,method)) {
+					q.tech=method;
+					q.natalOnly=false;
+					q.key='';
+					q.cache=null;
+				}
+				render();
+				return;
+			}
 			if (methods21.includes(method)) {
 				const group = p.linked21 ? panes.filter(q => q.linked21) : [p];
 				for (const q of group) {
@@ -7224,7 +7257,7 @@
 			}
 			p.method.title = 'Chart type · unavailable techniques require another view such as Wheel';
 
-			p.method.value = p.midpoint29 || p.derived21 ? p.tech :
+			p.method.value = p.isReturn30 || p.midpoint29 || p.derived21 ? p.tech :
 				p.natalOnly || [9, 14, 36, 37, 39, 40, 41, 46].includes(p.mode) || (p.mode === 15 && !p.report9)
 					? 'Natal'
 					: p.tech || 'Transits';
@@ -7283,11 +7316,20 @@
 				outer = natal.map((lon) => ({ lon: (lon + a + 360) % 360, speed: 0 }));
 				info = arcLabel17(a) + ' directed · ' + iso(t);
 			} else {
-				const when = kind === 'Progressions' ? progressed9(birth, t) : return9(birth, t, position);
+				const index = returnTypes30.indexOf(kind);
+				p.window30 = index < 0 ? null : window30(t,index);
+				if (index >= 0 && !p.window30) {
+					p.report9={info:'Return unavailable · showing reference sky',links:[],paired:false};
+					return sky;
+				}
+				const when = index < 0 ? progressed9(birth,t) : p.window30.at;
 				p.skyAt11 = when;
 				outer = names.map((_, i) => position(when, i));
-				info = (kind === 'Progressions' ? 'Progressed to ' : 'Sun returned ') + stamp(when);
-				if (kind === 'Solar return') {
+				const eventLabel = index < 0 ? 'Progressed to ' :
+					Math.abs(when-birth)<1/86400 ? 'Birth position · ' :
+					when < birth ? 'Pre-birth crossing · ' : names[index]+' returned ';
+				info = eventLabel + stamp(when);
+				if (index >= 0) {
 					moment = when;
 					if (houses) houses = sw.houses_ex(when, 2 | flags16(), +chartData.lat, +chartData.lng, effectiveSystem());
 					paired = false;
@@ -7478,7 +7520,7 @@
 			}
 			function download(url, ext) {
 				const a = document.createElement('a');
-				a.download = 'NatalView-V29.' + ext;
+				a.download = 'NatalView-V30.' + ext;
 				a.href = url;
 				a.click();
 			}
@@ -7811,7 +7853,7 @@
 							'Every natal planet moves by the same angle as the progressed Sun. The inner ring stays fixed.',
 						'Solar return':
 							'The Sun has reached its birth longitude. Houses are recalculated at the birth location for this instant.'
-					}[p.tech] ?? (describe21(p.tech) + ' The outer positions are compared with the natal chart inside. The count uses five major aspects within 3°. The list uses your configured aspects and orbs.')
+					}[p.tech] ?? (p.isReturn30 ? 'The planet has reached its birth longitude. Each retrograde crossing counts separately.' : describe21(p.tech) + ' The outer positions are compared with the natal chart inside. The count uses five major aspects within 3°. The list uses your configured aspects and orbs.')
 				);
 				const filtered = links.filter((l) => selected < 0 || l.i === selected || (!paired && l.j === selected));
 				tag('Closest contacts');
@@ -7820,10 +7862,10 @@
 						if (!activate8(p, { i: l.i })) select7(l.i);
 					});
 				if (!filtered.length) para('No contacts inside the current orbs.');
-				if (p.tech === 'Solar return') {
-					const start = return9(birth, moment, position);
-					const t = return9(birth, start + 370, position);
-					if (t <= hi) jump9({ text: 'Next return', t: t + 0.00001 });
+				if (p.isReturn30 && p.window30) {
+					const {prev,next}=p.window30;
+					if (prev!=null && prev>=lo) jump9({text:'Previous return',t:prev+1/86400});
+					if (next!=null && next<=hi) jump9({text:'Next return',t:next+1/86400});
 				}
 				if (['Progressions', 'Solar arc'].includes(p.tech))
 					jump9({ text: 'Compare a year later', t: Math.min(hi, moment + 365.2422) });
@@ -8322,6 +8364,7 @@
 			'Planet rings': ['Wheel','Positions'],
 			'Indian charts': ['Rashi','Navamsa'],
 			'Square comparison': ['European square','Wheel'],
+			'Planet returns': ['Wheel','Positions'],
 			'Relationship charts': ['Wheel','Wheel','Positions'],
 			Almanac: ['Calendars', 'Wheel', 'Moon'],
 			'Derived charts': ['Wheel', 'Connections', 'Positions'],
@@ -8686,6 +8729,11 @@
 						p.zodiac16 = i % 2 ? 'Lahiri' : 'Tropical';
 						p.natalOnly = true;
 					}
+					if (!kinds && name==='Planet returns') {
+						p.tech='Lunar return';
+						p.returns30=true;
+						p.natalOnly=false;
+					}
 					if (!kinds && name==='Relationship charts') {
 						p.tech=i===0?'Composite':'Davison';
 						p.pair29=true;
@@ -8983,6 +9031,14 @@
 						const b = e.target.closest('button');
 						if (!b) return;
 						stop();
+						if (b.dataset.step30) {
+							const instant = p.window30?.[b.dataset.step30];
+							if (instant != null) {
+								remember8();
+								time8(p,instant+1/86400);
+							}
+							return;
+						}
 						if (b.dataset.geo29) {
 							remember8();
 							for (const q of related21(p)) q.geo29=b.dataset.geo29;
@@ -9881,6 +9937,16 @@
 					selected: focusPoint >= 0 ? focusPoint : selected,
 					degrees
 				});
+			} else if (mode===9 && p.isReturn30) {
+				const {prev,next}=p.window30 || {};
+				const step=(dir,label,t)=>'<button data-step30="'+dir+'" '+(t==null || t<lo || t>hi?'disabled':'')+'>'+label+
+					(t!=null && t>=lo && t<=hi?'<br>'+iso(t):'')+'</button>';
+				body='<h3>'+p.tech+'</h3><p role="status">'+p.report9.info+' · '+frame16+'</p>'+
+					'<div class="switch27">'+step('prev','‹ Previous return',prev)+step('next','Next return ›',next)+'</div>'+
+					'<p>Each crossing counts, including retrograde passes.</p>'+
+					sky.map(({lon,speed},i)=>button(i,'<small>'+degrees(lon%30)+' '+zodiac(lon)+(speed<0?' ℞':'')+
+						(houses?' · H'+houseAt(lon):'')+'</small>')).join('');
+				caption=p.report9.info;
 			} else if (mode===9 && p.midpoint29) {
 				body='<h3>Davison positions</h3><p>Shift from the short-arc composite · '+frame16+'</p>'+
 					'<div class="switch27"><button data-geo29="great" aria-pressed="'+(p.geo29!=='mean')+'">Great circle</button>'+
@@ -12600,6 +12666,11 @@
 			window.scrollTo(0, 0);
 		}
 		function technique13(index) {
+			if (index===8) {
+				layout7('Planet returns');
+				window.scrollTo(0,0);
+				return;
+			}
 			const tech = ['Natal', 'Synastry', 'Composite', 'Transits', 'Progressions', 'Solar arc', 'Solar return','Davison'][index];
 			if (!studioOn || !compatible10(current13().mode, tech)) chooseView9('Wheel');
 			const p = current13();

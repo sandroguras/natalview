@@ -1,4 +1,4 @@
-# NatalView Time Explorer V29
+# NatalView Time Explorer V30
 
 Standalone English prototype. It is outside the SvelteKit application and its deployment routes. From the repository root with the locked npm dependencies installed, run
 
@@ -8,6 +8,12 @@ node --test mockups/time-explorer/*.test.mjs
 ```
 
 Open `.cache/Time-Explorer.html` locally. An optional first argument to the build script changes the output path. Edit `explorer.html` and the calculation modules here. The builder substitutes the marked comments with the modules, NatalView tokens, fonts, Three.js and the bundled Swiss Ephemeris engine and data. The generated file works offline.
+
+## V30 Planet returns
+
+Press 9 or choose **Planet returns** for a wheel and positions table. Both start with the Moon. Change either chart type to choose the Sun, Moon, Mercury, Venus, Mars, Jupiter or Saturn. The selected date is a reference. The chart shows the most recent crossing of that planet’s natal longitude in the selected zodiac. Houses use the original location if supplied.
+
+Use **Previous return** and **Next return** to visit adjacent crossings, including individual retrograde passes. These controls move the selected pane’s clock, so an independently locked clock can keep another chart at a different date. Navigation is limited to the timeline range.
 
 ## V29 Relationship charts
 
@@ -125,7 +131,7 @@ Search by title or note and filter by category. Click a diamond on the ruler to 
 - Step an hour in either direction beside the ruler clock, even when the rest of the timeline is collapsed. The larger controls below still step by day and month.
 
 
-- The left rail opens views, pins favorites, and switches chart techniques with keys 1–7. W opens Wheel, V opens 3D Chart and 0 returns home. The right rail targets the selected pane. On narrow screens the header opens one drawer at a time.
+- The left rail opens views, pins favorites, and switches chart techniques with keys 1–9. W opens Wheel, V opens 3D Chart and 0 returns home. The right rail targets the selected pane. On narrow screens the header opens one drawer at a time.
 - Choose **30 hours** for AC and MC sign tracks using the chart location. The bands approximate boundaries with 240 samples. Click or drag to seek. **Local** changes the ruler clock to the chart zone. The date editor and event times remain in UTC.
 - Undo and redo also cover event previews. Preview here isolates both the instant and selection. Drag a zoomed flat instrument to pan and Shift-drag to scrub time.
 - Open the daily dashboard for ranked contacts, house rulers and grouped upcoming dates. The duration plot lets you visit points within a contact window.
