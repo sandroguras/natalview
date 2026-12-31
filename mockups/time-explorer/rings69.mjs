@@ -172,8 +172,8 @@ export function rings69(canvas, options = {}) {
 		const main = f.index === 0;
 		const near = smooth(-7, 7, (a.z + b.z) / 2);
 		const fade = (a.fade + b.fade) / 2;
-		const alpha = main ? 1 : f.active ? fade : (0.36 + near * 0.52) * fade * f.dim;
-		const width = main ? 2.5 : f.active ? 2.3 : 0.75 + near * 0.65;
+		const alpha = main ? 1 : f.active ? fade : (0.55 + near * 0.44) * fade * f.dim;
+		const width = main ? 2.5 : f.active ? 2.3 : 0.95 + near * 0.65;
 		const len = Math.hypot(b.x - before.x, b.y - before.y) || 1;
 		ctx.beginPath();
 		ctx.moveTo(a.x, a.y);
@@ -181,7 +181,7 @@ export function rings69(canvas, options = {}) {
 		// A subpixel overlap hides antialiasing seams between depth-sorted pieces.
 		ctx.lineTo(b.x + ((b.x - before.x) / len) * 0.35, b.y + ((b.y - before.y) / len) * 0.35);
 		ctx.lineWidth = width + (main && !dark ? 2 : 3);
-		ctx.strokeStyle = main && !dark ? ink(bronze, 0.9) : ink(paper, 0.72 * fade);
+		ctx.strokeStyle = main && !dark ? ink(bronze, 0.9) : ink(paper, 0.42 * fade);
 		ctx.stroke();
 		ctx.lineWidth = width;
 		ctx.strokeStyle = ink(f.color, alpha);

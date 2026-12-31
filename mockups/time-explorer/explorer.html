@@ -8901,7 +8901,7 @@
 						if(p.mode===59||p.mode===60){p.roll=0;p.yaw=30}
 						if(p.mode===61||p.mode===62){p.roll=0;p.yaw=p.mode===61?22:30}
 						if(p.mode===104){p.roll=-18;p.yaw=36}
-						if(p.mode===105){p.roll=-18;p.yaw=36}
+						if(p.mode===105){p.roll=-38;p.yaw=62}
 						if(p.mode===103){p.roll=-67;p.yaw=49}
 						if(p.mode===102){p.roll=10;p.yaw=36}
 						if(p.mode===101){p.roll=-32;p.yaw=53}
@@ -13757,7 +13757,7 @@
 				planet.onchange=()=>pick(100+(+planet.value));
 				slider.oninput=()=>{p.zoom69=+slider.value/100;s.paint()};
 				get('[data-labels]').onclick=()=>{p.noLabels69=!p.noLabels69;render()};
-				get('[data-reset]').onclick=()=>{p.roll=-18;p.yaw=36;p.add69=null;p.zoom69=1;p.noLabels69=false;p.body69=0;pick(0)};
+				get('[data-reset]').onclick=()=>{p.roll=-38;p.yaw=62;p.add69=null;p.zoom69=1.3;p.noLabels69=false;p.body69=0;pick(0)};
 				get('[data-edge]').onclick=()=>pick(s.rings.map((r,i)=>({i,v:Math.abs(r.planets[0].alt)})).sort((a,b)=>a.v-b.v)[0].i);
 				const search=get('[type="search"]');
 				const fold=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
@@ -13780,7 +13780,7 @@
 					const id=s.hover>=100?s.hover-100:s.id;
 					const index=s.hover>=0&&s.hover<100?s.hover:s.index;
 					const ring=s.rings[index],home=s.rings[0];
-					const zoom=Number.isFinite(p.zoom69)?clamp(p.zoom69,.3,2.4):1;
+					const zoom=Number.isFinite(p.zoom69)?clamp(p.zoom69,.3,2.4):1.3;
 					slider.value=String(Math.round(100*zoom));slider.setAttribute('aria-valuetext',Math.round(100*zoom)+'%');
 					const alt=r=>r.planets[id].alt.toFixed(1)+'°';
 					get('h3').textContent=ring.name+' · '+ring.state;
