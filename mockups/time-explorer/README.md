@@ -1,4 +1,4 @@
-# NatalView Time Explorer V82
+# NatalView Time Explorer V83
 
 Standalone English prototype. It is outside the SvelteKit application and its deployment routes. From the repository root with the locked npm dependencies installed, run
 
@@ -10,6 +10,14 @@ node --test mockups/time-explorer/*.test.mjs
 Open `.cache/Time-Explorer.html` locally. An optional first argument to the build script changes the output path. Edit `explorer.html` and the calculation modules here. The builder substitutes the marked comments with the modules, NatalView tokens, fonts, Three.js and the bundled Swiss Ephemeris engine and data. The generated file works offline.
 
 [Competitive review and design backlog](competition.md)
+
+## V83 Distribution through bounds
+
+Open **Distribution through bounds** for two synchronized tracks beside the wheel. Click or drag on either track to compare the Egyptian and Ptolemaic rulers at the same age. Arrow keys move between periods on the focused track. The previous and next buttons move through the selected table. **Pane date** returns to the date of that chart, clipped to ages 0–120. Selecting a row inspects a period. Preview its start or end before changing the chart clock. CSV includes both tables, direction, time key, ruler, longitude limits, UTC dates and rotation arcs.
+
+The tropical Ascendant advances through bounds by oblique ascension. A boundary begins when its zero-latitude ecliptic degree rises. Direct and converse use increasing and decreasing meridian right ascension. The two keys use the V82 rates. At exact boundaries the entering period wins. The visible interval is clipped at birth and age 120. The model requires coordinates and supports latitudes through ±65°. All dates are symbolic.
+
+The tables follow the [Egyptian print on PDF page 65](https://www.astro.nu/wp-content/uploads/Ptolemys-Tetrabiblos-.pdf#page=65) and the [Ptolemaic print on PDF page 68](https://www.astro.nu/wp-content/uploads/Ptolemys-Tetrabiblos-.pdf#page=68) in Book I of the Tetrabiblos. Where the Ptolemaic print stacks alternatives, V83 uses the upper readings except in Leo, where it uses Saturn first and Venus third so each ruler occurs once. Other editions can differ. The tests check the totals and use Swiss house calculations to verify Ascendant transitions immediately before and after each boundary across five locations.
 
 ## V82 Primary directions
 

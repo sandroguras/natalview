@@ -42,7 +42,7 @@ Claude reviewed Astrocogy's public pages, the prototype documentation and the ap
 ### P2 · Prototype
 
 4. **Primary directions.** V82 adds direct and converse directions to the four angles. Claude implemented the arithmetic and synthetic tests. Codex added the UI, Swiss integration, polar warnings, CSV and independent checks against [Houlding’s example](https://www.skyscript.co.uk/easy_directions.pdf#page=13). The time key changes dates while retaining the arc for shared events. Secondary motion and intermediate cusps remain open.
-5. **Distribution through bounds.** Reuse the ascension calculations for an additional track. [Astrocogy lists Egyptian and Ptolemaic tables](https://astrocogy.com/astrology/distribution-bounds). Source and test each table, checking 30° totals for every sign. Compare transition dates independently and include the table name in CSV.
+5. **Distribution through bounds.** V83 uses V82 equatorial coordinates for two linked tracks. [Astrocogy lists Egyptian and Ptolemaic tables](https://astrocogy.com/astrology/distribution-bounds). Claude wrote the distribution engine and synthetic tests. Codex sourced both tables, built the UI, verified 30° totals and checked dates against Swiss Ascendants. CSV includes both table names. The [V83 notes](README.md#v83-distribution-through-bounds) document variant choices and the latitude limit.
 6. **Birth time study.** [Astrocogy describes a random-date comparison](https://astrocogy.com/astrology/rectification). Extend the single-event prototype to several session-only events with explicit scoring. Test event order independence and a reproducible seeded baseline. Report weak evidence as inconclusive. Check that events stay out of saved layouts.
 
 ### Shipping app
