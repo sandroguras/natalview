@@ -1,4 +1,4 @@
-# NatalView Time Explorer V83
+# NatalView Time Explorer V84
 
 Standalone English prototype. It is outside the SvelteKit application and its deployment routes. From the repository root with the locked npm dependencies installed, run
 
@@ -10,6 +10,14 @@ node --test mockups/time-explorer/*.test.mjs
 Open `.cache/Time-Explorer.html` locally. An optional first argument to the build script changes the output path. Edit `explorer.html` and the calculation modules here. The builder substitutes the marked comments with the modules, NatalView tokens, fonts, Three.js and the bundled Swiss Ephemeris engine and data. The generated file works offline.
 
 [Competitive review and design backlog](competition.md)
+
+## V84 Multi-event study
+
+**Multi-event study** pairs the study with a trial wheel and an unchanged natal wheel. Enter 3–12 distinct event dates or fill a blank form with illustrative dates. Choose ±30, 60 or 120 minutes and an integer seed. Select **Compare**. Drag on the score curve, move the slider with arrow keys or inspect the peak. **Show on trial wheel** applies the selected offset to the temporary trial. **Original** returns it to zero. The existing **Birth time study** retains its single-event workflow.
+
+Each date is evaluated at noon UTC. Each candidate minute uses the natal tropical Ascendant and Midheaven. Among Mars through Pluto, the nearest conjunction, sextile, square, trine or opposition to either angle contributes 100 points at exactness, decreasing linearly to zero at a 2° orb. The score is the mean across dates. Comparison sets preserve the number of distinct dates in each UTC year after birth. Every one of 99 sets searches the same minute grid. Repeat with the same seed and dates to reproduce the scores. Results are marked inconclusive below five dates, below 50 points or when five or more comparison sets score at least as high. These heuristic thresholds do not validate a birth time. This tool is exploratory and limited to latitudes up to 65° north or south.
+
+Dates and per-event contacts stay in the open study and are cleared by **Clear** or replacing the pane. Both quick-save and named layouts omit the trial offset. A study report includes aggregate results and the offset scores. The event dates and individual contacts are excluded. A separate trial wheel report can still show the trial chart, so review workspace reports before sharing.
 
 ## V83 Distribution through bounds
 
