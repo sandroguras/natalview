@@ -1,4 +1,4 @@
-# NatalView Time Explorer V16
+# NatalView Time Explorer V17
 
 Standalone English prototype. It is outside the SvelteKit application and its deployment routes. From the repository root with the locked npm dependencies installed, run
 
@@ -22,6 +22,12 @@ Open `.cache/Time-Explorer.html` locally. An optional first argument to the buil
 - **Charts** creates up to 26 lettered charts in this tab. In the gear menu for A, select the other chart to compare. For B onward the other chart is A. Saved layouts retain letter assignments where available. Reloading clears chart details.
 - Right-click a scene for point actions. Use the Wheel gear for a minimal display or toggle individual rings. Threads offers 10, 30 and 100 years. The transport includes UTC time, hour and day windows and minute and hour playback speeds.
 - Readings combine conventional astrological themes with measured angles and calculated events. The sign-change scan samples every day (six hours for the Moon) and may miss a very brief reversal near a boundary.
+
+## V17 timing workspaces
+
+- **Timing** combines a solar arc wheel with **Time lords** and **Directions**. Annual profections start on the UTC birthday, with 29 February observed on 28 February in common years. Each year has twelve equal periods. Choose a house, month or year to preview its start. Select a ruler to filter the directed planets.
+- **Directions** advances each planet by the progressed Sun’s arc using one day per 365.2422 days. Select a row to focus that planet. The next ten exact contacts to the natal Sun, Moon and available angles are limited to the following decade and age 150. Preview a date locally or move linked panes together.
+- **Birth time study** pairs trial and original natal wheels with **Rectification**. Move the trial by one or fifteen minutes, or choose a candidate within two hours of the original. Compare the closest transit to AC or MC at the selected event time. Reset returns to the original. The tool makes no claim to determine the correct birth time. Trial minutes are excluded from saved layouts.
 
 ## V16 workspaces
 

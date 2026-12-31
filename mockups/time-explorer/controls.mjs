@@ -156,6 +156,7 @@ export function controls13({ get, views, open, method, tools, recent, clock }) {
 		'Life & time': [6, 11, 13, 16, 20, 23, 24, 25],
 		'Sky & planets': [5, 7, 8, 18, 21, 26, 27],
 		'Local sky': [30, 31, 32, 33, 34, 35],
+		Timing: [42, 43, 44],
 		Jyotish: [36, 37, 38, 39, 40, 41],
 		'Moon & eclipses': [12, 17, 28]
 	})) {
@@ -192,6 +193,9 @@ export function controls13({ get, views, open, method, tools, recent, clock }) {
 			['▤', 'Reading', 'read']
 		],
 		Time: [
+			['☉', 'Time lords', 42],
+			['↗', 'Directions', 43],
+			['◷', 'Rectification', 44],
 			['◷', 'Pane clock', 'time'],
 			['☽', 'Moon calendar', 'cal'],
 			['◒', 'Eclipses', 'eclipses'],

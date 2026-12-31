@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" data-theme="dark">
 	<meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>
-		Time Explorer V16 · NatalView
+		Time Explorer V17 · NatalView
 	</title>
 	<style>
 		/*TOKENS*/
@@ -3498,6 +3498,67 @@
 				padding: 13px 10px;
 			}
 		}
+		.data7 > button.direction17 {
+			display: block;
+			font-size: 13px;
+			color: var(--dim);
+			line-height: 1.5;
+		}
+		.direction17 b {
+			display: block;
+			color: var(--metal);
+			font-size: 14px;
+		}
+		.data7 > button[data-time] {
+			flex-wrap: wrap;
+		}
+		.trial17 {
+			padding: 10px 0;
+			line-height: 1.65;
+		}
+		.trial17 strong {
+			color: var(--metal);
+		}
+		.trialHead17,
+		.steps17 {
+			display: flex;
+			gap: 4px;
+			justify-content: space-between;
+			flex-wrap: wrap;
+			align-items: center;
+		}
+		.steps17 {
+			margin: 10px 0;
+		}
+		.steps17 button {
+			flex: 1;
+			padding: 4px;
+			min-width: 44px;
+		}
+		.trial17 [data-compare17] {
+			margin-top: 12px;
+			width: 100%;
+		}
+		.data7 > button[data-trial] {
+			flex-wrap: wrap;
+		}
+		@media (min-width: 1150px) and (pointer: fine) {
+			.bar7 {
+				padding-block: 2px;
+			}
+			.bar7 button,
+			.bar7 select,
+			.bar7 .selector9 {
+				height: 30px;
+				min-height: 30px;
+			}
+			.footer12 button {
+				min-height: 28px;
+			}
+			.footer12 .caption7 {
+				padding-block: 4px;
+			}
+		}
 	</style>
 <dialog id="wheel15" aria-label="Wheel layers and style"></dialog>
 	<section class="rail13" aria-label="View navigation" id="left13"></section>
@@ -3521,7 +3582,7 @@
 	<div id="quick10" hidden></div>
 	<main>
 		<div class="heading">
-			<h1>Time Explorer <small class="micro">V16</small></h1>
+			<h1>Time Explorer <small class="micro">V17</small></h1>
 			<div id="layouts">
 				<button id="browse9" aria-expanded="false">☰ Library</button><button id="charts10">Charts</button
 				><button id="export9">Export</button>
@@ -3532,7 +3593,7 @@
 					<option>Observatory</option>
 					<option>Research</option>
 					<option>Instruments</option>
-					<option>Cycles</option><option>Zodiac comparison</option><option>Jyotish</option><option>Horizon atlas</option><option>World sky</option>
+					<option>Cycles</option><option>Zodiac comparison</option><option>Jyotish</option><option>Horizon atlas</option><option>World sky</option><option>Timing</option><option>Birth time study</option>
 					<option>Custom</option></select
 				><select id="count7" aria-label="Panel count" hidden>
 					<option value="2">2 panes</option>
@@ -4657,7 +4718,7 @@
 					'orbital',
 					'compare10',
 					'years10',
-					'overlay16', 'points16', 'zodiac16', 'rings10','glow15','size15','weight15',
+					'trial17', 'minutes17', 'overlay16', 'points16', 'zodiac16', 'rings10', 'glow15', 'size15', 'weight15',
 					'clean10',
 					'person',
 					'soloPlanet',
@@ -4755,8 +4816,10 @@
 					birth = second8.birth;
 					chartData = second8.data;
 				}
-				if (p.person || previous16 !== frame16) refreshChart();
-				if (frame16 !== 'Tropical') pinned = focusEvent = preview = null;
+				const shifted17 = p.trial17 && p.mode === 3 && p.natalOnly && offset17(p.minutes17);
+				if (shifted17) birth += shifted17 / 1440;
+				if (p.person || shifted17 || previous16 !== frame16) refreshChart();
+				if (shifted17 || frame16 !== 'Tropical') pinned = focusEvent = preview = null;
 				const natalClock =
 					p.natalOnly ||
 					[9, 14, 36, 37, 39, 40, 41].includes(p.mode) ||
@@ -6134,8 +6197,11 @@
 			p.config.title = 'Pane settings · ' + source + ' · ' + stamp(p.at);
 			p.caption.title = p.caption.textContent;
 			p.clock.textContent = source + ' · ' + iso(p.at) + (p.soloPlanet ? ' · Solo' : '');
-			p.clock.title = p.config.title;
- if(p.tech==='Solar return')p.clock.title+=' · Solar return '+stamp(moment);
+			if (p.trial17 && p.mode === 3 && p.natalOnly) {
+				p.clock.textContent = 'Trial · ' + (p.minutes17 > 0 ? '+' : '') + offset17(p.minutes17) + ' min';
+				p.clock.title = 'Trial · ' + stamp(p.at);
+			} else p.clock.title = p.config.title;
+			if (p.tech === 'Solar return') p.clock.title += ' · Solar return ' + stamp(moment);
 			p.projection.hidden = ![21, 28].includes(p.mode);
 			if (!p.projection.hidden) {
 				p.projection.textContent =
@@ -6169,7 +6235,14 @@
 				'Global eclipses over three years, ordered outward by date. Chords show natal contacts within 3°. Local visibility varies.',
 				'Separation runs from 0° to 180°. Use pane settings to compare a pair or find natal returns over ten years.'
 			];
-			reading9(p, sky, target, p.mode===29?'Select an influence to highlight both planets, or preview an upcoming date.':notes[p.mode] ?? guide11[p.mode - 19]);
+			reading9(
+				p,
+				sky,
+				target,
+				p.mode === 29
+					? 'Select an influence to highlight both planets, or preview an upcoming date.'
+					: (notes[p.mode] ?? guide11[p.mode - 19])
+			);
 		}
 		const { midpoint9, progressed9, arc9, return9 } = (() => {
 			/*techniques.mjs*/
@@ -6494,6 +6567,8 @@
 				}
 				remember8();
 				p.person = p.who.value.charCodeAt(0) - 65;
+				p.minutes17 = 0;
+				p.trial17 = false;
 				p.key = '';
 				render();
 			};
@@ -6580,7 +6655,7 @@
 			} else if (kind === 'Solar arc') {
 				const a = arc9(birth, t, position);
 				outer = natal.map((lon) => ({ lon: (lon + a + 360) % 360, speed: 0 }));
-				info = degrees(a) + ' directed · ' + iso(t);
+				info = arcLabel17(a) + ' directed · ' + iso(t);
 			} else {
 				const when = kind === 'Progressions' ? progressed9(birth, t) : return9(birth, t, position);
 				p.skyAt11 = when;
@@ -6705,7 +6780,7 @@
 			$('proof9').src = image;
 			function download(url, ext) {
 				const a = document.createElement('a');
-				a.download = 'NatalView-V16.' + ext;
+				a.download = 'NatalView-V17.' + ext;
 				a.href = url;
 				a.click();
 			}
@@ -7011,7 +7086,7 @@
 			target.replaceChildren();
 			if (p.mode >= 30) {
 				tag(p.kind);
-				para(guide16[p.mode - 30]);
+				para(p.mode >= 42 ? guides17[p.mode - 42] : guide16[p.mode - 30]);
 				para(p.caption.textContent);
 				for (const item of p.list || [])
 					on(item.text, () => {
@@ -7510,7 +7585,27 @@
 					render();
 				};
 		}
+		const { lords17, lordStyle17 } = (() => {
+			/*time-lords.mjs*/
+			return { lords17, lordStyle17 };
+		})();
+		const { directions17, arcLabel17 } = (() => {
+			/*directions.mjs*/
+			return { directions17, arcLabel17: degrees };
+		})();
+		/*rectification.mjs*/
+		const style17 = document.createElement('style');
+		style17.textContent = lordStyle17;
+		document.head.append(style17);
+		const timing17 = ['Time lords', 'Directions', 'Rectification'];
+		const guides17 = [
+			'Annual profections advance one whole sign on each UTC birthday. The year is divided into twelve equal periods. Select a ruler to highlight it or a period to preview its start.',
+			'Direct the planets by the progressed Sun’s arc. Choose a planet to narrow the list or select a contact to preview its time.',
+			'Move the trial birth time up to two hours either way. Compare the trial Ascendant and Midheaven to the original and inspect transits at the selected date. Trial offsets stay in memory.'
+		];
 		const layouts7 = {
+			Timing: ['Wheel', 'Time lords', 'Directions'],
+			'Birth time study': ['Wheel', 'Wheel', 'Rectification'],
 			'Zodiac comparison': ['Wheel', 'Wheel', 'Positions', 'Positions'],
 			Jyotish: ['Rashi', 'Navamsa', 'Nakshatras', 'Vimshottari'],
 			'Horizon atlas': ['Sky Dome', 'Sky Sphere', 'Horizon', 'Local Space'],
@@ -7540,7 +7635,8 @@
 			...instruments11,
 			'Dashboard',
 			...skyViews16,
-			...traditions16
+			...traditions16,
+			...timing17
 		];
 		let saved7 = {},
 			cardPrefs = {},
@@ -7708,6 +7804,7 @@
 				settings: studioOn
 					? panes.map((p) => {
 							const stored = settings8(p);
+							delete stored.minutes17;
 							delete stored.fixed;
 							delete stored.anchor;
 							delete stored.localPin;
@@ -7829,13 +7926,21 @@
 						p.zodiac16 = i % 2 ? 'Lahiri' : 'Tropical';
 						p.natalOnly = true;
 					}
+					if (!kinds && name === 'Timing' && i === 0) p.tech = 'Solar arc';
+					if (!kinds && name === 'Birth time study' && i < 2) {
+						p.natalOnly = true;
+						p.trial17 = i === 0;
+					}
 					if (!kinds && name === 'World sky' && i === 0) p.natalOnly = true;
 					if (restore && saved7.settings?.[i]) Object.assign(p, settings8(saved7.settings[i]));
 					if (restore && saved7.cameras?.[i]?.every(Number.isFinite)) [p.roll, p.yaw, p.zoom] = saved7.cameras[i];
 					if (kinds && old[i]?.kind === kind) for (let k of ['roll', 'yaw', 'zoom']) p[k] = old[i][k];
 					picker.onchange = () => {
 						remember8();
-						p.kind = picker.value; shared15=false;
+						p.kind = picker.value;
+						shared15 = false;
+						p.trial17 = false;
+						p.minutes17 = 0;
  if(+$('wheel15').dataset.index===i)$('wheel15').close();
 						if (inspectors9.has(p)) closeFloat8(p);
 						if (!compatible10(types7.indexOf(p.kind), p.tech)) p.tech = 'Transits';
@@ -8011,6 +8116,24 @@
 						const b = e.target.closest('button');
 						if (!b) return;
 						stop();
+						if (b.hasAttribute('data-compare17')) {
+							const person = p.person || 0,
+								minutes = offset17(p.minutes17);
+							layout7('Birth time study');
+							for (const q of panes) {
+								q.person = person;
+								q.minutes17 = minutes;
+							}
+							render();
+							return;
+						}
+						if (b.hasAttribute('data-trial')) {
+							remember8();
+							p.minutes17 = offset17(Number(b.dataset.trial));
+							for (const q of panes) if (trialMatch17(p, q)) q.minutes17 = p.minutes17;
+							render();
+							return;
+						}
 						if (p.mode === 29 && b.dataset.link) {
 							remember8();
 							const contact = unpack(b);
@@ -8023,7 +8146,8 @@
 							render();
 							return;
 						}
-						if(b.dataset.index && +b.dataset.index>=10)select7(+b.dataset.index);else if (b.dataset.link && p.soloPlanet) {
+						if (b.dataset.index && +b.dataset.index >= 10) select7(+b.dataset.index);
+						else if (b.dataset.link && p.soloPlanet) {
 							p.localPin = unpack(b);
 							render();
 						} else if (b.dataset.index && p.soloPlanet) activate8(p, { i: +b.dataset.index });
@@ -8570,9 +8694,15 @@
 						})
 				);
 		}
+		function trialMatch17(p, q) {
+			return q.trial17 && q.mode === 3 && q.natalOnly && (q.person || 0) === (p.person || 0);
+		}
 		function dataPane7(p, sky, colors) {
 			const { data, mode } = p;
+			const linked17 = mode === 44 && panes.some((q) => trialMatch17(p, q));
 			const key = [
+				linked17,
+				p.minutes17,
 				frame16,
 				moment,
 				birth,
@@ -8625,6 +8755,36 @@
 									'</small></button>'
 							)
 							.join('');
+				}
+			} else if (mode >= 42) {
+				const env = {
+					birth,
+					moment,
+					asc: houses?.ascmc[0] ?? null,
+					mc: houses?.ascmc[1] ?? null,
+					natal,
+					names,
+					glyph,
+					signs: fullSigns,
+					stamp,
+					selected,
+					position
+				};
+				if (mode === 42) {
+					caption = 'Whole signs · Annual profections';
+					body = lords17(env);
+				} else if (mode === 43) {
+					caption = 'Solar arc · UTC';
+					body = directions17(env);
+				} else {
+					caption = 'Birth time study · UTC';
+					const anglesAt = houses
+						? (jd) =>
+								Array.from(
+									sw.houses_ex(jd, 2, +chartData.lat, +chartData.lng, effectiveSystem()).ascmc.slice(0, 2)
+								)
+						: null;
+					body = trialPanel17({ ...env, sky, offset: offset17(p.minutes17), anglesAt, degrees, linked: linked17 });
 				}
 			} else if (mode >= 36) {
 				caption = frame16 + ' · ' + p.kind;
@@ -11100,6 +11260,7 @@
 				$('error').textContent = 'This hour occurred twice. Choose the correct UTC time and apply again.';
 				return;
 			}
+			for (const q of panes) if ((q.person || 0) === (editing8 ? editSlot10 : 0)) q.minutes17 = 0;
 			if (editing8) {
 				people10[editSlot10] = { birth: times[times.length > 1 ? +$('fold').value : 0] / dayMs + epoch, data };
 				second8 = people10[1];
