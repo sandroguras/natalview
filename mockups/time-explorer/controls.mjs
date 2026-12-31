@@ -202,10 +202,15 @@ export function controls13({ get, views, open, method, tools, recent, clock }) {
 			['☰', 'All views', 'browse9']
 		]
 	})) {
-		section(right, title);
+		const group = document.createElement('details'),
+			heading = document.createElement('summary');
+		heading.textContent = title;
+		group.open = true;
+		group.append(heading);
+		right.append(group);
 		for (const [icon, label, fn] of entries)
 			row(
-				right,
+				group,
 				icon,
 				label,
 				typeof fn === 'number' ? () => open(views[fn]) : tools[fn] || (() => get(fn).click()),

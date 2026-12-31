@@ -1,4 +1,4 @@
-# NatalView Time Explorer V14
+# NatalView Time Explorer V15
 
 Standalone English prototype. It is outside the SvelteKit application and its deployment routes. From the repository root with the locked npm dependencies installed, run
 
@@ -23,7 +23,15 @@ Open `.cache/Time-Explorer.html` locally. An optional first argument to the buil
 - Right-click a scene for point actions. Use the Wheel gear for a minimal display or toggle individual rings. Threads offers 10, 30 and 100 years. The transport includes UTC time, hour and day windows and minute and hour playback speeds.
 - Readings combine conventional astrological themes with measured angles and calculated events. The sign-change scan samples every day (six hours for the Moon) and may miss a very brief reversal near a boundary.
 
-## V14 interactions
+## V15 interactions
+
+- Select a pane to target its clock. A locked pane owns its time, including playback, scrubbing and AC/MC tracks. Natal positions stay fixed. **Use shared timeline** changes the target without unlocking a pane. Solar return and progression labels distinguish the input date from the calculated instant. Transit markers and previous/next transit controls appear only for the main chart’s shared timeline.
+- **Jump to…** finds sign changes of the Sun and Moon, new and full moons, solar returns and the next change of direction from Mercury through Pluto. Sign and station searches sample at half-day intervals before refining a crossing.
+- **Dashboard** replaces the active pane in a workspace. Select an influence to highlight it or an upcoming date to preview it. The full card dashboard remains available from Explorer.
+- **Rings** opens the Wheel editor. Choose a preset, drag rings or use the arrow buttons to change the order from inside out. Modalities use C, F and M for cardinal, fixed and mutable. Sign rulers use traditional rulership. Save the layout to retain style and ring order.
+- **Connections** places planets at their zodiac longitudes and separates crowded labels. Paired charts use the inner set for natal positions. Select a planet to emphasize its contacts.
+
+## Commands and shortcuts
 
 - The header search button or Ctrl/⌘ Shift P opens Commands. Type to filter by group or action. Use arrows and Enter to run a command or Escape to close. Star commands to add them to Quick access in the right rail. Only command labels are stored for these shortcuts.
 - Step an hour in either direction beside the ruler clock, even when the rest of the timeline is collapsed. The larger controls below still step by day and month.

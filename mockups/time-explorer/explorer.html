@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" data-theme="dark">
 	<meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>
-		Time Explorer V14 · NatalView
+		Time Explorer V15 · NatalView
 	</title>
 	<style>
 		/*TOKENS*/
@@ -3250,7 +3250,151 @@
 				min-width: 44px;
 			}
 		}
+		.summary15 {
+			display: flex;
+			align-items: center;
+			gap: 12px;
+			padding: 12px;
+			background: var(--bg2);
+			border-radius: var(--menu-radius);
+			font: 14px/1.6 var(--sans);
+		}
+		.summary15 .luna7 {
+			width: 90px;
+			max-width: 30%;
+			height: auto;
+			margin: 0;
+		}
+		.summary15 strong {
+			color: var(--metal);
+		}
+		#scope15 {
+			color: var(--metal);
+		}
+		#wheel15 {
+			position: fixed;
+			inset: 65px 10px auto auto;
+			z-index: 40;
+			width: min(285px, calc(100vw - 20px));
+			max-height: calc(100dvh - 80px);
+			overflow: auto;
+			margin: 0;
+			padding: 14px;
+			background: var(--panel);
+			color: var(--ink);
+			border: 1px solid var(--line);
+			border-radius: var(--menu-radius);
+			box-shadow: 0 15px 50px #0004;
+		}
+		#wheel15 .top15,
+		#wheel15 .order15 > div,
+		#wheel15 label {
+			display: flex;
+			gap: 4px;
+			align-items: center;
+		}
+		#wheel15 label,
+		#wheel15 strong {
+			flex: 1;
+		}
+		#wheel15 strong {
+			font: 23px var(--serif);
+		}
+		#wheel15 h3 {
+			font: 14px var(--sans);
+			color: var(--metal);
+			margin: 16px 0 6px;
+		}
+		#wheel15 .order15 > div {
+			min-height: 38px;
+			border-bottom: 1px solid var(--line);
+		}
+		#wheel15 .order15 [draggable='true'] {
+			cursor: grab;
+		}
+		#wheel15 button {
+			font-size: 13px;
+			padding: 4px 8px;
+			min-width: 32px;
+			min-height: 32px;
+		}
+		#wheel15 .presets15 {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			gap: 5px;
+			margin-top: 12px;
+		}
+		#wheel15 svg {
+			width: 36px;
+			display: block;
+			margin: auto;
+			color: var(--metal);
+		}
+		#wheel15 input[type='checkbox'] {
+			margin: 0 5px 0 0;
+			width: 18px;
+			height: 18px;
+			min-height: 0;
+			accent-color: var(--metal);
+		}
+		#wheel15 label {
+			justify-content: flex-start;
+		}
+		#wheel15 .top15 {
+			position: sticky;
+			top: -14px;
+			background: var(--panel);
+			padding: 8px 0;
+			z-index: 1;
+		}
+		#jump15 {
+			font-size: 13px;
+			min-height: 34px;
+			padding: 4px 8px;
+			max-width: 156px;
+		}
+		@media (max-width: 700px) {
+			#jump15 {
+				min-height: 44px;
+			}
+		}
+		#wheel15 input[type='range'] {
+			width: 50%;
+			margin-left: auto;
+			accent-color: var(--metal);
+		}
+		#wheel15 .reset15 {
+			width: 100%;
+			margin-top: 12px;
+		}
+		@media (max-width: 700px) {
+			#wheel15 button,
+			#wheel15 label {
+				min-height: 44px;
+				min-width: 44px;
+			}
+			#wheel15 {
+				inset: auto 8px 8px;
+				max-height: 58dvh;
+				width: auto;
+			}
+		}
+		#right13 summary {
+			color: var(--metal);
+			font: 12px var(--mono);
+			text-transform: uppercase;
+			letter-spacing: 0.08em;
+			border-top: 1px solid var(--line);
+			margin-top: 9px;
+		}
+		#right13 details button {
+			width: 100%;
+		}
+		.pane7.active15 {
+			border-color: var(--metal);
+		}
 	</style>
+<dialog id="wheel15" aria-label="Wheel layers and style"></dialog>
 	<section class="rail13" aria-label="View navigation" id="left13"></section>
 <section class="rail13" aria-label="Chart tools" id="right13"></section>
 <header><button id="left13Toggle" aria-controls="left13" class="icon" aria-label="Toggle navigation">☰</button>
@@ -3272,7 +3416,7 @@
 	<div id="quick10" hidden></div>
 	<main>
 		<div class="heading">
-			<h1>Time Explorer <small class="micro">V14</small></h1>
+			<h1>Time Explorer <small class="micro">V15</small></h1>
 			<div id="layouts">
 				<button id="browse9" aria-expanded="false">☰ Library</button><button id="charts10">Charts</button
 				><button id="export9">Export</button>
@@ -3340,11 +3484,12 @@
 					<div id="dock9"></div>
 					<div class="rail" id="dock">
 						<div id="time13">
-							<div id="clock14">
+							<button id="scope15" hidden></button><div id="clock14">
 								<button id="earlier14" aria-label="One hour earlier">‹</button><b id="now13"></b
 								><button id="later14" aria-label="One hour later">›</button>
 							</div>
-							<button id="local13" title="Show ruler times in the chart time zone" aria-pressed="false">Local</button
+							<select id="jump15" aria-label="Jump to next event"><option value="">Jump to…</option><option>Moon sign</option><option>Sun sign</option><option>New moon</option><option>Full moon</option><option>Solar return</option><option>Planet station</option></select>
+<button id="local13"  title="Show ruler times in the chart time zone" aria-pressed="false">Local</button
 							><button id="less13" aria-label="Zoom timeline out">−</button
 							><button id="hour13" title="View the Ascendant and Midheaven over 30 hours">30 hours</button
 							><button id="more13" aria-label="Zoom timeline in">+</button><button id="fold13">Collapse</button>
@@ -3357,7 +3502,7 @@
 						>
 							<div class="ticks" id="ticks"></div>
 						</div>
-						<div id="angles13" hidden aria-label="Ascendant and Midheaven sign tracks"></div><div class="row jumps">
+						<button id="missing15" hidden>Add a birthplace for AC and MC</button><div id="angles13" hidden aria-label="Ascendant and Midheaven sign tracks"></div><div class="row jumps">
 							<button id="join">Split view</button><button id="finder">Events</button
 							><button id="method">Settings</button><button id="prior">‹ Previous transit</button
 							><label><input id="pauseAt" type="checkbox" />Pause at transits</label
@@ -3750,7 +3895,7 @@
 				single9 = false,
 				report9 = null,
 				clean10 = false,
-				rings10 = null
+				rings10 = null,glow15=1,size15=1,weight15=1
 			}
 		) {
 			let spots = [],
@@ -3775,13 +3920,8 @@
 						(document.body.classList.contains('focus') && innerWidth > 690
 							? $('dock').offsetHeight + 12
 							: 0);
-			const layers =
-				wheel && !clean10 && (!pane || (W > 560 && H > 400))
-					? [...$('layers').querySelectorAll('input:checked')]
-							.map((el) => el.value)
-							.filter((k) => (rings10 ? rings10.includes(k) : !pane || k==='houses') && (k !== 'houses' || houses))
-					: [];
-			const limit = 1.1 + layers.length * 0.122;
+			const layers=wheel&&!clean10?rings15(pane?rings10??['houses']:[...$('layers').querySelectorAll('input:checked')].map(el=>el.value),!!houses):[];
+ const limit = 1.1 + layers.length * 0.122;
 			const R =
 				Math.max(
 					38,
@@ -4032,7 +4172,7 @@
 									: '#fbf6ec'
 					);
 					let txt =
-						key === 'decans'
+						key==='rulers'?glyph[[4,3,2,1,0,2,3,4,5,6,6,5][i]]:key==='modalities'?['C','F','M'][i%3]:key === 'decans'
 							? ['I', 'II', 'III'][i % 3]
 							: key === 'houses'
 								? String(i + 1)
@@ -4073,7 +4213,7 @@
 				c.globalAlpha = 1 - through * 0.77;
 				if (!through) extrude(nx, 0, single9 ? 0.85 : 0.712);
 				c.shadowColor = dark ? '#000b' : '#34231245';
-				c.shadowBlur = R * 0.045;
+				c.shadowBlur = R * 0.045*glow15;
 				c.shadowOffsetX = thick * 0.6;
 				c.shadowOffsetY = R * 0.017;
 				surface(plate, shade(nx, dark ? '#303548' : '#fffdf9', dark ? '#0d1220' : '#e8e4da'));
@@ -4121,7 +4261,7 @@
 											: highlight >= 0 && i !== highlight && j !== highlight
 												? '32'
 												: 'bd'),
-								1.05
+								1.05*weight15
 							);
 					}
 				const strokes = [];
@@ -4138,7 +4278,7 @@
 										orb: Math.abs(a - b),
 										paint: () => {
 											line([q, p], accent(b) + '24', 5);
-											line([q, p], accent(b) + 'cd', 1.35);
+											line([q, p], accent(b) + 'cd', 1.35*weight15);
 											dot(p[0], p[1], 3.3, accent(b));
 										}
 									});
@@ -4150,7 +4290,7 @@
 					.reverse()
 					.forEach((s) => s.paint());
 				let detailed = R * cos > 125 && through < 0.4,
-					sz = clamp(R * (single9 ? 0.077 : 0.061), 12, 29);
+					sz = clamp(R * (single9 ? 0.077 : 0.061), 12, 29)*size15;
 				let layout = dialLayout(natal, clamp((single9 ? Math.max(29,sz+4) : sz + 3) / (R * 0.535 * cos * rad), 7, 20));
 				for (let i = 0; i < 10; i++) {
 					let l = layout[i],
@@ -4244,7 +4384,7 @@
 					'18px "Apple Symbols",sans-serif'
 				);
 			}
-			let size = clamp(R * 0.059, 11, 24);
+			let size = clamp(R * 0.059, 11, 24)*size15;
 			if (!single9)
 				for (let i of names.map((_, k) => k).sort((a, b) => (b === selected) - (a === selected))) {
 					let lon = sky[i].lon,
@@ -4287,8 +4427,8 @@
 					let halo = c.createRadialGradient(X, Y, size * 0.6, X, Y, size * 2.55);
 					halo.addColorStop(0, col + '68');
 					halo.addColorStop(1, col + '00');
-					dot(X, Y, size * 2.55, halo);
-					c.shadowBlur = highlight === i ? 36 : 20;
+					if(glow15) dot(X, Y, size * 2.55, halo);
+					c.shadowBlur = glow15*(highlight === i ? 36 : 20);
 					c.shadowColor = col;
 					dot(X, Y, size, col);
 					c.shadowBlur = 0;
@@ -4405,7 +4545,7 @@
 					'orbital',
 					'compare10',
 					'years10',
-					'rings10',
+					'rings10','glow15','size15','weight15',
 					'clean10',
 					'person',
 					'soloPlanet',
@@ -4644,7 +4784,7 @@
 				$(id).onclick = () => {
 					$('lab').close();
 					if (id === 'lock12' || (id === 'link12' && !p.natalOnly)) remember8();
-					p.fixed = id === 'lock12' ? p.at : null;
+					shared15=false; p.fixed = id === 'lock12' ? p.at : null;
 					if (id === 'link12') {
 						p.soloPlanet = false;
 						p.localPin = null;
@@ -4745,8 +4885,8 @@
 		}
 		function setup8(p, i, picker) {
 			const bar = p.el.firstChild;
-			p.el.addEventListener('pointerdown', () => (active8 = i));
-			p.el.onfocusin = () => {active8 = i;rail13()};
+			p.el.addEventListener('pointerdown', () => activateClock15(i));
+			p.el.onfocusin = () => activateClock15(i);
 			bar.ondblclick = (e) => {
 				if (e.target === bar) maximize8(p);
 			};
@@ -4817,7 +4957,6 @@
  )}</select></label>
  ${!p.person && people10.length > 2 ? `<label>Compare A with<select id="compare10">${people10.map((_, i) => (i ? '<option value="' + i + '" ' + (i === (p.compare10 || 1) ? 'selected' : '') + '>' + letter10(i) + '</option>' : '')).join('')}</select></label>` : ''}
  ${p.mode === 6 ? `<label>Years in view<select id="years10">${[10, 30, 100].map((n) => '<option ' + ((p.years10 || 100) === n ? 'selected' : '') + '>' + n + '</option>').join('')}</select></label>` : ''}
- ${p.mode === 3 ? `<label><input id="clean10" type="checkbox" ${p.clean10 ? 'checked' : ''}/> Minimal wheel</label><div class="row">${['decans', 'elements', 'houses'].map((k) => '<label><input type="checkbox" name="ring10" value="' + k + '" ' + ((p.rings10 || ['houses']).includes(k) ? 'checked' : '') + '/>' + k + '</label>').join('')}</div>` : ''}
  <label>Time<select id="clock8">${options(['Follow timeline', 'Lock to date', 'Birth moment'], p.natalOnly ? 2 : p.fixed != null ? 1 : 0)}</select></label>
  <label>Locked date · UTC<input type="date" id="lock8" min="1801-01-01" max="2397-12-31" value="${iso(p.at)}"></label>
  <label>Planet<select id="body8"><option value="-2">Follow selection</option><option value="-1" ${p.soloPlanet && !(p.localPlanet >= 0) ? 'selected' : ''}>Independent · All</option>${options(names, p.soloPlanet ? p.localPlanet : -1)}</select></label>
@@ -4858,10 +4997,6 @@
 				p.person = +$('person8').value;
 				if ($('compare10')) p.compare10 = +$('compare10').value;
 				if ($('years10')) p.years10 = +$('years10').value;
-				if ($('clean10')) {
-					p.clean10 = $('clean10').checked;
-					p.rings10 = [...document.querySelectorAll('[name=ring10]:checked')].map((o) => o.value);
-				}
 				p.natalOnly = $('clock8').value === '2';
 				if (p.natalOnly || p.tech === 'Natal') p.tech = 'Transits';
 				p.fixed =
@@ -5617,12 +5752,10 @@
 				c.shadowBlur = 0;
 				if (hit) p.hits.push({ ...hit, x: a, y: b, r: size + 8 });
 			};
-			const polar = (a, k = 1) => [
-				x + Math.cos((a + p.roll) * rad) * r * k,
-				y - Math.sin((a + p.roll) * rad) * r * k
-			];
+			const polar = (a, k = 1) => [x + Math.cos((a + p.roll) * rad) * r * k, y - Math.sin((a + p.roll) * rad) * r * k];
 			if (p.mode === 15) {
-				const links = (
+				const paired = !!p.report9?.paired,
+					links = (
 						p.report9
 							? p.report9.links.map((l) => ({
 									planet: l.i,
@@ -5633,26 +5766,159 @@
 								}))
 							: natalPairs()
 					).sort((a, b) => a.orb - b.orb),
-					focus = hover7 >= 0 ? hover7 : selected;
-				const nodes = names.map((_, i) => polar(90 - 36 * i));
-				for (const e of links) {
-					const on = focus < 0 || e.planet === focus || e.target === focus;
-					c.globalAlpha = on ? 0.85 : 0.11;
+					raw = hover7 >= 0 ? hover7 : selected,
+					focus = raw < names.length ? raw : -1;
+				const lit = (e) => focus < 0 || e.planet === focus || e.target === focus;
+				const back = dark ? '#0e1220' : '#fffaf3',
+					asc = houses?.ascmc[0] ?? 0,
+					at = (lon, k) => polar(180 + lon - asc, k),
+					band = 1.24,
+					rim = 1.09,
+					inner = paired ? 0.54 : 0.72,
+					size = clamp(r * (paired ? 0.075 : 0.085), 5, 14);
+				const arc = (a, b, k) => {
+					const n = Math.max(2, Math.ceil(Math.abs(b - a) / 3));
+					return Array.from({ length: n + 1 }, (_, i) => at(a + ((b - a) * i) / n, k));
+				};
+
+				// Zodiac band
+				const tints = [red, gold, soft, colors[2]];
+				for (let i = 0; i < 12; i++) {
+					c.beginPath();
+					for (const v of [...arc(i * 30, i * 30 + 30, band), ...arc(i * 30 + 30, i * 30, rim)]) c.lineTo(...v);
+					c.closePath();
+					c.fillStyle = tints[i % 4] + (dark ? '20' : '1a');
+					c.fill();
+					line([at(i * 30, rim), at(i * 30, band)], gold + '77');
+					if (r > 42) text(sign[i], ...at(i * 30 + 15, (band + rim) / 2), tints[i % 4], clamp(r * 0.105, 8, 19));
+				}
+				for (const k of [band, rim, inner]) line(arc(0, 360, k), gold + (k === inner ? '66' : '99'));
+				if (paired) line(arc(0, 360, 0.82), gold + '44');
+
+				// Degree scale
+				const step = r > 150 ? 1 : r > 70 ? 5 : 10;
+				c.beginPath();
+				for (let d = 0; d < 360; d += step) {
+					c.moveTo(...at(d, rim));
+					c.lineTo(...at(d, rim - (d % 10 ? (d % 5 ? 0.016 : 0.028) : 0.042)));
+				}
+				c.strokeStyle = gold + '88';
+				c.lineWidth = 0.8;
+				c.stroke();
+
+				// Cusps and angles share the houses of the displayed chart
+				if (houses) {
+					for (let k = 1; k <= 12; k++) {
+						const cusp = houses.cusps[k],
+							width = (houses.cusps[(k % 12) + 1] - cusp + 360) % 360;
+						line([at(cusp, inner), at(cusp, rim)], ink + '2b', 0.8);
+						if (r > 100) text(k, ...at(cusp + width / 2, inner + 0.045), ink + '99', 9);
+					}
+					[
+						['AC', houses.ascmc[0]],
+						['DC', houses.ascmc[0] + 180],
+						['MC', houses.ascmc[1]],
+						['IC', houses.ascmc[1] + 180]
+					].forEach(([label, lon], k) => {
+						line([at(lon, inner), at(lon, band)], gold + (k % 2 ? '88' : 'dd'), k % 2 ? 1 : 1.7);
+						if (r > 80) text(label, ...at(lon, 1.31), gold, 10);
+					});
+				}
+
+				// Aspect chords join true longitudes, with focused contacts on top
+				const start = paired ? sky.map((v) => v.lon) : natal;
+				for (const e of links.toSorted((a, b) => lit(a) - lit(b) || b.orb - a.orb)) {
+					const a = start[e.planet],
+						b = natal[e.target],
+						turn = ((b - a + 540) % 360) - 180,
+						path = [at(a, inner), at(b, inner)];
+					if (e.angle === 0) path.splice(1, 0, at(a + turn / 2, inner - 0.07));
+					c.globalAlpha = lit(e) ? 0.85 : 0.1;
 					line(
-						[nodes[e.planet], nodes[e.target]],
-						[90, 180].includes(e.angle) ? red : soft,
-						1 + 2 / (1 + e.orb)
+						path,
+						e.angle === 0 ? gold : [90, 180].includes(e.angle) ? red : soft,
+						(1 + 2 / (1 + e.orb)) * (r < 80 ? 0.7 : 1)
 					);
-					if (on) p.list.push({ text: (e.text || relation(e)) + ' · ' + degrees(e.orb), i: e.planet });
 				}
 				c.globalAlpha = 1;
-				nodes.forEach(([a, b], i) => {
-					let count = links.filter((e) => e.planet === i || e.target === i).length;
-					dot(a, b, colors[i], 10 + count, { i, text: names[i] + ' · ' + count + ' contacts' });
-					text(glyph[i], a, b, '#11162a', 17);
-					if (w > 380 && h > 290) text(names[i], ...polar(90 - 36 * i, 1.23));
-				});
-				p.detail = links.length + ' natal aspects · ' + (p.list[0]?.text ?? 'Select another planet');
+				for (const e of links)
+					if (lit(e)) p.list.push({ text: e.text || relation(e) + ' · ' + degrees(e.orb), i: e.planet });
+
+				// Spread crowded glyphs while leaders keep their exact longitudes
+				const ring = (lons, k, outer) => {
+					const gap = Math.min(34, (2 * Math.asin(Math.min(1, (size + 1.5) / (r * k)))) / rad);
+					const display = dialLayout(lons, Math.min(20, gap));
+					const items = lons.map((lon, i) => ({ i, lon, pos: display[i] }));
+					for (const q of items) {
+						const mine = links.filter((e) =>
+							paired ? (outer ? e.planet : e.target) === q.i : e.planet === q.i || e.target === q.i
+						);
+						q.count = mine.length;
+						q.alpha = focus < 0 || q.i === focus || mine.some(lit) ? 1 : 0.28;
+						q.spot = at(q.pos, k);
+						c.globalAlpha = q.alpha;
+						if (outer || !paired) line([at(q.lon, rim), at(q.lon, rim - 0.05), q.spot], colors[q.i] + 'bb');
+						if (!outer) line([q.spot, at(q.lon, inner)], colors[q.i] + '88');
+						c.beginPath();
+						c.arc(...at(q.lon, inner), r < 80 ? 1.5 : 2.3, 0, Math.PI * 2);
+						c.fillStyle = colors[q.i];
+						c.fill();
+					}
+					for (const q of items) {
+						const [u, v] = q.spot,
+							hot = q.i === focus;
+						c.globalAlpha = 1;
+						c.beginPath();
+						c.arc(u, v, size, 0, Math.PI * 2);
+						c.fillStyle = back;
+						c.fill();
+						c.globalAlpha = q.alpha;
+						if (hot) {
+							c.fillStyle = colors[q.i] + '33';
+							c.fill();
+						}
+						c.strokeStyle = colors[q.i];
+						c.lineWidth = hot ? 2.2 : 1.1;
+						c.stroke();
+						text(glyph[q.i], u, v, colors[q.i], size * 1.35);
+						const label =
+							(paired && !outer ? 'Natal ' : '') +
+							names[q.i] +
+							' · ' +
+							degrees(q.lon % 30) +
+							' ' +
+							zodiac(q.lon) +
+							' · ' +
+							q.count +
+							(q.count === 1 ? ' contact' : ' contacts');
+
+						p.hits.push({
+							i: q.i,
+							text: label,
+							x: u,
+							y: v,
+							r: Math.max(8, size + 3)
+						});
+					}
+					c.globalAlpha = 1;
+				};
+				if (paired) ring(start, 0.94, true);
+				ring(natal, paired ? 0.7 : 0.92, false);
+
+				if (focus >= 0 && w > 380 && h > 290 && p.zoom <= 1.15) {
+					c.textAlign = 'left';
+					c.textBaseline = 'middle';
+					c.font = '13px Instrument, Arial';
+					c.fillStyle = colors[focus];
+					c.fillText(names[focus], 12, 18);
+					c.font = '11px Instrument, Arial';
+					c.fillStyle = ink;
+					c.fillText(degrees(start[focus] % 30) + ' ' + zodiac(start[focus]), 12, 35);
+				}
+				p.detail =
+					links.length +
+					(p.report9 ? ' contacts · ' : ' natal aspects · ') +
+					(p.list[0]?.text ?? 'Select another planet');
 			} else if (p.mode === 17) {
 				const es = eclipseList(),
 					first = es[0];
@@ -5675,9 +5941,7 @@
 					line([polar(first.lon, 1.2), polar(first.lon + 180, 1.2)], gold + '88');
 					text(iso(first.jd), x, y, gold);
 				}
-				p.detail = first
-					? first.title + ' · ' + iso(first.jd) + ' · ' + contactText(first)
-					: 'No eclipses in range';
+				p.detail = first ? first.title + ' · ' + iso(first.jd) + ' · ' + contactText(first) : 'No eclipses in range';
 			} else {
 				const transit = p.mode === 16,
 					model = transit ? timeline8(p) : cycleData8(p);
@@ -5744,10 +6008,11 @@
 			p.orbitButton.hidden = p.mode !== 5;
 			p.orbitButton.setAttribute('aria-pressed', !!p.orbital);
 			const source = p.method.value === 'Natal' ? 'Natal' : p.fixed != null ? 'Locked' : 'Linked';
-			p.config.title = 'Pane settings · ' + source + ' · ' + stamp(moment);
+			p.config.title = 'Pane settings · ' + source + ' · ' + stamp(p.at);
 			p.caption.title = p.caption.textContent;
-			p.clock.textContent = source + ' · ' + iso(moment) + (p.soloPlanet ? ' · Solo' : '');
+			p.clock.textContent = source + ' · ' + iso(p.at) + (p.soloPlanet ? ' · Solo' : '');
 			p.clock.title = p.config.title;
+ if(p.tech==='Solar return')p.clock.title+=' · Solar return '+stamp(moment);
 			p.projection.hidden = ![21, 28].includes(p.mode);
 			if (!p.projection.hidden) {
 				p.projection.textContent =
@@ -5781,7 +6046,7 @@
 				'Global eclipses over three years, ordered outward by date. Chords show natal contacts within 3°. Local visibility varies.',
 				'Separation runs from 0° to 180°. Use pane settings to compare a pair or find natal returns over ten years.'
 			];
-			reading9(p, sky, target, notes[p.mode] ?? guide11[p.mode - 19]);
+			reading9(p, sky, target, p.mode===29?'Select an influence to highlight both planets, or preview an upcoming date.':notes[p.mode] ?? guide11[p.mode - 19]);
 		}
 		const { midpoint9, progressed9, arc9, return9 } = (() => {
 			/*techniques.mjs*/
@@ -6132,7 +6397,7 @@
 			if (!methods9.includes(method)) return;
 			if (!compatible10(p.mode, method)) return;
 			remember8();
-			p.tech = method;
+			p.tech = method;shared15=false;
 			p.natalOnly = method === 'Natal';
 			p.key = '';
 			p.cache = null;
@@ -6305,7 +6570,7 @@
 			ctx.font = '18px Plex';
 			ctx.fillText(p?.caption.textContent || stamp(moment), 18, out.height - 19, out.width - 36);
 			const image = out.toDataURL();
-			const vector = !p || p.mode < 4 || p.mode === 8 || p.mode >= 15;
+			const vector = !p || p.mode < 4 || p.mode === 8 || (p.mode >= 15 && !p.cv.hidden);
 			panel5(
 				'Export · ' + (p?.kind ?? 'Explorer'),
 				'<img id="proof9" alt="Export preview"><div class="row"><button id="png9">PNG</button><button id="svg9">SVG</button><button id="pdf9">Print / PDF</button></div><p>' +
@@ -6317,7 +6582,7 @@
 			$('proof9').src = image;
 			function download(url, ext) {
 				const a = document.createElement('a');
-				a.download = 'NatalView-V14.' + ext;
+				a.download = 'NatalView-V15.' + ext;
 				a.href = url;
 				a.click();
 			}
@@ -7105,7 +7370,8 @@
 			'Hours',
 			'Analysis',
 			...layouts7.Research,
-			...instruments11
+			...instruments11,
+			'Dashboard'
 		];
 		let saved7 = {},
 			cardPrefs = {},
@@ -7306,10 +7572,11 @@
 				d.setAttribute('aria-valuenow', d.dataset.axis === 'x' ? ratioX : ratioY);
 		}
 		function layout7(name, kinds) {
+ $('wheel15').close();
 			if (!restoring8) remember8();
 			board7.classList.remove('solo8');
 			closeFloat8();
-			active8 = 0;
+			active8 = 0;shared15=false;
 			stop();
 			hover7 = -1;
 			if (splitOn) split(false);
@@ -7379,7 +7646,7 @@
 										? ' · drag or use arrow keys to change time'
 										: ' · drag or use arrow keys to rotate')
 						);
-						p.cv.hidden = p.mode > 8 && p.mode < 15;
+						p.cv.hidden = (p.mode > 8 && p.mode < 15)||p.mode===29;
 						data.hidden = !cv.hidden;
 						for (let b of buttons) b.hidden = cv.hidden;
 						p.key = '';
@@ -7391,7 +7658,8 @@
 					if (kinds && old[i]?.kind === kind) for (let k of ['roll', 'yaw', 'zoom']) p[k] = old[i][k];
 					picker.onchange = () => {
 						remember8();
-						p.kind = picker.value;
+						p.kind = picker.value; shared15=false;
+ if(+$('wheel15').dataset.index===i)$('wheel15').close();
 						if (inspectors9.has(p)) closeFloat8(p);
 						if (!compatible10(types7.indexOf(p.kind), p.tech)) p.tech = 'Transits';
 						p.anchor = null;
@@ -7442,7 +7710,7 @@
 							peek.hidden = !h;
 							if (h) {
 								peek.textContent =
-									p.mode === 27
+									(p.mode === 27||p.mode===15)
 										? h.text
 										: v
 											? names[h.i] +
@@ -7566,6 +7834,18 @@
 						const b = e.target.closest('button');
 						if (!b) return;
 						stop();
+						if (p.mode === 29 && b.dataset.link) {
+							remember8();
+							const contact = unpack(b);
+							if (p.soloPlanet) p.localPin = contact;
+							else {
+								pinned = contact;
+								selected = contact.planet;
+								focusEvent = null;
+							}
+							render();
+							return;
+						}
 						if (b.dataset.link && p.soloPlanet) {
 							p.localPin = unpack(b);
 							render();
@@ -8119,10 +8399,7 @@
 			p.key = key;
 			let body = '',
 				caption = '',
-				id =
-					mode === 9 && pinned
-						? target8(pinned)
-						: (pinned?.planet ?? (focusPoint >= 0 ? focusPoint : selected));
+				id = mode === 9 && pinned ? target8(pinned) : (pinned?.planet ?? (focusPoint >= 0 ? focusPoint : selected));
 			const button = (i, content) =>
 				`<button data-index="${i}" aria-pressed="${id === i}"><b style="color:${colors[i] || 'var(--metal)'}">${pointGlyph[i]} ${pointNames[i]}</b>${content}</button>`;
 			if (mode === 9) {
@@ -8152,6 +8429,75 @@
 					)
 					.join('')}</tbody></table>`;
 				caption = pinned ? relation(pinned) : 'Moving ↓ · Natal → · ' + pairs.length + ' contacts';
+			} else if (mode === 29) {
+				const angle = (sky[1].lon - sky[0].lon + 360) % 360;
+				const contacts = rank12(
+					extendedPairs(p.natalOnly).filter((e) => e.planet < 10 && (e.target < 10 || e.target >= 14)),
+					orbs
+				);
+				const day = Math.floor(moment);
+				const eventKey = [day, birth, houses?.ascmc[0], methodVersion].join('/');
+				if (p.days15?.key !== eventKey)
+					p.days15 = {
+						key: eventKey,
+						events: findEvents(day, Math.min(hi, day + 92), targets(), position, PLANETS, ASPECTS, 2)
+					};
+				const upcoming = p.days15.events.filter((e) => e.jd >= moment).slice(0, 6);
+				body =
+					'<div class="summary15">' +
+					moon7(angle) +
+					'<div><strong>' +
+					stamp(moment) +
+					'</strong><br>☉ ' +
+					zodiac(sky[0].lon) +
+					' · ☽ ' +
+					zodiac(sky[1].lon) +
+					' · ' +
+					Math.round((1 - Math.cos(angle * rad)) * 50) +
+					'% lit<br>' +
+					(sky
+						.filter((v) => v.speed < 0)
+						.map((v) => names[sky.indexOf(v)])
+						.join(', ') || 'No planets') +
+					' retrograde</div></div>';
+				body += '<h3>' + (p.natalOnly ? 'Natal aspects' : 'Active influences') + ' · ' + contacts.length + '</h3>';
+				body +=
+					contacts
+						.slice(0, 7)
+						.map(
+							(e) =>
+								'<button ' +
+								linkData(e) +
+								' aria-pressed="' +
+								(pinned?.planet === e.planet && target8(pinned) === e.target) +
+								'"><b style="color:' +
+								colors[e.planet] +
+								'">' +
+								pointGlyph[e.planet] +
+								'</b> ' +
+								relation(e) +
+								'<small>' +
+								degrees(e.orb) +
+								' · ' +
+								(e.natal ? 'Natal' : e.status) +
+								'</small></button>'
+						)
+						.join('') || '<p>No contacts within the selected orbs.</p>';
+				body +=
+					'<h3>Coming up · outer planets</h3>' +
+					(upcoming
+						.map(
+							(e) =>
+								'<button data-time="' +
+								e.jd +
+								'">' +
+								relation(e) +
+								'<small>' +
+								stamp(e.jd) +
+								'</small></button>'
+						)
+						.join('') || '<p>No exact passes in the next 90 days.</p>');
+				caption = 'Daily dashboard · ' + iso(moment);
 			} else if (mode === 11) {
 				p.contacts = extendedPairs(false)
 					.filter((e) => e.planet < 10 && (e.target < 7 || e.target >= 14))
@@ -8197,7 +8543,6 @@
 			p.caption.textContent = caption;
 			if (index >= 0) data.querySelectorAll('button')[index]?.focus({ preventScroll: true });
 		}
-
 		let splitOn = false,
 			splitPct = 56,
 			expandedCard = '',
@@ -10102,10 +10447,6 @@
 			$('display').textContent = fmt(moment, { day: 'numeric', month: 'long', year: 'numeric' });
 			$('clock').textContent =
 				date(moment).toISOString().slice(11, 16) + ' · ' + (selected < 0 ? 'All planets' : names[selected]);
-			$('day').value = iso(moment);
-			if (document.activeElement !== $('clock10')) $('clock10').value = date(moment).toISOString().slice(11, 16);
-			$('seek').setAttribute('aria-valuenow', moment);
-			$('seek').setAttribute('aria-valuetext', stamp(moment));
 			$('birthlabel').textContent =
 				(custom ? 'Natal · ' : 'Sample · ') + chartData.bd + (houses ? ' · ' + systems[effectiveSystem()] : '');
 			$('scope').textContent =
@@ -10160,8 +10501,7 @@
 				if (!nexts.length)
 					$('events').innerHTML = '<p>No exact transits in this span. Try a longer span or Show all.</p>';
 			}
-            rail13();
-            ruler();
+			rail13();
 		}
 		const fullSigns =
 			'Aries Taurus Gemini Cancer Leo Virgo Libra Scorpio Sagittarius Capricorn Aquarius Pisces'.split(' ');
@@ -10196,11 +10536,22 @@
 			}
 			return out;
 		}
-		function ruler() {
+		function ruler(moment, hideEvents) {
 			const w = $('seek').clientWidth,
 				unit = w / span;
 			let anchor = Math.floor(moment / (span / 3)) * (span / 3);
-			let key = [zone13(),w, span, anchor, calStart, selected, preview?.jd, focusEvent?.jd, pinned?.planet].join('/');
+			let key = [
+				hideEvents,
+				zone13(),
+				w,
+				span,
+				anchor,
+				calStart,
+				selected,
+				preview?.jd,
+				focusEvent?.jd,
+				pinned?.planet
+			].join('/');
 			if (tickKey !== key) {
 				tickKey = key;
 				let html = '',
@@ -10248,7 +10599,7 @@
 					}
 				}
 				let lastMark = -Infinity;
-				for (let e of events)
+				for (let e of hideEvents ? [] : events)
 					if (
 						matches(e) &&
 						Math.abs(e.jd - anchor) < span &&
@@ -10257,7 +10608,7 @@
 					)
 						html += '<b style="left:' + (e.jd - anchor) * unit + 'px"></b>';
 				let marker = preview || pinned || focusEvent;
-				if (marker && !marker.natal)
+				if (!hideEvents && marker && !marker.natal)
 					html += '<b class="linked" style="left:' + ((marker.jd || moment) - anchor) * unit + 'px"></b>';
 				$('ticks').innerHTML = html;
 			}
@@ -10289,13 +10640,14 @@
 		function loop(t) {
 			if (!playing) return;
 			let dt = Math.min(0.25, (t - last) / 1000);
+			if (scope15().readonly) return stop();
 			if (dt >= 0.028) {
 				last = t;
-				let dest = moment + direction * dt * Number($('speed').value),
+				let dest = scope15().time + direction * dt * Number($('speed').value),
 					e = nearest(direction);
-				if ($('pauseAt').checked && e && (dest - e.jd) * direction >= 0) return jump(e);
-				go(dest);
-				if (moment >= hi || moment <= lo) stop();
+				if (!$('pauseAt').disabled && $('pauseAt').checked && e && (dest - e.jd) * direction >= 0) return jump(e);
+				seek15(dest);
+				if (scope15().time >= hi || scope15().time <= lo) stop();
 			}
 			if (playing) playFrame = requestAnimationFrame(loop);
 		}
@@ -10321,22 +10673,22 @@
 		$('after').onclick = () => jump(nearest(1));
 		function month(d) {
 			stop();
-			let a = date(moment),
+			let a = date(scope15().time),
 				n = a.getUTCDate();
 			a.setUTCDate(1);
 			a.setUTCMonth(a.getUTCMonth() + d);
 			a.setUTCDate(Math.min(n, new Date(Date.UTC(a.getUTCFullYear(), a.getUTCMonth() + 1, 0)).getUTCDate()));
-			go(+a / dayMs + epoch);
+			seek15(+a / dayMs + epoch);
 		}
 		$('backMonth').onclick = () => month(-1);
 		$('forwardMonth').onclick = () => month(1);
 		$('prev').onclick = () => {
 			stop();
-			go(moment - 1);
+			seek15(scope15().time - 1);
 		};
 		$('next').onclick = () => {
 			stop();
-			go(moment + 1);
+			seek15(scope15().time + 1);
 		};
 		let scrub = null;
 		const rail = $('seek');
@@ -10345,18 +10697,17 @@
 		rail.onpointerdown = (e) => {
 			stop();
 			rail.setPointerCapture(e.pointerId);
-			scrub = [moment, e.clientX];
+			scrub = [scope15().time, e.clientX];
 		};
 		rail.onpointermove = (e) => {
 			if (scrub && Math.abs(e.clientX - scrub[1]) > 3)
-				go(scrub[0] + ((scrub[1] - e.clientX) * span) / rail.clientWidth);
+				seek15(scrub[0] + ((scrub[1] - e.clientX) * span) / rail.clientWidth);
 		};
 		rail.onpointerup = (e) => {
 			if (scrub && Math.abs(e.clientX - scrub[1]) <= 3)
-				go(
+				seek15(
 					scrub[0] +
-						((e.clientX - rail.getBoundingClientRect().left - rail.clientWidth / 2) * span) /
-							rail.clientWidth
+						((e.clientX - rail.getBoundingClientRect().left - rail.clientWidth / 2) * span) / rail.clientWidth
 				);
 			scrub = null;
 		};
@@ -10376,23 +10727,23 @@
 			} else if (['Home', 'End'].includes(e.key)) {
 				e.preventDefault();
 				stop();
-				go(e.key === 'Home' ? lo : hi);
+				seek15(e.key === 'Home' ? lo : hi);
 			}
 		};
 		$('day').onchange = (e) => {
 			stop();
-			if (e.target.value && e.target.validity.valid) go(jd(e.target.value + 'T12:00'), true);
+			if (e.target.value && e.target.validity.valid) seek15(jd(e.target.value + 'T12:00'), true);
 			else render();
 		};
 		$('clock10').onchange = (e) => {
 			if (e.target.value) {
 				stop();
-				go(jd(iso(moment) + 'T' + e.target.value));
+				seek15(jd(iso(scope15().time) + 'T' + e.target.value));
 			}
 		};
 		$('today').onclick = () => {
 			stop();
-			go(now(), true);
+			seek15(now(), true);
 		};
 		$('span').onchange = (e) => {
 			stop();
@@ -10405,7 +10756,8 @@
 						try {
 							if (+$('span').value === value) {
 								span = value;
-								go(birth, true);
+								if (scope15().local) render();
+								else go(birth, true);
 							}
 						} finally {
 							$('notice').hidden = true;
@@ -10602,7 +10954,73 @@
 			c.setTransform(d, 0, 0, d, 0, 0);
 			render();
 		}
+		/*workspace.mjs*/
 		/*controls.mjs*/
+		$('jump15').onchange = () => {
+			const which = $('jump15').value;
+			$('jump15').selectedIndex = 0;
+			if (!which) return;
+			stop();
+			const p = current13(),
+				start = scope15().time;
+			let at,
+				title = which;
+			if (which === 'Solar return') {
+				const born = people10[p?.person]?.birth ?? birth;
+				at = solarReturn(start + 1 / 86400, position(born, 0).lon, position);
+			} else if (which.endsWith('moon')) {
+				at = phases(start + 1 / 86400, start + 32, position).find(
+					(e) => e.angle === (which === 'New moon' ? 0 : 180)
+				)?.jd;
+			} else if (which === 'Planet station') {
+				for (let i = 2; i < 10; i++) {
+					const t = nextChange15(start, Math.min(hi, at ?? start + 160), (j) => position(j, i).speed < 0);
+					if (t != null) {
+						at = t;
+						title = names[i] + (position(t + 0.001, i).speed < 0 ? ' turns retrograde' : ' turns direct');
+					}
+				}
+			} else {
+				const i = which === 'Moon sign' ? 1 : 0;
+				at = nextChange15(start, Math.min(hi, start + 34), (j) => Math.floor(position(j, i).lon / 30));
+				if (at != null) title = names[i] + ' enters ' + zodiac(position(at + 0.001, i).lon);
+			}
+			if (at == null || at > hi) {
+				panel5(which, '<p>No event in range.</p>');
+				return;
+			}
+			if (p && !shared15 && compatible10(p.mode, 'Transits')) preview12(p, { t: at, text: title });
+			else {
+				remember8();
+				shared15 = !!p;
+				seek15(at);
+			}
+		};
+		let shared15 = false;
+		function activateClock15(i) {
+			if (active8 === i) return;
+			stop();
+			$('wheel15').close();
+			active8 = i;
+			shared15 = false;
+			rail13();
+		}
+		function scope15() {
+			return clock15(current13(), moment, shared15);
+		}
+		function seek15(t) {
+			const scope = scope15();
+			if (scope.readonly) return;
+			if (!scope.local) return go(t);
+			current13().fixed = clamp(t, lo, hi);
+			render();
+		}
+		$('scope15').onclick = () => {
+			stop();
+			shared15 = !shared15;
+			render();
+		};
+		$('missing15').onclick = () => (current13()?.person ? charts10() : $('edit').click());
 		const current13 = () => (studioOn ? panes[active8] || panes[0] : null);
 		function open13(name) {
 			if (!studioOn && types7.indexOf(name) < 4) camera(types7.indexOf(name));
@@ -10631,12 +11049,14 @@
 				},
 				charts: charts10,
 				dashboard: () => {
-					if (studioOn) layout7('Explorer');
-					$('dashboard').click();
+					if (studioOn) open13('Dashboard');
+					else $('dashboard').click();
 				},
 				rings: () => {
 					if (current13()?.mode !== 3) chooseView9('Wheel');
-					config8(current13());
+					const p = current13();
+					$('wheel15').dataset.index = panes.indexOf(p);
+					wheelEditor15($('wheel15'), p, remember8, render, !!p.cusps10);
 				},
 				options: () => (current13() ? config8(current13()) : settings()),
 				read: () => {
@@ -10655,7 +11075,7 @@
 			$(name).onclick = () => {
 				stop();
 				remember8();
-				go(moment + step / 24);
+				seek15(scope15().time + step / 24);
 			};
 		}
 		function range13(n) {
@@ -10693,13 +11113,47 @@
 		}
 
 		function rail13() {
+			const scope = scope15();
+			const moment = scope.time;
+			const pane = current13();
+			for (const item of panes) item.el.classList.toggle('active15', item === pane);
+			$('jump15').disabled = scope.local && scope.readonly && !compatible10(pane.mode, 'Transits');
+			const detached = scope.local || !!pane?.person;
+			$('scope15').hidden = !scope.local && !shared15;
+			$('scope15').textContent = shared15 ? 'Use pane clock' : 'Use shared timeline';
+			for (const id of ['prior', 'after', 'pauseAt'])
+				$(id).disabled = detached || (id !== 'pauseAt' && !nearest(id === 'prior' ? -1 : 1));
+			for (const id of [
+				'earlier14',
+				'later14',
+				'prev',
+				'next',
+				'backMonth',
+				'forwardMonth',
+				'day',
+				'clock10',
+				'today',
+				'play',
+				'reverse',
+				'speed'
+			])
+				$(id).disabled = scope.readonly;
+			$('seek').setAttribute('aria-disabled', String(scope.readonly));
+			$('seek').tabIndex = scope.readonly ? -1 : 0;
+			ruler(moment, detached);
+			$('day').value = iso(moment);
+			if (document.activeElement !== $('clock10')) $('clock10').value = date(moment).toISOString().slice(11, 16);
+			$('seek').setAttribute('aria-valuenow', moment);
+			$('seek').setAttribute('aria-valuetext', stamp(moment));
+
 			refresh13();
 			const p = current13(),
 				data = (p?.person && people10[p.person]?.data) || chartData;
-			$('now13').textContent = (p?.kind ?? types7[mode]) + ' · ' + label13(moment, true);
+			$('now13').textContent = scope.label + ' · ' + label13(moment, true);
 			$('hour13').setAttribute('aria-pressed', span === 1.25);
 			const root = $('angles13');
 			root.hidden = span > 1.25 || data.lat === '' || data.lng === '';
+			$('missing15').hidden = span > 1.25 || !root.hidden;
 			if (root.hidden) return;
 			const key = [zone13(), Math.floor(moment * 1440), data.lat, data.lng, span, root.clientWidth].join('/');
 			if (key === angleKey13) return;
@@ -10735,10 +11189,10 @@
 			if (e.button !== 0 || !e.isPrimary) return;
 			stop();
 			remember8();
-			const start = moment,
+			const start = scope15().time,
 				a = track13.getBoundingClientRect();
 			track13.setPointerCapture(e.pointerId);
-			const move = (ev) => go(start + span * (clamp((ev.clientX - a.left) / a.width, 0, 1) - 0.5));
+			const move = (ev) => seek15(start + span * (clamp((ev.clientX - a.left) / a.width, 0, 1) - 0.5));
 			track13.onpointermove = move;
 			track13.onlostpointercapture = () => {
 				track13.onpointermove = null;

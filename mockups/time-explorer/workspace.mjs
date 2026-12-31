@@ -1,0 +1,167 @@
+// A technique can calculate an event at a different instant from its input date.
+export function clock15(pane, shared, override = false) {
+	if (!pane) return { time: shared, label: 'Timeline', local: false, readonly: false };
+	const natal = pane.method.value === 'Natal';
+	const fixed = !natal && pane.fixed != null;
+	const local = !override && (natal || fixed);
+	return {
+		time: local ? (natal ? pane.at : pane.fixed) : shared,
+		local,
+		readonly: local && natal,
+		label: override
+			? 'Shared timeline'
+			: pane.kind +
+				' · ' +
+				(natal ? 'Natal' : fixed ? 'Locked' : 'Linked') +
+				(['Solar return', 'Progressions'].includes(pane.method.value) && !natal ? ' reference' : '')
+	};
+}
+
+export function rings15(keys, hasHouses) {
+	return [...new Set(keys)].filter(
+		(k) => ['elements', 'decans', 'modalities', 'rulers'].includes(k) || (hasHouses && k === 'houses')
+	);
+}
+
+export function wheelEditor15(panel, p, remember, render, hasHouses) {
+	const labels = {
+		houses: 'Houses',
+		decans: 'Decans',
+		elements: 'Elements',
+		modalities: 'Modalities',
+		rulers: 'Sign rulers'
+	};
+	const presets = {
+		Minimal: [],
+		Classical: ['houses', 'rulers'],
+		Elements: ['elements', 'modalities'],
+		Detailed: ['houses', 'decans', 'rulers', 'elements']
+	};
+	panel.innerHTML =
+		'<div class="top15"><strong>Wheel layers</strong><button aria-label="Close wheel layers">×</button></div><div class="presets15"></div><h3>Inside to outside</h3><div class="order15"></div><h3>Style</h3><div class="style15"></div><button class="reset15">Reset wheel</button>';
+	const close = panel.querySelector('button');
+	close.onclick = () => panel.close();
+	panel.onkeydown = (e) => {
+		if (e.key === 'Escape') {
+			e.stopPropagation();
+			panel.close();
+		}
+	};
+	const order = panel.querySelector('.order15');
+	let drag;
+	const chosen = () => rings15(p.clean10 ? [] : (p.rings10 ?? ['houses']), hasHouses);
+	function apply(keys) {
+		remember();
+		p.rings10 = rings15(keys, hasHouses);
+		p.clean10 = !p.rings10.length;
+		refresh();
+		render();
+	}
+	function move(from, to) {
+		const keys = chosen();
+		if (from === to || from < 0 || to < 0 || from >= keys.length || to >= keys.length) return;
+		keys.splice(to, 0, ...keys.splice(from, 1));
+		apply(keys);
+	}
+	function refresh() {
+		const keys = chosen();
+		order.replaceChildren();
+		for (const k of new Set([...keys, ...Object.keys(labels)])) {
+			const row = document.createElement('div'),
+				i = keys.indexOf(k);
+			row.innerHTML = '<label><input type="checkbox">' + labels[k] + '</label>';
+			const check = row.querySelector('input');
+			check.checked = i >= 0;
+			check.disabled = k === 'houses' && !hasHouses;
+			check.onchange = () => {
+				apply(check.checked ? [...keys, k] : keys.filter((x) => x !== k));
+				order.querySelector('[data-ring="' + k + '"] input').focus();
+			};
+			row.dataset.ring = k;
+			if (i >= 0) {
+				row.draggable = true;
+				row.ondragstart = (e) => {
+					drag = i;
+					e.dataTransfer.setData('text/plain', k);
+				};
+				row.ondragover = (e) => e.preventDefault();
+				row.ondrop = (e) => {
+					e.preventDefault();
+					if (drag != null) move(drag, i);
+					drag = null;
+				};
+				row.ondragend = () => (drag = null);
+				for (const d of [-1, 1]) {
+					const b = document.createElement('button');
+					b.textContent = d < 0 ? '↑' : '↓';
+					b.setAttribute('aria-label', 'Move ' + labels[k] + (d < 0 ? ' inward' : ' outward'));
+					b.disabled = i + d < 0 || i + d >= keys.length;
+					b.onclick = () => {
+						move(i, i + d);
+						order.querySelector('[data-ring="' + k + '"] input').focus();
+					};
+					row.append(b);
+				}
+			}
+			order.append(row);
+		}
+	}
+	for (const [name, keys] of Object.entries(presets)) {
+		const b = document.createElement('button');
+		b.innerHTML =
+			'<svg aria-hidden="true" viewBox="-24 -24 48 48" fill="none" stroke="currentColor">' +
+			[8, 12, ...keys.map((_, i) => 15 + i * 2.5)].map((r) => '<circle r="' + r + '"/>').join('') +
+			'<path d="M-8 0L6 -5L1 8Z" stroke="var(--metal)"/></svg>' +
+			name;
+		b.onclick = () => apply(keys);
+		panel.querySelector('.presets15').append(b);
+	}
+	for (const [name, key, min, max] of [
+		['Glow', 'glow15', 0, 2],
+		['Planet size', 'size15', 0.75, 1.4],
+		['Aspect weight', 'weight15', 0.4, 2.5]
+	]) {
+		const label = document.createElement('label');
+		label.innerHTML = name + '<input type="range" min="' + min + '" max="' + max + '" step="0.05">';
+		const input = label.querySelector('input');
+		input.value = p[key] ?? 1;
+		input.onpointerdown = remember;
+		input.onkeydown = (e) => {
+			if (!e.repeat && e.key.startsWith('Arrow')) remember();
+		};
+		input.oninput = () => {
+			p[key] = +input.value;
+			render();
+		};
+		panel.querySelector('.style15').append(label);
+	}
+	panel.querySelector('.reset15').onclick = () => {
+		apply(['houses']);
+		p.glow15 = p.size15 = p.weight15 = 1;
+		for (const input of panel.querySelectorAll('input[type=range]')) input.value = 1;
+		render();
+	};
+	refresh();
+	if (!panel.open) panel.show();
+	close.focus();
+}
+
+// Half-day sampling for Sun or Moon sign changes and planetary stations.
+export function nextChange15(start, end, state) {
+	const first = start + 1 / 86400;
+	if (first >= end) return null;
+	const initial = state(first);
+	for (let a = first; a < end;) {
+		let b = Math.min(end, a + 0.5);
+		if (state(b) !== initial) {
+			for (let k = 0; k < 28; k++) {
+				const m = (a + b) / 2;
+				if (state(m) === initial) a = m;
+				else b = m;
+			}
+			return b;
+		}
+		a = b;
+	}
+	return null;
+}

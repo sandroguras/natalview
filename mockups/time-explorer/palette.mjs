@@ -18,10 +18,7 @@ export function palette14({ left, right, trigger }) {
 	quick.id = 'quick14';
 	quick.setAttribute('role', 'group');
 	quick.setAttribute('aria-label', 'Quick access');
-	const chart = [...right.querySelectorAll('h3')].find((h) => h.textContent === 'Chart');
-	if (chart) chart.before(quick);
-	else right.prepend(quick);
-
+	right.prepend(quick);
 	const dialog = make('dialog'),
 		panel = make('div', 'panel14'),
 		head = make('div', 'head14'),
