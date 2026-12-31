@@ -26,7 +26,7 @@ The [Astrocogy laboratory](https://astrocogy.com/laboratory) is a discovery inde
 
 | Candidate | NatalView evidence | Acceptance check |
 | --- | --- | --- |
-| [Chart exchange](https://astrocogy.com/astrology/aaf-exchange) | The prototype exports timing rows. A third-party chart interchange workflow is unverified. | Round-trip synthetic charts with west longitudes, fractional offsets, unknown times and malformed records. Require a local preview before saving. |
+| [Chart exchange](https://astrocogy.com/astrology/aaf-exchange) | V79 supports CSV and a subset of AAF. External application compatibility needs independent fixtures. | Round-trip synthetic charts with west longitudes, fractional offsets, unknown times and malformed records. Require a local preview before saving. |
 | [Primary directions](https://astrocogy.com/astrology/primary-directions) | The prototype Directions pane uses the progressed Sun's arc. | Expose primary directions separately with an explicit method and time key. Verify date, arc and direction against independent examples. |
 
 ## Claude research backlog
@@ -36,7 +36,7 @@ Claude reviewed Astrocogy's public pages, the prototype documentation and the ap
 ### P1 · Prototype
 
 1. **Deeper releasing, implemented in V78.** [Astrocogy describes four levels](https://astrocogy.com/astrology/zodiacal-releasing). The V78 prototype calculates visible Spirit and Fortune intervals at all four levels. Tests cover child boundaries and opposite-sign jumps for both calendar settings. A direct comparison matched 3,750 V77 intervals across 12 initial signs and both year lengths. This verifies internal consistency. Independent reference checks remain open. Verify [both Firdaria night orders](https://astrocogy.com/astrology/firdaria) against additional examples before declaring parity.
-2. **Chart exchange.** Implement the local import preview and synthetic round-trip checks above. Start with structured CSV, then validate AAF against its specification. Report errors by row, accept partial success explicitly, preserve unknown times and never upload or persist a file automatically.
+2. **Chart exchange, implemented in V79 for CSV and basic AAF.** Local preview, per-row errors, duplicate detection and explicit session import are covered by synthetic checks. Test additional third-party fixtures for Julian-date precision, local mean time, legacy encodings and daylight flags beyond 0 and 1 before claiming full interoperability.
 3. **Combined electional search.** [Astrocogy lists multiple concurrent filters](https://astrocogy.com/astrology/electional). Extend single-event searches with sign, aspect orb and lunar phase conditions. Return intervals and support cancellation. Check results against a dense independent scan and test points just inside and outside each boundary. Distinguish an empty result from an interrupted search.
 
 ### P2 · Prototype

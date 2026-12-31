@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" data-theme="dark">
 	<meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>
-		Time Explorer V78 · NatalView
+		Time Explorer V79 · NatalView
 	</title>
 	<style>
 		/*TOKENS*/
@@ -1154,6 +1154,28 @@
 		#lab {
 			width: min(690px, 96vw);
 			max-height: 90dvh;
+		}
+		#exchange79 {font-size:15px;overflow-wrap:anywhere}
+		#exchange79 :is(button,input,select,summary),#files79 {min-height:44px;max-width:100%}
+		#exchange79 summary {padding:12px 0;cursor:pointer;color:var(--metal)}
+		#exchange79 button[aria-pressed=true] {color:var(--metal);border-color:currentColor}
+		#source79 {display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+		#file79 {flex:1 1 210px;min-width:0;font-size:14px}
+		#status79 {color:var(--metal);margin:10px 0}
+		#items79 {max-height:36dvh;overflow:auto;scrollbar-width:thin}
+		#items79 label {display:flex;gap:12px;align-items:center;padding:8px 10px;border-bottom:1px solid var(--line);cursor:pointer;margin:0}
+		#items79 label:has(:checked) {background:var(--glow)}
+		#items79 label:has(:disabled) small {color:var(--hard)}
+		#items79 input {width:19px;min-height:19px;height:19px;margin:0;flex:none;accent-color:var(--metal)}
+		#items79 small {display:block;color:var(--dim);font-size:13px;margin-top:4px}
+		#actions79 {margin-top:12px}
+		#file79::file-selector-button {font:inherit;color:var(--ink);background:var(--bg2);border:1px solid var(--line);border-radius:var(--control-radius);padding:6px 10px;cursor:pointer}
+		@media(max-width:480px){
+			#exchange79 #actions79 {display:grid;grid-template-columns:1fr 1fr;gap:5px}
+			#apply79 {grid-column:1/-1;grid-row:1}
+			#items79 {max-height:26dvh}
+			#exchange79:has(#items79 label) #hint79 {display:none}
+			#exchange79:has(#items79 label) #template79 {display:none}
 		}
 		#lab > .row {
 			position: sticky;
@@ -4027,7 +4049,7 @@
 	<div id="quick10" hidden></div>
 	<main>
 		<div class="heading">
-			<h1>Time Explorer <small class="micro">V78</small></h1>
+			<h1>Time Explorer <small class="micro">V79</small></h1>
 			<div id="layouts">
 				<button id="browse9" aria-expanded="false">☰ Library</button><button id="charts10">Charts</button
 				><button id="export9">Export</button>
@@ -6947,6 +6969,107 @@
 				return false;
 			}
 		}
+		function openRecords79(records){
+			const first=people10.length;
+			if(!records.length||records.length+first>26)return;
+			for(const {birth,data} of records)people10.push({birth,data:{...data}});
+			second8=people10[1];
+			$('lab').close();
+			if(!studioOn)layout7('Custom',['Wheel','Positions']);
+			remember8();
+			person21(panes[active8]||panes[0],first);
+			render();
+		}
+		const {csv79,parse79}=(()=>{ /*exchange79.mjs*/ return {csv79,parse79};})();
+		const {aaf79,parseAaf79}=(()=>{ /*aaf79.mjs*/ return {aaf79,parseAaf79};})();
+		function exchangePanel79(out=false){
+			panel5('Chart exchange','<section id="exchange79">'+
+				'<div class="row"><button id="in79">Import</button><button id="out79">Export</button><button id="back79">My charts</button></div>'+
+				'<p id="hint79"></p><div id="source79"></div><p id="status79" role="status"></p>'+
+				'<div id="items79"></div><div class="row" id="actions79"><button id="all79">Select valid</button><button id="none79">Clear</button><button class="primary" id="apply79"></button></div>'+
+				'<details><summary>File formats and privacy</summary><p>CSV uses date, time, zone, latitude, longitude and utc. Use YYYY-MM-DD, 24-hour HH:mm and a time zone such as Europe/London. Include UTC for repeated local hours. Enter both coordinates or leave both blank.</p>'+
+				'<p>AAF uses A93 and B93 records. Import needs a known birth time and either a Julian date or a numeric offset with daylight flag 0 or 1. AAF uses UTC and rounds coordinates to arcseconds. Use CSV to retain the local time zone.</p>'+
+				'<p>Files contain private birth details. Names and notes are omitted. Files stay on this device. Select Saved charts to keep a chart after reload.</p></details></section>');
+			const root=$('exchange79'),items=$('items79'),apply=$('apply79'),status=$('status79');
+			const session=people10.map((q,i)=>i?q:{birth,data:chartData});
+			const key=r=>[Math.round((r.birth-epoch)*dayMs),...['lat','lng'].map(k=>r.data[k]===''?'':Math.round(+r.data[k]*3600))].join('/');
+			const known=new Set(session.map(key));
+			$('in79').setAttribute('aria-pressed',String(!out));
+			$('out79').setAttribute('aria-pressed',String(out));
+			$('in79').onclick=()=>exchangePanel79();
+			$('out79').onclick=()=>exchangePanel79(true);
+			$('back79').onclick=charts10;
+			$('hint79').textContent=out?'Select charts from this tab to download. Check the birth details before sharing.':'Preview up to 250 charts from a CSV or AAF file, up to 256 KiB. Selected charts fill empty slots in this tab.';
+			const available=26-session.length;
+			let choices=[],invalid=0,request=0;
+			const checked=()=>choices.filter(c=>c.input.checked).map(c=>c.record);
+			function update(){
+				const count=checked().length;
+				apply.disabled=!count||(!out&&count>available);
+				apply.textContent=out?'Download '+$('format79').value:'Add '+count+' to this tab';
+				status.textContent=count+' selected · '+invalid+' invalid'+(out?'':' · '+available+' slots free')+(!out&&count>available?' · Select fewer charts.':'');
+				$('all79').disabled=!choices.length;$('none79').disabled=!count;
+			}
+			$('all79').onclick=()=>{for(const c of choices)c.input.checked=true;update()};
+			$('none79').onclick=()=>{for(const c of choices)c.input.checked=false;update()};
+			function preview(rows){
+				items.replaceChildren();choices=[];invalid=0;
+				const seen=new Set(known);
+				for(const {line,record,error} of rows){
+					const label=document.createElement('label'),input=document.createElement('input'),text=document.createElement('span'),detail=document.createElement('small');
+					input.type='checkbox';
+					const title=out?'Chart '+line:'Line '+line;
+					if(!record||!validBirth18(record.birth,record.data)){
+						invalid++;input.disabled=true;text.textContent=title;
+						detail.textContent=error||'Outside the supported chart range.';
+					}else{
+						const data=record.data,id=key(record),duplicate=!out&&seen.has(id);
+						seen.add(id);
+						text.textContent=title+' · '+data.bd+' · '+data.bt+' '+data.zone;
+						detail.textContent=(duplicate?'Possible duplicate · ':'')+stamp(record.birth)+' · '+(data.lat===''?'No location':data.lat+', '+data.lng);
+						input.checked=out?line===letter10(studioOn?panes[active8]?.person||0:0):!duplicate&&checked().length<available;
+						choices.push({input,record});input.onchange=update;
+					}
+					text.append(detail);label.append(input,text);items.append(label);
+				}
+				$('actions79').hidden=false;items.scrollTop=0;update();
+			}
+			if(out){
+				$('source79').innerHTML='<select aria-label="Chart file format" id="format79"><option>CSV</option><option>AAF</option></select>';
+				$('format79').onchange=update;
+				preview(session.map((record,i)=>({line:letter10(i),record})));
+				apply.onclick=()=>{
+					const records=checked();
+					if(!records.length)return;
+					const csv=$('format79').value==='CSV';
+					try{
+						const body=csv?csv79(records):aaf79(records);
+						download18(new Blob([body],{type:csv?'text/csv;charset=utf-8':'text/plain;charset=utf-8'}),csv?'csv':'aaf');
+					}catch(e){status.textContent=e.message}
+				};
+			}else{
+				$('actions79').hidden=true;
+				$('source79').innerHTML='<input id="file79" aria-label="Choose chart file" type="file" accept=".csv,.aaf,text/csv"><button id="template79">CSV template</button>';
+				$('template79').onclick=()=>download18(new Blob([csv79([{birth:2451545,data:{bd:'2000-01-01',bt:'12:00',zone:'UTC',lat:'',lng:''}}])],{type:'text/csv;charset=utf-8'}),'csv');
+				$('file79').onchange=async e=>{
+					const file=e.target.files[0],job=++request;
+					items.replaceChildren();choices=[];$('actions79').hidden=true;
+					status.textContent='';
+					if(!file)return;
+					if(file.size>262144){status.textContent='Choose a file up to 256 KiB.';return}
+					try{
+						const text=await file.text();
+						if(job!==request||!root.isConnected||!$('lab').open)return;
+						const rows=/\.aaf$/i.test(file.name)||/^\s*#A93:/i.test(text)?parseAaf79(text):parse79(text,utcForLocal);
+						if(!rows.length)throw Error('No chart records found.');
+						preview(rows);
+					}catch(err){if(job===request)status.textContent=err.message}
+				};
+				apply.onclick=()=>{
+					openRecords79(checked());
+				};
+			}
+		}
 		function savedCharts18() {
 			panel5(
 				'Saved charts',
@@ -6967,24 +7090,17 @@
 						$('error18').textContent = 'All 26 chart slots are in use.';
 						return;
 					}
-					const index = people10.length;
-					people10.push({ birth: record.birth, data: { ...record.data } });
-					second8 = people10[1];
-					$('lab').close();
-					if (!studioOn) layout7('Custom', ['Wheel', 'Positions']);
-					remember8();
-					const p = panes[active8] || panes[0];
-					person21(p, index);
-					render();
+					openRecords79([record]);
 				}
 			});
 		}
 		function charts10() {
 			panel5(
 				'Charts on this device',
-				'<p>Use a letter in any pane. Session charts clear on reload. Save a copy only if you want this browser to remember it.</p><div id="slots10" class="row"></div><button id="savedOpen18">Saved charts</button>'
+				'<p>Use a letter in any pane. Session charts clear on reload. Save a copy only if you want this browser to remember it.</p><div id="slots10" class="row"></div><div class="row"><button id="savedOpen18">Saved charts</button><button id="files79">Import or export charts</button></div>'
 			);
 			$('savedOpen18').onclick = savedCharts18;
+			$('files79').onclick=()=>exchangePanel79();
 			for (let i = 0; i <= Math.min(people10.length, 25); i++) {
 				const b = document.createElement('button');
 				b.textContent = (i === people10.length ? 'Add ' : 'Edit ') + letter10(i);
@@ -7690,7 +7806,7 @@
 			}
 			function download(url, ext) {
 				const a = document.createElement('a');
-				a.download = 'NatalView-V78.' + ext;
+				a.download = 'NatalView-V79.' + ext;
 				a.href = url;
 				a.click();
 			}
@@ -15521,7 +15637,7 @@
 		}
 		$('labclose').onclick = () => $('lab').close();
 		$('lab').onclose = () => {
-			if (!$('lab').open) $('journal19')?.remove();
+			if (!$('lab').open) { $('journal19')?.remove(); $('exchange79')?.remove() }
 			clearPreview();
 			render();
 		};

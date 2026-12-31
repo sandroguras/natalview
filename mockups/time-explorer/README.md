@@ -1,4 +1,4 @@
-# NatalView Time Explorer V78
+# NatalView Time Explorer V79
 
 Standalone English prototype. It is outside the SvelteKit application and its deployment routes. From the repository root with the locked npm dependencies installed, run
 
@@ -10,6 +10,14 @@ node --test mockups/time-explorer/*.test.mjs
 Open `.cache/Time-Explorer.html` locally. An optional first argument to the build script changes the output path. Edit `explorer.html` and the calculation modules here. The builder substitutes the marked comments with the modules, NatalView tokens, fonts, Three.js and the bundled Swiss Ephemeris engine and data. The generated file works offline.
 
 [Competitive review and design backlog](competition.md)
+
+## V79 Chart exchange
+
+Open **Charts → Import or export charts**. Preview a local UTF-8 CSV or AAF file of up to 256 KiB and 250 records. The preview marks invalid rows and leaves likely duplicates unchecked. Duplicate checks compare UTC seconds and coordinates rounded to arcseconds. Selected records fill free slots in order, starting after the existing charts. The first new chart opens in the active pane. Reloading clears session imports. Use Saved charts separately for deliberate persistence.
+
+**CSV** preserves local civil time, IANA zone and coordinates. A downloadable template shows the columns `date,time,zone,latitude,longitude,utc`. UTC is optional except during a repeated local hour. Unknown times and clock gaps are rejected. Coordinates may both be empty. Latitude is limited to ±89.99° in the workspace.
+
+**AAF** supports a subset of the [Astrodienst exchange specification](https://www.astro.com/astrowiki/en/AAF). It expects one A93 and one B93 per chart, a known time, and either a Julian date or a numeric offset and daylight flag 0 or 1. A supplied Julian date takes precedence. The UTC instant must be within one second of a whole minute. AAF export uses UTC and coordinates rounded to arcseconds. Use CSV for original zones and historical second-based offsets. Neither format imports or exports names or notes. Downloaded files still contain private birth details.
 
 ## V78 Releasing studio
 
