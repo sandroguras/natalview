@@ -271,6 +271,168 @@ describe('hebrew', () => {
 	});
 });
 
+describe('the closing month', () => {
+	const MINUTE = 1 / 1440;
+	type Day = [year: number, month: number, day: number];
+	interface Year {
+		layer: 'numerology' | 'hebrew';
+		name: string;
+		months: number;
+		/** Civil dates on which the last month and the following year begin. */
+		last: Day;
+		next: Day;
+		label: string;
+		/** Hours from local midnight to UTC in New York on both dates. */
+		newYork: number;
+		/** Whether the Sun returns to the first month before the year ends. */
+		long: boolean;
+	}
+	const YEARS: Year[] = [
+		{
+			layer: 'numerology',
+			name: '2024',
+			months: 12,
+			last: [2024, 12, 1],
+			next: [2025, 1, 1],
+			label: 'December 2024',
+			newYork: 5,
+			long: true
+		},
+		{
+			layer: 'numerology',
+			name: '2027',
+			months: 12,
+			last: [2027, 12, 1],
+			next: [2028, 1, 1],
+			label: 'December 2027',
+			newYork: 5,
+			long: false
+		},
+		{
+			layer: 'numerology',
+			name: '2028',
+			months: 12,
+			last: [2028, 12, 1],
+			next: [2029, 1, 1],
+			label: 'December 2028',
+			newYork: 5,
+			long: true
+		},
+		{
+			layer: 'hebrew',
+			name: '5784',
+			months: 13,
+			last: [2024, 9, 4],
+			next: [2024, 10, 3],
+			label: 'Elul',
+			newYork: 4,
+			long: true
+		},
+		{
+			layer: 'hebrew',
+			name: '5785',
+			months: 12,
+			last: [2025, 8, 25],
+			next: [2025, 9, 23],
+			label: 'Elul',
+			newYork: 4,
+			long: false
+		},
+		{
+			layer: 'hebrew',
+			name: '5787',
+			months: 13,
+			last: [2027, 9, 3],
+			next: [2027, 10, 2],
+			label: 'Elul',
+			newYork: 4,
+			long: true
+		}
+	];
+
+	/** The names of the sectors that hold the Sun, without the personal number. */
+	const underSun = (layer: Layer, options: Options & { moment: number }) =>
+		at(ring(layer, options), sun(options.moment, options.chart)).map((s) => s.label.split(' · ')[0]);
+
+	it.each(YEARS)('keeps the Sun in the right month to the end of $name', (year) => {
+		const { layer, months, label, long } = year;
+		for (const [zone, offset] of [
+			['Asia/Tokyo', -9],
+			['America/New_York', year.newYork]
+		] as const) {
+			const last = julianDayUT(...year.last, offset);
+			const next = julianDayUT(...year.next, offset);
+			const month = new Intl.DateTimeFormat('en-GB', {
+				calendar: layer === 'hebrew' ? 'hebrew' : 'gregory',
+				timeZone: zone,
+				month: 'long',
+				...(layer === 'hebrew' ? {} : { year: 'numeric' as const })
+			});
+			const nameAt = (jd: number) => month.format(Math.round((jd - 2440587.5) * 86_400_000));
+			expect(nameAt(last - MINUTE)).not.toBe(label);
+			expect(nameAt(next)).not.toBe(label);
+
+			for (const chart of [tropical, sidereal]) {
+				const seen = (moment: number) => underSun(layer, { moment, zone, chart });
+				expect(seen(last - MINUTE)).toEqual([nameAt(last - MINUTE)]);
+				for (const moment of [last + MINUTE, next - 10, next - 0.5, next - MINUTE]) {
+					expect(seen(moment)).toEqual([label]);
+				}
+				expect(seen(next + MINUTE)).toEqual([nameAt(next + MINUTE)]);
+
+				const sectors = ring(layer, { moment: next - MINUTE, zone, chart });
+				expectCircle(sectors, months);
+				const closing = at(sectors, sun(next - MINUTE, chart))[0];
+				near(closing.start, sun(last, chart));
+				// A short year still closes on its own first month, a little past the following year's start.
+				const gap = norm360(closing.start + closing.span - sun(next, chart));
+				if (long) near(gap, 0);
+				else expect(gap).toBeGreaterThan(0.1);
+			}
+		}
+	});
+
+	it('moves only the edge between the last month and the first', () => {
+		const before = ring('hebrew', { moment: julianDayUT(2027, 9, 2, 12) });
+		const after = ring('hebrew', { moment: julianDayUT(2027, 9, 3, 12) });
+		const moved = after.filter((s) => named(before, s.label).start !== s.start);
+		expect(moved).toHaveLength(1);
+		near(moved[0].start, sun(julianDayUT(2027, 10, 2, 0)));
+	});
+
+	it('is cached apart from the rest of the year, in either direction', () => {
+		// No other test uses 2036, a leap year, or 2037.
+		const visit = (moment: number) => {
+			vi.mocked(bodyPosition).mockClear();
+			const sectors = ring('numerology', { moment });
+			return { sectors, calls: vi.mocked(bodyPosition).mock.calls.length };
+		};
+		const november = julianDayUT(2036, 11, 30, 12);
+		const december = julianDayUT(2036, 12, 31, 12);
+		const january = julianDayUT(2037, 1, 1, 12);
+
+		const open = visit(november);
+		const closing = visit(december);
+		const following = visit(january);
+		// The closing month also needs the start of the following year.
+		expect([open.calls, closing.calls, following.calls]).toEqual([12, 13, 12]);
+		expect(closing.sectors).not.toEqual(open.sectors);
+
+		expect(visit(december)).toEqual({ sectors: closing.sectors, calls: 0 });
+		expect(visit(november)).toEqual({ sectors: open.sectors, calls: 0 });
+		expect(visit(december)).toEqual({ sectors: closing.sectors, calls: 0 });
+		expect(visit(january)).toEqual({ sectors: following.sectors, calls: 0 });
+	});
+});
+
+it('puts the Sun of 30 December 2026 in gate 58, the Rat and Tevet', () => {
+	const moment = julianDayUT(2026, 12, 30, 12);
+	const under = (layer: Layer) => at(ring(layer, { moment }), sun(moment)).map((s) => s.label);
+	expect(under('gates')).toEqual(['Gates · 58']);
+	expect(under('chinese')).toEqual(['Rat']);
+	expect(under('hebrew')).toEqual(['Tevet']);
+});
+
 describe('the year cache', () => {
 	it('reuses a year and separates years, zones, locales and zodiacs', () => {
 		const calls = (options: Options) => {

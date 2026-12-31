@@ -29,3 +29,15 @@ In the standalone workspace, open Chart settings, enable three layers, then move
 Chrome checks used a synthetic London chart for 1 January 2000 at 16:00 UTC. With the clock fixed at noon UTC on 30 December 2026, move Human Design outside Numerology, switch presets, zoom to 2×, pan, reset, zoom again and select the outer Chinese zodiac ring. Four desktop and emulated phone flows passed in light and dark at 1605 and 320 CSS pixels. The separate workspace and six-layer suites passed 28 flows across 13 languages and unknown birth time.
 
 The supplied SkyStudio Flat reference shows layer switches. Reordering, zoom gestures and equivalent appearance settings remain unverified there. Physical touch, Safari and same-input calculation comparisons remain open.
+
+## V120 calendar comparison · 31 December 2026
+
+SkyStudio’s [public workbench](https://astrocogy.com/skystudio/work) returned HTTP 403 for required scripts in a fresh Chrome session. No matching existing tab was open. The supplied Flat screenshot provides date-level evidence only. Its time, location and numerology inputs were not independently matched.
+
+In NatalView 3254643, use a synthetic London chart for 1 January 2000 at 16:00 UTC, tropical Placidus, and set the clock to 30 December 2026 at noon UTC. Enable Human Design, Numerology, Chinese zodiac and Hebrew months. With the Sun selected, gate 58, Rat and Tevet agree with the screenshot. Personal number 6 depends on the synthetic birth date. Minute-level agreement and the other two rings remain unverified.
+
+### Reproduction
+
+At noon UTC on 26 September 2027, the Hebrew ring showed Tishri during Elul. At noon UTC on 31 December 2028, the personal month ring showed January 2028 during December. Chrome reproduced both. Checking each noon from 2025 through 2028 against the civil month with Intl in both tropical and Lahiri charts produced 42 mismatches in 5,844 comparisons. The final month of a long year overlaps the beginning of the same year in solar longitude.
+
+The V120 correction uses the following year's solar boundary during the closing month when the first and last sectors overlap. Repeating the four-year comparison gave zero mismatches. All 55 wheel layer tests passed, including local midnight and cache checks.

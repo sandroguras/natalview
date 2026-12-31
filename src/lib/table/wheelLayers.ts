@@ -64,11 +64,21 @@ function ayanamsa(moment: number): number {
 	return norm360(bodyPosition(moment, 'sun', 'tropical').lon - bodyPosition(moment, 'sun', 'sidereal-lahiri').lon);
 }
 
-/** UTC noon of the first civil day of every month in the calendar year that holds the given day. */
-function monthDays(calendar: MonthCalendar, iso: string): number[] {
+interface YearDays {
+	/** UTC noon of the first civil day of every month. */
+	days: number[];
+	/** UTC noon of the first civil day of the following year. */
+	next: number;
+}
+
+/** The months of the calendar year that holds the given day, and where the following year begins. */
+function monthDays(calendar: MonthCalendar, iso: string): YearDays {
 	if (calendar === 'gregory') {
 		const year = Number(iso.slice(0, 4));
-		return Array.from({ length: 12 }, (_, month) => Date.UTC(year, month, 1, 12));
+		return {
+			days: Array.from({ length: 12 }, (_, month) => Date.UTC(year, month, 1, 12)),
+			next: Date.UTC(year + 1, 0, 1, 12)
+		};
 	}
 	const format = new Intl.DateTimeFormat('en', {
 		calendar,
@@ -93,10 +103,11 @@ function monthDays(calendar: MonthCalendar, iso: string): number[] {
 	while (read(first - DAY_MS).year === year) first = firstOfMonth(first - DAY_MS);
 	const days: number[] = [];
 	// Months have 29 or 30 days, so 30 days on is always inside the next one.
-	for (let day = first; read(day).year === year; day = firstOfMonth(day + 30 * DAY_MS)) days.push(day);
+	let next = first;
+	for (; read(next).year === year; next = firstOfMonth(next + 30 * DAY_MS)) days.push(next);
 	// A leap year has a thirteenth month, Adar I.
 	if (days.length !== 12 && days.length !== 13) throw new RangeError('Incomplete calendar year');
-	return days;
+	return { days, next };
 }
 
 /** The first moment of a civil day in a zone, to the second. A day the zone skipped begins with the next one. */
@@ -113,18 +124,24 @@ function civilStart(noon: number, zone: string): number {
 	return toJd(after);
 }
 
-/** Year rings, least recently used first. Playback asks for the same year on every frame. */
+/** Year rings, least recently used first. Playback asks for the same ring on every frame. */
 const years = new Map<string, Sector[]>();
 
 /**
  * The months of the calendar year around a moment, in calendar order. Each begins where the Sun stands at local midnight
  * on its first day. A Hebrew day really begins at sunset the evening before; like Intl, this counts civil days.
  *
- * A calendar year is not exactly one turn of the Sun, so the last month closes the circle on the first.
+ * A calendar year is not exactly one turn of the Sun, so the last month closes the circle on the first. In a long year
+ * (366 days, or thirteen Hebrew months) the Sun is back in the first month's degrees before the last month ends. During
+ * that last month the first sector therefore begins where the following year does, and the last one reaches up to it.
+ * The first sector keeps this year's name. In every other month it begins where this year began.
  */
 function monthSectors(calendar: MonthCalendar, zodiac: Zodiac, moment: number, zone: string, locale: string): Sector[] {
-	const days = monthDays(calendar, civilDate(moment, zone));
-	const key = [calendar, days[0], zodiac, zone, locale].join('|');
+	const today = civilDate(moment, zone);
+	const { days, next } = monthDays(calendar, today);
+	const closing = today >= isoOf(days[days.length - 1]);
+	// The closing month of a long year has its own boundaries, so it is cached apart from the rest of the year.
+	const key = [calendar, days[0], closing ? 'closing' : 'open', zodiac, zone, locale].join('|');
 	let sectors = years.get(key);
 	if (!sectors) {
 		const format = new Intl.DateTimeFormat(locale, {
@@ -141,7 +158,13 @@ function monthSectors(calendar: MonthCalendar, zodiac: Zodiac, moment: number, z
 				shorts[month] = `${Array.from(labels[month]).slice(0, 2).join('')}${i + 1}`;
 			}
 		}
-		const starts = days.map((day) => bodyPosition(civilStart(day, zone), 'sun', zodiac).lon);
+		const sunAt = (day: number) => bodyPosition(civilStart(day, zone), 'sun', zodiac).lon;
+		const starts = days.map(sunAt);
+		if (closing) {
+			const boundary = sunAt(next);
+			// A short year ends before the Sun is back at its start: the boundary then falls outside the first month.
+			if (norm360(boundary - starts[0]) < norm360(starts[1] - starts[0])) starts[0] = boundary;
+		}
 		sectors = starts.map((start, i) => ({
 			start,
 			span: norm360(starts[(i + 1) % starts.length] - start),
