@@ -28,7 +28,17 @@ The final delivery plan freezes features at 02c23fa. Stop after a verified local
 
 ## Current handoff
 
-Codex and Claude · final quality audit · local only
+DONE · Codex and Claude · codex/time-explorer-milestones · local only
+
+Release candidate `9f180e15b3ae63bf49f6900da24832c0d4d9a955` includes the feature freeze and quality fixes. The final handoff commit changes documentation only. No known release blockers remain in the frozen scope. No push, merge or deployment.
+
+[Time Explorer](http://127.0.0.1:52938/workspace/) · [Day Dashboard](http://127.0.0.1:52938/dashboard/) · [Advanced Timing](http://127.0.0.1:52938/workspace/timing/) · [Calculator](http://127.0.0.1:52938/)
+
+Final verification on Node 24.18.0 passed `npm run verify` with 2,945 tests passed, 45 skipped and zero Svelte diagnostics. All 1,476 offline tests passed with `node --test mockups/time-explorer/*.test.mjs`. The baseline diff check and `npm run build` passed. Build warnings included chunk sizes and optional platform bindings. For the local preview use `npm run preview -- --host 127.0.0.1 --port 52938 --strictPort`.
+
+Twelve Chrome candidate smoke runs passed. They covered the ten natal placements, ambiguous Moon, chart dot, timeline dot, repeated Saturn passes, Dashboard and Timing tolerance switch, wider contact, comparable Jupiter pass, Back and reload, calculator edit, phone Wheel clearance and keyboard focus mode. Stop here. The deferred work below requires a new request.
+
+### Quality audit
 
 Can a reader move from a placement to the right dates and back on a small screen? Use the synthetic examples below and [the timing comparison](transit-review.md). Chrome checked the following on the frozen feature set and targeted fixes.
 
@@ -92,4 +102,4 @@ Can a reader move from a placement to the right dates and back on a small screen
 
 Chrome passed the calculator link and dashboard checks in 13 locales plus an unknown-time chart. The English sample, invalid link recovery and hash changes passed from 320 to 1605px. Three round trips retained sidereal, mean node and manual offset settings. The synthetic tests checked outgoing requests for the test fragment and place name. Verify passed with 2709 tests and 45 skipped. Build passed.
 
-Next compare chart styling, wheel layers and timing controls at a common instant. Keep the workspace independent. Local handoff by Claude Code and Codex on codex/time-explorer-milestones.
+The V117 notes above are historical. The local release candidate supersedes their test counts and priorities.
