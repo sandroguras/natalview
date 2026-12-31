@@ -30,7 +30,7 @@ export function rows18(root) {
 		if (
 			el.hidden ||
 			el.matches(
-				'[data-trial]:not(.data7 > button),.steps17,.lord17-nav,[data-compare17],.square16,svg,canvas,style,script'
+				'[data-trial]:not(.data7 > button),.head22,.week22,.prefs22,.steps17,.lord17-nav,[data-compare17],.square16,svg,canvas,style,script'
 			)
 		)
 			return;

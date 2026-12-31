@@ -1,4 +1,4 @@
-# NatalView Time Explorer V21
+# NatalView Time Explorer V22
 
 Standalone English prototype. It is outside the SvelteKit application and its deployment routes. From the repository root with the locked npm dependencies installed, run
 
@@ -22,6 +22,14 @@ Open `.cache/Time-Explorer.html` locally. An optional first argument to the buil
 - **Charts** creates up to 26 lettered charts in this tab. In the gear menu for A, select the other chart to compare. For B onward the other chart is A. Saved layouts retain letter assignments where available. Reloading clears the lettered slots.
 - Right-click a scene for point actions. Use the Wheel gear for a minimal display or toggle individual rings. Threads offers 10, 30 and 100 years. The transport includes UTC time, hour and day windows and minute and hour playback speeds.
 - Readings combine conventional astrological themes with measured angles and calculated events. The sign-change scan samples every day (six hours for the Moon) and may miss a very brief reversal near a boundary.
+
+## V22 almanac
+
+Open **Almanac** to compare a calendar with the wheel and Moon. **Traditions → Calendars** replaces a single pane. The dashboard calendar card opens the selected calendar on either the current date or the birthday. Birthday comparisons start with pane clocks locked to the birth instant.
+
+Choose a calendar and either the chart zone or UTC. The arrows move to the first day of the adjacent month in that calendar. Day buttons show the calendar day, Gregorian month and day, and Moon illumination. Select a day for local noon or use the phase list for an exact instant. Use **Save layout** to keep the calendar and zone preferences. Export the calendar pane for the phase list and date comparisons.
+
+Calendar availability and month names depend on browser Intl support. Dates use civil midnight boundaries and can differ from sunset-based dates or locally observed lunar months. When a clock change skips noon the grid uses a nearby valid time on that day. The Maya Long Count is a date conversion only, anchored to 13.0.0.0.0 on 21 December 2012.
 
 ## V21 derived charts
 

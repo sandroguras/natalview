@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" data-theme="dark">
 	<meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>
-		Time Explorer V21 · NatalView
+		Time Explorer V22 · NatalView
 	</title>
 	<style>
 		/*TOKENS*/
@@ -2013,6 +2013,48 @@
 			padding: 8px 13px;
 			scrollbar-width: thin;
 		}
+		.prefs22, .head22, .events22 button {
+			display:flex;
+			align-items:center;
+			justify-content:space-between;
+			gap:6px;
+		}
+		.prefs22 select {min-width:0;flex:1}
+		.head22 h3 {text-align:center;font-size:21px}
+		.week22 {
+			display:grid;
+			grid-template-columns:repeat(7,minmax(0,1fr));
+			gap:3px;
+			text-align:center;
+			margin-top:10px;
+		}
+		.week22 button {
+			display:grid;
+			justify-items:center;
+			align-content:center;
+			padding:4px 0;
+			gap:2px;
+			min-width:0;
+			height:auto;
+			font-variant-numeric:tabular-nums;
+		}
+		.week22 svg, .events22 svg {width:23px}
+		.week22 .phase22 {color:var(--metal);border-color:var(--metal)}
+		.data7 .week22 button[aria-pressed=true] {background:var(--metal);color:var(--bg)}
+		.week22 button small {font-size:10px;color:inherit}
+		.week22 + p {margin:10px 0;color:var(--dim);font-size:13px}
+		.events22 button {width:100%;min-height:44px;margin-bottom:4px}
+		.events22 small {margin-left:auto}
+		.data7 button[data-cycle22] {min-height:44px}
+		.data7 button[data-cycle22] small {text-align:right}
+		@media(max-width:700px){
+			.prefs22 select,.head22 button {min-height:44px;min-width:44px}
+		}
+		@container(max-width:365px){
+			.week22 {grid-template-columns:repeat(4,minmax(0,1fr))}
+			.week22 > small {display:none}
+			.week22 button {grid-column:auto!important}
+		}
 		.data7 .offset21 {
 			text-align: right;
 			line-height: 1.45;
@@ -3741,7 +3783,7 @@
 	<div id="quick10" hidden></div>
 	<main>
 		<div class="heading">
-			<h1>Time Explorer <small class="micro">V21</small></h1>
+			<h1>Time Explorer <small class="micro">V22</small></h1>
 			<div id="layouts">
 				<button id="browse9" aria-expanded="false">☰ Library</button><button id="charts10">Charts</button
 				><button id="export9">Export</button>
@@ -3752,7 +3794,7 @@
 					<option>Observatory</option>
 					<option>Research</option>
 					<option>Instruments</option>
-					<option>Cycles</option><option>Zodiac comparison</option><option>Jyotish</option><option>Horizon atlas</option><option>World sky</option><option>Timing</option><option>Birth time study</option><option>Derived charts</option>
+					<option>Cycles</option><option>Zodiac comparison</option><option>Jyotish</option><option>Horizon atlas</option><option>World sky</option><option>Timing</option><option>Birth time study</option><option>Derived charts</option><option>Almanac</option>
 					<option>Custom</option></select
 				><select id="count7" aria-label="Panel count" hidden>
 					<option value="2">2 panes</option>
@@ -4884,7 +4926,7 @@
 					'orbital',
 					'compare10',
 					'years10',
-					'linked21', 'strip18', 'trial17', 'minutes17', 'overlay16', 'points16', 'zodiac16', 'rings10', 'glow15', 'size15', 'weight15',
+					'calendar22', 'utc22', 'linked21', 'strip18', 'trial17', 'minutes17', 'overlay16', 'points16', 'zodiac16', 'rings10', 'glow15', 'size15', 'weight15',
 					'clean10',
 					'person',
 					'soloPlanet',
@@ -7104,7 +7146,7 @@
 			}
 			function download(url, ext) {
 				const a = document.createElement('a');
-				a.download = 'NatalView-V21.' + ext;
+				a.download = 'NatalView-V22.' + ext;
 				a.href = url;
 				a.click();
 			}
@@ -7410,7 +7452,7 @@
 			target.replaceChildren();
 			if (p.mode >= 30) {
 				tag(p.kind);
-				para(p.mode >= 42 ? guides17[p.mode - 42] : guide16[p.mode - 30]);
+				para(p.mode === 45 ? 'Dates follow the selected civil time zone and browser calendar conventions. Days start at midnight. Choose a day for local noon or a lunar phase for its calculated instant.' : p.mode >= 42 ? guides17[p.mode - 42] : guide16[p.mode - 30]);
 				para(p.caption.textContent);
 				for (const item of p.list || [])
 					on(item.text, () => {
@@ -7932,6 +7974,7 @@
 		];
 		const layouts7 = {
 			Timing: ['Wheel', 'Time lords', 'Directions'],
+			Almanac: ['Calendars', 'Wheel', 'Moon'],
 			'Derived charts': ['Wheel', 'Connections', 'Positions'],
 			'Birth time study': ['Wheel', 'Wheel', 'Rectification'],
 			'Zodiac comparison': ['Wheel', 'Wheel', 'Positions', 'Positions'],
@@ -7964,7 +8007,8 @@
 			'Dashboard',
 			...skyViews16,
 			...traditions16,
-			...timing17
+			...timing17,
+			'Calendars'
 		];
 		let saved7 = {},
 			cardPrefs = {},
@@ -8458,10 +8502,30 @@
 							);
 					};
 					data.onpointerleave = () => highlight7(-1);
+					data.onchange = (event) => {
+						if (p.mode !== 45 || !event.target.matches('[data-pref22]')) return;
+						stop();
+						remember8();
+						const pref = event.target.dataset.pref22;
+						if (pref === 'zone') p.utc22 = event.target.value === 'utc';
+						else p.calendar22 = event.target.value;
+						render();
+						data.querySelector('[data-pref22="' + pref + '"]')?.focus({preventScroll:true});
+					};
 					data.onclick = (e) => {
 						const b = e.target.closest('button');
 						if (!b) return;
 						stop();
+						if (p.mode === 45 && (b.dataset.visit22 || b.dataset.cycle22)) {
+							remember8();
+							if (b.dataset.visit22) time8(p, Number(b.dataset.visit22) / dayMs + epoch);
+							else {
+								p.calendar22 = b.dataset.cycle22;
+								render();
+							}
+							data.scrollTop = 0;
+							return;
+						}
 						if (b.hasAttribute('data-compare17')) {
 							const person = p.person || 0,
 								minutes = offset17(p.minutes17);
@@ -9044,7 +9108,50 @@
 		function trialMatch17(p, q) {
 			return q.trial17 && q.mode === 3 && q.natalOnly && (q.person || 0) === (p.person || 0);
 		}
+		const { calendars22, dates22, month22 } = (() => {
+			/*calendars22.mjs*/
+			return { calendars22, dates22, month22 };
+		})();
+		/*almanac22.mjs*/
+		function calendarPane22(p) {
+			const zone = p.utc22 ? 'UTC' : chartData.zone || 'UTC';
+			const ms = +date(moment);
+			const id = calendars22.find(c => c.id === p.calendar22)?.id || 'gregory';
+			const key = ['calendar', id, zone, civil22(ms, zone), chartData.zone, !!p.utc22].join('/');
+			if (p.key === key) return;
+			const previous = p.month22;
+			const day = civil22(ms,zone);
+			const month = previous?.zone === zone && previous.id === id && previous.month.days.some(d => d.iso === day)
+				? previous.month : month22(ms, zone, id);
+			p.month22 = {id,zone,month};
+			const events = phases(month.days[0].ms/dayMs + epoch - 1, month.next/dayMs + epoch + 1, position)
+				.map(({jd,angle}) => ({
+					ms: +date(jd), angle, name:lunarNames[angle/90],
+					time: date(jd).toLocaleString('en-GB',{timeZone:zone,day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})
+				}));
+			const options = calendars22.map(c => '<option value="' + c.id + '"' + (id === c.id ? ' selected' : '') + '>' + c.name + '</option>').join('');
+			const body = almanac22({
+				ms, zone, id, dates:dates22(ms,zone), month, disc:moonDisc,
+				moon: t => {
+					const jd = t/dayMs + epoch;
+					return (position(jd,1).lon-position(jd,0).lon+360)%360;
+				},
+				events, lo:+date(lo), hi:+date(hi)
+			});
+			const focused = p.data.contains(document.activeElement) && document.activeElement;
+			const index = [...p.data.querySelectorAll('button')].indexOf(focused);
+			p.data.innerHTML = '<div class="prefs22"><select data-pref22="calendar" aria-label="Calendar system">' + options +
+				'</select><select data-pref22="zone" aria-label="Calendar time zone"><option value="local">Chart zone</option><option value="utc"' +
+				(p.utc22 ? ' selected' : '') + '>UTC</option></select></div>' + body;
+			if (index >= 0) {
+				const target = focused.dataset.cycle22 ? p.data.querySelector('[data-pref22="calendar"]') : p.data.querySelectorAll('button')[index];
+				target?.focus({preventScroll:true});
+			}
+			p.caption.textContent = day + ' · ' + zone;
+			p.key = key;
+		}
 		function dataPane7(p, sky, colors) {
+			if (p.mode === 45) return calendarPane22(p);
 			const { data, mode } = p;
 			const linked17 = mode === 44 && panes.some((q) => trialMatch17(p, q));
 			const key = [
@@ -10313,6 +10420,21 @@
 					'link'
 				);
 			const card = (title, content, cls = '') => `<article class="${cls}"><h3>${title}</h3>${content}</article>`;
+			const calendarCard22 = (at) => {
+				const zone = chartData.zone || 'UTC';
+				const day = civil22(+date(at), zone);
+				const open = id => {
+					layout7('Almanac');
+					panes[0].calendar22 = id;
+					if (birthdayMode) for (const p of panes) p.fixed = at;
+					render();
+				};
+				const rows = dates22(+date(at), zone)
+					.filter(row => ['chinese','hebrew','islamic-civil','persian'].includes(row.id))
+					.map(row => btn('<span>' + row.name + '</span><small>' + row.text + '</small>', () => open(row.id))).join('');
+				return card('Calendars', '<small>' + day + ' · ' + zone + '</small>' + rows +
+					'<p>Maya · ' + longCount22(day) + '</p>' + btn('Open almanac ↗', () => open('gregory'), 'link'), 'double tall');
+			};
 			const art = (body) =>
 				`<svg class="art" aria-hidden="true" viewBox="-100 -65 200 130" fill="none" stroke="currentColor">${body}</svg>`;
 			const dot = (x, y, r, col) =>
@@ -10618,7 +10740,7 @@
 						.join(''),
 					'double'
 				);
-				mountCards(data);
+				mountCards(data + calendarCard22(birth));
 				return;
 			}
 			const tint = (a) => (a === 0 ? 'var(--metal)' : a === 90 || a === 180 ? 'var(--hard)' : 'var(--soft)');
@@ -10816,6 +10938,7 @@
 				)
 			);
 
+			html += calendarCard22(moment);
 			const digits = (chartData.bd.slice(5) + iso(moment)).replaceAll('-', '').split('').map(Number),
 				sum = digits.reduce((x, y) => x + y, 0),
 				personal = 1 + ((sum - 1) % 9);
