@@ -1,4 +1,4 @@
-# NatalView Time Explorer V28
+# NatalView Time Explorer V29
 
 Standalone English prototype. It is outside the SvelteKit application and its deployment routes. From the repository root with the locked npm dependencies installed, run
 
@@ -8,6 +8,12 @@ node --test mockups/time-explorer/*.test.mjs
 ```
 
 Open `.cache/Time-Explorer.html` locally. An optional first argument to the build script changes the output path. Edit `explorer.html` and the calculation modules here. The builder substitutes the marked comments with the modules, NatalView tokens, fonts, Three.js and the bundled Swiss Ephemeris engine and data. The generated file works offline.
+
+## V29 Relationship charts
+
+Press 8 or select Relationship charts. Enter chart B or choose **Use sample chart B** when exploring the default demo. Both birth records stay in memory. The composite wheel uses short-arc planetary midpoints. The Davison wheel shows the sky halfway between the two birth instants. The positions table shows signed angular differences from the composite.
+
+Switch both Davison panes between a great-circle midpoint and mean latitude with shortest-path longitude. Missing or ambiguous locations suppress houses while keeping the planetary comparison available. The midpoint clock is read-only. Switch to the shared timeline to move other linked charts.
 
 ## V28 European square
 

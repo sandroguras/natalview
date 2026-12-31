@@ -1,7 +1,7 @@
 // A technique can calculate an event at a different instant from its input date.
 export function clock15(pane, shared, override = false) {
 	if (!pane) return { time: shared, label: 'Timeline', local: false, readonly: false };
-	const natal = pane.method.value === 'Natal' || !!pane.derived21;
+	const natal = pane.method.value === 'Natal' || !!pane.derived21 || !!pane.midpoint29;
 	const fixed = !natal && pane.fixed != null;
 	const local = !override && (natal || fixed);
 	return {
@@ -12,7 +12,15 @@ export function clock15(pane, shared, override = false) {
 			? 'Shared timeline'
 			: pane.kind +
 				' · ' +
-				(pane.derived21 ? 'Birth' : natal ? 'Natal' : fixed ? 'Locked' : 'Linked') +
+				(pane.midpoint29
+					? 'Midpoint'
+					: pane.derived21
+						? 'Birth'
+						: natal
+							? 'Natal'
+							: fixed
+								? 'Locked'
+								: 'Linked') +
 				(['Solar return', 'Progressions'].includes(pane.method.value) && !natal ? ' reference' : '')
 	};
 }

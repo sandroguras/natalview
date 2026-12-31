@@ -41,3 +41,8 @@ test('chart rings keep distinct valid slot letters in order without requiring ho
 		['slotA', 'slotC', 'progressed26', 'sky26', 'slotZ']
 	);
 });
+test('Davison clock displays the immutable midpoint until the shared timeline is selected', () => {
+	const p = { kind: 'Wheel', method: { value: 'Davison' }, midpoint29: { jd: 10 }, at: 10, fixed: 20 };
+	assert.deepEqual(clock15(p, 30), { label: 'Wheel · Midpoint', time: 10, local: true, readonly: true });
+	assert.deepEqual(clock15(p, 30, true), { label: 'Shared timeline', time: 30, local: false, readonly: false });
+});

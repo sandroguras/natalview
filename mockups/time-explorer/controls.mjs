@@ -46,7 +46,7 @@ export function controls13({ get, views, open, method, tools, recent, clock }) {
 		const key = e.key.toLowerCase();
 		if (key === 'w' || key === 'v') open(key === 'w' ? 'Wheel' : '3D Chart');
 		else if (key === '0') tools.home();
-		else if (/^[1-7]$/.test(key)) method(+key - 1);
+		else if (/^[1-8]$/.test(key)) method(+key - 1);
 		else return;
 		close();
 		e.preventDefault();
@@ -145,9 +145,18 @@ export function controls13({ get, views, open, method, tools, recent, clock }) {
 	const lately = document.createElement('section');
 	left.append(lately);
 	section(left, 'Chart techniques');
-	const methods = ['Natal', 'Synastry', 'Composite', 'Transits', 'Progressions', 'Solar arc', 'Solar return'];
+	const methods = [
+		'Natal',
+		'Synastry',
+		'Composite',
+		'Transits',
+		'Progressions',
+		'Solar arc',
+		'Solar return',
+		'Davison'
+	];
 	const methodsUI = methods.map((name, i) =>
-		row(left, ['☉', '⚭', '◍', '⇄', '◷', '◔', '↻'][i], name, () => method(i), i + 1)
+		row(left, ['☉', '⚭', '◍', '⇄', '◷', '◔', '↻', '◒'][i], name, () => method(i), i + 1)
 	);
 	section(left, 'Explore');
 	const groups = [];
