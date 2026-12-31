@@ -401,6 +401,21 @@ const it: Messages = {
 			numerology: 'Numerologia',
 			civil: 'Cambio di data a mezzanotte · Calendario islamico civile'
 		},
+		patterns: {
+			rose: 'Rosa dei pianeti',
+			threads: 'Fili del tempo',
+			earth: 'Terra',
+			sun: 'Sole',
+			projection: 'Punto di osservazione',
+			rotation: 'Rotazione',
+			tilt: 'Inclinazione',
+			approaches: 'Massimi avvicinamenti',
+			reset: 'Reimposta la vista',
+			roseHelp: 'Otto anni di movimento. Seleziona un avvicinamento per spostare l’orologio a quel momento.',
+			threadHelp: 'Trascina di lato per ruotare o in verticale per spostarti nel tempo.',
+			threadsDate: 'Data selezionata',
+			distance: 'Distanza dalla Terra in UA'
+		},
 		differentHouse: 'Pianeti in una casa diversa',
 		birthDate: 'Data di nascita',
 		title: 'Quadro del giorno',

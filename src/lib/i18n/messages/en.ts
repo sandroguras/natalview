@@ -377,6 +377,21 @@ const en = {
 			numerology: 'Numerology',
 			civil: 'Civil dates at midnight · Islamic civil calendar'
 		},
+		patterns: {
+			rose: 'Planet rose',
+			threads: 'Threads of time',
+			earth: 'Earth',
+			sun: 'Sun',
+			projection: 'View from',
+			rotation: 'Rotation',
+			tilt: 'Tilt',
+			approaches: 'Closest approaches',
+			reset: 'Reset view',
+			roseHelp: 'Eight years of motion. Select a close approach to move the clock.',
+			threadHelp: 'Drag sideways to rotate or vertically to move through time.',
+			threadsDate: 'Selected date',
+			distance: 'Earth distance in AU'
+		},
 		differentHouse: 'Planets in a different house',
 		birthDate: 'Date of birth',
 		title: 'Day dashboard',

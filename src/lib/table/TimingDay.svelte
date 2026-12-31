@@ -15,6 +15,7 @@
 		first,
 		placeZone,
 		setMinute,
+		focusPlanet,
 		last,
 		planet,
 		choose,
@@ -27,6 +28,7 @@
 		zone: string;
 		first: number;
 		placeZone: string;
+		focusPlanet: (id: BodyId | null) => void;
 		setMinute: (jd: number) => void;
 		last: number;
 		planet: BodyId | null;
@@ -73,6 +75,7 @@
 		<p role="alert">{i18n.m.errors.calculation}</p>
 	{:else if visible && passes}
 		<DayDashboard
+			{focusPlanet}
 			{birthDate}
 			{first}
 			{last}

@@ -422,6 +422,21 @@ const pl: Messages = {
 			numerology: 'Numerologia',
 			civil: 'Zmiana daty o północy · Cywilny kalendarz islamski'
 		},
+		patterns: {
+			rose: 'Róża planet',
+			threads: 'Nici czasu',
+			earth: 'Ziemia',
+			sun: 'Słońce',
+			projection: 'Punkt obserwacji',
+			rotation: 'Obrót',
+			tilt: 'Nachylenie',
+			approaches: 'Największe zbliżenia',
+			reset: 'Zresetuj widok',
+			roseHelp: 'Osiem lat ruchu. Wybierz zbliżenie, aby przestawić zegar na ten moment.',
+			threadHelp: 'Przeciągnij w bok, aby obrócić, lub w pionie, aby przesuwać się w czasie.',
+			threadsDate: 'Wybrana data',
+			distance: 'Odległość od Ziemi w AU'
+		},
 		differentHouse: 'Planety w innym domu',
 		birthDate: 'Data urodzenia',
 		title: 'Panel dnia',

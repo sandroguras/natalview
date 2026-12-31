@@ -7,6 +7,7 @@ export const sameAsEnglish: string[] = [
 	'patterns.yod',
 	'patterns.boomerang',
 	'dayDashboard.calendar.maya',
+	'dayDashboard.patterns.rotation',
 	'dayDashboard.direct',
 	'dayDashboard.observer.north',
 	'dayDashboard.observer.south',
@@ -426,6 +427,22 @@ const fr: Messages = {
 				'Ajoutez les chiffres du mois et du jour de votre naissance à ceux de la date choisie. Recommencez jusqu’à obtenir un seul chiffre.',
 			numerology: 'Numérologie',
 			civil: 'Changement de date à minuit · Calendrier islamique civil'
+		},
+		patterns: {
+			rose: 'Rosace planétaire',
+			threads: 'Fils du temps',
+			earth: 'Terre',
+			sun: 'Soleil',
+			projection: 'Point d’observation',
+			rotation: 'Rotation',
+			tilt: 'Inclinaison',
+			approaches: 'Passages au plus près',
+			reset: 'Réinitialiser la vue',
+			roseHelp: 'Huit ans de mouvement. Sélectionnez un passage au plus près pour y régler l’horloge.',
+			threadHelp:
+				'Faites glisser horizontalement pour pivoter ou verticalement pour vous déplacer dans le temps.',
+			threadsDate: 'Date sélectionnée',
+			distance: 'Distance à la Terre en UA'
 		},
 		differentHouse: 'Planètes dans une autre maison',
 		birthDate: 'Date de naissance',

@@ -383,6 +383,21 @@ const tr: Messages = {
 			numerology: 'Numeroloji',
 			civil: 'Tarih gece yarısı değişir · Sivil İslami takvim'
 		},
+		patterns: {
+			rose: 'Gezegen gülü',
+			threads: 'Zamanın iplikleri',
+			earth: 'Dünya',
+			sun: 'Güneş',
+			projection: 'Gözlem noktası',
+			rotation: 'Döndürme',
+			tilt: 'Eğim',
+			approaches: 'En yakın geçişler',
+			reset: 'Görünümü sıfırla',
+			roseHelp: 'Sekiz yıllık hareket. Saati o ana getirmek için bir yakın geçiş seç.',
+			threadHelp: 'Döndürmek için yana, zamanda ilerlemek veya geri gitmek için dikey sürükle.',
+			threadsDate: 'Seçilen tarih',
+			distance: 'Dünya’ya uzaklık (AB)'
+		},
 		differentHouse: 'Farklı evdeki gezegenler',
 		birthDate: 'Doğum tarihi',
 		title: 'Günün özeti',

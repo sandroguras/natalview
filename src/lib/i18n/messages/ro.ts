@@ -415,6 +415,21 @@ const ro: Messages = {
 			numerology: 'Numerologie',
 			civil: 'Data se schimbă la miezul nopții · Calendar islamic civil'
 		},
+		patterns: {
+			rose: 'Roza planetelor',
+			threads: 'Firele timpului',
+			earth: 'Pământ',
+			sun: 'Soare',
+			projection: 'Punct de observare',
+			rotation: 'Rotație',
+			tilt: 'Înclinare',
+			approaches: 'Apropieri maxime',
+			reset: 'Resetează vizualizarea',
+			roseHelp: 'Opt ani de mișcare. Selectează o apropiere pentru a muta ceasul la acel moment.',
+			threadHelp: 'Trage în lateral pentru a roti sau pe verticală pentru a te deplasa în timp.',
+			threadsDate: 'Data selectată',
+			distance: 'Distanța față de Pământ în UA'
+		},
 		differentHouse: 'Planete în altă casă',
 		birthDate: 'Data nașterii',
 		title: 'Panoul zilei',

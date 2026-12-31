@@ -302,3 +302,11 @@ The calendar card leads with Chinese, Hebrew, Islamic civil, Persian and Maya da
 Chrome checks exercised both cards, date changes and a zone switch across midnight in all 13 languages plus an unknown-time chart, desktop and 320px. The example for 30 December 2026 matched the Maya count 13.0.14.4.2 and personal day 9 for the synthetic 1 January birth. No native speaker or Safari verification.
 
 Local handoff from Codex with Claude Code for the cards, calculations, tests and translations.
+
+## V112 · Planet Rose and Threads of Time
+
+The dashboard now has 17 cards. Planet Rose plots eight years of relative motion with selectable centre, planet, rotation and tilt. Close approaches move the shared clock. Threads samples five outer planets over 10, 30 or 100 years. Drag or use the sliders to rotate and scrub. The paths are sampled and eight years covers only part of the outer planets’ orbits.
+
+Chrome checks covered all locales and an unknown birth time, light and dark layouts down to 320px, keyboard and pointer controls, distinct visible thread strokes, clock changes and playback. The first visual review caught missing planet colours, now shared by the timing panel. Verification passed with 2705 tests and 45 skipped. Build passed. Physical Safari remains unverified. The separate Claude review used the prototype and screenshot brief. Locked reference interactions remain unverified.
+
+Local handoff from Codex with Claude Code for calculations, tests, translations and review.

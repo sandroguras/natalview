@@ -420,6 +420,21 @@ const de: Messages = {
 			numerology: 'Numerologie',
 			civil: 'Datumswechsel um Mitternacht · Bürgerlicher islamischer Kalender'
 		},
+		patterns: {
+			rose: 'Planetenrose',
+			threads: 'Fäden der Zeit',
+			earth: 'Erde',
+			sun: 'Sonne',
+			projection: 'Beobachtungspunkt',
+			rotation: 'Drehung',
+			tilt: 'Neigung',
+			approaches: 'Größte Annäherungen',
+			reset: 'Ansicht zurücksetzen',
+			roseHelp: 'Acht Jahre Bewegung. Wähle eine Annäherung, um die Uhr dorthin zu stellen.',
+			threadHelp: 'Zieh seitwärts, um die Ansicht zu drehen, oder senkrecht, um dich durch die Zeit zu bewegen.',
+			threadsDate: 'Gewähltes Datum',
+			distance: 'Abstand zur Erde in AE'
+		},
 		differentHouse: 'Planeten in einem anderen Haus',
 		birthDate: 'Geburtsdatum',
 		title: 'Tagesübersicht',

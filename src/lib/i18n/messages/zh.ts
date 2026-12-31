@@ -357,6 +357,21 @@ const zh: Messages = {
 			numerology: '数字命理',
 			civil: '日期在午夜更替 · 伊斯兰民用历'
 		},
+		patterns: {
+			rose: '行星玫瑰',
+			threads: '时间之线',
+			earth: '地球',
+			sun: '太阳',
+			projection: '观察点',
+			rotation: '旋转',
+			tilt: '倾斜',
+			approaches: '最接近时刻',
+			reset: '重置视图',
+			roseHelp: '八年的运行轨迹。选择一个最接近时刻，即可将时钟移到该时间。',
+			threadHelp: '左右拖动可旋转，上下拖动可在时间中移动。',
+			threadsDate: '所选日期',
+			distance: '与地球的距离（天文单位）'
+		},
 		differentHouse: '宫位不同的行星',
 		birthDate: '出生日期',
 		title: '当日概览',

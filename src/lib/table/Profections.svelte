@@ -517,6 +517,10 @@
 									{placeZone}
 									{birthDate}
 									setMinute={pin}
+									focusPlanet={(id) => {
+										chosenKey = null;
+										planet = id;
+									}}
 									choose={visitPass}
 									visit={visitChange}
 									select={selectTransit}
@@ -591,6 +595,32 @@
 </details>
 
 <style>
+	/* Each planet's colour, as on the astrocartography map. */
+	.profections {
+		--p-sun: #f2c14e;
+		--p-moon: #d9d9e6;
+		--p-mercury: #9fd27f;
+		--p-venus: #f392b4;
+		--p-mars: #ff6b4a;
+		--p-jupiter: #e5a45a;
+		--p-saturn: #bfae8e;
+		--p-uranus: #4fd3db;
+		--p-neptune: #7b97f7;
+		--p-pluto: #c68cf2;
+	}
+	:global(:root[data-theme='light']) .profections {
+		--p-sun: #875a00;
+		--p-moon: #5d5d73;
+		--p-mercury: #336b21;
+		--p-venus: #b8345f;
+		--p-mars: #c0341a;
+		--p-jupiter: #9c5815;
+		--p-saturn: #6f6044;
+		--p-uranus: #0c6a73;
+		--p-neptune: #2b49b8;
+		--p-pluto: #7737a8;
+	}
+
 	.profections {
 		container-type: inline-size;
 		/* Keeps the toolbar's z-index inside this panel. */

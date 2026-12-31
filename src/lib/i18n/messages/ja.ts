@@ -363,6 +363,21 @@ const ja: Messages = {
 			numerology: '数秘術',
 			civil: '日付は午前0時に切り替え · イスラム暦（公民暦）'
 		},
+		patterns: {
+			rose: '惑星のバラ',
+			threads: '時の糸',
+			earth: '地球',
+			sun: '太陽',
+			projection: '視点',
+			rotation: '回転',
+			tilt: '傾き',
+			approaches: '最接近',
+			reset: '表示をリセット',
+			roseHelp: '8年間の動きです。最接近を選ぶと、時計がその日時に移動します。',
+			threadHelp: '横にドラッグすると回転し、縦にドラッグすると時間を移動します。',
+			threadsDate: '選択した日付',
+			distance: '地球からの距離（天文単位）'
+		},
 		differentHouse: 'ハウスが変わる天体',
 		birthDate: '生年月日',
 		title: 'この日のダッシュボード',

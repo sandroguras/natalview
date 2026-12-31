@@ -1,4 +1,5 @@
 import SwissEph from 'swisseph-wasm';
+import type { Planet } from './electionTypes';
 import type { AsteroidId, HouseSystem, Zodiac } from './types';
 
 export type SweBody =
@@ -51,6 +52,10 @@ const SEFLG_SWIEPH = 2;
 const SEFLG_SPEED = 256;
 const SEFLG_SIDEREAL = 65536;
 const SEFLG_EQUATORIAL = 2048;
+const SEFLG_HELCTR = 8;
+const SEFLG_TRUEPOS = 16;
+const SEFLG_XYZ = 4096;
+const SE_EARTH = 14;
 const SE_SIDM_LAHIRI = 1;
 /** Placidus and Koch are undefined near the poles; above this latitude we use Porphyry. */
 const POLAR_LATITUDE = 66.5;
@@ -94,6 +99,21 @@ export function bodyPosition(jdUT: number, body: SweBody, zodiac: Zodiac): { lon
 export function equatorialPosition(jdUT: number, body: SweBody): { ra: number; dec: number } {
 	const r = engine().calc_ut(jdUT, SWE_ID[body], SEFLG_SWIEPH | SEFLG_EQUATORIAL);
 	return { ra: norm(r[0]), dec: r[1] };
+}
+
+export type OrbitBody = 'earth' | Exclude<Planet, 'sun' | 'moon'>;
+
+/**
+ * Where a planet or the Earth really is around the Sun at that moment, without light-time or aberration: position in AU
+ * and velocity in AU per day, in the tropical ecliptic of date (x to 0° Aries, z to the ecliptic's north).
+ */
+export function heliocentricState(
+	jdUT: number,
+	body: OrbitBody
+): { position: [number, number, number]; velocity: [number, number, number] } {
+	const id = body === 'earth' ? SE_EARTH : SWE_ID[body];
+	const r = engine().calc_ut(jdUT, id, SEFLG_SWIEPH | SEFLG_SPEED | SEFLG_HELCTR | SEFLG_TRUEPOS | SEFLG_XYZ);
+	return { position: [r[0], r[1], r[2]], velocity: [r[3], r[4], r[5]] };
 }
 
 // Swiss pheno_ut attribute 1 is the illuminated fraction of the apparent disc.

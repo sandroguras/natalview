@@ -403,6 +403,21 @@ const es: Messages = {
 			numerology: 'Numerología',
 			civil: 'Cambio de fecha a medianoche · Calendario islámico civil'
 		},
+		patterns: {
+			rose: 'Rosa planetaria',
+			threads: 'Hilos del tiempo',
+			earth: 'Tierra',
+			sun: 'Sol',
+			projection: 'Punto de observación',
+			rotation: 'Rotación',
+			tilt: 'Inclinación',
+			approaches: 'Máximos acercamientos',
+			reset: 'Restablecer la vista',
+			roseHelp: 'Ocho años de movimiento. Selecciona un acercamiento para mover el reloj a ese momento.',
+			threadHelp: 'Arrastra hacia los lados para girar o en vertical para moverte por el tiempo.',
+			threadsDate: 'Fecha seleccionada',
+			distance: 'Distancia a la Tierra en UA'
+		},
 		differentHouse: 'Planetas en otra casa',
 		birthDate: 'Fecha de nacimiento',
 		title: 'Panel del día',

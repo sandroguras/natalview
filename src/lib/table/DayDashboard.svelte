@@ -2,6 +2,7 @@
 	import type { SkyEclipse } from './skyEclipses';
 	import DayHorizon from './DayHorizon.svelte';
 	import DayHours from './DayHours.svelte';
+	import DayPatterns from './DayPatterns.svelte';
 	import DayCalendars from './DayCalendars.svelte';
 	import { civilDate } from './dayCalendars';
 	import DayNatal from './DayNatal.svelte';
@@ -32,6 +33,7 @@
 		first: number;
 		last: number;
 		placeZone: string;
+		focusPlanet: (id: BodyId | null) => void;
 		setMinute: (jd: number) => void;
 		/** Exact aspects of Jupiter to Pluto over the next 365 days, in order. */
 		passes: SkyPass[];
@@ -51,6 +53,7 @@
 		last,
 		placeZone,
 		setMinute,
+		focusPlanet,
 		passes,
 		changes,
 		eclipses,
@@ -443,6 +446,7 @@
 		<DayHorizon {planet} {chart} {moment} {placeZone} {select} />
 		<DayHours {planet} {chart} {moment} {zone} {placeZone} {first} {last} {setMinute} {select} />
 	</div>
+	<DayPatterns {first} {last} {chart} {moment} {zone} {setMinute} selected={planet} focus={focusPlanet} />
 </div>
 
 <style>

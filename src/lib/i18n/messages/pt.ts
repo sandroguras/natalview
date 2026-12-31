@@ -402,6 +402,21 @@ const pt: Messages = {
 			numerology: 'Numerologia',
 			civil: 'Mudança de data à meia-noite · Calendário islâmico civil'
 		},
+		patterns: {
+			rose: 'Rosa dos planetas',
+			threads: 'Fios do tempo',
+			earth: 'Terra',
+			sun: 'Sol',
+			projection: 'Ponto de observação',
+			rotation: 'Rotação',
+			tilt: 'Inclinação',
+			approaches: 'Maiores aproximações',
+			reset: 'Redefinir a visualização',
+			roseHelp: 'Oito anos de movimento. Selecione uma aproximação para mover o relógio até esse momento.',
+			threadHelp: 'Arraste para os lados para girar ou na vertical para se mover no tempo.',
+			threadsDate: 'Data selecionada',
+			distance: 'Distância da Terra em UA'
+		},
 		differentHouse: 'Planetas noutra casa',
 		birthDate: 'Data de nascimento',
 		title: 'Painel do dia',
