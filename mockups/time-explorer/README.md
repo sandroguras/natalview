@@ -1,4 +1,4 @@
-# NatalView Time Explorer V59
+# NatalView Time Explorer V60
 
 Standalone English prototype. It is outside the SvelteKit application and its deployment routes. From the repository root with the locked npm dependencies installed, run
 
@@ -8,6 +8,12 @@ node --test mockups/time-explorer/*.test.mjs
 ```
 
 Open `.cache/Time-Explorer.html` locally. An optional first argument to the build script changes the output path. Edit `explorer.html` and the calculation modules here. The builder substitutes the marked comments with the modules, NatalView tokens, fonts, Three.js and the bundled Swiss Ephemeris engine and data. The generated file works offline.
+
+## V60 Earth tides
+
+**The ground under your birth** pairs the solid Earth tide with the lunar phase. Start at birth, scrub the graph, step to either daily extreme, compare the Sun and Moon and move the chart clock to the preview. The horizontal scale covers the local civil day including daylight-saving changes. Export includes local time and UTC, with the following midnight as the closing sample.
+
+This approximation uses the radial degree-two term from [IERS Conventions 2010, chapter 7](https://iers-conventions.obspm.fr/content/chapter7/icc7.pdf). Swiss Ephemeris supplies geocentric Sun and Moon positions and Greenwich sidereal time. The site uses WGS84 geocentric latitude, a nominal radial Love number of 0.6078 and a permanent tide correction relative to the mean. Component views show contributions before that correction. The graph samples 288 equal intervals. Daily extremes are refined around the leading samples. Relief is exaggerated. Higher-degree terms, frequency dependence and ocean loading are omitted.
 
 ## V59 Chart mind
 
