@@ -47,7 +47,7 @@ const three = buildSync({
 const core16 = buildSync({
 	stdin: {
 		contents: `
- export {Constellation,Rotation_EQD_EQJ,Rotation_EQJ_ECT,Rotation_ECT_EQJ,Rotation_GAL_EQJ,CombineRotation} from 'astronomy-engine';
+ export {Observer,Rotation_EQJ_HOR,Constellation,Rotation_EQD_EQJ,Rotation_EQJ_ECT,Rotation_ECT_EQJ,Rotation_GAL_EQJ,CombineRotation} from 'astronomy-engine';
  export {NORTH_HOUSES,SOUTH_CELLS,labelRows} from './src/lib/vedic/squareLayout';
  export {buildDasha,currentPeriod} from './src/lib/vedic/dasha';
  export {nakshatraOf,nakshatraLord,navamsaSign,signOf} from './src/lib/vedic/nakshatra';

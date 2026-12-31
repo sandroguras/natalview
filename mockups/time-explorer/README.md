@@ -1,4 +1,4 @@
-# NatalView Time Explorer V50
+# NatalView Time Explorer V51
 
 Standalone English prototype. It is outside the SvelteKit application and its deployment routes. From the repository root with the locked npm dependencies installed, run
 
@@ -8,6 +8,12 @@ node --test mockups/time-explorer/*.test.mjs
 ```
 
 Open `.cache/Time-Explorer.html` locally. An optional first argument to the build script changes the output path. Edit `explorer.html` and the calculation modules here. The builder substitutes the marked comments with the modules, NatalView tokens, fonts, Three.js and the bundled Swiss Ephemeris engine and data. The generated file works offline.
+
+## V51 Galactic sky
+
+**Milky Way** plots the galactic equator and bright stars against the local horizon. Select the band, a planet or a catalog star for altitude and azimuth. The texture is illustrative. Rise and set buttons find the next geometric horizon crossing of the Galactic center from the pane time. The search refines daily altitude extrema to catch brief grazing passes. The model excludes atmospheric refraction, terrain and light pollution. Birth returns to the chart instant.
+
+**Precession** traces the mean north celestial pole from Julian epoch −11000 to 15000, sampled every 100 years in the J2000 ecliptic frame. Select the path or scrub the year independently of the chart clock. Follow chart restores the pane time. The axis and equinox use the rotation between simultaneous geometric barycentric stellar directions in Swiss Ephemeris mean equatorial and J2000 ecliptic coordinates. The nearest star is chosen from Bayer entries brighter than magnitude 4 in the bundled catalog. Very distant epochs extrapolate stellar motion and are illustrative.
 
 ## V50 Star atlas
 
