@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" data-theme="dark">
 	<meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>
-		Time Explorer V88 · NatalView
+		Time Explorer V89 · NatalView
 	</title>
 	<style>
 		/*TOKENS*/
@@ -4049,7 +4049,69 @@
 			}
 		}
 		body:has(#studio7.solo8) #preset88 { display:none }
+		#touch89 { display:none }
 		@media (any-pointer: coarse) {
+			/* Sits outside .box, whose hidden overflow would stop it from sticking. */
+			.studioOn #touch89 {
+				position: sticky;
+				top: 0;
+				z-index: 14;
+				display: flex;
+				align-items: center;
+				gap: 2px;
+				width: fit-content;
+				max-width: 100%;
+				margin: 0 0 6px auto;
+				padding: 2px;
+				background: var(--panel);
+				border: 1px solid var(--line);
+				border-radius: var(--menu-radius);
+			}
+			#touch89 span {
+				padding: 0 8px;
+				color: var(--dim);
+				font-size: 13px;
+			}
+			#touch89 button {
+				min-width: 44px;
+				min-height: 44px;
+				padding: 0 12px;
+				background: none;
+				border-color: transparent;
+				color: var(--dim);
+				font-size: 13px;
+			}
+			#touch89 button[aria-pressed='true'] {
+				background: var(--bg2);
+				border-color: var(--metal);
+				color: var(--metal);
+			}
+			/* Keep focused controls clear of the sticky switch. */
+			html:has(body.studioOn) { scroll-padding-top:60px }
+			#studio7[data-touch89='scroll'] canvas { touch-action:pan-y pinch-zoom }
+			.footer12 { flex-wrap:wrap }
+			.footer12 button {
+				max-width: 100%;
+				overflow: hidden;
+				text-overflow: ellipsis;
+			}
+			.footer12 .caption7 {
+				flex: 1 1 96px;
+				min-height: 44px;
+				padding-block: 13px;
+			}
+			#time13 :is(button,select,#play),
+			#angleNav20 > :is(button,select),
+			#dock .track > *,
+			#dock .jumps :is(button,label) {
+				min-width: 44px;
+				min-height: 44px;
+			}
+			#dock .track {
+				flex-wrap: wrap;
+				justify-content: center;
+			}
+			#dock #seek { min-height:44px }
 			#studio7 .bar7 { flex-wrap:wrap }
 			#studio7 .bar7 select { font-size:16px }
 			.layers16 { overscroll-behavior:contain }
@@ -4073,6 +4135,15 @@
 				font-size: 12px;
 				line-height: 18px;
 			}
+		}
+		@media (min-width: 1150px) and (any-pointer: coarse) {
+			/* Leave room for the 56px touch switch above the studio. */
+			body.studioOn:has(#touch89) #studio7 {
+				height: max(435px, calc(100dvh - 213px - var(--dock, 190px)));
+			}
+		}
+		@media (max-width: 480px) {
+			#touch89 span { display:none }
 		}
 		@media print {
 			body:has(#reportPrint18) > *:not(#reportPrint18) {
@@ -4139,7 +4210,7 @@
 	<div id="quick10" hidden></div>
 	<main>
 		<div class="heading">
-			<h1>Time Explorer <small class="micro">V88</small></h1>
+			<h1>Time Explorer <small class="micro">V89</small></h1>
 			<div id="layouts">
 				<button id="browse9" aria-expanded="false">☰ Library</button><button id="charts10">Charts</button
 				><button id="export9">Export</button>
@@ -4162,6 +4233,11 @@
 				><button id="redo8" aria-label="Redo layout">↷</button>
 			</div>
 			<div class="modes" id="modes"></div>
+		</div>
+		<div id="touch89" role="group" aria-label="Swiping up or down on a chart">
+			<span aria-hidden="true">Swipe on charts</span>
+			<button data-touch89="scroll" aria-pressed="true">Scroll page</button>
+			<button data-touch89="move" aria-pressed="false">Move chart</button>
 		</div>
 		<section id="side9" hidden>
 			<div class="row">
@@ -4413,6 +4489,10 @@
 			Use Views or Ctrl/⌘ K to search. Shift-drag a scene to change time. In Threads, drag vertically or press the
 			up and down arrows to move by year. Save layout updates Custom. Layouts stores named arrangements on this
 			device without birth details.
+		</p>
+		<p>
+			On touch screens, choose what an up or down swipe on a studio chart does. Scroll page moves the page. Move
+			chart passes the swipe to the view. Taps and sideways drags work in both.
 		</p>
 		<p>
 			Each circle represents one date. A planet’s angle around it is its tropical longitude as seen from Earth.
@@ -7898,7 +7978,7 @@
 			}
 			function download(url, ext) {
 				const a = document.createElement('a');
-				a.download = 'NatalView-V88.' + ext;
+				a.download = 'NatalView-V89.' + ext;
 				a.href = url;
 				a.click();
 			}
@@ -9057,6 +9137,54 @@
 			layout7('Custom', kinds.slice(0, +e.target.value));
 		};
 		const board7 = $('studio7');
+		const touchButtons89 = [...$('touch89').querySelectorAll('button')];
+		function touchMode89(mode) {
+			board7.dataset.touch89 = mode;
+			for (const b of touchButtons89) b.setAttribute('aria-pressed', String(b.dataset.touch89 === mode));
+		}
+		let storedTouch89;
+		try {
+			storedTouch89 = localStorage.getItem('nv-touch89');
+		} catch {}
+		touchMode89(storedTouch89 === 'move' ? 'move' : 'scroll');
+		for (const b of touchButtons89) b.onclick = () => {
+			touchMode89(b.dataset.touch89);
+			try {
+				localStorage.setItem('nv-touch89', b.dataset.touch89);
+			} catch {}
+		};
+		// Browsers can send a few moves before they take over a vertical swipe. Hold those back
+		// so scrolling never turns a chart or changes its date. Taps and sideways drags pass through.
+		const swipes89 = new Map();
+		board7.addEventListener('pointerdown', (e) => {
+			swipes89.delete(e.pointerId);
+			if (e.pointerType === 'touch' && board7.dataset.touch89 === 'scroll' && e.target.matches('canvas'))
+				swipes89.set(e.pointerId, { x: e.clientX, y: e.clientY, canvas: e.target, state: 'waiting' });
+		}, true);
+		board7.addEventListener('pointermove', (e) => {
+			const swipe = swipes89.get(e.pointerId);
+			if (!swipe || swipe.state === 'sideways') return;
+			if (swipe.state === 'waiting') {
+				const dx = Math.abs(e.clientX - swipe.x), dy = Math.abs(e.clientY - swipe.y);
+				if (Math.hypot(dx, dy) >= 5) {
+					if (dx > dy) {
+						swipe.state = 'sideways';
+						return;
+					}
+					swipe.state = 'scrolling';
+					if (swipe.canvas.hasPointerCapture(e.pointerId)) swipe.canvas.releasePointerCapture(e.pointerId);
+					swipe.canvas.dispatchEvent(new PointerEvent('pointercancel', { pointerId: e.pointerId, pointerType: 'touch' }));
+				}
+			}
+			e.stopPropagation();
+		}, true);
+		board7.addEventListener('pointerup', (e) => {
+			if (swipes89.get(e.pointerId)?.state === 'scrolling') e.stopPropagation();
+			swipes89.delete(e.pointerId);
+		}, true);
+		board7.addEventListener('pointercancel', (e) => {
+			if (e.isTrusted) swipes89.delete(e.pointerId);
+		}, true);
 		const {splitPresets,splitStep}=(()=>{ /*split88.mjs*/ return {splitPresets,splitStep}; })();
 		const preset88 = $('preset88');
 		preset88.onchange = () => {

@@ -1,4 +1,4 @@
-# NatalView Time Explorer V88
+# NatalView Time Explorer V89
 
 Standalone English prototype. It is outside the SvelteKit application and its deployment routes. From the repository root with the locked npm dependencies installed, run
 
@@ -10,6 +10,12 @@ node --test mockups/time-explorer/*.test.mjs
 Open `.cache/Time-Explorer.html` locally. An optional first argument to the build script changes the output path. Edit `explorer.html` and the calculation modules here. The builder substitutes the marked comments with the modules, NatalView tokens, fonts, Three.js and the bundled Swiss Ephemeris engine and data. The generated file works offline.
 
 [Competitive review and design backlog](competition.md)
+
+## V89 Touch navigation
+
+On touch screens, choose **Scroll page** to swipe vertically over a studio chart, or **Move chart** to give the chart the full gesture. The switch stays visible during scrolling and remembers only this preference. Mouse-only layouts keep their existing controls. In Chrome at 844 × 390 a vertical swipe moved the page 130px in Scroll page and 0px in Move chart. Touch checks used emulation. Mobile Safari still needs a device check.
+
+See [Claude’s product and design review](app-review.md) for the next app priorities.
 
 ## V88 Pane sizes
 
