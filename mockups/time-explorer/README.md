@@ -1,4 +1,4 @@
-# NatalView Time Explorer V34
+# NatalView Time Explorer V35
 
 Standalone English prototype. It is outside the SvelteKit application and its deployment routes. From the repository root with the locked npm dependencies installed, run
 
@@ -8,6 +8,12 @@ node --test mockups/time-explorer/*.test.mjs
 ```
 
 Open `.cache/Time-Explorer.html` locally. An optional first argument to the build script changes the output path. Edit `explorer.html` and the calculation modules here. The builder substitutes the marked comments with the modules, NatalView tokens, fonts, Three.js and the bundled Swiss Ephemeris engine and data. The generated file works offline.
+
+## V35 Birth sky
+
+**Birth sky** pairs **The light over you** and **Who saw you born** on the shared timeline. Choose **Birth** to visit the chart instant, or follow a sunrise, sunset or planetary crossing. Rotate each globe by dragging or with the arrow keys. Select a body on the sky or in the list to inspect its altitude and azimuth. Export the measurements as CSV. Both views need coordinates.
+
+Distance to the geometric day–night boundary uses a spherical Earth of radius 6,371 km and rounds to 10 km. The shadow assumes a vertical metre on level ground. Sunrise and sunset follow Swiss Ephemeris upper-limb times including refraction. The planet count and crossing jumps use geometric centre altitudes. The crossing search samples every ten minutes over 26 hours, then refines a sign change. It also refines local extrema near the horizon to catch brief crossings. A body above the horizon can still be obscured by daylight, terrain or weather.
 
 ## V34 Sectors of the day
 
