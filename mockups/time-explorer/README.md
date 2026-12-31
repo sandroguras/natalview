@@ -1,4 +1,4 @@
-# NatalView Time Explorer V73
+# NatalView Time Explorer V74
 
 Standalone English prototype. It is outside the SvelteKit application and its deployment routes. From the repository root with the locked npm dependencies installed, run
 
@@ -8,6 +8,12 @@ node --test mockups/time-explorer/*.test.mjs
 ```
 
 Open `.cache/Time-Explorer.html` locally. An optional first argument to the build script changes the output path. Edit `explorer.html` and the calculation modules here. The builder substitutes the marked comments with the modules, NatalView tokens, fonts, Three.js and the bundled Swiss Ephemeris engine and data. The generated file works offline.
+
+## V74 Planetary descent
+
+**The way down** pairs the symbolic journey in Macrobius’s [Commentary on the Dream of Scipio, I.12](https://canesnobiles.com/files/pdf/lat-014-commentary-on-the-dream-of-scipio.pdf#page=109) with Wheels within wheels. Step through the spheres from Saturn to the Moon, reach Earth and return to the opposite gate. Playback, speed and scrubbing affect the illustration independently of chart time. Reduced motion advances a stage per press.
+
+The traditional gates sit at tropical 90° and 270°. Galactic mode uses the intersection of the Galactic and ecliptic planes at the pane date, computed with Astronomy Engine. Swiss Ephemeris supplies the seven tropical longitudes. Earth has no geocentric longitude in the CSV. The path and relative sizes are illustrative.
 
 ## V73 Sign rooms
 
