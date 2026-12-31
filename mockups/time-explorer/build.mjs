@@ -68,6 +68,7 @@ const html = src('explorer.html').replace(/\/\*([\w.-]+)\*\//g, (tag, key) => {
 	if (key === 'CORE16') return core16 + '\nconst mansions16=' + JSON.stringify(en.vedic.nakshatras) + ';';
 	if (key === 'BORDERS50')
 		return JSON.stringify(boundaries50(read('node_modules/astronomy-engine/esm/astronomy.js')));
+	if (key === 'IGRF58') return JSON.stringify(src('igrf58.txt'));
 	if (key === 'STRAIN57') return JSON.stringify(src('strain57.csv'));
 	if (key === 'ICE55') return JSON.stringify(src('icecat55.csv'));
 	if (key === 'LAND') return src('land.json').trim();

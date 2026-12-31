@@ -1,4 +1,4 @@
-# NatalView Time Explorer V57
+# NatalView Time Explorer V58
 
 Standalone English prototype. It is outside the SvelteKit application and its deployment routes. From the repository root with the locked npm dependencies installed, run
 
@@ -8,6 +8,12 @@ node --test mockups/time-explorer/*.test.mjs
 ```
 
 Open `.cache/Time-Explorer.html` locally. An optional first argument to the build script changes the output path. Edit `explorer.html` and the calculation modules here. The builder substitutes the marked comments with the modules, NatalView tokens, fonts, Three.js and the bundled Swiss Ephemeris engine and data. The generated file works offline.
+
+## V58 Magnetic field
+
+**Your magnetic line** compares the full internal field and its degree-one dipole at the chart location. Choose Natal for the birth epoch or move the transit clock. Follow or scrub the highlighted line, inspect its altitude and strength, and select either surface endpoint. Export includes the sampled path. The background loops illustrate the dipole in both views.
+
+The offline [IAGA IGRF-14 coefficients hosted by NOAA](https://www.ngdc.noaa.gov/IAGA/vmod/coeffs/igrf14coeffs.txt) retain all 195 data rows with normalized spaces. The model interpolates five-year epochs from 1900 and applies secular variation from 2025 through 2030. Dates in 2030 use the 2030.0 endpoint. The integrator follows the normalized field with fourth-order Runge–Kutta steps from the WGS84 ellipsoid. It stops at the next surface intersection or ten reference radii. This extrapolation omits external currents, so high-altitude paths are illustrative. Surface checks use ppigrf 2.2.0.
 
 ## V57 Wave arrival
 
