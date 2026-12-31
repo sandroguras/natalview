@@ -1,4 +1,4 @@
-# NatalView Time Explorer V70
+# NatalView Time Explorer V71
 
 Standalone English prototype. It is outside the SvelteKit application and its deployment routes. From the repository root with the locked npm dependencies installed, run
 
@@ -8,6 +8,14 @@ node --test mockups/time-explorer/*.test.mjs
 ```
 
 Open `.cache/Time-Explorer.html` locally. An optional first argument to the build script changes the output path. Edit `explorer.html` and the calculation modules here. The builder substitutes the marked comments with the modules, NatalView tokens, fonts, Three.js and the bundled Swiss Ephemeris engine and data. The generated file works offline.
+
+## V71 Solar activity
+
+**The winged Sun** shows daily group positions on the solar disk. Select a marker, use the group selector or press up and down on the diagram. The wings plot daily group latitudes up to eleven years before and after the report. Select a wing point or use the date controls to preview another report. Chart day restores the link to the pane clock. CSV exports the displayed report. X increases rightward and Y downward in disk radii. North is up and east is left.
+
+[David Hathaway’s Solar Cycle Science archive](https://solarcyclescience.com/activeregions.html) supplies the Greenwich and USAF/NOAA observations. Coverage is May 1874 through October 2026. Before 1982 the archive gives daily groups without individual counts. From 1982 midnight reports default to the close of the chart’s UTC day, with an opening option. Missing records and dates outside the archive are distinct from quiet days. Some archive entries are interpolated. Areas use the reported foreshortening-corrected millionths of a hemisphere without cross-era calibration. Markers are illustrative and enlarged by default.
+
+To rebuild `groups71.bin`, download the 1874–2024 ZIP archive and g2025.txt and g2026.txt from the linked archive into one directory. Run `python3 pack71.py /path/to/downloads` here. The offline builder embeds this daily index and decodes it on first use.
 
 ## V70 Rainbow sky
 

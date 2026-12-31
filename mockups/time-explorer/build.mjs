@@ -72,6 +72,7 @@ const html = src('explorer.html').replace(/\/\*([\w.-]+)\*\//g, (tag, key) => {
 		).replaceAll('<', '\\u003c');
 	if (key === 'BORDERS50')
 		return JSON.stringify(boundaries50(read('node_modules/astronomy-engine/esm/astronomy.js')));
+	if (key === 'GROUPS71') return JSON.stringify(b(path.join(import.meta.dirname, 'groups71.bin')));
 	if (key === 'GW61') return JSON.stringify(src('gwtc61.csv'));
 	if (key === 'IGRF58') return JSON.stringify(src('igrf58.txt'));
 	if (key === 'STRAIN57') return JSON.stringify(src('strain57.csv'));
