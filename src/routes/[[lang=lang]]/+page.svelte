@@ -40,6 +40,7 @@
 	import { Tween } from 'svelte/motion';
 	import { skyPayload } from '$lib/transits/skyPayload';
 	import { dayMonthYear, jdToDate } from '$lib/transits/text';
+	import Returns from '$lib/table/Returns.svelte';
 	import Profections from '$lib/table/Profections.svelte';
 	import ChartTable from '$lib/table/ChartTable.svelte';
 	import Footer from '$lib/ui/Footer.svelte';
@@ -1187,6 +1188,7 @@
 				{#if showResult && view === 'single'}
 					{#key chart}
 						<Profections {chart} />
+						<Returns {chart} />
 					{/key}
 				{/if}
 				{#if showResult && meta && share}

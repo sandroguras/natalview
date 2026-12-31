@@ -327,6 +327,23 @@ const ro: Messages = {
 		orb: (orb: string) => `orb ${orb}`,
 		house: (n: number) => `casa ${n}`
 	},
+	returns: {
+		title: 'Reveniri planetare',
+		planet: 'Planetă',
+		anchor: 'Caută în jurul datei',
+		earlier: 'Reveniri anterioare',
+		later: 'Reveniri ulterioare',
+		searching: 'Se caută revenirile…',
+		empty: 'Nu s-au găsit reveniri în acest interval.',
+		failure: 'Revenirile nu au putut fi calculate. Încearcă altă dată.',
+		approximate:
+			'Ora nașterii este necunoscută. Orele revenirilor sunt aproximative. Casele și unghiurile sunt ascunse.',
+		method: 'Fiecare trecere marchează o revenire la longitudinea natală. Hărțile folosesc locul nașterii. Orele sunt în UTC.',
+		direct: 'Mișcare directă',
+		retrograde: 'Mișcare retrogradă',
+		natal: 'Harta natală',
+		returned: 'Harta revenirii'
+	},
 	firdaria: {
 		title: 'Firdaria',
 		day: 'Naștere diurnă',

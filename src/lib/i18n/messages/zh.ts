@@ -280,6 +280,22 @@ const zh: Messages = {
 		orb: (orb: string) => `容许度 ${orb}`,
 		house: (n: number) => `第${n}宫`
 	},
+	returns: {
+		title: '行星回归',
+		planet: '行星',
+		anchor: '搜索基准日期',
+		earlier: '更早的回归',
+		later: '更晚的回归',
+		searching: '正在查找回归…',
+		empty: '此范围内未找到回归。',
+		failure: '无法计算回归。请尝试其他日期。',
+		approximate: '出生时间未知。回归时间为近似值。宫位和四轴已隐藏。',
+		method: '每次经过都表示行星回到本命黄经。星盘以出生地计算。时间均为 UTC。',
+		direct: '顺行',
+		retrograde: '逆行',
+		natal: '本命盘',
+		returned: '回归盘'
+	},
 	firdaria: {
 		title: '法达星限',
 		day: '日间出生',

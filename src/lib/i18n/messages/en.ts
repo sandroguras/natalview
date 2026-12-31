@@ -299,6 +299,22 @@ const en = {
 		orb: (orb: string) => `orb ${orb}`,
 		house: (n: number) => `house ${n}`
 	},
+	returns: {
+		title: 'Planetary returns',
+		planet: 'Planet',
+		anchor: 'Search around',
+		earlier: 'Earlier returns',
+		later: 'Later returns',
+		searching: 'Finding returns…',
+		empty: 'No returns found in this range.',
+		failure: 'Could not calculate returns. Try another date.',
+		approximate: 'Birth time unknown. Return times are approximate. Houses and angles are hidden.',
+		method: 'Each pass marks a return to the natal longitude. Charts use the birthplace. Times are in UTC.',
+		direct: 'Direct motion',
+		retrograde: 'Retrograde motion',
+		natal: 'Birth chart',
+		returned: 'Return chart'
+	},
 	firdaria: {
 		title: 'Firdaria periods',
 		day: 'Day birth',

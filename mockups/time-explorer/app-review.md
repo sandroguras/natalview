@@ -64,3 +64,13 @@ Claude wrote the Firdaria engine, tests, Svelte panel and translations. Codex co
 The [Morphemeris sequence table](https://docs.morphemeris.com/docs/reference/firdaria) gives the order and duration of the rulers. The [nocturnal variants](https://en.wikipedia.org/wiki/Firdaria) diverge at age 39. The app uses UTC birthdays for year boundaries, matching the local prototype. Equal subperiods divide the actual elapsed days in each major period. Other year conventions can shift the dates.
 
 For a synthetic night chart at midnight UTC on 29 February 2000 in London, check the minute before 28 February 2039 and the first minute of that day. Both orders leave Mars. The early order enters the North Node while the late order enters the Sun. On 28 February 2070 the late order enters the North Node. Node periods have no minor ruler. For a noon birth on the same date check the change from Sun to Venus at noon UTC on 28 February 2010.
+
+## V91 local implementation
+
+Open **Planetary returns** below a single birth chart. Choose the Sun, Moon, Mercury, Venus, Mars, Jupiter or Saturn and a UTC date. The search groups crossings from one retrograde loop and shows the most recent group that has begun and the next group. A repeat crossing shortly after birth can appear before the first full orbit. The earlier and later controls move beyond the displayed groups. Calculation uses the bundled ephemeris within its supported date range.
+
+Choose a pass to compare the return at the birthplace with the birth chart. The selected planet starts highlighted in both charts. Pick another glyph or its keyboard button to compare the two positions. Without a birth time, times are approximate and the comparison omits angles and houses.
+
+Claude implemented the numerical search, test suite, localized controls and two-chart comparison. Codex integrated the panel, linked the initial highlight to the search and checked the dates against a separate daily Swiss Ephemeris scan with 25 bisections per crossing. This checks the algorithm using the same underlying ephemeris. For synthetic noon UTC on 1 January 2000, the three tropical Saturn crossings fall on 21 July and 24 September 2028 and 1 April 2029. The Lahiri sidereal crossings fall on 29 July and 16 September 2028 and 5 April 2029. The regression test requires agreement within two seconds.
+
+Chrome checks covered all 13 languages, both themes, 320px, desktop, unknown time, keyboard selection, rapid planet changes, navigating return groups and reopening the panel. The browser loaded a local font during the Polish flow. No chart requests were observed.

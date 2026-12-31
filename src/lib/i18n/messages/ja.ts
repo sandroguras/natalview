@@ -286,6 +286,22 @@ const ja: Messages = {
 		orb: (orb: string) => `オーブ ${orb}`,
 		house: (n: number) => `第${n}ハウス`
 	},
+	returns: {
+		title: '惑星回帰',
+		planet: '惑星',
+		anchor: '検索の基準日',
+		earlier: '以前の回帰',
+		later: '以降の回帰',
+		searching: '回帰を検索中…',
+		empty: 'この期間に回帰は見つかりませんでした。',
+		failure: '回帰を計算できませんでした。別の日付をお試しください。',
+		approximate: '出生時刻が不明なため、回帰の時刻はおおよその値です。ハウスとアングルは非表示です。',
+		method: '各通過は、出生時の黄経への回帰を示します。チャートは出生地で計算しています。時刻はUTCです。',
+		direct: '順行',
+		retrograde: '逆行',
+		natal: '出生図',
+		returned: '回帰図'
+	},
 	firdaria: {
 		title: 'フィルダリア',
 		day: '昼生まれ',

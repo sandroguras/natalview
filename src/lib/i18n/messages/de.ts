@@ -333,6 +333,22 @@ const de: Messages = {
 		orb: (orb: string) => `Orbis ${orb}`,
 		house: (n: number) => `Haus ${n}`
 	},
+	returns: {
+		title: 'Planetenrückkehr',
+		planet: 'Planet wählen',
+		anchor: 'Suchen um',
+		earlier: 'Frühere Rückkehren',
+		later: 'Spätere Rückkehren',
+		searching: 'Rückkehren werden gesucht…',
+		empty: 'Keine Rückkehren in diesem Zeitraum gefunden.',
+		failure: 'Rückkehren konnten nicht berechnet werden. Versuche ein anderes Datum.',
+		approximate: 'Geburtszeit unbekannt. Die Rückkehrzeiten sind ungefähr. Häuser und Achsen sind ausgeblendet.',
+		method: 'Jeder Übergang markiert eine Rückkehr zur Geburtslänge. Die Horoskope gelten für den Geburtsort. Zeiten in UTC.',
+		direct: 'Direktläufig',
+		retrograde: 'Rückläufig',
+		natal: 'Geburtshoroskop',
+		returned: 'Rückkehrhoroskop'
+	},
 	firdaria: {
 		title: 'Firdaria',
 		day: 'Taggeburt',

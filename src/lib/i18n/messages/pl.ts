@@ -336,6 +336,22 @@ const pl: Messages = {
 		orb: (orb: string) => `orb ${orb}`,
 		house: (n: number) => `dom ${n}`
 	},
+	returns: {
+		title: 'Powroty planet',
+		planet: 'Planeta',
+		anchor: 'Szukaj w pobliżu daty',
+		earlier: 'Wcześniejsze powroty',
+		later: 'Późniejsze powroty',
+		searching: 'Wyszukiwanie powrotów…',
+		empty: 'Nie znaleziono powrotów w tym zakresie.',
+		failure: 'Nie udało się obliczyć powrotów. Spróbuj innej daty.',
+		approximate: 'Godzina urodzenia nieznana. Czasy powrotów są przybliżone. Domy i osie są ukryte.',
+		method: 'Każde przejście oznacza powrót do długości natalnej. Horoskopy są obliczane dla miejsca urodzenia. Czasy podano w UTC.',
+		direct: 'Ruch prosty',
+		retrograde: 'Ruch wsteczny',
+		natal: 'Horoskop urodzeniowy',
+		returned: 'Horoskop powrotu'
+	},
 	firdaria: {
 		title: 'Firdaria',
 		day: 'Urodzenie dzienne',

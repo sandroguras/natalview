@@ -338,6 +338,23 @@ const fr: Messages = {
 		orb: (orb: string) => `orbe ${orb}`,
 		house: (n: number) => `maison ${n}`
 	},
+	returns: {
+		title: 'Retours planétaires',
+		planet: 'Planète',
+		anchor: 'Rechercher autour du',
+		earlier: 'Retours précédents',
+		later: 'Retours suivants',
+		searching: 'Recherche des retours…',
+		empty: 'Aucun retour trouvé sur cette période.',
+		failure: 'Impossible de calculer les retours. Essayez une autre date.',
+		approximate:
+			'Heure de naissance inconnue. Les heures de retour sont approximatives. Les maisons et les angles sont masqués.',
+		method: 'Chaque passage marque un retour à la longitude natale. Les thèmes utilisent le lieu de naissance. Les heures sont en UTC.',
+		direct: 'Mouvement direct',
+		retrograde: 'Mouvement rétrograde',
+		natal: 'Thème natal',
+		returned: 'Thème de retour'
+	},
 	firdaria: {
 		title: 'Firdaria',
 		day: 'Naissance diurne',

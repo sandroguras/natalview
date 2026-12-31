@@ -299,6 +299,22 @@ const tr: Messages = {
 		orb: (orb: string) => `orb ${orb}`,
 		house: (n: number) => `${n}. ev`
 	},
+	returns: {
+		title: 'Gezegen dönüşleri',
+		planet: 'Gezegen',
+		anchor: 'Şu tarih civarında ara',
+		earlier: 'Önceki dönüşler',
+		later: 'Sonraki dönüşler',
+		searching: 'Dönüşler aranıyor…',
+		empty: 'Bu aralıkta dönüş bulunamadı.',
+		failure: 'Dönüşler hesaplanamadı. Başka bir tarih deneyin.',
+		approximate: 'Doğum saati bilinmiyor. Dönüş saatleri yaklaşıktır. Evler ve açısal noktalar gizlidir.',
+		method: 'Her geçiş, natal boylama bir dönüşü gösterir. Haritalarda doğum yeri kullanılır. Saatler UTC’dir.',
+		direct: 'İleri hareket',
+		retrograde: 'Geri hareket',
+		natal: 'Doğum haritası',
+		returned: 'Dönüş haritası'
+	},
 	firdaria: {
 		title: 'Firdaria',
 		day: 'Gündüz doğumu',
