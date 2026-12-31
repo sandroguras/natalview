@@ -34,6 +34,7 @@ export function scene11(
 	{
 		pass12,
 		footprint12,
+		hover7,
 		pinned,
 		local12,
 		chartData,
@@ -148,9 +149,18 @@ export function scene11(
 	};
 	const focus =
 		m === 2 && pinned && pinned.target < 10 ? pinned.target : selected >= 0 && selected < 10 ? selected : -1;
+	const emphasis = hover7 >= 0 && hover7 < 10 ? hover7 : (pinned?.planet ?? focus);
+	const emphasized = (e) =>
+		hover7 >= 0
+			? e.planet === hover7
+			: pinned &&
+				!pinned.natal &&
+				e.planet === pinned.planet &&
+				e.angle === pinned.angle &&
+				e.target === pinned.target;
 	const used = [];
 	function body(pt, i, label = glyph[i], col = colors[i]) {
-		const active = i === focus;
+		const active = i === emphasis;
 		dot(pt, col, active ? 7 : 4);
 		const q =
 			count(36, (k) => [
@@ -341,7 +351,7 @@ export function scene11(
 				})
 		);
 		if (m === 2 && !p.flat12) {
-			const tilt = 0.54,
+			const tilt = clamp(Math.sin(p.yaw * rad), 0.22, 0.7),
 				base = y + h * 0.13;
 			const loom = (lon, k) => [
 				x + w * 0.36 * k * Math.cos((180 - lon + p.roll) * rad),
@@ -373,6 +383,7 @@ export function scene11(
 					];
 				});
 				const col = colors[e.planet];
+				if (emphasized(e)) line(arc, gold + 'a8', 9, 8);
 				line(arc, col + '35', 6, 5);
 				line(arc, col + 'cf', 1.3);
 				dot(end, col, 2);
@@ -456,7 +467,7 @@ export function scene11(
 			const planets = [0, 2, 3, 4, 5, 6, 7, 8, 9],
 				radius = (lon) => 0.3 + (0.6 * lon) / 360,
 				at = (t, lon) => polar(aTime(t), radius(lon)),
-				chosen = planets.includes(focus) ? focus : -1;
+				chosen = planets.includes(emphasis) ? emphasis : -1;
 			const key = [year, methodVersion].join('/');
 			if (p.trajectories12?.key !== key)
 				p.trajectories12 = {
@@ -499,7 +510,14 @@ export function scene11(
 			for (const q of phases(jan, dec, position))
 				dated(polar(aTime(q.jd), 0.965), q.jd, lunarNames[q.angle / 90], q.angle === 180 ? ink : blue, 2.8);
 			for (const e of hits)
-				dated(at(e.jd, position(e.jd, e.planet).lon), e.jd, describe(e), colors[e.planet], 4, e);
+				dated(
+					at(e.jd, position(e.jd, e.planet).lon),
+					e.jd,
+					describe(e),
+					colors[e.planet],
+					emphasized(e) ? 7 : 4,
+					e
+				);
 
 			const side = x - r * 1.17 > 100,
 				gap = Math.min(36, (w - 24) / planets.length);

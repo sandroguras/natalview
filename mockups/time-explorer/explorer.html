@@ -2237,6 +2237,12 @@
 			margin: 12px 0;
 			color: var(--dim);
 		}
+		.float8 summary {
+			cursor: pointer;
+			color: var(--metal);
+			padding: 13px 4px;
+			min-height: 44px;
+		}
 		.float8 h3 {
 			font-size: 16px;
 			color: var(--metal);
@@ -2672,7 +2678,9 @@
 		}
 		@media (max-width: 650px) {
 			.footer12 button,
-			.footer12 .caption7 {
+			.footer12 .caption7,
+			.float8 button,
+			#labcontent button {
 				min-height: 44px;
 			}
 		}
@@ -3998,6 +4006,10 @@
 			$('here12').onclick = () => apply(false);
 			$('all12').onclick = () => apply(true);
 		}
+		function projection12(p) {
+			p.flat12 = !p.flat12;
+			render();
+		}
 		function clock12(p) {
 			panel5(
 				'Pane time',
@@ -5102,6 +5114,13 @@
 			p.caption.title = p.caption.textContent;
 			p.clock.textContent = source + ' · ' + iso(moment);
 			p.clock.title = p.config.title;
+			p.projection.hidden = ![21, 28].includes(p.mode);
+			if (!p.projection.hidden) {
+				p.projection.textContent = p.mode === 21
+					? (p.flat12 ? 'Ribbons' : 'Timeline')
+					: (p.flat12 ? 'Globe' : 'Flat map');
+				p.projection.setAttribute('aria-label', 'Switch to ' + p.projection.textContent);
+			}
 			p.clock.setAttribute('aria-label', 'Pane time · ' + p.clock.textContent);
 			if (!inspectors9.has(p)) return;
 			const floating8 = inspectors9.get(p);
@@ -6156,15 +6175,8 @@
 							'The curve covers ten years. Its peaks near 180° mark opposition and its valleys near 0° mark conjunction.'
 						);
 					if (p.mode === 23 && !p.other9) on('Add a second chart', charts10);
-					if (p.mode === 21 || p.mode === 28) {
-						on(
-							p.mode === 21 ? (p.flat12 ? 'Spatial ribbons' : 'Timeline') : p.flat12 ? 'Globe' : 'Flat map',
-							() => {
-								p.flat12 = !p.flat12;
-								render();
-							}
-						);
-					}
+					if (!p.projection.hidden)
+						on(p.projection.textContent, () => projection12(p));
 					if (p.mode === 28) {
 						para(p.visibility12);
 						const next = p.list.find((e) => e.text.startsWith('Greatest'));
@@ -6199,15 +6211,27 @@
 					tag(
 						p.mode === 15 ? 'Select a connection' : list.length && list.every((item) => item.i != null) ? 'Positions' : 'Upcoming'
 					);
+					function overflow(items, limit) {
+						if (items.length <= limit) return;
+						const more = document.createElement('details');
+						const summary = document.createElement('summary');
+						summary.textContent = 'Show ' + (items.length - limit) + ' more';
+						more.append(summary);
+						for (const h of items.slice(limit))
+							on(h.text, () => { if (!activate8(p, h)) select7(h.i); }, more);
+						target.append(more);
+					}
 					for (const h of list.slice(0, 18))
 						on(h.text, () => {
 							if (!activate8(p, h)) select7(h.i);
 						});
+					overflow(list, 18);
 					if (!list.length) para('No more events in this window.');
-					const prior = p.list.filter((h) => h.t < moment - 0.0001).slice(-8);
+					const prior = p.list.filter((h) => h.t < moment - 0.0001).reverse();
 					if (prior.length) {
 						tag('Earlier');
-						for (const h of prior.reverse()) on(h.text, () => preview12(p, h));
+						for (const h of prior.slice(0, 8)) on(h.text, () => preview12(p, h));
+						overflow(prior, 8);
 					}
 				}
 				return true;
@@ -6632,7 +6656,9 @@
 					p.caption.replaceWith(footer);
 					p.clock = document.createElement('button');
 					p.clock.onclick = () => clock12(p);
-					footer.append(p.clock, p.caption);
+					p.projection = document.createElement('button');
+					p.projection.onclick = () => projection12(p);
+					footer.append(p.clock, p.caption, p.projection);
 					panes.push(p);
 					function reset() {
 						p.roll = 0;
@@ -6703,7 +6729,10 @@
 								p.hoverHouse = h?.house;
 								render();
 							}
-							if (!p.soloPlanet) highlight7(h?.i ?? h?.e?.planet ?? -1);
+							if (!p.soloPlanet) {
+								const point = h?.contact ?? h?.e;
+								highlight7(h?.i ?? point?.planet ?? -1, point ? target8(point) : h?.i);
+							}
 							cv.style.cursor = h ? 'pointer' : 'grab';
 							const peek = $('peek10'),
 								v = p.sky10?.[h?.i];
@@ -6914,7 +6943,7 @@
 			if (mode >= 19)
 				scene11(p, ctx, W, H, sky, colors, {
 					chartData, orbs, houses,
-					pass12, local12, footprint12, pinned,
+					pass12, local12, footprint12, pinned, hover7,
 					birth,
 					clamp,
 					dark,
