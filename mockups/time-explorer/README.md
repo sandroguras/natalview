@@ -1,4 +1,4 @@
-# NatalView Time Explorer V63
+# NatalView Time Explorer V64
 
 Standalone English prototype. It is outside the SvelteKit application and its deployment routes. From the repository root with the locked npm dependencies installed, run
 
@@ -8,6 +8,12 @@ node --test mockups/time-explorer/*.test.mjs
 ```
 
 Open `.cache/Time-Explorer.html` locally. An optional first argument to the build script changes the output path. Edit `explorer.html` and the calculation modules here. The builder substitutes the marked comments with the modules, NatalView tokens, fonts, Three.js and the bundled Swiss Ephemeris engine and data. The generated file works offline.
+
+## V64 Planet symbols
+
+**Planet symbols** pairs Correspondences with Wheel. Choose a planet or follow a thread from the wheel, then use the row selector or arrow keys on the diagram to inspect each step. The expandable list gives a text version for the selected planet. CSV includes all seven columns and the active roles. Chart ruler uses the traditional ruler of the birth Ascendant. Day and hour follow local sunrise and the current chart instant, including the preceding planetary day before dawn. Missing locations and incomplete polar sunrise cycles leave unavailable roles blank. Birth and adjacent hour buttons move the chart clock.
+
+The symbolic associations combine several conventions. Forms are visual motifs, tarot uses [Golden Dawn correspondences](https://beltarot.app/en/learn/correspondences), square orders follow [Agrippa, Book II, chapter 22](https://esotericarchives.com/agrippa/op2.htm) and the final row traces successive integers on each square. The square entries give the common line total for consecutive integers starting at one.
 
 ## V63 Orbital geometry
 
