@@ -494,8 +494,16 @@
 	.band.active {
 		min-width: 2px;
 		color: var(--ink);
-		background: color-mix(in srgb, var(--tone) 34%, transparent);
-		box-shadow: inset 0 -0.1875rem var(--metal);
+		background: linear-gradient(
+			color-mix(in srgb, var(--tone) 38%, transparent),
+			color-mix(in srgb, var(--tone) 22%, transparent)
+		);
+		box-shadow:
+			inset 0 0 0 1px var(--metal),
+			inset 0 -0.125rem var(--metal);
+	}
+	.band.active .sym {
+		text-shadow: 0 0 0.5rem var(--tone);
 	}
 	.sym {
 		font-size: 1.0625rem;
@@ -555,7 +563,9 @@
 		width: 2px;
 		margin-inline-start: -1px;
 		background: var(--metal);
-		box-shadow: 0 0 0 1px var(--panel);
+		box-shadow:
+			0 0 0 1px var(--panel),
+			0 0 0.5rem color-mix(in srgb, var(--metal) 65%, transparent);
 	}
 	.cursor::before {
 		position: absolute;
@@ -566,6 +576,14 @@
 		background: var(--metal);
 		content: '';
 		transform: translate(-50%, -50%) rotate(45deg);
+	}
+	@container (width > 42rem) {
+		.track {
+			height: clamp(2rem, 3.75dvh, 2.875rem);
+		}
+		.band .sym {
+			font-size: 1.1875rem;
+		}
 	}
 	@container (max-width: 42rem) {
 		.plot {
@@ -631,6 +649,9 @@
 		}
 		.track {
 			height: 1.375rem;
+		}
+		.band .sym {
+			font-size: 1.0625rem;
 		}
 		.label {
 			padding-inline-end: 0.5rem;

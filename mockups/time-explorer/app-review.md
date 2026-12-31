@@ -310,3 +310,17 @@ The dashboard now has 17 cards. Planet Rose plots eight years of relative motion
 Chrome checks covered all locales and an unknown birth time, light and dark layouts down to 320px, keyboard and pointer controls, distinct visible thread strokes, clock changes and playback. The first visual review caught missing planet colours, now shared by the timing panel. Verification passed with 2705 tests and 45 skipped. Build passed. Physical Safari remains unverified. The separate Claude review used the prototype and screenshot brief. Locked reference interactions remain unverified.
 
 Local handoff from Codex with Claude Code for calculations, tests, translations and review.
+
+## V113 · Timing overview comparison
+
+Codex compared the existing Astrocogy SkyStudio and local NatalView tabs at 1605 × 1260. The reference showed a timing grid with two circular views stacked on the right, labelled tool rails and persistent AC/MC tracks. NatalView Overview showed a timing grid, one wheel, the transit tunnel underneath the grid and compact pinned rails. The clocks differed. This comparison covers layout and visible controls only. It establishes neither agreement on calculated dates nor the behaviour of locked tools.
+
+On this viewport V113 increased all eight main track heights from 33 to 47 CSS pixels. The active outline and stronger cursor follow the theme. Compact previews keep their smaller tracks. Chrome checks in 13 locales covered keyboard movement and pointer or touch selection, with additional checks for forced colours and compact panes in English and German.
+
+Next priorities
+
+1. Allow a second simultaneous wheel in the right column. Keep the selected instant and planet on pane swaps and expose a way to restore the tunnel.
+2. Add a persistent summary of the current period rulers and next change, with a keyboard action to jump there. Keep it readable when the cursor crosses a glyph.
+3. Make labelled tools easier to discover. Group chart, reading and time actions and show their keyboard shortcuts when rails are expanded. Verify access with both rails pinned.
+
+Local handoff from Codex. Claude Code contributed to V112. Both V113 requests reached the five-hour usage limit before returning work.
