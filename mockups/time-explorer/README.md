@@ -1,4 +1,4 @@
-# NatalView Time Explorer V19
+# NatalView Time Explorer V20
 
 Standalone English prototype. It is outside the SvelteKit application and its deployment routes. From the repository root with the locked npm dependencies installed, run
 
@@ -22,6 +22,12 @@ Open `.cache/Time-Explorer.html` locally. An optional first argument to the buil
 - **Charts** creates up to 26 lettered charts in this tab. In the gear menu for A, select the other chart to compare. For B onward the other chart is A. Saved layouts retain letter assignments where available. Reloading clears the lettered slots.
 - Right-click a scene for point actions. Use the Wheel gear for a minimal display or toggle individual rings. Threads offers 10, 30 and 100 years. The transport includes UTC time, hour and day windows and minute and hour playback speeds.
 - Readings combine conventional astrological themes with measured angles and calculated events. The sign-change scan samples every day (six hours for the Moon) and may miss a very brief reversal near a boundary.
+
+## V20 timeline
+
+The compact dock keeps playback, hour steps, journal and time spans beside the active clock. **More** reveals date entry, playback speed, reverse playback and transit controls. **Less** restores the compact view. This preference stays in the browser. **Collapse** hides the ruler.
+
+Select **30 hours**, **24 hours** or **Hour** to inspect the Ascendant and Midheaven for the active chart location and zodiac. Hover to read a time or drag to seek. Choose AC or MC below the tracks and use the double arrows to visit the previous or next sign change. Natal panes need **Use shared timeline** to move. **Local** changes the time labels. The search checks up to one day in each direction and refines detected transitions by bisection. Very short reversals between samples (up to 3.6 minutes apart) may be missed. Displayed seconds indicate numerical resolution.
 
 ## V19 journal
 

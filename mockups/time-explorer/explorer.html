@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" data-theme="dark">
 	<meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>
-		Time Explorer V19 · NatalView
+		Time Explorer V20 · NatalView
 	</title>
 	<style>
 		/*TOKENS*/
@@ -2887,6 +2887,8 @@
 			color: var(--metal);
 			font: 12px/24px var(--mono);
 		}
+		#dock.compact20 > :is(.jumps,.transport),
+		#dock.compact20 #hour13,
 		#dock.fold13 > :not(#time13) {
 			display: none;
 		}
@@ -2960,10 +2962,10 @@
 				width: auto;
 			}
 			body.studioOn #studio7 {
-				height: max(465px, calc(100dvh - 356px));
+				height: max(435px, calc(100dvh - 157px - var(--dock, 190px)));
 			}
 			body.studioOn:has(.fold13) #studio7 {
-				height: max(495px, calc(100dvh - 176px));
+				height: max(435px, calc(100dvh - 157px - var(--dock, 50px)));
 			}
 			body.studioOn .rail {
 				padding: 6px 10px;
@@ -3258,6 +3260,31 @@
 			}
 		}
 
+		#angleNav20:not([hidden]) {
+			display:flex;
+			align-items:center;
+			gap:5px;
+			flex-wrap:wrap;
+			justify-content:center;
+		}
+		#angleNav20 > :is(button,select), #time13 :is(select,#play) {
+			min-height:32px;
+			height:32px;
+			font-size:13px;
+			padding:4px 8px;
+			width:auto;
+		}
+		#time13 #play {width:36px;flex-shrink:0}
+		#time13 #now13 {font-variant-numeric:tabular-nums}
+		#angleNav20 button {min-width:34px}
+		#hint20 {font:12px var(--mono); color:var(--metal); text-align:center}
+		#dock.compact20 #seek {height:40px}
+		@media(max-width:1149px){
+			#angleNav20 > :is(button,select), #time13 :is(select,#play,button) {
+				min-height:44px;
+				min-width:44px;
+			}
+		}
 		#clock14 {
 			display: flex;
 			align-items: center;
@@ -3709,7 +3736,7 @@
 	<div id="quick10" hidden></div>
 	<main>
 		<div class="heading">
-			<h1>Time Explorer <small class="micro">V19</small></h1>
+			<h1>Time Explorer <small class="micro">V20</small></h1>
 			<div id="layouts">
 				<button id="browse9" aria-expanded="false">☰ Library</button><button id="charts10">Charts</button
 				><button id="export9">Export</button>
@@ -3785,7 +3812,7 @@
 <button id="notes19" title="Journal" aria-label="Journal entries">✎</button><button id="local13"  title="Show ruler times in the chart time zone" aria-pressed="false">Local</button
 							><button id="less13" aria-label="Zoom timeline out">−</button
 							><button id="hour13" title="View the Ascendant and Midheaven over 30 hours">30 hours</button
-							><button id="more13" aria-label="Zoom timeline in">+</button><button id="fold13" aria-expanded="true">Collapse</button>
+							><button id="more13" aria-label="Zoom timeline in">+</button><button id="controls20" aria-expanded="false" title="Show or hide playback speed, dates and transit controls">More</button><button id="fold13" aria-expanded="true">Collapse</button>
 						</div>
 						<div
 							id="seek"
@@ -3795,7 +3822,14 @@
 						>
 							<div class="ticks" id="ticks"></div>
 						</div>
-						<button id="missing15" hidden>Add a birthplace for AC and MC</button><div id="angles13" hidden aria-label="Ascendant and Midheaven sign tracks"></div><div class="row jumps">
+						<button id="missing15" hidden>Add a birthplace for AC and MC</button><div id="angles13" hidden aria-label="Ascendant and Midheaven sign tracks"></div>
+						<div id="angleNav20" hidden>
+							<select id="angle20" aria-label="Angle for sign changes"><option>AC</option><option>MC</option></select>
+							<button id="prev20" aria-label="Previous angle sign change">«</button>
+							<button id="next20" aria-label="Next angle sign change">»</button>
+							<output id="hint20" aria-live="off"></output>
+						</div>
+						<div class="row jumps">
 							<button id="join">Split view</button><button id="finder">Events</button
 							><button id="method">Settings</button><button id="prior">‹ Previous transit</button
 							><label><input id="pauseAt" type="checkbox" />Pause at transits</label
@@ -7018,7 +7052,7 @@
 			}
 			function download(url, ext) {
 				const a = document.createElement('a');
-				a.download = 'NatalView-V19.' + ext;
+				a.download = 'NatalView-V20.' + ext;
 				a.href = url;
 				a.click();
 			}
@@ -11870,44 +11904,47 @@
 			const root = $('angles13');
 			root.hidden = span > 1.25 || data.lat === '' || data.lng === '';
 			$('missing15').hidden = span > 1.25 || !root.hidden;
-			if (root.hidden) return;
-			const key = [zodiac16(pane), zone13(), Math.floor(moment * 1440), data.lat, data.lng, span, root.clientWidth].join(
-				'/'
-			);
-			if (key === angleKey13) return;
-			angleKey13 = key;
-			const rows = [[], []],
-				N = 240;
-			const old16 = frame16;
-			try {
-				useFrame16(zodiac16(pane));
-				for (let i = 0; i < N; i++) {
-					const t = moment + span * ((i + 0.5) / N - 0.5);
-					const pos = sw.houses_ex(t, 2 | flags16(), +data.lat, +data.lng, 'E').ascmc;
-					for (let k = 0; k < 2; k++) {
-						const j = Math.floor(pos[k] / 30) % 12;
-						if (rows[k].at(-1)?.j !== j) rows[k].push({ j, i });
-					}
-				}
-			} finally {
-				useFrame16(old16);
+			$('angleNav20').hidden = root.hidden;
+			if (root.hidden || !root.clientWidth) {
+				angleKey13 = '';
+				return;
 			}
-			root.replaceChildren();
-			rows.forEach((row, k) => {
-				row.forEach(({ i, j }, n) => {
-					const el = document.createElement('span'),
-						size = ((row[n + 1]?.i ?? N) - i) / N;
-					el.style.cssText = 'top:' + k * 26 + 'px;left:' + (i / N) * 100 + '%;width:' + size * 100 + '%';
-					el.textContent = size * root.clientWidth > 14 ? sign[j] : '';
-					el.title = fullSigns[j] + ' · ' + label13(moment + span * (i / N - 0.5), true);
-					root.append(el);
-				});
-				const tag = document.createElement('strong');
-				tag.style.top = k * 26 + 'px';
-				tag.textContent = k ? 'MC' : 'AC';
-				root.append(tag);
-			});
+			const frame = zodiac16(pane);
+			const key = [frame, zone13(), Math.floor(moment * 86400), data.lat, data.lng, span, root.clientWidth, scope.readonly].join('/');
+			if (key === angleKey13) return;
+			const calculate = (fn) => {
+				const previous = frame16;
+				try {
+					useFrame16(frame);
+					return fn(t => sw.houses_ex(t, 2 | flags16(), +data.lat, +data.lng, 'E').ascmc);
+				} finally {
+					useFrame16(previous);
+				}
+			};
+			const bands = calculate(angles => window20([frame, data.lat, data.lng].join('/'), moment, span, angles));
+			drawAngles20(bands, (row, dir) => calculate(angles => {
+				stop();
+				const hit = crossing20(scope15().time, row, dir, angles);
+				return hit && hit.time >= lo && hit.time <= hi ? hit : null;
+			}), scope.readonly);
+			angleKey13 = key;
 		}
+		const { bands20, crossing20 } = (() => {
+			/*angles20.mjs*/
+			return { bands20, crossing20 };
+		})();
+		/*dock20.mjs*/
+		dock20($, resize);
+		const window20 = angleWindow20(bands20);
+		const drawAngles20 = angleDisplay20($, fullSigns, sign, t => date(t).toLocaleString('en-GB', {
+			timeZone: zone13(), day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', second: '2-digit', timeZoneName: 'short'
+		}), t => {
+			remember8();
+			seek15(t);
+		});
+		new ResizeObserver(() => {
+			document.body.style.setProperty('--dock', $('dock').offsetHeight + 'px');
+		}).observe($('dock'));
 		const track13 = $('angles13');
 		track13.onpointerdown = (e) => {
 			if (e.button !== 0 || !e.isPrimary) return;
