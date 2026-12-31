@@ -392,6 +392,13 @@ const uk: Messages = {
 		north: 'Північний вузол',
 		south: 'Південний вузол'
 	},
+	timingFocus: {
+		title: 'Основний вигляд',
+		all: 'Огляд',
+		bands: 'Шкали часу',
+		tunnel: 'Тунель',
+		wheel: 'Коло'
+	},
 	tunnel: {
 		title: 'Тунель транзитів',
 		rotate: 'Повернути тунель',

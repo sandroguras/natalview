@@ -405,6 +405,13 @@ const pl: Messages = {
 		north: 'Węzeł Północny',
 		south: 'Węzeł Południowy'
 	},
+	timingFocus: {
+		title: 'Widok główny',
+		all: 'Przegląd',
+		bands: 'Osie czasu',
+		tunnel: 'Tunel',
+		wheel: 'Koło'
+	},
 	tunnel: {
 		title: 'Tunel tranzytów',
 		rotate: 'Obróć tunel',

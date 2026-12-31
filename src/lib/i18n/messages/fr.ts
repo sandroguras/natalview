@@ -410,6 +410,13 @@ const fr: Messages = {
 		north: 'Nœud Nord',
 		south: 'Nœud Sud'
 	},
+	timingFocus: {
+		title: 'Vue principale',
+		all: 'Vue d’ensemble',
+		bands: 'Frises',
+		tunnel: 'Tunnel',
+		wheel: 'Roue'
+	},
 	tunnel: {
 		title: 'Tunnel des transits',
 		rotate: 'Faire pivoter le tunnel',

@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { tick, type ComponentProps } from 'svelte';
+	import TimingFocus from './TimingFocus.svelte';
 	import AngleDock from './AngleDock.svelte';
 	import { SKY_FROM, SKY_UNTIL } from '$lib/astro/electionMinutes';
 	import Firdaria from './Firdaria.svelte';
@@ -39,6 +41,7 @@
 	let comparison = $state<TimingSky>();
 	function showMatch(jd: number) {
 		pin(jd);
+		if (focus !== 'all') chosen = 'wheel';
 		void comparison?.showSky();
 	}
 	let clock = $state(now());
@@ -100,6 +103,22 @@
 		};
 	});
 	const month = $derived(year?.months[cursor.part]);
+	type Focus = ComponentProps<typeof TimingFocus>['value'];
+	let chosen = $state<Focus>('all');
+	const hasBands = $derived(!!year && !!month);
+	const focus = $derived((chosen === 'bands' && !hasBands) || (chosen === 'tunnel' && !covered) ? 'all' : chosen);
+
+	let workspace = $state<HTMLDivElement>();
+	let switchHeight = $state(0);
+	async function arrange(next: Focus) {
+		chosen = next;
+		if (next !== 'all') comparison?.expand();
+		await tick();
+		if (!workspace) return;
+		// Keep all instruments mounted. Only their grid positions and visible controls change.
+		for (const pane of workspace.querySelectorAll<HTMLElement>('[data-pane]')) pane.scrollTop = 0;
+		workspace.scrollIntoView({ block: 'start', behavior: 'instant' });
+	}
 	const cycle = $derived(
 		Array.from({ length: 12 }, (_, i) => age - (age % 12) + i).filter((n) => n <= MAX_PROFECTION_AGE)
 	);
@@ -156,7 +175,7 @@
 
 {#snippet transitTunnel()}
 	{#if loadTunnel}
-		<div class="transit-tunnel">
+		<div class="transit-tunnel" data-pane="tunnel" class:primary={focus === 'tunnel'}>
 			{#await loadTunnel}
 				<p role="status">{m.table.calculating}</p>
 			{:then module}
@@ -179,6 +198,7 @@
 <details
 	class="profections"
 	style:--dock={covered && rising !== null ? dockHeight + 'px' : '0px'}
+	style:--switch="{switchHeight}px"
 	style:--bar="{barHeight}px"
 	ontoggle={(e) => {
 		open = e.currentTarget.open;
@@ -272,22 +292,37 @@
 			</div>
 		</div>
 		{#if !year || !month}<p>{m.directions.unknown}</p>{/if}
-		<div class="workspace">
+		<div class="switcher" bind:offsetHeight={switchHeight}>
+			<TimingFocus value={focus} bands={hasBands} tunnel={covered} choose={arrange} />
+		</div>
+		<div
+			class="workspace"
+			bind:this={workspace}
+			class:focused={focus !== 'all'}
+			data-focus={focus}
+			class:pair={!hasBands || !covered}
+		>
 			<div class="overview">
-				<ElectionSearch {chart} {first} {last} moment={minute} active={open} choose={showMatch} />
-				{#if year && month}<TimingOverview
-						{zone}
-						{chart}
-						moment={minute}
-						choose={pin}
-						{lot}
-						{yearDays}
-						nodeOrder={nodes}
-					/>{/if}
+				<div class="finder">
+					<ElectionSearch {chart} {first} {last} moment={minute} active={open} choose={showMatch} />
+				</div>
+				{#if year && month}
+					<div data-pane="bands" class:primary={focus === 'bands'}>
+						<TimingOverview
+							{zone}
+							{chart}
+							moment={minute}
+							choose={pin}
+							{lot}
+							{yearDays}
+							nodeOrder={nodes}
+						/>
+					</div>
+				{/if}
 				{@render transitTunnel()}
 			</div>
 
-			<div class="sky">
+			<div class="sky" data-pane="wheel" class:primary={focus === 'wheel'}>
 				<TimingSky bind:planet {zone} bind:this={comparison} {chart} moment={minute} active={open} />
 			</div>
 			{#if year && month}<div class="main">
@@ -506,6 +541,7 @@
 		min-width: 0;
 	}
 	.workspace {
+		scroll-margin-top: calc(var(--bar) + var(--switch));
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 	}
@@ -636,7 +672,7 @@
 		.overview :global(:is(a, button, input, select, summary, [tabindex])),
 		.workspace :global(:is(a, button, input, select, summary, [tabindex])) {
 			/* Focus moving backwards must not land under the bar. */
-			scroll-margin-top: calc(var(--bar) + 0.5rem);
+			scroll-margin-top: calc(var(--bar) + var(--switch) + 0.5rem);
 			scroll-margin-bottom: calc(var(--dock) + 0.5rem);
 		}
 		@container (max-width: 48rem) {
@@ -655,9 +691,9 @@
 			/* Scrolls by itself when the open wheels are taller than the screen. The padding leaves room for focus rings. */
 			.sky {
 				position: sticky;
-				top: calc(var(--bar) + 0.5rem);
-				--wheel-room: calc(100svh - var(--bar) - var(--dock) - 14rem);
-				max-height: calc(100svh - var(--bar) - var(--dock) - 1rem);
+				top: calc(var(--bar) + var(--switch) + 0.5rem);
+				--wheel-room: calc(100svh - var(--bar) - var(--switch) - var(--dock) - 14rem);
+				max-height: calc(100svh - var(--bar) - var(--switch) - var(--dock) - 1rem);
 				margin: -0.25rem;
 				padding: 0.25rem;
 				overflow-y: auto;
@@ -667,6 +703,95 @@
 				scroll-margin-top: 0.5rem;
 				scroll-margin-bottom: 0.5rem;
 			}
+		}
+	}
+	.switcher {
+		position: relative;
+		z-index: 2;
+		background: var(--panel);
+		padding-block: 0.25rem;
+		scroll-margin-top: var(--bar);
+	}
+	@media (min-height: 40em) {
+		.switcher {
+			position: sticky;
+			top: var(--bar);
+		}
+	}
+	.focused .overview {
+		display: contents;
+	}
+	.focused .finder {
+		grid-row: 2;
+		grid-column: 1 / -1;
+		margin-top: 1rem;
+	}
+	.focused .main {
+		grid-column: 1 / -1;
+		grid-row: 3;
+	}
+	.focused [data-pane] {
+		min-width: 0;
+		margin: 0;
+		grid-area: 1 / 1;
+	}
+	@container (width < 64rem) {
+		.focused [data-pane]:not(.primary) {
+			display: none;
+		}
+	}
+	@container (min-width: 64rem) {
+		.workspace.focused {
+			--room: max(32rem, calc(100svh - var(--bar) - var(--switch) - var(--dock) - 1rem));
+			grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+			grid-template-rows: repeat(2, calc((var(--room) - 0.75rem) / 2)) auto auto;
+			gap: 0.75rem;
+		}
+		.focused .finder {
+			grid-row: 3;
+		}
+		.workspace.focused .main {
+			grid-row: 4;
+		}
+		.workspace.focused [data-pane] {
+			grid-column: 2;
+			grid-row: 1;
+			align-self: stretch;
+			position: static;
+			overflow: auto;
+			scrollbar-width: thin;
+			border: 1px solid var(--line);
+			border-radius: var(--menu-radius);
+			padding: 0.5rem;
+			--wheel-room: calc(var(--room) - 13rem);
+		}
+		.workspace.focused [data-pane].primary {
+			grid-column: 1;
+			grid-row: 1 / 3;
+			--tunnel-height: min(31rem, calc(var(--room) - 6rem));
+		}
+		.workspace.focused .sky:not(.primary),
+		.workspace.focused[data-focus='wheel'] .transit-tunnel {
+			grid-row: 2;
+		}
+		.workspace.focused.pair [data-pane]:not(.primary) {
+			grid-row: 1 / 3;
+		}
+		.focused [data-pane] :global(:is(a, button, input, select, summary, [tabindex])) {
+			scroll-margin-block: 0.5rem;
+		}
+		.focused [data-pane='bands'] :global(section.overview) {
+			margin: 0;
+		}
+		.focused [data-pane='bands']:not(.primary) {
+			container: mini-bands / inline-size;
+		}
+		.focused:not(.pair) .sky:not(.primary) {
+			container: mini-wheel / inline-size;
+			--wheel-preview: calc(var(--room) / 2 - 5.5rem);
+		}
+		.focused .transit-tunnel:not(.primary) {
+			--tunnel-height: clamp(9rem, calc(var(--room) / 2 - 6rem), 14rem);
 		}
 	}
 	/* Two grids of six 2.75rem buttons need this much. */

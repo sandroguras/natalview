@@ -370,6 +370,13 @@ const tr: Messages = {
 		north: 'Kuzey Düğümü',
 		south: 'Güney Düğümü'
 	},
+	timingFocus: {
+		title: 'Ana görünüm',
+		all: 'Genel bakış',
+		bands: 'Zaman çizelgeleri',
+		tunnel: 'Tünel',
+		wheel: 'Çark'
+	},
 	tunnel: {
 		title: 'Transit tüneli',
 		rotate: 'Tüneli döndür',

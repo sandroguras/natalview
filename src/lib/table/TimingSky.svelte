@@ -31,6 +31,9 @@
 	let mode = $state<Mode>('sky');
 	let open = $state(false);
 	let panel: HTMLDetailsElement;
+	export function expand() {
+		open = true;
+	}
 	export async function showSky() {
 		mode = 'sky';
 		open = true;
@@ -279,6 +282,29 @@
 		}
 		.chevron {
 			grid-row: 1 / span 2;
+			grid-column: 2;
+		}
+	}
+	@container mini-wheel (min-width: 20rem) {
+		.methods {
+			display: none;
+		}
+		.charts {
+			padding-block: 0;
+		}
+		summary {
+			grid-template-columns: minmax(0, 1fr) auto;
+			gap: 0;
+		}
+		.title {
+			display: none;
+		}
+		time {
+			grid-row: 1;
+			grid-column: 1;
+		}
+		.chevron {
+			grid-row: 1;
 			grid-column: 2;
 		}
 	}

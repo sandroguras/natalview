@@ -402,6 +402,13 @@ const de: Messages = {
 		north: 'Nördlicher Mondknoten',
 		south: 'Südlicher Mondknoten'
 	},
+	timingFocus: {
+		title: 'Fokusansicht',
+		all: 'Übersicht',
+		bands: 'Zeitleisten',
+		tunnel: 'Tunnel',
+		wheel: 'Rad'
+	},
 	tunnel: {
 		title: 'Transittunnel',
 		rotate: 'Tunnel drehen',

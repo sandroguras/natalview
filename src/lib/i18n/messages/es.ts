@@ -384,6 +384,13 @@ const es: Messages = {
 		north: 'Nodo Norte',
 		south: 'Nodo Sur'
 	},
+	timingFocus: {
+		title: 'Vista principal',
+		all: 'Resumen',
+		bands: 'Líneas de tiempo',
+		tunnel: 'Túnel',
+		wheel: 'Rueda'
+	},
 	tunnel: {
 		title: 'Túnel de tránsitos',
 		rotate: 'Girar el túnel',

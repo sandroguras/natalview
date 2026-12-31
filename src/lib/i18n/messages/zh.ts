@@ -346,6 +346,13 @@ const zh: Messages = {
 		north: '北交点',
 		south: '南交点'
 	},
+	timingFocus: {
+		title: '主视图',
+		all: '概览',
+		bands: '时间轴',
+		tunnel: '隧道',
+		wheel: '星盘'
+	},
 	tunnel: {
 		title: '行运隧道',
 		rotate: '旋转隧道',

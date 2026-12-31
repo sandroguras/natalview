@@ -365,6 +365,13 @@ const en = {
 		north: 'North Node',
 		south: 'South Node'
 	},
+	timingFocus: {
+		title: 'Focus view',
+		all: 'Overview',
+		bands: 'Time bands',
+		tunnel: 'Transit tunnel',
+		wheel: 'Wheel'
+	},
 	tunnel: {
 		title: 'Transit tunnel',
 		rotate: 'Rotate tunnel',

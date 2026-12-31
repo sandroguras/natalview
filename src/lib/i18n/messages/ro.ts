@@ -399,6 +399,13 @@ const ro: Messages = {
 		north: 'Nodul Nord',
 		south: 'Nodul Sud'
 	},
+	timingFocus: {
+		title: 'Vizualizare principală',
+		all: 'Ansamblu',
+		bands: 'Cronologii',
+		tunnel: 'Tunel',
+		wheel: 'Roată'
+	},
 	tunnel: {
 		title: 'Tunelul tranzitelor',
 		rotate: 'Rotește tunelul',

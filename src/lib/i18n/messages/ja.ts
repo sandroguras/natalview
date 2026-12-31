@@ -352,6 +352,13 @@ const ja: Messages = {
 		north: 'ノースノード',
 		south: 'サウスノード'
 	},
+	timingFocus: {
+		title: 'メイン表示',
+		all: '全体',
+		bands: 'タイムライン',
+		tunnel: 'トンネル',
+		wheel: 'ホイール'
+	},
 	tunnel: {
 		title: 'トランジットトンネル',
 		rotate: 'トンネルを回転',

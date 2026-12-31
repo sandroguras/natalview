@@ -176,3 +176,13 @@ Chrome testing with synthetic charts covered 13 locales and unknown time, includ
 The desktop wheel stays visible while the tunnel scrolls away. Phones still require vertical travel between instruments. Add a focus switch for timing bands, tunnel and wheel. Keep the selected minute, zone, planet, keyboard focus and rotation on swaps. Recheck 1440 × 900 with all three charts and the dock on screen, and 320 × 780 with the chosen chart and scrubber together. SkyStudio’s three-pane layout was observed in Chrome. Its exact swapping gestures remain unverified.
 
 Local handoff from Codex with Claude Code for calculations, rendering, localization and design review.
+
+## V100 workspace focus
+
+Overview keeps the scrolling layout. Choose Time bands, Transit tunnel or Wheel to put that instrument on the left and keep the other two live on the right at desktop widths. On narrow screens a focused view shows one instrument above the search and detail panels. The top switcher supports arrow keys, Home and End. Switching preserves the selected UTC minute, display zone, planet and tunnel rotation. Search matches promote the sky wheel when focus mode is active. Unknown birth times offer the tunnel and wheel without angle tracks or birth-dependent bands.
+
+Chrome checks covered all 13 locales, unknown time, light and dark themes, keyboard navigation and emulated touch. At 1440 × 900 each focused pane measured 802 × 564 with the two smaller panes above the dock. At 320 and 390 CSS pixels, long panels scroll vertically. The smaller desktop views omit some controls until promoted. Physical phone gestures and SkyStudio shortcut parity remain unverified.
+
+Next, provide persistent access to grouped workspace tools and comparison settings. Preserve NatalView typography and control sizing, and keep the focus switcher reachable on phones.
+
+Local handoff from Codex with Claude Code for the focus control and translations.

@@ -380,6 +380,13 @@ const ru: Messages = {
 		north: 'Северный узел',
 		south: 'Южный узел'
 	},
+	timingFocus: {
+		title: 'Основной вид',
+		all: 'Обзор',
+		bands: 'Шкалы времени',
+		tunnel: 'Туннель',
+		wheel: 'Круг'
+	},
 	tunnel: {
 		title: 'Туннель транзитов',
 		rotate: 'Повернуть туннель',

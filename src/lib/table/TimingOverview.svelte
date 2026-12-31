@@ -614,4 +614,26 @@
 			border: 2px solid Highlight;
 		}
 	}
+	/* In a secondary desktop pane, keep all eight tracks and the shared draggable cursor. */
+	@container mini-bands (min-width: 20rem) {
+		.head,
+		.caption,
+		.pager,
+		.label strong {
+			display: none;
+		}
+		.plot {
+			--label: 8rem;
+		}
+		.row {
+			grid-template-columns: var(--label) minmax(0, 1fr);
+			margin-bottom: 0.1875rem;
+		}
+		.track {
+			height: 1.375rem;
+		}
+		.label {
+			padding-inline-end: 0.5rem;
+		}
+	}
 </style>

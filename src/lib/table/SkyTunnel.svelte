@@ -168,7 +168,7 @@
 			place: turn(spots[0].lon)
 		}));
 		list.sort((a, b) => a.place - b.place);
-		const gap = Math.min(32, view.r ? (15 / (view.r * GLYPH)) * (180 / Math.PI) : 32);
+		const gap = Math.min(32, view.r ? ((view.r > 140 ? 24 : 15) / (view.r * GLYPH)) * (180 / Math.PI) : 32);
 		for (let pass = 0; pass < 60; pass++) {
 			let moved = false;
 			for (let i = 0; i < list.length; i++) {
@@ -240,7 +240,7 @@
 	const labels = $derived.by(() => {
 		const chosen: Hoop[] = [];
 		for (const hoop of [...hoops.filter((item) => item.month), ...hoops.filter((item) => !item.month)]) {
-			if (hoop.x > width - LABEL_EDGE || hoop.x - view.x < LABEL_GAP * 1.25) continue;
+			if (hoop.x > width - LABEL_EDGE || hoop.x - view.x < Math.max(LABEL_GAP * 1.25, view.r * 0.85)) continue;
 			if (chosen.every((other) => Math.abs(other.x - hoop.x) >= LABEL_GAP)) chosen.push(hoop);
 		}
 		return chosen.sort((a, b) => a.day - b.day);
@@ -351,7 +351,7 @@
 	}
 </script>
 
-<section class="tunnel" aria-label={m.tunnel.title}>
+<section class="tunnel" class:large={view.r > 140} aria-label={m.tunnel.title}>
 	<div class="head">
 		<span class="title">{m.tunnel.title}</span>
 		<div class="spans" role="group" aria-label={m.tunnel.span}>
@@ -671,7 +671,7 @@
 	}
 	.stage {
 		position: relative;
-		height: 11.5rem;
+		height: var(--tunnel-height, 11.5rem);
 		min-width: 0;
 	}
 	.stage p {
@@ -767,7 +767,7 @@
 		opacity: 0.35;
 	}
 	.path.faded {
-		opacity: 0.16;
+		opacity: 0.32;
 	}
 	.surface .hit {
 		stroke: transparent;
@@ -800,8 +800,17 @@
 	.mark.lit text {
 		font-size: 1.25rem;
 	}
+	.large .sign {
+		font-size: 1.375rem;
+	}
+	.large .mark text {
+		font-size: 1.5rem;
+	}
+	.large .mark.lit text {
+		font-size: 1.75rem;
+	}
 	.mark.faded {
-		opacity: 0.35;
+		opacity: 0.6;
 	}
 	.now,
 	.date,
@@ -918,7 +927,7 @@
 			margin-right: 0.375rem;
 		}
 		.stage {
-			height: 12.5rem;
+			height: var(--tunnel-height, 12.5rem);
 		}
 		.foot {
 			display: grid;

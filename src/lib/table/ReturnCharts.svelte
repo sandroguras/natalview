@@ -503,7 +503,7 @@
 		}
 		/* Leaves room in the window for the buttons and the position around the wheel. */
 		.compact svg {
-			max-width: max(17rem, min(36rem, var(--wheel-room, 100svh - 26rem)));
+			max-width: var(--wheel-preview, max(17rem, min(36rem, var(--wheel-room, 100svh - 26rem))));
 		}
 		.compact :is(figure, .readout) {
 			position: relative;
@@ -522,6 +522,25 @@
 	@container (max-width: 24rem) {
 		.columns {
 			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+	/* Keep the selected chart and its name together in the smaller workspace pane. */
+	@container mini-wheel (min-width: 20rem) {
+		.returns.compact {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+			gap: 0.5rem;
+		}
+		.compact .views {
+			grid-template-columns: minmax(0, 1fr);
+			align-self: center;
+		}
+		.compact .wheels {
+			margin: 0;
+		}
+		.compact .bodies,
+		.compact .selection {
+			grid-column: 1/-1;
 		}
 	}
 </style>
