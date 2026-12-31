@@ -1,4 +1,4 @@
-# NatalView Time Explorer V39
+# NatalView Time Explorer V40
 
 Standalone English prototype. It is outside the SvelteKit application and its deployment routes. From the repository root with the locked npm dependencies installed, run
 
@@ -8,6 +8,12 @@ node --test mockups/time-explorer/*.test.mjs
 ```
 
 Open `.cache/Time-Explorer.html` locally. An optional first argument to the build script changes the output path. Edit `explorer.html` and the calculation modules here. The builder substitutes the marked comments with the modules, NatalView tokens, fonts, Three.js and the bundled Swiss Ephemeris engine and data. The generated file works offline.
+
+## V40 Lunar cycle
+
+**Moon phase** shows the illuminated fraction, phase age, distance and tropical longitude at the active time. The four markers visit the major phases of the current lunation. Previous and Next step across lunations. The Moon’s surface is illustrative. The default orientation places celestial north up. The lit fraction excludes eclipse darkening.
+
+**Lunar eclipse** previews the closest global maximum. Select a contact or scrub from first to last penumbral contact to change the clock in both panes. P1 and P4 bound the penumbral phase, U1 and U4 the umbral phase and U2 and U3 totality. Global contacts use Swiss Ephemeris. The diagram compresses distances and approximates shadow radii at maximum. With coordinates, the geometric altitude of the Moon’s centre is shown for the preview instant. Terrain, refraction and weather can affect visibility. CSV exports phase or contact times.
 
 ## V39 Planet meetings
 
