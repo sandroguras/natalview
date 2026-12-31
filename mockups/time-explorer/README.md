@@ -1,4 +1,4 @@
-# NatalView Time Explorer V65
+# NatalView Time Explorer V66
 
 Standalone English prototype. It is outside the SvelteKit application and its deployment routes. From the repository root with the locked npm dependencies installed, run
 
@@ -8,6 +8,12 @@ node --test mockups/time-explorer/*.test.mjs
 ```
 
 Open `.cache/Time-Explorer.html` locally. An optional first argument to the build script changes the output path. Edit `explorer.html` and the calculation modules here. The builder substitutes the marked comments with the modules, NatalView tokens, fonts, Three.js and the bundled Swiss Ephemeris engine and data. The generated file works offline.
+
+## V66 Sky twins
+
+**Sky twins** opens two views of The great year, one before birth and one after. Each offers five ranked dates per period, including a first-century option, and a planet selector for individual angular differences. Drag or use arrows to rotate. Replay and the slider interpolate the seven shortest arcs between birth and the selected match. The in-between frames are illustrative. Set chart time is available inside the shared chart clock range (1801–2397). CSV covers all three lists.
+
+The local search uses Swiss Ephemeris with the Moshier option for a consistent tropical frame over 100–2999 CE (proleptic Gregorian). It samples returns to the natal lunar longitude, excluding a year either side of birth. It screens candidates using angular speed allowances, refines the lunar crossing and ranks the mean absolute circular longitude gap across Sun through Saturn. Results are ranked lunar returns, with no claim of exhaustive continuous-time optimisation. Concurrent panes share the calculation for an identical birth instant. Rankings are independent of the zodiac display preference.
 
 ## V65 Planetary seals
 
