@@ -88,3 +88,35 @@ Claude implemented the detector, figure tests, translations, panel and SVG wheel
 Claude extracted TimelineRange and TimelineChevron, named the sky switch group and stabilized hover behavior. The sky date, profection and Firdaria ranges share the same keyboard-accessible input. Date step buttons for transits, profections and returns use the same chevrons. Codex aligned the select icons with each theme’s dim and metal colours.
 
 Claude integrated ReadingButton and ReadingPrivacy in Map city details. Map themes still select the topic. Map controls and panels use the shared radius tokens. Chrome checks covered Natal, Match, Vedic and Map with German text, light and dark themes and widths of 320, 768, 844 and 1450 pixels. The local browser test simulated reading availability and intercepted the city request before transmission. It checked the request mode, topic, chart, city fields and absence of the synthetic birth date and birthplace. No live reading was requested.
+
+## V94 priorities from Claude’s review of V93
+
+Claude reviewed the app source and indexed descriptions from the [Astrocogy homepage](https://astrocogy.com/). Direct access was unavailable during this review. The [V77 comparison](competition.md) records the earlier hands-on evidence.
+
+### 1. Linked timing workbench with zodiacal releasing
+- Codex observed [Workbench](https://astrocogy.com/skystudio/work) timing bands, including Spirit and Fortune. Releasing is also listed.
+- No releasing or Spirit lot. Profections and Firdaria share a cursor, but pinning it doesn't move the sky wheel.
+- Review `src/lib/table/Profections.svelte`, `src/lib/astro/profectionCursor.ts` and adapt `release78.mjs`.
+- One pinned minute updates every band and the wheel. Period boundaries match independent examples. Unknown birth time shows an explanation.
+
+### 2. Secondary progressions and solar arc
+- The public index lists these methods. Workbench availability remains unconfirmed.
+- Neither exists in `src`.
+- Review `src/lib/astro/chart.ts`, `src/lib/table/ReturnCharts.svelte` and adapt `progressed9` and `arc9` from `techniques.mjs`.
+- Synthetic positions match an independent source. Scrubbing updates the natal comparison. Unknown time omits angles and houses.
+
+### 3. Electional search
+- The public index lists a search by conditions. Workbench availability remains unconfirmed.
+- Transits scan natal contacts only, with no condition search.
+- Review `src/lib/astro/transits.ts` and adapt `election80.mjs`, `local81.mjs`.
+- Combined conditions return correct intervals. Cancelling keeps the UI responsive. Selecting a result opens its chart.
+- The prototype's house filters stop at ±60° latitude.
+
+All three must run locally and support 13 locales, keyboard use, both themes and 320px layouts.
+
+### UI inconsistencies
+- `Returns.svelte:160` has its own UTC date, Profections uses UTC minutes, and SkyBar moves by day within −365/+730 (`transits.ts:21`).
+- Returns uses `aria-disabled` to keep focus (`:178`); Profections uses `disabled` (`:114`).
+- Patterns, Profections and Returns use a text `⌄` beside SVG timeline chevrons.
+
+Start with the shared clock so progressions and search can reuse it.
