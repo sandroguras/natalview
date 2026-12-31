@@ -1,4 +1,4 @@
-# NatalView Time Explorer V47
+# NatalView Time Explorer V48
 
 Standalone English prototype. It is outside the SvelteKit application and its deployment routes. From the repository root with the locked npm dependencies installed, run
 
@@ -8,6 +8,14 @@ node --test mockups/time-explorer/*.test.mjs
 ```
 
 Open `.cache/Time-Explorer.html` locally. An optional first argument to the build script changes the output path. Edit `explorer.html` and the calculation modules here. The builder substitutes the marked comments with the modules, NatalView tokens, fonts, Three.js and the bundled Swiss Ephemeris engine and data. The generated file works offline.
+
+## V48 Chart portraits
+
+**Eye** places the Ascendant on the left, with planetary contacts inside the pupil. If the place is unknown, 0° Aries is used as a reference. The closest contact button alternates between its two planets. Aspect settings control the angles and orbs.
+
+**Chart waves** doubles the reciprocal of each mean period until it falls between 8 and 16 Hz. The Sun uses the Earth’s year, the Moon uses the synodic month, and planets use approximate sidereal periods. Each sine starts at that body’s chart longitude. This is a silent illustration. The percentage is the signed mean amplitude. Peak searches the largest absolute excursion over 60 seconds at 5 ms intervals and refines locally to 1 ms. Select the overview or scrub with the slider to center a one-second window on that instant. Combine overlays the individual traces and their mean.
+
+Both panes start at birth. Change the pane method to Transits to follow the clock. Planet selection is shared unless isolated by a pane setting.
 
 ## V47 Moon rhythms
 
