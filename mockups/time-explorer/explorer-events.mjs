@@ -1,4 +1,4 @@
-// Offline research prototype: exact planetary transits. Not used by the app.
+// Exact planetary transits in the hosted and offline Time Explorer.
 
 const PLANETS = [5, 6, 7, 8, 9];
 const ASPECTS = [0, 60, 90, 120, 180];
@@ -24,7 +24,8 @@ function sideOf(d) {
 
 /** Narrow a sign change of f between a and b, where fa = f(a) is not zero. */
 function bisect(f, a, b, fa) {
-	while (b - a > TIME_TOLERANCE) {
+	// A subsecond bracket can still straddle the displayed UTC minute. Refine only those cases.
+	while (b - a > TIME_TOLERANCE || (b - a > 1e-8 && Math.floor(a * 1440) !== Math.floor(b * 1440))) {
 		const mid = (a + b) / 2;
 		const value = f(mid);
 		if (value === 0) return mid;

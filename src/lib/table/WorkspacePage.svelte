@@ -59,6 +59,12 @@
 		});
 	}
 
+	/** The Explorer opens at the selected minute, on the selected transit if there is one. */
+	function openExplorer() {
+		const contact = timing?.currentContact();
+		go('explorer', timing?.currentMinute(), contact?.planet, contact?.key);
+	}
+
 	/** Keep chart inputs local to the two windows. Neither URLs sent over HTTP nor browser storage carry them. */
 	function receive(event: MessageEvent<unknown>) {
 		if (!frame || event.origin !== location.origin || event.source !== frame.contentWindow || view.kind !== 'ready')
@@ -253,7 +259,7 @@
 			<h1>{titles[tool]}</h1>
 			{#if view.kind === 'ready' && view.sample}<span class="sample">{m.workspace.sample}</span>{/if}
 			{#if view.kind === 'ready'}
-				<button class="edit" onclick={() => go('explorer', timing?.currentMinute())}>{titles.explorer}</button>
+				<button class="edit" onclick={openExplorer}>{titles.explorer}</button>
 				{@const other = tool === 'dashboard' ? 'timing' : 'dashboard'}
 				<button class="edit" onclick={() => go(other, timing?.currentMinute())}>{titles[other]}</button>
 			{/if}

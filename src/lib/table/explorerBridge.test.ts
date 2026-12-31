@@ -1,11 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { julianDayUT } from '$lib/astro/julian';
-import type { ChartSettings } from '$lib/astro/types';
+import type { BodyId, ChartSettings } from '$lib/astro/types';
 import { decodeShare, encodeShare, type ShareState } from '$lib/share/link';
 import { encodeShort, parseShort, shareFragment } from '$lib/share/short';
 import { withoutTelegramParams } from '$lib/share/telegram';
 import { resolveBirthTime } from '$lib/time/resolve';
-import { explorerExit, explorerInit, parseCursor, toolHash, type Cursor } from './explorerBridge';
+import { explorerExit, explorerInit, parseCursor, selectedContact, toolHash, type Cursor } from './explorerBridge';
+import type { TimingContact } from './timingContacts';
 
 const settings: ChartSettings = {
 	zodiac: 'tropical',
@@ -142,6 +143,82 @@ describe('opening the Explorer', () => {
 		const init = explorerInit({ ...share, time: null }, 2451545, false, {}, labels);
 		expect(init.chart.bt).toBe('');
 		expect(init).not.toHaveProperty('minute');
+	});
+});
+
+describe('the selected contact', () => {
+	const init = (c: Cursor, s: ShareState = share) => explorerInit(s, 2451545, false, c, labels);
+	const untimed: ShareState = { ...share, time: null };
+
+	it('reaches the Explorer through the address, at the same minute', () => {
+		const hash = toolHash('#original', { minute, planet: 'saturn', key: 'saturn-mc-square' });
+		const opened = init(parseCursor(hash).cursor);
+		expect(opened.minute).toBe(minute);
+		expect(opened.contact).toEqual({ planet: 6, target: 8, angle: 90 });
+	});
+	it.each<[BodyId, string, number, number, number]>([
+		['jupiter', 'jupiter-sun-conjunction', 5, 0, 0],
+		['saturn', 'saturn-moon-sextile', 6, 1, 60],
+		['uranus', 'uranus-saturn-trine', 7, 6, 120],
+		['neptune', 'neptune-asc-opposition', 8, 7, 180],
+		['pluto', 'pluto-mc-square', 9, 8, 90]
+	])("uses the Explorer's numbers: %s, %s", (planet, key, id, target, angle) => {
+		// The shared settings above turn the sextile off.
+		const standard: ShareState = { ...share, settings: { ...settings, advanced: undefined } };
+		expect(init({ planet, key }, standard).contact).toEqual({ planet: id, target, angle });
+	});
+	it.each<[string, Cursor]>([
+		['no selection', {}],
+		['a planet alone', { planet: 'saturn' }],
+		['a key alone', { key: 'saturn-mc-square' }],
+		['another planet', { planet: 'jupiter', key: 'saturn-mc-square' }],
+		['a fast planet', { planet: 'mars', key: 'mars-mc-square' }],
+		['a point that is not a planet', { planet: 'node', key: 'node-mc-square' }],
+		['a natal point the Explorer does not follow', { planet: 'saturn', key: 'saturn-pluto-square' }],
+		['an unknown natal point', { planet: 'saturn', key: 'saturn-earth-square' }],
+		['an unknown aspect', { planet: 'saturn', key: 'saturn-mc-quincunx' }],
+		['a missing part', { planet: 'saturn', key: 'saturn-mc' }],
+		['an extra part', { planet: 'saturn', key: 'saturn-mc-square-1' }],
+		['another case', { planet: 'saturn', key: 'Saturn-mc-square' }],
+		['an empty key', { planet: 'saturn', key: '' }],
+		['an inherited property name', { planet: 'saturn', key: 'saturn-mc-constructor' }]
+	])('is left out for %s', (_, c) => {
+		expect(init(c)).not.toHaveProperty('contact');
+	});
+	it('leaves out the Moon and the angles without a birth time', () => {
+		for (const natal of ['moon', 'asc', 'mc']) {
+			const c: Cursor = { planet: 'saturn', key: `saturn-${natal}-square` };
+			expect(init(c)).toHaveProperty('contact');
+			expect(init(c, untimed)).not.toHaveProperty('contact');
+		}
+		expect(init({ planet: 'saturn', key: 'saturn-sun-square' }, untimed).contact).toEqual({
+			planet: 6,
+			target: 0,
+			angle: 90
+		});
+	});
+	it('leaves out an aspect the chart has turned off', () => {
+		expect(share.settings.advanced?.disabled).toEqual(['sextile']);
+		expect(init({ planet: 'saturn', key: 'saturn-mc-sextile' })).not.toHaveProperty('contact');
+	});
+
+	const inOrb: TimingContact[] = [
+		{ moving: 'saturn', natal: 'mc', type: 'square', orb: 0.2 },
+		{ moving: 'jupiter', natal: 'sun', type: 'trine', orb: 0.6 }
+	];
+	it('is carried while its planet is selected and the aspect is in orb', () => {
+		expect(selectedContact(inOrb, 'saturn', 'saturn-mc-square')).toEqual({
+			planet: 'saturn',
+			key: 'saturn-mc-square'
+		});
+	});
+	it('is dropped once it is stale', () => {
+		expect(selectedContact([], 'saturn', 'saturn-mc-square')).toBeNull();
+		expect(selectedContact(inOrb, 'jupiter', 'saturn-mc-square')).toBeNull();
+		expect(selectedContact(inOrb, 'saturn', 'saturn-mc-trine')).toBeNull();
+		expect(selectedContact(inOrb, 'saturn', null)).toBeNull();
+		expect(selectedContact(inOrb, null, 'saturn-mc-square')).toBeNull();
+		expect(selectedContact(inOrb, null, null)).toBeNull();
 	});
 });
 

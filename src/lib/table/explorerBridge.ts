@@ -3,11 +3,14 @@
  * travel only after '#' or in a window message, never in a query string, and nothing here is logged or stored.
  * The parent checks a message's origin and source before it calls explorerExit.
  */
+import { ASPECT_ANGLES } from '$lib/astro/aspects';
+import { PLANETS } from '$lib/astro/electionTypes';
 import { julianDayUT } from '$lib/astro/julian';
 import { ALL_BODIES, type BodyId, type HouseSystem } from '$lib/astro/types';
 import { decodeShare, encodeShare, type ShareState } from '$lib/share/link';
 import { isAllowedBirthDate, todayIso } from '$lib/time/dates';
 import { resolveBirthTime, type BirthTimeResult } from '$lib/time/resolve';
+import type { TimingContact } from './timingContacts';
 
 export type Tool = 'explorer' | 'dashboard' | 'timing';
 
@@ -33,6 +36,16 @@ export interface ExplorerLabels {
 	explorer: string;
 }
 
+/** A transit in the Explorer's own numbers, the same as in its list of exact transits. */
+export interface ExplorerContact {
+	/** The moving planet: 5 Jupiter to 9 Pluto. */
+	planet: number;
+	/** The natal point: 0 Sun to 6 Saturn, 7 Ascendant, 8 Midheaven. */
+	target: number;
+	/** 0, 60, 90, 120 or 180. */
+	angle: number;
+}
+
 export interface ExplorerInit {
 	type: 'nv-init';
 	chart: ExplorerChart;
@@ -40,6 +53,8 @@ export interface ExplorerInit {
 	birth: number;
 	sample: boolean;
 	minute?: number;
+	/** The transit selected in timing. Absent when there is none, or none that the Explorer follows. */
+	contact?: ExplorerContact;
 	/** Swiss Ephemeris letter. */
 	houseSystem: string;
 	sidereal: boolean;
@@ -128,6 +143,37 @@ export function toolHash(fragment: string, cursor: Cursor): string {
 	return (parseCursor(fragment).fragment || '#') + suffix;
 }
 
+/** The selection to carry on: only a contact of the selected planet that is among those in orb. */
+export function selectedContact(
+	contacts: readonly TimingContact[],
+	planet: BodyId | null,
+	key: string | null
+): Required<Pick<Cursor, 'planet' | 'key'>> | null {
+	const found = contacts.some((c) => c.moving === planet && `${c.moving}-${c.natal}-${c.type}` === key);
+	return found && planet !== null && key !== null ? { planet, key } : null;
+}
+
+/** The first of the Explorer's moving planets, Jupiter. */
+const FIRST_SLOW = 5;
+/** The Explorer's natal points, in its order. */
+const TARGETS: readonly BodyId[] = [...PLANETS.slice(0, 7), 'asc', 'mc'];
+/** Unknown or only approximate without a birth time. */
+const NEEDS_TIME: readonly BodyId[] = ['moon', 'asc', 'mc'];
+
+/** The cursor's contact, "saturn-mc-square". Undefined unless the Explorer follows it and the chart allows it. */
+function explorerContact(share: ShareState, { planet, key }: Cursor): ExplorerContact | undefined {
+	const parts = key?.split('-') ?? [];
+	if (parts.length !== 3) return undefined;
+	const [moving, natal, type] = parts;
+	const mover = PLANETS.findIndex((id) => id === moving);
+	const target = TARGETS.findIndex((id) => id === natal);
+	const aspect = ASPECT_ANGLES.find(([id]) => id === type);
+	if (moving !== planet || mover < FIRST_SLOW || target < 0 || !aspect) return undefined;
+	if (share.time === null && NEEDS_TIME.includes(TARGETS[target])) return undefined;
+	if (share.settings.advanced?.disabled.includes(aspect[0])) return undefined;
+	return { planet: mover, target, angle: aspect[1] };
+}
+
 /** The message that opens a chart in the Explorer. Plain values only, so it can be posted to another window. */
 export function explorerInit(
 	share: ShareState,
@@ -137,6 +183,7 @@ export function explorerInit(
 	labels: ExplorerLabels
 ): ExplorerInit {
 	const minute = cleanMinute(cursor.minute);
+	const contact = explorerContact(share, cursor);
 	return {
 		type: 'nv-init',
 		chart: {
@@ -149,6 +196,7 @@ export function explorerInit(
 		birth,
 		sample,
 		...(minute === undefined ? {} : { minute }),
+		...(contact === undefined ? {} : { contact }),
 		houseSystem: HOUSE_LETTER[share.settings.houseSystem],
 		sidereal: share.settings.zodiac === 'sidereal-lahiri',
 		labels: { dashboard: labels.dashboard, timing: labels.timing, explorer: labels.explorer }

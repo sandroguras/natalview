@@ -4149,6 +4149,76 @@
 		.hosted121 :is(#report, #splitter, #floating, #join) {
 			display: none !important;
 		}
+		/* Actions for a selected transit. They sit above the guide text, which keeps its place. */
+		.guide:where(:has(#guideActions123:not([hidden]))) {
+			display: flex;
+			flex-direction: column-reverse;
+			align-items: center;
+			gap: 6px;
+		}
+		#guideActions123 {
+			display: flex;
+			flex-wrap: wrap;
+			justify-content: center;
+			gap: 6px;
+		}
+		#guideActions123 button {
+			pointer-events: auto;
+			min-height: 44px;
+			padding: 0 12px;
+			font-size: 13px;
+			color: var(--metal);
+			background: var(--panel);
+		}
+		.transit123 {
+			overflow-wrap: anywhere;
+		}
+		.transit123 .row, .transit123 .moments123 {
+			margin-block: 10px;
+		}
+		.transit123 .moments123 {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+			gap: 12px;
+		}
+		.transit123 .moments123 section {
+			border: 1px solid var(--line);
+			border-radius: 14px;
+			padding: 10px 14px;
+		}
+		.transit123 .moments123 h3 {
+			margin: 0 0 6px;
+		}
+		.transit123 dl {
+			margin: 0;
+		}
+		.transit123 dt {
+			color: var(--dim);
+			font-size: 13px;
+		}
+		.transit123 dd {
+			margin: 0 0 7px;
+		}
+		.transit123 .row button,
+		.transit123 #results button,
+		.transit123 summary {
+			min-height: 44px;
+		}
+		.transit123 #results button[aria-current] {
+			color: var(--metal);
+		}
+		.transit123 summary {
+			display: list-item;
+			padding: 11px 0;
+			cursor: pointer;
+			color: var(--metal);
+		}
+		@media (max-width: 1050px) {
+			/* The Wheel's layer switches use this strip. */
+			#layers:not([hidden]) ~ .guide #guideActions123 {
+				margin-bottom: 54px;
+			}
+		}
 
 		@media print {
 			body:has(#reportPrint18) > *:not(#reportPrint18) {
@@ -4280,8 +4350,12 @@
 							><button class="icon" id="in" aria-label="Zoom in">+</button
 							><button class="icon" id="reset" aria-label="Reset view">↺</button>
 						</div>
-						<div class="guide" id="guide" role="status">
-							Drag to rotate · Select a planet to follow its path
+						<div class="guide" id="guide">
+							<div id="guideText123" role="status">Drag to rotate · Select a planet to follow its path</div>
+							<div id="guideActions123" hidden>
+								<button id="explain123" aria-haspopup="dialog">Explain transit</button
+								><button id="return123" hidden></button>
+							</div>
 						</div>
 						<div id="notice">Loading Swiss Ephemeris…</div>
 					</div>
@@ -4596,9 +4670,42 @@
 			' UTC';
 		const matches = (e) => e.jd >= lo && e.jd <= hi && (selected < 5 || e.planet === selected);
 		const upcoming = (e) => matches(e) && e.jd >= moment - 0.00002 && e.jd <= moment + span;
-		function jump(e) {
+		const transit123 = (() => {
+			/*transit-guide.mjs*/
+			return {
+				arcText,
+				contactState,
+				continuesFrom,
+				exactNeighbours,
+				signPosition,
+				transitReading,
+				transitSeries
+			};
+		})();
+		// The transit last selected on the main chart: the contact, the crossing on screen and the time before the jump.
+		let trip123 = null;
+		const chartKey123 = () => [methodVersion, frame16, !!chartData.bt, birth, ...targets()].join('/');
+		// Every control that clears or replaces a selection does so through pinned and focusEvent, so identity is enough.
+		const active123 = () =>
+			!!trip123 &&
+			(focusEvent === trip123.shown || pinned === trip123.shown) &&
+			trip123.key === chartKey123();
+		// A jump that starts from the time an earlier one showed keeps that jump's original time.
+		const back123 = () =>
+			active123() && transit123.continuesFrom(trip123.at, moment)
+				? trip123.back
+				: { jd: moment, selected, showNatal, focusPoint, pinned };
+		function end123() {
+			trip123 = null;
+			if ($('transit123') && $('lab').open) $('lab').close();
+		}
+		function jump(e, back = back123()) {
 			if (!e) return;
 			stop();
+			// Studio panes can show another person, zodiac or date, so only the main chart starts an explanation.
+			trip123 = studioOn
+				? null
+				: { key: chartKey123(), event: e, shown: e, at: clamp(e.jd, lo, hi), kind: 'exact', back };
 			if (selected >= 0 && selected !== e.planet) selected = -1;
 			focusPoint = -1;
 			pinned = null;
@@ -10332,13 +10439,145 @@
 						})
 				);
 		};
-		function window7(e, pane) {
+		/** Exact and tolerance crossings of one natal point, searched a fixed distance either side of a time. */
+		function scan7(e, around) {
 			const { planet: i, angle, target } = e,
 				orb = orbs[angle],
-				lower = Math.max(lo, moment - (i === 1 ? 60 : i < 5 ? 800 : 3700)),
-				upper = Math.min(hi, moment + (i === 1 ? 60 : i < 5 ? 800 : 3700));
+				reach = i === 1 ? 60 : i < 5 ? 800 : 3700,
+				lower = Math.max(lo, around - reach),
+				upper = Math.min(hi, around + reach);
 			const levels = [angle, angle - orb, angle + orb].filter((v) => v >= 0 && v <= 180);
 			const list = findEvents(lower, upper, targets(), position, [i], levels).filter((x) => x.target === target);
+			return { orb, reach, lower, upper, list };
+		}
+		/** The guide under the main chart. Its buttons stay in place so a render never drops focus or a tap. */
+		function guide123(text) {
+			const trip = active123() ? trip123 : null;
+			const here = !!trip && transit123.continuesFrom(trip.at, moment);
+			if (here && (trip.kind === 'entry' || trip.kind === 'exit'))
+				text = (trip.kind === 'entry' ? 'Entry' : 'Exit') + ' · ' + describe(trip.event) + ' · ' + stamp(moment);
+			if ($('guideText123').textContent !== text) $('guideText123').textContent = text;
+			const away = !!trip && Math.abs(trip.back.jd - moment) >= 1 / 1440;
+			$('guideActions123').hidden = !trip;
+			$('return123').hidden = !away;
+			if (!away) return;
+			const label = 'Return to ' + fmt(trip.back.jd, { day: 'numeric', month: 'short', year: 'numeric' });
+			if ($('return123').textContent !== label) $('return123').textContent = label;
+			$('return123').setAttribute('aria-label', 'Return to ' + stamp(trip.back.jd));
+		}
+		/** Show one crossing without changing the camera, and keep the time from before the first jump. */
+		function visit123(trip, row) {
+			$('lab').close();
+			if (trip !== trip123 || !active123()) return render();
+			stop();
+			const { planet, target, angle } = trip.event,
+				exact = row.kind === 'exact';
+			// A contact pinned without a date follows the clock. An exact one is marked on the timeline.
+			const shown = exact ? { planet, target, angle, jd: row.jd } : { planet, target, angle };
+			Object.assign(trip, { shown, at: clamp(row.jd, lo, hi), kind: row.kind });
+			pinned = exact ? null : shown;
+			focusEvent = exact ? shown : null;
+			focusPoint = -1;
+			go(row.jd);
+			$('explain123').focus({ preventScroll: true });
+		}
+		function return123() {
+			if ($('lab').open) $('lab').close();
+			if (!active123()) return render();
+			stop();
+			const { back } = trip123;
+			trip123 = focusEvent = null;
+			({ selected, showNatal, focusPoint, pinned } = back);
+			go(back.jd);
+			canvas.focus({ preventScroll: true });
+		}
+		function explain123() {
+			if (!active123()) return render();
+			const trip = trip123,
+				e = trip.event,
+				{ planet: i, target, angle } = e,
+				natalLon = targets()[target],
+				timeKnown = !!chartData.bt;
+			const { arcText, contactState, exactNeighbours, signPosition, transitReading, transitSeries } = transit123;
+			const { orb, reach, lower, upper, list } = scan7(e, e.jd ?? trip.back.jd);
+			// A near miss at a station can be within tolerance without ever becoming exact.
+			const exact = list.filter((row) => row.angle === angle);
+			const closest = exact.reduce((best, row) =>
+				!best || Math.abs(row.jd - trip.back.jd) < Math.abs(best.jd - trip.back.jd) ? row : best, null);
+			const inSameInterval = closest && !list.some((row) =>
+				row.angle !== angle && (row.jd - closest.jd) * (row.jd - trip.back.jd) < 0);
+			const anchor = e.jd ?? (inSameInterval ? closest.jd : undefined);
+			const series = transitSeries(list, { angle, natal: natalLon, selected: anchor ?? trip.back.jd, sample: (t) => position(t, i) });
+			const { previous, next } = exactNeighbours(series.rows, moment);
+			const otherPasses = exact.filter((row) => !series.rows.some((r) => r.jd === row.jd));
+			const adjacent = exactNeighbours(otherPasses.map((row) => ({ ...row, kind: 'exact' })), anchor ?? trip.back.jd);
+			const comparison = [adjacent.previous, adjacent.next].filter(Boolean);
+			const reading = transitReading(e, timeKnown);
+			const showing = (t) => transit123.continuesFrom(t, moment);
+			const away = Math.abs(trip.back.jd - moment) >= 1 / 1440;
+			const facts = (id, title, t) => {
+				const at = position(t, i),
+					state = contactState(at, natalLon, angle, orb);
+				return `<section id="${id}"><h3>${title}</h3><dl><dt>Date and time</dt><dd>${stamp(t)}</dd><dt>Moving ${names[i]}</dt><dd>${signPosition(at.lon)} · ${state.retrograde ? 'Retrograde' : 'Direct'}</dd><dt>Shortest separation</dt><dd>${arcText(state.separation)}</dd><dt>Distance from exact ${angle}°</dt><dd>${arcText(state.distance)}</dd><dt>Status</dt><dd>${state.phase === 'Applying' ? 'Applying (moving closer)' : state.phase === 'Separating' ? 'Separating (moving away)' : state.phase} · ${state.inside ? 'Within' : 'Outside'} tolerance</dd></dl></section>`;
+			};
+			const title = (row) =>
+				row.kind === 'exact'
+					? 'Exact' +
+						(series.total > 1 ? ` ${row.number} of ${series.total}` : '') +
+						(row.retrograde ? ' · Retrograde' : ' · Direct')
+					: row.kind === 'entry'
+						? 'Enters tolerance'
+						: 'Leaves tolerance';
+			const limits = [
+				series.entryMissing && 'The entry falls before this search or was not found.',
+				series.exitMissing && 'The exit falls after this search or was not found.',
+				(lower === lo || upper === hi) && 'The search stops at the edge of the available dates.'
+			].filter(Boolean);
+			panel5(
+				describe(e),
+				`<div id="transit123" class="transit123">
+<p id="settings123">${frame16 === 'Tropical' ? 'Tropical' : 'Sidereal · ' + frame16} zodiac · ${angle}° · Tolerance ${orb}° either side · Times in UTC</p>
+${timeKnown ? '' : '<p id="unknown123">Birth time unknown. Natal positions use noon, so every distance and crossing time here is approximate. Angles are not used.</p>'}
+<h3>Why this transit</h3>
+<p id="why123">${e.jd == null ? 'You selected this transit in Advanced Timing.' : 'You selected this transit on the chart.'} Moving ${names[i]} is measured against your natal ${targetName(target)} at ${signPosition(natalLon)}. ${anchor == null ? 'No exact pass was found in this interval.' : 'They form an exact ' + angle + '° angle on ' + stamp(trip.kind === 'exact' ? trip.at : anchor) + '.'}</p>
+<h3>Symbolic interpretation</h3>
+${
+	reading
+		? `<p id="meaning123">${reading.meaning} Use this as a prompt for reflection.</p><details id="reflect123"><summary>Optional reflection</summary><p>${reading.question}</p></details>`
+		: `<p id="meaning123">${timeKnown ? 'No interpretation is available for this contact.' : 'Not shown, because this natal position depends on the birth time.'}</p>`
+}
+<div class="moments123">${facts('current123', 'Showing now', moment)}${away ? facts('original123', 'Before the jump', trip.back.jd) : ''}</div>
+${away ? `<div class="row"><button id="restore123">Return to ${stamp(trip.back.jd)}</button></div>` : ''}
+<h3>When is it active?</h3>
+<p>Each interval starts when the angle comes within ${orb}° of ${angle}° and ends when it moves beyond that range. Select a time to preview it.</p>
+<div class="row"><button id="previousExact123" ${previous ? '' : 'disabled'}>‹ Previous exact</button><button id="nextExact123" ${next ? '' : 'disabled'}>Next exact ›</button></div>
+<div id="results">${series.rows.map((row, k) => `<button data-crossing123="${k}" data-kind123="${row.kind}" ${showing(row.jd) ? 'aria-current="true"' : ''}><span>${title(row)}${showing(row.jd) ? ' · Showing' : ''}</span><small>${stamp(row.jd)}</small></button>`).join('') || '<p>No crossings found in this search.</p>'}</div>
+<p id="limits123">Searched ${iso(lower)} to ${iso(upper)}, up to ${reach} days either side of the selected contact. ${limits.join(' ')} Retrograde motion can produce repeated passes.</p>
+${comparison.length ? `<details id="compare123"><summary>Compare other exact passes</summary>
+<p>Nearest earlier or later ${angle}° contact of moving ${names[i]} with the same natal ${targetName(target)}, outside the passes above and within the search dates.</p>
+<div class="row">${comparison.map((row, index) => `<button data-compare123="${index}">${stamp(row.jd)}</button>`).join('')}</div></details>` : ''}
+
+</div>`
+			);
+			$('results').onclick = (ev) => {
+				const b = ev.target.closest('[data-crossing123]');
+				if (b) visit123(trip, series.rows[+b.dataset.crossing123]);
+			};
+			for (const button of $('transit123').querySelectorAll('[data-compare123]')) {
+				button.onclick = () => {
+					$('lab').close();
+					if (active123() && trip123 === trip) jump(comparison[+button.dataset.compare123], trip.back);
+				};
+			}
+			$('previousExact123').onclick = () => visit123(trip, previous);
+			$('nextExact123').onclick = () => visit123(trip, next);
+			if (away) $('restore123').onclick = return123;
+		}
+		$('explain123').onclick = explain123;
+		$('return123').onclick = return123;
+		function window7(e, pane) {
+			const { planet: i, angle, target } = e,
+				{ orb, lower, upper, list } = scan7(e, moment);
 			const inside = (t) => Math.abs(Math.abs(difference(position(t, i).lon, targets()[target])) - angle) < orb;
 			const hits = list.map((x) => ({
 				...x,
@@ -16386,7 +16625,7 @@
 		}
 		$('labclose').onclick = () => $('lab').close();
 		$('lab').onclose = () => {
-			if (!$('lab').open) { $('journal19')?.remove(); $('exchange79')?.remove() }
+			if (!$('lab').open) { $('journal19')?.remove(); $('exchange79')?.remove(); $('transit123')?.remove() }
 			clearPreview();
 			render();
 		};
@@ -16583,6 +16822,8 @@
 		let currentContacts = [];
 		function seekEvent(e) {
 			stop();
+			// Taken before the animation moves the clock.
+			const back = back123();
 			clearPreview();
 			pinned = null;
 			selected = -1;
@@ -16597,7 +16838,7 @@
 				let f = matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : clamp((t - start) / 560, 0, 1);
 				if (f >= 1) {
 					flying = false;
-					jump(e);
+					jump(e, back);
 					camera(0);
 					return;
 				}
@@ -17747,7 +17988,7 @@
 				Math.min(hi, moment + Math.max(735, span)) > calEnd
 			)
 				schedule();
-			$('guide').textContent = pinned
+			guide123(pinned
 				? relation(pinned) + ' · ' + pinned.angle + '° · Reset to clear'
 				: focusEvent
 					? describe(focusEvent) +
@@ -17760,7 +18001,7 @@
 						? showNatal
 							? 'Inner natal chart · Outer moving planets · Configured aspects'
 							: 'Current sky · Configured aspects'
-						: 'Drag to rotate · Select a colored dot for an exact transit';
+						: 'Drag to rotate · Select a colored dot for an exact transit');
 			$('natal').setAttribute('aria-pressed', showNatal);
 			$('prior').disabled = !nearest(-1);
 			$('after').disabled = !nearest(1);
@@ -18274,6 +18515,7 @@
 				render();
 				return;
 			}
+			end123();
 			birth = times[times.length > 1 ? +$('fold').value : 0] / dayMs + epoch;
 			chartData = data;
 			birthdayMode = false;
@@ -18765,8 +19007,21 @@
 				Object.hasOwn(systems, m.houseSystem)
 			);
 		}
+		// A timing selection describes the contact at the displayed minute, not necessarily an exact hit.
+		function receiveContact(contact) {
+			if (!contact) return;
+			const { planet, target, angle } = contact;
+			if (!PLANETS.includes(planet) || !ASPECTS.includes(angle) || !Number.isInteger(target) ||
+				target < 0 || target >= targets().length || (!chartData.bt && (target === 1 || target >= 7))) return;
+			const back = back123();
+			pinned = { planet, target, angle };
+			showNatal = true;
+			selected = -1;
+			trip123 = { key: chartKey123(), event: pinned, shown: pinned, at: moment, kind: 'timing', back };
+		}
 		function open121(m) {
 			stop();
+			end123();
 			const { bd, bt, zone, lat, lng } = m.chart;
 			chartData = { bd, bt, zone, lat, lng };
 			birth = m.birth;
@@ -18807,6 +19062,7 @@
 			$('frame121').textContent = (m.sidereal ? 'Sidereal · Lahiri' : 'Tropical') + ' · UTC';
 			refreshChart();
 			schedule();
+			receiveContact(m.contact);
 			opened121 = ready = true;
 			resize();
 			$('notice').hidden = true;

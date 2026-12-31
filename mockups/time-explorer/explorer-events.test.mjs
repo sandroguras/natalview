@@ -204,3 +204,18 @@ test('AC and MC have separate indexes and preserve exact crossing times', () => 
 	);
 	assertTimes(events, [1, 3]);
 });
+
+test('a crossing just after the UTC minute keeps its displayed minute for different search origins', () => {
+	const crossing = 1071 * MINUTE + 0.1 / 86400;
+	const position = moving(
+		6,
+		(t) => 90 + (t - crossing) / 10,
+		() => 0.1,
+		0
+	);
+	for (const offset of [0, 0.125, 0.3, 0.7, 0.74]) {
+		const hits = findEvents(START + offset, START + offset + 2, [0, 20, 40, 60, 80, 100, 120], position, [6], [90]);
+		assert.equal(hits.length, 1);
+		assert.equal(Math.floor((hits[0].jd - START) / MINUTE), 1071);
+	}
+});

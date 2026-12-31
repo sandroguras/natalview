@@ -37,6 +37,9 @@
 	import type { Layer } from './wheelLayers';
 	import { readAppearance, saveAppearance, type WheelAppearance } from './wheelAppearance';
 	import { readWheelLayers, saveWheelLayers } from './wheelPreferences';
+	import { selectedContact } from './explorerBridge';
+	import { timingContacts } from './timingContacts';
+	import { buildChart } from '$lib/astro/chart';
 	import { BODY_GLYPHS, SIGN_GLYPHS } from '$lib/astro/glyphs';
 	import { useSky } from '$lib/transits/context';
 	import TimelineChevron from '$lib/transits/TimelineChevron.svelte';
@@ -171,6 +174,19 @@
 		return minute;
 	}
 	const covered = $derived(active && minute >= SKY_FROM && minute < SKY_UNTIL);
+	/**
+	 * The selected transit, null when there is none. The wheel's rules: its planet is still the selected one and the
+	 * aspect is in orb at this minute. A progressed or directed contact has the same key but is not a transit.
+	 */
+	export function currentContact(): ReturnType<typeof selectedContact> {
+		if (!covered || mode !== 'sky' || planet === null || chosenKey === null) return null;
+		try {
+			const moving = buildChart({ ...chart.input, jdUT: minute, timeKnown: false });
+			return selectedContact(timingContacts(chart, moving), planet, chosenKey);
+		} catch {
+			return null;
+		}
+	}
 	const dayModule = $derived(dashboard && covered ? import('./TimingDay.svelte') : null);
 	const loadTunnel = $derived(!dashboard && covered ? import('./SkyTunnel.svelte') : null);
 	const zone = $derived(local && covered ? placeZone : 'UTC');
