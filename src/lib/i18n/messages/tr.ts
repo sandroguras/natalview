@@ -370,6 +370,22 @@ const tr: Messages = {
 		north: 'Kuzey Düğümü',
 		south: 'Güney Düğümü'
 	},
+	angleTracks: {
+		title: 'Doğum yerindeki açısal noktalar',
+		earlier: 'Önceki burç değişimi',
+		later: 'Sonraki burç değişimi',
+		back: 'Bir dakika geri',
+		forward: 'Bir dakika ileri',
+		span: 'Zaman aralığı',
+		local: 'Yerel saat',
+		zoomIn: 'Yakınlaştır',
+		zoomOut: 'Uzaklaştır',
+		play: 'Oynat',
+		pause: 'Duraklat',
+		hide: 'Zaman çizelgelerini gizle',
+		show: 'Zaman çizelgelerini göster',
+		speed: 'Saniyede dakika'
+	},
 	election: {
 		title: 'Bir an bul',
 		help: 'Tüm koşullar doğum yerinde sağlanmalıdır. Saatler UTC’dir. Sonuçlar, eşleşen ilk ve son tam dakikayı gösterir.',

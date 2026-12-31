@@ -405,6 +405,22 @@ const pl: Messages = {
 		north: 'Węzeł Północny',
 		south: 'Węzeł Południowy'
 	},
+	angleTracks: {
+		title: 'Osie w miejscu urodzenia',
+		earlier: 'Poprzednia zmiana znaku',
+		later: 'Następna zmiana znaku',
+		back: 'Minuta wstecz',
+		forward: 'Minuta do przodu',
+		span: 'Zakres czasu',
+		local: 'Czas lokalny',
+		zoomIn: 'Powiększ',
+		zoomOut: 'Pomniejsz',
+		play: 'Odtwórz',
+		pause: 'Wstrzymaj',
+		hide: 'Ukryj osie czasu',
+		show: 'Pokaż osie czasu',
+		speed: 'Minuty na sekundę'
+	},
 	election: {
 		title: 'Znajdź moment',
 		help: 'Wszystkie warunki muszą być spełnione w miejscu urodzenia. Czas podano w UTC. Wyniki pokazują pierwszą i ostatnią pasującą pełną minutę.',

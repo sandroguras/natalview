@@ -352,6 +352,22 @@ const ja: Messages = {
 		north: 'ノースノード',
 		south: 'サウスノード'
 	},
+	angleTracks: {
+		title: '出生地のアングル',
+		earlier: '前のサイン移動',
+		later: '次のサイン移動',
+		back: '1分戻る',
+		forward: '1分進む',
+		span: '表示期間',
+		local: '現地時間',
+		zoomIn: '拡大',
+		zoomOut: '縮小',
+		play: '再生',
+		pause: '一時停止',
+		hide: 'タイムラインを隠す',
+		show: 'タイムラインを表示',
+		speed: '1秒あたりの分数'
+	},
 	election: {
 		title: '日時を探す',
 		help: '出生地ですべての条件が同時に成立する時刻を探します。時刻はUTCです。結果には、条件に合う最初と最後の分が表示されます。',

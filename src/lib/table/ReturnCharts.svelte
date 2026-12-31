@@ -496,7 +496,7 @@
 		}
 		/* Leaves room in the window for the buttons and the position around the wheel. */
 		.compact svg {
-			max-width: max(18rem, min(36rem, 100svh - 26rem));
+			max-width: max(17rem, min(36rem, var(--wheel-room, 100svh - 26rem)));
 		}
 		.compact :is(figure, .readout) {
 			position: relative;

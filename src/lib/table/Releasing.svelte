@@ -26,7 +26,7 @@
 		{ year: 'numeric' },
 		{ year: 'numeric', month: 'short' },
 		{ year: 'numeric', month: 'short', day: 'numeric' },
-		{ month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }
+		{ month: 'short', day: 'numeric', hourCycle: 'h23', hour: '2-digit', minute: '2-digit' }
 	];
 
 	const id = $props.id();
@@ -54,6 +54,7 @@
 			year: 'numeric',
 			month: 'short',
 			day: 'numeric',
+			hourCycle: 'h23',
 			hour: '2-digit',
 			minute: '2-digit'
 		})

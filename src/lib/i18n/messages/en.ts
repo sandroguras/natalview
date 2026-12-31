@@ -365,6 +365,22 @@ const en = {
 		north: 'North Node',
 		south: 'South Node'
 	},
+	angleTracks: {
+		title: 'Angles at the birthplace',
+		earlier: 'Previous sign change',
+		later: 'Next sign change',
+		back: 'Back one minute',
+		forward: 'Forward one minute',
+		span: 'Time span',
+		local: 'Local time',
+		zoomIn: 'Zoom in',
+		zoomOut: 'Zoom out',
+		play: 'Play',
+		pause: 'Pause',
+		hide: 'Hide tracks',
+		show: 'Show tracks',
+		speed: 'Minutes per second'
+	},
 	election: {
 		title: 'Find a moment',
 		help: 'All conditions must hold at the birthplace. Times are in UTC. Results show the first and last matching whole minutes.',

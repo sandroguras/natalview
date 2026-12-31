@@ -1,4 +1,6 @@
 <script lang="ts">
+	import AngleDock from './AngleDock.svelte';
+	import { SKY_FROM, SKY_UNTIL } from '$lib/astro/electionMinutes';
 	import Firdaria from './Firdaria.svelte';
 	import Releasing from './Releasing.svelte';
 	import TimingOverview from './TimingOverview.svelte';
@@ -19,7 +21,7 @@
 	/** One minute, in days. */
 	const MINUTE = 1 / 1440;
 
-	let { chart }: { chart: Chart } = $props();
+	let { chart, timezone }: { chart: Chart; timezone: string } = $props();
 	const m = $derived(i18n.m);
 	const copy = $derived(m.profections);
 	const birth = $derived(chart.input.jdUT);
@@ -44,6 +46,7 @@
 	let lot = $state<Lot>('spirit');
 	let yearDays = $state<360 | 365.25>(360);
 	/** Measured, as both change with wrapping and language. On narrow panels only the track and its timestamp stick (see the styles). */
+	let dockHeight = $state(0);
 	let toolbarHeight = $state(0);
 	let trackHeight = $state(0);
 	const barHeight = $derived(Math.max(toolbarHeight, trackHeight));
@@ -94,6 +97,7 @@
 			year: 'numeric',
 			month: 'short',
 			day: 'numeric',
+			hourCycle: 'h23',
 			hour: '2-digit',
 			minute: '2-digit'
 		})
@@ -140,6 +144,7 @@
 
 <details
 	class="profections"
+	style:--dock={open && rising !== null && minute >= SKY_FROM && minute < SKY_UNTIL ? dockHeight + 'px' : '0px'}
 	style:--bar="{barHeight}px"
 	ontoggle={(e) => {
 		open = e.currentTarget.open;
@@ -282,6 +287,18 @@
 					<Releasing {chart} moment={minute} choose={pin} bind:lot bind:yearDays />
 				</div>
 			</div>
+			{#if open && minute >= SKY_FROM && minute < SKY_UNTIL}
+				<div class="dock" bind:offsetHeight={dockHeight}>
+					<AngleDock
+						{chart}
+						{timezone}
+						moment={minute}
+						min={Math.max(first, SKY_FROM)}
+						max={Math.min(last, SKY_UNTIL - MINUTE)}
+						choose={pin}
+					/>
+				</div>
+			{/if}
 		{:else}
 			<p>{m.directions.unknown}</p>
 			<ElectionSearch {chart} {first} {last} moment={minute} active={open} choose={showMatch} />
@@ -555,12 +572,24 @@
 			grid-template-columns: minmax(0, 1fr) 43rem;
 		}
 	}
+	.dock {
+		position: sticky;
+		bottom: 0;
+		z-index: 2;
+		margin: 1rem -1rem 0;
+	}
+	@media (max-height: 39.99em) {
+		.dock {
+			position: static;
+		}
+	}
 	/* Nothing sticks on short screens (a phone on its side, a zoomed page). */
 	@media (min-height: 30em) {
 		.overview :global(:is(a, button, input, select, summary, [tabindex])),
 		.workspace :global(:is(a, button, input, select, summary, [tabindex])) {
 			/* Focus moving backwards must not land under the bar. */
 			scroll-margin-top: calc(var(--bar) + 0.5rem);
+			scroll-margin-bottom: calc(var(--dock) + 0.5rem);
 		}
 		@container (max-width: 48rem) {
 			.track {
@@ -579,7 +608,8 @@
 			.sky {
 				position: sticky;
 				top: calc(var(--bar) + 0.5rem);
-				max-height: calc(100svh - var(--bar) - 1rem);
+				--wheel-room: calc(100svh - var(--bar) - var(--dock) - 14rem);
+				max-height: calc(100svh - var(--bar) - var(--dock) - 1rem);
 				margin: -0.25rem;
 				padding: 0.25rem;
 				overflow-y: auto;
@@ -587,6 +617,7 @@
 			}
 			.sky :global(:is(a, button, input, select, summary, [tabindex])) {
 				scroll-margin-top: 0.5rem;
+				scroll-margin-bottom: 0.5rem;
 			}
 		}
 	}

@@ -54,7 +54,7 @@
 		year: { month: 'short' },
 		month: { month: 'short', day: 'numeric' },
 		week: { weekday: 'short', day: 'numeric' },
-		day: { hour: '2-digit', minute: '2-digit' }
+		day: { hourCycle: 'h23', hour: '2-digit', minute: '2-digit' }
 	};
 	/** Pixels: the narrowest useful band, one tick label, and the room a glyph and a name need. */
 	const BAND_PX = 4;
@@ -97,6 +97,7 @@
 			year: 'numeric',
 			month: 'short',
 			day: 'numeric',
+			hourCycle: 'h23',
 			hour: '2-digit',
 			minute: '2-digit'
 		})

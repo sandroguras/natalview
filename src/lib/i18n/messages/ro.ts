@@ -399,6 +399,22 @@ const ro: Messages = {
 		north: 'Nodul Nord',
 		south: 'Nodul Sud'
 	},
+	angleTracks: {
+		title: 'Unghiuri la locul nașterii',
+		earlier: 'Schimbarea de semn anterioară',
+		later: 'Următoarea schimbare de semn',
+		back: 'Înapoi un minut',
+		forward: 'Înainte un minut',
+		span: 'Interval de timp',
+		local: 'Ora locală',
+		zoomIn: 'Mărește',
+		zoomOut: 'Micșorează',
+		play: 'Redă',
+		pause: 'Pauză',
+		hide: 'Ascunde cronologiile',
+		show: 'Arată cronologiile',
+		speed: 'Minute pe secundă'
+	},
 	election: {
 		title: 'Găsește un moment',
 		help: 'Toate condițiile trebuie îndeplinite la locul nașterii. Orele sunt în UTC. Rezultatele arată primul și ultimul minut întreg care corespund.',

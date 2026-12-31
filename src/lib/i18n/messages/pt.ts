@@ -385,6 +385,22 @@ const pt: Messages = {
 		north: 'Nodo Norte',
 		south: 'Nodo Sul'
 	},
+	angleTracks: {
+		title: 'Ângulos no local de nascimento',
+		earlier: 'Mudança de signo anterior',
+		later: 'Próxima mudança de signo',
+		back: 'Voltar um minuto',
+		forward: 'Avançar um minuto',
+		span: 'Intervalo de tempo',
+		local: 'Hora local',
+		zoomIn: 'Ampliar',
+		zoomOut: 'Reduzir',
+		play: 'Reproduzir',
+		pause: 'Pausar',
+		hide: 'Ocultar linhas do tempo',
+		show: 'Mostrar linhas do tempo',
+		speed: 'Minutos por segundo'
+	},
 	election: {
 		title: 'Encontrar um momento',
 		help: 'Todas as condições devem ser atendidas no local de nascimento. Os horários estão em UTC. Os resultados mostram o primeiro e o último minuto inteiro correspondente.',

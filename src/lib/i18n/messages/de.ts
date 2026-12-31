@@ -402,6 +402,22 @@ const de: Messages = {
 		north: 'Nördlicher Mondknoten',
 		south: 'Südlicher Mondknoten'
 	},
+	angleTracks: {
+		title: 'Achsen am Geburtsort',
+		earlier: 'Vorheriger Zeichenwechsel',
+		later: 'Nächster Zeichenwechsel',
+		back: 'Eine Minute zurück',
+		forward: 'Eine Minute vor',
+		span: 'Zeitspanne',
+		local: 'Ortszeit',
+		zoomIn: 'Vergrößern',
+		zoomOut: 'Verkleinern',
+		play: 'Abspielen',
+		pause: 'Anhalten',
+		hide: 'Zeitleisten ausblenden',
+		show: 'Zeitleisten einblenden',
+		speed: 'Minuten pro Sekunde'
+	},
 	election: {
 		title: 'Zeitpunkt finden',
 		help: 'Alle Bedingungen müssen am Geburtsort erfüllt sein. Zeiten in UTC. Die Ergebnisse zeigen die erste und letzte passende volle Minute.',

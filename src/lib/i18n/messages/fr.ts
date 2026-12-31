@@ -410,6 +410,22 @@ const fr: Messages = {
 		north: 'Nœud Nord',
 		south: 'Nœud Sud'
 	},
+	angleTracks: {
+		title: 'Angles au lieu de naissance',
+		earlier: 'Changement de signe précédent',
+		later: 'Changement de signe suivant',
+		back: 'Reculer d’une minute',
+		forward: 'Avancer d’une minute',
+		span: 'Période',
+		local: 'Heure locale',
+		zoomIn: 'Zoom avant',
+		zoomOut: 'Zoom arrière',
+		play: 'Lecture',
+		pause: 'Mettre en pause',
+		hide: 'Masquer les frises',
+		show: 'Afficher les frises',
+		speed: 'Minutes par seconde'
+	},
 	election: {
 		title: 'Trouver un moment',
 		help: 'Toutes les conditions doivent être réunies au lieu de naissance. Les heures sont en UTC. Les résultats indiquent la première et la dernière minute entière correspondantes.',

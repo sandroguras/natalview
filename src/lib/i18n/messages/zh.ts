@@ -346,6 +346,22 @@ const zh: Messages = {
 		north: '北交点',
 		south: '南交点'
 	},
+	angleTracks: {
+		title: '出生地四轴',
+		earlier: '上次换座',
+		later: '下次换座',
+		back: '后退一分钟',
+		forward: '前进一分钟',
+		span: '时间跨度',
+		local: '当地时间',
+		zoomIn: '放大',
+		zoomOut: '缩小',
+		play: '播放',
+		pause: '暂停',
+		hide: '隐藏时间轴',
+		show: '显示时间轴',
+		speed: '每秒分钟数'
+	},
 	election: {
 		title: '查找时刻',
 		help: '所有条件须在出生地同时成立。时间均为 UTC。结果显示符合条件的首个和最后一个整分钟。',

@@ -152,3 +152,13 @@ The timing workspace combines up to eight conditions over a maximum of 365 days.
 Search intersects continuous intervals and shows the first and last selectable UTC minute in each. A match shorter than a minute appears only if it contains a whole-minute timestamp. Choose a list row or click near a gold interval to open its first minute in Sky. On the strip, Left and Right move the preview, Home and End jump to the first or last match, and Enter opens the preview. Edits invalidate results. Closing the search or parent cancels active computation.
 
 Local verification included synthetic tropical and Lahiri minute scans, thin overlaps, cancellation, all six filter kinds, eight conditions, unknown time, polar limits, keyboard navigation and Chrome in all 13 locales. The public Astrocogy listing describes condition search. Its boundary precision and exact filter options have not been compared.
+
+## V98 angle timeline and design review
+
+The app now follows the selected minute with sticky Ascendant and Midheaven sign tracks for known birth times. The default window is 30 hours on desktop and six hours on small screens. The dock supports one to 48 hours, ingress stepping, scrubbing and playback. Its clock can show chart-local time while the editor stays in UTC to distinguish repeated local times. Long-period bands and intraday tracks deliberately share a minute with independent scales.
+
+Claude flagged mixed clock formats, hard-coded playback units, inconsistent disclosure icons, scrolling between tools and the missing live tunnel beside the comparison wheel. This pass localized the units and standardized the 24-hour timing displays. Next, test a linked tunnel, wheel and dock together at 1440 × 900. Keep the active tool visible, carry the zone choice into readouts and check physical phone gestures and high-latitude playback.
+
+Historical V14 comparison at 1605 × 1260 in Chrome found a single canvas in the default view. SkyStudio displayed one large and two smaller panes above a common timeline. V14 already supported multiple panes, grouped rails, saved arrangements and hourly navigation. Claude’s suggested interaction checks apply to those tools. Preserve selection across pane swaps, update every linked pane while scrubbing and expose active states to keyboard users.
+
+Local handoff from Codex with Claude Code. Chrome checks passed in 13 locales plus unknown birth time for the dock, directions and search.
