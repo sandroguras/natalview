@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" data-theme="dark">
 	<meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>
-		Time Explorer V32 · NatalView
+		Time Explorer V33 · NatalView
 	</title>
 	<style>
 		/*TOKENS*/
@@ -2018,6 +2018,9 @@
 		.asc32 canvas {display:block;position:relative;height:clamp(210px,69cqw,43vh);margin:4px auto}
 		.asc32 canvas:focus-visible {outline:2px solid var(--metal)}
 		.asc32 button {min-height:44px}
+		.east33 canvas {height:clamp(225px,82cqw,49vh)}
+		.east33 [role=status] {font-variant-numeric:tabular-nums;margin:8px auto}
+		@container (min-width:555px){.east33 .signs32 {grid-template-columns:repeat(5,1fr)}}
 		.signs32 {display:grid;grid-template-columns:repeat(2,1fr);gap:5px}
 		@container (min-width:330px){.signs32 {grid-template-columns:repeat(3,1fr)}}
 		@container (min-width:445px){.signs32 {grid-template-columns:repeat(4,1fr)}}
@@ -3883,7 +3886,7 @@
 	<div id="quick10" hidden></div>
 	<main>
 		<div class="heading">
-			<h1>Time Explorer <small class="micro">V32</small></h1>
+			<h1>Time Explorer <small class="micro">V33</small></h1>
 			<div id="layouts">
 				<button id="browse9" aria-expanded="false">☰ Library</button><button id="charts10">Charts</button
 				><button id="export9">Export</button>
@@ -3894,7 +3897,7 @@
 					<option>Observatory</option>
 					<option>Research</option>
 					<option>Instruments</option>
-					<option>Cycles</option><option>Zodiac comparison</option><option>Jyotish</option><option>Horizon atlas</option><option>Daylight</option><option>Rising times</option><option>World sky</option><option>Timing</option><option>Birth time study</option><option>Derived charts</option><option>Almanac</option><option>Fixed stars</option><option>Calendar wheel</option><option>Tarot wheel</option><option>Planet rings</option><option>Indian charts</option><option>Square comparison</option><option>Relationship charts</option><option>Planet returns</option>
+					<option>Cycles</option><option>Zodiac comparison</option><option>Jyotish</option><option>Horizon atlas</option><option>Daylight</option><option>Rising times</option><option>East horizon</option><option>World sky</option><option>Timing</option><option>Birth time study</option><option>Derived charts</option><option>Almanac</option><option>Fixed stars</option><option>Calendar wheel</option><option>Tarot wheel</option><option>Planet rings</option><option>Indian charts</option><option>Square comparison</option><option>Relationship charts</option><option>Planet returns</option>
 					<option>Custom</option></select
 				><select id="count7" aria-label="Panel count" hidden>
 					<option value="2">2 panes</option>
@@ -5204,7 +5207,7 @@
 					'natalOnly',
 					'tech',
 					'orbital',
-					'compare10','geo29','pair29','returns30',
+					'compare10','geo29','pair29','returns30','link33',
 					'years10',
 					'north27', 'sign27', 'star23', 'sort23', 'orb23', 'only23', 'calendar22', 'utc22', 'linked21', 'strip18', 'trial17', 'minutes17', 'overlay16', 'points16', 'zodiac16', 'rings10', 'glow15', 'size15', 'weight15',
 					'clean10',
@@ -7207,6 +7210,7 @@
 			};
 		}
 		function related21(p) {
+			if(p.link33 && [50,51].includes(p.mode)) return panes.filter(q=>q.link33 && [50,51].includes(q.mode));
 			if (p.returns30 && returnTypes30.includes(p.tech)) return panes.filter(q=>q.returns30 && returnTypes30.includes(q.tech));
 			if (p.pair29 && ['Davison','Composite'].includes(p.tech)) return panes.filter(q=>q.pair29 && ['Davison','Composite'].includes(q.tech));
 			return p.linked21 && p.derived21
@@ -7446,7 +7450,7 @@
 			const caption = p.caption.textContent.includes(stamp(p.at))
     ? p.caption.textContent
     : stamp(p.at) + ' · ' + p.caption.textContent;
-			const cells = p.mode===50 ? (p.dial32?.cells??[]) : p.mode===49 ? (p.year31?p.rows31:[]) : p.mode === 46 ? (p.rows23 ?? []) : p.cv.hidden
+			const cells = p.mode===51 ? (p.east33?.cells??[]) : p.mode===50 ? (p.dial32?.cells??[]) : p.mode===49 ? (p.year31?p.rows31:[]) : p.mode === 46 ? (p.rows23 ?? []) : p.cv.hidden
 				? rows18(p.data)
 				: planetRows18(p.sky10, p.cusps10, names, fullSigns, p.derived21 || ['Composite', 'Solar arc'].includes(p.method.value));
 			return {
@@ -7540,7 +7544,7 @@
 			}
 			function download(url, ext) {
 				const a = document.createElement('a');
-				a.download = 'NatalView-V32.' + ext;
+				a.download = 'NatalView-V33.' + ext;
 				a.href = url;
 				a.click();
 			}
@@ -7846,7 +7850,7 @@
 			target.replaceChildren();
 			if (p.mode >= 30) {
 				tag(p.kind);
-				para(p.mode === 50 ? 'Each sector measures how long a sign crosses the eastern horizon during one rotation. Choose a sign to inspect its interval, then go to the instant it starts rising.' : p.mode === 49 ? 'Sunrise and sunset use the chart location and time zone. Choose a date on the year strip, then select a rise or set to move linked views to that instant.' : p.mode === 48 ? 'The twelve triangles follow the natal cusps, with House 1 on the left. Select a house to inspect its occupants. Transits move the planets through the natal houses.' : p.mode === 47 ? 'Book T pairs 36 numbered cards with the three ten-degree divisions of each sign. Choose a date to move to solar ingress in the selected zodiac.' : p.mode === 46 ? 'Search names, aliases or designations. Each gap is the shortest difference in ecliptic longitude from a natal planet or angle. A longitude conjunction can be far apart in the sky. Select a star to mark matching wheels.' : p.mode === 45 ? 'Dates follow the selected civil time zone and browser calendar conventions. Days start at midnight. Choose a day for local noon or a lunar phase for its calculated instant.' : p.mode >= 42 ? guides17[p.mode - 42] : guide16[p.mode - 30]);
+				para(p.mode === 51 ? 'The Ascendant is the point on the ecliptic at the eastern horizon. The gold marker follows it as Earth turns. Select a planet to inspect its geometric altitude and azimuth.' : p.mode === 50 ? 'Each sector measures how long a sign crosses the eastern horizon during one rotation. Choose a sign to inspect its interval, then go to the instant it starts rising.' : p.mode === 49 ? 'Sunrise and sunset use the chart location and time zone. Choose a date on the year strip, then select a rise or set to move linked views to that instant.' : p.mode === 48 ? 'The twelve triangles follow the natal cusps, with House 1 on the left. Select a house to inspect its occupants. Transits move the planets through the natal houses.' : p.mode === 47 ? 'Book T pairs 36 numbered cards with the three ten-degree divisions of each sign. Choose a date to move to solar ingress in the selected zodiac.' : p.mode === 46 ? 'Search names, aliases or designations. Each gap is the shortest difference in ecliptic longitude from a natal planet or angle. A longitude conjunction can be far apart in the sky. Select a star to mark matching wheels.' : p.mode === 45 ? 'Dates follow the selected civil time zone and browser calendar conventions. Days start at midnight. Choose a day for local noon or a lunar phase for its calculated instant.' : p.mode >= 42 ? guides17[p.mode - 42] : guide16[p.mode - 30]);
 				para(p.caption.textContent);
 				for (const item of p.list || [])
 					on(item.text, () => {
@@ -8336,7 +8340,7 @@
 			const choices = Object.keys(zodiacModes16).filter((k) => k !== 'Tropical' || !traditions16.includes(p.kind));
 			panel5(
 				'Zodiac · ' + p.kind,
-				'<p>' + (related21(p).length > 1 ? 'All derived panes change together.' : 'Only this pane changes.') +
+				'<p>' + (related21(p).length > 1 ? 'Linked panes change together.' : 'Only this pane changes.') +
 				' Sidereal positions use the selected ayanamsa.</p><div class="list7">' +
 					choices
 						.map(
@@ -8391,6 +8395,7 @@
 			'Birth time study': ['Wheel', 'Wheel', 'Rectification'],
 			'Zodiac comparison': ['Wheel', 'Wheel', 'Positions', 'Positions'],
 			Jyotish: ['Rashi', 'Navamsa', 'Nakshatras', 'Vimshottari'],
+			'East horizon': ['East horizon','Rising times'],
 			'Rising times': ['Rising times','Wheel'],
 			Daylight: ['Sunrise year','Sky Dome'],
 			'Horizon atlas': ['Sky Dome', 'Sky Sphere', 'Horizon', 'Local Space'],
@@ -8427,7 +8432,8 @@
 			'Tarot decans',
 			'European square',
 			'Sunrise year',
-			'Rising times'
+			'Rising times',
+			'East horizon'
 		];
 		let saved7 = {},
 			cardPrefs = {},
@@ -8733,6 +8739,7 @@
 						picker.title = p.kind;
 						p.yaw = presets[p.mode]?.[1] ?? (p.mode === 5 ? 76 : 32);
 						if (p.mode===49) resetSun31(p);
+						if (p.mode===51){p.roll=-70;p.yaw=22}
 						p.cv.setAttribute(
 							'aria-label',
 							p.kind +
@@ -8750,6 +8757,7 @@
 						p.hits = [];
 					}
 					reset();
+					if (!kinds && name==='East horizon') p.link33=true;
 					if (!kinds && name==='Rising times') p.natalOnly=true;
 					if (!kinds && name === 'Zodiac comparison') {
 						p.zodiac16 = i % 2 ? 'Lahiri' : 'Tropical';
@@ -9999,40 +10007,123 @@
 					s.selected=-1;
 					time8(p,row.at+1/86400);
 				};
-				let drag;
-				canvas.onpointerdown=e=>{
-					stop();canvas.setPointerCapture(e.pointerId);
-					drag={x:e.clientX,y:e.clientY,roll:p.roll,yaw:p.yaw};
-				};
-				canvas.onpointermove=e=>{
-					if(drag){
-						p.roll=drag.roll+(e.clientX-drag.x)*.65;
-						p.yaw=clamp(drag.yaw-(e.clientY-drag.y)*.4,15,80);
-						s.hover=-1;s.paint();
-					}else{
-						const i=s.hit(e.offsetX,e.offsetY);
-						if(s.hover!==i){s.hover=i;s.paint()}
-					}
-				};
-				canvas.onpointerup=e=>{
-					if(drag&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<5)pick(s.hit(e.offsetX,e.offsetY));
-					drag=null;
-				};
-				canvas.onlostpointercapture=()=>{drag=null};
-				canvas.onpointerleave=()=>{if(s.hover>=0){s.hover=-1;s.paint()}};
-				canvas.onkeydown=e=>{
-					if(!e.key.startsWith('Arrow'))return;
-					e.preventDefault();e.stopPropagation();
-					p.roll+=e.key==='ArrowRight'?10:e.key==='ArrowLeft'?-10:0;
-					p.yaw=clamp(p.yaw+(e.key==='ArrowUp'?5:e.key==='ArrowDown'?-5:0),15,80);s.paint();
-				};
+				rotateDial33(canvas,p,s,pick);
 			}
 			s.active=s.rows.findIndex(r=>moment>=r.at&&moment<r.end);
 			const cache=[s.active,data.clientWidth,data.clientHeight,dark,devicePixelRatio,p.roll,p.yaw].join('/');
 			if(cache!==s.cache){s.cache=cache;s.paint()}
 			p.caption.textContent=frame16+' · '+s.rows[s.active].name+' rising · '+(p.natalOnly?'Birth':stamp(moment));
 		}
+		function rotateDial33(canvas,p,s,pick){
+			let drag;
+			canvas.onpointerdown=e=>{
+				stop();canvas.setPointerCapture(e.pointerId);
+				drag={x:e.clientX,y:e.clientY,roll:p.roll,yaw:p.yaw};
+			};
+			canvas.onpointermove=e=>{
+				if(drag){
+					p.roll=drag.roll+(e.clientX-drag.x)*.65;
+					p.yaw=clamp(drag.yaw-(e.clientY-drag.y)*.4,15,80);
+					s.hover=-1;s.paint();
+				}else{
+					const i=s.hit(e.offsetX,e.offsetY);
+					if(s.hover!==i){s.hover=i;s.paint()}
+				}
+			};
+			canvas.onpointerup=e=>{
+				if(drag&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<5)pick(s.hit(e.offsetX,e.offsetY));
+				drag=null;
+			};
+			canvas.onlostpointercapture=()=>{drag=null};
+			canvas.onpointerleave=()=>{if(s.hover>=0){s.hover=-1;s.paint()}};
+			canvas.onkeydown=e=>{
+				if(!e.key.startsWith('Arrow'))return;
+				e.preventDefault();e.stopPropagation();
+				p.roll+=e.key==='ArrowRight'?10:e.key==='ArrowLeft'?-10:0;
+				p.yaw=clamp(p.yaw+(e.key==='ArrowUp'?5:e.key==='ArrowDown'?-5:0),15,80);s.paint();
+			};
+		}
+		const projectEast33=(()=>{
+			/*east33.mjs*/
+			return east33;
+		})();
+		const paintEast33=(()=>{
+			/*eastDial33.mjs*/
+			return eastDial33;
+		})();
+		function eastPane33(p,colors){
+			const data=p.data,lat=+chartData.lat,lng=+chartData.lng;
+			const missing=chartData.lat===''||chartData.lng==='';
+			const key=[moment,frame16,chartData.lat,chartData.lng].join('/');
+			let s=p.east33;
+			if(!s||!data.querySelector('.east33')){
+				s=p.east33={hover:-1};
+				data.innerHTML='<div class="asc32 east33"><h3></h3><small></small>'+
+					'<canvas tabindex="0" aria-label="East horizon. Drag or use arrow keys to rotate. Select a planet below for coordinates."></canvas>'+
+					'<div class="switch27"><button data-shift33="-5">−5 min</button><button data-birth33>Birth</button><button data-shift33="5">+5 min</button><button data-reset33>Reset view</button></div>'+
+					'<p role="status"></p><div class="signs32">'+names.map((name,i)=>'<button data-body33="'+i+'"><b>'+glyph[i]+' '+name+'</b><br><span></span></button>').join('')+'</div>'+
+					'<p>AC marks the eastern crossing of the zodiac. Negative altitudes lie below the horizon. Drag the sky to rotate.</p><div class="switch27" data-events33><button data-next33="1">Rise</button><button data-next33="2">Set</button></div></div>';
+				const canvas=data.querySelector('canvas');
+				const buttons=[...data.querySelectorAll('[data-body33]')];
+				s.paint=()=>{
+					if(!s.view)return;
+					const id=s.hover>=0?s.hover:s.selected;
+					const body=s.planets[id];
+					s.hit=paintEast33(canvas,{...s.view,planets:s.planets,signs:sign,roll:p.roll,tilt:p.yaw,dark,selected:id});
+					data.querySelector('[role=status]').textContent=body?
+						names[id]+' · Altitude '+body.alt.toFixed(2)+'° · Azimuth '+body.az.toFixed(2)+'°':
+						s.planets.filter(q=>q.alt>=0).length+' above the horizon · AC azimuth '+s.view.asc.az.toFixed(1)+'°';
+					buttons.forEach((b,i)=>{
+						b.setAttribute('aria-pressed',String(s.selected===i));
+						b.querySelector('b').style.color=s.planets[i].color;
+						b.querySelector('span').textContent=s.planets[i].alt.toFixed(1)+'°';
+					});
+				};
+				const pick=i=>{if(i>=0){s.hover=-1;stop();if(!activate8(p,{i}))select7(i)}};
+				buttons.forEach((b,i)=>b.onclick=()=>pick(i));
+				for(const b of data.querySelectorAll('[data-shift33]'))b.onclick=()=>{
+					remember8();time8(p,p.at+Number(b.dataset.shift33)/1440);
+				};
+				data.querySelector('[data-birth33]').onclick=()=>{remember8();time8(p,s.born)};
+				data.querySelector('[data-reset33]').onclick=()=>{p.roll=-70;p.yaw=22;s.paint()};
+				rotateDial33(canvas,p,s,pick);
+			}
+			s.born=birth;
+			if(s.key!==key){
+				s.view=missing?null:projectEast33(sw,moment,lat,lng,flags16());
+				if(!s.view){
+					p.east33=null;
+					data.textContent=p.caption.textContent=missing?'Add a location in Birth data.':'The eastern crossing is undefined at this location.';
+					return;
+				}
+				s.key=key;
+				s.planets=horizontal16(sw,moment,[lng,lat,0]);
+				s.cells=[['Body','Altitude','Azimuth'],['AC',s.view.asc.alt.toFixed(4),s.view.asc.az.toFixed(4)],
+					...s.planets.map(({alt,az},i)=>[names[i],alt.toFixed(4),az.toFixed(4)])];
+				const lon=s.view.longitude;
+				data.querySelector('h3').textContent=zodiac(lon)+' rising · '+degrees(Math.min(1799,Math.round((lon%30)*60))/60);
+				p.caption.textContent=data.querySelector('small').textContent=frame16+' · '+stamp(moment);
+			}
+			const paintKey=[key,p.roll,p.yaw,dark,selected,data.clientWidth,data.clientHeight,devicePixelRatio].join('/');
+			if(s.paintKey===paintKey)return;
+			s.paintKey=paintKey;
+			s.selected=selected;
+			const events=data.querySelector('[data-events33]');
+			events.hidden=!s.planets[selected];
+			if(!events.hidden){
+				for(const b of events.querySelectorAll('[data-next33]')){
+					const flag=Number(b.dataset.next33);
+					const next=sw.rise_trans(moment+1/86400,selected,'',2,flag,[lng,lat,0],0,15)?.[0];
+					b.disabled=!(next>moment&&next<=hi);
+					b.textContent=names[selected]+(flag===1?' rise':' set')+' · '+(b.disabled?'Unavailable':stamp(next));
+					b.onclick=()=>{remember8();time8(p,next)};
+				}
+			}
+			s.planets.forEach((v,i)=>{v.glyph=glyph[i];v.color=colors[i]});
+			s.paint();
+		}
 		function dataPane7(p, sky, colors) {
+			if (p.mode===51) return eastPane33(p,colors);
 			if (p.mode===50) return risingPane32(p);
 			if (p.mode === 49) return sunrisePane31(p);
 			if (p.mode === 48) return europeanPane28(p,sky,colors);

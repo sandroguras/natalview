@@ -1,4 +1,4 @@
-# NatalView Time Explorer V32
+# NatalView Time Explorer V33
 
 Standalone English prototype. It is outside the SvelteKit application and its deployment routes. From the repository root with the locked npm dependencies installed, run
 
@@ -8,6 +8,12 @@ node --test mockups/time-explorer/*.test.mjs
 ```
 
 Open `.cache/Time-Explorer.html` locally. An optional first argument to the build script changes the output path. Edit `explorer.html` and the calculation modules here. The builder substitutes the marked comments with the modules, NatalView tokens, fonts, Three.js and the bundled Swiss Ephemeris engine and data. The generated file works offline.
+
+## V33 East horizon
+
+Open **East horizon** to pair the local sky with Rising times. Both panes start on the shared timeline. **Birth** moves to the selected chart’s birth instant. Step by five minutes or select a sign in Rising times and use **Go to** to watch it cross the horizon. The person and zodiac selectors update both panes. Lock a pane to compare different instants.
+
+Drag or use the arrow keys to rotate. Select a planet on the sky or below it to inspect geometric altitude and clockwise azimuth from north. The selected planet also offers jumps to its next rise and set when available. These use the Swiss Ephemeris refraction model, so the geometric altitude can be slightly negative at the event. The AC marker is the eastern intersection of the ecliptic and the horizon. The zodiac ribbon follows the chosen tropical or sidereal coordinates while planetary directions stay fixed at the same instant. CSV includes the angles of the crossing and the ten bodies. A location is required and the geographic poles are excluded.
 
 ## V32 Rising times
 
