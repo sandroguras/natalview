@@ -1,4 +1,4 @@
-# NatalView Time Explorer V30
+# NatalView Time Explorer V31
 
 Standalone English prototype. It is outside the SvelteKit application and its deployment routes. From the repository root with the locked npm dependencies installed, run
 
@@ -8,6 +8,12 @@ node --test mockups/time-explorer/*.test.mjs
 ```
 
 Open `.cache/Time-Explorer.html` locally. An optional first argument to the build script changes the output path. Edit `explorer.html` and the calculation modules here. The builder substitutes the marked comments with the modules, NatalView tokens, fonts, Three.js and the bundled Swiss Ephemeris engine and data. The generated file works offline.
+
+## V31 Sunrise year
+
+Select **Daylight** to explore the annual Sun paths beside the linked Sky Dome. Open **Sunrise year** from Local sky for a single view. Drag the horizon or use the arrow keys to rotate. Gold traces the selected date, blue traces 21 June and 21 December. The Sun marker appears above the apparent horizon. The paths sample the sky every ten minutes.
+
+Scrub the year strip to visit local noon or jump to the longest or shortest day. Sunrise and sunset move the clock to the calculated event. A missing event is disabled. The strip uses local clock hours, while the duration measures elapsed time, including daylight saving changes. CSV exports include the full local year. The chart needs a location and time zone. It uses the Swiss Ephemeris horizon model at sea level without local terrain.
 
 ## V30 Planet returns
 
