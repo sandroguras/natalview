@@ -9,9 +9,11 @@ node --test mockups/time-explorer/*.test.mjs
 
 Open `.cache/Time-Explorer.html` locally. An optional first argument to the build script changes the output path. Edit `explorer.html` and the calculation modules here. The builder substitutes the marked comments with the modules, NatalView tokens, fonts, Three.js and the bundled Swiss Ephemeris engine and data. The generated file works offline.
 
+[Competitive review and design backlog](competition.md)
+
 ## V77 Timing studio
 
-**Timeline** shares the clock with Connections and Tunnel. Select a band to read its interval and preview the start or end. Drag to seek, use up and down to change tracks and left and right to step across boundaries. Enter previews the start. CSV includes the full boundaries of all periods intersecting the viewport.
+**Timeline** shares the clock with Connections and Tunnel. Select a band to read its interval and preview the start or end. Drag to seek, use up and down to change tracks and left and right to step across boundaries. Enter previews the start. **Go to first month** moves the active clock to the selected period’s start and zooms to 30 days. **Restore date and range** returns to the previous instant and scale. Changing the scale manually clears that shortcut. CSV includes the full boundaries of all periods intersecting the viewport.
 
 Profections advance from the rising sign at UTC birthdays with twelve equal subdivisions. Firdaria uses birthdays and seven equal planetary sub-periods. The two nodes are undivided and come last unless the night option puts them after Mars. See [Firdaria](https://www.astro.com/astrowiki/en/Firdaria).
 

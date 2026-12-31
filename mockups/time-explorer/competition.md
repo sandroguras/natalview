@@ -1,0 +1,65 @@
+# NatalView and SkyStudio comparison
+
+## V77 baseline
+
+This review separates the [standalone English prototype](README.md) from the [SvelteKit application](../../README.md). A prototype feature counts toward the experiment only. Product readiness requires a reachable app path, localized controls, accurate output, privacy checks and regression coverage.
+
+### Direct comparison
+
+Codex compared Timing studio and [SkyStudio Workbench](https://astrocogy.com/skystudio/work) in the existing tabs using the London sample for 31 December 2026. The same date and sample remove most chart differences. The clocks used different times of day, so this comparison excludes minute-level agreement.
+
+- **Visuals** Both show timing bands alongside Connections and Tunnel. NatalView uses a gold cursor and a permanently visible range selector. SkyStudio gives more vertical space to its bands and fits the active-period explanation below. NatalView's extra profection month row and day subdivisions become thin strips at twelve years.
+- **Functionality** The Mercury year, Venus month, Spirit in Cancer, Fortune in Aquarius, Mercury Firdaria and Jupiter decennial agree for the sample. Night conventions, short subdivisions and other birth locations still need independent cross-checks.
+- **Interaction** V77 supports clicking a period, dragging through time, keyboard traversal, previewing boundaries, changing the year convention and exporting CSV. Local Chrome checks exercised these operations. Equivalent reference shortcuts and gestures remain unverified.
+
+### Reproducible design checks
+
+Build the offline file and select Timing studio, Local panorama and Chart studio at 320 × 780 and 390 × 780. At the top of the page, check the first pane, open each header menu with the keyboard, then undo and redo a layout change.
+
+- **Fixed in V77 follow-up** Undo and Redo measured 31 × 44 CSS pixels on both phones. Both now measure at least 44 × 44. At 320px, the timing canvas starts 48px higher and all three layouts fit without horizontal page overflow.
+- **Open** Timing studio still puts the first canvas 511px down a 780px phone screen at 320px width. Prototype a collapsible secondary toolbar while keeping the workspace, chart selector and time controls reachable. Pass when a full major period, its dates and the next-period control are visible together without a preliminary scroll.
+- **Addressed in V77 follow-up** Twelve years compresses the decennial day track below legible widths. A 30-day range with five-day ticks and a return action now lets users inspect subdivisions. Chrome verified the date and range round trip.
+
+### Additional public evidence
+
+The [Astrocogy laboratory](https://astrocogy.com/laboratory) is a discovery index. Its listings alone cannot establish accuracy or availability inside the workbench.
+
+| Candidate | NatalView evidence | Acceptance check |
+| --- | --- | --- |
+| [Chart exchange](https://astrocogy.com/astrology/aaf-exchange) | The prototype exports timing rows. A third-party chart interchange workflow is unverified. | Round-trip synthetic charts with west longitudes, fractional offsets, unknown times and malformed records. Require a local preview before saving. |
+| [Primary directions](https://astrocogy.com/astrology/primary-directions) | The prototype Directions pane uses the progressed Sun's arc. | Expose primary directions separately with an explicit method and time key. Verify date, arc and direction against independent examples. |
+
+## Claude research backlog
+
+Claude reviewed Astrocogy's public pages, the prototype documentation and the application source. Codex checked the timing and search listings and compared the live sample. Advertised features still need hands-on tests. We have no evidence that every tool is available in the free workbench.
+
+### P1 · Prototype
+
+1. **Deeper releasing.** [Astrocogy describes four levels](https://astrocogy.com/astrology/zodiacal-releasing). V77 computes two in `periods77.mjs`. Generate levels three and four for the visible Spirit and Fortune intervals on demand. Confirm that child periods exactly tile each parent, retain the first two levels and handle the opposite-sign jump for both calendar settings. Verify [both Firdaria night orders](https://astrocogy.com/astrology/firdaria) against additional examples before declaring parity.
+2. **Chart exchange.** Implement the local import preview and synthetic round-trip checks above. Start with structured CSV, then validate AAF against its specification. Report errors by row, accept partial success explicitly, preserve unknown times and never upload or persist a file automatically.
+3. **Combined electional search.** [Astrocogy lists multiple concurrent filters](https://astrocogy.com/astrology/electional). Extend single-event searches with sign, aspect orb and lunar phase conditions. Return intervals and support cancellation. Check results against a dense independent scan and test points just inside and outside each boundary. Distinguish an empty result from an interrupted search.
+
+### P2 · Prototype
+
+4. **Primary directions.** Start with directions to angles using Ptolemy and Naibod keys. Keep existing solar arcs separate. Verify arcs against a published example, confirm that changing the key changes dates alone and surface unavailable polar cases.
+5. **Distribution through bounds.** Reuse the ascension calculations for an additional track. [Astrocogy lists Egyptian and Ptolemaic tables](https://astrocogy.com/astrology/distribution-bounds). Source and test each table, checking 30° totals for every sign. Compare transition dates independently and include the table name in CSV.
+6. **Birth time study.** [Astrocogy describes a random-date comparison](https://astrocogy.com/astrology/rectification). Extend the single-event prototype to several session-only events with explicit scoring. Test event order independence and a reproducible seeded baseline. Report weak evidence as inconclusive. Check that events stay out of saved layouts.
+
+### Shipping app
+
+7. **Annual profections pilot.** Move the birthday logic into a tested TypeScript module and expose it through a localized app view. Check unknown times, leap days, 13 locales, both themes, keyboard access, 320px and local-only calculation. Keep deployment separate. Avoid account sync or broad accuracy claims based solely on competitor marketing.
+
+## Claude design review
+
+Static findings refer to the V77 source at 6d2b507. Runtime checks below were performed separately by Codex. P1 affects interaction, P2 affects consistency and access, and P3 covers polish.
+
+| Priority | Surface and evidence | Action and check |
+| --- | --- | --- |
+| P1 addressed | Timeline label drag in `explorer.html`, `tracks77.mjs` | Label presses used the clamped plot time. Label taps now select a row. Chrome verified that dragging a label preserves the date and dragging the plot seeks. |
+| P1 addressed | Timeline phone height in `explorer.html` | The 490px canvas plus controls exceeded the fixed pane. Use page scrolling for this pane. Chrome checked the data container at 320 × 568 and 390 × 844 with conventions expanded and exercised preview. |
+| P2 open | Prototype aspect palette in `explorer.html` around lines 1146 and 1892 | Compare computed soft and hard colours inside and outside the studio with `src/app.css`. Remove unintentional overrides, retain deliberate contrast modes and update colour-specific help. |
+| P2 open | Prototype pane headers, layer and probe controls | Width-based sizing misses landscape phones. Test with coarse pointers at 844 × 390 and 768 × 1024. Enforce 44px minimum dimensions and verify that wrapping preserves the canvas. |
+| P2 open | Shipping Map back control in `src/routes/[[lang=lang]]/astrocartography/+page.svelte` around line 1504 | The back control has zero padding and lacks an explicit touch minimum. Measure it inside a city at 320px in English and German. Add a coarse-pointer minimum if undersized. |
+| P2 open | Timeline type and palette in `tracks77.mjs` | The renderer defines its own serif, themes and small labels. Pass NatalView fonts and tokens through the renderer. Check each theme at 320px and desktop. Prefer hiding optional detail over shrinking below 11px. |
+| P3 open | Shipping select chevrons in `src/app.css` around line 246 | Embedded SVG strokes use older colours. Compare against current dim and metal tokens at rest, on hover and with keyboard focus in both themes. |
+| P3 open | Shipping Map city reading around line 845 | Compare custom text and action against ReadingPrivacy and ReadingButton in Natal, Match and Vedic. Reuse shared disclosure behaviour while preserving city-specific wording. Verify keyboard access and what information leaves the browser. |

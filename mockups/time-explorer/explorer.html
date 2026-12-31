@@ -2375,6 +2375,9 @@
 			}
 		}
 		@media (max-width: 700px) {
+			.pane7:has(.data7:not([hidden]) .tracks77) {height:auto}
+			.port7:has(.data7:not([hidden]) .tracks77) {flex:none}
+			.data7:has(.tracks77) {position:relative;overflow:visible}
 			#cards {
 				--max7: 1;
 			}
@@ -14489,9 +14492,9 @@
 				s=p.tracks77={hover:-1,selected:-1};
 				data.innerHTML='<div class="asc32 ice56 tracks77"><div class="switch27">'+
 					'<select aria-label="Timing track"></select><button data-prev aria-label="Previous period">‹</button><button data-next aria-label="Next period">›</button>'+
-					'<select aria-label="Timeline range"><option>3 months</option><option>1 year</option><option>5 years</option><option>12 years</option></select></div>'+
+					'<select aria-label="Timeline range"><option>3 months</option><option>1 year</option><option>5 years</option><option>12 years</option><option>30 days</option></select></div>'+
 					'<output aria-live="polite"></output><canvas tabindex="0" aria-label="Timing periods. Drag to seek. Left and right step between periods, up and down change tracks. Enter previews the start."></canvas>'+
-					'<p></p><div class="switch27"><button data-preview>Preview start</button><button data-end>Preview end</button></div>'+
+					'<p></p><div class="switch27"><button data-focus77>Go to first month</button><button data-preview>Preview start</button><button data-end>Preview end</button></div>'+
 					'<details><summary>Timing conventions</summary><p>Profections and Firdaria use UTC birthdays. Releasing starts from the sect-adjusted lots. Decennials begin with the sect light in natal zodiac order. Nodes have no sub-periods.</p>'+
 					'<select aria-label="Releasing and decennial year"><option>360 days</option><option>365.25 days</option></select>'+
 					'<label><input type="checkbox"> Night nodes after Mars</label></details></div>';
@@ -14499,7 +14502,18 @@
 				const clear=()=>{s.hover=-1;s.selected=-1};
 				const track=i=>{p.row77=i;clear();s.paint()};
 				menu.onchange=()=>track(menu.selectedIndex);
-				range.onchange=()=>{p.range77=range.selectedIndex;render()};
+				range.onchange=()=>{s.returnTo=null;p.range77=range.selectedIndex;render()};
+				get('[data-focus77]').onclick=()=>{
+					if(s.returnTo){
+						const {range,time}=s.returnTo;
+						s.returnTo=null;p.range77=range;time8(p,time);
+					}else{
+						const a=s.lookup[s.selected]??s.current();
+						if(!a)return;
+						s.returnTo={range:p.range77??3,time:s.time};
+						p.range77=4;time8(p,a.start);
+					}
+				};
 				year.onchange=()=>{p.year77=year.selectedIndex;render()};
 				night.onchange=()=>{p.night77=night.checked;render()};
 				const move=dir=>{
@@ -14529,11 +14543,12 @@
 				let drag;
 				canvas.onpointerdown=e=>{
 					stop();canvas.setPointerCapture(e.pointerId);
-					drag={x:e.offsetX,timeAt:s.view.timeAt};s.dragWindow=s.window;
+					drag={x:e.offsetX,y:e.offsetY,label:e.offsetX<s.view.plotLeft,timeAt:s.view.timeAt};s.dragWindow=s.window;
 				};
 				canvas.onpointermove=e=>{
 					if(drag){
-						if(Math.abs(e.offsetX-drag.x)>4)drag.moved=true;
+						if(Math.hypot(e.offsetX-drag.x,e.offsetY-drag.y)>4)drag.moved=true;
+						if(drag.label)return;
 						if(drag.moved)time8(p,drag.timeAt(e.offsetX));
 					}else{
 						const id=s.view.hit(e.offsetX,e.offsetY);
@@ -14543,7 +14558,10 @@
 				canvas.onpointerup=e=>{
 					if(drag&&!drag.moved){
 						const id=s.view.hit(e.offsetX,e.offsetY);
-						if(s.lookup[id]){p.row77=s.lookup[id].row;s.selected=id;s.hover=-1;s.paint()}
+						if(drag.label){
+							const row=s.view.rowAt(drag.y);
+							if(row>=0)track(row);
+						}else if(s.lookup[id]){p.row77=s.lookup[id].row;s.selected=id;s.hover=-1;s.paint()}
 					}
 					drag=null;
 				};
@@ -14557,6 +14575,9 @@
 					get('[data-prev]').disabled=!a||a.start<=s.birth;
 					get('[data-next]').disabled=get('[data-end]').disabled=!a||a.end>hi;
 					get('[data-preview]').disabled=!a;
+					const focus=get('[data-focus77]');
+					focus.textContent=s.returnTo?'Restore date and range':'Go to first month';
+					focus.disabled=!s.returnTo&&(!a||p.derived21||p.midpoint29);
 					s.view=drawTracks77(canvas,{dark,...s.window,rows:s.rows,time:s.time,hover:s.hover,selected:a?.id??-1});
 				};
 				Object.assign(s,{menu,range,year,night,clear});
@@ -14568,7 +14589,7 @@
 				s.range.selectedIndex=p.range77??3;s.year.selectedIndex=p.year77??0;s.night.checked=!!p.night77;
 				const chartKey=[birth,chartData.lng,chartData.lat].join('/');
 				if(s.chartKey!==chartKey){
-					s.chartKey=chartKey;
+					s.chartKey=chartKey;s.returnTo=null;
 					s.chart=foundation77(sw,birth,[+chartData.lng,+chartData.lat,0]);
 					s.stamps=new Map();
 				}
@@ -14581,7 +14602,7 @@
 					return s.stamps.get(t);
 				};
 				s.night.disabled=chart.day;
-				s.window=s.dragWindow??window77(moment,birth,[91,365.25,1826.25,4383][s.range.selectedIndex]??4383,hi);
+				s.window=s.dragWindow??window77(moment,birth,[91,365.25,1826.25,4383,30][s.range.selectedIndex]??4383,hi);
 				s.config={birth,chart,birthday:birthday59,monthDays:p.year77?365.25/12:30,nodesAfterMars:p.night77};
 				s.rows=periods77({...s.window,...s.config});
 				s.lookup=[];s.cells=[['Track','Period','Ruler','Start UTC','End UTC','Bond']];

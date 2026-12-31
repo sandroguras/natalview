@@ -619,6 +619,10 @@ export function tracks77(canvas, options) {
 	const H = Math.max(0, canvas.clientHeight || 0);
 	const L = layout(W, H, start, end, rows);
 	const api = {
+		plotLeft: L.left,
+		rowAt(y) {
+			return L.bands.findIndex((b) => y >= b.y0 && y < b.y1);
+		},
 		hit(x, y) {
 			const found = L.segs.find((s) => x >= s.x0 && x < s.x1 && y >= s.y0 && y < s.y1);
 			return found ? found.seg.id : -1;

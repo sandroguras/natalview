@@ -73,3 +73,10 @@ test('Time scale honours birth, upper limit and calendar ticks', () => {
 		assert.equal(w.ticks.length, 10);
 	}
 });
+test('Detailed month uses five-day ticks even when crossing a year boundary', () => {
+	const w = window77(birth + 365, birth, 30, birth + 400);
+	assert.equal(w.ticks.length, 6);
+	assert.match(w.ticks[0].label, /Dec/);
+	assert.match(w.ticks.at(-1).label, /Jan/);
+	assert.equal(w.ticks[1].t - w.ticks[0].t, 5);
+});

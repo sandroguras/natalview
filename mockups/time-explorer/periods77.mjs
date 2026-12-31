@@ -112,6 +112,15 @@ export function window77(time, birth, span, limit) {
 		end = Math.min(limit, start + span);
 	const ticks = [];
 	const date = (t) => new Date(Math.round((t - 2440587.5) * 86400000));
+	if (span <= 31) {
+		for (let t = Math.ceil(start - 0.5) + 0.5; t < end; t += 5) {
+			ticks.push({
+				t,
+				label: date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' })
+			});
+		}
+		return { start, end, ticks };
+	}
 	const unit = span > 735 ? 12 : span > 370 ? 3 : 1;
 	const d = date(start);
 	d.setUTCDate(1);

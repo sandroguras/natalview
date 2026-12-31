@@ -275,3 +275,12 @@ test('empty rows, a missing context and an empty time span are safe', () => {
 	assert.equal(flat.timeAt(400), START);
 	assert.equal(flat.hit(400, 200), -1);
 });
+
+test('Timeline labels select rows outside the seekable plot', () => {
+	for (const width of [220, 320, 768, 1200]) {
+		const { api } = draw(width);
+		assert.ok(api.plotLeft >= 64 && api.plotLeft < width / 2);
+		assert.equal(api.rowAt(5), -1);
+		rowCentres(api, width).forEach((y, i) => assert.equal(api.rowAt(y), i));
+	}
+});
