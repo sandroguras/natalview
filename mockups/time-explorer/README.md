@@ -1,4 +1,4 @@
-# NatalView Time Explorer V55
+# NatalView Time Explorer V56
 
 Standalone English prototype. It is outside the SvelteKit application and its deployment routes. From the repository root with the locked npm dependencies installed, run
 
@@ -8,6 +8,12 @@ node --test mockups/time-explorer/*.test.mjs
 ```
 
 Open `.cache/Time-Explorer.html` locally. An optional first argument to the build script changes the output path. Edit `explorer.html` and the calculation modules here. The builder substitutes the marked comments with the modules, NatalView tokens, fonts, Three.js and the bundled Swiss Ephemeris engine and data. The generated file works offline.
+
+## V56 IceCube
+
+**The telescope under the ice** pairs an interactive detector with the V55 alert sphere. Pick an alert in either pane. The detector uses its recorded arrival direction and time, rotated to the South Pole with the zero meridian as reference. The simulated muon crosses the centre along that axis. Replay or scrub the 1,480 m track, select a lit sensor, step between arrivals or zoom out to see the surface. Export includes simulated arrival times in microseconds.
+
+The schematic layout follows [IceCube’s detector overview](https://icecube.wisc.edu/science/icecube/) and [DeepCore description](https://docushare.icecube.wisc.edu/dsweb/Get/Document-58521/Gaisser-Venice5.pdf#page=6). Locations, string numbers and pulses are illustrative. The model uses a uniform refractive index of 1.32 and straight, unscattered rays. The radius control sets a distance cutoff. The catalog provides no individual sensor measurements. See V55 for data attribution.
 
 ## V55 Particles
 
