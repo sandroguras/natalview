@@ -1,4 +1,4 @@
-# NatalView Time Explorer V46
+# NatalView Time Explorer V47
 
 Standalone English prototype. It is outside the SvelteKit application and its deployment routes. From the repository root with the locked npm dependencies installed, run
 
@@ -8,6 +8,12 @@ node --test mockups/time-explorer/*.test.mjs
 ```
 
 Open `.cache/Time-Explorer.html` locally. An optional first argument to the build script changes the output path. Edit `explorer.html` and the calculation modules here. The builder substitutes the marked comments with the modules, NatalView tokens, fonts, Three.js and the bundled Swiss Ephemeris engine and data. The generated file works offline.
+
+## V47 Moon rhythms
+
+**Lunar helix** links the Sun and its opposite at new and full moons. Choose a one, three or five year span. **The Moon’s weave** compares the current lunar path with the birth orbit and samples across a nodal cycle. Paths cover one mean sidereal month each, with latitude exaggerated fourfold. The node menu uses actual latitude crossings. Sampling is clipped at the clock limits.
+
+Select a rung, a blue path or a menu entry to move the clock. Earlier and Later step through phases or crossings. Drag or use arrow keys to rotate. Both views use tropical coordinates. Lifetime counts unwrap phase and J2000 lunar longitude against their mean periods. CSV includes the events within the menu interval.
 
 ## V46 Shared journey
 
