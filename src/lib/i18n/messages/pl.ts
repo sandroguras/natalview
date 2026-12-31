@@ -414,7 +414,25 @@ const pl: Messages = {
 		illuminated: 'Oświetlenie',
 		balance: 'Równowaga aspektów',
 		none: 'Brak',
-		nextYear: 'Najbliższe 365 dni'
+		nextYear: 'Najbliższe 365 dni',
+		stations: 'Zmiany kierunku ruchu',
+		houses: 'Wolne planety w domach natalnych',
+		direct: 'Ruch prosty',
+		retrograde: 'Ruch wsteczny',
+		unknownHouses: 'Aby pokazać domy natalne, potrzebna jest godzina urodzenia.',
+		noChanges: 'Brak zmian w tym okresie',
+		eclipses: {
+			title: 'Zaćmienia',
+			note: 'Maksimum globalne · Widoczność zależy od miejsca',
+			solar: 'Zaćmienie Słońca',
+			lunar: 'Zaćmienie Księżyca',
+			total: 'Całkowite',
+			partial: 'Częściowe',
+			annular: 'Obrączkowe',
+			hybrid: 'Hybrydowe',
+			penumbral: 'Półcieniowe',
+			empty: 'Brak zaćmień w tym okresie'
+		}
 	},
 	timingTools: {
 		pin: 'Przypnij',

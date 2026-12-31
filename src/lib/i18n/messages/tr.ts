@@ -379,7 +379,25 @@ const tr: Messages = {
 		illuminated: 'Aydınlık oranı',
 		balance: 'Açı dengesi',
 		none: 'Yok',
-		nextYear: 'Önümüzdeki 365 gün'
+		nextYear: 'Önümüzdeki 365 gün',
+		stations: 'Yön değişimleri',
+		houses: 'Doğum haritası evlerindeki yavaş gezegenler',
+		direct: 'İleri hareket',
+		retrograde: 'Geri hareket',
+		unknownHouses: 'Doğum haritası evlerini göstermek için doğum saati gerekir.',
+		noChanges: 'Bu dönemde değişiklik yok',
+		eclipses: {
+			title: 'Tutulmalar',
+			note: 'Küresel maksimum · Görünürlük konuma bağlıdır',
+			solar: 'Güneş tutulması',
+			lunar: 'Ay tutulması',
+			total: 'Tam',
+			partial: 'Parçalı',
+			annular: 'Halkalı',
+			hybrid: 'Hibrit',
+			penumbral: 'Yarı gölge',
+			empty: 'Bu dönemde tutulma yok'
+		}
 	},
 	timingTools: {
 		pin: 'Sabitle',

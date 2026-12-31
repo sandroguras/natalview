@@ -355,7 +355,25 @@ const zh: Messages = {
 		illuminated: '月面照亮比例',
 		balance: '相位平衡',
 		none: '无',
-		nextYear: '未来 365 天'
+		nextYear: '未来 365 天',
+		stations: '顺逆行转换',
+		houses: '慢行星所在的本命宫位',
+		direct: '顺行',
+		retrograde: '逆行',
+		unknownHouses: '需要出生时间才能显示本命宫位。',
+		noChanges: '此期间没有变化',
+		eclipses: {
+			title: '日食与月食',
+			note: '全球食甚时刻 · 能否看到取决于所在地点',
+			solar: '日食',
+			lunar: '月食',
+			total: '全食',
+			partial: '偏食',
+			annular: '环食',
+			hybrid: '全环食',
+			penumbral: '半影食',
+			empty: '此期间没有日食或月食'
+		}
 	},
 	timingTools: {
 		pin: '固定',

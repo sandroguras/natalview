@@ -1,8 +1,9 @@
 <script lang="ts">
 	import { type TunnelSpan, type ComparisonMode } from './timingOptions';
 	import { onMount, tick, type ComponentProps } from 'svelte';
-	import { passMinute } from './dayWindow';
-	import type { SkyPass } from './skyPasses';
+	import type { SkyChange } from './skyChanges';
+	import { changeMinute, passMinute } from './dayWindow';
+	import type { DayTarget } from './dayWindow';
 	import TimingDivider from './TimingDivider.svelte';
 	import { paneRange, readSplit, saveSplit } from './timingSplit';
 	import TimingLayout from './TimingLayout.svelte';
@@ -203,9 +204,13 @@
 		connections = true;
 		void navigate('wheel');
 	}
-	function visitPass(pass: SkyPass) {
+	function visitChange(change: SkyChange) {
+		pin(changeMinute(change.jd));
+		selectTransit(change.moving);
+	}
+	function visitPass(pass: DayTarget) {
 		pin(passMinute(pass.jd));
-		selectTransit(pass.moving, [pass.moving, pass.natal, pass.type].join('-'));
+		selectTransit(pass.moving, 'natal' in pass ? [pass.moving, pass.natal, pass.type].join('-') : undefined);
 	}
 	function choose(n: number | null) {
 		clock = now();
@@ -509,6 +514,7 @@
 									{last}
 									{planet}
 									choose={visitPass}
+									visit={visitChange}
 									select={selectTransit}
 								/>
 							{:catch}

@@ -96,6 +96,32 @@ export function equatorialPosition(jdUT: number, body: SweBody): { ra: number; d
 	return { ra: norm(r[0]), dec: r[1] };
 }
 
+export type EclipseKind = 'partial' | 'total' | 'annular' | 'hybrid' | 'penumbral';
+
+/** Swiss Ephemeris' eclipse type bits. Hybrid (annular-total) comes first, so it wins over the two it is made of. */
+const ECLIPSE_KINDS: readonly [number, EclipseKind][] = [
+	[32, 'hybrid'],
+	[4, 'total'],
+	[8, 'annular'],
+	[16, 'partial'],
+	[64, 'penumbral']
+];
+
+/**
+ * The next solar ('sun') or lunar ('moon') eclipse anywhere on Earth: its kind and the moment of its maximum (UT). One
+ * within a few seconds of the start is passed over, so start earlier to include it.
+ */
+export function nextEclipse(jdUT: number, body: 'sun' | 'moon'): { jd: number; kind: EclipseKind } {
+	// Type 0 asks for every kind. The search takes the ephemeris flag only: the zodiac has no part in it.
+	const found =
+		body === 'sun'
+			? engine().sol_eclipse_when_glob(jdUT, SEFLG_SWIEPH, 0, 0)
+			: engine().lun_eclipse_when(jdUT, SEFLG_SWIEPH, 0, 0);
+	const kind = found && ECLIPSE_KINDS.find(([bit]) => found.retFlag & bit)?.[1];
+	if (!found || !kind) throw new Error(`Eclipse search failed for ${body}`);
+	return { jd: found.tret[0], kind };
+}
+
 /** Greenwich apparent sidereal time, in degrees. */
 export function siderealTimeDeg(jdUT: number): number {
 	return norm(engine().sidtime(jdUT) * 15);

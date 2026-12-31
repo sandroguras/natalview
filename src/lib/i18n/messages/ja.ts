@@ -361,7 +361,25 @@ const ja: Messages = {
 		illuminated: '輝面比',
 		balance: 'アスペクトのバランス',
 		none: 'なし',
-		nextYear: '今後365日間'
+		nextYear: '今後365日間',
+		stations: '順行・逆行の切り替わり',
+		houses: '出生図のハウスにある動きの遅い天体',
+		direct: '順行',
+		retrograde: '逆行',
+		unknownHouses: '出生図のハウスを表示するには出生時刻が必要です。',
+		noChanges: 'この期間に変化はありません',
+		eclipses: {
+			title: '日食・月食',
+			note: '地球全体での食の最大 · 見え方は場所によって異なります',
+			solar: '日食',
+			lunar: '月食',
+			total: '皆既',
+			partial: '部分',
+			annular: '金環',
+			hybrid: '金環皆既',
+			penumbral: '半影',
+			empty: 'この期間に日食・月食はありません'
+		}
 	},
 	timingTools: {
 		pin: '固定する',

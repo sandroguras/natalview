@@ -394,7 +394,25 @@ const it: Messages = {
 		illuminated: 'Illuminata',
 		balance: 'Equilibrio degli aspetti',
 		none: 'Nessuno',
-		nextYear: 'Prossimi 365 giorni'
+		nextYear: 'Prossimi 365 giorni',
+		stations: 'Cambi di direzione',
+		houses: 'Pianeti lenti nelle case natali',
+		direct: 'Diretto',
+		retrograde: 'Retrogrado',
+		unknownHouses: 'Per mostrare le case natali serve l’ora di nascita.',
+		noChanges: 'Nessun cambiamento in questo periodo',
+		eclipses: {
+			title: 'Eclissi',
+			note: 'Massimo globale · La visibilità dipende dal luogo',
+			solar: 'Eclissi solare',
+			lunar: 'Eclissi lunare',
+			total: 'Totale',
+			partial: 'Parziale',
+			annular: 'Anulare',
+			hybrid: 'Ibrida',
+			penumbral: 'Penombrale',
+			empty: 'Nessuna eclissi in questo periodo'
+		}
 	},
 	timingTools: {
 		pin: 'Fissa',

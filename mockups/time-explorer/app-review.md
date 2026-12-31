@@ -256,3 +256,21 @@ Chrome checks covered all thirteen locales and an unknown birth time, keyboard n
 Next, add dated house changes and retrograde stations. Validate eclipse contacts against an independent catalogue before adding them. See day-review.md for Claude’s source audit.
 
 Local handoff from Codex with Claude Code for calculations, cards, translations and review.
+
+## V107–108 · Direction, houses and eclipses
+
+The selected day now has nine cards. Three extend the original six. This count is not a one-to-one comparison with the sixteen reference cards. SkyStudio groups its station dates with retrogrades, and NatalView gives direction changes their own filters.
+
+- The eight direction filters cover Mercury through Pluto. The five house filters cover Jupiter through Pluto. Select the same planet again to show all events. With no birth time the house panel explains why positions are unavailable.
+- The house strip opens the natal wheel at the first cusp. Its twelve widths reflect the chosen house system. Selecting a station or cusp crossing opens the moving planet at the first whole minute in its new state. The tests include Saturn returning across the same cusp.
+- Eclipse dates show global maximum, rounded to the nearest minute. Icons indicate type only. Visibility from a particular location is not calculated. A contact opens the aspect on the wheel. The natal Moon and angles are excluded when birth time is unknown.
+
+The independent tests use the [NASA solar catalogue](https://eclipse.gsfc.nasa.gov/SEcat5/SE2001-2100.html) and [NASA lunar catalogue](https://eclipse.gsfc.nasa.gov/LEcat5/LE2001-2100.html). All nine events in 2026 and 2027 matched the types, order and dynamical times within a minute. Tests convert Swiss UT to TT before comparison.
+
+Chrome checks used a synthetic chart, 13 languages and one unknown-time case, light and dark modes and widths down to 320px. They exercised planet filters, keyboard activation, the selected clock, eclipse contacts and returning to the same event. Physical touch devices and Safari remain unverified.
+
+Next, connect the local sky and planetary hour to the same minute. Include an explicit observer location, time zone and polar-day handling. Keep the birth location private.
+
+Local handoff from Codex with Claude Code for the ephemeris, calculations, station and house cards, tests and translations.
+
+One parallel run timed out waiting for the dashboard to become visible. An isolated rerun of all fourteen cases passed. The cause remains unconfirmed. All nine cards fit the compact pinned layout in the existing Chrome tab.

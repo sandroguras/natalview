@@ -6,6 +6,7 @@ export const sameAsEnglish: string[] = [
 	'patterns.orb',
 	'patterns.aspect',
 	'patterns.yod',
+	'dayDashboard.direct',
 
 	'bodies.vesta',
 	'bodies.juno',
@@ -408,7 +409,25 @@ const ro: Messages = {
 		illuminated: 'Iluminată',
 		balance: 'Echilibrul aspectelor',
 		none: 'Niciunul',
-		nextYear: 'Următoarele 365 de zile'
+		nextYear: 'Următoarele 365 de zile',
+		stations: 'Schimbări de direcție',
+		houses: 'Planete lente în casele natale',
+		direct: 'Direct',
+		retrograde: 'Retrograd',
+		unknownHouses: 'Pentru a afișa casele natale este nevoie de ora nașterii.',
+		noChanges: 'Nicio schimbare în această perioadă',
+		eclipses: {
+			title: 'Eclipse',
+			note: 'Maxim global · Vizibilitatea depinde de loc',
+			solar: 'Eclipsă de Soare',
+			lunar: 'Eclipsă de Lună',
+			total: 'Totală',
+			partial: 'Parțială',
+			annular: 'Inelară',
+			hybrid: 'Hibridă',
+			penumbral: 'Penumbrală',
+			empty: 'Nicio eclipsă în această perioadă'
+		}
 	},
 	timingTools: {
 		pin: 'Fixează',

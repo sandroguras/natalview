@@ -35,7 +35,9 @@ export const sameAsEnglish: string[] = [
 	'astro.kindShort.asc',
 	'astro.kindShort.dsc',
 	'astro.kindShort.mc',
-	'astro.kindShort.ic'
+	'astro.kindShort.ic',
+	'dayDashboard.eclipses.total',
+	'dayDashboard.eclipses.hybrid'
 ];
 
 /** Sign name (nominative) → "in" + dative, as German astrologers write it: "im Widder", "in den Zwillingen". */
@@ -411,7 +413,25 @@ const de: Messages = {
 		illuminated: 'Beleuchtet',
 		balance: 'Aspektverteilung',
 		none: 'Keine',
-		nextYear: 'Nächste 365 Tage'
+		nextYear: 'Nächste 365 Tage',
+		stations: 'Richtungswechsel',
+		houses: 'Langsame Planeten in den Geburtshäusern',
+		direct: 'Direktläufig',
+		retrograde: 'Rückläufig',
+		unknownHouses: 'Für die Geburtshäuser wird eine Geburtszeit benötigt.',
+		noChanges: 'Keine Änderungen in diesem Zeitraum',
+		eclipses: {
+			title: 'Finsternisse',
+			note: 'Globales Maximum · Sichtbarkeit je nach Standort',
+			solar: 'Sonnenfinsternis',
+			lunar: 'Mondfinsternis',
+			total: 'Total',
+			partial: 'Partiell',
+			annular: 'Ringförmig',
+			hybrid: 'Hybrid',
+			penumbral: 'Halbschatten',
+			empty: 'Keine Finsternisse in diesem Zeitraum'
+		}
 	},
 	timingTools: {
 		pin: 'Anheften',

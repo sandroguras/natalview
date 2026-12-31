@@ -27,7 +27,10 @@ export const sameAsEnglish: string[] = [
 	'astro.kindShort.asc',
 	'astro.kindShort.dsc',
 	'astro.kindShort.mc',
-	'astro.kindShort.ic'
+	'astro.kindShort.ic',
+	'dayDashboard.eclipses.title',
+	'dayDashboard.eclipses.total',
+	'dayDashboard.eclipses.penumbral'
 ];
 
 /** Portuguese counts: 1 is singular, everything else (including 0) plural. */
@@ -394,7 +397,25 @@ const pt: Messages = {
 		illuminated: 'Iluminada',
 		balance: 'Equilíbrio dos aspectos',
 		none: 'Nenhum',
-		nextYear: 'Próximos 365 dias'
+		nextYear: 'Próximos 365 dias',
+		stations: 'Mudanças de direção',
+		houses: 'Planetas lentos nas casas natais',
+		direct: 'Direto',
+		retrograde: 'Retrógrado',
+		unknownHouses: 'É preciso ter a hora de nascimento para mostrar as casas natais.',
+		noChanges: 'Nenhuma mudança neste período',
+		eclipses: {
+			title: 'Eclipses',
+			note: 'Máximo global · A visibilidade depende do local',
+			solar: 'Eclipse solar',
+			lunar: 'Eclipse lunar',
+			total: 'Total',
+			partial: 'Parcial',
+			annular: 'Anular',
+			hybrid: 'Híbrido',
+			penumbral: 'Penumbral',
+			empty: 'Nenhum eclipse neste período'
+		}
 	},
 	timingTools: {
 		pin: 'Fixar',

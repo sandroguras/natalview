@@ -374,7 +374,25 @@ const en = {
 		illuminated: 'Illuminated',
 		balance: 'Aspect balance',
 		none: 'None',
-		nextYear: 'Next 365 days'
+		nextYear: 'Next 365 days',
+		stations: 'Changes of direction',
+		houses: 'Slow planets in natal houses',
+		direct: 'Direct',
+		retrograde: 'Retrograde',
+		unknownHouses: 'A birth time is needed to show natal houses.',
+		noChanges: 'No changes in this period',
+		eclipses: {
+			title: 'Eclipses',
+			note: 'Global maximum · Visibility depends on location',
+			solar: 'Solar eclipse',
+			lunar: 'Lunar eclipse',
+			total: 'Total',
+			partial: 'Partial',
+			annular: 'Annular',
+			hybrid: 'Hybrid',
+			penumbral: 'Penumbral',
+			empty: 'No eclipses in this period'
+		}
 	},
 	timingTools: {
 		pin: 'Pin',

@@ -6,6 +6,7 @@ export const sameAsEnglish: string[] = [
 	'patterns.aspect',
 	'patterns.yod',
 	'patterns.boomerang',
+	'dayDashboard.direct',
 
 	'bodies.vesta',
 	'bodies.pallas',
@@ -419,7 +420,25 @@ const fr: Messages = {
 		illuminated: 'Éclairée',
 		balance: 'Équilibre des aspects',
 		none: 'Aucun',
-		nextYear: '365 prochains jours'
+		nextYear: '365 prochains jours',
+		stations: 'Changements de direction',
+		houses: 'Planètes lentes dans les maisons natales',
+		direct: 'Direct',
+		retrograde: 'Rétrograde',
+		unknownHouses: 'L’heure de naissance est nécessaire pour afficher les maisons natales.',
+		noChanges: 'Aucun changement sur cette période',
+		eclipses: {
+			title: 'Éclipses',
+			note: 'Maximum global · La visibilité dépend du lieu',
+			solar: 'Éclipse solaire',
+			lunar: 'Éclipse lunaire',
+			total: 'Totale',
+			partial: 'Partielle',
+			annular: 'Annulaire',
+			hybrid: 'Hybride',
+			penumbral: 'Pénombrale',
+			empty: 'Aucune éclipse sur cette période'
+		}
 	},
 	timingTools: {
 		pin: 'Épingler',

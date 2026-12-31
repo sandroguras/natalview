@@ -1,9 +1,12 @@
 <script lang="ts">
+	import type { SkyEclipse } from './skyEclipses';
+	import DayChanges from './DayChanges.svelte';
+	import type { SkyChange } from './skyChanges';
 	import { moonDisc, MOON_RADIUS } from './moonDisc';
-	import { passMinute } from './dayWindow';
+	import { type DayTarget, passMinute } from './dayWindow';
 	import { buildChart } from '$lib/astro/chart';
 	import { PLANETS } from '$lib/astro/electionTypes';
-	import { formatDegMin, formatOrb } from '$lib/astro/format';
+	import { formatDegMin, formatLon, formatOrb } from '$lib/astro/format';
 	import { ASPECT_GLYPHS, ASPECT_TONE, BODY_GLYPHS, SIGN_GLYPHS, elementOf } from '$lib/astro/glyphs';
 	import { TRANSIT_BODIES } from '$lib/astro/transits';
 	import type { AspectType, BodyId, Chart } from '$lib/astro/types';
@@ -19,11 +22,14 @@
 		zone: string;
 		/** Exact aspects of Jupiter to Pluto over the next 365 days, in order. */
 		passes: SkyPass[];
+		changes: SkyChange[] | null;
+		eclipses: SkyEclipse[] | null;
+		visit: (change: SkyChange) => void;
 		planet: BodyId | null;
-		choose: (pass: SkyPass) => void;
+		choose: (pass: DayTarget) => void;
 		select: (body: BodyId, key?: string) => void;
 	}
-	let { chart, moment, zone, passes, planet, choose, select }: Props = $props();
+	let { chart, moment, zone, passes, changes, eclipses, visit, planet, choose, select }: Props = $props();
 
 	const SPAN = 365;
 	/** How far from a mark, in CSS pixels, a tap still picks it. The nearest one wins. */
@@ -311,9 +317,94 @@
 			<p>{copy.empty}</p>
 		{/if}
 	</section>
+	{#if moving && changes}
+		<div class="changes">
+			<DayChanges {chart} {moving} {changes} {visit} {minute} {zone} />
+		</div>
+	{:else if moving}
+		<p class="wide" role="alert">{m.errors.calculation}</p>
+	{/if}
+	<section class="card eclipses">
+		<h4>{copy.eclipses.title}</h4>
+		<p>{copy.eclipses.note}</p>
+		{#if !eclipses}
+			<p role="alert">{m.errors.calculation}</p>
+		{:else if !eclipses.length}
+			<p>{copy.eclipses.empty}</p>
+		{:else}
+			<ul>
+				{#each eclipses as event (event.jd)}
+					{@const solar = event.moving === 'sun'}
+					{@const at = instant(passMinute(event.jd))}
+					{@const sign = formatLon(event.lon).sign}
+					<li>
+						<button class="maximum" type="button" onclick={() => choose(event)}>
+							<svg viewBox="-24 -24 48 48" aria-hidden="true">
+								<circle r="18" class="lit" />
+								{#if solar}
+									<circle
+										class="disc"
+										r={event.kind === 'annular' ? 15 : 17}
+										cx={event.kind === 'partial' ? 8 : 0}
+									/>
+								{:else}
+									<circle
+										class="disc"
+										opacity={event.kind === 'penumbral' ? 0.35 : 0.8}
+										r="18"
+										cx={event.kind === 'partial' ? -7 : 0}
+									/>
+								{/if}
+								<circle class="limb" r="18" />
+							</svg>
+							<span class="words">
+								<strong>{solar ? copy.eclipses.solar : copy.eclipses.lunar}</strong>
+								<span>{copy.eclipses[event.kind]} · {m.signs[sign]} {formatDegMin(event.lon)}</span>
+								<time class="detail" datetime={at.toISOString()}>{minute.format(at)} {zone}</time>
+							</span>
+						</button>
+						{#each event.contacts as contact (contact.natal)}
+							<button class="contact" type="button" onclick={() => choose({ ...event, ...contact })}>
+								{@render trio(event.moving, contact.type, contact.natal)}
+								<span class="words">
+									{m.bodies[event.moving]}
+									{m.aspects[contact.type]}
+									{m.bodies[contact.natal]}
+									<span class="detail">{m.reading.orb(formatOrb(contact.orb))}</span>
+								</span>
+							</button>
+						{/each}
+					</li>
+				{/each}
+			</ul>
+		{/if}
+	</section>
 </div>
 
 <style>
+	.eclipses {
+		grid-column: 1/-1;
+	}
+	.eclipses ul {
+		margin-top: 0.625rem;
+		grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr));
+	}
+	.maximum,
+	.contact {
+		width: 100%;
+	}
+	.maximum svg {
+		flex: none;
+		width: 2.75rem;
+		height: 2.75rem;
+	}
+	.contact {
+		margin-top: 0.25rem;
+	}
+
+	.changes {
+		display: contents;
+	}
 	.dashboard,
 	ul {
 		display: grid;
@@ -331,7 +422,8 @@
 		border: 1px solid var(--line);
 		border-radius: var(--menu-radius);
 	}
-	.wide {
+	.wide,
+	.changes > :global(.wide) {
 		grid-column: 1 / -1;
 	}
 	h4 {
@@ -573,7 +665,8 @@
 		.dashboard {
 			grid-template-columns: repeat(4, minmax(0, 1fr));
 		}
-		.wide {
+		.wide,
+		.changes > :global(.wide) {
 			grid-column: span 2;
 		}
 		.wide:first-of-type {
