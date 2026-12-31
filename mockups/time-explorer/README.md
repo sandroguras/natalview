@@ -1,4 +1,4 @@
-# NatalView Time Explorer V51
+# NatalView Time Explorer V52
 
 Standalone English prototype. It is outside the SvelteKit application and its deployment routes. From the repository root with the locked npm dependencies installed, run
 
@@ -8,6 +8,12 @@ node --test mockups/time-explorer/*.test.mjs
 ```
 
 Open `.cache/Time-Explorer.html` locally. An optional first argument to the build script changes the output path. Edit `explorer.html` and the calculation modules here. The builder substitutes the marked comments with the modules, NatalView tokens, fonts, Three.js and the bundled Swiss Ephemeris engine and data. The generated file works offline.
+
+## V52 Light travel
+
+**Voyage** moves from 30 m above the birthplace to a schematic galaxy. Use the distance stops or the logarithmic slider, drag to rotate, and select visible points or choose a source from the list. Distances to objects are geocentric. Stellar coordinates and catalog distances are held at J2000. The pink circle shows the distance light has travelled since birth, using today for a natal pane and the pane time otherwise. It is visible near the Birth light stop.
+
+**Your light cone** shows approximate light travel times for the ten bodies using Swiss apparent geocentric distances. Use the linear scale for proportional depth or the logarithmic scale to separate nearby bodies. Go to departure moves the pane back by the selected delay. Birth restores the chart instant. Both views support arrow keys and table export.
 
 ## V51 Galactic sky
 
