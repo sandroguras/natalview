@@ -4923,7 +4923,8 @@
 			['Side', 85],
 			['Wheel', 0]
 		];
-		let frame16 = 'Tropical';
+		let precision17, loading17, retry17=0;
+        let frame16 = 'Tropical';
 		function useFrame16(k) {
 			frame16 = k;
 			if (k !== 'Tropical') sw.set_sid_mode(zodiacModes16[k], 0, 0);
@@ -5934,8 +5935,9 @@
 				hover7,
 				focusPoint
 			];
-			try {
-				useFrame16(zodiac16(p));
+			const saved17=sw.jyotish;
+            try {
+                useFrame16(zodiac16(p));
 				if (p.person && !people10[p.person]) p.person = 0;
 				if (p.compare10 && !people10[p.compare10]) p.compare10 = 1;
 				p.other9 = p.person ? birth : people10[p.compare10 || 1]?.birth;
@@ -5955,7 +5957,18 @@
 				}
 				const shifted17 = p.trial17 && p.mode === 3 && p.natalOnly && offset17(p.minutes17);
 				if (shifted17) birth += shifted17 / 1440;
-				if (p.person || shifted17 || previous16 !== frame16) refreshChart();
+				if(sw.optional && traditions16.includes(p.kind) && birth>=2415020.51 && birth<2488434.49 && frame16!=='Raman'){
+                    if(!precision17 && !loading17 && Date.now()>retry17){
+                        loading17=sw.sidereal().then(api=>{
+                            precision17=api;
+                            cache.clear();
+                            for(const pane of panes)if(traditions16.includes(pane.kind))pane.key=null;
+                            render();
+                        },()=>{retry17=Date.now()+30000;loading17=null});
+                    }
+                    sw.jyotish=precision17;
+                }
+                if (p.person || shifted17 || previous16 !== frame16 || sw.jyotish) refreshChart();
 				if (shifted17 || frame16 !== zodiac121) pinned = focusEvent = preview = null;
 				p.isReturn30 = !p.natalOnly && returnTypes30.includes(p.tech) && compatible10(p.mode,p.tech);
 				p.derived21 = !p.natalOnly && methods21.includes(p.tech) && compatible10(p.mode, p.tech);
@@ -5996,7 +6009,8 @@
 				}
 				return fn();
 			} finally {
-				useFrame16(previous16);
+				sw.jyotish=saved17;
+                useFrame16(previous16);
 				[
 					showNatal,
 					showPoints,

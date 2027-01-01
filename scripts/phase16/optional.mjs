@@ -1,7 +1,10 @@
+import { createSidereal } from 'sizuste-ephemeris/sidereal';
+import { createObserver } from 'sizuste-ephemeris/observer';
 import { asteroids, asteroidModel, stellarModel } from 'sizuste-ephemeris/stellar';
 import { searchStarOccultations } from 'sizuste-ephemeris/events';
 import { deltaTSeconds } from '../phase7/engine.mjs';
 export function optionalData(manifest, stars, request = fetch) {
+	const precision = new WeakMap();
 	const pending = new Map();
 	let model, rows;
 	const minor = new Map();
@@ -45,6 +48,31 @@ export function optionalData(manifest, stars, request = fetch) {
 		return rows[id];
 	}
 	return {
+		async sidereal(engine, mode = 'lahiri') {
+			if (mode === 'true-chitra') await prepareStars();
+			if (!precision.has(engine)) {
+				const bytes = await load('orientation.bin');
+				const julianTT = (jd) => jd + deltaTSeconds(jd) / 86400;
+				const positionTT = (t, id, eq) => {
+					let jd = t;
+					for (let i = 0; i < 3; i++) jd = t - deltaTSeconds(jd) / 86400;
+					const [a, b, distance, speed, latSpeed, distanceSpeed] = engine.calc_ut(jd, id, eq ? 2050 : 258);
+					return eq
+						? { ra: a, dec: b, distance }
+						: { lon: a, lat: b, distance, speed, latSpeed, distanceSpeed };
+				};
+				const { horizonEvents } = createObserver(
+					(jd, lon) => ({ tt: julianTT(jd), sidereal: engine.sidtime(jd) * 15 + lon }),
+					positionTT
+				);
+				const fixedStarTT = (t) => {
+					if (!model) throw Error('Prepare stars before using true-chitra');
+					return model(t, row('alVir'));
+				};
+				precision.set(engine, createSidereal(bytes, { julianTT, positionTT, horizonEvents, fixedStarTT }));
+			}
+			return precision.get(engine);
+		},
 		prepareStars,
 		get ready() {
 			return !!model;
