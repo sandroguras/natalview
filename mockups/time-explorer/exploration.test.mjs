@@ -1,6 +1,20 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { clip13, split13, distance13, preview13, pan13, clusters13 } from './exploration.mjs';
+import { clip13, split13, distance13, preview13, pan13, clusters13, dragYaw, studioDragSign } from './exploration.mjs';
+
+test('dragging the foreground follows the pointer between Tunnel and Side', () => {
+	assert.ok(dragYaw(42, 40) < 42);
+	assert.ok(dragYaw(42, -40) > 42);
+	assert.equal(dragYaw(42, 0), 42);
+	assert.equal(dragYaw(42, 150), 0);
+	assert.equal(dragYaw(42, -150), 85);
+});
+
+test('only studio views with an orbiting camera reverse the camera delta', () => {
+	for (const mode of [4, 5, 6, 7]) assert.equal(studioDragSign(mode), -1);
+	for (const mode of [0, 1, 2, 3, 8, 21, 28]) assert.equal(studioDragSign(mode), 1);
+});
+
 test('limb retains visible shadow and interpolates crossings', () => {
 	const pts = clip13(
 		[

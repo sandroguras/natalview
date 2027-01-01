@@ -51,6 +51,16 @@ export function preview13(p, contact, shared) {
 	}
 	return { pin: contact };
 }
+// Increasing the camera angle moves the front of the model left on screen.
+export function dragYaw(origin, dx) {
+	return Math.max(0, Math.min(85, origin - dx * 0.33));
+}
+
+export function studioDragSign(mode) {
+	// House Tower, Planet Rose, Threads of Time and Sky orbit a camera around the model.
+	return mode >= 4 && mode <= 7 ? -1 : 1;
+}
+
 export function pan13(origin, delta, size, zoom) {
 	const limit = Math.max(0, (zoom - 1) / 2);
 	return Math.max(-limit, Math.min(limit, origin + delta / Math.max(1, size)));

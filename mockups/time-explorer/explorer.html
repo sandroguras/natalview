@@ -9823,9 +9823,10 @@
 							drag.started = true;
 						}
 						if (scrub8(p, drag, e)) return;
-						p.velocity = clamp(e.movementX * 0.3, -6, 6);
+						const direction = studioDragSign(p.mode);
+						p.velocity = clamp(direction * e.movementX * 0.3, -6, 6);
 						p.lastMove = performance.now();
-						p.roll = drag[2] + (e.offsetX - drag[0]) * 0.45;
+						p.roll = drag[2] + direction * (e.offsetX - drag[0]) * 0.45;
 						p.yaw = clamp(drag[3] + (e.offsetY - drag[1]) * 0.3, 0, 85);
 						render();
 					};
@@ -9895,7 +9896,7 @@
 								time8(p, p.at + (e.key === 'ArrowUp' ? 365.25 : -365.25));
 								return;
 							}
-							p.roll += e.key === 'ArrowLeft' ? -8 : e.key === 'ArrowRight' ? 8 : 0;
+							p.roll += studioDragSign(p.mode) * (e.key === 'ArrowLeft' ? -8 : e.key === 'ArrowRight' ? 8 : 0);
 							p.yaw = clamp(p.yaw + (e.key === 'ArrowDown' ? 5 : e.key === 'ArrowUp' ? -5 : 0), 0, 85);
 							render();
 						}
@@ -18874,7 +18875,7 @@ ${step}
 			let dx = e.offsetX - drag[0],
 				dy = e.offsetY - drag[1];
 			if (Math.hypot(dx, dy) < 4) return;
-			if (mode !== 3) yaw = clamp(drag[2] + dx * 0.33, 0, 85);
+			if (mode !== 3) yaw = dragYaw(drag[2], dx);
 			roll = drag[3] + dy * 0.5 + (mode === 3 ? dx * 0.4 : 0);
 			render();
 		};
