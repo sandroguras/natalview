@@ -24,3 +24,9 @@ it.each(LOCALES)('keeps the benchmark figures and license consistent in %s', (lo
 	expect(copy.caveat).toContain('JPL');
 	expect(copy.license).toContain('GNU GPLv3');
 });
+
+it.each(LOCALES)('links all four tools in the %s article', (locale) => {
+	const links = copies[locale].tools.filter((part) => typeof part !== 'string');
+	expect(links.map((link) => link.page).sort()).toEqual(['compatibility', 'home', 'vedic', 'workspace']);
+	for (const link of links) expect(link.label.trim()).not.toBe('');
+});

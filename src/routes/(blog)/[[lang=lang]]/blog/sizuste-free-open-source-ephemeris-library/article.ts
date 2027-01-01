@@ -1,6 +1,10 @@
 import { SIZUSTE_GUIDE, guidePath, type Guide } from '$lib/content/guides';
 import type { Locale } from '$lib/i18n/locales';
 
+function tool(page: 'home' | 'compatibility' | 'vedic' | 'workspace', label: string) {
+	return { page, label };
+}
+
 const en = {
 	heading: SIZUSTE_GUIDE.heading,
 	description: SIZUSTE_GUIDE.description,
@@ -38,7 +42,17 @@ const en = {
 		'For a birth chart, that level of precision means even a small uncertainty in your recorded birth time can matter far more than the difference between the calculations.',
 	results: 'See the full accuracy tests and results',
 	impact: 'What does this mean for NatalView?',
-	tools: 'Every time you calculate a birth chart, compare two charts, explore Vedic astrology or travel through time in our Time Explorer, Sizuste is working behind the scenes.',
+	tools: [
+		'Every time you ',
+		tool('home', 'calculate a birth chart'),
+		', ',
+		tool('compatibility', 'compare two charts'),
+		', explore ',
+		tool('vedic', 'Vedic astrology'),
+		' or travel through time in our ',
+		tool('workspace', 'Time Explorer'),
+		', Sizuste is working behind the scenes.'
+	],
 	benefits:
 		'Having our own ephemeris allows us to make NatalView faster, improve its accuracy and create new ways to explore the sky.',
 	privacy:
@@ -96,7 +110,17 @@ export const copies: Record<Locale, typeof en> = {
 			'При такой точности даже небольшая ошибка в записи времени рождения может повлиять на натальную карту гораздо сильнее, чем разница между расчётами.',
 		results: 'Посмотреть все проверки точности и результаты',
 		impact: 'Что это даёт NatalView?',
-		tools: 'Sizuste работает каждый раз, когда вы строите натальную карту, сравниваете две карты, знакомитесь с ведической астрологией или путешествуете во времени в Time Explorer.',
+		tools: [
+			'Sizuste работает каждый раз, когда вы ',
+			tool('home', 'строите натальную карту'),
+			', ',
+			tool('compatibility', 'сравниваете две карты'),
+			', знакомитесь с ',
+			tool('vedic', 'ведической астрологией'),
+			' или путешествуете во времени в ',
+			tool('workspace', 'Time Explorer'),
+			'.'
+		],
 		benefits:
 			'Собственные эфемериды помогают нам ускорять работу NatalView, повышать точность расчётов и придумывать новые способы исследовать небо.',
 		privacy:
@@ -153,7 +177,17 @@ export const copies: Record<Locale, typeof en> = {
 			'За такої точності навіть невелика похибка в записі часу народження може вплинути на натальну карту значно більше, ніж різниця між розрахунками.',
 		results: 'Переглянути всі перевірки точності та результати',
 		impact: 'Що це дає NatalView?',
-		tools: 'Sizuste працює щоразу, коли ви будуєте натальну карту, порівнюєте дві карти, вивчаєте ведичну астрологію чи подорожуєте в часі за допомогою Time Explorer.',
+		tools: [
+			'Sizuste працює щоразу, коли ви ',
+			tool('home', 'будуєте натальну карту'),
+			', ',
+			tool('compatibility', 'порівнюєте дві карти'),
+			', вивчаєте ',
+			tool('vedic', 'ведичну астрологію'),
+			' чи подорожуєте в часі за допомогою ',
+			tool('workspace', 'Time Explorer'),
+			'.'
+		],
 		benefits:
 			'Власні ефемериди допомагають нам прискорювати роботу NatalView, підвищувати точність розрахунків і знаходити нові способи досліджувати небо.',
 		privacy:
@@ -210,7 +244,17 @@ export const copies: Record<Locale, typeof en> = {
 			'Przy takiej dokładności nawet drobny błąd w zapisie godziny urodzenia może mieć znacznie większy wpływ na kosmogram niż różnica między obliczeniami.',
 		results: 'Zobacz wszystkie testy dokładności i wyniki',
 		impact: 'Co to oznacza dla NatalView?',
-		tools: 'Sizuste działa w tle, gdy tworzysz kosmogram, porównujesz dwa kosmogramy, poznajesz astrologię wedyjską lub podróżujesz w czasie w Time Explorer.',
+		tools: [
+			'Sizuste działa w tle, gdy ',
+			tool('home', 'tworzysz kosmogram'),
+			', ',
+			tool('compatibility', 'porównujesz dwa kosmogramy'),
+			', poznajesz ',
+			tool('vedic', 'astrologię wedyjską'),
+			' lub podróżujesz w czasie w ',
+			tool('workspace', 'Time Explorer'),
+			'.'
+		],
 		benefits:
 			'Dzięki własnym efemerydom możemy przyspieszać działanie NatalView, poprawiać dokładność obliczeń i tworzyć nowe sposoby poznawania nieba.',
 		privacy:
@@ -268,7 +312,17 @@ export const copies: Record<Locale, typeof en> = {
 			'La acest nivel de precizie, chiar și o mică eroare în ora de naștere consemnată poate influența harta natală mult mai mult decât diferența dintre calcule.',
 		results: 'Vezi toate testele de precizie și rezultatele',
 		impact: 'Ce înseamnă asta pentru NatalView?',
-		tools: 'Sizuste lucrează în fundal când îți calculezi harta natală, compari două hărți, descoperi astrologia vedică sau călătorești în timp cu Time Explorer.',
+		tools: [
+			'Sizuste lucrează în fundal când ',
+			tool('home', 'îți calculezi harta natală'),
+			', ',
+			tool('compatibility', 'compari două hărți'),
+			', descoperi ',
+			tool('vedic', 'astrologia vedică'),
+			' sau călătorești în timp cu ',
+			tool('workspace', 'Time Explorer'),
+			'.'
+		],
 		benefits:
 			'Cu propriile efemeride putem face NatalView mai rapid și mai precis și putem găsi noi moduri de a explora cerul.',
 		privacy: 'Putem face calculele chiar pe dispozitivul tău. Data, ora și locul nașterii rămân la tine.',
@@ -325,7 +379,17 @@ export const copies: Record<Locale, typeof en> = {
 			'Bei dieser Genauigkeit kann schon eine kleine Ungenauigkeit in der eingetragenen Geburtszeit dein Horoskop viel stärker beeinflussen als der Unterschied zwischen den Berechnungen.',
 		results: 'Alle Tests und Ergebnisse zur Genauigkeit ansehen',
 		impact: 'Was bedeutet das für NatalView?',
-		tools: 'Sizuste arbeitet im Hintergrund, wenn du dein Geburtshoroskop berechnest, zwei Horoskope vergleichst, die vedische Astrologie erkundest oder mit dem Time Explorer durch die Zeit reist.',
+		tools: [
+			'Sizuste arbeitet im Hintergrund, wenn du ',
+			tool('home', 'dein Geburtshoroskop berechnest'),
+			', ',
+			tool('compatibility', 'zwei Horoskope vergleichst'),
+			', die ',
+			tool('vedic', 'vedische Astrologie'),
+			' erkundest oder mit dem ',
+			tool('workspace', 'Time Explorer'),
+			' durch die Zeit reist.'
+		],
 		benefits:
 			'Mit eigenen Ephemeriden können wir NatalView schneller und genauer machen und neue Wege finden, den Himmel zu erkunden.',
 		privacy:
@@ -383,7 +447,17 @@ export const copies: Record<Locale, typeof en> = {
 			'À ce niveau de précision, une petite incertitude sur l’heure de naissance inscrite à l’état civil peut avoir beaucoup plus d’effet sur votre thème que l’écart entre les calculs.',
 		results: 'Voir tous les tests de précision et leurs résultats',
 		impact: 'Qu’est-ce que cela change pour NatalView ?',
-		tools: 'Sizuste travaille en coulisses quand vous calculez un thème astral, comparez deux thèmes, découvrez l’astrologie védique ou voyagez dans le temps avec Time Explorer.',
+		tools: [
+			'Sizuste travaille en coulisses quand vous ',
+			tool('home', 'calculez un thème astral'),
+			', ',
+			tool('compatibility', 'comparez deux thèmes'),
+			', découvrez l’',
+			tool('vedic', 'astrologie védique'),
+			' ou voyagez dans le temps avec ',
+			tool('workspace', 'Time Explorer'),
+			'.'
+		],
 		benefits:
 			'Avec nos propres éphémérides, nous pouvons rendre NatalView plus rapide et plus précis et imaginer de nouvelles façons d’explorer le ciel.',
 		privacy:
@@ -441,7 +515,17 @@ export const copies: Record<Locale, typeof en> = {
 			'Con questa precisione, anche una piccola incertezza sull’ora di nascita registrata può incidere sul tema natale molto più della differenza tra i calcoli.',
 		results: 'Vedi tutti i test di precisione e i risultati',
 		impact: 'Cosa cambia per NatalView?',
-		tools: 'Sizuste lavora dietro le quinte ogni volta che calcoli un tema natale, confronti due temi, esplori l’astrologia vedica o viaggi nel tempo con Time Explorer.',
+		tools: [
+			'Sizuste lavora dietro le quinte ogni volta che ',
+			tool('home', 'calcoli un tema natale'),
+			', ',
+			tool('compatibility', 'confronti due temi'),
+			', esplori l’',
+			tool('vedic', 'astrologia vedica'),
+			' o viaggi nel tempo con ',
+			tool('workspace', 'Time Explorer'),
+			'.'
+		],
 		benefits:
 			'Avere le nostre effemeridi ci permette di rendere NatalView più veloce e preciso e di trovare nuovi modi per esplorare il cielo.',
 		privacy:
@@ -499,7 +583,17 @@ export const copies: Record<Locale, typeof en> = {
 			'Con este nivel de precisión, una pequeña duda sobre la hora de nacimiento registrada puede influir en tu carta natal mucho más que la diferencia entre los cálculos.',
 		results: 'Ver todas las pruebas de precisión y sus resultados',
 		impact: '¿Qué significa esto para NatalView?',
-		tools: 'Sizuste trabaja en segundo plano cada vez que calculas una carta natal, comparas dos cartas, exploras la astrología védica o viajas en el tiempo con Time Explorer.',
+		tools: [
+			'Sizuste trabaja en segundo plano cada vez que ',
+			tool('home', 'calculas una carta natal'),
+			', ',
+			tool('compatibility', 'comparas dos cartas'),
+			', exploras la ',
+			tool('vedic', 'astrología védica'),
+			' o viajas en el tiempo con ',
+			tool('workspace', 'Time Explorer'),
+			'.'
+		],
 		benefits:
 			'Tener nuestras propias efemérides nos permite hacer que NatalView sea más rápido y preciso y crear nuevas formas de explorar el cielo.',
 		privacy:
@@ -557,7 +651,17 @@ export const copies: Record<Locale, typeof en> = {
 			'Com esse nível de precisão, uma pequena incerteza na hora de nascimento registrada pode afetar seu mapa astral muito mais do que a diferença entre os cálculos.',
 		results: 'Veja todos os testes de precisão e os resultados',
 		impact: 'O que isso muda no NatalView?',
-		tools: 'A Sizuste trabalha nos bastidores toda vez que você calcula um mapa astral, compara dois mapas, explora a astrologia védica ou viaja no tempo com o Time Explorer.',
+		tools: [
+			'A Sizuste trabalha nos bastidores toda vez que você ',
+			tool('home', 'calcula um mapa astral'),
+			', ',
+			tool('compatibility', 'compara dois mapas'),
+			', explora a ',
+			tool('vedic', 'astrologia védica'),
+			' ou viaja no tempo com o ',
+			tool('workspace', 'Time Explorer'),
+			'.'
+		],
 		benefits:
 			'Com nossas próprias efemérides, podemos tornar o NatalView mais rápido e preciso e criar novas maneiras de explorar o céu.',
 		privacy:
@@ -615,7 +719,16 @@ export const copies: Record<Locale, typeof en> = {
 			'Bu hassasiyet düzeyinde, kayıtlı doğum saatinizdeki küçük bir belirsizlik bile haritanızı hesaplar arasındaki farktan çok daha fazla etkileyebilir.',
 		results: 'Tüm doğruluk testlerini ve sonuçlarını inceleyin',
 		impact: 'Bu, NatalView için ne anlama geliyor?',
-		tools: 'Doğum haritanızı çıkarırken, iki haritayı karşılaştırırken, Vedik astrolojiyi keşfederken ya da Time Explorer ile zamanda yolculuk yaparken Sizuste arka planda çalışır.',
+		tools: [
+			tool('home', 'Doğum haritanızı çıkarırken'),
+			', ',
+			tool('compatibility', 'iki haritayı karşılaştırırken'),
+			', ',
+			tool('vedic', 'Vedik astrolojiyi'),
+			' keşfederken ya da ',
+			tool('workspace', 'Time Explorer'),
+			' ile zamanda yolculuk yaparken Sizuste arka planda çalışır.'
+		],
 		benefits:
 			'Kendi efemerisimiz sayesinde NatalView’ı hızlandırabiliyor, hesapların doğruluğunu artırabiliyor ve gökyüzünü keşfetmenin yeni yollarını geliştirebiliyoruz.',
 		privacy: 'Hesapları cihazınızda da yapabiliyoruz. Doğum tarihiniz, saatiniz ve yeriniz sizde kalıyor.',
@@ -666,7 +779,17 @@ export const copies: Record<Locale, typeof en> = {
 		meaning: '在这样的精度下，出生时间的记录即使只有一点偏差，对本命星盘的影响也可能远大于两套计算结果之间的差异。',
 		results: '查看完整的精度测试和结果',
 		impact: '这对 NatalView 意味着什么？',
-		tools: '无论你是在生成本命星盘、比较两张星盘、了解印度占星，还是用 Time Explorer 穿梭时空，Sizuste 都在后台进行计算。',
+		tools: [
+			'无论你是在',
+			tool('home', '生成本命星盘'),
+			'、',
+			tool('compatibility', '比较两张星盘'),
+			'、了解',
+			tool('vedic', '印度占星'),
+			'，还是用 ',
+			tool('workspace', 'Time Explorer'),
+			' 穿梭时空，Sizuste 都在后台进行计算。'
+		],
 		benefits: '有了自己的星历库，我们就能让 NatalView 算得更快、更准，也能开发出探索星空的新方法。',
 		privacy: '我们还可以直接在你的设备上完成计算。你的出生日期、时间和地点都留在本机。',
 		free: '为什么免费分享？',
@@ -717,7 +840,16 @@ export const copies: Record<Locale, typeof en> = {
 			'これほどの精度になると、記録された出生時刻のわずかなずれのほうが、計算結果の差よりも出生図にずっと大きく影響することがあります。',
 		results: '精度テストの詳細と結果を見る',
 		impact: 'NatalView で何が変わるのか',
-		tools: '出生図を作るときも、2人の出生図を比べるときも、インド占星術に触れるときも、Time Explorer で時を旅するときも、裏では Sizuste が計算しています。',
+		tools: [
+			tool('home', '出生図を作る'),
+			'ときも、',
+			tool('compatibility', '2人の出生図を比べる'),
+			'ときも、',
+			tool('vedic', 'インド占星術'),
+			'に触れるときも、',
+			tool('workspace', 'Time Explorer'),
+			' で時を旅するときも、裏では Sizuste が計算しています。'
+		],
 		benefits:
 			'独自の天体暦があるおかげで、NatalView の計算をより速く正確にし、星空を楽しむ新しい方法も考えられます。',
 		privacy: '計算もお使いの端末で行えます。生年月日、出生時刻、出生地は端末に残ります。',

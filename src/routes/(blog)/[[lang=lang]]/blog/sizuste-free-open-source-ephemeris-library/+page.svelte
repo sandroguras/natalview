@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { articleJsonLd } from '$lib/content/guides';
+	import { localePath, pagePath } from '$lib/i18n/locales';
 	import { SITE_NAME, SITE_URL } from '$lib/site';
 	import ArticleMeta from '$lib/ui/ArticleMeta.svelte';
 	import GuideHead from '$lib/ui/GuideHead.svelte';
@@ -61,7 +62,15 @@
 	</section>
 	<section>
 		<h2>{c.impact}</h2>
-		<p>{c.tools}</p>
+		<p>
+			{#each c.tools as part, i (i)}{#if typeof part === 'string'}{part}{:else}<a
+						href={part.page === 'workspace'
+							? localePath(locale) + 'workspace/'
+							: pagePath(locale, part.page)}
+					>
+						{part.label}
+					</a>{/if}{/each}
+		</p>
 		<p>{c.benefits}</p>
 		<p>{c.privacy}</p>
 	</section>
@@ -101,10 +110,12 @@
 	li + li {
 		margin-top: 0.65rem;
 	}
-	a {
+	section > a {
 		display: inline-flex;
 		align-items: center;
 		min-height: 2.75rem;
+	}
+	a {
 		color: var(--metal);
 		text-underline-offset: 0.2em;
 	}
