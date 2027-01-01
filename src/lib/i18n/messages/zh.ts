@@ -595,7 +595,7 @@ const zh: Messages = {
 		timeUnknown: '时间未知',
 		/** Small line above the site's address in the picture's top-right corner. */
 		generatedOn: '生成于',
-		footer: '计算引擎  ·  Sizuste  ·  Swiss Ephemeris  ·  natalview.com'
+		footer: '计算引擎  ·  Sizuste  ·  natalview.com'
 	},
 	footer: {
 		source: '开源（AGPL-3.0）',
@@ -1102,7 +1102,7 @@ const zh: Messages = {
 			},
 			{
 				q: '星盘有多准确？',
-				a: '我们使用 Sizuste 计算行星位置和宫位，必要时改用 Swiss Ephemeris。计算会考虑你的出生时间和地点，以及当天适用的时区和夏令时规则。'
+				a: '我们使用 Sizuste 计算行星位置和宫位。计算会考虑你的出生时间和地点，以及当天适用的时区和夏令时规则。'
 			},
 			{
 				q: '我的出生信息会被保存吗？',

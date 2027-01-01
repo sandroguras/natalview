@@ -8,20 +8,25 @@ import { execFileSync } from 'node:child_process';
 import { copyFileSync, mkdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 const { chromium } = createRequire(resolve(process.env.PLAYWRIGHT_ROOT || '.', 'package.json'))('playwright-core');
-const phase9 = process.argv.includes('--phase9');
+const phase10 = process.argv.includes('--phase10');
+const common = 'sky-c8f272ceb11927c59cf17f7cbd3974b86f64a78e5b159d7ca80578fc29635059.bin';
+const phase9 = phase10 || process.argv.includes('--phase9');
 const phase8 = phase9 || process.argv.includes('--phase8');
 const compact = phase8 || process.argv.includes('--compact');
-const cache = compact
-	? phase8
-		? phase9
-			? '.cache/benchmark9/'
-			: '.cache/benchmark8/'
-		: '.cache/benchmark7/'
-	: process.argv.includes('--dense')
-		? '.cache/dense6/'
-		: '.cache/benchmark6/';
+const cache = phase10
+	? '.cache/benchmark10/'
+	: compact
+		? phase8
+			? phase9
+				? '.cache/benchmark9/'
+				: '.cache/benchmark8/'
+			: '.cache/benchmark7/'
+		: process.argv.includes('--dense')
+			? '.cache/dense6/'
+			: '.cache/benchmark6/';
 mkdirSync(cache, { recursive: true });
-if (compact)
+if (phase10) copyFileSync('static/' + common, cache + common);
+else if (compact)
 	copyFileSync(phase8 ? (phase9 ? '.cache/sky9.bin' : '.cache/sky8.bin') : '.cache/sky7.bin', cache + 'sky7.bin');
 else {
 	for (const file of ['natal.json', 'natal.bin'])
@@ -33,15 +38,20 @@ for (const key of ['baseline', 'standalone']) {
 	const target = resolve(
 		key === 'baseline'
 			? cache + 'swiss.ts'
-			: compact
-				? phase8
-					? 'scripts/phase8/engine.mjs'
-					: 'scripts/phase7/engine.mjs'
-				: 'scripts/phase6/candidate.mjs'
+			: phase10
+				? 'src/lib/astro/ephemeris.ts'
+				: compact
+					? phase8
+						? 'scripts/phase8/engine.mjs'
+						: 'scripts/phase7/engine.mjs'
+					: 'scripts/phase6/candidate.mjs'
 	);
 	const bundle = await build({
 		stdin: {
-			contents: "export {buildChart} from './src/lib/astro/chart'; export {initEphemeris} from './ephemeris';",
+			contents:
+				phase10 && key === 'standalone'
+					? "export {buildChart} from './src/lib/astro/chart';export {initNatal as initEphemeris} from './ephemeris';"
+					: "export {buildChart} from './src/lib/astro/chart'; export {initEphemeris} from './ephemeris';",
 			resolveDir: process.cwd()
 		},
 		plugins: [
@@ -52,6 +62,7 @@ for (const key of ['baseline', 'standalone']) {
 				}
 			}
 		],
+		define: { 'import.meta.env.SSR': 'false' },
 		external: ['swisseph-wasm'],
 		format: 'esm',
 		minify: true,
@@ -62,7 +73,11 @@ for (const key of ['baseline', 'standalone']) {
 	if (key === 'standalone') assert.ok(!JSON.stringify(bundle.metafile).includes('swisseph'));
 }
 const bundles = {
-	standalone: compact ? ['standalone.mjs', 'sky7.bin'] : ['standalone.mjs', 'natal.json', 'natal.bin', 'minor.bin'],
+	standalone: phase10
+		? ['standalone.mjs', common]
+		: compact
+			? ['standalone.mjs', 'sky7.bin']
+			: ['standalone.mjs', 'natal.json', 'natal.bin', 'minor.bin'],
 	baseline: ['baseline.mjs', 'src/swisseph.js', 'wasm/swisseph.js', 'wasm/swisseph.data', 'wasm/swisseph.wasm']
 };
 const assets = new Map();
@@ -70,7 +85,13 @@ const sizes = {};
 for (const [name, files] of Object.entries(bundles)) {
 	const size = { raw: 0, gzip: 0, br: 0 };
 	for (const file of files) {
-		const data = readFileSync((file.includes('/') ? 'node_modules/swisseph-wasm/' : cache) + file);
+		const data = readFileSync(
+			(file.includes('/')
+				? phase10
+					? readFileSync('.cache/control9.txt', 'utf8') + '/node_modules/swisseph-wasm/'
+					: 'node_modules/swisseph-wasm/'
+				: cache) + file
+		);
 		const encoded = brotliCompressSync(data);
 		size.raw += data.length;
 		size.gzip += gzipSync(data, { level: 9 }).length;
@@ -122,11 +143,13 @@ const origin = 'http://127.0.0.1:' + server.address().port;
 let browser;
 try {
 	browser = await chromium.launch({ channel: 'chrome', headless: true });
-	const digest = compact
-		? readFileSync(phase8 ? (phase9 ? '.cache/sky9.sha' : '.cache/sky8.sha') : '.cache/sky7.sha', 'utf8')
-		: null;
+	const digest = phase10
+		? null
+		: compact
+			? readFileSync(phase8 ? (phase9 ? '.cache/sky9.sha' : '.cache/sky8.sha') : '.cache/sky7.sha', 'utf8')
+			: null;
 	const results = { version: browser.version(), sizes };
-	for (const modern of compact ? [true, false, null] : [true, false]) {
+	for (const modern of phase10 ? [true] : compact ? [true, false, null] : [true, false]) {
 		const profile = modern === null ? 'late' : modern ? 'modern' : 'extended';
 		const runs = { standalone: [], baseline: [] };
 		for (let round = 0; round < (compact ? 10 : 6); round++)
@@ -141,7 +164,7 @@ try {
 				);
 				await page.goto(origin);
 				const run = await page.evaluate(
-					async ({ key, round, modern, digest }) => {
+					async ({ key, round, modern, digest, early }) => {
 						const sample = {
 							jdUT: modern === null ? 2565000 : modern ? 2451545 : 2400000,
 							lat: 37,
@@ -155,6 +178,7 @@ try {
 							}
 						};
 						const begin = performance.now();
+						if (early) window.natalSkyDownload = fetch('/' + early).then((r) => r.arrayBuffer());
 						const download =
 							key === 'standalone' && digest ? fetch('/sky7.bin').then((r) => r.arrayBuffer()) : null;
 						const engine = await import('/' + key + '.mjs');
@@ -165,7 +189,7 @@ try {
 							if (Array.from(hash, (n) => n.toString(16).padStart(2, '0')).join('') !== digest)
 								throw Error('Bad table');
 							await engine.initEphemeris(bytes);
-						} else if (key === 'standalone') {
+						} else if (key === 'standalone' && !early) {
 							const [meta, data, minor] = await Promise.all([
 								fetch('/natal.json').then((r) => r.json()),
 								fetch('/natal.bin').then((r) => r.arrayBuffer()),
@@ -207,7 +231,7 @@ try {
 						if (!Number.isFinite(sink)) throw Error('Invalid result');
 						return { initialized, cold, afterImport: begin + cold - imported, full, standard };
 					},
-					{ key, round, modern, digest }
+					{ key, round, modern, digest, early: phase10 && key === 'standalone' ? common : null }
 				);
 				assert.equal(served, sizes[key].br);
 				run.bytes = served;

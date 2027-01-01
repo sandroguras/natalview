@@ -58,7 +58,7 @@ export interface ExplorerInit {
 	contact?: ExplorerContact;
 	/** The orb in degrees that timing and the dashboard use for the contact's aspect. Only ever sent with a contact. */
 	timingOrb?: number;
-	/** Swiss Ephemeris letter. */
+	/** House system letter. */
 	houseSystem: string;
 	sidereal: boolean;
 	labels: ExplorerLabels;

@@ -648,7 +648,7 @@ const ru: Messages = {
 		timeUnknown: 'время неизвестно',
 		/** Small line above the site's address in the picture's top-right corner. */
 		generatedOn: 'Создано на',
-		footer: 'Рассчитано с помощью Sizuste / Swiss Ephemeris  ·  natalview.com'
+		footer: 'Рассчитано с помощью Sizuste  ·  natalview.com'
 	},
 	footer: {
 		source: 'Открытый код (AGPL-3.0)',
@@ -1172,7 +1172,7 @@ const ru: Messages = {
 			},
 			{
 				q: 'Насколько точна карта?',
-				a: 'Для расчёта положений планет и домов мы используем Sizuste, а при необходимости подключаем Swiss Ephemeris. Мы учитываем время и место рождения, часовой пояс и правила перехода на летнее время на эту дату.'
+				a: 'Для расчёта положений планет и домов мы используем Sizuste. Мы учитываем время и место рождения, часовой пояс и правила перехода на летнее время на эту дату.'
 			},
 			{
 				q: 'Хранятся ли мои данные рождения?',

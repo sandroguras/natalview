@@ -680,7 +680,7 @@ const de: Messages = {
 		timeUnknown: 'Uhrzeit unbekannt',
 		/** Small line above the site's address in the picture's top-right corner. */
 		generatedOn: 'Erstellt auf',
-		footer: 'Berechnung  ·  Sizuste  ·  Swiss Ephemeris  ·  natalview.com'
+		footer: 'Berechnung  ·  Sizuste  ·  natalview.com'
 	},
 	footer: {
 		source: 'Open Source (AGPL-3.0)',
@@ -1211,7 +1211,7 @@ const de: Messages = {
 			},
 			{
 				q: 'Wie genau ist das Horoskop?',
-				a: 'Für Planetenpositionen und Häuser verwenden wir Sizuste und bei Bedarf Swiss Ephemeris. Wir berücksichtigen Geburtszeit und Geburtsort sowie die damalige Zeitzone und Sommerzeit.'
+				a: 'Für Planetenpositionen und Häuser verwenden wir Sizuste. Wir berücksichtigen Geburtszeit und Geburtsort sowie die damalige Zeitzone und Sommerzeit.'
 			},
 			{
 				q: 'Werden meine Geburtsdaten gespeichert?',

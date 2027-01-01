@@ -115,7 +115,7 @@ describe('aspects with advanced settings', () => {
 	});
 });
 
-describe('asteroids from Swiss Ephemeris', () => {
+describe('asteroids from Sizuste', () => {
 	// Published opposition dates: the asteroid stands across from the Sun and moves backwards. Pallas is far off the
 	// ecliptic, so its longitude may be a few degrees short of exactly opposite on the day.
 	it.each<[AsteroidId, number, number, number]>([

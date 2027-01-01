@@ -26,14 +26,18 @@ function across(tt, id, at, angle) {
 	return { lon: (a.lon + w * d + 360) % 360, speed: a.speed + w * (b.speed - a.speed) + (d * u * (1 - u)) / 5 };
 }
 export class Compact extends Model {
-	constructor(bytes) {
+	constructor(bytes, coreEnd) {
 		const header = new DataView(bytes.buffer, bytes.byteOffset, bytes.length);
-		const a = 8 + header.getUint32(0, true),
-			b = a + header.getUint32(4, true);
-		const lon = table(bytes.subarray(8, a), unpack),
+		const a = coreEnd ?? 8 + header.getUint32(0, true),
+			b = coreEnd ?? a + header.getUint32(4, true);
+		const lon = table(bytes.subarray(8, a), unpack, coreEnd ? 4 : 6),
 			fix = stations(bytes.subarray(b), lon);
 		super(undefined, undefined, (tt, id) => fix(tt, id, across(tt, id, lon, true)));
-		const lat = latitudes(bytes.subarray(a, b));
+		const lat = coreEnd
+			? () => {
+					throw Error('Map data not initialised');
+				}
+			: latitudes(bytes.subarray(a, b));
 		this.latitude = (tt, id) => across(tt, id, lat, false);
 	}
 	julianTT(jd) {

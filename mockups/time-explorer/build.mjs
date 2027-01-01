@@ -22,22 +22,22 @@ for (let [name, f, w] of [
 		';src:url(data:font/woff2;base64,' +
 		b('node_modules/@fontsource/' + f + '/files/' + f + '-latin-' + w + '-normal.woff2') +
 		')}';
-const root = 'node_modules/swisseph-wasm/',
-	p = root + 'wasm/swisseph.';
-const phase9 = process.argv.includes('--phase9');
-const experimental = phase9 || process.argv.includes('--phase8');
-const phase8 = experimental ? await import('../../scripts/phase8/bundle.mjs') : null;
-const engine = phase8
-	? phase8.engine8(phase9)
-	: read(p + 'js').replace('export default Swisseph;', '') +
-		'\nconst bytes=s=>Uint8Array.from(atob(s),x=>x.charCodeAt(0));const WasmSwissEph=cfg=>Swisseph({locateFile:p=>p,instantiateWasm:(info,done)=>WebAssembly.instantiate(bytes("' +
-		b(p + 'wasm') +
-		'"),info).then(r=>done(r.instance)),getPreloadedPackage:()=>bytes("' +
-		b(p + 'data') +
-		'").buffer});\n' +
-		read(root + 'src/swisseph.js')
-			.replace(/^import WasmSwissEph.*$/m, '')
-			.replace('export default SwissEph;', '');
+const { preview8 } = await import('../../scripts/phase8/bundle.mjs');
+const engine = buildSync({
+	stdin: {
+		contents: `import {explorer} from './scripts/phase10/explorer.mjs';
+ import core from './static/sky-c8f272ceb11927c59cf17f7cbd3974b86f64a78e5b159d7ca80578fc29635059.bin';
+ import extra from './static/sky-fe54ce324cc61e7c241e3d700d385a78fa50379faf46760727b6e2bbe25c4cbe.bin';
+ import stars from './scripts/phase10/stars.json';
+ globalThis.SizusteExplorer=explorer(core,extra,stars);`,
+		resolveDir: process.cwd()
+	},
+	loader: { '.bin': 'binary' },
+	format: 'iife',
+	bundle: true,
+	write: false,
+	minify: true
+}).outputFiles[0].text;
 
 const three = buildSync({
 	stdin: { contents: "import * as THREE from 'three';globalThis.THREE=THREE;", resolveDir: process.cwd() },
@@ -53,20 +53,18 @@ const core16 = (
 	await build({
 		// The geometry exports accept an already computed sky. Discard the unused loader
 		// and fail if any future export would pull a runtime ephemeris into this bundle.
-		plugins: phase9
-			? [
-					{
-						name: 'precomputed-sky',
-						setup(builder) {
-							builder.onResolve({ filter: /^\.\/ephemeris$/ }, () => ({
-								path: 'precomputed-sky',
-								external: true,
-								sideEffects: false
-							}));
-						}
-					}
-				]
-			: [],
+		plugins: [
+			{
+				name: 'precomputed-sky',
+				setup(builder) {
+					builder.onResolve({ filter: /^\.\/ephemeris$/ }, () => ({
+						path: 'precomputed-sky',
+						external: true,
+						sideEffects: false
+					}));
+				}
+			}
+		],
 		stdin: {
 			contents: `
  export {Observer,Rotation_EQJ_HOR,Constellation,Rotation_EQD_EQJ,Rotation_EQJ_ECT,Rotation_ECT_EQJ,Rotation_GAL_EQJ,CombineRotation} from 'astronomy-engine';
@@ -88,7 +86,7 @@ const core16 = (
 		minify: true
 	})
 ).outputFiles[0].text;
-if (phase9 && (core16.includes('precomputed-sky') || core16.includes('sizuste-ephemeris/')))
+if (core16.includes('precomputed-sky') || core16.includes('sizuste-ephemeris/'))
 	throw Error('Explorer core imported a second engine');
 const html = src('explorer.html').replace(/\/\*([\w.-]+)\*\//g, (tag, key) => {
 	if (key === 'CORE16') return core16 + '\nconst mansions16=' + JSON.stringify(en.vedic.nakshatras) + ';';
@@ -120,11 +118,11 @@ const html = src('explorer.html').replace(/\/\*([\w.-]+)\*\//g, (tag, key) => {
 });
 const out = process.argv[2] || '.cache/Time-Explorer.html';
 fs.mkdirSync(path.dirname(out), { recursive: true });
-fs.writeFileSync(out, phase8 ? phase8.preview8(html, phase9) : html);
+fs.writeFileSync(out, preview8(html, true));
 const licenses = [
 	'LICENSE',
 	'node_modules/three/LICENSE',
-	phase8 ? 'node_modules/sizuste-ephemeris/LICENSE' : 'node_modules/swisseph-wasm/LICENSE',
+	'node_modules/sizuste-ephemeris/LICENSE',
 	...['instrument-sans', 'ibm-plex-mono', 'cormorant-garamond'].map(
 		(n) => 'node_modules/@fontsource/' + n + '/LICENSE'
 	)

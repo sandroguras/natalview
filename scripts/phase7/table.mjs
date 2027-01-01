@@ -1,9 +1,9 @@
 import { interpolator } from '../phase6/grid.mjs';
 export const boundaries = [2378496.5, 2415020.5, 2451544.5, 2488434.5, 2524228.5, 2561117.5, 2597642.5];
-export function table(bytes, unpack) {
+export function table(bytes, unpack, periods = 6) {
 	const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.length);
 	let offset = 0;
-	const rows = Array.from({ length: 90 }, (_, index) => {
+	const rows = Array.from({ length: 15 * periods }, (_, index) => {
 		const start = view.getUint32(offset, true) / 2,
 			length = view.getUint16(offset + 4, true),
 			step = bytes[offset + 6],
@@ -62,6 +62,7 @@ export function table(bytes, unpack) {
 		if (period >= 6 || tt < boundaries[0] || !Number.isFinite(tt) || index < 0 || index >= 15)
 			throw RangeError('Unsupported epoch or body');
 		const row = rows[(selected ?? period) * 15 + index];
+		if (!row) throw RangeError('Extended ephemeris not initialised');
 		row.samples ??= decode(row);
 		return row;
 	});

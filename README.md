@@ -8,14 +8,36 @@ Live at https://natalview.com, in 13 languages.
 
 - **Free, no signup, no ads.**
 - **Private.** The chart is calculated in the browser. The birth date, time, place and name never leave it. A reading sends only the computed chart (planet positions, houses, aspects), and NatalView does not store it. DeepSeek may process requests in China. A Vedic reading also sends the rulers of the current period and the rounded time left in it, never a date. A question sends the visitor's own words with the chart, and NatalView does not store it either.
-- **Accurate.** Sizuste with Swiss Ephemeris fallback, checked in the tests against NASA JPL Horizons, Astronomy Engine and Astro.com charts. AI chats often guess a Moon or Ascendant; here the AI only ever writes from exact positions.
-- **Open source.** AGPL-3.0, as Swiss Ephemeris requires.
+- **Calculation checks.** Tests compare positions with JPL Horizons, Astronomy Engine and Astro.com charts. The AI writes from calculated positions.
+- **Open source.** AGPL-3.0.
 
 ## Calculation engines
 
-[Sizuste Ephemeris](https://github.com/sandroguras/sizuste-ephemeris/tree/b6029f5d2352cc0bfc73da54b3b48a990bc6ee18) (GPL-3.0-only) supplies longitudes, speeds, houses and the clock for the Astronomy Engine check from 1900 through 2100 UT. The lockfile pins the source archive. When upgrading, verify the natal table size and SHA-256 in `src/lib/astro/sizuste.ts` against the upstream manifest. The browser fetches one versioned table from this site without sending chart inputs. The API reads it locally.
+This Phase 10 branch runs on **Sizuste** in the browser, chart API and Time Explorer. A fresh install and build require no Swiss Ephemeris package, WASM or data files. This branch is under review. The public site can still run an earlier version.
 
-Call `initCharts` with every form before a synchronous cast. It prepares Swiss for dates near or outside the table boundaries and for the geographic poles. Swiss also takes over if Sizuste fails to initialize. Use `initEphemeris` for unrestricted calls and maps, which need Swiss equatorial coordinates and sidereal time. The date picker still enforces its own limits. The [upstream benchmarks](https://github.com/sandroguras/sizuste-ephemeris#benchmarks) measure the engine independently of this site.
+NatalView uses the [Sizuste library](https://github.com/sandroguras/sizuste-ephemeris/tree/b6029f5d2352cc0bfc73da54b3b48a990bc6ee18) for clock data and adds local JPL tables, interpolation, houses and Astronomy Engine calculations. The [standalone library](https://github.com/sandroguras/sizuste-ephemeris#benchmarks) has its own date range and performance measurements.
+
+- Call `initCharts(...forms)` before casting. Ordinary birth charts share one fixed 1,333,516-byte table. Chart links start fetching it while the page loads. The URL contains no chart inputs.
+- Call `initEphemeris()` for maps and unrestricted work. A second 924,102-byte file adds latitude corrections and later periods. Together the files support 1800–2399. The birth form still accepts dates from 1900 through today. Use `preparePositionsFor(from, to)` before long return searches.
+- Each file is checked against its SHA-256 digest. Failed loads can be retried. The API reads the same tables from the server build. Time Explorer embeds both files and a [HYG 4.1](https://github.com/astronexus/HYG-Database) extract by David Nash under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+### Phase 10 benchmarks
+
+| Median or transfer size | Sizuste | Swiss only | Previous hybrid |
+| --- | ---: | ---: | ---: |
+| Open a chart link | 142.0 ms | 157.3 ms | 169.0 ms |
+| Page transfer, Brotli quality 6 | 1,764,915 B | 2,654,263 B | 1,907,613 B |
+| Cold initialization | 16.75 ms | 38.05 ms | — |
+| Through first complete chart | 26.15 ms | 40.10 ms | — |
+| 500 warm complete charts | 32.10 ms | 49.10 ms | — |
+| 500 warm standard charts | 13.45 ms | 33.40 ms | — |
+| Chart engine and common data, Brotli | 1,280,929 B | 2,088,850 B | — |
+
+Chrome 159 on one Mac, localhost, fresh pages and browser cache disabled. The page test measures time to chart controls. Engine timings include each loader’s startup strategy and exclude the page UI. Extended data, maps and Explorer have separate costs. Mobile devices and slower connections may produce different rankings.
+
+The combined table reproduces the [Phase 9 data](scripts/phase9/README.md) byte for byte. Median longitude disagreement with JPL Horizons was **0.00316″** versus **0.42488″** for Swiss over 9,030 held-out positions. Median map separation was **0.03268″** versus **0.20977″** over 1,920 samples. The source and the reference both use Horizons. These comparisons measure agreement with JPL. They do not establish absolute accuracy for every calculation.
+
+**Known differences.** Six legacy Explorer checks still disagree on star catalogue membership and projections, lunar range, eclipse timing, solar barycentric crossings and Sirius visibility. The older 64-station timing fit also favors Swiss. Review the [Phase 10 results, limitations and reproduction steps](scripts/phase10/README.md) before deployment.
 
 ## What the site does
 
@@ -130,7 +152,7 @@ Run `npm run verify`, then `npm run build` and `python3 scripts/check-open-graph
 Requires Node 24 (see `.tool-versions`).
 
 ```bash
-npm install
+npm ci
 npm run dev        # http://localhost:5173
 npm test           # unit tests, including checks against JPL Horizons, Astronomy Engine and Astro.com
 npm run check      # type check
@@ -155,7 +177,7 @@ Where things live in `src/lib/`:
 
 | Folder | What |
 |---|---|
-| `astro/` | Chart calculations with Sizuste and Swiss Ephemeris |
+| `astro/` | Chart calculations with Sizuste |
 | `time/`, `places/` | Time zones and the city search |
 | `form/` | Birth data form and settings |
 | `wheel/`, `sky/` | The wheel and the background sky |

@@ -660,7 +660,7 @@ const es: Messages = {
 		timeUnknown: 'hora desconocida',
 		/** Small line above the site's address in the picture's top-right corner. */
 		generatedOn: 'Generado en',
-		footer: 'Cálculo  ·  Sizuste  ·  Swiss Ephemeris  ·  natalview.com'
+		footer: 'Cálculo  ·  Sizuste  ·  natalview.com'
 	},
 	footer: {
 		source: 'Código abierto (AGPL-3.0)',
@@ -1184,7 +1184,7 @@ const es: Messages = {
 			},
 			{
 				q: '¿Qué precisión tiene la carta?',
-				a: 'Usamos Sizuste para calcular las posiciones planetarias y las casas, y recurrimos a Swiss Ephemeris cuando hace falta. Tenemos en cuenta la hora y el lugar de nacimiento, el huso horario y el horario de verano de ese día.'
+				a: 'Usamos Sizuste para calcular las posiciones planetarias y las casas. Tenemos en cuenta la hora y el lugar de nacimiento, el huso horario y el horario de verano de ese día.'
 			},
 			{
 				q: '¿Se guardan mis datos de nacimiento?',

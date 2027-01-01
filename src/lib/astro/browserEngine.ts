@@ -1,5 +1,3 @@
-// Emscripten starts the data fetch outside its initialization promise. A rejection there
-// leaves the runtime waiting forever. Supply both assets through its module hooks instead.
 export async function download(url: string, size: number, retry = false): Promise<ArrayBuffer> {
 	const controller = new AbortController();
 	const timer = setTimeout(() => controller.abort(), 30000);
@@ -15,17 +13,4 @@ export async function download(url: string, size: number, retry = false): Promis
 	} finally {
 		clearTimeout(timer);
 	}
-}
-
-export async function browserEngine(base: string, wasmSize: number, dataSize: number) {
-	const [module, data] = await Promise.all([
-		download(base + 'swisseph.wasm', wasmSize).then((bytes) => WebAssembly.compile(bytes)),
-		download(base + 'swisseph.data', dataSize)
-	]);
-	return {
-		getPreloadedPackage: () => data,
-		instantiateWasm(imports: WebAssembly.Imports, receive: (instance: WebAssembly.Instance) => void) {
-			receive(new WebAssembly.Instance(module, imports));
-		}
-	};
 }

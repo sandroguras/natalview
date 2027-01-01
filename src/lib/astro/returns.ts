@@ -8,7 +8,7 @@
 // Birth. The birth moment and everything before it are left out. When the birth falls inside a retrograde loop, the
 // passes of that loop still ahead form the first cluster, only months after birth.
 //
-// Range. The bundled Swiss Ephemeris files cover 1800 to 2399. No position outside that range is asked for. An anchor
+// Range. The extended Sizuste tables cover 1800 to 2399. No position outside that range is asked for. An anchor
 // outside it, or before birth, is moved to the nearest usable moment. A cluster that the end of the range could cut
 // short is left out.
 import { preparePositionsFor } from './ephemeris';
