@@ -12,6 +12,26 @@ export function explorer(core, extra, stars, ranges, manifest) {
 	return class Explorer extends previous(bytes, stars) {
 		catalogue = 'HYG 4.1';
 		optional = optional;
+		sidereal(mode) {
+			return optional.sidereal(this, mode);
+		}
+		jyotish = null;
+		precisionMode(jd, flags) {
+			if (!this.jyotish || !(flags & 65536) || jd < 2415020.51 || jd >= 2488434.49) return null;
+			return this.mode === 1 ? 'lahiri' : this.mode === 0 ? 'fagan-bradley' : null;
+		}
+		shift(jd, flags) {
+			const mode = this.precisionMode(jd, flags);
+			return mode ? this.jyotish.ayanamshaTT(jd + deltaTSeconds(jd) / 86400, mode) : super.shift(jd, flags);
+		}
+		longitudeSpeed(jd, id, flags) {
+			const mode = this.precisionMode(jd, flags);
+			if (!mode) return super.longitudeSpeed(jd, id, flags);
+			const t = jd + deltaTSeconds(jd) / 86400;
+			if (id < 10) return this.jyotish.siderealPositionTT(t, id, mode);
+			const p = super.longitudeSpeed(jd, id, flags & ~65536);
+			return { ...p, lon: (p.lon - this.shift(jd, flags) + 360) % 360 };
+		}
 		apparentStar(key, jd, flags) {
 			const t = jd + deltaTSeconds(jd) / 86400;
 			if (!optional?.ready || t < 2415020.5 || t >= 2488434.5) return this.fixstar2_ut(',' + key, jd, flags);
@@ -40,6 +60,12 @@ export function explorer(core, extra, stars, ranges, manifest) {
 			};
 		}
 		calc_ut(jd, id, flags = 2) {
+			if (id >= 0 && this.precisionMode(jd, flags) && !(flags & (2048 | 4096 | 16384 | 8 | 32))) {
+				const state = this.calc_ut(jd, id, flags & ~65536);
+				state[0] = (state[0] - this.shift(jd, flags) + 360) % 360;
+				if (flags & 256) state[3] -= (this.shift(jd + 0.001, flags) - this.shift(jd - 0.001, flags)) / 0.002;
+				return state;
+			}
 			const state = super.calc_ut(jd, id, flags);
 			if (id === 0 && flags & 16384 && flags & 4096 && flags & 32)
 				return adjust.solar(jd + deltaTSeconds(jd) / 86400, state);

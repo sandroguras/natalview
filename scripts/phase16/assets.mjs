@@ -6,7 +6,12 @@ export function optionalTables(directory) {
 	const target = join(directory, 'sizuste-16');
 	mkdirSync(target, { recursive: true });
 	const manifest = {};
-	for (const name of ['stars.json', 'stellar.bin', ...Object.keys(asteroids).map((n) => 'minor-' + n + '.bin')]) {
+	for (const name of [
+		'orientation.bin',
+		'stars.json',
+		'stellar.bin',
+		...Object.keys(asteroids).map((n) => 'minor-' + n + '.bin')
+	]) {
 		const data = readFileSync(new URL(import.meta.resolve('sizuste-ephemeris/data/' + name)));
 		const hash = createHash('sha256').update(data).digest('hex');
 		const file = hash + '.' + name.split('.').at(-1);
