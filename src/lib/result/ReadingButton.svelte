@@ -16,9 +16,18 @@
 		topic = $bindable(),
 		topicName,
 		place,
-		sub
+		sub,
+		focus = true,
+		labels,
+		privacy
 	}: {
 		mode: 'single' | 'pair';
+		/** False where the page picks the topic itself (the map's theme pills): no focus picker over the button. */
+		focus?: boolean;
+		/** Replaces the button's own wording, before and after the reading is written (the map's city reading). */
+		labels?: { get: string; open: string };
+		/** Replaces the disclosure's text, where more than the chart is sent. */
+		privacy?: string;
 		/** Replaces the sub-line under the button (the sky reading names its day there). */
 		sub?: string;
 		topics: readonly T[];
@@ -67,17 +76,21 @@
 			: null
 	);
 	const label = $derived(
-		mode === 'pair'
+		labels
 			? ready
-				? msg.reading.openPair
-				: msg.reading.getPair
-			: who
+				? labels.open
+				: labels.get
+			: mode === 'pair'
 				? ready
-					? msg.people.openReading(who)
-					: msg.people.getReading(who)
-				: ready
-					? msg.reading.open
-					: msg.reading.get
+					? msg.reading.openPair
+					: msg.reading.getPair
+				: who
+					? ready
+						? msg.people.openReading(who)
+						: msg.people.getReading(who)
+					: ready
+						? msg.reading.open
+						: msg.reading.get
 	);
 
 	function read(e: MouseEvent) {
@@ -91,52 +104,54 @@
 	onfocusin={(e) => open && !picker?.contains(e.target as Node) && (open = false)}
 />
 
-<div class="picker" bind:this={picker}>
-	<span id="{id}-label">{msg.result.readingFocus}</span>
-	<button
-		class="trigger"
-		bind:this={trigger}
-		aria-haspopup="menu"
-		aria-expanded={open}
-		aria-labelledby="{id}-label {id}-value"
-		onclick={toggle}
-		onkeydown={(e) => {
-			if (e.key === 'ArrowDown' && !open) {
-				e.preventDefault();
-				toggle();
-			}
-		}}
-	>
-		<span id="{id}-value">{topicName(topic)}</span><span class="caret" aria-hidden="true"></span>
-	</button>
-	{#if open}
-		<div class="menu" role="menu" tabindex="-1" aria-labelledby="{id}-label" onkeydown={navigate}>
-			{#each topics as v}
-				<button
-					role="menuitemradio"
-					aria-checked={topic === v}
-					tabindex="-1"
-					onclick={() => {
-						topic = v;
-						close();
-					}}
-				>
-					{topicName(v)}
-					{#if topic === v}<svg viewBox="0 0 24 24" aria-hidden="true">
-							<path d="M5 12.5l4.5 4.5L19 7.5" />
-						</svg>{/if}
-				</button>
-			{/each}
-		</div>
-	{/if}
-</div>
+{#if focus}
+	<div class="picker" bind:this={picker}>
+		<span id="{id}-label">{msg.result.readingFocus}</span>
+		<button
+			class="trigger"
+			bind:this={trigger}
+			aria-haspopup="menu"
+			aria-expanded={open}
+			aria-labelledby="{id}-label {id}-value"
+			onclick={toggle}
+			onkeydown={(e) => {
+				if (e.key === 'ArrowDown' && !open) {
+					e.preventDefault();
+					toggle();
+				}
+			}}
+		>
+			<span id="{id}-value">{topicName(topic)}</span><span class="caret" aria-hidden="true"></span>
+		</button>
+		{#if open}
+			<div class="menu" role="menu" tabindex="-1" aria-labelledby="{id}-label" onkeydown={navigate}>
+				{#each topics as v}
+					<button
+						role="menuitemradio"
+						aria-checked={topic === v}
+						tabindex="-1"
+						onclick={() => {
+							topic = v;
+							close();
+						}}
+					>
+						{topicName(v)}
+						{#if topic === v}<svg viewBox="0 0 24 24" aria-hidden="true">
+								<path d="M5 12.5l4.5 4.5L19 7.5" />
+							</svg>{/if}
+					</button>
+				{/each}
+			</div>
+		{/if}
+	</div>
+{/if}
 <button type="button" class="primary" onclick={read}>
 	<span>
-		{mode === 'pair' || ready || who || sub ? label : msg.actions.free}{#if sub}<small>{sub}</small>{/if}
+		{labels || mode === 'pair' || ready || who || sub ? label : msg.actions.free}{#if sub}<small>{sub}</small>{/if}
 	</span>
 	<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6" /></svg>
 </button>
-<ReadingPrivacy text={msg.reading.privacy} />
+<ReadingPrivacy text={privacy ?? msg.reading.privacy} />
 
 <style>
 	.picker {

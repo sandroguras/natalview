@@ -1,6 +1,6 @@
 // A finished AI reading as JSON, for the Telegram bot: the chart is cast here from the birth details, then the same
 // prompt, scanner and cleaning as the page's reading. Nothing is stored, and nothing about the request is logged.
-import { initEphemeris } from '$lib/astro/ephemeris';
+import { initCharts } from '$lib/astro/ephemeris';
 import { findCrossAspects } from '$lib/astro/synastry';
 import type { Chart } from '$lib/astro/types';
 import { PAIR_TOPICS, type PairTopic } from '$lib/content/pair';
@@ -54,7 +54,8 @@ export async function handleChartReading(raw: string, auth: string | null, deps:
 	const { mode, topic, lang } = body;
 	const people = mode === 'single' ? [body.person] : mode === 'pair' ? [body.a, body.b] : null;
 	if (!people) return BAD();
-	if (mode === 'single' ? !READING_TOPICS.includes(topic as ReadingTopic) : !PAIR_TOPICS.includes(topic as PairTopic)) return BAD();
+	if (mode === 'single' ? !READING_TOPICS.includes(topic as ReadingTopic) : !PAIR_TOPICS.includes(topic as PairTopic))
+		return BAD();
 	const reqs = people.map((p) => (isObject(p) ? parseChartRequest({ ...p, lang }) : null));
 	if (reqs.some((r) => !r)) return BAD();
 	if (deps.off) return json(503, { error: 'unavailable' });
@@ -62,7 +63,7 @@ export async function handleChartReading(raw: string, auth: string | null, deps:
 	let prompt: Prompt;
 	let locale;
 	try {
-		await initEphemeris();
+		await initCharts(...reqs.map((r) => r!));
 		const charts: Chart[] = [];
 		for (const r of reqs) {
 			const cast = castRequest(r!);
@@ -72,7 +73,13 @@ export async function handleChartReading(raw: string, auth: string | null, deps:
 		locale = reqs[0]!.lang;
 		if (mode === 'single') prompt = buildPrompt(singleRequest(charts[0], topic as ReadingTopic, locale));
 		else {
-			const req = pairRequest(charts[0], charts[1], findCrossAspects(charts[0], charts[1]), topic as PairTopic, locale);
+			const req = pairRequest(
+				charts[0],
+				charts[1],
+				findCrossAspects(charts[0], charts[1]),
+				topic as PairTopic,
+				locale
+			);
 			if (req.mode !== 'pair') throw new Error('not a pair');
 			prompt = buildPrompt(req, pairNames(req.a, req.b, await loadMessages(locale)));
 		}
@@ -88,7 +95,10 @@ export async function handleChartReading(raw: string, auth: string | null, deps:
 		if (!reading) return json(503, { error: 'unavailable' });
 		return json(200, {
 			status: 'ok',
-			reading: { sections: reading.sections.map((s) => cleanSection(s, locale)), summary: cleanReadingText(reading.summary, locale) }
+			reading: {
+				sections: reading.sections.map((s) => cleanSection(s, locale)),
+				summary: cleanReadingText(reading.summary, locale)
+			}
 		});
 	} catch (err) {
 		logFailure('reading model', err);

@@ -2,6 +2,9 @@ import type { Messages } from '../index';
 
 /** Key paths that are rightly identical to English in this language (e.g. a planet name). */
 export const sameAsEnglish: string[] = [
+	// These aspect names and terms have the same spelling in both languages.
+	'patterns.yod',
+
 	'bodies.vesta',
 	'bodies.juno',
 	'bodies.ceres',
@@ -24,7 +27,13 @@ export const sameAsEnglish: string[] = [
 	'astro.kindShort.asc',
 	'astro.kindShort.dsc',
 	'astro.kindShort.mc',
-	'astro.kindShort.ic'
+	'astro.kindShort.ic',
+	'dayDashboard.eclipses.title',
+	'dayDashboard.eclipses.total',
+	'dayDashboard.eclipses.penumbral',
+	'dayDashboard.observer.north',
+	'dayDashboard.observer.south',
+	'wheelLayers.vedic'
 ];
 
 /** Portuguese counts: 1 is singular, everything else (including 0) plural. */
@@ -315,6 +324,311 @@ const pt: Messages = {
 		orb: (orb: string) => `orbe ${orb}`,
 		house: (n: number) => `casa ${n}`
 	},
+	patterns: {
+		title: 'Padrões de aspectos',
+		empty: 'Nenhum padrão encontrado com estas configurações.',
+		minor: 'Orbe de aspectos menores',
+		off: 'Não',
+		method: 'Do Sol a Plutão. Os aspectos maiores usam as configurações do seu mapa. Os ângulos adicionais são 72°, 135°, 144° e 150°.',
+		orb: 'Orbe',
+		aspect: 'Aspecto',
+		grandTrine: 'Grande trígono',
+		tSquare: 'Quadratura T',
+		grandCross: 'Grande cruz',
+		yod: 'Yod',
+		kite: 'Pipa',
+		mysticRectangle: 'Retângulo místico',
+		pentagram: 'Pentagrama',
+		hexagram: 'Hexagrama',
+		minorTrine: 'Pequeno trígono',
+		cradle: 'Berço',
+		hammer: 'Martelo de Thor',
+		boomerang: 'Bumerangue',
+		wedge: 'Cunha'
+	},
+	returns: {
+		title: 'Retornos planetários',
+		planet: 'Planeta',
+		anchor: 'Buscar em torno de',
+		earlier: 'Retornos anteriores',
+		later: 'Retornos posteriores',
+		searching: 'Buscando retornos…',
+		empty: 'Nenhum retorno encontrado neste intervalo.',
+		failure: 'Não foi possível calcular os retornos. Tente outra data.',
+		approximate:
+			'Hora de nascimento desconhecida. Os horários dos retornos são aproximados. As casas e os ângulos estão ocultos.',
+		method: 'Cada passagem marca um retorno à longitude natal. Os mapas usam o local de nascimento. Os horários estão em UTC.',
+		direct: 'Movimento direto',
+		retrograde: 'Movimento retrógrado',
+		natal: 'Mapa natal',
+		both: 'Ambos',
+		returned: 'Mapa de retorno'
+	},
+	releasing: {
+		earlier: 'Período anterior',
+		later: 'Próximo período',
+		title: 'Liberação zodiacal',
+		spirit: 'Lote do Espírito',
+		fortune: 'Lote da Fortuna',
+		level: 'Nível',
+		bond: 'Liberação do vínculo',
+		year: 'Duração do ano',
+		days: 'dias',
+		method: 'Cada linha divide o período selecionado acima dela. Escolha um signo para ir ao seu primeiro minuto.',
+		chart: 'Céu no momento selecionado',
+		outside: 'O momento selecionado está fora do intervalo das efemérides.',
+		unknown: 'Informe a hora de nascimento para ver os períodos e o céu em um momento selecionado.'
+	},
+	firdaria: {
+		title: 'Firdaria',
+		day: 'Nascimento diurno',
+		night: 'Nascimento noturno',
+		order: 'Ordem noturna',
+		early: 'Nodos após Marte',
+		late: 'Nodos após Mercúrio',
+		major: 'Período maior',
+		minor: 'Subperíodo',
+		method: 'O ciclo se repete a cada 75 anos. Cada período planetário tem sete partes iguais. Os nodos lunares não têm subperíodos.',
+		north: 'Nodo Norte',
+		south: 'Nodo Sul'
+	},
+	dayDashboard: {
+		calendar: {
+			title: 'Calendários',
+			maya: 'Maia',
+			more: 'Mais calendários',
+			personal: 'Dia pessoal',
+			method: 'Como é calculado',
+			explain:
+				'Some os algarismos do seu mês e dia de nascimento aos da data selecionada. Repita até restar um só algarismo.',
+			numerology: 'Numerologia',
+			civil: 'Mudança de data à meia-noite · Calendário islâmico civil'
+		},
+		patterns: {
+			rose: 'Rosa dos planetas',
+			threads: 'Fios do tempo',
+			earth: 'Terra',
+			sun: 'Sol',
+			projection: 'Ponto de observação',
+			rotation: 'Rotação',
+			tilt: 'Inclinação',
+			approaches: 'Maiores aproximações',
+			reset: 'Redefinir a visualização',
+			roseHelp: 'Oito anos de movimento. Selecione uma aproximação para mover o relógio até esse momento.',
+			threadHelp: 'Arraste para os lados para girar ou na vertical para se mover no tempo.',
+			threadsDate: 'Data selecionada',
+			distance: 'Distância da Terra em UA'
+		},
+		differentHouse: 'Planetas noutra casa',
+		birthDate: 'Data de nascimento',
+		title: 'Painel do dia',
+		active: 'Aspectos ativos',
+		upcoming: 'Trânsitos exatos · de Júpiter a Plutão',
+		empty: 'Nenhum trânsito exato nos próximos 365 dias.',
+		life: 'Dias desde o nascimento',
+		illuminated: 'Iluminada',
+		balance: 'Equilíbrio dos aspectos',
+		none: 'Nenhum',
+		nextYear: 'Próximos 365 dias',
+		stations: 'Mudanças de direção',
+		houses: 'Planetas lentos nas casas natais',
+		direct: 'Direto',
+		retrograde: 'Retrógrado',
+		unknownHouses: 'É preciso ter a hora de nascimento para mostrar as casas natais.',
+		noChanges: 'Nenhuma mudança neste período',
+		eclipses: {
+			title: 'Eclipses',
+			note: 'Máximo global · A visibilidade depende do local',
+			solar: 'Eclipse solar',
+			lunar: 'Eclipse lunar',
+			total: 'Total',
+			partial: 'Parcial',
+			annular: 'Anular',
+			hybrid: 'Híbrido',
+			penumbral: 'Penumbral',
+			empty: 'Nenhum eclipse neste período'
+		},
+		observer: {
+			sky: 'Céu local',
+			place: 'Local do mapa',
+			hour: 'Hora planetária',
+			rise: 'Nascer do sol',
+			set: 'Pôr do sol',
+			day: 'Dia',
+			night: 'Noite',
+			above: 'Acima do horizonte',
+			below: 'Abaixo do horizonte',
+			altitude: 'Altura',
+			azimuth: 'Azimute',
+			north: 'N',
+			south: 'S',
+			east: 'L',
+			west: 'O',
+			unavailable: 'Para calcular as horas planetárias, o sol precisa nascer e se pôr no ciclo diário.',
+			note: 'Horizonte geométrico · Sem refração nem relevo'
+		}
+	},
+	wheelView: {
+		zoomIn: 'Ampliar',
+		zoomOut: 'Reduzir',
+		fit: 'Redefinir visualização',
+		pan: 'Arraste ou use as setas do teclado para mover.',
+		inward: 'Mover para dentro',
+		outward: 'Mover para fora',
+		order: 'Ordem das camadas',
+		appearance: 'Aparência',
+		classic: 'Clássico',
+		luminous: 'Luminoso',
+		contrast: 'Contraste'
+	},
+	wheelLayers: {
+		title: 'Camadas da mandala',
+		gates: 'Desenho Humano',
+		numerology: 'Numerologia',
+		chinese: 'Zodíaco chinês',
+		hebrew: 'Meses hebraicos',
+		vedic: 'Nakshatras',
+		tarot: 'Decanatos do tarô',
+		reset: 'Limpar camadas',
+		unavailable: 'Indisponível',
+		animals: [
+			'Tigre',
+			'Coelho',
+			'Dragão',
+			'Serpente',
+			'Cavalo',
+			'Cabra',
+			'Macaco',
+			'Galo',
+			'Cão',
+			'Porco',
+			'Rato',
+			'Boi'
+		],
+		suits: ['Paus', 'Ouros', 'Espadas', 'Copas']
+	},
+	timingTools: {
+		pin: 'Fixar',
+		pinned: 'Fixados',
+		pinPanel: 'Fixar painel',
+		unpinPanel: 'Desafixar painel',
+		iconsOnly: 'Só ícones',
+		paneWidth: 'Largura do painel principal',
+		paneHeight: 'Altura da prévia superior',
+		paneReset:
+			'Arraste ou use as teclas de seta para redimensionar. Clique duas vezes ou pressione Enter para redefinir.',
+		showLabels: 'Mostrar rótulos',
+		tools: 'Ferramentas de tempo',
+		settings: 'Configurações do mapa',
+		periods: 'Períodos',
+		explore: 'Explorar',
+		display: 'Exibição',
+		planet: 'Planeta selecionado'
+	},
+	timingFocus: {
+		title: 'Visualização principal',
+		all: 'Visão geral',
+		bands: 'Linhas do tempo',
+		tunnel: 'Túnel',
+		wheel: 'Mandala'
+	},
+	tunnel: {
+		title: 'Túnel de trânsitos',
+		rotate: 'Girar o túnel',
+		reset: 'Redefinir a rotação',
+		span: 'Intervalo de tempo',
+		help: 'Arraste para girar. Selecione um anel para mudar a data.',
+		unavailable: 'O túnel não está disponível para esta data.'
+	},
+	angleTracks: {
+		title: 'Ângulos no local de nascimento',
+		earlier: 'Mudança de signo anterior',
+		later: 'Próxima mudança de signo',
+		back: 'Voltar um minuto',
+		forward: 'Avançar um minuto',
+		span: 'Intervalo de tempo',
+		local: 'Hora local',
+		zoomIn: 'Ampliar',
+		zoomOut: 'Reduzir',
+		play: 'Reproduzir',
+		pause: 'Pausar',
+		hide: 'Ocultar linhas do tempo',
+		show: 'Mostrar linhas do tempo',
+		speed: 'Minutos por segundo'
+	},
+	election: {
+		title: 'Encontrar um momento',
+		help: 'Todas as condições devem ser atendidas no local de nascimento. Os horários estão em UTC. Os resultados mostram o primeiro e o último minuto inteiro correspondente.',
+		sign: 'Signo do zodíaco',
+		aspect: 'Aspecto',
+		motion: 'Movimento',
+		phase: 'Fase da Lua',
+		horizon: 'Horizonte',
+		house: 'Casa de signo inteiro',
+		above: 'Acima do horizonte',
+		below: 'Abaixo do horizonte',
+		retro: 'Retrógrado',
+		direct: 'Direto',
+		waxing: 'Crescente',
+		waning: 'Minguante',
+		body: 'Planeta',
+		other: 'Segundo planeta',
+		orb: 'Orbe',
+		condition: 'Condição',
+		remove: 'Remover',
+		add: 'Adicionar condição',
+		search: 'Buscar',
+		cancel: 'Cancelar',
+		empty: 'Nenhum minuto correspondente.',
+		failure: 'Verifique as condições e tente novamente.',
+		more: 'Mostrar mais',
+		days: 'Dias',
+		start: 'Início',
+		limit: 'A busca por casas de signo inteiro está disponível até 60° de latitude.',
+		results: 'Momentos correspondentes',
+		open: 'Ver o céu'
+	},
+	directions: {
+		sky: 'Céu',
+		progressed: 'Progressões secundárias',
+		arc: 'Arco solar',
+		method: 'Método do mapa',
+		progressedInfo:
+			'Um dia após o nascimento representa 365,2422 dias de vida. Os ângulos usam a hora progredida no local de nascimento.',
+		arcInfo:
+			'Cada ponto natal e cada cúspide avança conforme a variação da longitude do Sol no intervalo progredido.',
+		epoch: 'Momento progredido',
+		amount: 'Arco solar',
+		unknown:
+			'Hora de nascimento desconhecida. As posições usam uma hora estimada. A Lua pode mudar de signo. Os ângulos e as casas são omitidos.'
+	},
+	profections: {
+		overview: 'Visão geral dos períodos',
+		zoom: 'Escala de tempo',
+		title: 'Profecções anuais',
+		age: 'Idade',
+		ruler: 'Regente do ano',
+		months: 'Profecções mensais',
+		cycle: 'Ciclo de 12 anos',
+		previous: 'Ano anterior',
+		next: 'Próximo ano',
+		current: 'Ano atual',
+		unknown: 'Insira uma hora de nascimento para calcular as profecções anuais.',
+		method: 'Cada aniversário avança um signo inteiro a partir do Ascendente. O ano começa na hora de nascimento em UTC. Os períodos mensais dividem o ano em doze partes iguais.',
+		leap: 'Em anos sem 29 de fevereiro, o período começa em 28 de fevereiro.',
+		monthRuler: 'Regente do mês',
+		before: 'As profecções começam no nascimento.'
+	},
+	workspace: {
+		invalidLink: 'Não foi possível abrir o link do mapa. Insira novamente os dados de nascimento.',
+		title: 'Área de trabalho de períodos',
+		sample: 'Mapa de exemplo',
+		edit: 'Editar dados de nascimento',
+		open: 'Abrir a área de períodos',
+		explorer: 'Explorador do tempo',
+		openExplorer: 'Abrir o explorador do tempo',
+		frameError: 'Não foi possível carregar o explorador. Recarregue a página ou abra a área de períodos.'
+	},
 	headings: {
 		chartData: 'Dados do mapa',
 		toTable: 'Ir para a tabela de dados do mapa'
@@ -345,11 +659,12 @@ const pt: Messages = {
 		timeUnknown: 'hora desconhecida',
 		/** Small line above the site's address in the picture's top-right corner. */
 		generatedOn: 'Gerado em',
-		footer: 'Calculado com Swiss Ephemeris  ·  natalview.com'
+		footer: 'Cálculo  ·  Sizuste  ·  natalview.com'
 	},
 	footer: {
 		source: 'Código aberto (AGPL-3.0)',
 		places: 'Locais: GeoNames (CC BY 4.0)',
+		engine: 'Cálculos com',
 		siteBy: 'Site criado por',
 		bot: 'Bot do Telegram'
 	},
@@ -871,7 +1186,7 @@ const pt: Messages = {
 			},
 			{
 				q: 'Qual é a precisão do mapa?',
-				a: 'As posições vêm da Swiss Ephemeris, os mesmos dados usados por softwares profissionais de astrologia, para o minuto e o local exatos do seu nascimento, com o fuso horário e o horário de verão daquela data.'
+				a: 'Usamos o Sizuste para calcular as posições dos planetas e as casas. Consideramos a hora e o local de nascimento, o fuso horário e o horário de verão em vigor naquele dia.'
 			},
 			{
 				q: 'Meus dados de nascimento ficam salvos?',

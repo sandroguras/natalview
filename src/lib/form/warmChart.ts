@@ -1,4 +1,4 @@
-import { initEphemeris } from '$lib/astro/ephemeris';
+import { initCharts, initEphemeris } from '$lib/astro/ephemeris';
 
 /** Warm the calculator once when a visitor starts filling a form. A cast always awaits
  * initialization itself, including when a shared link skips the form or a download failed. */
@@ -12,7 +12,7 @@ export function warmChart(ready?: () => void, startMap?: () => void) {
 			if (!(event.target instanceof Element && event.target.closest('form'))) return;
 			stop();
 			startMap?.();
-			void initEphemeris().then(ready, () => {});
+			void (startMap ? initEphemeris() : initCharts()).then(ready, () => {});
 		}
 		panel.addEventListener('focusin', begin);
 		panel.addEventListener('pointerdown', begin);

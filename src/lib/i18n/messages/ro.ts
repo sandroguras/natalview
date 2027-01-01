@@ -2,6 +2,15 @@ import type { Messages } from '../index';
 
 /** Key paths that are rightly identical to English in this language (e.g. a planet name). */
 export const sameAsEnglish: string[] = [
+	// These aspect names and terms have the same spelling in both languages.
+	'patterns.orb',
+	'patterns.aspect',
+	'patterns.yod',
+	'dayDashboard.direct',
+	'dayDashboard.observer.north',
+	'dayDashboard.observer.south',
+	'dayDashboard.observer.east',
+
 	'bodies.vesta',
 	'bodies.juno',
 	'bodies.pallas',
@@ -33,7 +42,12 @@ export const sameAsEnglish: string[] = [
 	'astro.kindShort.asc',
 	'astro.kindShort.dsc',
 	'astro.kindShort.mc',
-	'astro.kindShort.ic'
+	'astro.kindShort.ic',
+	// "Contrast": the same word in Romanian.
+	'wheelView.contrast',
+	'wheelLayers.gates',
+	// "Dragon": the same word in Romanian.
+	'wheelLayers.animals[2]'
 ];
 
 /** Romanian counts: 1 punct, 2–19 puncte, 20 de puncte (Intl: one, few, other). */
@@ -327,6 +341,311 @@ const ro: Messages = {
 		orb: (orb: string) => `orb ${orb}`,
 		house: (n: number) => `casa ${n}`
 	},
+	patterns: {
+		title: 'Configurații de aspecte',
+		empty: 'Nicio configurație găsită cu aceste setări.',
+		minor: 'Orb aspecte minore',
+		off: 'Oprit',
+		method: 'De la Soare la Pluto. Aspectele majore folosesc setările hărții tale. Unghiurile suplimentare sunt 72°, 135°, 144° și 150°.',
+		orb: 'Orb',
+		aspect: 'Aspect',
+		grandTrine: 'Marele trigon',
+		tSquare: 'Careu în T',
+		grandCross: 'Marea cruce',
+		yod: 'Yod',
+		kite: 'Zmeu',
+		mysticRectangle: 'Dreptunghi mistic',
+		pentagram: 'Pentagramă',
+		hexagram: 'Hexagramă',
+		minorTrine: 'Trigon mic',
+		cradle: 'Leagăn',
+		hammer: 'Ciocanul lui Thor',
+		boomerang: 'Bumerang',
+		wedge: 'Pană'
+	},
+	returns: {
+		title: 'Reveniri planetare',
+		planet: 'Planetă',
+		anchor: 'Caută în jurul datei',
+		earlier: 'Reveniri anterioare',
+		later: 'Reveniri ulterioare',
+		searching: 'Se caută revenirile…',
+		empty: 'Nu s-au găsit reveniri în acest interval.',
+		failure: 'Revenirile nu au putut fi calculate. Încearcă altă dată.',
+		approximate:
+			'Ora nașterii este necunoscută. Orele revenirilor sunt aproximative. Casele și unghiurile sunt ascunse.',
+		method: 'Fiecare trecere marchează o revenire la longitudinea natală. Hărțile folosesc locul nașterii. Orele sunt în UTC.',
+		direct: 'Mișcare directă',
+		retrograde: 'Mișcare retrogradă',
+		natal: 'Harta natală',
+		both: 'Ambele',
+		returned: 'Harta revenirii'
+	},
+	releasing: {
+		earlier: 'Perioada anterioară',
+		later: 'Perioada următoare',
+		title: 'Eliberare zodiacală',
+		spirit: 'Lotul Spiritului',
+		fortune: 'Lotul Fortunei',
+		level: 'Nivel',
+		bond: 'Desfacerea legăturii',
+		year: 'Durata anului',
+		days: 'zile',
+		method: 'Fiecare rând împarte perioada selectată de deasupra. Alege un semn pentru a trece la primul său minut.',
+		chart: 'Cerul la momentul selectat',
+		outside: 'Momentul selectat este în afara intervalului efemeridelor.',
+		unknown: 'Introdu ora nașterii pentru a vedea perioadele și cerul la un moment selectat.'
+	},
+	firdaria: {
+		title: 'Firdaria',
+		day: 'Naștere diurnă',
+		night: 'Naștere nocturnă',
+		order: 'Ordine nocturnă',
+		early: 'Nodurile după Marte',
+		late: 'Nodurile după Mercur',
+		major: 'Perioadă majoră',
+		minor: 'Subperioadă',
+		method: 'Ciclul se repetă la fiecare 75 de ani. Fiecare perioadă planetară are șapte părți egale. Nodurile lunare nu au subperioade.',
+		north: 'Nodul Nord',
+		south: 'Nodul Sud'
+	},
+	dayDashboard: {
+		calendar: {
+			title: 'Calendare',
+			maya: 'Mayaș',
+			more: 'Mai multe calendare',
+			personal: 'Ziua personală',
+			method: 'Cum se calculează',
+			explain:
+				'Adună cifrele lunii și zilei tale de naștere cu cele ale datei selectate. Repetă până rămâne o singură cifră.',
+			numerology: 'Numerologie',
+			civil: 'Data se schimbă la miezul nopții · Calendar islamic civil'
+		},
+		patterns: {
+			rose: 'Roza planetelor',
+			threads: 'Firele timpului',
+			earth: 'Pământ',
+			sun: 'Soare',
+			projection: 'Punct de observare',
+			rotation: 'Rotație',
+			tilt: 'Înclinare',
+			approaches: 'Apropieri maxime',
+			reset: 'Resetează vizualizarea',
+			roseHelp: 'Opt ani de mișcare. Selectează o apropiere pentru a muta ceasul la acel moment.',
+			threadHelp: 'Trage în lateral pentru a roti sau pe verticală pentru a te deplasa în timp.',
+			threadsDate: 'Data selectată',
+			distance: 'Distanța față de Pământ în UA'
+		},
+		differentHouse: 'Planete în altă casă',
+		birthDate: 'Data nașterii',
+		title: 'Panoul zilei',
+		active: 'Aspecte active',
+		upcoming: 'Tranzite exacte · de la Jupiter la Pluto',
+		empty: 'Niciun tranzit exact în următoarele 365 de zile.',
+		life: 'Zile de la naștere',
+		illuminated: 'Iluminată',
+		balance: 'Echilibrul aspectelor',
+		none: 'Niciunul',
+		nextYear: 'Următoarele 365 de zile',
+		stations: 'Schimbări de direcție',
+		houses: 'Planete lente în casele natale',
+		direct: 'Direct',
+		retrograde: 'Retrograd',
+		unknownHouses: 'Pentru a afișa casele natale este nevoie de ora nașterii.',
+		noChanges: 'Nicio schimbare în această perioadă',
+		eclipses: {
+			title: 'Eclipse',
+			note: 'Maxim global · Vizibilitatea depinde de loc',
+			solar: 'Eclipsă de Soare',
+			lunar: 'Eclipsă de Lună',
+			total: 'Totală',
+			partial: 'Parțială',
+			annular: 'Inelară',
+			hybrid: 'Hibridă',
+			penumbral: 'Penumbrală',
+			empty: 'Nicio eclipsă în această perioadă'
+		},
+		observer: {
+			sky: 'Cerul local',
+			place: 'Locul hărții',
+			hour: 'Oră planetară',
+			rise: 'Răsărit',
+			set: 'Apus',
+			day: 'Zi',
+			night: 'Noapte',
+			above: 'Deasupra orizontului',
+			below: 'Sub orizont',
+			altitude: 'Înălțime',
+			azimuth: 'Azimut',
+			north: 'N',
+			south: 'S',
+			east: 'E',
+			west: 'V',
+			unavailable: 'Pentru orele planetare, soarele trebuie să răsară și să apună în ciclul zilnic.',
+			note: 'Orizont geometric · Fără refracție sau relief'
+		}
+	},
+	wheelView: {
+		zoomIn: 'Mărește',
+		zoomOut: 'Micșorează',
+		fit: 'Resetează vizualizarea',
+		pan: 'Trage sau folosește tastele săgeți pentru a deplasa vizualizarea.',
+		inward: 'Mută spre interior',
+		outward: 'Mută spre exterior',
+		order: 'Ordinea straturilor',
+		appearance: 'Aspect vizual',
+		classic: 'Clasic',
+		luminous: 'Luminos',
+		contrast: 'Contrast'
+	},
+	wheelLayers: {
+		title: 'Straturile roții',
+		gates: 'Human Design',
+		numerology: 'Numerologie',
+		chinese: 'Zodiac chinezesc',
+		hebrew: 'Luni ebraice',
+		vedic: 'Nakshatre',
+		tarot: 'Decanii tarotului',
+		reset: 'Șterge straturile',
+		unavailable: 'Indisponibil',
+		animals: [
+			'Tigru',
+			'Iepure',
+			'Dragon',
+			'Șarpe',
+			'Cal',
+			'Capră',
+			'Maimuță',
+			'Cocoș',
+			'Câine',
+			'Porc',
+			'Șobolan',
+			'Bivol'
+		],
+		suits: ['Bâte', 'Monede', 'Spade', 'Cupe']
+	},
+	timingTools: {
+		pin: 'Fixează',
+		pinned: 'Fixate',
+		pinPanel: 'Fixează panoul',
+		unpinPanel: 'Anulează fixarea panoului',
+		iconsOnly: 'Doar pictograme',
+		paneWidth: 'Lățimea panoului principal',
+		paneHeight: 'Înălțimea previzualizării de sus',
+		paneReset:
+			'Trage sau folosește tastele săgeți pentru a redimensiona. Dă dublu clic sau apasă Enter pentru a reseta.',
+		showLabels: 'Afișează etichetele',
+		tools: 'Instrumente de timp',
+		settings: 'Setările hărții',
+		periods: 'Perioade',
+		explore: 'Explorează',
+		display: 'Afișare',
+		planet: 'Planeta selectată'
+	},
+	timingFocus: {
+		title: 'Vizualizare principală',
+		all: 'Ansamblu',
+		bands: 'Cronologii',
+		tunnel: 'Tunel',
+		wheel: 'Roată'
+	},
+	tunnel: {
+		title: 'Tunelul tranzitelor',
+		rotate: 'Rotește tunelul',
+		reset: 'Resetează rotația',
+		span: 'Interval de timp',
+		help: 'Trage pentru a roti. Selectează un inel pentru a schimba data.',
+		unavailable: 'Tunelul nu este disponibil pentru această dată.'
+	},
+	angleTracks: {
+		title: 'Unghiuri la locul nașterii',
+		earlier: 'Schimbarea de semn anterioară',
+		later: 'Următoarea schimbare de semn',
+		back: 'Înapoi un minut',
+		forward: 'Înainte un minut',
+		span: 'Interval de timp',
+		local: 'Ora locală',
+		zoomIn: 'Mărește',
+		zoomOut: 'Micșorează',
+		play: 'Redă',
+		pause: 'Pauză',
+		hide: 'Ascunde cronologiile',
+		show: 'Arată cronologiile',
+		speed: 'Minute pe secundă'
+	},
+	election: {
+		title: 'Găsește un moment',
+		help: 'Toate condițiile trebuie îndeplinite la locul nașterii. Orele sunt în UTC. Rezultatele arată primul și ultimul minut întreg care corespund.',
+		sign: 'Semn zodiacal',
+		aspect: 'Aspect planetar',
+		motion: 'Mișcare',
+		phase: 'Faza Lunii',
+		horizon: 'Orizont',
+		house: 'Casă în semne întregi',
+		above: 'Deasupra orizontului',
+		below: 'Sub orizont',
+		retro: 'Retrograd',
+		direct: 'Mișcare directă',
+		waxing: 'În creștere',
+		waning: 'În descreștere',
+		body: 'Planetă',
+		other: 'A doua planetă',
+		orb: 'Orb admis',
+		condition: 'Condiție',
+		remove: 'Elimină',
+		add: 'Adaugă o condiție',
+		search: 'Caută',
+		cancel: 'Anulează',
+		empty: 'Niciun minut corespunzător.',
+		failure: 'Verifică condițiile și încearcă din nou.',
+		more: 'Arată mai mult',
+		days: 'Zile',
+		start: 'Început',
+		limit: 'Căutarea după case în semne întregi este disponibilă până la latitudinea de 60°.',
+		results: 'Momente potrivite',
+		open: 'Arată cerul'
+	},
+	directions: {
+		sky: 'Cer',
+		progressed: 'Progresii secundare',
+		arc: 'Arc solar',
+		method: 'Metoda hărții',
+		progressedInfo:
+			'O zi după naștere reprezintă 365,2422 de zile de viață. Unghiurile folosesc ora progresată la locul nașterii.',
+		arcInfo:
+			'Fiecare punct natal și fiecare cuspidă avansează cu variația longitudinii Soarelui în intervalul progresat.',
+		epoch: 'Moment progresat',
+		amount: 'Arc solar',
+		unknown:
+			'Ora nașterii este necunoscută. Pozițiile folosesc o oră estimată. Luna poate schimba semnul. Unghiurile și casele sunt omise.'
+	},
+	profections: {
+		overview: 'Privire de ansamblu asupra perioadelor',
+		zoom: 'Scară de timp',
+		title: 'Profecții anuale',
+		age: 'Vârstă',
+		ruler: 'Guvernatorul anului',
+		months: 'Profecții lunare',
+		cycle: 'Ciclu de 12 ani',
+		previous: 'Anul anterior',
+		next: 'Anul următor',
+		current: 'Anul curent',
+		unknown: 'Introdu o oră a nașterii pentru a calcula profecțiile anuale.',
+		method: 'La fiecare zi de naștere se avansează cu un semn întreg, pornind de la Ascendent. Anul începe la ora nașterii în UTC. Perioadele lunare îl împart în douăsprezece părți egale.',
+		leap: 'În anii fără 29 februarie, perioada începe pe 28 februarie.',
+		monthRuler: 'Guvernatorul lunii',
+		before: 'Profecțiile încep la naștere.'
+	},
+	workspace: {
+		invalidLink: 'Linkul către hartă nu a putut fi deschis. Introdu din nou datele nașterii.',
+		title: 'Spațiul de lucru pentru perioade',
+		sample: 'Hartă exemplu',
+		edit: 'Editează datele nașterii',
+		open: 'Deschide spațiul pentru perioade',
+		explorer: 'Exploratorul timpului',
+		openExplorer: 'Deschide exploratorul timpului',
+		frameError: 'Exploratorul nu a putut fi încărcat. Reîncarcă pagina sau deschide spațiul pentru perioade.'
+	},
 	headings: {
 		chartData: 'Datele hărții',
 		toTable: 'Derulează la tabelul cu datele hărții'
@@ -357,11 +676,12 @@ const ro: Messages = {
 		timeUnknown: 'oră necunoscută',
 		/** Small line above the site's address in the picture's top-right corner. */
 		generatedOn: 'Generat pe',
-		footer: 'Calculat cu Swiss Ephemeris  ·  natalview.com'
+		footer: 'Calcul  ·  Sizuste  ·  natalview.com'
 	},
 	footer: {
 		source: 'Cod deschis (AGPL-3.0)',
 		places: 'Localități: GeoNames (CC BY 4.0)',
+		engine: 'Calcule cu',
 		siteBy: 'Site creat de',
 		bot: 'Bot pe Telegram'
 	},
@@ -878,7 +1198,7 @@ const ro: Messages = {
 			},
 			{
 				q: 'Cât de exactă este harta?',
-				a: 'Pozițiile provin din Swiss Ephemeris, aceleași date pe care le folosesc programele profesionale de astrologie, pentru minutul și locul exact al nașterii tale, cu fusul orar și ora de vară din acea zi.'
+				a: 'Calculăm pozițiile planetelor și casele cu Sizuste. Ținem cont de ora și locul nașterii, de fusul orar și de ora de vară din acea zi.'
 			},
 			{
 				q: 'Datele mele de naștere sunt stocate?',

@@ -13,3 +13,6 @@ static/sweph/
 .env*
 # The template with empty values, so everyone knows which settings exist.
 !.env.example
+
+# Generated from the Time Explorer sources during predev and prebuild.
+static/time-explorer.html

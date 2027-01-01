@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { initEphemeris } from '$lib/astro/ephemeris';
+	import { initCharts } from '$lib/astro/ephemeris';
 	import { skyAt, type SkyPoint } from '$lib/astro/transits';
 	import { jdNow } from '$lib/vedic/dashaView';
 	import type { Zodiac } from '$lib/astro/types';
@@ -52,7 +52,7 @@
 			cancelAnimationFrame(raf);
 			if (visible) raf = requestAnimationFrame(frame);
 		});
-		void Promise.all([import('./orrery'), initEphemeris()])
+		void Promise.all([import('./orrery'), initCharts()])
 			.then(([{ createOrrery }]) => {
 				if (stopped || targets.length) return;
 				// A reduced-motion frame must redraw once the Earth texture arrives.

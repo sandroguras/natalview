@@ -3,16 +3,34 @@
 // with the ayanamsa of its own moment, as sidereal and Vedic astrology do.
 import { separation } from './aspects';
 import { houseOf } from './chart';
-import { bodyPosition } from './ephemeris';
+import { bodyPosition, positionsFor } from './ephemeris';
 import type { AspectType, Chart, Zodiac } from './types';
 
-export type RingBody = 'sun' | 'moon' | 'mercury' | 'venus' | 'mars' | 'jupiter' | 'saturn' | 'uranus' | 'neptune' | 'pluto';
-export const RING_BODIES: readonly RingBody[] = ['sun', 'moon', 'mercury', 'venus', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune', 'pluto'];
+export type RingBody =
+	'sun' | 'moon' | 'mercury' | 'venus' | 'mars' | 'jupiter' | 'saturn' | 'uranus' | 'neptune' | 'pluto';
+export const RING_BODIES: readonly RingBody[] = [
+	'sun',
+	'moon',
+	'mercury',
+	'venus',
+	'mars',
+	'jupiter',
+	'saturn',
+	'uranus',
+	'neptune',
+	'pluto'
+];
 
 /** The slow planets: their contacts last weeks to years, so they are the ones listed and drawn on the timeline. */
 export type TransitBody = 'jupiter' | 'saturn' | 'uranus' | 'neptune' | 'pluto';
 export const TRANSIT_BODIES: readonly TransitBody[] = ['jupiter', 'saturn', 'uranus', 'neptune', 'pluto'];
-export const TRANSIT_ORBS: Record<TransitBody, number> = { jupiter: 2, saturn: 2, uranus: 1.5, neptune: 1.5, pluto: 1.5 };
+export const TRANSIT_ORBS: Record<TransitBody, number> = {
+	jupiter: 2,
+	saturn: 2,
+	uranus: 1.5,
+	neptune: 1.5,
+	pluto: 1.5
+};
 
 export type NatalTarget = 'sun' | 'moon' | 'mercury' | 'venus' | 'mars' | 'jupiter' | 'saturn' | 'asc' | 'mc';
 const TARGETS: readonly NatalTarget[] = ['sun', 'moon', 'mercury', 'venus', 'mars', 'jupiter', 'saturn', 'asc', 'mc'];
@@ -21,7 +39,13 @@ const TARGETS: readonly NatalTarget[] = ['sun', 'moon', 'mercury', 'venus', 'mar
 export const SKY_MIN_DAY = -365;
 export const SKY_MAX_DAY = 730;
 
-const ASPECT_ANGLE: Record<AspectType, number> = { conjunction: 0, sextile: 60, square: 90, trine: 120, opposition: 180 };
+const ASPECT_ANGLE: Record<AspectType, number> = {
+	conjunction: 0,
+	sextile: 60,
+	square: 90,
+	trine: 120,
+	opposition: 180
+};
 const ASPECTS = Object.keys(ASPECT_ANGLE) as AspectType[];
 
 /** A pass below this orb counts as exact (a retrograde station may turn just short of the exact degree). */
@@ -73,10 +97,12 @@ export function skyAt(jdUT: number, zodiac: Zodiac): SkyPoint[] {
 
 /** The natal points transits are measured to. Without a birth time the Moon (off by up to 7°) and the angles are left out. */
 export function natalTargets(chart: Chart): { id: NatalTarget; lon: number }[] {
-	return TARGETS.filter((id) => chart.input.timeKnown || (id !== 'moon' && id !== 'asc' && id !== 'mc')).flatMap((id) => {
-		const p = chart.points.find((x) => x.id === id);
-		return p ? [{ id, lon: p.lon }] : [];
-	});
+	return TARGETS.filter((id) => chart.input.timeKnown || (id !== 'moon' && id !== 'asc' && id !== 'mc')).flatMap(
+		(id) => {
+			const p = chart.points.find((x) => x.id === id);
+			return p ? [{ id, lon: p.lon }] : [];
+		}
+	);
 }
 
 const orbOf = (tLon: number, nLon: number, type: AspectType) => Math.abs(separation(tLon, nLon) - ASPECT_ANGLE[type]);
@@ -126,19 +152,20 @@ function minimum(f: (jd: number) => number, a: number, b: number): number {
 export function transitSpans(chart: Chart, fromJd: number, toJd: number): TransitSpan[] {
 	const zodiac = chart.input.settings.zodiac;
 	const targets = natalTargets(chart);
+	const position = positionsFor(fromJd, toJd);
 	const out: TransitSpan[] = [];
 
 	for (const transit of TRANSIT_BODIES) {
 		const step = STEP_DAYS[transit];
 		const n = Math.floor((toJd - fromJd) / step) + 1;
 		const jds = Array.from({ length: n }, (_, i) => fromJd + i * step);
-		const lons = jds.map((jd) => bodyPosition(jd, transit, zodiac).lon);
+		const lons = jds.map((jd) => position(jd, transit, zodiac).lon);
 		const limit = TRANSIT_ORBS[transit];
 		for (const target of targets) {
 			for (const type of ASPECTS) {
 				const orbs = lons.map((l) => orbOf(l, target.lon, type));
 				if (!orbs.some((o) => o <= limit)) continue;
-				const f = (jd: number) => orbOf(bodyPosition(jd, transit, zodiac).lon, target.lon, type);
+				const f = (jd: number) => orbOf(position(jd, transit, zodiac).lon, target.lon, type);
 
 				const passes: { start: number; end: number; exact: number[] }[] = [];
 				let i = 0;
@@ -187,7 +214,12 @@ export function activeTransits(chart: Chart, spans: TransitSpan[], jdUT: number)
 		.map((s) => {
 			const limit = TRANSIT_ORBS[s.transit];
 			const orb = orbAt(chart, s, jdUT);
-			return { ...s, orb, applying: orbAt(chart, s, jdUT + 1 / 24) < orb, closeness: Math.min(1, Math.max(0, 1 - orb / limit)) };
+			return {
+				...s,
+				orb,
+				applying: orbAt(chart, s, jdUT + 1 / 24) < orb,
+				closeness: Math.min(1, Math.max(0, 1 - orb / limit))
+			};
 		})
 		.filter((a) => a.orb <= TRANSIT_ORBS[a.transit])
 		.sort((a, b) => a.orb / TRANSIT_ORBS[a.transit] - b.orb / TRANSIT_ORBS[b.transit]);

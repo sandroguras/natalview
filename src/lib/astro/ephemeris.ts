@@ -1,4 +1,6 @@
-import SwissEph from 'swisseph-wasm';
+import type { Planet } from './electionTypes';
+
+import { loadNatal, loadExtended, type NatalEngine } from './sizuste';
 import type { AsteroidId, HouseSystem, Zodiac } from './types';
 
 export type SweBody =
@@ -38,89 +40,68 @@ const SWE_ID: Record<SweBody, number> = {
 	juno: 19,
 	vesta: 20
 };
-const HOUSE_LETTER: Record<HouseSystem, string> = {
-	placidus: 'P',
-	'whole-sign': 'W',
-	koch: 'K',
-	equal: 'E',
-	porphyry: 'O',
-	regiomontanus: 'R',
-	campanus: 'C'
-};
-const SEFLG_SWIEPH = 2;
-const SEFLG_SPEED = 256;
-const SEFLG_SIDEREAL = 65536;
-const SEFLG_EQUATORIAL = 2048;
-const SE_SIDM_LAHIRI = 1;
-/** Placidus and Koch are undefined near the poles; above this latitude we use Porphyry. */
-const POLAR_LATITUDE = 66.5;
-
-let swe: SwissEph | null = null;
-let loading: Promise<void> | null = null;
-
+export {
+	deltaTSeconds,
+	heliocentricState,
+	lunarIllumination,
+	siderealTimeDeg
+} from '../../../scripts/phase10/model.mjs';
+export type OrbitBody = 'earth' | Exclude<Planet, 'sun' | 'moon'>;
+export type EclipseKind = 'partial' | 'total' | 'annular' | 'hybrid' | 'penumbral';
+let active: NatalEngine | undefined;
+let natal: Promise<void> | undefined, extended: Promise<void> | undefined;
+export function initNatal(): Promise<void> {
+	if (active) return Promise.resolve();
+	return (natal ??= loadNatal()
+		.then((model) => {
+			active ??= model;
+		})
+		.catch((error) => {
+			natal = undefined;
+			throw error;
+		}));
+}
 export function initEphemeris(): Promise<void> {
-	if (!loading) {
-		loading = (async () => {
-			const instance = new SwissEph();
-			await instance.initSwissEph();
-			instance.set_sid_mode(SE_SIDM_LAHIRI, 0, 0);
-			swe = instance;
-		})().catch((err) => {
-			// A failed load must not stick: the next call retries.
-			loading = null;
-			throw err;
-		});
-	}
-	return loading;
+	return (extended ??= loadExtended()
+		.then((model) => {
+			active = model;
+		})
+		.catch((error) => {
+			extended = undefined;
+			throw error;
+		}));
 }
-
-function engine(): SwissEph {
-	if (!swe) throw new Error('Ephemeris not initialised: await initEphemeris() first');
-	return swe;
+type ChartSource = { date: string; place: { lat: number; lon: number } | null };
+// Leave a margin for the 30-day blend, timezone conversions and transit searches.
+export function initCharts(...charts: ChartSource[]) {
+	return new Date().getUTCFullYear() >= 2194 || charts.some((c) => c.date >= '2198-12-01')
+		? initEphemeris()
+		: initNatal();
 }
-
-const flags = (zodiac: Zodiac) => (zodiac === 'sidereal-lahiri' ? SEFLG_SIDEREAL : 0);
-const norm = (x: number) => ((x % 360) + 360) % 360;
-
-export function bodyPosition(jdUT: number, body: SweBody, zodiac: Zodiac): { lon: number; speed: number } {
-	const r = engine().calc_ut(jdUT, SWE_ID[body], SEFLG_SWIEPH | SEFLG_SPEED | flags(zodiac));
-	return { lon: norm(r[0]), speed: r[3] };
+function engine() {
+	if (!active) throw Error('Sizuste not initialised');
+	return active;
 }
-
-/**
- * Where a body is on the sky's equator: right ascension and declination in degrees, apparent, of date. Independent
- * of the zodiac: these are the body's real place in the sky, which is what the astrocartography lines follow.
- */
-export function equatorialPosition(jdUT: number, body: SweBody): { ra: number; dec: number } {
-	const r = engine().calc_ut(jdUT, SWE_ID[body], SEFLG_SWIEPH | SEFLG_EQUATORIAL);
-	return { ra: norm(r[0]), dec: r[1] };
+export function bodyPosition(jd: number, body: SweBody, zodiac: Zodiac) {
+	return engine().bodyPosition(jd, body, zodiac);
 }
-
-/** Greenwich apparent sidereal time, in degrees. */
-export function siderealTimeDeg(jdUT: number): number {
-	return norm(engine().sidtime(jdUT) * 15);
+export function positionsFor(from: number, to: number): typeof bodyPosition {
+	if (!Number.isFinite(from + to)) throw RangeError('Invalid search bounds');
+	return engine().bodyPosition.bind(engine());
 }
-
-/** ΔT (TT − UT) in seconds, as Swiss Ephemeris models it. */
-export function deltaTSeconds(jdUT: number): number {
-	return engine().deltat(jdUT) * 86400;
+export async function preparePositionsFor(from: number, to: number) {
+	if (Math.max(from, to) >= 2524197.5) await initEphemeris();
+	else await initNatal();
+	return positionsFor(from, to);
 }
-
-export function houseData(
-	jdUT: number,
-	lat: number,
-	lon: number,
-	system: HouseSystem,
-	zodiac: Zodiac
-): { cusps: number[]; asc: number; mc: number; vertex: number; systemUsed: HouseSystem } {
-	const systemUsed: HouseSystem =
-		(system === 'placidus' || system === 'koch') && Math.abs(lat) >= POLAR_LATITUDE ? 'porphyry' : system;
-	const { cusps, ascmc } = engine().houses_ex(jdUT, flags(zodiac), lat, lon, HOUSE_LETTER[systemUsed]);
-	return {
-		cusps: Array.from(cusps.slice(1, 13), norm),
-		asc: norm(ascmc[0]),
-		mc: norm(ascmc[1]),
-		vertex: norm(ascmc[3]),
-		systemUsed
-	};
+export function equatorialPosition(jd: number, body: SweBody) {
+	const model = engine();
+	return model.sky(model.julianTT(jd), SWE_ID[body]);
+}
+export function nextEclipse(jd: number, body: 'sun' | 'moon') {
+	return engine().nextEclipse(jd, body);
+}
+export function houseData(jd: number, lat: number, lon: number, system: HouseSystem, zodiac: Zodiac, chartEpoch = jd) {
+	if (!Number.isFinite(chartEpoch)) throw RangeError('Invalid chart epoch');
+	return engine().houseData(jd, lat, lon, system, zodiac);
 }

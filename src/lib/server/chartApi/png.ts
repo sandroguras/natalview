@@ -5,7 +5,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { Resvg } from '@resvg/resvg-js';
-import { initEphemeris } from '$lib/astro/ephemeris';
+import { initCharts } from '$lib/astro/ephemeris';
 import { fingerprintSvg } from '$lib/fingerprint/svg';
 import { castRequest } from './compute';
 import { json, logFailure, readChartRequest } from './handle';
@@ -53,15 +53,19 @@ export async function handleFingerprint(raw: string, auth: string | null, deps: 
 	if (read instanceof Response) return read;
 	const { req, body } = read;
 	const { size: rawSize, theme = 'light' } = body;
-	if (rawSize !== undefined && (typeof rawSize !== 'number' || !Number.isFinite(rawSize))) return json(400, { error: 'bad_request' });
+	if (rawSize !== undefined && (typeof rawSize !== 'number' || !Number.isFinite(rawSize)))
+		return json(400, { error: 'bad_request' });
 	if (theme !== 'light' && theme !== 'dark') return json(400, { error: 'bad_request' });
 	const size = Math.min(2048, Math.max(256, Math.round(rawSize ?? SIZE_DEFAULT)));
 	try {
-		await initEphemeris();
+		await initCharts(read.req);
 		const cast = castRequest(req);
 		if (!cast.ok) return json(200, cast.reply);
 		const png = renderPng(fingerprintSvg(cast.chart, { size, theme, wordmark: true }), size);
-		return new Response(png as BodyInit, { status: 200, headers: { 'content-type': 'image/png', 'cache-control': 'no-store' } });
+		return new Response(png as BodyInit, {
+			status: 200,
+			headers: { 'content-type': 'image/png', 'cache-control': 'no-store' }
+		});
 	} catch (err) {
 		logFailure('fingerprint', err);
 		return json(500, { error: 'unavailable' });

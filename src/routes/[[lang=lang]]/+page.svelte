@@ -3,7 +3,7 @@
 	import { fade } from 'svelte/transition';
 	import { cubicInOut } from 'svelte/easing';
 	import { warmChart } from '$lib/form/warmChart';
-	import { initEphemeris } from '$lib/astro/ephemeris';
+	import { initCharts } from '$lib/astro/ephemeris';
 	import { newChartSettings } from '$lib/form/advancedPreferences';
 	import { DEFAULT_SETTINGS, type Chart } from '$lib/astro/types';
 	import { track } from '$lib/analytics';
@@ -40,10 +40,14 @@
 	import { Tween } from 'svelte/motion';
 	import { skyPayload } from '$lib/transits/skyPayload';
 	import { dayMonthYear, jdToDate } from '$lib/transits/text';
+	import Patterns from '$lib/table/Patterns.svelte';
+	import Returns from '$lib/table/Returns.svelte';
 	import ChartTable from '$lib/table/ChartTable.svelte';
 	import Footer from '$lib/ui/Footer.svelte';
 	import LearnSection from '$lib/ui/LearnSection.svelte';
+	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
+	import { crossesTools, explorerReturn, isPlainClick } from '$lib/table/calculatorReturn';
 	import { dev } from '$app/environment';
 	import { designs } from '$lib/wheel/WheelCenter.svelte';
 
@@ -66,7 +70,7 @@
 		takePairNextLink,
 		wasBuiltHere
 	} from '$lib/form/draft';
-	import { pagePath, type SitePage } from '$lib/i18n/locales';
+	import { localePath, pagePath, type SitePage } from '$lib/i18n/locales';
 	import { vedicFragment } from '$lib/vedic/vedicLink';
 	import { mapFragment } from '$lib/map/mapLink';
 	import HomeTabs from '$lib/form/HomeTabs.svelte';
@@ -141,6 +145,8 @@
 	let engineError = $state('');
 	let raf = 0;
 	let casts = 0;
+	/** The page was left without a page load: a cast still on its way must not touch the next page's address. */
+	let left = false;
 	let reduced = false;
 	/** The cross-fade between the two people's wheels; none with reduced motion. */
 	let swap = $state({ duration: 320, easing: cubicInOut });
@@ -393,15 +399,20 @@
 				}
 			} catch {}
 		}
-		window.addEventListener('hashchange', openShared);
+		const onHash = (e: HashChangeEvent) => {
+			if (!crossesTools(e)) void openShared();
+		};
+		window.addEventListener('hashchange', onHash);
 		// Saved people and restored forms can show sign chips before the first interaction.
-		if (people.list.length || form.date || tabB.date) void initEphemeris().then(markReady, () => {});
+		if (people.list.length || form.date || tabB.date)
+			void initCharts(form, tabB, ...people.list.map((p) => p.form)).then(markReady, () => {});
 		const forgetPlace = keepPlace();
 		return () => {
+			left = true;
 			forgetPlace();
 			cancelAnimationFrame(raf);
 			cancelAnimationFrame(tableRaf);
-			window.removeEventListener('hashchange', openShared);
+			window.removeEventListener('hashchange', onHash);
 		};
 	});
 
@@ -485,7 +496,7 @@
 			return;
 		}
 		formB = formFromLink(link.b, b);
-		castB(how.second);
+		await prepareSecond(how.second);
 		// B's birth time can fall into a DST gap or overlap; then only A shows, with the note.
 		if (view !== 'pair') {
 			linkNote = samePerson(form, formB) ? msg.pair.samePerson : msg.pair.linkPartial;
@@ -514,12 +525,13 @@
 	) {
 		// castForm builds the chart synchronously, so the ephemeris loads first.
 		try {
-			await initEphemeris();
+			await (opts.pairWith ? initCharts(form, opts.pairWith) : initCharts(form));
 			engineReady = true;
 		} catch {
 			engineError = msg.errors.engine;
 			return;
 		}
+		if (left) return;
 		const r = castForm(form, form.settings);
 		if (r.kind === 'incomplete') return;
 		if (r.kind === 'timeZone') {
@@ -636,6 +648,21 @@
 	const vedicHref = $derived(share ? `${pagePath(i18n.locale, 'vedic')}#${vedicFragment(share)}` : '');
 	/** The same birth on the map (only the birth travels: the lines don't depend on the settings). */
 	const mapHref = $derived(share ? `${pagePath(i18n.locale, 'astrocartography')}#${mapFragment(share)}` : '');
+	/** The same chart, with all its settings, in Time Explorer. The birth stays after '#', on this device. */
+	const workspaceHref = $derived(share ? `${localePath(i18n.locale)}workspace/#${shareFragment(share)}` : '');
+	/** The return fragment already carries all chart settings, so no form draft is needed. */
+	function leaveForWorkspace(e: MouseEvent) {
+		// A modified click (new tab, new window) just follows the plain link.
+		if (!share || !isPlainClick(e)) return;
+		if (!instant) markOwnLink(workspaceHref);
+		// Here from the timing or dashboard page: back to the same minute and view, without a page load.
+		const back = explorerReturn(workspaceHref, page.state, share);
+		if (!back) return;
+		e.preventDefault();
+		// The visitor's own chart is not in the address: put there, the browser's Back finds it again.
+		history.replaceState(history.state, '', `${localePath(i18n.locale)}${location.search}#${shareFragment(share)}`);
+		void goto(back.href, { state: back.state });
+	}
 
 	// Switching tabs hides Match. Explicitly leaving it or changing the first chart clears it.
 	let pausedMatch: 'pair' | 'second' | null = null;
@@ -700,7 +727,7 @@
 	const matchChoices = $derived(pairStep === 2 ? secondChoices : people.people);
 	function pickSecond(p: Person) {
 		formB = clone(p.form);
-		castB();
+		void prepareSecond();
 	}
 
 	// Arriving on Match (/compatibility/, an old #compatibility link): "me" fills the empty first place, as when the
@@ -758,7 +785,7 @@
 	/** "Show compatibility" in the tab: both people checked first, then the first cast quietly and the pair shown. */
 	async function castPairFromTab() {
 		try {
-			await initEphemeris();
+			await initCharts(form, tabB);
 			engineReady = true;
 		} catch {
 			engineError = msg.errors.engine;
@@ -888,6 +915,18 @@
 		if (isPhoneLayout())
 			window.scrollTo({ top: panelEl.getBoundingClientRect().top + window.scrollY - 48, behavior });
 		else if (place === 'bottom') window.scrollTo({ top: 0, behavior });
+	}
+
+	async function prepareSecond(opts: { instant?: boolean; still?: boolean } = {}) {
+		const first = chart,
+			second = formB;
+		try {
+			await initCharts(second);
+		} catch {
+			engineError = msg.errors.engine;
+			return;
+		}
+		if (first === chart && second === formB) castB(opts);
 	}
 
 	/**
@@ -1048,7 +1087,7 @@
 				{#if view === 'second'}
 					<BirthForm
 						bind:value={formB}
-						oncast={() => castB()}
+						oncast={() => void prepareSecond()}
 						second={{ first: form, settings: chart.input.settings, oncancel: cancelSecond }}
 					>
 						{#snippet above()}
@@ -1082,6 +1121,15 @@
 						onexpand={pinPanel}
 					/>
 				{:else}
+					<!-- Full page load, as for the other tools. Not fetched ahead: the page is asked for only on a click. -->
+					<a class="workspace-link" href={workspaceHref} data-sveltekit-reload onclick={leaveForWorkspace}>
+						<svg viewBox="0 0 24 24" aria-hidden="true">
+							<circle cx="12" cy="12" r="8.5" />
+							<path d="M12 7v5l3.5 2" />
+						</svg>
+						<span>{msg.workspace.openExplorer}</span>
+						<span class="go" aria-hidden="true"></span>
+					</a>
 					<ResultPanel
 						{chart}
 						{meta}
@@ -1183,6 +1231,12 @@
 					</span>
 				</div>
 				<ChartTable {chart} t={tableT} buildMs={TABLE_BUILD_MS} />
+				{#if showResult && view === 'single'}
+					{#key chart}
+						<Patterns {chart} />
+						<Returns {chart} />
+					{/key}
+				{/if}
 				{#if showResult && meta && share}
 					<!-- The same actions again, so someone who has read down to here can ask, download or share without
 				     scrolling back up. -->
@@ -1315,6 +1369,46 @@
 		color: var(--metal);
 		font-size: 0.8125rem;
 		margin: 0 0 1rem;
+	}
+	.workspace-link {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		min-height: 2.75rem;
+		margin: 0 0 1.25rem;
+		padding: 0.625rem 0.875rem;
+		border: 1px solid var(--line);
+		border-radius: var(--control-radius);
+		color: var(--ink);
+		font: 600 0.9375rem/1.3 var(--sans);
+		text-decoration: none;
+	}
+	.workspace-link:hover {
+		border-color: var(--metal);
+		color: var(--metal);
+	}
+	.workspace-link:focus-visible {
+		outline: 2px solid var(--metal);
+		outline-offset: 2px;
+	}
+	.workspace-link svg {
+		flex: none;
+		width: 1.25rem;
+		height: 1.25rem;
+		fill: none;
+		stroke: var(--metal);
+		stroke-width: 1.5;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+	.workspace-link .go {
+		flex: none;
+		width: 0.45rem;
+		height: 0.45rem;
+		margin: 0 0.25rem 0 auto;
+		transform: rotate(45deg);
+		border-top: 1.5px solid var(--dim);
+		border-right: 1.5px solid var(--dim);
 	}
 	/* Plates keep the foreground in front of the moving sky: planets pass behind them. */
 	.panel,

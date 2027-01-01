@@ -5,6 +5,12 @@ export const checkedOnPhone: string[] = ['buttons.copyLink'];
 
 /** Key paths that are rightly identical to English in this language (e.g. a planet name). */
 export const sameAsEnglish: string[] = [
+	// These aspect names and terms have the same spelling in both languages.
+	'patterns.orb',
+	'patterns.yod',
+	'patterns.pentagram',
+	'dayDashboard.calendar.maya',
+
 	'bodies.vesta',
 	'bodies.juno',
 	'bodies.pallas',
@@ -19,7 +25,8 @@ export const sameAsEnglish: string[] = [
 	'astro.kindShort.dsc',
 	'astro.kindShort.mc',
 	'astro.kindShort.ic',
-	'astro.places.km'
+	'astro.places.km',
+	'wheelLayers.gates'
 ];
 
 const chartPrivacy =
@@ -299,6 +306,309 @@ const tr: Messages = {
 		orb: (orb: string) => `orb ${orb}`,
 		house: (n: number) => `${n}. ev`
 	},
+	patterns: {
+		title: 'Açı kalıpları',
+		empty: 'Bu ayarlarla açı kalıbı bulunamadı.',
+		minor: 'Minör açı orbu',
+		off: 'Kapalı',
+		method: 'Güneş’ten Plüton’a kadar. Majör açılar harita ayarlarını kullanır. Ek açılar 72°, 135°, 144° ve 150°’dir.',
+		orb: 'Orb',
+		aspect: 'Açı',
+		grandTrine: 'Büyük üçgen',
+		tSquare: 'T-kare',
+		grandCross: 'Büyük haç',
+		yod: 'Yod',
+		kite: 'Uçurtma',
+		mysticRectangle: 'Mistik dikdörtgen',
+		pentagram: 'Pentagram',
+		hexagram: 'Heksagram',
+		minorTrine: 'Küçük üçgen',
+		cradle: 'Beşik',
+		hammer: 'Thor’un çekici',
+		boomerang: 'Bumerang',
+		wedge: 'Kama'
+	},
+	returns: {
+		title: 'Gezegen dönüşleri',
+		planet: 'Gezegen',
+		anchor: 'Şu tarih civarında ara',
+		earlier: 'Önceki dönüşler',
+		later: 'Sonraki dönüşler',
+		searching: 'Dönüşler aranıyor…',
+		empty: 'Bu aralıkta dönüş bulunamadı.',
+		failure: 'Dönüşler hesaplanamadı. Başka bir tarih deneyin.',
+		approximate: 'Doğum saati bilinmiyor. Dönüş saatleri yaklaşıktır. Evler ve açısal noktalar gizlidir.',
+		method: 'Her geçiş, natal boylama bir dönüşü gösterir. Haritalarda doğum yeri kullanılır. Saatler UTC’dir.',
+		direct: 'İleri hareket',
+		retrograde: 'Geri hareket',
+		natal: 'Doğum haritası',
+		both: 'Her ikisi',
+		returned: 'Dönüş haritası'
+	},
+	releasing: {
+		earlier: 'Önceki dönem',
+		later: 'Sonraki dönem',
+		title: 'Zodyakal salıverme',
+		spirit: 'Ruh Noktası',
+		fortune: 'Talih Noktası',
+		level: 'Seviye',
+		bond: 'Bağın çözülmesi',
+		year: 'Yıl uzunluğu',
+		days: 'gün',
+		method: 'Her satır, üstünde seçilen dönemi böler. İlk dakikasına gitmek için bir burç seçin.',
+		chart: 'Seçilen andaki gökyüzü',
+		outside: 'Seçilen an efemeris aralığının dışında.',
+		unknown: 'Zamanlama dönemlerini ve seçilen andaki gökyüzünü görmek için doğum saatini girin.'
+	},
+	firdaria: {
+		title: 'Firdaria',
+		day: 'Gündüz doğumu',
+		night: 'Gece doğumu',
+		order: 'Gece sıralaması',
+		early: 'Düğümler Mars’tan sonra',
+		late: 'Düğümler Merkür’den sonra',
+		major: 'Ana dönem',
+		minor: 'Alt dönem',
+		method: 'Döngü her 75 yılda bir tekrarlanır. Her gezegen dönemi yedi eşit bölümden oluşur. Ay düğümlerinin alt dönemleri yoktur.',
+		north: 'Kuzey Düğümü',
+		south: 'Güney Düğümü'
+	},
+	dayDashboard: {
+		calendar: {
+			title: 'Takvimler',
+			maya: 'Maya',
+			more: 'Diğer takvimler',
+			personal: 'Kişisel gün',
+			method: 'Nasıl hesaplanır?',
+			explain:
+				'Doğduğunuz ayın ve günün rakamlarını seçilen tarihin rakamlarıyla toplayın. Tek rakam kalana kadar tekrarlayın.',
+			numerology: 'Numeroloji',
+			civil: 'Tarih gece yarısı değişir · Sivil İslami takvim'
+		},
+		patterns: {
+			rose: 'Gezegen gülü',
+			threads: 'Zamanın iplikleri',
+			earth: 'Dünya',
+			sun: 'Güneş',
+			projection: 'Gözlem noktası',
+			rotation: 'Döndürme',
+			tilt: 'Eğim',
+			approaches: 'En yakın geçişler',
+			reset: 'Görünümü sıfırla',
+			roseHelp: 'Sekiz yıllık hareket. Saati o ana getirmek için bir yakın geçiş seç.',
+			threadHelp: 'Döndürmek için yana, zamanda ilerlemek veya geri gitmek için dikey sürükle.',
+			threadsDate: 'Seçilen tarih',
+			distance: 'Dünya’ya uzaklık (AB)'
+		},
+		differentHouse: 'Farklı evdeki gezegenler',
+		birthDate: 'Doğum tarihi',
+		title: 'Günün özeti',
+		active: 'Etkin açılar',
+		upcoming: 'Kesin transitler · Jüpiter’den Plüton’a',
+		empty: 'Önümüzdeki 365 günde kesin transit yok.',
+		life: 'Doğumdan bu yana geçen gün',
+		illuminated: 'Aydınlık oranı',
+		balance: 'Açı dengesi',
+		none: 'Yok',
+		nextYear: 'Önümüzdeki 365 gün',
+		stations: 'Yön değişimleri',
+		houses: 'Doğum haritası evlerindeki yavaş gezegenler',
+		direct: 'İleri hareket',
+		retrograde: 'Geri hareket',
+		unknownHouses: 'Doğum haritası evlerini göstermek için doğum saati gerekir.',
+		noChanges: 'Bu dönemde değişiklik yok',
+		eclipses: {
+			title: 'Tutulmalar',
+			note: 'Küresel maksimum · Görünürlük konuma bağlıdır',
+			solar: 'Güneş tutulması',
+			lunar: 'Ay tutulması',
+			total: 'Tam',
+			partial: 'Parçalı',
+			annular: 'Halkalı',
+			hybrid: 'Hibrit',
+			penumbral: 'Yarı gölge',
+			empty: 'Bu dönemde tutulma yok'
+		},
+		observer: {
+			sky: 'Yerel gökyüzü',
+			place: 'Harita konumu',
+			hour: 'Gezegen saati',
+			rise: 'Gün doğumu',
+			set: 'Gün batımı',
+			day: 'Gündüz',
+			night: 'Gece',
+			above: 'Ufkun üstünde',
+			below: 'Ufkun altında',
+			altitude: 'Yükseklik',
+			azimuth: 'Azimut',
+			north: 'K',
+			south: 'G',
+			east: 'D',
+			west: 'B',
+			unavailable: 'Gezegen saatleri için günlük döngüde gün doğumu ve gün batımı gerekir.',
+			note: 'Geometrik ufuk · Kırılma ve arazi hesaba katılmaz'
+		}
+	},
+	wheelView: {
+		zoomIn: 'Yakınlaştır',
+		zoomOut: 'Uzaklaştır',
+		fit: 'Görünümü sıfırla',
+		pan: 'Kaydırmak için sürükleyin veya ok tuşlarını kullanın.',
+		inward: 'İçe taşı',
+		outward: 'Dışa taşı',
+		order: 'Katman sırası',
+		appearance: 'Görünüm',
+		classic: 'Klasik',
+		luminous: 'Işıltılı',
+		contrast: 'Kontrast'
+	},
+	wheelLayers: {
+		title: 'Çark katmanları',
+		gates: 'Human Design',
+		numerology: 'Numeroloji',
+		chinese: 'Çin zodyağı',
+		hebrew: 'İbrani ayları',
+		vedic: 'Nakşatralar',
+		tarot: 'Tarot dekanları',
+		reset: 'Katmanları temizle',
+		unavailable: 'Kullanılamıyor',
+		animals: [
+			'Kaplan',
+			'Tavşan',
+			'Ejderha',
+			'Yılan',
+			'At',
+			'Keçi',
+			'Maymun',
+			'Horoz',
+			'Köpek',
+			'Domuz',
+			'Sıçan',
+			'Öküz'
+		],
+		suits: ['Asalar', 'Tılsımlar', 'Kılıçlar', 'Kupalar']
+	},
+	timingTools: {
+		pin: 'Sabitle',
+		pinned: 'Sabitlenenler',
+		pinPanel: 'Paneli sabitle',
+		unpinPanel: 'Panel sabitlemesini kaldır',
+		iconsOnly: 'Yalnızca simgeler',
+		paneWidth: 'Ana bölme genişliği',
+		paneHeight: 'Üst önizleme yüksekliği',
+		paneReset:
+			'Yeniden boyutlandırmak için sürükle veya ok tuşlarını kullan. Sıfırlamak için çift tıkla veya Enter’a bas.',
+		showLabels: 'Etiketleri göster',
+		tools: 'Zamanlama araçları',
+		settings: 'Harita ayarları',
+		periods: 'Dönemler',
+		explore: 'Keşfet',
+		display: 'Görünüm',
+		planet: 'Seçili gezegen'
+	},
+	timingFocus: {
+		title: 'Ana görünüm',
+		all: 'Genel bakış',
+		bands: 'Zaman çizelgeleri',
+		tunnel: 'Tünel',
+		wheel: 'Çark'
+	},
+	tunnel: {
+		title: 'Transit tüneli',
+		rotate: 'Tüneli döndür',
+		reset: 'Döndürmeyi sıfırla',
+		span: 'Zaman aralığı',
+		help: 'Döndürmek için sürükle. Tarihi değiştirmek için bir halka seç.',
+		unavailable: 'Tünel bu tarih için kullanılamıyor.'
+	},
+	angleTracks: {
+		title: 'Doğum yerindeki açısal noktalar',
+		earlier: 'Önceki burç değişimi',
+		later: 'Sonraki burç değişimi',
+		back: 'Bir dakika geri',
+		forward: 'Bir dakika ileri',
+		span: 'Zaman aralığı',
+		local: 'Yerel saat',
+		zoomIn: 'Yakınlaştır',
+		zoomOut: 'Uzaklaştır',
+		play: 'Oynat',
+		pause: 'Duraklat',
+		hide: 'Zaman çizelgelerini gizle',
+		show: 'Zaman çizelgelerini göster',
+		speed: 'Saniyede dakika'
+	},
+	election: {
+		title: 'Bir an bul',
+		help: 'Tüm koşullar doğum yerinde sağlanmalıdır. Saatler UTC’dir. Sonuçlar, eşleşen ilk ve son tam dakikayı gösterir.',
+		sign: 'Burç',
+		aspect: 'Açı',
+		motion: 'Hareket',
+		phase: 'Ay evresi',
+		horizon: 'Ufuk',
+		house: 'Tam burç evi',
+		above: 'Ufkun üstünde',
+		below: 'Ufkun altında',
+		retro: 'Retro',
+		direct: 'Düz',
+		waxing: 'Büyüyen',
+		waning: 'Küçülen',
+		body: 'Gezegen',
+		other: 'İkinci gezegen',
+		orb: 'Orb payı',
+		condition: 'Koşul',
+		remove: 'Kaldır',
+		add: 'Koşul ekle',
+		search: 'Ara',
+		cancel: 'İptal',
+		empty: 'Eşleşen dakika yok.',
+		failure: 'Koşulları kontrol edip tekrar deneyin.',
+		more: 'Daha fazla göster',
+		days: 'Gün',
+		start: 'Başlangıç',
+		limit: 'Tam burç evi araması 60° enleme kadar kullanılabilir.',
+		results: 'Eşleşen zamanlar',
+		open: 'Gökyüzünü göster'
+	},
+	directions: {
+		sky: 'Gökyüzü',
+		progressed: 'İkincil progresyonlar',
+		arc: 'Güneş arkı',
+		method: 'Harita yöntemi',
+		progressedInfo:
+			'Doğumdan sonraki bir gün, yaşamın 365,2422 gününü temsil eder. Açısal noktalar doğum yerindeki progres zamana göre hesaplanır.',
+		arcInfo: 'Her natal nokta ve ev başlangıcı, progres aralıkta Güneş’in boylamındaki değişim kadar ilerler.',
+		epoch: 'Progres zaman',
+		amount: 'Güneş arkı',
+		unknown:
+			'Doğum saati bilinmiyor. Konumlar tahmini bir saate göre hesaplanır. Ay burç değiştirebilir. Açısal noktalar ve evler gösterilmez.'
+	},
+	profections: {
+		overview: 'Dönemlere genel bakış',
+		zoom: 'Zaman ölçeği',
+		title: 'Yıllık profeksiyonlar',
+		age: 'Yaş',
+		ruler: 'Yılın yöneticisi',
+		months: 'Aylık profeksiyonlar',
+		cycle: '12 yıllık döngü',
+		previous: 'Önceki yıl',
+		next: 'Sonraki yıl',
+		current: 'Geçerli yıl',
+		unknown: 'Yıllık profeksiyonları hesaplamak için doğum saatini girin.',
+		method: 'Her doğum gününde Yükselen’den başlayarak bir tam burç ilerlenir. Yıl, UTC’ye göre doğum saatinde başlar. Aylık dönemler yılı on iki eşit parçaya böler.',
+		leap: '29 Şubat olmayan yıllarda dönem 28 Şubat’ta başlar.',
+		monthRuler: 'Ayın yöneticisi',
+		before: 'Profeksiyonlar doğumla başlar.'
+	},
+	workspace: {
+		invalidLink: 'Harita bağlantısı açılamadı. Doğum bilgilerini yeniden girin.',
+		title: 'Dönem çalışma alanı',
+		sample: 'Örnek harita',
+		edit: 'Doğum bilgilerini düzenle',
+		open: 'Dönem çalışma alanını aç',
+		explorer: 'Zaman Kaşifi',
+		openExplorer: 'Zaman Kaşifi’ni aç',
+		frameError: 'Zaman Kaşifi yüklenemedi. Sayfayı yeniden yükleyin veya dönem çalışma alanını açın.'
+	},
 	headings: {
 		chartData: 'Harita verileri',
 		toTable: 'Harita verileri tablosuna kaydır'
@@ -328,11 +638,12 @@ const tr: Messages = {
 		timeUnknown: 'saat bilinmiyor',
 		/** Small line above the site's address in the picture's top-right corner. */
 		generatedOn: 'Oluşturulduğu yer',
-		footer: 'Swiss Ephemeris ile hesaplandı  ·  natalview.com'
+		footer: 'Hesaplama  ·  Sizuste  ·  natalview.com'
 	},
 	footer: {
 		source: 'Açık kaynak (AGPL-3.0)',
 		places: 'Yerler: GeoNames (CC BY 4.0)',
+		engine: 'Hesaplama motoru',
 		siteBy: 'Siteyi hazırlayan:',
 		bot: 'Telegram botu'
 	},
@@ -832,7 +1143,7 @@ const tr: Messages = {
 			},
 			{
 				q: 'Harita ne kadar doğru?',
-				a: 'Konumlar, profesyonel astroloji yazılımlarının kullandığı verilerle aynı olan Swiss Ephemeris’ten gelir; doğduğun dakika ve yer için, o tarihin saat dilimi ve yaz saati dikkate alınarak hesaplanır.'
+				a: 'Gezegen konumlarını ve evleri Sizuste ile hesaplıyoruz. Doğum saatinizi ve yerinizi, o tarihte geçerli saat dilimini ve yaz saati uygulamasını dikkate alıyoruz.'
 			},
 			{
 				q: 'Doğum bilgilerim saklanıyor mu?',

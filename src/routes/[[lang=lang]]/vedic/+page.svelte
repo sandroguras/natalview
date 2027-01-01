@@ -7,7 +7,7 @@
 	import { fade } from 'svelte/transition';
 	import { track } from '$lib/analytics';
 	import { warmChart } from '$lib/form/warmChart';
-	import { initEphemeris } from '$lib/astro/ephemeris';
+	import { initCharts } from '$lib/astro/ephemeris';
 	import { newChartSettings } from '$lib/form/advancedPreferences';
 	import { DEFAULT_SETTINGS } from '$lib/astro/types';
 	import type { ExportMeta } from '$lib/export/aiText';
@@ -204,7 +204,8 @@
 		}
 		window.addEventListener('hashchange', onHash);
 		// Saved people and restored forms can show sign chips before the first interaction.
-		if (people.list.length || form.date) void initEphemeris().then(markReady, () => {});
+		if (people.list.length || form.date)
+			void initCharts(form, ...people.list.map((p) => p.form)).then(markReady, () => {});
 		const forgetPlace = keepPlace();
 		return () => {
 			forgetPlace();
@@ -271,7 +272,7 @@
 		const id = ++seq;
 		// castVedic works synchronously, so the ephemeris loads first.
 		try {
-			await initEphemeris();
+			await initCharts(form);
 			engineReady = true;
 		} catch {
 			if (id === seq) engineError = msg.errors.engine;
