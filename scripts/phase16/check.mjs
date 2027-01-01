@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { optionalTables } from './assets.mjs';
 import { optionalData } from './optional.mjs';
 import stars from '../phase10/stars.json' with { type: 'json' };
-import { asteroidTT, fixedStarTT } from 'sizuste-ephemeris';
+import { asteroidTT, fixedStarTT, orbitalElementsTT, localEclipseUT } from 'sizuste-ephemeris';
 import Explorer from '../phase10/node-explorer.mjs';
 const manifest = optionalTables('.cache/check16');
 const requests = [];
@@ -52,3 +52,13 @@ assert.equal(india.housesUT(2451545, 37, -33, 'carter').systemUsed, 'carter');
 assert.ok(Math.abs(india.ayanamshaTT(2451545, 'true-pushya') - 22.723224) < 0.00001);
 assert.ok(Math.abs(engine.gauquelin_sector(2451545, 1, '', 2, 0, [0, 15, 0]) - 15.9976) < 0.001);
 assert.ok(Math.abs(engine.light(2458849.5, 3).mag + 3.973) < 0.005);
+
+const site = { lat: 32.78, lon: -96.8 };
+assert.deepEqual(await api.localSolarUT(engine, 2460409.25, site), localEclipseUT(2460409.25, site));
+assert.equal(requests.length, 6);
+await Promise.all(
+	[2, 8, 14].map(async (id) =>
+		assert.deepEqual(await api.orbitalElementsTT(2451545, id), orbitalElementsTT(2451545, id))
+	)
+);
+assert.equal(requests.length, 8);
