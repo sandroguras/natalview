@@ -11806,7 +11806,7 @@ ${step}
 				s.cells=[['Planet','Heliocentric longitude','Latitude','AU'],...s.planets.map(v=>[v.name,v.lon.toFixed(6),v.lat.toFixed(6),v.distance.toFixed(6)])];
 			}else{
 				if(!s.catalog||Math.abs(s.anchor-moment)>6000){
-					s.anchor=moment;s.catalog=meetings39(moment,lo,hi,position,findEvents);
+					s.anchor=moment;s.catalog=meetings39(moment,lo,hi,position,findEvents,sw.planetaryEvents);
 				}
 				const groups=s.catalog.groups;
 				const group=groups.reduce((a,b)=>Math.abs(a[0].jd-moment)<Math.abs(b[0].jd-moment)?a:b);

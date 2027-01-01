@@ -1,3 +1,4 @@
+import { eventSearch } from '../phase15/events.mjs';
 import maxima from '../phase14/maxima.json' with { type: 'json' };
 import * as A from 'astronomy-engine';
 import { ObserverEngine } from './observer.mjs';
@@ -44,6 +45,7 @@ export function explorer(bytes, stars) {
 		.join('\n');
 	return class Explorer extends ObserverEngine {
 		mode = 1;
+		planetaryEvents = eventSearch(model, this);
 		eclipses = new Eclipses();
 		// Compatibility with the existing catalog parser and initialization call.
 		SweModule = {

@@ -13,7 +13,7 @@ const position = (t, i) => {
 const lo = 2378862,
 	hi = 2596900;
 test('Jupiter and Saturn meet once in 2000 and three times around 1981', () => {
-	const { groups } = meetings39(2451545, lo, hi, position, findEvents);
+	const { groups } = meetings39(2451545, lo, hi, position, findEvents, sw.planetaryEvents);
 	const index = groups.findIndex((g) => g[0].jd > 2451500);
 	assert.equal(groups[index - 1].length, 3);
 	assert.equal(groups[index].length, 1);
@@ -55,4 +55,16 @@ test('first century search reproduces May 2024 grouping for the sample chart', (
 	const { jd, span } = result.value;
 	assert.equal(new Date((jd - 2440587.5) * 86400000).toISOString().slice(0, 10), '2024-05-27');
 	assert.ok(Math.abs(span - 78.18) < 0.01);
+});
+
+test('Phase 15 retains the extended meeting search and resolves planetary occultations', () => {
+	const api = sw.planetaryEvents;
+	assert.equal(api.meetings(2400000, 2410000), null);
+	assert.equal(api.conjunctions(5, 6, 2458849.5, 2462502.5).length, 1);
+	const mars = api.occultations(4, 2458849.5, 2462502.5);
+	assert.equal(mars.length, 28);
+	assert.ok(Math.abs(mars[0].jdTT - 2458898.059405) < 0.0001);
+	const [overlap] = api.mutualOccultations(3, 5, 2475611, 2475613);
+	assert.equal(overlap.foreground, 3);
+	assert.ok(Math.abs(overlap.jdTT - 2475612.03167) < 0.0001);
 });
