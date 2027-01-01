@@ -27,10 +27,13 @@ export function grid(bytes) {
 		return { start, step, samples };
 	});
 	if (offset !== bytes.length) throw RangeError('Invalid grid size');
+	return interpolator((tt, index) => rows[index + (tt < 2451545 ? 0 : 15)]);
+}
+export function interpolator(row) {
 	const cache = new Map();
 	return (tt, id) => {
 		const index = id < 10 ? id : id === 15 ? 10 : id - 6;
-		const { start, step, samples } = rows[index + (tt < 2451545 ? 0 : 15)];
+		const { start, step, samples } = row(tt, index);
 		let basis = cache.get(start * 10 + step);
 		if (basis?.tt !== tt) {
 			const x = (tt - start) / step;

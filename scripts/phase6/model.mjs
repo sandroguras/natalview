@@ -29,7 +29,11 @@ export const planets = names.map((n) => n && n[0].toUpperCase() + n.slice(1));
 const epoch = 2451545;
 const delta = (x) => norm(x + 180) - 180;
 export class Model {
-	constructor(bytes, primary) {
+	constructor(bytes, primary, lookup) {
+		if (lookup) {
+			this.grid = lookup;
+			return;
+		}
 		if (bytes.length !== 439760) this.grid = grid(bytes);
 		this.table = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
 		this.primary = primary;

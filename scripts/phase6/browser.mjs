@@ -8,14 +8,24 @@ import { execFileSync } from 'node:child_process';
 import { copyFileSync, mkdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 const { chromium } = createRequire(resolve(process.env.PLAYWRIGHT_ROOT || '.', 'package.json'))('playwright-core');
-const cache = process.argv.includes('--dense') ? '.cache/dense6/' : '.cache/benchmark6/';
+const compact = process.argv.includes('--compact');
+const cache = compact
+	? '.cache/benchmark7/'
+	: process.argv.includes('--dense')
+		? '.cache/dense6/'
+		: '.cache/benchmark6/';
 mkdirSync(cache, { recursive: true });
-for (const file of ['natal.json', 'natal.bin'])
-	copyFileSync('node_modules/sizuste-ephemeris/data/' + file, cache + file);
-copyFileSync(process.argv.includes('--dense') ? '.cache/dense.bin' : '.cache/minor.bin', cache + 'minor.bin');
+if (compact) copyFileSync('.cache/sky7.bin', cache + 'sky7.bin');
+else {
+	for (const file of ['natal.json', 'natal.bin'])
+		copyFileSync('node_modules/sizuste-ephemeris/data/' + file, cache + file);
+	copyFileSync(process.argv.includes('--dense') ? '.cache/dense.bin' : '.cache/minor.bin', cache + 'minor.bin');
+}
 writeFileSync(cache + 'swiss.ts', execFileSync('git', ['show', '525e93d^:src/lib/astro/ephemeris.ts']));
 for (const key of ['baseline', 'standalone']) {
-	const target = resolve(key === 'baseline' ? cache + 'swiss.ts' : 'scripts/phase6/candidate.mjs');
+	const target = resolve(
+		key === 'baseline' ? cache + 'swiss.ts' : compact ? 'scripts/phase7/engine.mjs' : 'scripts/phase6/candidate.mjs'
+	);
 	const bundle = await build({
 		stdin: {
 			contents: "export {buildChart} from './src/lib/astro/chart'; export {initEphemeris} from './ephemeris';",
@@ -39,7 +49,7 @@ for (const key of ['baseline', 'standalone']) {
 	if (key === 'standalone') assert.ok(!JSON.stringify(bundle.metafile).includes('swisseph'));
 }
 const bundles = {
-	standalone: ['standalone.mjs', 'natal.json', 'natal.bin', 'minor.bin'],
+	standalone: compact ? ['standalone.mjs', 'sky7.bin'] : ['standalone.mjs', 'natal.json', 'natal.bin', 'minor.bin'],
 	baseline: ['baseline.mjs', 'src/swisseph.js', 'wasm/swisseph.js', 'wasm/swisseph.data', 'wasm/swisseph.wasm']
 };
 const assets = new Map();
@@ -99,11 +109,12 @@ const origin = 'http://127.0.0.1:' + server.address().port;
 let browser;
 try {
 	browser = await chromium.launch({ channel: 'chrome', headless: true });
+	const digest = compact ? readFileSync('.cache/sky7.sha', 'utf8') : null;
 	const results = { version: browser.version(), sizes };
-	for (const modern of [true, false]) {
-		const profile = modern ? 'modern' : 'extended';
+	for (const modern of compact ? [true, false, null] : [true, false]) {
+		const profile = modern === null ? 'late' : modern ? 'modern' : 'extended';
 		const runs = { standalone: [], baseline: [] };
-		for (let round = 0; round < 6; round++)
+		for (let round = 0; round < (compact ? 10 : 6); round++)
 			for (const key of round % 2 ? ['baseline', 'standalone'] : ['standalone', 'baseline']) {
 				active = key;
 				served = 0;
@@ -115,9 +126,9 @@ try {
 				);
 				await page.goto(origin);
 				const run = await page.evaluate(
-					async ({ key, round, modern }) => {
+					async ({ key, round, modern, digest }) => {
 						const sample = {
-							jdUT: modern ? 2451545 : 2400000,
+							jdUT: modern === null ? 2565000 : modern ? 2451545 : 2400000,
 							lat: 37,
 							lon: -33,
 							timeKnown: true,
@@ -129,8 +140,17 @@ try {
 							}
 						};
 						const begin = performance.now();
+						const download =
+							key === 'standalone' && digest ? fetch('/sky7.bin').then((r) => r.arrayBuffer()) : null;
 						const engine = await import('/' + key + '.mjs');
-						if (key === 'standalone') {
+						const imported = performance.now();
+						if (download) {
+							const bytes = new Uint8Array(await download);
+							const hash = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
+							if (Array.from(hash, (n) => n.toString(16).padStart(2, '0')).join('') !== digest)
+								throw Error('Bad table');
+							await engine.initEphemeris(bytes);
+						} else if (key === 'standalone') {
 							const [meta, data, minor] = await Promise.all([
 								fetch('/natal.json').then((r) => r.json()),
 								fetch('/natal.bin').then((r) => r.arrayBuffer()),
@@ -138,15 +158,19 @@ try {
 							]);
 							engine.initEphemeris(meta, new Uint8Array(data), new Uint8Array(minor));
 						} else await engine.initEphemeris();
+						const initialized = performance.now() - begin;
 						const chart = engine.buildChart(sample);
 						if (chart.points.length !== 21 || chart.cusps.length !== 12 || !chart.aspects.length)
 							throw Error('Invalid natal chart');
 						const cold = performance.now() - begin;
 						const inputs = Array.from({ length: 500 }, (_, i) => ({
 							...sample,
-							jdUT: modern
-								? 2415020.5 + ((i * 137 + round * 713) % 73413) + 0.375
-								: (i % 2 ? 2378530 : 2488435) + ((i * 137 + round * 713) % 35000),
+							jdUT:
+								modern === null
+									? 2524230 + ((i * 137 + round * 713) % 73400)
+									: modern
+										? 2415020.5 + ((i * 137 + round * 713) % 73413) + 0.375
+										: (i % 2 ? 2378530 : 2488435) + ((i * 137 + round * 713) % 35000),
 							lat: ((i * 31) % 129) - 64,
 							lon: ((i * 59) % 360) - 180
 						}));
@@ -166,9 +190,9 @@ try {
 						timed(100);
 						const standard = timed(inputs.length);
 						if (!Number.isFinite(sink)) throw Error('Invalid result');
-						return { cold, full, standard };
+						return { initialized, cold, afterImport: begin + cold - imported, full, standard };
 					},
-					{ key, round, modern }
+					{ key, round, modern, digest }
 				);
 				assert.equal(served, sizes[key].br);
 				run.bytes = served;

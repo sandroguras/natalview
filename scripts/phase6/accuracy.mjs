@@ -3,10 +3,10 @@ import assert from 'node:assert/strict';
 import * as primary from 'sizuste-ephemeris';
 import Swiss from 'swisseph-wasm';
 import { Model, names } from './model.mjs';
-const model = new Model(
-	readFileSync(process.argv.includes('--dense') ? '.cache/dense.bin' : '.cache/minor.bin'),
-	primary
-);
+const compact = process.argv.includes('--compact');
+const model = compact
+	? new (await import('../phase7/engine.mjs')).Compact(readFileSync('.cache/sky7.bin'))
+	: new Model(readFileSync(process.argv.includes('--dense') ? '.cache/dense.bin' : '.cache/minor.bin'), primary);
 const swiss = new Swiss();
 await swiss.initSwissEph();
 // Fail if the WASM library silently substitutes a different ephemeris.
@@ -18,11 +18,25 @@ swiss.SweModule.ccall = function (...args) {
 };
 const reference = JSON.parse(readFileSync('.cache/common-natal-test.json'));
 const ids = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 15, 17, 18, 19, 20];
+const late = [];
+if (compact) {
+	for (let i = 0; i < 15; i++) {
+		const data = JSON.parse(readFileSync('.cache/late7-' + i + '.json'));
+		for (const [k, [jd, value]] of data.entries()) {
+			late[k] ??= { jd, longitudes: [] };
+			assert.equal(late[k].jd, jd);
+			late[k].longitudes.push(value);
+		}
+	}
+	assert(late.every((r) => r.longitudes.length === 15));
+}
+const modern = (r) => r.jd >= 2415020.5 && r.jd < 2488434.5;
 const result = {};
 for (const [range, rows] of Object.entries({
-	modern: reference.filter((r) => model.use(r.jd)),
-	extended: reference.filter((r) => !model.use(r.jd)),
-	all: reference
+	modern: reference.filter(modern),
+	extended: reference.filter((r) => !modern(r)),
+	...(compact ? { late, common: reference } : {}),
+	all: [...reference, ...late]
 })) {
 	const stats = (values) => {
 		assert.ok(values.length && values.every(Number.isFinite));
@@ -56,6 +70,10 @@ for (const [range, rows] of Object.entries({
 	}
 }
 writeFileSync(
-	process.argv.includes('--dense') ? '.cache/accuracy-dense.json' : '.cache/accuracy6.json',
+	compact
+		? '.cache/accuracy7.json'
+		: process.argv.includes('--dense')
+			? '.cache/accuracy-dense.json'
+			: '.cache/accuracy6.json',
 	JSON.stringify(result, null, 2)
 );
