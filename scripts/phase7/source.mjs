@@ -5,7 +5,7 @@ export const targets = [10, 301, 199, 299, 499, 599, 699, 799, 899, 999, '2060;'
 export const periods = [1799, 1899, 1999, 2100, 2198, 2299];
 export const file = (year, id) => '.cache/table-' + year + '-' + id + '.json';
 export const target = (year, i) => (year >= 2198 && i >= 4 && i <= 9 ? i : targets[i]);
-export async function query(id, from, to, step, path) {
+export async function query(id, from, to, step, path, latitude = false) {
 	if (!existsSync(path)) {
 		const params = new URLSearchParams({
 			format: 'json',
@@ -35,7 +35,7 @@ export async function query(id, from, to, step, path) {
 					.split(',')
 					.map((x) => x.trim())
 					.filter(Boolean);
-				return [+a[0], +a.at(-2)];
+				return latitude ? [+a[0], +a.at(-2), +a.at(-1)] : [+a[0], +a.at(-2)];
 			});
 		assert(rows.length > 1 && rows.every(([jd, lon], k) => jd === rows[0][0] + step * k && lon >= 0 && lon < 360));
 		writeFileSync(path, JSON.stringify(rows));

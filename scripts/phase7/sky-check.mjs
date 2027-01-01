@@ -1,11 +1,13 @@
+const phase8 = process.argv.includes('--phase8');
+const { Compact } = await import(phase8 ? '../phase8/engine.mjs' : './engine.mjs');
 import { SetDeltaTFunction } from 'astronomy-engine';
-import { Compact, heliocentricState, lunarIllumination, siderealTimeDeg, names } from './engine.mjs';
+import { heliocentricState, lunarIllumination, siderealTimeDeg, names } from './engine.mjs';
 import { targets } from './source.mjs';
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import Swiss from 'swisseph-wasm';
 import { equatorialPosition } from './sky.mjs';
-const model = new Compact(readFileSync('.cache/sky7.bin'));
+const model = new Compact(readFileSync(phase8 ? '.cache/sky8.bin' : '.cache/sky7.bin'));
 const swiss = new Swiss();
 await swiss.initSwissEph();
 SetDeltaTFunction((ut) => swiss.deltat(ut + 2451545) * 86400);
@@ -64,7 +66,7 @@ for (const [id, target] of targets.slice(0, 10).entries()) {
 		for (let k = 0; k < 3; k++) jd = tt - swiss.deltat(jd);
 		const a = equatorialPosition(jd, names[id]),
 			b = swiss.calc(tt, id, 2050);
-		const refined = equatorialPosition(jd, names[id], model.grid(tt, id).lon);
+		const refined = phase8 ? model.sky(tt, id) : equatorialPosition(jd, names[id], model.grid(tt, id).lon);
 		combined.push(separation(ra, dec, refined.ra, refined.dec));
 		errors.push(separation(ra, dec, a.ra, a.dec));
 		baseline.push(separation(ra, dec, b.longitude, b.latitude));
@@ -101,4 +103,4 @@ result.swissDifferences = {
 	velocityAUPerDay: stats(velocities)
 };
 console.log(result);
-writeFileSync('.cache/sky-check.json', JSON.stringify(result, null, 2));
+writeFileSync(phase8 ? '.cache/sky-check8.json' : '.cache/sky-check.json', JSON.stringify(result, null, 2));

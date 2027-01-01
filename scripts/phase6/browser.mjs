@@ -8,14 +8,17 @@ import { execFileSync } from 'node:child_process';
 import { copyFileSync, mkdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 const { chromium } = createRequire(resolve(process.env.PLAYWRIGHT_ROOT || '.', 'package.json'))('playwright-core');
-const compact = process.argv.includes('--compact');
+const phase8 = process.argv.includes('--phase8');
+const compact = phase8 || process.argv.includes('--compact');
 const cache = compact
-	? '.cache/benchmark7/'
+	? phase8
+		? '.cache/benchmark8/'
+		: '.cache/benchmark7/'
 	: process.argv.includes('--dense')
 		? '.cache/dense6/'
 		: '.cache/benchmark6/';
 mkdirSync(cache, { recursive: true });
-if (compact) copyFileSync('.cache/sky7.bin', cache + 'sky7.bin');
+if (compact) copyFileSync(phase8 ? '.cache/sky8.bin' : '.cache/sky7.bin', cache + 'sky7.bin');
 else {
 	for (const file of ['natal.json', 'natal.bin'])
 		copyFileSync('node_modules/sizuste-ephemeris/data/' + file, cache + file);
@@ -24,7 +27,13 @@ else {
 writeFileSync(cache + 'swiss.ts', execFileSync('git', ['show', '525e93d^:src/lib/astro/ephemeris.ts']));
 for (const key of ['baseline', 'standalone']) {
 	const target = resolve(
-		key === 'baseline' ? cache + 'swiss.ts' : compact ? 'scripts/phase7/engine.mjs' : 'scripts/phase6/candidate.mjs'
+		key === 'baseline'
+			? cache + 'swiss.ts'
+			: compact
+				? phase8
+					? 'scripts/phase8/engine.mjs'
+					: 'scripts/phase7/engine.mjs'
+				: 'scripts/phase6/candidate.mjs'
 	);
 	const bundle = await build({
 		stdin: {
@@ -109,7 +118,7 @@ const origin = 'http://127.0.0.1:' + server.address().port;
 let browser;
 try {
 	browser = await chromium.launch({ channel: 'chrome', headless: true });
-	const digest = compact ? readFileSync('.cache/sky7.sha', 'utf8') : null;
+	const digest = compact ? readFileSync(phase8 ? '.cache/sky8.sha' : '.cache/sky7.sha', 'utf8') : null;
 	const results = { version: browser.version(), sizes };
 	for (const modern of compact ? [true, false, null] : [true, false]) {
 		const profile = modern === null ? 'late' : modern ? 'modern' : 'extended';

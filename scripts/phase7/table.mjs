@@ -1,6 +1,6 @@
 import { interpolator } from '../phase6/grid.mjs';
-const boundaries = [2378496.5, 2415020.5, 2451544.5, 2488434.5, 2524228.5, 2561117.5, 2597642.5];
-export function table(bytes) {
+export const boundaries = [2378496.5, 2415020.5, 2451544.5, 2488434.5, 2524228.5, 2561117.5, 2597642.5];
+export function table(bytes, unpack) {
 	const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.length);
 	let offset = 0;
 	const rows = Array.from({ length: 90 }, (_, index) => {
@@ -16,7 +16,7 @@ export function table(bytes) {
 			length > 38000 ||
 			step !== (id === 1 ? 1 : id === 2 || fine ? 2 : 4) ||
 			order !== (id === 1 || id === 2 ? 6 : 4) ||
-			size < length ||
+			size < (unpack ? Math.ceil(length / 16) : length) ||
 			size > length * 5
 		)
 			throw RangeError('Invalid row');
@@ -30,18 +30,20 @@ export function table(bytes) {
 		const { begin, end, length, order } = row;
 		let cursor = begin;
 		const samples = new Int32Array(length);
-		for (let j = 0; j < length; j++) {
-			let code = 0,
-				shift = 0,
-				b;
-			do {
-				if (cursor >= end || shift > 28) throw RangeError('Corrupt sample');
-				b = bytes[cursor++];
-				code |= (b & 127) << shift;
-				shift += 7;
-			} while (b >= 128);
-			samples[j] = (code >>> 1) ^ -(code & 1);
-		}
+		if (unpack) cursor = unpack(bytes, row, samples);
+		else
+			for (let j = 0; j < length; j++) {
+				let code = 0,
+					shift = 0,
+					b;
+				do {
+					if (cursor >= end || shift > 28) throw RangeError('Corrupt sample');
+					b = bytes[cursor++];
+					code |= (b & 127) << shift;
+					shift += 7;
+				} while (b >= 128);
+				samples[j] = (code >>> 1) ^ -(code & 1);
+			}
 		if (cursor !== end) throw RangeError('Corrupt row');
 		for (let p = 0; p < order; p++) {
 			let value = samples[0];
@@ -54,12 +56,12 @@ export function table(bytes) {
 		}
 		return samples;
 	}
-	return interpolator((tt, index) => {
+	return interpolator((tt, index, selected) => {
 		let period = 0;
 		while (tt >= boundaries[period + 1]) period++;
 		if (period >= 6 || tt < boundaries[0] || !Number.isFinite(tt) || index < 0 || index >= 15)
 			throw RangeError('Unsupported epoch or body');
-		const row = rows[period * 15 + index];
+		const row = rows[(selected ?? period) * 15 + index];
 		row.samples ??= decode(row);
 		return row;
 	});

@@ -14,6 +14,7 @@ export const lines44 = [
 // swe_pheno_ut requires space for 20 doubles and an error string. The bundled
 // JS convenience wrapper only reserves eight doubles.
 export function light44(sw, jd, i) {
+	if (sw.light) return sw.light(jd, i);
 	const m = sw.SweModule,
 		bytes = 20 * Float64Array.BYTES_PER_ELEMENT;
 	const ptr = m._malloc(bytes + 256);

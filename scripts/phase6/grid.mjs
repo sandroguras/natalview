@@ -31,9 +31,9 @@ export function grid(bytes) {
 }
 export function interpolator(row) {
 	const cache = new Map();
-	return (tt, id) => {
+	return (tt, id, period) => {
 		const index = id < 10 ? id : id === 15 ? 10 : id - 6;
-		const { start, step, samples } = row(tt, index);
+		const { start, step, samples } = row(tt, index, period);
 		let basis = cache.get(start * 10 + step);
 		if (basis?.tt !== tt) {
 			const x = (tt - start) / step;

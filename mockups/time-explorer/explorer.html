@@ -4930,7 +4930,8 @@
 		}
 		const flags16 = () => (frame16 === 'Tropical' ? 0 : 65536);
 		const position = (j, i) => {
-			let v = sw.calc_ut(j, i, 258 | flags16());
+			if (sw.longitudeSpeed) return sw.longitudeSpeed(j, i, 258 | flags16());
+			const v = sw.calc_ut(j, i, 258 | flags16());
 			return { lon: v[0], speed: v[3] };
 		};
 		function sample(n) {

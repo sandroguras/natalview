@@ -3,9 +3,12 @@ import assert from 'node:assert/strict';
 import * as primary from 'sizuste-ephemeris';
 import Swiss from 'swisseph-wasm';
 import { Model, names } from './model.mjs';
-const compact = process.argv.includes('--compact');
+const phase8 = process.argv.includes('--phase8');
+const compact = phase8 || process.argv.includes('--compact');
 const model = compact
-	? new (await import('../phase7/engine.mjs')).Compact(readFileSync('.cache/sky7.bin'))
+	? new (await import(phase8 ? '../phase8/engine.mjs' : '../phase7/engine.mjs')).Compact(
+			readFileSync(phase8 ? '.cache/sky8.bin' : '.cache/sky7.bin')
+		)
 	: new Model(readFileSync(process.argv.includes('--dense') ? '.cache/dense.bin' : '.cache/minor.bin'), primary);
 const swiss = new Swiss();
 await swiss.initSwissEph();
@@ -71,7 +74,9 @@ for (const [range, rows] of Object.entries({
 }
 writeFileSync(
 	compact
-		? '.cache/accuracy7.json'
+		? phase8
+			? '.cache/accuracy8.json'
+			: '.cache/accuracy7.json'
 		: process.argv.includes('--dense')
 			? '.cache/accuracy-dense.json'
 			: '.cache/accuracy6.json',

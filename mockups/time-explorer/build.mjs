@@ -24,16 +24,19 @@ for (let [name, f, w] of [
 		')}';
 const root = 'node_modules/swisseph-wasm/',
 	p = root + 'wasm/swisseph.';
-const engine =
-	read(p + 'js').replace('export default Swisseph;', '') +
-	'\nconst bytes=s=>Uint8Array.from(atob(s),x=>x.charCodeAt(0));const WasmSwissEph=cfg=>Swisseph({locateFile:p=>p,instantiateWasm:(info,done)=>WebAssembly.instantiate(bytes("' +
-	b(p + 'wasm') +
-	'"),info).then(r=>done(r.instance)),getPreloadedPackage:()=>bytes("' +
-	b(p + 'data') +
-	'").buffer});\n' +
-	read(root + 'src/swisseph.js')
-		.replace(/^import WasmSwissEph.*$/m, '')
-		.replace('export default SwissEph;', '');
+const experimental = process.argv.includes('--phase8');
+const phase8 = experimental ? await import('../../scripts/phase8/bundle.mjs') : null;
+const engine = phase8
+	? phase8.engine8()
+	: read(p + 'js').replace('export default Swisseph;', '') +
+		'\nconst bytes=s=>Uint8Array.from(atob(s),x=>x.charCodeAt(0));const WasmSwissEph=cfg=>Swisseph({locateFile:p=>p,instantiateWasm:(info,done)=>WebAssembly.instantiate(bytes("' +
+		b(p + 'wasm') +
+		'"),info).then(r=>done(r.instance)),getPreloadedPackage:()=>bytes("' +
+		b(p + 'data') +
+		'").buffer});\n' +
+		read(root + 'src/swisseph.js')
+			.replace(/^import WasmSwissEph.*$/m, '')
+			.replace('export default SwissEph;', '');
 
 const three = buildSync({
 	stdin: { contents: "import * as THREE from 'three';globalThis.THREE=THREE;", resolveDir: process.cwd() },
@@ -96,11 +99,11 @@ const html = src('explorer.html').replace(/\/\*([\w.-]+)\*\//g, (tag, key) => {
 });
 const out = process.argv[2] || '.cache/Time-Explorer.html';
 fs.mkdirSync(path.dirname(out), { recursive: true });
-fs.writeFileSync(out, html);
+fs.writeFileSync(out, phase8 ? phase8.preview8(html) : html);
 const licenses = [
 	'LICENSE',
 	'node_modules/three/LICENSE',
-	'node_modules/swisseph-wasm/LICENSE',
+	phase8 ? 'node_modules/sizuste-ephemeris/LICENSE' : 'node_modules/swisseph-wasm/LICENSE',
 	...['instrument-sans', 'ibm-plex-mono', 'cormorant-garamond'].map(
 		(n) => 'node_modules/@fontsource/' + n + '/LICENSE'
 	)

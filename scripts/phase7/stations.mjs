@@ -1,10 +1,12 @@
+const phase8 = process.argv.includes('--phase8');
+const { Compact } = await import(phase8 ? '../phase8/engine.mjs' : './engine.mjs');
 // Phase 3 held-out JPL quantity 31 quartics. The offsets are TT days.
 import stations from './stations.json' with { type: 'json' };
 import { readFileSync } from 'node:fs';
-import { Compact } from './engine.mjs';
+
 import Swiss from 'swisseph-wasm';
 import assert from 'node:assert/strict';
-const m = new Compact(readFileSync('.cache/sky7.bin'));
+const m = new Compact(readFileSync(phase8 ? '.cache/sky8.bin' : '.cache/sky7.bin'));
 const swiss = new Swiss();
 await swiss.initSwissEph();
 function root(f) {
