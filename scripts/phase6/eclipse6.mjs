@@ -273,6 +273,8 @@ export class EclipseEngine {
 	#peak(k, lunar) {
 		const n = lunar ? k + 0.5 : k,
 			mean = NEW_MOON + MONTH * n + 0.00015437 * (n / 1236.85) ** 2;
+		const indexed = this.indexedPeak?.(mean, lunar);
+		if (indexed !== undefined) return indexed;
 		const shadow = lunar ? earthShadow : moonShadow;
 		return minimum((t) => shadow(this.eclipseVectors(t)).r ** 2, mean - 1, mean + 1);
 	}

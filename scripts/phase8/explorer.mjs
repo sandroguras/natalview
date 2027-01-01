@@ -1,3 +1,4 @@
+import maxima from '../phase14/maxima.json' with { type: 'json' };
 import * as A from 'astronomy-engine';
 import { ObserverEngine } from './observer.mjs';
 import { Compact, deltaTSeconds, names } from './engine.mjs';
@@ -21,6 +22,16 @@ function frame(t, flags) {
 	return flags & 2048 ? A.Rotation_EQJ_EQD(t) : A.Rotation_EQJ_ECT(t);
 }
 class Eclipses extends EclipseEngine {
+	// Contacts and visibility still use the full local geometry.
+	indexedPeak(mean, lunar) {
+		if (mean < 2415020.5 || mean >= 2488434.5) return undefined;
+		const event = maxima[lunar ? 'LE' : 'SE'].find(([s]) => Math.abs(2451545 + s / 86400 - mean) < 1.5);
+		if (!event) return undefined;
+		const tt = 2451545 + event[0] / 86400;
+		let ut = tt;
+		for (let i = 0; i < 3; i++) ut = tt - deltaTSeconds(ut) / 86400;
+		return ut;
+	}
 	deltaTSeconds(jd) {
 		return deltaTSeconds(jd);
 	}

@@ -1,7 +1,7 @@
 import { grid } from './grid.mjs';
 import * as A from 'astronomy-engine';
 import { norm, houses, lahiri, lunar } from './houses.mjs';
-import maxima from './maxima.json' with { type: 'json' };
+import maxima from '../phase14/maxima.json' with { type: 'json' };
 export const names = [
 	'sun',
 	'moon',
