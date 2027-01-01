@@ -1,6 +1,5 @@
 <script lang="ts">
 	import { articleJsonLd } from '$lib/content/guides';
-	import { pagePath } from '$lib/i18n/locales';
 	import { SITE_NAME, SITE_URL } from '$lib/site';
 	import ArticleMeta from '$lib/ui/ArticleMeta.svelte';
 	import GuideHead from '$lib/ui/GuideHead.svelte';
@@ -17,24 +16,68 @@
 	{@html `<script type="application/ld+json">${jsonLd}</script>`}
 </svelte:head>
 
+{#snippet inline(value: string)}
+	{#each value.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/) as part, i (i)}
+		{#if part.startsWith('**')}<strong>{part.slice(2, -2)}</strong>{:else if part.startsWith('*')}<em>
+				{part.slice(1, -1)}
+			</em>{:else}{part}{/if}
+	{/each}
+{/snippet}
+
 <article>
 	<h1>{guide.heading}</h1>
 	<ArticleMeta {guide} {locale} messages={m} />
-	<p class="lede"><strong>{c.lede}</strong></p>
+	<p class="lede">{c.intro}</p>
+	<p>{c.decision}</p>
+	<p>{@render inline(c.name)}</p>
+	<p>{@render inline(c.promise)}</p>
 	<section>
-		<h2>{c.question}</h2>
-		<p>{c.example}</p>
-		<a href={pagePath(locale, 'home')}>{c.tryChart}</a>
+		<h2>{c.what}</h2>
+		<p>{c.imagine}</p>
+		<p>{c.answer}</p>
+		<p>{c.foundation}</p>
+		<p>{c.precision}</p>
 	</section>
 	<section>
-		<h2>{c.how}</h2>
-		<p>{c.math}</p>
-		<p>{c.rise}</p>
+		<h2>{c.why}</h2>
+		<p>{c.alternatives}</p>
+		<p>{c.vision}</p>
+		<ul>
+			{#each [c.accurate, c.fast, c.private, c.independent, c.open] as goal (goal)}
+				<li>{@render inline(goal)}</li>
+			{/each}
+		</ul>
+		<p>{c.origin}</p>
 	</section>
-	<footer>
-		<p>{c.reuse}</p>
-		<a href="https://github.com/sandroguras/sizuste-ephemeris">{c.source}</a>
-	</footer>
+	<section>
+		<h2>{c.accuracy}</h2>
+		<p>{c.comparison}</p>
+		<p>{@render inline(c.sample)}</p>
+		<p>{@render inline(c.median)}</p>
+		<p>{c.scale}</p>
+		<p>{c.caveat}</p>
+		<p>{c.meaning}</p>
+		<a href="https://github.com/sandroguras/sizuste-ephemeris#benchmarks">{c.results}</a>
+	</section>
+	<section>
+		<h2>{c.impact}</h2>
+		<p>{c.tools}</p>
+		<p>{c.benefits}</p>
+		<p>{c.privacy}</p>
+	</section>
+	<section>
+		<h2>{c.free}</h2>
+		<p>{c.belief}</p>
+		<p>{c.people}</p>
+		<p>{c.start}</p>
+		<p>{@render inline(c.everyone)}</p>
+		<p>{c.license}</p>
+		<p>{c.limits}</p>
+		<p>{c.beyond}</p>
+		<p>{c.reason}</p>
+		<p>{c.invitation}</p>
+		<a href="https://github.com/sandroguras/sizuste-ephemeris"><strong>{c.source}</strong></a>
+	</section>
 </article>
 
 <style>
@@ -45,17 +88,18 @@
 	.lede {
 		font-size: 1.125rem;
 	}
-	footer {
-		border-top: 1px solid var(--line);
-		padding-top: 0.5rem;
-	}
-	section,
-	footer {
+	section {
 		margin-top: 2rem;
 	}
 	h2 {
 		font: 500 1.65rem/1.2 var(--serif);
 		text-wrap: balance;
+	}
+	ul {
+		padding-inline-start: 1.25rem;
+	}
+	li + li {
+		margin-top: 0.65rem;
 	}
 	a {
 		display: inline-flex;

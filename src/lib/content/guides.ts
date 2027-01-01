@@ -22,11 +22,11 @@ export interface Guide extends GuidePage {
 export const SIZUSTE_GUIDE: Guide = {
 	path: '/blog/sizuste-ephemeris/',
 	translated: true,
-	heading: 'Why we use Sizuste Ephemeris for birth charts',
-	title: 'Why we use Sizuste Ephemeris for birth charts | NatalView',
+	heading: 'Why we built our own ephemeris',
+	title: 'Why we built Sizuste, our own ephemeris | NatalView',
 	description:
-		'Sizuste Ephemeris is a free, open-source library anyone can use. See how it helps NatalView find your Moon sign and keep your birth details on your device.',
-	social: 'Sizuste Ephemeris is free and open source for everyone. Try changing the time on a chart to see why it matters.',
+		'Why we built Sizuste Ephemeris for NatalView, how we checked its accuracy against NASA’s JPL Horizons and why it’s free and open source for everyone.',
+	social: 'Why we built Sizuste Ephemeris, how accurate it is and why it’s free and open source for everyone.',
 	image: '/brand/og/sizuste-en.jpg',
 	published: '2027-01-01'
 };
