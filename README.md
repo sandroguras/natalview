@@ -8,8 +8,14 @@ Live at https://natalview.com, in 13 languages.
 
 - **Free, no signup, no ads.**
 - **Private.** The chart is calculated in the browser. The birth date, time, place and name never leave it. A reading sends only the computed chart (planet positions, houses, aspects), and NatalView does not store it. DeepSeek may process requests in China. A Vedic reading also sends the rulers of the current period and the rounded time left in it, never a date. A question sends the visitor's own words with the chart, and NatalView does not store it either.
-- **Accurate.** Swiss Ephemeris, checked in the tests against NASA JPL Horizons, Astronomy Engine and Astro.com charts. AI chats often guess a Moon or Ascendant; here the AI only ever writes from exact positions.
+- **Accurate.** Sizuste with Swiss Ephemeris fallback, checked in the tests against NASA JPL Horizons, Astronomy Engine and Astro.com charts. AI chats often guess a Moon or Ascendant; here the AI only ever writes from exact positions.
 - **Open source.** AGPL-3.0, as Swiss Ephemeris requires.
+
+## Calculation engines
+
+[Sizuste Ephemeris](https://github.com/sandroguras/sizuste-ephemeris/tree/b6029f5d2352cc0bfc73da54b3b48a990bc6ee18) (GPL-3.0-only) supplies longitudes, speeds, houses and the clock for the Astronomy Engine check from 1900 through 2100 UT. The lockfile pins the source archive. When upgrading, verify the natal table size and SHA-256 in `src/lib/astro/sizuste.ts` against the upstream manifest. The browser fetches one versioned table from this site without sending chart inputs. The API reads it locally.
+
+Call `initCharts` with every form before a synchronous cast. It prepares Swiss for dates near or outside the table boundaries and for the geographic poles. Swiss also takes over if Sizuste fails to initialize. Use `initEphemeris` for unrestricted calls and maps, which need Swiss equatorial coordinates and sidereal time. The date picker still enforces its own limits. The [upstream benchmarks](https://github.com/sandroguras/sizuste-ephemeris#benchmarks) measure the engine independently of this site.
 
 ## What the site does
 
@@ -149,7 +155,7 @@ Where things live in `src/lib/`:
 
 | Folder | What |
 |---|---|
-| `astro/` | Chart calculation on top of Swiss Ephemeris |
+| `astro/` | Chart calculations with Sizuste and Swiss Ephemeris |
 | `time/`, `places/` | Time zones and the city search |
 | `form/` | Birth data form and settings |
 | `wheel/`, `sky/` | The wheel and the background sky |

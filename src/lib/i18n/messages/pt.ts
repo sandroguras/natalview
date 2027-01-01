@@ -659,7 +659,7 @@ const pt: Messages = {
 		timeUnknown: 'hora desconhecida',
 		/** Small line above the site's address in the picture's top-right corner. */
 		generatedOn: 'Gerado em',
-		footer: 'Calculado com Swiss Ephemeris  ·  natalview.com'
+		footer: 'Cálculo  ·  Sizuste  ·  Swiss Ephemeris  ·  natalview.com'
 	},
 	footer: {
 		source: 'Código aberto (AGPL-3.0)',
@@ -1185,7 +1185,7 @@ const pt: Messages = {
 			},
 			{
 				q: 'Qual é a precisão do mapa?',
-				a: 'As posições vêm da Swiss Ephemeris, os mesmos dados usados por softwares profissionais de astrologia, para o minuto e o local exatos do seu nascimento, com o fuso horário e o horário de verão daquela data.'
+				a: 'Usamos o Sizuste para calcular as posições dos planetas e as casas e recorremos ao Swiss Ephemeris quando necessário. Consideramos a hora e o local de nascimento, o fuso horário e o horário de verão em vigor naquele dia.'
 			},
 			{
 				q: 'Meus dados de nascimento ficam salvos?',

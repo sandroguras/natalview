@@ -11,7 +11,7 @@
 // Range. The bundled Swiss Ephemeris files cover 1800 to 2399. No position outside that range is asked for. An anchor
 // outside it, or before birth, is moved to the nearest usable moment. A cluster that the end of the range could cut
 // short is left out.
-import { bodyPosition } from './ephemeris';
+import { preparePositionsFor } from './ephemeris';
 import { julianDayUT } from './julian';
 import type { Chart } from './types';
 
@@ -107,7 +107,7 @@ function clustersOf(passes: ReturnPass[], join: number): ReturnPass[][] {
 
 /**
  * The return clusters on either side of a moment, as sorted passes (see the notes at the top of this file). Needs
- * `initEphemeris()` first. Rejects with the signal's reason when aborted, and with a RangeError when the anchor is not
+ * `initCharts()` first. Rejects with the signal's reason when aborted, and with a RangeError when the anchor is not
  * a finite number or the birth is outside 1800 to 2399.
  */
 export async function findReturns(
@@ -126,7 +126,6 @@ export async function findReturns(
 	const zodiac = chart.input.settings.zodiac;
 	const { step, join } = PLAN[body];
 	const from = Math.min(MAX_JD, Math.max(birth, anchor));
-	const at = (jd: number) => bodyPosition(jd, body, zodiac);
 
 	// The grid is fixed in absolute time, so every anchor finds the same moments for the same pass.
 	let searched = 0;
@@ -134,7 +133,10 @@ export async function findReturns(
 		if (searched++ % CHUNK === 0) await pause(signal);
 		const a = Math.max(birth, k * step);
 		const b = Math.min(MAX_JD, (k + 1) * step);
-		return a < b ? passesBetween(a, b, target, at).filter((p) => p.jd > birth + BIRTH_DAYS) : [];
+		if (a >= b) return [];
+		const position = await preparePositionsFor(a, b);
+		signal.throwIfAborted();
+		return passesBetween(a, b, target, (jd) => position(jd, body, zodiac)).filter((p) => p.jd > birth + BIRTH_DAYS);
 	};
 	const home = Math.floor(from / step);
 	const passes = await cell(home);

@@ -680,7 +680,7 @@ const de: Messages = {
 		timeUnknown: 'Uhrzeit unbekannt',
 		/** Small line above the site's address in the picture's top-right corner. */
 		generatedOn: 'Erstellt auf',
-		footer: 'Berechnet mit Swiss Ephemeris  ·  natalview.com'
+		footer: 'Berechnung  ·  Sizuste  ·  Swiss Ephemeris  ·  natalview.com'
 	},
 	footer: {
 		source: 'Open Source (AGPL-3.0)',
@@ -1211,7 +1211,7 @@ const de: Messages = {
 			},
 			{
 				q: 'Wie genau ist das Horoskop?',
-				a: 'Die Positionen stammen aus der Swiss Ephemeris, denselben Daten, die professionelle Astrologie-Software nutzt, berechnet für deine genaue Minute und deinen Ort, mit der Zeitzone und Sommerzeit dieses Datums.'
+				a: 'Für Planetenpositionen und Häuser verwenden wir Sizuste und bei Bedarf Swiss Ephemeris. Wir berücksichtigen Geburtszeit und Geburtsort sowie die damalige Zeitzone und Sommerzeit.'
 			},
 			{
 				q: 'Werden meine Geburtsdaten gespeichert?',

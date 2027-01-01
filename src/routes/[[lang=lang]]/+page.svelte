@@ -3,7 +3,7 @@
 	import { fade } from 'svelte/transition';
 	import { cubicInOut } from 'svelte/easing';
 	import { warmChart } from '$lib/form/warmChart';
-	import { initEphemeris } from '$lib/astro/ephemeris';
+	import { initCharts } from '$lib/astro/ephemeris';
 	import { newChartSettings } from '$lib/form/advancedPreferences';
 	import { DEFAULT_SETTINGS, type Chart } from '$lib/astro/types';
 	import { track } from '$lib/analytics';
@@ -404,7 +404,8 @@
 		};
 		window.addEventListener('hashchange', onHash);
 		// Saved people and restored forms can show sign chips before the first interaction.
-		if (people.list.length || form.date || tabB.date) void initEphemeris().then(markReady, () => {});
+		if (people.list.length || form.date || tabB.date)
+			void initCharts(form, tabB, ...people.list.map((p) => p.form)).then(markReady, () => {});
 		const forgetPlace = keepPlace();
 		return () => {
 			left = true;
@@ -495,7 +496,7 @@
 			return;
 		}
 		formB = formFromLink(link.b, b);
-		castB(how.second);
+		await prepareSecond(how.second);
 		// B's birth time can fall into a DST gap or overlap; then only A shows, with the note.
 		if (view !== 'pair') {
 			linkNote = samePerson(form, formB) ? msg.pair.samePerson : msg.pair.linkPartial;
@@ -524,7 +525,7 @@
 	) {
 		// castForm builds the chart synchronously, so the ephemeris loads first.
 		try {
-			await initEphemeris();
+			await (opts.pairWith ? initCharts(form, opts.pairWith) : initCharts(form));
 			engineReady = true;
 		} catch {
 			engineError = msg.errors.engine;
@@ -726,7 +727,7 @@
 	const matchChoices = $derived(pairStep === 2 ? secondChoices : people.people);
 	function pickSecond(p: Person) {
 		formB = clone(p.form);
-		castB();
+		void prepareSecond();
 	}
 
 	// Arriving on Match (/compatibility/, an old #compatibility link): "me" fills the empty first place, as when the
@@ -784,7 +785,7 @@
 	/** "Show compatibility" in the tab: both people checked first, then the first cast quietly and the pair shown. */
 	async function castPairFromTab() {
 		try {
-			await initEphemeris();
+			await initCharts(form, tabB);
 			engineReady = true;
 		} catch {
 			engineError = msg.errors.engine;
@@ -914,6 +915,18 @@
 		if (isPhoneLayout())
 			window.scrollTo({ top: panelEl.getBoundingClientRect().top + window.scrollY - 48, behavior });
 		else if (place === 'bottom') window.scrollTo({ top: 0, behavior });
+	}
+
+	async function prepareSecond(opts: { instant?: boolean; still?: boolean } = {}) {
+		const first = chart,
+			second = formB;
+		try {
+			await initCharts(second);
+		} catch {
+			engineError = msg.errors.engine;
+			return;
+		}
+		if (first === chart && second === formB) castB(opts);
 	}
 
 	/**
@@ -1074,7 +1087,7 @@
 				{#if view === 'second'}
 					<BirthForm
 						bind:value={formB}
-						oncast={() => castB()}
+						oncast={() => void prepareSecond()}
 						second={{ first: form, settings: chart.input.settings, oncancel: cancelSecond }}
 					>
 						{#snippet above()}

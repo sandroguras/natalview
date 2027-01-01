@@ -676,7 +676,7 @@ const ro: Messages = {
 		timeUnknown: 'oră necunoscută',
 		/** Small line above the site's address in the picture's top-right corner. */
 		generatedOn: 'Generat pe',
-		footer: 'Calculat cu Swiss Ephemeris  ·  natalview.com'
+		footer: 'Calcul  ·  Sizuste  ·  Swiss Ephemeris  ·  natalview.com'
 	},
 	footer: {
 		source: 'Cod deschis (AGPL-3.0)',
@@ -1197,7 +1197,7 @@ const ro: Messages = {
 			},
 			{
 				q: 'Cât de exactă este harta?',
-				a: 'Pozițiile provin din Swiss Ephemeris, aceleași date pe care le folosesc programele profesionale de astrologie, pentru minutul și locul exact al nașterii tale, cu fusul orar și ora de vară din acea zi.'
+				a: 'Calculăm pozițiile planetelor și casele cu Sizuste, iar la nevoie folosim Swiss Ephemeris. Ținem cont de ora și locul nașterii, de fusul orar și de ora de vară din acea zi.'
 			},
 			{
 				q: 'Datele mele de naștere sunt stocate?',

@@ -638,7 +638,7 @@ const tr: Messages = {
 		timeUnknown: 'saat bilinmiyor',
 		/** Small line above the site's address in the picture's top-right corner. */
 		generatedOn: 'Oluşturulduğu yer',
-		footer: 'Swiss Ephemeris ile hesaplandı  ·  natalview.com'
+		footer: 'Hesaplama  ·  Sizuste  ·  Swiss Ephemeris  ·  natalview.com'
 	},
 	footer: {
 		source: 'Açık kaynak (AGPL-3.0)',
@@ -1142,7 +1142,7 @@ const tr: Messages = {
 			},
 			{
 				q: 'Harita ne kadar doğru?',
-				a: 'Konumlar, profesyonel astroloji yazılımlarının kullandığı verilerle aynı olan Swiss Ephemeris’ten gelir; doğduğun dakika ve yer için, o tarihin saat dilimi ve yaz saati dikkate alınarak hesaplanır.'
+				a: 'Gezegen konumlarını ve evleri Sizuste ile hesaplıyor, gerektiğinde Swiss Ephemeris kullanıyoruz. Doğum saatinizi ve yerinizi, o tarihte geçerli saat dilimini ve yaz saati uygulamasını dikkate alıyoruz.'
 			},
 			{
 				q: 'Doğum bilgilerim saklanıyor mu?',

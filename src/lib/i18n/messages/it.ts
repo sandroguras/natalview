@@ -657,7 +657,7 @@ const it: Messages = {
 		timeUnknown: 'ora sconosciuta',
 		/** Small line above the site's address in the picture's top-right corner. */
 		generatedOn: 'Generato su',
-		footer: 'Calcolato con Swiss Ephemeris  ·  natalview.com'
+		footer: 'Calcolo  ·  Sizuste  ·  Swiss Ephemeris  ·  natalview.com'
 	},
 	footer: {
 		source: 'Open source (AGPL-3.0)',
@@ -1183,7 +1183,7 @@ const it: Messages = {
 			},
 			{
 				q: 'Quanto è preciso il tema?',
-				a: 'Le posizioni vengono dalla Swiss Ephemeris, gli stessi dati usati dai software di astrologia professionali, per il minuto e il luogo esatti della tua nascita, con il fuso orario e l’ora legale di quella data.'
+				a: 'Calcoliamo le posizioni dei pianeti e le case con Sizuste e, quando serve, con Swiss Ephemeris. Consideriamo l’ora e il luogo di nascita, il fuso orario e l’ora legale in vigore quel giorno.'
 			},
 			{
 				q: 'I miei dati di nascita vengono salvati?',

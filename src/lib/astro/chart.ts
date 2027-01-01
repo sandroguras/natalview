@@ -19,10 +19,13 @@ const PLANETS: [BodyId, SweBody][] = [
 
 /** The house (1 to 12) a longitude falls in, given the 12 cusps. */
 export function houseOf(lon: number, cusps: number[]): number {
+	// Campanus and Regiomontanus can run backwards inside the polar circles.
+	// The arc from the first cusp to its opposite spans one half-turn.
+	const direction = norm360(cusps[3] - cusps[0]) > 180 ? -1 : 1;
 	for (let i = 0; i < 12; i++) {
 		const start = cusps[i];
-		const width = norm360(cusps[(i + 1) % 12] - start);
-		if (norm360(lon - start) < width) return i + 1;
+		const width = norm360(direction * (cusps[(i + 1) % 12] - start));
+		if (norm360(direction * (lon - start)) < width) return i + 1;
 	}
 	return 1;
 }
@@ -75,7 +78,7 @@ export function buildChart(input: ChartInput): Chart {
 		const fortune = day ? h.asc + moon.lon - sun.lon : h.asc + sun.lon - moon.lon;
 		// These four turn with the Earth, so they move faster than anything else and decide whether their aspects are
 		// applying. They are never shown as retrograde.
-		const next = houseData(jdUT + ANGLE_STEP, lat, lon, settings.houseSystem, z);
+		const next = houseData(jdUT + ANGLE_STEP, lat, lon, settings.houseSystem, z, jdUT);
 		const ascSpeed = turnRate(h.asc, next.asc);
 		const fortuneSpeed = day ? ascSpeed + moon.speed - sun.speed : ascSpeed + sun.speed - moon.speed;
 		const extra = [

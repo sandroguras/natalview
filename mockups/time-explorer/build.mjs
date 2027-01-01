@@ -44,7 +44,7 @@ const three = buildSync({
 }).outputFiles[0].text;
 // Bundle the same pure chart routines used by the main application. The
 // prototype passes in its own ephemeris results to avoid loading a second WASM.
-// The server ephemeris loader imports node:module. Tree shaking removes the unused loader from the browser bundle.
+// These exports take computed coordinates. Keep the unused app asset loaders out of this standalone bundle.
 const core16 = buildSync({
 	stdin: {
 		contents: `
@@ -62,7 +62,8 @@ const core16 = buildSync({
 	write: false,
 	format: 'iife',
 	globalName: 'core16',
-	external: ['node:module'],
+	define: { 'import.meta.env.SSR': 'false' },
+	external: ['node:module', 'sizuste-ephemeris'],
 	minify: true
 }).outputFiles[0].text;
 const html = src('explorer.html').replace(/\/\*([\w.-]+)\*\//g, (tag, key) => {

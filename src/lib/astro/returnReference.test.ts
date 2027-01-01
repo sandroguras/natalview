@@ -1,8 +1,16 @@
-import { beforeAll, expect, it } from 'vitest';
+import { beforeAll, expect, it, vi } from 'vitest';
 import { buildChart } from './chart';
 import { initEphemeris } from './ephemeris';
 import { findReturns } from './returns';
 import { DEFAULT_SETTINGS } from './types';
+
+// Keep the original Swiss timestamp fixtures on the actual fallback path.
+// The companion test exercises the primary engine with the same two-second limit.
+vi.mock('./sizuste', () => ({
+	loadNatal: async () => {
+		throw new Error('Sizuste unavailable');
+	}
+}));
 
 beforeAll(async () => {
 	await initEphemeris();

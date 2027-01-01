@@ -1,5 +1,6 @@
-import SwissEph from 'swisseph-wasm';
 import type { Planet } from './electionTypes';
+import type SwissEph from 'swisseph-wasm';
+import { loadNatal, type NatalEngine } from './sizuste';
 import type { AsteroidId, HouseSystem, Zodiac } from './types';
 
 export type SweBody =
@@ -63,9 +64,51 @@ const POLAR_LATITUDE = 66.5;
 let swe: SwissEph | null = null;
 let loading: Promise<void> | null = null;
 
-export function initEphemeris(): Promise<void> {
+let natal: NatalEngine | undefined;
+let pending: Promise<void> | undefined;
+
+// UT 1900-01-01 inclusive through 2101-01-01 exclusive. Decide on every call,
+// including samples in transit searches and both people in a comparison.
+function primary(jd: number) {
+	return jd >= 2415020.5 && jd < 2488434.5 ? natal : undefined;
+}
+
+/** Prepare a supported chart. If its table is unavailable, finish on Swiss.
+ * Keep a working fallback stable for the page so later samples cannot change engines. */
+export function initNatal(): Promise<void> {
+	return (pending ??= loadNatal()
+		.then((engine) => {
+			natal = engine;
+		}, initSwiss)
+		.catch((error: unknown) => {
+			pending = undefined;
+			throw error;
+		}));
+}
+
+type ChartSource = { date: string; place: { lat: number; lon: number } | null };
+
+/** Local days can cross a UT boundary. Leave room for the whole Vedic day,
+ * timezone offsets, and the transit timeline around the current date. */
+export function initCharts(...charts: ChartSource[]): Promise<void> {
+	const year = new Date().getUTCFullYear();
+	const outside = charts.some(
+		({ date, place }) =>
+			(date.length === 10 && (date < '1900-01-03' || date > '2100-12-29')) ||
+			(place && (Math.abs(place.lat) >= 90 || Math.abs(place.lon) > 180))
+	);
+	return outside || year < 1904 || year > 2096 ? initEphemeris() : initNatal();
+}
+
+/** Unrestricted callers (including maps) can use every synchronous method. */
+export async function initEphemeris(): Promise<void> {
+	await Promise.all([initNatal(), initSwiss()]);
+}
+
+function initSwiss(): Promise<void> {
 	if (!loading) {
 		loading = (async () => {
+			const { default: SwissEph } = await import('swisseph-wasm');
 			const instance = new SwissEph();
 			await instance.initSwissEph();
 			instance.set_sid_mode(SE_SIDM_LAHIRI, 0, 0);
@@ -88,6 +131,24 @@ const flags = (zodiac: Zodiac) => (zodiac === 'sidereal-lahiri' ? SEFLG_SIDEREAL
 const norm = (x: number) => ((x % 360) + 360) % 360;
 
 export function bodyPosition(jdUT: number, body: SweBody, zodiac: Zodiac): { lon: number; speed: number } {
+	const model = primary(jdUT);
+	if (model) return model.bodyPosition(jdUT, body, zodiac);
+	return swissPosition(jdUT, body, zodiac);
+}
+
+/** Stick to one clock and model for an entire root search. */
+export function positionsFor(from: number, to: number): typeof bodyPosition {
+	return primary(from) && primary(to) ? bodyPosition : swissPosition;
+}
+
+/** Long-running return searches can reach dates outside the original chart's range. */
+export async function preparePositionsFor(from: number, to: number): Promise<typeof bodyPosition> {
+	const position = positionsFor(from, to);
+	if (position === swissPosition) await initSwiss();
+	return position;
+}
+
+function swissPosition(jdUT: number, body: SweBody, zodiac: Zodiac) {
 	const r = engine().calc_ut(jdUT, SWE_ID[body], SEFLG_SWIEPH | SEFLG_SPEED | flags(zodiac));
 	return { lon: norm(r[0]), speed: r[3] };
 }
@@ -154,8 +215,10 @@ export function siderealTimeDeg(jdUT: number): number {
 	return norm(engine().sidtime(jdUT) * 15);
 }
 
-/** ΔT (TT − UT) in seconds, as Swiss Ephemeris models it. */
+/** ΔT (TT − UT) in seconds, using the same clock as the longitude calculation. */
 export function deltaTSeconds(jdUT: number): number {
+	const model = primary(jdUT);
+	if (model) return (model.julianTT(jdUT) - jdUT) * 86400;
 	return engine().deltat(jdUT) * 86400;
 }
 
@@ -164,8 +227,12 @@ export function houseData(
 	lat: number,
 	lon: number,
 	system: HouseSystem,
-	zodiac: Zodiac
+	zodiac: Zodiac,
+	// Sizuste provides a one-minute extension for chart angle differentiation.
+	chartEpoch = jdUT
 ): { cusps: number[]; asc: number; mc: number; vertex: number; systemUsed: HouseSystem } {
+	const model = primary(chartEpoch);
+	if (model && Math.abs(lat) < 90 && Math.abs(lon) <= 180) return model.houseData(jdUT, lat, lon, system, zodiac);
 	const systemUsed: HouseSystem =
 		(system === 'placidus' || system === 'koch') && Math.abs(lat) >= POLAR_LATITUDE ? 'porphyry' : system;
 	const { cusps, ascmc } = engine().houses_ex(jdUT, flags(zodiac), lat, lon, HOUSE_LETTER[systemUsed]);

@@ -5,7 +5,13 @@ import { julianDayUT } from './julian';
 import { DEFAULT_SETTINGS, ROW_ORDER, type Chart } from './types';
 
 const london = (hour: number, timeKnown = true) =>
-	buildChart({ jdUT: julianDayUT(2000, 1, 1, hour), lat: 51.5074, lon: -0.1278, timeKnown, settings: DEFAULT_SETTINGS });
+	buildChart({
+		jdUT: julianDayUT(2000, 1, 1, hour),
+		lat: 51.5074,
+		lon: -0.1278,
+		timeKnown,
+		settings: DEFAULT_SETTINGS
+	});
 const lonOf = (c: Chart, id: string) => c.points.find((x) => x.id === id)!.lon;
 const norm = (x: number) => ((x % 360) + 360) % 360;
 
@@ -14,6 +20,26 @@ beforeAll(async () => {
 });
 
 describe('buildChart', () => {
+	it.each(['campanus', 'regiomontanus'] as const)(
+		'assigns descending polar %s cusps and their interiors',
+		(houseSystem) => {
+			const chart = buildChart({
+				jdUT: 2451545,
+				lat: 75,
+				lon: 0,
+				timeKnown: true,
+				settings: { ...DEFAULT_SETTINGS, houseSystem }
+			});
+			const cusps = chart.cusps!;
+			expect(norm(cusps[3] - cusps[0])).toBeGreaterThan(180);
+			for (const [i, start] of cusps.entries()) {
+				const arc = norm(start - cusps[(i + 1) % 12]);
+				expect(houseOf(start, cusps)).toBe(i + 1);
+				expect(houseOf(norm(start - arc / 2), cusps)).toBe(i + 1);
+			}
+		}
+	);
+
 	it('returns all 17 points in row order with 12 cusps', () => {
 		const c = london(12);
 		expect(c.points.map((x) => x.id)).toEqual(ROW_ORDER);
@@ -45,7 +71,13 @@ describe('buildChart', () => {
 	});
 
 	it('falls back to Porphyry in Tromsø', () => {
-		const c = buildChart({ jdUT: julianDayUT(2000, 1, 1, 12), lat: 69.6492, lon: 18.9553, timeKnown: true, settings: DEFAULT_SETTINGS });
+		const c = buildChart({
+			jdUT: julianDayUT(2000, 1, 1, 12),
+			lat: 69.6492,
+			lon: 18.9553,
+			timeKnown: true,
+			settings: DEFAULT_SETTINGS
+		});
 		expect(c.houseSystemUsed).toBe('porphyry');
 	});
 
@@ -69,11 +101,21 @@ describe('buildChart', () => {
 
 	it('marks each aspect applying exactly when its orb is smaller a few seconds later', () => {
 		const SECONDS = 10 / 86400;
-		const places = [[51.5074, -0.1278], [47.009, 28.8594], [-33.8688, 151.2093]];
+		const places = [
+			[51.5074, -0.1278],
+			[47.009, 28.8594],
+			[-33.8688, 151.2093]
+		];
 		let angleAspects = 0;
 		for (const [lat, lon] of places) {
 			for (const hour of [1, 5, 9, 13, 17, 21]) {
-				const input = { jdUT: julianDayUT(1990, 3, 14, hour), lat, lon, timeKnown: true, settings: DEFAULT_SETTINGS };
+				const input = {
+					jdUT: julianDayUT(1990, 3, 14, hour),
+					lat,
+					lon,
+					timeKnown: true,
+					settings: DEFAULT_SETTINGS
+				};
 				const now = buildChart(input);
 				const later = buildChart({ ...input, jdUT: input.jdUT + SECONDS });
 				for (const a of now.aspects) {
@@ -98,7 +140,13 @@ describe('buildChart', () => {
 
 describe('house systems where cusp 10 is not the MC', () => {
 	const ws = (hour: number) =>
-		buildChart({ jdUT: julianDayUT(2000, 6, 1, hour), lat: 51.5, lon: -0.13, timeKnown: true, settings: { ...DEFAULT_SETTINGS, houseSystem: 'whole-sign' } });
+		buildChart({
+			jdUT: julianDayUT(2000, 6, 1, hour),
+			lat: 51.5,
+			lon: -0.13,
+			timeKnown: true,
+			settings: { ...DEFAULT_SETTINGS, houseSystem: 'whole-sign' }
+		});
 
 	it('puts the MC in the whole-sign house it falls in', () => {
 		const c = ws(0);

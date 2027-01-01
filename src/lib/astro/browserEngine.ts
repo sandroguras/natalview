@@ -1,6 +1,6 @@
 // Emscripten starts the data fetch outside its initialization promise. A rejection there
 // leaves the runtime waiting forever. Supply both assets through its module hooks instead.
-async function download(url: string, size: number, retry = false): Promise<ArrayBuffer> {
+export async function download(url: string, size: number, retry = false): Promise<ArrayBuffer> {
 	const controller = new AbortController();
 	const timer = setTimeout(() => controller.abort(), 30000);
 	try {

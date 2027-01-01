@@ -638,7 +638,7 @@ const en = {
 		timeUnknown: 'time unknown',
 		/** Small line above the site's address in the picture's top-right corner. */
 		generatedOn: 'Generated on',
-		footer: 'Calculated with Swiss Ephemeris  ·  natalview.com'
+		footer: 'Engines  ·  Sizuste  ·  Swiss Ephemeris  ·  natalview.com'
 	},
 	footer: {
 		source: 'Open source (AGPL-3.0)',
@@ -1219,7 +1219,7 @@ const en = {
 			},
 			{
 				q: 'How accurate is the chart?',
-				a: 'Positions come from the Swiss Ephemeris, the same data professional astrology software uses, for your exact minute and place, with the time zone and daylight saving of that date.'
+				a: 'We use Sizuste for planetary positions and houses, with Swiss Ephemeris as a fallback. We account for your birth time and location, including the time zone and daylight saving rules in effect that day.'
 			},
 			{
 				q: 'Is my birth data stored?',

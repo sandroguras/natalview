@@ -602,7 +602,7 @@ const ja: Messages = {
 		timeUnknown: '時刻不明',
 		/** Small line above the site's address in the picture's top-right corner. */
 		generatedOn: '作成元',
-		footer: 'Swiss Ephemeris で計算  ·  natalview.com'
+		footer: '計算エンジン  ·  Sizuste  ·  Swiss Ephemeris  ·  natalview.com'
 	},
 	footer: {
 		source: 'オープンソース（AGPL-3.0）',
@@ -1124,7 +1124,7 @@ const ja: Messages = {
 			},
 			{
 				q: 'チャートはどのくらい正確ですか？',
-				a: '天体の位置は、プロ向けの占星術ソフトと同じデータであるSwiss Ephemerisをもとに、生まれた分単位の時刻と場所で、その日のタイムゾーンと夏時間を考慮して計算しています。'
+				a: '天体の位置とハウスの計算には Sizuste を使用し、必要に応じて Swiss Ephemeris を使います。出生時刻と出生地に加え、当時のタイムゾーンと夏時間も考慮します。'
 			},
 			{
 				q: '出生データは保存されますか？',

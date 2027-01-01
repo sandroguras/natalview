@@ -659,7 +659,7 @@ const uk: Messages = {
 		timeUnknown: 'час невідомий',
 		/** Small line above the site's address in the picture's top-right corner. */
 		generatedOn: 'Створено на',
-		footer: 'Розраховано за допомогою Swiss Ephemeris  ·  natalview.com'
+		footer: 'Розраховано за допомогою Sizuste / Swiss Ephemeris  ·  natalview.com'
 	},
 	footer: {
 		source: 'Відкритий код (AGPL-3.0)',
@@ -1186,7 +1186,7 @@ const uk: Messages = {
 			},
 			{
 				q: 'Наскільки точна карта?',
-				a: 'Положення беруться зі Swiss Ephemeris, тих самих даних, що їх використовують професійні астрологічні програми, для твоєї точної хвилини й місця, з часовим поясом і літнім часом на ту дату.'
+				a: 'Для розрахунку положень планет і домів ми використовуємо Sizuste, а за потреби підключаємо Swiss Ephemeris. Враховуємо час і місце народження, часовий пояс і правила переходу на літній час на ту дату.'
 			},
 			{
 				q: 'Чи зберігаються мої дані народження?',
