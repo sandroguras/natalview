@@ -77,6 +77,12 @@ export function explorer(core, extra, stars, ranges, manifest) {
 			}
 			return state;
 		}
+		light(jd, id) {
+			const result = super.light(jd, id);
+			if (result && id >= 2 && id <= 9 && jd >= 2415020.51 && jd < 2488434.49)
+				result.mag = this.skyEvents.magnitudeTT(jd + deltaTSeconds(jd) / 86400, id);
+			return result;
+		}
 		rise_trans_true_hor(...args) {
 			return rise(this, ...args);
 		}

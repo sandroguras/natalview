@@ -2,6 +2,7 @@
 // Built from spherical astronomy, Astronomy Engine and published photometry. Julian days are UT, angles are degrees,
 // geo is [longitude east, latitude north, metres]. A subclass supplies calc_ut(jd, id, flags).
 // ΔT is Astronomy Engine's: call its SetDeltaTFunction to share the clock used by calc_ut.
+import { semiArcSector } from '../phase19/sky.mjs';
 import { toHorizon, fromHorizon } from 'sizuste-ephemeris/sky';
 import { createObserver } from 'sizuste-ephemeris/observer';
 import {
@@ -326,14 +327,7 @@ export class ObserverEngine {
 		const time = timeAt(jd);
 		const [lon, lat] = this.calc_ut(jd, id, flags);
 		const [ra, dec] = tilt(lon, method === 1 ? 0 : lat, e_tilt(time).tobl);
-		const shift = Math.tan(dec * RAD) * Math.tan(geo[1] * RAD);
-		// A body that never rises or never sets has no semi-arcs to divide.
-		if (!(Math.abs(shift) < 1)) return null;
-		const day = 90 + Math.asin(shift) / RAD,
-			hourAngle = wrap(siderealDeg(time) + geo[0] - ra);
-		const sector =
-			Math.abs(hourAngle) <= day ? 9 + (9 * hourAngle) / day : 27 + (9 * wrap(hourAngle - 180)) / (180 - day);
-		return 1 + (sector >= 36 ? sector - 36 : sector);
+		return semiArcSector(siderealDeg(time) + geo[0] - ra, dec, geo[1]);
 	}
 
 	/** Lit fraction, diameter in arcseconds, visual magnitude and elongation in degrees. Null for other bodies. */
