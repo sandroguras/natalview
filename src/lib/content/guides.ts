@@ -19,6 +19,18 @@ export interface Guide extends GuidePage {
 	published: string;
 }
 
+export const SIZUSTE_GUIDE: Guide = {
+	path: '/blog/sizuste-free-open-source-ephemeris-library/',
+	translated: true,
+	heading: 'Why we built our own ephemeris',
+	title: 'Why we built Sizuste, our own ephemeris | NatalView',
+	description:
+		'Why we built Sizuste Ephemeris for NatalView, how we checked its accuracy against NASA’s JPL Horizons and why it’s free and open source for everyone.',
+	social: 'Why we built Sizuste Ephemeris, how accurate it is and why it’s free and open source for everyone.',
+	image: '/brand/og/sizuste-en.jpg',
+	published: '2027-01-01'
+};
+
 export const AI_GUIDE: Guide = {
 	path: '/blog/birth-chart-chatgpt/',
 	translated: true,
@@ -70,7 +82,7 @@ export function guidePath(guide: GuidePage, locale: Locale): GuidePage['path'] {
 }
 
 /** Newest first: the order of the list. */
-export const GUIDES: readonly Guide[] = [ADVANCED_GUIDE, AI_GUIDE];
+export const GUIDES: readonly Guide[] = [SIZUSTE_GUIDE, ADVANCED_GUIDE, AI_GUIDE];
 
 /** The list of the guides, "Blog" on the site (the link in the header). */
 export const BLOG: GuidePage = {

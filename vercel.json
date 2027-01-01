@@ -4,9 +4,14 @@
 	"buildCommand": "npm run build",
 	"redirects": [
 		{
-			"source": "/:path(blog(?:/(?:birth-chart-aspects-orbs-and-asteroids|birth-chart-chatgpt))?)",
+			"source": "/:path(blog(?:/(?:birth-chart-aspects-orbs-and-asteroids|birth-chart-chatgpt|sizuste-free-open-source-ephemeris-library))?)",
 			"destination": "/:path/",
 			"statusCode": 301
+		},
+		{
+			"source": "/:base(blog|(?:ru|uk|pl|ro|it|es|pt|fr|de|tr|zh|ja)/blog)/sizuste-ephemeris(/)?",
+			"destination": "/:base/sizuste-free-open-source-ephemeris-library/",
+			"statusCode": 308
 		},
 		{
 			"source": "/:base(blog|(?:ru|uk|pl|ro|it|es|pt|fr|de|tr|zh|ja)/blog)/advanced-settings(/)?",
