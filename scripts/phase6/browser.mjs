@@ -9,7 +9,7 @@ import { copyFileSync, mkdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 const { chromium } = createRequire(resolve(process.env.PLAYWRIGHT_ROOT || '.', 'package.json'))('playwright-core');
 const phase10 = process.argv.includes('--phase10');
-const common = 'sky-c8f272ceb11927c59cf17f7cbd3974b86f64a78e5b159d7ca80578fc29635059.bin';
+const common = 'sky-1f2298541545e62a060c0e0c4e465e26f5b375b13481c93791efa3bb8f89518c.bin';
 const phase9 = phase10 || process.argv.includes('--phase9');
 const phase8 = phase9 || process.argv.includes('--phase8');
 const compact = phase8 || process.argv.includes('--compact');

@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { Compact } from '../phase8/engine.mjs';
 import { wrap } from '../phase8/patches.mjs';
-const m = new Compact(readFileSync('.cache/sky9.bin'));
+const m = new Compact(readFileSync(process.argv.includes('--phase12') ? '.cache/sky12.bin' : '.cache/sky9.bin'));
 let count = 0;
 for (let id = 2; id <= 9; id++) {
 	const expected = [];

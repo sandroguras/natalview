@@ -5,7 +5,7 @@ import { wrap } from '../phase8/patches.mjs';
 import stations from '../phase7/stations.json' with { type: 'json' };
 import assert from 'node:assert/strict';
 const model = createModel(
-	readFileSync('static/sky-c8f272ceb11927c59cf17f7cbd3974b86f64a78e5b159d7ca80578fc29635059.bin')
+	readFileSync('static/sky-1f2298541545e62a060c0e0c4e465e26f5b375b13481c93791efa3bb8f89518c.bin')
 );
 function root(f) {
 	let a = -0.1,

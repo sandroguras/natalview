@@ -7,11 +7,11 @@ const read = (digest) => {
 	assert.equal(createHash('sha256').update(bytes).digest('hex'), digest);
 	return bytes;
 };
-const core = read('c8f272ceb11927c59cf17f7cbd3974b86f64a78e5b159d7ca80578fc29635059'),
+const core = read('1f2298541545e62a060c0e0c4e465e26f5b375b13481c93791efa3bb8f89518c'),
 	extra = read('fe54ce324cc61e7c241e3d700d385a78fa50379faf46760727b6e2bbe25c4cbe');
 assert.equal(
 	createHash('sha256').update(combine(core, extra)).digest('hex'),
-	'83a8d9edf2f78cbfa87bf641e3c9ee8344a32ca4e77b8aef2bd83ab9a4220e6e'
+	'db4387e3edf19022dcf5a05899af7af9826dec94e229128e887b5af4b55e7839'
 );
 const a = createModel(core),
 	b = createModel(core, extra);
