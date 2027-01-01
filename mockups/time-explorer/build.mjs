@@ -1,3 +1,4 @@
+import { optionalTables } from '../../scripts/phase16/assets.mjs';
 import { boundaries50 } from './boundaries50.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -23,6 +24,7 @@ for (let [name, f, w] of [
 		b('node_modules/@fontsource/' + f + '/files/' + f + '-latin-' + w + '-normal.woff2') +
 		')}';
 const { preview8 } = await import('../../scripts/phase8/bundle.mjs');
+const manifest = optionalTables(path.dirname(process.argv[2] || '.cache/Time-Explorer.html'));
 const engine = buildSync({
 	stdin: {
 		contents: `import {explorer} from './scripts/phase10/explorer.mjs';
@@ -30,7 +32,7 @@ const engine = buildSync({
  import extra from './static/sky-fe54ce324cc61e7c241e3d700d385a78fa50379faf46760727b6e2bbe25c4cbe.bin';
  import stars from './scripts/phase10/stars.json';
  import ranges from './scripts/phase11/ranges.bin';
- globalThis.SizusteExplorer=explorer(core,extra,stars,ranges);`,
+ globalThis.SizusteExplorer=explorer(core,extra,stars,ranges,${JSON.stringify(manifest)});`,
 		resolveDir: process.cwd()
 	},
 	loader: { '.bin': 'binary' },

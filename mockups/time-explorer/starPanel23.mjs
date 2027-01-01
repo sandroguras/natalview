@@ -1,5 +1,5 @@
 export function locate23(sw, star, jd, flags) {
-	const v = sw.fixstar2_ut(',' + star.id, jd, flags);
+	const v = sw.apparentStar ? sw.apparentStar(star.id, jd, flags) : sw.fixstar2_ut(',' + star.id, jd, flags);
 	if (!v || !Number.isFinite(v[0]) || !Number.isFinite(v[1])) return null;
 	return { ...star, lon: v[0], lat: v[1] };
 }

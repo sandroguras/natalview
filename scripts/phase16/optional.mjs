@@ -1,0 +1,76 @@
+import { asteroids, asteroidModel, stellarModel } from 'sizuste-ephemeris/stellar';
+import { searchStarOccultations } from 'sizuste-ephemeris/events';
+import { deltaTSeconds } from '../phase7/engine.mjs';
+export function optionalData(manifest, stars, request = fetch) {
+	const pending = new Map();
+	let model, rows;
+	const minor = new Map();
+	const aliases = new Map();
+	function load(name) {
+		if (!pending.has(name)) {
+			const task = (async () => {
+				const file = manifest[name];
+				const res = await request('/sizuste-16/' + file, { referrerPolicy: 'no-referrer' });
+				if (!res.ok) throw Error('Optional table unavailable');
+				const bytes = new Uint8Array(await res.arrayBuffer());
+				const hash = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', bytes)), (b) =>
+					b.toString(16).padStart(2, '0')
+				).join('');
+				if (hash !== file.split('.')[0]) throw Error('Invalid optional table');
+				return bytes;
+			})();
+			pending.set(name, task);
+			task.catch(() => pending.delete(name));
+		}
+		return pending.get(name);
+	}
+	async function prepareStars() {
+		if (model) return;
+		const [data, bytes] = await Promise.all([load('stars.json'), load('stellar.bin')]);
+		if (model) return;
+		const catalog = JSON.parse(new TextDecoder().decode(data));
+		const ids = Object.keys(stars);
+		const entries = Object.entries(catalog);
+		if (ids.length !== entries.length) throw Error('Star count mismatch');
+		entries.forEach(([id, row], i) => {
+			if (row.name !== stars[ids[i]][0]) throw Error('Star name mismatch');
+			aliases.set(ids[i], id);
+		});
+		rows = catalog;
+		model = stellarModel(bytes);
+	}
+	function row(key) {
+		const id = aliases.get(key) ?? key;
+		if (!Object.hasOwn(rows, id)) throw RangeError('Unknown star designation');
+		return rows[id];
+	}
+	return {
+		prepareStars,
+		get ready() {
+			return !!model;
+		},
+		apparent(t, key) {
+			return model(t, row(key));
+		},
+		async asteroidTT(t, id) {
+			if (!Number.isInteger(id) || !Object.hasOwn(asteroids, id)) throw RangeError('Unsupported minor planet');
+			if (!minor.has(id)) minor.set(id, asteroidModel(id, await load('minor-' + id + '.bin')));
+			return minor.get(id)(t);
+		},
+		async starOccultations(engine, key, start, end) {
+			await prepareStars();
+			const star = row(key);
+			return searchStarOccultations(
+				(t, id, eq) => {
+					let jd = t;
+					for (let i = 0; i < 3; i++) jd = t - deltaTSeconds(jd) / 86400;
+					const [a, b, distance, speed] = engine.calc_ut(jd, id, eq ? 2050 : 258);
+					return eq ? { ra: a, dec: b, distance } : { lon: a, lat: b, speed };
+				},
+				(t) => model(t, star, true),
+				start,
+				end
+			);
+		}
+	};
+}
