@@ -19,6 +19,18 @@ export interface Guide extends GuidePage {
 	published: string;
 }
 
+export const SIZUSTE_GUIDE: Guide = {
+	path: '/blog/sizuste-ephemeris/',
+	translated: true,
+	heading: 'Why we use Sizuste Ephemeris for birth charts',
+	title: 'Why we use Sizuste Ephemeris for birth charts | NatalView',
+	description:
+		'Sizuste Ephemeris is a free, open-source library anyone can use. See how it helps NatalView find your Moon sign and keep your birth details on your device.',
+	social: 'Sizuste Ephemeris is free and open source for everyone. Try changing the time on a chart to see why it matters.',
+	image: '/brand/og/sizuste-en.jpg',
+	published: '2027-01-01'
+};
+
 export const AI_GUIDE: Guide = {
 	path: '/blog/birth-chart-chatgpt/',
 	translated: true,
@@ -70,7 +82,7 @@ export function guidePath(guide: GuidePage, locale: Locale): GuidePage['path'] {
 }
 
 /** Newest first: the order of the list. */
-export const GUIDES: readonly Guide[] = [ADVANCED_GUIDE, AI_GUIDE];
+export const GUIDES: readonly Guide[] = [SIZUSTE_GUIDE, ADVANCED_GUIDE, AI_GUIDE];
 
 /** The list of the guides, "Blog" on the site (the link in the header). */
 export const BLOG: GuidePage = {

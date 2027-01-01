@@ -4,7 +4,7 @@
 	"buildCommand": "npm run build",
 	"redirects": [
 		{
-			"source": "/:path(blog(?:/(?:birth-chart-aspects-orbs-and-asteroids|birth-chart-chatgpt))?)",
+			"source": "/:path(blog(?:/(?:birth-chart-aspects-orbs-and-asteroids|birth-chart-chatgpt|sizuste-ephemeris))?)",
 			"destination": "/:path/",
 			"statusCode": 301
 		},

@@ -5,7 +5,12 @@ import { LOCALES } from './locales';
 const paths = [
 	...LOCALES.flatMap((l) => {
 		const base = l === 'en' ? '/blog/' : `/${l}/blog/`;
-		return [base, base + 'birth-chart-aspects-orbs-and-asteroids/', base + 'birth-chart-chatgpt/'];
+		return [
+			base,
+			base + 'sizuste-ephemeris/',
+			base + 'birth-chart-aspects-orbs-and-asteroids/',
+			base + 'birth-chart-chatgpt/'
+		];
 	})
 ];
 
@@ -46,7 +51,7 @@ describe('blog redirects', () => {
 	it('adds a trailing slash to the English blog index and articles', async () => {
 		const { redirects } = await import('../../../vercel.json');
 		expect(redirects).toContainEqual({
-			source: '/:path(blog(?:/(?:birth-chart-aspects-orbs-and-asteroids|birth-chart-chatgpt))?)',
+			source: '/:path(blog(?:/(?:birth-chart-aspects-orbs-and-asteroids|birth-chart-chatgpt|sizuste-ephemeris))?)',
 			destination: '/:path/',
 			statusCode: 301
 		});
