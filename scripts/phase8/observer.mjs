@@ -2,6 +2,7 @@
 // Built from spherical astronomy, Astronomy Engine and published photometry. Julian days are UT, angles are degrees,
 // geo is [longitude east, latitude north, metres]. A subclass supplies calc_ut(jd, id, flags).
 // ΔT is Astronomy Engine's: call its SetDeltaTFunction to share the clock used by calc_ut.
+import { createObserver } from 'sizuste-ephemeris/observer';
 import {
 	AngleBetween,
 	AngleFromSun,
@@ -207,6 +208,19 @@ export class ObserverEngine {
 		const time = timeAt(jd),
 			meridian = siderealDeg(time) + geo[0];
 		if (id >= 0 && id < BODIES.length && !(event & GEOCENTRIC_NO_LATITUDE)) {
+			const height = geo[2] ?? 0;
+			if (height >= -500 && height <= 10000) {
+				// Project the same apparent state used by Explorer. calc_ut already owns the UT to TT conversion.
+				const observer = createObserver(
+					() => ({ sidereal: meridian, tt: time.tt + J2000 }),
+					() => {
+						const [ra, dec, distance] = this.calc_ut(jd, id, 2050);
+						return { ra, dec, distance };
+					}
+				);
+				return observer.horizontalPosition(jd, id, { lon: wrap(geo[0]), lat: geo[1], height });
+			}
+			// Explorer also accepts elevations outside the library's WGS84 site bounds.
 			const q = Equator(BODIES[id], time, new Observer(geo[1], geo[0], geo[2] ?? 0), true, true);
 			return { hourAngle: meridian - q.ra * 15, dec: q.dec, distance: q.dist };
 		}
