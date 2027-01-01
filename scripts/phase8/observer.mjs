@@ -2,6 +2,7 @@
 // Built from spherical astronomy, Astronomy Engine and published photometry. Julian days are UT, angles are degrees,
 // geo is [longitude east, latitude north, metres]. A subclass supplies calc_ut(jd, id, flags).
 // ΔT is Astronomy Engine's: call its SetDeltaTFunction to share the clock used by calc_ut.
+import { toHorizon, fromHorizon } from 'sizuste-ephemeris/sky';
 import { createObserver } from 'sizuste-ephemeris/observer';
 import {
 	AngleBetween,
@@ -84,12 +85,8 @@ function tilt(lon, lat, angle) {
 
 // Hour angle and declination to azimuth (from south through west) and altitude.
 function horizontal(hourAngle, dec, lat) {
-	const x = Math.cos(dec * RAD) * Math.cos(hourAngle * RAD),
-		west = Math.cos(dec * RAD) * Math.sin(hourAngle * RAD),
-		z = Math.sin(dec * RAD);
-	const south = x * Math.sin(lat * RAD) - z * Math.cos(lat * RAD),
-		up = x * Math.cos(lat * RAD) + z * Math.sin(lat * RAD);
-	return { azimuth: norm(Math.atan2(west, south) / RAD), altitude: Math.atan2(up, Math.hypot(south, west)) / RAD };
+	const [north, altitude] = toHorizon(0, dec, hourAngle, lat);
+	return { azimuth: norm(north + 180), altitude };
 }
 
 // Scale of standard refraction (1010 hPa, 10 °C). Zero pressure means a standard atmosphere at the observer's height.
@@ -172,13 +169,7 @@ export class ObserverEngine {
 		const time = timeAt(jd);
 		const [azimuth, altitude] = xin,
 			lat = geo[1];
-		const south = Math.cos(altitude * RAD) * Math.cos(azimuth * RAD),
-			west = Math.cos(altitude * RAD) * Math.sin(azimuth * RAD),
-			up = Math.sin(altitude * RAD);
-		const x = south * Math.sin(lat * RAD) + up * Math.cos(lat * RAD),
-			z = up * Math.sin(lat * RAD) - south * Math.cos(lat * RAD);
-		const ra = norm(siderealDeg(time) + geo[0] - Math.atan2(west, x) / RAD),
-			dec = Math.atan2(z, Math.hypot(x, west)) / RAD;
+		const [ra, dec] = fromHorizon(azimuth + 180, altitude, siderealDeg(time) + geo[0], lat);
 		if (flag === 1) return { ra, dec, distance: 1 };
 		const [lon, latitude] = tilt(ra, dec, -e_tilt(time).tobl);
 		return { ra: lon, dec: latitude, distance: 1 };
