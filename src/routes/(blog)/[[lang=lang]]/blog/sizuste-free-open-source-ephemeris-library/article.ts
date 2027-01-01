@@ -66,13 +66,13 @@ export const copies: Record<Locale, typeof en> = {
 		intro: 'Когда мы начинали работать над NatalView, нам хотелось сделать астрологию доступной каждому. Мы мечтали о бесплатном сайте, где можно построить натальную карту, разобраться в ней и исследовать небо без регистрации и платной подписки.',
 		decision: 'Со временем мы решили сами разработать технологию, которая стоит за этими расчётами.',
 		name: 'Мы назвали её **Sizuste Ephemeris**. По-грузински *Sizuste* (სიზუსტე) означает *точность*.',
-		promise: 'Как и NatalView, **библиотека бесплатна для всех, а её исходный код открыт.**',
+		promise: 'Как и NatalView, **Sizuste Ephemeris бесплатна для всех и имеет открытый исходный код.**',
 		what: 'Что такое эфемериды?',
 		imagine:
 			'Представьте, что вы хотите узнать, где именно была Луна в момент вашего рождения. Или где будет Юпитер в ваш день рождения через десять лет.',
 		answer: 'Эфемериды дают ответы на эти вопросы.',
 		foundation:
-			'На них строится любая натальная карта. Чтобы назвать ваш знак Луны, рассчитать асцендент или показать, как планеты расположены относительно друг друга, нам нужно знать, где в тот момент находилось каждое небесное тело.',
+			'На них строится любая натальная карта. Чтобы определить ваш лунный знак, рассчитать асцендент или показать, как планеты расположены относительно друг друга, нам нужно знать, где в тот момент находилось каждое небесное тело.',
 		precision: 'Чем точнее расчёты, тем надёжнее карта.',
 		why: 'Зачем мы создали свои эфемериды?',
 		alternatives: 'Для астрономических расчётов уже есть отличные программы. Зачем тратить время на ещё одну?',
@@ -90,7 +90,7 @@ export const copies: Record<Locale, typeof en> = {
 			'Мы сравнили результаты Sizuste с данными JPL Horizons. Это система NASA, с помощью которой астрономы рассчитывают положения тел Солнечной системы.',
 		sample: 'Мы проверили **7 395 положений 15 небесных тел.**',
 		median: 'Медианная разница составила всего **0,00242 угловой секунды**.',
-		scale: 'Для сравнения, в одном градусе 3 600 угловых секунд. Даже самое большое расхождение было меньше 0,064 угловой секунды.',
+		scale: 'В одном градусе 3 600 угловых секунд. Даже самое большое расхождение было меньше 0,064 угловой секунды.',
 		caveat: 'Sizuste использует астрономические модели и данные JPL, поэтому проверка показывает, насколько наши расчёты близки к расчётам JPL.',
 		meaning:
 			'При такой точности даже небольшая ошибка в записи времени рождения может повлиять на натальную карту гораздо сильнее, чем разница между расчётами.',
@@ -101,11 +101,11 @@ export const copies: Record<Locale, typeof en> = {
 			'Собственные эфемериды помогают нам ускорять работу NatalView, повышать точность расчётов и придумывать новые способы исследовать небо.',
 		privacy:
 			'А ещё мы можем выполнять расчёты прямо на вашем устройстве. Дата, время и место рождения остаются у вас.',
-		free: 'Почему мы делимся библиотекой бесплатно?',
+		free: 'Почему мы сделали библиотеку бесплатной?',
 		belief: 'Мы считаем, что точные астрономические расчёты должны быть доступны каждому.',
 		people: 'Кто-то мечтает создать своё приложение для астрологии. Студент хочет понять, как движутся планеты. У разработчика есть идея инструмента, которого пока никто не создал.',
 		start: 'Нам хочется, чтобы у каждого была отправная точка.',
-		everyone: '**Sizuste Ephemeris полностью бесплатна. Её исходный код открыт.**',
+		everyone: '**Sizuste Ephemeris можно использовать бесплатно. Исходный код доступен всем.**',
 		license:
 			'Любой может скачать библиотеку, изучить её, использовать в своих проектах, улучшать и распространять на условиях лицензии GNU GPLv3.',
 		limits: 'Ни платной подписки, ни ключей API, ни ограничений на количество расчётов.',
@@ -113,7 +113,7 @@ export const copies: Record<Locale, typeof en> = {
 		reason: 'Мы создали Sizuste, потому что она была нужна нам самим. Делимся ею, потому что она может пригодиться и другим.',
 		invitation: 'Нам очень интересно, что вы с её помощью создадите.',
 		source: 'Открыть Sizuste Ephemeris на GitHub',
-		social: 'Sizuste Ephemeris полностью бесплатна. Её исходный код открыт.'
+		social: 'Sizuste Ephemeris можно использовать бесплатно. Исходный код доступен всем.'
 	},
 	uk: {
 		heading: 'Навіщо ми створили власні ефемериди',
@@ -140,14 +140,14 @@ export const copies: Record<Locale, typeof en> = {
 			'**Приватність.** Усі обчислення мають відбуватися в браузері, щоб дані про народження залишалися на вашому пристрої.',
 		independent:
 			'**Незалежність.** Ми хотіли самі вдосконалювати технологію й додавати нові можливості без сторонніх сервісів.',
-		open: '**Відкритість.** Кожен має змогу розібратися в розрахунках і використати їх у власних проєктах.',
+		open: '**Відкритість.** Кожен повинен мати змогу розібратися в розрахунках і використати їх у власних проєктах.',
 		origin: 'Так з’явилася Sizuste Ephemeris.',
 		accuracy: 'Наскільки точні розрахунки?',
 		comparison:
 			'Ми порівняли результати Sizuste з даними JPL Horizons. За допомогою цієї системи NASA астрономи обчислюють положення тіл Сонячної системи.',
 		sample: 'Ми перевірили **7 395 положень 15 небесних тіл.**',
 		median: 'Медіанна різниця становила лише **0,00242 кутової секунди**.',
-		scale: 'Для порівняння, в одному градусі 3 600 кутових секунд. Навіть найбільша різниця була меншою за 0,064 кутової секунди.',
+		scale: 'В одному градусі 3 600 кутових секунд. Навіть найбільша різниця була меншою за 0,064 кутової секунди.',
 		caveat: 'Sizuste використовує астрономічні моделі й дані JPL, тому перевірка показує, наскільки наші розрахунки збігаються з розрахунками JPL.',
 		meaning:
 			'За такої точності навіть невелика похибка в записі часу народження може вплинути на натальну карту значно більше, ніж різниця між розрахунками.',
@@ -210,7 +210,7 @@ export const copies: Record<Locale, typeof en> = {
 			'Przy takiej dokładności nawet drobny błąd w zapisie godziny urodzenia może mieć znacznie większy wpływ na kosmogram niż różnica między obliczeniami.',
 		results: 'Zobacz wszystkie testy dokładności i wyniki',
 		impact: 'Co to oznacza dla NatalView?',
-		tools: 'Sizuste działa w tle, gdy tworzysz kosmogram, porównujesz dwa horoskopy, poznajesz astrologię wedyjską lub podróżujesz w czasie w Time Explorer.',
+		tools: 'Sizuste działa w tle, gdy tworzysz kosmogram, porównujesz dwa kosmogramy, poznajesz astrologię wedyjską lub podróżujesz w czasie w Time Explorer.',
 		benefits:
 			'Dzięki własnym efemerydom możemy przyspieszać działanie NatalView, poprawiać dokładność obliczeń i tworzyć nowe sposoby poznawania nieba.',
 		privacy:
@@ -319,7 +319,7 @@ export const copies: Record<Locale, typeof en> = {
 			'Wir haben unsere Ergebnisse mit denen von JPL Horizons verglichen. Mit diesem System der NASA berechnen Astronomen die Positionen von Objekten in unserem Sonnensystem.',
 		sample: 'Wir haben **7.395 Positionen von 15 Himmelskörpern** geprüft.',
 		median: 'Der Median der Abweichungen lag bei nur **0,00242 Bogensekunden**.',
-		scale: 'Zum Vergleich entspricht ein Grad 3.600 Bogensekunden. Selbst die größte gemessene Abweichung lag unter 0,064 Bogensekunden.',
+		scale: 'Ein Grad entspricht 3.600 Bogensekunden. Selbst die größte gemessene Abweichung lag unter 0,064 Bogensekunden.',
 		caveat: 'Sizuste nutzt astronomische Modelle und Daten des JPL. Unsere Tests zeigen also, wie gut unsere Ergebnisse mit denen des JPL übereinstimmen.',
 		meaning:
 			'Bei dieser Genauigkeit kann schon eine kleine Ungenauigkeit in der eingetragenen Geburtszeit dein Horoskop viel stärker beeinflussen als der Unterschied zwischen den Berechnungen.',
@@ -412,7 +412,7 @@ export const copies: Record<Locale, typeof en> = {
 		promise: 'E proprio come NatalView, **la libreria è gratuita e open source per tutti.**',
 		what: 'Che cosa sono le effemeridi?',
 		imagine:
-			'Immagina di voler sapere esattamente dove si trovava la Luna nel momento in cui sei venuto al mondo. Oppure dove sarà Giove il giorno del tuo compleanno fra dieci anni.',
+			'Immagina di voler sapere esattamente dove si trovava la Luna nel momento della tua nascita. Oppure dove sarà Giove il giorno del tuo compleanno fra dieci anni.',
 		answer: 'Le effemeridi ti danno queste risposte.',
 		foundation:
 			'Sono la base di ogni tema natale. Per dirti in quale segno era la Luna, calcolare il tuo ascendente o mostrarti le posizioni dei pianeti l’uno rispetto all’altro, dobbiamo sapere dove si trovava ogni astro in quel momento.',
@@ -454,7 +454,7 @@ export const copies: Record<Locale, typeof en> = {
 		license:
 			'Chiunque può scaricarla, studiarla, usarla nei propri progetti, migliorarla e condividerla secondo i termini della licenza GNU GPLv3.',
 		limits: 'Non ci sono abbonamenti da pagare, chiavi API o limiti al numero di calcoli.',
-		beyond: 'Non devi nemmeno usare NatalView.',
+		beyond: 'Non è nemmeno necessario usare NatalView.',
 		reason: 'Abbiamo creato Sizuste perché ci serviva. La condividiamo perché pensiamo che possa essere utile anche ad altri.',
 		invitation: 'Ci piacerebbe vedere cosa creerai con questa libreria.',
 		source: 'Esplora Sizuste Ephemeris su GitHub',
@@ -473,7 +473,7 @@ export const copies: Record<Locale, typeof en> = {
 			'Imagina que quieres saber dónde estaba exactamente la Luna en el momento en que naciste. O dónde estará Júpiter el día de tu cumpleaños dentro de diez años.',
 		answer: 'Las efemérides te dan esas respuestas.',
 		foundation:
-			'Son la base de toda carta natal. Para decirte tu signo lunar, calcular tu ascendente o mostrarte las posiciones de los planetas entre sí, primero necesitamos saber dónde estaba cada astro en el cielo.',
+			'Son la base de toda carta natal. Para decirte tu signo lunar, calcular tu ascendente o mostrarte las posiciones relativas de los planetas, primero necesitamos saber dónde estaba cada astro en el cielo.',
 		precision: 'Cuanto más precisos sean los cálculos, más fiable será tu carta.',
 		why: '¿Por qué creamos nuestras propias efemérides?',
 		alternatives:
@@ -673,14 +673,14 @@ export const copies: Record<Locale, typeof en> = {
 		belief: '我们相信，每个人都应该能用上精确的天文计算工具。',
 		people: '有人想做一款自己的占星应用。有学生想弄懂行星是怎么运动的。也许还有开发者想到了一个从来没人做过的工具。',
 		start: '我们想给他们一个起点。',
-		everyone: '**Sizuste Ephemeris 完全免费，源代码向所有人开放。**',
+		everyone: '**Sizuste Ephemeris 是完全免费的开源星历库。**',
 		license: '任何人都可以按照 GNU GPLv3 许可协议下载、研究、改进和分享这个星历库，也可以把它用在自己的项目中。',
 		limits: '不用付订阅费，不需要 API 密钥，计算次数也没有限制。',
 		beyond: '你甚至不需要使用 NatalView。',
 		reason: '我们开发 Sizuste，是因为自己需要它。我们把它分享出来，是因为觉得它也能帮到其他人。',
 		invitation: '我们很想看看你会用它做出什么。',
 		source: '在 GitHub 上了解 Sizuste Ephemeris',
-		social: 'Sizuste Ephemeris 完全免费，源代码向所有人开放。'
+		social: 'Sizuste Ephemeris 是完全免费的开源星历库。'
 	},
 	ja: {
 		heading: '私たちが独自の天体暦を作った理由',
@@ -725,7 +725,7 @@ export const copies: Record<Locale, typeof en> = {
 		belief: '正確な天文計算を誰もが利用できるようにしたいからです。',
 		people: '自分で占星術アプリを作りたい人がいるかもしれません。惑星の動きを学びたい学生も、まだ誰も作ったことのないツールを思いついた開発者もいるでしょう。',
 		start: 'そんな人たちが最初の一歩を踏み出せるようにしたいのです。',
-		everyone: '**Sizuste Ephemeris は完全に無料で、ソースコードも公開しています。**',
+		everyone: '**Sizuste Ephemeris は誰でも無料で使えるオープンソースのライブラリです。**',
 		license:
 			'GNU GPLv3 の条件に沿って、誰でもダウンロードして仕組みを学び、自分のプロジェクトで使い、改良して配布できます。',
 		limits: '利用料も API キーも不要です。計算回数に制限はありません。',
@@ -733,7 +733,7 @@ export const copies: Record<Locale, typeof en> = {
 		reason: '私たちは自分たちに必要だったから Sizuste を作りました。ほかの人にも役立つと思い、公開することにしました。',
 		invitation: '皆さんがこれを使って何を作るのか、楽しみにしています。',
 		source: 'GitHub で Sizuste Ephemeris を見る',
-		social: 'Sizuste Ephemeris は完全に無料で、ソースコードも公開しています。'
+		social: 'Sizuste Ephemeris は誰でも無料で使えるオープンソースのライブラリです。'
 	}
 };
 
