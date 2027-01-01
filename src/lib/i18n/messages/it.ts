@@ -657,7 +657,7 @@ const it: Messages = {
 		timeUnknown: 'ora sconosciuta',
 		/** Small line above the site's address in the picture's top-right corner. */
 		generatedOn: 'Generato su',
-		footer: 'Calcolo  ·  Sizuste  ·  natalview.com'
+		footer: 'Calcolo  ·  Sizuste Ephemeris  ·  natalview.com'
 	},
 	footer: {
 		source: 'Open source (AGPL-3.0)',
@@ -1184,7 +1184,7 @@ const it: Messages = {
 			},
 			{
 				q: 'Quanto è preciso il tema?',
-				a: 'Calcoliamo le posizioni dei pianeti e le case con Sizuste. Consideriamo l’ora e il luogo di nascita, il fuso orario e l’ora legale in vigore quel giorno.'
+				a: 'Calcoliamo le posizioni dei pianeti e le case con Sizuste Ephemeris. Consideriamo l’ora e il luogo di nascita, il fuso orario e l’ora legale in vigore quel giorno.'
 			},
 			{
 				q: 'I miei dati di nascita vengono salvati?',

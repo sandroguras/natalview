@@ -678,7 +678,7 @@ const pl: Messages = {
 		timeUnknown: 'godzina nieznana',
 		/** Small line above the site's address in the picture's top-right corner. */
 		generatedOn: 'Wygenerowano na',
-		footer: 'Obliczenia  ·  Sizuste  ·  natalview.com'
+		footer: 'Obliczenia  ·  Sizuste Ephemeris  ·  natalview.com'
 	},
 	footer: {
 		source: 'Otwarty kod (AGPL-3.0)',
@@ -1204,7 +1204,7 @@ const pl: Messages = {
 			},
 			{
 				q: 'Jak dokładny jest horoskop?',
-				a: 'Pozycje planet i domy obliczamy za pomocą Sizuste. Uwzględniamy czas i miejsce urodzenia oraz obowiązującą wtedy strefę czasową i czas letni.'
+				a: 'Pozycje planet i domy obliczamy za pomocą Sizuste Ephemeris. Uwzględniamy czas i miejsce urodzenia oraz obowiązującą wtedy strefę czasową i czas letni.'
 			},
 			{
 				q: 'Czy moje dane urodzenia są zapisywane?',
