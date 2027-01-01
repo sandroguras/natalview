@@ -11,6 +11,7 @@ export function optionalTables(directory) {
 		'orbits.json',
 		'orbits.bin',
 		'limbs.bin',
+		'lunar.bin',
 		'stars.json',
 		'stellar.bin',
 		...Object.keys(asteroids).map((n) => 'minor-' + n + '.bin')

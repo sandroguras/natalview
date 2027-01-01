@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { optionalTables } from './assets.mjs';
 import { optionalData } from './optional.mjs';
 import stars from '../phase10/stars.json' with { type: 'json' };
-import { asteroidTT, fixedStarTT, orbitalElementsTT, localEclipseUT } from 'sizuste-ephemeris';
+import { asteroidTT, fixedStarTT, orbitalElementsTT, localEclipseUT, localLunarEclipseUT } from 'sizuste-ephemeris';
 import Explorer from '../phase10/node-explorer.mjs';
 const manifest = optionalTables('.cache/check16');
 const requests = [];
@@ -62,3 +62,14 @@ await Promise.all(
 	)
 );
 assert.equal(requests.length, 8);
+
+const convention = { mass: 'horizons' };
+assert.deepEqual(await api.orbitalElementsTT(2451545, 8, convention), orbitalElementsTT(2451545, 8, convention));
+for (const lon of [-90, 0, 75]) {
+	const location = { lat: 35, lon };
+	assert.deepEqual(
+		await api.localLunarEclipseUT(engine, 2459891.96, location),
+		localLunarEclipseUT(2459891.96, location)
+	);
+}
+assert.equal(requests.length, 9);

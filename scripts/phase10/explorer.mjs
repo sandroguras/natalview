@@ -13,8 +13,11 @@ export function explorer(core, extra, stars, ranges, manifest) {
 		catalogue = 'HYG 4.1';
 		optional = optional;
 		skyEvents = skyEvents(this);
-		orbitalElementsTT(t, id) {
-			return optional.orbitalElementsTT(t, id);
+		orbitalElementsTT(t, id, options) {
+			return optional.orbitalElementsTT(t, id, options);
+		}
+		localLunarEclipseUT(seed, site) {
+			return optional.localLunarEclipseUT(this, seed, site);
 		}
 		localSolarUT(seed, site) {
 			return optional.localSolarUT(this, seed, site);
