@@ -16,6 +16,9 @@ export function explorer(core, extra, stars, ranges, manifest) {
 		orbitalElementsTT(t, id, options) {
 			return optional.orbitalElementsTT(t, id, options);
 		}
+		localOccultationUT(seed, site, target) {
+			return optional.localOccultationUT(this, seed, site, target);
+		}
 		localLunarEclipseUT(seed, site) {
 			return optional.localLunarEclipseUT(this, seed, site);
 		}

@@ -1,8 +1,9 @@
+import { toHorizon } from 'sizuste-ephemeris/sky';
 import { lunarContacts } from 'sizuste-ephemeris/eclipses';
 import { makeHeliocentric } from 'sizuste-ephemeris/motion';
 import { localOverlap, visualMagnitude, solarDirections, elementsFromFixed } from '../phase19/sky.mjs';
 import { createSidereal } from 'sizuste-ephemeris/sidereal';
-import { createObserver } from 'sizuste-ephemeris/observer';
+import { createObserver, timedSector } from 'sizuste-ephemeris/observer';
 import { asteroids, asteroidModel, stellarModel } from 'sizuste-ephemeris/stellar';
 import { searchStarOccultations, nextLongitude, nextNode, nextLunarApsis, phenomena } from 'sizuste-ephemeris/events';
 import { deltaTSeconds } from '../phase7/engine.mjs';
@@ -18,12 +19,14 @@ function stateFor(engine) {
 }
 export function skyEvents(engine) {
 	const state = stateFor(engine);
-	const { horizontalPosition } = createObserver(
+	const observer = createObserver(
 		(jd, lon) => ({ tt: jd + deltaTSeconds(jd) / 86400, sidereal: engine.sidtime(jd) * 15 + lon }),
 		state
 	);
 	return {
-		localEclipseUT: (jd, site, id = 0) => localOverlap(horizontalPosition, jd, site, id),
+		localEclipseUT: (jd, site, id = 0) => localOverlap(observer.horizontalPosition, jd, site, id),
+		timedGauquelinUT: (jd, id, site, method = 2, refraction) =>
+			timedSector(observer, jd, id, site, method, refraction),
 		magnitudeTT: (t, id) => visualMagnitude(state, t, id),
 		nextLongitudeTT(start, id, target) {
 			if (id !== 0 && id !== 1) throw RangeError('Expected Sun or Moon');
@@ -91,6 +94,29 @@ export function optionalData(manifest, stars, request = fetch) {
 			}
 			const { position, velocity } = orbit.fixed(t, id);
 			return elementsFromFixed(position, velocity, id, options);
+		},
+		async localOccultationUT(engine, seed, site, target) {
+			if (typeof target === 'number') {
+				if (!Number.isInteger(target) || target < 2 || target > 9) throw RangeError('Expected planet or star');
+				return engine.skyEvents.localEclipseUT(seed, site, target);
+			}
+			await prepareStars();
+			const star = row(target);
+			const state = stateFor(engine);
+			const { horizontalPosition } = createObserver(
+				(jd, lon) => ({ tt: jd + deltaTSeconds(jd) / 86400, sidereal: engine.sidtime(jd) * 15 + lon }),
+				state
+			);
+			return localOverlap(
+				(jd, id, where) => {
+					if (id === 1) return horizontalPosition(jd, id, where);
+					const { ra, dec } = model(jd + deltaTSeconds(jd) / 86400, star);
+					const altitude = toHorizon(ra, dec, engine.sidtime(jd) * 15 + where.lon, where.lat)[1];
+					return { ra, dec, altitude, semidiameter: 0 };
+				},
+				seed,
+				site
+			);
 		},
 		async localLunarEclipseUT(engine, seed, site) {
 			const [bytes, orientation] = await Promise.all([load('lunar.bin'), this.sidereal(engine)]);

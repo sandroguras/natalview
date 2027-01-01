@@ -73,3 +73,8 @@ for (const lon of [-90, 0, 75]) {
 	);
 }
 assert.equal(requests.length, 9);
+
+const spica = await api.localOccultationUT(engine, 2460505.5, { lat: 30, lon: -120 }, 'alVir');
+assert.ok(Math.abs(spica.c1.jdUT - 2460505.617837979) < 1 / 86400);
+assert.ok(Math.abs(sky.timedGauquelinUT(2451545, 1, { lat: 35, lon: -90 }) - 6.508599165439471) < 0.001);
+assert.equal(requests.length, 9);
