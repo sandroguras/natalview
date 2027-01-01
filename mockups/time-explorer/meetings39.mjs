@@ -1,6 +1,6 @@
 // Geocentric conjunctions. Use the existing transit solver on the relative longitude
 // and relative velocity so that reversals and repeated passes remain distinct.
-export function meetings39(t, lo, hi, position, findEvents) {
+export function meetings39(t, lo, hi, position, findEvents, planetaryEvents) {
 	const relative = (jd) => {
 		const a = position(jd, 5),
 			b = position(jd, 6);
@@ -8,9 +8,12 @@ export function meetings39(t, lo, hi, position, findEvents) {
 	};
 	const start = Math.max(lo, t - 14800),
 		end = Math.min(hi, t + 14800);
-	const events = findEvents(start, end, Array(7).fill(0), relative, [5], [0], 12)
-		.filter((e) => e.target === 0)
-		.map(({ jd }) => ({ jd, lon: position(jd, 5).lon }));
+	const peaks = planetaryEvents?.meetings(start, end);
+	const events = peaks
+		? peaks.map((jd) => ({ jd, lon: position(jd, 5).lon }))
+		: findEvents(start, end, Array(7).fill(0), relative, [5], [0], 12)
+				.filter((e) => e.target === 0)
+				.map(({ jd }) => ({ jd, lon: position(jd, 5).lon }));
 	const groups = [];
 	for (const event of events) {
 		let group = groups.at(-1);
