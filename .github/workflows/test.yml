@@ -36,5 +36,6 @@ jobs:
       - run: node scripts/phase12/verify.mjs
       - run: node scripts/phase10/check.mjs
       - run: node scripts/phase14/generate.mjs
+      - run: node scripts/phase16/check.mjs
       - run: npm run build
       - run: python3 scripts/check-open-graph.py

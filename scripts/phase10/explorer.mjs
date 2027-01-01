@@ -1,14 +1,29 @@
+import { optionalData } from '../phase16/optional.mjs';
 import { combine, deltaTSeconds } from './model.mjs';
 import { explorer as previous } from '../phase9/explorer.mjs';
 import { rise } from './observer.mjs';
 import { corrections } from '../phase11/ranges.mjs';
 
 import { VectorFromSphere, Spherical, MakeTime } from 'astronomy-engine';
-export function explorer(core, extra, stars, ranges) {
+export function explorer(core, extra, stars, ranges, manifest) {
+	const optional = manifest ? optionalData(manifest, stars) : null;
 	const adjust = corrections(ranges);
 	const bytes = combine(core, extra);
 	return class Explorer extends previous(bytes, stars) {
 		catalogue = 'HYG 4.1';
+		optional = optional;
+		apparentStar(key, jd, flags) {
+			const t = jd + deltaTSeconds(jd) / 86400;
+			if (!optional?.ready || t < 2415020.5 || t >= 2488434.5) return this.fixstar2_ut(',' + key, jd, flags);
+			const p = optional.apparent(t, key);
+			return [(p.lon - this.shift(jd, flags) + 360) % 360, p.lat];
+		}
+		asteroidTT(t, id) {
+			return optional.asteroidTT(t, id);
+		}
+		starOccultations(key, start, end) {
+			return optional.starOccultations(this, key, start, end);
+		}
 		solarModel = 'DE440s';
 		constructor() {
 			super();

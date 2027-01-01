@@ -10918,7 +10918,7 @@ ${step}
 			return fixedCatalog23 ??= catalog23(sw.SweModule.FS.readFile('/sweph/sefstars.txt', {encoding:'utf8'}));
 		}
 		function markerFor23(p) {
-			const key = [birth,frame16,p.star23].join('/');
+			const key = [birth,frame16,p.star23,sw.optional?.ready].join('/');
 			if (p.markerCache23?.key !== key) {
 				const entry = stars23().find(s=>s.id===p.star23);
 				p.markerCache23 = {key,star:entry && locate23(sw,entry,birth,2|flags16())};
@@ -10935,7 +10935,18 @@ ${step}
 			render();
 		}
 		function fixedStars23(p) {
-			const key = ['stars',birth,frame16,houses?.ascmc[0],houses?.ascmc[1]].join('/');
+			if (sw.optional && !sw.optional.ready && !p.pendingStars16 && birth>=2415020.5 && birth<2488434.5 && Date.now()>(p.retryStars16||0)) {
+                p.pendingStars16=true;
+                sw.optional.prepareStars().then(()=>{
+                    p.pendingStars16=false;
+                    if(p.mode===46 && panes.includes(p)){
+                        const active=p.data.contains(document.activeElement) ? document.activeElement.getAttribute('aria-label') : null;
+                        render();
+                        if(active)Array.from(p.data.querySelectorAll('[aria-label]')).find(el=>el.getAttribute('aria-label')===active)?.focus({preventScroll:true});
+                    }
+                },()=>{p.pendingStars16=false;p.retryStars16=Date.now()+30000});
+            }
+            const key = ['stars',birth,frame16,sw.optional?.ready,houses?.ascmc[0],houses?.ascmc[1]].join('/');
 			if (key!==p.key) {
 				const stars = stars23().map(star=>locate23(sw,star,birth,2|flags16())).filter(Boolean);
 				const points = houses ? [...natal,houses.ascmc[0],houses.ascmc[1]] : natal;
