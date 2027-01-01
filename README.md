@@ -15,7 +15,7 @@ Live at https://natalview.com, in 13 languages.
 
 NatalView runs on **Sizuste** in the browser, chart API and Time Explorer. A fresh install and build require no Swiss Ephemeris package, WASM or data files.
 
-NatalView uses the [Sizuste library](https://github.com/sandroguras/sizuste-ephemeris/tree/6f4fc0fbe455b275afea46f4c1ca98d979fb5025) for clock data and checks its 3,660 station records against the same release in CI. The app adds local JPL tables, interpolation, houses and Astronomy Engine calculations. The [standalone library](https://github.com/sandroguras/sizuste-ephemeris#benchmarks) has its own date range and performance measurements.
+NatalView uses the [Sizuste library](https://github.com/sandroguras/sizuste-ephemeris/tree/3f17ceb50928e2c85b18eeb388ba03ec58df450c) for clock data and for topocentric positions in Time Explorer’s rise, set and transit searches. CI checks its 3,660 station records against the same release. The app adds local JPL tables, interpolation, houses and Astronomy Engine calculations. The [standalone library](https://github.com/sandroguras/sizuste-ephemeris#benchmarks) has its own date range and performance measurements.
 
 - Call `initCharts(...forms)` before casting. Ordinary birth charts share one fixed 1,333,516-byte table. Chart links start fetching it while the page loads. The URL contains no chart inputs.
 - Call `initEphemeris()` for maps and unrestricted work. A second 924,102-byte file adds latitude corrections and later periods. Together the files support 1800–2399. The birth form still accepts dates from 1900 through today. Use `preparePositionsFor(from, to)` before long return searches.
