@@ -1,10 +1,11 @@
+const phase9 = process.argv.includes('--phase9');
 import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import Swiss from 'swisseph-wasm';
 import { Compact } from './engine.mjs';
 import samples from './heldout.json' with { type: 'json' };
 import { wrap } from './patches.mjs';
-const model = new Compact(readFileSync('.cache/sky8.bin'));
+const model = new Compact(readFileSync(phase9 ? '.cache/sky9.bin' : '.cache/sky8.bin'));
 const sw = new Swiss();
 await sw.initSwissEph();
 function root(speed) {

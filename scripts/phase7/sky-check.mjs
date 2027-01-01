@@ -1,4 +1,5 @@
-const phase8 = process.argv.includes('--phase8');
+const phase9 = process.argv.includes('--phase9');
+const phase8 = phase9 || process.argv.includes('--phase8');
 const { Compact } = await import(phase8 ? '../phase8/engine.mjs' : './engine.mjs');
 import { SetDeltaTFunction } from 'astronomy-engine';
 import { heliocentricState, lunarIllumination, siderealTimeDeg, names } from './engine.mjs';
@@ -7,7 +8,7 @@ import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import Swiss from 'swisseph-wasm';
 import { equatorialPosition } from './sky.mjs';
-const model = new Compact(readFileSync(phase8 ? '.cache/sky8.bin' : '.cache/sky7.bin'));
+const model = new Compact(readFileSync(phase8 ? (phase9 ? '.cache/sky9.bin' : '.cache/sky8.bin') : '.cache/sky7.bin'));
 const swiss = new Swiss();
 await swiss.initSwissEph();
 SetDeltaTFunction((ut) => swiss.deltat(ut + 2451545) * 86400);
@@ -103,4 +104,7 @@ result.swissDifferences = {
 	velocityAUPerDay: stats(velocities)
 };
 console.log(result);
-writeFileSync(phase8 ? '.cache/sky-check8.json' : '.cache/sky-check.json', JSON.stringify(result, null, 2));
+writeFileSync(
+	phase8 ? (phase9 ? '.cache/sky-check9.json' : '.cache/sky-check8.json') : '.cache/sky-check.json',
+	JSON.stringify(result, null, 2)
+);

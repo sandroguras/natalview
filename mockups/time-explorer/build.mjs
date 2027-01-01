@@ -1,7 +1,7 @@
 import { boundaries50 } from './boundaries50.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
-import { buildSync } from 'esbuild';
+import { build, buildSync } from 'esbuild';
 import en from '../../src/lib/i18n/messages/en.ts';
 const read = (f) => fs.readFileSync(f, 'utf8'),
 	b = (f) => fs.readFileSync(f).toString('base64'),
@@ -24,10 +24,11 @@ for (let [name, f, w] of [
 		')}';
 const root = 'node_modules/swisseph-wasm/',
 	p = root + 'wasm/swisseph.';
-const experimental = process.argv.includes('--phase8');
+const phase9 = process.argv.includes('--phase9');
+const experimental = phase9 || process.argv.includes('--phase8');
 const phase8 = experimental ? await import('../../scripts/phase8/bundle.mjs') : null;
 const engine = phase8
-	? phase8.engine8()
+	? phase8.engine8(phase9)
 	: read(p + 'js').replace('export default Swisseph;', '') +
 		'\nconst bytes=s=>Uint8Array.from(atob(s),x=>x.charCodeAt(0));const WasmSwissEph=cfg=>Swisseph({locateFile:p=>p,instantiateWasm:(info,done)=>WebAssembly.instantiate(bytes("' +
 		b(p + 'wasm') +
@@ -48,9 +49,26 @@ const three = buildSync({
 // Bundle the same pure chart routines used by the main application. The
 // prototype passes in its own ephemeris results to avoid loading a second WASM.
 // These exports take computed coordinates. Keep the unused app asset loaders out of this standalone bundle.
-const core16 = buildSync({
-	stdin: {
-		contents: `
+const core16 = (
+	await build({
+		// The geometry exports accept an already computed sky. Discard the unused loader
+		// and fail if any future export would pull a runtime ephemeris into this bundle.
+		plugins: phase9
+			? [
+					{
+						name: 'precomputed-sky',
+						setup(builder) {
+							builder.onResolve({ filter: /^\.\/ephemeris$/ }, () => ({
+								path: 'precomputed-sky',
+								external: true,
+								sideEffects: false
+							}));
+						}
+					}
+				]
+			: [],
+		stdin: {
+			contents: `
  export {Observer,Rotation_EQJ_HOR,Constellation,Rotation_EQD_EQJ,Rotation_EQJ_ECT,Rotation_ECT_EQJ,Rotation_GAL_EQJ,CombineRotation} from 'astronomy-engine';
  export {NORTH_HOUSES,SOUTH_CELLS,labelRows} from './src/lib/vedic/squareLayout';
  export {buildDasha,currentPeriod} from './src/lib/vedic/dasha';
@@ -59,16 +77,19 @@ const core16 = buildSync({
  export {dignityOf} from './src/lib/vedic/dignity';
  export {buildLines,lineDistance,MAP_PLANETS} from './src/lib/astro/lines';
  `,
-		resolveDir: process.cwd()
-	},
-	bundle: true,
-	write: false,
-	format: 'iife',
-	globalName: 'core16',
-	define: { 'import.meta.env.SSR': 'false' },
-	external: ['node:module', 'sizuste-ephemeris'],
-	minify: true
-}).outputFiles[0].text;
+			resolveDir: process.cwd()
+		},
+		bundle: true,
+		write: false,
+		format: 'iife',
+		globalName: 'core16',
+		define: { 'import.meta.env.SSR': 'false' },
+		external: ['node:module', 'sizuste-ephemeris'],
+		minify: true
+	})
+).outputFiles[0].text;
+if (phase9 && (core16.includes('precomputed-sky') || core16.includes('sizuste-ephemeris/')))
+	throw Error('Explorer core imported a second engine');
 const html = src('explorer.html').replace(/\/\*([\w.-]+)\*\//g, (tag, key) => {
 	if (key === 'CORE16') return core16 + '\nconst mansions16=' + JSON.stringify(en.vedic.nakshatras) + ';';
 	if (key === 'CITIES69')
@@ -99,7 +120,7 @@ const html = src('explorer.html').replace(/\/\*([\w.-]+)\*\//g, (tag, key) => {
 });
 const out = process.argv[2] || '.cache/Time-Explorer.html';
 fs.mkdirSync(path.dirname(out), { recursive: true });
-fs.writeFileSync(out, phase8 ? phase8.preview8(html) : html);
+fs.writeFileSync(out, phase8 ? phase8.preview8(html, phase9) : html);
 const licenses = [
 	'LICENSE',
 	'node_modules/three/LICENSE',

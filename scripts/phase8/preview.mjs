@@ -6,7 +6,8 @@ import { brotliCompressSync, constants } from 'node:zlib';
 import assert from 'node:assert/strict';
 const { chromium } = createRequire(resolve(process.env.PLAYWRIGHT_ROOT || '.', 'package.json'))('playwright-core');
 const browser = await chromium.launch({ channel: 'chrome', headless: true });
-const files = { candidate: '.cache/explorer8.html', swiss: '.cache/control8.html' };
+const phase9 = process.argv.includes('--phase9');
+const files = { candidate: phase9 ? '.cache/explorer9.html' : '.cache/explorer8.html', swiss: '.cache/control8.html' };
 const results = {};
 try {
 	for (const [name, path] of Object.entries(files)) {
@@ -47,7 +48,10 @@ try {
 			await page.close();
 		}
 	console.log(results);
-	writeFileSync('.cache/explorer8-results.json', JSON.stringify(results, null, 2));
+	writeFileSync(
+		phase9 ? '.cache/explorer9-results.json' : '.cache/explorer8-results.json',
+		JSON.stringify(results, null, 2)
+	);
 } finally {
 	await browser.close();
 }

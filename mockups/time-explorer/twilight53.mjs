@@ -38,7 +38,10 @@ export function twilight53(sw, day, geo, evening = false, depression = 18) {
 }
 export function plume53(sw, view, geo, evening) {
 	if (!view) return [];
-	return Array.from({ length: 61 }, (_, i) => horizontal(sw, view.t, geo, [view.lon + (evening ? i : -i), 0, 1]));
+	// Keep the endpoints identical to the calculated view even after other epochs have been evaluated.
+	return Array.from({ length: 61 }, (_, i) =>
+		i === 0 ? view.sun : i === 60 ? view.tip : horizontal(sw, view.t, geo, [view.lon + (evening ? i : -i), 0, 1])
+	);
 }
 export function months53(sw, year, geo, evening, depression) {
 	const months = Array.from({ length: 12 }, (_, i) => {

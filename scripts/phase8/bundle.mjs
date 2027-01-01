@@ -1,10 +1,10 @@
 import { buildSync } from 'esbuild';
 import assert from 'node:assert/strict';
-export function engine8() {
+export function engine8(phase9 = false) {
 	const bundle = buildSync({
 		stdin: {
-			contents: `import {explorer} from './scripts/phase8/explorer.mjs';
- import bytes from './.cache/sky8.bin';
+			contents: `import {explorer} from './scripts/phase${phase9 ? 9 : 8}/explorer.mjs';
+ import bytes from './.cache/sky${phase9 ? 9 : 8}.bin';
  import stars from './.cache/stars8.json';
  globalThis.SizusteExplorer=explorer(bytes,stars);`,
 			resolveDir: process.cwd()
@@ -19,7 +19,7 @@ export function engine8() {
 	assert(!JSON.stringify(bundle.metafile).includes('swisseph-wasm'));
 	return bundle.outputFiles[0].text;
 }
-export function preview8(html) {
+export function preview8(html, phase9 = false) {
 	return (
 		html
 			.replace('new SwissEph()', 'new globalThis.SizusteExplorer()')
@@ -31,7 +31,9 @@ export function preview8(html) {
 			.replace('Swiss estimate', 'Experimental estimate')
 			.replace(
 				'Choose a star for the first dawn or last dusk of its visibility season.',
-				'Heliacal visibility is unavailable in this experimental build.'
+				phase9
+					? 'Experimental visibility estimates can vary by several days with sky conditions.'
+					: 'Heliacal visibility is unavailable in this experimental build.'
 			) +
 		'\n<!-- Bright and named star extract from HYG 4.1 by David Nash, https://github.com/astronexus/HYG-Database. Selected fields and revised designations licensed under https://creativecommons.org/licenses/by-sa/4.0/ -->'
 	);

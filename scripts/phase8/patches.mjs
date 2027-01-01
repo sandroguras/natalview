@@ -8,13 +8,13 @@ export function stations(bytes, base) {
 		const id = bytes[offset++],
 			jd = data.getUint32(offset, true) / 2;
 		offset += 4;
-		if (id < 4 || id > 9 || jd < 2415000 || jd > 2488500) throw RangeError('Invalid station');
+		if (id < 2 || id > 9 || jd < 2415000 || jd > 2488500) throw RangeError('Invalid station');
 		ranges[id].push({ jd, offset });
 		offset += 26;
 	}
 	if (offset !== bytes.length) throw RangeError('Truncated station');
 	return (tt, id, point) => {
-		if (id < 4 || id > 9) return point;
+		if (id < 2 || id > 9) return point;
 		const list = ranges[id];
 		let lo = 0,
 			hi = list.length;

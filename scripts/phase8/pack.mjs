@@ -1,3 +1,4 @@
+const phase9 = process.argv.includes('--phase9');
 import { packWidths } from './width.mjs';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -7,7 +8,7 @@ import { table } from '../phase7/table.mjs';
 const base = table(readFileSync('.cache/sky7.bin'));
 const chunks = [];
 for (const year of [1899, 1999])
-	for (let id = 4; id <= 9; id++) {
+	for (let id = phase9 ? 2 : 4; id <= 9; id++) {
 		const rows = JSON.parse(readFileSync('.cache/day8-' + year + '-' + id + '.json'));
 		for (let j = 6; j < rows.length - 6; j++) {
 			const [jd, lon] = rows[j];
@@ -31,6 +32,6 @@ const header = Buffer.alloc(8);
 header.writeUInt32LE(lon.length);
 header.writeUInt32LE(lat.length, 4);
 const bytes = Buffer.concat([header, lon, lat, ...chunks]);
-writeFileSync('.cache/sky8.bin', bytes);
-writeFileSync('.cache/sky8.sha', createHash('sha256').update(bytes).digest('hex'));
+writeFileSync(phase9 ? '.cache/sky9.bin' : '.cache/sky8.bin', bytes);
+writeFileSync(phase9 ? '.cache/sky9.sha' : '.cache/sky8.sha', createHash('sha256').update(bytes).digest('hex'));
 console.log({ longitude: lon.length, latitude: lat.length, stations: chunks.length, total: bytes.length });

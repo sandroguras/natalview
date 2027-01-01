@@ -1,0 +1,32 @@
+[
+  {
+    "zodiac": "tropical",
+    "phase9": 0.927695631980896,
+    "swiss": 8.129990100860596
+  },
+  {
+    "zodiac": "tropical",
+    "phase9": -0.1836240291595459,
+    "swiss": -14.73264992237091
+  },
+  {
+    "zodiac": "tropical",
+    "phase9": 0.47708451747894287,
+    "swiss": 2.505478262901306
+  },
+  {
+    "zodiac": "sidereal-lahiri",
+    "phase9": 0.41576921939849854,
+    "swiss": 55.084070563316345
+  },
+  {
+    "zodiac": "sidereal-lahiri",
+    "phase9": -0.38052499294281006,
+    "swiss": -56.33186101913452
+  },
+  {
+    "zodiac": "sidereal-lahiri",
+    "phase9": -0.06791353225708008,
+    "swiss": 8.36060643196106
+  }
+]

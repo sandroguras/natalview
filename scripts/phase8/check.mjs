@@ -1,10 +1,11 @@
+const phase9 = process.argv.includes('--phase9');
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { Compact } from './engine.mjs';
 import { table, boundaries } from '../phase7/table.mjs';
 import { unpack } from './unpack.mjs';
 import { wrap } from './patches.mjs';
-const bytes = readFileSync('.cache/sky8.bin'),
+const bytes = readFileSync(phase9 ? '.cache/sky9.bin' : '.cache/sky8.bin'),
 	end = 8 + bytes.readUInt32LE(0);
 const original = table(readFileSync('.cache/sky7.bin')),
 	decoded = table(bytes.subarray(8, end), unpack);

@@ -8,17 +8,21 @@ import { execFileSync } from 'node:child_process';
 import { copyFileSync, mkdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 const { chromium } = createRequire(resolve(process.env.PLAYWRIGHT_ROOT || '.', 'package.json'))('playwright-core');
-const phase8 = process.argv.includes('--phase8');
+const phase9 = process.argv.includes('--phase9');
+const phase8 = phase9 || process.argv.includes('--phase8');
 const compact = phase8 || process.argv.includes('--compact');
 const cache = compact
 	? phase8
-		? '.cache/benchmark8/'
+		? phase9
+			? '.cache/benchmark9/'
+			: '.cache/benchmark8/'
 		: '.cache/benchmark7/'
 	: process.argv.includes('--dense')
 		? '.cache/dense6/'
 		: '.cache/benchmark6/';
 mkdirSync(cache, { recursive: true });
-if (compact) copyFileSync(phase8 ? '.cache/sky8.bin' : '.cache/sky7.bin', cache + 'sky7.bin');
+if (compact)
+	copyFileSync(phase8 ? (phase9 ? '.cache/sky9.bin' : '.cache/sky8.bin') : '.cache/sky7.bin', cache + 'sky7.bin');
 else {
 	for (const file of ['natal.json', 'natal.bin'])
 		copyFileSync('node_modules/sizuste-ephemeris/data/' + file, cache + file);
@@ -118,7 +122,9 @@ const origin = 'http://127.0.0.1:' + server.address().port;
 let browser;
 try {
 	browser = await chromium.launch({ channel: 'chrome', headless: true });
-	const digest = compact ? readFileSync(phase8 ? '.cache/sky8.sha' : '.cache/sky7.sha', 'utf8') : null;
+	const digest = compact
+		? readFileSync(phase8 ? (phase9 ? '.cache/sky9.sha' : '.cache/sky8.sha') : '.cache/sky7.sha', 'utf8')
+		: null;
 	const results = { version: browser.version(), sizes };
 	for (const modern of compact ? [true, false, null] : [true, false]) {
 		const profile = modern === null ? 'late' : modern ? 'modern' : 'extended';
