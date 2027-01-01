@@ -1,0 +1,121 @@
+{
+  "offGridUlp": 1.061e-06,
+  "observed": {
+    "five": {
+      "model": {
+        "median": 7.74,
+        "p95": 129.1,
+        "max": 200.1
+      },
+      "swiss": {
+        "median": 8.725,
+        "p95": 1842,
+        "max": 2503
+      }
+    },
+    "dense": {
+      "model": {
+        "median": 2.155,
+        "p95": 15.24,
+        "max": 22.93
+      },
+      "swiss": {
+        "median": 17.29,
+        "p95": 1715,
+        "max": 2316
+      }
+    },
+    "oldMinusDense": {
+      "median": 9.348,
+      "p95": 127.6,
+      "max": 189.9
+    }
+  },
+  "simulatedMedian95": {
+    "five": {
+      "perfect": [
+        3.859,
+        6.247,
+        8.458
+      ],
+      "model": [
+        5.843,
+        7.193,
+        9.768
+      ],
+      "swiss": [
+        6.203,
+        15.44,
+        33.26
+      ]
+    },
+    "dense": {
+      "perfect": [
+        0.08261,
+        0.2399,
+        0.6456
+      ],
+      "model": [
+        1.12,
+        2.174,
+        3.249
+      ],
+      "swiss": [
+        14.55,
+        18.26,
+        26.89
+      ]
+    },
+    "ditheredDense": {
+      "perfect": [
+        0.5683,
+        1.006,
+        1.669
+      ],
+      "model": [
+        1.335,
+        2.421,
+        3.735
+      ],
+      "swiss": [
+        14.44,
+        19.51,
+        26.37
+      ]
+    }
+  },
+  "swissWinsShare": {
+    "five": 0.04,
+    "dense": 0
+  },
+  "variants": {
+    "degree 4, half window 0.5 d": {
+      "model": 1.757,
+      "swiss": 16.2
+    },
+    "degree 4, half window 0.625 d": {
+      "model": 1.5,
+      "swiss": 18.33
+    },
+    "degree 6, half window 0.625 d": {
+      "model": 2.53,
+      "swiss": 19.58
+    },
+    "degree 5, half window 0.875 d": {
+      "model": 2.256,
+      "swiss": 17.29
+    },
+    "degree 6, half window 0.875 d": {
+      "model": 2.155,
+      "swiss": 17.29
+    },
+    "degree 7, half window 0.875 d": {
+      "model": 2.214,
+      "swiss": 21.05
+    },
+    "degree 8, half window 0.875 d": {
+      "model": 2.076,
+      "swiss": 21.02
+    }
+  }
+}

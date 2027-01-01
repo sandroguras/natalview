@@ -21,7 +21,7 @@
 			if (/^#(\d{4}-|[A-Za-z0-9_-]{40,}$)/.test(location.hash.split(/[&?]tgWebApp/)[0])) {
 				document.documentElement.setAttribute('data-chart-link', '');
                 // The same file is used for every birth chart. No fragment is sent.
-                if (typeof window.AbortSignal?.timeout === "function") window.natalSkyDownload = fetch('/sky-c8f272ceb11927c59cf17f7cbd3974b86f64a78e5b159d7ca80578fc29635059.bin', {signal:AbortSignal.timeout(30000)})
+                if (typeof window.AbortSignal?.timeout === "function") window.natalSkyDownload = fetch('/sky-1f2298541545e62a060c0e0c4e465e26f5b375b13481c93791efa3bb8f89518c.bin', {signal:AbortSignal.timeout(30000)})
                     .then(function(r){return r.ok?r.arrayBuffer():null;}).catch(function(){return null;});
 				// Reloaded, or come Back to (not a link followed here, even to a chart this tab has shown before): the
 				// page starts as tall as it was left, so the reader's place is there to return to before the chart is
