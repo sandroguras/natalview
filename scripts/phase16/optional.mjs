@@ -1,3 +1,4 @@
+import { localOverlap, visualMagnitude } from '../phase19/sky.mjs';
 import { createSidereal } from 'sizuste-ephemeris/sidereal';
 import { createObserver } from 'sizuste-ephemeris/observer';
 import { asteroids, asteroidModel, stellarModel } from 'sizuste-ephemeris/stellar';
@@ -15,7 +16,13 @@ function stateFor(engine) {
 }
 export function skyEvents(engine) {
 	const state = stateFor(engine);
+	const { horizontalPosition } = createObserver(
+		(jd, lon) => ({ tt: jd + deltaTSeconds(jd) / 86400, sidereal: engine.sidtime(jd) * 15 + lon }),
+		state
+	);
 	return {
+		localEclipseUT: (jd, site, id = 0) => localOverlap(horizontalPosition, jd, site, id),
+		magnitudeTT: (t, id) => visualMagnitude(state, t, id),
 		nextLongitudeTT(start, id, target) {
 			if (id !== 0 && id !== 1) throw RangeError('Expected Sun or Moon');
 			return nextLongitude((t) => state(t, id), start, target, id === 0 ? 365.25 : 27.32);
@@ -71,7 +78,7 @@ export function optionalData(manifest, stars, request = fetch) {
 	}
 	return {
 		async sidereal(engine, mode = 'lahiri') {
-			if (mode === 'true-chitra') await prepareStars();
+			if (mode.startsWith('true-')) await prepareStars();
 			if (!precision.has(engine)) {
 				const bytes = await load('orientation.bin');
 				const julianTT = (jd) => jd + deltaTSeconds(jd) / 86400;
@@ -80,9 +87,10 @@ export function optionalData(manifest, stars, request = fetch) {
 					(jd, lon) => ({ tt: julianTT(jd), sidereal: engine.sidtime(jd) * 15 + lon }),
 					positionTT
 				);
-				const fixedStarTT = (t) => {
-					if (!model) throw Error('Prepare stars before using true-chitra');
-					return model(t, row('alVir'));
+				const fixedStarTT = (t, key) => {
+					if (!model) throw Error('Prepare stars before using a stellar origin');
+					const found = Object.values(rows).find((star) => star.name === key);
+					return model(t, found ?? row(key));
 				};
 				precision.set(engine, createSidereal(bytes, { julianTT, positionTT, horizonEvents, fixedStarTT }));
 			}
