@@ -8,6 +8,9 @@ export function optionalTables(directory) {
 	const manifest = {};
 	for (const name of [
 		'orientation.bin',
+		'orbits.json',
+		'orbits.bin',
+		'limbs.bin',
 		'stars.json',
 		'stellar.bin',
 		...Object.keys(asteroids).map((n) => 'minor-' + n + '.bin')

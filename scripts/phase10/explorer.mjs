@@ -13,6 +13,12 @@ export function explorer(core, extra, stars, ranges, manifest) {
 		catalogue = 'HYG 4.1';
 		optional = optional;
 		skyEvents = skyEvents(this);
+		orbitalElementsTT(t, id) {
+			return optional.orbitalElementsTT(t, id);
+		}
+		localSolarUT(seed, site) {
+			return optional.localSolarUT(this, seed, site);
+		}
 		sidereal(mode) {
 			return optional.sidereal(this, mode);
 		}

@@ -1,4 +1,5 @@
-import { localOverlap, visualMagnitude } from '../phase19/sky.mjs';
+import { makeHeliocentric } from 'sizuste-ephemeris/motion';
+import { localOverlap, visualMagnitude, solarDirections, elementsFromFixed } from '../phase19/sky.mjs';
 import { createSidereal } from 'sizuste-ephemeris/sidereal';
 import { createObserver } from 'sizuste-ephemeris/observer';
 import { asteroids, asteroidModel, stellarModel } from 'sizuste-ephemeris/stellar';
@@ -35,7 +36,7 @@ export function skyEvents(engine) {
 export function optionalData(manifest, stars, request = fetch) {
 	const precision = new WeakMap();
 	const pending = new Map();
-	let model, rows;
+	let model, rows, orbit;
 	const minor = new Map();
 	const aliases = new Map();
 	function load(name) {
@@ -77,6 +78,27 @@ export function optionalData(manifest, stars, request = fetch) {
 		return rows[id];
 	}
 	return {
+		async orbitalElementsTT(t, id) {
+			if (t >= 2488434.5) throw RangeError('Unsupported orbit');
+			if (!orbit) {
+				const [meta, data] = await Promise.all([load('orbits.json'), load('orbits.bin')]);
+				orbit ??= makeHeliocentric(
+					{ start: 2415020.5, end: 2488434.5 },
+					JSON.parse(new TextDecoder().decode(meta)),
+					data
+				);
+			}
+			const { position, velocity } = orbit.fixed(t, id);
+			return elementsFromFixed(position, velocity, id);
+		},
+		async localSolarUT(engine, seed, site) {
+			const [bytes, orientation] = await Promise.all([load('limbs.bin'), this.sidereal(engine)]);
+			const { horizontalPosition } = createObserver(
+				(jd, lon) => ({ tt: jd + deltaTSeconds(jd) / 86400, sidereal: orientation.siderealTimeUT(jd, lon) }),
+				solarDirections(bytes, stateFor(engine))
+			);
+			return localOverlap(horizontalPosition, seed, site);
+		},
 		async sidereal(engine, mode = 'lahiri') {
 			if (mode.startsWith('true-')) await prepareStars();
 			if (!precision.has(engine)) {
