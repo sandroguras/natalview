@@ -23,12 +23,6 @@ export function preview8(html, phase9 = false) {
 	return (
 		html
 			.replace('new SwissEph()', 'new globalThis.SizusteExplorer()')
-			.replaceAll(
-				'Swiss Ephemeris · swisseph-wasm 0.1.0',
-				'Sizuste experimental build · HYG 4.1 by David Nash (CC BY-SA 4.0)'
-			)
-			.replaceAll('Swiss Ephemeris', 'Sizuste preview')
-			.replace('Swiss estimate', 'Experimental estimate')
 			.replace(
 				'Choose a star for the first dawn or last dusk of its visibility season.',
 				phase9

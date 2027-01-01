@@ -690,7 +690,7 @@ const fr: Messages = {
 		timeUnknown: 'heure inconnue',
 		/** Small line above the site's address in the picture's top-right corner. */
 		generatedOn: 'Généré sur',
-		footer: 'Calcul  ·  Sizuste  ·  natalview.com'
+		footer: 'Calcul  ·  Sizuste Ephemeris  ·  natalview.com'
 	},
 	footer: {
 		source: 'Logiciel libre (AGPL-3.0)',
@@ -1220,7 +1220,7 @@ const fr: Messages = {
 			},
 			{
 				q: 'Le thème est-il précis ?',
-				a: 'Nous calculons les positions des planètes et les maisons avec Sizuste. Nous tenons compte de votre heure et de votre lieu de naissance, du fuseau horaire et de l’heure d’été à cette date.'
+				a: 'Nous calculons les positions des planètes et les maisons avec Sizuste Ephemeris. Nous tenons compte de votre heure et de votre lieu de naissance, du fuseau horaire et de l’heure d’été à cette date.'
 			},
 			{
 				q: 'Mes données de naissance sont-elles stockées ?',
