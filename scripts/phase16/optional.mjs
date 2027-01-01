@@ -1,3 +1,4 @@
+import { lunarContacts } from 'sizuste-ephemeris/eclipses';
 import { makeHeliocentric } from 'sizuste-ephemeris/motion';
 import { localOverlap, visualMagnitude, solarDirections, elementsFromFixed } from '../phase19/sky.mjs';
 import { createSidereal } from 'sizuste-ephemeris/sidereal';
@@ -78,7 +79,7 @@ export function optionalData(manifest, stars, request = fetch) {
 		return rows[id];
 	}
 	return {
-		async orbitalElementsTT(t, id) {
+		async orbitalElementsTT(t, id, options) {
 			if (t >= 2488434.5) throw RangeError('Unsupported orbit');
 			if (!orbit) {
 				const [meta, data] = await Promise.all([load('orbits.json'), load('orbits.bin')]);
@@ -89,7 +90,41 @@ export function optionalData(manifest, stars, request = fetch) {
 				);
 			}
 			const { position, velocity } = orbit.fixed(t, id);
-			return elementsFromFixed(position, velocity, id);
+			return elementsFromFixed(position, velocity, id, options);
+		},
+		async localLunarEclipseUT(engine, seed, site) {
+			const [bytes, orientation] = await Promise.all([load('lunar.bin'), this.sidereal(engine)]);
+			const lunarState = solarDirections(bytes, stateFor(engine));
+			const julianTT = (jd) => jd + deltaTSeconds(jd) / 86400;
+			function universalTime(tt) {
+				let jd = tt;
+				for (let i = 0; i < 4; i++) jd += tt - julianTT(jd);
+				return jd;
+			}
+
+			if (!Number.isFinite(seed)) throw RangeError('Invalid lunar eclipse seed');
+			const event = lunarContacts(lunarState, julianTT(seed));
+			if (!event) return null;
+			const observer = createObserver(
+				(jd, lon) => ({ tt: julianTT(jd), sidereal: orientation.siderealTimeUT(jd, lon) }),
+				lunarState
+			);
+			const contacts = Object.entries(event.times)
+				.sort((a, b) => a[1] - b[1])
+				.map(([phase, jdTT]) => {
+					const jdUT = universalTime(jdTT);
+					const { altitude, azimuth, semidiameter } = observer.horizontalPosition(jdUT, 1, site);
+					return { phase, jdTT, jdUT, altitude, azimuth, visible: altitude + semidiameter + 34 / 60 >= 0 };
+				});
+			const crossings = observer
+				.horizonEvents(contacts[0].jdUT, contacts.at(-1).jdUT, 1, site)
+				.filter((e) => e.type === 'rise' || e.type === 'set');
+			return {
+				type: event.type,
+				contacts,
+				crossings,
+				visible: contacts.some((c) => c.visible) || crossings.length > 0
+			};
 		},
 		async localSolarUT(engine, seed, site) {
 			const [bytes, orientation] = await Promise.all([load('limbs.bin'), this.sidereal(engine)]);
