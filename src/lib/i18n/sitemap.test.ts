@@ -7,7 +7,7 @@ const paths = [
 		const base = l === 'en' ? '/blog/' : `/${l}/blog/`;
 		return [
 			base,
-			base + 'sizuste-ephemeris/',
+			base + 'sizuste-free-open-source-ephemeris-library/',
 			base + 'birth-chart-aspects-orbs-and-asteroids/',
 			base + 'birth-chart-chatgpt/'
 		];
@@ -51,9 +51,19 @@ describe('blog redirects', () => {
 	it('adds a trailing slash to the English blog index and articles', async () => {
 		const { redirects } = await import('../../../vercel.json');
 		expect(redirects).toContainEqual({
-			source: '/:path(blog(?:/(?:birth-chart-aspects-orbs-and-asteroids|birth-chart-chatgpt|sizuste-ephemeris))?)',
+			source: '/:path(blog(?:/(?:birth-chart-aspects-orbs-and-asteroids|birth-chart-chatgpt|sizuste-free-open-source-ephemeris-library))?)',
 			destination: '/:path/',
 			statusCode: 301
+		});
+	});
+
+	it('redirects the original Sizuste slug to the same language', async () => {
+		const { redirects } = await import('../../../vercel.json');
+		const languages = LOCALES.filter((l) => l !== 'en').join('|');
+		expect(redirects).toContainEqual({
+			source: `/:base(blog|(?:${languages})/blog)/sizuste-ephemeris(/)?`,
+			destination: '/:base/sizuste-free-open-source-ephemeris-library/',
+			statusCode: 308
 		});
 	});
 

@@ -20,7 +20,7 @@ export interface Guide extends GuidePage {
 }
 
 export const SIZUSTE_GUIDE: Guide = {
-	path: '/blog/sizuste-ephemeris/',
+	path: '/blog/sizuste-free-open-source-ephemeris-library/',
 	translated: true,
 	heading: 'Why we built our own ephemeris',
 	title: 'Why we built Sizuste, our own ephemeris | NatalView',
