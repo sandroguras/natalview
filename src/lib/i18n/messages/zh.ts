@@ -600,6 +600,7 @@ const zh: Messages = {
 	footer: {
 		source: '开源（AGPL-3.0）',
 		places: '地点数据：GeoNames（CC BY 4.0）',
+		engine: '天体计算采用',
 		siteBy: '网站制作：',
 		bot: 'Telegram 机器人'
 	},

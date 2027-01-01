@@ -607,6 +607,7 @@ const ja: Messages = {
 	footer: {
 		source: 'オープンソース（AGPL-3.0）',
 		places: '地名データ：GeoNames（CC BY 4.0）',
+		engine: '天体計算に使用',
 		siteBy: 'サイト制作：',
 		bot: 'Telegramボット'
 	},

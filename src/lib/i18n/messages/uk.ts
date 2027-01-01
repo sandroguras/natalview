@@ -664,6 +664,7 @@ const uk: Messages = {
 	footer: {
 		source: 'Відкритий код (AGPL-3.0)',
 		places: 'Місця: GeoNames (CC BY 4.0)',
+		engine: 'Обчислення за допомогою',
 		siteBy: 'Автор сайту:',
 		bot: 'Бот у Telegram'
 	},

@@ -40,7 +40,20 @@ test('local horizon angle and absolute altitude agree with Swiss at multiple epo
 test('catalogue stars go to a single nearest circle, and planet latitude never excludes a planet', () => {
 	const planets = [{ lon: 270, lat: 17, name: 'Sample' }];
 	const marks = place72(rings, stars, planets, 5);
-	assert.equal(marks.length, 159);
+	assert.equal(marks.length, sw.catalogue === 'HYG 4.1' ? 120 : 159);
+	// Cross-check completeness independently using the dot product with each plane normal.
+	const ids = new Set(marks.slice(1).map((m) => m.id));
+	for (const star of stars) {
+		const rad = Math.PI / 180,
+			lon = star.lon * rad,
+			lat = star.lat * rad;
+		const v = [Math.cos(lat) * Math.cos(lon), Math.cos(lat) * Math.sin(lon), Math.sin(lat)];
+		const included = rings.some(({ u, v: b }) => {
+			const normal = [u[1] * b[2] - u[2] * b[1], u[2] * b[0] - u[0] * b[2], u[0] * b[1] - u[1] * b[0]];
+			return Math.abs(normal.reduce((sum, n, i) => sum + n * v[i], 0)) <= Math.sin(5 * rad);
+		});
+		assert.equal(ids.has(star.id), included, star.id);
+	}
 	assert.equal(marks[0].ring, 2);
 	assert.equal(new Set(marks.map((q) => q.id)).size, marks.length);
 	for (const q of marks.slice(1)) {

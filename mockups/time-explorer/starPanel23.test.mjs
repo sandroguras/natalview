@@ -7,7 +7,12 @@ test('bundled named catalogue resolves by designation and agrees with engine mag
 	const sw = new Swiss();
 	await sw.initSwissEph();
 	const stars = catalog23(sw.SweModule.FS.readFile('/sweph/sefstars.txt', { encoding: 'utf8' }));
-	assert.equal(stars.length, 520);
+	if (sw.catalogue === 'HYG 4.1') {
+		const { default: hyg } = await import('../../scripts/phase10/stars.json', { with: { type: 'json' } });
+		assert.equal(stars.length, 566);
+		assert.deepEqual(stars.map((s) => s.id).sort(), Object.keys(hyg).sort());
+		for (const star of stars) assert.equal(star.mag, hyg[star.id][1]);
+	} else assert.equal(stars.length, 520);
 	for (const entry of stars) {
 		const star = locate23(sw, entry, 2451545, 2);
 		assert.ok(star.lon >= 0 && star.lon < 360 && Math.abs(star.lat) <= 90);

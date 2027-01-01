@@ -685,6 +685,7 @@ const de: Messages = {
 	footer: {
 		source: 'Open Source (AGPL-3.0)',
 		places: 'Orte: GeoNames (CC BY 4.0)',
+		engine: 'Berechnungen mit',
 		siteBy: 'Website von',
 		bot: 'Telegram-Bot'
 	},

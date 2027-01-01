@@ -643,6 +643,7 @@ const en = {
 	footer: {
 		source: 'Open source (AGPL-3.0)',
 		places: 'Places: GeoNames (CC BY 4.0)',
+		engine: 'Calculations by',
 		siteBy: 'Site by',
 		/** The site's chart bot on Telegram. */
 		bot: 'Telegram bot'

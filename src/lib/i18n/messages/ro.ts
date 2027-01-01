@@ -681,6 +681,7 @@ const ro: Messages = {
 	footer: {
 		source: 'Cod deschis (AGPL-3.0)',
 		places: 'Localități: GeoNames (CC BY 4.0)',
+		engine: 'Calcule cu',
 		siteBy: 'Site creat de',
 		bot: 'Bot pe Telegram'
 	},

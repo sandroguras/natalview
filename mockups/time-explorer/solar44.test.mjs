@@ -6,7 +6,9 @@ const sw = new Swiss();
 await sw.initSwissEph();
 test('solar centre offset is a three-dimensional distance in solar radii', () => {
 	const p = solar44(sw, 2451545);
-	assert.ok(Math.abs(p.d - 1.64872) < 0.0001);
+	// Independent DE440s geometric vector, in units of the IAU nominal solar radius.
+	if (sw.solarModel === 'DE440s') assert.ok(Math.abs(p.d - 1.648884285) < 0.000002);
+	else assert.ok(Math.abs(p.d - 1.64872) < 0.0001);
 	assert.ok(p.d > Math.hypot(p.x, p.y));
 });
 test('a solar radius separates centres at every crossing and direction agrees on both sides', () => {
@@ -18,7 +20,9 @@ test('a solar radius separates centres at every crossing and direction agrees on
 		assert.equal(solar44(sw, q.jd + 0.01).d > 1, q.out);
 	}
 	const next = crossings.find((q) => q.jd > 2461406);
-	assert.equal(new Date((next.jd - 2440587.5) * 86400000).toISOString().slice(0, 16), '2027-03-07T23:40');
+	// scripts/phase11/vectors.py solves the radius crossing directly in TDB.
+	if (sw.solarModel === 'DE440s') assert.ok(Math.abs((next.jd - 2461472.5737037472) * 86400 + 69.184) < 2);
+	else assert.equal(new Date((next.jd - 2440587.5) * 86400000).toISOString().slice(0, 16), '2027-03-07T23:40');
 });
 test('solar trace clips endpoints at both ends of the supported interval', () => {
 	const q = path44(sw, 2451545, 60, 2451535, 2451555);

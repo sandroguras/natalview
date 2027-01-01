@@ -13,7 +13,7 @@ Live at https://natalview.com, in 13 languages.
 
 ## Calculation engines
 
-This Phase 10 branch runs on **Sizuste** in the browser, chart API and Time Explorer. A fresh install and build require no Swiss Ephemeris package, WASM or data files. This branch is under review. The public site can still run an earlier version.
+This Phase 11 branch runs on **Sizuste** in the browser, chart API and Time Explorer. A fresh install and build require no Swiss Ephemeris package, WASM or data files. This branch is under review. The public site can still run an earlier version.
 
 NatalView uses the [Sizuste library](https://github.com/sandroguras/sizuste-ephemeris/tree/b6029f5d2352cc0bfc73da54b3b48a990bc6ee18) for clock data and adds local JPL tables, interpolation, houses and Astronomy Engine calculations. The [standalone library](https://github.com/sandroguras/sizuste-ephemeris#benchmarks) has its own date range and performance measurements.
 
@@ -21,23 +21,25 @@ NatalView uses the [Sizuste library](https://github.com/sandroguras/sizuste-ephe
 - Call `initEphemeris()` for maps and unrestricted work. A second 924,102-byte file adds latitude corrections and later periods. Together the files support 1800–2399. The birth form still accepts dates from 1900 through today. Use `preparePositionsFor(from, to)` before long return searches.
 - Each file is checked against its SHA-256 digest. Failed loads can be retried. The API reads the same tables from the server build. Time Explorer embeds both files and a [HYG 4.1](https://github.com/astronexus/HYG-Database) extract by David Nash under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
-### Phase 10 benchmarks
+### Phase 11 benchmarks
 
 | Median or transfer size | Sizuste | Swiss only | Previous hybrid |
 | --- | ---: | ---: | ---: |
-| Open a chart link | 142.0 ms | 157.3 ms | 169.0 ms |
-| Page transfer, Brotli quality 6 | 1,764,915 B | 2,654,263 B | 1,907,613 B |
-| Cold initialization | 16.75 ms | 38.05 ms | — |
-| Through first complete chart | 26.15 ms | 40.10 ms | — |
-| 500 warm complete charts | 32.10 ms | 49.10 ms | — |
-| 500 warm standard charts | 13.45 ms | 33.40 ms | — |
+| Open a chart link | 142.3 ms | 156.7 ms | 169.6 ms |
+| Page transfer, Brotli quality 6 | 1,765,012 B | 2,654,263 B | 1,907,613 B |
+| Cold initialization | 16.85 ms | 39.60 ms | — |
+| Through first complete chart | 26.25 ms | 41.60 ms | — |
+| 500 warm complete charts | 32.10 ms | 49.00 ms | — |
+| 500 warm standard charts | 13.45 ms | 33.55 ms | — |
 | Chart engine and common data, Brotli | 1,280,929 B | 2,088,850 B | — |
 
 Chrome 159 on one Mac, localhost, fresh pages and browser cache disabled. The page test measures time to chart controls. Engine timings include each loader’s startup strategy and exclude the page UI. Extended data, maps and Explorer have separate costs. Mobile devices and slower connections may produce different rankings.
 
 The combined table reproduces the [Phase 9 data](scripts/phase9/README.md) byte for byte. Median longitude disagreement with JPL Horizons was **0.00316″** versus **0.42488″** for Swiss over 9,030 held-out positions. Median map separation was **0.03268″** versus **0.20977″** over 1,920 samples. The source and the reference both use Horizons. These comparisons measure agreement with JPL. They do not establish absolute accuracy for every calculation.
 
-**Known differences.** Six legacy Explorer checks still disagree on star catalogue membership and projections, lunar range, eclipse timing, solar barycentric crossings and Sirius visibility. The older 64-station timing fit also favors Swiss. Review the [Phase 10 results, limitations and reproduction steps](scripts/phase10/README.md) before deployment.
+**Time Explorer** passed all 1,484 checks. The lunar distance, eclipse and Sirius fixtures kept their original limits. Two catalogue checks now verify HYG membership and placement, and solar crossings use JPL DE440s. The standalone Explorer reached readiness in 292.45 ms versus 427.95 ms and transferred 5.59 MB versus 5.63 MB with Brotli.
+
+**Station timing** depends on how the reference is fitted. The older 64-event benchmark still favors Swiss at the median (8.73 s versus 11.35 s). Sizuste has a lower 95th percentile (161 s versus 1,842 s) and leads on the dense 192-event comparison (2.43 s versus 18.16 s median). See the [Phase 11 measurements, limits and reproduction steps](scripts/phase11/README.md).
 
 ## What the site does
 

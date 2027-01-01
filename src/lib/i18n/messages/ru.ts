@@ -653,6 +653,7 @@ const ru: Messages = {
 	footer: {
 		source: 'Открытый код (AGPL-3.0)',
 		places: 'Места: GeoNames (CC BY 4.0)',
+		engine: 'Расчёты с помощью',
 		siteBy: 'Автор сайта:',
 		bot: 'Бот в Telegram'
 	},

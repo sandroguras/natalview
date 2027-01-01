@@ -683,6 +683,7 @@ const pl: Messages = {
 	footer: {
 		source: 'Otwarty kod (AGPL-3.0)',
 		places: 'Miejsca: GeoNames (CC BY 4.0)',
+		engine: 'Obliczenia z',
 		siteBy: 'Autor strony:',
 		bot: 'Bot w Telegramie'
 	},

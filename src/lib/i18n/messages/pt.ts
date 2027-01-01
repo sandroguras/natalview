@@ -664,6 +664,7 @@ const pt: Messages = {
 	footer: {
 		source: 'Código aberto (AGPL-3.0)',
 		places: 'Locais: GeoNames (CC BY 4.0)',
+		engine: 'Cálculos com',
 		siteBy: 'Site criado por',
 		bot: 'Bot do Telegram'
 	},

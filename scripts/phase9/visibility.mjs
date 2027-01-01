@@ -15,7 +15,10 @@ const altitudeOf = (hour, dec, lat) =>
 	Math.asin(Math.max(-1, Math.min(1, sin(lat) * sin(dec) + cos(lat) * cos(dec) * cos(hour)))) / RAD;
 const separation = (ra1, dec1, ra2, dec2) =>
 	Math.acos(Math.max(-1, Math.min(1, sin(dec1) * sin(dec2) + cos(dec1) * cos(dec2) * cos(ra1 - ra2)))) / RAD;
-const gasMass = (alt) => 1 / (sin(alt) + 0.0286 * Math.exp(-10.5 * sin(alt)));
+// Kasten & Young (1989), apparent altitude in degrees. Gas pressure is
+// already included in the zenith extinction. As in SPECTRL2, aerosols
+// share relative air mass while ozone has its own stratospheric path.
+const airMass = (alt) => 1 / (sin(alt) + 0.50572 * (alt + 6.07995) ** -1.6364);
 const skyMass = (alt) => 1 / (sin(alt) + 0.025 * Math.exp(-11 * sin(alt)));
 
 /** Zenith extinction in magnitudes, split by layer. */
@@ -32,9 +35,7 @@ function extinction([pressure, celsius, humidity, clarity = 0], lat, height, sun
 	return { gas, ozone, haze, total: gas + ozone + haze };
 }
 const dimming = (k, alt) =>
-	k.gas * gasMass(alt) +
-	k.haze / (sin(alt) + 0.0123 * Math.exp(-24.5 * sin(alt))) +
-	k.ozone / Math.sqrt(1 - (cos(alt) / (1 + 20 / 6378)) ** 2);
+	(k.gas + k.haze) * airMass(alt) + k.ozone / Math.sqrt(1 - (cos(alt) / (1 + 20 / 6378)) ** 2);
 
 /** Light scattered from the Sun or Moon above the horizon. */
 function scattered(mag, alt, distance, k, veil) {

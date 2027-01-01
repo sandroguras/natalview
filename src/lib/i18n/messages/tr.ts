@@ -643,6 +643,7 @@ const tr: Messages = {
 	footer: {
 		source: 'Açık kaynak (AGPL-3.0)',
 		places: 'Yerler: GeoNames (CC BY 4.0)',
+		engine: 'Hesaplama motoru',
 		siteBy: 'Siteyi hazırlayan:',
 		bot: 'Telegram botu'
 	},

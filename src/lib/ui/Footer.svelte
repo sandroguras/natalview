@@ -27,6 +27,14 @@
 	</div>
 	<div class="credits">
 		<span>© {SITE_NAME}</span>
+		<a
+			class="engine"
+			href="https://github.com/sandroguras/sizuste-ephemeris"
+			target="_blank"
+			rel="noopener noreferrer"
+		>
+			<span>{m.footer.engine} <strong>Sizuste Ephemeris</strong></span>
+		</a>
 		<span class="credit">
 			{m.footer.siteBy}
 			<a href="https://sandroguras.dev" target="_blank" rel="noopener">
@@ -71,6 +79,12 @@
 		justify-content: space-between;
 		padding: 0.5rem 0 0.75rem;
 		gap: 0 0.5rem;
+	}
+	.engine {
+		margin-left: auto;
+	}
+	.engine strong {
+		white-space: nowrap;
 	}
 	.credit {
 		margin-left: auto;
