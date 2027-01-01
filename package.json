@@ -65,7 +65,7 @@
     "opencc-js": "1.4.2",
     "pmtiles": "4.5.0",
     "simple-icons": "^16.36.0",
-    "sizuste-ephemeris": "https://codeload.github.com/sandroguras/sizuste-ephemeris/tar.gz/b6029f5d2352cc0bfc73da54b3b48a990bc6ee18",
+    "sizuste-ephemeris": "https://codeload.github.com/sandroguras/sizuste-ephemeris/tar.gz/6f4fc0fbe455b275afea46f4c1ca98d979fb5025",
     "three": "^0.180.0",
     "upng-js": "^2.1.0"
   }

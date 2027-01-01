@@ -24,3 +24,7 @@ for (const id of [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 15, 17, 18, 19, 20]) {
 }
 assert.throws(() => a.sky(2451545, 0), /not initialised/);
 assert(Number.isFinite(b.sky(2451545, 0).ra));
+// The browser embeds the same station records that the Node library loads separately.
+const stations = readFileSync(new URL(import.meta.resolve('sizuste-ephemeris/data/stations.bin')));
+assert.equal(stations.length, 3660 * 31);
+assert(core.subarray(1220056).equals(stations), 'NatalView and Sizuste station data differ');
