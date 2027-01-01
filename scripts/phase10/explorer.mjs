@@ -1,4 +1,4 @@
-import { optionalData } from '../phase16/optional.mjs';
+import { optionalData, skyEvents } from '../phase16/optional.mjs';
 import { combine, deltaTSeconds } from './model.mjs';
 import { explorer as previous } from '../phase9/explorer.mjs';
 import { rise } from './observer.mjs';
@@ -12,6 +12,7 @@ export function explorer(core, extra, stars, ranges, manifest) {
 	return class Explorer extends previous(bytes, stars) {
 		catalogue = 'HYG 4.1';
 		optional = optional;
+		skyEvents = skyEvents(this);
 		sidereal(mode) {
 			return optional.sidereal(this, mode);
 		}

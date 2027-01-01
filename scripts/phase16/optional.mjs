@@ -1,8 +1,30 @@
 import { createSidereal } from 'sizuste-ephemeris/sidereal';
 import { createObserver } from 'sizuste-ephemeris/observer';
 import { asteroids, asteroidModel, stellarModel } from 'sizuste-ephemeris/stellar';
-import { searchStarOccultations } from 'sizuste-ephemeris/events';
+import { searchStarOccultations, nextLongitude, nextNode, nextLunarApsis, phenomena } from 'sizuste-ephemeris/events';
 import { deltaTSeconds } from '../phase7/engine.mjs';
+function stateFor(engine) {
+	const positionTT = (t, id, eq) => {
+		let jd = t;
+		for (let i = 0; i < 3; i++) jd = t - deltaTSeconds(jd) / 86400;
+		const [a, b, distance, speed, latSpeed, distanceSpeed] = engine.calc_ut(jd, id, eq ? 2050 : 258);
+		return eq ? { ra: a, dec: b, distance } : { lon: a, lat: b, distance, speed, latSpeed, distanceSpeed };
+	};
+
+	return positionTT;
+}
+export function skyEvents(engine) {
+	const state = stateFor(engine);
+	return {
+		nextLongitudeTT(start, id, target) {
+			if (id !== 0 && id !== 1) throw RangeError('Expected Sun or Moon');
+			return nextLongitude((t) => state(t, id), start, target, id === 0 ? 365.25 : 27.32);
+		},
+		nextMoonNodeTT: (t) => nextNode(state, t),
+		nextLunarApsisTT: (t) => nextLunarApsis(state, t),
+		phenomenaTT: (t, id) => phenomena(state, t, id)
+	};
+}
 export function optionalData(manifest, stars, request = fetch) {
 	const precision = new WeakMap();
 	const pending = new Map();
@@ -53,14 +75,7 @@ export function optionalData(manifest, stars, request = fetch) {
 			if (!precision.has(engine)) {
 				const bytes = await load('orientation.bin');
 				const julianTT = (jd) => jd + deltaTSeconds(jd) / 86400;
-				const positionTT = (t, id, eq) => {
-					let jd = t;
-					for (let i = 0; i < 3; i++) jd = t - deltaTSeconds(jd) / 86400;
-					const [a, b, distance, speed, latSpeed, distanceSpeed] = engine.calc_ut(jd, id, eq ? 2050 : 258);
-					return eq
-						? { ra: a, dec: b, distance }
-						: { lon: a, lat: b, distance, speed, latSpeed, distanceSpeed };
-				};
+				const positionTT = stateFor(engine);
 				const { horizonEvents } = createObserver(
 					(jd, lon) => ({ tt: julianTT(jd), sidereal: engine.sidtime(jd) * 15 + lon }),
 					positionTT
