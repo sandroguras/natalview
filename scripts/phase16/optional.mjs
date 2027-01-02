@@ -66,13 +66,19 @@ export function optionalData(manifest, stars, request = fetch) {
 		const [data, bytes] = await Promise.all([load('stars.json'), load('stellar.bin')]);
 		if (model) return;
 		const catalog = JSON.parse(new TextDecoder().decode(data));
-		const ids = Object.keys(stars);
-		const entries = Object.entries(catalog);
-		if (ids.length !== entries.length) throw Error('Star count mismatch');
-		entries.forEach(([id, row], i) => {
-			if (row.name !== stars[ids[i]][0]) throw Error('Star name mismatch');
-			aliases.set(ids[i], id);
-		});
+		// The optional catalog is a superset and its order can change. Resolve
+		// duplicate names only by explicit HYG identifier.
+		const byName = new Map();
+		for (const [id, row] of Object.entries(catalog)) {
+			byName.set(row.name, byName.has(row.name) ? null : id);
+		}
+		const seen = new Set();
+		for (const [key, [name]] of Object.entries(stars)) {
+			const id = Object.hasOwn(catalog, key) ? key : byName.get(name);
+			if (!id || catalog[id].name !== name || seen.has(id)) throw Error('Invalid star mapping for ' + key);
+			aliases.set(key, id);
+			seen.add(id);
+		}
 		rows = catalog;
 		model = stellarModel(bytes);
 	}

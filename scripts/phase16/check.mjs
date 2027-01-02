@@ -78,3 +78,12 @@ const spica = await api.localOccultationUT(engine, 2460505.5, { lat: 30, lon: -1
 assert.ok(Math.abs(spica.c1.jdUT - 2460505.617837979) < 1 / 86400);
 assert.ok(Math.abs(sky.timedGauquelinUT(2451545, 1, { lat: 35, lon: -90 }) - 6.508599165439471) < 0.001);
 assert.equal(requests.length, 9);
+
+// Both components share a display name. Their identifiers must stay distinct.
+for (const key of ['HYG7736', 'HYG118084', 'HYG122']) {
+	assert.deepEqual(api.apparent(2451545, key), fixedStarTT(2451545, key));
+}
+for (const id of [8, 9, 11, 12, 15, 19, 29, 52]) {
+	assert.deepEqual(await api.asteroidTT(2451545, id), asteroidTT(2451545, id));
+}
+assert.equal(requests.length, 17);
