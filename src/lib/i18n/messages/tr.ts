@@ -30,7 +30,7 @@ export const sameAsEnglish: string[] = [
 ];
 
 const chartPrivacy =
-	'Haritalar tarayıcında hesaplanır. Yapay zekâ yorumu için DeepSeek’e hesaplanan harita verilerini isim veya doğum bilgisi olmadan göndeririz. Soru metni DeepSeek’e yalnızca soru sorarsan gider ve o zaman yazdığın metnin tamamı gönderilir. Haritaları veya yorumları sunucularımızda saklamayız. Harita bağlantısına sahip olan herkes içindeki doğum bilgilerini görebilir.';
+	'Claude’un kullanılabildiği bölgelerde Claude, diğer bölgelerde DeepSeek kullanırız. Haritalar tarayıcında hesaplanır. Yapay zekâ yorumu için yapay zekâ hizmetine hesaplanan harita verilerini isim veya doğum bilgisi olmadan göndeririz. Soru metni yapay zekâ hizmetine yalnızca soru sorarsan gider ve o zaman yazdığın metnin tamamı gönderilir. Haritaları veya yorumları sunucularımızda saklamayız. Harita bağlantısına sahip olan herkes içindeki doğum bilgilerini görebilir.';
 
 const cityDistance = (km: string, side: 'east' | 'west') =>
 	side === 'east' ? `şehrin ${km} km doğusunda` : `şehrin ${km} km batısında`;
@@ -237,8 +237,11 @@ const tr: Messages = {
 			'Bu kişi en iyi nasıl enerji toplar?'
 		],
 		ask: 'Sor',
-		privacy:
-			'Cevabı yazabilmesi için sorun ve harita (yalnızca gezegen konumları, asla bir ad değil) DeepSeek modeline gönderilir. DeepSeek bu verileri Çin’de işleyebilir. NatalView bu verileri saklamaz. Göndermek istemediğin hiçbir şeyi yazma.',
+		privacy: {
+			claude: 'Cevabı yazabilmesi için sorun ve harita (yalnızca gezegen konumları, asla bir ad değil) Claude modeline gönderilir. NatalView bu verileri saklamaz. Göndermek istemediğin hiçbir şeyi yazma.',
+			deepseek:
+				'Cevabı yazabilmesi için sorun ve harita (yalnızca gezegen konumları, asla bir ad değil) DeepSeek modeline gönderilir. DeepSeek bu verileri Çin’de işleyebilir. NatalView bu verileri saklamaz. Göndermek istemediğin hiçbir şeyi yazma.'
+		},
 		notice: 'Cevapları saklamıyoruz. Saklamak istediğin cevabı kopyala.',
 		asked: 'Sorun',
 		short: 'Kısaca',
@@ -257,7 +260,7 @@ const tr: Messages = {
 		reading: 'Yorum',
 		year: 'Yıl',
 		free: 'Ücretsiz yorumumu al',
-		privacy: 'DeepSeek haritanı nasıl kullanıyor?',
+		privacy: { claude: 'Claude haritanı nasıl kullanıyor?', deepseek: 'DeepSeek haritanı nasıl kullanıyor?' },
 		compatibility: 'Uyumu kontrol et',
 		add: 'İkinci kişiyi ekle',
 		telegram: 'Telegram’da aç',
@@ -269,8 +272,11 @@ const tr: Messages = {
 		getPair: 'Uyum yorumunu al',
 		openPair: 'Uyum yorumunu aç',
 		sub: (topic: string) => `burada, sadece senin için yazılır: ${topic}`,
-		privacy:
-			'Yorumu yazabilmesi için haritan (adın değil, yalnızca gezegen konumları) DeepSeek modeline gönderilir. DeepSeek bu verileri Çin’de işleyebilir. NatalView bu verileri saklamaz.',
+		privacy: {
+			claude: 'Yorumu yazabilmesi için haritan (adın değil, yalnızca gezegen konumları) Claude modeline gönderilir. NatalView bu verileri saklamaz.',
+			deepseek:
+				'Yorumu yazabilmesi için haritan (adın değil, yalnızca gezegen konumları) DeepSeek modeline gönderilir. DeepSeek bu verileri Çin’de işleyebilir. NatalView bu verileri saklamaz.'
+		},
 		title: (topic: string) => `Yorumun · ${topic}`,
 		titlePair: (topic: string) => `Uyumunuz · ${topic}`,
 		close: 'Kapat',
@@ -1059,8 +1065,11 @@ const tr: Messages = {
 			more: 'Bu şehir başka bir tema için',
 			get: 'Şehir yorumunu al',
 			open: 'Şehir yorumunu aç',
-			privacy:
-				'Yorumu yazabilmesi için haritan (adın ve doğum bilgilerin değil, yalnızca gezegen konumları), şehrin adı, biliniyorsa ülke ve yakındaki çizgiler DeepSeek modeline gönderilir. DeepSeek bu verileri Çin’de işleyebilir. NatalView bu verileri saklamaz.'
+			privacy: {
+				claude: 'Yorumu yazabilmesi için haritan (adın ve doğum bilgilerin değil, yalnızca gezegen konumları), şehrin adı, biliniyorsa ülke ve yakındaki çizgiler Claude modeline gönderilir. NatalView bu verileri saklamaz.',
+				deepseek:
+					'Yorumu yazabilmesi için haritan (adın ve doğum bilgilerin değil, yalnızca gezegen konumları), şehrin adı, biliniyorsa ülke ve yakındaki çizgiler DeepSeek modeline gönderilir. DeepSeek bu verileri Çin’de işleyebilir. NatalView bu verileri saklamaz.'
+			}
 		},
 		pair: {
 			show: 'İkiniz için yerleri göster',
@@ -1213,7 +1222,7 @@ const tr: Messages = {
 			},
 			{
 				q: 'Bir yere bir şey gönderiliyor mu?',
-				a: 'Şehir yorumu için DeepSeek’e seçtiğin şehri, biliniyorsa ülkeyi, yakındaki çizgileri ve hesaplanan harita konumlarını, adın veya doğum bilgilerin olmadan göndeririz. Dünya haritası tarayıcında çizilir. Paylaşılan harita bağlantısına sahip olan herkes içindeki doğum bilgilerini görebilir.'
+				a: 'Claude’un kullanılabildiği bölgelerde Claude, diğer bölgelerde DeepSeek kullanırız. Şehir yorumu için yapay zekâ hizmetine seçtiğin şehri, biliniyorsa ülkeyi, yakındaki çizgileri ve hesaplanan harita konumlarını, adın veya doğum bilgilerin olmadan göndeririz. Dünya haritası tarayıcında çizilir. Paylaşılan harita bağlantısına sahip olan herkes içindeki doğum bilgilerini görebilir.'
 			}
 		]
 	}

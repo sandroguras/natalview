@@ -2,14 +2,24 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { GET } from '../../../routes/api/reading-access/+server';
 import { POST } from '../../../routes/api/reading/+server';
 
-const env = vi.hoisted(() => ({ VERCEL: '1', DEEPSEEK_API_KEY: 'synthetic', READING_OFF: '' }));
+import { knownTime } from './vedicFixture';
+import { streamReadingText as claude } from './claude';
+import { streamReadingText as deepseek } from './deepseek';
+vi.mock('./claude', () => ({ streamReadingText: vi.fn() }));
+vi.mock('./deepseek', () => ({ streamReadingText: vi.fn() }));
+const env = vi.hoisted(() => ({
+	VERCEL: '1',
+	ANTHROPIC_API_KEY: 'synthetic-claude',
+	DEEPSEEK_API_KEY: 'synthetic',
+	READING_OFF: ''
+}));
 vi.mock('$env/dynamic/private', () => ({ env }));
 vi.mock('$app/environment', () => ({ dev: false }));
 const event = (country?: string) => ({
 	request: new Request('https://natalview.com/api/reading', {
 		method: 'POST',
 		headers: country ? { 'x-vercel-ip-country': country } : {},
-		body: '{"mode":"question","locale":"en"}'
+		body: JSON.stringify(knownTime())
 	})
 });
 const available = async (country?: string) => {
@@ -18,38 +28,69 @@ const available = async (country?: string) => {
 	return response.json();
 };
 beforeEach(() => {
+	vi.clearAllMocks();
+	env.ANTHROPIC_API_KEY = 'synthetic-claude';
 	env.VERCEL = '1';
 	env.READING_OFF = '';
 	env.DEEPSEEK_API_KEY = 'synthetic';
 });
 
 describe('production reading access', () => {
-	it('shows the UI for supported locations, including Chinese-language readers abroad', async () => {
-		expect(await available('TW')).toBe(true);
-		expect(await available('US')).toBe(true);
+	it.each([
+		['TW', 'claude'],
+		['US', 'claude'],
+		['CN', 'deepseek'],
+		['IR', 'deepseek']
+	])('discloses and calls only the regional provider in %s', async (country, provider) => {
+		expect(await available(country)).toBe(provider);
+		const input = event(country);
+		input.request.headers.set('x-reading-provider', provider);
+		input.request.headers.set('x-reading-language', 'yue');
+		const selected = provider === 'claude' ? claude : deepseek;
+		vi.mocked(selected).mockImplementation(async function* () {
+			yield '{}';
+		});
+		const response = await POST(input as Parameters<typeof POST>[0]);
+		expect(response.status).toBe(200);
+		await response.text();
+		expect(selected).toHaveBeenCalledOnce();
+		expect(vi.mocked(selected).mock.calls[0][1]).toBe(provider === 'claude' ? 'synthetic-claude' : 'synthetic');
+		expect(provider === 'claude' ? deepseek : claude).not.toHaveBeenCalled();
 	});
-	it.each(['CN', 'HK', 'MO', 'RU', undefined])(
-		'blocks %s before reading the body, even after an allowed lookup',
-		async (country) => {
-			expect(await available('US')).toBe(true);
-			expect(await available(country)).toBe(false);
-			const blocked = event(country);
-			blocked.request.headers.set('x-reading-language', 'yue');
-			const response = await POST(blocked as Parameters<typeof POST>[0]);
-			expect(response.status).toBe(403);
-			expect(blocked.request.bodyUsed).toBe(false);
-		}
-	);
+	it.each(['XX', undefined])('blocks unknown %s before reading the body', async (country) => {
+		expect(await available(country)).toBeNull();
+		const input = event(country);
+		expect((await POST(input as Parameters<typeof POST>[0])).status).toBe(403);
+		expect(input.request.bodyUsed).toBe(false);
+	});
+	it.each([
+		['US', 'deepseek'],
+		['CN', 'claude'],
+		['US', '']
+	])('rejects a stale or missing disclosure in %s', async (country, shown) => {
+		const input = event(country);
+		if (shown) input.request.headers.set('x-reading-provider', shown);
+		expect((await POST(input as Parameters<typeof POST>[0])).status).toBe(409);
+		expect(input.request.bodyUsed).toBe(false);
+	});
 	it('ignores spoofed geo headers outside Vercel', async () => {
 		env.VERCEL = '';
-		expect(await available('US')).toBe(false);
+		expect(await available('US')).toBeNull();
+		expect(await available('CN')).toBeNull();
 	});
-	it('fails closed without DeepSeek credentials or when switched off', async () => {
+	it('never changes vendors for missing credentials or a kill switch', async () => {
 		env.DEEPSEEK_API_KEY = '';
-		expect(await available('US')).toBe(false);
+		expect(await available('CN')).toBeNull();
+		expect(await available('US')).toBe('claude');
 		env.DEEPSEEK_API_KEY = 'synthetic';
+		env.ANTHROPIC_API_KEY = '';
+		expect(await available('US')).toBeNull();
+		expect(await available('CN')).toBe('deepseek');
+		env.ANTHROPIC_API_KEY = 'synthetic-claude';
 		env.READING_OFF = '1';
-		expect(await available('US')).toBe(false);
-		expect((await POST(event('US') as Parameters<typeof POST>[0])).status).toBe(503);
+		for (const country of ['US', 'IR']) {
+			expect(await available(country)).toBeNull();
+			expect((await POST(event(country) as Parameters<typeof POST>[0])).status).toBe(503);
+		}
 	});
 });

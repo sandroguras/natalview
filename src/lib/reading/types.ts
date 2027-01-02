@@ -1,3 +1,5 @@
+export type ReadingProvider = 'claude' | 'deepseek';
+
 // The on-site reading: what the browser sends, what the AI writes back, and the events in between.
 import type { Aspect, AspectType, BodyId, ChartSettings, HouseSystem, NodeType } from '$lib/astro/types';
 import type { CrossAspect } from '$lib/astro/synastry';
@@ -47,8 +49,14 @@ export interface SkyPayload {
 	transits: { id: RingBody; lon: number; retrograde: boolean; house: number | null }[];
 	/** The slow transits in orb that day; months are whole months. */
 	contacts: {
-		transit: TransitBody; natal: NatalTarget; type: AspectType; orb: number; applying: boolean;
-		monthsSinceStart: number; monthsToExact: number | null; monthsToEnd: number;
+		transit: TransitBody;
+		natal: NatalTarget;
+		type: AspectType;
+		orb: number;
+		applying: boolean;
+		monthsSinceStart: number;
+		monthsToExact: number | null;
+		monthsToEnd: number;
 	}[];
 	/** Slow transits starting in the 12 months after the day, at most five. */
 	coming: { transit: TransitBody; natal: NatalTarget; type: AspectType; monthsToStart: number }[];
@@ -76,7 +84,15 @@ export type ReadingRequest =
 	/** `marks`: the chart is a saved person's, not the visitor's: about them by their Sun sign, each mention marked (⟦A:…⟧). */
 	| { mode: 'single'; topic: ReadingTopic; locale: Locale; chart: ChartPayload; marks?: true }
 	/** `marks`: mark each mention of the two people in the text (⟦A:…⟧, ⟦B:…⟧), for the site to show saved names. */
-	| { mode: 'pair'; topic: PairTopic; locale: Locale; a: ChartPayload; b: ChartPayload; cross: CrossAspect[]; marks?: true }
+	| {
+			mode: 'pair';
+			topic: PairTopic;
+			locale: Locale;
+			a: ChartPayload;
+			b: ChartPayload;
+			cross: CrossAspect[];
+			marks?: true;
+	  }
 	| { mode: 'vedic'; topic: ReadingTopic; locale: Locale; chart: VedicPayload }
 	| { mode: 'sky'; topic: SkyTopic; locale: Locale; chart: ChartPayload; sky: SkyPayload }
 	/** One city of the map, for the theme the map shows: what its lines may bring, tied to the natal chart. */
@@ -120,7 +136,4 @@ export interface Reading {
 
 /** One line of the reading stream (NDJSON), from the endpoint to the page. */
 export type ReadingEvent =
-	| { t: 'section'; section: ReadingSection }
-	| { t: 'summary'; text: string }
-	| { t: 'end' }
-	| { t: 'error' };
+	{ t: 'section'; section: ReadingSection } | { t: 'summary'; text: string } | { t: 'end' } | { t: 'error' };

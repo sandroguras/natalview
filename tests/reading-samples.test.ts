@@ -1,6 +1,7 @@
-// Real sample readings for the language check. Costs money (~35 readings, a few cents), so it runs only on demand:
+// Real sample readings for the language check. Costs money (~35 readings), so it runs only on demand:
 //   READING_SAMPLES=1 DEEPSEEK_API_KEY=… npx vitest run tests/reading-samples.test.ts
-// Each reading is written to .cache/readings/<locale>-<mode>-<topic>[-notime].json (git-ignored) for review.
+//   READING_SAMPLES=1 SAMPLE_PROVIDER=claude ANTHROPIC_API_KEY=… npx vitest run tests/reading-samples.test.ts
+// Each reading is written to .cache/readings/<provider>/<locale>-<mode>-<topic>[-notime].json (git-ignored) for review.
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { buildChart } from '$lib/astro/chart';
@@ -17,7 +18,9 @@ import type { ReadingEvent, ReadingRequest, ReadingSection } from '$lib/reading/
 import { websiteReading } from '$lib/server/reading/chinese';
 import { handleReading } from '$lib/server/reading/handle';
 
-const OUT = '.cache/readings';
+const provider = process.env.SAMPLE_PROVIDER === 'claude' ? 'claude' : 'deepseek';
+const key = provider === 'claude' ? process.env.ANTHROPIC_API_KEY : process.env.DEEPSEEK_API_KEY;
+const OUT = `.cache/readings/${provider}`;
 let known: Chart;
 let unknown: Chart;
 let pair: PairFixture;
@@ -34,8 +37,7 @@ beforeAll(async () => {
 async function sample(name: string, req: ReadingRequest, ctx: BasisContext) {
 	const res = await handleReading(JSON.stringify(req), {
 		off: false,
-		stream: (p, signal, req, names) =>
-			websiteReading(p, process.env.DEEPSEEK_API_KEY ?? '', signal, req, null, names),
+		stream: (p, signal, req, names) => websiteReading(provider, p, key ?? '', signal, req, null, names),
 		signal: new AbortController().signal
 	});
 	expect(res.status, name).toBe(200);

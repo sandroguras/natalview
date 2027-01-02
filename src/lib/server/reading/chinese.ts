@@ -1,7 +1,9 @@
+import { TruncatedReading } from './truncated';
 import { Converter } from 'opencc-js';
-import type { BasisRef, ReadingRequest } from '$lib/reading/types';
+import type { BasisRef, ReadingRequest, ReadingProvider } from '$lib/reading/types';
 import { findDrishti } from '$lib/vedic/drishti';
-import { streamReadingText, TruncatedReading, type DeepSeekModel } from './deepseek';
+import { streamReadingText as claude } from './claude';
+import { streamReadingText as deepseek } from './deepseek';
 import { RULE_NO_ADVICE, RULE_NO_GENDER, RULE_REFLECTION, type PairNames, type Prompt } from './prompt';
 import { isSection } from './schema';
 
@@ -155,16 +157,17 @@ function checked(
 }
 
 export async function* websiteReading(
+	provider: ReadingProvider,
 	prompt: Prompt,
 	key: string,
 	signal: AbortSignal,
 	req: ReadingRequest,
 	preference: string | null,
-	names?: PairNames,
-	model?: DeepSeekModel
+	names?: PairNames
 ) {
+	const streamReadingText = provider === 'claude' ? claude : deepseek;
 	if (req.locale !== 'zh') {
-		yield* streamReadingText(prompt, key, signal, model);
+		yield* streamReadingText(prompt, key, signal);
 		return;
 	}
 	const style = readingStyle(preference, req.mode === 'question' ? req.question : '');
@@ -179,16 +182,17 @@ export async function* websiteReading(
 			summary: { type: 'string' },
 			sections: {
 				type: 'array',
-				minItems: n,
-				maxItems: n,
+				// Claude's structured output omits unsupported array limits. checked() validates both providers.
+				...(provider === 'deepseek' ? { minItems: n, maxItems: n } : {}),
 				items: {
 					...item,
 					properties: {
 						...item.properties,
 						basis: {
 							type: 'array',
-							minItems: refs.size ? 1 : 0,
-							maxItems: Math.min(4, refs.size),
+							...(provider === 'deepseek'
+								? { minItems: refs.size ? 1 : 0, maxItems: Math.min(4, refs.size) }
+								: {}),
 							items: refs.size ? { type: 'string', enum: [...refs.keys()] } : { type: 'string' }
 						}
 					}
@@ -234,8 +238,7 @@ export async function* websiteReading(
 					schema
 				},
 				key,
-				deadline,
-				model
+				deadline
 			))
 				raw += chunk;
 		} catch (error) {

@@ -136,7 +136,7 @@
 </script>
 
 <!-- The reading works with or without a birth time: without one it rests on what holds all day. -->
-{#if readingAccess.available}
+{#if readingAccess.provider}
 	<ChineseStyle />
 	<ReadingButton mode="single" topics={READING_TOPICS} bind:topic topicName={(t) => msg.topics[t]} {place} />
 {/if}

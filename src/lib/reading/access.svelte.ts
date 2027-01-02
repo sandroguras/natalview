@@ -1,11 +1,14 @@
+import type { ReadingProvider } from './types';
+
 // Start hidden on all prerendered pages. The POST independently checks every request.
-export const readingAccess = $state({ available: false });
+export const readingAccess = $state<{ provider: ReadingProvider | null }>({ provider: null });
 
 export async function checkReadingAccess() {
 	try {
 		const response = await fetch('/api/reading-access', { cache: 'no-store', referrerPolicy: 'no-referrer' });
-		readingAccess.available = response.ok && (await response.json()) === true;
+		const provider: unknown = response.ok ? await response.json() : null;
+		readingAccess.provider = provider === 'claude' || provider === 'deepseek' ? provider : null;
 	} catch {
-		readingAccess.available = false;
+		readingAccess.provider = null;
 	}
 }
