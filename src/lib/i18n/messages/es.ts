@@ -43,7 +43,7 @@ export const sameAsEnglish: string[] = [
 ];
 
 const chartPrivacy =
-	'Las cartas se calculan en tu navegador. Para una lectura con IA, enviamos a DeepSeek los datos calculados de la carta, sin nombres ni datos de nacimiento. Si haces una pregunta, solo se añade el texto completo de esa pregunta. No guardamos cartas ni lecturas en nuestros servidores. Cualquiera que tenga el enlace de una carta puede ver los datos de nacimiento que contiene.';
+	'Usamos Claude donde está disponible y DeepSeek en las demás regiones. Las cartas se calculan en tu navegador. Para una lectura con IA, enviamos al proveedor de IA los datos calculados de la carta, sin nombres ni datos de nacimiento. Si haces una pregunta, solo se añade el texto completo de esa pregunta. No guardamos cartas ni lecturas en nuestros servidores. Cualquiera que tenga el enlace de una carta puede ver los datos de nacimiento que contiene.';
 
 const cityDistance = (km: string, side: 'east' | 'west') =>
 	side === 'east' ? `${km} km al este de la ciudad` : `${km} km al oeste de la ciudad`;
@@ -256,8 +256,11 @@ const es: Messages = {
 			'¿Cómo recarga mejor las energías esta persona?'
 		],
 		ask: 'Preguntar',
-		privacy:
-			'Tu pregunta y la carta (las posiciones de los planetas, nunca un nombre) se envían a DeepSeek para escribir la respuesta. DeepSeek puede procesar estos datos en China. NatalView no los guarda. No escribas nada que no quieras enviar.',
+		privacy: {
+			claude: 'Tu pregunta y la carta (las posiciones de los planetas, nunca un nombre) se envían a Claude para escribir la respuesta. NatalView no guarda estos datos. No escribas nada que no quieras enviar.',
+			deepseek:
+				'Tu pregunta y la carta (las posiciones de los planetas, nunca un nombre) se envían a DeepSeek para escribir la respuesta. DeepSeek puede procesar estos datos en China. NatalView no los guarda. No escribas nada que no quieras enviar.'
+		},
 		notice: 'No guardamos las respuestas. Copia una si quieres conservarla.',
 		asked: 'Tu pregunta',
 		short: 'En pocas palabras',
@@ -276,7 +279,7 @@ const es: Messages = {
 		reading: 'Lectura',
 		year: 'Año',
 		free: 'Obtener mi lectura gratis',
-		privacy: 'Cómo usa DeepSeek tu carta',
+		privacy: { claude: 'Cómo usa Claude tu carta', deepseek: 'Cómo usa DeepSeek tu carta' },
 		compatibility: 'Ver compatibilidad',
 		add: 'Añadir a otra persona',
 		telegram: 'Abrir en Telegram',
@@ -288,8 +291,11 @@ const es: Messages = {
 		getPair: 'Obtener la lectura de compatibilidad',
 		openPair: 'Abrir la lectura de compatibilidad',
 		sub: (topic: string) => `escrita aquí, solo para ti: ${topic}`,
-		privacy:
-			'Tu carta (las posiciones de los planetas, nunca tu nombre) se envía a DeepSeek para escribir la lectura. DeepSeek puede procesar estos datos en China. NatalView no los guarda.',
+		privacy: {
+			claude: 'Tu carta (las posiciones de los planetas, nunca tu nombre) se envía a Claude para escribir la lectura. NatalView no guarda estos datos.',
+			deepseek:
+				'Tu carta (las posiciones de los planetas, nunca tu nombre) se envía a DeepSeek para escribir la lectura. DeepSeek puede procesar estos datos en China. NatalView no los guarda.'
+		},
 		title: (topic: string) => `Tu lectura · ${topic}`,
 		titlePair: (topic: string) => `Compatibilidad · ${topic}`,
 		close: 'Cerrar',
@@ -1101,8 +1107,11 @@ const es: Messages = {
 			more: 'Esta ciudad para otro tema',
 			get: 'Obtener mi lectura de la ciudad',
 			open: 'Abrir mi lectura de la ciudad',
-			privacy:
-				'Tu carta (las posiciones de los planetas, nunca tu nombre ni tus datos de nacimiento), el nombre de la ciudad, el país si se conoce y las líneas cercanas se envían a DeepSeek para escribir la lectura. DeepSeek puede procesar estos datos en China. NatalView no los guarda.'
+			privacy: {
+				claude: 'Tu carta (las posiciones de los planetas, nunca tu nombre ni tus datos de nacimiento), el nombre de la ciudad, el país si se conoce y las líneas cercanas se envían a Claude para escribir la lectura. NatalView no guarda estos datos.',
+				deepseek:
+					'Tu carta (las posiciones de los planetas, nunca tu nombre ni tus datos de nacimiento), el nombre de la ciudad, el país si se conoce y las líneas cercanas se envían a DeepSeek para escribir la lectura. DeepSeek puede procesar estos datos en China. NatalView no los guarda.'
+			}
 		},
 		pair: {
 			show: 'Ver lugares para los dos',
@@ -1255,7 +1264,7 @@ const es: Messages = {
 			},
 			{
 				q: '¿Se envía algo a algún sitio?',
-				a: 'Para la lectura de una ciudad, enviamos a DeepSeek la ciudad que elegiste, el país si se conoce, las líneas cercanas y las posiciones calculadas de la carta, sin tu nombre ni tus datos de nacimiento. El mapa se dibuja en tu navegador. Cualquiera que tenga el enlace de un mapa compartido puede ver los datos de nacimiento que contiene.'
+				a: 'Usamos Claude donde está disponible y DeepSeek en las demás regiones. Para la lectura de una ciudad, enviamos al proveedor de IA la ciudad que elegiste, el país si se conoce, las líneas cercanas y las posiciones calculadas de la carta, sin tu nombre ni tus datos de nacimiento. El mapa se dibuja en tu navegador. Cualquiera que tenga el enlace de un mapa compartido puede ver los datos de nacimiento que contiene.'
 			}
 		]
 	}

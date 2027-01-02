@@ -1,3 +1,4 @@
+import { readingAccess, checkReadingAccess } from './access.svelte';
 import { chinese } from '$lib/reading/chinese.svelte';
 import type { ReadingEvent, ReadingRequest } from './types';
 
@@ -20,6 +21,7 @@ export async function fetchReading(
 			method: 'POST',
 			headers: {
 				'content-type': 'application/json',
+				'x-reading-provider': readingAccess.provider ?? '',
 				...(req.locale === 'zh' ? { 'x-reading-language': chinese.style } : {})
 			},
 			body: JSON.stringify(req),
@@ -27,6 +29,10 @@ export async function fetchReading(
 		});
 	} catch {
 		return signal.aborted ? 'aborted' : 'error';
+	}
+	if (res.status === 409) {
+		await checkReadingAccess();
+		return 'unavailable';
 	}
 	if (res.status === 429) return 'busy';
 	if (res.status === 403 || res.status === 503) return 'unavailable';

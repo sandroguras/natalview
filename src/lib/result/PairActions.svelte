@@ -145,7 +145,7 @@
 	const buildShareUrl = () => chartUrl(location.origin, pairFragment(shareA, shareB));
 </script>
 
-{#if readingAccess.available}
+{#if readingAccess.provider}
 	<ChineseStyle />
 	<ReadingButton mode="pair" topics={PAIR_TOPICS} bind:topic topicName={(t) => msg.pairTopics[t]} {place} />
 {/if}

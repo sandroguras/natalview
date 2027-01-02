@@ -835,9 +835,9 @@
 				<p class="soft">{am.city.angles(msg.signs[p.angles[person].rising], msg.signs[p.angles[person].mc])}</p>
 			{/each}
 		{/if}
-		{#if readingAccess.available && citySource}
+		{#if readingAccess.provider && citySource}
 			<ChineseStyle />
-			<!-- What the city may bring, written by DeepSeek from its lines and the reader's chart. -->
+			<!-- What the city may bring, written by AI from its lines and the reader's chart. -->
 			<div class="read">
 				<!-- No focus picker: the theme pills over the map choose the topic. -->
 				<ReadingButton

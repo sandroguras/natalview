@@ -69,7 +69,7 @@ const first = (date: string) => date.replace(/^1(?=\s)/, '1er');
 
 // French typography: no-break space ( ) before a colon and inside « », narrow no-break space ( ) before ? ! ;
 const chartPrivacy =
-	'Les thèmes sont calculés dans votre navigateur. Pour une lecture par IA, nous envoyons à DeepSeek les données calculées du thème, sans noms ni données de naissance. Si vous posez une question, seul le texte intégral de cette question s’y ajoute. Nous ne conservons ni thèmes ni lectures sur nos serveurs. Toute personne disposant du lien d’un thème peut voir les données de naissance qu’il contient.';
+	'Nous utilisons Claude là où il est disponible et DeepSeek ailleurs. Les thèmes sont calculés dans votre navigateur. Pour une lecture par IA, nous envoyons au fournisseur d’IA les données calculées du thème, sans noms ni données de naissance. Si vous posez une question, seul le texte intégral de cette question s’y ajoute. Nous ne conservons ni thèmes ni lectures sur nos serveurs. Toute personne disposant du lien d’un thème peut voir les données de naissance qu’il contient.';
 
 const cityDistance = (km: string, side: 'east' | 'west') =>
 	side === 'east' ? `${km} km à l’est de la ville` : `${km} km à l’ouest de la ville`;
@@ -284,8 +284,11 @@ const fr: Messages = {
 			'Comment cette personne recharge-t-elle au mieux ses batteries ?'
 		],
 		ask: 'Demander',
-		privacy:
-			'Votre question et le thème (les positions des planètes, jamais un nom) sont envoyés à DeepSeek pour écrire la réponse. DeepSeek peut traiter ces données en Chine. NatalView ne les conserve pas. N’y mettez rien que vous ne voudriez pas envoyer.',
+		privacy: {
+			claude: 'Votre question et le thème (les positions des planètes, jamais un nom) sont envoyés à Claude pour écrire la réponse. NatalView ne conserve pas ces données. N’y mettez rien que vous ne voudriez pas envoyer.',
+			deepseek:
+				'Votre question et le thème (les positions des planètes, jamais un nom) sont envoyés à DeepSeek pour écrire la réponse. DeepSeek peut traiter ces données en Chine. NatalView ne les conserve pas. N’y mettez rien que vous ne voudriez pas envoyer.'
+		},
 		notice: 'Nous ne gardons pas les réponses. Copiez-en une si vous voulez la garder.',
 		asked: 'Votre question',
 		short: 'En bref',
@@ -304,7 +307,7 @@ const fr: Messages = {
 		reading: 'Lecture',
 		year: 'Année',
 		free: 'Obtenir ma lecture gratuite',
-		privacy: 'Comment DeepSeek utilise votre thème',
+		privacy: { claude: 'Comment Claude utilise votre thème', deepseek: 'Comment DeepSeek utilise votre thème' },
 		compatibility: 'Voir la compatibilité',
 		add: 'Ajouter une deuxième personne',
 		telegram: 'Ouvrir dans Telegram',
@@ -316,8 +319,11 @@ const fr: Messages = {
 		getPair: 'Obtenir la lecture de compatibilité',
 		openPair: 'Ouvrir la lecture de compatibilité',
 		sub: (topic: string) => `écrite ici, rien que pour vous : ${topic}`,
-		privacy:
-			'Votre thème (les positions des planètes, jamais votre nom) est envoyé à DeepSeek pour écrire la lecture. DeepSeek peut traiter ces données en Chine. NatalView ne les conserve pas.',
+		privacy: {
+			claude: 'Votre thème (les positions des planètes, jamais votre nom) est envoyé à Claude pour écrire la lecture. NatalView ne conserve pas ces données.',
+			deepseek:
+				'Votre thème (les positions des planètes, jamais votre nom) est envoyé à DeepSeek pour écrire la lecture. DeepSeek peut traiter ces données en Chine. NatalView ne les conserve pas.'
+		},
 		title: (topic: string) => `Votre lecture · ${topic}`,
 		titlePair: (topic: string) => `Votre compatibilité · ${topic}`,
 		close: 'Fermer',
@@ -1136,8 +1142,11 @@ const fr: Messages = {
 			more: 'Cette ville pour un autre domaine de vie',
 			get: 'Obtenir ma lecture de la ville',
 			open: 'Ouvrir ma lecture de la ville',
-			privacy:
-				'Votre thème (les positions des planètes, jamais votre nom ni vos données de naissance), le nom de la ville, son pays si disponible et les lignes proches sont envoyés à DeepSeek pour écrire la lecture. DeepSeek peut traiter ces données en Chine. NatalView ne les conserve pas.'
+			privacy: {
+				claude: 'Votre thème (les positions des planètes, jamais votre nom ni vos données de naissance), le nom de la ville, son pays si disponible et les lignes proches sont envoyés à Claude pour écrire la lecture. NatalView ne conserve pas ces données.',
+				deepseek:
+					'Votre thème (les positions des planètes, jamais votre nom ni vos données de naissance), le nom de la ville, son pays si disponible et les lignes proches sont envoyés à DeepSeek pour écrire la lecture. DeepSeek peut traiter ces données en Chine. NatalView ne les conserve pas.'
+			}
 		},
 		pair: {
 			show: 'Voir les lieux pour vous deux',
@@ -1290,7 +1299,7 @@ const fr: Messages = {
 			},
 			{
 				q: 'Quelque chose est-il envoyé quelque part ?',
-				a: 'Pour la lecture d’une ville, nous envoyons à DeepSeek la ville choisie, son pays si disponible, les lignes proches et les positions calculées du thème, sans votre nom ni vos données de naissance. La carte est dessinée dans votre navigateur. Toute personne disposant du lien d’une carte partagée peut voir les données de naissance qu’il contient.'
+				a: 'Nous utilisons Claude là où il est disponible et DeepSeek ailleurs. Pour la lecture d’une ville, nous envoyons au fournisseur d’IA la ville choisie, son pays si disponible, les lignes proches et les positions calculées du thème, sans votre nom ni vos données de naissance. La carte est dessinée dans votre navigateur. Toute personne disposant du lien d’une carte partagée peut voir les données de naissance qu’il contient.'
 			}
 		]
 	}

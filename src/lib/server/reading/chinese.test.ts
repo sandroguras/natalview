@@ -1,4 +1,6 @@
+import { TruncatedReading } from './truncated';
 import { describe, it, expect, vi, afterEach } from 'vitest';
+import * as claude from './claude';
 import { labelPeople, readingStyle, references, websiteReading } from './chinese';
 import { knownTime, unknownTime } from './vedicFixture';
 import { buildVedicPrompt } from './vedicPrompt';
@@ -28,9 +30,34 @@ function mock(...answers: string[]) {
 	return fetch;
 }
 const read = (style: string | null = null) =>
-	Array.fromAsync(websiteReading(prompt, 'fake', new AbortController().signal, req, style));
-afterEach(() => vi.unstubAllGlobals());
+	Array.fromAsync(websiteReading('deepseek', prompt, 'fake', new AbortController().signal, req, style));
+afterEach(() => {
+	vi.unstubAllGlobals();
+	vi.restoreAllMocks();
+});
 describe('Chinese website readings', () => {
+	it.each(['invalid', 'truncated'])(
+		'retries %s Chinese output on Claude without contacting DeepSeek',
+		async (failure) => {
+			const other = mock();
+			const stream = vi
+				.spyOn(claude, 'streamReadingText')
+				.mockImplementationOnce(async function* () {
+					if (failure === 'truncated') throw new TruncatedReading();
+					yield answer('invalid');
+				})
+				.mockImplementationOnce(async function* () {
+					yield answer();
+				});
+			const chunks = await Array.fromAsync(
+				websiteReading('claude', prompt, 'fake', new AbortController().signal, req, 'zh-Hant')
+			);
+			expect(chunks).toHaveLength(1);
+			expect(chunks[0]).toContain('你不愛張揚');
+			expect(stream).toHaveBeenCalledTimes(2);
+			expect(other).not.toHaveBeenCalled();
+		}
+	);
 	it('respects the picker and recognises implicit Cantonese and Traditional Chinese', () => {
 		expect(readingStyle(null, '點樣先可以唔再鑽牛角尖？')).toBe('yue');
 		expect(readingStyle('auto', '為什麼我總是很難開口？')).toBe('zh-Hant');
@@ -66,7 +93,7 @@ describe('Chinese website readings', () => {
 		const chart = unknownTime(null, 'zh');
 		mock(answer(), answer('sun', '出生时间不详。'), answer());
 		const [unknown] = await Array.fromAsync(
-			websiteReading(buildVedicPrompt(chart), 'fake', new AbortController().signal, chart, null)
+			websiteReading('deepseek', buildVedicPrompt(chart), 'fake', new AbortController().signal, chart, null)
 		);
 		expect(unknown).toContain('缺少准确的出生时间');
 		expect((await read())[0]).not.toContain('出生时间');

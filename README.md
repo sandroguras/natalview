@@ -67,13 +67,13 @@ Phase 12 replaces the station records in the common table. Median longitude disa
 - At `/astrocartography` (the Map pill over every form): where each of the ten planets was rising, setting, overhead (MC) or underfoot (IC) at the birth minute, as 40 lines (`src/lib/astro/lines.ts`, checked against Astronomy Engine to about 1 km). Needs a birth time: 4 minutes move the lines about 100 km.
 - Places first: pick what they're for (best overall, love, career, home, luck, creativity) and the countries are ranked by their best city, each city scored by how near it lies to that theme's lines (`src/lib/map/places.ts`, 1,600 cities of 300,000 people or more). The map draws only those lines, traced by a laser like the wheel's aspects while the table's rows land, and lights the fitting countries and cities.
 - Picking a city flies into it, lights its built-up area, re-draws its lines with a dotted line and the distance to each, and says why, with what each line brings (`src/lib/content/astro/<lang>.json`) and any hard line near it. Globe or flat map.
-- "Get my city reading": DeepSeek writes what the city may bring, tied to the reader's own chart (one person's map).
+- "Get my city reading": The regional provider writes what the city may bring, tied to the reader's own chart (one person's map).
 - The map is MapLibre on a basemap that ships with the site (`static/data/map/basemap.pmtiles`, Natural Earth), never a map service (`src/lib/map/engine.ts`).
 - Check a city: the lines within 700 km with distance and side (strong under 300 km), and the Rising and Midheaven there. Cities checked or picked are never sent anywhere, analytics included.
 - A link carries the birth after the `#` like the other pages.
 
 **Reading**
-- "Get my reading" writes a free reading on the page with DeepSeek Flash, in the page's language. On Chinese pages, readers can select Simplified Chinese, Traditional Chinese or Cantonese. Automatic mode uses Simplified Chinese for charts and follows the language of a question when recognized. The server checks Chinese readings against the chart before display and retries invalid output once. Other languages stream as they are written.
+- "Get my reading" writes a free reading on the page with Claude or DeepSeek Flash, in the page's language. On Chinese pages, readers can select Simplified Chinese, Traditional Chinese or Cantonese. Automatic mode uses Simplified Chinese for charts and follows the language of a question when recognized. The server checks Chinese readings against the chart before display and retries invalid output once. Other languages stream as they are written.
 - Pick a focus: personality, love and relationships, work and purpose, or the year ahead.
 - NatalView doesn't save the reading: copy it or save it as a `.txt` before leaving the page.
 - Limited to a few readings per visitor in a short time, so the free tier stays free.
@@ -164,9 +164,9 @@ npm run verify     # lint, check formatting, type check and run tests
 npm run build      # Vercel build: prerendered pages plus server functions
 ```
 
-Website readings and questions use `DEEPSEEK_API_KEY` on Vercel (Preview and Production). Use a funded API account. The OpenAI-compatible SDK connects directly to DeepSeek. There is no provider fallback. Local development without a key uses canned samples. Set `READING_OFF=1` to stop new readings.
+Website readings and questions use Claude (`ANTHROPIC_API_KEY`) in supported locations and DeepSeek Flash (`DEEPSEEK_API_KEY`) only in known unsupported locations. Configure both keys on Vercel (Preview and Production). Missing credentials and outages never switch providers. Local development without either key uses canned samples. Set `READING_OFF=1` to stop new readings.
 
-The website follows [Anthropic's supported locations](https://www.anthropic.com/legal/supported-regions) as a separate product policy. Review `src/lib/server/reading/regions.ts` when this list changes. The uncached `/api/reading-access` response controls visibility. The POST rechecks Vercel IP geolocation before reading the request. Missing or unknown locations, including unknown Ukrainian regions, fail closed. IP location is approximate. Language and chart birthplaces are irrelevant. Independent hosts need a trusted equivalent before enabling live calls.
+The website follows [Anthropic's supported locations](https://www.anthropic.com/legal/supported-regions) to choose the provider. Review `src/lib/server/reading/regions.ts` when this list changes. The uncached `/api/reading-access` response selects the localized disclosure. Each POST must echo that provider in `x-reading-provider`. A mismatch requires a fresh disclosure and manual retry. The POST rechecks Vercel IP geolocation before reading the request. Missing or unknown locations, including unknown Ukrainian regions, fail closed. IP location is approximate. Language and chart birthplaces are irrelevant. Independent hosts need a trusted equivalent before enabling live calls.
 
 The separately authenticated Telegram integration at `/api/chart-reading` uses `ANTHROPIC_API_KEY`. Its server IP cannot identify a Telegram user's location.
 
@@ -187,7 +187,7 @@ Where things live in `src/lib/`:
 | `map/` | The astrocartography map: places ranked by theme, the MapLibre engine, the city check and map links |
 | `result/` | The result page: actions, reading button and view, pair view |
 | `reading/` | What a reading sends (computed chart only) and the client that streams it |
-| `server/reading/` | Website reading access policy, prompts, DeepSeek stream and output checks |
+| `server/reading/` | Website reading access policy, prompts, Claude and DeepSeek streams and output checks |
 | `export/`, `share/` | Pictures, text for AI, links and sharing |
 | `content/` | Short meanings of placements (`texts/`), houses and aspects (`meanings/`), and the pair summary |
 | `i18n/` | Languages: `messages/<lang>.ts`, `content/texts/<lang>.json` and `content/meanings/<lang>.json` |

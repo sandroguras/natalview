@@ -11,15 +11,19 @@ export const prerender = false;
 export const config = { maxDuration: 60 };
 
 export const POST: RequestHandler = async ({ request }) => {
-	const { apiKey, sample, allowed, available } = readingAccess(request.headers);
-	if (!available)
-		return new Response(null, { status: allowed ? 503 : 403, headers: { 'cache-control': 'private, no-store' } });
+	const { apiKey, sample, provider, available } = readingAccess(request.headers);
+	if (!provider || !available)
+		return new Response(null, { status: provider ? 503 : 403, headers: { 'cache-control': 'private, no-store' } });
+	// Never send a chart to a different provider from the one disclosed before submission.
+	if (request.headers.get('x-reading-provider') !== provider)
+		return new Response(null, { status: 409, headers: { 'cache-control': 'private, no-store' } });
 	return handleReading(await request.text(), {
 		off: false,
 		stream: (prompt, signal, req, names, language) =>
 			sample
 				? sampleReadingText(signal, 1000, `${prompt.system}\n${prompt.user}`)
 				: websiteReading(
+						provider,
 						prompt,
 						apiKey,
 						signal,

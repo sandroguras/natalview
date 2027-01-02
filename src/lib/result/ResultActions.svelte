@@ -133,7 +133,7 @@
 		<ReadingButton mode="single" topics={READING_TOPICS} bind:topic topicName={(t) => focusName(t, msg)} {place} />
 	{/if}
 {/snippet}
-{#if readingAccess.available}
+{#if readingAccess.provider}
 	<ChineseStyle />
 	{#if place === 'top'}
 		<ReadingTabs {chart}>{@render reading()}</ReadingTabs>

@@ -1,8 +1,8 @@
+import { TruncatedReading } from './truncated';
 import OpenAI from 'openai';
 import type { Prompt } from './prompt';
 
 export type DeepSeekModel = 'deepseek-flash' | 'deepseek-v4-pro';
-export class TruncatedReading extends Error {}
 export const READING_MODEL = 'deepseek-flash';
 
 /** DeepSeek's OpenAI-compatible JSON stream. JSON mode alone doesn't enforce the schema. */

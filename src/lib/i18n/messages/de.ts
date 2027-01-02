@@ -65,7 +65,7 @@ const IN_SIGN: Record<string, string> = {
 const inSign = (sign: string) => IN_SIGN[sign] ?? `in ${sign}`;
 
 const chartPrivacy =
-	'Horoskope werden in deinem Browser berechnet. Für eine KI-Deutung senden wir DeepSeek die berechneten Horoskopdaten ohne Namen oder Geburtsdaten. Den Text einer Frage erhält DeepSeek nur, wenn du eine stellst, dann aber vollständig. Wir speichern keine Horoskope oder Deutungen auf unseren Servern. Wer einen Horoskop-Link hat, kann die darin enthaltenen Geburtsdaten sehen.';
+	'Wir nutzen Claude, wo es verfügbar ist, und andernfalls DeepSeek. Horoskope werden in deinem Browser berechnet. Für eine KI-Deutung senden wir dem KI-Anbieter die berechneten Horoskopdaten ohne Namen oder Geburtsdaten. Den Text einer Frage erhält der KI-Anbieter nur, wenn du eine stellst, dann aber vollständig. Wir speichern keine Horoskope oder Deutungen auf unseren Servern. Wer einen Horoskop-Link hat, kann die darin enthaltenen Geburtsdaten sehen.';
 
 const cityDistance = (km: string, side: 'east' | 'west') =>
 	side === 'east' ? `${km} km östlich der Stadt` : `${km} km westlich der Stadt`;
@@ -276,8 +276,11 @@ const de: Messages = {
 			'Wie tankt diese Person am besten auf?'
 		],
 		ask: 'Fragen',
-		privacy:
-			'Für die Antwort werden deine Frage und das Horoskop (die Planetenstände, nie ein Name) an DeepSeek geschickt. DeepSeek kann diese Daten in China verarbeiten. NatalView speichert sie nicht. Schreib nichts hinein, was du nicht verschicken willst.',
+		privacy: {
+			claude: 'Für die Antwort werden deine Frage und das Horoskop (die Planetenstände, nie ein Name) an Claude geschickt. NatalView speichert diese Daten nicht. Schreib nichts hinein, was du nicht verschicken willst.',
+			deepseek:
+				'Für die Antwort werden deine Frage und das Horoskop (die Planetenstände, nie ein Name) an DeepSeek geschickt. DeepSeek kann diese Daten in China verarbeiten. NatalView speichert sie nicht. Schreib nichts hinein, was du nicht verschicken willst.'
+		},
 		notice: 'Wir speichern keine Antworten. Kopiere eine Antwort, wenn du sie behalten willst.',
 		asked: 'Deine Frage',
 		short: 'Kurz gesagt',
@@ -296,7 +299,7 @@ const de: Messages = {
 		reading: 'Deutung',
 		year: 'Jahr',
 		free: 'Kostenlose Deutung erhalten',
-		privacy: 'So nutzt DeepSeek dein Horoskop',
+		privacy: { claude: 'So nutzt Claude dein Horoskop', deepseek: 'So nutzt DeepSeek dein Horoskop' },
 		compatibility: 'Kompatibilität prüfen',
 		add: 'Zweite Person hinzufügen',
 		telegram: 'In Telegram öffnen',
@@ -308,8 +311,11 @@ const de: Messages = {
 		getPair: 'Kompatibilitätsdeutung erhalten',
 		openPair: 'Kompatibilitätsdeutung öffnen',
 		sub: (topic: string) => `hier geschrieben, nur für dich: ${topic}`,
-		privacy:
-			'Für die Deutung wird dein Horoskop (die Planetenstände, nie dein Name) an DeepSeek geschickt. DeepSeek kann diese Daten in China verarbeiten. NatalView speichert sie nicht.',
+		privacy: {
+			claude: 'Für die Deutung wird dein Horoskop (die Planetenstände, nie dein Name) an Claude geschickt. NatalView speichert diese Daten nicht.',
+			deepseek:
+				'Für die Deutung wird dein Horoskop (die Planetenstände, nie dein Name) an DeepSeek geschickt. DeepSeek kann diese Daten in China verarbeiten. NatalView speichert sie nicht.'
+		},
 		title: (topic: string) => `Deine Deutung · ${topic}`,
 		titlePair: (topic: string) => `Eure Kompatibilität · ${topic}`,
 		close: 'Schließen',
@@ -1128,8 +1134,11 @@ const de: Messages = {
 			more: 'Diese Stadt für ein anderes Thema',
 			get: 'Meine Deutung für die Stadt erhalten',
 			open: 'Meine Deutung für die Stadt öffnen',
-			privacy:
-				'Für die Deutung werden dein Horoskop (die Planetenstände, nie dein Name oder deine Geburtsdaten), der Stadtname, das Land (falls bekannt) und nahe Linien an DeepSeek geschickt. DeepSeek kann diese Daten in China verarbeiten. NatalView speichert sie nicht.'
+			privacy: {
+				claude: 'Für die Deutung werden dein Horoskop (die Planetenstände, nie dein Name oder deine Geburtsdaten), der Stadtname, das Land (falls bekannt) und nahe Linien an Claude geschickt. NatalView speichert diese Daten nicht.',
+				deepseek:
+					'Für die Deutung werden dein Horoskop (die Planetenstände, nie dein Name oder deine Geburtsdaten), der Stadtname, das Land (falls bekannt) und nahe Linien an DeepSeek geschickt. DeepSeek kann diese Daten in China verarbeiten. NatalView speichert sie nicht.'
+			}
 		},
 		pair: {
 			show: 'Orte für euch beide zeigen',
@@ -1282,7 +1291,7 @@ const de: Messages = {
 			},
 			{
 				q: 'Wird irgendetwas verschickt?',
-				a: 'Für eine Städtedeutung senden wir DeepSeek die gewählte Stadt, das Land (falls bekannt), nahe Linien und berechnete Horoskoppositionen, ohne deinen Namen oder deine Geburtsdaten. Die Karte wird in deinem Browser gezeichnet. Wer einen geteilten Kartenlink hat, kann die darin enthaltenen Geburtsdaten sehen.'
+				a: 'Wir nutzen Claude, wo es verfügbar ist, und andernfalls DeepSeek. Für eine Städtedeutung senden wir dem KI-Anbieter die gewählte Stadt, das Land (falls bekannt), nahe Linien und berechnete Horoskoppositionen, ohne deinen Namen oder deine Geburtsdaten. Die Karte wird in deinem Browser gezeichnet. Wer einen geteilten Kartenlink hat, kann die darin enthaltenen Geburtsdaten sehen.'
 			}
 		]
 	}

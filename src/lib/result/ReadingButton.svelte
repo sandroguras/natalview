@@ -27,7 +27,7 @@
 		/** Replaces the button's own wording, before and after the reading is written (the map's city reading). */
 		labels?: { get: string; open: string };
 		/** Replaces the disclosure's text, where more than the chart is sent. */
-		privacy?: string;
+		privacy?: typeof i18n.m.reading.privacy;
 		/** Replaces the sub-line under the button (the sky reading names its day there). */
 		sub?: string;
 		topics: readonly T[];
