@@ -38,4 +38,6 @@ jobs:
       - run: node scripts/phase14/generate.mjs
       - run: node scripts/phase16/check.mjs
       - run: npm run build
+      - name: Load production reading routes without Node module syntax detection
+        run: node --no-experimental-detect-module scripts/check-reading-build.mjs
       - run: python3 scripts/check-open-graph.py
